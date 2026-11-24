@@ -5,7 +5,7 @@ typedef struct { void *p; } A;
 extern s32 Unit_TestFlag(void *, s32);
 extern s32 func_020bb9e0(s32, s32, void *, s32);
 extern s32 func_02062228(void *, s32);
-extern void *func_020b4e18(s32, s32);
+extern void *Unit_GetProperty(s32, s32);
 extern s32 BitArray_Test(void *, s32);
 extern s32 func_02048e20(s32);
 
@@ -26,7 +26,7 @@ ibody:
     } else {
         if (func_02062228(a->p, buf[i]) != 0) goto next;
     }
-    e = func_020b4e18(buf[i], 0x27);
+    e = Unit_GetProperty(buf[i], 0x27);
     j = 0;
     goto jcond;
 jbody:

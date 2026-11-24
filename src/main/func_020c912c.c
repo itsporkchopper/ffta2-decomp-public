@@ -2,7 +2,7 @@
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-extern u32 func_020b5424(u32 id, u32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 func_0205cc84(u32 a, s32 b, s32 c);
 extern u8 *func_020c2910(u8 *s, s32 a, s32 b);
 extern s32 abs(s32 v);
@@ -27,8 +27,8 @@ s32 func_020c912c(u8 *self, u32 id, u8 *out)
     if ((*(u32 *)(self + 0x11008) & 2) == 0 || out == 0) return 0;
     base = self + 0x80 + *(s32 *)(self + 0x74) * 0x802;
     *(u16 *)(base + 0x800) = 0;
-    pr[1] = func_020b5424(id, 0x2e);
-    pr[0] = func_020b5424(id, 0x2f);
+    pr[1] = Unit_GetBattleSlotProperty(id, 0x2e);
+    pr[0] = Unit_GetBattleSlotProperty(id, 0x2f);
     y = 0;
     goto cy;
 by:

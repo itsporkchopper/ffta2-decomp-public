@@ -17,14 +17,14 @@ extern void func_02102a44(s32 a, s32 b);
 extern s32 func_02102a88(s32 a, void *p, s32 x, s32 y, s32 e, s32 f, s32 g, s32 h);
 extern void func_02102d24(void);
 extern void func_0210ea44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
-extern u32 func_020b4e18(u32 o, u32 i);
+extern u32 Unit_GetProperty(u32 o, u32 i);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u32 func_0210f8ec(u32 o);
 extern void func_021104a8(u32 a);
-extern E *func_020cb3bc(u32 h);
+extern E *ItemData_GetRecord(u32 h);
 extern void func_020b9d28(void *out, u32 o, u32 z);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern s32 func_020d0c50(u32 n);
+extern s32 SaveData_GetByteVariable(u32 n);
 extern void func_020b7c40(u32 o, u32 id, void *out);
 extern void func_0210fa20(u32 a);
 
@@ -51,23 +51,23 @@ void func_02110504(void)
     u32 o;
     u32 h;
     func_02102a44(0, -1);
-    v = (s16)func_020b4e18(data_02132634.f14, 7);
+    v = (s16)Unit_GetProperty(data_02132634.f14, 7);
     func_0210ea44(0, v, 2, C[0xe / 2], C[0x10 / 2], C[8 / 2], 1, 1, 4, 0, 0);
     v = func_0210f8ec(data_02132634.f14) + 0x1d;
     func_02102a88(-1, data_02132ae0.f0c + v * 8, 0x80, 0x60, 1, 0, -1, 0);
-    { s32 t = func_020b4e18(data_02132634.f14, 0xe);
+    { s32 t = Unit_GetProperty(data_02132634.f14, 0xe);
     func_0210ea44(0, (s16)t, 2, C[0x12 / 2], C[0x14 / 2], C[8 / 2], 0, 0, -1, 0, 0); }
-    v = (s16)func_020b4e18(data_02132634.f14, 0xf);
+    v = (s16)Unit_GetProperty(data_02132634.f14, 0xf);
     func_0210ea44(0, v, 2, C[0x16 / 2], C[0x18 / 2], C[8 / 2], 0, 0, -1, 0, 0);
     w = (s16)v * 0x45;
     func_02102a88(-1, data_02132ae0.f0c + 0x150, (s16)(w / 99 + 0x3b), 0x60, 3, 0, -1, 0);
-    v = (s16)func_020b4e18(data_02132634.f14, 0x10);
+    v = (s16)Unit_GetProperty(data_02132634.f14, 0x10);
     func_021104a8(v);
     if (data_02132bc4 == 4) goto fin;
     if (data_02132bc4 == 3) {
         e = 0;
         h = data_02132634.h4;
-        if (valid(h)) e = func_020cb3bc(h);
+        if (valid(h)) e = ItemData_GetRecord(h);
         if (e == 0) goto fin;
         BLK(b19, 0x2e, -1)
         BLK(b1a, 0x30, -1)
@@ -108,24 +108,24 @@ not13:
     if (data_021326d4 == 2) {
         e = 0;
         h = data_02132634.h4;
-        if (h != 0) { if (valid(h)) e = func_020cb3bc(h); }
+        if (h != 0) { if (valid(h)) e = ItemData_GetRecord(h); }
         if (e == 0) goto fin;
         BLK(b19, 0x2e, 0xd)
         BLK(b1a, 0x30, 0xd)
         BLK(b18, 0x32, 0xd)
         BLK(b17, 0x34, 0xd)
         v = e->b13;
-        if (data_02132634.h4 == 0x3f) v = (s16)(v + func_020d0c50(5));
+        if (data_02132634.h4 == 0x3f) v = (s16)(v + SaveData_GetByteVariable(5));
         if (v > 0) func_0210ea44(0, v, 3, C[0x2a / 2], C[0x36 / 2], C[0xa / 2], 0, 1, 0xd, 0, 0);
         v = e->b14;
-        if (data_02132634.h4 == 0x152) v = (s16)(v + func_020d0c50(6));
+        if (data_02132634.h4 == 0x152) v = (s16)(v + SaveData_GetByteVariable(6));
         if (v > 0) func_0210ea44(0, v, 3, C[0x2a / 2], C[0x38 / 2], C[0xa / 2], 0, 1, 0xd, 0, 0);
         BLK(b15, 0x3a, 0xd)
         BLK(b16, 0x3c, 0xd)
     }
 fin:
     o = data_02132634.f14;
-    func_020b7c40(o, func_020b4e18(o, 0xa) & 0xff, &l.a0);
+    func_020b7c40(o, Unit_GetProperty(o, 0xa) & 0xff, &l.a0);
     func_02102a88(-1, data_02132ae0.f0c + 0x148, (s16)(_s32_div_f(l.a0 * 0x5e, l.a1) + 0x22), 0x60, 3, 0, -1, 0);
     func_0210fa20(0);
     func_02102d24();

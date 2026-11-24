@@ -2,9 +2,9 @@
 extern u32 Unit_TestFlag(u32, u32);
 extern void func_02064f50(u32, u32, u32);
 extern s32 func_020bb9e0(u32, u32, u32 *, u32);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u32 func_02062228(u32, u32);
-extern u32 func_020b5424(u32, u32);
+extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern void func_020475bc(s32, s32);
 void func_02064dcc(u32 a, s32 b, s32 c)
 {
@@ -22,7 +22,7 @@ void func_02064dcc(u32 a, s32 b, s32 c)
     goto cond;
 body:
     {
-        u32 flag = (func_020b4e18(buf[i], 8) & 2) != 0 ? 1 : 0;
+        u32 flag = (Unit_GetProperty(buf[i], 8) & 2) != 0 ? 1 : 0;
         if (flag != 0) {
             if (func_02062228(a, buf[i]) == 0) {
                 found = buf[i];
@@ -43,7 +43,7 @@ done:
         func_02064f50(a, b, c);
         return;
     }
-    dx = (s8)((s8)func_020b5424(found, 0x2e) - (s8)b);
-    dy = (s8)((s8)func_020b5424(found, 0x2f) - (s8)c);
+    dx = (s8)((s8)Unit_GetBattleSlotProperty(found, 0x2e) - (s8)b);
+    dy = (s8)((s8)Unit_GetBattleSlotProperty(found, 0x2f) - (s8)c);
     func_020475bc(dx, dy);
 }

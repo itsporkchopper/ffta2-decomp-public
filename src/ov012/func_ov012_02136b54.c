@@ -31,7 +31,7 @@ typedef struct {
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca7b4(void *, u32, u32, u32);
+extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern s32 func_020ca90c(void *, u32, u32);
 extern void func_020ca4bc(void);
 extern void func_020b2844(A *, u32, s32);
@@ -55,7 +55,7 @@ void func_ov012_02136b54(O *o)
     keys = Pad_GetPressed();
     if (func_020ca450() & 4) {
         if (Touch_GetPos(&x, &y) != 0) {
-            r4 = func_020ca7b4(o->f98, x, y, 4);
+            r4 = HitRects_FindAt(o->f98, x, y, 4);
             r0 = func_020ca90c(o->f98, x, y);
             if (r4 != -1 && r0 == 0) {
                 switch (r4) {

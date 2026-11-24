@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_020a0788(void);
-extern void func_020cb068(u32 a);
+extern void AbilityData_GetRecord(u32 a);
 extern void func_020727a0(u32 a, u32 b, u32 c);
 extern void func_0206d8f4(u32 a);
 extern u32 func_0205ea6c(u32 a, u32 b);
@@ -28,7 +28,7 @@ u32 func_0207413c(O *out, u8 *b, u32 c, P *d, u32 *e, S *src, u8 f, u8 g, u32 h)
     u32 flag;
 
     tk = func_020a0788();
-    func_020cb068((u16)*e);
+    AbilityData_GetRecord((u16)*e);
     *(u32 *)(b + 0xc930) &= ~1;
     flag = ((W *)(b + 0xc000))->f930 != 0;
 

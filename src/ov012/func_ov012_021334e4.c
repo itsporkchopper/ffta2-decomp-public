@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_020b1888(u8 *, s32);
+extern u8 *UiElement_FindById(u8 *, s32);
 extern void func_020b0458(u8 *, s32);
 extern u32 Msg_GetString(u32, s32, s32);
 extern u32 func_0204b328(u32);
@@ -11,11 +11,11 @@ void func_ov012_021334e4(u8 *self) {
     u8 *a, *b, *c;
     u32 x, y;
     if (p == 0) return;
-    a = func_020b1888(p + 0x24, 0xc);
+    a = UiElement_FindById(p + 0x24, 0xc);
     *(u32 *)(a + 8) &= ~0x400000;
-    b = func_020b1888(p + 0x24, 0xd);
+    b = UiElement_FindById(p + 0x24, 0xd);
     *(u32 *)(b + 8) &= ~0x400000;
-    c = func_020b1888(p + 0x24, 0xe);
+    c = UiElement_FindById(p + 0x24, 0xe);
     *(u32 *)(c + 8) &= ~0x400000;
     func_020b0458(a, 8);
     func_020b0458(b, 8);

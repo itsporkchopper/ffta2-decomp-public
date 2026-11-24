@@ -33,8 +33,8 @@ extern u32 func_0208abd0(void);
 extern u32 func_020bb9e0(u32, u32, u32 *, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern u32 func_020b4e18(u32, s32);
-extern u8 func_020b5424(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
+extern u8 Unit_GetBattleSlotProperty(u32, s32);
 extern void func_0208a780(void *, void *, s32, s32, s32 (*)(void *, void *));
 extern s32 func_ov011_0213d448(void *, void *);
 
@@ -49,7 +49,7 @@ static inline void *alloc(s32 sz) {
 }
 
 static inline BOOL chk(u32 r, s32 n, u32 m) {
-    return (func_020b4e18(r, n) & m) != 0;
+    return (Unit_GetProperty(r, n) & m) != 0;
 }
 
 #define FIRSTCOPY(L, src, n) \
@@ -142,8 +142,8 @@ final_body:
     {
         self->item[i] = p;
         p->w0 = work.list[i];
-        p->b6e = func_020b5424(p->w0, 0x2e);
-        p->b6f = func_020b5424(p->w0, 0x2f);
+        p->b6e = Unit_GetBattleSlotProperty(p->w0, 0x2e);
+        p->b6f = Unit_GetBattleSlotProperty(p->w0, 0x2f);
         if (cur == work.list[i]) {
             self->w70 = p;
             self->w6c = p;

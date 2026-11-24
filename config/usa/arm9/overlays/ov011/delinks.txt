@@ -64,7 +64,7 @@ src/ov011/func_ov011_02133f78.c:
     complete
     .text       start:0x02133f78 end:0x021345dc
 
-src/ov011/func_ov011_021345dc.c:
+src/ov011/PartyMenu_GetSelectedEntry.c:
     complete
     .text       start:0x021345dc end:0x021345f4
 

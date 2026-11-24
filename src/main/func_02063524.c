@@ -1,10 +1,10 @@
 #include "types.h"
 extern s32 func_0205e9f4(u32 o, s32 k);
-extern u32 func_020b4e18(u32 o, s32 k);
-extern u32 func_020b5278(u32 p, s32 k);
+extern u32 Unit_GetProperty(u32 o, s32 k);
+extern u32 BattleSlot_GetProperty(u32 p, s32 k);
 static inline BOOL fl(u32 o)
 {
-    return (func_020b5278(func_020b4e18(o, 1), 0x38) & 0x8000) != 0;
+    return (BattleSlot_GetProperty(Unit_GetProperty(o, 1), 0x38) & 0x8000) != 0;
 }
 BOOL func_02063524(u32 o)
 {

@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
-extern u32 func_020b5424(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 abs(s32 a);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -17,15 +17,15 @@ BOOL func_02066b44(u32 a)
     u32 o;
     self = a;
     n = func_020bb9e0(5, 0, list, 12);
-    x = (u8)func_020b5424(self, 0x2e);
-    y = (u8)func_020b5424(self, 0x2f);
+    x = (u8)Unit_GetBattleSlotProperty(self, 0x2e);
+    y = (u8)Unit_GetBattleSlotProperty(self, 0x2f);
     i = 0;
     goto cond;
 body:
     o = list[i];
     if (o != self) {
-        ox = (u8)func_020b5424(o, 0x2e);
-        oy = (u8)func_020b5424(o, 0x2f);
+        ox = (u8)Unit_GetBattleSlotProperty(o, 0x2e);
+        oy = (u8)Unit_GetBattleSlotProperty(o, 0x2f);
         ox = abs(ox - x);
         oy = abs(oy - y);
         if (ox + oy <= 1)

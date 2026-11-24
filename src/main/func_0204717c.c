@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p0[0xb]; u8 b; } S;
 extern void *__alloca(u32 n);
-extern S *func_020cb068(s32 c);
+extern S *AbilityData_GetRecord(s32 c);
 extern void func_0206dfac(s32 a, s16 *v);
 extern s32 func_020c37a8(s32 a, s32 b);
 extern s32 func_020456c8(s32 c);
@@ -18,7 +18,7 @@ void func_0204717c(s16 *out, s32 a, u8 b, s32 c, u16 e, s8 f, s8 g)
     u8 ya, xa;
     s32 n, i, sx, sy, sz;
     s32 sv = b;
-    buf = (u8 *)func_020cb068(c);
+    buf = (u8 *)AbilityData_GetRecord(c);
     func_0206dfac(a, v);
     out[0] = v[0] - 0x80;
     out[1] = v[1] - 0x60;

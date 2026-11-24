@@ -1,12 +1,12 @@
 #include "types.h"
 
 extern u8 *func_020bca94(void);
-extern u32 func_020b5278(void *r, s32 id);
-extern u32 func_020b4e18(void *w, s32 id);
+extern u32 BattleSlot_GetProperty(void *r, s32 id);
+extern u32 Unit_GetProperty(void *w, s32 id);
 
 static inline BOOL isz(void *r)
 {
-    return func_020b4e18(r, 6) == 0;
+    return Unit_GetProperty(r, 6) == 0;
 }
 
 u8 *func_020b57c4(s32 id)
@@ -21,9 +21,9 @@ u8 *func_020b57c4(s32 id)
     i = 0;
     goto cond;
 body:
-    r = (void *)func_020b5278(p, 0x4a);
+    r = (void *)BattleSlot_GetProperty(p, 0x4a);
     if (!isz(r)) {
-        if (id == func_020b4e18(r, 3)) {
+        if (id == Unit_GetProperty(r, 3)) {
             return p;
         }
     }

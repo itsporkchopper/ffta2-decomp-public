@@ -6,7 +6,7 @@ extern T data_0211b494[];
 extern const u8 data_0211b70c[];
 extern s16 data_02114774[];
 extern s32 _s32_div_f(s32 a, s32 b);
-extern u8 *func_020b1888(void *a, s32 b);
+extern u8 *UiElement_FindById(void *a, s32 b);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void func_020ff910(O *op)
@@ -43,10 +43,10 @@ body:
     }
     v = (data_02114774[((s32)u >> 4) * 2] * 4) / 0x1000;
     if (h > 0) {
-        r = func_020b1888(o->b24, t->h4);
+        r = UiElement_FindById(o->b24, t->h4);
         v = -v;
     } else {
-        r = func_020b1888(o->b24, t->h6);
+        r = UiElement_FindById(o->b24, t->h6);
     }
     *(s16 *)(r + 0xe) = e->b1 + v;
     if (++e->b3 >= n) {

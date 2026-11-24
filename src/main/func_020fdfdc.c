@@ -39,14 +39,14 @@ typedef struct {
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020bb9e0(s32 a, s32 b, void *c, s32 d);
 extern u32 func_020fc1b4(u32 a, u32 b, u32 c, s32 d);
-extern Cd *func_020b4e18(void *o, u32 a);
+extern Cd *Unit_GetProperty(void *o, u32 a);
 extern u16 func_020fc23c(u32 a, void *b);
-extern s32 func_020d0c50(u32 a);
-extern void func_020d0c78(u32 a, u32 b);
+extern s32 SaveData_GetByteVariable(u32 a);
+extern void SaveData_SetByteVariable(u32 a, u32 b);
 extern Q *func_020fdfb0(St *s);
 static inline BOOL fl8(u32 id)
 {
-    return ((u32)func_020b4e18((void *)id, 8) & 0x800) != 0;
+    return ((u32)Unit_GetProperty((void *)id, 8) & 0x800) != 0;
 }
 void func_020fdfdc(O *o)
 {
@@ -79,14 +79,14 @@ b1:
     p->fc.b1 = o->f8c.b0;
     p->f10 = o->fac;
     p->b7 = func_020fc1b4(o->b85, id, o->b84, o->f8c.b0);
-    c = func_020b4e18((void *)id, 1);
+    c = Unit_GetProperty((void *)id, 1);
     if (c != 0) {
         p->h8 = func_020fc23c(p->b7, c);
         c->b1c = 0;
         c->bc = 0;
     }
     if (fl8(id) && (x = ((Id *)id)->b4) != 0) {
-        p->h8 = p->h8 + func_020d0c50((u16)(x + 0x194));
+        p->h8 = p->h8 + SaveData_GetByteVariable((u16)(x + 0x194));
     }
     j = 0;
     goto c2;
@@ -106,7 +106,7 @@ c1:
     k = 0x195;
     goto c3;
 b3:
-    func_020d0c78((u16)k, 0);
+    SaveData_SetByteVariable((u16)k, 0);
     k++;
 c3:
     if (k <= 0x195 + 0x11) goto b3;

@@ -2,13 +2,13 @@
 
 typedef struct { u8 pad[0xa]; u16 h; } O;
 extern u8 *func_020bca94(void);
-extern O *func_020b5278(void *, s32);
-extern u32 func_020b4e18(void *, s32);
+extern O *BattleSlot_GetProperty(void *, s32);
+extern u32 Unit_GetProperty(void *, s32);
 
-static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
-static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
-static inline BOOL t1(void *o) { return (func_020b4e18(o, 8) & 1) != 0; }
-static inline BOOL t4(void *o) { return (func_020b4e18(o, 8) & 4) != 0; }
+static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
+static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
+static inline BOOL t1(void *o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
+static inline BOOL t4(void *o) { return (Unit_GetProperty(o, 8) & 4) != 0; }
 
 void func_0209790c(void)
 {
@@ -22,7 +22,7 @@ void func_0209790c(void)
     goto cond;
 body:
     {
-        o = func_020b5278(p, 0x4a);
+        o = BattleSlot_GetProperty(p, 0x4a);
         if (z6(o)) goto next;
         if (t20(o)) goto next;
         a = 0;

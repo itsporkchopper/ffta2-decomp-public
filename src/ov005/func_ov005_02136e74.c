@@ -9,8 +9,8 @@ extern X data_021318ad[];
 extern X data_021318ae[];
 extern X data_021318af[];
 extern u32 data_02131cd8;
-extern G *data_ov005_02138dc0;
-extern s32 func_020d0c50(s32);
+extern G *gAuctionSub;
+extern s32 SaveData_GetByteVariable(s32);
 extern void func_ov005_02136c38(s32, u8 *, u8 *, u8 *, u8 *);
 extern B *func_020e89a0(void);
 extern E *func_020cb7a8(s32);
@@ -34,7 +34,7 @@ b1:
     i++;
 c1:
     if (i < 6) goto b1;
-    i = func_020d0c50(0x16);
+    i = SaveData_GetByteVariable(0x16);
     func_ov005_02136c38(i, &a, &b, &c, &d);
     i = 0;
     goto c2;
@@ -51,5 +51,5 @@ c2:
     if (p->f6) data_021318ac[0].b++;
     if (p->f7) data_021318ac[0].c++;
     if (p->f8) data_021318ac[0].d++;
-    data_02131cd8 = func_020cb7a8(data_ov005_02138dc0->idx)->w4;
+    data_02131cd8 = func_020cb7a8(gAuctionSub->idx)->w4;
 }

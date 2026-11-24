@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_02090140(u8 *w, u8 *h);
-extern s32 func_020b5424(s32 a, s32 b);
+extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 func_02090384(void *buf, s32 x, s32 y);
 extern s32 func_020428e0(s32 h, void *buf);
 extern s32 func_02065fb4(s32 h);
@@ -25,7 +25,7 @@ s32 func_020449c0(u8 *out, s32 a, s32 x, s32 y, s8 dx, s8 dy, s32 range, s32 thr
     s32 q;
     s32 lang;
     func_02090140(&sz[1], &sz[0]);
-    h = func_020b5424(a, 0x45);
+    h = Unit_GetBattleSlotProperty(a, 0x45);
     if (func_02090384(cell, (u8)x, (u8)y) == 0) return n;
     lang = ang;
     if (lang < 0) lang = func_020428e0(h, cell);

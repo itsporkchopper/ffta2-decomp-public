@@ -2,7 +2,7 @@
 
 typedef struct C { u8 pad[0xc]; void (*cb)(s32); } C;
 typedef struct G { u8 pad[0x34]; void *h; } G;
-extern G *data_ov005_02138dc0;
+extern G *gAuctionSub;
 extern s32 func_ov005_02136934(void);
 extern void *func_ov005_021344ec(G *, s32, s32);
 extern s32 Obj_GetStateById(void *);
@@ -21,9 +21,9 @@ s32 func_ov005_021369cc(C *c, s32 a)
     u32 r;
     s32 n = 0;
     void *p;
-    data_ov005_02138dc0->h = func_ov005_021344ec(data_ov005_02138dc0, func_ov005_02136934(), 1);
+    gAuctionSub->h = func_ov005_021344ec(gAuctionSub, func_ov005_02136934(), 1);
 w1:
-    if (Obj_GetStateById(data_ov005_02138dc0->h) != 3) {
+    if (Obj_GetStateById(gAuctionSub->h) != 3) {
         c->cb(1);
         goto w1;
     }

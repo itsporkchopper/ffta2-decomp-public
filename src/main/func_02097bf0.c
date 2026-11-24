@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern u32 func_020b4e18(void *, s32);
-extern u32 func_020b5278(void *, s32);
+extern u32 Unit_GetProperty(void *, s32);
+extern u32 BattleSlot_GetProperty(void *, s32);
 extern s32 func_020455fc(void *, s32, s32, s32, s32, s32, s32);
 extern void func_020bccc8(s32, s32, s32);
 
-static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
-static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
-static inline BOOL t1000(void *o) { return (func_020b4e18(o, 8) & 0x1000) != 0; }
+static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
+static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
+static inline BOOL t1000(void *o) { return (Unit_GetProperty(o, 8) & 0x1000) != 0; }
 
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
@@ -25,10 +25,10 @@ void func_02097bf0(void *a)
         if (t1000(a)) fl = 1;
     }
     if (fl == 0) return;
-    m = func_020b4e18(a, 1);
+    m = Unit_GetProperty(a, 1);
     if (m == 0) return;
-    x = func_020b5278((void *)m, 0x2e);
-    y = func_020b5278((void *)m, 0x2f);
+    x = BattleSlot_GetProperty((void *)m, 0x2e);
+    y = BattleSlot_GetProperty((void *)m, 0x2f);
     sy = (s8)y;
     sx = (s8)x;
     m = x - 1;

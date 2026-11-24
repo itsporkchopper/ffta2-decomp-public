@@ -34,9 +34,9 @@ extern u8 data_ov007_021422e4[];
 extern u8 data_ov007_021422f4[];
 extern u32 func_ov007_02135ba8(u32 sel, void *a, u32 b);
 extern u32 func_020e501c(void *a, u32 b, void *c);
-extern void func_020b278c(S *a, u32 b, u32 c, u32 d, u32 e);
+extern void UiObj_SetRect(S *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Stub_ReturnZero(S *a, u32 b);
-extern void func_020b25c8(S *a);
+extern void UiObj_ShowTree(S *a);
 extern void func_020e5560(u32 a);
 extern u32 func_ov007_02135928(S *a, u32 b, u32 c);
 extern u32 func_ov007_02135a68(S *a, u32 b, u32 c);
@@ -44,10 +44,10 @@ extern s32 func_020e5490(u32 a);
 extern void func_020e552c(u32 a);
 extern void func_020e0b90(u32 a);
 extern u32 func_020e5574(u32 a);
-extern void func_020b2658(S *a);
+extern void UiObj_HideTree(S *a);
 extern void func_020e605c(u32 a, u32 b);
-extern void func_020b1fdc(S *a);
-extern void func_020e50b8(u32 a);
+extern void UiObj_Destroy(S *a);
+extern void ResourceLoad_RequestDestroy(u32 a);
 
 u32 func_ov007_02135bf0(S *a, M *m)
 {
@@ -81,11 +81,11 @@ u32 func_ov007_02135bf0(S *a, M *m)
         }
         a->b85 = func_ov007_02135ba8(a->b84, a->arr, sz);
         a->dc = func_020e501c(tbl, cnt, a);
-        func_020b278c(a, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
         break;
     }
     case 7:
-        func_020b25c8(a);
+        UiObj_ShowTree(a);
         break;
     case 3: {
         u32 v;
@@ -146,7 +146,7 @@ u32 func_ov007_02135bf0(S *a, M *m)
             }
             if (a->d0 == 0 && a->d4 == 0) {
                 a->d8 = 0;
-                func_020b2658(a);
+                UiObj_HideTree(a);
             }
         }
         break;
@@ -191,7 +191,7 @@ u32 func_ov007_02135bf0(S *a, M *m)
     case 6:
         a->b3 = 1;
         if (a->b4) {
-            func_020b1fdc(a);
+            UiObj_Destroy(a);
             a->b4 = 0;
         }
         break;
@@ -205,7 +205,7 @@ u32 func_ov007_02135bf0(S *a, M *m)
             func_020e5560(a->d4);
             a->d4 = 0;
         }
-        func_020e50b8(a->dc);
+        ResourceLoad_RequestDestroy(a->dc);
         break;
     default:
         return Stub_ReturnZero(a, 0);

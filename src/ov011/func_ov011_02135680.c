@@ -17,7 +17,7 @@ typedef struct {
 
 extern s32 func_020f1bb8(void);
 extern G *func_020a0c74(void);
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 extern s32 func_020f1a50(s32);
@@ -35,7 +35,7 @@ s32 func_ov011_02135680(Self *self) {
     if (!func_020a0c74()->f2) {
         return 1;
     }
-    obj = func_ov011_021345dc(self);
+    obj = PartyMenu_GetSelectedEntry(self);
     if (obj == 0) {
         return 0;
     }

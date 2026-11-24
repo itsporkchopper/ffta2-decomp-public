@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 func_020b4e18(u32 o, s32 k);
+extern u32 Unit_GetProperty(u32 o, s32 k);
 BOOL func_020634a4(u32 o)
 {
-    return func_020b4e18(o, 0x29) == 0x369;
+    return Unit_GetProperty(o, 0x29) == 0x369;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-extern u8 *func_020cb068(s32 a);
+extern u8 *AbilityData_GetRecord(s32 a);
 extern void func_0206e018(s32 a, u8 *b, u8 *c);
 extern s32 func_0205ea6c(s32 a, s32 b);
 extern s32 func_02046b68(void *buf, s32 o, s32 x, s32 y, s32 fl);
@@ -9,7 +9,7 @@ extern s32 func_02045f50(void *buf, s32 o, s32 v, s32 w, s32 one, u8 x, u8 y, s8
 extern void *Mem_AllocHeap5(s32 n);
 extern void *func_0205d784(void *a, u32 b, u32 c);
 extern s32 UnitActor_GetUnit(void *a);
-extern s32 func_020b4e18(s32 a, s32 b);
+extern s32 Unit_GetProperty(s32 a, s32 b);
 extern s32 func_02045c74(s32 o, u32 w, s32 v);
 extern s32 func_02072774(s32 *a, s32 n, s32 v);
 extern s32 func_02071c1c(void *g, u32 w, s32 o, s32 t);
@@ -18,7 +18,7 @@ typedef struct { u32 pad : 1; u32 b1 : 1; } Fl;
 typedef struct { u8 pad[0x20]; Fl f20; } Inf;
 static inline s32 chk(s32 v)
 {
-    return (func_020b4e18(v, 8) & 0x20) != 0;
+    return (Unit_GetProperty(v, 8) & 0x20) != 0;
 }
 s32 func_02072804(s32 *out, u8 *g, s32 obj, void *cmp, u32 *wp, s8 h, s8 k, s32 fl)
 {
@@ -31,7 +31,7 @@ s32 func_02072804(s32 *out, u8 *g, s32 obj, void *cmp, u32 *wp, s8 h, s8 k, s32 
     s32 cnt;
     s32 t;
     Inf *info;
-    info = (Inf *)func_020cb068(*wp);
+    info = (Inf *)AbilityData_GetRecord(*wp);
     func_0206e018(obj, &x, &y);
     v24 = func_0205ea6c(obj, 0);
     if (fl != 0) {

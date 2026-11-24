@@ -4,7 +4,7 @@ typedef struct B { u8 pad[0x9f]; u8 x : 3; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; u8 f
 typedef struct P { u8 pad[0x9e]; s16 s9e; u8 p1[2]; s16 sa2; s16 sa4; s16 sa6; s16 sa8; } P;
 typedef struct O { u8 pad[0x7c]; P *p; } O;
 extern B *func_020e89a0(void);
-extern void *func_020b1888(void *, s32);
+extern void *UiElement_FindById(void *, s32);
 extern void *Msg_GetString(u16, s32, s32 *);
 extern void func_020b02dc(void *, void *, s32);
 extern void *func_0204b328(void *);
@@ -45,9 +45,9 @@ void func_ov005_02137504(O *o)
         if (b->g0) r4 = 0xac3d; else r4 = 0xac43;
         break;
     }
-    w[0] = func_020b1888((u8 *)o + 0x24, 0x16);
-    w[1] = func_020b1888((u8 *)o + 0x24, 0x17);
-    w[2] = func_020b1888((u8 *)o + 0x24, 0x18);
+    w[0] = UiElement_FindById((u8 *)o + 0x24, 0x16);
+    w[1] = UiElement_FindById((u8 *)o + 0x24, 0x17);
+    w[2] = UiElement_FindById((u8 *)o + 0x24, 0x18);
     h = Msg_GetString(r4, 0, &out);
     i = 0;
     goto c;

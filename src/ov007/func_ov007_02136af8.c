@@ -55,7 +55,7 @@ extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
 extern u32 func_ov007_02135614(void);
 extern R *func_020b1084(void *p, u32 a, u32 b, void *o);
-extern void func_020b278c(O *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 func_ov007_021369cc(O *o, B **out);
 extern void func_020ca704(void *p);
 extern u8 func_ov007_021361a4(u32 m, u32 i);
@@ -64,11 +64,11 @@ extern s32 func_02085498(u32 id, u32 v);
 extern void func_020ca730(void *p, Rc *r, u32 n);
 extern void func_ov007_02136a64(O *o, u32 idx);
 extern void func_020b2574(O *o, T *t);
-extern void func_020b25c8(O *o);
-extern void func_020ca9bc(void *p);
-extern void func_020b2658(O *o);
-extern void func_020caa18(void *p);
-extern void func_020b1fdc(O *o);
+extern void UiObj_ShowTree(O *o);
+extern void HitRects_Register(void *p);
+extern void UiObj_HideTree(O *o);
+extern void HitRects_Unregister(void *p);
+extern void UiObj_Destroy(O *o);
 extern u32 Stub_ReturnZero(O *o, u32 a);
 
 u32 func_ov007_02136af8(O *o, M *m)
@@ -104,7 +104,7 @@ u32 func_ov007_02136af8(O *o, M *m)
         } else {
             r = func_020b1084((u8 *)o + 0x24, id, 9, o);
         }
-        func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
+        UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         *(u32 *)((u8 *)o + 0x80) = 0;
         o->b1c8 = arg[0];
         n = func_ov007_021369cc(o, arr);
@@ -135,25 +135,25 @@ c2:
         func_ov007_02136a64(o, arg[1]);
         tmp = data_ov007_021425da;
         func_020b2574(o, &tmp);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     case 5:
-        func_020ca9bc(o->sub);
+        HitRects_Register(o->sub);
         o->f0 = 1;
         break;
     case 8:
         if (o->f1) {
-            func_020b2658(o);
+            UiObj_HideTree(o);
             o->f1 = 0;
         }
         break;
     case 4:
-        func_020caa18(o->sub);
+        HitRects_Unregister(o->sub);
         break;
     case 6:
         o->f3 = 1;
         if (o->f4) {
-            func_020b1fdc(o);
+            UiObj_Destroy(o);
         }
         break;
     default:

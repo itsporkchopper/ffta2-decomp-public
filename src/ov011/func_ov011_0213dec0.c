@@ -11,17 +11,17 @@ typedef struct {
 
 extern s32 func_0208ac10(void);
 extern void *func_02053ae0(void *, s32);
-extern u32 func_020b4e18(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
 extern void func_0205668c(void *, void *);
 extern void func_020566b0(void *, void *);
 
 #pragma opt_lifetimes off
 static inline BOOL chk(u32 r, s32 n, u32 m) {
-    return (func_020b4e18(r, n) & m) != 0;
+    return (Unit_GetProperty(r, n) & m) != 0;
 }
 
 static inline BOOL chk4(u32 r) {
-    return func_020b4e18(r, 4) != 0;
+    return Unit_GetProperty(r, 4) != 0;
 }
 
 void func_ov011_0213dec0(Self *self) {

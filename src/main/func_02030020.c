@@ -2,8 +2,8 @@
 #pragma opt_strength_reduction off
 
 extern void func_0202dc34(u8 *o, s32 t);
-extern void func_ov000_01fff638(u8 *p, s32 t);
-extern void func_ov000_01fff110(u8 *p, s32 t);
+extern void Curve_RelocateVectorTables(u8 *p, s32 t);
+extern void Curve_RelocateChannelTables(u8 *p, s32 t);
 extern s32 func_02036aac(s32 a, s32 b, s32 c);
 
 u8 *func_02030020(u8 *o, s32 t)
@@ -11,9 +11,9 @@ u8 *func_02030020(u8 *o, s32 t)
     u8 *p;
     s32 i;
     func_0202dc34(o, t);
-    func_ov000_01fff638(o + 0x27c, t);
-    func_ov000_01fff638(o + 0x2b0, t);
-    func_ov000_01fff110(o + 0x2e4, t);
+    Curve_RelocateVectorTables(o + 0x27c, t);
+    Curve_RelocateVectorTables(o + 0x2b0, t);
+    Curve_RelocateChannelTables(o + 0x2e4, t);
     i = 0;
     p = o + 0x2f4;
     goto c;

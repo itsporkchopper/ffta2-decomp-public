@@ -3,7 +3,7 @@
 extern void func_02061190(s32 *out, s32 a, s32 b, s32 c);
 extern s32 Unit_TestFlag(s32 a, s32 b);
 extern void Unit_SetFlag(s32 a, s32 b, s32 c);
-extern u8 *func_020b4e18(s32 a, s32 b);
+extern u8 *Unit_GetProperty(s32 a, s32 b);
 
 void func_02061370(s32 x)
 {
@@ -18,8 +18,8 @@ void func_02061370(s32 x)
         a = buf[0];
     }
     if (a == x) return;
-    h = *(s16 *)(func_020b4e18(a, 1) + 0x12);
-    p = func_020b4e18(x, 1);
+    h = *(s16 *)(Unit_GetProperty(a, 1) + 0x12);
+    p = Unit_GetProperty(x, 1);
     if (h > 100) *(s16 *)(p + 0x12) = h + 10;
     else *(s16 *)(p + 0x12) = 0x6e;
 }

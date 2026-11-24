@@ -21,8 +21,8 @@ static inline void G3_End(void) { REG(0x4000504) = 0; }
 extern u8 data_0211c390[];
 extern struct { u16 a; u16 b; } data_021299e0;
 extern const s16 data_02114774[8192];
-extern u8 *func_020a370c(void *p);
-extern u16 *func_020a38e8(u8 *p, s32 n);
+extern u8 *UiTexture_FindByName(void *p);
+extern u16 *UiTexture_GetRect(u8 *p, s32 n);
 extern s32 func_020a37dc(u8 *p, s32 n);
 
 typedef struct { u8 p0[0x10]; s16 f10; s16 f12; u16 f14; } O;
@@ -49,8 +49,8 @@ void func_0204f6c0(O *o, s32 a1, s32 a2)
     s32 tx;
     s32 ty;
 
-    g = func_020a370c(data_0211c390);
-    t = func_020a38e8(g, 2);
+    g = UiTexture_FindByName(data_0211c390);
+    t = UiTexture_GetRect(g, 2);
     x = (t ? t[0] : 0) << 12;
     y = (t ? t[1] : 0) << 12;
     z = (t ? t[2] : 0) << 12;

@@ -23,11 +23,11 @@ typedef struct O {
 } O;
 
 extern struct { s32 pad[8]; O *o; } data_02131644;
-extern E *func_020b1888(void *p, s32 n);
+extern E *UiElement_FindById(void *p, s32 n);
 extern void func_020afc78(E *e, s32 a, s32 b);
 extern void func_020b0b90(E *e, s32 a);
-extern void func_020b25c8(O *o);
-extern u8 *func_020a38e8(void *a, s32 b);
+extern void UiObj_ShowTree(O *o);
+extern u8 *UiTexture_GetRect(void *a, s32 b);
 
 #pragma opt_lifetimes off
 void func_020e035c(u8 v, s32 w)
@@ -44,9 +44,9 @@ void func_020e035c(u8 v, s32 w)
     data_02131644.o->f7d = v;
     data_02131644.o->f7e = w;
     if (v == 0xff) {
-        hs[0] = func_020b1888(data_02131644.o->sub, 7);
-        hs[1] = func_020b1888(data_02131644.o->sub, 8);
-        hs[2] = func_020b1888(data_02131644.o->sub, 9);
+        hs[0] = UiElement_FindById(data_02131644.o->sub, 7);
+        hs[1] = UiElement_FindById(data_02131644.o->sub, 8);
+        hs[2] = UiElement_FindById(data_02131644.o->sub, 9);
         i = 0;
         goto c0;
 b0:
@@ -59,9 +59,9 @@ c0:
     } else {
         if (v > 100) pct = 100;
         else pct = data_02131644.o->f7d;
-        func_020afc78(func_020b1888(data_02131644.o->sub, 6), 0, pct);
+        func_020afc78(UiElement_FindById(data_02131644.o->sub, 6), 0, pct);
     }
-    h = func_020b1888(data_02131644.o->sub, 3);
+    h = UiElement_FindById(data_02131644.o->sub, 3);
     if (pct == 0) {
         h->fl = 0;
     } else {
@@ -69,11 +69,11 @@ c0:
         x = (*(s16 *)(h->p0 + 0xc) * pct) / 100;
         if (x == 0 && pct > 0) x = 1;
         h->h10 = x;
-        *(s16 *)(func_020a38e8(h->f14, h->f1a) + 4) = x;
+        *(s16 *)(UiTexture_GetRect(h->f14, h->f1a) + 4) = x;
     }
-    hs[0] = func_020b1888(data_02131644.o->sub, 0xb);
-    hs[1] = func_020b1888(data_02131644.o->sub, 0xc);
-    hs[2] = func_020b1888(data_02131644.o->sub, 0xd);
+    hs[0] = UiElement_FindById(data_02131644.o->sub, 0xb);
+    hs[1] = UiElement_FindById(data_02131644.o->sub, 0xc);
+    hs[2] = UiElement_FindById(data_02131644.o->sub, 0xd);
     if (w == 10000) {
         i = 0;
         goto c1;
@@ -98,9 +98,9 @@ c2:
         w = (s16)w;
         x = 0x3e7;
         if (x >= w) x = w;
-        func_020afc78(func_020b1888(data_02131644.o->sub, 0xa), 0, x);
+        func_020afc78(UiElement_FindById(data_02131644.o->sub, 0xa), 0, x);
     }
-    h = func_020b1888(data_02131644.o->sub, 0xe);
+    h = UiElement_FindById(data_02131644.o->sub, 0xe);
     h->fl = (n != 0);
     if (n != 0) {
         if (w < 10) i = 2;
@@ -108,5 +108,5 @@ c2:
         else i = 0;
         h->h0c = hs[i]->h0c - data_02131644.o->h80;
     }
-    func_020b25c8(data_02131644.o);
+    UiObj_ShowTree(data_02131644.o);
 }

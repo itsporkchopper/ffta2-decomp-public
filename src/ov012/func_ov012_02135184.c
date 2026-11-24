@@ -18,7 +18,7 @@ typedef struct O {
 } O;
 
 extern E data_ov012_0213749c[];
-extern B *func_020b1888(void *, u32);
+extern B *UiElement_FindById(void *, u32);
 extern void func_020ca730(void *, Rc *, u32);
 
 #pragma opt_strength_reduction off
@@ -30,7 +30,7 @@ void func_ov012_02135184(O *o)
     goto cond;
 body:
     {
-        B *b = func_020b1888((u8 *)o + 0x24, data_ov012_0213749c[i].h[0]);
+        B *b = UiElement_FindById((u8 *)o + 0x24, data_ov012_0213749c[i].h[0]);
         rc.x0 = o->x + b->xc;
         rc.y0 = o->y + b->ye;
         rc.x1 = rc.x0 + b->w10;

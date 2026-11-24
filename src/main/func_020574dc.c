@@ -5,7 +5,7 @@ extern s8 data_02129a68[];
 extern s32 func_020917cc(void);
 extern void func_020917dc(s32 v);
 extern void func_02041dd0(s32 v);
-extern s32 func_ov013_021348bc(O *o);
+extern s32 Wireless_Main(O *o);
 extern void func_02041e10(void);
 void func_020574dc(O *o)
 {
@@ -20,7 +20,7 @@ void func_020574dc(O *o)
     }
     func_020917dc(2);
     func_02041dd0((s32)abs_0000000d);
-    data_02129a68[2] = func_ov013_021348bc(o);
+    data_02129a68[2] = Wireless_Main(o);
     data_02129a68[0] = 0;
     func_02041e10();
     for (;;) {

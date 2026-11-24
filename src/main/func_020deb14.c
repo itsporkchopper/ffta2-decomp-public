@@ -39,18 +39,18 @@ extern const u8 data_0211b0b0[];
 extern const u8 data_0211b0c0[];
 
 extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
-extern void *func_020b1888(void *p, s32 n);
-extern void func_020b0b7c(void *p, s32 v);
+extern void *UiElement_FindById(void *p, s32 n);
+extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void func_020b2574(Obj *o, const void *t);
-extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
+extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b27c4(Obj *o, s32 a);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
 extern void func_020de61c(Obj *o);
 extern void func_020dedb8(Obj *o, void *buf);
 extern void func_020ca704(void *p);
 extern void func_020ca730(void *p, void *q, s32 n);
-extern void func_020ca9bc(void *p);
-extern void func_020caa18(void *p);
+extern void HitRects_Register(void *p);
+extern void HitRects_Unregister(void *p);
 
 s32 func_020deb14(Obj *self, Msg *msg)
 {
@@ -82,7 +82,7 @@ s32 func_020deb14(Obj *self, Msg *msg)
         self->f88_17 = 1;
         func_020de61c(self);
         func_020b27c4(self, 0x5a);
-        func_020b278c(self, r->f4, r->f6, r->f8, r->fa);
+        UiObj_SetRect(self, r->f4, r->f6, r->f8, r->fa);
         break;
     case 3:
         if (self->f86 != 0) {
@@ -97,7 +97,7 @@ s32 func_020deb14(Obj *self, Msg *msg)
         func_020dedb8(self, buf);
         func_020ca704((u8 *)self + 0x8c);
         func_020ca730((u8 *)self + 0x8c, buf, 1);
-        func_020ca9bc((u8 *)self + 0x8c);
+        HitRects_Register((u8 *)self + 0x8c);
         self->f88_16 = 1;
         self->f80 = 2;
         break;
@@ -105,20 +105,20 @@ s32 func_020deb14(Obj *self, Msg *msg)
         if (self->f88_21 == 0) break;
         switch (self->f88_a) {
         case 1:
-            h = func_020b1888(self->f24, 0);
-            func_020b0b7c(h, 3);
-            h = func_020b1888(self->f24, 1);
-            func_020b0b7c(h, 3);
+            h = UiElement_FindById(self->f24, 0);
+            UiImage_SetPaletteIndex(h, 3);
+            h = UiElement_FindById(self->f24, 1);
+            UiImage_SetPaletteIndex(h, 3);
             self->f88_a = 2;
             self->f88_b = 0;
             break;
         case 2:
             self->f88_b = self->f88_b + 1;
             if (self->f88_b >= 4) {
-                h = func_020b1888(self->f24, 0);
-                func_020b0b7c(h, self->f87);
-                h = func_020b1888(self->f24, 1);
-                func_020b0b7c(h, self->f87);
+                h = UiElement_FindById(self->f24, 0);
+                UiImage_SetPaletteIndex(h, self->f87);
+                h = UiElement_FindById(self->f24, 1);
+                UiImage_SetPaletteIndex(h, self->f87);
                 self->f88_a = 0;
                 self->f88_b = 0;
             }
@@ -126,7 +126,7 @@ s32 func_020deb14(Obj *self, Msg *msg)
         }
         break;
     case 4:
-        func_020caa18((u8 *)self + 0x8c);
+        HitRects_Unregister((u8 *)self + 0x8c);
         self->f80 = 3;
         break;
     case 6:

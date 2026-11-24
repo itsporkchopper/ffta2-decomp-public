@@ -3,14 +3,14 @@
 typedef struct { u8 pad0[0x972]; s8 sel; u8 pad1[0x8d98-0x973]; s8 tbl[16]; } D;
 typedef struct { u8 *p; u32 b; D *d; } G;
 extern G gAuction;
-extern void func_020d0c50(s32);
+extern void SaveData_GetByteVariable(s32);
 extern void func_020e89b4(void);
 extern s32 func_020e8a70(void);
 extern void func_ov004_02136d24(s32, s32, s32, s32, s32);
 
 void func_ov004_0213cfc4(void)
 {
-    func_020d0c50(0x16);
+    SaveData_GetByteVariable(0x16);
     func_020e89b4();
     if (func_020e8a70() == 0) return;
     {

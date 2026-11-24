@@ -22,7 +22,7 @@ extern float func_020197cc(float a);
 extern void func_ov003_0213dd74(void);
 extern void func_ov003_02134d80(void);
 extern void func_020cab04(Self *, s32);
-extern void func_ov003_02132fc0(s32 x);
+extern void WorldMap_PlaySound(s32 x);
 extern void func_020cac64(s32 a);
 extern void func_ov003_0213b58c(Self *);
 extern void func_0201f578(s32, s32);
@@ -105,7 +105,7 @@ body:
                 func_020cab04(self, 0);
                 self->fn(0x78);
             }
-            if (cnt % 3 == 0) func_ov003_02132fc0(0x8005);
+            if (cnt % 3 == 0) WorldMap_PlaySound(0x8005);
             cnt++;
         }
     }

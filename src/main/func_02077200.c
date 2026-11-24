@@ -33,7 +33,7 @@ typedef struct {
 } O;
 
 extern s32 func_020621f8(u32 e);
-extern s32 func_020b5980(u32 e, s32 n);
+extern s32 Unit_TestFlagSafe(u32 e, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_02070acc(void *self, void *s);
 extern s32 func_02075604(void *self, s32 bit);
@@ -63,7 +63,7 @@ R *func_02077200(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_, u8 a5, u8 a6, u8 
     s32 bit;
     s32 s2;
     r8 = func_020621f8(a4->f38);
-    s2 = func_020b5980(a4->f38, 2);
+    s2 = Unit_TestFlagSafe(a4->f38, 2);
     rv1 = a3->bt;
     ent = a4->f38;
     h = a4->f1c;
@@ -85,7 +85,7 @@ R *func_02077200(void *self_, u32 a1, u32 a2_, P3 *a3, X *a4_, u8 a5, u8 a6, u8 
     s.h1 = h;
     bit = func_02070acc(self, &s);
     if (r8 == 0 && func_020621f8(a4->f38) != 0) ent = 1; else ent = 0;
-    if (s2 == 0 && func_020b5980(a4->f38, 2) != 0) s2 = 1; else s2 = 0;
+    if (s2 == 0 && Unit_TestFlagSafe(a4->f38, 2) != 0) s2 = 1; else s2 = 0;
     if (func_02075604(self, bit) != 0) {
         o = func_0207b8dc(a4, 1, 0);
         o->f10 = a4->f38;

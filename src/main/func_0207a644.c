@@ -5,7 +5,7 @@ typedef struct Ent {
     s32 key;
 } Ent;
 
-extern s32 func_020b5424(s32, s32);
+extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 abs(s32);
 extern void MATH_QSort(void *, s32, s32, void *, s32);
 extern s32 func_0207a624(void *, void *);
@@ -15,8 +15,8 @@ extern s32 func_0207a624(void *, void *);
 #pragma opt_loop_invariants off
 s32 func_0207a644(s32 *arr, s32 n, s32 id, s32 mode)
 {
-    u32 x0 = (u8)(s8)func_020b5424(id, 0x2e);
-    u32 y0 = (u8)(s8)func_020b5424(id, 0x2f);
+    u32 x0 = (u8)(s8)Unit_GetBattleSlotProperty(id, 0x2e);
+    u32 y0 = (u8)(s8)Unit_GetBattleSlotProperty(id, 0x2f);
     s32 i;
     s32 j;
     s32 m;
@@ -45,8 +45,8 @@ b3:
     if (arr[i] != 0) {
         u32 ex, ey;
         ent[m].id = arr[i];
-        ex = (u8)(s8)func_020b5424(arr[i], 0x2e);
-        ey = (u8)(s8)func_020b5424(arr[i], 0x2f);
+        ex = (u8)(s8)Unit_GetBattleSlotProperty(arr[i], 0x2e);
+        ey = (u8)(s8)Unit_GetBattleSlotProperty(arr[i], 0x2f);
         switch (mode) {
         case 0:
         case 2: {

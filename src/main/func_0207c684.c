@@ -5,7 +5,7 @@ typedef struct { u32 f0; u16 h4; } P;
 typedef struct { u8 pad0[8]; P *f8; void (*wait)(u32 n); } V;
 typedef struct { u8 pad0[0xc]; void (*wait)(u32 n); } W;
 
-extern u16 *func_020cb3bc(u32 a);
+extern u16 *ItemData_GetRecord(u32 a);
 extern s32 func_0205913c(void *buf, u32 a);
 extern s32 Array_ContainsS16(s16 *p, s32 n, s32 v);
 extern void func_020a2b0c(u32 a);
@@ -26,7 +26,7 @@ void func_0207c684(V *vv)
     v = vv;
     p = v->f8;
     r4 = p->f0;
-    switch (*func_020cb3bc(p->h4)) {
+    switch (*ItemData_GetRecord(p->h4)) {
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10:
         r10 = 0x47;
         break;

@@ -20,7 +20,7 @@ extern void func_02090140(u8 *a, u8 *b);
 extern B *func_02092664(u32 a, u32 b);
 extern u32 UnitActor_GetUnit(N *n);
 extern void func_020926cc(B *b, u32 a);
-extern u32 func_020b5424(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void func_0209277c(B *b);
 #pragma opt_lifetimes off
 void func_02067174(O *o, u32 arg)
@@ -67,8 +67,8 @@ b3:
         func_02090140(&pr[1], &pr[0]);
         n->c0 = func_02092664(pr[1], pr[0]);
         func_020926cc(n->c0, UnitActor_GetUnit(n));
-        n->c0->f12 = func_020b5424(UnitActor_GetUnit(n), 0x2e);
-        n->c0->f13 = func_020b5424(UnitActor_GetUnit(n), 0x2f);
+        n->c0->f12 = Unit_GetBattleSlotProperty(UnitActor_GetUnit(n), 0x2e);
+        n->c0->f13 = Unit_GetBattleSlotProperty(UnitActor_GetUnit(n), 0x2f);
         func_0209277c(n->c0);
     }
     n = n->next;

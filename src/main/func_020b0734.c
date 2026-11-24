@@ -64,7 +64,7 @@ typedef struct {
     u16 h2e;
 } W;
 
-extern X *func_020a38e8(A *a, u32 b);
+extern X *UiTexture_GetRect(A *a, u32 b);
 extern u32 func_020b060c(O *o);
 extern u32 func_020b05dc(O *o);
 extern u16 func_020a4e88(s32 a);
@@ -91,7 +91,7 @@ void func_020b0734(O *o, B *b, W *w)
     w->h22 = o->h12;
     w->h2c = o->h10;
     if (a != 0) {
-        X *x = func_020a38e8(a, o->b1a);
+        X *x = UiTexture_GetRect(a, o->b1a);
         u32 hh = x != 0 ? x->h0 : 0;
         u32 yy = x != 0 ? x->h2 : 0;
         u32 ww = x != 0 ? x->h4 : 0;

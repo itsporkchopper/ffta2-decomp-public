@@ -4,8 +4,8 @@ typedef struct { u16 f0; u16 fl : 1; u16 x : 2; u16 y : 5; u16 z : 8; u8 pad4[8]
 typedef struct { u8 pad[0x34]; u16 f34; u16 p36; u16 f38_; } Ent;
 typedef struct { u8 pad[0x38]; Ent *f38; } B;
 
-extern s32 func_020b4e18(Ent *e, s32 b);
-extern s32 func_020d0c50(s32 v);
+extern s32 Unit_GetProperty(Ent *e, s32 b);
+extern s32 SaveData_GetByteVariable(s32 v);
 extern s32 func_020b8664(Ent *e, u32 v);
 extern s32 func_020b5254(Ent *e);
 extern void func_02070478(void *q, s32 n, s32 x, const char *fmt, ...);
@@ -13,11 +13,11 @@ extern const char data_0211c8ec[];
 
 s32 func_020770c4(u8 *self, A *a, B *b, s32 c, s32 d)
 {
-    s32 r = func_020b4e18(b->f38, 0x1f);
+    s32 r = Unit_GetProperty(b->f38, 0x1f);
     if (*(u16 *)(self + 0xc400 + 0xb0) & 4) {
 
         s32 v;
-        if (func_020d0c50(0x171) == 0x22) v = b->f38->f38_ - 5;
+        if (SaveData_GetByteVariable(0x171) == 0x22) v = b->f38->f38_ - 5;
         else v = b->f38->f38_ - 10;
         if (v < 0) v = 0;
         b->f38->f38_ = v;

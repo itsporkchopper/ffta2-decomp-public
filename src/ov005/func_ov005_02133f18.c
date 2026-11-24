@@ -5,12 +5,12 @@ typedef struct { u16 h0; u16 pad[2]; u16 h6; } D;
 typedef struct { u8 pad[0x9c]; u8 f9c : 1; } Q;
 
 extern D data_ov005_02138d40;
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 
 extern Q *func_020e89a0(void);
 extern s32 func_020e88e8(s32);
 extern s32 func_ov005_021335f8(void);
-extern void func_020d0c50(u32);
+extern void SaveData_GetByteVariable(u32);
 extern s32 func_020e8ab8(void);
 
 s32 func_ov005_02133f18(void)
@@ -25,7 +25,7 @@ s32 func_ov005_02133f18(void)
     r = 1;
     q = func_020e89a0();
     for (;;) {
-        u8 *pp = (u8 *)q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5;
+        u8 *pp = (u8 *)q + *(s32 *)(gAuctionSub + 0x3e8) * 5;
         s8 c = *(s8 *)((u8 *)pp + 0x74 + i);
         i++;
         if (c == 0) {
@@ -52,7 +52,7 @@ s32 func_ov005_02133f18(void)
         return 1;
     }
     r = 0;
-    func_020d0c50(0x16);
+    SaveData_GetByteVariable(0x16);
     if (func_020e8ab8() != 0) {
         data_ov005_02138d40.h0 = 0xabfd;
         data_ov005_02138d40.h6 = 0xabfd + 0x15;

@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 *func_020bca88(void);
 extern s32 func_02061d90(u32 o);
-extern u8 *func_020b4e18(u32 o, s32 k);
+extern u8 *Unit_GetProperty(u32 o, s32 k);
 extern s32 func_0205d2f4(u32 a, u32 b, u32 c, u32 d, u32 e);
 u32 func_0205d6ec(u32 x, u32 y, s32 chk)
 {
@@ -11,7 +11,7 @@ u32 func_0205d6ec(u32 x, u32 y, s32 chk)
 body:
     if (t[i] != 0) {
         if (chk == 0 || func_02061d90(t[i]) != 0) {
-            u8 *p = func_020b4e18(t[i], 1);
+            u8 *p = Unit_GetProperty(t[i], 1);
             if (func_0205d2f4(t[i], p[8], p[9], x, y)) return t[i];
         }
     }

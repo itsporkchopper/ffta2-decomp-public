@@ -82,8 +82,8 @@ extern T data_ov012_021374ec;
 
 extern void func_020b18dc(void *, u32);
 extern P *func_020b1084(void *, u32, u32, void *);
-extern void func_020b278c(O *, s32, s32, u32, u32);
-extern u8 *func_020b1888(void *, u32);
+extern void UiObj_SetRect(O *, s32, s32, u32, u32);
+extern u8 *UiElement_FindById(void *, u32);
 extern void func_020b3790(C *, void *);
 extern void func_020b3be0(C *, u32, u32, u32);
 extern u8 func_020b3968(C *);
@@ -92,11 +92,11 @@ extern void func_ov012_0213467c(O *, u32);
 extern void func_ov012_021346a4(O *, u32);
 extern void func_ov012_021346e8(O *, s32, s32);
 extern void func_020b2574(O *, T *);
-extern void func_020b25c8(O *);
-extern void func_020b2658(O *);
-extern void func_020b1fdc(O *);
+extern void UiObj_ShowTree(O *);
+extern void UiObj_HideTree(O *);
+extern void UiObj_Destroy(O *);
 extern void func_020a2ae8(u32);
-extern void func_020b2800(u32, s32 *);
+extern void UiObj_CallHandler(u32, s32 *);
 extern s32 Stub_ReturnZero(O *, u32);
 extern void func_ov012_0213456c(void);
 
@@ -126,8 +126,8 @@ s32 func_ov012_02134924(O *o, M *m)
         o->wa0 = a->w10;
         if (o != 0) func_020b18dc(o->sub, 2);
         p = func_sel(o, a->wc);
-        func_020b278c(o, p->h4, p->h6, p->h8, p->ha);
-        o->child = (C *)((u32 *)func_020b1888(o->sub, 0))[5];
+        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
+        o->child = (C *)((u32 *)UiElement_FindById(o->sub, 0))[5];
         func_020b3790(o->child, func_ov012_0213456c);
         func_020b3be0(o->child, 0, 0, 0);
         if (o->child != 0) o->child->c4 |= 0x40;
@@ -144,7 +144,7 @@ s32 func_ov012_02134924(O *o, M *m)
         if (o != 0) o->g0 = 1;
         t = data_ov012_021374ec;
         func_020b2574(o, &t);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         if (o->child->p7c != 0) *(u32 *)(o->child->p7c + 0x70) = 0x4a38;
         break;
     case 5:
@@ -152,7 +152,7 @@ s32 func_ov012_02134924(O *o, M *m)
         break;
     case 8:
         if (o->f1) {
-            func_020b2658(o);
+            UiObj_HideTree(o);
             o->f1 = 0;
         }
         break;
@@ -169,7 +169,7 @@ s32 func_ov012_02134924(O *o, M *m)
             buf[0] = 0x13;
             buf[1] = 0;
             buf[2] = q | (r << 16);
-            func_020b2800(o->wa0, buf);
+            UiObj_CallHandler(o->wa0, buf);
             break;
         }
         case 0x8001: {
@@ -179,14 +179,14 @@ s32 func_ov012_02134924(O *o, M *m)
             r = v % dv;
             buf[0] = 0x12;
             buf[1] = q | (r << 16);
-            func_020b2800(o->wa0, buf);
+            UiObj_CallHandler(o->wa0, buf);
             break;
         }
         }
         break;
     case 6:
         o->f3 = 1;
-        if (o->f4) func_020b1fdc(o);
+        if (o->f4) UiObj_Destroy(o);
         break;
     default:
         return Stub_ReturnZero(o, 0);

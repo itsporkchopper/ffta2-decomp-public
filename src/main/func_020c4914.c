@@ -2,7 +2,7 @@
 
 typedef struct { u8 x, y, p2, p3, b, c, d; } P;
 
-extern s32 func_020b5424(u32 a, u32 b);
+extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 abs(s32 v);
 
 s32 func_020c4914(P *a, P *b, u32 mode, u32 *ctx)
@@ -47,8 +47,8 @@ s32 func_020c4914(P *a, P *b, u32 mode, u32 *ctx)
         if (a->d > b->d) return 1;
         break;
     case 8: {
-        s8 px = func_020b5424(*ctx, 0x2e);
-        s8 py = func_020b5424(*ctx, 0x2f);
+        s8 px = Unit_GetBattleSlotProperty(*ctx, 0x2e);
+        s8 py = Unit_GetBattleSlotProperty(*ctx, 0x2f);
         s32 da = abs(px - a->x) + abs(py - a->y);
         s32 db = abs(px - b->x) + abs(py - b->y);
         if (da < db) return -1;
@@ -56,8 +56,8 @@ s32 func_020c4914(P *a, P *b, u32 mode, u32 *ctx)
         break;
     }
     case 9: {
-        s8 px = func_020b5424(*ctx, 0x2e);
-        s8 py = func_020b5424(*ctx, 0x2f);
+        s8 px = Unit_GetBattleSlotProperty(*ctx, 0x2e);
+        s8 py = Unit_GetBattleSlotProperty(*ctx, 0x2f);
         s32 da = abs(px - a->x) + abs(py - a->y);
         s32 db = abs(px - b->x) + abs(py - b->y);
         if (da > db) return -1;

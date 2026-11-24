@@ -2,7 +2,7 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern s32 func_020e8ab8(s32);
@@ -21,7 +21,7 @@ void func_ov005_021349b4(s32 flag)
     u8 *q;
     s32 c;
     u8 *r;
-    g = data_ov005_02138dc0;
+    g = gAuctionSub;
     q = func_020e89a0();
     n = 0;
     buf = *(void **)(g + 0xcc);
@@ -29,7 +29,7 @@ void func_ov005_021349b4(s32 flag)
     i = n;
     goto cond;
 body:
-    r = q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5;
+    r = q + *(s32 *)(gAuctionSub + 0x3e8) * 5;
     c = *(s8 *)(r + 0x74 + i);
     if (c != 0) {
         pal = 8;

@@ -22,31 +22,31 @@ typedef struct {
 } Out;
 
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 func_020b4e18(void *w, s32 k);
-extern s32 func_020b5980(void *w, u32 v);
-extern s32 func_020b6140(void *w, s32 k);
+extern u32 Unit_GetProperty(void *w, s32 k);
+extern s32 Unit_TestFlagSafe(void *w, u32 v);
+extern s32 Unit_GetDataProperty(void *w, s32 k);
 extern s32 func_020b5110(void *w);
 extern s32 func_020bc1e8(void *w);
 extern s32 func_020b6b4c(s32 n, Out *out, void *w, Fl *f);
 
 static inline BOOL isz(void *r)
 {
-    return func_020b4e18(r, 6) == 0;
+    return Unit_GetProperty(r, 6) == 0;
 }
 
 static inline BOOL c20(void *w)
 {
-    return (func_020b4e18(w, 8) & 0x20) != 0;
+    return (Unit_GetProperty(w, 8) & 0x20) != 0;
 }
 
 static inline BOOL c1(void *w)
 {
-    return (func_020b4e18(w, 8) & 1) != 0;
+    return (Unit_GetProperty(w, 8) & 1) != 0;
 }
 
 static inline BOOL c4(void *w)
 {
-    return (func_020b4e18(w, 8) & 4) != 0;
+    return (Unit_GetProperty(w, 8) & 4) != 0;
 }
 
 #pragma opt_propagation off
@@ -66,7 +66,7 @@ u16 func_020b6f68(s32 n, Out *out, void *w, Fl *f)
     if (isz(w) || c20(w)) {
         return 0;
     }
-    v = func_020b5980(w, 0xa);
+    v = Unit_TestFlagSafe(w, 0xa);
     ok = 1;
     if (!c1(w)) {
         if (!c4(w)) {
@@ -76,13 +76,13 @@ u16 func_020b6f68(s32 n, Out *out, void *w, Fl *f)
     if (ok == 0) {
         ok = f->b25;
     }
-    if (func_020b6140(w, 0x8f) != 0) {
+    if (Unit_GetDataProperty(w, 0x8f) != 0) {
         ok = 0;
         v = ok;
     }
     if (ok != 0 || v != 0) {
         if (f->b24) {
-            if (func_020b5980(w, 0xb) == 0 && func_020b5980(w, 0x20) == 0) {
+            if (Unit_TestFlagSafe(w, 0xb) == 0 && Unit_TestFlagSafe(w, 0x20) == 0) {
                 out->h0 = 0x31f;
                 out->h2 = 0;
                 out->f1 = 1;
@@ -93,12 +93,12 @@ u16 func_020b6f68(s32 n, Out *out, void *w, Fl *f)
             }
         }
     }
-    t = func_020b4e18(w, 0xa);
+    t = Unit_GetProperty(w, 0xa);
     if (t != 0) {
         f->lo = t;
         cnt = cnt + (s16)func_020b6b4c((s16)(n - cnt), out + cnt, w, f);
     }
-    t = func_020b4e18(w, 0xb);
+    t = Unit_GetProperty(w, 0xb);
     if (t != 0) {
         if (f->b24 == 0 || func_020b5110(w) == 0) {
             f->lo = t;

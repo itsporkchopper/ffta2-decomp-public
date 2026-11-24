@@ -21,7 +21,7 @@ typedef struct {
 } Rec;
 
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 func_020b4e18(void *w, s32 k);
+extern u32 Unit_GetProperty(void *w, s32 k);
 extern Rec *func_020cb0ac(u32 id);
 extern s32 func_020b61b8(void *w, s32 id, s32 a, Fl *f, s32 *out);
 
@@ -36,7 +36,7 @@ u32 func_020b6924(u32 n, Out *out, void *w, Fl *f)
         MI_CpuFill8(out, 0, n << 3);
     }
     if (w != 0) {
-        sel = (u16)func_020b4e18(w, 0x28);
+        sel = (u16)Unit_GetProperty(w, 0x28);
     }
     id = 0x336;
     goto cond;

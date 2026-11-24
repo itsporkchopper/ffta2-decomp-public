@@ -9,20 +9,20 @@ extern void VEC_MultAdd(s32 k, V *a, V *b, V *r);
 extern u8 *Battle_GetContext(void);
 extern s32 func_0205d570(void *a, s32 x, s32 z);
 extern s32 func_02063414(s32 a, s32 b);
-extern u32 func_020b5424(s32 w, s32 id);
+extern u32 Unit_GetBattleSlotProperty(s32 w, s32 id);
 extern s32 func_0205d368(u8 *buf, s32 w, u32 a, u32 b);
 extern s32 func_02065d94(s32 w);
 extern s32 func_02065fb4(s32 w);
-extern u32 func_020b4e18(s32 w, s32 id);
+extern u32 Unit_GetProperty(s32 w, s32 id);
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern s16 func_0209235c(s32 a, s32 b);
 extern s32 VEC_Distance(V *a, V *b);
 extern void func_0204269c(s32 *o, s32 *a, s32 *b);
-extern s32 func_020b5980(s32 w, s32 id);
+extern s32 Unit_TestFlagSafe(s32 w, s32 id);
 
 static inline BOOL fl20(s32 w)
 {
-    return (func_020b4e18(w, 8) & 0x20) != 0;
+    return (Unit_GetProperty(w, 8) & 0x20) != 0;
 }
 
 #pragma opt_lifetimes off
@@ -81,8 +81,8 @@ loop:
     if (w == 0) goto after;
     {
         u32 q1, q2;
-        q1 = func_020b5424(w, 0x2e);
-        q2 = func_020b5424(w, 0x2f);
+        q1 = Unit_GetBattleSlotProperty(w, 0x2e);
+        q2 = Unit_GetBattleSlotProperty(w, 0x2f);
         n = func_0205d368(buf, w, q1 & 0xff, q2 & 0xff);
     }
     if (func_02065d94(w) != 0) {
@@ -99,8 +99,8 @@ loop:
     }
     {
         u32 q1, q2;
-        q1 = func_020b5424(w, 0x2e);
-        q2 = func_020b5424(w, 0x2f);
+        q1 = Unit_GetBattleSlotProperty(w, 0x2e);
+        q2 = Unit_GetBattleSlotProperty(w, 0x2f);
         func_02092234(&sa[2], &sa[1], &sa[0], q1 & 0xff, q2 & 0xff);
     }
     bound += sa[1] << 12;
@@ -125,7 +125,7 @@ after:
             *f = w;
             if (fl20(w)) *f = 0;
             if (h != 0) {
-                if (func_020b5980(w, 2) != 0) *f = 0;
+                if (Unit_TestFlagSafe(w, 2) != 0) *f = 0;
             }
             *e = P;
             return t;
@@ -174,7 +174,7 @@ c2:
         *f = w;
         if (fl20(w)) *f = 0;
         if (h != 0) {
-            if (func_020b5980(w, 2) != 0) *f = 0;
+            if (Unit_TestFlagSafe(w, 2) != 0) *f = 0;
         }
         *e = P;
         return t;
@@ -190,7 +190,7 @@ next:
     *f = b;
     if (fl20(b)) *f = 0;
     if (h != 0) {
-        if (func_020b5980(b, 2) != 0) *f = 0;
+        if (Unit_TestFlagSafe(b, 2) != 0) *f = 0;
     }
     *e = *d;
     return 0x1000;

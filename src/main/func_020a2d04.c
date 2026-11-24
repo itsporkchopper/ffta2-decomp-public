@@ -1,10 +1,10 @@
 #include "types.h"
 typedef struct { u8 pad[0x84]; } T;
-extern struct { T e[0x18]; s32 n; } data_0212f50c;
+extern struct { T e[0x18]; s32 n; } gUiTextureCache;
 extern void func_020a35a0(T *);
 void func_020a2d04(T *t) {
     s32 i;
-    T *p = data_0212f50c.e;
+    T *p = gUiTextureCache.e;
     if (t == 0) {
         return;
     }
@@ -18,5 +18,5 @@ cond:
     if (i < 0x18) goto body;
 done:
     func_020a35a0(t);
-    data_0212f50c.n--;
+    gUiTextureCache.n--;
 }

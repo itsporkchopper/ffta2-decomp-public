@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern s32 func_020b4e18(s32, s32);
+extern s32 Unit_GetProperty(s32, s32);
 extern void func_0206e018(s32, u8 *, u8 *);
 extern s32 func_020ba268(s32, s32);
-extern s32 func_020b5980(s32, s32);
+extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_020b5060(s32);
 extern s32 func_020b517c(s32, s32);
 extern s32 func_02063668(s32, s32);
@@ -13,12 +13,12 @@ typedef struct { u8 y, x; } XY;
 
 static inline BOOL zero6(s32 t)
 {
-    return func_020b4e18(t, 6) == 0;
+    return Unit_GetProperty(t, 6) == 0;
 }
 
 static inline BOOL bit8(s32 t, s32 m)
 {
-    return (func_020b4e18(t, 8) & m) != 0;
+    return (Unit_GetProperty(t, 8) & m) != 0;
 }
 
 s32 func_0209877c(s32 a, s32 b)
@@ -44,7 +44,7 @@ s32 func_0209877c(s32 a, s32 b)
         if (bit8(t, 2)) fl = 1;
     }
     if (fl != 0) fl = 1; else fl = 0;
-    if (!zero6(t) && func_020b5980(t, 3) != 0 && func_020b5060(t) != 0 && fl == 0
+    if (!zero6(t) && Unit_TestFlagSafe(t, 3) != 0 && func_020b5060(t) != 0 && fl == 0
         && func_020b517c(t, 2) == 0 && func_02063668(t, 0x34d) != 0) {
         if (func_020455fc(a, 0, 0x31f, p.x, p.y, (s8)x, (s8)y) != 0) return 1;
     }

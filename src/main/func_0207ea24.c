@@ -14,7 +14,7 @@ extern void func_0206dc30(void);
 extern V3 func_0204304c(void *buf, u32 a, float t);
 extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern void func_0206dc98(u32 a);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern s32 func_0207db8c(P *p, u32 id, u32 b, u32 c);
 
 void func_0207ea24(S *s) {
@@ -46,7 +46,7 @@ body:
     }
 cond:
     if (t < w.buf.lim) goto body;
-    id = func_020b4e18(x->f10, 2) & 0xff;
+    id = Unit_GetProperty(x->f10, 2) & 0xff;
     func_0207db8c(p, id, 0, 0);
     func_0206dc30();
     p->f28 &= ~4;

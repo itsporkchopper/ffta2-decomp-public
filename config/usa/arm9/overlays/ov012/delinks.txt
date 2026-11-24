@@ -40,7 +40,7 @@ src/ov012/func_ov012_021334e4.c:
     complete
     .text       start:0x021334e4 end:0x02133610
 
-src/ov012/func_ov012_02133764.c:
+src/ov012/CharaMake_StateStep.c:
     complete
     .text       start:0x02133764 end:0x02133b28
 
@@ -268,11 +268,11 @@ src/ov012/func_ov012_02136ddc.c:
     complete
     .text       start:0x02136ddc end:0x02136e48
 
-src/ov012/func_ov012_021373fc.c:
+src/ov012/NameEntry_Start.c:
     complete
     .text       start:0x021373fc end:0x02137440
 
-src/ov012/func_ov012_02137440.c:
+src/ov012/NameEntry_IsDone.c:
     complete
     .text       start:0x02137440 end:0x0213745c
 

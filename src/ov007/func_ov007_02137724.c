@@ -5,7 +5,7 @@
 typedef struct { u8 pad[0xe]; s16 y; } B2;
 typedef struct { u8 pad[0x12]; u16 w; } B1;
 
-extern void *func_020b1888(void *p, u32 i);
+extern void *UiElement_FindById(void *p, u32 i);
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *func_ov007_02135614(void);
@@ -54,8 +54,8 @@ void func_ov007_02137724(u8 *p)
     i = 0;
     goto c1;
 b1:
-    o1[i] = func_020b1888(p + 0x24, a[i]);
-    o2[i] = func_020b1888(p + 0x24, b[i]);
+    o1[i] = UiElement_FindById(p + 0x24, a[i]);
+    o2[i] = UiElement_FindById(p + 0x24, b[i]);
     i++;
 c1:
     if (i < 3) goto b1;

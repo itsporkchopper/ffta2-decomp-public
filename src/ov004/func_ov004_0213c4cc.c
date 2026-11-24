@@ -27,21 +27,21 @@ typedef struct {
 extern Glob gAuction;
 extern void func_020e8964(C *, s32);
 extern void Pad_ClearPressed(void);
-extern Obj *func_020b1cfc(s32, s32, void *, s32);
-extern void func_020b48f4(void *, s32);
+extern Obj *UiObj_Create(s32, s32, void *, s32);
+extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void func_ov004_0213bf1c(C *);
 extern void func_ov004_0213b74c(void);
 extern void func_ov004_0213b380(void);
 extern void func_020e0efc(s32, s32, s32);
 extern void func_020e0ac0(s32, s32, s32, s32);
-extern void func_020b274c(Obj *, s32);
+extern void UiObj_SetVisible(Obj *, s32);
 extern void func_020a2ae8(s32);
 extern void func_020e0bfc(s32, s32);
 extern s32 Pad_GetPressed(void);
 extern void func_020ca4ac(void);
 extern s32 func_020e0cc0(s32);
 extern void func_020e0b90(s32);
-extern void func_020b26d8(Obj *);
+extern void UiObj_RequestDestroy(Obj *);
 extern s32 func_020b204c(Obj *);
 extern u8 *SaveData_GetMainBlock(void);
 
@@ -75,15 +75,15 @@ c1:
     *(u8 *)(gAuction.g + 0xd60) = 0;
     k = 1;
     *(s32 *)(gAuction.g + 0x8ef0) = k;
-    r11 = func_020b1cfc(0, 0x1c4, func_ov004_0213b74c, 0);
-    func_020b48f4(r11->f7c, 0);
+    r11 = UiObj_Create(0, 0x1c4, func_ov004_0213b74c, 0);
+    UiObj_SetHitTestEnabled(r11->f7c, 0);
 w1:
     if (*(s8 *)(gAuction.g + 0xd60) == 0) {
         a->cb(k);
         goto w1;
     }
     func_ov004_0213bf1c(a);
-    r4 = func_020b1cfc(0, 0x1c4, func_ov004_0213b380, 0);
+    r4 = UiObj_Create(0, 0x1c4, func_ov004_0213b380, 0);
     flag = flag2 = *(s8 *)(gAuction.g + 0x8d9d);
     if (flag != 0) {
         func_020e0efc(0, 0, -0xac);
@@ -91,10 +91,10 @@ w1:
     }
     func_020e0efc(2, 0, 0xad);
     func_020e0ac0(1, 0x81, 0x23de, 0);
-    func_020b48f4(r4->f7c, 0);
-    func_020b274c(r4, 0);
+    UiObj_SetHitTestEnabled(r4->f7c, 0);
+    UiObj_SetVisible(r4, 0);
     if (flag2 == 0) {
-        func_020b48f4(r11->f7c, 1);
+        UiObj_SetHitTestEnabled(r11->f7c, 1);
     }
 loop:
     if (*(s8 *)(gAuction.g + 0xd61) != 0) {
@@ -103,9 +103,9 @@ loop:
     }
     if (flag != 0) {
         func_020a2ae8(0xc);
-        func_020b274c(r4, 1);
+        UiObj_SetVisible(r4, 1);
         func_020e0bfc(0x80, 0);
-        func_020b48f4(r4->f7c, 1);
+        UiObj_SetHitTestEnabled(r4->f7c, 1);
         *(s32 *)(gAuction.g + 0x8ef0) = 0;
         Pad_ClearPressed();
         for (;;) {
@@ -123,9 +123,9 @@ loop:
         }
         Pad_ClearPressed();
         *(s32 *)(gAuction.g + 0x8ef0) = 1;
-        func_020b48f4(r11->f7c, 1);
-        func_020b48f4(r4->f7c, 0);
-        func_020b274c(r4, 0);
+        UiObj_SetHitTestEnabled(r11->f7c, 1);
+        UiObj_SetHitTestEnabled(r4->f7c, 0);
+        UiObj_SetVisible(r4, 0);
         func_020e0bfc(0x80, 1);
         flag = 0;
     }
@@ -139,10 +139,10 @@ loop:
     }
     if (flag2 != 0 && (k & 0x400)) {
         func_020a2ae8(0xc);
-        func_020b274c(r4, 1);
+        UiObj_SetVisible(r4, 1);
         func_020e0bfc(0x80, 0);
-        func_020b48f4(r11->f7c, 0);
-        func_020b48f4(r4->f7c, 1);
+        UiObj_SetHitTestEnabled(r11->f7c, 0);
+        UiObj_SetHitTestEnabled(r4->f7c, 1);
         *(s32 *)(gAuction.g + 0x8ef0) = 0;
         Pad_ClearPressed();
         for (;;) {
@@ -160,9 +160,9 @@ loop:
         }
         Pad_ClearPressed();
         *(s32 *)(gAuction.g + 0x8ef0) = 1;
-        func_020b48f4(r11->f7c, 1);
-        func_020b48f4(r4->f7c, 0);
-        func_020b274c(r4, 0);
+        UiObj_SetHitTestEnabled(r11->f7c, 1);
+        UiObj_SetHitTestEnabled(r4->f7c, 0);
+        UiObj_SetVisible(r4, 0);
         func_020e0bfc(0x80, 1);
     }
     a->cb(1);
@@ -171,8 +171,8 @@ done:
     func_020e8964(a, 1);
     func_020e0b90(0x80);
     func_020e0b90(0x81);
-    func_020b26d8(r11);
-    func_020b26d8(r4);
+    UiObj_RequestDestroy(r11);
+    UiObj_RequestDestroy(r4);
     k = 1;
 w2:
     if (func_020b204c(r11) == 0) {

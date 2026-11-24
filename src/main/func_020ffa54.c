@@ -14,14 +14,14 @@ typedef struct { u16 h0; u16 pad; u32 f4; u32 f8; } I;
 extern u8 data_0211e668[];
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020e501c(void *a, s32 b, void *c);
-extern void func_020e50b8(u32 a);
+extern void ResourceLoad_RequestDestroy(u32 a);
 extern u32 func_020e5238(u32 a, s32 b);
 extern u32 func_020e524c(u32 a);
 extern void func_02042460(u32 a, s32 b);
 extern void func_02042534(u32 a, s32 b, s32 c);
 extern void func_020cad60(s32 a);
 extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
-extern X *func_020b1888(void *a, s32 b);
+extern X *UiElement_FindById(void *a, s32 b);
 extern void func_020b3790(void *a, void *b);
 extern void func_020ff364(void);
 extern void func_020b0c04(void *a, u32 b);
@@ -29,11 +29,11 @@ extern void func_020f516c(u32 a);
 extern void func_020f613c(void);
 extern void func_020f5950(u32 a);
 extern void func_020ff458(O *o);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b25c8(void *o);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_ShowTree(void *o);
 extern u32 func_020ff330(u32 a);
 extern void func_020ff910(O *o);
-extern void func_020b2658(O *o);
+extern void UiObj_HideTree(O *o);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
@@ -72,7 +72,7 @@ s32 func_020ffa54(O *o, M *m)
         } else {
             r = func_020b1084((u8 *)o + 0x24, k, 1, o);
         }
-        o->fd4 = func_020b1888((u8 *)o + 0x24, 0x48)->f14;
+        o->fd4 = UiElement_FindById((u8 *)o + 0x24, 0x48)->f14;
         func_020b3790(o->fd4, func_020ff364);
         v = func_020e524c(o->fe4);
         if (o->fd4 != 0) {
@@ -80,13 +80,13 @@ s32 func_020ffa54(O *o, M *m)
         } else {
             w = 0;
         }
-        func_020b0c04(func_020b1888((u8 *)w + 0x24, 3), v);
+        func_020b0c04(UiElement_FindById((u8 *)w + 0x24, 3), v);
         if (o->fd8_2) func_020f516c(o->h84);
         func_020f613c();
         func_020f5950(o->h84);
         func_020ff458(o);
-        func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
-        func_020b25c8(o);
+        UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
+        UiObj_ShowTree(o);
         break;
     case 3:
         func_02042460(func_020e5238(o->fe4, 0x2d), 0);
@@ -102,7 +102,7 @@ s32 func_020ffa54(O *o, M *m)
         if (o->fd8_3) {
             if (o->h82 != 0) o->h82--;
             if (o->h82 == 0) {
-                func_020b2658(o);
+                UiObj_HideTree(o);
                 o->b7c = 5;
             }
         }
@@ -121,7 +121,7 @@ s32 func_020ffa54(O *o, M *m)
         }
         if ((v & 3) == 0) break;
         if (o->h80 >= 0x1e0) {
-            func_020b2658(o);
+            UiObj_HideTree(o);
             o->b7c = 5;
             break;
         }
@@ -142,7 +142,7 @@ s32 func_020ffa54(O *o, M *m)
         break;
     case 2:
         if (o->fe4 != 0) {
-            func_020e50b8(o->fe4);
+            ResourceLoad_RequestDestroy(o->fe4);
             o->fe4 = 0;
         }
         if (o->fc0 != 0) {

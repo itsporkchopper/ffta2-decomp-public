@@ -16,8 +16,8 @@ extern const char data_0211c6b4[];
 extern void func_01ff9218(void *, const char *, ...);
 extern void MI_CpuFill8(void *, u32, u32);
 extern G *Battle_GetContext(void);
-extern u8 *func_020b4e18(s32, s32);
-extern s32 func_020b5424(s32, s32);
+extern u8 *Unit_GetProperty(s32, s32);
+extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern u8 func_020475bc(s8, s8);
 extern void func_020700dc(void *);
 extern s32 func_020701f8(void *);
@@ -44,9 +44,9 @@ s32 func_0206c458(void *s)
     t.c = v1c;
     t.d = v20;
     t.fl = (u16)v10;
-    h = func_020b4e18(v24, 1);
-    x = v18 - func_020b5424(v24, 0x2e);
-    y = v14 - func_020b5424(v24, 0x2f);
+    h = Unit_GetProperty(v24, 1);
+    x = v18 - Unit_GetBattleSlotProperty(v24, 0x2e);
+    y = v14 - Unit_GetBattleSlotProperty(v24, 0x2f);
     h[0xa] = func_020475bc((s8)x, (s8)y);
     func_020700dc((u8 *)Battle_GetContext() + 0xc46c);
     for (;;) {
@@ -60,8 +60,8 @@ s32 func_0206c458(void *s)
     {
         G *g1 = Battle_GetContext();
         G *g2 = Battle_GetContext();
-        u32 p = func_020b5424(v24, 0x2e);
-        u32 q = func_020b5424(v24, 0x2f);
+        u32 p = Unit_GetBattleSlotProperty(v24, 0x2e);
+        u32 q = Unit_GetBattleSlotProperty(v24, 0x2f);
         func_0207bbfc(g1->f91c, g2, &t, 1, v24, (u8)p, (u8)q, 1);
     }
     func_02070174((u8 *)Battle_GetContext() + 0xc46c);

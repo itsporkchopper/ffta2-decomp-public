@@ -41,7 +41,7 @@ typedef struct Rc {
     s32 a, b, c, d;
 } Rc;
 
-extern I *func_020b1888(void *p, u32 id);
+extern I *UiElement_FindById(void *p, u32 id);
 extern s32 func_020b3968(W *w);
 extern s32 func_020b397c(W *w);
 extern void func_020ca730(void *dst, Rc *r, s32 n);
@@ -64,7 +64,7 @@ void func_020b4ad4(W *w, void *dst, u32 id, u8 flags)
     x = w->f80->f1c + w->f1c;
     ybase = w->f80->f1e + w->f1e;
     if (id != 0xffff) {
-        p = func_020b1888(w->f7c + 0x24, id);
+        p = UiElement_FindById(w->f7c + 0x24, id);
         x += p->fc;
         ybase += p->fe;
         w->fbc = id;

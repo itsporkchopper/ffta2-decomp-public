@@ -5,14 +5,14 @@ typedef struct {
     u8 v;
 } S;
 extern S *func_020cb288(void);
-extern s32 func_020caed0(u32 a);
+extern s32 SystemData_GetTable(u32 a);
 extern u8 *func_020cb1d4(u32 a);
 
 u8 func_ov007_0213681c(void)
 {
     S *s = func_020cb288();
     s32 i;
-    if (func_020caed0(0xb) == 0 || func_020caed0(8) == 0) {
+    if (SystemData_GetTable(0xb) == 0 || SystemData_GetTable(8) == 0) {
         return 0;
     }
     i = 1;

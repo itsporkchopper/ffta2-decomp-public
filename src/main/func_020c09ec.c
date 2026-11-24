@@ -9,10 +9,10 @@ extern u32 Battle_GetContext(void);
 extern u32 func_020fae00(u32 a, u32 b, u32 c);
 extern u32 func_020fae50(u32 a, u32 b, u32 c);
 extern Q *func_020fad98(u32 a);
-extern u32 func_020b4e18(u32 a, u32 b);
-extern u32 func_020b5424(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 func_020932d4(u32 a, u32 b, u32 c, u32 d);
-static inline BOOL flag(u32 o, u32 n) { return (func_020b4e18(o, n) & 1) != 0; }
+static inline BOOL flag(u32 o, u32 n) { return (Unit_GetProperty(o, n) & 1) != 0; }
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 s32 func_020c09ec(S *s, u32 b, u32 c, u32 d)
@@ -47,7 +47,7 @@ s32 func_020c09ec(S *s, u32 b, u32 c, u32 d)
     }
     f = s->fc0;
     if (f == 0) {
-        if (b == func_020b5424(o, 0x2e) || c == func_020b5424(o, 0x2f)) return 1;
+        if (b == Unit_GetBattleSlotProperty(o, 0x2e) || c == Unit_GetBattleSlotProperty(o, 0x2f)) return 1;
         return 0;
     }
     {

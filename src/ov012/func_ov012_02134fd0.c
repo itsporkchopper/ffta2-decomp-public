@@ -2,7 +2,7 @@
 
 extern void func_ov012_02134f34(u8 *);
 extern void func_ov012_02134fb8(u8 *, s32);
-extern void func_020b2800(u32, s32 *);
+extern void UiObj_CallHandler(u32, s32 *);
 
 void func_ov012_02134fd0(u8 *o, u32 i)
 {
@@ -16,5 +16,5 @@ void func_ov012_02134fd0(u8 *o, u32 i)
     m[0] = 0x13;
     m[1] = 1;
     m[2] = *(s32 *)(o + 0x88);
-    func_020b2800(*(u32 *)(o + 0x90), m);
+    UiObj_CallHandler(*(u32 *)(o + 0x90), m);
 }

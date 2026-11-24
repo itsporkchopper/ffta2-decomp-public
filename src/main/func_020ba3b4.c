@@ -9,15 +9,15 @@ typedef struct {
     s32 f : 1;
 } W;
 
-extern u32 func_020b4e18(U *u, u32 n);
-extern s32 func_020b5980(U *u, u32 n);
-extern U *func_020b5278(void *p, u32 n);
+extern u32 Unit_GetProperty(U *u, u32 n);
+extern s32 Unit_TestFlagSafe(U *u, u32 n);
+extern U *BattleSlot_GetProperty(void *p, u32 n);
 extern u8 *func_020bca94(void);
 extern W *func_020bca7c(void);
 
 static inline BOOL z6(U *u)
 {
-    return func_020b4e18(u, 6) == 0;
+    return Unit_GetProperty(u, 6) == 0;
 }
 
 static inline BOOL nzb(u32 v)
@@ -27,12 +27,12 @@ static inline BOOL nzb(u32 v)
 
 static inline BOOL tm(U *u, u32 m)
 {
-    return (func_020b4e18(u, 8) & m) != 0;
+    return (Unit_GetProperty(u, 8) & m) != 0;
 }
 
 static inline BOOL nz4(U *u)
 {
-    return func_020b4e18(u, 4) != 0;
+    return Unit_GetProperty(u, 4) != 0;
 }
 
 s32 func_020ba3b4(u32 arg, s32 a1, s32 a2, s32 a3)
@@ -57,24 +57,24 @@ s32 func_020ba3b4(u32 arg, s32 a1, s32 a2, s32 a3)
     m10 = arg & 0x10;
     goto cond;
 body:
-    u = func_020b5278(p, 0x4a);
+    u = BattleSlot_GetProperty(p, 0x4a);
     if (z6(u)) goto next;
     if (tm(u, 0x40)) goto next;
     if (a1 != 0) {
-        if (func_020b5980(u, 1)) goto next;
+        if (Unit_TestFlagSafe(u, 1)) goto next;
     }
     if (a2 != 0) {
         r10 = r9 = 1;
-        if (!func_020b5980(u, 1)) {
-            if (!func_020b5980(u, 9)) r10 = 0;
+        if (!Unit_TestFlagSafe(u, 1)) {
+            if (!Unit_TestFlagSafe(u, 9)) r10 = 0;
         }
         if (!r10) {
-            if (!func_020b5980(u, 0xb)) r9 = 0;
+            if (!Unit_TestFlagSafe(u, 0xb)) r9 = 0;
         }
         if (nzb(r9)) goto next;
     }
     if (a3 != 0) {
-        if (func_020b5980(u, 2)) goto next;
+        if (Unit_TestFlagSafe(u, 2)) goto next;
     }
     if (m8 != 0) {
         if (tm(u, 1)) {

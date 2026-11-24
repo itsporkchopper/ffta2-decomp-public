@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern u32 func_020b4e18(void *u, u32 n);
+extern u32 Unit_GetProperty(void *u, u32 n);
 extern u8 *func_020bd280(void);
 extern u8 *func_020bcaa4(void);
 extern u8 *func_020bcab8(void);
 
 static inline BOOL z6(void *u)
 {
-    return func_020b4e18(u, 6) == 0;
+    return Unit_GetProperty(u, 6) == 0;
 }
 
 u32 func_020ba044(u8 *u)

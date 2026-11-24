@@ -2,7 +2,7 @@
 #include "types.h"
 typedef struct { u32 a, b, c, d, e; } E;
 typedef struct { u32 pad[2]; u32 f8, fc; } N;
-extern E data_0212f12c[];
+extern E gHeaps[];
 extern E data_0212f0dc[];
 extern u8 data_0212f054[];
 extern N *data_0212f048[2];
@@ -14,9 +14,9 @@ void func_020a152c(void) {
     u8 i = 0;
     goto c1;
 b1:
-    DList_FreeAllToPool(&data_0212f12c[i].c, data_0212f054);
-    DList_FreeAllToPool(&data_0212f12c[i].d, data_0212f054);
-    MI_CpuFill8(&data_0212f12c[i], 0, 0x14);
+    DList_FreeAllToPool(&gHeaps[i].c, data_0212f054);
+    DList_FreeAllToPool(&gHeaps[i].d, data_0212f054);
+    MI_CpuFill8(&gHeaps[i], 0, 0x14);
     i++;
 c1:
     if (i < 0xf) goto b1;

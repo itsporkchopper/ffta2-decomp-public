@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 p0[0x10]; u8 e[16]; } S;
-extern S *func_020cb068(void);
+extern S *AbilityData_GetRecord(void);
 BOOL func_02046fd8(void)
 {
-    S *s = func_020cb068();
+    S *s = AbilityData_GetRecord();
     s32 i = 0;
     u8 a, b, c;
     goto cond;

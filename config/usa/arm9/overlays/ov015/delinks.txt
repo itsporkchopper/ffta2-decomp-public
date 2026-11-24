@@ -4,7 +4,7 @@
     .data       start:0x02133640 end:0x02133680 kind:data align:32
     .bss        start:0x02133680 end:0x021336a0 kind:bss align:32
 
-src/ov015/func_ov015_02132fc0.c:
+src/ov015/StaffRoll_LoadResources.c:
     complete
     .text       start:0x02132fc0 end:0x0213300c
 
@@ -20,6 +20,6 @@ src/ov015/StaffRoll_StateStep.c:
     complete
     .text       start:0x0213300c end:0x02133164
 
-src/ov015/func_ov015_02133164.c:
+src/ov015/StaffRoll_WindowProc.c:
     complete
     .text       start:0x02133164 end:0x021334c4

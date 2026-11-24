@@ -6,17 +6,17 @@ typedef struct {
     s8 b;
 } P;
 
-extern u32 func_020b4e18(void *w, s32 k);
+extern u32 Unit_GetProperty(void *w, s32 k);
 extern P *func_020f1494(s32 v);
 
 static inline BOOL c1(void *w)
 {
-    return (func_020b4e18(w, 8) & 1) != 0;
+    return (Unit_GetProperty(w, 8) & 1) != 0;
 }
 
 static inline BOOL c4(void *w)
 {
-    return (func_020b4e18(w, 8) & 4) != 0;
+    return (Unit_GetProperty(w, 8) & 4) != 0;
 }
 
 u8 func_020b77a4(void *w, s32 id)

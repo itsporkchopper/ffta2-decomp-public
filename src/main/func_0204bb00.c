@@ -10,7 +10,7 @@ extern void func_020a512c(s32 a);
 extern u8 *Mem_AllocSigned(s32 a, s32 b);
 extern u32 func_020a506c(s32 a, u32 b);
 extern s32 func_020a5178(void);
-extern s32 func_020a1768(s32 a, s32 b);
+extern s32 Heap_AllocById(s32 a, s32 b);
 extern void func_020a1670(u8 *a, s32 b, s32 c, s32 d);
 extern void func_020a169c(u8 *a, s32 b, s32 c, s32 d);
 extern void MI_CpuCopy8(s32 a, u8 *b, s32 c);
@@ -36,7 +36,7 @@ s32 func_0204bb00(u32 a, s32 i)
         }
         break;
     case 2:
-        data_021299c4[i] = func_020a1768(1, 0x80);
+        data_021299c4[i] = Heap_AllocById(1, 0x80);
         func_020a1670(data_021299b4[i], data_021299c4[i], 0x80, 0);
         data_021299ac[i] = Mem_AllocSigned(3, 0x20);
         {
@@ -46,7 +46,7 @@ s32 func_0204bb00(u32 a, s32 i)
         if (a == 0x27b) {
             *(u16 *)(data_021299ac[i] + 4) = 0x318c;
         }
-        data_021299bc[i] = func_020a1768(9, 0x20);
+        data_021299bc[i] = Heap_AllocById(9, 0x20);
         func_020a169c(data_021299ac[i], data_021299bc[i], 0x20, 0);
         data_02129998.state = 3;
         break;

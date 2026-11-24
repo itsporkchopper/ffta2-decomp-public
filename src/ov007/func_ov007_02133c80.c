@@ -42,20 +42,20 @@ extern u8 data_ov007_021428ac[];
 
 extern u32 func_020e501c(void *a, u32 b, void *c);
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern void *func_020b1888(void *a, u32 b);
+extern void *UiElement_FindById(void *a, u32 b);
 extern void func_020afc78(void *a, u32 b, u32 c);
 extern void func_020b020c(void *a, u32 b, u32 c);
-extern void func_020b278c(S *a, s32 b, s32 c, u32 d, u32 e);
+extern void UiObj_SetRect(S *a, s32 b, s32 c, u32 d, u32 e);
 extern void func_020b2574(S *a, void *b);
 extern void func_020b27c4(S *a, u32 b);
-extern void func_020b25c8(S *a);
+extern void UiObj_ShowTree(S *a);
 extern u32 func_020e51f0(u32 a, void *b);
 extern void func_020dfe44(u32 a);
 extern void func_020e0efc(u32 a, u32 b, u32 c);
-extern void func_020b2658(S *a);
-extern void func_020b1fdc(S *a);
+extern void UiObj_HideTree(S *a);
+extern void UiObj_Destroy(S *a);
 extern void func_020dff30(u32 a);
-extern void func_020e50b8(u32 a);
+extern void ResourceLoad_RequestDestroy(u32 a);
 extern u32 Stub_ReturnZero(S *a, u32 b);
 
 u32 func_ov007_02133c80(S *a, Msg *m)
@@ -89,14 +89,14 @@ u32 func_ov007_02133c80(S *a, Msg *m)
         } else {
             r = func_020b1084(a->sub, v, 0x10, a);
         }
-        func_020afc78(func_020b1888(a->sub, 0xd), 0, a->f85 + 1);
-        func_020afc78(func_020b1888(a->sub, 0xf), 0, a->f86);
-        func_020b020c(func_020b1888(a->sub, 0xc), (u16)(a->f84 + 0xfa0), 0);
-        func_020b278c(a, r->s4, r->s6, r->u8, r->u10);
+        func_020afc78(UiElement_FindById(a->sub, 0xd), 0, a->f85 + 1);
+        func_020afc78(UiElement_FindById(a->sub, 0xf), 0, a->f86);
+        func_020b020c(UiElement_FindById(a->sub, 0xc), (u16)(a->f84 + 0xfa0), 0);
+        UiObj_SetRect(a, r->s4, r->s6, r->u8, r->u10);
         buf = data_ov007_0214226c;
         func_020b2574(a, &buf);
         func_020b27c4(a, 0x65);
-        func_020b25c8(a);
+        UiObj_ShowTree(a);
         if (a->f88 == 0) {
             data_0212f28c = func_020e51f0(a->f90, data_ov007_021428ac);
         }
@@ -108,14 +108,14 @@ u32 func_ov007_02133c80(S *a, Msg *m)
         break;
     case 8:
         if (a->b1 != 0) {
-            func_020b2658(a);
+            UiObj_HideTree(a);
             a->b1 = 0;
         }
         break;
     case 6:
         a->b3 = 1;
         if (a->b4 != 0) {
-            func_020b1fdc(a);
+            UiObj_Destroy(a);
         }
         break;
     case 2:
@@ -124,7 +124,7 @@ u32 func_ov007_02133c80(S *a, Msg *m)
             data_0212f28c = 0;
         }
         if (a->f90 != 0) {
-            func_020e50b8(a->f90);
+            ResourceLoad_RequestDestroy(a->f90);
             a->f90 = 0;
         }
         break;

@@ -9,7 +9,7 @@ typedef struct Ent {
 } Ent;
 
 extern Ent data_ov007_021421e8[];
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 
 #pragma opt_strength_reduction off
 BOOL func_ov007_02133368(u32 a, u32 key)
@@ -22,7 +22,7 @@ BOOL func_ov007_02133368(u32 a, u32 key)
     if (a == 0) {
         return 0;
     }
-    v = func_020b4e18(a, 6);
+    v = Unit_GetProperty(a, 6);
     if (v == key) {
         return 1;
     }

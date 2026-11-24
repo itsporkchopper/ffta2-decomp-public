@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern s32 func_020b5424(s32, s32);
+extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_0205d570(u8 *, u32, u32);
 
 s32 func_0207a558(u8 *a, s32 key, s32 *arr, s32 unused, s32 pdx, s32 pdy)
 {
-    s8 x = func_020b5424(key, 0x2e) + *(s8 *)&pdx;
-    s8 y = func_020b5424(key, 0x2f) + *(s8 *)&pdy;
+    s8 x = Unit_GetBattleSlotProperty(key, 0x2e) + *(s8 *)&pdx;
+    s8 y = Unit_GetBattleSlotProperty(key, 0x2f) + *(s8 *)&pdy;
     s32 n = 0;
     s32 r;
     s32 i;

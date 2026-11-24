@@ -66,9 +66,9 @@ typedef struct {
 } Q;
 extern u16 data_ov007_021426ca[];
 extern u8 data_ov007_02142970[];
-extern Ob *func_020b1888(void *a, u32 b);
+extern Ob *UiElement_FindById(void *a, u32 b);
 extern void func_020afb64(void *a, u8 b);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void func_020b020c(void *a, u32 b, u32 c);
 extern void func_020afc78(void *a, u32 b, u32 c);
 extern u32 func_020f5230(u32 a);
@@ -99,27 +99,27 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     if (d < a->f309) {
         r4 = (Ent *)((u8 *)a + 0x314 + d * 0x20);
     }
-    sp4 = func_020b1888(b, 0x20);
+    sp4 = UiElement_FindById(b, 0x20);
     sp4->b22 = 0;
-    r11 = func_020b1888(b, 0x21);
+    r11 = UiElement_FindById(b, 0x21);
     r11->b22 = 0;
-    r6 = func_020b1888(b, 0x17);
+    r6 = UiElement_FindById(b, 0x17);
     { u32 v; switch (a->f6) { default: v = 0; break; case 0: v = 1; } r6->b22 = v; }
-    sp0 = func_020b1888(b, 0);
+    sp0 = UiElement_FindById(b, 0);
     r7 = r4 ? 1 : 0;
     if (a->f6) {
         r7 = 0;
     }
     func_020afb64(sp0, r7);
     r7 = 0;
-    r5 = func_020b1888(b, 0x13);
-    sp0 = func_020b1888(b, 0x14);
+    r5 = UiElement_FindById(b, 0x13);
+    sp0 = UiElement_FindById(b, 0x14);
     if (r4 != 0) {
         if (r4->f8 != 0) {
             r6->f0c = sp4->f0c;
             r6->f0e = sp4->f0e;
-            func_020b020c(r6, (u16)func_020b4e18(r4->f8, 9), r7);
-            func_020afc78(sp0, r7, func_020b4e18(r4->f8, 0xe));
+            func_020b020c(r6, (u16)Unit_GetProperty(r4->f8, 9), r7);
+            func_020afc78(sp0, r7, Unit_GetProperty(r4->f8, 0xe));
             r7 = 1;
         } else {
             r6->f0c = r11->f0c;
@@ -161,7 +161,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
         }
     }
     r7 = 0;
-    r6 = func_020b1888(b, 0x18);
+    r6 = UiElement_FindById(b, 0x18);
     if (r4 != 0) {
         u32 t7, t11, n5, n0;
         if (r5) {
@@ -184,7 +184,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
         r7 = 0;
     }
     r6->b22 = r7;
-    sp0 = func_020b1888(b, 0x19);
+    sp0 = UiElement_FindById(b, 0x19);
     r7 = r4 ? 1 : 0;
     if (a->f6) {
         r7 = 0;
@@ -194,7 +194,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
         i = 0;
         goto cond;
     body:
-        r5 = func_020b1888(b, data_ov007_021426ca[i]);
+        r5 = UiElement_FindById(b, data_ov007_021426ca[i]);
         r7 = 0;
         if (i < r4->f3) {
             func_020b0b90(r5, i < r4->f4 ? 0x44 : 0x45);
@@ -209,7 +209,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
         if (i < 6) goto body;
     }
     r7 = 0;
-    sp0 = func_020b1888(b, 0xa);
+    sp0 = UiElement_FindById(b, 0xa);
     if (a->f84 == 1) {
         V *w = *(V **)((u8 *)a + 0x3f0);
         s32 v;

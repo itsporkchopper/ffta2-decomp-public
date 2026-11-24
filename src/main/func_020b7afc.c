@@ -9,20 +9,20 @@ typedef struct {
     u32 rest : 6;
 } W;
 
-extern u32 func_020b4e18(s32 o, s32 n);
+extern u32 Unit_GetProperty(s32 o, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020b6b4c(s16 n, void *p, s32 o, W *w);
 extern s32 func_020b7218(s16 n, void *p, void *b, s32 o, s32 d, W *w);
 
-static inline BOOL t1(s32 o) { return (func_020b4e18(o, 8) & 1) != 0; }
-static inline BOOL t4(s32 o) { return (func_020b4e18(o, 8) & 4) != 0; }
+static inline BOOL t1(s32 o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
+static inline BOOL t4(s32 o) { return (Unit_GetProperty(o, 8) & 4) != 0; }
 
 s32 func_020b7afc(s32 n, void *buf, s32 obj)
 {
     void *p = 0;
     W w;
     s32 r;
-    u16 d = func_020b4e18(obj, 0x1f);
+    u16 d = Unit_GetProperty(obj, 0x1f);
     s32 ok = 1;
     s32 h;
 

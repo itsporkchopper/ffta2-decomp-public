@@ -13,9 +13,9 @@ typedef struct Q {
 } Q;
 
 extern u8 *func_020cb288(u32 a);
-extern O *func_020b1888(void *a, u32 b);
+extern O *UiElement_FindById(void *a, u32 b);
 extern void func_020b0b90(O *o, u32 a);
-extern void func_020b0b7c(O *o, u32 a);
+extern void UiImage_SetPaletteIndex(O *o, u32 a);
 extern void func_ov007_0213622c(u8 *a, u8 *b, u32 c, u32 d);
 extern u32 func_ov007_0213e2a4(u32 a);
 extern u8 (data_ov007_02142383)[];
@@ -29,7 +29,7 @@ extern u8 (data_ov007_02142970)[];
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#define G(id) func_020b1888(a + 0x24, id)
+#define G(id) UiElement_FindById(a + 0x24, id)
 
 void func_ov007_02138c00(u8 *a, s32 b)
 {
@@ -104,7 +104,7 @@ c2:
     r4->f = r5;
     if (r5 != 0) {
         func_020b0b90(r4, data_ov007_02142770[r6]);
-        func_020b0b7c(r4, data_ov007_02142778[r6]);
+        UiImage_SetPaletteIndex(r4, data_ov007_02142778[r6]);
     }
     o = G(data_ov007_02142308[0]);
     { s32 fl; switch (r5) { default: fl = 0; break; case 0: fl = 1; } o->f = fl; }

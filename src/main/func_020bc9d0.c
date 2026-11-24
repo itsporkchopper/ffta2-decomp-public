@@ -4,13 +4,13 @@ typedef struct {
     u8 f28[0xc]; u16 f34; u16 f36; u16 f38;
 } O;
 extern O *func_020bd280(void);
-extern u32 func_020b4e18(O *o, u32 m);
+extern u32 Unit_GetProperty(O *o, u32 m);
 extern void MI_CpuFill8(void *, u32, u32);
 static inline BOOL z(O *o) {
-    return func_020b4e18(o, 6) == 0;
+    return Unit_GetProperty(o, 6) == 0;
 }
 static inline BOOL has(O *o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 void func_020bc9d0(void) {
     O *o = func_020bd280();

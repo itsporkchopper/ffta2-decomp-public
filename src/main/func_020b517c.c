@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern u32 func_020b4e18(void *r, s32 id);
+extern u32 Unit_GetProperty(void *r, s32 id);
 
 static inline BOOL isz(void *r)
 {
-    return func_020b4e18(r, 6) == 0;
+    return Unit_GetProperty(r, 6) == 0;
 }
 
 extern void func_0206e018(void *r, u8 *a, u8 *b);

@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 func_020cb50c(u32);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u32 BitArray_Test(u32, u32);
 extern void BitArray_Set(u32, u32, u32);
 #pragma opt_strength_reduction off
@@ -9,7 +9,7 @@ void func_02063674(u32 a, u32 b)
     u32 r5, r6;
     s32 i;
     r6 = func_020cb50c(b);
-    r5 = func_020b4e18(a, 0x27);
+    r5 = Unit_GetProperty(a, 0x27);
     i = 0;
     goto cond;
 body:

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_020b6140(void *p, u32 n);
+extern u32 Unit_GetDataProperty(void *p, u32 n);
 extern u32 Rand_NextU32(u32 n);
 
 u16 func_020b92f4(void *p)
@@ -8,7 +8,7 @@ u16 func_020b92f4(void *p)
     u32 a;
     u32 b;
 
-    switch (func_020b6140(p, 0x7f) & 0xff) {
+    switch (Unit_GetDataProperty(p, 0x7f) & 0xff) {
     case 0:
     default:
         a = 0x44;

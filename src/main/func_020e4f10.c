@@ -14,7 +14,7 @@ typedef struct M {
 } M;
 
 extern u8 func_ov000_01ffcf68();
-extern void func_020b0b7c(M *m, u32 v);
+extern void UiImage_SetPaletteIndex(M *m, u32 v);
 
 u32 func_020e4f10(M **arr, u32 n, u32 m, u32 v)
 {
@@ -43,7 +43,7 @@ body:
                 e->f1b = v;
                 break;
             case 3:
-                func_020b0b7c(e, v);
+                UiImage_SetPaletteIndex(e, v);
                 break;
             }
         }

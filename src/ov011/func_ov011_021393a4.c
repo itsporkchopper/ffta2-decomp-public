@@ -47,7 +47,7 @@ typedef struct {
     s32 w8;
 } Msg;
 
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void func_020b1834(void *);
 extern void func_ov011_0213adf8(void *, u32);
 extern void func_021115c8(u32);
@@ -61,7 +61,7 @@ s32 func_ov011_021393a4(Self *self, Msg *m) {
     s32 i;
     s32 k;
     u16 *p;
-    func_ov011_021345dc(self);
+    PartyMenu_GetSelectedEntry(self);
     v = 0;
     e = &self->tab->e[self->tab->cur];
     if (e->item[e->h992].f1) {

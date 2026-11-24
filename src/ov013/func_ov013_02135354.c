@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern u32 data_ov013_0213e57c;
+extern u32 gWirelessConnectMode;
 extern u32 sSysState;
 extern u8 data_ov013_0213dc40[];
 extern void WH_ChangeSysState(s32 a);
 extern void WH_SetError(s32 a);
-extern void func_ov013_02135ca4(void);
-extern void func_ov013_02135cc0(void);
+extern void WirelessManager_Reset(void);
+extern void WirelessManager_Finalize(void);
 extern s32 func_ov013_02135440(void);
 extern s32 func_ov013_021374d8(void *a, s32 b, s32 c, s32 d, s32 e);
 
@@ -18,24 +18,24 @@ void func_ov013_02135354(u8 *a)
     if (v != 0) {
         if (v == 0xf || v == 0x9 || v == 0xd) return;
         WH_SetError(v);
-        func_ov013_02135ca4();
+        WirelessManager_Reset();
         return;
     }
     switch (*(u16 *)(a + 4)) {
     case 10:
-        if (data_ov013_0213e57c == 3) {
+        if (gWirelessConnectMode == 3) {
             if (sSysState == 6) return;
             if (sSysState == 4) {
                 if (func_ov013_02135440() != 0) return;
-                func_ov013_02135cc0();
+                WirelessManager_Finalize();
                 return;
             }
             goto def;
-        } else if (data_ov013_0213e57c == 5) {
+        } else if (gWirelessConnectMode == 5) {
             { s32 a3=3; r = func_ov013_021374d8(data_ov013_0213dc40, 0xd, a3, 0xc, 1);}
             if (r != 0) {
                 WH_SetError(r);
-                func_ov013_02135cc0();
+                WirelessManager_Finalize();
                 return;
             }
             WH_ChangeSysState(5);

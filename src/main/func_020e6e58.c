@@ -3,7 +3,7 @@
 extern u8 data_0211e1f8[];
 extern u8 data_0211e1f9[];
 extern u8 *func_020cb59c(s32 idx);
-extern u8 *func_020b5424(void *w, s32 id);
+extern u8 *Unit_GetBattleSlotProperty(void *w, s32 id);
 s32 func_020e6e58(u32 id, void *w)
 {
     s32 i = 0;
@@ -12,7 +12,7 @@ body:
     if (id == data_0211e1f8[i * 3]) {
         if (id == 0x15) {
             u8 *a = func_020cb59c(0x15);
-            u8 *b = func_020b5424(w, 0x40);
+            u8 *b = Unit_GetBattleSlotProperty(w, 0x40);
             u32 v;
             if (b == 0) {
                 return -1;

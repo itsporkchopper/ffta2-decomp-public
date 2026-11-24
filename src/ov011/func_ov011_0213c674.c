@@ -28,7 +28,7 @@ typedef struct {
 } Self;
 
 extern void func_020b491c(u32, s32, s32);
-extern Flg *func_020b1888(s32, s32);
+extern Flg *UiElement_FindById(s32, s32);
 extern void func_020b02dc(Flg *, u32, s32);
 extern void func_020b0460(Flg *, s32);
 extern s32 func_020a4e88(s32);
@@ -43,7 +43,7 @@ s32 func_ov011_0213c674(Self *self, s32 p, s32 a, s32 idx) {
         r6 = 0;
     }
     func_020b491c(self->w7c, a, idx);
-    f = func_020b1888(p, 5);
+    f = UiElement_FindById(p, 5);
     func_020b02dc(f, e->w0, 0);
     if (e->f10) {
         func_020b0460(f, func_020a4e88(0x2a));
@@ -52,11 +52,11 @@ s32 func_ov011_0213c674(Self *self, s32 p, s32 a, s32 idx) {
         func_020b0460(f, func_020a4e88(0));
         f->f27 = !e->f9;
     }
-    f = func_020b1888(p, 7);
+    f = UiElement_FindById(p, 7);
     func_020afb64(f, r6);
     if (r6) {
         func_020afcdc(f, e->lo);
     }
-    func_020b1888(p, 0xc)->f22 = e->f8;
+    UiElement_FindById(p, 0xc)->f22 = e->f8;
     return 1;
 }

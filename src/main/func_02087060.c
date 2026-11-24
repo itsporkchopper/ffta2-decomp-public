@@ -67,7 +67,7 @@ extern void func_0205ec60(void *node, u32 z);
 extern void func_0208364c(u32 a, void *b, u32 c, u32 d);
 extern void func_02090a4c(void *a, void *b);
 extern void func_020d6364(void *a, void *b);
-extern u8 *func_020a370c(void *a);
+extern u8 *UiTexture_FindByName(void *a);
 extern u32 func_020a37dc(void *a, u32 b);
 extern u16 *func_020d62c4(void *a);
 
@@ -193,7 +193,7 @@ s32 func_02087060(A *a0)
             sz = 0x40;
             func_020d6364(buf, &sz);
             t = &data_0212ed98[1];
-            e = func_020a370c(buf);
+            e = UiTexture_FindByName(buf);
             t->id = func_020a37dc(e, 0);
             t->n = *(u16 *)(e + 0x12);
             func_0208364c(0x24, t->pal = Mem_AllocByCategory(t->n, 0), t->id + 0x6894000, t->n);

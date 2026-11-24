@@ -76,7 +76,7 @@ extern void func_0204abc8(void *a, s32 b);
 extern s32 Msg_GetString(s32 a, s32 b, s32 c);
 extern s32 func_02056fb4(void *q);
 extern s32 Scene_GetCurrentId(void);
-extern s32 func_020caed0(s32 a);
+extern s32 SystemData_GetTable(s32 a);
 extern void func_02102a44(s32 a, s32 b);
 extern void func_02102a88(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_020ea9b0(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
@@ -91,7 +91,7 @@ extern s32 func_020ef40c(void);
 extern s32 func_020ef450(void);
 extern s32 func_020ef41c(void);
 extern void func_0204ac60(void *a, void *b, s32 c);
-extern s32 func_020d0c50(s32 a);
+extern s32 SaveData_GetByteVariable(s32 a);
 extern u8 *SaveData_GetMainBlock(void);
 extern s32 func_020ef500(s32 a);
 extern s32 func_020ef4c8(s32 a, s32 b);
@@ -164,7 +164,7 @@ c1:
     wb:
         o->f0c(1);
     wc:
-        if (func_020caed0(0xb) == 0) goto wb;
+        if (SystemData_GetTable(0xb) == 0) goto wb;
     }
     data_021318ec.fc = 1;
     for (;;) {
@@ -318,7 +318,7 @@ c1:
                 q.f8 = buf;
                 if (data_0211e2d4[2] != -1) func_0205361c(data_0211e2dc);
                 data_0211e2d4[2] = func_02056fb4(&q);
-                k = func_020d0c50(0xc3);
+                k = SaveData_GetByteVariable(0xc3);
                 if (k != 0) {
                     MI_CpuFill8(&q, 0, 0x28);
                     q.f18 = 1;

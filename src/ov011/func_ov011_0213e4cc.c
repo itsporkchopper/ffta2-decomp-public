@@ -37,7 +37,7 @@ extern s32 func_ov011_0213e178(Self *);
 extern void func_ov011_0213dec0(Self *);
 extern void *func_ov011_0213d390(Self *, s32);
 extern void func_ov011_02133138(void *, u16);
-extern void func_020b25c8(void *);
+extern void UiObj_ShowTree(void *);
 extern void func_ov011_02133d0c(void *, u32, u32);
 extern void func_ov011_021345f4(Obj *);
 
@@ -116,14 +116,14 @@ s32 func_ov011_0213e4cc(Self *self) {
         q = func_ov011_0213d390(self, 3);
         if (q != 0) {
             func_ov011_02133138(q, self->h5ec);
-            func_020b25c8(q);
+            UiObj_ShowTree(q);
             return 0x10;
         }
         break;
     case 7:
         q = func_ov011_0213d390(self, 4);
         if (q != 0) {
-            func_020b25c8(q);
+            UiObj_ShowTree(q);
             return 0x10;
         }
         break;
@@ -131,7 +131,7 @@ s32 func_ov011_0213e4cc(Self *self) {
         q = func_ov011_0213d390(self, 0xe);
         if (q != 0) {
             func_ov011_02133d0c(q, self->w5f4, self->w5f8);
-            func_020b25c8(q);
+            UiObj_ShowTree(q);
             return 0x10;
         }
         break;

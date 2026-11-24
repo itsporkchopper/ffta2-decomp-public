@@ -3,8 +3,8 @@
 typedef struct { u32 a; u32 b; u32 c; void (*cb)(u32); } CB;
 
 extern s32 data_ov008_02139b00;
-extern u32 func_020d0bf8(u32 a);
-extern void func_020d0c20(u32 a, u32 b);
+extern u32 SaveData_GetFlag(u32 a);
+extern void SaveData_SetFlag(u32 a, u32 b);
 extern void Obj_RequestCloseById(s32 a);
 extern u32 Obj_GetStateById(s32 a);
 extern void func_02099e94(void);
@@ -17,10 +17,10 @@ extern u32 func_020a3ef4(void);
 
 void func_ov008_02134ec0(CB *p)
 {
-    if (func_020d0bf8(0x30) != 0) {
+    if (SaveData_GetFlag(0x30) != 0) {
         return;
     }
-    func_020d0c20(0x30, 1);
+    SaveData_SetFlag(0x30, 1);
     Obj_RequestCloseById(data_ov008_02139b00);
     for (;;) {
         if (Obj_GetStateById(data_ov008_02139b00) == 6) {

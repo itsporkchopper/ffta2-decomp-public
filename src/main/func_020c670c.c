@@ -23,8 +23,8 @@ extern s32 Unit_TestFlag(u32 o, u32 n);
 extern s32 func_020670c8(u32 o);
 extern s32 func_020670e4(u32 o);
 extern u32 *func_020bca88(void);
-extern u32 func_020b4e18(u32 o, u32 n);
-extern u32 func_020b5424(u32 o, u32 n);
+extern u32 Unit_GetProperty(u32 o, u32 n);
+extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
 extern u32 func_02062228(u32 e, u32 o);
 extern u32 Rand_NextU32(u32 a);
 extern u32 func_0205d8d0(u32 o);
@@ -57,7 +57,7 @@ extern s16 List_Count(Ent *h);
 extern s32 func_02070a7c(u32 v);
 extern void func_02067100(u32 o, u32 v);
 
-static inline BOOL fl(u32 o, u32 n, u32 m) { return (func_020b4e18(o, n) & m) != 0; }
+static inline BOOL fl(u32 o, u32 n, u32 m) { return (Unit_GetProperty(o, n) & m) != 0; }
 s16 func_020c670c(A *a, u32 b, u32 c, u32 d, u32 e)
 {
     s32 m;
@@ -132,8 +132,8 @@ bnd:
     en = &l->ent[l->cnt];
     MI_CpuFill8(en, 0, 0x48);
     MI_CpuFill8(&t, 0, 0x1c);
-    x44 = func_020b5424(o, 0x2f);
-    x48 = func_020b5424(o, 0x2e);
+    x44 = Unit_GetBattleSlotProperty(o, 0x2f);
+    x48 = Unit_GetBattleSlotProperty(o, 0x2e);
     c5 = a->f5;
     c4 = a->f4;
     a0 = a->f0;
@@ -187,23 +187,23 @@ bnd:
     func_020c6660(a, en, r9, fx);
     rv = en->f28;
     if (rv < 0) {
-        sb = func_020b4e18(o, 0x1d);
+        sb = Unit_GetProperty(o, 0x1d);
         w = sb + abs(rv);
         if (w < 0) {
             w = 0;
-        } else if ((u32)w > func_020b4e18(o, 0x1e)) {
-            w = func_020b4e18(o, 0x1e);
+        } else if ((u32)w > Unit_GetProperty(o, 0x1e)) {
+            w = Unit_GetProperty(o, 0x1e);
         }
-        en->f28 = -(w - (s32)func_020b4e18(o, 0x1d));
+        en->f28 = -(w - (s32)Unit_GetProperty(o, 0x1d));
         if (en->f28 < 0) {
             en->f28 >>= 1;
             if (en->f28 == 0) en->f28 = -1;
         }
-        t1 = _u32_div_f(100 * func_020b4e18(o, 0x1d), func_020b4e18(o, 0x1e));
+        t1 = _u32_div_f(100 * Unit_GetProperty(o, 0x1d), Unit_GetProperty(o, 0x1e));
         if (t1 > 0x37 && !(en->f18 & 0x80)) en->f20 |= 0x100;
     } else {
         sb = abs(rv);
-        t1 = func_020b4e18(o, 0x1d) - (sb + sb / 2);
+        t1 = Unit_GetProperty(o, 0x1d) - (sb + sb / 2);
         if (t1 <= 0) en->f20 |= 0x80;
     }
     rv2 = en->f2a;
@@ -213,12 +213,12 @@ bnd:
             else if (t1 > m) t1 = m;
             en->f2a = -(t1 - m);
         } else {
-            sb = func_020b4e18(o, 0x1f);
+            sb = Unit_GetProperty(o, 0x1f);
             w2 = sb + abs(rv2);
             if (w2 < 0) {
                 w2 = 0;
-            } else if ((u32)w2 > func_020b4e18(o, 0x20)) {
-                w2 = func_020b4e18(o, 0x20);
+            } else if ((u32)w2 > Unit_GetProperty(o, 0x20)) {
+                w2 = Unit_GetProperty(o, 0x20);
             }
             en->f2a = -(w2 - m);
         }
@@ -228,7 +228,7 @@ bnd:
         }
     }
     if (en->f2a > 0) {
-        if (func_020b4e18(o, 0x1f) == 0) en->f2a = 0;
+        if (Unit_GetProperty(o, 0x1f) == 0) en->f2a = 0;
     }
     if (en->f28 == 0 && en->f2a == 0) {
         if (!(en->f18 & 0xd0)) {
@@ -244,11 +244,11 @@ bnd:
         en->f2c = -en->f28;
     }
     if (en->f2c > 0) {
-        if ((s32)func_020b4e18(o, 0x1d) <= en->f2c) en->f20 |= 8;
+        if ((s32)Unit_GetProperty(o, 0x1d) <= en->f2c) en->f20 |= 8;
     }
     if (a->f0 != o && func_02046ec4(en->f24) != 0) {
-        u32 xx = func_020b5424(o, 0x2e);
-        u32 yy = func_020b5424(o, 0x2f);
+        u32 xx = Unit_GetBattleSlotProperty(o, 0x2e);
+        u32 yy = Unit_GetBattleSlotProperty(o, 0x2f);
         if (func_020ca254(a, o, (u8)xx, (u8)yy, en->f24) == 0) en->f20 |= 0x40;
     }
     l->head = List_Prepend(l->head, en);

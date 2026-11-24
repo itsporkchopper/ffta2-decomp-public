@@ -7,7 +7,7 @@ extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern void func_02090140(u8 *a, u8 *b);
 extern void *func_02092664(u8 a, u8 b);
 extern void func_020926cc(void *p, s32 x);
-extern u8 func_020b5424(s32 a, s32 b);
+extern u8 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void func_0209277c(void *p);
 s32 func_02068dfc(void *self)
 {
@@ -21,8 +21,8 @@ s32 func_02068dfc(void *self)
         func_02090140(&a, &b);
         h->f0c0 = func_02092664(a, b);
         func_020926cc(h->f0c0, x);
-        ((u8 *)h->f0c0)[0x12] = func_020b5424(x, 0x2e);
-        ((u8 *)h->f0c0)[0x13] = func_020b5424(x, 0x2f);
+        ((u8 *)h->f0c0)[0x12] = Unit_GetBattleSlotProperty(x, 0x2e);
+        ((u8 *)h->f0c0)[0x13] = Unit_GetBattleSlotProperty(x, 0x2f);
         func_0209277c(h->f0c0);
     }
     return 2;

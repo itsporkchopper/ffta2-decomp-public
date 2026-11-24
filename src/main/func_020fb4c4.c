@@ -4,8 +4,8 @@ typedef struct { u32 h, q, x, y; u16 s10, s12; u8 b14, b15; u8 pad16[2]; u8 f18[
 typedef struct { u32 f0; } L;
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 *func_020bca88(void);
-extern u32 func_020b4e18(u32, u32);
-extern u32 func_020b5424(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
+extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 func_020fae00(u32, u32, u32);
 extern u32 func_020fae50(u32, u32, u32);
 extern s32 func_020faf54(u32);
@@ -23,7 +23,7 @@ extern void func_020fb060(E *, u32, u32, DD *);
 extern void *func_020face4(u32, u32);
 extern void func_020ba308(void *);
 extern void func_020faa60(u32);
-extern s32 func_020b5980(u32, u32);
+extern s32 Unit_TestFlagSafe(u32, u32);
 extern s32 func_020621f8(u32);
 extern s32 func_02063524(u32);
 extern void func_02070174(void *);
@@ -49,8 +49,8 @@ extern void func_020e70ac(void);
 extern void *data_0211e610;
 extern void *data_0211e618;
 extern void *data_0211e624;
-static inline s32 z6(u32 p) { return func_020b4e18(p, 6) == 0; }
-static inline s32 f20(u32 p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
+static inline s32 z6(u32 p) { return Unit_GetProperty(p, 6) == 0; }
+static inline s32 f20(u32 p) { return (Unit_GetProperty(p, 8) & 0x20) != 0; }
 #define G(o) (*(u32 *)(Battle_GetContext() + 0xc000 + (o)))
 #define SYS (Battle_GetContext() + 0x6c + 0xc400)
 #define SYS2 (Battle_GetContext() + 0x1b8 + 0x9c00)
@@ -111,8 +111,8 @@ jb:
         u1 = C;
         u2 = D;
     } else {
-        u1 = func_020b5424(h, 0x2e) & 0xff;
-        u2 = func_020b5424(h, 0x2f) & 0xff;
+        u1 = Unit_GetBattleSlotProperty(h, 0x2e) & 0xff;
+        u2 = Unit_GetBattleSlotProperty(h, 0x2f) & 0xff;
     }
     q = func_020fae00(A, u1, u2);
     goto qc;
@@ -168,7 +168,7 @@ b3:
     func_020ba308(func_020face4(A, w[i].q));
     func_020faa60(2);
     func_020faa60(1);
-    if (func_020b5980(w[i].h, 2) != 0) goto set;
+    if (Unit_TestFlagSafe(w[i].h, 2) != 0) goto set;
     if (func_020621f8(w[i].h) == 0) goto n3;
 set:
     fl = 1;

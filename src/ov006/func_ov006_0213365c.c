@@ -41,13 +41,13 @@ extern u16 data_ov006_02136100;
 extern s8 data_021318a6;
 extern GP *func_020e89a0(void);
 extern R *func_020b1084(void *, u32, s32, Obj *);
-extern void func_020b278c(Obj *, s32, s32, u32, u32);
+extern void UiObj_SetRect(Obj *, s32, s32, u32, u32);
 extern void func_020b27c4(Obj *, s32);
-extern void *func_020b1888(void *, s32);
+extern void *UiElement_FindById(void *, s32);
 extern s32 func_020afe10(void *);
 extern R *func_020afe8c(void *, s32);
 extern void func_020afb64(void *, s32);
-extern void func_020b25c8(Obj *);
+extern void UiObj_ShowTree(Obj *);
 extern s32 func_020cad30(s32);
 extern void func_020b0b70(void *);
 extern s32 func_020e88e8(s32);
@@ -72,9 +72,9 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
         } else {
             r = func_020b1084((u8 *)self + 0x24, t, 1, self);
         }
-        func_020b278c(self, r->h4, r->h6, r->h8, r->ha);
+        UiObj_SetRect(self, r->h4, r->h6, r->h8, r->ha);
         func_020b27c4(self, 0x64);
-        h = func_020b1888((u8 *)self + 0x24, 0);
+        h = UiElement_FindById((u8 *)self + 0x24, 0);
         n = 0;
         goto c1;
     b1:
@@ -86,8 +86,8 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
         *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x5a) = r->h12;
     c1:
         if (n < func_020afe10(h)) goto b1;
-        func_020afb64(func_020b1888((u8 *)self + 0x24, 0x14), 0);
-        func_020b25c8(self);
+        func_020afb64(UiElement_FindById((u8 *)self + 0x24, 0x14), 0);
+        UiObj_ShowTree(self);
         break;
     }
     case 8: {
@@ -97,7 +97,7 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
         void *h;
         s32 i;
 
-        h = func_020b1888((u8 *)self + 0x24, 0);
+        h = UiElement_FindById((u8 *)self + 0x24, 0);
         i = 0;
         goto c2;
     b2:

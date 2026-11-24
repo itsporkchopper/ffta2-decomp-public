@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u8 p0[0xb]; u8 b; } S;
-extern S *func_020cb068(void);
+extern S *AbilityData_GetRecord(void);
 BOOL func_0204556c(void) {
-    switch (func_020cb068()->b) {
+    switch (AbilityData_GetRecord()->b) {
     case 4: case 5: case 8: case 11:
         return 1;
     default:

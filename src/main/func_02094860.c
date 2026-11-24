@@ -1,11 +1,11 @@
 #pragma opt_lifetimes off
 #include "types.h"
-extern u32 func_020b4e18(u32, u32);
-extern u32 func_020b5278();
+extern u32 Unit_GetProperty(u32, u32);
+extern u32 BattleSlot_GetProperty();
 extern u32 func_02094160();
 extern void func_020bd200();
-static inline BOOL z6(u32 a) { return func_020b4e18(a, 6) == 0; }
-static inline BOOL m8(u32 a, u32 m) { return (func_020b4e18(a, 8) & m) != 0; }
+static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
+static inline BOOL m8(u32 a, u32 m) { return (Unit_GetProperty(a, 8) & m) != 0; }
 void func_02094860(u32 a, u32 b)
 {
     u32 h;
@@ -13,7 +13,7 @@ void func_02094860(u32 a, u32 b)
     u32 t;
     s32 y;
     s32 x;
-    h = func_020b5278(a, 0x4a);
+    h = BattleSlot_GetProperty(a, 0x4a);
     if (z6(h)) return;
     if (m8(h, 0x20)) return;
     n = 0;
@@ -21,10 +21,10 @@ void func_02094860(u32 a, u32 b)
         if (m8(h, 0x1000)) n = 1;
     }
     if (n) return;
-    n = (u8)func_020b4e18(h, 3);
+    n = (u8)Unit_GetProperty(h, 3);
     if (n < 0xc0) return;
     h = func_02094160((u8)(b + 0x7f));
-    t = (u8)func_020b4e18(h, 3);
+    t = (u8)Unit_GetProperty(h, 3);
     if (t >= 0xc0) b = (u8)(t - 0xbf);
     else b = 0x1f;
     y = 0;

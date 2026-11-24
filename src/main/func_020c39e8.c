@@ -16,13 +16,13 @@ extern void func_02082a30(u8 *g, T *t);
 extern s32 func_020470d0(u32 id);
 extern s32 func_02045f50(u8 *p, u32 u, s32 r, u32 id, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void func_02045a0c(u8 *p, s32 v);
-extern R *func_020cb068(u32 id);
+extern R *AbilityData_GetRecord(u32 id);
 extern u32 func_020b791c(u32 u);
 extern u32 func_020c7c4c(O *o);
 extern s32 func_02046e88(u32 id);
 extern s32 func_0205ea6c(u32 u, s32 v);
-extern u8 *func_020b4e18(u32 u, s32 v);
-extern s32 func_020b5424(u32 u, s32 v);
+extern u8 *Unit_GetProperty(u32 u, s32 v);
+extern s32 Unit_GetBattleSlotProperty(u32 u, s32 v);
 extern s32 func_0205d774(u32 a, u32 b);
 extern s32 func_020c965c(O *o, s32 n);
 extern E *func_020c96a4(O *o, s32 k);
@@ -61,7 +61,7 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
             t->b19 = p[1];
         }
     }
-    t->b20 = func_020cb068(t->h16)->p[0xf];
+    t->b20 = AbilityData_GetRecord(t->h16)->p[0xf];
     if (t->b20 == 6) *(u16 *)&t->f1c = func_020b791c(o->u);
     if (o->ha & 4) {
         t->b20 = 9;
@@ -87,9 +87,9 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
         r = func_0205ea6c(o->u, 0);
         cnt = func_02045f50(pp, o->u, r, id, 1, x, y, (s8)x, (s8)y);
         fl = 1;
-        q = func_020b4e18(o->u, 1);
-        sx = func_020b5424(o->u, 0x2e) & 0xff;
-        sy = func_020b5424(o->u, 0x2f) & 0xff;
+        q = Unit_GetProperty(o->u, 1);
+        sx = Unit_GetBattleSlotProperty(o->u, 0x2e) & 0xff;
+        sy = Unit_GetBattleSlotProperty(o->u, 0x2f) & 0xff;
         n = *(LN **)(Battle_GetContext() + 0xc000 + 0x92c);
         goto c0;
     b0:

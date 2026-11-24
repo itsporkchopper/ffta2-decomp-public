@@ -2,7 +2,7 @@
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211dce8[];
 extern void MI_CpuFill8(void *, s32, u32);
-extern u8 func_020b4e18(void *, s32);
+extern u8 Unit_GetProperty(void *, s32);
 extern void func_02024b28(void *);
 typedef struct { u8 pad[0x110]; void *f110; } W;
 typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
@@ -20,7 +20,7 @@ s32 func_020d88ec(S *s)
     if (b == 0) {
         t.b5 = 0;
     } else {
-        t.b5 = func_020b4e18((void *)b, 2);
+        t.b5 = Unit_GetProperty((void *)b, 2);
         t.flag = 1;
     }
     t.b6 = c;

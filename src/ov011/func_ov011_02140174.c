@@ -32,7 +32,7 @@ typedef struct {
     s32 st;
 } Self;
 
-extern G *data_ov011_02143ca0;
+extern G *gPartyMenu;
 
 extern s32 func_02047b10(void);
 extern s32 func_020e0e1c(void);
@@ -71,7 +71,7 @@ extern void func_020a06e4(s32, s32);
 extern void func_ov011_0213f190(void);
 
 void func_ov011_02140174(Self *self) {
-    G *g = data_ov011_02143ca0;
+    G *g = gPartyMenu;
     s32 r;
     switch (self->st) {
     case 3:

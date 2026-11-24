@@ -11,7 +11,7 @@ typedef struct O {
 
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
-extern s32 func_020b2800(u32, s32 *);
+extern s32 UiObj_CallHandler(u32, s32 *);
 extern void func_ov012_02135514(O *, s32);
 extern void func_020a2ae8(u32);
 
@@ -28,30 +28,30 @@ void func_ov012_02135588(O *o)
         case 0:
             m[0] = 0x12;
             m[1] = sel - 0xf0000000;
-            func_020b2800(o->w94, m);
+            UiObj_CallHandler(o->w94, m);
             break;
         case 1:
             m[0] = 0x12;
             m[1] = 0x10000000;
-            func_020b2800(o->w94, m);
+            UiObj_CallHandler(o->w94, m);
             break;
         }
     } else if (b & 0x20) {
         m[0] = 0x14;
         m[1] = 0x20002;
         m[2] = o->w88;
-        if (func_020b2800(o->w94, m) != 0) return;
+        if (UiObj_CallHandler(o->w94, m) != 0) return;
     } else if (a & 0x10) {
         m[0] = 0x14;
         m[1] = 0x30002;
         m[2] = o->w88;
-        if (func_020b2800(o->w94, m) != 0) return;
+        if (UiObj_CallHandler(o->w94, m) != 0) return;
     } else if (b & 0x40) {
         if (o->w88 == 0) {
             m[0] = 0x14;
             m[1] = 2;
             m[2] = o->w88;
-            if (func_020b2800(o->w94, m) != 0) return;
+            if (UiObj_CallHandler(o->w94, m) != 0) return;
         } else {
             sel = o->w88 - 1;
         }
@@ -61,7 +61,7 @@ void func_ov012_02135588(O *o)
                 m[0] = 0x14;
                 m[1] = 0x10002;
                 m[2] = o->w88;
-                if (func_020b2800(o->w94, m) != 0) return;
+                if (UiObj_CallHandler(o->w94, m) != 0) return;
             }
         } else {
             sel = o->w88 + 1;
@@ -72,6 +72,6 @@ void func_ov012_02135588(O *o)
     m[0] = 0x13;
     m[2] = sel;
     m[1] = 2;
-    func_020b2800(o->w94, m);
+    UiObj_CallHandler(o->w94, m);
     func_020a2ae8(8);
 }

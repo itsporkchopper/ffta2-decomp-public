@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 type; } T;
 extern struct { s8 b0; u8 pad; s16 h2; u16 h4; } data_0211e47c;
-extern s32 func_020caed0(s32);
+extern s32 SystemData_GetTable(s32);
 extern T *func_020cb288(u32);
 extern T *func_020f21b8(u32);
 extern s32 func_020f222c(T *);
@@ -12,7 +12,7 @@ void func_020f6208(void)
     u16 n = 0;
     T *a;
     T *b;
-    if (func_020caed0(0xb) == 0) return;
+    if (SystemData_GetTable(0xb) == 0) return;
     i = 0;
     goto cond;
 body:

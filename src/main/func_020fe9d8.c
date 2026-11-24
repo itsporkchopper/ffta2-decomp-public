@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 pad[0x24]; u8 b24[0x5c]; u8 b80; u8 pad81; u16 h82; u8 pad84[0xc]; u8 b90[1]; } O;
 extern const u16 data_0211b63a[];
-extern void *func_020b1888(void *a, s32 b);
+extern void *UiElement_FindById(void *a, s32 b);
 extern void func_020afb64(void *a, u8 b);
 extern void func_020b0c04(void *a, void *b);
 extern u32 func_020a51d4(void *a, u32 b);
 extern void func_020b0dd4(void *a, u32 b, void *c, s32 d);
-extern void func_020b0b7c(void *a, u32 b);
+extern void UiImage_SetPaletteIndex(void *a, u32 b);
 extern void func_020b0b90(void *a, u32 b);
 extern void func_020b020c(void *a, u32 b, s32 c);
 void func_020fe9d8(O *o, void *p)
@@ -17,15 +17,15 @@ void func_020fe9d8(O *o, void *p)
     i = 0;
     goto cond;
 body:
-    func_020afb64(func_020b1888(o->b24, data_0211b63a[i]), o->b80 == i);
+    func_020afb64(UiElement_FindById(o->b24, data_0211b63a[i]), o->b80 == i);
     i++;
 cond:
     if (i < 3) goto body;
-    q = func_020b1888(o->b24, 3);
+    q = UiElement_FindById(o->b24, 3);
     func_020b0c04(q, p);
     r = func_020a51d4(o->b90, o->h82) & 0xff;
     func_020b0dd4(q, o->b80, o->b90, 0x80);
-    func_020b0b7c(q, r);
+    UiImage_SetPaletteIndex(q, r);
     func_020b0b90(q, o->b80);
-    func_020b020c(func_020b1888(o->b24, 4), (u16)(o->h82 + 0x2af8), 0);
+    func_020b020c(UiElement_FindById(o->b24, 4), (u16)(o->h82 + 0x2af8), 0);
 }

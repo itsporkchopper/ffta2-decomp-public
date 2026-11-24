@@ -4,7 +4,7 @@ typedef struct { u32 a, b, c, d; u32 e; } V5;
 extern V5 data_0213111c;
 extern u32 data_021310fc;
 extern void func_020bf890(void);
-extern s32 func_020b1cfc(s32 a, s32 b, void *c, void *d);
+extern s32 UiObj_Create(s32 a, s32 b, void *c, void *d);
 
 s32 func_020c0064(V5 *p)
 {
@@ -15,5 +15,5 @@ s32 func_020c0064(V5 *p)
     args[0] = 0;
     args[1] = (u32)p;
     data_0213111c = *p;
-    return func_020b1cfc(0, 0x7e8, func_020bf890, args);
+    return UiObj_Create(0, 0x7e8, func_020bf890, args);
 }

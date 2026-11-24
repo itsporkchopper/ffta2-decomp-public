@@ -9,7 +9,7 @@ struct W {
     u32 v;
 };
 
-extern void func_020b1cfc(s32 a, s32 b, void *fn, void *p);
+extern void UiObj_Create(s32 a, s32 b, void *fn, void *p);
 extern void func_0210c2d0(void);
 
 void func_0210ce04(u32 a, u32 v)
@@ -19,5 +19,5 @@ void func_0210ce04(u32 a, u32 v)
     w.a = a;
     w.tag = 2;
     w.self = &w;
-    func_020b1cfc(0, 0x454, func_0210c2d0, &w.pad);
+    UiObj_Create(0, 0x454, func_0210c2d0, &w.pad);
 }

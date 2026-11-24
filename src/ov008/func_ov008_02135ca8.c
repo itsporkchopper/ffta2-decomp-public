@@ -25,17 +25,17 @@ extern u8 *data_ov008_02139b40[];
 
 extern u32 func_02107120(void);
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void *func_020b1888(void *a, u32 b);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void *UiElement_FindById(void *a, u32 b);
 extern void func_020ca704(void *a);
 extern void func_020b2574(void *a, void *b);
-extern void func_020b25c8(void *a);
+extern void UiObj_ShowTree(void *a);
 extern void func_020b020c(void *a, u32 b, u32 c);
 extern u16 func_020afaa0(void *a);
 extern void func_020ca730(void *a, void *b, u32 c);
 extern void func_020ca724(void *a, u32 b);
-extern void func_020ca9bc(void *a);
-extern void func_020caa18(void *a);
+extern void HitRects_Register(void *a);
+extern void HitRects_Unregister(void *a);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
 #define SUB(m) ((void *)((u8 *)(m) + 0x24))
@@ -52,31 +52,31 @@ u32 func_ov008_02135ca8(M *m, u32 *p)
         } else {
             r = func_020b1084(SUB(m), q, 0xc, m);
         }
-        func_020b278c(m, r->f4, r->f6, r->f8, r->fa);
-        m->a[0] = func_020b1888(SUB(m), 0xf);
-        m->b[0] = func_020b1888(SUB(m), 0x10);
-        m->a[1] = func_020b1888(SUB(m), 0x12);
-        m->b[1] = func_020b1888(SUB(m), 0x13);
-        m->a[2] = func_020b1888(SUB(m), 0x15);
-        m->b[2] = func_020b1888(SUB(m), 0x16);
-        m->a[3] = func_020b1888(SUB(m), 0x18);
-        m->b[3] = func_020b1888(SUB(m), 0x19);
-        m->a[4] = func_020b1888(SUB(m), 0x1b);
-        m->b[4] = func_020b1888(SUB(m), 0x1c);
-        m->a[5] = func_020b1888(SUB(m), 0x1e);
-        m->b[5] = func_020b1888(SUB(m), 0x1f);
-        m->a[6] = func_020b1888(SUB(m), 0x21);
-        m->b[6] = func_020b1888(SUB(m), 0x22);
-        m->a[7] = func_020b1888(SUB(m), 0x24);
-        m->b[7] = func_020b1888(SUB(m), 0x25);
-        m->f_c8 = func_020b1888(SUB(m), 8);
-        m->f_cc = func_020b1888(SUB(m), 9);
-        m->f_d0 = func_020b1888(SUB(m), 0x26);
+        UiObj_SetRect(m, r->f4, r->f6, r->f8, r->fa);
+        m->a[0] = UiElement_FindById(SUB(m), 0xf);
+        m->b[0] = UiElement_FindById(SUB(m), 0x10);
+        m->a[1] = UiElement_FindById(SUB(m), 0x12);
+        m->b[1] = UiElement_FindById(SUB(m), 0x13);
+        m->a[2] = UiElement_FindById(SUB(m), 0x15);
+        m->b[2] = UiElement_FindById(SUB(m), 0x16);
+        m->a[3] = UiElement_FindById(SUB(m), 0x18);
+        m->b[3] = UiElement_FindById(SUB(m), 0x19);
+        m->a[4] = UiElement_FindById(SUB(m), 0x1b);
+        m->b[4] = UiElement_FindById(SUB(m), 0x1c);
+        m->a[5] = UiElement_FindById(SUB(m), 0x1e);
+        m->b[5] = UiElement_FindById(SUB(m), 0x1f);
+        m->a[6] = UiElement_FindById(SUB(m), 0x21);
+        m->b[6] = UiElement_FindById(SUB(m), 0x22);
+        m->a[7] = UiElement_FindById(SUB(m), 0x24);
+        m->b[7] = UiElement_FindById(SUB(m), 0x25);
+        m->f_c8 = UiElement_FindById(SUB(m), 8);
+        m->f_cc = UiElement_FindById(SUB(m), 9);
+        m->f_d0 = UiElement_FindById(SUB(m), 0x26);
         func_020ca704(m->sub_d4);
         m->f218 = 1;
         t = *(const T16 *)data_ov008_02139a7c;
         func_020b2574(m, &t);
-        func_020b25c8(m);
+        UiObj_ShowTree(m);
         break;
     }
     case 8: {
@@ -147,11 +147,11 @@ c2:
     }
     case 5:
         func_020ca724(m->sub_d4, 1);
-        func_020ca9bc(m->sub_d4);
+        HitRects_Register(m->sub_d4);
         break;
     case 4:
         func_020ca724(m->sub_d4, 0);
-        func_020caa18(m->sub_d4);
+        HitRects_Unregister(m->sub_d4);
         break;
     default:
         return Stub_ReturnZero(m, 0);

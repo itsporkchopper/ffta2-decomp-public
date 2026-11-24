@@ -5,7 +5,7 @@ typedef struct {
     u16 h0; u8 pad2[2]; u8 f4; u8 pad5[0x12 - 5]; u8 f12;
     u8 pad13[0x24 - 0x13]; u8 fl : 1;
 } R;
-extern R *func_020cb3bc(u32);
+extern R *ItemData_GetRecord(u32);
 extern u8 *Msg_GetString(u16, u32, u32);
 extern void func_0204abc8(u8 *, u8 *);
 extern s32 func_02048a78(u32);
@@ -35,7 +35,7 @@ void func_020e11dc(u8 *s, u32 id)
     u8 *t;
     s32 n;
     u32 len;
-    if (rng1(id)) rec = func_020cb3bc(id);
+    if (rng1(id)) rec = ItemData_GetRecord(id);
     if (id == 0) {
         s[0] = 0;
     } else if (rec != 0) {

@@ -33,13 +33,13 @@ extern Z *data_0212f28c;
 extern const L data_0211b054;
 
 extern Z *func_020b1084(void *a, Z *b, s32 c, void *d);
-extern void *func_020b1888(void *p, s32 v);
+extern void *UiElement_FindById(void *p, s32 v);
 extern void func_020b0b84(void *p, s32 v);
 extern void func_020b0c0c(void *p, s32 a, s32 b, s32 c, s32 d);
-extern void func_020b278c(void *o, s16 a, s16 b, s32 c, u16 d);
+extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
 extern void func_020b2574(void *o, void *p);
-extern void func_020b25c8(void *o);
-extern void func_020b1fdc(void *o);
+extern void UiObj_ShowTree(void *o);
+extern void UiObj_Destroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 func_020dcfa0(O *o, Msg *m)
@@ -61,18 +61,18 @@ u32 func_020dcfa0(O *o, Msg *m)
         o->b7c = 0;
         o->b7e = m->f4;
         o->b7d = m->f8;
-        p = func_020b1888(o->f24, 2);
+        p = UiElement_FindById(o->f24, 2);
         func_020b0b84(p, 0);
         func_020b0c0c(p, 3, 1, 0, o->b7e);
-        func_020b0b84(func_020b1888(o->f24, 4), 0);
-        q = func_020b1888(o->f24, 3);
+        func_020b0b84(UiElement_FindById(o->f24, 4), 0);
+        q = UiElement_FindById(o->f24, 3);
         func_020b0b84(q, 0);
         func_020b0c0c(q, 3, 1, 0, o->b7d);
-        func_020b0b84(func_020b1888(o->f24, 5), 0);
-        func_020b278c(o, z->h4, z->h6, z->h8, z->ha);
+        func_020b0b84(UiElement_FindById(o->f24, 5), 0);
+        UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
         l = data_0211b054;
         func_020b2574(o, &l);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     }
     case 3:
@@ -83,7 +83,7 @@ u32 func_020dcfa0(O *o, Msg *m)
         break;
     case 6:
         o->b7c = 3;
-        func_020b1fdc(o);
+        UiObj_Destroy(o);
         break;
     case 2:
         data_02131644.f28 = 0;

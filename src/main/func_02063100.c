@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *func_020b5424(u32 o, s32 k);
+extern u8 *Unit_GetBattleSlotProperty(u32 o, s32 k);
 s32 func_02063100(u32 *a, u32 *b)
 {
     u32 x = *a;
@@ -9,8 +9,8 @@ s32 func_02063100(u32 *a, u32 *b)
     if (x == y) return 0;
     if (x == 0) return 1;
     if (y == 0) return -1;
-    p = func_020b5424(x, 0x45);
-    q = func_020b5424(y, 0x45);
+    p = Unit_GetBattleSlotProperty(x, 0x45);
+    q = Unit_GetBattleSlotProperty(y, 0x45);
     v = q[1];
     u = p[1];
     if (u == v) return 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_020b4e18(void *w, s32 k);
+extern u32 Unit_GetProperty(void *w, s32 k);
 extern void *func_020b8dcc(s32 k);
 extern void *func_020f011c(void *p);
 extern u32 func_020f0078(void *p, s32 k);
@@ -8,12 +8,12 @@ extern u32 Rand_NextU32(s32 k);
 
 static inline BOOL c1(void *w)
 {
-    return (func_020b4e18(w, 8) & 1) != 0;
+    return (Unit_GetProperty(w, 8) & 1) != 0;
 }
 
 static inline BOOL c4(void *w)
 {
-    return (func_020b4e18(w, 8) & 4) != 0;
+    return (Unit_GetProperty(w, 8) & 4) != 0;
 }
 
 u16 func_020b791c(void *w)

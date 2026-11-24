@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0x24]; u8 lo : 4; u8 f : 1; } E;
 typedef struct { u16 f0; u16 f2; } R;
-extern E *func_020cb3bc(u32);
+extern E *ItemData_GetRecord(u32);
 extern R *func_020cb444(u32);
 
 s32 func_02106e44(u32 a)
@@ -10,7 +10,7 @@ s32 func_02106e44(u32 a)
     s32 f;
     if (a != 0 && a < 0x19c) f = 1; else f = 0;
     if (f != 0) {
-        E *e = func_020cb3bc(a);
+        E *e = ItemData_GetRecord(a);
         if (e != 0) {
             if (e->f == 1) return 1;
         }

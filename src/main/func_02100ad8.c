@@ -40,15 +40,15 @@ typedef struct {
 extern struct { u32 pad[2]; W *f8; } data_02131ce0;
 extern const char data_0211b6e8[];
 extern s32 func_020cbab8(void);
-extern s32 func_020caed0(s32);
+extern s32 SystemData_GetTable(s32);
 extern s32 func_020e501c(const char *, s32, W *);
-extern void func_020b278c(W *, s32, s32, s32, s32);
+extern void UiObj_SetRect(W *, s32, s32, s32, s32);
 extern s32 func_02091b04(void);
 extern void func_02020ef0(s32, s32);
-extern void func_020b25c8(W *);
+extern void UiObj_ShowTree(W *);
 extern void func_0210086c(W *, s32);
 extern s32 func_0210099c(W *);
-extern void func_020e50b8(s32);
+extern void ResourceLoad_RequestDestroy(s32);
 extern s32 Stub_ReturnZero(W *, s32);
 
 s32 func_02100ad8(W *self, M *m)
@@ -65,12 +65,12 @@ s32 func_02100ad8(W *self, M *m)
         *(u32 *)&self->fl = 0;
         self->f88 = 0;
         if (func_020cbab8() == 0) {
-            if (func_020caed0(0xa) == 0) {
+            if (SystemData_GetTable(0xa) == 0) {
                 r5 = 4;
             }
         }
         self->f90 = func_020e501c(data_0211b6e8, r5, self);
-        func_020b278c(self, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         if (func_02091b04() != 0) {
             func_02020ef0(0x1e, 0);
             *(u32 *)&self->fl |= 2;
@@ -79,7 +79,7 @@ s32 func_02100ad8(W *self, M *m)
         break;
     }
     case 7:
-        func_020b25c8(self);
+        UiObj_ShowTree(self);
         break;
     case 5:
         ((FlU *)&self->fl)->b0 = 1;
@@ -95,7 +95,7 @@ s32 func_02100ad8(W *self, M *m)
         break;
     case 2:
         if (self->f90 != 0) {
-            func_020e50b8(self->f90);
+            ResourceLoad_RequestDestroy(self->f90);
             self->f90 = 0;
         }
         data_02131ce0.f8 = 0;

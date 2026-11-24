@@ -69,7 +69,7 @@ typedef struct {
 extern G *gWorldMap;
 extern const s8 data_ov003_0213ee2c[];
 
-extern s32 func_020d0c50(s32);
+extern s32 SaveData_GetByteVariable(s32);
 extern void func_ov003_02134bc0(s32, s32);
 extern void func_ov003_0213ddb0(void);
 extern void func_ov003_02134d80(void);
@@ -102,7 +102,7 @@ void func_ov003_02134eb0(Self *self, s32 idx)
     tp = &((P *)sx)[sel];
     gWorldMap->f128 = ((P *)sx)[sel].x << 12;
     gWorldMap->f12c = tp->y << 12;
-    func_ov003_02134bc0(func_020d0c50(0x16), idx);
+    func_ov003_02134bc0(SaveData_GetByteVariable(0x16), idx);
     func_ov003_0213ddb0();
     func_ov003_02134d80();
     sx = gWorldMap->ec;

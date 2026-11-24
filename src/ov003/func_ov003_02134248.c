@@ -17,7 +17,7 @@ typedef struct {
 } G;
 
 extern G *gWorldMap;
-extern void func_020b26d8(void *);
+extern void UiObj_RequestDestroy(void *);
 extern void Mem_Free(void *);
 extern void func_020a2d04(void *);
 extern void func_02027e44(u32);
@@ -30,7 +30,7 @@ void func_ov003_02134248(void)
     s32 z;
 
     if (gWorldMap->f160 != 0) {
-        func_020b26d8(gWorldMap->f160);
+        UiObj_RequestDestroy(gWorldMap->f160);
         gWorldMap->f160 = 0;
     }
     if (gWorldMap->fe0 != 0) {

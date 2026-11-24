@@ -20,10 +20,10 @@ typedef struct {
     u32 b;
 } W;
 
-extern u32 func_020b4e18(void *w, s32 k);
-extern s32 func_020b5980(void *w, u32 v);
+extern u32 Unit_GetProperty(void *w, s32 k);
+extern s32 Unit_TestFlagSafe(void *w, u32 v);
 extern s32 func_020b5254(void *w);
-extern u32 func_020b5278(u32 a, s32 k);
+extern u32 BattleSlot_GetProperty(u32 a, s32 k);
 
 u32 func_020b7218(s32 n, E *buf, E *out, void *w, u16 sel, void *unused)
 {
@@ -32,13 +32,13 @@ u32 func_020b7218(s32 n, E *buf, E *out, void *w, u16 sel, void *unused)
     s32 flag;
     u32 i;
     u32 cnt;
-    a = func_020b4e18(w, 1);
-    b = func_020b5980(w, 0x1c);
+    a = Unit_GetProperty(w, 1);
+    b = Unit_TestFlagSafe(w, 0x1c);
     flag = 0;
     cnt = 0;
 
     if (func_020b5254(w) != 0) {
-        sel = func_020b4e18(w, 0x1d);
+        sel = Unit_GetProperty(w, 0x1d);
         flag = 1;
     }
     i = 0;
@@ -53,7 +53,7 @@ body:
     }
     if (!buf->f1 && b != 0) goto next;
     if (buf->f3) {
-        if (func_020b5278(a, 0x38) & (1 << (buf->h0 - 0x289))) goto next;
+        if (BattleSlot_GetProperty(a, 0x38) & (1 << (buf->h0 - 0x289))) goto next;
     }
     *(W *)&out[cnt] = *(W *)buf;
     cnt = (u16)(cnt + 1);

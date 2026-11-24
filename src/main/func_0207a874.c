@@ -11,7 +11,7 @@ extern s32 func_0207a228(void *, void *, s32, s32, s32);
 extern void func_020767a0(void *, void *, s32);
 extern void func_0207a804(void *, s32);
 extern u8 *func_0207b8dc(void *, s32, s32);
-extern u8 *func_020b4e18(s32, s32);
+extern u8 *Unit_GetProperty(s32, s32);
 extern s32 func_0207680c(void *, void *, void *, u32);
 
 #pragma opt_lifetimes off
@@ -78,8 +78,8 @@ b4:
     i++;
 c4:
     if (i < m) goto b4;
-    func_020b4e18(*(s32 *)(p + 0x38), 1)[8] += (s8)pr[1];
-    func_020b4e18(*(s32 *)(p + 0x38), 1)[9] += (s8)pr[0];
+    Unit_GetProperty(*(s32 *)(p + 0x38), 1)[8] += (s8)pr[1];
+    Unit_GetProperty(*(s32 *)(p + 0x38), 1)[9] += (s8)pr[0];
     func_020767a0(a, c, *(s32 *)(p + 0x38));
     return func_0207680c(b, a, c, d);
 }

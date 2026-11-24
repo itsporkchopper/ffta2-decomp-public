@@ -39,9 +39,9 @@ extern Gl data_02131644;
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020e5e08(Spec *s);
-extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
-extern void func_020b25c8(Obj *o);
-extern void func_020b1fdc(s32 h);
+extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
+extern void UiObj_ShowTree(Obj *o);
+extern void UiObj_Destroy(s32 h);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
 
 s32 func_020de3a4(Obj *self, s32 *msg)
@@ -72,13 +72,13 @@ s32 func_020de3a4(Obj *self, s32 *msg)
         self->f80 = func_020e5e08(&s);
         self->f84 = func_020e5e08(&s);
         self->f7e = 0xff;
-        func_020b278c(self, 0, 0, 0x100, 0xc0);
-        func_020b25c8(self);
+        UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(self);
         break;
     case 2:
-        func_020b1fdc(self->f80);
+        UiObj_Destroy(self->f80);
         self->f80 = 0;
-        func_020b1fdc(self->f84);
+        UiObj_Destroy(self->f84);
         self->f84 = 0;
         self->f7e = 0xff;
         data_02131644.f1c = 0;

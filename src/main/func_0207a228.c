@@ -36,11 +36,11 @@ typedef struct Ent {
     u8 f175;
 } Ent;
 
-extern Loc *func_020b4e18(u32, u32);
+extern Loc *Unit_GetProperty(u32, u32);
 extern s32 func_020901dc(u32, u32);
 extern s32 func_02090298(u32, u32);
 extern void Unit_SetFlag(u32, u32, u32);
-extern s32 func_020b5424(s32, s32);
+extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02070acc(void *, void *);
 
@@ -53,7 +53,7 @@ s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
         u8 buf[0xb0];
     } w;
     e->f64 |= 0x400;
-    p = func_020b4e18(e->owner, 1);
+    p = Unit_GetProperty(e->owner, 1);
     p->x += dx;
     p->y += *(s8 *)&pdy;
     q = (u8 *)e + 0x60;
@@ -69,8 +69,8 @@ s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
         Unit_SetFlag(e->owner, 8, 0);
         y = p->y;
         x = p->x;
-        t = func_020b5424(key, 0x2f);
-        u = func_020b5424(key, 0x2e);
+        t = Unit_GetBattleSlotProperty(key, 0x2f);
+        u = Unit_GetBattleSlotProperty(key, 0x2e);
         owner = e->owner;
         MI_CpuFill8(&w.r, 0, 0x1c);
         w.r.h0c = 0xe5;

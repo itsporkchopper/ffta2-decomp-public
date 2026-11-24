@@ -7,7 +7,7 @@ typedef struct N { struct N *next; u8 p0[0xc]; u16 h10; } N;
 typedef struct { u16 a; u16 b; } P;
 typedef struct { u8 a, b; } Pr;
 extern void func_020fa95c(u8 *a, u8 *b, u8 *c);
-extern s32 func_020b4e18(u32 a, s32 b);
+extern s32 Unit_GetProperty(u32 a, s32 b);
 extern N **func_020c9ef4(u8 *s);
 extern s32 func_020456c8(u32 a);
 extern s32 Rand_NextU16(void);
@@ -15,7 +15,7 @@ extern void func_0208a780(void *a, void *b, s32 c, s32 d, void *e);
 extern s32 func_020c89b4(void *a, void *b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 id);
-extern u32 func_020b5424(u32 id, u32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 func_020c4200(u8 *s, s32 k, u32 n);
 extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
 extern s32 func_02044308(u32 a, u32 b);
@@ -26,7 +26,7 @@ extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g,
 extern void func_020c60ec(u8 *s);
 extern void func_020c60fc(u8 *s);
 extern s32 func_020c09ec(u8 *h, u32 a, u32 b, u32 c);
-static inline BOOL chk(u32 p) { return (func_020b4e18(p, 8) & 1) != 0; }
+static inline BOOL chk(u32 p) { return (Unit_GetProperty(p, 8) & 1) != 0; }
 s32 func_020c89d4(u8 *self, u16 *a, s32 b, s32 c, u8 *s0, u8 *s1, s32 s2)
 {
     P arr[0x20];
@@ -79,7 +79,7 @@ cn:
     if (cnt == 0) return 0;
     func_0208a780(tmp, arr, 4, cnt, func_020c89b4);
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *(u32 *)self);
-    lm = func_020b5424(*(u32 *)self, 0x34);
+    lm = Unit_GetBattleSlotProperty(*(u32 *)self, 0x34);
     total = func_020c4200(self, b, 1);
     tab = self + 8 + 0x10000;
     m = 0;

@@ -2,7 +2,7 @@
 
 extern void func_020e086c(s32 a);
 extern void func_020e0834(void);
-extern u16 *func_020cb068(s32 a);
+extern u16 *AbilityData_GetRecord(s32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e06e4(s32 a, void *b);
 extern u32 *func_020a0c74(void);
@@ -19,7 +19,7 @@ void func_020c0154(s32 unused, s32 n, s32 flag)
     if (n == 0) return;
     if (n < 1) return;
     if (n > 0x335) return;
-    p = func_020cb068(n);
+    p = AbilityData_GetRecord(n);
     if (flag != 0) {
         MI_CpuFill8(buf, 0, 12);
         func_020e06e4(0, buf);

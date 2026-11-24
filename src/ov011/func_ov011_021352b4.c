@@ -20,14 +20,14 @@ typedef struct {
     E *e218;
 } Self;
 
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void func_020a2ae8(s32);
 extern s32 func_020efb70(void *, s32);
 extern s32 func_ov011_02135068(Self *, u32 *);
 
 s32 func_ov011_021352b4(Self *self, u32 *msg) {
     E *e = &self->e218[msg[2]];
-    void *obj = func_ov011_021345dc(self);
+    void *obj = PartyMenu_GetSelectedEntry(self);
     if (self->q->hec != 3 && self->q->hec != 0x14) {
         return 0;
     }

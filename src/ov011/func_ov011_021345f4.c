@@ -7,17 +7,17 @@ typedef struct {
     u32 fl;
 } Self;
 
-extern void func_020b25c8(void *);
+extern void UiObj_ShowTree(void *);
 
 void func_ov011_021345f4(Self *self) {
     s32 i;
     self->fl |= 0x600;
-    func_020b25c8(self);
+    UiObj_ShowTree(self);
     i = 0;
     goto cond;
 body:
     if (self->c[i] != 0) {
-        func_020b25c8(self->c[i]);
+        UiObj_ShowTree(self->c[i]);
     }
     i++;
 cond:

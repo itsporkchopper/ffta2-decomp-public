@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
@@ -11,8 +11,8 @@ u8 *func_ov005_02132fc0(void)
     i = 0;
     goto cond;
 body:
-    if (*(s8 *)(data_ov005_02138dc0 + 0x1b0 + i * 10) == 0) {
-        return data_ov005_02138dc0 + 0x1b0 + i * 10;
+    if (*(s8 *)(gAuctionSub + 0x1b0 + i * 10) == 0) {
+        return gAuctionSub + 0x1b0 + i * 10;
     }
     i++;
 cond:

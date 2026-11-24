@@ -102,13 +102,13 @@ extern G data_0213111c;
 extern void func_020bd45c(void);
 extern void func_020be910(S *s, u32 a);
 extern void func_020b281c(S *s, s32 a, s32 b);
-extern void func_020b278c(S *s, s32 a, s32 b, s32 c, s32 d);
-extern void func_020b25c8(S *s);
+extern void UiObj_SetRect(S *s, s32 a, s32 b, s32 c, s32 d);
+extern void UiObj_ShowTree(S *s);
 extern s32 Stub_ReturnZero(S *s, s32 a);
 extern void func_020b2844(S *s, u32 a, s32 b);
-extern void func_020b26d8(S *s);
+extern void UiObj_RequestDestroy(S *s);
 extern void func_020c0064(R *r);
-extern u32 func_020b5278(u32 a, u32 b);
+extern u32 BattleSlot_GetProperty(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0205370c(s32 h);
 extern s32 MsgGroup_GetLoadState(u32 a);
@@ -148,7 +148,7 @@ s32 func_020bf890(S *s, u32 *msg)
         data_021310fc = (u32)s;
         t = q->f0;
         s->f80 = t;
-        s->f7c = func_020b5278(t, 0x4a);
+        s->f7c = BattleSlot_GetProperty(t, 0x4a);
         s->w.state = q->idx;
         s->f5ac = q->f4;
         s->f5b0 = q->f8;
@@ -181,8 +181,8 @@ s32 func_020bf890(S *s, u32 *msg)
         if (s->f7d4 == 0xff) {
             func_020b281c(s, 0, 0);
         }
-        func_020b278c(s, 0, 0, 0x100, 0xc0);
-        func_020b25c8(s);
+        UiObj_SetRect(s, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(s);
         break;
     }
     case 7:
@@ -317,7 +317,7 @@ s32 func_020bf890(S *s, u32 *msg)
             }
             data_0213111c.m1 = data_02131130[s->w.state].a;
             data_0213111c.m2 = data_02131132[s->w.state].b;
-            func_020b26d8(s);
+            UiObj_RequestDestroy(s);
             if (s != 0) {
                 s->f78 |= 0x80;
             }

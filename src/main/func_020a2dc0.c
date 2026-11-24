@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; u16 fc; u8 pad2[0x26]; s32 f34; s32 f38; u8 pad3[0x40]; u32 f7c; s32 f80; } O;
 extern s32 func_020a2d50(u32);
-extern s32 func_020a1768(s32, u32);
+extern s32 Heap_AllocById(s32, u32);
 extern s32 func_020a4b74(u32);
 extern void func_020a1670(u32, s32, u32, u32);
 void func_020a2dc0(O *o, u32 k, u32 n) {
@@ -13,7 +13,7 @@ void func_020a2dc0(O *o, u32 k, u32 n) {
         return;
     }
     if ((o->fc & 0x100) == 0) {
-        r = func_020a1768(r, n);
+        r = Heap_AllocById(r, n);
     } else {
         r = func_020a4b74(n);
     }

@@ -76,19 +76,19 @@ extern const u8 data_0211b82a[];
 extern const u8 data_0211b82c[];
 
 extern Z *func_020b1084(void *a, void *b, s32 c, void *d);
-extern E *func_020b1888(void *p, u32 id);
-extern void func_020b278c(void *o, s16 a, s16 b, s32 c, u16 d);
+extern E *UiElement_FindById(void *p, u32 id);
+extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
 extern void func_020afb64(void *e, s32 v);
 extern void func_020ca704(void *p);
 extern void func_020b0b90(void *e, u32 v);
 extern void func_020ca730(void *p, void *r, s32 n);
 extern void func_0210b1d8(void *o, u32 v);
 extern void func_020b2574(void *o, void *p);
-extern void func_020b25c8(void *o);
-extern void func_020ca9bc(void *p);
-extern void func_020caa18(void *p);
-extern void func_020b1fdc(void *o);
-extern void func_020b2658(void *o);
+extern void UiObj_ShowTree(void *o);
+extern void HitRects_Register(void *p);
+extern void HitRects_Unregister(void *p);
+extern void UiObj_Destroy(void *o);
+extern void UiObj_HideTree(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 func_0210b2c0(O *o, Msg *m)
@@ -117,7 +117,7 @@ u32 func_0210b2c0(O *o, Msg *m)
         } else {
             z = func_020b1084(o->f24, fp, 0xc, o);
         }
-        func_020b278c(o, z->h4, z->h6, z->h8, z->ha);
+        UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
         i = 0;
         *(u32 *)((u8 *)o + 0x80) = i;
         o->b1c8 = a->b0;
@@ -126,7 +126,7 @@ u32 func_0210b2c0(O *o, Msg *m)
         n = 8 - (n16 & 0xff);
         goto c1;
 b1:
-        func_020afb64(func_020b1888(o->f24, *(const u16 *)(data_0211b828 + i * 6)), 0);
+        func_020afb64(UiElement_FindById(o->f24, *(const u16 *)(data_0211b828 + i * 6)), 0);
         i++;
 c1:
         if (i < n) goto b1;
@@ -143,7 +143,7 @@ b2:
             tid = *(const volatile u16 *)(data_0211b82a + off);
             cb[i] = v;
             { u32 k = 0x34; id = (u8)(k + (v - 1) * 2); }
-            e = func_020b1888(o->f24, tid);
+            e = UiElement_FindById(o->f24, tid);
             func_020b0b90(e, id);
             {
                 Z *zz = (Z *)e;
@@ -153,38 +153,38 @@ b2:
                 rc.y1 = rc.y0 + zz->h12;
             }
             func_020ca730(o->f84, &rc, 4);
-            func_020b0b90(func_020b1888(o->f24, *(const u16 *)(data_0211b82c + off)), (u8)(id + 1));
+            func_020b0b90(UiElement_FindById(o->f24, *(const u16 *)(data_0211b82c + off)), (u8)(id + 1));
             i++;
         }
 c2:
         if (i < o->b1ca) goto b2;
         func_0210b1d8(o, (u8)a->f4->h2);
         if (o->b1ca == 1) {
-            func_020b1888(o->f24, 8)->f8 &= ~0x400000;
-            func_020b1888(o->f24, 9)->f8 &= ~0x400000;
+            UiElement_FindById(o->f24, 8)->f8 &= ~0x400000;
+            UiElement_FindById(o->f24, 9)->f8 &= ~0x400000;
         }
         l = data_0211b858;
         func_020b2574(o, &l);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     }
     case 5:
-        func_020ca9bc(o->f84);
+        HitRects_Register(o->f84);
         o->f80_0 = 1;
         break;
     case 8:
         if (o->f80_1) {
-            func_020b2658(o);
+            UiObj_HideTree(o);
             o->f80_1 = 0;
         }
         break;
     case 4:
-        func_020caa18(o->f84);
+        HitRects_Unregister(o->f84);
         break;
     case 6:
         o->f80_3 = 1;
         if (o->f80_4) {
-            func_020b1fdc(o);
+            UiObj_Destroy(o);
         }
         break;
     default:

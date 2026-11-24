@@ -6,7 +6,7 @@ extern s8 data_021318a6;
 extern s32 data_02131cc8;
 extern s32 data_02131ccc;
 
-extern void func_020d0c50(int);
+extern void SaveData_GetByteVariable(int);
 extern int func_020e89b4(void);
 extern u8 *func_020e89a0(void);
 extern int func_020e8a70(int);
@@ -24,7 +24,7 @@ void func_ov004_02139de4(void *a)
     int x;
     s8 *base;
 
-    func_020d0c50(0x16);
+    SaveData_GetByteVariable(0x16);
     r = func_020e89b4();
     x = *(s8 *)(gAuction.p + 0x973);
     data_02131cc8 = x;

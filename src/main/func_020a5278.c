@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u16 f0, f2, f4; u8 f6, f7; u8 pad[4]; u16 fc; u8 pad2[0xa]; void *f18; u8 pad3[0x24]; void *f40; } T;
 typedef struct { s32 f0; u8 *f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; s32 f10; T *f14; } E;
-extern T *func_020a370c(s32);
+extern T *UiTexture_FindByName(s32);
 extern T *func_020a2c7c(s32);
 extern E *func_020a3bac(void);
 extern void func_020a3250(T *, s32, u32);
@@ -18,7 +18,7 @@ T *func_020a5278(s32 name, u8 a, u8 c)
     s32 sg;
     s32 m;
     u8 *buf;
-    q = func_020a370c(name);
+    q = UiTexture_FindByName(name);
     if (q != 0) return q;
     t = func_020a2c7c(name);
     e = func_020a3bac();

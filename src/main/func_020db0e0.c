@@ -9,7 +9,7 @@ extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020e501c(const char *, s32, O *);
 extern void func_020daff4(O *);
 extern void func_020e55f8(void);
-extern void func_020e50b8(s32);
+extern void ResourceLoad_RequestDestroy(s32);
 extern s32 Stub_ReturnZero(O *, s32);
 
 s32 func_020db0e0(O *self, Msg *m)
@@ -29,7 +29,7 @@ s32 func_020db0e0(O *self, Msg *m)
         break;
     case 2:
         if (self->fac != 0) {
-            func_020e50b8(self->fac);
+            ResourceLoad_RequestDestroy(self->fac);
             self->fac = 0;
         }
         data_02131644.f0 = 0;

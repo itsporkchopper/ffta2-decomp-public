@@ -8,7 +8,7 @@ typedef struct {
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
 extern s32 func_ov013_021361cc(void);
-extern P *func_ov013_021361bc(void);
+extern P *WirelessDriver_GetWork(void);
 
 s32 func_ov013_02136734(void *f)
 {
@@ -18,7 +18,7 @@ s32 func_ov013_02136734(void *f)
         OS_RestoreInterrupts(s);
         return r;
     }
-    func_ov013_021361bc()->fc8 = f;
+    WirelessDriver_GetWork()->fc8 = f;
     OS_RestoreInterrupts(s);
     return 0;
 }

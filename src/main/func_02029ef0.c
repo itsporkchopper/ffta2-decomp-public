@@ -29,7 +29,7 @@ extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 func_0206deac(s32 a);
 extern void func_0206deec(s32 a, s16 *v);
 extern void func_0206df28(s32 a, s16 *v);
-extern s8 func_020b6140(s32 a, s32 b);
+extern s8 Unit_GetDataProperty(s32 a, s32 b);
 extern void func_0205d9b0(u8 *h, u8 *a, u8 *b);
 extern void func_02029d1c(s32 i, s8 *a, s8 *b);
 extern void func_02026268(s32 a, u8 *b, u8 *c);
@@ -168,9 +168,9 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 switch (a->sub) {
                 case 0:
                     func_0206deec(r7, vv);
-                    q1 = func_020b6140(r7, 0x83);
+                    q1 = Unit_GetDataProperty(r7, 0x83);
                     if ((u8)(k + 0xfe) <= 1) q1 = -q1;
-                    q0 = func_020b6140(r7, 0x84);
+                    q0 = Unit_GetDataProperty(r7, 0x84);
                     break;
                 case 1: {
                     func_0205d9b0(h, &p, &q);
@@ -179,15 +179,15 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 }
                 case 2:
                     func_0206df28(r7, vv);
-                    q1 = func_020b6140(r7, 0x85);
+                    q1 = Unit_GetDataProperty(r7, 0x85);
                     if ((u8)(k + 0xfe) <= 1) q1 = -q1;
-                    q0 = func_020b6140(r7, 0x86);
+                    q0 = Unit_GetDataProperty(r7, 0x86);
                     break;
                 case 3:
                     func_0206df28(r7, vv);
-                    q1 = func_020b6140(r7, 0x81);
+                    q1 = Unit_GetDataProperty(r7, 0x81);
                     if ((u8)(k + 0xfe) <= 1) q1 = -q1;
-                    q0 = func_020b6140(r7, 0x82);
+                    q0 = Unit_GetDataProperty(r7, 0x82);
                     if (k == 1 || k == 3) q0 += 8;
                     break;
                 case 4:

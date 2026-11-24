@@ -20,7 +20,7 @@ typedef struct {
     u8 b27;
 } Obj;
 
-extern Ent *func_020cb3bc(u32 a);
+extern Ent *ItemData_GetRecord(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, u32 *c);
 extern void func_020b02dc(Obj *o, u32 h, u32 sz);
 extern s32 func_0204aa60(u32 h);
@@ -44,7 +44,7 @@ void func_0210ad1c(u32 base, u32 incoming_h, u32 id, u8 *dst)
     Obj *p;
     h = incoming_h;
     if (id != 0 && id < 0x19c) ok = 1; else ok = 0;
-    if (ok != 0) e = func_020cb3bc(id);
+    if (ok != 0) e = ItemData_GetRecord(id);
     i = 0;
     goto initial_loop_test;
 initial_loop_body:

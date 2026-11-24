@@ -18,12 +18,12 @@ typedef struct {
 
 extern G data_ov011_02143ca8;
 extern s32 func_0208ac10(void);
-extern u32 func_020b4e18(void *, s32);
+extern u32 Unit_GetProperty(void *, s32);
 extern void func_02040658(void *, void *);
 extern void func_0203e398(void *, void *);
 
 static inline BOOL fl(void *o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 
 void func_ov011_021429fc(Self *self) {

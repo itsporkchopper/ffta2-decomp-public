@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern u32 Rand_NextU32(s32 x);
-extern s32 func_020b4e18(s32 o, s32 n);
-extern s32 func_020b6140(s32 o, s32 n);
+extern s32 Unit_GetProperty(s32 o, s32 n);
+extern s32 Unit_GetDataProperty(s32 o, s32 n);
 
 s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
 {
@@ -15,14 +15,14 @@ s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
     s32 t;
 
     m3 = Rand_NextU32(0) % 3;
-    base = func_020b4e18(a, sel);
-    w = func_020b6140(a, c) * 10;
-    lvl = func_020b4e18(a, 0xe);
+    base = Unit_GetProperty(a, sel);
+    w = Unit_GetDataProperty(a, c) * 10;
+    lvl = Unit_GetProperty(a, 0xe);
     if (sel == 0x11) {
         if (lvl == 1) {
             q = 100;
         } else {
-            q = func_020b6140(a, d);
+            q = Unit_GetDataProperty(a, d);
         }
         if (Rand_NextU32(0) % 100 < q) {
             if (lvl > 1) {
@@ -34,7 +34,7 @@ s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
         if (lvl == 1) {
             v = 0;
         } else {
-            v = func_020b6140(a, d);
+            v = Unit_GetDataProperty(a, d);
         }
         t = v * 10;
         if (m3 == 0) {

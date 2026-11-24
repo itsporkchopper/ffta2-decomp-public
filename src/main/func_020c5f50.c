@@ -9,8 +9,8 @@ extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern u16 func_0205ea6c(u32 a, u32 b);
 extern s32 func_02045f50(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
-extern u32 func_020b4e18(u32 a, u32 b);
-extern u32 func_020b5278(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
+extern u32 BattleSlot_GetProperty(u32 a, u32 b);
 extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
 extern s32 func_020c09ac(u8 *b, s32 m, u32 x, u32 y);
 
@@ -37,11 +37,11 @@ BOOL func_020c5f50(S *s, u16 a, u8 x, u8 y, u32 flag)
     base2 = (u8 *)s + 0x10808;
     n = func_02045f50(base, s->f0, id, a, 0x10, x, y, sx, sy);
     w->cnt = 0;
-    lim = func_020b4e18(s->f0, 1);
+    lim = Unit_GetProperty(s->f0, 1);
     if (flag == 0) {
         lim = 0xff;
     } else {
-        lim = func_020b5278(lim, 0x34);
+        lim = BattleSlot_GetProperty(lim, 0x34);
     }
     lim &= 0xffff;
     i = 0;

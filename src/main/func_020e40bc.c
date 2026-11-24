@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-extern s32 func_020a370c(u32);
+extern s32 UiTexture_FindByName(u32);
 extern s32 func_020a3b14(u32);
 extern s32 func_020a3f2c(u32);
 extern void *func_020b4d38(void *);
@@ -12,8 +12,8 @@ extern void func_020b4d90(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, s32);
-extern s32 func_020caed0(u32);
-extern void func_020cad6c(u32, s32);
+extern s32 SystemData_GetTable(u32);
+extern void SystemData_LoadTable(u32, s32);
 extern u32 func_02094160(u32);
 extern u32 func_020a48b0(u32);
 extern void func_02099e50(u32, u32);
@@ -40,8 +40,8 @@ extern s32 func_020cbab8(void);
 extern void func_020cb968(u32, u32);
 extern s32 func_020e19a0(u32, void *, s32);
 extern u32 func_020e502c(u32, void *);
-extern void func_020b278c(void *, s32, s32, u32, u32);
-extern void func_020b25c8(void *);
+extern void UiObj_SetRect(void *, s32, s32, u32, u32);
+extern void UiObj_ShowTree(void *);
 extern void func_020e3a78(void *);
 extern void func_020e3eec(void *);
 extern s32 func_020e3a70(void);
@@ -91,7 +91,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
         case 0: case 1:
             goto found;
         case 2:
-            switch (func_020a370c(r6->f4)) { case 0: goto found; }
+            switch (UiTexture_FindByName(r6->f4)) { case 0: goto found; }
             goto next1;
         case 15:
             if (func_020a3b14(r6->f4) != 0) {
@@ -135,7 +135,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 o->b85++;
                 break;
             case 2:
-                q->f8 = func_020a370c(r6->f4);
+                q->f8 = UiTexture_FindByName(r6->f4);
                 if (q->f8 != 0) {
                     if (func_020a3f2c(q->f8) != 0) q->state = 0;
                     else q->state = 1;
@@ -168,10 +168,10 @@ s32 func_020e40bc(O *op, u32 *mp) {
             }
             case 4: {
                 u8 st;
-                if (func_020caed0(r6->f4) != 0) {
+                if (SystemData_GetTable(r6->f4) != 0) {
                     st = 1;
                 } else {
-                    func_020cad6c(r6->f4, -1);
+                    SystemData_LoadTable(r6->f4, -1);
                     st = 2;
                 }
                 q->state = st;
@@ -378,7 +378,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                     u32 x;
                     b2[idx].type = 2;
                     q = b2 + idx;
-                    x = func_020a370c(bufd8[x9]);
+                    x = UiTexture_FindByName(bufd8[x9]);
                     q->f8 = x;
                     if (x != 0) {
                         if (func_020a3f2c(x) != 0) q->state = 0;
@@ -409,8 +409,8 @@ s32 func_020e40bc(O *op, u32 *mp) {
     cond2:
         if (i < p->count) goto body2;
         if (b != 0) func_020b4d90(pool);
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
-        func_020b25c8(o);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(o);
         func_020e3a78(o);
         break;
     }

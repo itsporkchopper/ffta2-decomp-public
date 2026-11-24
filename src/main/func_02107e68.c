@@ -54,8 +54,8 @@ extern struct { u32 f0; u32 f4; Q *f8; } data_02132410;
 extern const Pt data_0211b818[4];
 extern u8 data_0211e1ec[];
 extern T *func_020b1084(void *a, u32 b, s32 c, void *d);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
-extern E *func_020b1888(void *a, s32 id);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
+extern E *UiElement_FindById(void *a, s32 id);
 extern void func_020b3790(void *w, void *fn);
 extern void func_020b4c24(void *w, void *a, s32 b, s32 c);
 extern u32 func_020b3968(void *w);
@@ -64,10 +64,10 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void *func_020a5278(void *a, s32 b, s32 c);
 extern void func_020b0c04(void *a, void *b);
 extern void func_020b2574(void *o, Pt *p);
-extern void func_020b25c8(void *o);
+extern void UiObj_ShowTree(void *o);
 extern void func_020a2ae8(s32 a);
-extern void func_020ca9bc(void *a);
-extern void func_020caa18(void *a);
+extern void HitRects_Register(void *a);
+extern void HitRects_Unregister(void *a);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
@@ -93,8 +93,8 @@ s32 func_02107e68(O *o, s32 *m)
         } else {
             t = func_020b1084((u8 *)o + 0x24, k, 3, o);
         }
-        func_020b278c(o, t->h4, t->h6, t->h8, t->ha);
-        w = func_020b1888((u8 *)o + 0x24, 0x3f)->f14;
+        UiObj_SetRect(o, t->h4, t->h6, t->h8, t->ha);
+        w = UiElement_FindById((u8 *)o + 0x24, 0x3f)->f14;
         o->f88 = w;
         if (w != 0) {
             ((W0 *)w)->fc4 |= 0x40;
@@ -103,19 +103,19 @@ s32 func_02107e68(O *o, s32 *m)
         func_020b4c24(o->f88, ((u8 *)o + 0x90), 0xffff, 0);
         {
             void *b = o->f88 ? ((W0 *)o->f88)->f7c : 0;
-            o->f1dc = func_020b1888((u8 *)b + 0x24, 0);
-            o->f200 = (B *)func_020b1888((u8 *)b + 0x24, 0x18);
-            o->f1e0 = func_020b1888((u8 *)b + 0x24, 0x16);
-            o->f1e4 = func_020b1888((u8 *)b + 0x24, 4);
-            o->f1e8 = func_020b1888((u8 *)b + 0x24, 7);
-            o->f1ec = func_020b1888((u8 *)b + 0x24, 0xa);
-            o->f204 = func_020b1888((u8 *)b + 0x24, 0x22);
-            o->f208 = func_020b1888((u8 *)b + 0x24, 0x25);
-            o->f1f0 = (B *)func_020b1888((u8 *)b + 0x24, 0x13);
-            o->f1f4 = (B *)func_020b1888((u8 *)b + 0x24, 0x12);
-            o->f1f8 = (B *)func_020b1888((u8 *)b + 0x24, 0x11);
-            o->f1fc = (B *)func_020b1888((u8 *)b + 0x24, 0x2d);
-            o->f20c = func_020b1888((u8 *)b + 0x24, 0x15);
+            o->f1dc = UiElement_FindById((u8 *)b + 0x24, 0);
+            o->f200 = (B *)UiElement_FindById((u8 *)b + 0x24, 0x18);
+            o->f1e0 = UiElement_FindById((u8 *)b + 0x24, 0x16);
+            o->f1e4 = UiElement_FindById((u8 *)b + 0x24, 4);
+            o->f1e8 = UiElement_FindById((u8 *)b + 0x24, 7);
+            o->f1ec = UiElement_FindById((u8 *)b + 0x24, 0xa);
+            o->f204 = UiElement_FindById((u8 *)b + 0x24, 0x22);
+            o->f208 = UiElement_FindById((u8 *)b + 0x24, 0x25);
+            o->f1f0 = (B *)UiElement_FindById((u8 *)b + 0x24, 0x13);
+            o->f1f4 = (B *)UiElement_FindById((u8 *)b + 0x24, 0x12);
+            o->f1f8 = (B *)UiElement_FindById((u8 *)b + 0x24, 0x11);
+            o->f1fc = (B *)UiElement_FindById((u8 *)b + 0x24, 0x2d);
+            o->f20c = UiElement_FindById((u8 *)b + 0x24, 0x15);
         }
         o->f1f4->f8.b22 = 0;
         o->f1f8->f8.b22 = 0;
@@ -135,12 +135,12 @@ s32 func_02107e68(O *o, s32 *m)
         buf = *(P4 *)data_0211b818;
         func_020b2574(o, buf.p);
         o->b84 &= ~2;
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         func_020a2ae8(0xc);
         break;
     }
     case 5:
-        func_020ca9bc(((u8 *)o + 0x90));
+        HitRects_Register(((u8 *)o + 0x90));
         o->b84 |= 2;
         break;
     case 12: {
@@ -196,7 +196,7 @@ s32 func_02107e68(O *o, s32 *m)
         }
         break;
     case 4:
-        func_020caa18(((u8 *)o + 0x90));
+        HitRects_Unregister(((u8 *)o + 0x90));
         o->b84 &= ~2;
         o->b84 &= ~4;
         break;

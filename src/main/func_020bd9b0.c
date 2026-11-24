@@ -5,18 +5,18 @@ extern void func_020e06e4(s32 a, void *b);
 extern void func_020e086c(s32 v);
 extern s32 MsgGroup_GetLoadState(s32 a);
 extern void Msg_LoadGroup(s32 a, s32 b, s32 c);
-extern u32 func_020b6140(u32 a, s32 b);
+extern u32 Unit_GetDataProperty(u32 a, s32 b);
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
-extern s32 func_020d0bf8(s32 a);
+extern s32 SaveData_GetFlag(s32 a);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
-extern u32 func_020b4e18(u32 a, s32 b);
+extern u32 Unit_GetProperty(u32 a, s32 b);
 extern s32 func_020b6f4c(u32 a, void *w);
 extern void func_020bd444(void *self, s32 i);
 extern s32 func_020b5110(u32 a);
 extern s32 func_020bc1e8(u32 a);
 extern s32 func_020bc250(u32 a);
 extern s32 func_020bc2f8(u32 a);
-extern s32 func_020b5980(u32 a, s32 b);
+extern s32 Unit_TestFlagSafe(u32 a, s32 b);
 typedef struct {
     u8 pad0[0x7c];
     u32 f7c;
@@ -69,13 +69,13 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
         self->f7d4[2] = 0x1f;
         Msg_LoadGroup(5, 0x1f, 1);
     }
-    if (func_020b6140(self->f7c, 0x8f) == 0) {
+    if (Unit_GetDataProperty(self->f7c, 0x8f) == 0) {
         *(u32 *)(b + 4) = Msg_GetString(0xed7, 0, 0);
         *(u16 *)(b + 0x408) = 5;
-        if (func_020d0bf8(0x33) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, 0, 1);
+        if (SaveData_GetFlag(0x33) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, 0, 1);
         n++;
     }
-    v = func_020b4e18(self->f7c, 0xa) & 0xff;
+    v = Unit_GetProperty(self->f7c, 0xa) & 0xff;
     if (v != 0) {
         *(u32 *)(b + n * 4 + 4) = Msg_GetString((u16)(v + 0x7d0), 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 6;
@@ -83,7 +83,7 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
         if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
         n++;
     }
-    v = func_020b4e18(self->f7c, 0xb) & 0xff;
+    v = Unit_GetProperty(self->f7c, 0xb) & 0xff;
     if (v != 0) {
         *(u32 *)(b + n * 4 + 4) = Msg_GetString((u16)(v + 0x7d0), 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 7;
@@ -103,7 +103,7 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
         *(u32 *)(b + n * 4 + 4) = Msg_GetString(0x828, 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 9;
         if (func_020bc2f8(self->f7c) == 0) func_020bd444(self, n);
-        if (func_020b5980(self->f7c, 0x21) != 0) func_020bd444(self, n);
+        if (Unit_TestFlagSafe(self->f7c, 0x21) != 0) func_020bd444(self, n);
         n++;
     }
     a->f34 = Msg_GetString(0x2336, 0, 0);

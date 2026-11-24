@@ -47,18 +47,18 @@ extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
 extern u32 func_ov007_02135614(void);
 extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern O *func_020b1888(void *a, u32 b);
+extern O *UiElement_FindById(void *a, u32 b);
 extern void func_020b020c(O *o, u32 a, u32 b);
 extern void func_ov007_0213953c(A *a, u32 b);
-extern void func_020b278c(A *a, s32 b, s32 c, u32 d, u32 e);
+extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
 extern void func_020ca704(void *a);
 extern void func_020ca730(void *a, R *r, u32 c);
 extern void func_020b2574(A *a, B *b);
-extern void func_020b25c8(A *a);
-extern void func_020ca9bc(void *a);
-extern void func_020b2658(A *a);
-extern void func_020caa18(void *a);
-extern void func_020b1fdc(A *a);
+extern void UiObj_ShowTree(A *a);
+extern void HitRects_Register(void *a);
+extern void UiObj_HideTree(A *a);
+extern void HitRects_Unregister(void *a);
+extern void UiObj_Destroy(A *a);
 extern u32 Stub_ReturnZero(A *a, u32 b);
 extern u8 data_ov007_02142970[];
 extern B data_ov007_02142622;
@@ -95,9 +95,9 @@ u32 func_ov007_02139584(A *a, u32 *m)
         *(u32 *)((u8 *)a + 0x80) = 0;
         a->f1c8 = d[0];
         a->f1ca = *(u16 *)(d + 2);
-        func_020b020c(func_020b1888((u8 *)a + 0x24, 0xa), a->f1ca, 0);
+        func_020b020c(UiElement_FindById((u8 *)a + 0x24, 0xa), a->f1ca, 0);
         func_ov007_0213953c(a, *(u32 *)(d + 4));
-        func_020b278c(a, t->s4, (s16)(t->ua * a->f1c8 + t->s6), t->u8, t->ua);
+        UiObj_SetRect(a, t->s4, (s16)(t->ua * a->f1c8 + t->s6), t->u8, t->ua);
         func_020ca704((u8 *)a + 0x84);
         rc.x = a->x1c;
         rc.y = a->y1e + 2;
@@ -106,26 +106,26 @@ u32 func_ov007_02139584(A *a, u32 *m)
         func_020ca730((u8 *)a + 0x84, &rc, 8);
         buf = data_ov007_02142622;
         func_020b2574(a, &buf);
-        func_020b25c8(a);
+        UiObj_ShowTree(a);
         break;
     }
     case 5:
-        func_020ca9bc((u8 *)a + 0x84);
+        HitRects_Register((u8 *)a + 0x84);
         a->b0 = 1;
         break;
     case 8:
         if (a->b1) {
-            func_020b2658(a);
+            UiObj_HideTree(a);
             a->b1 = 0;
         }
         break;
     case 4:
-        func_020caa18((u8 *)a + 0x84);
+        HitRects_Unregister((u8 *)a + 0x84);
         break;
     case 6:
         a->b3 = 1;
         if (a->b4) {
-            func_020b1fdc(a);
+            UiObj_Destroy(a);
         }
         break;
     default:

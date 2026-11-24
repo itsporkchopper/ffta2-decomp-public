@@ -32,8 +32,8 @@ extern u32 func_020e501c(void *s, s32 a, void *o);
 extern void func_020fd1ec(O *o);
 extern void func_020fd074(O *o, u32 b);
 extern u32 func_020e51f0(u32 a, void *b);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b25c8(void *o);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_ShowTree(void *o);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 extern s32 func_020e5490(u32 a);
 extern s32 func_020fd3bc(O *o);
@@ -41,7 +41,7 @@ extern s32 func_020fd318(O *o);
 extern void func_020e552c(u32 a);
 extern s32 func_020e5540(u32 a);
 extern void func_020e5560(u32 a);
-extern void func_020e50b8(u32 a);
+extern void ResourceLoad_RequestDestroy(u32 a);
 s32 func_020fd510(O *o, M *m)
 {
     D *d;
@@ -82,8 +82,8 @@ s32 func_020fd510(O *o, M *m)
     old:
         func_020fd074(o, func_020e51f0(o->f124, data_0211e63c));
     done7:
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
-        func_020b25c8(o);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(o);
         break;
     case 3:
         o->b7c = 3;
@@ -112,7 +112,7 @@ s32 func_020fd510(O *o, M *m)
         break;
     case 2:
         if (o->f124 != 0) {
-            func_020e50b8(o->f124);
+            ResourceLoad_RequestDestroy(o->f124);
             o->f124 = 0;
         }
         break;

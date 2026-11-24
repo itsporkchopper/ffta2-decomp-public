@@ -10,8 +10,8 @@ extern s16 func_02070478(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern u32 func_020709b0(void *a, s32 n);
 typedef struct { u8 pad[0x20]; u32 b0 : 2; u32 b2 : 1; } CB;
-extern CB *func_020cb068(u32 a);
-extern s32 func_020b6140(u32 id, u32 k);
+extern CB *AbilityData_GetRecord(u32 a);
+extern s32 Unit_GetDataProperty(u32 id, u32 k);
 extern s32 func_020ec144(void *p, u32 a, u32 id, u32 b);
 extern const u8 data_0211c8b0[];
 extern const u8 data_0211c8bc[];
@@ -159,7 +159,7 @@ done:
     r4 = func_020709b0(arr, count);
     switch (a5 < 0xff) {
     default:
-        p = func_020cb068(a12);
+        p = AbilityData_GetRecord(a12);
         switch (r4 & 7) {
         case 2:
             if (r4 & 8) {
@@ -167,7 +167,7 @@ done:
                 if (r4 & 0x40) out->ha = 3;
             }
             if (p->b2 == 0) {
-                if (func_020b6140(id, 0x8b) != 0) {
+                if (Unit_GetDataProperty(id, 0x8b) != 0) {
                     if (out->ha == 0x13) out->ha = 0x18;
                 }
             }

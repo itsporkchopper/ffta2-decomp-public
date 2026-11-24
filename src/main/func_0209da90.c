@@ -4,7 +4,7 @@ extern s32 func_02091608(void);
 extern void MI_CpuFill8(void *d, u32 v, u32 n);
 extern u32 func_020916a8(u32 a);
 extern u32 func_02094160(u32 a);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void func_02091738(u32 a);
 extern void func_02025cbc(void *a);
 extern void func_02091624(u32 a);
@@ -34,7 +34,7 @@ s32 func_0209da90(u8 *self, u8 *p) {
         i = 0;
         if (first != 0) {
             buf[5] = n - 1;
-            buf[1] = func_020b4e18(func_02094160(func_020916a8(i)), 2);
+            buf[1] = Unit_GetProperty(func_02094160(func_020916a8(i)), 2);
             i = (i + 1) & 0xff;
         } else {
             buf[1] = 0xff;
@@ -43,7 +43,7 @@ s32 func_0209da90(u8 *self, u8 *p) {
         j = 0;
         goto cond;
     body:
-        (buf + 6)[j] = func_020b4e18(func_02094160(func_020916a8(i)), 2);
+        (buf + 6)[j] = Unit_GetProperty(func_02094160(func_020916a8(i)), 2);
         i = (i + 1) & 0xff;
         j++;
     cond:

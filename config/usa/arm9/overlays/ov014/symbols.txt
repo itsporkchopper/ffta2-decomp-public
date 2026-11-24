@@ -1,4 +1,4 @@
-func_ov014_02132fc0 kind:function(arm,size=0xc4) addr:0x02132fc0
-func_ov014_02133084 kind:function(arm,size=0x7c) addr:0x02133084
-func_ov014_02133100 kind:function(arm,size=0x254) addr:0x02133100
-func_ov014_02133354 kind:function(arm,size=0xc0) addr:0x02133354
+SaveWrite_ShowMessageWindow kind:function(arm,size=0xc4) addr:0x02132fc0
+SaveWrite_ShowMessageWaitInput kind:function(arm,size=0x7c) addr:0x02133084
+SaveWrite_WriteSlot kind:function(arm,size=0x254) addr:0x02133100
+SaveWrite_Main kind:function(arm,size=0xc0) addr:0x02133354

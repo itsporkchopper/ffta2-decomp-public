@@ -11,7 +11,7 @@ extern u8 *func_020cb288(u32 a);
 extern u32 func_020f524c(u32 a);
 extern void func_020f50bc(u32 a, u8 *b);
 extern u8 func_020bb9e0(u32 a, u32 b, u32 *c, u32 d);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 
 void func_ov007_0213e348(R *r, u16 id)
 {
@@ -30,7 +30,7 @@ void func_ov007_0213e348(R *r, u16 id)
     i = 0;
     goto cond;
 body:
-    fl = (func_020b4e18(r->e[i], 8) & 2) ? 1 : 0;
+    fl = (Unit_GetProperty(r->e[i], 8) & 2) ? 1 : 0;
     if (fl != 0) {
         u32 t = r->e[i];
         r->e[i] = r->e[0];

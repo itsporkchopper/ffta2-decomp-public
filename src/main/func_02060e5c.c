@@ -6,11 +6,11 @@ typedef struct O {
     u8 b6, b7, b8, b9, ba;
 } O;
 
-extern s32 func_020b4e18(u32 a, s32 b);
+extern s32 Unit_GetProperty(u32 a, s32 b);
 
 static inline s32 chk(u32 id)
 {
-    return (func_020b4e18(id, 8) & 0x20) != 0;
+    return (Unit_GetProperty(id, 8) & 0x20) != 0;
 }
 
 void func_02060e5c(O *o, s32 d)

@@ -7,7 +7,7 @@ typedef struct { u16 a; u16 b; u32 c; u32 h; } E;
 
 extern void func_ov004_02139fd8(void);
 extern int func_020e8b6c(void);
-extern int func_020b59a8(int, int, int);
+extern int UnitData_GetProperty(int, int, int);
 extern u32 func_ov004_0213374c(u32, u32);
 extern void func_ov004_0213398c(u32, int, int, int);
 extern void func_ov004_021338ec(u32, int, int, int, int);
@@ -34,12 +34,12 @@ b1:
     {
         int c = *(s8 *)(gAuction.p + i * 0x118 + 0x127);
         if (c == 0x20) {
-            ra = func_020b59a8(1, 0, 0x57);
-            rb = func_020b59a8(1, 0, 0x53);
+            ra = UnitData_GetProperty(1, 0, 0x57);
+            rb = UnitData_GetProperty(1, 0, 0x53);
         } else {
             rb = *(u8 *)(*(u8 **)(gAuction.p + 0x958) + c * 0x30 + 0x2d);
-            ra = func_020b59a8(0, rb, 0x58);
-            rb = func_020b59a8(0, rb, 0x55);
+            ra = UnitData_GetProperty(0, rb, 0x58);
+            rb = UnitData_GetProperty(0, rb, 0x55);
         }
     }
     rb = func_ov004_0213374c((u16)rb, (u16)ra);

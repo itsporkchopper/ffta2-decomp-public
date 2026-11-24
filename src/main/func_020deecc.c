@@ -12,7 +12,7 @@ typedef struct Obj {
 
 extern u32 func_020ca450(Obj *o);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 func_020ca7b4(void *p, s32 a, s32 b, s32 c);
+extern s32 HitRects_FindAt(void *p, s32 a, s32 b, s32 c);
 
 s32 func_020deecc(Obj *o)
 {
@@ -25,7 +25,7 @@ s32 func_020deecc(Obj *o)
     if (o == 0) return 0;
     if (o->f88_16 == 0) return 0;
     if (r5 == 0 || r == 0) return 0;
-    r = func_020ca7b4((u8 *)o + 0x8c, x[1], x[0], 1);
+    r = HitRects_FindAt((u8 *)o + 0x8c, x[1], x[0], 1);
     if (r >= 0) {
         if (o->f88_20 == 0 && (r5 & 2) != 0) {
             o->f88_a = 1;

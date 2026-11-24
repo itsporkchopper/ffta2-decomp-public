@@ -7,13 +7,13 @@ extern G (gAuction);
 extern s8 (data_ov004_0213dd80[]);
 extern s8 (data_021318a6[]);
 extern u8 *func_020b1084(void *a, u32 b, s32 c, void *d);
-extern u8 *func_020b1888(void *a, s32 b);
-extern void func_020b278c(void *self, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b25c8(void *self);
+extern u8 *UiElement_FindById(void *a, s32 b);
+extern void UiObj_SetRect(void *self, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_ShowTree(void *self);
 extern void func_020b2910(void *self);
 extern void func_020b293c(void *self);
 extern s32 Stub_ReturnZero(void *self, s32 a);
-extern void func_ov004_02134510(s32 a);
+extern void Auction_PlaySound(s32 a);
 extern void func_ov004_021357c8(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag);
 extern void func_ov004_02135920(u8 *self, s32 x, s32 y, u32 p, s32 n);
 extern void func_ov004_021359d8(u8 *self, s32 a, s32 b, s32 c);
@@ -51,11 +51,11 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
         } else {
             r = func_020b1084(self + 0x24, arg, 0, self);
         }
-        t = func_020b1888(self + 0x24, 0x1e);
+        t = UiElement_FindById(self + 0x24, 0x1e);
         *(s32 *)(Q + 0x9a4) = *(s16 *)(t + 0xc);
-        func_020b278c(self, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 0xa));
+        UiObj_SetRect(self, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 0xa));
         if (self != 0) self[0x6b] = 1;
-        func_020b25c8(self);
+        UiObj_ShowTree(self);
         break;
     }
     case 0xb: {
@@ -138,8 +138,8 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                             q->active = 0;
                             ent->count = ent->count + 1;
                             if (W32(0x9f0) == 0) {
-                                if (i == 0) func_ov004_02134510(0x8007);
-                                else func_ov004_02134510(0x8008);
+                                if (i == 0) Auction_PlaySound(0x8007);
+                                else Auction_PlaySound(0x8008);
                             }
                         }
                         *(s32 *)(Q + j * 8 + 0x7a4) = q->x;

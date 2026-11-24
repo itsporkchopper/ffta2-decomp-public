@@ -62,7 +62,7 @@ typedef struct {
 } O;
 
 extern void *func_020e5274(void *h, s32 i);
-extern void *func_020a1768(s32 a, s32 b);
+extern void *Heap_AllocById(s32 a, s32 b);
 extern s32 func_020e8e90(void *a, void *b);
 extern s32 func_020e8ea4(void *a, void *b);
 extern s32 func_020ea7fc(s32 n);
@@ -93,10 +93,10 @@ void func_020e2e28(O *o)
     r5 = func_020e5274(o->fe8, 1);
     o->fd0 = r4->f4;
     o->fcc = f;
-    o->fac = func_020a1768(1, r5->f2 << 4);
+    o->fac = Heap_AllocById(1, r5->f2 << 4);
     r7 = func_020e8e90(r4, r5);
     r7 += r5->f6 << 4;
-    o->fb0 = func_020a1768(9, r7);
+    o->fb0 = Heap_AllocById(9, r7);
     r7 = func_020e8ea4(r4, r5);
     if (r7 & 3) {
         r7 += 4 - (r7 & 3);

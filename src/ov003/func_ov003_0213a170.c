@@ -4,7 +4,7 @@ typedef struct E { u8 pad[0x14]; s32 kind; u8 pad2[0x30 - 0x18]; } E;
 typedef struct G { u8 pad0[0x8360]; E *p8360; } G;
 extern G *gWorldMap;
 extern s32 func_02091f4c(u32 a);
-extern void func_ov003_02132fc0(u32 a);
+extern void WorldMap_PlaySound(u32 a);
 extern u32 func_ov003_02139e78(u32 *a, u32 b, s32 c);
 extern void func_ov003_02133630(u32 a);
 extern void func_ov003_02138e10(u32 a);
@@ -15,7 +15,7 @@ u32 func_ov003_0213a170(u32 *a, s32 b, s32 c)
     s32 t;
     u32 r;
     t = func_02091f4c(8);
-    if (t != 0 && c != 0) func_ov003_02132fc0(1);
+    if (t != 0 && c != 0) WorldMap_PlaySound(1);
     r = func_ov003_02139e78(a, 0xc, t);
     if ((r & 1) != 0) {
         switch (gWorldMap->p8360[b].kind) {

@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void func_020b1fdc(void *p);
+extern void UiObj_Destroy(void *p);
 
 void func_0210cd2c(void *p)
 {
     if (p == 0) return;
-    func_020b1fdc(p);
+    UiObj_Destroy(p);
 }

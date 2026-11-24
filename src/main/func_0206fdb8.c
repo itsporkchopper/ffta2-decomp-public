@@ -8,7 +8,7 @@ extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(void *p, s32 id);
 extern void func_020a06e4(u8 a, u8 b);
 extern void func_020a0798(s32 a);
-extern u32 func_020b4e18(s32 a, s32 b);
+extern u32 Unit_GetProperty(s32 a, s32 b);
 extern void func_020477b8(u32 a);
 extern void func_020479fc(u32 a, s32 b);
 extern void func_0206d6bc(void);
@@ -29,7 +29,7 @@ u32 func_0206fdb8(u8 *a, s32 b, u32 c, L *d, E *e)
     Q *q;
     func_020a06e4(y / 32, x / 32);
     func_020a0798(4);
-    e->f0 = func_020b4e18(b, 1);
+    e->f0 = Unit_GetProperty(b, 1);
     e->f4 = c;
     e->flag = (c & 0x10) != 0;
     func_020477b8(*(u32 *)(a + 0xc90c));

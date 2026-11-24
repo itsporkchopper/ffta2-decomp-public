@@ -28,7 +28,7 @@ typedef struct {
     Inner *inner;
 } Obj;
 
-extern void *func_020b1888(void *, s32);
+extern void *UiElement_FindById(void *, s32);
 extern void func_020afb64(void *, u8);
 extern Flags *func_020e89a0(void);
 extern void func_020b020c(void *, u32, s32);
@@ -48,7 +48,7 @@ s32 func_ov004_0213b090(Obj *o, void *a, s32 unused, s32 c)
     } else {
         sel = 0;
     }
-    h = func_020b1888(a, 0);
+    h = UiElement_FindById(a, 0);
     func_020afb64(h, sel);
     r = func_020e89a0();
     switch (c) {
@@ -59,6 +59,6 @@ s32 func_ov004_0213b090(Obj *o, void *a, s32 unused, s32 c)
     case 4: if (r->b7) v = 0x1be6; break;
     case 5: if (r->c0) v = 0x1be7; break;
     }
-    func_020b020c(func_020b1888(a, 5), (u16)v, 0);
+    func_020b020c(UiElement_FindById(a, 5), (u16)v, 0);
     return 1;
 }

@@ -30,7 +30,7 @@ extern void func_0206e6ac(s32, s32, s32, s32, s32);
 extern void func_0206e100(s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, s32);
 extern void Unit_SetFlag(s32, s32, s32);
-extern s32 func_020b4e18(s32, s32);
+extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_020adbe4(void);
 extern void func_020ad788(void);
 extern void func_020642b0(s32, s32, s32);
@@ -41,7 +41,7 @@ extern s32 Unit_TestFlag(s32, s32);
 extern s32 func_02071c1c(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020e7098(void);
-extern s32 func_020b5424(s32, s32);
+extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_0207b874(void);
 extern void func_0208328c(s32);
 extern void func_0207bbfc(s32, s32, void *, s32, s32, s32, s32, s32);
@@ -118,7 +118,7 @@ B:
     c1:
         if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) goto b1;
         Unit_SetFlag(a, 2, 0);
-        *(s16 *)(a + 0x34) = func_020b4e18(a, 0x1e);
+        *(s16 *)(a + 0x34) = Unit_GetProperty(a, 0x1e);
         if (func_020adbe4() != 0) {
             func_020ad788();
         }
@@ -144,8 +144,8 @@ B:
         MI_CpuFill8(&st, 0, 0x1c);
         func_020e7098();
         st.f0 = 0;
-        st.a = func_020b5424(r5, 0x2e);
-        st.b = func_020b5424(r5, 0x2f);
+        st.a = Unit_GetBattleSlotProperty(r5, 0x2e);
+        st.b = Unit_GetBattleSlotProperty(r5, 0x2f);
         st.w10 = 0;
         st.wc = 0x31f;
         st.f14 = 1;
@@ -157,8 +157,8 @@ B:
         {
             s32 b1 = Battle_GetContext();
             s32 b2 = Battle_GetContext();
-            s32 x = func_020b5424(a, 0x2e);
-            s32 y = func_020b5424(a, 0x2f);
+            s32 x = Unit_GetBattleSlotProperty(a, 0x2e);
+            s32 y = Unit_GetBattleSlotProperty(a, 0x2f);
             func_0207bbfc(*(s32 *)(b1 + 0xc91c), b2, &st, 1, a, (u8)x, (u8)y, 0);
         }
         Unit_SetFlag(a, 0x33, r4);
@@ -166,8 +166,8 @@ B:
         func_0208328c(0);
         func_02070174(Battle_GetContext() + 0x6c + 0xc400);
         {
-            s32 x = func_020b5424(a, 0x2e);
-            s32 y = func_020b5424(a, 0x2f);
+            s32 x = Unit_GetBattleSlotProperty(a, 0x2e);
+            s32 y = Unit_GetBattleSlotProperty(a, 0x2f);
             func_020473b0(pos, (u8)x, (u8)y, st.a, st.b);
         }
         func_0206ddd4(pos[0], pos[1], 0x10);
@@ -179,7 +179,7 @@ B:
         r4 = Battle_GetContext();
         func_020827f8(r4, *(s32 *)(Battle_GetContext() + 0xc91c), 0, 0);
         func_020676d4();
-        func_020b4e18(a, 1);
+        Unit_GetProperty(a, 1);
         func_020b9e78();
         func_0206d530();
         func_020e70fc();

@@ -22,8 +22,8 @@ typedef struct {
     s32 f18;
 } O;
 
-extern void func_020a18a4(s32 a, s32 *b);
-extern s32 func_020a1768(s32 a, s32 b);
+extern void Heap_FreeById(s32 a, s32 *b);
+extern s32 Heap_AllocById(s32 a, s32 b);
 
 void func_020b03a8(O *o)
 {
@@ -35,7 +35,7 @@ void func_020b03a8(O *o)
         if (o->h16 != 0) {
             a = 8;
         }
-        func_020a18a4(a, &o->f18);
+        Heap_FreeById(a, &o->f18);
         o->f18 = -1;
     }
     e = o->e;
@@ -52,5 +52,5 @@ void func_020b03a8(O *o)
         o->f18 = -1;
         return;
     }
-    o->f18 = func_020a1768(a, sz);
+    o->f18 = Heap_AllocById(a, sz);
 }

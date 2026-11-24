@@ -47,14 +47,14 @@ typedef struct { u8 b0 : 1; } Fl;
 extern H data_02132410;
 extern const Q data_0211b7f8;
 extern P *func_020b1084(void *, u32, u32, void *);
-extern void func_020b278c(S *, s32, s32, u32, u32);
-extern E *func_020b1888(void *, u32);
+extern void UiObj_SetRect(S *, s32, s32, u32, u32);
+extern E *UiElement_FindById(void *, u32);
 extern void func_020ca704(void *);
 extern void func_020b2574(S *, Q *);
-extern void func_020b25c8(S *);
+extern void UiObj_ShowTree(S *);
 extern void func_020ca724(void *, u32);
-extern void func_020ca9bc(void *);
-extern void func_020caa18(void *);
+extern void HitRects_Register(void *);
+extern void HitRects_Unregister(void *);
 extern void func_020b020c(E *, u32, u32);
 extern u16 func_020afaa0(E *);
 extern void func_020ca730(void *, s32 *, u32);
@@ -72,37 +72,37 @@ s32 func_021071ac(S *self, M *msg)
         } else {
             p = func_020b1084(self->f24, k, 2, self);
         }
-        func_020b278c(self, p->f4, p->f6, p->f8, p->fa);
-        self->e88[0] = func_020b1888(self->f24, 0xf);
-        self->ea8[0] = func_020b1888(self->f24, 0x10);
-        self->e88[1] = func_020b1888(self->f24, 0x12);
-        self->ea8[1] = func_020b1888(self->f24, 0x13);
-        self->e88[2] = func_020b1888(self->f24, 0x15);
-        self->ea8[2] = func_020b1888(self->f24, 0x16);
-        self->e88[3] = func_020b1888(self->f24, 0x18);
-        self->ea8[3] = func_020b1888(self->f24, 0x19);
-        self->e88[4] = func_020b1888(self->f24, 0x1b);
-        self->ea8[4] = func_020b1888(self->f24, 0x1c);
-        self->e88[5] = func_020b1888(self->f24, 0x1e);
-        self->ea8[5] = func_020b1888(self->f24, 0x1f);
-        self->e88[6] = func_020b1888(self->f24, 0x21);
-        self->ea8[6] = func_020b1888(self->f24, 0x22);
-        self->e88[7] = func_020b1888(self->f24, 0x24);
-        self->ea8[7] = func_020b1888(self->f24, 0x25);
-        self->fc8 = func_020b1888(self->f24, 0x26);
-        self->fcc = func_020b1888(self->f24, 8);
-        self->fd0 = func_020b1888(self->f24, 9);
+        UiObj_SetRect(self, p->f4, p->f6, p->f8, p->fa);
+        self->e88[0] = UiElement_FindById(self->f24, 0xf);
+        self->ea8[0] = UiElement_FindById(self->f24, 0x10);
+        self->e88[1] = UiElement_FindById(self->f24, 0x12);
+        self->ea8[1] = UiElement_FindById(self->f24, 0x13);
+        self->e88[2] = UiElement_FindById(self->f24, 0x15);
+        self->ea8[2] = UiElement_FindById(self->f24, 0x16);
+        self->e88[3] = UiElement_FindById(self->f24, 0x18);
+        self->ea8[3] = UiElement_FindById(self->f24, 0x19);
+        self->e88[4] = UiElement_FindById(self->f24, 0x1b);
+        self->ea8[4] = UiElement_FindById(self->f24, 0x1c);
+        self->e88[5] = UiElement_FindById(self->f24, 0x1e);
+        self->ea8[5] = UiElement_FindById(self->f24, 0x1f);
+        self->e88[6] = UiElement_FindById(self->f24, 0x21);
+        self->ea8[6] = UiElement_FindById(self->f24, 0x22);
+        self->e88[7] = UiElement_FindById(self->f24, 0x24);
+        self->ea8[7] = UiElement_FindById(self->f24, 0x25);
+        self->fc8 = UiElement_FindById(self->f24, 0x26);
+        self->fcc = UiElement_FindById(self->f24, 8);
+        self->fd0 = UiElement_FindById(self->f24, 9);
         func_020ca704(self->fd4);
         self->f218 = 1;
         q = data_0211b7f8;
         func_020b2574(self, &q);
         self->f84 &= ~2;
-        func_020b25c8(self);
+        UiObj_ShowTree(self);
         break;
     }
     case 5:
         func_020ca724(self->fd4, 1);
-        func_020ca9bc(self->fd4);
+        HitRects_Register(self->fd4);
         self->f84 |= 2;
         break;
     case 8: {
@@ -172,7 +172,7 @@ s32 func_021071ac(S *self, M *msg)
     }
     case 4:
         func_020ca724(self->fd4, 0);
-        func_020caa18(self->fd4);
+        HitRects_Unregister(self->fd4);
         self->f84 &= ~2;
         self->f84 &= ~4;
         break;

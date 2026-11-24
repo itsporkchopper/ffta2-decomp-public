@@ -2,13 +2,13 @@
 
 extern const u16 data_ov012_0213745c[];
 extern const u16 data_ov012_0213745e[];
-extern void func_020b25c8(u32);
+extern void UiObj_ShowTree(u32);
 extern u8 *func_020cb8f8(s32);
 extern void func_020bd3a0(u32);
 extern void func_020bd3c0(u32);
 extern void func_020bd3e0(u32);
 extern void func_020bd400(u32);
-extern void func_020d0c20(u32, s32);
+extern void SaveData_SetFlag(u32, s32);
 
 #pragma opt_propagation off
 void func_ov012_02133638(u8 *self) {
@@ -20,7 +20,7 @@ void func_ov012_02133638(u8 *self) {
     z = 0;
     *(u32 *)(self + 0x14) = *(u32 *)(self + 0x18);
     *(u32 *)(self + 0x18) = z;
-    func_020b25c8(*(u32 *)(self + 0x14));
+    UiObj_ShowTree(*(u32 *)(self + 0x14));
     ta = data_ov012_0213745c[self[0x24] * 2];
     tb = data_ov012_0213745e[self[0x24] * 2];
     *(u16 *)(self + 0x1c) = ta;
@@ -38,11 +38,11 @@ body:
         func_020bd3c0(e[4]);
         func_020bd3e0(e[1]);
         func_020bd400(e[2]);
-        if (*(u16 *)(e + 6) != 0) func_020d0c20(*(u16 *)(e + 6), 1);
-        if (*(u16 *)(e + 8) != 0) func_020d0c20(*(u16 *)(e + 8), 1);
-        if (*(u16 *)(e + 0xa) != 0) func_020d0c20(*(u16 *)(e + 0xa), 1);
-        if (*(u16 *)(e + 0xc) != 0) func_020d0c20(*(u16 *)(e + 0xc), 1);
-        if (*(u16 *)(e + 0xe) != 0) func_020d0c20(*(u16 *)(e + 0xe), 1);
+        if (*(u16 *)(e + 6) != 0) SaveData_SetFlag(*(u16 *)(e + 6), 1);
+        if (*(u16 *)(e + 8) != 0) SaveData_SetFlag(*(u16 *)(e + 8), 1);
+        if (*(u16 *)(e + 0xa) != 0) SaveData_SetFlag(*(u16 *)(e + 0xa), 1);
+        if (*(u16 *)(e + 0xc) != 0) SaveData_SetFlag(*(u16 *)(e + 0xc), 1);
+        if (*(u16 *)(e + 0xe) != 0) SaveData_SetFlag(*(u16 *)(e + 0xe), 1);
         return;
     }
     i++;

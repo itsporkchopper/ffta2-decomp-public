@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_020b4e18(s32 o, s32 n);
+extern s32 Unit_GetProperty(s32 o, s32 n);
 extern void MI_CpuCopy8(s32 src, void *dst, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_020ef574(s32 a, void *buf, u32 mask, s8 idx);
@@ -18,12 +18,12 @@ u32 func_020b87b0(s32 a, s32 b)
     if (a == 0) {
         return 0;
     }
-    cur = func_020b4e18(a, 0x29);
+    cur = Unit_GetProperty(a, 0x29);
     if (b == cur) {
         return mask;
     }
     *(u16 *)(a + 0x50) = b;
-    MI_CpuCopy8(func_020b4e18(a, 0x25), buf, 10);
+    MI_CpuCopy8(Unit_GetProperty(a, 0x25), buf, 10);
     r = func_020ef574(a, buf, mask, -1);
     if (r & 1) {
         mask |= 0x80000000;

@@ -88,13 +88,13 @@ extern const u8 data_0211b118[];
 extern s32 data_0211dee8;
 
 extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
-extern void *func_020b1888(void *p, s32 n);
+extern void *UiElement_FindById(void *p, s32 n);
 extern void func_020b0b84(void *p, s32 v);
-extern Dim *func_020a38e8(void *a, s32 b);
+extern Dim *UiTexture_GetRect(void *a, s32 b);
 extern void func_020afb54(void *p, void *f, Obj *o, s32 c);
 extern void func_020afb64(void *p, s32 v);
 extern void func_020b039c(void *p);
-extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
+extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b2574(Obj *o, const void *t);
 extern void func_020dd6f8(Obj *o);
 extern void func_020dd6b4(Obj *o);
@@ -105,7 +105,7 @@ extern void func_020b020c(void *p, u32 a, s32 z);
 extern s32 func_02085498(s32 a, s32 b);
 extern void func_020b048c(void *p, u8 f);
 extern s32 func_020bc2f8(s32 h);
-extern void func_020b0b7c(void *p, s32 v);
+extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
 extern void func_020dd5b8();
 
@@ -152,23 +152,23 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         i = 0;
         goto lc;
     lb:
-        func_020b0b84(func_020b1888(o->f24, ent->h8[i]), 0);
+        func_020b0b84(UiElement_FindById(o->f24, ent->h8[i]), 0);
         i++;
     lc:
         if (i < 2) goto lb;
-        p2 = func_020b1888(o->f24, ent->hc);
+        p2 = UiElement_FindById(o->f24, ent->hc);
         o->f90 = p2->fe;
         o->f92 = p2->f12;
-        dm = func_020a38e8(p2->f14, p2->f1a);
+        dm = UiTexture_GetRect(p2->f14, p2->f1a);
         o->f94 = dm->f2;
         o->f96 = dm->f6;
-        p2 = func_020b1888(o->f24, ent->h2);
+        p2 = UiElement_FindById(o->f24, ent->h2);
         func_020afb54(p2, func_020dd5b8, o, (o->f85 == 0 ? 2 : 3) & 0xff);
-        func_020afb64(func_020b1888(o->f24, ent->h4), 0);
-        p2 = func_020b1888(o->f24, ent->h6);
+        func_020afb64(UiElement_FindById(o->f24, ent->h4), 0);
+        p2 = UiElement_FindById(o->f24, ent->h6);
         p2->f8 |= 0x40000000;
-        func_020b039c(func_020b1888(o->f24, ent->h30));
-        func_020b278c(o, rec->f4, rec->f6, rec->f8, rec->fa);
+        func_020b039c(UiElement_FindById(o->f24, ent->h30));
+        UiObj_SetRect(o, rec->f4, rec->f6, rec->f8, rec->fa);
         func_020b2574(o, data_0211b064 + o->f85 * 16);
         o->f84 = 2;
         break;
@@ -195,7 +195,7 @@ s32 func_020ddc10(Obj *o, s32 *msg)
                     o->f98_6 = func_020dd344(o->fa0);
                     if (o->f98_6 == 0) {
                         b = 0;
-                        q = func_020b1888(o->f24, ent->h30);
+                        q = UiElement_FindById(o->f24, ent->h30);
                         if (data_0211dee8 != -1) {
                             ((Part3 *)q)->f27 = 1;
                             ((Part3 *)q)->f18 = data_0211dee8;
@@ -237,17 +237,17 @@ s32 func_020ddc10(Obj *o, s32 *msg)
     case 10:
         if (o->f80 != 0) {
             p2 = (Part2 *)((u8 *)data_0211af78 + o->f85 * 0x32);
-            p2 = func_020b1888(o->f24, ((Ent *)p2)->hc);
-            func_020a38e8(p2->f14, p2->f1a);
+            p2 = UiElement_FindById(o->f24, ((Ent *)p2)->hc);
+            UiTexture_GetRect(p2->f14, p2->f1a);
             BB = 0;
             if (o->f98_5 == 0) {
                 rr = func_020bc2f8(o->f80);
                 if (rr != 0) BB = 1;
             }
             if (BB != 0) {
-                func_020b0b7c(p2, data_0211b118[(u32)o->f8c >> 3]);
+                UiImage_SetPaletteIndex(p2, data_0211b118[(u32)o->f8c >> 3]);
             } else {
-                func_020b0b7c(p2, 1);
+                UiImage_SetPaletteIndex(p2, 1);
             }
         }
         break;

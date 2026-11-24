@@ -7,8 +7,8 @@ extern const char data_0211c6a0[];
 extern const char data_0211c6a4[];
 extern void func_01ff9218(void *, const char *, ...);
 extern void func_0206e018(u32, u8 *, u8 *);
-extern u32 func_020b4e18(u32, s32);
-extern s32 func_020b5980(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
+extern s32 Unit_TestFlagSafe(u32, s32);
 extern G *Battle_GetContext(void);
 extern void func_020700dc(void *);
 extern s32 func_020701f8(void *);
@@ -29,7 +29,7 @@ extern void func_0206cea0(u32, s32, s32, Vt *);
 
 static inline BOOL chk(u32 id)
 {
-    return (func_020b4e18(id, 8) & 1) != 0;
+    return (Unit_GetProperty(id, 8) & 1) != 0;
 }
 
 s32 func_0206c0f8(void *s)
@@ -56,10 +56,10 @@ s32 func_0206c0f8(void *s)
     r5 = func_02024904();
     func_020496cc(r5, Battle_GetContext()->vt);
     func_02024918(r5);
-    r6 = func_020b5980(id, 2) != 0;
+    r6 = Unit_TestFlagSafe(id, 2) != 0;
     func_0208158c(id, r5, r6, Battle_GetContext()->vt);
     func_020249c8(r5);
-    if (func_020b5980(id, 2) == 0) {
+    if (Unit_TestFlagSafe(id, 2) == 0) {
         func_020611b8((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &id, 1, 0x32);
         if (func_020adbe4() != 0) {
             func_020ad2dc(&id, 1, 1);

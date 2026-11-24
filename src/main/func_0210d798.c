@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern u8 *func_02083348(void);
-extern u32 func_020d0c50(u32 a);
-extern u32 func_020d0bf8(u32 a);
+extern u32 SaveData_GetByteVariable(u32 a);
+extern u32 SaveData_GetFlag(u32 a);
 extern u32 func_020bad14(void);
 extern u32 func_020bacb8(void);
 extern u32 func_020f61ec(void);
@@ -15,8 +15,8 @@ void func_0210d798(u8 *d, u8 n)
     u32 v;
     s32 i;
     s = func_02083348();
-    v = func_020d0c50(4);
-    if (func_020d0bf8(0xe) != 0) v = (u16)(v | 0x8000);
+    v = SaveData_GetByteVariable(4);
+    if (SaveData_GetFlag(0xe) != 0) v = (u16)(v | 0x8000);
     d[0x1f] = func_020bad14();
     *(Pt *)(d + 0x20) = *(Pt *)(s + 0x48);
     *(u32 *)d = func_020bacb8();

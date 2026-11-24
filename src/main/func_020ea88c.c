@@ -9,7 +9,7 @@ typedef struct {
 extern u32 func_020ea7fc(u32 n);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void Task_Kill(u32 p);
-extern void func_020a18a4(s32 a, void *b);
+extern void Heap_FreeById(s32 a, void *b);
 
 void func_020ea88c(T *t)
 {
@@ -26,7 +26,7 @@ body:
     {
         u32 off = i * 0x38;
         if (*(s32 *)((u8 *)t + 0x1c + off) != -1) {
-            func_020a18a4(1, (u8 *)t + 0x1c + off);
+            Heap_FreeById(1, (u8 *)t + 0x1c + off);
         }
     }
     i = (u16)(i + 1);

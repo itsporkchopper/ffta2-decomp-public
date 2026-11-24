@@ -13252,7 +13252,7 @@ src/main/func_020a1810.c:
     complete
     .text       start:0x020a1810 end:0x020a18a4
 
-src/main/func_020a1768.c:
+src/main/Heap_AllocById.c:
     complete
     .text       start:0x020a1768 end:0x020a1810
 
@@ -13634,7 +13634,7 @@ src/main/func_020aba4c.c:
     complete
     .text       start:0x020aba4c end:0x020aba5c
 
-src/main/func_020a370c.c:
+src/main/UiTexture_FindByName.c:
     complete
     .text       start:0x020a370c end:0x020a3754
 
@@ -13666,7 +13666,7 @@ src/main/func_020a3828.c:
     complete
     .text       start:0x020a3828 end:0x020a3884
 
-src/main/func_020a38e8.c:
+src/main/UiTexture_GetRect.c:
     complete
     .text       start:0x020a38e8 end:0x020a391c
 
@@ -13886,7 +13886,7 @@ src/main/func_020a5268.c:
     complete
     .text       start:0x020a5268 end:0x020a5278
 
-src/main/func_020a41dc.c:
+src/main/UiTexture_GetOrLoad.c:
     complete
     .text       start:0x020a41dc end:0x020a42d0
 
@@ -14054,7 +14054,7 @@ src/main/func_020b1834.c:
     complete
     .text       start:0x020b1834 end:0x020b1888
 
-src/main/func_020b1888.c:
+src/main/UiElement_FindById.c:
     complete
     .text       start:0x020b1888 end:0x020b18c4
 
@@ -14234,7 +14234,7 @@ src/main/func_020af280.c:
     complete
     .text       start:0x020af280 end:0x020af2e4
 
-src/main/func_020b0b7c.c:
+src/main/UiImage_SetPaletteIndex.c:
     complete
     .text       start:0x020b0b7c end:0x020b0b84
 
@@ -14282,7 +14282,7 @@ src/main/func_020b0dd4.c:
     complete
     .text       start:0x020b0dd4 end:0x020b0e14
 
-src/main/func_020b1cfc.c:
+src/main/UiObj_Create.c:
     complete
     .text       start:0x020b1cfc end:0x020b1d90
 
@@ -14314,7 +14314,7 @@ src/main/func_020b1f68.c:
     complete
     .text       start:0x020b1f68 end:0x020b1fdc
 
-src/main/func_020b1fdc.c:
+src/main/UiObj_Destroy.c:
     complete
     .text       start:0x020b1fdc end:0x020b204c
 
@@ -14342,15 +14342,15 @@ src/main/func_020b2574.c:
     complete
     .text       start:0x020b2574 end:0x020b25c8
 
-src/main/func_020b25c8.c:
+src/main/UiObj_ShowTree.c:
     complete
     .text       start:0x020b25c8 end:0x020b2658
 
-src/main/func_020b2658.c:
+src/main/UiObj_HideTree.c:
     complete
     .text       start:0x020b2658 end:0x020b26d8
 
-src/main/func_020b26d8.c:
+src/main/UiObj_RequestDestroy.c:
     complete
     .text       start:0x020b26d8 end:0x020b274c
 
@@ -14362,11 +14362,11 @@ src/main/func_020b249c.c:
     complete
     .text       start:0x020b249c end:0x020b24fc
 
-src/main/func_020b274c.c:
+src/main/UiObj_SetVisible.c:
     complete
     .text       start:0x020b274c end:0x020b278c
 
-src/main/func_020b278c.c:
+src/main/UiObj_SetRect.c:
     complete
     .text       start:0x020b278c end:0x020b27c4
 
@@ -14378,7 +14378,7 @@ src/main/Stub_ReturnZero.c:
     complete
     .text       start:0x020b27f8 end:0x020b2800
 
-src/main/func_020b2800.c:
+src/main/UiObj_CallHandler.c:
     complete
     .text       start:0x020b2800 end:0x020b281c
 
@@ -14522,11 +14522,11 @@ src/main/func_020b2d28.c:
     complete
     .text       start:0x020b2d28 end:0x020b2dc0
 
-src/main/func_020b48d4.c:
+src/main/UiObj_SetHitRectsEnabled.c:
     complete
     .text       start:0x020b48d4 end:0x020b48f4
 
-src/main/func_020b48f4.c:
+src/main/UiObj_SetHitTestEnabled.c:
     complete
     .text       start:0x020b48f4 end:0x020b491c
 
@@ -14554,7 +14554,7 @@ src/main/func_020b4de8.c:
     complete
     .text       start:0x020b4de8 end:0x020b4e18
 
-src/main/func_020b4e18.c:
+src/main/Unit_GetProperty.c:
     complete
     .text       start:0x020b4e18 end:0x020b5060
 
@@ -14582,7 +14582,7 @@ src/main/func_020b5254.c:
     complete
     .text       start:0x020b5254 end:0x020b5278
 
-src/main/func_020b5424.c:
+src/main/Unit_GetBattleSlotProperty.c:
     complete
     .text       start:0x020b5424 end:0x020b5454
 
@@ -14590,11 +14590,11 @@ src/main/func_020b5454.c:
     complete
     .text       start:0x020b5454 end:0x020b546c
 
-src/main/func_020b5278.c:
+src/main/BattleSlot_GetProperty.c:
     complete
     .text       start:0x020b5278 end:0x020b5424
 
-src/main/func_020b5980.c:
+src/main/Unit_TestFlagSafe.c:
     complete
     .text       start:0x020b5980 end:0x020b59a8
 
@@ -14682,7 +14682,7 @@ src/main/func_020a9950.c:
     complete
     .text       start:0x020a9950 end:0x020a9c48
 
-src/main/func_020b6140.c:
+src/main/Unit_GetDataProperty.c:
     complete
     .text       start:0x020b6140 end:0x020b61b8
 
@@ -14830,7 +14830,7 @@ src/main/func_020b7378.c:
     complete
     .text       start:0x020b7378 end:0x020b7454
 
-src/main/func_020b59a8.c:
+src/main/UnitData_GetProperty.c:
     complete
     .text       start:0x020b59a8 end:0x020b6140
 
@@ -15882,23 +15882,23 @@ src/main/func_020cce30.c:
     complete
     .text       start:0x020cce30 end:0x020cceb0
 
-src/main/func_020d0be4.c:
+src/main/SaveData_GetFlagArray.c:
     complete
     .text       start:0x020d0be4 end:0x020d0bf8
 
-src/main/func_020d0bf8.c:
+src/main/SaveData_GetFlag.c:
     complete
     .text       start:0x020d0bf8 end:0x020d0c20
 
-src/main/func_020d0c20.c:
+src/main/SaveData_SetFlag.c:
     complete
     .text       start:0x020d0c20 end:0x020d0c50
 
-src/main/func_020d0c50.c:
+src/main/SaveData_GetByteVariable.c:
     complete
     .text       start:0x020d0c50 end:0x020d0c78
 
-src/main/func_020d0c78.c:
+src/main/SaveData_SetByteVariable.c:
     complete
     .text       start:0x020d0c78 end:0x020d0ca4
 
@@ -15946,7 +15946,7 @@ src/main/func_020d3b0c.c:
     complete
     .text       start:0x020d3b0c end:0x020d3b2c
 
-src/main/func_020ca7b4.c:
+src/main/HitRects_FindAt.c:
     complete
     .text       start:0x020ca7b4 end:0x020ca85c
 
@@ -15970,7 +15970,7 @@ src/main/func_020d399c.c:
     complete
     .text       start:0x020d399c end:0x020d3a2c
 
-src/main/func_020cb3bc.c:
+src/main/ItemData_GetRecord.c:
     complete
     .text       start:0x020cb3bc end:0x020cb400
 
@@ -16070,11 +16070,11 @@ src/main/func_020ca97c.c:
     complete
     .text       start:0x020ca97c end:0x020ca9bc
 
-src/main/func_020ca9bc.c:
+src/main/HitRects_Register.c:
     complete
     .text       start:0x020ca9bc end:0x020caa18
 
-src/main/func_020caa18.c:
+src/main/HitRects_Unregister.c:
     complete
     .text       start:0x020caa18 end:0x020caa5c
 
@@ -16318,7 +16318,7 @@ src/main/func_020cbab8.c:
     complete
     .text       start:0x020cbab8 end:0x020cbac8
 
-src/main/func_020cad6c.c:
+src/main/SystemData_LoadTable.c:
     complete
     .text       start:0x020cad6c end:0x020cae38
 
@@ -16338,7 +16338,7 @@ src/main/func_020cae38.c:
     complete
     .text       start:0x020cae38 end:0x020cae98
 
-src/main/func_020caed0.c:
+src/main/SystemData_GetTable.c:
     complete
     .text       start:0x020caed0 end:0x020caefc
 
@@ -16346,11 +16346,11 @@ src/main/func_020c98f4.c:
     complete
     .text       start:0x020c98f4 end:0x020c9968
 
-src/main/func_020cafb4.c:
+src/main/UnitType_GetData.c:
     complete
     .text       start:0x020cafb4 end:0x020caff0
 
-src/main/func_020caff0.c:
+src/main/UnitTemplate_GetData.c:
     complete
     .text       start:0x020caff0 end:0x020cb02c
 
@@ -16358,7 +16358,7 @@ src/main/func_020cb02c.c:
     complete
     .text       start:0x020cb02c end:0x020cb068
 
-src/main/func_020cb068.c:
+src/main/AbilityData_GetRecord.c:
     complete
     .text       start:0x020cb068 end:0x020cb0ac
 
@@ -17942,7 +17942,7 @@ src/main/func_020e5d28.c:
     complete
     .text       start:0x020e5d28 end:0x020e5d3c
 
-src/main/func_020e5d3c.c:
+src/main/UiSequence_AppendCommand.c:
     complete
     .text       start:0x020e5d3c end:0x020e5d68
 
@@ -18018,7 +18018,7 @@ src/main/func_020e501c.c:
     complete
     .text       start:0x020e501c end:0x020e502c
 
-src/main/func_020e50b8.c:
+src/main/ResourceLoad_RequestDestroy.c:
     complete
     .text       start:0x020e50b8 end:0x020e50ec
 
@@ -22374,7 +22374,7 @@ src/main/func_0205848c.c:
     complete
     .text       start:0x0205848c end:0x020585b4
 
-src/main/func_020a18a4.c:
+src/main/Heap_FreeById.c:
     complete
     .text       start:0x020a18a4 end:0x020a193c
 

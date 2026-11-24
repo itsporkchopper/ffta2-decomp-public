@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x85]; u8 f85; u8 f86; u8 pad2[0x3]; u16 f8a; u8 pad3[0x
 typedef struct { u16 a[8]; } Row;
 
 extern Row (data_ov012_02137496)[];
-extern Q *func_020b1888(u8 *, s32);
+extern Q *UiElement_FindById(u8 *, s32);
 extern void func_020b020c(Q *, u32, s32);
 extern void Msg_GetString(u32, u8 *, u8 *);
 
@@ -15,13 +15,13 @@ s32 func_ov012_0213456c(O *self, u8 *obj, s32 unused, s32 val) {
     u32 sum;
     f = 0;
     if (self->b0 != 0 || val != self->f94) f = 1;
-    q = func_020b1888(obj, 1);
+    q = UiElement_FindById(obj, 1);
     q->b = f;
     f = 0;
     if (self->b0 == 0) f = val == self->f94;
-    q = func_020b1888(obj, 2);
+    q = UiElement_FindById(obj, 2);
     q->b = f;
-    q = func_020b1888(obj, 3);
+    q = UiElement_FindById(obj, 3);
     sum = (u16)((u32)val + data_ov012_02137496[self->f85].a[self->f86]);
     if (self->b1 != 0) {
         func_020b020c(q, sum, 0);

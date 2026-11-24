@@ -8,7 +8,7 @@ src/ov013/func_ov013_02132fc0.c:
     complete
     .text       start:0x02132fc0 end:0x02132fdc
 
-src/ov013/func_ov013_02132fdc.c:
+src/ov013/Wireless_SetPhase.c:
     complete
     .text       start:0x02132fdc end:0x02133008
 
@@ -20,7 +20,7 @@ src/ov013/func_ov013_0213480c.c:
     complete
     .text       start:0x0213480c end:0x021348bc
 
-src/ov013/func_ov013_021348bc.c:
+src/ov013/Wireless_Main.c:
     complete
     .text       start:0x021348bc end:0x02134a04
 
@@ -376,11 +376,11 @@ src/ov013/func_ov013_02135c50.c:
     complete
     .text       start:0x02135c50 end:0x02135ca4
 
-src/ov013/func_ov013_02135ca4.c:
+src/ov013/WirelessManager_Reset.c:
     complete
     .text       start:0x02135ca4 end:0x02135cc0
 
-src/ov013/func_ov013_02135cc0.c:
+src/ov013/WirelessManager_Finalize.c:
     complete
     .text       start:0x02135cc0 end:0x02135d7c
 
@@ -404,7 +404,7 @@ src/ov013/func_ov013_02135fc0.c:
     complete
     .text       start:0x02135fc0 end:0x02136030
 
-src/ov013/func_ov013_02136030.c:
+src/ov013/WirelessDriver_SetCommandCallback.c:
     complete
     .text       start:0x02136030 end:0x02136048
 
@@ -416,7 +416,7 @@ src/ov013/func_ov013_0213614c.c:
     complete
     .text       start:0x0213614c end:0x021361bc
 
-src/ov013/func_ov013_021361bc.c:
+src/ov013/WirelessDriver_GetWork.c:
     complete
     .text       start:0x021361bc end:0x021361cc
 
@@ -424,11 +424,11 @@ src/ov013/func_ov013_021361cc.c:
     complete
     .text       start:0x021361cc end:0x021361e8
 
-src/ov013/func_ov013_02136230.c:
+src/ov013/WirelessDriver_CheckAllowedStates.c:
     complete
     .text       start:0x02136230 end:0x021362c4
 
-src/ov013/func_ov013_021360a0.c:
+src/ov013/WirelessDriver_SendCommand.c:
     complete
     .text       start:0x021360a0 end:0x0213614c
 
@@ -516,7 +516,7 @@ src/ov013/func_ov013_02133f30.c:
     complete
     .text       start:0x02133f30 end:0x02133fa0
 
-src/ov013/func_ov013_02133dc8.c:
+src/ov013/Wireless_BuildSendPacket.c:
     complete
     .text       start:0x02133dc8 end:0x02133f30
 

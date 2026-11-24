@@ -2,8 +2,8 @@
 typedef struct { s8 x, y, f2, f3; } E;
 extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 func_020b5424(u32, u32);
-extern s32 func_020b5980(u32, u32);
+extern s32 Unit_GetBattleSlotProperty(u32, u32);
+extern s32 Unit_TestFlagSafe(u32, u32);
 extern BOOL func_02063414(u32, u32);
 extern s32 func_0205d368(u8 *, u32, u32, u32);
 extern BOOL func_02062228(u32, u32);
@@ -34,16 +34,16 @@ s32 func_020663d0(E *a, u32 o)
     n = 0;
     MI_CpuFill8(buf, n, 0xc0);
     if (a == 0) a = buf;
-    v10 = func_020b5424(o, 0x45);
+    v10 = Unit_GetBattleSlotProperty(o, 0x45);
     i = 0;
     goto icond;
 ibody:
     e = arr[i];
     if (e == o) goto inext;
-    if (func_020b5980(e, 2) != 0) goto inext;
+    if (Unit_TestFlagSafe(e, 2) != 0) goto inext;
     if (!func_02063414(o, e)) goto inext;
-    x = (u8)func_020b5424(e, 0x2e);
-    y = (u8)func_020b5424(e, 0x2f);
+    x = (u8)Unit_GetBattleSlotProperty(e, 0x2e);
+    y = (u8)Unit_GetBattleSlotProperty(e, 0x2f);
     cntj = func_0205d368(pair, e, x, y);
     flag = func_02062228(o, e);
     j = 0;

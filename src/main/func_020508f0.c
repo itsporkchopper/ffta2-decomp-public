@@ -25,8 +25,8 @@ typedef struct T {
 typedef struct R { u16 h0, h2, h4, h6; } R;
 
 extern const u8 data_0211c39c[];
-extern T *func_020a370c(const void *p);
-extern R *func_020a38e8(T *t, s32 i);
+extern T *UiTexture_FindByName(const void *p);
+extern R *UiTexture_GetRect(T *t, s32 i);
 extern s32 func_020a37dc(T *t, s32 z);
 extern s32 func_020a4e88(s32 v);
 extern s32 _s32_div_f(s32 a, s32 b);
@@ -81,9 +81,9 @@ void func_020508f0(A *a)
     G3_Translate(a->h4, a->h6 + 9, a->w0);
     W(0x4000480, 0x7fff);
     m = n - 0x12;
-    t = func_020a370c(data_0211c39c);
+    t = UiTexture_FindByName(data_0211c39c);
     if (t != 0) {
-        r = func_020a38e8(t, 0x26);
+        r = UiTexture_GetRect(t, 0x26);
         x0 = r ? r->h0 : 0;
         y0 = r ? r->h2 : 0;
         w = r ? r->h4 : 0;

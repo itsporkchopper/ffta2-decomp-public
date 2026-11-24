@@ -33,7 +33,7 @@ typedef struct {
     u8 pad6[0x404 - 0x3f8];
     u32 f404;
 } S;
-extern P *func_020b1888(void *a, u32 b);
+extern P *UiElement_FindById(void *a, u32 b);
 extern u32 func_020b3968(Q *q);
 extern void func_020b38ec(Q *q);
 extern void func_020b18dc(void *a, u32 b);
@@ -53,7 +53,7 @@ void func_ov007_0213ac28(S *a) {
     P *p;
     u32 r;
     u32 v;
-    p = func_020b1888((u8 *)a + 0x24, 0x6e);
+    p = UiElement_FindById((u8 *)a + 0x24, 0x6e);
     a->p3f0 = p->p14;
     a->f310 = p->f10;
     a->f312 = p->f12;

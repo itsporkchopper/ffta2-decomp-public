@@ -7,16 +7,16 @@ typedef struct { u8 pad[0xc]; void (*cb)(u32); } Obj;
 typedef struct { u8 pad[0x7c]; void *f7c; } Win;
 typedef struct { u8 pad0; u8 b1; u16 h2; } Ent4;
 
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 extern T4 data_021318ac;
 
-extern Win *func_020b1cfc(u32, u32, void *, u32);
-extern void func_020b48f4(void *, u32);
+extern Win *UiObj_Create(u32, u32, void *, u32);
+extern void UiObj_SetHitTestEnabled(void *, u32);
 extern u8 *func_020cb770(u32);
 extern void func_0201e698(void *, u32, u32, u32, u32, u32, u32);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
 extern void func_ov005_021363c8(void *, u32, u32);
-extern void func_020b26d8(void *);
+extern void UiObj_RequestDestroy(void *);
 extern s32 func_020b204c(void *);
 extern s32 func_ov005_0213387c(void);
 
@@ -29,21 +29,21 @@ s32 func_ov005_02133bd8(Obj *a)
     T4 t;
     u8 x0, x1, x2, x3;
 
-    *(s8 *)(data_ov005_02138dc0 + 0x3ef) = -1;
-    h = func_020b1cfc(0, 0x1c4, func_ov005_0213387c, 0);
+    *(s8 *)(gAuctionSub + 0x3ef) = -1;
+    h = UiObj_Create(0, 0x1c4, func_ov005_0213387c, 0);
     s0 = data_021318ac.b[0];
     s1 = data_021318ac.b[1];
     s2 = data_021318ac.b[2];
     s3 = data_021318ac.b[3];
     for (;;) {
-        s32 sel = *(s8 *)(data_ov005_02138dc0 + 0x3ef);
+        s32 sel = *(s8 *)(gAuctionSub + 0x3ef);
         if (sel >= 0 && sel <= 3) {
             u8 *g;
             Ent4 *p;
             s32 sel2;
             u32 z;
-            func_020b48f4(h->f7c, 0);
-            g = data_ov005_02138dc0;
+            UiObj_SetHitTestEnabled(h->f7c, 0);
+            g = gAuctionSub;
             sel2 = *(s8 *)(g + 0x3ef);
             p = (Ent4 *)(func_020cb770(0) + 4) + sel2;
             z = 0;
@@ -63,7 +63,7 @@ s32 func_ov005_02133bd8(Obj *a)
                 } else if (func_0201e554(a, 0xac1c + sel2, 0x40, z, 0, 0) == 0) {
                     s32 k;
                     func_ov005_021363c8(a, p->h2, 0x64);
-                    k = *(s8 *)(data_ov005_02138dc0 + 0x3ef);
+                    k = *(s8 *)(gAuctionSub + 0x3ef);
                     t.b[k] = t.b[k] + 1;
                     data_021318ac.b[0] = t.b[0];
                     data_021318ac.b[1] = t.b[1];
@@ -71,34 +71,34 @@ s32 func_ov005_02133bd8(Obj *a)
                     data_021318ac.b[3] = t.b[3];
                 }
             }
-            *(s8 *)(data_ov005_02138dc0 + 0x3ef) = -1;
-            func_020b48f4(h->f7c, 1);
+            *(s8 *)(gAuctionSub + 0x3ef) = -1;
+            UiObj_SetHitTestEnabled(h->f7c, 1);
         }
-        sel = *(s8 *)(data_ov005_02138dc0 + 0x3ef);
+        sel = *(s8 *)(gAuctionSub + 0x3ef);
         if (sel == 4) {
             res = 1;
             break;
         }
         if (sel == 5) {
-            func_020b48f4(h->f7c, 0);
-            *(s8 *)(data_ov005_02138dc0 + 0x3ef) = -1;
+            UiObj_SetHitTestEnabled(h->f7c, 0);
+            *(s8 *)(gAuctionSub + 0x3ef) = -1;
             if (func_0201e554(a, 0xac1a, 0x40, 0, 0, 0) == 0) {
                 res = 0;
                 func_0201e698(a, 0xac1b, 0x40, 0, 0, 0, 0);
-                func_020b48f4(h->f7c, 1);
+                UiObj_SetHitTestEnabled(h->f7c, 1);
                 data_021318ac.b[0] = s0;
                 data_021318ac.b[1] = s1;
                 data_021318ac.b[2] = s2;
                 data_021318ac.b[3] = s3;
                 break;
             }
-            func_020b48f4(h->f7c, 1);
+            UiObj_SetHitTestEnabled(h->f7c, 1);
         }
         a->cb(1);
     }
-    func_020b26d8(h);
+    UiObj_RequestDestroy(h);
     if (res != 0) {
-        func_020b26d8(*(void **)(data_ov005_02138dc0 + 0x44));
+        UiObj_RequestDestroy(*(void **)(gAuctionSub + 0x44));
     }
     one = 1;
 w1:
@@ -109,13 +109,13 @@ w1:
     if (res != 0) {
         void *w;
         one = 1;
-        w = *(void **)(data_ov005_02138dc0 + 0x44);
+        w = *(void **)(gAuctionSub + 0x44);
 w2:
         if (func_020b204c(w) == 0) {
             a->cb(one);
             goto w2;
         }
-        *(u32 *)(data_ov005_02138dc0 + 0x44) = 0;
+        *(u32 *)(gAuctionSub + 0x44) = 0;
     }
     return res;
 }

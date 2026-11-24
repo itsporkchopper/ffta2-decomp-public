@@ -7,7 +7,7 @@ extern const E data_0211b1e8[];
 extern R *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
 extern BOOL func_020f3234(u32 id);
-extern s32 func_020d0bf8(u16 id);
+extern s32 SaveData_GetFlag(u16 id);
 u32 func_020f32c0(u32 id)
 {
     u32 i;
@@ -28,7 +28,7 @@ ok:
 body:
     e = &data_0211b1e8[i];
     if (t->type == e->type) {
-        if (e->flag != 0 || func_020d0bf8(id + 0x2e0) == 0) {
+        if (e->flag != 0 || SaveData_GetFlag(id + 0x2e0) == 0) {
             if (e->th == 0xff) goto found;
             if (r->st != 2) goto found;
             if ((s32)(t->b0d - r->b1) >= e->th) goto next;

@@ -5,7 +5,7 @@ typedef struct {
     void (*cb)(s32);
 } Self;
 
-extern u8 *data_ov010_021357a0;
+extern u8 *gTitle;
 extern u8 data_ov010_02135760[];
 extern u8 data_ov010_02135768[];
 extern u8 data_ov010_02135774[];
@@ -34,7 +34,7 @@ extern void func_020a0820(void);
 extern void func_0208f96c(void);
 extern void func_020a4768(void *a);
 extern u32 func_020a477c(void *a);
-extern u32 func_020a41dc(s32 a, void *b, s32 c, s32 d);
+extern u32 UiTexture_GetOrLoad(s32 a, void *b, s32 c, s32 d);
 extern s32 func_020a3ef4(void);
 extern void func_021013f4(void);
 extern void func_02101bc0(void *a, s32 b, s32 c);
@@ -49,15 +49,15 @@ extern s32 func_0210219c(void *a);
 extern s32 func_02102514(void *a);
 extern u32 func_02098ea4(s32 a);
 extern s32 func_02042268(u32 a);
-extern u32 func_020b1cfc(s32 a, s32 b, void *c, s32 d);
-extern void func_020b274c(u32 a, s32 b);
+extern u32 UiObj_Create(s32 a, s32 b, void *c, s32 d);
+extern void UiObj_SetVisible(u32 a, s32 b);
 extern void func_ov010_02132fc0(void);
 extern void func_ov010_02133088(void);
 extern void func_ov010_02133cb8(void);
 extern void func_ov010_021336d8(void);
 extern void func_ov010_0213395c(void);
 
-#define Q (data_ov010_021357a0)
+#define Q (gTitle)
 #define W32(o) (*(s32 *)(Q + (o)))
 #define WAIT(c) for (;;) { if (c) break; ((Self *)self)->cb(1); }
 
@@ -110,9 +110,9 @@ void func_ov010_0213400c(u8 *self)
     sp.e = 2;
     sp.f = 3;
     W32(0x18) = func_020a477c(&sp);
-    func_020a41dc(0, data_ov010_02135768, 2, 0);
-    func_020a41dc(0, data_ov010_02135774, 2, 0);
-    func_020a41dc(0, data_ov010_02135780, 2, 0);
+    UiTexture_GetOrLoad(0, data_ov010_02135768, 2, 0);
+    UiTexture_GetOrLoad(0, data_ov010_02135774, 2, 0);
+    UiTexture_GetOrLoad(0, data_ov010_02135780, 2, 0);
     WAIT(func_020a3ef4());
     func_021013f4();
     p = Q;
@@ -147,16 +147,16 @@ void func_ov010_0213400c(u8 *self)
     WAIT(func_02101e54(Q + 0x30) && func_0210219c(Q + 0x54) && func_0210219c(Q + 0x78) && func_02102514(Q + 0x9c) && func_02102514(Q + 0xc4));
     W32(0x10c) = func_02098ea4(1);
     WAIT(func_02042268(W32(0x10c)));
-    W32(0x1c) = func_020b1cfc(0, 0x7c, func_ov010_02132fc0, 0);
-    W32(0x20) = func_020b1cfc(0, 0x1c0, func_ov010_02133088, 0);
-    W32(0x24) = func_020b1cfc(0, 0x7c, func_ov010_02133cb8, 0);
-    W32(0x28) = func_020b1cfc(0, 0x1c0, func_ov010_021336d8, 0);
-    W32(0x2c) = func_020b1cfc(0, 0x1c0, func_ov010_0213395c, 0);
-    func_020b274c(W32(0x1c), 0);
-    func_020b274c(W32(0x20), 0);
-    func_020b274c(W32(0x24), 0);
-    func_020b274c(W32(0x28), 0);
-    func_020b274c(W32(0x2c), 0);
+    W32(0x1c) = UiObj_Create(0, 0x7c, func_ov010_02132fc0, 0);
+    W32(0x20) = UiObj_Create(0, 0x1c0, func_ov010_02133088, 0);
+    W32(0x24) = UiObj_Create(0, 0x7c, func_ov010_02133cb8, 0);
+    W32(0x28) = UiObj_Create(0, 0x1c0, func_ov010_021336d8, 0);
+    W32(0x2c) = UiObj_Create(0, 0x1c0, func_ov010_0213395c, 0);
+    UiObj_SetVisible(W32(0x1c), 0);
+    UiObj_SetVisible(W32(0x20), 0);
+    UiObj_SetVisible(W32(0x24), 0);
+    UiObj_SetVisible(W32(0x28), 0);
+    UiObj_SetVisible(W32(0x2c), 0);
     WAIT(func_02020014());
     func_02020070(0x800);
 }

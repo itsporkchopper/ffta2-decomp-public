@@ -20,7 +20,7 @@ typedef struct {
     u8 pad4[0x3e4 - 0x2f0];
     u8 *p3e4;
 } S;
-extern R *func_020b1888(u32 a, u32 b);
+extern R *UiElement_FindById(u32 a, u32 b);
 extern void func_020b02dc(R *r, u32 a, u32 b);
 u32 func_ov007_0213a280(S *a, u32 b, u32 c, u32 d) {
     R *r;
@@ -30,7 +30,7 @@ u32 func_ov007_0213a280(S *a, u32 b, u32 c, u32 d) {
     if (a->f87 != 0) {
         return 0;
     }
-    r = func_020b1888(b, 0);
+    r = UiElement_FindById(b, 0);
     func_020b02dc(r, ((u32 *)((u8 *)a + d * 4))[0x1e0 / 4], a->f1dc);
     if (a->f6) {
         r->f8 &= ~0x400000;

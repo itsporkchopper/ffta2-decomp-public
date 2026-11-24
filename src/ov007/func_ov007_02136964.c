@@ -10,7 +10,7 @@ typedef struct {
 extern E data_ov007_02142340[];
 extern u8 *func_020cb344(u32 a);
 extern void func_020b0b90(u32 a, u32 b);
-extern void func_020b0b7c(u32 a, u32 b);
+extern void UiImage_SetPaletteIndex(u32 a, u32 b);
 
 void func_ov007_02136964(u32 a, u32 b, u32 i)
 {
@@ -28,7 +28,7 @@ body:
         E *e = &t[i];
         if (p[4] == e->a) {
             func_020b0b90(a, e->b);
-            func_020b0b7c(a, e->c);
+            UiImage_SetPaletteIndex(a, e->c);
         }
     }
     i++;

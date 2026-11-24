@@ -36,8 +36,8 @@ typedef struct {
 
 extern G data_02131644;
 
-extern void func_020b278c(void *o, u16 a, u16 b, s32 c, u16 d);
-extern void func_020b25c8(void *o);
+extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
+extern void UiObj_ShowTree(void *o);
 extern s32 func_020a3f2c(u32 h);
 extern void func_020a49c0(u32 h);
 extern void func_020dd2a0(E *e);
@@ -63,8 +63,8 @@ u32 func_020dd464(S2 *o, Msg *m)
         i++;
     c1:
         if (i < 2) goto b1;
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
-        func_020b25c8(o);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(o);
         break;
     }
     case 8:

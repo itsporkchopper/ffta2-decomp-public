@@ -3,15 +3,15 @@
 typedef struct P { struct P *self; u32 f4; u8 b8; u8 b9; u8 pad[0xa]; u32 f14; u8 pad2[0x30]; } P;
 typedef struct { u32 pad : 17; u32 f17 : 1; u32 f18 : 1; } B;
 extern P *func_020bca94(void);
-extern void *func_020b5278(void *, s32);
+extern void *BattleSlot_GetProperty(void *, s32);
 extern u8 *func_020bd280(void);
 extern u8 *func_020bcaa4(void);
 extern u8 *func_020bcab8(void);
 extern u32 func_020ba044(void *);
 extern void func_020b9e78(void *);
 extern void func_020b8c0c(void *);
-extern u32 func_020b4e18(void *, s32);
-extern s32 func_020b5980(void *, s32);
+extern u32 Unit_GetProperty(void *, s32);
+extern s32 Unit_TestFlagSafe(void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void func_02059a0c(u8 *, void *);
 extern void func_0209703c(void *, s32, s32);
@@ -22,8 +22,8 @@ extern B *func_020ba37c(s32);
 extern void func_020fa8f4(u8 *, void *);
 extern void func_020972e0(void);
 
-static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
-static inline BOOL t80(void *o) { return (func_020b4e18(o, 8) & 0x80) != 0; }
+static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
+static inline BOOL t80(void *o) { return (Unit_GetProperty(o, 8) & 0x80) != 0; }
 
 #pragma opt_lifetimes off
 void func_020970d8(s32 i)
@@ -37,7 +37,7 @@ body:
         u32 v;
         u32 fl;
         u32 bits;
-        v = (u16)((u32)func_020b5278(p, 0x38) >> 16);
+        v = (u16)((u32)BattleSlot_GetProperty(p, 0x38) >> 16);
         if (v == 0) goto next;
         switch (v >> 8) {
         case 0:
@@ -63,10 +63,10 @@ body:
             }
         }
         if (fl != 0) goto next;
-        if (func_020b5980(r9, 1) != 0) goto next;
+        if (Unit_TestFlagSafe(r9, 1) != 0) goto next;
         func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, r9);
         func_0209703c(r9, p->b8, p->b9);
-        bits = (u32)func_020b5278(p, 0x3a);
+        bits = (u32)BattleSlot_GetProperty(p, 0x3a);
         if (bits & 1) func_0206d858(r9, 0);
         if (bits & 2) func_0206dd28(r9, 0);
         if (bits & 4) func_0206dcc8(r9);

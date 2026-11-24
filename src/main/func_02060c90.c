@@ -6,7 +6,7 @@ typedef struct O {
     u8 b6, b7, b8, b9, ba;
 } O;
 
-extern s32 func_020b5424(s32 a, s32 b);
+extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Unit_TestFlag(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 extern u8 *func_020cb59c(s32 a);
@@ -16,7 +16,7 @@ void func_02060c90(O *o, s32 id)
 {
     s32 t;
     o->id = id;
-    o->h4 = func_020b5424(id, 0x32);
+    o->h4 = Unit_GetBattleSlotProperty(id, 0x32);
     o->b9 = Unit_TestFlag(id, 4);
     t = *(s32 *)(Battle_GetContext() + 0xc918);
     o->ba = (t == id);

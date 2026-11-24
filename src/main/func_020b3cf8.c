@@ -35,7 +35,7 @@ typedef struct { u8 pad[0xc4]; s32 lo : 8; s32 b8 : 1; } OS;
 extern u32 func_020b3968(O *o);
 extern u32 func_020b397c(O *o);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 func_020ca7b4(u8 *p, s32 x, s32 y, s32 k);
+extern s32 HitRects_FindAt(u8 *p, s32 x, s32 y, s32 k);
 extern s32 func_020ca85c(u8 *p, s32 x, s32 y, s32 k);
 extern s32 func_020ca90c(u8 *p, s32 x, s32 y);
 extern s32 func_020e0cc0(s32);
@@ -96,8 +96,8 @@ s32 func_020b3cf8(O *o, u16 *p9, u16 k8, s32 flag, u16 k5)
     if (o->f8c == 0) goto L41c0;
     if (Touch_GetPos(&pr[1], &pr[0]) == 0) goto L41c0;
     if ((k5 & 5) == 0) goto L3f0c;
-    r6 = func_020ca7b4(o->f8c, pr[1], pr[0], 1);
-    s10 = func_020ca7b4(o->f8c, pr[1], pr[0], 6);
+    r6 = HitRects_FindAt(o->f8c, pr[1], pr[0], 1);
+    s10 = HitRects_FindAt(o->f8c, pr[1], pr[0], 6);
     if (r6 != -1) {
         o->b11 = 0;
     }
@@ -128,7 +128,7 @@ s32 func_020b3cf8(O *o, u16 *p9, u16 k8, s32 flag, u16 k5)
     goto L3fc4;
 L3f0c:
     if ((k5 & 2) == 0) goto L3fc4;
-    t = func_020ca7b4(o->f8c, pr[1], pr[0], 1);
+    t = HitRects_FindAt(o->f8c, pr[1], pr[0], 1);
     if (t != -1) {
         if (((OS *)o)->b8 == 0) {
             *p9 = o->hb4;
@@ -154,7 +154,7 @@ L3fc4:
     if ((k5 & 0xc) == 0) goto L41c0;
     if (Touch_GetPos(&pr[1], &pr[0]) == 0) goto L41c0;
     r6 = func_020ca85c(o->f8c, pr[1], pr[0], 2);
-    s10 = func_020ca7b4(o->f8c, pr[1], pr[0], 2);
+    s10 = HitRects_FindAt(o->f8c, pr[1], pr[0], 2);
     if (r6 != -1) {
         o->b11 = 0;
     }

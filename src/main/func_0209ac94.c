@@ -14,7 +14,7 @@ extern u32 func_020946c4(u8 *h, u32 a);
 extern u32 func_02024888();
 extern s32 func_02027de8(u32 a);
 extern s32 func_02027cec(u32 a, u32 b);
-extern u32 func_020b4e18(u8 *h, u32 a);
+extern u32 Unit_GetProperty(u8 *h, u32 a);
 extern void func_020248b8(u32 a, void *b, u32 c);
 extern void func_020248f8(u32 a, u32 b);
 extern void func_02094bec(u8 *h, u32 a, u32 b);
@@ -32,12 +32,12 @@ extern s32 func_020adbe4(void);
 extern void BitArray_Set(u32 a, u32 b, u32 c);
 extern void func_0206d578(u32 a);
 extern void func_020ad2dc(void *a, u32 b, u32 c);
-extern u32 func_020b5424(u8 *h, u32 a);
-extern void func_020d0c78(u32 a, u32 b);
-extern s32 func_020b5980(u8 *h, u32 a);
+extern u32 Unit_GetBattleSlotProperty(u8 *h, u32 a);
+extern void SaveData_SetByteVariable(u32 a, u32 b);
+extern s32 Unit_TestFlagSafe(u8 *h, u32 a);
 extern void func_0209420c(u8 *h);
 extern void func_020991a8(S *s);
-static inline u32 chk(u8 *h, u32 m) { return (func_020b4e18(h, 8) & m) != 0; }
+static inline u32 chk(u8 *h, u32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
 void func_0209ac94(S *s)
 {
     O *o = s->o;
@@ -70,7 +70,7 @@ void func_0209ac94(S *s)
         break;
     case 2: {
         if (func_02027de8(o->f1c) != 2) return;
-        L.c = func_020b4e18(o->f8, 2);
+        L.c = Unit_GetProperty(o->f8, 2);
         func_020248b8(o->f1c, &L.c, 1);
         func_020248f8(o->f1c, 3);
         o->fd = 3;
@@ -137,10 +137,10 @@ void func_0209ac94(S *s)
         h = o->f8;
         f = 1;
         if (func_020941b8() == 0) return;
-        t = (func_020b4e18(h, 8) & 0x40) ? f : 0;
+        t = (Unit_GetProperty(h, 8) & 0x40) ? f : 0;
         if (t != 0) f = 0;
         if (f != 0 && func_020adbe4() == 1) {
-            BitArray_Set(func_020b4e18(h, 0x27), 1, 1);
+            BitArray_Set(Unit_GetProperty(h, 0x27), 1, 1);
             func_0206d578(0);
             o->f14 = (u32)h;
             if (chk(h, 0x800)) func_020ad2dc(&o->f14, 1, 0);
@@ -160,15 +160,15 @@ void func_0209ac94(S *s)
         if (chk(h, 0x800)) {
             if (h[4] != 0) {
                 u16 id = h[4] + 0x194;
-                func_020d0c78(id, func_020b5424(h, 0x3b) & 0xff);
+                SaveData_SetByteVariable(id, Unit_GetBattleSlotProperty(h, 0x3b) & 0xff);
             }
-            if (func_020b5980(h, 1) != 0) {
-                BitArray_Set(func_020b4e18(h, 0x27), 1, 0);
+            if (Unit_TestFlagSafe(h, 1) != 0) {
+                BitArray_Set(Unit_GetProperty(h, 0x27), 1, 0);
                 k = 1;
             }
         }
         func_0209420c(h);
-        if (k != 0) BitArray_Set(func_020b4e18(h, 0x27), 1, 1);
+        if (k != 0) BitArray_Set(Unit_GetProperty(h, 0x27), 1, 1);
         func_020991a8(s);
         break;
     }

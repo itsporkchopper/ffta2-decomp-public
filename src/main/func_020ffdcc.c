@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_020b1cfc(s32 a, s32 b, void *c, void *d);
+extern u32 UiObj_Create(s32 a, s32 b, void *c, void *d);
 extern void func_020ffa54(void);
 void func_020ffdcc(u16 a, u32 b, u32 c)
 {
@@ -8,5 +8,5 @@ void func_020ffdcc(u16 a, u32 b, u32 c)
     s.f4 = b;
     s.f8 = c;
     s.f10 = &s;
-    func_020b1cfc(0, 0xe8, func_020ffa54, &s.fc);
+    UiObj_Create(0, 0xe8, func_020ffa54, &s.fc);
 }

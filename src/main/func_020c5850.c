@@ -4,7 +4,7 @@ typedef struct { u8 pad[8]; u8 w; u8 h; } S;
 typedef struct { u8 x, y; } Pr;
 typedef struct { u8 pad[0x20]; u32 f20; } O;
 
-extern s32 func_020b5424(u32 a, u32 b);
+extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern O *func_020c0dd0(S *s, u32 a, u32 b);
 extern s32 func_020c0e98(S *s, u32 a, u32 b);
 extern s32 func_020c56fc(S *s, s8 *buf, u32 x, u32 y);
@@ -23,8 +23,8 @@ void func_020c5850(S *s, s8 *buf, u32 c, u32 d, Pr *list, s32 count)
     O *o;
     u32 flag;
     u32 cy;
-    cx = func_020b5424(c, 0x2e) & 0xff;
-    cy = func_020b5424(c, 0x2f) & 0xff;
+    cx = Unit_GetBattleSlotProperty(c, 0x2e) & 0xff;
+    cy = Unit_GetBattleSlotProperty(c, 0x2f) & 0xff;
     o = func_020c0dd0(s, d, c);
     t = func_020c0e98(s, c, d);
     if (t == -2) {

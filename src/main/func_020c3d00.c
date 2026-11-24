@@ -5,7 +5,7 @@ typedef struct { u32 v; u32 k; } B;
 typedef struct { u32 self; u8 p[0x20]; u32 f24; u32 a[18]; s16 h70; } O;
 extern u32 *func_020bca88(void);
 extern s32 func_02063414(u32 a, u32 b);
-extern s32 func_020b4e18(u32 a, s32 b);
+extern s32 Unit_GetProperty(u32 a, s32 b);
 extern s32 func_0206d828(u32 a);
 extern s32 func_020621f8(u32 a);
 extern s32 func_02062228(u32 a, u32 b);
@@ -13,7 +13,7 @@ extern u32 Rand_NextU32(u32 a);
 extern u32 _u32_div_f(u32 a, u32 b);
 extern void func_0208a780(void *a, void *b, s32 c, s32 d, u32 e);
 extern u32 data_0211aa3c[];
-static inline BOOL chk(u32 p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
+static inline BOOL chk(u32 p) { return (Unit_GetProperty(p, 8) & 0x20) != 0; }
 s32 func_020c3d00(O *o, u32 fl, u32 mode)
 {
     u32 f8;
@@ -64,7 +64,7 @@ c1:
     b2:
         switch (mode) {
         case 3:
-            o->f24 += func_020b4e18(o->a[i], 0x1d);
+            o->f24 += Unit_GetProperty(o->a[i], 0x1d);
             break;
         case 4:
             ((B *)&buf[0].k)[i].v = Rand_NextU32(0);

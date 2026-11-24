@@ -11,7 +11,7 @@ typedef struct {
 
 extern u32 data_0211bfb8;
 extern s32 FX_ModS32(s32, s32);
-extern s32 func_020a1768(s32, s32);
+extern s32 Heap_AllocById(s32, s32);
 extern void func_020a169c(u32, s32, s32, s32);
 extern void func_020a1670(u32, u32, s32, s32);
 extern u8 func_020301b4(u16);
@@ -27,14 +27,14 @@ s32 func_02036df0(N *n) {
     if (FX_ModS32(s, 4) != 0) {
         s += 4 - FX_ModS32(s, 4);
     }
-    n->bc = func_020a1768(3, s);
+    n->bc = Heap_AllocById(3, s);
     r = n->bc;
     if (r == -1) return 0;
     func_020a169c(n->b4, r, s, 1);
     n->b4 = 0;
     if (n->a0 != 8) {
         sz = n->a4 * n->a6;
-        n->b8 = func_020a1768(data_0211bfb8, sz);
+        n->b8 = Heap_AllocById(data_0211bfb8, sz);
         r = n->b8;
         if (r == -1) return 0;
         if (sz >= 0x4000) {

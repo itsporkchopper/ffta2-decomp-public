@@ -25,7 +25,7 @@ extern void func_02082afc(void);
 extern void func_020da5b8(void);
 extern void func_0203a97c(void *, const void *, u32, u32, s32);
 extern void Task_Pause(T *);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u8 *Battle_GetContext(void);
 extern s32 func_020643e8(void *);
 extern void func_02049674(u32, T *);
@@ -89,7 +89,7 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
     func_0203a97c(buf, data_0211c9a0, r8, d, ang);
     Task_Pause(r9);
     r9->f0c(1);
-    fb(h, (u8)func_020b4e18(d ? d : r8, 2));
+    fb(h, (u8)Unit_GetProperty(d ? d : r8, 2));
     one = 1;
     goto c1;
 b1:

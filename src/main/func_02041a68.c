@@ -13,7 +13,7 @@ typedef struct {
 extern void func_020419f0(u8 *e);
 extern void Mem_FreeAny(u8 *p);
 extern void Mem_FreeThunk(u32 p);
-extern void func_020a18a4(s32 a, s32 *b);
+extern void Heap_FreeById(s32 a, s32 *b);
 
 #pragma opt_strength_reduction off
 void func_02041a68(S *s)
@@ -36,6 +36,6 @@ void func_02041a68(S *s)
     }
     s->f18 = 0;
     if (s->f20 != -1) {
-        func_020a18a4(4, &s->f20);
+        Heap_FreeById(4, &s->f20);
     }
 }

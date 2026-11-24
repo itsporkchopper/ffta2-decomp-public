@@ -8,7 +8,7 @@ extern u8 *func_020c4c64(u8 *o, s32 i);
 extern s32 func_02046f7c(s32 a);
 extern s32 func_0205d2f4(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 func_0205d774(u32 a, u32 b);
-extern u32 func_020b5424(u32 id, u32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 func_020c610c(u8 *o, u32 a, u32 b, u8 *c, u8 *d);
 s32 func_020c7f58(u8 *self, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h)
 {
@@ -34,7 +34,7 @@ bd:
     if (func_0205d2f4(*(u32 *)self, p[0], p[1], p[2], p[3]) != 0) goto L1;
     q = func_0205d774(p[2], p[3]);
     if (q == 0 || q == *(u32 *)self) goto nx;
-    if (func_0205d2f4(q, func_020b5424(q, 0x2e) & 0xff, func_020b5424(q, 0x2f) & 0xff, p[2], p[3]) == 0) goto nx;
+    if (func_0205d2f4(q, Unit_GetBattleSlotProperty(q, 0x2e) & 0xff, Unit_GetBattleSlotProperty(q, 0x2f) & 0xff, p[2], p[3]) == 0) goto nx;
 L1:
     if (g[0] == p[0] && g[1] == p[1]) {
         if (e == 0) goto nx;

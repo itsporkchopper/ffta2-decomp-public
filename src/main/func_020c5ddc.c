@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x18]; u32 f18; u32 f1c; u32 f20; } R;
 typedef struct { u8 pad[0xb]; u8 b; u8 pad2[0x14]; u32 b0 : 1; u32 b1 : 1; } T;
 
 extern R *func_020c0dd0(u32 *a, u32 b, u32 c);
-extern T *func_020cb068(u32 b);
+extern T *AbilityData_GetRecord(u32 b);
 extern s32 func_020c4c84(u32 *a, u32 b, u32 c);
 extern s32 func_020c4e50(u32 *a, u32 b, u32 c);
 extern s32 func_02046ea8(u32 b);
@@ -19,7 +19,7 @@ s32 func_020c5ddc(u32 *a, u32 b, u32 c, u32 d)
     T *t;
     u32 v;
     r = func_020c0dd0(a, b, c);
-    t = func_020cb068(b);
+    t = AbilityData_GetRecord(b);
     if (!t->b1) {
         if (*a == c) {
             return 0;

@@ -4,7 +4,7 @@ typedef struct { u8 p[0x6ac]; Q *f6ac; u8 p1[8]; Q *f6b8; } G;
 extern void Mem_Free(s32);
 extern Q *List_Remove(Q *, Q *);
 extern Q *List_FindByKey(Q *, u32);
-extern u32 func_020a18a4(s32, s32 *);
+extern u32 Heap_FreeById(s32, s32 *);
 void func_020ee5f0(G *g, Q *q)
 {
     Q *r;
@@ -17,11 +17,11 @@ void func_020ee5f0(G *g, Q *q)
             if (r->f8 <= 0) {
                 g->f6b8 = List_Remove(g->f6b8, r);
                 r->f8 = 0;
-                func_020a18a4(8, &r->f10);
+                Heap_FreeById(8, &r->f10);
             }
         }
     }
     g->f6ac = List_Remove(g->f6ac, q);
     if (q->f2c == -1) return;
-    func_020a18a4(9, &q->f2c);
+    Heap_FreeById(9, &q->f2c);
 }

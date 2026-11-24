@@ -3,10 +3,10 @@
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern void func_0208338c(void);
 extern void func_020da8a0(void);
-extern void func_020d0c78(s32, s32);
+extern void SaveData_SetByteVariable(s32, s32);
 extern void func_020cb968(s32, s32);
 extern s32 func_020cba64(void);
-extern void func_020cad6c(s32, s32);
+extern void SystemData_LoadTable(s32, s32);
 extern s32 func_020cae38(void);
 extern void func_020966f0(s32);
 extern void func_020cba08(void);
@@ -19,15 +19,15 @@ s32 func_020da914(T *t, s32 b)
 {
     func_0208338c();
     func_020da8a0();
-    func_020d0c78(4, (u8)b);
+    SaveData_SetByteVariable(4, (u8)b);
     func_020cb968(0, 7);
     goto c1;
 b1:
     t->f0c(1);
 c1:
     if (func_020cba64() == 0) goto b1;
-    func_020cad6c(3, -1);
-    func_020cad6c(2, -1);
+    SystemData_LoadTable(3, -1);
+    SystemData_LoadTable(2, -1);
     goto c2;
 b2:
     t->f0c(1);

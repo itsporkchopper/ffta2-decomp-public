@@ -14,7 +14,7 @@ typedef struct {
     u16 h24, h26, h28, h2a, h2c, h2e, h30;
 } I;
 
-extern s32 func_020b59a8(s32 a, s32 b, s32 c);
+extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 
 void func_020963e8(O *o, I *i)
 {
@@ -26,7 +26,7 @@ void func_020963e8(O *o, I *i)
     o->b0 = i->b0;
     o->b1 = i->b1;
     v = i->b1a;
-    if (func_020b59a8(i->b0, i->b1, 0x8e) != 0) {
+    if (UnitData_GetProperty(i->b0, i->b1, 0x8e) != 0) {
         if (i->b1a == 0x56) {
             v = 0;
         }

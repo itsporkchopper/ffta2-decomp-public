@@ -57,9 +57,9 @@ typedef struct O {
 
 extern struct { u8 f0; u8 f1; u8 pad[10]; void *fc; } data_ov007_02142970;
 
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 func_ov007_0213ca5c(void *o, u32 a, u32 b, u32 c);
-extern void func_020b25c8(void *o);
+extern void UiObj_ShowTree(void *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 func_ov007_021362d0(u32 a, u32 b);
 extern void func_ov007_0213cbf0(void *o, void *a, void *b);
@@ -77,10 +77,10 @@ extern void func_ov007_0213c4f0(void *o, u32 k);
 extern void func_ov007_0213c610(void *o);
 extern void func_ov007_0213dda4(void *a);
 extern void *func_ov007_02136288(void *a);
-extern void func_020b2658(void *o);
+extern void UiObj_HideTree(void *o);
 extern void func_ov007_0213c774(void *o);
-extern void func_020b1fdc(void *o);
-extern void func_020e50b8(void *a);
+extern void UiObj_Destroy(void *o);
+extern void ResourceLoad_RequestDestroy(void *a);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
 u32 func_ov007_0213cc28(O *o, Ev *ev)
@@ -106,9 +106,9 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
         o->fd4 = 0;
         o->fc_5 = 0;
         o->fc_6 = 0;
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         if (func_ov007_0213ca5c(o, in->f0, in->f2, ev->f8) == 0) {
-            func_020b25c8(o);
+            UiObj_ShowTree(o);
         }
         break;
     }
@@ -138,7 +138,7 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
         }
         o->fc_1 = 0;
         } else {
-            func_020b25c8(o);
+            UiObj_ShowTree(o);
         }
         break;
     }
@@ -211,7 +211,7 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
                 if (o->ff4 != 0) o->ff4 = func_ov007_02136288(o->ff4);
                 if (o->fe8 == 0 && o->fec == 0 && o->ff0 == 0 && o->ff4 == 0) {
                     o->fc_0 = 0;
-                    func_020b2658(o);
+                    UiObj_HideTree(o);
                 }
             }
         }
@@ -235,30 +235,30 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
     case 6:
         o->f80_3 = 1;
         if (o->f80_4) {
-            func_020b1fdc(o);
+            UiObj_Destroy(o);
             o->f80_4 = 0;
         }
         break;
     case 2:
         data_ov007_02142970.fc = 0;
         if (o->fe8 != 0) {
-            func_020b1fdc(o->fe8);
+            UiObj_Destroy(o->fe8);
             o->fe8 = 0;
         }
         if (o->fec != 0) {
-            func_020b1fdc(o->fec);
+            UiObj_Destroy(o->fec);
             o->fec = 0;
         }
         if (o->ff0 != 0) {
-            func_020b1fdc(o->ff0);
+            UiObj_Destroy(o->ff0);
             o->ff0 = 0;
         }
         if (o->ff4 != 0) {
-            func_020b1fdc(o->ff4);
+            UiObj_Destroy(o->ff4);
             o->ff4 = 0;
         }
         if (o->f100 != 0) {
-            func_020e50b8(o->f100);
+            ResourceLoad_RequestDestroy(o->f100);
             o->f100 = 0;
         }
         break;

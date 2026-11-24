@@ -20,7 +20,7 @@ typedef struct {
 extern void Msg_CopyRecord(u16 id, void *buf);
 extern s32 func_02054da8(void *a, void *b);
 extern void func_0205370c(void);
-extern void func_020b25c8(void *o);
+extern void UiObj_ShowTree(void *o);
 
 void func_020e2464(O *o)
 {
@@ -37,5 +37,5 @@ void func_020e2464(O *o)
     if (o != 0) {
         o->f78_7 = 0;
     }
-    func_020b25c8(o);
+    UiObj_ShowTree(o);
 }

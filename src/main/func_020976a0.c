@@ -2,9 +2,9 @@
 
 typedef struct { u8 pad[8]; u8 b8; } O;
 extern s32 func_02094160(u32);
-extern s32 func_020b4e18(O *, s32);
+extern s32 Unit_GetProperty(O *, s32);
 
-static inline BOOL z6(O *o) { return func_020b4e18(o, 6) == 0; }
+static inline BOOL z6(O *o) { return Unit_GetProperty(o, 6) == 0; }
 
 void func_020976a0(u32 a)
 {

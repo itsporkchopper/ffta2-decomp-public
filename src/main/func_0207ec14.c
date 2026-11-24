@@ -37,7 +37,7 @@ extern const char data_0211c940[], data_0211c948[], data_0211c94c[], data_0211c9
 extern s32 func_01ff9218();
 extern u8 *Battle_GetContext(void);
 extern void func_0207db8c(Z_ *a, u32 b, u32 c, u32 d);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 func_0207eb6c(S *s, W *w);
 extern u32 func_0207c340(u32 a);
 extern u32 func_0207b998(W *w);
@@ -84,8 +84,8 @@ s32 func_0207ec14(S *self, u32 msg)
         s32 b, a, c;
         u8 x, z;
         func_01ff9218(self, data_0211c940, &b, &a, &c);
-        if (a == 0) x = 0; else x = func_020b4e18(a, 2);
-        if (b == 0) z = 0; else z = func_020b4e18(b, 2);
+        if (a == 0) x = 0; else x = Unit_GetProperty(a, 2);
+        if (b == 0) z = 0; else z = Unit_GetProperty(b, 2);
         func_0207db8c(y->f220, z, x, c);
         return 2;
     }
@@ -141,8 +141,8 @@ s32 func_0207ec14(S *self, u32 msg)
                 if (func_02048a3c(y->f220->h20) != 0) return 2;
             }
             {
-                u8 x = func_020b4e18(b, 2);
-                u8 w = func_020b4e18(a, 2);
+                u8 x = Unit_GetProperty(b, 2);
+                u8 w = Unit_GetProperty(a, 2);
                 func_02024750(r[0], c, x, &w, 1, 0);
             }
         }

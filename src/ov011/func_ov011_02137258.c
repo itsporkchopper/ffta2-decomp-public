@@ -47,9 +47,9 @@ typedef struct {
     u8 *tab;
 } Self;
 
-extern u8 *func_ov011_021345dc(Self *);
+extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern u32 func_020b4e18(u8 *, s32);
+extern u32 Unit_GetProperty(u8 *, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern u16 func_020b6b4c(s32, void *, u8 *, M *);
 extern u32 Msg_GetString(u16, s32, s32);
@@ -71,7 +71,7 @@ u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
     u8 *r;
     u16 h4;
     u16 h6;
-    o = func_ov011_021345dc(self);
+    o = PartyMenu_GetSelectedEntry(self);
     id = 0;
     MI_CpuFill8(&m, id, 4);
     m.b.b24 = 0;
@@ -88,12 +88,12 @@ u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
         break;
     case 3:
         m.w |= 0x14000000;
-        id = (u16)func_020b4e18(o, 0x28);
+        id = (u16)Unit_GetProperty(o, 0x28);
         x1c = id + 0xbb8;
         break;
     case 4:
         m.w |= 0x18000000;
-        id = (u16)func_020b4e18(o, 0x29);
+        id = (u16)Unit_GetProperty(o, 0x29);
         x1c = id + 0xbb8;
         break;
     }
@@ -120,7 +120,7 @@ body: {
         e->w0 = Msg_GetString(e->h4 + 0xbb8, 0, 0);
         h6 = e->h6;
         h4 = e->h4;
-        r = func_020bbde8(o, h4, h6, func_020b4e18(o, 6), &loc, 0, 1);
+        r = func_020bbde8(o, h4, h6, Unit_GetProperty(o, 6), &loc, 0, 1);
         e->lo = loc;
         e->b17 = src->f4;
         e->b18 = src->f5;

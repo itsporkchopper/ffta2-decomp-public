@@ -6,7 +6,7 @@ typedef struct { u8 pad[0xc]; Q *f0c; u8 *f10; u8 *f14; } O;
 
 extern s32 func_02045548(u32 v);
 extern void func_0206e018(u32 a, u8 *b, u8 *c);
-extern u32 func_020b5424(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 func_020475bc(s32 a, s32 b);
 extern void Dir_GetDelta(u32 a, s8 *b, s8 *c);
 extern N *func_0207d27c(O *o, u32 v);
@@ -23,8 +23,8 @@ void func_0207d55c(O *o, u32 a, u32 b, u32 c, u32 flag, u8 dir) {
     if (func_02045548((u16)o->f0c->f1c)) {
         func_0206e018(a, &w.c4[3], &w.c4[2]);
         func_0206e018(b, &w.c4[1], &w.c4[0]);
-        w.c4[3] = func_020b5424(a, 0x2e);
-        w.c4[2] = func_020b5424(a, 0x2f);
+        w.c4[3] = Unit_GetBattleSlotProperty(a, 0x2e);
+        w.c4[2] = Unit_GetBattleSlotProperty(a, 0x2f);
         w.d[1] = w.c4[3] - w.c4[1];
         w.d[0] = w.c4[2] - w.c4[0];
         r = func_020475bc(w.d[1], w.d[0]);

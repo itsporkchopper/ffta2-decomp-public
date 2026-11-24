@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-extern u32 func_020d0c50(u32 v);
+extern u32 SaveData_GetByteVariable(u32 v);
 extern const u8 data_0211b1d0[];
 s32 func_020f20c0(u32 *tab, s32 cnt)
 {
@@ -8,7 +8,7 @@ s32 func_020f20c0(u32 *tab, s32 cnt)
     s32 f = 0;
     u32 r;
     if (tab == 0) return 2;
-    r = func_020d0c50(0x15);
+    r = SaveData_GetByteVariable(0x15);
     i = 0;
     goto cond;
 body:

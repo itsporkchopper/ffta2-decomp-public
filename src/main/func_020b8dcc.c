@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern s32 func_020b4e18(void *o, s32 n);
+extern s32 Unit_GetProperty(void *o, s32 n);
 extern u8 *func_020bca94(void);
-extern void *func_020b5278(void *p, s32 n);
+extern void *BattleSlot_GetProperty(void *p, s32 n);
 extern s32 _s32_div_f(s32 a, s32 b);
 
-static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
-static inline BOOL t1(void *o) { return (func_020b4e18(o, 8) & 1) != 0; }
-static inline BOOL t4(void *o) { return (func_020b4e18(o, 8) & 4) != 0; }
-static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
+static inline BOOL t1(void *o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
+static inline BOOL t4(void *o) { return (Unit_GetProperty(o, 8) & 4) != 0; }
+static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 
 u8 func_020b8dcc(void)
 {
@@ -28,7 +28,7 @@ u8 func_020b8dcc(void)
     goto cond;
 body:
 
-        e = func_020b5278(p, 0x4a);
+        e = BattleSlot_GetProperty(p, 0x4a);
         if (!z6(e)) {
             s9 = 0;
             s10 = 0;
@@ -43,7 +43,7 @@ body:
                 }
             }
             if (s9 != 0) {
-                sum += func_020b4e18(e, 0xe);
+                sum += Unit_GetProperty(e, 0xe);
                 cnt++;
             }
         }

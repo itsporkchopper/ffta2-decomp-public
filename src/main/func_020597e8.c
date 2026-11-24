@@ -5,7 +5,7 @@ extern u32 Rand_NextU32(s32 z);
 extern void func_0205e984(void *n, s32 v);
 extern void UnitActor_SetAlpha(void *n, s32 v);
 extern void func_0203f468(void *p);
-extern u32 func_020b4e18(u32 id, s32 n);
+extern u32 Unit_GetProperty(u32 id, s32 n);
 extern s32 func_0205975c(void *a);
 extern void func_02059a48(void *n, s32 f);
 extern s32 func_02065d94(u32 id);
@@ -19,7 +19,7 @@ extern void func_020642a0(void *a, void *n, s32 z);
 extern void *func_02064358(void *a, void *n);
 extern void func_020e6f78(u32 id);
 
-static inline BOOL fl(u32 id) { return (func_020b4e18(id, 8) & 0x20) != 0; }
+static inline BOOL fl(u32 id) { return (Unit_GetProperty(id, 8) & 0x20) != 0; }
 static inline BOOL lt(u32 c) { return c < 0xff; }
 typedef struct N {
     u8 p0[0xc]; u32 fc; u32 f10; u32 f14; u32 f18; u8 f1c[0xc]; u8 p1[0x28 - 0x28 + 0]; 

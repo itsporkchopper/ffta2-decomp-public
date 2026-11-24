@@ -9,7 +9,7 @@ extern void func_02063e1c(O *, u32);
 extern T *func_02064358(u32, O *);
 extern u8 func_02064d9c(O *);
 extern void func_02063f04(O *);
-extern u32 func_020b5424(u32, u32);
+extern u32 Unit_GetBattleSlotProperty(u32, u32);
 void func_0206411c(u32 a, O *o, u32 c, u32 d)
 {
     u32 m;
@@ -51,5 +51,5 @@ other:
     }
     t->h12 = 1;
     t->b10 = 2;
-    t->b11 = func_020b5424(UnitActor_GetUnit(o), 0x30);
+    t->b11 = Unit_GetBattleSlotProperty(UnitActor_GetUnit(o), 0x30);
 }

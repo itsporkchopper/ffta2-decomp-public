@@ -22,7 +22,7 @@ extern void func_ov003_021399a4(void *a, s32 b, void *c, void *d);
 extern float func_ov003_02139b78(float a, s32 b, void *c);
 extern s32 func_ov003_02139c14(float a, float b, float c, float d);
 extern void func_ov003_02139924(s32 a);
-extern void func_ov003_02132fc0(u32 a);
+extern void WorldMap_PlaySound(u32 a);
 extern void func_ov003_021337f4(u32 a, u32 b);
 extern u32 func_ov003_0213a170(u32 *a, s32 b, s32 c);
 extern u32 func_ov003_0213d2dc(void);
@@ -30,7 +30,7 @@ extern float func_020197cc(float a);
 extern float _fdiv(float a, float b);
 extern s32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
-extern void func_020d0c78(u32 a, u32 b);
+extern void SaveData_SetByteVariable(u32 a, u32 b);
 
 u32 func_ov003_0213a300(u32 *a, s32 *hdr, s32 *base, s32 cur, s32 unused, u32 add)
 {
@@ -116,7 +116,7 @@ jbody:
                 r4 = Pad_GetPressed();
                 if ((func_020ca450() & 2) != 0) r4 = 2;
                 if ((r4 & 2) != 0) {
-                    func_ov003_02132fc0(4);
+                    WorldMap_PlaySound(4);
                     flag = 1;
                 }
                 ((void (*)(u32))a[3])(1);
@@ -128,7 +128,7 @@ jcond:
         c4 = cur + add;
         gWorldMap->p1c4->w48 = gWorldMap->ents[cur].w24;
         gWorldMap->s106 = cur;
-        func_020d0c78(0x15, c4 & 0xff);
+        SaveData_SetByteVariable(0x15, c4 & 0xff);
         func_ov003_02139924(gWorldMap->s106);
         v = gWorldMap->b244[cur];
         if (v == 0) v = gWorldMap->ents[cur].kind;

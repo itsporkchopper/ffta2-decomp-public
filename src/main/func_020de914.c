@@ -18,13 +18,13 @@ typedef struct Obj {
 
 extern const u8 data_0211e0d0[];
 
-extern void *func_020b1888(void *p, s32 n);
+extern void *UiElement_FindById(void *p, s32 n);
 extern void func_020b02dc(void *p, const void *t, s32 z);
 extern void func_020b020c(void *p, u32 a, s32 z);
 extern void func_020de63c(Obj *o, s32 a, void *p);
-extern void func_020b0b7c(void *p, s32 v);
+extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void func_020de878(Obj *o, s32 v);
-extern void func_020b25c8(Obj *o);
+extern void UiObj_ShowTree(Obj *o);
 
 s32 func_020de914(Obj *o, s32 a1, u8 a2, u32 a3)
 {
@@ -36,7 +36,7 @@ s32 func_020de914(Obj *o, s32 a1, u8 a2, u32 a3)
     o->f82 = a3;
     o->f88_20 = 0;
     if (a3 == 0x23dd) o->f88_20 = 1;
-    h = func_020b1888(o->f24, 2);
+    h = UiElement_FindById(o->f24, 2);
     if ((u16)(a3 + 0x22 + 0xdc00) <= 1) {
         func_020b02dc(h, data_0211e0d0, 0);
     } else {
@@ -48,10 +48,10 @@ s32 func_020de914(Obj *o, s32 a1, u8 a2, u32 a3)
     } else {
         o->f87 = 0;
     }
-    func_020b0b7c(func_020b1888(o->f24, 0), o->f87);
-    func_020b0b7c(func_020b1888(o->f24, 1), o->f87);
+    UiImage_SetPaletteIndex(UiElement_FindById(o->f24, 0), o->f87);
+    UiImage_SetPaletteIndex(UiElement_FindById(o->f24, 1), o->f87);
     o->f88_17 = 0;
     func_020de878(o, 1);
-    func_020b25c8(o);
+    UiObj_ShowTree(o);
     return 1;
 }

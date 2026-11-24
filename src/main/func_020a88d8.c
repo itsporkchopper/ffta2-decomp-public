@@ -42,7 +42,7 @@ extern void func_020a5828(u32);
 extern s32 func_020a5e30(u32, void *, s32);
 extern void func_020a5e60(u32);
 extern void func_020a5dec(void *);
-extern u32 func_020b4e18(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void func_020a6c08(void *, u32);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -282,7 +282,7 @@ b3g:
 c3g:
             if (j < x->b1) goto b3g;
             e->key = x->n34[i3];
-            e->f2d = (func_020b4e18(e->key, 8) & 1) != 0;
+            e->f2d = (Unit_GetProperty(e->key, 8) & 1) != 0;
             e->f4 = data_0211d2bc[i3 + kk];
             e->fa = data_0211d2bc[i3];
             if (i3 == 4) {

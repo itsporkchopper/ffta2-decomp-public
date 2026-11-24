@@ -23,11 +23,11 @@ typedef struct {
     u8 z0, z1;
 } Loc;
 extern u32 func_0205ea6c(u32, u32);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u32 BitArray_Test(u32, u32);
-extern u32 func_020d0c50(u32);
+extern u32 SaveData_GetByteVariable(u32);
 extern u32 func_020635ec(u32, u32);
-extern Obj *func_020cb068(u32);
+extern Obj *AbilityData_GetRecord(u32);
 extern u32 func_020621f8(u32);
 extern u32 func_020b8664(u32, u32);
 extern u32 func_020b5254(u32);
@@ -48,27 +48,27 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
     if (a == b) return 0;
     if (b == 0) return 0;
     v14 = func_0205ea6c(b, 0);
-    *h = func_020b4e18(b, 0x28);
+    *h = Unit_GetProperty(b, 0x28);
     if (BitArray_Test(i, 0x3a) != 0) *h = 0x33d;
     if (*h == 0) {
         v10 = 0;
         r10 = 1;
         r4 = 0;
-        if (((func_020b4e18(b, 8) & 1) != 0 ? 1 : 0) == 0) {
-            if (((func_020b4e18(b, 8) & 4) != 0 ? 1 : 0) == 0) r4 = 1;
+        if (((Unit_GetProperty(b, 8) & 1) != 0 ? 1 : 0) == 0) {
+            if (((Unit_GetProperty(b, 8) & 4) != 0 ? 1 : 0) == 0) r4 = 1;
         }
         if (r4 != 0) {
-            if (((func_020b4e18(b, 8) & 0x20) != 0 ? 1 : 0) == 0) v10 = 1;
+            if (((Unit_GetProperty(b, 8) & 0x20) != 0 ? 1 : 0) == 0) v10 = 1;
         }
         if (v10 == 0) {
-            if (func_020b4e18(b, 4) != 2) r10 = 0;
+            if (Unit_GetProperty(b, 4) != 2) r10 = 0;
         }
-        if (r10 == 0 || func_020d0c50(0x171) != 0x40) return 0;
+        if (r10 == 0 || SaveData_GetByteVariable(0x171) != 0x40) return 0;
         *h = 0x33d;
     }
     if (BitArray_Test(i, 1) != 0) return 0;
     if (func_020635ec(i, *h) == 0) return 0;
-    o = func_020cb068(g);
+    o = AbilityData_GetRecord(g);
     if (o->b6 != 0) return 0;
     l.z0 = c;
     l.z1 = d;
@@ -76,20 +76,20 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
     l.y1 = f;
     switch (*h) {
     case 0x342:
-        if (func_020b4e18(b, 0x1f) == 0) return 0;
+        if (Unit_GetProperty(b, 0x1f) == 0) return 0;
         break;
     case 0x341:
         if (o->b3 != 0) return 0;
-        if (*(u32 *)(func_020b4e18(b, 1) + 0x14) & 0x2000) return 0;
+        if (*(u32 *)(Unit_GetProperty(b, 1) + 0x14) & 0x2000) return 0;
         break;
     case 0x340:
         if (o->b12 == 0) return 0;
         {
             u32 q = func_020b8664(b, g);
             if (func_020b5254(b) != 0) {
-                if (!(func_020b4e18(b, 0x1d) > q)) return 0;
+                if (!(Unit_GetProperty(b, 0x1d) > q)) return 0;
             } else {
-                if (func_020b4e18(b, 0x1f) < q) return 0;
+                if (Unit_GetProperty(b, 0x1f) < q) return 0;
             }
         }
         break;

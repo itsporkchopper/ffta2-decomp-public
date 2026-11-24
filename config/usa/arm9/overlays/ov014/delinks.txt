@@ -2,18 +2,18 @@
     .ctor       start:0x02133414 end:0x02133414 kind:rodata align:4
     .bss        start:0x02133420 end:0x02133420 kind:bss align:32
 
-src/ov014/func_ov014_02133084.c:
+src/ov014/SaveWrite_ShowMessageWaitInput.c:
     complete
     .text       start:0x02133084 end:0x02133100
 
-src/ov014/func_ov014_02133354.c:
+src/ov014/SaveWrite_Main.c:
     complete
     .text       start:0x02133354 end:0x02133414
 
-src/ov014/func_ov014_02133100.c:
+src/ov014/SaveWrite_WriteSlot.c:
     complete
     .text       start:0x02133100 end:0x02133354
 
-src/ov014/func_ov014_02132fc0.c:
+src/ov014/SaveWrite_ShowMessageWindow.c:
     complete
     .text       start:0x02132fc0 end:0x02133084

@@ -2,11 +2,11 @@
 
 typedef struct { u8 pad[0x18]; u16 h18; u8 pad2[0x23]; u8 b3d; u8 b3e; } P;
 
-extern void *func_020b4e18(void *, s32);
+extern void *Unit_GetProperty(void *, s32);
 
 static inline BOOL z(void *a)
 {
-    return func_020b4e18(a, 6) == 0;
+    return Unit_GetProperty(a, 6) == 0;
 }
 
 void func_020c9a5c(void *a, u8 b, u8 c)
@@ -16,7 +16,7 @@ void func_020c9a5c(void *a, u8 b, u8 c)
     if (a != 0) {
         if (z(a)) return;
     }
-    p = func_020b4e18(a, 1);
+    p = Unit_GetProperty(a, 1);
     if (p == 0) return;
     p->b3d = b;
     p->b3e = c;

@@ -1,16 +1,16 @@
 #include "types.h"
 
 extern u8 *func_020bca94(void);
-extern u32 func_020b5278(void *r, s32 id);
-extern u32 func_020b4e18(void *w, s32 id);
-extern u32 func_020b5980(void *w, s32 id);
+extern u32 BattleSlot_GetProperty(void *r, s32 id);
+extern u32 Unit_GetProperty(void *w, s32 id);
+extern u32 Unit_TestFlagSafe(void *w, s32 id);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0208a780(void *buf, void *base, s32 sz, s32 n, void *cmp);
 extern s32 func_020b5454(void *a, void *b);
 
 static inline BOOL isz(void *r)
 {
-    return func_020b4e18(r, 6) == 0;
+    return Unit_GetProperty(r, 6) == 0;
 }
 
 static inline BOOL nzb(s32 a)
@@ -25,7 +25,7 @@ static inline BOOL nzb(s32 a)
 
 static inline BOOL has(void *r, u32 m)
 {
-    return (func_020b4e18(r, 8) & m) != 0;
+    return (Unit_GetProperty(r, 8) & m) != 0;
 }
 
 #pragma opt_lifetimes off
@@ -47,20 +47,20 @@ u32 func_020b546c(s32 id)
     i = 0;
     goto cond;
 body:
-    r = (void *)func_020b5278(p, 0x4a);
+    r = (void *)BattleSlot_GetProperty(p, 0x4a);
     if (isz(r)) {
         goto next;
     }
     if (id >= 0xfc) {
         a = 1;
         b = 1;
-        if (func_020b5980(r, 1) == 0) {
-            if (func_020b5980(r, 9) == 0) {
+        if (Unit_TestFlagSafe(r, 1) == 0) {
+            if (Unit_TestFlagSafe(r, 9) == 0) {
                 b = 0;
             }
         }
         if (b == 0) {
-            if (func_020b5980(r, 0xb) == 0) {
+            if (Unit_TestFlagSafe(r, 0xb) == 0) {
                 a = 0;
             }
         }
@@ -139,7 +139,7 @@ after1:
         i = 0;
         goto c2;
     b2:
-        if (nzb(func_020b4e18(list[i], 4))) {
+        if (nzb(Unit_GetProperty(list[i], 4))) {
             r = list[i];
             goto after2;
         }
@@ -151,5 +151,5 @@ after2:
     if (r == 0) {
         r = list[0];
     }
-    return func_020b4e18(r, 1);
+    return Unit_GetProperty(r, 1);
 }

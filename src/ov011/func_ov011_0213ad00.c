@@ -36,8 +36,8 @@ typedef struct {
 } Obj;
 
 extern void func_ov011_021346bc(void *, u32);
-extern u32 func_020a1768(u32, u32);
-extern u32 *func_020b1888(void *, u32);
+extern u32 Heap_AllocById(u32, u32);
+extern u32 *UiElement_FindById(void *, u32);
 extern s32 func_0208ac10(void);
 extern void func_ov011_0213adf8(void *, u32);
 
@@ -53,13 +53,13 @@ s32 func_ov011_0213ad00(Obj *o)
 
     func_ov011_021346bc(o, 0x54);
     st = o->st;
-    st->w50 = func_020a1768(1, 0x3200);
-    st->p[0] = func_020b1888(o->f24, 0xa);
-    st->p[1] = func_020b1888(o->f24, 0xb);
-    st->p[2] = func_020b1888(o->f24, 0xc);
-    st->p[3] = func_020b1888(o->f24, 0xd);
+    st->w50 = Heap_AllocById(1, 0x3200);
+    st->p[0] = UiElement_FindById(o->f24, 0xa);
+    st->p[1] = UiElement_FindById(o->f24, 0xb);
+    st->p[2] = UiElement_FindById(o->f24, 0xc);
+    st->p[3] = UiElement_FindById(o->f24, 0xd);
     if (func_0208ac10() == 7) {
-        u32 *w = func_020b1888(o->f24, 0xe);
+        u32 *w = UiElement_FindById(o->f24, 0xe);
         w[2] |= 0x40000000;
     }
     p = o->f1d4;

@@ -2,13 +2,13 @@
 typedef struct N { struct N *next; } N;
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_GetUnit(N *n);
-extern u32 func_020b4e18(void *e, s32 i);
-extern s32 func_020b5980(void *e, s32 i);
+extern u32 Unit_GetProperty(void *e, s32 i);
+extern s32 Unit_TestFlagSafe(void *e, s32 i);
 extern s32 Unit_TestFlag(void *e, s32 i);
 
 static inline BOOL fl(void *e, u32 m)
 {
-    return (func_020b4e18(e, 8) & m) != 0;
+    return (Unit_GetProperty(e, 8) & m) != 0;
 }
 
 #pragma opt_loop_invariants off
@@ -23,8 +23,8 @@ s32 func_020d75b0(void **out, u32 m)
 b:
     e = UnitActor_GetUnit(p);
     if (fl(e, 0x20) && (m & 4) == 0) goto nx;
-    if (func_020b5980(e, 1) != 0 && (m & 8) == 0) goto nx;
-    if (func_020b5980(e, 2) != 0 && (m & 0x10) == 0) goto nx;
+    if (Unit_TestFlagSafe(e, 1) != 0 && (m & 8) == 0) goto nx;
+    if (Unit_TestFlagSafe(e, 2) != 0 && (m & 0x10) == 0) goto nx;
     if (fl(e, 1) && (m & 1) == 0) goto nx;
     if (!fl(e, 1) && (m & 2) == 0) goto nx;
     if (Unit_TestFlag(e, 0xe) != 0 && (m & 0x20) == 0) goto nx;

@@ -5,7 +5,7 @@ typedef struct { u32 a, b, c, d, e; } E;
 typedef struct { u32 a, b; u8 *c; } N;
 typedef struct { u32 pad[2]; u32 f8, fc; } R;
 typedef struct { u32 v[4]; } A;
-extern E data_0212f12c[];
+extern E gHeaps[];
 extern E data_0212f130[];
 extern E data_0212f13c[];
 extern E data_0212f0dc[];
@@ -31,7 +31,7 @@ void func_020a0e74(u32 mode) {
     u32 i;
     R *r;
     func_020a0c84(mode);
-    MI_CpuFill8(data_0212f12c, 0, 0x12c);
+    MI_CpuFill8(gHeaps, 0, 0x12c);
     i = 0;
     goto c0;
 b0:
@@ -41,16 +41,16 @@ c0:
     if (i < 0xf) goto b0;
     switch (mode) {
     default:
-        data_0212f12c[0].a = 0x58000;
-        data_0212f12c[0].b = 0x2000;
-        data_0212f12c[1].a = 0x40000;
-        data_0212f12c[1].b = 0x14000;
-        data_0212f12c[8].a = 0x5a000;
-        data_0212f12c[8].b = 0x6000;
-        data_0212f12c[11].a = 0x54000;
-        data_0212f12c[11].b = 0x4000;
-        data_0212f12c[2].a = 0x2a000;
-        data_0212f12c[2].b = 0x4000;
+        gHeaps[0].a = 0x58000;
+        gHeaps[0].b = 0x2000;
+        gHeaps[1].a = 0x40000;
+        gHeaps[1].b = 0x14000;
+        gHeaps[8].a = 0x5a000;
+        gHeaps[8].b = 0x6000;
+        gHeaps[11].a = 0x54000;
+        gHeaps[11].b = 0x4000;
+        gHeaps[2].a = 0x2a000;
+        gHeaps[2].b = 0x4000;
         break;
     case 2:
     case 3:
@@ -96,22 +96,22 @@ b1:
 c1:
             if (i < 4) goto b1;
         }
-        data_0212f12c[0].a = 0x58000;
-        data_0212f12c[0].b = 0x2000;
-        data_0212f12c[1].a = 0x40000;
-        data_0212f12c[1].b = 0x14000;
-        data_0212f12c[8].a = 0x5a000;
-        data_0212f12c[8].b = 0x6000;
-        data_0212f12c[11].a = 0x54000;
-        data_0212f12c[11].b = 0x4000;
-        data_0212f12c[2].a = 0x2a000;
-        data_0212f12c[2].b = 0x4000;
+        gHeaps[0].a = 0x58000;
+        gHeaps[0].b = 0x2000;
+        gHeaps[1].a = 0x40000;
+        gHeaps[1].b = 0x14000;
+        gHeaps[8].a = 0x5a000;
+        gHeaps[8].b = 0x6000;
+        gHeaps[11].a = 0x54000;
+        gHeaps[11].b = 0x4000;
+        gHeaps[2].a = 0x2a000;
+        gHeaps[2].b = 0x4000;
         break;
     case 4: case 5: case 6: case 7: case 8: case 10:
-        data_0212f12c[13].a = 0;
-        data_0212f12c[13].b = 0x2c000;
-        data_0212f12c[14].a = 0x2e00;
-        data_0212f12c[14].b = 0x1200;
+        gHeaps[13].a = 0;
+        gHeaps[13].b = 0x2c000;
+        gHeaps[14].a = 0x2e00;
+        gHeaps[14].b = 0x1200;
         i = 13;
         goto c2;
 b2:
@@ -122,9 +122,9 @@ b2:
         } else {
             r = Pool_AllocEntryThunk(data_0212f054, 6, 0x14);
         }
-        r->f8 = data_0212f12c[i].a;
+        r->f8 = gHeaps[i].a;
         r->fc = data_0212f130[i].a;
-        DList_Append(r, &data_0212f12c[i].c);
+        DList_Append(r, &gHeaps[i].c);
         data_0212f13c[i].a = i;
         i++;
 c2:
@@ -153,16 +153,16 @@ b3:
 c3:
             if (i < 4) goto b3;
         }
-        data_0212f12c[0].a = 0x58000;
-        data_0212f12c[0].b = 0x2000;
-        data_0212f12c[1].a = 0x2c000;
-        data_0212f12c[1].b = 0x2e000;
-        data_0212f12c[8].a = 0x5a000;
-        data_0212f12c[8].b = 0x6000;
-        data_0212f12c[11].a = 0;
-        data_0212f12c[11].b = 0;
-        data_0212f12c[2].a = 0;
-        data_0212f12c[2].b = 0;
+        gHeaps[0].a = 0x58000;
+        gHeaps[0].b = 0x2000;
+        gHeaps[1].a = 0x2c000;
+        gHeaps[1].b = 0x2e000;
+        gHeaps[8].a = 0x5a000;
+        gHeaps[8].b = 0x6000;
+        gHeaps[11].a = 0;
+        gHeaps[11].b = 0;
+        gHeaps[2].a = 0;
+        gHeaps[2].b = 0;
         break;
     case 9:
         {
@@ -184,34 +184,34 @@ b4:
 c4:
             if (i < 4) goto b4;
         }
-        data_0212f12c[0].a = 0x40000;
-        data_0212f12c[0].b = 0x20000;
-        data_0212f12c[1].a = 0;
-        data_0212f12c[1].b = 0;
-        data_0212f12c[8].a = 0x10000;
-        data_0212f12c[8].b = 0x30000;
-        data_0212f12c[11].a = 0;
-        data_0212f12c[11].b = 0;
-        data_0212f12c[2].a = 0;
-        data_0212f12c[2].b = 0;
+        gHeaps[0].a = 0x40000;
+        gHeaps[0].b = 0x20000;
+        gHeaps[1].a = 0;
+        gHeaps[1].b = 0;
+        gHeaps[8].a = 0x10000;
+        gHeaps[8].b = 0x30000;
+        gHeaps[11].a = 0;
+        gHeaps[11].b = 0;
+        gHeaps[2].a = 0;
+        gHeaps[2].b = 0;
         break;
     }
-    data_0212f12c[3].a = 0xc00;
-    data_0212f12c[3].b = 0xc00;
-    data_0212f12c[9].a = 0x1800;
-    data_0212f12c[9].b = 0x1600;
-    data_0212f12c[4].a = 0;
-    data_0212f12c[4].b = 0x4000;
-    data_0212f12c[5].a = 0;
-    data_0212f12c[5].b = 0x200;
-    data_0212f12c[6].a = 0;
-    data_0212f12c[6].b = 0x4000;
-    data_0212f12c[7].a = 0x4000;
-    data_0212f12c[7].b = 0x200;
-    data_0212f12c[10].a = 0;
-    data_0212f12c[10].b = 0x4000;
-    data_0212f12c[12].a = 0x3e00;
-    data_0212f12c[12].b = 0x200;
+    gHeaps[3].a = 0xc00;
+    gHeaps[3].b = 0xc00;
+    gHeaps[9].a = 0x1800;
+    gHeaps[9].b = 0x1600;
+    gHeaps[4].a = 0;
+    gHeaps[4].b = 0x4000;
+    gHeaps[5].a = 0;
+    gHeaps[5].b = 0x200;
+    gHeaps[6].a = 0;
+    gHeaps[6].b = 0x4000;
+    gHeaps[7].a = 0x4000;
+    gHeaps[7].b = 0x200;
+    gHeaps[10].a = 0;
+    gHeaps[10].b = 0x4000;
+    gHeaps[12].a = 0x3e00;
+    gHeaps[12].b = 0x200;
     i = 0;
     goto c5;
 b5:
@@ -222,9 +222,9 @@ b5:
         } else {
             r = Pool_AllocEntryThunk(data_0212f054, 6, 0x14);
         }
-    r->f8 = data_0212f12c[i].a;
+    r->f8 = gHeaps[i].a;
     r->fc = data_0212f130[i].a;
-    DList_Append(r, &data_0212f12c[i].c);
+    DList_Append(r, &gHeaps[i].c);
     data_0212f13c[i].a = i;
     i++;
 c5:

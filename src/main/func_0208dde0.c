@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 data_0211cbc4[];
-extern u8 *func_020a370c(u8 *);
+extern u8 *UiTexture_FindByName(u8 *);
 extern u8 *func_020a37dc(u8 *, s32);
 
 typedef struct {
@@ -11,7 +11,7 @@ typedef struct {
 
 u8 *func_0208dde0(O *o)
 {
-    u8 *r = func_020a370c(data_0211cbc4);
+    u8 *r = UiTexture_FindByName(data_0211cbc4);
     u16 n;
     if (r == 0) return 0;
     o->f0c = r[6];

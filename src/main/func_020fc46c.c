@@ -11,7 +11,7 @@ extern Row data_0211b53c[];
 extern Row data_0211b4c4[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern C *func_020cb288(u32);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern void *Msg_GetString(u32, u32, u32);
 extern u32 func_0204ab94(void *);
 extern void func_0204ac60(void *, void *, void *);
@@ -54,7 +54,7 @@ s32 func_020fc46c(A *a)
     if (a->f8c != 0) t = &data_0211b53c[a->f92].e[k]; else t = &data_0211b4c4[a->f92].e[k];
     switch (t->f1) {
     case 0:
-        APP(w.a, t->f2, (u16)func_020b4e18(a->f80, 9))
+        APP(w.a, t->f2, (u16)Unit_GetProperty(a->f80, 9))
         break;
     case 1:
         APP(w.a, t->f2, (u16)(a->f84 + 0x1770))

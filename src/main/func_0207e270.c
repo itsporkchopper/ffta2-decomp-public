@@ -19,7 +19,7 @@ extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern Ent *func_0207b998(Fc *f);
 extern Ent *func_0207b9b0(Fc *f);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void func_0207db8c(O6 *o, u32 id, u32 a, u32 b);
 extern void func_0206e6ac(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern void func_02021c9c(u32 v);
@@ -105,11 +105,11 @@ cond:
                 Ent *e2 = func_0207b9b0(s->f0c);
                 s->b3 = 1;
                 *(u32 *)((u8 *)s + 0x10) = (u32)e2 + 0x1c;
-                func_0207db8c(s, 0, func_020b4e18(*(u32 *)((u8 *)e2 + 0x10), 2) & 0xff, 0);
+                func_0207db8c(s, 0, Unit_GetProperty(*(u32 *)((u8 *)e2 + 0x10), 2) & 0xff, 0);
             }
             func_0206e6ac(*(u32 *)((u8 *)e + 0x10), e->h6a, e->b1b, 0, 0);
             func_0206dc30();
-            func_02021c9c(func_020b4e18(*(u32 *)((u8 *)e + 0x10), 2) & 0xff);
+            func_02021c9c(Unit_GetProperty(*(u32 *)((u8 *)e + 0x10), 2) & 0xff);
             do {
                 o->f0c(1);
             } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *(u32 *)((u8 *)e + 0x10)) == 0);
@@ -132,7 +132,7 @@ cond:
         e = func_0207b9b0(s->f0c);
     }
     if (*(u32 *)((u8 *)e + 0x10) != 0) {
-        id = func_020b4e18(*(u32 *)((u8 *)e + 0x10), 2) & 0xff;
+        id = Unit_GetProperty(*(u32 *)((u8 *)e + 0x10), 2) & 0xff;
         func_0207db8c(s, id, 0, 0);
         func_0206dc30();
     } else {

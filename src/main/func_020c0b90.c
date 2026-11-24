@@ -3,12 +3,12 @@ typedef struct { u8 pad[0x10]; u8 f10; u8 f11; } P;
 typedef struct { u8 pad[4]; u8 f4; u8 f5; } A;
 typedef struct { u8 pad[0xc0]; P *fc0; } B;
 extern u32 UnitActor_GetUnit(B *b);
-extern u32 func_020b5424(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 func_020c09ac(u32 c, u32 d, u32 e, u32 f);
 extern s32 func_020c09ec(B *b, u32 j, u32 i, u16 n);
 s32 func_020c0b90(A *a, B *b, u32 c, u32 d)
 {
-    u32 v = func_020b5424(UnitActor_GetUnit(b), 0x34);
+    u32 v = Unit_GetBattleSlotProperty(UnitActor_GetUnit(b), 0x34);
     u8 j;
     u8 i;
     if (b->fc0 == 0) {

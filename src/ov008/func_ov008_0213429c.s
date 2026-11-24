@@ -10,7 +10,7 @@
     .extern func_020b3be0
     .extern func_020cb60c
     .extern func_020cb648
-    .extern func_020d0bf8
+    .extern SaveData_GetFlag
     .extern func_020d3a5c
     .extern func_020f1494
     .extern func_020f2058
@@ -81,7 +81,7 @@ func_ov008_0213429c:
     ldrh r0, [r10, #0x2]
     cmp r0, #0x0
     beq .L_0213438c
-    bl func_020d0bf8
+    bl SaveData_GetFlag
     cmp r0, #0x0
     beq .L_021346d8
 .L_0213438c:

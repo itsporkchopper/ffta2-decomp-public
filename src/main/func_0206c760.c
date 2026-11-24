@@ -5,7 +5,7 @@ extern void func_020e7098(void);
 extern void func_0206c800(s32, s32, s32, s32);
 extern void func_02070174(void *);
 extern void func_020827f8(void *, u32, s32, s32);
-extern void *func_020b4e18(s32, s32);
+extern void *Unit_GetProperty(s32, s32);
 extern void func_020b9e78(void *);
 extern void func_0207270c(u32);
 extern void func_020e70fc(void);
@@ -20,7 +20,7 @@ void func_0206c760(s32 a, s32 b, s32 c, s32 d)
         G *g2 = Battle_GetContext();
         func_020827f8(g1, g2->f91c, 0, 0);
     }
-    func_020b9e78(func_020b4e18(a, 1));
+    func_020b9e78(Unit_GetProperty(a, 1));
     func_0207270c(Battle_GetContext()->f91c);
     Battle_GetContext()->f91c = 0;
     func_020e70fc();

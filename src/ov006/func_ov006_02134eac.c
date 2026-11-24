@@ -75,7 +75,7 @@ extern s32 func_02102900(void *);
 extern s32 func_02101e54(void *);
 extern void func_ov006_02134cd0(CB *);
 extern void func_020f655c(void);
-extern s32 func_020a41dc(s32, void *, s32, s32);
+extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
 extern s32 func_020a4850(void *, s32);
 extern s32 func_020a3ef4(void);
 extern H *FileEntry_OpenAndRead(void *, s32);
@@ -86,11 +86,11 @@ extern s32 func_020cb688(s32);
 extern s32 func_020a3828(s32, s32, s32);
 extern s32 func_020a34f8(s32, s32);
 extern void Mem_Free(s32);
-extern s32 func_020d0c50(s32);
+extern s32 SaveData_GetByteVariable(s32);
 extern u8 *func_020e89a0(void);
 extern void memcpy(void *, void *, s32);
 extern s32 func_020e89b4(s32);
-extern s32 func_020b1cfc(s32, s32, void *, s32);
+extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void func_ov006_02133038(void);
 extern void func_ov006_0213365c(void);
 extern void func_ov006_021330c4(void);
@@ -187,12 +187,12 @@ w0:
         break;
     }
     func_020f655c();
-    func_020a41dc(0, data_ov006_02136104, 1, 0);
-    r5 = func_020a41dc(0, data_ov006_02136114, 1, 0);
-    func_020a41dc(0, data_ov006_02136124, 1, 0);
-    data_ov006_02136200->f28 = func_020a41dc(0, data_ov006_02136130, 3, 0);
-    func_020a41dc(0, data_ov006_02136144, 3, 0);
-    func_020a41dc(0, data_ov006_02136154, 2, 0);
+    UiTexture_GetOrLoad(0, data_ov006_02136104, 1, 0);
+    r5 = UiTexture_GetOrLoad(0, data_ov006_02136114, 1, 0);
+    UiTexture_GetOrLoad(0, data_ov006_02136124, 1, 0);
+    data_ov006_02136200->f28 = UiTexture_GetOrLoad(0, data_ov006_02136130, 3, 0);
+    UiTexture_GetOrLoad(0, data_ov006_02136144, 3, 0);
+    UiTexture_GetOrLoad(0, data_ov006_02136154, 2, 0);
     data_ov006_02136200->f18 = func_020a4850(data_ov006_02136160, 1);
     data_ov006_02136200->f1c = func_020a4850(data_ov006_02136168, 1);
     data_0212f280 = func_020a4850(data_ov006_02136174, 2);
@@ -230,7 +230,7 @@ w5:
     Mem_Free(data_ov006_02136200->f38);
     Mem_Free(data_ov006_02136200->f40);
     Mem_Free(data_ov006_02136200->f48);
-    sel = func_020d0c50(0x16);
+    sel = SaveData_GetByteVariable(0x16);
     p = func_020e89a0();
     if (data_ov006_02136100 == 2) {
         data_ov006_02136200->f5c0 = Mem_AllocFromHeap(6, 0x1000, 3, 1);
@@ -250,9 +250,9 @@ w5:
     data_ov006_02136200->f254 = -1;
     data_ov006_02136200->f258 = -1;
     data_ov006_02136200->f25c = 0;
-    data_ov006_02136200->f20 = func_020b1cfc(0, 0x7c, func_ov006_02133038, 0);
-    data_ov006_02136200->f24 = func_020b1cfc(0, 0x7c, func_ov006_0213365c, 0);
-    data_ov006_02136200->f110 = func_020b1cfc(0, 0x7c, func_ov006_021330c4, 0);
+    data_ov006_02136200->f20 = UiObj_Create(0, 0x7c, func_ov006_02133038, 0);
+    data_ov006_02136200->f24 = UiObj_Create(0, 0x7c, func_ov006_0213365c, 0);
+    data_ov006_02136200->f110 = UiObj_Create(0, 0x7c, func_ov006_021330c4, 0);
     if (data_ov006_02136100 == 2) {
         func_ov006_02134d80(a);
         func_ov006_021346dc(data_ov006_02136200->f260);

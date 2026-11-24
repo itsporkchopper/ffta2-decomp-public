@@ -35,12 +35,12 @@ typedef struct {
     u8 w7c[1];
 } O;
 
-extern G *data_ov010_021357a0;
+extern G *gTitle;
 extern u16 data_ov010_02135728[];
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern void func_020b278c(void *a, s32 b, s32 c, u32 d, u32 e);
-extern void func_020b25c8(void *a);
-extern W *func_020b1888(void *a, u32 b);
+extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
+extern void UiObj_ShowTree(void *a);
+extern W *UiElement_FindById(void *a, u32 b);
 extern void func_020afbc0(void *a, u32 b);
 extern void func_020afd68(void *a);
 extern void func_020afd00(void *a, u32 b);
@@ -57,7 +57,7 @@ u32 func_ov010_021336d8(O *o, u32 *b)
         u16 ids[2];
         s32 rect[4];
         s32 i;
-        u32 v = data_ov010_021357a0->w18;
+        u32 v = gTitle->w18;
         if (o == 0) {
             r = 0;
         } else {
@@ -65,12 +65,12 @@ u32 func_ov010_021336d8(O *o, u32 *b)
         }
         ids[0] = data_ov010_02135728[5];
         ids[1] = data_ov010_02135728[6];
-        func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
+        UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         func_020ca704(o->w7c);
         i = 0;
         goto cond;
     body: {
-            W *w = func_020b1888(o->sub, ids[i]);
+            W *w = UiElement_FindById(o->sub, ids[i]);
             func_020afd00(w, 1);
             rect[0] = o->x + w->hc;
             rect[1] = o->y + w->he;
@@ -81,40 +81,40 @@ u32 func_ov010_021336d8(O *o, u32 *b)
         i++;
     cond:
         if (i < 2) goto body;
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     }
     case 8: {
         W *w;
-        w = func_020b1888(o->sub, 1);
-        if (data_ov010_021357a0->wf0 == 0) {
+        w = UiElement_FindById(o->sub, 1);
+        if (gTitle->wf0 == 0) {
             func_020afb64(w, 0);
         } else {
             func_020afb64(w, 1);
         }
-        w = func_020b1888(o->sub, 3);
-        if (data_ov010_021357a0->wf0 == 0) {
+        w = UiElement_FindById(o->sub, 3);
+        if (gTitle->wf0 == 0) {
             func_020afb64(w, 1);
         } else {
             func_020afb64(w, 0);
         }
-        w = func_020b1888(o->sub, 8);
-        if (data_ov010_021357a0->wf0 == 1) {
+        w = UiElement_FindById(o->sub, 8);
+        if (gTitle->wf0 == 1) {
             func_020afb64(w, 0);
         } else {
             func_020afb64(w, 1);
         }
-        w = func_020b1888(o->sub, 10);
-        if (data_ov010_021357a0->wf0 == 1) {
+        w = UiElement_FindById(o->sub, 10);
+        if (gTitle->wf0 == 1) {
             func_020afb64(w, 1);
         } else {
             func_020afb64(w, 0);
         }
-        w = func_020b1888(o->sub, 0);
-        func_020afbc0(w, data_ov010_021357a0->w108 & 0xff);
+        w = UiElement_FindById(o->sub, 0);
+        func_020afbc0(w, gTitle->w108 & 0xff);
         func_020afd68(w);
-        w = func_020b1888(o->sub, 7);
-        func_020afbc0(w, data_ov010_021357a0->w108 & 0xff);
+        w = UiElement_FindById(o->sub, 7);
+        func_020afbc0(w, gTitle->w108 & 0xff);
         func_020afd68(w);
         break;
     }

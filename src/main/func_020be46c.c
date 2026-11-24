@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
-extern u32 func_020b4e18(u32 a, s32 b);
+extern u32 Unit_GetProperty(u32 a, s32 b);
 extern u8 *func_020bd270(void);
 extern void func_020bd444(void *self, s32 i);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -26,7 +26,7 @@ typedef struct {
 } A;
 static inline s32 chk(u32 h, s32 m)
 {
-    return (func_020b4e18(h, 8) & m) != 0;
+    return (Unit_GetProperty(h, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
 s32 func_020be46c(S *self, A *a, u8 *b)
@@ -44,7 +44,7 @@ s32 func_020be46c(S *self, A *a, u8 *b)
     u32 v;
     acc = 10;
     i = 0;
-    v = func_020b4e18(self->f7c, 0xe) & 0xff;
+    v = Unit_GetProperty(self->f7c, 0xe) & 0xff;
     j = i;
     goto cond;
 body:

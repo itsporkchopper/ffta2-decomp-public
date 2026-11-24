@@ -4,7 +4,7 @@ typedef struct { u8 b0; u8 b1; } S;
 extern u8 *Battle_GetContext(void);
 extern s32 func_0205d570(void *, u8, u8);
 extern s32 func_02065fb4();
-extern s32 func_020b4e18();
+extern s32 Unit_GetProperty();
 extern s32 func_02061d90();
 extern s32 func_020428e0();
 extern s32 abs();
@@ -13,7 +13,7 @@ extern s32 func_02042ae0();
 extern s32 func_02092820();
 extern void func_02090384(void *, u8, u8);
 static inline BOOL is2(S *s) { return ((volatile S *)s)->b1 == 2; }
-static inline BOOL bit(void *h, s32 m) { return (func_020b4e18(h, 8) & m) != 0; }
+static inline BOOL bit(void *h, s32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
 BOOL func_020928bc(B *a, B *b, s32 c, s32 d, s32 x, s32 y, S *s, u32 fl)
 {
     s32 dx, dy;

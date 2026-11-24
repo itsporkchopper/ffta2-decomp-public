@@ -42,7 +42,7 @@ typedef struct {
 } Glob;
 
 extern Glob gAuction;
-extern void *func_020b1888(void *, s32);
+extern void *UiElement_FindById(void *, s32);
 extern void func_020b020c(void *, u16, s32);
 extern u16 *func_020e89a0(void);
 extern void func_020afc78(void *, s32, s32);
@@ -60,7 +60,7 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     u8 *limits = *(u8 **)((u8 *)gAuction.ctx + 0x95c);
     Item *it13;
 
-    it = func_020b1888(a, 0);
+    it = UiElement_FindById(a, 0);
     func_020b020c(it, (u16)((u32)idx + 0x1bd8), 0);
     it->f22 = *(u32 *)((u8 *)gAuction.ctx + 0x8ef0) & 1;
     v = 0;
@@ -77,8 +77,8 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     case 8: v = tbl[8]; break;
     case 9: v = tbl[9]; break;
     }
-    func_020afc78(func_020b1888(a, 1), 0, v);
-    i11 = func_020b1888(a, 0xb);
+    func_020afc78(UiElement_FindById(a, 1), 0, v);
+    i11 = UiElement_FindById(a, 0xb);
     w = i11->sub->fc;
     if ((s32)v >= limits[idx * 4]) {
         fl = 1;
@@ -88,9 +88,9 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     }
     i11->f10 = w;
     i11->f8 |= 0x20000000;
-    it13 = func_020b1888(a, 0xd);
+    it13 = UiElement_FindById(a, 0xd);
     it13->f22 = fl;
-    i11 = func_020b1888(a, 0x10);
+    i11 = UiElement_FindById(a, 0x10);
     {
         s8 *ar = gAuction.ctx->arr;
         s8 c = ar[idx];

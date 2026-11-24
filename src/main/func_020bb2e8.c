@@ -1,10 +1,10 @@
 #include "types.h"
-extern u32 func_020b4e18(u32 o, u32 m);
-extern u32 func_020b5980(u32 o, u32 k);
+extern u32 Unit_GetProperty(u32 o, u32 m);
+extern u32 Unit_TestFlagSafe(u32 o, u32 k);
 static inline BOOL has(u32 o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 BOOL func_020bb2e8(u32 o) {
     if (has(o, 0x100)) return 0;
-    switch (func_020b5980(o, 1)) { default: return 0; case 0: return 1; }
+    switch (Unit_TestFlagSafe(o, 1)) { default: return 0; case 0: return 1; }
 }

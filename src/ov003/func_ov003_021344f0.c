@@ -55,7 +55,7 @@ extern void func_ov003_02133630(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Msg_GetString(s32, void *, void *);
 extern u16 func_020d3a5c(void);
-extern u8 func_020d0c50(u32);
+extern u8 SaveData_GetByteVariable(u32);
 extern u8 *func_020cb7a8(s32);
 extern s32 func_020cad30(u32);
 extern s32 func_02055ab0(W *, u8 *);
@@ -142,7 +142,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     }
     if (p->f2) {
         tick = func_020d3a5c();
-        r5 = func_020d0c50(0x16);
+        r5 = SaveData_GetByteVariable(0x16);
         i = 0;
         goto lc;
     lb:
@@ -223,7 +223,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
                 z->b0 = 1;
                 z->ba1 |= 8;
             }
-            func_ov003_021340cc(func_020d0c50(0x16));
+            func_ov003_021340cc(SaveData_GetByteVariable(0x16));
             func_0201f578(4, 3);
             func_020caa84(self, func_02093c6c(2));
         }

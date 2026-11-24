@@ -13,8 +13,8 @@ extern s32 Rand_NextU16(void);
 extern void func_020c7334(void *a, Ent *e);
 extern s32 func_020c72e8(u32 *a, Ent *e);
 extern void func_020c7128(Ent *e, s32 *x, s32 *y);
-extern u32 func_020b4e18(u32 o, u32 n);
-extern u32 func_020b5424(u32 o, u32 n);
+extern u32 Unit_GetProperty(u32 o, u32 n);
+extern u32 Unit_GetBattleSlotProperty(u32 o, u32 n);
 extern s32 abs(s32 v);
 extern s32 func_020c72a0(u32 *a, s32 n);
 extern Ent *List_Remove(Ent *h, Ent *e);
@@ -22,7 +22,7 @@ extern Ent *List_Prepend(Ent *h, Ent *e);
 extern void func_0208a780(void *buf, void *base, u32 sz, u32 n, void *cmp);
 extern void func_020c08e4(void);
 #pragma opt_loop_invariants off
-static inline BOOL fl4(Ent *e) { return (func_020b4e18(e->f10, 8) & 4) != 0; }
+static inline BOOL fl4(Ent *e) { return (Unit_GetProperty(e->f10, 8) & 4) != 0; }
 
 void func_020c7448(u32 *a, u32 mode)
 {
@@ -97,13 +97,13 @@ body:
             r8 = 0;
             r7 = 0;
             if (k == 3) {
-                A3 = func_020b4e18(e->f10, 0x1e);
-                B3 = func_020b4e18(e->f10, 0x20);
+                A3 = Unit_GetProperty(e->f10, 0x1e);
+                B3 = Unit_GetProperty(e->f10, 0x20);
                 if (x44 != 0) r7 = 100 * x44 / (s32)A3;
                 if (x40 != 0) r8 = 100 * x40 / (s32)B3;
             } else {
-                A4 = func_020b4e18(e->f10, 0x1d);
-                B4 = func_020b4e18(e->f10, 0x1f);
+                A4 = Unit_GetProperty(e->f10, 0x1d);
+                B4 = Unit_GetProperty(e->f10, 0x1f);
                 if (A4 != 0 && x44 != 0) r7 = 100 * x44 / (s32)A4;
                 if (B4 != 0 && x40 != 0) r8 = 100 * x40 / (s32)B4;
             }
@@ -128,8 +128,8 @@ body:
             break;
         case 5:
             g = data_02131168;
-            xx = (u8)func_020b5424(e->f10, 0x2e);
-            y5 = (u8)func_020b5424(e->f10, 0x2f);
+            xx = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2e);
+            y5 = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2f);
             e->f14 = (s16)(abs(xx - g->f4) + abs(y5 - g->f5));
             func_020c7334(g, e);
             if (mode & 0x100) {
@@ -138,8 +138,8 @@ body:
             break;
         case 6:
             g = data_02131168;
-            xx = (u8)func_020b5424(e->f10, 0x2e);
-            y6 = (u8)func_020b5424(e->f10, 0x2f);
+            xx = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2e);
+            y6 = (u8)Unit_GetBattleSlotProperty(e->f10, 0x2f);
             e->f14 = (s16)(0x400 - (abs(xx - g->f4) + abs(y6 - g->f5)));
             func_020c7334(g, e);
             if (mode & 0x100) {
@@ -147,14 +147,14 @@ body:
             }
             break;
         case 7:
-            e->f14 = 9999 - func_020b4e18(e->f10, 0x1d);
+            e->f14 = 9999 - Unit_GetProperty(e->f10, 0x1d);
             if (e->f14 > 0 && (mode & 0x100)) {
                 if (fl4(e)) e->f14 = 0x2710;
             }
             func_020c7334(a, e);
             break;
         case 8:
-            e->f14 = func_020b4e18(e->f10, 0x1d);
+            e->f14 = Unit_GetProperty(e->f10, 0x1d);
             if (e->f14 > 0 && (mode & 0x100)) {
                 if (fl4(e)) e->f14 = 0x2710;
             }

@@ -99,9 +99,9 @@ typedef struct { s32 type; s32 sub; s32 idx; } Msg;
 
 extern void func_ov011_02134744(Obj *, void *);
 extern void func_ov011_021348c8(Obj *, void *);
-extern void func_020ca9bc(void *);
-extern void func_020caa18(void *);
-extern void *func_ov011_021345dc(Obj *);
+extern void HitRects_Register(void *);
+extern void HitRects_Unregister(void *);
+extern void *PartyMenu_GetSelectedEntry(Obj *);
 extern void func_021121a0(void);
 extern void func_021116a0(void *, u32);
 extern void func_02111714(void *);
@@ -120,7 +120,7 @@ extern s32 func_ov011_0213ac3c(void *, u32);
 extern s32 func_020b472c(void *, s32, s32, s32, u32);
 extern void func_020b3630(void *, u32);
 extern s32 func_02112334(void);
-extern void func_020b48f4(void *, s32);
+extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 func_ov011_0213f328(void *, void *, u32, void *);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 func_02101b84(void);
@@ -164,33 +164,33 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         break;
     case 5:
         if (o->sub != 0) {
-            func_020ca9bc(o->f88);
+            HitRects_Register(o->f88);
         }
         if (o->f16) {
             o->f15 = 1;
             o->h212 = 0xcba4;
             o->lo = 4;
             *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, 0, 1, (u8)o->lo, 0);
-            func_020b48f4(o->sub, 0);
+            UiObj_SetHitTestEnabled(o->sub, 0);
             func_020e0c38(0x49, 0);
             func_020e0c38(0x24, 0);
         }
         break;
     case 4:
         if (o->sub != 0) {
-            func_020caa18(o->f88);
+            HitRects_Unregister(o->f88);
         }
         if (o->f12 && !o->f17) {
             if (st->b3 == 2) {
                 func_021121a0();
             } else {
-                func_021116a0(func_ov011_021345dc(o), 0);
+                func_021116a0(PartyMenu_GetSelectedEntry(o), 0);
             }
             o->f12 = 0;
         }
         if (st->b3 == 1) {
             if (!o->f12 && !o->f17) {
-                func_02111714(func_ov011_021345dc(o));
+                func_02111714(PartyMenu_GetSelectedEntry(o));
             }
         } else if (st->b3 == 2) {
             func_020e639c();
@@ -262,7 +262,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             o->sub->f5 = r;
         }
         if (o->f14) {
-            func_020b48f4(o->sub, 0);
+            UiObj_SetHitTestEnabled(o->sub, 0);
             if (func_ov011_0213f328(o->f1f4, &o->b211, 0, o->f1f8) != 0) {
                 s32 q = 0;
                 if (o->f1f0 != 0) {
@@ -270,7 +270,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                 }
                 o->f14 = 0;
                 if (q == 0 && !o->f15 && !o->f16) {
-                    func_020b48f4(o->sub, 1);
+                    UiObj_SetHitTestEnabled(o->sub, 1);
                 }
             }
             break;
@@ -305,7 +305,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                 o->b1fc = 0;
             }
             if (o->b1fc == 0 && !o->f15 && !o->f16) {
-                func_020b48f4(o->sub, 1);
+                UiObj_SetHitTestEnabled(o->sub, 1);
             }
         } else if (o->f15) {
             if (func_ov011_0213f328(o->f1f4, 0, (u8)o->lo, 0) != 0) {
@@ -331,7 +331,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                 if (r == 2) {
                     o->f14 = 1;
                     *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, 0, 0);
-                    func_020b48f4(o->sub, z);
+                    UiObj_SetHitTestEnabled(o->sub, z);
                 }
                 return r;
             }
@@ -360,7 +360,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             o->h212 = 0xcb92;
             o->f14 = 1;
             *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, 0, 0);
-            func_020b48f4(o->sub, z);
+            UiObj_SetHitTestEnabled(o->sub, z);
             break;
         case 4:
             if (st->fl.f16) {
@@ -413,7 +413,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         case 6: {
             func_020e0c78(0x49, z);
             if (o->f12) {
-                if (func_02111664(func_ov011_021345dc(o)) != 0) {
+                if (func_02111664(PartyMenu_GetSelectedEntry(o)) != 0) {
                     o->f12 = 0;
                     o->f13 = 1;
                 }
@@ -432,7 +432,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             if (o->f13) {
                 func_020a2ae8(0x10);
                 o->b1fc = 6;
-                func_020b48f4(o->sub, 0);
+                UiObj_SetHitTestEnabled(o->sub, 0);
             }
             break;
         }

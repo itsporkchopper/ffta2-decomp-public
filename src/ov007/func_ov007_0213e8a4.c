@@ -3,7 +3,7 @@
 extern u8 data_ov007_021427ac[];
 extern s16 data_02114774[];
 extern u32 _s32_div_f(u32 a, u32 b);
-extern u8 *func_020b1888(u8 *p, u32 n);
+extern u8 *UiElement_FindById(u8 *p, u32 n);
 
 void func_ov007_0213e8a4(u8 *p)
 {
@@ -24,7 +24,7 @@ void func_ov007_0213e8a4(u8 *p)
         break;
     }
     s = data_02114774[(ang >> 4) * 2];
-    r = func_020b1888(p + 0x24, 0);
+    r = UiElement_FindById(p + 0x24, 0);
     *(s16 *)(r + 0xe) = *(s16 *)(p + 0xba) + ((s << 2) / 4096);
     if (++p[0xbd] >= m) {
         p[0xbd] = 0;

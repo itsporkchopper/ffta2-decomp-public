@@ -8,22 +8,22 @@ extern void func_0211431c(void);
 extern void func_0211426c(void);
 extern void func_0211408c(void);
 extern u32 func_020e501c(const u8 *, s32, u8 *);
-extern void func_020e50b8(u32);
-extern void func_020b278c(u8 *, s32, s32, s32, s32);
+extern void ResourceLoad_RequestDestroy(u32);
+extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(u8 *, s32);
-extern void func_020b25c8(u8 *);
-extern void func_020b1fdc(u32);
+extern void UiObj_ShowTree(u8 *);
+extern void UiObj_Destroy(u32);
 extern void func_ov007_0213d78c(s32);
 extern void func_ov007_0213d79c(s32);
 extern void func_ov007_0213d7ac(s32);
 extern void func_ov007_0213dedc(u32);
 extern void func_020f54d0(void);
 extern s32 func_020f5268(u32);
-extern s32 func_020d0bf8(s32);
+extern s32 SaveData_GetFlag(s32);
 extern void func_020f7164(u8 *);
 extern void func_020f7274(u8 *, s32);
 extern s32 func_020f795c(u8 *);
-static inline BOOL chk39(void) { return func_020d0bf8(0x39) != 0; }
+static inline BOOL chk39(void) { return SaveData_GetFlag(0x39) != 0; }
 s32 func_020f8434(u8 *self, u32 *msg)
 {
     s32 r5;
@@ -43,7 +43,7 @@ s32 func_020f8434(u8 *self, u32 *msg)
         *(u32 *)(self + 0xdc) = 0;
         *(u32 *)(self + 0xe0) = func_020e501c(data_0211b3f4, 0x14, self);
         self[0x7c] = 1;
-        func_020b278c(self, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         func_ov007_0213d78c(0);
         func_ov007_0213d79c(0);
         func_ov007_0213d7ac(1);
@@ -51,7 +51,7 @@ s32 func_020f8434(u8 *self, u32 *msg)
         break;
     case 7:
         if (data_02131b7c.q->h4 == 0) func_020f54d0();
-        func_020b25c8(self);
+        UiObj_ShowTree(self);
         break;
     case 5:
         r5 = 2;
@@ -80,11 +80,11 @@ s32 func_020f8434(u8 *self, u32 *msg)
         break;
     case 2:
         if (*(u32 *)(self + 0xc8) != 0) {
-            if (*(u32 *)(self + 0xc8) != 0) func_020b1fdc(*(u32 *)(self + 0xc8));
+            if (*(u32 *)(self + 0xc8) != 0) UiObj_Destroy(*(u32 *)(self + 0xc8));
             *(u32 *)(self + 0xc8) = 0;
         }
         if (*(u32 *)(self + 0xcc) != 0) {
-            if (*(u32 *)(self + 0xcc) != 0) func_020b1fdc(*(u32 *)(self + 0xcc));
+            if (*(u32 *)(self + 0xcc) != 0) UiObj_Destroy(*(u32 *)(self + 0xcc));
             *(u32 *)(self + 0xcc) = 0;
         }
         if (*(u32 *)(self + 0xd0) != 0) {
@@ -95,7 +95,7 @@ s32 func_020f8434(u8 *self, u32 *msg)
             func_ov007_0213dedc(*(u32 *)(self + 0xd4));
             *(u32 *)(self + 0xd4) = 0;
         }
-        func_020e50b8(*(u32 *)(self + 0xe0));
+        ResourceLoad_RequestDestroy(*(u32 *)(self + 0xe0));
         data_02131b7c.p = 0;
         func_0211431c();
         func_0211408c();

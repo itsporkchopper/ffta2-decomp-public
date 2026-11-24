@@ -2,8 +2,8 @@
 
 extern void *func_0202ba84(void *p, s32 a);
 extern void func_ov000_01fff9fc(void *p, s32 a);
-extern void func_ov000_01fff638(void *p, s32 a);
-extern void func_ov000_01fff110(void *p, s32 a);
+extern void Curve_RelocateVectorTables(void *p, s32 a);
+extern void Curve_RelocateChannelTables(void *p, s32 a);
 extern void func_ov000_01ffee54(void *p, s32 a);
 extern void func_ov000_01fffa38(void *p, s32 a);
 extern void *func_02036aac(s32 a, s32 b, s32 c);
@@ -24,10 +24,10 @@ void *func_0202be28(P *p, s32 a)
     s32 i;
     func_0202ba84(p, a);
     func_ov000_01fff9fc((u8 *)p + 0x50, a);
-    func_ov000_01fff638((u8 *)p + 0x94, a);
-    func_ov000_01fff638((u8 *)p + 0xc8, a);
-    func_ov000_01fff638((u8 *)p + 0xfc, a);
-    func_ov000_01fff110((u8 *)p + 0x130, a);
+    Curve_RelocateVectorTables((u8 *)p + 0x94, a);
+    Curve_RelocateVectorTables((u8 *)p + 0xc8, a);
+    Curve_RelocateVectorTables((u8 *)p + 0xfc, a);
+    Curve_RelocateChannelTables((u8 *)p + 0x130, a);
     func_ov000_01ffee54((u8 *)p + 0x140, a);
     i = 0;
     goto c1;

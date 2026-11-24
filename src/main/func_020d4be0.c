@@ -39,7 +39,7 @@ extern Cr *func_020d4bb0(u32);
 extern void func_0208fac0(s16 *, s16 *);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
 extern u32 func_020a37dc(Pt *, s32);
-extern Sp *func_020a38e8(Pt *, u32);
+extern Sp *UiTexture_GetRect(Pt *, u32);
 extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
 extern s32 func_02090f60(void);
@@ -135,7 +135,7 @@ ob:
     goto ic;
 ib:
     if (e->b1 != ec->id) goto nx;
-    sp = func_020a38e8(s->p70, e->b2);
+    sp = UiTexture_GetRect(s->p70, e->b2);
     if (sp == 0) goto nx;
     alpha = e->f3;
     if (r9->b6 != 0x1f) {

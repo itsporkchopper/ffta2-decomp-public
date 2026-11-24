@@ -23,7 +23,7 @@ typedef struct {
     u32 fl;
 } Self;
 
-extern u8 *func_ov011_021345dc(void *);
+extern u8 *PartyMenu_GetSelectedEntry(void *);
 extern void func_020b8920(u8 *, s32);
 extern void func_ov011_02134a6c(void *, s32);
 extern void func_02112360(void);
@@ -41,7 +41,7 @@ void func_ov011_02136310(u8 *a, s32 n) {
         idx = r->h9e * (r->ha6 + r->ha4) + (r->ha8 + r->ha2);
     }
     ent = self->tab + idx * 0x94;
-    o = func_ov011_021345dc(self);
+    o = PartyMenu_GetSelectedEntry(self);
     switch (*(u16 *)(ent + 0x8e)) {
     case 0x61:
         o[0xf] = 0;

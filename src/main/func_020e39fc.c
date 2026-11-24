@@ -1,6 +1,6 @@
 #include "types.h"
 extern const u16 data_0211b154[];
-extern u8 **func_020b1888(void *, u32);
+extern u8 **UiElement_FindById(void *, u32);
 extern void func_020b0ba4(void *, u32, u32, u32);
 #pragma opt_lifetimes off
 void func_020e39fc(u8 *o, s32 a, s32 b, u32 c) {
@@ -13,7 +13,7 @@ void func_020e39fc(u8 *o, s32 a, s32 b, u32 c) {
     goto cond;
 body:
     {
-        u8 **q = func_020b1888(o + 0x24, data_0211b154[i]);
+        u8 **q = UiElement_FindById(o + 0x24, data_0211b154[i]);
         u8 *p = *q;
         u32 s, t;
         if (a == -1) s = p[0x10]; else s = x;

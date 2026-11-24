@@ -1,6 +1,6 @@
 #include "types.h"
 extern void MI_CpuFill8(void *, u32, u32);
-extern u8 *func_020b4e18(s32, s32);
+extern u8 *Unit_GetProperty(s32, s32);
 extern void func_02021c9c(u32);
 extern void func_0205b930(void *);
 extern void func_0207d508(s32, s32, s32);
@@ -12,7 +12,7 @@ extern void func_0206e2f0(s32, s32);
 extern void func_0206ec8c(s32, s32);
 extern void func_0206d858(s32, s32);
 extern void func_0206e718(s32, s32);
-extern u32 func_020b5424(s32, s32);
+extern u32 Unit_GetBattleSlotProperty(s32, s32);
 extern void func_0206ca10(s32, s32, s32, u32, u16, s32, s32);
 extern void func_0206e4c4(s32, s32, s32);
 extern void func_0206ee28(s32, s32);
@@ -20,7 +20,7 @@ s32 func_0206cb50(u8 *g, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7,
 {
     s32 r = 0;
     MI_CpuFill8(o, r, 8);
-    if (a10 != 0) func_02021c9c((u8)func_020b4e18(a1, 2));
+    if (a10 != 0) func_02021c9c((u8)Unit_GetProperty(a1, 2));
     if (a6 & 0x80) func_0205b930(g + 0x1b8 + 0x9c00);
     if (!(a5 & 0x4000)) {
         func_0207d508(a3, a1, a2);
@@ -47,7 +47,7 @@ s32 func_0206cb50(u8 *g, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7,
     if (a5 & 0x8000) {
         u32 c;
         r = 1;
-        c = func_020b5424(a1, 0x30);
+        c = Unit_GetBattleSlotProperty(a1, 0x30);
         func_0206ca10(a2, a1, 0, (u8)c, a8, 0, r);
         func_0206e4c4(a1, 0x10, 0);
     }

@@ -13,7 +13,7 @@ typedef struct {
     u32 d : 1;
     u32 e : 1;
 } P;
-extern s32 func_020b5424(void *, s32);
+extern s32 Unit_GetBattleSlotProperty(void *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02070acc(void *, void *);
 extern s32 func_02071be8(void *, s32);
@@ -24,10 +24,10 @@ s32 func_02071c1c(void *a, u16 b, void *c, void *d)
     u8 buf[0xb0];
     s32 n;
     u8 q6, q5, q4, q11;
-    q6 = func_020b5424(d, 0x2f);
-    q5 = func_020b5424(d, 0x2e);
-    q4 = func_020b5424(c, 0x2f);
-    q11 = func_020b5424(c, 0x2e);
+    q6 = Unit_GetBattleSlotProperty(d, 0x2f);
+    q5 = Unit_GetBattleSlotProperty(d, 0x2e);
+    q4 = Unit_GetBattleSlotProperty(c, 0x2f);
+    q11 = Unit_GetBattleSlotProperty(c, 0x2e);
     MI_CpuFill8(&p, 0, 0x1c);
     p.f14 = 0x1000;
     p.a = 1;

@@ -54,8 +54,8 @@ extern u8 data_0211e1ec[];
 
 extern u32 func_02107120(void);
 extern P *func_020b1084(void *, u32, u32, void *);
-extern void func_020b278c(void *, s32, s32, u32, u32);
-extern u8 *func_020b1888(void *, u32);
+extern void UiObj_SetRect(void *, s32, s32, u32, u32);
+extern u8 *UiElement_FindById(void *, u32);
 extern void func_020b3790(void *, void *);
 extern u32 func_020b3968(void *);
 extern void *Mem_AllocByCategory(u32, u32);
@@ -64,7 +64,7 @@ extern u32 func_020a5278(void *, u32, u32);
 extern void func_020b0c04(u32, u32);
 extern void func_020b4c24(void *, void *, u32, u32);
 extern void func_020b2574(void *, void *);
-extern void func_020b25c8(void *);
+extern void UiObj_ShowTree(void *);
 extern void func_020a2ae8(u32);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
@@ -75,8 +75,8 @@ extern void func_ov008_02136230(u32);
 extern void func_020e0efc(u32, u32, u32);
 extern void func_020e0ac0(u32, u32, u32, u32);
 extern void func_020e0c78(u32, u32);
-extern void func_020ca9bc(void *);
-extern void func_020caa18(void *);
+extern void HitRects_Register(void *);
+extern void HitRects_Unregister(void *);
 extern void func_020e0b90(u32);
 extern void Mem_FreeAny(void *);
 extern void func_020a2d04(u32);
@@ -111,8 +111,8 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         } else {
             t = func_020b1084(o->sub24, q, 0xd, o);
         }
-        func_020b278c(o, t->s4, t->s6, t->h8, t->ha);
-        r = func_020b1888(o->sub24, 0x2b);
+        UiObj_SetRect(o, t->s4, t->s6, t->h8, t->ha);
+        r = UiElement_FindById(o->sub24, 0x2b);
         o->x88 = *(u8 **)(r + 0x14);
         if (o->x88 != 0) {
             *(u32 *)(o->x88 + 0xc4) |= 0x40;
@@ -124,20 +124,20 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         } else {
             r4 = 0;
         }
-        o->h98 = (u32)func_020b1888(r4 + 0x24, 0);
-        o->h9c = (u32)func_020b1888(r4 + 0x24, 0xe);
-        o->ha0 = (u32)func_020b1888(r4 + 0x24, 0xd);
-        o->ha4 = (u32)func_020b1888(r4 + 0x24, 5);
-        o->ha8 = (u32)func_020b1888(r4 + 0x24, 0x11);
-        o->hac = (u32)func_020b1888(r4 + 0x24, 4);
-        o->hb0 = (u32)func_020b1888(r4 + 0x24, 0x10);
-        o->hb4 = (u32)func_020b1888(r4 + 0x24, 9);
-        o->hb8 = (u32)func_020b1888(r4 + 0x24, 0xa);
-        o->hbc = (u32)func_020b1888(r4 + 0x24, 0xb);
-        o->hc0 = (u32)func_020b1888(r4 + 0x24, 0x2c);
-        o->wc4 = (W *)func_020b1888(r4 + 0x24, 0x17);
-        o->hc8 = (u32)func_020b1888(r4 + 0x24, 0x21);
-        o->hcc = (u32)func_020b1888(r4 + 0x24, 0x24);
+        o->h98 = (u32)UiElement_FindById(r4 + 0x24, 0);
+        o->h9c = (u32)UiElement_FindById(r4 + 0x24, 0xe);
+        o->ha0 = (u32)UiElement_FindById(r4 + 0x24, 0xd);
+        o->ha4 = (u32)UiElement_FindById(r4 + 0x24, 5);
+        o->ha8 = (u32)UiElement_FindById(r4 + 0x24, 0x11);
+        o->hac = (u32)UiElement_FindById(r4 + 0x24, 4);
+        o->hb0 = (u32)UiElement_FindById(r4 + 0x24, 0x10);
+        o->hb4 = (u32)UiElement_FindById(r4 + 0x24, 9);
+        o->hb8 = (u32)UiElement_FindById(r4 + 0x24, 0xa);
+        o->hbc = (u32)UiElement_FindById(r4 + 0x24, 0xb);
+        o->hc0 = (u32)UiElement_FindById(r4 + 0x24, 0x2c);
+        o->wc4 = (W *)UiElement_FindById(r4 + 0x24, 0x17);
+        o->hc8 = (u32)UiElement_FindById(r4 + 0x24, 0x21);
+        o->hcc = (u32)UiElement_FindById(r4 + 0x24, 0x24);
         o->wc4->hi = 1;
         o->b8c = func_020b3968(o->x88);
         o->p90 = Mem_AllocByCategory(o->b8c * 4, 0);
@@ -157,7 +157,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         }
         tbl = data_ov008_02139a9c;
         func_020b2574(o, &tbl);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         func_020a2ae8(0xc);
         break;
     }
@@ -216,10 +216,10 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         func_020e0c78(0x4a, 0);
         break;
     case 5:
-        func_020ca9bc(o->subd0);
+        HitRects_Register(o->subd0);
         break;
     case 4:
-        func_020caa18(o->subd0);
+        HitRects_Unregister(o->subd0);
         func_020e0b90(0x4a);
         break;
     case 2: {

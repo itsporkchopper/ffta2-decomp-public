@@ -106,10 +106,10 @@ extern void func_0201ff84(s32 h, void *dst, s32 off, s32 n);
 extern void FileEntry_Close(s32 h);
 extern void Mem_Free(void *p);
 extern s32 func_02020014(void);
-extern s32 func_020d0c50(u16 a);
-extern s32 func_020d0bf8(u16 a);
-extern void func_020d0c20(u16 a, s32 b);
-extern void func_020d0c78(u16 a, s32 b);
+extern s32 SaveData_GetByteVariable(u16 a);
+extern s32 SaveData_GetFlag(u16 a);
+extern void SaveData_SetFlag(u16 a, s32 b);
+extern void SaveData_SetByteVariable(u16 a, s32 b);
 extern s32 func_020d0f00(u8 a, void *b, void *c);
 extern void func_020d0f0c(s32 a, s32 b);
 extern Obj *func_ov003_02137158(void);
@@ -176,7 +176,7 @@ void func_ov003_02138fec(CB *cb)
     GP(void *, 0xdc) = alloc(v);
     FileEntry_StartRead(h2, GP(void *, 0xdc), v);
 
-    p = GP(u8 *, 0x13c) + func_020d0c50(0x16) * 8;
+    p = GP(u8 *, 0x13c) + SaveData_GetByteVariable(0x16) * 8;
     start = p[1];
     end = p[2];
     h3 = FileEntry_Open(data_ov003_0213f064);
@@ -242,7 +242,7 @@ void func_ov003_02138fec(CB *cb)
                 }
             }
             if (e->f8 != 0) {
-                if (e->fa == func_020d0c50(e->f8)) {
+                if (e->fa == SaveData_GetByteVariable(e->f8)) {
                     cur = e->fb;
                 }
             }
@@ -254,7 +254,7 @@ void func_ov003_02138fec(CB *cb)
                 }
             }
             if (e->fe != 0) {
-                if (e->f10 == func_020d0c50(e->fe)) {
+                if (e->f10 == SaveData_GetByteVariable(e->fe)) {
                     cur = e->f11;
                 }
             }
@@ -263,19 +263,19 @@ void func_ov003_02138fec(CB *cb)
             if (cur == 9) goto node_nine;
             if (cur != 0xa && cur != 0xb) goto node_create;
             {
-                s32 x = func_020d0c50(idx + 0xe4);
+                s32 x = SaveData_GetByteVariable(idx + 0xe4);
                 if (x == 9) {
                     cur = x;
                     goto node_create;
                 }
-                func_020d0c78(idx + 0xe4, (u8)cur);
+                SaveData_SetByteVariable(idx + 0xe4, (u8)cur);
                 goto node_create;
             }
 node_nine:
             {
-                s32 x = func_020d0c50(idx + 0xe4);
+                s32 x = SaveData_GetByteVariable(idx + 0xe4);
                 if (x != 0 && x != cur) {
-                    func_020d0c20(idx + 0x58d, 1);
+                    SaveData_SetFlag(idx + 0x58d, 1);
                     cur = x;
                 }
             }

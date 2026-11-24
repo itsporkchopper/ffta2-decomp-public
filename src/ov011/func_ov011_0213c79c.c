@@ -46,8 +46,8 @@ extern s32 func_ov011_02134a6c(Self *, u32 *);
 extern void func_ov011_02134638(Self *);
 extern void func_ov011_0213471c(Self *);
 extern s32 func_ov011_0213ea98(Wrap *, u16);
-extern void func_020ca9bc(void *);
-extern void func_020caa18(void *);
+extern void HitRects_Register(void *);
+extern void HitRects_Unregister(void *);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
@@ -59,7 +59,7 @@ extern void func_020b3630(void *, s32);
 extern s32 func_02112334(void);
 extern s32 func_020e1190(void);
 extern s32 func_020e115c(void);
-extern void func_020b48f4(void *, s32);
+extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void func_02111788(void);
 extern s32 Stub_ReturnZero(Self *, s32);
 
@@ -73,12 +73,12 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
         break;
     case 5:
         if (self->o7c != 0) {
-            func_020ca9bc(self->x88);
+            HitRects_Register(self->x88);
         }
         break;
     case 4:
         if (self->o7c != 0) {
-            func_020caa18(self->x88);
+            HitRects_Unregister(self->x88);
         }
         func_ov011_021349b0(self);
         break;
@@ -118,7 +118,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
                 self->b1fc = 0;
             }
             if (self->b1fc == 0) {
-                func_020b48f4(self->o7c, 1);
+                UiObj_SetHitTestEnabled(self->o7c, 1);
             }
         }
         break;
@@ -148,7 +148,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
                 self->b1fd = func_ov011_02134a6c(self, msg);
                 self->b1fc = 0;
                 if (self->b1fd == 0) {
-                    func_020b48f4(self->o7c, 0);
+                    UiObj_SetHitTestEnabled(self->o7c, 0);
                 }
             }
             break;

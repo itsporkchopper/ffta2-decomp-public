@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_020d0c50();
+extern void SaveData_GetByteVariable();
 
 void func_02113720()
 {
-    func_020d0c50();
+    SaveData_GetByteVariable();
 }

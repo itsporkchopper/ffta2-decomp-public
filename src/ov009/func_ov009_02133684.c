@@ -45,7 +45,7 @@ extern void func_02083fd0(void);
 extern void func_020840a0(void);
 extern void func_ov000_01ffb4f0(void);
 extern void func_0208f96c(void);
-extern u32 func_020a41dc(s32 a, void *p, s32 b, s32 c);
+extern u32 UiTexture_GetOrLoad(s32 a, void *p, s32 b, s32 c);
 extern void func_020a4768(void *p);
 extern u32 func_020a477c(void *p);
 extern u32 func_020a4850(void *p, s32 a);
@@ -53,7 +53,7 @@ extern s32 func_020a3ef4(void);
 extern void *func_02098ea4(s32 a);
 extern s32 func_02042268(void *a);
 extern void func_020e0f28(void);
-extern void *func_020b1cfc(s32 a, s32 b, void *f, s32 c);
+extern void *UiObj_Create(s32 a, s32 b, void *f, s32 c);
 extern void func_0201f698(s32 a);
 extern s32 func_0210cf9c(void *p);
 extern u32 func_0200fbec(void);
@@ -94,11 +94,11 @@ u32 func_ov009_02133684(C *c)
     data_ov009_02134e6c->wc = Task_Create(6, func_020840a0, 0, 0xad);
     data_ov009_02134e6c->w10 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
     data_ov009_02134e6c->w14 = Task_Create(6, func_0208f96c, 0, 0xac);
-    func_020a41dc(0, data_ov009_02134e00, 2, 0);
-    func_020a41dc(0, data_ov009_02134e0c, 2, 0);
-    func_020a41dc(0, data_ov009_02134e18, 2, 0);
-    func_020a41dc(0, data_ov009_02134e24, 2, 0);
-    func_020a41dc(0, data_ov009_02134e30, 2, 0);
+    UiTexture_GetOrLoad(0, data_ov009_02134e00, 2, 0);
+    UiTexture_GetOrLoad(0, data_ov009_02134e0c, 2, 0);
+    UiTexture_GetOrLoad(0, data_ov009_02134e18, 2, 0);
+    UiTexture_GetOrLoad(0, data_ov009_02134e24, 2, 0);
+    UiTexture_GetOrLoad(0, data_ov009_02134e30, 2, 0);
     func_020a4768(&s);
     s.p = data_ov009_02134e3c;
     s.a = 1;
@@ -119,7 +119,7 @@ u32 func_ov009_02133684(C *c)
         c->cb(one);
     }
     func_020e0f28();
-    data_ov009_02134e6c->w4 = (u32)func_020b1cfc(0, 0x1c4, func_ov009_0213350c, 0);
+    data_ov009_02134e6c->w4 = (u32)UiObj_Create(0, 0x1c4, func_ov009_0213350c, 0);
     one = 1;
     for (;;) {
         if (func_02020014()) break;

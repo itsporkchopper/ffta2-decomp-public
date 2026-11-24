@@ -33,7 +33,7 @@ typedef struct {
 extern s32 func_020e115c(void);
 extern u8 func_ov011_0213dcd8(Rec *, s32, u32, s32, s32);
 extern s32 func_0208ac10(void);
-extern Obj *func_020b1888(void *, s32);
+extern Obj *UiElement_FindById(void *, s32);
 
 s32 func_ov011_02137d10(Self *self, Arg *arg) {
     Ent *e = (Ent *)(self->tab + 0x84 + arg->w8 * 12);
@@ -48,9 +48,9 @@ s32 func_ov011_02137d10(Self *self, Arg *arg) {
     }
     self->b1fc = func_ov011_0213dcd8(self->rec, 0xf, e->h4, r, 0);
     if (func_0208ac10() == 3) {
-        Obj *a = func_020b1888((u8 *)self + 0x24, 0x15);
-        Obj *b = func_020b1888((u8 *)self + 0x24, 0x14);
-        Obj *c = func_020b1888((u8 *)self + 0x24, 0x13);
+        Obj *a = UiElement_FindById((u8 *)self + 0x24, 0x15);
+        Obj *b = UiElement_FindById((u8 *)self + 0x24, 0x14);
+        Obj *c = UiElement_FindById((u8 *)self + 0x24, 0x13);
         if (self->b1fc == 3) {
             a->w8 &= ~0x400000;
             b->w8 &= ~0x400000;

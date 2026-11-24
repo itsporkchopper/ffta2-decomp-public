@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u8 p0[0xb]; u8 b0b; u8 b0c; u8 b0d; u8 b0e; u8 p1[0x11]; u32 f0:1; u32 f1:1; u32 f2:30; } S;
 typedef struct { u8 p0[5]; u8 b5; } S2;
-extern S *func_020cb068(s32 b);
-extern S2 *func_020cb3bc(s32 a);
+extern S *AbilityData_GetRecord(s32 b);
+extern S2 *ItemData_GetRecord(s32 a);
 extern s32 func_02045cc4(s32 b);
 extern s32 func_020456c8(s32 b);
 extern s32 func_02045cfc(s32 b, s32 *p);
@@ -20,13 +20,13 @@ extern s32 func_020448fc(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
 extern s32 func_02044748(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern s32 func_0204540c(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
 extern void func_02090140(u8 *a, u8 *b);
-extern s32 func_020b5424(s32 a, s32 b);
-extern s32 func_020b4e18(s32 a, s32 b);
+extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
+extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void Dir_GetDelta(s32 d, s8 *x, s8 *y);
 extern s32 func_02045218(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern s32 func_020bb9e0(s32 a, s32 b, s32 *c, s32 d);
 extern s32 func_02065ec4(s32 a);
-extern s32 func_020d0bf8(s32 a);
+extern s32 SaveData_GetFlag(s32 a);
 extern s32 func_020967dc(s32 a);
 extern s32 func_0209698c(s32 a, u8 *b, u8 *c);
 extern s32 abs(s32 a);
@@ -56,7 +56,7 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
     s32 i18, cnt18;
     m = flags & 0xf;
     if (m > 1) return 0;
-    s = func_020cb068(pB);
+    s = AbilityData_GetRecord(pB);
     fl = s->f1;
     sw = s->b0b;
     if (flags & 0x20) fl = 1;
@@ -114,7 +114,7 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         }
         return func_02045088(out, ptr, a5, a6, a7, a8, s->b0e << 4);
     case 7:
-        s2 = func_020cb3bc(pA);
+        s2 = ItemData_GetRecord(pA);
         if (m == 0) {
             if (func_02048bb4(pA) != 0) {
                 if (fl != 0 || func_02045c74(ptr, pB, pA) != 0) v = 1;
@@ -130,7 +130,7 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
             }
             return func_020444c0(out, 0, 0, 0xff0, (u8)a7, (u8)a8, 1, 0);
         }
-        ptr = func_020b5424(ptr, 0x45);
+        ptr = Unit_GetBattleSlotProperty(ptr, 0x45);
         dx = a7 - a5;
         dy = a8 - a6;
         if (dx != 0) dx = _s32_div_f(dx, abs(dx));
@@ -142,7 +142,7 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
             return func_0204540c(out, ptr, a5, a6, 0xff, s->b0e << 4);
         }
         func_02090140(&v39, &v38);
-        v = func_020b5424(ptr, 0x30) & 0xff;
+        v = Unit_GetBattleSlotProperty(ptr, 0x30) & 0xff;
         switch (v) {
         case 1: v = 0; break;
         case 3: v = 2; break;
@@ -153,7 +153,7 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         i = cnt = 0;
         goto c11;
     b11:
-        if (func_020d0bf8(*(u16 *)(data_02119bd4 + i * 16)) != 0) {
+        if (SaveData_GetFlag(*(u16 *)(data_02119bd4 + i * 16)) != 0) {
             j = 0;
             goto d11;
         e11:
@@ -184,14 +184,14 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         if (func_02065ec4(((s32 *)a6)[i12]) != 0) {
             if (m == 0) {
                 if (out != 0) {
-                    pp[0] = func_020b5424(((s32 *)a6)[i12], 0x2e);
-                    pp[1] = func_020b5424(((s32 *)a6)[i12], 0x2f);
+                    pp[0] = Unit_GetBattleSlotProperty(((s32 *)a6)[i12], 0x2e);
+                    pp[1] = Unit_GetBattleSlotProperty(((s32 *)a6)[i12], 0x2f);
                     pp += 2;
                 }
                 cnt++;
             } else {
-                if (a7 == (func_020b5424(((s32 *)a6)[i12], 0x2e) & 0xff)) {
-                    if (a8 == (func_020b5424(((s32 *)a6)[i12], 0x2f) & 0xff)) {
+                if (a7 == (Unit_GetBattleSlotProperty(((s32 *)a6)[i12], 0x2e) & 0xff)) {
+                    if (a8 == (Unit_GetBattleSlotProperty(((s32 *)a6)[i12], 0x2f) & 0xff)) {
                         if (out != 0) {
                             pp[0] = a7;
                             pp[1] = a8;
@@ -212,7 +212,7 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         i18 = 0;
         goto c18;
     b18:
-        if (func_020d0bf8(*(u16 *)(data_02119bd4 + i18 * 16)) == 0) {
+        if (SaveData_GetFlag(*(u16 *)(data_02119bd4 + i18 * 16)) == 0) {
             if (out != 0) {
                 u8o = data_02119bd6[i18][0];
                 u8p = data_02119bd7[i18][0];
@@ -237,8 +237,8 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
             return func_0204540c(out, ptr, a5, a6, s->b0d, s->b0e << 4);
         }
         func_02090140(&v35, &v34);
-        t = func_020b5424(ptr, 0x30) & 0xff;
-        if (func_020b4e18(ptr, 6) == 0x85) t = 2;
+        t = Unit_GetBattleSlotProperty(ptr, 0x30) & 0xff;
+        if (Unit_GetProperty(ptr, 6) == 0x85) t = 2;
         switch (t) {
         case 1: t = 0; break;
         case 3: t = 2; break;

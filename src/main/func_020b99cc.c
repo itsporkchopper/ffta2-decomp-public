@@ -7,10 +7,10 @@ typedef struct {
     u16 f44[5];
 } U;
 
-extern u32 func_020b4e18(U *u, u32 n);
-extern u32 func_020b6140(U *u, u32 n);
-extern u8 *func_020cb3bc(u32 id);
-extern u32 func_020d0c50(u32 n);
+extern u32 Unit_GetProperty(U *u, u32 n);
+extern u32 Unit_GetDataProperty(U *u, u32 n);
+extern u8 *ItemData_GetRecord(u32 id);
+extern u32 SaveData_GetByteVariable(u32 n);
 
 u32 func_020b99cc(U *u, u16 *arr, s32 kind)
 {
@@ -58,7 +58,7 @@ body:
         id = u->f44[i];
     }
     if (id == 0) goto next;
-    t = func_020cb3bc(id);
+    t = ItemData_GetRecord(id);
     switch (kind) {
     case 0x75:
         sum += t[0x18];
@@ -77,7 +77,7 @@ body:
         cap = 0x95;
         break;
     case 0x21:
-        if (id == 0x3f) sum += func_020d0c50(5);
+        if (id == 0x3f) sum += SaveData_GetByteVariable(5);
         sum += t[0x13];
         if (t[6] == 1) {
             if (*(u16 *)t != 0x1a) flag = 0;
@@ -85,7 +85,7 @@ body:
         cap = 0x3e7;
         break;
     case 0x22:
-        if (id == 0x152) sum += func_020d0c50(6);
+        if (id == 0x152) sum += SaveData_GetByteVariable(6);
         sum += t[0x14];
         cap = 0x3e7;
         break;
@@ -111,23 +111,23 @@ cond:
 
     if (kind > 0 && kind < 0x2a) {
         if (kind == 0x21 || kind == 0x23) {
-            u32 x = func_020b4e18(u, kind) * 25 / 100;
-            if (kind == 0x21 && flag != 0) sum += func_020b6140(u, 0x7c);
+            u32 x = Unit_GetProperty(u, kind) * 25 / 100;
+            if (kind == 0x21 && flag != 0) sum += Unit_GetDataProperty(u, 0x7c);
             sum += x;
         } else if (kind == 0x22 || kind == 0x24) {
-            sum += func_020b4e18(u, kind) * 25 / 100;
+            sum += Unit_GetProperty(u, kind) * 25 / 100;
         } else {
-            sum += func_020b4e18(u, kind);
+            sum += Unit_GetProperty(u, kind);
         }
         if (sum > cap) sum = cap;
         return sum;
     }
     if (kind == 0x75) {
-        sum = sum + 100 - func_020b6140(u, kind);
+        sum = sum + 100 - Unit_GetDataProperty(u, kind);
         if (sum > cap) sum = cap;
         return sum;
     }
-    sum += func_020b6140(u, kind);
+    sum += Unit_GetDataProperty(u, kind);
     if (sum > cap) sum = cap;
     return sum;
 }

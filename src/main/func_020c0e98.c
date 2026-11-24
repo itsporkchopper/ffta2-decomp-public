@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 func_020c0dd0(u32 *s, u32 a, u32 b);
-extern u32 func_020cb068(u32 a);
+extern u32 AbilityData_GetRecord(u32 a);
 extern s32 func_020c0df0(u32 *s, u32 a, u32 b, u32 o);
 extern s32 func_02062228(u32 a, u32 b);
 typedef struct { u32 pad[8]; u32 f20; } O;
@@ -14,7 +14,7 @@ s32 func_020c0e98(u32 *s, u32 a, u32 b)
     if (t == 0) return 0;
     if (t->f20 & 0x200) return -2;
     if (t->f20 & 8) return 0;
-    r = (P *)func_020cb068(b);
+    r = (P *)AbilityData_GetRecord(b);
     fl = func_020c0df0(s, b, a, (u32)t) == 0 ? 1 : 0;
     if (r->b1 == 0 && *s == a) return 0;
     if (fl != 0) {

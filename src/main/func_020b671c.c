@@ -14,24 +14,24 @@ typedef struct {
     u32 b23 : 1;
 } Rec;
 
-extern u32 func_020b4e18(void *w, s32 k);
-extern s32 func_020b5980(void *w, u32 v);
-extern Rec *func_020cb068(s32 id);
+extern u32 Unit_GetProperty(void *w, s32 k);
+extern s32 Unit_TestFlagSafe(void *w, u32 v);
+extern Rec *AbilityData_GetRecord(s32 id);
 extern s32 func_020b61b8(void *w, s32 id, s32 a, Fl *f, s32 *out);
 
 static inline BOOL isz(void *r)
 {
-    return func_020b4e18(r, 6) == 0;
+    return Unit_GetProperty(r, 6) == 0;
 }
 
 static inline BOOL c1(void *w)
 {
-    return (func_020b4e18(w, 8) & 1) != 0;
+    return (Unit_GetProperty(w, 8) & 1) != 0;
 }
 
 static inline BOOL c4(void *w)
 {
-    return (func_020b4e18(w, 8) & 4) != 0;
+    return (Unit_GetProperty(w, 8) & 4) != 0;
 }
 
 s32 func_020b671c(void *w, s32 id, s32 a, Fl *f, s32 *out)
@@ -46,12 +46,12 @@ s32 func_020b671c(void *w, s32 id, s32 a, Fl *f, s32 *out)
         return 0;
     }
     if (id >= 1 && id <= 0x335) {
-        rec = func_020cb068(id);
+        rec = AbilityData_GetRecord(id);
         if (f->f24) {
-            if (func_020b5980(w, 0x21) || func_020b5980(w, 0xb) || func_020b5980(w, 0x20)) {
+            if (Unit_TestFlagSafe(w, 0x21) || Unit_TestFlagSafe(w, 0xb) || Unit_TestFlagSafe(w, 0x20)) {
                 return 0;
             }
-            if (func_020b5980(w, 0x1e) || func_020b5980(w, 0x1d)) {
+            if (Unit_TestFlagSafe(w, 0x1e) || Unit_TestFlagSafe(w, 0x1d)) {
                 if (!rec->b10) {
                     return 0;
                 }

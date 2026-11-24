@@ -5,7 +5,7 @@ typedef struct { u16 id, flag; } E;
 
 extern u8 *func_020e89a0(void);
 extern E *func_020cb818(s32);
-extern s32 func_020d0bf8(s32);
+extern s32 SaveData_GetFlag(s32);
 extern s32 Rand_NextU32(s32);
 extern u32 _u32_div_f(u32, u32);
 
@@ -13,7 +13,7 @@ extern u32 _u32_div_f(u32, u32);
     if (p[k].flag == 0) { \
         buf[n] = p[k].id; \
         n++; \
-    } else if (func_020d0bf8(p[k].flag) != 0) { \
+    } else if (SaveData_GetFlag(p[k].flag) != 0) { \
         buf[n] = p[k].id; \
         n++; \
     }

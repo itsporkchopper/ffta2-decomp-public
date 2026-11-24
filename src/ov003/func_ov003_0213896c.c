@@ -41,14 +41,14 @@ typedef struct {
 } G;
 
 extern G *gWorldMap;
-extern s32 func_020d0c50(u16 a);
-extern s32 func_020d0bf8(u16 a);
-extern void func_020d0c20(u16 a, s32 b);
-extern void func_020d0c78(u16 a, s32 b);
+extern s32 SaveData_GetByteVariable(u16 a);
+extern s32 SaveData_GetFlag(u16 a);
+extern void SaveData_SetFlag(u16 a, s32 b);
+extern void SaveData_SetByteVariable(u16 a, s32 b);
 extern s32 func_020d0f00(u8 a, void *b, void *c);
 extern void func_020d0f0c(s32 a, s32 b);
 extern void func_02027e44(s32 a);
-extern void func_ov003_02132fc0(s32 a);
+extern void WorldMap_PlaySound(s32 a);
 extern void func_ov003_02138864(s32 i);
 extern Obj *func_ov003_02137158(void);
 
@@ -59,7 +59,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
 {
     s32 r;
     E *e = EN(i);
-    r = func_020d0c50(a + 0xe4);
+    r = SaveData_GetByteVariable(a + 0xe4);
 
     switch (r) {
     case 9:
@@ -67,7 +67,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
     case 0xa:
     case 0xb:
         if (c == 0) return;
-        if (func_020d0bf8(a + 0x58d) == 0) return;
+        if (SaveData_GetFlag(a + 0x58d) == 0) return;
         if (FLG8391 == 0) return;
         if (e->f1d != 0) {
             if (e->f1f != 0) {
@@ -85,7 +85,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
                 e->f1e = 1;
                 e->f1d = 0x3c;
                 if (*f1 == 0) {
-                    func_ov003_02132fc0(0x8004);
+                    WorldMap_PlaySound(0x8004);
                     *f1 = 1;
                 }
                 return;
@@ -98,14 +98,14 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
                 e->f1e = 2;
                 e->f1d = 0x3c;
                 if (*f1 == 0) {
-                    func_ov003_02132fc0(0x8003);
+                    WorldMap_PlaySound(0x8003);
                     *f1 = 1;
                 }
                 return;
             case 2:
-                func_020d0c20(a + 0x58d, 0);
+                SaveData_SetFlag(a + 0x58d, 0);
                 e->f1e = 0;
-                func_020d0c78(a + 0xe4, 9);
+                SaveData_SetByteVariable(a + 0xe4, 9);
                 return;
             }
         }
@@ -113,7 +113,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
     case 0x19:
         if (c == 0) return;
         gWorldMap->st[i] = r;
-        func_020d0c20(a + 0x58d, 0);
+        SaveData_SetFlag(a + 0x58d, 0);
         return;
     default:
         break;
@@ -127,7 +127,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
                 e->f1e = 1;
                 func_020d0f0c(gWorldMap->p[i]->h, 2);
                 if (*f1 == 0) {
-                    func_ov003_02132fc0(0x8004);
+                    WorldMap_PlaySound(0x8004);
                     *f1 = 1;
                 }
                 return;
@@ -169,7 +169,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
             o->h = func_020d0f00(r, &o->f14[0], &o->f4c);
             {
                 s32 s;
-                if (func_020d0bf8(a + 0x58d) != 0) {
+                if (SaveData_GetFlag(a + 0x58d) != 0) {
                     s = 0x1e;
                 } else {
                     func_020d0f0c(o->h, 1);
@@ -183,7 +183,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
         return;
     }
     if (r == 0 || c == 0) return;
-    if (func_020d0bf8(a + 0x58d) == 0) return;
+    if (SaveData_GetFlag(a + 0x58d) == 0) return;
     if (FLG8391 == 0) return;
     if (e->f1d != 0) {
         if (e->f1f != 0) {
@@ -197,12 +197,12 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
         e->f1e = 1;
         e->f1d = 0x3c;
         if (*f2 == 0) {
-            func_ov003_02132fc0(0x8003);
+            WorldMap_PlaySound(0x8003);
             *f2 = 1;
         }
         break;
     case 1:
-        func_020d0c20(a + 0x58d, 0);
+        SaveData_SetFlag(a + 0x58d, 0);
         e->f1e = 0;
         break;
     }

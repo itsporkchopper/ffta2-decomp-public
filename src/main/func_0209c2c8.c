@@ -10,12 +10,12 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_02093c0c(void);
 extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
-extern E *func_020b1888(void *a, u32 b);
+extern E *UiElement_FindById(void *a, u32 b);
 extern void func_020b02dc(E *e, u32 a, u32 b);
 extern u32 func_0204b328(u32 a);
 extern void func_020b2574(void *o, const u8 *p);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b25c8(void *o);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_ShowTree(void *o);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 #pragma opt_lifetimes off
 s32 func_0209c2c8(u8 *o, M *m)
@@ -37,12 +37,12 @@ s32 func_0209c2c8(u8 *o, M *m)
         }
         r7 = buf[1];
         r8 = buf[2];
-        func_020b02dc(func_020b1888(o + 0x24, 0), r7, r8);
+        func_020b02dc(UiElement_FindById(o + 0x24, 0), r7, r8);
         i = 0;
         goto c1;
     b1:
         {
-            E *e = func_020b1888(o + 0x24, tab.h[i]);
+            E *e = UiElement_FindById(o + 0x24, tab.h[i]);
             e->f8 &= ~0x400000;
             func_020b02dc(e, 0, 0);
             i++;
@@ -56,7 +56,7 @@ s32 func_0209c2c8(u8 *o, M *m)
             {
                 E *e;
                 r7 = func_0204b328(r7);
-                e = func_020b1888(o + 0x24, tab.h[i]);
+                e = UiElement_FindById(o + 0x24, tab.h[i]);
                 if (r7 == 0) goto done;
                 e->f8 |= 0x400000;
                 func_020b02dc(e, r7, r8);
@@ -67,8 +67,8 @@ s32 func_0209c2c8(u8 *o, M *m)
         }
     done:
         func_020b2574(o, data_0211a32a);
-        func_020b278c(o, p->h4, p->h6, p->h8, p->ha);
-        func_020b25c8(o);
+        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
+        UiObj_ShowTree(o);
     } else {
         return Stub_ReturnZero(o, 0);
     }

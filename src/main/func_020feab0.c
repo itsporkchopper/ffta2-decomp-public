@@ -8,13 +8,13 @@ typedef struct { u8 b0; u8 b1; u16 h2; u32 f4; u32 f8; } I;
 extern T data_0211b640;
 extern u32 func_020a4ebc(u32 a);
 extern u32 func_020e501c(void *a, s32 b, void *c);
-extern void func_020e50b8(u32 a);
+extern void ResourceLoad_RequestDestroy(u32 a);
 extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void func_020fe9d8(void *o, u32 a);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(void *o, void *t);
-extern void func_020b25c8(void *o);
-extern void func_020b2658(void *o);
+extern void UiObj_ShowTree(void *o);
+extern void UiObj_HideTree(void *o);
 extern void Stub_ReturnZero(void *o, s32 a);
 s32 func_020feab0(O *o, M *m)
 {
@@ -48,14 +48,14 @@ s32 func_020feab0(O *o, M *m)
         }
         func_020fe9d8(o, o->f84);
         if (o->f8c != 0) {
-            func_020e50b8(o->f8c);
+            ResourceLoad_RequestDestroy(o->f8c);
             o->f8c = 0;
         }
         o->b7c = 3;
-        func_020b278c(o, r->h4, (s16)(r->h6 + r->ha * o->b80), r->h8, r->ha);
+        UiObj_SetRect(o, r->h4, (s16)(r->h6 + r->ha * o->b80), r->h8, r->ha);
         t = data_0211b640;
         func_020b2574(o, &t);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     case 5:
         o->b7c = 4;
@@ -65,7 +65,7 @@ s32 func_020feab0(O *o, M *m)
         if (v != 0) {
             v--;
             o->b81 = v;
-            if ((v & 0xff) == 0) func_020b2658(o);
+            if ((v & 0xff) == 0) UiObj_HideTree(o);
         }
         break;
     case 6:

@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x10]; u32 f10; } Ent;
 typedef struct { u16 arr[0x400]; u16 cnt; } W;
 
 extern void *__alloca(u32 n);
-extern s32 func_020b5424(u32 a, u32 b);
+extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern s32 func_02044294(u8 x, u8 y);
@@ -48,7 +48,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
     if (flag >= 0) {
         lim = flag & 0xff;
     } else {
-        lim = func_020b5424(s->f0, 0x34) & 0xff;
+        lim = Unit_GetBattleSlotProperty(s->f0, 0x34) & 0xff;
     }
     q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, s->f0);
     total = (s16)s->w * (s16)s->h;
@@ -89,8 +89,8 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
         if (o != s->f0) {
             s32 uy;
             s32 c;
-            ux = func_020b5424(o, 0x2e);
-            uy = func_020b5424(o, 0x2f);
+            ux = Unit_GetBattleSlotProperty(o, 0x2e);
+            uy = Unit_GetBattleSlotProperty(o, 0x2f);
             c = func_020c5758(s, base, 0x200, ent->f10, id, ux & 0xff, uy & 0xff);
             func_020c5850(s, buf, ent->f10, id, base, c);
         }

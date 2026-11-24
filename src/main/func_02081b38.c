@@ -6,7 +6,7 @@ typedef struct N { struct N *next; u8 pad[0xf0]; u8 f4; } N;
 typedef struct { u8 pad[0x25a0]; N *head; } S;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void *UnitActor_GetUnit(N *);
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020621f8(void *);
 extern void func_0205d654(void *);
 extern void func_0205cddc(S *, N *);
@@ -27,7 +27,7 @@ extern void func_020ad2dc(void *, s32, s32);
 extern void func_0205d69c(void *);
 extern void func_020baa44(void *);
 extern void func_02062034(void);
-static inline BOOL m(void *o, s32 k) { return (func_020b4e18(o, 8) & k) != 0; }
+static inline BOOL m(void *o, s32 k) { return (Unit_GetProperty(o, 8) & k) != 0; }
 void func_02081b38(S *s, s32 flag, T *t)
 {
     void *p[18];

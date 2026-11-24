@@ -6,7 +6,7 @@ typedef struct { u8 pad[4]; u8 f4; u8 f5; u8 pad2[0x78]; u16 f7e; } S;
 extern void func_020c3d00(S *, s32, s32);
 extern void *func_020c3ce4(S *, s32);
 extern L *func_020c9ef4(S *);
-extern s32 func_020b5424(void *, s32);
+extern s32 Unit_GetBattleSlotProperty(void *, s32);
 extern s32 func_02046f3c(u32);
 extern s32 func_02046efc(u32);
 extern s32 func_02046f1c(u32);
@@ -33,12 +33,12 @@ void func_020c3300(S *s)
     ca = 0;
     cb = 0;
     if (oa != 0) {
-        ax = func_020b5424(oa, 0x2e) & 0xff;
-        ay = func_020b5424(oa, 0x2f) & 0xff;
+        ax = Unit_GetBattleSlotProperty(oa, 0x2e) & 0xff;
+        ay = Unit_GetBattleSlotProperty(oa, 0x2f) & 0xff;
     }
     if (ob != 0) {
-        bx = func_020b5424(ob, 0x2e) & 0xff;
-        by = func_020b5424(ob, 0x2f) & 0xff;
+        bx = Unit_GetBattleSlotProperty(ob, 0x2e) & 0xff;
+        by = Unit_GetBattleSlotProperty(ob, 0x2f) & 0xff;
     }
     i = 0;
     goto c1;

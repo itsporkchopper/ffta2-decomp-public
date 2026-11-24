@@ -1,8 +1,8 @@
 #include "types.h"
 extern s32 abs(s32 a);
 extern s32 func_020bb9e0(s32 a, s32 b, s32 *c, s32 d);
-extern s32 func_020b5424(s32 a, s32 b);
-extern s32 func_020b5980(s32 a, s32 b);
+extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
+extern s32 Unit_TestFlagSafe(s32 a, s32 b);
 extern s32 func_02062228(s32 a, s32 b);
 extern s32 func_0205d368(u8 *buf, s32 t, s32 a, s32 b);
 extern s32 func_02046a84(s32 a, s32 x, s32 y, s32 bx, s32 by);
@@ -32,19 +32,19 @@ s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
         count++;
         flag = 1;
     case 1: case 2: case 3: case 4:
-        r8 = func_020b5424(ptr, 0x45);
+        r8 = Unit_GetBattleSlotProperty(ptr, 0x45);
         idx = 0;
         goto c1;
     b1:
         t = arr[idx];
-        if (func_020b5980(t, 2) != 0) goto n1;
+        if (Unit_TestFlagSafe(t, 2) != 0) goto n1;
         if (flag != 0) {
             if (func_02062228(ptr, t) != 0) goto n1;
         } else {
             if (func_02062228(ptr, t) == 0) goto n1;
         }
-        a1 = func_020b5424(t, 0x2e) & 0xff;
-        a2 = func_020b5424(t, 0x2f) & 0xff;
+        a1 = Unit_GetBattleSlotProperty(t, 0x2e) & 0xff;
+        a2 = Unit_GetBattleSlotProperty(t, 0x2f) & 0xff;
         found = 0;
         m = func_0205d368(buf, t, a1, a2);
         j = 0;

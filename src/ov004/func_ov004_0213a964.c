@@ -8,7 +8,7 @@ typedef struct { s32 x; s32 y; s32 busy; s32 st; s32 idx; } E;
 extern int func_020e8b6c(void);
 extern u8 *Task_Create(int, void *, int, int);
 extern void func_ov004_0213a670(void);
-extern void func_ov004_02134510(int);
+extern void Auction_PlaySound(int);
 extern void func_ov004_02134064(void);
 extern void func_ov004_02139164(void);
 
@@ -50,7 +50,7 @@ b2:
     i++;
 c2:
     if (i < func_020e8b6c()) goto b2;
-    if (any) func_ov004_02134510(0x4006);
+    if (any) Auction_PlaySound(0x4006);
     for (;;) {
         busy = 0;
         i = 0;

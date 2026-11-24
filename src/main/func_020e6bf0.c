@@ -10,7 +10,7 @@ typedef struct {
     u8 b17;
     u8 b18;
 } S;
-extern u32 func_020b5980(void *w, u32 b);
+extern u32 Unit_TestFlagSafe(void *w, u32 b);
 extern s32 func_020e6e58(s32 id, void *w);
 extern s32 _s32_div_f(s32 a, s32 b);
 void func_020e6bf0(void *a, S *p, s32 flag)
@@ -28,7 +28,7 @@ void func_020e6bf0(void *a, S *p, s32 flag)
     i = 0;
     goto c1;
 b1:
-    if (func_020b5980(a, i) != 0) {
+    if (Unit_TestFlagSafe(a, i) != 0) {
         wi = i >> 5;
         bi = i & 0x1f;
         if (flag != 0) {

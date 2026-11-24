@@ -20,23 +20,23 @@ typedef struct { void *f0; u32 f4; G *f8; } H;
 extern H data_02132400;
 extern u8 data_0211b738[];
 extern u32 func_020e501c(void *, u32, void *);
-extern void func_020b278c(S *, s32, s32, u32, u32);
+extern void UiObj_SetRect(S *, s32, s32, u32, u32);
 extern void func_ov007_0213d78c(u32);
 extern void func_ov007_0213d7ac(u32);
 extern void func_0210cc20(u32);
 extern void func_020f54d0(void);
-extern void func_020b25c8(S *);
+extern void UiObj_ShowTree(S *);
 extern s32 func_020f5268(u32);
 extern void func_02105460(S *, u32);
 extern u32 func_02105a00(void);
-extern void func_020b1fdc(u32);
+extern void UiObj_Destroy(u32);
 extern void func_ov007_0213dedc(u32);
-extern void func_020e50b8(u32);
+extern void ResourceLoad_RequestDestroy(u32);
 extern s32 Stub_ReturnZero(S *, u32);
 
 static inline void fr(u32 x)
 {
-    if (x != 0) func_020b1fdc(x);
+    if (x != 0) UiObj_Destroy(x);
 }
 
 s32 func_0210624c(S *self, M *msg)
@@ -51,7 +51,7 @@ s32 func_0210624c(S *self, M *msg)
         self->fa0 = 0;
         self->fa4 = func_020e501c(data_0211b738, 0x17, self);
         self->f7c = 1;
-        func_020b278c(self, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         func_ov007_0213d78c(1);
         func_ov007_0213d7ac(0);
         func_0210cc20(1);
@@ -59,7 +59,7 @@ s32 func_0210624c(S *self, M *msg)
         break;
     case 7:
         func_020f54d0();
-        func_020b25c8(self);
+        UiObj_ShowTree(self);
         break;
     case 5: {
         u32 k = 2;
@@ -91,7 +91,7 @@ s32 func_0210624c(S *self, M *msg)
             func_ov007_0213dedc(self->f9c);
             self->f9c = 0;
         }
-        func_020e50b8(self->fa4);
+        ResourceLoad_RequestDestroy(self->fa4);
         data_02132400.f0 = 0;
         break;
     default:

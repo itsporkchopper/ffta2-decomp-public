@@ -35,9 +35,9 @@ typedef struct {
 extern const V3 data_0211a998;
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void func_020b18dc(void *p, u8 v);
-extern void func_020b278c(O *o, s32 a, s32 b, s32 c, s32 d);
+extern void UiObj_SetRect(O *o, s32 a, s32 b, s32 c, s32 d);
 extern void Stub_ReturnZero();
-extern void func_020b2800(O *o, void *p);
+extern void UiObj_CallHandler(O *o, void *p);
 
 void func_020b1bc4(O *o, u32 size, u32 vt, V3 *src, u32 flag, u32 flag2)
 {
@@ -69,10 +69,10 @@ void func_020b1bc4(O *o, u32 size, u32 vt, V3 *src, u32 flag, u32 flag2)
     if (o != 0) {
         o->f70 = 0x4650;
     }
-    func_020b278c(o, 0, 0, 0x100, 0xc0);
+    UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
     if (src != 0) {
         v.b = src->b;
         v.c = src->c;
     }
-    func_020b2800(o, &v);
+    UiObj_CallHandler(o, &v);
 }

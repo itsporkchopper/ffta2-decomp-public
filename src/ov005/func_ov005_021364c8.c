@@ -12,17 +12,17 @@ typedef struct G {
     u8 pad2[0x158 - 0x48];
     u32 v158;
 } G;
-extern G *data_ov005_02138dc0;
+extern G *gAuctionSub;
 extern u16 data_ov005_02138d40[];
 extern u16 data_ov005_02138ccc[];
 extern u32 data_02131cd8;
 extern u8 *func_020e89a0(void);
 extern void func_020538e0(void *);
 extern s32 Obj_GetStateById(void *);
-extern s32 func_020d0bf8(s32);
+extern s32 SaveData_GetFlag(s32);
 extern void func_020a2ae8(s32);
 extern s32 func_02053a58(void *);
-extern void func_ov005_02136210(u32, s32);
+extern void AuctionSub_SetWindowText(u32, s32);
 extern void func_02053924(void *);
 extern void func_02053754(void *);
 extern void func_ov005_02136334(C *);
@@ -32,7 +32,7 @@ extern void func_0205448c(void *, s32);
 extern s32 func_02053d0c(void *);
 extern void func_ov005_021363c8(C *, u32, s32);
 extern void *func_ov005_0213402c(s32);
-extern void func_020b26d8(void *);
+extern void UiObj_RequestDestroy(void *);
 extern s32 func_020b204c(void *);
 extern s32 func_ov005_021335f8(void);
 
@@ -48,7 +48,7 @@ again:
         s = Obj_GetStateById(h);
         if (s == 7) break;
         if (s == 9) {
-            if (func_020d0bf8(0x4a) == 0) {
+            if (SaveData_GetFlag(0x4a) == 0) {
                 func_020a2ae8(10);
                 c->cb(1);
                 continue;
@@ -60,16 +60,16 @@ again:
         d = func_02053a58(h);
         if (d != prev) {
             prev = d;
-            func_ov005_02136210(data_ov005_02138d40[d], 1);
+            AuctionSub_SetWindowText(data_ov005_02138d40[d], 1);
         }
         c->cb(1);
     }
     func_02053924(h);
     func_02053754(&h);
-    if (func_020d0bf8(0x4a) == 0) {
-        func_ov005_02136210(0xac51, 1);
+    if (SaveData_GetFlag(0x4a) == 0) {
+        AuctionSub_SetWindowText(0xac51, 1);
     } else {
-        func_ov005_02136210(data_ov005_02138ccc[d], 1);
+        AuctionSub_SetWindowText(data_ov005_02138ccc[d], 1);
     }
 w1:
     if (Obj_GetStateById(h) != 6) {
@@ -77,19 +77,19 @@ w1:
         goto w1;
     }
     func_ov005_02136334(c);
-    if (func_020d0bf8(0x4a) == 0) {
+    if (SaveData_GetFlag(0x4a) == 0) {
         func_ov005_021364a0();
-        func_ov005_02136210(0xac02, 1);
+        AuctionSub_SetWindowText(0xac02, 1);
         func_ov005_02136334(c);
         func_ov005_02136458(c, 6);
     } else if (d == 0) {
-        func_0205448c(data_ov005_02138dc0->h, 1);
-        func_ov005_02136210(0xac01, 1);
+        func_0205448c(gAuctionSub->h, 1);
+        AuctionSub_SetWindowText(0xac01, 1);
         for (;;) {
-            s = Obj_GetStateById(data_ov005_02138dc0->h);
+            s = Obj_GetStateById(gAuctionSub->h);
             if (s == 7) {
-                s32 t = func_02053a58(data_ov005_02138dc0->h);
-                if (t == func_02053d0c(data_ov005_02138dc0->h)) r4 = 0;
+                s32 t = func_02053a58(gAuctionSub->h);
+                if (t == func_02053d0c(gAuctionSub->h)) r4 = 0;
                 else r4 = 1;
                 break;
             }
@@ -99,18 +99,18 @@ w1:
             }
             c->cb(1);
         }
-        func_0205448c(data_ov005_02138dc0->h, 0);
+        func_0205448c(gAuctionSub->h, 0);
         if (r4 == 0) {
-            if (data_ov005_02138dc0->v158 < data_02131cd8) {
-                func_ov005_02136210(0xac03, 1);
+            if (gAuctionSub->v158 < data_02131cd8) {
+                AuctionSub_SetWindowText(0xac03, 1);
                 r4 = 1;
             } else {
                 func_ov005_021364a0();
-                func_ov005_02136210(0xac02, 1);
+                AuctionSub_SetWindowText(0xac02, 1);
                 func_ov005_021363c8(c, data_02131cd8, 10);
             }
         } else {
-            func_ov005_02136210(0xac04, 1);
+            AuctionSub_SetWindowText(0xac04, 1);
         }
         func_ov005_02136334(c);
         if (r4 == 1) {
@@ -121,43 +121,43 @@ w1:
     } else {
         func_ov005_02136458(c, 6);
     }
-    data_ov005_02138dc0->h = (void *)-1;
+    gAuctionSub->h = (void *)-1;
     if (d != 0 || B->f == 0) {
-        if (data_ov005_02138dc0->v44 != 0) func_020b26d8(data_ov005_02138dc0->v44);
+        if (gAuctionSub->v44 != 0) UiObj_RequestDestroy(gAuctionSub->v44);
     }
-    if (data_ov005_02138dc0->v3c != 0) func_020b26d8(data_ov005_02138dc0->v3c);
+    if (gAuctionSub->v3c != 0) UiObj_RequestDestroy(gAuctionSub->v3c);
     if (func_ov005_021335f8() != 0) {
-        if (data_ov005_02138dc0->v40 != 0) func_020b26d8(data_ov005_02138dc0->v40);
+        if (gAuctionSub->v40 != 0) UiObj_RequestDestroy(gAuctionSub->v40);
     }
     if (d != 0 || B->f == 0) {
-        p = data_ov005_02138dc0->v44;
+        p = gAuctionSub->v44;
         if (p != 0) {
             wl1:
             if (func_020b204c(p) == 0) {
                 c->cb(1);
                 goto wl1;
             }
-            data_ov005_02138dc0->v44 = 0;
+            gAuctionSub->v44 = 0;
         }
     }
-    p = data_ov005_02138dc0->v3c;
+    p = gAuctionSub->v3c;
     if (p != 0) {
         wl2:
         if (func_020b204c(p) == 0) {
             c->cb(1);
             goto wl2;
         }
-        data_ov005_02138dc0->v3c = 0;
+        gAuctionSub->v3c = 0;
     }
     if (func_ov005_021335f8() != 0) {
-        p = data_ov005_02138dc0->v40;
+        p = gAuctionSub->v40;
         if (p != 0) {
             wl3:
             if (func_020b204c(p) == 0) {
                 c->cb(1);
                 goto wl3;
             }
-            data_ov005_02138dc0->v40 = 0;
+            gAuctionSub->v40 = 0;
         }
     }
     return d;

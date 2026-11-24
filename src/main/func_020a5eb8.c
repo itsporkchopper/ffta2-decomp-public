@@ -12,7 +12,7 @@ extern u8 data_0211d304[];
 extern void *func_020adb74(void);
 extern void *func_020a5b6c(void *k);
 extern void *func_020a59c8(void);
-extern s32 func_020b5980(void *o, u32 b);
+extern s32 Unit_TestFlagSafe(void *o, u32 b);
 extern void func_020a5c04(void *p);
 extern void TransferQueue_Push(s32 a, u32 b, void *c, u32 d);
 extern u32 func_020a5524(void *k, void *a, void *b, u32 c);
@@ -63,8 +63,8 @@ void func_020a5eb8(void)
                 e3 = func_020a5b6c(key);
                 lim = 0xc;
                 if (e3 == 0) break;
-                if (func_020b5980(key, 0x16) != 0) lim >>= 1;
-                else if (func_020b5980(key, 0x17) != 0) lim <<= 1;
+                if (Unit_TestFlagSafe(key, 0x16) != 0) lim >>= 1;
+                else if (Unit_TestFlagSafe(key, 0x17) != 0) lim <<= 1;
                 if (*(s32 *)(data_0213050c + 0x56d8) != 0) {
                     cur->f514++;
                     if (cur->f514 > lim) {
@@ -73,7 +73,7 @@ void func_020a5eb8(void)
                         if (cur->f518 == 4) cur->f518 = 0;
                     }
                 }
-                if (func_020b5980(key, 0x18) != 0 || func_020b5980(key, 3) != 0 || func_020b5980(key, 9) != 0) {
+                if (Unit_TestFlagSafe(key, 0x18) != 0 || Unit_TestFlagSafe(key, 3) != 0 || Unit_TestFlagSafe(key, 9) != 0) {
                     cur->f518 = 0;
                     cur->f514 = 0;
                 }

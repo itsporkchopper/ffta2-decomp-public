@@ -15,7 +15,7 @@ typedef struct {
 
 extern T data_0211af78[];
 
-extern void *func_020b1888(void *p, s32 v);
+extern void *UiElement_FindById(void *p, s32 v);
 extern void func_020b039c(void *p);
 extern void func_020dd620(void *o);
 
@@ -27,7 +27,7 @@ void func_020dd6b4(O *o)
         return;
     }
     t = &data_0211af78[o->b85];
-    func_020b039c(func_020b1888(o->f24, t->h30));
+    func_020b039c(UiElement_FindById(o->f24, t->h30));
     func_020dd620(o);
     o->f80 = 0;
 }

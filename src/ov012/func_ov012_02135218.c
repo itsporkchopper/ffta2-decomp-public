@@ -47,11 +47,11 @@ typedef struct T {
 extern T data_ov012_0213750c;
 
 extern P *func_020b1084(void *, u32, u32, void *);
-extern void func_020b278c(O *, s32, s32, u32, u32);
+extern void UiObj_SetRect(O *, s32, s32, u32, u32);
 extern void func_020b2574(O *, T *);
-extern void func_020b25c8(O *);
-extern void func_020b2658(O *);
-extern void func_020b1fdc(O *);
+extern void UiObj_ShowTree(O *);
+extern void UiObj_HideTree(O *);
+extern void UiObj_Destroy(O *);
 extern s32 Stub_ReturnZero(O *, u32);
 extern void func_ov012_02135184(O *);
 extern void func_ov012_02134fd0(O *, u32);
@@ -77,14 +77,14 @@ s32 func_ov012_02135218(O *o, M *m)
         o->w88 = -1;
         o->w90 = a->wc;
         p = func_sel(o, a->w8);
-        func_020b278c(o, p->h4, p->h6, p->h8, p->ha);
+        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         func_ov012_02135184(o);
         func_ov012_02134fd0(o, a->b1);
         func_ov012_02134fb8(o, a->w4);
         if (o != 0) o->g0 = 1;
         t = data_ov012_0213750c;
         func_020b2574(o, &t);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         if (o != 0) *(u32 *)((u8 *)o + 0x70) = 0x4e20;
         break;
     case 5:
@@ -92,7 +92,7 @@ s32 func_ov012_02135218(O *o, M *m)
         break;
     case 8:
         if (o->f1) {
-            func_020b2658(o);
+            UiObj_HideTree(o);
             o->f1 = 0;
         }
     case 12:
@@ -100,7 +100,7 @@ s32 func_ov012_02135218(O *o, M *m)
         break;
     case 6:
         o->f3 = 1;
-        if (o->f4) func_020b1fdc(o);
+        if (o->f4) UiObj_Destroy(o);
         break;
     default:
         return Stub_ReturnZero(o, 0);

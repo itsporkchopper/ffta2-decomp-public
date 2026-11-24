@@ -4,10 +4,10 @@ typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; s32 f4 : 1; 
 typedef struct Cfg { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } Cfg;
 
 extern Cfg *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
-extern void func_020b278c(u8 *p, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b25c8(u8 *p);
-extern void func_020b1fdc(u8 *p);
-extern void func_020b2658(u8 *p);
+extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_ShowTree(u8 *p);
+extern void UiObj_Destroy(u8 *p);
+extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
 extern void func_ov007_0213eb7c(u8 *p);
 
@@ -27,8 +27,8 @@ s32 func_ov007_0213ecf0(u8 *p, u32 *m)
             c = func_020b1084(p + 0x24, id, 9, p);
         }
         *(u32 *)(p + 0x80) = 0;
-        func_020b278c(p, c->a, c->b, c->c, c->d);
-        func_020b25c8(p);
+        UiObj_SetRect(p, c->a, c->b, c->c, c->d);
+        UiObj_ShowTree(p);
         if (p != 0) {
             *(u32 *)(p + 0x70) = 0xa7f8;
         }
@@ -40,14 +40,14 @@ s32 func_ov007_0213ecf0(u8 *p, u32 *m)
     case 8:
         func_ov007_0213eb7c(p);
         if (fl->f1) {
-            func_020b2658(p);
+            UiObj_HideTree(p);
             fl->f1 = 0;
         }
         break;
     case 6:
         fl->f3 = 1;
         if (fl->f4) {
-            func_020b1fdc(p);
+            UiObj_Destroy(p);
         }
         break;
     default:

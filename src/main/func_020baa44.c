@@ -20,8 +20,8 @@ typedef struct {
     s32 f : 1;
 } W;
 
-extern u32 func_020b4e18(void *u, u32 n);
-extern s32 func_020b5980(void *u, u32 n);
+extern u32 Unit_GetProperty(void *u, u32 n);
+extern s32 Unit_TestFlagSafe(void *u, u32 n);
 extern W *func_020bca7c(void);
 extern void func_020b8c48(A *a);
 extern void func_02061ec0(A *a);
@@ -38,7 +38,7 @@ static inline BOOL nzb(u32 v)
 
 static inline BOOL tm(void *u, u32 m)
 {
-    return (func_020b4e18(u, 8) & m) != 0;
+    return (Unit_GetProperty(u, 8) & m) != 0;
 }
 
 void func_020baa44(A *a)
@@ -50,7 +50,7 @@ void func_020baa44(A *a)
     u32 r7;
 
     if (a == 0) return;
-    t = (void *)func_020b4e18(a, 1);
+    t = (void *)Unit_GetProperty(a, 1);
     if (func_020bca7c()->f) {
         func_020b8c48(a);
         return;
@@ -82,11 +82,11 @@ void func_020baa44(A *a)
             if (func_0209177c() == 2) a->fa &= ~0x800;
             if (tm(a, 0x800)) {
                 r7 = r6 = 1;
-                if (!func_020b5980(a, 1)) {
-                    if (!func_020b5980(a, 9)) r7 = 0;
+                if (!Unit_TestFlagSafe(a, 1)) {
+                    if (!Unit_TestFlagSafe(a, 9)) r7 = 0;
                 }
                 if (!r7) {
-                    if (!func_020b5980(a, 0xb)) r6 = 0;
+                    if (!Unit_TestFlagSafe(a, 0xb)) r6 = 0;
                 }
                 if (nzb(r6)) a->f34 = 1;
                 a->f4 = sv;

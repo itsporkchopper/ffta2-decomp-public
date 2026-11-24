@@ -3,13 +3,13 @@
 typedef struct { u16 a, b, c; } R;
 extern const u8 data_0211c388[];
 extern const u8 data_0211c338[];
-extern s32 func_020a370c(const void *p);
-extern R *func_020a38e8(s32 a, s32 b);
+extern s32 UiTexture_FindByName(const void *p);
+extern R *UiTexture_GetRect(s32 a, s32 b);
 
 u8 func_0204ba74(s32 i)
 {
     R *r;
-    s32 h = func_020a370c(data_0211c388);
-    r = func_020a38e8(h, data_0211c338[i]);
+    s32 h = UiTexture_FindByName(data_0211c388);
+    r = UiTexture_GetRect(h, data_0211c338[i]);
     return r ? r->c : 0;
 }

@@ -2,11 +2,11 @@
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 extern u32 *func_020bca88(void);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern s32 func_02063414(u32 a, u32 b);
 extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u8 c);
-static inline BOOL isz(u32 o, u32 n) { return func_020b4e18(o, n) == 0; }
-static inline BOOL hasf(u32 o, u32 n, u32 m) { return (func_020b4e18(o, n) & m) != 0; }
+static inline BOOL isz(u32 o, u32 n) { return Unit_GetProperty(o, n) == 0; }
+static inline BOOL hasf(u32 o, u32 n, u32 m) { return (Unit_GetProperty(o, n) & m) != 0; }
 u32 func_020c0c70(u32 self, u32 a, u32 b, u32 c, u8 e)
 {
     u8 buf[20];

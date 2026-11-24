@@ -8,7 +8,7 @@ typedef struct {
 
 typedef struct { u8 pad[0x218]; St *st; } Obj;
 
-extern void func_020a18a4(u32, void *);
+extern void Heap_FreeById(u32, void *);
 extern void func_020b039c(void *);
 
 s32 func_ov011_0213ac9c(Obj *o)
@@ -19,7 +19,7 @@ s32 func_ov011_0213ac9c(Obj *o)
         return 0;
     }
     if (st->w50 != -1) {
-        func_020a18a4(1, &st->w50);
+        Heap_FreeById(1, &st->w50);
         st->w50 = -1;
     }
     i = 0;

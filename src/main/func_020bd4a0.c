@@ -2,7 +2,7 @@
 extern s32 data_02131100;
 extern void func_020e086c(s32 v);
 extern s32 func_020e113c(void);
-extern u16 *func_020cb068(s32 v);
+extern u16 *AbilityData_GetRecord(s32 v);
 extern u32 *func_020a0c74(void);
 extern void func_020e08a0(u32 v);
 static inline s32 z(s32 v) { switch (v) { default: return 0; case 0: return 1; } }
@@ -14,7 +14,7 @@ void func_020bd4a0(s32 unused, s32 a, s32 b)
     if (a == 0) {
         if (b <= 0) return;
         data_02131100 = 1;
-        p = func_020cb068(b);
+        p = AbilityData_GetRecord(b);
         func_020e086c(z(func_020e113c()));
         func_020e08a0(((*func_020a0c74() << 27) >> 31) != 0 ? *p : (u16)(b + 0x3b8 + 0x800));
     } else {

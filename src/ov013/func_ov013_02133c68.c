@@ -5,7 +5,7 @@ typedef struct { u8 p[0xc]; s32 fc; } G;
 extern T data_ov013_0213d1a0[];
 extern s32 data_ov013_0213c20c[];
 extern u8 data_ov013_0213d1e0[];
-extern G data_ov013_021381e0;
+extern G gWirelessSession;
 
 extern s32 WH_GetSystemState(void);
 extern s32 func_ov013_02135c50(void *a);
@@ -46,7 +46,7 @@ void func_ov013_02133c68(void)
             i++;
         c2:
             if (i < 0x10) goto b2;
-            data_ov013_021381e0.fc = 0;
+            gWirelessSession.fc = 0;
         } else {
             i = 0;
             goto c3;
@@ -55,7 +55,7 @@ void func_ov013_02133c68(void)
             i++;
         c3:
             if (i < 0x10) goto b3;
-            data_ov013_021381e0.fc = 1;
+            gWirelessSession.fc = 1;
         }
     } else {
         i = 0;
@@ -65,6 +65,6 @@ void func_ov013_02133c68(void)
         i++;
     c4:
         if (i < 0x10) goto b4;
-        data_ov013_021381e0.fc = 0;
+        gWirelessSession.fc = 0;
     }
 }

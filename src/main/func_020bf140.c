@@ -67,7 +67,7 @@ extern void func_020e0b90(s32 a);
 extern void func_020e086c(u32 a);
 extern void func_020e10c8(void);
 extern void func_020e639c(void);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 
 s32 func_020bf140(S *s)
 {
@@ -126,8 +126,8 @@ s32 func_020bf140(S *s)
         r->a410.type = 2;
         r->a408 = f;
         switch (data_02131130.c) {
-        case 6: r->a408 = func_020b4e18(s->f7c, 10); break;
-        case 7: r->a408 = func_020b4e18(s->f7c, 11); break;
+        case 6: r->a408 = Unit_GetProperty(s->f7c, 10); break;
+        case 7: r->a408 = Unit_GetProperty(s->f7c, 11); break;
         case 8: r->a408 = 0x56; break;
         case 9: r->a408 = 0x58; break;
         }

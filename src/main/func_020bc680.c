@@ -8,10 +8,10 @@ typedef struct {
     u8 f3b_1 : 1;
 } Rec;
 extern u8 *func_020cbac8(void *a);
-extern u32 func_020b5424(void *a, u32 k);
+extern u32 Unit_GetBattleSlotProperty(void *a, u32 k);
 u32 func_020bc680(void *a, u32 k) {
     u8 *t = func_020cbac8(a);
-    u32 idx = func_020b5424(a, 0x3f) & 0xff;
+    u32 idx = Unit_GetBattleSlotProperty(a, 0x3f) & 0xff;
     Rec *r;
     if (t == 0 || idx == 0) return 0;
     r = (Rec *)(t + (idx - 1) * 0x3c);

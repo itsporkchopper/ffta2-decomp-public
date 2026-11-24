@@ -50,10 +50,10 @@ typedef struct {
 extern const u32 data_ov011_02143c4c[];
 extern void func_020b18dc(void *, s32);
 extern u16 *func_020b1084(void *, u32, u16, void *);
-extern void func_020b278c(void *, s16, s16, u16, u16);
-extern u8 *func_020b1888(void *, u16);
+extern void UiObj_SetRect(void *, s16, s16, u16, u16);
+extern u8 *UiElement_FindById(void *, u16);
 extern void func_020b4c24(void *, void *, s32, s32);
-extern void func_020b48f4(void *, s32);
+extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void func_020b3790(void *, u32);
 extern void func_020b2574(void *, u32);
 
@@ -82,9 +82,9 @@ void func_ov011_02134744(Self *self, u32 *msg) {
     self->w1f4 = -1;
     self->p80 = getr(self, cfg->wc, cfg->h4);
     r = self->p80;
-    func_020b278c(self, r[2], r[3], r[4], r[5]);
+    UiObj_SetRect(self, r[2], r[3], r[4], r[5]);
     if (cfg->h6 != 0xffff) {
-        self->o7c = (Obj7 *)*(u32 *)(func_020b1888(self->x24, cfg->h6) + 0x14);
+        self->o7c = (Obj7 *)*(u32 *)(UiElement_FindById(self->x24, cfg->h6) + 0x14);
         if (cfg->h6 == 0xb) {
             Obj7 *o = self->o7c;
             if (o != 0) {
@@ -96,7 +96,7 @@ void func_ov011_02134744(Self *self, u32 *msg) {
         if (cfg->ba != 0 && self->o7c != 0) {
             self->o7c->fl |= 0x400;
         }
-        func_020b48f4(self->o7c, 0);
+        UiObj_SetHitTestEnabled(self->o7c, 0);
         self->b1fc = 6;
         if (cfg->w2c != 0) {
             func_020b3790(self->o7c, cfg->w2c);

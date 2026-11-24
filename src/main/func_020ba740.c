@@ -6,19 +6,19 @@ typedef struct {
     u8 f9;
 } X;
 
-extern u32 func_020b4e18(void *u, u32 n);
-extern u8 *func_020b5278(void *p, u32 n);
+extern u32 Unit_GetProperty(void *u, u32 n);
+extern u8 *BattleSlot_GetProperty(void *p, u32 n);
 extern u8 *func_020bca94(void);
 extern u8 *func_020bd280(void);
 
 static inline BOOL z6(void *u)
 {
-    return func_020b4e18(u, 6) == 0;
+    return Unit_GetProperty(u, 6) == 0;
 }
 
 static inline BOOL tm(void *u, u32 m)
 {
-    return (func_020b4e18(u, 8) & m) != 0;
+    return (Unit_GetProperty(u, 8) & m) != 0;
 }
 
 void func_020ba740(X *x)
@@ -40,7 +40,7 @@ void func_020ba740(X *x)
         i = 0;
         goto c2;
     b2:
-        u = func_020b5278((u8 *)D, 0x4a);
+        u = BattleSlot_GetProperty((u8 *)D, 0x4a);
         if (!z6(u)) {
             if (tm(u, 1)) {
                 if (u[9] == id) {

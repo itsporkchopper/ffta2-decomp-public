@@ -1,9 +1,9 @@
 #include "types.h"
 
 extern void func_ov007_02136df4(void *p, u32 i);
-extern void func_020b25c8(void *p);
-extern void func_020b2658(void *p);
-extern void func_020b1fdc(void *p);
+extern void UiObj_ShowTree(void *p);
+extern void UiObj_HideTree(void *p);
+extern void UiObj_Destroy(void *p);
 extern void Stub_ReturnZero(void *p, u32 q);
 extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
 extern void func_020e0b90(u32 a);
@@ -20,7 +20,7 @@ u32 func_ov007_02136e9c(S *p, u32 *m)
         ((u8 *)p)[0x84] = d[0];
         func_020e0ac0(1, 0x63, 0x4274, 0);
         func_ov007_02136df4(p, ((u8 *)p)[0x84]);
-        func_020b25c8(p);
+        UiObj_ShowTree(p);
         break;
     }
     case 5:
@@ -31,14 +31,14 @@ u32 func_ov007_02136e9c(S *p, u32 *m)
         break;
     case 8:
         if (p->f1) {
-            func_020b2658(p);
+            UiObj_HideTree(p);
             p->f1 = 0;
         }
         break;
     case 6:
         p->f3 = 1;
         if (p->f4) {
-            func_020b1fdc(p);
+            UiObj_Destroy(p);
         }
         break;
     default:

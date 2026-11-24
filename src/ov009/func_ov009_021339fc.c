@@ -25,7 +25,7 @@ extern s32 func_0208a5bc(void);
 extern void func_020423a0(void *a);
 extern void OS_ReleaseLockID(u32 a);
 extern void func_0201f698(s32 a);
-extern void func_020b26d8(void *a);
+extern void UiObj_RequestDestroy(void *a);
 extern s32 func_020b204c(void *a);
 extern void func_020e0f6c(void);
 extern s32 func_0210cea4(void);
@@ -57,7 +57,7 @@ void func_ov009_021339fc(C *c)
     OS_ReleaseLockID(data_ov009_02134e62);
     data_ov009_02134e62 = 0;
     func_0201f698(0);
-    func_020b26d8(data_ov009_02134e6c->w4);
+    UiObj_RequestDestroy(data_ov009_02134e6c->w4);
     one = 1;
     p = data_ov009_02134e6c->w4;
     for (;;) {

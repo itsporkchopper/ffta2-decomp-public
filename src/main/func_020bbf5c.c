@@ -1,10 +1,10 @@
 #include "types.h"
 typedef struct { u8 pad[6]; u8 f6; u8 pad2[5]; } E;
-extern u32 func_020b4e18(u8 *o, u32 m);
+extern u32 Unit_GetProperty(u8 *o, u32 m);
 extern s32 func_020efde8(u8 *o, u32 h, u32 k, E *buf);
 extern BOOL func_020bbf0c(E *e, u32 add, s32 flag);
 static inline BOOL z(u8 *o) {
-    return func_020b4e18(o, 6) == 0;
+    return Unit_GetProperty(o, 6) == 0;
 }
 #pragma opt_strength_reduction off
 u32 func_020bbf5c(u8 *o, s32 a, s32 b) {

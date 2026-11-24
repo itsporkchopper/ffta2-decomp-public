@@ -14,7 +14,7 @@ extern s32 func_02072480(u8 *g, s32 a, s32 b, u16 c, u8 e, u8 f, s8 h, s8 k, s32
 extern s32 func_02072804(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, u8 h, u8 k, s32 fl);
 extern void func_02072a50(u32 *a, s32 n, s32 v);
 extern void func_020478e4(s32 a, s32 b, s32 c, void *d);
-extern s32 func_020cb068(u32 a);
+extern s32 AbilityData_GetRecord(u32 a);
 extern s32 func_02047068(u16 a);
 extern void func_020727a0(s32 a, u16 b, s32 c);
 extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
@@ -28,20 +28,20 @@ extern void func_02072e3c(u8 *g, s32 n, s32 obj, u16 r4v, s32 p5, u8 A, u8 B, u8
 extern s32 func_020e02d4(s32 a);
 extern s32 func_020ca6e0(s32 a);
 extern void func_020ca730(s32 h, s32 *r, s32 n);
-extern void func_020ca9bc(s32 h);
+extern void HitRects_Register(s32 h);
 extern s32 func_020e065c(s32 *r);
 extern s32 func_020e0274(s32 *r);
 extern void func_02049518(void *o, s32 a, s32 b, s32 c, s32 e);
 extern s32 Pad_GetPressed(void);
 extern s32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 func_020ca7b4(s32 h, u32 x, u32 y, s32 z);
+extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);
 extern void func_020a2ae8(s32 a);
 extern void func_020479fc(s32 a, s32 b);
 extern void *func_0205d784(void *a, u32 b, u32 c);
 extern s32 UnitActor_GetUnit(void *a);
 extern s32 func_02071d24(u8 *g, s32 obj, s32 v2, u16 k, u8 a, u8 b, u8 c, u8 d, s32 e, s32 f, s32 p9, s16 *l);
-extern void func_020caa18(s32 h);
+extern void HitRects_Unregister(s32 h);
 extern void func_020e06b0(void);
 extern void func_0206d6bc(void);
 #pragma opt_propagation off
@@ -124,7 +124,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
     }
     s70.b2 = 2;
     func_020478e4(obj, 0, 0, &s70);
-    func_020cb068(wp->f0);
+    AbilityData_GetRecord(wp->f0);
     if (ok == 0 || func_02047068(wp->f0) != 0) {
         func_020727a0(p11, wp->f0, 0);
     } else {
@@ -160,20 +160,20 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         s78[2] = 0x100;
         s78[3] = 0xc0;
         func_020ca730(h3c, s78, 0x10);
-        func_020ca9bc(h3c);
+        HitRects_Register(h3c);
     } else if (cnt44 > 0) {
         if (p9 == 0) {
             if (func_020e065c(s78) != 0) func_020ca730(h3c, s78, 0x10);
         }
         if (func_020e0274(s78) != 0) func_020ca730(h3c, s78, 0x10);
-        func_020ca9bc(h3c);
+        HitRects_Register(h3c);
     } else {
         switch ((s32)wp->f0) {
         case 0x198: case 0x199: case 0x19a: case 0x19b: case 0x1c5:
             if (func_020e0274(s78) != 0) {
                 s78[2] >>= 1;
                 func_020ca730(h3c, s78, 0x10);
-                func_020ca9bc(h3c);
+                HitRects_Register(h3c);
             }
             break;
         default:
@@ -191,7 +191,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         r10 = Pad_GetPressed();
         if (func_020ca450() & 2) {
             if (Touch_GetPos(&s55, &s54) != 0) {
-                if (func_020ca7b4(h3c, s55, s54, 0x10) >= 0) {
+                if (HitRects_FindAt(h3c, s55, s54, 0x10) >= 0) {
                     r10 = 1;
                 } else {
                     r10 = 2;
@@ -288,7 +288,7 @@ L3c50:
         }
         hd->p->f(1);
     }
-    func_020caa18(h3c);
+    HitRects_Unregister(h3c);
     func_02072e3c(g, 0, 0, wp->f0, 0, 0, 0, 0, 0, p9, 0, p10 != 0, 0, 0);
     func_020e06b0();
     if (r10 == 0) func_0206d6bc();

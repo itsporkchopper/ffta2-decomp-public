@@ -35,13 +35,13 @@ typedef struct {
     s32 f11 : 1;
 } Self;
 
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern u16 func_020b4e18(void *, s32);
+extern u16 Unit_GetProperty(void *, s32);
 extern void *Msg_GetString(s32, s32, s32);
 extern s32 func_020bc1e8(void *);
 extern s32 func_0208ac10(void);
-extern s32 func_020b5278(void *, s32);
+extern s32 BattleSlot_GetProperty(void *, s32);
 extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern void func_ov011_02134c58(Self *, s32, s32, s32);
@@ -52,17 +52,17 @@ u32 func_ov011_02135ba8(Self *self) {
     u32 n;
     s32 t;
     s32 u;
-    obj = func_ov011_021345dc(self);
+    obj = PartyMenu_GetSelectedEntry(self);
     e = self->e218;
     MI_CpuFill8(e, 0, 0x2e4);
-    e->h8c = func_020b4e18(obj, 0xa);
+    e->h8c = Unit_GetProperty(obj, 0xa);
     *(void **)((u8 *)e + 0x88) = Msg_GetString((u16)(e->h8c + 0x7d0), 0, 0);
     e->h8e = 0x60;
     if (self->q->hec == 5) {
         e->f90 = 1;
         e->g90 = 1;
     }
-    e[1].h8c = func_020b4e18(obj, 0xb);
+    e[1].h8c = Unit_GetProperty(obj, 0xb);
     *(void **)((u8 *)e + 0x94 + 0x88) = Msg_GetString((u16)(e[1].h8c + 0x7d0), 0, 0);
     e[1].h8e = 0x61;
     e += 2;
@@ -76,16 +76,16 @@ u32 func_ov011_02135ba8(Self *self) {
         }
         e++;
     }
-    e->h8c = func_020b4e18(obj, 0x28);
+    e->h8c = Unit_GetProperty(obj, 0x28);
     *(void **)((u8 *)e + 0x88) = Msg_GetString((u16)(e->h8c + 0xbb8), 0, 0);
     e->h8e = 0x63;
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
-        void *p = (void *)func_020b4e18(obj, 1);
-        if (p != 0 && (func_020b5278(p, 0x38) & 0x2000)) {
+        void *p = (void *)Unit_GetProperty(obj, 1);
+        if (p != 0 && (BattleSlot_GetProperty(p, 0x38) & 0x2000)) {
             e->f90 = 1;
         }
     }
-    e[1].h8c = func_020b4e18(obj, 0x29);
+    e[1].h8c = Unit_GetProperty(obj, 0x29);
     *(void **)((u8 *)e + 0x94 + 0x88) = Msg_GetString((u16)(e[1].h8c + 0xbb8), 0, 0);
     e[1].h8e = 0x64;
     n = ((u32)(e + 2) - (u32)self->e218) / 0x94;

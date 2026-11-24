@@ -9,7 +9,7 @@ typedef struct {
     P *p6c;
 } Self;
 
-extern s32 func_020d0bf8(s32);
+extern s32 SaveData_GetFlag(s32);
 extern s32 func_020bacb8(void);
 extern s32 func_020b98a0(s32);
 extern void MI_CpuCopy8(u32, s32, s32);
@@ -23,7 +23,7 @@ s32 func_ov011_02140700(Self *self) {
     s32 r5;
     r5 = 2;
     r4 = 0x18;
-    if (func_020d0bf8(0x36) != 0) {
+    if (SaveData_GetFlag(0x36) != 0) {
         r4--;
         r5 = 1;
     }

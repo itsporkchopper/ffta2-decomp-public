@@ -27,11 +27,11 @@ extern void Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *x, u8 *y);
 extern s32 func_020ca90c(s32 a, u32 x, u32 y);
-extern s32 func_020ca7b4(s32 h, u32 x, u32 y, s32 z);
+extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);
 extern void func_020a2ae8(s32 n);
 extern void func_020538e0(s32 n);
-extern void func_020ca9bc(s32 h);
-extern void func_020caa18(s32 h);
+extern void HitRects_Register(s32 h);
+extern void HitRects_Unregister(s32 h);
 extern void func_0204ea78(O *o, s32 v);
 extern s32 func_0204a934(void);
 extern void func_0204a944(s32 v);
@@ -123,7 +123,7 @@ s32 func_0204efb4(M *pp)
             p->state = 7;
             p->sel = p->pa;
             func_020538e0(*(s32 *)((u8 *)ow + 8));
-            if (ow->f19c != 0) func_020ca9bc(ow->f19c);
+            if (ow->f19c != 0) HitRects_Register(ow->f19c);
             p->s4 = p->sel;
             p->s6 = p->sel;
             break;
@@ -186,7 +186,7 @@ s32 func_0204efb4(M *pp)
         if (ow->f19c != 0 && k == 0 && t != 0) {
             if (Touch_GetPos(&xy[1], &xy[0]) != 0) {
                 if (t & 1) {
-                    r = func_020ca7b4(ow->f19c, xy[1], xy[0], 1);
+                    r = HitRects_FindAt(ow->f19c, xy[1], xy[0], 1);
                     if (r != -1) q->s6 = r;
                     if (q->sel != q->s6) {
                         ow->f1a4 = (q->sel > q->s6) ? 0xa : 0xb;
@@ -195,7 +195,7 @@ s32 func_0204efb4(M *pp)
                         func_020a2ae8(8);
                     }
                 } else if (t & 2) {
-                    r = func_020ca7b4(ow->f19c, xy[1], xy[0], 1);
+                    r = HitRects_FindAt(ow->f19c, xy[1], xy[0], 1);
                     if (r == -1) k = 2;
                     else if (r == q->s4) k = 1;
                     else {
@@ -209,7 +209,7 @@ s32 func_0204efb4(M *pp)
         }
         if (k & 1) {
             if (q->fl[q->sel].b0 == 0) {
-                func_020caa18(ow->f19c);
+                HitRects_Unregister(ow->f19c);
                 ow->f19c = 0;
                 ow->f1a4 = 7;
                 if (ow->b9 == 0) {
@@ -223,7 +223,7 @@ s32 func_0204efb4(M *pp)
             if (ow->b9 == 0) func_020a2ae8(10);
         } else if (k & 2) {
             if (p->b2 == 0) {
-                func_020caa18(ow->f19c);
+                HitRects_Unregister(ow->f19c);
                 ow->f19c = 0;
                 ow->f1a4 = 9;
                 if (ow->b10 == 0) {

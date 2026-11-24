@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 extern u8 *func_020e89a0(void);
 extern u8 *func_020cb688(s32);
 extern void func_ov005_021347f8(void *, s32, s32, s32);
@@ -20,7 +20,7 @@ b1:
     {
         s32 v;
         u8 *s;
-        u8 *r = q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5;
+        u8 *r = q + *(s32 *)(gAuctionSub + 0x3e8) * 5;
         v = *(s8 *)(r + 0x74 + i);
         if (v == 0) goto out;
         s = func_020cb688(v);

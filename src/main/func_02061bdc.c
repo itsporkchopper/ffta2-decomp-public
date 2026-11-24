@@ -14,11 +14,11 @@ extern void func_020479fc(s32 a, s32 b);
 extern s32 func_020adb74(void);
 extern void func_02061b44(s32 a, s32 b, s32 c);
 extern void func_020ac718(s32 a);
-extern s32 func_020b4e18(s32 a, s32 b);
+extern s32 Unit_GetProperty(s32 a, s32 b);
 
 static inline s32 chk(s32 id)
 {
-    return (func_020b4e18(id, 8) & 0x20) != 0;
+    return (Unit_GetProperty(id, 8) & 0x20) != 0;
 }
 
 s32 func_02061bdc(s32 a, s32 b, s32 c, s32 unused, s32 d)

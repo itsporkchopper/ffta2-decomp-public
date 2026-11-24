@@ -32,15 +32,15 @@ typedef struct {
 
 extern Glob gAuction;
 extern Rec *func_020b1084(void *, void *, s32, void *);
-extern void func_020b278c(Obj *, s32, s32, s32, s32);
-extern Item *func_020b1888(void *, s32);
+extern void UiObj_SetRect(Obj *, s32, s32, s32, s32);
+extern Item *UiElement_FindById(void *, s32);
 extern void func_020b3790(void *, void *);
 extern void func_020b4c24(void *, void *, s32, s32);
 extern void func_ov004_0213b1cc(Obj *);
 extern void func_ov004_0213b090(void);
-extern void func_020b25c8(Obj *);
-extern void func_020ca9bc(void *);
-extern void func_020caa18(void *);
+extern void UiObj_ShowTree(Obj *);
+extern void HitRects_Register(void *);
+extern void HitRects_Unregister(void *);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
@@ -73,8 +73,8 @@ L1: {
         } else {
             r = func_020b1084(o->sub + 0, f2c, 8, o);
         }
-        func_020b278c(o, r->f4, r->f6, r->f8, r->fa);
-        it = func_020b1888(o->sub + 0, 0x15);
+        UiObj_SetRect(o, r->f4, r->f6, r->f8, r->fa);
+        it = UiElement_FindById(o->sub + 0, 0x15);
         o->f7c = it->f14;
         func_020b3790(o->f7c, func_ov004_0213b090);
         if (o->f7c != 0) *(s8 *)(o->f7c + 0xb9) = -1;
@@ -82,14 +82,14 @@ L1: {
         func_020b4c24(o->f7c, o->f80, 0xffff, 0);
         if (o->f7c != 0) o->f7c[0xbf] = 0x81;
         func_ov004_0213b1cc(o);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         goto Lend;
     }
 L5:
-    func_020ca9bc(o->f80);
+    HitRects_Register(o->f80);
     goto Lend;
 L4:
-    func_020caa18(o->f80);
+    HitRects_Unregister(o->f80);
     goto Lend;
 L12: {
         u8 *p;

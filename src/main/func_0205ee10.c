@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void *UnitActor_GetUnit(void *o);
-extern u32 func_020b4e18(void *o, u32 k);
+extern u32 Unit_GetProperty(void *o, u32 k);
 extern u32 func_0205ebac(void *s, void *n, u32 *out);
 extern u32 func_02042798(u32 a, u32 b);
 extern void func_0205ed58(void *s, void *n);
@@ -18,7 +18,7 @@ typedef struct {
 
 static inline BOOL chk(void *n)
 {
-    return (func_020b4e18(UnitActor_GetUnit(n), 8) & 0x20) != 0;
+    return (Unit_GetProperty(UnitActor_GetUnit(n), 8) & 0x20) != 0;
 }
 
 u32 func_0205ee10(void *s, N *n)

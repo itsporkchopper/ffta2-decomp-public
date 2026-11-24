@@ -6,11 +6,11 @@ typedef struct { u8 pad[0x10]; Q *f10; } E;
 extern s32 func_020a3b14(u8 *);
 extern s32 func_020a3b34(u8 *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern T *func_020a370c(s32);
+extern T *UiTexture_FindByName(s32);
 extern s32 func_020a3754(s32);
 extern s32 func_020a2d50(u32);
 extern s32 func_020a1700(s32);
-extern T *func_020a41dc(s32, s32, u32, s32);
+extern T *UiTexture_GetOrLoad(s32, s32, u32, s32);
 void func_020a39c0(u8 *o, u8 *list, E *e) {
     s32 buf[20];
     s32 len;
@@ -45,10 +45,10 @@ b2:
     goto c3;
 b3:
     id = buf[k];
-    if (func_020a370c(id) != 0) goto next;
+    if (UiTexture_FindByName(id) != 0) goto next;
     len = func_020a3754(id);
     if (func_020a1700(func_020a2d50(c)) < len) goto next;
-    t = func_020a41dc(0, id, c, len);
+    t = UiTexture_GetOrLoad(0, id, c, len);
     t->fc |= 0x80;
     o[2] = 0x80;
     if (q != 0) {

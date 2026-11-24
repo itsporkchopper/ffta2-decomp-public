@@ -38,7 +38,7 @@ extern void func_020f5970(u16);
 extern X *func_020cb288(u16);
 extern void func_020f6050(s32);
 extern s32 func_020e50ec(s32);
-extern void func_020b26d8(W *);
+extern void UiObj_RequestDestroy(W *);
 
 s32 func_02100300(W *self)
 {
@@ -216,7 +216,7 @@ s32 func_02100300(W *self)
             self->fb4 = func_020e50ec(self->fb4);
         }
         if (self->fb4 == 0) {
-            func_020b26d8(self);
+            UiObj_RequestDestroy(self);
         }
         return 0x14;
     case 0:

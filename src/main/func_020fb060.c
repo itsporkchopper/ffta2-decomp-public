@@ -6,7 +6,7 @@ typedef struct {
     u8 f0; u8 pad[3]; u8 *f4; u32 f8; u32 fc; void *f10; A *f14; void *f18; A *f1c;
     u8 f20; u8 f21; u8 pad2[2]; u8 f24[12];
 } T;
-extern s32 func_020b4e18(u32, s32);
+extern s32 Unit_GetProperty(u32, s32);
 extern W *func_020fad98(u32);
 extern void func_020fa7c8(u8);
 extern u32 func_02022f10(void);
@@ -28,7 +28,7 @@ void func_020fb060(A *a, u32 b, u32 c, D *d)
     T t;
     u32 r4;
     s32 v;
-    loc = func_020b4e18(a->f0, 2);
+    loc = Unit_GetProperty(a->f0, 2);
     func_020fa7c8(func_020fad98(a->f4)->c);
     r4 = func_020242f0(func_02022f10(), 1);
     func_020496cc(r4, d);

@@ -2,7 +2,7 @@
 
 typedef struct N { u32 f0; struct N *next; u32 f8; u32 key; } N;
 extern struct { u32 pad[2]; N *head; } data_021316e0;
-extern s32 func_020a370c(void *p);
+extern s32 UiTexture_FindByName(void *p);
 extern void func_020e7ba0(u32 a, u32 b, u32 c, u32 d);
 extern void func_020e72d0(void *n);
 extern u8 data_0211e2c4;
@@ -11,7 +11,7 @@ u32 func_020e7c90(u32 a, u32 b, u32 c)
 {
     N *n;
     u32 k = b | (a << 16);
-    if (func_020a370c(&data_0211e2c4) == 0) return 0;
+    if (UiTexture_FindByName(&data_0211e2c4) == 0) return 0;
     n = data_021316e0.head;
     goto cond;
 body:

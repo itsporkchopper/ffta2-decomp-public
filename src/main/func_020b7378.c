@@ -10,7 +10,7 @@ typedef struct {
 } Fl;
 
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 func_020b4e18(void *w, s32 k);
+extern u32 Unit_GetProperty(void *w, s32 k);
 extern u16 func_020b6f68(s32 n, void *out, void *w, Fl *f);
 extern s32 func_020b7218(s32 n, void *tmp, void *out, void *w, u32 a, Fl *f);
 
@@ -22,7 +22,7 @@ s32 func_020b7378(s32 n, u8 *out, void *w)
     s32 half;
     s32 r;
 
-    sel = (u16)func_020b4e18(w, 0x1f);
+    sel = (u16)Unit_GetProperty(w, 0x1f);
     MI_CpuFill8(&f, 0, 4);
     f.b24 = 1;
     f.b25 = 1;

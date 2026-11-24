@@ -1,17 +1,17 @@
 #include "types.h"
 
 extern u8 data_ov011_02143c40[];
-extern void *func_020a370c(void *);
-extern u8 *func_020a38e8(void *, s32);
+extern void *UiTexture_FindByName(void *);
+extern u8 *UiTexture_GetRect(void *, s32);
 extern void func_0208fac0(void *, void *);
-extern void func_020b278c(void *, s32, s32, s32, s32);
-extern void func_020b25c8(void *);
-extern s32 func_020b4e18(void *, s32);
+extern void UiObj_SetRect(void *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(void *);
+extern s32 Unit_GetProperty(void *, s32);
 extern void func_020a4698(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(void *, s32);
 
 static inline s32 chk(void *o) {
-    return (func_020b4e18(o, 8) & 0x200) != 0;
+    return (Unit_GetProperty(o, 8) & 0x200) != 0;
 }
 
 #pragma opt_strength_reduction off
@@ -21,8 +21,8 @@ s32 func_ov011_02132fc0(u8 *self, u32 *msg) {
         u8 *p;
         s32 v;
         *(u32 *)(self + 0x7c) = *(u32 *)msg[1];
-        *(void **)(self + 0x80) = func_020a370c(data_ov011_02143c40);
-        p = func_020a38e8(*(void **)(self + 0x80), 0x24);
+        *(void **)(self + 0x80) = UiTexture_FindByName(data_ov011_02143c40);
+        p = UiTexture_GetRect(*(void **)(self + 0x80), 0x24);
         if (p != 0) {
             v = *(u16 *)(p + 4);
         } else {
@@ -30,8 +30,8 @@ s32 func_ov011_02132fc0(u8 *self, u32 *msg) {
         }
         *(s16 *)(self + 0x88) = v >> 1;
         func_0208fac0(self + 0x84, self + 0x86);
-        func_020b278c(self, 0, 0, 0x100, 0xc0);
-        func_020b25c8(self);
+        UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(self);
         break;
     }
     case 8:

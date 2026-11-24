@@ -38,7 +38,7 @@ typedef struct {
     u16 hec;
 } O;
 extern u32 UnitActor_GetUnit(O *);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u32 func_020624c8(O *);
 extern void func_02064420(u32, O *, u32);
 extern u32 func_0205f014(u32, O *, u32, u32, u32, u32, u32);
@@ -68,7 +68,7 @@ void func_02064524(u32 a, O *o)
 {
     T *t;
     u32 x;
-    func_020b4e18(UnitActor_GetUnit(o), 8);
+    Unit_GetProperty(UnitActor_GetUnit(o), 8);
     t = o->list;
     goto cond;
 body:

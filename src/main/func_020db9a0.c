@@ -17,7 +17,7 @@ extern void func_020e5560(s32);
 extern void func_020dafbc(s32);
 extern s32 func_020afa64(void);
 extern s32 func_020e50ec(s32);
-extern void func_020b26d8(O *);
+extern void UiObj_RequestDestroy(O *);
 
 void func_020db9a0(O *o)
 {
@@ -60,7 +60,7 @@ void func_020db9a0(O *o)
             return;
         }
         o->st = 6;
-        func_020b26d8(o);
+        UiObj_RequestDestroy(o);
         o->st2 = 3;
         break;
     }

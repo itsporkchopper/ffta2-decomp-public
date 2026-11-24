@@ -10,7 +10,7 @@ typedef struct {
     void (*cb)(int);
 } A;
 
-extern G *data_ov010_021357a0;
+extern G *gTitle;
 extern s32 func_020d0f98(u8 a, void *b, u32 c);
 extern void func_020d0f7c(s32 a, u8 b);
 extern void MTX_Identity43_(void *);
@@ -20,12 +20,12 @@ extern s32 func_02027cec(s32 a, u32 b);
 
 s32 func_ov010_02134954(A *a, u32 b, u32 c, s32 d)
 {
-    s32 h = func_020d0f98(b, data_ov010_021357a0->mat, 0);
+    s32 h = func_020d0f98(b, gTitle->mat, 0);
     func_020d0f7c(h, c);
     for (;;) {
-        MTX_Identity43_(data_ov010_021357a0->mat);
-        MTX_TransApply43(data_ov010_021357a0->mat, data_ov010_021357a0->mat, 0, 0, -100);
-        MTX_ScaleApply43(data_ov010_021357a0->mat, data_ov010_021357a0->mat, 0x1000, 0x1000, 0x1000);
+        MTX_Identity43_(gTitle->mat);
+        MTX_TransApply43(gTitle->mat, gTitle->mat, 0, 0, -100);
+        MTX_ScaleApply43(gTitle->mat, gTitle->mat, 0x1000, 0x1000, 0x1000);
         if (func_02027cec(h, c) == 0) break;
         a->cb(1);
         if (d == 0) continue;

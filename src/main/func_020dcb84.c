@@ -35,7 +35,7 @@ extern const u8 data_0211e080[];
 extern void func_020e52fc(void *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void *func_020e501c(void *a, s32 b, void *c);
-extern void func_020e50b8(void *p);
+extern void ResourceLoad_RequestDestroy(void *p);
 extern s32 func_02091b04(void);
 extern void func_02020ef0(s32 a, s32 b);
 extern void func_020dca44(void *o);
@@ -91,7 +91,7 @@ u32 func_020dcb84(O *o, Msg *m)
         break;
     case 2:
         if (o->fb0 != 0) {
-            func_020e50b8(o->fb0);
+            ResourceLoad_RequestDestroy(o->fb0);
             o->fb0 = 0;
         }
         if (o->fb4 == 1) {

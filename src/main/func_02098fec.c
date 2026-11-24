@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 *func_020bd270(void);
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern void *func_020b98a0(s32);
 extern void MI_CpuCopy8(const void *, void *, s32);
 extern void func_020ba740(void *);
@@ -9,12 +9,12 @@ extern void func_020b998c(void *);
 
 static inline BOOL zero6(void *t)
 {
-    return func_020b4e18(t, 6) == 0;
+    return Unit_GetProperty(t, 6) == 0;
 }
 
 static inline BOOL nz4(void *p)
 {
-    return func_020b4e18(p, 4) != 0;
+    return Unit_GetProperty(p, 4) != 0;
 }
 
 void func_02098fec(void)

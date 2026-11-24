@@ -26,7 +26,7 @@ typedef struct {
     E *e218;
 } Self;
 
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void func_021115c8(u16);
 extern void func_020e0bfc(s32, s32);
 extern s32 func_020e115c(void);
@@ -35,7 +35,7 @@ extern s32 func_ov011_0213dcd8(void *, u16, s32, s32, s32);
 s32 func_ov011_021355d4(Self *self, u32 *msg) {
     E *e;
     s32 flag;
-    func_ov011_021345dc(self);
+    PartyMenu_GetSelectedEntry(self);
     e = &self->e218[msg[2]];
     flag = 1;
     func_021115c8(e->h8c);

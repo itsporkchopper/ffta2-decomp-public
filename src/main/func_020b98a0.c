@@ -6,14 +6,14 @@ typedef struct {
     u16 fc;
 } U;
 
-extern u32 func_020b4e18(U *u, u32 n);
+extern u32 Unit_GetProperty(U *u, u32 n);
 extern U *func_020bd280(void);
 extern U *func_020bcaa4(void);
 extern U *func_020bcab8(void);
 
 static inline BOOL z6(U *u)
 {
-    return func_020b4e18(u, 6) == 0;
+    return Unit_GetProperty(u, 6) == 0;
 }
 
 U *func_020b98a0(s32 arg)

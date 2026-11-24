@@ -3,7 +3,7 @@
 typedef struct { u8 pad[8]; u32 lo : 8; u32 mid : 14; u32 b : 1; } O;
 typedef struct { u8 pad[0x28]; s8 f28; u8 pad2[7]; s32 f30; s32 f34; } D;
 
-extern O *func_020b1888(u8 *, s32);
+extern O *UiElement_FindById(u8 *, s32);
 extern void func_020b0e14(O *);
 extern void func_020b0e40(O *);
 
@@ -19,9 +19,9 @@ s32 func_ov012_02133e14(u8 *self, u8 *obj, s32 unused, s32 val) {
             + (*(s16 *)(p + 0xa8) + *(s16 *)(p + 0xa2));
     }
     if (val == v) flag = 1;
-    o = func_020b1888(obj, 0);
+    o = UiElement_FindById(obj, 0);
     o->b = flag && ((D *)*(u8 **)(self + 0x80))->f30 != 0;
-    o = func_020b1888(obj, 1);
+    o = UiElement_FindById(obj, 1);
     o->b = flag && ((D *)*(u8 **)(self + 0x80))->f34 != 0;
     if (flag && ((D *)*(u8 **)(self + 0x80))->f34 != 0) {
         o->lo = ((D *)*(u8 **)(self + 0x80))->f28 & 0x1f;

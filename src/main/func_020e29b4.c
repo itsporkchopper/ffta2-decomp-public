@@ -13,7 +13,7 @@ typedef struct {
 } O;
 
 extern void func_020e2948(O *o);
-extern s32 func_020b25c8(void *o);
+extern s32 UiObj_ShowTree(void *o);
 
 s32 func_020e29b4(O *o)
 {
@@ -29,5 +29,5 @@ s32 func_020e29b4(O *o)
     if (o != 0) {
         o->f78_7 = 0;
     }
-    return func_020b25c8(o);
+    return UiObj_ShowTree(o);
 }

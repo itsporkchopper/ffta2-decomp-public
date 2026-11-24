@@ -7,12 +7,12 @@ typedef struct {
 } S;
 
 extern u32 func_020dc998(void *o, void *m);
-extern void func_020b1cfc(s32 a, s32 b, void *f, void *p);
+extern void UiObj_Create(s32 a, s32 b, void *f, void *p);
 
 void func_020dca18(void *o)
 {
     S s;
 
     s.o = o;
-    func_020b1cfc(0, 0xb0, func_020dc998, &s);
+    UiObj_Create(0, 0xb0, func_020dc998, &s);
 }

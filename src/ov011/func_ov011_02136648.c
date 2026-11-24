@@ -15,9 +15,9 @@ typedef struct {
     Ent *tab;
 } Self;
 
-extern u8 *func_ov011_021345dc(void *);
+extern u8 *PartyMenu_GetSelectedEntry(void *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_020b5980(u8 *, s32);
+extern s32 Unit_TestFlagSafe(u8 *, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
@@ -27,13 +27,13 @@ s32 func_ov011_02136648(Self *self) {
     u8 *o;
     s32 i;
     s32 n;
-    o = func_ov011_021345dc(self);
+    o = PartyMenu_GetSelectedEntry(self);
     n = 0;
     MI_CpuFill8(self->tab, 0, self->cnt * 8);
     i = 0;
     goto cond;
 body:
-    if (func_020b5980(o, i) != 0) {
+    if (Unit_TestFlagSafe(o, i) != 0) {
         self->tab[n].h4 = i;
         self->tab[n].w0 = Msg_GetString(self->tab[n].h4 + 0x2ee0, 0, 0);
         n++;

@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_020a3924(u32);
-extern void func_020e50b8(u32);
+extern void ResourceLoad_RequestDestroy(u32);
 extern void func_020a2d04(u32);
 extern void MsgGroup_Unload(u32);
 extern void func_020cae98(u32);
@@ -42,7 +42,7 @@ body:
         case 1:
             func_020a3924(e->f8);
             if (e->fc != 0) {
-                func_020e50b8(e->fc);
+                ResourceLoad_RequestDestroy(e->fc);
                 e->fc = 0;
             }
             break;

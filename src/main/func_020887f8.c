@@ -6,7 +6,7 @@ extern const char data_0211cb20[];
 extern const char data_0211cb30[];
 extern s32 func_0201f568(void);
 extern void func_020a4aec(s32 a);
-extern void func_020a41dc(s32 a, const char *s, s32 b, s32 c);
+extern void UiTexture_GetOrLoad(s32 a, const char *s, s32 b, s32 c);
 extern void func_020e18ec(void);
 
 void func_020887f8(void)
@@ -19,8 +19,8 @@ void func_020887f8(void)
         return;
     }
     func_020a4aec(2);
-    func_020a41dc(0, data_0211cb20, 3, 0);
-    func_020a41dc(0, data_0211cb30, 3, 0);
+    UiTexture_GetOrLoad(0, data_0211cb20, 3, 0);
+    UiTexture_GetOrLoad(0, data_0211cb30, 3, 0);
     func_020e18ec();
     g->f60 = 1;
 }

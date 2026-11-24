@@ -2,14 +2,14 @@
 
 typedef struct { u8 pad[3]; u8 n; } Rec;
 
-extern s32 func_020b4e18(s32 o, s32 n);
-extern Rec *func_020cb068(s32 id);
-extern s32 func_020d0c50(s32 x);
+extern s32 Unit_GetProperty(s32 o, s32 n);
+extern Rec *AbilityData_GetRecord(s32 id);
+extern s32 SaveData_GetByteVariable(s32 x);
 
-static inline BOOL t1(s32 o) { return (func_020b4e18(o, 8) & 1) != 0; }
-static inline BOOL t4(s32 o) { return (func_020b4e18(o, 8) & 4) != 0; }
-static inline BOOL t8(s32 o) { return (func_020b4e18(o, 8) & 8) != 0; }
-static inline BOOL t20(s32 o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+static inline BOOL t1(s32 o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
+static inline BOOL t4(s32 o) { return (Unit_GetProperty(o, 8) & 4) != 0; }
+static inline BOOL t8(s32 o) { return (Unit_GetProperty(o, 8) & 8) != 0; }
+static inline BOOL t20(s32 o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 
 s32 func_020b8664(s32 a, s32 b)
 {
@@ -19,8 +19,8 @@ s32 func_020b8664(s32 a, s32 b)
     s32 n;
     s32 s6, s7, s8;
 
-    rec = func_020cb068(b);
-    v = (u16)func_020b4e18(a, 0x29);
+    rec = AbilityData_GetRecord(b);
+    v = (u16)Unit_GetProperty(a, 0x29);
     r = 0;
     if (rec != 0 && (n = rec->n) != 0) {
         r = n;
@@ -46,12 +46,12 @@ s32 func_020b8664(s32 a, s32 b)
                 }
             }
             if (s7 == 0) {
-                if (func_020b4e18(a, 4) != 2) {
+                if (Unit_GetProperty(a, 4) != 2) {
                     s6 = 0;
                 }
             }
             if (s6 != 0) {
-                if (func_020d0c50(0x171) == 0x22) {
+                if (SaveData_GetByteVariable(0x171) == 0x22) {
                     r = r >> 1;
                 }
             }

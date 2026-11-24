@@ -5,8 +5,8 @@ extern M *func_0207b980(void *);
 extern M *func_0207b990(void *, M *);
 extern N *func_0207b998(M *);
 extern N *func_0207b9a0(M *, N *);
-extern s32 func_020b4e18(void *, s32);
-static inline BOOL has(void *p) { return (func_020b4e18(p, 8) & 0x400) != 0; }
+extern s32 Unit_GetProperty(void *, s32);
+static inline BOOL has(void *p) { return (Unit_GetProperty(p, 8) & 0x400) != 0; }
 s32 func_02082580(void *list)
 {
     M *m;

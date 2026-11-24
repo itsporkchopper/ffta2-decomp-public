@@ -8,12 +8,12 @@ typedef struct {
     s32 b3 : 1;
 } O;
 
-extern void func_020b1fdc(void);
+extern void UiObj_Destroy(void);
 
 s32 func_02104d74(O *o)
 {
     if (o == 0) return 0;
     if (o->b3 == 0) return;
-    func_020b1fdc();
+    UiObj_Destroy();
     return 0;
 }

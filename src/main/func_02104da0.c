@@ -37,13 +37,13 @@ typedef struct {
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02104cf0(E *, s32);
 extern void *func_020e5f60(void *);
-extern void func_020b278c(void *, s32, s32, s32, s32);
-extern void func_020b25c8(void *);
+extern void UiObj_SetRect(void *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(void *);
 extern void func_020e5354(void *);
 extern void func_020e5fac(void *, u32, s32);
 extern s32 func_020e5490(void *);
 extern s32 func_020e5540(void *);
-extern void func_020b2658(void *);
+extern void UiObj_HideTree(void *);
 extern void func_020e5560(void *);
 extern s32 Stub_ReturnZero(void *, s32);
 
@@ -82,8 +82,8 @@ s32 func_02104da0(O *o, Msg *m)
         if (n == -1) n = 0;
         w.f1b = n;
         o->f8c = func_020e5f60(&w);
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
-        func_020b25c8(o);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(o);
         break;
     case 3:
         func_020e5354(o->f8c);
@@ -101,7 +101,7 @@ s32 func_02104da0(O *o, Msg *m)
         }
         if (o->f80_1) {
             if (func_020e5540(o->f8c) != 0) {
-                func_020b2658(o);
+                UiObj_HideTree(o);
                 o->f80_1 = 0;
             }
         }

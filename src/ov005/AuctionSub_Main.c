@@ -1,0 +1,92 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
+typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } Bits;
+
+extern u8 *gAuctionSub;
+extern s8 data_021318a4;
+extern s8 data_021318a5;
+extern u8 *func_020e89a0(void);
+extern u16 *func_0201f54c(void);
+extern void func_ov005_0213563c(O *);
+extern void func_ov005_02136e74(void);
+extern void func_ov005_02133004(void);
+extern void func_ov005_021330c4(void);
+extern void func_0201ddf8(void *, void *);
+extern void func_ov005_02136b98(void);
+extern void func_ov005_02135004(s32, s32, s32);
+extern u8 *func_020bd270(void);
+extern void func_020917dc(s32);
+extern s32 func_02091bfc(void);
+extern void func_02094160(s32);
+extern s32 func_020a48b0(void);
+extern void func_02099e50(s32, s32);
+extern s32 func_020a3ef4(void);
+extern s32 func_ov005_021369cc(O *, s32);
+extern s32 func_ov005_02136afc(O *, s32);
+extern s32 func_ov005_02133bd8(O *);
+extern void SaveData_GetByteVariable(s32);
+extern void func_ov005_021361b4(void);
+extern void func_020e8964(O *, s32);
+extern void func_ov005_021359dc(O *, s32, s32);
+extern void func_ov005_0213788c(O *);
+extern void SaveData_SetFlag(s32, s32);
+
+s32 AuctionSub_Main(O *obj)
+{
+    s32 st;
+    u8 *p8 = func_020e89a0();
+    u16 *p4 = func_0201f54c();
+    u8 *sv;
+
+    func_ov005_0213563c(obj);
+    func_ov005_02136e74();
+    func_ov005_02133004();
+    func_ov005_021330c4();
+    func_0201ddf8(obj, func_ov005_02136b98);
+    *(s32 *)(gAuctionSub + 0x15c) = 0;
+    func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), *p4 != 6, 0);
+    st = 0;
+    if (*p4 == 6) st = 1;
+    sv = func_020bd270();
+    *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);
+    func_020917dc(2);
+    w1: if (func_02091bfc() != 0) { obj->cb(1); goto w1; }
+    func_02094160(0x1b);
+    func_02099e50(func_020a48b0(), 1);
+    w2: if (func_020a3ef4() == 0) { obj->cb(1); goto w2; }
+    for (;;) {
+        *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);
+        if (data_021318a5 == 0 && data_021318a4 == 0) {
+            data_021318a5 = 1;
+            st = func_ov005_021369cc(obj, st);
+        } else {
+            st = func_ov005_02136afc(obj, st);
+        }
+        switch (st) {
+        case 0:
+            if (((Bits *)(p8 + 0x9f))->b3) {
+                if (func_ov005_02133bd8(obj) == 0) continue;
+            }
+            SaveData_GetByteVariable(0x16);
+            func_ov005_021361b4();
+            func_020e8964(obj, 1);
+            *(u16 *)(sv + 0x25e0) = *(s32 *)(gAuctionSub + 0x158);
+            func_ov005_021359dc(obj, 1, 0);
+            return 2;
+        case 2:
+            func_ov005_0213788c(obj);
+            break;
+        case 1:
+            func_020e8964(obj, 0x21);
+            func_ov005_021359dc(obj, 0, 2);
+            SaveData_SetFlag(0x711, 1);
+            return 3;
+        case 4:
+            data_021318a4 = 0;
+            data_021318a5 = 0;
+            func_ov005_021359dc(obj, 0, 1);
+            return 1;
+        }
+    }
+}

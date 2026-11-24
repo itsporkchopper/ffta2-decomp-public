@@ -4,15 +4,15 @@ typedef struct { u32 pad : 14; s32 f : 1; } Fl;
 extern u8 func_02096a58(s32);
 extern u8 *func_020bca94(void);
 extern Fl *func_020bca7c(void);
-extern void *func_020b5278(void *, s32);
-extern u32 func_020b4e18(void *, s32);
+extern void *BattleSlot_GetProperty(void *, s32);
+extern u32 Unit_GetProperty(void *, s32);
 
-static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
-static inline BOOL t40(void *o) { return (func_020b4e18(o, 8) & 0x40) != 0; }
-static inline BOOL nz4(void *o) { return func_020b4e18(o, 4) != 0; }
-static inline BOOL t1(void *o) { return (func_020b4e18(o, 8) & 1) != 0; }
-static inline BOOL t4(void *o) { return (func_020b4e18(o, 8) & 4) != 0; }
-static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
+static inline BOOL t40(void *o) { return (Unit_GetProperty(o, 8) & 0x40) != 0; }
+static inline BOOL nz4(void *o) { return Unit_GetProperty(o, 4) != 0; }
+static inline BOOL t1(void *o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
+static inline BOOL t4(void *o) { return (Unit_GetProperty(o, 8) & 4) != 0; }
+static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 
 u32 func_02096d40(void)
 {
@@ -24,7 +24,7 @@ u32 func_02096d40(void)
         goto cond;
     body:
         {
-            void *o = func_020b5278(p, 0x4a);
+            void *o = BattleSlot_GetProperty(p, 0x4a);
             s32 a, b;
             if (z6(o)) goto next;
             if (t40(o)) goto next;

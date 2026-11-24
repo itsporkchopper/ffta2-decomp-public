@@ -59,7 +59,7 @@ struct Msg {
 
 extern void func_ov011_02134744(Self *, Msg *);
 extern void func_ov011_021348c8(Self *);
-extern void func_020ca9bc(void *);
+extern void HitRects_Register(void *);
 extern void func_ov011_021349ec(Self *);
 extern void func_ov011_021383ac(Self *);
 extern s32 func_02112334(void);
@@ -67,13 +67,13 @@ extern s32 func_02101b84(void);
 extern void func_ov011_0213855c(Self *);
 extern s32 func_020e1190(void);
 extern s32 func_020e115c(void);
-extern void func_020b48f4(void *, s32);
+extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 func_ov011_0213f328(void *, void *, s32, s32);
 extern void func_020a0670(s32);
 extern s32 func_ov011_02134a6c(Self *, Msg *);
 extern void func_ov011_021378d8(Self *);
 extern void func_020e0c78(s32, s32);
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_021116a0(void *, s32);
 extern s32 func_02111664(void *);
 extern s32 func_02112928(u16, s32, s32);
@@ -82,7 +82,7 @@ extern void func_020e10c8(void);
 extern s32 func_ov011_0213f1fc(u32, void *, s32, s32, s32);
 extern void func_ov011_02134638(Self *);
 extern void func_020e0b90(s32);
-extern void func_020caa18(void *);
+extern void HitRects_Unregister(void *);
 extern void func_ov011_0213471c(Self *);
 extern s32 Stub_ReturnZero(Self *, s32);
 
@@ -99,7 +99,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
         break;
     case 5:
         if (self->map != 0) {
-            func_020ca9bc((u8 *)self + 0x88);
+            HitRects_Register((u8 *)self + 0x88);
         }
         break;
     case 6:
@@ -127,10 +127,10 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
                 self->b1fc = 0;
             }
             if (self->b1fc == 0 && !self->f14) {
-                func_020b48f4(self->map, 1);
+                UiObj_SetHitTestEnabled(self->map, 1);
             }
         } else if (self->f14) {
-            func_020b48f4(self->map, 0);
+            UiObj_SetHitTestEnabled(self->map, 0);
             if (func_ov011_0213f328((u8 *)self + 0x1f4, (u8 *)self + 0x211, 0, self->w1f8) != 0) {
                 r = 0;
                 if (self->f1f0 != 0) {
@@ -139,7 +139,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
                 func_020a0670(0);
                 self->f14 = 0;
                 if (r == 0) {
-                    func_020b48f4(self->map, 1);
+                    UiObj_SetHitTestEnabled(self->map, 1);
                 }
                 st.w4 = 0x8000;
                 if (self->map != 0) {
@@ -168,12 +168,12 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
             func_020e0c78(0x20, 0);
             if (self->f12) {
                 if (self->rec->f13) {
-                    if (func_021116a0(func_ov011_021345dc(self), 0) != 0) {
+                    if (func_021116a0(PartyMenu_GetSelectedEntry(self), 0) != 0) {
                         self->f12 = 0;
                         self->f13 = 1;
                     }
                 } else {
-                    if (func_02111664(func_ov011_021345dc(self)) != 0) {
+                    if (func_02111664(PartyMenu_GetSelectedEntry(self)) != 0) {
                         self->f12 = 0;
                         self->f13 = 1;
                     }
@@ -187,7 +187,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
             if (self->f13) {
                 func_020a2ae8(0x10);
                 self->b1fc = 6;
-                func_020b48f4(self->map, 0);
+                UiObj_SetHitTestEnabled(self->map, 0);
             }
             break;
         case 1:
@@ -200,7 +200,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
                     }
                     self->f14 = 1;
                     self->w1f4 = func_ov011_0213f1fc(self->h212, (u8 *)self + 0x1f8, 1, 0, 0);
-                    func_020b48f4(self->map, 0);
+                    UiObj_SetHitTestEnabled(self->map, 0);
                 }
                 return r;
             }
@@ -224,7 +224,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
         break;
     case 4:
         if (self->map != 0) {
-            func_020caa18((u8 *)self + 0x88);
+            HitRects_Unregister((u8 *)self + 0x88);
         }
         func_020e0b90(0x41);
         break;

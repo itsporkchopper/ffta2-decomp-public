@@ -21,11 +21,11 @@ typedef struct {
     u16 ha;
 } R;
 
-extern G *data_ov010_021357a0;
+extern G *gTitle;
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern void func_020b278c(void *a, s32 b, s32 c, u32 d, u32 e);
-extern void func_020b25c8(void *a);
-extern W *func_020b1888(void *a, u32 b);
+extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
+extern void UiObj_ShowTree(void *a);
+extern W *UiElement_FindById(void *a, u32 b);
 extern void func_020afbc0(void *a, u32 b);
 extern void func_020afd68(void *a);
 extern u32 Stub_ReturnZero(void *a, u32 b);
@@ -35,19 +35,19 @@ u32 func_ov010_02132fc0(u8 *a, u32 *b)
     switch (*b) {
     case 1: {
         R *r;
-        u32 v = data_ov010_021357a0->w18;
+        u32 v = gTitle->w18;
         if (a == 0) {
             r = 0;
         } else {
             r = func_020b1084(a + 0x24, v, 0, a);
         }
-        func_020b278c(a, r->h4, r->h6, r->h8, r->ha);
-        func_020b25c8(a);
+        UiObj_SetRect(a, r->h4, r->h6, r->h8, r->ha);
+        UiObj_ShowTree(a);
         break;
     }
     case 8: {
-        W *w = func_020b1888(a + 0x24, 0);
-        func_020afbc0(w, data_ov010_021357a0->w104 & 0xff);
+        W *w = UiElement_FindById(a + 0x24, 0);
+        func_020afbc0(w, gTitle->w104 & 0xff);
         func_020afd68(w);
         break;
     }

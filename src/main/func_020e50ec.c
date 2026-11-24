@@ -14,7 +14,7 @@ typedef struct O {
 } O;
 
 extern void func_020e3eec(O *o);
-extern void func_020b1fdc(O *o);
+extern void UiObj_Destroy(O *o);
 extern O *func_020e4b98(P *p, u32 n, u32 b, u32 c);
 
 O *func_020e50ec(O *o)
@@ -50,7 +50,7 @@ body:
 cond:
     if (i < o->f85) goto body;
     func_020e3eec(o);
-    func_020b1fdc(o);
+    UiObj_Destroy(o);
     if (cnt == 0) return 0;
     r = func_020e4b98(buf, cnt, key, 0);
     if (r == 0) return 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_020cb068(u32 a);
+extern u8 *AbilityData_GetRecord(u32 a);
 extern u32 func_0207413c(u32 a, u32 b, u32 c, u32 d, u32 *e, u32 s, u8 f, u8 g, u32 h);
 extern u32 func_020743ac(u32 a, u32 b, u32 c, u32 d, u32 *e, u32 s, u8 f, u8 g, u32 h);
 extern u32 func_02073f44(u32 a, u32 b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, u16 j, u32 k);
@@ -8,7 +8,7 @@ extern u32 func_02073f44(u32 a, u32 b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, 
 u32 func_02074614(u32 a, u32 b, u32 c, u32 d, u32 *e, u32 s, u8 f, u8 g, u32 h, u32 i, u32 j, u16 l, u32 k)
 {
     if (i == 0) {
-        switch (func_020cb068((u16)*e)[0xf]) {
+        switch (AbilityData_GetRecord((u16)*e)[0xf]) {
         case 1:
             if (j != 0) return func_0207413c(a, b, c, d, e, s, f, g, h);
             break;

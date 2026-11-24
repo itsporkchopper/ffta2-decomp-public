@@ -50,7 +50,7 @@ typedef struct {
     Tab *tab;
 } Self;
 
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 extern u16 *func_020f1a50(s32);
@@ -63,13 +63,13 @@ typedef struct {
 
 extern Flags *func_020a0c74(void);
 extern u32 Msg_GetString(u16, s32, s32);
-extern u16 *func_020b4e18(void *, s32);
+extern u16 *Unit_GetProperty(void *, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 void func_ov011_02138abc(Self *self) {
-    void *o = func_ov011_021345dc(self);
+    void *o = PartyMenu_GetSelectedEntry(self);
     Tab *t = self->tab;
     Ent *e;
     u16 *p;
@@ -138,7 +138,7 @@ c2:
     if (j < total) goto b2;
     v = 0;
     if (t->b3 == 0) {
-        u16 *q = func_020b4e18(o, 0x25);
+        u16 *q = Unit_GetProperty(o, 0x25);
         if (q != 0) {
             v = q[t->b2];
         }

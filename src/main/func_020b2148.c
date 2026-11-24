@@ -45,7 +45,7 @@ typedef struct { u32 a, b, c; } V3;
 extern const V3 data_0211a9b0;
 extern u32 data_02126000;
 extern const s16 data_02114774[];
-extern s32 func_020b2800(O *o, V3 *v);
+extern s32 UiObj_CallHandler(O *o, V3 *v);
 extern u32 _u32_div_f(u32 a, u32 b);
 
 void func_020b2148(O *o, s32 mode)
@@ -60,7 +60,7 @@ void func_020b2148(O *o, s32 mode)
     }
     if (mode != 0) {
         v.a = 3;
-        func_020b2800(o, &v);
+        UiObj_CallHandler(o, &v);
         if (o->slots[0].on != 0) {
             t = o->slots[0].f2;
             switch (o->f62) {
@@ -89,7 +89,7 @@ void func_020b2148(O *o, s32 mode)
         o->f63 = 0;
     } else {
         v.a = 4;
-        func_020b2800(o, &v);
+        UiObj_CallHandler(o, &v);
         if (o->b2 == 0) goto off;
         if (o->slots[1].on != 0) {
             t = o->slots[1].f2;

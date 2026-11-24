@@ -11,7 +11,7 @@ extern s32 func_020c9e0c(u32 a, void *b, s32 c, s32 d, s32 e, void *f);
 extern s32 func_020c9d98(void *a, s32 b, s32 c);
 extern void func_020c3300(G *g);
 extern void func_020c3554(G *g);
-extern s32 func_020b4e18(u32 a, s32 b);
+extern s32 Unit_GetProperty(u32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 extern void MI_CpuFill8(u8 *a, s32 b, s32 c);
 extern void func_0203a788(u8 *a, u32 b, s32 c, void *d);
@@ -30,7 +30,7 @@ void func_020c35c4(void)
     func_020c9ef4(g)->cnt = func_020c9d98((u8 *)func_020c9ef4(g) + 8, func_020c9ef4(g)->cnt, func_020c9ef4(g)->cnt);
     func_020c3300(g);
     func_020c3554(g);
-    g->h7c = func_020b4e18(g->f0, 0x1f);
+    g->h7c = Unit_GetProperty(g->f0, 0x1f);
     *(void **)(*(u8 **)(Battle_GetContext() + 0xc494) + 0x21c) = func_020c2a00;
     MI_CpuFill8(g->f20, 0, 0x2dc);
     func_0203a788(g->f20, g->f18, 0x1000, func_020c27ec);

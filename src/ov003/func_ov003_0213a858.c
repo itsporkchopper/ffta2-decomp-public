@@ -6,7 +6,7 @@ extern G *gWorldMap;
 extern u8 data_021318e4[];
 extern s32 data_021318a8;
 extern R *func_020cb6c4(void);
-extern s32 func_020d0bf8(u32 a);
+extern s32 SaveData_GetFlag(u32 a);
 extern s32 func_020e8b6c(void);
 
 #pragma opt_strength_reduction off
@@ -14,7 +14,7 @@ void func_ov003_0213a858(u32 a)
 {
     s32 i;
     u32 h = func_020cb6c4()->h2a;
-    if (h != 0 && func_020d0bf8(h) != 0) return;
+    if (h != 0 && SaveData_GetFlag(h) != 0) return;
     i = 0;
     goto cond;
 body:

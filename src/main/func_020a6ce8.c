@@ -3,10 +3,10 @@ typedef struct { u8 p[0x6b8]; u32 f6b8; } G;
 extern G data_02130510;
 extern u8 data_02130bbc[];
 typedef struct { u8 f0, f1, f2, f3, f4; u8 p[0xd]; u8 f12; } O;
-extern void *func_020b4e18(u32 a, u32 b);
+extern void *Unit_GetProperty(u32 a, u32 b);
 extern void MI_CpuCopy8(void *s, void *d, u32 n);
 extern void MI_CpuFill8(void *d, u32 v, u32 n);
-extern O *func_020cb3bc(u32 id);
+extern O *ItemData_GetRecord(u32 id);
 extern s32 func_02048a78(u32 id);
 extern void func_020a6c48(O *o);
 #pragma opt_strength_reduction off
@@ -19,13 +19,13 @@ void func_020a6ce8(u32 a, s32 b)
     if (a == 0) return;
     if (b == 0 && a == data_02130510.f6b8) return;
     data_02130510.f6b8 = a;
-    MI_CpuCopy8(func_020b4e18(a, 0x13), data_02130bbc, 9);
-    q = func_020b4e18(a, 0x25);
+    MI_CpuCopy8(Unit_GetProperty(a, 0x13), data_02130bbc, 9);
+    q = Unit_GetProperty(a, 0x25);
     i = 0;
     goto c1;
 b1:
     {
-        O *o = func_020cb3bc(q[i]);
+        O *o = ItemData_GetRecord(q[i]);
         if (q[i] != 0 && o != 0) {
             u32 f = o->f12;
             if (f >= 1 && f <= 0x27) func_020a6c48(o);
@@ -39,7 +39,7 @@ c1:
     goto c2;
 b2:
     {
-        O *o = func_020cb3bc(q[i]);
+        O *o = ItemData_GetRecord(q[i]);
         if (q[i] != 0 && o != 0 && func_02048a78(q[i]) == 0) {
             if (o->f4 != 0) buf[o->f4] = 1;
         }

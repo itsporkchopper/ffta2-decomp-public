@@ -2,18 +2,18 @@
 
 typedef struct U U;
 
-extern u32 func_020b4e18(U *u, u32 n);
+extern u32 Unit_GetProperty(U *u, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u16 func_020b99cc(U *u, u16 *arr, s32 kind);
 
 static inline BOOL z6(U *u)
 {
-    return func_020b4e18(u, 6) == 0;
+    return Unit_GetProperty(u, 6) == 0;
 }
 
 static inline BOOL tm(U *u, u32 m)
 {
-    return (func_020b4e18(u, 8) & m) != 0;
+    return (Unit_GetProperty(u, 8) & m) != 0;
 }
 
 void func_020b9d28(u16 *out, U *u, u16 *arr)

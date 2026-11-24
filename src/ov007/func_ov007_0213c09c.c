@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020b1cfc(int, int, void *, void *);
+extern void UiObj_Create(int, int, void *, void *);
 extern void func_ov007_0213be30(void);
 
 void func_ov007_0213c09c(u8 a, u8 b)
@@ -10,5 +10,5 @@ void func_ov007_0213c09c(u8 a, u8 b)
     buf[0] = a;
     buf[1] = b;
     s.p = buf;
-    func_020b1cfc(0, 0x1cc, func_ov007_0213be30, &s);
+    UiObj_Create(0, 0x1cc, func_ov007_0213be30, &s);
 }

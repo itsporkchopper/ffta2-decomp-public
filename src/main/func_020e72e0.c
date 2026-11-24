@@ -61,7 +61,7 @@ extern void FileEntry_Close(u32);
 extern void func_020e729c(void *, S *, s32);
 extern void Mem_FreeThunk(void *);
 extern s32 func_02087e5c(void);
-extern void *func_020a370c(void *);
+extern void *UiTexture_FindByName(void *);
 extern u32 func_020a37dc(void *, s32);
 extern void TransferQueue_Push(s32, void *, u32, u32);
 extern s32 func_020836e8(u32, void *);
@@ -71,7 +71,7 @@ extern void func_020a169c(void *, u32, u32, s32);
 extern void func_020e71b0(S *);
 extern s32 Map_IsInitialized(void);
 extern void func_0208fac0(s16 *, s16 *);
-extern Q *func_020a38e8(void *, s32);
+extern Q *UiTexture_GetRect(void *, s32);
 extern void func_0206dfac(u32, s16 *);
 extern void DList_RemoveAndFree(S *, void *);
 
@@ -188,7 +188,7 @@ c3:
     if (i < 3) goto b3;
     a->f8->b8_1 = 1;
     if (func_02087e5c() != 0 && a->f8->b8_0 == 0) {
-        P *pe = func_020a370c(data_0211e288);
+        P *pe = UiTexture_FindByName(data_0211e288);
         pal = func_020a37dc(pe, 0);
         n = *(u16 *)((u8 *)pe + 0x12);
         buf = Mem_AllocSigned(5, n);
@@ -227,8 +227,8 @@ bl:
             u32 w38;
             T *t;
             u32 v;
-            if (a->f8->b8_0 == 0) t = func_020a370c(data_0211e298);
-            else t = func_020a370c(data_0211e2a8);
+            if (a->f8->b8_0 == 0) t = UiTexture_FindByName(data_0211e298);
+            else t = UiTexture_FindByName(data_0211e2a8);
             b10 = t->b10;
             b6 = t->b6;
             b11 = t->b11;
@@ -243,8 +243,8 @@ bl:
             *(vu32 *)0x4000480 = 0x7fff;
             *(vu32 *)0x4000500 = 1;
             *(vu32 *)0x40004ac = v >> (4 - (b6 == 2));
-            if (a->f8->b8_0 == 0) q = func_020a38e8(t, a->f8->f10);
-            else q = func_020a38e8(t, a->f8->f10 - 3);
+            if (a->f8->b8_0 == 0) q = UiTexture_GetRect(t, a->f8->f10);
+            else q = UiTexture_GetRect(t, a->f8->f10 - 3);
         }
         {
             u32 u0;

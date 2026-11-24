@@ -5,9 +5,9 @@ typedef struct { u8 pad[0x7c]; u8 b7c; } O;
 typedef struct { u16 h[8]; } Tab;
 extern const u8 data_0211b604[];
 extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(void *o, void *t);
-extern void func_020b25c8(void *o);
+extern void UiObj_ShowTree(void *o);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 s32 func_020fd828(O *o, M *m)
 {
@@ -19,10 +19,10 @@ s32 func_020fd828(O *o, M *m)
         id = *m->p;
         if (o == 0) p = 0;
         else p = func_020b1084((u8 *)o + 0x24, id, 0, o);
-        func_020b278c(o, p->h4, p->h6, p->h8, p->ha);
+        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         tab = *(Tab *)data_0211b604;
         func_020b2574(o, &tab);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     case 5:
         o->b7c = 4;

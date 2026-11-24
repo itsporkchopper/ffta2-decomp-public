@@ -1,15 +1,15 @@
 #include "types.h"
 #pragma opt_lifetimes off
 
-extern u32 func_020b5424(u32 o, s32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern void *UnitActor_GetUnit();
 extern void func_02090384(void *v, u32 a, u32 b);
 extern s32 func_020428e0(void *r, void *v);
-extern u32 func_020b6140(void *o, u32 k);
+extern u32 Unit_GetDataProperty(void *o, u32 k);
 extern s32 abs(s32 a);
 extern void *Battle_GetContext(void);
 extern u32 func_0205d784(void *a, u32 b, u32 c);
-extern u32 func_020b4e18(void *o, u32 k);
+extern u32 Unit_GetProperty(void *o, u32 k);
 extern s32 func_020621f8(void *a);
 extern s32 func_02062228(void *a, void *b);
 extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, void *r);
@@ -26,7 +26,7 @@ typedef struct {
 
 static inline BOOL bit20(void *t)
 {
-    return (func_020b4e18(t, 8) & 0x20) != 0;
+    return (Unit_GetProperty(t, 8) & 0x20) != 0;
 }
 
 void func_0205dac0(O *self, u8 *buf, s32 x, s32 y, s32 flag)
@@ -41,14 +41,14 @@ void func_0205dac0(O *self, u8 *buf, s32 x, s32 y, s32 flag)
     s32 sp14, sp10, sp0c;
     u8 b2, b3;
 
-    rec = (u8 *)func_020b5424(self->fc, 0x45);
-    sp18 = (u8)func_020b5424((u32)UnitActor_GetUnit(self), 0x30);
+    rec = (u8 *)Unit_GetBattleSlotProperty(self->fc, 0x45);
+    sp18 = (u8)Unit_GetBattleSlotProperty((u32)UnitActor_GetUnit(self), 0x30);
     func_02090384(&cur, x, y);
     sp14 = func_020428e0(rec, &cur);
     r8 = 0;
     r7 = rec[0];
     if (flag != 0) {
-        r7 = func_020b6140(UnitActor_GetUnit(self), 0x5b);
+        r7 = Unit_GetDataProperty(UnitActor_GetUnit(self), 0x5b);
     }
     p = buf;
     goto cond;

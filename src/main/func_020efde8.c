@@ -10,8 +10,8 @@ typedef struct {
     u16 h1e, h20, h22;
 } E;
 extern void MI_CpuFill8(void *, u32, u32);
-extern E *func_020cb3bc(u32);
-extern u32 func_020b4e18(u32, u32);
+extern E *ItemData_GetRecord(u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u32 func_020b7f70(u32, u32);
 extern u32 func_020b82c8(u32, u32);
 extern u8 *func_020bbde8(u32, u32, u32, u32, s32 *, s32 *, u32);
@@ -38,7 +38,7 @@ u32 func_020efde8(u32 a, u32 b, u32 c, u8 *d)
     v30 = 0;
     MI_CpuFill8(d, 0, c * 12);
     if (b < 1 || b > 0x19b) return 0;
-    e = func_020cb3bc(b);
+    e = ItemData_GetRecord(b);
     ids[0] = e->h1e;
     ids[1] = e->h20;
     ids[2] = e->h22;
@@ -60,7 +60,7 @@ body:
     } else {
         if ((id >= 0x336 && id <= 0x352) || (id >= 0x353 && id <= 0x37a)) {
             x10 = vals[i];
-            r11 = func_020b4e18(a, 6) & 0xff;
+            r11 = Unit_GetProperty(a, 6) & 0xff;
         } else {
             t = ids[i];
             r11 = func_020b7f70(t, vals[i]);

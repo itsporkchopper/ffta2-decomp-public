@@ -38,7 +38,7 @@ extern void OS_SendMessage(void *a, void *b, s32 c);
 extern void PXI_SetFifoRecvCallback(s32 a, void *f);
 extern void func_ov013_02136670(void);
 extern void func_ov013_021362c4(void);
-extern G data_ov013_0213f5c0;
+extern G gWirelessDriverState;
 extern u8 data_ov013_0213f5c8[];
 extern u8 data_ov013_0213f5e8[];
 extern E data_ov013_0213f660[];
@@ -49,7 +49,7 @@ s32 func_ov013_02135ddc(u32 *a, u32 b, u32 c)
 {
     u32 s = OS_DisableInterrupts();
     s32 i;
-    if (data_ov013_0213f5c0.flag != 0) {
+    if (gWirelessDriverState.flag != 0) {
         OS_RestoreInterrupts(s);
         return 3;
     }
@@ -72,20 +72,20 @@ s32 func_ov013_02135ddc(u32 *a, u32 b, u32 c)
     }
     DC_InvalidateRange(a, c);
     MI_DmaFill32(b, a, 0, c);
-    data_ov013_0213f5c0.p = (P *)a;
+    gWirelessDriverState.p = (P *)a;
     a[0] = (u32)a + 0x200;
-    data_ov013_0213f5c0.p->f4 = data_ov013_0213f5c0.p->f0 + 0x300;
-    data_ov013_0213f5c0.p->fc = data_ov013_0213f5c0.p->f4 + 0x800;
-    data_ov013_0213f5c0.p->f10 = data_ov013_0213f5c0.p->fc + 0x100;
+    gWirelessDriverState.p->f4 = gWirelessDriverState.p->f0 + 0x300;
+    gWirelessDriverState.p->fc = gWirelessDriverState.p->f4 + 0x800;
+    gWirelessDriverState.p->f10 = gWirelessDriverState.p->fc + 0x100;
     func_ov013_02136670();
-    data_ov013_0213f5c0.p->f14 = b;
-    data_ov013_0213f5c0.p->f14c = 0;
-    data_ov013_0213f5c0.p->f150 = 0;
+    gWirelessDriverState.p->f14 = b;
+    gWirelessDriverState.p->f14c = 0;
+    gWirelessDriverState.p->f150 = 0;
     i = 0;
     goto c1;
 b1:
-    data_ov013_0213f5c0.p->fcc[i] = 0;
-    data_ov013_0213f5c0.p->f10c[i] = 0;
+    gWirelessDriverState.p->fcc[i] = 0;
+    gWirelessDriverState.p->f10c[i] = 0;
     i++;
 c1:
     if (i < 16) goto b1;
@@ -100,7 +100,7 @@ b2:
 c2:
     if (i < 10) goto b2;
     PXI_SetFifoRecvCallback(10, func_ov013_021362c4);
-    data_ov013_0213f5c0.flag = 1;
+    gWirelessDriverState.flag = 1;
     OS_RestoreInterrupts(s);
     return 0;
 }

@@ -6,22 +6,22 @@ typedef struct {
     u16 fc;
 } U;
 
-extern u32 func_020b4e18(U *u, u32 n);
+extern u32 Unit_GetProperty(U *u, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern U *func_020bd280(void);
 extern U *func_020bca94(void);
-extern U *func_020b5278(U *q, u32 n);
+extern U *BattleSlot_GetProperty(U *q, u32 n);
 extern s32 func_020b95c0(U *a, U *b);
 extern u16 func_020b92f4(U *u);
 
 static inline BOOL z6(U *u)
 {
-    return func_020b4e18(u, 6) == 0;
+    return Unit_GetProperty(u, 6) == 0;
 }
 
 static inline BOOL nz4(U *u)
 {
-    return func_020b4e18(u, 4) != 0;
+    return Unit_GetProperty(u, 4) != 0;
 }
 
 void func_020b96c0(U *u, s32 flag)
@@ -51,7 +51,7 @@ b1:
     if (r == 1) {
         found = 1;
     } else if (r == 0) {
-        buf[cnt] = func_020b4e18(p, 9);
+        buf[cnt] = Unit_GetProperty(p, 9);
         cnt++;
     }
     i++;
@@ -63,12 +63,12 @@ c1:
         i = 0;
         goto c2;
     b2:
-        pp = func_020b5278((U *)q, 0x4a);
+        pp = BattleSlot_GetProperty((U *)q, 0x4a);
         r = func_020b95c0(u, pp);
         if (r == 1) {
             found = 1;
         } else if (r == 0) {
-            buf[cnt] = func_020b4e18(pp, 9);
+            buf[cnt] = Unit_GetProperty(pp, 9);
             cnt++;
         }
         i++;

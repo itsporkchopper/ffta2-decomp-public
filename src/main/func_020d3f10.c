@@ -60,7 +60,7 @@ extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void LineStepper_Init(void *p, s16 a, s16 b, s16 c, s16 d);
-extern Sp *func_020a38e8(void *, u32);
+extern Sp *UiTexture_GetRect(void *, u32);
 
 u32 func_020d3f10(S *s, void *rd)
 {
@@ -161,7 +161,7 @@ u32 func_020d3f10(S *s, void *rd)
         e->b1 = ((u8 *)c.h)[1];
         e->b2 = ((u8 *)c.h)[0];
         if (s->p70 != 0) {
-            sp = func_020a38e8(s->p70, e->b2);
+            sp = UiTexture_GetRect(s->p70, e->b2);
         }
         if (sp == 0) {
             break;

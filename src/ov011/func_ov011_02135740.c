@@ -42,9 +42,9 @@ extern s32 func_ov011_02135680(Self *);
 extern void func_ov011_02134638(Self *);
 extern void func_020e10c8(void);
 extern void func_020e02b8(s32);
-extern void *func_020b4e18(u32 *, s32);
+extern void *Unit_GetProperty(u32 *, s32);
 extern void func_02091a9c(void *);
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern u32 func_0210a768(void *, s32);
 extern void func_020e639c(void);
 extern void func_0210aa58(void);
@@ -96,7 +96,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         idx = msg[2];
         if (idx == 5) {
             if (!e->f90) {
-                func_02091a9c(func_020b4e18(*self->q->p6c, 9));
+                func_02091a9c(Unit_GetProperty(*self->q->p6c, 9));
                 if (self->o != 0) {
                     self->o->bba = 0xb;
                 }
@@ -105,7 +105,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
             }
             return 1;
         }
-        if (func_0210a768(func_ov011_021345dc(self), (u8)idx) < 1) {
+        if (func_0210a768(PartyMenu_GetSelectedEntry(self), (u8)idx) < 1) {
             return 1;
         }
         self->q->w5f8 = 0;

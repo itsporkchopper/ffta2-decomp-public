@@ -8,8 +8,8 @@ extern void func_ov012_02133c30(void);
 extern void func_ov012_02133e14(void);
 extern void func_ov012_02133f0c(void);
 extern void MI_CpuFill8(void *, u32, u32);
-extern u32 func_020b1cfc(s32, s32, void *, void *);
-extern void func_020b25c8(u32);
+extern u32 UiObj_Create(s32, s32, void *, void *);
+extern void UiObj_ShowTree(u32);
 
 void func_ov012_021332dc(u32 *self) {
     B b;
@@ -22,26 +22,26 @@ void func_ov012_021332dc(u32 *self) {
     a.k = 1;
     a.f4 = 0;
     a.f8 = -1;
-    self[1] = func_020b1cfc(0, 0x88, func_ov012_02133b28, &b);
+    self[1] = UiObj_Create(0, 0x88, func_ov012_02133b28, &b);
     a.k = 2;
     a.f8 = -1;
-    self[2] = func_020b1cfc(0, 0x88, func_ov012_02133c30, &b);
+    self[2] = UiObj_Create(0, 0x88, func_ov012_02133c30, &b);
     a.k = 3;
     a.f4 = 0;
     a.f8 = -1;
-    self[3] = func_020b1cfc(0, 0x88, func_ov012_02133b28, &b);
+    self[3] = UiObj_Create(0, 0x88, func_ov012_02133b28, &b);
     a.k = 4;
     a.fc = 0;
     a.f10 = func_ov012_02133e14;
     a.f4 = -1;
     a.f8 = -1;
-    self[4] = func_020b1cfc(0, 0x1c8, func_ov012_02133f0c, &b);
+    self[4] = UiObj_Create(0, 0x1c8, func_ov012_02133f0c, &b);
     a.k = 6;
     a.f4 = 0;
     a.f8 = 0xc;
-    self[6] = func_020b1cfc(0, 0x88, func_ov012_02133b28, &b);
-    func_020b25c8(self[1]);
-    func_020b25c8(self[2]);
-    func_020b25c8(self[3]);
-    func_020b25c8(self[4]);
+    self[6] = UiObj_Create(0, 0x88, func_ov012_02133b28, &b);
+    UiObj_ShowTree(self[1]);
+    UiObj_ShowTree(self[2]);
+    UiObj_ShowTree(self[3]);
+    UiObj_ShowTree(self[4]);
 }

@@ -15,7 +15,7 @@ extern u32 _fmul(u32 a, u32 b);
 extern u32 _fadd(u32 a, u32 b);
 extern u32 _fdiv(u32 a, u32 b);
 extern u32 _ffixu(u32 a);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u16 func_ov007_0213300c(u8 *a, u32 b);
 extern s32 func_ov007_021334e8(u32 a, u32 id, s32 flag);
 extern u32 data_ov007_02142244[];
@@ -73,7 +73,7 @@ body:
         if (t < 0) {
             t = -t;
         }
-        k = func_020b4e18(*(u32 *)r, 0x10);
+        k = Unit_GetProperty(*(u32 *)r, 0x10);
         t -= k / 2;
         if (t < 0) {
             t = 0;

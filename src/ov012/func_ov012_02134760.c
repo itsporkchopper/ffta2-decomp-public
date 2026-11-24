@@ -7,7 +7,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
-extern s32 func_020b2800(u32, M *);
+extern s32 UiObj_CallHandler(u32, M *);
 extern void func_020b472c(u32, u32, u32, u32, u32);
 
 void func_ov012_02134760(O *o) {
@@ -23,14 +23,14 @@ void func_ov012_02134760(O *o) {
             m.k = 0x14;
             m.v = 0x20000;
             m.p = o->f8c | (o->f90 << 16);
-            if (func_020b2800(o->fa0, &m) != 0) return;
+            if (UiObj_CallHandler(o->fa0, &m) != 0) return;
         }
     } else if (o->f90 == o->f88 - 1) {
         if (b & 0x10) {
             m.k = 0x14;
             m.v = 0x30000;
             m.p = o->f8c | (o->f90 << 16);
-            if (func_020b2800(o->fa0, &m) != 0) return;
+            if (UiObj_CallHandler(o->fa0, &m) != 0) return;
         }
     }
     if (o->f8c == 0) {
@@ -38,14 +38,14 @@ void func_ov012_02134760(O *o) {
             m.k = 0x14;
             m.v = 0;
             m.p = o->f8c | (o->f90 << 16);
-            if (func_020b2800(o->fa0, &m) != 0) return;
+            if (UiObj_CallHandler(o->fa0, &m) != 0) return;
         }
     } else if (o->f8c == o->f87 - 1) {
         if (b & 0x80) {
             m.k = 0x14;
             m.v = 0x10000;
             m.p = o->f8c | (o->f90 << 16);
-            if (func_020b2800(o->fa0, &m) != 0) return;
+            if (UiObj_CallHandler(o->fa0, &m) != 0) return;
         }
     }
     p = o->f9c;

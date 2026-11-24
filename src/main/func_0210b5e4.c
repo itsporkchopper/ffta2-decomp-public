@@ -40,10 +40,10 @@ typedef struct { Row r[4]; } Tab;
 extern const Tab data_0211b868;
 
 extern R *func_020cb444(u32 a);
-extern E *func_020b1888(void *p, u32 id);
+extern E *UiElement_FindById(void *p, u32 id);
 extern u32 func_020a51d4(void *a, u32 b);
 extern void func_020b0dd4(void *p, s32 a, void *b, s32 c);
-extern void func_020b0b7c(void *p, s32 v);
+extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void func_020b020c(void *p, u32 v, u32 z);
 extern s32 func_020f151c(u32 id);
 extern void func_020afc78(void *p, s32 a, s32 b);
@@ -67,7 +67,7 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
     p = func_020cb444(id);
     if (p == 0) return z;
     if (fl & 1) a = 1;
-    func_020b1888(sub, 0x2c)->b22 = (fl & 2) != 0;
+    UiElement_FindById(sub, 0x2c)->b22 = (fl & 2) != 0;
     if (o->f1e8 == 0) {
         i1 = 0;
     } else {
@@ -75,20 +75,20 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
     }
     addr = o->f1e4 + ((idx - i1) << 7);
     r = func_020a51d4(addr, id) & 0xff;
-    e = func_020b1888(sub, 0x10);
+    e = UiElement_FindById(sub, 0x10);
     func_020b0dd4(e, 0, addr, 0x80);
-    func_020b0b7c(e, r);
-    e = func_020b1888(sub, 4);
+    UiImage_SetPaletteIndex(e, r);
+    e = UiElement_FindById(sub, 4);
     func_020b020c(e, (u16)(id + 0x2af8), 0);
     e->b27 = a;
     r = func_020f151c(id);
-    func_020afc78(func_020b1888(sub, 5), 0, r);
+    func_020afc78(UiElement_FindById(sub, 5), 0, r);
     k = (s32)p->b5 >= 2 ? (s32)p->b5 - 2 : 0;
-    e = func_020b1888(sub, 9);
+    e = UiElement_FindById(sub, 9);
     e->b22 = t.r[k].a;
-    e = func_020b1888(sub, 10);
+    e = UiElement_FindById(sub, 10);
     e->b22 = t.r[k].b;
-    e = func_020b1888(sub, 11);
+    e = UiElement_FindById(sub, 11);
     e->b22 = t.r[k].c;
     if (o->f1e8 == 0) {
         i2 = 0;
@@ -96,13 +96,13 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
         i2 = o->f1e8->h9e * (o->f1e8->ha6 + o->f1e8->ha4) + (o->f1e8->ha8 + o->f1e8->ha2);
     }
     if (idx == i2) z = 1;
-    e = func_020b1888(sub, 0xd);
+    e = UiElement_FindById(sub, 0xd);
     { u32 f; switch (z) { default: f = 0; break; case 0: f = 1; } e->b22 = f; }
-    func_020b1888(sub, 0xe)->b22 = z;
-    func_020b1888(sub, 1)->b22 = z;
-    func_020b1888(sub, 2)->b22 = z;
-    func_020b1888(sub, 3)->b22 = z;
-    func_020afb64(func_020b1888(sub, 0x11), 0);
-    func_020afb64(func_020b1888(sub, 0x17), 0);
+    UiElement_FindById(sub, 0xe)->b22 = z;
+    UiElement_FindById(sub, 1)->b22 = z;
+    UiElement_FindById(sub, 2)->b22 = z;
+    UiElement_FindById(sub, 3)->b22 = z;
+    func_020afb64(UiElement_FindById(sub, 0x11), 0);
+    func_020afb64(UiElement_FindById(sub, 0x17), 0);
     return 1;
 }

@@ -6,7 +6,7 @@ extern u8 gAuction[];
 extern Blk data_ov004_0213dd8c;
 extern void func_020ca704(void *);
 extern void func_020ca730(void *, void *, s32);
-extern void func_020ca9bc(void *);
+extern void HitRects_Register(void *);
 
 void func_ov004_0213d1d0(void)
 {
@@ -20,5 +20,5 @@ b:
     i++;
 c:
     if (i < 6) goto b;
-    func_020ca9bc(*(u8 **)(gAuction + 8) + 0x1ac + 0x8c00);
+    HitRects_Register(*(u8 **)(gAuction + 8) + 0x1ac + 0x8c00);
 }

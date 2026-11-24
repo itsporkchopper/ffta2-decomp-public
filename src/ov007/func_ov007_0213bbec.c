@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void MI_CpuFill8(void *, int, int);
-extern void func_020b1cfc(int, int, void *, void *);
+extern void UiObj_Create(int, int, void *, void *);
 extern void func_ov007_0213b45c(void);
 
 typedef struct {
@@ -26,5 +26,5 @@ void func_ov007_0213bbec(u16 a, u8 b)
     m.f4 = a;
     m.f11 = b;
     w.p = &m;
-    func_020b1cfc(0, 0x408, func_ov007_0213b45c, &w);
+    UiObj_Create(0, 0x408, func_ov007_0213b45c, &w);
 }

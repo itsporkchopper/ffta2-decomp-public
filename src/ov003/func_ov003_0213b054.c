@@ -18,7 +18,7 @@ extern void func_020e8948(s32 a, u32 b);
 extern u32 func_020e89b4(u32 a);
 extern s32 func_020e8a70(u32 a);
 extern s32 func_020e88e8(u32 a);
-extern void func_020d0c20(u32 a, u32 b);
+extern void SaveData_SetFlag(u32 a, u32 b);
 
 void func_ov003_0213b054(void)
 {
@@ -142,9 +142,9 @@ c1:
         if (func_020e88e8(0xc) == 0x20) t = 1;
         if (func_020e88e8(0xe) == 0x20) t = 1;
         if (t != 0) {
-            func_020d0c20(0x6df, 1);
-            func_020d0c20(0x799, 1);
-            func_020d0c20(0x79a, 1);
+            SaveData_SetFlag(0x6df, 1);
+            SaveData_SetFlag(0x799, 1);
+            SaveData_SetFlag(0x79a, 1);
         }
     }
     if (func_020e8a70(func_020e89b4(0x11)) == 0) {
@@ -153,9 +153,9 @@ c1:
         if (func_020e88e8(0x12) == 0x20) t = 1;
         if (func_020e88e8(0x13) == 0x20) t = 1;
         if (t != 0) {
-            func_020d0c20(0x6df, 1);
-            func_020d0c20(0x799, 1);
-            func_020d0c20(0x79a, 1);
+            SaveData_SetFlag(0x6df, 1);
+            SaveData_SetFlag(0x799, 1);
+            SaveData_SetFlag(0x79a, 1);
         }
     }
     j = 0;

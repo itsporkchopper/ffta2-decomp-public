@@ -25,7 +25,7 @@ typedef struct { u8 pad[0x70]; T *t[0x1c]; } Tab;
 
 extern const V3 data_0211a9d4;
 extern Tab data_02130fc8;
-extern s32 func_020b2800(T *t, void *v);
+extern s32 UiObj_CallHandler(T *t, void *v);
 extern T *func_020b1d90(T *t, T **out);
 extern void func_020b1f68(T *t);
 extern void func_020b15b0(void *p);
@@ -48,7 +48,7 @@ body:
         goto next;
     }
     if (o->g7 == 0 && o->f6b == a) {
-        func_020b2800(o, &v);
+        UiObj_CallHandler(o, &v);
         if (o->h0 != 0 && o->h2 != 0) {
             func_020b15b0((u8 *)o + 0x24);
         }
@@ -59,7 +59,7 @@ body:
         if (o == 0) break;
         if (n == 0) continue;
         if (n->g7 == 0 && n->f6b == a) {
-            func_020b2800(n, &v);
+            UiObj_CallHandler(n, &v);
             if (n->h0 != 0 && n->h2 != 0) {
                 func_020b15b0((u8 *)n + 0x24);
             }

@@ -9,7 +9,7 @@ extern void func_02041e10(void);
 extern void func_0201eb38(void);
 extern s32 func_020da914(u8 *, s32);
 extern s32 func_0210ce84(void);
-extern void func_020d0c20(s32, s32);
+extern void SaveData_SetFlag(s32, s32);
 extern void func_0210cec4(s32);
 extern void func_0201f558(s32);
 extern s32 func_0210dca4(u8 *);
@@ -34,8 +34,8 @@ void func_021129c8(u8 *o)
     case 0:
         r = func_020da914(o, data_02132e50.f1);
         if (func_0210ce84() != 0) {
-            func_020d0c20(0x37, 1);
-            func_020d0c20(0x74a, 1);
+            SaveData_SetFlag(0x37, 1);
+            SaveData_SetFlag(0x74a, 1);
         }
         break;
     case 1:

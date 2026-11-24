@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 pad[0xa]; u16 h : 1; u16 b1 : 1; } O;
 extern O *func_020bd280(void);
-extern u32 func_020b4e18(O *o, u32 m);
+extern u32 Unit_GetProperty(O *o, u32 m);
 static inline BOOL z(O *o) {
-    return func_020b4e18(o, 6) == 0;
+    return Unit_GetProperty(o, 6) == 0;
 }
 static inline BOOL has(O *o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 void func_020bc948(void) {
     O *o = func_020bd280();

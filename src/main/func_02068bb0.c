@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_01ff9218(void *, const void *, ...);
 extern void *func_020bca88(void);
-extern u32 func_020b5424(void *, u32);
+extern u32 Unit_GetBattleSlotProperty(void *, u32);
 extern const u8 data_0211c4f4[];
 s32 func_02068bb0(u8 *self)
 {
@@ -15,8 +15,8 @@ s32 func_02068bb0(u8 *self)
     goto cond;
 body:
     if (tab[i] != 0 && tab[i] != s4) {
-        if (sc == func_020b5424(tab[i], 0x2e)) {
-            if (s8 == func_020b5424(tab[i], 0x2f)) {
+        if (sc == Unit_GetBattleSlotProperty(tab[i], 0x2e)) {
+            if (s8 == Unit_GetBattleSlotProperty(tab[i], 0x2f)) {
                 *(void **)(self + 0x208) = tab[i];
                 goto end;
             }

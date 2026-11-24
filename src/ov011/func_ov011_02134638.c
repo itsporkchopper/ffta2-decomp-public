@@ -9,19 +9,19 @@ typedef struct {
     u8 b1fc;
 } Self;
 
-extern void func_020b48f4(void *, s32);
-extern void func_020b2658(void *);
+extern void UiObj_SetHitTestEnabled(void *, s32);
+extern void UiObj_HideTree(void *);
 
 void func_ov011_02134638(Self *self) {
     s32 i;
-    func_020b48f4(self->o, 0);
+    UiObj_SetHitTestEnabled(self->o, 0);
     self->b1fc = 0;
-    func_020b2658(self);
+    UiObj_HideTree(self);
     i = 0;
     goto cond;
 body:
     if (self->c[i] != 0) {
-        func_020b2658(self->c[i]);
+        UiObj_HideTree(self->c[i]);
     }
     i++;
 cond:

@@ -12,13 +12,13 @@ typedef struct {
 } A;
 
 extern G *data_ov008_02139d10;
-extern u32 func_020b1cfc();
+extern u32 UiObj_Create();
 extern void Msg_LoadGroup();
 extern s32 MsgGroup_GetLoadState();
 extern s32 func_020a3ef4();
 extern s32 func_0211196c();
 extern s32 func_0211195c();
-extern void func_020b25c8();
+extern void UiObj_ShowTree();
 extern s32 func_020b204c();
 extern void MsgGroup_Unload();
 extern void Task_Kill();
@@ -30,7 +30,7 @@ void func_ov008_02139948(A *a)
     switch (a->state) {
     case 0:
         if (g->f10 == 0) {
-            g->f10 = func_020b1cfc(0, 0x1dc, func_ov008_02139680, 0);
+            g->f10 = UiObj_Create(0, 0x1dc, func_ov008_02139680, 0);
         }
         Msg_LoadGroup(5, 0x1f, 1);
         a->state = 1;
@@ -40,7 +40,7 @@ void func_ov008_02139948(A *a)
         if (func_020a3ef4() == 0) return;
         if (func_0211196c() == 0) return;
         if (func_0211195c() == 0) return;
-        func_020b25c8(g->f10);
+        UiObj_ShowTree(g->f10);
         a->state = 2;
         break;
     case 2:

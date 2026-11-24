@@ -24,13 +24,13 @@ typedef struct { u8 pad[0x1a]; u8 b1a; } T;
 extern Q *func_020cbac8(void);
 extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void func_020963e8(L *l, Q *q);
-extern s32 func_020b59a8(s32 a, s32 b, s32 c);
+extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 extern u32 func_020b8c88(u32 a);
 extern u32 func_020b8d64(u32 a, u32 b);
 extern s32 func_02093ea4(L *l);
 extern void func_02096098(s32 p, Q *q);
 extern void func_02096210(s32 p, Q *q, s32 n);
-extern u8 *func_020b4e18(s32 p, s32 k);
+extern u8 *Unit_GetProperty(s32 p, s32 k);
 extern u8 *Battle_GetContext(void);
 extern void func_02059a0c(u8 *a, s32 p);
 extern void func_0206d858(s32 p, s32 k);
@@ -38,7 +38,7 @@ extern s32 func_020ba924(L *l);
 
 static inline BOOL chk(s32 p, u32 m)
 {
-    return ((u32)func_020b4e18(p, 8) & m) != 0;
+    return ((u32)Unit_GetProperty(p, 8) & m) != 0;
 }
 
 s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
@@ -71,7 +71,7 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
     l.b1d = d;
     l.b1e = e;
     l.b1f = q->f1 ? 2 : 1;
-    if (func_020b59a8(0, lp->b1, 0x8c) != 0) {
+    if (UnitData_GetProperty(0, lp->b1, 0x8c) != 0) {
         l.b1f = 4;
     }
     lp->he = q->f0 ? 2 : 0;
@@ -106,7 +106,7 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
     }
     if (fl != 0) {
         func_0206d858(p, 0);
-        t = (T *)func_020b4e18(p, 1);
+        t = (T *)Unit_GetProperty(p, 1);
         if ((b & 0x40) != 0 && t != 0) {
             t->b1a |= 1;
         }

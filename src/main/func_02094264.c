@@ -1,11 +1,11 @@
 #include "types.h"
 extern u8 *func_020bca94(void);
-extern u32 func_020b5278();
-extern u32 func_020b4e18(u32, u32);
-extern u32 func_020b5980();
+extern u32 BattleSlot_GetProperty();
+extern u32 Unit_GetProperty(u32, u32);
+extern u32 Unit_TestFlagSafe();
 extern void func_0209420c();
-static inline BOOL z6(u32 a) { return func_020b4e18(a, 6) == 0; }
-static inline BOOL m8(u32 a, u32 m) { return (func_020b4e18(a, 8) & m) != 0; }
+static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
+static inline BOOL m8(u32 a, u32 m) { return (Unit_GetProperty(a, 8) & m) != 0; }
 void func_02094264(u32 a)
 {
     u8 *p;
@@ -18,9 +18,9 @@ void func_02094264(u32 a)
     i = 0;
     goto cond;
 body:
-    h = func_020b5278(p, 0x4a);
+    h = BattleSlot_GetProperty(p, 0x4a);
     if (!z6(h)) {
-        if (func_020b5980(h, 1) == 0) {
+        if (Unit_TestFlagSafe(h, 1) == 0) {
             fl = 0;
             switch (a) {
             case 1:

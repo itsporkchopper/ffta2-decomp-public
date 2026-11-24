@@ -7,14 +7,14 @@ extern const char data_0211aff8[];
 extern char abs_00000172[];
 extern void func_020e52fc(O *);
 extern void MI_CpuCopy8(s32, void *, s32);
-extern void func_020d0c20(u16, s32);
-extern void func_020d0c78(s32, s32);
+extern void SaveData_SetFlag(u16, s32);
+extern void SaveData_SetByteVariable(s32, s32);
 extern s32 func_020e501c(const char *, s32, O *);
 extern void func_020db480(O *);
 extern s32 func_020e55f8(O *);
-extern void func_020e50b8(s32);
+extern void ResourceLoad_RequestDestroy(s32);
 extern s32 func_020e50ec(s32);
-extern void func_020b26d8(O *);
+extern void UiObj_RequestDestroy(O *);
 extern s32 Stub_ReturnZero(O *, s32);
 
 s32 func_020db730(O *self, Msg *m)
@@ -26,8 +26,8 @@ s32 func_020db730(O *self, Msg *m)
         MI_CpuCopy8(m->f4, (u8 *)self + 0xb8, 8);
         self->fb0 = m->f8;
         if (self->fb0 == 0) {
-            func_020d0c20(self->fb8 + 0x654, 1);
-            func_020d0c78((s32)abs_00000172, (u8)self->fb8);
+            SaveData_SetFlag(self->fb8 + 0x654, 1);
+            SaveData_SetByteVariable((s32)abs_00000172, (u8)self->fb8);
         }
         self->fb4 = func_020e501c(data_0211aff8, 3, self);
         data_02131644.f3c = self;
@@ -38,10 +38,10 @@ s32 func_020db730(O *self, Msg *m)
             self->st = 1;
         } else {
             if (self->fb4 != 0) {
-                func_020e50b8(self->fb4);
+                ResourceLoad_RequestDestroy(self->fb4);
                 self->fb4 = 0;
             }
-            func_020b26d8(self);
+            UiObj_RequestDestroy(self);
             self->st = 3;
         }
         break;
@@ -54,7 +54,7 @@ s32 func_020db730(O *self, Msg *m)
                 if (self->fb4 != 0) {
                     self->st = 2;
                 } else {
-                    func_020b26d8(self);
+                    UiObj_RequestDestroy(self);
                     self->st = 3;
                 }
             }

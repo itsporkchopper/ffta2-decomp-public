@@ -28,7 +28,7 @@ extern void func_020e8964(CB *, s32);
 extern void func_020e0b90(s32);
 extern void func_02027e44(s32);
 extern void func_0204c884(s32);
-extern void func_020b26d8(s32);
+extern void UiObj_RequestDestroy(s32);
 extern s32 func_020b204c(s32);
 extern void func_020e0f6c(void);
 extern void func_0201ddf8(CB *, s32);
@@ -67,9 +67,9 @@ body:
 cond:
     if (i < 4) goto body;
     if (data_ov006_02136200->sfc != -1) func_0204c884(data_ov006_02136200->sfc);
-    func_020b26d8(data_ov006_02136200->f20);
-    func_020b26d8(data_ov006_02136200->f24);
-    func_020b26d8(data_ov006_02136200->f110);
+    UiObj_RequestDestroy(data_ov006_02136200->f20);
+    UiObj_RequestDestroy(data_ov006_02136200->f24);
+    UiObj_RequestDestroy(data_ov006_02136200->f110);
     h = data_ov006_02136200->f20;
   w0:
     if (func_020b204c(h) == 0) { a->f(1); goto w0; }

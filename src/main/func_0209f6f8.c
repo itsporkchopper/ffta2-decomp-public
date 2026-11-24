@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *func_02094160(s32 a);
-extern s32 func_020b4e18(u8 *p, s32 a);
+extern s32 Unit_GetProperty(u8 *p, s32 a);
 extern s32 func_020b81f0(u32 a, u32 b, u32 c);
 extern void func_020b84ac(u8 *p, u32 a, u32 b, u32 c);
 s32 func_0209f6f8(u8 *self, u8 *cmd) {
@@ -15,8 +15,8 @@ s32 func_0209f6f8(u8 *self, u8 *cmd) {
         kind = 2;
     }
     if (kind == 0) {
-        s32 a = func_020b4e18(p, 5);
-        s32 b = func_020b4e18(p, 4);
+        s32 a = Unit_GetProperty(p, 5);
+        s32 b = Unit_GetProperty(p, 4);
         v = func_020b81f0(a & 0xff, b & 0xff, id);
         if (v == 0xff) return 0x10;
     }

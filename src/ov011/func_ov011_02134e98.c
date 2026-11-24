@@ -43,8 +43,8 @@ typedef struct {
     s32 f11 : 1;
 } Self;
 
-extern void *func_ov011_021345dc(Self *);
-extern u16 *func_020b4e18(void *, s32);
+extern void *PartyMenu_GetSelectedEntry(Self *);
+extern u16 *Unit_GetProperty(void *, s32);
 extern void *Msg_GetString(s32, s32, s32);
 extern u32 func_020a51d4(void *, u16);
 extern void func_020b1834(void *);
@@ -57,7 +57,7 @@ s32 func_ov011_02134e98(Self *self) {
     s32 i;
     s32 cnt;
     s32 id;
-    tbl = func_020b4e18(func_ov011_021345dc(self), 0x25);
+    tbl = Unit_GetProperty(PartyMenu_GetSelectedEntry(self), 0x25);
     e = self->e218;
     if (self->q->hec == 0x14 || self->q->hec == 3) {
         cnt = 6;

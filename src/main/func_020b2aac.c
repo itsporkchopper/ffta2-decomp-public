@@ -22,7 +22,7 @@ typedef struct { u8 pad[0x70]; T *t[0x1c]; } Tab;
 
 extern const V3 data_0211a9e0;
 extern Tab data_02130fc8;
-extern s32 func_020b2800(T *t, void *v);
+extern s32 UiObj_CallHandler(T *t, void *v);
 extern T *func_020b1d90(T *t, T **out);
 
 #pragma opt_strength_reduction off
@@ -40,7 +40,7 @@ body:
     if (o->f4 != 0) return;
     if (o->f62 != 3) goto next;
     if (o->g7 == 0 && o->f6b == a) {
-        func_020b2800(o, &v);
+        UiObj_CallHandler(o, &v);
     }
     if (o->f18 == 0) goto next;
     for (;;) {
@@ -48,7 +48,7 @@ body:
         if (o == 0) break;
         if (n == 0) continue;
         if (n->g7 == 0 && n->f6b == a) {
-            func_020b2800(n, &v);
+            UiObj_CallHandler(n, &v);
         }
     }
 next:

@@ -32,28 +32,28 @@ extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
 extern u32 func_ov007_02135614(void);
 extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern O *func_020b1888(void *a, u32 b);
+extern O *UiElement_FindById(void *a, u32 b);
 extern void func_020afb64(O *o, u8 a);
 extern u32 func_ov000_01ffcf68(void);
 extern void func_020e6550(O *o, u32 a, u32 b);
 extern void func_ov007_0213916c(A *a, u32 b, u32 c);
 extern void func_ov007_021391fc(A *a);
-extern void func_020b278c(A *a, s32 b, s32 c, u32 d, u32 e);
+extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
 extern void func_020b2574(A *a, B *b);
 extern void func_020b27c4(A *a, u32 b);
-extern void func_020b25c8(A *a);
-extern void func_020b2658(A *a);
+extern void UiObj_ShowTree(A *a);
+extern void UiObj_HideTree(A *a);
 extern void func_020afd68(O *o);
 extern void func_020b2910(A *a);
 extern void func_020b293c(A *a);
-extern void func_020b1fdc(A *a);
+extern void UiObj_Destroy(A *a);
 extern u32 Stub_ReturnZero(A *a, u32 b);
 extern u8 data_ov007_02142970[];
 extern u16 data_ov007_0214260e[];
 extern u8 data_ov007_02142784[];
 extern B data_ov007_02142612;
 
-#define G(id) func_020b1888((u8 *)a + 0x24, id)
+#define G(id) UiElement_FindById((u8 *)a + 0x24, id)
 
 #pragma opt_strength_reduction off
 u32 func_ov007_0213921c(A *a, u32 *m)
@@ -107,7 +107,7 @@ cnd:
         *(u32 *)((u8 *)a + 0x80) = 0;
         func_ov007_0213916c(a, d[0], *(u16 *)(d + 2));
         func_ov007_021391fc(a);
-        func_020b278c(a, t->s4, t->s6, t->u8, t->ua);
+        UiObj_SetRect(a, t->s4, t->s6, t->u8, t->ua);
         buf = data_ov007_02142612;
         func_020b2574(a, &buf);
         if (data_ov007_02142970[0] != 2) {
@@ -115,7 +115,7 @@ cnd:
         } else {
             func_020b27c4(a, 0x65);
         }
-        func_020b25c8(a);
+        UiObj_ShowTree(a);
         break;
     }
     case 5:
@@ -123,7 +123,7 @@ cnd:
         break;
     case 8:
         if (a->b1) {
-            func_020b2658(a);
+            UiObj_HideTree(a);
             a->b1 = 0;
         }
         break;
@@ -142,7 +142,7 @@ cnd:
     case 6:
         a->b3 = 1;
         if (a->b4) {
-            func_020b1fdc(a);
+            UiObj_Destroy(a);
         }
         break;
     default:

@@ -22,7 +22,7 @@ typedef struct {
 
 extern void func_ov011_021346bc(void *, u32);
 extern void func_020ca704(void *);
-extern u32 *func_020b1888(void *, u32);
+extern u32 *UiElement_FindById(void *, u32);
 extern void func_ov011_0213a9d4(void *, s32, u32);
 extern s32 func_ov011_02138e4c(void *);
 
@@ -37,22 +37,22 @@ s32 func_ov011_0213a7f4(Obj *o)
     st = o->st;
     func_020ca704((u8 *)st + 0x40);
     q = st->q;
-    st->p[0] = func_020b1888(o->f24, 8);
-    st->q[0] = func_020b1888(o->f24, 9);
-    st->p[1] = func_020b1888(o->f24, 0xb);
-    q[1] = func_020b1888(o->f24, 0xc);
-    st->p[2] = func_020b1888(o->f24, 0xe);
-    q[2] = func_020b1888(o->f24, 0xf);
-    st->p[3] = func_020b1888(o->f24, 0x11);
-    q[3] = func_020b1888(o->f24, 0x12);
-    st->p[4] = func_020b1888(o->f24, 0x14);
-    q[4] = func_020b1888(o->f24, 0x15);
-    st->p[5] = func_020b1888(o->f24, 0x17);
-    q[5] = func_020b1888(o->f24, 0x18);
-    st->p[6] = func_020b1888(o->f24, 0x1a);
-    q[6] = func_020b1888(o->f24, 0x1b);
-    st->p[7] = func_020b1888(o->f24, 0x1d);
-    q[7] = func_020b1888(o->f24, 0x1e);
+    st->p[0] = UiElement_FindById(o->f24, 8);
+    st->q[0] = UiElement_FindById(o->f24, 9);
+    st->p[1] = UiElement_FindById(o->f24, 0xb);
+    q[1] = UiElement_FindById(o->f24, 0xc);
+    st->p[2] = UiElement_FindById(o->f24, 0xe);
+    q[2] = UiElement_FindById(o->f24, 0xf);
+    st->p[3] = UiElement_FindById(o->f24, 0x11);
+    q[3] = UiElement_FindById(o->f24, 0x12);
+    st->p[4] = UiElement_FindById(o->f24, 0x14);
+    q[4] = UiElement_FindById(o->f24, 0x15);
+    st->p[5] = UiElement_FindById(o->f24, 0x17);
+    q[5] = UiElement_FindById(o->f24, 0x18);
+    st->p[6] = UiElement_FindById(o->f24, 0x1a);
+    q[6] = UiElement_FindById(o->f24, 0x1b);
+    st->p[7] = UiElement_FindById(o->f24, 0x1d);
+    q[7] = UiElement_FindById(o->f24, 0x1e);
     st2 = o->f1d4->st;
     i = 0;
     goto cond;
@@ -64,14 +64,14 @@ cond:
     if (i < st2->n) goto body;
     func_ov011_0213a9d4(o, st2->bank, 1);
     if (func_ov011_02138e4c(o->f1d4) <= 1) {
-        u32 *w = func_020b1888(o->f24, 4);
+        u32 *w = UiElement_FindById(o->f24, 4);
         w[2] &= ~0x400000;
-        w = func_020b1888(o->f24, 5);
+        w = UiElement_FindById(o->f24, 5);
         w[2] &= ~0x400000;
     } else {
-        u32 *w = func_020b1888(o->f24, 4);
+        u32 *w = UiElement_FindById(o->f24, 4);
         w[2] |= 0x400000;
-        w = func_020b1888(o->f24, 5);
+        w = UiElement_FindById(o->f24, 5);
         w[2] |= 0x400000;
     }
     return 0;

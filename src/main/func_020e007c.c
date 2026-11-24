@@ -35,10 +35,10 @@ extern T data_0211b064[];
 extern P *func_020de0cc(void);
 extern P *func_020de134(s32 a);
 extern void func_020de188(P *p, s32 a);
-extern s32 func_020b4e18(s32 o, s32 n);
+extern s32 Unit_GetProperty(s32 o, s32 n);
 extern s32 func_020dd648(P *p);
 extern void func_020b24fc(P *p, s32 a, void *t);
-extern void func_020b25c8(P *p);
+extern void UiObj_ShowTree(P *p);
 
 static inline s32 g0(Opt *c) { if (c == 0) return 0; return c->f0; }
 static inline s32 g1(Opt *c) { if (c == 0) return 0; return c->f1; }
@@ -60,7 +60,7 @@ s32 func_020e007c(s32 a, s32 b, Opt *c)
 
     if (b == 0) return 0;
     p = func_020de0cc();
-    if (c == 0 || (h = c->h0) == 0) h = (u16)func_020b4e18(b, 9);
+    if (c == 0 || (h = c->h0) == 0) h = (u16)Unit_GetProperty(b, 9);
     if (c) f2 = c->f2; else f2 = 0;
     if (c) f3 = c->f3; else f3 = 0;
     if (c) k = c->b2; else k = 0;
@@ -92,7 +92,7 @@ s32 func_020e007c(s32 a, s32 b, Opt *c)
         if (z == 0) q = (u8 *)&data_0211b064[p->f85] + 8;
     }
     func_020b24fc(p, 1, q);
-    func_020b25c8(p);
+    UiObj_ShowTree(p);
     p->g7 = 0;
     return 1;
 }

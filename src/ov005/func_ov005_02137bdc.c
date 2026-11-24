@@ -6,7 +6,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
 typedef struct { u8 pad[8]; void *arg; } Task;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } Bits;
 
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 extern s8 data_021318a4;
 extern u8 data_021318e0[];
 extern u8 *func_020e89a0(void);
@@ -29,19 +29,19 @@ extern s32 func_02098ea4(s32);
 extern void func_0209178c(s32, s32);
 extern s32 func_02042268(s32);
 extern void func_02042460(s32, s32);
-extern void func_ov005_02136210(s32, s32);
+extern void AuctionSub_SetWindowText(s32, s32);
 extern void func_02091a9c(s32);
 extern void func_02091b20(s32);
 extern s32 func_0204bb00(u16, s32);
 extern void func_020f1358(u16, s32);
 extern void func_0201e698(O *, s32, s32, s32, s32, s32, s32);
 extern void func_0204bce8(s32);
-extern s32 func_020d0c50(s32);
+extern s32 SaveData_GetByteVariable(s32);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
 extern s32 func_020e8a94(s32);
 extern s32 func_020e88e8(s32);
-extern void func_020d0c20(s32, s32);
+extern void SaveData_SetFlag(s32, s32);
 extern s32 func_ov005_0213402c(s32);
 extern s32 Obj_GetStateById(s32);
 
@@ -59,11 +59,11 @@ s32 func_ov005_02137bdc(O *obj, s32 a1, u8 *p8, s32 k)
 
     if (data_021318a4 == 0) return 0;
     data_021318a4 = 0;
-    if (*(s32 *)(data_ov005_02138dc0 + 0x15c) != 0) {
-        *(s32 *)(data_ov005_02138dc0 + 0x15c) = x10;
-        func_ov005_02135004(*(s32 *)(data_ov005_02138dc0 + 0x15c), 1, x10);
+    if (*(s32 *)(gAuctionSub + 0x15c) != 0) {
+        *(s32 *)(gAuctionSub + 0x15c) = x10;
+        func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 1, x10);
     }
-    *(s32 *)(data_ov005_02138dc0 + 0x34) = func_ov005_021344ec(data_ov005_02138dc0, 0xac24, 0);
+    *(s32 *)(gAuctionSub + 0x34) = func_ov005_021344ec(gAuctionSub, 0xac24, 0);
     func_ov005_0213627c(obj);
     func_ov005_02136334(obj);
     p8 = func_020e89a0();
@@ -72,7 +72,7 @@ s32 func_ov005_02137bdc(O *obj, s32 a1, u8 *p8, s32 k)
         i = 0;
         goto c1;
         b1:
-        data_ov005_02138dc0[0x3d4 + i] = 1;
+        gAuctionSub[0x3d4 + i] = 1;
         i++;
         c1:
         if (i < 5) goto b1;
@@ -80,7 +80,7 @@ s32 func_ov005_02137bdc(O *obj, s32 a1, u8 *p8, s32 k)
     i = 0;
     goto c2;
     b2:
-    data_ov005_02138dc0[0x3d9 + i] = 0;
+    gAuctionSub[0x3d9 + i] = 0;
     i++;
     c2:
     if (i < 5) goto b2;
@@ -88,7 +88,7 @@ s32 func_ov005_02137bdc(O *obj, s32 a1, u8 *p8, s32 k)
     goto unit_cond;
 unit_body:
     {
-        s32 id = ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(data_ov005_02138dc0 + 0x3e8)][i];
+        s32 id = ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(gAuctionSub + 0x3e8)][i];
         if (id != 0) {
             v18 = p8[id + 0x14];
             func_020e8948(id, v18);
@@ -108,16 +108,16 @@ unit_body:
                 if (k > 0xf) k = 0xf;
             }
             func_ov005_02134a60(i, 0);
-            data_ov005_02138dc0[0x3d4 + i] = 0;
-            func_ov005_02135004(*(s32 *)(data_ov005_02138dc0 + 0x15c), 0, 1);
-            data_ov005_02138dc0[0x3d9 + i] = 1;
+            gAuctionSub[0x3d4 + i] = 0;
+            func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 0, 1);
+            gAuctionSub[0x3d9 + i] = 1;
             if (v18 == 0x20) r11++;
         }
     }
     i++;
 unit_cond:
     if (i < 5) goto unit_body;
-    p = func_020cb7a8(*(s32 *)(data_ov005_02138dc0 + 0x3e8));
+    p = func_020cb7a8(*(s32 *)(gAuctionSub + 0x3e8));
     cnt = 0;
     if (p[8] != 0) cnt++;
     if (p[9] != 0) cnt++;
@@ -148,7 +148,7 @@ unit_cond:
     i = 0;
     goto c3;
     b3:
-    data_ov005_02138dc0[0x3d4 + i] = 0;
+    gAuctionSub[0x3d4 + i] = 0;
     i++;
     c3:
     if (i < 5) goto b3;
@@ -162,19 +162,19 @@ reward_count_body:
 reward_count_cond:
         if (i < 4) goto reward_count_body;
         if (n == 0) {
-            func_ov005_02136210(0xac26, 0);
+            AuctionSub_SetWindowText(0xac26, 0);
             func_ov005_0213627c(obj);
             func_ov005_02136334(obj);
         } else {
             s32 h;
-            func_ov005_02136210(0xac34, 0);
+            AuctionSub_SetWindowText(0xac34, 0);
             func_ov005_0213627c(obj);
             func_ov005_02136334(obj);
             i = 0;
             goto reward_cond;
 reward_body:
             if (data_021318e0[i] != 0) {
-                    h = *(u16 *)(p8 + ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(data_ov005_02138dc0 + 0x3e8)][i] * 2 + 0x2c);
+                    h = *(u16 *)(p8 + ((s8 (*)[5])(p8 + 0x74))[*(s32 *)(gAuctionSub + 0x3e8)][i] * 2 + 0x2c);
                     func_02091a9c(h);
                     func_02091b20(1);
                     goto reward_wait_cond;
@@ -190,7 +190,7 @@ reward_wait_cond:
 reward_cond:
             if (i < 4) goto reward_body;
             if (cnt == r11) {
-                h = *(u16 *)(p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 2 + 0x5c);
+                h = *(u16 *)(p8 + *(s32 *)(gAuctionSub + 0x3e8) * 2 + 0x5c);
                 func_02091a9c(h);
                 goto bonus_wait_cond;
 bonus_wait_body:
@@ -212,7 +212,7 @@ bonus_wait_cond:
                     p = p8 + 0x6c;
                     id += 4;
                     x10 = 1;
-                    p[*(s32 *)(data_ov005_02138dc0 + 0x3e8)] |= 2;
+                    p[*(s32 *)(gAuctionSub + 0x3e8)] |= 2;
                 }
             } else {
                 if (r11 == 1) id += 1;
@@ -220,22 +220,22 @@ bonus_wait_cond:
                 if (r11 == 3) id = 0xac29;
             }
         }
-        func_ov005_02136210(id, 0);
+        AuctionSub_SetWindowText(id, 0);
         func_ov005_0213627c(obj);
         func_ov005_02136334(obj);
         if (((Bits *)(p8 + 0x9f))->b4 && r11 == cnt) {
-            func_ov005_02136210(0xac2b, 0);
+            AuctionSub_SetWindowText(0xac2b, 0);
             func_ov005_0213627c(obj);
             func_ov005_02136334(obj);
-            func_ov005_02136210(0xac2c, 0);
+            AuctionSub_SetWindowText(0xac2c, 0);
             func_ov005_0213627c(obj);
             func_ov005_02136334(obj);
             if (!((Bits *)(p8 + 0xa1))->b6) {
                 p8[0xa1] |= 0x40;
-                func_ov005_02136210(0xac4e, 0);
+                AuctionSub_SetWindowText(0xac4e, 0);
                 func_ov005_0213627c(obj);
                 func_ov005_02136334(obj);
-                func_ov005_02136210(0xac4f, 0);
+                AuctionSub_SetWindowText(0xac4f, 0);
                 func_ov005_0213627c(obj);
                 func_ov005_02136334(obj);
             }
@@ -243,17 +243,17 @@ bonus_wait_cond:
     }
     if (!((Bits *)(p8 + 0xa1))->b5) {
         p8[0xa1] |= 0x20;
-        func_ov005_02136210(0xac4a, 0);
+        AuctionSub_SetWindowText(0xac4a, 0);
         func_ov005_0213627c(obj);
         func_ov005_02136334(obj);
-        func_ov005_02136210(0xac4b, 0);
+        AuctionSub_SetWindowText(0xac4b, 0);
         func_ov005_0213627c(obj);
         func_ov005_02136334(obj);
     }
-    func_ov005_02136210(0xac2d, 0);
+    AuctionSub_SetWindowText(0xac2d, 0);
     func_ov005_0213627c(obj);
     func_ov005_02136334(obj);
-    r4 = func_020d0c50(0x16);
+    r4 = SaveData_GetByteVariable(0x16);
     switch (r4) {
     case 2: p8[0x9c] |= 2; break;
     case 5: p8[0x9c] |= 4; break;
@@ -265,24 +265,24 @@ bonus_wait_cond:
         i = 0;
         goto c4;
         b4:
-        data_ov005_02138dc0[0x3d4 + i] = 1;
+        gAuctionSub[0x3d4 + i] = 1;
         i++;
         c4:
         if (i < 5) goto b4;
-        func_ov005_02135004(*(s32 *)(data_ov005_02138dc0 + 0x15c), 1, 0);
+        func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 1, 0);
     }
     r5 = 0;
     switch (r4) {
     case 2:
         r4 = func_020e89b4(2);
         if (func_020e8a70(r4) == 0 && func_020e8a94(r4) == 0) {
-            if (func_020e88e8(2) == 0x20) { func_020d0c20(0x6da, 1); r5 = 1; }
-            if (func_020e88e8(1) == 0x20) { func_020d0c20(0x6db, 1); r5 = 1; }
+            if (func_020e88e8(2) == 0x20) { SaveData_SetFlag(0x6da, 1); r5 = 1; }
+            if (func_020e88e8(1) == 0x20) { SaveData_SetFlag(0x6db, 1); r5 = 1; }
             if (func_020e88e8(3) == 0x20) r5 = 1;
-            if (r5 != 0) func_020d0c20(0x700, 1);
+            if (r5 != 0) SaveData_SetFlag(0x700, 1);
         } else if (x10 != 0) {
-            func_020d0c20(0x700, 1);
-            func_020d0c20(0x701, 1);
+            SaveData_SetFlag(0x700, 1);
+            SaveData_SetFlag(0x701, 1);
         }
         break;
     case 5:
@@ -290,25 +290,25 @@ bonus_wait_cond:
         if (func_020e8a70(r4) == 0 && func_020e8a94(r4) == 0) {
             if (func_020e88e8(5) == 0x20) r5 = 1;
             if (func_020e88e8(4) == 0x20) r5 = 1;
-            if (func_020e88e8(6) == 0x20) { func_020d0c20(0x6dd, 1); r5 = 1; }
+            if (func_020e88e8(6) == 0x20) { SaveData_SetFlag(0x6dd, 1); r5 = 1; }
             if (func_020e88e8(7) == 0x20) r5 = 1;
-            if (r5 != 0) func_020d0c20(0x702, 1);
+            if (r5 != 0) SaveData_SetFlag(0x702, 1);
         } else if (x10 != 0) {
-            func_020d0c20(0x702, 1);
-            func_020d0c20(0x703, 1);
+            SaveData_SetFlag(0x702, 1);
+            SaveData_SetFlag(0x703, 1);
         }
         break;
     case 9:
         r4 = func_020e89b4(9);
         if (func_020e8a70(r4) == 0 && func_020e8a94(r4) == 0) {
             if (func_020e88e8(9) == 0x20) r5 = 1;
-            if (func_020e88e8(8) == 0x20) { func_020d0c20(0x6dc, 1); r5 = 1; }
+            if (func_020e88e8(8) == 0x20) { SaveData_SetFlag(0x6dc, 1); r5 = 1; }
             if (func_020e88e8(0xf) == 0x20) r5 = 1;
             if (func_020e88e8(0x10) == 0x20) r5 = 1;
-            if (r5 != 0) func_020d0c20(0x704, 1);
+            if (r5 != 0) SaveData_SetFlag(0x704, 1);
         } else if (x10 != 0) {
-            func_020d0c20(0x704, 1);
-            func_020d0c20(0x705, 1);
+            SaveData_SetFlag(0x704, 1);
+            SaveData_SetFlag(0x705, 1);
         }
         break;
     case 10:
@@ -318,10 +318,10 @@ bonus_wait_cond:
             if (func_020e88e8(11) == 0x20) r5 = 1;
             if (func_020e88e8(14) == 0x20) r5 = 1;
             if (func_020e88e8(12) == 0x20) r5 = 1;
-            if (r5 != 0) func_020d0c20(0x706, 1);
+            if (r5 != 0) SaveData_SetFlag(0x706, 1);
         } else if (x10 != 0) {
-            func_020d0c20(0x706, 1);
-            func_020d0c20(0x707, 1);
+            SaveData_SetFlag(0x706, 1);
+            SaveData_SetFlag(0x707, 1);
         }
         break;
     case 0x11:
@@ -330,11 +330,11 @@ bonus_wait_cond:
             if (func_020e88e8(0x11) == 0x20) r5 = 1;
             if (func_020e88e8(0xd) == 0x20) r5 = 1;
             if (func_020e88e8(0x12) == 0x20) r5 = 1;
-            if (func_020e88e8(0x13) == 0x20) { func_020d0c20(0x6de, 1); r5 = 1; }
-            if (r5 != 0) func_020d0c20(0x708, 1);
+            if (func_020e88e8(0x13) == 0x20) { SaveData_SetFlag(0x6de, 1); r5 = 1; }
+            if (r5 != 0) SaveData_SetFlag(0x708, 1);
         } else if (x10 != 0) {
-            func_020d0c20(0x708, 1);
-            func_020d0c20(0x709, 1);
+            SaveData_SetFlag(0x708, 1);
+            SaveData_SetFlag(0x709, 1);
         }
         break;
     }

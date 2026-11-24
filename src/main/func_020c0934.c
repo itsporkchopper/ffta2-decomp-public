@@ -1,12 +1,12 @@
 #include "types.h"
-extern u32 func_020b5424(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 func_0205d2f4(u32 a, u32 b, u32 c, u32 d, u32 e);
 #pragma opt_strength_reduction off
 s32 func_020c0934(u8 *p, s32 n, u32 o)
 {
     s32 i;
-    u32 a = func_020b5424(o, 0x2e) & 0xff;
-    u32 b = func_020b5424(o, 0x2f) & 0xff;
+    u32 a = Unit_GetBattleSlotProperty(o, 0x2e) & 0xff;
+    u32 b = Unit_GetBattleSlotProperty(o, 0x2f) & 0xff;
     i = 0;
     goto cond;
 body:

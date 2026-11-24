@@ -28,7 +28,7 @@ extern void func_0210e034(u8 a, u32 b, u16 c);
 extern void func_0210e294(u8 a, u32 b);
 extern s32 func_020b8978(u32 a);
 extern void func_0210ea44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
-extern u32 func_020b4e18(u32 o, u32 i);
+extern u32 Unit_GetProperty(u32 o, u32 i);
 extern s32 _s32_div_f(s32 a, s32 b);
 
 void func_0210fa20(u32 a)
@@ -146,17 +146,17 @@ void func_0210fa20(u32 a)
     }
     }
     {
-        v1 = func_020b4e18(data_02132634[0].f14, 0x1d);
+        v1 = Unit_GetProperty(data_02132634[0].f14, 0x1d);
         v1 = (s16)v1;
         func_0210ea44(0, v1, 3, data_02132c14[0x1a / 2], data_02132c14[0x1c / 2], data_02132c14[8 / 2], 0, 0, -1, 2, 1);
-        v2 = func_020b4e18(data_02132634[0].f14, 0x1e);
+        v2 = Unit_GetProperty(data_02132634[0].f14, 0x1e);
         v2 = (s16)v2;
         func_0210ea44(0, v2, 3, data_02132c14[0x1e / 2], data_02132c14[0x20 / 2], data_02132c14[8 / 2], 0, 0, -1, 2, 1);
         func_02102a88(-1, data_02132ae0.f0c + 0x158, (s16)(_s32_div_f((s16)v1 * 0x2c, v2) + 0x54), 0x60, 3, 0, -1, 0);
-        v1 = func_020b4e18(data_02132634[0].f14, 0x1f);
+        v1 = Unit_GetProperty(data_02132634[0].f14, 0x1f);
         v1 = (s16)v1;
         func_0210ea44(0, v1, 3, data_02132c14[0x22 / 2], data_02132c14[0x24 / 2], data_02132c14[8 / 2], 0, 0, -1, 2, 0);
-        v2 = func_020b4e18(data_02132634[0].f14, 0x20);
+        v2 = Unit_GetProperty(data_02132634[0].f14, 0x20);
         v2 = (s16)v2;
         func_0210ea44(0, v2, 3, data_02132c14[0x26 / 2], data_02132c14[0x28 / 2], data_02132c14[8 / 2], 0, 0, -1, 2, 0);
         func_02102a88(-1, data_02132ae0.f0c + 0x160, (s16)(_s32_div_f((s16)v1 * 0x2c, v2) + 0x54), 0x60, 3, 0, -1, 0);

@@ -2,7 +2,7 @@
 
 typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
 
-extern B *func_020b1888(void *p, u32 i);
+extern B *UiElement_FindById(void *p, u32 i);
 extern void func_020b0b90(B *b, u32 v);
 extern void func_ov007_0213713c(void *l, u32 i);
 extern u32 func_ov007_021361d8(u32 a);
@@ -22,17 +22,17 @@ u32 func_ov007_0213751c(u8 *p, void *l, u32 a2, u32 idx)
         return 0;
     }
     func_ov007_0213713c(l, p[0x88]);
-    b = func_020b1888(l, 4);
+    b = UiElement_FindById(l, 4);
     b->f = 0;
-    b = func_020b1888(l, 0x17);
+    b = UiElement_FindById(l, 0x17);
     b->f = 0;
-    b = func_020b1888(l, 0x16);
+    b = UiElement_FindById(l, 0x16);
     b->f = 0;
-    b = func_020b1888(l, 0x15);
+    b = UiElement_FindById(l, 0x15);
     b->f = 0;
-    b = func_020b1888(l, 0x18);
+    b = UiElement_FindById(l, 0x18);
     b->f = 0;
-    b = func_020b1888(l, 0x13);
+    b = UiElement_FindById(l, 0x13);
     b->f = 0;
     switch (func_ov007_021361d8(p[0x88])) {
     case 0:
@@ -60,13 +60,13 @@ u32 func_ov007_0213751c(u8 *p, void *l, u32 a2, u32 idx)
     if (idx == cur) {
         flag = 1;
     }
-    b = func_020b1888(l, 0x14);
+    b = UiElement_FindById(l, 0x14);
     func_020b0b90(b, (u8)(flag ? 0x25 : 0x24));
-    b = func_020b1888(l, 1);
+    b = UiElement_FindById(l, 1);
     b->f = flag;
-    b = func_020b1888(l, 2);
+    b = UiElement_FindById(l, 2);
     b->f = flag;
-    b = func_020b1888(l, 3);
+    b = UiElement_FindById(l, 3);
     b->f = flag;
     return 1;
 }

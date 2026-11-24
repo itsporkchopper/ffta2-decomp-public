@@ -13,21 +13,21 @@ typedef struct {
 } N;
 
 extern void Mem_FreeAny(u32);
-extern s32 func_020a18a4(s32, void *);
+extern s32 Heap_FreeById(s32, void *);
 
 void func_02036d10(N *n) {
     if (n->fl == 0) {
         if (n->b0 != 0) Mem_FreeAny(n->b0);
         if (n->b4 != 0) Mem_FreeAny(n->b4);
         if (n->b8 != -1) {
-            if (func_020a18a4(1, &n->b8) == 0) {
-                if (func_020a18a4(2, &n->b8) == 0) {
-                    func_020a18a4(0, &n->b8);
+            if (Heap_FreeById(1, &n->b8) == 0) {
+                if (Heap_FreeById(2, &n->b8) == 0) {
+                    Heap_FreeById(0, &n->b8);
                 }
             }
         }
         if (n->bc != -1) {
-            func_020a18a4(3, &n->bc);
+            Heap_FreeById(3, &n->bc);
         }
     }
     n->a0 = 0;

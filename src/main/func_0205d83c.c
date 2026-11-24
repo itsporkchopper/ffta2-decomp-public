@@ -1,7 +1,7 @@
 #include "types.h"
-extern u32 func_020b5424(void *a, s32 b);
+extern u32 Unit_GetBattleSlotProperty(void *a, s32 b);
 void func_0205d83c(u8 *o, u8 *a, u8 *b)
 {
-    *a = func_020b5424(*(void **)(o + 0xc), 0x2e);
-    *b = func_020b5424(*(void **)(o + 0xc), 0x2f);
+    *a = Unit_GetBattleSlotProperty(*(void **)(o + 0xc), 0x2e);
+    *b = Unit_GetBattleSlotProperty(*(void **)(o + 0xc), 0x2f);
 }

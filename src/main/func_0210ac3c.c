@@ -19,10 +19,10 @@ typedef struct {
 
 extern G data_02132410;
 
-extern u32 func_020d0c50(s32 a);
+extern u32 SaveData_GetByteVariable(s32 a);
 extern s32 func_020e8900(u32 a);
 
 BOOL func_0210ac3c(void)
 {
-    return func_020e8900(func_020d0c50(0x16)) == 0x20;
+    return func_020e8900(SaveData_GetByteVariable(0x16)) == 0x20;
 }

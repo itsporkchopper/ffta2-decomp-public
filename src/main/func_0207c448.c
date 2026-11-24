@@ -4,13 +4,13 @@ typedef struct { u8 pad[0x20]; u32 pad0 : 20; u32 f : 1; } G;
 typedef struct { u8 pad[0x35]; u8 b35; } S;
 
 extern u16 func_0207c0b4(S *s);
-extern G *func_020cb068(u32 a);
+extern G *AbilityData_GetRecord(u32 a);
 extern void *func_0207b998(S *s);
 
 s32 func_0207c448(S *s)
 {
     u32 t;
-    if (func_020cb068(func_0207c0b4(s))->f != 0) goto yes;
+    if (AbilityData_GetRecord(func_0207c0b4(s))->f != 0) goto yes;
     if (func_0207b998(s) != 0) goto yes;
     t = s->b35;
     if (t != 0xb && t != 0xa && t != 0xd) goto no;

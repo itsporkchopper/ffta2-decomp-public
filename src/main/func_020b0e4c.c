@@ -79,7 +79,7 @@ typedef struct {
 
 extern P *func_020a3ad8(u32 a, u32 b);
 extern X *func_020b3684(S *s);
-extern void func_020b278c(X *x, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(X *x, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b18dc(void *q, s32 a);
 extern void func_020b1084(void *q, u32 a, u32 b, u32 c);
 extern void func_020b20d0(void *a, X *x);
@@ -103,7 +103,7 @@ s32 func_020b0e4c(O *o, u32 a, u8 *arg)
     s.z = 0;
     s.p = p;
     x = o->x14 = func_020b3684(&s);
-    func_020b278c(x, (s16)(p->s4 - e->e0->s4), (s16)(p->s6 - e->e0->s6),
+    UiObj_SetRect(x, (s16)(p->s4 - e->e0->s4), (s16)(p->s6 - e->e0->s6),
                   (u16)(p->h8 * d->b12), (u16)(p->ha * d->b11));
     x->h90 = x->h20;
     x->h92 = x->h22;

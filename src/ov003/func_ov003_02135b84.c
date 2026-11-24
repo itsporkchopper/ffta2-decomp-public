@@ -5,8 +5,8 @@ typedef struct { u8 pad[0x6b]; u8 f6b; u8 pad2[4]; u32 f70; } O;
 typedef struct { u8 pad[0x18c]; u32 f; } G;
 extern G *gWorldMap;
 extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern void func_020b278c(void *a, s32 b, s32 c, u32 d, u32 e);
-extern u32 func_020b1888(void *a, u32 b);
+extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
+extern u32 UiElement_FindById(void *a, u32 b);
 extern void func_020afd68(u32 a);
 extern void func_020b27c4(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
@@ -23,12 +23,12 @@ u32 func_ov003_02135b84(O *a, u32 *b)
         } else {
             t = func_020b1084((u8 *)a + 0x24, f, 0xb, a);
         }
-        func_020b278c(a, t->a, t->b, t->c, t->d);
+        UiObj_SetRect(a, t->a, t->b, t->c, t->d);
         if (a != 0) a->f70 = 0x20000;
         func_020b27c4(a, 0x63);
         if (a != 0) a->f6b = 1;
     case 8:
-        func_020afd68(func_020b1888((u8 *)a + 0x24, 0));
+        func_020afd68(UiElement_FindById((u8 *)a + 0x24, 0));
         break;
     default:
         return Stub_ReturnZero(a, 0);

@@ -78,8 +78,8 @@ typedef struct {
 extern G *(gWorldMap);
 extern const s8 (data_ov003_0213ee2c[]);
 
-extern s32 func_020b1cfc(s32, s32, void *, s32);
-extern void func_020b25c8(s32);
+extern s32 UiObj_Create(s32, s32, void *, s32);
+extern void UiObj_ShowTree(s32);
 extern void func_ov003_02136128(void);
 extern void func_ov003_02134b0c(u16 *, u16 *, u16 *, u32, int);
 extern void func_020a3884(void *, u32, void *, u32);
@@ -106,8 +106,8 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     s32 w;
     s32 j;
 
-    gWorldMap->f160 = func_020b1cfc(0, 0x7c, func_ov003_02136128, 0);
-    func_020b25c8(gWorldMap->f160);
+    gWorldMap->f160 = UiObj_Create(0, 0x7c, func_ov003_02136128, 0);
+    UiObj_ShowTree(gWorldMap->f160);
     mi = gWorldMap->mi;
     b = (T8 *)((u8 *)gWorldMap + 0x3a0);
     e = (T8 *)((u8 *)b + 0x8000) + mi;

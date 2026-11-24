@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern u8 *func_020cb3bc(s32);
+extern u8 *ItemData_GetRecord(s32);
 
 u32 func_ov011_02139660(u32 flags, s32 x)
 {
     u32 r = 0xffff;
     if (flags & 0x100) {
-        switch (func_020cb3bc(x)[6]) {
+        switch (ItemData_GetRecord(x)[6]) {
         case 2:
             r = 0xcb22;
             break;

@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x2e4]; struct { s32 a[0x100]; s32 f400, f404; } x; } T;
 typedef struct { u8 pad[0x6ac]; s32 f6ac; s32 f6b0, f6b4; N *f6b8; s32 f6bc[8]; s32 f6dc; s32 f6e0; s32 f6e4; s32 f6e8; } S;
 
 extern void func_020ee5f0(S *s, s32 x);
-extern void func_020a18a4(s32 a, void *b);
+extern void Heap_FreeById(s32 a, void *b);
 extern void Mem_Free(s32 a);
 
 void func_020ee504(S *s)
@@ -23,7 +23,7 @@ c1:
     n = s->f6b8;
     goto c2;
 b2:
-    func_020a18a4(8, &n->f10);
+    Heap_FreeById(8, &n->f10);
     n = n->next;
 c2:
     if (n != 0) goto b2;
@@ -34,7 +34,7 @@ b3:
     i++;
 c3:
     if (i < 8) goto b3;
-    func_020a18a4(8, &s->f6e0);
-    func_020a18a4(9, &((T *)s)->x.f400);
-    func_020a18a4(9, &((T *)s)->x.f404);
+    Heap_FreeById(8, &s->f6e0);
+    Heap_FreeById(9, &((T *)s)->x.f400);
+    Heap_FreeById(9, &((T *)s)->x.f404);
 }

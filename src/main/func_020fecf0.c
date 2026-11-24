@@ -4,8 +4,8 @@ extern const u16 data_0211b650[];
 extern const u16 data_0211b658[];
 extern u32 func_020d3a5c(void);
 extern u32 func_020f6458(void);
-extern u32 func_020d0c50(u32 a);
-extern void func_020d0c78(u32 a, u8 b);
+extern u32 SaveData_GetByteVariable(u32 a);
+extern void SaveData_SetByteVariable(u32 a, u8 b);
 extern u32 Rand_NextU32(u32 a);
 extern u16 *func_020cb930(u32 a);
 extern void func_020f1358(u32 a, u32 b);
@@ -37,11 +37,11 @@ e1:
     goto c2;
 b2:
     id = data_0211b658[i];
-    v = func_020d0c50(id);
+    v = SaveData_GetByteVariable(id);
     if ((s32)v >= (s32)n) {
         v = (Rand_NextU32(0) >> 16) % n;
     } else {
-        func_020d0c78(id, v + 1);
+        SaveData_SetByteVariable(id, v + 1);
     }
     p = func_020cb930(v);
     switch (i) {

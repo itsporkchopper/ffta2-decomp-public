@@ -3,11 +3,11 @@
 typedef struct { u16 h0; u16 h2; u8 b4; u8 b5; u8 b6; u8 b7; u8 b8; u8 b9; } E;
 typedef struct { u8 pad[8]; s32 cap; s32 lim; } G;
 
-extern G *data_ov005_02138dc0;
+extern G *gAuctionSub;
 extern s32 func_020e8b6c(void);
 extern u32 func_020d3a5c(void);
 extern E *func_020cb6c4(s32);
-extern s32 func_020d0bf8(u16);
+extern s32 SaveData_GetFlag(u16);
 extern s32 func_020cad30(s32);
 extern u32 Rand_NextU32(s32);
 extern void func_ov005_02135c10(s32);
@@ -34,7 +34,7 @@ b2:
             if (p->h0 > lim) v = 0;
         }
         if (p->h2 != 0) {
-            if (func_020d0bf8(p->h2 + 0x2e0) == 0) v = 0;
+            if (SaveData_GetFlag(p->h2 + 0x2e0) == 0) v = 0;
         }
         if (p->b4 != 0) {
             if (func_020cad30(p->b4) == 0) v = 0;
@@ -52,8 +52,8 @@ b2:
         if (Rand_NextU32(0) % 100 > v) goto next;
         func_ov005_02135c10(i);
         if (func_020e8b6c() == 6) return;
-        if (data_ov005_02138dc0->lim == func_020e8b6c()) return;
-        if (func_020e8b6c() >= data_ov005_02138dc0->cap) return;
+        if (gAuctionSub->lim == func_020e8b6c()) return;
+        if (func_020e8b6c() >= gAuctionSub->cap) return;
     }
 next:
     i++;

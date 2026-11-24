@@ -8,11 +8,11 @@ typedef struct {
     void *f1e8;
 } O;
 
-extern void func_020b48f4(void *p, s32 v);
+extern void UiObj_SetHitTestEnabled(void *p, s32 v);
 
 void func_0210bd98(O *o, s32 v)
 {
     if (o == 0) return;
     o->f = v == 0;
-    func_020b48f4(o->f1e8, v);
+    UiObj_SetHitTestEnabled(o->f1e8, v);
 }

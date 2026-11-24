@@ -21,28 +21,28 @@ typedef struct O {
 
 extern H data_ov012_0213746e[];
 extern Row data_ov012_0213746c[];
-extern u8 *func_020b1888(void *, u32);
+extern u8 *UiElement_FindById(void *, u32);
 extern void func_020afb64(u8 *, u32);
 
 #pragma opt_strength_reduction off
 void func_ov012_02135420(O *o)
 {
     s32 i;
-    func_020afb64(func_020b1888(o->sub, 0), 0);
+    func_020afb64(UiElement_FindById(o->sub, 0), 0);
     i = 0;
     goto cond;
 body:
     {
         u16 *p;
         u8 *c;
-        func_020afb64(func_020b1888(o->sub, data_ov012_0213746e[i].h[0]), 0);
+        func_020afb64(UiElement_FindById(o->sub, data_ov012_0213746e[i].h[0]), 0);
         if (o->b85 < data_ov012_0213746c[i].n) {
             p = data_ov012_0213746c[i].e[o->b85].h;
         } else {
             p = ((Row *)((u8 *)data_ov012_0213746c + i * 0x14))->e[data_ov012_0213746c[i].n - 1].h;
         }
         if (o->w8c & (1 << i)) p += 2;
-        c = func_020b1888(o->sub, (!o->f0 && i == o->w88) ? p[1] : p[0]);
+        c = UiElement_FindById(o->sub, (!o->f0 && i == o->w88) ? p[1] : p[0]);
         *(u32 *)(c + 8) |= 0x400000;
         i++;
     }

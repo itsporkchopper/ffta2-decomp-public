@@ -8,7 +8,7 @@ extern void func_020ada80(void);
 extern s32 func_020a5e30(s32, void *, s32);
 extern void func_020a5e60(s32);
 extern void func_020a5dec(void *);
-extern s32 func_020b4e18(s32, s32);
+extern s32 Unit_GetProperty(s32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void func_020a6c08(void *, s32);
 extern void func_020a6bd4(void);
@@ -59,7 +59,7 @@ s32 func_020ac1bc(s32 a, s32 *buf, s32 c) {
     b6:
         e = &data_02130510.e[i];
         e->id = buf[i];
-        e->b2d = (func_020b4e18(e->id, 8) & 1) != 0;
+        e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
         e->f4 = *(s16 *)((u8 *)data_0211d2bc + (i + 1) * 2);
         e->fa = data_0211d2bc[i];
         e->fc = (c * FX_DivS32(e->fa - e->f4, 5)) >> 12;
@@ -83,7 +83,7 @@ s32 func_020ac1bc(s32 a, s32 *buf, s32 c) {
     b5:
         e = &data_02130510.e[i];
         e->id = buf[i];
-        e->b2d = (func_020b4e18(e->id, 8) & 1) != 0;
+        e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
         if (i == 0) goto sk;
         e->f4 = *(s16 *)((u8 *)data_0211d2bc + (i - 1) * 2);
     sk:

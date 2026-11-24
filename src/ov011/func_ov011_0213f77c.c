@@ -46,18 +46,18 @@ extern void Obj_RequestCloseById(s32);
 extern s32 func_02053aa8(s32);
 extern s32 func_0205395c(s32);
 extern void func_02053924(s32);
-extern s32 func_020d0bf8(s32);
-extern void func_020d0c20(s32, s32);
+extern s32 SaveData_GetFlag(s32);
+extern void SaveData_SetFlag(s32, s32);
 extern void func_020a0798(s32);
 extern void func_020e0bfc(s32, s32);
-extern s32 func_020b4e18(u32, s32);
+extern s32 Unit_GetProperty(u32, s32);
 extern void func_ov011_0213dc54(Self *);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern void func_ov011_0213d3b8(Self *, s32);
 extern u16 data_02131b86;
 
 static inline BOOL chk(u32 r, s32 n, u32 m) {
-    return (func_020b4e18(r, n) & m) != 0;
+    return (Unit_GetProperty(r, n) & m) != 0;
 }
 
 s32 func_ov011_0213f77c(Self *self) {
@@ -106,10 +106,10 @@ s32 func_ov011_0213f77c(Self *self) {
             }
             switch (self->h5ee) {
             case 5:
-                if (func_020d0bf8(0x46) == 0) {
+                if (SaveData_GetFlag(0x46) == 0) {
                     self->b612 = 4;
                     self->h5f0 = 0xcb7f;
-                    func_020d0c20(0x46, 1);
+                    SaveData_SetFlag(0x46, 1);
                     self->b602 = 0x1b;
                     func_020a2ae8(1);
                     func_020a0798(0);
@@ -125,7 +125,7 @@ s32 func_ov011_0213f77c(Self *self) {
                 if (chk(*self->p6c, 8, 0x200)) {
                     self->b613 = self->b613 + 1;
                     self->h614[self->b613] = 0xcb96;
-                    v = func_020b4e18(*self->p6c, 0x12) + 0x1770;
+                    v = Unit_GetProperty(*self->p6c, 0x12) + 0x1770;
                     data_02131b86 = v;
                     func_ov011_0213dc54(self);
                     Msg_LoadGroup(8, self->b605 = 6, 1);

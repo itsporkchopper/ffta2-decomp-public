@@ -41,8 +41,8 @@ extern void func_020894f8(u32 a);
 extern BOOL func_0208a3c8(void);
 extern void func_ov007_0213450c(S *a);
 extern void func_ov007_02134468(S *a, u32 b);
-extern BOOL func_020d0bf8(u32 a);
-extern void func_020d0c20(u32 a, u32 b);
+extern BOOL SaveData_GetFlag(u32 a);
+extern void SaveData_SetFlag(u32 a, u32 b);
 extern BOOL func_ov007_02133fdc(S *a);
 extern void func_ov007_0213413c(S *a, u32 b);
 extern BOOL func_ov007_0213dca8(u32 a, B4 *b);
@@ -62,7 +62,7 @@ extern void func_ov007_0213dd8c(u32 a, u32 b);
 extern u32 func_ov007_0213dc44(u32 a);
 extern BOOL func_02089508(void);
 extern BOOL func_0208a5bc(void);
-extern void func_020b2658(S *a);
+extern void UiObj_HideTree(S *a);
 
 u32 func_ov007_02134b5c(S *a)
 {
@@ -91,14 +91,14 @@ u32 func_ov007_02134b5c(S *a)
         if (func_ov007_0213dc8c(a->f2c8) == 0) {
             break;
         }
-        if (func_020d0bf8(0x7a1) == 0) {
+        if (SaveData_GetFlag(0x7a1) == 0) {
             a->f7d = 1;
-            func_020d0c20(0x7a1, 1);
+            SaveData_SetFlag(0x7a1, 1);
             return 0xc;
         }
-        if (func_020d0bf8(0x7a3) == 0 && func_ov007_02133fdc(a) != 0) {
+        if (SaveData_GetFlag(0x7a3) == 0 && func_ov007_02133fdc(a) != 0) {
             a->f7d = 3;
-            func_020d0c20(0x7a3, 1);
+            SaveData_SetFlag(0x7a3, 1);
             return 0xc;
         }
         return 5;
@@ -201,11 +201,11 @@ u32 func_ov007_02134b5c(S *a)
         if (func_ov007_0213dc8c(a->f2c0) == 0) {
             break;
         }
-        if (func_020d0bf8(0x7a2) != 0) {
+        if (SaveData_GetFlag(0x7a2) != 0) {
             return 3;
         }
         a->f7d = 2;
-        func_020d0c20(0x7a2, 1);
+        SaveData_SetFlag(0x7a2, 1);
         return 0xc;
     case 11:
         a->f2c0 = func_ov007_0213deb0(a->f2c0);
@@ -287,7 +287,7 @@ end12:
             break;
         }
         if (a->f2c0 == 0 && a->f2c8 == 0 && a->f2c4 == 0) {
-            func_020b2658(a);
+            UiObj_HideTree(a);
         }
         break;
     }

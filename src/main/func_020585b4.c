@@ -33,12 +33,12 @@ extern void func_02058248(O *, N *, u32);
 extern void func_0205848c(W *, O *, u32, u32);
 extern N *func_02057fb0(W *, O *);
 extern void func_020580dc(O *);
-extern u32 func_020b4e18(void *, u32);
+extern u32 Unit_GetProperty(void *, u32);
 extern void func_02058054(O *, N *);
 extern I *func_02058190(W *, u32);
 extern I *func_0203dc74(u32, u32, u32, u32, u32);
 
-static inline BOOL bit20(O *o) { return (func_020b4e18(UnitActor_GetUnit(o), 8) & 0x20) != 0; }
+static inline BOOL bit20(O *o) { return (Unit_GetProperty(UnitActor_GetUnit(o), 8) & 0x20) != 0; }
 
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off

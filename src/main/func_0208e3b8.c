@@ -3,8 +3,8 @@ typedef struct { u8 p0[4]; u16 f4, f6, f8; u8 fa, fb; u32 fc0 : 1; u32 fcr : 31;
 typedef struct { u32 f0; u32 f4; } I;
 extern u8 data_0211cc00[];
 extern void MI_CpuFill8(void *, s32, s32);
-extern void *func_020a370c(void *);
-extern u16 *func_020a38e8(void *, s32);
+extern void *UiTexture_FindByName(void *);
+extern u16 *UiTexture_GetRect(void *, s32);
 s32 func_0208e3b8(O *o, I *in)
 {
     s32 r4, r5;
@@ -29,9 +29,9 @@ s32 func_0208e3b8(O *o, I *in)
         r4 = 3;
     }
     {
-        void *d = func_020a370c(data_0211cc00);
+        void *d = UiTexture_FindByName(data_0211cc00);
         if (d == 0) return 7;
-        p = func_020a38e8(d, r5);
+        p = UiTexture_GetRect(d, r5);
         if (p == 0) return 7;
         o->f4 = p ? p[0] : 0;
         o->f6 = p ? p[1] : 0;

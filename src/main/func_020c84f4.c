@@ -10,13 +10,13 @@ typedef struct { u32 f0; u8 f4, f5, f6, f7, f8, f9, pa, pb; } R;
 typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[0x74]; u16 h7a; u8 p2[0x2008 - 0x7c + 0x80]; } S;
 extern N **func_020ca0dc(u32 s);
 extern s32 func_02045748(u32 a);
-extern u8 *func_020b4e18(u32 a, s32 b);
+extern u8 *Unit_GetProperty(u32 a, s32 b);
 extern void func_020c9f0c(u8 *s);
 extern u8 *func_020c9ef4(u8 *s);
 extern void func_020c9f40(u8 *s);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020c9e0c(u32 a, u8 *b, s32 c, s32 d, s32 e, u16 *f);
-extern u32 func_020b5424(u32 id, u32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 func_020c3f30(u8 *s, s32 a);
 extern s32 Unit_TestFlag(u32 a, s32 b);
 extern s32 func_020c670c(u8 *s, s32 a, s32 b, s32 c, u32 d);
@@ -89,7 +89,7 @@ c2:
     }
     *(u32 *)(self + 0x11008) = 1;
     so = *(u32 *)self;
-    q = func_020b4e18(so, 1);
+    q = Unit_GetProperty(so, 1);
     func_020c9f0c(self);
     tab = (E *)(self + 0x2088);
     i = 0;
@@ -101,8 +101,8 @@ b4:
     MI_CpuFill8(func_020ca0dc((u32)self), 0, 0x6c08);
     *(u16 *)(func_020c9ef4(self) + 6) = func_020c9e0c(tab[i].f0, func_020c9ef4(self) + 8, 0x20, 1, 0, &hh);
     *(u32 *)self = tab[i].f0;
-    self[4] = func_020b5424(tab[i].f0, 0x2e);
-    self[5] = func_020b5424(tab[i].f0, 0x2f);
+    self[4] = Unit_GetBattleSlotProperty(tab[i].f0, 0x2e);
+    self[5] = Unit_GetBattleSlotProperty(tab[i].f0, 0x2f);
     r = 0;
     switch (rec[i].f0) {
     case 1:

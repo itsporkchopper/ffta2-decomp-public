@@ -45,7 +45,7 @@ extern void *func_02053ae0(void *, u32);
 extern void func_0205668c(void *, void *);
 extern void func_0205370c(void *);
 extern s32 Obj_GetStateById(void *);
-extern s32 func_020d0c50(s32);
+extern s32 SaveData_GetByteVariable(s32);
 extern void func_ov003_021377d0(void);
 extern void func_ov003_021376d8(void);
 extern void func_020cab04(void *, s32);
@@ -104,7 +104,7 @@ s32 func_ov003_02132fe8(Self *self)
         self->wait(r4);
     }
     if (data_0213143d != 0) {
-        if (func_020d0c50(0x14) == 0) {
+        if (SaveData_GetByteVariable(0x14) == 0) {
             func_ov003_021377d0();
             func_ov003_021376d8();
         }

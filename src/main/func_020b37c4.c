@@ -24,7 +24,7 @@ typedef struct O {
 } O;
 
 extern s32 _s32_div_f(s32 a, s32 b);
-extern void func_020b278c(T *t, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(T *t, s32 a, s32 b, u32 c, u32 d);
 extern u32 func_020b3968(O *o);
 extern s32 func_020b379c(O *o, s32 n);
 extern void func_020b38ec(O *o, s32 n);
@@ -43,7 +43,7 @@ void func_020b37c4(O *o, s32 a, s32 b, s32 c)
     o->ha0 = b;
     o->h9e = a;
     o->h9c = _s32_div_f(b + o->h9e - 1, o->h9e);
-    func_020b278c(t, 0, 0, (u16)(o->h94 * o->h9e), (u16)(o->h96 * o->h9c));
+    UiObj_SetRect(t, 0, 0, (u16)(o->h94 * o->h9e), (u16)(o->h96 * o->h9c));
     v = func_020b3968(o) & 0xff;
     if (o->h92 > t->h22) {
         u = func_020b379c(o, t->h22);

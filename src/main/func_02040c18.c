@@ -11,7 +11,7 @@ typedef struct {
 } S;
 
 extern void Mem_FreeAny(u32 p);
-extern void func_020a18a4(s32 a, s32 *b);
+extern void Heap_FreeById(s32 a, s32 *b);
 
 void func_02040c18(S *s)
 {
@@ -27,7 +27,7 @@ void func_02040c18(S *s)
         s->f20 = 0;
     }
     if (s->f1c != -1) {
-        func_020a18a4(5, &s->f1c);
+        Heap_FreeById(5, &s->f1c);
         s->f1c = -1;
     }
 }

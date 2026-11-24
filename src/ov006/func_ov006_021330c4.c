@@ -25,11 +25,11 @@ typedef struct G {
 extern G *data_ov006_02136200;
 extern s8 data_021318a6;
 extern R *func_020b1084(void *, u32, u32, void *);
-extern void func_020b278c(void *, s32, s32, u32, u32);
-extern void func_020b25c8(void *);
+extern void UiObj_SetRect(void *, s32, s32, u32, u32);
+extern void UiObj_ShowTree(void *);
 extern s32 Stub_ReturnZero(void *, u32);
 extern void func_020b27c4(void *, u32);
-extern F *func_020b1888(void *, u32);
+extern F *UiElement_FindById(void *, u32);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
 extern s32 func_020e88e8(s32);
@@ -50,13 +50,13 @@ s32 func_ov006_021330c4(u8 *a, u32 *b)
         } else {
             r = func_020b1084(a + 0x24, g, 4, a);
         }
-        func_020b278c(a, r->s4, r->s6, r->u8, r->ua);
+        UiObj_SetRect(a, r->s4, r->s6, r->u8, r->ua);
         func_020b27c4(a, 0x64);
-        f = func_020b1888(a + 0x24, 3);
+        f = UiElement_FindById(a + 0x24, 3);
         f->flags &= ~0x400000;
-        f = func_020b1888(a + 0x24, 2);
+        f = UiElement_FindById(a + 0x24, 2);
         f->flags |= 0x400000;
-        func_020b25c8(a);
+        UiObj_ShowTree(a);
         break;
     }
     case 8: {
@@ -73,18 +73,18 @@ s32 func_ov006_021330c4(u8 *a, u32 *b)
         } else {
             v = y + 0x32c8;
         }
-        func_020b020c(func_020b1888(a + 0x24, 1), (u16)v, 0);
+        func_020b020c(UiElement_FindById(a + 0x24, 1), (u16)v, 0);
         g2 = data_ov006_02136200;
         if (g2->f5d0 != 0) {
             g2->f5d0 = 0;
             Msg_GetString((u16)data_ov006_02136200->f5d4, tmp, 0);
-            func_020b02dc(func_020b1888(a + 0x24, 4), tmp[0], 0);
-            p = func_020b1888(a + 0x24, 5);
+            func_020b02dc(UiElement_FindById(a + 0x24, 4), tmp[0], 0);
+            p = UiElement_FindById(a + 0x24, 5);
             if (tmp[0] != 0) {
                 tmp[0] = func_0204b328(tmp[0]);
             }
             func_020b02dc(p, tmp[0], 0);
-            p = func_020b1888(a + 0x24, 6);
+            p = UiElement_FindById(a + 0x24, 6);
             if (tmp[0] != 0) {
                 tmp[0] = func_0204b328(tmp[0]);
             }

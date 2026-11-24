@@ -24,16 +24,16 @@ typedef struct {
 } T;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern T *func_020caff0(void);
-extern u32 func_020b6140(U *u, u32 n);
-extern u32 func_020b4e18(U *u, u32 n);
+extern T *UnitTemplate_GetData(void);
+extern u32 Unit_GetDataProperty(U *u, u32 n);
+extern u32 Unit_GetProperty(U *u, u32 n);
 extern s32 func_020b9054(U *u);
 extern u16 func_020b92f4(U *u);
 extern void func_020b92c4(U *u, S *s);
 
 static inline BOOL tst(U *u)
 {
-    return (func_020b4e18(u, 8) & 0x40) != 0;
+    return (Unit_GetProperty(u, 8) & 0x40) != 0;
 }
 
 U *func_020b9360(U *u, S *s)
@@ -56,28 +56,28 @@ U *func_020b9360(U *u, S *s)
     u->f5 = s->f0;
     u->fa = s->fe;
     if (u->f5 != 0) {
-        t = func_020caff0();
+        t = UnitTemplate_GetData();
         u->f6 = t->f12;
         if (s->f1 != 0) u->f6 = s->f1;
         u->fc = t->f10 | 0x8000;
-        u->f10 = func_020b6140(u, 0x4d);
-        u->f12 = func_020b6140(u, 0x4e);
+        u->f10 = Unit_GetDataProperty(u, 0x4d);
+        u->f12 = Unit_GetDataProperty(u, 0x4e);
         if (t->f14 != 0) u->f10 = t->f14;
         if (t->f16 != 0) u->f12 = t->f16;
     } else {
         u->f6 = s->f1;
         u->fc = func_020b92f4(u);
-        u->f10 = func_020b6140(u, 0x4d);
-        u->f12 = func_020b6140(u, 0x4e);
+        u->f10 = Unit_GetDataProperty(u, 0x4d);
+        u->f12 = Unit_GetDataProperty(u, 0x4e);
     }
     if (s->f8 != 0) u->fc = s->f8 | 0x8000;
     if (s->fa != 0) u->f10 = s->fa;
     if (s->fc != 0) u->f12 = s->fc;
-    if (func_020b6140(u, 0x8d) != 0) u->fa |= 0x80;
-    u->fe = func_020b6140(u, 0x7a);
+    if (Unit_GetDataProperty(u, 0x8d) != 0) u->fa |= 0x80;
+    u->fe = Unit_GetDataProperty(u, 0x7a);
     u->ff = s->f2;
     if (tst(u)) return u;
-    u->f7 = func_020b6140(u, 0x5a);
+    u->f7 = Unit_GetDataProperty(u, 0x5a);
     if (fl == 0) u->f1c = 0x32;
     i = 0;
     goto cond;
@@ -89,13 +89,13 @@ cond:
 done:
     func_020b92c4(u, s);
     u->f1d = 1;
-    u->f1e = func_020b6140(u, 0x6d);
-    u->f1f = func_020b6140(u, 0x6e);
-    u->f20 = func_020b6140(u, 0x6f);
-    u->f21 = func_020b6140(u, 0x70);
-    u->f22 = func_020b6140(u, 0x71);
-    u->f23 = func_020b6140(u, 0x72);
-    u->f24 = func_020b6140(u, 0x73);
-    u->f25 = func_020b6140(u, 0x74);
+    u->f1e = Unit_GetDataProperty(u, 0x6d);
+    u->f1f = Unit_GetDataProperty(u, 0x6e);
+    u->f20 = Unit_GetDataProperty(u, 0x6f);
+    u->f21 = Unit_GetDataProperty(u, 0x70);
+    u->f22 = Unit_GetDataProperty(u, 0x71);
+    u->f23 = Unit_GetDataProperty(u, 0x72);
+    u->f24 = Unit_GetDataProperty(u, 0x73);
+    u->f25 = Unit_GetDataProperty(u, 0x74);
     return u;
 }

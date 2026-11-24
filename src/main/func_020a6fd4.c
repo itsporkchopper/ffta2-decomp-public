@@ -44,8 +44,8 @@ extern s32 func_02085498(u32, u32);
 extern s32 func_02085414(void *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_02056fb4(void *);
-extern u32 func_020b4e18(u32, u32);
-extern u32 func_020b5424(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
+extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern void func_02061300(void *, u32, u32);
 extern void func_0204af24(void *, void *);
 extern void func_0204ac60(void *, s32, void *);
@@ -147,17 +147,17 @@ body:
     }
 L7398:
     if (i == 4 && data_02130510.b2 != 0) {
-        r6 = (u16)func_020b4e18(h, 0xc);
+        r6 = (u16)Unit_GetProperty(h, 0xc);
         r4 = 0;
-        t = ((func_020b4e18(h, 8) & 0x20) != 0) ? 1 : r4;
+        t = ((Unit_GetProperty(h, 8) & 0x20) != 0) ? 1 : r4;
         if (t != 0) {
-            t = ((func_020b4e18(h, 8) & 0x80) != 0) ? 1 : 0;
+            t = ((Unit_GetProperty(h, 8) & 0x80) != 0) ? 1 : 0;
             if (t != 0) r4 = 1;
         }
         if (r4 != 0) {
             func_020a652c(FC + 0x240, 0x80, 0x5f, -1, 2, -1);
         } else {
-            r9 = func_020b4e18(h, 0xe);
+            r9 = Unit_GetProperty(h, 0xe);
             r4 = FX_ModS32(r9, 10);
             j = FX_DivS32(r9, 10);
             func_020a652c(FC + ((r4 + 0x3c) << 3), 0x9a, 0x61, -1, 2, -1);
@@ -171,9 +171,9 @@ L7398:
         }
         if (r6 == data_02130b10.hc2) {
             r4 = 0;
-            t = ((func_020b4e18(h, 8) & 0x20) != 0) ? 1 : r4;
+            t = ((Unit_GetProperty(h, 8) & 0x20) != 0) ? 1 : r4;
             if (t != 0) {
-                t = ((func_020b4e18(h, 8) & 0x80) != 0) ? 1 : 0;
+                t = ((Unit_GetProperty(h, 8) & 0x80) != 0) ? 1 : 0;
                 if (t != 0) r4 = 1;
             }
             if (r4 == 0) goto L7754;
@@ -186,13 +186,13 @@ L7398:
         r4 = 0;
         w.b.f10 = r4;
         r4 = 0;
-        t = ((func_020b4e18(h, 8) & 0x20) != 0) ? 1 : r4;
+        t = ((Unit_GetProperty(h, 8) & 0x20) != 0) ? 1 : r4;
         if (t != 0) {
-            t = ((func_020b4e18(h, 8) & 0x80) != 0) ? 1 : 0;
+            t = ((Unit_GetProperty(h, 8) & 0x80) != 0) ? 1 : 0;
             if (t != 0) r4 = 1;
         }
         if (r4 != 0) {
-            w.w18 = func_020b5424(h, 0x31);
+            w.w18 = Unit_GetBattleSlotProperty(h, 0x31);
             r4 = 0;
             func_02061300(w.arr, r4, 0x14);
             ap = w.arr;

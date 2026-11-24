@@ -8,12 +8,12 @@ typedef struct {
 } S;
 extern S *gWorldMap;
 extern const s8 data_ov003_0213ee2c[];
-extern s32 func_020d0c50(u32 a);
+extern s32 SaveData_GetByteVariable(u32 a);
 extern void func_ov003_0213dd74(void);
 extern void func_ov003_02134d80(void);
 void func_ov003_0213e6a0(void)
 {
-    s32 k = (func_020d0c50(0x16) == 9) ? 10 : 9;
+    s32 k = (SaveData_GetByteVariable(0x16) == 9) ? 10 : 9;
     s32 v = data_ov003_0213ee2c[k];
     T *t = (T *)(gWorldMap->tbl + 8);
     gWorldMap->q->x = t[v].x << 12;

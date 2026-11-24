@@ -19,7 +19,7 @@ typedef struct {
 
 extern u16 data_02131104;
 extern s32 func_02053aa8(u32 h);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 
 u16 func_020bf400(S *s)
 {
@@ -44,8 +44,8 @@ u16 func_020bf400(S *s)
     case 1:
         switch (a) {
         case 5: return 0x7c37;
-        case 6: return func_020b4e18(s->f7c, 10) + 0x7530;
-        case 7: return func_020b4e18(s->f7c, 11) + 0x7530;
+        case 6: return Unit_GetProperty(s->f7c, 10) + 0x7530;
+        case 7: return Unit_GetProperty(s->f7c, 11) + 0x7530;
         case 8: return 0x7586;
         case 9: return 0x908c;
         }

@@ -6,7 +6,7 @@ extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
 extern struct { Slot s[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32 f1c4; u8 pad[0x864 - 0x1c8]; u32 b0:1; u32 b1:1; u32 b2:1; u32 b3:1; } data_02130510;
 extern struct { u32 w; u8 pad[0x2c]; } data_02130540[];
 extern s16 data_0211d2be[];
-extern u32 func_020b4e18(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void func_020a9190(void);
 extern void func_020a6b64(s32);
@@ -29,7 +29,7 @@ body:
             p->f0 = 0;
         } else {
             p->f0 = data_02130540[i].w;
-            p->fl = (func_020b4e18(p->f0, 8) & 1) != 0;
+            p->fl = (Unit_GetProperty(p->f0, 8) & 1) != 0;
         }
         p->f4 = data_0211d2be[i];
         p->fa = -0x32;

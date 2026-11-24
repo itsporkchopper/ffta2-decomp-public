@@ -2,8 +2,8 @@
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern u8 data_0211cbd8[];
-extern u16 *func_020a370c(u8 *);
-extern u16 *func_020a38e8(u16 *, s32);
+extern u16 *UiTexture_FindByName(u8 *);
+extern u16 *UiTexture_GetRect(u16 *, s32);
 
 typedef struct {
     u8 pad0[4];
@@ -39,9 +39,9 @@ s32 func_0208df08(O *o, I *in)
         a = 0x12;
         b = 0;
     }
-    r = func_020a370c(data_0211cbd8);
+    r = UiTexture_FindByName(data_0211cbd8);
     if (r == 0) return 7;
-    r = func_020a38e8(r, a);
+    r = UiTexture_GetRect(r, a);
     if (r == 0) return 7;
     o->f4 = r ? r[0] : 0;
     o->f6 = r ? r[1] : 0;

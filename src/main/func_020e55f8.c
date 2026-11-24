@@ -36,8 +36,8 @@ extern u32 func_020e1bf4(O *o, u32 p);
 extern u32 Pad_GetPressed();
 extern u32 func_020ca450();
 extern u32 Touch_GetPos(u8 *a, u8 *b);
-extern void func_020b2658(O *o);
-extern void func_020b26d8(O *o);
+extern void UiObj_HideTree(O *o);
+extern void UiObj_RequestDestroy(O *o);
 extern void func_020b27c4(u32 h, s32 v);
 extern void func_020e552c(u32 h);
 extern BOOL func_020e5540(u32 h);
@@ -145,13 +145,13 @@ top:
         if (o->b1 != 0) r6 = 1;
         break;
     case 9:
-        func_020b2658(o);
+        UiObj_HideTree(o);
         if (o != 0) o->f78 |= 0x80;
         r6 = 1;
         o->fa3 = 0x80;
         break;
     case 10:
-        func_020b26d8(o);
+        UiObj_RequestDestroy(o);
         if (o != 0) o->f78 |= 0x80;
         r6 = 1;
         o->fa3 = 0x80;

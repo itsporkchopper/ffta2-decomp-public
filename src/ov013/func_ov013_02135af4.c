@@ -14,14 +14,14 @@ extern s32 func_ov013_02134a38(void);
 extern u16 func_ov013_02136a30(void);
 extern u32 data_ov013_0213e560;
 extern u32 data_ov013_0213e564;
-extern u32 data_ov013_0213e57c;
+extern u32 gWirelessConnectMode;
 extern S data_ov013_0213e580;
 
 s32 func_ov013_02135af4(u32 a, u16 b, u16 c)
 {
     data_ov013_0213e560 = 0x80;
     data_ov013_0213e564 = 0x20;
-    data_ov013_0213e57c = a;
+    gWirelessConnectMode = a;
     WH_ChangeSysState(3);
     data_ov013_0213e580.fc = b;
     data_ov013_0213e580.f32 = c;

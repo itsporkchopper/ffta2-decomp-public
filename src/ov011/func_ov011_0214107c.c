@@ -17,15 +17,15 @@ typedef struct {
 } Info;
 
 extern s32 func_020f1aac(void);
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020b51d4(void *);
-extern s32 func_020b6140(void *, s32);
+extern s32 Unit_GetDataProperty(void *, s32);
 extern Ent *func_020f1afc(s32);
 extern s32 func_0210a3d0(u16);
 extern s32 func_ov011_0214104c(void *, u16);
 extern s32 func_020ef63c(s32, s32, s32, s32, u16 *, s32, s8);
-extern Info *func_020cb3bc(u16);
-extern s32 func_020d0c50(s32);
+extern Info *ItemData_GetRecord(u16);
+extern s32 SaveData_GetByteVariable(s32);
 
 u16 func_ov011_0214107c(void *obj, u16 *arr, s32 lo, s32 hi, s32 n) {
     Ent *e;
@@ -48,11 +48,11 @@ u16 func_ov011_0214107c(void *obj, u16 *arr, s32 lo, s32 hi, s32 n) {
 
     cnt = func_020f1aac();
     ret = 0;
-    v4 = (u8)func_020b4e18(obj, 4);
-    v6 = (u8)func_020b4e18(obj, 6);
+    v4 = (u8)Unit_GetProperty(obj, 4);
+    v6 = (u8)Unit_GetProperty(obj, 6);
     v40 = func_020b51d4(obj);
-    v20 = (u16)func_020b4e18(obj, 0x29);
-    v30 = func_020b6140(obj, 0x7c);
+    v20 = (u16)Unit_GetProperty(obj, 0x29);
+    v30 = Unit_GetDataProperty(obj, 0x7c);
     bb = ba = -1;
     bc = -1;
     i = 0;
@@ -74,7 +74,7 @@ icond:
         if (x >= e->s3) goto next;
         arr[n] = e->id;
         if (func_020ef63c(v4, v6, v40, v20, arr, 0, n) != 0) goto next;
-        p = func_020cb3bc(e->id);
+        p = ItemData_GetRecord(e->id);
         a = ba;
         b = bb;
         c = bc;
@@ -84,7 +84,7 @@ icond:
         case 2:
             a = p->b13;
             b = p->b15;
-            if (e->id == 0x3f) a += func_020d0c50(5);
+            if (e->id == 0x3f) a += SaveData_GetByteVariable(5);
             if (v30 > a) goto next;
             if (a == ba) {
                 if (b <= bb) goto next;
@@ -108,7 +108,7 @@ icond:
         case 4:
             a = p->b14;
             b = p->b16;
-            if (e->id == 0x152) a += func_020d0c50(6);
+            if (e->id == 0x152) a += SaveData_GetByteVariable(6);
             if (a == ba) {
                 if (b <= bb) goto next;
                 flag = 1;

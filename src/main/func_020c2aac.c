@@ -19,13 +19,13 @@ extern void func_0209277c(s32);
 extern s32 func_020927b4(s32);
 extern T *Mem_AllocHeap5(s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_020b5424(s32, s32);
+extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 Rand_NextU32(s32);
 extern s32 Unit_TestFlag(s32, s32);
-extern s32 func_020b5980(s32, s32);
+extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_020ca144(T *);
 extern s32 func_020bb9e0(s32, s32, s32 *, s32);
-extern s32 func_020b4e18(s32, s32);
+extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_02062228(s32, s32);
 extern s32 func_020c2a20(s32);
 extern s32 func_020c292c(O *, const char *, s32, void *);
@@ -37,7 +37,7 @@ extern void func_02082a98(void *);
 #pragma opt_lifetimes off
 static inline s32 chk(s32 p)
 {
-    if (func_020b5980(p, 0x1f) != 0 || func_020b5980(p, 0x46) != 0) return 1;
+    if (Unit_TestFlagSafe(p, 0x1f) != 0 || Unit_TestFlagSafe(p, 0x46) != 0) return 1;
     return 0;
 }
 void func_020c2aac(s32 p0, O *p1, s32 p2)
@@ -76,8 +76,8 @@ l0:
     t->f8 = c3;
     t->f9 = c2;
     t->fl = p2;
-    t->f4 = func_020b5424(p0, 0x2e);
-    t->f5 = func_020b5424(p0, 0x2f);
+    t->f4 = Unit_GetBattleSlotProperty(p0, 0x2e);
+    t->f5 = Unit_GetBattleSlotProperty(p0, 0x2f);
     n = 0;
     i = n;
     cnt = c3 * c2;
@@ -98,7 +98,7 @@ c1:
         i = 0;
         goto c2;
     l2:
-        sum += func_020b4e18(buf[i], 0x1d);
+        sum += Unit_GetProperty(buf[i], 0x1d);
         cnt++;
         i++;
     c2:
@@ -108,7 +108,7 @@ c1:
         goto c3a;
     l3a:
         if (func_02062228(buf[i], p0) == 0) {
-            sum += func_020b4e18(buf[i], 0x1d);
+            sum += Unit_GetProperty(buf[i], 0x1d);
             cnt++;
         }
         i++;
@@ -119,7 +119,7 @@ c1:
         goto c3b;
     l3b:
         if (func_02062228(buf[i], p0) != 0) {
-            sum += func_020b4e18(buf[i], 0x1d);
+            sum += Unit_GetProperty(buf[i], 0x1d);
             cnt++;
         }
         i++;

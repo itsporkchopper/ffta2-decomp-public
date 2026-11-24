@@ -1,10 +1,10 @@
 #include "types.h"
 extern u32 *func_020bca88(void);
-extern u32 func_020b4e18(u32 o, u32 m);
-extern u32 func_020b5424(u32 o, s32 k);
+extern u32 Unit_GetProperty(u32 o, u32 m);
+extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern s32 Unit_TestFlag(u32 o, s32 k);
 static inline BOOL has(u32 o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 
 u32 func_02062f24(u32 o)
@@ -15,7 +15,7 @@ u32 func_02062f24(u32 o)
     u32 e;
     u32 t;
     r = 0;
-    key = (u8)func_020b4e18(o, 2);
+    key = (u8)Unit_GetProperty(o, 2);
     i = r;
     goto cond;
 body:
@@ -23,7 +23,7 @@ body:
         e = func_020bca88()[i];
         if (!has(e, 0x20)) {
             if (Unit_TestFlag(e, 0x14) != 0) {
-                t = func_020b5424(e, 0x44);
+                t = Unit_GetBattleSlotProperty(e, 0x44);
                 if ((u8)t == key) r = e;
             }
         }

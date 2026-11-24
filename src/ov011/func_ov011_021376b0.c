@@ -27,9 +27,9 @@ typedef struct {
     u32 w4;
 } L8;
 
-extern u8 *func_ov011_021345dc(Self *);
+extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void func_ov011_02134bbc(Self *);
-extern u32 func_020b4e18(u8 *, s32);
+extern u32 Unit_GetProperty(u8 *, s32);
 extern s32 func_0208ac10(void);
 extern s32 func_020bc1e8(u8 *);
 extern Ent *func_020cb02c(s32);
@@ -54,7 +54,7 @@ s32 func_ov011_021376b0(Self *self0) {
     s32 z;
     struct { L8 l8; u32 l10; } st;
     u8 buf[100];
-    o = func_ov011_021345dc(self0);
+    o = PartyMenu_GetSelectedEntry(self0);
     tab = self0->tab;
     z = 0;
     tab->h0 = z;
@@ -64,15 +64,15 @@ s32 func_ov011_021376b0(Self *self0) {
     return 0;
 go:
     func_ov011_02134bbc(self0);
-    a5 = (u8)func_020b4e18(o, 5);
-    a10 = (u8)func_020b4e18(o, 0xa);
+    a5 = (u8)Unit_GetProperty(o, 5);
+    a10 = (u8)Unit_GetProperty(o, 0xa);
     if (func_0208ac10() == 3) {
-        x = (u8)func_020b4e18(o, 0xa);
+        x = (u8)Unit_GetProperty(o, 0xa);
         if (x != 0) {
             tab->w[tab->h2] = x;
             tab->h2 = tab->h2 + 1;
         }
-        x = (u8)func_020b4e18(o, 0xb);
+        x = (u8)Unit_GetProperty(o, 0xb);
         if (x != 0) {
             tab->w[tab->h2] = x;
             tab->h2 = tab->h2 + 1;

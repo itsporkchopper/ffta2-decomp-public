@@ -10,10 +10,10 @@ extern u16 *func_020c0d74(O *o);
 extern u8 *Battle_GetContext(void);
 extern u32 UnitActor_FindByUnit(u8 *g, u32 u);
 extern s32 func_020c0e98(O *o, u32 a, u32 b);
-extern s32 func_020b5424(u32 u, s32 v);
+extern s32 Unit_GetBattleSlotProperty(u32 u, s32 v);
 extern s32 func_0205d368(u8 *buf, u32 a, u32 x, u32 y);
 extern u16 func_0205ea6c(u32 u, s32 v);
-extern R *func_020cb068(u32 b);
+extern R *AbilityData_GetRecord(u32 b);
 extern s32 func_020c0300(u32 u, u32 b, u32 x, u32 y);
 extern C *func_020c2910(O *o, u32 x, u32 y);
 extern s32 func_02045f50(u8 *p, u32 u, u16 r, u32 b, s32 f, s32 a, s32 c, s8 d, s32 e);
@@ -46,10 +46,10 @@ s32 func_020c4364(O *o, u32 a, u32 b)
     t = func_020c0d74(o);
     q = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, o->u);
     if (func_020c0e98(o, a, b) <= 0) return 0;
-    sx = func_020b5424(o->u, 0x2e) & 0xff;
-    sy = func_020b5424(o->u, 0x2f) & 0xff;
-    ax = func_020b5424(a, 0x2e) & 0xff;
-    ay = func_020b5424(a, 0x2f) & 0xff;
+    sx = Unit_GetBattleSlotProperty(o->u, 0x2e) & 0xff;
+    sy = Unit_GetBattleSlotProperty(o->u, 0x2f) & 0xff;
+    ax = Unit_GetBattleSlotProperty(a, 0x2e) & 0xff;
+    ay = Unit_GetBattleSlotProperty(a, 0x2f) & 0xff;
     cnt1 = func_0205d368(buf, a, ax, ay);
     r = func_0205ea6c(o->u, 0);
     n = (s16)o->b8 * (s16)o->b9;
@@ -61,7 +61,7 @@ bi:
 ci:
     if (i < n) goto bi;
     t[0x400] = 0;
-    rr = func_020cb068(b);
+    rr = AbilityData_GetRecord(b);
     if (a == o->u) goto end;
     if (rr->b == 5) {
         u32 yy;

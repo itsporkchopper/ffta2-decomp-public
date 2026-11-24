@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x12]; u16 f12; } S;
-extern S *func_020b4e18(u32 a, u32 b);
+extern S *Unit_GetProperty(u32 a, u32 b);
 void func_02066b2c(u32 a)
 {
-    func_020b4e18(a, 1)->f12 = 0;
+    Unit_GetProperty(a, 1)->f12 = 0;
 }

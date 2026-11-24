@@ -8,7 +8,7 @@ typedef struct {
     s8 b1fd;
 } Self;
 
-extern void func_020b48f4(void *, s32);
+extern void UiObj_SetHitTestEnabled(void *, s32);
 
 void func_ov011_02134688(Self *self) {
     self->b1fc = self->b1fd;
@@ -18,5 +18,5 @@ void func_ov011_02134688(Self *self) {
     if (self->b1fc != 0) {
         return;
     }
-    func_020b48f4(self->o, 1);
+    UiObj_SetHitTestEnabled(self->o, 1);
 }

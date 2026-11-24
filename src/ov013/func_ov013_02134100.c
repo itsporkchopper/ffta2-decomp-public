@@ -9,8 +9,8 @@ typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
    layout G. Accesses past the declared size alias every global, which
    keeps the ROM's store order against data_ov013_0213d16c/d14c/d168. */
 typedef struct { u16 f0; u16 f2; u16 f4; u16 f6; } G8;
-extern G8 data_ov013_021381e0;
-#define GF (*(G *)&data_ov013_021381e0)
+extern G8 gWirelessSession;
+#define GF (*(G *)&gWirelessSession)
 extern s32 data_ov013_0213d16c;
 extern s32 data_ov013_0213d14c;
 extern s32 data_ov013_0213d168;
@@ -38,15 +38,15 @@ extern s32 func_ov013_02134024(void *self, s32 id);
 extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
 extern void func_02057458(s32 a);
 extern s32 WH_GetSystemState(void);
-extern void func_ov013_02135cc0(void);
-extern void func_ov013_02132fdc(s32 a);
+extern void WirelessManager_Finalize(void);
+extern void Wireless_SetPhase(s32 a);
 extern s32 Pad_GetPressed(void);
 extern s32 func_020ca450(void);
 extern s32 func_020e0cc0(s32 a);
 extern void func_020e0bfc(s32 a, s32 b);
 extern s32 func_020574cc(void);
 extern void func_020539bc(s32 a, s32 b);
-extern void func_020b274c(s32 a, s32 b);
+extern void UiObj_SetVisible(s32 a, s32 b);
 extern s32 func_ov013_0213320c(s32 a);
 extern s32 func_ov013_02133340(s32 a);
 extern void func_ov013_021333c4(void);
@@ -55,7 +55,7 @@ extern s32 func_ov013_021334c4(void);
 extern s32 func_ov013_02133584(s32 a, s32 b);
 extern s32 func_ov013_021338fc(s32 a, s32 b);
 extern s32 func_ov013_02135678(void);
-extern void func_ov013_02135ca4(void);
+extern void WirelessManager_Reset(void);
 extern void func_ov013_021350f8(void);
 extern void func_ov013_02135d7c(void);
 extern void func_02057478(s32 a);
@@ -74,14 +74,14 @@ void func_ov013_02134100(Self *self)
 
     GF.fa = func_ov013_02136b54();
     GF.f18 = 0;
-    data_ov013_021381e0.f0 = 0;
+    gWirelessSession.f0 = 0;
     GF.f8 = 0;
     data_ov013_0213d16c = -1;
     data_ov013_0213d14c = 0;
     GF.f1c = 0;
     GF.fc = 0;
     GF.f10 = 0;
-    data_ov013_021381e0.f4 = 0;
+    gWirelessSession.f4 = 0;
     data_ov013_0213d168 = 1;
     func_ov013_021359d4();
     func_ov013_02136734(func_ov013_02132fc0);
@@ -107,9 +107,9 @@ c0:
     r7 = 1;
     for (;;) {
         if (WH_GetSystemState() == 8) {
-            func_ov013_02135cc0();
+            WirelessManager_Finalize();
             r7 = 0;
-            func_ov013_02132fdc(r7);
+            Wireless_SetPhase(r7);
             self->cb(1);
             goto next;
         }
@@ -154,7 +154,7 @@ c0:
         }
         switch (GF.f1c) {
         case 0:
-            func_020b274c(data_ov013_0213d190->f4, 1);
+            UiObj_SetVisible(data_ov013_0213d190->f4, 1);
             func_ov013_0213320c(r7);
             break;
         case 1:
@@ -182,20 +182,20 @@ c0:
     join:
         self->cb(1);
     next:
-        data_ov013_021381e0.f0++;
+        gWirelessSession.f0++;
     }
 done:
     if (func_ov013_02135678() == 0x14 || func_ov013_02135678() == 0xc) {
         data_ov013_0213d18e = 5;
     }
     if (WH_GetSystemState() == 9 || WH_GetSystemState() == 10) {
-        func_ov013_02135ca4();
+        WirelessManager_Reset();
         for (;;) { if (WH_GetSystemState() == 1) break; self->cb(1); }
     }
     func_0201ddf0(self, 0);
     func_0201ddf8(self, 0);
     if (WH_GetSystemState() == 2) func_ov013_021350f8();
-    func_ov013_02135cc0();
+    WirelessManager_Finalize();
     for (;;) { if (WH_GetSystemState() == 1) break; self->cb(1); }
     func_ov013_02135d7c();
     if (func_020574cc() != 0) {
@@ -205,7 +205,7 @@ done:
         func_02057478(0);
     }
     func_02057458(0);
-    func_020b274c(data_ov013_0213d190->f4, 0);
+    UiObj_SetVisible(data_ov013_0213d190->f4, 0);
     func_020e0b90(1);
     func_0201e80c(self, &h, 0);
     data_ov013_0213d18f = 1;

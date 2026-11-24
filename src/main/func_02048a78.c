@@ -1,8 +1,8 @@
 #include "types.h"
-extern u16 *func_020cb3bc();
+extern u16 *ItemData_GetRecord();
 BOOL func_02048a78(void)
 {
-    switch (*func_020cb3bc()) {
+    switch (*ItemData_GetRecord()) {
     case 1:
     case 2:
     case 3:

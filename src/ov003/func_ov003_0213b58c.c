@@ -10,12 +10,12 @@ typedef struct {
 } Obj;
 extern u8 *gWorldMap;
 extern Obj *func_020e89a0(void);
-extern s32 func_020d0c50(s32 x);
+extern s32 SaveData_GetByteVariable(s32 x);
 extern s32 func_020ef450(void);
-extern void func_020d0c78(s32 a, s32 b);
+extern void SaveData_SetByteVariable(s32 a, s32 b);
 extern s32 func_020918b4(void);
 extern void func_020f535c(void);
-extern void func_ov003_02132fc0(s32 x);
+extern void WorldMap_PlaySound(s32 x);
 extern void func_ov003_02133630(s32 x);
 extern void func_ov003_02133760(s32 x);
 extern void func_ov003_0213366c(s32 x);
@@ -33,11 +33,11 @@ extern void func_ov003_0213b054(void);
 void func_ov003_0213b58c(s32 a) {
     Obj *o = func_020e89a0();
     s32 r;
-    if (func_020d0c50(0xc3) == 0) return;
+    if (SaveData_GetByteVariable(0xc3) == 0) return;
     if (o->f0 == 0) {
-        r = func_020d0c50(0xc3);
+        r = SaveData_GetByteVariable(0xc3);
         if (r != func_020ef450()) return;
-        func_ov003_02132fc0(0x8006);
+        WorldMap_PlaySound(0x8006);
         OBJ50 = 0;
         func_ov003_02133630(0);
         func_ov003_02133760(0);
@@ -63,9 +63,9 @@ void func_ov003_0213b58c(s32 a) {
         if (*(s8 *)(S + 0x8390) != 0) func_ov003_02133740(1);
         *(s16 *)(S + 0x10a) = -1;
     } else {
-        r = func_020d0c50(0xc3);
+        r = SaveData_GetByteVariable(0xc3);
         if (r == func_020ef450()) return;
-        func_ov003_02132fc0(0x8006);
+        WorldMap_PlaySound(0x8006);
         OBJ50 = 0;
         func_ov003_02133630(0);
         func_ov003_02133760(0);
@@ -77,7 +77,7 @@ void func_ov003_0213b58c(s32 a) {
         func_ov003_021337b4();
         o->f0 = 0;
         o->g3 = 0;
-        func_020d0c78(0x1b3, 1);
+        SaveData_SetByteVariable(0x1b3, 1);
         func_ov003_0213b054();
         func_ov003_021343bc(a, 0xabe2, 0x4a);
         if (func_020918b4() == 0) {

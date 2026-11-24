@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 data_ov013_0213e57c;
+extern u32 gWirelessConnectMode;
 extern u32 sSysState;
 extern u8 data_ov013_0213dc40[];
 extern void WH_ChangeSysState(s32 a);
@@ -20,7 +20,7 @@ void func_ov013_02134c74(u8 *a)
     }
     switch (*(u16 *)(a + 4)) {
     case 10:
-        if (data_ov013_0213e57c == 2) {
+        if (gWirelessConnectMode == 2) {
             if (sSysState == 4) {
                 if (func_ov013_02134d60() != 0) return;
                 WH_ChangeSysState(9);
@@ -28,7 +28,7 @@ void func_ov013_02134c74(u8 *a)
             }
             if (sSysState != 6) goto def;
             goto fin;
-        } else if (data_ov013_0213e57c == 4) {
+        } else if (gWirelessConnectMode == 4) {
             { s32 a=3; r = func_ov013_021374d8(data_ov013_0213dc40, 0xd, a, 0xc, 1);}
             if (r != 0) {
                 WH_SetError(r);

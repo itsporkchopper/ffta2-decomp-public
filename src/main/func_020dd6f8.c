@@ -50,18 +50,18 @@ typedef struct {
 
 extern T data_0211af78[];
 
-extern u32 func_020b4e18(s32 h, s32 i);
-extern P *func_020b1888(void *p, s32 v);
-extern void func_020b0b7c(P *p, s32 v);
+extern u32 Unit_GetProperty(s32 h, s32 i);
+extern P *UiElement_FindById(void *p, s32 v);
+extern void UiImage_SetPaletteIndex(P *p, s32 v);
 extern void func_020b0b90(P *p, s32 v);
 extern void func_020b0458(P *p, u8 v);
 extern void func_020b0c0c(P *p, s32 a, s32 b, s32 c, s32 d);
-extern u32 func_020b5278(u32 h, s32 v);
-extern u16 *func_020a38e8(u32 a, u8 b);
+extern u32 BattleSlot_GetProperty(u32 h, s32 v);
+extern u16 *UiTexture_GetRect(u32 a, u8 b);
 
 static inline BOOL fl(s32 h, u32 m)
 {
-    return (func_020b4e18(h, 8) & m) != 0;
+    return (Unit_GetProperty(h, 8) & m) != 0;
 }
 
 #pragma opt_lifetimes off
@@ -107,11 +107,11 @@ void func_020dd6f8(O *o)
     i = 0;
     goto c1;
 b1:
-    func_020b0b7c(func_020b1888(o->f24, t->h8[i]), v);
+    UiImage_SetPaletteIndex(UiElement_FindById(o->f24, t->h8[i]), v);
     i++;
 c1:
     if (i < 2) goto b1;
-    set458(func_020b1888(o->f24, t->h30), o);
+    set458(UiElement_FindById(o->f24, t->h30), o);
     if (o->a0 != 0) {
         v = 1;
     } else {
@@ -120,18 +120,18 @@ c1:
     i = 0;
     goto c2;
 b2:
-    func_020b0b7c(func_020b1888(o->f24, ((u16 *)t)[7 + i]), v);
+    UiImage_SetPaletteIndex(UiElement_FindById(o->f24, ((u16 *)t)[7 + i]), v);
     i++;
 c2:
     if (i < 2) goto b2;
-    p = func_020b1888(o->f24, t->he);
-    func_020b0c0c(p, 0, 2, 0, func_020b4e18(o->f80, 0xe));
-    n = func_020b4e18(o->f80, 0x1d);
+    p = UiElement_FindById(o->f24, t->he);
+    func_020b0c0c(p, 0, 2, 0, Unit_GetProperty(o->f80, 0xe));
+    n = Unit_GetProperty(o->f80, 0x1d);
     i = 0;
     goto c3;
 b3:
-    r5 = (u32)func_020b1888(o->f24, t->h12[i]);
-    func_020b0b7c((P *)r5, v);
+    r5 = (u32)UiElement_FindById(o->f24, t->h12[i]);
+    UiImage_SetPaletteIndex((P *)r5, v);
     if (n > 0x3e7) {
         func_020b0b90((P *)r5, 10);
         ((P *)r5)->f8_22 = 1;
@@ -140,16 +140,16 @@ b3:
 c3:
     if (i < 3) goto b3;
     if (n <= 0x3e7) {
-        p = func_020b1888(o->f24, t->h12[0]);
+        p = UiElement_FindById(o->f24, t->h12[0]);
         func_020b0c0c(p, 0, 3, 0, n);
     }
-    func_020b0b7c(func_020b1888(o->f24, t->h18), v);
-    n = func_020b4e18(o->f80, 0x1e);
+    UiImage_SetPaletteIndex(UiElement_FindById(o->f24, t->h18), v);
+    n = Unit_GetProperty(o->f80, 0x1e);
     i = 0;
     goto c4;
 b4:
-    r5 = (u32)func_020b1888(o->f24, t->h1a[i]);
-    func_020b0b7c((P *)r5, v);
+    r5 = (u32)UiElement_FindById(o->f24, t->h1a[i]);
+    UiImage_SetPaletteIndex((P *)r5, v);
     if (n > 0x3e7) {
         func_020b0b90((P *)r5, 0x16);
         ((P *)r5)->f8_22 = 1;
@@ -158,28 +158,28 @@ b4:
 c4:
     if (i < 3) goto b4;
     if (n <= 0x3e7) {
-        p = func_020b1888(o->f24, t->h1a[0]);
+        p = UiElement_FindById(o->f24, t->h1a[0]);
         func_020b0c0c(p, 0xc, 3, 0, n);
     }
     i = 0;
     goto c5;
 b5:
-    func_020b0b7c(func_020b1888(o->f24, t->h20[i]), v);
+    UiImage_SetPaletteIndex(UiElement_FindById(o->f24, t->h20[i]), v);
     i++;
 c5:
     if (i < 3) goto b5;
-    p = func_020b1888(o->f24, t->h20[0]);
-    func_020b0c0c(p, 0, 3, 0, func_020b4e18(o->f80, 0x1f));
-    func_020b0b7c(func_020b1888(o->f24, t->h26), v);
+    p = UiElement_FindById(o->f24, t->h20[0]);
+    func_020b0c0c(p, 0, 3, 0, Unit_GetProperty(o->f80, 0x1f));
+    UiImage_SetPaletteIndex(UiElement_FindById(o->f24, t->h26), v);
     i = 0;
     goto c6;
 b6:
-    func_020b0b7c(func_020b1888(o->f24, t->h28[i]), v);
+    UiImage_SetPaletteIndex(UiElement_FindById(o->f24, t->h28[i]), v);
     i++;
 c6:
     if (i < 3) goto b6;
-    p = func_020b1888(o->f24, t->h28[0]);
-    func_020b0c0c(p, 0xc, 3, 0, func_020b4e18(o->f80, 0x20));
+    p = UiElement_FindById(o->f24, t->h28[0]);
+    func_020b0c0c(p, 0xc, 3, 0, Unit_GetProperty(o->f80, 0x20));
     if (o->b85 == 1) {
         u32 k;
         if (o->a3 != 0) {
@@ -187,12 +187,12 @@ c6:
         } else {
             k = 0;
         }
-        p = func_020b1888(o->f24, 0x20);
+        p = UiElement_FindById(o->f24, 0x20);
         p->f8_22 = k;
-        p = func_020b1888(o->f24, 0x21);
+        p = UiElement_FindById(o->f24, 0x21);
         p->f8_22 = k;
     }
-    p = func_020b1888(o->f24, t->h2e);
+    p = UiElement_FindById(o->f24, t->h2e);
     r5 = 1;
     if (o->a1 != 0) {
         func_020b0b90(p, 0x1d);
@@ -202,14 +202,14 @@ c6:
         r5 = 0;
     }
     p->f8_22 = r5;
-    n = func_020b4e18(o->f80, 1);
+    n = Unit_GetProperty(o->f80, 1);
     if (n == 0) {
         r5 = 0;
     } else {
-        r5 = func_020b5278(n, 0x35);
+        r5 = BattleSlot_GetProperty(n, 0x35);
     }
-    p = func_020b1888(o->f24, t->hc);
-    w = func_020a38e8(p->f14, p->b1a);
+    p = UiElement_FindById(o->f24, t->hc);
+    w = UiTexture_GetRect(p->f14, p->b1a);
     {
         u32 a = o->h96;
         u16 k;

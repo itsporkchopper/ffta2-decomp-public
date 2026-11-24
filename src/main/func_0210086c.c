@@ -31,7 +31,7 @@ extern u32 *func_020bca7c(void);
 extern void func_020f6468(s32);
 extern s32 func_020f6458(void);
 extern s32 func_020ff234(s32);
-extern void func_020b26d8(W *);
+extern void UiObj_RequestDestroy(W *);
 
 void func_0210086c(W *self, s32 st)
 {
@@ -76,7 +76,7 @@ void func_0210086c(W *self, s32 st)
         self->f8c = func_020ff234(func_020e51f0(self->f90, data_0211e6c8));
         break;
     case 5:
-        func_020b26d8(self);
+        UiObj_RequestDestroy(self);
         break;
     }
     self->st = st;

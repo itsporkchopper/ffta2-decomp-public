@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020d0bf8(u32);
+extern s32 SaveData_GetFlag(u32);
 extern s32 func_020f4f08(u32);
 extern void func_020f2ec0(u32, s32, s32);
 extern u8 *func_020f21b8(u32);
@@ -8,7 +8,7 @@ void func_020f59b4(u32 x)
     if (x >= 0x200) {
         return;
     }
-    if (func_020d0bf8((u16)(x + 0x2e0)) == 0) {
+    if (SaveData_GetFlag((u16)(x + 0x2e0)) == 0) {
         return;
     }
     if (func_020f4f08(x) != 9) {

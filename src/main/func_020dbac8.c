@@ -38,20 +38,20 @@ extern char abs_000007cd[];
 extern char abs_00000171[];
 extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020f63dc(void);
-extern s32 func_020d0bf8(s32);
+extern s32 SaveData_GetFlag(s32);
 extern s32 func_020e501c(const char *, s32, O *);
-extern void func_020b278c(O *, s32, s32, s32, s32);
+extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern s32 func_021069fc(void *, s32);
 extern s32 func_020daf58(O *, S *);
-extern void func_020b25c8(O *);
-extern void func_020e50b8(s32);
-extern void func_020b26d8(O *);
+extern void UiObj_ShowTree(O *);
+extern void ResourceLoad_RequestDestroy(s32);
+extern void UiObj_RequestDestroy(O *);
 extern void func_020db9a0(O *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u8 func_020daa00(u32, s32);
 extern s32 func_02106a38(s32);
 extern s32 func_02093bb8(void);
-extern void func_020d0c78(s32, s32);
+extern void SaveData_SetByteVariable(s32, s32);
 extern void func_020bd24c(s32);
 extern void func_020f5e20(s32);
 extern void func_020a2b30(s32);
@@ -73,11 +73,11 @@ s32 func_020dbac8(O *o, Msg *m)
         if (func_020f63dc() == 0) {
             ((B1 *)&o->fc8)->f = 1;
         }
-        if (func_020d0bf8((s32)abs_000007cd) != 0) {
+        if (SaveData_GetFlag((s32)abs_000007cd) != 0) {
             ((B1 *)&o->fc8)->f = 1;
         }
         o->fd4 = func_020e501c(data_0211b010, 4, o);
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         data_02131644.f38 = o;
         break;
     case 7:
@@ -103,14 +103,14 @@ s32 func_020dbac8(O *o, Msg *m)
             o->fcc = func_020daf58(o, &s);
             o->st = 1;
             o->st2 = 1;
-            func_020b25c8(o);
+            UiObj_ShowTree(o);
         } else {
             if (o->fd4 != 0) {
-                func_020e50b8(o->fd4);
+                ResourceLoad_RequestDestroy(o->fd4);
                 o->fd4 = 0;
             }
             o->st = 6;
-            func_020b26d8(o);
+            UiObj_RequestDestroy(o);
             o->st2 = 3;
         }
         break;
@@ -224,7 +224,7 @@ s32 func_020dbac8(O *o, Msg *m)
         if (o->fd0 != 0) {
             if (o->b7e == 0) break;
             if (m->f4 == 0) {
-                func_020d0c78((s32)abs_00000171, o->b7e);
+                SaveData_SetByteVariable((s32)abs_00000171, o->b7e);
                 func_020bd24c(o->b7e);
                 func_020f5e20(o->b7e);
                 func_020a2b30(0x13);

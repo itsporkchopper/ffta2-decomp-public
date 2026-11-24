@@ -2,7 +2,7 @@
 typedef struct { u8 p0[0x37]; u8 f37; } G;
 extern G data_0212eed0;
 typedef struct { u8 p0[0x10]; u8 f10; } Q;
-extern s32 func_020d0bf8(s32);
+extern s32 SaveData_GetFlag(s32);
 extern Q *func_020bcb88(void);
 extern s32 func_020ba3b4(s32, s32, s32, s32);
 s32 func_02091c6c(s32 a)
@@ -12,7 +12,7 @@ s32 func_02091c6c(s32 a)
     t = 0;
     if (q != 0) t = q->f10;
     data_0212eed0.f37 = 0;
-    if (func_020d0bf8(0x61a) != 0 || func_020ba3b4(1, 1, 1, 1) <= 0) {
+    if (SaveData_GetFlag(0x61a) != 0 || func_020ba3b4(1, 1, 1, 1) <= 0) {
         data_0212eed0.f37 = 2;
         return 0x10;
     }
@@ -36,7 +36,7 @@ s32 func_02091c6c(s32 a)
     default:
         goto ret;
     }
-    if (func_020d0bf8(0x61b) != 0) {
+    if (SaveData_GetFlag(0x61b) != 0) {
         data_0212eed0.f37 = 1;
         return 0x10;
     }

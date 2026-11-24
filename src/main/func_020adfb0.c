@@ -5,13 +5,13 @@ extern Ent data_02130c80[];
 extern struct { u8 pad[0x1c]; u32 f1c; } data_02130da0;
 extern struct { u8 pad[0x18]; u32 f18; } data_02130dec;
 extern struct { u8 pad[0x76e]; u8 f76e; } data_02130510;
-extern u32 func_020b4e18(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
 extern void func_020a5c04(P *);
 extern u32 G2S_GetBG2ScrPtr(void);
 extern void MI_CpuCopy8(void *, u32, s32);
 extern void func_020bd0cc(u32);
-static inline BOOL t1(u32 a) { return (func_020b4e18(a, 8) & 1) != 0; }
-static inline BOOL t4(u32 a) { return (func_020b4e18(a, 8) & 4) != 0; }
+static inline BOOL t1(u32 a) { return (Unit_GetProperty(a, 8) & 1) != 0; }
+static inline BOOL t4(u32 a) { return (Unit_GetProperty(a, 8) & 4) != 0; }
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 void func_020adfb0(u32 a, s32 b) {

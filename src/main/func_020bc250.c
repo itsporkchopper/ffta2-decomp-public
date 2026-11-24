@@ -1,11 +1,11 @@
 #include "types.h"
-extern u32 func_020b4e18(u8 *o, u32 m);
-extern u8 *func_020cb3bc(u32 h);
+extern u32 Unit_GetProperty(u8 *o, u32 m);
+extern u8 *ItemData_GetRecord(u32 h);
 static inline BOOL z(u8 *o) {
-    return func_020b4e18(o, 6) == 0;
+    return Unit_GetProperty(o, 6) == 0;
 }
 static inline BOOL has(u8 *o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
 u32 func_020bc250(u8 *o) {
@@ -20,7 +20,7 @@ u32 func_020bc250(u8 *o) {
 body:
     h = ((u16 *)(o + 0x44))[i];
     if (h != 0) {
-        v = func_020cb3bc(h)[0x12];
+        v = ItemData_GetRecord(h)[0x12];
         if (v >= 0x45 && v <= 0x51) mask |= (u16)(1 << (v - 0x45));
     }
     i++;

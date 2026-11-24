@@ -26,22 +26,22 @@ typedef struct { u8 a; u8 b; u32 c; } S;
 extern u32 func_020f5904(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020e501c(void *s, u32 n, void *o);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b25c8(void *o);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_ShowTree(void *o);
 extern void *func_020e5238(u32 a, u32 b);
 extern void func_02042460(void *a, u32 b);
 extern O *func_020fd914(u32 a);
 extern void func_020fdfdc(O *o);
 extern void func_020f5618(u32 a);
 extern O *func_020fc424(O *o);
-extern void func_020b2658(void *o);
+extern void UiObj_HideTree(void *o);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void func_02042534(void *a, u32 b, u32 c);
 extern u32 func_020fd808(O *o);
 extern void func_020fdb9c(O *o, u32 a);
-extern void func_020e50b8(u32 a);
+extern void ResourceLoad_RequestDestroy(u32 a);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 s32 func_020fe260(O *o, M *m)
 {
@@ -96,8 +96,8 @@ s32 func_020fe260(O *o, M *m)
         o->fb0 = func_020e501c(s, n, o);
         break;
     case 7:
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
-        func_020b25c8(o);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(o);
         break;
     case 3:
         func_02042460(func_020e5238(o->fb0, o->b87), 0);
@@ -126,7 +126,7 @@ s32 func_020fe260(O *o, M *m)
     d1:
         if (o->h88 == 0 && a == o->b86) {
             *(u32 *)&o->f8c &= ~2;
-            func_020b2658(o);
+            UiObj_HideTree(o);
         }
         break;
     case 12:
@@ -160,7 +160,7 @@ s32 func_020fe260(O *o, M *m)
         q = o->f94[i];
         if (q != 0) {
             q->b7c = n;
-            func_020b2658(q);
+            UiObj_HideTree(q);
         }
         i++;
     c3:
@@ -168,7 +168,7 @@ s32 func_020fe260(O *o, M *m)
         q = o->f90;
         if (q != 0) {
             q->b7c = 5;
-            func_020b2658(q);
+            UiObj_HideTree(q);
         }
         *(u32 *)&o->f8c |= 2;
         func_02042534(func_020e5238(o->fb0, o->b87), 0x1e, 0);
@@ -191,7 +191,7 @@ s32 func_020fe260(O *o, M *m)
         break;
     case 2:
         if (o->fb0 != 0) {
-            func_020e50b8(o->fb0);
+            ResourceLoad_RequestDestroy(o->fb0);
             o->fb0 = 0;
         }
         break;

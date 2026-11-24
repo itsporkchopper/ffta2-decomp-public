@@ -8,8 +8,8 @@ extern s32 func_020bcd18(u32 a, u32 b);
 extern s32 func_020bcd68(s32 a);
 extern s32 func_020986d0(u32 a);
 extern s32 func_02098938(u32 a);
-extern s32 func_020b5980(u32 a, s32 b);
-extern s32 func_020d0bf8(s32 a);
+extern s32 Unit_TestFlagSafe(u32 a, s32 b);
+extern s32 SaveData_GetFlag(s32 a);
 extern s32 BitArray_Test(u8 *p, s32 i);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern void func_020bd444(void *self, s32 i);
@@ -36,7 +36,7 @@ typedef struct {
 } A;
 static inline s32 either(u32 h, s32 x, s32 y)
 {
-    if (func_020b5980(h, x) != 0 || func_020b5980(h, y) != 0) return 1;
+    if (Unit_TestFlagSafe(h, x) != 0 || Unit_TestFlagSafe(h, y) != 0) return 1;
     return 0;
 }
 s32 func_020bd55c(S *self, A *a, u8 *b)
@@ -77,7 +77,7 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
             }
         }
         if (r6 != 0) {
-            if (func_020b5980(self->f7c, 0xb) != 0 || func_020b5980(self->f7c, 0x20) != 0 || func_020b5980(self->f7c, 0xe) != 0) func_020bd444(self, 0);
+            if (Unit_TestFlagSafe(self->f7c, 0xb) != 0 || Unit_TestFlagSafe(self->f7c, 0x20) != 0 || Unit_TestFlagSafe(self->f7c, 0xe) != 0) func_020bd444(self, 0);
             if ((self->f5ac & 1) == 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, 0, 1);
             n++;
         }
@@ -90,12 +90,12 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
     *(u32 *)(b + (n + 1) * 4 + 4) = Msg_GetString(0x2336, 0, 0);
     *(u16 *)(b + (n + 1) * 2 + 0x408) = 3;
     if ((self->f5ac & 1) == 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 1, 1);
-    if (func_020d0bf8(0x32) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 1, 1);
-    if (func_020b5980(self->f7c, 0xb) != 0 || func_020b5980(self->f7c, 0x20) != 0) func_020bd444(self, n + 1);
+    if (SaveData_GetFlag(0x32) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 1, 1);
+    if (Unit_TestFlagSafe(self->f7c, 0xb) != 0 || Unit_TestFlagSafe(self->f7c, 0x20) != 0) func_020bd444(self, n + 1);
     *(u32 *)(b + (n + 2) * 4 + 4) = Msg_GetString(0x2337, 0, 0);
     *(u16 *)(b + (n + 2) * 2 + 0x408) = 4;
-    if (func_020d0bf8(0x33) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 2, 1);
-    if (func_020d0bf8(0x32) != 0 && (self->f5ac & 2) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 2, 1);
+    if (SaveData_GetFlag(0x33) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 2, 1);
+    if (SaveData_GetFlag(0x32) != 0 && (self->f5ac & 2) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 2, 1);
     a->f0 = (n + 3) == 4;
     a->f20 = 2;
     a->f1a = n + 3;

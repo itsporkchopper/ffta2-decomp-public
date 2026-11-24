@@ -78,8 +78,8 @@ extern Tab *func_02085850(s32);
 extern Rect *func_0208582c(s32);
 extern s32 func_02053f8c(void);
 extern s32 func_020a37dc(Tab *, s32);
-extern void *func_020a370c(const u8 *);
-extern Rect *func_020a38e8(void *, s32);
+extern void *UiTexture_FindByName(const u8 *);
+extern Rect *UiTexture_GetRect(void *, s32);
 extern void DList_Append(Obj *, void *);
 
 #pragma opt_strength_reduction off
@@ -188,30 +188,30 @@ Obj *func_020544b4(Par *p, u32 a, s32 b)
     }
     if (o->f388 != 1) {
         if (o->f388 == 0) {
-            t = func_020a370c(data_0211c3d8);
-            arr[0] = func_020a38e8(t, 0);
-            arr[1] = func_020a38e8(t, 1);
-            arr[2] = func_020a38e8(t, 2);
-            arr[3] = func_020a38e8(t, 3);
-            arr[4] = func_020a38e8(t, 4);
-            arr[5] = func_020a38e8(t, 5);
-            arr[6] = func_020a38e8(t, 6);
-            arr[7] = func_020a38e8(t, 7);
-            arr[8] = func_020a38e8(t, 8);
+            t = UiTexture_FindByName(data_0211c3d8);
+            arr[0] = UiTexture_GetRect(t, 0);
+            arr[1] = UiTexture_GetRect(t, 1);
+            arr[2] = UiTexture_GetRect(t, 2);
+            arr[3] = UiTexture_GetRect(t, 3);
+            arr[4] = UiTexture_GetRect(t, 4);
+            arr[5] = UiTexture_GetRect(t, 5);
+            arr[6] = UiTexture_GetRect(t, 6);
+            arr[7] = UiTexture_GetRect(t, 7);
+            arr[8] = UiTexture_GetRect(t, 8);
         } else if (o->f388 == 2) {
             o->x10 = 0;
             o->w14 = 0x100;
             *(u32 *)&p->f20 |= 4;
-            t = func_020a370c(data_0211c3e4);
-            arr[0] = func_020a38e8(t, 0);
-            arr[1] = func_020a38e8(t, 1);
-            arr[2] = func_020a38e8(t, 2);
-            arr[3] = func_020a38e8(t, 3);
-            arr[4] = func_020a38e8(t, 4);
-            arr[5] = func_020a38e8(t, 5);
-            arr[6] = func_020a38e8(t, 6);
-            arr[7] = func_020a38e8(t, 7);
-            arr[8] = func_020a38e8(t, 8);
+            t = UiTexture_FindByName(data_0211c3e4);
+            arr[0] = UiTexture_GetRect(t, 0);
+            arr[1] = UiTexture_GetRect(t, 1);
+            arr[2] = UiTexture_GetRect(t, 2);
+            arr[3] = UiTexture_GetRect(t, 3);
+            arr[4] = UiTexture_GetRect(t, 4);
+            arr[5] = UiTexture_GetRect(t, 5);
+            arr[6] = UiTexture_GetRect(t, 6);
+            arr[7] = UiTexture_GetRect(t, 7);
+            arr[8] = UiTexture_GetRect(t, 8);
         }
         i = 0;
         goto c1;

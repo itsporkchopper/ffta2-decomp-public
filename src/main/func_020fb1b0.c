@@ -12,10 +12,10 @@ extern void func_021031b8(void *);
 extern u32 func_02024904(void);
 extern void func_020496cc(u32, DD *);
 extern void func_02024918(u32);
-extern s32 func_020b5980(u32, u32);
+extern s32 Unit_TestFlagSafe(u32, u32);
 extern s32 func_020621f8(u32);
 extern void func_0206e018(u32, u8 *, u8 *);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern s32 func_02063524(u32);
 extern void func_0208158c(u32, u32, u32, DD *);
 extern u8 *Battle_GetContext(void);
@@ -31,7 +31,7 @@ extern void func_020249c8(u32);
 extern s32 func_02103368(void *);
 extern void func_02103204(void *);
 #pragma opt_strength_reduction off
-static inline BOOL chk(u32 id, u32 m) { return (func_020b4e18(id, 8) & m) != 0; }
+static inline BOOL chk(u32 id, u32 m) { return (Unit_GetProperty(id, 8) & m) != 0; }
 s32 func_020fb1b0(E *ents, s32 count, s32 flag, DD *d, void **head)
 {
     u32 st[0xf0 / 4];
@@ -54,8 +54,8 @@ s32 func_020fb1b0(E *ents, s32 count, s32 flag, DD *d, void **head)
 body:
 
     r5 = 0;
-    if (func_020b5980(F0, 2) != 0) r5 = 1;
-    if (func_020b5980(F0, 2) == 0) {
+    if (Unit_TestFlagSafe(F0, 2) != 0) r5 = 1;
+    if (Unit_TestFlagSafe(F0, 2) == 0) {
         if (func_020621f8(F0) == 0) goto next;
     }
     func_0206e018(F0, &b15, &b14);

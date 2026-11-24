@@ -11,13 +11,13 @@ extern void func_020812dc(S *, N *);
 extern u32 func_020fae00(void *, u32, u32);
 extern u32 func_020face4(void *, u32);
 extern void func_020ba308(u32);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern void func_020fab54(void *, u32, u32, u32, u32);
 extern R *func_020fad98(void);
 extern void func_02064028(void *);
 static inline BOOL bit(u32 h)
 {
-    return (func_020b4e18(h, 8) & 1) != 0;
+    return (Unit_GetProperty(h, 8) & 1) != 0;
 }
 void func_020826a0(S *self, void *list)
 {

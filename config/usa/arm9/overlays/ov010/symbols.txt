@@ -18,4 +18,4 @@ data_ov010_02135760 kind:data(any) addr:0x02135760
 data_ov010_02135768 kind:data(any) addr:0x02135768
 data_ov010_02135774 kind:data(any) addr:0x02135774
 data_ov010_02135780 kind:data(any) addr:0x02135780
-data_ov010_021357a0 kind:bss addr:0x021357a0
+gTitle kind:bss addr:0x021357a0

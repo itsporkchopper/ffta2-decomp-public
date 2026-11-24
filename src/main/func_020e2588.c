@@ -64,7 +64,7 @@ extern void func_020e52fc(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 Obj_GetStateById(s32 h);
 extern s32 func_02053a58(s32 h);
-extern void func_020b2800(u32 a, void *r);
+extern void UiObj_CallHandler(u32 a, void *r);
 extern void func_020e2534(O *o);
 extern void func_020e24e0(O *o);
 extern void func_020e1cc0(s32 h);
@@ -118,7 +118,7 @@ s32 func_020e2588(O *o, M *m)
                     if (o->fe0_0 && o->f7c != 0) {
                         l.p.cmd = 0xf;
                         l.p.a = o->fb4;
-                        func_020b2800(o->f7c, &l.p);
+                        UiObj_CallHandler(o->f7c, &l.p);
                     }
                 }
             }
@@ -141,7 +141,7 @@ s32 func_020e2588(O *o, M *m)
                     if (r != o->fb4) {
                         o->fb4 = r;
                         l.q.cmd = 0xf;
-                        func_020b2800(o->f7c, &l.q);
+                        UiObj_CallHandler(o->f7c, &l.q);
                     }
                     r = Obj_GetStateById(o->fdc);
                     l.q.cmd = 0;
@@ -157,7 +157,7 @@ s32 func_020e2588(O *o, M *m)
                         break;
                     }
                     if (l.q.cmd != 0) {
-                        func_020b2800(o->f7c, &l.q);
+                        UiObj_CallHandler(o->f7c, &l.q);
                         func_020e2534(o);
                     }
                 }

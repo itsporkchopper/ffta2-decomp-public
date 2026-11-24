@@ -47,7 +47,7 @@ func_ov005_02135edc kind:function(arm,size=0x8c) addr:0x02135edc
 func_ov005_02135f68 kind:function(arm,size=0x178) addr:0x02135f68
 func_ov005_021360e0 kind:function(arm,size=0xd4) addr:0x021360e0
 func_ov005_021361b4 kind:function(arm,size=0x5c) addr:0x021361b4
-func_ov005_02136210 kind:function(arm,size=0x6c) addr:0x02136210
+AuctionSub_SetWindowText kind:function(arm,size=0x6c) addr:0x02136210
 func_ov005_0213627c kind:function(arm,size=0xb8) addr:0x0213627c
 func_ov005_02136334 kind:function(arm,size=0x94) addr:0x02136334
 func_ov005_021363c8 kind:function(arm,size=0x90) addr:0x021363c8
@@ -70,7 +70,7 @@ func_ov005_0213788c kind:function(arm,size=0x288) addr:0x0213788c
 func_ov005_02137b14 kind:function(arm,size=0x88) addr:0x02137b14
 func_ov005_02137b9c kind:function(arm,size=0x40) addr:0x02137b9c
 func_ov005_02137bdc kind:function(arm,size=0xcf0) addr:0x02137bdc
-func_ov005_021388cc kind:function(arm,size=0x248) addr:0x021388cc
+AuctionSub_Main kind:function(arm,size=0x248) addr:0x021388cc
 func_ov005_02138b14 kind:function(arm,size=0x1b8) addr:0x02138b14
 data_ov005_02138ccc kind:data(any) addr:0x02138ccc
 data_ov005_02138cd6 kind:data(any) addr:0x02138cd6
@@ -86,4 +86,4 @@ data_ov005_02138d80 kind:data(any) addr:0x02138d80
 data_ov005_02138d94 kind:data(any) addr:0x02138d94
 data_ov005_02138da4 kind:data(any) addr:0x02138da4
 data_ov005_02138dac kind:data(any) addr:0x02138dac
-data_ov005_02138dc0 kind:bss addr:0x02138dc0
+gAuctionSub kind:bss addr:0x02138dc0

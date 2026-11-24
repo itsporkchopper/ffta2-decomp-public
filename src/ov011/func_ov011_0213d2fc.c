@@ -5,8 +5,8 @@ typedef struct {
     void *p88[16];
 } Self;
 
-extern void func_020b26d8(void *);
-extern void func_020b1fdc(void *);
+extern void UiObj_RequestDestroy(void *);
+extern void UiObj_Destroy(void *);
 
 void func_ov011_0213d2fc(Self *self) {
     s32 i = 0;
@@ -14,9 +14,9 @@ void func_ov011_0213d2fc(Self *self) {
 body:
     if (self->p88[i] != 0) {
         if (i == 15) {
-            func_020b26d8(self->p88[i]);
+            UiObj_RequestDestroy(self->p88[i]);
         } else {
-            func_020b1fdc(self->p88[i]);
+            UiObj_Destroy(self->p88[i]);
         }
     }
     i++;

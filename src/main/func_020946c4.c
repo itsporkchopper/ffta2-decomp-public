@@ -1,9 +1,9 @@
 #include "types.h"
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u32 func_0206deac();
 extern void func_0206e6ac();
 extern u32 func_0206e8f8();
-static inline BOOL z6(u32 a) { return func_020b4e18(a, 6) == 0; }
+static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 u32 func_020946c4(u32 a, u32 b)
 {
     u32 r = 1;

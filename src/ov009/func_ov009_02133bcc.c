@@ -24,16 +24,16 @@ typedef struct {
 extern G *data_ov009_02134e6c;
 
 extern void Pad_ClearPressed(void);
-extern void func_020ca9bc(void *a);
+extern void HitRects_Register(void *a);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 func_020ca7b4(void *a, u32 b, u32 c, u32 d);
+extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern s32 func_020ca90c(void *a, u32 b, u32 c);
 extern void func_020a2ae8(s32 a);
 extern s32 func_020e0cc0(s32 a);
 extern void func_0210ceb4(s32 a);
-extern void func_020caa18(void *a);
+extern void HitRects_Unregister(void *a);
 
 #pragma opt_propagation off
 s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
@@ -48,13 +48,13 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
 
     data_ov009_02134e6c->w20 = prev;
     Pad_ClearPressed();
-    func_020ca9bc(o->o80);
+    HitRects_Register(o->o80);
     for (;;) {
         keys = Pad_GetPressed();
         t = func_020ca450();
         if (t != 0 && Touch_GetPos(&bx[1], &bx[0])) {
             if (t & 1) {
-                r = func_020ca7b4(o->o80, bx[1], bx[0], 1);
+                r = HitRects_FindAt(o->o80, bx[1], bx[0], 1);
                 q = func_020ca90c(o->o80, bx[1], bx[0]);
                 if (r != -1 && q == 0) {
                     sel = r;
@@ -65,7 +65,7 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
                     func_020a2ae8(8);
                 }
             } else if (t & 2) {
-                r = func_020ca7b4(o->o80, bx[1], bx[0], 1);
+                r = HitRects_FindAt(o->o80, bx[1], bx[0], 1);
                 if (func_020e0cc0(1) == 3) {
                     keys = 2;
                 } else if (r != -1 && r != prev) {
@@ -104,7 +104,7 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
         }
         c->cb(1);
     }
-    func_020caa18(o->o80);
+    HitRects_Unregister(o->o80);
     return sel;
 }
 

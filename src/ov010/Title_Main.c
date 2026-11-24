@@ -27,7 +27,7 @@ typedef struct {
     void (*cb)(int);
 } A;
 
-extern G *data_ov010_021357a0;
+extern G *gTitle;
 
 
 extern void func_ov010_0213400c(A *a);
@@ -44,13 +44,13 @@ extern s32 func_ov010_02134954(A *a, u32 b, u32 c, s32 d);
 extern void func_02027e44(s32);
 extern void func_02042534(void *, u32, u32);
 extern void func_02042460(void *, u32);
-extern void func_020b274c(void *, u32);
-extern void func_020caa18(u32);
+extern void UiObj_SetVisible(void *, u32);
+extern void HitRects_Unregister(u32);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
-extern void func_020ca9bc(void *);
+extern void HitRects_Register(void *);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca7b4(void *, u32, u32, u32);
+extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern void func_020a2ae8(u32);
 extern void func_020a2b30(u32);
 extern void Pad_ClearPressed(void);
@@ -99,9 +99,9 @@ s32 Title_Main(A *a)
     func_0201b2b4(0x7f);
     func_02003608(0x400006c, 0);
     func_0201ddf0(a, func_ov010_02134a18);
-    sel = data_ov010_021357a0->wec;
-    r6 = data_ov010_021357a0->wf0;
-    r7 = data_ov010_021357a0->wf4;
+    sel = gTitle->wec;
+    r6 = gTitle->wf0;
+    r7 = gTitle->wf4;
     psel = sel;
     p1 = r6;
     p2 = r7;
@@ -127,56 +127,56 @@ s32 Title_Main(A *a)
             a->cb(8);
             func_021129a4();
         }
-        data_ov010_021357a0->w140 = 0;
-        func_02042534(data_ov010_021357a0->w10c, 1, 0x64);
-        func_02042460(data_ov010_021357a0->w10c, 0);
+        gTitle->w140 = 0;
+        func_02042534(gTitle->w10c, 1, 0x64);
+        func_02042460(gTitle->w10c, 0);
         func_02027e44(func_ov010_02134954(a, 3, 1, 0));
-        data_ov010_021357a0->w104 = 0;
-        data_ov010_021357a0->w108 = 0;
-        func_020b274c(data_ov010_021357a0->w1c, 1);
+        gTitle->w104 = 0;
+        gTitle->w108 = 0;
+        UiObj_SetVisible(gTitle->w1c, 1);
         func_0208a55c(0x10, 0x1e, 0);
         i = 0;
         one = 1;
         goto l1c;
 l1b:
-        data_ov010_021357a0->w104 = i;
+        gTitle->w104 = i;
         a->cb(one);
         i++;
 l1c:
         if (i <= 0x1f) goto l1b;
         handle = func_ov010_02134954(a, 1, 1, 0x63);
-        func_020b274c(data_ov010_021357a0->w20, 1);
-        func_020b274c(data_ov010_021357a0->w24, 1);
+        UiObj_SetVisible(gTitle->w20, 1);
+        UiObj_SetVisible(gTitle->w24, 1);
         i = 0;
         one = 1;
         goto l2c;
 l2b:
-        data_ov010_021357a0->w108 = i;
+        gTitle->w108 = i;
         a->cb(one);
         i++;
 l2c:
         if (i <= 0x1f) goto l2b;
         cnt = 0;
-        func_020caa18(0);
+        HitRects_Unregister(0);
         for (;;) {
             keys = Pad_GetPressed();
             w.t = func_020ca450();
-            obj = data_ov010_021357a0->w20;
-            func_020ca9bc((u8 *)obj + 0x7c);
+            obj = gTitle->w20;
+            HitRects_Register((u8 *)obj + 0x7c);
             if (w.t != 0 && Touch_GetPos(&w.cx, &w.cy) != 0) {
                 if (w.t & 1) {
-                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
+                    r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                     cnt = 0;
                     if (r != -1) {
                         sel = r;
                     }
-                    if (data_ov010_021357a0->wec != sel) {
+                    if (gTitle->wec != sel) {
                         psel = -1;
                         keys = 0;
                         func_020a2ae8(8);
                     }
                 } else if (w.t & 2) {
-                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
+                    r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                     cnt = 0;
                     if (r != -1) {
                         if (r != psel) {
@@ -205,26 +205,26 @@ e0:
                 cnt = 0;
                 func_020a2ae8(8);
             }
-            data_ov010_021357a0->wec = sel;
+            gTitle->wec = sel;
             flag = 0;
-            if (sel == 1 && data_ov010_021357a0->wfc == 0) {
+            if (sel == 1 && gTitle->wfc == 0) {
                 flag = 1;
             }
-            if (sel == 2 && data_ov010_021357a0->wf8 == 0) {
+            if (sel == 2 && gTitle->wf8 == 0) {
                 flag = 1;
             }
-            if (sel == 3 && data_ov010_021357a0->w100 == 0) {
+            if (sel == 3 && gTitle->w100 == 0) {
                 flag = 1;
             }
             if (keys & 1) {
                 if (flag == 0) {
-                    func_020caa18(0);
+                    HitRects_Unregister(0);
                     if (sel == 0) {
-                        obj = data_ov010_021357a0->w28;
-                        func_020ca9bc((u8 *)obj + 0x7c);
+                        obj = gTitle->w28;
+                        HitRects_Register((u8 *)obj + 0x7c);
                         func_020a2ae8(1);
-                        func_020b274c(data_ov010_021357a0->w20, 0);
-                        func_020b274c(data_ov010_021357a0->w28, 1);
+                        UiObj_SetVisible(gTitle->w20, 0);
+                        UiObj_SetVisible(gTitle->w28, 1);
                         Pad_ClearPressed();
                         a->cb(1);
                         for (;;) {
@@ -232,7 +232,7 @@ e0:
                             ta = func_020ca450();
                             if (ta != 0 && Touch_GetPos(&w.cx, &w.cy) != 0) {
                                 if (ta & 5) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
+                                    r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                                     cnt = 0;
                                     if (r != -1) {
                                         r6 = r;
@@ -241,13 +241,13 @@ e0:
                                     if (ta & 4) {
                                         if (r != -1) r8 = 0; else r8 = 1;
                                     }
-                                    if (data_ov010_021357a0->wf0 != r6) {
+                                    if (gTitle->wf0 != r6) {
                                         p1 = -1;
                                         keys = 0;
                                         func_020a2ae8(8);
                                     }
                                 } else if (ta & 2) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
+                                    r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                                     cnt = 0;
                                     if (r == -1) {
                                         if (r8 != 0) {
@@ -282,14 +282,14 @@ ep1:
                                 func_020a2ae8(8);
                                 p1 = r6;
                             }
-                            data_ov010_021357a0->wf0 = r6;
+                            gTitle->wf0 = r6;
                             if (keys & 2) {
-                                func_020caa18(0);
+                                HitRects_Unregister(0);
                                 r6 = 0;
                                 p1 = 0;
                                 func_020a2ae8(4);
-                                func_020b274c(data_ov010_021357a0->w28, r6);
-                                func_020b274c(data_ov010_021357a0->w20, 1);
+                                UiObj_SetVisible(gTitle->w28, r6);
+                                UiObj_SetVisible(gTitle->w20, 1);
                                 cnt = r6;
                                 break;
                             } else if (keys & 1) {
@@ -298,7 +298,7 @@ ep1:
                                 break;
                             } else {
                                 cnt++;
-                                if (data_ov010_021357a0->w140 < 0x1824 || cnt <= 0x1e) {
+                                if (gTitle->w140 < 0x1824 || cnt <= 0x1e) {
                                     a->cb(1);
                                     continue;
                                 }
@@ -306,11 +306,11 @@ ep1:
                             }
                         }
                     } else if (sel == 4) {
-                        obj = data_ov010_021357a0->w2c;
-                        func_020ca9bc((u8 *)obj + 0x7c);
+                        obj = gTitle->w2c;
+                        HitRects_Register((u8 *)obj + 0x7c);
                         func_020a2ae8(1);
-                        func_020b274c(data_ov010_021357a0->w20, 0);
-                        func_020b274c(data_ov010_021357a0->w2c, 1);
+                        UiObj_SetVisible(gTitle->w20, 0);
+                        UiObj_SetVisible(gTitle->w2c, 1);
                         Pad_ClearPressed();
                         a->cb(1);
                         for (;;) {
@@ -318,7 +318,7 @@ ep1:
                             tb = func_020ca450();
                             if (tb != 0 && Touch_GetPos(&w.cx, &w.cy) != 0) {
                                 if (tb & 5) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
+                                    r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                                     cnt = 0;
                                     if (r != -1) {
                                         r7 = r;
@@ -327,13 +327,13 @@ ep1:
                                     if (tb & 4) {
                                         if (r != -1) r8 = 0; else r8 = 1;
                                     }
-                                    if (data_ov010_021357a0->wf4 != r7) {
+                                    if (gTitle->wf4 != r7) {
                                         p2 = -1;
                                         keys = 0;
                                         func_020a2ae8(8);
                                     }
                                 } else if (tb & 2) {
-                                    r = func_020ca7b4((u8 *)obj + 0x7c, w.cx, w.cy, 1);
+                                    r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
                                     cnt = 0;
                                     if (r == -1) {
                                         if (r8 != 0) {
@@ -368,14 +368,14 @@ ep2:
                                 p2 = r7;
                                 func_020a2ae8(8);
                             }
-                            data_ov010_021357a0->wf4 = r7;
+                            gTitle->wf4 = r7;
                             if (keys & 2) {
-                                func_020caa18(0);
+                                HitRects_Unregister(0);
                                 r7 = func_ov010_02133f7c();
                                 p2 = r7;
                                 func_020a2ae8(4);
-                                func_020b274c(data_ov010_021357a0->w2c, 0);
-                                func_020b274c(data_ov010_021357a0->w20, 1);
+                                UiObj_SetVisible(gTitle->w2c, 0);
+                                UiObj_SetVisible(gTitle->w20, 1);
                                 cnt = 0;
                                 break;
                             } else if (keys & 1) {
@@ -384,7 +384,7 @@ ep2:
                                 break;
                             } else {
                                 cnt++;
-                                if (data_ov010_021357a0->w140 < 0x1824 || cnt <= 0x1e) {
+                                if (gTitle->w140 < 0x1824 || cnt <= 0x1e) {
                                     a->cb(1);
                                     continue;
                                 }
@@ -404,15 +404,15 @@ ep2:
                 break;
             }
             cnt++;
-            if (data_ov010_021357a0->w140 < 0x1824 || cnt <= 0x1e) {
+            if (gTitle->w140 < 0x1824 || cnt <= 0x1e) {
                 a->cb(1);
                 continue;
             }
             break;
         }
 fin:
-        func_020caa18(0);
-        func_02042534(data_ov010_021357a0->w10c, 0x1e, 0);
+        HitRects_Unregister(0);
+        func_02042534(gTitle->w10c, 0x1e, 0);
         func_0208a55c(1, 0x1e, 0);
         one = 1;
         for (;;) {
@@ -420,21 +420,21 @@ fin:
             a->cb(one);
         }
         func_02027e44(handle);
-        func_02042588(data_ov010_021357a0->w10c);
-        func_020b274c(data_ov010_021357a0->w1c, 0);
-        func_020b274c(data_ov010_021357a0->w20, 0);
-        func_020b274c(data_ov010_021357a0->w24, 0);
-        func_020b274c(data_ov010_021357a0->w28, 0);
-        func_020b274c(data_ov010_021357a0->w2c, 0);
+        func_02042588(gTitle->w10c);
+        UiObj_SetVisible(gTitle->w1c, 0);
+        UiObj_SetVisible(gTitle->w20, 0);
+        UiObj_SetVisible(gTitle->w24, 0);
+        UiObj_SetVisible(gTitle->w28, 0);
+        UiObj_SetVisible(gTitle->w2c, 0);
         a->cb(1);
         if (done == 0) {
             sel = 6;
             done = 1;
-            data_ov010_021357a0->wec = sel;
+            gTitle->wec = sel;
         }
         if (done != 0) {
             if (sel == 4) {
-                func_ov010_02133fc8(data_ov010_021357a0->wf4);
+                func_ov010_02133fc8(gTitle->wf4);
                 func_0201f698(1);
                 func_02113fac();
                 r = func_0210cf9c(&w.buf36);
@@ -468,8 +468,8 @@ fin:
                 func_02113fc0();
                 func_0201f698(0);
             } else if (sel == 0) {
-                func_021129b8(data_ov010_021357a0->wf0);
-                if (data_ov010_021357a0->wf0 == 1) {
+                func_021129b8(gTitle->wf0);
+                if (gTitle->wf0 == 1) {
                     func_0208a55c(0x20, 0xf, 0);
                     one = 1;
                     for (;;) {

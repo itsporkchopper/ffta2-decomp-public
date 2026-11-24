@@ -54,19 +54,19 @@ typedef struct {
     u8 b9;
 } Ent;
 
-extern Obj *func_ov011_021345dc(Self *);
+extern Obj *PartyMenu_GetSelectedEntry(Self *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_020b6140(Obj *, s32);
+extern s32 Unit_GetDataProperty(Obj *, s32);
 extern void func_020b9d28(void *, Obj *, s32);
-extern s32 func_020b4e18(Obj *, s32);
+extern s32 Unit_GetProperty(Obj *, s32);
 extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020b51d4(Obj *);
 extern Ent *func_020cb494(s32);
-extern s32 func_020b59a8(s32, s32, s32);
+extern s32 UnitData_GetProperty(s32, s32, s32);
 extern void *Msg_GetString(u16, s32, s32);
 extern s32 func_020b7c40(Obj *, u8, void *);
 extern s32 func_ov011_0213bc9c(Obj *);
-extern s32 func_020d0bf8(void);
+extern s32 SaveData_GetFlag(void);
 extern s32 func_020ef63c(s32, s32, s32, s32, void *, s32, s32);
 extern s32 func_020b99cc(Obj *, s32, s32);
 extern s32 func_020b5110(Obj *);
@@ -93,22 +93,22 @@ s32 func_ov011_0213bd20(Self *self) {
     u32 p10;
 
     it = self->p218;
-    obj = func_ov011_021345dc(self);
+    obj = PartyMenu_GetSelectedEntry(self);
     cnt = 0;
     MI_CpuFill8(it, 0, self->h1fe << 4);
-    if (func_020b6140(obj, 0x8a) != 0) {
+    if (Unit_GetDataProperty(obj, 0x8a) != 0) {
         func_020b9d28((u8 *)buf, obj, cnt);
-        a = (u8)func_020b4e18(obj, 5);
-        b = (u8)func_020b4e18(obj, 4);
-        c = (u8)func_020b4e18(obj, 6);
-        p10 = (u16)func_020b4e18(obj, 0x29);
-        MI_CpuCopy8(func_020b4e18(obj, 0x25), name, 10);
+        a = (u8)Unit_GetProperty(obj, 5);
+        b = (u8)Unit_GetProperty(obj, 4);
+        c = (u8)Unit_GetProperty(obj, 6);
+        p10 = (u16)Unit_GetProperty(obj, 0x29);
+        MI_CpuCopy8(Unit_GetProperty(obj, 0x25), name, 10);
         p14 = func_020b51d4(obj);
         i = 0;
         goto cond;
     body:
         e = func_020cb494(i);
-        if (a != func_020b59a8(0, e->b3, 0x5a)) {
+        if (a != UnitData_GetProperty(0, e->b3, 0x5a)) {
             goto next;
         }
         if (e->b4 == 0 && e->b5 == 0) {
@@ -151,7 +151,7 @@ s32 func_ov011_0213bd20(Self *self) {
             }
         }
         if (e->h0 != 0) {
-            if (func_020d0bf8() == 0) {
+            if (SaveData_GetFlag() == 0) {
                 it->w0 = (u32)Msg_GetString(0x23c2, 0, 0);
                 it->f9 = 0;
                 it->f14 = 1;
@@ -168,7 +168,7 @@ s32 func_ov011_0213bd20(Self *self) {
             it->ba = func_020b99cc(obj, 0, 0x75) - buf[6];
             obj->b6 = c;
         }
-        func_020b7c40(obj, (u8)func_020b59a8(0, e->b3, 0x7a), sz);
+        func_020b7c40(obj, (u8)UnitData_GetProperty(0, e->b3, 0x7a), sz);
         if (sz[0] == sz[1]) {
             it->f8 = 1;
         }
@@ -183,14 +183,14 @@ s32 func_ov011_0213bd20(Self *self) {
     } else {
         if (func_020b5110(obj) != 0) {
             func_020b9d28((u8 *)buf, obj, cnt);
-            c = (u8)func_020b4e18(obj, 6);
+            c = (u8)Unit_GetProperty(obj, 6);
             it->h4 = c;
             it->w0 = (u32)Msg_GetString(it->h4 + 0x3e8, 0, 0);
             it->f9 = 0;
             it->f10 = 1;
             it->h6 = 0xcb91;
             it->f11 = 1;
-            func_020b7c40(obj, (u8)func_020b59a8(0, (u8)it->h4, 0x7a), sz);
+            func_020b7c40(obj, (u8)UnitData_GetProperty(0, (u8)it->h4, 0x7a), sz);
             if (sz[0] == sz[1]) {
                 it->f8 = 1;
             }
@@ -213,14 +213,14 @@ s32 func_ov011_0213bd20(Self *self) {
             cnt = 2;
             obj->b6 = c;
         }
-        if (func_020b4e18(obj, 4) == 7) {
-            it->h4 = func_020b4e18(obj, 6);
+        if (Unit_GetProperty(obj, 4) == 7) {
+            it->h4 = Unit_GetProperty(obj, 6);
             it->w0 = (u32)Msg_GetString(it->h4 + 0x3e8, 0, 0);
             it->f9 = 0;
             it->f10 = 1;
             it->h6 = 0xcb91;
             it->f11 = 1;
-            func_020b7c40(obj, (u8)func_020b59a8(0, (u8)it->h4, 0x7a), sz);
+            func_020b7c40(obj, (u8)UnitData_GetProperty(0, (u8)it->h4, 0x7a), sz);
             if (sz[0] == sz[1]) {
                 it->f8 = 1;
             }
@@ -231,7 +231,7 @@ s32 func_ov011_0213bd20(Self *self) {
     func_ov011_0213bc34(self, cnt);
     func_020b37c4(self->o, self->o->h9e, cnt, 0);
     self->w214 = 0;
-    c = (u8)func_020b4e18(obj, 6);
+    c = (u8)Unit_GetProperty(obj, 6);
     it = self->p218;
     i = 0;
     goto cond2;

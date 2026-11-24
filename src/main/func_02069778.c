@@ -13,7 +13,7 @@ extern void *func_02092664(u8 a, u8 b);
 extern void func_020926cc(void *p, s32 x);
 extern void func_0209277c(void *p);
 extern s32 func_020927b4(void *p);
-extern s32 func_020b5424(s32 a, s32 b);
+extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 func_02066f5c(s32 a);
 extern void func_02093240(void *p, s32 a, s32 b);
 extern void func_020607ec(u8 *p, s32 a);
@@ -57,7 +57,7 @@ s32 func_02069778(void *self)
                 goto w;
             }
             if (c != 0) p = c; else p = h->f0c0;
-            t = func_020b5424(a, 0x34);
+            t = Unit_GetBattleSlotProperty(a, 0x34);
             func_02093240(p, (u8)func_02066f5c(a), (u16)t);
         }
     }

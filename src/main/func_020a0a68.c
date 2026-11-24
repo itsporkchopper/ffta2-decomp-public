@@ -4,8 +4,8 @@ typedef struct { u16 a, b, c, d; } R;
 typedef struct { u8 p0[6]; u8 f6; u8 p7[9]; u8 f10; u8 f11; u8 p12[0x26]; u32 f38; } T;
 typedef struct { s32 x, y, z; } VecFx32;
 extern const u8 data_0211cf20[];
-extern T *func_020a370c(const void *p);
-extern R *func_020a38e8(T *t, s32 i);
+extern T *UiTexture_FindByName(const void *p);
+extern R *UiTexture_GetRect(T *t, s32 i);
 extern u32 func_020a37dc(T *t, s32 z);
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
@@ -26,8 +26,8 @@ void func_020a0a68(VecFx32 *pt) {
     T *t;
     R *r;
     u32 x, y, w, h;
-    t = func_020a370c(data_0211cf20);
-    r = func_020a38e8(t, 0);
+    t = UiTexture_FindByName(data_0211cf20);
+    r = UiTexture_GetRect(t, 0);
     x = r ? r->a : 0;
     y = r ? r->b : 0;
     w = r ? r->c : 0;

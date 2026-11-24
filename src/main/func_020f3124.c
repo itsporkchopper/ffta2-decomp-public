@@ -2,8 +2,8 @@
 typedef struct { u8 type; u8 p1[3]; u16 h4, h6, h8; u8 b10, b11, b12, b13; u16 h14; } T;
 extern T *func_020cb288(u32 id);
 extern u32 func_020d3a5c(u16 v);
-extern u32 func_020d0bf8(u16 v);
-extern u32 func_020d0c50(u16 v);
+extern u32 SaveData_GetFlag(u16 v);
+extern u32 SaveData_GetByteVariable(u16 v);
 extern u32 func_020ef450(u8 v);
 extern u32 func_020ef41c(u8 v);
 extern u32 func_020bb110(u16 v, u32 f);
@@ -20,11 +20,11 @@ u32 func_020f3124(u32 id)
         flag = 1;
     }
     if (t->h6 != 0) {
-        if (func_020d0bf8(t->h6) == 0) return 0;
+        if (SaveData_GetFlag(t->h6) == 0) return 0;
         flag = 1;
     }
     if (t->h8 != 0) {
-        if (func_020d0c50(t->h8) < t->b10) return 0;
+        if (SaveData_GetByteVariable(t->h8) < t->b10) return 0;
         flag = 1;
     }
     if (t->b11 != 0) {

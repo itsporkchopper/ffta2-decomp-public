@@ -3,7 +3,7 @@ extern s32 Unit_TestFlag(u32, s32);
 extern s32 Rand_NextU16(void);
 extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern BOOL func_02062228(u32, u32);
-extern s32 func_020b5424(u32, u32);
+extern s32 Unit_GetBattleSlotProperty(u32, u32);
 extern s32 abs(s32);
 extern u8 func_020475bc(s32, s32);
 /* best lives in the unused fourth argument register slot (r3 is never read) */
@@ -34,8 +34,8 @@ body:
             if (!func_02062228(a, arr[i])) goto next;
         }
         {
-            dx = func_020b5424(arr[i], 0x2e);
-            dy = func_020b5424(arr[i], 0x2f);
+            dx = Unit_GetBattleSlotProperty(arr[i], 0x2e);
+            dy = Unit_GetBattleSlotProperty(arr[i], 0x2f);
             dx = dx - b;
             dy = dy - c;
             sum = abs(dx) + abs(dy);

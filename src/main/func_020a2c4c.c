@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 pad[0x84]; } T;
-extern T data_0212f50c[];
+extern T gUiTextureCache[];
 extern void func_020a2d04(T *);
 void func_020a2c4c(void) {
-    T *p = data_0212f50c;
+    T *p = gUiTextureCache;
     s32 i = 0;
     goto cond;
 body:

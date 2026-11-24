@@ -12,7 +12,7 @@ typedef struct {
 } B;
 
 extern void func_02104da0(void);
-extern void func_020b1cfc(s32, s32, void *, void *);
+extern void UiObj_Create(s32, s32, void *, void *);
 
 void func_02105064(u8 a, s32 b)
 {
@@ -21,5 +21,5 @@ void func_02105064(u8 a, s32 b)
     x.a = a;
     x.b = b;
     y.f4 = &x;
-    func_020b1cfc(0, 0x90, func_02104da0, &y);
+    UiObj_Create(0, 0x90, func_02104da0, &y);
 }

@@ -21,7 +21,7 @@ extern s32 func_02093bb8();
 extern void func_020bc3bc();
 extern void func_020bc570();
 extern B *func_020bca7c(void);
-extern void func_020d0c78(u32 a, s32 b);
+extern void SaveData_SetByteVariable(u32 a, s32 b);
 extern void func_020dfc04(L *l);
 extern void func_020dfc38();
 extern void func_020df8fc(L *l);
@@ -67,7 +67,7 @@ void *func_02095870(u32 c)
             k = 0x195;
             goto cond;
         body:
-            func_020d0c78(k, 0);
+            SaveData_SetByteVariable(k, 0);
             k++;
         cond:
             if (k <= 0x1a6) goto body;

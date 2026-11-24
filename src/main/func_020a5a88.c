@@ -4,8 +4,8 @@ typedef struct { u8 f0 : 1; } F;
 extern H data_02130510;
 extern F data_02130beb[];
 extern void func_02061300(u32 *out, u32 i, u32 n);
-extern u32 func_020b4e18(u32 o, u32 n);
-static inline s32 f1(u32 o) { return (func_020b4e18(o, 8) & 1) != 0; }
+extern u32 Unit_GetProperty(u32 o, u32 n);
+static inline s32 f1(u32 o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
 void func_020a5a88(void)
 {
     u32 o;

@@ -1,10 +1,10 @@
 #include "types.h"
-extern u32 func_020b4e18(u8 *o, u32 m);
+extern u32 Unit_GetProperty(u8 *o, u32 m);
 static inline BOOL z(u8 *o) {
-    return func_020b4e18(o, 6) == 0;
+    return Unit_GetProperty(o, 6) == 0;
 }
 static inline BOOL has(u8 *o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
 BOOL func_020bc154(u8 *o, u32 id) {

@@ -12,14 +12,14 @@ typedef struct It { u32 pad0[2]; u32 pad : 19; u32 k : 3; u32 b : 1; } It;
 extern Tbl data_ov007_02142810;
 extern void func_ov007_02140250();
 extern Rc *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
-extern Ob *func_020b1888(u8 *p, u32 i);
+extern Ob *UiElement_FindById(u8 *p, u32 i);
 extern void func_020b3790(u32 a, void *b);
-extern void func_020b278c(u8 *p, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(u8 *p, Tbl *t);
-extern void func_020b25c8(u8 *p);
+extern void UiObj_ShowTree(u8 *p);
 extern void func_020e6524(void *a, u32 b, u32 c);
-extern void func_020b2658(u8 *p);
-extern void func_020b1fdc(u8 *p);
+extern void UiObj_HideTree(u8 *p);
+extern void UiObj_Destroy(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
 extern void func_0208f9c4(u32 a);
 extern void func_020d60d0(u32 a);
@@ -44,7 +44,7 @@ s32 func_ov007_02140258(u8 *p, u32 *m)
         } else {
             rc = func_020b1084(p + 0x24, id, 0, p);
         }
-        o = func_020b1888(p + 0x24, 7);
+        o = UiElement_FindById(p + 0x24, 7);
         *(u32 *)(p + 0x84) = o->e;
         *(s16 *)(p + 0x88) = *(s16 *)(*(u32 *)(p + 0x84) + 0x9c);
         *(s16 *)(p + 0x8a) = *(s16 *)(*(u32 *)(p + 0x84) + 0x9e);
@@ -54,7 +54,7 @@ s32 func_ov007_02140258(u8 *p, u32 *m)
         *(u16 *)(p + 0x92) = o->d;
         func_020b3790(*(u32 *)(p + 0x84), func_ov007_02140250);
         *(u32 *)(p + 0x80) = 0;
-        func_020b278c(p, rc->x, rc->y, rc->w, rc->h);
+        UiObj_SetRect(p, rc->x, rc->y, rc->w, rc->h);
         t = data_ov007_02142810;
         if (a->b.f0) {
             t.v[0] = 0;
@@ -63,7 +63,7 @@ s32 func_ov007_02140258(u8 *p, u32 *m)
             t.v[4] = 0;
         }
         func_020b2574(p, &t);
-        func_020b25c8(p);
+        UiObj_ShowTree(p);
         if (*(u32 *)(p + 0x84) != 0) {
             g = *(Tg **)(*(u32 *)(p + 0x84) + 0x7c);
         } else {
@@ -105,7 +105,7 @@ body: {
 cond:
         if (i < *(u32 *)(p + 0x2c)) goto body;
         if (fl->f1) {
-            func_020b2658(p);
+            UiObj_HideTree(p);
             fl->f1 = 0;
         }
         break;
@@ -118,7 +118,7 @@ cond:
     case 6:
         fl->f3 = 1;
         if (fl->f4) {
-            func_020b1fdc(p);
+            UiObj_Destroy(p);
         }
         break;
     default:

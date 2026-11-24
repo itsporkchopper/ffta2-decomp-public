@@ -21,10 +21,10 @@ typedef struct {
 } M;
 extern void func_ov007_0213d30c(O *a, u16 b);
 extern void func_ov007_0213d3a8(O *a);
-extern void func_020b278c(void *, s32, s32, u32, u32);
-extern void func_020b25c8(void *);
+extern void UiObj_SetRect(void *, s32, s32, u32, u32);
+extern void UiObj_ShowTree(void *);
 extern u32 Stub_ReturnZero(void *, s32);
-extern void func_020b1fdc(void *);
+extern void UiObj_Destroy(void *);
 u32 func_ov007_0213d3dc(O *a, M *m)
 {
     u16 *p;
@@ -35,8 +35,8 @@ u32 func_ov007_0213d3dc(O *a, M *m)
         *(u32 *)((u8 *)a + 0x80) = 0;
         a->f84 = *p;
         a->f88 = 0;
-        func_020b278c(a, 0, 0, 0x100, 0xc0);
-        func_020b25c8(a);
+        UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(a);
         break;
     case 5:
         func_ov007_0213d30c(a, a->f84);
@@ -51,7 +51,7 @@ u32 func_ov007_0213d3dc(O *a, M *m)
                 a->h3 = 1;
                 if (a != 0) a->g7 = 1;
                 if (a->h4 != 0) {
-                    func_020b1fdc(a);
+                    UiObj_Destroy(a);
                     a->h4 = 0;
                 }
             }

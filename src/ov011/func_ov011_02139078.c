@@ -72,7 +72,7 @@ typedef struct {
 } Self;
 
 extern void func_ov011_021346bc(Self *, s32);
-extern Obj *func_020b1888(void *, s32);
+extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_02138abc(Self *);
 extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_ov011_02138ecc(Self *);
@@ -109,7 +109,7 @@ s32 func_ov011_02139078(Self *self) {
         } else {
             Obj *o;
             t->b3 = 2;
-            o = func_020b1888((u8 *)self + 0x24, 0x12);
+            o = UiElement_FindById((u8 *)self + 0x24, 0x12);
             o->w8 |= 0x40000000;
         }
         t->n = 8;

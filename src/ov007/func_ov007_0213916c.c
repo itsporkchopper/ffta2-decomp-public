@@ -14,7 +14,7 @@ typedef struct P {
     s16 t;
 } P;
 
-extern O *func_020b1888(void *a, u32 b);
+extern O *UiElement_FindById(void *a, u32 b);
 extern void func_ov007_02136964(O *o, u32 v);
 
 void func_ov007_0213916c(u8 *a, u32 b, u32 c)
@@ -26,15 +26,15 @@ void func_ov007_0213916c(u8 *a, u32 b, u32 c)
     }
     a[0x84] = b;
     *(u16 *)(a + 0x86) = c;
-    o = func_020b1888(a + 0x24, 0x51);
+    o = UiElement_FindById(a + 0x24, 0x51);
     if (b == 7) {
         func_ov007_02136964(o, c);
         f = 1;
     }
     o->f = f;
     if (f != 0) {
-        P *p = (P *)func_020b1888(a + 0x24, 0x2f);
-        P *q = (P *)func_020b1888(a + 0x24, 0x52);
+        P *p = (P *)UiElement_FindById(a + 0x24, 0x2f);
+        P *q = (P *)UiElement_FindById(a + 0x24, 0x52);
         p->s = q->s;
         p->t = q->t;
     }

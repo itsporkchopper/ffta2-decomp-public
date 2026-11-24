@@ -45,10 +45,10 @@ extern S *data_ov007_02142960;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_020e501c(void *a, u32 b, void *c);
-extern void func_020e50b8(u32 a);
-extern void func_020b278c(S *a, u32 b, u32 c, u32 d, u32 e);
+extern void ResourceLoad_RequestDestroy(u32 a);
+extern void UiObj_SetRect(S *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Stub_ReturnZero(S *a, u32 b);
-extern void func_020b25c8(S *a);
+extern void UiObj_ShowTree(S *a);
 extern void func_020f5b00(u32 a, void *b);
 extern void func_ov007_0213d78c(u32 a);
 extern void func_ov007_0213d79c(u32 a);
@@ -94,7 +94,7 @@ u32 func_ov007_02135158(S *a, M *m)
         }
         a->f2d4 = func_020e501c(data_ov007_02142284, 0xc, a);
         a->b7c = 1;
-        func_020b278c(a, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
         func_ov007_0213d78c(2);
         func_ov007_0213d79c(0);
         func_02089360();
@@ -108,7 +108,7 @@ u32 func_ov007_02135158(S *a, M *m)
         if (a->f9c_1) {
             a->b89 = 1;
         }
-        func_020b25c8(a);
+        UiObj_ShowTree(a);
         break;
     case 5:
         func_ov007_02134a24(a);
@@ -141,7 +141,7 @@ u32 func_ov007_02135158(S *a, M *m)
             func_020cba08();
             a->b0 = 0;
         }
-        func_020e50b8(a->f2d4);
+        ResourceLoad_RequestDestroy(a->f2d4);
         func_020893c0();
         if (a->f2d8 != 0) {
             Task_Kill(a->f2d8);

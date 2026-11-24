@@ -15,11 +15,11 @@ extern G gAuction;
 typedef struct { u32 w[2]; u32 a : 22; u32 f : 1; } F;
 extern s8 data_021318a6;
 extern u8 *func_020b1084(u8 *, u32, int, u8 *);
-extern void func_020b278c(u8 *, int, int, int, int);
+extern void UiObj_SetRect(u8 *, int, int, int, int);
 extern void func_020b27c4(u8 *, int);
-extern void func_020b25c8(u8 *);
+extern void UiObj_ShowTree(u8 *);
 extern int Stub_ReturnZero(u8 *, int);
-extern u8 *func_020b1888(u8 *, int);
+extern u8 *UiElement_FindById(u8 *, int);
 extern void func_020afb64(u8 *, int);
 extern int func_020cad30(int);
 extern F *func_020afe8c(u8 *, int);
@@ -42,14 +42,14 @@ int func_ov004_02138288(u8 *obj, int *arg)
         } else {
             r = func_020b1084(obj + 0x24, v, 1, obj);
         }
-        func_020b278c(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
-        func_020afb64(func_020b1888(obj + 0x24, 0x14), 0);
+        UiObj_SetRect(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
+        func_020afb64(UiElement_FindById(obj + 0x24, 0x14), 0);
         func_020b27c4(obj, 0x64);
-        func_020b25c8(obj);
+        UiObj_ShowTree(obj);
         break;
     }
     case 8: {
-        u8 *rv = func_020b1888(obj + 0x24, 0);
+        u8 *rv = UiElement_FindById(obj + 0x24, 0);
         int i, flag;
         i = 0;
         goto c1;

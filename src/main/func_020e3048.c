@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_020e2e28(void *);
-extern void func_020b25c8(void *);
+extern void UiObj_ShowTree(void *);
 typedef struct { u8 pad0[0x78]; u32 f78; u8 pad1[0x2c]; u32 fa8; } X;
 void func_020e3048(X *o) {
     u32 v = o->fa8;
@@ -10,5 +10,5 @@ void func_020e3048(X *o) {
         func_020e2e28(o);
     }
     if (o != 0) o->f78 &= ~0x80;
-    func_020b25c8(o);
+    UiObj_ShowTree(o);
 }

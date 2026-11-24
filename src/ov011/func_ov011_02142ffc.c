@@ -43,7 +43,7 @@ extern void *func_ov011_02143b98(void);
 extern s32 func_0208ac10(void);
 extern void func_02111490(void *);
 extern void func_021114bc(s32);
-extern u32 func_020b4e18(void *, s32);
+extern u32 Unit_GetProperty(void *, s32);
 
 #pragma opt_lifetimes off
 void func_ov011_02142ffc(s32 arg) {
@@ -89,8 +89,8 @@ b3:
         j++;
 c3:
         if (j < 5) goto b3;
-        e->h68 = func_020b4e18(e->p0, 0x28);
-        e->h6a = func_020b4e18(e->p0, 0x29);
+        e->h68 = Unit_GetProperty(e->p0, 0x28);
+        e->h6a = Unit_GetProperty(e->p0, 0x29);
     }
     i++;
     e++;

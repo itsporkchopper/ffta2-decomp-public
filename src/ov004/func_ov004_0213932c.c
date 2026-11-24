@@ -9,7 +9,7 @@ extern u16 data_02131cd4;
 extern int data_02131ccc;
 extern int data_02131cc8;
 
-extern int func_020b1cfc(int, int, void *, int);
+extern int UiObj_Create(int, int, void *, int);
 extern void Pad_ClearPressed(void);
 extern void func_020ca4ac(void);
 extern void func_ov004_02136ad8(void);
@@ -22,7 +22,7 @@ extern void func_ov004_02139164(void);
 extern void func_ov004_02139198(void);
 extern void func_020e8964(O *, int);
 extern u8 *func_020e89a0(void);
-extern u32 func_020d0c50(u32);
+extern u32 SaveData_GetByteVariable(u32);
 extern u32 func_020e89b4(u32);
 extern int func_020e8a70(int);
 extern void func_02091a9c(int);
@@ -31,11 +31,11 @@ extern int func_ov004_021392c0(O *, int);
 extern int func_ov004_021387ac(O *, int, int);
 extern void func_ov004_02139314(int);
 extern int func_ov004_02138ad0(O *, int, int);
-extern void func_020b274c(int, int);
+extern void UiObj_SetVisible(int, int);
 extern void func_ov004_02134814(void);
 extern void func_ov004_021390e0(O *, int, int);
 extern void func_ov004_0213cda0(void);
-extern void func_020b26d8(int);
+extern void UiObj_RequestDestroy(int);
 extern int func_020b204c(int);
 extern void func_ov004_02138768(void);
 extern void func_ov004_02136634(int);
@@ -57,9 +57,9 @@ int func_ov004_0213932c(O *o)
     v = *(s8 *)(q + *(s8 *)(q + 0x972) + 0xd8c);
     data_021318a6 = v;
     *(s32 *)(q + 0x60) = 0;
-    h0 = func_020b1cfc(0, 0x7c, func_ov004_021381f0, 0);
-    h1 = func_020b1cfc(0, 0x7c, func_ov004_02138288, 0);
-    h2 = func_020b1cfc(0, 0x7c, func_ov004_0213864c, 0);
+    h0 = UiObj_Create(0, 0x7c, func_ov004_021381f0, 0);
+    h1 = UiObj_Create(0, 0x7c, func_ov004_02138288, 0);
+    h2 = UiObj_Create(0, 0x7c, func_ov004_0213864c, 0);
     Pad_ClearPressed();
     func_020ca4ac();
     func_ov004_02136ad8();
@@ -89,7 +89,7 @@ int func_ov004_0213932c(O *o)
             break;
         }
         for (;;) {
-            r10 = func_020e89b4(func_020d0c50(0x16));
+            r10 = func_020e89b4(SaveData_GetByteVariable(0x16));
             q = gAuction.p;
             data_02131ccc = *(s8 *)(q + 0x972) + 1;
             data_02131cc8 = *(s8 *)(q + 0x973);
@@ -105,16 +105,16 @@ int func_ov004_0213932c(O *o)
             if (func_ov004_02138ad0(o, 0xac20, 0x20) == 0) break;
         }
         func_020e8964(o, 1);
-        func_020b274c(h0, 0);
-        func_020b274c(h1, 0);
-        func_020b274c(h2, 0);
+        UiObj_SetVisible(h0, 0);
+        UiObj_SetVisible(h1, 0);
+        UiObj_SetVisible(h2, 0);
         *(s32 *)(gAuction.p + 0x9f0) = 1;
         func_ov004_02134814();
         func_ov004_021390e0(o, 0xac21, 0);
         *(s32 *)(gAuction.p + 0x9f0) = 0;
-        func_020b274c(h0, 1);
-        func_020b274c(h1, 1);
-        func_020b274c(h2, 1);
+        UiObj_SetVisible(h0, 1);
+        UiObj_SetVisible(h1, 1);
+        UiObj_SetVisible(h2, 1);
         func_ov004_0213cda0();
         *(s32 *)(gAuction.p + 0x60) = 0;
         q = gAuction.p;
@@ -136,9 +136,9 @@ int func_ov004_0213932c(O *o)
 done:
     func_020e8964(o, 1);
     *(vu16 *)0x04000304 |= 0x8000;
-    func_020b26d8(h0);
-    func_020b26d8(h1);
-    func_020b26d8(h2);
+    UiObj_RequestDestroy(h0);
+    UiObj_RequestDestroy(h1);
+    UiObj_RequestDestroy(h2);
     for (;;) {
         if (func_020b204c(h0) != 0) break;
         o->fn(1);

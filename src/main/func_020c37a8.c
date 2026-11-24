@@ -1,8 +1,8 @@
 #include "types.h"
-extern s32 func_020b4e18(u32 a, s32 b);
+extern s32 Unit_GetProperty(u32 a, s32 b);
 extern s32 Unit_TestFlag(u32 a, s32 b);
-static inline BOOL c4(u32 o) { return (func_020b4e18(o, 8) & 4) != 0; }
-static inline BOOL c1(u32 o) { return (func_020b4e18(o, 8) & 1) != 0; }
+static inline BOOL c4(u32 o) { return (Unit_GetProperty(o, 8) & 4) != 0; }
+static inline BOOL c1(u32 o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
 BOOL func_020c37a8(u32 o)
 {
     BOOL a = c4(o);

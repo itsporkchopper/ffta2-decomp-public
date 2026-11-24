@@ -3,12 +3,12 @@ typedef struct { u8 pad[0x5b]; u8 b5b; u8 pad2[10]; u16 h66; } E;
 typedef struct { u8 pad[0x10]; u8 *p; } R;
 typedef struct { u8 pad[7]; u8 b7; } S;
 typedef struct { u8 pad[0x78]; void *f78; void *f7c; } O;
-extern S *func_020cb3bc(s32 a);
+extern S *ItemData_GetRecord(s32 a);
 extern s32 func_02062378(O *o, u32 a, s32 b);
 extern R *List_FindByKey(void *p, u32 k);
 void func_020628dc(O *o, u32 a, s32 b, s32 i, s32 c)
 {
-    S *s = func_020cb3bc(b);
+    S *s = ItemData_GetRecord(b);
     R *r;
     u32 k;
     k = a | (func_02062378(o, a, c) << 16);

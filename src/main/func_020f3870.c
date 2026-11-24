@@ -4,13 +4,13 @@ typedef struct { u8 p[3]; u8 n; Ent e[4]; } S;
 typedef struct { u8 p[3]; u8 b3; } R;
 typedef struct { u8 p[0x20]; u8 b20; } T;
 extern u8 *SaveData_GetMainBlock(void);
-extern s32 func_020caed0(u32 v);
+extern s32 SystemData_GetTable(u32 v);
 extern R *func_020f21b8(u32 id);
 extern T *func_020cb288(u32 id);
 extern u32 func_020f3764(u32 v, u16 *out);
 extern u32 func_020f37a8(u32 id, s32 f);
-extern void func_020d0c78(u16 a, u32 b);
-extern void func_020d0c20(u16 a, u32 b);
+extern void SaveData_SetByteVariable(u16 a, u32 b);
+extern void SaveData_SetFlag(u16 a, u32 b);
 #pragma opt_loop_invariants off
 void func_020f3870(u32 id, u32 val, s32 flag)
 {
@@ -23,7 +23,7 @@ void func_020f3870(u32 id, u32 val, s32 flag)
     u32 cnt;
     u32 m;
     u32 k;
-    if (func_020caed0(0xb) == 0) {
+    if (SystemData_GetTable(0xb) == 0) {
         u32 n = s->n;
         Ent *e;
         if (n >= 4) return;
@@ -50,15 +50,15 @@ b0:
     m = func_020f37a8(x, 1);
     if (flag != 0) {
         if (id < m) {
-            func_020d0c78(a, func_020cb288(id)->b20);
-            func_020d0c20(b, 1);
+            SaveData_SetByteVariable(a, func_020cb288(id)->b20);
+            SaveData_SetFlag(b, 1);
         }
     } else if (m == 0xffff) {
-        func_020d0c78(a, 0);
-        func_020d0c20(b, 0);
+        SaveData_SetByteVariable(a, 0);
+        SaveData_SetFlag(b, 0);
     } else {
-        func_020d0c78(a, func_020cb288(m)->b20);
-        func_020d0c20(b, 1);
+        SaveData_SetByteVariable(a, func_020cb288(m)->b20);
+        SaveData_SetFlag(b, 1);
     }
     k++;
 c0:

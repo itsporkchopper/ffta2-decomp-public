@@ -19,7 +19,7 @@ extern int func_020e8a70(int);
 extern u32 Rand_NextU32(int);
 extern void func_02091a9c(int);
 extern void func_02091b20(int);
-extern void func_ov004_02134510(u16);
+extern void Auction_PlaySound(u16);
 extern int func_ov004_021392c0(void *, int);
 extern void func_ov004_021356f0(void *, int, int);
 extern void func_ov004_02139314(int);
@@ -40,7 +40,7 @@ void func_ov004_02139840(void *a, int b, int c)
     u8 *p;
     int w;
 
-    func_ov004_02134510(B8(0x924) == 0x20 ? 0x8016 : 0x8017);
+    Auction_PlaySound(B8(0x924) == 0x20 ? 0x8016 : 0x8017);
     cnt = 0;
     i = 0;
     goto c1;

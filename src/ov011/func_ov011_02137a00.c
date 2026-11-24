@@ -40,9 +40,9 @@ typedef struct {
     s32 f20 : 1;
 } Self;
 
-extern u8 *func_ov011_021345dc(Self *);
+extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_0208ac10(void);
-extern Obj *func_020b1888(void *, s32);
+extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_021346bc(Self *, s32);
 extern void func_ov011_021376b0(Self *);
 extern u8 func_ov011_02137600(Self *);
@@ -53,9 +53,9 @@ extern u32 Msg_GetString(u16, s32, s32);
 extern void func_020b02dc(void *, u32, s32);
 extern u8 func_020b0b98(void *);
 extern void func_020b0b90(void *, u8);
-extern void func_020b0b7c(void *, u8);
+extern void UiImage_SetPaletteIndex(void *, u8);
 extern s32 func_020e0ea0(s32);
-extern void func_020b278c(void *, s16, s16, u16, u16);
+extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void func_020b4c84(void *, void *, s32, s32);
 extern void func_ov011_02134c28(Self *);
 
@@ -70,10 +70,10 @@ s32 func_ov011_02137a00(Self *self) {
     Obj *o;
     u32 n;
     u32 fl;
-    func_ov011_021345dc(self);
+    PartyMenu_GetSelectedEntry(self);
     out = 0;
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
-        func_020b1888(self->x24, 0x20)->w8 |= 0x40000000;
+        UiElement_FindById(self->x24, 0x20)->w8 |= 0x40000000;
     }
     in = self->in;
     if (in->h5ec == 0x10) {
@@ -113,9 +113,9 @@ s32 func_ov011_02137a00(Self *self) {
         r4 = 1;
     }
     self->f20 = r4;
-    r4 != 0 ? (o = func_020b1888(self->x24, 0x15)) : (o = func_020b1888(self->x24, 0x10));
+    r4 != 0 ? (o = UiElement_FindById(self->x24, 0x15)) : (o = UiElement_FindById(self->x24, 0x10));
     func_020b02dc(o, Msg_GetString(out, 0, 0), 0);
-    r4 != 0 ? (o = func_020b1888(self->x24, 0x14)) : (o = func_020b1888(self->x24, 0xf));
+    r4 != 0 ? (o = UiElement_FindById(self->x24, 0x14)) : (o = UiElement_FindById(self->x24, 0xf));
     v = func_020b0b98(o);
     switch (self->w208) {
     case 0x63:
@@ -127,11 +127,11 @@ s32 func_ov011_02137a00(Self *self) {
         break;
     }
     func_020b0b90(o, v);
-    func_020b0b7c(o, r5);
+    UiImage_SetPaletteIndex(o, r5);
     {
         u16 h22 = self->h22;
         s16 y = func_020e0ea0(0) - h22 - 1;
-        func_020b278c(self, self->h1c, y, self->h20, h22);
+        UiObj_SetRect(self, self->h1c, y, self->h20, h22);
     }
     func_020b4c84(self->rec, self->x88, 0xffff, 0);
     func_ov011_02134c28(self);

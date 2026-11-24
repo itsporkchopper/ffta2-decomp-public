@@ -11,7 +11,7 @@ typedef struct G {
     s32 f3e8;
 } G;
 
-extern G *data_ov005_02138dc0;
+extern G *gAuctionSub;
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern s32 func_020e88e8(s32);
@@ -31,7 +31,7 @@ void func_ov005_02134a60(s32 sel, s32 flag)
     u8 *d;
     s32 c;
 
-    g = data_ov005_02138dc0;
+    g = gAuctionSub;
     d = func_020e89a0();
     n = 0;
     h = g->fcc;
@@ -39,11 +39,11 @@ void func_ov005_02134a60(s32 sel, s32 flag)
     i = 0;
     goto cond;
 body:
-    c = *(s8 *)(d + 0x74 + data_ov005_02138dc0->f3e8 * 5 + i);
+    c = *(s8 *)(d + 0x74 + gAuctionSub->f3e8 * 5 + i);
     if (c == 0) goto next;
     v = 8;
     if (r != 0) {
-        if (*(s8 *)((u8 *)data_ov005_02138dc0 + i + 0x3d9) != 0) {
+        if (*(s8 *)((u8 *)gAuctionSub + i + 0x3d9) != 0) {
             if (func_020e88e8(c) == 0x20) v = 9;
         }
     } else {

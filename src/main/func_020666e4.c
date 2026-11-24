@@ -1,10 +1,10 @@
 #include "types.h"
 extern void func_02090140(u8 *, u8 *);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern s32 func_020ba3b4(u32, u32, u32, u32);
 extern s32 func_020663d0(u8 *, u32);
 extern void func_02097344(u32, u32, u32, u32, u32, u32, u32);
-static inline BOOL fl(u32 a) { return (func_020b4e18(a, 8) & 1) != 0; }
+static inline BOOL fl(u32 a) { return (Unit_GetProperty(a, 8) & 1) != 0; }
 void func_020666e4(u32 a)
 {
     struct { u8 b0; u8 b1; u8 buf[0xc0]; } l;

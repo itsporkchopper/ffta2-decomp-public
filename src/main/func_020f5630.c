@@ -6,7 +6,7 @@ extern u16 data_02131b6c[];
 extern struct { u16 h0; u16 h2; u16 h4; } data_0211e47c;
 
 extern St *func_020f21b8(u32);
-extern s32 func_020caed0(s32);
+extern s32 SystemData_GetTable(s32);
 extern void *func_020cb288(u32);
 extern void func_020f5b60(void *, void *);
 extern void func_020f3870(u32, u32, s32);
@@ -14,7 +14,7 @@ extern void func_020f2ec0(u32, s32, void *);
 extern s32 func_020f22b0(St *);
 extern s32 func_020f2288(St *);
 extern void func_020f3aa4(void *, s32);
-extern void func_020d0c20(u32, s32);
+extern void SaveData_SetFlag(u32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -43,7 +43,7 @@ b1:
 c1:
     if (i < data_02131b60.n) goto b1;
     if (list == 0) {
-        if (func_020caed0(0xb) == 0) {
+        if (SystemData_GetTable(0xb) == 0) {
             return 0;
         }
         func_020f5b60(loc, func_020cb288(id));
@@ -123,7 +123,7 @@ c4:
         i = 0;
         goto c5;
 b5:
-        func_020d0c20((u16)(buf[i] + 0x2e0), 1);
+        SaveData_SetFlag((u16)(buf[i] + 0x2e0), 1);
         i++;
 c5:
         if (i < n) goto b5;

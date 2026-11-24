@@ -12,14 +12,14 @@ extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_020e501c(S *s, s32 a, void *o);
 extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void func_020fca64(O *o, u32 a, u32 b);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(void *o, void *t);
-extern void func_020b274c(void *o, s32 a);
+extern void UiObj_SetVisible(void *o, s32 a);
 extern void func_020fcdd0(O *o);
 extern void func_020a2b30(s32 a);
-extern void func_020b25c8(O *o);
-extern void func_020b2658(O *o);
-extern void func_020e50b8(u32 a);
+extern void UiObj_ShowTree(O *o);
+extern void UiObj_HideTree(O *o);
+extern void ResourceLoad_RequestDestroy(u32 a);
 s32 func_020fce0c(O *o, M *m)
 {
     Tab tab;
@@ -49,10 +49,10 @@ s32 func_020fce0c(O *o, M *m)
         if (o == 0) p = 0;
         else p = func_020b1084((u8 *)o + 0x24, id, 0, o);
         func_020fca64(o, d->f18, d->f1c);
-        func_020b278c(o, p->h4, p->h6, p->h8, p->ha);
+        UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         tab = *(Tab *)data_0211b5e2;
         func_020b2574(o, &tab);
-        func_020b274c(o, 0);
+        UiObj_SetVisible(o, 0);
         o->fa8 |= 0x80;
         break;
     case 7:
@@ -66,11 +66,11 @@ s32 func_020fce0c(O *o, M *m)
         if (((Fl *)&o->fa8)->b7) {
             if (((Fl *)&o->fa8)->b8 == 0) break;
             func_020a2b30(o->fb4 != 0 ? 0x16 : 0x17);
-            func_020b25c8(o);
+            UiObj_ShowTree(o);
             o->fa8 &= ~0x80;
         }
         if (o->ba3 == 2 && ((Fl *)&o->fa8)->b1) {
-            func_020b2658(o);
+            UiObj_HideTree(o);
             o->ba3 = 3;
         }
         break;
@@ -79,7 +79,7 @@ s32 func_020fce0c(O *o, M *m)
         break;
     case 2:
         if (o->fd8 != 0) {
-            func_020e50b8(o->fd8);
+            ResourceLoad_RequestDestroy(o->fd8);
             o->fd8 = 0;
         }
         break;

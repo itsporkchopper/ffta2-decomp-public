@@ -17,8 +17,8 @@ typedef struct { u8 pad[0x20]; u32 pad2 : 11; u32 fl : 1; } H;
 typedef struct N { struct N *next; struct N *prev; s32 f8; u32 pad2; u32 f10; u32 f14; u8 f18, f19, f1a, f1b; } N;
 typedef struct { N rows[6]; N *list; } Sf;
 extern void MI_CpuFill8(void *, u32, u32);
-extern H *func_020cb068(u32);
-extern u32 func_020b5424(u32, u32);
+extern H *AbilityData_GetRecord(u32);
+extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern u32 func_0205d774(u32, u32);
 extern s32 Unit_TestFlag(u32, u32);
 extern s32 func_02070acc(void *, void *);
@@ -26,7 +26,7 @@ extern u32 func_020709b0(void *, s32);
 extern u32 func_020669c4(u32);
 extern N *func_02082efc(void *);
 extern N *List_Append(N *, N *);
-extern u8 *func_020b4e18(u32, u32);
+extern u8 *Unit_GetProperty(u32, u32);
 
 void func_02082f30(u32 self, Sf *out_, u32 r7_, u8 *r6_, s32 n, u16 h)
 {
@@ -47,9 +47,9 @@ void func_02082f30(u32 self, Sf *out_, u32 r7_, u8 *r6_, s32 n, u16 h)
     u8 *q;
 
     MI_CpuFill8(out, 0, 0xac);
-    if (func_020cb068(h)->fl == 0) return;
-    v8 = (u8)func_020b5424(r7, 0x2e);
-    v4 = (u8)func_020b5424(r7, 0x2f);
+    if (AbilityData_GetRecord(h)->fl == 0) return;
+    v8 = (u8)Unit_GetBattleSlotProperty(r7, 0x2e);
+    v4 = (u8)Unit_GetBattleSlotProperty(r7, 0x2f);
     i = 0;
     goto cond;
 body:
@@ -90,14 +90,14 @@ body:
     out->list = List_Append(out->list, e);
     e->f10 = r4;
     e->f14 = r10;
-    e->f18 = func_020b5424(r4, 0x2e);
-    e->f19 = func_020b5424(r4, 0x2f);
-    e->f1a = func_020b5424(r10, 0x2e);
-    e->f1b = func_020b5424(r10, 0x2f);
-    q = func_020b4e18(r4, 1);
+    e->f18 = Unit_GetBattleSlotProperty(r4, 0x2e);
+    e->f19 = Unit_GetBattleSlotProperty(r4, 0x2f);
+    e->f1a = Unit_GetBattleSlotProperty(r10, 0x2e);
+    e->f1b = Unit_GetBattleSlotProperty(r10, 0x2f);
+    q = Unit_GetProperty(r4, 1);
     q[8] = 0xff;
     q[9] = 0xff;
-    q = func_020b4e18(r10, 1);
+    q = Unit_GetProperty(r10, 1);
     q[8] = e->f18;
     q[9] = e->f19;
 next:

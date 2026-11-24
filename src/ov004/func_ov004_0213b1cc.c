@@ -28,7 +28,7 @@ typedef struct {
     Inner *inner;
 } Obj;
 
-extern void *func_020b1888(void *, s32);
+extern void *UiElement_FindById(void *, s32);
 extern Flags *func_020e89a0(void);
 extern void *Msg_GetString(u16, s32, s32 *);
 extern void func_020b02dc(void *, void *, s32);
@@ -55,9 +55,9 @@ void func_ov004_0213b1cc(Obj *o)
     case 4: v = r->b7 ? 0xac3c : 0xac42; break;
     case 5: v = r->c0 ? 0xac3d : 0xac43; break;
     }
-    items[0] = func_020b1888((u8 *)o + 0x24, 0x16);
-    items[1] = func_020b1888((u8 *)o + 0x24, 0x17);
-    items[2] = func_020b1888((u8 *)o + 0x24, 0x18);
+    items[0] = UiElement_FindById((u8 *)o + 0x24, 0x16);
+    items[1] = UiElement_FindById((u8 *)o + 0x24, 0x17);
+    items[2] = UiElement_FindById((u8 *)o + 0x24, 0x18);
     h = Msg_GetString((u16)v, 0, &out);
     i = 0;
     goto cond;

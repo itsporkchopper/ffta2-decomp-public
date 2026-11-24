@@ -39,9 +39,9 @@ typedef struct {
 } G;
 extern G data_021316ec;
 extern char data_0211e260[];
-extern T *func_020a370c(char *k);
+extern T *UiTexture_FindByName(char *k);
 extern s32 func_020a37dc(T *t, s32 i);
-extern Q *func_020a38e8(T *t, s32 i);
+extern Q *UiTexture_GetRect(T *t, s32 i);
 extern s32 func_020f97d8(void);
 extern s32 Map_IsInitialized(void);
 extern s32 func_0208fac0(s16 *a, s16 *b);
@@ -95,7 +95,7 @@ void func_020e67f8(void)
     u32 w;
     u32 hh;
     u16 B;
-    t = func_020a370c(data_0211e260);
+    t = UiTexture_FindByName(data_0211e260);
     p6 = t->b6;
     a = t->b10;
     b = t->b11;
@@ -131,7 +131,7 @@ body:
         } else {
             REG(0x40004ac) = x1 >> (4 - (p6 == 2));
         }
-        q = func_020a38e8(t, id);
+        q = UiTexture_GetRect(t, id);
         w = q ? q->h4 : 0;
         hh = q ? q->h6 : 0;
         X = (q ? q->h0 : 0) << 12;

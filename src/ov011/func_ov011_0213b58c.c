@@ -7,12 +7,12 @@ typedef struct {
     s32 f21 : 1;
 } Self;
 
-extern u8 *func_020b1888(void *, s32);
+extern u8 *UiElement_FindById(void *, s32);
 extern void func_020b039c(void *);
 
 s32 func_ov011_0213b58c(Self *self) {
     if (self->f21) {
-        func_020b039c(func_020b1888(self->x24, 0x10));
+        func_020b039c(UiElement_FindById(self->x24, 0x10));
     }
     return 0;
 }

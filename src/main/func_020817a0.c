@@ -11,7 +11,7 @@ extern void func_020496cc(s32, void *);
 extern void func_02024918(s32);
 extern N *func_0207b998(void *);
 extern N *func_0207b9a0(void *, N *);
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern s32 Battle_GetContext(void);
 extern Q *UnitActor_FindByUnit(s32, void *);
 extern s32 func_02059654(void);
@@ -29,7 +29,7 @@ extern s32 func_0210364c(void *, s32, s32);
 extern void func_020249c8(s32);
 extern s32 func_02103368(void *);
 extern void func_02103204(void *);
-static inline BOOL hasf(void *p) { return (func_020b4e18(p, 8) & 0x400) != 0; }
+static inline BOOL hasf(void *p) { return (Unit_GetProperty(p, 8) & 0x400) != 0; }
 void func_020817a0(S *s, void *list, void *unused, s32 flag)
 {
     struct { u8 b0; u8 b1; s16 x; s16 y; s16 pad; u8 obj[0xf0]; } w;
@@ -45,7 +45,7 @@ void func_020817a0(S *s, void *list, void *unused, s32 flag)
     goto next;
 top:
     sel = 0;
-    func_020b4e18(n->f10, 2);
+    Unit_GetProperty(n->f10, 2);
     {
         Q *q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, n->f10);
         if (q != 0) {

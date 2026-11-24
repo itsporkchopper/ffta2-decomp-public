@@ -4,7 +4,7 @@ typedef struct { u8 x, y; } Pr;
 typedef struct { u32 f0; u8 pad4[4]; u8 w; u8 h; u8 pad[0x1084 - 0xa]; s32 n; } S;
 typedef struct { u8 pad[0x20]; u32 f20; } O;
 
-extern s32 func_020b5424(u32 a, u32 b);
+extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
@@ -65,11 +65,11 @@ s32 func_020c52a0(S *s, u32 a, u32 c, s32 flag)
     if (flag >= 0) {
         lim = flag & 0xff;
     } else {
-        lim = func_020b5424(s->f0, 0x34) & 0xff;
+        lim = Unit_GetBattleSlotProperty(s->f0, 0x34) & 0xff;
     }
     q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, s->f0);
-    x = func_020b5424(c, 0x2e);
-    y = func_020b5424(c, 0x2f);
+    x = Unit_GetBattleSlotProperty(c, 0x2e);
+    y = Unit_GetBattleSlotProperty(c, 0x2f);
     cnt = func_0205d368((u8 *)buf, c, x & 0xff, y & 0xff);
     base0 = (u8 *)s + 8;
     base1 = base0 + 0x10000;

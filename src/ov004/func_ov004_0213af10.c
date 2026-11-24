@@ -14,7 +14,7 @@ extern void func_ov004_02134064(void);
 extern void func_ov004_02133fb8(int);
 extern void func_ov004_02139164(void);
 extern int func_ov004_02136c70(void);
-extern void func_ov004_02134510(int);
+extern void Auction_PlaySound(int);
 extern void func_ov004_02134814(void);
 
 #pragma opt_strength_reduction off
@@ -48,7 +48,7 @@ cond:
         func_ov004_02133fb8(1);
         func_ov004_02139164();
         arg->cb(4);
-        if (func_ov004_02136c70()) func_ov004_02134510(0x8008);
+        if (func_ov004_02136c70()) Auction_PlaySound(0x8008);
         func_ov004_02134814();
         *(s8 *)(gAuction.p + 0x96d) = *(s8 *)(gAuction.p + 0x96d) + 1;
         *(s8 *)(gAuction.p + 0x96e) = *(s8 *)(gAuction.p + 0x96e) + 1;

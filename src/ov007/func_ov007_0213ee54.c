@@ -5,11 +5,11 @@ typedef struct Cfg { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } Cfg;
 typedef struct Ent { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } Ent;
 
 extern Cfg *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
-extern Ent *func_020b1888(u8 *p, u32 n);
-extern void func_020b278c(u8 *p, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b25c8(u8 *p);
-extern void func_020b1fdc(u8 *p);
-extern void func_020b2658(u8 *p);
+extern Ent *UiElement_FindById(u8 *p, u32 n);
+extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_ShowTree(u8 *p);
+extern void UiObj_Destroy(u8 *p);
+extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
 extern u16 data_ov007_021427b0[];
 
@@ -35,13 +35,13 @@ s32 func_ov007_0213ee54(u8 *p, u32 *m)
         t = data_ov007_021427b0;
         goto cond;
     body:
-        func_020b1888(p + 0x24, t[i])->f = 0;
+        UiElement_FindById(p + 0x24, t[i])->f = 0;
         i++;
     cond:
         if (i < 4) goto body;
         *(u32 *)(p + 0x80) = 0;
-        func_020b278c(p, c->a, c->b, c->c, c->d);
-        func_020b25c8(p);
+        UiObj_SetRect(p, c->a, c->b, c->c, c->d);
+        UiObj_ShowTree(p);
         break;
     }
     case 5:
@@ -49,14 +49,14 @@ s32 func_ov007_0213ee54(u8 *p, u32 *m)
         break;
     case 8:
         if (fl->f1) {
-            func_020b2658(p);
+            UiObj_HideTree(p);
             fl->f1 = 0;
         }
         break;
     case 6:
         fl->f3 = 1;
         if (fl->f4) {
-            func_020b1fdc(p);
+            UiObj_Destroy(p);
         }
         break;
     default:

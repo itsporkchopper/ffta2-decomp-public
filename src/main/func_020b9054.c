@@ -9,13 +9,13 @@ typedef struct {
     u16 h34, h36, h38, h3a, h3c, h3e, h40, h42;
 } O;
 
-extern s32 func_020b4e18(O *o, s32 n);
+extern s32 Unit_GetProperty(O *o, s32 n);
 extern s32 func_020b8ee0(O *o, s32 a, s32 b, s32 c, s32 mn, s32 mx);
 
-static inline BOOL z6(O *o) { return func_020b4e18(o, 6) == 0; }
-static inline BOOL t1(O *o) { return (func_020b4e18(o, 8) & 1) != 0; }
-static inline BOOL t4(O *o) { return (func_020b4e18(o, 8) & 4) != 0; }
-static inline BOOL t20(O *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+static inline BOOL z6(O *o) { return Unit_GetProperty(o, 6) == 0; }
+static inline BOOL t1(O *o) { return (Unit_GetProperty(o, 8) & 1) != 0; }
+static inline BOOL t4(O *o) { return (Unit_GetProperty(o, 8) & 4) != 0; }
+static inline BOOL t20(O *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 
 s32 func_020b9054(O *o)
 {
@@ -25,7 +25,7 @@ s32 func_020b9054(O *o)
     if (z6(o)) {
         return 0;
     }
-    n = func_020b4e18(o, 0xe) + 1;
+    n = Unit_GetProperty(o, 0xe) + 1;
     if (n > 99) {
         o->b1a = 99;
         return 0;

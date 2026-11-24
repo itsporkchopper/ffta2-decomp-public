@@ -8,7 +8,7 @@ typedef struct G {
     s32 cnt;
     E ents[0x30];
 } G;
-extern G *data_ov005_02138dc0;
+extern G *gAuctionSub;
 extern void func_02102a44(s32, s32);
 extern void func_02102a88(s32, void *, s32, s32, s32, s32, s32, s32);
 extern void func_02102d24(void);
@@ -18,12 +18,12 @@ void func_ov005_02136b98(void)
 {
     s32 i;
     func_02102a44(0, -1);
-    if (data_ov005_02138dc0->cnt != 0) {
+    if (gAuctionSub->cnt != 0) {
         i = 0;
         goto c;
     b:
         {
-            G *g = data_ov005_02138dc0;
+            G *g = gAuctionSub;
             E *e = &g->ents[i];
             if (e->a != 0) {
                 func_02102a88(-1, g->tbl + e->e * 8, e->c, e->d, e->b, 0, -1, 0);

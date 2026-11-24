@@ -1,10 +1,10 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u32 UnitActor_FindByUnit();
 extern void func_0205cddc();
 extern void func_020baa44();
-static inline BOOL f8(u32 a) { return (func_020b4e18(a, 8) & 8) != 0; }
+static inline BOOL f8(u32 a) { return (Unit_GetProperty(a, 8) & 8) != 0; }
 void func_0209420c(u32 a)
 {
     u8 *p = Battle_GetContext() + 0x1b8;

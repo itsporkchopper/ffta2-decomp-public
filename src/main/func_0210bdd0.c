@@ -7,7 +7,7 @@ typedef struct {
     u16 h84;
 } O;
 
-extern void *func_020b1888(void *p, u32 id);
+extern void *UiElement_FindById(void *p, u32 id);
 extern void *Msg_GetString(u32 a, u32 b, s32 *out);
 extern void *func_0204b328(void *p);
 extern void func_020b02dc(void *p, void *q, s32 v);
@@ -24,13 +24,13 @@ void func_0210bdd0(O *o, u32 v)
     if (v != 0xffff) {
         x = (u16)(x + v);
     }
-    p = func_020b1888(o->sub, 10);
+    p = UiElement_FindById(o->sub, 10);
     q = Msg_GetString(x, 0, &out);
     func_020b02dc(p, q, out);
-    p = func_020b1888(o->sub, 11);
+    p = UiElement_FindById(o->sub, 11);
     if (q != 0) q = func_0204b328(q);
     func_020b02dc(p, q, out);
-    p = func_020b1888(o->sub, 12);
+    p = UiElement_FindById(o->sub, 12);
     if (q != 0) q = func_0204b328(q);
     func_020b02dc(p, q, out);
 }

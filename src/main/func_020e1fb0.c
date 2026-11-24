@@ -41,12 +41,12 @@ typedef struct {
 } Req;
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020b2800(u32 a, Req *r);
+extern void UiObj_CallHandler(u32 a, Req *r);
 extern void Msg_GetString(u16 a, u32 *b, void *c);
 extern s32 func_02055ab0(void *a, void *b);
 extern void func_0205370c(void);
 extern void func_0205668c(s32 h, s32 i);
-extern void func_020b25c8(void *o);
+extern void UiObj_ShowTree(void *o);
 
 void func_020e1fb0(O *o)
 {
@@ -65,7 +65,7 @@ void func_020e1fb0(O *o)
 b1:
     q.idx = i;
     MI_CpuFill8(&w.id, 0, 8);
-    func_020b2800(o->f7c, &q);
+    UiObj_CallHandler(o->f7c, &q);
     Msg_GetString(w.id, &s.a[i], &w);
     if (w.a != 0) {
         *(u32 *)s.rest = w.a;
@@ -97,5 +97,5 @@ c2:
     if (o != 0) {
         o->f78_7 = 0;
     }
-    func_020b25c8(o);
+    UiObj_ShowTree(o);
 }

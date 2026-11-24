@@ -70,12 +70,12 @@ typedef struct {
 extern s32 func_0208ac10(void);
 extern void func_020e0efc(s32, s32, s32);
 extern void func_ov011_021346bc(Self *, s32);
-extern Obj *func_020b1888(void *, s32);
+extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_02134aec(Self *);
 extern void func_020e0c78(s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern u32 func_020a51d4(void *, u32);
-extern u8 *func_ov011_021345dc(Self *);
+extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020efde8(u8 *, u32, s32, u8 *);
 extern u32 _u32_div_f(u32, u32);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -83,10 +83,10 @@ extern void func_020a5450(void *, u32);
 extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_020b0c04(void *, void *);
 extern void func_020b0dd4(void *, s32, void *, s32);
-extern void func_020b0b7c(void *, u32);
+extern void UiImage_SetPaletteIndex(void *, u32);
 extern void func_020b02dc(void *, u32, s32);
 extern s32 func_020e0ea0(s32);
-extern void func_020b278c(void *, s16, s16, u16, u16);
+extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void func_020b4c84(void *, void *, s32, s32);
 
 s32 func_ov011_02136d0c(Self *self) {
@@ -106,7 +106,7 @@ s32 func_ov011_02136d0c(Self *self) {
     }
     func_ov011_021346bc(self, 0x6f4);
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
-        func_020b1888(self->x24, 0x22)->w8 |= 0x40000000;
+        UiElement_FindById(self->x24, 0x22)->w8 |= 0x40000000;
     }
     if (self->w20c != -1) {
         self->in->w5f4 = self->w204;
@@ -123,7 +123,7 @@ s32 func_ov011_02136d0c(Self *self) {
     e->h4 = self->w208;
     e->w0 = Msg_GetString(e->h4 + 0x2af8, 0, 0);
     ((Tab *)tab)->b80 = func_020a51d4(tab, e->h4);
-    o = func_ov011_021345dc(self);
+    o = PartyMenu_GetSelectedEntry(self);
     if (self->in->h600 == 0x12 || self->in->h600 == 0x13 || self->in->h600 == 0x16) {
         o = 0;
     }
@@ -165,13 +165,13 @@ body: {
 cond:
     if (i < n) goto body;
     func_020b37c4(self->rec, self->rec->h9e, n, 0);
-    p = func_020b1888(self->x24, 0x13);
+    p = UiElement_FindById(self->x24, 0x13);
     func_020b0c04(p, self->in->w80);
     func_020b0dd4(p, 0, tab, 0x80);
-    func_020b0b7c(p, ((Tab *)tab)->b80);
-    func_020b02dc(func_020b1888(self->x24, 0x14), *(u32 *)(tab + 0x6a0), 0);
+    UiImage_SetPaletteIndex(p, ((Tab *)tab)->b80);
+    func_020b02dc(UiElement_FindById(self->x24, 0x14), *(u32 *)(tab + 0x6a0), 0);
     r4 = self->h22;
-    func_020b278c(self, self->h1c, func_020e0ea0(0) - r4 - 1, self->h20, r4);
+    UiObj_SetRect(self, self->h1c, func_020e0ea0(0) - r4 - 1, self->h20, r4);
     func_020b4c84(self->rec, self->x88, 0xffff, 0);
     return 0;
 }

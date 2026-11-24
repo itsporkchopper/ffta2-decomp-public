@@ -16,7 +16,7 @@ typedef struct {
     u16 f1c;
 } B;
 
-extern s32 func_ov013_02136230(s32 a, s32 b, s32 c);
+extern s32 WirelessDriver_CheckAllowedStates(s32 a, s32 b, s32 c);
 extern s32 func_ov013_0213668c(void);
 extern s32 func_ov013_021366ec(void);
 extern void MIi_CpuClearFast(s32 v, void *dst, u32 n);
@@ -39,7 +39,7 @@ s32 func_ov013_021374d8(B *p, u32 b, u32 c, u32 d, s32 e)
     s32 ok;
 
     ok = 1;
-    r = func_ov013_02136230(2, 9, 10);
+    r = WirelessDriver_CheckAllowedStates(2, 9, 10);
     if (r != 0) {
         return r;
     }

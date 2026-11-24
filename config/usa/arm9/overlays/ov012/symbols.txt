@@ -8,7 +8,7 @@ func_ov012_02133494 kind:function(arm,size=0x50) addr:0x02133494
 func_ov012_021334e4 kind:function(arm,size=0x12c) addr:0x021334e4
 func_ov012_02133610 kind:function(arm,size=0x28) addr:0x02133610
 func_ov012_02133638 kind:function(arm,size=0x12c) addr:0x02133638
-func_ov012_02133764 kind:function(arm,size=0x3c4) addr:0x02133764
+CharaMake_StateStep kind:function(arm,size=0x3c4) addr:0x02133764
 func_ov012_02133b28 kind:function(arm,size=0x108) addr:0x02133b28
 func_ov012_02133c30 kind:function(arm,size=0x1e4) addr:0x02133c30
 func_ov012_02133e14 kind:function(arm,size=0xf8) addr:0x02133e14
@@ -72,8 +72,8 @@ func_ov012_02136760 kind:function(arm,size=0x3f4) addr:0x02136760
 func_ov012_02136b54 kind:function(arm,size=0x288) addr:0x02136b54
 func_ov012_02136ddc kind:function(arm,size=0x6c) addr:0x02136ddc
 func_ov012_02136e48 kind:function(arm,size=0x5b4) addr:0x02136e48
-func_ov012_021373fc kind:function(arm,size=0x44) addr:0x021373fc
-func_ov012_02137440 kind:function(arm,size=0x1c) addr:0x02137440
+NameEntry_Start kind:function(arm,size=0x44) addr:0x021373fc
+NameEntry_IsDone kind:function(arm,size=0x1c) addr:0x02137440
 data_ov012_0213745c kind:data(any) addr:0x0213745c
 data_ov012_0213745e kind:data(any) addr:0x0213745e
 data_ov012_0213746c kind:data(any) addr:0x0213746c
@@ -98,4 +98,4 @@ data_ov012_021375a0 kind:data(any) addr:0x021375a0
 data_ov012_021375ac kind:data(any) addr:0x021375ac
 data_ov012_021375b4 kind:data(any) addr:0x021375b4
 data_ov012_021375c0 kind:bss addr:0x021375c0
-data_ov012_021375c8 kind:bss addr:0x021375c8
+gNameEntryWindow kind:bss addr:0x021375c8

@@ -1,11 +1,11 @@
 #include "types.h"
-extern u32 func_020b4e18(u32 o, u32 m);
-extern s32 func_020b6140(u32 o, u32 k);
+extern u32 Unit_GetProperty(u32 o, u32 m);
+extern s32 Unit_GetDataProperty(u32 o, u32 k);
 static inline BOOL has(u32 o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 static inline BOOL zero6(u32 o) {
-    return func_020b4e18(o, 6) == 0;
+    return Unit_GetProperty(o, 6) == 0;
 }
 BOOL func_0209b99c(u32 o)
 {
@@ -23,8 +23,8 @@ BOOL func_0209b99c(u32 o)
         if (has(o, 1)) return 0;
     }
     if (has(o, 4)) {
-        if (func_020b4e18(o, 4) >= 9) return 0;
-        if (func_020b4e18(o, 4) == 0) return 0;
+        if (Unit_GetProperty(o, 4) >= 9) return 0;
+        if (Unit_GetProperty(o, 4) == 0) return 0;
     }
-    return func_020b6140(o, 0xb5) != 0;
+    return Unit_GetDataProperty(o, 0xb5) != 0;
 }

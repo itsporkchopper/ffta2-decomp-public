@@ -7,14 +7,14 @@ extern void DC_WaitWriteBufferEmpty(void);
 extern s32 func_ov013_02135198(void);
 extern u32 data_ov013_0213e560;
 extern u32 data_ov013_0213e564;
-extern u32 data_ov013_0213e57c;
+extern u32 gWirelessConnectMode;
 extern u8 data_ov013_0213e4a0[];
 
 s32 func_ov013_02135bac(u32 a, void *b)
 {
     data_ov013_0213e560 = 0xc0;
     data_ov013_0213e564 = 0x20;
-    data_ov013_0213e57c = a;
+    gWirelessConnectMode = a;
     WH_ChangeSysState(3);
     switch (a) {
     case 1:

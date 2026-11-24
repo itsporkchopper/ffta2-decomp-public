@@ -10,9 +10,9 @@ extern B *func_020cb7a8(u32 a);
 extern u32 func_020e89b4(u32 a);
 extern u32 func_020d3a5c(void);
 extern A *func_020cb6c4(u32 a);
-extern s32 func_020d0bf8(u16 a);
+extern s32 SaveData_GetFlag(u16 a);
 extern s32 func_020cad30(u32 a);
-extern s32 func_020d0c50(u16 a);
+extern s32 SaveData_GetByteVariable(u16 a);
 extern u8 *func_020cb738(u32 a);
 extern u32 Rand_NextU32(u32 a);
 extern void func_ov003_0213a858(u32 a);
@@ -43,7 +43,7 @@ ibody:
             p = (B *)func_020cb6c4(idx);
             t = 1;
             if (((A *)p)->h0 != 0 && ((A *)p)->h0 > lim) t = 0;
-            if (((A *)p)->h2 != 0 && func_020d0bf8(((A *)p)->h2 + 0x2e0) == 0) t = 0;
+            if (((A *)p)->h2 != 0 && SaveData_GetFlag(((A *)p)->h2 + 0x2e0) == 0) t = 0;
             if (((A *)p)->b4 != 0 && func_020cad30(((A *)p)->b4) == 0) t = 0;
             if (((A *)p)->h0 == 0 && ((A *)p)->h2 == 0 && ((A *)p)->b4 == 0) t = 0;
             if (t == 0) goto inext;
@@ -59,11 +59,11 @@ rel1body:
             {
                 p = func_020cb7a8(t);
                 if (r6->b0 == p->bd) {
-                    if (p->b8 != 0 && idx == func_020d0c50(p->b8 + 0xa9)) found = one;
-                    if (p->b9 != 0 && idx == func_020d0c50(p->b9 + 0xa9)) found = 1;
-                    if (p->ba != 0 && idx == func_020d0c50(p->ba + 0xa9)) found = 1;
-                    if (p->bb != 0 && idx == func_020d0c50(p->bb + 0xa9)) found = 1;
-                    if (p->bc != 0 && idx == func_020d0c50(p->bc + 0xa9)) found = 1;
+                    if (p->b8 != 0 && idx == SaveData_GetByteVariable(p->b8 + 0xa9)) found = one;
+                    if (p->b9 != 0 && idx == SaveData_GetByteVariable(p->b9 + 0xa9)) found = 1;
+                    if (p->ba != 0 && idx == SaveData_GetByteVariable(p->ba + 0xa9)) found = 1;
+                    if (p->bb != 0 && idx == SaveData_GetByteVariable(p->bb + 0xa9)) found = 1;
+                    if (p->bc != 0 && idx == SaveData_GetByteVariable(p->bc + 0xa9)) found = 1;
                 }
             }
             t++;
@@ -75,11 +75,11 @@ rel2body:
             {
                 p = func_020cb7a8(t);
                 if (r6->b0 == p->be) {
-                    if (p->b8 != 0 && idx == func_020d0c50(p->b8 + 0xa9)) found = 1;
-                    if (p->b9 != 0 && idx == func_020d0c50(p->b9 + 0xa9)) found = 1;
-                    if (p->ba != 0 && idx == func_020d0c50(p->ba + 0xa9)) found = 1;
-                    if (p->bb != 0 && idx == func_020d0c50(p->bb + 0xa9)) found = 1;
-                    if (p->bc != 0 && idx == func_020d0c50(p->bc + 0xa9)) found = 1;
+                    if (p->b8 != 0 && idx == SaveData_GetByteVariable(p->b8 + 0xa9)) found = 1;
+                    if (p->b9 != 0 && idx == SaveData_GetByteVariable(p->b9 + 0xa9)) found = 1;
+                    if (p->ba != 0 && idx == SaveData_GetByteVariable(p->ba + 0xa9)) found = 1;
+                    if (p->bb != 0 && idx == SaveData_GetByteVariable(p->bb + 0xa9)) found = 1;
+                    if (p->bc != 0 && idx == SaveData_GetByteVariable(p->bc + 0xa9)) found = 1;
                 }
             }
             t++;

@@ -6,12 +6,12 @@ typedef struct {
     s32 f1 : 1;
 } Self;
 
-extern void func_020b2658(void *);
+extern void UiObj_HideTree(void *);
 
 s32 func_ov011_021339a0(Self *self) {
     if (self->f0) {
         return 9;
     }
-    func_020b2658(self);
+    UiObj_HideTree(self);
     return 8;
 }

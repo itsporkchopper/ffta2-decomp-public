@@ -23,12 +23,12 @@ extern struct {
     s32 f44;
 } data_02132704;
 extern const u8 data_0211e894[];
-extern u16 *func_020cb3bc(u32);
+extern u16 *ItemData_GetRecord(u32);
 extern u8 *func_020cb888(u32);
 extern u8 *func_020cb494(u32);
-extern u32 func_020b59a8(s32, u32, u32);
+extern u32 UnitData_GetProperty(s32, u32, u32);
 extern s32 func_020bae00(s32, u32);
-extern s32 func_020d0bf8(u32);
+extern s32 SaveData_GetFlag(u32);
 extern u8 *Mem_AllocByCategory(s32, s32);
 extern void MI_CpuCopy8(s32, void *, s32);
 extern void func_020835f8(s32, s32, void *, s32);
@@ -56,7 +56,7 @@ void func_02112384(void)
     u32 v;
     u32 j;
 
-    hd = *func_020cb3bc(data_02132634.f4);
+    hd = *ItemData_GetRecord(data_02132634.f4);
     pp[0] = Mem_AllocByCategory(data_02132704.f14, 0);
     MI_CpuCopy8(data_02132704.f18, pp[0], data_02132704.f14);
     B = Mem_AllocByCategory(data_02132704.f3c, 0);
@@ -67,7 +67,7 @@ void func_02112384(void)
 body:
     {
         ch = *func_020cb888(t);
-        w = func_020b59a8(0, ch, 0x87) & 0xff;
+        w = UnitData_GetProperty(0, ch, 0x87) & 0xff;
         q = func_020cb494(w);
         q0 = *(u16 *)q;
         q = func_020cb494(w);
@@ -86,7 +86,7 @@ body:
             ok = func_020bae00(4, 7) != 0;
         } else {
             if (q0 != 0) {
-                if (func_020d0bf8(q0) == 0) goto zero;
+                if (SaveData_GetFlag(q0) == 0) goto zero;
             }
             if (q4 != 0) {
                 if (func_020bae00(4, q4) == 0) goto zero;
@@ -98,7 +98,7 @@ zero:
 done:;
         }
         if (ok != 0) {
-            v = func_020b59a8(0, ch, hd + 0x8f);
+            v = UnitData_GetProperty(0, ch, hd + 0x8f);
             if (data_02132634.f4 == 0) v = 0;
             j = 0;
             goto c1;

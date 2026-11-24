@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern u16 *func_020cb3bc(void);
+extern u16 *ItemData_GetRecord(void);
 
 s32 func_0207d4b4(void) {
-    switch (*func_020cb3bc()) {
+    switch (*ItemData_GetRecord()) {
     case 0xf: case 0x10: case 0x11: case 0x13: case 0x18:
         return 1;
     default:

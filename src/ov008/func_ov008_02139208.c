@@ -88,13 +88,13 @@ extern void func_020b18dc();
 extern void func_020b17d0();
 extern s32 func_020e0cf0();
 extern void func_020e0ac0();
-extern u8 *func_020b1888();
+extern u8 *UiElement_FindById();
 extern void func_020b0c04();
 extern void func_020b0dd4();
-extern void func_020b0b7c();
+extern void UiImage_SetPaletteIndex();
 extern void func_020b02dc();
 extern s32 func_020e0ea0();
-extern void func_020b278c();
+extern void UiObj_SetRect();
 extern void func_020b4c24();
 
 #pragma opt_strength_reduction off
@@ -147,14 +147,14 @@ cond:
     if (func_020e0cf0(0x48) != 4) {
         func_020e0ac0(0, 0x48, 0x233b, 0);
     }
-    d = (D *)func_020b1888(o->f24, 0x13);
+    d = (D *)UiElement_FindById(o->f24, 0x13);
     func_020b0c04(d, o->f84);
     func_020b0dd4(d, 0, a, 0x80);
-    func_020b0b7c(d, a->f80);
-    d = (D *)func_020b1888(o->f24, 0x14);
+    UiImage_SetPaletteIndex(d, a->f80);
+    d = (D *)UiElement_FindById(o->f24, 0x14);
     func_020b02dc(d, a->t[0].f0, 0);
     i = o->f22;
-    func_020b278c(o, o->f1c, (s16)(func_020e0ea0(0) - i - 1), o->f20, i);
+    UiObj_SetRect(o, o->f1c, (s16)(func_020e0ea0(0) - i - 1), o->f20, i);
     func_020b4c24(o->f7c, o->f8c, 0xffff, 0);
     if (o->f7c != 0) o->f7c->flags |= 0x400;
     if (o->f7c != 0) o->f7c->flags &= ~0x20;

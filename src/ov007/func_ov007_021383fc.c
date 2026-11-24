@@ -54,8 +54,8 @@ extern u32 func_ov007_02137cb8(u32 a, u32 b);
 extern u32 func_ov007_02137c60(u32 a);
 extern void func_ov007_02137fc4(A *a, u32 b);
 extern void func_ov007_02138278(A *a);
-extern void func_020b278c(A *a, s32 b, s32 c, u32 d, u32 e);
-extern void func_020b25c8(A *a);
+extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
+extern void UiObj_ShowTree(A *a);
 extern void func_ov007_0213dedc(void *p);
 extern void *func_ov007_02136dbc(u32 a, u32 b);
 extern void *func_ov007_02136f9c(u32 a);
@@ -68,13 +68,13 @@ extern u32 func_ov007_0213dc8c(void *p);
 extern void func_ov007_0213dda4(void *p);
 extern void func_020e0b90(u32 a);
 extern void *func_ov007_02136288(void *p);
-extern void func_020b2658(A *a);
+extern void UiObj_HideTree(A *a);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern u32 func_020e0cc0(u32 a);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 func_020ca7b4(void *a, u32 b, u32 c, u32 d);
+extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern void func_ov007_02136a64(void *p, u32 a);
 extern void func_ov007_021371d0(void *p, It *e, u32 c);
 extern void func_020a2ae8(u32 a);
@@ -84,7 +84,7 @@ extern u32 func_02106518(u32 a, u32 b);
 extern void func_ov007_021380c8(A *a);
 extern void func_020a2b54(u32 a);
 extern u16 func_ov007_02137c24(void *p);
-extern void func_020b1fdc(void *p);
+extern void UiObj_Destroy(void *p);
 extern u32 Stub_ReturnZero(A *a, u32 b);
 
 u32 func_ov007_021383fc(A *a, u32 *m)
@@ -130,8 +130,8 @@ u32 func_ov007_021383fc(A *a, u32 *m)
         a->f86 = func_ov007_02137c60(a->mode);
         func_ov007_02137fc4(a, 0);
         func_ov007_02138278(a);
-        func_020b278c(a, 0, 0, 0x100, 0xc0);
-        func_020b25c8(a);
+        UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(a);
         break;
     }
     case 3:
@@ -208,7 +208,7 @@ u32 func_ov007_021383fc(A *a, u32 *m)
                 }
                 if (a->pac == 0 && a->pb0 == 0 && a->pb4 == 0) {
                     a->c0 = 0;
-                    func_020b2658(a);
+                    UiObj_HideTree(a);
                 }
             }
         }
@@ -230,7 +230,7 @@ u32 func_ov007_021383fc(A *a, u32 *m)
                         u8 y;
                         u8 x;
                         if (Touch_GetPos(&y, &x) != 0) {
-                            s32 r = func_020ca7b4((u8 *)r7 + 0x84, y, x, 4);
+                            s32 r = HitRects_FindAt((u8 *)r7 + 0x84, y, x, 4);
                             if (r != -1 && r != a->s->cur) {
                                 r4 = 0;
                                 r5 = 0;
@@ -321,22 +321,22 @@ u32 func_ov007_021383fc(A *a, u32 *m)
     case 6:
         a->b3 = 1;
         if (a->b4 != 0) {
-            func_020b1fdc(a);
+            UiObj_Destroy(a);
             a->b4 = 0;
         }
         break;
     case 2:
         *(u32 *)(data_ov007_02142970 + 8) = 0;
         if (a->pac != 0) {
-            func_020b1fdc(a->pac);
+            UiObj_Destroy(a->pac);
             a->pac = 0;
         }
         if (a->pb0 != 0) {
-            func_020b1fdc(a->pb0);
+            UiObj_Destroy(a->pb0);
             a->pb0 = 0;
         }
         if (a->pb4 != 0) {
-            func_020b1fdc(a->pb4);
+            UiObj_Destroy(a->pb4);
             a->pb4 = 0;
         }
         break;

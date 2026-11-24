@@ -35,8 +35,8 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern E *func_0207b898(u32);
 extern void Unit_SetFlag(u32, u32, u32);
 extern void func_020709c0(u8 *, u32, s32, s32, s32, u16);
-extern u32 func_020b5424(u32, s32);
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetBattleSlotProperty(u32, s32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u8 func_020475bc(s32, s32);
 extern void func_02065db0(u32, s32);
 extern u16 func_0205ea6c(u32, s32);
@@ -80,7 +80,7 @@ extern s32 func_020634c8(u32);
 extern u32 func_02062df8(u32, u32);
 extern u32 func_02062e9c(u32, u32);
 extern s32 func_020621f8(u32);
-extern s32 func_020b5980(u32, s32);
+extern s32 Unit_TestFlagSafe(u32, s32);
 extern s32 func_02063d78(u32, u32, u32, u32, s8, s8, u16, u16 *);
 extern s32 func_020763e4(Rs *, s32);
 extern s32 func_02076354(Rs *, s32);
@@ -92,7 +92,7 @@ extern s32 func_020763c4(Rs *, s32);
 extern void func_02066fa8(u32, u32);
 extern R *func_0207b8dc(E *, u32, u32);
 extern s32 func_02062228(u32, u32);
-extern Rec *func_020cb068(u32);
+extern Rec *AbilityData_GetRecord(u32);
 extern void func_02067030(u32);
 extern void func_020670a8(u32);
 extern void func_02067010(u32);
@@ -122,7 +122,7 @@ extern u32 List_Append(u32, void *);
 extern s32 func_020470b4(u16);
 extern u32 func_02045908(u8 *);
 extern u32 func_020458f4(u32);
-extern void func_020d0c20(u32, s32);
+extern void SaveData_SetFlag(u32, s32);
 extern s32 func_02047104(u16);
 extern s32 func_020984d8(s32);
 extern u8 func_02066d34(s32, u32, u32);
@@ -156,7 +156,7 @@ extern s32 func_0207680c(u32, u8 *, void *, s32);
 #pragma opt_strength_reduction off
 static inline s32 flg(u32 h, u32 m)
 {
-    return (func_020b4e18(h, 8) & m) != 0;
+    return (Unit_GetProperty(h, 8) & m) != 0;
 }
 
 #define G32(o) (*(u32 *)(g + (o)))
@@ -214,8 +214,8 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         s32 hx;
         s32 hy;
         e->f38 = d->f8;
-        hx = (u8)func_020b5424(e->f38, 0x2e);
-        hy = (u8)func_020b5424(e->f38, 0x2f);
+        hx = (u8)Unit_GetBattleSlotProperty(e->f38, 0x2e);
+        hy = (u8)Unit_GetBattleSlotProperty(e->f38, 0x2f);
         func_02065db0(a3, func_020475bc((s8)((s8)hx - (s8)p4), (s8)((s8)hy - (s8)p5)));
         p4 = hx;
         p5 = hy;
@@ -246,7 +246,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     r6 = d->y;
     if (d->kind == 0xc || flg(e->f38, 0x20) || d->b11) {
         e->f35 = 5;
-        e->f34 = func_020b5424(e->f38, 0x30);
+        e->f34 = Unit_GetBattleSlotProperty(e->f38, 0x30);
         if (d->b11) e->f35 = 6;
     } else {
         if (d->kind != 0) {
@@ -257,7 +257,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         }
     }
     if (r5 == p4 && r6 == p5) {
-        e->f34 = func_020b5424(e->f38, 0x30);
+        e->f34 = Unit_GetBattleSlotProperty(e->f38, 0x30);
     } else {
         e->f34 = func_020475bc((s16)(r5 - p4), (s16)(r6 - p5));
     }
@@ -270,7 +270,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         sac = 1;
     }
     id = (u16)e->a.fc;
-    scc = func_020cb068(id);
+    scc = AbilityData_GetRecord(id);
     if ((d->kind == 4 && func_0207b988(p0, e) != 0) || d->b10) {
         sbc = func_0207b9b8(func_0207b988(p0, e));
         sac = 1;
@@ -287,8 +287,8 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     b77ad4:
         {
             Item *it = func_0207b9f0(s44, i);
-            ((Pt *)sc8)[i].x = func_020b5424(it->f10, 0x2e);
-            ((Pt *)sc8)[i].y = func_020b5424(it->f10, 0x2f);
+            ((Pt *)sc8)[i].x = Unit_GetBattleSlotProperty(it->f10, 0x2e);
+            ((Pt *)sc8)[i].y = Unit_GetBattleSlotProperty(it->f10, 0x2f);
         }
         i++;
     c77b14:
@@ -397,7 +397,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         Mem_Free(sc8);
         return 0;
     }
-    sa0 = (s16)abs(s90 - func_020b4e18(e->f38, 0x1f));
+    sa0 = (s16)abs(s90 - Unit_GetProperty(e->f38, 0x1f));
     sb8 = 0;
     goto c79aa0;
 b77ff8:
@@ -414,8 +414,8 @@ b780e8:
         if (flg(r6, 0x20)) goto n79a58;
         if (r6 == e->f38 && p13 == 0 && !d->b11 && func_02045c74(e->f38, (u16)d->fc, e->f2e) == 0
              && scc->b1 == 0 && p10 == 0 && !d->b8 && !d->b15) goto n79a58;
-        x7c = (u8)func_020b5424(r6, 0x2e);
-        y78 = (u8)func_020b5424(r6, 0x2f);
+        x7c = (u8)Unit_GetBattleSlotProperty(r6, 0x2e);
+        y78 = (u8)Unit_GetBattleSlotProperty(r6, 0x2f);
         if (func_0205d2f4(r6, x7c, y78, sc4[0], sc4[1]) == 0) goto n79a58;
         if (func_0207620c(e, r6) != 0) goto n79a58;
     } else {
@@ -423,8 +423,8 @@ b780e8:
         r6 = s84;
         s84 = r5;
         r5 = 1;
-        x7c = (u8)func_020b5424(r6, 0x2e);
-        y78 = (u8)func_020b5424(r6, 0x2f);
+        x7c = (u8)Unit_GetBattleSlotProperty(r6, 0x2e);
+        y78 = (u8)Unit_GetBattleSlotProperty(r6, 0x2f);
     }
     sa4 = 0;
     s74 = func_02048c08(e->f2e, id);
@@ -448,7 +448,7 @@ b780e8:
         if (func_0205ea6c(e->f38, 1) != 0) G8(0xc937) = 1;
     }
     s38 = func_020621f8(r6);
-    s34 = func_020b5980(r6, 2);
+    s34 = Unit_TestFlagSafe(r6, 2);
     s64 = 0;
     MI_CpuFill8(res, 0, 0xb0);
     s70 = 0;
@@ -531,7 +531,7 @@ l78744:
     r->n = 0;
     r->f178 = sc4[0];
     r->f179 = sc4[1];
-    if (r6 != 0) r->dir = (u8)func_020b5424(r6, 0x30);
+    if (r6 != 0) r->dir = (u8)Unit_GetBattleSlotProperty(r6, 0x30);
     if (s68 != 0) {
         if (r6 != 0 && e->f38 != 0 && func_02062228(e->f38, r6) != 0) {
             func_02067030(r6);
@@ -556,19 +556,19 @@ l78744:
         if (func_02076274(res, r7) != 0 || func_020762ac(res, r7) != 0) {
             if (func_020762ac(res, r7) != 0) {
                 if (func_0205c400(e->f38, r6, &q.q13b, &q.q13a) == 0) {
-                    q.q13b = func_020b5424(r6, 0x2e);
-                    q.q13a = func_020b5424(r6, 0x2f);
+                    q.q13b = Unit_GetBattleSlotProperty(r6, 0x2e);
+                    q.q13a = Unit_GetBattleSlotProperty(r6, 0x2f);
                 }
             } else {
-                u32 tx = func_020b5424(r6, 0x2e);
-                u32 ty = func_020b5424(r6, 0x2f);
+                u32 tx = Unit_GetBattleSlotProperty(r6, 0x2e);
+                u32 ty = Unit_GetBattleSlotProperty(r6, 0x2f);
                 func_0205c6bc(r6, (u8)tx, (u8)ty, &q.q13b, &q.q13a);
             }
             r->b5 = 1;
             r->u.tail.f174 = q.q13b;
             r->u.tail.f175 = q.q13a;
             {
-                u8 *rr = (u8 *)func_020b4e18(r6, 1);
+                u8 *rr = (u8 *)Unit_GetProperty(r6, 1);
                 rr[8] = q.q13b;
                 rr[9] = q.q13a;
             }
@@ -576,14 +576,14 @@ l78744:
         }
     }
     if (p7 == 0 && func_020762e4(res, r7) != 0) {
-        u32 tx = func_020b5424(r6, 0x2e);
-        u32 ty = func_020b5424(r6, 0x2f);
+        u32 tx = Unit_GetBattleSlotProperty(r6, 0x2e);
+        u32 ty = Unit_GetBattleSlotProperty(r6, 0x2f);
         func_0205c904(e->f38, r6, (u8)tx, (u8)ty, &q.q139, &q.q138);
         r->b5 = 1;
         r->u.tail.f174 = q.q139;
         r->u.tail.f175 = q.q138;
         {
-            u8 *rr = (u8 *)func_020b4e18(r6, 1);
+            u8 *rr = (u8 *)Unit_GetProperty(r6, 1);
             rr[8] = q.q139;
             rr[9] = q.q138;
         }
@@ -611,11 +611,11 @@ l78744:
             goto l78fc0;
         }
         if (s60 == 0) {
-            x7c = (u8)func_020b5424(r6, 0x2e);
-            y78 = (u8)func_020b5424(r6, 0x2f);
+            x7c = (u8)Unit_GetBattleSlotProperty(r6, 0x2e);
+            y78 = (u8)Unit_GetBattleSlotProperty(r6, 0x2f);
         }
         if (d->b8 != 0 || s60 != 0) s3c = 1; else s3c = 0;
-        if (sac != 0 || func_020621f8(r6) != 0 || func_020b5980(r6, 2) != 0) r7 = 1; else r7 = 0;
+        if (sac != 0 || func_020621f8(r6) != 0 || Unit_TestFlagSafe(r6, 2) != 0) r7 = 1; else r7 = 0;
         s4c = e->f38;
         MI_CpuFill8(&d1d0, 0, 0x1c);
         d1d0.a = (u32)g;
@@ -659,11 +659,11 @@ l78744:
         s70 |= func_02076bb8(g, p4, p5, (u16)d->fc, e->f38, r6, r, p8, p7, e->f34, p13, p9, wk308);
     }
     if (s60 == 0) {
-        x7c = (u8)func_020b5424(r6, 0x2e);
-        y78 = (u8)func_020b5424(r6, 0x2f);
+        x7c = (u8)Unit_GetBattleSlotProperty(r6, 0x2e);
+        y78 = (u8)Unit_GetBattleSlotProperty(r6, 0x2f);
     }
     if (s38 == 0 && func_020621f8(r6) != 0) s38 = 1; else s38 = 0;
-    if (s34 == 0 && func_020b5980(r6, 2) != 0) s34 = 1; else s34 = 0;
+    if (s34 == 0 && Unit_TestFlagSafe(r6, 2) != 0) s34 = 1; else s34 = 0;
     if (s38 != 0 || s34 != 0 || s64 != 0) {
         func_020766e8(r6, s34, s64, s70, s6c, 0, sa8, p8);
     }
@@ -799,8 +799,8 @@ l7926c:
                 q.q136 *= -1;
                 s70 |= func_02076bb8(g, x7c, y78, 0x31f, r6, e->f38, r, p8, p7, func_020475bc(q.q137, q.q136), 0, 1, wk308);
             }
-            if (func_020621f8(e->f38) != 0 || func_020b5980(e->f38, 2) != 0) {
-                func_020766e8(e->f38, func_020b5980(e->f38, 2), 0, s70, s6c, 0, 0, p8);
+            if (func_020621f8(e->f38) != 0 || Unit_TestFlagSafe(e->f38, 2) != 0) {
+                func_020766e8(e->f38, Unit_TestFlagSafe(e->f38, 2), 0, s70, s6c, 0, 0, p8);
             }
             s58 = 1;
             goto n79a14;
@@ -840,7 +840,7 @@ c79aa0:
         r->n = r->n + 1;
         r->u.tail.f174 = sc4[0];
         r->u.tail.f175 = sc4[1];
-        func_020d0c20((u16)func_020458f4(func_02045908(sc4)), 1);
+        SaveData_SetFlag((u16)func_020458f4(func_02045908(sc4)), 1);
         k3++;
         sc4 = sc4 + 2;
     c79b6c:
@@ -904,7 +904,7 @@ l79d44:
         b79e4c:
             if (func_0205d774(sc4[0], sc4[1]) != 0) goto n7a13c;
             if (func_0205cc84(tl[k3], (s8)sc4[0], (s8)sc4[1]) == 0) goto n7a13c;
-            s50 = (u8 *)func_020b4e18(tl[k3], 1);
+            s50 = (u8 *)Unit_GetProperty(tl[k3], 1);
             if (scc->b1 == 0 && p9 == 0 && e->f38 == tl[k3]) goto n7a164;
             {
                 u32 own;

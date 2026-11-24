@@ -10,7 +10,7 @@ typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern s32 func_020984d8(s32 a);
 extern u8 *func_0209648c(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void func_02097628(u32 a, u32 b);
-extern u32 func_020b4e18(u8 *h, u32 a);
+extern u32 Unit_GetProperty(u8 *h, u32 a);
 extern s32 func_020941b8(void);
 extern u32 func_02090250(u32 a, u32 b);
 extern void func_020921c0(s16 *a, s16 *b, s16 *c, u32 d, u32 e, u32 f);
@@ -34,15 +34,15 @@ extern u32 func_02094494(u8 *h, u32 a);
 extern void *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
 extern void func_02094ab8(u8 *h);
-extern s32 func_020d0bf8(u32 a);
+extern s32 SaveData_GetFlag(u32 a);
 extern void func_02066b14(u8 *h);
-extern u32 func_020d0c50(u32 a);
+extern u32 SaveData_GetByteVariable(u32 a);
 extern void func_020c9a5c(u8 *h, u32 a, u32 b);
 extern s32 func_020ac130(u8 *h);
 extern void func_020ba740(u8 *h);
 extern s32 func_020adbe4(void);
 extern void func_020991a8(S *s);
-static inline u32 chk(u8 *h, u32 m) { return (func_020b4e18(h, 8) & m) != 0; }
+static inline u32 chk(u8 *h, u32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
 void func_0209b344(S *s)
 {
     O *o = s->o;
@@ -57,7 +57,7 @@ void func_0209b344(S *s)
             return;
         }
         h = func_0209648c(o->f45, 0x40, o->f46, o->f47, o->f48);
-        if (o->f44 != 0) func_02097628(o->f44, (func_020b4e18(h, 2) + 0x7f) & 0xff);
+        if (o->f44 != 0) func_02097628(o->f44, (Unit_GetProperty(h, 2) + 0x7f) & 0xff);
         o->f8 = h;
         o->fd = 1;
         break;
@@ -94,7 +94,7 @@ void func_0209b344(S *s)
         break;
     case 6:
         if (func_02027de8(o->f40) != 2) return;
-        L.c = func_020b4e18(o->f8, 2);
+        L.c = Unit_GetProperty(o->f8, 2);
         func_020248b8(o->f40, &L.c, 1);
         func_020248f8(o->f40, 2);
         o->fd = 7;
@@ -165,19 +165,19 @@ void func_0209b344(S *s)
         h = o->f8;
         f = 1;
         func_02094ab8(h);
-        t = (func_020b4e18(h, 8) & 0x40) ? f : 0;
+        t = (Unit_GetProperty(h, 8) & 0x40) ? f : 0;
         if (t != 0) f = 0;
-        if (f != 0 && func_020d0bf8(0x620) == 0) func_02066b14(h);
+        if (f != 0 && SaveData_GetFlag(0x620) == 0) func_02066b14(h);
         g = 1;
-        t = (func_020b4e18(h, 8) & 1) ? g : 0;
+        t = (Unit_GetProperty(h, 8) & 1) ? g : 0;
         if (t == 0) {
             if (chk(h, 4) == 0) g = 0;
         }
-        if (g != 0 && func_020d0bf8(0x61d) != 0) {
-            u8 *p = (u8 *)func_020b4e18(h, 1);
+        if (g != 0 && SaveData_GetFlag(0x61d) != 0) {
+            u8 *p = (u8 *)Unit_GetProperty(h, 1);
             u32 sv = *(u16 *)(p + 0x18);
-            u32 x1 = func_020d0c50(0x174);
-            u32 x2 = func_020d0c50(0x175);
+            u32 x1 = SaveData_GetByteVariable(0x174);
+            u32 x2 = SaveData_GetByteVariable(0x175);
             func_020c9a5c(h, x1, x2);
             *(u16 *)(p + 0x18) = sv;
         }

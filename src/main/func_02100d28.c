@@ -8,7 +8,7 @@ typedef struct {
 extern struct { u32 pad[1]; u32 f4; } data_02131ce0;
 extern BOOL func_02100c54(void);
 extern void func_02100734(void);
-extern void func_020b1cfc(s32, s32, void *, s32);
+extern void UiObj_Create(s32, s32, void *, s32);
 extern void func_020f6120(void);
 extern void func_020f60b0(void);
 extern void func_020f54d0(void);
@@ -18,7 +18,7 @@ BOOL func_02100d28(Cb *p)
     if (func_02100c54() == 0) {
         return 0;
     }
-    func_020b1cfc(0, 0xb8, func_02100734, 0);
+    UiObj_Create(0, 0xb8, func_02100734, 0);
 w:
     if (data_02131ce0.f4 != 0) {
         p->cb(1);

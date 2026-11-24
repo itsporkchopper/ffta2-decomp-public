@@ -9,10 +9,10 @@ typedef struct {
     u8 b3 : 1;
     u8 b4 : 1;
 } F;
-extern F *func_020cb3bc(void);
+extern F *ItemData_GetRecord(void);
 s32 func_020f1c18(u32 x, u32 sel)
 {
-    F *p = func_020cb3bc();
+    F *p = ItemData_GetRecord();
     s32 r = 1;
     switch (sel - 0x81) {
     case 0: r = p->a; break;

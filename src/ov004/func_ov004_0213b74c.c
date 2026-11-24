@@ -44,11 +44,11 @@ typedef struct {
 
 extern struct { u8 pad[8]; u8 *g; } gAuction;
 extern s32 Stub_ReturnZero(Obj *, s32);
-extern void func_020b278c(Obj *, s32, s32, s32, s32);
+extern void UiObj_SetRect(Obj *, s32, s32, s32, s32);
 extern void *func_020b1084(void *, void *, s32, void *);
-extern void *func_020b1888(void *, s32);
+extern void *UiElement_FindById(void *, s32);
 extern void func_020b3790(void *, void *);
-extern void func_020b25c8(Obj *);
+extern void UiObj_ShowTree(Obj *);
 extern void func_ov004_0213b554(void);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
@@ -57,7 +57,7 @@ extern s32 func_020ca450(void);
 extern s32 func_020e0cc0(s32);
 extern void func_020b472c(void *, s32, s32, s32, s32);
 extern Tbl *func_020e89a0(void);
-extern void func_ov004_02134510(s32);
+extern void Auction_PlaySound(s32);
 
 #define GS8(off) (*(s8 *)(gAuction.g + (off)))
 
@@ -80,13 +80,13 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
         }
         {
             s16 *q = r;
-            func_020b278c(o, q[2], q[3], (u16)q[4], (u16)q[5]);
+            UiObj_SetRect(o, q[2], q[3], (u16)q[4], (u16)q[5]);
         }
-        it = func_020b1888((u8 *)o + 0x24, 0x15);
+        it = UiElement_FindById((u8 *)o + 0x24, 0x15);
         o->f7c = *(Sub **)((u8 *)it + 0x14);
         if (o->f7c != 0) o->f7c->b6 = 1;
         func_020b3790(o->f7c, func_ov004_0213b554);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     }
     case 12: {
@@ -246,7 +246,7 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
         changed = 1;
     }
             if (changed) {
-                func_ov004_02134510(0x8007);
+                Auction_PlaySound(0x8007);
             } else {
                 GS8(0xd60) = 1;
             }

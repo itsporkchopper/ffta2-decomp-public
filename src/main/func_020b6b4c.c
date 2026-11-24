@@ -51,27 +51,27 @@ typedef struct {
 } Rec;
 
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 func_020b4e18(void *w, s32 k);
+extern u32 Unit_GetProperty(void *w, s32 k);
 extern s32 func_020b6924(s32 n, Out *out, void *w, Fl *f);
 extern s32 func_020b6a38(s32 n, Out *out, void *w, Fl *f);
 extern Range *func_020cb02c(s32);
 extern Ent *func_020cb190(s32 i);
-extern Rec *func_020cb068(s32 id);
+extern Rec *AbilityData_GetRecord(s32 id);
 extern s32 func_020b671c(void *w, s32 id, s32 a, Fl *f, s32 *out);
 extern s32 func_020b63c0(void *w, u32 v, s32 a, s32 b);
 extern s32 func_020b64e8(void *w, s32 k, s32 a, s32 b);
-extern s32 func_020b5980(void *w, u32 v);
+extern s32 Unit_TestFlagSafe(void *w, u32 v);
 extern u8 func_020b7728(void *w, u32 id, s32 a);
 extern u32 func_020b8664(void *w, u32 id);
 
 static inline BOOL isz(void *r)
 {
-    return func_020b4e18(r, 6) == 0;
+    return Unit_GetProperty(r, 6) == 0;
 }
 
 static inline BOOL c20(void *w)
 {
-    return (func_020b4e18(w, 8) & 0x20) != 0;
+    return (Unit_GetProperty(w, 8) & 0x20) != 0;
 }
 
 #pragma opt_common_subs off
@@ -115,7 +115,7 @@ body:
     if (cnt == n) goto done;
     b1c = 0;
     if (func_020b671c(w, e->h0, i, f, &b1c) == 0) goto next;
-    rec = func_020cb068(e->h0);
+    rec = AbilityData_GetRecord(e->h0);
     if (e->h0 >= 1 && e->h0 <= 0x335) {
         if (func_020b63c0(w, rec->h8, s25, s24) == 0) {
             b1c = 1;
@@ -126,7 +126,7 @@ body:
             }
         }
         if (rec->b27 && s24 != 0 && s25 != 0) {
-            if (func_020b5980(w, 3) == 0) {
+            if (Unit_TestFlagSafe(w, 3) == 0) {
                 b1c = 1;
             }
         }

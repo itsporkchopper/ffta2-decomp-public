@@ -4,7 +4,7 @@ typedef struct { u8 pad[4]; s16 h4; } L;
 typedef struct { u8 pad[0x20]; u32 f20; } R;
 extern L *func_020ca0dc(u8 *s);
 extern s32 func_020c7be8(u8 *s, s32 i, u32 *id, u16 *h);
-extern R *func_020cb068(u32 h);
+extern R *AbilityData_GetRecord(u32 h);
 extern s32 func_020c7d1c(u8 *s, s32 a, s32 b, u8 *c);
 extern s32 func_020c8240(u8 *s, s32 a, s32 b, s32 c, s32 d, u8 *e, u8 *f, u8 *g, u8 *h);
 s32 func_020c82bc(u8 *self, s32 a, s32 b, s32 c, u16 *out, u8 *e, u8 *f)
@@ -29,7 +29,7 @@ s32 func_020c82bc(u8 *self, s32 a, s32 b, s32 c, u16 *out, u8 *e, u8 *f)
     goto cd;
 bd:
     if (func_020c7be8(self, i, &w.id, &w.h) <= 0) goto nx;
-    x = func_020cb068(w.h);
+    x = AbilityData_GetRecord(w.h);
     if (w.id == *(u32 *)self) {
         if (((x->f20 << 30) >> 31) == 0) goto nx;
     }

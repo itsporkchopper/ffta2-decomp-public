@@ -2,7 +2,7 @@
 
 typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; u32 pad4 : 9; s16 x; s16 y; } B;
 
-extern B *func_020b1888(void *p, u32 i);
+extern B *UiElement_FindById(void *p, u32 i);
 extern void func_020b020c(B *b, u32 id, u32 z);
 extern u32 func_020f5ff8(u32 a);
 extern void func_ov007_02136964(B *b, u32 a);
@@ -10,16 +10,16 @@ extern void func_ov007_02136964(B *b, u32 a);
 u32 func_ov007_02137468(u8 *p, void *l, u32 unused, u32 idx)
 {
     u32 v = *(u8 *)(idx + *(u32 *)(p + 0x90));
-    B *a = func_020b1888(l, 5);
+    B *a = UiElement_FindById(l, 5);
     B *b;
     B *c;
     func_020b020c(a, (u16)(v + 0x2710), 0);
-    b = func_020b1888(l, 0x15);
+    b = UiElement_FindById(l, 0x15);
     a->x = b->x;
     a->y = b->y;
-    c = func_020b1888(l, 0x17);
+    c = UiElement_FindById(l, 0x17);
     { u32 q; switch (func_020f5ff8(v)) { default: q = 0; break; case 0: q = 1; } c->f = q; }
-    b = func_020b1888(l, 0x16);
+    b = UiElement_FindById(l, 0x16);
     b->f = 1;
     func_ov007_02136964(b, v);
     return 1;

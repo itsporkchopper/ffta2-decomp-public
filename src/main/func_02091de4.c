@@ -5,7 +5,7 @@ extern void func_02091da0(s32);
 extern s32 func_020d3afc(void);
 extern u32 func_02091b30(void);
 extern void func_02091b40(u32);
-extern void func_020d0c50(s32);
+extern void SaveData_GetByteVariable(s32);
 extern u32 func_020f5a10(void);
 extern void func_020977d0(void);
 extern s32 func_020cb248(u32);
@@ -41,7 +41,7 @@ s32 func_02091de4(s32 a)
     if (a == 13) return 1;
     if (a != 8) return r4;
     a = r4;
-    func_020d0c50(0x15);
+    SaveData_GetByteVariable(0x15);
     r5 = func_020f5a10();
 L1:
     if (r5 != 0xffff) {

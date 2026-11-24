@@ -22,7 +22,7 @@ typedef struct {
     u8 c4 : 1;
 } R;
 
-extern R *func_020cb3bc(u32 h);
+extern R *ItemData_GetRecord(u32 h);
 
 s32 func_020b63c0(u8 *o, u32 id)
 {
@@ -39,7 +39,7 @@ body:
     {
         u16 h = *(u16 *)(o + 0x44 + i * 2);
         if (h == 0) goto next;
-        r = func_020cb3bc(h);
+        r = ItemData_GetRecord(h);
         if (id == 0x87) {
             if (r->b12 >= 0x45 && r->b12 <= 0x51) {
                 return 2;

@@ -42,10 +42,10 @@ extern void func_020e2464(O *o);
 extern void func_020e29b4(O *o);
 extern void func_020e3048(O *o);
 extern R *func_020b1084(void *p, u32 a, u32 b, O *o);
-extern M *func_020b1888(void *p, u32 i);
+extern M *UiElement_FindById(void *p, u32 i);
 extern void func_020b0b84(M *m, u32 v);
-extern void func_020b278c(O *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b25c8(O *o);
+extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_ShowTree(O *o);
 
 static inline R *lk(O *o, u32 a, u32 b)
 {
@@ -83,7 +83,7 @@ void func_020e5354(O *o)
         goto cond;
     body:
         {
-            M *m = func_020b1888(o->f24, i);
+            M *m = UiElement_FindById(o->f24, i);
             if (m->t == 2) func_020b0b84(m, o->f82);
             i++;
         }
@@ -93,6 +93,6 @@ void func_020e5354(O *o)
     o->fa3 = 1;
     o->fa4 = 0;
     o->f6a = 0;
-    func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
-    func_020b25c8(o);
+    UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
+    UiObj_ShowTree(o);
 }

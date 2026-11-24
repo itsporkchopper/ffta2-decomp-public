@@ -15,7 +15,7 @@ extern s32 func_0205f014(void *a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void func_02059264(u8 *b, s32 x);
 extern void func_020a2b0c();
 extern void func_02090384(void *buf, s32 x, s32 y);
-extern u8 *func_020b5424(u8 *o, s32 k);
+extern u8 *Unit_GetBattleSlotProperty(u8 *o, s32 k);
 extern s32 func_020428e0(void *a, void *b);
 extern void func_02042e4c(void *out, void *p, void *q, s32 t);
 extern s32 func_02042924(s32 x, s32 y, void *p);
@@ -37,7 +37,7 @@ extern s32 func_0205f404(void *p);
 extern s32 func_020248a0(void);
 extern s32 func_02024888(void);
 extern s32 func_020496fc(s32 x);
-extern s32 func_020b4e18(void *p, s32 k);
+extern s32 Unit_GetProperty(void *p, s32 k);
 extern void func_020248b8(s32 a, void *b, s32 c);
 extern void func_020248f8(s32 a, s32 b);
 extern s32 func_02027cec(s32 a, s32 b);
@@ -87,7 +87,7 @@ top:
             S32(0x90) = S16(0x32) << 8;
             S32(0x94) = S16(0x34) << 8;
             func_02090384(L.l70, cmd->b2, cmd->b3);
-            p = func_020b5424(*(u8 **)(b + 0xc), 0x45);
+            p = Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45);
             i = cmd->b2 * 32 + 16;
             j = cmd->b3 * 32 + 16;
             S32(0x98) = i << 8;
@@ -103,7 +103,7 @@ top:
             S16(0x84) = S16(0x84) + S16(0x82);
         }
         if (S16(0x84) >= 0x20) S16(0x84) = 0x20;
-        p = func_020b5424(*(u8 **)(b + 0xc), 0x45);
+        p = Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45);
         func_02042e4c(L.l64, b + 0x8c, b + 0x98, S16(0x84) << 3);
         S16(0x30) = (s32)L.l64[0] >> 8;
         if (p[1] == 4) v = (s32)L.l64[1] >> 8;
@@ -141,7 +141,7 @@ top:
             }
             U8(0x87) = 2;
             func_02090384(L.l58, cmd->b2, cmd->b3);
-            v = func_020428e0(func_020b5424(*(u8 **)(b + 0xc), 0x45), L.l58);
+            v = func_020428e0(Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45), L.l58);
             fa = _ffltu(v);
             FL(0x9c) = 1.0f;
             FL(0xac) = 1.0f;
@@ -418,7 +418,7 @@ top:
             if (U8(0x90) != 0) break;
             if (func_020496fc(S32(0x8c)) == 0) break;
             U8(0x90) = 1;
-            L.l10 = func_020b4e18(UnitActor_GetUnit(b), 2);
+            L.l10 = Unit_GetProperty(UnitActor_GetUnit(b), 2);
             U8(0x87) = U8(0x87) + 1;
             func_020248b8(S32(0x8c), &L.l10, 1);
             if (func_0205f404(UnitActor_GetUnit(b)) != 0) {
@@ -445,7 +445,7 @@ top:
         break;
     case 0x31:
         if (U8(0x87) == 0) {
-            func_020b4e18(UnitActor_GetUnit(b), 2);
+            Unit_GetProperty(UnitActor_GetUnit(b), 2);
             S16(0x30) = cmd->b2 * 32 + 16;
             S16(0x34) = cmd->b3 * 32 + 16;
             S16(0x32) = func_0205f3d4(UnitActor_GetUnit(b), cmd->b2, cmd->b3);

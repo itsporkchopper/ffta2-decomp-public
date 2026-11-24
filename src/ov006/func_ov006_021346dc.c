@@ -26,7 +26,7 @@ typedef struct W {
 
 extern G *data_ov006_02136200;
 extern u8 *func_020e89a0(void);
-extern s32 func_020d0c50(s32);
+extern s32 SaveData_GetByteVariable(s32);
 extern s32 func_020e8ab8(s32);
 extern void func_ov006_02133edc(s32);
 extern void func_ov006_02133f20(void);
@@ -62,7 +62,7 @@ void func_ov006_021346dc(s32 mode)
     s32 sv;
 
     w = func_020e89a0();
-    sv = func_020e8ab8(func_020d0c50(0x16));
+    sv = func_020e8ab8(SaveData_GetByteVariable(0x16));
     func_ov006_02133edc(1);
     func_ov006_02133f20();
     id = (s32)data_ov006_02136200->bg[0].f18;
@@ -215,7 +215,7 @@ b9:
 c9:
     if (i < 4) goto b9;
     id = 0;
-    v = func_020d0c50(0x16);
+    v = SaveData_GetByteVariable(0x16);
     switch (v) {
     case 2:
         id = 0x3ea3;

@@ -1,12 +1,12 @@
 #include "types.h"
 extern void func_0202ba84(u8 *o, s32 t);
 extern void func_ov000_01fff9fc(u8 *p, s32 t);
-extern void func_ov000_01fff638(u8 *p, s32 t);
+extern void Curve_RelocateVectorTables(u8 *p, s32 t);
 u8 *func_020d643c(u8 *o, s32 t)
 {
     func_0202ba84(o, t);
     func_ov000_01fff9fc(o + 0x50, t);
-    func_ov000_01fff638(o + 0x94, t);
-    func_ov000_01fff638(o + 0xc8, t);
+    Curve_RelocateVectorTables(o + 0x94, t);
+    Curve_RelocateVectorTables(o + 0xc8, t);
     return o + 0x104;
 }

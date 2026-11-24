@@ -1,19 +1,19 @@
 #include "types.h"
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern u32 func_020bd280();
 extern u32 func_020ba970();
 extern u32 func_020b98a0();
 extern void MI_CpuFill8();
 extern void func_020b9360();
 extern void func_020b96c0();
-extern u32 func_020b59a8();
+extern u32 UnitData_GetProperty();
 extern void func_020ba9f8();
 typedef struct { u8 f0, f1; u8 p[12]; u16 fe; u32 rest[3]; } Q;
 typedef struct { u32 w[7]; } Q2;
 typedef struct { Q q; u8 f1c, f1d, f1e, f1f, f20; } S;
-static inline BOOL z6(u32 a) { return func_020b4e18(a, 6) == 0; }
-static inline BOOL nz4(u32 a) { return func_020b4e18(a, 4) != 0; }
-static inline BOOL m8(u32 a, u32 m) { return (func_020b4e18(a, 8) & m) != 0; }
+static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
+static inline BOOL nz4(u32 a) { return Unit_GetProperty(a, 4) != 0; }
+static inline BOOL m8(u32 a, u32 m) { return (Unit_GetProperty(a, 8) & m) != 0; }
 u32 func_02093ea4(S *a)
 {
     u32 h;
@@ -40,7 +40,7 @@ u32 func_02093ea4(S *a)
                 if (!m8(h, 8)) {
                     if (!m8(h, 0x200)) {
                         if (!nz4(h)) {
-                            if (a->q.f1 == func_020b4e18(h, 6)) {
+                            if (a->q.f1 == Unit_GetProperty(h, 6)) {
                                 found = 1;
                                 goto d1;
                             }
@@ -76,7 +76,7 @@ u32 func_02093ea4(S *a)
         if (f != 0) func_020b96c0(h, 1);
         break;
     case 4:
-        if (func_020b59a8(h, a->q.f1, 0x8d) != 0) {
+        if (UnitData_GetProperty(h, a->q.f1, 0x8d) != 0) {
             s4 = h;
             goto l1;
         }

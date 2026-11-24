@@ -4,14 +4,14 @@ typedef struct { u16 h; u16 h2; u32 w4; u8 b8; u8 pad[3]; u32 f; } F;
 extern F data_021298b0[];
 extern u8 data_021298ac;
 extern s32 func_020adb74(void);
-extern s32 func_020b4e18(s32 a, s32 b);
+extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e02b8(s32 a);
 extern void func_02047850(void);
 
 static inline BOOL chk(s32 d)
 {
-    return (func_020b4e18(d, 8) & 0x20) != 0;
+    return (Unit_GetProperty(d, 8) & 0x20) != 0;
 }
 
 void func_020478e4(s32 d, s32 b, s32 idx, u16 *src)
@@ -22,7 +22,7 @@ void func_020478e4(s32 d, s32 b, s32 idx, u16 *src)
     if (b != 0 && d != 0) {
         s32 c = func_020adb74();
         if (c != d) {
-            data_021298ac = func_020b4e18(d, 2);
+            data_021298ac = Unit_GetProperty(d, 2);
         }
     }
     if (d == 0 || chk(d)) {
@@ -31,7 +31,7 @@ void func_020478e4(s32 d, s32 b, s32 idx, u16 *src)
         func_020e02b8(idx);
         return;
     }
-    t = func_020b4e18(d, 2);
+    t = Unit_GetProperty(d, 2);
     if (t == e->b8) {
         h = src == 0 ? 0 : *src;
         if (e->h == h) {

@@ -8,13 +8,13 @@ typedef struct S { u8 n; u8 pad[3]; En *a; u32 cb; u32 d; } S;
 
 extern const L data_0211b17c;
 extern u32 func_020a3b14(u32 p);
-extern u32 func_020a370c(u32 p);
+extern u32 UiTexture_FindByName(u32 p);
 extern u32 func_020a3f2c();
 extern u32 MsgGroup_GetLoadState(u32 p);
 extern u32 func_020a2aac(u32 p);
 extern s32 func_020e19a0(u32 p, u32 *buf, u32 n);
-extern void func_020b2800(u32 cb, L *l);
-extern u32 func_020b1cfc(u32 a, u32 sz, void *fn, L *l);
+extern void UiObj_CallHandler(u32 cb, L *l);
+extern u32 UiObj_Create(u32 a, u32 sz, void *fn, L *l);
 extern void func_020e40bc();
 
 u32 func_020e4b98(En *a, s32 n, u32 cb, u32 d)
@@ -30,7 +30,7 @@ u32 func_020e4b98(En *a, s32 n, u32 cb, u32 d)
     loc = data_0211b17c;
     loc.w1 = d;
     if (a == 0 || n == 0) {
-        if (cb != 0) func_020b2800(cb, &loc);
+        if (cb != 0) UiObj_CallHandler(cb, &loc);
         return 0;
     }
     i = cnt = 0;
@@ -45,7 +45,7 @@ c1:
 b2:
     switch (a[i].type) {
     case 2:
-        if (func_020a370c(a[i].p) == 0) goto fail;
+        if (UiTexture_FindByName(a[i].p) == 0) goto fail;
         switch (func_020a3f2c()) { case 0: goto fail; }
         goto next;
     case 3: {
@@ -62,7 +62,7 @@ b2:
         j = 0;
         goto jc;
     jb:
-        if (func_020a370c(buf[j]) == 0) goto jd;
+        if (UiTexture_FindByName(buf[j]) == 0) goto jd;
         if (func_020a3f2c() == 0) goto jd;
         j++;
     jc:
@@ -85,7 +85,7 @@ c2:
     if (i < n) goto b2;
 done:
     if (ok == 0) {
-        if (cb != 0) func_020b2800(cb, &loc);
+        if (cb != 0) UiObj_CallHandler(cb, &loc);
         return 0;
     }
     s.n = n;
@@ -96,6 +96,6 @@ done:
     loc.w1 = (u32)&s;
     {
         u32 sz = 0x94;
-        return func_020b1cfc(0, sz + cnt * 16, func_020e40bc, &loc);
+        return UiObj_Create(0, sz + cnt * 16, func_020e40bc, &loc);
     }
 }

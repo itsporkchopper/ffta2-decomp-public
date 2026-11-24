@@ -33,8 +33,8 @@ typedef struct { u32 b0 : 1; u32 rest : 31; } Fb;
 typedef struct { u32 f0, f4, f8, fc; u16 h10, h12; u32 f14, f18, f1c; Fb f20; u16 h24, p26; u32 f28; u16 h2c, p2e; u32 f30; } W;
 extern struct { u32 p; Q *q; } data_02131b7c;
 extern u32 func_020f6c08(u32, void *);
-extern u32 func_020d0bf8(s32);
-extern void func_020d0c20(s32, s32);
+extern u32 SaveData_GetFlag(s32);
+extern void SaveData_SetFlag(s32, s32);
 extern u32 func_ov007_0213e6b4(s32);
 extern u32 func_ov007_0213deb0(u32);
 extern void func_ov007_0213dd6c(u32, s32);
@@ -77,9 +77,9 @@ s32 func_020f795c(Sx *self)
         break;
     case 2: {
         if (func_020f6c08(*(u32 *)((u8 *)self + 0xc8), &l.h6) == 0) break;
-        if (func_020d0bf8(0x7a4) == 0 && func_ov007_0213e6b4(3) != 0) {
+        if (SaveData_GetFlag(0x7a4) == 0 && func_ov007_0213e6b4(3) != 0) {
             data_02131b7c.q->b0 = 3;
-            func_020d0c20(0x7a4, 1);
+            SaveData_SetFlag(0x7a4, 1);
             self->b82 = 1;
             return 0x13;
         }
@@ -146,9 +146,9 @@ s32 func_020f795c(Sx *self)
     case 8:
         return 9;
     case 9: {
-        if (data_02131b7c.q->b0 == 3 && func_020d0bf8(0x4b) == 0 && func_ov007_0213dc8c(*(u32 *)((u8 *)self + 0xd0)) != 0) {
+        if (data_02131b7c.q->b0 == 3 && SaveData_GetFlag(0x4b) == 0 && func_ov007_0213dc8c(*(u32 *)((u8 *)self + 0xd0)) != 0) {
             func_ov007_0213dd40(*(u32 *)((u8 *)self + 0xd0), 0);
-            func_020d0c20(0x4b, 1);
+            SaveData_SetFlag(0x4b, 1);
             self->b82 = 2;
             return 0x13;
         }

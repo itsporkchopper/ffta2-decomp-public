@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u8 p0[0x11]; struct { u8 v; u8 pad[3]; } e[4]; } S;
-extern S *func_020cb068(void);
+extern S *AbilityData_GetRecord(void);
 BOOL func_020457a8(void) {
-    S *s = func_020cb068();
+    S *s = AbilityData_GetRecord();
     if (s->e[0].v == 0x2c) return 1;
     if (s->e[1].v == 0x2c) return 1;
     if (s->e[2].v == 0x2c) return 1;

@@ -7,8 +7,8 @@ typedef struct {
 
 extern s32 func_020b517c(void *w, u32 v);
 extern P *func_020bcb88(void *w);
-extern u32 func_020b4e18(void *w, s32 id);
-extern s32 func_020b5980(void *w, u32 v);
+extern u32 Unit_GetProperty(void *w, s32 id);
+extern s32 Unit_TestFlagSafe(void *w, u32 v);
 extern u32 func_020bc7c4(u32 v);
 
 s32 func_020b64e8(void *w, s32 k, s32 flag, s32 z)
@@ -56,7 +56,7 @@ s32 func_020b64e8(void *w, s32 k, s32 flag, s32 z)
         }
         break;
     case 3:
-        t = func_020b4e18(w, 6) & 0xff;
+        t = Unit_GetProperty(w, 6) & 0xff;
         r = (t == 0x9d);
         if (r == 0) r = (t == 0x9e);
         if (r == 0) r = (t == 0x9f);
@@ -66,7 +66,7 @@ s32 func_020b64e8(void *w, s32 k, s32 flag, s32 z)
         break;
     case 4:
         if (flag == 0) return 1;
-        r = func_020b5980(w, val);
+        r = Unit_TestFlagSafe(w, val);
         break;
     case 5:
         if (flag == 0) return 1;

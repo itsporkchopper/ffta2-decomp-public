@@ -8,12 +8,12 @@ typedef struct {
     u8 b9;
 } Ent;
 
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern Ent *func_ov011_0213bc64(u32);
 extern s32 func_020b7c40(void *, u8, void *);
 
 s32 func_ov011_0213bc9c(void *obj) {
-    Ent *e = func_ov011_0213bc64((u8)func_020b4e18(obj, 6));
+    Ent *e = func_ov011_0213bc64((u8)Unit_GetProperty(obj, 6));
     if (e->b6 != 0 && e->b7 != 0) {
         if (func_020b7c40(obj, e->b6, 0) < e->b7) {
             return 0;

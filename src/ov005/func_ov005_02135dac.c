@@ -3,7 +3,7 @@
 
 typedef struct { u8 pad[8]; s32 a; s32 b; } G;
 
-extern G *data_ov005_02138dc0;
+extern G *gAuctionSub;
 extern u8 *func_020cb7a8(s32);
 extern void func_ov005_02135c10(s32);
 extern void func_ov005_02135ca4(s32);
@@ -14,9 +14,9 @@ void func_ov005_02135dac(s32 k)
     s32 i;
     u8 *e;
     u8 *a;
-    a = func_020cb7a8(*(s32 *)((u8 *)data_ov005_02138dc0 + 0x3e8));
-    data_ov005_02138dc0->a = a[6];
-    data_ov005_02138dc0->b = a[7];
+    a = func_020cb7a8(*(s32 *)((u8 *)gAuctionSub + 0x3e8));
+    gAuctionSub->a = a[6];
+    gAuctionSub->b = a[7];
     func_ov005_02135c10(0x20);
     func_ov005_02135ca4(a[8]);
     func_ov005_02135ca4(a[9]);

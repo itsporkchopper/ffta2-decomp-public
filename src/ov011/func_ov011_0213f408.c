@@ -36,7 +36,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020a0670(s32);
 extern void func_020a0798(s32);
-extern u32 func_020b4e18(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
 extern void func_02091a9c(u32);
 extern u32 func_0210aa84(void);
 extern u8 *func_020bd270(void);
@@ -56,13 +56,13 @@ s32 func_ov011_0213f408(Self *self) {
     self->w620 &= ~0x200;
     switch (self->h5ee) {
     case 10:
-        func_02091a9c(func_020b4e18(*self->w6c, 9));
+        func_02091a9c(Unit_GetProperty(*self->w6c, 9));
         self->b60a = 0xf;
         self->b60b = 0xa;
         id += 4;
         break;
     case 11:
-        func_02091a9c(func_020b4e18(*self->w6c, 9));
+        func_02091a9c(Unit_GetProperty(*self->w6c, 9));
         self->b60a = 0x1f;
         self->b60b = 0xa;
         id += 7;

@@ -1,11 +1,11 @@
 #include "types.h"
 extern s32 func_020bb9e0(s32, s32, u32 *, s32);
-extern u32 func_020b4e18(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
 extern void MATH_QSort(u32 *, s32, s32, void *, s32);
 extern s32 func_020d9974();
 static inline BOOL fl(u32 e)
 {
-    return (func_020b4e18(e, 8) & 1) != 0;
+    return (Unit_GetProperty(e, 8) & 1) != 0;
 }
 #pragma opt_lifetimes off
 s32 func_020d99a8(u32 *a, s32 b)

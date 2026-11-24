@@ -5,21 +5,21 @@ typedef struct {
     u16 fc;
 } U;
 
-extern u32 func_020b4e18(U *u, u32 n);
+extern u32 Unit_GetProperty(U *u, u32 n);
 
 static inline BOOL z6(U *u)
 {
-    return func_020b4e18(u, 6) == 0;
+    return Unit_GetProperty(u, 6) == 0;
 }
 
 static inline BOOL nz4(U *u)
 {
-    return func_020b4e18(u, 4) != 0;
+    return Unit_GetProperty(u, 4) != 0;
 }
 
 static inline BOOL tm(U *u, u32 m)
 {
-    return (func_020b4e18(u, 8) & m) != 0;
+    return (Unit_GetProperty(u, 8) & m) != 0;
 }
 
 s32 func_020b95c0(U *a, U *b)
@@ -41,5 +41,5 @@ s32 func_020b95c0(U *a, U *b)
     if (b == a) return -1;
     if (nz4(b)) return -1;
     if (b->fc & 0x8000) return -1;
-    return v == func_020b4e18(b, 9);
+    return v == Unit_GetProperty(b, 9);
 }

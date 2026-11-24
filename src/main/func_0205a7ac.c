@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { s32 x, y, z; } V;
 extern void *UnitActor_GetUnit(void *o);
-extern u32 func_020b5424(void *o, s32 n);
-extern u32 func_020b4e18(void *o, s32 n);
+extern u32 Unit_GetBattleSlotProperty(void *o, s32 n);
+extern u32 Unit_GetProperty(void *o, s32 n);
 extern void func_0205d9f8(void *o, u8 *a, u8 *b);
 extern s32 func_020475bc(s32 a, s32 b);
 extern s32 func_02064d9c(void *o);
@@ -22,7 +22,7 @@ extern void func_0205e984(void *o, u32 v);
 extern void UnitActor_SetAlpha(void *o, u32 v);
 extern BOOL func_0205a4c4(void *o);
 extern void func_020a2b0c(s32 n);
-extern s32 func_020b6140(void *o, s32 n);
+extern s32 Unit_GetDataProperty(void *o, s32 n);
 extern void func_0206ee84(void *a, s32 b, s32 c, s32 d);
 extern void func_0206edd0(s32 a, void *p, u32 b);
 extern void Mem_Free(void *s);
@@ -60,7 +60,7 @@ void func_0205a7ac(Ctx *c)
 
 
     s->obj->ff4 |= 0x80;
-    t = func_020b5424(UnitActor_GetUnit(s->obj), 0x45);
+    t = Unit_GetBattleSlotProperty(UnitActor_GetUnit(s->obj), 0x45);
     func_0205d9f8(s->obj, &b11, &b10);
     r4 = func_020475bc((s8)(s->x - b11), (s8)(s->y - b10));
     r7 = func_02064510(r4, func_02064d9c(s->obj));
@@ -108,7 +108,7 @@ lc:
     r8 = s->obj->z << 12;
     if (s->m < 0) {
         r9 = r8 - (r6 << 12);
-        func_020a2b0c(func_020b6140(UnitActor_GetUnit(s->obj), 0x7d));
+        func_020a2b0c(Unit_GetDataProperty(UnitActor_GetUnit(s->obj), 0x7d));
 l1:
         z = r8 >> 12;
         if (r6 < z) {
@@ -197,7 +197,7 @@ end:
     s->obj->z = func_02042924(s->obj->x, s->obj->y, (void *)t);
     if (s->m < 0) {
         func_02059694(s->obj, 0);
-        func_0206edd0(0xe, h, func_020b4e18(UnitActor_GetUnit(s->obj), 2) & 0xff);
+        func_0206edd0(0xe, h, Unit_GetProperty(UnitActor_GetUnit(s->obj), 2) & 0xff);
     }
     r4 = 1;
     w4:

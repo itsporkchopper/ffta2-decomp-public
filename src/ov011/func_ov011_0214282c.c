@@ -22,9 +22,9 @@ typedef struct {
 
 extern G data_ov011_02143ca8;
 extern s32 func_0208ac10(void);
-extern u32 func_020b4e18(void *, s32);
+extern u32 Unit_GetProperty(void *, s32);
 extern void func_020406bc(void *);
-extern u32 func_020b6140(void *, s32);
+extern u32 Unit_GetDataProperty(void *, s32);
 extern Obj *func_0203dc74(void *, u32, u32, s32, s32);
 extern void func_0203e0e0(void *, void *);
 extern void func_02040640(void *, void *);
@@ -33,7 +33,7 @@ extern void func_ov011_02142af8(void *);
 extern void func_0204069c(void *, u32);
 
 static inline BOOL fl(void *o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 
 void func_ov011_0214282c(Self *self) {
@@ -50,8 +50,8 @@ void func_ov011_0214282c(Self *self) {
         if (fl(self->p0, 0x8)) self->h6c = 1;
     }
     func_020406bc((u8 *)self + 4);
-    a = func_020b6140(self->p0, 0x53);
-    b = func_020b6140(self->p0, 0x57);
+    a = Unit_GetDataProperty(self->p0, 0x53);
+    b = Unit_GetDataProperty(self->p0, 0x57);
     self->p58 = func_0203dc74(g->p10, a, self->h6c, 1, 0);
     func_0203e0e0(g->p10, self->p58);
     func_02040640(self->p58, (u8 *)self + 4);

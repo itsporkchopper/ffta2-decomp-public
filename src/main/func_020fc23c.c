@@ -1,6 +1,6 @@
 #pragma opt_lifetimes off
 #include "types.h"
-extern u32 func_020b5278(void *, u32);
+extern u32 BattleSlot_GetProperty(void *, u32);
 extern s32 func_020f5e38(void);
 u16 func_020fc23c(s32 a, void *b)
 {
@@ -10,10 +10,10 @@ u16 func_020fc23c(s32 a, void *b)
     s32 k;
     u32 v;
     if (b == 0) return 0;
-    base = func_020b5278(b, 0x3b);
+    base = BattleSlot_GetProperty(b, 0x3b);
     if (a == 0) return base;
     n = 0;
-    v = func_020b5278(b, 0x35);
+    v = BattleSlot_GetProperty(b, 0x35);
     if (v != 0) {
         n = (a * 0x14) / 100;
         n = (n * v) / 100;

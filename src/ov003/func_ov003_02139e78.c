@@ -13,10 +13,10 @@ extern void func_ov003_02133740(u32 a);
 extern void func_ov003_0213366c(u32 a);
 extern void func_ov003_021337b4(void);
 extern s32 func_02100d28(u32 *a);
-extern u32 func_020d0c50(u32 a);
+extern u32 SaveData_GetByteVariable(u32 a);
 extern u32 func_020ef450(void);
 extern void func_ov003_0213861c(void);
-extern void func_020d0c20(u32 a, u32 b);
+extern void SaveData_SetFlag(u32 a, u32 b);
 extern s32 func_02091f4c(s32 a);
 extern s32 func_020d3b40(void);
 extern void func_02091ba8(void);
@@ -56,15 +56,15 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
             if (saved != 0) func_ov003_02133740(1);
             func_ov003_02133630(1);
             if (p->f0 == 0) {
-                if (func_020d0c50(0xc3) == func_020ef450()) func_ov003_02133630(0);
+                if (SaveData_GetByteVariable(0xc3) == func_020ef450()) func_ov003_02133630(0);
             } else {
-                if (func_020d0c50(0xc3) != func_020ef450()) func_ov003_02133630(0);
+                if (SaveData_GetByteVariable(0xc3) != func_020ef450()) func_ov003_02133630(0);
             }
             if (gWorldMap->b8393 != 0) func_ov003_0213861c();
         }
     }
     if (b != 0xc) {
-        func_020d0c20(0x2c, 0);
+        SaveData_SetFlag(0x2c, 0);
         c = func_02091f4c(b);
     }
     if (c > 0) {
@@ -92,7 +92,7 @@ four:
 other:
         func_ov003_02139d40(a);
         func_020cab04(a, 1);
-        if (t != 3) func_020d0c20(0x7c2, 1);
+        if (t != 3) SaveData_SetFlag(0x7c2, 1);
         func_020caa84(a, t);
 after:
         if ((ret & 1) != 0) {

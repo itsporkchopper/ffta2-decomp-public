@@ -10,14 +10,14 @@ typedef struct O {
 } O;
 
 extern s32 func_020b2380(O *o);
-extern void func_020b1fdc(O *o);
+extern void UiObj_Destroy(O *o);
 extern void func_020b20b0(O *o, s32 x);
 
 s32 func_020b2b94(O *o)
 {
     if (func_020b2380(o) != 0 && o->f62 == 1) {
         if (((*(u32 *)((u8 *)o + 0x78) << 26) >> 31) != 0) {
-            func_020b1fdc(o);
+            UiObj_Destroy(o);
             return 1;
         }
         func_020b20b0(o, 0);

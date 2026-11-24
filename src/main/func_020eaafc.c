@@ -28,7 +28,7 @@ extern s32 func_02101f58(void *p);
 extern s32 func_021022bc(void *p);
 extern s32 func_021026a4(void *p);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern s32 func_020d0c50(s32 a);
+extern s32 SaveData_GetByteVariable(s32 a);
 extern u8 *SaveData_GetMainBlock(void);
 extern void func_020eaaa8(void *o, s32 f);
 extern void func_02101df8(void *p);
@@ -98,7 +98,7 @@ void func_020eaafc(O *o)
         if (i < 0x16) goto lbody;
     }
 
-    if (func_020d0c50(0xc3) != 0) {
+    if (SaveData_GetByteVariable(0xc3) != 0) {
         s32 f;
         if ((((u32)(SaveData_GetMainBlock() + 0x2000)[0xa8d] << 28) >> 31) != 1) {
             f = 1;

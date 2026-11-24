@@ -1,14 +1,14 @@
 #include "types.h"
 extern u8 *func_020e89a0(void);
 extern u16 *func_020cb7e0(u32 a);
-extern s32 func_020d0bf8(u16 a);
+extern s32 SaveData_GetFlag(u16 a);
 extern u32 Rand_NextU32(u32 a);
 extern u64 _u32_div_f(u32 a, u32 b);
 
 #define ADD(o)                                   \
     if (p[(o) + 1] == 0) {                       \
         buf[n++] = p[o];                         \
-    } else if (func_020d0bf8(p[(o) + 1]) != 0) { \
+    } else if (SaveData_GetFlag(p[(o) + 1]) != 0) { \
         buf[n++] = p[o];                         \
     }
 

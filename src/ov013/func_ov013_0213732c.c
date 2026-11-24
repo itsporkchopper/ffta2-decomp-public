@@ -2,11 +2,11 @@
 
 typedef struct { u8 p0[4]; u8 *f4; } S;
 
-extern S *func_ov013_021361bc(void);
-extern s32 func_ov013_02136230(s32 a, s32 b, s32 c);
+extern S *WirelessDriver_GetWork(void);
+extern s32 WirelessDriver_CheckAllowedStates(s32 a, s32 b, s32 c);
 extern void DC_InvalidateRange(void *p, u32 n);
 extern void DC_StoreRange(void *p, u32 n);
-extern s32 func_ov013_021360a0(s32 a, s32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
+extern s32 WirelessDriver_SendCommand(s32 a, s32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
 
 s32 func_ov013_0213732c(u32 a, u32 b, u32 c, u32 d, u16 e, u16 f, u16 g)
 {
@@ -15,8 +15,8 @@ s32 func_ov013_0213732c(u32 a, u32 b, u32 c, u32 d, u16 e, u16 f, u16 g)
     u8 *s;
 
     ok = 1;
-    s = func_ov013_021361bc()->f4;
-    r = func_ov013_02136230(2, 9, 10);
+    s = WirelessDriver_GetWork()->f4;
+    r = WirelessDriver_CheckAllowedStates(2, 9, 10);
     if (r != 0) {
         return r;
     }
@@ -44,7 +44,7 @@ s32 func_ov013_0213732c(u32 a, u32 b, u32 c, u32 d, u16 e, u16 f, u16 g)
         return 6;
     }
     DC_StoreRange((void *)c, d);
-    r = func_ov013_021360a0(0xf, 7, c, d, e, f, g, a, b);
+    r = WirelessDriver_SendCommand(0xf, 7, c, d, e, f, g, a, b);
     if (r == 0) {
         r = 2;
     }

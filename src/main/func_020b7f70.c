@@ -2,7 +2,7 @@
 #include "types.h"
 
 extern u8 *func_020cb888(s32 a);
-extern s32 func_020b59a8(s32 a, s32 b, s32 c);
+extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 extern s32 func_020bc620(s32 a, s32 b);
 
 s32 func_020b7f70(s32 a, s32 b)
@@ -24,7 +24,7 @@ s32 func_020b7f70(s32 a, s32 b)
     goto cond;
 body:
     v = ((u8 *)buf)[i];
-    r = (u8)func_020b59a8(z, v, 0x7a);
+    r = (u8)UnitData_GetProperty(z, v, 0x7a);
     if (r != 0) {
         r = func_020bc620(r, a);
         if (r >= 0) {

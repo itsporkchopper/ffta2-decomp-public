@@ -26,9 +26,9 @@ typedef struct {
 extern void func_ov008_02139128(O *o);
 extern void func_ov008_02139208(O *o);
 extern u32 func_ov008_02139618(O *o, M *m);
-extern void func_020ca9bc();
-extern void func_020caa18();
-extern void func_020b48f4();
+extern void HitRects_Register();
+extern void HitRects_Unregister();
+extern void UiObj_SetHitTestEnabled();
 extern s32 func_020e1190();
 extern s32 func_020e115c();
 extern void func_020e10c8();
@@ -42,7 +42,7 @@ extern s32 func_020e0cc0();
 extern s32 func_020b472c();
 extern void func_020a2ae8();
 extern void func_020b3630();
-extern void func_020b26d8();
+extern void UiObj_RequestDestroy();
 extern u32 Stub_ReturnZero();
 
 u32 func_ov008_02139680(O *o, M *m)
@@ -57,17 +57,17 @@ u32 func_ov008_02139680(O *o, M *m)
         o->f1d2 = m->f0;
         break;
     case 5:
-        func_020ca9bc(o->f8c);
-        func_020b48f4(o->f7c, 1);
+        HitRects_Register(o->f8c);
+        UiObj_SetHitTestEnabled(o->f7c, 1);
         o->f1d2 = m->f0;
         break;
     case 4:
-        func_020caa18(o->f8c);
+        HitRects_Unregister(o->f8c);
         if (func_020e1190() != 0) {
             func_020e10c8();
             o->f1d6 = 6;
         }
-        func_020b48f4(o->f7c, 0);
+        UiObj_SetHitTestEnabled(o->f7c, 0);
         func_020e0b90(0x48);
         o->f1d2 = m->f0;
         break;
@@ -124,7 +124,7 @@ u32 func_ov008_02139680(O *o, M *m)
         case 1:
             return 1;
         case 2:
-            func_020b26d8();
+            UiObj_RequestDestroy();
             break;
         }
         break;

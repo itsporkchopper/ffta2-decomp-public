@@ -5,8 +5,8 @@
 typedef struct { u32 a, b; } P2;
 typedef struct { u16 lo; u16 hi; P2 pt; } Q;
 
-extern s32 func_020b59a8(s32 a, s32 b, s32 c);
-extern s32 func_020b6140(s32 a, s32 b);
+extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
+extern s32 Unit_GetDataProperty(s32 a, s32 b);
 extern Q *func_020cb02c(s32 i);
 extern void func_020b7ffc(void *src, P2 *dst);
 extern s32 BitArray_Test(P2 *p, s32 b);
@@ -29,9 +29,9 @@ s32 func_020b80c8(s32 a, s32 b, s32 c, s32 d, s32 e, s32 *f)
     if (b == 0 || d == 0) {
         return 0;
     }
-    flag = func_020b59a8(0, d, 0x8a);
+    flag = UnitData_GetProperty(0, d, 0x8a);
     if (a != 0) {
-        sel = (u8)func_020b6140(a, 0x7a);
+        sel = (u8)Unit_GetDataProperty(a, 0x7a);
     }
     k = e;
     i = one;

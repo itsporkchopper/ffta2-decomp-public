@@ -23,7 +23,7 @@ extern void func_020bd2fc(u32 a);
 extern void *Mem_AllocFromHeap(u32 a, s32 b, u32 c, u32 d);
 extern void func_020f1358(u32 a, s32 b);
 extern u32 func_020a51d4(void *a, u32 b);
-extern X *func_020b1888(void *a, s32 b);
+extern X *UiElement_FindById(void *a, s32 b);
 extern void func_020b020c(void *a, u32 b, s32 c);
 extern s32 func_02085498(u32 a, u32 b);
 extern void func_020b37c4(void *a, s32 b, u32 c, u32 d);
@@ -104,24 +104,24 @@ c1:
     one = 1;
     if (i < o->ba1) goto b1;
     data_02131b86 = o->h84 + 0x770 + 0x1000;
-    xx = func_020b1888((u8 *)o + 0x24, 0x4a);
+    xx = UiElement_FindById((u8 *)o + 0x24, 0x4a);
     func_020b020c(xx, 0xaff8, 0);
     u = func_02085498(0xaff8, xx->f1c);
     u = xx->h10 - u;
     xx->hc = ((s32)u) / 2 + xx->hc;
-    func_020b020c(func_020b1888((u8 *)o + 0x24, 0x49), 0x42a5, 0);
+    func_020b020c(UiElement_FindById((u8 *)o + 0x24, 0x49), 0x42a5, 0);
     func_020b37c4(o->fd4, ((s16 *)o->fd4)[0x9e / 2], o->b86, 0);
-    func_020b020c(func_020b1888((u8 *)o + 0x24, 0x41), 0x42a6, 0);
-    x = func_020b1888((u8 *)o + 0x24, 0x2e);
+    func_020b020c(UiElement_FindById((u8 *)o + 0x24, 0x41), 0x42a6, 0);
+    x = UiElement_FindById((u8 *)o + 0x24, 0x2e);
     if (!o->fd8_2) o->ba0 = func_020fc084(o->ba0, 2);
     func_020afc78(x, 0, o->ba0);
     func_020bd290(o->ba0);
-    func_020b020c(func_020b1888((u8 *)o + 0x24, 0x42), 0x42a7, 0);
-    x = func_020b1888((u8 *)o + 0x24, 0x31);
+    func_020b020c(UiElement_FindById((u8 *)o + 0x24, 0x42), 0x42a7, 0);
+    x = UiElement_FindById((u8 *)o + 0x24, 0x31);
     if (!o->fd8_2) o->h9e = func_020fc084(o->h9e, 1);
     func_020afc78(x, 0, func_020b8978(o->h9e));
     o->fd8_0 = func_020bc078(o->h9e, 0);
-    func_020afb64(func_020b1888((u8 *)o + 0x24, 0x61), 0);
+    func_020afb64(UiElement_FindById((u8 *)o + 0x24, 0x61), 0);
     i2 = 0;
     goto c2;
 b2:
@@ -137,27 +137,27 @@ b2:
         flag = 1;
         if (func_020fc330(i2 & 0xff, hh) != 0) cc->b2 = 0;
     }
-    x = func_020b1888((u8 *)o + 0x24, t->h0);
+    x = UiElement_FindById((u8 *)o + 0x24, t->h0);
     func_020afb64(x, flag);
     if (flag != 0) func_020afc78(x, 0, o->hb2[i2]);
     func_020e655c(x, mode);
-    func_020afb64(func_020b1888((u8 *)o + 0x24, t->h2), flag);
+    func_020afb64(UiElement_FindById((u8 *)o + 0x24, t->h2), flag);
     if (o->hb2[i2] > 0) {
-        xx = func_020b1888((u8 *)o + 0x24, t->h6);
+        xx = UiElement_FindById((u8 *)o + 0x24, t->h6);
         xx->f8 &= ~0x400000;
-        xx = func_020b1888((u8 *)o + 0x24, t->h4);
+        xx = UiElement_FindById((u8 *)o + 0x24, t->h4);
         if (cc->b2 == 4) xx->f8 &= ~0x400000;
         cc->b0 = xx->hc;
         cc->b1 = xx->he;
-        xx = func_020b1888((u8 *)o + 0x24, t->ha);
+        xx = UiElement_FindById((u8 *)o + 0x24, t->ha);
     } else {
-        xx = func_020b1888((u8 *)o + 0x24, t->h4);
+        xx = UiElement_FindById((u8 *)o + 0x24, t->h4);
         xx->f8 &= ~0x400000;
-        xx = func_020b1888((u8 *)o + 0x24, t->h6);
+        xx = UiElement_FindById((u8 *)o + 0x24, t->h6);
         if (cc->b2 == 4) xx->f8 &= ~0x400000;
         cc->b0 = xx->hc;
         cc->b1 = xx->he;
-        xx = func_020b1888((u8 *)o + 0x24, t->h8);
+        xx = UiElement_FindById((u8 *)o + 0x24, t->h8);
     }
     xx->f8 &= ~0x400000;
     i2++;

@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 *func_020bca7c(void);
 extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
-extern u32 func_020b5424(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void MATH_QSort(u32 *base, s32 n, s32 size, void *cmp, s32 e);
 extern s32 func_02066d94(u32 *a, u32 *b);
 typedef struct { u32 pad : 8; u32 f : 1; } F;
@@ -20,8 +20,8 @@ s32 func_02066dc8(u32 *list, s32 cap)
     z = 0;
     goto c1;
 b1:
-    x = (u8)func_020b5424(list[i], 0x2e);
-    y = (u8)func_020b5424(list[i], 0x2f);
+    x = (u8)Unit_GetBattleSlotProperty(list[i], 0x2e);
+    y = (u8)Unit_GetBattleSlotProperty(list[i], 0x2f);
     if (x != 0xff && y != 0xff)
         list[i] = z;
     i++;

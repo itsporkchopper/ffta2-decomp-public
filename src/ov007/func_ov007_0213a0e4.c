@@ -31,13 +31,13 @@ extern void func_ov007_02139864(void *a, u32 b);
 extern void func_ov007_02139b10(void *a, u32 b);
 extern void func_ov007_02139d30(void *a, u32 b);
 extern void func_ov007_02139e80(void *a, u32 b);
-extern void func_020caa18(void *a);
+extern void HitRects_Unregister(void *a);
 extern void func_020ca704(void *a);
-extern Q *func_020b1888(void *a, u32 b);
+extern Q *UiElement_FindById(void *a, u32 b);
 extern Q *func_020afe8c(void *a, u32 b);
 extern void func_020ca730(void *a, void *b, u32 c);
 extern void func_020b49e8(void *a, void *b);
-extern void func_020ca9bc(void *a);
+extern void HitRects_Register(void *a);
 extern void func_020b4c24(void *a, void *b, u32 c, u32 d);
 
 void func_ov007_0213a0e4(S *a) {
@@ -61,10 +61,10 @@ void func_ov007_0213a0e4(S *a) {
         func_ov007_02139e80(a, 1);
         break;
     }
-    func_020caa18((u8 *)a + 0x8c);
+    HitRects_Unregister((u8 *)a + 0x8c);
     func_020ca704((u8 *)a + 0x8c);
     if (a->f84 == 0) {
-        q = func_020afe8c(func_020b1888((u8 *)a + 0x24, 0xa), 8);
+        q = func_020afe8c(UiElement_FindById((u8 *)a + 0x24, 0xa), 8);
         r[0] = a->f1c + q->f0c;
         r[1] = a->f1e + q->f0e;
         r[2] = a->f1c + q->f0c + q->f10;
@@ -73,7 +73,7 @@ void func_ov007_0213a0e4(S *a) {
         if (a->f87 == 0) {
             func_020b49e8(a->p3e4[a->f87], (u8 *)a + 0x8c);
         }
-        func_020ca9bc((u8 *)a + 0x8c);
+        HitRects_Register((u8 *)a + 0x8c);
         return;
     }
     if (a->p3e4[a->f87] != 0) {

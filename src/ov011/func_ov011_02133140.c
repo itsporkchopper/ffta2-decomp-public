@@ -24,8 +24,8 @@ typedef struct {
     void **p6c;
 } Ctx;
 
-extern s32 func_020b4e18(void *, s32);
-extern void func_020cad6c(s32, s32);
+extern s32 Unit_GetProperty(void *, s32);
+extern void SystemData_LoadTable(s32, s32);
 extern s32 func_020cae38(void);
 extern void func_020f5038(u16);
 extern void func_020f5624(void);
@@ -43,7 +43,7 @@ extern void *func_020a48b0(void *);
 extern void func_02099e50(void *, s32);
 extern s32 func_020a3ef4(void);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_020b6140(void *, s32);
+extern s32 Unit_GetDataProperty(void *, s32);
 extern u32 Rand_NextU32(s32);
 extern void Msg_CopyRecord(u16, void *);
 extern void *func_02054034(void *, void *);
@@ -56,11 +56,11 @@ extern s32 func_ov011_0213f328(void *, s32, s32, s32);
 extern s32 func_ov011_0213ff04(void *);
 extern s32 func_ov011_02140700(void *);
 extern void MsgGroup_Unload(s32);
-extern void func_020b2658(void *);
+extern void UiObj_HideTree(void *);
 extern s32 Stub_ReturnZero(void *, s32);
 
 static inline s32 chk(void *o) {
-    return (func_020b4e18(o, 8) & 0x200) != 0;
+    return (Unit_GetProperty(o, 8) & 0x200) != 0;
 }
 
 s32 func_ov011_02133140(Self *self, u32 *msg) {
@@ -77,7 +77,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             if (!chk(*((Ctx *)self->ctx)->p6c)) {
                 self->st = 0;
             } else {
-                self->h90 = func_020b4e18(*((Ctx *)self->ctx)->p6c, 0x12);
+                self->h90 = Unit_GetProperty(*((Ctx *)self->ctx)->p6c, 0x12);
                 self->st = 0x12;
             }
         } else {
@@ -91,7 +91,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
     case 8:
         switch (self->st) {
         case 18:
-            func_020cad6c(0xb, 5);
+            SystemData_LoadTable(0xb, 5);
             self->st = 0x13;
             break;
         case 19:
@@ -142,7 +142,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             MI_CpuFill8(b, 0, 0x10);
             a[0] = 2;
             a[2] = 1;
-            r4 = func_020b6140(*((Ctx *)self->ctx)->p6c, 0xb5);
+            r4 = Unit_GetDataProperty(*((Ctx *)self->ctx)->p6c, 0xb5);
             r = Rand_NextU32(0);
             Msg_CopyRecord((u16)(0xbb80 + (u8)(r4 + (u8)(r % 3))), b);
             self->h = func_02054034(a, b);
@@ -238,7 +238,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
                 if (self->fl.f1) {
                     self->st = 0xc;
                 } else {
-                    func_020b2658(self);
+                    UiObj_HideTree(self);
                     self->st = 0x14;
                 }
             }

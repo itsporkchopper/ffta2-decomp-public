@@ -3,7 +3,7 @@
 #pragma opt_lifetimes off
 extern s32 func_0205d774(u32 a, u32 b);
 extern u32 func_02090298(u32 a, u32 b);
-extern u32 func_020b5424(u32 o, s32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern void MATH_QSort(u32 *list, s32 n, s32 sz, void *cmp, s32 z);
 extern s32 func_0205cc84(u32 o, s32 a, s32 b);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
@@ -34,7 +34,7 @@ body:
 b2:
         t = list[j];
         if (t != 0) {
-            if (((u8 *)func_020b5424(t, 0x45))[1] == 4) {
+            if (((u8 *)Unit_GetBattleSlotProperty(t, 0x45))[1] == 4) {
                 out[w++] = t;
                 list[j] = 0;
                 goto next;

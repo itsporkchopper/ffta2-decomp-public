@@ -5,7 +5,7 @@ typedef struct { u8 a; u8 pad; u16 b; Q q; } A;
 typedef struct { u32 x; A *p; u32 c; } B;
 extern void func_ov007_0213cc28(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_020b1cfc(u32 a, u32 b, void *c, void *d);
+extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
 void func_ov007_0213d91c(u8 a, u16 b, P *p, u32 c)
 {
     A s;
@@ -19,5 +19,5 @@ void func_ov007_0213d91c(u8 a, u16 b, P *p, u32 c)
     }
     t.p = &s;
     t.c = c;
-    func_020b1cfc(0, 0x104, func_ov007_0213cc28, &t);
+    UiObj_Create(0, 0x104, func_ov007_0213cc28, &t);
 }

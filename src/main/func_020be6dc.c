@@ -2,7 +2,7 @@
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern u32 func_020bb9e0(s32 a, s32 b, u8 *c, s32 d);
-extern u32 func_020b4e18(u32 a, s32 b);
+extern u32 Unit_GetProperty(u32 a, s32 b);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern s32 func_0205cc84(u32 a, s32 b, s32 c);
 extern u32 *func_020bca7c(void);
@@ -35,7 +35,7 @@ typedef struct {
 } A;
 static inline s32 chk(u32 h, s32 m)
 {
-    return (func_020b4e18(h, 8) & m) != 0;
+    return (Unit_GetProperty(h, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
 s32 func_020be6dc(S *self, A *a, u8 *b)
@@ -51,7 +51,7 @@ body:
     {
         u32 h;
         s32 f;
-        *(u32 *)(b + j * 4 + 4) = Msg_GetString((u16)func_020b4e18(self->f5c4[i], 9), 0, 0);
+        *(u32 *)(b + j * 4 + 4) = Msg_GetString((u16)Unit_GetProperty(self->f5c4[i], 9), 0, 0);
         *(u16 *)(b + j * 2 + 0x408) = j + 0xa;
         h = self->f7c;
         f = 1;

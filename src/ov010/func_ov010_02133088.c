@@ -40,13 +40,13 @@ typedef struct {
     u8 w7c[1];
 } O;
 
-extern G *data_ov010_021357a0;
+extern G *gTitle;
 extern u16 data_ov010_02135728[];
-#define SET(id, v) func_020afb64(func_020b1888(o->sub, id), v)
+#define SET(id, v) func_020afb64(UiElement_FindById(o->sub, id), v)
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern void func_020b278c(void *a, s32 b, s32 c, u32 d, u32 e);
-extern void func_020b25c8(void *a);
-extern W *func_020b1888(void *a, u32 b);
+extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
+extern void UiObj_ShowTree(void *a);
+extern W *UiElement_FindById(void *a, u32 b);
 extern void func_020afbc0(void *a, u32 b);
 extern void func_020afd68(void *a);
 extern void func_020afd00(void *a, u32 b);
@@ -64,18 +64,18 @@ u32 func_ov010_02133088(O *o, u32 *b)
     case 1: {
         R *r;
         s32 rect[4];
-        u32 v = data_ov010_021357a0->w18;
+        u32 v = gTitle->w18;
         if (o == 0) {
             r = 0;
         } else {
             r = func_020b1084(o->sub, v, 1, o);
         }
-        func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
+        UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         func_020ca704(o->w7c);
         i = 0;
         goto cond1;
     body1: {
-            W *w = func_020b1888(o->sub, data_ov010_02135728[i]);
+            W *w = UiElement_FindById(o->sub, data_ov010_02135728[i]);
             func_020afd00(w, 1);
             rect[0] = o->x + w->hc;
             rect[1] = o->y + w->he;
@@ -86,11 +86,11 @@ u32 func_ov010_02133088(O *o, u32 *b)
         i++;
     cond1:
         if (i < 5) goto body1;
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     }
     case 8: {
-        if (data_ov010_021357a0->wec == 0) {
+        if (gTitle->wec == 0) {
             SET(1, 0);
             SET(3, 1);
             SET(5, 0);
@@ -101,10 +101,10 @@ u32 func_ov010_02133088(O *o, u32 *b)
             SET(5, 0);
             SET(0x25, 0);
         }
-        if (data_ov010_021357a0->wec == 1) {
+        if (gTitle->wec == 1) {
             SET(0xb, 0);
             SET(0x11, 0);
-            if (data_ov010_021357a0->wfc == 1) {
+            if (gTitle->wfc == 1) {
                 SET(0xd, 1);
                 SET(0x29, 0);
             } else {
@@ -112,7 +112,7 @@ u32 func_ov010_02133088(O *o, u32 *b)
                 SET(0x29, 1);
             }
         } else {
-            if (data_ov010_021357a0->wfc == 1) {
+            if (gTitle->wfc == 1) {
                 SET(0xb, 1);
                 SET(0x11, 0);
             } else {
@@ -122,10 +122,10 @@ u32 func_ov010_02133088(O *o, u32 *b)
             SET(0xd, 0);
             SET(0x29, 0);
         }
-        if (data_ov010_021357a0->wec == 2) {
+        if (gTitle->wec == 2) {
             SET(0x14, 0);
             SET(0x1a, 0);
-            if (data_ov010_021357a0->wf8 == 1) {
+            if (gTitle->wf8 == 1) {
                 SET(0x16, 1);
                 SET(0x2d, 0);
             } else {
@@ -133,7 +133,7 @@ u32 func_ov010_02133088(O *o, u32 *b)
                 SET(0x2d, 1);
             }
         } else {
-            if (data_ov010_021357a0->wf8 == 1) {
+            if (gTitle->wf8 == 1) {
                 SET(0x14, 1);
                 SET(0x1a, 0);
             } else {
@@ -143,10 +143,10 @@ u32 func_ov010_02133088(O *o, u32 *b)
             SET(0x16, 0);
             SET(0x2d, 0);
         }
-        if (data_ov010_021357a0->wec == 3) {
+        if (gTitle->wec == 3) {
             SET(0x1d, 0);
             SET(0x23, 0);
-            if (data_ov010_021357a0->w100 == 1) {
+            if (gTitle->w100 == 1) {
                 SET(0x1f, 1);
                 SET(0x31, 0);
             } else {
@@ -154,7 +154,7 @@ u32 func_ov010_02133088(O *o, u32 *b)
                 SET(0x31, 1);
             }
         } else {
-            if (data_ov010_021357a0->w100 == 1) {
+            if (gTitle->w100 == 1) {
                 SET(0x1d, 1);
                 SET(0x23, 0);
             } else {
@@ -164,7 +164,7 @@ u32 func_ov010_02133088(O *o, u32 *b)
             SET(0x1f, 0);
             SET(0x31, 0);
         }
-        if (data_ov010_021357a0->wec == 4) {
+        if (gTitle->wec == 4) {
             SET(0x3e, 0);
             SET(0x40, 1);
             SET(0x44, 0);
@@ -178,8 +178,8 @@ u32 func_ov010_02133088(O *o, u32 *b)
         i = 0;
         goto cond8;
     body8: {
-            w = func_020b1888(o->sub, data_ov010_02135728[i]);
-            func_020afbc0(w, data_ov010_021357a0->w108 & 0xff);
+            w = UiElement_FindById(o->sub, data_ov010_02135728[i]);
+            func_020afbc0(w, gTitle->w108 & 0xff);
             func_020afd68(w);
         }
         i++;

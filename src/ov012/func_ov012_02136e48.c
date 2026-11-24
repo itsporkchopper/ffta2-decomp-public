@@ -38,14 +38,14 @@ typedef struct {
     void *f200;
 } O;
 
-extern O *data_ov012_021375c8;
+extern O *gNameEntryWindow;
 extern u8 data_ov012_02137558[];
 extern u8 data_ov012_021375b4[];
 
 extern void *func_020e501c(void *, u32, void *);
 extern void func_020847bc(void);
-extern void func_020b278c(void *, s32, s32, u32, u32);
-extern void func_020b25c8(void);
+extern void UiObj_SetRect(void *, s32, s32, u32, u32);
+extern void UiObj_ShowTree(void);
 extern void *func_020e51f0(void *, void *);
 extern void func_020ca704(void *);
 extern void *func_ov012_02134338(u32, void *);
@@ -56,19 +56,19 @@ extern void *func_ov012_021353d8(u32, u32, s32, void *, void *);
 extern void *func_ov012_021359c8(u32, u32, s32, void *, void *);
 extern void *func_ov012_02136210(u32, void *, void *);
 extern void func_020a2ae8(u32);
-extern void func_020ca9bc(void *);
+extern void HitRects_Register(void *);
 extern void func_ov012_0213624c(O *, u32);
 extern void func_ov012_021364c0(O *);
 extern void func_ov012_021366c0(O *, u32, u32);
-extern void func_020caa18(void *);
+extern void HitRects_Unregister(void *);
 extern E *func_ov012_02134124(E *);
-extern void func_020b2658(O *);
+extern void UiObj_HideTree(O *);
 extern void func_ov012_02136ddc(O *);
 extern void func_ov012_02136b54(O *);
 extern void func_ov012_021365d4(O *, u32);
 extern s32 func_ov012_02136760(O *, u32, u32, u32, u32);
-extern void func_020b1fdc(void *);
-extern void func_020e50b8(void *);
+extern void UiObj_Destroy(void *);
+extern void ResourceLoad_RequestDestroy(void *);
 extern void func_020847dc(void);
 extern void func_020847fc(void);
 extern s32 Stub_ReturnZero(O *, u32);
@@ -83,7 +83,7 @@ s32 func_ov012_02136e48(O *o, u32 *m)
     u32 r4u;
     switch (m[0]) {
     case 1:
-        data_ov012_021375c8 = o;
+        gNameEntryWindow = o;
         o->f85 = m[1];
         z = i = 0;
         goto c1;
@@ -102,10 +102,10 @@ s32 func_ov012_02136e48(O *o, u32 *m)
         o->f90 = 5;
         o->f200 = func_020e501c(data_ov012_02137558, 8, o);
         func_020847bc();
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         break;
     case 7:
-        func_020b25c8();
+        UiObj_ShowTree();
         break;
     case 3:
         o->f84 = 1;
@@ -137,14 +137,14 @@ s32 func_ov012_02136e48(O *o, u32 *m)
             if (i < 7) goto b2;
             o->b0 = all;
             if (o->b0 == 0) break;
-            func_020ca9bc(o->f98);
+            HitRects_Register(o->f98);
             func_ov012_0213624c(o, 0);
             func_ov012_021364c0(o);
             func_ov012_021366c0(o, 0, 0);
             o->f84 = 2;
         }
         if (o->b1 != 0) {
-            func_020caa18(o->f98);
+            HitRects_Unregister(o->f98);
             i = 0;
             goto c3;
         b3:
@@ -174,7 +174,7 @@ s32 func_ov012_02136e48(O *o, u32 *m)
         c4:
             if (i < 7) goto b4;
             o->f1fc = 0;
-            func_020b2658(o);
+            UiObj_HideTree(o);
         } else {
             func_ov012_02136ddc(o);
         }
@@ -238,25 +238,25 @@ s32 func_ov012_02136e48(O *o, u32 *m)
         goto c5;
     b5:
         if (o->arr[i] != 0) {
-            func_020b1fdc(o->arr[i]);
+            UiObj_Destroy(o->arr[i]);
             o->arr[i] = z;
         }
         i++;
     c5:
         if (i < 7) goto b5;
         if (o->f200 != 0) {
-            func_020e50b8(o->f200);
+            ResourceLoad_RequestDestroy(o->f200);
             o->f200 = 0;
         }
         if (o->b4 != 0) {
-            func_020b1fdc(o);
+            UiObj_Destroy(o);
             o->b4 = 0;
         }
         break;
     case 2:
         if (o->f85 == 0) func_020847dc();
         else func_020847fc();
-        data_ov012_021375c8 = 0;
+        gNameEntryWindow = 0;
         break;
     default:
         return Stub_ReturnZero(o, 0);

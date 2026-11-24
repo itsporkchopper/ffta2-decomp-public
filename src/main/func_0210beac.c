@@ -39,11 +39,11 @@ extern const L data_0211b8a8;
 
 extern Z *func_020b1084(void *a, void *b, s32 c, void *d);
 extern void func_0210bdd0(void *o, u32 v);
-extern void func_020b278c(void *o, s16 a, s16 b, s32 c, u16 d);
+extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
 extern void func_020b2574(void *o, void *p);
-extern void func_020b25c8(void *o);
-extern void func_020b1fdc(void *o);
-extern void func_020b2658(void *o);
+extern void UiObj_ShowTree(void *o);
+extern void UiObj_Destroy(void *o);
+extern void UiObj_HideTree(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 func_0210beac(O *o, Msg *m)
@@ -64,10 +64,10 @@ u32 func_0210beac(O *o, Msg *m)
         }
         *(u32 *)((u8 *)o + 0x80) = 0;
         func_0210bdd0(o, a->h0);
-        func_020b278c(o, z->h4, z->h6, z->h8, z->ha);
+        UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
         l = data_0211b8a8;
         func_020b2574(o, &l);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     }
     case 5:
@@ -75,14 +75,14 @@ u32 func_0210beac(O *o, Msg *m)
         break;
     case 8:
         if (o->f80_1) {
-            func_020b2658(o);
+            UiObj_HideTree(o);
             o->f80_1 = 0;
         }
         break;
     case 6:
         o->f80_3 = 1;
         if (o->f80_4) {
-            func_020b1fdc(o);
+            UiObj_Destroy(o);
         }
         break;
     default:

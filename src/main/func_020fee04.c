@@ -10,7 +10,7 @@ extern s32 func_020fecbc(S *a);
 extern S *func_020fec7c(u8 a, u16 b, u32 c, u32 d);
 extern void func_020fecd0(S *a, u32 b);
 extern S *func_020fc424(S *a);
-extern void func_020b2658(S *a);
+extern void UiObj_HideTree(S *a);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
@@ -77,7 +77,7 @@ void func_020fee04(S *o)
             if (r4 & 2) r6 = 3;
         }
         if ((r6 & 3) == 0) return;
-        if (o->f90 != 0) func_020b2658(o->f90);
+        if (o->f90 != 0) UiObj_HideTree(o->f90);
         i = 0;
         r6 = 0;
         goto c2;
@@ -107,7 +107,7 @@ void func_020fee04(S *o)
         if (i < o->b85) goto b3;
     e3:
         if (i < o->b85) return;
-        func_020b2658(o);
+        UiObj_HideTree(o);
         break;
     }
 }

@@ -2,7 +2,7 @@
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 
-extern u8 *func_020cb068(u32 a);
+extern u8 *AbilityData_GetRecord(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
 extern u8 func_0206deac(u32 a);
@@ -61,7 +61,7 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     u32 ui;
 
     tab = data_0211a170;
-    switch (((CB *)func_020cb068((u16)*d))->b0b) {
+    switch (((CB *)AbilityData_GetRecord((u16)*d))->b0b) {
     case 0x10:
     case 0x11:
         ui = 0;

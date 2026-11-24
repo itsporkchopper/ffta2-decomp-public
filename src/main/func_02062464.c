@@ -1,9 +1,9 @@
 #include "types.h"
-extern u32 func_020b4e18(u32 o, u32 m);
+extern u32 Unit_GetProperty(u32 o, u32 m);
 extern s32 Unit_TestFlag(u32 o, s32 k);
 extern s32 func_020623ec(u32 o);
 static inline BOOL has(u32 o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 s32 func_02062464(u32 o)
 {

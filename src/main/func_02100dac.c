@@ -2,7 +2,7 @@
 typedef struct { u16 a; u8 b; u8 c; u32 f4; void *f8; u32 fc; } L;
 typedef struct { u8 f0; u8 pad[7]; u32 f8; } G;
 extern u8 data_02131ce0;
-extern void func_020b1cfc(s32, s32, void *, void *);
+extern void UiObj_Create(s32, s32, void *, void *);
 extern void func_02100ad8(void);
 void func_02100dac(u16 a, u8 *b)
 {
@@ -16,5 +16,5 @@ void func_02100dac(u16 a, u8 *b)
     l.c = n;
     l.f8 = &l;
     data_02131ce0 = 0;
-    func_020b1cfc(0, 0x94, func_02100ad8, &l.f4);
+    UiObj_Create(0, 0x94, func_02100ad8, &l.f4);
 }

@@ -1,19 +1,19 @@
 #include "types.h"
 
-extern s32 func_ov013_02136230(s32 a, s32 b);
-extern void func_ov013_02136030(s32 a, s32 b);
-extern s32 func_ov013_021360a0(s32 a, s32 b);
+extern s32 WirelessDriver_CheckAllowedStates(s32 a, s32 b);
+extern void WirelessDriver_SetCommandCallback(s32 a, s32 b);
+extern s32 WirelessDriver_SendCommand(s32 a, s32 b);
 
 s32 func_ov013_02136c5c(s32 a)
 {
     s32 r;
 
-    r = func_ov013_02136230(1, 2);
+    r = WirelessDriver_CheckAllowedStates(1, 2);
     if (r != 0) {
         return r;
     }
-    func_ov013_02136030(2, a);
-    r = func_ov013_021360a0(2, 0);
+    WirelessDriver_SetCommandCallback(2, a);
+    r = WirelessDriver_SendCommand(2, 0);
     if (r == 0) {
         r = 2;
     }

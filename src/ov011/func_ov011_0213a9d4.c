@@ -43,7 +43,7 @@ typedef struct {
     St *st;
 } Obj;
 
-extern void *func_020b1888(void *, u32);
+extern void *UiElement_FindById(void *, u32);
 extern s32 func_020afaa0(void *);
 extern void func_020ca730(void *, void *, u32);
 extern void func_020b020c(void *, u32, u32);
@@ -68,7 +68,7 @@ void func_ov011_0213a9d4(Obj *o, s32 sel, s32 flag)
     x = 0;
     y = 0;
     q = st->q;
-    w = func_020b1888(o->f24, 0x1f);
+    w = UiElement_FindById(o->f24, 0x1f);
     i = st2->n - 1;
     goto cond1;
 body1:

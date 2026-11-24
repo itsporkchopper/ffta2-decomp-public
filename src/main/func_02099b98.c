@@ -7,22 +7,22 @@ typedef struct { u8 pad[4]; s16 **f4; } A;
 
 extern S *func_02099128(s32, s32, s32, void *);
 extern void func_02099f1c(void);
-extern s32 func_020b59a8(u8, u8, s32);
+extern s32 UnitData_GetProperty(u8, u8, s32);
 extern void func_02099e50(s32, s32);
 extern P *func_02094160(u8);
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern void func_020bc948(void);
 extern s32 func_0206deac(void *);
-extern s32 func_020b6140(void *, s32);
+extern s32 Unit_GetDataProperty(void *, s32);
 
 static inline BOOL zero6(void *t)
 {
-    return func_020b4e18(t, 6) == 0;
+    return Unit_GetProperty(t, 6) == 0;
 }
 
 static inline BOOL bit8(void *t, s32 m)
 {
-    return (func_020b4e18(t, 8) & m) != 0;
+    return (Unit_GetProperty(t, 8) & m) != 0;
 }
 
 S *func_02099b98(A *a, u8 *b, s32 c)
@@ -36,7 +36,7 @@ S *func_02099b98(A *a, u8 *b, s32 c)
         s32 r;
         t->f12 = b[6] & 0xf;
         t->f13 = (b[6] >> 4) & 1;
-        r = func_020b59a8(b[4], b[5], (((b[6] >> 5) & 3) == 1) ? 0x50 : 0x4f);
+        r = UnitData_GetProperty(b[4], b[5], (((b[6] >> 5) & 3) == 1) ? 0x50 : 0x4f);
         if (t->f13 != 0) {
             if (r == 0) t->f13 = 0;
         }
@@ -81,10 +81,10 @@ S *func_02099b98(A *a, u8 *b, s32 c)
         done:;
         }
         if (t->f13 != 0) {
-            if (func_020b6140(p, fl ? 0x50 : 0x4f) == 0) t->f13 = 0;
+            if (Unit_GetDataProperty(p, fl ? 0x50 : 0x4f) == 0) t->f13 = 0;
         }
         if (t->f13 != 0) {
-            func_02099e50(func_020b6140(p, fl ? 0x50 : 0x4f), (t->f12 & 1) != 0);
+            func_02099e50(Unit_GetDataProperty(p, fl ? 0x50 : 0x4f), (t->f12 & 1) != 0);
         }
     }
     return s;

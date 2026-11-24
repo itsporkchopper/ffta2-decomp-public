@@ -3,13 +3,13 @@
 typedef struct { u8 pad0[0xa]; u16 ha; u8 b; u8 c; } Src;
 typedef struct { void *p0; u16 h4; u16 h6; u16 h8; u16 ha; } Out;
 
-extern Src *func_020cb3bc(u32 a);
+extern Src *ItemData_GetRecord(u32 a);
 extern void *func_020242f0(u32 a, u32 b);
 extern s32 func_02048bb4(u32 a);
 
 s32 func_0207c0e0(u32 a, Out *o)
 {
-    Src *s = func_020cb3bc(a);
+    Src *s = ItemData_GetRecord(a);
     if (s->ha == 0) return 0;
     o->p0 = func_020242f0(s->ha, s->b);
     if (o->p0 == 0) return 0;

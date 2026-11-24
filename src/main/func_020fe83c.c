@@ -7,10 +7,10 @@ typedef struct { u16 a, b; } Pt;
 typedef struct { Pt p[4]; } T;
 extern T data_0211b62a;
 extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
-extern W *func_020b1888(void *a, s32 b);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
+extern W *UiElement_FindById(void *a, s32 b);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(void *o, void *t);
-extern void func_020b25c8(void *o);
+extern void UiObj_ShowTree(void *o);
 extern void func_020e6550(void *a, s32 b, s32 c);
 extern void func_020fe700(void *o);
 extern void Stub_ReturnZero(void *o, s32 a);
@@ -29,17 +29,17 @@ s32 func_020fe83c(O *o, M *m)
             r = func_020b1084(o->b24, k, 5, o);
         }
         o->b7c = 3;
-        w = func_020b1888(o->b24, 0xd);
+        w = UiElement_FindById(o->b24, 0xd);
         o->b80 = w->hc;
         o->b81 = w->he;
         o->b82 = 0;
         o->b83 = 0;
         o->b84 = 0;
         o->b85 = 0;
-        func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
+        UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         t = data_0211b62a;
         func_020b2574(o, &t);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     case 5:
         o->b7c = 4;
@@ -48,7 +48,7 @@ s32 func_020fe83c(O *o, M *m)
         func_020fe700(o);
         break;
     case 10:
-        func_020e6550(func_020b1888(o->b24, 0), 0, 0);
+        func_020e6550(UiElement_FindById(o->b24, 0), 0, 0);
         break;
     case 6:
         o->b7c = 6;

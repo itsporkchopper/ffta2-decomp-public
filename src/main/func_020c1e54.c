@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void **data_02131168;
 extern s32 func_020bb9e0(s32, s32, s32 *, s32);
 extern s32 func_02062140(s32);
-extern s32 func_020b5424(s32, s32);
+extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_0205c53c(void *, s32, s32);
 extern s32 func_0205c400(void *, s32, u8 *, u8 *);
 s32 func_020c1e54(S *s)
@@ -19,8 +19,8 @@ s32 func_020c1e54(S *s)
     body:
     {
         if (func_02062140(buf[i]) == 0) goto next;
-        a = func_020b5424(buf[i], 0x2e);
-        b = func_020b5424(buf[i], 0x2f);
+        a = Unit_GetBattleSlotProperty(buf[i], 0x2e);
+        b = Unit_GetBattleSlotProperty(buf[i], 0x2f);
         if (func_0205c53c(*g, (u8)a, (u8)b) == 0) goto next;
         if (func_0205c400(*g, buf[i], &b5, &b4) == 0) goto next;
         s->f208 = 1;

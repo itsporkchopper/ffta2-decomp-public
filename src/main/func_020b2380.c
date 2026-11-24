@@ -45,7 +45,7 @@ typedef struct { u32 a, b, c; } V3;
 extern u32 data_02126000;
 extern const s16 data_02114774[];
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern s32 func_020b2800(O *o, V3 *v);
+extern s32 UiObj_CallHandler(O *o, V3 *v);
 extern u32 _u32_div_f(u32 a, u32 b);
 
 s32 func_020b2380(O *o)
@@ -79,7 +79,7 @@ s32 func_020b2380(O *o)
             o->f62 = 1;
             v.a = 6;
         }
-        func_020b2800(o, &v);
+        UiObj_CallHandler(o, &v);
         o->f63 = 0xff;
         o->b8 = 0;
         return 1;

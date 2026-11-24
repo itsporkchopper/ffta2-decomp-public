@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *func_020f4b70(u32 id);
-extern void func_020d0c20(u32 v, u32 f);
+extern void SaveData_SetFlag(u32 v, u32 f);
 void func_020f4e9c(u32 id)
 {
     u8 *p = func_020f4b70(id);
@@ -22,5 +22,5 @@ body:
 cond:
         if ((s32)i < 0x80) goto body;
     }
-    func_020d0c20((u16)(id + 0x204), 0);
+    SaveData_SetFlag((u16)(id + 0x204), 0);
 }

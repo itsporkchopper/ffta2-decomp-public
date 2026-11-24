@@ -5,9 +5,9 @@ typedef struct {
     void (*cb)(s32);
 } Self;
 
-extern u8 *data_ov010_021357a0;
+extern u8 *gTitle;
 
-extern void func_020b26d8(u32 a);
+extern void UiObj_RequestDestroy(u32 a);
 extern s32 func_020b204c(u32 a);
 extern void Task_Kill(u32 a);
 extern void func_02101f00(void *a, s32 b);
@@ -24,7 +24,7 @@ extern void func_020423a0(u32 a);
 extern void Mem_Free(void *a);
 extern void func_020a152c(void);
 
-#define Q (data_ov010_021357a0)
+#define Q (gTitle)
 #define W32(o) (*(s32 *)(Q + (o)))
 #define WAITH(o) { u32 h = W32(o); for (;;) { if (func_020b204c(h)) break; ((Self *)self)->cb(1); } }
 
@@ -32,11 +32,11 @@ void func_ov010_02134704(u8 *self)
 {
     s32 i;
 
-    func_020b26d8(W32(0x1c));
-    func_020b26d8(W32(0x20));
-    func_020b26d8(W32(0x24));
-    func_020b26d8(W32(0x28));
-    func_020b26d8(W32(0x2c));
+    UiObj_RequestDestroy(W32(0x1c));
+    UiObj_RequestDestroy(W32(0x20));
+    UiObj_RequestDestroy(W32(0x24));
+    UiObj_RequestDestroy(W32(0x28));
+    UiObj_RequestDestroy(W32(0x2c));
     WAITH(0x1c);
     WAITH(0x20);
     WAITH(0x24);

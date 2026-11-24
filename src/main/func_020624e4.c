@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u16 t; u8 pad[6]; u16 h8; } S;
-extern S *func_020cb3bc(s32 id);
+extern S *ItemData_GetRecord(s32 id);
 extern u32 UnitActor_GetUnit(u32 o);
 extern s32 func_02065d80(u32 o);
 u32 func_020624e4(u32 o, s32 op, s32 id, s32 mode, u16 *o1, u16 *o2)
@@ -18,7 +18,7 @@ u32 func_020624e4(u32 o, s32 op, s32 id, s32 mode, u16 *o1, u16 *o2)
             default: return 0xff;
             }
         }
-        s = func_020cb3bc(id);
+        s = ItemData_GetRecord(id);
         *o1 = s->h8;
         switch (mode) {
         case 0: *o2 = 0; break;
@@ -72,7 +72,7 @@ u32 func_020624e4(u32 o, s32 op, s32 id, s32 mode, u16 *o1, u16 *o2)
     case 0xfffd:
         if (id == 0) return 0x44;
         *o2 = 5;
-        s = func_020cb3bc(id);
+        s = ItemData_GetRecord(id);
         *o1 = s->h8;
         switch (s->t) {
         case 14:
@@ -96,13 +96,13 @@ u32 func_020624e4(u32 o, s32 op, s32 id, s32 mode, u16 *o1, u16 *o2)
         }
     case 0xfffc:
         if (id == 0) return 0x41;
-        s = func_020cb3bc(id);
+        s = ItemData_GetRecord(id);
         *o1 = s->h8;
         *o2 = 4;
         return 0x41;
     case 0xfffb:
         if (id == 0) return 9;
-        s = func_020cb3bc(id);
+        s = ItemData_GetRecord(id);
         *o1 = s->h8;
         *o2 = 3;
         return 9;
@@ -114,7 +114,7 @@ u32 func_020624e4(u32 o, s32 op, s32 id, s32 mode, u16 *o1, u16 *o2)
         return 0xff;
     case 0xfff9:
         if (id != 0) {
-            s = func_020cb3bc(id);
+            s = ItemData_GetRecord(id);
             *o1 = s->h8;
             *o2 = 6;
         }

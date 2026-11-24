@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern s32 func_02094160(u32);
-extern s32 func_020b4e18(s32, s32);
-extern s32 func_020b5980(s32, s32);
+extern s32 Unit_GetProperty(s32, s32);
+extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_020bae00(s32, u32);
 extern s32 func_020bc154(s32, s32);
 extern s32 func_0209177c(void);
@@ -20,45 +20,45 @@ s32 func_021134fc(u32 a, s32 b, s32 c)
     switch (c) {
     case 0:
         h = g(a & 0xff);
-        fl = (func_020b4e18(h, 6) == 0) ? 1 : r;
+        fl = (Unit_GetProperty(h, 6) == 0) ? 1 : r;
         r = 1;
         if (fl != 0) break;
         bb = 1;
         v7 = 1;
-        if (func_020b5980(h, 1) == 0) {
-            if (func_020b5980(h, 9) == 0) v7 = 0;
+        if (Unit_TestFlagSafe(h, 1) == 0) {
+            if (Unit_TestFlagSafe(h, 9) == 0) v7 = 0;
         }
         if (v7 == 0) {
-            if (func_020b5980(h, 0xb) == 0) bb = 0;
+            if (Unit_TestFlagSafe(h, 0xb) == 0) bb = 0;
         }
         switch (bb) { default: fl = 1; break; case 0: fl = 0; }
         if (fl != 0) break;
-        if (func_020b5980(h, 2) == 0) r = 0;
+        if (Unit_TestFlagSafe(h, 2) == 0) r = 0;
         break;
     case 1:
         h = g(a & 0xff);
-        fl = (func_020b4e18(h, 6) == 0) ? 1 : r;
+        fl = (Unit_GetProperty(h, 6) == 0) ? 1 : r;
         if (fl != 0) { r = 0; break; }
-        if (func_020b4e18(h, 8) & 8) r = 1;
+        if (Unit_GetProperty(h, 8) & 8) r = 1;
         else r = 0;
         break;
     case 2:
         h = func_020bae00(4, a & 0xff);
         if (h == 0) break;
         r = 1;
-        fl = (func_020b4e18(h, 8) & 0x200) ? r : 0;
+        fl = (Unit_GetProperty(h, 8) & 0x200) ? r : 0;
         if (fl != 0) r = 0;
         break;
     case 3:
         h = func_020bae00(6, a & 0xff);
         if (h == 0) break;
         r = 1;
-        fl = (func_020b4e18(h, 8) & 0x200) ? r : 0;
+        fl = (Unit_GetProperty(h, 8) & 0x200) ? r : 0;
         if (fl != 0) r = 0;
         break;
     case 4:
         h = g(a & 0xff);
-        fl = (func_020b4e18(h, 6) == 0) ? 1 : r;
+        fl = (Unit_GetProperty(h, 6) == 0) ? 1 : r;
         if (fl != 0) { r = 0; break; }
         r = func_020bc154(h, bb);
         break;

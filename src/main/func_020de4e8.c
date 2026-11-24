@@ -30,7 +30,7 @@ extern void *data_0212f28c;
 extern Tbl data_0211b094;
 
 extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
-extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
+extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b2574(Obj *o, void *t);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
 
@@ -50,7 +50,7 @@ s32 func_020de4e8(Obj *self, s32 *msg)
         }
         data_02131644.f18 = self;
         self->f7e = 0;
-        func_020b278c(self, r->f4, r->f6, r->f8, r->fa);
+        UiObj_SetRect(self, r->f4, r->f6, r->f8, r->fa);
         t = data_0211b094;
         func_020b2574(self, &t);
         break;

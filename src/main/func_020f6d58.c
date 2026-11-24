@@ -40,23 +40,23 @@ typedef struct {
     u16 pad4e;
     O *f50;
 } W;
-extern s32 func_020d0bf8(s32);
+extern s32 SaveData_GetFlag(s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_ov007_0213e584(E *, u32);
 extern void *func_020e5f60(void *);
-extern void func_020b278c(O *, s32, s32, s32, s32);
-extern void func_020b25c8(O *);
+extern void UiObj_SetRect(O *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(O *);
 extern void func_020e5354(void *);
 extern void func_020e5fac(void *, u32, u32);
 extern s32 func_020e5490(void *);
 extern s32 func_020e5540(void *);
-extern void func_020b2658(O *);
+extern void UiObj_HideTree(O *);
 extern void func_020f6cc0(void *, u32);
 extern void func_020a2ae8(s32);
 extern void func_020e5560(void *);
 extern s32 Stub_ReturnZero(O *, s32);
 
-static inline BOOL chk39(void) { return func_020d0bf8(0x39) != 0; }
+static inline BOOL chk39(void) { return SaveData_GetFlag(0x39) != 0; }
 s32 func_020f6d58(O *o, Msg *m)
 {
     W w;
@@ -88,14 +88,14 @@ s32 func_020f6d58(O *o, Msg *m)
         w.f1a = *(u8 *)o->f88;
         w.f1b = z;
         w.f20 = 8;
-        if (func_020d0bf8(0x39) != 0 ? 1 : z) w.f48 |= 8;
+        if (SaveData_GetFlag(0x39) != 0 ? 1 : z) w.f48 |= 8;
         r = func_ov007_0213e584(o->f88, p->b0);
         if (r == -1) r = 0;
         w.f1b = r;
         o->f8c = func_020e5f60(&w);
         o->f90 = p->f8;
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
-        func_020b25c8(o);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(o);
         break;
     }
     case 3: {
@@ -116,7 +116,7 @@ s32 func_020f6d58(O *o, Msg *m)
         }
         if (o->f80_1) {
             if (func_020e5540(o->f8c) != 0) {
-                func_020b2658(o);
+                UiObj_HideTree(o);
                 o->f80_1 = 0;
             }
         }

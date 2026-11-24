@@ -7,7 +7,7 @@ typedef struct Tbl { u16 v[8]; } Tbl;
 extern Tbl data_ov007_021427d0;
 extern u8 data_ov007_021427c8[];
 extern Cfg *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
-extern u8 *func_020b1888(u8 *p, u32 n);
+extern u8 *UiElement_FindById(u8 *p, u32 n);
 extern void func_020b3790(u32 a, void *b);
 extern void func_020b020c(u8 *e, u32 a, u32 b);
 extern u32 Mem_AllocFromHeap(u32 a, u32 b, u32 c, u32 d);
@@ -16,14 +16,14 @@ extern void func_ov007_0213f250(u8 *p, u32 id);
 extern BOOL func_ov007_0213f478(u8 *p, u8 *base, u32 unused, s32 idx);
 extern u32 func_020e501c(u8 *a, u32 b, u8 *c);
 extern u32 func_020e524c(u32 a);
-extern void func_020e50b8(u32 a);
+extern void ResourceLoad_RequestDestroy(u32 a);
 extern void func_020b0c04(u8 *e, u32 a);
-extern void func_020b278c(u8 *p, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(u8 *p, Tbl *t);
-extern void func_020b25c8(u8 *p);
+extern void UiObj_ShowTree(u8 *p);
 extern void func_020b27c4(u8 *p, u32 v);
-extern void func_020b1fdc(u8 *p);
-extern void func_020b2658(u8 *p);
+extern void UiObj_Destroy(u8 *p);
+extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
 
 s32 func_ov007_0213f578(u8 *p, u32 *m)
@@ -42,14 +42,14 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
         } else {
             c = func_020b1084(p + 0x24, id, 4, p);
         }
-        v = *(u32 *)(func_020b1888(p + 0x24, 8) + 0x14);
+        v = *(u32 *)(UiElement_FindById(p + 0x24, 8) + 0x14);
         *(u32 *)(p + 0xac) = v;
         func_020b3790(v, func_ov007_0213f478);
-        func_020b020c(func_020b1888(p + 0x24, 9), 0x42a5, 0);
+        func_020b020c(UiElement_FindById(p + 0x24, 9), 0x42a5, 0);
         *(u32 *)(p + 0xa8) = Mem_AllocFromHeap(5, 0x300, 5, *(u32 *)(p + 0x80) = 0);
         func_ov007_0213f250(p, a[0]);
         *(u32 *)(p + 0xb0) = func_020e501c(data_ov007_021427c8, 1, p);
-        func_020b278c(p, c->a, c->b, c->c, c->d);
+        UiObj_SetRect(p, c->a, c->b, c->c, c->d);
         break;
     }
     case 7: {
@@ -62,10 +62,10 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
         } else {
             base = 0;
         }
-        func_020b0c04(func_020b1888((u8 *)(base + 0x24), 3), r5);
+        func_020b0c04(UiElement_FindById((u8 *)(base + 0x24), 3), r5);
         t = data_ov007_021427d0;
         func_020b2574(p, &t);
-        func_020b25c8(p);
+        UiObj_ShowTree(p);
         func_020b27c4(p, 0x63);
         if (p != 0) {
             *(u32 *)(p + 0x70) = 0x4e20;
@@ -77,14 +77,14 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
         break;
     case 8:
         if (fl->f1) {
-            func_020b2658(p);
+            UiObj_HideTree(p);
             fl->f1 = 0;
         }
         break;
     case 6:
         fl->f3 = 1;
         if (fl->f4) {
-            func_020b1fdc(p);
+            UiObj_Destroy(p);
         }
         break;
     case 2:
@@ -95,7 +95,7 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
             *(u32 *)(p + 0xa8) = 0;
         }
         if (*(u32 *)(p + 0xb0) != 0) {
-            func_020e50b8(*(u32 *)(p + 0xb0));
+            ResourceLoad_RequestDestroy(*(u32 *)(p + 0xb0));
             *(u32 *)(p + 0xb0) = 0;
         }
         break;

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_0206d828(void *);
 extern s32 func_0209b99c(void *);
 extern void func_0209bacc(void *);
@@ -9,7 +9,7 @@ extern s32 func_0206deac(void *);
 extern void func_0206e6ac(void *, s32, s32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
-extern s32 func_020b6140(void *, s32);
+extern s32 Unit_GetDataProperty(void *, s32);
 extern void func_020a2b0c(s32);
 extern s32 func_02021c5c(s32);
 extern s32 func_02021c94(s32);
@@ -20,7 +20,7 @@ extern void func_02024948(s32, s32);
 extern s32 func_020249b8(s32);
 void func_0208158c(void *p, s32 q, u32 flags, T *t)
 {
-    s32 k = func_020b4e18(p, 2) & 0xff;
+    s32 k = Unit_GetProperty(p, 2) & 0xff;
     s32 h;
     switch (flags & 0x7f) {
     case 0:
@@ -39,7 +39,7 @@ c1:
         do {
             t->f0c(q);
         } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, p) == 0);
-        func_020a2b0c(func_020b6140(p, 0x7d));
+        func_020a2b0c(Unit_GetDataProperty(p, 0x7d));
         h = func_02021c5c(k);
         k = 1;
         do {
@@ -63,7 +63,7 @@ b3:
         t->f0c(flags);
 c3:
         if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, p) == 0) goto b3;
-        func_020a2b0c(func_020b6140(p, 0x7d));
+        func_020a2b0c(Unit_GetDataProperty(p, 0x7d));
         func_02024948(q, k);
         k = 1;
         goto c4;

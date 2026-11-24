@@ -6,8 +6,8 @@ extern void func_020e639c(void);
 extern s32 func_020e649c(void);
 extern void func_0210aa58(void);
 extern s32 func_0210aa68(void);
-extern void func_020b26d8(void *p);
-extern void func_020b2658(void *p);
+extern void UiObj_RequestDestroy(void *p);
+extern void UiObj_HideTree(void *p);
 extern void func_020a2ae8(s32 a);
 
 void func_021088c4(s32 a, s32 b, C *c, void *d, void *e, void *f, void *g)
@@ -30,15 +30,15 @@ void func_021088c4(s32 a, s32 b, C *c, void *d, void *e, void *f, void *g)
         }
     }
     if (b != 0) {
-        func_020b26d8(d);
-        func_020b26d8(e);
-        func_020b26d8(f);
-        func_020b26d8(g);
+        UiObj_RequestDestroy(d);
+        UiObj_RequestDestroy(e);
+        UiObj_RequestDestroy(f);
+        UiObj_RequestDestroy(g);
     } else {
-        func_020b2658(d);
-        func_020b2658(e);
-        func_020b2658(f);
-        func_020b2658(g);
+        UiObj_HideTree(d);
+        UiObj_HideTree(e);
+        UiObj_HideTree(f);
+        UiObj_HideTree(g);
     }
     if (a != 0) {
         func_020a2ae8(5);

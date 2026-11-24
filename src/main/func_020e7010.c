@@ -2,11 +2,11 @@
 #include "types.h"
 extern u8 data_021316ec[];
 extern u8 data_021316f0[];
-extern u32 func_020b4e18(u32 o, u32 m);
+extern u32 Unit_GetProperty(u32 o, u32 m);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 static inline BOOL chk(u32 d)
 {
-    return (func_020b4e18(d, 8) & 0x20) != 0;
+    return (Unit_GetProperty(d, 8) & 0x20) != 0;
 }
 BOOL func_020e7010(u32 d)
 {

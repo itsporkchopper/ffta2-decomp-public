@@ -19,10 +19,10 @@ typedef struct {
 extern struct { u32 pad[1]; W *f4; } data_02131ce0;
 extern const char data_0211b660[];
 extern s32 func_020e501c(const char *, s32, W *);
-extern void func_020b278c(W *, s32, s32, s32, s32);
-extern void func_020b25c8(W *);
-extern void func_020b26d8(W *);
-extern void func_020e50b8(s32);
+extern void UiObj_SetRect(W *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(W *);
+extern void UiObj_RequestDestroy(W *);
+extern void ResourceLoad_RequestDestroy(s32);
 extern void func_020fff5c(W *, s32);
 extern s32 func_02100300(W *);
 extern s32 Stub_ReturnZero(W *, s32);
@@ -38,18 +38,18 @@ s32 func_02100734(W *self, M *m)
         self->fb0 = 0;
         self->fb4 = func_020e501c(data_0211b660, 0x11, self);
         self->st = 1;
-        func_020b278c(self, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         data_02131ce0.f4 = self;
         break;
     case 7:
         if (self->st == 1) {
-            func_020b25c8(self);
+            UiObj_ShowTree(self);
         } else {
             if (self->fb4 != 0) {
-                func_020e50b8(self->fb4);
+                ResourceLoad_RequestDestroy(self->fb4);
                 self->fb4 = 0;
             }
-            func_020b26d8(self);
+            UiObj_RequestDestroy(self);
             self->st = 0x14;
         }
         break;

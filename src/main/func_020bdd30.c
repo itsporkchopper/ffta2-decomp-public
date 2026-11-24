@@ -2,12 +2,12 @@
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_020b5980(u32 a, s32 b);
+extern s32 Unit_TestFlagSafe(u32 a, s32 b);
 extern u32 func_020b7504(s32 a, u8 *b, u32 c, void *w);
 extern u32 func_020b6b4c(s32 a, u8 *b, u32 c, void *w);
 extern s32 func_020b5254(u32 a);
-extern u32 func_020b5278(u32 a, s32 b);
-extern s32 func_020d0bf8(s32 a);
+extern u32 BattleSlot_GetProperty(u32 a, s32 b);
+extern s32 SaveData_GetFlag(s32 a);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern void func_020bd444(void *self, s32 i);
 typedef struct {
@@ -73,7 +73,7 @@ s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
     u8 *s3;
     md = mode;
     base = (u8 *)self + 0x5c4;
-    sp4 = func_020b5980(self->f7c, 0x1c);
+    sp4 = Unit_TestFlagSafe(self->f7c, 0x1c);
     n = 0;
     r5 = self->h7da;
     a->f0 = n;
@@ -133,9 +133,9 @@ body:
         if (!e->k1 && sp4 != 0) func_020bd444(self, n);
         if (e->k3) {
             /* mwcc emits ARM register LSL using the low8 count bits, zero for32..255. */
-            if (func_020b5278(self->f80, 0x38) & (1 << ((u16)e->id - 0x289))) func_020bd444(self, n);
+            if (BattleSlot_GetProperty(self->f80, 0x38) & (1 << ((u16)e->id - 0x289))) func_020bd444(self, n);
         }
-        if (func_020d0bf8(0x33) != 0 && e->id != 0x3f) BitArray_Set(s3 + 0x400, n, 1);
+        if (SaveData_GetFlag(0x33) != 0 && e->id != 0x3f) BitArray_Set(s3 + 0x400, n, 1);
         n++;
         i++;
     }

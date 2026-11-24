@@ -31,13 +31,13 @@ typedef struct {
     Tab *tab;
 } Self;
 
-extern u8 *func_ov011_021345dc(Self *);
+extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_0211173c(void *);
 
 void func_ov011_02139310(Self *self, u16 v) {
     Tab *t = self->tab;
-    u8 *o = func_ov011_021345dc(self);
+    u8 *o = PartyMenu_GetSelectedEntry(self);
     Ent *e = &self->tab->e[self->tab->cur];
     u16 buf[5];
     s32 i;

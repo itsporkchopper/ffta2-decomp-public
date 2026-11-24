@@ -4,7 +4,7 @@
 #define R(a) (*(vu32 *)(a))
 
 extern u32 *func_02053b38(void);
-extern u8 *func_020a370c(const void *p);
+extern u8 *UiTexture_FindByName(const void *p);
 extern u32 func_020a37dc(u8 *t, s32 z);
 extern void func_0204e4ac(void *o, s32 a);
 extern void func_02050890(void *a, void *o);
@@ -87,7 +87,7 @@ void func_020525e8(u8 *o)
         u32 t11;
         s32 i;
         vu32 *q;
-        tx = func_020a370c(data_0211c3a8);
+        tx = UiTexture_FindByName(data_0211c3a8);
         t6 = tx[6]; t10 = tx[0x10]; t38 = *(u32 *)(tx + 0x38); t11 = tx[0x11];
         ang = func_020a37dc(tx, 0);
         R(0x40004a8) = TEXP(t6, t38, t10, t11);
@@ -117,7 +117,7 @@ c1:
         u32 t12;
         s32 i;
         vu32 *q;
-        tx = func_020a370c(data_0211c3b4);
+        tx = UiTexture_FindByName(data_0211c3b4);
         t6 = tx[6]; t10 = tx[0x10]; t38 = *(u32 *)(tx + 0x38); t11 = tx[0x11]; t12 = *(u16 *)(tx + 0x12);
         ang = func_020a37dc(tx, 0);
         ang += t12;

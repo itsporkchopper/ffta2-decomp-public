@@ -8,12 +8,12 @@ typedef struct O {
 
 extern s32 func_02060b98(u32 id);
 extern s32 Unit_TestFlag(u32 id, s32 b);
-extern s32 func_020b4e18(u32 id, s32 b);
-extern s32 func_020d0c50(s32 a);
+extern s32 Unit_GetProperty(u32 id, s32 b);
+extern s32 SaveData_GetByteVariable(s32 a);
 
 static inline s32 chk(u32 id, s32 m)
 {
-    return (func_020b4e18(id, 8) & m) != 0;
+    return (Unit_GetProperty(id, 8) & m) != 0;
 }
 
 s32 func_02060f18(O *o)
@@ -42,10 +42,10 @@ s32 func_02060f18(O *o)
             if (!chk(id, 0x20)) x = 1;
         }
         if (x == 0) {
-            if (func_020b4e18(id, 4) != 2) y = 0;
+            if (Unit_GetProperty(id, 4) != 2) y = 0;
         }
         if (y != 0) {
-            switch (func_020d0c50(0x171)) {
+            switch (SaveData_GetByteVariable(0x171)) {
             case 0xb: r4 = (s16)(r4 + 2); break;
             case 0xc: r4 = (s16)(r4 + 4); break;
             case 0xd: r4 = (s16)(r4 + 6); break;

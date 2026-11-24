@@ -67,7 +67,7 @@ extern void func_02112360(void);
 extern s32 func_021116a0(void *, s32);
 extern void func_021115c8(u16);
 extern s32 func_02101b84(void);
-extern void func_020b2658(void *);
+extern void UiObj_HideTree(void *);
 extern s32 func_0210aaf0(void);
 extern void func_021114bc(s32);
 extern s32 func_02112928(u16, s32, s32);
@@ -173,7 +173,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
             if (func_02101b84() != 0) {
                 if (self->f2) {
                     self->st = 0;
-                    func_020b2658(self);
+                    UiObj_HideTree(self);
                 } else {
                     if (!self->f1) {
                         func_02112360();

@@ -15,8 +15,8 @@ typedef struct G {
 
 extern G *data_ov006_02136200;
 extern R *func_020b1084(void *, u32, u32, void *);
-extern void func_020b278c(void *, s32, s32, u32, u32);
-extern void func_020b25c8(void *);
+extern void UiObj_SetRect(void *, s32, s32, u32, u32);
+extern void UiObj_ShowTree(void *);
 extern s32 Stub_ReturnZero(void *, u32);
 
 s32 func_ov006_02133038(u8 *a, u32 *b)
@@ -29,8 +29,8 @@ s32 func_ov006_02133038(u8 *a, u32 *b)
         } else {
             r = func_020b1084(a + 0x24, f, 0, a);
         }
-        func_020b278c(a, r->s4, r->s6, r->u8, r->ua);
-        func_020b25c8(a);
+        UiObj_SetRect(a, r->s4, r->s6, r->u8, r->ua);
+        UiObj_ShowTree(a);
     } else {
         return Stub_ReturnZero(a, 0);
     }

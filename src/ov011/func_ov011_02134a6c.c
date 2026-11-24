@@ -18,7 +18,7 @@ struct Self {
     s8 b1fc;
 };
 
-extern void func_020b48f4(void *, s32);
+extern void UiObj_SetHitTestEnabled(void *, s32);
 
 s32 func_ov011_02134a6c(Self *self, s32 a) {
     if (self->f1e0 != 0) {
@@ -31,7 +31,7 @@ s32 func_ov011_02134a6c(Self *self, s32 a) {
         if (self->b1fc == 3) {
             self->q->f0 = 1;
         }
-        func_020b48f4(self->o, 0);
+        UiObj_SetHitTestEnabled(self->o, 0);
     }
     return self->b1fc;
 }

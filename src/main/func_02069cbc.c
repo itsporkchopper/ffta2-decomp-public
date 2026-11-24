@@ -6,7 +6,7 @@ extern const char data_0211c588[];
 extern void func_01ff9218(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern T *func_020b4e18(s32 a, s32 b);
+extern T *Unit_GetProperty(s32 a, s32 b);
 extern void func_02065db0(s32 a, s32 b);
 extern void func_0206ebdc(s32 a);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
@@ -27,7 +27,7 @@ s32 func_02069cbc(S *self)
         goto out;
     }
     if (UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, id) != 0) {
-        tt = func_020b4e18(a, 1);
+        tt = Unit_GetProperty(a, 1);
         tt->f8 = b;
         tt->f9 = c;
         func_02065db0(a, (u8)d);

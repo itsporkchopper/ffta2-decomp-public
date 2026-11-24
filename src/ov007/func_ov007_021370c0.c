@@ -3,7 +3,7 @@
 
 typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
 
-extern B *func_020b1888(void *p, u32 i);
+extern B *UiElement_FindById(void *p, u32 i);
 extern void func_020b0b90(B *b);
 extern u8 data_ov007_0214235b[][4];
 extern u8 data_ov007_02142304[];
@@ -14,7 +14,7 @@ void func_ov007_021370c0(u8 *p, u32 idx)
     i = 0;
     goto cond;
 body: {
-        B *b = func_020b1888(p + 0x24, data_ov007_02142304[i]);
+        B *b = UiElement_FindById(p + 0x24, data_ov007_02142304[i]);
         switch (data_ov007_0214235b[idx][i]) {
         case 0xfe:
             b->f = 1;

@@ -18,8 +18,8 @@ typedef struct {
 } C;
 extern C *func_020cb344(u32 id);
 extern u32 func_020d3a5c(void);
-extern s32 func_020d0bf8(u32 v);
-extern u32 func_020d0c50(void);
+extern s32 SaveData_GetFlag(u32 v);
+extern u32 SaveData_GetByteVariable(void);
 extern u32 func_020ef450(void);
 extern u32 func_020ef41c(void);
 extern s32 func_020f20c0(s32 *a, s32 n);
@@ -35,11 +35,11 @@ s32 func_020f4b98(u32 id)
         ok = 1;
     }
     if (c->h0 != 0) {
-        if (func_020d0bf8(c->h0) == 0) return 0;
+        if (SaveData_GetFlag(c->h0) == 0) return 0;
         ok = 1;
     }
     if (c->h8 != 0) {
-        if (func_020d0c50() < c->b0a) return 0;
+        if (SaveData_GetByteVariable() < c->b0a) return 0;
         ok = 1;
     }
     if (c->b0b != 0) {

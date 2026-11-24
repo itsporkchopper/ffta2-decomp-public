@@ -1,9 +1,9 @@
 #include "types.h"
-extern s32 func_020b5424(void *, s32);
+extern s32 Unit_GetBattleSlotProperty(void *, s32);
 extern s32 Unit_TestFlag(void *, s32);
 s32 func_020c2a20(void *s)
 {
-    s32 r = func_020b5424(s, 0x39);
+    s32 r = Unit_GetBattleSlotProperty(s, 0x39);
     switch (r) {
     case 2:
     case 3:

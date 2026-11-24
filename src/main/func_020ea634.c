@@ -38,10 +38,10 @@ typedef struct {
 
 extern E *func_020ea5ec(T *t);
 extern u32 List_Prepend(u32 a, E *e);
-extern void func_020a18a4(s32 a, void *b);
+extern void Heap_FreeById(s32 a, void *b);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u16 func_0204aa60(u32 a);
-extern u32 func_020a1768(s32 a, s32 b);
+extern u32 Heap_AllocById(s32 a, s32 b);
 extern void func_0204d4f8(u32 a, u32 b, u32 c, s32 d);
 extern void func_020ea514(void);
 
@@ -55,7 +55,7 @@ void func_020ea634(A *a, B *b, u32 c, u32 d, u32 e, u16 f)
         b->f1c->f8 = b->f1c->f8 + 1;
     } else {
         if (p->f10 != -1) {
-            func_020a18a4(1, &p->f10);
+            Heap_FreeById(1, &p->f10);
         }
     }
     p = b->f1c;
@@ -73,7 +73,7 @@ void func_020ea634(A *a, B *b, u32 c, u32 d, u32 e, u16 f)
     }
     b->f1c->h36 = f;
     {
-        u32 h = func_020a1768(1, b->f1c->h34 << 6);
+        u32 h = Heap_AllocById(1, b->f1c->h34 << 6);
         b->f1c->f10 = h;
     }
     b->f1c->f20 = e;

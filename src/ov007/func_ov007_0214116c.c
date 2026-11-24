@@ -35,11 +35,11 @@ extern u8 data_ov007_02142930[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_020e501c(void *a, u32 b, void *c);
-extern void func_020b278c(P *p, s32 a, s32 b, u32 c, u32 d);
+extern void UiObj_SetRect(P *p, s32 a, s32 b, u32 c, u32 d);
 extern void func_ov007_021407ac(P *p);
-extern void func_020b25c8(P *p);
-extern void func_020b2658(P *p);
-extern void func_020b1fdc(void *p);
+extern void UiObj_ShowTree(P *p);
+extern void UiObj_HideTree(P *p);
+extern void UiObj_Destroy(void *p);
 extern u32 Stub_ReturnZero(P *p, u32 v);
 extern u32 func_020e51f0(u32 a, void *b);
 extern u32 func_ov007_02140504(u32 a, Fl *b);
@@ -73,7 +73,7 @@ extern void func_ov007_02140fd0(P *p);
 extern void func_ov007_0213fb80(P *p);
 extern BOOL func_ov007_02140f18(P *p, u32 a, u32 b);
 extern BOOL func_020f5120(u32 id);
-extern void func_020e50b8(u32 a);
+extern void ResourceLoad_RequestDestroy(u32 a);
 
 #pragma opt_lifetimes off
 u32 func_ov007_0214116c(P *p, M *m)
@@ -115,13 +115,13 @@ u32 func_ov007_0214116c(P *p, M *m)
         p->obj[2] = 0;
         p->f728 = 0;
         p->f730 = func_020e501c(data_ov007_02142858, 2, p);
-        func_020b278c(p, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(p, 0, 0, 0x100, 0xc0);
         break;
     }
     case 7:
         func_ov007_021407ac(p);
         p->f86 = *(u16 *)&p->cells[p->f704];
-        func_020b25c8(p);
+        UiObj_ShowTree(p);
         break;
     case 3: {
         s16 rc[4];
@@ -303,7 +303,7 @@ b3:
 c3:
             if (i < 7) goto b3;
             p->f72c.b0 = 0;
-            func_020b2658(p);
+            UiObj_HideTree(p);
         }
         break;
     case 12:
@@ -354,7 +354,7 @@ c3:
     case 6:
         p->f80.b3 = 1;
         if (p->f80.b4) {
-            func_020b1fdc(p);
+            UiObj_Destroy(p);
             p->f80.b4 = 0;
         }
         break;
@@ -364,14 +364,14 @@ c3:
         goto c4;
 b4:
         if (p->obj[i] != 0) {
-            func_020b1fdc((void *)p->obj[i]);
+            UiObj_Destroy((void *)p->obj[i]);
             p->obj[i] = z;
         }
         i++;
 c4:
         if (i < 7) goto b4;
         if (p->f730 != 0) {
-            func_020e50b8(p->f730);
+            ResourceLoad_RequestDestroy(p->f730);
             p->f730 = 0;
         }
         break;

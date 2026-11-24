@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 extern s32 func_020cad30(s32);
 extern s32 func_020e88e8(s32);
 extern u8 *func_020cb738(s32);
@@ -19,7 +19,7 @@ void func_ov005_02135cd4(s32 v, s32 k)
     if (func_020cad30(v) == 0) return;
     idx = func_020e88e8(v);
     if (idx == 0x20) return;
-    p = func_020cb738((data_ov005_02138dc0 + idx)[0x10]);
+    p = func_020cb738((gAuctionSub + idx)[0x10]);
     sum = p[0];
     q = func_020cb6c4(idx);
     if (k == 2) sum += q[5];

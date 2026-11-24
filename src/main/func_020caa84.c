@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_ov003_02134248(void *w);
-extern void func_ov003_02136e2c(void *w, s32 n);
+extern void WorldMap_Exit(void *w, s32 n);
 extern void func_02041e10(void);
 extern void func_020f65b8(void);
 extern s32 func_0201f568(void);
@@ -9,7 +9,7 @@ void func_020caa84(void *w, s32 n)
 {
     s32 r;
     func_ov003_02134248(w);
-    func_ov003_02136e2c(w, n);
+    WorldMap_Exit(w, n);
     func_02041e10();
     switch (n) {
     case 3:

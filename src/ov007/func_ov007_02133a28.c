@@ -12,7 +12,7 @@ extern u32 _fflt(s32 v);
 extern u32 _fmul(u32 a, u32 b);
 extern u32 _fadd(u32 a, u32 b);
 extern u32 _ffixu(u32 a);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u16 func_ov007_0213300c(u8 *a, u8 *b);
 extern s32 _ffix(u32 a);
 extern u32 data_ov007_02142254[];
@@ -69,7 +69,7 @@ c2:
     if (i < 6) goto b2;
     *(u16 *)out = _ffixu(_fdiv(sum, _ffltu(ent[0x48])));
     if (*(u32 *)ent != 0) {
-        *(u16 *)out += func_020b4e18(*(u32 *)ent, 0x10);
+        *(u16 *)out += Unit_GetProperty(*(u32 *)ent, 0x10);
     }
     out[3] = 0;
     if (flag != 0) {

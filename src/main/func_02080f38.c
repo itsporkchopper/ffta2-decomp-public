@@ -13,7 +13,7 @@ extern s32 func_020242f0(s32, s32);
 extern void func_0206dcc8(void *);
 extern void func_0206dcf8(void *);
 extern void func_020496cc(s32, void *);
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024ad4(s32, s32);
 extern s32 UnitActor_FindByUnit(s32, void *);
 extern void func_0205967c(s32, s32);
@@ -65,7 +65,7 @@ void func_02080f38(S *s, A *a)
             break;
         }
         func_020496cc(r4, s->f90c);
-        func_02024ad4(r4, func_020b4e18(a->f38, 2) & 0xff);
+        func_02024ad4(r4, Unit_GetProperty(a->f38, 2) & 0xff);
         if (a->f30 == 0x34b) {
             s->f90c->f0c(0x82);
             func_0206ee28(a->f38, 0x1b);

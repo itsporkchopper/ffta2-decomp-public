@@ -12,7 +12,7 @@ typedef struct O {
 
 extern u32 func_ov007_021361d8(u32 a);
 extern u8 *func_020cb288(u32 a);
-extern O *func_020b1888(void *a, u32 b);
+extern O *UiElement_FindById(void *a, u32 b);
 extern void func_020b020c(O *o, u32 a, u32 b);
 extern void func_020afb64(O *o, u8 a);
 extern void func_020afc78(O *o, u32 a, u32 b);
@@ -20,14 +20,14 @@ extern u32 func_020f4f08(u32 a);
 extern u32 func_020f4f30(u32 a);
 extern u32 func_020f5054(u32 a);
 extern u32 func_020f4f40(u32 a, u32 b);
-extern u32 func_020d0bf8(u32 a);
+extern u32 SaveData_GetFlag(u32 a);
 extern void func_020b0c0c(O *o, u32 a, u32 b, u32 c, u32 d);
 extern void func_020b0b90(O *o, u32 a);
 extern u8 data_ov007_02142780[];
 extern u8 data_ov007_02142970[];
 extern u32 data_ov007_02142974;
 
-#define G(id) func_020b1888(a + 0x24, id)
+#define G(id) UiElement_FindById(a + 0x24, id)
 
 #pragma opt_strength_reduction off
 void func_ov007_02138dfc(u8 *a, s32 b)
@@ -109,7 +109,7 @@ c2:
         if (b == 0) {
             r5 = (u8 *)(r5 && 0);
         } else {
-            r5 = (u8 *)func_020d0bf8((u16)(*(u16 *)(a + 0x86) + 0x2e0));
+            r5 = (u8 *)SaveData_GetFlag((u16)(*(u16 *)(a + 0x86) + 0x2e0));
         }
         o->f = (u32)r5;
         return;

@@ -48,8 +48,8 @@ typedef struct { u8 pad[4]; struct { u8 pad[8]; s32 cnt; } *list; } G;
 
 extern const u8 data_0211c3cc[];
 extern G data_021299e8;
-extern Tab *func_020a370c(const u8 *);
-extern Rect *func_020a38e8(Tab *, s32);
+extern Tab *UiTexture_FindByName(const u8 *);
+extern Rect *UiTexture_GetRect(Tab *, s32);
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0204e430(Obj *);
@@ -70,9 +70,9 @@ s32 func_02054034(Par *p0, u8 *q0)
     Par *p;
     q = q0;
     p = p0;
-    t = func_020a370c(data_0211c3cc);
-    r5 = func_020a38e8(t, 0);
-    r6 = func_020a38e8(t, 1);
+    t = UiTexture_FindByName(data_0211c3cc);
+    r5 = UiTexture_GetRect(t, 0);
+    r6 = UiTexture_GetRect(t, 1);
     o = (Obj *)Mem_AllocSigned(3, 0x368);
     MI_CpuFill8(o, 0, 0x368);
     o->f35c = p->f0;

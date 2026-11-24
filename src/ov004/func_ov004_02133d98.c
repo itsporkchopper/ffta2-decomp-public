@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *gAuction;
 extern void func_0205361c(void *p);
-extern void func_020d0c50(u32 a);
+extern void SaveData_GetByteVariable(u32 a);
 extern u8 *func_020e89b4(void);
 extern u8 *func_020e89a0(void);
 extern BOOL func_020e8a70(u8 *p);
@@ -15,7 +15,7 @@ void func_ov004_02133d98(s32 x) {
     if (*(s32 *)(gAuction + 0xb0) != -1) {
         func_0205361c(gAuction + 0xb0);
     }
-    func_020d0c50(0x16);
+    SaveData_GetByteVariable(0x16);
     r5 = func_020e89b4();
     r4 = func_020e89a0();
     if (func_020e8a70(r5) == 0) {

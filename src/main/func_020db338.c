@@ -9,9 +9,9 @@ extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020e501c(const char *, s32, O *);
 extern void func_020db1ac(O *);
 extern s32 func_020e55f8(O *);
-extern void func_020e50b8(s32);
+extern void ResourceLoad_RequestDestroy(s32);
 extern s32 func_020e50ec(s32);
-extern void func_020b26d8(O *);
+extern void UiObj_RequestDestroy(O *);
 extern s32 Stub_ReturnZero(O *, s32);
 
 s32 func_020db338(O *self, Msg *m)
@@ -30,10 +30,10 @@ s32 func_020db338(O *self, Msg *m)
             self->st = 1;
         } else {
             if (self->fb0 != 0) {
-                func_020e50b8(self->fb0);
+                ResourceLoad_RequestDestroy(self->fb0);
                 self->fb0 = 0;
             }
-            func_020b26d8(self);
+            UiObj_RequestDestroy(self);
             self->st = 3;
         }
         break;
@@ -46,7 +46,7 @@ s32 func_020db338(O *self, Msg *m)
                 if (self->fb0 != 0) {
                     self->st = 2;
                 } else {
-                    func_020b26d8(self);
+                    UiObj_RequestDestroy(self);
                     self->st = 3;
                 }
             }

@@ -4,11 +4,11 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void *func_020e501c(void *, s32, void *);
 extern void func_020e2e28(void *);
 extern void Task_Kill(void *);
-extern void func_020b2658(void *);
+extern void UiObj_HideTree(void *);
 extern void func_020ea88c(void *);
 extern void Mem_Free(void *);
-extern void func_020a18a4(s32, void *);
-extern void func_020e50b8(void *);
+extern void Heap_FreeById(s32, void *);
+extern void ResourceLoad_RequestDestroy(void *);
 extern float _fadd(float, float);
 
 typedef struct { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; u32 r : 29; } C8;
@@ -88,7 +88,7 @@ s32 func_020e3088(O *o, u32 *m) {
                 o->e4 = 0;
             }
             if (o != 0) o->f78 |= 0x80;
-            func_020b2658(o);
+            UiObj_HideTree(o);
             o->a8.f5 = 0;
             o->fa3 = 3;
             break;
@@ -111,15 +111,15 @@ s32 func_020e3088(O *o, u32 *m) {
             o->dc = 0;
         }
         if (o->ac != -1) {
-            func_020a18a4(1, &o->ac);
+            Heap_FreeById(1, &o->ac);
             o->ac = -1;
         }
         if (o->b0 != -1) {
-            func_020a18a4(9, &o->b0);
+            Heap_FreeById(9, &o->b0);
             o->b0 = -1;
         }
         if (o->e8) {
-            func_020e50b8(o->e8);
+            ResourceLoad_RequestDestroy(o->e8);
             o->e8 = 0;
         }
         o->a8.f6 = 1;

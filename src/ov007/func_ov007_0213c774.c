@@ -21,7 +21,7 @@ extern u32 Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern u32 func_020e0cc0(u32);
 extern u32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca7b4(void *, u32, u32, u32);
+extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern void func_020ca4bc(void);
 extern void func_0210691c(u32);
 extern u32 func_ov007_0213c310(void *, u32);
@@ -57,7 +57,7 @@ void func_ov007_0213c774(O *o)
         if (func_020e0cc0(p[0x1d5]) == 3) {
             a = 2;
         } else if (Touch_GetPos(&v[3], &v[2]) != 0) {
-            if (func_020ca7b4(p + 0x8c, v[3], v[2], 1) >= 0) {
+            if (HitRects_FindAt(p + 0x8c, v[3], v[2], 1) >= 0) {
                 a = 1;
             }
         }
@@ -65,7 +65,7 @@ void func_ov007_0213c774(O *o)
     p = o->ff0;
     if (p != 0 && (t & 0xc)) {
         if (Touch_GetPos(&v[1], &v[0]) != 0) {
-            if (func_020ca7b4(p + 0x88, v[1], v[0], 8) >= 0) {
+            if (HitRects_FindAt(p + 0x88, v[1], v[0], 8) >= 0) {
                 if (t & 4) {
                     a = 0x10;
                     b = a;

@@ -22,7 +22,7 @@ typedef struct P {
     Q *c0;
 } P;
 
-extern s32 func_020b5424(s32 a, s32 b);
+extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void func_020a06e4(s32 a, s32 b);
 extern void func_020a0798(s32 a);
 extern P *UnitActor_FindByUnit(s32 a, s32 b);
@@ -75,8 +75,8 @@ s32 func_020616cc(s32 a, s32 b, s32 c, s32 d, s32 p5, s32 p6, s32 p7, C *cb)
     S *s;
     u8 *tb;
 
-    x0 = (u8)func_020b5424(b, 0x2e);
-    y0 = (u8)func_020b5424(b, 0x2f);
+    x0 = (u8)Unit_GetBattleSlotProperty(b, 0x2e);
+    y0 = (u8)Unit_GetBattleSlotProperty(b, 0x2f);
     func_020a06e4(x0, y0);
     func_020a0798(4);
     p = UnitActor_FindByUnit(a, b);
@@ -85,7 +85,7 @@ w1:
         cb->fn(1);
         goto w1;
     }
-    t34 = func_020b5424(b, 0x34);
+    t34 = Unit_GetBattleSlotProperty(b, 0x34);
     func_02093240(p->c0, (u8)func_02066f5c(b), (u16)t34);
     func_02061540(a, b, p5, cb);
     if (func_020c37a8(b) != 0) {
@@ -141,7 +141,7 @@ c2:
         func_0206d8f4(0);
     }
     if (r6 != 0) {
-        if ((u8)func_020b5424(b, 0x2e) == w.x13 && (u8)func_020b5424(b, 0x2f) == w.y12) {
+        if ((u8)Unit_GetBattleSlotProperty(b, 0x2e) == w.x13 && (u8)Unit_GetBattleSlotProperty(b, 0x2f) == w.y12) {
             r6 = 0;
         } else {
             MI_CpuFill8(w.buf, 0, 0x80);
@@ -159,8 +159,8 @@ c2:
                 r4 = abs(x0 - w.x13);
                 *(s16 *)(tb + 0xc900 + 0x3e) = r4 + abs(y0 - w.y12);
             }
-            r4 = func_020b5424(b, 0x2e);
-            func_0205dac0(p, w.buf, (u8)r4, (u8)func_020b5424(b, 0x2f), 0);
+            r4 = Unit_GetBattleSlotProperty(b, 0x2e);
+            func_0205dac0(p, w.buf, (u8)r4, (u8)Unit_GetBattleSlotProperty(b, 0x2f), 0);
             func_0206087c(a, p, w.buf, 2, cb);
             func_020642a0(a, p, 0);
 w3:

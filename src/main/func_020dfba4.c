@@ -2,7 +2,7 @@
 
 extern s32 data_02131644[];
 extern void func_020dc5e4(void);
-extern void func_020b1cfc(s32 a, s32 b, void *c, void *d);
+extern void UiObj_Create(s32 a, s32 b, void *c, void *d);
 
 void func_020dfba4(s32 s)
 {
@@ -10,5 +10,5 @@ void func_020dfba4(s32 s)
 
     if (data_02131644[3] != 0) return;
     t.b = s;
-    func_020b1cfc(0, 0x84, func_020dc5e4, &t);
+    UiObj_Create(0, 0x84, func_020dc5e4, &t);
 }

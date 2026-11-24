@@ -12,10 +12,10 @@ extern struct { u32 pad; T *p; } data_02131b7c;
 extern s32 func_020f6c50(void *);
 extern void func_020f5514(u32, u32);
 extern void func_020f5624(u32);
-extern s32 func_020d0bf8(s32);
+extern s32 SaveData_GetFlag(s32);
 extern s32 func_ov007_0213e6b4();
 extern void func_020e639c(void);
-static inline s32 flag(void) { return func_020d0bf8(0x39) != 0; }
+static inline s32 flag(void) { return SaveData_GetFlag(0x39) != 0; }
 s32 func_020f76e4(O *o)
 {
     u32 r = 0;

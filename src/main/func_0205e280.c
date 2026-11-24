@@ -4,11 +4,11 @@
 extern u32 func_0204925c(void);
 extern s32 List_Count(void *n);
 extern void *UnitActor_GetUnit(void *o);
-extern u32 func_020b4e18(void *o, u32 k);
+extern u32 Unit_GetProperty(void *o, u32 k);
 extern void func_0205e1b4(void *n, u32 x);
 extern void func_0205def4(void *n, s32 x);
 extern u32 func_020623ec(u32 o);
-extern u32 func_020b5424(u32 o, s32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern s32 func_0205f014(void *s, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_02090ae8(void);
 extern s32 func_02065fcc(void *n);
@@ -46,12 +46,12 @@ typedef struct {
 
 static inline BOOL bit1(void *n)
 {
-    return (func_020b4e18(UnitActor_GetUnit(n), 8) & 1) != 0;
+    return (Unit_GetProperty(UnitActor_GetUnit(n), 8) & 1) != 0;
 }
 
 static inline BOOL bit20(void *n)
 {
-    return (func_020b4e18(UnitActor_GetUnit(n), 8) & 0x20) != 0;
+    return (Unit_GetProperty(UnitActor_GetUnit(n), 8) & 0x20) != 0;
 }
 
 #define SS(o) ((S *)((o) + 0x2000))
@@ -139,7 +139,7 @@ body:
     L4d0:
         if (n->da & 1) {
             q = func_020623ec(n->fc);
-            if (func_0205f014(self, n, q, (u8)func_020b5424(n->fc, 0x30), 0, 0, 0) != 0) {
+            if (func_0205f014(self, n, q, (u8)Unit_GetBattleSlotProperty(n->fc, 0x30), 0, 0, 0) != 0) {
                 n->da &= ~1;
             }
         }

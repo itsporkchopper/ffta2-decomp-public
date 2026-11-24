@@ -7,7 +7,7 @@ extern struct { s32 f0; O *f4; } data_02131644;
 extern void func_020e52fc(O *);
 extern void func_020daac8(O *, s32);
 extern void func_020e55f8(O *);
-extern s32 func_020b2800(s32, Cfg *);
+extern s32 UiObj_CallHandler(s32, Cfg *);
 extern void func_020e605c(s32, s32);
 extern s32 func_020e5c78(O *);
 extern void func_020e5cb8(O *);
@@ -34,12 +34,12 @@ s32 func_020dadd0(O *self, Msg *m)
         ca.f0 = 0xe;
         ca.f4 = m->f4;
         ca.f8 = m->f8;
-        return func_020b2800(self->f7c, &ca);
+        return UiObj_CallHandler(self->f7c, &ca);
     case 0xf:
         cb.f0 = 0xf;
         cb.f4 = m->f4;
         cb.f8 = m->f8;
-        r = func_020b2800(self->f7c, &cb);
+        r = UiObj_CallHandler(self->f7c, &cb);
         if (r != 0 && self->f90 != 0) {
             func_020e605c(self->f90, (u16)r);
         }
@@ -54,7 +54,7 @@ s32 func_020dadd0(O *self, Msg *m)
             }
             cc.f4 = m->f4;
             cc.f8 = m->f8;
-            if (func_020b2800(self->f7c, &cc) != 0) {
+            if (UiObj_CallHandler(self->f7c, &cc) != 0) {
                 func_020e5cb8(self);
             }
         }

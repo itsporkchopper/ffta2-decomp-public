@@ -2,7 +2,7 @@
 
 extern void Task_Kill(void);
 extern void func_02089438(s32);
-extern void func_ov012_02133764(void);
+extern void CharaMake_StateStep(void);
 
 void func_02113300(u8 *o)
 {
@@ -16,7 +16,7 @@ void func_02113300(u8 *o)
         func_02089438(0);
         break;
     default:
-        func_ov012_02133764();
+        CharaMake_StateStep();
         break;
     }
 }

@@ -7,7 +7,7 @@ typedef struct {
     u8 pad[12];
 } S;
 
-extern s32 func_020b4e18(s32 o, s32 n);
+extern s32 Unit_GetProperty(s32 o, s32 n);
 extern void MI_CpuCopy8(s32 src, void *dst, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020f160c(s32 a);
@@ -32,28 +32,28 @@ void func_020b89a0(s32 a, u8 b)
         return;
     }
     MI_CpuFill8(&s, 0, 0x1c);
-    x28 = func_020b4e18(a, 0x28);
-    x29 = func_020b4e18(a, 0x29);
-    c = func_020b4e18(a, 0xb);
-    MI_CpuCopy8(func_020b4e18(a, 0x25), buf, 10);
+    x28 = Unit_GetProperty(a, 0x28);
+    x29 = Unit_GetProperty(a, 0x29);
+    c = Unit_GetProperty(a, 0xb);
+    MI_CpuCopy8(Unit_GetProperty(a, 0x25), buf, 10);
     func_020f160c(a);
-    s.b0 = func_020b4e18(a, 4);
+    s.b0 = Unit_GetProperty(a, 4);
     s.b2 = 0;
     s.b3 = 0;
     s.h4 = 0;
     s.h6 = 0;
     s.b1 = b;
     w = *(u16 *)(a + 0xc);
-    s.h8 = func_020b4e18(a, 9);
+    s.h8 = Unit_GetProperty(a, 9);
     s.ha = 0;
     s.hc = 0;
-    s.he = func_020b4e18(a, 8) | 0x8000;
+    s.he = Unit_GetProperty(a, 8) | 0x8000;
     func_020b9360(a, &s);
     func_020b8644(a, 0);
     if ((w & 0x8000) == 0) {
         *(u16 *)(a + 0xc) &= ~0x8000;
     }
-    if (c != (u8)func_020b4e18(a, 0xa)) {
+    if (c != (u8)Unit_GetProperty(a, 0xa)) {
         if (func_020bc1e8(a) != 0) {
             if (c != 0x56) {
                 *(u8 *)(a + 0xf) = c;

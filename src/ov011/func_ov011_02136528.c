@@ -22,13 +22,13 @@ typedef struct {
 } Self;
 
 extern void func_020b491c(void *, s32, s32);
-extern Obj *func_020b1888(void *, s32);
+extern Obj *UiElement_FindById(void *, s32);
 extern void func_020b02dc(void *, u32, s32);
 extern s32 func_020a4e88(s32);
 extern void func_020b0460(void *, s32);
 extern u32 func_020b0b98(void *);
 extern void func_020b0b90(void *, u32);
-extern void func_020b0b7c(void *, s32);
+extern void UiImage_SetPaletteIndex(void *, s32);
 
 s32 func_ov011_02136528(Self *self, void *a, s32 b, s32 c) {
     Ent *e = &self->tab[c];
@@ -37,7 +37,7 @@ s32 func_ov011_02136528(Self *self, void *a, s32 b, s32 c) {
     u32 v;
     z = 0;
     func_020b491c(self->rec, b, c);
-    o = func_020b1888(a, 8);
+    o = UiElement_FindById(a, 8);
     func_020b02dc(o, e->w88, z);
     if (e->f0 && !e->f1) {
         o->w8 |= 0x8000000;
@@ -49,7 +49,7 @@ s32 func_ov011_02136528(Self *self, void *a, s32 b, s32 c) {
     } else {
         func_020b0460(o, func_020a4e88(0));
     }
-    o = func_020b1888(a, 0xa);
+    o = UiElement_FindById(a, 0xa);
     v = func_020b0b98(o);
     switch (e->h8e) {
     case 0x63:
@@ -61,6 +61,6 @@ s32 func_ov011_02136528(Self *self, void *a, s32 b, s32 c) {
         break;
     }
     func_020b0b90(o, v);
-    func_020b0b7c(o, z);
+    UiImage_SetPaletteIndex(o, z);
     return 1;
 }

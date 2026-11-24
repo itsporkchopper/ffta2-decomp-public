@@ -64,7 +64,7 @@ extern void func_020e0efc(s32, s32, s32);
 extern void func_ov011_02134aec(Self *);
 extern void func_ov011_02134b1c(Self *, s32, s32);
 extern s32 func_ov011_021346bc(Self *, s32);
-extern P *func_020b1888(void *, s32);
+extern P *UiElement_FindById(void *, s32);
 extern void func_020b3990(void *, s32);
 extern s32 func_ov011_02134e98(Self *);
 extern void func_020b3be0(void *, s32, s32, s32);
@@ -90,15 +90,15 @@ s32 func_ov011_02135348(Self *self) {
     func_ov011_02134b1c(self, 0x14, 0x23c0);
     func_ov011_021346bc(self, 0x378);
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
-        P *p = func_020b1888((u8 *)self + 0x24, 0xe);
+        P *p = UiElement_FindById((u8 *)self + 0x24, 0xe);
         p->w8 |= 0x40000000;
     }
-    A[0] = func_020b1888((u8 *)self + 0x24, 4);
-    A[1] = func_020b1888((u8 *)self + 0x24, 5);
-    A[2] = func_020b1888((u8 *)self + 0x24, 6);
-    B[0] = func_020b1888((u8 *)self + 0x24, 7);
-    B[1] = func_020b1888((u8 *)self + 0x24, 8);
-    B[2] = func_020b1888((u8 *)self + 0x24, 9);
+    A[0] = UiElement_FindById((u8 *)self + 0x24, 4);
+    A[1] = UiElement_FindById((u8 *)self + 0x24, 5);
+    A[2] = UiElement_FindById((u8 *)self + 0x24, 6);
+    B[0] = UiElement_FindById((u8 *)self + 0x24, 7);
+    B[1] = UiElement_FindById((u8 *)self + 0x24, 8);
+    B[2] = UiElement_FindById((u8 *)self + 0x24, 9);
     if (self->q->hec == 0x14 || self->q->hec == 3) {
         j = 0;
         goto c1;

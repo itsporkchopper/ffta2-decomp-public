@@ -1,14 +1,14 @@
 #include "types.h"
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_020efb70(void *o, u32 i);
-extern u32 func_020b4e18(void *o, u32 i);
+extern u32 Unit_GetProperty(void *o, u32 i);
 extern void func_020f15c4(u32 id);
 extern void func_020b8920(void *o, u32 v);
 
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-static inline s32 chk(u8 *o, u32 m) { return (func_020b4e18(o, 8) & m) != 0; }
+static inline s32 chk(u8 *o, u32 m) { return (Unit_GetProperty(o, 8) & m) != 0; }
 
 u32 func_020f16a0(u8 *o, u32 idx, s32 flag)
 {

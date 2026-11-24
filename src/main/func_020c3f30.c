@@ -15,7 +15,7 @@ extern void func_020ca080(L *l);
 extern void func_020c9f28(L *l, N *n);
 extern s32 func_02045728(u32 a);
 extern s32 func_02045748(u32 a);
-extern Q *func_020cb068(u32 a);
+extern Q *AbilityData_GetRecord(u32 a);
 extern s16 List_Count(N *n);
 s32 func_020c3f30(O *o, u32 fl)
 {
@@ -58,20 +58,20 @@ body:
     }
     switch (m) {
     case 1:
-        if (func_020cb068(n->h)->r.b24 == 0) func_020c9f28(l, n);
+        if (AbilityData_GetRecord(n->h)->r.b24 == 0) func_020c9f28(l, n);
         break;
     case 2:
         if (n->h != 0x31f) func_020c9f28(l, n);
         break;
     case 3:
-        if (func_020cb068(n->h)->r.b25 == 0) func_020c9f28(l, n);
+        if (AbilityData_GetRecord(n->h)->r.b25 == 0) func_020c9f28(l, n);
         break;
     case 4:
-        if (func_020cb068(n->h)->r.b26 == 0) func_020c9f28(l, n);
+        if (AbilityData_GetRecord(n->h)->r.b26 == 0) func_020c9f28(l, n);
         break;
     case 5:
         {
-            Q *q = func_020cb068(n->h);
+            Q *q = AbilityData_GetRecord(n->h);
             if (q->r.b26 == 0 && q->r.b25 == 0) func_020c9f28(l, n);
         }
         break;

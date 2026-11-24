@@ -9,7 +9,7 @@ typedef struct S {
 } S;
 
 extern void func_020b4d08(S *s);
-extern S *func_020a41dc(S *s, s32 a, s32 b, s32 c);
+extern S *UiTexture_GetOrLoad(S *s, s32 a, s32 b, s32 c);
 
 S *func_020b4db4(S *s, s32 a, s32 b)
 {
@@ -18,5 +18,5 @@ S *func_020b4db4(S *s, s32 a, s32 b)
     }
     s->f4 = func_020b4d08;
     s->fa++;
-    return func_020a41dc(s, a, b, 0);
+    return UiTexture_GetOrLoad(s, a, b, 0);
 }

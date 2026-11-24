@@ -48,12 +48,12 @@ typedef struct {
     u32 w21c;
 } Self;
 
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_ov011_021346bc(Self *, s32);
 extern void func_ov011_02134b48(Self *, s32);
 extern void func_ov011_02134c28(Self *);
 extern void func_ov011_0213af98(Item *, s32);
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020bc1e8(void *);
 extern void *Msg_GetString(u16, s32, s32);
 extern s32 func_020b7c40(void *, u8, u16 *);
@@ -66,10 +66,10 @@ extern void func_020e0bfc(s32, s32);
 extern s32 func_021121d0(void);
 extern void func_021114e8(u32);
 extern void func_02111634(u32);
-extern u8 *func_020b1888(void *, s32);
+extern u8 *UiElement_FindById(void *, s32);
 extern void func_020b02dc(void *, void *, s32);
 extern s32 func_020e0ea0(s32);
-extern void func_020b278c(void *, s16, s16, u16, u16);
+extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void func_020b4c84(Obj *, void *, s32, s32);
 
 #pragma opt_lifetimes off
@@ -89,7 +89,7 @@ s32 func_ov011_0213afcc(Self *self) {
     u8 tmp[8];
     s32 r;
 
-    obj = func_ov011_021345dc(self);
+    obj = PartyMenu_GetSelectedEntry(self);
     cnt = 0;
     start = 0;
     {
@@ -102,8 +102,8 @@ s32 func_ov011_0213afcc(Self *self) {
     func_ov011_02134c28(self);
     *(u16 *)(self->p84 + 0x600) = 5;
     it = self->p218;
-    a4 = (u8)func_020b4e18(obj, 5);
-    id = (u8)func_020b4e18(obj, 0xa);
+    a4 = (u8)Unit_GetProperty(obj, 5);
+    id = (u8)Unit_GetProperty(obj, 0xa);
     hasX = func_020bc1e8(obj);
 
     it[0].id = 0;
@@ -204,7 +204,7 @@ done:
     func_020b37c4(self->o, self->o->h9e, cnt, 0);
     self->w214 = 0;
     it = self->p218;
-    if ((u8)func_020b4e18(obj, 0xb) != 0) {
+    if ((u8)Unit_GetProperty(obj, 0xb) != 0) {
         it->f25 = 1;
     }
     i = 0;
@@ -243,13 +243,13 @@ done2:
         }
     }
     {
-        u8 *p = func_020b1888(self->x24, 0x10);
-        func_020b02dc(p, Msg_GetString((u8)func_020b4e18(obj, 0xb) + 0x7d0, 0, 0), 0);
+        u8 *p = UiElement_FindById(self->x24, 0x10);
+        func_020b02dc(p, Msg_GetString((u8)Unit_GetProperty(obj, 0xb) + 0x7d0, 0, 0), 0);
     }
     {
         u16 h22 = self->h22;
         s16 y = func_020e0ea0(0) - h22 - 1;
-        func_020b278c(self, self->h1c, y, self->h20, h22);
+        UiObj_SetRect(self, self->h1c, y, self->h20, h22);
     }
     func_020b4c84(self->o, self->x88, 0xffff, 0);
     self->w21c |= 0x200000;

@@ -28,7 +28,7 @@ extern void OS_RestoreInterrupts(u32 v);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void OS_GetMacAddress(void *p);
 extern s32 func_ov013_021361cc(void);
-extern P *func_ov013_021361bc(void);
+extern P *WirelessDriver_GetWork(void);
 extern u16 func_ov013_021366bc(void);
 extern u16 func_ov013_0213668c(void);
 
@@ -58,7 +58,7 @@ s32 func_ov013_02136778(u32 a, void (*f)(M *), u32 c)
         OS_RestoreInterrupts(s);
         return r;
     }
-    p = func_ov013_021361bc();
+    p = WirelessDriver_GetWork();
     p->fcc[a] = f;
     p->f10c[a] = c;
     if (f != 0) {

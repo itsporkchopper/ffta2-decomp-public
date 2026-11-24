@@ -5,7 +5,7 @@ extern s32 func_020cbab8(void);
 extern u32 func_02096a58(s32);
 extern u8 *func_020bd280(void);
 extern void MI_CpuFill8(void *, s32, s32);
-extern u32 func_020b4e18(void *, s32);
+extern u32 Unit_GetProperty(void *, s32);
 extern void func_0208a780(void *, void *, s32, s32, void *);
 extern void func_02097a0c(void);
 extern void BitArray_Set(u32, s32, s32);
@@ -16,7 +16,7 @@ extern void func_020ba9f8(void *, u32, u32, u32);
 extern u8 *Battle_GetContext(void);
 extern void func_02059a0c(u8 *, void *);
 
-static inline BOOL t800(void *o) { return (func_020b4e18(o, 8) & 0x800) != 0; }
+static inline BOOL t800(void *o) { return (Unit_GetProperty(o, 8) & 0x800) != 0; }
 
 #pragma opt_lifetimes off
 s32 func_02097a24(void)
@@ -59,7 +59,7 @@ b2:
     q = arr[i];
     ((O *)q)->h &= ~0x800;
     *(q + 4) = 0;
-    BitArray_Set(func_020b4e18(q, 0x27), 1, 0);
+    BitArray_Set(Unit_GetProperty(q, 0x27), 1, 0);
     found = 0;
     k = 0;
     pr[1] = 0;
@@ -76,10 +76,10 @@ c3:
     if (k < func_02096b14()) goto b3;
 after:
     if (found != 0) {
-        u32 a = func_020b4e18(q, 0x1d);
-        u32 b = func_020b4e18(q, 0x1e);
+        u32 a = Unit_GetProperty(q, 0x1d);
+        u32 b = Unit_GetProperty(q, 0x1e);
         if (a < (b >> 2)) {
-            BitArray_Set(func_020b4e18(q, 0x27), 3, 1);
+            BitArray_Set(Unit_GetProperty(q, 0x27), 3, 1);
         }
         func_020ba9f8(q, pr[1], pr[0], key);
         func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, q);

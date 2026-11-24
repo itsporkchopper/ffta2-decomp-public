@@ -1,9 +1,9 @@
 #include "types.h"
 extern u8 *func_02094160(s32 a);
-extern u8 *func_020b4e18(u8 *p, s32 a);
+extern u8 *Unit_GetProperty(u8 *p, s32 a);
 extern void func_020c9ac4(u8 *p);
 extern void func_020c9a5c(u8 *p, u32 a, u32 b);
-static inline s32 isz(u8 *p) { return func_020b4e18(p, 6) == 0; }
+static inline s32 isz(u8 *p) { return Unit_GetProperty(p, 6) == 0; }
 s32 func_0209f91c(u8 *self, u8 *cmd) {
     u8 *p = func_02094160(cmd[2]);
     s32 a = *(s8 *)(cmd + 3);

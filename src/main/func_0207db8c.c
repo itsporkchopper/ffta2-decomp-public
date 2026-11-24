@@ -21,7 +21,7 @@ extern E *func_0207d428(F *f, u32 id, s32 n);
 extern E *func_0207b9a8(F *f);
 extern u32 func_0207c0b4(F *f);
 extern R *func_020cb14c(u32 v);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void func_0207d1ac(O *o, u32 id);
 extern s32 func_0207dac8(void *it, s32 n);
 extern void func_0207d910(u32 a, void *b, u32 c);
@@ -51,7 +51,7 @@ extern void func_0206deec(u32 a, s16 *b);
 extern void func_0206ddd4(s32 a, s32 b, u32 c);
 
 static inline s32 lt255(u32 v) { return v < 0xff; }
-static inline s32 tst400(u32 h) { return (func_020b4e18(h, 8) & 0x400) != 0; }
+static inline s32 tst400(u32 h) { return (Unit_GetProperty(h, 8) & 0x400) != 0; }
 
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
@@ -90,8 +90,8 @@ s32 func_0207db8c(O *o, u32 id, u32 a, u32 b) {
     if (o->f0c->f38 == e->f10) o->f28 |= 0x10;
     if (!(e->b1a > o->b22)) goto after;
     s2c = func_020cb14c(r11);
-    if (o->f0c->f38 != 0) s28 = func_020b4e18(o->f0c->f38, 2) & 0xff;
-    s24 = func_020b4e18(h, 2);
+    if (o->f0c->f38 != 0) s28 = Unit_GetProperty(o->f0c->f38, 2) & 0xff;
+    s24 = Unit_GetProperty(h, 2);
     it = &e->it[o->b22];
     flag18 = e->b1a - 1 >= o->b22 ? 0 : (flag18 = 0, 1);
     r9 = it->h0a;
@@ -209,7 +209,7 @@ tail:
                 F *f = o->f0c;
                 func_0207d55c(o, f->f38, e2->f14, h2, 1, f->b34);
             }
-            if (func_0207da88(e2) != 0) func_02021c9c(func_020b4e18(e2->f10, 2) & 0xff);
+            if (func_0207da88(e2) != 0) func_02021c9c(Unit_GetProperty(e2->f10, 2) & 0xff);
             if (o->b22 == 0) {
                 if (e2->b1a_4) {
                     func_0206deec(o->f0c->f38, xy);

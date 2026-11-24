@@ -2,7 +2,7 @@
 #pragma opt_lifetimes off
 
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 extern const u8 data_0211e1ec[];
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
@@ -34,12 +34,12 @@ void func_ov005_02138b14(O *obj)
     goto cond;
 body:
     {
-        u8 *q = p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5;
+        u8 *q = p8 + *(s32 *)(gAuctionSub + 0x3e8) * 5;
         s32 id = ((s8 *)(q + 0x74))[i];
         if (id == 0) goto done;
         r = func_020a506c(tmp, *(u16 *)(p8 + id * 2 + 0x2c));
         w1: if (func_020a5178() == 0) { obj->cb(1); goto w1; }
-        *(data_ov005_02138dc0 + n + 0x154) = r + 0xd;
+        *(gAuctionSub + n + 0x154) = r + 0xd;
         r = 0;
         func_02085c0c(buf + n * 128, tmp, 0, 3, 0x10, 0x10, r);
         n++;
@@ -48,13 +48,13 @@ body:
 cond:
     if (i < 5) goto body;
 done:
-    r = func_020a506c(data_ov005_02138dc0 + 0x400, *(u16 *)(p8 + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 2 + 0x5c));
+    r = func_020a506c(gAuctionSub + 0x400, *(u16 *)(p8 + *(s32 *)(gAuctionSub + 0x3e8) * 2 + 0x5c));
     func_020a512c(5);
     w2: if (func_020a5178() == 0) { obj->cb(1); goto w2; }
-    *(u32 *)(data_ov005_02138dc0 + 0x3fc) = func_020a5278(data_0211e1ec, 1, 3);
-    *(s32 *)(data_ov005_02138dc0 + 0x480) = r;
+    *(u32 *)(gAuctionSub + 0x3fc) = func_020a5278(data_0211e1ec, 1, 3);
+    *(s32 *)(gAuctionSub + 0x480) = r;
     w3: if (func_020a3ef4() == 0) { obj->cb(1); goto w3; }
     func_020a5000(3);
-    memcpy(*(u8 **)(data_ov005_02138dc0 + 0xa8) + 0x6000, buf, 0x200);
+    memcpy(*(u8 **)(gAuctionSub + 0xa8) + 0x6000, buf, 0x200);
     Mem_Free(buf);
 }

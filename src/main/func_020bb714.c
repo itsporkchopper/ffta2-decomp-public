@@ -1,14 +1,14 @@
 #include "types.h"
 extern u8 *func_020bca94(void);
-extern u32 func_020b5278(u8 *o, u32 k);
-extern u32 func_020b4e18(u32 o, u32 m);
-extern s32 func_020b5424(u32 o, u32 k);
+extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
+extern u32 Unit_GetProperty(u32 o, u32 m);
+extern s32 Unit_GetBattleSlotProperty(u32 o, u32 k);
 extern void MI_CpuFill8(void *, u32, u32);
 static inline BOOL z(u32 o) {
-    return func_020b4e18(o, 6) == 0;
+    return Unit_GetProperty(o, 6) == 0;
 }
 static inline BOOL has(u32 o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -31,7 +31,7 @@ s32 func_020bb714(u32 *out, s32 max) {
     i = 0;
     goto cond;
 body:
-    o = func_020b5278(p, 0x4a);
+    o = BattleSlot_GetProperty(p, 0x4a);
     if (z(o)) goto next;
     f = 0;
     b = 0;
@@ -58,7 +58,7 @@ end:
     goto c1;
 b1:
     {
-        s32 v = func_020b5424(arr[i], 0x35);
+        s32 v = Unit_GetBattleSlotProperty(arr[i], 0x35);
         if (best < v) best = v;
     }
     i++;
@@ -69,7 +69,7 @@ c1:
     goto c2;
 b2:
     o = arr[i];
-    if (func_020b5424(o, 0x35) < best) goto n2;
+    if (Unit_GetBattleSlotProperty(o, 0x35) < best) goto n2;
     if (out != 0) out[n2] = o;
     n2++;
     if (n2 > max) {

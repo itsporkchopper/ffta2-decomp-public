@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_01ff9218(void *, const char *, ...);
-extern u32 func_020b6140(void *, u32);
+extern u32 Unit_GetDataProperty(void *, u32);
 extern s32 func_020cbad8(void *, u32);
 extern const char data_0211d578[];
 extern const char data_0211d57c[];
@@ -107,367 +107,367 @@ s32 func_020cbc98(Self *self, u32 id)
     switch (id - 0xb00) {
     case 0:
         func_01ff9218(self, data_0211d578, &v);
-        self->f208 = func_020b6140(v, 0x4f);
+        self->f208 = Unit_GetDataProperty(v, 0x4f);
         return 2;
     case 1:
         func_01ff9218(self, data_0211d57c, &v);
-        self->f208 = func_020b6140(v, 0x51);
+        self->f208 = Unit_GetDataProperty(v, 0x51);
         return 2;
     case 2:
         func_01ff9218(self, data_0211d580, &v);
-        self->f208 = func_020b6140(v, 0x50);
+        self->f208 = Unit_GetDataProperty(v, 0x50);
         return 2;
     case 3:
         func_01ff9218(self, data_0211d584, &v);
-        self->f208 = func_020b6140(v, 0x52);
+        self->f208 = Unit_GetDataProperty(v, 0x52);
         return 2;
     case 4:
         func_01ff9218(self, data_0211d588, &v);
-        self->f208 = func_020b6140(v, 0x53);
+        self->f208 = Unit_GetDataProperty(v, 0x53);
         return 2;
     case 5:
         func_01ff9218(self, data_0211d58c, &v);
-        self->f208 = func_020b6140(v, 0x55);
+        self->f208 = Unit_GetDataProperty(v, 0x55);
         return 2;
     case 6:
         func_01ff9218(self, data_0211d590, &v);
-        self->f208 = func_020b6140(v, 0x57);
+        self->f208 = Unit_GetDataProperty(v, 0x57);
         return 2;
     case 7:
         func_01ff9218(self, data_0211d594, &v);
-        self->f208 = func_020b6140(v, 0x58);
+        self->f208 = Unit_GetDataProperty(v, 0x58);
         return 2;
     case 8:
         func_01ff9218(self, data_0211d598, &v);
-        self->f208 = func_020b6140(v, 0x5a);
+        self->f208 = Unit_GetDataProperty(v, 0x5a);
         return 2;
     case 113:
         func_01ff9218(self, data_0211d59c, &v);
-        self->f208 = func_020b6140(v, 0x5b);
+        self->f208 = Unit_GetDataProperty(v, 0x5b);
         return 2;
     case 10:
         func_01ff9218(self, data_0211d5a0, &v);
-        self->f208 = func_020b6140(v, 0x5c);
+        self->f208 = Unit_GetDataProperty(v, 0x5c);
         return 2;
     case 11:
         func_01ff9218(self, data_0211d5a4, &v);
-        self->f208 = func_020b6140(v, 0x5d);
+        self->f208 = Unit_GetDataProperty(v, 0x5d);
         return 2;
     case 12:
         func_01ff9218(self, data_0211d5a8, &v);
-        self->f208 = func_020b6140(v, 0x5e);
+        self->f208 = Unit_GetDataProperty(v, 0x5e);
         return 2;
     case 13:
         func_01ff9218(self, data_0211d5ac, &v);
-        self->f208 = func_020b6140(v, 0x5f);
+        self->f208 = Unit_GetDataProperty(v, 0x5f);
         return 2;
     case 14:
         func_01ff9218(self, data_0211d5b0, &v);
-        self->f208 = func_020b6140(v, 0x60);
+        self->f208 = Unit_GetDataProperty(v, 0x60);
         return 2;
     case 15:
         func_01ff9218(self, data_0211d5b4, &v);
-        self->f208 = func_020b6140(v, 0x61);
+        self->f208 = Unit_GetDataProperty(v, 0x61);
         return 2;
     case 16:
         func_01ff9218(self, data_0211d5b8, &v);
-        self->f208 = func_020b6140(v, 0x62);
+        self->f208 = Unit_GetDataProperty(v, 0x62);
         return 2;
     case 17:
         func_01ff9218(self, data_0211d5bc, &v);
-        self->f208 = func_020b6140(v, 0x63);
+        self->f208 = Unit_GetDataProperty(v, 0x63);
         return 2;
     case 18:
         func_01ff9218(self, data_0211d5c0, &v);
-        self->f208 = func_020b6140(v, 0x64);
+        self->f208 = Unit_GetDataProperty(v, 0x64);
         return 2;
     case 19:
         func_01ff9218(self, data_0211d5c4, &v);
-        self->f208 = func_020b6140(v, 0x65);
+        self->f208 = Unit_GetDataProperty(v, 0x65);
         return 2;
     case 20:
         func_01ff9218(self, data_0211d5c8, &v);
-        self->f208 = func_020b6140(v, 0x66);
+        self->f208 = Unit_GetDataProperty(v, 0x66);
         return 2;
     case 21:
         func_01ff9218(self, data_0211d5cc, &v);
-        self->f208 = func_020b6140(v, 0x67);
+        self->f208 = Unit_GetDataProperty(v, 0x67);
         return 2;
     case 22:
         func_01ff9218(self, data_0211d5d0, &v);
-        self->f208 = func_020b6140(v, 0x68);
+        self->f208 = Unit_GetDataProperty(v, 0x68);
         return 2;
     case 23:
         func_01ff9218(self, data_0211d5d4, &v);
-        self->f208 = func_020b6140(v, 0x69);
+        self->f208 = Unit_GetDataProperty(v, 0x69);
         return 2;
     case 24:
         func_01ff9218(self, data_0211d5d8, &v);
-        self->f208 = func_020b6140(v, 0x6a);
+        self->f208 = Unit_GetDataProperty(v, 0x6a);
         return 2;
     case 25:
         func_01ff9218(self, data_0211d5dc, &v);
-        self->f208 = func_020b6140(v, 0x6b);
+        self->f208 = Unit_GetDataProperty(v, 0x6b);
         return 2;
     case 26:
         func_01ff9218(self, data_0211d5e0, &v);
-        self->f208 = func_020b6140(v, 0x6c);
+        self->f208 = Unit_GetDataProperty(v, 0x6c);
         return 2;
     case 27:
         func_01ff9218(self, data_0211d5e4, &v);
-        self->f208 = func_020b6140(v, 0x6d);
+        self->f208 = Unit_GetDataProperty(v, 0x6d);
         return 2;
     case 28:
         func_01ff9218(self, data_0211d5e8, &v);
-        self->f208 = func_020b6140(v, 0x6e);
+        self->f208 = Unit_GetDataProperty(v, 0x6e);
         return 2;
     case 29:
         func_01ff9218(self, data_0211d5ec, &v);
-        self->f208 = func_020b6140(v, 0x6f);
+        self->f208 = Unit_GetDataProperty(v, 0x6f);
         return 2;
     case 30:
         func_01ff9218(self, data_0211d5f0, &v);
-        self->f208 = func_020b6140(v, 0x70);
+        self->f208 = Unit_GetDataProperty(v, 0x70);
         return 2;
     case 31:
         func_01ff9218(self, data_0211d5f4, &v);
-        self->f208 = func_020b6140(v, 0x71);
+        self->f208 = Unit_GetDataProperty(v, 0x71);
         return 2;
     case 32:
         func_01ff9218(self, data_0211d5f8, &v);
-        self->f208 = func_020b6140(v, 0x72);
+        self->f208 = Unit_GetDataProperty(v, 0x72);
         return 2;
     case 33:
         func_01ff9218(self, data_0211d5fc, &v);
-        self->f208 = func_020b6140(v, 0x73);
+        self->f208 = Unit_GetDataProperty(v, 0x73);
         return 2;
     case 34:
         func_01ff9218(self, data_0211d600, &v);
-        self->f208 = func_020b6140(v, 0x74);
+        self->f208 = Unit_GetDataProperty(v, 0x74);
         return 2;
     case 35:
         func_01ff9218(self, data_0211d604, &v);
-        self->f208 = func_020b6140(v, 0x75);
+        self->f208 = Unit_GetDataProperty(v, 0x75);
         return 2;
     case 36:
         func_01ff9218(self, data_0211d608, &v);
-        self->f208 = func_020b6140(v, 0x76);
+        self->f208 = Unit_GetDataProperty(v, 0x76);
         return 2;
     case 37:
         func_01ff9218(self, data_0211d60c, &v);
-        self->f208 = func_020b6140(v, 0x77);
+        self->f208 = Unit_GetDataProperty(v, 0x77);
         return 2;
     case 38:
         func_01ff9218(self, data_0211d610, &v);
-        self->f208 = func_020b6140(v, 0x78);
+        self->f208 = Unit_GetDataProperty(v, 0x78);
         return 2;
     case 39:
         func_01ff9218(self, data_0211d614, &v);
-        self->f208 = func_020b6140(v, 0x79);
+        self->f208 = Unit_GetDataProperty(v, 0x79);
         return 2;
     case 40:
         func_01ff9218(self, data_0211d618, &v);
-        self->f208 = func_020b6140(v, 0x7a);
+        self->f208 = Unit_GetDataProperty(v, 0x7a);
         return 2;
     case 41:
         func_01ff9218(self, data_0211d61c, &v);
-        self->f208 = func_020b6140(v, 0x7b);
+        self->f208 = Unit_GetDataProperty(v, 0x7b);
         return 2;
     case 42:
         func_01ff9218(self, data_0211d620, &v);
-        self->f208 = func_020b6140(v, 0x7c);
+        self->f208 = Unit_GetDataProperty(v, 0x7c);
         return 2;
     case 43:
         func_01ff9218(self, data_0211d624, &v);
-        self->f208 = func_020b6140(v, 0x7d);
+        self->f208 = Unit_GetDataProperty(v, 0x7d);
         return 2;
     case 44:
         func_01ff9218(self, data_0211d628, &v);
-        self->f208 = func_020b6140(v, 0x7e);
+        self->f208 = Unit_GetDataProperty(v, 0x7e);
         return 2;
     case 45:
         func_01ff9218(self, data_0211d62c, &v);
-        self->f208 = func_020b6140(v, 0x7f);
+        self->f208 = Unit_GetDataProperty(v, 0x7f);
         return 2;
     case 46:
         func_01ff9218(self, data_0211d630, &v);
-        self->f208 = func_020b6140(v, 0x80);
+        self->f208 = Unit_GetDataProperty(v, 0x80);
         return 2;
     case 47:
         func_01ff9218(self, data_0211d634, &v);
-        self->f208 = func_020b6140(v, 0x81);
+        self->f208 = Unit_GetDataProperty(v, 0x81);
         return 2;
     case 48:
         func_01ff9218(self, data_0211d638, &v);
-        self->f208 = func_020b6140(v, 0x82);
+        self->f208 = Unit_GetDataProperty(v, 0x82);
         return 2;
     case 49:
         func_01ff9218(self, data_0211d63c, &v);
-        self->f208 = func_020b6140(v, 0x83);
+        self->f208 = Unit_GetDataProperty(v, 0x83);
         return 2;
     case 50:
         func_01ff9218(self, data_0211d640, &v);
-        self->f208 = func_020b6140(v, 0x84);
+        self->f208 = Unit_GetDataProperty(v, 0x84);
         return 2;
     case 51:
         func_01ff9218(self, data_0211d644, &v);
-        self->f208 = func_020b6140(v, 0x85);
+        self->f208 = Unit_GetDataProperty(v, 0x85);
         return 2;
     case 52:
         func_01ff9218(self, data_0211d648, &v);
-        self->f208 = func_020b6140(v, 0x86);
+        self->f208 = Unit_GetDataProperty(v, 0x86);
         return 2;
     case 55:
         func_01ff9218(self, data_0211d64c, &v);
-        self->f208 = func_020b6140(v, 0x87);
+        self->f208 = Unit_GetDataProperty(v, 0x87);
         return 2;
     case 58:
         func_01ff9218(self, data_0211d650, &v);
-        self->f208 = func_020b6140(v, 0x8a);
+        self->f208 = Unit_GetDataProperty(v, 0x8a);
         return 2;
     case 59:
         func_01ff9218(self, data_0211d654, &v);
-        self->f208 = func_020b6140(v, 0x8b);
+        self->f208 = Unit_GetDataProperty(v, 0x8b);
         return 2;
     case 65:
         func_01ff9218(self, data_0211d658, &v);
-        self->f208 = func_020b6140(v, 0x90);
+        self->f208 = Unit_GetDataProperty(v, 0x90);
         return 2;
     case 66:
         func_01ff9218(self, data_0211d65c, &v);
-        self->f208 = func_020b6140(v, 0x91);
+        self->f208 = Unit_GetDataProperty(v, 0x91);
         return 2;
     case 67:
         func_01ff9218(self, data_0211d660, &v);
-        self->f208 = func_020b6140(v, 0x92);
+        self->f208 = Unit_GetDataProperty(v, 0x92);
         return 2;
     case 68:
         func_01ff9218(self, data_0211d664, &v);
-        self->f208 = func_020b6140(v, 0x93);
+        self->f208 = Unit_GetDataProperty(v, 0x93);
         return 2;
     case 69:
         func_01ff9218(self, data_0211d668, &v);
-        self->f208 = func_020b6140(v, 0x94);
+        self->f208 = Unit_GetDataProperty(v, 0x94);
         return 2;
     case 70:
         func_01ff9218(self, data_0211d66c, &v);
-        self->f208 = func_020b6140(v, 0x95);
+        self->f208 = Unit_GetDataProperty(v, 0x95);
         return 2;
     case 71:
         func_01ff9218(self, data_0211d670, &v);
-        self->f208 = func_020b6140(v, 0x96);
+        self->f208 = Unit_GetDataProperty(v, 0x96);
         return 2;
     case 72:
         func_01ff9218(self, data_0211d674, &v);
-        self->f208 = func_020b6140(v, 0x97);
+        self->f208 = Unit_GetDataProperty(v, 0x97);
         return 2;
     case 73:
         func_01ff9218(self, data_0211d678, &v);
-        self->f208 = func_020b6140(v, 0x98);
+        self->f208 = Unit_GetDataProperty(v, 0x98);
         return 2;
     case 74:
         func_01ff9218(self, data_0211d67c, &v);
-        self->f208 = func_020b6140(v, 0x99);
+        self->f208 = Unit_GetDataProperty(v, 0x99);
         return 2;
     case 75:
         func_01ff9218(self, data_0211d680, &v);
-        self->f208 = func_020b6140(v, 0x9a);
+        self->f208 = Unit_GetDataProperty(v, 0x9a);
         return 2;
     case 76:
         func_01ff9218(self, data_0211d684, &v);
-        self->f208 = func_020b6140(v, 0x9b);
+        self->f208 = Unit_GetDataProperty(v, 0x9b);
         return 2;
     case 77:
         func_01ff9218(self, data_0211d688, &v);
-        self->f208 = func_020b6140(v, 0x9c);
+        self->f208 = Unit_GetDataProperty(v, 0x9c);
         return 2;
     case 78:
         func_01ff9218(self, data_0211d68c, &v);
-        self->f208 = func_020b6140(v, 0x9d);
+        self->f208 = Unit_GetDataProperty(v, 0x9d);
         return 2;
     case 79:
         func_01ff9218(self, data_0211d690, &v);
-        self->f208 = func_020b6140(v, 0x9e);
+        self->f208 = Unit_GetDataProperty(v, 0x9e);
         return 2;
     case 80:
         func_01ff9218(self, data_0211d694, &v);
-        self->f208 = func_020b6140(v, 0x9f);
+        self->f208 = Unit_GetDataProperty(v, 0x9f);
         return 2;
     case 81:
         func_01ff9218(self, data_0211d698, &v);
-        self->f208 = func_020b6140(v, 0xa0);
+        self->f208 = Unit_GetDataProperty(v, 0xa0);
         return 2;
     case 82:
         func_01ff9218(self, data_0211d69c, &v);
-        self->f208 = func_020b6140(v, 0xa1);
+        self->f208 = Unit_GetDataProperty(v, 0xa1);
         return 2;
     case 83:
         func_01ff9218(self, data_0211d6a0, &v);
-        self->f208 = func_020b6140(v, 0xa2);
+        self->f208 = Unit_GetDataProperty(v, 0xa2);
         return 2;
     case 84:
         func_01ff9218(self, data_0211d6a4, &v);
-        self->f208 = func_020b6140(v, 0xa3);
+        self->f208 = Unit_GetDataProperty(v, 0xa3);
         return 2;
     case 85:
         func_01ff9218(self, data_0211d6a8, &v);
-        self->f208 = func_020b6140(v, 0xa4);
+        self->f208 = Unit_GetDataProperty(v, 0xa4);
         return 2;
     case 86:
         func_01ff9218(self, data_0211d6ac, &v);
-        self->f208 = func_020b6140(v, 0xa5);
+        self->f208 = Unit_GetDataProperty(v, 0xa5);
         return 2;
     case 87:
         func_01ff9218(self, data_0211d6b0, &v);
-        self->f208 = func_020b6140(v, 0xa6);
+        self->f208 = Unit_GetDataProperty(v, 0xa6);
         return 2;
     case 88:
         func_01ff9218(self, data_0211d6b4, &v);
-        self->f208 = func_020b6140(v, 0xa7);
+        self->f208 = Unit_GetDataProperty(v, 0xa7);
         return 2;
     case 89:
         func_01ff9218(self, data_0211d6b8, &v);
-        self->f208 = func_020b6140(v, 0xa8);
+        self->f208 = Unit_GetDataProperty(v, 0xa8);
         return 2;
     case 90:
         func_01ff9218(self, data_0211d6bc, &v);
-        self->f208 = func_020b6140(v, 0xa9);
+        self->f208 = Unit_GetDataProperty(v, 0xa9);
         return 2;
     case 91:
         func_01ff9218(self, data_0211d6c0, &v);
-        self->f208 = func_020b6140(v, 0xaa);
+        self->f208 = Unit_GetDataProperty(v, 0xaa);
         return 2;
     case 92:
         func_01ff9218(self, data_0211d6c4, &v);
-        self->f208 = func_020b6140(v, 0xab);
+        self->f208 = Unit_GetDataProperty(v, 0xab);
         return 2;
     case 93:
         func_01ff9218(self, data_0211d6c8, &v);
-        self->f208 = func_020b6140(v, 0xac);
+        self->f208 = Unit_GetDataProperty(v, 0xac);
         return 2;
     case 94:
         func_01ff9218(self, data_0211d6cc, &v);
-        self->f208 = func_020b6140(v, 0xad);
+        self->f208 = Unit_GetDataProperty(v, 0xad);
         return 2;
     case 95:
         func_01ff9218(self, data_0211d6d0, &v);
-        self->f208 = func_020b6140(v, 0xae);
+        self->f208 = Unit_GetDataProperty(v, 0xae);
         return 2;
     case 96:
         func_01ff9218(self, data_0211d6d4, &v);
-        self->f208 = func_020b6140(v, 0xaf);
+        self->f208 = Unit_GetDataProperty(v, 0xaf);
         return 2;
     case 97:
         func_01ff9218(self, data_0211d6d8, &v);
-        self->f208 = func_020b6140(v, 0xb0);
+        self->f208 = Unit_GetDataProperty(v, 0xb0);
         return 2;
     case 98:
         func_01ff9218(self, data_0211d6dc, &v);
-        self->f208 = func_020b6140(v, 0xb1);
+        self->f208 = Unit_GetDataProperty(v, 0xb1);
         return 2;
     case 99:
         func_01ff9218(self, data_0211d6e0, &v);
-        self->f208 = func_020b6140(v, 0xb2);
+        self->f208 = Unit_GetDataProperty(v, 0xb2);
         return 2;
     default:
         return func_020cbad8(self, id);

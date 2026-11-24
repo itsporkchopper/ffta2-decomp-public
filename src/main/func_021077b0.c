@@ -16,7 +16,7 @@ typedef struct { u8 pad[0xa0c]; u16 **fa0c; } G;
 typedef struct { u32 f0; u32 f4; G *f8; } H;
 
 extern H data_02132410;
-extern u32 func_020b1888(void *, u32);
+extern u32 UiElement_FindById(void *, u32);
 extern void func_0210ad1c(u32, u32 *, u32, void *, u32);
 
 void func_021077b0(S *self)
@@ -25,10 +25,10 @@ void func_021077b0(S *self)
     u32 r2;
     if (((Fl *)&self->f84)->b0 == 0) return;
     self->f84 &= ~1;
-    p[0] = func_020b1888(self->f24, 0xa);
-    p[1] = func_020b1888(self->f24, 0xb);
-    p[2] = func_020b1888(self->f24, 0xc);
-    p[3] = func_020b1888(self->f24, 0xd);
+    p[0] = UiElement_FindById(self->f24, 0xa);
+    p[1] = UiElement_FindById(self->f24, 0xb);
+    p[2] = UiElement_FindById(self->f24, 0xc);
+    p[3] = UiElement_FindById(self->f24, 0xd);
     if (data_02132410.f8 != 0) {
         r2 = *(u16 *)data_02132410.f8->fa0c;
     } else {

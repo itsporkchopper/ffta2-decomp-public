@@ -8,13 +8,13 @@ extern u8 data_ov007_02142868[];
 extern u8 data_ov007_02142870[];
 extern u32 func_020f513c(u32 a);
 extern u8 *func_020cb288(u32 a);
-extern Ent *func_020b1888(u8 *p, u32 n);
+extern Ent *UiElement_FindById(u8 *p, u32 n);
 extern void func_020b020c(Ent *e, u32 a, u32 b);
 extern void func_020afb64(Ent *e, u32 a);
 extern void func_020afc78(Ent *e, u32 a, u32 b);
 extern u32 func_ov007_0213e2a4(u32 a);
 extern void func_020b0b90(Ent *e, u32 a);
-extern void func_020b0b7c(Ent *e, u32 a);
+extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
 extern void func_020f5ad4(u32 a, u8 *b, u32 c);
 extern void func_020b37c4(u32 a, s32 b, u32 c, u32 d);
 
@@ -39,29 +39,29 @@ void func_ov007_0213f250(u8 *p, u32 id)
         a6 = func_020f513c(id);
     }
     r5 = (u32)func_020cb288(id);
-    e = func_020b1888(p + 0x24, 0xf);
+    e = UiElement_FindById(p + 0x24, 0xf);
     e->f = on;
     if (on) {
         func_020b020c(e, (u16)(id + 0x1770), 0);
     }
-    e = func_020b1888(p + 0x24, 0x14);
+    e = UiElement_FindById(p + 0x24, 0x14);
     e->f = on;
-    e2 = func_020b1888(p + 0x24, 0x11);
+    e2 = UiElement_FindById(p + 0x24, 0x11);
     func_020afb64(e2, (u8)on);
     if (on) {
         func_020afc78(e2, 0, ((u8 *)r5)[2]);
     }
-    e2 = func_020b1888(p + 0x24, 0x10);
+    e2 = UiElement_FindById(p + 0x24, 0x10);
     r5 = func_ov007_0213e2a4(id);
     on = (r5 == 0) ? 0 : (on = 0, 1);
     e2->f = on;
     if (on) {
         func_020b0b90(e2, data_ov007_02142868[(u32)r5]);
-        func_020b0b7c(e2, data_ov007_02142870[(u32)r5]);
+        UiImage_SetPaletteIndex(e2, data_ov007_02142870[(u32)r5]);
     }
-    e = func_020b1888(p + 0x24, 0x19);
+    e = UiElement_FindById(p + 0x24, 0x19);
     e->f = (on && a6 != 0);
-    e = func_020b1888(p + 0x24, 9);
+    e = UiElement_FindById(p + 0x24, 9);
     e->f = 0;
     p[0x86] = 0;
     if (on) {

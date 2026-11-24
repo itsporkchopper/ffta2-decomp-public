@@ -28,7 +28,7 @@ typedef struct Out {
     s32 b;
 } Out;
 
-extern Part *func_020b1888(void *p, s32 n);
+extern Part *UiElement_FindById(void *p, s32 n);
 
 void func_020dedb8(Obj *o, Out *out)
 {
@@ -36,8 +36,8 @@ void func_020dedb8(Obj *o, Out *out)
     Part *b;
 
     if (o == 0) return;
-    a = func_020b1888(o->f24, 0);
-    b = func_020b1888(o->f24, 1);
+    a = UiElement_FindById(o->f24, 0);
+    b = UiElement_FindById(o->f24, 1);
     if (out == 0) return;
     if (o->f86 != 0) {
         out->x = o->f1c + b->fc;

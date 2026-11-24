@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_0206dfac(s32 a, s16 *b);
-extern s32 func_020b4e18(s32 a, s32 b);
+extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void func_0206edd0(s32 a, s16 *b, s32 c);
 
 void func_0206ee28(s32 a, s32 b)
@@ -9,5 +9,5 @@ void func_0206ee28(s32 a, s32 b)
     func_0206dfac(a, v);
     v[1] -= 0x20;
     if (b == 3) v[1] -= 0x20;
-    func_0206edd0(b, v, (u8)func_020b4e18(a, 2));
+    func_0206edd0(b, v, (u8)Unit_GetProperty(a, 2));
 }

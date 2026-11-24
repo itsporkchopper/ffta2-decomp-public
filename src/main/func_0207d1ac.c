@@ -7,7 +7,7 @@ extern s32 func_0207d16c(u32 a);
 extern void func_0207d114(L *l, N *n);
 extern N *Mem_AllocHeap5Tail(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_020b4e18(u32 a, u32 k);
+extern u32 Unit_GetProperty(u32 a, u32 k);
 extern u32 func_02021cdc(u32 a);
 extern N *List_Append(N *head, N *n);
 
@@ -25,6 +25,6 @@ cond:
     if (n != 0) goto body;
     m = Mem_AllocHeap5Tail(0x14);
     MI_CpuFill8(m, 0, 0x14);
-    m->f10 = func_02021cdc((u8)func_020b4e18(a, 2));
+    m->f10 = func_02021cdc((u8)Unit_GetProperty(a, 2));
     l->f4 = List_Append(l->f4, m);
 }

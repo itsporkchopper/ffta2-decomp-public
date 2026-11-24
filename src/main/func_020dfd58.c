@@ -2,7 +2,7 @@
 
 extern s32 data_02131644[];
 extern s32 func_020dfd94(void);
-extern void func_020b2658(s32 p);
+extern void UiObj_HideTree(s32 p);
 
 void func_020dfd58(void)
 {
@@ -13,5 +13,5 @@ void func_020dfd58(void)
     if (r != 0 && r != 5 && r != 6) goto go;
     return;
 go:
-    func_020b2658(data_02131644[10]);
+    UiObj_HideTree(data_02131644[10]);
 }

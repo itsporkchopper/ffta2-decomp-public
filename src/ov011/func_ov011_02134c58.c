@@ -35,10 +35,10 @@ typedef struct {
 } Self;
 
 extern s32 func_02085414(void *, s32);
-extern u8 *func_020b1888(void *, s32);
+extern u8 *UiElement_FindById(void *, s32);
 extern s32 func_020afaa0(void);
 extern s32 func_020e0ea0(s32);
-extern void func_020b278c(void *, s16, s16, u16, u16);
+extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void func_020b4c84(void *, void *, s32, s32);
 
 #pragma opt_strength_reduction off
@@ -86,7 +86,7 @@ cond:
     }
     {
         O *p = self->o ? self->o->p7c : 0;
-        q = *(s32 **)(func_020b1888(p->x24, idx) + 4);
+        q = *(s32 **)(UiElement_FindById(p->x24, idx) + 4);
     }
     {
         s32 t = func_020afaa0();
@@ -97,7 +97,7 @@ cond:
     }
     {
         s32 t = func_020e0ea0(0);
-        func_020b278c(self, (s16)(0x100 - x), (s16)(t - h22 - 1), self->h20, h22);
+        UiObj_SetRect(self, (s16)(0x100 - x), (s16)(t - h22 - 1), self->h20, h22);
     }
     func_020b4c84(self->o, self->x88, 0xffff, 0);
 }

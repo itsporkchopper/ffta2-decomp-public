@@ -76,8 +76,8 @@ extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *func_ov007_02135614(void);
 extern void *func_020b1084(void *a, void *b, u32 c, void *d);
-extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
-extern u32 *func_020b1888(void *, u32);
+extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
+extern u32 *UiElement_FindById(void *, u32);
 extern void func_020afb64(void *, u32);
 extern void func_ov007_0213b2e4(void *, void *);
 extern u8 func_ov007_02136894(u32, void *, void *, u32);
@@ -88,23 +88,23 @@ extern void func_020e0efc(u32, u32, u32);
 extern void func_020e0ac0(u32, u32, u32, u32);
 extern void func_ov007_0213b340(void *);
 extern void func_020b2574(void *, void *);
-extern void func_020b25c8(void *);
+extern void UiObj_ShowTree(void *);
 extern u32 func_ov007_021355f0(void);
 extern u32 func_ov007_021397cc(u32, u32, u32);
 extern void func_ov007_0213af90(void *, u32);
-extern void func_020ca9bc(void *);
+extern void HitRects_Register(void *);
 extern void func_ov007_02139808(void *, u32);
-extern void func_020b2658(void *);
+extern void UiObj_HideTree(void *);
 extern void func_020afd68(void *);
 extern void func_ov007_0213afc8(void *);
 extern void func_020b3be0(void *, u32, u32, u32);
-extern void func_020caa18(void *);
+extern void HitRects_Unregister(void *);
 extern void func_ov007_0213dda4(void *);
 extern void func_020a2ae8(u32);
 extern void func_020e0b90(u32);
-extern void func_020b1fdc(void *);
+extern void UiObj_Destroy(void *);
 extern void func_ov007_0213de9c(void *);
-extern void func_020e50b8(void *);
+extern void ResourceLoad_RequestDestroy(void *);
 extern u32 Stub_ReturnZero(void *, u32);
 
 static inline void fr(void *p) { if (p != 0) Mem_Free(p); }
@@ -151,13 +151,13 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         }
         if (o == 0) c = 0;
         else c = func_020b1084((u8 *)o + 0x24, v, 2, o);
-        func_020b278c(o, c->f4, c->f6, c->f8, c->fa);
-        func_020b1888((u8 *)o + 0x24, 0x15)[2] &= ~0x400000;
+        UiObj_SetRect(o, c->f4, c->f6, c->f8, c->fa);
+        UiElement_FindById((u8 *)o + 0x24, 0x15)[2] &= ~0x400000;
         i = 0;
         goto lc;
     lb1:
         {
-            void *r = func_020b1888((u8 *)o + 0x24, lh[i]);
+            void *r = UiElement_FindById((u8 *)o + 0x24, lh[i]);
             u32 fl = 0;
             if (d->f0 == 0) {
                 fl = 0;
@@ -227,7 +227,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         func_ov007_0213b340(o);
         *(Arr *)arr = *(Arr *)data_ov007_021426dc;
         func_020b2574(o, arr);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     }
     case 3:
@@ -243,7 +243,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         break;
     case 5:
         if (o->f84 == 1) {
-            func_020ca9bc((u8 *)o + 0x8c);
+            HitRects_Register((u8 *)o + 0x8c);
         }
         o->f80_0 = 1;
         break;
@@ -258,7 +258,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         }
         func_ov007_02139808(o, v);
         if (o->f80_1) {
-            func_020b2658(o);
+            UiObj_HideTree(o);
             o->f80_1 = 0;
         }
         break;
@@ -266,7 +266,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
     case 10:
         if (data_ov007_02142970[0] != 2 && o->f3f0 != 0) {
             Q *q = (Q *)o->f3f0;
-            func_020afd68(func_020b1888((q ? q->f7c : 0) + 0x24, 0));
+            func_020afd68(UiElement_FindById((q ? q->f7c : 0) + 0x24, 0));
         }
         break;
     case 12:
@@ -313,7 +313,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         }
         break;
     case 4:
-        func_020caa18((u8 *)o + 0x8c);
+        HitRects_Unregister((u8 *)o + 0x8c);
         if (o->f3fc != 0) {
             func_ov007_0213dda4(o->f3fc);
         }
@@ -327,7 +327,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         func_020e0efc(2, 0, 0xad);
         o->f80_3 = 1;
         if (o->f80_4) {
-            func_020b1fdc(o);
+            UiObj_Destroy(o);
         }
         break;
     case 2:
@@ -336,7 +336,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             o->f3fc = 0;
         }
         if (o->f400 != 0) {
-            func_020e50b8(o->f400);
+            ResourceLoad_RequestDestroy(o->f400);
             o->f400 = 0;
         }
         if (o->f2e8 != 0) {

@@ -32,13 +32,13 @@ typedef struct {
     E *e218;
 } Self;
 
-extern void *func_ov011_021345dc(Self *);
+extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void func_ov011_02134aec(Self *);
 extern void func_ov011_02134b1c(Self *, s32, s32);
 extern s32 func_ov011_021346bc(Self *, s32);
 extern s32 func_ov011_02135ba8(Self *);
 extern s32 func_0208ac10(void);
-extern P *func_020b1888(void *, s32);
+extern P *UiElement_FindById(void *, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern s32 func_021121d0(void);
 extern void func_021114e8(u16);
@@ -51,13 +51,13 @@ s32 func_ov011_02135e6c(Self *self) {
     E *e;
     s32 j;
     u16 h;
-    func_ov011_021345dc(self);
+    PartyMenu_GetSelectedEntry(self);
     func_ov011_02134aec(self);
     func_ov011_02134b1c(self, 5, 0x23c1);
     func_ov011_021346bc(self, 0x2e4);
     n = func_ov011_02135ba8(self);
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
-        P *p = func_020b1888((u8 *)self + 0x24, 0xe);
+        P *p = UiElement_FindById((u8 *)self + 0x24, 0xe);
         p->w8 |= 0x40000000;
     }
     e = self->e218;

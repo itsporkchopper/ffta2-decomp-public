@@ -13,10 +13,10 @@ typedef struct {
     s8 cur;
 } Self;
 
-extern u32 func_020b4e18(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
 
 static inline BOOL chk(u32 r, s32 n, u32 m) {
-    return (func_020b4e18(r, n) & m) != 0;
+    return (Unit_GetProperty(r, n) & m) != 0;
 }
 
 BOOL func_ov011_0213e868(Self *self, s32 flag) {

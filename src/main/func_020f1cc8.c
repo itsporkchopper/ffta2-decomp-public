@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x24]; u8 lo : 4; u8 f4 : 1; } F;
 extern void MI_CpuFill8(void *dst, u32 v, u32 n);
 extern E *func_020f1234(u32 a, s32 *n);
 extern s32 func_020f1c18(u32 id, u32 sel);
-extern F *func_020cb3bc(u32 id);
+extern F *ItemData_GetRecord(u32 id);
 s32 func_020f1cc8(s32 cnt, u16 *out, u32 sel)
 {
     s32 n;
@@ -21,7 +21,7 @@ body:
         if (p->n > p->a) {
             if (k == cnt) goto end;
             if (func_020f1c18(p->id, sel) != 0) {
-                if (func_020cb3bc(p->id)->f4 != 0) {
+                if (ItemData_GetRecord(p->id)->f4 != 0) {
                     if (out != 0) out[k] = p->id;
                     k++;
                 }

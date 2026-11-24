@@ -21,18 +21,18 @@ typedef struct {
 } Rec;
 
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 func_020b4e18(void *w, s32 k);
+extern u32 Unit_GetProperty(void *w, s32 k);
 extern u16 func_020b6f68(s32 n, void *out, void *w, Fl *f);
-extern Rec *func_020cb068(s32 id);
+extern Rec *AbilityData_GetRecord(s32 id);
 
 static inline BOOL isz(void *r)
 {
-    return func_020b4e18(r, 6) == 0;
+    return Unit_GetProperty(r, 6) == 0;
 }
 
 static inline BOOL c20(void *w)
 {
-    return (func_020b4e18(w, 8) & 0x20) != 0;
+    return (Unit_GetProperty(w, 8) & 0x20) != 0;
 }
 
 s32 func_020b7504(s32 n, E *out, void *w, Fl *f)
@@ -63,7 +63,7 @@ s32 func_020b7504(s32 n, E *out, void *w, Fl *f)
     i = 0;
     goto icond;
 ibody:
-    rec = func_020cb068(tmp[(u32)i].h0);
+    rec = AbilityData_GetRecord(tmp[(u32)i].h0);
     if (f->mid == 1) {
         if (!rec->b8) goto next;
         found = 0;

@@ -1,12 +1,12 @@
 #pragma opt_lifetimes off
 #include "types.h"
 
-extern s32 func_020b4e18(void *o, s32 n);
+extern s32 Unit_GetProperty(void *o, s32 n);
 extern u8 *func_020bd280(void);
 extern s32 _s32_div_f(s32 a, s32 b);
 
-static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
-static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
+static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
+static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
 
 u8 func_020b8c88(u32 flags)
 {
@@ -25,7 +25,7 @@ body:
 
         if (!z6(p)) {
             if (!t20(p)) {
-                sum += func_020b4e18(p, 0xe);
+                sum += Unit_GetProperty(p, 0xe);
                 cnt++;
             }
         }

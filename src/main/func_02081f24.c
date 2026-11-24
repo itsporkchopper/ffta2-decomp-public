@@ -11,7 +11,7 @@ typedef struct { u8 b0; u8 b1; u8 b2; u8 pr[0x15]; O o; } W;
 extern void func_02049b38(s32, s32);
 extern N *func_0207b998(void *);
 extern N *func_0207b9a0(void *, N *);
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern void func_0206e018(void *, void *, void *);
 extern void func_020fa810(s32);
 extern s32 func_02022f10(void);
@@ -48,7 +48,7 @@ void func_02081f24(u8 *s, void *list, T *t)
     n = func_0207b998(list);
     goto c0;
 b0:
-    w.b2 = func_020b4e18(n->f10, 2);
+    w.b2 = Unit_GetProperty(n->f10, 2);
     func_0206e018(n->f10, &w.b1, &w.b0);
     func_020fa810((u8)n->f18);
     h = func_020242f0(func_02022f10(), 1);

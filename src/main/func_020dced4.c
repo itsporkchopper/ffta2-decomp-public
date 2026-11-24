@@ -16,7 +16,7 @@ typedef struct { u32 pad[11]; void *f2c; } G1;
 extern G1 data_02131644;
 
 extern void *func_020e501c(const void *a, s32 b, void *c);
-extern void func_020e50b8(void *p);
+extern void ResourceLoad_RequestDestroy(void *p);
 extern void func_020e52fc(void *o);
 extern void func_020e55f8(void *o);
 extern void func_020dcd3c(void *o);
@@ -43,7 +43,7 @@ u32 func_020dced4(O *o, Msg *m)
         break;
     case 2:
         if (o->f1ac != 0) {
-            func_020e50b8(o->f1ac);
+            ResourceLoad_RequestDestroy(o->f1ac);
             o->f1ac = 0;
         }
         data_02131644.f2c = 0;

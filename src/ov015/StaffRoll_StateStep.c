@@ -3,13 +3,13 @@
 typedef struct { u8 pad[0xb0]; s32 f; } O;
 typedef struct { O *a; u32 b; u32 c; u32 d; } G;
 typedef struct { u8 pad[8]; s32 state; } Self;
-extern G data_ov015_02133680;
+extern G gStaffRoll;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020210b4(s32 a);
 extern void func_020a0e74(s32 a);
 extern void func_020838e4(s32 a);
 extern void func_02088410(s32 a);
-extern void func_ov015_02132fc0(void);
+extern void StaffRoll_LoadResources(void);
 extern void func_020a2a64(s32 a);
 extern s32 func_020885bc(void);
 extern void func_02026454(void);
@@ -31,7 +31,7 @@ extern void func_020a152c(void);
 
 void StaffRoll_StateStep(Self *self)
 {
-    G *g = &data_ov015_02133680;
+    G *g = &gStaffRoll;
     switch (self->state) {
     case 3:
         MI_CpuFill8(g, 0, 0x10);
@@ -39,7 +39,7 @@ void StaffRoll_StateStep(Self *self)
         func_020a0e74(10);
         func_020838e4(10);
         func_02088410(10);
-        func_ov015_02132fc0();
+        StaffRoll_LoadResources();
         func_020a2a64(7);
         self->state = 4;
         break;

@@ -13,8 +13,8 @@ typedef struct Obj {
     s32 f9c;
 } Obj;
 
-extern void func_020b274c(Obj *o, s32 a);
-extern void func_020b2658(Obj *o);
+extern void UiObj_SetVisible(Obj *o, s32 a);
+extern void UiObj_HideTree(Obj *o);
 extern void func_020dd6b4(Obj *o);
 
 void func_020de188(Obj *o, s32 flag)
@@ -23,11 +23,11 @@ void func_020de188(Obj *o, s32 flag)
     if (o->f98_7 != 0) return;
     o->f9c = 0;
     if (flag != 0) {
-        func_020b274c(o, 0);
-        func_020b2658(o);
+        UiObj_SetVisible(o, 0);
+        UiObj_HideTree(o);
         func_020dd6b4(o);
         o->f98_7 = 1;
         return;
     }
-    func_020b2658(o);
+    UiObj_HideTree(o);
 }

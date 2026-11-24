@@ -1,12 +1,12 @@
 #include "types.h"
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211de50[];
-extern s32 func_020b5424(s32, s32);
+extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_02042924(s32, s32, s32);
 s32 func_020da014(u8 *s)
 {
     s32 b, c, a;
     func_01ff9218(s, data_0211de50, &a, &b, &c);
-    *(s32 *)(s + 0x208) = func_02042924((s16)b, (s16)c, func_020b5424(a, 0x45));
+    *(s32 *)(s + 0x208) = func_02042924((s16)b, (s16)c, Unit_GetBattleSlotProperty(a, 0x45));
     return 2;
 }

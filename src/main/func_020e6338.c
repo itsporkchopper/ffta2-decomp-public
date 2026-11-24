@@ -1,6 +1,6 @@
 #include "types.h"
 extern void *func_020e33bc(void *a, void *b);
-extern void *func_020b1cfc(s32 a, s32 b, void *c, void *d);
+extern void *UiObj_Create(s32 a, s32 b, void *c, void *d);
 extern void func_020e34a4(void);
 void *func_020e6338(void *a, void *b)
 {
@@ -11,5 +11,5 @@ void *func_020e6338(void *a, void *b)
     }
     s.a = a;
     s.b = b;
-    return func_020b1cfc(0, 0xcc, func_020e34a4, &s);
+    return UiObj_Create(0, 0xcc, func_020e34a4, &s);
 }

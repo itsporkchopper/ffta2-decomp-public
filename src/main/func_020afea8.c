@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x10]; u8 f10; u8 f11; u8 f12; s8 f13; u8 pad2[8]; u32 f1c; u32 f1c_b : 32; } Dd;
 typedef struct { u8 pad[0x10]; u8 f10; u8 f11; u8 f12; s8 f13; u8 pad2[8]; u32 f1c_0 : 1; u32 f1c_1 : 1; } Cx;
 typedef struct { u32 pad0; Cx *x; u8 pad[0xc]; u16 f14; u16 f16; s32 f18; u32 f1c; u32 f20; u16 f24; u8 f26; } O;
-extern s32 func_020a1768(u32, u32);
+extern s32 Heap_AllocById(u32, u32);
 void func_020afea8(O *o)
 {
     Cx *x = o->x;
@@ -14,7 +14,7 @@ void func_020afea8(O *o)
     if (v == 0) {
         r = -1;
     } else {
-        r = func_020a1768(1, v);
+        r = Heap_AllocById(1, v);
     }
     o->f18 = r;
     o->f16 = 0;

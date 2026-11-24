@@ -52,7 +52,7 @@ extern void func_02001eec(void *src, void *dst);
 extern void func_0203c118(void);
 extern void G3_LoadMtx44(void);
 extern void func_020b2d28(O *o, Out *out);
-extern s32 func_020b2800(O *o, V3 *v);
+extern s32 UiObj_CallHandler(O *o, V3 *v);
 extern void func_020b13b4(void *a, B *b, s32 x, s32 y, s32 z);
 
 static inline void trans(s32 x, s32 y, s32 z)
@@ -110,14 +110,14 @@ B *func_020b2dc0(O *o, B *p)
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
     G3_MultMtx43(&data_02130f58);
-    func_020b2800(o, &va);
+    UiObj_CallHandler(o, &va);
     if (o->f40) {
         o->f36 = 0;
         func_020b13b4(o->f24, o->f44, 0, 0, o->f64);
     }
     o->f44->f38 += 1;
     o->f44->f34 -= 100;
-    func_020b2800(o, &vb);
+    UiObj_CallHandler(o, &vb);
     *(vu32 *)0x4000448 = 1;
     o->f44->f38 += 1;
     o->f44->f34 -= 100;

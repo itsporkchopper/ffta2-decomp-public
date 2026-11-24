@@ -13,12 +13,12 @@ typedef struct {
 
 extern s32 func_ov013_021361cc(void);
 extern void DC_InvalidateRange(void *p, u32 n);
-extern G data_ov013_0213f5c0;
+extern G gWirelessDriverState;
 
 s32 func_ov013_021361e8(void)
 {
     s32 r = func_ov013_021361cc();
     if (r != 0) return r;
-    DC_InvalidateRange(data_ov013_0213f5c0.p->f4, 2);
-    return (*data_ov013_0213f5c0.p->f4 <= 1) ? 3 : 0;
+    DC_InvalidateRange(gWirelessDriverState.p->f4, 2);
+    return (*gWirelessDriverState.p->f4 <= 1) ? 3 : 0;
 }

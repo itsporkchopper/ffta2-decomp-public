@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 *gWorldMap;
-extern s32 func_020d0c50(u32 a);
+extern s32 SaveData_GetByteVariable(u32 a);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -23,7 +23,7 @@ b2:
     j = 0xaa;
     goto c3;
 b3:
-    t = func_020d0c50((u16)j);
+    t = SaveData_GetByteVariable((u16)j);
     if (t == i) {
         u8 *c = gWorldMap + 0x888a;
         (*(u8 (*)[1])(c + i))[0]++;

@@ -54,7 +54,7 @@ typedef struct {
 
 typedef struct { u8 pad[8]; s32 idx; } Msg;
 
-extern void *func_ov011_021345dc(void *);
+extern void *PartyMenu_GetSelectedEntry(void *);
 extern void func_020a2b54(s32);
 extern void func_020a2ae8(s32);
 extern void func_020f1f18(void *, void *);
@@ -78,7 +78,7 @@ s32 func_ov011_02139740(Obj *o, Msg *m)
     bank = &st->banks[st->bank];
     slot = bank->order[m->idx];
     e = &bank->s[slot];
-    r0 = func_ov011_021345dc(o);
+    r0 = PartyMenu_GetSelectedEntry(o);
 
     if (o->sub != 0) {
         o->sub->b9 = -1;

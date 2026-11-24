@@ -5,12 +5,12 @@ typedef struct {
     s32 w140;
 } G;
 
-extern G *data_ov010_021357a0;
+extern G *gTitle;
 
 void func_ov010_02134a18(void)
 {
-    data_ov010_021357a0->w140++;
-    if (data_ov010_021357a0->w140 >= 0x1824) {
-        data_ov010_021357a0->w140 = 0x1824;
+    gTitle->w140++;
+    if (gTitle->w140 >= 0x1824) {
+        gTitle->w140 = 0x1824;
     }
 }

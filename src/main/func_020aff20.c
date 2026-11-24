@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x14]; u16 f14; u16 f16; s32 f18; u32 f1c; u32 f20; u8 pad2[3]; u8 f27; } O;
-extern void func_020a18a4(u32, s32 *);
+extern void Heap_FreeById(u32, s32 *);
 void func_020aff20(O *o)
 {
     if (o->f18 != -1) {
@@ -9,7 +9,7 @@ void func_020aff20(O *o)
             if (o->f16 != 0) {
                 k = 8;
             }
-            func_020a18a4(k, &o->f18);
+            Heap_FreeById(k, &o->f18);
         }
         o->f18 = -1;
     }

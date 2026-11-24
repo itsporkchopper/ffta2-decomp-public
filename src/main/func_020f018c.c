@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 extern void func_0202ba84();
-extern void func_ov000_01fff638(void *, u32);
+extern void Curve_RelocateVectorTables(void *, u32);
 extern void func_ov000_01fff9fc(void *, u32);
 extern void func_ov000_01ffee54(void *, u32);
 extern void func_ov000_01fffa38(void *, u32);
@@ -10,7 +10,7 @@ u8 *func_020f018c(u8 *a, u32 b)
 {
     s32 i;
     func_0202ba84();
-    func_ov000_01fff638(a + 0x50, b);
+    Curve_RelocateVectorTables(a + 0x50, b);
     func_ov000_01fff9fc(a + 0x84, b);
     func_ov000_01ffee54(a + 0xc8, b);
     i = 0;

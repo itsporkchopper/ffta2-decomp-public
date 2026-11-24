@@ -4,7 +4,7 @@
 
 typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
 
-extern B *func_020b1888(void *p, u32 i);
+extern B *UiElement_FindById(void *p, u32 i);
 extern u8 *func_020cb288(u32 id);
 extern u32 func_020f513c(u32 id);
 extern void func_020b020c(B *b, u32 id, u32 z);
@@ -30,11 +30,11 @@ u32 func_ov007_0213721c(u8 *p, void *l, u32 unused, u32 idx)
     if (info == 0) {
         return 0;
     }
-    b = func_020b1888(l, 4);
+    b = UiElement_FindById(l, 4);
     b->f = func_020f513c(id) != 0;
-    b = func_020b1888(l, 5);
+    b = UiElement_FindById(l, 5);
     func_020b020c(b, (u16)(id + 0x1770), 0);
-    b = func_020b1888(l, 7);
+    b = UiElement_FindById(l, 7);
     func_020afc78(b, 0, info[2]);
     if (func_020f4f08(id) == 2) {
         v = info[0x10];
@@ -42,20 +42,20 @@ u32 func_ov007_0213721c(u8 *p, void *l, u32 unused, u32 idx)
         v = func_020f4f30(id);
     }
     if (v != 0) {
-        b = func_020b1888(l, 0xa);
+        b = UiElement_FindById(l, 0xa);
         func_020afc78(b, 0, v);
     } else {
         i = 0;
         goto cond;
 body:
-        b = func_020b1888(l, data_ov007_0214276c[i]);
+        b = UiElement_FindById(l, data_ov007_0214276c[i]);
         func_020b0b90(b, 0x23);
         i++;
 cond:
         if ((u32)i < 3) goto body;
     }
     v = 0;
-    b = func_020b1888(l, 6);
+    b = UiElement_FindById(l, 6);
     b->f = v;
     switch (p[0x88]) {
     case 1:
@@ -63,13 +63,13 @@ cond:
     case 3:
     case 6:
         v = func_020f4f40(id, data_ov007_02142970[1]);
-        b = func_020b1888(l, 0xe);
+        b = UiElement_FindById(l, 0xe);
         func_020afc78(b, 0, v);
         break;
     case 4:
     case 5:
         if (func_ov007_021364c0(id) != 0) {
-            b = func_020b1888(l, 0x13);
+            b = UiElement_FindById(l, 0x13);
             b->f = 1;
             func_020b0b90(b, 8);
             if (func_020f5268(id) != 0) {

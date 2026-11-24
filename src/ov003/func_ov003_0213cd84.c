@@ -6,7 +6,7 @@ extern St *gWorldMap;
 extern u32 func_ov003_0213c4d0(s32 x);
 extern u32 func_ov003_0213c4e0(s32 x);
 extern BOOL func_ov003_0213c418(s32 a, s32 b);
-extern void func_ov003_02132fc0(s32 x);
+extern void WorldMap_PlaySound(s32 x);
 extern void func_ov003_0213ca88(void);
 extern void func_0201de00(void *fn, void *p, s32 sz, s32 a, s32 b, s32 m, s32 off);
 
@@ -53,6 +53,6 @@ done:
         gWorldMap->idx = i;
     }
     if (gWorldMap->res != 0xffff) return 1;
-    func_ov003_02132fc0(0xa);
+    WorldMap_PlaySound(0xa);
     return 0;
 }

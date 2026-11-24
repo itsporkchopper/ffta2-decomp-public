@@ -10,9 +10,9 @@ extern void func_020e0b90(u32 a);
 extern void func_ov007_0213f03c(u8 *p, u32 v);
 extern void func_ov007_0213f050(u8 *p, u32 v);
 extern void func_020b2574(u8 *p, Tbl *t);
-extern void func_020b25c8(u8 *p);
-extern void func_020b1fdc(u8 *p);
-extern void func_020b2658(u8 *p);
+extern void UiObj_ShowTree(u8 *p);
+extern void UiObj_Destroy(u8 *p);
+extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
 
 s32 func_ov007_0213f09c(u8 *p, u32 *m)
@@ -29,7 +29,7 @@ s32 func_ov007_0213f09c(u8 *p, u32 *m)
         func_ov007_0213f050(p, a->b);
         t = data_ov007_021427b8;
         func_020b2574(p, &t);
-        func_020b25c8(p);
+        UiObj_ShowTree(p);
         break;
     }
     case 5:
@@ -37,13 +37,13 @@ s32 func_ov007_0213f09c(u8 *p, u32 *m)
         break;
     case 8:
         if (fl->f1) {
-            func_020b2658(p);
+            UiObj_HideTree(p);
             fl->f1 = 0;
             if (fl->f5) {
                 Fl *g = (Fl *)(p + 0x80);
                 g->f3 = 1;
                 if (g->f4) {
-                    func_020b1fdc(p);
+                    UiObj_Destroy(p);
                 }
             }
         }
@@ -54,7 +54,7 @@ s32 func_ov007_0213f09c(u8 *p, u32 *m)
     case 6:
         fl->f3 = 1;
         if (fl->f4) {
-            func_020b1fdc(p);
+            UiObj_Destroy(p);
         }
         break;
     default:

@@ -2,12 +2,12 @@
 extern u32 func_02094160(u32 a);
 extern void func_0206e018(u32 a, u8 *b, u8 *c);
 extern u32 func_02096a58(u32 a);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 func_020bd1bc(u32 a);
 extern u32 func_0209455c(u32 a, u32 b, u32 c);
 extern u32 func_020946c4(u32 a, u32 b);
 #pragma opt_lifetimes off
-static inline s32 z(u32 a) { return func_020b4e18(a, 6) == 0; }
+static inline s32 z(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 s32 func_0209e540(u8 *self, u8 *p) {
     u32 h;
     u32 a;
@@ -32,7 +32,7 @@ s32 func_0209e540(u8 *self, u8 *p) {
         a = (u8)func_02096a58(a);
         break;
     case 3:
-        t = (u8)func_020b4e18(h, 2);
+        t = (u8)Unit_GetProperty(h, 2);
         if (t != 0) a = func_020bd1bc((u8)(t - 1));
         break;
     }

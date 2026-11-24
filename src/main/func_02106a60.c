@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_020d0bf8(u32);
+extern s32 SaveData_GetFlag(u32);
 
 u32 func_02106a60(u8 *buf, u32 max)
 {
@@ -17,7 +17,7 @@ u32 func_02106a60(u8 *buf, u32 max)
     one = 1;
     goto cond;
 body:
-    ok = func_020d0bf8((u16)(i + 0x654)) ? one : zero;
+    ok = SaveData_GetFlag((u16)(i + 0x654)) ? one : zero;
     if (ok == 0) goto next;
     if (b != 0 && m != 0) b[n] = i;
     n = (n + 1) & 0xff;

@@ -14,7 +14,7 @@ typedef struct {
     u32 w620;
 } G;
 
-extern G *data_ov011_02143ca0;
+extern G *gPartyMenu;
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020f1aac(void);
@@ -35,6 +35,6 @@ G *func_ov011_0213f0b8(u32 a) {
     if (func_020f1aac() + func_020f1b68() == 0) {
         g->w620 |= 0x100;
     }
-    data_ov011_02143ca0 = g;
+    gPartyMenu = g;
     return g;
 }

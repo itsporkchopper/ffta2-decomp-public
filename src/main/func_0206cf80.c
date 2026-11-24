@@ -17,13 +17,13 @@ extern void func_02064058(void *, s32, s32);
 extern s32 func_0206ef30(void);
 extern void func_0206ed84(void);
 extern s32 func_020621f8(s32);
-extern s32 func_020b5980(s32, s32);
+extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_02063524(s32);
 extern void func_02082154(void *, s32, Vt *);
 extern void *func_02024904(void);
 extern void func_020496cc(void *, Vt *);
 extern void func_02024918(void *);
-extern u32 func_020b4e18(s32, s32);
+extern u32 Unit_GetProperty(s32, s32);
 extern void func_0208158c(s32, void *, u32, Vt *);
 extern void func_020249c8(void *);
 extern u32 func_020b82c8(s32, s32);
@@ -42,8 +42,8 @@ extern void func_02082388(void *, Vt *, s32, s32, s32);
 extern void func_020ad788(void);
 extern void func_020642b0(void *, s32, s32);
 extern void func_02062034(void);
-static inline BOOL c400(s32 p) { return (func_020b4e18(p, 8) & 0x400) != 0; }
-static inline BOOL c1(s32 p) { return (func_020b4e18(p, 8) & 1) != 0; }
+static inline BOOL c400(s32 p) { return (Unit_GetProperty(p, 8) & 0x400) != 0; }
+static inline BOOL c1(s32 p) { return (Unit_GetProperty(p, 8) & 1) != 0; }
 s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7, s32 p8, s32 p9)
 {
     u32 r4 = 1;
@@ -76,9 +76,9 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
         if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2) != 0) break;
         vt->f(1);
     }
-    if (func_020621f8(p2) != 0 || func_020b5980(p2, 2) != 0) {
+    if (func_020621f8(p2) != 0 || Unit_TestFlagSafe(p2, 2) != 0) {
         r6 = 0;
-        if (func_020b5980(p2, 2) != 0) r7 = 1; else r7 = r6;
+        if (Unit_TestFlagSafe(p2, 2) != 0) r7 = 1; else r7 = r6;
         if (p9 != 0 || func_02063524(p2) != 0) r7 |= 0x80;
         func_02082154(a0, 0, vt);
         r5 = 0;
@@ -96,12 +96,12 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
             func_0206c760(p2, 0x3b, (u16)func_020b82c8(0x3b, 3), 3);
             if (func_02063524(p2) != 0) func_02063574(p2);
         } else {
-            if (!c400(p2) && c1(p2) && func_020b5980(p2, 2) == 0) {
+            if (!c400(p2) && c1(p2) && Unit_TestFlagSafe(p2, 2) == 0) {
                 r6 = (u16)func_02070478(a0 + 0x6c + 0xc400, 4, 0x4007, data_0211c6c8, p2);
             }
             func_02070174((u8 *)Battle_GetContext() + 0x6c + 0xc400);
             if (r6 != 0) func_0206cea0(r6, q[1], q[0], vt);
-            if (func_020b5980(p2, 2) == 0 && !c400(p2)) {
+            if (Unit_TestFlagSafe(p2, 2) == 0 && !c400(p2)) {
                 func_020611b8((u8 *)Battle_GetContext() + 0x380 + 0xc000, 0, 0x18, 0, &p2, 1, 0x32);
                 if (func_020adbe4() != 0) {
                     func_020ad2dc(&p2, 1, 1);

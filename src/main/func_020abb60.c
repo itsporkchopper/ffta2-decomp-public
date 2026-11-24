@@ -26,7 +26,7 @@ extern void func_02101ea8(void *, s32);
 extern void *func_020bca88(void);
 extern void func_02061300(void *, s32, s32);
 extern s32 FX_DivS32(s32, s32);
-extern s32 func_020b4e18(s32, s32);
+extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_020a5da0(s32);
 extern void func_020a6c08(void *, s32);
 extern void func_020adb38(void);
@@ -194,11 +194,11 @@ b4:
         if (xx >= n) goto wd;
     st:
         e->id = data_02130c04[xx];
-        e->b2d = (func_020b4e18(e->id, 8) & 1) != 0; }
+        e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0; }
         break;
     case 1:
         e->id = buf[i];
-        e->b2d = (func_020b4e18(e->id, 8) & 1) != 0;
+        e->b2d = (Unit_GetProperty(e->id, 8) & 1) != 0;
         break;
     }
     if (func_020a5da0(e->id) == 0) {

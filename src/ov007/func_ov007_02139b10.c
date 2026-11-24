@@ -32,7 +32,7 @@ extern u8 data_ov007_02142632[];
 extern u8 data_ov007_02142662[];
 extern u8 data_ov007_02142692[];
 extern u32 func_020e524c(u32 a);
-extern Obj *func_020b1888(void *a, u32 b);
+extern Obj *UiElement_FindById(void *a, u32 b);
 extern void func_020b0c04(void *a, u32 b);
 extern void func_020b039c(void *a);
 extern void func_ov007_02139868(void *a, u32 b, void *c, void *d, u32 e);
@@ -59,7 +59,7 @@ void func_ov007_02139b10(S *a, u32 b) {
 B1:
     l.e[i].a = a->p3f8->e0[i].a;
     l.e[i].b = a->p3f8->e0[i].b;
-    func_020b0c04(func_020b1888((u8 *)a + 0x24, *(u16 *)(data_ov007_0214263a + i * 10)), r);
+    func_020b0c04(UiElement_FindById((u8 *)a + 0x24, *(u16 *)(data_ov007_0214263a + i * 10)), r);
     i++;
 C1:
     if (i < l.n) goto B1;
@@ -102,10 +102,10 @@ G3:
 F3:
     if (i < 4) goto G3;
     func_ov007_02139868(a, 2, data_ov007_02142692, &l, b);
-    o = func_020b1888((u8 *)a + 0x24, 0x3f);
+    o = UiElement_FindById((u8 *)a + 0x24, 0x3f);
     o->f8 &= ~0x400000;
     func_020b039c(o);
-    o = func_020b1888((u8 *)a + 0x24, 0x40);
+    o = UiElement_FindById((u8 *)a + 0x24, 0x40);
     o->f8 &= ~0x400000;
     func_020b039c(o);
 }

@@ -7,14 +7,14 @@ extern T data_ov012_021374dc;
 extern u16 data_ov012_021374d4[];
 extern u16 data_ov012_021374d8[];
 extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
-extern u8 *func_020b1888(u8 *, u32);
+extern u8 *UiElement_FindById(u8 *, u32);
 extern void func_020b020c(u8 *, u32, s32);
 extern void func_020afb64(u8 *, u8);
-extern void func_020b278c(O *, s32, s32, s32, s32);
+extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void func_020b2574(O *, T *);
-extern void func_020b25c8(O *);
-extern void func_020b2658(O *);
-extern void func_020b1fdc(O *);
+extern void UiObj_ShowTree(O *);
+extern void UiObj_HideTree(O *);
+extern void UiObj_Destroy(O *);
 extern s32 Stub_ReturnZero(O *, s32);
 
 s32 func_ov012_02134368(O *self, u32 *msg) {
@@ -27,19 +27,19 @@ s32 func_ov012_02134368(O *self, u32 *msg) {
         *((u8 *)self + 0x84) = msg[1];
         id = msg[2];
         x = self ? func_020b1084((u8 *)self + 0x24, id, 9, (u8 *)self) : 0;
-        func_020b020c(func_020b1888((u8 *)self + 0x24, 0), data_ov012_021374d4[*((u8 *)self + 0x84)], 0);
+        func_020b020c(UiElement_FindById((u8 *)self + 0x24, 0), data_ov012_021374d4[*((u8 *)self + 0x84)], 0);
         i = 0;
         goto cond;
     body:
-        func_020afb64(func_020b1888((u8 *)self + 0x24, data_ov012_021374d8[i]), *((u8 *)self + 0x84) == i);
+        func_020afb64(UiElement_FindById((u8 *)self + 0x24, data_ov012_021374d8[i]), *((u8 *)self + 0x84) == i);
         i++;
     cond:
         if (i < 2) goto body;
         *(u32 *)((u8 *)self + 0x80) = 0;
-        func_020b278c(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
+        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
         t = data_ov012_021374dc;
         func_020b2574(self, &t);
-        func_020b25c8(self);
+        UiObj_ShowTree(self);
         if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x4a38;
         break;
     }
@@ -48,13 +48,13 @@ s32 func_ov012_02134368(O *self, u32 *msg) {
         break;
     case 8:
         if (self->b1) {
-            func_020b2658(self);
+            UiObj_HideTree(self);
             self->b1 = 0;
         }
         break;
     case 6:
         self->b3 = 1;
-        if (self->b4) func_020b1fdc(self);
+        if (self->b4) UiObj_Destroy(self);
         break;
     default:
         return Stub_ReturnZero(self, 0);

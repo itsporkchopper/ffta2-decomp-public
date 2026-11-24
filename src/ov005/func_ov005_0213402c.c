@@ -21,14 +21,14 @@ typedef struct {
 } S;
 
 typedef struct { u8 cnt; u8 pad[3]; u32 arr[0x100]; u32 arr2[0x40]; } Z;
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 
 extern u8 *func_020e89a0(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
 extern void *func_02055ab0(void *, void *);
 extern s32 func_ov005_02133f18(void);
-extern s32 func_020d0bf8(u32);
+extern s32 SaveData_GetFlag(u32);
 extern void func_0205668c(void *, u32);
 extern void func_0205370c(void *);
 
@@ -40,7 +40,7 @@ void *func_ov005_0213402c(u32 a)
     void *h;
     s32 r;
 
-    g = data_ov005_02138dc0;
+    g = gAuctionSub;
     z = (Z *)(g + 0x484);
     func_020e89a0();
     MI_CpuFill8(&s, 0, 0x4c);
@@ -67,7 +67,7 @@ void *func_ov005_0213402c(u32 a)
     z->cnt = s.b1a;
     h = func_02055ab0(&s, z);
     r = func_ov005_02133f18();
-    if (func_020d0bf8(0x4a) == 0) {
+    if (SaveData_GetFlag(0x4a) == 0) {
         func_0205668c(h, 1);
         func_0205668c(h, 2);
     }

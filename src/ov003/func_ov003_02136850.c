@@ -74,15 +74,15 @@ extern const s8 data_ov003_0213ee2c[];
 extern const s8 data_ov003_0213ee44[];
 
 extern Cfg *func_020b1084(void *, s32, s32, void *);
-extern void func_020b278c(S *, s32, s32, u32, u32);
-extern B *func_020b1888(void *, s32);
+extern void UiObj_SetRect(S *, s32, s32, u32, u32);
+extern B *UiElement_FindById(void *, s32);
 extern void *func_020afe8c(void *, s32);
 extern s32 func_020afe10(void *);
 extern void func_020b0b68(void *, u32);
 extern void func_020b0bd0(void *, u32);
 extern s32 func_ov003_0213380c(s32);
 extern s32 func_020918b4(void);
-extern u8 func_020d0c50(u32);
+extern u8 SaveData_GetByteVariable(u32);
 extern s32 func_020cad30(s32);
 extern void func_020b286c(S *, float);
 extern s32 Stub_ReturnZero(S *, s32);
@@ -116,13 +116,13 @@ case1:
         }
         if (self != 0) self->f70 = 0x40000;
         if (self != 0) self->b6b = 1;
-        func_020b278c(self, q->s4, q->s6, q->h8, q->ha);
+        UiObj_SetRect(self, q->s4, q->s6, q->h8, q->ha);
         gWorldMap->f4 = q->h8 - 0x100;
         gWorldMap->f8 = q->ha - 0xc0;
         i = 1;
         goto c1;
     b1:
-        o = func_020b1888(&self->sub, data_ov003_0213ee44[i]);
+        o = UiElement_FindById(&self->sub, data_ov003_0213ee44[i]);
         gWorldMap->t83a0[i].x = o->h0c;
         gWorldMap->t83a0[i].y = o->h0e;
         gWorldMap->t83a0[i].z = o->h10;
@@ -160,7 +160,7 @@ case8:
         }
     }
     {
-        void *list = func_020b1888(&self->sub, 0);
+        void *list = UiElement_FindById(&self->sub, 0);
         i = 0;
         goto c2;
     b2:
@@ -205,11 +205,11 @@ c5:
 c4:
     if (k <= 0x14) goto b4;
     r8 = gWorldMap->mi;
-    if (func_020918b4() != 0 || func_020d0c50(0x14) == 1) r8 = -1;
+    if (func_020918b4() != 0 || SaveData_GetByteVariable(0x14) == 1) r8 = -1;
     i = 1;
     goto c7;
 b7:
-    o = func_020b1888(&self->sub, data_ov003_0213ee44[i]);
+    o = UiElement_FindById(&self->sub, data_ov003_0213ee44[i]);
     func_020b0b68(o, (i == r8) ? gWorldMap->bfc : gWorldMap->bfd);
     j = func_020cad30(i);
     o->fl = j;

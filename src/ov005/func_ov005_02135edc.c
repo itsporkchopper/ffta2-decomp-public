@@ -2,8 +2,8 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
-extern u8 *data_ov005_02138dc0;
-extern s32 func_020d0c50(u16);
+extern u8 *gAuctionSub;
+extern s32 SaveData_GetByteVariable(u16);
 
 #pragma opt_strength_reduction off
 void func_ov005_02135edc(void)
@@ -12,7 +12,7 @@ void func_ov005_02135edc(void)
     i = 0;
     goto c1;
 b1:
-    (data_ov005_02138dc0 + i)[0x10] = 0;
+    (gAuctionSub + i)[0x10] = 0;
     i++;
 c1:
     if (i <= 0x20) goto b1;
@@ -22,9 +22,9 @@ b2:
     j = 0xaa;
     goto c3;
 b3:
-    x = func_020d0c50(j);
+    x = SaveData_GetByteVariable(j);
     if (x == i) {
-        u32 b = (u32)data_ov005_02138dc0 + 0x10; *(u8 *)(b + i) += 1;
+        u32 b = (u32)gAuctionSub + 0x10; *(u8 *)(b + i) += 1;
     }
     j++;
 c3:

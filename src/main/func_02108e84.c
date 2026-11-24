@@ -80,15 +80,15 @@ extern char abs_0000c35a[];
 extern char abs_0000c359[];
 extern char abs_0000c361[];
 
-extern s32 func_020caed0(s32);
-extern void func_020cad6c(s32, s32);
+extern s32 SystemData_GetTable(s32);
+extern void SystemData_LoadTable(s32, s32);
 extern s32 func_020cae38(void);
-extern void *func_020b1cfc(void *, s32, void *, s32);
+extern void *UiObj_Create(void *, s32, void *, s32);
 extern void func_021071ac();
 extern void func_02107e68();
 extern O *func_02107ac4(void);
 extern O *func_02108430(void);
-extern void func_020b25c8(void *);
+extern void UiObj_ShowTree(void *);
 extern s32 func_02108524(u16 *, s32);
 extern void func_02108730(void *, s32, s32);
 extern void func_0211213c(u32);
@@ -97,7 +97,7 @@ extern void func_ov008_02138d6c(void);
 extern void func_ov008_02138e04(void);
 extern s32 func_020e649c(void);
 extern s32 func_ov008_02138e80(void);
-extern u16 *func_020b4e18(void *, s32);
+extern u16 *Unit_GetProperty(void *, s32);
 extern void *func_020a0c74(void);
 extern void func_020efae0(void *, void *, s32, void *);
 extern s32 func_020f151c(s32);
@@ -105,7 +105,7 @@ extern s32 func_0210a3d0(u32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern s32 func_0210aa3c(void);
 extern void func_0210a3b0(s32);
-extern void func_020b48f4();
+extern void UiObj_SetHitTestEnabled();
 extern s32 func_0210a5f8(s32);
 extern void func_021088c4(s32, s32, void *, void *, void *, void *, void *);
 extern void func_020a2ae8(s32);
@@ -115,7 +115,7 @@ extern u32 Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern s32 func_020e0cc0(s32);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca7b4(void *, s32, s32, s32);
+extern s32 HitRects_FindAt(void *, s32, s32, s32);
 extern s32 func_0210ab28(u32);
 extern s32 func_02107140(u32, s32, s32);
 extern s32 func_02106fdc(s32, s32, s32, s32);
@@ -123,7 +123,7 @@ extern s32 Obj_GetStateById(s32);
 extern void func_0205361c(s32 *);
 extern s32 func_020f1534(u32);
 extern s32 func_02107174(u32, u32, u32);
-extern void *func_020cb3bc(u32);
+extern void *ItemData_GetRecord(u32);
 extern void func_02107098(void *, void *, s32, s32, s32, s32);
 extern void func_02108d50(s32, s32);
 extern void func_02107634(s32, s32);
@@ -181,14 +181,14 @@ void func_02108e84(A *a)
     u32 lim;
 
     flag = 0;
-    if (func_020caed0(0xc) == 0) {
+    if (SystemData_GetTable(0xc) == 0) {
         flag = 1;
-        func_020cad6c(0xc, -1);
+        SystemData_LoadTable(0xc, -1);
         r4 = 1;
         WAITC(r4, func_020cae38() == 0)
     }
-    r6 = func_020b1cfc(0, 0x21c, func_021071ac, 0);
-    r7 = func_020b1cfc(0, 0x210, func_02107e68, 0);
+    r6 = UiObj_Create(0, 0x21c, func_021071ac, 0);
+    r7 = UiObj_Create(0, 0x210, func_02107e68, 0);
     r8 = func_02107ac4();
     x2c = func_02108430();
     r6->f80 = r7;
@@ -197,7 +197,7 @@ void func_02108e84(A *a)
     r8->f7c = r7;
     r8->f80 = x2c;
     x2c->f7c = r8;
-    func_020b25c8(r8);
+    UiObj_ShowTree(r8);
     data_02132410.f8->f0 = 1;
     if (data_02132410.f8->f4 != 2) {
         r10 = 0;
@@ -225,7 +225,7 @@ void func_02108e84(A *a)
         WAITC(r4, func_ov008_02138e80() == 0)
         goto L_929c;
     }
-    sp28 = func_020b4e18(data_02132410.fc, 0x25)[data_02132410.b10];
+    sp28 = Unit_GetProperty(data_02132410.fc, 0x25)[data_02132410.b10];
     if (((Wd *)func_020a0c74())->b2 == 1) {
         r4 = 0;
         goto c_fill;
@@ -303,9 +303,9 @@ L_92b8:
     if (data_02132410.f8->f4 != 2) goto L_9524;
     if (r7->f88 != 0) {
         if (data_02132410.f14 != 0 && data_02132410.f8->f0 == 1) {
-            func_020b48f4(r7->f88, 1);
+            UiObj_SetHitTestEnabled(r7->f88, 1);
         } else {
-            func_020b48f4(r7->f88, 0);
+            UiObj_SetHitTestEnabled(r7->f88, 0);
         }
     }
     switch (func_0210a5f8(0)) {
@@ -349,9 +349,9 @@ L_92b8:
         }
         r4 = 1;
         WAITC(r4, func_0210a3c0() != 1)
-        func_020b25c8(r6);
-        func_020b25c8(r7);
-        func_020b25c8(r8);
+        UiObj_ShowTree(r6);
+        UiObj_ShowTree(r7);
+        UiObj_ShowTree(r8);
         r4 = 1;
     L_94c8:
         if (r6->f84.b1 != 0 && r7->f84.b1 != 0 && r8->f84.b1 != 0) {
@@ -383,7 +383,7 @@ L_9524:
         if (r7->b8e != 0) r5 = 1;
         if (r4 & 5) {
             if (Touch_GetPos(&sp35, &sp34) != 0) {
-                r10 = func_020ca7b4((u8 *)r6 + 0xd4, sp35, sp34, 4);
+                r10 = HitRects_FindAt((u8 *)r6 + 0xd4, sp35, sp34, 4);
                 if (r10 != -1) {
                     r5 = 0;
                     sp0c = r5;
@@ -404,11 +404,11 @@ L_9524:
                 }
             L_96a4:
                 if (sp38 == -1) goto L_97f4;
-                func_020b48f4(r7->f88, 0);
+                UiObj_SetHitTestEnabled(r7->f88, 0);
                 r4 = 1;
                 WAITC(r4, Obj_GetStateById(sp38) != 5)
                 func_0205361c(&sp38);
-                func_020b48f4(r7->f88, 1);
+                UiObj_SetHitTestEnabled(r7->f88, 1);
                 goto L_a148;
             } else if (data_02132410.f8->f4 == 1) {
                 s32 k;
@@ -422,11 +422,11 @@ L_9524:
                     goto L_a148;
                 }
                 if (sp38 == -1) goto L_97f4;
-                func_020b48f4(r7->f88, 0);
+                UiObj_SetHitTestEnabled(r7->f88, 0);
                 r4 = 1;
                 WAITC(r4, Obj_GetStateById(sp38) != 5)
                 func_0205361c(&sp38);
-                func_020b48f4(r7->f88, 1);
+                UiObj_SetHitTestEnabled(r7->f88, 1);
                 goto L_a148;
             } else if (data_02132410.f8->f4 == 2) {
                 P *p = data_02132410.f8;
@@ -441,7 +441,7 @@ L_9524:
                 s32 cnd;
                 if (r4 != 0 && (u32)r4 < 0x19c) cnd = 1;
                 else cnd = 0;
-                if (cnd != 0) r5 = (s32)func_020cb3bc(r4);
+                if (cnd != 0) r5 = (s32)ItemData_GetRecord(r4);
                 if (r5 != 0) {
                     if (((It *)r5)->b5 == 1) {
                         r5 = data_02132410.f14;
@@ -461,7 +461,7 @@ L_9524:
                 else v = w[0x9e / 2] * w[0xa6 / 2] + (w[0xa8 / 2] + w[0xa2 / 2]);
                 func_02108d50(r4, u - v);
             }
-            func_020b48f4(r7->f88, 0);
+            UiObj_SetHitTestEnabled(r7->f88, 0);
             r7->b8c = 1;
             goto L_a148;
         }
@@ -541,9 +541,9 @@ L_9524:
         a->fc(1);
     L_9c0c:
         if (func_ov008_02138edc() == 0) goto L_9b78;
-        func_020b25c8(r6);
-        func_020b25c8(r7);
-        func_020b25c8(r8);
+        UiObj_ShowTree(r6);
+        UiObj_ShowTree(r7);
+        UiObj_ShowTree(r8);
         r4 = 1;
     L_9c34:
         if (r6->f84.b1 == 0 || r7->f84.b1 == 0 || r8->f84.b1 == 0) {
@@ -560,7 +560,7 @@ L_9524:
     case 4:
         if (func_02108df4() != 0) {
             data_02132410.f8->f0 = 1;
-            func_020b48f4(r7->f88);
+            UiObj_SetHitTestEnabled(r7->f88);
         }
         goto L_a148;
     case 2:
@@ -598,7 +598,7 @@ L_9524:
             s32 cnd;
             if (r10 != 0 && (u32)r10 < 0x19c) cnd = 1;
             else cnd = 0;
-            if (cnd != 0) sp20 = func_020cb3bc(r10);
+            if (cnd != 0) sp20 = ItemData_GetRecord(r10);
         }
         if (r5 & 1) {
             data_02132410.f8->f0 = 4;

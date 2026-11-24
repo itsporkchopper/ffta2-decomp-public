@@ -46,12 +46,12 @@ extern void func_020f6824(O *, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_020b596c(s32);
 extern void *func_020e60e4(void *);
-extern void func_020b278c(O *, s32, s32, s32, s32);
-extern void func_020b25c8(O *);
+extern void UiObj_SetRect(O *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(O *);
 extern void func_020e5354(void *);
 extern s32 func_020e5490(void *);
 extern s32 func_020e5540(void *);
-extern void func_020b2658(O *);
+extern void UiObj_HideTree(O *);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
@@ -91,8 +91,8 @@ s32 func_020f68b4(O *o, Msg *m)
         x.c = func_020b596c(0x19);
         w.f28 = &x;
         o->f9c = func_020e60e4(&w);
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
-        func_020b25c8(o);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+        UiObj_ShowTree(o);
         break;
     }
     case 3:
@@ -105,7 +105,7 @@ s32 func_020f68b4(O *o, Msg *m)
         if (o->f80_3) break;
         if (o->f80_1) {
             if (func_020e5540(o->f9c) != 0) {
-                func_020b2658(o);
+                UiObj_HideTree(o);
                 o->f80_1 = 0;
             }
             break;

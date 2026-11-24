@@ -66,9 +66,9 @@ extern s8 data_0213143e;
 extern s8 data_0213143d;
 
 extern void *func_020e89a0(void);
-extern void func_020d0c78(s32, s32);
+extern void SaveData_SetByteVariable(s32, s32);
 extern void func_ov003_02138fec(Self *);
-extern s32 func_020d0c50(s32);
+extern s32 SaveData_GetByteVariable(s32);
 extern void func_ov003_021337f4(s32, s32);
 extern void func_ov003_02138e10(s32);
 extern void func_ov003_02139924(s32);
@@ -94,7 +94,7 @@ extern void func_020ca4ac(void);
 extern u16 func_ov003_0213d408(u32);
 extern void func_ov003_02133824(Self *);
 extern s32 func_ov003_0213be28(u32, u16, u16 *, s32, s32 *, s32);
-extern void func_ov003_02132fc0(s32);
+extern void WorldMap_PlaySound(s32);
 extern u32 func_ov003_0213a170(Self *, s32, s32);
 extern u32 func_ov003_0213d2b0(E18 *);
 extern void func_ov003_0213cf94(E8 *, Self *, s32);
@@ -103,7 +103,7 @@ extern s32 func_ov003_0213cd84(u8 *, s32, s32, s32, s32);
 extern u32 func_ov003_0213a300(Self *, u8 *, u8 *, s32, s32, s32);
 extern void func_ov003_02133760(s32);
 extern void func_ov003_02133740(s32);
-extern void *func_020b1888(void *, s32);
+extern void *UiElement_FindById(void *, s32);
 extern void func_020b02dc(void *, s32, s32);
 extern void func_020b039c(void *);
 extern void func_ov003_02134eb0(Self *, s32);
@@ -140,12 +140,12 @@ void func_ov003_0213d528(Self *self0, s32 a1)
     self = self0;
     func_020e89a0();
     gWorldMap->f1bc->f50 = 0;
-    func_020d0c78(0x14, 1);
+    SaveData_SetByteVariable(0x14, 1);
     gWorldMap->h8388 = -1;
     gWorldMap->b8391 = 0;
     gWorldMap->b8392 = 0;
     func_ov003_02138fec(self);
-    idx = func_020d0c50(0x15);
+    idx = SaveData_GetByteVariable(0x15);
     func_ov003_021337f4(idx, 1);
     i = 1;
     for (;;) {
@@ -255,7 +255,7 @@ c2:
         res = func_ov003_0213be28(keys, keys2, pfl, e->b1, pout, idx);
         if (prev != out && (prev = out) != 0) {
             if (idx != cur) cur = none;
-            func_ov003_02132fc0(k6);
+            WorldMap_PlaySound(k6);
         }
         if (res >= 0 && gWorldMap->h106 == idx && (fl & 1)) {
             gWorldMap->f1bc->f50 = 0;
@@ -274,7 +274,7 @@ c2:
                     func_ov003_021344f0(self, keys, &base[idx]);
                     break;
                 case 10: case 11:
-                    func_ov003_02132fc0(k10);
+                    WorldMap_PlaySound(k10);
                     break;
                 }
             }
@@ -282,7 +282,7 @@ c2:
         func_ov003_0213cf94(e, self, 1);
         if (res >= 0 && (h = gWorldMap->h106, h != idx) && (fl & 1)) {
             if (func_ov003_0213cd84(hdr, idx, h, 1, e->b1) == 1) {
-                func_ov003_02132fc0(1);
+                WorldMap_PlaySound(1);
                 gWorldMap->f1bc->f50 = 0;
                 if (func_ov003_0213a300(self, hdr, hdr + 8, idx, gWorldMap->h106, e->b1) == 0) {
                 L_db18:
@@ -319,21 +319,21 @@ done:
     func_ov003_02133740(0);
     {
         void *p;
-        p = func_020b1888(gWorldMap->f164 + 0x24, 0xb);
+        p = UiElement_FindById(gWorldMap->f164 + 0x24, 0xb);
         func_020b02dc(p, 0, 0);
         func_020b039c(p);
-        p = func_020b1888(gWorldMap->f164 + 0x24, 0xe);
+        p = UiElement_FindById(gWorldMap->f164 + 0x24, 0xe);
         func_020b02dc(p, 0, 0);
         func_020b039c(p);
-        p = func_020b1888(gWorldMap->f164 + 0x24, 0xf);
+        p = UiElement_FindById(gWorldMap->f164 + 0x24, 0xf);
         func_020b02dc(p, 0, 0);
         func_020b039c(p);
-        p = func_020b1888(gWorldMap->f164 + 0x24, 0x10);
+        p = UiElement_FindById(gWorldMap->f164 + 0x24, 0x10);
         func_020b02dc(p, 0, 0);
         func_020b039c(p);
     }
-    func_ov003_02132fc0(0x8002);
-    func_020d0c78(0x14, 0);
+    WorldMap_PlaySound(0x8002);
+    SaveData_SetByteVariable(0x14, 0);
     func_ov003_02134eb0(self, keys);
     gWorldMap->f1bc->f50 = 1;
 }

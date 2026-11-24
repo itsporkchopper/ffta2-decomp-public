@@ -9,7 +9,7 @@ typedef struct {
 } S;
 extern S *gWorldMap;
 extern s8 data_ov003_0213ee2c[];
-extern s32 func_020d0c50(u32 a);
+extern s32 SaveData_GetByteVariable(u32 a);
 extern s32 func_ov003_0213c418(s32 a, s32 b);
 extern s32 func_ov003_0213c4d0(s32 a);
 extern s32 func_ov003_0213dfd0(s32 a);
@@ -27,7 +27,7 @@ void func_ov003_0213e018(void)
     s32 mode;
     s32 k;
     mode = 0;
-    sel = func_020d0c50(0x16);
+    sel = SaveData_GetByteVariable(0x16);
     gWorldMap->sel[0] = sel;
     gWorldMap->cnt = 1;
     gWorldMap->cur = 0;

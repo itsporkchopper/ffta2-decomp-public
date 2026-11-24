@@ -6,7 +6,7 @@ extern C *func_020cb288(u32 id);
 extern s32 func_020f2214(R *r);
 extern s32 func_020f3124(u32 id);
 extern void func_020f2ec0(u32 id, u32 a, u32 b);
-extern s32 func_020d0bf8(u32 v);
+extern s32 SaveData_GetFlag(u32 v);
 extern void func_020f2478(u32 id, void *o);
 extern void func_020f3f64(u32 id);
 void func_020f4838(u32 id)
@@ -30,7 +30,7 @@ void func_020f4838(u32 id)
         func_020f2478(id, buf);
         c = func_020cb288(buf[1]);
         if (c->h58 == 0) return;
-        if (func_020d0bf8(c->h58) == 0) return;
+        if (SaveData_GetFlag(c->h58) == 0) return;
         r->f = 3;
         break;
     default:

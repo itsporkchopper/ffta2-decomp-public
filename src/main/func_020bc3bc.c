@@ -1,13 +1,13 @@
 #pragma opt_lifetimes off
 #include "types.h"
 extern u8 *func_020bca94(void);
-extern u32 func_020b5278(u8 *o, u32 k);
-extern u32 func_020b4e18(u8 *o, u32 m);
+extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
+extern u32 Unit_GetProperty(u8 *o, u32 m);
 static inline BOOL z(u8 *o) {
-    return func_020b4e18(o, 6) == 0;
+    return Unit_GetProperty(o, 6) == 0;
 }
 static inline BOOL has(u8 *o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
 void func_020bc3bc(u16 val) {
@@ -22,7 +22,7 @@ void func_020bc3bc(u16 val) {
     i = 0;
     goto c1;
 b1:
-    o = (u8 *)func_020b5278(p, 0x4a);
+    o = (u8 *)BattleSlot_GetProperty(p, 0x4a);
     if (z(o)) goto n1;
     b = 0;
     a = 0;
@@ -42,7 +42,7 @@ c1:
     i = zero = 0;
     goto c2;
 b2:
-    o = (u8 *)func_020b5278(p, 0x4a);
+    o = (u8 *)BattleSlot_GetProperty(p, 0x4a);
     if (z(o)) goto n2;
     if (has(o, 0x40)) goto n2;
     c = 0;
@@ -50,7 +50,7 @@ b2:
         if (has(o, 0x1000)) c = 1;
     }
     if (c != 0) goto n2;
-    *(u16 *)(p + 4) = func_020b4e18(o, 0x1d);
+    *(u16 *)(p + 4) = Unit_GetProperty(o, 0x1d);
     *(u16 *)(p + 6) = zero;
 n2:
     i++;

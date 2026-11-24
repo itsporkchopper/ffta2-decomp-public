@@ -9,7 +9,7 @@ extern void func_02061300(void *, s32, s32);
 extern s32 func_020a5e30(u32, void *, s32);
 extern void func_020a5e60(u32);
 extern void func_020a5dec(void *);
-extern u32 func_020b4e18(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern void func_020a6c08(void *, u32);
 extern void func_020ac4c8(s32);
@@ -54,7 +54,7 @@ b2:
         Slot *p = &data_02130510.s[i];
         p->f0 = buf[i];
     }
-    data_02130510.s[i].fl = (func_020b4e18(buf[i], 8) & 1) != 0;
+    data_02130510.s[i].fl = (Unit_GetProperty(buf[i], 8) & 1) != 0;
     data_02130510.s[i].fa = data_02130510.s[i].f4 = data_0211d2bc[i];
     data_02130510.s[i].fc = FX_DivS32(data_0211d2bc[i] - data_02130510.s[i].f4, 10);
     func_020a6c08(data_02130510.s[i].f10, data_02130510.s[i].f0);

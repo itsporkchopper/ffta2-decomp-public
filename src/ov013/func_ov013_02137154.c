@@ -3,12 +3,12 @@
 typedef struct { u16 f0; u16 f2; u32 f4; u32 f8; u32 fc; u32 f10; u8 f14[0x1c]; u8 f30[0x10]; } T;
 typedef struct { u8 p0[4]; u8 *f4; } S;
 
-extern S *func_ov013_021361bc(void);
-extern s32 func_ov013_02136230(s32 a, s32 b, s32 c);
+extern S *WirelessDriver_GetWork(void);
+extern s32 WirelessDriver_CheckAllowedStates(s32 a, s32 b, s32 c);
 extern void DC_InvalidateRange(void *p, u32 n);
 extern s32 func_ov013_021368bc(void);
 extern s32 func_ov013_02136850(void);
-extern void func_ov013_02136030(s32 a, s32 b);
+extern void WirelessDriver_SetCommandCallback(s32 a, s32 b);
 extern void MIi_CpuClear32(s32 v, void *dst, u32 n);
 extern void MIi_CpuCopy32(void *src, void *dst, u32 n);
 extern s32 func_ov013_0213614c(T *t, s32 n);
@@ -19,8 +19,8 @@ s32 func_ov013_02137154(s32 a, u32 b, s32 c, u32 d, u16 e, void *f)
     u8 *s;
     s32 r;
 
-    s = func_ov013_021361bc()->f4;
-    r = func_ov013_02136230(2, 7, 8);
+    s = WirelessDriver_GetWork()->f4;
+    r = WirelessDriver_CheckAllowedStates(2, 7, 8);
     if (r != 0) {
         return r;
     }
@@ -48,7 +48,7 @@ s32 func_ov013_02137154(s32 a, u32 b, s32 c, u32 d, u16 e, void *f)
             return 6;
         }
     }
-    func_ov013_02136030(0xe, a);
+    WirelessDriver_SetCommandCallback(0xe, a);
     MIi_CpuClear32(0, &t, 0x40);
     t.f0 = 0xe;
     t.f4 = b;

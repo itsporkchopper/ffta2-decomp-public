@@ -37,13 +37,13 @@ extern void func_ov008_02133898(void);
 extern void func_020b18dc(void *a, u32 b);
 extern u32 func_02107120(void);
 extern Q *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern void func_020b278c(S *s, s32 a, s32 b, u32 c, u32 d);
-extern u32 *func_020b1888(void *a, u32 b);
-extern void func_020b48f4(X *x, u32 a);
+extern void UiObj_SetRect(S *s, s32 a, s32 b, u32 c, u32 d);
+extern u32 *UiElement_FindById(void *a, u32 b);
+extern void UiObj_SetHitTestEnabled(X *x, u32 a);
 extern void func_020b3790(X *x, void *f);
 extern void func_020b4c24(X *x, void *a, u32 b, u32 c);
 extern void func_020b2574(S *s, T *t);
-extern void func_020b25c8(S *s);
+extern void UiObj_ShowTree(S *s);
 extern void func_020a2ae8(u32 a);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
@@ -52,12 +52,12 @@ extern u32 func_020ca450(void);
 extern void func_020b472c(X *x, u32 a, u32 b, u32 c, u32 d);
 extern void func_ov008_021336c0(u32 a);
 extern void func_ov008_02137b08(u32 a);
-extern u32 func_020d0bf8(u32 a);
+extern u32 SaveData_GetFlag(u32 a);
 extern void func_020e0efc(u32 a, u32 b, u32 c);
 extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
 extern void func_020e0bfc(u32 a, u32 b);
-extern void func_020ca9bc(void *a);
-extern void func_020caa18(void *a);
+extern void HitRects_Register(void *a);
+extern void HitRects_Unregister(void *a);
 extern void func_020e0b90(u32 a);
 extern u32 Stub_ReturnZero(S *s, u32 a);
 
@@ -82,46 +82,46 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         } else {
             q = func_020b1084(s->x, r, 9, s);
         }
-        func_020b278c(s, q->h4, q->h6, q->h8, q->ha);
-        s->x88 = (X *)func_020b1888(s->x, 10)[5];
+        UiObj_SetRect(s, q->h4, q->h6, q->h8, q->ha);
+        s->x88 = (X *)UiElement_FindById(s->x, 10)[5];
         if (s->x88 != 0) {
             s->x88->fc4 |= 0x40;
         }
-        func_020b48f4(s->x88, 0);
+        UiObj_SetHitTestEnabled(s->x88, 0);
         if (s->x88 != 0) {
             y = ((Y *)s->x88)->p7c;
         } else {
             y = 0;
         }
-        s->w[0] = (u32)func_020b1888(y + 0x24, 0);
-        s->w[1] = (u32)func_020b1888(y + 0x24, 4);
-        s->w[2] = (u32)func_020b1888(y + 0x24, 7);
-        s->w[3] = (u32)func_020b1888(y + 0x24, 6);
-        s->w[4] = (u32)func_020b1888(y + 0x24, 0xb);
-        s->w[5] = (u32)func_020b1888(y + 0x24, 0xc);
-        s->w[6] = (u32)func_020b1888(y + 0x24, 0xd);
-        s->w[7] = (u32)func_020b1888(y + 0x24, 0xe);
-        s->w[8] = (u32)func_020b1888(y + 0x24, 0xf);
-        s->w[9] = (u32)func_020b1888(y + 0x24, 0x11);
-        s->w[10] = (u32)func_020b1888(y + 0x24, 0x12);
-        s->w[11] = (u32)func_020b1888(y + 0x24, 0x13);
-        s->w[12] = (u32)func_020b1888(y + 0x24, 0x14);
-        s->w[13] = (u32)func_020b1888(y + 0x24, 0x15);
-        s->w[14] = (u32)func_020b1888(y + 0x24, 0x17);
-        s->w[15] = (u32)func_020b1888(y + 0x24, 0x18);
-        s->w[16] = (u32)func_020b1888(y + 0x24, 0x19);
-        s->w[17] = (u32)func_020b1888(y + 0x24, 0x1a);
-        s->w[18] = (u32)func_020b1888(y + 0x24, 0x1b);
-        s->w[19] = (u32)func_020b1888(y + 0x24, 0x1d);
-        s->w[20] = (u32)func_020b1888(y + 0x24, 0x1e);
-        s->w[21] = (u32)func_020b1888(y + 0x24, 0x1f);
-        s->w[22] = (u32)func_020b1888(y + 0x24, 0x20);
-        s->w[23] = (u32)func_020b1888(y + 0x24, 0x21);
-        s->w[24] = (u32)func_020b1888(y + 0x24, 0x23);
-        s->w[25] = (u32)func_020b1888(y + 0x24, 0x24);
-        s->w[26] = (u32)func_020b1888(y + 0x24, 0x25);
-        s->w[27] = (u32)func_020b1888(y + 0x24, 0x26);
-        s->w[28] = (u32)func_020b1888(y + 0x24, 0x27);
+        s->w[0] = (u32)UiElement_FindById(y + 0x24, 0);
+        s->w[1] = (u32)UiElement_FindById(y + 0x24, 4);
+        s->w[2] = (u32)UiElement_FindById(y + 0x24, 7);
+        s->w[3] = (u32)UiElement_FindById(y + 0x24, 6);
+        s->w[4] = (u32)UiElement_FindById(y + 0x24, 0xb);
+        s->w[5] = (u32)UiElement_FindById(y + 0x24, 0xc);
+        s->w[6] = (u32)UiElement_FindById(y + 0x24, 0xd);
+        s->w[7] = (u32)UiElement_FindById(y + 0x24, 0xe);
+        s->w[8] = (u32)UiElement_FindById(y + 0x24, 0xf);
+        s->w[9] = (u32)UiElement_FindById(y + 0x24, 0x11);
+        s->w[10] = (u32)UiElement_FindById(y + 0x24, 0x12);
+        s->w[11] = (u32)UiElement_FindById(y + 0x24, 0x13);
+        s->w[12] = (u32)UiElement_FindById(y + 0x24, 0x14);
+        s->w[13] = (u32)UiElement_FindById(y + 0x24, 0x15);
+        s->w[14] = (u32)UiElement_FindById(y + 0x24, 0x17);
+        s->w[15] = (u32)UiElement_FindById(y + 0x24, 0x18);
+        s->w[16] = (u32)UiElement_FindById(y + 0x24, 0x19);
+        s->w[17] = (u32)UiElement_FindById(y + 0x24, 0x1a);
+        s->w[18] = (u32)UiElement_FindById(y + 0x24, 0x1b);
+        s->w[19] = (u32)UiElement_FindById(y + 0x24, 0x1d);
+        s->w[20] = (u32)UiElement_FindById(y + 0x24, 0x1e);
+        s->w[21] = (u32)UiElement_FindById(y + 0x24, 0x1f);
+        s->w[22] = (u32)UiElement_FindById(y + 0x24, 0x20);
+        s->w[23] = (u32)UiElement_FindById(y + 0x24, 0x21);
+        s->w[24] = (u32)UiElement_FindById(y + 0x24, 0x23);
+        s->w[25] = (u32)UiElement_FindById(y + 0x24, 0x24);
+        s->w[26] = (u32)UiElement_FindById(y + 0x24, 0x25);
+        s->w[27] = (u32)UiElement_FindById(y + 0x24, 0x26);
+        s->w[28] = (u32)UiElement_FindById(y + 0x24, 0x27);
         func_020b3790(s->x88, func_ov008_02133898);
         func_020b4c24(s->x88, s->x100, 0xffff, 0);
         if (s->x88 != 0) {
@@ -129,7 +129,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         }
         t = data_ov008_02139a5c;
         func_020b2574(s, &t);
-        func_020b25c8(s);
+        UiObj_ShowTree(s);
         func_020a2ae8(0xc);
         break;
     case 12:
@@ -176,7 +176,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
             }
             break;
         case 0x8002:
-            if (func_020d0bf8(0x30) != 0 || G[0x18b2] != 0) {
+            if (SaveData_GetFlag(0x30) != 0 || G[0x18b2] != 0) {
                 G[0x1717] = 1;
                 func_020a2ae8(4);
             } else {
@@ -190,17 +190,17 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         func_020e0ac0(0, 0x4a, 0x23de, 0);
         break;
     case 8:
-        if (func_020d0bf8(0x30) == 0 && G[0x18b2] == 0) {
+        if (SaveData_GetFlag(0x30) == 0 && G[0x18b2] == 0) {
             func_020e0bfc(0x4a, 0);
         } else {
             func_020e0bfc(0x4a, 1);
         }
         break;
     case 5:
-        func_020ca9bc(s->x100);
+        HitRects_Register(s->x100);
         break;
     case 4:
-        func_020caa18(s->x100);
+        HitRects_Unregister(s->x100);
         func_020e0b90(0x4a);
         break;
     case 6:

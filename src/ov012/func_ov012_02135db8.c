@@ -13,7 +13,7 @@ typedef struct O {
 
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
-extern s32 func_020b2800(u32, s32 *);
+extern s32 UiObj_CallHandler(u32, s32 *);
 extern void func_020a2ae8(u32);
 
 void func_ov012_02135db8(O *o, s32 x)
@@ -32,12 +32,12 @@ void func_ov012_02135db8(O *o, s32 x)
             m[0] = 0x14;
             m[1] = 3;
             m[2] = o->w88;
-            if (func_020b2800(o->wb8, m) != 0) return;
+            if (UiObj_CallHandler(o->wb8, m) != 0) return;
         } else if (a & 0x80) {
             m[0] = 0x14;
             m[1] = 0x10003;
             m[2] = o->w88;
-            if (func_020b2800(o->wb8, m) != 0) return;
+            if (UiObj_CallHandler(o->wb8, m) != 0) return;
         } else if (b & 0x20) {
             if (o->b87 == 0) {
                 if (a & 0x20) {
@@ -64,10 +64,10 @@ void func_ov012_02135db8(O *o, s32 x)
     o->w88 = o->b87;
     m[1] = sel;
     m[0] = 0x12;
-    func_020b2800(o->wb8, m);
+    UiObj_CallHandler(o->wb8, m);
     m[0] = 0x13;
     m[1] = 3;
     m[2] = o->w88;
-    func_020b2800(o->wb8, m);
+    UiObj_CallHandler(o->wb8, m);
     func_020a2ae8(8);
 }

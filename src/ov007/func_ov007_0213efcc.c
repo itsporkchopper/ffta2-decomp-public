@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct Ent { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } Ent;
-extern Ent *func_020b1888(u8 *p, u32 n);
+extern Ent *UiElement_FindById(u8 *p, u32 n);
 
 void func_ov007_0213efcc(u8 *p, u32 k, u32 v)
 {
@@ -16,5 +16,5 @@ void func_ov007_0213efcc(u8 *p, u32 k, u32 v)
     case 3: n = 3; break;
     default: return;
     }
-    func_020b1888(p + 0x24, n)->f = v;
+    UiElement_FindById(p + 0x24, n)->f = v;
 }

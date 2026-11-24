@@ -33,7 +33,7 @@ typedef struct { u8 pad[0x10]; u16 h10; } D;
 
 extern u8 *Mem_AllocHeap5(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern Q *func_020b4e18(u32 a, u32 k);
+extern Q *Unit_GetProperty(u32 a, u32 k);
 extern u32 func_0207a444(O *a, G *g, L *l, u32 p5, u8 p6, u8 p7, u16 z1, u32 p8, void *buf, u32 f, u32 z2, u32 z3, u32 sz, u32 z4);
 extern s32 func_02048e08(u32 id);
 extern void func_0207a874(G *g, O *a, void *buf, u32 p8);
@@ -83,7 +83,7 @@ c1:
 x1:
     MI_CpuFill8(buf, 0, 0x3d8);
     MI_CpuFill8(a, 0, 0x20);
-    q = func_020b4e18(p5, 1);
+    q = Unit_GetProperty(p5, 1);
     a->h1c = l->fc;
     i = r4 = 0;
     goto c2;

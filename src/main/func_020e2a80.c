@@ -24,7 +24,7 @@ typedef struct {
     void *fe0;
 } O;
 
-extern void func_020b2658(O *o);
+extern void UiObj_HideTree(O *o);
 extern void func_020e61d0(O *o, u32 v);
 extern void func_020e1cc0(s32 h);
 extern void func_020e2a14(O *o);
@@ -34,7 +34,7 @@ void func_020e2a80(O *o)
     if (o == 0) {
         return;
     }
-    func_020b2658(o);
+    UiObj_HideTree(o);
     func_020e61d0(o, 0xffff);
     if (o->fa8_4) {
         func_020e1cc0(o->fdc);

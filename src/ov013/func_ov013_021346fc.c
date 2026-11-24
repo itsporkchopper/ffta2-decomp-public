@@ -15,8 +15,8 @@ extern s32 func_020a477c(void *a);
 extern u32 func_020a4850(void *a, s32 b);
 extern s32 func_020a3ef4(void);
 extern void func_020e0f28(void);
-extern s32 func_020b1cfc(s32 a, s32 b, void *c, s32 d);
-extern void func_020b274c(s32 a, s32 b);
+extern s32 UiObj_Create(s32 a, s32 b, void *c, s32 d);
+extern void UiObj_SetVisible(s32 a, s32 b);
 extern s32 func_ov013_02134640(void);
 
 void func_ov013_021346fc(Self *self)
@@ -39,6 +39,6 @@ void func_ov013_021346fc(Self *self)
         self->cb(1);
     }
     func_020e0f28();
-    data_ov013_0213d190->f4 = func_020b1cfc(0, 0x7c, func_ov013_02134640, 0);
-    func_020b274c(data_ov013_0213d190->f4, 0);
+    data_ov013_0213d190->f4 = UiObj_Create(0, 0x7c, func_ov013_02134640, 0);
+    UiObj_SetVisible(data_ov013_0213d190->f4, 0);
 }

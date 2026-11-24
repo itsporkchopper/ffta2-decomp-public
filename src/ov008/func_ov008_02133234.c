@@ -17,7 +17,7 @@ extern void func_02099e50(u32 a, u32 b);
 extern u32 func_020a3ef4(void);
 extern u32 func_0210a5a8(void);
 extern void func_0210a5e4(void);
-extern u32 func_020d0bf8(u32 a);
+extern u32 SaveData_GetFlag(u32 a);
 extern void func_ov008_02132fc0(u32 *out, u32 a);
 extern void func_ov008_02133034(u32 *p, u32 a);
 extern void func_ov008_0213306c(u32 *out, u32 a);
@@ -55,7 +55,7 @@ w0:
     }
     data_ov008_02139b00 = -1;
     if (func_0210a5a8() == 0) {
-        if (func_020d0bf8(0x4c) == 1) {
+        if (SaveData_GetFlag(0x4c) == 1) {
             func_ov008_02132fc0((u32 *)(data_ov008_02139b04 - 2), 0xc351);
             cn1 = 0;
             for (;;) {
@@ -111,7 +111,7 @@ w0:
             }
             break;
         case 9:
-            if (func_020d0bf8(0x4c) == 1 && func_020d0bf8(0x30) == 0) {
+            if (SaveData_GetFlag(0x4c) == 1 && SaveData_GetFlag(0x30) == 0) {
                 func_020a2ae8(10);
             } else {
                 Obj_RequestCloseById(h);
@@ -167,7 +167,7 @@ done:
         }
         s->cb(1);
     }
-    if (func_020d0bf8(0x4c) == 1) {
+    if (SaveData_GetFlag(0x4c) == 1) {
         func_02088120(2, 1);
     }
     return 0;

@@ -5,7 +5,7 @@ typedef struct { u32 f0; u8 pad4[4]; u8 w; u8 h; u8 pad[0x1084 - 0xa]; s32 n; } 
 typedef struct { u8 pad[5]; u8 f5; } Inf;
 typedef struct { u8 pad[0x38]; u32 f38; u8 pad2[8]; } Res;
 
-extern s32 func_020b5424(u32 a, u32 b);
+extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
@@ -15,7 +15,7 @@ extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
 extern s32 func_020c0934(u8 *p, s32 n, u32 a);
 extern s32 func_02048c08(u32 a, u32 b);
-extern Inf *func_020cb3bc(u32 id);
+extern Inf *ItemData_GetRecord(u32 id);
 extern s32 func_020ed764(u32 a, u32 b, u32 x, u32 y, u32 px, u32 py, u32 f5, Res *r, u32 z);
 extern s32 func_020c0fa0(void *s, u8 *base, s32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c2910(S *s, u32 x, u32 y);
@@ -48,12 +48,12 @@ s32 func_020c4f6c(S *s, u32 a, u32 c, s32 flag)
     if (flag >= 0) {
         lim = flag & 0xff;
     } else {
-        lim = func_020b5424(s->f0, 0x34) & 0xff;
+        lim = Unit_GetBattleSlotProperty(s->f0, 0x34) & 0xff;
     }
     s->n = 0;
     q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, s->f0);
-    x = func_020b5424(c, 0x2e);
-    y = func_020b5424(c, 0x2f);
+    x = Unit_GetBattleSlotProperty(c, 0x2e);
+    y = Unit_GetBattleSlotProperty(c, 0x2f);
     cnt = func_0205d368((u8 *)buf, c, x & 0xff, y & 0xff);
     id = func_0205ea6c(s->f0, 0);
     bb = (u8 *)s + 0x10808;
@@ -72,7 +72,7 @@ jb:
     m = func_02045f50(bb, s->f0, id, a, 1, r7->x, r7->y, (s8)p->x, (s8)p->y);
     if (func_020c0934(bb, m, c) == 0) goto next;
     if (func_02048c08(id, a) != 0) {
-        Inf *o = func_020cb3bc(id);
+        Inf *o = ItemData_GetRecord(id);
         if (func_020ed764(s->f0, c, r7->x, r7->y, p->x, p->y, o->f5, &res, 0) == 0) goto next;
         if (res.f38 != c) goto next;
     }

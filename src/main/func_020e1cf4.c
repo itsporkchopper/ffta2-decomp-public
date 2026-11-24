@@ -27,7 +27,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Msg_GetString(u16 a, u32 *b, void *c);
 extern s32 func_02054ea4(void *a, void *b);
 extern void func_0205370c(void);
-extern void func_020b25c8(void *o);
+extern void UiObj_ShowTree(void *o);
 
 void func_020e1cf4(O *o)
 {
@@ -52,5 +52,5 @@ cond:
     if (o != 0) {
         o->f78 &= ~0x80;
     }
-    func_020b25c8(o);
+    UiObj_ShowTree(o);
 }

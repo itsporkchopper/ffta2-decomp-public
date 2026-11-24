@@ -8,7 +8,7 @@ extern Q *func_020e89a0(void);
 extern void func_0201e698(void *, int, int, int, int, int, int);
 extern int func_ov004_021343f4(int, int, int);
 extern void func_ov004_021343e8(int);
-extern void func_020b274c(u32, int);
+extern void UiObj_SetVisible(u32, int);
 
 void func_ov004_02139eac(void *a)
 {
@@ -23,7 +23,7 @@ void func_ov004_02139eac(void *a)
     h2 = func_ov004_021343f4(0x22, 0x23, 0);
     func_0201e698(a, 0xac48, 0x20, 0, 0x20, 0, 1);
     func_ov004_021343e8(h2);
-    func_020b274c(*(u32 *)(gAuction.p + 0x38), 1);
+    UiObj_SetVisible(*(u32 *)(gAuction.p + 0x38), 1);
     func_0201e698(a, 0xac49, 0x20, 0, 0x20, 0, 1);
-    func_020b274c(*(u32 *)(gAuction.p + 0x38), 0);
+    UiObj_SetVisible(*(u32 *)(gAuction.p + 0x38), 0);
 }

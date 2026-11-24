@@ -4,11 +4,11 @@ typedef struct { void *p; } A;
 typedef struct { u8 pad[0x20]; u32 f20; } K;
 typedef u8 P2[2];
 
-extern K *func_020cb068(s32);
+extern K *AbilityData_GetRecord(s32);
 extern void *func_0205ea6c(void *, s32);
 extern s32 func_0205d368(void *, s32, s32, s32);
 extern s32 func_020c5758(A *, void *, s32, s32, s32, s32, s32);
-extern u32 func_020b5424(void *, s32);
+extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, void *);
 extern s32 func_02045f50(void *, void *, void *, s32, s32, s32, s32, s32, s32);
@@ -29,7 +29,7 @@ s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
     void *w;
     u32 x;
     u32 y;
-    k = func_020cb068(e);
+    k = AbilityData_GetRecord(e);
     p = (P2 *)((u8 *)a + 8 + 0x10000);
     t = func_0205ea6c(a->p, 0);
     if (((k->f20 << 30) >> 31) != 0) {
@@ -39,7 +39,7 @@ s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
     }
     if (n == 0) return 0;
     q = p + n;
-    h = (u16)func_020b5424(a->p, 0x34);
+    h = (u16)Unit_GetBattleSlotProperty(a->p, 0x34);
     w = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a->p);
     i = 0;
     goto icond;

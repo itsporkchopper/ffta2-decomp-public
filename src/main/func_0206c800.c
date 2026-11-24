@@ -14,7 +14,7 @@ typedef struct {
 } T;
 extern void MI_CpuFill8(void *, u32, u32);
 extern G *Battle_GetContext(void);
-extern u8 func_020b5424(s32, s32);
+extern u8 Unit_GetBattleSlotProperty(s32, s32);
 extern u32 func_0207b874(void);
 extern void func_0208328c(s32);
 extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
@@ -24,8 +24,8 @@ void func_0206c800(s32 a, s32 b, s32 c, u8 d)
     T t;
     MI_CpuFill8(&t, 0, 0x1c);
     t.f0 = 0;
-    t.a = func_020b5424(a, 0x2e);
-    t.b = func_020b5424(a, 0x2f);
+    t.a = Unit_GetBattleSlotProperty(a, 0x2e);
+    t.b = Unit_GetBattleSlotProperty(a, 0x2f);
     t.c = b;
     t.d = c;
     t.f15 = 1;

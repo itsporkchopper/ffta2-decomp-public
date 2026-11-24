@@ -5,13 +5,13 @@ typedef struct {
     u8 *f4;
 } P;
 
-extern P *func_ov013_021361bc(void);
+extern P *WirelessDriver_GetWork(void);
 extern s32 func_ov013_021361cc(void);
 extern void DC_InvalidateRange(void *p, u32 n);
 
 u16 func_ov013_021369a0(void)
 {
-    P *p = func_ov013_021361bc();
+    P *p = WirelessDriver_GetWork();
     if (func_ov013_021361cc() != 0) return 0;
     DC_InvalidateRange(p->f4, 2);
     switch (*(u16 *)p->f4) {

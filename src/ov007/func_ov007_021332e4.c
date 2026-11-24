@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u8 *func_020cb8c0(u32 v);
 
 s32 func_ov007_021332e4(u32 a)
@@ -11,7 +11,7 @@ s32 func_ov007_021332e4(u32 a)
     if (a == 0) {
         return 0;
     }
-    r = func_020b4e18(a, 9);
+    r = Unit_GetProperty(a, 9);
     p = func_020cb8c0(r >> 2);
     switch (r & 3) {
     case 0:

@@ -15,7 +15,7 @@ extern u32 func_020d3a5c(void);
 extern void func_0204d684(u32 a, Buf *b);
 extern s16 func_0204c7f0(Buf *b);
 extern u32 func_020f5a20(u32 a);
-extern O *func_020b1888(u8 *a, u32 b);
+extern O *UiElement_FindById(u8 *a, u32 b);
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
 extern void func_020b02dc(O *o, u32 t, u32 c);
 extern u32 func_0204b328(u32 t);
@@ -54,10 +54,10 @@ void func_ov003_0213cf94(u8 *p, u32 x)
         } else {
             id2 = r + 0xb8 + 0x8800;
         }
-        o1 = func_020b1888(gWorldMap->obj + 0x24, 0xb);
-        o2 = func_020b1888(gWorldMap->obj + 0x24, 0xe);
-        o3 = func_020b1888(gWorldMap->obj + 0x24, 0xf);
-        o4 = func_020b1888(gWorldMap->obj + 0x24, 0x10);
+        o1 = UiElement_FindById(gWorldMap->obj + 0x24, 0xb);
+        o2 = UiElement_FindById(gWorldMap->obj + 0x24, 0xe);
+        o3 = UiElement_FindById(gWorldMap->obj + 0x24, 0xf);
+        o4 = UiElement_FindById(gWorldMap->obj + 0x24, 0x10);
         t = Msg_GetString((u16)id2, 0, 0);
         func_020b02dc(o1, t, 0);
         o1->f = 1;

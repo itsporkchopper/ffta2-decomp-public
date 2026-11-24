@@ -1,8 +1,8 @@
 #include "types.h"
 extern s32 func_02094160(u32 a);
-extern s32 func_020b4e18(s32 o, s32 m);
+extern s32 Unit_GetProperty(s32 o, s32 m);
 extern void func_02097464(s32 o, u32 b, u32 c, u32 d);
-static inline BOOL z(s32 o) { return func_020b4e18(o, 6) == 0; }
+static inline BOOL z(s32 o) { return Unit_GetProperty(o, 6) == 0; }
 s32 func_0209ef70(void *s, u8 *a) {
     s32 o = func_02094160(a[4]);
     if (z(o)) return 0x10;

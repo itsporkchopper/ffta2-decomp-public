@@ -16,8 +16,8 @@ extern s32 func_ov011_0213471c(void *);
 extern void func_020b27c4(void *, s32);
 extern void Stub_ReturnZero(void *, s32);
 extern void func_020ca724(void *, s32);
-extern void func_020ca9bc(void *);
-extern void func_020caa18(void *);
+extern void HitRects_Register(void *);
+extern void HitRects_Unregister(void *);
 
 s32 func_ov011_0213ae54(Self *self, s32 *msg) {
     switch (msg[0]) {
@@ -34,14 +34,14 @@ s32 func_ov011_0213ae54(Self *self, s32 *msg) {
         if (self->f19) {
             u8 *p = self->p218;
             func_020ca724(self->x88, 1);
-            func_020ca9bc(p + 0x40);
+            HitRects_Register(p + 0x40);
         }
         break;
     case 4:
         if (self->f19) {
             u8 *p = self->p218;
             func_020ca724(self->x88, 0);
-            func_020caa18(p + 0x40);
+            HitRects_Unregister(p + 0x40);
         }
         break;
     case 2:

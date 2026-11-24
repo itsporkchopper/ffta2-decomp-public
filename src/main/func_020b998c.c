@@ -5,12 +5,12 @@ typedef struct {
     u16 fc;
 } U;
 
-extern u32 func_020b4e18(U *u, u32 n);
+extern u32 Unit_GetProperty(U *u, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
 static inline BOOL tm40(U *u)
 {
-    return (func_020b4e18(u, 8) & 0x40) != 0;
+    return (Unit_GetProperty(u, 8) & 0x40) != 0;
 }
 
 void func_020b998c(U *u)

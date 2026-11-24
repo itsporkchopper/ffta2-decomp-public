@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u8 b0 : 1; } Bit0;
 
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 extern struct { s8 value; } data_021318a4;
 
 extern u8 *func_020e89a0(void);
-extern s32 func_020d0c50(s32);
+extern s32 SaveData_GetByteVariable(s32);
 extern u32 func_020e8ab8(s32);
 extern s32 func_020e88e8(s32);
 extern void func_ov005_02133038(s32);
@@ -24,10 +24,10 @@ extern void func_021023e4(void *, s32);
 extern void func_02102670(void *, s32);
 
 #define PUSH(r) do { \
-    u8 *gg = data_ov005_02138dc0; \
+    u8 *gg = gAuctionSub; \
     s32 nn = *(s32 *)(gg + 0x3d0); \
     *(volatile s32 *)(gg + 0x3d0) = (s32)(nn + 1u); \
-    *(s32 *)(data_ov005_02138dc0 + 0x390u + nn * 4u) = (r); \
+    *(s32 *)(gAuctionSub + 0x390u + nn * 4u) = (r); \
 } while (0)
 
 #pragma opt_lifetimes off
@@ -49,16 +49,16 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     u8 *q;
 
     q = func_020e89a0();
-    x8 = func_020e8ab8(func_020d0c50(0x16));
+    x8 = func_020e8ab8(SaveData_GetByteVariable(0x16));
     func_ov005_02133038(1);
     func_ov005_02134778(b);
-    g = data_ov005_02138dc0;
+    g = gAuctionSub;
     r5 = *(u8 **)(g + 0xcc);
     if (a == 0) {
         s0c = g + 0xdc;
     } else {
         func_ov005_02134e30();
-        s0c = data_ov005_02138dc0 + 0x104;
+        s0c = gAuctionSub + 0x104;
     }
     r8 = *(u16 **)(s0c + 0x18);
     if (b != 0) func_ov005_02134f38(r8);
@@ -68,7 +68,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     }
     if (b != 0) {
         icon = 0;
-        v = func_020d0c50(0x16);
+        v = SaveData_GetByteVariable(0x16);
         switch (v) {
         case 2: icon = 0x3ea3; break;
         case 5: icon = 0x3ea4; break;
@@ -89,7 +89,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         i++;
     e1:
         if (i < 4) goto d1;
-        g = data_ov005_02138dc0;
+        g = gAuctionSub;
         i = 0;
         goto e2;
     d2:
@@ -148,7 +148,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
 b5:
     {
         s32 r;
-        v = *(s8 *)(q + *(s32 *)(data_ov005_02138dc0 + 0x3e8) * 5 + 0x74 + i);
+        v = *(s8 *)(q + *(s32 *)(gAuctionSub + 0x3e8) * 5 + 0x74 + i);
         if (v == 0) goto out5;
         if (w == 0) {
             icon = v + 0xfa0;
@@ -172,13 +172,13 @@ b5:
         }
         if (w != 0) {
             func_ov005_02134bc0(r8, 0, (s32)((u32)i << 2) + 7, 0);
-            func_ov005_02134b74(r8, 3, (s32)((u32)i << 2) + 7, i, *(s8 *)(data_ov005_02138dc0 + i + 0x154));
+            func_ov005_02134b74(r8, 3, (s32)((u32)i << 2) + 7, i, *(s8 *)(gAuctionSub + i + 0x154));
         }
         if (a == 0) {
             if (w != 0) {
                 icon = 0x3ea2;
                 if (data_021318a4.value != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
-                if (*(s8 *)(data_ov005_02138dc0 + i + 0x3d4) != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
+                if (*(s8 *)(gAuctionSub + i + 0x3d4) != 0 && x8 == 0 && (((Bit0 *)(q + 0x9c))->b0)) goto have;
                 {
                     s32 k = q[v + 0x14];
                     if ((((Bit0 *)(q + 0x9c))->b0) == 0) k = func_020e88e8(v);
@@ -206,9 +206,9 @@ c6:
     } else {
         func_02102670(s0c, 2);
     }
-    if (*(s32 *)(data_ov005_02138dc0 + 0xc8) == 0) {
-        func_021023e4(data_ov005_02138dc0 + 0xb4, 0);
+    if (*(s32 *)(gAuctionSub + 0xc8) == 0) {
+        func_021023e4(gAuctionSub + 0xb4, 0);
     } else {
-        func_02102670(data_ov005_02138dc0 + 0xb4, 0);
+        func_02102670(gAuctionSub + 0xb4, 0);
     }
 }

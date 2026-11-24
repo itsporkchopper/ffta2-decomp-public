@@ -26,10 +26,10 @@ typedef struct { s32 f0; s32 f4; void *f8; } Cfg;
 
 extern const Ids data_0211afdc;
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_020b2800(s32, Cfg *);
+extern s32 UiObj_CallHandler(s32, Cfg *);
 extern void func_020e5d1c(O *, Cmd *, s32);
-extern void func_020b278c(O *, s32, s32, s32, s32);
-extern void func_020b25c8(O *);
+extern void UiObj_SetRect(O *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(O *);
 
 void func_020daac8(O *o, u8 *tbl)
 {
@@ -111,7 +111,7 @@ c4:
         MI_CpuFill8(&o->a1, 0, 0x34);
         cfg.f4 = 0;
         cfg.f8 = &o->a1;
-        h = func_020b2800(o->f7c, &cfg);
+        h = UiObj_CallHandler(o->f7c, &cfg);
         o->a1.o28 = o;
         o->a1.h24 = h;
         o->e[0].f10 = &o->a1;
@@ -120,7 +120,7 @@ c4:
         MI_CpuFill8(&o->a2, 0, 0x54);
         cfg.f4 = 1;
         cfg.f8 = &o->a2;
-        h = func_020b2800(o->f7c, &cfg);
+        h = UiObj_CallHandler(o->f7c, &cfg);
         o->a2.o50 = o;
         o->a2.h4c = h;
         o->e[1].f10 = &o->a2;
@@ -129,7 +129,7 @@ c4:
         MI_CpuFill8(&o->a3, 0, 0x34);
         cfg.f4 = 2;
         cfg.f8 = &o->a3;
-        h = func_020b2800(o->f7c, &cfg);
+        h = UiObj_CallHandler(o->f7c, &cfg);
         if (h == 0xffff) {
             o->e[2].f10 = 0;
         } else {
@@ -139,6 +139,6 @@ c4:
         }
     }
     func_020e5d1c(o, o->cmds, o->cnt);
-    func_020b278c(o, 0, 0, 0x100, 0xc0);
-    func_020b25c8(o);
+    UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+    UiObj_ShowTree(o);
 }

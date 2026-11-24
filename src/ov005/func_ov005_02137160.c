@@ -7,14 +7,14 @@ typedef struct O { u8 pad[0x7c]; Pc *p; } O;
 typedef struct G { u8 pad0[0x38]; s32 v38; u8 pad1[0x3ee - 0x3c]; u8 f3ee; } G;
 typedef struct Pair { u16 a,b; } Pair;
 typedef struct H { Pair p[4]; } H;
-extern G *data_ov005_02138dc0;
+extern G *gAuctionSub;
 extern H data_ov005_02138d16;
 extern T *func_020b1084(void *, s32, s32, void *);
-extern void func_020b278c(void *, s32, s32, s32, s32);
-extern u8 *func_020b1888(void *, s32);
+extern void UiObj_SetRect(void *, s32, s32, s32, s32);
+extern u8 *UiElement_FindById(void *, s32);
 extern void func_020b3790(void *, void *);
 extern void func_020b2574(void *, void *);
-extern void func_020b25c8(void *);
+extern void UiObj_ShowTree(void *);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 func_020e0cc0(s32);
@@ -44,15 +44,15 @@ L1:
         T *t;
         H loc;
         s32 v;
-        G *g = data_ov005_02138dc0;
+        G *g = gAuctionSub;
         v = g->v38;
         if (o == 0) {
             t = 0;
         } else {
             t = func_020b1084((u8 *)o + 0x24, v, 6, o);
         }
-        func_020b278c(o, t->s4, t->s6, t->u8, t->ua);
-        o->p = *(Pc **)(func_020b1888((u8 *)o + 0x24, 0x15) + 0x14);
+        UiObj_SetRect(o, t->s4, t->s6, t->u8, t->ua);
+        o->p = *(Pc **)(UiElement_FindById((u8 *)o + 0x24, 0x15) + 0x14);
         func_020b3790(o->p, func_ov005_02136fd8);
         if (o->p != 0) o->p->bb = -1;
         if (o->p != 0) o->p->b9 = 4;
@@ -63,13 +63,13 @@ L1:
             do { *dst = *src; src++; dst++; } while (--count != 0);
         }
         func_020b2574(o, &loc);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         goto Lend;
     }
 L4:
         goto Lend;
 L5:
-        data_ov005_02138dc0->f3ee = 1;
+        gAuctionSub->f3ee = 1;
         goto Lend;
 L12:
     {
@@ -86,8 +86,8 @@ L12:
 L13:
         switch (m->v) {
         case 0x8000: break;
-        case 0x8001: data_ov005_02138dc0->f3ee = 2; break;
-        case 0x8002: data_ov005_02138dc0->f3ee = 2; break;
+        case 0x8001: gAuctionSub->f3ee = 2; break;
+        case 0x8002: gAuctionSub->f3ee = 2; break;
         }
         goto Lend;
 Ldef:

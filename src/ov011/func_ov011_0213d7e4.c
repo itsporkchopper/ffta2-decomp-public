@@ -21,14 +21,14 @@ typedef struct {
     u16 h5ec;
 } Self;
 
-extern s32 func_020b4e18(s32, s32);
-extern s32 func_020b59a8(s32, s32, s32);
+extern s32 Unit_GetProperty(s32, s32);
+extern s32 UnitData_GetProperty(s32, s32, s32);
 
 u16 func_ov011_0213d7e4(Self *self, s32 b, u32 c) {
     u16 r = 0xffff;
     switch (self->h5ec) {
     case 1:
-        r = func_020b4e18(*self->p6c, 0xd);
+        r = Unit_GetProperty(*self->p6c, 0xd);
         break;
     case 2:
     case 3:
@@ -40,23 +40,23 @@ u16 func_ov011_0213d7e4(Self *self, s32 b, u32 c) {
                 r = 0xc360;
             }
         } else {
-            r = ((u16 *)func_020b4e18(*self->p6c, 0x25))[b - 0x17] + 0x9858;
+            r = ((u16 *)Unit_GetProperty(*self->p6c, 0x25))[b - 0x17] + 0x9858;
         }
         break;
     case 4:
     case 5:
         switch (b - 0x60) {
         case 0:
-            r = (u8)func_020b4e18(*self->p6c, 0xa) + 0x7530;
+            r = (u8)Unit_GetProperty(*self->p6c, 0xa) + 0x7530;
             break;
         case 1:
-            r = (u8)func_020b4e18(*self->p6c, 0xb) + 0x7530;
+            r = (u8)Unit_GetProperty(*self->p6c, 0xb) + 0x7530;
             break;
         case 2:
             r = 0x7586;
             break;
         case 3: {
-            u16 v = func_020b4e18(*self->p6c, 0x28);
+            u16 v = Unit_GetProperty(*self->p6c, 0x28);
             if (v == 0) {
                 r = v + 0x7530;
             } else {
@@ -65,7 +65,7 @@ u16 func_ov011_0213d7e4(Self *self, s32 b, u32 c) {
             break;
         }
         case 4: {
-            u16 v = func_020b4e18(*self->p6c, 0x29);
+            u16 v = Unit_GetProperty(*self->p6c, 0x29);
             if (v == 0) {
                 r = v + 0x7530;
             } else {
@@ -99,7 +99,7 @@ u16 func_ov011_0213d7e4(Self *self, s32 b, u32 c) {
     case 6: {
         Arg *a = (Arg *)c;
         if (a->f9 || a->f10) {
-            r = func_020b59a8((u8)func_020b4e18(*self->p6c, 4), (u8)a->h4, 0x4e);
+            r = UnitData_GetProperty((u8)Unit_GetProperty(*self->p6c, 4), (u8)a->h4, 0x4e);
         } else if (a->f14) {
             r = 0xcb28;
         } else if (a->f15) {

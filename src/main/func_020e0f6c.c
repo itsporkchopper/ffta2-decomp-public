@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x88]; s32 cnt; } P;
 typedef struct { u32 pad[5]; P *f14; } G;
 extern G data_02131644;
-extern void func_020b1fdc(P *);
+extern void UiObj_Destroy(P *);
 void func_020e0f6c(void)
 {
     P *p = data_02131644.f14;
@@ -11,5 +11,5 @@ void func_020e0f6c(void)
         p->cnt--;
         return;
     }
-    func_020b1fdc(p);
+    UiObj_Destroy(p);
 }

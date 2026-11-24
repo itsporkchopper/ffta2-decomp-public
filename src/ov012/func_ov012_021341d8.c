@@ -5,11 +5,11 @@ typedef struct { u16 a[8]; } T;
 
 extern T data_ov012_021374c4;
 extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
-extern void func_020b278c(O *, s32, s32, s32, s32);
+extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void func_020b2574(O *, T *);
-extern void func_020b25c8(O *);
-extern void func_020b2658(O *);
-extern void func_020b1fdc(O *);
+extern void UiObj_ShowTree(O *);
+extern void UiObj_HideTree(O *);
+extern void UiObj_Destroy(O *);
 extern s32 Stub_ReturnZero(O *, s32);
 
 s32 func_ov012_021341d8(O *self, u32 *msg) {
@@ -22,10 +22,10 @@ s32 func_ov012_021341d8(O *self, u32 *msg) {
         id = msg[2];
         x = self ? func_020b1084((u8 *)self + 0x24, id, 0, (u8 *)self) : 0;
         *(u32 *)((u8 *)self + 0x80) = 0;
-        func_020b278c(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
+        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
         t = data_ov012_021374c4;
         func_020b2574(self, &t);
-        func_020b25c8(self);
+        UiObj_ShowTree(self);
         if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x55f0;
         break;
     }
@@ -34,13 +34,13 @@ s32 func_ov012_021341d8(O *self, u32 *msg) {
         break;
     case 8:
         if (self->b1) {
-            func_020b2658(self);
+            UiObj_HideTree(self);
             self->b1 = 0;
         }
         break;
     case 6:
         self->b3 = 1;
-        if (self->b4) func_020b1fdc(self);
+        if (self->b4) UiObj_Destroy(self);
         break;
     default:
         return Stub_ReturnZero(self, 0);

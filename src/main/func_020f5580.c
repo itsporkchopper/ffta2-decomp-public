@@ -4,14 +4,14 @@ extern struct { u8 n; u8 p[3]; u8 q; } data_02131b60;
 extern u16 data_02131b6c[];
 extern R *func_020f21b8(u32 id);
 extern void func_020f4124(u32 id, u32 a, u32 b);
-extern void *func_020caed0(s32 n);
+extern void *SystemData_GetTable(s32 n);
 extern void func_020f4334(u32 id, u32 v);
 void func_020f5580(u32 id, u32 a, u32 b)
 {
     R *r = func_020f21b8(id);
     if (a == 0 || b == 0) return;
     func_020f4124(id, a, b);
-    if (func_020caed0(11) != 0) {
+    if (SystemData_GetTable(11) != 0) {
         func_020f4334(id, 1);
         return;
     }

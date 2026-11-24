@@ -27,10 +27,10 @@ extern void func_020dca18(void *o);
 
 extern u32 func_020e51f0(void *a, const void *b);
 extern void func_020e5d28(void *o, void *p, s32 n);
-extern void func_020e5d3c(void *o, s32 k, u32 v);
+extern void UiSequence_AppendCommand(void *o, s32 k, u32 v);
 extern u32 func_020e5274(void *a, s32 b);
-extern void func_020b278c(void *o, u16 a, u16 b, s32 c, u16 d);
-extern void func_020b25c8(void *o);
+extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
+extern void UiObj_ShowTree(void *o);
 
 void func_020dca44(O *o)
 {
@@ -58,14 +58,14 @@ void func_020dca44(O *o)
     o->f1a0 = t;
     o->h1a4 = 0;
     o->h1a6 = 0x1e;
-    func_020e5d3c(o, 0xb, (u32)&o->r);
-    func_020e5d3c(o, 0x15, t);
-    func_020e5d3c(o, 5, v);
-    func_020e5d3c(o, 6, 3);
-    func_020e5d3c(o, 0x17, (u32)&o->f1a0);
-    func_020e5d3c(o, 0xc, 0);
-    func_020e5d3c(o, 0xd, 0);
-    func_020e5d3c(o, 0xa, 0);
-    func_020b278c(o, 0, 0, 0x100, 0xc0);
-    func_020b25c8(o);
+    UiSequence_AppendCommand(o, 0xb, (u32)&o->r);
+    UiSequence_AppendCommand(o, 0x15, t);
+    UiSequence_AppendCommand(o, 5, v);
+    UiSequence_AppendCommand(o, 6, 3);
+    UiSequence_AppendCommand(o, 0x17, (u32)&o->f1a0);
+    UiSequence_AppendCommand(o, 0xc, 0);
+    UiSequence_AppendCommand(o, 0xd, 0);
+    UiSequence_AppendCommand(o, 0xa, 0);
+    UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+    UiObj_ShowTree(o);
 }

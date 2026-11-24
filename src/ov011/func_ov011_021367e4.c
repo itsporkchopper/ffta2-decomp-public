@@ -66,10 +66,10 @@ extern void func_ov011_0213471c(Self *);
 extern s32 func_ov011_0213ea98(In *, u16);
 extern s32 func_ov011_0213ff04(u8 *);
 extern s32 func_ov011_0213f328(s32 *, u8 *, u8, u32);
-extern u8 *func_ov011_021345dc(Self *);
+extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020e02d4(s32);
-extern void func_020ca9bc(void *);
-extern void func_020caa18(void *);
+extern void HitRects_Register(void *);
+extern void HitRects_Unregister(void *);
 extern void func_020e0b90(s32);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
@@ -83,7 +83,7 @@ extern void func_020b3630(Rec *, s32);
 extern s32 func_02112334(void);
 extern s32 func_020e1190(void);
 extern s32 func_020e115c(void);
-extern void func_020b48f4(Rec *, s32);
+extern void UiObj_SetHitTestEnabled(Rec *, s32);
 extern void func_020a0670(s32);
 extern void func_020e02b8(s32);
 extern s32 Stub_ReturnZero(Self *, s32);
@@ -101,12 +101,12 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
         break;
     case 5:
         if (self->rec != 0) {
-            func_020ca9bc((u8 *)self + 0x88);
+            HitRects_Register((u8 *)self + 0x88);
         }
         break;
     case 4:
         if (self->rec != 0) {
-            func_020caa18((u8 *)self + 0x88);
+            HitRects_Unregister((u8 *)self + 0x88);
         }
         func_ov011_021349b0(self);
         func_020e0b90(0x22);
@@ -151,15 +151,15 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
                 self->b1fc = 0;
             }
             if (self->f8) {
-                if (func_ov011_0213ff04(func_ov011_021345dc(self)) != 0) {
+                if (func_ov011_0213ff04(PartyMenu_GetSelectedEntry(self)) != 0) {
                     self->f8 = 0;
                 }
             }
             if (self->b1fc == 0 && !self->f14 && !self->f15) {
-                func_020b48f4(self->rec, 1);
+                UiObj_SetHitTestEnabled(self->rec, 1);
             }
         } else if (self->f14) {
-            func_020b48f4(self->rec, 0);
+            UiObj_SetHitTestEnabled(self->rec, 0);
             if (func_ov011_0213f328(&self->w1f4, &self->b211, 0, self->w1f8) != 0) {
                 s32 r = 0;
                 Msg m;
@@ -170,7 +170,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
                 func_020a0670(0);
                 self->f14 = 0;
                 if (r == 0) {
-                    func_020b48f4(self->rec, 1);
+                    UiObj_SetHitTestEnabled(self->rec, 1);
                 }
                 m.w4 = 0x8000;
                 if (self->rec == 0) {
@@ -181,11 +181,11 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
                 m.w8 = idx;
                 func_ov011_02134a6c(self, &m);
                 if (self->b1fc == 0 && !self->f15) {
-                    func_020b48f4(self->rec, 1);
+                    UiObj_SetHitTestEnabled(self->rec, 1);
                 }
             }
         } else if (self->f15) {
-            func_020b48f4(self->rec, 0);
+            UiObj_SetHitTestEnabled(self->rec, 0);
             if (func_ov011_0213f328(&self->w1f4, 0, self->lo, 0) != 0) {
                 func_020a0670(0);
                 self->f15 = 0;
@@ -224,7 +224,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
                 self->b1fd = func_ov011_02134a6c(self, msg);
                 self->b1fc = 0;
                 if (self->b1fd == 0) {
-                    func_020b48f4(self->rec, 0);
+                    UiObj_SetHitTestEnabled(self->rec, 0);
                 }
             }
             break;

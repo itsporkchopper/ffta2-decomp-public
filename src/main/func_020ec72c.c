@@ -4,8 +4,8 @@ extern B *func_020bca7c(void);
 extern u8 *Battle_GetContext(void);
 extern void func_020f649c(void);
 extern void func_020f5e20(u32);
-extern void func_020d0c78(u32, u32);
-extern s32 func_020d0c50(u32);
+extern void SaveData_SetByteVariable(u32, u32);
+extern s32 SaveData_GetByteVariable(u32);
 extern void func_020fbd34(void *);
 static inline BOOL fl(void) { return (*(volatile u32 *)(Battle_GetContext() + 0xc000 + 0x930) & 8) != 0; }
 void func_020ec72c(u8 a)
@@ -15,9 +15,9 @@ void func_020ec72c(u8 a)
     func_020bca7c()->f = a;
     if (fl()) func_020f649c();
     func_020f5e20(0);
-    func_020d0c78(0x171, 0);
-    v = func_020d0c50(0x192) + 1;
+    SaveData_SetByteVariable(0x171, 0);
+    v = SaveData_GetByteVariable(0x192) + 1;
     if (v > 0x64) v = 0x64;
-    func_020d0c78(0x192, (u8)v);
+    SaveData_SetByteVariable(0x192, (u8)v);
     func_020fbd34(Battle_GetContext() + 0xc400 + 0x328);
 }

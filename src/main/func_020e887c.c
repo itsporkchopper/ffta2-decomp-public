@@ -1,7 +1,7 @@
 #include "types.h"
 
 #pragma opt_strength_reduction off
-extern void func_020cad6c(s32 a, s32 b);
+extern void SystemData_LoadTable(s32 a, s32 b);
 extern s32 func_020cae38(void);
 extern void func_0201e21c(s32 a);
 extern u8 *func_020cb688(s32 a);
@@ -13,7 +13,7 @@ void func_020e887c(void)
     u8 *e;
     s32 i;
     s32 one;
-    func_020cad6c(0x1b, 0x1b - 0x1c);
+    SystemData_LoadTable(0x1b, 0x1b - 0x1c);
     one = 1;
     for (;;) {
         if (func_020cae38() != 0) break;

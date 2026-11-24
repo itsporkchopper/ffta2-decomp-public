@@ -5,10 +5,10 @@ typedef struct Fl { s32 pad : 2; s32 f2 : 1; } Fl;
 typedef struct Q { u8 pad[2]; u8 m; u8 kind : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } Q;
 
 extern u32 data_ov007_021427e0[];
-extern Ent *func_020b1888(u8 *p, u32 n);
+extern Ent *UiElement_FindById(u8 *p, u32 n);
 extern void func_ov007_0213f820(u8 *p, u32 v, s16 *o);
 extern void func_020b0b90(Ent *e, u32 a);
-extern void func_020b0b7c(Ent *e, u32 a);
+extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
 
 #pragma opt_lifetimes off
 BOOL func_ov007_0213f8f0(u8 *p, u8 *base, u32 unused, u32 idx)
@@ -39,7 +39,7 @@ BOOL func_ov007_0213f8f0(u8 *p, u8 *base, u32 unused, u32 idx)
     i = 0;
     goto cond;
 body:
-    e = func_020b1888(base, data_ov007_021427e0[i]);
+    e = UiElement_FindById(base, data_ov007_021427e0[i]);
     on = (q->m & (1 << i)) ? 1 : 0;
     if (((Fl *)(p + 0x9c))->f2 == 0) {
         on = 0;
@@ -80,17 +80,17 @@ cond:
     if (((Fl *)(p + 0x9c))->f2 == 0) {
         on = 0;
     }
-    e = func_020b1888(base, 0xb);
+    e = UiElement_FindById(base, 0xb);
     e->f = on;
     if (on) {
         func_020b0b90(e, a);
-        func_020b0b7c(e, b);
+        UiImage_SetPaletteIndex(e, b);
     }
     on = q->b5 ? 1 : 0;
     if (((Fl *)(p + 0x9c))->f2 == 0) {
         on = 0;
     }
-    e = func_020b1888(base, 0xa);
+    e = UiElement_FindById(base, 0xa);
     e->f = on;
     if (on) {
         func_020b0b90(e, (u8)(q->b6 ? 0x20 : 0x1f));

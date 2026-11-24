@@ -8,14 +8,14 @@ extern s32 func_020a0788(void);
 extern void func_020a0798(s32);
 extern s32 func_02048e08(s32);
 extern void func_0203a770(s32, s32);
-extern Rec *func_020cb068(s32);
+extern Rec *AbilityData_GetRecord(s32);
 extern s32 func_02045f50(Pt *, s32, u16, u16, s32, u8, u8, s8, s8);
 extern s32 func_020470b4(s32);
 extern Pt *Mem_AllocHeap5(s32);
 extern s32 func_0205d784(s32, s32, s32);
 extern void *func_020fae00(s32, s32, s32);
 extern u32 *func_020fad98(void *);
-extern s32 func_020b4e18(s32, s32);
+extern s32 Unit_GetProperty(s32, s32);
 extern u32 func_020fad24(u32 *);
 extern s32 func_020475bc(s32, s32);
 extern s32 func_0209877c(s32, s32);
@@ -54,7 +54,7 @@ s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, u8 e, u8 f, u8 g, u8 h, s32 i, s32
     if (func_02048e08(d) != 0) return 1;
     *(volatile u32 *)out = 0;
     func_0203a770(*(s32 *)(a + 0xc000u + 0x4a4), 0x10);
-    rec = func_020cb068(d);
+    rec = AbilityData_GetRecord(d);
     sh = (s8)h;
     sg = (s8)g;
     idx = i;
@@ -80,7 +80,7 @@ lb:
             void *p = func_020fae00(a + 0xc728, buf[idx].x, buf[idx].y);
             if (p != 0) {
                 u32 *q = func_020fad98(p);
-                BOOL bb = (func_020b4e18(b, 8) & 1) != 0;
+                BOOL bb = (Unit_GetProperty(b, 8) & 1) != 0;
                 if (!bb) r11 |= func_020fad24(q);
                 else r11 |= ((B17 *)q)->b17;
             }

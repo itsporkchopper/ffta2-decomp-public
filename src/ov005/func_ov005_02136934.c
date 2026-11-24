@@ -2,7 +2,7 @@
 
 typedef struct E { s8 c[5]; } E;
 typedef struct S { u8 pad[0x3e8]; s32 idx; } S;
-extern S *data_ov005_02138dc0;
+extern S *gAuctionSub;
 extern u8 *func_020e89a0(void);
 extern s32 func_020e88e8(s32);
 extern s32 func_020e89b4(s32);
@@ -19,7 +19,7 @@ s32 func_ov005_02136934(void)
     goto c;
 b:
     {
-        s8 *q = (s8 *)(base + data_ov005_02138dc0->idx * 5);
+        s8 *q = (s8 *)(base + gAuctionSub->idx * 5);
         s32 c;
         q += i;
         c = q[0x74];

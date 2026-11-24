@@ -5,7 +5,7 @@ extern const char data_0211dcf4[];
 typedef struct { u8 pad[8]; u16 h8; } Inf;
 typedef struct { u8 pad[0xda]; u16 hda; } O;
 extern void *func_0205ea6c(void *, s32);
-extern Inf *func_020cb3bc(void *);
+extern Inf *ItemData_GetRecord(void *);
 extern O *UnitActor_FindByUnit(void *, s32);
 extern void func_0205e7b4(void *, O *, u32, u32, u32, u32, u32, u32, u32);
 extern void func_020628dc(O *, u32, void *, s32, s32);
@@ -18,7 +18,7 @@ s32 func_020d89c8(void *s)
     func_01ff9218(s, data_0211dcf4, &a, &b, &c, &d);
     r4 = func_0205ea6c((void *)a, 0);
     if (r4 != 0) {
-        r6 = func_020cb3bc(r4);
+        r6 = ItemData_GetRecord(r4);
         r5 = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
         func_0205e7b4(Battle_GetContext() + 0x1b8 + 0x9c00, r5, 1, (u16)b, r6->h8, (u16)c, 0, d, 0);
         if (d != 0) {

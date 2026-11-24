@@ -11,7 +11,7 @@ typedef struct {
 } C;
 extern C *func_020cb344(u32 id);
 extern u8 *func_020f4b70(u32 id);
-extern s32 func_020d0bf8(u32 v);
+extern s32 SaveData_GetFlag(u32 v);
 extern s32 func_020f4b98(u32 id);
 s32 func_020f4d04(u32 id)
 {
@@ -21,7 +21,7 @@ s32 func_020f4d04(u32 id)
     c = func_020cb344(id);
     p = func_020f4b70(id);
     if (p == 0) return 0;
-    if (func_020d0bf8((u16)(id + 0x204)) != 0) {
+    if (SaveData_GetFlag((u16)(id + 0x204)) != 0) {
         if (c->f6 != 0) return 3;
     }
     if (p[0] != 0) return 1;

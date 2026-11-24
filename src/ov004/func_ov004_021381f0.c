@@ -3,9 +3,9 @@
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 extern u8 *func_020b1084(u8 *, u32, int, u8 *);
-extern void func_020b278c(u8 *, int, int, int, int);
+extern void UiObj_SetRect(u8 *, int, int, int, int);
 extern void func_020b27c4(u8 *, int);
-extern void func_020b25c8(u8 *);
+extern void UiObj_ShowTree(u8 *);
 extern int Stub_ReturnZero(u8 *, int);
 
 int func_ov004_021381f0(u8 *obj, int *arg)
@@ -18,9 +18,9 @@ int func_ov004_021381f0(u8 *obj, int *arg)
         } else {
             r = func_020b1084(obj + 0x24, v, 0, obj);
         }
-        func_020b278c(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
+        UiObj_SetRect(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
         func_020b27c4(obj, 0x64);
-        func_020b25c8(obj);
+        UiObj_ShowTree(obj);
     } else {
         return Stub_ReturnZero(obj, 0);
     }

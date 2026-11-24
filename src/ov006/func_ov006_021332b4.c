@@ -26,7 +26,7 @@ typedef struct W {
 extern G *data_ov006_02136200;
 extern s8 data_021318a6;
 extern B5 data_ov006_021360d0;
-extern F *func_020b1888(void *, u32);
+extern F *UiElement_FindById(void *, u32);
 extern F *func_020afe8c(void *, s32);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
@@ -53,7 +53,7 @@ void func_ov006_021332b4(s32 id, u8 *obj, u32 k)
     if (id == 0) {
         return;
     }
-    t = func_020b1888(obj + 0x24, 0);
+    t = UiElement_FindById(obj + 0x24, 0);
     im = (s32)((u32)id - 1);
     t = func_020afe8c(t, im);
     x = func_020e8a70(func_020e89b4(id));
@@ -73,7 +73,7 @@ void func_ov006_021332b4(s32 id, u8 *obj, u32 k)
     }
     func_020b0bec(t, buf.b[k]);
     func_020b0b68(t, c);
-    t = func_020afe8c(func_020b1888(obj + 0x24, 0x14), im);
+    t = func_020afe8c(UiElement_FindById(obj + 0x24, 0x14), im);
     if (y == 0x20 || x != 0) {
         t->flags |= 0x400000;
         func_020b0b90(t, func_020b0b98(t));

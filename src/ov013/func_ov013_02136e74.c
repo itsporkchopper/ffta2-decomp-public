@@ -3,8 +3,8 @@
 typedef struct { u32 f0; u16 f4; u16 f6; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 fd; } S;
 typedef struct { u16 f0; u16 f2; u32 f4; u16 f8; u8 fa; u8 fb; u8 fc; u8 fd; u8 fe; u8 ff; } T;
 
-extern s32 func_ov013_02136230(s32 a, s32 b, s32 c, s32 d);
-extern void func_ov013_02136030(s32 a, s32 b);
+extern s32 WirelessDriver_CheckAllowedStates(s32 a, s32 b, s32 c, s32 d);
+extern void WirelessDriver_SetCommandCallback(s32 a, s32 b);
 extern s32 func_ov013_0213614c(T *t, s32 n);
 
 s32 func_ov013_02136e74(s32 a, S *s)
@@ -12,7 +12,7 @@ s32 func_ov013_02136e74(s32 a, S *s)
     T t;
     s32 r;
 
-    r = func_ov013_02136230(3, 2, 3, 5);
+    r = WirelessDriver_CheckAllowedStates(3, 2, 3, 5);
     if (r != 0) {
         return r;
     }
@@ -25,7 +25,7 @@ s32 func_ov013_02136e74(s32 a, S *s)
     if (s->f4 < 1 || s->f4 > 14) {
         return 6;
     }
-    func_ov013_02136030(0xa, a);
+    WirelessDriver_SetCommandCallback(0xa, a);
     t.f0 = 0xa;
     t.f2 = s->f4;
     t.f4 = s->f0;

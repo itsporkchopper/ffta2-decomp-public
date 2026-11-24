@@ -17,7 +17,7 @@ typedef struct {
     u8 b1cb[8];
 } O;
 
-extern E *func_020b1888(void *p, u32 id);
+extern E *UiElement_FindById(void *p, u32 id);
 extern void func_020b020c(void *p, u32 v, u32 z);
 extern const u8 data_0211b82a[];
 extern const u8 data_0211b82c[];
@@ -30,7 +30,7 @@ void func_0210b1d8(O *o, u32 sel)
     if (o == 0) return;
     if (sel >= o->b1ca) return;
     o->b1c9 = sel;
-    func_020b020c(func_020b1888(o->sub, 0x26), (u16)(o->b1cb[o->b1c9] + 0x46b4), 0);
+    func_020b020c(UiElement_FindById(o->sub, 0x26), (u16)(o->b1cb[o->b1c9] + 0x46b4), 0);
     i = 0;
     n = 8 - o->b1ca;
     goto cond;
@@ -38,9 +38,9 @@ body:
     {
         s32 off = (i + n) * 6;
         E *e;
-        e = func_020b1888(o->sub, *(const u16 *)(data_0211b82a + off));
+        e = UiElement_FindById(o->sub, *(const u16 *)(data_0211b82a + off));
         e->f = i == sel;
-        e = func_020b1888(o->sub, *(const u16 *)(data_0211b82c + off));
+        e = UiElement_FindById(o->sub, *(const u16 *)(data_0211b82c + off));
         e->f = i == sel ? 0 : (i = i, 1);
     }
     i++;

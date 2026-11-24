@@ -46,10 +46,10 @@ extern G2 data_0211dee8;
 extern const u8 data_0211b034[];
 
 extern void *func_020e501c(const void *a, s32 b, void *c);
-extern void func_020e50b8(void *p);
-extern void func_020b278c(void *o, u16 a, u16 b, s32 c, u16 d);
-extern void func_020b25c8(void *o);
-extern void func_020b26d8(void *o);
+extern void ResourceLoad_RequestDestroy(void *p);
+extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
+extern void UiObj_ShowTree(void *o);
+extern void UiObj_RequestDestroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 extern void func_020daf58(void *o, void *p);
 extern u32 func_020daa00(u16 a, s32 b);
@@ -63,7 +63,7 @@ u32 func_020dc0d4(O *o, Msg *m)
         o->b7c = m->f4;
         o->h7e = o->b7c * 5;
         o->f80 = func_020e501c(data_0211b034, 2, o);
-        func_020b278c(o, 0, 0, 0x100, 0xc0);
+        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         { s32 k = -1; G1 *g = &data_02131644; G2 *h = &data_0211dee8; g->f10 = o; h->f4 = k; }
         break;
     case 7: {
@@ -85,7 +85,7 @@ u32 func_020dc0d4(O *o, Msg *m)
         s.y[s.n].b = 0;
         s.n++;
         func_020daf58(o, &s);
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     }
     case 18: {
@@ -162,13 +162,13 @@ u32 func_020dc0d4(O *o, Msg *m)
         return o->h7e + 0xb00c + m->f4;
     case 16:
         data_0211dee8.f4 = m->f4;
-        func_020b26d8(o);
+        UiObj_RequestDestroy(o);
         return 1;
     case 17:
         return 0;
     case 2:
         if (o->f80 != 0) {
-            func_020e50b8(o->f80);
+            ResourceLoad_RequestDestroy(o->f80);
             o->f80 = 0;
         }
         data_02131644.f10 = 0;

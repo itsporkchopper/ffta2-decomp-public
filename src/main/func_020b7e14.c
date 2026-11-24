@@ -5,7 +5,7 @@ typedef struct { u8 pad[3]; u8 a; u8 b; u8 c; } E;
 
 extern u8 *func_020cb888(s32 a);
 extern E *func_020cb494(s32 i);
-extern s32 func_020b59a8(s32 a, s32 b, s32 c);
+extern s32 UnitData_GetProperty(s32 a, s32 b, s32 c);
 
 s32 func_020b7e14(s32 a, s32 b, s32 c, s32 d, s32 *out)
 {
@@ -18,7 +18,7 @@ s32 func_020b7e14(s32 a, s32 b, s32 c, s32 d, s32 *out)
 
     p = func_020cb888(d);
     found = 0;
-    if (func_020b59a8(found, c, 0x8a) == 0) {
+    if (UnitData_GetProperty(found, c, 0x8a) == 0) {
         if (p[0] == c) found = 1;
         if (p[1] == c) found = 1;
         if (p[2] == c) found = 1;
@@ -36,7 +36,7 @@ s32 func_020b7e14(s32 a, s32 b, s32 c, s32 d, s32 *out)
 body:
     e = func_020cb494(i);
     v = e->a;
-    if (a == func_020b59a8(0, v, 0x5a)) {
+    if (a == UnitData_GetProperty(0, v, 0x5a)) {
         eb = e->b;
         if (eb == 0 && e->c == 0) {
             goto hit;

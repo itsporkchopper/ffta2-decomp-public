@@ -21,7 +21,7 @@ typedef struct {
 } L;
 
 extern L data_021299d0;
-extern void func_020a18a4(s32 a, s32 *b);
+extern void Heap_FreeById(s32 a, s32 *b);
 extern void Mem_FreeThunk(s32 p);
 extern void DList_RemoveAndFree(N *n, L *l);
 
@@ -31,9 +31,9 @@ void func_0204bdac(N *n)
     if (n->f14 != -1) {
         if (n->b7 == 0) {
             if (n->b6 == 0) {
-                func_020a18a4(1, &n->f14);
+                Heap_FreeById(1, &n->f14);
             } else {
-                func_020a18a4(8, &n->f14);
+                Heap_FreeById(8, &n->f14);
             }
         }
     }

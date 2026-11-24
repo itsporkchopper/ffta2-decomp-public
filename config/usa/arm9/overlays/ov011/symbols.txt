@@ -13,7 +13,7 @@ func_ov011_02133d18 kind:function(arm,size=0x80) addr:0x02133d18
 func_ov011_02133d98 kind:function(arm,size=0x170) addr:0x02133d98
 func_ov011_02133f08 kind:function(arm,size=0x70) addr:0x02133f08
 func_ov011_02133f78 kind:function(arm,size=0x664) addr:0x02133f78
-func_ov011_021345dc kind:function(arm,size=0x18) addr:0x021345dc
+PartyMenu_GetSelectedEntry kind:function(arm,size=0x18) addr:0x021345dc
 func_ov011_021345f4 kind:function(arm,size=0x44) addr:0x021345f4
 func_ov011_02134638 kind:function(arm,size=0x50) addr:0x02134638
 func_ov011_02134688 kind:function(arm,size=0x34) addr:0x02134688
@@ -248,7 +248,7 @@ data_ov011_02143c68 kind:data(any) addr:0x02143c68
 data_ov011_02143c78 kind:data(any) addr:0x02143c78
 data_ov011_02143c84 kind:data(any) addr:0x02143c84
 data_ov011_02143c90 kind:data(any) addr:0x02143c90
-data_ov011_02143ca0 kind:bss addr:0x02143ca0
+gPartyMenu kind:bss addr:0x02143ca0
 data_ov011_02143ca8 kind:bss addr:0x02143ca8
 data_ov011_02143ccc kind:bss addr:0x02143ccc
 data_ov011_02143df8 kind:bss addr:0x02143df8

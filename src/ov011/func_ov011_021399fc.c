@@ -39,7 +39,7 @@ typedef struct {
 typedef struct { u8 pad[0x7c]; u8 *sub; u8 pad2[0x84 - 0x80]; u8 *f84; u8 pad3[0x218 - 0x88]; St *st; } Obj;
 
 extern void func_020b491c(void *, u32, u32);
-extern Wf *func_020b1888(void *, u32);
+extern Wf *UiElement_FindById(void *, u32);
 extern void func_020b02dc(void *, u32, u32);
 extern u32 func_020a4e88(u32);
 extern void func_020b0460(void *, u32);
@@ -47,7 +47,7 @@ extern void func_020afc78(void *, u32, s32);
 extern void func_020afc1c(void *, u32);
 extern void func_020b0c04(void *, u32);
 extern void func_020b0dd4(void *, u32, void *, u32);
-extern void func_020b0b7c(void *, u32);
+extern void UiImage_SetPaletteIndex(void *, u32);
 
 s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
 {
@@ -61,7 +61,7 @@ s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
     e = &((Bank *)w)->s[((Bank *)w)->order[idx]];
 
     func_020b491c(o->sub, a2, idx);
-    w = func_020b1888(h, 0xb);
+    w = UiElement_FindById(h, 0xb);
     func_020b02dc(w, e->b, 0);
     w->f27 = (e->f0 == 0);
     if (e->f1) {
@@ -69,13 +69,13 @@ s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
     } else {
         func_020b0460(w, func_020a4e88(0));
     }
-    w = func_020b1888(h, 8);
+    w = UiElement_FindById(h, 8);
     func_020afc78(w, 0, ((s8 *)e->a)[2]);
     func_020afc1c(w, (u8)(e->f0 == 0));
-    w = func_020b1888(h, 5);
+    w = UiElement_FindById(h, 5);
     func_020afc78(w, 0, ((s8 *)e->a)[3]);
     func_020afc1c(w, (u8)(e->f0 == 0));
-    w = func_020b1888(h, 0xd);
+    w = UiElement_FindById(h, 0xd);
     e = (Slot *)o->sub;
     if (e == 0) {
         v = 0;
@@ -89,6 +89,6 @@ s32 func_ov011_021399fc(Obj *o, void *h, u32 a2, u32 idx)
         func_020b0dd4(w, 0, st, 0x80);
         ((Ent *)st)->f84 = 0;
     }
-    func_020b0b7c(w, ((Ent *)st)->b80);
+    UiImage_SetPaletteIndex(w, ((Ent *)st)->b80);
     return 1;
 }

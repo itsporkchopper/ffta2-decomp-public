@@ -6,11 +6,11 @@ extern struct { u8 pad[0xc]; s32 fc; u8 pad2[4]; s32 f14; } data_02130174;
 extern struct { u8 pad[0xc0]; u32 fc0; u8 pad2[0x864 - 0xc4]; u32 f864; } data_02130510;
 extern void func_020ab8d0(void);
 extern void func_020ada80(void);
-extern u32 func_020b4e18(u32, s32);
-extern s32 func_020b5980(u32, s32);
+extern u32 Unit_GetProperty(u32, s32);
+extern s32 Unit_TestFlagSafe(u32, s32);
 extern void func_02061300(void *, s32, s32);
-static inline BOOL t1(u32 a) { return (func_020b4e18(a, 8) & 1) != 0; }
-static inline BOOL t4(u32 a) { return (func_020b4e18(a, 8) & 4) != 0; }
+static inline BOOL t1(u32 a) { return (Unit_GetProperty(a, 8) & 1) != 0; }
+static inline BOOL t4(u32 a) { return (Unit_GetProperty(a, 8) & 4) != 0; }
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 void func_020ad2dc(u32 *list, s32 n, u8 flag) {
@@ -44,10 +44,10 @@ body:
     } else {
         f->b1 = 0;
     }
-    if (func_020b5980(list[i], 1) != 0) {
+    if (Unit_TestFlagSafe(list[i], 1) != 0) {
         g->fl[i].b3 = 1;
         g->fl[i].b2 = 0;
-    } else if (func_020b5980(list[i], 9) != 0) {
+    } else if (Unit_TestFlagSafe(list[i], 9) != 0) {
         g->fl[i].b3 = 0;
         g->fl[i].b2 = 1;
     } else {

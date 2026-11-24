@@ -8,14 +8,14 @@ typedef struct {
     s32 f12 : 1;
 } Self;
 
-extern u8 *func_ov011_021345dc(Self *);
+extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void func_02112360(void);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern u16 func_02111624(void);
 extern void func_0211173c(void *);
 
 void func_ov011_0213855c(Self *self) {
-    u8 *o = func_ov011_021345dc(self);
+    u8 *o = PartyMenu_GetSelectedEntry(self);
     u16 buf[5];
     s32 i;
     if (self->f12) {

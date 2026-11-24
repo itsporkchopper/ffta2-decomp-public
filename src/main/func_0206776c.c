@@ -7,7 +7,7 @@
 
 extern void func_01ff9218(void *, const char *, ...);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 func_020b82c8(u32 a, u32 b);
 extern u32 func_020b8664(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
@@ -18,7 +18,7 @@ extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern void func_0205d83c(void *n, u8 *a, u8 *b);
 extern u32 func_0205d784(void *a, u32 b, u32 c);
 extern u32 UnitActor_GetUnit(void);
-extern void func_020d0c78(u32 a, u32 b);
+extern void SaveData_SetByteVariable(u32 a, u32 b);
 extern s32 func_02049b38(u32 a, s32 b, u32 c);
 extern void func_02082b24(u8 *self, u32 r9, u32 r8, u32 d, u32 e);
 extern void func_020700dc(void *);
@@ -97,7 +97,7 @@ typedef struct { u8 pad[0x1c]; s16 h30; u8 pb[2]; } Hh;
 
 static inline s32 chk(u32 id)
 {
-    return (func_020b4e18(id, 8) & 0x20) != 0;
+    return (Unit_GetProperty(id, 8) & 0x20) != 0;
 }
 static inline s32 ge(u32 a, u32 b)
 {
@@ -141,8 +141,8 @@ top:
     r7 = r6;
     MI_CpuFill8(&w[0], r6, 0x10);
     r5 = r6;
-    t74.h0c = func_020b4e18(A, 0x1f);
-    t74.h0e = func_020b4e18(A, 0x1d);
+    t74.h0c = Unit_GetProperty(A, 0x1f);
+    t74.h0e = Unit_GetProperty(A, 0x1d);
     if (C == 0) {
         F(u32, 0xc930) &= ~0x40000000;
         *(u32 *)(self + 0x208) = func_0206fdb8(Battle_GetContext(), A, B, &w[0], &t74);
@@ -225,7 +225,7 @@ top:
         en[0].fl.f3 = r5;
         en[0].fl.a1 = 1;
         *(u32 *)(self + 0x208) = 0x80000000;
-        func_020d0c78(0x173, 0);
+        SaveData_SetByteVariable(0x173, 0);
         break;
     case 13:
         if (func_02049b38(0x90b3, -1, F(u32, 0xc90c)) != 0) goto top;
@@ -329,13 +329,13 @@ e78:
             t40 = t74;
             r6 = (r7 - 1) * 0x1c;
             t40.lo = 6;
-            r4 = func_020b4e18(A, 0x1f);
+            r4 = Unit_GetProperty(A, 0x1f);
             {
                 s32 d = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
                 if (d < 0) d = 0;
                 t40.h0c = d;
             }
-            r4 = func_020b4e18(A, 0x1d);
+            r4 = Unit_GetProperty(A, 0x1d);
             {
                 s32 d = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
                 if (d < 0) d = 0;

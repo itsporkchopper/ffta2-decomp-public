@@ -33,8 +33,8 @@ extern u32 *func_020fad98(Pt *p);
 extern Ob *func_0207b898(u32 a);
 extern Un *func_0207b8dc(Ob *q, u32 a, u32 b);
 extern s32 func_020621f8(u32 id);
-extern s32 func_020b5980(u32 id, u32 k);
-extern u32 func_020b5424(u32 id, u32 k);
+extern s32 Unit_TestFlagSafe(u32 id, u32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern u32 func_020634ec(u32 id);
@@ -84,13 +84,13 @@ body2:
         r7 = (u32)func_0207b898(A);
         ((Ob *)r7)->b35 = 0xc;
         r9 = func_020621f8(n->id);
-        v48 = func_020b5980(n->id, 2);
+        v48 = Unit_TestFlagSafe(n->id, 2);
         MI_CpuFill8(&l, 0, 0x2c);
         MI_CpuFill8(B + 0x4c0 + 0xc000, 0, 0xc);
         MI_CpuFill8(B + 0xb4 + 0xc400, 0, 0xc);
         r8 = func_0207b8dc((Ob *)r7, 0, 0);
         r8->f10 = n->id;
-        r8->f1b = (u8)func_020b5424(n->id, 0x30);
+        r8->f1b = (u8)Unit_GetBattleSlotProperty(n->id, 0x30);
         r8->h18 = (u8)((*func_020fad98(p) << 20) >> 28);
         r7 = func_020634ec(n->id);
         v34 = func_02063524(n->id);
@@ -107,7 +107,7 @@ body2:
         } else {
             r9 = 0;
         }
-        if (v48 == 0 && func_020b5980(n->id, 2) != 0) {
+        if (v48 == 0 && Unit_TestFlagSafe(n->id, 2) != 0) {
             t1 = 1;
         } else {
             t1 = 0;

@@ -15,7 +15,7 @@ func_ov009_0213456c kind:function(arm,size=0x438) addr:0x0213456c
 func_ov009_021349a4 kind:function(arm,size=0xb8) addr:0x021349a4
 func_ov009_02134a5c kind:function(arm,size=0x220) addr:0x02134a5c
 func_ov009_02134c7c kind:function(arm,size=0x14) addr:0x02134c7c
-func_ov009_02134c90 kind:function(arm,size=0x160) addr:0x02134c90
+SaveMenu_Main kind:function(arm,size=0x160) addr:0x02134c90
 data_ov009_02134e00 kind:data(any) addr:0x02134e00
 data_ov009_02134e0c kind:data(any) addr:0x02134e0c
 data_ov009_02134e18 kind:data(any) addr:0x02134e18

@@ -1,13 +1,13 @@
 #include "types.h"
 
 typedef struct { u8 pad[8]; u8 b8; } O;
-extern u32 func_020b4e18(void *, s32);
+extern u32 Unit_GetProperty(void *, s32);
 extern void func_0206e018(void *, u8 *, u8 *);
 extern void func_020bcd00(s32, s32);
 
-static inline BOOL z6(void *o) { return func_020b4e18(o, 6) == 0; }
-static inline BOOL t20(void *o) { return (func_020b4e18(o, 8) & 0x20) != 0; }
-static inline BOOL t1000(void *o) { return (func_020b4e18(o, 8) & 0x1000) != 0; }
+static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
+static inline BOOL t20(void *o) { return (Unit_GetProperty(o, 8) & 0x20) != 0; }
+static inline BOOL t1000(void *o) { return (Unit_GetProperty(o, 8) & 0x1000) != 0; }
 
 void func_02098030(O *a)
 {
@@ -19,7 +19,7 @@ void func_02098030(O *a)
         if (t1000(a)) fl = 1;
     }
     if (fl == 0) return;
-    func_020b4e18(a, 1);
+    Unit_GetProperty(a, 1);
     func_0206e018(a, &pr[1], &pr[0]);
     a->b8 = 0;
     func_020bcd00((u8)(pr[1] - 1), pr[0]);

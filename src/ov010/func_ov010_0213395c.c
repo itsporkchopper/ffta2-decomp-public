@@ -35,14 +35,14 @@ typedef struct {
     u8 w7c[1];
 } O;
 
-extern G *data_ov010_021357a0;
+extern G *gTitle;
 extern u16 data_ov010_02135728[];
-#define SET(id, v) func_020afb64(func_020b1888(o->sub, id), v)
-#define BR(id) w = func_020b1888(o->sub, id); func_020afbc0(w, data_ov010_021357a0->w108 & 0xff); func_020afd68(w)
+#define SET(id, v) func_020afb64(UiElement_FindById(o->sub, id), v)
+#define BR(id) w = UiElement_FindById(o->sub, id); func_020afbc0(w, gTitle->w108 & 0xff); func_020afd68(w)
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
-extern void func_020b278c(void *a, s32 b, s32 c, u32 d, u32 e);
-extern void func_020b25c8(void *a);
-extern W *func_020b1888(void *a, u32 b);
+extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
+extern void UiObj_ShowTree(void *a);
+extern W *UiElement_FindById(void *a, u32 b);
 extern void func_020afbc0(void *a, u32 b);
 extern void func_020afd68(void *a);
 extern void func_020afd00(void *a, u32 b);
@@ -59,7 +59,7 @@ u32 func_ov010_0213395c(O *o, u32 *b)
         u16 ids[3];
         s32 rect[4];
         s32 i;
-        u32 v = data_ov010_021357a0->w18;
+        u32 v = gTitle->w18;
         if (o == 0) {
             r = 0;
         } else {
@@ -70,12 +70,12 @@ u32 func_ov010_0213395c(O *o, u32 *b)
         ids[2] = data_ov010_02135728[9];
         SET(0xe, 0);
         SET(0x10, 0);
-        func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
+        UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         func_020ca704(o->w7c);
         i = 0;
         goto cond1;
     body1: {
-            W *w = func_020b1888(o->sub, ids[i]);
+            W *w = UiElement_FindById(o->sub, ids[i]);
             func_020afd00(w, 1);
             rect[0] = o->x + w->hc;
             rect[1] = o->y + w->he;
@@ -86,26 +86,26 @@ u32 func_ov010_0213395c(O *o, u32 *b)
         i++;
     cond1:
         if (i < 3) goto body1;
-        func_020b25c8(o);
+        UiObj_ShowTree(o);
         break;
     }
     case 8: {
         W *w;
-        if (data_ov010_021357a0->wf4 == 0) {
+        if (gTitle->wf4 == 0) {
             SET(1, 0);
             SET(3, 1);
         } else {
             SET(1, 1);
             SET(3, 0);
         }
-        if (data_ov010_021357a0->wf4 == 1) {
+        if (gTitle->wf4 == 1) {
             SET(0x1b, 0);
             SET(0x1d, 1);
         } else {
             SET(0x1b, 1);
             SET(0x1d, 0);
         }
-        if (data_ov010_021357a0->wf4 == 2) {
+        if (gTitle->wf4 == 2) {
             SET(0x28, 0);
             SET(0x2a, 1);
         } else {

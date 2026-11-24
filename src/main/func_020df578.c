@@ -31,30 +31,30 @@ extern const S16 data_0211b104;
 extern s32 func_020e501c(const char *a, s32 b, void *c);
 extern s32 func_020e51f0(s32 a, const char *b);
 extern Q *func_020b1084(void *a, s32 b, s32 c, void *d);
-extern u8 *func_020b1888(void *p, s32 n);
+extern u8 *UiElement_FindById(void *p, s32 n);
 extern void func_020b3790(void *a, void *b);
 extern void func_020df370(void);
 extern void func_020df488(O *o);
-extern void func_020b278c(O *o, s32 a, s32 b, s32 c, s32 d);
+extern void UiObj_SetRect(O *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b2574(O *o, void *p);
-extern void func_020b25c8(O *o);
+extern void UiObj_ShowTree(O *o);
 extern void func_020e0efc(s32 a, s32 b, s32 c);
 extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
 extern void func_020a2ae8(s32 n);
 extern void func_020ca704(void *p);
 extern void func_020ca730(void *p, void *r, s32 n);
-extern void func_020ca9bc(void *p);
+extern void HitRects_Register(void *p);
 extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 func_020ca7b4(void *p, s32 a, s32 b, s32 c);
+extern s32 HitRects_FindAt(void *p, s32 a, s32 b, s32 c);
 extern s32 func_020e0cc0(s32 n);
-extern void func_020b26d8(O *o);
+extern void UiObj_RequestDestroy(O *o);
 extern void func_020b1834(void *p);
 extern void func_020df524(O *o);
-extern void func_020caa18(void *p);
+extern void HitRects_Unregister(void *p);
 extern void func_020e0bc8(s32 n);
-extern void func_020e50b8(s32 h);
+extern void ResourceLoad_RequestDestroy(s32 h);
 extern s32 Stub_ReturnZero(O *o, s32 n);
 
 s32 func_020df578(O *self, M *m)
@@ -80,13 +80,13 @@ s32 func_020df578(O *self, M *m)
         h = func_020e51f0(self->f8c, data_0211e0e0);
         if (self == 0) q = 0;
         else q = func_020b1084((u8 *)self + 0x24, h, 0xa, self);
-        self->f88 = *(O **)(func_020b1888((u8 *)self + 0x24, 0x16) + 0x14);
+        self->f88 = *(O **)(UiElement_FindById((u8 *)self + 0x24, 0x16) + 0x14);
         func_020b3790(self->f88, func_020df370);
         func_020df488(self);
-        func_020b278c(self, q->h4, q->h6, q->h8, q->ha);
+        UiObj_SetRect(self, q->h4, q->h6, q->h8, q->ha);
         buf = data_0211b104;
         func_020b2574(self, &buf);
-        func_020b25c8(self);
+        UiObj_ShowTree(self);
         func_020e0efc(0, 0, 0);
         func_020e0efc(2, 0, 0);
         func_020e0ac0(0, 3, 0x23de, 0);
@@ -102,7 +102,7 @@ s32 func_020df578(O *self, M *m)
         r.b = r.t + self->h22;
         func_020ca704(self->f90);
         func_020ca730(self->f90, &r, 1);
-        func_020ca9bc(self->f90);
+        HitRects_Register(self->f90);
         self->f84 = 4;
         break;
     case 12:
@@ -113,14 +113,14 @@ s32 func_020df578(O *self, M *m)
         if (t != 0) {
             if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
                 if (t & 4) {
-                    if (func_020ca7b4(self->f90, pr[1], pr[0], 1) >= 0) k = 0x10;
+                    if (HitRects_FindAt(self->f90, pr[1], pr[0], 1) >= 0) k = 0x10;
                 } else if (t & 2) {
                     if (func_020e0cc0(3) == 3) k = 2;
                 }
             }
         }
         if (k & 2) {
-            func_020b26d8(self);
+            UiObj_RequestDestroy(self);
         } else if (k & 0x20) {
             if (self->f85 == 0) self->f85 = 3;
             else self->f85--;
@@ -138,7 +138,7 @@ s32 func_020df578(O *self, M *m)
         func_020df524(self);
         break;
     case 4:
-        func_020caa18(self->f90);
+        HitRects_Unregister(self->f90);
         func_020e0bc8(0);
         func_020a2ae8(3);
         self->f84 = 5;
@@ -146,7 +146,7 @@ s32 func_020df578(O *self, M *m)
         break;
     case 2:
         if (self->f8c != 0) {
-            func_020e50b8(self->f8c);
+            ResourceLoad_RequestDestroy(self->f8c);
             self->f8c = 0;
         }
         data_02131644[2] = 0;

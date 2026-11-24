@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_020b5424(u32 id, u32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern u32 func_020c4200(void *o, s32 k, u32 n);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 id);
@@ -15,10 +15,10 @@ s32 func_020c7d1c(u32 *o, s32 k, s32 lim, u8 *out)
     u32 x0;
     u32 y0;
     u8 a, b, c, d;
-    x0 = func_020b5424(o[0], 0x2e) & 0xff;
-    y0 = func_020b5424(o[0], 0x2f) & 0xff;
+    x0 = Unit_GetBattleSlotProperty(o[0], 0x2e) & 0xff;
+    y0 = Unit_GetBattleSlotProperty(o[0], 0x2f) & 0xff;
     n = func_020c4200(o, k, 1);
-    lm = func_020b5424(o[0], 0x34) & 0xff;
+    lm = Unit_GetBattleSlotProperty(o[0], 0x34) & 0xff;
     if (lim < 0) lm = 0xff;
     else if ((s32)lm > lim) lm = lim & 0xff;
     h = Battle_GetContext();

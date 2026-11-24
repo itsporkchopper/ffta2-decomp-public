@@ -3,7 +3,7 @@
 extern void func_020210b4(s32);
 extern void func_020a0e74(s32);
 extern void func_020838e4(s32);
-extern void func_020cad6c(s32, s32);
+extern void SystemData_LoadTable(s32, s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern void func_02088410(s32);
 extern s32 func_020885bc(void);
@@ -47,7 +47,7 @@ void func_ov012_02132fc0(u32 *self) {
         func_020210b4(9);
         func_020a0e74(7);
         func_020838e4(7);
-        func_020cad6c(0x2c, -1);
+        SystemData_LoadTable(0x2c, -1);
         Msg_LoadGroup(8, 0x30, 1);
         func_02088410(7);
         self[2] = 4;
@@ -83,8 +83,8 @@ void func_ov012_02132fc0(u32 *self) {
     case 9:
         func_02093b84(1);
         func_020912e4();
-        func_020cad6c(10, -1);
-        func_020cad6c(11, -1);
+        SystemData_LoadTable(10, -1);
+        SystemData_LoadTable(11, -1);
         self[2] = 10;
         break;
     case 10: {

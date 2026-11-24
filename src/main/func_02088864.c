@@ -7,7 +7,7 @@ extern const char data_0211cb54[];
 extern s32 func_0201f568(void);
 extern void func_020dffe4(s32 a);
 extern void func_020a4b40(void);
-extern void func_020a370c(const char *s);
+extern void UiTexture_FindByName(const char *s);
 extern void func_020a2d04(void);
 extern void func_020e1940(void);
 
@@ -19,9 +19,9 @@ void func_02088864(void)
     }
     func_020dffe4(0);
     func_020a4b40();
-    func_020a370c(data_0211cb44);
+    UiTexture_FindByName(data_0211cb44);
     func_020a2d04();
-    func_020a370c(data_0211cb54);
+    UiTexture_FindByName(data_0211cb54);
     func_020a2d04();
     func_020e1940();
     g->f60 = 0;

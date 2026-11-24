@@ -13,7 +13,7 @@ typedef struct {
 typedef struct { u16 id; u16 x; u32 y; } Ent;
 typedef struct { u16 a; u16 b; } Out;
 
-extern s32 func_020b4e18(s32 o, s32 n);
+extern s32 Unit_GetProperty(s32 o, s32 n);
 extern Ent *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void Mem_Free(void *p);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -21,7 +21,7 @@ extern s32 func_020b6b4c(s32 a, void *p, s32 o, W *w);
 extern s32 func_020b5110(s32 o);
 extern u8 *func_020bbde8(s32 a, s32 id, s32 x, s32 t, u32 *cnt, s32 z0, s32 z1);
 
-static inline BOOL z6(s32 a) { return func_020b4e18(a, 6) == 0; }
+static inline BOOL z6(s32 a) { return Unit_GetProperty(a, 6) == 0; }
 
 s32 func_020b7c40(s32 a, s32 b, Out *out)
 {
@@ -60,7 +60,7 @@ s32 func_020b7c40(s32 a, s32 b, Out *out)
             flag = 1;
         }
     }
-    t = (u8)func_020b4e18(a, 6);
+    t = (u8)Unit_GetProperty(a, 6);
     i = 0;
     goto cond;
 body:

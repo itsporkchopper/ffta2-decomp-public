@@ -60,7 +60,7 @@ extern void func_ov004_0213cfc4(void);
 extern void func_ov004_02139164(void);
 extern void Task_Pause(void *);
 extern s32 func_ov004_0213932c(C *);
-extern s32 func_020b1cfc(s32, s32, void *, s32);
+extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void func_ov004_02135ca4(void);
 extern void func_ov004_02136420(void);
 extern void func_ov004_0213a02c(C *);
@@ -81,14 +81,14 @@ extern s32 func_020d0f6c(s32, s32, s32);
 extern void func_020d0f7c(s32, s32);
 extern s32 func_02027de8(s32);
 extern void Task_Kill(void *);
-extern void func_ov004_02134510(s32);
+extern void Auction_PlaySound(s32);
 extern void func_ov004_0213acc4(void);
 extern void func_ov004_0213ad30(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca7b4(void *, s32, s32, s32);
+extern s32 HitRects_FindAt(void *, s32, s32, s32);
 extern void func_020ca4ac(void);
 extern void func_ov004_0213d128(u32, u32);
 extern void func_ov004_02137a78(void *);
@@ -108,14 +108,14 @@ extern void func_ov004_02139840(C *, s32, s32);
 extern void func_ov004_02139790(void *);
 extern void func_ov004_0213a1e0(C *);
 extern void func_ov004_02138768(void);
-extern void func_020b26d8(s32);
+extern void UiObj_RequestDestroy(s32);
 extern void func_ov004_021390e0(C *, s32, s32);
 extern void func_ov004_0213cda0(void);
 extern void func_ov004_0213c4cc(C *);
 extern s32 func_020d3a5c(void);
 extern s32 func_020ef450(void);
-extern void func_020d0c78(s32, s32);
-extern void func_020d0c20(s32, s32);
+extern void SaveData_SetByteVariable(s32, s32);
+extern void SaveData_SetFlag(s32, s32);
 extern void func_ov004_02133668(void);
 extern void func_ov004_021377fc(C *);
 
@@ -180,9 +180,9 @@ top:
     Task_Pause(h14);
     if (func_ov004_0213932c(a) != 0) goto end;
     DD->cnt = 0;
-    DD->h34 = func_020b1cfc(0, 0x7c, func_ov004_02135ca4, 0);
+    DD->h34 = UiObj_Create(0, 0x7c, func_ov004_02135ca4, 0);
     if (((FlagA1 *)(g + 0xa1))->bit4 == 0) {
-        DD->h38 = func_020b1cfc(0, 0x80, func_ov004_02136420, 0);
+        DD->h38 = UiObj_Create(0, 0x80, func_ov004_02136420, 0);
     }
     func_ov004_0213a02c(a);
     Task_Resume(h14);
@@ -216,7 +216,7 @@ w3:
     }
     Task_Kill(r4);
     a->cb(8);
-    func_ov004_02134510(0x801c);
+    Auction_PlaySound(0x801c);
     a->cb(0x20);
     if (s8v != 0) {
         func_02042534(s8v, 0x3c, 0x64);
@@ -236,7 +236,7 @@ loop:
     s0 = func_020ca450();
     if (s0 & 5) {
         if (Touch_GetPos(&b1d, &b1c) != 0) {
-            s32 x = func_020ca7b4((u8 *)DD + 0x8dac, b1d, b1c, 4);
+            s32 x = HitRects_FindAt((u8 *)DD + 0x8dac, b1d, b1c, 4);
             s32 v = 0;
             switch (x) {
             case 2: v = 1; break;
@@ -268,7 +268,7 @@ loop:
             DD->n = DD->n + 1;
             DD->d84 = func_020d0f6c(1, 0, 0);
             func_020d0f7c(DD->d84, 1);
-            func_ov004_02134510(0x8018);
+            Auction_PlaySound(0x8018);
             func_ov004_0213a5d0();
 w4:
             if (func_ov004_02137c34() != 0) {
@@ -340,7 +340,7 @@ c7:
             a->cb(0x3c);
         }
         func_ov004_0213d264();
-        func_ov004_02134510(0x801d);
+        Auction_PlaySound(0x801d);
         a->cb(0x18);
         r4 = Task_Create(6, func_ov004_0213d064, 0x400, a->x);
         r10 = func_020d0f6c(7, 0, 0);
@@ -365,9 +365,9 @@ w8:
     }
     func_ov004_0213a1e0(a);
     func_ov004_02138768();
-    func_020b26d8(DD->h34);
+    UiObj_RequestDestroy(DD->h34);
     if (DD->h38 != 0) {
-        func_020b26d8(DD->h38);
+        UiObj_RequestDestroy(DD->h38);
         DD->h38 = 0;
     }
     if (r10 != 0) {
@@ -401,11 +401,11 @@ end:
     Task_Kill(h14);
     func_ov004_0213c4cc(a);
     if (func_020d3a5c() == 0x172) {
-        func_020d0c78(0xc3, func_020ef450());
+        SaveData_SetByteVariable(0xc3, func_020ef450());
     }
-    func_020d0c20(0x3a, 1);
-    func_020d0c20(0x711, 1);
-    func_020d0c20(0x4a, 1);
+    SaveData_SetFlag(0x3a, 1);
+    SaveData_SetFlag(0x711, 1);
+    SaveData_SetFlag(0x4a, 1);
     func_ov004_02133668();
     func_ov004_021377fc(a);
 }

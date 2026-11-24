@@ -37,18 +37,18 @@ typedef struct C {
 extern u8 *func_0207b898(void *);
 extern N *List_Remove(N *, N *);
 extern u32 List_Append(u32, void *);
-extern s32 func_020b5980(s32, s32);
+extern s32 Unit_TestFlagSafe(s32, s32);
 extern E *func_0207b8dc(void *, s32, s32);
 extern void Unit_SetFlag(s32, s32, s32);
-extern u32 func_020b4e18(s32, s32);
+extern u32 Unit_GetProperty(s32, s32);
 extern u16 func_02070478(void *, s32, s32, void *, s32);
 extern void func_020f1358(u32, s32);
 extern void *Mem_AllocHeap5Tail(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 data_0211c8f4[];
 
-static inline BOOL chk400(E *e) { return (func_020b4e18(e->f10, 8) & 0x400) != 0; }
-static inline BOOL chk1(E *e) { return (func_020b4e18(e->f10, 8) & 1) != 0; }
+static inline BOOL chk400(E *e) { return (Unit_GetProperty(e->f10, 8) & 0x400) != 0; }
+static inline BOOL chk1(E *e) { return (Unit_GetProperty(e->f10, 8) & 1) != 0; }
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
@@ -83,7 +83,7 @@ b3:
     m = n->next;
     c->l0c = List_Remove(c->l0c, n);
     if (n->h14 == 3) goto next;
-    if (n->h14 == 0 && func_020b5980(n->f10, 1) == 0) goto next;
+    if (n->h14 == 0 && Unit_TestFlagSafe(n->f10, 1) == 0) goto next;
     e = func_0207b8dc(t, 0, 0);
     e->f10 = n->f10;
     e->h18 = (u8)(n->h14 | ((n->b0 || n->b2) ? 0x80 : 0));

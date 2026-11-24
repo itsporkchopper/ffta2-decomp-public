@@ -19,7 +19,7 @@ extern void func_020a2ae8(s32);
 extern void func_020a0670(s32);
 extern void func_020a0798(s32);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
-extern void func_020b48f4(void *, s32);
+extern void UiObj_SetHitTestEnabled(void *, s32);
 
 void func_ov011_02134d94(Self *self) {
     if (func_020e1190() != 0) {
@@ -31,5 +31,5 @@ void func_ov011_02134d94(Self *self) {
     func_020a0798(4);
     self->fl |= 0x4000;
     self->w1f4 = func_ov011_0213f1fc(self->h212, self->b1f8, 1, 0, 0);
-    func_020b48f4(self->o, 0);
+    UiObj_SetHitTestEnabled(self->o, 0);
 }

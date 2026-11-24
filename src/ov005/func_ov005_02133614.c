@@ -4,10 +4,10 @@ typedef struct { u8 pad[0x7c]; u8 *sub; } Obj;
 typedef struct { u8 b[4]; } T4;
 typedef struct { u8 pad0; u8 b1; u16 h2; } Ent4;
 
-extern u8 *data_ov005_02138dc0;
+extern u8 *gAuctionSub;
 extern const u8 data_021318ac[4];
 
-extern u32 *func_020b1888(void *, u32);
+extern u32 *UiElement_FindById(void *, u32);
 extern void func_020b020c(void *, u32, u32);
 extern void func_020afb64(void *, u32);
 extern void func_020b0b90(void *, u32);
@@ -33,15 +33,15 @@ u32 func_ov005_02133614(Obj *o, void *h, u32 unused, s32 idx)
     Ent4 *p;
     u8 t[4];
 
-    func_020b020c(func_020b1888(h, 4), (u16)(idx + 0x3e9b), 0);
+    func_020b020c(UiElement_FindById(h, 4), (u16)(idx + 0x3e9b), 0);
     {
         s32 v;
         u8 *sb = o->sub;
         if (sb != 0) { v = *(s16 *)(sb + 0x9e) * (*(s16 *)(sb + 0xa6) + *(s16 *)(sb + 0xa4)) + (*(s16 *)(sb + 0xa8) + *(s16 *)(sb + 0xa2)); } else { v = 0; }
         if (v != idx) eq = 0; else eq = 1;
     }
-    func_020afb64(func_020b1888(h, 0), (u8)eq);
-    w = func_020b1888(h, 5);
+    func_020afb64(UiElement_FindById(h, 0), (u8)eq);
+    w = UiElement_FindById(h, 5);
     if (idx >= 4) {
         w[2] &= ~0x400000;
     } else {
@@ -50,30 +50,30 @@ u32 func_ov005_02133614(Obj *o, void *h, u32 unused, s32 idx)
     }
     if (idx >= 0 && idx <= 3) {
         p = (Ent4 *)(func_020cb770(0) + 4) + idx;
-        func_020afc78(func_020b1888(h, 6), 0, p->h2);
+        func_020afc78(UiElement_FindById(h, 6), 0, p->h2);
         t[0] = data_021318ac[0];
         t[1] = data_021318ac[1];
         t[2] = data_021318ac[2];
         t[3] = data_021318ac[3];
         idx = t[idx];
-        if (p->h2 > *(s32 *)(data_ov005_02138dc0 + 0x158) || idx == p->b1) {
-            func_020b1888(h, 4)[2] |= 0x8000000;
-            func_020afc1c(func_020b1888(h, 6), 1);
-            func_020afc1c(func_020b1888(h, 0xb), 1);
+        if (p->h2 > *(s32 *)(gAuctionSub + 0x158) || idx == p->b1) {
+            UiElement_FindById(h, 4)[2] |= 0x8000000;
+            func_020afc1c(UiElement_FindById(h, 6), 1);
+            func_020afc1c(UiElement_FindById(h, 0xb), 1);
         } else {
-            func_020b1888(h, 4)[2] &= ~0x8000000;
-            func_020afc1c(func_020b1888(h, 6), 0);
-            func_020afc1c(func_020b1888(h, 0xb), 0);
+            UiElement_FindById(h, 4)[2] &= ~0x8000000;
+            func_020afc1c(UiElement_FindById(h, 6), 0);
+            func_020afc1c(UiElement_FindById(h, 0xb), 0);
         }
-        func_020afc78(func_020b1888(h, 0xb), 0, idx);
+        func_020afc78(UiElement_FindById(h, 0xb), 0, idx);
     } else {
         void *q;
         func_020b18c4(h, 0x10);
-        func_020b1888(h, 4)[2] &= ~0x8000000;
-        q = func_020b1888(h, 6);
+        UiElement_FindById(h, 4)[2] &= ~0x8000000;
+        q = UiElement_FindById(h, 6);
         func_020afb64(q, 0);
         func_020afc1c(q, 0);
-        q = func_020b1888(h, 0xb);
+        q = UiElement_FindById(h, 0xb);
         func_020afb64(q, 0);
         func_020afc1c(q, 0);
     }

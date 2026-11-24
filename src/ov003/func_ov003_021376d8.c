@@ -19,7 +19,7 @@ typedef struct { s16 x, y; } P;
 
 extern G *gWorldMap;
 extern s8 data_ov003_0213ee2c[];
-extern s32 func_020d0bf8(u32);
+extern s32 SaveData_GetFlag(u32);
 extern Slot *func_ov003_02137158(void);
 extern s32 func_020d0f00(s32, void *, void *);
 extern void func_020d0f0c(s32, s32);
@@ -39,7 +39,7 @@ void func_ov003_021376d8(void)
     gWorldMap->f2d4 = 0;
     goto cond;
 body:
-    if (func_020d0bf8((u16)id) != 0) {
+    if (SaveData_GetFlag((u16)id) != 0) {
         v = data_ov003_0213ee2c[i];
         if (v > -1) {
             off = v << 2;

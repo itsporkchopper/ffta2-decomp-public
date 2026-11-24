@@ -62,14 +62,14 @@ extern void MIi_CpuCopy16(void *a, void *b, s32 n);
 extern void MIi_CpuClear16(void *a, void *b, s32 n);
 extern void func_ov013_02135fc0(void);
 extern void func_ov013_02136670(void);
-extern G data_ov013_0213f5c0;
+extern G gWirelessDriverState;
 extern u8 data_ov013_0213f610[];
 extern u8 data_ov013_0213f624[];
 extern u8 data_ov013_0213f634[];
 
 void func_ov013_021362c4(void *unused, u8 *m, s32 err)
 {
-    P *p = data_ov013_0213f5c0.p;
+    P *p = gWirelessDriverState.p;
     u32 t;
     u16 r5;
     u16 r6;
@@ -114,7 +114,7 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
         }
         if (p->f18[t] != 0) {
             p->f18[t]((M *)m);
-            if (data_ov013_0213f5c0.flag == 0) return;
+            if (gWirelessDriverState.flag == 0) return;
         }
         if (*(u16 *)m == 8 || *(u16 *)m == 0xc) {
             if (*(u16 *)m == 8) {
@@ -140,29 +140,29 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
                 else p->f14c = p->f14c & ~(1 << r6);
                 p->f150 = r7;
                 MI_CpuFill8(data_ov013_0213f610, 0, 0x44);
-                data_ov013_0213f5c0.t50 = 0x82;
-                data_ov013_0213f5c0.f52 = 0;
-                data_ov013_0213f5c0.f54 = r5;
-                data_ov013_0213f5c0.f58 = 0;
-                data_ov013_0213f5c0.f5c = 0;
-                data_ov013_0213f5c0.f60 = 0;
-                data_ov013_0213f5c0.f62 = r6;
-                data_ov013_0213f5c0.f70 = r7;
-                data_ov013_0213f5c0.f72 = p->f14c;
-                data_ov013_0213f5c0.f6a = 0xffff;
-                data_ov013_0213f5c0.f8c = w;
+                gWirelessDriverState.t50 = 0x82;
+                gWirelessDriverState.f52 = 0;
+                gWirelessDriverState.f54 = r5;
+                gWirelessDriverState.f58 = 0;
+                gWirelessDriverState.f5c = 0;
+                gWirelessDriverState.f60 = 0;
+                gWirelessDriverState.f62 = r6;
+                gWirelessDriverState.f70 = r7;
+                gWirelessDriverState.f72 = p->f14c;
+                gWirelessDriverState.f6a = 0xffff;
+                gWirelessDriverState.f8c = w;
                 MI_CpuCopy8(src, data_ov013_0213f624, 6);
                 if (r11 != 0) MIi_CpuCopy16(r11, data_ov013_0213f634, 0x18);
                 else MIi_CpuClear16(0, data_ov013_0213f634, 0x18);
-                data_ov013_0213f5c0.f90 = (r7 == 0) ? r8 : r9;
+                gWirelessDriverState.f90 = (r7 == 0) ? r8 : r9;
                 if (r7 != 0) r9 = r8;
-                data_ov013_0213f5c0.f92 = r9;
+                gWirelessDriverState.f92 = r9;
                 r6 = 0;
             loop:
                 {
-                    data_ov013_0213f5c0.f56 = r6;
+                    gWirelessDriverState.f56 = r6;
                     if (p->fcc[r6] != 0) {
-                        data_ov013_0213f5c0.f6c = p->f10c[r6];
+                        gWirelessDriverState.f6c = p->f10c[r6];
                         p->fcc[r6]((M *)data_ov013_0213f610);
                     }
                     r6++;

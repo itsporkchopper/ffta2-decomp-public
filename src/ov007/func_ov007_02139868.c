@@ -6,16 +6,16 @@ typedef struct O {
     u32 f : 1;
     u32 hi : 9;
 } O;
-extern O *func_020b1888(void *a, u32 b);
+extern O *UiElement_FindById(void *a, u32 b);
 extern void func_020b020c(O *o, u32 a, u32 b);
 extern void func_020b039c(O *o);
 extern void func_020b0dd4(O *o, u32 a, u32 b, u32 c);
-extern void func_020b0b7c(O *o, u32 a);
+extern void UiImage_SetPaletteIndex(O *o, u32 a);
 extern void func_020b0b90(O *o, u32 a);
 extern void func_020afb64(O *o, u8 a);
 extern void func_020afc78(O *o, u32 a, u32 b);
 
-#define G(id) func_020b1888(a + 0x24, id)
+#define G(id) UiElement_FindById(a + 0x24, id)
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -55,7 +55,7 @@ body:
         case 0:
             pal = (a + i)[0x2e4];
             func_020b0dd4(o4, (u8)i, *(u32 *)(a + 0x2e8) + (i + 4) * 0x80, 0x80);
-            func_020b0b7c(o4, pal);
+            UiImage_SetPaletteIndex(o4, pal);
             func_020b0b90(o4, (u8)i);
             text = (u16)(*(u16 *)(e + 4) + *(u16 *)(tbl + i * 4 + 2));
             break;
@@ -68,7 +68,7 @@ body:
                 if ((tbl + i * 4)[4] != 0) {
                     pal = 0xb;
                 }
-                func_020b0b7c(o, pal);
+                UiImage_SetPaletteIndex(o, pal);
             }
             o = G(*(u16 *)(e + off + 0x10));
             func_020afb64(o, ((tbl + i * 4)[4] != 0 && flag != 0) ? 1 : 0);

@@ -59,7 +59,7 @@ typedef struct {
     s32 st;
 } Task;
 
-extern G *data_ov011_02143ca0;
+extern G *gPartyMenu;
 
 extern s32 func_0211196c(void);
 extern s32 func_0211195c(void);
@@ -140,7 +140,7 @@ extern s32 func_ov011_0213e984(G *, u32, s32);
 extern void func_ov011_021429cc(Sub *);
 extern void func_020a06a0(s16 *, s32, s16 *);
 extern void *func_ov011_0213e7b4(G *, s32, s32);
-extern s32 func_020b4e18(void *, s32);
+extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024cac(void);
 extern void func_ov011_02142b58(Sub *, s32);
 extern s32 func_02024ccc(void);
@@ -177,7 +177,7 @@ static inline s32 flag_set(s32 v, s32 m) {
 }
 
 void func_ov011_0214158c(Task *task) {
-    G *g = data_ov011_02143ca0;
+    G *g = gPartyMenu;
     u16 b;
     u32 a;
     u32 c;
@@ -563,7 +563,7 @@ void func_ov011_0214158c(Task *task) {
         }
         if (g->fl.b2 != 0) return;
         func_020a06e4(g->p6c->b6e, g->p6c->b6f);
-        if (func_0208ac10() == 5 && flag_set(func_020b4e18(g->p6c->o, 8), 0x200)) {
+        if (func_0208ac10() == 5 && flag_set(Unit_GetProperty(g->p6c->o, 8), 0x200)) {
             func_020a2ae8(0xb);
             g->b612 = 1;
             g->fd0 = func_ov011_0213f1fc(0xcb75, 0, 0, g->b612, 0);

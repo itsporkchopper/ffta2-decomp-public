@@ -4,15 +4,15 @@
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 
-extern u32 func_020b5424(u32 a, u32 b);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 func_0205ea6c(u32 a, u32 b);
 extern s32 func_02047104(u32 a);
 extern s32 func_02045c74(u32 a, u32 b, u32 c);
 extern u32 func_020967dc(u32 a);
-extern u32 func_020cb068(u32 a);
+extern u32 AbilityData_GetRecord(u32 a);
 extern s32 func_02063d78(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
-extern s32 func_020b5980(u32 w, u32 v);
+extern s32 Unit_TestFlagSafe(u32 w, u32 v);
 extern s32 Unit_TestFlag(u32 o, s32 k);
 extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern s32 func_02047068(u32 a);
@@ -72,7 +72,7 @@ typedef struct { u32 a, b, c; } Bf;
 
 static inline s32 chk(u32 id)
 {
-    return (func_020b4e18(id, 8) & 0x20) != 0;
+    return (Unit_GetProperty(id, 8) & 0x20) != 0;
 }
 
 #define G32(off) (*(u32 *)(b->g + (off)))
@@ -129,12 +129,12 @@ s32 func_02070acc(u8 *a, B *b)
 
     r5 = b->fl.f0;
     if (b->o1 != 0) {
-        v54 = (u8)func_020b5424(b->o1, 0x2e);
-        v50 = (u8)func_020b5424(b->o1, 0x2f);
+        v54 = (u8)Unit_GetBattleSlotProperty(b->o1, 0x2e);
+        v50 = (u8)Unit_GetBattleSlotProperty(b->o1, 0x2f);
     }
     if (b->o2 != 0) {
-        v4c = (u8)func_020b5424(b->o2, 0x2e);
-        v48 = (u8)func_020b5424(b->o2, 0x2f);
+        v4c = (u8)Unit_GetBattleSlotProperty(b->o2, 0x2e);
+        v48 = (u8)Unit_GetBattleSlotProperty(b->o2, 0x2f);
     }
     v38 = func_0205ea6c(b->o1, 0);
     h = n = 0;
@@ -147,7 +147,7 @@ s32 func_02070acc(u8 *a, B *b)
     if (func_02047104(b->id) != 0) {
         if (func_020967dc(0x7f) == 0xff) return 0;
     }
-    v40p = func_020cb068(b->id);
+    v40p = AbilityData_GetRecord(b->id);
     v74 = 0;
     if (b->fl.f2 != 0) {
         v60 = v74;
@@ -156,8 +156,8 @@ s32 func_02070acc(u8 *a, B *b)
         v60 = func_02063d78(b->o1, r6, b->b10, b->b11, b->s12, b->s13, b->h0e, &h);
     }
     v6c = 0;
-    if (b->o2 != 0) v6c = func_020b5980(b->o2, 1);
-    if (b->o1 != 0) func_020b5980(b->o1, 1);
+    if (b->o2 != 0) v6c = Unit_TestFlagSafe(b->o2, 1);
+    if (b->o1 != 0) Unit_TestFlagSafe(b->o1, 1);
     if (b->fl.f4) v18 = 1; else v18 = 0;
     v58 = Unit_TestFlag(r6, 0xe);
     i = 0;
@@ -226,8 +226,8 @@ lbody:
         if (v18 != 0) v78 = 1;
     } else if (b->fl.f3 != 0) {
         if (v78 == 0 && r5 == 0) {
-            v2c = func_020b5980(r6, 1);
-            v44 = func_020b5980(r6, 2);
+            v2c = Unit_TestFlagSafe(r6, 1);
+            v44 = Unit_TestFlagSafe(r6, 2);
             if (v2c != 0 || v44 != 0) {
                 Unit_SetFlag(r6, 1, 0);
                 Unit_SetFlag(r6, 2, 0);
@@ -246,8 +246,8 @@ lbody:
         p24 = (u32 *)(p8c + r7);
     } else {
         if (v70 != 0) {
-            v2c = func_020b5980(r6, 1);
-            v44 = func_020b5980(r6, 2);
+            v2c = Unit_TestFlagSafe(r6, 1);
+            v44 = Unit_TestFlagSafe(r6, 2);
             Unit_SetFlag(r6, 1, 0);
             Unit_SetFlag(r6, 2, 0);
         }
@@ -371,7 +371,7 @@ lok:
     if (v64 != 0 && r4 == 1) {
         s32 d;
         r4 = 3;
-        d = func_020b4e18(r6, 0x1f) - v20;
+        d = Unit_GetProperty(r6, 0x1f) - v20;
         if (d >= 0) {
             v28 = 0;
         } else {
@@ -464,12 +464,12 @@ lexit:
         func_02070478(b->g + 0x6c + 0xc400, 0, 0x4006, data_0211c8a4, b->o1, r6, b->id);
     }
     if (b->o1 != 0) {
-        u8 *p = (u8 *)func_020b4e18(b->o1, 1);
+        u8 *p = (u8 *)Unit_GetProperty(b->o1, 1);
         p[8] = v54;
         p[9] = v50;
     }
     if (b->o2 != 0) {
-        u8 *p = (u8 *)func_020b4e18(b->o2, 1);
+        u8 *p = (u8 *)Unit_GetProperty(b->o2, 1);
         p[8] = v4c;
         p[9] = v48;
     }

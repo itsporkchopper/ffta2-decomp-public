@@ -14,7 +14,7 @@ extern void func_01ff9218(u8 *self, const char *fmt, s32 *e, s32 *op, ...);
 extern s32 func_020cceb0(u8 *self, s32 id);
 extern u32 Rand_NextU32(u32 a);
 extern s32 func_020e8b6c(void);
-extern u32 func_020d0c50(u32 a);
+extern u32 SaveData_GetByteVariable(u32 a);
 extern s32 func_020e88e8(s32 a);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
@@ -26,8 +26,8 @@ extern s32 func_ov004_02136940(void);
 extern s32 func_ov004_021368bc(s32 a);
 extern s32 func_ov004_02134750(void);
 extern s32 func_ov004_021347d8(s32 a);
-extern s32 func_ov004_02134554(s32 a, s32 b);
-extern s32 func_ov004_0213459c(s32 a, s32 b);
+extern s32 Auction_IsBidderSlotActive(s32 a, s32 b);
+extern s32 Auction_GetBidderSlotValue(s32 a, s32 b);
 extern s32 func_ov004_021345e0(s32 a, s32 b);
 extern s32 func_ov004_0213461c(s32 a, s32 b, s32 c);
 extern s32 func_ov004_02134698(s32 a, s32 b, s32 c);
@@ -64,7 +64,7 @@ s32 func_ov004_02134948(u8 *self, s32 id)
                 r10 = 0;
                 goto c01;
 b01:
-                if (func_ov004_02134554(r6, r10)) {
+                if (Auction_IsBidderSlotActive(r6, r10)) {
                     r4 = r10;
                     goto d01;
                 }
@@ -98,7 +98,7 @@ d01:
             SLOT(r6) = 4;
             r8 = Rand_NextU32(0) % 100;
             if ((u32)r8 < *(u32 *)(Q + 0x974)) {
-                if (func_ov004_02134554(r6, r5)) SLOT(r6) = r5;
+                if (Auction_IsBidderSlotActive(r6, r5)) SLOT(r6) = r5;
             }
             if (SLOT(r6) == 4) {
                 if (Rand_NextU32(0) % 100 < r4) {
@@ -144,31 +144,31 @@ pat1_cond:
 pat1_done:;
                     r6 = 4;
                     if (r4 == 5) {
-                        if (func_ov004_0213459c(r5, 3)) r6 = 0;
+                        if (Auction_GetBidderSlotValue(r5, 3)) r6 = 0;
                     }
                     if (r4 == 4) {
-                        if (func_ov004_0213459c(r5, 3)) r6 = 1;
+                        if (Auction_GetBidderSlotValue(r5, 3)) r6 = 1;
                     }
                     if (r4 == 3) {
-                        if (func_ov004_0213459c(r5, 3)) r6 = 2;
-                        else if (func_ov004_0213459c(r5, 2)) r6 = 0;
+                        if (Auction_GetBidderSlotValue(r5, 3)) r6 = 2;
+                        else if (Auction_GetBidderSlotValue(r5, 2)) r6 = 0;
                     }
                     if (r4 == 2) {
-                        if (func_ov004_0213459c(r5, 3)) r6 = 3;
-                        else if (func_ov004_0213459c(r5, 2)) r6 = 1;
-                        else if (func_ov004_0213459c(r5, 1)) r6 = 0;
+                        if (Auction_GetBidderSlotValue(r5, 3)) r6 = 3;
+                        else if (Auction_GetBidderSlotValue(r5, 2)) r6 = 1;
+                        else if (Auction_GetBidderSlotValue(r5, 1)) r6 = 0;
                     }
                     if (r4 == 1) {
-                        if (func_ov004_0213459c(r5, 3)) r6 = 3;
-                        else if (func_ov004_0213459c(r5, 2)) r6 = 2;
-                        else if (func_ov004_0213459c(r5, 1)) r6 = 1;
-                        else if (func_ov004_0213459c(r5, 0)) r6 = 0;
+                        if (Auction_GetBidderSlotValue(r5, 3)) r6 = 3;
+                        else if (Auction_GetBidderSlotValue(r5, 2)) r6 = 2;
+                        else if (Auction_GetBidderSlotValue(r5, 1)) r6 = 1;
+                        else if (Auction_GetBidderSlotValue(r5, 0)) r6 = 0;
                     }
                     if (r4 == 0) {
-                        if (func_ov004_0213459c(r5, 3)) r6 = 3;
-                        else if (func_ov004_0213459c(r5, 2)) r6 = 3;
-                        else if (func_ov004_0213459c(r5, 1)) r6 = 2;
-                        else if (func_ov004_0213459c(r5, 0)) r6 = 1;
+                        if (Auction_GetBidderSlotValue(r5, 3)) r6 = 3;
+                        else if (Auction_GetBidderSlotValue(r5, 2)) r6 = 3;
+                        else if (Auction_GetBidderSlotValue(r5, 1)) r6 = 2;
+                        else if (Auction_GetBidderSlotValue(r5, 0)) r6 = 1;
                     }
                     if (r6 != 4) {
                         r5 = func_ov004_02134750();
@@ -221,10 +221,10 @@ pat2_cond:
 pat2_done:;
                     r11 = func_ov004_02134750();
                     r6 = r4;
-                    r7 = func_ov004_0213459c(r11, 3);
-                    r8 = func_ov004_0213459c(r11, 2);
-                    r9 = func_ov004_0213459c(r11, 1);
-                    r0 = func_ov004_0213459c(r11, 0);
+                    r7 = Auction_GetBidderSlotValue(r11, 3);
+                    r8 = Auction_GetBidderSlotValue(r11, 2);
+                    r9 = Auction_GetBidderSlotValue(r11, 1);
+                    r0 = Auction_GetBidderSlotValue(r11, 0);
                     r10 = 0;
                     goto consume_cond;
 consume_body:
@@ -332,7 +332,7 @@ count_cond:
             r4 = 0xa9;
             goto range_cond;
 range_body:
-            if (SEL == func_020d0c50((u16)r4)) r5++;
+            if (SEL == SaveData_GetByteVariable((u16)r4)) r5++;
             r4++;
 range_cond:
             if (r4 <= 0xbd) goto range_body;
@@ -405,7 +405,7 @@ all_done:;
             *(s32 *)(self + 0x208) = *(s8 *)(Q + 0x971);
             break;
         case 22:
-            e2 = func_020d0c50(0x16);
+            e2 = SaveData_GetByteVariable(0x16);
             r0 = func_020e89b4(e2);
             if (func_020e8a70(r0) != 0) *(s32 *)(self + 0x208) = 0;
             else *(s32 *)(self + 0x208) = 1;

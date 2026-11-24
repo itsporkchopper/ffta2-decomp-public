@@ -1,6 +1,6 @@
 #include "types.h"
-extern u16 *func_020cb3bc();
+extern u16 *ItemData_GetRecord();
 BOOL func_02048b50(void)
 {
-    return *func_020cb3bc() == 0x18;
+    return *ItemData_GetRecord() == 0x18;
 }

@@ -1,9 +1,9 @@
 #include "types.h"
-extern void func_020b26d8(void *);
+extern void UiObj_RequestDestroy(void *);
 extern s32 Battle_GetContext(void);
 extern s32 func_020643e8(void *);
 extern s32 MsgGroup_GetLoadState(u32);
-extern s32 func_020a370c(u32);
+extern s32 UiTexture_FindByName(u32);
 extern s32 func_020a3f2c(u32);
 extern s32 func_020cae38(void);
 extern s32 func_020a2a14(u32);
@@ -15,7 +15,7 @@ extern void FileEntry_Close(u32);
 extern s32 func_02042268(u32);
 extern u32 func_020a5278(void *, u32, s32);
 extern void func_020a5000(s32);
-extern void func_020b2800(u32, void *);
+extern void UiObj_CallHandler(u32, void *);
 extern u8 data_0211b164[];
 extern u8 data_0211e1ec[];
 extern u32 data_021316b4[];
@@ -38,7 +38,7 @@ void func_020e3a78(O *o) {
     s32 i;
     if (o->b84 == 1) {
         if (o->f80.f0 == 0) return;
-        func_020b26d8(o);
+        UiObj_RequestDestroy(o);
         if (o != 0) o->f78 |= 0x80;
         o->f80.f0 = 0;
         return;
@@ -68,7 +68,7 @@ body1:
                 e->state = 0;
                 break;
             case 2:
-                if (func_020a370c(e->f4) == 0) {
+                if (UiTexture_FindByName(e->f4) == 0) {
                     e->state = 4;
                 } else if (func_020a3f2c(e->f8) != 0) {
                     e->state = 0;
@@ -176,6 +176,6 @@ cond2:
 out2:
     if (i < o->b85) return;
     loc.b = o->f88;
-    func_020b2800(o->f7c, &loc);
+    UiObj_CallHandler(o->f7c, &loc);
     o->b84 = 1;
 }

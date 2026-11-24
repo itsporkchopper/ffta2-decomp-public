@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern void func_020b1fdc(void *a);
+extern void UiObj_Destroy(void *a);
 
 void func_ov007_02136140(void *a)
 {
     if (a == 0) {
         return;
     }
-    func_020b1fdc(a);
+    UiObj_Destroy(a);
 }

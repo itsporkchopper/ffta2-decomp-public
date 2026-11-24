@@ -10,8 +10,8 @@ typedef struct { u32 pad; u32 pad2; u32 f8; u8 pad3[1]; u8 fd; u8 pad4[2]; u16 f
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern const char data_0211ce9c[], data_0211cea8[], data_0211ceb4[], data_0211cec0[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern s32 func_020a370c(const char *s);
-extern void func_020a41dc(u32 a, const char *b, u32 c, u32 d);
+extern s32 UiTexture_FindByName(const char *s);
+extern void UiTexture_GetOrLoad(u32 a, const char *b, u32 c, u32 d);
 extern s32 func_020a3f2c();
 extern void func_020a2d04();
 extern void func_020916d0();
@@ -31,15 +31,15 @@ void func_0209a114(S *s)
     switch (o->fd) {
     case 0:
         if (o->f13 != 0) {
-            if (func_020a370c(data_0211ce9c) == 0) {
-                func_020a41dc(0, data_0211cea8, 2, 0);
+            if (UiTexture_FindByName(data_0211ce9c) == 0) {
+                UiTexture_GetOrLoad(0, data_0211cea8, 2, 0);
                 o->f19 = 1;
             }
         }
         if (o->f19 != 0) o->fd = 3; else o->fd = 1;
         break;
     case 3:
-        func_020a370c(data_0211ceb4);
+        UiTexture_FindByName(data_0211ceb4);
         if (func_020a3f2c() != 0) o->fd = 1;
         break;
     case 1: {
@@ -83,7 +83,7 @@ void func_0209a114(S *s)
         break;
     case 4:
         if (o->f19 != 0) {
-            func_020a370c(data_0211cec0);
+            UiTexture_FindByName(data_0211cec0);
             func_020a2d04();
         }
         func_020991a8(s);

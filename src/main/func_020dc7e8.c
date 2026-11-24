@@ -17,12 +17,12 @@ extern G1 data_02131644;
 extern const u8 data_0211b04c[];
 
 extern void *func_020e501c(const void *a, s32 b, void *c);
-extern void func_020e50b8(void *p);
+extern void ResourceLoad_RequestDestroy(void *p);
 extern void *func_020e50ec(void *p);
 extern void func_020e52fc(void *o);
 extern s32 func_020e55f8(void *o);
 extern void func_020dc6c4(void *o);
-extern void func_020b26d8(void *o);
+extern void UiObj_RequestDestroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 func_020dc7e8(O *o, Msg *m)
@@ -40,10 +40,10 @@ u32 func_020dc7e8(O *o, Msg *m)
             o->bac = 1;
         } else {
             if (o->f1a4 != 0) {
-                func_020e50b8(o->f1a4);
+                ResourceLoad_RequestDestroy(o->f1a4);
                 o->f1a4 = 0;
             }
-            func_020b26d8(o);
+            UiObj_RequestDestroy(o);
             o->bac = 3;
         }
         break;
@@ -56,7 +56,7 @@ u32 func_020dc7e8(O *o, Msg *m)
                 if (o->f1a4 != 0) {
                     o->bac = 2;
                 } else {
-                    func_020b26d8(o);
+                    UiObj_RequestDestroy(o);
                     o->bac = 3;
                 }
             }

@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x7c]; u8 st; } P;
 typedef struct { u32 pad[6]; P *f18; P *f1c; P *f20; } G;
 extern G data_02131644;
-extern void func_020b2658(P *);
+extern void UiObj_HideTree(P *);
 void func_020e0900(void)
 {
     P *p = data_02131644.f18;
@@ -10,5 +10,5 @@ void func_020e0900(void)
     if (p == 0) return;
     s = p->st;
     if (s != 0) { if (s != 5) { if (s != 6) goto go; } } return; go:;
-    func_020b2658(p);
+    UiObj_HideTree(p);
 }

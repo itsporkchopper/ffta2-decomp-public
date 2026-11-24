@@ -13,10 +13,10 @@ extern s16 data_02132cc6[];
 extern s16 data_02132cb6[];
 typedef struct { u8 pad[4]; u16 h4; u8 p6; u8 b7; u8 p8; u8 b9; u8 ba; u8 pb; } E12;
 
-extern u8 *func_020cb3bc(u32 a);
+extern u8 *ItemData_GetRecord(u32 a);
 extern void func_02102a44(s32 a, s32 b);
 extern void func_0210ea44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
-extern s32 func_020d0c50(s32 a);
+extern s32 SaveData_GetByteVariable(s32 a);
 extern u32 func_020efde8(s32 a, u32 b, s32 c, void *out);
 extern u32 func_0210f888(u32 a);
 extern void func_02102c24(void *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
@@ -49,7 +49,7 @@ z:
     ok = 0;
 t:
     if (ok != 0) {
-        p = func_020cb3bc(data_02132634.h4);
+        p = ItemData_GetRecord(data_02132634.h4);
     }
     func_02102a44(0, -1);
     if (p != 0 && data_02132634.h4 != 0) {
@@ -67,14 +67,14 @@ t:
         }
         v = p[0x13];
         if (data_02132634.h4 == 0x3f) {
-            v = (s16)(v + func_020d0c50(5));
+            v = (s16)(v + SaveData_GetByteVariable(5));
         }
         if (v > 0) {
             func_0210ea44(0, v, 3, (s16)(C(0x2a) + C(0x2c)), C(0x36), C(0xa), 0, 1, -1, 0, 0);
         }
         v = p[0x14];
         if (data_02132634.h4 == 0x152) {
-            v = (s16)(v + func_020d0c50(6));
+            v = (s16)(v + SaveData_GetByteVariable(6));
         }
         if (v > 0) {
             func_0210ea44(0, v, 3, (s16)(C(0x2a) + C(0x2c)), C(0x38), C(0xa), 0, 1, -1, 0, 0);

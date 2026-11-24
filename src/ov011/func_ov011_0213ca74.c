@@ -116,7 +116,7 @@ typedef struct {
 
 extern s32 func_0208ac10(void);
 extern void MI_CpuFill8(void *, s32, s32);
-extern Obj *func_020b1cfc(s32, s32, void *, Hdr *);
+extern Obj *UiObj_Create(s32, s32, void *, Hdr *);
 
 void func_ov011_0213ca74(Self *self) {
     Cfg cfg;
@@ -142,7 +142,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w20 = func_ov011_02134e98;
         cfg.w24 = func_ov011_021352b4;
         cfg.w28 = func_ov011_0213518c;
-        self->w88 = func_020b1cfc(0, 0x220, func_ov011_021367e4, &hdr);
+        self->w88 = UiObj_Create(0, 0x220, func_ov011_021367e4, &hdr);
     }
     MI_CpuFill8(&cfg, 0, 0x30);
     cfg.w0 = (u32)self;
@@ -155,7 +155,7 @@ void func_ov011_0213ca74(Self *self) {
     cfg.w14 = func_ov011_0213d2e0;
     cfg.w18 = func_ov011_02137098;
     cfg.w2c = func_ov011_021370e0;
-    self->wa0 = func_020b1cfc(0, 0x220, func_ov011_021385e8, &hdr);
+    self->wa0 = UiObj_Create(0, 0x220, func_ov011_021385e8, &hdr);
     if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 7) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
@@ -168,7 +168,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w2c = func_ov011_021399fc;
         cfg.w1c = func_ov011_02139740;
         cfg.w28 = func_ov011_021395ac;
-        self->wa4 = func_020b1cfc(0, 0x220, func_ov011_02139d68, &hdr);
+        self->wa4 = UiObj_Create(0, 0x220, func_ov011_02139d68, &hdr);
         a = self->wa4;
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
@@ -178,7 +178,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.h8 = 4;
         cfg.w10 = func_ov011_0213ad00;
         cfg.w14 = func_ov011_0213ac9c;
-        self->wac = func_020b1cfc(0, 0x220, func_ov011_0213ae54, &hdr);
+        self->wac = UiObj_Create(0, 0x220, func_ov011_0213ae54, &hdr);
         b = self->wac;
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
@@ -189,7 +189,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w10 = func_ov011_0213a7f4;
         cfg.w14 = func_ov011_0213d2c4;
         cfg.bb = 1;
-        c = func_020b1cfc(0, 0x220, func_ov011_0213ae54, &hdr);
+        c = UiObj_Create(0, 0x220, func_ov011_0213ae54, &hdr);
         self->wa8 = c;
         a->w1cc = b;
         a->w1d0 = c;
@@ -211,7 +211,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w20 = func_ov011_02135ba8;
         cfg.w24 = func_ov011_02136454;
         cfg.w28 = func_ov011_021363e8;
-        self->w8c = func_020b1cfc(0, 0x220, func_ov011_021367e4, &hdr);
+        self->w8c = UiObj_Create(0, 0x220, func_ov011_021367e4, &hdr);
     }
     if (func_0208ac10() != 5 && func_0208ac10() != 7) {
         MI_CpuFill8(&cfg, 0, 0x30);
@@ -226,7 +226,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w2c = func_ov011_021380fc;
         cfg.w1c = func_ov011_02137fb0;
         cfg.w28 = 0;
-        self->wb4 = func_020b1cfc(0, 0x220, func_ov011_021385e8, &hdr);
+        self->wb4 = UiObj_Create(0, 0x220, func_ov011_021385e8, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
         MI_CpuFill8(&cfg, 0, 0x30);
@@ -241,7 +241,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w2c = func_ov011_02138254;
         cfg.w1c = func_ov011_02137fb0;
         cfg.w28 = func_ov011_02137f44;
-        self->wbc = func_020b1cfc(0, 0x220, func_ov011_021385e8, &hdr);
+        self->wbc = UiObj_Create(0, 0x220, func_ov011_021385e8, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
         MI_CpuFill8(&cfg, 0, 0x30);
@@ -255,7 +255,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w18 = func_ov011_0213b5b8;
         cfg.w2c = func_ov011_0213b710;
         cfg.w1c = func_ov011_0213b65c;
-        self->wb8 = func_020b1cfc(0, 0x220, func_ov011_0213b864, &hdr);
+        self->wb8 = UiObj_Create(0, 0x220, func_ov011_0213b864, &hdr);
     }
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
         MI_CpuFill8(&cfg, 0, 0x30);
@@ -269,7 +269,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w18 = func_ov011_02136738;
         cfg.w2c = func_ov011_021367a4;
         cfg.w20 = func_ov011_02136648;
-        self->w90 = func_020b1cfc(0, 0x220, func_ov011_021367e4, &hdr);
+        self->w90 = UiObj_Create(0, 0x220, func_ov011_021367e4, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
         MI_CpuFill8(&cfg, 0, 0x30);
@@ -284,19 +284,19 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w2c = func_ov011_0213c674;
         cfg.w1c = func_ov011_0213c4d8;
         cfg.w20 = func_ov011_0213bd20;
-        self->w9c = func_020b1cfc(0, 0x220, func_ov011_0213c79c, &hdr);
+        self->w9c = UiObj_Create(0, 0x220, func_ov011_0213c79c, &hdr);
     }
     if (func_0208ac10() != 3 && func_0208ac10() != 6 && func_0208ac10() != 5 && func_0208ac10() != 7) {
-        self->w94 = func_020b1cfc(0, 0x98, func_ov011_02133140, &hdr);
+        self->w94 = UiObj_Create(0, 0x98, func_ov011_02133140, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
-        self->w98 = func_020b1cfc(0, 0x5a4, func_ov011_02133aa8, &hdr);
+        self->w98 = UiObj_Create(0, 0x5a4, func_ov011_02133aa8, &hdr);
     }
     if (func_0208ac10() == 5) {
-        self->wc0 = func_020b1cfc(0, 0xa0, func_ov011_02133f78, &hdr);
+        self->wc0 = UiObj_Create(0, 0xa0, func_ov011_02133f78, &hdr);
     }
     if (func_0208ac10() == 3 || func_0208ac10() == 6 || func_0208ac10() == 7) {
         return;
     }
-    self->wc4 = func_020b1cfc(0, 0x8c, func_ov011_02132fc0, &hdr);
+    self->wc4 = UiObj_Create(0, 0x8c, func_ov011_02132fc0, &hdr);
 }

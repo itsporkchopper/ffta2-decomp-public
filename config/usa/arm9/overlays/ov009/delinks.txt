@@ -47,7 +47,7 @@ src/ov009/func_ov009_02133e14.c:
     complete
     .text       start:0x02133e14 end:0x02134168
 
-src/ov009/func_ov009_02134c90.c:
+src/ov009/SaveMenu_Main.c:
     complete
     .text       start:0x02134c90 end:0x02134df0
 

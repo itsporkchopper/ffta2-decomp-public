@@ -22,7 +22,7 @@ typedef struct O {
 extern s32 func_020ca6e0(s32 v);
 extern void func_0204c98c(void *p, s32 a, s32 b, s32 c, s16 *out);
 extern void func_020ca730(s32 h, s32 *r, s32 n);
-extern void func_020ca9bc(s32 h);
+extern void HitRects_Register(s32 h);
 
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -64,7 +64,7 @@ void func_02050e28(O *o)
             rc[3] = rc[1] + 0xb;
             func_020ca730(o->f19c, rc, 2);
         }
-        func_020ca9bc(o->f19c);
+        HitRects_Register(o->f19c);
     }
     o->h902 = o->b68f;
     o->h900 = o->h902;

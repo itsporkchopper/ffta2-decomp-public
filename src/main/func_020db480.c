@@ -27,9 +27,9 @@ typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 
 extern D data_0211dee8;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020e5d28(O *, void *, s32);
-extern void func_020e5d3c(O *, s32, s32);
-extern void func_020b278c(O *, s32, s32, s32, s32);
-extern void func_020b25c8(O *);
+extern void UiSequence_AppendCommand(O *, s32, s32);
+extern void UiObj_SetRect(O *, s32, s32, s32, s32);
+extern void UiObj_ShowTree(O *);
 extern void func_020daa9c(void);
 extern void func_020daa80(void);
 
@@ -88,23 +88,23 @@ void func_020db480(O *o)
     o->b208 = 1;
     o->h20a = (u32)o->fb8 + 0x36b0u;
     func_020e5d28(o, (u8 *)o + 0xc0, 0x18);
-    func_020e5d3c(o, 0xb, (s32)&o->e);
-    func_020e5d3c(o, 0xe, 0x30000);
-    func_020e5d3c(o, 5, 0);
-    func_020e5d3c(o, 0x16, 0x20011);
-    func_020e5d3c(o, 0x13, (s32)&o->f1fc);
-    func_020e5d3c(o, 5, 0x1e);
-    func_020e5d3c(o, 0xb, (s32)&o->e2);
-    func_020e5d3c(o, 5, 0x1e);
-    func_020e5d3c(o, 6, 3);
-    func_020e5d3c(o, 0xc, 1);
-    func_020e5d3c(o, 0xd, 1);
-    func_020e5d3c(o, 0x14, 0);
-    func_020e5d3c(o, 0xd, 0);
+    UiSequence_AppendCommand(o, 0xb, (s32)&o->e);
+    UiSequence_AppendCommand(o, 0xe, 0x30000);
+    UiSequence_AppendCommand(o, 5, 0);
+    UiSequence_AppendCommand(o, 0x16, 0x20011);
+    UiSequence_AppendCommand(o, 0x13, (s32)&o->f1fc);
+    UiSequence_AppendCommand(o, 5, 0x1e);
+    UiSequence_AppendCommand(o, 0xb, (s32)&o->e2);
+    UiSequence_AppendCommand(o, 5, 0x1e);
+    UiSequence_AppendCommand(o, 6, 3);
+    UiSequence_AppendCommand(o, 0xc, 1);
+    UiSequence_AppendCommand(o, 0xd, 1);
+    UiSequence_AppendCommand(o, 0x14, 0);
+    UiSequence_AppendCommand(o, 0xd, 0);
     if (o->fb0 == 0) {
-        func_020e5d3c(o, 0xf, (s32)&o->b208);
-        func_020e5d3c(o, 0x10, 1);
+        UiSequence_AppendCommand(o, 0xf, (s32)&o->b208);
+        UiSequence_AppendCommand(o, 0x10, 1);
     }
-    func_020b278c(o, 0, 0, 0x100, 0xc0);
-    func_020b25c8(o);
+    UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
+    UiObj_ShowTree(o);
 }

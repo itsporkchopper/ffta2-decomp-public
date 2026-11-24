@@ -12,7 +12,7 @@ typedef struct {
     u8 b4 : 1;
 } Ent;
 
-extern Ent *func_020cb3bc(u32 a);
+extern Ent *ItemData_GetRecord(u32 a);
 
 u32 func_0210a3d0(u32 a)
 {
@@ -21,7 +21,7 @@ u32 func_0210a3d0(u32 a)
     s32 ok;
     if (a != 0 && a < 0x19c) ok = 1; else ok = 0;
     if (ok != 0) {
-        e = func_020cb3bc(a);
+        e = ItemData_GetRecord(a);
     } else {
         if (a >= 0x19c && a < 0x1af) ok = 1; else ok = 0;
         if (ok != 0) return 7;

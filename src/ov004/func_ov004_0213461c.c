@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern BOOL func_ov004_02134554(s32 a, s32 b);
+extern BOOL Auction_IsBidderSlotActive(s32 a, s32 b);
 extern u32 Rand_NextU32(u32 a);
 
 s32 func_ov004_0213461c(s32 a, s32 b, u32 c)
@@ -10,7 +10,7 @@ s32 func_ov004_0213461c(s32 a, s32 b, u32 c)
     i = 3;
     goto cond;
 body:
-    if (func_ov004_02134554(a, i)) {
+    if (Auction_IsBidderSlotActive(a, i)) {
         if (Rand_NextU32(0) % 50 < c) return i;
         r = i;
     }

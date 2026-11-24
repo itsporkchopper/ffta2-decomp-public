@@ -2,7 +2,7 @@
 typedef struct { s32 x, y, z; } V;
 typedef struct { float a, b, c, d; } F4;
 extern void *UnitActor_GetUnit(void *o);
-extern u32 func_020b5424(void *o, s32 n);
+extern u32 Unit_GetBattleSlotProperty(void *o, s32 n);
 extern void func_02059264(void *o, s32 v);
 extern void func_02063e1c(void *o, u32 v);
 extern s32 VEC_Distance(V *a, V *b);
@@ -46,7 +46,7 @@ void func_02059e2c(Ctx *c)
     s32 idx, tt;
     Obj *o;
 
-    t = func_020b5424(UnitActor_GetUnit(s->obj), 0x45);
+    t = Unit_GetBattleSlotProperty(UnitActor_GetUnit(s->obj), 0x45);
     func_02059264(s->obj, 1);
     func_02063e1c(s->obj, 0);
     w.v94.x = s->obj->x << 12;

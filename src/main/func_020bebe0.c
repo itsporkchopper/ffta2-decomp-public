@@ -66,8 +66,8 @@ extern void func_020e086c(u32 a);
 extern void func_020e10c8(void);
 extern void func_020e639c(void);
 extern void MsgGroup_Unload(s32 a);
-extern u32 func_020b4e18(u32 a, u32 b);
-extern u8 *func_020cb068(u32 a);
+extern u32 Unit_GetProperty(u32 a, u32 b);
+extern u8 *AbilityData_GetRecord(u32 a);
 extern s32 func_020beb74(s32 a);
 
 void func_020bebe0(S *s)
@@ -125,8 +125,8 @@ void func_020bebe0(S *s)
             r->a404 = s->f5ac;
             r->a408 = 0;
             switch (a) {
-            case 6: r->a408 = func_020b4e18(s->f7c, 10); break;
-            case 7: r->a408 = func_020b4e18(s->f7c, 11); break;
+            case 6: r->a408 = Unit_GetProperty(s->f7c, 10); break;
+            case 7: r->a408 = Unit_GetProperty(s->f7c, 11); break;
             case 8: r->a408 = 0x56; break;
             case 9: r->a408 = 0x58; break;
             }
@@ -137,7 +137,7 @@ void func_020bebe0(S *s)
     case 6:
     case 10: {
         T *t = &s->t[a - 10];
-        u8 *p = func_020cb068(t->a);
+        u8 *p = AbilityData_GetRecord(t->a);
         s32 k = func_020beb74(p[0xf]);
         if (k >= 0) {
             s->w.fA = 0;

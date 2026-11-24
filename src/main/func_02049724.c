@@ -5,7 +5,7 @@ extern void func_02049b38(u32 a, u32 b, O *o);
 extern void func_02091a9c(u32 a);
 extern void func_020e0fa0(u32 a, u32 b);
 extern s32 func_020e0ff4(void);
-extern u32 func_020b5424(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void func_020922fc(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern void func_0206ddd4(s32 a, s32 b, u32 c);
 extern s32 func_0206dd80(void);
@@ -62,8 +62,8 @@ body:
     case 8: {
         u32 a, b, i;
         s16 p[3];
-        a = func_020b5424(n->f10, 0x2e);
-        b = func_020b5424(n->f10, 0x2f);
+        a = Unit_GetBattleSlotProperty(n->f10, 0x2e);
+        b = Unit_GetBattleSlotProperty(n->f10, 0x2f);
         func_020922fc(&p[2], &p[1], &p[0], (u8)a, (u8)b);
         func_0206ddd4(p[2] - 0x80, p[1] - 0x78, 0x10);
         i = 1;

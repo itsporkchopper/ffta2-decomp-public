@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_02102954(void *, s32);
-extern void func_020a18a4(s32, void *);
-extern u32 func_020a1768(s32, u32);
+extern void Heap_FreeById(s32, void *);
+extern u32 Heap_AllocById(s32, u32);
 extern void DC_FlushRange(u32, u32);
 extern void GXS_LoadOBJ(u32, u32, u32);
 extern void Mem_FreeThunk(u32);
@@ -15,9 +15,9 @@ void func_020aa18c(void)
     if (data_02130510.f6d6 == 0) {
         func_02102954(data_02130d78, 0);
     } else {
-        func_020a18a4(10, data_02130d94);
+        Heap_FreeById(10, data_02130d94);
     }
-    data_02130da0.f1c = func_020a1768(10, data_02130da0.f14);
+    data_02130da0.f1c = Heap_AllocById(10, data_02130da0.f14);
     DC_FlushRange(data_02130da0.f18, data_02130da0.f14);
     GXS_LoadOBJ(data_02130da0.f18, data_02130da0.f1c, data_02130da0.f14);
     if (data_02130510.f6d6 != 0) return;

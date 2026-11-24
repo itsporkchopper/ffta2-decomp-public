@@ -43,7 +43,7 @@ extern G data_ov008_02139b40;
 extern void *func_021143f0(u32, u32);
 extern void func_021144c8(u32, void *);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void *func_020b1cfc(u32, u32, void *, u32);
+extern void *UiObj_Create(u32, u32, void *, u32);
 extern u32 func_ov008_02136c9c(void *, u8);
 extern void func_ov008_02136d20(void *, u32);
 extern void func_ov008_02136df0(void);
@@ -53,14 +53,14 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern u32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca7b4(void *, u32, u32, u32);
+extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern u32 func_020f151c(u32);
 extern u32 func_02106e44(u32);
 extern u32 func_02106eec(u32);
 extern void func_02107098(void *, void *, u32, u32, u32, u32);
 extern void func_020a2ae8(u32);
 extern void func_020a2b30(u32);
-extern void func_020b48f4(void *, u32);
+extern void UiObj_SetHitTestEnabled(void *, u32);
 extern u32 func_02106fdc(u32, u32, u32, u32);
 extern void *func_ov008_02134c9c(void *, u32);
 extern u32 Obj_GetStateById(u32);
@@ -121,9 +121,9 @@ void func_ov008_02136ec0(C *o)
     data_ov008_02139b40.p = func_021143f0(4, 0x1d4);
     MI_CpuFill8(data_ov008_02139b40.p, m, 0x1d4);
     data_ov008_02139b40.p->mode = 0;
-    a = func_020b1cfc(0, 0x21c, func_ov008_02135ca8, 0);
-    b = func_020b1cfc(0, 0x214, func_ov008_0213671c, 0);
-    c = func_020b1cfc(0, 0x98, func_ov008_02136318, 0);
+    a = UiObj_Create(0, 0x21c, func_ov008_02135ca8, 0);
+    b = UiObj_Create(0, 0x214, func_ov008_0213671c, 0);
+    c = UiObj_Create(0, 0x98, func_ov008_02136318, 0);
     a->f80 = b;
     b->f7c = a;
     b->f80 = c;
@@ -162,7 +162,7 @@ lc1:
             t = -1;
             if (k & 5) {
                 if (Touch_GetPos(&x11, &x10) != 0) {
-                    t = func_020ca7b4((u8 *)a + 0xd4, x11, x10, 4);
+                    t = HitRects_FindAt((u8 *)a + 0xd4, x11, x10, 4);
                     if (t != -1) {
                         m = 0;
                         n = m;
@@ -181,7 +181,7 @@ lc1:
                     s32 q = v - 0x1af;
                     if (data_ov008_02139b40.p->bits[q >> 3] & (1 << (q & 7))) {
                         void *r;
-                        func_020b48f4(b->x88, 0);
+                        UiObj_SetHitTestEnabled(b->x88, 0);
                         h = func_02106fdc(0xc367, 1, 0, 0);
                         r = func_ov008_02134c9c(o, h);
                         k = 1;
@@ -191,14 +191,14 @@ lc1:
                     lc2:
                         if (Obj_GetStateById(h) != 5) goto lb2;
                         func_0205361c(&h);
-                        func_020b48f4(b->x88, 1);
+                        UiObj_SetHitTestEnabled(b->x88, 1);
                         if (r == 0) {
                             break;
                         }
                     }
                 }
                 data_ov008_02139b40.p->mode = 2;
-                func_020b48f4(b->x88, 0);
+                UiObj_SetHitTestEnabled(b->x88, 0);
                 func_02108d50(v, calc2(b->x88) - calc1(b->x88));
                 data_ov008_02139b40.p->f19f = 1;
                 break;
@@ -227,7 +227,7 @@ lc1:
             break;
         case 3:
             if (func_02108df4() != 0) {
-                func_020b48f4(b->x88, 1);
+                UiObj_SetHitTestEnabled(b->x88, 1);
                 data_ov008_02139b40.p->mode = 0;
             }
             break;

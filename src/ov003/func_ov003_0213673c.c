@@ -13,9 +13,9 @@ typedef struct G {
 } G;
 extern G *gWorldMap;
 extern R *func_020b1084(void *, u32, s32, Obj *);
-extern void *func_020b1888(void *, s32);
+extern void *UiElement_FindById(void *, s32);
 extern void func_020afd00(void *, s32);
-extern void func_020b278c(Obj *, s32, s32, u32, u32);
+extern void UiObj_SetRect(Obj *, s32, s32, u32, u32);
 extern void func_020afbc0(void *, u32);
 extern void func_020afb64(void *, u32);
 extern void func_020afd68(void *);
@@ -38,14 +38,14 @@ u32 func_ov003_0213673c(Obj *o, u32 *ev)
         }
         if (o != 0) o->f70 = 0x40000;
         if (o != 0) o->f6b = 1;
-        func_020afd00(func_020b1888(o->f24, 0), 1);
-        func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
+        func_020afd00(UiElement_FindById(o->f24, 0), 1);
+        UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         break;
     case 8:
         v = gWorldMap->f8378;
         m = v & 0xff;
         switch (v) { default: fl = 1; break; case 0: fl = 0; }
-        h = func_020b1888(o->f24, 0);
+        h = UiElement_FindById(o->f24, 0);
         func_020afbc0(h, m);
         func_020afb64(h, fl & 0xff);
         if (fl != 0) func_020afd68(h);

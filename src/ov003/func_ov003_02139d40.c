@@ -7,8 +7,8 @@ typedef struct N {
     u32 w44; u32 w48; u32 w4c;
 } N;
 extern G *gWorldMap;
-extern s32 func_020d0bf8(u32 a);
-extern void func_020d0c20(u32 a, u32 b);
+extern s32 SaveData_GetFlag(u32 a);
+extern void SaveData_SetFlag(u32 a, u32 b);
 extern void func_ov003_02136d40(u32 *a, u32 b);
 extern void *func_02098ea4(u32 a);
 extern s32 func_02042268(void *a);
@@ -22,7 +22,7 @@ extern void func_ov003_021371ec(N *a);
 u32 func_ov003_02139d40(u32 *a)
 {
     N *n;
-    if (func_020d0bf8(0x2c) != 0) {
+    if (SaveData_GetFlag(0x2c) != 0) {
     func_ov003_02136d40(a, 0x1e);
     gWorldMap->p8470 = func_02098ea4(0x30);
     for (;;) {
@@ -30,7 +30,7 @@ u32 func_ov003_02139d40(u32 *a)
         ((void (*)(u32))a[3])(1);
     }
     func_02042460(gWorldMap->p8470, 0);
-    func_020d0c20(0x2c, 0);
+    SaveData_SetFlag(0x2c, 0);
     n = func_ov003_02137158();
     n->w44 = 0x1000;
     n->h2 = 1;

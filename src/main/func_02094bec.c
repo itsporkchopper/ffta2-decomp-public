@@ -1,14 +1,14 @@
 #include "types.h"
-extern u32 func_020b4e18(u32, u32);
+extern u32 Unit_GetProperty(u32, u32);
 extern void func_0206dd28();
 extern void func_0206d858();
 typedef struct { u8 p[0x1a]; u8 f1a; } O;
-static inline BOOL z6(u32 a) { return func_020b4e18(a, 6) == 0; }
+static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 void func_02094bec(u32 a, s32 b, s32 c)
 {
     O *o;
     if (z6(a)) return;
-    o = (O *)func_020b4e18(a, 1);
+    o = (O *)Unit_GetProperty(a, 1);
     if (c != 0) {
         func_0206dd28(a, b != 0 ? 0x1f : 0);
         if (o == 0) return;

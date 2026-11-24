@@ -70,7 +70,7 @@ typedef struct Z {
     u8 b1c;
 } Z;
 
-extern s32 func_020b5424(s32, s32);
+extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_02063d78(s32, s32, s32, s32, s32, s32, u32, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02063674(s32, u32);
@@ -81,8 +81,8 @@ extern void func_020670a8(s32);
 extern void func_0206706c(s32);
 extern s32 func_0207a444(void *, void *, void *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern u32 func_020b82c8(u32, u32);
-extern u8 *func_020b4e18(s32, s32);
-extern void func_020cb068(u32);
+extern u8 *Unit_GetProperty(s32, s32);
+extern void AbilityData_GetRecord(u32);
 extern u8 *func_0207b898(void *);
 extern Ek *func_0207b8dc(void *, s32, s32);
 extern s32 abs(s32);
@@ -115,11 +115,11 @@ body:
     v34 = 0x1000;
     flag = 0;
     if (e == 0) {
-        c = (u8)func_020b5424(n->f14, 0x2e);
-        d = (u8)func_020b5424(n->f14, 0x2f);
+        c = (u8)Unit_GetBattleSlotProperty(n->f14, 0x2e);
+        d = (u8)Unit_GetBattleSlotProperty(n->f14, 0x2f);
     }
-    x = (u8)func_020b5424(n->f10, 0x2e);
-    y = (u8)func_020b5424(n->f10, 0x2f);
+    x = (u8)Unit_GetBattleSlotProperty(n->f10, 0x2e);
+    y = (u8)Unit_GetBattleSlotProperty(n->f10, 0x2f);
     if (func_02063d78(n->f14, n->f10, c, d, (s8)x, (s8)y, n->h1a, &L.o7c) == 0) goto next;
     MI_CpuFill8(&L.r, 0, 0x1c);
     if (e == 0) func_02063674(n->f10, n->h18);
@@ -170,7 +170,7 @@ body:
         case 0x341:
             L.r.w0c = 0x3d;
             L.r.w10 = (u16)func_020b82c8(0x3d, 3);
-            *(u32 *)(func_020b4e18(n->f10, 1) + 0x14) |= 0x2000;
+            *(u32 *)(Unit_GetProperty(n->f10, 1) + 0x14) |= 0x2000;
             break;
         case 0x343:
             L.r.w0c = 0x1d5;
@@ -221,7 +221,7 @@ body:
         Tk *t;
         Ek *k;
         L.r.flags.raw |= 0x100;
-        func_020cb068(n->h1a);
+        AbilityData_GetRecord(n->h1a);
         t = (Tk *)func_0207b898(a);
         t->h30 = n->h18;
         t->h2c = 5;
@@ -232,7 +232,7 @@ body:
         k->h64 = 1;
         k->s6e = n->s1e;
         k->lo8++;
-        ((u8 *)t)[0x34] = func_020b5424(n->f10, 0x30);
+        ((u8 *)t)[0x34] = Unit_GetBattleSlotProperty(n->f10, 0x30);
         switch (n->h18) {
         case 0x344:
             if (e == 0) {

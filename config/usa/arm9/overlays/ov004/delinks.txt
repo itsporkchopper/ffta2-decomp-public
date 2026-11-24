@@ -48,11 +48,11 @@ src/ov004/func_ov004_021343f4.c:
     complete
     .text       start:0x021343f4 end:0x0213442c
 
-src/ov004/func_ov004_02134510.c:
+src/ov004/Auction_PlaySound.c:
     complete
     .text       start:0x02134510 end:0x02134554
 
-src/ov004/func_ov004_02134554.c:
+src/ov004/Auction_IsBidderSlotActive.c:
     complete
     .text       start:0x02134554 end:0x0213459c
 
@@ -92,7 +92,7 @@ src/ov004/func_ov004_02137a78.c:
     complete
     .text       start:0x02137a78 end:0x02137b98
 
-src/ov004/func_ov004_0213459c.c:
+src/ov004/Auction_GetBidderSlotValue.c:
     complete
     .text       start:0x0213459c end:0x021345e0
 

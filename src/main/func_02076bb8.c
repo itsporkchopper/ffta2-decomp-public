@@ -1,19 +1,19 @@
 #include "types.h"
 extern u32 func_020634ec(u32 id);
-extern u32 func_020b5424(u32 id, u32 k);
+extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern void Dir_GetDelta(s32 a, s8 *x, s8 *y);
 extern s32 func_020475bc(s32 a, s32 b);
 extern void func_020831d8(void *p);
 extern s32 func_0205cb4c(u32 id, s32 a, s32 b, s32 c, s32 d);
 extern s32 func_020ec09c(void *p, u32 e, u32 id);
-extern u8 *func_020b4e18(u32 id, u32 k);
-extern s32 func_020b5278(void *p, u32 k);
+extern u8 *Unit_GetProperty(u32 id, u32 k);
+extern s32 BattleSlot_GetProperty(void *p, u32 k);
 extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, u32 e);
 extern s32 func_02042924(s16 a, s16 b, u32 c);
 extern s32 abs(s32 a);
 extern u32 func_02090298(u32 a, u32 b);
 extern s16 func_02070478(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f);
-extern u32 func_020b5980(u32 id, u32 k);
+extern u32 Unit_TestFlagSafe(u32 id, u32 k);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern void Unit_SetFlag(u32 id, u32 a, u32 b);
@@ -88,8 +88,8 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
 
     result = 0;
     v1c = func_020634ec(id);
-    px = (u8)func_020b5424(id, 0x2e);
-    py = (u8)func_020b5424(id, 0x2f);
+    px = (u8)Unit_GetBattleSlotProperty(id, 0x2e);
+    py = (u8)Unit_GetBattleSlotProperty(id, 0x2f);
     if (a11 != 0) {
         Dir_GetDelta(a10, &dx, &dy);
     } else {
@@ -111,10 +111,10 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
         if (func_020ec09c(g + 0x94 + 0xc400, e, id) != 0) {
             *(u32 *)(g + 0xc930) |= 8;
         }
-        t6 = func_020b4e18(id, 1);
-        f24 = func_020b5424(id, 0x45);
-        ax = (s16)((func_020b5278(t6, 0x2e) << 5) + 0x10);
-        w = func_020b5278(t6, 0x2f);
+        t6 = Unit_GetProperty(id, 1);
+        f24 = Unit_GetBattleSlotProperty(id, 0x45);
+        ax = (s16)((BattleSlot_GetProperty(t6, 0x2e) << 5) + 0x10);
+        w = BattleSlot_GetProperty(t6, 0x2f);
         bx = (s16)((nx << 5) + 0x10);
         by = (s16)((ny << 5) + 0x10);
         cy = (s16)((w << 5) + 0x10);
@@ -124,7 +124,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
             flag = (func_02090298(ux, uy) & 2) ? 1 : 0;
             ent->h14e = func_02070478(g + 0x6c + 0xc400, 4, 0x4000, data_0211c8dc, id, r4 / 16, flag);
             if (ent->h14e != 0) {
-                rr = func_020b5980(id, 1);
+                rr = Unit_TestFlagSafe(id, 1);
                 ent->h144 |= 1;
                 ent->lo148 = 1;
                 ent->b14d = 1;
@@ -136,7 +136,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
                 MI_CpuCopy8(g + 0x4c0 + 0xc000, ent->c168, 0xc);
                 flag = 0;
                 if (rr == 0) {
-                    w = func_020b5980(id, 1);
+                    w = Unit_TestFlagSafe(id, 1);
                     if (w != 0) flag = 1;
                 }
                 if (nz(flag)) {

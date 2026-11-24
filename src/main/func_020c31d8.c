@@ -1,10 +1,10 @@
 #include "types.h"
 extern u32 *func_020bca88(void);
 extern s32 func_02063414(u32 a, u32 b);
-extern s32 func_020b4e18(u32 a, s32 b);
+extern s32 Unit_GetProperty(u32 a, s32 b);
 extern s32 func_020621f8(u32 a);
 extern void func_020c304c(u32 *o, u32 p);
-static inline BOOL chk(u32 p) { return (func_020b4e18(p, 8) & 0x20) != 0; }
+static inline BOOL chk(u32 p) { return (Unit_GetProperty(p, 8) & 0x20) != 0; }
 typedef struct { u8 p[0xc]; void (*cb)(s32); } CB;
 void func_020c31d8(u32 *o, CB *cb)
 {

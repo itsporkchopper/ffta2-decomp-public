@@ -49,7 +49,7 @@ extern void Task_Pause(Vt *v);
 extern R4 *func_020cb14c(u32 a);
 extern s32 func_02065ee0(u32 a);
 extern void func_020250a8(u32 *out, u32 a);
-extern u32 func_020b4e18(u32 a, u32 b);
+extern u32 Unit_GetProperty(u32 a, u32 b);
 extern Nd *func_0207b998(W *w);
 extern Nd *func_0207b9a0(W *w, Nd *n);
 extern void func_0207db8c(Q *q, u32 b, u32 c, u32 d);
@@ -70,7 +70,7 @@ extern void func_0202443c(E *e);
 extern u32 func_0205913c(u8 *buf, u32 a);
 extern s32 Array_ContainsS16(u8 *buf, u32 r6, u32 n);
 extern Nd *func_0207c150(u32 a, u32 *b);
-extern u32 func_020cb3bc(u32 a);
+extern u32 ItemData_GetRecord(u32 a);
 extern u32 func_0207c314(u32 a);
 extern void func_02024750(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 func_0207d880(W *w);
@@ -231,14 +231,14 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     if (r4->p16_6) fl70 |= 8;
     sp5c = sp60 = 0;
     if (w->f38 != 0) {
-        sp5c = sp60 = (u8)func_020b4e18(w->f38, 2);
+        sp5c = sp60 = (u8)Unit_GetProperty(w->f38, 2);
     }
     cnt = 0;
     n = func_0207b998(w);
     goto c1;
     b1:
     if (n->f10 != 0) {
-        buf124[cnt] = func_020b4e18(n->f10, 2);
+        buf124[cnt] = Unit_GetProperty(n->f10, 2);
         if (sp5c == 0) sp5c = buf124[cnt];
         cnt++;
     }
@@ -332,7 +332,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
                 func_020a2b0c(0x4b);
                 sp0c = 1;
             } else if (func_02048b88(lq.h20) != 0) {
-                if (w->v12 == 0) func_020a2b0c(*(u8 *)(func_020cb3bc(lq.h20) + 0xd));
+                if (w->v12 == 0) func_020a2b0c(*(u8 *)(ItemData_GetRecord(lq.h20) + 0xd));
                 sp0c = 1;
             }
         }
@@ -343,7 +343,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
                 if (func_02048a3c(lq.h20) == 0 && !r4->p16_5) {
                     sp08 = 0;
                     if (w->b35 == 1 || r4->h4 == 0xfffd) {
-                        if (*(u16 *)func_020cb3bc(lq.h20) != 6 && fL == 0) sp08 = 1;
+                        if (*(u16 *)ItemData_GetRecord(lq.h20) != 6 && fL == 0) sp08 = 1;
                     }
                     func_02024750(rr->f0, func_0207c314((u8)a->h6), sp60, 0, 0, sp08);
                 }
@@ -439,7 +439,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     }
     if (sp10 != 0) {
         if (lq.f28.b1) {
-            if (func_02048b24(lq.h20) != 0 || func_02048b6c(lq.h20) != 0) func_020a2b0c(*(u8 *)(func_020cb3bc(lq.h20) + 0xd));
+            if (func_02048b24(lq.h20) != 0 || func_02048b6c(lq.h20) != 0) func_020a2b0c(*(u8 *)(ItemData_GetRecord(lq.h20) + 0xd));
         }
         if (r11 != 0 && r11->p1b_4) {
             Tk *tk;

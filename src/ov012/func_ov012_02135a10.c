@@ -22,7 +22,7 @@ typedef struct O {
     u16 h90[1];
 } O;
 
-extern W *func_020b1888(void *, u32);
+extern W *UiElement_FindById(void *, u32);
 extern void func_020b02dc(W *, void *, u32);
 
 s32 func_ov012_02135a10(O *o, void *sub, s32 unused, s32 i)
@@ -32,10 +32,10 @@ s32 func_ov012_02135a10(O *o, void *sub, s32 unused, s32 i)
     W *c;
     t = 0;
     if (!o->f0 && i == o->b87) t = 1;
-    func_020b1888(sub, 1)->f22 = t;
+    UiElement_FindById(sub, 1)->f22 = t;
     if (o->w88 != o->b87) t = 0;
-    func_020b1888(sub, 2)->f22 = t;
-    c = func_020b1888(sub, 0);
+    UiElement_FindById(sub, 2)->f22 = t;
+    c = UiElement_FindById(sub, 0);
     if (i < o->b85) {
         p = &o->h90[i];
     } else {

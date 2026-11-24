@@ -1,12 +1,12 @@
 #include "types.h"
 extern u8 *func_020bca94(void);
-extern u32 func_020b5278(u8 *o, u32 k);
-extern u32 func_020b4e18(u32 o, u32 m);
+extern u32 BattleSlot_GetProperty(u8 *o, u32 k);
+extern u32 Unit_GetProperty(u32 o, u32 m);
 static inline BOOL z(u32 o) {
-    return func_020b4e18(o, 6) == 0;
+    return Unit_GetProperty(o, 6) == 0;
 }
 static inline BOOL has(u32 o, u32 m) {
-    return (func_020b4e18(o, 8) & m) != 0;
+    return (Unit_GetProperty(o, 8) & m) != 0;
 }
 #pragma opt_strength_reduction off
 s32 func_020bb3e4(u32 *out, s32 max, BOOL (*pred)(u32)) {
@@ -20,7 +20,7 @@ s32 func_020bb3e4(u32 *out, s32 max, BOOL (*pred)(u32)) {
     i = 0;
     goto cond;
 body:
-    o = func_020b5278(p, 0x4a);
+    o = BattleSlot_GetProperty(p, 0x4a);
     if (z(o)) goto next;
     if (has(o, 0x20)) goto next;
     f = 0;

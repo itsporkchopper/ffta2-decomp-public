@@ -22,8 +22,8 @@ typedef struct {
 } Rec;
 
 extern s32 func_020efde8(void *o, u32 h, s32 k, void *buf);
-extern Rec *func_020cb068(s32 id);
-extern u32 func_020b4e18(void *o, s32 k);
+extern Rec *AbilityData_GetRecord(s32 id);
+extern u32 Unit_GetProperty(void *o, s32 k);
 extern u8 *func_020bbde8(void *o, s32 id, s32 a, u32 t, void *p, s32 x, s32 y);
 
 #pragma opt_strength_reduction off
@@ -66,12 +66,12 @@ s32 func_020b61b8(u8 *o, s32 id, s32 a, Fl *f, s32 *out)
         if (i < 5) goto ibody;
     }
     if (id >= 1 && id <= 0x335) {
-        if (func_020cb068(id)->h8 == 0x87) {
+        if (AbilityData_GetRecord(id)->h8 == 0x87) {
             return 0;
         }
     }
     if ((f->flags & 0xe) == 0) goto z;
-    r = func_020bbde8(o, id, a, func_020b4e18(o, 6) & 0xff, &buf14, 0, 0);
+    r = func_020bbde8(o, id, a, Unit_GetProperty(o, 6) & 0xff, &buf14, 0, 0);
     if (r == 0) {
         if (out != 0) {
             *out = 1;

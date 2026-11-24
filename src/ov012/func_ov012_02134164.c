@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; } O;
 
-extern void func_020b1fdc(O *);
+extern void UiObj_Destroy(O *);
 
 static inline s32 chk(O *o) {
     return o ? o->b3 : 1;
@@ -12,7 +12,7 @@ void func_ov012_02134164(O *o) {
     if (o == 0) return;
     if (chk(o) != 0) {
         if (o == 0) return;
-        func_020b1fdc(o);
+        UiObj_Destroy(o);
         return;
     }
     if (o != 0) {

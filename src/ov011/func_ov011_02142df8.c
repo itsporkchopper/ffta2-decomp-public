@@ -12,7 +12,7 @@ extern void func_020838e4(s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern s32 func_0208ac10(void);
 extern void func_02088410(s32);
-extern void func_020cad6c(s32, s32);
+extern void SystemData_LoadTable(s32, s32);
 
 void func_ov011_02142df8(void) {
     MI_CpuFill8(&data_ov011_02143ca8, 0, 0x14c);
@@ -26,6 +26,6 @@ void func_ov011_02142df8(void) {
     }
     func_02088410(3);
     if (func_0208ac10() == 5) {
-        func_020cad6c(0xc, -1);
+        SystemData_LoadTable(0xc, -1);
     }
 }

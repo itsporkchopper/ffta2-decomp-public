@@ -14,7 +14,7 @@ typedef struct {
 
 extern int func_020e8b6c(void);
 extern int func_020b28c4(u32);
-extern int func_020b59a8(int, int, int);
+extern int UnitData_GetProperty(int, int, int);
 extern void func_ov004_02139fd8(void);
 extern int func_ov004_0213374c(u16, u16);
 extern void func_ov004_0213398c(int, s16, s16, s16);
@@ -44,12 +44,12 @@ void func_ov004_0213a02c(A *arg)
 b1:
     cls = *(s8 *)(gAuction.p + i * 0x118 + 0x127);
     if (cls == 0x20) {
-        a = func_020b59a8(1, 0, 0x57);
-        x = func_020b59a8(1, 0, 0x53);
+        a = UnitData_GetProperty(1, 0, 0x57);
+        x = UnitData_GetProperty(1, 0, 0x53);
     } else {
         x = *(u8 *)(*(u8 **)(gAuction.p + 0x958) + cls * 0x30 + 0x2d);
-        a = func_020b59a8(0, x, 0x58);
-        x = func_020b59a8(0, x, 0x55);
+        a = UnitData_GetProperty(0, x, 0x58);
+        x = UnitData_GetProperty(0, x, 0x55);
     }
     x = func_ov004_0213374c(x, a);
     a = i * 12;

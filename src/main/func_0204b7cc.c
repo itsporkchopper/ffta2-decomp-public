@@ -36,8 +36,8 @@ extern const u8 (data_0211c380[]);
 extern const u8 (data_0211c338[]);
 extern const u8 (data_0211c354[]);
 extern struct { u32 pad0; u8 b4; } data_02129998;
-extern T *func_020a370c(const void *p);
-extern R *func_020a38e8(T *t, s32 i);
+extern T *UiTexture_FindByName(const void *p);
+extern R *UiTexture_GetRect(T *t, s32 i);
 extern s32 func_020a37dc(T *t, s32 z);
 
 #define REG(a) (*(vu32 *)(a))
@@ -91,16 +91,16 @@ void func_0204b7cc(S *s0)
         fmt = 3;
         break;
     default:
-        t = func_020a370c(data_0211c380);
+        t = UiTexture_FindByName(data_0211c380);
         id = s->f0;
         if (id >= 0x19 && id <= 0x1b) {
             data_02129998.b4++;
             if (data_02129998.b4 == 0xf0) {
                 data_02129998.b4 = 0;
             }
-            r = func_020a38e8(t, data_0211c338[(u8)((u32)s->f0 + ((s32)((u32)data_02129998.b4 >> 3) % 3))]);
+            r = UiTexture_GetRect(t, data_0211c338[(u8)((u32)s->f0 + ((s32)((u32)data_02129998.b4 >> 3) % 3))]);
         } else {
-            r = func_020a38e8(t, data_0211c338[id]);
+            r = UiTexture_GetRect(t, data_0211c338[id]);
         }
         szb = t->h12;
         sza = data_0211c354[s->f0];

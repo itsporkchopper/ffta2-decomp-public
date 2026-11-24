@@ -3,9 +3,9 @@ extern s32 func_02091b70(void);
 extern void func_02091b88(s32);
 extern s32 func_020bb9e0(u32, u32, void *, u32);
 extern u8 *func_020bd280(void);
-extern u32 func_020b4e18(void *, u32);
-static inline s32 z6(void *p) { return func_020b4e18(p, 6) == 0; }
-static inline s32 f2(void *p) { return (func_020b4e18(p, 8) & 2) != 0; }
+extern u32 Unit_GetProperty(void *, u32);
+static inline s32 z6(void *p) { return Unit_GetProperty(p, 6) == 0; }
+static inline s32 f2(void *p) { return (Unit_GetProperty(p, 8) & 2) != 0; }
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 void *func_020fbe50(s32 a0, s32 b)
@@ -29,7 +29,7 @@ void *func_020fbe50(s32 a0, s32 b)
         goto c1;
 b1:
         if (z6(r6) != 0) goto nx;
-        if (func_020b4e18(r6, 4) == 1) goto done;
+        if (Unit_GetProperty(r6, 4) == 1) goto done;
 nx:
         a++;
         r6 += 0x11c;

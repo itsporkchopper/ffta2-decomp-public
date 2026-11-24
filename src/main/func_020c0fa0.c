@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 pad[8]; u32 f20; } O;
 typedef struct { u32 pad[8]; u32 b0 : 1; u32 b1 : 1; } P;
-extern P *func_020cb068(u32 a);
+extern P *AbilityData_GetRecord(u32 a);
 extern u32 Battle_GetContext(void);
 extern u32 UnitActor_FindByUnit(u32 a, u32 b);
 extern u32 func_020c0c70(u32 self, u32 a, u32 b, u32 c, u32 e);
@@ -10,7 +10,7 @@ extern s32 func_020c0df0(u32 *s, u32 a, u32 b, O *o);
 extern s32 func_020c0b90(u32 *s, u32 a, u8 *p, u32 n);
 extern s32 func_02062228(u32 a, u32 b);
 extern s32 func_02063414(u32 a, u32 b);
-extern u32 func_020b5424(u32 a, u32 b);
+extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 func_020475bc(s32 a, s32 b);
 extern void Dir_GetDelta(s32 t, s8 *x, s8 *y);
 extern s32 abs(s32 v);
@@ -30,7 +30,7 @@ s32 func_020c0fa0(u32 *s, u8 *a, s32 n, u16 d3, u8 e0, u8 f0, u32 g0)
     s32 i;
     s32 k, fl;
     s8 dx, dy, vx, vy;
-    r = func_020cb068(d3);
+    r = AbilityData_GetRecord(d3);
     w = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, *s);
     i = total = 0;
     e = e0;
@@ -58,7 +58,7 @@ body:
                 if (func_02063414(*s, t) == 0) goto next;
             }
             {
-                u8 m = func_020b5424(t, 0x30);
+                u8 m = Unit_GetBattleSlotProperty(t, 0x30);
                 s32 tt;
                 dx = a[i * 2] - e;
                 dy = a[i * 2 + 1] - f;
@@ -79,8 +79,8 @@ body:
             k = 1;
         }
         if (o != 0 && (o->f20 & 0x10)) {
-            s32 ax = abs(func_020b5424(t, 0x2e) - e);
-            s32 ay = abs(func_020b5424(t, 0x2f) - f);
+            s32 ax = abs(Unit_GetBattleSlotProperty(t, 0x2e) - e);
+            s32 ay = abs(Unit_GetBattleSlotProperty(t, 0x2f) - f);
             if (ax + ay <= 2 && !(ax != 0 && ay != 0)) {
                 if (d3 != 0x31f) return 0;
                 k = 0;

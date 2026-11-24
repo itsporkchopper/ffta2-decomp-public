@@ -3,11 +3,11 @@ typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 
 typedef struct { u8 pad[0xa]; u16 fa; } Obj;
 extern Ent data_02130c80[];
 extern struct { u8 pad[0x76e]; u8 f76e; } data_02130510;
-extern u32 func_020b4e18(Obj *, s32);
+extern u32 Unit_GetProperty(Obj *, s32);
 extern u32 func_020a5524(u32, u32 *, u32 *, s32);
 extern u32 G2S_GetBG2ScrPtr(void);
 extern void MI_CpuCopy8(void *, u32, s32);
-static inline BOOL t1(Obj *a) { return (func_020b4e18(a, 8) & 1) != 0; }
+static inline BOOL t1(Obj *a) { return (Unit_GetProperty(a, 8) & 1) != 0; }
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 void func_020ae200(Obj *a) {

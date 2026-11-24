@@ -7,7 +7,7 @@
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_02085414(s32 a, s32 b);
 extern s32 func_020855cc(s32 a);
-extern void *func_020a1768(s32 a, s32 b);
+extern void *Heap_AllocById(s32 a, s32 b);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern void *func_0204c878(void *d);
 extern s32 func_02051760(void *h);
@@ -220,7 +220,7 @@ c2:
         goto l1c;
 l1b:
         if (fl || (i != 0 && i != z - 1)) {
-            s->f81c[i] = (s32)func_020a1768(1, pb);
+            s->f81c[i] = (s32)Heap_AllocById(1, pb);
         }
         i++;
 l1c:
@@ -230,7 +230,7 @@ l1c:
             goto l2c;
 l2b:
             if (fl || (i != 0 && i != z - 1)) {
-                s->f81c[i + z] = (s32)func_020a1768(1, (maxb + 1) << 6);
+                s->f81c[i + z] = (s32)Heap_AllocById(1, (maxb + 1) << 6);
             }
             i++;
 l2c:

@@ -10,8 +10,8 @@ typedef struct { u8 pad[3]; u8 link; u8 pad2[20]; } B18;
 typedef struct { void *p0; void *p1; void *p2; void (*fn)(s32); } Ctx;
 extern u8 *gWorldMap;
 extern s8 data_ov003_0213ee2c[];
-extern s32 func_020d0c50(s32 x);
-extern void func_020d0c78(s32 a, s32 b);
+extern s32 SaveData_GetByteVariable(s32 x);
+extern void SaveData_SetByteVariable(s32 a, s32 b);
 extern void func_ov003_02139e78(Ctx *c, s32 a, s32 b);
 extern void func_ov003_021399a4(s16 *a, s32 n, void *scratch, void *table);
 extern float func_ov003_02139b78(float u, s32 n, s16 *arr);
@@ -19,7 +19,7 @@ extern s32 func_ov003_02139c14(float x, float y, float px, float py);
 extern float func_020197cc(float x);
 extern s32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
-extern void func_ov003_02132fc0(s32 x);
+extern void WorldMap_PlaySound(s32 x);
 extern void func_020ef480(void);
 extern void func_ov003_0213e018(void);
 extern void func_ov003_0213b58c(Ctx *c);
@@ -48,7 +48,7 @@ BOOL func_ov003_0213b858(Ctx *ctx) {
     u32 *tbl;
     s32 r1;
     Ed *e;
-    cur = func_020d0c50(0x16);
+    cur = SaveData_GetByteVariable(0x16);
     tbl = *(u32 **)(G + 0xd8);
     done = 0;
     t = 0;
@@ -120,7 +120,7 @@ mb:
                 r = Pad_GetPressed();
                 if (func_020ca450() & 2) r = 2;
                 if (r & 2) {
-                    func_ov003_02132fc0(4);
+                    WorldMap_PlaySound(4);
                     done = 1;
                 }
                 ctx->fn(1);
@@ -135,7 +135,7 @@ mc:
             s32 q;
             A8 *a8;
             u8 *S;
-            func_020d0c78(0x16, (u8)t1);
+            SaveData_SetByteVariable(0x16, (u8)t1);
             S = G;
             a8 = (A8 *)(*(u8 **)(S + 0x13c)) + t1;
             q = a8->first;
@@ -144,7 +144,7 @@ mc:
                 if (curOther + 1 == b18[q].link || q == a8->last) break;
                 q++;
             }
-            func_020d0c78(0x15, (u8)q);
+            SaveData_SetByteVariable(0x15, (u8)q);
         }
         func_020ef480();
         func_ov003_02139e78(ctx, 0xb, 0);

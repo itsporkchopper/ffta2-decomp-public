@@ -46,7 +46,7 @@ typedef struct O {
     u32 fc8;
 } O;
 
-extern O *func_020b1cfc(void *p, s32 size, void *fn, s32 z);
+extern O *UiObj_Create(void *p, s32 size, void *fn, s32 z);
 extern void func_020b20d0(O *o, void *c);
 extern void func_020b37c4(O *o, s32 a, s32 b, s32 c);
 extern s32 func_020b31e8();
@@ -57,8 +57,8 @@ O *func_020b3684(I *i)
     O *o;
     void *c;
     s32 fe;
-    o = func_020b1cfc(0, 0xcc, func_020b31e8, 0);
-    o->f7c = func_020b1cfc(0, 0x7c, func_020b3490, 0);
+    o = UiObj_Create(0, 0xcc, func_020b31e8, 0);
+    o->f7c = UiObj_Create(0, 0x7c, func_020b3490, 0);
     c = o->f7c;
     o->f84 = i->f4;
     o->f80 = i->f0;

@@ -13,7 +13,7 @@ extern void func_02107130(void);
 extern u32 func_020a4850(void *, u32);
 extern void func_020a4ed4(s32, s32);
 extern void func_020a512c(s32);
-extern void func_020cad6c(s32, s32);
+extern void SystemData_LoadTable(s32, s32);
 extern s32 func_020a3ef4(void);
 extern s32 func_020a5178(void);
 extern s32 func_020cae38(void);
@@ -47,8 +47,8 @@ void func_02106b80(S *a, s32 b)
         func_020a512c(5);
     }
     if (b == 0) {
-        func_020cad6c(0x19, -1);
-        func_020cad6c(0x1a, -1);
+        SystemData_LoadTable(0x19, -1);
+        SystemData_LoadTable(0x1a, -1);
     }
     for (;;) {
         if (func_020a3ef4() != 0 && func_020a5178() != 0 && func_020cae38() != 0) break;

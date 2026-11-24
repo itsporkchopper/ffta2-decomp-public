@@ -21,9 +21,9 @@ typedef struct {
 } O;
 
 extern void Msg_GetString(u32 a, s32 *b, s32 *c);
-extern void func_020a18a4(s32 a, s32 *b);
+extern void Heap_FreeById(s32 a, s32 *b);
 extern u32 func_0204aa60(s32 a);
-extern s32 func_020a1768(s32 a, u32 b);
+extern s32 Heap_AllocById(s32 a, u32 b);
 extern s32 func_020b01b0(O *o);
 extern void *func_020aff7c(O *o);
 extern void func_0204d4f8(void *a, s32 b, s32 c, s32 d);
@@ -41,10 +41,10 @@ void func_020b02dc(O *o, s32 a, s32 b)
     if (o->e->f1c_1 == 0) {
         if ((o->b27 & 1) == 0) {
             if (o->f18 != -1) {
-                func_020a18a4(1, &o->f18);
+                Heap_FreeById(1, &o->f18);
                 o->f18 = -1;
             }
-            o->f18 = func_020a1768(1, func_0204aa60(o->f20) << 6);
+            o->f18 = Heap_AllocById(1, func_0204aa60(o->f20) << 6);
         }
         o->h14 = 0;
     }

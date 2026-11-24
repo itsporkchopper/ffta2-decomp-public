@@ -28,7 +28,7 @@ extern void func_020a2ae8(u32);
 extern void func_0206e8f8(u32, u32, u32);
 extern void func_020642b0(u8 *, u32, u32);
 extern BOOL UnitActor_IsQueueEmptyByUnit(u8 *, u32);
-extern u8 *func_020b4e18(u32, u32);
+extern u8 *Unit_GetProperty(u32, u32);
 extern void func_020e0bc8(u32);
 extern BOOL func_0205f014(u32, O *, u32, u32, u32, u32, u32);
 extern void func_02047f38(B *);
@@ -118,7 +118,7 @@ dpad:
         }
         if (r8 & 1) {
             if (func_020c37a8(UnitActor_GetUnit(o))) f->fn(0x10);
-            func_020b4e18(UnitActor_GetUnit(o), 1)[10] = l.b20;
+            Unit_GetProperty(UnitActor_GetUnit(o), 1)[10] = l.b20;
             if (e) func_020479fc(0, 1);
             func_020e0bc8(0);
             func_020a2ae8(1);
@@ -148,6 +148,6 @@ dpad:
     func_02047f38(&l.b);
     G = Battle_GetContext();
     G[0xc93c] = (s8)G[0xc93c] - 1;
-    if (r4) func_0209478c(func_020b4e18(UnitActor_GetUnit(o), 1));
+    if (r4) func_0209478c(Unit_GetProperty(UnitActor_GetUnit(o), 1));
     return r4;
 }

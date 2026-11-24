@@ -5,9 +5,9 @@ typedef struct { u8 p0[4]; s16 f4; s16 f6; u16 f8; u16 fa; } R;
 extern Q *data_ov013_0213d190;
 
 extern R *func_020b1084(u8 *a, s32 b, s32 c, u8 *d);
-extern void func_020b278c(u8 *a, s32 b, s32 c, s32 d, s32 e);
-extern void func_020b25c8(u8 *a);
-extern s32 func_020b1888(u8 *a, s32 b);
+extern void UiObj_SetRect(u8 *a, s32 b, s32 c, s32 d, s32 e);
+extern void UiObj_ShowTree(u8 *a);
+extern s32 UiElement_FindById(u8 *a, s32 b);
 extern void func_020b0b90(s32 a, s32 b);
 extern s32 Stub_ReturnZero(u8 *a, s32 b);
 
@@ -23,12 +23,12 @@ s32 func_ov013_02134640(u8 *self, s32 *msg)
         } else {
             p = func_020b1084(self + 0x24, v, 0, self);
         }
-        func_020b278c(self, p->f4, p->f6, p->f8, p->fa);
-        func_020b25c8(self);
+        UiObj_SetRect(self, p->f4, p->f6, p->f8, p->fa);
+        UiObj_ShowTree(self);
         break;
     }
     case 8:
-        func_020b0b90(func_020b1888(self + 0x24, 0), (u8)data_ov013_0213d190->f8);
+        func_020b0b90(UiElement_FindById(self + 0x24, 0), (u8)data_ov013_0213d190->f8);
         break;
     default:
         return Stub_ReturnZero(self, 0);
