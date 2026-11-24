@@ -1713,3 +1713,110 @@ func	func_020d83f8	BattleScriptNative_GetDirectionDelta	fix	The verified native 
 func	func_020d8518	BattleScriptNative_QueueUnitActorStateAnimation	fix	The verified native callback resolves the unit actor and queues the already established default state-animation operation.
 func	func_020d7cc4	BattleScriptNative_GetUnitActorAlpha	fix	The verified native callback reads the actor alpha field established by the existing alpha getter and setter and stores it in the VM result.
 func	func_020d7d08	BattleScriptNative_SetUnitActorAlpha	fix	The verified native callback decodes unit and alpha, resolves the actor and invokes its existing alpha setter.
+func	func_0201a750	NNS_FndPrependListObject	keep	Primary list/object prepend matches empty-list setup, head relinking and count increment.
+func	func_0201a7a0	NNS_FndInsertListObject	keep	Primary list/target/object insertion matches append-on-null, prepend-at-head and middle relinking.
+func	func_0201a890	FndHeap_FindDeepestContainingHeap	fix	Primary static recursive list/address search returns the deepest heap whose half-open range contains the address.
+func	func_0201a8f8	FndHeap_FindParentList	fix	Primary static heap-head lookup selects its containing heap child list or the root list.
+func	func_0201a920	NNSi_FndInitHeapHead	keep	Primary five-argument initializer stores signature/range/options and registers the heap in its parent list.
+func	func_0201a99c	NNSi_FndFinalizeHeap	keep	Primary heap finalizer removes the heap from its containing parent list.
+func	func_0201a9b4	NNS_FndFindContainHeap	keep	Primary address query delegates recursive containment search from the root heap list.
+func	func_0201aec4	NNS_FndCreateExpHeapEx	keep	Primary start/size/options creator aligns bounds and requires common header, expansion header, block header and four data bytes.
+func	func_0201aefc	NNS_FndAllocFromExpHeapEx	keep	Primary heap/size/alignment allocator rounds nonzero size and selects head or tail by alignment sign.
+func	func_0201af2c	NNS_FndFreeToExpHeap	keep	Primary heap/block release computes the whole region, removes the used block and recycles the region.
+func	func_0201af68	NNS_FndGetAllocatableSizeForExpHeapEx	keep	Primary heap/alignment query scans aligned free-block capacity with minimum-padding tie break.
+func	func_0201afec	NNS_FndSetAllocModeForExpHeap	keep	Primary heap/mode setter returns old allocation-mode bit while replacing it.
+func	func_0201b014	NNS_FndGetSizeForMBlockExpHeap	keep	Primary memory-block query reads blockSize from the header twelve bytes before the payload.
+func	func_0201b01c	FrmHeap_Init	fix	Primary static start/end/options initializer installs FRMH header and head/tail allocator cursors.
+func	func_0201b064	FrmHeap_AllocateHead	fix	Primary frame-header/size/alignment allocator rounds head upward, checks tail and optionally zeroes the consumed range.
+func	func_0201b0c0	FrmHeap_AllocateTail	fix	Primary frame-header/size/alignment allocator rounds tail downward, checks head and optionally zeroes the consumed range.
+func	func_0201b118	FrmHeap_FreeHead	fix	Primary static heap reset restores the head cursor and drops saved states.
+func	func_0201b12c	FrmHeap_FreeTail	fix	Primary static heap reset restores the tail cursor and every saved state tail cursor.
+func	func_0201b158	NNS_FndCreateFrmHeapEx	keep	Primary start/size/options creator aligns bounds and requires the complete 48-byte frame heap header.
+func	func_0201b190	NNS_FndDestroyFrmHeap	keep	Primary frame-heap destructor tail-delegates heap finalization.
+func	func_0201b19c	NNS_FndAllocFromFrmHeapEx	keep	Primary heap/size/alignment allocator normalizes size and chooses the head or tail allocator.
+func	func_0201b1d0	NNS_FndFreeToFrmHeap	keep	Primary heap/mode release applies FREE_HEAD bit1 and FREE_TAIL bit2 independently.
+func	func_0201b838	NNSi_SndPlayerFreeSeqPlayer	keep	Primary sequence-player release wrapper delegates the same player to ShutdownPlayer.
+func	func_0201b8e0	NNSi_SndPlayerAllocHeap	keep	Primary playerNo/seqPlayer allocator takes an owner heap, links both directions, clears it and returns its handle.
+func	func_0201be3c	NNSi_SndCaptureStop	keep	Primary capture stop matches timer/alarm synchronization, resource release, effect-output reset and active-flag clear.
+func	func_0201c010	NNS_SndArcInitOnMemory	keep	Primary archive/data initializer copies the 48-byte header, resolves INFO/FAT/SYMB and every file address, then selects the archive.
+func	func_0201c0d4	NNS_SndArcSetCurrent	keep	Primary archive-pointer setter returns the previous current archive.
+func	func_0201c0ec	NNS_SndArcGetCurrent	keep	Primary no-argument query returns the current sound archive pointer.
+func	func_0201c0fc	NNS_SndArcGetSeqArcParam	keep	Primary archive-number/index query resolves the resident sequence archive and returns its selected sequence parameters.
+func	func_0201c140	NNS_SndArcGetSeqInfo	keep	Primary signed sequence-number query uses INFO seqOffset and validates table/index/entry offset.
+func	func_0201c1a4	NNS_SndArcGetSeqArcInfo	keep	Primary signed sequence-archive query uses INFO seqArcOffset with the same bounds and null-offset rules.
+func	func_0201c208	NNS_SndArcGetBankInfo	keep	Primary signed bank-number query uses the INFO bankOffset table.
+func	func_0201c26c	NNS_SndArcGetWaveArcInfo	keep	Primary signed wave-archive query uses the INFO waveArcOffset table.
+func	func_0201c2d0	NNS_SndArcGetPlayerInfo	keep	Primary signed player-number query uses the INFO playerInfoOffset table.
+func	func_0201c334	NNS_SndArcGetSeqCount	keep	Primary no-argument count query reads INFO seqOffset table count, returning zero for an absent table.
+func	func_0201c364	NNS_SndArcGetFileSize	keep	Primary file-ID query bounds-checks the FAT and returns that file entry size.
+func	func_0201c38c	NNS_SndArcReadFile	keep	Primary fileId/buffer/size/offset reader matches block-limited seek/read loop, EOF clipping and signed errors.
+func	func_0201c454	NNS_SndArcGetFileAddress	keep	Primary file-ID query returns the FAT resident-memory pointer or null for out-of-range IDs.
+func	func_0201c47c	NNS_SndArcSetFileAddress	keep	Primary fileId/address setter writes the corresponding FAT resident-memory pointer.
+func	func_0201c498	NNS_SndHeapCreate	keep	Primary start/size creator aligns storage, creates an underlying frame heap and initializes its first section.
+func	func_0201c508	NNS_SndHeapDestroy	keep	Primary sound-heap destruction clears callback-owned blocks then destroys the underlying frame heap.
+func	func_0201c520	NNS_SndHeapClear	keep	Primary heap clear disposes blocks in reverse order, frees all frame memory, synchronizes callbacks and recreates a section.
+func	func_0201c5dc	NNS_SndHeapAlloc	keep	Primary five-argument allocation uses 32-byte alignment/header, records four-word disposal callback data and appends to current section.
+func	func_0201c644	NnsSoundHeap_InitSection	fix	Descriptive alias for primary static section initializer, creating a block list with link offset zero.
+func	func_0201c654	NnsSoundHeap_Init	fix	Descriptive alias for primary static heap/handle initializer, setting the section list and creating its first section.
+func	func_0201c688	NnsSoundHeap_CreateSection	fix	Descriptive alias for primary static section allocator, allocating 20 bytes and appending the initialized block list.
+func	func_0201c6c4	NnsSoundHeap_SynchronizeDisposal	fix	Descriptive alias for primary static erase synchronization, flushing commands and waiting for the captured command tag.
+func	func_0201d538	NNSi_SndSeqArcGetSeqInfo	keep	Primary archive/index getter checks signed index, count and invalid-offset sentinel before returning the 12-byte sequence entry.
+func	func_0201c6e4	NNSi_SndArcLoadSeq	keep	Primary five-argument sequence loader resolves its bank, honors load flags and returns exact load-result errors/output.
+func	func_0201c768	NNSi_SndArcLoadBank	keep	Primary five-argument bank loader handles four wave archives, optional single-wave loading and bank wave assignments.
+func	func_0201c8a8	NNSi_SndArcLoadWaveArc	keep	Primary five-argument wave-archive loader selects whole archive versus offset table from its flags.
+func	func_0201c934	NNSi_SndArcLoadFile	keep	Primary fileId/callback/data1/data2/heap loader allocates size plus reserved bytes, reads the complete file and stores cache range.
+func	func_0201c9d4	NnsSndArc_LoadSequenceFile	fix	Descriptive alias for primary static sequence-file loader, using sequence disposal callback and optional FAT address installation.
+func	func_0201ca40	NnsSndArc_LoadBankFile	fix	Descriptive alias for primary static bank-file loader, using bank disposal callback and optional FAT address installation.
+func	func_0201caac	NnsSndArc_LoadWaveArchiveFile	fix	Descriptive alias for primary static wave-archive loader, using wave disposal callback and optional FAT address installation.
+func	func_0201cb18	NnsSndArc_LoadWaveArchiveTable	fix	Descriptive alias for primary static table loader, duplicating wave offsets into a second table and clearing resident addresses.
+func	func_0201cc20	NnsSndArc_ClearDisposedFileAddress	fix	Descriptive alias for primary static disposal helper, temporarily selecting the owner archive under IRQ lock and clearing only matching resident memory.
+func	func_0201cc78	NnsSndArc_DisposeSequenceFile	fix	Descriptive alias for primary four-argument sequence disposal callback, clearing archive address and invalidating the disposed byte range.
+func	func_0201cca0	NnsSndArc_DisposeBankFile	fix	Descriptive alias for primary four-argument bank disposal callback, clearing archive address, invalidating bytes and destroying bank links.
+func	func_0201ccd0	NnsSndArc_DisposeWaveArchiveFile	fix	Descriptive alias for primary four-argument wave disposal callback, clearing archive address, invalidating bytes and destroying archive links.
+func	func_020d7938	BattleScriptNative_GetUnitActorEffectiveWorldPosition	fix	Decode unit and three output pointers; use optional position-source instance or actor world coordinates and sign-extend outputs.
+func	func_020d79e0	BattleScriptNative_SetUnitActorWorldPosition	fix	Decode unit/x/height/z and write actor world coordinates through the direct setter.
+func	func_0205da40	UnitActor_SetWorldPosition	fix	Write signed halfwords at actor world x/height/z, matching the established getter.
+func	func_020d7d50	BattleScriptNative_GetUnitActorColor	fix	Decode unit; write UnitActor_GetColor result to VM integer result.
+func	func_020d7d94	BattleScriptNative_SetUnitActorColor	fix	Decode unit/color; forward color to UnitActor_SetColor.
+func	func_020d7de0	BattleScriptNative_IsUnitActorVisible	fix	Decode unit; write actor visibility to VM result, zero when actor is absent.
+func	func_020d8d20	BattleScriptNative_QueueUnitActorAnimation	fix	Decode unit/animation/facing/two booleans; construct animation flags and enqueue without a wait.
+func	func_020d9704	BattleScriptNative_WaitUnitActorAnimation	fix	Queue an animation wait then yield through battle-script coroutine callback until the actor queue is empty.
+func	func_020d91f0	BattleScriptNative_TurnUnitActor	fix	Queue actor turn from unit/direction/delay; yield until its command queue is empty.
+func	func_020d9274	BattleScriptNative_GetDirectionFromDelta	fix	Decode two signed-byte deltas; return Dir_FromDelta through VM result.
+func	func_020da4b4	BattleScriptNative_FindUnitActorAtTile	fix	Decode two tile coordinates; return UnitActor_FindUnitAtTile result through VM result.
+func	func_020da1f8	BattleScriptNative_SetUnitActorAlphaFactor	fix	Decode unit/factor; call established secondary alpha-factor setter.
+func	func_020d9110	BattleScriptNative_SetUnitActorAnimationLayerVisible	fix	Decode unit/animation/layer/visible; guard absent actor then call layer-visibility setter.
+func	func_020da570	BattleScriptNative_SetUnitActorDepthOffset	fix	Decode unit/offset; guard absent actor then write the render depth-offset halfword.
+func	func_020d917c	BattleScriptNative_QueueUnitActorStateAnimationWithMode	fix	Decode unit and explicit mode; forward both to state-animation queue wrapper; mode meaning stays opaque.
+func	func_020d9e64	BattleScriptNative_LoadSoundArchive	fix	Load archive into an automatic sound player; yield until archive load finishes; return player index through VM result.
+func	func_020d9ec0	BattleScriptNative_StartSoundSequence	fix	Decode player/sequence and call SndPlayer_Start.
+func	func_020d9ef4	BattleScriptNative_FadeSoundPlayerVolume	fix	Decode player/duration/percent and forward to SndPlayer_FadeVolume; no wait here.
+func	func_020d9f34	BattleScriptNative_UnloadSoundArchive	fix	Decode player and unload its sound archive.
+func	func_020d886c	BattleScriptNative_WaitCameraMove	fix	Yield while Battle_GetCameraMoveState is nonzero.
+func	func_020d8778	BattleScriptNative_MoveCameraToWorldPosition	fix	Project world coordinates and center the map view through one of two camera-curve initializers; negative height uses existing sampler.
+func	func_0204304c	Curve_EvaluatePointF32	fix	Evaluate float point curve: two-point linear case or boundary/interior cubic basis transforms; clamp to final control point.
+data	data_02119ab4	gPointCurveStartBasis	fix	Whole 16-float matrix selected only for the initial curve segment.
+data	data_02119af4	gPointCurveInteriorBasis	fix	Whole 16-float matrix selected for interior curve segments.
+data	data_02119b34	gPointCurveEndBasis	fix	Whole 16-float matrix selected for the final curve segment.
+func	func_020d8288	BattleScriptNative_ClearCurvePoints	fix	Reset curve point count and active start index; does not clear backing point storage.
+func	func_020d82a0	BattleScriptNative_AddCurvePoint	fix	Decode integer xyz, convert to float in next 16-byte point, increment count and return new count.
+func	func_020d8328	BattleScriptNative_EvaluateCurvePoint	fix	Decode float curve parameter and three output pointers; evaluate active point range and convert xyz to integers.
+func	func_020d83b4	BattleScriptNative_SetCurveRange	fix	Decode start/count; assign active start and endpoint=start+count.
+func	func_02043384	CameraCurve_InitThreePointMove	fix	Build current view/intermediate/destination float points and camera curve progress step.
+func	func_02043518	CameraCurve_InitFourPointMove	fix	Build current view/two intermediates/destination float points and distance-clamped progress step.
+func	func_02043738	CameraCurve_Update	fix	Advance curve parameter, evaluate view position, scale/round and set map view; return completion comparison.
+func	func_0206dd94	Battle_StartThreePointCameraMove	fix	Set battle camera-move state and initialize its three-point curve from requested view destination.
+func	func_0206ddd4	Battle_StartFourPointCameraMove	fix	Set battle camera-move state and initialize its four-point curve from requested view destination.
+func	func_020437f0	Quaternion_FromMatrix33Fx32	fix	Convert rotation matrix to quaternion using trace-positive or largest-diagonal branches and fx32 products.
+func	func_020439bc	Quaternion_ToMatrix43Fx32	fix	Convert quaternion to fx32 3x3 rotation plus three zero translation entries; normalize by squared magnitude.
+func	func_02043b90	Quaternion_DotFx32	fix	Sum four independently rounded fx32 component products; used by quaternion interpolation.
+func	func_02043c08	Math_AcosFx32	fix	Scale fx32 input to double, call underlying arccosine implementation, round result back to fx32.
+func	func_02043c68	Quaternion_InterpolateFx32	fix	Interpolate quaternion components using rounded fx32 products, sign selection and the original nonstandard angle-table conversion; preserve failure branches.
+func	func_02043f20	Quaternion_FromLookAtFx32	fix	Build look-at matrix, zero translation, invert and convert its rotation to quaternion.
+data	data_02119b74	gQuaternionNextAxis	fix	Whole three-word cyclic axis table 1/2/0 used by the largest-diagonal matrix-to-quaternion branch.
+func	func_020d7368	UnitActorAfterimage_AcquireInstance	fix	Return unused snapshot instance or remove/reset the least opaque existing snapshot for reuse.
+func	func_020d73f0	UnitActorAfterimage_Update	fix	Fade existing snapshot alpha, remove exhausted snapshots, copy actor render instance and attach new faded snapshot.
+func	func_020d78c0	UnitActorAfterimage_Destroy	fix	Detach owned snapshot instances from animation instance list, clear their keys and free afterimage allocation.
+func	func_020d864c	BattleScriptNative_CreateUnitActorAfterimages	fix	Allocate zeroed per-unit afterimage record with requested snapshot capacity and link into script-owned keyed list.
+func	func_020d86e8	BattleScriptNative_DestroyUnitActorAfterimages	fix	Find unit-keyed afterimage allocation, unlink and destroy it.
+func	func_020d8730	BattleScriptNative_UpdateUnitActorAfterimages	fix	Find unit-keyed afterimage allocation and perform snapshot/fade update when decoded mode is zero.
