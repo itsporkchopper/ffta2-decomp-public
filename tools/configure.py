@@ -104,6 +104,11 @@ def sources() -> list[Path]:
     return sorted(out)
 
 
+def registered_sources(srcs: list[Path], registered: set[str]) -> list[Path]:
+    """Select exact source names: a C draft and .s can name the same object."""
+    return [src for src in srcs if str(src) in registered]
+
+
 def config_files(name: str) -> list[str]:
     return sorted(str(Path(r) / f) for r, _, fs in os.walk(f"config/{VERSION}") for f in fs if f == name)
 
@@ -197,12 +202,13 @@ def main() -> int:
 
     # Only registered (complete) files are built; unmatched drafts may sit in src/.
     wanted = set(link_objs)
+    built_sources = registered_sources(sources(), {f["name"] for f in delinks["files"]})
     # Headers and the emulator/compiler binaries are inputs too, so an
     # incremental build (land.sh reuses one tree) recompiles when they change.
     headers = [str(h) for d in include_dirs() for h in sorted(Path(d).rglob("*.h"))]
-    write_abs_syms([src for src in sources() if f"{BUILD}/{src.with_suffix('.o')}" in wanted])
+    write_abs_syms([src for src in built_sources if f"{BUILD}/{src.with_suffix('.o')}" in wanted])
     overrides = compiler_overrides()
-    for src in sources():
+    for src in built_sources:
         obj = f"{BUILD}/{src.with_suffix('.o')}"
         if obj not in wanted:
             continue
@@ -221,7 +227,7 @@ def main() -> int:
 
     # A registered object whose source is gone has no rule. A fresh tree then
     # fails at link; a reused one would link the old object, so stop here.
-    built = {f"{BUILD}/{src.with_suffix('.o')}" for src in sources()} | set(delink_objs)
+    built = {f"{BUILD}/{src.with_suffix('.o')}" for src in built_sources} | set(delink_objs)
     missing = [o for o in link_objs if o not in built]
     if missing:
         print(f"no source for {len(missing)} registered object(s): " + " ".join(missing[:5]), file=sys.stderr)

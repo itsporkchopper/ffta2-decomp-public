@@ -6,7 +6,7 @@
 #
 # Checks: every tools/*.py parses with that interpreter's grammar, the unit
 # tests in tools/tests pass, and match.py (score/check/args/diff/siblings/
-# info/brief/lines/align), xray.py (when clang is installed), search.py, census.py, records.py, board.py, ingest.py, progress.py, sweep.py, spill.py, blockmodel.py, alias.py, renumber.py (--help),
+# info/brief/lines/align), asmsrc.py, xray.py (when clang is installed), search.py, census.py, records.py, board.py, ingest.py, progress.py, sweep.py, spill.py, blockmodel.py, alias.py, renumber.py (--help),
 # claim.py, msg.py and status.py run on a matched function. Also checks the size
 # budgets of the docs every agent reads whole (tools/docbudget.sh). Writes only
 # under build/selftest/.
@@ -39,6 +39,8 @@ for py in $pys; do
   [ -z "$mods" ] || run 0 "$py" -B -m unittest -q $mods
   run 0 sh -c "\"$py\" -B tools/match.py score $F | grep -qx 0"
   run 0 "$py" -B tools/match.py check $F
+  run 0 "$py" -B tools/asmsrc.py --help
+  run 0 "$py" -B tools/asmsrc.py check DC_WaitWriteBufferEmpty
   run 0 "$py" -B tools/match.py args $F
   run 0 sh -c "\"$py\" -B tools/match.py diff $F | grep -qx match"
   run 0 "$py" -B tools/match.py siblings $F 2

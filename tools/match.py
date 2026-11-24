@@ -139,6 +139,14 @@ def module_image(module: str) -> tuple[int, bytes]:
 def source_path(sym: Sym) -> Path:
     suffix = ".thumb.c" if sym.mode == "thumb" else ".c"
     path = ROOT / "src" / sym.module / f"{sym.name}{suffix}"
+    asm = path.with_name(f"{sym.name}.s")
+    if asm.exists():
+        # A registered assembly source takes priority over an old C draft.
+        for mod, name, start, end in registered_files():
+            if mod == sym.module and name == str(asm.relative_to(ROOT)) and start <= sym.addr < end:
+                return asm
+        if not path.exists():
+            return asm
     if not path.exists():
         # A function registered inside another function's file.
         for mod, name, start, end in registered_files():
@@ -159,7 +167,7 @@ def read_elf(path: Path):
         secs.append(struct.unpack_from("<IIIIIIIIII", data, shoff + i * shentsize))
     shstr = secs[shstrndx]
     name = lambda off, tab: data[tab[4] + off:data.index(b"\0", tab[4] + off)].decode()
-    sections = [dict(name=name(s[0], shstr), type=s[1], off=s[4], size=s[5], link=s[6], info=s[7],
+    sections = [dict(name=name(s[0], shstr), type=s[1], flags=s[2], off=s[4], size=s[5], link=s[6], info=s[7],
                      entsize=s[9]) for s in secs]
     symtab = next(s for s in sections if s["type"] == 2)
     strtab = sections[symtab["link"]]
@@ -193,6 +201,14 @@ def compile_src(src: Path, out: Path, mwcc: str, thumb: bool, extra: tuple = ())
     return r.returncode == 0 and out.exists(), (r.stdout + r.stderr).strip()
 
 
+def assemble_src(src: Path, out: Path, mwcc: str) -> tuple[bool, str]:
+    """Assemble a .s the way the build's mwasm rule does (tools/configure.py)."""
+    cmd = [str(TOOLS / "wibo"), str(TOOLS / "mwccarm" / mwcc / "mwasmarm.exe"), "-proc", "arm5te",
+           str(src), "-o", str(out)]
+    r = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT)
+    return r.returncode == 0 and out.exists(), (r.stdout + r.stderr).strip()
+
+
 @functools.lru_cache(maxsize=64)
 def objdump_words(code: bytes, base: int, thumb: bool) -> list[str]:
     with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as f:
@@ -215,6 +231,33 @@ def objdump_words(code: bytes, base: int, thumb: bool) -> list[str]:
 
 # R_ARM_PC24, THM_CALL, CALL, JUMP24, THM_JUMP24, XPC25, THM_XPC22
 BRANCH_RELOCS = {1, 10, 28, 29, 30, 15, 16}
+
+
+THUMB_BRANCH_RELOCS = {10, 30, 16}
+
+
+def rom_branch(code: bytes, off: int, addr: int, thumb: bool) -> tuple[int, int] | None:
+    """(target, kind) of the b/bl/blx at code[off:], else None. kind is what a
+    relocation leaves alone: the condition and b-or-call; bl and blx count as
+    the same call, the linker picks between them."""
+    if thumb:
+        if off + 4 > len(code):
+            return None
+        h1, h2 = struct.unpack_from("<HH", code, off)
+        if h1 >> 11 != 0x1E or h2 >> 11 not in (0x1F, 0x1D):
+            return None
+        hi = (h1 & 0x7FF) - 0x800 if h1 & 0x400 else h1 & 0x7FF
+        tgt = addr + 4 + (hi << 12) + ((h2 & 0x7FF) << 1)
+        return (tgt & ~3 if h2 >> 11 == 0x1D else tgt), 0xEB
+    if off + 4 > len(code):
+        return None
+    w, = struct.unpack_from("<I", code, off)
+    if w >> 25 & 7 != 5:
+        return None
+    disp = (w & 0xFFFFFF) - 0x1000000 if w & 0x800000 else w & 0xFFFFFF
+    if w >> 28 == 15:
+        return addr + 8 + disp * 4 + (w >> 24 & 1) * 2, 0xEB
+    return addr + 8 + disp * 4, w >> 24
 
 
 def target_address(sym_name: str, syms: dict[str, Sym]) -> int | None:
@@ -284,6 +327,7 @@ def _check(func: str, src: Path | None, mwcc: str, quiet: bool = False, obj: Pat
         sys.exit(f"unknown symbol {func}")
     sym = syms[func]
     src = src or source_path(sym)
+    assembly = src.suffix == ".s"
     if not src.exists():
         sys.exit(f"no source at {src}")
     base, image = module_image(sym.module)
@@ -295,7 +339,10 @@ def _check(func: str, src: Path | None, mwcc: str, quiet: bool = False, obj: Pat
     else:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "out.o"
-            ok, msg = compile_src(src, out, mwcc, sym.mode == "thumb")
+            if src.suffix == ".s":
+                ok, msg = assemble_src(src, out, MWCC_DEFAULT)
+            else:
+                ok, msg = compile_src(src, out, mwcc, sym.mode == "thumb")
             if not ok:
                 print("COMPILE ERROR\n" + msg)
                 return False
@@ -322,23 +369,117 @@ def _check(func: str, src: Path | None, mwcc: str, quiet: bool = False, obj: Pat
         problems.append(f"size {len(ours):#x} != original {len(orig):#x}")
         ok = False
 
+    if assembly:
+        if fsym["bind"] != 1 or fsym["type"] != 2 or fsym["size"] != sym.size:
+            problems.append("assembly entry must be a global function with its exact explicit size")
+            ok = False
+        mappings = [s for s in osyms if s["shndx"] == sec_idx and s["value"] <= start
+                    and s["name"] in ("$a", "$t", "$d")]
+        expected_mode = "$t" if sym.mode == "thumb" else "$a"
+        if not mappings or max(mappings, key=lambda s: s["value"])["name"] != expected_mode \
+                or (sym.mode == "arm" and fsym["value"] & 1):
+            problems.append(f"assembly entry does not have the original {sym.mode} instruction mode")
+            ok = False
+        defined = {s["name"]: s for s in osyms if s["shndx"] not in (0, 0xFFF1)}
+        for inner in syms.values():
+            if inner.module != sym.module or not sym.addr < inner.addr < sym.addr + sym.size:
+                continue
+            found = defined.get(inner.name)
+            if found is None or found["shndx"] != sec_idx or found["bind"] != 1 \
+                    or (found["value"] & ~1) != start + inner.addr - sym.addr:
+                problems.append(f"assembly must export {inner.name} at its original section offset")
+                ok = False
+        for index, section in enumerate(sections):
+            if index != sec_idx and section.get("flags", 0) & 2 and section["size"]:
+                problems.append(f"assembly has an extra allocated section {section['name']}")
+                ok = False
+        lo, hi = assembly_bounds(sym)
+        expected_start = sym.addr - lo
+        if start != expected_start or sec["size"] != hi - lo:
+            problems.append(f"assembly .text range or function offset differs from {lo:#x}..{hi:#x}")
+            ok = False
+        else:
+            text = data[sec["off"]:sec["off"] + sec["size"]]
+            original_text = image[lo - base:hi - base]
+            tail = expected_start + sym.size
+            if text[:expected_start] != original_text[:expected_start] or text[tail:] != original_text[tail:]:
+                problems.append("assembly padding differs from the original")
+                ok = False
+        if any(not start <= off < start + sym.size for off, _, _, _ in relocs.get(sec_idx, [])):
+            problems.append("assembly padding contains a relocation")
+            ok = False
+
     our_rel = {off - start: (rtype, s, addend) for off, rtype, s, addend in relocs.get(sec_idx, [])
                if start <= off < end}
     n = min(len(ours), len(orig))
     step = 2 if sym.mode == "thumb" else 4
     bad_offsets = set()
+    if assembly:
+        for addr, (kind, _) in orig_relocs.items():
+            if not sym.addr <= addr < sym.addr + sym.size:
+                continue
+            off = addr - sym.addr
+            relocation = our_rel.get(off)
+            if relocation is None:
+                problems.append(f"{addr:#x}: original {kind} relocation is missing from the assembly object")
+                bad_offsets.add(off)
+            elif (kind == "load" and relocation[0] != 2) or ("call" in kind and (
+                    relocation[0] not in (THUMB_BRANCH_RELOCS if sym.mode == "thumb" else BRANCH_RELOCS - THUMB_BRANCH_RELOCS))):
+                problems.append(f"{addr:#x}: assembly relocation kind differs from original {kind}")
+                bad_offsets.add(off)
     for off in range(0, n, step):
         addr = sym.addr + off
+        if sym.mode == "thumb" and off - 2 in our_rel and our_rel[off - 2][0] in THUMB_BRANCH_RELOCS:
+            continue  # the branch check above includes both halfwords
         if off in our_rel:
             rtype, rs, addend = our_rel[off]
-            tgt = target_address(rs["name"], syms)
-            if rs["shndx"] not in (0,) and rs["name"] not in syms:
-                # Local symbol in our object (e.g. a label); compare bytes.
-                tgt = None
-            # Branch relocations carry the PC bias in the addend; data loads carry an offset.
-            if tgt is not None and addend and rtype not in BRANCH_RELOCS:
+            if assembly:
+                if rs["shndx"] == sec_idx:
+                    tgt = sym.addr + rs["value"] - start
+                elif rs["shndx"] == 0 and rs["name"] in syms:
+                    tgt = syms[rs["name"]].addr
+                elif rs["shndx"] == 0 and re.fullmatch(r"abs_[0-9a-f]{8}", rs["name"]) and rtype == 2:
+                    tgt = int(rs["name"][4:], 16)
+                else:
+                    tgt = None
+                    problems.append(f"{addr:#x}: assembly target {rs['name']} is not a config symbol, local label or supported absolute symbol")
+                    bad_offsets.add(off)
+            else:
+                tgt = target_address(rs["name"], syms)
+                if rs["shndx"] not in (0,) and rs["name"] not in syms:
+                    # Local symbol in our object (e.g. a label); compare bytes.
+                    tgt = None
+                    if rs["shndx"] == sec_idx:
+                        tgt = sym.addr + rs["value"] - start
+            # Data loads carry an offset in the addend; branches the offset less the PC bias.
+            if tgt is not None and addend is not None:
                 tgt += addend
+                if rtype in BRANCH_RELOCS:
+                    tgt += 4 if rtype in THUMB_BRANCH_RELOCS else 8
             o = orig_relocs.get(addr)
+            if rtype in BRANCH_RELOCS and tgt is not None:
+                rb = rom_branch(orig, off, addr, sym.mode == "thumb")
+                mine = rom_branch(bytes(ours), off, addr, sym.mode == "thumb")
+                if rb is None or mine is None or rb[1] != mine[1]:
+                    problems.append(f"{addr:#x}: a different kind of branch to {rs['name']} than the original's")
+                    bad_offsets.add(off)
+                elif assembly and sym.mode == "arm":
+                    # mwldarm converts BL to BLX for a Thumb target, but keeps
+                    # an explicit BLX to an ARM target, which changes execution mode.
+                    target = syms.get(rs["name"])
+                    target_mode = target.mode if target else ""
+                    if target and not target_mode:
+                        owner = next((s for s in syms.values() if s.module == target.module
+                                      and s.kind == "function" and s.addr <= tgt < s.addr + s.size), None)
+                        target_mode = owner.mode if owner else ""
+                    word, = struct.unpack_from("<I", ours, off)
+                    if target_mode == "arm" and word >> 28 == 15:
+                        problems.append(f"{addr:#x}: explicit BLX targets ARM function {rs['name']}")
+                        bad_offsets.add(off)
+                if o is None and rb is not None and mine is not None and rb[1] == mine[1]:
+                    # relocs.txt records calls, not a plain b to another function:
+                    # the ROM instruction's own target stands in.
+                    o = ("branch", rb[0])
             if tgt is None and rs["shndx"] == 0:
                 # External name the ROM symbol tables do not define: the link would fail.
                 problems.append(f"{addr:#x}: {rs['name']} is not a symbol in config/**/symbols.txt")
@@ -478,14 +619,63 @@ def matched_functions() -> set[str]:
     return done
 
 
-def add(func: str, mwcc: str = MWCC_DEFAULT):
+def assembly_bounds(sym: Sym) -> tuple[int, int]:
+    """Word-aligned .text envelope required by the linker's ALIGNALL(4)."""
+    return sym.addr & ~3, (sym.addr + sym.size + 3) & ~3
+
+
+def own_object_problem(sym: Sym, assembly: bool = False) -> str | None:
+    """Why SYM cannot own a .text object. Assembly may include original
+    padding halfwords outside its function label and .size, but must not
+    consume another symbol, registered source, or relocation."""
+    end = sym.addr + sym.size
+    if not assembly:
+        if sym.addr % 4:
+            return f"it starts at {sym.addr:#x}, not on a 4-byte boundary"
+        base, image = module_image(sym.module)
+        if end % 4 and any(image[end - base:((end + 3) & ~3) - base]):
+            return f"it ends at {end:#x} and the bytes up to the 4-byte boundary are not zero padding"
+        return None
+    unit = 2 if sym.mode == "thumb" else 4
+    if sym.addr % unit or sym.size % unit:
+        return f"its address or size is not aligned to its {unit}-byte instruction width"
+    lo, hi = assembly_bounds(sym)
+    base, image = module_image(sym.module)
+    if lo < base or hi > base + len(image):
+        return "its aligned assembly envelope extends outside the module image"
+
+    def padding_overlap(start, finish):
+        return (start < sym.addr and finish > lo) or (start < hi and finish > end)
+
+    for other in load_symbols().values():
+        if other.module == sym.module and other.name != sym.name and padding_overlap(
+                other.addr, other.addr + max(1, other.size)):
+            return f"its aligned assembly padding overlaps symbol {other.name}"
+    for addr, (kind, _) in load_relocs(sym.module).items():
+        width = 4 if kind == "load" or "call" in kind else 2
+        if padding_overlap(addr, addr + width):
+            return f"its aligned assembly padding overlaps relocation at {addr:#x}"
+    own = f"src/{sym.module}/{sym.name}.s"
+    for mod, name, start, finish in registered_files():
+        if mod == sym.module and name != own and padding_overlap(start, finish):
+            return f"its aligned assembly padding overlaps registered source {name}"
+    return None
+
+
+def add(func: str, mwcc: str = MWCC_DEFAULT, src: Path | None = None):
     syms = load_symbols()
     sym = syms[func]
-    src = source_path(sym)
+    src = src or source_path(sym)
     if not src.exists():
         sys.exit(f"no source at {src}")
-    if not check(func, None, mwcc, quiet=True):
+    if not check(func, src, mwcc, quiet=True):
         sys.exit(f"refusing to register {func}: it does not match")
+    assembly = src.suffix == ".s"
+    if assembly:
+        why = own_object_problem(sym, assembly=True)
+        if why:
+            sys.exit(f"refusing to register {func}: {why}")
+    lo, hi = assembly_bounds(sym) if assembly else (sym.addr, sym.addr + sym.size)
     d = dict(module_dirs())[sym.module]
     path = d / "delinks.txt"
     import fcntl
@@ -497,12 +687,12 @@ def add(func: str, mwcc: str = MWCC_DEFAULT):
         print(f"{rel} already registered")
         return
     for mod, name, start, end in registered_files():
-        if mod == sym.module and start <= sym.addr < end:
-            sys.exit(f"{func} is inside {name}, a registered file that holds "
-                     "several functions; its delinks entry is kept by hand")
+        if mod == sym.module and lo < end and start < hi:
+            sys.exit(f"{func} overlaps {name}, a registered file; "
+                     "its delinks entry is kept by hand")
     if not text.endswith("\n"):
         text += "\n"
-    text += f"\n{rel}:\n    complete\n    .text       start:0x{sym.addr:08x} end:0x{sym.addr + sym.size:08x}\n"
+    text += f"\n{rel}:\n    complete\n    .text       start:0x{lo:08x} end:0x{hi:08x}\n"
     path.write_text(text)
     print(f"registered {rel}")
 
