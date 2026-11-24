@@ -3,15 +3,15 @@
 #pragma opt_propagation off
 extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
 #define fxm(a,b) ((s32)(((s64)(a)*(b)+0x800LL)>>12))
-u32 Color_GetWeightedGrayLevel(u32 c)
+u32 Color_GetWeightedGrayLevel(u32 color)
 {
-    s32 r, g, b;
-    s32 v;
-    u32 o;
-    Color_Bgr555ToFx32(c, &r, &g, &b);
-    { s32 t1 = fxm(g, 0x963); s32 t0 = fxm(r, 0x4c8); s32 t2 = fxm(b, 0x1d5); v = t2 + (t0 + t1); }
-    o = (v & -0x1000) + (v < 0x800 ? 0 : 0x1000);
-    o = (o << 4) >> 16;
-    if (o > 0x1f) o = 0x1f;
-    return o;
+    s32 redFx12, greenFx12, blueFx12;
+    s32 weightedGrayFx12;
+    u32 grayLevel;
+    Color_Bgr555ToFx32(color, &redFx12, &greenFx12, &blueFx12);
+    { s32 greenContributionFx12 = fxm(greenFx12, 0x963); s32 redContributionFx12 = fxm(redFx12, 0x4c8); s32 blueContributionFx12 = fxm(blueFx12, 0x1d5); weightedGrayFx12 = blueContributionFx12 + (redContributionFx12 + greenContributionFx12); }
+    grayLevel = (weightedGrayFx12 & -0x1000) + (weightedGrayFx12 < 0x800 ? 0 : 0x1000);
+    grayLevel = (grayLevel << 4) >> 16;
+    if (grayLevel > 0x1f) grayLevel = 0x1f;
+    return grayLevel;
 }

@@ -63,7 +63,7 @@ extern u32 func_020ec228(void *o, u32 id);
 extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
-extern void func_0206ddd4(s32 a, s32 b, s32 c);
+extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern s32 Battle_GetCameraMoveState(void);
 extern s32 func_020adb74(void);
 extern s32 func_020ade84(u32 a);
@@ -371,7 +371,7 @@ f230:
         MsgGroup_Unload(0x1f);
     } else {
         UnitActor_GetRenderPositionByUnit(A0, pos);
-        func_0206ddd4(pos[0] - 0x80, pos[1] - 0x78, 0x10);
+        Battle_StartFourPointCameraMove(pos[0] - 0x80, pos[1] - 0x78, 0x10);
         r4 = 1;
         WAITWHILE(Battle_GetCameraMoveState() != 0)
     }

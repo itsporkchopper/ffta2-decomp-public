@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u32 a[21]; } B;
-typedef struct { u32 f0, f4, f8; void *fc; } N;
-void UnitActor_CopyRenderInstance(u8 *o, N *n)
+typedef struct { u32 next, prev, f8; void *self; } N;
+void UnitActor_CopyRenderInstance(u8 *actor, N *outInstance)
 {
-    *(B *)n = *(B *)(o + 0x1c);
-    n->fc = n;
-    n->f8 = 0;
-    n->f0 = 0;
-    n->f4 = 0;
+    *(B *)outInstance = *(B *)(actor + 0x1c);
+    outInstance->self = outInstance;
+    outInstance->f8 = 0;
+    outInstance->next = 0;
+    outInstance->prev = 0;
 }

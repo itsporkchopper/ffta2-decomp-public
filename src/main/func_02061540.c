@@ -14,7 +14,7 @@ extern P *UnitActor_FindByUnit(s32 a);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void func_02092114(u8 *out, u8 *in);
 extern void func_020922fc(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
-extern void func_0206ddd4(s32 a, s32 b, s32 c);
+extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern s32 Battle_GetCameraMoveState(void);
 
 void func_02061540(s32 a, s32 id, s32 unused, C *c)
@@ -35,7 +35,7 @@ void func_02061540(s32 a, s32 id, s32 unused, C *c)
         y = buf[2];
     }
     func_020922fc(&o1, &o2, &o3, x, y);
-    func_0206ddd4(o1 - 0x80, o2 - 0x78, 0x1e);
+    Battle_StartFourPointCameraMove(o1 - 0x80, o2 - 0x78, 0x1e);
     x = 1;
 w:
     if (Battle_GetCameraMoveState() != 0) {

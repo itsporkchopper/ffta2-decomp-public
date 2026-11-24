@@ -2192,11 +2192,11 @@ src/main/NNS_FndAppendListObject.c:
     complete
     .text       start:0x0201a6fc end:0x0201a750
 
-src/main/func_0201a750.c:
+src/main/NNS_FndPrependListObject.c:
     complete
     .text       start:0x0201a750 end:0x0201a7a0
 
-src/main/func_0201a7a0.c:
+src/main/NNS_FndInsertListObject.c:
     complete
     .text       start:0x0201a7a0 end:0x0201a804
 
@@ -2212,19 +2212,19 @@ src/main/NNS_FndGetPrevListObject.c:
     complete
     .text       start:0x0201a87c end:0x0201a890
 
-src/main/func_0201a890.c:
+src/main/FndHeap_FindDeepestContainingHeap.c:
     complete
     .text       start:0x0201a890 end:0x0201a8f8
 
-src/main/func_0201a8f8.c:
+src/main/FndHeap_FindParentList.c:
     complete
     .text       start:0x0201a8f8 end:0x0201a920
 
-src/main/func_0201a99c.c:
+src/main/NNSi_FndFinalizeHeap.c:
     complete
     .text       start:0x0201a99c end:0x0201a9b4
 
-src/main/func_0201a9b4.c:
+src/main/NNS_FndFindContainHeap.c:
     complete
     .text       start:0x0201a9b4 end:0x0201a9cc
 
@@ -2252,59 +2252,59 @@ src/main/NnsSeqPlayer_ReleaseState.c:
     complete
     .text       start:0x0201bac0 end:0x0201bb44
 
-src/main/func_0201c934.c:
+src/main/NNSi_SndArcLoadFile.c:
     complete
     .text       start:0x0201c934 end:0x0201c9d4
 
-src/main/func_0201c9d4.c:
+src/main/NnsSndArc_LoadSequenceFile.c:
     complete
     .text       start:0x0201c9d4 end:0x0201ca40
 
-src/main/func_0201ca40.c:
+src/main/NnsSndArc_LoadBankFile.c:
     complete
     .text       start:0x0201ca40 end:0x0201caac
 
-src/main/func_0201caac.c:
+src/main/NnsSndArc_LoadWaveArchiveFile.c:
     complete
     .text       start:0x0201caac end:0x0201cb18
 
-src/main/func_0201b014.c:
+src/main/NNS_FndGetSizeForMBlockExpHeap.c:
     complete
     .text       start:0x0201b014 end:0x0201b01c
 
-src/main/func_0201b01c.c:
+src/main/FrmHeap_Init.c:
     complete
     .text       start:0x0201b01c end:0x0201b064
 
-src/main/func_0201b064.c:
+src/main/FrmHeap_AllocateHead.c:
     complete
     .text       start:0x0201b064 end:0x0201b0c0
 
-src/main/func_0201b0c0.c:
+src/main/FrmHeap_AllocateTail.c:
     complete
     .text       start:0x0201b0c0 end:0x0201b118
 
-src/main/func_0201b118.c:
+src/main/FrmHeap_FreeHead.c:
     complete
     .text       start:0x0201b118 end:0x0201b12c
 
-src/main/func_0201b12c.c:
+src/main/FrmHeap_FreeTail.c:
     complete
     .text       start:0x0201b12c end:0x0201b158
 
-src/main/func_0201b158.c:
+src/main/NNS_FndCreateFrmHeapEx.c:
     complete
     .text       start:0x0201b158 end:0x0201b190
 
-src/main/func_0201b190.c:
+src/main/NNS_FndDestroyFrmHeap.c:
     complete
     .text       start:0x0201b190 end:0x0201b19c
 
-src/main/func_0201b19c.c:
+src/main/NNS_FndAllocFromFrmHeapEx.c:
     complete
     .text       start:0x0201b19c end:0x0201b1d0
 
-src/main/func_0201b1d0.c:
+src/main/NNS_FndFreeToFrmHeap.c:
     complete
     .text       start:0x0201b1d0 end:0x0201b1fc
 
@@ -2404,7 +2404,7 @@ src/main/NNSi_SndPlayerAllocSeqPlayer.c:
     complete
     .text       start:0x0201b7a0 end:0x0201b838
 
-src/main/func_0201b838.c:
+src/main/NNSi_SndPlayerFreeSeqPlayer.c:
     complete
     .text       start:0x0201b838 end:0x0201b844
 
@@ -2416,7 +2416,7 @@ src/main/NNSi_SndPlayerStopSeq.c:
     complete
     .text       start:0x0201b894 end:0x0201b8e0
 
-src/main/func_0201b8e0.c:
+src/main/NNSi_SndPlayerAllocHeap.c:
     complete
     .text       start:0x0201b8e0 end:0x0201b934
 
@@ -2452,19 +2452,19 @@ src/main/func_0201bc8c.c:
     complete
     .text       start:0x0201bc8c end:0x0201bcf8
 
-src/main/func_0201cc20.c:
+src/main/NnsSndArc_ClearDisposedFileAddress.c:
     complete
     .text       start:0x0201cc20 end:0x0201cc78
 
-src/main/func_0201cc78.c:
+src/main/NnsSndArc_DisposeSequenceFile.c:
     complete
     .text       start:0x0201cc78 end:0x0201cca0
 
-src/main/func_0201cca0.c:
+src/main/NnsSndArc_DisposeBankFile.c:
     complete
     .text       start:0x0201cca0 end:0x0201ccd0
 
-src/main/func_0201ccd0.c:
+src/main/NnsSndArc_DisposeWaveArchiveFile.c:
     complete
     .text       start:0x0201ccd0 end:0x0201cd00
 
@@ -2492,7 +2492,7 @@ src/main/NNSi_SndCaptureMain.c:
     complete
     .text       start:0x0201bdb4 end:0x0201be3c
 
-src/main/func_0201be3c.c:
+src/main/NNSi_SndCaptureStop.c:
     complete
     .text       start:0x0201be3c end:0x0201bf2c
 
@@ -2524,19 +2524,19 @@ src/main/func_0201ce30.c:
     complete
     .text       start:0x0201ce30 end:0x0201cef0
 
-src/main/func_0201c010.c:
+src/main/NNS_SndArcInitOnMemory.c:
     complete
     .text       start:0x0201c010 end:0x0201c0d4
 
-src/main/func_0201c0d4.c:
+src/main/NNS_SndArcSetCurrent.c:
     complete
     .text       start:0x0201c0d4 end:0x0201c0ec
 
-src/main/func_0201c0ec.c:
+src/main/NNS_SndArcGetCurrent.c:
     complete
     .text       start:0x0201c0ec end:0x0201c0fc
 
-src/main/func_0201c0fc.c:
+src/main/NNS_SndArcGetSeqArcParam.c:
     complete
     .text       start:0x0201c0fc end:0x0201c140
 
@@ -2552,31 +2552,31 @@ src/main/func_02014eb0.c:
     complete
     .text       start:0x02014eb0 end:0x0201524c
 
-src/main/func_0201c140.c:
+src/main/NNS_SndArcGetSeqInfo.c:
     complete
     .text       start:0x0201c140 end:0x0201c1a4
 
-src/main/func_0201c1a4.c:
+src/main/NNS_SndArcGetSeqArcInfo.c:
     complete
     .text       start:0x0201c1a4 end:0x0201c208
 
-src/main/func_0201c208.c:
+src/main/NNS_SndArcGetBankInfo.c:
     complete
     .text       start:0x0201c208 end:0x0201c26c
 
-src/main/func_0201c26c.c:
+src/main/NNS_SndArcGetWaveArcInfo.c:
     complete
     .text       start:0x0201c26c end:0x0201c2d0
 
-src/main/func_0201c2d0.c:
+src/main/NNS_SndArcGetPlayerInfo.c:
     complete
     .text       start:0x0201c2d0 end:0x0201c334
 
-src/main/func_0201c334.c:
+src/main/NNS_SndArcGetSeqCount.c:
     complete
     .text       start:0x0201c334 end:0x0201c364
 
-src/main/func_0201c364.c:
+src/main/NNS_SndArcGetFileSize.c:
     complete
     .text       start:0x0201c364 end:0x0201c38c
 
@@ -2680,15 +2680,15 @@ src/main/func_0201add4.c:
     complete
     .text       start:0x0201add4 end:0x0201aec4
 
-src/main/func_0201aec4.c:
+src/main/NNS_FndCreateExpHeapEx.c:
     complete
     .text       start:0x0201aec4 end:0x0201aefc
 
-src/main/func_0201aefc.c:
+src/main/NNS_FndAllocFromExpHeapEx.c:
     complete
     .text       start:0x0201aefc end:0x0201af2c
 
-src/main/func_0201af2c.c:
+src/main/NNS_FndFreeToExpHeap.c:
     complete
     .text       start:0x0201af2c end:0x0201af68
 
@@ -2716,7 +2716,7 @@ src/main/func_0201de00.c:
     complete
     .text       start:0x0201de00 end:0x0201de40
 
-src/main/func_0201afec.c:
+src/main/NNS_FndSetAllocModeForExpHeap.c:
     complete
     .text       start:0x0201afec end:0x0201b014
 
@@ -2744,19 +2744,19 @@ src/main/LineStepper_IsDone.c:
     complete
     .text       start:0x0201ecf0 end:0x0201ed04
 
-src/main/func_0201c454.c:
+src/main/NNS_SndArcGetFileAddress.c:
     complete
     .text       start:0x0201c454 end:0x0201c47c
 
-src/main/func_0201c47c.c:
+src/main/NNS_SndArcSetFileAddress.c:
     complete
     .text       start:0x0201c47c end:0x0201c498
 
-src/main/func_0201c498.c:
+src/main/NNS_SndHeapCreate.c:
     complete
     .text       start:0x0201c498 end:0x0201c508
 
-src/main/func_0201c508.c:
+src/main/NNS_SndHeapDestroy.c:
     complete
     .text       start:0x0201c508 end:0x0201c520
 
@@ -2816,15 +2816,15 @@ src/main/func_0201eff0.c:
     complete
     .text       start:0x0201eff0 end:0x0201f134
 
-src/main/func_0201c520.c:
+src/main/NNS_SndHeapClear.c:
     complete
     .text       start:0x0201c520 end:0x0201c5dc
 
-src/main/func_0201c5dc.c:
+src/main/NNS_SndHeapAlloc.c:
     complete
     .text       start:0x0201c5dc end:0x0201c644
 
-src/main/func_0201c644.c:
+src/main/NnsSoundHeap_InitSection.c:
     complete
     .text       start:0x0201c644 end:0x0201c654
 
@@ -2832,7 +2832,7 @@ src/main/func_0201cf8c.c:
     complete
     .text       start:0x0201cf8c end:0x0201cfd4
 
-src/main/func_0201c654.c:
+src/main/NnsSoundHeap_Init.c:
     complete
     .text       start:0x0201c654 end:0x0201c688
 
@@ -2840,7 +2840,7 @@ src/main/func_0201cfd4.c:
     complete
     .text       start:0x0201cfd4 end:0x0201d080
 
-src/main/func_0201c688.c:
+src/main/NnsSoundHeap_CreateSection.c:
     complete
     .text       start:0x0201c688 end:0x0201c6c4
 
@@ -2848,7 +2848,7 @@ src/main/func_0201d080.c:
     complete
     .text       start:0x0201d080 end:0x0201d17c
 
-src/main/func_0201c6c4.c:
+src/main/NnsSoundHeap_SynchronizeDisposal.c:
     complete
     .text       start:0x0201c6c4 end:0x0201c6e4
 
@@ -2856,7 +2856,7 @@ src/main/func_0201d17c.c:
     complete
     .text       start:0x0201d17c end:0x0201d240
 
-src/main/func_0201c6e4.c:
+src/main/NNSi_SndArcLoadSeq.c:
     complete
     .text       start:0x0201c6e4 end:0x0201c768
 
@@ -2884,7 +2884,7 @@ src/main/func_0201f1e4.c:
     complete
     .text       start:0x0201f1e4 end:0x0201f1f4
 
-src/main/func_0201c38c.c:
+src/main/NNS_SndArcReadFile.c:
     complete
     .text       start:0x0201c38c end:0x0201c454
 
@@ -2960,7 +2960,7 @@ src/main/func_0201d50c.c:
     complete
     .text       start:0x0201d50c end:0x0201d538
 
-src/main/func_0201d538.c:
+src/main/NNSi_SndSeqArcGetSeqInfo.c:
     complete
     .text       start:0x0201d538 end:0x0201d578
 
@@ -3044,11 +3044,11 @@ src/main/func_0201e4f8.c:
     complete
     .text       start:0x0201e4f8 end:0x0201e544
 
-src/main/func_0201c8a8.c:
+src/main/NNSi_SndArcLoadWaveArc.c:
     complete
     .text       start:0x0201c8a8 end:0x0201c934
 
-src/main/func_0201c768.c:
+src/main/NNSi_SndArcLoadBank.c:
     complete
     .text       start:0x0201c768 end:0x0201c8a8
 
@@ -3080,7 +3080,7 @@ src/main/func_0201e2a0.c:
     complete
     .text       start:0x0201e2a0 end:0x0201e36c
 
-src/main/func_0201cb18.c:
+src/main/NnsSndArc_LoadWaveArchiveTable.c:
     complete
     .text       start:0x0201cb18 end:0x0201cc20
 
@@ -5204,7 +5204,7 @@ src/main/func_020442dc.c:
     complete
     .text       start:0x020442dc end:0x02044308
 
-src/main/func_02043f20.c:
+src/main/Quaternion_FromLookAtFx32.c:
     complete
     .text       start:0x02043f20 end:0x02043f70
 
@@ -5352,7 +5352,7 @@ src/main/func_0203f2f8.c:
     complete
     .text       start:0x0203f2f8 end:0x0203f318
 
-src/main/func_02043c08.c:
+src/main/Math_AcosFx32.c:
     complete
     .text       start:0x02043c08 end:0x02043c68
 
@@ -5488,7 +5488,7 @@ src/main/func_02040f7c.c:
     complete
     .text       start:0x02040f7c end:0x02041130
 
-src/main/func_02043738.c:
+src/main/CameraCurve_Update.c:
     complete
     .text       start:0x02043738 end:0x020437f0
 
@@ -5588,7 +5588,7 @@ src/main/func_02041994.c:
     complete
     .text       start:0x02041994 end:0x020419f0
 
-src/main/func_02043384.c:
+src/main/CameraCurve_InitThreePointMove.c:
     complete
     .text       start:0x02043384 end:0x02043518
 
@@ -5612,11 +5612,11 @@ src/main/func_02041c98.c:
     complete
     .text       start:0x02041c98 end:0x02041cb4
 
-src/main/func_0204304c.c:
+src/main/Curve_EvaluatePointF32.c:
     complete
     .text       start:0x0204304c end:0x02043384
 
-src/main/func_02043518.c:
+src/main/CameraCurve_InitFourPointMove.c:
     complete
     .text       start:0x02043518 end:0x02043738
 
@@ -7144,7 +7144,7 @@ src/main/UnitActor_SetPositionSource.c:
     complete
     .text       start:0x0205d870 end:0x0205d878
 
-src/main/func_0205da40.c:
+src/main/UnitActor_SetWorldPosition.c:
     complete
     .text       start:0x0205da40 end:0x0205da50
 
@@ -9116,11 +9116,11 @@ src/main/Battle_GetCameraMoveState.c:
     complete
     .text       start:0x0206dd80 end:0x0206dd94
 
-src/main/func_0206dd94.c:
+src/main/Battle_StartThreePointCameraMove.c:
     complete
     .text       start:0x0206dd94 end:0x0206ddd4
 
-src/main/func_0206ddd4.c:
+src/main/Battle_StartFourPointCameraMove.c:
     complete
     .text       start:0x0206ddd4 end:0x0206de14
 
@@ -16646,11 +16646,11 @@ src/main/func_020d7280.c:
     complete
     .text       start:0x020d7280 end:0x020d7318
 
-src/main/func_020d7368.c:
+src/main/UnitActorAfterimage_AcquireInstance.c:
     complete
     .text       start:0x020d7368 end:0x020d73f0
 
-src/main/func_020d79e0.c:
+src/main/BattleScriptNative_SetUnitActorWorldPosition.c:
     complete
     .text       start:0x020d79e0 end:0x020d7a54
 
@@ -16682,15 +16682,15 @@ src/main/BattleScriptNative_SetUnitActorAlpha.c:
     complete
     .text       start:0x020d7d08 end:0x020d7d50
 
-src/main/func_020d7d50.c:
+src/main/BattleScriptNative_GetUnitActorColor.c:
     complete
     .text       start:0x020d7d50 end:0x020d7d94
 
-src/main/func_020d7d94.c:
+src/main/BattleScriptNative_SetUnitActorColor.c:
     complete
     .text       start:0x020d7d94 end:0x020d7de0
 
-src/main/func_020d7de0.c:
+src/main/BattleScriptNative_IsUnitActorVisible.c:
     complete
     .text       start:0x020d7de0 end:0x020d7e30
 
@@ -16730,15 +16730,15 @@ src/main/BattleScriptNative_SetUnitActorScale.c:
     complete
     .text       start:0x020d805c end:0x020d8144
 
-src/main/func_020d8288.c:
+src/main/BattleScriptNative_ClearCurvePoints.c:
     complete
     .text       start:0x020d8288 end:0x020d82a0
 
-src/main/func_020d82a0.c:
+src/main/BattleScriptNative_AddCurvePoint.c:
     complete
     .text       start:0x020d82a0 end:0x020d8328
 
-src/main/func_020d83b4.c:
+src/main/BattleScriptNative_SetCurveRange.c:
     complete
     .text       start:0x020d83b4 end:0x020d83f8
 
@@ -16746,7 +16746,7 @@ src/main/BattleScriptNative_GetDirectionDelta.c:
     complete
     .text       start:0x020d83f8 end:0x020d84cc
 
-src/main/func_020d8328.c:
+src/main/BattleScriptNative_EvaluateCurvePoint.c:
     complete
     .text       start:0x020d8328 end:0x020d83b4
 
@@ -16786,11 +16786,11 @@ src/main/func_020d85bc.c:
     complete
     .text       start:0x020d85bc end:0x020d864c
 
-src/main/func_020d864c.c:
+src/main/BattleScriptNative_CreateUnitActorAfterimages.c:
     complete
     .text       start:0x020d864c end:0x020d86e8
 
-src/main/func_020d86e8.c:
+src/main/BattleScriptNative_DestroyUnitActorAfterimages.c:
     complete
     .text       start:0x020d86e8 end:0x020d8730
 
@@ -16798,7 +16798,7 @@ src/main/func_020d8cd0.c:
     complete
     .text       start:0x020d8cd0 end:0x020d8d20
 
-src/main/func_020d8d20.c:
+src/main/BattleScriptNative_QueueUnitActorAnimation.c:
     complete
     .text       start:0x020d8d20 end:0x020d8dac
 
@@ -16826,11 +16826,11 @@ src/main/func_020d8e98.c:
     complete
     .text       start:0x020d8e98 end:0x020d8ecc
 
-src/main/func_020d8730.c:
+src/main/BattleScriptNative_UpdateUnitActorAfterimages.c:
     complete
     .text       start:0x020d8730 end:0x020d8778
 
-src/main/func_020d886c.c:
+src/main/BattleScriptNative_WaitCameraMove.c:
     complete
     .text       start:0x020d886c end:0x020d88a0
 
@@ -16838,7 +16838,7 @@ src/main/func_020d88ec.c:
     complete
     .text       start:0x020d88ec end:0x020d8990
 
-src/main/func_020d8778.c:
+src/main/BattleScriptNative_MoveCameraToWorldPosition.c:
     complete
     .text       start:0x020d8778 end:0x020d886c
 
@@ -16866,7 +16866,7 @@ src/main/func_020d8f90.c:
     complete
     .text       start:0x020d8f90 end:0x020d9010
 
-src/main/func_020d73f0.c:
+src/main/UnitActorAfterimage_Update.c:
     complete
     .text       start:0x020d73f0 end:0x020d75b0
 
@@ -16878,11 +16878,11 @@ src/main/func_020d90a4.c:
     complete
     .text       start:0x020d90a4 end:0x020d9110
 
-src/main/func_020d9110.c:
+src/main/BattleScriptNative_SetUnitActorAnimationLayerVisible.c:
     complete
     .text       start:0x020d9110 end:0x020d917c
 
-src/main/func_020d917c.c:
+src/main/BattleScriptNative_QueueUnitActorStateAnimationWithMode.c:
     complete
     .text       start:0x020d917c end:0x020d91bc
 
@@ -16890,11 +16890,11 @@ src/main/func_020d91bc.c:
     complete
     .text       start:0x020d91bc end:0x020d91f0
 
-src/main/func_020d91f0.c:
+src/main/BattleScriptNative_TurnUnitActor.c:
     complete
     .text       start:0x020d91f0 end:0x020d9274
 
-src/main/func_020d9274.c:
+src/main/BattleScriptNative_GetDirectionFromDelta.c:
     complete
     .text       start:0x020d9274 end:0x020d92c0
 
@@ -16906,7 +16906,7 @@ src/main/func_020d92c0.c:
     complete
     .text       start:0x020d92c0 end:0x020d9348
 
-src/main/func_020d78c0.c:
+src/main/UnitActorAfterimage_Destroy.c:
     complete
     .text       start:0x020d78c0 end:0x020d7938
 
@@ -16946,11 +16946,11 @@ src/main/func_020d96bc.c:
     complete
     .text       start:0x020d96bc end:0x020d9704
 
-src/main/func_020d7938.c:
+src/main/BattleScriptNative_GetUnitActorEffectiveWorldPosition.c:
     complete
     .text       start:0x020d7938 end:0x020d79e0
 
-src/main/func_020d9704.c:
+src/main/BattleScriptNative_WaitUnitActorAnimation.c:
     complete
     .text       start:0x020d9704 end:0x020d9760
 
@@ -17318,7 +17318,7 @@ src/main/func_020e24e0.c:
     complete
     .text       start:0x020e24e0 end:0x020e2534
 
-src/main/func_020d9e64.c:
+src/main/BattleScriptNative_LoadSoundArchive.c:
     complete
     .text       start:0x020d9e64 end:0x020d9ec0
 
@@ -17326,7 +17326,7 @@ src/main/func_020e1df4.c:
     complete
     .text       start:0x020e1df4 end:0x020e1e48
 
-src/main/func_020d9ec0.c:
+src/main/BattleScriptNative_StartSoundSequence.c:
     complete
     .text       start:0x020d9ec0 end:0x020d9ef4
 
@@ -17334,7 +17334,7 @@ src/main/func_020e2184.c:
     complete
     .text       start:0x020e2184 end:0x020e21d8
 
-src/main/func_020d9ef4.c:
+src/main/BattleScriptNative_FadeSoundPlayerVolume.c:
     complete
     .text       start:0x020d9ef4 end:0x020d9f34
 
@@ -17342,7 +17342,7 @@ src/main/func_020e2534.c:
     complete
     .text       start:0x020e2534 end:0x020e2588
 
-src/main/func_020d9f34.c:
+src/main/BattleScriptNative_UnloadSoundArchive.c:
     complete
     .text       start:0x020d9f34 end:0x020d9f58
 
@@ -17406,7 +17406,7 @@ src/main/func_020da138.c:
     complete
     .text       start:0x020da138 end:0x020da1f8
 
-src/main/func_020da1f8.c:
+src/main/BattleScriptNative_SetUnitActorAlphaFactor.c:
     complete
     .text       start:0x020da1f8 end:0x020da22c
 
@@ -17462,7 +17462,7 @@ src/main/func_020da47c.c:
     complete
     .text       start:0x020da47c end:0x020da4b4
 
-src/main/func_020da4b4.c:
+src/main/BattleScriptNative_FindUnitActorAtTile.c:
     complete
     .text       start:0x020da4b4 end:0x020da504
 
@@ -17478,7 +17478,7 @@ src/main/func_020dc4f0.c:
     complete
     .text       start:0x020dc4f0 end:0x020dc5e4
 
-src/main/func_020da570.c:
+src/main/BattleScriptNative_SetUnitActorDepthOffset.c:
     complete
     .text       start:0x020da570 end:0x020da5b8
 
@@ -21870,7 +21870,7 @@ src/main/func_0204a418.c:
     complete
     .text       start:0x0204a418 end:0x0204a758
 
-src/main/func_0201af68.c:
+src/main/NNS_FndGetAllocatableSizeForExpHeapEx.c:
     complete
     .text       start:0x0201af68 end:0x0201afec
 
@@ -22642,7 +22642,7 @@ src/main/TP_SetCalibrateParam.c:
     complete
     .text       start:0x0200dad4 end:0x0200dbfc
 
-src/main/func_0201a920.c:
+src/main/NNSi_FndInitHeapHead.c:
     complete
     .text       start:0x0201a920 end:0x0201a99c
 
@@ -22742,11 +22742,11 @@ src/main/func_02043f70.c:
     complete
     .text       start:0x02043f70 end:0x02043fe4
 
-src/main/func_02043b90.c:
+src/main/Quaternion_DotFx32.c:
     complete
     .text       start:0x02043b90 end:0x02043c08
 
-src/main/func_020439bc.c:
+src/main/Quaternion_ToMatrix43Fx32.c:
     complete
     .text       start:0x020439bc end:0x02043b90
 
@@ -24061,7 +24061,7 @@ src/main/func_020b2ff0.c:
     complete
     .text       start:0x020b2ff0 end:0x020b31e8
 
-src/main/func_02043c68.c:
+src/main/Quaternion_InterpolateFx32.c:
     complete
     .text       start:0x02043c68 end:0x02043f20
 
@@ -24253,7 +24253,7 @@ src/main/func_020743ac.c:
 src/main/func_020a6fd4.c:
     complete
     .text       start:0x020a6fd4 end:0x020a8564
-src/main/func_020437f0.c:
+src/main/Quaternion_FromMatrix33Fx32.c:
     complete
     .text       start:0x020437f0 end:0x020439bc
 

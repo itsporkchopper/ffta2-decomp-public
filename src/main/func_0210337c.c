@@ -3,7 +3,7 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
 typedef struct { u8 pad[0x10]; s16 h10, h12, h14; u8 pad2[0x0e]; s32 f24, f28; u16 pad2c; u8 b2e; u8 pad2f; s32 f30; void *f34; } S;
 typedef struct { u8 pad[8]; S *s; void (*wait)(s32); } O;
-extern void func_0204304c(V4 *out, V4 *pts, s32 n, float t);
+extern void Curve_EvaluatePointF32(V4 *out, V4 *pts, s32 n, float t);
 extern void Sound_PlayBattleEffect(s32 a);
 extern void func_02103318(void *a, S *s);
 void func_0210337c(O *o)
@@ -42,7 +42,7 @@ void func_0210337c(O *o)
         }
         s->f24 = (s32)((r8 > 0.0f) ? (0.5f + 4096.0f * r8) : (4096.0f * r8 - 0.5f));
         s->f28 = (s32)((r9 > 0.0f) ? (0.5f + 4096.0f * r9) : (4096.0f * r9 - 0.5f));
-        func_0204304c(&out, pts, 3, t);
+        Curve_EvaluatePointF32(&out, pts, 3, t);
         s->h10 = (s32)(100.0f * out.x);
         s->h12 = (s32)(100.0f * out.y);
         s->h14 = (s32)(100.0f * out.z);

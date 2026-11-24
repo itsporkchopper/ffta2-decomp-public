@@ -48,7 +48,7 @@ extern void func_0206e668(u32 id, s32 b);
 extern s32 func_0207da88(E *e);
 extern void func_02021c9c(u32 v);
 extern void func_0206deec(u32 a, s16 *b);
-extern void func_0206ddd4(s32 a, s32 b, u32 c);
+extern void Battle_StartFourPointCameraMove(s32 a, s32 b, u32 c);
 
 static inline s32 lt255(u32 v) { return v < 0xff; }
 static inline s32 tst400(u32 h) { return (Unit_GetProperty(h, 8) & 0x400) != 0; }
@@ -213,7 +213,7 @@ tail:
             if (o->b22 == 0) {
                 if (e2->b1a_4) {
                     func_0206deec(o->f0c->f38, xy);
-                    func_0206ddd4(xy[0] - 0x80, xy[1] - 0x78, 0x10);
+                    Battle_StartFourPointCameraMove(xy[0] - 0x80, xy[1] - 0x78, 0x10);
                 }
             }
         }

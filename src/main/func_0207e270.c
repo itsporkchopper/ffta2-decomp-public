@@ -11,7 +11,7 @@ typedef struct { u8 pad[8]; u8 *f08; Fc *f0c; Pd *f10; u8 *f14; u8 pad2[0x10]; u
 typedef struct { u8 pad[8]; O6 *f08; void (*f0c)(s32); } O;
 typedef struct { u8 pad[8]; u16 h8; } Vv;
 
-extern V4 func_0204304c(void *obj, s32 mode, float t);
+extern V4 Curve_EvaluatePointF32(void *obj, s32 mode, float t);
 extern I3 *func_020eca98(I3 *a, I3 *b);
 extern s32 func_020ecb28(s32 a, s32 b);
 extern void Battle_ClearArrowCardInstances(void);
@@ -69,8 +69,8 @@ void func_0207e270(O *o) {
 
     s = o->f08;
     if (s->b0) o->f0c(3);
-    va = func_0204304c(s->f10, 3, 0.0f);
-    vb = func_0204304c(s->f10, 3, s->f10->f40);
+    va = Curve_EvaluatePointF32(s->f10, 3, 0.0f);
+    vb = Curve_EvaluatePointF32(s->f10, 3, s->f10->f40);
     sb.x = 100.0f * vb.x;
     sb.y = 100.0f * vb.y;
     sb.z = 100.0f * vb.z;
@@ -83,7 +83,7 @@ void func_0207e270(O *o) {
     t = 0.0f;
     goto cond;
 body:
-    vb = func_0204304c(s->f10, 3, t);
+    vb = Curve_EvaluatePointF32(s->f10, 3, t);
     conv3(&ia, &va);
     conv3(&ib, &vb);
     if (0.0f != t) {

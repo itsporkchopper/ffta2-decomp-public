@@ -2,8 +2,8 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211de04[];
 extern void func_020d76f0(void *, s32, s32 *, s32 *);
-extern void func_0206dd94(s32, s32, s32);
-extern void func_0206ddd4(s32, s32, s32);
+extern void Battle_StartThreePointCameraMove(s32, s32, s32);
+extern void Battle_StartFourPointCameraMove(s32, s32, s32);
 typedef struct T { u8 pad[0x114]; u16 h114; u8 pad2[0xe]; void *f124; } T;
 s32 func_020d9ba0(u8 *s)
 {
@@ -12,8 +12,8 @@ s32 func_020d9ba0(u8 *s)
     ScriptVm_ReadArguments(s, data_0211de04, &a, &mode);
     func_020d76f0(t->f124, t->h114, &x, &y);
     switch (mode) {
-    case 0: func_0206dd94(x - 0x80, y - 0x78, a); break;
-    case 1: func_0206ddd4(x - 0x80, y - 0x78, a); break;
+    case 0: Battle_StartThreePointCameraMove(x - 0x80, y - 0x78, a); break;
+    case 1: Battle_StartFourPointCameraMove(x - 0x80, y - 0x78, a); break;
     }
     return 2;
 }

@@ -2,12 +2,12 @@
 
 typedef struct { u8 pad0[4]; u16 h4; u8 pad6[2]; u8 b8; u8 b9; } T;
 
-extern T *func_0201c140(u32 b);
+extern T *NNS_SndArcGetSeqInfo(u32 b);
 extern u32 func_0201d080(u32 a, u32 b, u32 c, u32 d, T *e, u32 f);
 
 u32 func_0201cf8c(u32 a, u32 b)
 {
-    T *p = func_0201c140(b);
+    T *p = NNS_SndArcGetSeqInfo(b);
     if (p == 0) {
         return 0;
     }

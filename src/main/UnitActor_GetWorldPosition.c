@@ -1,7 +1,7 @@
 #include "types.h"
-void UnitActor_GetWorldPosition(u8 *o, s16 *a, s16 *b, s16 *c)
+void UnitActor_GetWorldPosition(u8 *actor, s16 *worldXOut, s16 *worldHeightOut, s16 *worldZOut)
 {
-    *a = *(s16 *)(o + 0x30);
-    *b = *(s16 *)(o + 0x32);
-    *c = *(s16 *)(o + 0x34);
+    *worldXOut = *(s16 *)(actor + 0x30);
+    *worldHeightOut = *(s16 *)(actor + 0x32);
+    *worldZOut = *(s16 *)(actor + 0x34);
 }

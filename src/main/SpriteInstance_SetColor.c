@@ -1,6 +1,6 @@
 #include "types.h"
 
-void SpriteInstance_SetColor(u8 *a, u16 v)
+void SpriteInstance_SetColor(u8 *instance, u16 color)
 {
-    *(u16 *)(a + 0x44) = v;
+    *(u16 *)(instance + 0x44) = color;
 }

@@ -2,7 +2,7 @@
 
 extern void *List_Append(void *p);
 
-void SpriteAnim_AttachInstance(u8 *a)
+void SpriteAnim_AttachInstance(u8 *animation)
 {
-    *(void **)(a + 0x150) = List_Append(*(void **)(a + 0x150));
+    *(void **)(animation + 0x150) = List_Append(*(void **)(animation + 0x150));
 }

@@ -6,32 +6,32 @@ extern s32 Color_GetGrayLevel(u32 c);
 extern s32 func_0204925c();
 extern s16 data_02114774[];
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
-u16 Color_PulseTint(u32 c, u32 x)
+u16 Color_PulseTint(u32 sourceColor, u32 tintColor)
 {
-    s32 r1, g1, b1;
-    s32 r0;
-    s32 f;
+    s32 tintRedFx12, tintGreenFx12, tintBlueFx12;
+    s32 frameCount;
+    s32 pulseStrengthFx12;
     s32 r;
     s32 b;
-    u32 w;
-    u16 h;
+    u32 phaseFrame;
+    u16 pulseStrength;
     s32 g;
     s32 q;
     s32 ang;
-    s32 s;
-    q = Color_GetGrayLevel(c);
-    r0 = func_0204925c();
+    s32 sineFx12;
+    q = Color_GetGrayLevel(sourceColor);
+    frameCount = func_0204925c();
     q = q * 30 / 31;
-    w = q + r0;
-    ang = w % 30;
+    phaseFrame = q + frameCount;
+    ang = phaseFrame % 30;
     ang = (u32)(ang * 0x888000) << 4 >> 16;
-    s = data_02114774[(ang >> 4) * 2];
-    h = ((fxm(s, 0xd000) + 0x12000) >> 12) & 0x1f;
-    f = h << 12;
-    Color_Bgr555ToFx32(x, &r1, &g1, &b1);
-    r = FX_Div(fxm(f, r1), 0x1f000) >> 12;
-    g = FX_Div(fxm(f, g1), 0x1f000) >> 12;
-    b = FX_Div(fxm(f, b1), 0x1f000) >> 12;
+    sineFx12 = data_02114774[(ang >> 4) * 2];
+    pulseStrength = ((fxm(sineFx12, 0xd000) + 0x12000) >> 12) & 0x1f;
+    pulseStrengthFx12 = pulseStrength << 12;
+    Color_Bgr555ToFx32(tintColor, &tintRedFx12, &tintGreenFx12, &tintBlueFx12);
+    r = FX_Div(fxm(pulseStrengthFx12, tintRedFx12), 0x1f000) >> 12;
+    g = FX_Div(fxm(pulseStrengthFx12, tintGreenFx12), 0x1f000) >> 12;
+    b = FX_Div(fxm(pulseStrengthFx12, tintBlueFx12), 0x1f000) >> 12;
     if (r < 0) {
         r = 0;
     } else if (r > 0x1f) {

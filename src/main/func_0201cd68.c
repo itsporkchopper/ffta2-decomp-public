@@ -3,8 +3,8 @@
 extern u32 SND_GetWaveDataAddress(u32 *a, u32 b);
 extern u32 SND_GetWaveDataCount(u32 *a);
 extern void SND_SetWaveDataAddress(u32 *a, u32 b, u32 c);
-extern u32 func_0201c5dc(u32 a, u32 b, void *c, u32 *d, u32 e);
-extern u32 func_0201c38c(u32 a, u32 b, u32 c, u32 d);
+extern u32 NNS_SndHeapAlloc(u32 a, u32 b, void *c, u32 *d, u32 e);
+extern u32 NNS_SndArcReadFile(u32 a, u32 b, u32 c, u32 d);
 extern void DC_StoreRange(u32 a, u32 b);
 extern void func_0201cd20(void);
 
@@ -25,11 +25,11 @@ u32 func_0201cd68(u32 *a, u32 b, u32 c, u32 d)
     if (d == 0) {
         return 0;
     }
-    r = func_0201c5dc(d, e + 0x20, (void *)func_0201cd20, a, b);
+    r = NNS_SndHeapAlloc(d, e + 0x20, (void *)func_0201cd20, a, b);
     if (r == 0) {
         return 0;
     }
-    if (e != func_0201c38c(c, r, e, s)) {
+    if (e != NNS_SndArcReadFile(c, r, e, s)) {
         return 0;
     }
     DC_StoreRange(r, e);

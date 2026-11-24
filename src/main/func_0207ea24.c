@@ -11,7 +11,7 @@ typedef struct { u8 pad[0xc]; Y *f0c; } PP;
 extern X *func_0207b998(void *a);
 extern void func_020ed700(u32 a, u32 b, void *c, u32 d);
 extern void Battle_ClearArrowCardInstances(void);
-extern V3 func_0204304c(void *buf, u32 a, float t);
+extern V3 Curve_EvaluatePointF32(void *buf, u32 a, float t);
 extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern void func_0206dc98(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
@@ -34,7 +34,7 @@ void func_0207ea24(S *s) {
     goto cond;
 body:
     {
-        w.v = func_0204304c(&w.buf, w.buf.a2, t);
+        w.v = Curve_EvaluatePointF32(&w.buf, w.buf.a2, t);
         a = 100.0f * w.v.x;
         b = 100.0f * w.v.y;
         c = 100.0f * w.v.z;

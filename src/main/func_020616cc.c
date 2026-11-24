@@ -37,7 +37,7 @@ extern void Sound_PlayMenuEffect(s32 a);
 extern void func_020479fc(s32 a, s32 b);
 extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
 extern void func_020473b0(s16 *out, s32 a, s32 b, s32 c, s32 d);
-extern void func_0206ddd4(s32 a, s32 b, s32 c);
+extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 extern s32 Battle_GetCameraMoveState(void);
 extern void func_02082ac4();
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
@@ -99,7 +99,7 @@ w1:
         func_020479fc(0, 0);
         Unit_GetTilePosition(b, &w.c11, &w.c10);
         func_020473b0(w.v14, w.c11, w.c10, w.x13, w.y12);
-        func_0206ddd4(w.v14[0], w.v14[1], 0x14);
+        Battle_StartFourPointCameraMove(w.v14[0], w.v14[1], 0x14);
         r4 = r6;
         goto c2;
 w2:

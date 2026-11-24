@@ -119,7 +119,7 @@ extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u32 tx, u32 ty);
 extern s32 func_02029dd8(s32);
 extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
 extern void func_0206deec(s32 a, s16 *v);
-extern void func_0206ddd4(s32 a, s32 b, s32 c);
+extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 
 static inline void setctx(A *a)
 {
@@ -515,7 +515,7 @@ c2b:
             s48 = s50.y + 0xc;
         case 3:
         show:
-            func_0206ddd4(s4a - 0x80, s48 - 0x78, v);
+            Battle_StartFourPointCameraMove(s4a - 0x80, s48 - 0x78, v);
             break;
         }
         break;

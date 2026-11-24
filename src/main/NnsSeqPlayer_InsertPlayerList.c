@@ -8,7 +8,7 @@ typedef struct {
 } Ch;
 
 extern Ch *NNS_FndGetNextListObject(void *list, Ch *prev);
-extern void func_0201a7a0(void *list, Ch *at, Ch *n);
+extern void NNS_FndInsertListObject(void *list, Ch *at, Ch *n);
 
 void NnsSeqPlayer_InsertPlayerList(void *list, Ch *c)
 {
@@ -19,6 +19,6 @@ void NnsSeqPlayer_InsertPlayerList(void *list, Ch *c)
         }
         p = NNS_FndGetNextListObject(list, p);
     }
-    func_0201a7a0(list, p, c);
+    NNS_FndInsertListObject(list, p, c);
     c->f4 = list;
 }

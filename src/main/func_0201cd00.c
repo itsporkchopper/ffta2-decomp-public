@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern void func_0201cc20(u32 a, u32 b, u32 c);
+extern void NnsSndArc_ClearDisposedFileAddress(u32 a, u32 b, u32 c);
 extern void SND_DestroyWaveArc(u32 a);
 
 void func_0201cd00(u32 a, u32 b, u32 c, u32 d)
 {
-    func_0201cc20(a, c, d);
+    NnsSndArc_ClearDisposedFileAddress(a, c, d);
     SND_DestroyWaveArc(a);
 }

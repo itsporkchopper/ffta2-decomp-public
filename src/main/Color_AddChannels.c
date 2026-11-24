@@ -1,8 +1,8 @@
 #include "types.h"
 extern u16 Color_ClampChannel(s32 v);
-void Color_AddChannels(s32 a, s32 b, s32 c, s32 *r, s32 *g, s32 *bl)
+void Color_AddChannels(s32 redAmount, s32 greenAmount, s32 blueAmount, s32 *r, s32 *g, s32 *bl)
 {
-    *r = Color_ClampChannel(*r + a);
-    *g = Color_ClampChannel(*g + b);
-    *bl = Color_ClampChannel(*bl + c);
+    *r = Color_ClampChannel(*r + redAmount);
+    *g = Color_ClampChannel(*g + greenAmount);
+    *bl = Color_ClampChannel(*bl + blueAmount);
 }

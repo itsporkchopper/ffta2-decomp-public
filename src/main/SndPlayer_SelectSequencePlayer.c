@@ -21,13 +21,13 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-extern u8 *func_0201c0fc(u32);
+extern u8 *NNS_SndArcGetSeqArcParam(u32);
 extern s32 gSndSequencePlayerOwners[];
 extern s32 gSndSequencePlayerCursor;
 
 s32 SndPlayer_SelectSequencePlayer(S *player)
 {
-    u8 *sequenceInfo = func_0201c0fc(0);
+    u8 *sequenceInfo = NNS_SndArcGetSeqArcParam(0);
     u32 defaultSequencePlayer;
     s32 playerCursor;
     if (sequenceInfo == 0) {

@@ -4,8 +4,8 @@
 
 typedef struct { u8 b0; u8 pad; u16 h2; u32 w4; } T;
 
-extern void func_0201c0ec(void);
-extern T *func_0201c2d0(u32 i);
+extern void NNS_SndArcGetCurrent(void);
+extern T *NNS_SndArcGetPlayerInfo(u32 i);
 extern void NNS_SndPlayerSetPlayableSeqCount(u32 i, u32 v);
 extern void NNS_SndPlayerSetAllocatableChannel(u32 i, u32 v);
 extern u32 NNS_SndPlayerCreateHeap(u32 i, u32 a, u32 b);
@@ -16,9 +16,9 @@ u32 func_0201cef0(u32 a)
     s32 i;
     T *p;
     s32 j;
-    func_0201c0ec();
+    NNS_SndArcGetCurrent();
     for (i = 0; i < 0x20; i++) {
-        p = func_0201c2d0(i);
+        p = NNS_SndArcGetPlayerInfo(i);
         if (p != 0) {
             NNS_SndPlayerSetPlayableSeqCount(i, p->b0);
             NNS_SndPlayerSetAllocatableChannel(i, p->h2);

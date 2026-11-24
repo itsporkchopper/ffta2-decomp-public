@@ -15,8 +15,8 @@ extern u32 OS_CreateHeap(u32 a, u32 b, u32 c);
 extern void OS_SetCurrentHeap(u32 a, u32 b);
 extern s32 OS_GetTotalFreeSize(u32 a, u32 b);
 extern u32 OS_AllocFromHeap(u32 a, u32 b, u32 c);
-extern u32 func_0201aec4(u32 a, u32 b, u32 c);
-extern void func_0201afec(u32 a, u32 b);
+extern u32 NNS_FndCreateExpHeapEx(u32 a, u32 b, u32 c);
+extern void NNS_FndSetAllocModeForExpHeap(u32 a, u32 b);
 
 void func_0201eed8(u32 a, u32 b, s32 c, u32 d)
 {
@@ -49,6 +49,6 @@ void func_0201eed8(u32 a, u32 b, s32 c, u32 d)
         }
         e->a = OS_AllocFromHeap(a, tab[a], c);
     }
-    e->b = func_0201aec4(e->a, c, 2);
-    func_0201afec(e->b, 1);
+    e->b = NNS_FndCreateExpHeapEx(e->a, c, 2);
+    NNS_FndSetAllocModeForExpHeap(e->b, 1);
 }

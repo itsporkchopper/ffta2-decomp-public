@@ -8,7 +8,7 @@ typedef struct {
     s32 m;
 } O;
 extern const V3 data_02119b80;
-extern void func_02043f20(O *o, s32 *a, V3 *b, s32 *c);
+extern void Quaternion_FromLookAtFx32(O *o, s32 *a, V3 *b, s32 *c);
 void func_02043f70(O *o, V3 *p, V3 *q, s32 n, s32 m) {
     V3 up = data_02119b80;
     s32 a;
@@ -29,7 +29,7 @@ void func_02043f70(O *o, V3 *p, V3 *q, s32 n, s32 m) {
     o->bx = d;
     o->by = e;
     o->bz = f;
-    func_02043f20(o, &o->bx, &up, &o->ax);
+    Quaternion_FromLookAtFx32(o, &o->bx, &up, &o->ax);
     o->n = n;
     o->m = m;
 }

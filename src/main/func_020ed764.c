@@ -15,7 +15,7 @@ extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern s32 func_020ed594(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
 extern s32 VEC_Distance(V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
-extern void func_0204304c(float *out, float *in, s32 a, float b);
+extern void Curve_EvaluatePointF32(float *out, float *in, s32 a, float b);
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -65,11 +65,11 @@ s32 func_020ed764(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, u8 g, O *o, s32 h)
     v[8] = (float)(c5[4].x >> 12) / 100.0f;
     v[9] = (float)(c5[4].y >> 12) / 100.0f;
     v[10] = (float)(c5[4].z >> 12) / 100.0f;
-    func_0204304c(fo, v, 3, 0.5f);
+    Curve_EvaluatePointF32(fo, v, 3, 0.5f);
     c5[1].x = (s32)(100.0f * fo[0]) << 12;
     c5[1].y = (s32)(100.0f * fo[1]) << 12;
     c5[1].z = (s32)(100.0f * fo[2]) << 12;
-    func_0204304c(fo, v, 3, 1.5f);
+    Curve_EvaluatePointF32(fo, v, 3, 1.5f);
     c5[3].x = (s32)(100.0f * fo[0]) << 12;
     c5[3].y = (s32)(100.0f * fo[1]) << 12;
     c5[3].z = (s32)(100.0f * fo[2]) << 12;
@@ -78,11 +78,11 @@ s32 func_020ed764(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, u8 g, O *o, s32 h)
         sv = c5[2];
         c5[2].y = (r5 + ymid + 0x18) << 12;
         v[5] = (float)(c5[2].y >> 12) / 100.0f;
-        func_0204304c(fo, v, 3, 0.5f);
+        Curve_EvaluatePointF32(fo, v, 3, 0.5f);
         c5[1].x = (s32)(100.0f * fo[0]) << 12;
         c5[1].y = (s32)(100.0f * fo[1]) << 12;
         c5[1].z = (s32)(100.0f * fo[2]) << 12;
-        func_0204304c(fo, v, 3, 1.5f);
+        Curve_EvaluatePointF32(fo, v, 3, 1.5f);
         c5[3].x = (s32)(100.0f * fo[0]) << 12;
         c5[3].y = (s32)(100.0f * fo[1]) << 12;
         c5[3].z = (s32)(100.0f * fo[2]) << 12;

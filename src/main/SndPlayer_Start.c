@@ -21,8 +21,8 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-extern void func_0201c0d4(void);
-extern s32 func_0201c334(void);
+extern void NNS_SndArcSetCurrent(void);
+extern s32 NNS_SndArcGetSeqCount(void);
 extern void func_0201cf8c(void *, u32);
 extern s32 SndPlayer_SelectSequencePlayer(S *, u32);
 extern void func_0201cfd4(void *, s32, s32, s32, u32, u32);
@@ -30,8 +30,8 @@ extern void NNS_SndPlayerSetVolume(void *, s32);
 
 void SndPlayer_Start(S *s, u32 b)
 {
-    func_0201c0d4();
-    if (s->f6 && func_0201c334() != 0) {
+    NNS_SndArcSetCurrent();
+    if (s->f6 && NNS_SndArcGetSeqCount() != 0) {
         func_0201cf8c(s->h94, b);
     } else {
         func_0201cfd4(s->h94, SndPlayer_SelectSequencePlayer(s, b), -1, -1, 0, b);

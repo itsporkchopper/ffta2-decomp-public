@@ -2,12 +2,12 @@
 
 extern void SpriteAnim_UpdateInstancePositions(void *a, s32 b);
 
-s32 SpriteAnim_DispatchPositionUpdate(void *a, void (*f)(void *, s32), s32 c)
+s32 SpriteAnim_DispatchPositionUpdate(void *animation, void (*positionCallback)(void *, s32), s32 c)
 {
-    if (f == 0) {
-        SpriteAnim_UpdateInstancePositions(a, c);
+    if (positionCallback == 0) {
+        SpriteAnim_UpdateInstancePositions(animation, c);
     } else {
-        f(a, c);
+        positionCallback(animation, c);
     }
     return 1;
 }

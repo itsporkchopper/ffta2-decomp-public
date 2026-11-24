@@ -14,7 +14,7 @@ extern s32 func_020429d8(s32 a, s32 b, s32 c, s32 d, u32 t);
 extern BOOL func_02059d78(V *a, V *b, V *c);
 extern s32 func_02059dd0(s32 ang, V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
-extern void func_0204304c(F4 *out, F4 *p, s32 n, float t);
+extern void Curve_EvaluatePointF32(F4 *out, F4 *p, s32 n, float t);
 extern void Mem_Free(void *o);
 extern BOOL UnitActor_IsWaitingForTask(void *o);
 extern void *List_Remove(void *a, void *b);
@@ -143,7 +143,7 @@ void func_02059e2c(Ctx *c)
                 w.v58 = w.va0; w.v58.y = 0;
                 d = VEC_Distance(&w.v58, &w.v4c);
                 d = FX_Div(d, dist);
-                func_0204304c(&w.out, (F4 *)w.p, n, (float)fxm(d, mul) / 4096.0f);
+                Curve_EvaluatePointF32(&w.out, (F4 *)w.p, n, (float)fxm(d, mul) / 4096.0f);
                 s->obj->z = (s16)(s32)(100.0f * w.out.b);
             }
         }

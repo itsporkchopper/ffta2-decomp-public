@@ -5,7 +5,7 @@ extern G data_021247bc;
 extern void NNSi_SndFaderUpdate(void *p);
 extern u32 NNSi_SndFaderIsFinished(void *p);
 extern s32 NNSi_SndFaderGet(void *p);
-extern void func_0201be3c(void);
+extern void NNSi_SndCaptureStop(void);
 extern void SND_SetChannelVolume(u32 a, u32 b, u32 c);
 void NNSi_SndCaptureMain(void)
 {
@@ -15,7 +15,7 @@ void NNSi_SndCaptureMain(void)
     if (g->f4 != 0) return;
     NNSi_SndFaderUpdate(g->f3c);
     if (g->f4c != 0 && NNSi_SndFaderIsFinished(g->f3c) != 0) {
-        func_0201be3c();
+        NNSi_SndCaptureStop();
         return;
     }
     v = NNSi_SndFaderGet(g->f3c) >> 8;

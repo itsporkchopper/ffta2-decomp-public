@@ -11,9 +11,9 @@ typedef struct {
 } O;
 extern const V3 data_02119b8c;
 extern const V3 data_02119b98;
-extern void func_02043f20(B16 *out, V3 *a, V3 *b, V3 *c);
-extern void func_02043c68(O *o, B16 *b, O *o2, s32 n);
-extern void func_020439bc(M43 *m, O *o);
+extern void Quaternion_FromLookAtFx32(B16 *out, V3 *a, V3 *b, V3 *c);
+extern void Quaternion_InterpolateFx32(O *o, B16 *b, O *o2, s32 n);
+extern void Quaternion_ToMatrix43Fx32(M43 *m, O *o);
 extern void MTX_MultVec43(V3 *v, M43 *m, V3 *out);
 extern void VEC_MultAdd(s32 k, V3 *a, V3 *b, V3 *r);
 extern void VEC_Subtract(V3 *a, V3 *b, V3 *r);
@@ -24,9 +24,9 @@ BOOL func_02043fe4(O *o, s32 lim) {
     V3 up = data_02119b8c;
     V3 v = data_02119b98;
     V3 d;
-    func_02043f20(&t, &o->b, &up, &o->a);
-    func_02043c68(o, &t, o, o->n);
-    func_020439bc(&mat, o);
+    Quaternion_FromLookAtFx32(&t, &o->b, &up, &o->a);
+    Quaternion_InterpolateFx32(o, &t, o, o->n);
+    Quaternion_ToMatrix43Fx32(&mat, o);
     MTX_MultVec43(&v, &mat, &d);
     VEC_MultAdd(o->m, &d, &o->b, &o->b);
     VEC_Subtract(&o->a, &o->b, &d);

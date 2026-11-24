@@ -2,7 +2,7 @@
 
 extern void *List_Remove(void *p);
 
-void SpriteAnim_DetachInstance(u8 *a)
+void SpriteAnim_DetachInstance(u8 *animation)
 {
-    *(void **)(a + 0x150) = List_Remove(*(void **)(a + 0x150));
+    *(void **)(animation + 0x150) = List_Remove(*(void **)(animation + 0x150));
 }

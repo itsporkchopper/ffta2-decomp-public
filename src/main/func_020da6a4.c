@@ -31,7 +31,7 @@ extern s32 func_0207b9b8(Q *);
 extern void ScriptVm_PrepareEntryCall(O *, const char *, s32, s32, s32);
 extern s32 ScriptVm_ResumeAfterDelay(O *);
 extern Node *List_Remove(Node *, Node *);
-extern void func_020d78c0(Node *);
+extern void UnitActorAfterimage_Destroy(Node *);
 extern void func_020d7330(void);
 extern void Task_Kill(void);
 extern void BattleScript_DispatchNative(void);
@@ -85,7 +85,7 @@ w2:
 body:
     st = (s32)flag->next;
     self->f11c = List_Remove(self->f11c, flag);
-    func_020d78c0(flag);
+    UnitActorAfterimage_Destroy(flag);
     flag = (Node *)st;
 cond:
     if (flag != 0) goto body;

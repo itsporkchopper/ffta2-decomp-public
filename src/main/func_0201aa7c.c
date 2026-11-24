@@ -24,7 +24,7 @@ typedef struct {
     u16 f36;
 } Obj;
 
-extern void func_0201a920(Obj *o, u32 id, u32 start, u32 end, u16 group);
+extern void NNSi_FndInitHeapHead(Obj *o, u32 id, u32 start, u32 end, u16 group);
 extern u8 *ExpHeap_InitBlock(Range *r, u16 magic);
 
 Obj *func_0201aa7c(Obj *o, u32 end, u16 group)
@@ -32,7 +32,7 @@ Obj *func_0201aa7c(Obj *o, u32 end, u16 group)
     Range r;
     u32 z;
 
-    func_0201a920(o, 0x45585048, (u32)o + 0x38, end, group);
+    NNSi_FndInitHeapHead(o, 0x45585048, (u32)o + 0x38, end, group);
     z = 0;
     o->f34 = z;
     z &= ~1;

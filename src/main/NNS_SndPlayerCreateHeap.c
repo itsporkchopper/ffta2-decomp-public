@@ -13,8 +13,8 @@ typedef struct {
 } E;
 
 extern E data_02124224[];
-extern Blk *func_0201c5dc(u32 a, u32 size, void *fn, u32 z, u32 y);
-extern u32 func_0201c498(void *p, u32 size);
+extern Blk *NNS_SndHeapAlloc(u32 a, u32 size, void *fn, u32 z, u32 y);
+extern u32 NNS_SndHeapCreate(void *p, u32 size);
 extern void NNS_FndAppendListObject(void *list, void *node);
 extern void NnsSeqPlayer_DisposeHeap(void);
 
@@ -22,14 +22,14 @@ u32 NNS_SndPlayerCreateHeap(u32 idx, u32 heap, u32 size)
 {
     Blk *b;
     u32 r;
-    b = func_0201c5dc(heap, size + 0x14, (void *)NnsSeqPlayer_DisposeHeap, 0, 0);
+    b = NNS_SndHeapAlloc(heap, size + 0x14, (void *)NnsSeqPlayer_DisposeHeap, 0, 0);
     if (b == 0) {
         return 0;
     }
     b->fc = 0;
     b->f10 = idx;
     b->f8 = 0;
-    r = func_0201c498((u8 *)b + 0x14, size);
+    r = NNS_SndHeapCreate((u8 *)b + 0x14, size);
     if (r == 0) {
         return 0;
     }

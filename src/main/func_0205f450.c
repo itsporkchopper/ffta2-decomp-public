@@ -21,7 +21,7 @@ extern void Math_LerpVec3Fx8(void *out, void *p, void *q, s32 t);
 extern s32 func_02042924(s32 x, s32 y, void *p);
 extern void SpriteAnim_SetFrame(void *p, s32 x);
 extern float _ffltu(u32 v);
-extern void func_0204304c(void *out, void *p, s32 n, float t);
+extern void Curve_EvaluatePointF32(void *out, void *p, s32 n, float t);
 extern void func_02059018(void *a, u8 *b, s32 c, s32 d);
 extern void UnitActor_SetAnimationLooping(u8 *b, s32 x);
 extern u8 *Battle_GetContext(void);
@@ -182,7 +182,7 @@ top:
         case 2:
             S16(0x84) = S16(0x84) + S16(0x82);
             if (S16(0x84) >= 0x20) S16(0x84) = 0x20;
-            func_0204304c(L.l38, b + 0x90, 3, _ffltu(S16(0x84) * 3) / 32.0f);
+            Curve_EvaluatePointF32(L.l38, b + 0x90, 3, _ffltu(S16(0x84) * 3) / 32.0f);
             S16(0x30) = (s32)(100.0f * L.l38[0]);
             S16(0x32) = (s32)(100.0f * L.l38[1]);
             S16(0x34) = (s32)(100.0f * L.l38[2]);

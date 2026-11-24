@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u16 a, b; } Pt;
-void UnitActor_GetEffectiveRenderPosition(u8 *o, u8 *out)
+void UnitActor_GetEffectiveRenderPosition(u8 *actor, u8 *projectedPositionOut)
 {
-    u8 *p = *(u8 **)(o + 0x70);
-    if (p != 0) {
-        *(Pt *)out = *(Pt *)(p + 0x20);
-        *(u16 *)(out + 4) = *(u16 *)(p + 0x24);
+    u8 *positionSource = *(u8 **)(actor + 0x70);
+    if (positionSource != 0) {
+        *(Pt *)projectedPositionOut = *(Pt *)(positionSource + 0x20);
+        *(u16 *)(projectedPositionOut + 4) = *(u16 *)(positionSource + 0x24);
         return;
     }
-    *(Pt *)out = *(Pt *)(o + 0x3c);
-    *(u16 *)(out + 4) = *(u16 *)(o + 0x40);
+    *(Pt *)projectedPositionOut = *(Pt *)(actor + 0x3c);
+    *(u16 *)(projectedPositionOut + 4) = *(u16 *)(actor + 0x40);
 }
