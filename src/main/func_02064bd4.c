@@ -1,10 +1,10 @@
 #include "types.h"
-extern void func_0208a5f0(s16 *, s16 *, s16 *, u8, u8);
+extern void Map_ProjectTileSurfacePosition(s16 *, s16 *, s16 *, u8, u8);
 extern void Map_GetViewPosition(s16 *, s16 *);
 void func_02064bd4(u32 a, u32 b, s16 *c, s16 *d)
 {
     s16 yc, ya, y8, y6, y4;
-    func_0208a5f0(&yc, &ya, &y8, a, b);
+    Map_ProjectTileSurfacePosition(&yc, &ya, &y8, a, b);
     Map_GetViewPosition(&y6, &y4);
     yc = yc - y6;
     ya = ya - (y4 + 0x18);

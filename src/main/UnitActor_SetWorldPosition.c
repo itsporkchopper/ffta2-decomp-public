@@ -1,2 +1,2 @@
 #include "types.h"
-void UnitActor_SetWorldPosition(u8 *o, s16 a, s16 b, s16 c) { *(s16 *)(o + 0x30) = a; *(s16 *)(o + 0x32) = b; *(s16 *)(o + 0x34) = c; }
+void UnitActor_SetWorldPosition(u8 *actor, s16 worldX, s16 worldHeight, s16 worldZ) { *(s16 *)(actor + 0x30) = worldX; *(s16 *)(actor + 0x32) = worldHeight; *(s16 *)(actor + 0x34) = worldZ; }

@@ -19,7 +19,7 @@ extern u16 Obj_GetChoiceIndexById(s32);
 extern void Obj_RequestCloseById(s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void Obj_DestroyById(void *);
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 
 s32 func_ov011_0213f68c(Self *self) {
     switch (Obj_GetStateById(self->wd0)) {
@@ -42,7 +42,7 @@ s32 func_ov011_0213f68c(Self *self) {
         break;
     case 6:
         if (self->b60a == 0x35) {
-            func_020a0670(0);
+            MapCursor_SetSuspended(0);
         }
         if (self->h5f0 == 0) {
             return self->b60a;
@@ -50,7 +50,7 @@ s32 func_ov011_0213f68c(Self *self) {
         if (self->h5f0 == 2) {
             return self->b60c;
         }
-        func_020a0670(0);
+        MapCursor_SetSuspended(0);
         return self->b60b;
     }
     return 0x18;

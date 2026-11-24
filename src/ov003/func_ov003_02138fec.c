@@ -102,7 +102,7 @@ extern s32 FileEntry_Open(const char *name);
 extern s32 FileEntry_GetSize(s32 h);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void FileEntry_StartRead(s32 h, void *dst, s32 n);
-extern void func_0201ff84(s32 h, void *dst, s32 off, s32 n);
+extern void FileEntry_StartReadRange(s32 h, void *dst, s32 off, s32 n);
 extern void FileEntry_Close(s32 h);
 extern void Mem_Free(void *p);
 extern s32 FileEntry_AreAllDone(void);
@@ -183,7 +183,7 @@ void func_ov003_02138fec(CB *cb)
     v = (end - start + 1) * 0x810;
     GP(void *, 0x8370) = Mem_AllocFromHeap(6, 0x600, 3, 1);
     GP(void *, 0xe0) = alloc2(v);
-    func_0201ff84(h3, GP(void *, 0xe0), start * 0x810, v);
+    FileEntry_StartReadRange(h3, GP(void *, 0xe0), start * 0x810, v);
     file_wait:
     if (FileEntry_AreAllDone() == 0) {
         cb->cb(1);

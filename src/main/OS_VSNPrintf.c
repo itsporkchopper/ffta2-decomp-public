@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_0201149c();
+extern void StdFormat_FormatVaList();
 
 void OS_VSNPrintf()
 {
-    func_0201149c();
+    StdFormat_FormatVaList();
 }

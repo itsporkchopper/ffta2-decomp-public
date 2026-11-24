@@ -18,7 +18,7 @@ typedef struct { u8 pad[0xc]; void (*fn)(s32); } Self;
 extern G *gWorldMap;
 extern void func_ov003_021399a4(s16 *a, s32 n, void *c, void *d);
 extern float func_ov003_02139b78(float a, s32 n, void *c);
-extern float func_020197cc(float a);
+extern float _fsqrt(float a);
 extern void func_ov003_0213dd74(void);
 extern void func_ov003_02134d80(void);
 extern void func_020cab04(Self *, s32);
@@ -85,7 +85,7 @@ body:
         }
         x = 4096.0f * func_ov003_02139b78(u, n + 1, g->tabA);
         y = 4096.0f * func_ov003_02139b78(u, n + 1, gWorldMap->tabB);
-        d = func_020197cc((x - px) * (x - px) + (y - py) * (y - py));
+        d = _fsqrt((x - px) * (x - px) + (y - py) * (y - py));
         acc = acc + d;
         px = x;
         py = y;

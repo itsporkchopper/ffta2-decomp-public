@@ -21,7 +21,7 @@ typedef struct {
 
 extern void func_ov011_0213e7fc(Self *, P *);
 extern void func_ov011_02142af8(P *);
-extern void func_020a06e4(s32, s32);
+extern void MapCursor_SetTilePosition(s32, s32);
 
 s32 func_ov011_02140660(Self *self) {
     s32 i;
@@ -38,6 +38,6 @@ s32 func_ov011_02140660(Self *self) {
     c:
         if (i < self->cnt) goto b;
     }
-    func_020a06e4(self->p6c->b6e, self->p6c->b6f);
+    MapCursor_SetTilePosition(self->p6c->b6e, self->p6c->b6f);
     return 1;
 }

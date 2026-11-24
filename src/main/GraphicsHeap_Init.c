@@ -19,8 +19,8 @@ extern void GraphicsHeap_InitEntryPools(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void GraphicsHeap_ResetById(u32);
 extern void *Mem_AllocHeap6(u32);
-extern void func_020a2398(void);
-extern void func_020a25c8(void);
+extern void TextureHeap_ResetDescriptor(void);
+extern void PaletteHeap_ResetDescriptor(void);
 extern R *Pool_AllocEntryThunk(void *, u32, u32);
 extern void DList_Append(R *, void *);
 extern void SubBgChar_ResetHeap(u32);
@@ -56,7 +56,7 @@ c0:
     case 3:
         data_0212f048[0] = Mem_AllocHeap6(0x14);
         MI_CpuFill8(data_0212f048[0], 0, 0x14);
-        func_020a2398();
+        TextureHeap_ResetDescriptor();
         data_0212f048[0]->baseAddress = 0x2e000;
         data_0212f048[0]->sizeBytes = 0x12000;
         freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
@@ -65,7 +65,7 @@ c0:
         DList_Append(freeRegion, (u8 *)data_0212f048[0] + 8);
         data_0212f048[1] = Mem_AllocHeap6(0x14);
         MI_CpuFill8(data_0212f048[1], 0, 0x14);
-        func_020a25c8();
+        PaletteHeap_ResetDescriptor();
         data_0212f048[1]->baseAddress = 0;
         data_0212f048[1]->sizeBytes = 0x800;
         freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);

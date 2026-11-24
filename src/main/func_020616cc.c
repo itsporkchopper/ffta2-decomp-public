@@ -23,7 +23,7 @@ typedef struct P {
 } P;
 
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
-extern void func_020a06e4(s32 a, s32 b);
+extern void MapCursor_SetTilePosition(s32 a, s32 b);
 extern void func_020a0798(s32 a);
 extern P *UnitActor_FindByUnit(s32 a, s32 b);
 extern s32 func_020927b4(Q *q);
@@ -45,7 +45,7 @@ extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 Pad_GetPressed(void);
 extern s32 func_02061600(s32 a);
 extern void func_020e0bc8(s32 a);
-extern void func_0209050c(u8 *x, u8 *y);
+extern void Map_GetCursorTile(u8 *x, u8 *y);
 extern s32 func_020932d4(Q *q, s32 x, s32 y, s32 t);
 extern void func_02090640(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -77,7 +77,7 @@ s32 func_020616cc(s32 a, s32 b, s32 c, s32 d, s32 p5, s32 p6, s32 p7, C *cb)
 
     x0 = (u8)Unit_GetBattleSlotProperty(b, 0x2e);
     y0 = (u8)Unit_GetBattleSlotProperty(b, 0x2f);
-    func_020a06e4(x0, y0);
+    MapCursor_SetTilePosition(x0, y0);
     func_020a0798(4);
     p = UnitActor_FindByUnit(a, b);
 w1:
@@ -94,7 +94,7 @@ w1:
         w.x13 = s->b18;
         w.y12 = s->b19;
         r6 = 1;
-        func_020a06e4(w.x13, w.y12);
+        MapCursor_SetTilePosition(w.x13, w.y12);
         Sound_PlayMenuEffect(6);
         func_020479fc(0, 0);
         Unit_GetTilePosition(b, &w.c11, &w.c10);
@@ -127,7 +127,7 @@ c2:
                 break;
             }
             if (r4 & 1) {
-                func_0209050c(&w.x13, &w.y12);
+                Map_GetCursorTile(&w.x13, &w.y12);
                 if (func_020932d4(p->c0, w.x13, w.y12, r5) != 0) {
                     r6 = 1;
                     Sound_PlayMenuEffect(1);

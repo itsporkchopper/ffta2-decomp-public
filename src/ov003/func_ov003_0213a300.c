@@ -26,7 +26,7 @@ extern void WorldMap_PlaySound(u32 a);
 extern void func_ov003_021337f4(u32 a, u32 b);
 extern u32 func_ov003_0213a170(u32 *a, s32 b, s32 c);
 extern u32 func_ov003_0213d2dc(void);
-extern float func_020197cc(float a);
+extern float _fsqrt(float a);
 extern float _fdiv(float a, float b);
 extern s32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
@@ -99,7 +99,7 @@ jbody:
             t = _fdiv((float)j, 240.0f);
             fx = 4096.0f * func_ov003_02139b78(t, gWorldMap->n, gWorldMap->tabA);
             fy = 4096.0f * func_ov003_02139b78(t, gWorldMap->n, gWorldMap->tabB);
-            d = func_020197cc((fx - px) * (fx - px) + (fy - py) * (fy - py));
+            d = _fsqrt((fx - px) * (fx - px) + (fy - py) * (fy - py));
             acc = acc + d;
             px = fx;
             py = fy;

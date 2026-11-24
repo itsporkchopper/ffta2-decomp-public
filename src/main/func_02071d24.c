@@ -4,7 +4,7 @@ typedef struct { u32 b0 : 1; u32 b1 : 1; } F20;
 typedef struct { u32 pad : 17; u32 b17 : 1; } B17;
 typedef struct { u8 pad[0xb]; u8 b0b; u8 pad2[3]; u8 b0f; u8 b10; u8 pad3[0xf]; F20 f20; } Rec;
 typedef struct { u8 pad[0xc90c]; struct { u8 pad[0xc]; void (*f)(s32); } *p; } Hd;
-extern s32 func_020a0788(void);
+extern s32 MapCursor_GetMode(void);
 extern void func_020a0798(s32);
 extern s32 func_02048e08(s32);
 extern void ScriptVm_ClearGlobals(s32, s32);
@@ -50,7 +50,7 @@ s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, u8 e, u8 f, u8 g, u8 h, s32 i, s32
     s32 cnt;
     s8 sh;
     s8 sg;
-    mode = func_020a0788();
+    mode = MapCursor_GetMode();
     if (func_02048e08(d) != 0) return 1;
     *(volatile u32 *)out = 0;
     ScriptVm_ClearGlobals(*(s32 *)(a + 0xc000u + 0x4a4), 0x10);

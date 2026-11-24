@@ -63,7 +63,7 @@ extern G *gPartyMenu;
 
 extern s32 func_0211196c(void);
 extern s32 func_0211195c(void);
-extern void func_020a07f0(void *);
+extern void MapCursor_SetMoveCallback(void *);
 extern G *func_ov011_0213f0b8(Task *);
 extern void func_ov011_0213eb70(void);
 extern void func_ov011_0213eaa8(G *);
@@ -77,7 +77,7 @@ extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
 extern void func_ov011_0213dec0(G *);
 extern void func_ov011_02134688(s32);
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern void func_020a0798(s32);
 extern s32 func_0208ac10(void);
 extern s32 func_ov011_0214281c(void);
@@ -108,7 +108,7 @@ extern void Sound_PlayMenuEffect(s32);
 extern void func_ov011_0213dcd8(G *, s32, s32, s32, s32);
 extern s32 HelpWindow_IsReady(void);
 extern void func_ov011_0213e7fc(G *, void *);
-extern void func_020a06e4(s32, s32);
+extern void MapCursor_SetTilePosition(s32, s32);
 extern void Obj_DestroyById(void *);
 extern void HelpWindow_RequestClose(void);
 extern s32 func_02101b84(void);
@@ -125,11 +125,11 @@ extern void func_ov011_0213f190(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
-extern s32 func_020a0788(void);
+extern s32 MapCursor_GetMode(void);
 extern s32 func_ov011_02141574(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca90c(s32, s32, s32);
-extern void func_020a0708(s16 *, s16 *);
+extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_0210aa84(void);
 extern void func_020e639c(void);
@@ -138,7 +138,7 @@ extern void func_ov011_02140ee4(G *);
 extern s32 func_020e02d4(s32);
 extern s32 func_ov011_0213e984(G *, u32, s32);
 extern void func_ov011_021429cc(Sub *);
-extern void func_020a06a0(s16 *, s32, s16 *);
+extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 extern void *func_ov011_0213e7b4(G *, s32, s32);
 extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024cac(void);
@@ -190,7 +190,7 @@ void func_ov011_0214158c(Task *task) {
     case 3:
         if (func_0211196c() == 0) return;
         if (func_0211195c() == 0) return;
-        func_020a07f0(func_ov011_02141574);
+        MapCursor_SetMoveCallback(func_ov011_02141574);
         g = func_ov011_0213f0b8(task);
         func_ov011_0213eb70();
         func_ov011_0213eaa8(g);
@@ -227,7 +227,7 @@ void func_ov011_0214158c(Task *task) {
         task->st = g->b602;
         return;
     case 32:
-        func_020a0670(1);
+        MapCursor_SetSuspended(1);
         func_020a0798(4);
         if (func_0208ac10() == 5) {
             g->b612 = 4;
@@ -282,7 +282,7 @@ void func_ov011_0214158c(Task *task) {
         task->st = g->b602;
         return;
     case 31:
-        func_020a0670(1);
+        MapCursor_SetSuspended(1);
         func_020a0798(4);
         g->b602 = 0x12;
         task->st = 0x1d;
@@ -345,7 +345,7 @@ void func_ov011_0214158c(Task *task) {
             return;
         case 0xc:
             func_ov011_0213e7fc(g, g->tab[0]);
-            func_020a06e4(g->p6c->b6e, g->p6c->b6f);
+            MapCursor_SetTilePosition(g->p6c->b6e, g->p6c->b6f);
             Obj_DestroyById(&g->fcc);
             task->st = 0x24;
             return;
@@ -441,7 +441,7 @@ void func_ov011_0214158c(Task *task) {
         Obj_DestroyById(&g->fcc);
         func_ov011_0213f154(g);
         func_ov011_0213f190();
-        func_020a07f0(0);
+        MapCursor_SetMoveCallback(0);
         task->st = 2;
         return;
     case 55:
@@ -456,15 +456,15 @@ void func_ov011_0214158c(Task *task) {
         a = Pad_GetPressed();
         b = Pad_GetRepeat() & 0x300;
         c = Touch_GetFlags();
-        if (func_020a0788() != 5) {
+        if (MapCursor_GetMode() != 5) {
             func_020a0798(5);
-            func_020a0670(0);
+            MapCursor_SetSuspended(0);
         }
         if (func_ov011_02141574() == 0) return;
         if (c & 2) {
             if (Touch_GetPos(&x5, &x4) != 0) {
                 if (func_020ca90c(0, x5, x4) == 0) {
-                    func_020a0708(&s8_, &s6);
+                    MapCursor_GetScreenPosition(&s8_, &s6);
                     {
                         s32 px, py, l, t, r, bb;
                         s32 in;
@@ -501,7 +501,7 @@ void func_ov011_0214158c(Task *task) {
                 UiTextPanel_HideById(0x23);
                 UiTextPanel_HideById(0x26);
                 func_020a0798(4);
-                func_020a0670(1);
+                MapCursor_SetSuspended(1);
                 task->st = 0xf;
                 return;
             }
@@ -541,11 +541,11 @@ void func_ov011_0214158c(Task *task) {
             }
         } else {
             if (func_ov011_0213e984(g, b, 0) == 0x11) {
-                func_020a06e4(g->p6c->b6e, g->p6c->b6f);
+                MapCursor_SetTilePosition(g->p6c->b6e, g->p6c->b6f);
                 g->fl.b2 = 1;
             }
         }
-        func_020a06a0(&sC, 0, &sA);
+        MapCursor_GetTilePosition(&sC, 0, &sA);
         q = func_ov011_0213e7b4(g, (u8)sC, (u8)sA);
         if (q != g->p6c) g->fl.b2 = 1;
         if (q != 0 && g->fl.b2 != 0) {
@@ -562,7 +562,7 @@ void func_ov011_0214158c(Task *task) {
             if (func_ov011_0213ff04(g->p6c->o) != 0) g->fl.b2 = 0;
         }
         if (g->fl.b2 != 0) return;
-        func_020a06e4(g->p6c->b6e, g->p6c->b6f);
+        MapCursor_SetTilePosition(g->p6c->b6e, g->p6c->b6f);
         if (func_0208ac10() == 5 && flag_set(Unit_GetProperty(g->p6c->o, 8), 0x200)) {
             Sound_PlayMenuEffect(0xb);
             g->b612 = 1;
@@ -583,7 +583,7 @@ void func_ov011_0214158c(Task *task) {
         task->st = 7;
         return;
     case 37:
-        func_020a0670(1);
+        MapCursor_SetSuspended(1);
         g->b604 = 0;
         func_ov011_0213fd48(g, 0);
         func_020e02b8(0);
@@ -640,7 +640,7 @@ void func_ov011_0214158c(Task *task) {
     case 46:
         if (func_ov011_0213ff04(g->p6c->o) == 0) return;
         g->h5ee = 6;
-        func_020a0670(0);
+        MapCursor_SetSuspended(0);
         func_020a0798(4);
         g->b604 = 1;
         g->b602 = 0xf;

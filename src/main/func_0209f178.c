@@ -10,7 +10,7 @@ extern void EventScript_OpEnd(void);
 extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuCopy8(u8 *cmd, u8 *p, s32 v);
 extern void func_020919dc(u8 *a, u8 *b);
-extern void func_020a06e4(s32 a, s32 b);
+extern void MapCursor_SetTilePosition(s32 a, s32 b);
 extern void func_02091a18(s16 *a, s16 *b);
 extern void Map_SetViewPosition(s32 a, s32 b);
 extern void func_02093b84(s32 a);
@@ -31,7 +31,7 @@ extern s32 EventScript_PeekQueuedScript(void);
 extern s32 func_020918f4(void);
 extern void func_0209194c(s32 a);
 extern void func_020894f8(s32 a);
-extern void func_020a0670(s32 a);
+extern void MapCursor_SetSuspended(s32 a);
 s32 func_0209f178(S *self, u8 *cmd) {
     switch (cmd[2]) {
     case 0: {
@@ -46,7 +46,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
         self->f10 = 0;
         self->flag = 1;
         func_020919dc(&b[1], &b[0]);
-        func_020a06e4(b[1], b[0]);
+        MapCursor_SetTilePosition(b[1], b[0]);
         func_02091a18(&c[1], &c[0]);
         Map_SetViewPosition(c[1], c[0]);
         func_02093b84(0);
@@ -80,7 +80,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
         *p &= ~0x200;
         func_0209194c(1);
         func_020894f8(2);
-        func_020a0670(0);
+        MapCursor_SetSuspended(0);
         return 0x23;
     }
     }

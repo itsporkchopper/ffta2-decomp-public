@@ -46,7 +46,7 @@ extern void func_0202c0e8(void *);
 
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void MTX_Identity44_(void *);
-extern u32 func_02013f88(void);
+extern u32 rand(void);
 extern u32 FX_ModS32(u32, u32);
 
 #pragma opt_propagation off
@@ -121,7 +121,7 @@ void func_0202d890(u8 *o, s32 t, s32 w)
             return;
         case 2:
         default:
-            v = FX_ModS32(func_02013f88(), p->f14);
+            v = FX_ModS32(rand(), p->f14);
             break;
         case 3:
             v = *(u16 *)(o + 0x16);

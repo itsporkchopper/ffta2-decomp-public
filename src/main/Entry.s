@@ -3,12 +3,12 @@
     .extern INITi_CpuClear32
     .extern data_027e0000
     .extern func_01ff8000
-    .extern func_02000970
-    .extern func_02000a1c
-    .extern func_02000ab0
-    .extern func_02000b98
-    .extern func_0201a688
-    .extern func_0201a68c
+    .extern MIi_UncompressBackward
+    .extern Crt_LoadAutoloadSections
+    .extern Crt_InitArm9Memory
+    .extern NitroStartUp
+    .extern _fp_init
+    .extern __call_static_initializers
     .extern main
     .global Entry
     .type Entry, @function
@@ -20,7 +20,7 @@ Entry:
     ldrh r0, [r12, #0x6]
     cmp r0, #0x0
     bne .L_02000808
-    bl func_02000ab0
+    bl Crt_InitArm9Memory
     mov r0, #0x13
     msr cpsr_c, r0
     ldr r0, .L_02000930
@@ -57,8 +57,8 @@ Entry:
     bl INITi_CpuClear32
     ldr r1, .L_02000940
     ldr r0, [r1, #0x14]
-    bl func_02000970
-    bl func_02000a1c
+    bl MIi_UncompressBackward
+    bl Crt_LoadAutoloadSections
     ldr r0, .L_02000940
     ldr r1, [r0, #0xc]
     ldr r2, [r0, #0x10]
@@ -87,9 +87,9 @@ Entry:
     add r1, r1, #0x3c
     ldr r0, .L_02000948
     str r0, [r1]
-    bl func_0201a688
-    bl func_02000b98
-    bl func_0201a68c
+    bl _fp_init
+    bl NitroStartUp
+    bl __call_static_initializers
     ldr r1, .L_0200094c
     ldr lr, .L_02000950
     tst sp, #0x4

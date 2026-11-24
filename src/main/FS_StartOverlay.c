@@ -20,7 +20,7 @@ extern u32 FSi_GetOverlayBinarySize(O *);
 extern BOOL FSi_CompareDigest(T *, u8 *, u32);
 extern void MI_CpuFill8(u8 *, u32, u32);
 extern void OS_Terminate(void);
-extern void func_02000970(u8 *);
+extern void MIi_UncompressBackward(u8 *);
 extern void DC_FlushRange(u8 *, u32);
 
 void FS_StartOverlay(O *o)
@@ -43,7 +43,7 @@ void FS_StartOverlay(O *o)
         }
     }
     if (o->hi & 1) {
-        func_02000970(o->f4 + n);
+        MIi_UncompressBackward(o->f4 + n);
     }
     DC_FlushRange(o->f4, o->f8);
     p = o->f10;

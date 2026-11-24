@@ -6,24 +6,24 @@ extern const char data_0211dcc4[];
 extern void *Mem_AllocHeap5(u32);
 extern void MI_CpuFill8(void *, s32, u32);
 extern void *List_Prepend(void *, void *);
-typedef struct { u8 pad[0xc]; s32 fc; void *f10; s16 f14; u8 p[2]; s16 f18; } N;
-typedef struct { u8 pad[0x11c]; void *f11c; } W;
-typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
-s32 BattleScriptNative_CreateUnitActorAfterimages(S *s)
+typedef struct { u8 pad[0xc]; s32 unitKey; void *actor; s16 capacity; u8 p[2]; s16 color; } N;
+typedef struct { u8 pad[0x11c]; void *afterimages; } W;
+typedef struct { u8 pad[0x2d0]; W *context; } S;
+s32 BattleScriptNative_CreateUnitActorAfterimages(S *vm)
 {
-    s32 a, b;
-    s32 c;
-    N *n;
-    u32 sz;
-    W *w = s->f2d0;
-    ScriptVm_ReadArguments(s, data_0211dcc4, &a, &b, &c);
-    sz = (b - 1) * 0x54;
-    n = Mem_AllocHeap5(sz + 0x70);
-    MI_CpuFill8(n, 0, sz + 0x70);
-    n->f14 = b;
-    n->f10 = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    n->fc = a;
-    n->f18 = c;
-    w->f11c = List_Prepend(w->f11c, n);
+    s32 unit, capacity;
+    s32 color;
+    N *afterimages;
+    u32 extraSnapshotBytes;
+    W *context = vm->context;
+    ScriptVm_ReadArguments(vm, data_0211dcc4, &unit, &capacity, &color);
+    extraSnapshotBytes = (capacity - 1) * 0x54;
+    afterimages = Mem_AllocHeap5(extraSnapshotBytes + 0x70);
+    MI_CpuFill8(afterimages, 0, extraSnapshotBytes + 0x70);
+    afterimages->capacity = capacity;
+    afterimages->actor = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, unit);
+    afterimages->unitKey = unit;
+    afterimages->color = color;
+    context->afterimages = List_Prepend(context->afterimages, afterimages);
     return 2;
 }

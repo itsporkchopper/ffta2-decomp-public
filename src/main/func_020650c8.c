@@ -7,7 +7,7 @@ typedef struct { u8 pad[4]; s16 f4; s16 f6; s16 f8; u8 fb; u8 pad2[5]; } B;
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *Battle_GetContext(void);
 extern u8 UnitActor_GetDirection(O *);
-extern u32 func_020a0788(void);
+extern u32 MapCursor_GetMode(void);
 extern void func_020a0798(u32);
 extern u32 UnitActor_GetUnit(O *);
 extern void func_020479fc(u32, u32);
@@ -44,7 +44,7 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
     G[0xc93c] = (s8)G[0xc93c] + 1;
     r6 = UnitActor_GetDirection(o);
     if (o->f74 == 0) v10 = 1; else v10 = *(u16 *)(o->f74->p + 0x14a);
-    v14 = func_020a0788();
+    v14 = MapCursor_GetMode();
     func_020a0798(0);
     if (e) func_020479fc(UnitActor_GetUnit(o), 1);
     func_02061540(a, UnitActor_GetUnit(o), c, f);

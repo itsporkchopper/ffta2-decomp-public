@@ -84,7 +84,7 @@ extern s32 func_02112334(void);
 extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(Rec *, s32);
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern void func_020e02b8(s32);
 extern s32 Stub_ReturnZero(Self *, s32);
 
@@ -167,7 +167,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
                 if (self->cb1f0 != 0) {
                     r = self->cb1f0(self, self->b211);
                 }
-                func_020a0670(0);
+                MapCursor_SetSuspended(0);
                 self->f14 = 0;
                 if (r == 0) {
                     UiObj_SetHitTestEnabled(self->rec, 1);
@@ -187,7 +187,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
         } else if (self->f15) {
             UiObj_SetHitTestEnabled(self->rec, 0);
             if (PartyMenu_PollWindowInput(&self->w1f4, 0, self->lo, 0) != 0) {
-                func_020a0670(0);
+                MapCursor_SetSuspended(0);
                 self->f15 = 0;
                 func_ov011_02134638(self);
                 func_020e02b8(0);

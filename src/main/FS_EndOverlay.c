@@ -17,7 +17,7 @@ typedef struct {
     N *head;
 } G;
 
-extern G data_02121994;
+extern G gMslDestructorChain;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 
@@ -30,7 +30,7 @@ void FS_EndOverlay(O *o)
         u32 r7 = r6 + (o->f8 + o->fc);
         u32 s = OS_DisableInterrupts();
         N *ip = 0;
-        N *lr = data_02121994.head;
+        N *lr = gMslDestructorChain.head;
         N *r8 = lr;
 
         while (r8 != 0) {
@@ -47,7 +47,7 @@ void FS_EndOverlay(O *o)
                     r4 = r8;
                 }
                 if (lr == r8) {
-                    data_02121994.head = r9;
+                    gMslDestructorChain.head = r9;
                     lr = r9;
                 }
                 r8->next = 0;

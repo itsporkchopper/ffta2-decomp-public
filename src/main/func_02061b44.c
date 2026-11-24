@@ -5,14 +5,14 @@ typedef struct P {
     void *f74;
 } P;
 
-extern s32 func_020a0788(void);
+extern s32 MapCursor_GetMode(void);
 extern void func_020a0798(s32 a);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void func_020479fc(s32 a, s32 b);
 extern u8 *UnitActor_FindByUnit(s32 a, s32 b);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern void func_02092114(u8 *out, u8 *in);
-extern void func_020a06e4(s32 a, s32 b);
+extern void MapCursor_SetTilePosition(s32 a, s32 b);
 
 void func_02061b44(s32 a, s32 id, s32 c)
 {
@@ -21,7 +21,7 @@ void func_02061b44(s32 a, s32 id, s32 c)
     u8 *p;
 
     x = c;
-    s = func_020a0788();
+    s = MapCursor_GetMode();
     func_020a0798(0);
     Unit_GetProperty(id, 1);
     func_020479fc(id, x);
@@ -34,6 +34,6 @@ void func_02061b44(s32 a, s32 id, s32 c)
         x = buf[0];
         y = buf[2];
     }
-    func_020a06e4(x, y);
+    MapCursor_SetTilePosition(x, y);
     func_020a0798(s);
 }

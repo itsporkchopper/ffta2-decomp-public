@@ -6,7 +6,7 @@ typedef struct { u16 a; u8 b2; u8 pad2; u32 pad3; } S2;
 typedef struct { u8 a; u8 b; u16 w; } Out;
 typedef struct { u16 pad : 3; u16 f3 : 5; } Out2;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u8 func_020a0788(void);
+extern u8 MapCursor_GetMode(void);
 extern s32 Battle_SetUnitSelectionEnabled(s32 a);
 extern void func_0206d6d8(void);
 extern s32 Unit_GetNthWeapon(s32 o, s32 k);
@@ -17,10 +17,10 @@ extern void func_020478e4(s32 a, s32 b, s32 c, void *d);
 extern s32 AbilityData_GetRecord(u32 a);
 extern s32 func_02047068(u16 a);
 extern void func_020727a0(s32 a, u16 b, s32 c);
-extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
+extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern s32 func_02072a84(u32 *a, s32 n, u32 x, u32 y);
 extern s32 Unit_GetTilePosition(s32 o, u8 *x, u8 *y);
-extern void func_020a06e4(u8 x, u8 y);
+extern void MapCursor_SetTilePosition(u8 x, u8 y);
 extern s32 func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, void *buf, s32 cnt);
 extern void func_020e035c(u8 a, s16 b);
 extern s32 func_020c37a8(s32 a);
@@ -84,7 +84,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
     s32 v2;
     s32 ok;
     MI_CpuFill8(arr138, 0, 0x48);
-    irq = func_020a0788();
+    irq = MapCursor_GetMode();
     if (*(u32 *)(g + 0xc930) & 1) {
         flag34 = 1;
     } else {
@@ -128,12 +128,12 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
     if (ok == 0 || func_02047068(wp->f0) != 0) {
         func_020727a0(p11, wp->f0, 0);
     } else {
-        func_020a06a0(&s6a, &s68, &s66);
+        MapCursor_GetTilePosition(&s6a, &s68, &s66);
         i9 = func_02072a84(arr138, cnt44, (u8)s6a, (u8)s66);
         if (irq == 0 || i9 < 0) {
             i9 = 0;
             Unit_GetTilePosition(arr138[0], &s57, &s56);
-            func_020a06e4(s57, s56);
+            MapCursor_SetTilePosition(s57, s56);
         }
         func_020727a0(p11, wp->f0, 4);
     }
@@ -239,7 +239,7 @@ L3c50:
                 if (irq == 0 || p8 == 0) {
                     func_020479fc(0, 0);
                 } else {
-                    func_020a06a0(&s5c, &s5a, &s58);
+                    MapCursor_GetTilePosition(&s5c, &s5a, &s58);
                     ent = func_0205d784(g + 0x1b8 + 0x9c00, (u8)s5c, (u8)s58);
                     if (ent == 0) {
                         func_020479fc(0, 0);

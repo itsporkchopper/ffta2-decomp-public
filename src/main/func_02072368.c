@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-extern s32 func_020a0788(void);
+extern s32 MapCursor_GetMode(void);
 extern void func_020a0798(s32 a);
 extern void *func_0205d784(void *a, u32 b, u32 c);
 extern void *UnitActor_GetUnit(void *a);
@@ -20,7 +20,7 @@ void func_02072368(u8 *buf, s32 n, s32 pa, s32 pb, u8 *g)
     volatile s32 a;
     a = pa;
     b = pb;
-    t = func_020a0788();
+    t = MapCursor_GetMode();
     irq = t;
     if (t == 1 || irq == 4) {
         func_020a0798(4);

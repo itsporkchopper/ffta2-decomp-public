@@ -12,8 +12,8 @@ extern s32 FileEntry_IsDone(s32 a);
 extern void FileEntry_Close(s32 a);
 extern void SpriteFrame_GetRuntimeSize(A *a);
 extern B *Mem_AllocHeap6OrHeap5Tail(void);
-extern s32 func_020a23b8(s32 a);
-extern s32 func_020a25e8(s32 a);
+extern s32 TextureHeap_Alloc(s32 a);
+extern s32 PaletteHeap_Alloc(s32 a);
 extern void SpriteFrame_InitRuntime(B *a, A *b, s32 c, s32 d);
 extern s32 SpriteFrame_QueueTextureUpload(A *a, s32 b);
 extern s32 SpriteFrame_QueuePaletteUpload(A *a, s32 b);
@@ -45,8 +45,8 @@ w2:
     FileEntry_Close(r6);
     SpriteFrame_GetRuntimeSize(r5);
     r4 = Mem_AllocHeap6OrHeap5Tail();
-    r6 = func_020a23b8(r5->h2 << 4);
-    SpriteFrame_InitRuntime(r4, r5, r6, func_020a25e8(r5->h6 << 4));
+    r6 = TextureHeap_Alloc(r5->h2 << 4);
+    SpriteFrame_InitRuntime(r4, r5, r6, PaletteHeap_Alloc(r5->h6 << 4));
     goto c3;
 b3:
     w->fn(1);

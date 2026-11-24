@@ -6,7 +6,7 @@ extern s32 UnitActor_FindByUnit(void *a, s32 b);
 extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
 extern s32 func_02072af0(void *arr, s32 n, s32 a2, s32 a3, u8 a, u8 b, u8 c, u8 d, s32 e, u16 *p);
 extern s32 func_02072d60(void *g, s32 n, s32 o, u8 a, u8 b, u8 x, u8 y, u16 *p);
-extern void func_020a06e4(u8 x, u8 y);
+extern void MapCursor_SetTilePosition(u8 x, u8 y);
 typedef struct { u16 a; u16 b; u32 pad : 2; u32 f2 : 1; u32 f3 : 1; } S;
 typedef struct { u8 y; u8 x; u16 w; S s; } L;
 void func_02072e3c(u8 *g, s32 n, s32 obj, s32 r4v, u32 p5, u8 A, u8 B, u8 C, u8 D, s32 E, s32 F, s32 G, void *arr, s32 an)
@@ -45,5 +45,5 @@ void func_02072e3c(u8 *g, s32 n, s32 obj, s32 r4v, u32 p5, u8 A, u8 B, u8 C, u8 
         }
     }
     func_020478e4(obj, 1, 1, &l.s);
-    func_020a06e4(l.x, l.y);
+    MapCursor_SetTilePosition(l.x, l.y);
 }

@@ -5,7 +5,7 @@ extern void func_02091904(u32);
 extern u32 EventScript_PeekQueuedScript(void);
 extern void func_02091924(u32);
 extern void func_0209194c(u32);
-extern void func_020a0670(u32);
+extern void MapCursor_SetSuspended(u32);
 extern void func_0209c728(void);
 extern void func_02089508(void);
 extern u32 func_02095870(void);
@@ -17,7 +17,7 @@ s32 func_0209d348(u32 *o, u8 *p)
         func_02091904(o[4]);
         func_02091924((u16)EventScript_PeekQueuedScript());
         func_0209194c(0);
-        func_020a0670(0);
+        MapCursor_SetSuspended(0);
         return 0x23;
     }
     if (p[2] == 0x10) {

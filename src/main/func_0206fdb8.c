@@ -6,7 +6,7 @@ typedef struct { u32 f0, f4; u8 pad[8]; u32 k : 6; u32 x : 1; u32 flag : 1; } E;
 typedef struct { u8 pad[0x10]; u32 f10; u16 f14; u16 f16; u8 pad2[4]; u32 f1c; u8 f20; } Q;
 extern u8 *Battle_GetContext(void);
 extern H *UnitActor_FindByUnit(void *p, s32 id);
-extern void func_020a06e4(u8 a, u8 b);
+extern void MapCursor_SetTilePosition(u8 a, u8 b);
 extern void func_020a0798(s32 a);
 extern u32 Unit_GetProperty(s32 a, s32 b);
 extern void func_020477b8(u32 a);
@@ -27,7 +27,7 @@ u32 func_0206fdb8(u8 *a, s32 b, u32 c, L *d, E *e)
     s32 x = h->f34;
     s32 y = h->f30;
     Q *q;
-    func_020a06e4(y / 32, x / 32);
+    MapCursor_SetTilePosition(y / 32, x / 32);
     func_020a0798(4);
     e->f0 = Unit_GetProperty(b, 1);
     e->f4 = c;

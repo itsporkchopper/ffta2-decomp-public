@@ -29,7 +29,7 @@ extern s32 FileEntry_HasFreeSlot(void);
 extern u32 FileEntry_OpenPacked(u32 a, void *b, u32 c, s32 d);
 extern u32 FileEntry_GetSize(u32 h);
 extern void FileEntry_StartRead(u32 a, void *b, u32 c);
-extern void func_0201ff84(u32 a, void *b, u32 c, u32 d);
+extern void FileEntry_StartReadRange(u32 a, void *b, u32 c, u32 d);
 extern s32 FileEntry_IsDone(u32 h);
 extern void FileEntry_Close(u32 h);
 extern void Mem_Free(void *p);
@@ -221,7 +221,7 @@ c3:
             if (IN->f14 == 0) {
                 IN->f10 = (void *)c->f3de0(JE->h2);
                 IN->f14 = (void *)FileEntry_OpenPacked(c->f3de4, gUnitCgPakPath, t->fc & ~0x80000000, 1);
-                func_0201ff84((u32)IN->f14, IN->f10, JE->w4, JE->h2);
+                FileEntry_StartReadRange((u32)IN->f14, IN->f10, JE->w4, JE->h2);
                 break;
             }
             if (FileEntry_IsDone((u32)IN->f14) == 0) break;

@@ -15,8 +15,8 @@ extern G *Battle_GetContext(void);
 extern s32 Battle_GetCameraMoveState(void);
 extern s32 CameraCurve_Update(void *p);
 extern void func_02047850(void);
-extern s32 func_020a0788(void);
-extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
+extern s32 MapCursor_GetMode(void);
+extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
 extern void func_02092234(s16 *a, s16 *b, s16 *c, s32 d, s32 e);
 extern s32 func_020e0934(void);
 extern void func_020e08d4(s32 v);
@@ -50,8 +50,8 @@ void func_02057614(void)
     }
     func_02047850();
     if (Battle_GetContext()->f930 & 2) {
-        if (func_020a0788() != 0) {
-            func_020a06a0(&x8, &x6, &x4);
+        if (MapCursor_GetMode() != 0) {
+            MapCursor_GetTilePosition(&x8, &x6, &x4);
             func_02092234(&x8, &x6, &x4, x8 & 0xff, x4 & 0xff);
             F(0xc938) = x6;
         }

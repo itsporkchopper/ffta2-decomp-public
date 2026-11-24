@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0x7c]; u8 *sub; u8 pad2[0x218 - 0x80]; u8 *st; } Obj;
 typedef struct { s32 a; s32 b; s32 c; } Msg;
 
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern void func_ov011_021394a0(void *, void *);
 extern void func_ov011_02138fa0(void *);
 
@@ -12,7 +12,7 @@ s32 func_ov011_021395ac(Obj *o, s32 flag)
     u8 *st = o->st;
     Msg m;
     if (st[3] == 0) {
-        func_020a0670(0);
+        MapCursor_SetSuspended(0);
     }
     if (flag != 0) {
         return 0;

@@ -60,7 +60,7 @@ extern s32 func_0208ffd0(u32);
 extern void Mem_FreeAny(void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_0202833c(void);
-extern u32 func_020a2804(u32);
+extern u32 PaletteHeap_GetMappedAddress(u32);
 extern s32 GraphicsTransferQueue_ContainsTransfer(u32, u32);
 extern s32 _s32_div_f(s32, s32);
 
@@ -218,7 +218,7 @@ void func_020264fc(void)
             }
             if (data_02128340.f1 == 1) {
                 if (data_02128594[oi].b == 0) {
-                    if (GraphicsTransferQueue_ContainsTransfer(func_020a2804(UnitActor_GetPaletteAddress(active)), (u32)data_02128590[oi].h) == 0) {
+                    if (GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(UnitActor_GetPaletteAddress(active)), (u32)data_02128590[oi].h) == 0) {
                         data_02128594[oi].b = 1;
                     }
                 } else if (data_02128594[oi].b == 1) {

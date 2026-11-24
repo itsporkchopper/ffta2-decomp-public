@@ -25,7 +25,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_ov011_02142af8(P *);
 extern void func_020a0798(s32);
-extern void func_020a06e4(s32, s32);
+extern void MapCursor_SetTilePosition(s32, s32);
 
 void func_ov011_02140904(Self *self) {
     u32 buf[24];
@@ -100,5 +100,5 @@ b5:
 c5:
     if (r4 < r5) goto b5;
     func_020a0798(4);
-    func_020a06e4(self->p6c->b6e, self->p6c->b6f);
+    MapCursor_SetTilePosition(self->p6c->b6e, self->p6c->b6f);
 }

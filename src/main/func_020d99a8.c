@@ -2,7 +2,7 @@
 extern s32 func_020bb9e0(s32, s32, u32 *, s32);
 extern u32 Unit_GetProperty(u32, s32);
 extern void MATH_QSort(u32 *, s32, s32, void *, s32);
-extern s32 func_020d9974();
+extern s32 BattleScript_CompareUnitPresence();
 static inline BOOL fl(u32 e)
 {
     return (Unit_GetProperty(e, 8) & 1) != 0;
@@ -22,7 +22,7 @@ b1:
 c1:
     if (i < n) goto b1;
     i = 0;
-    MATH_QSort(a, n, 4, func_020d9974, 0);
+    MATH_QSort(a, n, 4, BattleScript_CompareUnitPresence, 0);
     goto c2;
 b2:
     if (a[i] == 0) { n = i + 1; goto out; }

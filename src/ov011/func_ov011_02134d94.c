@@ -16,7 +16,7 @@ typedef struct {
 extern s32 HelpWindow_IsReady(void);
 extern void HelpWindow_RequestClose(void);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern void func_020a0798(s32);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
@@ -27,7 +27,7 @@ void func_ov011_02134d94(Self *self) {
         self->b1fc = 6;
     }
     Sound_PlayMenuEffect(0xb);
-    func_020a0670(1);
+    MapCursor_SetSuspended(1);
     func_020a0798(4);
     self->fl |= 0x4000;
     self->w1f4 = func_ov011_0213f1fc(self->h212, self->b1f8, 1, 0, 0);

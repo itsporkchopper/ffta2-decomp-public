@@ -55,7 +55,7 @@ extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
 extern u8 *Battle_GetContext(void);
 extern void Mem_FreeAny(void *p);
 extern void *Mem_AllocByCategory(u32 n, u32 z);
-extern u32 func_020a2804(u32 id);
+extern u32 PaletteHeap_GetMappedAddress(u32 id);
 extern s32 func_020859f0(s32 a, s32 b, s32 c);
 extern u16 func_02085a18(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
 extern s32 func_020d6320(void);
@@ -178,7 +178,7 @@ s32 func_02087060(A *a0)
         t->n = func_0205eb7c(s + 0x1b8 + 0x9c00, node1, &x);
         t->id = UnitActor_GetPaletteAddress(node1);
         t->pal = Mem_AllocByCategory(t->n, 0);
-        func_0208364c(0x24, t->pal, func_020a2804(t->id), t->n);
+        func_0208364c(0x24, t->pal, PaletteHeap_GetMappedAddress(t->id), t->n);
         ALLOC4(t)
         UnitActor_SetPaletteUpdatesEnabled(node1, 0);
         node1 = node1->next;

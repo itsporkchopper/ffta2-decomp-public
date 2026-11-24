@@ -6,7 +6,7 @@ extern S *func_020894a8(void);
 extern void func_02023db0(void);
 extern void func_02023ec8(s32 a);
 extern void func_0206ef78(void);
-extern void func_020a07cc(void);
+extern void MapCursor_InitForCurrentMap(void);
 
 void func_02088b00(void)
 {
@@ -16,5 +16,5 @@ void func_02088b00(void)
         func_02023ec8(s->b3);
     }
     func_0206ef78();
-    func_020a07cc();
+    MapCursor_InitForCurrentMap();
 }

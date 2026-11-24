@@ -32,7 +32,7 @@ extern void func_020f5624(void);
 extern void SystemData_FreeTable(s32);
 extern void func_ov011_02140d24(void *);
 extern void func_020a0798(s32);
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern void func_ov011_0213fd48(void *, s32);
 extern void func_020e02b8(s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
@@ -105,7 +105,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             break;
         case 0:
             func_020a0798(0);
-            func_020a0670(1);
+            MapCursor_SetSuspended(1);
             func_ov011_0213fd48(self->ctx, 0);
             func_020e02b8(0);
             self->st = 1;
@@ -193,7 +193,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
                 if (func_ov011_0213ff04(*((Ctx *)self->ctx)->p6c) != 0) {
                     func_020a0798(4);
                     if (!self->fl.f1) {
-                        func_020a0670(0);
+                        MapCursor_SetSuspended(0);
                     }
                     self->st = 0x10;
                 }

@@ -4,8 +4,8 @@
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern u32 func_02072480(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
 extern u32 func_020c37a8(u32 a);
-extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
-extern void func_020a06e4(u32 a, u32 b);
+extern void MapCursor_GetTilePosition(s16 *a, s16 *b, s16 *c);
+extern void MapCursor_SetTilePosition(u32 a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void func_02049518(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
@@ -42,10 +42,10 @@ top:
     if (func_02072480((u32)b, c, Unit_GetNthWeapon(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), 0, 0, 0) == 0) return 0;
     if (func_020c37a8(t) != 0) {
         q = ((W *)(b + 0xc000))->q;
-        func_020a06a0(&v36, &v34, &v32);
+        MapCursor_GetTilePosition(&v36, &v34, &v32);
         { u32 qx = q->b18;
         if (!(qx == v36 && q->b19 == v32)) {
-            func_020a06e4(qx, q->b19);
+            MapCursor_SetTilePosition(qx, q->b19);
             Sound_PlayMenuEffect(6);
         }
         }
@@ -72,7 +72,7 @@ mid:
     }
     if (k & 1) {
         if (func_020c37a8(t) == 0) {
-            func_020a06a0(&v30, &v2e, &v2c);
+            MapCursor_GetTilePosition(&v30, &v2e, &v2c);
             x4 = v30;
             x5 = v2c;
         }

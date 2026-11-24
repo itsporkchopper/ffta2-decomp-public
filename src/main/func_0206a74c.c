@@ -5,7 +5,7 @@ extern const char data_0211c5fc[];
 extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca90c(s32, s32, s32);
-extern void func_020a0708(s16 *, s16 *);
+extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern s32 UiTextPanel_GetTouchStateById(void);
 s32 func_0206a74c(S *s)
 {
@@ -24,7 +24,7 @@ s32 func_0206a74c(S *s)
                     s32 lx, ly, hx, hy;
                     s32 in;
                     s32 xx, yy;
-                    func_020a0708(&px, &py);
+                    MapCursor_GetScreenPosition(&px, &py);
                     lx = px - 0x10;
                     ly = py - 8;
                     hx = lx + 0x20;

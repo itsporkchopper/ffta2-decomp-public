@@ -1,10 +1,10 @@
 #include "types.h"
 extern const char data_0211c52c[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020a0788(void);
+extern s32 MapCursor_GetMode(void);
 extern void Unit_GetTilePosition(s32 a, u8 *b, u8 *c);
 extern void func_020a0798(s32 a);
-extern void func_020a06e4(s32 a, s32 b);
+extern void MapCursor_SetTilePosition(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 extern void func_02061540(u8 *p, s32 a, s32 b, u32 c);
 s32 func_0206922c(void *self)
@@ -14,11 +14,11 @@ s32 func_0206922c(void *self)
     u8 *g;
     s32 r;
     ScriptVm_ReadArguments(self, data_0211c52c, &a, &b);
-    r = func_020a0788();
+    r = MapCursor_GetMode();
     if (r != 1 && r != 2) goto no;
     Unit_GetTilePosition(a, &x, &y);
     func_020a0798(4);
-    func_020a06e4(x, y);
+    MapCursor_SetTilePosition(x, y);
     goto done;
 no:
     func_020a0798(0);

@@ -36,8 +36,8 @@ extern s32 Sound_FinishCommonBankLoads(s32);
 extern s32 func_020cad54(void);
 extern s32 func_02089508(void);
 extern void func_0209475c(void);
-extern void func_020a0670(s32);
-extern void func_020a06a0(s16 *, s32, s16 *);
+extern void MapCursor_SetSuspended(s32);
+extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 extern void func_02091a04(u8, u8);
 extern void Map_GetViewPosition(s16 *, s16 *);
 extern void func_02091a4c(s16, s16);
@@ -171,12 +171,12 @@ void EventScript_UpdateTask(A *a)
         switch (func_02089508()) {
         case 0:
             func_0209475c();
-            func_020a0670(1);
+            MapCursor_SetSuspended(1);
             t->fd = 1;
             return;
         case 0xe: {
             s16 s6, s4, s2, s0;
-            func_020a06a0(&s6, 0, &s4);
+            MapCursor_GetTilePosition(&s6, 0, &s4);
             func_02091a04(s6, s4);
             Map_GetViewPosition(&s2, &s0);
             func_02091a4c(s2, s0);

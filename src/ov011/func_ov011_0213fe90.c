@@ -19,7 +19,7 @@ typedef struct {
 extern s32 func_ov011_0213ff04(u32);
 extern s32 Obj_GetSelectedItemById(s32);
 extern void func_ov011_0213dcd8(Self *, s32, s32, s32, s32);
-extern void func_020a06e4(s32, s32);
+extern void MapCursor_SetTilePosition(s32, s32);
 
 s32 func_ov011_0213fe90(Self *self, s32 d, u8 v, s32 flag) {
     if (func_ov011_0213ff04(self->p6c->w0) != 0) {
@@ -27,7 +27,7 @@ s32 func_ov011_0213fe90(Self *self, s32 d, u8 v, s32 flag) {
         if (flag != 0) {
             func_ov011_0213dcd8(self, Obj_GetSelectedItemById(self->hcc), 0, 0, 0);
         }
-        func_020a06e4(self->p6c->b6e, self->p6c->b6f);
+        MapCursor_SetTilePosition(self->p6c->b6e, self->p6c->b6f);
         return 7;
     }
     return d;

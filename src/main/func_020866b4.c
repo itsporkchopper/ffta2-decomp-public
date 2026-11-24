@@ -55,7 +55,7 @@ extern U data_0212edd8;
 extern struct { u8 pad[0xb4]; u16 hb4; } data_0212ed3c;
 
 extern u8 *Battle_GetContext(void);
-extern u32 func_020a2804(u32 id);
+extern u32 PaletteHeap_GetMappedAddress(u32 id);
 extern s32 GraphicsTransferQueue_ContainsTransfer(u32 a, u16 *p);
 extern s32 func_020859f0(s32 a, s32 b, s32 c);
 extern u16 func_02085a18(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
@@ -152,7 +152,7 @@ c0:
 b1:
     if (node == 0) goto done1;
     t = &data_0212eb58[i];
-    if (t->b0 == 0 && GraphicsTransferQueue_ContainsTransfer(func_020a2804(t->id), t->pal) == 0) {
+    if (t->b0 == 0 && GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(t->id), t->pal) == 0) {
         t->b0 = 1;
         j = 0;
         goto cd1;
@@ -183,7 +183,7 @@ done1:
 bd5:
     if (k == 1 && func_020d6320() == 0) goto nx5;
     t2 = &data_0212ed98[k];
-    if (t2->b0 == 0 && GraphicsTransferQueue_ContainsTransfer(func_020a2804(t2->id), t2->pal) == 0) {
+    if (t2->b0 == 0 && GraphicsTransferQueue_ContainsTransfer(PaletteHeap_GetMappedAddress(t2->id), t2->pal) == 0) {
         t2->b0 = 1;
         j = 0;
         goto cd3;

@@ -5,7 +5,7 @@ extern const char data_0211c56c[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
-extern s32 func_020a0788(void);
+extern s32 MapCursor_GetMode(void);
 extern void func_020a0798(s32 a);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
 extern void func_02090140(u8 *a, u8 *b);
@@ -36,7 +36,7 @@ s32 func_02069778(void *self)
     ScriptVm_ReadArguments(self, data_0211c56c, &a);
     fl = *(u32 *)(Battle_GetContext() + 0xc000 + 0x930);
     Battle_SetUnitSelectionEnabled(0);
-    st = func_020a0788();
+    st = MapCursor_GetMode();
     func_020a0798(3);
     id = a;
     c = 0;

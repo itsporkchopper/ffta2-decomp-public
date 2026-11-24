@@ -16,7 +16,7 @@ extern void func_ov003_02139e78(Ctx *c, s32 a, s32 b);
 extern void func_ov003_021399a4(s16 *a, s32 n, void *scratch, void *table);
 extern float func_ov003_02139b78(float u, s32 n, s16 *arr);
 extern s32 func_ov003_02139c14(float x, float y, float px, float py);
-extern float func_020197cc(float x);
+extern float _fsqrt(float x);
 extern s32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern void WorldMap_PlaySound(s32 x);
@@ -105,7 +105,7 @@ mb:
             u = (float)k / 240.0f;
             x = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x7f3c));
             y = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x814c));
-            dist = func_020197cc((x - px) * (x - px) + (y - py) * (y - py));
+            dist = _fsqrt((x - px) * (x - px) + (y - py) * (y - py));
             acc = acc + dist;
             px = x;
             py = y;

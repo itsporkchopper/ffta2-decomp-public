@@ -6,7 +6,7 @@ typedef struct L { u32 baseAddress; u32 sizeBytes; N *freeRegions; N *allocatedR
 extern N *Heap_FindRegionByAddress(u32 a, N *n);
 extern N *Pool_AllocEntryThunk(u32 a, u32 b, u32 c);
 extern void Pool_FreeEntry(u32 a, N *n);
-extern void func_0208632c(N *n, N **h, u32 a);
+extern void Heap_InsertFreeRegion(N *n, N **h, u32 a);
 extern void DList_Remove(N *n, N **h);
 
 s32 Heap_FreeAddress(L *heap, u32 address, u32 entryPool, u32 poolIndex)
@@ -21,7 +21,7 @@ s32 Heap_FreeAddress(L *heap, u32 address, u32 entryPool, u32 poolIndex)
     freeRegion = Pool_AllocEntryThunk(entryPool, poolIndex, 0x14);
     freeRegion->startAddress = allocatedRegion->startAddress;
     freeRegion->sizeBytes = allocatedRegion->sizeBytes;
-    func_0208632c(freeRegion, &heap->freeRegions, entryPool);
+    Heap_InsertFreeRegion(freeRegion, &heap->freeRegions, entryPool);
     DList_Remove(allocatedRegion, &heap->allocatedRegions);
     Pool_FreeEntry(entryPool, allocatedRegion);
     return 1;

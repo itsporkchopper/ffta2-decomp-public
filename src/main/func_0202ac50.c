@@ -17,7 +17,7 @@ extern s16 data_02117674[];
 extern s16 data_02114774[];
 extern V Curve_EvaluateVector(A *a, s32 b);
 extern s32 Map_IsLoaded(void);
-extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
+extern void Map_ProjectTileSurfacePosition(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, s32 d, u8 e);
 extern void Map_ProjectWorldPosition(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f);
 extern s32 DualScreen3D_IsEnabled(void);
@@ -58,7 +58,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     default:
         if (Map_IsLoaded()) {
             s16 sx, sy, sz;
-            func_0208a5f0(&sx, &sy, &sz, 7, 7);
+            Map_ProjectTileSurfacePosition(&sx, &sy, &sz, 7, 7);
             loc.x = (s32)((u32)loc.x + (u32)((sx * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)((sy * 0x1000) / 100));
             loc.z = _dfix(_dflt(loc.z) + 128.0 * (0.2 * _dflt(sz)));
@@ -102,7 +102,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             } else {
                 q = self->f0f8;
             }
-            func_0208a5f0(&vx, &vy, &vz, p, q);
+            Map_ProjectTileSurfacePosition(&vx, &vy, &vz, p, q);
             loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
             loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(vz));
@@ -115,7 +115,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             u8 p, q;
             s16 vx, vy, vz;
             func_02026268(n, &p, &q);
-            func_0208a5f0(&vx, &vy, &vz, p, q);
+            Map_ProjectTileSurfacePosition(&vx, &vy, &vz, p, q);
             loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
             loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(vz));
@@ -145,7 +145,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
                 break;
             case 1:
                 UnitActor_GetEffectiveTilePosition(h, &p, &q);
-                func_0208a5f0(&vv[0], &vv[1], &vv[2], p, q);
+                Map_ProjectTileSurfacePosition(&vv[0], &vv[1], &vv[2], p, q);
                 break;
             case 2:
                 UnitActor_GetEffectiveRenderPositionByUnit(r7, vv);
@@ -246,7 +246,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             if (h != 0) {
                 u8 p, q;
                 UnitActor_GetEffectiveTilePosition(h, &p, &q);
-                func_0208a5f0(&sx, &sy, &sz, p, q);
+                Map_ProjectTileSurfacePosition(&sx, &sy, &sz, p, q);
                 if (cnt++ == 0) {
                     minx = maxx = sx;
                     miny = maxy = sy;

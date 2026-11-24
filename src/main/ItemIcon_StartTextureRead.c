@@ -7,7 +7,7 @@ extern s32 ItemIcon_GetBankIndex(u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void OS_SPrintf(void *buf, void *fmt, u32 n);
 extern void *FileEntry_Open(void *buf);
-extern void func_0201ff84(void *h, u32 a, u32 off, u32 n);
+extern void FileEntry_StartReadRange(void *h, u32 a, u32 off, u32 n);
 #pragma opt_propagation off
 u32 ItemIcon_StartTextureRead(u32 a, u32 b)
 {
@@ -28,6 +28,6 @@ cond:
     t = (gItemIconBankHeaders[idx] + ((s32)b >> 1))[4];
     if (b & 1) idx = (t >> 4) & 3;
     else idx = t & 3;
-    func_0201ff84(g->h, a, b << 7, 0x80);
+    FileEntry_StartReadRange(g->h, a, b << 7, 0x80);
     return idx;
 }

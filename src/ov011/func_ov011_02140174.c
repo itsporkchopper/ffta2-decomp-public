@@ -67,7 +67,7 @@ extern void Obj_DestroyById(s32 *);
 extern void func_ov011_0213f154(G *);
 extern void ItemIcon_UnloadSlot(s32);
 extern void func_0211147c(void);
-extern void func_020a06e4(s32, s32);
+extern void MapCursor_SetTilePosition(s32, s32);
 extern void func_ov011_0213f190(void);
 
 void func_ov011_02140174(Self *self) {
@@ -192,7 +192,7 @@ void func_ov011_02140174(Self *self) {
                 ItemIcon_UnloadSlot(0);
                 ItemIcon_UnloadSlot(1);
                 func_0211147c();
-                func_020a06e4(g->p6c->b6e, g->p6c->b6f);
+                MapCursor_SetTilePosition(g->p6c->b6e, g->p6c->b6f);
                 self->st = 7;
                 g->b602 = 0x39;
                 g->b604 = 0;

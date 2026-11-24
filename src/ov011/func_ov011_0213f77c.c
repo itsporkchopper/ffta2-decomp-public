@@ -41,7 +41,7 @@ extern void Sound_PlayMenuEffect(s32);
 extern void HelpWindow_RequestClose(void);
 extern void func_020e02b8(s32);
 extern void UiTextPanel_HideById(s32);
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern void Obj_RequestCloseById(s32);
 extern s32 Obj_GetSelectedItemById(s32);
 extern s32 Obj_IsCurrentById(s32);
@@ -90,7 +90,7 @@ s32 func_ov011_0213f77c(Self *self) {
                             func_020e02b8(0);
                             UiTextPanel_HideById(0x26);
                             UiTextPanel_HideById(0x23);
-                            func_020a0670(1);
+                            MapCursor_SetSuspended(1);
                             Obj_RequestCloseById(self->hcc);
                         }
                     }

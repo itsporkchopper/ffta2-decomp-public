@@ -16,48 +16,48 @@ static inline s32 FM64(s32 a, s64 b)
 #define FMm(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 #pragma opt_propagation off
 static inline s16 sn(s32 ang) { return data_02114774[((u16)((FX_Div(ang, 0x6488) * 0x168) >> 12) >> 4) * 2]; }
-BOOL Quaternion_InterpolateFx32(Q *out, Q *a, Q *b, s32 t) {
-    s32 bx, by, bz, bw;
-    s32 d, ang, sa, wa, wb;
-    s64 wa64;
-    s64 wb64;
-    s32 za, zb;
-    if (t == 0) {
-        out->x = a->x;
-        out->y = a->y;
-        out->z = a->z;
-        out->w = a->w;
+BOOL Quaternion_InterpolateFx32(Q *quaternionOut, Q *start, Q *end, s32 factorFx32) {
+    s32 signedEndX, signedEndY, signedEndZ, signedEndW;
+    s32 dotFx32, angleRadiansFx32, lookupValue, startWeight, endWeight;
+    s64 startWeight64;
+    s64 endWeight64;
+    s32 weightedStartZ, weightedEndZ;
+    if (factorFx32 == 0) {
+        quaternionOut->x = start->x;
+        quaternionOut->y = start->y;
+        quaternionOut->z = start->z;
+        quaternionOut->w = start->w;
         return 1;
     }
-    if (abs(t) >= 0x1000) {
-        out->x = b->x;
-        out->y = b->y;
-        out->z = b->z;
-        out->w = b->w;
+    if (abs(factorFx32) >= 0x1000) {
+        quaternionOut->x = end->x;
+        quaternionOut->y = end->y;
+        quaternionOut->z = end->z;
+        quaternionOut->w = end->w;
         return 1;
     }
-    d = Quaternion_DotFx32(a, b);
-    bx = b->x; by = b->y; bz = b->z; bw = b->w;
-    if (d < 0) {
-        d = -d;
-        bx = -bx;
-        by = -by;
-        bz = -bz;
-        bw = -bw;
+    dotFx32 = Quaternion_DotFx32(start, end);
+    signedEndX = end->x; signedEndY = end->y; signedEndZ = end->z; signedEndW = end->w;
+    if (dotFx32 < 0) {
+        dotFx32 = -dotFx32;
+        signedEndX = -signedEndX;
+        signedEndY = -signedEndY;
+        signedEndZ = -signedEndZ;
+        signedEndW = -signedEndW;
     }
-    if (abs(d) > 0x1000) return 0;
-    ang = Math_AcosFx32(d);
-    sa = sn(ang);
-    if (sa == 0) return 0;
-    wa = FX_Div(sn(FM(0x1000 - t, ang)), sa);
-    wb = FX_Div(sn(FM(t, ang)), sa);
-    out->x = FMm(a->x, wa) + FM(bx, wb);
-    wb64 = wb;
-    out->y = FMm(a->y, wa) + FM(by, wb);
-    wa64 = wa;
-    zb = FM(bz, wb);
-    za = FMm(a->z, wa);
-    out->z = za + zb;
-    out->w = ((s32)(((s64)a->w * wa64 + 0x800) >> 12)) + FM64(bw, wb64);
+    if (abs(dotFx32) > 0x1000) return 0;
+    angleRadiansFx32 = Math_AcosFx32(dotFx32);
+    lookupValue = sn(angleRadiansFx32);
+    if (lookupValue == 0) return 0;
+    startWeight = FX_Div(sn(FM(0x1000 - factorFx32, angleRadiansFx32)), lookupValue);
+    endWeight = FX_Div(sn(FM(factorFx32, angleRadiansFx32)), lookupValue);
+    quaternionOut->x = FMm(start->x, startWeight) + FM(signedEndX, endWeight);
+    endWeight64 = endWeight;
+    quaternionOut->y = FMm(start->y, startWeight) + FM(signedEndY, endWeight);
+    startWeight64 = startWeight;
+    weightedEndZ = FM(signedEndZ, endWeight);
+    weightedStartZ = FMm(start->z, startWeight);
+    quaternionOut->z = weightedStartZ + weightedEndZ;
+    quaternionOut->w = ((s32)(((s64)start->w * startWeight64 + 0x800) >> 12)) + FM64(signedEndW, endWeight64);
     return 1;
 }

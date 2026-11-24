@@ -69,7 +69,7 @@ extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, s32);
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern s32 func_ov011_02134a6c(Self *, Msg *);
 extern void func_ov011_021378d8(Self *);
 extern void func_020e0c78(s32, s32);
@@ -136,7 +136,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
                 if (self->f1f0 != 0) {
                     r = self->f1f0(self, self->b211);
                 }
-                func_020a0670(0);
+                MapCursor_SetSuspended(0);
                 self->f14 = 0;
                 if (r == 0) {
                     UiObj_SetHitTestEnabled(self->map, 1);

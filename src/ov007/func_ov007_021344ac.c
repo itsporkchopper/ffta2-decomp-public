@@ -30,7 +30,7 @@ extern E *func_ov007_02133f48(Sx *a);
 extern void func_020f5618(u32 id);
 extern void func_020cba08(void);
 extern u32 func_ov007_02132fc0(u32 id);
-extern void func_020a0670(u32 a);
+extern void MapCursor_SetSuspended(u32 a);
 
 void func_ov007_021344ac(Sx *a)
 {
@@ -41,5 +41,5 @@ void func_ov007_021344ac(Sx *a)
         a->b0 = 0;
     }
     a->b0 = func_ov007_02132fc0(e->id);
-    func_020a0670(0);
+    MapCursor_SetSuspended(0);
 }

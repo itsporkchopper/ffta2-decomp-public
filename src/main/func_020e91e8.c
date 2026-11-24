@@ -79,7 +79,7 @@ typedef struct C {
 } C;
 
 extern const volatile s16 data_02114774[];
-extern double func_02017014(double, double);
+extern double fmod(double, double);
 extern K *func_020e8ce8(S4 *, u32);
 extern P0 *func_020e8cb4(P0 *, u32);
 extern void MTX_Identity43_(M *);
@@ -152,7 +152,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
         S4 *s4 = self->f4;
         if (tt > s4->f4) {
             float lim = s4->f4;
-            tt = (float)func_02017014((double)t, (double)lim);
+            tt = (float)fmod((double)t, (double)lim);
         }
     }
     if (k0->f0.f23) {
@@ -177,7 +177,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
         if (0.0f == mx) {
             tt = 0;
         } else if (tt > mx) {
-            tt = (float)func_02017014((double)tt, (double)mx);
+            tt = (float)fmod((double)tt, (double)mx);
         }
     }
     for (r4 = node->k, r6 = 0; r4 != 0; r4 = func_020e8ce8(self->f4, r4->h34)) {

@@ -34,7 +34,7 @@ typedef struct {
 } Self;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern void func_020a0798(s32);
 extern u32 Unit_GetProperty(u32, s32);
 extern void Text_SetPrimaryArgument(u32);
@@ -50,7 +50,7 @@ s32 func_ov011_0213f408(Self *self) {
     u32 id = 0xcb77;
     s32 n;
     MI_CpuFill8(buf, 0, 0x10);
-    func_020a0670(1);
+    MapCursor_SetSuspended(1);
     func_020a0798(4);
     self->b60c = 0x18;
     self->w620 &= ~0x200;

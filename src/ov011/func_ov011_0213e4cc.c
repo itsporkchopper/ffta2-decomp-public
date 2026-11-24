@@ -24,7 +24,7 @@ typedef struct {
 } Self;
 
 extern void func_020a0798(s32);
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern s32 func_0208ac10(void);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 func_ov011_0213dcd8(Self *, s32, s32, s32, s32);
@@ -52,7 +52,7 @@ s32 func_ov011_0213e4cc(Self *self) {
         self->w5f8 = -1;
         self->w5fc = -1;
         func_020a0798(4);
-        func_020a0670(0);
+        MapCursor_SetSuspended(0);
         if (func_0208ac10() == 5) {
             Sound_PlayMenuEffect(0xc);
             self->h5ee = 0x14;

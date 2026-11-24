@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char data_0211c64c[];
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
-extern void func_0209050c(u8 *, u8 *);
+extern void Map_GetCursorTile(u8 *, u8 *);
 extern void func_020e02b8(s32);
 extern void Battle_SetUnitSelectionEnabled(s32);
 extern void func_020a0798(s32);
@@ -15,7 +15,7 @@ s32 func_0206b250(S *s)
     u8 b1, b0;
     ScriptVm_ReadArguments(s, data_0211c64c, &a);
     Unit_GetTilePosition(a, &b1, &b0);
-    func_0209050c(&b1, &b0);
+    Map_GetCursorTile(&b1, &b0);
     func_020e02b8(0);
     Battle_SetUnitSelectionEnabled(0);
     func_020a0798(4);

@@ -28,8 +28,8 @@ extern s32 func_ov011_021427d4(void);
 extern Item *func_ov011_0214280c(void);
 extern s32 func_0208ac10(void);
 extern void func_020a0798(s32);
-extern void func_020a0670(s32);
-extern void func_020a06e4(u32, u32);
+extern void MapCursor_SetSuspended(s32);
+extern void MapCursor_SetTilePosition(u32, u32);
 
 #pragma opt_strength_reduction off
 void func_ov011_0213eb70(Self *self) {
@@ -56,6 +56,6 @@ cond:
         self->f6 = 0;
     }
     func_020a0798(4);
-    func_020a0670(0);
-    func_020a06e4(self->w6c->b[0x6e], self->w6c->b[0x6f]);
+    MapCursor_SetSuspended(0);
+    MapCursor_SetTilePosition(self->w6c->b[0x6e], self->w6c->b[0x6f]);
 }

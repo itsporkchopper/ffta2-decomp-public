@@ -31,7 +31,7 @@ extern s32 func_ov011_02140778(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0208a780(void *, void *, s32, s32, s32);
 extern void func_ov011_02142af8(P *);
-extern void func_020a06e4(s32, s32);
+extern void MapCursor_SetTilePosition(s32, s32);
 extern void func_ov011_0213fd48(Self *, s32);
 
 void func_ov011_02140788(Self *self, s32 idx) {
@@ -92,6 +92,6 @@ b4:
     r8++;
 c4:
     if (r8 < r9) goto b4;
-    func_020a06e4(self->p6c->b6e, self->p6c->b6f);
+    MapCursor_SetTilePosition(self->p6c->b6e, self->p6c->b6f);
     func_ov011_0213fd48(self, 3);
 }

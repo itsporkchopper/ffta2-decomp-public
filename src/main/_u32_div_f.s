@@ -2,12 +2,12 @@
     .text
     .global _u32_div_f
     .type _u32_div_f, @function
-    .global func_02019f50
+    .global _u32_div_not_0_f
     .arm
 _u32_div_f:
     cmp r1, #0x0
     bxeq lr
-func_02019f50:
+_u32_div_not_0_f:
     cmp r0, r1
     movcc r1, r0
     movcc r0, #0x0

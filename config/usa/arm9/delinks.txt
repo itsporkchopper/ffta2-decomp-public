@@ -1524,11 +1524,11 @@ src/main/RtcSendPxiCommand.c:
     complete
     .text       start:0x0200f1e4 end:0x0200f20c
 
-src/main/func_02011d24.c:
+src/main/__mbtowc_noconv.c:
     complete
     .text       start:0x02011d24 end:0x02011d5c
 
-src/main/func_02011d5c.c:
+src/main/__wctomb_noconv.c:
     complete
     .text       start:0x02011d5c end:0x02011d70
 
@@ -1536,15 +1536,15 @@ src/main/memcpy.c:
     complete
     .text       start:0x02011e04 end:0x02011e24
 
-src/main/func_02011e24.c:
+src/main/memchr.c:
     complete
     .text       start:0x02011e24 end:0x02011e50
 
-src/main/func_02011d70.c:
+src/main/wctomb.c:
     complete
     .text       start:0x02011d70 end:0x02011d8c
 
-src/main/func_02011d8c.c:
+src/main/wcstombs.c:
     complete
     .text       start:0x02011d8c end:0x02011e04
 
@@ -1768,7 +1768,7 @@ src/main/CARDi_UnlockResource.c:
     complete
     .text       start:0x0200f388 end:0x0200f414
 
-src/main/func_02013eb0.c:
+src/main/MslPrintf_WriteString.c:
     complete
     .text       start:0x02013eb0 end:0x02013ef4
 
@@ -1792,7 +1792,7 @@ src/main/sprintf.c:
     complete
     .text       start:0x02013f5c end:0x02013f88
 
-src/main/func_02013f88.c:
+src/main/rand.c:
     complete
     .text       start:0x02013f88 end:0x02013fbc
 
@@ -1808,7 +1808,7 @@ src/main/CARDi_WaitAsync.c:
     complete
     .text       start:0x0200f55c end:0x0200f5a8
 
-src/main/func_0201262c.c:
+src/main/MslPrintf_FormatLongLong.c:
     complete
     .text       start:0x0201262c end:0x02012928
 
@@ -1856,7 +1856,7 @@ src/main/DGT_Hash2Reset.c:
     complete
     .text       start:0x0200ce4c end:0x0200ce9c
 
-src/main/func_02011e50.c:
+src/main/MslPrintf_ParseFormat.c:
     complete
     .text       start:0x02011e50 end:0x020123e0
 
@@ -2068,11 +2068,11 @@ src/main/TP_WaitRawResult.c:
     complete
     .text       start:0x0200dc90 end:0x0200dce0
 
-src/main/func_0200b56c.c:
+src/main/FSi_GetPathCommand.c:
     complete
     .text       start:0x0200b56c end:0x0200b918
 
-src/main/func_0200b388.c:
+src/main/FSi_FindPathCommand.c:
     complete
     .text       start:0x0200b388 end:0x0200b56c
 
@@ -2092,7 +2092,7 @@ src/main/FS_StartOverlay.c:
     complete
     .text       start:0x0200cbb8 end:0x0200ccac
 
-src/main/func_02014234.c:
+src/main/strchr.c:
     complete
     .text       start:0x02014234 end:0x02014270
 
@@ -2144,23 +2144,23 @@ src/main/fabs.c:
     complete
     .text       start:0x02016b14 end:0x02016b34
 
-src/main/func_02017a54.c:
+src/main/__signbitd.c:
     complete
     .text       start:0x02017a54 end:0x02017a68
 
-src/main/func_02016ffc.c:
+src/main/acos.c:
     complete
     .text       start:0x02016ffc end:0x02017008
 
-src/main/func_02017008.c:
+src/main/atan2.c:
     complete
     .text       start:0x02017008 end:0x02017014
 
-src/main/func_02017014.c:
+src/main/fmod.c:
     complete
     .text       start:0x02017014 end:0x02017020
 
-src/main/func_02017020.c:
+src/main/pow.c:
     complete
     .text       start:0x02017020 end:0x0201702c
 
@@ -2176,7 +2176,7 @@ src/main/func_02018b5c.c:
     complete
     .text       start:0x02018b5c end:0x02018b64
 
-src/main/func_0201a68c.c:
+src/main/__call_static_initializers.c:
     complete
     .text       start:0x0201a68c end:0x0201a6b8
 
@@ -2540,15 +2540,15 @@ src/main/NNS_SndArcGetSeqArcParam.c:
     complete
     .text       start:0x0201c0fc end:0x0201c140
 
-src/main/func_020142dc.c:
+src/main/__ieee754_acos.c:
     complete
     .text       start:0x020142dc end:0x02014ad4
 
-src/main/func_02014ad4.c:
+src/main/__ieee754_atan2.c:
     complete
     .text       start:0x02014ad4 end:0x02014eb0
 
-src/main/func_02014eb0.c:
+src/main/__ieee754_fmod.c:
     complete
     .text       start:0x02014eb0 end:0x0201524c
 
@@ -2584,7 +2584,7 @@ src/main/ExpHeap_AllocateUsedBlock.c:
     complete
     .text       start:0x0201aaf0 end:0x0201ac70
 
-src/main/func_0201702c.c:
+src/main/MslDecimal_GetRoundingDirection.c:
     complete
     .text       start:0x0201702c end:0x02017098
 
@@ -2652,7 +2652,7 @@ src/main/Pad_Disable.c:
     complete
     .text       start:0x0201eb1c end:0x0201eb38
 
-src/main/func_020170e8.c:
+src/main/MslDecimal_RoundToDigits.c:
     complete
     .text       start:0x020170e8 end:0x02017128
 
@@ -2692,7 +2692,7 @@ src/main/NNS_FndFreeToExpHeap.c:
     complete
     .text       start:0x0201af2c end:0x0201af68
 
-src/main/func_02016cf4.c:
+src/main/frexp.c:
     complete
     .text       start:0x02016cf4 end:0x02016db0
 
@@ -2904,7 +2904,7 @@ src/main/Scene_InitTasks.c:
     complete
     .text       start:0x0201f3a8 end:0x0201f4f8
 
-src/main/func_020179c0.c:
+src/main/__msl_generic_count_bits64.c:
     complete
     .text       start:0x020179c0 end:0x02017a54
 
@@ -3072,7 +3072,7 @@ src/main/func_0201f814.c:
     complete
     .text       start:0x0201f814 end:0x0201f850
 
-src/main/func_02017414.c:
+src/main/MslDecimal_ConvertPowerOfTwo.c:
     complete
     .text       start:0x02017414 end:0x02017798
 
@@ -3084,11 +3084,11 @@ src/main/NnsSndArc_LoadWaveArchiveTable.c:
     complete
     .text       start:0x0201cb18 end:0x0201cc20
 
-src/main/func_02017918.c:
+src/main/__num2dec.c:
     complete
     .text       start:0x02017918 end:0x020179c0
 
-src/main/func_02017ad8.c:
+src/main/scalbn.c:
     complete
     .text       start:0x02017ad8 end:0x02017b04
 
@@ -3204,7 +3204,7 @@ src/main/FileEntry_StartRead.c:
     complete
     .text       start:0x0201ff60 end:0x0201ff84
 
-src/main/func_0201ff84.c:
+src/main/FileEntry_StartReadRange.c:
     complete
     .text       start:0x0201ff84 end:0x0201ffa4
 
@@ -3272,23 +3272,23 @@ src/main/func_020239fc.c:
     complete
     .text       start:0x020239fc end:0x02023b38
 
-src/main/func_020163d4.c:
+src/main/atan.c:
     complete
     .text       start:0x020163d4 end:0x02016930
 
-src/main/func_02016930.c:
+src/main/ceil.c:
     complete
     .text       start:0x02016930 end:0x02016aec
 
-src/main/func_02016b34.c:
+src/main/floor.c:
     complete
     .text       start:0x02016b34 end:0x02016cf4
 
-src/main/func_02016db0.c:
+src/main/ldexp.c:
     complete
     .text       start:0x02016db0 end:0x02016ffc
 
-src/main/func_02017128.c:
+src/main/MslDecimal_ConvertUnsigned64.c:
     complete
     .text       start:0x02017128 end:0x020171f4
 
@@ -3672,11 +3672,11 @@ src/main/FileEntry_OpenPacked.c:
     complete
     .text       start:0x0201fce4 end:0x0201fe38
 
-src/main/func_02012928.c:
+src/main/MslPrintf_FormatHexFloat.c:
     complete
     .text       start:0x02012928 end:0x02012e04
 
-src/main/func_02012f28.c:
+src/main/MslPrintf_FormatDecimalFloat.c:
     complete
     .text       start:0x02012f28 end:0x0201368c
 
@@ -5416,11 +5416,11 @@ src/main/func_02042658.c:
     complete
     .text       start:0x02042658 end:0x0204269c
 
-src/main/func_0203da34.c:
+src/main/TextureHeap_AllocPreferExactFit.c:
     complete
     .text       start:0x0203da34 end:0x0203da58
 
-src/main/func_0203da58.c:
+src/main/PaletteHeap_AllocPreferExactFit.c:
     complete
     .text       start:0x0203da58 end:0x0203da7c
 
@@ -10280,7 +10280,7 @@ src/main/Heap_FindFreeRegion.c:
     complete
     .text       start:0x0208645c end:0x02086484
 
-src/main/func_02086484.c:
+src/main/Heap_FindExactFreeRegion.c:
     complete
     .text       start:0x02086484 end:0x020864ac
 
@@ -10332,7 +10332,7 @@ src/main/func_02085774.c:
     complete
     .text       start:0x02085774 end:0x0208580c
 
-src/main/func_0208632c.c:
+src/main/Heap_InsertFreeRegion.c:
     complete
     .text       start:0x0208632c end:0x0208645c
 
@@ -10648,7 +10648,7 @@ src/main/func_02089508.c:
     complete
     .text       start:0x02089508 end:0x02089518
 
-src/main/func_0208a5f0.c:
+src/main/Map_ProjectTileSurfacePosition.c:
     complete
     .text       start:0x0208a5f0 end:0x0208a674
 
@@ -11232,11 +11232,11 @@ src/main/func_020904b4.c:
     complete
     .text       start:0x020904b4 end:0x020904ec
 
-src/main/func_020904ec.c:
+src/main/Map_SetCursorTile.c:
     complete
     .text       start:0x020904ec end:0x0209050c
 
-src/main/func_0209050c.c:
+src/main/Map_GetCursorTile.c:
     complete
     .text       start:0x0209050c end:0x02090550
 
@@ -12776,11 +12776,11 @@ src/main/EventScript_OpStopSoundEffects.c:
     complete
     .text       start:0x0209d978 end:0x0209d9a4
 
-src/main/func_0209fbb0.c:
+src/main/MapCursor_Init.c:
     complete
     .text       start:0x0209fbb0 end:0x0209fbf0
 
-src/main/func_0209fbf0.c:
+src/main/MapCursor_Disable.c:
     complete
     .text       start:0x0209fbf0 end:0x0209fbfc
 
@@ -12788,11 +12788,11 @@ src/main/func_0209d9a4.c:
     complete
     .text       start:0x0209d9a4 end:0x0209d9b4
 
-src/main/func_0209fbfc.c:
+src/main/MapCursor_InitForMap.c:
     complete
     .text       start:0x0209fbfc end:0x0209fcd8
 
-src/main/func_0209fcd8.c:
+src/main/MapCursor_Update.c:
     complete
     .text       start:0x0209fcd8 end:0x0209fda8
 
@@ -12832,15 +12832,15 @@ src/main/func_0209f848.c:
     complete
     .text       start:0x0209f848 end:0x0209f88c
 
-src/main/func_0209ffd4.c:
+src/main/MapCursor_IsTileSelectable.c:
     complete
     .text       start:0x0209ffd4 end:0x020a0024
 
-src/main/func_0209fda8.c:
+src/main/MapCursor_PanView.c:
     complete
     .text       start:0x0209fda8 end:0x0209fe7c
 
-src/main/func_0209fe7c.c:
+src/main/MapCursor_ScrollViewIntoRange.c:
     complete
     .text       start:0x0209fe7c end:0x0209ffd4
 
@@ -12944,7 +12944,7 @@ src/main/func_0209f6f8.c:
     complete
     .text       start:0x0209f6f8 end:0x0209f7c8
 
-src/main/func_020a0534.c:
+src/main/MapCursor_UpdateTask.c:
     complete
     .text       start:0x020a0534 end:0x020a05a0
 
@@ -12952,11 +12952,11 @@ src/main/func_0209e984.c:
     complete
     .text       start:0x0209e984 end:0x0209e9d0
 
-src/main/func_020a05a0.c:
+src/main/MapCursor_Draw.c:
     complete
     .text       start:0x020a05a0 end:0x020a0648
 
-src/main/func_020a0648.c:
+src/main/MapCursor_DrawGlobal.c:
     complete
     .text       start:0x020a0648 end:0x020a065c
 
@@ -12968,11 +12968,11 @@ src/main/func_0209e9d0.c:
     complete
     .text       start:0x0209e9d0 end:0x0209ea18
 
-src/main/func_020a065c.c:
+src/main/MapCursor_DisableGlobal.c:
     complete
     .text       start:0x020a065c end:0x020a0670
 
-src/main/func_020a0670.c:
+src/main/MapCursor_SetSuspended.c:
     complete
     .text       start:0x020a0670 end:0x020a06a0
 
@@ -12980,11 +12980,11 @@ src/main/func_0209ea18.c:
     complete
     .text       start:0x0209ea18 end:0x0209ea28
 
-src/main/func_020a06a0.c:
+src/main/MapCursor_GetTilePosition.c:
     complete
     .text       start:0x020a06a0 end:0x020a06e4
 
-src/main/func_020a06e4.c:
+src/main/MapCursor_SetTilePosition.c:
     complete
     .text       start:0x020a06e4 end:0x020a0708
 
@@ -12992,11 +12992,11 @@ src/main/func_0209ea28.c:
     complete
     .text       start:0x0209ea28 end:0x0209ea38
 
-src/main/func_020a0708.c:
+src/main/MapCursor_GetScreenPosition.c:
     complete
     .text       start:0x020a0708 end:0x020a0788
 
-src/main/func_020a0788.c:
+src/main/MapCursor_GetMode.c:
     complete
     .text       start:0x020a0788 end:0x020a0798
 
@@ -13008,7 +13008,7 @@ src/main/func_020a0798.c:
     complete
     .text       start:0x020a0798 end:0x020a07cc
 
-src/main/func_020a07cc.c:
+src/main/MapCursor_InitForCurrentMap.c:
     complete
     .text       start:0x020a07cc end:0x020a07e0
 
@@ -13016,11 +13016,11 @@ src/main/func_0209ea40.c:
     complete
     .text       start:0x0209ea40 end:0x0209ea50
 
-src/main/func_020a07e0.c:
+src/main/MapCursor_SetWrapEnabled.c:
     complete
     .text       start:0x020a07e0 end:0x020a07f0
 
-src/main/func_020a07f0.c:
+src/main/MapCursor_SetMoveCallback.c:
     complete
     .text       start:0x020a07f0 end:0x020a0800
 
@@ -13312,15 +13312,15 @@ src/main/EventScript_OpSelectUnitFacing.c:
     complete
     .text       start:0x0209e540 end:0x0209e65c
 
-src/main/func_020a23b8.c:
+src/main/TextureHeap_Alloc.c:
     complete
     .text       start:0x020a23b8 end:0x020a2458
 
-src/main/func_020a2458.c:
+src/main/TextureHeap_AllocExactFit.c:
     complete
     .text       start:0x020a2458 end:0x020a24f8
 
-src/main/func_020a2398.c:
+src/main/TextureHeap_ResetDescriptor.c:
     complete
     .text       start:0x020a2398 end:0x020a23b8
 
@@ -13336,35 +13336,35 @@ src/main/GraphicsHeap_Shutdown.c:
     complete
     .text       start:0x020a152c end:0x020a1670
 
-src/main/func_020a24f8.c:
+src/main/TextureHeap_Free.c:
     complete
     .text       start:0x020a24f8 end:0x020a256c
 
-src/main/func_020a256c.c:
+src/main/TextureHeap_FreeAll.c:
     complete
     .text       start:0x020a256c end:0x020a25c4
 
-src/main/func_020a25c8.c:
+src/main/PaletteHeap_ResetDescriptor.c:
     complete
     .text       start:0x020a25c8 end:0x020a25e8
 
-src/main/func_020a25e8.c:
+src/main/PaletteHeap_Alloc.c:
     complete
     .text       start:0x020a25e8 end:0x020a2690
 
-src/main/func_020a2690.c:
+src/main/PaletteHeap_AllocExactFit.c:
     complete
     .text       start:0x020a2690 end:0x020a2738
 
-src/main/func_020a2738.c:
+src/main/PaletteHeap_Free.c:
     complete
     .text       start:0x020a2738 end:0x020a27ac
 
-src/main/func_020a27ac.c:
+src/main/PaletteHeap_FreeAll.c:
     complete
     .text       start:0x020a27ac end:0x020a2804
 
-src/main/func_020a2804.c:
+src/main/PaletteHeap_GetMappedAddress.c:
     complete
     .text       start:0x020a2804 end:0x020a2824
 
@@ -16630,15 +16630,15 @@ src/main/func_020d6b50.c:
     complete
     .text       start:0x020d6b50 end:0x020d6c9c
 
-src/main/func_020d77c0.c:
+src/main/BattleScript_CompareUnitsAroundCenter.c:
     complete
     .text       start:0x020d77c0 end:0x020d78c0
 
-src/main/func_020d76f0.c:
+src/main/BattleScript_GetUnitListMeanProjectedPosition.c:
     complete
     .text       start:0x020d76f0 end:0x020d7770
 
-src/main/func_020d7770.c:
+src/main/BattleScript_GetUnitSortQuadrant.c:
     complete
     .text       start:0x020d7770 end:0x020d77c0
 
@@ -16994,19 +16994,19 @@ src/main/func_020df94c.c:
     complete
     .text       start:0x020df94c end:0x020df968
 
-src/main/func_020d98a8.c:
+src/main/BattleScriptNative_SetMapCursorTilePosition.c:
     complete
     .text       start:0x020d98a8 end:0x020d98e4
 
-src/main/func_020d98e4.c:
+src/main/BattleScriptNative_CreateFilteredUnitList.c:
     complete
     .text       start:0x020d98e4 end:0x020d994c
 
-src/main/func_020d994c.c:
+src/main/BattleScriptNative_DestroyUnitList.c:
     complete
     .text       start:0x020d994c end:0x020d9974
 
-src/main/func_020d9974.c:
+src/main/BattleScript_CompareUnitPresence.c:
     complete
     .text       start:0x020d9974 end:0x020d99a8
 
@@ -17146,7 +17146,7 @@ src/main/func_020e0834.c:
     complete
     .text       start:0x020e0834 end:0x020e086c
 
-src/main/func_020d9ba0.c:
+src/main/BattleScriptNative_MoveCameraToUnitList.c:
     complete
     .text       start:0x020d9ba0 end:0x020d9c30
 
@@ -22270,7 +22270,7 @@ src/main/func_02097344.c:
     complete
     .text       start:0x02097344 end:0x02097464
 
-src/main/func_020123e0.c:
+src/main/MslPrintf_FormatLong.c:
     complete
     .text       start:0x020123e0 end:0x0201262c
 
@@ -22678,7 +22678,7 @@ src/main/func_02026ee0.c:
     complete
     .text       start:0x02026ee0 end:0x02026f94
 
-src/main/func_02017798.c:
+src/main/MslDecimal_ConvertDoubleDigits.c:
     complete
     .text       start:0x02017798 end:0x02017918
 
@@ -23010,7 +23010,7 @@ src/main/ItemIcon_StartTextureRead.c:
     complete
     .text       start:0x020a506c end:0x020a512c
 
-src/main/func_020d9b5c.c:
+src/main/BattleScriptNative_GetUnitFromList.c:
     complete
     .text       start:0x020d9b5c end:0x020d9ba0
 
@@ -23534,7 +23534,7 @@ src/main/ItemIconRenderer_DrawInstance.c:
     complete
     .text       start:0x021038b8 end:0x02103b04
 
-src/main/func_020a0a68.c:
+src/main/MapCursor_DrawTexture.c:
     complete
     .text       start:0x020a0a68 end:0x020a0c28
 
@@ -23634,14 +23634,14 @@ src/main/func_02108e84.c:
     complete
     .text       start:0x02108e84 end:0x0210a230
 
-src/main/func_0201524c.c:
+src/main/__ieee754_pow.c:
     complete
     .text       start:0x0201524c end:0x020163d4
 src/main/func_0202dd74.c:
     complete
     .text       start:0x0202dd74 end:0x0202e8c8
 
-src/main/func_0201149c.c:
+src/main/StdFormat_FormatVaList.c:
     complete
     .text       start:0x0201149c end:0x02011d18
 
@@ -23805,7 +23805,7 @@ src/main/MslDecimal_MultiplySignificands.c:
     complete
     .text       start:0x020171f4 end:0x02017378
 
-src/main/func_0201368c.c:
+src/main/MslPrintf_FormatOutput.c:
     complete
     .text       start:0x0201368c end:0x02013eb0
 
@@ -23929,7 +23929,7 @@ src/main/func_02060588.c:
     complete
     .text       start:0x02060588 end:0x020607ac
 
-src/main/func_020d75b0.c:
+src/main/BattleScript_CollectFilteredUnits.c:
     complete
     .text       start:0x020d75b0 end:0x020d76f0
 
@@ -24097,7 +24097,7 @@ src/main/func_0201fa3c.c:
     complete
     .text       start:0x0201fa3c end:0x0201fc38
 
-src/main/func_020a0024.c:
+src/main/MapCursor_HandleTileInput.c:
     complete
     .text       start:0x020a0024 end:0x020a0534
 src/main/func_020de878.c:
@@ -24127,11 +24127,11 @@ src/main/AutoloadCallback.c:
     complete
     .text       start:0x02000aac end:0x02000ab0
 
-src/main/func_02000b98.c:
+src/main/NitroStartUp.c:
     complete
     .text       start:0x02000b98 end:0x02000b9c
 
-src/main/func_02000b9c.c:
+src/main/OSi_ReferSymbol.c:
     complete
     .text       start:0x02000b9c end:0x02000ba0
 
@@ -24143,7 +24143,7 @@ src/main/OS_IrqDummy.c:
     complete
     .text       start:0x020064d0 end:0x020064d4
 
-src/main/func_0201a688.c:
+src/main/_fp_init.c:
     complete
     .text       start:0x0201a688 end:0x0201a68c
 
@@ -24471,15 +24471,15 @@ src/main/INITi_CpuClear32.s:
     complete
     .text       start:0x02000954 end:0x02000970
 
-src/main/func_02000970.s:
+src/main/MIi_UncompressBackward.s:
     complete
     .text       start:0x02000970 end:0x02000a1c
 
-src/main/func_02000a1c.s:
+src/main/Crt_LoadAutoloadSections.s:
     complete
     .text       start:0x02000a1c end:0x02000aac
 
-src/main/func_02000ab0.s:
+src/main/Crt_InitArm9Memory.s:
     complete
     .text       start:0x02000ab0 end:0x02000b98
 
@@ -24807,7 +24807,7 @@ src/main/_dflt.s:
     complete
     .text       start:0x02017ff8 end:0x02018038
 
-src/main/func_02018038.s:
+src/main/_dfltu.s:
     complete
     .text       start:0x02018038 end:0x02018074
 
@@ -24815,7 +24815,7 @@ src/main/_dmul.s:
     complete
     .text       start:0x02018074 end:0x020183d8
 
-src/main/func_020183d8.s:
+src/main/_dsqrt.s:
     complete
     .text       start:0x020183d8 end:0x02018574
 
@@ -24899,7 +24899,7 @@ src/main/_fmul.s:
     complete
     .text       start:0x020195ec end:0x020197cc
 
-src/main/func_020197cc.s:
+src/main/_fsqrt.s:
     complete
     .text       start:0x020197cc end:0x020198b0
 
@@ -24907,7 +24907,7 @@ src/main/_fsub.s:
     complete
     .text       start:0x020198bc end:0x02019b34
 
-src/main/func_02019b34.s:
+src/main/_ll_mod.s:
     complete
     .text       start:0x02019b34 end:0x02019cf4
 

@@ -3,7 +3,7 @@ typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; } P;
 typedef struct { P *f0; u8 pad4[0x38 - 4]; void (*f38)(u32); u32 f3c; u32 f40; u32 o44[0x30]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; u8 pad118[8]; u32 f120; } G;
 extern G data_02120b20;
 extern struct { u32 f0; u32 f4; } gOsThreadInfo;
-extern void func_02000b9c(u32);
+extern void OSi_ReferSymbol(u32);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_Terminate(void);
@@ -19,7 +19,7 @@ BOOL CARD_IdentifyBackup(u32 a) {
     u32 s2;
     u32 arg;
     void (*cb)(u32);
-    func_02000b9c(0x02000bc4);
+    OSi_ReferSymbol(0x02000bc4);
     if (a == 0) {
         OS_Terminate();
     }

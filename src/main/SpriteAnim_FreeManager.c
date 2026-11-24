@@ -2,8 +2,8 @@
 
 extern void SpriteAnim_Release(void *p, void *n);
 extern void Mem_Free(void *p);
-extern void func_020a27ac(void);
-extern void func_020a256c(void);
+extern void PaletteHeap_FreeAll(void);
+extern void TextureHeap_FreeAll(void);
 
 typedef struct {
     u8 pad[0x5fa0];
@@ -33,8 +33,8 @@ c:
     g->fac = 0;
     g->fb0 = 0;
     if ((g->fa8 & 4) == 0) {
-        func_020a27ac();
-        func_020a256c();
+        PaletteHeap_FreeAll();
+        TextureHeap_FreeAll();
     }
     return r;
 }

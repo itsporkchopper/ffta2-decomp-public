@@ -5,16 +5,16 @@ extern s32 func_0209235c(s16, s16);
 extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s16, s16, s16);
 extern void Battle_StartThreePointCameraMove(s32, s32, s32);
 extern void Battle_StartFourPointCameraMove(s32, s32, s32);
-s32 BattleScriptNative_MoveCameraToWorldPosition(void *s)
+s32 BattleScriptNative_MoveCameraToWorldPosition(void *vm)
 {
-    s32 a, b, c, d, e;
-    s16 x, y, z;
-    ScriptVm_ReadArguments(s, data_0211dcd8, &a, &b, &c, &d, &e);
-    if (b < 0) b = func_0209235c(a, c);
-    Map_ProjectWorldPosition(&x, &y, &z, a, b, c);
-    switch (e) {
-    case 0: Battle_StartThreePointCameraMove(x - 0x80, y - 0x78, d); break;
-    case 1: Battle_StartFourPointCameraMove(x - 0x80, y - 0x78, d); break;
+    s32 worldX, worldHeight, worldZ, stepCount, curveMode;
+    s16 projectedX, projectedY, projectedZ;
+    ScriptVm_ReadArguments(vm, data_0211dcd8, &worldX, &worldHeight, &worldZ, &stepCount, &curveMode);
+    if (worldHeight < 0) worldHeight = func_0209235c(worldX, worldZ);
+    Map_ProjectWorldPosition(&projectedX, &projectedY, &projectedZ, worldX, worldHeight, worldZ);
+    switch (curveMode) {
+    case 0: Battle_StartThreePointCameraMove(projectedX - 0x80, projectedY - 0x78, stepCount); break;
+    case 1: Battle_StartFourPointCameraMove(projectedX - 0x80, projectedY - 0x78, stepCount); break;
     }
     return 2;
 }

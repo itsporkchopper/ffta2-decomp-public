@@ -80,7 +80,7 @@ extern void MI_Copy64B(u32, void *);
 extern u32 Scene_GetCurrentId(void);
 extern u32 DualScreen3D_IsEnabled(void);
 extern void Map_GetViewPosition(s16 *, s16 *);
-extern double func_02018038(u32);
+extern double _dfltu(u32);
 extern s32 _dneq(double, double);
 extern void G3_MultMtx44(void *);
 extern void G3_LoadMtx44(u32);
@@ -122,7 +122,7 @@ void func_ov000_01ffcab4(Src *p, u32 a1, u16 *a2, u32 a3, s32 *a4, u32 a5, u32 a
                 r4->f48 = (s32)((u32)r4->f48 + (u32)(((y + 0x60) * 0x1000) / 100));
             } else {
                 s32 v = r4->f4c;
-                if (func_02018038(v) != 81920.0) {
+                if (_dfltu(v) != 81920.0) {
                     r4->f4c = (s32)((u32)v + 0xcccc);
                 }
             }

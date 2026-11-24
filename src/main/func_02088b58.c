@@ -25,7 +25,7 @@ extern void SystemData_FreeTable(s32);
 extern s32 func_0206f084(void);
 extern void func_020891c4(void);
 extern void func_0206f810(void);
-extern void func_020a065c(void);
+extern void MapCursor_DisableGlobal(void);
 extern void Map_ReleaseContext(void);
 extern void Sound_UnloadCommonBanks(s32);
 extern void Sound_RequestCommonBanks(s32);
@@ -104,7 +104,7 @@ s32 func_02088b58(void)
                 func_02020070(0x800);
                 func_020891c4();
                 func_0206f810();
-                func_020a065c();
+                MapCursor_DisableGlobal();
                 Map_ReleaseContext();
                 Sound_UnloadCommonBanks(10);
                 Sound_RequestCommonBanks(4);

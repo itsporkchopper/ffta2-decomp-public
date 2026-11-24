@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern u32 func_020a0788(void);
+extern u32 MapCursor_GetMode(void);
 extern void func_0207244c(u8 *a);
 extern u32 UnitActor_FindUnitAtTile(u8 *a, u8 b, u8 c);
 extern void func_02090640(void);
 extern void func_020727a0(u32 a, u32 b, u32 c);
-extern void func_020a06e4(u8 a, u8 b);
+extern void MapCursor_SetTilePosition(u8 a, u8 b);
 extern void Battle_SetUnitSelectionEnabled(u32 a);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
@@ -44,14 +44,14 @@ u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u8 m, u8 n)
     s32 cnt;
     T *t;
 
-    tk = func_020a0788();
+    tk = MapCursor_GetMode();
     func_0207244c(b + 0x1b8 + 0x9c00);
     r6 = UnitActor_FindUnitAtTile(b + 0x1b8 + 0x9c00, m, n);
     if (r6 == 0) return 0;
     for (;;) {
         func_02090640();
         func_020727a0(c, (u16)*d, 4);
-        func_020a06e4(m, n);
+        MapCursor_SetTilePosition(m, n);
         Battle_SetUnitSelectionEnabled(0);
         UnitActor_GetRenderPositionByUnit(r6, pos);
         Battle_StartFourPointCameraMove(pos[0] - 0x80, pos[1] - 0x78, 0x10);

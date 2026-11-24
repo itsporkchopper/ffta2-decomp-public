@@ -1,53 +1,53 @@
 #include "types.h"
-typedef struct { float a, b, c, d; } F4;
+typedef struct { float x, y, z, w; } F4;
 typedef struct {
-    F4 p0;
-    F4 p1;
-    F4 p2;
-    F4 s;
-    float f40, f44, f48;
+    F4 startPoint;
+    F4 firstIntermediate;
+    F4 secondIntermediate;
+    F4 destinationPoint;
+    float parameter, curveEnd, parameterStep;
 } O;
 extern void Map_GetViewPosition(s16 *x, s16 *y);
 extern s32 abs(s32 x);
-void CameraCurve_InitFourPointMove(O *o, s32 a, s32 b, s32 c) {
-    s16 x, y;
-    s32 sy, sx;
-    s32 d1, d2, m;
-    Map_GetViewPosition(&x, &y);
-    sx = x;
-    o->p0.a = (float)sx;
-    sy = y;
-    o->p0.b = (float)sy;
-    o->p0.c = 0.0f;
-    o->p0.a *= 0.1f;
-    o->p0.b *= 0.1f;
-    if (sx == a && b == sy) {
-        o->p1 = o->p0;
-        o->f44 = 1.0f;
-        o->f40 = 1.0f;
+void CameraCurve_InitFourPointMove(O *curve, s32 destinationViewX, s32 destinationViewY, s32 stepCount) {
+    s16 viewX, viewY;
+    s32 startViewY, startViewX;
+    s32 distanceY, distanceX, maxAxisDistance;
+    Map_GetViewPosition(&viewX, &viewY);
+    startViewX = viewX;
+    curve->startPoint.x = (float)startViewX;
+    startViewY = viewY;
+    curve->startPoint.y = (float)startViewY;
+    curve->startPoint.z = 0.0f;
+    curve->startPoint.x *= 0.1f;
+    curve->startPoint.y *= 0.1f;
+    if (startViewX == destinationViewX && destinationViewY == startViewY) {
+        curve->firstIntermediate = curve->startPoint;
+        curve->curveEnd = 1.0f;
+        curve->parameter = 1.0f;
         return;
     }
-    d1 = abs(b - sy);
-    d2 = abs(a - sx);
-    m = d2;
-    if (m < d1) m = d1;
-    if (c > m) {
-        c = m;
-        if (m == 0) c = 1;
+    distanceY = abs(destinationViewY - startViewY);
+    distanceX = abs(destinationViewX - startViewX);
+    maxAxisDistance = distanceX;
+    if (maxAxisDistance < distanceY) maxAxisDistance = distanceY;
+    if (stepCount > maxAxisDistance) {
+        stepCount = maxAxisDistance;
+        if (maxAxisDistance == 0) stepCount = 1;
     }
-    o->s.a = (float)a;
-    o->s.b = (float)b;
-    o->s.c = 0.0f;
-    o->s.a *= 0.1f;
-    o->s.b *= 0.1f;
-    o->p1.a = o->p0.a + 0.2f * (o->s.a - o->p0.a);
-    o->p1.b = o->p0.b + 0.2f * (o->s.b - o->p0.b);
-    o->p1.c = 0.0f;
-    o->p2.a = o->p0.a + 0.8f * (o->s.a - o->p0.a);
-    o->p2.b = o->p0.b + 0.8f * (o->s.b - o->p0.b);
-    o->p2.c = 0.0f;
-    o->f40 = 0.0f;
-    o->f48 = 4.0f / (float)c;
-    o->f48 = o->f48 + (4.0f - o->f48 * (float)c) / 4.0f;
-    o->f44 = 4.0f;
+    curve->destinationPoint.x = (float)destinationViewX;
+    curve->destinationPoint.y = (float)destinationViewY;
+    curve->destinationPoint.z = 0.0f;
+    curve->destinationPoint.x *= 0.1f;
+    curve->destinationPoint.y *= 0.1f;
+    curve->firstIntermediate.x = curve->startPoint.x + 0.2f * (curve->destinationPoint.x - curve->startPoint.x);
+    curve->firstIntermediate.y = curve->startPoint.y + 0.2f * (curve->destinationPoint.y - curve->startPoint.y);
+    curve->firstIntermediate.z = 0.0f;
+    curve->secondIntermediate.x = curve->startPoint.x + 0.8f * (curve->destinationPoint.x - curve->startPoint.x);
+    curve->secondIntermediate.y = curve->startPoint.y + 0.8f * (curve->destinationPoint.y - curve->startPoint.y);
+    curve->secondIntermediate.z = 0.0f;
+    curve->parameter = 0.0f;
+    curve->parameterStep = 4.0f / (float)stepCount;
+    curve->parameterStep = curve->parameterStep + (4.0f - curve->parameterStep * (float)stepCount) / 4.0f;
+    curve->curveEnd = 4.0f;
 }

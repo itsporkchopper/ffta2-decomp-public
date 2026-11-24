@@ -1,7 +1,7 @@
 ; _ll_udiv: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern func_02019b34
-    .extern func_02019f50
+    .extern _ll_mod
+    .extern _u32_div_not_0_f
     .global _ll_udiv
     .type _ll_udiv, @function
     .global _ull_mod
@@ -20,9 +20,9 @@ _ull_mod:
     bx lr
 .L_02019d18:
     orrs r5, r1, r3
-    bne func_02019b34 + 0x84
+    bne _ll_mod + 0x84
     mov r1, r2
-    bl func_02019f50
+    bl _u32_div_not_0_f
     cmp r4, #0x0
     movne r0, r1
     mov r1, #0x0

@@ -8,8 +8,8 @@ extern void DropItemRenderer_DrawTask(void);
 extern Q *File_ReadWithAllocator(void *, s32 *, void *, void *);
 extern s32 SpriteFrame_GetRuntimeSize(void);
 extern s32 Mem_AllocHeap5(void);
-extern s32 func_020a23b8(s32);
-extern s32 func_020a25e8(s32);
+extern s32 TextureHeap_Alloc(s32);
+extern s32 PaletteHeap_Alloc(s32);
 extern void SpriteFrame_InitRuntime(s32, Q *, s32, s32);
 extern s32 SpriteFrame_QueueTextureUpload(Q *, s32);
 extern s32 GraphicsTransferQueue_ContainsTransfer(s32, s32);
@@ -34,8 +34,8 @@ void DropItemRenderer_LoadTask(A *a)
     }
     SpriteFrame_GetRuntimeSize();
     h = Mem_AllocHeap5();
-    x = func_020a23b8(q->f2 << 4);
-    y = func_020a25e8(q->f6 << 4);
+    x = TextureHeap_Alloc(q->f2 << 4);
+    y = PaletteHeap_Alloc(q->f6 << 4);
     SpriteFrame_InitRuntime(h, q, x, y);
     goto c1;
 b1: a->fc(1);

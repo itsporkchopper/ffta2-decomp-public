@@ -23,8 +23,8 @@ extern void func_02106c94(void);
 extern void func_020f87d0(void);
 extern void func_02106558(void);
 extern void func_020574dc(void);
-extern void func_020a0534(void);
-extern void func_020a0648(void);
+extern void MapCursor_UpdateTask(void);
+extern void MapCursor_DrawGlobal(void);
 
 void func_02088ebc(s32 m)
 {
@@ -69,8 +69,8 @@ void func_02088ebc(s32 m)
         return;
     case 8:
     default:
-        g->p[15] = Task_Create(6, func_020a0534, 0, 0xac);
-        g->p[16] = Task_Create(6, func_020a0648, 0, 0xb6);
+        g->p[15] = Task_Create(6, MapCursor_UpdateTask, 0, 0xac);
+        g->p[16] = Task_Create(6, MapCursor_DrawGlobal, 0, 0xb6);
         return;
     }
 }

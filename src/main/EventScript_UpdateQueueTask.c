@@ -4,7 +4,7 @@ typedef struct { u32 f0; } G;
 typedef struct { u8 pad[0x36]; u8 f36; } D;
 extern G *gEventScriptManagerControl;
 extern D gEventScriptState;
-extern void func_020a0670(s32);
+extern void MapCursor_SetSuspended(s32);
 extern s32 EventScript_PeekQueuedScript();
 extern void func_02091044();
 extern void EventScript_InitManager();
@@ -33,7 +33,7 @@ void EventScript_UpdateQueueTask(S *s)
     switch (s->st) {
     case 0:
         if (gEventScriptState.f36 != 1) return;
-        func_020a0670(1);
+        MapCursor_SetSuspended(1);
         gEventScriptState.f36 = 2;
         s->st = 1;
         if (EventScript_PeekQueuedScript() != -1) return;
@@ -98,15 +98,15 @@ void EventScript_UpdateQueueTask(S *s)
             switch (r5) {
             case 2:
                 func_020894d8(r5);
-                func_020a0670(0);
+                MapCursor_SetSuspended(0);
                 if (func_020917ec() != 0) {
-                    func_020a0670(1);
+                    MapCursor_SetSuspended(1);
                     func_020894b8(7);
                     func_020894d8((u16)(r5 | 0x8000));
                 }
                 break;
             case 3: case 4: case 5: case 6: case 8: case 9: case 10:
-                func_020a0670(1);
+                MapCursor_SetSuspended(1);
                 func_020894b8(6);
                 func_020894d8(r5);
                 break;

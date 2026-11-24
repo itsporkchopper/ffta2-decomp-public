@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_020a0788(void);
+extern u32 MapCursor_GetMode(void);
 extern void AbilityData_GetRecord(u32 a);
 extern void func_020727a0(u32 a, u32 b, u32 c);
 extern void Battle_SetUnitSelectionEnabled(u32 a);
@@ -27,7 +27,7 @@ u32 func_0207413c(O *out, u8 *b, u32 c, P *d, u32 *e, S *src, u8 f, u8 g, u32 h)
     u32 buf[4];
     u32 flag;
 
-    tk = func_020a0788();
+    tk = MapCursor_GetMode();
     AbilityData_GetRecord((u16)*e);
     *(u32 *)(b + 0xc930) &= ~1;
     flag = ((W *)(b + 0xc000))->f930 != 0;

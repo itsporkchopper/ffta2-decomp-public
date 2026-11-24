@@ -21,9 +21,9 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-extern s32 func_02013f88(void);
+extern s32 rand(void);
 
 s32 Rand_NextModulo(s32 a)
 {
-    return func_02013f88() % a;
+    return rand() % a;
 }

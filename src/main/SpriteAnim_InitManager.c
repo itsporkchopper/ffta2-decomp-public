@@ -7,18 +7,18 @@ typedef struct {
 } C;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 RangePool_Create(s32 a, s32 b, s32 c, u32 d);
-extern void func_0203da34(void);
-extern void func_0203da58(void);
-extern void func_020a24f8(void);
-extern void func_020a2738(void);
+extern void TextureHeap_AllocPreferExactFit(void);
+extern void PaletteHeap_AllocPreferExactFit(void);
+extern void TextureHeap_Free(void);
+extern void PaletteHeap_Free(void);
 void SpriteAnim_InitManager(C *manager, B *cache)
 {
     MI_CpuFill8(manager, 0, 0x5fcc);
     manager->resourceCache = cache;
     manager->texturePool = RangePool_Create(0, 0x1000, 8, cache->allocPrimaryBuffer);
     manager->palettePool = RangePool_Create(0, 0x1000, 8, cache->allocPrimaryBuffer);
-    manager->allocTexture = (void *)func_0203da34;
-    manager->allocPalette = (void *)func_0203da58;
-    manager->freeTexture = (void *)func_020a24f8;
-    manager->freePalette = (void *)func_020a2738;
+    manager->allocTexture = (void *)TextureHeap_AllocPreferExactFit;
+    manager->allocPalette = (void *)PaletteHeap_AllocPreferExactFit;
+    manager->freeTexture = (void *)TextureHeap_Free;
+    manager->freePalette = (void *)PaletteHeap_Free;
 }

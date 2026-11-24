@@ -10,7 +10,7 @@ extern u32 func_020456c8(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern void func_020473b0(s16 *o, u32 a, u32 b, u32 c, u8 d);
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
-extern u32 func_020a0788(void);
+extern u32 MapCursor_GetMode(void);
 extern void func_020727a0(u32 a, u32 b, u32 c);
 extern s32 Battle_GetCameraMoveState(void);
 
@@ -44,7 +44,7 @@ u32 func_02073f44(u32 a, u8 *b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, 
             UnitActor_GetRenderPositionByUnit(c, pos);
             Battle_StartFourPointCameraMove(pos[0] - 0x80, pos[1] - 0x78, 0x10);
         }
-        tk = func_020a0788();
+        tk = MapCursor_GetMode();
         func_020727a0(k, (u16)*e, 0);
         goto cond;
 body:

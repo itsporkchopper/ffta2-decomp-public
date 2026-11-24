@@ -18,15 +18,15 @@ extern void *data_0212f280;
 extern void func_02088ebc(s32);
 extern s32 Map_IsInitialized(void);
 extern void func_020a0798(s32);
-extern void func_020a0670(s32);
-extern void func_020a07e0(s32);
+extern void MapCursor_SetSuspended(s32);
+extern void MapCursor_SetWrapEnabled(s32);
 extern s32 func_0208ac10(void);
 extern void func_0208fa14(s32);
 extern void func_0208f0f0(s32);
 extern s32 Map_IsLoaded(void);
 extern void func_02090234(s32, s32, s32);
 extern void func_0208fb68(s32, s32);
-extern void func_020a07cc(void);
+extern void MapCursor_InitForCurrentMap(void);
 extern s32 ResourceHeap_Alloc(s32, s32);
 extern void Sound_RequestCommonBanks(s32);
 extern void ItemIcon_StartPaletteLoad(s32);
@@ -63,7 +63,7 @@ extern void SndPlayer_UnloadArchive(void *);
 extern s32 FileEntry_AreAllDone(void);
 extern void func_ov011_02143b4c(void);
 extern void func_020891c4(void);
-extern void func_020a065c(void);
+extern void MapCursor_DisableGlobal(void);
 extern void Map_ReleaseContext(void);
 extern void Sound_UnloadCommonBanks(s32);
 extern void func_ov011_02142e90(void);
@@ -83,8 +83,8 @@ s32 func_ov011_02143350(void) {
         {
             s32 v = 0x1772;
             func_020a0798(0);
-            func_020a0670(1);
-            func_020a07e0(1);
+            MapCursor_SetSuspended(1);
+            MapCursor_SetWrapEnabled(1);
             if (func_0208ac10() == 1) v = 0x1772;
             func_0208fa14(1);
             func_0208f0f0(v);
@@ -98,7 +98,7 @@ s32 func_ov011_02143350(void) {
             func_0208fb68(5, 0);
             func_0208fb68(1, 0);
         }
-        func_020a07cc();
+        MapCursor_InitForCurrentMap();
         data_ov011_02143ca8.h0 = 9;
         break;
     case 9:
@@ -179,8 +179,8 @@ s32 func_ov011_02143350(void) {
             g->w1c = 0;
         }
         func_020a0798(0);
-        func_020a0670(1);
-        func_020a07e0(0);
+        MapCursor_SetSuspended(1);
+        MapCursor_SetWrapEnabled(0);
         data_ov011_02143ca8.h0 = 6;
         break;
     case 6:
@@ -207,7 +207,7 @@ s32 func_ov011_02143350(void) {
         if (FileEntry_AreAllDone() == 0) break;
         func_ov011_02143b4c();
         func_020891c4();
-        func_020a065c();
+        MapCursor_DisableGlobal();
         Map_ReleaseContext();
         Sound_UnloadCommonBanks(8);
         data_ov011_02143ca8.h0 = 0x10;
