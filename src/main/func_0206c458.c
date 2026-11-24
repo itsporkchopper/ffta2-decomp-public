@@ -13,7 +13,7 @@ typedef struct {
     u8 pad4[0x38 - 0x14];
 } T;
 extern const char data_0211c6b4[];
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void MI_CpuFill8(void *, u32, u32);
 extern G *Battle_GetContext(void);
 extern u8 *Unit_GetProperty(s32, s32);
@@ -38,7 +38,7 @@ s32 func_0206c458(void *s)
     u8 *h;
     s32 x, y;
     MI_CpuFill8(&t, 0, 0x38);
-    func_01ff9218(s, data_0211c6b4, &v24, &v18, &v14, &v20, &v1c, &v10);
+    ScriptVm_ReadArguments(s, data_0211c6b4, &v24, &v18, &v14, &v20, &v1c, &v10);
     t.a = v18;
     t.b = v14;
     t.c = v1c;

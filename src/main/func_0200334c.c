@@ -4,7 +4,7 @@ typedef struct { s32 f0; s32 chan; } G;
 
 extern G gGxDisplayState;
 extern u16 gGxSavedDisplayMode[];
-extern void func_02003630(void);
+extern void GX_InitGXState(void);
 extern s32 OS_GetLockID(void);
 extern void OS_Terminate(void);
 extern void MI_DmaFill32(s32, u32, u32, u32);
@@ -17,7 +17,7 @@ void func_0200334c(void)
     *(volatile u16 *)0x04000304 |= 0x8000;
     *(volatile u16 *)0x04000304 = (*(volatile u16 *)0x04000304 & 0xfffffdf1) | 0xe | 0x200;
     *(volatile u16 *)0x04000304 |= 1;
-    func_02003630();
+    GX_InitGXState();
     if (gGxSavedDisplayMode[1] == 0) {
         do {
             r = OS_GetLockID();

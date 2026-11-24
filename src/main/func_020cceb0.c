@@ -247,7 +247,7 @@ extern const char data_0211db5c[];
 extern const char data_0211db64[];
 extern const char data_0211db68[];
 extern const char data_0211db70[];
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 func_020428e0();
 extern s32 func_02042924();
 extern s32 func_02048e20();
@@ -300,7 +300,7 @@ s32 func_020cceb0(S *s, u32 op)
     struct { s32 l_c8, l_cc, l_d0, l_d4, l_d8; s32 bufw[3]; s32 bufx[3]; } G;
     switch (op) {
     case 0x600: {
-        func_01ff9218(s, data_0211d6ec, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d6ec, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 9);
         return 2;
     }
@@ -309,42 +309,42 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x602: {
-        func_01ff9218(s, data_0211d6f0, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d6f0, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 4);
         return 2;
     }
     case 0x603: {
-        func_01ff9218(s, data_0211d6f4, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d6f4, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 5);
         return 2;
     }
     case 0x604: {
-        func_01ff9218(s, data_0211d6f8, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d6f8, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 6);
         return 2;
     }
     case 0x605: {
-        func_01ff9218(s, data_0211d6fc, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d6fc, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 10);
         return 2;
     }
     case 0x606: {
-        func_01ff9218(s, data_0211d700, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d700, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 11);
         return 2;
     }
     case 0x607: {
-        func_01ff9218(s, data_0211d704, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d704, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 14);
         return 2;
     }
     case 0x608: {
-        func_01ff9218(s, data_0211d708, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d708, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 15);
         return 2;
     }
     case 0x609: {
-        func_01ff9218(s, data_0211d70c, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d70c, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 16);
         return 2;
     }
@@ -353,117 +353,117 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x60c: {
-        func_01ff9218(s, data_0211d710, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d710, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 20);
         return 2;
     }
     case 0x60d: {
-        func_01ff9218(s, data_0211d714, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d714, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 21);
         return 2;
     }
     case 0x60e: {
-        func_01ff9218(s, data_0211d718, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d718, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 22);
         return 2;
     }
     case 0x60f: {
-        func_01ff9218(s, data_0211d71c, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d71c, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 23);
         return 2;
     }
     case 0x610: {
-        func_01ff9218(s, data_0211d720, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d720, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 24);
         return 2;
     }
     case 0x611: {
-        func_01ff9218(s, data_0211d724, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d724, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 25);
         return 2;
     }
     case 0x612: {
-        func_01ff9218(s, data_0211d728, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d728, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 26);
         return 2;
     }
     case 0x613: {
-        func_01ff9218(s, data_0211d72c, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d72c, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 27);
         return 2;
     }
     case 0x614: {
-        func_01ff9218(s, data_0211d730, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d730, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 28);
         return 2;
     }
     case 0x615: {
-        func_01ff9218(s, data_0211d734, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d734, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 29);
         return 2;
     }
     case 0x616: {
-        func_01ff9218(s, data_0211d738, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d738, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 30);
         return 2;
     }
     case 0x617: {
-        func_01ff9218(s, data_0211d73c, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d73c, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 31);
         return 2;
     }
     case 0x618: {
-        func_01ff9218(s, data_0211d740, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d740, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 32);
         return 2;
     }
     case 0x619: {
-        func_01ff9218(s, data_0211d744, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d744, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 33);
         return 2;
     }
     case 0x61a: {
-        func_01ff9218(s, data_0211d748, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d748, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 34);
         return 2;
     }
     case 0x61b: {
-        func_01ff9218(s, data_0211d74c, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d74c, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 35);
         return 2;
     }
     case 0x61c: {
-        func_01ff9218(s, data_0211d750, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d750, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 36);
         return 2;
     }
     case 0x61d: {
-        func_01ff9218(s, data_0211d754, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d754, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 8);
         return 2;
     }
     case 0x61e: {
         s32 l_c4;
         s32 l_c0;
-        func_01ff9218(s, data_0211d758, &l_c4, &l_c0);
+        ScriptVm_ReadArguments(s, data_0211d758, &l_c4, &l_c0);
         s->f208 = ((s16 *)Unit_GetProperty(l_c4, 37))[l_c0];
         return 2;
     }
     case 0x61f: {
-        func_01ff9218(s, data_0211d760, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d760, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 2);
         return 2;
     }
     case 0x620: {
         s32 l_bc;
         s32 l_b8;
-        func_01ff9218(s, data_0211d764, &l_bc, &l_b8);
+        ScriptVm_ReadArguments(s, data_0211d764, &l_bc, &l_b8);
         s->f208 = Unit_TestFlagSafe(l_bc, l_b8);
         return 2;
     }
     case 0x630: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d76c, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d76c, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0xc) = G.l_d0;
         return 2;
     }
@@ -473,49 +473,49 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x632: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d774, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d774, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x5) = G.l_d0;
         return 2;
     }
     case 0x633: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d77c, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d77c, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x7) = G.l_d0;
         return 2;
     }
     case 0x634: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d784, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d784, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x6) = G.l_d0;
         return 2;
     }
     case 0x635: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d78c, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d78c, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0xe) = G.l_d0;
         return 2;
     }
     case 0x636: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d794, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d794, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0xf) = G.l_d0;
         return 2;
     }
     case 0x637: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d79c, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d79c, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x1a) = G.l_d0;
         return 2;
     }
     case 0x638: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7a4, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7a4, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x1b) = G.l_d0;
         return 2;
     }
     case 0x639: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7ac, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7ac, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x14) = G.l_d0;
         return 2;
     }
@@ -525,116 +525,116 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x63c: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7b4, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7b4, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x1d) = G.l_d0;
         return 2;
     }
     case 0x63d: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7bc, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7bc, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x1e) = G.l_d0;
         return 2;
     }
     case 0x63e: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7c4, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7c4, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x1f) = G.l_d0;
         return 2;
     }
     case 0x63f: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7cc, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7cc, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x20) = G.l_d0;
         return 2;
     }
     case 0x640: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7d4, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7d4, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x21) = G.l_d0;
         return 2;
     }
     case 0x641: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7dc, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7dc, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x22) = G.l_d0;
         return 2;
     }
     case 0x642: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7e4, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7e4, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x23) = G.l_d0;
         return 2;
     }
     case 0x643: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7ec, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7ec, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x24) = G.l_d0;
         return 2;
     }
     case 0x644: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7f4, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7f4, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)G.l_d8 + 0x25) = G.l_d0;
         return 2;
     }
     case 0x645: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d7fc, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d7fc, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0x34) = G.l_d0;
         return 2;
     }
     case 0x646: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d804, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d804, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0x36) = G.l_d0;
         return 2;
     }
     case 0x647: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d80c, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d80c, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0x38) = G.l_d0;
         return 2;
     }
     case 0x648: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d814, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d814, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0x3a) = G.l_d0;
         return 2;
     }
     case 0x649: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d81c, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d81c, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0x3c) = G.l_d0;
         return 2;
     }
     case 0x64a: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d824, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d824, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0x3e) = G.l_d0;
         return 2;
     }
     case 0x64b: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d82c, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d82c, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0x40) = G.l_d0;
         return 2;
     }
     case 0x64c: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d834, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d834, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0x42) = G.l_d0;
         return 2;
     }
     case 0x64d: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d83c, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d83c, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)G.l_d8 + 0xa) = G.l_d0;
         return 2;
     }
     case 0x64e: {
         s32 l_b4;
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d844, &G.l_d8, &G.l_d0, &l_b4);
+        ScriptVm_ReadArguments(s, data_0211d844, &G.l_d8, &G.l_d0, &l_b4);
         ((u16 *)((u8 *)G.l_d8 + 0x44))[G.l_d0] = l_b4;
         return 2;
     }
@@ -642,7 +642,7 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_b0;
         s32 l_ac;
         s32 l_a8;
-        func_01ff9218(s, data_0211d84c, &G.l_d8, &l_b0, &l_ac, &l_a8);
+        ScriptVm_ReadArguments(s, data_0211d84c, &G.l_d8, &l_b0, &l_ac, &l_a8);
         if (G.l_d8 != 0) {
             s32 o = Unit_GetProperty(G.l_d8, 0x27);
             if (l_ac != 0) {
@@ -660,68 +660,68 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x621: {
-        func_01ff9218(s, data_0211d858, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d858, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 40);
         return 2;
     }
     case 0x622: {
-        func_01ff9218(s, data_0211d85c, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d85c, &G.l_d8);
         s->f208 = Unit_GetProperty(G.l_d8, 41);
         return 2;
     }
     case 0x623: {
-        func_01ff9218(s, data_0211d860, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d860, &G.l_d8);
         s->f208 = ((Unit_GetProperty(G.l_d8, 8) & 0x1) != 0);
         return 2;
     }
     case 0x624: {
-        func_01ff9218(s, data_0211d864, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d864, &G.l_d8);
         s->f208 = ((Unit_GetProperty(G.l_d8, 8) & 0x4) != 0);
         return 2;
     }
     case 0x625: {
-        func_01ff9218(s, data_0211d868, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d868, &G.l_d8);
         s->f208 = !hf(G.l_d8, 1);
         return 2;
     }
     case 0x626: {
-        func_01ff9218(s, data_0211d86c, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d86c, &G.l_d8);
         s->f208 = ((Unit_GetProperty(G.l_d8, 8) & 0x2) != 0);
         return 2;
     }
     case 0x627: {
-        func_01ff9218(s, data_0211d870, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d870, &G.l_d8);
         s->f208 = ((Unit_GetProperty(G.l_d8, 8) & 0x10) != 0);
         return 2;
     }
     case 0x628: {
-        func_01ff9218(s, data_0211d874, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d874, &G.l_d8);
         if (hz(G.l_d8, 6)) s->f208 = 0;
         else s->f208 = (Unit_GetProperty(G.l_d8, 8) & 8) != 0;
         return 2;
     }
     case 0x629: {
-        func_01ff9218(s, data_0211d878, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d878, &G.l_d8);
         s->f208 = Unit_TestFlagSafe(G.l_d8, 1);
         return 2;
     }
     case 0x62a: {
-        func_01ff9218(s, data_0211d87c, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d87c, &G.l_d8);
         s->f208 = ((Unit_GetProperty(G.l_d8, 8) & 0x20) != 0);
         return 2;
     }
     case 0x62b: {
-        func_01ff9218(s, data_0211d880, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d880, &G.l_d8);
         s->f208 = ((Unit_GetProperty(G.l_d8, 8) & 0x200) != 0);
         return 2;
     }
     case 0x62c: {
-        func_01ff9218(s, data_0211d884, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d884, &G.l_d8);
         s->f208 = func_020b51d4(G.l_d8);
         return 2;
     }
     case 0x62d: {
-        func_01ff9218(s, data_0211d888, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d888, &G.l_d8);
         s->f208 = ((Unit_GetProperty(G.l_d8, 8) & 0x400) != 0);
         return 2;
     }
@@ -731,7 +731,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x6b3: {
         s32 a, res, t7, t8;
-        func_01ff9218(s, data_0211d88c, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d88c, &G.l_d8);
         a = G.l_d8;
         t7 = 0;
         res = 1;
@@ -749,7 +749,7 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x6b5: {
-        func_01ff9218(s, data_0211d890, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d890, &G.l_d0);
         s->f208 = 0;
         if ((G.l_d0 & 1) != 0 && (G.l_d0 & 2) != 0) s->f208 = func_020ba3b4(7, 1, 0, 1);
         else if ((G.l_d0 & 1) != 0) s->f208 = func_020ba3b4(5, 1, 0, 1);
@@ -757,153 +757,153 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x660: {
-        func_01ff9218(s, data_0211d894, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d894, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 44);
         return 2;
     }
     case 0x661: {
-        func_01ff9218(s, data_0211d898, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d898, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 45);
         return 2;
     }
     case 0x662: {
         s32 l_a4;
         s32 l_a0;
-        func_01ff9218(s, data_0211d89c, &G.l_d8, &l_a4, &l_a0);
+        ScriptVm_ReadArguments(s, data_0211d89c, &G.l_d8, &l_a4, &l_a0);
         *(s32 *)((u8 *)l_a4 + 0x0) = Unit_GetBattleSlotProperty(G.l_d8, 46);
         *(s32 *)((u8 *)l_a0 + 0x0) = Unit_GetBattleSlotProperty(G.l_d8, 47);
         return 2;
     }
     case 0x663: {
-        func_01ff9218(s, data_0211d8a4, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8a4, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 48);
         return 2;
     }
     case 0x664: {
-        func_01ff9218(s, data_0211d8a8, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8a8, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 49);
         return 2;
     }
     case 0x665: {
-        func_01ff9218(s, data_0211d8ac, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8ac, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 50);
         return 2;
     }
     case 0x666: {
-        func_01ff9218(s, data_0211d8b0, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8b0, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 51);
         return 2;
     }
     case 0x667: {
         s32 r;
-        func_01ff9218(s, data_0211d8b4, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8b4, &G.l_d8);
         r = Unit_GetBattleSlotProperty(G.l_d8, 0x44);
         s->f208 = r;
         if (r != 0) s->f208 = func_020b58a8(r);
         return 2;
     }
     case 0x668: {
-        func_01ff9218(s, data_0211d8b8, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8b8, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 53);
         return 2;
     }
     case 0x669: {
         s32 l_9c;
-        func_01ff9218(s, data_0211d8bc, &G.l_d8, &l_9c);
+        ScriptVm_ReadArguments(s, data_0211d8bc, &G.l_d8, &l_9c);
         s->f208 = ((s32 *)Unit_GetProperty(G.l_d8, 39))[l_9c];
         return 2;
     }
     case 0x66a: {
-        func_01ff9218(s, data_0211d8c4, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8c4, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 56);
         return 2;
     }
     case 0x66b: {
-        func_01ff9218(s, data_0211d8c8, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8c8, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 57);
         return 2;
     }
     case 0x66c: {
-        func_01ff9218(s, data_0211d8cc, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8cc, &G.l_d8);
         s->f208 = func_0205d8b0(G.l_d8);
         return 2;
     }
     case 0x66d: {
-        func_01ff9218(s, data_0211d8d0, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8d0, &G.l_d8);
         s->f208 = func_0205d8d0(G.l_d8);
         return 2;
     }
     case 0x66f: {
-        func_01ff9218(s, data_0211d8d4, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d8d4, &G.l_d8, &G.l_d0);
         s->f208 = ((u8 *)G.l_d0)[Unit_GetBattleSlotProperty(G.l_d8, 65)];
         return 2;
     }
     case 0x670: {
         s32 l_98;
-        func_01ff9218(s, data_0211d8dc, &G.l_d8, &l_98);
+        ScriptVm_ReadArguments(s, data_0211d8dc, &G.l_d8, &l_98);
         s->f208 = ((u8 *)Unit_GetBattleSlotProperty(G.l_d8, 64))[l_98];
         return 2;
     }
     case 0x671: {
-        func_01ff9218(s, data_0211d8e4, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8e4, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 59);
         return 2;
     }
     case 0x672: {
-        func_01ff9218(s, data_0211d8e8, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8e8, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 60);
         return 2;
     }
     case 0x673: {
-        func_01ff9218(s, data_0211d8ec, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8ec, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 61);
         return 2;
     }
     case 0x674: {
-        func_01ff9218(s, data_0211d8f0, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8f0, &G.l_d8);
         s->f208 = Unit_GetBattleSlotProperty(G.l_d8, 62);
         return 2;
     }
     case 0x675: {
-        func_01ff9218(s, data_0211d8f4, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d8f4, &G.l_d8);
         s->f208 = func_0205cac4(G.l_d8);
         return 2;
     }
     case 0x680: {
-        func_01ff9218(s, data_0211d8f8, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d8f8, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x4) = G.l_d0;
         return 2;
     }
     case 0x681: {
-        func_01ff9218(s, data_0211d900, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d900, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x6) = G.l_d0;
         return 2;
     }
     case 0x682: {
         s32 t2;
-        func_01ff9218(s, data_0211d908, &G.l_d8, &G.l_cc, &G.l_c8);
+        ScriptVm_ReadArguments(s, data_0211d908, &G.l_d8, &G.l_cc, &G.l_c8);
         t2 = Unit_GetProperty(G.l_d8, 1);
         *(u8 *)((u8 *)t2 + 0x8) = G.l_cc;
         *(u8 *)((u8 *)t2 + 0x9) = G.l_c8;
         return 2;
     }
     case 0x683: {
-        func_01ff9218(s, data_0211d910, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d910, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0xa) = G.l_d0;
         return 2;
     }
     case 0x684: {
-        func_01ff9218(s, data_0211d918, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d918, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0xb) = G.l_d0;
         return 2;
     }
     case 0x685: {
-        func_01ff9218(s, data_0211d920, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d920, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x12) = G.l_d0;
         return 2;
     }
     case 0x686: {
-        func_01ff9218(s, data_0211d928, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d928, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x10) = G.l_d0;
         return 2;
     }
@@ -912,14 +912,14 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_90;
         u8 *o;
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d930, &l_94, &l_90);
+        ScriptVm_ReadArguments(s, data_0211d930, &l_94, &l_90);
         o = (u8 *)Unit_GetProperty(l_94, 1);
         if (l_90 == 0) o[0x23] = 0;
         else o[0x23] = Unit_GetProperty(l_90, 2);
         return 2;
     }
     case 0x688: {
-        func_01ff9218(s, data_0211d938, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d938, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0xc) = G.l_d0;
         return 2;
     }
@@ -927,23 +927,23 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_8c;
         s32 l_88;
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d940, &G.l_d8, &l_88, &l_8c);
+        ScriptVm_ReadArguments(s, data_0211d940, &G.l_d8, &l_88, &l_8c);
         ((s32 *)((u8 *)G.l_d8 + 0x28))[l_88] = l_8c;
         return 2;
     }
     case 0x68a: {
-        func_01ff9218(s, data_0211d948, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d948, &G.l_d8, &G.l_d0);
         *(s32 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x14) = G.l_d0;
         return 2;
     }
     case 0x68b: {
-        func_01ff9218(s, data_0211d950, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d950, &G.l_d8, &G.l_d0);
         *(u16 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x18) = G.l_d0;
         return 2;
     }
     case 0x68f: {
         s32 l_84;
-        func_01ff9218(s, data_0211d958, &G.l_d8, &G.l_d0, &l_84);
+        ScriptVm_ReadArguments(s, data_0211d958, &G.l_d8, &G.l_d0, &l_84);
         if (!hz(G.l_d8, 6)) {
             if (!hf(G.l_d8, 0x20)) {
                 ((u8 *)G.l_d0)[Unit_GetBattleSlotProperty(G.l_d8, 0x41)] = l_84;
@@ -955,51 +955,51 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_80;
         s32 l_7c;
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d960, &G.l_d8, &l_80, &l_7c);
+        ScriptVm_ReadArguments(s, data_0211d960, &G.l_d8, &l_80, &l_7c);
         ((u8 *)Unit_GetBattleSlotProperty(G.l_d8, 64))[l_80] = l_7c;
         return 2;
     }
     case 0x692: {
-        func_01ff9218(s, data_0211d968, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d968, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x1c) = G.l_d0;
         return 2;
     }
     case 0x693: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d970, &G.l_d8, &G.l_d4);
+        ScriptVm_ReadArguments(s, data_0211d970, &G.l_d8, &G.l_d4);
         func_0205d878(G.l_d8, G.l_d4);
         return 2;
     }
     case 0x694: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d978, &G.l_d8, &G.l_d4);
+        ScriptVm_ReadArguments(s, data_0211d978, &G.l_d8, &G.l_d4);
         func_0205d8f0(G.l_d8, G.l_d4);
         return 2;
     }
     case 0x695: {
-        func_01ff9218(s, data_0211d980, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d980, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x1e) = G.l_d0;
         return 2;
     }
     case 0x696: {
-        func_01ff9218(s, data_0211d988, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d988, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x1f) = G.l_d0;
         return 2;
     }
     case 0x697: {
-        func_01ff9218(s, data_0211d990, &G.l_d8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d990, &G.l_d8, &G.l_d0);
         *(u8 *)((u8 *)Unit_GetProperty(G.l_d8, 1) + 0x20) = G.l_d0;
         return 2;
     }
     case 0x698: {
-        func_01ff9218(s, data_0211d998, &G.l_d8, &G.l_d4);
+        ScriptVm_ReadArguments(s, data_0211d998, &G.l_d8, &G.l_d4);
         func_02094860(Unit_GetProperty(G.l_d8, 1), (Unit_GetProperty(G.l_d4, 2) & 0xff));
         return 2;
     }
     case 0x6a0: {
         s32 l_78;
         s32 *p;
-        func_01ff9218(s, data_0211d9a0, &l_78);
+        ScriptVm_ReadArguments(s, data_0211d9a0, &l_78);
         s->f208 = 0;
         p = *(s32 **)(Battle_GetContext() + 0xc000 + 0x358);
         goto cond;
@@ -1023,7 +1023,7 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_6c;
         s32 l_68;
         s32 l_64;
-        func_01ff9218(s, data_0211d9a4, &G.l_d8, &l_74, &l_70, &l_6c, &l_68, &l_64);
+        ScriptVm_ReadArguments(s, data_0211d9a4, &G.l_d8, &l_74, &l_70, &l_6c, &l_68, &l_64);
         func_02090384(G.bufx, (u8)l_74, (u8)l_70);
         *(s32 *)l_68 = func_020428e0(Unit_GetBattleSlotProperty(G.l_d8, 0x45), G.bufx);
         *(s32 *)l_6c = (l_74 << 5) + 0x10;
@@ -1031,7 +1031,7 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x6a2: {
-        func_01ff9218(s, data_0211d9b4, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d9b4, &G.l_d8);
         s->f208 = Unit_GetNthWeapon(G.l_d8, *(u8 *)((u8 *)(Battle_GetContext() + 0xc000) + 0x937));
         return 2;
     }
@@ -1039,7 +1039,7 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_60;
         s32 l_5c;
         s32 o;
-        func_01ff9218(s, data_0211d9b8, &l_60, &l_5c);
+        ScriptVm_ReadArguments(s, data_0211d9b8, &l_60, &l_5c);
         l_5c = l_5c << 1;
         o = func_020cb4d0(l_60);
         s->f208 = 0;
@@ -1049,58 +1049,58 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x6b4: {
         s32 l_58;
-        func_01ff9218(s, data_0211d9c0, &l_58);
+        ScriptVm_ReadArguments(s, data_0211d9c0, &l_58);
         s->f208 = ((*(u8 *)((u8 *)func_020cb59c(l_58) + 0x6) & 0x80) != 0);
         return 2;
     }
     case 0x6a4: {
         s32 l_54;
-        func_01ff9218(s, data_0211d9c4, &l_54);
+        ScriptVm_ReadArguments(s, data_0211d9c4, &l_54);
         s->f208 = *(u8 *)((u8 *)func_020cb59c(l_54) + 0x7);
         return 2;
     }
     case 0x6a5: {
         s32 l_50;
-        func_01ff9218(s, data_0211d9c8, &G.l_d8, &l_50);
+        ScriptVm_ReadArguments(s, data_0211d9c8, &G.l_d8, &l_50);
         func_020f1644(G.l_d8, ((u32)(l_50 << 16) >> 16));
         return 2;
     }
     case 0x6a6: {
-        func_01ff9218(s, data_0211d9d0, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d9d0, &G.l_d8);
         s->f208 = func_02062f24(G.l_d8);
         return 2;
     }
     case 0x68c: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d9d4, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d9d4, &G.l_d8);
         func_02066b14(G.l_d8);
         return 2;
     }
     case 0x68d: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d9d8, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d9d8, &G.l_d8);
         func_02066b2c(G.l_d8);
         return 2;
     }
     case 0x6a7: {
         if (s->f2d8 != 0) *(s32 *)0 = 1;
-        func_01ff9218(s, data_0211d9dc, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d9dc, &G.l_d8);
         s->f208 = func_02061ec0(G.l_d8);
         return 2;
     }
     case 0x6a8: {
-        func_01ff9218(s, data_0211d9e0, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d9e0, &G.l_d0);
         s->f208 = func_02048e20(G.l_d0);
         return 2;
     }
     case 0x6a9: {
-        func_01ff9218(s, data_0211d9e4, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d9e4, &G.l_d8);
         s->f208 = func_02066b44(G.l_d8);
         return 2;
     }
     case 0x6aa: {
         s32 a, b;
-        func_01ff9218(s, data_0211d9e8, &G.l_d8);
+        ScriptVm_ReadArguments(s, data_0211d9e8, &G.l_d8);
         a = Unit_GetBattleSlotProperty(G.l_d8, 0x2e) & 0xff;
         b = Unit_GetBattleSlotProperty(G.l_d8, 0x2f) & 0xff;
         if (func_02090384(G.bufw, a, b) == 0) s->f208 = 0;
@@ -1110,7 +1110,7 @@ s32 func_020cceb0(S *s, u32 op)
     case 0x6ab: {
         s32 l_4c;
         s32 o, x, y, r;
-        func_01ff9218(s, data_0211d9ec, &G.l_d8, &l_4c);
+        ScriptVm_ReadArguments(s, data_0211d9ec, &G.l_d8, &l_4c);
         o = Unit_GetBattleSlotProperty(G.l_d8, 0x45);
         x = (Unit_GetBattleSlotProperty(G.l_d8, 0x2e) << 5) + 0x10;
         y = (Unit_GetBattleSlotProperty(G.l_d8, 0x2f) << 5) + 0x10;
@@ -1141,259 +1141,259 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x6b1: {
-        func_01ff9218(s, data_0211d9f4, &G.l_d8, &G.l_cc, &G.l_c8);
+        ScriptVm_ReadArguments(s, data_0211d9f4, &G.l_d8, &G.l_cc, &G.l_c8);
         s->f208 = func_0205cc84(G.l_d8, (u8)G.l_cc, (u8)G.l_c8);
         return 2;
     }
     case 0x900: {
-        func_01ff9218(s, data_0211d9fc, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211d9fc, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x0);
         return 2;
     }
     case 0x901: {
-        func_01ff9218(s, data_0211da00, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da00, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x2);
         return 2;
     }
     case 0x902: {
-        func_01ff9218(s, data_0211da04, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da04, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x4);
         return 2;
     }
     case 0x903: {
-        func_01ff9218(s, data_0211da08, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da08, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x5);
         return 2;
     }
     case 0x904: {
-        func_01ff9218(s, data_0211da0c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da0c, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x6);
         return 2;
     }
     case 0x905: {
-        func_01ff9218(s, data_0211da10, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da10, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x7);
         return 2;
     }
     case 0x906: {
-        func_01ff9218(s, data_0211da14, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da14, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x8);
         return 2;
     }
     case 0x907: {
-        func_01ff9218(s, data_0211da18, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da18, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0xa);
         return 2;
     }
     case 0x908: {
-        func_01ff9218(s, data_0211da1c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da1c, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0xc);
         return 2;
     }
     case 0x909: {
-        func_01ff9218(s, data_0211da20, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da20, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0xd);
         return 2;
     }
     case 0x90a: {
-        func_01ff9218(s, data_0211da24, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da24, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0xe);
         return 2;
     }
     case 0x90b: {
-        func_01ff9218(s, data_0211da28, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da28, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x10);
         return 2;
     }
     case 0x90c: {
-        func_01ff9218(s, data_0211da2c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da2c, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x12);
         return 2;
     }
     case 0x90d: {
-        func_01ff9218(s, data_0211da30, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da30, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x13);
         return 2;
     }
     case 0x90e: {
-        func_01ff9218(s, data_0211da34, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da34, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x14);
         return 2;
     }
     case 0x90f: {
-        func_01ff9218(s, data_0211da38, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da38, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x15);
         return 2;
     }
     case 0x910: {
-        func_01ff9218(s, data_0211da3c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da3c, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x16);
         return 2;
     }
     case 0x911: {
-        func_01ff9218(s, data_0211da40, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da40, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x17);
         return 2;
     }
     case 0x912: {
-        func_01ff9218(s, data_0211da44, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da44, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x18);
         return 2;
     }
     case 0x913: {
-        func_01ff9218(s, data_0211da48, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da48, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x19);
         return 2;
     }
     case 0x914: {
-        func_01ff9218(s, data_0211da4c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da4c, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x1a);
         return 2;
     }
     case 0x915: {
-        func_01ff9218(s, data_0211da50, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da50, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x1e);
         return 2;
     }
     case 0x916: {
-        func_01ff9218(s, data_0211da54, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da54, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x20);
         return 2;
     }
     case 0x917: {
-        func_01ff9218(s, data_0211da58, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da58, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x22);
         return 2;
     }
     case 0x918: {
-        func_01ff9218(s, data_0211da5c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da5c, &G.l_d0);
         s->f208 = ((BF_u8_0_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x919: {
-        func_01ff9218(s, data_0211da60, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da60, &G.l_d0);
         s->f208 = ((BF_u8_1_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91a: {
-        func_01ff9218(s, data_0211da64, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da64, &G.l_d0);
         s->f208 = ((BF_u8_2_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91b: {
-        func_01ff9218(s, data_0211da68, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da68, &G.l_d0);
         s->f208 = ((BF_u8_3_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91c: {
-        func_01ff9218(s, data_0211da6c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da6c, &G.l_d0);
         s->f208 = ((BF_u8_4_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91d: {
-        func_01ff9218(s, data_0211da70, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da70, &G.l_d0);
         s->f208 = ((BF_u8_5_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91e: {
-        func_01ff9218(s, data_0211da74, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da74, &G.l_d0);
         s->f208 = ((BF_u8_6_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x91f: {
-        func_01ff9218(s, data_0211da78, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da78, &G.l_d0);
         s->f208 = ((BF_u8_7_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x24))->v;
         return 2;
     }
     case 0x920: {
-        func_01ff9218(s, data_0211da7c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da7c, &G.l_d0);
         s->f208 = ((BF_u8_0_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0x921: {
-        func_01ff9218(s, data_0211da80, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da80, &G.l_d0);
         s->f208 = ((BF_u8_1_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0x922: {
-        func_01ff9218(s, data_0211da84, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da84, &G.l_d0);
         s->f208 = ((BF_u8_2_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0x923: {
-        func_01ff9218(s, data_0211da88, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da88, &G.l_d0);
         s->f208 = ((BF_u8_3_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0x924: {
-        func_01ff9218(s, data_0211da8c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da8c, &G.l_d0);
         s->f208 = ((BF_u8_4_1 *)((u8 *)ItemData_GetRecord(G.l_d0) + 0x25))->v;
         return 2;
     }
     case 0xa00: {
-        func_01ff9218(s, data_0211da90, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da90, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x0);
         return 2;
     }
     case 0xa01: {
-        func_01ff9218(s, data_0211da94, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da94, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x2);
         return 2;
     }
     case 0xa02: {
-        func_01ff9218(s, data_0211da98, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da98, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x3);
         return 2;
     }
     case 0xa03: {
-        func_01ff9218(s, data_0211da9c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211da9c, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x4);
         return 2;
     }
     case 0xa04: {
-        func_01ff9218(s, data_0211daa0, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211daa0, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x6);
         return 2;
     }
     case 0xa05: {
-        func_01ff9218(s, data_0211daa4, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211daa4, &G.l_d0);
         s->f208 = *(u16 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x8);
         return 2;
     }
     case 0xa06: {
-        func_01ff9218(s, data_0211daa8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211daa8, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xa);
         return 2;
     }
     case 0xa07: {
-        func_01ff9218(s, data_0211daac, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211daac, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xb);
         return 2;
     }
     case 0xa08: {
-        func_01ff9218(s, data_0211dab0, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211dab0, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xc);
         return 2;
     }
     case 0xa09: {
-        func_01ff9218(s, data_0211dab4, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211dab4, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xd);
         return 2;
     }
     case 0xa0a: {
-        func_01ff9218(s, data_0211dab8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211dab8, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xe);
         return 2;
     }
     case 0xa0b: {
-        func_01ff9218(s, data_0211dabc, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211dabc, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0xf);
         return 2;
     }
     case 0xa0c: {
         s32 l_48;
         s32 l_44;
-        func_01ff9218(s, data_0211dac0, &l_48, &l_44);
+        ScriptVm_ReadArguments(s, data_0211dac0, &l_48, &l_44);
         switch (l_44) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_48) + 0x10); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_48) + 0x14); break;
@@ -1405,7 +1405,7 @@ s32 func_020cceb0(S *s, u32 op)
     case 0xa0d: {
         s32 l_40;
         s32 l_3c;
-        func_01ff9218(s, data_0211dac8, &l_40, &l_3c);
+        ScriptVm_ReadArguments(s, data_0211dac8, &l_40, &l_3c);
         switch (l_3c) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_40) + 0x11); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_40) + 0x15); break;
@@ -1417,7 +1417,7 @@ s32 func_020cceb0(S *s, u32 op)
     case 0xa0e: {
         s32 l_38;
         s32 l_34;
-        func_01ff9218(s, data_0211dad0, &l_38, &l_34);
+        ScriptVm_ReadArguments(s, data_0211dad0, &l_38, &l_34);
         switch (l_34) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_38) + 0x12); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_38) + 0x16); break;
@@ -1429,7 +1429,7 @@ s32 func_020cceb0(S *s, u32 op)
     case 0xa0f: {
         s32 l_30;
         s32 l_2c;
-        func_01ff9218(s, data_0211dad8, &l_30, &l_2c);
+        ScriptVm_ReadArguments(s, data_0211dad8, &l_30, &l_2c);
         switch (l_2c) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_30) + 0x13); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_30) + 0x17); break;
@@ -1439,109 +1439,109 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0xa10: {
-        func_01ff9218(s, data_0211dae0, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211dae0, &G.l_d0);
         s->f208 = ((BF_u32_0_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa11: {
-        func_01ff9218(s, data_0211dae4, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211dae4, &G.l_d0);
         s->f208 = ((BF_u32_1_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa12: {
-        func_01ff9218(s, data_0211dae8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211dae8, &G.l_d0);
         s->f208 = ((BF_u32_2_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa13: {
-        func_01ff9218(s, data_0211daec, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211daec, &G.l_d0);
         s->f208 = ((BF_u32_3_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa14: {
-        func_01ff9218(s, data_0211daf0, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211daf0, &G.l_d0);
         s->f208 = ((BF_u32_4_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa15: {
-        func_01ff9218(s, data_0211daf4, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211daf4, &G.l_d0);
         s->f208 = ((BF_u32_5_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa16: {
-        func_01ff9218(s, data_0211daf8, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211daf8, &G.l_d0);
         s->f208 = ((BF_u32_6_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa17: {
-        func_01ff9218(s, data_0211dafc, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211dafc, &G.l_d0);
         s->f208 = ((BF_u32_7_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa18: {
-        func_01ff9218(s, data_0211db00, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db00, &G.l_d0);
         s->f208 = ((BF_u32_8_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa19: {
-        func_01ff9218(s, data_0211db04, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db04, &G.l_d0);
         s->f208 = ((BF_u32_9_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1a: {
-        func_01ff9218(s, data_0211db08, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db08, &G.l_d0);
         s->f208 = ((BF_u32_10_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1b: {
-        func_01ff9218(s, data_0211db0c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db0c, &G.l_d0);
         s->f208 = ((BF_u32_11_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1c: {
-        func_01ff9218(s, data_0211db10, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db10, &G.l_d0);
         s->f208 = ((BF_u32_12_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1d: {
-        func_01ff9218(s, data_0211db14, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db14, &G.l_d0);
         s->f208 = ((BF_u32_13_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1e: {
-        func_01ff9218(s, data_0211db18, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db18, &G.l_d0);
         s->f208 = ((BF_u32_14_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa1f: {
-        func_01ff9218(s, data_0211db1c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db1c, &G.l_d0);
         s->f208 = ((BF_u32_15_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa20: {
-        func_01ff9218(s, data_0211db20, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db20, &G.l_d0);
         s->f208 = ((BF_u32_16_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa21: {
-        func_01ff9218(s, data_0211db24, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db24, &G.l_d0);
         s->f208 = ((BF_u32_17_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa22: {
-        func_01ff9218(s, data_0211db28, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db28, &G.l_d0);
         s->f208 = ((BF_u32_18_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa23: {
-        func_01ff9218(s, data_0211db2c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db2c, &G.l_d0);
         s->f208 = ((BF_u32_19_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xa24: {
         s32 l_28;
         s32 l_24;
-        func_01ff9218(s, data_0211db30, &l_28, &l_24);
+        ScriptVm_ReadArguments(s, data_0211db30, &l_28, &l_24);
         switch (l_24) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_28) + 0x24); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_28) + 0x26); break;
@@ -1554,7 +1554,7 @@ s32 func_020cceb0(S *s, u32 op)
     case 0xa25: {
         s32 l_20;
         s32 l_1c;
-        func_01ff9218(s, data_0211db38, &l_20, &l_1c);
+        ScriptVm_ReadArguments(s, data_0211db38, &l_20, &l_1c);
         switch (l_1c) {
         case 0: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_20) + 0x25); break;
         case 1: s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(l_20) + 0x27); break;
@@ -1565,23 +1565,23 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0xa26: {
-        func_01ff9218(s, data_0211db40, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db40, &G.l_d0);
         s->f208 = *(u8 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x30);
         return 2;
     }
     case 0xa27: {
-        func_01ff9218(s, data_0211db44, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db44, &G.l_d0);
         s->f208 = ((BF_u32_28_1 *)((u8 *)AbilityData_GetRecord(G.l_d0) + 0x20))->v;
         return 2;
     }
     case 0xb00: {
-        func_01ff9218(s, data_0211db48, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db48, &G.l_d0);
         s->f208 = func_020f151c(((u32)(G.l_d0 << 16) >> 16));
         return 2;
     }
     case 0xb01: {
         s32 v;
-        func_01ff9218(s, data_0211db4c, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db4c, &G.l_d0);
         v = 0;
         if ((u8)G.l_d0 >= 0x3d) {
             if ((u8)G.l_d0 <= 0x50) v = 1;
@@ -1591,34 +1591,34 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0xb02: {
         s32 l_18;
-        func_01ff9218(s, data_0211db50, &G.l_d0, &l_18);
+        ScriptVm_ReadArguments(s, data_0211db50, &G.l_d0, &l_18);
         s->f208 = func_020f0078(G.l_d0, l_18);
         return 2;
     }
     case 0xb03: {
-        func_01ff9218(s, data_0211db58, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db58, &G.l_d0);
         s->f208 = func_020f00d4(G.l_d0);
         return 2;
     }
     case 0xb09: {
-        func_01ff9218(s, data_0211db5c, &G.l_d0, &G.l_cc);
+        ScriptVm_ReadArguments(s, data_0211db5c, &G.l_d0, &G.l_cc);
         s->f208 = func_020f0078(G.l_d0, G.l_cc);
         return 2;
     }
     case 0xb04: {
-        func_01ff9218(s, data_0211db64, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db64, &G.l_d0);
         s->f208 = func_020f00f8(G.l_d0);
         return 2;
     }
     case 0xb05: {
         s32 l_14;
         s32 l_10;
-        func_01ff9218(s, data_0211db68, &l_14, &l_10);
+        ScriptVm_ReadArguments(s, data_0211db68, &l_14, &l_10);
         func_020f1358(l_14, l_10);
         return 2;
     }
     case 0xb06: {
-        func_01ff9218(s, data_0211db70, &G.l_d0);
+        ScriptVm_ReadArguments(s, data_0211db70, &G.l_d0);
         func_020bd2fc(G.l_d0);
         return 2;
     }

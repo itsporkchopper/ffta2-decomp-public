@@ -1,0 +1,16 @@
+#include "types.h"
+typedef struct { u8 pad[0x208]; s32 intResult; } S;
+extern s32 Pad_GetHeld(void);
+extern s32 Pad_GetPressed(void);
+extern s32 Pad_GetRepeat(void);
+extern s32 Pad_GetReleased(void);
+s32 ScriptBuiltin_ReadPadState(S *vm, u32 functionId)
+{
+    switch (functionId) {
+    case 7: vm->intResult = Pad_GetHeld(); return 2;
+    case 8: vm->intResult = Pad_GetPressed(); return 2;
+    case 9: vm->intResult = Pad_GetRepeat(); return 2;
+    case 10: vm->intResult = Pad_GetReleased(); return 2;
+    default: return -1;
+    }
+}

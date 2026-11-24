@@ -28,7 +28,7 @@ typedef struct {
 
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
-extern void func_0200ab20(void);
+extern void PXI_Init(void);
 extern s32 PXI_IsCallbackReady(s32 a, s32 b);
 extern void DC_InvalidateRange(void *p, u32 n);
 extern void MI_DmaFill32(u32 a, void *b, s32 c, u32 d);
@@ -65,7 +65,7 @@ s32 func_ov013_02135ddc(u32 *a, u32 b, u32 c)
         OS_RestoreInterrupts(s);
         return 6;
     }
-    func_0200ab20();
+    PXI_Init();
     if (PXI_IsCallbackReady(10, 1) == 0) {
         OS_RestoreInterrupts(s);
         return 4;

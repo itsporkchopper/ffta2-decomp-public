@@ -3,11 +3,11 @@ typedef struct { void *f0; } O;
 extern const char data_0211e328[];
 extern u32 Unit_GetProperty(u32, u32);
 extern void ScriptVm_PushArguments(void *, const char *, u32, u32, u32);
-extern s32 func_0203a9c4(void *, u32, u32);
+extern s32 ScriptVm_CallFunction(void *, u32, u32);
 static inline BOOL c8(u32 id, u32 m) { return (Unit_GetProperty(id, 8) & m) != 0; }
 s32 func_020ec144(O *o, u32 id, u32 b, u32 c)
 {
     if (c8(id, 1)) return 0;
     ScriptVm_PushArguments(o->f0, data_0211e328, id, b, c);
-    return func_0203a9c4(o->f0, 5, 1);
+    return ScriptVm_CallFunction(o->f0, 5, 1);
 }

@@ -7,7 +7,7 @@ typedef struct {
 
 extern const char data_0211e6e8[];
 extern const char data_0211e6f0[];
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 func_020f1358(s32, s32);
 extern s32 func_020976e0(s32, s32, s32, s32, s32);
 extern s32 func_020cceb0();
@@ -18,7 +18,7 @@ s32 func_02100e34(S *self, s32 msg)
     case 0x4000: {
         s32 a;
         s32 b;
-        func_01ff9218(self, data_0211e6e8, &a, &b);
+        ScriptVm_ReadArguments(self, data_0211e6e8, &a, &b);
         self->f208 = func_020f1358((u16)a, (s8)b);
         return 2;
     }
@@ -28,7 +28,7 @@ s32 func_02100e34(S *self, s32 msg)
         s32 c;
         s32 d;
         s32 e;
-        func_01ff9218(self, data_0211e6f0, &a, &b, &c, &d, &e);
+        ScriptVm_ReadArguments(self, data_0211e6f0, &a, &b, &c, &d, &e);
         self->f208 = func_020976e0(a, b & 0xff, c & 0xff, d & 0xff, e & 0xff);
         return 2;
     }

@@ -4,8 +4,8 @@ typedef struct { u32 f0; void *f4; } P;
 typedef struct { u8 b[27]; } S27;
 typedef struct { u16 f0; u16 pad; P *f4; } O;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-extern const S27 data_0211e39c;
-extern const char data_0211e3b8[];
+extern const S27 gBattleArrowCardPath;
+extern const char gBattleArrowPathFmt[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 FileEntry_HasFreeSlot(void);
 extern void OS_SPrintf(char *, const char *, s32);
@@ -32,9 +32,9 @@ void func_020ecbb0(O *o, s32 b, T *t, u32 d)
     MI_CpuFill8(o, 0, 0x148);
     while (FileEntry_HasFreeSlot() <= 0) ;
     if (b < 0) {
-        S27 *dst = (S27 *)buf; const S27 *src = &data_0211e39c; *dst = *src;
+        S27 *dst = (S27 *)buf; const S27 *src = &gBattleArrowCardPath; *dst = *src;
     } else {
-        OS_SPrintf(buf, data_0211e3b8, b + 1);
+        OS_SPrintf(buf, gBattleArrowPathFmt, b + 1);
     }
     h = FileEntry_Open(buf);
     n = FileEntry_GetSize(h);

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 a, b; } E;
 typedef struct { E e[5]; u8 pad[0x10]; u32 f38; u8 pad2[0xa]; s8 f46; } Q;
-extern void func_0203a800(void);
+extern void ScriptVm_Destroy(void);
 extern void FileEntry_Close(u32 a);
 extern void Mem_Free(u32 a);
 extern void func_020ebf64(void *a);
@@ -11,7 +11,7 @@ void BattleCalc_Release(Q *q)
     s32 i;
     q->f46 = q->f46 - 1;
     if (q->f46 != 0) return;
-    if (q->f38 != 0) func_0203a800();
+    if (q->f38 != 0) ScriptVm_Destroy();
     i = 0;
     goto cond;
 body:

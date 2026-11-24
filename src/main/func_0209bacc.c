@@ -2,7 +2,7 @@
 typedef struct { u8 pad[8]; u32 f8; u8 b0c; u8 st; u8 pad2[2]; u32 f10; u16 h14; u8 b16; u8 b17; } O;
 typedef struct { u8 pad[8]; O *o; } R;
 extern struct { u32 f0, f4, f8; R *fc; u32 f10, f14; } data_0212eff8;
-extern R *func_02099128(s32 a, void *b, s32 c, s32 d);
+extern R *EventScript_CreateTask(s32 a, void *b, s32 c, s32 d);
 extern void func_0209bcb4(void);
 extern u32 Unit_GetProperty(u32 o, u32 m);
 extern s32 Unit_GetDataProperty(u32 o, u32 k);
@@ -25,7 +25,7 @@ void func_0209bacc(u32 arg)
     u32 f;
     u32 q;
     if (data_0212eff8.fc != 0) return;
-    r = func_02099128(0x18, func_0209bcb4, 0x84, 0);
+    r = EventScript_CreateTask(0x18, func_0209bcb4, 0x84, 0);
     data_0212eff8.fc = r;
     o = r->o;
     o->st = 0;

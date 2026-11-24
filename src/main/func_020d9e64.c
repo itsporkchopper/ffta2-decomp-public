@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211de28[];
 extern s32 func_020424ec(s32);
 extern s32 func_02042268(s32);
@@ -8,7 +8,7 @@ s32 func_020d9e64(u8 *s)
 {
     V **t = *(V ***)(s + 0x2d0);
     s32 a, r;
-    func_01ff9218(s, data_0211de28, &a);
+    ScriptVm_ReadArguments(s, data_0211de28, &a);
     r = func_020424ec(a);
     goto c;
 b:

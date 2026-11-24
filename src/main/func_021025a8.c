@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0; u8 *f4; u32 f8, fc, f10, f14; u8 *f18; s32 f1c; u32 f20; u32 a:1; u32 b:1; u32 c:1; } O;
 extern u32 G2S_GetBG0ScrPtr();
-extern u32 func_020046d0();
+extern u32 G2S_GetBG1ScrPtr();
 extern u32 G2S_GetBG2ScrPtr();
 extern u32 G2S_GetBG3ScrPtr();
 extern void MI_CpuFill8(u32 a, u32 b, u32 c);
@@ -18,7 +18,7 @@ void func_021025a8(O *o, u32 a, s32 c)
                 r = G2S_GetBG0ScrPtr();
                 break;
             case 1:
-                r = func_020046d0();
+                r = G2S_GetBG1ScrPtr();
                 break;
             case 2:
                 r = G2S_GetBG2ScrPtr();

@@ -14,7 +14,7 @@ extern const V3 data_02119b98;
 extern void func_02043f20(B16 *out, V3 *a, V3 *b, V3 *c);
 extern void func_02043c68(O *o, B16 *b, O *o2, s32 n);
 extern void func_020439bc(M43 *m, O *o);
-extern void func_02001d18(V3 *v, M43 *m, V3 *out);
+extern void MTX_MultVec43(V3 *v, M43 *m, V3 *out);
 extern void VEC_MultAdd(s32 k, V3 *a, V3 *b, V3 *r);
 extern void VEC_Subtract(V3 *a, V3 *b, V3 *r);
 extern s32 VEC_Mag(V3 *v);
@@ -27,7 +27,7 @@ BOOL func_02043fe4(O *o, s32 lim) {
     func_02043f20(&t, &o->b, &up, &o->a);
     func_02043c68(o, &t, o, o->n);
     func_020439bc(&mat, o);
-    func_02001d18(&v, &mat, &d);
+    MTX_MultVec43(&v, &mat, &d);
     VEC_MultAdd(o->m, &d, &o->b, &o->b);
     VEC_Subtract(&o->a, &o->b, &d);
     return VEC_Mag(&d) < lim;

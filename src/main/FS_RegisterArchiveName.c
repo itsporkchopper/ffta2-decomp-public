@@ -21,7 +21,7 @@ extern G data_02120948;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern s32 FS_FindArchive(u32, u32);
-extern u32 func_0200b9c8(u32, u32);
+extern u32 FSi_GetPackedName(u32, u32);
 
 BOOL FS_RegisterArchiveName(O *o, u32 a, u32 b)
 {
@@ -47,7 +47,7 @@ BOOL FS_RegisterArchiveName(O *o, u32 a, u32 b)
             p->next = o;
             o->prev = p;
         }
-        o->f0 = func_0200b9c8(a, b);
+        o->f0 = FSi_GetPackedName(a, b);
         r = 1;
         o->flags |= 1;
     }

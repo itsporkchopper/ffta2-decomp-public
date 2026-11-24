@@ -2,7 +2,7 @@
 typedef struct { void *f0; u32 f4; void *f8; } O;
 extern u8 *Battle_GetContext(void);
 extern void Task_Kill(void *);
-extern void *func_0203a800(void *);
+extern void *ScriptVm_Destroy(void *);
 extern void Mem_Free(void *);
 void func_020ebf64(O *o)
 {
@@ -11,7 +11,7 @@ void func_020ebf64(O *o)
     s32 v;
     if (o->f8 != 0) Task_Kill(o->f8);
     if (o->f0 != 0) {
-        t = func_0203a800(o->f0);
+        t = ScriptVm_Destroy(o->f0);
         if (t != 0) Mem_Free(t);
     }
     s = Battle_GetContext();

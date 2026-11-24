@@ -1,7 +1,7 @@
 #include "types.h"
-extern const char *data_ov004_0213dec4[];
-extern const char data_ov004_0213df00[];
-extern const char data_ov004_0213df10[];
+extern const char *gAuctionResourceFileNames[];
+extern const char gAuctionLocalizedResourcePathFmt[];
+extern const char gAuctionSharedResourcePathFmt[];
 extern s32 func_0201d65c(void);
 extern void OS_SPrintf(char *buf, const char *fmt, ...);
 extern s32 FileEntry_Open(char *buf);
@@ -15,9 +15,9 @@ s32 func_ov004_021369a4(s32 id, s32 *out, s32 *sz)
     s32 n, h, neg, a;
 
     if ((u32)(id - 6) <= 1) {
-        OS_SPrintf(buf, data_ov004_0213df00, func_0201d65c(), data_ov004_0213dec4[id]);
+        OS_SPrintf(buf, gAuctionLocalizedResourcePathFmt, func_0201d65c(), gAuctionResourceFileNames[id]);
     } else {
-        OS_SPrintf(buf, data_ov004_0213df10, data_ov004_0213dec4[id]);
+        OS_SPrintf(buf, gAuctionSharedResourcePathFmt, gAuctionResourceFileNames[id]);
     }
     *out = FileEntry_Open(buf);
     n = FileEntry_GetSize();

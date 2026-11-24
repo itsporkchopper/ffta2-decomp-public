@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern const char data_0211dcf4[];
 typedef struct { u8 pad[8]; u16 h8; } Inf;
@@ -15,7 +15,7 @@ s32 func_020d89c8(void *s)
     void *r4;
     Inf *r6;
     O *r5;
-    func_01ff9218(s, data_0211dcf4, &a, &b, &c, &d);
+    ScriptVm_ReadArguments(s, data_0211dcf4, &a, &b, &c, &d);
     r4 = Unit_GetNthWeapon((void *)a, 0);
     if (r4 != 0) {
         r6 = ItemData_GetRecord(r4);

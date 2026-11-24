@@ -20,7 +20,7 @@ extern void func_020479fc(u32 a, u32 b);
 extern void func_02082ac4(u8 *a);
 extern void func_020a0798(u32 a);
 extern void ScriptVm_PushArguments(u32 a, const char *b, u32 c);
-extern void func_0203a9c4(u32 a, u32 b, u32 c);
+extern void ScriptVm_CallFunction(u32 a, u32 b, u32 c);
 extern const char data_0211c8ac[];
 
 typedef struct { u32 w[4]; } S16;
@@ -85,6 +85,6 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
     func_020a0798(0);
     Battle_SetUnitSelectionEnabled(0);
     ScriptVm_PushArguments(((W *)(b + 0xc000))->w910, data_0211c8ac, c);
-    func_0203a9c4(((W *)(b + 0xc000))->w910, 5, 1);
+    ScriptVm_CallFunction(((W *)(b + 0xc000))->w910, 5, 1);
     return r;
 }

@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211dcd0[];
 extern void *List_FindByKey(void *, s32);
 extern void func_020d73f0(void *);
@@ -10,7 +10,7 @@ s32 func_020d8730(S *s)
     s32 a, b;
     W *w = s->f2d0;
     void *p;
-    func_01ff9218(s, data_0211dcd0, &a, &b);
+    ScriptVm_ReadArguments(s, data_0211dcd0, &a, &b);
     p = List_FindByKey(w->f11c, a);
     if (b == 0) func_020d73f0(p);
     return 2;

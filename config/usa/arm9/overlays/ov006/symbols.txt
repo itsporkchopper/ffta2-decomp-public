@@ -46,7 +46,7 @@ data_ov006_02136154 kind:data(any) addr:0x02136154
 data_ov006_02136160 kind:data(any) addr:0x02136160
 data_ov006_02136168 kind:data(any) addr:0x02136168
 data_ov006_02136174 kind:data(any) addr:0x02136174
-data_ov006_0213617c kind:data(any) addr:0x0213617c
+gWorldMapMiniWorldMiniPath kind:data(any) addr:0x0213617c
 data_ov006_0213619c kind:data(any) addr:0x0213619c
 data_ov006_021361b4 kind:data(any) addr:0x021361b4
 data_ov006_021361d0 kind:data(any) addr:0x021361d0

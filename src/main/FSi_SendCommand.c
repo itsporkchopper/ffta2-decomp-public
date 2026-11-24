@@ -7,7 +7,7 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_SleepThread(void *);
 extern void FSi_ReleaseCommand(O *, s32);
-extern s32 func_0200bd04(O *);
+extern s32 FSi_ExecuteSyncCommand(O *);
 extern void FSi_ExecuteAsyncCommand(O *);
 static inline BOOL fa(O *o, u32 m) { switch (((volatile O *)o)->flags & m) { default: return 1; case 0: return 0; } }
 static inline BOOL fb(P *p, u32 m) { switch (((volatile P *)p)->f1c & m) { default: return 1; case 0: return 0; } }
@@ -71,5 +71,5 @@ locked:
     } while (!(((volatile O *)o)->flags & 0x40));
     OS_RestoreInterrupts(irq);
 done:
-    return func_0200bd04(o);
+    return FSi_ExecuteSyncCommand(o);
 }

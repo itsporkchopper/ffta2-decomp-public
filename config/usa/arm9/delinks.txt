@@ -12,31 +12,31 @@ src/main/GX_SetBankForLCDC.c:
     complete
     .text       start:0x020040c8 end:0x020040e8
 
-src/main/func_0200437c.c:
+src/main/GX_ResetBankForTex.c:
     complete
     .text       start:0x0200437c end:0x02004390
 
-src/main/func_02004390.c:
+src/main/GX_ResetBankForTexPltt.c:
     complete
     .text       start:0x02004390 end:0x020043a4
 
-src/main/func_020043a4.c:
+src/main/GX_ResetBankForClearImage.c:
     complete
     .text       start:0x020043a4 end:0x020043b8
 
-src/main/func_020043b8.c:
+src/main/GX_ResetBankForSubBG.c:
     complete
     .text       start:0x020043b8 end:0x020043cc
 
-src/main/func_020043cc.c:
+src/main/GX_ResetBankForSubOBJ.c:
     complete
     .text       start:0x020043cc end:0x020043e0
 
-src/main/func_02004334.c:
+src/main/GX_ResetBankForBGExtPltt.c:
     complete
     .text       start:0x02004334 end:0x02004358
 
-src/main/func_02004358.c:
+src/main/GX_ResetBankForOBJExtPltt.c:
     complete
     .text       start:0x02004358 end:0x0200437c
 
@@ -44,7 +44,7 @@ src/main/G2S_GetBG3ScrPtr.c:
     complete
     .text       start:0x0200486c end:0x020048e0
 
-src/main/func_02004988.c:
+src/main/G2_GetBG2CharPtr.c:
     complete
     .text       start:0x02004988 end:0x020049d8
 
@@ -60,11 +60,11 @@ src/main/G2S_GetBG3CharPtr.c:
     complete
     .text       start:0x02004a70 end:0x02004ab8
 
-src/main/func_020043e0.c:
+src/main/GX_ResetBankForSubBGExtPltt.c:
     complete
     .text       start:0x020043e0 end:0x02004408
 
-src/main/func_02004408.c:
+src/main/GX_ResetBankForSubOBJExtPltt.c:
     complete
     .text       start:0x02004408 end:0x02004430
 
@@ -72,31 +72,31 @@ src/main/disableBankForX_.c:
     complete
     .text       start:0x02004430 end:0x02004510
 
-src/main/func_02004510.c:
+src/main/GX_DisableBankForBG.c:
     complete
     .text       start:0x02004510 end:0x02004524
 
-src/main/func_02004524.c:
+src/main/GX_DisableBankForOBJ.c:
     complete
     .text       start:0x02004524 end:0x02004538
 
-src/main/func_02004538.c:
+src/main/GX_DisableBankForBGExtPltt.c:
     complete
     .text       start:0x02004538 end:0x0200455c
 
-src/main/func_0200455c.c:
+src/main/GX_DisableBankForOBJExtPltt.c:
     complete
     .text       start:0x0200455c end:0x02004580
 
-src/main/func_02004580.c:
+src/main/GX_DisableBankForTex.c:
     complete
     .text       start:0x02004580 end:0x02004594
 
-src/main/func_02004594.c:
+src/main/GX_DisableBankForTexPltt.c:
     complete
     .text       start:0x02004594 end:0x020045a8
 
-src/main/func_020045a8.c:
+src/main/GX_DisableBankForClearImage.c:
     complete
     .text       start:0x020045a8 end:0x020045bc
 
@@ -104,23 +104,23 @@ src/main/GX_DisableBankForLCDC.c:
     complete
     .text       start:0x020045bc end:0x020045d0
 
-src/main/func_020045d0.c:
+src/main/GX_DisableBankForSubBG.c:
     complete
     .text       start:0x020045d0 end:0x020045e4
 
-src/main/func_020045e4.c:
+src/main/GX_DisableBankForSubOBJ.c:
     complete
     .text       start:0x020045e4 end:0x020045f8
 
-src/main/func_020045f8.c:
+src/main/GX_DisableBankForSubBGExtPltt.c:
     complete
     .text       start:0x020045f8 end:0x02004620
 
-src/main/func_02004620.c:
+src/main/GX_DisableBankForSubOBJExtPltt.c:
     complete
     .text       start:0x02004620 end:0x02004648
 
-src/main/func_02004648.c:
+src/main/G2_GetBG0ScrPtr.c:
     complete
     .text       start:0x02004648 end:0x0200467c
 
@@ -128,15 +128,15 @@ src/main/G2S_GetBG0ScrPtr.c:
     complete
     .text       start:0x0200467c end:0x0200469c
 
-src/main/func_0200469c.c:
+src/main/G2_GetBG1ScrPtr.c:
     complete
     .text       start:0x0200469c end:0x020046d0
 
-src/main/func_020046d0.c:
+src/main/G2S_GetBG1ScrPtr.c:
     complete
     .text       start:0x020046d0 end:0x020046f0
 
-src/main/func_020046f0.c:
+src/main/G2_GetBG2ScrPtr.c:
     complete
     .text       start:0x020046f0 end:0x02004774
 
@@ -144,15 +144,15 @@ src/main/G2S_GetBG2ScrPtr.c:
     complete
     .text       start:0x02004774 end:0x020047e8
 
-src/main/func_020047e8.c:
+src/main/G2_GetBG3ScrPtr.c:
     complete
     .text       start:0x020047e8 end:0x0200486c
 
-src/main/func_020048e0.c:
+src/main/G2_GetBG0CharPtr.c:
     complete
     .text       start:0x020048e0 end:0x02004914
 
-src/main/func_02004934.c:
+src/main/G2_GetBG1CharPtr.c:
     complete
     .text       start:0x02004934 end:0x02004968
 
@@ -456,7 +456,7 @@ src/main/G2S_GetBG0CharPtr.c:
     complete
     .text       start:0x02004914 end:0x02004934
 
-src/main/func_02004968.c:
+src/main/G2S_GetBG1CharPtr.c:
     complete
     .text       start:0x02004968 end:0x02004988
 
@@ -724,7 +724,7 @@ src/main/OS_EnableScheduler.c:
     complete
     .text       start:0x020075f0 end:0x02007624
 
-src/main/func_02001d18.c:
+src/main/MTX_MultVec43.c:
     complete
     .text       start:0x02001d18 end:0x02001db8
 
@@ -904,7 +904,7 @@ src/main/func_02003608.c:
     complete
     .text       start:0x02003608 end:0x02003630
 
-src/main/func_02003630.c:
+src/main/GX_InitGXState.c:
     complete
     .text       start:0x02003630 end:0x02003690
 
@@ -1168,7 +1168,7 @@ src/main/func_02009c58.c:
     complete
     .text       start:0x02009c58 end:0x02009ca4
 
-src/main/func_02008fb4.c:
+src/main/MI_DmaFill16.c:
     complete
     .text       start:0x02008fb4 end:0x02009034
 
@@ -1176,7 +1176,7 @@ src/main/MI_DmaCopy16.c:
     complete
     .text       start:0x02009034 end:0x020090a0
 
-src/main/func_020090a0.c:
+src/main/MI_DmaFill32Async.c:
     complete
     .text       start:0x020090a0 end:0x02009164
 
@@ -1192,7 +1192,7 @@ src/main/MI_StopDma.c:
     complete
     .text       start:0x02009264 end:0x020092e0
 
-src/main/func_020092e0.c:
+src/main/MIi_CheckAnotherAutoDMA.c:
     complete
     .text       start:0x020092e0 end:0x02009364
 
@@ -1292,7 +1292,7 @@ src/main/func_0200aae4.c:
     complete
     .text       start:0x0200aae4 end:0x0200ab20
 
-src/main/func_0200ab20.c:
+src/main/PXI_Init.c:
     complete
     .text       start:0x0200ab20 end:0x0200ab2c
 
@@ -1300,7 +1300,7 @@ src/main/SND_AllocCommand.c:
     complete
     .text       start:0x02009ffc end:0x0200a084
 
-src/main/func_0200ab2c.c:
+src/main/PXI_InitFifo.c:
     complete
     .text       start:0x0200ab2c end:0x0200ac2c
 
@@ -1356,7 +1356,7 @@ src/main/func_0200eba4.c:
     complete
     .text       start:0x0200eba4 end:0x0200ebdc
 
-src/main/func_0200ad24.c:
+src/main/PXIi_HandlerRecvFifoNotEmpty.c:
     complete
     .text       start:0x0200ad24 end:0x0200ae3c
 
@@ -1496,7 +1496,7 @@ src/main/FS_WaitAsync.c:
     complete
     .text       start:0x0200c4ac end:0x0200c56c
 
-src/main/func_0200b028.c:
+src/main/FSi_StrNICmp.c:
     complete
     .text       start:0x0200b028 end:0x0200b078
 
@@ -1568,11 +1568,11 @@ src/main/FS_SeekFile.c:
     complete
     .text       start:0x0200c57c end:0x0200c5e8
 
-src/main/func_0200c5e8.c:
+src/main/FSi_OnRomReadDone.c:
     complete
     .text       start:0x0200c5e8 end:0x0200c60c
 
-src/main/func_0200c60c.c:
+src/main/FSi_ReadRomCallback.c:
     complete
     .text       start:0x0200c60c end:0x0200c654
 
@@ -1604,7 +1604,7 @@ src/main/func_0200e2cc.c:
     complete
     .text       start:0x0200e2cc end:0x0200e32c
 
-src/main/func_0200c6d8.c:
+src/main/FSi_InitRom.c:
     complete
     .text       start:0x0200c6d8 end:0x0200c820
 
@@ -1668,11 +1668,11 @@ src/main/FS_LoadOverlayFile.c:
     complete
     .text       start:0x0200ca94 end:0x0200cb24
 
-src/main/func_0200b1c4.c:
+src/main/FSi_SeekDirCommand.c:
     complete
     .text       start:0x0200b1c4 end:0x0200b25c
 
-src/main/func_0200b25c.c:
+src/main/FSi_ReadDirCommand.c:
     complete
     .text       start:0x0200b25c end:0x0200b388
 
@@ -1780,7 +1780,7 @@ src/main/func_0200e86c.c:
     complete
     .text       start:0x0200e86c end:0x0200e940
 
-src/main/func_0200280c.c:
+src/main/MTX_PerspectiveW.c:
     complete
     .text       start:0x0200280c end:0x02002958
 
@@ -1972,23 +1972,23 @@ src/main/func_0200cb24.c:
     complete
     .text       start:0x0200cb24 end:0x0200cbb8
 
-src/main/func_0200b998.c:
+src/main/FSi_OpenFileDirectCommand.c:
     complete
     .text       start:0x0200b998 end:0x0200b9c0
 
-src/main/func_0200b9c0.c:
+src/main/FSi_CloseFileCommand.c:
     complete
     .text       start:0x0200b9c0 end:0x0200b9c8
 
-src/main/func_0200b9c8.c:
+src/main/FSi_GetPackedName.c:
     complete
     .text       start:0x0200b9c8 end:0x0200ba20
 
-src/main/func_0200ba20.c:
+src/main/FSi_ReadMemCallback.c:
     complete
     .text       start:0x0200ba20 end:0x0200ba3c
 
-src/main/func_0200ba3c.c:
+src/main/FSi_WriteMemCallback.c:
     complete
     .text       start:0x0200ba3c end:0x0200ba5c
 
@@ -1996,7 +1996,7 @@ src/main/MslDecimal_RoundAsciiDigits.c:
     complete
     .text       start:0x02012e04 end:0x02012f28
 
-src/main/func_0200bd04.c:
+src/main/FSi_ExecuteSyncCommand.c:
     complete
     .text       start:0x0200bd04 end:0x0200bd48
 
@@ -2052,11 +2052,11 @@ src/main/FS_FindArchive.c:
     complete
     .text       start:0x0200bf18 end:0x0200bf58
 
-src/main/func_0200b16c.c:
+src/main/FSi_ReadFileCommand.c:
     complete
     .text       start:0x0200b16c end:0x0200b198
 
-src/main/func_0200b198.c:
+src/main/FSi_WriteFileCommand.c:
     complete
     .text       start:0x0200b198 end:0x0200b1c4
 
@@ -4724,7 +4724,7 @@ src/main/func_02039fb0.c:
     complete
     .text       start:0x02039fb0 end:0x0203a008
 
-src/main/func_0203b6cc.c:
+src/main/ScriptVm_ResumeAfterDelay.c:
     complete
     .text       start:0x0203b6cc end:0x0203b700
 
@@ -4732,27 +4732,27 @@ src/main/func_0203b700.c:
     complete
     .text       start:0x0203b700 end:0x0203b780
 
-src/main/func_0203b780.c:
+src/main/ScriptVm_FindFreeFunctionTaskSlot.c:
     complete
     .text       start:0x0203b780 end:0x0203b7bc
 
-src/main/func_0203b7bc.c:
+src/main/ScriptVm_RunFunctionTask.c:
     complete
     .text       start:0x0203b7bc end:0x0203b810
 
-src/main/func_0203b810.c:
+src/main/ScriptBuiltin_GetAbsoluteValue.c:
     complete
     .text       start:0x0203b810 end:0x0203b844
 
-src/main/func_0203b844.c:
+src/main/ScriptBuiltin_GetSquareRoot.c:
     complete
     .text       start:0x0203b844 end:0x0203b878
 
-src/main/func_0203b878.c:
+src/main/ScriptBuiltin_WaitFrames.c:
     complete
     .text       start:0x0203b878 end:0x0203b8ac
 
-src/main/func_0203b8ac.c:
+src/main/ScriptBuiltin_GetRandomU16.c:
     complete
     .text       start:0x0203b8ac end:0x0203b910
 
@@ -4792,7 +4792,7 @@ src/main/func_0203965c.c:
     complete
     .text       start:0x0203965c end:0x020396a4
 
-src/main/func_0203b968.c:
+src/main/ScriptBuiltin_ReadPadState.c:
     complete
     .text       start:0x0203b968 end:0x0203b9f0
 
@@ -4800,11 +4800,11 @@ src/main/func_02039574.c:
     complete
     .text       start:0x02039574 end:0x0203965c
 
-src/main/func_0203b9f0.c:
+src/main/ScriptBuiltin_TestAButton.c:
     complete
     .text       start:0x0203b9f0 end:0x0203ba94
 
-src/main/func_0203ba94.c:
+src/main/ScriptBuiltin_TestBButton.c:
     complete
     .text       start:0x0203ba94 end:0x0203bb38
 
@@ -4820,11 +4820,11 @@ src/main/func_0203bb9c.c:
     complete
     .text       start:0x0203bb9c end:0x0203bbe4
 
-src/main/func_0203bbe4.c:
+src/main/ScriptBuiltin_PlayMenuCue.c:
     complete
     .text       start:0x0203bbe4 end:0x0203bc08
 
-src/main/func_0203bc08.c:
+src/main/ScriptBuiltin_PlaySoundEffect.c:
     complete
     .text       start:0x0203bc08 end:0x0203bc5c
 
@@ -4836,19 +4836,19 @@ src/main/func_0203bcb0.c:
     complete
     .text       start:0x0203bcb0 end:0x0203bcf4
 
-src/main/func_0203bcf4.c:
+src/main/ScriptBuiltin_ReadSaveFlag.c:
     complete
     .text       start:0x0203bcf4 end:0x0203bd30
 
-src/main/func_0203bd30.c:
+src/main/ScriptBuiltin_WriteSaveFlag.c:
     complete
     .text       start:0x0203bd30 end:0x0203bd8c
 
-src/main/func_0203bd8c.c:
+src/main/ScriptBuiltin_ReadSavedByte.c:
     complete
     .text       start:0x0203bd8c end:0x0203bdc8
 
-src/main/func_0203bdc8.c:
+src/main/ScriptBuiltin_WriteSavedByte.c:
     complete
     .text       start:0x0203bdc8 end:0x0203be1c
 
@@ -4940,7 +4940,7 @@ src/main/func_0203c24c.c:
     complete
     .text       start:0x0203c24c end:0x0203c288
 
-src/main/func_0203be1c.c:
+src/main/ScriptBuiltin_SetFunctionTaskEnabled.c:
     complete
     .text       start:0x0203be1c end:0x0203bef4
 
@@ -4960,7 +4960,7 @@ src/main/func_0203c064.c:
     complete
     .text       start:0x0203c064 end:0x0203c094
 
-src/main/func_0203c0d8.c:
+src/main/ScriptVm_DispatchBuiltin.c:
     complete
     .text       start:0x0203c0d8 end:0x0203c0f8
 
@@ -5004,7 +5004,7 @@ src/main/func_0203c16c.c:
     complete
     .text       start:0x0203c16c end:0x0203c1b8
 
-src/main/func_0203c094.c:
+src/main/ScriptVm_DispatchNativeFunction.c:
     complete
     .text       start:0x0203c094 end:0x0203c0d8
 
@@ -5212,27 +5212,27 @@ src/main/func_02041fa4.c:
     complete
     .text       start:0x02041fa4 end:0x02042058
 
-src/main/func_0203a750.c:
+src/main/ScriptVm_CalcContextSize.c:
     complete
     .text       start:0x0203a750 end:0x0203a760
 
-src/main/func_0203a760.c:
+src/main/ScriptVm_GetContextSizeForProgram.c:
     complete
     .text       start:0x0203a760 end:0x0203a770
 
-src/main/func_0203a770.c:
+src/main/ScriptVm_ClearGlobals.c:
     complete
     .text       start:0x0203a770 end:0x0203a788
 
-src/main/func_0203a788.c:
+src/main/ScriptVm_BindProgram.c:
     complete
     .text       start:0x0203a788 end:0x0203a7b8
 
-src/main/func_0203a7b8.c:
+src/main/ScriptVm_Create.c:
     complete
     .text       start:0x0203a7b8 end:0x0203a800
 
-src/main/func_0203a800.c:
+src/main/ScriptVm_Destroy.c:
     complete
     .text       start:0x0203a800 end:0x0203a838
 
@@ -5380,7 +5380,7 @@ src/main/ScriptVm_PushArguments.c:
     complete
     .text       start:0x0203a94c end:0x0203a97c
 
-src/main/func_0203a97c.c:
+src/main/ScriptVm_PrepareEntryCall.c:
     complete
     .text       start:0x0203a97c end:0x0203a9c4
 
@@ -5668,7 +5668,7 @@ src/main/Overlay_LoadSlot.c:
     complete
     .text       start:0x02041dd0 end:0x02041e10
 
-src/main/func_0203a9c4.c:
+src/main/ScriptVm_CallFunction.c:
     complete
     .text       start:0x0203a9c4 end:0x0203aab4
 
@@ -9752,7 +9752,7 @@ src/main/func_02072d60.c:
     complete
     .text       start:0x02072d60 end:0x02072e3c
 
-src/main/func_02070224.c:
+src/main/BattleCalc_DispatchNative.c:
     complete
     .text       start:0x02070224 end:0x02070478
 
@@ -11260,11 +11260,11 @@ src/main/func_0208fb04.c:
     complete
     .text       start:0x0208fb04 end:0x0208fb5c
 
-src/main/func_020913e0.c:
+src/main/EventScript_AttachThread.c:
     complete
     .text       start:0x020913e0 end:0x02091404
 
-src/main/func_02091404.c:
+src/main/EventScript_DetachThread.c:
     complete
     .text       start:0x02091404 end:0x02091458
 
@@ -11320,7 +11320,7 @@ src/main/func_020908a8.c:
     complete
     .text       start:0x020908a8 end:0x02090914
 
-src/main/func_020914b4.c:
+src/main/EventScript_DestroyTask.c:
     complete
     .text       start:0x020914b4 end:0x02091538
 
@@ -11484,7 +11484,7 @@ src/main/func_02091894.c:
     complete
     .text       start:0x02091894 end:0x020918a4
 
-src/main/func_02091538.c:
+src/main/EventScript_KillThreads.c:
     complete
     .text       start:0x02091538 end:0x0209157c
 
@@ -12212,7 +12212,7 @@ src/main/func_020991a8.c:
     complete
     .text       start:0x020991a8 end:0x020991d4
 
-src/main/func_020991d4.c:
+src/main/EventScript_Start.c:
     complete
     .text       start:0x020991d4 end:0x0209922c
 
@@ -12220,7 +12220,7 @@ src/main/func_02095120.c:
     complete
     .text       start:0x02095120 end:0x020951fc
 
-src/main/func_0209922c.c:
+src/main/EventScript_Fork.c:
     complete
     .text       start:0x0209922c end:0x020992b4
 
@@ -12252,7 +12252,7 @@ src/main/func_020976a0.c:
     complete
     .text       start:0x020976a0 end:0x020976e0
 
-src/main/func_020992b4.c:
+src/main/EventScript_UpdateTask.c:
     complete
     .text       start:0x020992b4 end:0x02099b98
 
@@ -12320,11 +12320,11 @@ src/main/func_0209c4c8.c:
     complete
     .text       start:0x0209c4c8 end:0x0209c4e0
 
-src/main/func_0209cb28.c:
+src/main/EventScript_OpEndThread.c:
     complete
     .text       start:0x0209cb28 end:0x0209cb3c
 
-src/main/func_0209cb70.c:
+src/main/EventScript_OpKillThreads.c:
     complete
     .text       start:0x0209cb70 end:0x0209cb80
 
@@ -12336,15 +12336,15 @@ src/main/func_0209cc00.c:
     complete
     .text       start:0x0209cc00 end:0x0209cc14
 
-src/main/func_0209cc14.c:
+src/main/EventScript_OpWaitFramesU8.c:
     complete
     .text       start:0x0209cc14 end:0x0209cc24
 
-src/main/func_0209cc24.c:
+src/main/EventScript_OpWaitFramesU16.c:
     complete
     .text       start:0x0209cc24 end:0x0209cc3c
 
-src/main/func_0209cc3c.c:
+src/main/EventScript_OpWaitFramesU32.c:
     complete
     .text       start:0x0209cc3c end:0x0209cc68
 
@@ -12400,7 +12400,7 @@ src/main/func_0209c6ec.c:
     complete
     .text       start:0x0209c6ec end:0x0209c718
 
-src/main/func_0209c8e8.c:
+src/main/EventScript_MeasureCommandBlock.c:
     complete
     .text       start:0x0209c8e8 end:0x0209c930
 
@@ -12448,7 +12448,7 @@ src/main/func_0209789c.c:
     complete
     .text       start:0x0209789c end:0x020978ac
 
-src/main/func_0209cb3c.c:
+src/main/EventScript_OpWaitThread.c:
     complete
     .text       start:0x0209cb3c end:0x0209cb70
 
@@ -12456,11 +12456,11 @@ src/main/func_0209ca54.c:
     complete
     .text       start:0x0209ca54 end:0x0209ca90
 
-src/main/func_0209ca90.c:
+src/main/EventScript_OpForkThread.c:
     complete
     .text       start:0x0209ca90 end:0x0209cadc
 
-src/main/func_0209cadc.c:
+src/main/EventScript_OpForkAnonymousThread.c:
     complete
     .text       start:0x0209cadc end:0x0209cb28
 
@@ -12520,23 +12520,23 @@ src/main/func_0209d230.c:
     complete
     .text       start:0x0209d230 end:0x0209d284
 
-src/main/func_0209d284.c:
+src/main/EventScript_OpEnd.c:
     complete
     .text       start:0x0209d284 end:0x0209d28c
 
-src/main/func_0209d28c.c:
+src/main/EventScript_OpJumpRelative.c:
     complete
     .text       start:0x0209d28c end:0x0209d2c4
 
-src/main/func_0209d2c4.c:
+src/main/EventScript_OpWriteSaveFlag.c:
     complete
     .text       start:0x0209d2c4 end:0x0209d2fc
 
-src/main/func_0209d2fc.c:
+src/main/EventScript_OpWriteSavedByte.c:
     complete
     .text       start:0x0209d2fc end:0x0209d324
 
-src/main/func_0209d324.c:
+src/main/EventScript_OpEnqueueScript.c:
     complete
     .text       start:0x0209d324 end:0x0209d348
 
@@ -21722,7 +21722,7 @@ src/main/MTX_Inverse33.c:
     complete
     .text       start:0x02000ff0 end:0x020012e0
 
-src/main/func_020016b8.c:
+src/main/MTX_Inverse43.c:
     complete
     .text       start:0x020016b8 end:0x02001a44
 
@@ -21738,7 +21738,7 @@ src/main/SND_RecvCommandReply.c:
     complete
     .text       start:0x02009eec end:0x02009ffc
 
-src/main/func_0200b918.c:
+src/main/FSi_OpenFileFastCommand.c:
     complete
     .text       start:0x0200b918 end:0x0200b998
 
@@ -21926,7 +21926,7 @@ src/main/func_020a5354.c:
     complete
     .text       start:0x020a5354 end:0x020a5450
 
-src/main/func_02099128.c:
+src/main/EventScript_CreateTask.c:
     complete
     .text       start:0x02099128 end:0x020991a8
 
@@ -22250,7 +22250,7 @@ src/main/func_020840a0.c:
     complete
     .text       start:0x020840a0 end:0x02084244
 
-src/main/func_0203aab4.c:
+src/main/ScriptVm_Run.c:
     complete
     .text       start:0x0203aab4 end:0x0203b6cc
 
@@ -22302,7 +22302,7 @@ src/main/func_0208bef0.c:
     complete
     .text       start:0x0208bef0 end:0x0208c048
 
-src/main/func_0203a838.c:
+src/main/ScriptVm_PushArgumentsV.c:
     complete
     .text       start:0x0203a838 end:0x0203a94c
 
@@ -22490,7 +22490,7 @@ src/main/func_02095064.c:
     complete
     .text       start:0x02095064 end:0x020950f0
 
-src/main/func_0209137c.c:
+src/main/EventScript_FindThreadSlot.c:
     complete
     .text       start:0x0209137c end:0x020913e0
 
@@ -22506,7 +22506,7 @@ src/main/func_02093b84.c:
     complete
     .text       start:0x02093b84 end:0x02093bb8
 
-src/main/func_02091458.c:
+src/main/EventScript_IsThreadRunning.c:
     complete
     .text       start:0x02091458 end:0x020914b4
 
@@ -22878,7 +22878,7 @@ src/main/func_020827f8.c:
     complete
     .text       start:0x020827f8 end:0x02082a30
 
-src/main/func_0209c888.c:
+src/main/EventScript_RunUntilYield.c:
     complete
     .text       start:0x0209c888 end:0x0209c8e8
 
@@ -24515,7 +24515,7 @@ src/main/MTX_Scale43_.s:
     complete
     .text       start:0x02001650 end:0x02001668
 
-src/main/func_0200169c.s:
+src/main/MTX_RotZ43_.s:
     complete
     .text       start:0x0200169c end:0x020016b8
 
@@ -24523,7 +24523,7 @@ src/main/MTX_Identity44_.s:
     complete
     .text       start:0x02001ec0 end:0x02001eec
 
-src/main/func_02001eec.s:
+src/main/MTX_Copy44To43_.s:
     complete
     .text       start:0x02001eec end:0x02001f20
 
@@ -24723,11 +24723,11 @@ src/main/MIi_CpuClearFast.s:
     complete
     .text       start:0x02009458 end:0x020094b4
 
-src/main/func_020094b4.s:
+src/main/MIi_CpuCopyFast.s:
     complete
     .text       start:0x020094b4 end:0x0200950c
 
-src/main/func_0200950c.s:
+src/main/MI_Copy32B.s:
     complete
     .text       start:0x0200950c end:0x02009528
 
@@ -24751,7 +24751,7 @@ src/main/MI_CpuCopy8.s:
     complete
     .text       start:0x02009650 end:0x020097d0
 
-src/main/func_020097d0.s:
+src/main/MI_SwapWord.s:
     complete
     .text       start:0x020097d0 end:0x020097d8
 
@@ -24759,7 +24759,7 @@ src/main/MI_UncompressLZ8.s:
     complete
     .text       start:0x020097d8 end:0x02009874
 
-src/main/func_02009874.s:
+src/main/MI_UncompressHuffman.s:
     complete
     .text       start:0x02009874 end:0x0200996c
 

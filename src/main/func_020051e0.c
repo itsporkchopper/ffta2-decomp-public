@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0200280c(u32, u32, u32, u32, u32, u32, u32 *);
+extern void MTX_PerspectiveW(u32, u32, u32, u32, u32, u32, u32 *);
 extern void G3_LoadMtx44(u32 *);
 
 void func_020051e0(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, u32 *buf)
@@ -9,7 +9,7 @@ void func_020051e0(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, u32 *buf)
     if (buf == 0) {
         buf = local;
     }
-    func_0200280c(a, b, c, d, e, f, buf);
+    MTX_PerspectiveW(a, b, c, d, e, f, buf);
     if (g != 0) {
         *(vu32 *)0x4000440 = 0;
         G3_LoadMtx44(buf);

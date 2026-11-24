@@ -18,7 +18,7 @@ extern s32 data_02131634;
 extern const char data_0211dee0[];
 extern O *func_020da5ec(T *, s32);
 extern void strcpy(char *, s32);
-extern void func_0203a800(O *);
+extern void ScriptVm_Destroy(O *);
 extern void Mem_Free(void);
 extern s32 FileEntry_Open(char *);
 extern s32 FileEntry_GetSize(void);
@@ -26,10 +26,10 @@ extern s32 Mem_AllocHeap5(void);
 extern void FileEntry_StartRead(s32, s32, s32);
 extern s32 FileEntry_IsDone(s32);
 extern void FileEntry_Close(s32);
-extern O *func_0203a7b8(s32, s32, void *);
+extern O *ScriptVm_Create(s32, s32, void *);
 extern s32 func_0207b9b8(Q *);
-extern void func_0203a97c(O *, const char *, s32, s32, s32);
-extern s32 func_0203b6cc(O *);
+extern void ScriptVm_PrepareEntryCall(O *, const char *, s32, s32, s32);
+extern s32 ScriptVm_ResumeAfterDelay(O *);
 extern Node *List_Remove(Node *, Node *);
 extern void func_020d78c0(Node *);
 extern void func_020d7330(void);
@@ -51,7 +51,7 @@ void func_020da6a4(S *self, s32 b, O *o, Node *flag)
 top:
     if (st == 3) {
         strcpy(buf, o->f2d4);
-        func_0203a800(o);
+        ScriptVm_Destroy(o);
         Mem_Free();
         o = (O *)FileEntry_Open(buf);
         st = FileEntry_GetSize();
@@ -64,15 +64,15 @@ w2:
             goto w2;
         }
         FileEntry_Close((s32)o);
-        o = func_0203a7b8(m, 0x800, func_020da5b8);
+        o = ScriptVm_Create(m, 0x800, func_020da5b8);
         o->f2d0 = self;
         st = 2;
     }
     if (flag == 0 && st == 2) {
         q = self->f8;
-        func_0203a97c(o, data_0211dee0, q->f38, q->b34, func_0207b9b8(q));
+        ScriptVm_PrepareEntryCall(o, data_0211dee0, q->f38, q->b34, func_0207b9b8(q));
     }
-    st = func_0203b6cc(o);
+    st = ScriptVm_ResumeAfterDelay(o);
     if (st != 0) {
         self->f0->f0c(1);
         goto top;
@@ -95,6 +95,6 @@ cond:
     if (data_02131634 != 0) {
         Task_Kill();
     }
-    func_0203a800(o);
+    ScriptVm_Destroy(o);
     Mem_Free();
 }

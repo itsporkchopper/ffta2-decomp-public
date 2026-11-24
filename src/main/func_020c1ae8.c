@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char data_0211d408[];
 extern S *data_02131168;
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 func_020c7d1c(void *, s32, s32, u8 *);
 s32 func_020c1ae8(S *s)
 {
@@ -11,7 +11,7 @@ s32 func_020c1ae8(S *s)
     s32 *d;
     s32 b;
     u8 x[2];
-    func_01ff9218(s, data_0211d408, &a, &b, &c, &d);
+    ScriptVm_ReadArguments(s, data_0211d408, &a, &b, &c, &d);
     s->f208 = func_020c7d1c(data_02131168, a, b, x);
     *c = x[0];
     *d = x[1];

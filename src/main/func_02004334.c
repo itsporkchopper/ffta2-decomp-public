@@ -1,7 +1,0 @@
-#include "types.h"
-extern u16 data_0211e8f2;
-extern u32 resetBankForX_(u16 *);
-u32 func_02004334(void) {
-    *(vu32 *)0x04000000 &= ~0x40000000;
-    return resetBankForX_(&data_0211e8f2);
-}

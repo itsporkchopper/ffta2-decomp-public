@@ -48,7 +48,7 @@ extern G data_02130f4c;
 extern B data_02130f58;
 extern void G3_MultMtx43(void *m);
 extern s32 G3X_GetClipMtx(void *buf);
-extern void func_02001eec(void *src, void *dst);
+extern void MTX_Copy44To43_(void *src, void *dst);
 extern void func_0203c118(void);
 extern void G3_LoadMtx44(void);
 extern void func_020b2d28(O *o, Out *out);
@@ -100,7 +100,7 @@ B *func_020b2dc0(O *o, B *p)
     G3_MultMtx43(p);
     while (G3X_GetClipMtx(buf) != 0) {
     }
-    func_02001eec(buf, &data_02130f58);
+    MTX_Copy44To43_(buf, &data_02130f58);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
     func_0203c118();

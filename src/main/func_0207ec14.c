@@ -34,7 +34,7 @@ typedef struct { Cb *f0; u8 pad4[4]; H8 *f8; u8 padc[2]; u8 nib : 4; u8 hi : 4; 
 typedef struct { u8 pad[8]; u8 pad2[0x200]; u32 f208; u8 pad3[0xc4]; P *f2d0; } S;
 
 extern const char data_0211c940[], data_0211c948[], data_0211c94c[], data_0211c954[], data_0211c958[], data_0211c960[], data_0211c964[];
-extern s32 func_01ff9218();
+extern s32 ScriptVm_ReadArguments();
 extern u8 *Battle_GetContext(void);
 extern void func_0207db8c(Z_ *a, u32 b, u32 c, u32 d);
 extern u32 Unit_GetProperty(u32 a, u32 b);
@@ -83,7 +83,7 @@ s32 func_0207ec14(S *self, u32 msg)
     L759:; {
         s32 b, a, c;
         u8 x, z;
-        func_01ff9218(self, data_0211c940, &b, &a, &c);
+        ScriptVm_ReadArguments(self, data_0211c940, &b, &a, &c);
         if (a == 0) x = 0; else x = Unit_GetProperty(a, 2);
         if (b == 0) z = 0; else z = Unit_GetProperty(b, 2);
         func_0207db8c(y->f220, z, x, c);
@@ -111,7 +111,7 @@ s32 func_0207ec14(S *self, u32 msg)
         goto Ldef;
     L773:; {
         s32 a;
-        func_01ff9218(self, data_0211c948, &a);
+        ScriptVm_ReadArguments(self, data_0211c948, &a);
         y->f220->b22 = a;
         if (a != 0) {
             El *l = (El *)func_0207b998(y->f0);
@@ -132,7 +132,7 @@ s32 func_0207ec14(S *self, u32 msg)
         if (p->f110 != 0) goto Ldef;
         r = func_0207c150(y->f220->h20, y->f11c);
         if (r != 0) {
-            func_01ff9218(self, data_0211c94c, &b, &a, &c);
+            ScriptVm_ReadArguments(self, data_0211c94c, &b, &a, &c);
             if ((u32)(c - 1) <= 2) {
                 if (func_02048b6c(y->f220->h20) != 0) return 2;
                 if (func_02048b24(y->f220->h20) != 0) return 2;
@@ -172,7 +172,7 @@ s32 func_0207ec14(S *self, u32 msg)
     }
     L775:; {
         s32 a;
-        func_01ff9218(self, data_0211c954, &a);
+        ScriptVm_ReadArguments(self, data_0211c954, &a);
         y->f220->a28.f28_5 = a;
         y->f220->a28.f28_6 = 0;
         return 2;
@@ -183,7 +183,7 @@ s32 func_0207ec14(S *self, u32 msg)
     L777:; {
         s32 b, a;
         El *l;
-        func_01ff9218(self, data_0211c958, &b, &a);
+        ScriptVm_ReadArguments(self, data_0211c958, &b, &a);
         l = func_0207b9f0(p->f8, b);
         if (l == 0) {
             self->f208 = 0;
@@ -198,13 +198,13 @@ s32 func_0207ec14(S *self, u32 msg)
     }
     L787:; {
         s32 a;
-        func_01ff9218(self, data_0211c960, &a);
+        ScriptVm_ReadArguments(self, data_0211c960, &a);
         y->f220->a28.f28_8 = (a == 0);
         return 2;
     }
     L78e:; {
         s32 a;
-        func_01ff9218(self, data_0211c964, &a);
+        ScriptVm_ReadArguments(self, data_0211c964, &a);
         y->f220->a28.f28_9 = (a == 0);
         return 2;
     }

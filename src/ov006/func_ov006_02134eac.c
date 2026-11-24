@@ -45,7 +45,7 @@ extern s32 data_0212f280;
 extern u8 data_ov006_02136104[], data_ov006_02136114[], data_ov006_02136124[];
 extern u8 data_ov006_02136130[], data_ov006_02136144[], data_ov006_02136154[];
 extern u8 data_ov006_02136160[], data_ov006_02136168[], data_ov006_02136174[];
-extern u8 data_ov006_0213617c[], data_ov006_0213619c[], data_ov006_021361b4[];
+extern u8 gWorldMapMiniWorldMiniPath[], data_ov006_0213619c[], data_ov006_021361b4[];
 extern u8 data_ov006_021361d0[], data_ov006_021361e4[];
 
 extern s32 FileEntry_AreAllDone(void);
@@ -198,7 +198,7 @@ w0:
     data_0212f280 = UiLayout_Load(data_ov006_02136174, 2);
 w3:
     if (UiResource_AreLoadsComplete() == 0) { a->f(1); goto w3; }
-    h0 = FileEntry_OpenAndRead(data_ov006_0213617c, 6);
+    h0 = FileEntry_OpenAndRead(gWorldMapMiniWorldMiniPath, 6);
     data_ov006_02136200->f108 = h0->f10;
     h1 = FileEntry_OpenAndRead(data_ov006_0213619c, 6);
     h2 = FileEntry_OpenAndRead(data_ov006_021361b4, 6);

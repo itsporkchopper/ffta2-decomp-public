@@ -6,7 +6,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } Obj;
 typedef struct { u8 pad[0x12]; u8 f; u8 pad2[5]; } Ent;
 typedef struct { u8 pad[0x140]; Ent *t; } G;
 extern G *gWorldMap;
-extern const char data_ov003_0213f014[];
+extern const char gWorldMapKakusiNodePathFmt[];
 extern s32 SaveData_GetFlag(u16 a);
 extern void sprintf(void *buf, const char *fmt, s32 a);
 extern H *FileEntry_OpenAndRead(void *buf, s32 a);
@@ -29,7 +29,7 @@ body:
         s32 x;
         s8 *src;
         s32 y;
-        sprintf(buf, data_ov003_0213f014, start);
+        sprintf(buf, gWorldMapKakusiNodePathFmt, start);
         h = FileEntry_OpenAndRead(buf, 6);
         im = h->img;
         for (;;) {

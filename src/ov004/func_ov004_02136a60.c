@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 data_ov004_0213dee4[];
+extern u32 gAuctionTextureNames[];
 extern s32 func_020a4120(void *a, void *b, u32 c, s32 d);
 extern u8 func_020a3828(s32 a, void *b, s32 c);
 typedef struct { s16 a; s16 b; s8 c; u8 pad; s16 d; s32 e; u32 pad2; } S;
@@ -11,7 +11,7 @@ s32 func_ov004_02136a60(S *p, s32 unused, u8 *out, s32 idx)
     s32 r;
     Loc l;
     l.a = 0;
-    t = data_ov004_0213dee4[idx];
+    t = gAuctionTextureNames[idx];
     l.b = p->a;
     l.c = p->b;
     l.d = p->c;

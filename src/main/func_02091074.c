@@ -8,7 +8,7 @@ extern void func_020a0670(s32);
 extern s32 func_020d3aec();
 extern void func_02091044();
 extern void func_02090fb8();
-extern u32 func_020991d4(u32);
+extern u32 EventScript_Start(u32);
 extern u32 func_02091304();
 extern void func_02091bd0();
 extern void func_0209100c();
@@ -41,7 +41,7 @@ void func_02091074(S *s)
         return;
     case 1:
         func_02090fb8();
-        data_0212eec8->f0 = func_020991d4((u16)func_020d3aec());
+        data_0212eec8->f0 = EventScript_Start((u16)func_020d3aec());
         data_0212eed0.f36 = 3;
         s->st = 3;
         return;

@@ -5,7 +5,7 @@ typedef struct { u32 f0; u32 f4; T *f8; } S;
 typedef struct { u8 pad[0xa]; u16 fa; } P;
 typedef struct { u8 pad[4]; s16 **f4; } A;
 
-extern S *func_02099128(s32, s32, s32, void *);
+extern S *EventScript_CreateTask(s32, s32, s32, void *);
 extern void func_02099f1c(void);
 extern s32 UnitData_GetProperty(u8, u8, s32);
 extern void func_02099e50(s32, s32);
@@ -29,7 +29,7 @@ S *func_02099b98(A *a, u8 *b, s32 c)
 {
     S *s;
     T *t;
-    s = func_02099128(0x18, (s32)func_02099f1c, **(s16 **)((u8 *)a + 4), a);
+    s = EventScript_CreateTask(0x18, (s32)func_02099f1c, **(s16 **)((u8 *)a + 4), a);
     t = s->f8;
     t->f10 = b[2] | (b[3] << 8);
     if (c != 0) {

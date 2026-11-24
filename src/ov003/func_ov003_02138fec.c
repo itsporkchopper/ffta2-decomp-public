@@ -89,10 +89,10 @@ typedef struct { u8 pad[0x10]; Obj *img; } H;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } CB;
 
 extern u8 *gWorldMap;
-extern const char data_ov003_0213f034[];
-extern const char data_ov003_0213f048[];
+extern const char gWorldMapTexturePathFmt[];
+extern const char gWorldMapAreaPathFmt[];
 extern const s32 data_ov003_0213edb8[];
-extern const char data_ov003_0213f064[];
+extern const char gWorldMapNodeGraPath[];
 extern const char data_ov003_0213f07c[];
 extern const s32 data_ov003_0213ec60[];
 
@@ -163,14 +163,14 @@ void func_ov003_02138fec(CB *cb)
     Ent *e;
     s32 n;
 
-    sprintf(buf, data_ov003_0213f034, GP(s16, 0x100));
+    sprintf(buf, gWorldMapTexturePathFmt, GP(s16, 0x100));
     func_ov003_02134a30();
     h1 = FileEntry_Open((char *)buf);
     v = FileEntry_GetSize(h1);
     img = alloc(v);
     FileEntry_StartRead(h1, img, v);
 
-    sprintf(buf, data_ov003_0213f048, GP(s16, 0x100), data_ov003_0213edb8[GP(s16, 0x100)]);
+    sprintf(buf, gWorldMapAreaPathFmt, GP(s16, 0x100), data_ov003_0213edb8[GP(s16, 0x100)]);
     h2 = FileEntry_Open((char *)buf);
     v = FileEntry_GetSize(h2);
     GP(void *, 0xdc) = alloc(v);
@@ -179,7 +179,7 @@ void func_ov003_02138fec(CB *cb)
     p = GP(u8 *, 0x13c) + SaveData_GetByteVariable(0x16) * 8;
     start = p[1];
     end = p[2];
-    h3 = FileEntry_Open(data_ov003_0213f064);
+    h3 = FileEntry_Open(gWorldMapNodeGraPath);
     v = (end - start + 1) * 0x810;
     GP(void *, 0x8370) = Mem_AllocFromHeap(6, 0x600, 3, 1);
     GP(void *, 0xe0) = alloc2(v);

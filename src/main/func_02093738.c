@@ -11,9 +11,9 @@ extern s32 FileEntry_GetSize();
 extern s32 Mem_AllocFromHeap();
 extern void FileEntry_ReadBlocking();
 extern void FileEntry_Close();
-extern s32 func_0203a760();
+extern s32 ScriptVm_GetContextSizeForProgram();
 extern void MI_CpuFill8();
-extern void func_0203a788();
+extern void ScriptVm_BindProgram();
 extern void func_02100e34();
 #pragma opt_lifetimes off
 void func_02093738(s32 a)
@@ -51,11 +51,11 @@ void func_02093738(s32 a)
     if (data_0212ef38.f[6] == data_0212ef38.f[3]) data_0212ef38.f[6] = -1;
     q = data_0212ef38.f[2];
     if (q == -1) return;
-    n = func_0203a760(q, 0x200);
+    n = ScriptVm_GetContextSizeForProgram(q, 0x200);
     m = n;
     fl = n < 0 ? 0 : (m = n, 1);
     p = Mem_AllocFromHeap(2, m >= 0 ? m : -m, 2, fl);
     MI_CpuFill8(p, 0, m);
-    func_0203a788(p, q, 0x200, func_02100e34);
+    ScriptVm_BindProgram(p, q, 0x200, func_02100e34);
     data_0212ef38.f[7] = p;
 }

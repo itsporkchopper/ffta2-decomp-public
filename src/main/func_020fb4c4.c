@@ -41,7 +41,7 @@ extern u32 List_Remove(u32, u32);
 extern void Mem_Free(u32);
 extern void func_02082388(u8 *, DD *, s32, s32, s32);
 extern void ScriptVm_PushArguments(u32, const void *, ...);
-extern void func_0203a9c4(u32, u32, u32);
+extern void ScriptVm_CallFunction(u32, u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void func_020e70fc(void);
@@ -230,7 +230,7 @@ lad0:
     if (B != 0 && cnt != 0) {
         func_02082388(Battle_GetContext(), d, f30, f30, 0);
         ScriptVm_PushArguments(G(0x910), &data_0211e624);
-        func_0203a9c4(G(0x910), 3, 1);
+        ScriptVm_CallFunction(G(0x910), 3, 1);
         if (f30 != 0) {
             func_02082154(Battle_GetContext(), 0, d);
             func_020fb1b0(w, cnt, 0, d, &head);

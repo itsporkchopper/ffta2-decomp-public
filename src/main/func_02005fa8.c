@@ -5,10 +5,10 @@ typedef struct T { u16 v; u16 x; u16 y; } T;
 extern const T data_02118888[];
 extern const T data_0211888a[];
 extern const T data_0211888c[];
-extern u32 func_0200437c(void);
+extern u32 GX_ResetBankForTex(void);
 void func_02005fa8(void)
 {
-    u32 i = func_0200437c();
+    u32 i = GX_ResetBankForTex();
     data_0211e91c.f14 = i;
     data_0211e91c.f4 = data_02118888[i].v << 12;
     data_0211e91c.f18 = data_0211888a[i].v << 12;

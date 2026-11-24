@@ -3,10 +3,10 @@ typedef struct G { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u3
 extern G data_0211e91c;
 extern s32 GXi_DmaId;
 extern u16 data_02118878[];
-extern s32 func_02004390(void);
+extern s32 GX_ResetBankForTexPltt(void);
 void func_02006190(void)
 {
-    s32 v = func_02004390();
+    s32 v = GX_ResetBankForTexPltt();
     data_0211e91c.fc = v;
     data_0211e91c.f8 = data_02118878[v >> 4] << 12;
 }

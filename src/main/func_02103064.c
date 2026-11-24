@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[8]; u8 *f8; void (*fc)(s32); } A;
 typedef struct { u8 pad[2]; u16 f2; u8 pad2[2]; u16 f6; } Q;
-extern u8 data_0211e754[];
+extern u8 gBattleNaBinDropItemPath[];
 extern void Mem_AllocHeap5Tail(void);
 extern void func_02102f6c(void);
 extern Q *func_02049090(void *, s32 *, void *, void *);
@@ -27,7 +27,7 @@ void func_02103064(A *a)
     u8 *o;
     Q *q;
     o = a->f8;
-    q = func_02049090(data_0211e754, &sp, a, (void *)Mem_AllocHeap5Tail);
+    q = func_02049090(gBattleNaBinDropItemPath, &sp, a, (void *)Mem_AllocHeap5Tail);
     if (q == 0) {
         *(s32 *)(o + 0xe0) = -1;
         return;

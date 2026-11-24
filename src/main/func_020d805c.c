@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char data_0211dc6c[];
@@ -10,7 +10,7 @@ s32 func_020d805c(void *s)
     float fb, fa;
     void *p;
     float u, v;
-    func_01ff9218(s, data_0211dc6c, &id, &fb, &fa);
+    ScriptVm_ReadArguments(s, data_0211dc6c, &id, &fb, &fa);
     p = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, id);
     if (fa > 0) u = 0.5f + 4096.0f * fa; else u = 4096.0f * fa - 0.5f;
     if (fb > 0) v = 0.5f + 4096.0f * fb; else v = 4096.0f * fb - 0.5f;

@@ -10,7 +10,7 @@ extern void BattleCalc_Release(void *);
 extern void func_0201dfac(u32);
 extern void FileEntry_Close(s32);
 extern void Mem_Free(void *);
-extern void func_0203a800(s32);
+extern void ScriptVm_Destroy(s32);
 void func_020c2e84(void)
 {
     BattleCalc_Release((u8 *)Battle_GetContext() + 0xc46c);
@@ -21,7 +21,7 @@ void func_020c2e84(void)
     if (data_02131168.p != 0) {
         if (data_02131168.p->fc != 0) FileEntry_Close(data_02131168.p->fc);
         if (data_02131168.p->f10 != 0) Mem_Free((void *)data_02131168.p->f10);
-        if (data_02131168.p->f20 != 0) func_0203a800(data_02131168.p->f20);
+        if (data_02131168.p->f20 != 0) ScriptVm_Destroy(data_02131168.p->f20);
         if (data_02131168.p->f18 != 0) Mem_Free((void *)data_02131168.p->f18);
         if (data_02131168.p->f14 != 0) Mem_Free((void *)data_02131168.p->f14);
         if (data_02131168.p->f1c != 0) Mem_Free((void *)data_02131168.p->f1c);

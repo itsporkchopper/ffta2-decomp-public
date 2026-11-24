@@ -1,15 +1,15 @@
 #include "types.h"
 extern u8 *gAuction[];
-extern s32 func_0203b6cc(u32 a);
-extern void func_0203a800(u32 a);
+extern s32 ScriptVm_ResumeAfterDelay(u32 a);
+extern void ScriptVm_Destroy(u32 a);
 extern void Mem_Free(void);
 extern void func_ov004_0213442c(u32 a);
 void func_ov004_0213659c(u32 a)
 {
     u8 *p = gAuction[2];
     if (p != 0 && *(u32 *)(p + 0x5c) != 0) {
-        if (func_0203b6cc(*(u32 *)(p + 0x5c)) == 0) {
-            func_0203a800(*(u32 *)(gAuction[2] + 0x5c));
+        if (ScriptVm_ResumeAfterDelay(*(u32 *)(p + 0x5c)) == 0) {
+            ScriptVm_Destroy(*(u32 *)(gAuction[2] + 0x5c));
             Mem_Free();
             *(u32 *)(gAuction[2] + 0x5c) = 0;
         }

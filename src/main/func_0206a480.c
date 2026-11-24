@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 typedef struct { u8 pad[0x30]; s16 f30; u8 pad2[2]; s16 f34; } H;
 typedef struct { s32 x, y, z; } V;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char data_0211c5dc[];
 extern H *UnitActor_FindByUnit(s32, s32);
@@ -17,7 +17,7 @@ s32 func_0206a480(S *s)
     V v1, v2;
     H *h;
     s32 r;
-    func_01ff9218(s, data_0211c5dc, &a, &b, &c, &d);
+    ScriptVm_ReadArguments(s, data_0211c5dc, &a, &b, &c, &d);
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (h != 0) {
         v1.x = h->f30 << 12;

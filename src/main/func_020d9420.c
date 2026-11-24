@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211dd94[];
 extern void *Mem_AllocHeap5(s32);
 extern void func_02103c4c(void *, u32);
@@ -13,7 +13,7 @@ s32 func_020d9420(S *s)
     s32 a;
     void *p;
     W *w = s->f2d0;
-    func_01ff9218(s, data_0211dd94, &a);
+    ScriptVm_ReadArguments(s, data_0211dd94, &a);
     func_02103c4c(w->f120, (u16)a);
     goto cond;
 body:

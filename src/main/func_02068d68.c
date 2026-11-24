@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
-extern void func_01ff9218(void *, const void *, ...);
+extern void ScriptVm_ReadArguments(void *, const void *, ...);
 extern u32 UnitActor_FindByUnit(u8 *, u32);
 extern void func_020642a0(u8 *, u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
@@ -9,7 +9,7 @@ s32 func_02068d68(void *self)
 {
     u32 v;
     u32 h;
-    func_01ff9218(self, data_0211c504, &v);
+    ScriptVm_ReadArguments(self, data_0211c504, &v);
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, v);
     if (h != 0) {
         func_020642a0(Battle_GetContext() + 0x9db8, h, 0);

@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u32 func_020fad24(u32 *);
 extern void func_020fbcf8(u8 *);
 extern void func_020fbd34(u8 *);
 extern u8 *Battle_GetContext(void);
-extern s32 func_0203c0d8(void *, u32);
+extern s32 ScriptVm_DispatchBuiltin(void *, u32);
 extern const char data_0211d55c[];
 extern const char data_0211d564[];
 extern const char data_0211d568[];
@@ -48,28 +48,28 @@ s32 func_020cbad8(Self *self, u32 id)
     u32 t = id - 0xc00;
     switch (t) {
     case 0:
-        func_01ff9218(self, data_0211d55c, &p20, &p1c, &p18);
+        ScriptVm_ReadArguments(self, data_0211d55c, &p20, &p1c, &p18);
         *p1c = p20->f0;
         *p18 = p20->f4;
         return 2;
     case 1:
-        func_01ff9218(self, data_0211d564, &a);
+        ScriptVm_ReadArguments(self, data_0211d564, &a);
         self->f208 = a->f8;
         return 2;
     case 2:
-        func_01ff9218(self, data_0211d568, &b);
+        ScriptVm_ReadArguments(self, data_0211d568, &b);
         self->f208 = b->f12;
         return 2;
     case 3:
-        func_01ff9218(self, data_0211d56c, &c);
+        ScriptVm_ReadArguments(self, data_0211d56c, &c);
         self->f208 = c->f16;
         return 2;
     case 4:
-        func_01ff9218(self, data_0211d570, &d);
+        ScriptVm_ReadArguments(self, data_0211d570, &d);
         self->f208 = func_020fad24(d);
         return 2;
     case 5:
-        func_01ff9218(self, data_0211d574, &e);
+        ScriptVm_ReadArguments(self, data_0211d574, &e);
         self->f208 = (*e) >> 24;
         return 2;
     case 6:
@@ -79,6 +79,6 @@ s32 func_020cbad8(Self *self, u32 id)
         func_020fbd34(Battle_GetContext() + 0xc728);
         return 2;
     default:
-        return func_0203c0d8(self, id);
+        return ScriptVm_DispatchBuiltin(self, id);
     }
 }

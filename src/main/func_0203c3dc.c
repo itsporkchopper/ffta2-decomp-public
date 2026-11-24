@@ -3,7 +3,7 @@
 extern const s16 data_02114774[];
 extern void func_020052ec(s32 a, s32 b, s32 c);
 extern s32 G3X_GetClipMtx(void *p);
-extern void func_02001eec(void *p, s32 q);
+extern void MTX_Copy44To43_(void *p, s32 q);
 extern void func_0203c118(void);
 extern void G3_LoadMtx44(void);
 void func_0203c3dc(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang)
@@ -32,7 +32,7 @@ void func_0203c3dc(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang)
     *(vu32 *)0x400046c = 0x80000;
     if (p == 0) return;
     while (G3X_GetClipMtx(buf) != 0) {}
-    func_02001eec(buf, p);
+    MTX_Copy44To43_(buf, p);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
     func_0203c118();

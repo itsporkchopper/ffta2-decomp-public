@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211de7c[];
 extern s32 func_02024888(void);
 extern s32 func_020248a0(void);
@@ -12,7 +12,7 @@ s32 func_020da280(S *s)
     s32 *t = s->f2d0;
     s32 a, b;
     u8 v;
-    func_01ff9218(s, data_0211de7c, &a, &b);
+    ScriptVm_ReadArguments(s, data_0211de7c, &a, &b);
     if (a == 0) s->f208 = func_02024888(); else s->f208 = func_020248a0();
     func_020496cc(s->f208, *t);
     v = Unit_GetProperty(b, 2);

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char data_0211d468[];
 extern void *data_02131168;
@@ -15,7 +15,7 @@ s32 func_020c225c(S *s)
     u8 a0[2];
     u8 a1[2];
     u8 *r4, *r5;
-    func_01ff9218(s, data_0211d468, &A, &B, &C, &D, &E, &F, &G, &H);
+    ScriptVm_ReadArguments(s, data_0211d468, &A, &B, &C, &D, &E, &F, &G, &H);
     r5 = 0;
     r4 = r5;
     if (D != 0 && E != 0) r4 = a0;

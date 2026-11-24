@@ -17,13 +17,13 @@ extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern s32 Dir_FromDelta(s32, s32);
 extern s32 Unit_GetDirection(u32);
 extern u32 File_ReadAllocated(const void *, u32 *, T *, u32);
-extern u32 func_0203a760(u32, u32);
+extern u32 ScriptVm_GetContextSizeForProgram(u32, u32);
 extern u8 *Mem_AllocHeap5(u32);
-extern void func_0203a788(void *, u32, u32, void *);
+extern void ScriptVm_BindProgram(void *, u32, u32, void *);
 extern Task *Task_Create(u32, void *, u32, u32);
 extern void func_02082afc(void);
 extern void func_020da5b8(void);
-extern void func_0203a97c(void *, const void *, u32, u32, s32);
+extern void ScriptVm_PrepareEntryCall(void *, const void *, u32, u32, s32);
 extern void Task_Pause(T *);
 extern u32 Unit_GetProperty(u32, u32);
 extern u8 *Battle_GetContext(void);
@@ -38,8 +38,8 @@ extern void func_020baa44(u32);
 extern void func_02062034(void);
 extern void func_0206eb8c(u32);
 extern void func_02082388(u8 *, T *, u32, u32, u32);
-extern const u8 data_0211c968[];
-extern const u8 data_0211c984[];
+extern const u8 gBattleCrideOffScriptPath[];
+extern const u8 gBattleCrideScriptPath[];
 extern const u8 data_0211c9a0[];
 void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
 {
@@ -72,21 +72,21 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
         ang = Unit_GetDirection(r8);
     }
     if (e != 0) {
-        r7 = File_ReadAllocated(data_0211c968, &sz, r9, 1);
+        r7 = File_ReadAllocated(gBattleCrideOffScriptPath, &sz, r9, 1);
     } else {
-        r7 = File_ReadAllocated(data_0211c984, &sz, r9, 1);
+        r7 = File_ReadAllocated(gBattleCrideScriptPath, &sz, r9, 1);
     }
-    sz = func_0203a760(r7, 0x800);
+    sz = ScriptVm_GetContextSizeForProgram(r7, 0x800);
     buf = Mem_AllocHeap5(sz);
     MI_CpuFill8(buf, 0, sz);
-    func_0203a788(buf, r7, 0x800, func_020da5b8);
+    ScriptVm_BindProgram(buf, r7, 0x800, func_020da5b8);
     task = Task_Create(5, func_02082afc, 0x1000, 0xa9);
     task->f8 = &st;
     st.f4 = (u32)&w;
     w.f0 = (u32)task;
     w.f4 = (u32)r9;
     st.f0 = (u32)buf;
-    func_0203a97c(buf, data_0211c9a0, r8, d, ang);
+    ScriptVm_PrepareEntryCall(buf, data_0211c9a0, r8, d, ang);
     Task_Pause(r9);
     r9->f0c(1);
     fb(h, (u8)Unit_GetProperty(d ? d : r8, 2));

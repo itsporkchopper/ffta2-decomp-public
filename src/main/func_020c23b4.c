@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 typedef struct { s32 f0; } H;
 extern const char data_0211d484[];
@@ -14,7 +14,7 @@ s32 func_020c23b4(S *s)
     s32 a;
     H *h;
     s32 r;
-    func_01ff9218(s, data_0211d484, &a);
+    ScriptVm_ReadArguments(s, data_0211d484, &a);
     h = func_020c9ef4(g);
     r = List_FindByKey(h->f0, a);
     if (r != 0) func_020c9f28(h, r);

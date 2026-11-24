@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern const char data_0211c938[];
-extern s32 func_01ff9218();
+extern s32 ScriptVm_ReadArguments();
 extern u8 *Battle_GetContext(void);
 extern u32 func_0207b998(u32 a);
 extern u32 *func_0207b9a0(u32 a, u32 *b);
@@ -13,7 +13,7 @@ u32 func_0207eb6c(u32 self, u32 list)
     u8 c, d;
     s32 x, y;
     u32 *p;
-    func_01ff9218(self, data_0211c938, &x, &y);
+    ScriptVm_ReadArguments(self, data_0211c938, &x, &y);
     p = (u32 *)func_0207b998(list);
     goto cond;
     body:

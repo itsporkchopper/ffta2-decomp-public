@@ -23,7 +23,7 @@ extern void func_020a3924(u32);
 extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
-extern void func_0203a800(void);
+extern void ScriptVm_Destroy(void);
 extern void Mem_Free();
 extern void func_020a152c(void);
 
@@ -56,7 +56,7 @@ void func_ov004_021377fc(u32 *arg)
     func_020a3cb8();
     func_020b1950();
     if (gAuction.s->p[0x17] != 0) {
-        func_0203a800();
+        ScriptVm_Destroy();
         Mem_Free();
         gAuction.s->p[0x17] = 0;
     }

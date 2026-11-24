@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern const char data_0211dd00[];
 extern void *UnitActor_FindByUnit(void *, s32);
@@ -21,7 +21,7 @@ s32 func_020d8b00(S *s)
     s32 j;
     s32 n;
     w = s->f2d0;
-    func_01ff9218(s, data_0211dd00, &a, &b, &c, &d, &e);
+    ScriptVm_ReadArguments(s, data_0211dd00, &a, &b, &c, &d, &e);
     o = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (b != 0xff) UnitActor_QueueAnimationByUnit(a, (u16)b, c & 0xff, 0, 0);
 w0:

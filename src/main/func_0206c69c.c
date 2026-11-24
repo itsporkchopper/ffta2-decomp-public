@@ -1,10 +1,10 @@
 #include "types.h"
 extern const char data_02119d20[];
-extern s32 func_0203c094(s32, s32, const char *, s32);
+extern s32 ScriptVm_DispatchNativeFunction(s32, s32, const char *, s32);
 extern void func_020da5b8(s32, s32);
 void func_0206c69c(s32 a, s32 b)
 {
-    if (func_0203c094(a, b, data_02119d20, 0x8a) < 0) {
+    if (ScriptVm_DispatchNativeFunction(a, b, data_02119d20, 0x8a) < 0) {
         func_020da5b8(a, b);
     }
 }

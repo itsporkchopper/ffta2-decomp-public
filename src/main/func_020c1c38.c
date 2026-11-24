@@ -2,11 +2,11 @@
 typedef struct { s32 f0; u8 f4, f5; } G;
 extern const char data_0211d428[];
 extern G *data_02131168;
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 s32 func_020c1c38(void *s)
 {
     s32 *a, *b;
-    func_01ff9218(s, data_0211d428, &a, &b);
+    ScriptVm_ReadArguments(s, data_0211d428, &a, &b);
     *a = data_02131168->f4;
     *b = data_02131168->f5;
     return 2;

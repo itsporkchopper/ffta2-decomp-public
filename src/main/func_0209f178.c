@@ -5,8 +5,8 @@ typedef struct S {
     u8 *f14;
     s32 flag : 1;
 } S;
-extern s32 func_0209c8e8(u8 *cmd, void *fn);
-extern void func_0209d284(void);
+extern s32 EventScript_MeasureCommandBlock(u8 *cmd, void *fn);
+extern void EventScript_OpEnd(void);
 extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuCopy8(u8 *cmd, u8 *p, s32 v);
 extern void func_020919dc(u8 *a, u8 *b);
@@ -37,7 +37,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
     case 0: {
         u8 b[2];
         s16 c[2];
-        s32 r = func_0209c8e8(cmd, (void *)func_0209d284);
+        s32 r = EventScript_MeasureCommandBlock(cmd, (void *)EventScript_OpEnd);
         s32 fl;
         s32 m = r;
         fl = r < 0 ? 0 : (m = r, 1);

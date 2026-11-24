@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211c5fc[];
 extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
@@ -10,7 +10,7 @@ extern s32 UiTextPanel_GetTouchStateById(void);
 s32 func_0206a74c(S *s)
 {
     s32 a;
-    func_01ff9218(s, data_0211c5fc, &a);
+    ScriptVm_ReadArguments(s, data_0211c5fc, &a);
     if (a >= 0x400) {
         s32 f;
         f = Touch_GetFlags();

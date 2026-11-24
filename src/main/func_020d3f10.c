@@ -49,7 +49,7 @@ typedef struct S {
     Ec *p7c;
 } S;
 
-extern const char data_0211db8c[];
+extern const char gWeatherDstFileNameFmt[];
 extern u32 func_020d3bf4(void *rd, Cmd *c);
 extern Ee *func_020d3d74(S *s, u32 id);
 extern Ec *func_020d3dac(S *s, u32 id);
@@ -103,7 +103,7 @@ u32 func_020d3f10(S *s, void *rd)
         if (s->f38 == 0xff) {
             u32 id = c.b1;
             s->f38 = id;
-            OS_SPrintf(buf, data_0211db8c, id);
+            OS_SPrintf(buf, gWeatherDstFileNameFmt, id);
             s->p6c = func_020d3d48(buf);
             if (s->p6c != 0) {
                 ((Fl *)&s->flags)->f0 = 1;

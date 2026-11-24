@@ -5,7 +5,7 @@ typedef struct { u32 x; void *p; u8 a; u8 b; u8 c; u8 d; } S;
 typedef struct { u8 pad[0x10]; u8 *v; } H;
 
 extern u8 *gAuctionSub;
-extern u8 data_ov005_02138d48[];
+extern u8 gAuctionSubBetTimingGaugeBarTexturePath[];
 extern u8 data_ov005_02138d6c[];
 extern u8 data_ov005_02138d74[];
 extern u8 data_ov005_02138d80[];
@@ -86,7 +86,7 @@ void func_ov005_0213563c(C *c)
         if (func_02102900(gAuctionSub + 0x160) && func_02101e54(gAuctionSub + 0x188)) break;
         c->cb(1);
     }
-    h = FileEntry_OpenAndRead(data_ov005_02138d48, 6);
+    h = FileEntry_OpenAndRead(gAuctionSubBetTimingGaugeBarTexturePath, 6);
     r4 = h->v;
     r8 = FileEntry_GetSize(h);
     func_ov005_02133388(c);

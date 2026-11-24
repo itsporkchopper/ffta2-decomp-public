@@ -11,7 +11,7 @@ typedef struct O {
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_SleepThread(void *);
-extern BOOL func_0200bd04(O *);
+extern BOOL FSi_ExecuteSyncCommand(O *);
 
 static inline BOOL has(u32 v, u32 m)
 {
@@ -44,7 +44,7 @@ BOOL FS_WaitAsync(O *o)
     }
     OS_RestoreInterrupts(s);
     if (r5) {
-        return func_0200bd04(o);
+        return FSi_ExecuteSyncCommand(o);
     }
     return o->f14 == 0;
 }

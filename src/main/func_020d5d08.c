@@ -21,8 +21,8 @@ typedef struct {
 } G;
 
 extern G *data_021315e4;
-extern const char data_0211dbb4[];
-extern const char data_0211dbc8[];
+extern const char gWeatherBinFileNameFmt[];
+extern const char gBackdropBinFileNameFmt[];
 extern s32 func_020d3d18(void);
 extern void OS_SPrintf(u8 *, const char *);
 extern void *func_020d3d48(u8 *);
@@ -54,7 +54,7 @@ void func_020d5d08(void)
         b = 0;
         if (ent->h2 != 0xffff) {
             if (g->p80 == 0) {
-                OS_SPrintf(buf, data_0211dbb4);
+                OS_SPrintf(buf, gWeatherBinFileNameFmt);
                 data_021315e4->p80 = func_020d3d48(buf);
             }
             g = data_021315e4;
@@ -66,7 +66,7 @@ void func_020d5d08(void)
         }
         if (ent->h4 != 0xffff) {
             if (g->p84 == 0) {
-                OS_SPrintf(buf, data_0211dbc8);
+                OS_SPrintf(buf, gBackdropBinFileNameFmt);
                 data_021315e4->p84 = func_020d3d48(buf);
             }
             g = data_021315e4;

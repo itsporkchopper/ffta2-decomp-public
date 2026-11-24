@@ -5,7 +5,7 @@
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 func_020b82c8(u32 a, u32 b);
@@ -50,10 +50,10 @@ extern void func_020667ec(void);
 extern void func_020e7098(void);
 extern s32 func_020e70c0(void);
 extern void ScriptVm_PushArguments(void *, const char *, ...);
-extern s32 func_0203a9c4(void *, u32, u32);
+extern s32 ScriptVm_CallFunction(void *, u32, u32);
 extern u32 func_0207b874(void);
 extern void func_020ada80(void);
-extern void func_0203a770(s32, s32);
+extern void ScriptVm_ClearGlobals(s32, s32);
 extern void func_0208328c(s32);
 extern void func_02057958(u8 *p, s32 a);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
@@ -131,7 +131,7 @@ s32 func_0206776c(u8 *self)
     s32 r10;
     s32 r11;
     MI_CpuFill8(en, 0, 0xa8);
-    func_01ff9218(self, data_0211c4cc, &A, &B, &C);
+    ScriptVm_ReadArguments(self, data_0211c4cc, &A, &B, &C);
     A0 = A;
     MI_CpuFill8(&t74, 0, 0x14);
     t74.b6 = 1;
@@ -426,11 +426,11 @@ wend:
         r4 = 1;
         WAITWHILE(func_020e70c0() == 0)
         ScriptVm_PushArguments((void *)F(u32, 0xc910), data_0211c4d4);
-        func_0203a9c4((void *)F(u32, 0xc910), 2, 1);
+        ScriptVm_CallFunction((void *)F(u32, 0xc910), 2, 1);
         r4 = (u32)Battle_GetContext();
         *(u32 *)((u8 *)r4 + 0xc91c) = func_0207b874();
         func_020ada80();
-        func_0203a770(F(s32, 0xc4a4), 0x10);
+        ScriptVm_ClearGlobals(F(s32, 0xc4a4), 0x10);
         func_0208328c(1);
         func_02057958(Battle_GetContext() + 0x1b8 + 0x9c00, 0x14);
         if (r5 == 0) {

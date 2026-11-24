@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char data_0211c5c0[];
 extern s32 func_02049b38(s32, s32, s32);
 s32 func_0206a2c0(S *s)
 {
     s32 a, b;
-    func_01ff9218(s, data_0211c5c0, &a, &b);
+    ScriptVm_ReadArguments(s, data_0211c5c0, &a, &b);
     s->f208 = func_02049b38(a, b, *(s32 *)(Battle_GetContext() + 0xc90c));
     return 2;
 }

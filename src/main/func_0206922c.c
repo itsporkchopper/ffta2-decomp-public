@@ -1,6 +1,6 @@
 #include "types.h"
 extern const char data_0211c52c[];
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 func_020a0788(void);
 extern void Unit_GetTilePosition(s32 a, u8 *b, u8 *c);
 extern void func_020a0798(s32 a);
@@ -13,7 +13,7 @@ s32 func_0206922c(void *self)
     u8 x, y;
     u8 *g;
     s32 r;
-    func_01ff9218(self, data_0211c52c, &a, &b);
+    ScriptVm_ReadArguments(self, data_0211c52c, &a, &b);
     r = func_020a0788();
     if (r != 1 && r != 2) goto no;
     Unit_GetTilePosition(a, &x, &y);

@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u8 data_0211be84[];
-extern u8 data_0211bea0[];
+extern u8 gCommonCTrapPath[];
+extern u8 gCommonCKirariPath[];
 extern struct { u32 p0; u32 p4; u32 p8; u32 pc; } data_02127cfc;
 extern void *FileEntry_Open(void *);
 extern u32 FileEntry_GetSize(void *);
@@ -15,14 +15,14 @@ void func_02021f40(void)
 {
     void *h, *b;
     u32 sz;
-    h = FileEntry_Open(data_0211be84);
+    h = FileEntry_Open(gCommonCTrapPath);
     sz = FileEntry_GetSize(h);
     b = Mem_AllocByCategory(sz, 2);
     FileEntry_ReadBlocking(h, b, sz);
     FileEntry_Close(h);
     data_02127cfc.pc = func_02022060(b, 1);
     Mem_FreeAny(b);
-    h = FileEntry_Open(data_0211bea0);
+    h = FileEntry_Open(gCommonCKirariPath);
     sz = FileEntry_GetSize(h);
     b = Mem_AllocByCategory(sz, 2);
     FileEntry_ReadBlocking(h, b, sz);

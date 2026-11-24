@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char data_0211c5f0[];
 extern s32 func_020e0a00(s32, s32, s32);
@@ -8,7 +8,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 s32 func_0206a674(S *s)
 {
     s32 a, b;
-    func_01ff9218(s, data_0211c5f0, &a, &b);
+    ScriptVm_ReadArguments(s, data_0211c5f0, &a, &b);
     for (;;) {
         if (a >= 16) {
             if (func_020e0a00(1, a, (u16)b) != 0) break;

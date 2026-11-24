@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211dd40[];
 typedef struct { u8 pad[8]; void *f8; } W;
 typedef struct { u8 pad[0x208]; u32 f208; u8 pad2[0xc4]; W *f2d0; } S;
@@ -10,7 +10,7 @@ s32 func_020d9010(S *s)
     s32 a;
     void *p;
     W *w = s->f2d0;
-    func_01ff9218(s, data_0211dd40, &a);
+    ScriptVm_ReadArguments(s, data_0211dd40, &a);
     p = func_0207b9f0(w->f8, a);
     if (p == 0) s->f208 = 0; else s->f208 = func_0207ba74(p);
     return 2;

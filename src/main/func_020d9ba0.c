@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211de04[];
 extern void func_020d76f0(void *, s32, s32 *, s32 *);
 extern void func_0206dd94(s32, s32, s32);
@@ -9,7 +9,7 @@ s32 func_020d9ba0(u8 *s)
 {
     T *t = *(T **)(s + 0x2d0);
     s32 a, mode, x, y;
-    func_01ff9218(s, data_0211de04, &a, &mode);
+    ScriptVm_ReadArguments(s, data_0211de04, &a, &mode);
     func_020d76f0(t->f124, t->h114, &x, &y);
     switch (mode) {
     case 0: func_0206dd94(x - 0x80, y - 0x78, a); break;

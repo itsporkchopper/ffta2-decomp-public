@@ -4,7 +4,7 @@ typedef struct { u16 id; u8 pad[0x1a]; } E;
 typedef struct { u8 pad0[6]; s16 n; u8 pad8[0x10]; E e[1]; } H;
 extern void *data_02131168;
 extern const char data_0211d464[];
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern H *func_020c9ef4(void *);
 extern s32 func_020458a8(s32);
 extern s32 func_02047104(s32);
@@ -19,7 +19,7 @@ s32 func_020c20f8(S *s)
     s32 i;
     H *h;
     i = (s32)data_02131168;
-    func_01ff9218(s, data_0211d464, &mode);
+    ScriptVm_ReadArguments(s, data_0211d464, &mode);
     h = func_020c9ef4((void *)i);
     switch (mode) {
     case 0:

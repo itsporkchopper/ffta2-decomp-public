@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u8 pad[13]; u8 fd; u8 pad2[2]; u16 f10; u16 f12; u8 f14; } O;
 typedef struct { u8 pad[8]; O *o; } R;
-extern R *func_02099128(u32 a, void *b, s32 c, u32 *d);
+extern R *EventScript_CreateTask(u32 a, void *b, s32 c, u32 *d);
 extern void func_0209a46c(void);
 R *func_0209a3b4(u32 *a, u8 *b)
 {
-    R *r = func_02099128(0x18, func_0209a46c, *(s16 *)a[1], a);
+    R *r = EventScript_CreateTask(0x18, func_0209a46c, *(s16 *)a[1], a);
     O *o = r->o;
     o->fd = 0;
     o->f10 = b[2];

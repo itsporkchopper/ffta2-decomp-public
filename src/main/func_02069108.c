@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char data_0211c524[];
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void func_0206ebdc(s32 a);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
@@ -10,7 +10,7 @@ s32 func_02069108(void *self)
 {
     s32 a;
     s32 t;
-    func_01ff9218(self, data_0211c524, &a);
+    ScriptVm_ReadArguments(self, data_0211c524, &a);
     func_0206ebdc(a);
     t = 1;
     goto c1;

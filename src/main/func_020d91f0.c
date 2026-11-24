@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern const char data_0211dd70[];
 extern void func_0206e8f8(s32, u32, u32);
@@ -10,7 +10,7 @@ s32 func_020d91f0(S *s)
 {
     s32 a, b, c;
     W *w = s->f2d0;
-    func_01ff9218(s, data_0211dd70, &a, &b, &c);
+    ScriptVm_ReadArguments(s, data_0211dd70, &a, &b, &c);
     func_0206e8f8(a, b & 0xff, (u16)c);
     goto cond;
 body:

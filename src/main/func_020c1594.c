@@ -1,12 +1,12 @@
 #include "types.h"
 extern u8 data_0211d39c[];
-extern void func_01ff9218(u8 *o, u8 *fmt, u32 *p, u32 *q);
+extern void ScriptVm_ReadArguments(u8 *o, u8 *fmt, u32 *p, u32 *q);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 s32 func_020c1594(u8 *o)
 {
     u32 x, y;
-    func_01ff9218(o, data_0211d39c, &x, &y);
+    ScriptVm_ReadArguments(o, data_0211d39c, &x, &y);
     switch (y) {
     case 0: *(u32 *)(o + 0x208) = Unit_GetProperty(x, 0x1d); break;
     case 1: *(u32 *)(o + 0x208) = Unit_GetProperty(x, 0x1e); break;

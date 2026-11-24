@@ -4,7 +4,7 @@ extern void func_020c28e8(void);
 extern void func_0209247c(void);
 extern void func_0206f4f4(void *m);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_0203b6cc(void *h);
+extern s32 ScriptVm_ResumeAfterDelay(void *h);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 FileEntry_HasFreeSlot(void);
 extern s32 FileEntry_Open(void *a);
@@ -12,8 +12,8 @@ extern s32 FileEntry_GetSize(s32 a);
 extern void FileEntry_StartRead(s32 a, void *b, s32 c);
 extern s32 FileEntry_IsDone(s32 a);
 extern void FileEntry_Close(s32 a);
-extern void func_0203a788(void *a, void *b, s32 c, void *d);
-extern void func_0203a97c(void *a, void *b, s32 c);
+extern void ScriptVm_BindProgram(void *a, void *b, s32 c, void *d);
+extern void ScriptVm_PrepareEntryCall(void *a, void *b, s32 c);
 extern void func_0206f810(void);
 extern void func_0206c69c(void);
 extern u8 data_0211c7a4[];
@@ -35,7 +35,7 @@ void func_0206fa3c(M *m)
         if (Battle_GetContext() == 0) break;
         HH->f2d0 = (u32 *)buf;
         *(M **)buf = m;
-        r = func_0203b6cc(HH);
+        r = ScriptVm_ResumeAfterDelay(HH);
         if (r == 0) break;
         if (r == 3) {
             b = Battle_GetContext();
@@ -48,8 +48,8 @@ void func_0206fa3c(M *m)
             for (;;) { if (FileEntry_IsDone(r7) != 0) break; m->cb(1); }
             FileEntry_Close(r7);
             MI_CpuFill8(HH, 0, 0x2dc);
-            func_0203a788(HH, r4, 0x400, func_0206c69c);
-            func_0203a97c(HH, data_0211c7a4, 0);
+            ScriptVm_BindProgram(HH, r4, 0x400, func_0206c69c);
+            ScriptVm_PrepareEntryCall(HH, data_0211c7a4, 0);
             b = Battle_GetContext();
             *(u8 *)(b + 0xc93c) = *(s8 *)(b + 0xc93c) - 1;
         }

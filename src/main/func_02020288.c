@@ -47,7 +47,7 @@ extern s32 FS_SeekFile(void *p, u32 a, u32 b);
 extern void func_020201c0(void);
 extern void func_020201e8(void);
 extern void MIi_CpuCopy16(void *dst, void *src, u32 n);
-extern void func_020094b4(void *dst, void *src, u32 n);
+extern void MIi_CpuCopyFast(void *dst, void *src, u32 n);
 
 void func_02020288(s32 a)
 {
@@ -126,8 +126,8 @@ void func_02020288(s32 a)
     data_0212778c += 0x400;
     switch (data_021277d0->kind) {
     case 0:
-        func_020094b4(r8, r4, 0x800);
-        func_020094b4(r9, r5, 0x800);
+        MIi_CpuCopyFast(r8, r4, 0x800);
+        MIi_CpuCopyFast(r9, r5, 0x800);
         return;
     case 1:
         break;

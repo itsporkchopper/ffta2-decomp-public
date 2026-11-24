@@ -24,7 +24,7 @@ extern void FS_ReadFile(u8 *o, u32 a, u32 b);
 extern void func_02020900(void);
 extern void MI_UncompressLZ8(u32 a, u32 b);
 extern void func_0200996c(u32 a, u32 b);
-extern void func_02009874(u32 a, u32 b);
+extern void MI_UncompressHuffman(u32 a, u32 b);
 extern void func_0201df90(void);
 
 void func_0201f850(void)
@@ -83,7 +83,7 @@ body:
             break;
         case 3:
         case 4:
-            func_02009874(e->f1c, e->f10);
+            MI_UncompressHuffman(e->f1c, e->f10);
             break;
         case 5:
         case 6:
@@ -95,7 +95,7 @@ body:
                 MI_UncompressLZ8(e->f1c, e->f10);
                 break;
             case 0x20:
-                func_02009874(e->f1c, e->f10);
+                MI_UncompressHuffman(e->f1c, e->f10);
                 break;
             case 0x30:
                 func_0200996c(e->f1c, e->f10);

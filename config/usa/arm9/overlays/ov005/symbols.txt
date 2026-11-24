@@ -79,7 +79,7 @@ data_ov005_02138cf6 kind:data(any) addr:0x02138cf6
 data_ov005_02138d06 kind:data(any) addr:0x02138d06
 data_ov005_02138d16 kind:data(any) addr:0x02138d16
 data_ov005_02138d40 kind:data(any) addr:0x02138d40
-data_ov005_02138d48 kind:data(any) addr:0x02138d48
+gAuctionSubBetTimingGaugeBarTexturePath kind:data(any) addr:0x02138d48
 data_ov005_02138d6c kind:data(any) addr:0x02138d6c
 data_ov005_02138d74 kind:data(any) addr:0x02138d74
 data_ov005_02138d80 kind:data(any) addr:0x02138d80

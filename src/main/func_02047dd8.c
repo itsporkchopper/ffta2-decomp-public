@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; void (*fn)(s32); } W;
 typedef struct { u8 pad0[2]; u16 h2; u8 pad4[2]; u16 h6; } A;
 typedef struct { u8 pad[4]; s32 f4; s32 f8; } B;
-extern u8 data_0211c128[];
+extern u8 gBattleNaDirCursorPath[];
 extern s32 FileEntry_HasFreeSlot(void);
 extern s32 FileEntry_Open(void *p);
 extern s32 FileEntry_GetSize(s32 h);
@@ -33,7 +33,7 @@ w1:
         w->fn(1);
         goto w1;
     }
-    r6 = FileEntry_Open(data_0211c128);
+    r6 = FileEntry_Open(gBattleNaDirCursorPath);
     sz = FileEntry_GetSize(r6);
     r5 = Mem_AllocHeap5(sz);
     FileEntry_StartRead(r6, r5, sz);

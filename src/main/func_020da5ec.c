@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-extern const char data_0211dec4[];
+extern const char gBattleAbtScriptPathFmt[];
 extern s32 FileEntry_HasFreeSlot(void);
 extern void OS_SPrintf(char *, const char *, s32);
 extern s32 FileEntry_Open(char *);
@@ -10,7 +10,7 @@ extern s32 Mem_AllocHeap5(void);
 extern void FileEntry_StartRead(s32, s32, s32);
 extern s32 FileEntry_IsDone(s32);
 extern void FileEntry_Close(s32);
-extern void func_0203a7b8(s32, s32, void *);
+extern void ScriptVm_Create(s32, s32, void *);
 extern void func_020da5b8(void);
 
 void func_020da5ec(T *t, s32 a)
@@ -23,7 +23,7 @@ w1:
         t->f0c(1);
         goto w1;
     }
-    OS_SPrintf(buf, data_0211dec4, a);
+    OS_SPrintf(buf, gBattleAbtScriptPathFmt, a);
     h = FileEntry_Open(buf);
     n = FileEntry_GetSize();
     m = Mem_AllocHeap5();
@@ -34,5 +34,5 @@ w2:
         goto w2;
     }
     FileEntry_Close(h);
-    func_0203a7b8(m, 0x800, func_020da5b8);
+    ScriptVm_Create(m, 0x800, func_020da5b8);
 }

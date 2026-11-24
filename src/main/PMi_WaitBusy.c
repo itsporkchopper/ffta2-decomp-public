@@ -8,7 +8,7 @@ typedef struct {
 extern T data_02120a0c;
 extern u32 data_02120a24;
 extern s32 func_02008b84(void);
-extern void func_0200ad24(void);
+extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
 void PMi_WaitBusy(void)
 {
@@ -18,7 +18,7 @@ void PMi_WaitBusy(void)
     }
     do {
         if (func_02008b84() == 0x80) {
-            func_0200ad24();
+            PXIi_HandlerRecvFifoNotEmpty();
         }
     } while (*q != 0);
 }

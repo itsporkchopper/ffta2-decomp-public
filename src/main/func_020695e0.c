@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern const char data_0211c560[];
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 func_02091f4c(s32 a);
 s32 func_020695e0(S *self)
 {
     s32 a;
     s32 v;
-    func_01ff9218(self, data_0211c560, &a);
+    ScriptVm_ReadArguments(self, data_0211c560, &a);
     switch (a) {
     case 1: v = 1; break;
     case 2: v = 2; break;

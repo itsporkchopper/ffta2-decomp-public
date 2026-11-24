@@ -6,7 +6,7 @@ extern void func_020c2e84(void);
 extern void Mem_Free(void *p);
 extern void func_02047f38(void);
 extern void func_0207270c(u32 a);
-extern void *func_0203a800(void);
+extern void *ScriptVm_Destroy(void);
 extern void func_02057d50(void *p);
 extern void func_0203db14(void *p);
 extern void func_0203cb3c(void *p);
@@ -31,7 +31,7 @@ void func_0206f810(void)
         func_0207270c(F(0xc91c));
         F(0xc91c) = 0;
         if (F(0xc910) != 0) {
-            Mem_Free(func_0203a800());
+            Mem_Free(ScriptVm_Destroy());
         }
         func_02057d50(gBattleControl.p + 0x9db8);
         func_0203db14(gBattleControl.p + 0x3dec);

@@ -14,7 +14,7 @@ extern void func_02057918(void *a, void *b);
 extern void func_020fa8e0(void *a, void *b);
 extern void func_02022e8c(s32 a);
 extern void func_020491e4(void *a, void *b);
-extern u8 data_0211c734[], data_0211c74c[], data_0211c768[], data_0211c77c[], data_0211c790[];
+extern u8 gBattleAtProcessPath[], gBattleNaUnitAnimTablePath[], gBattleNaSplashPath[], gBattleNaShadowPath[], gBattleNaXLShadowPath[];
 extern void func_0206f2c4(void), func_0206f360(void), func_0206f388(void), func_0206f3f4(void), func_0206f474(void);
 extern void func_02042700(void), Mem_AllocHeap5(void), Mem_AllocHeap5Tail(void);
 void func_0206f4f4(M *m)
@@ -34,10 +34,10 @@ void func_0206f4f4(M *m)
     *(u32 *)(r4 + 0xc944) = *(u32 *)0x027ffc3c;
     *(u32 *)(r4 + 0xc948) = 0x5d588b65;
     *(u32 *)(r4 + 0xc94c) = 0x269ec3;
-    func_02049168(l.st, data_0211c734, func_0206f2c4, r4, 0xa9, 0x1000);
-    func_02049168(l.st, data_0211c74c, func_0206f360, r4, 0xa9, 0x1000);
-    func_02049168(l.st, data_0211c768, func_0206f388, r4, 0xa9, 0x1000);
-    func_02049168(l.st, data_0211c77c, func_0206f3f4, r4, 0xa9, 0x1000);
+    func_02049168(l.st, gBattleAtProcessPath, func_0206f2c4, r4, 0xa9, 0x1000);
+    func_02049168(l.st, gBattleNaUnitAnimTablePath, func_0206f360, r4, 0xa9, 0x1000);
+    func_02049168(l.st, gBattleNaSplashPath, func_0206f388, r4, 0xa9, 0x1000);
+    func_02049168(l.st, gBattleNaShadowPath, func_0206f3f4, r4, 0xa9, 0x1000);
     func_0203c95c(r4, func_02042700, Mem_AllocHeap5, Mem_AllocHeap5Tail);
     func_0203da7c(r4 + 0x3dec, r4);
     func_02057918(r4 + 0x9db8, r4 + 0x3dec);
@@ -47,7 +47,7 @@ void func_0206f4f4(M *m)
         m->cb(1);
     }
     if (f & 2) {
-        func_02049168(l.st, data_0211c790, func_0206f474, r4, 0xa9, 0x1000);
+        func_02049168(l.st, gBattleNaXLShadowPath, func_0206f474, r4, 0xa9, 0x1000);
     }
     func_020fa8e0(r4 + 0xc728, m);
     func_02022e8c(0);

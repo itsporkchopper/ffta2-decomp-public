@@ -3,7 +3,7 @@ typedef struct { u8 pad[8]; u8 f8; u8 f9; } T;
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char data_0211c588[];
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern T *Unit_GetProperty(s32 a, s32 b);
@@ -20,7 +20,7 @@ s32 func_02069cbc(S *self)
     void *p;
     s32 n, t;
     T *tt;
-    func_01ff9218(self, data_0211c588, &a, &b, &c, &d, &e, &f);
+    ScriptVm_ReadArguments(self, data_0211c588, &a, &b, &c, &d, &e, &f);
     id = a;
     if (id == 0) {
         self->f208 = 0;

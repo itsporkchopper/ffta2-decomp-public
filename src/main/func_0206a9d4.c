@@ -15,7 +15,7 @@ typedef struct {
     u32 w14;
     u32 w18;
 } St;
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char data_0211c614[];
 extern const char data_0211c61c[];
@@ -78,7 +78,7 @@ s32 func_0206a9d4(void *self)
     s32 a, cmd;
     s32 done;
     s32 tmp;
-    func_01ff9218(self, data_0211c614, &a, &cmd);
+    ScriptVm_ReadArguments(self, data_0211c614, &a, &cmd);
     done = 0;
     func_020700dc(Battle_GetContext() + 0x6c + 0xc400);
     for (;;) {

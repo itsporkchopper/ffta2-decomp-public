@@ -29,7 +29,7 @@ extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_02062228(s32, s32);
 extern s32 func_020c2a20(s32);
 extern s32 func_020c292c(O *, const char *, s32, void *);
-extern s32 func_0203a760(s32, s32);
+extern s32 ScriptVm_GetContextSizeForProgram(s32, s32);
 extern s32 func_02042724(s32);
 extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void func_02082a98(void *);
@@ -135,7 +135,7 @@ c1:
     t->f7e = (u8)avg;
     n = (t->f18 = func_020c292c(p1, data_0211d4cc, avg, &t->fc));
     i = 0;
-    cnt = func_0203a760(n, 0x1000);
+    cnt = ScriptVm_GetContextSizeForProgram(n, 0x1000);
     if (cnt > 0) i = cnt;
     t->f20 = func_02042724(i);
     goto c4;

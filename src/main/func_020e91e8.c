@@ -84,7 +84,7 @@ extern K *func_020e8ce8(S4 *, u32);
 extern P0 *func_020e8cb4(P0 *, u32);
 extern void MTX_Identity43_(M *);
 extern void MTX_Scale43_(M *, s32, s32, s32);
-extern void func_0200169c(M *, s32, s32);
+extern void MTX_RotZ43_(M *, s32, s32);
 extern void MTX_Concat43(M *, M *, M *);
 extern s32 FX_Div(s32, s32);
 extern s32 func_02048134(u32);
@@ -290,7 +290,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
         s32 q = ((ang >> 12) * 0xffff) / 360;
         s32 idx = (u16)q >> 4;
         s32 c1 = data_02114774[idx * 2 + 1];
-        func_0200169c(&mc0, data_02114774[idx * 2], c1);
+        MTX_RotZ43_(&mc0, data_02114774[idx * 2], c1);
     }
     {
         s32 a = node->b20 << 12;

@@ -1,6 +1,6 @@
 #include "types.h"
 extern const char data_0211c55c[];
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 func_02089508(void);
 extern u8 *Battle_GetContext(void);
 extern void func_02057958(u8 *p, s32 a);
@@ -10,7 +10,7 @@ extern void func_0206764c(u32 a);
 s32 func_0206955c(void *self)
 {
     s32 a;
-    func_01ff9218(self, data_0211c55c, &a);
+    ScriptVm_ReadArguments(self, data_0211c55c, &a);
     if (func_02089508() == 0)
         func_02057958(Battle_GetContext() + 0x1b8 + 0x9c00, -30);
     func_0206ebdc(a);

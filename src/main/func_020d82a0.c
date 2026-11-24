@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211dc88[];
 extern u32 _fflt(s32);
 typedef struct { u32 x, y, z, w; } E;
@@ -9,7 +9,7 @@ s32 func_020d82a0(S *s)
 {
     s32 a, b, c;
     W *w = s->f2d0;
-    func_01ff9218(s, data_0211dc88, &a, &b, &c);
+    ScriptVm_ReadArguments(s, data_0211dc88, &a, &b, &c);
     w->e[w->f0c].x = _fflt(a);
     w->e[w->f0c].y = _fflt(b);
     w->e[w->f0c].z = _fflt(c);

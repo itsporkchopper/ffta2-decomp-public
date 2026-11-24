@@ -71,10 +71,10 @@ extern void func_0206db0c(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
 extern float _fmul(float a, float b);
 extern s32 _ffix(float a);
 extern void *File_ReadAllocated(void *a, void *b, Vt *v, u32 z);
-extern void *func_0203a7b8(void *a, u32 b, void *c);
+extern void *ScriptVm_Create(void *a, u32 b, void *c);
 extern void OS_SPrintf(void *d, const void *s, u32 a);
-extern const u8 data_0211c8f8[];
-extern const u8 data_0211c914[];
+extern const u8 gBattleMburstScriptPath[];
+extern const u8 gBattleSpaScriptPathFmt[];
 extern const u8 data_0211c930[];
 extern void func_020da5b8(void);
 extern u16 func_02048f74(u32 a, u32 b, u32 c, u32 d);
@@ -92,7 +92,7 @@ extern void *Task_Create(u32 a, void *cb, u32 b, u32 c);
 extern void func_0207c684(void *v);
 extern void *func_020da5ec(Vt *v, u32 a);
 extern void ScriptVm_PushArguments(void *o, const void *f, u32 a, u32 b);
-extern s32 func_0203a9c4(void *o, u32 a, u32 b);
+extern s32 ScriptVm_CallFunction(void *o, u32 a, u32 b);
 extern u32 func_020242f0(u32 a, u32 b);
 extern void func_020496cc(u32 a, Vt *v);
 extern void Task_Kill(void *p);
@@ -148,14 +148,14 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
         func_0206db7c(0, 0, 0, 0, 1, a0->vt);
     }
     if (s->b35 != 7 && s->b35 != 8) goto notgame;
-    o->f8 = func_0203a7b8(File_ReadAllocated((void *)data_0211c8f8, &l.x, a0->vt, 1), 0x800, func_020da5b8);
+    o->f8 = ScriptVm_Create(File_ReadAllocated((void *)gBattleMburstScriptPath, &l.x, a0->vt, 1), 0x800, func_020da5b8);
     goto afterstr;
 notgame:
     {
         u32 k = s->h12;
         if (k != 0 && k <= 4) {
-            OS_SPrintf(l.buf, data_0211c914, k);
-            o->f8 = func_0203a7b8(File_ReadAllocated(l.buf, &l.xx, a0->vt, 1), 0x800, func_020da5b8);
+            OS_SPrintf(l.buf, gBattleSpaScriptPathFmt, k);
+            o->f8 = ScriptVm_Create(File_ReadAllocated(l.buf, &l.xx, a0->vt, 1), 0x800, func_020da5b8);
         }
     }
 afterstr:
@@ -246,7 +246,7 @@ cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f3
             ob->f21c = func_020da5b8;
             ScriptVm_PushArguments(o->f8, data_0211c930, s->f38, s->b34);
             {
-                s32 n = func_0203a9c4(o->f8, 0, 1);
+                s32 n = ScriptVm_CallFunction(o->f8, 0, 1);
                 if (n > 0) r5 = (u8)n;
             }
         }

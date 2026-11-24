@@ -28,7 +28,7 @@ extern void func_0203cc98(void *p);
 extern void func_0203d0f0(void *p);
 extern void func_02064a48(void *p);
 extern void ScriptVm_PushArguments(u32 a, const void *b, ...);
-extern s32 func_0203a9c4(u32 a, s32 b, s32 c);
+extern s32 ScriptVm_CallFunction(u32 a, s32 b, s32 c);
 extern s32 func_02061bdc(void *p, s32 a, s32 b, u32 c, s32 d);
 extern void func_0205e280(void *p);
 extern void func_020ef2f8(u32 v);
@@ -75,9 +75,9 @@ void func_02057614(void)
     func_02064a48(PTR(0x9db8));
     if (Battle_GetContext()->f930 & 1) {
         ScriptVm_PushArguments(Battle_GetContext()->f910, data_0211c434);
-        r4 = func_0203a9c4(Battle_GetContext()->f910, 4, 1);
+        r4 = ScriptVm_CallFunction(Battle_GetContext()->f910, 4, 1);
         ScriptVm_PushArguments(Battle_GetContext()->f910, data_0211c438);
-        r6 = func_0203a9c4(Battle_GetContext()->f910, 6, 1);
+        r6 = ScriptVm_CallFunction(Battle_GetContext()->f910, 6, 1);
         r7 = (Battle_GetContext()->f930 & 0x10) ? 1 : 0;
         {
             G *g = Battle_GetContext();
@@ -89,7 +89,7 @@ void func_02057614(void)
         }
         if (r5 != r4) {
             ScriptVm_PushArguments(Battle_GetContext()->f910, data_0211c43c, r5);
-            func_0203a9c4(Battle_GetContext()->f910, 5, 1);
+            ScriptVm_CallFunction(Battle_GetContext()->f910, 5, 1);
         }
     }
     func_0205e280(PTR(0x9db8));

@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_02007c3c(void);
-extern void func_0200ab20(void);
+extern void PXI_Init(void);
 extern void func_02006834(void);
 extern void func_02007d40(void);
 extern void func_020065dc(void);
@@ -20,7 +20,7 @@ extern void func_02007bd4(void);
 void func_02007bf4(void)
 {
     func_02007c3c();
-    func_0200ab20();
+    PXI_Init();
     func_02006834();
     func_02007d40();
     func_020065dc();

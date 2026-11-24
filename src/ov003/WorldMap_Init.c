@@ -85,9 +85,9 @@ extern u8 data_ov003_0213ee6c[], data_ov003_0213ee78[], data_ov003_0213ee84[], d
 extern u8 data_ov003_0213ee9c[], data_ov003_0213eea8[], data_ov003_0213eeb4[], data_ov003_0213eec0[];
 extern u8 data_ov003_0213eecc[], data_ov003_0213eed8[], data_ov003_0213eee4[], data_ov003_0213eef0[];
 extern u8 data_ov003_0213eefc[], data_ov003_0213ef0c[], data_ov003_0213ef18[];
-extern u8 data_ov003_0213ef20[], data_ov003_0213ef38[], data_ov003_0213ef4c[], data_ov003_0213ef60[];
-extern u8 data_ov003_0213ef78[], data_ov003_0213ef94[], data_ov003_0213efac[], data_ov003_0213efc0[];
-extern u8 data_ov003_0213efd8[], data_ov003_0213eff0[], data_ov003_0213f008[];
+extern u8 gWorldMapSSelectPalettePath[], gWorldMapS01PalettePath[], gWorldMapSLocaPalettePath[], gWorldMapWolrdBackPalettePath[];
+extern u8 gWorldMapWolrdBack2PalettePath[], gWorldMapWorldMiniPath[], gWorldMapWorldPath[], gWorldMapShipLinePath[];
+extern u8 gWorldMapAirLine2TexturePath[], gWorldMapAirLine1TexturePath[], data_ov003_0213f008[];
 
 extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
@@ -218,19 +218,19 @@ void WorldMap_Init(Self *self)
     gWorldMap->f110 = 0x3f800000;
     gWorldMap->fec = 0;
     gWorldMap->ff0 = 0;
-    h0 = FileEntry_OpenAndRead(data_ov003_0213ef20, 6);
-    h1 = FileEntry_OpenAndRead(data_ov003_0213ef38, 6);
-    h2 = FileEntry_OpenAndRead(data_ov003_0213ef4c, 6);
-    h3 = FileEntry_OpenAndRead(data_ov003_0213ef60, 6);
-    h4 = FileEntry_OpenAndRead(data_ov003_0213ef78, 6);
-    h5 = FileEntry_OpenAndRead(data_ov003_0213ef94, 6);
-    h6 = FileEntry_OpenAndRead(data_ov003_0213efac, 6);
+    h0 = FileEntry_OpenAndRead(gWorldMapSSelectPalettePath, 6);
+    h1 = FileEntry_OpenAndRead(gWorldMapS01PalettePath, 6);
+    h2 = FileEntry_OpenAndRead(gWorldMapSLocaPalettePath, 6);
+    h3 = FileEntry_OpenAndRead(gWorldMapWolrdBackPalettePath, 6);
+    h4 = FileEntry_OpenAndRead(gWorldMapWolrdBack2PalettePath, 6);
+    h5 = FileEntry_OpenAndRead(gWorldMapWorldMiniPath, 6);
+    h6 = FileEntry_OpenAndRead(gWorldMapWorldPath, 6);
     if (func_020918b4() != 0) {
-        h7 = FileEntry_OpenAndRead(data_ov003_0213efc0, 6);
+        h7 = FileEntry_OpenAndRead(gWorldMapShipLinePath, 6);
         if (gWorldMap->h100 == 9) {
-            h8 = FileEntry_OpenAndRead(data_ov003_0213efd8, 6);
+            h8 = FileEntry_OpenAndRead(gWorldMapAirLine2TexturePath, 6);
         } else {
-            h8 = FileEntry_OpenAndRead(data_ov003_0213eff0, 6);
+            h8 = FileEntry_OpenAndRead(gWorldMapAirLine1TexturePath, 6);
         }
     } else {
         h7 = 0;

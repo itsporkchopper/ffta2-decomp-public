@@ -10,8 +10,8 @@ extern u8 data_ov004_0213df74[], data_ov004_0213df80[], data_ov004_0213df8c[], d
 extern u8 data_ov004_0213dfa4[], data_ov004_0213dfb0[], data_ov004_0213dfbc[], data_ov004_0213dfc8[];
 extern u8 data_ov004_0213dfd8[], data_ov004_0213dfe8[], data_ov004_0213dff8[], data_ov004_0213e00c[];
 extern u8 data_ov004_0213e018[], data_ov004_0213e024[], data_ov004_0213e030[], data_ov004_0213e038[];
-extern u8 data_ov004_0213e040[], data_ov004_0213e058[], data_ov004_0213e074[], data_ov004_0213e088[];
-extern u8 data_ov004_0213e0a0[], data_ov004_0213e0b8[];
+extern u8 gAuctionSsNotRulePalettePath[], gAuctionSsNotRuleSelPalettePath[], gAuctionSsRulePalettePath[], gAuctionSsRuleSelPalettePath[];
+extern u8 gAuctionGaugePalettePath[], data_ov004_0213e0b8[];
 
 extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32 a);
@@ -63,9 +63,9 @@ extern s32 FileEntry_GetSize(s32 a);
 extern u8 func_020a3828(u32 a, s32 b, s32 c);
 extern s32 func_020a34f8(u32 a, s32 b);
 extern void func_ov004_0213dc64(void *self, s32 idx);
-extern s32 func_0203a760(s32 a, s32 b);
-extern void func_0203a788(s32 a, s32 b, s32 c, void *d);
-extern void func_0203a97c(s32 a, void *b);
+extern s32 ScriptVm_GetContextSizeForProgram(s32 a, s32 b);
+extern void ScriptVm_BindProgram(s32 a, s32 b, s32 c, void *d);
+extern void ScriptVm_PrepareEntryCall(s32 a, void *b);
 extern void Task_SetPostCallback(void *self, void *b);
 extern void func_020e0f28(void);
 extern void func_ov004_02134948(void);
@@ -202,11 +202,11 @@ ld:
     W32(0x2c) = func_020a477c(&sp);
     data_0212f280 = UiLayout_Load(data_ov004_0213e038, 2);
     WAIT(UiResource_AreLoadsComplete());
-    s0 = FileEntry_OpenAndRead(data_ov004_0213e040, 6);
-    r11 = FileEntry_OpenAndRead(data_ov004_0213e058, 6);
-    v6 = FileEntry_OpenAndRead(data_ov004_0213e074, 6);
-    v7 = FileEntry_OpenAndRead(data_ov004_0213e088, 6);
-    r9 = FileEntry_OpenAndRead(data_ov004_0213e0a0, 6);
+    s0 = FileEntry_OpenAndRead(gAuctionSsNotRulePalettePath, 6);
+    r11 = FileEntry_OpenAndRead(gAuctionSsNotRuleSelPalettePath, 6);
+    v6 = FileEntry_OpenAndRead(gAuctionSsRulePalettePath, 6);
+    v7 = FileEntry_OpenAndRead(gAuctionSsRuleSelPalettePath, 6);
+    r9 = FileEntry_OpenAndRead(gAuctionGaugePalettePath, 6);
     W32(0x978) = *(s32 *)(s0 + 0x10);
     W32(0x97c) = FileEntry_GetSize(s0);
     W32(0x980) = *(s32 *)(r11 + 0x10);
@@ -233,11 +233,11 @@ ld:
     Mem_Free(W32(0x988));
     Mem_Free(W32(0x990));
     func_ov004_0213dc64(self, r5);
-    sg = func_0203a760(v2, 0x400);
+    sg = ScriptVm_GetContextSizeForProgram(v2, 0x400);
     { s32 neg, a; a = sg; neg = sg < 0 ? 0 : (a = sg, 1); if (a < 0) a = -a; W32(0x5c) = (s32)Mem_AllocFromHeap(6, a, 3, neg); }
     MI_CpuFill8((void *)W32(0x5c), 0, sg);
-    func_0203a788(W32(0x5c), v2, 0x400, func_ov004_02134948);
-    func_0203a97c(W32(0x5c), data_ov004_0213e0b8);
+    ScriptVm_BindProgram(W32(0x5c), v2, 0x400, func_ov004_02134948);
+    ScriptVm_PrepareEntryCall(W32(0x5c), data_ov004_0213e0b8);
     Task_SetPostCallback(self, func_ov004_0213659c);
     func_020e0f28();
     WAIT(FileEntry_AreAllDone());

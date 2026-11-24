@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
-extern const char data_0211e2f0[];
+extern const char gBattleLowScriptPathFmt[];
 extern void OS_SPrintf(char *, const char *, s32);
 extern void *func_02049018(char *, u32 *, T *);
 extern void FileEntry_StartRead(void *, u32, u32);
@@ -12,7 +12,7 @@ u32 func_020ebdbc(s32 a, u32 (*f)(u32), T *t)
     char buf[0x104];
     void *h;
     u32 r;
-    OS_SPrintf(buf, data_0211e2f0, a);
+    OS_SPrintf(buf, gBattleLowScriptPathFmt, a);
     h = func_02049018(buf, &sz, t);
     if (h == 0) return 0;
     r = f(sz);

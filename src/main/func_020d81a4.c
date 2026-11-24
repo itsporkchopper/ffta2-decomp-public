@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_01ff9218(void *, const char *, ...);
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 typedef struct { u8 pad[0x208]; u32 f208; } S;
@@ -8,7 +8,7 @@ extern u32 UnitActor_GetDirection(void *);
 s32 func_020d81a4(S *s)
 {
     s32 a;
-    func_01ff9218(s, data_0211dc7c, &a);
+    ScriptVm_ReadArguments(s, data_0211dc7c, &a);
     s->f208 = UnitActor_GetDirection(UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a));
     return 2;
 }

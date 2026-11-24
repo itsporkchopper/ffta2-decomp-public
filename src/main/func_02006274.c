@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern u32 func_020043a4(void);
+extern u32 GX_ResetBankForClearImage(void);
 extern struct { u32 mode; u32 p4; u32 p8; u32 pc; u32 addr; } data_0211e91c;
 
 void func_02006274(void)
 {
-    u32 m = func_020043a4();
+    u32 m = GX_ResetBankForClearImage();
     data_0211e91c.mode = m;
     switch (m) {
     case 2:

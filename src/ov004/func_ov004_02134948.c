@@ -10,7 +10,7 @@ extern const char data_ov004_0213de0c[];
 extern s8 data_021318a6;
 extern u8 data_021318e4[];
 
-extern void func_01ff9218(u8 *self, const char *fmt, s32 *e, s32 *op, ...);
+extern void ScriptVm_ReadArguments(u8 *self, const char *fmt, s32 *e, s32 *op, ...);
 extern s32 func_020cceb0(u8 *self, s32 id);
 extern u32 Rand_NextU32(u32 a);
 extern s32 func_020e8b6c(void);
@@ -49,7 +49,7 @@ s32 func_ov004_02134948(u8 *self, s32 id)
     switch (id) {
     case 0x11:
     {
-        func_01ff9218(self, data_ov004_0213de00, &e, &op, &a3, &a2, &a1);
+        ScriptVm_ReadArguments(self, data_ov004_0213de00, &e, &op, &a3, &a2, &a1);
         if (e != 0) goto fail;
         switch (op) {
         case 0:
@@ -267,7 +267,7 @@ consume_cond:
     }
     case 0x12:
     {
-        func_01ff9218(self, data_ov004_0213de0c, &e2, &op2, &b1, &b2);
+        ScriptVm_ReadArguments(self, data_ov004_0213de0c, &e2, &op2, &b1, &b2);
         if (e2 != 0) goto fail;
         switch (op2) {
         case 0:

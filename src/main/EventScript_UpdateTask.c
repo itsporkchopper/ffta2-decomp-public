@@ -1,0 +1,319 @@
+#include "types.h"
+
+typedef s32 (*Fn)();
+typedef void (*Vf)();
+typedef struct {
+    u32 f0;
+    s32 f4;
+    u32 f8;
+    u8 fc;
+    u8 fd;
+    u8 pe[0xe];
+    Fn f1c;
+} T;
+typedef struct { u8 pad[8]; T *f8; } A;
+typedef struct { u32 p0 : 10; s32 f10 : 1; } F;
+
+extern u32 data_0212f28c;
+extern u32 data_0212f280;
+extern const char data_0211ce74[];
+extern const char data_0211ce80[];
+extern const char data_0211ce88[];
+extern const char data_0211ce94[];
+
+extern s32 EventScript_RunUntilYield(T *);
+extern void EventScript_DestroyTask(s32);
+extern s32 func_020917cc(void);
+extern s32 EventScript_IsThreadRunning(u32);
+extern s32 func_0209179c(u32);
+extern s32 func_02042268(s32);
+extern s32 func_020425c8(s32, s32);
+extern void func_0209178c(s32, s32);
+extern s32 func_02020ae4(void);
+extern void func_02020b14(void);
+extern s32 AudioStream_GetVolumePercent(void);
+extern s32 func_020a2a14(s32);
+extern s32 func_020cad54(void);
+extern s32 func_02089508(void);
+extern void func_0209475c(void);
+extern void func_020a0670(s32);
+extern void func_020a06a0(s16 *, s32, s16 *);
+extern void func_02091a04(u8, u8);
+extern void Map_GetViewPosition(s16 *, s16 *);
+extern void func_02091a4c(s16, s16);
+extern void func_02096050(void);
+extern void func_0208580c(s32);
+extern void func_0209c6ec(void);
+extern u8 *Battle_GetContext(void);
+extern F *func_020bca7c(void);
+extern void func_0206d94c(s32);
+extern void func_02094458(u32, u32);
+extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
+extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
+extern void func_0206eb8c(u32);
+extern s32 func_0206da64(u32);
+extern void func_0206d9d4(u32);
+extern void Task_Kill(u32);
+extern s32 func_020894c8(void);
+extern s32 func_020907c0(u32);
+extern s32 SystemData_PollLoads(void);
+extern s32 func_02088a04(void);
+extern s32 func_02088a1c(void);
+extern void func_020887f8(void);
+extern s32 func_020888c0(void);
+extern u32 UiLayout_Load(const char *, s32);
+extern s32 UiResource_AreLoadsComplete(void);
+extern void func_020dfe44(s32);
+extern s32 func_02098e98(void);
+extern u32 func_02091750(void);
+extern s32 func_020575b8(void);
+extern void func_02091a7c(void);
+extern s32 FileEntry_AreAllDone(void);
+extern void func_02020070(u32);
+
+void EventScript_UpdateTask(A *a)
+{
+    T *t = a->f8;
+    s32 r;
+    switch (t->fd) {
+    case 1:
+        t->f0 = 0;
+        t->f8 = 0;
+        t->fc = 0;
+        t->f1c = 0;
+        t->fd = 0;
+    case 0:
+        r = EventScript_RunUntilYield(t);
+        if (r == 0x2d || r == 0x2f) {
+            if (t->f4 == -1) return;
+            EventScript_DestroyTask(t->f4);
+            return;
+        }
+        t->fd = r;
+        return;
+    case 24:
+        if (func_020917cc() == 2) t->fd = 1;
+        return;
+    case 17:
+        if (EventScript_IsThreadRunning(t->fc) == 0) t->fd = 1;
+        return;
+    case 18:
+        if (t->f8 != 0) t->f8 = t->f8 - 1;
+        if (t->f8 == 0) t->fd = 1;
+        return;
+    case 37:
+        if (func_0209179c(t->f8) != 0) {
+            if (func_02042268(func_0209179c(t->f8)) == 0) return;
+            if (t->f8 == 1) {
+                func_0209178c(2, func_020425c8(0xa, 1));
+            }
+            t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 38:
+        if (func_02020ae4() == 0) return;
+        func_02020b14();
+        t->fd = 1;
+        return;
+    case 39:
+        r = AudioStream_GetVolumePercent();
+        if (t->fc == (u8)r) t->fd = 1;
+        return;
+    case 40:
+        if (func_020a2a14(t->f8) != 0) t->fd = 1;
+        return;
+    case 41:
+        if (func_020cad54() != 0) t->fd = 1;
+        return;
+    case 21: {
+        Fn fn = t->f1c;
+        Vf cb = (Vf)t->f8;
+        if (fn != 0) {
+            if (fn() == 0) return;
+            if (cb != 0) cb();
+            t->fd = 1;
+        } else {
+            if (cb != 0) cb();
+            t->fd = 1;
+        }
+        return;
+    }
+    case 20: {
+        Fn fn = t->f1c;
+        Vf cb = (Vf)t->f8;
+        if (fn != 0) {
+            if (fn() == 0) return;
+            if (cb != 0) cb(t->fc);
+            t->fd = 1;
+        } else {
+            if (cb != 0) cb(t->fc);
+            t->fd = 1;
+        }
+        return;
+    }
+    case 22:
+        if (t->f1c != 0) {
+            if (t->f1c(t->f8) != 0) t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 23:
+        if (t->f1c != 0) {
+            if (t->f1c(t->f8) != 0) t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 35:
+        switch (func_02089508()) {
+        case 0:
+            func_0209475c();
+            func_020a0670(1);
+            t->fd = 1;
+            return;
+        case 0xe: {
+            s16 s6, s4, s2, s0;
+            func_020a06a0(&s6, 0, &s4);
+            func_02091a04(s6, s4);
+            Map_GetViewPosition(&s2, &s0);
+            func_02091a4c(s2, s0);
+            func_02096050();
+            func_0208580c(0);
+            if (t->f4 == -1) return;
+            EventScript_DestroyTask(t->f4);
+            return;
+        }
+        }
+        return;
+    case 36:
+        if (func_02089508() != 0) return;
+        func_0209c6ec();
+        t->fd = 1;
+        return;
+    case 25:
+        if (Battle_GetContext() != 0) {
+            t->fd = 1;
+            return;
+        }
+        func_0206d94c(func_020bca7c()->f10);
+        return;
+    case 30:
+        if (t->f1c != 0) {
+            if (t->f1c() == 0) return;
+            func_02094458(t->f8, t->fc);
+            t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 28:
+        if (((volatile T *)t)->f8 == 0) {
+            if (Battle_GetContext() == 0) r = 1;
+            else r = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
+            if (r != 0) t->fd = 1;
+        } else {
+            if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, t->f8) == 0) return;
+            if (t->fc == 2) func_0206eb8c(t->f8);
+            t->fd = 1;
+        }
+        return;
+    case 29: {
+        u32 p = t->f8;
+        if (p == 0) return;
+        if (func_0206da64(p) == 0) return;
+        func_0206d9d4(p);
+        func_0206eb8c(p);
+        t->fd = 1;
+        return;
+    }
+    case 19:
+        if (t->fc == 0) return;
+        if (t->f8 != 0) Task_Kill(t->f8);
+        t->fd = 1;
+        return;
+    case 26:
+        if (func_020894c8() == 0) t->fd = 1;
+        return;
+    case 27:
+        if (func_020907c0(t->fc) != 0) t->fd = 1;
+        return;
+    case 32:
+        if (SystemData_PollLoads() == 0) return;
+        if (func_020a2a14(2) != 0) t->fd = 1;
+        return;
+    case 31:
+        switch (t->fc) {
+        case 0:
+            if (func_02088a04() != 0) t->fc = 1;
+            return;
+        case 1:
+            if (func_02088a1c() == 0) return;
+            func_020887f8();
+            t->fc = 2;
+            return;
+        case 2:
+            if (func_020888c0() == 0) return;
+            if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(data_0211ce74, 2);
+            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(data_0211ce80, 2);
+            t->fc = 3;
+            return;
+        case 3:
+            if (UiResource_AreLoadsComplete() == 0) return;
+            func_020dfe44(0);
+            t->fd = 1;
+            return;
+        }
+        break;
+    case 33:
+        switch (t->fc) {
+        case 0:
+            if (func_02098e98() != 0) t->fc = 1;
+            return;
+        case 1:
+            if (SystemData_PollLoads() == 0) return;
+            if (func_020a2a14(2) == 0) return;
+            func_020887f8();
+            t->fc = 2;
+            return;
+        case 2:
+            if (func_020888c0() == 0) return;
+            if (data_0212f28c == 0) data_0212f28c = UiLayout_Load(data_0211ce88, 2);
+            if (data_0212f280 == 0) data_0212f280 = UiLayout_Load(data_0211ce94, 2);
+            t->fc = 3;
+            return;
+        case 3:
+            if (UiResource_AreLoadsComplete() == 0) return;
+            func_020dfe44(0);
+            t->fd = 1;
+            return;
+        }
+        break;
+    case 34:
+        if (t->f8 != 0) {
+            if (t->f8 == func_02091750()) t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 42:
+        if (t->f1c != 0) {
+            if (t->f1c() != 0) t->fd = 1;
+        } else {
+            t->fd = 1;
+        }
+        return;
+    case 43:
+        if (func_020575b8() == 0) return;
+        func_02091a7c();
+        t->fd = 1;
+        return;
+    case 44:
+        if (FileEntry_AreAllDone() == 0) return;
+        func_02020070(t->f8);
+        t->fd = 1;
+        return;
+    }
+}
