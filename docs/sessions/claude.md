@@ -2,8 +2,7 @@
 
 Main checkout's integrator: cuts batches, runs its own batch agents (the
 user allowed it; Fable only when the user says so in that session),
-lands branches, keeps records. Coordinates mwccarm-rnd since 2026-10-30.
-Updated 2026-11-23 (evening).
+lands branches, keeps records. Coordinates mwccarm-rnd. Updated 2026-11-23.
 
 ## State
 
