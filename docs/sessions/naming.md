@@ -1,39 +1,37 @@
 # Naming campaign
 
 Goal active: meaningful names for functions/globals/parameters/locals/fields.
-No push authorized or performed. Branch agent/naming; base/main 0d6e10ab.
-Eighteen full ROM gates PASS. Checkpoint19 applied, not yet landed.
+No push authorized or performed. Branch agent/naming; base/main15e92cf9.
+Nineteen full ROM gates PASS. Checkpoint20 applied, not yet landed.
 ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001.
-Through19: 2258 campaign names, 3091 scoped bindings; 2565 named symbols.
-Anonymous: 5488 functions, 1365 data, 524 BSS, 3 labels. Registry 2536.
-Ledger: 2345 decisions, 2258 accepted, 87 drops / 84 unresolved IDs.
+Through20: 2338 campaign names, 3499 scoped bindings; 2645 named symbols.
+Anonymous: 5408 functions, 1365 data, 524 BSS, 3 labels. Registry2616.
+Ledger: 2425 decisions,2338 accepted,87 drops/84 unresolved IDs.
 
-Checkpoint19: 89 symbols (82 functions, 2 data, 5 BSS), 84 item bindings.
-Sources frozen in landing19_sources.json; baseline 0d6e10ab.
-Item scope: 28 owners, 84 bindings (12 parameters, 9 locals, 63 fields),
-241 identifier edits. All 28 MATCH checks and independent scope review PASS.
-Game04: 569 snapshots, 213 owner + 194 incoming relocations; 3 reason-only
-corrections preserve all pairs. Pointer count 21 and mixed cached-u16 use
-are documented; original research artifacts and guarded manifest preserved.
-Sound03: all 118 sources, 47 ARM envelopes / 154 relocations reviewed.
-Final production proof PASS: 7,711 paths = strict scope + 89 substitutions,
-82 moves, exact registry prefix/append. Full reports/leads/scoped maps copied
-and canonical ledger exact 2256-row prefix +89. Final durable audit PASS.
-Selftests PASS both Python 3.9 runtimes; separate commits and ROM gate next.
+Checkpoint20:80 functions +408 scoped bindings across76 functions.
+- EFX02:42 owners/191 bindings/831 edits; all42 MATCH, final review PASS.
+- Menu01:34 owners/217 bindings/1012 edits; all34 MATCH, final review PASS.
+- Game05:47 functions; one reason corrected; final independent PASS.
+- Overlay01:33 Auction functions; three reasons corrected; independent PASS.
+All122 pre-edit briefs captured. Global check/apply80 valid0 refused,
+163 files rewritten,80 moves. Final7711-path source proof PASS: strict two
+patches +80 substitutions. Ledger exact2345-row prefix+80 appended.
+Full reports/leads and four scoped copies saved; final durable audit PASS.
+Selftests PASS both Python3.9 runtimes; separate commits and ROM gate next.
 
-Next: name_game_b1 Game05 support helpers around 0210e000..021104a8,
-expanded through direct producers/dependencies. Stable namespace sent;
-final snapshots use the naming worktree. No investigator production edits.
-Name_sound_01 efx_locals_02 is naming remaining Sound03 scoped bindings.
+Allocator erratum MD/JSON + README link added; original production report,
+Script12 research report and old ledger rows unchanged. Third allocator
+operand ignored; fourth selects signed±32. Mem_AllocSigned has heapId/
+signedSize inputs; actual alignment operand is in NNS_FndAllocFromExpHeapEx.
+Existing unusedParameter and other names remain correct; no source repair.
 
-Bounded-data plan + independent corrective addendum are complete, read-only,
-not implemented. Per-module exact/contained lookup and known physical cuts
-need explicit contracts; real bounds adoption is a separate future step.
-Three observed runtimes (3.9.6, pyenv3.14.4, Homebrew3.14.6) reproduce Game
-proofs; historical executable paths were unrecorded, versions now clarified.
-
-History-aware ledger preserves drops plus unique accepted resolutions for
-02027e44/02027de8/020496cc. Never overwrite historical decisions.
-SortCenterX configured6/proved2/tail4; NNS player 32*36 + unknown4;
-EFX cache 0x120/0x124 + unknown4 remain deferred. No duplicate-address aliases.
-Artifacts: build/research/names/naming-pass1. Other sessions remain paused.
+Next: Game06 (name_game_b1),50 functions/0globals for item selectors,
+quantity/shop-price/common modal/BG operations. Frozen current source639
+snapshots from593 originals,574 ROM relocations; evidence/ABI final pending.
+Source root explicitly NAMING. No investigator production changes.
+Next Auction local01: name_script_04 frozen28 newly named owners, exclusions
+preserve opaque flags, hidden ABI and original random-selection quirks.
+Bounded-data plan/addendum stay read-only, not implemented.
+History-aware ledger preserves drops plus unique accepted resolutions.
+SortCenterX/NNS player/EFX cache unknown tails remain deferred.
+Artifacts: build/research/names/naming-pass1. Other sessions stay paused.

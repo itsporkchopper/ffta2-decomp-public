@@ -46,3 +46,7 @@ Change identifiers only, retaining types, layout, declarations and logic.
 Apply cross-tree names through `tools/rename.py`, run the selftests, and
 land only through the original-ROM SHA-1 gate. A build proves unchanged
 output; independent semantic review establishes whether the names are right.
+
+## Evidence corrections
+
+[Allocator contract erratum](allocator-contract-erratum-2026-11-24.md) corrects three Script12 alignment subclaims while preserving the historical reports, accepted names and ledger.

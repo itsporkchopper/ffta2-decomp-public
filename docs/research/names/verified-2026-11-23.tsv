@@ -2343,3 +2343,83 @@ data	data_02132634	gItemInfoState	keep	Complete a0-byte item-info owner: selecte
 data	data_021326d4	gItemInfoStatComparison	keep	Complete 14-hex-byte comparison block: mode word followed by eight u16 stats, cleared as a whole and read by the unit-stat comparison renderer.
 data	data_02132bc4	gItemInfoDetailPanel	keep	Complete 50-hex-byte detail-panel owner cleared by 0210e378, containing view/transition/scroll state plus ten text-window handles and their ten u16 cached values.
 data	data_02132bd8	gItemInfoDetailTextHandles	keep	Exact interior view at detail panel plus 14-hex: ten consecutive s32 handles initialized/destroyed in ten-entry loops, with existing member aliases preserved.
+func	func_021013f4	MenuGraphics_ResetSubDisplay	keep	Clears sub OAM, uploads it, clears sub BG/OBJ VRAM under explicit bank mappings, and resets all four sub BG scrolls.
+func	func_02101d1c	MenuGraphics_QueueSubObjPalette	keep	Queues the loaded palette to sub OBJ palette RAM through ROM dispatch kind 0x1e and destination zero once.
+func	func_02101d4c	MenuGraphics_UploadSubObjPalette	keep	Flushes the loaded palette and sends it to GXS_LoadOBJPltt once, optionally retaining the source.
+func	func_02101da8	MenuGraphics_QueueSubBgPalette	keep	Queues the loaded palette to sub BG palette RAM through ROM dispatch kind 0x1f and destination zero once.
+func	func_02101df8	MenuGraphics_UploadSubBgPalette	keep	Flushes the loaded palette and sends it to GXS_LoadBGPltt once, optionally retaining the source.
+func	func_02101e54	MenuGraphics_PollPaletteTransfer	keep	Waits until the palette source/destination transfer leaves the queue, then releases the source unless retained.
+func	func_02101ea8	MenuGraphics_ReleaseSubObjPalette	keep	Invalidates the upload marker, optionally clears sub OBJ palette RAM at 0x05000600, and frees retained bytes.
+func	func_02101f00	MenuGraphics_ReleaseSubBgPalette	keep	Invalidates the upload marker, optionally clears sub BG palette RAM at 0x05000400, and frees retained bytes.
+func	func_02101f58	MenuGraphics_FinishCharacterLoad	keep	Completes the packed resource read, copies four header words and the character payload, and seeds an unallocated character destination.
+func	func_0210206c	MenuGraphics_QueueSubBgCharacters	keep	Allocates bytes in the selected sub BG character heap and queues the character payload to that offset.
+func	func_021020b0	MenuGraphics_UploadSubBgCharacters	keep	Allocates a sub BG character offset, flushes bytes, calls the selected GXS_LoadBGnChar, and frees the source.
+func	func_0210219c	MenuGraphics_PollCharacterTransfer	keep	Waits for the character source/destination transfer to leave the queue and frees its temporary bytes using the recorded allocator.
+func	func_0210221c	MenuGraphics_ReleaseSubBgCharacters	keep	Optionally clears the allocated character range, releases the selected BG character heap allocation, and frees remaining source bytes.
+func	func_021023e4	MenuGraphics_QueueSubBgTilemap	keep	Marks the tilemap destination zero and queues the loaded tilemap using the selected sub BG screen transfer kind.
+func	func_0210241c	MenuGraphics_UploadSubBgTilemap	keep	Flushes the tilemap, invokes the selected GXS_LoadBGnScr, and releases source bytes unless retained.
+func	func_02102514	MenuGraphics_PollTilemapTransfer	keep	Waits for the tilemap transfer to leave the queue, then releases source bytes unless retained.
+func	func_021025a8	MenuGraphics_ReleaseSubBgTilemap	keep	Optionally clears the selected G2S BG screen range, invalidates its upload marker, and frees any remaining tilemap bytes.
+func	func_021026a4	MenuGraphics_FinishSpriteLoad	keep	Completes the resource read, rebuilds per-sprite OAM records from packed entries, and copies the trailing OBJ texture payload.
+func	func_0210285c	MenuGraphics_QueueSubObjTextures	keep	Allocates heap-10 OBJ texture space and queues the loaded sprite texture payload with transfer kind 0x23.
+func	func_0210289c	MenuGraphics_UploadSubObjTextures	keep	Allocates heap-10 OBJ texture space, flushes bytes, calls GXS_LoadOBJ, and optionally frees the source.
+func	func_02102900	MenuGraphics_PollSpriteTextureTransfer	keep	Waits for the sprite texture transfer to leave the queue, then frees the source unless retained.
+func	func_02102954	MenuGraphics_ReleaseSprites	keep	Releases OBJ texture allocation, every allocated per-sprite descriptor array, the descriptor table, and remaining source bytes.
+func	func_02102a88	MenuGraphics_DrawSubSprites	keep	Packs the resource sprite list into gSubOamBuffer with position, shape, size, palette, priority and mode, advancing the shared OAM cursor.
+func	func_02102c24	MenuGraphics_DrawSubSpriteRange	keep	Packs an inclusive selected range of resource sprite records into the current sub OAM cursor and advances it.
+func	func_02102d24	MenuGraphics_QueueSubOam	keep	Queues all 0x400 bytes of gSubOamBuffer using the sub OAM transfer kind 0x22.
+func	func_02102d44	MenuGraphics_UploadSubOam	keep	Flushes all 0x400 bytes of gSubOamBuffer and sends them to GXS_LoadOAM.
+func	func_02102d6c	MenuText_UpdateCachedMessage	keep	Skips an unchanged cached message ID, otherwise destroys the old object, fetches Msg_GetString and creates its positioned text object.
+func	func_02102e30	MenuGraphics_LoadSubResourcePositions	keep	Reads literal menu/nc_rom/%s/SubResPos.bin with task yielding and copies the selected length-prefixed position section.
+func	func_0210dd8c	ItemInfo_AllocateItemIconTiles	keep	Allocates seven 0x80-byte icon character slots, using sub BG1 for slot six and BG3 for the others.
+func	func_0210ddd4	ItemInfo_ReleaseItemIconTiles	keep	Releases the seven icon character heap allocations from their corresponding BGs and marks their offsets invalid.
+func	func_0210de1c	ItemInfo_ClearItemIcon	keep	Queues the zero icon tile block into the selected allocated icon slot on the caller-selected sub BG.
+func	func_0210de50	ItemInfo_UpdateItemIcon	keep	Copies the caller item icon and palette, uploads its four tiles, and writes two tilemap rows; item zero clears the slot.
+func	func_0210e034	ItemInfo_UploadAbilityProgressBar	keep	Builds a proportionally clipped 62-step 4bpp ability progress bar and queues its 0x100 bytes into the selected sprite texture slot.
+func	func_0210e378	ItemInfo_InitDetailPanel	keep	Clears the complete detail owner, seeds its offscreen position, and invalidates ten text handles and ten cached message IDs.
+func	func_0210e3e0	ItemInfo_ClearDetailContent	keep	Destroys and invalidates ten detail text handles and cached message IDs, then clears seven item icon slots.
+func	func_0210e474	ItemInfo_ResetDetailPanel	keep	Clears detail content, reinitializes the panel owner, and resets sub BG3 scroll.
+func	func_0210e494	ItemInfo_PrepareView	keep	Configures sub-screen BG layout mode four, resets view readiness and redraw controls, initializes the detail panel, and resets the shared sub display.
+func	func_0210e4cc	ItemInfo_LoadViewGraphics	keep	Loads the view resource set while yielding through the task callback, uploads graphics, captures 21 stat tilemaps in unit view, and marks the view ready.
+func	func_0210e940	ItemInfo_ReleaseViewGraphics	keep	Releases the view palette/character/tilemap/sprite resources and shared data, frees 21 optional stat tilemaps, and resets the sub display.
+func	func_0210ea28	MenuText_ClearCachedMessage	keep	Destroys the caller text object and invalidates its paired cached u16 message ID.
+func	func_0210ea44	ItemInfo_DrawNumber	keep	Writes decimal digit sprites from the retained ItemInfo sprite atlas, handling sign, leading zeroes, maximum value and overflow presentation.
+func	func_0210ecf4	ItemInfo_UpdateDetailTransition	keep	Advances the detail panel scroll state, rebuild request and replacement transition, handling page keys while the ability list is shown.
+func	func_0210eed0	ItemInfo_RebuildDetailContent	keep	Updates equipment/item/ability text and icons, or regenerates unit ability list and progress buffers for the six-entry page.
+func	func_0210f920	ItemInfo_UpdateUnitLabels	keep	Refreshes the two positioned message labels when selected unit properties nine or twelve change.
+func	func_0210f9ec	ItemInfo_ClearUnitLabels	keep	Destroys both unit label text objects and resets their cached message values.
+func	func_0210fa20	ItemInfo_DrawSprites	keep	Draws the detail frame, item/ability progress decorations, page marker and unit resource values into the shared sub OAM buffer.
+func	func_021104a8	ItemInfo_UploadStatTilemap	keep	Flushes the selected 0x68-byte stat tilemap and uploads its thirteen eight-byte rows into the fixed sub BG2 rectangle.
+func	func_ov004_02132fc0	Auction_AllocateSpritePrimaryBuffer	fix	Installed as SpriteResource primary allocator; signed input is conditionally negated and forwarded to Mem_AllocFromHeap(6,absSize,4,0): third operand4 is unused by the allocator; fourth0 selects signed alignment-0x20 when allocation proceeds. Cache decode and manager range-pool creation consume the returned storage.
+func	func_ov004_02132fe0	Auction_AllocateSpriteWorkBuffer	fix	Installed as SpriteResource fallback allocator; absolute input size is passed as Mem_AllocFromHeap(5,absSize,4,input<0?0:1). Third operand4 is unused; fourth0 selects signed alignment-0x20 for negative input and fourth1 selects+0x20 otherwise,when allocation proceeds. Resource table/frame allocation consumers use this hook.
+func	func_ov004_02133008	Auction_AllocateSpriteReadBuffer	fix	Installed as SpriteResource read allocator; absolute input size is passed as Mem_AllocFromHeap(5,absSize,4,0). Third operand4 is unused; fourth0 selects signed alignment-0x20 when allocation proceeds. UpdateLoads uses this callback for actual resource buffers.
+func	func_ov004_02133028	Auction_AllocateSpriteTexture	fix	Installed into manager texture-allocation hook; forwards input size to Heap_AllocById(13,size). SpriteAnimLayer_Update uses this hook for the texture buffer and texture upload path.
+func	func_ov004_0213303c	Auction_AllocateSpritePalette	fix	Installed into manager palette-allocation hook; forwards input size to Heap_AllocById(14,size). SpriteAnimLayer_Update uses it for palette storage/upload.
+func	func_ov004_02133050	Auction_FreeSpriteTexture	fix	Installed into manager free-texture hook; spills incoming r0-r3,passes saved first argument by address to Heap_FreeById(13,...). Actual layer texture release uses this hook.
+func	func_ov004_02133070	Auction_FreeSpritePalette	fix	Installed into manager free-palette hook; spills incoming r0-r3 and passes saved first argument to Heap_FreeById(14,...). Actual palette release uses this hook.
+func	func_ov004_02133094	Auction_FindOrRecycleSpriteCacheEntry	fix	Search two context cache entries for used==0;otherwise take list tail,unlink its context attachment,remove it from cache list and release its animation before returning reusable entry.
+func	func_ov004_0213314c	Auction_ProcessSpriteAnimationCommand	fix	Resolve or create the requested cached SpriteAnim,apply direction/frame/pause/loop fields,update current/list/attachment state;queue processor consumes this animation command only when returned nonzero.
+func	func_ov004_021338a4	Auction_FindFreeSpriteCommand	fix	Search24 stride0x18 command-pool entries for zero use word+8;return first entry or null without marking it. Queue helper initializes and appends it.
+func	func_ov004_021338ec	Auction_QueueSpriteAnimationCommand	fix	Find command entry,zero0x18,mark used,type0,store animation ID/direction and two booleans mapped to pause/loop bits consumed by animation command handler,append context queue.
+func	func_ov004_021339a4	Auction_SetSpriteUpdatesPaused	fix	Get saved sprite-system update-task handle;nonzero input calls Task_Pause,zero calls Task_Resume;missing handle no-op. Draw task is separate and untouched.
+func	func_ov004_021339e0	Auction_BeginMainGraphicsLoad	fix	Allocate/clear0xb4 primary graphics owner at first gAuction word,initialize four requests,queue packed menu resources0x50/0x4f/0x53/0x53 and text sentinel.
+func	func_ov004_02133b4c	Auction_FinishMainGraphicsLoads	fix	Wait through task+0xc until four primary resource/tilemap requests finish,then zero the owned request buffer using stored pointer and size.
+func	func_ov004_02133c7c	Auction_UploadMainGraphicsAndCreateText	fix	Start four primary graphics transfers,wait for their transfer predicates,then create stored text objects using participant-table values and the actual text creator.
+func	func_ov004_02133e24	Auction_ReleaseMainGraphics	fix	Destroy stored primary text objects,release four graphics requests with original options,free primary owner and clear first global pointer word.
+func	func_ov004_021341d8	Auction_BeginAuxGraphicsLoad	fix	Unless opaque settings bit4 is set,allocate/clear0x6c auxiliary graphics owner at gAuction+4,initialize two requests and start packed menu resources0x52/0x51.
+func	func_ov004_021342a0	Auction_ReleaseAuxGraphics	fix	If auxiliary owner exists,release both graphics requests,free0x6c owner and clear its global pointer.
+func	func_ov004_021342f0	Auction_FinishAuxGraphicsLoad	fix	Unless opaque settings flag set,wait for both auxiliary resource loads,start their graphics transfers,and wait for both transfer-completion predicates.
+func	func_ov004_02133eec	Auction_WriteTwoDigitTileNumber	fix	Write val/10 and val%10 as adjacent glyph offsets and their second rows+0x20 in32-wide tilemap,with fixed palette bits0x5000.
+func	func_ov004_02133f60	Auction_WriteDoubleHeightTileGlyph	fix	Write base+value and base+0x20+value to cells one tilemap row apart,OR0x5000,in32-wide map.
+func	func_ov004_02133f94	Auction_WriteTwoColumnTileBlock	fix	Write supplied top tile into two adjacent cells and bottom tile into corresponding cells one32-cell row below.
+func	func_ov004_021345e0	Auction_FindNextActiveBidderSlot	fix	Scan inclusive starting slot upward through3 using named Auction_IsBidderSlotActive;return first active slot or sentinel4.
+func	func_ov004_0213461c	Auction_SelectActiveBidderSlotDescending	fix	Scan slots3 downward through supplied lower bound;for each active slot return early if Rand_NextU32(0)%50<threshold,otherwise retain most recently visited active fallback,or4 if none.
+func	func_ov004_02134698	Auction_SelectActiveBidderSlotAscending	fix	Scan slots0 upward through supplied upper bound;each active slot may return on Rand_NextU32(0)%50<threshold,otherwise final visited active is fallback,or4 if none.
+func	func_ov004_02134714	Auction_FindPreviousActiveBidderSlot	fix	Scan inclusive starting slot downward through0 using Auction_IsBidderSlotActive;return first active slot or4.
+func	func_ov004_02134798	Auction_FindBidderIndex	fix	Compare input ID against signed bidder-ID byte at six stride0x118 records+0x127;return matching index or6. Existing Auction_FindCurrentBidderIndex uses same records.
+func	func_ov004_021347d8	Auction_FindLastActiveBidderSlot	fix	Scan all four slots ascending and overwrite result for each active entry;return highest active index or4 if none.
+func	func_ov004_021343a8	Auction_FindFreeBlinkSprite	fix	Scan four8-byte blink records in auxiliary owner+0x4c for zero active byte;return entry or null,without marking.
+func	func_ov004_021343e8	Auction_DeactivateBlinkSprite	fix	Clear supplied blink record active byte. Actual callers pass pointer returned by StartBlinkSprite and update loop tests this byte.
+func	func_ov004_021343f4	Auction_StartBlinkSprite	fix	Get free blink record,mark active,store two metadata indices,clear counter/selector and store OAM draw attribute;update loop alternates the two indices every24 calls.
+func	func_ov004_0213442c	Auction_UpdateBlinkSprites	fix	If auxiliary owner exists,clear sub-OAM range,draw each active record using one of two metadata indices,advance24-call toggle and flush OAM.
+func	func_ov004_02133bd8	Auction_CreateTextObject	fix	Zero text descriptor,convert supplied grid coordinates by8,obtain message string or special ID1 saved-metadata string,then create text object and return ID.

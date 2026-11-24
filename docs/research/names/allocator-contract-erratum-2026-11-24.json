@@ -1,0 +1,168 @@
+{
+  "status": "PROPOSED_ADDITIVE_ERRATUM_ONLY; parent owns durable documentation",
+  "scope": "Mem_AllocFromHeap only. NNS_FndAllocFromExpHeapEx has a real signed alignment input; Mem_AllocSigned has heapId/signedSize inputs and forwards ignored literal6. Do not broadly replace alignment wording across other APIs.",
+  "proof": {
+    "owner": "Mem_AllocFromHeap",
+    "old_symbol": "func_0201f134",
+    "current_parameters": [
+      "heapId",
+      "size",
+      "unusedParameter",
+      "fromFront"
+    ],
+    "third_input": "Incoming r2 is unused; literal4 is not consumed alignment.",
+    "fourth_input": {
+      "zero": "signedAlignment=-0x20; NNS_FndAllocFromExpHeapEx tail path",
+      "nonzero": "signedAlignment=+0x20; NNS_FndAllocFromExpHeapEx head path"
+    },
+    "early_zero_results": "Missing heap entry,nonpositive size,missing heap handle;other zero-result causes not classified.",
+    "module": "main",
+    "address": "0x0201f134",
+    "raw_words": [
+      "0xe92d4070",
+      "0xe1a06001",
+      "0xe1a05003",
+      "0xe3a04020",
+      "0xebffff5d",
+      "0xe3500000",
+      "0xa000001",
+      "0xe3560000",
+      "0xca000001",
+      "0xe3a00000",
+      "0xe8bd8070",
+      "0xe5900004",
+      "0xe3500000",
+      "0x3a00000",
+      "0x8bd8070",
+      "0xe3550000",
+      "0x3e0401f",
+      "0xe1a01006",
+      "0xe1a02004",
+      "0xebffef5d",
+      "0xe8bd8070"
+    ],
+    "source_path": "src/main/Mem_AllocFromHeap.c",
+    "source_sha256": "640b7801e710636bb6094c14606ee2d0d8966ef8db1e035fda0cfd4026912259",
+    "preservation": "No production source,type,expression,control flow or ABI changes."
+  },
+  "affected_production_evidence": {
+    "path": "docs/research/names/evidence-2026-11-24-sdk-overlay-efx.md",
+    "sha256": "5c6bda3c56f2069b2ea45318b1812d2478a45aaa212e9cc9a747a86a91c0a92f",
+    "occurrences": [
+      {
+        "line": 79,
+        "text": "Auction_InitSpriteSystemTask passes(cache,task,primary allocator,fallback allocator,read allocator) to SpriteResource_InitCacheBlocking: r0/r1/r2/r3 plus fifth stack argument. The original literals021335d4/5d8/5d0 identify02132fc0/02132fe0/02133008 respectively. The three wrappers tail-return the Mem_AllocFromHeap pointer in r0 despite void C drafts. Primary uses heap6,absolute size,alignment4,option0; fallback uses heap5,absolute size,alignment4 and a sign-selected option; read uses heap5,absolute size,alignment4,option0. Names do not interpret that option. Calls at02133610 and0213361c prove the create routine consumes the returned allocation. Heap13/14 alloc callbacks tail-forward input size in r1; their variadic free adapters spill r0-r3 and pass a pointer to the saved first argument to Heap_FreeById. None of these drafts is rewritten or renamed in this pass."
+      }
+    ],
+    "wrong_subclaim_count": 3,
+    "old_callback_symbols": [
+      "func_ov004_02132fc0",
+      "func_ov004_02132fe0",
+      "func_ov004_02133008"
+    ],
+    "installing_owner": "func_ov004_02133508 / Auction_InitSpriteSystemTask"
+  },
+  "affected_immutable_research_report": {
+    "path": "build/research/names/naming-pass1/script_extra_12_evidence.md",
+    "sha256": "6a9f6561bce6ee86144dd498facc8a1ce0bd75b8a69f47945b9409dedb2a4688",
+    "occurrences": [
+      {
+        "line": 20,
+        "text": "Auction_InitSpriteSystemTask passes(cache,task,primary allocator,fallback allocator,read allocator) to SpriteResource_InitCacheBlocking: r0/r1/r2/r3 plus fifth stack argument. The original literals021335d4/5d8/5d0 identify02132fc0/02132fe0/02133008 respectively. The three wrappers tail-return the Mem_AllocFromHeap pointer in r0 despite void C drafts. Primary uses heap6,absolute size,alignment4,option0; fallback uses heap5,absolute size,alignment4 and a sign-selected option; read uses heap5,absolute size,alignment4,option0. Names do not interpret that option. Calls at02133610 and0213361c prove the create routine consumes the returned allocation. Heap13/14 alloc callbacks tail-forward input size in r1; their variadic free adapters spill r0-r3 and pass a pointer to the saved first argument to Heap_FreeById. None of these drafts is rewritten or renamed in this pass."
+      }
+    ]
+  },
+  "canonical_ledger": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab",
+    "directly_erroneous_reason_occurrences": 0,
+    "related_valid_rows": [
+      {
+        "line": 2215,
+        "text": "func\tfunc_ov004_02133508\tAuction_InitSpriteSystemTask\tfix\tInitialize resource cache with three concrete allocation callbacks and sprite manager; install heap alloc/free callbacks, create update/draw tasks and set task data; publish global ready pointer last."
+      },
+      {
+        "line": 2216,
+        "text": "func\tfunc_ov004_021335fc\tAuction_CreateSpriteSystem\tfix\tClear ready pointer, allocate0xa4e4 bytes, zero whole allocation and create initialization task with allocation stored task+8."
+      }
+    ],
+    "wrapper_rows_not_yet_present": true,
+    "preserve_all_rows": true
+  },
+  "prior_scoped_naming": {
+    "path": "docs/research/names/locals_heap_map.tsv",
+    "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+    "rows": [
+      {
+        "line": 22,
+        "text": "Mem_AllocFromHeap\tparameter\ta\theapId\tMem_AllocFromHeap.c:10-25 selects heap by first parameter, rejects nonpositive size, does not use third parameter, and negates 32-byte alignment when fourth parameter is zero; func_0201aefc.c:6-17 routes signed alignment to front/tail allocators."
+      },
+      {
+        "line": 23,
+        "text": "Mem_AllocFromHeap\tparameter\tb\tsize\tMem_AllocFromHeap.c:10-25 selects heap by first parameter, rejects nonpositive size, does not use third parameter, and negates 32-byte alignment when fourth parameter is zero; func_0201aefc.c:6-17 routes signed alignment to front/tail allocators."
+      },
+      {
+        "line": 24,
+        "text": "Mem_AllocFromHeap\tparameter\tc\tunusedParameter\tMem_AllocFromHeap.c:10-25 selects heap by first parameter, rejects nonpositive size, does not use third parameter, and negates 32-byte alignment when fourth parameter is zero; func_0201aefc.c:6-17 routes signed alignment to front/tail allocators."
+      },
+      {
+        "line": 25,
+        "text": "Mem_AllocFromHeap\tparameter\td\tfromFront\tMem_AllocFromHeap.c:10-25 selects heap by first parameter, rejects nonpositive size, does not use third parameter, and negates 32-byte alignment when fourth parameter is zero; func_0201aefc.c:6-17 routes signed alignment to front/tail allocators."
+      },
+      {
+        "line": 26,
+        "text": "Mem_AllocFromHeap\tlocal\tk\tsignedAlignment\tMem_AllocFromHeap.c:10-25 selects heap by first parameter, rejects nonpositive size, does not use third parameter, and negates 32-byte alignment when fourth parameter is zero; func_0201aefc.c:6-17 routes signed alignment to front/tail allocators."
+      },
+      {
+        "line": 27,
+        "text": "Mem_AllocFromHeap\tlocal\te\theapEntry\tMem_AllocFromHeap.c:10-25 selects heap by first parameter, rejects nonpositive size, does not use third parameter, and negates 32-byte alignment when fourth parameter is zero; func_0201aefc.c:6-17 routes signed alignment to front/tail allocators."
+      },
+      {
+        "line": 28,
+        "text": "Mem_AllocFromHeap\tE.a\ta\tbaseAddress\tfunc_0201eed8.c:37-58 initializes first word to region start and second word to func_0201aec4(region start, size, 2) result; Mem_AllocFromHeap passes second word to heap allocator."
+      },
+      {
+        "line": 29,
+        "text": "Mem_AllocFromHeap\tE.b\tb\theapHandle\tfunc_0201eed8.c:37-58 initializes first word to region start and second word to func_0201aec4(region start, size, 2) result; Mem_AllocFromHeap passes second word to heap allocator."
+      }
+    ],
+    "third_operand_mapping": "c -> unusedParameter; reason explicitly says does not use third parameter",
+    "incorrect_existing_name_found": false,
+    "current_parameters": [
+      "heapId",
+      "size",
+      "unusedParameter",
+      "fromFront"
+    ]
+  },
+  "proposed_additive_text": "Erratum to evidence-2026-11-24-sdk-overlay-efx.md:79 (Script12 original report:20): for callbacks func_ov004_02132fc0/02132fe0/02133008 installed by func_ov004_02133508,the third Mem_AllocFromHeap operand literal4 is unused,not consumed alignment. Fourth operand0 selects signed alignment-0x20,nonzero selects+0x20 if allocation is reached; actual NNS_FndAllocFromExpHeapEx routes negative to tail and nonnegative to head. Primary/read use fourth0;work uses0 for negative input,1 otherwise. Existing names,valid canonical reasons and all frozen reports remain unchanged. Prior locals_heap_map.tsv already correctly names this third parameter unusedParameter.",
+  "unaffected_examples": [
+    "verified-2026-11-23.tsv oldfunc_02042798 reason gives exact(6,size,4,0) without alignment interpretation",
+    "evidence-2026-11-24-sound-heap-card.md exact call operands",
+    "sound_locals_02_map.tsv exact call operands and actual largest32-byte-aligned block"
+  ],
+  "production_changes": false,
+  "other_actual_api_contracts": [
+    {
+      "path": "src/main/NNS_FndAllocFromExpHeapEx.c",
+      "sha256": "069cc8d66b0b0084013f5997d9c9a3d992b2a2afe1de095a0f85760558aefc50",
+      "parameters": [
+        "heap",
+        "sizeBytes",
+        "alignment"
+      ],
+      "actual_signed_alignment": "alignment>=0 routes head;negative routes tail with negated alignment"
+    },
+    {
+      "path": "src/main/Mem_AllocSigned.c",
+      "sha256": "99343e22f4f0feee81c15037a14190f8c9e4c128b8b7eb4914bb8c12444e5764",
+      "parameters": [
+        "heapId",
+        "signedSize"
+      ],
+      "forwarded_third_operand": "literal6;unused by Mem_AllocFromHeap",
+      "fourth_input": "signedSize<0 ?0:1"
+    }
+  ],
+  "search_scope": "Searched all docs/research/names for alignment4/alignment 4/four-byte alignment patterns; only production paragraph79 has this allocator interpretation. Separate string-padding4-byte alignment occurrence at308 is unrelated and remains valid context. Script12 TSV/JSON contain no allocator alignment4 claims."
+}
