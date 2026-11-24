@@ -1,6 +1,6 @@
 #include "types.h"
 extern void Map_GetViewPosition(s16 *x, s16 *y);
-extern void func_0208fa4c(s32 x, s32 y);
+extern void Map_SetViewPosition(s32 x, s32 y);
 void func_0209fda8(u8 *self, u32 keys) {
     s16 x, y;
     s16 nx, ny;
@@ -22,5 +22,5 @@ void func_0209fda8(u8 *self, u32 keys) {
         if (*(s16 *)(self + 0x10) < ny) ny = *(s16 *)(self + 0x10);
     }
     if (x == nx && y == ny) return;
-    func_0208fa4c(nx, ny);
+    Map_SetViewPosition(nx, ny);
 }

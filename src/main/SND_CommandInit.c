@@ -8,7 +8,7 @@ extern u8 gSndLastCommand[];
 extern u8 gSndSharedWorkBuffer[];
 extern u8 *gSndSharedWork;
 extern void SndCommand_InitPxi(void);
-extern void func_0200a640(void *);
+extern void SNDi_InitSharedWork(void *);
 extern u32 *SND_AllocCommand(u32);
 extern void SND_PushCommand(u32 *);
 extern void SND_FlushCommand(u32);
@@ -35,7 +35,7 @@ cond:
     gSndCommandState.f20 = 1;
     gSndCommandState.f4 = 0;
     gSndSharedWork = gSndSharedWorkBuffer;
-    func_0200a640(gSndSharedWorkBuffer);
+    SNDi_InitSharedWork(gSndSharedWorkBuffer);
     p = SND_AllocCommand(1);
     if (p == 0) return;
     p[1] = 0x1d;

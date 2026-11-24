@@ -2,7 +2,7 @@
 extern void func_020917bc();
 extern void EventScript_Enqueue();
 extern void func_0208ac20();
-extern void func_02091ba8();
+extern void EventScript_RequestQueueStart();
 void func_02093d0c(s32 a)
 {
     switch (a) {
@@ -18,5 +18,5 @@ void func_02093d0c(s32 a)
     case 10: func_0208ac20(4); func_020917bc(3); EventScript_Enqueue(7); break;
     default: return;
     }
-    func_02091ba8();
+    EventScript_RequestQueueStart();
 }

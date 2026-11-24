@@ -1,8 +1,8 @@
 #include "types.h"
-extern struct { u32 base; u32 rem; } gResourceHeapArena;
-u32 ResourceHeap_AllocArenaTail(u32 n)
+extern struct { u32 base; u32 remainingBytes; } gResourceHeapArena;
+u32 ResourceHeap_AllocArenaTail(u32 sizeBytes)
 {
-    if (n > gResourceHeapArena.rem) return 0;
-    gResourceHeapArena.rem -= n;
-    return gResourceHeapArena.base + gResourceHeapArena.rem;
+    if (sizeBytes > gResourceHeapArena.remainingBytes) return 0;
+    gResourceHeapArena.remainingBytes -= sizeBytes;
+    return gResourceHeapArena.base + gResourceHeapArena.remainingBytes;
 }

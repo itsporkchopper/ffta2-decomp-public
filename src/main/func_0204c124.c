@@ -98,7 +98,7 @@ extern s32 Text_IsControlCode(u32 c);
 extern u8 Text_GetControlArgument(u8 *p);
 extern s32 Text_GetControlCode(u32 c);
 extern u8 *func_020fa2ac(s32 v, s32 z);
-extern s32 func_02085318(u8 *p, s32 z);
+extern s32 EventMessage_GetTokenAdvance(u8 *p, s32 z);
 extern E8 *func_0204baac(N *n);
 extern s32 func_0204ba74(u32 w);
 extern s32 func_0204aec4(u8 *a, u8 *b);
@@ -170,7 +170,7 @@ l10b:
                         sh = 0;
                     } else {
                         m = cnt - 1;
-                        { u32 tt = func_02085318(buf1 + m, 0) & 0xff; n->e[cnt].b0 = tt + n->e[m].b0; }
+                        { u32 tt = EventMessage_GetTokenAdvance(buf1 + m, 0) & 0xff; n->e[cnt].b0 = tt + n->e[m].b0; }
                     }
                     acc = acc + a->b108[k];
                     n->e[cnt].cnt = acc;
@@ -191,7 +191,7 @@ l10c:
                         sh = 0;
                     } else {
                         v5 = cnt - 1;
-                        { u32 tt = func_02085318(buf1 + v5, 0) & 0xff; q->b4 = sh + (n->e[v5].b0 + tt); }
+                        { u32 tt = EventMessage_GetTokenAdvance(buf1 + v5, 0) & 0xff; q->b4 = sh + (n->e[v5].b0 + tt); }
                     }
                     q->b5 = 0;
                     sh = sh + func_0204ba74(q->w0);
@@ -214,7 +214,7 @@ l10c:
             buf1[cnt] = a->fc[k];
             if (cnt != 0) {
                 q = (E8 *)(cnt - 1);
-                { u32 tt = func_02085318(buf1 + (s32)q, 0) & 0xff; n->e[cnt].b0 = sh + (n->e[(s32)q].b0 + tt); }
+                { u32 tt = EventMessage_GetTokenAdvance(buf1 + (s32)q, 0) & 0xff; n->e[cnt].b0 = sh + (n->e[(s32)q].b0 + tt); }
             } else {
                 n->e[cnt].b0 = sh;
             }
@@ -259,7 +259,7 @@ le:
             n->e[k].b0 = 0;
         } else {
             prev = k - 1;
-            { s32 tt = func_02085318(n->f11c + prev, 0); n->e[k].b0 = tt + n->e[prev].b0; }
+            { s32 tt = EventMessage_GetTokenAdvance(n->f11c + prev, 0); n->e[k].b0 = tt + n->e[prev].b0; }
         }
         k++;
 ld:

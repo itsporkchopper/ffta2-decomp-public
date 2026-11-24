@@ -1,9 +1,9 @@
 #include "types.h"
-typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; } E;
+typedef struct { u32 f0; u32 f4; u32 freeRegions; u32 allocatedRegions; u32 f10; } E;
 extern E gResourceHeaps[];
 extern E gResourceHeapSizes[];
 extern char gResourceHeapEntryPools[];
-extern struct { u32 f0; u32 f4; } gResourceHeapArena;
+extern struct { u32 baseAddress; u32 remainingBytes; } gResourceHeapArena;
 extern void DList_FreeAllToPool(void *a, void *b);
 extern void ResourceHeap_ClearEntryPool(void);
 extern void Mem_FreeThunk(u32 a);
@@ -14,9 +14,9 @@ void ResourceHeap_Shutdown(void)
     goto cond;
 body:
     if (i != 4) {
-        E *e = &gResourceHeaps[i];
-        DList_FreeAllToPool(&e->f8, gResourceHeapEntryPools);
-        DList_FreeAllToPool(&e->fc, gResourceHeapEntryPools);
+        E *heap = &gResourceHeaps[i];
+        DList_FreeAllToPool(&heap->freeRegions, gResourceHeapEntryPools);
+        DList_FreeAllToPool(&heap->allocatedRegions, gResourceHeapEntryPools);
         gResourceHeaps[i].f0 = 0;
         gResourceHeapSizes[i].f0 = 0;
     }
@@ -24,9 +24,9 @@ body:
 cond:
     if (i < 5) goto body;
     ResourceHeap_ClearEntryPool();
-    if (gResourceHeapArena.f0 != 0) {
-        Mem_FreeThunk(gResourceHeapArena.f0);
-        gResourceHeapArena.f0 = 0;
+    if (gResourceHeapArena.baseAddress != 0) {
+        Mem_FreeThunk(gResourceHeapArena.baseAddress);
+        gResourceHeapArena.baseAddress = 0;
     }
     RenderScratch_Shutdown();
 }

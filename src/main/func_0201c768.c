@@ -9,7 +9,7 @@ extern u32 func_0201c454(u32 a);
 extern u32 func_0201ca40(u32 a, u32 b, u32 c);
 extern u32 func_0201c8a8(u32 a, u32 flags, u32 b, u32 c, u32 *out);
 extern u32 func_0201ce30(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void func_0200a72c(u32 a, u32 b, u32 c);
+extern void SND_AssignWaveArc(u32 a, u32 b, u32 c);
 
 u32 func_0201c768(u32 a, u32 flags, u32 b, u32 c, u32 *out)
 {
@@ -50,7 +50,7 @@ u32 func_0201c768(u32 a, u32 flags, u32 b, u32 c, u32 *out)
             }
         }
         if (r6 != 0 && l4 != 0) {
-            func_0200a72c(r6, r7, l4);
+            SND_AssignWaveArc(r6, r7, l4);
         }
     }
     if (out != 0) {

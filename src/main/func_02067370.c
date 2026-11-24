@@ -5,7 +5,7 @@ extern G *Battle_GetContext(void);
 extern u32 UnitActor_FindByUnit(u8 *g, u32 a);
 extern void UnitActor_GetBattleSlotPosition(u32 t, u8 *a, u8 *b);
 extern s32 Dir_FromDelta(s32 a, s32 b);
-extern void func_0206e8f8(u32 a, s32 b, s32 c);
+extern void UnitActor_QueueTurnByUnit(u32 a, s32 b, s32 c);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *g, u32 a);
 extern void func_0206eb8c(u32 a);
 extern u32 func_02098554(u32 a, u32 b, u32 c, s32 d);
@@ -33,7 +33,7 @@ u32 func_02067370(u8 *o, C *c, u32 r6, u32 r4)
     t = UnitActor_FindByUnit(o + 0x9db8, r4);
     UnitActor_GetBattleSlotPosition(t, &d5, &d4);
     t = Dir_FromDelta((s8)(d7 - d5), (s8)(d6 - d4));
-    func_0206e8f8(r4, t, 4);
+    UnitActor_QueueTurnByUnit(r4, t, 4);
     goto c1;
 b1:
     c->cb(1);

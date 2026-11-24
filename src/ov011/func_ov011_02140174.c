@@ -49,7 +49,7 @@ extern void func_ov011_0213fc90(G *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_ov011_0213ca74(G *);
 extern void func_ov011_0213fd48(G *, s32);
-extern s32 func_020956f4(void);
+extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
 extern void func_ov011_02134688(s32);
 extern void func_ov011_0213dc54(G *);
@@ -117,7 +117,7 @@ void func_ov011_02140174(Self *self) {
         self->st = 8;
         break;
     case 8:
-        if (func_020956f4() != 0) {
+        if (EventScript_IsMapViewMoveDone() != 0) {
             if (g->wcc != -1) {
                 Obj_SetCurrentById(g->wcc);
             }

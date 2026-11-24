@@ -73,7 +73,7 @@ extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern void func_ov011_0213ca74(G *);
 extern void func_ov011_0213fd48(G *, s32);
-extern s32 func_020956f4(void);
+extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
 extern void func_ov011_0213dec0(G *);
 extern void func_ov011_02134688(s32);
@@ -212,7 +212,7 @@ void func_ov011_0214158c(Task *task) {
         task->st = 8;
         return;
     case 8:
-        if (func_020956f4() == 0) {
+        if (EventScript_IsMapViewMoveDone() == 0) {
             if (g->fl.b7 == 0) return;
         }
         g->fl.b7 = 0;
@@ -590,7 +590,7 @@ void func_ov011_0214158c(Task *task) {
         task->st = 0x26;
         return;
     case 38:
-        if (func_020956f4() == 0) return;
+        if (EventScript_IsMapViewMoveDone() == 0) return;
         if (func_020e02d4(0) != 0) return;
         Obj_DestroyById(&g->fcc);
         func_ov011_0213d2fc(g);

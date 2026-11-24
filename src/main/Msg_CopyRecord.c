@@ -9,7 +9,7 @@ extern s32 MsgGroup_GetLoadState();
 extern u32 FX_ModS32();
 extern void *Mem_AllocSigned();
 extern void MI_CpuCopy8(void *, void *, u32);
-extern u8 func_02084d58(u16, void *, s32);
+extern u8 EventMessage_MeasureMaxLineWidth(u16, void *, s32);
 void Msg_CopyRecord(u32 x, S *s)
 {
     u32 off;
@@ -33,5 +33,5 @@ void Msg_CopyRecord(u32 x, S *s)
     s->f4 = Mem_AllocSigned(5, s->f2);
     MI_CpuCopy8(d + v, s->f4, s->f2);
     s->f8 = 0;
-    s->f0 = func_02084d58(s->f2, s->f4, 0);
+    s->f0 = EventMessage_MeasureMaxLineWidth(s->f2, s->f4, 0);
 }

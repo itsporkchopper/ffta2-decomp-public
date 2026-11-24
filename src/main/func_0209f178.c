@@ -12,7 +12,7 @@ extern void MI_CpuCopy8(u8 *cmd, u8 *p, s32 v);
 extern void func_020919dc(u8 *a, u8 *b);
 extern void func_020a06e4(s32 a, s32 b);
 extern void func_02091a18(s16 *a, s16 *b);
-extern void func_0208fa4c(s32 a, s32 b);
+extern void Map_SetViewPosition(s32 a, s32 b);
 extern void func_02093b84(s32 a);
 extern void func_02089558(void);
 extern void func_02093e0c(void);
@@ -48,7 +48,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
         func_020919dc(&b[1], &b[0]);
         func_020a06e4(b[1], b[0]);
         func_02091a18(&c[1], &c[0]);
-        func_0208fa4c(c[1], c[0]);
+        Map_SetViewPosition(c[1], c[0]);
         func_02093b84(0);
         func_02089558();
         func_02093e0c();

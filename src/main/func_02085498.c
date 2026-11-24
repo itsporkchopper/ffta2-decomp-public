@@ -6,7 +6,7 @@ extern E gMsgGroups[];
 
 extern s32 func_020fa2ac(s32, s32);
 extern s32 func_02085258(s32);
-extern s32 func_02084d58(u32, u8 *, s32);
+extern s32 EventMessage_MeasureMaxLineWidth(u32, u8 *, s32);
 extern s32 MsgGroup_FindIndex(s32);
 extern s32 MsgGroup_GetNumber(void);
 extern s32 MsgGroup_GetLoadState(void);
@@ -25,12 +25,12 @@ s32 func_02085498(s32 id, s32 arg)
     if (id == 1) {
         h = func_020fa2ac(0, 0);
         a = func_02085258(id) + 1;
-        return func_02084d58(a, (u8 *)h, 0);
+        return EventMessage_MeasureMaxLineWidth(a, (u8 *)h, 0);
     }
     if (id == 0x32e8) {
         h = func_020fa2ac(1, 0);
         a = func_02085258(id) + 1;
-        return func_02084d58(a, (u8 *)h, 0);
+        return EventMessage_MeasureMaxLineWidth(a, (u8 *)h, 0);
     }
     e = (E *)MsgGroup_FindIndex(id);
     MsgGroup_GetNumber();
@@ -46,5 +46,5 @@ s32 func_02085498(s32 id, s32 arg)
     off = idx * 10;
     MI_CpuCopy8(t + (off + 2), &a, 4);
     MI_CpuCopy8(t + (off + 6), &v, 4);
-    return func_02084d58(a, t + v, arg);
+    return EventMessage_MeasureMaxLineWidth(a, t + v, arg);
 }

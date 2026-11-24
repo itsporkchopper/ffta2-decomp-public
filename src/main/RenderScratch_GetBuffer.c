@@ -1,7 +1,7 @@
 #include "types.h"
-extern struct { u32 f0; u32 f4; u32 f8; } gRenderScratchBufferState;
-u32 RenderScratch_GetBuffer(u32 a)
+extern struct { u32 backingBase; u32 currentBuffer; u32 capacityBytes; } gRenderScratchBufferState;
+u32 RenderScratch_GetBuffer(u32 requiredBytes)
 {
-    if (a > gRenderScratchBufferState.f8) return 0;
-    return gRenderScratchBufferState.f4;
+    if (requiredBytes > gRenderScratchBufferState.capacityBytes) return 0;
+    return gRenderScratchBufferState.currentBuffer;
 }

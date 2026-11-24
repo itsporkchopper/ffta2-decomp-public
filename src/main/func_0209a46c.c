@@ -15,9 +15,9 @@ extern u32 EventScript_GetResult();
 extern s32 func_0204bb00(u32 a, u32 b);
 extern void func_0204bce8(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_02093c0c(void);
+extern u32 EventScript_GetMessageData(void);
 extern u32 func_02093c1c(void);
-extern void func_02085078(u32 a, u32 b, u32 c, void *d);
+extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
 extern void Msg_CopyRecord(u32 a, void *b);
 extern u32 Obj_CreateMessageWindow(void *a, void *b);
 extern void Obj_RequestOpenById(s32);
@@ -77,7 +77,7 @@ void func_0209a46c(S *s)
             break;
         }
         if (o->f10 == 0x400) {
-            func_02085078(func_02093c0c(), func_02093c1c(), n, b);
+            EventMessage_ReadRecord(EventScript_GetMessageData(), func_02093c1c(), n, b);
         } else {
             Msg_CopyRecord(n, b);
         }

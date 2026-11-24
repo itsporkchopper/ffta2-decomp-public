@@ -10,7 +10,7 @@ typedef struct {
 } O;
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern u32 func_02094a18(u8 *h, u32 a, u32 b, u32 c, u32 d, u32 e);
-extern u32 func_020946c4(u8 *h, u32 a);
+extern u32 EventScript_QueueUnitTurn(u8 *h, u32 a);
 extern u32 func_02024888();
 extern s32 func_02027de8(u32 a);
 extern s32 func_02027cec(u32 a, u32 b);
@@ -55,7 +55,7 @@ void func_0209ac94(S *s)
             o->f4e = 1;
             return;
         }
-        o->f10 = func_020946c4(h, o->f4c);
+        o->f10 = EventScript_QueueUnitTurn(h, o->f4c);
         if (o->f10 == 0) {
             if (o->f4d == 0) { o->fd = 9; return; }
             o->fd = 6;

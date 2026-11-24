@@ -3,7 +3,7 @@ extern u32 Battle_GetContext(void);
 extern void func_0206d970(s32);
 extern s32 func_020917ac(void);
 extern void func_020918e4(u32);
-extern void func_02091324(s32);
+extern void EventScript_SetOriginSceneId(s32);
 extern void func_020832e8(void);
 extern void func_02083314(void);
 s32 func_0209cc68(u32 *o, u8 *p)
@@ -23,7 +23,7 @@ s32 func_0209cc68(u32 *o, u8 *p)
     case 0xff: r = func_020917ac(); break;
     }
     func_020918e4(p[2]);
-    func_02091324(r);
+    EventScript_SetOriginSceneId(r);
     if (r != 2) return 0x10;
     func_020832e8();
     o[7] = (u32)func_02083314;

@@ -5,8 +5,8 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void func_02063e84(u8 *p);
 extern void func_0206d6d8(void);
-extern void func_02091ba8(void);
-extern s32 func_02091bfc(void);
+extern void EventScript_RequestQueueStart(void);
+extern s32 EventScript_IsQueueActive(void);
 extern s32 func_020894e8(void);
 extern void func_0206d6bc(void);
 s32 func_02069674(void *self)
@@ -23,10 +23,10 @@ s32 func_02069674(void *self)
         func_02063e84(Battle_GetContext() + 0x1b8 + 0x9c00);
         f = (*(u32 *)(Battle_GetContext() + 0xc000 + 0x930) & 2) != 0;
         func_0206d6d8();
-        func_02091ba8();
+        EventScript_RequestQueueStart();
         t = 1;
     w1:
-        if (func_02091bfc() != 0) {
+        if (EventScript_IsQueueActive() != 0) {
             ((V *)*(u32 *)(Battle_GetContext() + 0xc000 + 0x90c))->f0c(t);
             goto w1;
         }

@@ -56,7 +56,7 @@ extern void func_020e0f6c(void);
 extern s32 func_020b204c(s32);
 extern void func_ov003_021377d0(void);
 extern void Task_Kill(void *);
-extern void func_020912e4(void);
+extern void EventScript_DestroyQueueTask(void);
 extern void func_ov003_021337b4(void);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
@@ -111,7 +111,7 @@ void WorldMap_Exit(Self *self)
     Task_Kill(gWorldMap->f1a4);
     Task_Kill(gWorldMap->f1a8);
     Task_Kill(gWorldMap->f1ac);
-    func_020912e4();
+    EventScript_DestroyQueueTask();
     func_ov003_021337b4();
     gWorldMap->b8393 = 0;
     func_02026e88();

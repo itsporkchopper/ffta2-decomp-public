@@ -37,7 +37,7 @@ extern s32 UnitActor_GetUnit(O *o);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *a, s32 b, s32 c);
 extern void UnitActor_GetTilePosition(O *o, u8 *x, u8 *y);
 extern s32 Dir_FromDelta(s32 a, s32 b);
-extern void func_0206e8f8(s32 a, s32 b, s32 c);
+extern void UnitActor_QueueTurnByUnit(s32 a, s32 b, s32 c);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
 extern s32 func_020607ac(s32 a, O *b);
 extern s32 func_0209235c(s32 a, s32 b);
@@ -46,7 +46,7 @@ extern void func_02043f70(s32 *p, V3 *a, V3 *b, s32 c, s32 d);
 extern void VEC_Subtract(s32 *a, s32 *b, s32 *c);
 extern s32 VEC_Mag(s32 *a);
 extern s32 func_02043fe4(s32 *p, s32 a);
-extern void func_0208fa4c(s32 a, s32 b);
+extern void Map_SetViewPosition(s32 a, s32 b);
 
 void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
 {
@@ -65,7 +65,7 @@ void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
     UnitActor_QueueStateAnimationByUnit(tb + 0x1b8 + 0x9c00, UnitActor_GetUnit(b), 1);
     UnitActor_GetTilePosition(b, &w.x5, &w.y4);
     v = Dir_FromDelta((s8)(c[2] - w.x5), (s8)(c[3] - w.y4));
-    func_0206e8f8(UnitActor_GetUnit(b), v, 4);
+    UnitActor_QueueTurnByUnit(UnitActor_GetUnit(b), v, 4);
     for (;;) {
         tb = Battle_GetContext();
         if (UnitActor_IsQueueEmptyByUnit(tb + 0x1b8 + 0x9c00, UnitActor_GetUnit(b)) != 0) break;
@@ -110,7 +110,7 @@ void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
             w.s6 = w.p[8] >> 12;
             if ((w.p[7] & 0xfff) >= 0x800) w.s8++;
             if ((w.p[8] & 0xfff) >= 0x800) w.s6++;
-            func_0208fa4c(w.s8, w.s6);
+            Map_SetViewPosition(w.s8, w.s6);
         }
         if (r7 != 0 && r6 != 0) break;
         e->fn(1);

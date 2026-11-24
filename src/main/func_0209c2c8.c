@@ -7,9 +7,9 @@ extern const u8 data_0211a31c[];
 extern const u8 data_0211a32a[];
 extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u32 func_02093c0c(void);
+extern u32 EventScript_GetMessageData(void);
 extern u32 func_02093c1c(void);
-extern void func_02085078(u32 a, u32 b, u32 c, void *d);
+extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
 extern E *UiElement_FindById(void *a, u32 b);
 extern void UiText_SetString(E *e, u32 a, u32 b);
 extern u32 Text_GetNextSegment(u32 a);
@@ -32,8 +32,8 @@ s32 func_0209c2c8(u8 *o, M *m)
         tab = *(Tab *)data_0211a31c;
         MI_CpuFill8(buf, 0, 0x10);
         {
-            u32 a = func_02093c0c();
-            func_02085078(a, func_02093c1c(), m->f8, buf);
+            u32 a = EventScript_GetMessageData();
+            EventMessage_ReadRecord(a, func_02093c1c(), m->f8, buf);
         }
         r7 = buf[1];
         r8 = buf[2];

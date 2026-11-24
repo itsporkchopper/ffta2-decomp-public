@@ -20,16 +20,16 @@ typedef struct {
 
 extern u8 data_02123dd8[];
 extern const s16 data_021189e8[];
-extern u32 func_0200a5ec(void);
+extern u32 SND_GetPlayerStatus(void);
 extern Ch *NNS_FndGetNextListObject(void *list, Ch *prev);
 extern u32 SND_IsFinishedCommandTag(u32 a);
 extern void func_0201bac0(Ch *c);
 extern void func_0201d5ec(void *p);
 extern s32 func_0201d5b8(void *p);
-extern void func_02009acc(u32 a, s32 b);
+extern void SND_SetPlayerVolume(u32 a, s32 b);
 extern u32 func_0201d604(void *p);
 extern void func_0201ba20(Ch *c);
-extern void func_02009aac(u32 a);
+extern void SND_StartPreparedSeq(u32 a);
 
 void func_0201b63c(void)
 {
@@ -39,7 +39,7 @@ void func_0201b63c(void)
     s32 v;
     s32 lim = -0x8000;
 
-    mask = func_0200a5ec();
+    mask = SND_GetPlayerStatus();
     c = NNS_FndGetNextListObject(data_02123dd8, 0);
     if (c == 0) {
         return;
@@ -67,7 +67,7 @@ void func_0201b63c(void)
                 v = 0x7fff;
             }
             if (v != c->f3e) {
-                func_02009acc(c->f3c, v);
+                SND_SetPlayerVolume(c->f3c, v);
                 c->f3e = v;
             }
             if (c->f2c == 2) {
@@ -76,7 +76,7 @@ void func_0201b63c(void)
                 }
             }
             if (c->f2f != 0) {
-                func_02009aac(c->f3c);
+                SND_StartPreparedSeq(c->f3c);
                 c->f2f = 0;
             }
         }

@@ -13,7 +13,7 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern u32 OS_DisableIrqMask(u32);
 extern void OS_SetIrqMask(u32);
-extern s32 func_02010904(void);
+extern s32 CTRDG_IsExisting(void);
 extern u32 func_0200e960(void);
 extern void func_0200e5b4(u32 *, u32 *);
 extern void func_0200e4b8(u32, u32);
@@ -64,7 +64,7 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
         }
     }
     if (a & 0x10) {
-        if (func_02010904() == 0) {
+        if (CTRDG_IsExisting() == 0) {
             a &= ~0x10;
         }
     }

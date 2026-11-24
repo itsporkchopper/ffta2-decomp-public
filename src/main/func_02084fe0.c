@@ -11,7 +11,7 @@ typedef struct {
 
 extern s32 MsgGroup_GetLoadState(s32);
 extern void MsgGroup_FindIndex(u16);
-extern u8 func_02084d58(u16, u8 *, s32);
+extern u8 EventMessage_MeasureMaxLineWidth(u16, u8 *, s32);
 
 void func_02084fe0(u8 *str, s32 a, S *o)
 {
@@ -30,5 +30,5 @@ cond:
     o->f1 = 3;
     o->f4 = str;
     o->f8 = 0;
-    o->f0 = func_02084d58(o->f2, o->f4, o->f8);
+    o->f0 = EventMessage_MeasureMaxLineWidth(o->f2, o->f4, o->f8);
 }

@@ -35,7 +35,7 @@ extern void func_020a0798(s32);
 extern void func_020a0670(s32);
 extern void func_ov011_0213fd48(void *, s32);
 extern void func_020e02b8(s32);
-extern s32 func_020956f4(void);
+extern s32 EventScript_IsMapViewMoveDone(void);
 extern s32 func_020e02d4(s32);
 extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, s32);
@@ -111,7 +111,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             self->st = 1;
             break;
         case 1:
-            if (func_020956f4() != 0) {
+            if (EventScript_IsMapViewMoveDone() != 0) {
                 if (func_020e02d4(0) == 0) {
                     self->st = 2;
                 }
@@ -189,7 +189,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             self->st = 0xb;
             break;
         case 11:
-            if (func_020956f4() != 0) {
+            if (EventScript_IsMapViewMoveDone() != 0) {
                 if (func_ov011_0213ff04(*((Ctx *)self->ctx)->p6c) != 0) {
                     func_020a0798(4);
                     if (!self->fl.f1) {

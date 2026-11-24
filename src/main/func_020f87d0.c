@@ -12,7 +12,7 @@ extern void Overlay_LoadSlot(u32);
 extern u32 UiLayout_Load(const u8 *, s32);
 extern s32 MsgGroup_GetLoadState(s32);
 extern void Msg_LoadGroup(s32, s32, s32);
-extern s32 func_02091bfc(void);
+extern s32 EventScript_IsQueueActive(void);
 extern void func_020f867c(void);
 extern s32 func_020f86b0(void);
 extern void func_020f5f40(s32);
@@ -72,10 +72,10 @@ void func_020f87d0(u32 *self)
         self[2] = 2;
         return;
     case 2:
-        if (func_02091bfc() != 0) return;
+        if (EventScript_IsQueueActive() != 0) return;
         self[2] = 3;
     case 3:
-        if (func_02091bfc() != 0) return;
+        if (EventScript_IsQueueActive() != 0) return;
         func_020f867c();
         self[2] = 4;
     case 4:
@@ -128,7 +128,7 @@ void func_020f87d0(u32 *self)
         self[2] = 7;
     case 7:
         if (func_020a9fd4() == 0) return;
-        if (func_02091bfc() != 0) return;
+        if (EventScript_IsQueueActive() != 0) return;
         func_ov007_02135440(data_02131b7c.q->h4, data_02131b7c.q->f678);
         self[2] = 8;
     case 8:

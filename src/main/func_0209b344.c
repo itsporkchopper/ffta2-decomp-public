@@ -13,9 +13,9 @@ extern void func_02097628(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
 extern s32 func_020941b8(void);
 extern u32 func_02090250(u32 a, u32 b);
-extern void func_020921c0(s16 *a, s16 *b, s16 *c, u32 d, u32 e, u32 f);
-extern s32 func_02095660(s32 a, s32 b, u32 c, u32 d);
-extern s32 func_020956f4(void);
+extern void Map_ProjectTilePosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e, u32 f);
+extern s32 EventScript_MoveMapView(s32 a, s32 b, u32 c, u32 d);
+extern s32 EventScript_IsMapViewMoveDone(void);
 extern u32 func_02024888();
 extern s32 func_02027de8(u32 a);
 extern s32 func_02027cec(u32 a, u32 b);
@@ -30,7 +30,7 @@ extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
 extern u32 EventAudio_GetPlayer(u32 a);
 extern void SndPlayer_Start(u32 a, u32 b);
-extern u32 func_02094494(u8 *h, u32 a);
+extern u32 EventScript_QueueUnitStateAnimation(u8 *h, u32 a);
 extern void *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
 extern void func_02094ab8(u8 *h);
@@ -66,16 +66,16 @@ void func_0209b344(S *s)
         if (o->f4c != 0) {
             u32 q = o->f47;
             u32 w = func_02090250(o->f46, q);
-            func_020921c0(&L.x, &L.y, &L.z, o->f46, w, q);
+            Map_ProjectTilePosition(&L.x, &L.y, &L.z, o->f46, w, q);
             L.x -= 0x80;
             L.y -= 0x74;
-            if (func_02095660(L.x, L.y, 1, 0xc) != 0x10) o->fd = 2; else o->fd = 4;
+            if (EventScript_MoveMapView(L.x, L.y, 1, 0xc) != 0x10) o->fd = 2; else o->fd = 4;
         } else {
             o->fd = 4;
         }
         break;
     case 2:
-        if (func_020956f4() == 0) return;
+        if (EventScript_IsMapViewMoveDone() == 0) return;
         o->f4e = 0;
         o->fd = 3;
         break;
@@ -146,7 +146,7 @@ void func_0209b344(S *s)
         if (LineStepper_IsDone((u8 *)o + 0x10) != 0) o->fd = 10;
         break;
     case 10:
-        o->f3c = func_02094494(o->f8, 1);
+        o->f3c = EventScript_QueueUnitStateAnimation(o->f8, 1);
         o->f4f = 0xc;
         o->fd = 11;
         break;

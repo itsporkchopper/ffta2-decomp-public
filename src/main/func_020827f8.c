@@ -9,7 +9,7 @@ extern u32 func_0207b978(void *);
 extern void func_02082154(S *, u32, T *);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern s32 Dir_FromDelta(s32, s32);
-extern void func_0206e8f8(u32, s32, s32);
+extern void UnitActor_QueueTurnByUnit(u32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, u32);
 extern void UnitActor_QueueAnimationByUnit(u32, s32, s32, s32, s32);
@@ -36,7 +36,7 @@ void func_020827f8(S *s, A *a, u32 c, u32 d)
             Unit_GetTilePosition(q->f38, &x0, &y0);
             Unit_GetTilePosition(a->f10, &x1, &y1);
             ang = Dir_FromDelta((s8)(x0 - x1), (s8)(y0 - y1));
-            func_0206e8f8(a->f10, ang, 4);
+            UnitActor_QueueTurnByUnit(a->f10, ang, 4);
             goto c1;
 b1:
             s->f90c->f0c(1);

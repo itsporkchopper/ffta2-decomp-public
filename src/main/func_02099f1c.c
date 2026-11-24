@@ -4,9 +4,9 @@ typedef struct { u8 pad[8]; u32 f8; u8 pad2[1]; u8 fd; u8 pad3[4]; u8 f12; u8 f1
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020916d0();
-extern u32 func_02093c0c(void);
+extern u32 EventScript_GetMessageData(void);
 extern u32 func_02093c1c(void);
-extern void func_02085078(u32 a, u32 b, u32 c, void *d);
+extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
 extern u32 func_02054034(void *a, void *b);
 extern s32 Obj_GetStateById(u32 a);
 extern void Obj_GetChoiceIndexById(u32 a);
@@ -29,8 +29,8 @@ void func_02099f1c(S *s)
         if (o->f14 != 0) w.f14 = 1;
         if (w.f0 <= 1) w.f4 = 0x12;
         func_020916d0(0);
-        t = func_02093c0c();
-        func_02085078(t, func_02093c1c(), *(u16 *)((u8 *)o + 0x10), b);
+        t = EventScript_GetMessageData();
+        EventMessage_ReadRecord(t, func_02093c1c(), *(u16 *)((u8 *)o + 0x10), b);
         o->f8 = func_02054034(&w, b);
         o->fd = 2;
         break;

@@ -44,7 +44,7 @@ extern void GX_SetGraphicsMode(s32, s32, s32);
 extern void func_020a1b3c(s32);
 extern void func_020883e4(s32, s32);
 extern void func_02090e90(void);
-extern void func_0208fa4c(s32, s32);
+extern void Map_SetViewPosition(s32, s32);
 extern void GX_SetBankForSubOBJ(s32);
 extern void func_020a1ac0(void);
 extern void func_02089308(s32);
@@ -189,7 +189,7 @@ void func_020f8edc(S *self)
     func_020883e4(2, 1);
     func_020883e4(3, 1);
     func_02090e90();
-    func_0208fa4c(se, sc);
+    Map_SetViewPosition(se, sc);
     GX_SetBankForLCDC(0xe);
     MI_CpuCopy8(0x6858000, func_020a193c(0xb, 0x54000), 0x4000);
     MI_CpuCopy8(0x685c000, func_020a193c(2, 0x2a000), 0x4000);

@@ -19,8 +19,8 @@ extern void func_ov003_0213861c(void);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern s32 func_02091f4c(s32 a);
 extern s32 func_020d3b40(void);
-extern void func_02091ba8(void);
-extern s32 func_02091bfc(void);
+extern void EventScript_RequestQueueStart(void);
+extern s32 EventScript_IsQueueActive(void);
 extern void func_020cab04(u32 *a, u32 b);
 extern void func_020caa84(u32 *a, u32 b);
 extern void func_ov003_02139d40(u32 *a);
@@ -76,14 +76,14 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
         t = func_020d3b40();
         if (t == 4) goto four;
         if (t != 9) goto other;
-        func_02091ba8();
-        do { ((void (*)(u32))a[3])(1); } while (func_02091bfc() != 0);
+        EventScript_RequestQueueStart();
+        do { ((void (*)(u32))a[3])(1); } while (EventScript_IsQueueActive() != 0);
         func_020cab04(a, 1);
         func_020caa84(a, 9);
         goto after;
 four:
-        func_02091ba8();
-        do { ((void (*)(u32))a[3])(1); } while (func_02091bfc() != 0);
+        EventScript_RequestQueueStart();
+        do { ((void (*)(u32))a[3])(1); } while (EventScript_IsQueueActive() != 0);
         t = func_020d3b40();
         if (t == 4) {
             ret = 1;

@@ -11,7 +11,7 @@ extern s32 Text_IsControlCode(s32 c);
 extern s32 Text_ControlCodeEquals(s32 c, s32 k);
 extern u32 Text_GetControlArgument(u8 *p);
 extern void func_0204b7cc(Pk *p);
-extern s32 func_02085318(u8 *p, s32 v);
+extern s32 EventMessage_GetTokenAdvance(u8 *p, s32 v);
 extern u32 func_02084590(void);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
@@ -55,7 +55,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
                 pk.h = o->f1e;
                 func_0204b7cc(&pk);
             }
-            acc = acc + func_02085318(str + i, 0);
+            acc = acc + EventMessage_GetTokenAdvance(str + i, 0);
             i++;
         } else {
             W(0x40004a8, 0x2b900000 | (o->f00 >> 3));
@@ -99,7 +99,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
             W(0x400048c, 0);
             W(0x4000448, 1);
             W(0x4000504, 0);
-            acc = acc + func_02085318(str + i, 0);
+            acc = acc + EventMessage_GetTokenAdvance(str + i, 0);
             j++;
         }
         k++;
@@ -153,7 +153,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
         W(0x400048c, 0x10);
         W(0x400048c, 0);
         W(0x4000448, 1);
-        acc = acc + func_02085318(str + i2, 0);
+        acc = acc + EventMessage_GetTokenAdvance(str + i2, 0);
         if (Text_IsControlCode(str[i2]) != 0) i2++;
         j2++;
         k++;

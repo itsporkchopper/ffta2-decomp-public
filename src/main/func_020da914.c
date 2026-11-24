@@ -12,7 +12,7 @@ extern void func_020966f0(s32);
 extern void func_020cba08(void);
 extern void SystemData_FreeTable(s32);
 extern void func_020da8c4(void);
-extern s32 func_02091bfc(void);
+extern s32 EventScript_IsQueueActive(void);
 extern void func_020da8f4(void);
 
 s32 func_020da914(T *t, s32 b)
@@ -42,7 +42,7 @@ c2:
 b3:
     t->f0c(1);
 c3:
-    if (func_02091bfc() != 0) goto b3;
+    if (EventScript_IsQueueActive() != 0) goto b3;
     func_020da8f4();
     return 7;
 }

@@ -35,9 +35,9 @@ extern void AudioStream_ReadHeader(void);
 extern void AudioStream_ResetImaStates(void);
 extern s32 _s32_div_f(s32, s32);
 extern void AudioStream_RefillBuffer(u32);
-extern void func_02009bf0(u32, u32);
-extern void func_02009c58(u32, u32, u8 *, u32, u32, u32, u32, u32, u32, u32);
-extern void func_02009bb0(u32, u32, u32, void (*)(void), u32);
+extern void SND_LockChannel(u32, u32);
+extern void SND_SetupChannelPcm(u32, u32, u8 *, u32, u32, u32, u32, u32, u32, u32);
+extern void SND_SetupAlarm(u32, u32, u32, void (*)(void), u32);
 extern void SND_StartTimer(u32, u32, u32, u32);
 extern void AudioStream_OnBufferAlarm(void);
 
@@ -88,11 +88,11 @@ void AudioStream_PlayFile(u32 a)
     gAudioStreamActive = 1;
     AudioStream_RefillBuffer(0);
     AudioStream_RefillBuffer(1);
-    func_02009bf0(3, 0);
-    func_02009c58(1, 1, gAudioStreamBuffer + 0x480, 1, 0, 0x400, 0x7f, 0, r4, 0);
-    func_02009c58(0, 1, gAudioStreamBuffer + 0x1480, 1, 0, 0x400, 0x7f, 0, r4, 0x7f);
+    SND_LockChannel(3, 0);
+    SND_SetupChannelPcm(1, 1, gAudioStreamBuffer + 0x480, 1, 0, 0x400, 0x7f, 0, r4, 0);
+    SND_SetupChannelPcm(0, 1, gAudioStreamBuffer + 0x1480, 1, 0, 0x400, 0x7f, 0, r4, 0x7f);
     gAudioStreamPauseState = 0;
-    func_02009bb0(0, r5, r5, AudioStream_OnBufferAlarm, 0);
+    SND_SetupAlarm(0, r5, r5, AudioStream_OnBufferAlarm, 0);
     SND_StartTimer(3, 0, 1, 0);
     SND_FlushCommand(0);
 }

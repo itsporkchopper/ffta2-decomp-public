@@ -1,16 +1,16 @@
 #include "types.h"
 
 extern void func_0210ce94(u32 a);
-extern u32 func_020108bc(void);
-extern u32 func_02010874(void);
+extern u32 CTRDG_GetAgbMakerCode(void);
+extern u32 CTRDG_GetAgbGameCode(void);
 
 void func_0201e490(void)
 {
     u32 a, b;
     func_0210ce94(0);
-    a = func_020108bc();
+    a = CTRDG_GetAgbMakerCode();
     if (a == 0) return;
-    b = func_02010874();
+    b = CTRDG_GetAgbGameCode();
     if (b == 0) return;
     if (a == 0x3130 && b == 0x45584641) {
         func_0210ce94(1);

@@ -26,9 +26,9 @@ typedef struct {
 } G;
 extern G *gMapControl;
 extern s32 func_0208e6cc(void);
-extern s32 func_0209010c(void);
-extern void func_0208c2cc(void *, s16 *, s16 *);
-extern void func_0208b7ec(void *, s32, s32);
+extern s32 Map_IsViewMoving(void);
+extern void MapView_UpdateMove(void *, s16 *, s16 *);
+extern void MapView_SetPosition(void *, s32, s32);
 extern void func_0208c564(void *, void *);
 extern s32 func_0208c608(void *);
 extern void Mem_Free(void *);
@@ -48,9 +48,9 @@ void func_0208f29c(void)
     switch (gMapControl->f0) {
     case 0x10: {
         s16 v[2];
-        if (func_0209010c() != 0) {
-            func_0208c2cc(gMapControl->f68, &v[1], &v[0]);
-            func_0208b7ec(gMapControl, v[1], v[0]);
+        if (Map_IsViewMoving() != 0) {
+            MapView_UpdateMove(gMapControl->f68, &v[1], &v[0]);
+            MapView_SetPosition(gMapControl, v[1], v[0]);
         }
         if (gMapControl->fl.b4 != 0 && gMapControl->f100 != 0) {
             u8 i = 0;

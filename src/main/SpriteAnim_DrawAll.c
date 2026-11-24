@@ -7,7 +7,7 @@ typedef struct {
 } S;
 
 extern void *__alloca(u32 n);
-extern s32 func_02091bfc(void);
+extern s32 EventScript_IsQueueActive(void);
 extern u32 SpriteAnim_Draw(N *n, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 func_0204007c(N *n, u32 a, u32 b);
 extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, u32 z);
@@ -24,7 +24,7 @@ void SpriteAnim_DrawAll(S *s)
     flags = s->f5fa8;
     r9 = (flags & 2) == 0;
     r8 = (flags & 8) == 0;
-    if (func_02091bfc() != 0) {
+    if (EventScript_IsQueueActive() != 0) {
         r8 = 0;
     }
     if (r8 != 0) {

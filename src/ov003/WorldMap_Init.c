@@ -106,7 +106,7 @@ extern void func_020a0820(void);
 extern void func_020a4c54(void);
 extern void func_020a4c64(void);
 extern void func_0208f96c(void);
-extern void func_020912b8(s32);
+extern void EventScript_CreateQueueTask(s32);
 extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
 extern s32 UiLayout_Load(void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -188,7 +188,7 @@ void WorldMap_Init(Self *self)
     gWorldMap->f1a4 = Task_Create(6, func_020a4c54, 0, 0xa6);
     gWorldMap->f1a8 = Task_Create(6, func_020a4c64, 0, 0xa9);
     gWorldMap->f1ac = Task_Create(6, func_0208f96c, 0, 0xab);
-    func_020912b8(0x82);
+    EventScript_CreateQueueTask(0x82);
     p = data_ov003_0213ee6c;
     UiTexture_GetOrLoad(0, p, 2, 0);
     p = data_ov003_0213ee78;

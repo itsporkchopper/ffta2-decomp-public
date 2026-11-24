@@ -9,8 +9,8 @@ typedef struct {
 } Self;
 
 extern u32 func_02090250(u32, u32);
-extern void func_020921c0(s16 *, s16 *, s16 *, u32, u32, u32);
-extern void func_02095660(s32, s32, u8, u8);
+extern void Map_ProjectTilePosition(s16 *, s16 *, s16 *, u32, u32, u32);
+extern void EventScript_MoveMapView(s32, s32, u8, u8);
 
 void func_ov011_0213fd48(Self *self, s32 mode) {
     s16 x;
@@ -20,7 +20,7 @@ void func_ov011_0213fd48(Self *self, s32 mode) {
     u32 r7;
     r6 = self->p6c[0x6e];
     r7 = self->p6c[0x6f];
-    func_020921c0(&x, &y, &z, r6, func_02090250(r6, r7), r7);
+    Map_ProjectTilePosition(&x, &y, &z, r6, func_02090250(r6, r7), r7);
     switch (mode) {
     case 0:
         x -= 0x80;
@@ -33,19 +33,19 @@ void func_ov011_0213fd48(Self *self, s32 mode) {
         y -= 0x80;
         break;
     case 2:
-        func_020921c0(&x, &y, &z, 4, func_02090250(4, 5), 5);
+        Map_ProjectTilePosition(&x, &y, &z, 4, func_02090250(4, 5), 5);
         x -= 0xa8;
         y -= 0x70;
         break;
     }
     if (mode == 4) {
-        func_02095660(x, y, 4, 8);
+        EventScript_MoveMapView(x, y, 4, 8);
     } else {
         u32 fl;
         u32 sz;
         sz = mode == 3 ? 0x18 : 0xc;
         switch (self->f10) { default: fl = 0; break; case 0: fl = 1; }
-        func_02095660(x, y, fl, sz);
+        EventScript_MoveMapView(x, y, fl, sz);
     }
     self->f10 = 0;
 }

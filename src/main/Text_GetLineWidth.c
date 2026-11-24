@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_02085318();
+extern s32 EventMessage_GetTokenAdvance();
 extern s32 Text_IsControlCode(s32);
 extern s32 Text_ControlCodeEquals(s32, s32);
 
@@ -13,7 +13,7 @@ u8 Text_GetLineWidth(u8 *p)
     }
     goto cond;
 body:
-    sum += func_02085318(p + i, 0);
+    sum += EventMessage_GetTokenAdvance(p + i, 0);
     if (Text_IsControlCode(p[i]) != 0) {
         i++;
     }

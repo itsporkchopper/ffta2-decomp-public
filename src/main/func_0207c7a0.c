@@ -84,7 +84,7 @@ extern s32 func_0207c448(S *s);
 extern void func_0207c194(S *s, void *l);
 extern s32 func_0207c2d0(void *l);
 extern void func_0207c250(S *s, void *l);
-extern void func_0206e8f8(u32 h, u32 a, u32 n);
+extern void UnitActor_QueueTurnByUnit(u32 h, u32 a, u32 n);
 extern u32 func_02062964(void *g, u8 *h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
 extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u8 d, u32 e);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 h);
@@ -192,7 +192,7 @@ afterstr:
             a0->vt->wait(1);
         }
         if (s->f20 == 0) {
-            func_0206e8f8(s->f38, s->b34, 4);
+            UnitActor_QueueTurnByUnit(s->f38, s->b34, 4);
             do { a0->vt->wait(1); } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f38) == 0);
             WAIT_FREE();
             return 0;
@@ -211,7 +211,7 @@ afterstr:
         } else {
             r5 = 0xff;
         }
-        if (s->f38 != 0) func_0206e8f8(s->f38, s->b34, 4);
+        if (s->f38 != 0) UnitActor_QueueTurnByUnit(s->f38, s->b34, 4);
         if (r5 != 0xff) {
             u8 *r9;
             WAIT_FREE();

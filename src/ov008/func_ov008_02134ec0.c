@@ -9,7 +9,7 @@ extern void Obj_RequestCloseById(s32 a);
 extern u32 Obj_GetStateById(s32 a);
 extern void func_02099e94(void);
 extern void func_02093d0c(u32 a);
-extern u32 func_02091bfc(void);
+extern u32 EventScript_IsQueueActive(void);
 extern void Unit_ResolveSelector(u32 a);
 extern u32 func_020a48b0(void);
 extern void func_02099e50(u32 a, u32 b);
@@ -32,7 +32,7 @@ void func_ov008_02134ec0(CB *p)
     func_02099e94();
     func_02093d0c(6);
 w1:
-    if (func_02091bfc() != 0) {
+    if (EventScript_IsQueueActive() != 0) {
         p->cb(1);
         goto w1;
     }

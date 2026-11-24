@@ -12,7 +12,7 @@ typedef struct { s16 x, y, z; } V3;
 extern Node *func_02022f40(u8);
 extern s32 Map_IsLoaded(void);
 extern void func_02092234(s16 *, s16 *, s16 *, u32, u32);
-extern void func_02091fe4(s16 *, s16 *, s16 *, s32, s32, s32);
+extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s32, s32, s32);
 extern s32 func_0208fb5c(V3 *);
 extern double _dflt(s32);
 extern s32 _dfix(double);
@@ -34,7 +34,7 @@ s32 func_02022fac(u8 key, u32 a, u32 b, s32 c, s8 d, s8 e)
         t.y = y;
         z = z + e;
         t.z = z;
-        func_02091fe4(&ox, &oy, &oz, x, y, z);
+        Map_ProjectWorldPosition(&ox, &oy, &oz, x, y, z);
         n->fc = (ox << 12) / 100;
         n->f10 = (-oy << 12) / 100;
         oz = oz + func_0208fb5c(&t);

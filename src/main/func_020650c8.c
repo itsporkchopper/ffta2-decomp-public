@@ -25,7 +25,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 func_02064c54(u32, O *, u8 *, u8 *);
 extern void *func_020a0c74(void);
 extern void Sound_PlayMenuEffect(u32);
-extern void func_0206e8f8(u32, u32, u32);
+extern void UnitActor_QueueTurnByUnit(u32, u32, u32);
 extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
 extern BOOL UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *Unit_GetProperty(u32, u32);
@@ -106,7 +106,7 @@ dpad:
             r6 = r4;
             l.b21 = 0xff;
             Sound_PlayMenuEffect(6);
-            func_0206e8f8(UnitActor_GetUnit(o), r4, 0);
+            UnitActor_QueueTurnByUnit(UnitActor_GetUnit(o), r4, 0);
             G = Battle_GetContext();
             UnitActor_QueueStateAnimationByUnit(G + 0x1b8 + 0x9c00, UnitActor_GetUnit(o), 0);
             r4 = 1;

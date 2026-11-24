@@ -8,7 +8,7 @@ extern s32 gAudioStreamFadeTargetVolume;
 extern s32 gAudioStreamVolume;
 extern s32 gAudioStreamAppliedVolume;
 extern s32 SND_RecvCommandReply(s32);
-extern void func_02009c30(s32, s32, s32);
+extern void SND_SetChannelVolume(s32, s32, s32);
 extern u32 SND_FlushCommand(u32);
 
 void AudioStream_UpdateVolumeFade(void)
@@ -37,6 +37,6 @@ void AudioStream_UpdateVolumeFade(void)
     i = 0;
     while (SND_RecvCommandReply(i) != 0) {
     }
-    func_02009c30(3, gAudioStreamVolume / 10000, 0);
+    SND_SetChannelVolume(3, gAudioStreamVolume / 10000, 0);
     SND_FlushCommand(0);
 }

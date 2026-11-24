@@ -1,7 +1,7 @@
 #include "types.h"
 
-typedef struct N { u32 f0; struct N *next; u32 a; u32 sz; } N;
-typedef struct L { u32 f0; u32 f4; N *fl; N *ul; } L;
+typedef struct N { u32 f0; struct N *next; u32 startAddress; u32 sizeBytes; } N;
+typedef struct L { u32 baseAddress; u32 sizeBytes; N *freeRegions; N *allocatedRegions; } L;
 
 extern N *Heap_FindFreeRegion(L *l, u32 s);
 extern N *Pool_AllocEntryThunk(u32 a, u32 b, u32 c);
@@ -9,23 +9,23 @@ extern void Pool_FreeEntry(u32 a, N *n);
 extern void DList_Append(N *n, N **h);
 extern void DList_Remove(N *n, N **h);
 
-s32 Heap_AllocTail(L *l, u32 s, u32 a, u32 b)
+s32 Heap_AllocTail(L *heap, u32 sizeBytes, u32 entryPool, u32 poolIndex)
 {
-    N *f;
-    N *n;
+    N *freeRegion;
+    N *allocatedRegion;
 
-    f = Heap_FindFreeRegion(l, s);
-    if (f != 0) {
-        n = Pool_AllocEntryThunk(a, b, 0x14);
-        n->a = f->a + f->sz - s;
-        n->sz = s;
-        DList_Append(n, &l->ul);
-        f->sz = f->sz - n->sz;
-        if (f->sz == 0) {
-            DList_Remove(f, &l->fl);
-            Pool_FreeEntry(a, f);
+    freeRegion = Heap_FindFreeRegion(heap, sizeBytes);
+    if (freeRegion != 0) {
+        allocatedRegion = Pool_AllocEntryThunk(entryPool, poolIndex, 0x14);
+        allocatedRegion->startAddress = freeRegion->startAddress + freeRegion->sizeBytes - sizeBytes;
+        allocatedRegion->sizeBytes = sizeBytes;
+        DList_Append(allocatedRegion, &heap->allocatedRegions);
+        freeRegion->sizeBytes = freeRegion->sizeBytes - allocatedRegion->sizeBytes;
+        if (freeRegion->sizeBytes == 0) {
+            DList_Remove(freeRegion, &heap->freeRegions);
+            Pool_FreeEntry(entryPool, freeRegion);
         }
-        return n->a;
+        return allocatedRegion->startAddress;
     }
     return -1;
 }

@@ -17,7 +17,7 @@ extern void func_ov005_02136b98(void);
 extern void func_ov005_02135004(s32, s32, s32);
 extern u8 *func_020bd270(void);
 extern void func_020917dc(s32);
-extern s32 func_02091bfc(void);
+extern s32 EventScript_IsQueueActive(void);
 extern void Unit_ResolveSelector(s32);
 extern s32 func_020a48b0(void);
 extern void func_02099e50(s32, s32);
@@ -51,7 +51,7 @@ s32 AuctionSub_Main(O *obj)
     sv = func_020bd270();
     *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);
     func_020917dc(2);
-    w1: if (func_02091bfc() != 0) { obj->cb(1); goto w1; }
+    w1: if (EventScript_IsQueueActive() != 0) { obj->cb(1); goto w1; }
     Unit_ResolveSelector(0x1b);
     func_02099e50(func_020a48b0(), 1);
     w2: if (UiResource_AreLoadsComplete() == 0) { obj->cb(1); goto w2; }

@@ -2,8 +2,8 @@
 #pragma opt_lifetimes off
 #include "types.h"
 typedef struct { u32 a, b, c, d, e; } E;
-typedef struct { u32 a, b; u8 *c; } N;
-typedef struct { u32 pad[2]; u32 f8, fc; } R;
+typedef struct { u32 baseAddress, sizeBytes; u8 *c; } N;
+typedef struct { u32 pad[2]; u32 startAddress, sizeBytes; } R;
 typedef struct { u32 v[4]; } A;
 extern E gHeaps[];
 extern E gGraphicsHeapSizes[];
@@ -29,7 +29,7 @@ extern void SubBgChar_QueueTransfer(u32, void *, u32, u32, u32);
 
 void GraphicsHeap_Init(u32 mode) {
     u32 i;
-    R *r;
+    R *freeRegion;
     GraphicsHeap_InitEntryPools(mode);
     MI_CpuFill8(gHeaps, 0, 0x12c);
     i = 0;
@@ -57,40 +57,40 @@ c0:
         data_0212f048[0] = Mem_AllocHeap6(0x14);
         MI_CpuFill8(data_0212f048[0], 0, 0x14);
         func_020a2398();
-        data_0212f048[0]->a = 0x2e000;
-        data_0212f048[0]->b = 0x12000;
-        r = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
-        r->f8 = data_0212f048[0]->a;
-        r->fc = data_0212f048[0]->b;
-        DList_Append(r, (u8 *)data_0212f048[0] + 8);
+        data_0212f048[0]->baseAddress = 0x2e000;
+        data_0212f048[0]->sizeBytes = 0x12000;
+        freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
+        freeRegion->startAddress = data_0212f048[0]->baseAddress;
+        freeRegion->sizeBytes = data_0212f048[0]->sizeBytes;
+        DList_Append(freeRegion, (u8 *)data_0212f048[0] + 8);
         data_0212f048[1] = Mem_AllocHeap6(0x14);
         MI_CpuFill8(data_0212f048[1], 0, 0x14);
         func_020a25c8();
-        data_0212f048[1]->a = 0;
-        data_0212f048[1]->b = 0x800;
-        r = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
-        r->f8 = data_0212f048[1]->a;
-        r->fc = data_0212f048[1]->b;
-        DList_Append(r, (u8 *)data_0212f048[1] + 8);
+        data_0212f048[1]->baseAddress = 0;
+        data_0212f048[1]->sizeBytes = 0x800;
+        freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
+        freeRegion->startAddress = data_0212f048[1]->baseAddress;
+        freeRegion->sizeBytes = data_0212f048[1]->sizeBytes;
+        DList_Append(freeRegion, (u8 *)data_0212f048[1] + 8);
         {
-            A z = {0, 0, 0, 0};
-            A a;
-            a = *(const A *)data_0211a934;
+            A baseOffsets = {0, 0, 0, 0};
+            A heapSizes;
+            heapSizes = *(const A *)data_0211a934;
             i = 0;
             goto c1;
 b1:
             MI_CpuFill8(&gSubBgCharacterHeaps[i], 0, 0x14);
             SubBgChar_ResetHeap(i);
-            gSubBgCharacterHeaps[i].a = z.v[i];
-            ((E *)&gSubBgCharacterHeaps[0].b)[i].a = a.v[i];
-            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
-            r->f8 = gSubBgCharacterHeaps[i].a;
-            r->fc = ((E *)&gSubBgCharacterHeaps[0].b)[i].a;
-            DList_Append(r, &gSubBgCharacterHeaps[i].c);
+            gSubBgCharacterHeaps[i].a = baseOffsets.v[i];
+            ((E *)&gSubBgCharacterHeaps[0].b)[i].a = heapSizes.v[i];
+            freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+            freeRegion->startAddress = gSubBgCharacterHeaps[i].a;
+            freeRegion->sizeBytes = ((E *)&gSubBgCharacterHeaps[0].b)[i].a;
+            DList_Append(freeRegion, &gSubBgCharacterHeaps[i].c);
             if (i != 0) {
-                u32 n = SubBgChar_AllocBytes(i, 0x20);
+                u32 blankTileOffset = SubBgChar_AllocBytes(i, 0x20);
                 MI_CpuFill8(data_0212f25c, 0, 0x20);
-                SubBgChar_QueueTransfer(i, data_0212f25c, n, 0x20, 0);
+                SubBgChar_QueueTransfer(i, data_0212f25c, blankTileOffset, 0x20, 0);
             }
             i++;
 c1:
@@ -116,38 +116,38 @@ c1:
         goto c2;
 b2:
         if (i < 8) {
-            r = Pool_AllocEntryThunk(gHeapEntryPools, 4, 0x14);
+            freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 4, 0x14);
         } else if (i < 13) {
-            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+            freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
         } else {
-            r = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
+            freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
         }
-        r->f8 = gHeaps[i].a;
-        r->fc = gGraphicsHeapSizes[i].a;
-        DList_Append(r, &gHeaps[i].c);
+        freeRegion->startAddress = gHeaps[i].a;
+        freeRegion->sizeBytes = gGraphicsHeapSizes[i].a;
+        DList_Append(freeRegion, &gHeaps[i].c);
         gGraphicsHeapIds[i].a = i;
         i++;
 c2:
         if (i <= 14) goto b2;
         {
-            A z = {0, 0, 0, 0};
-            A a;
-            a = *(const A *)data_0211a944;
+            A baseOffsets = {0, 0, 0, 0};
+            A heapSizes;
+            heapSizes = *(const A *)data_0211a944;
             i = 0;
             goto c3;
 b3:
             MI_CpuFill8(&gSubBgCharacterHeaps[i], 0, 0x14);
             SubBgChar_ResetHeap(i);
-            gSubBgCharacterHeaps[i].a = z.v[i];
-            ((E *)&gSubBgCharacterHeaps[0].b)[i].a = a.v[i];
-            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
-            r->f8 = gSubBgCharacterHeaps[i].a;
-            r->fc = ((E *)&gSubBgCharacterHeaps[0].b)[i].a;
-            DList_Append(r, &gSubBgCharacterHeaps[i].c);
+            gSubBgCharacterHeaps[i].a = baseOffsets.v[i];
+            ((E *)&gSubBgCharacterHeaps[0].b)[i].a = heapSizes.v[i];
+            freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+            freeRegion->startAddress = gSubBgCharacterHeaps[i].a;
+            freeRegion->sizeBytes = ((E *)&gSubBgCharacterHeaps[0].b)[i].a;
+            DList_Append(freeRegion, &gSubBgCharacterHeaps[i].c);
             if (i != 0) {
-                u32 n = SubBgChar_AllocBytes(i, 0x20);
+                u32 blankTileOffset = SubBgChar_AllocBytes(i, 0x20);
                 MI_CpuFill8(data_0212f25c, 0, 0x20);
-                SubBgChar_QueueTransfer(i, data_0212f25c, n, 0x20, 0);
+                SubBgChar_QueueTransfer(i, data_0212f25c, blankTileOffset, 0x20, 0);
             }
             i++;
 c3:
@@ -166,20 +166,20 @@ c3:
         break;
     case 9:
         {
-            A z = {0, 0, 0, 0};
-            A a;
-            a = *(const A *)data_0211a954;
+            A baseOffsets = {0, 0, 0, 0};
+            A heapSizes;
+            heapSizes = *(const A *)data_0211a954;
             i = 0;
             goto c4;
 b4:
             MI_CpuFill8(&gSubBgCharacterHeaps[i], 0, 0x14);
             SubBgChar_ResetHeap(i);
-            gSubBgCharacterHeaps[i].a = z.v[i];
-            ((E *)&gSubBgCharacterHeaps[0].b)[i].a = a.v[i];
-            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
-            r->f8 = gSubBgCharacterHeaps[i].a;
-            r->fc = ((E *)&gSubBgCharacterHeaps[0].b)[i].a;
-            DList_Append(r, &gSubBgCharacterHeaps[i].c);
+            gSubBgCharacterHeaps[i].a = baseOffsets.v[i];
+            ((E *)&gSubBgCharacterHeaps[0].b)[i].a = heapSizes.v[i];
+            freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+            freeRegion->startAddress = gSubBgCharacterHeaps[i].a;
+            freeRegion->sizeBytes = ((E *)&gSubBgCharacterHeaps[0].b)[i].a;
+            DList_Append(freeRegion, &gSubBgCharacterHeaps[i].c);
             i++;
 c4:
             if (i < 4) goto b4;
@@ -216,15 +216,15 @@ c4:
     goto c5;
 b5:
     if (i < 8) {
-            r = Pool_AllocEntryThunk(gHeapEntryPools, 4, 0x14);
+            freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 4, 0x14);
         } else if (i < 13) {
-            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+            freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
         } else {
-            r = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
+            freeRegion = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
         }
-    r->f8 = gHeaps[i].a;
-    r->fc = gGraphicsHeapSizes[i].a;
-    DList_Append(r, &gHeaps[i].c);
+    freeRegion->startAddress = gHeaps[i].a;
+    freeRegion->sizeBytes = gGraphicsHeapSizes[i].a;
+    DList_Append(freeRegion, &gHeaps[i].c);
     gGraphicsHeapIds[i].a = i;
     i++;
 c5:

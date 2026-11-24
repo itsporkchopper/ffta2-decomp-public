@@ -7,7 +7,7 @@ extern void Overlay_LoadSlot(u32);
 extern void func_02106b80(S *, s32);
 extern void func_02106ae0(S *, s32);
 extern void func_020917dc(s32);
-extern s32 func_02091bfc(void);
+extern s32 EventScript_IsQueueActive(void);
 extern s32 func_ov008_02133234(S *);
 extern void func_0210a300(S *);
 extern s32 SaveData_GetFlag(s32);
@@ -31,7 +31,7 @@ w1:
     func_020917dc(2);
     t = 1;
 w2:
-    if (func_02091bfc() != 0) { s->fc(t); goto w2; }
+    if (EventScript_IsQueueActive() != 0) { s->fc(t); goto w2; }
     if (func_ov008_02133234(s) != 0) func_0210a300(s);
     func_02106ae0(s, 0);
     if (SaveData_GetFlag(0x4c) == 0) {
@@ -39,7 +39,7 @@ w2:
         func_02093d0c(7);
         t = 1;
     w3:
-        if (func_02091bfc() != 0) { s->fc(t); goto w3; }
+        if (EventScript_IsQueueActive() != 0) { s->fc(t); goto w3; }
         Unit_ResolveSelector(0x1a);
         func_02099e50(func_020a48b0(), 1);
         t = 1;

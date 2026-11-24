@@ -6,7 +6,7 @@ extern void func_0201d5ec(void *p);
 extern u32 func_0201d604(void *p);
 extern s32 func_0201d5b8(void *p);
 extern void func_0201be3c(void);
-extern void func_02009c30(u32 a, u32 b, u32 c);
+extern void SND_SetChannelVolume(u32 a, u32 b, u32 c);
 void func_0201bdb4(void)
 {
     s32 v;
@@ -20,6 +20,6 @@ void func_0201bdb4(void)
     }
     v = func_0201d5b8(g->f3c) >> 8;
     if (v == g->f50) return;
-    func_02009c30(g->f24, v, 0);
+    SND_SetChannelVolume(g->f24, v, 0);
     g->f50 = v;
 }

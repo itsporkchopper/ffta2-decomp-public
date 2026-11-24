@@ -20,13 +20,13 @@ typedef struct {
 } G;
 extern G *gMapControl;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_0208b7ec(G *, s32, s32);
+extern void MapView_SetPosition(G *, s32, s32);
 extern void func_020d7014(void *);
 void func_0208c048(void)
 {
     if (gMapControl == 0) return;
     MI_CpuFill8((u8 *)gMapControl + 0x20, 0, 0xf0);
-    func_0208b7ec(gMapControl, 0x180, 0xb0);
+    MapView_SetPosition(gMapControl, 0x180, 0xb0);
     gMapControl->f30 = 0x1000;
     gMapControl->fcc = 0;
     func_020d7014((u8 *)gMapControl + 0xd0);

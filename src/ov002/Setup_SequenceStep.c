@@ -32,7 +32,7 @@ extern void func_020966f0(s32);
 extern void func_020cba08(void);
 extern void SystemData_FreeTable(s32);
 extern void func_020da8c4(void);
-extern s32 func_02091bfc(void);
+extern s32 EventScript_IsQueueActive(void);
 extern void Sound_UnloadCommonBanks(s32);
 extern void Sound_RequestCommonBanks(s32);
 extern s32 Sound_FinishCommonBankLoads(s32);
@@ -89,7 +89,7 @@ void Setup_SequenceStep(O *o) {
         o->state = 5;
         break;
     case 5:
-        if (func_02091bfc() != 0) break;
+        if (EventScript_IsQueueActive() != 0) break;
         Sound_UnloadCommonBanks(2);
         Sound_RequestCommonBanks(5);
         o->state = 6;

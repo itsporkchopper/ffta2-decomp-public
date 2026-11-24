@@ -9,7 +9,7 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_SleepThread(void *);
 extern void MI_StopDma(u32);
-extern BOOL func_0200ff74(void *);
+extern BOOL CARDi_TryReadCardDma(void *);
 extern void CARD_WaitRomAsync(void);
 extern void CARDi_SetTask(void *);
 extern void CARDi_ReadRomSyncCore(void *);
@@ -35,7 +35,7 @@ cond:
     if (a <= 3) {
         MI_StopDma(a);
     }
-    if (func_0200ff74(r4) != 0) {
+    if (CARDi_TryReadCardDma(r4) != 0) {
         if (g != 0) return;
         CARD_WaitRomAsync();
         return;

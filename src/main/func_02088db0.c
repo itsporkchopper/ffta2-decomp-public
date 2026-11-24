@@ -5,14 +5,14 @@ extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern s32 EventAudio_IsStreamActive(void);
 extern void func_0208871c(void);
-extern void func_020912b8(s32);
+extern void EventScript_CreateQueueTask(s32);
 extern void func_020894b8(s32);
 extern s32 func_020885bc(void);
 extern void func_02088798(void);
 extern s32 func_02088b58(void);
 extern s32 func_020ab6e8(void);
 extern void func_020887b0(void);
-extern void func_020912e4(void);
+extern void EventScript_DestroyQueueTask(void);
 extern u16 func_020894e8(void);
 extern void Scene_RequestChange(u16);
 extern void func_021013d4(s32);
@@ -28,7 +28,7 @@ void func_02088db0(S *s)
             func_02020070(0x800);
         }
         func_0208871c();
-        func_020912b8(0x82);
+        EventScript_CreateQueueTask(0x82);
         func_020894b8(0);
         s->state = 1;
         return;
@@ -45,7 +45,7 @@ void func_02088db0(S *s)
         return;
     case 4:
         func_020887b0();
-        func_020912e4();
+        EventScript_DestroyQueueTask();
         s->state = 5;
         return;
     case 5: {

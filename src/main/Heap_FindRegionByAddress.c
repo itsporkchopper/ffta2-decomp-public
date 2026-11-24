@@ -1,16 +1,16 @@
 #include "types.h"
 
-typedef struct N { u32 f0; struct N *next; u32 a; u32 sz; } N;
+typedef struct N { u32 f0; struct N *next; u32 startAddress; u32 sizeBytes; } N;
 
-N *Heap_FindRegionByAddress(u32 a, N *n)
+N *Heap_FindRegionByAddress(u32 address, N *region)
 {
     goto cond;
 body:
-    if (a == n->a) {
-        return n;
+    if (address == region->startAddress) {
+        return region;
     }
-    n = n->next;
+    region = region->next;
 cond:
-    if (n != 0) goto body;
+    if (region != 0) goto body;
     return 0;
 }

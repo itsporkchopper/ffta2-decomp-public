@@ -33,7 +33,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_020917dc(u32);
 extern u16 *Scene_GetPreviousState(void);
-extern s32 func_02091bfc(void);
+extern s32 EventScript_IsQueueActive(void);
 extern void func_0210641c(void);
 extern s32 func_02106450(void);
 extern u8 *func_020cb288(u32);
@@ -87,10 +87,10 @@ void func_02106558(S *self)
         self->f8 = 6;
         return;
     case 2:
-        if (func_02091bfc() != 0) return;
+        if (EventScript_IsQueueActive() != 0) return;
         self->f8 = 3;
     case 3:
-        if (func_02091bfc() != 0) return;
+        if (EventScript_IsQueueActive() != 0) return;
         func_0210641c();
         self->f8 = 4;
     case 4:
@@ -138,7 +138,7 @@ void func_02106558(S *self)
         self->f8 = 7;
     case 7:
         if (func_020a9fd4() == 0) return;
-        if (func_02091bfc() != 0) return;
+        if (EventScript_IsQueueActive() != 0) return;
         func_ov007_02135440(data_02132400.f8->f6, data_02132400.f8->f684);
         self->f8 = 8;
     case 8:

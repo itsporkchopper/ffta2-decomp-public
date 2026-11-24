@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern const char data_0211dd70[];
-extern void func_0206e8f8(s32, u32, u32);
+extern void UnitActor_QueueTurnByUnit(s32, u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; } W;
 typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
@@ -11,7 +11,7 @@ s32 func_020d91f0(S *s)
     s32 a, b, c;
     W *w = s->f2d0;
     ScriptVm_ReadArguments(s, data_0211dd70, &a, &b, &c);
-    func_0206e8f8(a, b & 0xff, (u16)c);
+    UnitActor_QueueTurnByUnit(a, b & 0xff, (u16)c);
     goto cond;
 body:
     w->vt->f(1);

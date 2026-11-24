@@ -8,7 +8,7 @@ extern void func_02089568(void);
 extern void func_02093e0c(s32);
 extern void func_02093acc(s32);
 extern void EventScript_Enqueue(s32);
-extern void func_02091ba8(void);
+extern void EventScript_RequestQueueStart(void);
 extern u32 *func_020bca7c(void);
 
 void func_0208a378(void)
@@ -22,7 +22,7 @@ void func_0208a378(void)
     func_02093e0c(0x29);
     func_02093acc(0);
     EventScript_Enqueue(1);
-    func_02091ba8();
+    EventScript_RequestQueueStart();
     p = func_020bca7c();
     *p |= 0x200;
 }

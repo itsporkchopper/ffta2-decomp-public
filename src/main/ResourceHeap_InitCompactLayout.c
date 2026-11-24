@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { u32 f0; u32 f4; } P;
-typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; } E;
+typedef struct { u32 baseAddress; u32 f4; } P;
+typedef struct { u32 f0; u32 f4; u32 startAddress; u32 sizeBytes; u32 f10; } E;
 extern P gResourceHeapArena;
 extern P gResourceHeaps;
 extern char gResourceHeapEntryPools[];
@@ -15,9 +15,9 @@ extern void RenderScratch_Init(void);
 void ResourceHeap_InitCompactLayout(void)
 {
     u8 i;
-    E *e;
+    E *freeRegion;
     gResourceHeapArena.f4 = 0x10a00;
-    gResourceHeapArena.f0 = Mem_AllocSigned(4, 0x10a00);
+    gResourceHeapArena.baseAddress = Mem_AllocSigned(4, 0x10a00);
     ResourceHeap_InitEntryPool(0x80);
     i = 0;
     goto cond;
@@ -26,11 +26,11 @@ body:
     i++;
 cond:
     if (i < 5) goto body;
-    gResourceHeaps.f0 = ResourceHeap_AllocArenaTail(0x10000);
+    gResourceHeaps.baseAddress = ResourceHeap_AllocArenaTail(0x10000);
     gResourceHeaps.f4 = 0x10000;
-    e = Pool_AllocEntryThunk(gResourceHeapEntryPools, 4, 0x14);
-    e->f8 = gResourceHeaps.f0;
-    e->fc = gResourceHeaps.f4;
-    DList_Append(e, gResourceHeapFreeLists);
+    freeRegion = Pool_AllocEntryThunk(gResourceHeapEntryPools, 4, 0x14);
+    freeRegion->startAddress = gResourceHeaps.baseAddress;
+    freeRegion->sizeBytes = gResourceHeaps.f4;
+    DList_Append(freeRegion, gResourceHeapFreeLists);
     RenderScratch_Init();
 }

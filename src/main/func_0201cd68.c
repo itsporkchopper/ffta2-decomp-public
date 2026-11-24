@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 func_0200aae4(u32 *a, u32 b);
-extern u32 func_0200aaa8(u32 *a);
-extern void func_0200aab0(u32 *a, u32 b, u32 c);
+extern u32 SND_GetWaveDataAddress(u32 *a, u32 b);
+extern u32 SND_GetWaveDataCount(u32 *a);
+extern void SND_SetWaveDataAddress(u32 *a, u32 b, u32 c);
 extern u32 func_0201c5dc(u32 a, u32 b, void *c, u32 *d, u32 e);
 extern u32 func_0201c38c(u32 a, u32 b, u32 c, u32 d);
 extern void DC_StoreRange(u32 a, u32 b);
@@ -15,10 +15,10 @@ u32 func_0201cd68(u32 *a, u32 b, u32 c, u32 d)
     u32 e;
     u32 s;
     u32 r;
-    if (func_0200aae4(a, b) != 0) {
+    if (SND_GetWaveDataAddress(a, b) != 0) {
         return 1;
     }
-    r = func_0200aaa8(a);
+    r = SND_GetWaveDataCount(a);
     p = a + (a[0x38 / 4] + b);
     s = p[0x3c / 4];
     e = (b < r - 1 ? p[0x40 / 4] : a[8 / 4]) - s;
@@ -33,6 +33,6 @@ u32 func_0201cd68(u32 *a, u32 b, u32 c, u32 d)
         return 0;
     }
     DC_StoreRange(r, e);
-    func_0200aab0(a, b, r);
+    SND_SetWaveDataAddress(a, b, r);
     return 1;
 }

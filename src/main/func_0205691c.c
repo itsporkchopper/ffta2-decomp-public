@@ -11,7 +11,7 @@ extern void func_020846c8(u32 c, u8 *buf, s32 a, u32 b);
 extern s32 Text_IsControlCode(u32 c);
 extern u32 Text_GetControlArgument(u8 *p);
 extern u32 Text_GetControlCode(u32 c);
-extern s32 func_02085318(u8 *p, s32 v);
+extern s32 EventMessage_GetTokenAdvance(u8 *p, s32 v);
 extern void func_020845a0(s32 v);
 extern u32 SubBgChar_AllocTiles(s32 a, s32 b);
 extern void TransferQueue_PushAndFree(s32 a, s32 b, void *c, s32 d);
@@ -156,7 +156,7 @@ n2:
 c2:
         if (r6 < 16) goto b2;
 done:
-        sp24 += (u32)func_02085318(p3 + r5, 0) - (u32)p1;
+        sp24 += (u32)EventMessage_GetTokenAdvance(p3 + r5, 0) - (u32)p1;
 next:
         r5++;
 cond:

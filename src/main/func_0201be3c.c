@@ -11,7 +11,7 @@ extern s32 OS_ReceiveMessage(void *p, u32 a, u32 b);
 extern void func_0201b334(s32 a);
 extern void func_0201b304(u32 a);
 extern void func_0201b350(s32 a);
-extern void func_02009d24(u32 a, u32 b, u32 c, u32 d);
+extern void SND_SetOutputSelector(u32 a, u32 b, u32 c, u32 d);
 void func_0201be3c(void)
 {
     G *g = &data_021247bc;
@@ -30,6 +30,6 @@ void func_0201be3c(void)
     if (g->f28 != 0) func_0201b334(g->f28);
     if (g->f20 != 0) func_0201b304(g->f20);
     if (f) func_0201b350(g->f2c);
-    if (g->f4 == 1) func_02009d24(0, 0, 0, 0);
+    if (g->f4 == 1) SND_SetOutputSelector(0, 0, 0, 0);
     g->f0 = 0;
 }

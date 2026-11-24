@@ -3,7 +3,7 @@ typedef struct { u8 n; u8 pad[3]; u8 *s[1]; } Lst;
 typedef struct { u8 pad[8]; s32 id; u8 pad1[0x384 - 0xc]; s32 f384; } Obj;
 
 extern Obj *func_020544b4(void *p, s32 a, s32 b);
-extern s32 func_02085318(u8 *s, s32 z);
+extern s32 EventMessage_GetTokenAdvance(u8 *s, s32 z);
 extern s32 Text_IsControlCode(s32 c);
 extern void func_02050438(Obj *o, Lst *l);
 
@@ -21,7 +21,7 @@ body:
     j = w;
     goto icond;
 ibody:
-    w = (u8)(w + func_02085318(str + j, z));
+    w = (u8)(w + EventMessage_GetTokenAdvance(str + j, z));
     if (Text_IsControlCode(str[j]) != 0) j++;
     j++;
 icond:

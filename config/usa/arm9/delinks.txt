@@ -1080,43 +1080,43 @@ src/main/SND_StopTimer.c:
     complete
     .text       start:0x02009b4c end:0x02009bb0
 
-src/main/func_02009bb0.c:
+src/main/SND_SetupAlarm.c:
     complete
     .text       start:0x02009bb0 end:0x02009bf0
 
-src/main/func_02009bf0.c:
+src/main/SND_LockChannel.c:
     complete
     .text       start:0x02009bf0 end:0x02009c10
 
-src/main/func_02009c10.c:
+src/main/SND_UnlockChannel.c:
     complete
     .text       start:0x02009c10 end:0x02009c30
 
-src/main/func_02009c30.c:
+src/main/SND_SetChannelVolume.c:
     complete
     .text       start:0x02009c30 end:0x02009c58
 
-src/main/func_02009ca4.c:
+src/main/SND_InvalidateSeqData.c:
     complete
     .text       start:0x02009ca4 end:0x02009cc4
 
-src/main/func_02009cc4.c:
+src/main/SND_InvalidateBankData.c:
     complete
     .text       start:0x02009cc4 end:0x02009ce4
 
-src/main/func_02009ce4.c:
+src/main/SND_InvalidateWaveData.c:
     complete
     .text       start:0x02009ce4 end:0x02009d04
 
-src/main/func_02009d04.c:
+src/main/SND_SetMasterVolume.c:
     complete
     .text       start:0x02009d04 end:0x02009d24
 
-src/main/func_02009d24.c:
+src/main/SND_SetOutputSelector.c:
     complete
     .text       start:0x02009d24 end:0x02009d4c
 
-src/main/func_02009d4c.c:
+src/main/SNDi_SetPlayerParam.c:
     complete
     .text       start:0x02009d4c end:0x02009d74
 
@@ -1124,7 +1124,7 @@ src/main/PushCommand_impl.c:
     complete
     .text       start:0x02009d74 end:0x02009db8
 
-src/main/func_02009db8.c:
+src/main/SND_Init.c:
     complete
     .text       start:0x02009db8 end:0x02009df0
 
@@ -1164,7 +1164,7 @@ src/main/MI_DmaFill32.c:
     complete
     .text       start:0x02008ec4 end:0x02008f44
 
-src/main/func_02009c58.c:
+src/main/SND_SetupChannelPcm.c:
     complete
     .text       start:0x02009c58 end:0x02009ca4
 
@@ -1204,23 +1204,23 @@ src/main/FS_SetArchiveProc.c:
     complete
     .text       start:0x0200c07c end:0x0200c09c
 
-src/main/func_020099d8.c:
+src/main/MIi_CardDmaCopy32.c:
     complete
     .text       start:0x020099d8 end:0x02009a4c
 
-src/main/func_02009a4c.c:
+src/main/MI_Init.c:
     complete
     .text       start:0x02009a4c end:0x02009a64
 
-src/main/func_02009a64.c:
+src/main/SND_StopSeq.c:
     complete
     .text       start:0x02009a64 end:0x02009a84
 
-src/main/func_02009a84.c:
+src/main/SND_PrepareSeq.c:
     complete
     .text       start:0x02009a84 end:0x02009aac
 
-src/main/func_0200a72c.c:
+src/main/SND_AssignWaveArc.c:
     complete
     .text       start:0x0200a72c end:0x0200a7f8
 
@@ -1228,19 +1228,19 @@ src/main/FS_RegisterArchiveName.c:
     complete
     .text       start:0x0200bf58 end:0x0200c00c
 
-src/main/func_02009aac.c:
+src/main/SND_StartPreparedSeq.c:
     complete
     .text       start:0x02009aac end:0x02009acc
 
-src/main/func_02009acc.c:
+src/main/SND_SetPlayerVolume.c:
     complete
     .text       start:0x02009acc end:0x02009ae4
 
-src/main/func_02009ae4.c:
+src/main/SND_SetPlayerChannelPriority.c:
     complete
     .text       start:0x02009ae4 end:0x02009afc
 
-src/main/func_02009afc.c:
+src/main/SND_SetTrackAllocatableChannel.c:
     complete
     .text       start:0x02009afc end:0x02009b24
 
@@ -1248,15 +1248,15 @@ src/main/SND_StartTimer.c:
     complete
     .text       start:0x02009b24 end:0x02009b4c
 
-src/main/func_0200a7f8.c:
+src/main/SND_DestroyBank.c:
     complete
     .text       start:0x0200a7f8 end:0x0200a890
 
-src/main/func_0200a890.c:
+src/main/SND_DestroyWaveArc.c:
     complete
     .text       start:0x0200a890 end:0x0200a8d8
 
-src/main/func_0200a8d8.c:
+src/main/SND_GetFirstInstDataPos.c:
     complete
     .text       start:0x0200a8d8 end:0x0200a8f8
 
@@ -1264,7 +1264,7 @@ src/main/GX_BeginLoadTex.c:
     complete
     .text       start:0x02005fa8 end:0x02006004
 
-src/main/func_0200a8f8.c:
+src/main/SND_GetNextInstData.c:
     complete
     .text       start:0x0200a8f8 end:0x0200aaa8
 
@@ -1280,15 +1280,15 @@ src/main/SND_WaitForCommandProc.c:
     complete
     .text       start:0x0200a278 end:0x0200a2e4
 
-src/main/func_0200aaa8.c:
+src/main/SND_GetWaveDataCount.c:
     complete
     .text       start:0x0200aaa8 end:0x0200aab0
 
-src/main/func_0200aab0.c:
+src/main/SND_SetWaveDataAddress.c:
     complete
     .text       start:0x0200aab0 end:0x0200aae4
 
-src/main/func_0200aae4.c:
+src/main/SND_GetWaveDataAddress.c:
     complete
     .text       start:0x0200aae4 end:0x0200ab20
 
@@ -1380,7 +1380,7 @@ src/main/func_0200eac4.c:
     complete
     .text       start:0x0200eac4 end:0x0200eb30
 
-src/main/func_0200a3f4.c:
+src/main/SndCommand_HandleAlarmReply.c:
     complete
     .text       start:0x0200a3f4 end:0x0200a418
 
@@ -1400,7 +1400,7 @@ src/main/SndCommand_AllocFreePacket.c:
     complete
     .text       start:0x0200a4a0 end:0x0200a4e8
 
-src/main/func_0200a528.c:
+src/main/SND_AlarmInit.c:
     complete
     .text       start:0x0200a528 end:0x0200a558
 
@@ -1412,11 +1412,11 @@ src/main/FSi_FindPath.c:
     complete
     .text       start:0x0200c170 end:0x0200c2b4
 
-src/main/func_0200a578.c:
+src/main/SNDi_SetAlarmHandler.c:
     complete
     .text       start:0x0200a578 end:0x0200a5a8
 
-src/main/func_0200a5a8.c:
+src/main/SNDi_CallAlarmHandler.c:
     complete
     .text       start:0x0200a5a8 end:0x0200a5ec
 
@@ -1424,11 +1424,11 @@ src/main/func_0200dff0.c:
     complete
     .text       start:0x0200dff0 end:0x0200e008
 
-src/main/func_0200a640.c:
+src/main/SNDi_InitSharedWork.c:
     complete
     .text       start:0x0200a640 end:0x0200a6bc
 
-src/main/func_0200a5ec.c:
+src/main/SND_GetPlayerStatus.c:
     complete
     .text       start:0x0200a5ec end:0x0200a618
 
@@ -1440,7 +1440,7 @@ src/main/FSi_ReadFileCore.c:
     complete
     .text       start:0x0200c2b4 end:0x0200c330
 
-src/main/func_0200a6bc.c:
+src/main/SND_CalcChannelVolume.c:
     complete
     .text       start:0x0200a6bc end:0x0200a72c
 
@@ -1632,23 +1632,23 @@ src/main/CARD_IsPulledOut.c:
     complete
     .text       start:0x020106b0 end:0x020106c0
 
-src/main/func_0201085c.c:
+src/main/CTRDGi_IsAgbCartridgeAtInit.c:
     complete
     .text       start:0x0201085c end:0x02010874
 
-src/main/func_02010874.c:
+src/main/CTRDG_GetAgbGameCode.c:
     complete
     .text       start:0x02010874 end:0x02010898
 
-src/main/func_02010898.c:
+src/main/CTRDGi_GetAgbGameCodeAtInit.c:
     complete
     .text       start:0x02010898 end:0x020108bc
 
-src/main/func_020108bc.c:
+src/main/CTRDG_GetAgbMakerCode.c:
     complete
     .text       start:0x020108bc end:0x020108e0
 
-src/main/func_020108e0.c:
+src/main/CTRDGi_GetAgbMakerCodeAtInit.c:
     complete
     .text       start:0x020108e0 end:0x02010904
 
@@ -1872,19 +1872,19 @@ src/main/FS_UnloadOverlay.c:
     complete
     .text       start:0x0200ce00 end:0x0200ce4c
 
-src/main/func_02010a10.c:
+src/main/CTRDGi_ChangeLatestAccessCycle.c:
     complete
     .text       start:0x02010a10 end:0x02010a58
 
-src/main/func_02010ae8.c:
+src/main/CTRDGi_UnlockByProcessor.c:
     complete
     .text       start:0x02010ae8 end:0x02010b0c
 
-src/main/func_02010a8c.c:
+src/main/CTRDGi_LockByProcessor.c:
     complete
     .text       start:0x02010a8c end:0x02010ae8
 
-src/main/func_02010904.c:
+src/main/CTRDG_IsExisting.c:
     complete
     .text       start:0x02010904 end:0x02010a10
 
@@ -1896,11 +1896,11 @@ src/main/CARDi_SendtoPxi.c:
     complete
     .text       start:0x020107ac end:0x020107fc
 
-src/main/func_020107fc.c:
+src/main/CTRDGi_InitCommon.c:
     complete
     .text       start:0x020107fc end:0x02010834
 
-src/main/func_02010834.c:
+src/main/CTRDG_IsOptionCartridge.c:
     complete
     .text       start:0x02010834 end:0x0201085c
 
@@ -1924,39 +1924,39 @@ src/main/CARDi_TaskThread.c:
     complete
     .text       start:0x0201048c end:0x020104dc
 
-src/main/func_02010b0c.c:
+src/main/CTRDGi_SendtoPxi.c:
     complete
     .text       start:0x02010b0c end:0x02010b5c
 
-src/main/func_02010b5c.c:
+src/main/CTRDG_Enable.c:
     complete
     .text       start:0x02010b5c end:0x02010ba4
 
-src/main/func_02010ba4.c:
+src/main/CTRDG_Init.c:
     complete
     .text       start:0x02010ba4 end:0x02010c58
 
-src/main/func_02010e4c.c:
+src/main/CTRDGi_CallbackForInitModuleInfo.c:
     complete
     .text       start:0x02010e4c end:0x02010e78
 
-src/main/func_02010e78.c:
+src/main/CTRDGi_PulledOutCallback.c:
     complete
     .text       start:0x02010e78 end:0x02010ed4
 
-src/main/func_02010ed4.c:
+src/main/CTRDG_TerminateForPulledOut.c:
     complete
     .text       start:0x02010ed4 end:0x02010ee8
 
-src/main/func_02010ee8.c:
+src/main/CTRDGi_CallbackForSetPhi.c:
     complete
     .text       start:0x02010ee8 end:0x02010efc
 
-src/main/func_02010efc.c:
+src/main/CTRDGi_InitTaskThread.c:
     complete
     .text       start:0x02010efc end:0x02010f88
 
-src/main/func_02010f88.c:
+src/main/CTRDGi_InitTaskInfo.c:
     complete
     .text       start:0x02010f88 end:0x02010f9c
 
@@ -4808,7 +4808,7 @@ src/main/ScriptBuiltin_TestBButton.c:
     complete
     .text       start:0x0203ba94 end:0x0203bb38
 
-src/main/func_0203bb38.c:
+src/main/ScriptBuiltin_IsEventQueueActive.c:
     complete
     .text       start:0x0203bb38 end:0x0203bb50
 
@@ -10172,7 +10172,7 @@ src/main/func_02081e54.c:
     complete
     .text       start:0x02081e54 end:0x02081f24
 
-src/main/func_02085318.c:
+src/main/EventMessage_GetTokenAdvance.c:
     complete
     .text       start:0x02085318 end:0x02085414
 
@@ -10204,7 +10204,7 @@ src/main/func_02084fe0.c:
     complete
     .text       start:0x02084fe0 end:0x02085078
 
-src/main/func_02085078.c:
+src/main/EventMessage_ReadRecord.c:
     complete
     .text       start:0x02085078 end:0x020850f8
 
@@ -10896,7 +10896,7 @@ src/main/Pool_FreeEntry.c:
     complete
     .text       start:0x020861ac end:0x02086220
 
-src/main/func_02084d58.c:
+src/main/EventMessage_MeasureMaxLineWidth.c:
     complete
     .text       start:0x02084d58 end:0x02084e74
 
@@ -11008,7 +11008,7 @@ src/main/func_0208b1bc.c:
     complete
     .text       start:0x0208b1bc end:0x0208b22c
 
-src/main/func_02090fb8.c:
+src/main/EventScript_InitManager.c:
     complete
     .text       start:0x02090fb8 end:0x0209100c
 
@@ -11016,7 +11016,7 @@ src/main/func_0208b22c.c:
     complete
     .text       start:0x0208b22c end:0x0208b290
 
-src/main/func_0209100c.c:
+src/main/EventScript_ReleaseManager.c:
     complete
     .text       start:0x0209100c end:0x02091044
 
@@ -11024,19 +11024,19 @@ src/main/func_02091044.c:
     complete
     .text       start:0x02091044 end:0x02091074
 
-src/main/func_020912b8.c:
+src/main/EventScript_CreateQueueTask.c:
     complete
     .text       start:0x020912b8 end:0x020912e4
 
-src/main/func_020912e4.c:
+src/main/EventScript_DestroyQueueTask.c:
     complete
     .text       start:0x020912e4 end:0x02091304
 
-src/main/func_02091304.c:
+src/main/EventScript_GetOriginSceneId.c:
     complete
     .text       start:0x02091304 end:0x02091324
 
-src/main/func_02091324.c:
+src/main/EventScript_SetOriginSceneId.c:
     complete
     .text       start:0x02091324 end:0x02091340
 
@@ -11124,7 +11124,7 @@ src/main/func_0208b290.c:
     complete
     .text       start:0x0208b290 end:0x0208b408
 
-src/main/func_0209001c.c:
+src/main/Map_MoveViewPosition.c:
     complete
     .text       start:0x0209001c end:0x0209010c
 
@@ -11136,7 +11136,7 @@ src/main/func_0208de6c.c:
     complete
     .text       start:0x0208de6c end:0x0208df08
 
-src/main/func_0209010c.c:
+src/main/Map_IsViewMoving.c:
     complete
     .text       start:0x0209010c end:0x02090140
 
@@ -11248,7 +11248,7 @@ src/main/func_0208fa14.c:
     complete
     .text       start:0x0208fa14 end:0x0208fa4c
 
-src/main/func_0208fa4c.c:
+src/main/Map_SetViewPosition.c:
     complete
     .text       start:0x0208fa4c end:0x0208fac0
 
@@ -11328,7 +11328,7 @@ src/main/func_0208f29c.c:
     complete
     .text       start:0x0208f29c end:0x0208f56c
 
-src/main/func_0209157c.c:
+src/main/EventPath_GetBuffer.c:
     complete
     .text       start:0x0209157c end:0x020915b8
 
@@ -11620,7 +11620,7 @@ src/main/func_02091a4c.c:
     complete
     .text       start:0x02091a4c end:0x02091a6c
 
-src/main/func_02091ba8.c:
+src/main/EventScript_RequestQueueStart.c:
     complete
     .text       start:0x02091ba8 end:0x02091bd0
 
@@ -11628,27 +11628,27 @@ src/main/func_02091a6c.c:
     complete
     .text       start:0x02091a6c end:0x02091a7c
 
-src/main/func_02091bd0.c:
+src/main/EventScript_ResetQueueState.c:
     complete
     .text       start:0x02091bd0 end:0x02091bec
 
-src/main/func_02091bec.c:
+src/main/EventScript_GetQueueState.c:
     complete
     .text       start:0x02091bec end:0x02091bfc
 
-src/main/func_02091bfc.c:
+src/main/EventScript_IsQueueActive.c:
     complete
     .text       start:0x02091bfc end:0x02091c14
 
-src/main/func_0208c174.c:
+src/main/MapView_InitTimedMove.c:
     complete
     .text       start:0x0208c174 end:0x0208c1f4
 
-src/main/func_0208c1f4.c:
+src/main/MapView_InitMoveBySpeed.c:
     complete
     .text       start:0x0208c1f4 end:0x0208c2cc
 
-src/main/func_0208c3e4.c:
+src/main/MapView_CancelMove.c:
     complete
     .text       start:0x0208c3e4 end:0x0208c3f0
 
@@ -11684,7 +11684,7 @@ src/main/func_02091f4c.c:
     complete
     .text       start:0x02091f4c end:0x02091fe4
 
-src/main/func_02091fe4.c:
+src/main/Map_ProjectWorldPosition.c:
     complete
     .text       start:0x02091fe4 end:0x02092058
 
@@ -11692,7 +11692,7 @@ src/main/func_02092058.c:
     complete
     .text       start:0x02092058 end:0x020920c0
 
-src/main/func_020920c0.c:
+src/main/Map_WorldToTilePosition.c:
     complete
     .text       start:0x020920c0 end:0x02092114
 
@@ -11704,7 +11704,7 @@ src/main/func_02092cfc.c:
     complete
     .text       start:0x02092cfc end:0x02092dbc
 
-src/main/func_02092154.c:
+src/main/Map_TileToWorldPosition.c:
     complete
     .text       start:0x02092154 end:0x02092190
 
@@ -11712,7 +11712,7 @@ src/main/func_02092190.c:
     complete
     .text       start:0x02092190 end:0x020921c0
 
-src/main/func_020921c0.c:
+src/main/Map_ProjectTilePosition.c:
     complete
     .text       start:0x020921c0 end:0x0209220c
 
@@ -11820,7 +11820,7 @@ src/main/func_02093c6c.c:
     complete
     .text       start:0x02093c6c end:0x02093d0c
 
-src/main/func_02093c0c.c:
+src/main/EventScript_GetMessageData.c:
     complete
     .text       start:0x02093c0c end:0x02093c1c
 
@@ -11892,11 +11892,11 @@ src/main/func_02094458.c:
     complete
     .text       start:0x02094458 end:0x02094494
 
-src/main/func_02094494.c:
+src/main/EventScript_QueueUnitStateAnimation.c:
     complete
     .text       start:0x02094494 end:0x020944dc
 
-src/main/func_020944dc.c:
+src/main/EventScript_QueueAllUnitStateAnimations.c:
     complete
     .text       start:0x020944dc end:0x0209455c
 
@@ -11944,7 +11944,7 @@ src/main/func_02098e98.c:
     complete
     .text       start:0x02098e98 end:0x02098ea4
 
-src/main/func_0209455c.c:
+src/main/EventScript_GetDirectionTowardTile.c:
     complete
     .text       start:0x0209455c end:0x020946c4
 
@@ -11956,7 +11956,7 @@ src/main/func_020955ac.c:
     complete
     .text       start:0x020955ac end:0x02095660
 
-src/main/func_020946c4.c:
+src/main/EventScript_QueueUnitTurn.c:
     complete
     .text       start:0x020946c4 end:0x0209475c
 
@@ -11972,11 +11972,11 @@ src/main/func_0209478c.c:
     complete
     .text       start:0x0209478c end:0x02094860
 
-src/main/func_020956f4.c:
+src/main/EventScript_IsMapViewMoveDone.c:
     complete
     .text       start:0x020956f4 end:0x0209570c
 
-src/main/func_02095660.c:
+src/main/EventScript_MoveMapView.c:
     complete
     .text       start:0x02095660 end:0x020956f4
 
@@ -12100,7 +12100,7 @@ src/main/func_02096f28.c:
     complete
     .text       start:0x02096f28 end:0x0209703c
 
-src/main/func_020950f0.c:
+src/main/EventPath_GetNodeCount.c:
     complete
     .text       start:0x020950f0 end:0x02095120
 
@@ -12216,7 +12216,7 @@ src/main/EventScript_Start.c:
     complete
     .text       start:0x020991d4 end:0x0209922c
 
-src/main/func_02095120.c:
+src/main/EventPath_FindSharedEndpoint.c:
     complete
     .text       start:0x02095120 end:0x020951fc
 
@@ -12228,7 +12228,7 @@ src/main/func_020989b0.c:
     complete
     .text       start:0x020989b0 end:0x02098bf8
 
-src/main/func_02095374.c:
+src/main/EventPath_CopyPoints.c:
     complete
     .text       start:0x02095374 end:0x02095470
 
@@ -12424,11 +12424,11 @@ src/main/func_0209cda4.c:
     complete
     .text       start:0x0209cda4 end:0x0209cdc0
 
-src/main/func_0209cdc0.c:
+src/main/EventScript_OpMoveMapView.c:
     complete
     .text       start:0x0209cdc0 end:0x0209ce10
 
-src/main/func_0209ce10.c:
+src/main/EventScript_OpMoveMapViewToUnit.c:
     complete
     .text       start:0x0209ce10 end:0x0209ceb0
 
@@ -12556,15 +12556,15 @@ src/main/func_0209698c.c:
     complete
     .text       start:0x0209698c end:0x02096a50
 
-src/main/func_0209d688.c:
+src/main/EventScript_OpLoadPathDefinitions.c:
     complete
     .text       start:0x0209d688 end:0x0209d6e0
 
-src/main/func_0209d584.c:
+src/main/EventScript_OpTurnUnit.c:
     complete
     .text       start:0x0209d584 end:0x0209d5b4
 
-src/main/func_0209d6e0.c:
+src/main/EventScript_OpConcatenatePaths.c:
     complete
     .text       start:0x0209d6e0 end:0x0209d708
 
@@ -12580,7 +12580,7 @@ src/main/func_02097ecc.c:
     complete
     .text       start:0x02097ecc end:0x02097f74
 
-src/main/func_0209d518.c:
+src/main/EventScript_OpQueueUnitStateAnimation.c:
     complete
     .text       start:0x0209d518 end:0x0209d584
 
@@ -12660,7 +12660,7 @@ src/main/func_0209f3a0.c:
     complete
     .text       start:0x0209f3a0 end:0x0209f3c4
 
-src/main/func_0209f3c4.c:
+src/main/EventScript_OpStartNameEntry.c:
     complete
     .text       start:0x0209f3c4 end:0x0209f3fc
 
@@ -12680,7 +12680,7 @@ src/main/func_0209f404.c:
     complete
     .text       start:0x0209f404 end:0x0209f41c
 
-src/main/func_0209d754.c:
+src/main/EventScript_OpStopMidi.c:
     complete
     .text       start:0x0209d754 end:0x0209d780
 
@@ -12772,7 +12772,7 @@ src/main/func_0209fb6c.c:
     complete
     .text       start:0x0209fb6c end:0x0209fbb0
 
-src/main/func_0209d978.c:
+src/main/EventScript_OpStopSoundEffects.c:
     complete
     .text       start:0x0209d978 end:0x0209d9a4
 
@@ -12804,11 +12804,11 @@ src/main/func_0209f4d0.c:
     complete
     .text       start:0x0209f4d0 end:0x0209f528
 
-src/main/func_0209f528.c:
+src/main/EventScript_OpPlaySelectedSoundEffect.c:
     complete
     .text       start:0x0209f528 end:0x0209f560
 
-src/main/func_0209f59c.c:
+src/main/EventScript_OpFadeSelectedSoundEffectVolume.c:
     complete
     .text       start:0x0209f59c end:0x0209f5ec
 
@@ -12856,7 +12856,7 @@ src/main/func_0209dbc4.c:
     complete
     .text       start:0x0209dbc4 end:0x0209dbfc
 
-src/main/func_0209f560.c:
+src/main/EventScript_OpStopSelectedSoundEffect.c:
     complete
     .text       start:0x0209f560 end:0x0209f59c
 
@@ -12880,7 +12880,7 @@ src/main/func_020984d8.c:
     complete
     .text       start:0x020984d8 end:0x02098554
 
-src/main/func_0209f88c.c:
+src/main/EventScript_OpDuckStreamVolume.c:
     complete
     .text       start:0x0209f88c end:0x0209f8f0
 
@@ -13308,7 +13308,7 @@ src/main/func_02097bf0.c:
     complete
     .text       start:0x02097bf0 end:0x02097db0
 
-src/main/func_0209e540.c:
+src/main/EventScript_OpSelectUnitFacing.c:
     complete
     .text       start:0x0209e540 end:0x0209e65c
 
@@ -21222,7 +21222,7 @@ src/main/func_02113380.c:
     complete
     .text       start:0x02113380 end:0x02113398
 
-src/main/func_02113398.c:
+src/main/NameEntry_StartWithOverlay.c:
     complete
     .text       start:0x02113398 end:0x021133d0
 
@@ -21230,7 +21230,7 @@ src/main/EventScript_DispatchValueQuery.c:
     complete
     .text       start:0x02113414 end:0x0211344c
 
-src/main/func_021133d0.c:
+src/main/NameEntry_PollAndReleaseOverlay.c:
     complete
     .text       start:0x021133d0 end:0x02113414
 
@@ -21622,7 +21622,7 @@ src/main/func_020e06e4.c:
     complete
     .text       start:0x020e06e4 end:0x020e0834
 
-src/main/func_02091340.c:
+src/main/EventScript_ResetThreadSlots.c:
     complete
     .text       start:0x02091340 end:0x0209137c
 
@@ -21742,7 +21742,7 @@ src/main/FSi_OpenFileFastCommand.c:
     complete
     .text       start:0x0200b918 end:0x0200b998
 
-src/main/func_0200fe50.c:
+src/main/CARDi_SetCardDma.c:
     complete
     .text       start:0x0200fe50 end:0x0200fea4
 
@@ -21934,7 +21934,7 @@ src/main/func_020a4004.c:
     complete
     .text       start:0x020a4004 end:0x020a40c0
 
-src/main/func_0208c2cc.c:
+src/main/MapView_UpdateMove.c:
     complete
     .text       start:0x0208c2cc end:0x0208c3e4
 
@@ -22078,7 +22078,7 @@ src/main/func_0209d8d8.c:
     complete
     .text       start:0x0209d8d8 end:0x0209d954
 
-src/main/func_0209d5b4.c:
+src/main/EventScript_OpBuildStraightPath.c:
     complete
     .text       start:0x0209d5b4 end:0x0209d5ec
 
@@ -22486,7 +22486,7 @@ src/main/func_020927b4.c:
     complete
     .text       start:0x020927b4 end:0x02092804
 
-src/main/func_02095064.c:
+src/main/EventPath_LoadDefinitions.c:
     complete
     .text       start:0x02095064 end:0x020950f0
 
@@ -22614,7 +22614,7 @@ src/main/func_02106fdc.c:
     complete
     .text       start:0x02106fdc end:0x02107098
 
-src/main/func_02010a58.c:
+src/main/CTRDGi_RestoreAccessCycle.c:
     complete
     .text       start:0x02010a58 end:0x02010a8c
 
@@ -22702,7 +22702,7 @@ src/main/func_0203c3dc.c:
     complete
     .text       start:0x0203c3dc end:0x0203c504
 
-src/main/func_0200fea4.c:
+src/main/CARDi_OnReadCard.c:
     complete
     .text       start:0x0200fea4 end:0x0200ff74
 
@@ -22722,7 +22722,7 @@ src/main/func_020232b8.c:
     complete
     .text       start:0x020232b8 end:0x0202336c
 
-src/main/func_0200ff74.c:
+src/main/CARDi_TryReadCardDma.c:
     complete
     .text       start:0x0200ff74 end:0x02010100
 
@@ -22834,7 +22834,7 @@ src/main/func_0204b48c.c:
     complete
     .text       start:0x0204b48c end:0x0204b678
 
-src/main/func_0208b7ec.c:
+src/main/MapView_SetPosition.c:
     complete
     .text       start:0x0208b7ec end:0x0208b840
 
@@ -23608,7 +23608,7 @@ src/main/func_020fd510.c:
     complete
     .text       start:0x020fd510 end:0x020fd7cc
 
-src/main/func_0206e8f8.c:
+src/main/UnitActor_QueueTurnByUnit.c:
     complete
     .text       start:0x0206e8f8 end:0x0206eb8c
 
@@ -23681,7 +23681,7 @@ src/main/OS_InitLock.c:
     complete
     .text       start:0x02006834 end:0x02006900
 
-src/main/func_02010c58.c:
+src/main/CTRDGi_InitModuleInfo.c:
     complete
     .text       start:0x02010c58 end:0x02010e4c
 src/main/func_020eae64.c:
@@ -24069,7 +24069,7 @@ src/main/func_020525e8.c:
     complete
     .text       start:0x020525e8 end:0x02052f20
 
-src/main/func_02094eb4.c:
+src/main/EventPath_BuildStraight.c:
     complete
     .text       start:0x02094eb4 end:0x02095064
 
@@ -24264,7 +24264,7 @@ src/main/func_0204e4ac.c:
 src/main/func_02041130.c:
     complete
     .text       start:0x02041130 end:0x02041560
-src/main/func_020951fc.c:
+src/main/EventPath_Concatenate.c:
     complete
     .text       start:0x020951fc end:0x02095374
 

@@ -8,7 +8,7 @@ extern void func_0206c6d0(Vt *, u32, u32, u8 *, u32, u32, u32);
 extern void func_020c020c(void);
 extern s32 func_020c0218(void);
 extern s32 func_020c0224(void);
-extern void func_02091ba8(void);
+extern void EventScript_RequestQueueStart(void);
 s32 func_0206b4a8(void)
 {
     u32 d, e;
@@ -20,7 +20,7 @@ s32 func_0206b4a8(void)
 b:  Battle_GetContext()->vt->f(1);
 c:  if (func_020c0218() == 0) goto b;
     if (func_020c0224() == 1) {
-        func_02091ba8();
+        EventScript_RequestQueueStart();
         for (;;) Battle_GetContext()->vt->f(1);
     }
     func_0206c6d0(Battle_GetContext()->vt, b1, b0, c, d, e, 1);

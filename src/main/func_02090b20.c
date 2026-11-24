@@ -10,14 +10,14 @@ extern s32 Map_IsLoaded();
 extern void func_0208fb04(s16 *);
 extern s32 func_02090184(u8 *);
 extern s32 func_02090384(E *, u32, u32);
-extern void func_020921c0();
+extern void Map_ProjectTilePosition();
 extern Q *func_020bca7c();
 extern u32 _u32_div_f(u32, u32);
 extern s32 _s32_div_f(s32, s32);
-extern void func_0208fa4c(s32, s32);
+extern void Map_SetViewPosition(s32, s32);
 extern void func_0208fc00(u32);
 extern void MI_CpuFill8();
-extern void func_0209001c();
+extern void Map_MoveViewPosition();
 extern void LineStepper_Init();
 
 void func_02090b20(u32 a0)
@@ -40,7 +40,7 @@ ybody:
 xbody:
         if (func_02090384(&L.e, x & 0xff, y & 0xff) != 0) {
             if ((L.e.flags & 0xd) == 0) {
-                func_020921c0(&L.o10, &L.o0e, &L.o0c, (s16)x, L.e.b, (s16)y);
+                Map_ProjectTilePosition(&L.o10, &L.o0e, &L.o0c, (s16)x, L.e.b, (s16)y);
                 if (L.o0e < mn) mn = L.o0e;
             }
         }
@@ -68,17 +68,17 @@ ycond:
     L.r[1] = L.r[1] - _s32_div_f((t / 2) << 12, sc);
     ((G2 *)gMapControl)->w = 0;
     if (a0 <= 1) {
-        func_0208fa4c(L.r[0], L.r[1]);
+        Map_SetViewPosition(L.r[0], L.r[1]);
         func_0208fc00(sc);
         MI_CpuFill8(gMapControl->f_a8, 0, 0x16);
     } else {
         gMapControl->b0 = 1;
         if (gMapControl->b0 != 0) {
-            func_0209001c(L.r[0], L.r[1], a0, 0, 1);
+            Map_MoveViewPosition(L.r[0], L.r[1], a0, 0, 1);
             LineStepper_Init(gMapControl->f_a8, 0x1000, 0, (s16)sc, (s16)a0);
             gMapControl->c0 = 0;
         } else {
-            func_0209001c(L.r[0], L.r[1], a0, 0, 0);
+            Map_MoveViewPosition(L.r[0], L.r[1], a0, 0, 0);
             LineStepper_Init(gMapControl->f_a8, 0, 0, 0x4000, (s16)a0);
             gMapControl->c0 = 0x1000 - sc;
         }

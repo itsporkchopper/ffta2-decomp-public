@@ -10,19 +10,19 @@ extern s32 func_020885bc(void);
 extern void func_02026454(void);
 extern void func_02088ebc(s32);
 extern void func_02091b40(s32);
-extern void func_020912b8(s32);
+extern void EventScript_CreateQueueTask(s32);
 extern void func_02093a8c(s32, s32, s32);
 extern void func_02093e0c(s32);
 extern void EventScript_Enqueue(s32);
 extern void func_020917bc(s32);
 extern void Scene_SetSubmode(s32);
 extern void func_02093acc(s32);
-extern void func_02091ba8(void);
+extern void EventScript_RequestQueueStart(void);
 extern s32 func_020917cc(void);
 extern void func_020917dc(s32);
-extern s32 func_02091bfc(void);
+extern s32 EventScript_IsQueueActive(void);
 extern void func_02093b84(s32);
-extern void func_020912e4(void);
+extern void EventScript_DestroyQueueTask(void);
 extern s32 SystemData_PollLoads(void);
 extern s32 func_020cb248(s32);
 extern s32 func_020cb288(s32);
@@ -60,14 +60,14 @@ void func_ov012_02132fc0(u32 *self) {
         break;
     case 5:
         func_02091b40(0xffff);
-        func_020912b8(0x82);
+        EventScript_CreateQueueTask(0x82);
         func_02093a8c(0xffff, 0, 0);
         func_02093e0c(0x2a);
         EventScript_Enqueue(0);
         func_020917bc(7);
         Scene_SetSubmode(0);
         func_02093acc(0);
-        func_02091ba8();
+        EventScript_RequestQueueStart();
         self[2] = 6;
         break;
     case 6:
@@ -78,11 +78,11 @@ void func_ov012_02132fc0(u32 *self) {
         self[2] = 8;
         break;
     case 8:
-        if (func_02091bfc() == 0) self[2] = 9;
+        if (EventScript_IsQueueActive() == 0) self[2] = 9;
         break;
     case 9:
         func_02093b84(1);
-        func_020912e4();
+        EventScript_DestroyQueueTask();
         SystemData_LoadTable(10, -1);
         SystemData_LoadTable(11, -1);
         self[2] = 10;

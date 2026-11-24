@@ -19,7 +19,7 @@ extern V Curve_EvaluateVector(A *a, s32 b);
 extern s32 Map_IsLoaded(void);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, s32 d, u8 e);
-extern void func_02091fe4(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f);
+extern void Map_ProjectWorldPosition(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f);
 extern s32 DualScreen3D_IsEnabled(void);
 extern s32 Map_GetViewPosition(s16 *a, s16 *b);
 extern Mt *func_020f9acc(void);
@@ -172,8 +172,8 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
                 vv[1] = vv[1] - q0;
                 if (data_021289dc->b3 || data_021289dc->b4) {
                     s16 s30, s2e, s2c, s2a, s28, s26;
-                    func_02091fe4(&s30, &s2e, &s2c, data_021289dc->s21e, data_021289dc->s220, data_021289dc->s222);
-                    func_02091fe4(&s2a, &s28, &s26, 0, 0, 0);
+                    Map_ProjectWorldPosition(&s30, &s2e, &s2c, data_021289dc->s21e, data_021289dc->s220, data_021289dc->s222);
+                    Map_ProjectWorldPosition(&s2a, &s28, &s26, 0, 0, 0);
                     s30 -= s2a;
                     s2e -= s28;
                     s2c -= s26;

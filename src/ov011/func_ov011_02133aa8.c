@@ -22,7 +22,7 @@ extern s32 func_ov011_02133a04(Self *);
 extern s32 func_ov011_02133a44(Self *);
 extern s32 Obj_IsCurrentById(s32);
 extern void Obj_SetCurrentById(s32);
-extern s32 func_020956f4(void);
+extern s32 EventScript_IsMapViewMoveDone(void);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void func_020a0798(s32);
 extern void func_020a0670(s32);
@@ -75,7 +75,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
             self->st = func_ov011_02133a04(self);
             break;
         case 6:
-            if (func_020956f4() != 0) {
+            if (EventScript_IsMapViewMoveDone() != 0) {
                 if (!self->f1) {
                     self->st = 0;
                 } else {

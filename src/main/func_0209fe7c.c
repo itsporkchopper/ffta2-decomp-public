@@ -1,7 +1,7 @@
 #include "types.h"
 extern void Map_GetViewPosition(s16 *x, s16 *y);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u32 tx, u32 ty);
-extern void func_0208fa4c(s32 x, s32 y);
+extern void Map_SetViewPosition(s32 x, s32 y);
 void func_0209fe7c(u8 *self) {
     s16 x, y, a, b, c;
     s32 cx, cy, dx, dy, sx, sy;
@@ -32,5 +32,5 @@ void func_0209fe7c(u8 *self) {
         cy = (s16)(y + sy);
     }
     if (cx == x && cy == y) return;
-    func_0208fa4c(cx, cy);
+    Map_SetViewPosition(cx, cy);
 }
