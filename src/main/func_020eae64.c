@@ -67,7 +67,7 @@ extern u8 data_0211e2d8[];
 
 extern u8 *func_020bd270(void);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern void func_020a1b3c(s32 a);
+extern void Bg_ConfigureSubLayout(s32 a);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_020eaafc(void *o);
 extern s32 func_020d3a5c(void);
@@ -139,7 +139,7 @@ c1:
     MI_CpuFill8(data_021319b4, 0, 5);
     if (data_021318ec.f4 != 0) {
         data_021318ec.f4 = 0;
-        func_020a1b3c(2);
+        Bg_ConfigureSubLayout(2);
         MenuGraphics_ResetSubDisplay();
     }
     if (data_021318ec.f14 == 0) {

@@ -76,7 +76,7 @@ extern s32 func_020e524c(u32 v);
 extern void func_020b0c04(void *p, s32 v);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void Mem_Free(void *p);
-extern void func_0210b8fc(void *o, s32 a);
+extern void ItemSelect_SetListContents(void *o, s32 a);
 extern void func_020b4c24(void *p, void *q, s32 a, s32 b);
 extern void HitRects_Register(void *p);
 extern void HitRects_Unregister(void *p);
@@ -121,7 +121,7 @@ u32 func_0210ba24(O *o, Msg *m)
         func_020b0c04(UiElement_FindById((u8 *)(o->f1e8 ? o->f1e8->f7c : 0) + 0x24, 0x10), r7);
         o->f1e4 = Mem_AllocFromHeap(5, 0x400, 5, 0);
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
-        func_0210b8fc(o, a->f4);
+        ItemSelect_SetListContents(o, a->f4);
         func_020b4c24(o->f1e8, o->f98, 0xffff, 0);
         l = data_0211b898;
         func_020b2574(o, &l);

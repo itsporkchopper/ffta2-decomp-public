@@ -83,7 +83,7 @@ extern void func_ov007_0213d79c(s32);
 extern s32 func_02104d74(s32);
 extern s32 func_ov007_0213dca8(s32, void *);
 extern void func_ov007_0213d7f8(s32, void *);
-extern s32 func_0210cc4c(s32, void *);
+extern s32 ItemSelect_TryConsumeResult(s32, void *);
 extern s32 func_ov007_0213608c(s32, void *);
 extern s32 MenuWidget_DestroyIfClosed(s32);
 extern s32 func_0210cd40(s32);
@@ -178,7 +178,7 @@ s32 func_02105a00(S *s)
             }
             return 8;
         case 1:
-            if (func_0210cc4c(s->f98, &q18) == 0) break;
+            if (ItemSelect_TryConsumeResult(s->f98, &q18) == 0) break;
             if (q18.a != 1) {
                 if (q18.a != 2) break;
             }

@@ -10,7 +10,7 @@ extern BOOL MenuGraphics_PollTilemapTransfer(u8 *p);
 extern s32 func_020e8b6c(void);
 extern u32 Auction_CreateTextObject(u32 a, u32 b, u32 c);
 #pragma opt_strength_reduction off
-void Auction_UploadMainGraphicsAndCreateText(u8 *a) {
+void Auction_UploadMainGraphicsAndCreateText(u8 *task) {
     s32 i;
     MenuGraphics_QueueSubBgPalette(gAuction);
     MenuGraphics_QueueSubBgCharacters(gAuction + 0x24, 0);
@@ -23,15 +23,15 @@ void Auction_UploadMainGraphicsAndCreateText(u8 *a) {
             && MenuGraphics_PollTilemapTransfer(gAuction + 0x70) != 0) {
             break;
         }
-        (*(void (**)(u32))(a + 0xc))(1);
+        (*(void (**)(u32))(task + 0xc))(1);
     }
     i = 0;
     goto cond;
 body:
     {
-        u32 c = data_021318e4[i];
-        u32 x = (c == 0x20) ? 0x32e8 : c + 0x32c8;
-        *(u32 *)(gAuction + 0x98 + i * 4) = Auction_CreateTextObject(x, 2, i * 2 + 10);
+        u32 messageSelector = data_021318e4[i];
+        u32 messageId = (messageSelector == 0x20) ? 0x32e8 : messageSelector + 0x32c8;
+        *(u32 *)(gAuction + 0x98 + i * 4) = Auction_CreateTextObject(messageId, 2, i * 2 + 10);
     }
     i++;
 cond:

@@ -1,10 +1,10 @@
 #include "types.h"
-void Auction_WriteTwoColumnTileBlock(u16 *map, u32 x, u32 y, u16 v, u16 w) {
-    u32 idx = x + y * 32;
-    u16 *q;
-    q = map + idx;
-    q[0] = v;
-    q[1] = v;
-    q[32] = w;
-    q[33] = w;
+void Auction_WriteTwoColumnTileBlock(u16 *tilemap, u32 x, u32 y, u16 topTile, u16 bottomTile) {
+    u32 tileOffset = x + y * 32;
+    u16 *tileCells;
+    tileCells = tilemap + tileOffset;
+    tileCells[0] = topTile;
+    tileCells[1] = topTile;
+    tileCells[32] = bottomTile;
+    tileCells[33] = bottomTile;
 }

@@ -12,7 +12,7 @@ typedef struct {
 } P;
 
 extern void func_0210a8b8(u32);
-extern s32 func_0210ab28(u32);
+extern s32 ItemMenu_GetBuyPrice(u32);
 extern void func_0210ab00(s32);
 
 void func_ov011_02140f58(P *p, s32 idx, s32 flag) {
@@ -28,7 +28,7 @@ void func_ov011_02140f58(P *p, s32 idx, s32 flag) {
     if (h >= 1 && h <= 0x19b) {
         func_0210a8b8(h);
         if (flag != 0) {
-            func_0210ab00(-func_0210ab28(h));
+            func_0210ab00(-ItemMenu_GetBuyPrice(h));
         }
     }
 }

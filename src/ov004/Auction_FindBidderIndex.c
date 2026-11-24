@@ -6,18 +6,18 @@ typedef struct { u8 pad[0x118]; } E;
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-s32 Auction_FindBidderIndex(s32 a)
+s32 Auction_FindBidderIndex(s32 bidderId)
 {
-    u8 *g;
-    s32 i = 0;
+    u8 *auctionState;
+    s32 bidderIndex = 0;
     goto cond;
 body:
-    g = gAuction.q;
-    if (a == *(s8 *)((u8 *)&((E *)g)[i] + 0x127)) goto out;
-    i++;
+    auctionState = gAuction.q;
+    if (bidderId == *(s8 *)((u8 *)&((E *)auctionState)[bidderIndex] + 0x127)) goto out;
+    bidderIndex++;
 cond:
-    if (i < 6) goto body;
+    if (bidderIndex < 6) goto body;
 out:
-    return i;
+    return bidderIndex;
 }
 #pragma opt_strength_reduction reset

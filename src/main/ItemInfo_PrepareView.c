@@ -2,13 +2,13 @@
 
 typedef struct { u8 pad[0x2c]; u32 shutdownRequested; u32 f30; u32 detailRedrawRequested; u32 fullRefreshRequested; u32 ready; } G;
 extern G gItemInfoState;
-extern void func_020a1b3c(u32 a);
+extern void Bg_ConfigureSubLayout(u32 a);
 extern void ItemInfo_InitDetailPanel(void);
 extern void MenuGraphics_ResetSubDisplay(void);
 
 void ItemInfo_PrepareView(void)
 {
-    func_020a1b3c(4);
+    Bg_ConfigureSubLayout(4);
     gItemInfoState.shutdownRequested = 0;
     gItemInfoState.ready = 0;
     gItemInfoState.fullRefreshRequested = 1;

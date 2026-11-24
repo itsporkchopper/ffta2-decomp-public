@@ -44,7 +44,7 @@ typedef struct {
 
 extern s32 ItemInfo_GetDetailView(void);
 extern void func_0210a748(s32);
-extern void func_0210a690(void *, u8);
+extern void ItemMenu_RequestEquipmentList(void *, u8);
 extern s32 func_0210a5f8(void *);
 extern void ItemInfo_ShowItemComparison(u16);
 extern s32 func_0210a758(void);
@@ -92,7 +92,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
         self->f2 = 0;
         self->h = -1;
         func_0210a748(0);
-        func_0210a690(o, self->w90);
+        ItemMenu_RequestEquipmentList(o, self->w90);
         self->f1 = self->ctx->b11;
         func_0210a5f8(&self->w88);
         if (r4 != 2) {

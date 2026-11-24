@@ -4,7 +4,7 @@ extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 padc; u
 extern void ItemInfo_ReleaseViewGraphics(void);
 extern void ItemInfo_ResetDetailPanel(void);
 extern void ItemInfo_ClearUnitLabels(void);
-extern void func_020a1b3c(s32 a);
+extern void Bg_ConfigureSubLayout(s32 a);
 extern void ResourceHeap_Free(s32 a, u32 b);
 extern void ItemInfo_ReleaseItemIconTiles(void);
 
@@ -16,7 +16,7 @@ void ItemInfo_StopUnitView(void)
     ItemInfo_ReleaseViewGraphics();
     ItemInfo_ResetDetailPanel();
     ItemInfo_ClearUnitLabels();
-    func_020a1b3c(0);
+    Bg_ConfigureSubLayout(0);
     ownedBuffer = gItemInfoState.f24;
     if (ownedBuffer != 0) {
         ResourceHeap_Free(4, ownedBuffer);

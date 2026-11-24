@@ -1,15 +1,15 @@
 #include "types.h"
 
-typedef struct { s8 v; u8 b; s8 c; s8 d; s16 e; s16 f; } E;
+typedef struct { s8 active; u8 drawAttribute; s8 toggleCounter; s8 alternateFrame; s16 firstMetadataIndex; s16 secondMetadataIndex; } E;
 extern E *Auction_FindFreeBlinkSprite(void);
 
-void Auction_StartBlinkSprite(s16 a, s16 b, u8 c)
+void Auction_StartBlinkSprite(s16 firstMetadataIndex, s16 secondMetadataIndex, u8 drawAttribute)
 {
-    E *e = Auction_FindFreeBlinkSprite();
-    e->v = 1;
-    e->e = a;
-    e->f = b;
-    e->c = 0;
-    e->d = 0;
-    e->b = c;
+    E *blinkSprite = Auction_FindFreeBlinkSprite();
+    blinkSprite->active = 1;
+    blinkSprite->firstMetadataIndex = firstMetadataIndex;
+    blinkSprite->secondMetadataIndex = secondMetadataIndex;
+    blinkSprite->toggleCounter = 0;
+    blinkSprite->alternateFrame = 0;
+    blinkSprite->drawAttribute = drawAttribute;
 }

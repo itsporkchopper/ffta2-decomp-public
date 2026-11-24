@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0210b144(void *p, u32 id, u32 mask, u32 set);
+extern void ItemSelect_SetItemFlags(void *p, u32 id, u32 mask, u32 set);
 
 void func_0210cd8c(u8 *o, u32 id, s32 c)
 {
@@ -8,5 +8,5 @@ void func_0210cd8c(u8 *o, u32 id, s32 c)
     if (o == 0) return;
     if (o[0x7c] == 0x13) p = o + 0x374;
     if (p == 0) return;
-    func_0210b144(p, id, 1, c == 0);
+    ItemSelect_SetItemFlags(p, id, 1, c == 0);
 }

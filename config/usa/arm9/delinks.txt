@@ -13368,7 +13368,7 @@ src/main/PaletteHeap_GetMappedAddress.c:
     complete
     .text       start:0x020a2804 end:0x020a2824
 
-src/main/func_020a1b3c.c:
+src/main/Bg_ConfigureSubLayout.c:
     complete
     .text       start:0x020a1b3c end:0x020a20fc
 
@@ -20390,19 +20390,19 @@ src/main/func_02106c94.c:
     complete
     .text       start:0x02106c94 end:0x02106de4
 
-src/main/func_02106e44.c:
+src/main/ItemMenu_CanSellItem.c:
     complete
     .text       start:0x02106e44 end:0x02106eec
 
-src/main/func_0210a230.c:
+src/main/ItemMenu_RunBuyList.c:
     complete
     .text       start:0x0210a230 end:0x0210a298
 
-src/main/func_0210a298.c:
+src/main/ItemMenu_RunSellList.c:
     complete
     .text       start:0x0210a298 end:0x0210a300
 
-src/main/func_0210a334.c:
+src/main/ItemMenu_RunEquipmentList.c:
     complete
     .text       start:0x0210a334 end:0x0210a3b0
 
@@ -20422,11 +20422,11 @@ src/main/func_0210a4d8.c:
     complete
     .text       start:0x0210a4d8 end:0x0210a534
 
-src/main/func_02106eec.c:
+src/main/ItemMenu_GetSellPrice.c:
     complete
     .text       start:0x02106eec end:0x02106fdc
 
-src/main/func_02107ac4.c:
+src/main/ItemMenu_CreateHelpPanel.c:
     complete
     .text       start:0x02107ac4 end:0x02107ae4
 
@@ -20442,7 +20442,7 @@ src/main/func_021084e8.c:
     complete
     .text       start:0x021084e8 end:0x02108524
 
-src/main/func_02108450.c:
+src/main/ItemMenu_IsItemListed.c:
     complete
     .text       start:0x02108450 end:0x021084e8
 
@@ -20514,11 +20514,11 @@ src/main/func_0210a828.c:
     complete
     .text       start:0x0210a828 end:0x0210a8b8
 
-src/main/func_02108524.c:
+src/main/ItemMenu_BuildItemList.c:
     complete
     .text       start:0x02108524 end:0x02108730
 
-src/main/func_02107098.c:
+src/main/MenuText_ShowModalMessage.c:
     complete
     .text       start:0x02107098 end:0x02107120
 
@@ -20530,11 +20530,11 @@ src/main/func_02107130.c:
     complete
     .text       start:0x02107130 end:0x02107140
 
-src/main/func_02107140.c:
+src/main/ItemMenu_CheckPurchase.c:
     complete
     .text       start:0x02107140 end:0x02107174
 
-src/main/func_02107174.c:
+src/main/ItemMenu_CheckSale.c:
     complete
     .text       start:0x02107174 end:0x021071ac
 
@@ -20542,23 +20542,23 @@ src/main/func_0210a768.c:
     complete
     .text       start:0x0210a768 end:0x0210a828
 
-src/main/func_02108d98.c:
+src/main/ItemMenu_PollQuantitySelectorOpen.c:
     complete
     .text       start:0x02108d98 end:0x02108dd4
 
-src/main/func_02108df4.c:
+src/main/ItemMenu_PollQuantitySelectorClosed.c:
     complete
     .text       start:0x02108df4 end:0x02108e2c
 
-src/main/func_02108dd4.c:
+src/main/ItemMenu_RequestQuantitySelectorClose.c:
     complete
     .text       start:0x02108dd4 end:0x02108df4
 
-src/main/func_02108e2c.c:
+src/main/ItemMenu_GetQuantityTouchRegion.c:
     complete
     .text       start:0x02108e2c end:0x02108e6c
 
-src/main/func_02108e6c.c:
+src/main/ItemMenu_SetQuantity.c:
     complete
     .text       start:0x02108e6c end:0x02108e84
 
@@ -20594,7 +20594,7 @@ src/main/func_0210aac8.c:
     complete
     .text       start:0x0210aac8 end:0x0210aaf0
 
-src/main/func_021088c4.c:
+src/main/ItemMenu_DismissPanels.c:
     complete
     .text       start:0x021088c4 end:0x0210899c
 
@@ -20614,11 +20614,11 @@ src/main/func_0210ac14.c:
     complete
     .text       start:0x0210ac14 end:0x0210ac3c
 
-src/main/func_02108730.c:
+src/main/ItemMenu_SetItemCategory.c:
     complete
     .text       start:0x02108730 end:0x021088c4
 
-src/main/func_0210ab28.c:
+src/main/ItemMenu_GetBuyPrice.c:
     complete
     .text       start:0x0210ab28 end:0x0210ac14
 
@@ -20630,7 +20630,7 @@ src/main/func_0210b070.c:
     complete
     .text       start:0x0210b070 end:0x0210b118
 
-src/main/func_021071ac.c:
+src/main/ItemMenu_HandleCategoryPanelEvent.c:
     complete
     .text       start:0x021071ac end:0x02107634
 
@@ -20638,11 +20638,11 @@ src/main/func_02105a00.c:
     complete
     .text       start:0x02105a00 end:0x0210624c
 
-src/main/func_0210b5a8.c:
+src/main/ItemSelect_CreateCategoryPanel.c:
     complete
     .text       start:0x0210b5a8 end:0x0210b5e4
 
-src/main/func_0210b9c8.c:
+src/main/ItemSelect_ProcessListInput.c:
     complete
     .text       start:0x0210b9c8 end:0x0210ba24
 
@@ -20650,7 +20650,7 @@ src/main/func_0210cc20.c:
     complete
     .text       start:0x0210cc20 end:0x0210cc30
 
-src/main/func_0210b8fc.c:
+src/main/ItemSelect_SetListContents.c:
     complete
     .text       start:0x0210b8fc end:0x0210b9c8
 
@@ -20678,7 +20678,7 @@ src/main/func_0210ce48.c:
     complete
     .text       start:0x0210ce48 end:0x0210ce64
 
-src/main/func_0210bca4.c:
+src/main/ItemSelect_CreateListPanel.c:
     complete
     .text       start:0x0210bca4 end:0x0210bcec
 
@@ -20690,7 +20690,7 @@ src/main/func_0210cd10.c:
     complete
     .text       start:0x0210cd10 end:0x0210cd2c
 
-src/main/func_0210bcec.c:
+src/main/ItemSelect_GetSelectedItem.c:
     complete
     .text       start:0x0210bcec end:0x0210bd5c
 
@@ -20706,11 +20706,11 @@ src/main/func_0210d6c4.c:
     complete
     .text       start:0x0210d6c4 end:0x0210d6f4
 
-src/main/func_0210bd5c.c:
+src/main/ItemSelect_GetFirstVisibleIndex.c:
     complete
     .text       start:0x0210bd5c end:0x0210bd98
 
-src/main/func_0210bd98.c:
+src/main/ItemSelect_SetListInputEnabled.c:
     complete
     .text       start:0x0210bd98 end:0x0210bdd0
 
@@ -20734,15 +20734,15 @@ src/main/ItemInfo_UploadStatTilemap.c:
     complete
     .text       start:0x021104a8 end:0x02110504
 
-src/main/func_0210bdd0.c:
+src/main/ItemSelect_SetItemHelp.c:
     complete
     .text       start:0x0210bdd0 end:0x0210beac
 
-src/main/func_0210c00c.c:
+src/main/ItemSelect_CreateHelpPanel.c:
     complete
     .text       start:0x0210c00c end:0x0210c044
 
-src/main/func_0210c2a0.c:
+src/main/ItemSelect_UpdateSelectedItemHelp.c:
     complete
     .text       start:0x0210c2a0 end:0x0210c2d0
 
@@ -20802,11 +20802,11 @@ src/main/func_0210d020.c:
     complete
     .text       start:0x0210d020 end:0x0210d03c
 
-src/main/func_021077b0.c:
+src/main/ItemMenu_UpdateItemHelp.c:
     complete
     .text       start:0x021077b0 end:0x02107854
 
-src/main/func_0210cf24.c:
+src/main/SaveMenu_RunScene.c:
     complete
     .text       start:0x0210cf24 end:0x0210cf6c
 
@@ -20818,15 +20818,15 @@ src/main/func_02107854.c:
     complete
     .text       start:0x02107854 end:0x021078a0
 
-src/main/func_0210cb84.c:
+src/main/ItemSelect_ConsumeResult.c:
     complete
     .text       start:0x0210cb84 end:0x0210cbe8
 
-src/main/func_0210beac.c:
+src/main/ItemSelect_HandleHelpPanelEvent.c:
     complete
     .text       start:0x0210beac end:0x0210c00c
 
-src/main/func_0210cc4c.c:
+src/main/ItemSelect_TryConsumeResult.c:
     complete
     .text       start:0x0210cc4c end:0x0210cc84
 
@@ -20850,7 +20850,7 @@ src/main/func_0210d874.c:
     complete
     .text       start:0x0210d874 end:0x0210d93c
 
-src/main/func_0210ce04.c:
+src/main/ItemSelect_CreateWindow.c:
     complete
     .text       start:0x0210ce04 end:0x0210ce48
 
@@ -20890,7 +20890,7 @@ src/main/func_0210d568.c:
     complete
     .text       start:0x0210d568 end:0x0210d59c
 
-src/main/func_021078a0.c:
+src/main/ItemMenu_HandleHelpPanelEvent.c:
     complete
     .text       start:0x021078a0 end:0x02107ac4
 
@@ -21442,7 +21442,7 @@ src/main/func_02112c40.c:
     complete
     .text       start:0x02112c40 end:0x02112d28
 
-src/main/func_02107e68.c:
+src/main/ItemMenu_HandleItemListEvent.c:
     complete
     .text       start:0x02107e68 end:0x02108378
 
@@ -21498,7 +21498,7 @@ src/main/ItemInfo_PrepareView.c:
     complete
     .text       start:0x0210e494 end:0x0210e4cc
 
-src/main/func_0210b144.c:
+src/main/ItemSelect_SetItemFlags.c:
     complete
     .text       start:0x0210b144 end:0x0210b1d8
 
@@ -22030,7 +22030,7 @@ src/main/func_020ad230.c:
     complete
     .text       start:0x020ad230 end:0x020ad2dc
 
-src/main/func_0210a690.c:
+src/main/ItemMenu_RequestEquipmentList.c:
     complete
     .text       start:0x0210a690 end:0x0210a6e4
 
@@ -22218,7 +22218,7 @@ src/main/func_020c2e84.c:
     complete
     .text       start:0x020c2e84 end:0x020c2fc0
 
-src/main/func_02107ae4.c:
+src/main/ItemMenu_DrawItemRow.c:
     complete
     .text       start:0x02107ae4 end:0x02107e68
 
@@ -22410,7 +22410,7 @@ src/main/func_02061d18.c:
     complete
     .text       start:0x02061d18 end:0x02061d90
 
-src/main/func_02108d50.c:
+src/main/ItemMenu_OpenQuantitySelector.c:
     complete
     .text       start:0x02108d50 end:0x02108d98
 
@@ -22538,7 +22538,7 @@ src/main/func_020ebe60.c:
     complete
     .text       start:0x020ebe60 end:0x020ebeac
 
-src/main/func_02107634.c:
+src/main/ItemMenu_MoveCategorySelection.c:
     complete
     .text       start:0x02107634 end:0x021077b0
 
@@ -22610,7 +22610,7 @@ src/main/func_020e39fc.c:
     complete
     .text       start:0x020e39fc end:0x020e3a70
 
-src/main/func_02106fdc.c:
+src/main/MenuText_OpenMessageWindow.c:
     complete
     .text       start:0x02106fdc end:0x02107098
 
@@ -23114,7 +23114,7 @@ src/main/func_020f3e7c.c:
     complete
     .text       start:0x020f3e7c end:0x020f3f64
 
-src/main/func_0210b1d8.c:
+src/main/ItemSelect_SetCategorySelection.c:
     complete
     .text       start:0x0210b1d8 end:0x0210b2c0
 
@@ -23630,7 +23630,7 @@ src/main/func_020d29d4.c:
 src/main/func_020d3f10.c:
     complete
     .text       start:0x020d3f10 end:0x020d47a8
-src/main/func_02108e84.c:
+src/main/ItemMenu_RunItemList.c:
     complete
     .text       start:0x02108e84 end:0x0210a230
 
@@ -23851,7 +23851,7 @@ src/main/func_020c4e50.c:
 src/main/func_020b7504.c:
     complete
     .text       start:0x020b7504 end:0x020b76ac
-src/main/func_0210c2d0.c:
+src/main/ItemSelect_HandleWindowEvent.c:
     complete
     .text       start:0x0210c2d0 end:0x0210cb84
 
@@ -23917,7 +23917,7 @@ src/main/func_020c89d4.c:
     complete
     .text       start:0x020c89d4 end:0x020c8fc0
 
-src/main/func_0210ad1c.c:
+src/main/ItemMenu_FormatItemHelp.c:
     complete
     .text       start:0x0210ad1c end:0x0210b070
 
@@ -23952,7 +23952,7 @@ src/main/func_020f2ec0.c:
     complete
     .text       start:0x020f2ec0 end:0x020f3124
 
-src/main/func_0210899c.c:
+src/main/ItemMenu_HandleQuantitySelectorEvent.c:
     complete
     .text       start:0x0210899c end:0x02108d50
 

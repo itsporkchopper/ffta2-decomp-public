@@ -30,7 +30,7 @@ extern G gItemInfoState;
 extern A data_02132778;
 extern A data_02132754;
 extern E data_02132704[2];
-extern void func_020a1b3c(s32);
+extern void Bg_ConfigureSubLayout(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern void ItemInfo_BeginSharedGraphicsLoad(void);
@@ -52,7 +52,7 @@ void func_021125e4(u8 *o)
     gItemInfoState.f20 = 1;
     gItemInfoState.f3c = 0;
     gItemInfoState.f2c = 0;
-    func_020a1b3c(4);
+    Bg_ConfigureSubLayout(4);
     MI_CpuFill8(&data_02132778, 0, 0x24);
     data_02132778.f18 = -1;
     data_02132778.f1c = 5;

@@ -32,7 +32,7 @@ extern void GX_SetBankForLCDC(u32);
 extern void GX_SetGraphicsMode(u32, u32, u32);
 extern void GXS_SetGraphicsMode(u32);
 extern u32 Scene_GetSubmode(void);
-extern void func_020a1b3c(u32);
+extern void Bg_ConfigureSubLayout(u32);
 
 void func_020210b4(u32 a)
 {
@@ -84,25 +84,25 @@ void func_020210b4(u32 a)
         *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & 0xffcfffef) | 0x10;
         *(vu32 *)0x04001000 = (*(vu32 *)0x04001000 & 0xffcfffef) | 0x10;
         if (a == 2) {
-            func_020a1b3c(4);
+            Bg_ConfigureSubLayout(4);
             break;
         }
         switch (Scene_GetSubmode()) {
         case 0:
         case 8:
-            func_020a1b3c(0);
+            Bg_ConfigureSubLayout(0);
             break;
         case 1:
             break;
         case 2:
-            func_020a1b3c(3);
+            Bg_ConfigureSubLayout(3);
             break;
         case 3:
         case 4:
         case 5:
         case 6:
         case 7:
-            func_020a1b3c(2);
+            Bg_ConfigureSubLayout(2);
             break;
         }
         break;
@@ -141,11 +141,11 @@ void func_020210b4(u32 a)
         *(vu16 *)0x0400000e &= 0x43;
         *(vu32 *)0x04000000 = (*(vu32 *)0x04000000 & 0xffcfffef) | 0x10;
         if (a == 3 || a == 8) {
-            func_020a1b3c(2);
+            Bg_ConfigureSubLayout(2);
         } else if (a == 5) {
-            func_020a1b3c(5);
+            Bg_ConfigureSubLayout(5);
         } else {
-            func_020a1b3c(3);
+            Bg_ConfigureSubLayout(3);
         }
         return;
     }

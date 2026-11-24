@@ -21,7 +21,7 @@ extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
 extern s32 func_ov010_02133f7c(void);
 extern void func_020210b4(s32 a);
-extern void func_020a1b3c(s32 a);
+extern void Bg_ConfigureSubLayout(s32 a);
 extern void GraphicsHeap_Init(s32 a);
 extern void func_020838e4(s32 a);
 extern void func_02026454(void);
@@ -93,7 +93,7 @@ void func_ov010_0213400c(u8 *self)
     W32(0xf0) = 0;
     W32(0xf4) = func_ov010_02133f7c();
     func_020210b4(5);
-    func_020a1b3c(5);
+    Bg_ConfigureSubLayout(5);
     GraphicsHeap_Init(9);
     func_020838e4(9);
     func_02026454();

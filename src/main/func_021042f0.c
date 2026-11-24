@@ -9,7 +9,7 @@ extern u8 data_02132244[], data_02132262[];
 #define U(sym, off) (*(u8 **)((sym) + (off)))
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *d, void *s, s32 n);
-extern void func_020a1b3c(s32 a);
+extern void Bg_ConfigureSubLayout(s32 a);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void MenuGraphics_BeginResourceLoad(void *o, s32 id, s32 n);
 extern s32 func_020978fc(void);
@@ -52,7 +52,7 @@ void func_021042f0(W *w)
     data_02132208.f8 = 0;
     w->wait(2);
     data_02132208.f10 = 0;
-    func_020a1b3c(1);
+    Bg_ConfigureSubLayout(1);
     MenuGraphics_ResetSubDisplay();
     MI_CpuFill8(data_021323d8, 0, 0x24);
     I(data_021323d8, 0x18) = -1;

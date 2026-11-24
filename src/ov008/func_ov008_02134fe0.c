@@ -70,7 +70,7 @@ extern void func_ov008_0213429c(W *w);
 extern u32 SaveData_GetFlag(u32 a);
 extern void MenuTransition_Start(u32 a, Obj *o);
 extern void func_ov008_02137b08(u32 a);
-extern void func_02107098(Obj *o, u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void MenuText_ShowModalMessage(Obj *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
 extern u32 func_020b204c(void *p);
 extern void UiObj_RequestDestroy(void *p);
@@ -81,18 +81,18 @@ extern void func_0210cc20(u32 a);
 extern void func_0210ce48(void *p, u32 a);
 extern void func_0210ce64(void *p, u32 a);
 extern u32 func_02107120(void);
-extern void *func_0210ce04(u32 a, void *p);
+extern void *ItemSelect_CreateWindow(u32 a, void *p);
 extern void func_ov008_02134cfc(void *p);
 extern void func_0210cd6c(void *p, u32 a);
 extern u32 func_0210cc30(void *p);
 extern void func_ov008_02137bbc(s32 a);
-extern u32 func_0210cc4c(void *p, void *ev);
+extern u32 ItemSelect_TryConsumeResult(void *p, void *ev);
 extern void func_ov008_021349ac(void **p, Obj *o);
 extern u32 func_ov008_02134f90(Obj *o, void *h);
 extern void func_ov008_021348c4(void);
 extern u32 func_ov008_021376b4(u32 a);
 extern void func_ov008_02137bdc(void *p, u32 a);
-extern u32 func_02106fdc(u32 a, u32 b, u32 c, u32 d);
+extern u32 MenuText_OpenMessageWindow(u32 a, u32 b, u32 c, u32 d);
 extern u32 func_ov008_02134c9c(Obj *o, u32 h);
 extern u32 Obj_GetStateById(u32 h);
 extern void Obj_DestroyById(u32 *h);
@@ -108,7 +108,7 @@ extern void Text_SetPrimaryArgument(u32 a);
 extern void Sound_PlayMenuExtEffect(u32 a);
 extern void func_020535b4(u32 h, u32 a, u32 b);
 extern void func_02053e10(u32 h, u32 a);
-extern V *func_02107ac4(void);
+extern V *ItemMenu_CreateHelpPanel(void);
 extern V2 *func_02108430(void);
 extern void UiObj_ShowTree(void *p);
 extern u32 func_02101b84(void);
@@ -206,7 +206,7 @@ e2:
     }
     if (SaveData_GetFlag(0x45) == 0) {
         o->cb(10);
-        func_02107098(o, ((W *)a)->w88, 0xc362, 1, 0, 0);
+        MenuText_ShowModalMessage(o, ((W *)a)->w88, 0xc362, 1, 0, 0);
         o->cb(10);
     }
     UiObj_SetHitTestEnabled(((W *)a)->w88, 1);
@@ -251,7 +251,7 @@ c6:
     if (i < 8) goto b6;
     *(u16 *)buf = gShop->groups18b6[0];
     *(u16 *)(buf + 2) = 0;
-    a = func_0210ce04(func_02107120(), buf);
+    a = ItemSelect_CreateWindow(func_02107120(), buf);
     func_ov008_02134cfc(a);
     func_0210cd6c(a, 0);
     if (p40 == 0) {
@@ -266,7 +266,7 @@ c7:
     func_ov008_02137bbc(gShop->group18b5);
     if (SaveData_GetFlag(0x45) == 0) {
         o->cb(10);
-        func_02107098(o, 0, 0xc363, 1, 0, 0);
+        MenuText_ShowModalMessage(o, 0, 0xc363, 1, 0, 0);
         o->cb(10);
     }
     func_0210cd6c(a, 1);
@@ -276,7 +276,7 @@ mainloop:
         goto restart;
     }
     r10 = 0;
-    if (func_0210cc4c(a, &ev) != 0) {
+    if (ItemSelect_TryConsumeResult(a, &ev) != 0) {
         switch (ev.type) {
         case 1:
             func_ov008_02137bdc(a, *(u16 *)(G + 0x1700 + 0x1a + gShop->selected18b4 * 2));
@@ -284,7 +284,7 @@ mainloop:
                 sp08 = r10;
                 func_0210cd6c(a, r10);
                 o->cb(0x1e);
-                func_02107098(o, r10, 0xc365, 1, r10, r10);
+                MenuText_ShowModalMessage(o, r10, 0xc365, 1, r10, r10);
                 o->cb(10);
                 func_0210cd6c(a, 1);
             }
@@ -297,7 +297,7 @@ mainloop:
                 break;
             }
             func_0210cd6c(a, 0);
-            h34 = func_02106fdc(0xc364, 1, 0, 0);
+            h34 = MenuText_OpenMessageWindow(0xc364, 1, 0, 0);
             if (func_ov008_02134c9c(o, h34) != 0) {
                 gShop->state = 0;
             }
@@ -374,7 +374,7 @@ c16:
     if (sp0c != 0) {
         func_0210cd6c(a, 0);
         o->cb(10);
-        h30 = func_02106fdc(0xc35d, 1, 0, 0);
+        h30 = MenuText_OpenMessageWindow(0xc35d, 1, 0, 0);
         i = func_ov008_02134c9c(o, h30);
         goto c9;
 b9:
@@ -410,7 +410,7 @@ c10:
         if (func_0204bb00(gShop->pending18ba, 0) == 0) goto b10;
         Text_SetPrimaryArgument(gShop->pending18ba);
         Sound_PlayMenuExtEffect(0);
-        h2c = func_02106fdc(0xc35e, 0, -1, 0);
+        h2c = MenuText_OpenMessageWindow(0xc35e, 0, -1, 0);
         func_020535b4(h2c, 0, -0x20);
         func_02053e10(h2c, 1);
         goto c11;
@@ -418,7 +418,7 @@ b11:
         o->cb(1);
 c11:
         if (Obj_GetStateById(h2c) != 2) goto b11;
-        b = func_02107ac4();
+        b = ItemMenu_CreateHelpPanel();
         ((V *)b)->f84_0 = 1;
         ((V *)b)->hcc = gShop->pending18ba;
         v2 = func_02108430();

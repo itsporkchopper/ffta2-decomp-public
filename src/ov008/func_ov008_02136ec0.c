@@ -55,28 +55,28 @@ extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern u32 func_020f151c(u32);
-extern u32 func_02106e44(u32);
-extern u32 func_02106eec(u32);
-extern void func_02107098(void *, void *, u32, u32, u32, u32);
+extern u32 ItemMenu_CanSellItem(u32);
+extern u32 ItemMenu_GetSellPrice(u32);
+extern void MenuText_ShowModalMessage(void *, void *, u32, u32, u32, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void Sound_PlayMenuExtEffect(u32);
 extern void UiObj_SetHitTestEnabled(void *, u32);
-extern u32 func_02106fdc(u32, u32, u32, u32);
+extern u32 MenuText_OpenMessageWindow(u32, u32, u32, u32);
 extern void *func_ov008_02134c9c(void *, u32);
 extern u32 Obj_GetStateById(u32);
 extern void Obj_DestroyById(u32 *);
-extern void func_02108d50(u32, s32);
+extern void ItemMenu_OpenQuantitySelector(u32, s32);
 extern void func_020e0c78(u32, u32);
-extern void func_021088c4(u32, u32, void *, void *, void *, void *, u32);
-extern u32 func_02108d98(void);
-extern u32 func_02108df4(void);
+extern void ItemMenu_DismissPanels(u32, u32, void *, void *, void *, void *, u32);
+extern u32 ItemMenu_PollQuantitySelectorOpen(void);
+extern u32 ItemMenu_PollQuantitySelectorClosed(void);
 extern u32 UiTextPanel_GetTouchStateById(u32);
-extern u32 func_02108e2c(void);
-extern void func_02108dd4(void);
+extern u32 ItemMenu_GetQuantityTouchRegion(void);
+extern void ItemMenu_RequestQuantitySelectorClose(void);
 extern void func_020e63cc(s32);
 extern u32 func_020e6448(void);
 extern void func_020f1358(u32, s32);
-extern void func_02108e6c(u32);
+extern void ItemMenu_SetQuantity(u32);
 extern void func_020e639c(void);
 extern u32 func_020b204c(void *);
 extern void func_ov008_02135ca8(void);
@@ -172,8 +172,8 @@ lc1:
             if ((m & 1) && gShop.p->f19c != 0) {
                 v = gShop.p->arr[gShop.p->f19d];
                 func_020f151c(v);
-                if (func_02106e44(v) == 0) {
-                    func_02107098(o, b->x88, 0xc35a, 1, 0xb, 0);
+                if (ItemMenu_CanSellItem(v) == 0) {
+                    MenuText_ShowModalMessage(o, b->x88, 0xc35a, 1, 0xb, 0);
                     break;
                 }
                 Sound_PlayMenuEffect(1);
@@ -182,7 +182,7 @@ lc1:
                     if (gShop.p->bits[q >> 3] & (1 << (q & 7))) {
                         void *r;
                         UiObj_SetHitTestEnabled(b->x88, 0);
-                        h = func_02106fdc(0xc367, 1, 0, 0);
+                        h = MenuText_OpenMessageWindow(0xc367, 1, 0, 0);
                         r = func_ov008_02134c9c(o, h);
                         k = 1;
                         goto lc2;
@@ -199,14 +199,14 @@ lc1:
                 }
                 gShop.p->mode = 2;
                 UiObj_SetHitTestEnabled(b->x88, 0);
-                func_02108d50(v, calc2(b->x88) - calc1(b->x88));
+                ItemMenu_OpenQuantitySelector(v, calc2(b->x88) - calc1(b->x88));
                 gShop.p->f19f = 1;
                 break;
             }
             if (m & 2) {
                 func_020e0c78(0x4a, 1);
                 Sound_PlayMenuEffect(4);
-                func_021088c4(0, 1, o, a, b, c, 0);
+                ItemMenu_DismissPanels(0, 1, o, a, b, c, 0);
                 goto done;
             }
             if (t != -1) {
@@ -221,12 +221,12 @@ lc1:
             }
             break;
         case 2:
-            if (func_02108d98() != 0) {
+            if (ItemMenu_PollQuantitySelectorOpen() != 0) {
                 gShop.p->mode = 1;
             }
             break;
         case 3:
-            if (func_02108df4() != 0) {
+            if (ItemMenu_PollQuantitySelectorClosed() != 0) {
                 UiObj_SetHitTestEnabled(b->x88, 1);
                 gShop.p->mode = 0;
             }
@@ -235,15 +235,15 @@ lc1:
             u32 cnt;
             Q *q = ((volatile G *)&gShop)->p;
             v = q->arr[q->f19d];
-            cnt = func_02106eec(v);
+            cnt = ItemMenu_GetSellPrice(v);
             if (k & 2) {
                 if (UiTextPanel_GetTouchStateById(0x4a) == 3) {
                     m = 2;
-                } else if (func_02108e2c() == 0) {
+                } else if (ItemMenu_GetQuantityTouchRegion() == 0) {
                     m = 1;
                 }
             } else if (k & 0xc) {
-                w = func_02108e2c();
+                w = ItemMenu_GetQuantityTouchRegion();
                 if (w != 0 && w != -1) {
                     if (w == 2) {
                         n = 0x80;
@@ -261,7 +261,7 @@ lc1:
             if (m & 1) {
                 s32 d;
                 gShop.p->mode = 3;
-                func_02108dd4();
+                ItemMenu_RequestQuantitySelectorClose();
                 d = -gShop.p->f19f;
                 Sound_PlayMenuEffect(1);
                 func_020e63cc(cnt * -d);
@@ -274,7 +274,7 @@ lc1:
                 func_020f1358(v, (s8)d);
                 func_ov008_02136d20(b, gShop.p->f19e);
             } else if (m & 2) {
-                func_02108dd4();
+                ItemMenu_RequestQuantitySelectorClose();
                 gShop.p->mode = 3;
                 Sound_PlayMenuEffect(4);
             } else {
@@ -326,7 +326,7 @@ lc1:
                         ch = 0;
                     }
                 }
-                func_02108e6c(gShop.p->f19f);
+                ItemMenu_SetQuantity(gShop.p->f19f);
                 if (ch != 0) {
                     Sound_PlayMenuExtEffect(1);
                 }

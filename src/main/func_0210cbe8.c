@@ -5,5 +5,5 @@ typedef struct {
     u8 pad2[0x3fc - 0x84];
     void *p3fc;
 } O;
-extern void func_0210bd98(void *p, s32 a);
-void func_0210cbe8(O *o, s32 a){ if (o == 0) return; o->f5 = (a == 0); func_0210bd98(o->p3fc, a);}
+extern void ItemSelect_SetListInputEnabled(void *p, s32 a);
+void func_0210cbe8(O *o, s32 a){ if (o == 0) return; o->f5 = (a == 0); ItemSelect_SetListInputEnabled(o->p3fc, a);}

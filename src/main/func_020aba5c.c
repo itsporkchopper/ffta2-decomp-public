@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x14]; s32 f14; u8 pad2[0x14]; s32 f2c; u8 pad3[0x20]; v
 extern S data_02130174;
 extern void *data_0213050c;
 extern void ItemInfo_StopItemView(void);
-extern void func_020a1b3c(s32);
+extern void Bg_ConfigureSubLayout(s32);
 extern void *ResourceHeap_Alloc(s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void Mem_FreeThunk(void *);
@@ -15,7 +15,7 @@ void func_020aba5c(void) {
     S *s;
     void **pp;
     ItemInfo_StopItemView();
-    func_020a1b3c(0);
+    Bg_ConfigureSubLayout(0);
     data_02130174.f14 = 11;
     data_02130174.f2c = 0;
     q = ResourceHeap_Alloc(4, 0x579c);

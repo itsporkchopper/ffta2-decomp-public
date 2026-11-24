@@ -41,7 +41,7 @@ extern s32 GraphicsHeap_GetUsedSizeById(s32);
 extern void SndPlayer_FadeOutAndStop(u32, s32);
 extern void func_020f8cc4(S *);
 extern void GX_SetGraphicsMode(s32, s32, s32);
-extern void func_020a1b3c(s32);
+extern void Bg_ConfigureSubLayout(s32);
 extern void func_020883e4(s32, s32);
 extern void func_02090e90(void);
 extern void Map_SetViewPosition(s32, s32);
@@ -185,7 +185,7 @@ void func_020f8edc(S *self)
         *r = *r & ~0x8000;
     }
     GX_SetGraphicsMode(1, 5, 1);
-    func_020a1b3c(0);
+    Bg_ConfigureSubLayout(0);
     func_020883e4(2, 1);
     func_020883e4(3, 1);
     func_02090e90();

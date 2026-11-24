@@ -15,7 +15,7 @@ typedef struct {
 } T;
 
 extern G data_02132410;
-extern s32 func_02108524(u16 *buf, u32 i);
+extern s32 ItemMenu_BuildItemList(u16 *buf, u32 i);
 extern void func_020efae0(u32 a, T *t, u32 b, u32 *res);
 
 u32 func_0210a768(u32 a, u8 b)
@@ -33,7 +33,7 @@ u32 func_0210a768(u32 a, u8 b)
     data_02132410.f10 = b;
     goto cond1;
 body1:
-    n = func_02108524(buf, i & 0xff);
+    n = ItemMenu_BuildItemList(buf, i & 0xff);
     j = 0;
     goto cond2;
 body2:

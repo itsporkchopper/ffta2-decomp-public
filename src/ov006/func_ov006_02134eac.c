@@ -54,7 +54,7 @@ extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u16 *Scene_GetPreviousState(void);
 extern void func_020210b4(s32);
-extern void func_020a1b3c(s32);
+extern void Bg_ConfigureSubLayout(s32);
 extern void GraphicsHeap_Init(s32);
 extern void func_020838e4(s32);
 extern void func_02026454(void);
@@ -140,7 +140,7 @@ w0:
         if (xx != 2 && xx != 6) data_ov006_02136100 = 6;
     }
     func_020210b4(8);
-    if (data_ov006_02136100 == 2) func_020a1b3c(3);
+    if (data_ov006_02136100 == 2) Bg_ConfigureSubLayout(3);
     GraphicsHeap_Init(6);
     func_020838e4(6);
     func_02026454();

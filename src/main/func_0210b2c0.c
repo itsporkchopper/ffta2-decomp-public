@@ -82,7 +82,7 @@ extern void UiElement_SetVisibleWithChildren(void *e, s32 v);
 extern void HitRects_Init(void *p);
 extern void UiImage_SetTextureRectIndex(void *e, u32 v);
 extern void HitRects_Add(void *p, void *r, s32 n);
-extern void func_0210b1d8(void *o, u32 v);
+extern void ItemSelect_SetCategorySelection(void *o, u32 v);
 extern void func_020b2574(void *o, void *p);
 extern void UiObj_ShowTree(void *o);
 extern void HitRects_Register(void *p);
@@ -158,7 +158,7 @@ b2:
         }
 c2:
         if (i < o->b1ca) goto b2;
-        func_0210b1d8(o, (u8)a->f4->h2);
+        ItemSelect_SetCategorySelection(o, (u8)a->f4->h2);
         if (o->b1ca == 1) {
             UiElement_FindById(o->f24, 8)->f8 &= ~0x400000;
             UiElement_FindById(o->f24, 9)->f8 &= ~0x400000;

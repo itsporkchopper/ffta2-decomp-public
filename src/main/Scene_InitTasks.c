@@ -9,7 +9,7 @@ extern void func_021146e4(void);
 extern void func_020cab40(void);
 extern void func_020e883c(void);
 extern void func_020f64b0(void);
-extern void func_0210cf24(void);
+extern void SaveMenu_RunScene(void);
 extern void func_021129c8(void);
 extern void Scene_UpdateTask(void);
 extern void func_0201f1e4(void);
@@ -31,7 +31,7 @@ void Scene_InitTasks(void)
     Scene_RegisterTask(4, func_020cab40, 0x2000);
     Scene_RegisterTask(5, func_020e883c, 0x2000);
     Scene_RegisterTask(6, func_020f64b0, 0x2000);
-    Scene_RegisterTask(8, func_0210cf24, 0x2000);
+    Scene_RegisterTask(8, SaveMenu_RunScene, 0x2000);
     Scene_RegisterTask(9, func_021129c8, 0x2000);
     func_0201e4dc();
     Task_Create(0, Scene_UpdateTask, 0, 1);

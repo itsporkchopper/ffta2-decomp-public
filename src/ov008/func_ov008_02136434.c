@@ -27,11 +27,11 @@ typedef struct { u8 pad[5]; u8 b5; } Q;
 extern G gShop;
 extern void UiElement_SetVisibleWithChildren(u32 h, u32 v);
 extern void UiText_SetMessage(W *w, u32 a, u32 b);
-extern u32 func_02106e44(u32 a);
+extern u32 ItemMenu_CanSellItem(u32 a);
 extern u32 UiColor_Get(u32 a);
 extern void func_020b0460(W *w, u32 a);
 extern u32 func_020f151c(u32 a);
-extern u32 func_02106eec(u32 a);
+extern u32 ItemMenu_GetSellPrice(u32 a);
 extern void UiNumber_SetValue(u32 h, u32 a, u32 b);
 extern Q *func_020cb444(u32 a);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(u32 a, u32 b);
@@ -74,7 +74,7 @@ u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
         UiElement_SetVisibleWithChildren(o->h98, 0);
     }
     UiText_SetMessage(o->wac, (u16)(v + 0x2af8), 0);
-    if (func_02106e44(v) != 0) {
+    if (ItemMenu_CanSellItem(v) != 0) {
         o->wac->f &= ~0x8000000;
         func_020b0460(o->wac, UiColor_Get(0));
     } else {
@@ -82,7 +82,7 @@ u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
         func_020b0460(o->wac, UiColor_Get(0));
     }
     t = (u8)func_020f151c(v);
-    u = func_02106eec(v);
+    u = ItemMenu_GetSellPrice(v);
     UiElement_SetVisibleWithChildren(o->hc4, 0);
     UiElement_SetVisibleWithChildren(o->ha8, 1);
     UiElement_SetVisibleWithChildren(o->ha4, 1);

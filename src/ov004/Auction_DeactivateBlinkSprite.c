@@ -1,6 +1,6 @@
 #include "types.h"
 
-void Auction_DeactivateBlinkSprite(u8 *p)
+void Auction_DeactivateBlinkSprite(u8 *blinkSprite)
 {
-    *p = 0;
+    *blinkSprite = 0;
 }

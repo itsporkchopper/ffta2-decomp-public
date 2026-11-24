@@ -23,7 +23,7 @@ extern void func_020880f0(s32, s32);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_02101304(void);
 extern void func_0210137c(void);
-extern void func_020a1b3c(s32);
+extern void Bg_ConfigureSubLayout(s32);
 extern void func_020ab9d0(void);
 extern void func_020ab9e0(void);
 extern void func_020aba4c(void);
@@ -91,7 +91,7 @@ c3:
         break;
     case 6:
         ItemInfo_StopItemView();
-        func_020a1b3c(2);
+        Bg_ConfigureSubLayout(2);
         func_0210137c();
         WAIT_Z(func_020ebcf8);
         break;
@@ -99,7 +99,7 @@ c3:
         ItemInfo_StopItemView();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
-        func_020a1b3c(4);
+        Bg_ConfigureSubLayout(4);
         func_02112884();
         WAIT_Z(ItemInfo_IsReady);
         break;
@@ -107,7 +107,7 @@ c3:
         func_021128b4();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
-        func_020a1b3c(4);
+        Bg_ConfigureSubLayout(4);
         ItemInfo_StartItemViewTask();
         WAIT_Z(ItemInfo_IsReady);
         break;
@@ -115,19 +115,19 @@ c3:
         func_021128b4();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
-        func_020a1b3c(2);
+        Bg_ConfigureSubLayout(2);
         func_0210137c();
         WAIT_Z(func_020ebcf8);
         break;
     case 10:
         func_02101304();
-        func_020a1b3c(4);
+        Bg_ConfigureSubLayout(4);
         Shop_OpenSelectedPreview();
         WAIT_Z(Shop_IsPreviewReady);
         break;
     case 11:
         func_ov008_02138cc0();
-        func_020a1b3c(2);
+        Bg_ConfigureSubLayout(2);
         func_0210137c();
         WAIT_Z(func_020ebcf8);
         break;
@@ -147,7 +147,7 @@ c3:
         func_021128b4();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
-        func_020a1b3c(4);
+        Bg_ConfigureSubLayout(4);
         Shop_OpenSelectedPreview();
         WAIT_Z(Shop_IsPreviewReady);
         break;
@@ -155,7 +155,7 @@ c3:
         ItemInfo_StopUnitView();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
-        func_020a1b3c(4);
+        Bg_ConfigureSubLayout(4);
         func_02112884();
         WAIT_Z(ItemInfo_IsReady);
         break;
@@ -163,7 +163,7 @@ c3:
         func_021128b4();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
-        func_020a1b3c(4);
+        Bg_ConfigureSubLayout(4);
         ItemInfo_StartUnitViewTask();
         WAIT_Z(ItemInfo_IsReady);
         break;
@@ -171,7 +171,7 @@ c3:
         ItemInfo_StopUnitView();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
-        func_020a1b3c(4);
+        Bg_ConfigureSubLayout(4);
         ItemInfo_StartItemViewTask();
         WAIT_Z(ItemInfo_IsReady);
         break;
@@ -179,7 +179,7 @@ c3:
         ItemInfo_StopItemView();
         WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
-        func_020a1b3c(4);
+        Bg_ConfigureSubLayout(4);
         ItemInfo_StartUnitViewTask();
         WAIT_Z(ItemInfo_IsReady);
         break;

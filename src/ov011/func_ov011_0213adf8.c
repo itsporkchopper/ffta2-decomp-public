@@ -13,7 +13,7 @@ typedef struct {
     void *p50;
 } Grp;
 
-extern void func_0210ad1c(void *, void *, s32, void *, s32);
+extern void ItemMenu_FormatItemHelp(void *, void *, s32, void *, s32);
 
 void func_ov011_0213adf8(u8 *self, s32 flag) {
     Grp *g = *(Grp **)(self + 0x218);
@@ -34,6 +34,6 @@ body:
 cond:
     if (i < 4) goto body;
     if (flag != 0) {
-        func_0210ad1c(g->p50, g, flag, &g->w10, 0x3e);
+        ItemMenu_FormatItemHelp(g->p50, g, flag, &g->w10, 0x3e);
     }
 }
