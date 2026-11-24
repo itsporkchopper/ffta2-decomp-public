@@ -1593,3 +1593,123 @@ func	func_0203dc10	SpriteAnim_InvalidatePaletteUploads	fix	Invalidates all four 
 func	func_0205a4c4	UnitActor_IsWaitingForTask	fix	Tests whether the actor command head is the task-wait marker emitted after asynchronous task commands.
 func	func_0205e924	UnitActor_BindPaletteOverrideThunk	fix	The original twelve-byte entry is a literal-load and branch thunk to the palette-override binder with registers preserved.
 func	func_0205deb0	UnitActor_ResetPaletteBuffer	fix	Resets the working palette from its source, applying the verified full desaturation path for palette mode one.
+data	data_021193e0	gFsOverlayDefaultDigestKey	fix	Whole 64-byte fsi_def_digest_key initializer matches ROM; configured pointer/length and FSi_CompareDigest establish overlay HMAC-key use.
+func	func_0200e238	PMi_SendSleepStart	keep	Primary two-u16 sleep handshake matches lock, PM sync, LCD-off and two-word trigger/key packet.
+func	func_0200e4e0	PM_ForceToPowerOffAsync	keep	Primary callback/argument power-off wrapper matches LCD/backlight recovery and utility command 14.
+func	func_0200e63c	PM_GoSleepMode	keep	Primary trigger/logic/keyPattern sleep routine matches IRQ/display save, trigger filtering, halt and restoration.
+func	func_0200e86c	PMi_SetLCDPower	keep	Primary four-argument LCD switch matches frame guard, synchronous/asynchronous LED and amplifier control.
+func	func_0200e940	PM_SetLCDPower	keep	One-argument public LCD wrapper normalizes power then delegates with LED_NONE, false skip and true sync.
+func	func_0200e960	PM_GetLCDPower	keep	No-argument LCD query returns POWCNT LCD bit as the primary power enum.
+func	func_0200334c	GX_Init	keep	Primary GX initializer matches power setup, VRAM lock initialization, register clears and affine identity.
+func	func_02003498	GX_HBlankIntr	keep	Primary enable argument updates DISPSTAT HBlank IRQ bit and returns its previous mask.
+func	func_020034cc	GX_VBlankIntr	keep	Primary enable argument updates DISPSTAT VBlank IRQ bit and returns its previous mask.
+func	func_02003500	GX_DispOff	keep	Primary no-argument display-off saves display mode and clears display mode bits.
+func	func_0200353c	GX_DispOn	keep	Primary no-argument display-on restores saved mode or graphics display mode.
+func	func_02003608	GXx_SetMasterBrightness_	keep	Primary register-pointer and signed-brightness helper writes positive or negative brightness mode and magnitude.
+func	func_02003748	GX_SetBankForBG	keep	Primary BG bank selector matches BG ownership field, bank register switch and LCDC restoration.
+func	func_020039d8	GX_SetBankForOBJ	keep	Primary OBJ bank selector matches OBJ ownership field, bank register switch and LCDC restoration.
+func	func_02003f94	GX_SetBankForClearImage	keep	Primary clear-image selector matches clrImg field, texture slots 2/3, DISP3DCNT clear-image bit and LCDC restoration.
+func	func_0200996c	MI_UncompressRL8	keep	Registered assembly matches primary src/dest RL8 decoder including SWPB byte writes and literal/run lengths.
+func	func_0201b1fc	NNS_SndInit	keep	Primary no-argument NNS sound initializer matches one-time setup, resource/player/capture init and sleep callbacks.
+func	func_0201b284	NNS_SndMain	keep	Primary sound main loop matches player/capture/stream updates and nonblocking command flush.
+func	func_0201b2b4	NNS_SndSetMasterVolume	keep	Literal-load/BX wrapper forwards incoming r0 unchanged to SND_SetMasterVolume, matching primary volume argument.
+func	func_0201b304	NNS_SndUnlockChannel	keep	Primary channel-mask release sends SND_UnlockChannel then clears the corresponding allocation bits.
+func	func_0201b334	NNS_SndUnlockCapture	keep	Primary capture-mask release clears capture allocation bits.
+func	func_0201b350	NNS_SndFreeAlarm	keep	Primary alarm-number release clears the corresponding allocation bitmap bit.
+func	func_0201b370	NNSi_SndInitResourceMgr	keep	Primary no-argument resource initializer clears channel, capture and alarm bitmaps.
+func	func_0201b38c	NNS_SndPlayerSetPlayableSeqCount	keep	Primary player/count setter stores playable sequence limit at player-record offset 24.
+func	func_0201b3ac	NNS_SndPlayerSetAllocatableChannel	keep	Primary player/channel-mask setter stores allocatable channel bits at offset 28.
+func	func_0201b3c4	NNS_SndPlayerCreateHeap	keep	Primary player/heap/size API allocates callback record, creates sound heap and appends it to player heap list.
+func	func_0201b458	NNS_SndPlayerStopSeq	keep	Primary handle/fadeFrames API tail-delegates its sequence player to the internal stop routine.
+func	func_0201b468	NNS_SndPlayerStopSeqByPlayerNo	keep	Primary player-number/fadeFrames API scans all 16 sequence players and stops active sequences owned by that player.
+func	func_0201b4c4	NNS_SndHandleInit	keep	Primary handle initializer clears its sequence-player pointer.
+func	func_0201b4d0	NNS_SndHandleReleaseSeq	keep	Primary handle release clears both handle-to-player and player-to-handle links.
+func	func_0201b4f0	NNS_SndPlayerSetVolume	keep	Primary handle/volume setter writes sequence-player extVolume byte at offset 65.
+func	func_0201b504	NNS_SndPlayerSetInitialVolume	keep	Primary handle/volume setter writes sequence-player initVolume byte at offset 64.
+func	func_0201b518	NNS_SndPlayerSetChannelPriority	keep	Primary handle/priority API sends SND_SetPlayerChannelPriority for the handle player number.
+func	func_0201b538	NNS_SndPlayerSetSeqNo	keep	Primary handle/seqNo setter selects sequence type and stores the sequence number.
+func	func_0201b55c	NNS_SndPlayerSetSeqArcNo	keep	Primary handle/archive/index setter selects archive type and stores both identifiers.
+func	func_0201b588	NNSi_SndPlayerInit	keep	Primary initializer matches 16 sequence players, 32 player records and global free/priority lists.
+func	func_0201b63c	NNSi_SndPlayerMain	keep	Primary main update matches driver status, command readiness, fader/volume calculation and completed-player release.
+func	func_0201b7a0	NNSi_SndPlayerAllocSeqPlayer	keep	Primary handle/playerNo/priority allocator matches playable-limit eviction, sequence-slot allocation and list/handle linkage.
+func	func_0201b844	NNSi_SndPlayerStartSeq	keep	Primary seqPlayer/base/offset/bank prepare routine matches state writes; assembly preserves incoming r1-r3 into SND_PrepareSeq.
+func	func_0201b894	NNSi_SndPlayerStopSeq	keep	Primary seqPlayer/fadeFrames stop routine matches immediate stop versus bounded-priority volume fade.
+func	func_0201b934	NnsSeqPlayer_InitState	fix	Descriptive alias for primary static InitPlayer; initializes fader, playback flags, sequence type and volume state.
+func	func_0201b97c	NnsSeqPlayer_InsertPlayerList	fix	Descriptive alias for primary static InsertPlayerList; inserts ascending priority into owning player list.
+func	func_0201b9cc	NnsSeqPlayer_InsertPriorityList	fix	Descriptive alias for primary static InsertPrioList; inserts ascending priority into global sequence priority list.
+func	func_0201ba20	NnsSeqPlayer_ForceStopSequence	fix	Descriptive alias for primary static ForceStopSeq; mutes an already-fading sequence, stops its driver player and releases its state.
+func	func_0201ba58	NnsSeqPlayer_AllocateByPriority	fix	Descriptive alias for primary static AllocSeqPlayer; takes free slot or evicts lowest eligible priority sequence.
+func	func_0201bac0	NnsSeqPlayer_ReleaseState	fix	Descriptive alias for primary static ShutdownPlayer; unlinks active lists, returns heap, releases handle and frees slot.
+func	func_0201bb44	NnsSeqPlayer_DisposeHeap	fix	Descriptive alias for primary static PlayerHeapDisposeCallback; detaches disposed heap from active player or owner heap list.
+func	func_0201bb94	NnsSeqPlayer_SetPriority	fix	Descriptive alias for primary static SetPlayerPriority; reorders player and priority lists around priority update.
+func	func_0201d578	NNSi_SndFaderInit	keep	Primary fader initializer clears origin, target, counter and frame.
+func	func_0201d590	NNSi_SndFaderSet	keep	Primary fader/target/frame setter captures current value then installs target/frame and resets counter.
+func	func_0201d5b8	NNSi_SndFaderGet	keep	Primary fader getter returns target after completion or signed linear interpolation before completion.
+func	func_0201d5ec	NNSi_SndFaderUpdate	keep	Primary fader update increments counter only while below frame count.
+func	func_0201d604	NNSi_SndFaderIsFinished	keep	Primary fader completion query compares counter against frame count.
+func	func_0201bd9c	NNSi_SndCaptureInit	keep	Primary capture initializer clears thread-created and capture-active flags.
+func	func_0201bdb4	NNSi_SndCaptureMain	keep	Primary capture update handles reverb fader completion and changes channel volume only when needed.
+func	func_0201bf2c	NNSi_SndCaptureBeginSleep	keep	Primary capture sleep entry stops active timers, flushes commands and waits for their tag.
+func	func_0201bf8c	NNSi_SndCaptureEndSleep	keep	Primary capture wake routine clears current buffer, zeroes/flushes both buffers and restarts timers.
+func	func_0201b2c0	NnsSound_BeginSleep	fix	Descriptive alias for primary static BeginSleep callback; suspends capture, stops timers, flushes and waits for command processing.
+func	func_0201b2f8	NnsSound_EndSleep	fix	Descriptive alias for primary static EndSleep callback; registered in post-sleep list and tail-delegates capture wake handling.
+func	func_0205da24	UnitActor_GetWorldPosition	fix	Copies the actor world X, height and Z fields whose tile and projected positions are read by established actor APIs.
+func	func_0205d928	UnitActor_CopyRenderInstance	fix	Copies the actor embedded eighty-four-byte sprite instance to the output and resets its list and ownership links.
+func	func_0206df80	UnitActor_CopyRenderInstanceByUnit	fix	Finds the unit actor and copies its embedded render instance through the verified instance-copy helper.
+func	func_0206d78c	UnitActor_GetRenderInstanceByUnit	fix	Returns the actor embedded sprite instance, or null when the supplied unit has no actor.
+func	func_0205d96c	UnitActor_GetEffectiveRenderPosition	fix	Reads projected position from the optional instance position source, falling back to the actor embedded instance.
+func	func_0205d870	UnitActor_SetPositionSource	fix	Sets the optional sprite-instance source used by the existing effective tile and render position getters.
+func	func_0206df54	UnitActor_SetPositionSourceByUnit	fix	Finds the unit actor and sets its optional instance position source through the same setter.
+func	func_02059654	UnitActor_IsVisible	fix	Reads the exact actor visibility bit written by UnitActor_SetVisible and tested by the renderer.
+func	func_0206d828	UnitActor_IsVisibleByUnit	fix	Finds the unit actor and returns its established visibility predicate, returning false for a missing actor.
+func	func_0206dfec	UnitActor_SetDepthOffsetByUnit	fix	Writes the instance depth offset that the sprite layer renderer adds to its Z translation.
+func	func_0209e0b8	EventScript_OpSetUnitDepthOffset	fix	The registered command resolves its unit and writes the decoded signed byte as that actor render depth offset.
+func	func_0205e950	UnitActor_NextRandomU16	fix	Advances the actor-owned linear congruential state initialized by its constructor and returns the upper sixteen bits.
+func	func_02057dcc	UnitActor_FindFree	fix	Finds an unused actor in the manager pool of eighteen records by testing the unit-key field cleared during release.
+func	func_020597e8	UnitActor_GetOrCreate	fix	Returns the existing actor for the incoming unit key or initializes a free actor record with its sprite, resources and initial animation.
+func	func_02059a0c	UnitActor_GetOrCreateDefault	fix	Invokes the actor lookup-or-create routine with default state-animation selection and the unit saved direction.
+func	func_0205cddc	UnitActor_Release	fix	Unlinks the actor, releases its animation resources, tasks and owned buffers, then clears its pool record.
+func	func_0205ef2c	UnitActor_ReleasePaletteBuffer	fix	Frees and clears the actor working palette buffer and resets the accompanying byte without freeing its source palette.
+func	func_02040640	SpriteAnim_AttachInstance	fix	Appends the incoming sprite instance to the animation instance list, with the live r1 argument proved by original ARM code.
+func	func_02040658	SpriteAnim_DetachInstance	fix	Removes the incoming sprite instance from the animation instance list, preserving its live r1 argument in the original ARM call.
+func	func_02040670	SpriteInstance_SetScale	fix	Writes the sprite instance X and Y scale fields consumed by the transformed layer renderer.
+func	func_0204067c	SpriteInstance_SetAlpha	fix	Caps the unsigned input alpha at thirty-one and stores it in the sprite instance renderer alpha field.
+func	func_0204068c	SpriteInstance_SetWorldPosition	fix	Stores the three world position components read by the verified instance projection update.
+func	func_0204069c	SpriteInstance_SetColor	fix	Writes the sprite instance packed color field supplied to the sprite quad renderer.
+func	func_020406a4	SpriteInstance_UpdateFlags	fix	Clears the supplied mask from sprite instance flags and ORs the supplied replacement bits.
+func	func_020406bc	SpriteInstance_InitForProjection	fix	Initializes a sprite instance with neutral visual properties and an invalid prior-position cache to force projection on its first update.
+func	func_0203fd2c	SpriteInstance_UpdateProjectedPosition	fix	Updates a sprite instance projected position from world coordinates, tracking its previous position and resource for cache reuse.
+func	func_0204000c	SpriteAnim_UpdateInstancePositions	fix	Walks every instance attached to the animation and invokes the established projected-position update.
+func	func_0204007c	SpriteAnim_DispatchPositionUpdate	fix	Invokes the custom animation position callback when present or the established default instance-position updater.
+func	func_0204037c	SpriteAnim_CompareProjectedDepth	fix	Compares animation instance projected depth for the draw sorter, retaining the original world-position tie adjustment.
+func	func_02048134	Color_GetWeightedGrayLevel	fix	Computes a weighted neutral gray level from RGB5 channels with the exact fixed-point coefficients, rounding expression and clamp.
+func	func_0204839c	Color_PulseTint	fix	Uses frame count and source gray level to phase a sine-based brightness pulse applied to the supplied tint color.
+func	func_02048528	Palette_PulseTint	fix	Applies the verified frame-driven pulse tint operation to every entry in the supplied palette span.
+func	func_020487c4	Palette_TintByGrayLevel	fix	Scales tint channels by the source weighted gray level and blends each palette color toward that colored-gray target.
+func	func_0205a620	Color_AddChannels	fix	Adds the supplied amounts to three color channels and clamps each through the established channel clamp.
+func	func_0205a5d4	Color_SubtractChannels	fix	Subtracts the supplied amounts from three color channels and clamps each through the established channel clamp.
+func	func_0205a57c	Color_MultiplyChannels	fix	Multiplies three color channels by the supplied channel factors, shifts by five and clamps each result.
+func	func_0205a508	Color_TintGrayChannels	fix	Converts the source channels to a neutral gray level and multiplies that level by the supplied tint channels.
+data	data_02119c98	gPaletteColorTransforms	fix	Four original callback pointers select add, subtract, multiply or gray-tint channel transforms for UnitActor_BlendPalette.
+func	func_0205e698	UnitActor_SetCachedAnimationLayerVisible	fix	Finds cached animation instances by resource and animation key and toggles the exact layer visibility gate read by the layer renderer.
+func	func_0205e754	UnitActor_SetAnimationLayerVisible	fix	Resolves the two animation resource variants and applies the established cached-layer visibility helper to both.
+func	func_02047600	Texture_GetWidthCode	fix	Maps the recognized texture widths to the width code placed in the renderer texture-image parameter, retaining the original unusual literal.
+func	func_020476b4	Texture_GetHeightCode	fix	Maps the recognized texture heights to the height code placed in the renderer texture-image parameter, retaining the original unusual literal.
+func	func_0203f6f0	Texture_GetWidthCodeThunk	fix	The original literal-load and branch thunk forwards width input and returned width code to the verified texture width helper.
+func	func_0203f6fc	Texture_GetHeightCodeThunk	fix	The original literal-load and branch thunk forwards height input and returned height code to the verified texture height helper.
+func	func_020da5b8	BattleScript_DispatchNative	fix	Dispatches the original one-hundred-fifteen battle-script native records and delegates unmatched IDs while preserving the actual result register.
+data	data_0211abe0	gBattleScriptNativeTable	fix	One hundred fifteen original ID and callback pairs are installed for the verified battle effect script programs and consumed by their native dispatcher.
+func	func_020d7e30	BattleScriptNative_SetUnitActorVisible	fix	The verified native-table callback decodes a unit key and boolean and invokes the existing actor visibility setter.
+func	func_020d7e74	BattleScriptNative_PlayUnitActorAnimation	fix	The verified native-table callback queues the decoded actor animation and facing and yields until the actor command queue is empty.
+func	func_020d7efc	BattleScriptNative_GetUnitActorAnimationAndDirection	fix	The verified native callback returns the selected actor animation ID and direction through two decoded output pointers.
+func	func_020d7f60	BattleScriptNative_SetUnitActorAnimationLooping	fix	The verified native callback resolves the unit actor and invokes the existing manager-aware animation looping setter.
+func	func_020d7fb8	BattleScriptNative_SetUnitActorAnimationPaused	fix	The verified native callback resolves the unit actor and invokes the existing manager-aware animation pause setter.
+func	func_020d8010	BattleScriptNative_SetUnitActorRotation	fix	The verified native callback decodes unit and rotation arguments and invokes the existing actor rotation setter.
+func	func_020d805c	BattleScriptNative_SetUnitActorScale	fix	The verified native callback converts two decoded float scales to fixed-point with original rounding and invokes the actor scale setter.
+func	func_020d8144	BattleScriptNative_SetUnitActorPivot	fix	The verified native callback decodes unit and two pivot components and invokes the existing actor pivot setter.
+func	func_020d81a4	BattleScriptNative_GetUnitActorDirection	fix	The verified native callback resolves the unit actor and writes its direction to the typed VM integer result.
+func	func_020d81e8	BattleScriptNative_SetUnitActorDirection	fix	The verified native callback applies the requested direction to the actor current animation, yielding until the operation succeeds.
+func	func_020d83f8	BattleScriptNative_GetDirectionDelta	fix	The verified native callback decodes a direction and writes its two signed tile-delta components to decoded output pointers.
+func	func_020d8518	BattleScriptNative_QueueUnitActorStateAnimation	fix	The verified native callback resolves the unit actor and queues the already established default state-animation operation.
+func	func_020d7cc4	BattleScriptNative_GetUnitActorAlpha	fix	The verified native callback reads the actor alpha field established by the existing alpha getter and setter and stores it in the VM result.
+func	func_020d7d08	BattleScriptNative_SetUnitActorAlpha	fix	The verified native callback decodes unit and alpha, resolves the actor and invokes its existing alpha setter.
