@@ -5,19 +5,19 @@ typedef struct N {
     struct N *prev;
 } N;
 
-N *List_Remove(N *a, N *b)
+N *List_Remove(N *head, N *node)
 {
-    N *p = b->prev;
-    if (a == b) {
-        a = a->next;
+    N *prev = node->prev;
+    if (head == node) {
+        head = head->next;
     }
-    if (p != 0) {
-        p->next = b->next;
+    if (prev != 0) {
+        prev->next = node->next;
     }
-    if (b->next != 0) {
-        b->next->prev = b->prev;
+    if (node->next != 0) {
+        node->next->prev = node->prev;
     }
-    b->next = 0;
-    b->prev = 0;
-    return a;
+    node->next = 0;
+    node->prev = 0;
+    return head;
 }

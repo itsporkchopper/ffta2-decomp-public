@@ -5,17 +5,17 @@ typedef struct N {
     struct N *prev;
 } N;
 
-N *List_Append(N *a, N *b)
+N *List_Append(N *head, N *node)
 {
-    N *t;
-    if (a == 0) {
-        return b;
+    N *tail;
+    if (head == 0) {
+        return node;
     }
-    t = a;
-    while (t->next != 0) {
-        t = t->next;
+    tail = head;
+    while (tail->next != 0) {
+        tail = tail->next;
     }
-    t->next = b;
-    b->prev = t;
-    return a;
+    tail->next = node;
+    node->prev = tail;
+    return head;
 }

@@ -1,14 +1,14 @@
 #include "types.h"
 
 typedef struct {
-    u32 a, b;
+    u32 baseAddress, heapHandle;
 } E;
 extern E gHeapTable[];
 
-E *Mem_GetHeapEntry(u32 n)
+E *Mem_GetHeapEntry(u32 heapId)
 {
-    if (n > 0x10) {
-        n = 0x10;
+    if (heapId > 0x10) {
+        heapId = 0x10;
     }
-    return &gHeapTable[n];
+    return &gHeapTable[heapId];
 }

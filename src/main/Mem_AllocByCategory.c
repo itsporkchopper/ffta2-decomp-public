@@ -4,36 +4,36 @@ extern s32 func_021143f0(s32 a, s32 b);
 extern s32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern s32 gAllocCategoryHeapIds[];
 extern s32 gAllocMode;
-static inline s32 ab(s32 k, s32 n)
+static inline s32 allocSignedFromHeap(s32 heapId, s32 signedSize)
 {
-    s32 f;
-    s32 m = n;
-    f = n < 0 ? 0 : (m = n, 1);
-    if (m < 0) m = -m;
-    return Mem_AllocFromHeap(k, m, 7, f);
+    s32 fromFront;
+    s32 size = signedSize;
+    fromFront = signedSize < 0 ? 0 : (size = signedSize, 1);
+    if (size < 0) size = -size;
+    return Mem_AllocFromHeap(heapId, size, 7, fromFront);
 }
-s32 Mem_AllocByCategory(s32 n, s32 i)
+s32 Mem_AllocByCategory(s32 signedSize, s32 category)
 {
-    s32 t = gAllocCategoryHeapIds[i];
-    if (t == 4) {
+    s32 heapId = gAllocCategoryHeapIds[category];
+    if (heapId == 4) {
         switch (gAllocMode) {
         case 1:
-            if (func_021013e4() == 3) return func_021143f0(1, n);
-            return func_021143f0(0, n);
+            if (func_021013e4() == 3) return func_021143f0(1, signedSize);
+            return func_021143f0(0, signedSize);
         case 2:
-            return func_021143f0(1, n);
+            return func_021143f0(1, signedSize);
         case 3:
-            return ab(6, n);
+            return allocSignedFromHeap(6, signedSize);
         case 4:
-            return func_021143f0(2, n);
+            return func_021143f0(2, signedSize);
         case 5:
-            return func_021143f0(3, n);
+            return func_021143f0(3, signedSize);
         case 6:
-            return ab(5, n);
+            return allocSignedFromHeap(5, signedSize);
         default:
             return 0;
         }
     } else {
-        return ab(t, n);
+        return allocSignedFromHeap(heapId, signedSize);
     }
 }

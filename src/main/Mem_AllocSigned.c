@@ -2,11 +2,11 @@
 
 extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
 
-s32 Mem_AllocSigned(s32 a, s32 n)
+s32 Mem_AllocSigned(s32 heapId, s32 signedSize)
 {
-    s32 f;
-    s32 m = n;
-    f = n < 0 ? 0 : (m = n, 1);
-    if (m < 0) m = -m;
-    return Mem_AllocFromHeap(a, m, 6, f);
+    s32 fromFront;
+    s32 size = signedSize;
+    fromFront = signedSize < 0 ? 0 : (size = signedSize, 1);
+    if (size < 0) size = -size;
+    return Mem_AllocFromHeap(heapId, size, 6, fromFront);
 }

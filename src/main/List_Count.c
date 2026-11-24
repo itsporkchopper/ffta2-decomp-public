@@ -4,12 +4,12 @@ typedef struct N {
     struct N *next;
 } N;
 
-s32 List_Count(N *n)
+s32 List_Count(N *node)
 {
-    s32 c = 0;
-    while (n != 0) {
-        n = n->next;
-        c++;
+    s32 count = 0;
+    while (node != 0) {
+        node = node->next;
+        count++;
     }
-    return c;
+    return count;
 }

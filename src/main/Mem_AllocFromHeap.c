@@ -1,23 +1,23 @@
 #include "types.h"
 
 typedef struct {
-    u32 a, b;
+    u32 baseAddress, heapHandle;
 } E;
 extern E *Mem_GetHeapEntry(u32 n);
 extern u32 func_0201aefc(u32 a, s32 b, s32 c);
 
-u32 Mem_AllocFromHeap(u32 a, s32 b, u32 c, s32 d)
+u32 Mem_AllocFromHeap(u32 heapId, s32 size, u32 unusedParameter, s32 fromFront)
 {
-    s32 k = 0x20;
-    E *e = Mem_GetHeapEntry(a);
-    if (e == 0 || b <= 0) {
+    s32 signedAlignment = 0x20;
+    E *heapEntry = Mem_GetHeapEntry(heapId);
+    if (heapEntry == 0 || size <= 0) {
         return 0;
     }
-    if (e->b == 0) {
+    if (heapEntry->heapHandle == 0) {
         return 0;
     }
-    if (d == 0) {
-        k = -0x20;
+    if (fromFront == 0) {
+        signedAlignment = -0x20;
     }
-    return func_0201aefc(e->b, b, k);
+    return func_0201aefc(heapEntry->heapHandle, size, signedAlignment);
 }

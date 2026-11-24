@@ -4,16 +4,16 @@ typedef struct N {
     struct N *next;
     struct N *prev;
     u32 f8;
-    u32 fc;
+    u32 key;
 } N;
 
-N *List_FindByKey(N *n, u32 v)
+N *List_FindByKey(N *node, u32 key)
 {
-    while (n != 0) {
-        if (n->fc == v) {
-            return n;
+    while (node != 0) {
+        if (node->key == key) {
+            return node;
         }
-        n = n->next;
+        node = node->next;
     }
     return 0;
 }

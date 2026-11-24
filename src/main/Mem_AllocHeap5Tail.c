@@ -23,10 +23,10 @@ extern S data_0212903c[];
 
 extern s32 Mem_AllocFromHeap(u32, s32, u32, u32);
 
-s32 Mem_AllocHeap5Tail(s32 a)
+s32 Mem_AllocHeap5Tail(s32 size)
 {
-    if (a < 0) {
-        a = -a;
+    if (size < 0) {
+        size = -size;
     }
-    return Mem_AllocFromHeap(5, a, 4, 0);
+    return Mem_AllocFromHeap(5, size, 4, 0);
 }

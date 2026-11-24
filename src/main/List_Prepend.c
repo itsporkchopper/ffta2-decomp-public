@@ -5,11 +5,11 @@ typedef struct N {
     struct N *prev;
 } N;
 
-N *List_Prepend(N *a, N *b)
+N *List_Prepend(N *head, N *node)
 {
-    if (a != 0) {
-        b->next = a;
-        a->prev = b;
+    if (head != 0) {
+        node->next = head;
+        head->prev = node;
     }
-    return b;
+    return node;
 }
