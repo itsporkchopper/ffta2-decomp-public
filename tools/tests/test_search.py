@@ -209,10 +209,10 @@ class ConstExternTests(unittest.TestCase):
 class DataSectionTests(unittest.TestCase):
     def test_section_of_real_symbols(self):
         self.assertEqual(search.data_section("data_02114774"), ".rodata")    # start of main's .rodata
-        self.assertEqual(search.data_section("data_ov004_0213e0c8"), ".bss")  # written by func_ov004_02133e24
+        self.assertEqual(search.data_section("gAuction"), ".bss")  # written by func_ov004_02133e24
         self.assertEqual(search.data_section("data_0211bd28"), ".data")       # a string CodeWarrior keeps in .data
         self.assertIsNone(search.data_section("no_such_symbol"))
 
     def test_data_written_by_another_function_is_not_const(self):
         s = search.Search.__new__(search.Search)
-        self.assertTrue(s._written_elsewhere("data_ov004_0213e0c8", "func_ov004_0213aad0"))
+        self.assertTrue(s._written_elsewhere("gAuction", "func_ov004_0213aad0"))

@@ -29,7 +29,9 @@ Integrator only, in its own worktree: a rename touches hundreds of files,
 so no agent branch may be open on them. Land with tools/land.sh (the
 SHA-1-gated build is the proof: names do not change code), then delete
 build/asm_ref in the main checkout so `match.py asm` regenerates it with
-the new names.
+the new names. Run `sh tools/selftest.sh` after applying (and read
+its exit status): a unit test that looks a renamed symbol up by its old
+name fails there, not in the build.
 """
 from __future__ import annotations
 import re

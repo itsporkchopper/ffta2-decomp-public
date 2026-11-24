@@ -771,9 +771,13 @@ def files_mentioning(name: str) -> list[Path]:
     global _MENTIONS
     if _MENTIONS is None:
         _MENTIONS = {}
+        # Data symbols by the config, not by prefix: renamed ones (gAuction)
+        # no longer start with data_.
+        data = {s.name for s in load_symbols().values() if s.kind != "function"}
         for f in sorted((ROOT / "src").rglob("*.c")):
-            for n in set(re.findall(r"\b(?:data_|abs_)\w+", f.read_text(errors="replace"))):
-                _MENTIONS.setdefault(n, []).append(f)
+            for n in set(re.findall(r"\b[A-Za-z_]\w*", f.read_text(errors="replace"))):
+                if n in data or n.startswith(("data_", "abs_")):
+                    _MENTIONS.setdefault(n, []).append(f)
     return _MENTIONS.get(name, [])
 
 
