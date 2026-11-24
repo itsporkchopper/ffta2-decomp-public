@@ -13,8 +13,8 @@ extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_02036744(void);
 extern void EfxSequenceResource_InitTable(void);
 extern void EfxTransformResource_InitTable(void);
-extern void func_0202f3bc(void);
-extern void func_0202bbbc(void);
+extern void EfxNodeResource_InitTable(void);
+extern void EfxElementResource_InitTable(void);
 
 A *Efx_CreateResourceGroup(A *prototype)
 {
@@ -46,8 +46,8 @@ A *Efx_CreateResourceGroup(A *prototype)
     data_02128b64 = (u8 *)group + 0x220;
     EfxTransformResource_InitTable();
     data_02128b84 = (u8 *)group + 0x224;
-    func_0202f3bc();
+    EfxNodeResource_InitTable();
     data_02128b74 = (u8 *)group + 0x228;
-    func_0202bbbc();
+    EfxElementResource_InitTable();
     return group;
 }

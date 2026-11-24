@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_02096a58(s32 c);
-extern s32 func_020ba268(u32 a, u32 b);
+extern s32 Battle_FindUnitAtTile(u32 a, u32 b);
 extern s32 func_020901dc(u32 a, u32 b);
 extern u32 func_02090298(u32 a, u32 b);
 
@@ -31,7 +31,7 @@ s32 func_0209698c(s32 c, u8 *a, u8 *b)
     if (lo == 0xff || hi == 0xff) {
         return 0;
     }
-    if (func_020ba268(lo, hi) != 0) {
+    if (Battle_FindUnitAtTile(lo, hi) != 0) {
         return 0;
     }
     if (func_020901dc(lo, hi) == 0) {

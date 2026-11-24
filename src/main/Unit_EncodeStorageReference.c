@@ -1,0 +1,47 @@
+#include "types.h"
+
+extern u32 Unit_GetProperty(void *u, u32 n);
+extern u8 *UnitRoster_GetArray(void);
+extern u8 *func_020bcaa4(void);
+extern u8 *func_020bcab8(void);
+
+static inline BOOL z6(void *unit)
+{
+    return Unit_GetProperty(unit, 6) == 0;
+}
+
+u32 Unit_EncodeStorageReference(u8 *unit)
+{
+    u8 *recordCursor;
+    s32 i;
+
+    if (z6(unit)) return 0;
+    recordCursor = UnitRoster_GetArray();
+    i = 0;
+    goto c1;
+b1:
+    if (unit == recordCursor) return (i + 1) << 16;
+    i++;
+    recordCursor += 0x11c;
+c1:
+    if (i < 0x18) goto b1;
+    recordCursor = func_020bcaa4();
+    i = 0;
+    goto c2;
+b2:
+    if (unit == recordCursor) return ((i + 1) << 16) | 0x1000000;
+    i++;
+    recordCursor += 0x11c;
+c2:
+    if (i < 0xc) goto b2;
+    recordCursor = func_020bcab8();
+    i = 0;
+    goto c3;
+b3:
+    if (unit == recordCursor) return ((i + 1) << 16) | 0x4000000;
+    i++;
+    recordCursor += 0x14;
+c3:
+    if (i < 6) goto b3;
+    return 0;
+}

@@ -1,0 +1,16 @@
+#include "types.h"
+extern u32 Unit_GetProperty(u32, u32);
+extern u32 func_020b51d4(u32);
+extern u32 func_020ef63c(u32, u32, u32, u32, u32, u32, u32);
+static inline BOOL z6(u32 unit) { return Unit_GetProperty(unit, 6) == 0; }
+static inline BOOL m20(u32 unit) { return (Unit_GetProperty(unit, 8) & 0x20) != 0; }
+u32 Unit_CheckEquipment(u32 unit, u32 equipment, u32 checkMask, u32 checkSlotIndex)
+{
+    u32 templateId, unitType, y, abilityId;
+    if (z6(unit) || m20(unit)) return 1;
+    templateId = Unit_GetProperty(unit, 4);
+    unitType = Unit_GetProperty(unit, 6);
+    y = func_020b51d4(unit);
+    abilityId = Unit_GetProperty(unit, 0x29);
+    return func_020ef63c(templateId & 0xff, unitType & 0xff, y, (u16)abilityId, equipment, checkMask, checkSlotIndex);
+}

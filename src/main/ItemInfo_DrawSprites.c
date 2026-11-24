@@ -22,7 +22,7 @@ extern s32 MenuGraphics_DrawSubSprites(s32 a, void *p, s32 x, s32 y, s32 e, s32 
 extern void MenuGraphics_DrawSubSpriteRange(void *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void MenuGraphics_QueueSubOam(void);
 extern u32 func_020bc1e8(u32 o);
-extern u32 func_020efde8(u32 o, u32 h, u32 c, void *out);
+extern u32 ItemAbility_BuildLearningRows(u32 o, u32 h, u32 c, void *out);
 extern u32 ItemInfo_GetAbilityIconIndex(u32 a);
 extern void ItemInfo_UploadAbilityProgressBar(u8 a, u32 b, u16 c);
 extern void ItemInfo_UploadJobLabel(u8 a, u32 b);
@@ -116,7 +116,7 @@ void ItemInfo_DrawSprites(u32 a)
     }
     case 2:
     case 3: {
-        n = func_020efde8(gItemInfoState[0].f14, gItemInfoState[0].h4, 3, buf);
+        n = ItemAbility_BuildLearningRows(gItemInfoState[0].f14, gItemInfoState[0].h4, 3, buf);
         gItemInfoState[0].b98 = MenuGraphics_DrawSubSprites(-1, data_02132ae0.f0c + 0x10, gItemInfoDetailPanel[0].fc, gItemInfoDetailPanel[0].fe, 2, 0, -1, 0);
         i = 0;
         goto c3;

@@ -3,7 +3,7 @@
 extern s32 Unit_ResolveSelector(u32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
-extern s32 func_020bae00(s32, u32);
+extern s32 UnitRoster_FindByProperty(s32, u32);
 extern s32 func_020bc154(s32, s32);
 extern s32 func_0209177c(void);
 extern s32 func_020ba3b4(u32, s32, s32, s32);
@@ -43,14 +43,14 @@ s32 func_021134fc(u32 a, s32 b, s32 c)
         else r = 0;
         break;
     case 2:
-        h = func_020bae00(4, a & 0xff);
+        h = UnitRoster_FindByProperty(4, a & 0xff);
         if (h == 0) break;
         r = 1;
         fl = (Unit_GetProperty(h, 8) & 0x200) ? r : 0;
         if (fl != 0) r = 0;
         break;
     case 3:
-        h = func_020bae00(6, a & 0xff);
+        h = UnitRoster_FindByProperty(6, a & 0xff);
         if (h == 0) break;
         r = 1;
         fl = (Unit_GetProperty(h, 8) & 0x200) ? r : 0;

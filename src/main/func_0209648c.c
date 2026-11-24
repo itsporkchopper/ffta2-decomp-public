@@ -34,7 +34,7 @@ extern u8 *Unit_GetProperty(s32 p, s32 k);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *a, s32 p);
 extern void UnitActor_SetAlphaByUnit(s32 p, s32 k);
-extern s32 func_020ba924(L *l);
+extern s32 UnitRoster_CreateUnit(L *l);
 
 static inline BOOL chk(s32 p, u32 m)
 {
@@ -115,7 +115,7 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
         lp->b3 = func_020b8c88(0);
         if (lp->b3 < q->b2) lp->b3 = q->b2;
         if (lp->b3 > q->b3) lp->b3 = q->b3;
-        p = func_020ba924(lp);
+        p = UnitRoster_CreateUnit(lp);
         func_02096098(p, q);
     }
     return p;

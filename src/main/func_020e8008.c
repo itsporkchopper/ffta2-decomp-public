@@ -11,7 +11,7 @@ extern s32 func_ov000_01ffed38(void *a, s32 b);
 extern s32 func_ov000_01fff668(void *a, s32 b);
 extern void func_ov000_01ffeb28(void *a, void *b, void *c);
 extern void func_020e8778(void *a, void *b);
-extern void func_0202fc14(s32 a, void *o);
+extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 
 void func_020e8008(u8 *o)
 {
@@ -63,5 +63,5 @@ void func_020e8008(u8 *o)
             func_020e8778(*(void **)(k + 0x154), o + 0x1d4);
         }
     }
-    func_0202fc14(2, o);
+    EfxNode_ProcessActivationSlots(2, o);
 }

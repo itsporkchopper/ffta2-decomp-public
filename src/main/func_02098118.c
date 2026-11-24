@@ -2,7 +2,7 @@
 
 extern u32 Unit_GetProperty(void *, s32);
 extern void Unit_GetTilePosition(void *, u8 *, u8 *);
-extern void *func_020ba268(u32, u32);
+extern void *Battle_FindUnitAtTile(u32, u32);
 extern s32 func_020455fc(void *, s32, s32, s32, s32, s32, s32);
 
 static inline BOOL z6(void *o) { return Unit_GetProperty(o, 6) == 0; }
@@ -16,7 +16,7 @@ void *func_02098118(void *a)
     s32 fl;
     if (z6(a)) return 0;
     Unit_GetTilePosition(a, &pr[1], &pr[0]);
-    t = func_020ba268((u8)(pr[1] - 1), pr[0]);
+    t = Battle_FindUnitAtTile((u8)(pr[1] - 1), pr[0]);
     if (!z6(a)) {
         fl = 0;
         if (t20(t)) {
@@ -26,7 +26,7 @@ void *func_02098118(void *a)
             if (func_020455fc(a, 0, 0x31f, pr[1], pr[0], (s8)(u8)(pr[1] - 1), (s8)pr[0]) != 0) return t;
         }
     }
-    t = func_020ba268((u8)(pr[1] + 1), pr[0]);
+    t = Battle_FindUnitAtTile((u8)(pr[1] + 1), pr[0]);
     if (!z6(a)) {
         fl = 0;
         if (t20(t)) {
@@ -36,7 +36,7 @@ void *func_02098118(void *a)
             if (func_020455fc(a, 0, 0x31f, pr[1], pr[0], (s8)(u8)(pr[1] + 1), (s8)pr[0]) != 0) return t;
         }
     }
-    t = func_020ba268(pr[1], (u8)(pr[0] - 1));
+    t = Battle_FindUnitAtTile(pr[1], (u8)(pr[0] - 1));
     if (!z6(a)) {
         fl = 0;
         if (t20(t)) {
@@ -46,7 +46,7 @@ void *func_02098118(void *a)
             if (func_020455fc(a, 0, 0x31f, pr[1], pr[0], (s8)pr[1], (s8)(u8)(pr[0] - 1)) != 0) return t;
         }
     }
-    t = func_020ba268(pr[1], (u8)(pr[0] + 1));
+    t = Battle_FindUnitAtTile(pr[1], (u8)(pr[0] + 1));
     if (!z6(a)) {
         fl = 0;
         if (t20(t)) {

@@ -2,10 +2,10 @@
 
 extern u8 *func_020bd270(void);
 extern s32 Unit_GetProperty(void *, s32);
-extern void *func_020b98a0(s32);
+extern void *Unit_FindFreeRecord(s32);
 extern void MI_CpuCopy8(const void *, void *, s32);
 extern void func_020ba740(void *);
-extern void func_020b998c(void *);
+extern void Unit_ClearRecord(void *);
 
 static inline BOOL zero6(void *t)
 {
@@ -23,8 +23,8 @@ void func_02098fec(void)
     q = func_020bd270() + 0x1aa0;
     if (zero6(q)) return;
     if (!nz4(q)) return;
-    r5 = func_020b98a0(0);
+    r5 = Unit_FindFreeRecord(0);
     MI_CpuCopy8(q, r5, 0x11c);
     func_020ba740(r5);
-    func_020b998c(q);
+    Unit_ClearRecord(q);
 }

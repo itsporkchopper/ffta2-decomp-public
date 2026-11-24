@@ -3684,7 +3684,7 @@ src/main/func_0202ba84.c:
     complete
     .text       start:0x0202ba84 end:0x0202bac0
 
-src/main/func_0202bbbc.c:
+src/main/EfxElementResource_InitTable.c:
     complete
     .text       start:0x0202bbbc end:0x0202bbf4
 
@@ -3700,11 +3700,11 @@ src/main/EfxPool_TryCompleteLoadCancellation.c:
     complete
     .text       start:0x02025874 end:0x02025924
 
-src/main/func_0202ec9c.c:
+src/main/EfxNode_GetSourceTransformId.c:
     complete
     .text       start:0x0202ec9c end:0x0202ecf8
 
-src/main/func_0202ecf8.c:
+src/main/EfxNode_DrawElements.c:
     complete
     .text       start:0x0202ecf8 end:0x0202ed64
 
@@ -3780,7 +3780,7 @@ src/main/func_02029cf8.c:
     complete
     .text       start:0x02029cf8 end:0x02029d1c
 
-src/main/func_0202bbf4.c:
+src/main/EfxElementResource_ReleaseTable.c:
     complete
     .text       start:0x0202bbf4 end:0x0202bc64
 
@@ -3828,7 +3828,7 @@ src/main/EfxTransformResource_InitTable.c:
     complete
     .text       start:0x02028db8 end:0x02028df0
 
-src/main/func_0202bc64.c:
+src/main/EfxElementResource_ClearTable.c:
     complete
     .text       start:0x0202bc64 end:0x0202bcc0
 
@@ -3856,7 +3856,7 @@ src/main/func_02025b48.c:
     complete
     .text       start:0x02025b48 end:0x02025be4
 
-src/main/func_0202bcc0.c:
+src/main/EfxElementResource_Allocate.c:
     complete
     .text       start:0x0202bcc0 end:0x0202bd74
 
@@ -3884,7 +3884,7 @@ src/main/func_02025a38.c:
     complete
     .text       start:0x02025a38 end:0x02025a98
 
-src/main/func_0202bdd4.c:
+src/main/EfxElementResource_Bind.c:
     complete
     .text       start:0x0202bdd4 end:0x0202be28
 
@@ -3904,19 +3904,19 @@ src/main/Efx_ParseResourceChunk.c:
     complete
     .text       start:0x02030adc end:0x02030b1c
 
-src/main/func_0202f388.c:
+src/main/EfxNode_ContainsElement.c:
     complete
     .text       start:0x0202f388 end:0x0202f3bc
 
-src/main/func_0202f3bc.c:
+src/main/EfxNodeResource_InitTable.c:
     complete
     .text       start:0x0202f3bc end:0x0202f3f4
 
-src/main/func_0202f3f4.c:
+src/main/EfxNodeResource_ReleaseTable.c:
     complete
     .text       start:0x0202f3f4 end:0x0202f464
 
-src/main/func_0202f464.c:
+src/main/EfxNodeResource_ClearTable.c:
     complete
     .text       start:0x0202f464 end:0x0202f4c0
 
@@ -4024,15 +4024,15 @@ src/main/func_0202befc.c:
     complete
     .text       start:0x0202befc end:0x0202bf98
 
-src/main/func_0202f4c0.c:
+src/main/EfxNodeResource_Allocate.c:
     complete
     .text       start:0x0202f4c0 end:0x0202f578
 
-src/main/func_0202f578.c:
+src/main/EfxNodeResource_Copy.c:
     complete
     .text       start:0x0202f578 end:0x0202f5fc
 
-src/main/func_0202f5fc.c:
+src/main/EfxNodeResource_Bind.c:
     complete
     .text       start:0x0202f5fc end:0x0202f654
 
@@ -4116,7 +4116,7 @@ src/main/func_02029384.c:
     complete
     .text       start:0x02029384 end:0x02029408
 
-src/main/func_0202f6a8.c:
+src/main/EfxNode_AddTransformKeyReference.c:
     complete
     .text       start:0x0202f6a8 end:0x0202f728
 
@@ -4124,7 +4124,7 @@ src/main/EfxTransform_EvaluateAttachedPathFirstPosition.c:
     complete
     .text       start:0x020294e4 end:0x02029508
 
-src/main/func_0202f728.c:
+src/main/EfxNode_RemoveTransformKeyReference.c:
     complete
     .text       start:0x0202f728 end:0x0202f804
 
@@ -4132,7 +4132,7 @@ src/main/EfxTransform_EvaluateAttachedPathSecondPosition.c:
     complete
     .text       start:0x02029508 end:0x0202952c
 
-src/main/func_0202f804.c:
+src/main/EfxNode_RequestTransformKeyRelease.c:
     complete
     .text       start:0x0202f804 end:0x0202f8d8
 
@@ -4144,7 +4144,7 @@ src/main/func_02031788.c:
     complete
     .text       start:0x02031788 end:0x02031860
 
-src/main/func_0202f8d8.c:
+src/main/EfxNode_ProcessClearCommand.c:
     complete
     .text       start:0x0202f8d8 end:0x0202f8ec
 
@@ -4184,7 +4184,7 @@ src/main/EfxTransform_EvaluateAttachedPathSecondMatrix.c:
     complete
     .text       start:0x02029550 end:0x02029574
 
-src/main/func_0202fa38.c:
+src/main/EfxNode_ReleaseElements.c:
     complete
     .text       start:0x0202fa38 end:0x0202fac0
 
@@ -4220,7 +4220,7 @@ src/main/EfxTransform_UpdateLinearPath.c:
     complete
     .text       start:0x02028c70 end:0x02028d28
 
-src/main/func_0202fac0.c:
+src/main/EfxNode_ActivateFromResources.c:
     complete
     .text       start:0x0202fac0 end:0x0202fc14
 
@@ -4284,7 +4284,7 @@ src/main/func_0202c3f4.c:
     complete
     .text       start:0x0202c3f4 end:0x0202c714
 
-src/main/func_0202e8c8.c:
+src/main/EfxNode_ResetState.c:
     complete
     .text       start:0x0202e8c8 end:0x0202e964
 
@@ -4320,7 +4320,7 @@ src/main/func_0202ced4.c:
     complete
     .text       start:0x0202ced4 end:0x0202d250
 
-src/main/func_0202feec.c:
+src/main/EfxNode_DrawAll.c:
     complete
     .text       start:0x0202feec end:0x0202ff28
 
@@ -4352,7 +4352,7 @@ src/main/EfxNode_HasSequenceTag.c:
     complete
     .text       start:0x0202ff78 end:0x0202ffb0
 
-src/main/func_0202ffb0.c:
+src/main/EfxNode_ReplaceResourcePointers.c:
     complete
     .text       start:0x0202ffb0 end:0x02030020
 
@@ -14802,7 +14802,7 @@ src/main/func_020b92f4.c:
     complete
     .text       start:0x020b92f4 end:0x020b9360
 
-src/main/func_020b9360.c:
+src/main/Unit_InitRecord.c:
     complete
     .text       start:0x020b9360 end:0x020b95c0
 
@@ -14814,7 +14814,7 @@ src/main/func_020a39c0.c:
     complete
     .text       start:0x020a39c0 end:0x020a3ad8
 
-src/main/func_020b95c0.c:
+src/main/Unit_CheckGeneratedNameCollision.c:
     complete
     .text       start:0x020b95c0 end:0x020b96c0
 
@@ -14854,19 +14854,19 @@ src/main/func_020b87b0.c:
     complete
     .text       start:0x020b87b0 end:0x020b8920
 
-src/main/func_020b99cc.c:
+src/main/Unit_CalculateDerivedProperty.c:
     complete
     .text       start:0x020b99cc end:0x020b9d28
 
-src/main/func_020b998c.c:
+src/main/Unit_ClearRecord.c:
     complete
     .text       start:0x020b998c end:0x020b99cc
 
-src/main/func_020b9d28.c:
+src/main/Unit_CalculateEquipmentStats.c:
     complete
     .text       start:0x020b9d28 end:0x020b9e78
 
-src/main/func_020b9e78.c:
+src/main/BattleSlot_UpdateDerivedProperties.c:
     complete
     .text       start:0x020b9e78 end:0x020ba044
 
@@ -14878,23 +14878,23 @@ src/main/func_020b4c84.c:
     complete
     .text       start:0x020b4c84 end:0x020b4cec
 
-src/main/func_020ba044.c:
+src/main/Unit_EncodeStorageReference.c:
     complete
     .text       start:0x020ba044 end:0x020ba108
 
-src/main/func_020ba108.c:
+src/main/BattleSlot_InitForUnit.c:
     complete
     .text       start:0x020ba108 end:0x020ba154
 
-src/main/func_020ba154.c:
+src/main/Unit_BindBattleSlot.c:
     complete
     .text       start:0x020ba154 end:0x020ba190
 
-src/main/func_020ba190.c:
+src/main/Unit_InitBattleSlot.c:
     complete
     .text       start:0x020ba190 end:0x020ba1f4
 
-src/main/func_020ba1f4.c:
+src/main/BattleSlot_FindFreeRecord.c:
     complete
     .text       start:0x020ba1f4 end:0x020ba24c
 
@@ -14902,11 +14902,11 @@ src/main/func_020b2b94.c:
     complete
     .text       start:0x020b2b94 end:0x020b2be4
 
-src/main/func_020ba24c.c:
+src/main/BattleSlot_ClearRecord.c:
     complete
     .text       start:0x020ba24c end:0x020ba268
 
-src/main/func_020ba268.c:
+src/main/Battle_FindUnitAtTile.c:
     complete
     .text       start:0x020ba268 end:0x020ba2c8
 
@@ -14970,7 +14970,7 @@ src/main/func_020badd4.c:
     complete
     .text       start:0x020badd4 end:0x020bae00
 
-src/main/func_020bae00.c:
+src/main/UnitRoster_FindByProperty.c:
     complete
     .text       start:0x020bae00 end:0x020bae78
 
@@ -14986,7 +14986,7 @@ src/main/func_020bb110.c:
     complete
     .text       start:0x020bb110 end:0x020bb158
 
-src/main/func_020ba924.c:
+src/main/UnitRoster_CreateUnit.c:
     complete
     .text       start:0x020ba924 end:0x020ba970
 
@@ -14994,11 +14994,11 @@ src/main/func_020bb158.c:
     complete
     .text       start:0x020bb158 end:0x020bb24c
 
-src/main/func_020ba970.c:
+src/main/Unit_FindByTemplate.c:
     complete
     .text       start:0x020ba970 end:0x020ba9f8
 
-src/main/func_020ba9f8.c:
+src/main/Unit_PlaceInBattle.c:
     complete
     .text       start:0x020ba9f8 end:0x020baa44
 
@@ -15042,7 +15042,7 @@ src/main/func_020b8c88.c:
     complete
     .text       start:0x020b8c88 end:0x020b8d64
 
-src/main/func_020b96c0.c:
+src/main/Unit_RerollDuplicateName.c:
     complete
     .text       start:0x020b96c0 end:0x020b98a0
 
@@ -18654,7 +18654,7 @@ src/main/func_020f0314.c:
     complete
     .text       start:0x020f0314 end:0x020f0338
 
-src/main/func_020f160c.c:
+src/main/Unit_ClearEquipmentSlots.c:
     complete
     .text       start:0x020f160c end:0x020f1644
 
@@ -18682,7 +18682,7 @@ src/main/func_020ec408.c:
     complete
     .text       start:0x020ec408 end:0x020ec72c
 
-src/main/func_020f1644.c:
+src/main/Unit_UnequipFirstMatchingItem.c:
     complete
     .text       start:0x020f1644 end:0x020f16a0
 
@@ -18710,7 +18710,7 @@ src/main/Inventory_DecrementEquippedCount.c:
     complete
     .text       start:0x020f15c4 end:0x020f160c
 
-src/main/func_020f1850.c:
+src/main/Unit_ClearEquipmentForReplacement.c:
     complete
     .text       start:0x020f1850 end:0x020f19b0
 
@@ -18950,7 +18950,7 @@ src/main/func_020ef364.c:
     complete
     .text       start:0x020ef364 end:0x020ef3f8
 
-src/main/func_020ef574.c:
+src/main/Unit_CheckEquipment.c:
     complete
     .text       start:0x020ef574 end:0x020ef63c
 
@@ -22106,7 +22106,7 @@ src/main/func_020b80c8.c:
     complete
     .text       start:0x020b80c8 end:0x020b81f0
 
-src/main/func_020b98a0.c:
+src/main/Unit_FindFreeRecord.c:
     complete
     .text       start:0x020b98a0 end:0x020b998c
 
@@ -22682,7 +22682,7 @@ src/main/MslDecimal_ConvertDoubleDigits.c:
     complete
     .text       start:0x02017798 end:0x02017918
 
-src/main/func_0202fc14.c:
+src/main/EfxNode_ProcessActivationSlots.c:
     complete
     .text       start:0x0202fc14 end:0x0202fd64
 
@@ -23030,7 +23030,7 @@ src/main/func_020a6f78.c:
     complete
     .text       start:0x020a6f78 end:0x020a6fd4
 
-src/main/func_020b89a0.c:
+src/main/Unit_ChangeType.c:
     complete
     .text       start:0x020b89a0 end:0x020b8c0c
 
@@ -23358,7 +23358,7 @@ src/main/func_020ef63c.c:
     complete
     .text       start:0x020ef63c end:0x020efa24
 
-src/main/func_020efde8.c:
+src/main/ItemAbility_BuildLearningRows.c:
     complete
     .text       start:0x020efde8 end:0x020f002c
 
@@ -23426,7 +23426,7 @@ src/main/Fog_UpdateParameters.c:
     complete
     .text       start:0x020d6d4c end:0x020d6f40
 
-src/main/func_0202bd74.c:
+src/main/EfxElementResource_Copy.c:
     complete
     .text       start:0x0202bd74 end:0x0202bdd4
 

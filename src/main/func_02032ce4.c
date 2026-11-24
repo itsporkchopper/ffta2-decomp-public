@@ -23,7 +23,7 @@ extern void MTX_Concat44(void *a, void *b, void *c);
 extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
 extern void func_02031740(void *ret, void *o);
 extern void func_02031788(void *ret, void *o, void *b, void *a);
-extern void func_0202fc14(s32 a, void *o);
+extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 
 #define F(T, off) (*(T *)((u8 *)o + (off)))
 #define S(off) F(s32, off)
@@ -75,5 +75,5 @@ void func_02032ce4(O *o)
     if (!q->f4b_b) MTX_ScaleApply44((u8 *)o + 0x20c, (u8 *)o + 0x20c, S(0x100), S(0x104), S(0x108));
     F(V16, 0x23c) = F(V16, 0x1f8);
     S(0x248) = 0x1000;
-    func_0202fc14(2, o);
+    EfxNode_ProcessActivationSlots(2, o);
 }

@@ -5,7 +5,7 @@
 typedef struct { u32 f0; u16 h4, h6; u8 b8, b9, b10, b11; } R;
 typedef struct { u8 p[0x44]; u16 h44[5]; } G;
 extern u32 Unit_GetProperty(G *, u32);
-extern s32 func_020efde8(G *, u32, u32, R *);
+extern s32 ItemAbility_BuildLearningRows(G *, u32, u32, R *);
 u32 func_020efb70(G *g, u8 idx0)
 {
     s32 k;
@@ -20,7 +20,7 @@ u32 func_020efb70(G *g, u8 idx0)
     if (idx0 >= 5) return f;
     v = g->h44[idx0];
     if (v < 1 || v > 0x19b) return 0;
-    n = func_020efde8(g, v, 3, buf);
+    n = ItemAbility_BuildLearningRows(g, v, 3, buf);
     j = f;
     goto c1;
 b1:
@@ -43,7 +43,7 @@ b2:
     if (j == idx0) goto n2;
     v = g->h44[j];
     if (v < 1 || v > 0x19b) goto n2;
-    n = func_020efde8(g, v, 3, buf);
+    n = ItemAbility_BuildLearningRows(g, v, 3, buf);
     k = 0;
     goto c3;
 b3:

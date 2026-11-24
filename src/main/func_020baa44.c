@@ -26,10 +26,10 @@ extern W *func_020bca7c(void);
 extern void func_020b8c48(A *a);
 extern void func_02061ec0(A *a);
 extern void func_02098030(A *a);
-extern void func_020ba24c(void *t);
+extern void BattleSlot_ClearRecord(void *t);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_0209177c(void);
-extern void func_020b998c(A *a);
+extern void Unit_ClearRecord(A *a);
 
 static inline BOOL nzb(u32 v)
 {
@@ -62,7 +62,7 @@ void func_020baa44(A *a)
     }
     if (x) func_02098030(a);
     if (t != 0) {
-        func_020ba24c(t);
+        BattleSlot_ClearRecord(t);
         a->f0 = 0;
     }
     sv = a->f4;
@@ -98,5 +98,5 @@ void func_020baa44(A *a)
         }
     }
     func_020b8c48(a);
-    if (tm(a, 0x10) || tm(a, 0x40)) func_020b998c(a);
+    if (tm(a, 0x10) || tm(a, 0x40)) Unit_ClearRecord(a);
 }

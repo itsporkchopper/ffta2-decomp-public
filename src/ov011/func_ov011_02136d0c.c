@@ -76,7 +76,7 @@ extern void func_020e0c78(s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *, u32);
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
-extern s32 func_020efde8(u8 *, u32, s32, u8 *);
+extern s32 ItemAbility_BuildLearningRows(u8 *, u32, s32, u8 *);
 extern u32 _u32_div_f(u32, u32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void JobLabel_CopyTexture(void *, u32);
@@ -127,7 +127,7 @@ s32 func_ov011_02136d0c(Self *self) {
     if (self->in->h600 == 0x12 || self->in->h600 == 0x13 || self->in->h600 == 0x16) {
         o = 0;
     }
-    n = func_020efde8(o, e->h4, 3, tab + 0x6d0);
+    n = ItemAbility_BuildLearningRows(o, e->h4, 3, tab + 0x6d0);
     e = (Ent *)(tab + 0x6ac);
     i = 0;
     goto cond;

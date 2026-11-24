@@ -2,7 +2,7 @@
 
 extern s32 Unit_GetProperty(s32, s32);
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
-extern s32 func_020ba268(s32, s32);
+extern s32 Battle_FindUnitAtTile(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_020b5060(s32);
 extern s32 func_020b517c(s32, s32);
@@ -38,7 +38,7 @@ s32 func_0209877c(s32 a, s32 b)
     case 3: y--; break;
     case 1: x--; break;
     }
-    t = func_020ba268(x, y);
+    t = Battle_FindUnitAtTile(x, y);
     fl = 0;
     if (bit8(t, 1)) {
         if (bit8(t, 2)) fl = 1;

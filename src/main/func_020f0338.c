@@ -31,7 +31,7 @@ extern void Vec3_AddTo(void *, void *);
 extern void Mtx_SetCurrent(u32);
 extern void Mtx_TransformPoint(void *, void *);
 extern s32 func_ov000_01ffed38(void *, u32);
-extern void func_0202fc14(u32, void *);
+extern void EfxNode_ProcessActivationSlots(u32, void *);
 void func_020f0338(T *a)
 {
     V4 t;
@@ -80,5 +80,5 @@ c2: if (i < g[0x2b8]) goto b2;
 b3: a->d[i] = func_ov000_01ffed38(g + 0xd8 + i * 16, a->f28) << 5;
     i++;
 c3: if (i < 3) goto b3;
-    func_0202fc14(2, a);
+    EfxNode_ProcessActivationSlots(2, a);
 }

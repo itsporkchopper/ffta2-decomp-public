@@ -23,11 +23,11 @@ extern u8 *EfxTransform_Find(void *h, u32 id);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(V4 *a, V4 *b);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
-extern s32 func_0202ec9c(S *s);
+extern s32 EfxNode_GetSourceTransformId(S *s);
 extern void MTX_Identity44_(void *a);
 extern s32 func_ov000_01ffed38(void *a, s32 t);
 extern void func_020363b0(void *a, void *b, void *c, s32 d);
-extern void func_0202fc14(s32 a, void *o);
+extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 extern struct { u8 pad[0xc]; s8 b0c; } *data_02128f44;
 extern struct { u8 pad[0x34]; u32 f34; } data_0212876c;
 extern u8 data_021287a0[];
@@ -78,7 +78,7 @@ s32 func_02030e0c(O *o, S *s, s32 t)
         }
         break;
     case 7:
-        o->h1e4 = func_0202ec9c(s);
+        o->h1e4 = EfxNode_GetSourceTransformId(s);
         if (o->h1e4 != 0) {
             r = EfxTransform_Find(s->f10, o->h1e4);
             o->f08 = r;
@@ -163,7 +163,7 @@ cond:
     o->f1d8 = o->f34;
     o->f1e0 = o->f3c;
     o->f1dc = o->f38;
-    if (o->f10->b44 == 0) func_0202fc14(1, o);
+    if (o->f10->b44 == 0) EfxNode_ProcessActivationSlots(1, o);
     o->f1e8 = gEfxCurrentNode->f10;
     return 1;
 }

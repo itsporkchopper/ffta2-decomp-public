@@ -17,7 +17,7 @@ extern void DualScreen3D_SetTransform(V12, V12, V12);
 extern void DualScreen3D_SetSortDepthOffset(s32);
 extern void DualScreen3D_SetColorAndAlpha(u32, u32, u32, u32);
 extern void func_020f9b34(s32, s32);
-extern void func_0202fc14(s32, void *);
+extern void EfxNode_ProcessActivationSlots(s32, void *);
 
 typedef struct { u32 b0 : 1; } F1;
 typedef struct { u8 pad[0x49]; u8 f49_0 : 1; u8 f49_1 : 1; u8 f49_2 : 1; u8 f49_3 : 1; } T;
@@ -67,5 +67,5 @@ void func_020f9d18(u8 *s)
         DualScreen3D_SetColorAndAlpha(s[0x1d4], s[0x1d5], s[0x1d6], s[0x1d7]);
         func_020f9b34(*(s32 *)(s + 0x20c) & 0xff, *(s32 *)(s + 0x210) & 0xff);
     }
-    func_0202fc14(2, s);
+    EfxNode_ProcessActivationSlots(2, s);
 }

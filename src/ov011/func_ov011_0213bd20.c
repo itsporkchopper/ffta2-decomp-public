@@ -57,7 +57,7 @@ typedef struct {
 extern Obj *PartyMenu_GetSelectedEntry(Self *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_GetDataProperty(Obj *, s32);
-extern void func_020b9d28(void *, Obj *, s32);
+extern void Unit_CalculateEquipmentStats(void *, Obj *, s32);
 extern s32 Unit_GetProperty(Obj *, s32);
 extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020b51d4(Obj *);
@@ -68,7 +68,7 @@ extern s32 func_020b7c40(Obj *, u8, void *);
 extern s32 func_ov011_0213bc9c(Obj *);
 extern s32 SaveData_GetFlag(void);
 extern s32 func_020ef63c(s32, s32, s32, s32, void *, s32, s32);
-extern s32 func_020b99cc(Obj *, s32, s32);
+extern s32 Unit_CalculateDerivedProperty(Obj *, s32, s32);
 extern s32 func_020b5110(Obj *);
 extern void func_ov011_0213bc34(Self *, s32);
 extern void func_020b37c4(Cur *, s16, s32, s32);
@@ -97,7 +97,7 @@ s32 func_ov011_0213bd20(Self *self) {
     cnt = 0;
     MI_CpuFill8(it, 0, self->h1fe << 4);
     if (Unit_GetDataProperty(obj, 0x8a) != 0) {
-        func_020b9d28((u8 *)buf, obj, cnt);
+        Unit_CalculateEquipmentStats((u8 *)buf, obj, cnt);
         a = (u8)Unit_GetProperty(obj, 5);
         b = (u8)Unit_GetProperty(obj, 4);
         c = (u8)Unit_GetProperty(obj, 6);
@@ -163,9 +163,9 @@ s32 func_ov011_0213bd20(Self *self) {
         }
         if (!it->f14) {
             obj->b6 = e->b3;
-            it->b8 = func_020b99cc(obj, 0, 0x5d) - buf[4];
-            it->b9 = func_020b99cc(obj, 0, 0x5e) - buf[5];
-            it->ba = func_020b99cc(obj, 0, 0x75) - buf[6];
+            it->b8 = Unit_CalculateDerivedProperty(obj, 0, 0x5d) - buf[4];
+            it->b9 = Unit_CalculateDerivedProperty(obj, 0, 0x5e) - buf[5];
+            it->ba = Unit_CalculateDerivedProperty(obj, 0, 0x75) - buf[6];
             obj->b6 = c;
         }
         func_020b7c40(obj, (u8)UnitData_GetProperty(0, e->b3, 0x7a), sz);
@@ -182,7 +182,7 @@ s32 func_ov011_0213bd20(Self *self) {
         if (i < 0x42) goto body;
     } else {
         if (func_020b5110(obj) != 0) {
-            func_020b9d28((u8 *)buf, obj, cnt);
+            Unit_CalculateEquipmentStats((u8 *)buf, obj, cnt);
             c = (u8)Unit_GetProperty(obj, 6);
             it->h4 = c;
             it->w0 = (u32)Msg_GetString(it->h4 + 0x3e8, 0, 0);
@@ -207,9 +207,9 @@ s32 func_ov011_0213bd20(Self *self) {
             it->f11 = 1;
             it->f17 = 1;
             obj->b6 = 0x34;
-            it->b8 = func_020b99cc(obj, 0, 0x5d) - buf[4];
-            it->b9 = func_020b99cc(obj, 0, 0x5e) - buf[5];
-            it->ba = func_020b99cc(obj, 0, 0x75) - buf[6];
+            it->b8 = Unit_CalculateDerivedProperty(obj, 0, 0x5d) - buf[4];
+            it->b9 = Unit_CalculateDerivedProperty(obj, 0, 0x5e) - buf[5];
+            it->ba = Unit_CalculateDerivedProperty(obj, 0, 0x75) - buf[6];
             cnt = 2;
             obj->b6 = c;
         }

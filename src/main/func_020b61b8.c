@@ -21,7 +21,7 @@ typedef struct {
     u16 h8;
 } Rec;
 
-extern s32 func_020efde8(void *o, u32 h, s32 k, void *buf);
+extern s32 ItemAbility_BuildLearningRows(void *o, u32 h, s32 k, void *buf);
 extern Rec *AbilityData_GetRecord(s32 id);
 extern u32 Unit_GetProperty(void *o, s32 k);
 extern u8 *func_020bbde8(void *o, s32 id, s32 a, u32 t, void *p, s32 x, s32 y);
@@ -47,7 +47,7 @@ s32 func_020b61b8(u8 *o, s32 id, s32 a, Fl *f, s32 *out)
         {
             u16 h = *(u16 *)(o + 0x44 + i * 2);
             if (h != 0) {
-                n = func_020efde8(o, h, 3, e);
+                n = ItemAbility_BuildLearningRows(o, h, 3, e);
                 j = 0;
                 goto jcond;
             jbody:

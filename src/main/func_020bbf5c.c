@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[6]; u8 f6; u8 pad2[5]; } E;
 extern u32 Unit_GetProperty(u8 *o, u32 m);
-extern s32 func_020efde8(u8 *o, u32 h, u32 k, E *buf);
+extern s32 ItemAbility_BuildLearningRows(u8 *o, u32 h, u32 k, E *buf);
 extern BOOL func_020bbf0c(E *e, u32 add, s32 flag);
 static inline BOOL z(u8 *o) {
     return Unit_GetProperty(o, 6) == 0;
@@ -21,7 +21,7 @@ u32 func_020bbf5c(u8 *o, s32 a, s32 b) {
 bi:
     h = ((u16 *)(o + 0x44))[i];
     if (h == 0) goto ni;
-    n = func_020efde8(o, h, 3, buf);
+    n = ItemAbility_BuildLearningRows(o, h, 3, buf);
     j = 0;
     goto cj;
 bj:

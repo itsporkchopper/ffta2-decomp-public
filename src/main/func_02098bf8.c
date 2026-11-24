@@ -16,7 +16,7 @@ extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020b5110(void *);
 extern void func_020b8654(void *, s32);
 extern s32 Unit_GetDataProperty(void *, s32);
-extern void func_020b9e78(void);
+extern void BattleSlot_UpdateDerivedProperties(void);
 
 static inline BOOL zero6(void *t)
 {
@@ -41,6 +41,6 @@ O *func_02098bf8(O *o)
     o->f23 = Unit_GetDataProperty(o, 0x72);
     o->f24 = Unit_GetDataProperty(o, 0x73);
     o->f25 = Unit_GetDataProperty(o, 0x74);
-    if (Unit_GetProperty(o, 1) != 0) func_020b9e78();
+    if (Unit_GetProperty(o, 1) != 0) BattleSlot_UpdateDerivedProperties();
     return o;
 }

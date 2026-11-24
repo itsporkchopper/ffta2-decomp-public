@@ -27,7 +27,7 @@ extern u16 *ItemData_GetRecord(u32);
 extern u8 *func_020cb888(u32);
 extern u8 *func_020cb494(u32);
 extern u32 UnitData_GetProperty(s32, u32, u32);
-extern s32 func_020bae00(s32, u32);
+extern s32 UnitRoster_FindByProperty(s32, u32);
 extern s32 SaveData_GetFlag(u32);
 extern u8 *Mem_AllocByCategory(s32, s32);
 extern void MI_CpuCopy8(s32, void *, s32);
@@ -83,13 +83,13 @@ body:
         }
         o1 = o0 + 0x40;
         if (ch == 0x91) {
-            ok = func_020bae00(4, 7) != 0;
+            ok = UnitRoster_FindByProperty(4, 7) != 0;
         } else {
             if (q0 != 0) {
                 if (SaveData_GetFlag(q0) == 0) goto zero;
             }
             if (q4 != 0) {
-                if (func_020bae00(4, q4) == 0) goto zero;
+                if (UnitRoster_FindByProperty(4, q4) == 0) goto zero;
             }
             ok = 1;
             goto done;

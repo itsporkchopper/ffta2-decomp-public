@@ -22,8 +22,8 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02091aac(void);
 extern void func_020963e8(void *, void *);
 extern u8 func_020b8c88(s32);
-extern void func_020b9360(void *, void *);
-extern void func_020b96c0(void *, s32);
+extern void Unit_InitRecord(void *, void *);
+extern void Unit_RerollDuplicateName(void *, s32);
 extern void func_02096098(void *, void *);
 
 void func_ov011_02142f60(void) {
@@ -39,7 +39,7 @@ void func_ov011_02142f60(void) {
     lp->b3 = func_020b8c88(0);
     if (lp->b3 < e->b2) lp->b3 = e->b2;
     if (lp->b3 > e->b3) lp->b3 = e->b3;
-    func_020b9360(d, lp);
-    func_020b96c0(d, 0);
+    Unit_InitRecord(d, lp);
+    Unit_RerollDuplicateName(d, 0);
     func_02096098(d, e);
 }

@@ -81,7 +81,7 @@ extern void *Mem_AllocFromHeap();
 extern void MI_CpuFill8();
 extern u32 Msg_GetString();
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex();
-extern s32 func_020efde8();
+extern s32 ItemAbility_BuildLearningRows();
 extern void JobLabel_CopyTexture();
 extern void func_020b37c4();
 extern void func_020b18dc();
@@ -116,7 +116,7 @@ void func_ov008_02139208(O *o)
     t->f4 = o->f1d0;
     t->f0 = Msg_GetString((u16)(t->f4 + 0x2af8), 0, 0);
     a->f80 = ItemIcon_CopyTextureAndGetPaletteIndex(a, t->f4);
-    n = func_020efde8(0, t->f4, 3, &a->t[4]);
+    n = ItemAbility_BuildLearningRows(0, t->f4, 3, &a->t[4]);
     d = (D *)&a->t[1];
     i = 0;
     goto cond;

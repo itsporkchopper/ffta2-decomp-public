@@ -50,7 +50,7 @@ extern void Battle_StartFourPointCameraMove(s32, s32, s32);
 extern s32 Battle_GetCameraMoveState(void);
 extern void func_020827f8(s32, s32, s32, s32);
 extern void func_020676d4(void);
-extern void func_020b9e78(void);
+extern void BattleSlot_UpdateDerivedProperties(void);
 extern void func_0206d530(void);
 extern void func_020e70fc(void);
 extern void func_020e70ac(void);
@@ -180,7 +180,7 @@ B:
         func_020827f8(r4, *(s32 *)(Battle_GetContext() + 0xc91c), 0, 0);
         func_020676d4();
         Unit_GetProperty(a, 1);
-        func_020b9e78();
+        BattleSlot_UpdateDerivedProperties();
         func_0206d530();
         func_020e70fc();
         func_020e70ac();

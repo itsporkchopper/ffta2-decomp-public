@@ -48,7 +48,7 @@ extern u32 gEfxCurrentInstance;
 extern Sc *data_02128f44;
 extern S6c *data_02128f3c;
 
-extern void func_0202e8c8(O *, u32);
+extern void EfxNode_ResetState(O *, u32);
 extern void *Mem_AllocTailByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_0202e9a8(O *, s32);
@@ -127,7 +127,7 @@ u32 func_0202dd74(O *o, u8 *a1, Kd *a2, u32 a3, u32 a4, u32 a5, u32 a6, u8 *a7)
     s32 i;
 
     gEfxCurrentNode = o;
-    func_0202e8c8(o, o->f0d);
+    EfxNode_ResetState(o, o->f0d);
     o->f8 = gEfxCurrentInstance;
     o->f10 = a5;
     o->f0e = a6;

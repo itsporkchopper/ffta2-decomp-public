@@ -1,0 +1,42 @@
+#include "types.h"
+
+typedef struct E { s32 id; s8 contextIndex; u8 releasePending : 1; u8 pad : 7; s16 cnt; } E;
+typedef struct G { s32 f0, f4, f8; E referenceRecords[0x20]; } G;
+extern G *data_02128b80;
+
+u32 EfxNode_RequestTransformKeyRelease(s32 id, s32 contextIndex)
+{
+    E *referenceRecord = data_02128b80->referenceRecords;
+    s32 i = 0;
+    E *nextRecord;
+    goto c;
+bd:
+    if (referenceRecord->id == -1) return 1;
+    if ((u8)referenceRecord->id == id && referenceRecord->contextIndex == contextIndex) {
+        if (referenceRecord->cnt == 0) {
+            nextRecord = referenceRecord + 1;
+            goto c2;
+        b2:
+            referenceRecord->id = nextRecord->id;
+            referenceRecord->contextIndex = nextRecord->contextIndex;
+            referenceRecord->cnt = nextRecord->cnt;
+            if (referenceRecord->id == -1) goto d2;
+            i++;
+            referenceRecord++;
+            nextRecord++;
+        c2:
+            if (i < 0x1f) goto b2;
+        d2:
+            referenceRecord->id = -1;
+            return 0;
+        } else {
+            referenceRecord->releasePending = 1;
+            return 1;
+        }
+    }
+    i++;
+    referenceRecord++;
+c:
+    if (i < 0x20) goto bd;
+    return 1;
+}

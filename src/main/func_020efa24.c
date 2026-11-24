@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 p[0x44]; u16 h44[5]; } G;
 typedef struct { u16 h0; s8 b2, b3; } R;
-extern u32 func_020ef574(G *, u16 *, u32, u32);
+extern u32 Unit_CheckEquipment(G *, u16 *, u32, u32);
 u32 func_020efa24(G *g, R *r, u16 *buf, u32 d)
 {
     u32 n = 0;
@@ -11,7 +11,7 @@ u32 func_020efa24(G *g, R *r, u16 *buf, u32 d)
     if (r == 0) return 1;
     if (r->h0 >= 1 && r->h0 <= 0x19b) {
         buf[d] = r->h0;
-        f = func_020ef574(g, buf, 0, d);
+        f = Unit_CheckEquipment(g, buf, 0, d);
         if (r->b2 >= r->b3) f |= 0x20;
         i = 0;
         goto cond;

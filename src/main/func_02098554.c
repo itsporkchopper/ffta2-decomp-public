@@ -21,7 +21,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_GetProperty(void *, s32);
 extern u8 func_020b8d64(u8, u16);
-extern void *func_020ba268(u8, u8);
+extern void *Battle_FindUnitAtTile(u8, u8);
 extern void *func_02093ea4(S *);
 extern void func_020ba740(void *);
 extern void func_020b8644(void *, s32);
@@ -47,7 +47,7 @@ void *func_02098554(void *a, u8 b, u8 c, u8 d)
     s.f20 = 0;
     s.f3 = Unit_GetProperty(a, 0xe);
     s.f3 = func_020b8d64(s.f3, s.fe);
-    a = func_020ba268(b, c);
+    a = Battle_FindUnitAtTile(b, c);
     fl = 0;
     if (bit(a, 0x20)) {
         if (bit(a, 0x1000)) fl = 1;

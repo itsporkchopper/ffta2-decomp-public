@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 SaveData_GetByteVariable(u32 a);
-extern u8 *func_020ba268(u32 a, u32 b);
+extern u8 *Battle_FindUnitAtTile(u32 a, u32 b);
 extern s32 Unit_GetProperty(u8 *p, s32 a);
 extern void func_02097628(s32 a, u32 b);
 s32 func_0209f638(u8 *self, u8 *cmd) {
@@ -9,7 +9,7 @@ s32 func_0209f638(u8 *self, u8 *cmd) {
     u8 *p;
     if (a >= 0xc4) a = SaveData_GetByteVariable(a);
     if (b >= 0xc4) b = SaveData_GetByteVariable(b);
-    p = func_020ba268(a, b);
+    p = Battle_FindUnitAtTile(a, b);
     if (p != 0) {
         func_02097628(cmd[2], (u8)(Unit_GetProperty(p, 2) + 0x7f));
     }

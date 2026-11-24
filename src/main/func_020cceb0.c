@@ -292,7 +292,7 @@ extern s32 func_020f00d4();
 extern s32 func_020f00f8();
 extern s32 Inventory_AdjustQuantity(u16, s8);
 extern s32 Inventory_GetOwnedCount();
-extern s32 func_020f1644();
+extern s32 Unit_UnequipFirstMatchingItem();
 static inline s32 hf(s32 o, s32 m) { return (Unit_GetProperty(o, 8) & m) != 0; }
 static inline s32 hz(s32 o, s32 k) { return Unit_GetProperty(o, k) == 0; }
 s32 func_020cceb0(S *s, u32 op)
@@ -1062,7 +1062,7 @@ s32 func_020cceb0(S *s, u32 op)
     case 0x6a5: {
         s32 l_50;
         ScriptVm_ReadArguments(s, data_0211d9c8, &G.l_d8, &l_50);
-        func_020f1644(G.l_d8, ((u32)(l_50 << 16) >> 16));
+        Unit_UnequipFirstMatchingItem(G.l_d8, ((u32)(l_50 << 16) >> 16));
         return 2;
     }
     case 0x6a6: {

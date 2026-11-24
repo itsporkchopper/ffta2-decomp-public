@@ -23,7 +23,7 @@ extern s32 EfxTransform_Find(s32, s32);
 extern void EfxTransform_Create(s32, s32, s32, s32, s32, s32);
 extern void func_0203761c(E *, s32, s32, s32);
 extern void func_0203a4cc(C *, X *, s32);
-extern void func_0202fac0(s32, s32, s32, s32, s32, s32, s32);
+extern void EfxNode_ActivateFromResources(s32, s32, s32, s32, s32, s32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -94,9 +94,9 @@ b3:
         v = c->id | (e->f0 << 8);
     }
     if (e->f2 == 0) {
-        func_0202fac0(e->f10, e->f12, e->fc - e->f8, idx, v, e->f0, idx);
+        EfxNode_ActivateFromResources(e->f10, e->f12, e->fc - e->f8, idx, v, e->f0, idx);
     } else {
-        func_0202fac0(e->f10, e->f12, z, z, v, e->f0, z);
+        EfxNode_ActivateFromResources(e->f10, e->f12, z, z, v, e->f0, z);
     }
 next:
     i++;

@@ -12,7 +12,7 @@ extern s32 UnitActor_FindByUnit(u8 *, s32);
 extern void UnitActor_Release(u8 *, s32);
 extern void func_020baa44(s32);
 extern void func_020441e0(s32, u8 *, u8 *);
-extern void func_020ba9f8(s32, u32, u32, s32);
+extern void Unit_PlaceInBattle(s32, u32, u32, s32);
 extern s32 UnitActor_GetOrCreateDefault(u8 *, s32);
 extern void UnitActor_SetVisible(s32, s32);
 extern void UnitActor_SetAlpha(s32, s32);
@@ -65,7 +65,7 @@ c3: if ((u32)i < 6) goto b3;
     goto c4;
 b4: if (g[i] != 0 && (fl[i] != 0 || g[i] != Battle_GetContext()->f940[i])) {
         func_020441e0(i, &pr[1], &pr[0]);
-        func_020ba9f8(g[i], pr[1], pr[0], 0);
+        Unit_PlaceInBattle(g[i], pr[1], pr[0], 0);
         x4 = UnitActor_GetOrCreateDefault(Battle_GetContext()->f9db8, g[i]);
         UnitActor_SetVisible(x4, 1);
         UnitActor_SetAlpha(x4, 0);

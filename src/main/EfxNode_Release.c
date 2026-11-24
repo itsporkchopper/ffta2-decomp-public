@@ -6,9 +6,9 @@ typedef struct L {
 } L;
 typedef struct G { L *f0; L *head; L *tail; } G;
 extern G *data_02128b80;
-extern void func_0202fa38(L *l);
+extern void EfxNode_ReleaseElements(L *l);
 extern void Mem_FreeAny(void *p);
-extern u32 func_0202f728(s32 id, s32 b);
+extern u32 EfxNode_RemoveTransformKeyReference(s32 id, s32 b);
 extern void EfxTransform_ReleaseByKeyAndContext(s32 id, s32 b);
 
 void EfxNode_Release(L *node)
@@ -22,9 +22,9 @@ void EfxNode_Release(L *node)
     if (nextNode != 0) nextNode->prev = node->prev;
     else context->tail = node->prev;
     if (node->payload != 0) {
-        func_0202fa38(node);
+        EfxNode_ReleaseElements(node);
         Mem_FreeAny(node->payload);
     }
-    if (func_0202f728(node->compoundKey, node->contextIndex) == 0) EfxTransform_ReleaseByKeyAndContext(node->compoundKey, node->contextIndex);
+    if (EfxNode_RemoveTransformKeyReference(node->compoundKey, node->contextIndex) == 0) EfxTransform_ReleaseByKeyAndContext(node->compoundKey, node->contextIndex);
     Mem_FreeAny(node);
 }

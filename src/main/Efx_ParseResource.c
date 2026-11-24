@@ -15,8 +15,8 @@ extern u8 *Mem_AllocByCategory(s32 n, s32 i);
 extern void Efx_ParseResourceChunk(u8 *p, s32 n);
 extern void MI_CpuCopy8(u8 *src, u8 *dst, s32 n);
 extern void MI_CpuFill8(u8 *dst, s32 v, s32 n);
-extern void func_0202f5fc(u8 *a, s32 n);
-extern void func_0202bdd4(u8 *a, s32 n);
+extern void EfxNodeResource_Bind(u8 *a, s32 n);
+extern void EfxElementResource_Bind(u8 *a, s32 n);
 extern void EfxTransformResource_Bind(u8 *a, s32 n);
 extern void EfxSequenceResource_BindDescriptor(u8 *a);
 extern void EfxSequenceResource_BindCommandDescriptor(u8 *a, s32 n);
@@ -83,7 +83,7 @@ body:
             len = (s32)(r6 + blockBytes);
             goto tt8;
         bb8:
-            func_0202f5fc(r6 + 0xc, r8 - 0x10);
+            EfxNodeResource_Bind(r6 + 0xc, r8 - 0x10);
             r6 += r8;
             r8 = *(s32 *)r6;
             chunkHeader = r6 + 4;
@@ -117,7 +117,7 @@ body:
             len = (s32)(r6 + blockBytes);
             goto tta;
         bba:
-            func_0202bdd4(r6 + 0xc, r8 - 0x10);
+            EfxElementResource_Bind(r6 + 0xc, r8 - 0x10);
             r6 += r8;
             r8 = *(s32 *)r6;
             chunkHeader = r6 + 4;

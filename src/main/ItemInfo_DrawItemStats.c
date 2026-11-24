@@ -17,7 +17,7 @@ extern u8 *ItemData_GetRecord(u32 a);
 extern void SubOam_ClearRange(s32 a, s32 b);
 extern void ItemInfo_DrawNumber(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
 extern s32 SaveData_GetByteVariable(s32 a);
-extern u32 func_020efde8(s32 a, u32 b, s32 c, void *out);
+extern u32 ItemAbility_BuildLearningRows(s32 a, u32 b, s32 c, void *out);
 extern u32 ItemInfo_GetAbilityIconIndex(u32 a);
 extern void MenuGraphics_DrawSubSpriteRange(void *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void ItemInfo_UploadJobLabel(u32 a, u32 b);
@@ -86,7 +86,7 @@ t:
             ItemInfo_DrawNumber(0, p[0x16], 3, (s16)(C(0x2a) + C(0x2c)), C(0x3c), C(0xa), 0, 1, -1, 0, 0);
         }
     }
-    n = func_020efde8(0, gItemInfoState.h4, 3, e);
+    n = ItemAbility_BuildLearningRows(0, gItemInfoState.h4, 3, e);
     w = data_02132c00;
     i = 0;
     goto cond1;

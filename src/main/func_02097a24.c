@@ -11,8 +11,8 @@ extern void func_02097a0c(void);
 extern void BitArray_Set(u32, s32, s32);
 extern void func_02096bec(s32, u8 *, u8 *);
 extern s32 func_02096b14(void);
-extern s32 func_020ba268(u32, u32);
-extern void func_020ba9f8(void *, u32, u32, u32);
+extern s32 Battle_FindUnitAtTile(u32, u32);
+extern void Unit_PlaceInBattle(void *, u32, u32, u32);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_GetOrCreateDefault(u8 *, void *);
 
@@ -67,7 +67,7 @@ b2:
     goto c3;
 b3:
     func_02096bec(k, &pr[1], &pr[0]);
-    if (func_020ba268(pr[1], pr[0]) == 0) {
+    if (Battle_FindUnitAtTile(pr[1], pr[0]) == 0) {
         found = 1;
         goto after;
     }
@@ -81,7 +81,7 @@ after:
         if (a < (b >> 2)) {
             BitArray_Set(Unit_GetProperty(q, 0x27), 3, 1);
         }
-        func_020ba9f8(q, pr[1], pr[0], key);
+        Unit_PlaceInBattle(q, pr[1], pr[0], key);
         UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, q);
         res = 1;
     }

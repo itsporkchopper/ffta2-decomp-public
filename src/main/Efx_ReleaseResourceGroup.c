@@ -11,8 +11,8 @@ extern void *data_02128b74;
 extern void func_02036774(void);
 extern void EfxSequenceResource_ClearTable(void);
 extern void EfxTransformResource_ReleaseTable(void);
-extern void func_0202f3f4(void);
-extern void func_0202bbf4(void);
+extern void EfxNodeResource_ReleaseTable(void);
+extern void EfxElementResource_ReleaseTable(void);
 extern void Efx_ReleaseInstancesByResourceGroup(A *n);
 extern void Mem_FreeAny(A *n);
 
@@ -35,9 +35,9 @@ void Efx_ReleaseResourceGroup(A *group)
     data_02128b64 = (u8 *)group + 0x220;
     EfxTransformResource_ReleaseTable();
     data_02128b84 = (u8 *)group + 0x224;
-    func_0202f3f4();
+    EfxNodeResource_ReleaseTable();
     data_02128b74 = (u8 *)group + 0x228;
-    func_0202bbf4();
+    EfxElementResource_ReleaseTable();
     Efx_ReleaseInstancesByResourceGroup(group);
     Mem_FreeAny(group);
 }

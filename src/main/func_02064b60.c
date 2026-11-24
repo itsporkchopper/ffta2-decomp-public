@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern u32 Unit_GetProperty(u32, u32);
-extern void func_020b9e78(u32);
+extern void BattleSlot_UpdateDerivedProperties(u32);
 void func_02064b60(void)
 {
     u32 buf[12];
@@ -9,7 +9,7 @@ void func_02064b60(void)
     s32 i = 0;
     goto cond;
 body:
-    func_020b9e78(Unit_GetProperty(buf[i], 1));
+    BattleSlot_UpdateDerivedProperties(Unit_GetProperty(buf[i], 1));
     i++;
 cond:
     if (i < n) goto body;

@@ -54,7 +54,7 @@ typedef struct {
 
 extern void func_02031860(N *, void *, s32);
 extern V16 Curve_EvaluateVector(void *, s32);
-extern u32 func_0202ec9c(void *);
+extern u32 EfxNode_GetSourceTransformId(void *);
 extern void *EfxTransform_Find(u32, u32);
 extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
@@ -113,7 +113,7 @@ after:
             }
             break;
         case 7:
-            x = func_0202ec9c(o);
+            x = EfxNode_GetSourceTransformId(o);
             goto chk;
         default:
             break;

@@ -45,7 +45,7 @@ extern void MenuText_UpdateCachedMessage(void *p, u32 v, s32 a, s32 b, s32 c, vo
 extern void ItemInfo_UpdateItemIcon(u32 a, u32 b, u32 c);
 extern void MenuText_ClearCachedMessage(void *p, void *q);
 extern u32 func_020bc1e8(u32 o);
-extern u32 func_020efde8(u32 o, u32 h, u32 c, void *out);
+extern u32 ItemAbility_BuildLearningRows(u32 o, u32 h, u32 c, void *out);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void ResourceHeap_Free(u32 a, void *p);
 extern void *ResourceHeap_Alloc(u32 a, u32 n);
@@ -99,7 +99,7 @@ void ItemInfo_RebuildDetailContent(u32 a)
     case 3: {
         { u32 v_ = (u16)(gItemInfoState.f4 + 0x2af8); MenuText_UpdateCachedMessage(gItemInfoDetailTextHandles, v_, data_02132c14[0x68 / 2], data_02132c14[0x6a / 2], 3, r6, 0); }
         ItemInfo_UpdateItemIcon(0, gItemInfoState.f4, 3);
-        n = func_020efde8(gItemInfoState.f14, gItemInfoState.f4, 3, &l.rows[0]);
+        n = ItemAbility_BuildLearningRows(gItemInfoState.f14, gItemInfoState.f4, 3, &l.rows[0]);
         i = 0;
         goto c2;
     b2:

@@ -11,7 +11,7 @@ typedef struct {
     u8 *f1ec; void *f1f0; u16 h1f4; u16 h1f6;
 } Q;
 extern u32 *data_02128b80;
-extern void func_0202fc14(s32 a, void *o);
+extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 extern void func_02031abc(void *o, void *x);
 extern s32 FX_ModS32(s32 a, u32 b);
 extern s32 Curve_EvaluateChannel(void *a, s32 b);
@@ -23,7 +23,7 @@ extern void func_020316cc(void *o);
 extern u8 *EfxTransform_Find(void *h, u32 i);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern u8 *EfxNode_Find(void *a, s32 b, s32 c);
-extern s32 func_0202f388(void *a, void *b);
+extern s32 EfxNode_ContainsElement(void *a, void *b);
 
 s32 func_020313d0(Q *o, X *x, s32 dt)
 {
@@ -38,7 +38,7 @@ s32 func_020313d0(Q *o, X *x, s32 dt)
         o->f28 = 0;
     }
     if (o->f30 != 0 && o->f20 > (o->f30 << 12)) {
-        func_0202fc14(3, o);
+        EfxNode_ProcessActivationSlots(3, o);
         func_02031abc(o, x);
         return 0;
     }
@@ -94,7 +94,7 @@ cond:
     if (o->f2) {
         u8 *r = EfxNode_Find(o->f1f0, o->h1f6, o->h1f4);
         if (r != 0) {
-            if (func_0202f388(r, o->f1ec) == 1) {
+            if (EfxNode_ContainsElement(r, o->f1ec) == 1) {
                 o->v160 = *(V4 *)(o->f1ec + 0x50);
                 o->m170[3] = *(V4 *)(o->f1ec + 0x50);
             }
@@ -102,7 +102,7 @@ cond:
     }
     if (o->p10->b44 == 0) {
         func_020316cc(o);
-        func_0202fc14(2, o);
+        EfxNode_ProcessActivationSlots(2, o);
     }
     return n;
 }

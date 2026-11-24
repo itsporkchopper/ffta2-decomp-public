@@ -22,7 +22,7 @@ extern s32 _s32_div_f(s32 a, s32 b);
 extern u32 func_0210f8ec(u32 o);
 extern void ItemInfo_UploadStatTilemap(u32 a);
 extern E *ItemData_GetRecord(u32 h);
-extern void func_020b9d28(void *out, u32 o, u32 z);
+extern void Unit_CalculateEquipmentStats(void *out, u32 o, u32 z);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 SaveData_GetByteVariable(u32 n);
 extern void func_020b7c40(u32 o, u32 id, void *out);
@@ -80,7 +80,7 @@ void ItemInfo_DrawUnitStats(void)
         goto fin;
     }
     if (gItemInfoStatComparison != 2) {
-        func_020b9d28(l.b, gItemInfoState.f14, 0);
+        Unit_CalculateEquipmentStats(l.b, gItemInfoState.f14, 0);
         BUF(4, 0x2e)
         BUF(5, 0x30)
         BUF(6, 0x32)

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_0202feec(void);
+extern void EfxNode_DrawAll(void);
 
 void func_020391f4(void)
 {
-    func_0202feec();
+    EfxNode_DrawAll();
 }

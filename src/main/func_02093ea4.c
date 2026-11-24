@@ -1,13 +1,13 @@
 #include "types.h"
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 UnitRoster_GetArray();
-extern u32 func_020ba970();
-extern u32 func_020b98a0();
+extern u32 Unit_FindByTemplate();
+extern u32 Unit_FindFreeRecord();
 extern void MI_CpuFill8();
-extern void func_020b9360();
-extern void func_020b96c0();
+extern void Unit_InitRecord();
+extern void Unit_RerollDuplicateName();
 extern u32 UnitData_GetProperty();
-extern void func_020ba9f8();
+extern void Unit_PlaceInBattle();
 typedef struct { u8 f0, f1; u8 p[12]; u16 fe; u32 rest[3]; } Q;
 typedef struct { u32 w[7]; } Q2;
 typedef struct { Q q; u8 f1c, f1d, f1e, f1f, f20; } S;
@@ -57,7 +57,7 @@ u32 func_02093ea4(S *a)
             f = 1;
             goto l1;
         } else {
-            h = func_020ba970(a->q.f0);
+            h = Unit_FindByTemplate(a->q.f0);
             if (h == 0) return h;
             goto end;
         }
@@ -65,34 +65,34 @@ u32 func_02093ea4(S *a)
     case 2:
     case 3:
     l1:
-        h = func_020b98a0(1);
+        h = Unit_FindFreeRecord(1);
         if (h == 0) return h;
     l2:
         MI_CpuFill8(&l, 0, 0x1c);
         *(Q2 *)&l = *(Q2 *)a;
         l.fe |= 0x10;
-        func_020b9360(h, &l);
-        if (m8(h, 1) || m8(h, 4)) func_020b96c0(h, 1);
-        if (f != 0) func_020b96c0(h, 1);
+        Unit_InitRecord(h, &l);
+        if (m8(h, 1) || m8(h, 4)) Unit_RerollDuplicateName(h, 1);
+        if (f != 0) Unit_RerollDuplicateName(h, 1);
         break;
     case 4:
         if (UnitData_GetProperty(h, a->q.f1, 0x8d) != 0) {
             s4 = h;
             goto l1;
         }
-        h = func_020b98a0(2);
+        h = Unit_FindFreeRecord(2);
         if (h == 0) return h;
         MI_CpuFill8(&l, f, 0x1c);
         *(Q2 *)&l = *(Q2 *)a;
         l.fe |= 0x40;
         s4 = 0;
-        func_020b9360(h, &l);
+        Unit_InitRecord(h, &l);
         break;
     default:
         break;
     }
 end:
     *(u8 *)(h + 8) = a->f20;
-    func_020ba9f8(h, a->f1c, a->f1d, s4);
+    Unit_PlaceInBattle(h, a->f1c, a->f1d, s4);
     return h;
 }

@@ -45,7 +45,7 @@ typedef struct {
 } Msg;
 
 extern Obj *PartyMenu_GetSelectedEntry(Self *);
-extern void func_020f1850(void *, u32, u32, s32);
+extern void Unit_ClearEquipmentForReplacement(void *, u32, u32, s32);
 extern u32 func_020efae0(void *, void *, u32, u32 *);
 extern void Unit_SetEquipmentSlot(void *, u32, u32, s32);
 extern void ItemInfo_RequestRefresh(void);
@@ -67,14 +67,14 @@ void func_ov011_021394a0(Self *self, Msg *m) {
     ix = e->idx[m->w8];
     it = &e->item[ix];
     o = PartyMenu_GetSelectedEntry(self);
-    func_020f1850(o, t->b2, *e->item[ix].p, 1);
+    Unit_ClearEquipmentForReplacement(o, t->b2, *e->item[ix].p, 1);
     w = func_020efae0(o, e->item[ix].p, t->b2, &flag);
     if ((w & 0x20) && flag != 0) {
         i = 0;
         goto cond;
 body:
         if (*it->p == o->h44[i]) {
-            func_020f1850(o, (u8)i, *it->p, 1);
+            Unit_ClearEquipmentForReplacement(o, (u8)i, *it->p, 1);
             goto done;
         }
         i++;

@@ -9,7 +9,7 @@ typedef struct {
 
 extern s32 func_020b5110(void *);
 extern void func_02098bf8(void *);
-extern void func_020b89a0(void *, s32);
+extern void Unit_ChangeType(void *, s32);
 extern void func_ov011_021429fc(void *);
 extern void func_ov011_02142c10(void *);
 
@@ -17,7 +17,7 @@ s32 func_ov011_02140fc4(Self *self) {
     if (func_020b5110(*self->p) != 0) {
         func_02098bf8(*self->p);
     } else {
-        func_020b89a0(*self->p, self->b60d);
+        Unit_ChangeType(*self->p, self->b60d);
     }
     func_ov011_021429fc(self->p);
     func_ov011_02142c10(self->p);

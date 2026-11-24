@@ -2,7 +2,7 @@
 
 extern s32 Unit_GetProperty(s32, s32);
 extern void Unit_GetTilePosition(s32, u8 *, u8 *);
-extern s32 func_020ba268(u32, u32);
+extern s32 Battle_FindUnitAtTile(u32, u32);
 
 static inline BOOL z6(s32 o) { return Unit_GetProperty(o, 6) == 0; }
 
@@ -34,7 +34,7 @@ by:
     goto cx;
 bx:
     if (fl != 0) {
-        if (func_020ba268(x, y) != 0) return 1;
+        if (Battle_FindUnitAtTile(x, y) != 0) return 1;
     } else {
         if (x == pr[1] && y == pr[0]) return 1;
     }

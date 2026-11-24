@@ -35,7 +35,7 @@ typedef struct {
 extern void func_ov011_02140f58(void *, u8, s32);
 extern void *Unit_GetProperty(Obj *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern u32 func_020f1850(Obj *, u8, u16, s32);
+extern u32 Unit_ClearEquipmentForReplacement(Obj *, u8, u16, s32);
 extern void Unit_SetEquipmentSlot(Obj *, u8, u16, s32);
 extern void func_ov011_02140f20(void *, u16);
 extern void func_0210a748(s32);
@@ -51,7 +51,7 @@ void func_ov011_02133d98(Self *self) {
     o = self->ctx->p6c->o;
     func_ov011_02140f58(self->ctx->p6c, (u8)self->w90, 1);
     MI_CpuCopy8(Unit_GetProperty(o, 0x25), buf, 10);
-    m = func_020f1850(o, (u8)self->w90, (u16)self->lo, 0);
+    m = Unit_ClearEquipmentForReplacement(o, (u8)self->w90, (u16)self->lo, 0);
     if (m != 0) {
         i = 0;
         goto cond;

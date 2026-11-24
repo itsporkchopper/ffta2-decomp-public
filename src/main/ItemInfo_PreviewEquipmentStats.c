@@ -4,7 +4,7 @@ extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 fc; u32
 extern u32 gItemInfoStatComparison;
 extern u8 data_021326d8[];
 extern void ItemInfo_RequestRefresh();
-extern void func_020b9d28(void *p, u32 a, u32 b);
+extern void Unit_CalculateEquipmentStats(void *p, u32 a, u32 b);
 
 void ItemInfo_PreviewEquipmentStats(u32 equipment)
 {
@@ -12,5 +12,5 @@ void ItemInfo_PreviewEquipmentStats(u32 equipment)
         ItemInfo_RequestRefresh();
     }
     gItemInfoStatComparison = 1;
-    func_020b9d28(data_021326d8, gItemInfoState.selectedUnit, equipment);
+    Unit_CalculateEquipmentStats(data_021326d8, gItemInfoState.selectedUnit, equipment);
 }

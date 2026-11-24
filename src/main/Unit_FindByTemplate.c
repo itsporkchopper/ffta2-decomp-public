@@ -1,0 +1,30 @@
+#include "types.h"
+
+extern u32 Unit_GetProperty(void *u, u32 n);
+extern u8 *func_020bcaa4(void);
+extern void *UnitRoster_FindByProperty(u32 a, void *u);
+
+static inline BOOL z6(void *unit)
+{
+    return Unit_GetProperty(unit, 6) == 0;
+}
+
+void *Unit_FindByTemplate(void *templateId)
+{
+    u8 *unitCursor;
+    s32 i;
+
+    if (templateId == 0) return 0;
+    unitCursor = func_020bcaa4();
+    i = 0;
+    goto cond;
+body:
+    if (!z6(unitCursor)) {
+        if (templateId == (void *)Unit_GetProperty(unitCursor, 4)) return unitCursor;
+    }
+    i++;
+    unitCursor += 0x11c;
+cond:
+    if (i < 0xc) goto body;
+    return UnitRoster_FindByProperty(4, templateId);
+}

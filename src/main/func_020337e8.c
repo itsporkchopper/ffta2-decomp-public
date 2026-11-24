@@ -11,7 +11,7 @@ extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
-extern void func_0202fc14(s32 a, void *o);
+extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
 
 typedef struct {
     u8 p0[0x30]; u8 p30[0x48 - 0x30];
@@ -79,5 +79,5 @@ void func_020337e8(u8 *o)
     *(s32 *)(o + 0x234) = 0x1000;
     *(V16 *)(o + 0x60) = *(V16 *)(o + 0x50);
     *(V16 *)(o + 0x50) = *(V16 *)(o + 0x238);
-    func_0202fc14(2, o);
+    EfxNode_ProcessActivationSlots(2, o);
 }

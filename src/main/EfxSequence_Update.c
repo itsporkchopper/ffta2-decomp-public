@@ -68,7 +68,7 @@ extern O *data_02128f3c;
 extern G *gEfxCurrentInstance;
 extern struct { u32 f0; u32 f4; } *data_02128b80;
 extern s32 func_0203a58c(void *, s32, s32);
-extern s32 func_0202f804(s32, s32);
+extern s32 EfxNode_RequestTransformKeyRelease(s32, s32);
 extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void func_0203a24c(void *);
 extern void Mem_FreeAny(void *);
@@ -99,7 +99,7 @@ b0:
             serial = command->serial;
             contextIndex = command->contextIndex;
             if (func_0203a58c(command, delta, i) == 0) {
-                if (func_0202f804(serial, (s8)contextIndex) == 0) {
+                if (EfxNode_RequestTransformKeyRelease(serial, (s8)contextIndex) == 0) {
                     entryCount = command->descriptor->f3;
                     k = 1;
                     goto ck;

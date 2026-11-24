@@ -16,8 +16,8 @@ typedef struct {
 
 extern void func_ov011_021429fc(P *);
 extern void func_ov011_0213e7fc(Self *, P *);
-extern void func_020f160c(void *);
-extern void func_020b998c(void *);
+extern void Unit_ClearEquipmentSlots(void *);
+extern void Unit_ClearRecord(void *);
 
 void func_ov011_02140548(Self *self) {
     P sp;
@@ -58,6 +58,6 @@ c3:
 d3:
     self->cnt = ((volatile Self *)self)->cnt - 1;
     func_ov011_0213e7fc(self, self->arr[r4]);
-    func_020f160c(sp.w0);
-    func_020b998c(sp.w0);
+    Unit_ClearEquipmentSlots(sp.w0);
+    Unit_ClearRecord(sp.w0);
 }

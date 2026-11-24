@@ -6,7 +6,7 @@ typedef struct {
 } Self;
 
 extern s32 func_ov011_02141340(Self *, u16 *);
-extern void func_020f160c(void *);
+extern void Unit_ClearEquipmentSlots(void *);
 extern void Unit_SetEquipmentSlot(void *, u8, u32, s32);
 
 void func_ov011_021414e8(Self *self) {
@@ -17,7 +17,7 @@ void func_ov011_021414e8(Self *self) {
     o = *self->p;
     if (o == 0) return;
     if (func_ov011_02141340(self, buf) == 0) return;
-    func_020f160c(o);
+    Unit_ClearEquipmentSlots(o);
     i = 0;
     goto cond;
 body:

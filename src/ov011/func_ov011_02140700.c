@@ -11,7 +11,7 @@ typedef struct {
 
 extern s32 SaveData_GetFlag(s32);
 extern s32 func_020bacb8(void);
-extern s32 func_020b98a0(s32);
+extern s32 Unit_FindFreeRecord(s32);
 extern void MI_CpuCopy8(u32, s32, s32);
 extern void Inventory_RegisterUnitEquipment(s32, s32);
 extern void func_020ba740(s32);
@@ -30,7 +30,7 @@ s32 func_ov011_02140700(Self *self) {
     if (func_020bacb8() >= r4) {
         return r5;
     }
-    t = func_020b98a0(0);
+    t = Unit_FindFreeRecord(0);
     MI_CpuCopy8(self->p6c->w0, t, 0x11c);
     Inventory_RegisterUnitEquipment(t, 1);
     func_020ba740(t);
