@@ -1,0 +1,289 @@
+{
+  "canonical_history": {
+    "rows": 2784,
+    "accepted_unique_old_and_new": 2697,
+    "historical_drops": 87,
+    "unresolvedIDs": 83,
+    "prior_four_resolvedIDs_unchanged": [
+      "func_02027de8",
+      "func_02027e44",
+      "func_020290b4",
+      "func_020496cc"
+    ],
+    "new_canonical_exceptions": 0
+  },
+  "status": "PASS_ADDITIVE_INDEPENDENT_CONTEXT_CHRONOLOGY_NAMESPACE",
+  "source_stage": "gatedcheckpoint29 physical source114f2c3d; UIExtra02 unapplied",
+  "all7711_current_bytes_match_own29_proof": true,
+  "source_archive": {
+    "path": "ui_extra_02_independent_source_before_application.zip",
+    "sha256": "8ab2391fcd1f3ea48e9a6cc6910e3774bc335c403c949add138775c3f39892f6",
+    "bytes": 4015304
+  },
+  "all_new_identifiers_absent_casefold_across_complete_source_and_headers": true,
+  "150_unique_UI_models": true,
+  "original149_141C_8ASM_retained": true,
+  "one_additive_sort_model_and_142nd_C": true,
+  "MI_CpuCopy8_reused_leaf_excluded_from150": true,
+  "old141_real_Clang_receipt": {
+    "path": "ui_extra_02_drafts/01_render_extrema_wording/ui_extra_02_ast_proofs.json",
+    "sha256": "8d106d420b6f98885febf80d28e680f681379601ec49607cb0a3932cb62376a6",
+    "bytes": 343081
+  },
+  "old25_Extrema_table": {
+    "path": "ui_extra_02_drafts/01_render_extrema_wording/ui_extra_02_out.tsv",
+    "sha256": "e40842a434949467a9f0f80297ff0a1c8865ad6b88a0e50e3ebb609ca702def8",
+    "bytes": 6172
+  },
+  "exact_six_finalCounter_replays": [
+    {
+      "model": "func_020b2910",
+      "path": "src/main/func_020b2910.c",
+      "old_hypothetical_path": "ui_extra_02_drafts/01_render_extrema_wording/ui_extra_02_ast/hypothetical/src/main/UiObj_SaveRenderExtrema.c",
+      "old_sha256": "e90e9565d24394f547307877deacbd2328659fa3c1c2afbb41337497e7b040c6",
+      "final_hypothetical_path": "ui_extra_02_ast/hypothetical/src/main/UiObj_SaveRenderCounters.c",
+      "final_sha256": "036aeb562da5e538959fe82f5ad03d49045fa02656af3c96f1e209b76678f103",
+      "difference_only_Save_Restore_Extrema_to_Counters": true
+    },
+    {
+      "model": "func_020b293c",
+      "path": "src/main/func_020b293c.c",
+      "old_hypothetical_path": "ui_extra_02_drafts/01_render_extrema_wording/ui_extra_02_ast/hypothetical/src/main/UiObj_RestoreRenderExtrema.c",
+      "old_sha256": "6b661b31d1a0e04a2c1ce338aacfbe5cabad3113a6319abfea97375b12965d80",
+      "final_hypothetical_path": "ui_extra_02_ast/hypothetical/src/main/UiObj_RestoreRenderCounters.c",
+      "final_sha256": "5ef64c980c6a945591faaf57b299b15b1869c4b69a1e670e812f0930f34a103c",
+      "difference_only_Save_Restore_Extrema_to_Counters": true
+    },
+    {
+      "model": "func_020fddb8",
+      "path": "src/main/func_020fddb8.c",
+      "old_hypothetical_path": "ui_extra_02_drafts/01_render_extrema_wording/ui_extra_02_ast/hypothetical/src/main/func_020fddb8.c",
+      "old_sha256": "125c74bf502c86c6e325656ca409d65cc8dfd1c7fc64618ce8647d03bc2a96f1",
+      "final_hypothetical_path": "ui_extra_02_ast/hypothetical/src/main/func_020fddb8.c",
+      "final_sha256": "145cbe3bc8a7d2db9d05fc46c17f1b7e021a6ca26aec515eec283142778ab3d1",
+      "difference_only_Save_Restore_Extrema_to_Counters": true
+    },
+    {
+      "model": "func_ov004_021357c8",
+      "path": "src/ov004/func_ov004_021357c8.c",
+      "old_hypothetical_path": "ui_extra_02_drafts/01_render_extrema_wording/ui_extra_02_ast/hypothetical/src/ov004/func_ov004_021357c8.c",
+      "old_sha256": "d6fa572e243a8c393e023460f97423ed7fbf15173ce83d3ee730d2f984cc22af",
+      "final_hypothetical_path": "ui_extra_02_ast/hypothetical/src/ov004/func_ov004_021357c8.c",
+      "final_sha256": "42973a80ff000a0222a5720b7470047a07d33c5b116a1f491d2a17c0f4056729",
+      "difference_only_Save_Restore_Extrema_to_Counters": true
+    },
+    {
+      "model": "func_ov004_02135ca4",
+      "path": "src/ov004/func_ov004_02135ca4.c",
+      "old_hypothetical_path": "ui_extra_02_drafts/01_render_extrema_wording/ui_extra_02_ast/hypothetical/src/ov004/func_ov004_02135ca4.c",
+      "old_sha256": "f6d2d64a8385fcc51db606786e237b1df62703e554d00918b1dd1fc755a70c5c",
+      "final_hypothetical_path": "ui_extra_02_ast/hypothetical/src/ov004/func_ov004_02135ca4.c",
+      "final_sha256": "d4078baa3fb3abfe380a7e05f01932dd5e47b81553bc27700d68e43c5aa1119d",
+      "difference_only_Save_Restore_Extrema_to_Counters": true
+    },
+    {
+      "model": "func_ov007_0213921c",
+      "path": "src/ov007/func_ov007_0213921c.c",
+      "old_hypothetical_path": "ui_extra_02_drafts/01_render_extrema_wording/ui_extra_02_ast/hypothetical/src/ov007/func_ov007_0213921c.c",
+      "old_sha256": "0a78ecf99a51e9cc05b1444d6f15e7f4acec9513ce98d967ec77f68634069f1d",
+      "final_hypothetical_path": "ui_extra_02_ast/hypothetical/src/ov007/func_ov007_0213921c.c",
+      "final_sha256": "ce16121ea39124db6b1cc0db1d81fb6767477d2345416ed71413ad2609c93aad",
+      "difference_only_Save_Restore_Extrema_to_Counters": true
+    }
+  ],
+  "fresh_context64_and_E68_layouts": [
+    {
+      "name": "func_020b2dc0",
+      "path": "ui_extra_02_independent_layouts/func_020b2dc0.c_base.txt",
+      "sha256": "ecc2836b2ccc85bcabb7049d9c446b1ac3f760b1de19191295a0b5f9363d921e",
+      "records": [
+        "\n         0 | struct B\n         0 |   u8[52] m\n        52 |   s32 f34\n        56 |   s32 f38\n        60 |   u8 f3c\n        61 |   u8 f3d\n           | [sizeof=64, align=4]\n\n"
+      ]
+    },
+    {
+      "name": "func_020b2ff0",
+      "path": "ui_extra_02_independent_layouts/func_020b2ff0.c_base.txt",
+      "sha256": "84a70c8e5eeee9b805977cb08c62969aaadad1263eb7b00ac4e16ee4dbf2c505",
+      "records": [
+        "\n         0 | struct B\n         0 |   u8[56] m\n        56 |   s32 f38\n        60 |   u8 f3c\n        61 |   u8 f3d\n        62 |   u8[2] pad\n           | [sizeof=64, align=4]\n\n",
+        "\n         0 | struct E\n         0 |   void * p\n         4 |   struct B b\n         4 |     u8[56] m\n        60 |     s32 f38\n        64 |     u8 f3c\n        65 |     u8 f3d\n        66 |     u8[2] pad\n           | [sizeof=68, align=4]\n\n"
+      ]
+    },
+    {
+      "name": "func_020b13b4",
+      "path": "ui_extra_02_independent_layouts/func_020b13b4.c_base.txt",
+      "sha256": "e39e08de273dbe714fd07e1ca4e8f759c44e95e947f1fe8b99bf0cebae51c6ff",
+      "records": [
+        "\n         0 | struct (unnamed at <stdin>:35:9)\n         0 |   u8[36] pad0\n        36 |   s32 f24\n        40 |   s32 f28\n        44 |   u8[8] pad2c\n        52 |   s32 f34\n        56 |   s32 f38\n        60 |   u8 b3c\n        61 |   u8 b3d\n        62 |   u8 b3e\n        63 |   u8 b3f\n           | [sizeof=64, align=4]\n\n"
+      ]
+    }
+  ],
+  "earlier_counter_reason_observation": {
+    "path": "ui_extra_02_independent_earlier_counter_reason_observation.tsv",
+    "sha256": "cef665a1c1d80a18971132ad479595eae784dd8650830115f8cb89b2d2b1cf66",
+    "bytes": 6181,
+    "original_observer_path": "unit_extra_05_history_observations/cef665a1c1d80a18971132ad479595eae784dd8650830115f8cb89b2d2b1cf66.tsv",
+    "classification": "same25 unsealed proposal, first4 tuples unchanged, earlier fifth-column Counter wording; not an independent accepted decision"
+  },
+  "current_records_immutable": {
+    "tools/renames.txt": {
+      "sha256": "2ee6a8dd13c0a9cec067f393157ec9b7724783a83c25368e9a14e3638993f97b",
+      "bytes": 112551
+    },
+    "docs/research/names/verified-2026-11-23.tsv": {
+      "sha256": "0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737",
+      "bytes": 492954
+    },
+    "docs/research/names/actor_locals_01_map.tsv": {
+      "sha256": "04650a16db88edea3ef8839071c7148d6bb56445adc0c977a267e03bc2198555",
+      "bytes": 119153
+    },
+    "docs/research/names/actor_locals_02_map.tsv": {
+      "sha256": "f6bfe1111300bc44b0d59d8949bcba5c8ca7951d240286b5453a192089bfd90f",
+      "bytes": 61969
+    },
+    "docs/research/names/auction_locals_01_map.tsv": {
+      "sha256": "6b477a0c203720b0b877af2ae6813cd990ad63bf2200df0a3d73cf3a903b97d5",
+      "bytes": 71745
+    },
+    "docs/research/names/auction_locals_02_map.tsv": {
+      "sha256": "a5209ffdc535f7ef8f08e531de429dd254a69778fea3bbf0997014704e2692fd",
+      "bytes": 96118
+    },
+    "docs/research/names/efx_curve_locals_02_map.tsv": {
+      "sha256": "03b5b93c5321c8b6130fa57bc5b695c9f586df26d13abe5c39d90b3b9e2a7647",
+      "bytes": 37711
+    },
+    "docs/research/names/efx_element_locals_01_map.tsv": {
+      "sha256": "91b8ae0cf4a6aa915a1a6e64d51f6579b4c7ee63b0584f6521483d37f72a23c2",
+      "bytes": 8660
+    },
+    "docs/research/names/efx_locals_01_map.tsv": {
+      "sha256": "0899ba05e3247ebbfba6e217110652391dc7d7cf0f4559979ee4ecf56e582b25",
+      "bytes": 72190
+    },
+    "docs/research/names/efx_locals_02_map.tsv": {
+      "sha256": "5825c7ec2be5d88c4c8ba14a4ab07a9f73c4af4f380f3dd4b3282c3e121fd658",
+      "bytes": 91295
+    },
+    "docs/research/names/efx_locals_03_map.tsv": {
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "bytes": 43859
+    },
+    "docs/research/names/efx_node_locals_03_map.tsv": {
+      "sha256": "31dd05ced10b4043c5cb9dd61b80b77ff83ec64a6ecfcc3dd83a3cf7d138718b",
+      "bytes": 78805
+    },
+    "docs/research/names/heap_locals_02_map.tsv": {
+      "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+      "bytes": 68426
+    },
+    "docs/research/names/inventory_locals_01_map.tsv": {
+      "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+      "bytes": 21879
+    },
+    "docs/research/names/item_locals_01_map.tsv": {
+      "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+      "bytes": 61309
+    },
+    "docs/research/names/item_selector_locals_01_map.tsv": {
+      "sha256": "99a18ebf6a80bc144e65610d74c518a19baefff868ee9306dc296aa59fc2c961",
+      "bytes": 214806
+    },
+    "docs/research/names/locals_heap_map.tsv": {
+      "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+      "bytes": 8290
+    },
+    "docs/research/names/map_locals_01_map.tsv": {
+      "sha256": "0056de91cb7154f273937cc68a2aadce0e3e8f3decd97604c7013ace0a674357",
+      "bytes": 118475
+    },
+    "docs/research/names/math_locals_01_map.tsv": {
+      "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+      "bytes": 135622
+    },
+    "docs/research/names/menu_locals_01_map.tsv": {
+      "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+      "bytes": 150480
+    },
+    "docs/research/names/overlay_locals_01_map.tsv": {
+      "sha256": "b4538d4374924eec6ec636892f4aa724ff984e718a436fd094d5bc5fc28eeb38",
+      "bytes": 59452
+    },
+    "docs/research/names/render_locals_01_map.tsv": {
+      "sha256": "ae726d4d012a828bcf1700cf41464cd8a068e3869bf8c77552524291a9cbcb50",
+      "bytes": 75434
+    },
+    "docs/research/names/render_locals_02_map.tsv": {
+      "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+      "bytes": 140541
+    },
+    "docs/research/names/runtime_locals_01_map.tsv": {
+      "sha256": "e055cf39010c9bc75a8379c4d01b7addfc3f803a4943b14d7b203d576e5cc3a5",
+      "bytes": 375
+    },
+    "docs/research/names/script_locals_02_map.tsv": {
+      "sha256": "e59b3aeb4b68c4819d2da873f5a9c280814d3b4a145fdd93a985a25a16ad0f27",
+      "bytes": 88491
+    },
+    "docs/research/names/sdk_locals_01_map.tsv": {
+      "sha256": "fb5dc68bf1e912542b5ee231a8dd69d0365d85a32bda1cb8152397ad84927dd8",
+      "bytes": 21404
+    },
+    "docs/research/names/sdk_locals_02_map.tsv": {
+      "sha256": "b3bf2167c3dd688770ca4cf697cc77ff84db4aa630e0d47f4814fcd5c4f8af10",
+      "bytes": 26132
+    },
+    "docs/research/names/sdk_locals_03_map.tsv": {
+      "sha256": "bde714847bb559061c6f6371d951c86fab9e74efe3edb1ab3cab501d37319578",
+      "bytes": 104295
+    },
+    "docs/research/names/sound_locals_01_map.tsv": {
+      "sha256": "c71399f5b307e1345b98b9fd234a66c8bf6a8ac4e3afe36db49570b1feb13598",
+      "bytes": 134846
+    },
+    "docs/research/names/sound_locals_02_map.tsv": {
+      "sha256": "ea35cf47e94eeaa8f37e76dc590dffcca84b4ca8a1cbbb5f86a224c2449cda2f",
+      "bytes": 71930
+    },
+    "docs/research/names/transform_locals_01_map.tsv": {
+      "sha256": "4ebb67d8ac4092b4f1971a4368eadb4886440d1257834a23109445dff8645977",
+      "bytes": 78752
+    },
+    "docs/research/names/ui_locals_01_map.tsv": {
+      "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+      "bytes": 166140
+    },
+    "docs/research/names/unit_locals_02_map.tsv": {
+      "sha256": "41abb5e2a1655c70626b50c1f8f61399f62adb54d0739e590ea0e207462dccaa",
+      "bytes": 41438
+    },
+    "docs/research/names/unit_locals_03_map.tsv": {
+      "sha256": "5111227a790ced1a7fa064b0404af7fd6b87224dc9575ebf9203c5b257d02e6c",
+      "bytes": 16978
+    },
+    "docs/research/names/unit_locals_04_map.tsv": {
+      "sha256": "db0ced0bdd81cf4aabddc982f1868e3139171e16955aef65e64d7cd5c38a1f57",
+      "bytes": 56400
+    },
+    "docs/research/names/unit_locals_05_map.tsv": {
+      "sha256": "e4a4194290d0c59ab1dbc691e554b389667455fcde8ae64e6df3ea4f4ccadce8",
+      "bytes": 72902
+    },
+    "docs/research/names/vm_locals_01_map.tsv": {
+      "sha256": "067ab5e7f7de3dc29414cc449b28ae7dd247ca75bf2fae7d269dd1cf4ed62502",
+      "bytes": 42554
+    }
+  },
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+    "binary_sha256": "0bd93edaf7552f46edeb6bda6ad5388982d9b45e85c2b5c84e730a5eaadac76d",
+    "script_sha256": "bf5b90c21f5a7b6250eb65e1da1490bc7a0e7a572d59a70e6bfffca9b8dea0f1",
+    "clang_binary_sha256": "179301dcb41ea78accc3fa0048a7e6f6710d891945a751a34addd622020c1818",
+    "clang_version": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+  },
+  "author_validator_imported_or_executed": false,
+  "production_Git_native_build_config_docs_records_mutations": 0
+}

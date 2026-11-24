@@ -1,0 +1,97 @@
+{
+  "status": "MANDATORY_INDEPENDENT_APPROVED_NAME_AND_REASON_CORRECTIONS",
+  "original_TSV_sha256": "c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa",
+  "reviewed_TSV_sha256": "cebcc14cf782b16295e14f1f886298b81a970e7a9f77e6c02e47e91029ca24e8",
+  "rows": 25,
+  "order_kind_old_action_unchanged": true,
+  "name_changes": 2,
+  "reason_changes": 4,
+  "edits": [
+    {
+      "old_symbol": "func_0205902c",
+      "original_row": [
+        "func",
+        "func_0205902c",
+        "UnitActor_LoadAnimation",
+        "keep",
+        "Loads and binds the requested animation through the complete loader, restores palette-update enablement and synchronizes actor-dependent draw flags; preserves readiness failure."
+      ],
+      "reviewed_row": [
+        "func",
+        "func_0205902c",
+        "UnitActor_LoadAnimation",
+        "keep",
+        "Runs the loader in binding mode; zero returns early, while sentinel hide/clear/no-current successes can return nonzero without binding an entry. On nonzero, keeps the original palette-enable restoration and actor/unit draw-update sequence."
+      ],
+      "changed_columns": [
+        5
+      ]
+    },
+    {
+      "old_symbol": "func_020622f8",
+      "original_row": [
+        "func",
+        "func_020622f8",
+        "Unit_ResolveSpriteResource",
+        "keep",
+        "Resolves a sprite resource through a temporary status-bit11 override when requested, otherwise forwards the unit-data resource result; source void prototype and physical r0 result remain exact."
+      ],
+      "reviewed_row": [
+        "func",
+        "func_020622f8",
+        "Unit_ResolveSpriteResource",
+        "keep",
+        "Uses a temporary status-bit11 override only when raw unit flag0x20 is clear and caller input is nonzero; only a nonzero override returns early. Skipped/zero override paths forward the base unit-data result. Original void declaration and physical r0 forwarding remain exact."
+      ],
+      "changed_columns": [
+        5
+      ]
+    },
+    {
+      "old_symbol": "func_02059798",
+      "original_row": [
+        "func",
+        "func_02059798",
+        "UnitActor_UpdateInstanceTileGrayscale",
+        "keep",
+        "Position callback sets or clears the sprite-instance grayscale draw flag from the current tile bit; actual draw consumption writes equal RGB components, and callback data is unused."
+      ],
+      "reviewed_row": [
+        "func",
+        "func_02059798",
+        "UnitActor_UpdateInstanceTileVertexColorMode",
+        "keep",
+        "Position callback updates the instance draw flag from the current tile bit; the draw receiver replicates the low5 vertex-color bits into R,G,B. Callback data is unused and the original single-argument signature/return0 remain."
+      ],
+      "changed_columns": [
+        3,
+        5
+      ]
+    },
+    {
+      "old_symbol": "func_02059a48",
+      "original_row": [
+        "func",
+        "func_02059a48",
+        "UnitActor_SetTileGrayscaleUpdatesEnabled",
+        "keep",
+        "Installs or removes the actor-instance tile grayscale callback, clears grayscale on disable, and invalidates all three previous-position coordinates; callbackData remains the actor."
+      ],
+      "reviewed_row": [
+        "func",
+        "func_02059a48",
+        "UnitActor_SetTileVertexColorUpdatesEnabled",
+        "keep",
+        "Installs or removes the actor-instance tile vertex-color callback, clears its draw flag on disable, and invalidates all three previous-position coordinates. Enable stores actor as callback data; disable leaves the existing data word unchanged."
+      ],
+      "changed_columns": [
+        3,
+        5
+      ]
+    }
+  ],
+  "scope_or_source_type_ABI_changes": false,
+  "basis": "Actual complete owner bodies and receiver definitions;vertex RGB packing does not by itself establish grayscale textured pixels. Final independent AST/ROM/history proofs remain separate.",
+  "original_author_files_immutable": true,
+  "independent_proofs_sha256": "61d089ce27c7d878a5db1031a5fc5f2d8915c345f2989d5b2b7f1c604c89d9b8"
+}

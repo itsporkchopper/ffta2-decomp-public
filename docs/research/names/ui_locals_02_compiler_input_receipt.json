@@ -1,0 +1,63 @@
+{
+  "status": "CURRENT_DYNAMIC_INPUT_PROVENANCE",
+  "observed_at_source_stage": "GATED29 atcoordinator114f2c3d;sourceequalinitial7711;noGitlookup",
+  "Python": {
+    "invoked": "/usr/bin/python3",
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+    "binary_sha256": "0bd93edaf7552f46edeb6bda6ad5388982d9b45e85c2b5c84e730a5eaadac76d"
+  },
+  "Clang_invocation": {
+    "path": "/usr/bin/clang",
+    "resolved": "/usr/bin/clang",
+    "binary_sha256": "179301dcb41ea78accc3fa0048a7e6f6710d891945a751a34addd622020c1818",
+    "version": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+  },
+  "Clang_current_xcrun_backend": {
+    "path": "/Library/Developer/CommandLineTools/usr/bin/clang",
+    "resolved": "/Library/Developer/CommandLineTools/usr/bin/clang",
+    "sha256": "dd5f78089485eba849609694933d55768c58ff27d629ee96fd3cb5a707bf2f16",
+    "version": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n"
+  },
+  "historical_backend_claim": "This is a current observation only;no historical upgrade/no-upgrade mechanism is inferred. Fresh scope/full/future compiler inputs are pinned in their own receipts.",
+  "exact_current_include_tool_override_inputs": [
+    {
+      "path": "include/types.h",
+      "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+      "bytes": 479
+    },
+    {
+      "path": "tools/match.py",
+      "sha256": "44473844b0e881864ba5c8cb5b617d8c9c1e71d43358d755c45a1e9d1325bebf",
+      "bytes": 36347
+    },
+    {
+      "path": "tools/asmsrc.py",
+      "sha256": "e1db9f43659ae201b8f7ff1eab2073cf92b5600a6d76fcb7648c638cfec0c22a",
+      "bytes": 36057
+    },
+    {
+      "path": "tools/configure.py",
+      "sha256": "97748b97149d7d53a51e9d91790b88043f715485cd59e9ad743d2d370acdbb60",
+      "bytes": 10198
+    },
+    {
+      "path": "tools/rename.py",
+      "sha256": "d0a58b903c17876cf633434698ff7e85fd83f8003fba93a77fd66bfa7c53c71c",
+      "bytes": 9643
+    },
+    {
+      "path": "tools/compiler_overrides.txt",
+      "sha256": "12482a31e09aff36aaae5c7e210bd7528822d5374c32e2439dda7ce19db69f64",
+      "bytes": 1365
+    },
+    {
+      "path": "tools/asm_functions.txt",
+      "sha256": "4fa509555963ae2beadb9bdba28acdf46e8b68b545febcce1ea511f666ffcc82",
+      "bytes": 2302
+    }
+  ],
+  "earlier143_native_briefs_reused_only_for_exact_current_sources_includes_tools_overrides": true,
+  "production_mutations": 0
+}

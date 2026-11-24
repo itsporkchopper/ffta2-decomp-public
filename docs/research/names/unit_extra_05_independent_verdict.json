@@ -1,0 +1,253 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_reviewed25",
+  "blockers": [],
+  "approved_functions": 25,
+  "globals": 0,
+  "name_fixes": 2,
+  "reason_fixes": 4,
+  "drops": [],
+  "additional_candidates": 0,
+  "individual_decisions": [
+    {
+      "old": "func_02059018",
+      "approved_name": "UnitActor_PreloadAnimation",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205902c",
+      "approved_name": "UnitActor_LoadAnimation",
+      "decision": "fix",
+      "name_decision": "approve",
+      "reason_decision": "fix"
+    },
+    {
+      "old": "func_02059af4",
+      "approved_name": "UnitActor_QueueAnimationCacheCleanup",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205ba54",
+      "approved_name": "UnitActor_UpdatePaletteOverride",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205cce4",
+      "approved_name": "UnitActor_SyncTilePlacement",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205d21c",
+      "approved_name": "UnitActor_PruneAnimationCaches",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205d2f4",
+      "approved_name": "Unit_FootprintContainsTile",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205d4f8",
+      "approved_name": "UnitActor_FindAtTile",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205d6ec",
+      "approved_name": "Battle_FindUnitCoveringTile",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205ed58",
+      "approved_name": "UnitActor_RebuildPaletteBuffer",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205f014",
+      "approved_name": "UnitActor_SwitchAnimation",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_020622f8",
+      "approved_name": "Unit_ResolveSpriteResource",
+      "decision": "fix",
+      "name_decision": "approve",
+      "reason_decision": "fix"
+    },
+    {
+      "old": "func_02062378",
+      "approved_name": "UnitActor_ResolveAnimationResource",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_020623ac",
+      "approved_name": "Unit_ResolveAnimationResource",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_02063e1c",
+      "approved_name": "UnitActor_SetAnimationFrame",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0206411c",
+      "approved_name": "UnitActor_QueueStateAnimationTransition",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_020642a0",
+      "approved_name": "UnitActor_QueueStateAnimation",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_02064420",
+      "approved_name": "UnitActor_ApplyAnimationControlFlags",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_02065dfc",
+      "approved_name": "UnitActor_IsAnimationDirectionCompatible",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_02065e5c",
+      "approved_name": "UnitActor_ApplyAnimationDirection",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_02059798",
+      "approved_name": "UnitActor_UpdateInstanceTileVertexColorMode",
+      "decision": "fix",
+      "name_decision": "fix",
+      "reason_decision": "fix"
+    },
+    {
+      "old": "func_02059a48",
+      "approved_name": "UnitActor_SetTileVertexColorUpdatesEnabled",
+      "decision": "fix",
+      "name_decision": "fix",
+      "reason_decision": "fix"
+    },
+    {
+      "old": "func_020624c8",
+      "approved_name": "UnitActor_GetAnimationIdOrNone",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_020596ac",
+      "approved_name": "UnitActor_IsPolygonIdInUse",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    },
+    {
+      "old": "func_0205975c",
+      "approved_name": "UnitActor_ChoosePolygonId",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve"
+    }
+  ],
+  "approved_input": {
+    "path": "unit_extra_05_independent_reviewed.tsv",
+    "sha256": "cebcc14cf782b16295e14f1f886298b81a970e7a9f77e6c02e47e91029ca24e8",
+    "bytes": 5808
+  },
+  "original_input_sha256": "c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa",
+  "all_originals_preserved": true,
+  "source_current_stage": "frozen114 Unit baseline +exact independently approved UI146 source patch;165 Unit models disjoint;no Unit/UI25 aliases applied at review",
+  "mandatory_durable_requirements": [
+    "Full original author report/evidence and all8 held rows",
+    "Five author chronology/prior-lead/mandatory-reason companions and original20/25 snapshots",
+    "Independent full report/proofs/verdict and prominent MD/JSON erratum",
+    "Only exact reviewed table is accepted/applied;Root postapplication/native/selftest/ROM gate remain separate"
+  ],
+  "linked_artifacts": {
+    "_independent_reviewed.tsv": {
+      "path": "unit_extra_05_independent_reviewed.tsv",
+      "sha256": "cebcc14cf782b16295e14f1f886298b81a970e7a9f77e6c02e47e91029ca24e8",
+      "bytes": 5808
+    },
+    "_independent_report.md": {
+      "path": "unit_extra_05_independent_report.md",
+      "sha256": "93e697d5b50f679b2f833f2e9b95fcd436dcb1883c49622587255bb957ca5158",
+      "bytes": 3132
+    },
+    "_independent_proofs.json": {
+      "path": "unit_extra_05_independent_proofs.json",
+      "sha256": "61d089ce27c7d878a5db1031a5fc5f2d8915c345f2989d5b2b7f1c604c89d9b8",
+      "bytes": 119992
+    },
+    "_independent_mechanical_proofs.json": {
+      "path": "unit_extra_05_independent_mechanical_proofs.json",
+      "sha256": "1c41a7d883d46fffaae1d1a62869cc0c0b2163f2ba48df4f6043fe5d5385d9e1",
+      "bytes": 4673389
+    },
+    "_independent_ast_proofs.json": {
+      "path": "unit_extra_05_independent_ast_proofs.json",
+      "sha256": "41fd26a9113836358d2c429193187a0893097c6652bf115262148eef08c0854b",
+      "bytes": 394393
+    },
+    "_independent_namespace_proofs.json": {
+      "path": "unit_extra_05_independent_namespace_proofs.json",
+      "sha256": "4b71d0ae7ea29f6000b026f96e0a557f642b810f9de431362c5ca007640e35d8",
+      "bytes": 6119686
+    },
+    "_independent_erratum.md": {
+      "path": "unit_extra_05_independent_erratum.md",
+      "sha256": "a01aeb15e65ea538995e291a7198b5e183a53e9cf76fa5dcbe280013fa9f3ec6",
+      "bytes": 1763
+    },
+    "_independent_erratum.json": {
+      "path": "unit_extra_05_independent_erratum.json",
+      "sha256": "335cc0019616204e3aad2e609ba5aeb44591c095fa1d092127b8232227717a0d",
+      "bytes": 4048
+    }
+  },
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+    "binary_sha256": "0bd93edaf7552f46edeb6bda6ad5388982d9b45e85c2b5c84e730a5eaadac76d"
+  },
+  "production_mutations": 0,
+  "Git_mutations": 0,
+  "native_builds": 0
+}

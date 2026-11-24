@@ -1,0 +1,10 @@
+{
+  "status": "PRESERVED_EXPECTED_CLASSIFICATION_FAILURE_NOT_SEMANTIC_COLLISION",
+  "script_sha256": "b297a3a1fabda76e95a274ed829ac7594d23175ce061f31ed459c9f917bcdecd",
+  "observed_path": "ui_extra_02_independent_late_disjoint_unit20_observation.tsv",
+  "observed_sha256": "b7f5f9fc55a93211fb46a83e54ee1857f36908cda2906723fdded43f7d028a56",
+  "exact_known_provisional20": true,
+  "failing_symbol": "func_0205d21c",
+  "cause": "Initial final-screen allowed exact final25 rows only; one own immutable earlier20-row copy has the superseded reason and was conservatively flagged. All20 first-four-column tuples are unchanged.",
+  "resolution": "Accept only byte-exact known provisional20 content as own unapplied historical self-copy; preserve each exact row and reason chronology, no generic same-name allowance."
+}

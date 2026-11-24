@@ -1,39 +1,31 @@
 # Naming campaign
 
 Goal active: meaningful function/global/parameter/local/field names. No push.
-Other matching sessions remain paused; root integrates naming.
-Main/naming committed base5614d7e80896476cf570853c3a78c449fa69b03d (landed28).
-Gate28 session81910 exit0:7626 functions/1508502 bytes,original SHA-1
-7ec7646c527be6af87e3c7ab0ed454f952842001;link45s.
-
-CHECKPOINT29 SOURCE AND RECORDS APPLIED, NOT YET COMMITTED/GATED.
-UI310 patch080fe853 applied29107:39 owners/310 primary rows/1633 edits,
-plus22 independently linked RecordDecl tags,not recounted.
-All39 nativeMATCH95116 exit0;then reviewedUI41 aliases93637 exit0:
-40 functions+complete48-byte BSS pool,153 rewrites/40 moves,41 valid/0 refused.
-All39 transformed proposed hashes and registry prefix+41 exact.
-Working3004 named/2975 registry;anonymous5052 functions/1364 data/522 BSS/3 labels.
-Canonical2784 rows/2697 accepts/87 historical drops/83 open IDs;old4 resolutions.
-Thirty-five durable maps hold5493 primary bindings;no new drop resolutions.
-Twelve new durable files/16 docpaths:6 full reports,3 lead tables,exact11 copies.
-Processed-cell reason correction,old Unit02 hold closure,three map stages,
-1229 draft artifacts,compiler input/backend and UI41 review receipts preserved.
-Full rootsource baseline7711paths/145docs is immutable;source29 projection pinned.
-Selftest38907 exit0 under bothactualPython3.9 commands;full staged checks exit0.
-Review8 final aggregate active;durable/terminal pins then rootROMgate.
-Inputs:landing29_sources.json,approved_ui.json,approved_ui_scope.json.
-
-SDK1 ui_extra_02 initial8017raw/27owners andold10holds frozen atgated561.
-Root136 initial/receiver briefs+6postaliasmatrix briefs PASS;all loops terminal.
-SDK current projection7711PASS;namespace recordready2975/2784/35maps notified.
-Supported function partition24,three held;not yet independently reviewed.
-Potential64-byte scratch context has live final2bytes/68-byte stack entry;
-12-byte composite and232-byte interval remain held;no partial-global escape.
-Source zero-operand G3_LoadMtx44 forwarding must remain unchanged.
-
-Gameb1 UI41+310 component reviews sealed PASS;all author/peer inventories rehashed.
-Current source changed only by approved scopes+aliases;no UI02 code applied.
-All investigators read-only;root owns source/config/docs applications and landing.
-Stage ALL planned files before final audit to check newly added docs too.
+Root integrates in its own worktree; other matching sessions stay paused.
+Last gated main/naming29:114f2c3d951d680d657fd9425b0fbd88f0131298.
+Round30 source/docs prepared;separate commits and full ROM gate pending.
+Original ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001.
+All7626functions/1508502code bytes matched in the last gate.
+Current3054 named/3025 registry;5003 anonymous functions/1364data/521BSS/3labels.
+Canonical2834rows/2747accepts/87historical drops/83open IDs;old4resolutions exact.
+Thirty-six durable maps hold5639primary bindings;linked tags count separately.
+Round30 adds49function names+onecomplete64-byte UI BSS context.
+UI146scope:24owners/694identifier edits plus11associated RecordDecl tags.
+All24 exact proposed owners nativeMATCH;applied bytes exactly equal proposals.
+Scope patch071de6ff/map11cfd3c6;peerb3eef4ef PASS,old148draft preserved.
+UI25global peer384798a5 PASS;reviewed4e44fd46;1a94reason-only correction.
+Parented entries appended before parentless-prefix sort;old reports immutable.
+UI context last2bytes LIVE;neighboring12/232-byte incomplete globals held.
+Unit25peerb4808b9b PASS;reviewedcebcc14c;two vertex-color name fixes.
+FourUnit reason fixes preserve gates/fallback/sentinel/enable-only callback data.
+Unit165models163C/2ASM;author10588artifact hashes PASS,originald0fadabe exact.
+Own20/25unapplied drafts and oldnoncanonical leads preserved separately.
+Exactcombined50table9765aae9,root applied via tools/rename.py.
+Apply40198 exit0:50valid/0refused,198rewrites49moves;asm_refguardcleared.
+Allroot jobs terminal;selftest97028 exit0,both actualPython3.9 ok lines.
+All281paths staged;source projection fbe525fb PASS;finalaudit pending.
+Persistent reports/maps/errata under docs/research/names/.
+Root checkpoints/receipts:build/research/names/naming-pass1/landing30_*.
+All source edits identifier-only;no type/layout/expression/ABI changes.
+Investigators read-only production;root applies peer-reviewed changes.
 Bounded-data support unimplemented;unknown tails remain opaque.
-Artifacts:build/research/names/naming-pass1/.

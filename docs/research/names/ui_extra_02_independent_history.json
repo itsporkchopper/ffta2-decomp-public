@@ -1,0 +1,65 @@
+{
+  "status": "PASS_REQUIRED_HISTORY_CHRONOLOGY",
+  "old10_file": {
+    "path": "ui_extra_02_independent_retained_ui01_holds.tsv",
+    "sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+    "bytes": 1525
+  },
+  "research_closure": {
+    "old": "func_020b20d0",
+    "source_path": "ui_extra_01_unresolved.tsv",
+    "source_file_sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+    "line": 2,
+    "exact_row": "func\tfunc_020b20d0\tfunc_020b20d0\tdrop\tShared hierarchy attachment has a four-child capacity branch followed by unconditional parent/flag updates; separate tree contract, no ownership guarantee.",
+    "row_sha256": "5e9b1786fbb5afe3dc8437843aedcee1381b5f46b643f2ea45019acb72505b9a",
+    "classification": "noncanonical research hold; not a canonical drop resolution",
+    "stronger_current_contract": "Childnonnull/unattached gate. Parent append only ifnonnull andcount<4; childparent/attached/dirty always written after that branch. Nullparent calls registry addition without testing result. No ownership/capacity-success guarantee.",
+    "callers": [
+      "UiObj_SetVisible",
+      "func_020b0e4c",
+      "UiList_Create"
+    ],
+    "original_ROM_sha256": "5c2a13d46748bf2a6da4cd99ce6b99e02a28704c1eb31038457310c5d109bb9a",
+    "not_proved": [
+      "successful parent-array insertion when full",
+      "new storage ownership",
+      "automatic detach/reparent policy"
+    ]
+  },
+  "retained_old_rows": 9,
+  "all15_current_leads": {
+    "path": "ui_extra_02_unresolved.tsv",
+    "sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+    "bytes": 2338
+  },
+  "canonical_drop_resolutions": 0,
+  "old149_models_141_C_are_historical_not_relabelled": true,
+  "additive_sort150_models_142_C_8ASM": {
+    "path": "ui_extra_02_sort_finalizer_support.json",
+    "sha256": "f690ff053a63cd703533be99950f1a07c52c88a0f23baeb1b42d70a452f24e21",
+    "bytes": 4918
+  },
+  "old_Extrema_counter_stage": {
+    "path": "ui_extra_02_counter_name_history.json",
+    "sha256": "c38c5f51e87cc2e5c30976981e11407c7e048d926770bcfdb133dbca62207941",
+    "bytes": 214032
+  },
+  "old_Extrema_real_archived_artifacts": 1166,
+  "old_two_aliases": {
+    "func_020b2910": "UiObj_SaveRenderExtrema",
+    "func_020b293c": "UiObj_RestoreRenderExtrema"
+  },
+  "final_two_aliases": {
+    "func_020b2910": "UiObj_SaveRenderCounters",
+    "func_020b293c": "UiObj_RestoreRenderCounters"
+  },
+  "real_changed_C_replays": 6,
+  "message_literal_precision": {
+    "path": "ui_extra_02_draft_precision_history.json",
+    "sha256": "b72d3069a7ec7313a108fb57609e064bf8e125ad834c092281f0b893fa07bee6",
+    "bytes": 619
+  },
+  "message10_11_verified_from_original_ROM": true,
+  "old25_provisional_reason_variants_preserved": true,
+  "applied_production_changes": 0
+}

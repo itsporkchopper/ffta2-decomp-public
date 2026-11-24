@@ -1,0 +1,3172 @@
+{
+  "status": "PASS_INDEPENDENT_UNIT25_REVIEW",
+  "mechanical": {
+    "path": "unit_extra_05_independent_mechanical_proofs.json",
+    "sha256": "1c41a7d883d46fffaae1d1a62869cc0c0b2163f2ba48df4f6043fe5d5385d9e1"
+  },
+  "AST": {
+    "path": "unit_extra_05_independent_ast_proofs.json",
+    "sha256": "41fd26a9113836358d2c429193187a0893097c6652bf115262148eef08c0854b"
+  },
+  "namespace": {
+    "path": "unit_extra_05_independent_namespace_proofs.json",
+    "sha256": "4b71d0ae7ea29f6000b026f96e0a557f642b810f9de431362c5ca007640e35d8"
+  },
+  "individual_whole_function_decisions": [
+    {
+      "kind": "func",
+      "old": "func_02059018",
+      "original_proposed_name": "UnitActor_PreloadAnimation",
+      "approved_name": "UnitActor_PreloadAnimation",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_02059018.c",
+      "source_sha256": "5e1ab72c7d37027953f95ac9fd78ec8957cba01a833b4ce53cd327bc2ff63079",
+      "original_module": "main",
+      "original_ROM_sha256": "658757df5f8e0c3ceb94e5c9a600230588bba0966489c73146ffe3cc256a664c",
+      "whole_contract": "Actual four-operand wrapper forwards to58fbc with optional second request0;58fbc sets preload-only p4=1 into full58bd8/585b4 chain. It does not select a new current entry;existing sentinel/side effects are not erased.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33928808,
+          "source_owner": "func_0205b654",
+          "target_module": "main",
+          "target_address": 33919000,
+          "target_owner": "func_02059018",
+          "kind": "arm_call",
+          "word": "0xebfff66a",
+          "raw": "from:0x0205b668 kind:arm_call to:0x02059018 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33928828,
+          "source_owner": "func_0205b654",
+          "target_module": "main",
+          "target_address": 33919000,
+          "target_owner": "func_02059018",
+          "kind": "arm_call",
+          "word": "0xebfff665",
+          "raw": "from:0x0205b67c kind:arm_call to:0x02059018 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33946420,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33919000,
+          "target_owner": "func_02059018",
+          "kind": "arm_call",
+          "word": "0xebffe537",
+          "raw": "from:0x0205fb34 kind:arm_call to:0x02059018 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33958436,
+          "source_owner": "func_02062964",
+          "target_module": "main",
+          "target_address": 33919000,
+          "target_owner": "func_02059018",
+          "kind": "arm_call",
+          "word": "0xebffd97b",
+          "raw": "from:0x02062a24 kind:arm_call to:0x02059018 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33958824,
+          "source_owner": "func_02062ab4",
+          "target_module": "main",
+          "target_address": 33919000,
+          "target_owner": "func_02059018",
+          "kind": "arm_call",
+          "word": "0xebffd91a",
+          "raw": "from:0x02062ba8 kind:arm_call to:0x02059018 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965956,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33919000,
+          "target_owner": "func_02059018",
+          "kind": "arm_call",
+          "word": "0xebffd223",
+          "raw": "from:0x02064784 kind:arm_call to:0x02059018 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33919012,
+          "source_owner": "func_02059018",
+          "target_module": "main",
+          "target_address": 33918908,
+          "target_owner": "func_02058fbc",
+          "kind": "arm_call",
+          "word": "0xebffffe4",
+          "raw": "from:0x02059024 kind:arm_call to:0x02058fbc module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0205902c",
+      "original_proposed_name": "UnitActor_LoadAnimation",
+      "approved_name": "UnitActor_LoadAnimation",
+      "decision": "fix",
+      "name_decision": "approve",
+      "reason_decision": "fix",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205902c.c",
+      "source_sha256": "9fbbb86cd8825d70528d41bfebeca7a7f37da0b7454e5e71e2ba9bd4851d944f",
+      "original_module": "main",
+      "original_ROM_sha256": "a8dbc82c174691540973ccae27467dc766a5a0e1aab913b007cd0f8fa3c40fff",
+      "whole_contract": "Calls complete58bd8 with binding p4=0 and physical direction/palette/policy operands. Zero exits before postupdates;nonzero includes animationff hide and resourceffff/no-current paths,not guaranteed requested binding. It retains original palette-enable and actor/unit flag updates,including existing dereference assumptions.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33943684,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33919020,
+          "target_owner": "func_0205902c",
+          "kind": "arm_call",
+          "word": "0xebffe7e8",
+          "raw": "from:0x0205f084 kind:arm_call to:0x0205902c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943844,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33919020,
+          "target_owner": "func_0205902c",
+          "kind": "arm_call",
+          "word": "0xebffe7c0",
+          "raw": "from:0x0205f124 kind:arm_call to:0x0205902c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944072,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33919020,
+          "target_owner": "func_0205902c",
+          "kind": "arm_call",
+          "word": "0xebffe787",
+          "raw": "from:0x0205f208 kind:arm_call to:0x0205902c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944232,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33919020,
+          "target_owner": "func_0205902c",
+          "kind": "arm_call",
+          "word": "0xebffe75f",
+          "raw": "from:0x0205f2a8 kind:arm_call to:0x0205902c module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33919048,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33942556,
+          "target_owner": "UnitActor_ArePaletteUpdatesEnabled",
+          "kind": "arm_call",
+          "word": "0xeb0016f3",
+          "raw": "from:0x02059048 kind:arm_call to:0x0205ec1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33919060,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33967516,
+          "target_owner": "UnitActor_GetDirection",
+          "kind": "arm_call",
+          "word": "0xeb002f50",
+          "raw": "from:0x02059054 kind:arm_call to:0x02064d9c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33919112,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33917912,
+          "target_owner": "func_02058bd8",
+          "kind": "arm_call",
+          "word": "0xebfffed2",
+          "raw": "from:0x02059088 kind:arm_call to:0x02058bd8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33919136,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33942624,
+          "target_owner": "UnitActor_SetPaletteUpdatesEnabled",
+          "kind": "arm_call",
+          "word": "0xeb0016ee",
+          "raw": "from:0x020590a0 kind:arm_call to:0x0205ec60 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33919144,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xeb0011dc",
+          "raw": "from:0x020590a8 kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33919148,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33971584,
+          "target_owner": "func_02065d80",
+          "kind": "arm_call",
+          "word": "0xeb003333",
+          "raw": "from:0x020590ac kind:arm_call to:0x02065d80 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33919164,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xeb0011d7",
+          "raw": "from:0x020590bc kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33919168,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33971604,
+          "target_owner": "func_02065d94",
+          "kind": "arm_call",
+          "word": "0xeb003333",
+          "raw": "from:0x020590c0 kind:arm_call to:0x02065d94 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33919220,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33972332,
+          "target_owner": "func_0206606c",
+          "kind": "arm_call",
+          "word": "0xeb0033dc",
+          "raw": "from:0x020590f4 kind:arm_call to:0x0206606c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33919244,
+          "source_owner": "func_0205902c",
+          "target_module": "main",
+          "target_address": 33942324,
+          "target_owner": "func_0205eb34",
+          "kind": "arm_call",
+          "word": "0xeb001688",
+          "raw": "from:0x0205910c kind:arm_call to:0x0205eb34 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_02059af4",
+      "original_proposed_name": "UnitActor_QueueAnimationCacheCleanup",
+      "approved_name": "UnitActor_QueueAnimationCacheCleanup",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_02059af4.c",
+      "source_sha256": "8f14ac334584d14c1200e2f5e0fa8c05bc8acdbaed9b5a2346e4173294e86126",
+      "original_module": "main",
+      "original_ROM_sha256": "952560cc1f1762aa9e96f21ff2357af041fe978afa7ccedc8aa3034fa9cceaf7",
+      "whole_contract": "Actual insertion callback receives manager/actor and creates command kind2 with animationId/direction/flags1. QueueAnimation passes actual prepend/enqueue functions in their original ordering. ProcessCommandQueue case2 tests Prune first,then attempts Switch/flags and returns for retry when needed. No immediate/all-cache cleanup promise.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33922128,
+          "source_owner": "UnitActor_QueueAnimation",
+          "target_module": "main",
+          "target_address": 33921780,
+          "target_owner": "func_02059af4",
+          "kind": "arm_call",
+          "word": "0xebffffa7",
+          "raw": "from:0x02059c50 kind:arm_call to:0x02059af4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33922248,
+          "source_owner": "UnitActor_QueueAnimation",
+          "target_module": "main",
+          "target_address": 33921780,
+          "target_owner": "func_02059af4",
+          "kind": "arm_call",
+          "word": "0xebffff89",
+          "raw": "from:0x02059cc8 kind:arm_call to:0x02059af4 module:main"
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "kind": "func",
+      "old": "func_0205ba54",
+      "original_proposed_name": "UnitActor_UpdatePaletteOverride",
+      "approved_name": "UnitActor_UpdatePaletteOverride",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205ba54.c",
+      "source_sha256": "4c153510a17bfa87aefee0de6d115a036a6008fb78bee80643faf73e73cd4466",
+      "original_module": "main",
+      "original_ROM_sha256": "e82630f3f9d19ccfe518c9785654a29b5ace97974ac3f927b7132836508669ef",
+      "whole_contract": "Enabled updates call existing BindPaletteOverride;otherwise unit/buffer/bytecount go to d399c request path,whose global branch can instead request manager refresh. No successful-bind/request-allocation guarantee.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33930008,
+          "source_owner": "func_0205bac4",
+          "target_module": "main",
+          "target_address": 33929812,
+          "target_owner": "func_0205ba54",
+          "kind": "arm_call",
+          "word": "0xebffffcd",
+          "raw": "from:0x0205bb18 kind:arm_call to:0x0205ba54 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33939364,
+          "source_owner": "func_0205def4",
+          "target_module": "main",
+          "target_address": 33929812,
+          "target_owner": "func_0205ba54",
+          "kind": "arm_call",
+          "word": "0xebfff6aa",
+          "raw": "from:0x0205dfa4 kind:arm_call to:0x0205ba54 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33939404,
+          "source_owner": "func_0205def4",
+          "target_module": "main",
+          "target_address": 33929812,
+          "target_owner": "func_0205ba54",
+          "kind": "arm_call",
+          "word": "0xebfff6a0",
+          "raw": "from:0x0205dfcc kind:arm_call to:0x0205ba54 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33939432,
+          "source_owner": "func_0205def4",
+          "target_module": "main",
+          "target_address": 33929812,
+          "target_owner": "func_0205ba54",
+          "kind": "arm_call",
+          "word": "0xebfff699",
+          "raw": "from:0x0205dfe8 kind:arm_call to:0x0205ba54 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33939460,
+          "source_owner": "func_0205def4",
+          "target_module": "main",
+          "target_address": 33929812,
+          "target_owner": "func_0205ba54",
+          "kind": "arm_call",
+          "word": "0xebfff692",
+          "raw": "from:0x0205e004 kind:arm_call to:0x0205ba54 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33939488,
+          "source_owner": "func_0205def4",
+          "target_module": "main",
+          "target_address": 33929812,
+          "target_owner": "func_0205ba54",
+          "kind": "arm_call",
+          "word": "0xebfff68b",
+          "raw": "from:0x0205e020 kind:arm_call to:0x0205ba54 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33939516,
+          "source_owner": "func_0205def4",
+          "target_module": "main",
+          "target_address": 33929812,
+          "target_owner": "func_0205ba54",
+          "kind": "arm_call",
+          "word": "0xebfff684",
+          "raw": "from:0x0205e03c kind:arm_call to:0x0205ba54 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965688,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33929812,
+          "target_owner": "func_0205ba54",
+          "kind": "arm_call",
+          "word": "0xebffdcf5",
+          "raw": "from:0x02064678 kind:arm_call to:0x0205ba54 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33929820,
+          "source_owner": "func_0205ba54",
+          "target_module": "main",
+          "target_address": 33942556,
+          "target_owner": "UnitActor_ArePaletteUpdatesEnabled",
+          "kind": "arm_call",
+          "word": "0xeb000c6e",
+          "raw": "from:0x0205ba5c kind:arm_call to:0x0205ec1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33929836,
+          "source_owner": "func_0205ba54",
+          "target_module": "main",
+          "target_address": 33942696,
+          "target_owner": "UnitActor_BindPaletteOverride",
+          "kind": "arm_call",
+          "word": "0xeb000c8d",
+          "raw": "from:0x0205ba6c kind:arm_call to:0x0205eca8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33929844,
+          "source_owner": "func_0205ba54",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xeb000769",
+          "raw": "from:0x0205ba74 kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33929856,
+          "source_owner": "func_0205ba54",
+          "target_module": "main",
+          "target_address": 34421148,
+          "target_owner": "func_020d399c",
+          "kind": "arm_call",
+          "word": "0xeb01dfc5",
+          "raw": "from:0x0205ba80 kind:arm_call to:0x020d399c module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0205cce4",
+      "original_proposed_name": "UnitActor_SyncTilePlacement",
+      "approved_name": "UnitActor_SyncTilePlacement",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205cce4.c",
+      "source_sha256": "765d0b56a70f1717e7c48e53076d3439730fed4f08dd23a14a2df0727f329dee",
+      "original_module": "main",
+      "original_ROM_sha256": "8e23f860e7fe925f8dc23ccfb390d6e2699ad0205938d49431691e37b41d254c",
+      "whole_contract": "Reads battle-slot properties2e/2f;only successful90384 lookup rebuilds world30/32/34 via Map_TileToWorldPosition. Raw map/unit predicates condition height and actor flags;failed lookup preserves coordinates. No faction/movement policy inferred.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33921380,
+          "source_owner": "UnitActor_GetOrCreate",
+          "target_module": "main",
+          "target_address": 33934564,
+          "target_owner": "func_0205cce4",
+          "kind": "arm_call",
+          "word": "0xeb000cde",
+          "raw": "from:0x02059964 kind:arm_call to:0x0205cce4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33934560,
+          "source_owner": "func_0205cca8",
+          "target_module": "main",
+          "target_address": 33934564,
+          "target_owner": "func_0205cce4",
+          "kind": "load",
+          "word": "0x205cce4",
+          "raw": "from:0x0205cce0 kind:load to:0x0205cce4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34008100,
+          "source_owner": "func_0206ebdc",
+          "target_module": "main",
+          "target_address": 33934564,
+          "target_owner": "func_0205cce4",
+          "kind": "arm_call",
+          "word": "0xebffb82e",
+          "raw": "from:0x0206ec24 kind:arm_call to:0x0205cce4 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33934584,
+          "source_owner": "func_0205cce4",
+          "target_module": "main",
+          "target_address": 34296868,
+          "target_owner": "Unit_GetBattleSlotProperty",
+          "kind": "arm_call",
+          "word": "0xeb0161c9",
+          "raw": "from:0x0205ccf8 kind:arm_call to:0x020b5424 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33934600,
+          "source_owner": "func_0205cce4",
+          "target_module": "main",
+          "target_address": 34296868,
+          "target_owner": "Unit_GetBattleSlotProperty",
+          "kind": "arm_call",
+          "word": "0xeb0161c5",
+          "raw": "from:0x0205cd08 kind:arm_call to:0x020b5424 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33934620,
+          "source_owner": "func_0205cce4",
+          "target_module": "main",
+          "target_address": 34145156,
+          "target_owner": "func_02090384",
+          "kind": "arm_call",
+          "word": "0xeb00cd98",
+          "raw": "from:0x0205cd1c kind:arm_call to:0x02090384 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33934656,
+          "source_owner": "func_0205cce4",
+          "target_module": "main",
+          "target_address": 34152788,
+          "target_owner": "Map_TileToWorldPosition",
+          "kind": "arm_call",
+          "word": "0xeb00d503",
+          "raw": "from:0x0205cd40 kind:arm_call to:0x02092154 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33934708,
+          "source_owner": "func_0205cce4",
+          "target_module": "main",
+          "target_address": 33956360,
+          "target_owner": "func_02062208",
+          "kind": "arm_call",
+          "word": "0xeb001523",
+          "raw": "from:0x0205cd74 kind:arm_call to:0x02062208 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33934728,
+          "source_owner": "func_0205cce4",
+          "target_module": "main",
+          "target_address": 34147048,
+          "target_owner": "func_02090ae8",
+          "kind": "arm_call",
+          "word": "0xeb00cf56",
+          "raw": "from:0x0205cd88 kind:arm_call to:0x02090ae8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33934744,
+          "source_owner": "func_0205cce4",
+          "target_module": "main",
+          "target_address": 33972172,
+          "target_owner": "func_02065fcc",
+          "kind": "arm_call",
+          "word": "0xeb00248b",
+          "raw": "from:0x0205cd98 kind:arm_call to:0x02065fcc module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33934776,
+          "source_owner": "func_0205cce4",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xeb000298",
+          "raw": "from:0x0205cdb8 kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33934784,
+          "source_owner": "func_0205cce4",
+          "target_module": "main",
+          "target_address": 33961424,
+          "target_owner": "Unit_TestFlag",
+          "kind": "arm_call",
+          "word": "0xeb001a02",
+          "raw": "from:0x0205cdc0 kind:arm_call to:0x020635d0 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0205d21c",
+      "original_proposed_name": "UnitActor_PruneAnimationCaches",
+      "approved_name": "UnitActor_PruneAnimationCaches",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205d21c.c",
+      "source_sha256": "f29bce54b874a01cab8a2524b2bd76c7ece496b915ea2a4b2e515d4d41fddc7f",
+      "original_module": "main",
+      "original_ROM_sha256": "4567088052d8df2e5d78697cc73ffb04b5dd873315ccdc395982dded6c181be7",
+      "whole_contract": "Packed resource/animation mismatch is rejected only when current74 exists. Finds selected node in7c/rawkey or78/packedkey,temporarily removes it,conditionally prunes remainder via d178/d0d4,then prepends it back. Those helpers avoid releasing their current node. Return1 can mean no node found.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33965804,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33935900,
+          "target_owner": "func_0205d21c",
+          "kind": "arm_call",
+          "word": "0xebffe2ca",
+          "raw": "from:0x020646ec kind:arm_call to:0x0205d21c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34006532,
+          "source_owner": "func_0206e544",
+          "target_module": "main",
+          "target_address": 33935900,
+          "target_owner": "func_0205d21c",
+          "kind": "arm_call",
+          "word": "0xebffbb04",
+          "raw": "from:0x0206e604 kind:arm_call to:0x0205d21c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34006592,
+          "source_owner": "func_0206e60c",
+          "target_module": "main",
+          "target_address": 33935900,
+          "target_owner": "func_0205d21c",
+          "kind": "arm_call",
+          "word": "0xebffbaf5",
+          "raw": "from:0x0206e640 kind:arm_call to:0x0205d21c module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33935940,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33956728,
+          "target_owner": "func_02062378",
+          "kind": "arm_call",
+          "word": "0xeb00144b",
+          "raw": "from:0x0205d244 kind:arm_call to:0x02062378 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33935984,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33822244,
+          "target_owner": "List_FindByKey",
+          "kind": "arm_call",
+          "word": "0xebff90eb",
+          "raw": "from:0x0205d270 kind:arm_call to:0x02041624 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936004,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33822188,
+          "target_owner": "List_Remove",
+          "kind": "arm_call",
+          "word": "0xebff90d8",
+          "raw": "from:0x0205d284 kind:arm_call to:0x020415ec module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936020,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33935736,
+          "target_owner": "func_0205d178",
+          "kind": "arm_call",
+          "word": "0xebffffb7",
+          "raw": "from:0x0205d294 kind:arm_call to:0x0205d178 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936032,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33822168,
+          "target_owner": "List_Prepend",
+          "kind": "arm_call",
+          "word": "0xebff90cc",
+          "raw": "from:0x0205d2a0 kind:arm_call to:0x020415d8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936052,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33822244,
+          "target_owner": "List_FindByKey",
+          "kind": "arm_call",
+          "word": "0xebff90da",
+          "raw": "from:0x0205d2b4 kind:arm_call to:0x02041624 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936072,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33822188,
+          "target_owner": "List_Remove",
+          "kind": "arm_call",
+          "word": "0xebff90c7",
+          "raw": "from:0x0205d2c8 kind:arm_call to:0x020415ec module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936088,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33935572,
+          "target_owner": "func_0205d0d4",
+          "kind": "arm_call",
+          "word": "0xebffff7d",
+          "raw": "from:0x0205d2d8 kind:arm_call to:0x0205d0d4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936100,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33822168,
+          "target_owner": "List_Prepend",
+          "kind": "arm_call",
+          "word": "0xebff90bb",
+          "raw": "from:0x0205d2e4 kind:arm_call to:0x020415d8 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0205d2f4",
+      "original_proposed_name": "Unit_FootprintContainsTile",
+      "approved_name": "Unit_FootprintContainsTile",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205d2f4.c",
+      "source_sha256": "0d0d6a162745bcb6ebaa3df21becdc5a6d8baefedbeb84948d13da449a4798e2",
+      "original_module": "main",
+      "original_ROM_sha256": "75eed05d4544312874397b1a0655169fc9fb6a2a685b1644b34978db1996d738",
+      "whole_contract": "d368 builds origin plus signed-offset templates and returns6/9/3/1;Contains iterates emitted byte-coordinate pairs. Original query u8 truncation,ff-origin fallback and20-byte local buffer stay. No race/job/size-policy labels.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33834048,
+          "source_owner": "func_02044344",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xeb0063ab",
+          "raw": "from:0x02044440 kind:arm_call to:0x0205d2f4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33835832,
+          "source_owner": "func_020449c0",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xeb0061ed",
+          "raw": "from:0x02044b38 kind:arm_call to:0x0205d2f4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936708,
+          "source_owner": "func_0205d4f8",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebffff6a",
+          "raw": "from:0x0205d544 kind:arm_call to:0x0205d2f4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33937232,
+          "source_owner": "func_0205d6ec",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebfffee7",
+          "raw": "from:0x0205d750 kind:arm_call to:0x0205d2f4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33937396,
+          "source_owner": "func_0205d784",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebfffebe",
+          "raw": "from:0x0205d7f4 kind:arm_call to:0x0205d2f4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33973560,
+          "source_owner": "func_020663d0",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebffdb6d",
+          "raw": "from:0x02066538 kind:arm_call to:0x0205d2f4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34046432,
+          "source_owner": "func_02077520",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebff9443",
+          "raw": "from:0x020781e0 kind:arm_call to:0x0205d2f4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34343304,
+          "source_owner": "func_020c0934",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebfe7259",
+          "raw": "from:0x020c0988 kind:arm_call to:0x0205d2f4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34373728,
+          "source_owner": "func_020c7f58",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebfe54a3",
+          "raw": "from:0x020c8060 kind:arm_call to:0x0205d2f4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34373824,
+          "source_owner": "func_020c7f58",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebfe548b",
+          "raw": "from:0x020c80c0 kind:arm_call to:0x0205d2f4 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33936160,
+          "source_owner": "func_0205d2f4",
+          "target_module": "main",
+          "target_address": 33936232,
+          "target_owner": "func_0205d368",
+          "kind": "arm_call",
+          "word": "0xeb000010",
+          "raw": "from:0x0205d320 kind:arm_call to:0x0205d368 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0205d4f8",
+      "original_proposed_name": "UnitActor_FindAtTile",
+      "approved_name": "UnitActor_FindAtTile",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205d4f8.c",
+      "source_sha256": "24f49ea21b354795ee17a1ad6e36d2a62f884ac5564a8f2ebc4cd92bdaded532",
+      "original_module": "main",
+      "original_ROM_sha256": "ae370aae6e365e0eb22d41e9c41dca47f9847e7380d7afeb6b5fc5a1b750cd70",
+      "whole_contract": "Traverses manager25a0 actor links;actual GetBattleSlotPosition supplies origin bytes,UnitActor_GetUnit supplies unit,and footprint helper tests query. It returns first actor node,not its unit or actor-world coordinate proximity.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33936756,
+          "source_owner": "UnitActor_FindUnitAtTile",
+          "target_module": "main",
+          "target_address": 33936632,
+          "target_owner": "func_0205d4f8",
+          "kind": "arm_call",
+          "word": "0xebffffdf",
+          "raw": "from:0x0205d574 kind:arm_call to:0x0205d4f8 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33936680,
+          "source_owner": "func_0205d4f8",
+          "target_module": "main",
+          "target_address": 33937468,
+          "target_owner": "UnitActor_GetBattleSlotPosition",
+          "kind": "arm_call",
+          "word": "0xeb0000c3",
+          "raw": "from:0x0205d528 kind:arm_call to:0x0205d83c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936688,
+          "source_owner": "func_0205d4f8",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xeb0000ba",
+          "raw": "from:0x0205d530 kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33936708,
+          "source_owner": "func_0205d4f8",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebffff6a",
+          "raw": "from:0x0205d544 kind:arm_call to:0x0205d2f4 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0205d6ec",
+      "original_proposed_name": "Battle_FindUnitCoveringTile",
+      "approved_name": "Battle_FindUnitCoveringTile",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205d6ec.c",
+      "source_sha256": "f8bd007ba458d33ac86f733eeeb59c3a2b66fb3dd161c7d3d26349a9ea57d81d",
+      "original_module": "main",
+      "original_ROM_sha256": "f34f01c030230599997fc6684ec724d668e4dd6c71b0d15c8ee14dbd5e634d0c",
+      "whole_contract": "Traverses all18 Battle_GetUnitTable pointers. Optional61d90 gate is precisely Unit_TestFlagSafe(unit,1)==0;no alive/dead classification. Property1 bytes8/9 supply footprint origin;returns first unit pointer.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33934268,
+          "source_owner": "func_0205cb4c",
+          "target_module": "main",
+          "target_address": 33937132,
+          "target_owner": "func_0205d6ec",
+          "kind": "arm_call",
+          "word": "0xeb0002ca",
+          "raw": "from:0x0205cbbc kind:arm_call to:0x0205d6ec module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33937280,
+          "source_owner": "Unit_FindAtTile",
+          "target_module": "main",
+          "target_address": 33937132,
+          "target_owner": "func_0205d6ec",
+          "kind": "load",
+          "word": "0x205d6ec",
+          "raw": "from:0x0205d780 kind:load to:0x0205d6ec module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33937148,
+          "source_owner": "func_0205d6ec",
+          "target_module": "main",
+          "target_address": 34327176,
+          "target_owner": "Battle_GetUnitTable",
+          "kind": "arm_call",
+          "word": "0xeb017ce1",
+          "raw": "from:0x0205d6fc kind:arm_call to:0x020bca88 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33937188,
+          "source_owner": "func_0205d6ec",
+          "target_module": "main",
+          "target_address": 33955216,
+          "target_owner": "func_02061d90",
+          "kind": "arm_call",
+          "word": "0xeb001199",
+          "raw": "from:0x0205d724 kind:arm_call to:0x02061d90 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33937208,
+          "source_owner": "func_0205d6ec",
+          "target_module": "main",
+          "target_address": 34295320,
+          "target_owner": "Unit_GetProperty",
+          "kind": "arm_call",
+          "word": "0xeb015db6",
+          "raw": "from:0x0205d738 kind:arm_call to:0x020b4e18 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33937232,
+          "source_owner": "func_0205d6ec",
+          "target_module": "main",
+          "target_address": 33936116,
+          "target_owner": "func_0205d2f4",
+          "kind": "arm_call",
+          "word": "0xebfffee7",
+          "raw": "from:0x0205d750 kind:arm_call to:0x0205d2f4 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0205ed58",
+      "original_proposed_name": "UnitActor_RebuildPaletteBuffer",
+      "approved_name": "UnitActor_RebuildPaletteBuffer",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205ed58.c",
+      "source_sha256": "1b9b738c25624bf265b16e37a3da3817903e9fc935eb1433ca5c72c37750e205",
+      "original_module": "main",
+      "original_ROM_sha256": "39e6da855437eca6c86675776c482aee28fe3e75dddbdc14ede2867c1cdfd063",
+      "whole_contract": "MI_CpuCopy8 sourcee8 to destinatione4 for recordedec bytes on every returning branch. Existing manager/actor flags select optionaldef4 palette processing. No new buffer/allocation/complete-asset extent claim.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33922420,
+          "source_owner": "func_02059d5c",
+          "target_module": "main",
+          "target_address": 33942872,
+          "target_owner": "func_0205ed58",
+          "kind": "load",
+          "word": "0x205ed58",
+          "raw": "from:0x02059d74 kind:load to:0x0205ed58 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33942844,
+          "source_owner": "func_0205ece8",
+          "target_module": "main",
+          "target_address": 33942872,
+          "target_owner": "func_0205ed58",
+          "kind": "arm_call",
+          "word": "0xeb000005",
+          "raw": "from:0x0205ed3c kind:arm_call to:0x0205ed58 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943256,
+          "source_owner": "UnitActor_PreparePaletteBuffer",
+          "target_module": "main",
+          "target_address": 33942872,
+          "target_owner": "func_0205ed58",
+          "kind": "arm_call",
+          "word": "0xebffff9e",
+          "raw": "from:0x0205eed8 kind:arm_call to:0x0205ed58 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943420,
+          "source_owner": "func_0205ef58",
+          "target_module": "main",
+          "target_address": 33942872,
+          "target_owner": "func_0205ed58",
+          "kind": "arm_call",
+          "word": "0xebffff75",
+          "raw": "from:0x0205ef7c kind:arm_call to:0x0205ed58 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965260,
+          "source_owner": "func_02064420",
+          "target_module": "main",
+          "target_address": 33942872,
+          "target_owner": "func_0205ed58",
+          "kind": "arm_call",
+          "word": "0xebffea21",
+          "raw": "from:0x020644cc kind:arm_call to:0x0205ed58 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33942984,
+          "source_owner": "func_0205ed58",
+          "target_module": "main",
+          "target_address": 33592912,
+          "target_owner": "MI_CpuCopy8",
+          "kind": "arm_call",
+          "word": "0xebfeaa20",
+          "raw": "from:0x0205edc8 kind:arm_call to:0x02009650 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943008,
+          "source_owner": "func_0205ed58",
+          "target_module": "main",
+          "target_address": 33939188,
+          "target_owner": "func_0205def4",
+          "kind": "arm_call",
+          "word": "0xebfffc43",
+          "raw": "from:0x0205ede0 kind:arm_call to:0x0205def4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943028,
+          "source_owner": "func_0205ed58",
+          "target_module": "main",
+          "target_address": 33592912,
+          "target_owner": "MI_CpuCopy8",
+          "kind": "arm_call",
+          "word": "0xebfeaa15",
+          "raw": "from:0x0205edf4 kind:arm_call to:0x02009650 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943048,
+          "source_owner": "func_0205ed58",
+          "target_module": "main",
+          "target_address": 33592912,
+          "target_owner": "MI_CpuCopy8",
+          "kind": "arm_call",
+          "word": "0xebfeaa10",
+          "raw": "from:0x0205ee08 kind:arm_call to:0x02009650 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0205f014",
+      "original_proposed_name": "UnitActor_SwitchAnimation",
+      "approved_name": "UnitActor_SwitchAnimation",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205f014.c",
+      "source_sha256": "cdfe6b299cfc43f542e43bb66ebd33092664e8fbee765826a4a10547bdb9e534",
+      "original_module": "main",
+      "original_ROM_sha256": "bfc3fba0e04d2a8e67f10b06f1f0df273c26f8dbe6d7a6c2d2218d6ae521b436",
+      "whole_contract": "Complete switcher preservesff direction fallback,ff animation hide/no-current success,load failure/retry,bank checks,direction application,frame0 reset and pause paths. Return1 is readiness/control success,not proof every sentinel bound an animation.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33927540,
+          "source_owner": "func_0205b110",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xeb000fa6",
+          "raw": "from:0x0205b174 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33928216,
+          "source_owner": "func_0205b37c",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xeb000efd",
+          "raw": "from:0x0205b418 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33928528,
+          "source_owner": "func_0205b37c",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xeb000eaf",
+          "raw": "from:0x0205b550 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33928716,
+          "source_owner": "func_0205b37c",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xeb000e80",
+          "raw": "from:0x0205b60c kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33930664,
+          "source_owner": "func_0205bc68",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xeb000c99",
+          "raw": "from:0x0205bda8 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33940756,
+          "source_owner": "func_0205e280",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xeb0002be",
+          "raw": "from:0x0205e514 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944912,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffeaf",
+          "raw": "from:0x0205f550 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33945392,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffe37",
+          "raw": "from:0x0205f730 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33945464,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffe25",
+          "raw": "from:0x0205f778 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33945600,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffe03",
+          "raw": "from:0x0205f800 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33946252,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffd60",
+          "raw": "from:0x0205fa8c kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33946384,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffd3f",
+          "raw": "from:0x0205fb10 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33946544,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffd17",
+          "raw": "from:0x0205fbb0 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33947080,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffc91",
+          "raw": "from:0x0205fdc8 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33947340,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffc50",
+          "raw": "from:0x0205fecc kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33948048,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffb9f",
+          "raw": "from:0x02060190 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33948196,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffb7a",
+          "raw": "from:0x02060224 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33948920,
+          "source_owner": "func_0205f450",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfffac5",
+          "raw": "from:0x020604f8 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965596,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebffea7c",
+          "raw": "from:0x0206461c kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965872,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebffea37",
+          "raw": "from:0x02064730 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33969368,
+          "source_owner": "func_020650c8",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebffe6cd",
+          "raw": "from:0x020654d8 kind:arm_call to:0x0205f014 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34439768,
+          "source_owner": "BattleScriptNative_SetUnitActorDirection",
+          "target_module": "main",
+          "target_address": 33943572,
+          "target_owner": "func_0205f014",
+          "kind": "arm_call",
+          "word": "0xebfe1b6d",
+          "raw": "from:0x020d8258 kind:arm_call to:0x0205f014 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33943624,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33967516,
+          "target_owner": "UnitActor_GetDirection",
+          "kind": "arm_call",
+          "word": "0xeb001753",
+          "raw": "from:0x0205f048 kind:arm_call to:0x02064d9c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943684,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33919020,
+          "target_owner": "func_0205902c",
+          "kind": "arm_call",
+          "word": "0xebffe7e8",
+          "raw": "from:0x0205f084 kind:arm_call to:0x0205902c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943728,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33920084,
+          "target_owner": "UnitActorManager_SetAnimationPaused",
+          "kind": "arm_call",
+          "word": "0xebffe8e7",
+          "raw": "from:0x0205f0b0 kind:arm_call to:0x02059454 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943744,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33812152,
+          "target_owner": "func_0203eeb8",
+          "kind": "arm_call",
+          "word": "0xebff7f7c",
+          "raw": "from:0x0205f0c0 kind:arm_call to:0x0203eeb8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943772,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971804,
+          "target_owner": "func_02065e5c",
+          "kind": "arm_call",
+          "word": "0xeb001b5e",
+          "raw": "from:0x0205f0dc kind:arm_call to:0x02065e5c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943844,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33919020,
+          "target_owner": "func_0205902c",
+          "kind": "arm_call",
+          "word": "0xebffe7c0",
+          "raw": "from:0x0205f124 kind:arm_call to:0x0205902c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943868,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33920084,
+          "target_owner": "UnitActorManager_SetAnimationPaused",
+          "kind": "arm_call",
+          "word": "0xebffe8c4",
+          "raw": "from:0x0205f13c kind:arm_call to:0x02059454 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943936,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33920084,
+          "target_owner": "UnitActorManager_SetAnimationPaused",
+          "kind": "arm_call",
+          "word": "0xebffe8b3",
+          "raw": "from:0x0205f180 kind:arm_call to:0x02059454 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943960,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33812152,
+          "target_owner": "func_0203eeb8",
+          "kind": "arm_call",
+          "word": "0xebff7f46",
+          "raw": "from:0x0205f198 kind:arm_call to:0x0203eeb8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943992,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971708,
+          "target_owner": "func_02065dfc",
+          "kind": "arm_call",
+          "word": "0xeb001b0f",
+          "raw": "from:0x0205f1b8 kind:arm_call to:0x02065dfc module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944020,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971804,
+          "target_owner": "func_02065e5c",
+          "kind": "arm_call",
+          "word": "0xeb001b20",
+          "raw": "from:0x0205f1d4 kind:arm_call to:0x02065e5c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944036,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33813560,
+          "target_owner": "SpriteAnim_SetFrame",
+          "kind": "arm_call",
+          "word": "0xebff8093",
+          "raw": "from:0x0205f1e4 kind:arm_call to:0x0203f438 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944072,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33919020,
+          "target_owner": "func_0205902c",
+          "kind": "arm_call",
+          "word": "0xebffe787",
+          "raw": "from:0x0205f208 kind:arm_call to:0x0205902c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944116,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33920084,
+          "target_owner": "UnitActorManager_SetAnimationPaused",
+          "kind": "arm_call",
+          "word": "0xebffe886",
+          "raw": "from:0x0205f234 kind:arm_call to:0x02059454 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944160,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971708,
+          "target_owner": "func_02065dfc",
+          "kind": "arm_call",
+          "word": "0xeb001ae5",
+          "raw": "from:0x0205f260 kind:arm_call to:0x02065dfc module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944184,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33920084,
+          "target_owner": "UnitActorManager_SetAnimationPaused",
+          "kind": "arm_call",
+          "word": "0xebffe875",
+          "raw": "from:0x0205f278 kind:arm_call to:0x02059454 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944232,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33919020,
+          "target_owner": "func_0205902c",
+          "kind": "arm_call",
+          "word": "0xebffe75f",
+          "raw": "from:0x0205f2a8 kind:arm_call to:0x0205902c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944304,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33920084,
+          "target_owner": "UnitActorManager_SetAnimationPaused",
+          "kind": "arm_call",
+          "word": "0xebffe857",
+          "raw": "from:0x0205f2f0 kind:arm_call to:0x02059454 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944324,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971708,
+          "target_owner": "func_02065dfc",
+          "kind": "arm_call",
+          "word": "0xeb001abc",
+          "raw": "from:0x0205f304 kind:arm_call to:0x02065dfc module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944360,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971804,
+          "target_owner": "func_02065e5c",
+          "kind": "arm_call",
+          "word": "0xeb001acb",
+          "raw": "from:0x0205f328 kind:arm_call to:0x02065e5c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944408,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33920084,
+          "target_owner": "UnitActorManager_SetAnimationPaused",
+          "kind": "arm_call",
+          "word": "0xebffe83d",
+          "raw": "from:0x0205f358 kind:arm_call to:0x02059454 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_020622f8",
+      "original_proposed_name": "Unit_ResolveSpriteResource",
+      "approved_name": "Unit_ResolveSpriteResource",
+      "decision": "fix",
+      "name_decision": "approve",
+      "reason_decision": "fix",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_020622f8.c",
+      "source_sha256": "1df3971a58cbfc082fa332277ed357eeabbf554e9c0093f580b0323c542ca8b3",
+      "original_module": "main",
+      "original_ROM_sha256": "120d8f79d76fae01a486bcc91a180c4298dddf9f25b6630b7291a81090aff978",
+      "whole_contract": "Override requires raw unit20 clear AND x nonzero,uses temporary12-byte property27 status copy/bit11,and only nonzero48f1c result returns early. Otherwise58110 selects base53/55. SpriteAnim_Create stores resolvedresource+148. Void C declaration/physicalr0 result stay.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33956824,
+          "source_owner": "func_020623ac",
+          "target_module": "main",
+          "target_address": 33956600,
+          "target_owner": "func_020622f8",
+          "kind": "arm_call",
+          "word": "0xebffffc6",
+          "raw": "from:0x020623d8 kind:arm_call to:0x020622f8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33958384,
+          "source_owner": "func_02062964",
+          "target_module": "main",
+          "target_address": 33956600,
+          "target_owner": "func_020622f8",
+          "kind": "arm_call",
+          "word": "0xebfffe40",
+          "raw": "from:0x020629f0 kind:arm_call to:0x020622f8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33958764,
+          "source_owner": "func_02062ab4",
+          "target_module": "main",
+          "target_address": 33956600,
+          "target_owner": "func_020622f8",
+          "kind": "arm_call",
+          "word": "0xebfffde1",
+          "raw": "from:0x02062b6c kind:arm_call to:0x020622f8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33969560,
+          "source_owner": "func_0206558c",
+          "target_module": "main",
+          "target_address": 33956600,
+          "target_owner": "func_020622f8",
+          "kind": "arm_call",
+          "word": "0xebfff356",
+          "raw": "from:0x02065598 kind:arm_call to:0x020622f8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33970344,
+          "source_owner": "func_02065780",
+          "target_module": "main",
+          "target_address": 33956600,
+          "target_owner": "func_020622f8",
+          "kind": "arm_call",
+          "word": "0xebfff292",
+          "raw": "from:0x020658a8 kind:arm_call to:0x020622f8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33971220,
+          "source_owner": "func_02065780",
+          "target_module": "main",
+          "target_address": 33956600,
+          "target_owner": "func_020622f8",
+          "kind": "arm_call",
+          "word": "0xebfff1b7",
+          "raw": "from:0x02065c14 kind:arm_call to:0x020622f8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34007344,
+          "source_owner": "UnitActor_QueueTurnByUnit",
+          "target_module": "main",
+          "target_address": 33956600,
+          "target_owner": "func_020622f8",
+          "kind": "arm_call",
+          "word": "0xebffce70",
+          "raw": "from:0x0206e930 kind:arm_call to:0x020622f8 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33956620,
+          "source_owner": "func_020622f8",
+          "target_module": "main",
+          "target_address": 34295320,
+          "target_owner": "Unit_GetProperty",
+          "kind": "arm_call",
+          "word": "0xeb014ac1",
+          "raw": "from:0x0206230c kind:arm_call to:0x020b4e18 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33956660,
+          "source_owner": "func_020622f8",
+          "target_module": "main",
+          "target_address": 34295320,
+          "target_owner": "Unit_GetProperty",
+          "kind": "arm_call",
+          "word": "0xeb014ab7",
+          "raw": "from:0x02062334 kind:arm_call to:0x020b4e18 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33956672,
+          "source_owner": "func_020622f8",
+          "target_module": "main",
+          "target_address": 33592912,
+          "target_owner": "MI_CpuCopy8",
+          "kind": "arm_call",
+          "word": "0xebfe9cc2",
+          "raw": "from:0x02062340 kind:arm_call to:0x02009650 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33956688,
+          "source_owner": "func_020622f8",
+          "target_module": "main",
+          "target_address": 34121380,
+          "target_owner": "BitArray_Set",
+          "kind": "arm_call",
+          "word": "0xeb00a0d3",
+          "raw": "from:0x02062350 kind:arm_call to:0x0208a6a4 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33956696,
+          "source_owner": "func_020622f8",
+          "target_module": "main",
+          "target_address": 33853212,
+          "target_owner": "func_02048f1c",
+          "kind": "arm_call",
+          "word": "0xebff9aef",
+          "raw": "from:0x02062358 kind:arm_call to:0x02048f1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33956716,
+          "source_owner": "func_020622f8",
+          "target_module": "main",
+          "target_address": 33915152,
+          "target_owner": "func_02058110",
+          "kind": "arm_call",
+          "word": "0xebffd767",
+          "raw": "from:0x0206236c kind:arm_call to:0x02058110 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_02062378",
+      "original_proposed_name": "UnitActor_ResolveAnimationResource",
+      "approved_name": "UnitActor_ResolveAnimationResource",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_02062378.c",
+      "source_sha256": "88707e2ad13536350091c1dab766a250fc0e8a4a351fb768f6d6b4a5c335e54b",
+      "original_module": "main",
+      "original_ROM_sha256": "c5b526dad1e34df37eeb49ecb15d7e75c3d985e58f7b9a8a91471e240bb2c215",
+      "whole_contract": "Actual actor+da bit100 supplies fourth selector input,unitgetter supplies r0,and623ac receives animation/caller policy. It preserves physicalr0 result despite void definition;no unknown flag classification.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33916496,
+          "source_owner": "func_020585b4",
+          "target_module": "main",
+          "target_address": 33956728,
+          "target_owner": "func_02062378",
+          "kind": "arm_call",
+          "word": "0xeb002748",
+          "raw": "from:0x02058650 kind:arm_call to:0x02062378 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33935940,
+          "source_owner": "func_0205d21c",
+          "target_module": "main",
+          "target_address": 33956728,
+          "target_owner": "func_02062378",
+          "kind": "arm_call",
+          "word": "0xeb00144b",
+          "raw": "from:0x0205d244 kind:arm_call to:0x02062378 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33941356,
+          "source_owner": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": 33956728,
+          "target_owner": "func_02062378",
+          "kind": "arm_call",
+          "word": "0xeb000f01",
+          "raw": "from:0x0205e76c kind:arm_call to:0x02062378 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33941396,
+          "source_owner": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": 33956728,
+          "target_owner": "func_02062378",
+          "kind": "arm_call",
+          "word": "0xeb000ef7",
+          "raw": "from:0x0205e794 kind:arm_call to:0x02062378 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33941476,
+          "source_owner": "func_0205e7b4",
+          "target_module": "main",
+          "target_address": 33956728,
+          "target_owner": "func_02062378",
+          "kind": "arm_call",
+          "word": "0xeb000ee3",
+          "raw": "from:0x0205e7e4 kind:arm_call to:0x02062378 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33958148,
+          "source_owner": "func_020628dc",
+          "target_module": "main",
+          "target_address": 33956728,
+          "target_owner": "func_02062378",
+          "kind": "arm_call",
+          "word": "0xebfffe9b",
+          "raw": "from:0x02062904 kind:arm_call to:0x02062378 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33956756,
+          "source_owner": "func_02062378",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xebffed21",
+          "raw": "from:0x02062394 kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33956772,
+          "source_owner": "func_02062378",
+          "target_module": "main",
+          "target_address": 33956780,
+          "target_owner": "func_020623ac",
+          "kind": "arm_call",
+          "word": "0xeb000000",
+          "raw": "from:0x020623a4 kind:arm_call to:0x020623ac module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_020623ac",
+      "original_proposed_name": "Unit_ResolveAnimationResource",
+      "approved_name": "Unit_ResolveAnimationResource",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_020623ac.c",
+      "source_sha256": "a4e3e5278dd7c9dbd51cca5526892041fd9cb400b7f760de548f821561fd9b28",
+      "original_module": "main",
+      "original_ROM_sha256": "c945b00bbcf7313e46a32f2676b1a926997a91636be4b100a6da25f8dcc2bd69",
+      "whole_contract": "Selects622f8 when callerpolicy b==0 or animation-membership58200 succeeds,otherwise62270. Both return resource IDs consumed by loader/Create;all numeric predicates and void/r0 forwarding retained.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33956772,
+          "source_owner": "func_02062378",
+          "target_module": "main",
+          "target_address": 33956780,
+          "target_owner": "func_020623ac",
+          "kind": "arm_call",
+          "word": "0xeb000000",
+          "raw": "from:0x020623a4 kind:arm_call to:0x020623ac module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33956804,
+          "source_owner": "func_020623ac",
+          "target_module": "main",
+          "target_address": 33915392,
+          "target_owner": "func_02058200",
+          "kind": "arm_call",
+          "word": "0xebffd78d",
+          "raw": "from:0x020623c4 kind:arm_call to:0x02058200 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33956824,
+          "source_owner": "func_020623ac",
+          "target_module": "main",
+          "target_address": 33956600,
+          "target_owner": "func_020622f8",
+          "kind": "arm_call",
+          "word": "0xebffffc6",
+          "raw": "from:0x020623d8 kind:arm_call to:0x020622f8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33956836,
+          "source_owner": "func_020623ac",
+          "target_module": "main",
+          "target_address": 33956464,
+          "target_owner": "func_02062270",
+          "kind": "arm_call",
+          "word": "0xebffffa1",
+          "raw": "from:0x020623e4 kind:arm_call to:0x02062270 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_02063e1c",
+      "original_proposed_name": "UnitActor_SetAnimationFrame",
+      "approved_name": "UnitActor_SetAnimationFrame",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_02063e1c.c",
+      "source_sha256": "32ece56b51be4b4f91494a3109f5bdf0b324df1910b6d722c9dc16a009eb88b9",
+      "original_module": "main",
+      "original_ROM_sha256": "67bca443e6aba47e9671d8847aff42740572c5d05539d3547317b7cd74b1088b",
+      "whole_contract": "With current74 nonNULL,loads animation+10 into r0 and calls actual two-formal SpriteAnim_SetFrame while original incomingr1 frame survives. Source one-formal/void mismatches are untouched;NULL path remains.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33920256,
+          "source_owner": "func_020594dc",
+          "target_module": "main",
+          "target_address": 33963548,
+          "target_owner": "func_02063e1c",
+          "kind": "arm_call",
+          "word": "0xeb002a45",
+          "raw": "from:0x02059500 kind:arm_call to:0x02063e1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33920368,
+          "source_owner": "func_02059544",
+          "target_module": "main",
+          "target_address": 33963548,
+          "target_owner": "func_02063e1c",
+          "kind": "arm_call",
+          "word": "0xeb002a29",
+          "raw": "from:0x02059570 kind:arm_call to:0x02063e1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33922660,
+          "source_owner": "func_02059e2c",
+          "target_module": "main",
+          "target_address": 33963548,
+          "target_owner": "func_02063e1c",
+          "kind": "arm_call",
+          "word": "0xeb0027ec",
+          "raw": "from:0x02059e64 kind:arm_call to:0x02063e1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33923968,
+          "source_owner": "func_02059e2c",
+          "target_module": "main",
+          "target_address": 33963548,
+          "target_owner": "func_02063e1c",
+          "kind": "arm_call",
+          "word": "0xeb0026a5",
+          "raw": "from:0x0205a380 kind:arm_call to:0x02063e1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33924192,
+          "source_owner": "func_02059e2c",
+          "target_module": "main",
+          "target_address": 33963548,
+          "target_owner": "func_02063e1c",
+          "kind": "arm_call",
+          "word": "0xeb00266d",
+          "raw": "from:0x0205a460 kind:arm_call to:0x02063e1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964404,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33963548,
+          "target_owner": "func_02063e1c",
+          "kind": "arm_call",
+          "word": "0xebffff28",
+          "raw": "from:0x02064174 kind:arm_call to:0x02063e1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33966108,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33963548,
+          "target_owner": "func_02063e1c",
+          "kind": "arm_call",
+          "word": "0xebfffd7e",
+          "raw": "from:0x0206481c kind:arm_call to:0x02063e1c module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33963568,
+          "source_owner": "func_02063e1c",
+          "target_module": "main",
+          "target_address": 33813560,
+          "target_owner": "SpriteAnim_SetFrame",
+          "kind": "arm_call",
+          "word": "0xebff6d80",
+          "raw": "from:0x02063e30 kind:arm_call to:0x0203f438 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0206411c",
+      "original_proposed_name": "UnitActor_QueueStateAnimationTransition",
+      "approved_name": "UnitActor_QueueStateAnimationTransition",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0206411c.c",
+      "source_sha256": "10a70619fc6e4eebe4861f62c3227dd141458fea7269f0e26137d9661af6343d",
+      "original_module": "main",
+      "original_ROM_sha256": "ab8a6aa23529bdfc4cc35ec2309ceff16404377ff8afef884afe86b9f90be2ca",
+      "whole_contract": "Actual623ec derives state animation through raw status/resource policies. Conditional paused branch resets current frame0;other branch queues current-animation command or derived kind16 plus kind2 cleanup key chosen current/derived. No universal derived-binding,play-completion or policy enum guarantee.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33964268,
+          "source_owner": "func_02064080",
+          "target_module": "main",
+          "target_address": 33964316,
+          "target_owner": "func_0206411c",
+          "kind": "arm_call",
+          "word": "0xeb00000a",
+          "raw": "from:0x020640ec kind:arm_call to:0x0206411c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964716,
+          "source_owner": "func_020642a0",
+          "target_module": "main",
+          "target_address": 33964316,
+          "target_owner": "func_0206411c",
+          "kind": "load",
+          "word": "0x206411c",
+          "raw": "from:0x020642ac kind:load to:0x0206411c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33972512,
+          "source_owner": "func_020660f4",
+          "target_module": "main",
+          "target_address": 33964316,
+          "target_owner": "func_0206411c",
+          "kind": "arm_call",
+          "word": "0xebfff7fd",
+          "raw": "from:0x02066120 kind:arm_call to:0x0206411c module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33964344,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xebffe5b8",
+          "raw": "from:0x02064138 kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964348,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33956844,
+          "target_owner": "func_020623ec",
+          "kind": "arm_call",
+          "word": "0xebfff8aa",
+          "raw": "from:0x0206413c kind:arm_call to:0x020623ec module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964368,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33957064,
+          "target_owner": "func_020624c8",
+          "kind": "arm_call",
+          "word": "0xebfff8dc",
+          "raw": "from:0x02064150 kind:arm_call to:0x020624c8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964384,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33919436,
+          "target_owner": "UnitActor_IsAnimationPaused",
+          "kind": "arm_call",
+          "word": "0xebffd419",
+          "raw": "from:0x02064160 kind:arm_call to:0x020591cc module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964404,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33963548,
+          "target_owner": "func_02063e1c",
+          "kind": "arm_call",
+          "word": "0xebffff28",
+          "raw": "from:0x02064174 kind:arm_call to:0x02063e1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964420,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33964888,
+          "target_owner": "UnitActor_EnqueueCommand",
+          "kind": "arm_call",
+          "word": "0xeb000073",
+          "raw": "from:0x02064184 kind:arm_call to:0x02064358 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964432,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33957064,
+          "target_owner": "func_020624c8",
+          "kind": "arm_call",
+          "word": "0xebfff8cc",
+          "raw": "from:0x02064190 kind:arm_call to:0x020624c8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964460,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33967516,
+          "target_owner": "UnitActor_GetDirection",
+          "kind": "arm_call",
+          "word": "0xeb0002fa",
+          "raw": "from:0x020641ac kind:arm_call to:0x02064d9c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964504,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33963780,
+          "target_owner": "func_02063f04",
+          "kind": "arm_call",
+          "word": "0xebffff49",
+          "raw": "from:0x020641d8 kind:arm_call to:0x02063f04 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964568,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33964888,
+          "target_owner": "UnitActor_EnqueueCommand",
+          "kind": "arm_call",
+          "word": "0xeb00004e",
+          "raw": "from:0x02064218 kind:arm_call to:0x02064358 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964580,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xebffe57d",
+          "raw": "from:0x02064224 kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964584,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33956844,
+          "target_owner": "func_020623ec",
+          "kind": "arm_call",
+          "word": "0xebfff86f",
+          "raw": "from:0x02064228 kind:arm_call to:0x020623ec module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964608,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33967516,
+          "target_owner": "UnitActor_GetDirection",
+          "kind": "arm_call",
+          "word": "0xeb0002d5",
+          "raw": "from:0x02064240 kind:arm_call to:0x02064d9c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964624,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33964888,
+          "target_owner": "UnitActor_EnqueueCommand",
+          "kind": "arm_call",
+          "word": "0xeb000040",
+          "raw": "from:0x02064250 kind:arm_call to:0x02064358 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964644,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33957064,
+          "target_owner": "func_020624c8",
+          "kind": "arm_call",
+          "word": "0xebfff897",
+          "raw": "from:0x02064264 kind:arm_call to:0x020624c8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964652,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xebffe56b",
+          "raw": "from:0x0206426c kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964656,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33956844,
+          "target_owner": "func_020623ec",
+          "kind": "arm_call",
+          "word": "0xebfff85d",
+          "raw": "from:0x02064270 kind:arm_call to:0x020623ec module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964684,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xebffe563",
+          "raw": "from:0x0206428c kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964692,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 34296868,
+          "target_owner": "Unit_GetBattleSlotProperty",
+          "kind": "arm_call",
+          "word": "0xeb014462",
+          "raw": "from:0x02064294 kind:arm_call to:0x020b5424 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_020642a0",
+      "original_proposed_name": "UnitActor_QueueStateAnimation",
+      "approved_name": "UnitActor_QueueStateAnimation",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_020642a0.c",
+      "source_sha256": "2074050217f4395f51f7b859c422dc62cef960426633996e2cd85a983807220d",
+      "original_module": "main",
+      "original_ROM_sha256": "4d382d0ec01ba05344cba6884cb7ba22bcc891550fa1328bfdb88562129f48f9",
+      "whole_contract": "Exact three-operand wrapper calls6411c with fourth0;preserves caller restart/pause policy and physical operands,without new policy semantics.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33921480,
+          "source_owner": "UnitActor_GetOrCreate",
+          "target_module": "main",
+          "target_address": 33964704,
+          "target_owner": "func_020642a0",
+          "kind": "arm_call",
+          "word": "0xeb002a34",
+          "raw": "from:0x020599c8 kind:arm_call to:0x020642a0 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33954524,
+          "source_owner": "func_020616cc",
+          "target_module": "main",
+          "target_address": 33964704,
+          "target_owner": "func_020642a0",
+          "kind": "arm_call",
+          "word": "0xeb0009ef",
+          "raw": "from:0x02061adc kind:arm_call to:0x020642a0 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964752,
+          "source_owner": "UnitActor_QueueStateAnimationByUnit",
+          "target_module": "main",
+          "target_address": 33964704,
+          "target_owner": "func_020642a0",
+          "kind": "arm_call",
+          "word": "0xebfffff2",
+          "raw": "from:0x020642d0 kind:arm_call to:0x020642a0 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33983916,
+          "source_owner": "func_02068d68",
+          "target_module": "main",
+          "target_address": 33964704,
+          "target_owner": "func_020642a0",
+          "kind": "arm_call",
+          "word": "0xebffed3b",
+          "raw": "from:0x02068dac kind:arm_call to:0x020642a0 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34440540,
+          "source_owner": "BattleScriptNative_QueueUnitActorStateAnimation",
+          "target_module": "main",
+          "target_address": 33964704,
+          "target_owner": "func_020642a0",
+          "kind": "arm_call",
+          "word": "0xebfe2f4f",
+          "raw": "from:0x020d855c kind:arm_call to:0x020642a0 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33964716,
+          "source_owner": "func_020642a0",
+          "target_module": "main",
+          "target_address": 33964316,
+          "target_owner": "func_0206411c",
+          "kind": "load",
+          "word": "0x206411c",
+          "raw": "from:0x020642ac kind:load to:0x0206411c module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_02064420",
+      "original_proposed_name": "UnitActor_ApplyAnimationControlFlags",
+      "approved_name": "UnitActor_ApplyAnimationControlFlags",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_02064420.c",
+      "source_sha256": "c1b07d24e63359226396b36fe63c3757bd96adaa34bb5e0977311986d90068ce",
+      "original_module": "main",
+      "original_ROM_sha256": "26877e099d048791ded4f290037c581dfbc919d6b159b94a54fe977919882274",
+      "whole_contract": "Maps flags4/2/40 to looping/pause/layerpalette methods;400/200 remain opaque controls. Optional800 palette path and8/10/20\u2192draw-mask updates retain exact original conditions.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33930700,
+          "source_owner": "func_0205bc68",
+          "target_module": "main",
+          "target_address": 33965088,
+          "target_owner": "func_02064420",
+          "kind": "arm_call",
+          "word": "0xeb002193",
+          "raw": "from:0x0205bdcc kind:arm_call to:0x02064420 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965524,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33965088,
+          "target_owner": "func_02064420",
+          "kind": "arm_call",
+          "word": "0xebffff91",
+          "raw": "from:0x020645d4 kind:arm_call to:0x02064420 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965624,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33965088,
+          "target_owner": "func_02064420",
+          "kind": "arm_call",
+          "word": "0xebffff78",
+          "raw": "from:0x02064638 kind:arm_call to:0x02064420 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965900,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33965088,
+          "target_owner": "func_02064420",
+          "kind": "arm_call",
+          "word": "0xebffff33",
+          "raw": "from:0x0206474c kind:arm_call to:0x02064420 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33965124,
+          "source_owner": "func_02064420",
+          "target_module": "main",
+          "target_address": 33920376,
+          "target_owner": "UnitActorManager_SetAnimationLooping",
+          "kind": "arm_call",
+          "word": "0xebffd44b",
+          "raw": "from:0x02064444 kind:arm_call to:0x02059578 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965148,
+          "source_owner": "func_02064420",
+          "target_module": "main",
+          "target_address": 33920084,
+          "target_owner": "UnitActorManager_SetAnimationPaused",
+          "kind": "arm_call",
+          "word": "0xebffd3fc",
+          "raw": "from:0x0206445c kind:arm_call to:0x02059454 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965168,
+          "source_owner": "func_02064420",
+          "target_module": "main",
+          "target_address": 33919500,
+          "target_owner": "UnitActor_ForceLayerPalettes",
+          "kind": "arm_call",
+          "word": "0xebffd365",
+          "raw": "from:0x02064470 kind:arm_call to:0x0205920c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965192,
+          "source_owner": "func_02064420",
+          "target_module": "main",
+          "target_address": 33919820,
+          "target_owner": "func_0205934c",
+          "kind": "arm_call",
+          "word": "0xebffd3af",
+          "raw": "from:0x02064488 kind:arm_call to:0x0205934c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965216,
+          "source_owner": "func_02064420",
+          "target_module": "main",
+          "target_address": 33920040,
+          "target_owner": "func_02059428",
+          "kind": "arm_call",
+          "word": "0xebffd3e0",
+          "raw": "from:0x020644a0 kind:arm_call to:0x02059428 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965232,
+          "source_owner": "func_02064420",
+          "target_module": "main",
+          "target_address": 33942556,
+          "target_owner": "UnitActor_ArePaletteUpdatesEnabled",
+          "kind": "arm_call",
+          "word": "0xebffe9d9",
+          "raw": "from:0x020644b0 kind:arm_call to:0x0205ec1c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965248,
+          "source_owner": "func_02064420",
+          "target_module": "main",
+          "target_address": 33943440,
+          "target_owner": "func_0205ef90",
+          "kind": "arm_call",
+          "word": "0xebffeab2",
+          "raw": "from:0x020644c0 kind:arm_call to:0x0205ef90 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965260,
+          "source_owner": "func_02064420",
+          "target_module": "main",
+          "target_address": 33942872,
+          "target_owner": "func_0205ed58",
+          "kind": "arm_call",
+          "word": "0xebffea21",
+          "raw": "from:0x020644cc kind:arm_call to:0x0205ed58 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_02065dfc",
+      "original_proposed_name": "UnitActor_IsAnimationDirectionCompatible",
+      "approved_name": "UnitActor_IsAnimationDirectionCompatible",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_02065dfc.c",
+      "source_sha256": "7d093c92168bc9ea560a952b594c55d330be674efc1d34e6c9da55ebc5c254ab",
+      "original_module": "main",
+      "original_ROM_sha256": "0fc91356f417d283ea6a0a7aa5565765d796564c64da928d86569d0ffaed1d1a",
+      "whole_contract": "Actual r0 actor is implicitly consumed by zero-C-operand UnitActor_GetUnit. Raw numeric unit exceptions accept;otherwise animation byte143 equals requested direction. No species or omitted-argument repair.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33943992,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971708,
+          "target_owner": "func_02065dfc",
+          "kind": "arm_call",
+          "word": "0xeb001b0f",
+          "raw": "from:0x0205f1b8 kind:arm_call to:0x02065dfc module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944160,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971708,
+          "target_owner": "func_02065dfc",
+          "kind": "arm_call",
+          "word": "0xeb001ae5",
+          "raw": "from:0x0205f260 kind:arm_call to:0x02065dfc module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944324,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971708,
+          "target_owner": "func_02065dfc",
+          "kind": "arm_call",
+          "word": "0xeb001abc",
+          "raw": "from:0x0205f304 kind:arm_call to:0x02065dfc module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33971720,
+          "source_owner": "func_02065dfc",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xebffde84",
+          "raw": "from:0x02065e08 kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33971728,
+          "source_owner": "func_02065dfc",
+          "target_module": "main",
+          "target_address": 33971880,
+          "target_owner": "func_02065ea8",
+          "kind": "arm_call",
+          "word": "0xeb000024",
+          "raw": "from:0x02065e10 kind:arm_call to:0x02065ea8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33971744,
+          "source_owner": "func_02065dfc",
+          "target_module": "main",
+          "target_address": 33971604,
+          "target_owner": "func_02065d94",
+          "kind": "arm_call",
+          "word": "0xebffffdb",
+          "raw": "from:0x02065e20 kind:arm_call to:0x02065d94 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33971760,
+          "source_owner": "func_02065dfc",
+          "target_module": "main",
+          "target_address": 33972148,
+          "target_owner": "func_02065fb4",
+          "kind": "arm_call",
+          "word": "0xeb00005f",
+          "raw": "from:0x02065e30 kind:arm_call to:0x02065fb4 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_02065e5c",
+      "original_proposed_name": "UnitActor_ApplyAnimationDirection",
+      "approved_name": "UnitActor_ApplyAnimationDirection",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_02065e5c.c",
+      "source_sha256": "8bd318a7f4e53790b4b3ebfc7244fdf180a09c7920657013e19cae5f51e14de6",
+      "original_module": "main",
+      "original_ROM_sha256": "d08ba042133b8457ff9403e747cccfd6bf9c2b97ac55d98ed6461be9acf7e09d",
+      "whole_contract": "Same hiddenr0 actor getter;retains numeric predicate/discarded battle-property call. SpriteAnim_SetDirection updates bank143;optional d stores logical byte142. No forced direction-policy/category names.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33916292,
+          "source_owner": "func_0205848c",
+          "target_module": "main",
+          "target_address": 33971804,
+          "target_owner": "func_02065e5c",
+          "kind": "arm_call",
+          "word": "0xeb003634",
+          "raw": "from:0x02058584 kind:arm_call to:0x02065e5c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33917076,
+          "source_owner": "func_020585b4",
+          "target_module": "main",
+          "target_address": 33971804,
+          "target_owner": "func_02065e5c",
+          "kind": "arm_call",
+          "word": "0xeb003570",
+          "raw": "from:0x02058894 kind:arm_call to:0x02065e5c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33917820,
+          "source_owner": "func_020585b4",
+          "target_module": "main",
+          "target_address": 33971804,
+          "target_owner": "func_02065e5c",
+          "kind": "arm_call",
+          "word": "0xeb0034b6",
+          "raw": "from:0x02058b7c kind:arm_call to:0x02065e5c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33943772,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971804,
+          "target_owner": "func_02065e5c",
+          "kind": "arm_call",
+          "word": "0xeb001b5e",
+          "raw": "from:0x0205f0dc kind:arm_call to:0x02065e5c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944020,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971804,
+          "target_owner": "func_02065e5c",
+          "kind": "arm_call",
+          "word": "0xeb001b20",
+          "raw": "from:0x0205f1d4 kind:arm_call to:0x02065e5c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33944360,
+          "source_owner": "func_0205f014",
+          "target_module": "main",
+          "target_address": 33971804,
+          "target_owner": "func_02065e5c",
+          "kind": "arm_call",
+          "word": "0xeb001acb",
+          "raw": "from:0x0205f328 kind:arm_call to:0x02065e5c module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33971820,
+          "source_owner": "func_02065e5c",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xebffde6b",
+          "raw": "from:0x02065e6c kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33971828,
+          "source_owner": "func_02065e5c",
+          "target_module": "main",
+          "target_address": 33969548,
+          "target_owner": "func_0206558c",
+          "kind": "arm_call",
+          "word": "0xebfffdc4",
+          "raw": "from:0x02065e74 kind:arm_call to:0x0206558c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33971848,
+          "source_owner": "func_02065e5c",
+          "target_module": "main",
+          "target_address": 34296868,
+          "target_owner": "Unit_GetBattleSlotProperty",
+          "kind": "arm_call",
+          "word": "0xeb013d65",
+          "raw": "from:0x02065e88 kind:arm_call to:0x020b5424 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33971860,
+          "source_owner": "func_02065e5c",
+          "target_module": "main",
+          "target_address": 33812976,
+          "target_owner": "SpriteAnim_SetDirection",
+          "kind": "arm_call",
+          "word": "0xebff64d5",
+          "raw": "from:0x02065e94 kind:arm_call to:0x0203f1f0 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_02059798",
+      "original_proposed_name": "UnitActor_UpdateInstanceTileGrayscale",
+      "approved_name": "UnitActor_UpdateInstanceTileVertexColorMode",
+      "decision": "fix",
+      "name_decision": "fix",
+      "reason_decision": "fix",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_02059798.c",
+      "source_sha256": "4268a85b620295b85c872df2f07bb22123da1bc33dc2ca3b2f682348a8120345",
+      "original_module": "main",
+      "original_ROM_sha256": "5617593ec294eb429194f40cb80c732b0d75447093eb5198a33b7caa304b3cb1",
+      "whole_contract": "Callback receives SpriteInstance,not actor pointer:actor embedded instance+1c maps world coords14/18 to actor30/34. Actual UnitActor_GetTilePosition uses same signed /32 then byte conversion. Tile90298 flag2000 toggles instance flag2000000. Draw forwards it and Layer packs low5 vertex-color bits equally into R/G/B. That proves vertex-color mode;does not establish grayscale textured pixels.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33921672,
+          "source_owner": "func_02059a48",
+          "target_module": "main",
+          "target_address": 33920920,
+          "target_owner": "func_02059798",
+          "kind": "load",
+          "word": "0x2059798",
+          "raw": "from:0x02059a88 kind:load to:0x02059798 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33920968,
+          "source_owner": "func_02059798",
+          "target_module": "main",
+          "target_address": 34144920,
+          "target_owner": "func_02090298",
+          "kind": "arm_call",
+          "word": "0xeb00dab2",
+          "raw": "from:0x020597c8 kind:arm_call to:0x02090298 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_02059a48",
+      "original_proposed_name": "UnitActor_SetTileGrayscaleUpdatesEnabled",
+      "approved_name": "UnitActor_SetTileVertexColorUpdatesEnabled",
+      "decision": "fix",
+      "name_decision": "fix",
+      "reason_decision": "fix",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_02059a48.c",
+      "source_sha256": "13940d8770d989c2812a568c60e5ba2447c5e988e68770d315acfeea16a75445",
+      "original_module": "main",
+      "original_ROM_sha256": "609456f118d76e85e805a27a9e45c023c8ead9c7c46844f19c0c78a783429dce",
+      "whole_contract": "Actor+68/+6c correspond instance callback/data+4c/+50. Enable sets callback and actor data;disable clears callback/instance drawflag but never writes data. Both set previousXYZ actor36/38/3a to-1;first-time disable can preserveNULL data.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33921192,
+          "source_owner": "UnitActor_GetOrCreate",
+          "target_module": "main",
+          "target_address": 33921608,
+          "target_owner": "func_02059a48",
+          "kind": "arm_call",
+          "word": "0xeb000066",
+          "raw": "from:0x020598a8 kind:arm_call to:0x02059a48 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33921704,
+          "source_owner": "func_02059a8c",
+          "target_module": "main",
+          "target_address": 33921608,
+          "target_owner": "func_02059a48",
+          "kind": "arm_call",
+          "word": "0xebffffe6",
+          "raw": "from:0x02059aa8 kind:arm_call to:0x02059a48 module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33921672,
+          "source_owner": "func_02059a48",
+          "target_module": "main",
+          "target_address": 33920920,
+          "target_owner": "func_02059798",
+          "kind": "load",
+          "word": "0x2059798",
+          "raw": "from:0x02059a88 kind:load to:0x02059798 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_020624c8",
+      "original_proposed_name": "UnitActor_GetAnimationIdOrNone",
+      "approved_name": "UnitActor_GetAnimationIdOrNone",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_020624c8.c",
+      "source_sha256": "c2d0306e514d0b2d868056c79c05348612a86e0b60abedac9af350fa865d601e",
+      "original_module": "main",
+      "original_ROM_sha256": "1b315b6024b0bc647376fdbea9269cc07abe384c860192df400fc47cc582dc12",
+      "whole_contract": "Exact current-entry absence returnsff;present loads animation14a. Existing GetAnimationId instead returns0 for missing entry,so OrNone distinguishes the actualsentinel without new enum/type.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33964368,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33957064,
+          "target_owner": "func_020624c8",
+          "kind": "arm_call",
+          "word": "0xebfff8dc",
+          "raw": "from:0x02064150 kind:arm_call to:0x020624c8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964432,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33957064,
+          "target_owner": "func_020624c8",
+          "kind": "arm_call",
+          "word": "0xebfff8cc",
+          "raw": "from:0x02064190 kind:arm_call to:0x020624c8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33964644,
+          "source_owner": "func_0206411c",
+          "target_module": "main",
+          "target_address": 33957064,
+          "target_owner": "func_020624c8",
+          "kind": "arm_call",
+          "word": "0xebfff897",
+          "raw": "from:0x02064264 kind:arm_call to:0x020624c8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33965492,
+          "source_owner": "UnitActor_ProcessCommandQueue",
+          "target_module": "main",
+          "target_address": 33957064,
+          "target_owner": "func_020624c8",
+          "kind": "arm_call",
+          "word": "0xebfff7c3",
+          "raw": "from:0x020645b4 kind:arm_call to:0x020624c8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34006564,
+          "source_owner": "func_0206e60c",
+          "target_module": "main",
+          "target_address": 33957064,
+          "target_owner": "func_020624c8",
+          "kind": "arm_call",
+          "word": "0xebffcfa7",
+          "raw": "from:0x0206e624 kind:arm_call to:0x020624c8 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 34007388,
+          "source_owner": "UnitActor_QueueTurnByUnit",
+          "target_module": "main",
+          "target_address": 33957064,
+          "target_owner": "func_020624c8",
+          "kind": "arm_call",
+          "word": "0xebffced9",
+          "raw": "from:0x0206e95c kind:arm_call to:0x020624c8 module:main"
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "kind": "func",
+      "old": "func_020596ac",
+      "original_proposed_name": "UnitActor_IsPolygonIdInUse",
+      "approved_name": "UnitActor_IsPolygonIdInUse",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_020596ac.c",
+      "source_sha256": "a80fe05bd19d423ff0ab6f9373c9d2084788e5dd8b20b3624c4fc06fb86892ca",
+      "original_module": "main",
+      "original_ROM_sha256": "a0eca65aabd0e8d0c0ec689126d7376d11a37276aa39f92a21bf07d31bd2a676",
+      "whole_contract": "Tests manager actor64 (embedded instance48) under raw unit20 exclusion,and five projection instance48 fields at54stride. Draw uses this value as Layer p2\u2192ov000 a5\u2192polygon-attribute payload<<24 under template2b2a29;Layer p1 separately routes paletteAddress to palette-base payload. No global GPU occupancy guarantee.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33920884,
+          "source_owner": "func_0205975c",
+          "target_module": "main",
+          "target_address": 33920684,
+          "target_owner": "func_020596ac",
+          "kind": "arm_call",
+          "word": "0xebffffcc",
+          "raw": "from:0x02059774 kind:arm_call to:0x020596ac module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33920724,
+          "source_owner": "func_020596ac",
+          "target_module": "main",
+          "target_address": 33937440,
+          "target_owner": "UnitActor_GetUnit",
+          "kind": "arm_call",
+          "word": "0xeb001051",
+          "raw": "from:0x020596d4 kind:arm_call to:0x0205d820 module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33920732,
+          "source_owner": "func_020596ac",
+          "target_module": "main",
+          "target_address": 34295320,
+          "target_owner": "Unit_GetProperty",
+          "kind": "arm_call",
+          "word": "0xeb016dcd",
+          "raw": "from:0x020596dc kind:arm_call to:0x020b4e18 module:main"
+        }
+      ]
+    },
+    {
+      "kind": "func",
+      "old": "func_0205975c",
+      "original_proposed_name": "UnitActor_ChoosePolygonId",
+      "approved_name": "UnitActor_ChoosePolygonId",
+      "decision": "approve",
+      "name_decision": "approve",
+      "reason_decision": "approve",
+      "approved_action": "keep",
+      "complete_body_source": "src/main/func_0205975c.c",
+      "source_sha256": "c6beb906262314a1da3267b20dd7b9349b0c93b38939c95b50b300165797c2af",
+      "original_module": "main",
+      "original_ROM_sha256": "db331780480b18f7c8cab0cf1f9e4ee7b60408397059eb3afa57be5267946e0c",
+      "whole_contract": "Tests IDs5..20 through manager predicate and returns first false;fallback5 can already be in use. No allocation,reservation or uniqueness guarantee.",
+      "incoming": [
+        {
+          "source_module": "main",
+          "source_address": 33921168,
+          "source_owner": "UnitActor_GetOrCreate",
+          "target_module": "main",
+          "target_address": 33920860,
+          "target_owner": "func_0205975c",
+          "kind": "arm_call",
+          "word": "0xebffffb1",
+          "raw": "from:0x02059890 kind:arm_call to:0x0205975c module:main"
+        },
+        {
+          "source_module": "main",
+          "source_address": 33921312,
+          "source_owner": "UnitActor_GetOrCreate",
+          "target_module": "main",
+          "target_address": 33920860,
+          "target_owner": "func_0205975c",
+          "kind": "arm_call",
+          "word": "0xebffff8d",
+          "raw": "from:0x02059920 kind:arm_call to:0x0205975c module:main"
+        }
+      ],
+      "outgoing": [
+        {
+          "source_module": "main",
+          "source_address": 33920884,
+          "source_owner": "func_0205975c",
+          "target_module": "main",
+          "target_address": 33920684,
+          "target_owner": "func_020596ac",
+          "kind": "arm_call",
+          "word": "0xebffffcc",
+          "raw": "from:0x02059774 kind:arm_call to:0x020596ac module:main"
+        }
+      ]
+    }
+  ],
+  "reviewed_TSV_sha256": "cebcc14cf782b16295e14f1f886298b81a970e7a9f77e6c02e47e91029ca24e8",
+  "original_TSV_sha256": "c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa",
+  "original_metadata_sha256": "d0fadabef70b881bbdbadd890a10daf94288b658b310b723c7e93a1b55e170d8",
+  "original_inventory_entries_replayed": 10588,
+  "initial_observations_unique_distinction": {
+    "observations": 8188,
+    "unique_raw_files": 8184,
+    "four_duplicate_paths": [
+      "build/research/names/naming-pass1/ui_extra_01_independent_reviewed.tsv",
+      "build/research/names/naming-pass1/ui_extra_02_out.tsv",
+      "build/research/names/naming-pass1/unit_extra_03_unresolved.tsv",
+      "build/research/names/naming-pass1/unit_extra_04_unresolved.tsv"
+    ]
+  },
+  "current_stage": "frozen114 Unit baseline +exact independently approved UI146 source patch;165 Unit models disjoint;no Unit/UI25 aliases applied at review",
+  "initial35_maps5493_preserved_current36_maps5639_approved_UI146_addendum": true,
+  "models": 165,
+  "C_pairs": 163,
+  "assembly": 2,
+  "reference_edges": 12559,
+  "calls": 1871,
+  "macro_reference_edges": 317,
+  "identifier_tokens": 226,
+  "original_physical_refs": 5466,
+  "incoming_selected": 120,
+  "outgoing_selected": 119,
+  "critical_original_words": 45,
+  "all_modules": 21,
+  "all_kind_symbols": 9945,
+  "empty_symbol_modules": [
+    "ov001",
+    "ov016",
+    "ov017"
+  ],
+  "Root_native50_input": {
+    "path": "landing30_combined50_reviewed.tsv",
+    "sha256": "9765aae9bf8e3e5939ba98830b7d038704d90ad50caf20598b35a18007545c3e",
+    "selected25_pairs_exact": true,
+    "log": "landing30_revised50_pending_nativecheck.log",
+    "log_sha256": "e0266e1c77fcc97fe465edb44fadd7d09774520934b691495dddf218ce3cf1f4",
+    "Root_reported_terminal_exit": 0
+  },
+  "author_validators_imported_or_executed": false,
+  "own_UI_semantic_review_performed": false,
+  "production_mutations": 0,
+  "Git_mutations": 0,
+  "native_builds": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+    "binary_sha256": "0bd93edaf7552f46edeb6bda6ad5388982d9b45e85c2b5c84e730a5eaadac76d"
+  }
+}

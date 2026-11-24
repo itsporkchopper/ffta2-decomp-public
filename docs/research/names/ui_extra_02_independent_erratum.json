@@ -1,0 +1,50 @@
+{
+  "status": "REQUIRED_REASON_ONLY_CORRECTION",
+  "original_table": {
+    "path": "ui_extra_02_out.tsv",
+    "sha256": "dcaeb2b8f97b019010545f63411abfa29054336b475fa81cccbb43712f903569",
+    "bytes": 6191
+  },
+  "reviewed_table": {
+    "path": "ui_extra_02_independent_reviewed.tsv",
+    "sha256": "4e44fd467dc6eaa2d762c5ae461d1fedfe335d25edcb5a3c68061e4c03209a90",
+    "bytes": 6254
+  },
+  "same25_kind_old_new_action_order": true,
+  "changed_rows": [
+    {
+      "old": "func_020b1a94",
+      "name": "UiObj_RebuildOrderedRegistry",
+      "old_reason": "Collects parentless entries first,sorts only that prefix by priority/index,then appends parented entries and rebuilds the28-slot order array. Original surplus caller operand remains.",
+      "reviewed_reason": "Collects parentless entries into a prefix, appends parented entries to the temporary array, then sorts only the saved parentless prefix by signed priority/stored index and rebuilds the28-slot order array. Original surplus caller operand remains.",
+      "scope": "fifth column only; original evidence operation paragraph inherits the same ordering correction",
+      "actual_ROM_order": [
+        {
+          "range": "main020b1ac8..020b1b00",
+          "operation": "collect parentless entries"
+        },
+        {
+          "address": "main020b1b04",
+          "operation": "save parentless prefix count in r3"
+        },
+        {
+          "range": "main020b1b1c..020b1b50",
+          "operation": "append parented entries into the temporary array"
+        },
+        {
+          "address": "main020b1b70",
+          "operation": "call sorter with saved prefix count, comparator at stack+0"
+        },
+        {
+          "range": "main020b1b74..020b1bb0",
+          "operation": "clear/rebuild ordered registry from temporary array"
+        }
+      ],
+      "ROM_sha256": "d197cabc8201087e806e9d4dae544f5c6f30b3f4274c89ba1f1e19df32665e02"
+    }
+  ],
+  "name_changes": 0,
+  "prototype_type_layout_logic_changes": 0,
+  "canonical_drop_resolutions": 0,
+  "originals_preserved": true
+}

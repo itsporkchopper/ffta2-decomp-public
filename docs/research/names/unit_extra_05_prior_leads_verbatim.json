@@ -1,0 +1,58 @@
+{
+  "status": "PRESERVED_PREBODY_NO_CLOSURE_CLAIM",
+  "noncanonical_rows": [
+    {
+      "original_path": "build/research/names/naming-pass1/C_main_high_03_leads.tsv",
+      "line": 5,
+      "file_sha256": "c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6",
+      "exact_row": "func_0205d6ec\tFind a live unit occupying a tile\tIterates18 pointers and tests their battle-slot coordinates/footprint.",
+      "row_sha256": "363fc89dbce179b3a5eacdbf60054bc0f3f59117b89bb38532fd707daa5c00b9",
+      "candidate_mentions": [
+        "func_0205d6ec"
+      ],
+      "role": "historical noncanonical lead;no global acceptance or canonical-drop exception;new closure requires separate complete primary evidence"
+    },
+    {
+      "original_path": "build/research/names/naming-pass1/render_extra_01_unresolved.tsv",
+      "line": 40,
+      "file_sha256": "e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd",
+      "exact_row": "func_02040740\tSpecial resource-ID predicate\tTests0x8f and0x91..0x98, causing020400a0 to clear flip bits. Do not infer unit species/effect identity from numeric membership.",
+      "row_sha256": "27d0c8c17c3d06d7341c8633249a81ef29aee9917d1f3891c99f2723556df438",
+      "candidate_mentions": [
+        "func_02040740"
+      ],
+      "role": "historical noncanonical lead;no global acceptance or canonical-drop exception;new closure requires separate complete primary evidence"
+    },
+    {
+      "original_path": "build/research/names/naming-pass1/script_extra_05_unresolved.tsv",
+      "line": 3,
+      "file_sha256": "dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f",
+      "exact_row": "func_02059af4\tConstructs animation kind2, whose resource-list follow-up role is not completely established.\tRead0205d21c,0205d178 and0205d0d4 ownership together with all insertion-order callers.",
+      "row_sha256": "739b4c5ff94cfd1fb54b3c73983f344e76095bd8b70bed5342bab7bbb16a3511",
+      "candidate_mentions": [
+        "func_02059af4"
+      ],
+      "role": "historical noncanonical lead;no global acceptance or canonical-drop exception;new closure requires separate complete primary evidence"
+    }
+  ],
+  "excluded_canonical_context_drops": [
+    {
+      "symbol": "func_02065d94",
+      "canonical_file_sha256": "0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737",
+      "line": 370,
+      "exact_row": "func\tfunc_02065d94\t\tdrop\tUnit-type0x84 has a six-tile footprint but its type meaning is unproven; inspect UnitType data/name initialization and0205d368.",
+      "row_sha256": "db8d7fe202a55f5b6ca99478bca2977dd386c915c4bad3514125f62a95f539db",
+      "scope": "context only,not candidate;original gap retained without reopening"
+    },
+    {
+      "symbol": "func_02065fb4",
+      "canonical_file_sha256": "0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737",
+      "line": 371,
+      "exact_row": "func\tfunc_02065fb4\t\tdrop\tDerived unit-type category2 has a nine-tile footprint but category meaning is unproven; trace02065d80 and UnitType record+0x32.",
+      "row_sha256": "cf246cddf7b54b425f35d695f992d945c468e242fc1ab714e6325e1d191e1761",
+      "scope": "context only,not candidate;original gap retained without reopening"
+    }
+  ],
+  "UnitExtra04_ten_holds_file_sha256": "f64c4ef8635d4d51486b349ac6f15a97d3833176a13d4b03afbaf1994396c156",
+  "UnitExtra03_retained_leads_file_sha256": "20d8ef87d8235c3c0266069751b4762d85b3ec6512021be752197b365e817073"
+}

@@ -1,0 +1,233 @@
+{
+  "status": "PASS_WHOLE64_CONTEXT_AND_ABI",
+  "whole_object": {
+    "old": "data_02130f58",
+    "name": "gUiRenderScratchContext",
+    "module": "main",
+    "start": "0x02130f58",
+    "end": "0x02130f98",
+    "bytes": 64,
+    "next_owner": "gUiResourceBatchPool",
+    "offsets": [
+      {
+        "range": [
+          0,
+          48
+        ],
+        "role": "12 matrix words, MTX_Copy44To43_ actual four3-word stores and G3_MultMtx43 consumed48bytes"
+      },
+      {
+        "range": [
+          48,
+          52
+        ],
+        "role": "two16-bit render-header words reset via cross-base G alias"
+      },
+      {
+        "range": [
+          52,
+          56
+        ],
+        "role": "render bookkeeping counter decremented100"
+      },
+      {
+        "range": [
+          56,
+          60
+        ],
+        "role": "render bookkeeping counter incremented1"
+      },
+      {
+        "range": [
+          60,
+          62
+        ],
+        "role": "two inherited8-bit attributes"
+      },
+      {
+        "range": [
+          62,
+          64
+        ],
+        "role": "two live8-bit per-element attribute products, actual STRB+3e/+3f"
+      }
+    ],
+    "assumed_padding": 0,
+    "pointer_lifetime": "shared scratch temporarily published at object+44 during actual messages10/11, cleared before return; no persistent per-object allocation guarantee",
+    "separate_stack_copy": "E.pointer4+B.context64 =68-byte array stride; no array-capacity/logic repair"
+  },
+  "cross_base_view": {
+    "base": "data_02130f4c",
+    "configured_bytes": 12,
+    "C_view_bytes": 76,
+    "offset_translation": {
+      "0x3c": "context+0x30",
+      "0x3e": "context+0x32",
+      "0x40": "context+0x34",
+      "0x44": "context+0x38",
+      "0x48": "context+0x3c",
+      "0x49": "context+0x3d"
+    },
+    "owner_not_enlarged": true,
+    "held": true
+  },
+  "registry_interval": {
+    "old": "data_02130fc8",
+    "configured_bytes": 232,
+    "proved_arrays_count_and_clear": 228,
+    "unclassified_tail": 4,
+    "held": true
+  },
+  "actual_hidden_r0": {
+    "caller": "func_020b2dc0",
+    "call_sequence": [
+      "func_0203c118 at020b2ef8 returns02128f50inr0",
+      "G3_LoadMtx44 at020b2efc retains physicalr0 through LDRip/BXip to GX_SendFifo64B"
+    ],
+    "existing_C_declarations": [
+      "extern void func_0203c118(void);",
+      "extern void G3_LoadMtx44(void);"
+    ],
+    "all_declarations_retained": true
+  },
+  "scale_contract": {
+    "float_input": "physicalr1, mixed originalu32/float caller declarations retained",
+    "store": "signed12-fraction integer+64 from original4096/+or-0.5 rounding",
+    "MMIO": "0400046c <- factor,factor,4096 forX,Y,Z",
+    "primary_header_receipt": {
+      "path": "ui_extra_02_primary_receipt.json",
+      "sha256": "82b5ea5d521a08ad40cb666b4b2b0db90ce6f4f61eeb89d0c234300d364de7ae",
+      "bytes": 1552
+    }
+  },
+  "sort_finalizer": {
+    "owner": "func_0208a6ec",
+    "separate_additive_model": true,
+    "registered_ROM_sha256": "756ec56339601f66fcaf722b1b625f73d179cca41f5a02ea47b29a1b09bfb1dc",
+    "whole_operation": "copycurrententrytotmp,shiftpreviousentrieswhilecmp(tmp,previous)<0,insert; receives original size/count/comparator; no sort API rename",
+    "reused_MI_CpuCopy8": {
+      "source": "src/main/MI_CpuCopy8.s",
+      "source_sha256": "00f8b5502cf2e78c60538ca240478e09dda04695c9fe19d8905614d4c14c649d",
+      "original_ROM_interval": [
+        "0x2009650",
+        "0x20097d0"
+      ],
+      "original_ROM_sha256": "369b6f2e559f13da0a9ba7a741ebf8ca3213db866a8f4eb97460809d8b54b86e",
+      "contract": "r0source,r1destination,r2bytes; actualLDRHr0/STRHr1 and complete odd/even/tail paths",
+      "not_counted_as151st_UI_model": true
+    }
+  },
+  "independent_original_ROM_anchors": [
+    {
+      "address": "0x2004bb4",
+      "word": "0xe59fc008"
+    },
+    {
+      "address": "0x2004bbc",
+      "word": "0xe12fff1c"
+    },
+    {
+      "address": "0x203c120",
+      "word": "0xe59f0008"
+    },
+    {
+      "address": "0x203c128",
+      "word": "0xe12fff1e"
+    },
+    {
+      "address": "0x203c130",
+      "word": "0x2128f50"
+    },
+    {
+      "address": "0x208a718",
+      "word": "0xebfdfbcc"
+    },
+    {
+      "address": "0x208a734",
+      "word": "0xebfdfbc5"
+    },
+    {
+      "address": "0x208a750",
+      "word": "0xe12fff37"
+    },
+    {
+      "address": "0x208a758",
+      "word": "0xbafffff1"
+    },
+    {
+      "address": "0x208a76c",
+      "word": "0xebfdfbb7"
+    },
+    {
+      "address": "0x20b14b0",
+      "word": "0xe5c8003e"
+    },
+    {
+      "address": "0x20b14cc",
+      "word": "0xe5c8003f"
+    },
+    {
+      "address": "0x20b1b04",
+      "word": "0xe1a03001"
+    },
+    {
+      "address": "0x20b1b30",
+      "word": "0xe785c181"
+    },
+    {
+      "address": "0x20b1b4c",
+      "word": "0xe350001c"
+    },
+    {
+      "address": "0x20b1b50",
+      "word": "0xbafffff1"
+    },
+    {
+      "address": "0x20b1b70",
+      "word": "0xebff6302"
+    },
+    {
+      "address": "0x20b2ea8",
+      "word": "0xe581302c"
+    },
+    {
+      "address": "0x20b2eac",
+      "word": "0xe581302c"
+    },
+    {
+      "address": "0x20b2eb0",
+      "word": "0xe581e02c"
+    },
+    {
+      "address": "0x20b2ef8",
+      "word": "0xebfe2486"
+    },
+    {
+      "address": "0x20b2efc",
+      "word": "0xebfd472a"
+    },
+    {
+      "address": "0x20b30d8",
+      "word": "0xe3a07044"
+    },
+    {
+      "address": "0x20b314c",
+      "word": "0xe3a01044"
+    },
+    {
+      "address": "0x20b3154",
+      "word": "0xe2811004"
+    }
+  ],
+  "source_types_layout_widths_units_logic_ABI_prototype_omissions_repaired": false,
+  "author_ABI87word_receipt_independently_rehashed": {
+    "path": "ui_extra_02_abi_proofs.json",
+    "sha256": "7bf432e3842538b42232108235fbe5e272477fd91d7f33e9a6b2f53a34744cc0",
+    "bytes": 24390
+  },
+  "author_context_receipt_independently_checked": {
+    "path": "ui_extra_02_context_proof.json",
+    "sha256": "e1d1390a8e07633635ab12f6f21b4ced07822d0f69503a3f52cc5ca78c817ecc",
+    "bytes": 6464
+  }
+}

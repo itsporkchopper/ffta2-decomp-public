@@ -1,0 +1,11 @@
+{
+  "status": "PROVISIONAL_REASON_NARROWING_BEFORE_FREEZE",
+  "immutable_initial20": "unit_extra_05_provisional_20.tsv",
+  "initial20_sha256": "b7f5f9fc55a93211fb46a83e54ee1857f36908cda2906723fdded43f7d028a56",
+  "symbol": "func_0205d21c",
+  "old_reason": "Requires the requested packed resource/animation key to be current, then retains a matching node while clearing the other cached entries; successful return does not prove a retained node was found.",
+  "new_reason": "Rejects a different packed resource/animation key only when a current node exists; temporarily removes a matching entry, prunes the remainder of that cache list when permitted, and reinserts it; return1 does not prove a match.",
+  "primary_basis": "Complete0205d21c body tests key only for nonnull+74; it calls exactly one cache-list pruner in either successful lookup branch, and returns1 when both lookups fail.",
+  "first_four_columns_unchanged": true,
+  "no_source_or_alias_name_change": true
+}

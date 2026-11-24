@@ -1,0 +1,20 @@
+{
+  "status": "MANDATORY_REVIEWED_REASON_COMPANION_REQUESTED_BEFORE_AUTHOR_SEAL",
+  "author_TSV_sha256": "c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa",
+  "author_TSV_immutable": true,
+  "first_four_columns_unchanged": true,
+  "clarifications": [
+    {
+      "symbol": "func_020622f8",
+      "earlier_primary_text": "Unless unit raw flag0x20 bypasses it, a nonzero policy copies12 bytes of property0x27 and temporarily sets bit11 before scanning metadata for the first nonzero resource override. Otherwise forwards the base unit-data resource property53/55 result. Actual SpriteAnim construction stores this resource ID at+0x148. C's void declaration is intentionally retained: early epilogue and final callee epilogue leave the physical result in r0.",
+      "complete_primary_text": "The temporary status-bit11 path requires both !(Unit_GetProperty(unit,8)&0x20) and nonzero caller x. It copies12 bytes of property0x27, temporarily sets bit11 and scans for the first nonzero resource override. Only a nonzero override returns early; zero overrides and either skipped gate fall back to02058110 using base unit-data properties53/55. Actual SpriteAnim construction stores the resource ID at+0x148. C void declaration remains: both the early epilogue and fallback callee epilogue forward physical r0."
+    },
+    {
+      "symbol": "func_0205902c",
+      "earlier_primary_text": "Calls the complete loader with preload-only p4=0; successful loader binding updates actor current entry and sprite-instance attachment. Restores prior palette-update setting and applies the existing unit-dependent animation flag and actor flag4/0x10 render policies. Failure returns before those updates.",
+      "complete_primary_text": "Runs the complete loader with preload-only p4=0, preserving readiness failure. Ordinary ready entries are bound/attached, but underlying policy/sentinel paths can return1 without a new binding: the policy guard can leave state as-is, animation0xff hides the current animation flag, and resource0xffff clears current entry. On nonzero return this wrapper restores prior palette-update enablement and retains all original unit-dependent and actor-flag postprocessing. No successful-bind guarantee or ABI/prototype repair is introduced."
+    }
+  ],
+  "reviewer": "SDK1 independently requested exact reason precision; reviewed reason-only table/errata will preserve author originals",
+  "names_not_changed": true
+}

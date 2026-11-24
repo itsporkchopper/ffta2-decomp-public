@@ -1,0 +1,33 @@
+{
+  "status": "MANDATORY_DURABLE_CHRONOLOGY",
+  "initial_source_stage": "Actual5614d7e+strict UI310patch080fe853+reviewedUI41addb5d8c; not clean561. All7711 paths independently reconstructed.",
+  "initial_raw_unique_files": 8184,
+  "initial_capture_sha256": "ff750a31ab1b9f33d74361f9e39ac773559c2cb84598693fc65e712cdc4ef14f",
+  "head_only_advance": "Committed/gated114f2c3d951d680d657fd9425b0fbd88f0131298; physical source/config/registry/history unchanged.",
+  "proposed_unapplied_aliases": 25,
+  "provisional_partitions": [
+    "33 initial candidates;26/7 explicitly provisional",
+    "20 supported/5 pending/8 held; exact b7f5 original20 preserved",
+    "23 supported/2 pending/8 held",
+    "25 supported/8 held; exact66f9 original25/native input preserved",
+    "final25 c2c4 differs only0205d4f8 reason; all first-four columns unchanged"
+  ],
+  "reason_corrections": [
+    "unit_extra_05_reason_chronology01.json",
+    "unit_extra_05_reason_chronology02.json"
+  ],
+  "mandatory_precision_companion": "unit_extra_05_mandatory_reason_clarifications.json; exact622f8 gates/zero fallback and5902c sentinel success paths must accompany reviewed reasons; author TSV unchanged",
+  "argument_correction": "Earlier parent message tentatively associated candidate ID with layerp1/record30. Complete sources and original ARM establish p1=paletteAddress, p2=ID forwarded to ov000a5. Both paths are explicit in final proof.",
+  "namespace_selfcopies": [
+    "Exact b7f5 original20 copied by UI02 independent late-disjoint observation; includes superseded5d21c reason, not accepted bindings.",
+    "Exact66f9 original25 copied by UI02 scoped namespace; includes earlier actor-coordinate wording, not accepted global names.",
+    "Both conservative screen failures/scripts preserved; only exact known whole-content variants admitted."
+  ],
+  "old_leads_companion": "unit_extra_05_prior_leads_verbatim.json preserves3noncanonical rows/file+row hashes and2context-only formal drops. Only footprint search and kind2 cleanup gain separate stronger neutral closure.",
+  "analysis_chronology": "Initial147 C base checks plus15 extra C =162 paired C models and2ASM. Final getter adds one fresh C pair. Earlier164 records/compiler/backend/flags/header/runtime bytes are reused only by exact hash/protocol equality, not relabelled fresh.",
+  "anchor_correction": "Draft primary facts named world GetTilePosition for0205d4f8; actual call is already-audited GetBattleSlotPosition. Extra world getter cross-check exposed the error before final primary proof. Original facts/models/AST and25 table remain preserved.",
+  "additional_metadata_schema": "Additional12/15 metadata captures use the original PREBODY schema after some support reads; that label does not claim earlier human-read chronology. Original whole-tree raw capture preceded candidate analysis.",
+  "no_prior_sealed_packet_mutated": true,
+  "no_canonical_drop_exception": true,
+  "production_mutations": 0
+}

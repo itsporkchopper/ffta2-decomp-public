@@ -1,0 +1,13 @@
+{
+  "status": "PRESEAL_REASON_AND_ANCHOR_NARROWING",
+  "symbol": "func_0205d4f8",
+  "immutable_provisional25": "unit_extra_05_provisional_25.tsv",
+  "provisional25_sha256": "66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e",
+  "old_reason": "Returns the first manager actor whose unit footprint covers the queried tile, using actual actor tile positions; returns null if none match.",
+  "new_reason": "Returns the first manager actor whose unit footprint covers the queried tile, using battle-slot tile coordinates; returns null if none match.",
+  "first_four_columns_all25_unchanged": true,
+  "initial_research_anchor_error": "Facts named GetTilePosition, but complete actual0205d4f8 calls GetBattleSlotPosition. The extra world getter brief/body cross-check exposed this before primary proof completeness could pass.",
+  "actual_receiver": "UnitActor_GetBattleSlotPosition at0205d83c, already among164 models",
+  "additive_crosscheck": "UnitActor_GetTilePosition at0205d9f8, model165; world-coordinate divide32 compared separately",
+  "no_new_alias_or_source_change": true
+}

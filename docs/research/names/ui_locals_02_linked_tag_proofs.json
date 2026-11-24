@@ -1,0 +1,1076 @@
+{
+  "status": "PASS_DIRECT_LINKED_TAG_IDENTITIES",
+  "primary_typedefs": 28,
+  "related_named_RecordDecl_tags": 11,
+  "primary_binding_count": 146,
+  "linked_tags_are_not_primary_recounts": true,
+  "models": [
+    {
+      "owner": "func_020b1908",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b1954",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b199c",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "G",
+          "typedef_new": "UiObjectRegistryAccess",
+          "typedef_primary_declaration_offset": 67,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb291ba548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb291ba548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc370fe548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc370fe548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 27,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b1a04",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "Ent",
+          "typedef_new": "UiObjectPoolSlotAccess",
+          "typedef_primary_declaration_offset": 146,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x78f1ae548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x78f1ae548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x88d146548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x88d146548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 28,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b1a70",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "P",
+          "typedef_new": "UiPriorityEntryAccess",
+          "typedef_primary_declaration_offset": 63,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9bd142548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9bd142548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x75717e548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x75717e548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 27,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b1a94",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "Ent",
+          "typedef_new": "UiObjectPriorityAccess",
+          "typedef_primary_declaration_offset": 160,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc53192548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc53192548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7c7196548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7c7196548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 89,
+          "ownedTagDecl_and_RecordType_proved": true
+        },
+        {
+          "typedef_old": "Item",
+          "typedef_new": "UiPrioritySortEntry",
+          "typedef_primary_declaration_offset": 223,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc53192998"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc53192998"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7c7196998"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7c7196998"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 174,
+          "ownedTagDecl_and_RecordType_proved": true
+        },
+        {
+          "typedef_old": "G",
+          "typedef_new": "UiObjectRegistryAccess",
+          "typedef_primary_declaration_offset": 292,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc53192cf8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc53192cf8"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7c7196cf8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7c7196cf8"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 238,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b1bc4",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectInitAccess",
+          "typedef_primary_declaration_offset": 424,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa65072548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa65072548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9b51ba548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9b51ba548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 28,
+          "ownedTagDecl_and_RecordType_proved": true
+        },
+        {
+          "typedef_old": "V3",
+          "typedef_new": "UiObjectMessageAccess",
+          "typedef_primary_declaration_offset": 464,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa65073598"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa65073598"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9b51bb598"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9b51bb598"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 436,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b1d90",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "N",
+          "typedef_new": "UiTreeCursorAccess",
+          "typedef_primary_declaration_offset": 129,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x80119a548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x80119a548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xab10c2548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xab10c2548"
+            }
+          ],
+          "old_record_name": "N",
+          "new_record_name": "UiTreeCursorAccess",
+          "record_definition_offset": 35,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b1e0c",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "N",
+          "typedef_new": "UiTreeCursorAccess",
+          "typedef_primary_declaration_offset": 129,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xbd11ae548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xbd11ae548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa7b81e548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa7b81e548"
+            }
+          ],
+          "old_record_name": "N",
+          "new_record_name": "UiTreeCursorAccess",
+          "record_definition_offset": 35,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b1e98",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectReleaseAccess",
+          "typedef_primary_declaration_offset": 160,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x89719a548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x89719a548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7a35b2548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7a35b2548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 28,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b1ef4",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectTreeAccess",
+          "typedef_primary_declaration_offset": 351,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7b711a548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7b711a548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa250f2548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa250f2548"
+            }
+          ],
+          "old_record_name": "O",
+          "new_record_name": "UiObjectTreeAccess",
+          "record_definition_offset": 35,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b1f68",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectTreeAccess",
+          "typedef_primary_declaration_offset": 351,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa8d132548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa8d132548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x83b0e2548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x83b0e2548"
+            }
+          ],
+          "old_record_name": "O",
+          "new_record_name": "UiObjectTreeAccess",
+          "record_definition_offset": 35,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b204c",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b20b0",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectVisibilityAccess",
+          "typedef_primary_declaration_offset": 351,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x91b57e548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x91b57e548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa130ea548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa130ea548"
+            }
+          ],
+          "old_record_name": "O",
+          "new_record_name": "UiObjectVisibilityAccess",
+          "record_definition_offset": 35,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b20d0",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectTreeAccess",
+          "typedef_primary_declaration_offset": 351,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc7f8de548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc7f8de548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7bb5b6548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7bb5b6548"
+            }
+          ],
+          "old_record_name": "O",
+          "new_record_name": "UiObjectTreeAccess",
+          "record_definition_offset": 35,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b2148",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectTransitionAccess",
+          "typedef_primary_declaration_offset": 609,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x78114a978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x78114a978"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xaf10fa978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xaf10fa978"
+            }
+          ],
+          "old_record_name": "O",
+          "new_record_name": "UiObjectTransitionAccess",
+          "record_definition_offset": 142,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "Slot",
+          "typedef_new": "UiTransitionSlotAccess",
+          "typedef_primary_declaration_offset": 120,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x78114a548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x78114a548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xaf10fa548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xaf10fa548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 28,
+          "ownedTagDecl_and_RecordType_proved": true
+        },
+        {
+          "typedef_old": "V3",
+          "typedef_new": "UiObjectMessageAccess",
+          "typedef_primary_declaration_offset": 645,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x78114bda8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x78114bda8"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xaf10fbda8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xaf10fbda8"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 621,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b2380",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectTransitionAccess",
+          "typedef_primary_declaration_offset": 609,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xbab8ce978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xbab8ce978"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa3b8e2978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa3b8e2978"
+            }
+          ],
+          "old_record_name": "O",
+          "new_record_name": "UiObjectTransitionAccess",
+          "record_definition_offset": 142,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "Slot",
+          "typedef_new": "UiTransitionSlotAccess",
+          "typedef_primary_declaration_offset": 120,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xbab8ce548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xbab8ce548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa3b8e2548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa3b8e2548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 28,
+          "ownedTagDecl_and_RecordType_proved": true
+        },
+        {
+          "typedef_old": "V3",
+          "typedef_new": "UiObjectMessageAccess",
+          "typedef_primary_declaration_offset": 645,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xbab8cfda8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xbab8cfda8"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa3b8e3da8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa3b8e3da8"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 621,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b249c",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectSortAccess",
+          "typedef_primary_declaration_offset": 609,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc3d146978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc3d146978"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc63192978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc63192978"
+            }
+          ],
+          "old_record_name": "O",
+          "new_record_name": "UiObjectSortAccess",
+          "record_definition_offset": 142,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b24fc",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectTransitionAccess",
+          "typedef_primary_declaration_offset": 609,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x79118e978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x79118e978"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb151da978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb151da978"
+            }
+          ],
+          "old_record_name": "O",
+          "new_record_name": "UiObjectTransitionAccess",
+          "record_definition_offset": 142,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "Slot",
+          "typedef_new": "UiTransitionSlotAccess",
+          "typedef_primary_declaration_offset": 120,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x79118e548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x79118e548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb151da548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb151da548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 28,
+          "ownedTagDecl_and_RecordType_proved": true
+        },
+        {
+          "typedef_old": "Src",
+          "typedef_new": "UiTransitionDescriptorAccess",
+          "typedef_primary_declaration_offset": 713,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x791191070"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x791191070"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb15801070"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb15801070"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 658,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b2574",
+      "related_named_RecordDecl_tags": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectTransitionAccess",
+          "typedef_primary_declaration_offset": 609,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa99122978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa99122978"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8d90ca978"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8d90ca978"
+            }
+          ],
+          "old_record_name": "O",
+          "new_record_name": "UiObjectTransitionAccess",
+          "record_definition_offset": 142,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b2844",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "V3",
+          "typedef_new": "UiControlMessageAccess",
+          "typedef_primary_declaration_offset": 56,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8c34fa548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8c34fa548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9651ba548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9651ba548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 28,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b286c",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": [
+        {
+          "typedef_old": "O",
+          "typedef_new": "UiObjectScaleAccess",
+          "typedef_primary_declaration_offset": 70,
+          "old_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x84919a548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x84919a548"
+            }
+          ],
+          "new_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x753916548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x753916548"
+            }
+          ],
+          "old_record_name": null,
+          "new_record_name": null,
+          "record_definition_offset": 28,
+          "ownedTagDecl_and_RecordType_proved": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020b2910",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": []
+    },
+    {
+      "owner": "func_020b293c",
+      "related_named_RecordDecl_tags": [],
+      "anonymous_records_linked_without_new_tag_name": []
+    }
+  ],
+  "production_mutations": 0
+}

@@ -1,0 +1,107 @@
+{
+  "status": "PASS_ADDITIVE_COMPLETE_SORT_FINALIZER",
+  "old": "func_0208a6ec",
+  "selected_UI_owner": false,
+  "model": {
+    "name": "func_0208a6ec",
+    "module": "main",
+    "kind": "function(arm,size=0x94)",
+    "start": 34121452,
+    "end": 34121600,
+    "raw": "func_0208a6ec kind:function(arm,size=0x94) addr:0x0208a6ec",
+    "current_name": "func_0208a6ec",
+    "path": "src/main/func_0208a6ec.c",
+    "current_source_sha256": "4760c12a40195754b3f9ba1add510f22258204992c81b55e6fecf1482f0313c8",
+    "source_is_registered_assembly": false,
+    "ROM_sha256": "756ec56339601f66fcaf722b1b625f73d179cca41f5a02ea47b29a1b09bfb1dc",
+    "ROM_bytes": 148,
+    "initial_source_sha256": "4760c12a40195754b3f9ba1add510f22258204992c81b55e6fecf1482f0313c8",
+    "registered_complete": true,
+    "registered_container_start": 34121452,
+    "registered_container_end": 34121600
+  },
+  "AST_receipt": {
+    "name": "func_0208a6ec",
+    "current_name": "func_0208a6ec",
+    "path": "src/main/func_0208a6ec.c",
+    "future_path": "src/main/func_0208a6ec.c",
+    "base_sha256": "4760c12a40195754b3f9ba1add510f22258204992c81b55e6fecf1482f0313c8",
+    "hypothetical_sha256": "4760c12a40195754b3f9ba1add510f22258204992c81b55e6fecf1482f0313c8",
+    "identifier_edits": [],
+    "AST_nodes": 215,
+    "reference_edges": 34,
+    "calls": 4,
+    "macro_reference_edges": 0,
+    "target_call_contexts": [],
+    "all_AST_types_references_order_control_calls_and_string_literals_exact": true,
+    "ARM_record_layout_exact": true,
+    "expanded_tokens_exact_except25_selected_identifiers": true,
+    "all_other_source_bytes_exact": true,
+    "macro_definitions_only_global_alias_tokens_change": true,
+    "macro_free_captures_exact": true,
+    "canonical_AST_sha256": "eb81f0bbcccc7ca50579e46aa577a5fe281b86b5fd9fc926989ae74c664dc2f9",
+    "layout_sha256": "b175bfec866b72be37d50bad851fa8d550beaa59f591c1a13c43a026776dedca",
+    "analysis_hashes": {
+      "base_ast": "fd472a2fbf4ebafe4e30864aed303abb9b909188a8831a5ed5f051aeb708eee0",
+      "base_layout": "b175bfec866b72be37d50bad851fa8d550beaa59f591c1a13c43a026776dedca",
+      "base_tokens": "4528332f3fb3d73525d99568233b66f5c77d95f4fc812b6a37bb977069d6e4e9",
+      "hyp_ast": "422ab8729d94dddaeb0dfb8bbcdec54aac1565244e609f3f6008a8c61bfc461a",
+      "hyp_layout": "b175bfec866b72be37d50bad851fa8d550beaa59f591c1a13c43a026776dedca",
+      "hyp_tokens": "0491072c97d9ff335be9ae50bee40b85507f5589bccb281cf75f91412459607b"
+    }
+  },
+  "qualified_original_relocations": [
+    {
+      "raw": "from:0x0208a718 kind:arm_call to:0x02009650 module:main",
+      "word": "0xebfdfbcc",
+      "target": "MI_CpuCopy8"
+    },
+    {
+      "raw": "from:0x0208a734 kind:arm_call to:0x02009650 module:main",
+      "word": "0xebfdfbc5",
+      "target": "MI_CpuCopy8"
+    },
+    {
+      "raw": "from:0x0208a76c kind:arm_call to:0x02009650 module:main",
+      "word": "0xebfdfbb7",
+      "target": "MI_CpuCopy8"
+    }
+  ],
+  "native_brief_inputs": [
+    {
+      "path": "ui_extra_02_root_sort_finalizer_brief.json",
+      "copy": "ui_extra_02_sort_support/ui_extra_02_root_sort_finalizer_brief.json",
+      "sha256": "23cb34e1f7e557b8465ad2817442b49dd31b768f22ca80ef87f34f832c6df2e6",
+      "bytes": 341
+    },
+    {
+      "path": "ui_extra_02_root_sort_finalizer_brief.log",
+      "copy": "ui_extra_02_sort_support/ui_extra_02_root_sort_finalizer_brief.log",
+      "sha256": "552ed5164ff2457f381c7a794ad27387bbc99a52b4b2bd305a2d80fe909e07d7",
+      "bytes": 478
+    }
+  ],
+  "whole_contract": "Insertion finalizer iterates i=1..n-1,copies current size-byte entry to tmp,shifts prior entries while cmp(tmp,prior)<0,then writes tmp to insertion slot. Same comparator operands and n/size forwarded by0208a780 complete the ordered-registry prefix sort. No new sort-helper label or API repair is proposed.",
+  "base149_manifest_unchanged": true,
+  "base141_AST_unchanged": true,
+  "combined_UI_model_count": 150,
+  "combined_C_models": 142,
+  "assembly_models": 8,
+  "reused_named_library_leaf_receipt": {
+    "path": "src/main/MI_CpuCopy8.s",
+    "copy": "ui_extra_02_sort_support/reused_leaf/src/main/MI_CpuCopy8.s",
+    "sha256": "00f8b5502cf2e78c60538ca240478e09dda04695c9fe19d8905614d4c14c649d",
+    "bytes": 2492,
+    "contract": "r0 source,r1 destination,r2 byte count;prior independently established actual registered assembly,exact original/current bytes unchanged",
+    "not_an_additional_UI_model_or_new_brief": true,
+    "prior_durable_proof_sha256": "7f082dadb9307c2fabe658497c229054ad8c3e43b7359e4790d96c6dc025eba4"
+  },
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "production_mutations": 0,
+  "Git_operations": 0,
+  "builds": 0
+}

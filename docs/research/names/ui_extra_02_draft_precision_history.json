@@ -1,0 +1,22 @@
+{
+  "status": "UNSEALED_EVIDENCE_PRECISION_CORRECTED_BEFORE_FREEZE",
+  "old_context_proof": "ui_extra_02_draft_observations/context_before_message_literal_check.json",
+  "old_sha256": "35e9cc3d28281066e8a10c5c2b3f5acd5c4b6fdaed512c3e65c429484ba456ed",
+  "original_provisional_phrase": "message11/12",
+  "actual_literal_words": {
+    "main0211a9ec": [
+      10,
+      0,
+      0
+    ],
+    "main0211a9f8": [
+      11,
+      0,
+      0
+    ]
+  },
+  "final_phrase": "actual message10/11",
+  "same_global_function_pairs": true,
+  "source_types_ABI_unchanged": true,
+  "primary_raw_receipt": "ui_extra_02_abi_proofs.json"
+}

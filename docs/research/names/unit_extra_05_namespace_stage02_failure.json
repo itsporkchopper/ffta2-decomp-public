@@ -1,0 +1,9 @@
+{
+  "status": "PRESERVED_OWN_PROVISIONAL25_CLASSIFICATION_FAILURE",
+  "script_sha256": "bbd5905469f28eed9d4b502f16f2be0a2d18e84af38ef30ebe97dbf648f79a8e",
+  "observed_path": "ui_locals_02_namespace/content/66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e.tsv",
+  "exact_known_provisional25": true,
+  "failing_symbol": "func_0205d4f8",
+  "cause": "UI02 scope namespace had captured our exact original25 before the reason-only battle-slot narrowing. First screen admitted final rows and original20 only.",
+  "resolution": "Add only exact original25 whole-content hash and its actual rows as own unapplied observation; all25 first-four tuples stay equal."
+}

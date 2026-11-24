@@ -1,0 +1,94 @@
+{
+  "status": "PASS_REQUIRED_DRAFT_AND_COMPILER_CHRONOLOGY",
+  "final_scope_verdict": false,
+  "author_real_initial148_699_receipt": {
+    "path": "ui_locals_02_correction_history.json",
+    "sha256": "ff562bc49e430b9587eb4cb416f9f2ccf5fbad0d11ee6f95db99954ab8d52b50",
+    "bytes": 41618
+  },
+  "archived_artifacts_verified": 227,
+  "actual_first24_AST_receipt": {
+    "path": "ui_locals_02_drafts/01_unproved_transition_active_flag/ui_locals_02_ast_proofs.json",
+    "sha256": "7cd4120197b2def212ffd1aa8bc99f7ff62edb19e2225c1be9bde032355abb9a",
+    "bytes": 233880
+  },
+  "unchanged22_owner_copies": [
+    "func_020b1908",
+    "func_020b1954",
+    "func_020b199c",
+    "func_020b1a04",
+    "func_020b1a70",
+    "func_020b1a94",
+    "func_020b1bc4",
+    "func_020b1d90",
+    "func_020b1e0c",
+    "func_020b1e98",
+    "func_020b1ef4",
+    "func_020b1f68",
+    "func_020b204c",
+    "func_020b20b0",
+    "func_020b20d0",
+    "func_020b249c",
+    "func_020b24fc",
+    "func_020b2574",
+    "func_020b2844",
+    "func_020b286c",
+    "func_020b2910",
+    "func_020b293c"
+  ],
+  "changed_two_owners_only": [
+    {
+      "owner": "func_020b2148",
+      "old_sha256": "41b6fe35afd3f59c5b4d6bf29532c062a6a0d1692def1a18721819f1cc758410",
+      "final_sha256": "cd3ac86dc4f55953102fbc33e05a76bde33540d7cc6473c782c71d211820df8d",
+      "retained_b8_spellings": 3
+    },
+    {
+      "owner": "func_020b2380",
+      "old_sha256": "6b728b1eddbcffbb37da3a67e11e29e4157af7bd36ab31ed90b4cbae51d06fb8",
+      "final_sha256": "28018c689e2ba5b23472f9bd015802bc2ed28be43e8e975fd46ec4ecb10389c7",
+      "retained_b8_spellings": 2
+    }
+  ],
+  "final146_694_not_a_refinement_of_landed_names": true,
+  "related11_named_RecordDecl_tags": {
+    "path": "ui_locals_02_linked_tag_proofs.json",
+    "sha256": "32dee4737b12ba3bbadf14ba88e2decb7950d22b69f6f5faa6493150a3815473",
+    "bytes": 31801
+  },
+  "tags_not_extra_primary_recounts": true,
+  "actual_dynamic_compiler_inputs": {
+    "path": "ui_locals_02_compiler_input_receipt.json",
+    "sha256": "22e8103e7de9a5e05103b5fa786b5dc5a1ccfb2112ade6aadd8526ec9d8f0ee5",
+    "bytes": 2839
+  },
+  "actual_current_clang_backend": "/Library/Developer/CommandLineTools/usr/bin/clang",
+  "compiler_versions_not_inferred_historically": true,
+  "global149_141_receipts_remain_immutable": "ui_extra_02 independent finalmetadata and mandatory global history companions",
+  "new_scope151_includes_reused_MI_copy_leaf": true,
+  "prior35maps5493_primary_unchanged": true,
+  "13_scope_leads_retained": {
+    "path": "ui_locals_02_unresolved.tsv",
+    "sha256": "6babd5757ac69536c6d224b150207f1cd96c21052a1449c35890d9335c6ba014",
+    "bytes": 1790
+  },
+  "root_native24_proposed_receipt": {
+    "path": "landing30_ui_scope_checks.json",
+    "sha256": "b8c950c61bab96db590517cb7197d6a9a408c4fe10a27b2965a4c1559a1ea398",
+    "bytes": 856
+  },
+  "root_native24_log": {
+    "path": "landing30_ui_scope_checks.log",
+    "sha256": "26580a55061c71f2d638501d6499f6afa29135fb21f0610916dd77c80b787b99",
+    "bytes": 1300
+  },
+  "preapplication_native24_MATCH_only": true,
+  "source_scope_not_applied": true,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+    "script_sha256": "54175b069d93ada0580032e86071822f6cc2db8db1c8b3f2957e919d52be4101"
+  },
+  "production_mutations": 0
+}
