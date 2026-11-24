@@ -9,15 +9,15 @@ typedef struct { s8 id; u8 pad[3]; s32 val; } T;
 typedef struct {
     u8 pad0[0x12];
     s8 n12;
-    s8 n13;
+    s8 bidderId;
     u8 pad14[4];
     struct { s8 used; u8 pad[15]; } slot[16];
 } E;
 typedef struct {
     u8 pad0[0x114];
-    E ents[6];
+    E bidders[6];
     u8 pad_a[0x924 - 0x114 - 6 * 0x118];
-    T t[6];
+    T bidderOrder[6];
     u8 pad_b[0x9f0 - 0x924 - 6 * 8];
     s32 f9f0;
 } D;
@@ -29,23 +29,23 @@ extern G gAuction;
 #pragma opt_lifetimes off
 void Auction_BuildBidderOrderWithSlotTies(void)
 {
-    E *e;
-    int n;
+    E *bidderRecord;
+    int sortValue;
     T *t;
-    int ka;
+    int firstLastSlot;
     T *src;
-    int kb;
-    T *tab;
+    int secondLastSlot;
+    T *bidderOrder;
     int j;
     int i;
     int k;
 
-    tab = gAuction.d->t;
+    bidderOrder = gAuction.d->bidderOrder;
     i = 0;
     goto c1;
 b1:
-    tab[i].id = -1;
-    tab[i].val = 0;
+    bidderOrder[i].id = -1;
+    bidderOrder[i].val = 0;
     i++;
 c1:
     if (i < 6) goto b1;
@@ -54,17 +54,17 @@ c1:
     goto c2;
 b2:
     {
-        e = &gAuction.d->ents[i];
+        bidderRecord = &gAuction.d->bidders[i];
         j = 0;
-        n = e->n12;
+        sortValue = bidderRecord->n12;
         goto c2j;
 b2j:
-        if (e->slot[j].used != 0) n++;
+        if (bidderRecord->slot[j].used != 0) sortValue++;
         j++;
 c2j:
         if (j < 16) goto b2j;
-        tab[i].id = e->n13;
-        tab[i].val = n;
+        bidderOrder[i].id = bidderRecord->bidderId;
+        bidderOrder[i].val = sortValue;
     }
     i++;
 c2:
@@ -76,15 +76,15 @@ b3:
     j = i + 1;
     goto c3j;
 b3j:
-    if (tab[i].val > tab[j].val) goto next;
-    if (tab[i].val == tab[j].val) {
-        ka = Auction_FindLastActiveBidderSlot(Auction_FindBidderIndex(tab[i].id));
-        kb = Auction_FindLastActiveBidderSlot(Auction_FindBidderIndex(tab[j].id));
-        if (ka == 4) ka = -1;
-        if (kb == 4) kb = -1;
-        if (ka < kb) Auction_SwapBidderOrderEntries(tab, i, j);
+    if (bidderOrder[i].val > bidderOrder[j].val) goto next;
+    if (bidderOrder[i].val == bidderOrder[j].val) {
+        firstLastSlot = Auction_FindLastActiveBidderSlot(Auction_FindBidderIndex(bidderOrder[i].id));
+        secondLastSlot = Auction_FindLastActiveBidderSlot(Auction_FindBidderIndex(bidderOrder[j].id));
+        if (firstLastSlot == 4) firstLastSlot = -1;
+        if (secondLastSlot == 4) secondLastSlot = -1;
+        if (firstLastSlot < secondLastSlot) Auction_SwapBidderOrderEntries(bidderOrder, i, j);
     } else {
-        Auction_SwapBidderOrderEntries(tab, i, j);
+        Auction_SwapBidderOrderEntries(bidderOrder, i, j);
     }
 next:
     j++;
@@ -98,14 +98,14 @@ c3:
     i = 0;
     goto c4;
 b4:
-    if (tab[i].id == 0x20) {
+    if (bidderOrder[i].id == 0x20) {
         j = i;
         goto c4j;
 b4j:
         k = j + 1;
-        src = &tab[k];
-        tab[j].id = src->id;
-        tab[j].val = src->val;
+        src = &bidderOrder[k];
+        bidderOrder[j].id = src->id;
+        bidderOrder[j].val = src->val;
         j = k;
         src->id = -1;
         src->val = 0;
@@ -115,6 +115,6 @@ c4j:
     i++;
 c4:
     if (i < func_020e8b6c()) goto b4;
-    (&tab[func_020e8b6c()])[-1].id = 0x20;
-    (&tab[func_020e8b6c()])[-1].val = 0;
+    (&bidderOrder[func_020e8b6c()])[-1].id = 0x20;
+    (&bidderOrder[func_020e8b6c()])[-1].val = 0;
 }

@@ -2,7 +2,7 @@
 
 extern void func_0204bce8(int);
 
-void Auction_ReleaseItemIcon(int x)
+void Auction_ReleaseItemIcon(int priorBankIndex)
 {
-    if (x >= 0) func_0204bce8(0);
+    if (priorBankIndex >= 0) func_0204bce8(0);
 }

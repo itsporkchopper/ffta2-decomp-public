@@ -6,26 +6,26 @@ extern G gAuction;
 extern int func_020e8b6c(void);
 
 typedef struct {
-    u16 a;
-    u16 b;
+    u16 currentAnimationId;
+    u16 requestedAnimationId;
     u8 c;
     u8 d;
     u16 pad;
-    s32 e;
+    s32 contextHandle;
 } E;
 
 #pragma opt_strength_reduction off
 void Auction_ResetBidderSpriteStates(void)
 {
     int i = 0;
-    E *e = (E *)(gAuction.p + 0xa10);
+    E *spriteStates = (E *)(gAuction.p + 0xa10);
     goto cond;
 body:
-    e[i].e = 0;
-    e[i].a = 0;
-    e[i].b = 0;
-    e[i].c = 0;
-    e[i].d = 0;
+    spriteStates[i].contextHandle = 0;
+    spriteStates[i].currentAnimationId = 0;
+    spriteStates[i].requestedAnimationId = 0;
+    spriteStates[i].c = 0;
+    spriteStates[i].d = 0;
     i++;
 cond:
     if (i < func_020e8b6c()) goto body;

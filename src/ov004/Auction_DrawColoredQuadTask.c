@@ -1,26 +1,26 @@
 #include "types.h"
 
-typedef struct { u32 a; u32 b; u32 c; u32 d; u32 e; u32 f; u32 g; u32 h; u16 i; u16 j; u16 k; u16 l; } S;
-typedef struct { u32 pad[3]; void (*fn)(int); } O;
+typedef struct { u32 x0; u32 x1; u32 x2; u32 x3; u32 y0; u32 y1; u32 y2; u32 y3; u16 color0; u16 color1; u16 color2; u16 color3; } S;
+typedef struct { u32 pad[3]; void (*yieldCallback)(int); } O;
 extern void Auction_DrawColoredQuad(S *, int);
 
-void Auction_DrawColoredQuadTask(O *o)
+void Auction_DrawColoredQuadTask(O *task)
 {
-    S s;
-    s.a = 0;
-    s.b = 0;
-    s.c = 0x100;
-    s.d = 0x100;
-    s.e = 0;
-    s.h = 0;
-    s.f = 0xc0;
-    s.g = 0xc0;
-    s.i = 0x7e10;
-    s.j = 0x4000;
-    s.k = 0x4000;
-    s.l = 0x7e10;
+    S quad;
+    quad.x0 = 0;
+    quad.x1 = 0;
+    quad.x2 = 0x100;
+    quad.x3 = 0x100;
+    quad.y0 = 0;
+    quad.y3 = 0;
+    quad.y1 = 0xc0;
+    quad.y2 = 0xc0;
+    quad.color0 = 0x7e10;
+    quad.color1 = 0x4000;
+    quad.color2 = 0x4000;
+    quad.color3 = 0x7e10;
     for (;;) {
-        Auction_DrawColoredQuad(&s, 0x12c);
-        o->fn(1);
+        Auction_DrawColoredQuad(&quad, 0x12c);
+        task->yieldCallback(1);
     }
 }

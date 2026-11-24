@@ -16,7 +16,7 @@ typedef struct {
     void *selectionMarker;
     void *f1e0;
     void *ownedQuantityElement;
-    void *f1e8;
+    void *equippedQuantityElement;
     void *priceElement;
     B *itemNameElement;
     u8 pad1f4[8];
@@ -59,7 +59,7 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
 {
     s32 unitPrice;
     s32 firstVisibleIndex;
-    u32 r7;
+    u32 equippedQuantity;
     u32 ownedQuantity;
     s32 selectedIndex;
     s32 visibleIndex;
@@ -85,7 +85,7 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
         UiElement_SetVisibleWithChildren(listPanel->selectionMarker, 0);
     }
     UiText_SetMessage(listPanel->itemNameElement, (u16)(data_02132410.listState->itemStorage[itemIndex] + 0x2af8), 0);
-    r7 = Inventory_GetEquippedCount(itemId) & 0xff;
+    equippedQuantity = Inventory_GetEquippedCount(itemId) & 0xff;
     ownedQuantity = Inventory_GetOwnedCount(itemId) & 0xff;
     if (data_02132410.listState->mode == 0) {
         unitPrice = ItemMenu_GetBuyPrice(itemId);
@@ -96,7 +96,7 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
         }
     } else if (data_02132410.listState->mode == 1) {
         unitPrice = ItemMenu_GetSellPrice(itemId);
-        if (ItemMenu_CheckSale(itemId, r7, ownedQuantity) != 0) {
+        if (ItemMenu_CheckSale(itemId, equippedQuantity, ownedQuantity) != 0) {
             listPanel->itemNameElement->f8.b27 = 1;
         } else {
             listPanel->itemNameElement->f8.b27 = 0;
@@ -111,10 +111,10 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
     }
     UiElement_SetVisibleWithChildren(listPanel->f200, 0);
     UiElement_SetVisibleWithChildren(listPanel->priceElement, 1);
-    UiElement_SetVisibleWithChildren(listPanel->f1e8, 1);
+    UiElement_SetVisibleWithChildren(listPanel->equippedQuantityElement, 1);
     UiElement_SetVisibleWithChildren(listPanel->ownedQuantityElement, 1);
     UiNumber_SetValue(listPanel->priceElement, 0, unitPrice);
-    UiNumber_SetValue(listPanel->f1e8, 0, r7);
+    UiNumber_SetValue(listPanel->equippedQuantityElement, 0, equippedQuantity);
     UiNumber_SetValue(listPanel->ownedQuantityElement, 0, ownedQuantity);
     if (listPanel->f84 == 1) {
         func_020b0dd4(listPanel->iconElement, 0, listPanel->iconTextures[visibleIndex], 0x80);

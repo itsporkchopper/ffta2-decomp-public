@@ -10,13 +10,13 @@ extern void HitRects_Register(void *);
 
 void Auction_RegisterInputHitRects(void)
 {
-    Blk blk = data_ov004_0213dd8c;
+    Blk hitRectsCopy = data_ov004_0213dd8c;
     s32 i;
     HitRects_Init(*(u8 **)(gAuction + 8) + 0x1ac + 0x8c00);
     i = 0;
     goto c;
 b:
-    HitRects_Add(*(u8 **)(gAuction + 8) + 0x1ac + 0x8c00, (u8 *)&blk + i * 16, 4);
+    HitRects_Add(*(u8 **)(gAuction + 8) + 0x1ac + 0x8c00, (u8 *)&hitRectsCopy + i * 16, 4);
     i++;
 c:
     if (i < 6) goto b;

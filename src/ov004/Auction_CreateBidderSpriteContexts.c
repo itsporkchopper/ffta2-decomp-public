@@ -2,8 +2,8 @@
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-typedef struct { u32 pad[3]; void (*fn)(int); } O;
-typedef struct { u16 a; u16 b; u32 c; u32 h; } E;
+typedef struct { u32 pad[3]; void (*yieldCallback)(int); } O;
+typedef struct { u16 currentAnimationId; u16 requestedAnimationId; u32 c; u32 contextHandle; } E;
 
 extern void Auction_ResetBidderSpriteStates(void);
 extern int func_020e8b6c(void);
@@ -16,36 +16,36 @@ extern int Auction_IsSpriteCommandQueueEmpty(u32);
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
-void Auction_CreateBidderSpriteContexts(O *o, int i)
+void Auction_CreateBidderSpriteContexts(O *task, int i)
 {
     int rb;
     int ra;
     int y;
-    E *e = (E *)(gAuction.p + 0xa10);
-    E *q;
+    E *spriteStates = (E *)(gAuction.p + 0xa10);
+    E *spriteState;
 
     Auction_ResetBidderSpriteStates();
     y = 0x90 - ((func_020e8b6c() - 1) * 0x30) / 2;
     i = 1;
     goto c1;
 b1:
-    q = &e[i];
-    q->b = e[i].a = 1;
+    spriteState = &spriteStates[i];
+    spriteState->requestedAnimationId = spriteStates[i].currentAnimationId = 1;
     {
-        int c = *(s8 *)(gAuction.p + i * 0x118 + 0x127);
-        if (c == 0x20) {
+        int bidderId = *(s8 *)(gAuction.p + i * 0x118 + 0x127);
+        if (bidderId == 0x20) {
             ra = UnitData_GetProperty(1, 0, 0x57);
             rb = UnitData_GetProperty(1, 0, 0x53);
         } else {
-            rb = *(u8 *)(*(u8 **)(gAuction.p + 0x958) + c * 0x30 + 0x2d);
+            rb = *(u8 *)(*(u8 **)(gAuction.p + 0x958) + bidderId * 0x30 + 0x2d);
             ra = UnitData_GetProperty(0, rb, 0x58);
             rb = UnitData_GetProperty(0, rb, 0x55);
         }
     }
     rb = Auction_CreateSpriteContext((u16)rb, (u16)ra);
-    e[(u32)i].h = rb;
+    spriteStates[(u32)i].contextHandle = rb;
     func_ov004_0213398c(rb, (s16)y, 0x94, -100);
-    Auction_QueueSpriteAnimationCommand(rb, q->a, 2, 0, 1);
+    Auction_QueueSpriteAnimationCommand(rb, spriteState->currentAnimationId, 2, 0, 1);
     y = (s32)((u32)y + 0x30u);
     i++;
 c1:
@@ -55,11 +55,11 @@ c1:
         i = 1;
         goto c2;
 b2:
-        if (Auction_IsSpriteCommandQueueEmpty(e[i].h) == 1) y++;
+        if (Auction_IsSpriteCommandQueueEmpty(spriteStates[i].contextHandle) == 1) y++;
         i++;
 c2:
         if (i < func_020e8b6c()) goto b2;
         if (y == func_020e8b6c()) return;
-        o->fn(1);
+        task->yieldCallback(1);
     }
 }

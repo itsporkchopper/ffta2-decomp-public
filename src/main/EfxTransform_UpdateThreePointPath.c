@@ -12,8 +12,8 @@ extern void func_ov000_01ffe444(void *a, s32 b);
 extern void Vec3_AddTo(void *a, void *b);
 extern void func_ov000_01ffe198(s32 k, void *a, void *d);
 extern s32 func_ov000_01ffe910(void *a, void *b);
-extern void func_020284b8(void *p, s32 f, void *a, void *b, void *c, s32 x);
-extern void func_020283a0(void *p, s32 f, void *a, void *b, void *c);
+extern void EfxTransform_EvaluatePathControlPointWithAngle(void *p, s32 f, void *a, void *b, void *c, s32 x);
+extern void EfxTransform_EvaluatePathControlPoint(void *p, s32 f, void *a, void *b, void *c);
 extern s32 FX_Div(s32 a, s32 b);
 extern void EfxTransform_BuildMatrices(void *self, void *v);
 
@@ -29,9 +29,9 @@ s32 EfxTransform_UpdateThreePointPath(S *transform, s32 delta)
     if (Curve_EvaluateAttachedPosition(resource + 0xac, transform, (u8 *)transform + 0xfc, &startPoint) == 0) return 0;
     if (Curve_EvaluateAttachedPosition(resource + 0x130, transform, (u8 *)transform + 0x148, &endPoint) == 0) return 0;
     if (((M *)resource)->b1) {
-        func_020284b8(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &controlPoint, transform->r194);
+        EfxTransform_EvaluatePathControlPointWithAngle(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &controlPoint, transform->r194);
     } else {
-        func_020283a0(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &controlPoint);
+        EfxTransform_EvaluatePathControlPoint(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &controlPoint);
     }
     n6 = func_ov000_01ffe910(&controlPoint, &startPoint);
     n7 = func_ov000_01ffe910(&endPoint, &controlPoint);

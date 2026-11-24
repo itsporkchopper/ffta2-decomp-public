@@ -3,32 +3,32 @@ extern s32 JobLabel_GetAtlasIndex(s32 a);
 extern s32 ItemInfo_GetSharedGraphicsData(void);
 extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 #pragma opt_strength_reduction off
-void JobLabel_CopyTexture(s32 dst0, s32 sel)
+void JobLabel_CopyTexture(s32 destinationTextureAddress, s32 jobLabelId)
 {
-    u8 *p;
-    u8 *q;
+    u8 *destinationCursor;
+    u8 *sourceCursor;
     s32 k;
     s32 j;
-    s32 x;
+    s32 atlasIndex;
     s32 base;
     s32 i;
-    x = JobLabel_GetAtlasIndex(sel);
-    base = ItemInfo_GetSharedGraphicsData() + ((s32)(((u32)x >> 2) << 12) >> 1);
-    base += (((x % 4) << 9) >> 1);
+    atlasIndex = JobLabel_GetAtlasIndex(jobLabelId);
+    base = ItemInfo_GetSharedGraphicsData() + ((s32)(((u32)atlasIndex >> 2) << 12) >> 1);
+    base += (((atlasIndex % 4) << 9) >> 1);
     i = 0;
     goto ci;
 bi:
     j = 0;
     goto cj;
 bj:
-    p = (u8 *)(dst0 + ((j << 3) >> 1) + ((i << 9) >> 1));
-    q = (u8 *)(base + ((j << 6) >> 1) + ((i << 11) >> 1));
+    destinationCursor = (u8 *)(destinationTextureAddress + ((j << 3) >> 1) + ((i << 9) >> 1));
+    sourceCursor = (u8 *)(base + ((j << 6) >> 1) + ((i << 11) >> 1));
     k = 0;
     goto ck;
 bk:
-    MI_CpuCopy8(q, p, 4);
-    p += 0x20;
-    q += 4;
+    MI_CpuCopy8(sourceCursor, destinationCursor, 4);
+    destinationCursor += 0x20;
+    sourceCursor += 4;
     k++;
 ck:
     if (k < 8) goto bk;

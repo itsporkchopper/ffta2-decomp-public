@@ -9,7 +9,7 @@ typedef struct {
     u32 fl;
 } C;
 
-typedef struct { u32 pad[3]; void (*fn)(int); } O;
+typedef struct { u32 pad[3]; void (*yieldCallback)(int); } O;
 extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, int, int);
 extern int Obj_CreateMessageWindow(C *, void *);
@@ -19,36 +19,36 @@ extern int Obj_GetChoiceIndexById(int);
 extern int func_02053d0c(int);
 extern void Obj_CloseAndDestroy(O *, int *, int);
 
-int Auction_ShowChoiceMessage(O *o, u32 id, u32 val)
+int Auction_ShowChoiceMessage(O *task, u32 id, u32 val)
 {
-    int h;
-    u8 buf[16];
-    C c;
+    int windowId;
+    u8 messageRecord[16];
+    C windowConfig;
     int r;
-    Msg_CopyRecord((u16)id, buf);
-    MI_CpuFill8(&c, 0, 0x24);
-    c.w7 = 1;
-    c.fl |= 8;
-    c.w3 = 0;
-    c.w7 = 1;
-    c.h4 = 0x8000 - 1;
-    c.fl &= ~1;
-    c.fl &= ~2;
-    c.fl |= 0x10;
-    c.h5 = val;
-    c.fl &= ~0x40;
-    c.w1 = 0;
-    c.w0 = 1;
-    c.w6 = 0;
-    c.w2 = 1;
-    h = Obj_CreateMessageWindow(&c, buf);
-    Obj_RequestOpenById(h);
+    Msg_CopyRecord((u16)id, messageRecord);
+    MI_CpuFill8(&windowConfig, 0, 0x24);
+    windowConfig.w7 = 1;
+    windowConfig.fl |= 8;
+    windowConfig.w3 = 0;
+    windowConfig.w7 = 1;
+    windowConfig.h4 = 0x8000 - 1;
+    windowConfig.fl &= ~1;
+    windowConfig.fl &= ~2;
+    windowConfig.fl |= 0x10;
+    windowConfig.h5 = val;
+    windowConfig.fl &= ~0x40;
+    windowConfig.w1 = 0;
+    windowConfig.w0 = 1;
+    windowConfig.w6 = 0;
+    windowConfig.w2 = 1;
+    windowId = Obj_CreateMessageWindow(&windowConfig, messageRecord);
+    Obj_RequestOpenById(windowId);
     for (;;) {
-        if (Obj_GetStateById(h) == 7) break;
-        o->fn(1);
+        if (Obj_GetStateById(windowId) == 7) break;
+        task->yieldCallback(1);
     }
-    r = Obj_GetChoiceIndexById(h);
-    r = (r != func_02053d0c(h)) ? 1 : 0;
-    Obj_CloseAndDestroy(o, &h, 1);
+    r = Obj_GetChoiceIndexById(windowId);
+    r = (r != func_02053d0c(windowId)) ? 1 : 0;
+    Obj_CloseAndDestroy(task, &windowId, 1);
     return r;
 }

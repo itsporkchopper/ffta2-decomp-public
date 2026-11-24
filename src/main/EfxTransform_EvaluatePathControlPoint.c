@@ -11,7 +11,7 @@ extern void Vec3_AddTo(void *a, void *b);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
 
-void func_020283a0(u8 *controlPointCurves, void *curvePosition, void *startPoint, V *endPoint, V *positionOut)
+void EfxTransform_EvaluatePathControlPoint(u8 *controlPointCurves, void *curvePosition, void *startPoint, V *endPoint, V *positionOut)
 {
     V v50;
     V v40;

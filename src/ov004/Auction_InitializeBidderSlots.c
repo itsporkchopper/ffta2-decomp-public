@@ -18,7 +18,7 @@ b1:
     j = z1;
     goto c3;
 b3:
-    { u8 *e = (u8 *)gAuction.q; e += i * 0x118; e[j + 0x128] = z2; }
+    { u8 *indexedStateBase = (u8 *)gAuction.q; indexedStateBase += i * 0x118; indexedStateBase[j + 0x128] = z2; }
     j++;
 c3:
     if (j <= 3) goto b3;

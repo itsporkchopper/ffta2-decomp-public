@@ -4,7 +4,7 @@
 
 typedef struct {
     s32 p0, p4, p8;
-    void (*cb)(s32);
+    void (*yieldCallback)(s32);
 } Arg;
 
 typedef struct {
@@ -23,39 +23,39 @@ extern void memcpy(void *, void *, s32);
 extern void Mem_Free(void *);
 extern u8 *data_ov004_0213e0c8_p;
 
-void Auction_LoadItemIconTileGraphics(Arg *arg, s32 idx)
+void Auction_LoadItemIconTileGraphics(Arg *task, s32 idx)
 {
-    s32 k;
-    s32 r;
-    s32 n;
-    u8 *d;
-    u8 *blk;
-    u8 buf[0x80];
-    d = func_020e89a0();
+    s32 inputIndex;
+    s32 paletteIndex;
+    s32 iconIndex;
+    u8 *configData;
+    u8 *stagingBuffer;
+    u8 iconPixels[0x80];
+    configData = func_020e89a0();
     if (func_020e8a70(idx) == 0) return;
-    blk = Mem_AllocFromHeap(6, 0x200, 3, 1);
-    n = 0;
-    k = n;
+    stagingBuffer = Mem_AllocFromHeap(6, 0x200, 3, 1);
+    iconIndex = 0;
+    inputIndex = iconIndex;
     goto c;
 b:
     {
-        s8 *row = (s8 *)(d + (u32)idx * 5u);
-        s32 ch = (row + k)[0x74];
-        if (ch == 0) goto done;
-        r = ItemIcon_StartTextureRead(buf, *(u16 *)(d + ch * 2 + 0x2c));
+        s8 *indexedConfig = (s8 *)(configData + (u32)idx * 5u);
+        s32 itemIndex = (indexedConfig + inputIndex)[0x74];
+        if (itemIndex == 0) goto done;
+        paletteIndex = ItemIcon_StartTextureRead(iconPixels, *(u16 *)(configData + itemIndex * 2 + 0x2c));
 w:
         if (ItemIcon_PollLoads() == 0) {
-            arg->cb(1);
+            task->yieldCallback(1);
             goto w;
         }
-        ((*(u8 **)(gAuction + 8)) + n)[0x8d98] = r + 0xd;
-        func_02085c0c(blk + n * 0x80, buf, 0, 3, 0x10, 0x10, 0);
-        n++;
-        k++;
+        ((*(u8 **)(gAuction + 8)) + iconIndex)[0x8d98] = paletteIndex + 0xd;
+        func_02085c0c(stagingBuffer + iconIndex * 0x80, iconPixels, 0, 3, 0x10, 0x10, 0);
+        iconIndex++;
+        inputIndex++;
     }
 c:
-    if (k < 5) goto b;
+    if (inputIndex < 5) goto b;
 done:
-    memcpy(*(u8 **)(*(u8 **)gAuction + 0x3c) + 0x6000, blk, 0x200);
-    Mem_Free(blk);
+    memcpy(*(u8 **)(*(u8 **)gAuction + 0x3c) + 0x6000, stagingBuffer, 0x200);
+    Mem_Free(stagingBuffer);
 }

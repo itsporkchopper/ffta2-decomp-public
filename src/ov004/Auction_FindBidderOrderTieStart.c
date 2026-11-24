@@ -6,23 +6,23 @@ extern G gAuction;
 extern int func_020e8b6c(void);
 
 #pragma opt_strength_reduction off
-int Auction_FindBidderOrderTieStart(int v)
+int Auction_FindBidderOrderTieStart(int bidderId)
 {
-    int r = 0;
+    int tieStartIndex = 0;
     int last;
     int i = 0;
-    u8 *b;
+    u8 *auctionState;
     last = *(s32 *)(gAuction.p + 0x928);
     goto cond;
 body:
-    b = gAuction.p;
+    auctionState = gAuction.p;
     {
-        int cur = *(s32 *)(b + i * 8 + 0x928);
+        int cur = *(s32 *)(auctionState + i * 8 + 0x928);
         if (last != cur) {
             last = cur;
-            r = i;
+            tieStartIndex = i;
         }
-        if (v == *(s8 *)(b + i * 8 + 0x900 + 0x24)) return r;
+        if (bidderId == *(s8 *)(auctionState + i * 8 + 0x900 + 0x24)) return tieStartIndex;
     }
     i++;
 cond:

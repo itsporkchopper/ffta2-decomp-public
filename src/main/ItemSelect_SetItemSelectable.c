@@ -2,11 +2,11 @@
 
 extern void ItemSelect_SetItemFlags(void *p, u32 id, u32 mask, u32 set);
 
-void ItemSelect_SetItemSelectable(u8 *o, u32 id, s32 c)
+void ItemSelect_SetItemSelectable(u8 *selectorWindow, u32 id, s32 selectable)
 {
-    u8 *p = 0;
-    if (o == 0) return;
-    if (o[0x7c] == 0x13) p = o + 0x374;
-    if (p == 0) return;
-    ItemSelect_SetItemFlags(p, id, 1, c == 0);
+    u8 *categoryTable = 0;
+    if (selectorWindow == 0) return;
+    if (selectorWindow[0x7c] == 0x13) categoryTable = selectorWindow + 0x374;
+    if (categoryTable == 0) return;
+    ItemSelect_SetItemFlags(categoryTable, id, 1, selectable == 0);
 }

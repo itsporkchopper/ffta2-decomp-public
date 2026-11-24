@@ -2,13 +2,13 @@
 
 extern const u8 data_0211e894[];
 
-u32 JobLabel_GetAtlasIndex(u32 v)
+u32 JobLabel_GetAtlasIndex(u32 jobLabelId)
 {
     u32 i;
     i = 0;
     goto c;
 b:
-    if (data_0211e894[i] == v) return i;
+    if (data_0211e894[i] == jobLabelId) return i;
     i++;
     i = (u8)i;
 c:

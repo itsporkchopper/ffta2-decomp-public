@@ -4,8 +4,8 @@ typedef struct { u8 pad[0x1e5]; u8 f1e5_0 : 1; u8 f1e5_1 : 1; u8 pad2[0x7f]; u8 
 typedef struct { u8 pad[0xe0]; u8 *resource; u8 pad2[0xc]; s32 positionWhole; u8 pad3[0xa0]; s32 f194; s32 f198; } S;
 extern s32 EfxTransform_UpdateCurves(S *s);
 extern s32 Curve_EvaluateAttachedPosition(u8 *a, S *s, u8 *c, V *out);
-extern void func_020284b8(u8 *a, s32 b, V *c, V *d, V *e, s32 f);
-extern void func_020283a0(u8 *a, s32 b, V *c, V *d, V *e);
+extern void EfxTransform_EvaluatePathControlPointWithAngle(u8 *a, s32 b, V *c, V *d, V *e, s32 f);
+extern void EfxTransform_EvaluatePathControlPoint(u8 *a, s32 b, V *c, V *d, V *e);
 extern s32 func_ov000_01ffe910(V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern s32 Curve_EvaluateChannel(u8 *a, s32 b);
@@ -32,14 +32,14 @@ s32 EfxTransform_UpdateFourPointPath(S *transform, u32 delta)
     if (Curve_EvaluateAttachedPosition(resource + 0xac, transform, (u8 *)transform + 0xfc, &startPoint) == 0) return 0;
     if (Curve_EvaluateAttachedPosition(resource + 0x130, transform, (u8 *)transform + 0x148, &endPoint) == 0) return 0;
     if (((D *)resource)->f1e5_1) {
-        func_020284b8(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &firstControlPoint, transform->f194);
+        EfxTransform_EvaluatePathControlPointWithAngle(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &firstControlPoint, transform->f194);
     } else {
-        func_020283a0(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &firstControlPoint);
+        EfxTransform_EvaluatePathControlPoint(resource + 0x1b4, transform->positionWhole, &startPoint, &endPoint, &firstControlPoint);
     }
     if (((D *)resource)->f265_1) {
-        func_020284b8(resource + 0x234, transform->positionWhole, &startPoint, &endPoint, &secondControlPoint, transform->f198);
+        EfxTransform_EvaluatePathControlPointWithAngle(resource + 0x234, transform->positionWhole, &startPoint, &endPoint, &secondControlPoint, transform->f198);
     } else {
-        func_020283a0(resource + 0x234, transform->positionWhole, &startPoint, &endPoint, &secondControlPoint);
+        EfxTransform_EvaluatePathControlPoint(resource + 0x234, transform->positionWhole, &startPoint, &endPoint, &secondControlPoint);
     }
     a = func_ov000_01ffe910(&firstControlPoint, &startPoint);
     l2 = func_ov000_01ffe910(&secondControlPoint, &firstControlPoint);

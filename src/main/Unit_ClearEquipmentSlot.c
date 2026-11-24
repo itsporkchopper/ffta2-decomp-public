@@ -8,36 +8,36 @@ extern void func_020b8920(void *o, u32 v);
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-static inline s32 chk(u8 *o, u32 m) { return (Unit_GetProperty(o, 8) & m) != 0; }
+static inline s32 chk(u8 *unit, u32 flagMask) { return (Unit_GetProperty(unit, 8) & flagMask) != 0; }
 
-u32 Unit_ClearEquipmentSlot(u8 *o, u32 idx, s32 flag)
+u32 Unit_ClearEquipmentSlot(u8 *unit, u32 slotIndex, s32 flag)
 {
-    u16 buf[5];
+    u16 originalEquipment[5];
     u32 id, r;
     s32 a, b;
-    if (o == 0) return 0;
-    if (idx >= 5) return 0;
-    id = *(u16 *)(o + idx * 2 + 0x44);
+    if (unit == 0) return 0;
+    if (slotIndex >= 5) return 0;
+    id = *(u16 *)(unit + slotIndex * 2 + 0x44);
     if (id < 1 || id > 0x19b) return 0;
-    MI_CpuCopy8(o + 0x44, buf, 10);
-    r = func_020efb70(o, idx);
+    MI_CpuCopy8(unit + 0x44, originalEquipment, 10);
+    r = func_020efb70(unit, slotIndex);
     a = 0;
     b = 0;
-    if (!chk(o, 1)) {
-        if (!chk(o, 4)) b = 1;
+    if (!chk(unit, 1)) {
+        if (!chk(unit, 4)) b = 1;
     }
     if (b) {
-        if (!chk(o, 0x20)) a = 1;
+        if (!chk(unit, 0x20)) a = 1;
     }
     if (a && flag) Inventory_DecrementEquippedCount(id);
-    *(u16 *)(o + idx * 2 + 0x44) = 0;
-    if (r & 1) *(u16 *)(o + 0x4e) = 0;
-    if (r & 2) func_020b8920(o, 0);
+    *(u16 *)(unit + slotIndex * 2 + 0x44) = 0;
+    if (r & 1) *(u16 *)(unit + 0x4e) = 0;
+    if (r & 2) func_020b8920(unit, 0);
     r = 0;
     flag = 0;
     goto cond;
 body:
-    if (buf[flag] != *(u16 *)(o + flag * 2 + 0x44)) r |= 1 << flag;
+    if (originalEquipment[flag] != *(u16 *)(unit + flag * 2 + 0x44)) r |= 1 << flag;
     flag++;
 cond:
     if (flag < 5) goto body;

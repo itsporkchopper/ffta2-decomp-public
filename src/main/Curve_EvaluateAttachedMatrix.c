@@ -47,7 +47,7 @@ extern void MTX_Concat44(void *a, void *b, void *c);
 #pragma opt_lifetimes off
 #define FIN out->x = loc.x; out->y = loc.y; out->z = loc.z; return 1
 #define ADD out->x = (s32)((u32)out->x + (u32)loc.x); out->y = (s32)((u32)out->y + (u32)loc.y); out->z = (s32)((u32)out->z + (u32)loc.z); return 1
-s32 func_0202ac50(A *descriptor, S *transform, Mt *attachmentMatrix, Mt *out)
+s32 Curve_EvaluateAttachedMatrix(A *descriptor, S *transform, Mt *attachmentMatrix, Mt *out)
 {
     V loc;
     Mt mc, m8, m4;

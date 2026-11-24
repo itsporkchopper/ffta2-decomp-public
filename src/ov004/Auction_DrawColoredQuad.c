@@ -1,8 +1,8 @@
 #include "types.h"
 
-typedef struct { s32 a[4]; s32 b[4]; u16 c[4]; } S;
+typedef struct { s32 xCoordinates[4]; s32 yCoordinates[4]; u16 colors[4]; } S;
 
-void Auction_DrawColoredQuad(S *s, int n)
+void Auction_DrawColoredQuad(S *quad, int depthRaw)
 {
     int i;
     *(vu32 *)0x040004a8 = 0x20000000;
@@ -11,13 +11,13 @@ void Auction_DrawColoredQuad(S *s, int n)
     *(vu32 *)0x04000444 = 0;
     *(vu32 *)0x04000470 = 0;
     *(vu32 *)0x04000470 = 0;
-    *(vu32 *)0x04000470 = -n;
+    *(vu32 *)0x04000470 = -depthRaw;
     *(vu32 *)0x04000500 = 1;
     i = 0;
     goto cond;
 body:
-    *(vu32 *)0x04000480 = s->c[i];
-    *(vu32 *)0x0400048c = ((u16)(s16)s->a[i]) | ((u16)(s16)s->b[i] << 16);
+    *(vu32 *)0x04000480 = quad->colors[i];
+    *(vu32 *)0x0400048c = ((u16)(s16)quad->xCoordinates[i]) | ((u16)(s16)quad->yCoordinates[i] << 16);
     *(vu32 *)0x0400048c = 0;
     i++;
 cond:

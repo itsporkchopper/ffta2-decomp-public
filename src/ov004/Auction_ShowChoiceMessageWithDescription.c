@@ -8,7 +8,7 @@ typedef struct {
     u32 w6, w7;
     u32 fl;
 } C;
-typedef struct { u32 pad[3]; void (*fn)(int); } O;
+typedef struct { u32 pad[3]; void (*yieldCallback)(int); } O;
 typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f4 : 1; } Q;
 
 extern const u16 gAuctionChoiceDescriptionMessageIds[2];
@@ -29,105 +29,105 @@ extern void func_0205384c(int);
 extern void func_02053788(int, void *);
 extern void Obj_DestroyById(int *);
 
-int Auction_ShowChoiceMessageWithDescription(O *o, u32 id, int val)
+int Auction_ShowChoiceMessageWithDescription(O *task, u32 id, int val)
 {
-    u8 buf[16];
-    C c;
-    int h1;
-    int h2;
-    u16 arr[2];
-    u8 pa, pb;
+    u8 messageRecord[16];
+    C windowConfig;
+    int choiceWindowId;
+    int descriptionWindowId;
+    u16 descriptionMessageIds[2];
+    u8 touchX, touchY;
     int result;
     int retry;
-    int r4, r8, r9, r7, st;
+    int pressedMask, markedChoiceIndex, previousChoiceIndex, currentChoiceIndex, windowState;
     Q *q;
 
-    h1 = -1;
-    h2 = -1;
-    arr[0] = gAuctionChoiceDescriptionMessageIds[0];
-    arr[1] = gAuctionChoiceDescriptionMessageIds[1];
+    choiceWindowId = -1;
+    descriptionWindowId = -1;
+    descriptionMessageIds[0] = gAuctionChoiceDescriptionMessageIds[0];
+    descriptionMessageIds[1] = gAuctionChoiceDescriptionMessageIds[1];
     do {
     for (;;) {
-        r4 = Pad_GetPressed();
+        pressedMask = Pad_GetPressed();
         if (Touch_GetFlags() & 2) {
-            if (Touch_GetPos(&pa, &pb) != 0) r4 = 1;
+            if (Touch_GetPos(&touchX, &touchY) != 0) pressedMask = 1;
         }
-        if (r4 & 1) break;
-        o->fn(1);
+        if (pressedMask & 1) break;
+        task->yieldCallback(1);
     }
     retry = 0;
     q = func_020e89a0();
-    Msg_CopyRecord(id, buf);
-    MI_CpuFill8(&c, 0, 0x24);
-    c.fl |= 8;
-    c.fl &= ~1;
-    c.fl &= ~2;
-    c.fl &= ~0x40;
-    c.w7 = 1;
-    c.h4 = 0x7fff;
-    c.w3 = 0;
-    c.w1 = 0;
-    c.w6 = 0;
-    c.h5 = val;
-    c.w0 = 1;
-    c.w2 = 1;
-    h1 = Obj_CreateMessageWindow(&c, buf);
-    Obj_RequestOpenById(h1);
-    r8 = func_02053d0c(h1);
-    r9 = Obj_GetChoiceIndexById(h1);
+    Msg_CopyRecord(id, messageRecord);
+    MI_CpuFill8(&windowConfig, 0, 0x24);
+    windowConfig.fl |= 8;
+    windowConfig.fl &= ~1;
+    windowConfig.fl &= ~2;
+    windowConfig.fl &= ~0x40;
+    windowConfig.w7 = 1;
+    windowConfig.h4 = 0x7fff;
+    windowConfig.w3 = 0;
+    windowConfig.w1 = 0;
+    windowConfig.w6 = 0;
+    windowConfig.h5 = val;
+    windowConfig.w0 = 1;
+    windowConfig.w2 = 1;
+    choiceWindowId = Obj_CreateMessageWindow(&windowConfig, messageRecord);
+    Obj_RequestOpenById(choiceWindowId);
+    markedChoiceIndex = func_02053d0c(choiceWindowId);
+    previousChoiceIndex = Obj_GetChoiceIndexById(choiceWindowId);
     if (!q->f4) {
-        func_02053e70(h1, (r8 ^ 1) & 0xff, 1);
+        func_02053e70(choiceWindowId, (markedChoiceIndex ^ 1) & 0xff, 1);
     }
-    Msg_CopyRecord(arr[func_02053d0c(h1)], buf);
-    MI_CpuFill8(&c, 0, 0x24);
-    c.w7 = 1;
-    c.w2 = 1;
-    c.h4 = 0x7fff;
-    c.w3 = 0;
-    c.w6 = 0;
-    c.w1 = 0;
-    c.w0 = 0;
-    c.fl |= 8;
-    c.h5 = val + 0x54;
-    c.fl &= ~1;
-    c.fl |= 3;
-    c.fl &= ~0x40;
-    c.fl |= 0x400;
-    c.b6 = 0xfc;
-    c.b7 = 0x38;
-    h2 = Obj_CreateMessageWindow(&c, buf);
-    Obj_RequestOpenById(h2);
+    Msg_CopyRecord(descriptionMessageIds[func_02053d0c(choiceWindowId)], messageRecord);
+    MI_CpuFill8(&windowConfig, 0, 0x24);
+    windowConfig.w7 = 1;
+    windowConfig.w2 = 1;
+    windowConfig.h4 = 0x7fff;
+    windowConfig.w3 = 0;
+    windowConfig.w6 = 0;
+    windowConfig.w1 = 0;
+    windowConfig.w0 = 0;
+    windowConfig.fl |= 8;
+    windowConfig.h5 = val + 0x54;
+    windowConfig.fl &= ~1;
+    windowConfig.fl |= 3;
+    windowConfig.fl &= ~0x40;
+    windowConfig.fl |= 0x400;
+    windowConfig.b6 = 0xfc;
+    windowConfig.b7 = 0x38;
+    descriptionWindowId = Obj_CreateMessageWindow(&windowConfig, messageRecord);
+    Obj_RequestOpenById(descriptionWindowId);
     result = 1;
     for (;;) {
-        if (Obj_GetStateById(h1) == 3 && Obj_GetStateById(h2) == 3) break;
-        o->fn(1);
+        if (Obj_GetStateById(choiceWindowId) == 3 && Obj_GetStateById(descriptionWindowId) == 3) break;
+        task->yieldCallback(1);
     }
     for (;;) {
-        r7 = Obj_GetChoiceIndexById(h1);
-        st = Obj_GetStateById(h1);
-        if (st == 7) {
-            if (r7 == r8) result = 0;
+        currentChoiceIndex = Obj_GetChoiceIndexById(choiceWindowId);
+        windowState = Obj_GetStateById(choiceWindowId);
+        if (windowState == 7) {
+            if (currentChoiceIndex == markedChoiceIndex) result = 0;
             else result = 1;
-            Obj_RequestCloseById(h2);
+            Obj_RequestCloseById(descriptionWindowId);
             break;
-        } else if (st == 9) {
+        } else if (windowState == 9) {
             retry = 1;
-            Obj_RequestCloseById(h2);
+            Obj_RequestCloseById(descriptionWindowId);
             break;
-        } else if (r7 != r9 && (u32)(st - 10) <= 1) {
-            r9 = r7;
-            func_0205384c(h2);
-            Msg_CopyRecord(arr[r7], buf);
-            func_02053788(h2, buf);
+        } else if (currentChoiceIndex != previousChoiceIndex && (u32)(windowState - 10) <= 1) {
+            previousChoiceIndex = currentChoiceIndex;
+            func_0205384c(descriptionWindowId);
+            Msg_CopyRecord(descriptionMessageIds[currentChoiceIndex], messageRecord);
+            func_02053788(descriptionWindowId, messageRecord);
         }
-        o->fn(1);
+        task->yieldCallback(1);
     }
     for (;;) {
-        if (Obj_GetStateById(h1) == 5 && Obj_GetStateById(h2) == 5) break;
-        o->fn(1);
+        if (Obj_GetStateById(choiceWindowId) == 5 && Obj_GetStateById(descriptionWindowId) == 5) break;
+        task->yieldCallback(1);
     }
-    Obj_DestroyById(&h1);
-    Obj_DestroyById(&h2);
+    Obj_DestroyById(&choiceWindowId);
+    Obj_DestroyById(&descriptionWindowId);
     } while (retry != 0);
     return result;
 }

@@ -26,10 +26,10 @@ extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
-extern void func_02028b74(void *self, void *v);
-extern void func_02028bbc(void *self, void *v);
-extern void func_02028ae4(void *self, void *v);
-extern void func_02028b2c(void *self, void *v);
+extern void EfxTransform_EvaluateFirstAttachmentMatrix(void *self, void *v);
+extern void EfxTransform_EvaluateSecondAttachmentMatrix(void *self, void *v);
+extern void EfxTransform_EvaluateFirstAttachmentPosition(void *self, void *v);
+extern void EfxTransform_EvaluateSecondAttachmentPosition(void *self, void *v);
 
 void EfxTransform_BuildMatrices(S *transform, void *pathPosition)
 {
@@ -39,7 +39,7 @@ void EfxTransform_BuildMatrices(S *transform, void *pathPosition)
     if (transform->resource->a1 == 0) Vec3_AddTo(&transform->position, pathPosition);
     switch (transform->resource->a3) {
     case 2:
-        func_02028b74(transform, &orientationMatrix);
+        EfxTransform_EvaluateFirstAttachmentMatrix(transform, &orientationMatrix);
         orientationMatrix.m[12] = 0;
         orientationMatrix.m[13] = 0;
         orientationMatrix.m[14] = 0;
@@ -47,7 +47,7 @@ void EfxTransform_BuildMatrices(S *transform, void *pathPosition)
         MTX_Concat44(&orientationMatrix, transform, transform);
         break;
     case 3:
-        func_02028bbc(transform, &orientationMatrix);
+        EfxTransform_EvaluateSecondAttachmentMatrix(transform, &orientationMatrix);
         orientationMatrix.m[12] = 0;
         orientationMatrix.m[13] = 0;
         orientationMatrix.m[14] = 0;
@@ -79,10 +79,10 @@ void EfxTransform_BuildMatrices(S *transform, void *pathPosition)
         MTX_Concat44(transform, &orientationMatrix, transform);
         break;
     case 4:
-        func_02028ae4(transform, &v);
+        EfxTransform_EvaluateFirstAttachmentPosition(transform, &v);
         goto again;
     case 5:
-        func_02028b2c(transform, &v);
+        EfxTransform_EvaluateSecondAttachmentPosition(transform, &v);
         goto again;
     }
     if (transform->resource->a1 != 0) {

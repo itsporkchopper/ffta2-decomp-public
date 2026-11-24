@@ -3712,23 +3712,23 @@ src/main/Mem_FreeAny.c:
     complete
     .text       start:0x02030454 end:0x020304b8
 
-src/main/func_02028ae4.c:
+src/main/EfxTransform_EvaluateFirstAttachmentPosition.c:
     complete
     .text       start:0x02028ae4 end:0x02028b2c
 
-src/main/func_02029880.c:
+src/main/EfxTransform_EvaluateThreePointPathFirstMatrix.c:
     complete
     .text       start:0x02029880 end:0x020298a4
 
-src/main/func_02028b2c.c:
+src/main/EfxTransform_EvaluateSecondAttachmentPosition.c:
     complete
     .text       start:0x02028b2c end:0x02028b74
 
-src/main/func_020298a4.c:
+src/main/EfxTransform_EvaluateThreePointPathSecondMatrix.c:
     complete
     .text       start:0x020298a4 end:0x020298c8
 
-src/main/func_02028b74.c:
+src/main/EfxTransform_EvaluateFirstAttachmentMatrix.c:
     complete
     .text       start:0x02028b74 end:0x02028bbc
 
@@ -3736,7 +3736,7 @@ src/main/EfxTransformResource_RelocateFourPointPath.c:
     complete
     .text       start:0x020298c8 end:0x0202991c
 
-src/main/func_02028bbc.c:
+src/main/EfxTransform_EvaluateSecondAttachmentMatrix.c:
     complete
     .text       start:0x02028bbc end:0x02028c04
 
@@ -3756,19 +3756,19 @@ src/main/func_0202bac0.c:
     complete
     .text       start:0x0202bac0 end:0x0202bbbc
 
-src/main/func_02029c68.c:
+src/main/EfxTransform_EvaluateFourPointPathFirstPosition.c:
     complete
     .text       start:0x02029c68 end:0x02029c8c
 
-src/main/func_02029c8c.c:
+src/main/EfxTransform_EvaluateFourPointPathSecondPosition.c:
     complete
     .text       start:0x02029c8c end:0x02029cb0
 
-src/main/func_02029cb0.c:
+src/main/EfxTransform_EvaluateFourPointPathFirstMatrix.c:
     complete
     .text       start:0x02029cb0 end:0x02029cd4
 
-src/main/func_02029cd4.c:
+src/main/EfxTransform_EvaluateFourPointPathSecondMatrix.c:
     complete
     .text       start:0x02029cd4 end:0x02029cf8
 
@@ -3792,7 +3792,7 @@ src/main/Curve_InitAttachedPositionState.c:
     complete
     .text       start:0x02029d4c end:0x02029d68
 
-src/main/func_02028d28.c:
+src/main/EfxTransform_EvaluateLinearPathFirstPosition.c:
     complete
     .text       start:0x02028d28 end:0x02028d4c
 
@@ -3804,15 +3804,15 @@ src/main/Curve_RelocateAttachedPosition.c:
     complete
     .text       start:0x02029d68 end:0x02029d7c
 
-src/main/func_02028d4c.c:
+src/main/EfxTransform_EvaluateLinearPathSecondPosition.c:
     complete
     .text       start:0x02028d4c end:0x02028d70
 
-src/main/func_02028d70.c:
+src/main/EfxTransform_EvaluateLinearPathFirstMatrix.c:
     complete
     .text       start:0x02028d70 end:0x02028d94
 
-src/main/func_02028d94.c:
+src/main/EfxTransform_EvaluateLinearPathSecondMatrix.c:
     complete
     .text       start:0x02028d94 end:0x02028db8
 
@@ -4120,7 +4120,7 @@ src/main/func_0202f6a8.c:
     complete
     .text       start:0x0202f6a8 end:0x0202f728
 
-src/main/func_020294e4.c:
+src/main/EfxTransform_EvaluateAttachedPathFirstPosition.c:
     complete
     .text       start:0x020294e4 end:0x02029508
 
@@ -4128,7 +4128,7 @@ src/main/func_0202f728.c:
     complete
     .text       start:0x0202f728 end:0x0202f804
 
-src/main/func_02029508.c:
+src/main/EfxTransform_EvaluateAttachedPathSecondPosition.c:
     complete
     .text       start:0x02029508 end:0x0202952c
 
@@ -4172,7 +4172,7 @@ src/main/EfxNode_Create.c:
     complete
     .text       start:0x0202f93c end:0x0202f9ac
 
-src/main/func_0202952c.c:
+src/main/EfxTransform_EvaluateAttachedPathFirstMatrix.c:
     complete
     .text       start:0x0202952c end:0x02029550
 
@@ -4180,7 +4180,7 @@ src/main/EfxNode_Release.c:
     complete
     .text       start:0x0202f9ac end:0x0202fa38
 
-src/main/func_02029550.c:
+src/main/EfxTransform_EvaluateAttachedPathSecondMatrix.c:
     complete
     .text       start:0x02029550 end:0x02029574
 
@@ -4188,11 +4188,11 @@ src/main/func_0202fa38.c:
     complete
     .text       start:0x0202fa38 end:0x0202fac0
 
-src/main/func_02029838.c:
+src/main/EfxTransform_EvaluateThreePointPathFirstPosition.c:
     complete
     .text       start:0x02029838 end:0x0202985c
 
-src/main/func_0202985c.c:
+src/main/EfxTransform_EvaluateThreePointPathSecondPosition.c:
     complete
     .text       start:0x0202985c end:0x02029880
 
@@ -4496,11 +4496,11 @@ src/main/Efx_ParseResource.c:
     complete
     .text       start:0x020304dc end:0x02030adc
 
-src/main/func_020283a0.c:
+src/main/EfxTransform_EvaluatePathControlPoint.c:
     complete
     .text       start:0x020283a0 end:0x020284b8
 
-src/main/func_020284b8.c:
+src/main/EfxTransform_EvaluatePathControlPointWithAngle.c:
     complete
     .text       start:0x020284b8 end:0x020285c4
 
@@ -23833,7 +23833,7 @@ src/main/Curve_EvaluateAttachedPositionCore.c:
     complete
     .text       start:0x02029ef0 end:0x0202ac50
 
-src/main/func_0202ac50.c:
+src/main/Curve_EvaluateAttachedMatrix.c:
     complete
     .text       start:0x0202ac50 end:0x0202b9e4
 

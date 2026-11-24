@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern void *EfxTransform_Find(void *h, u32 id);
-extern void func_02028ae4(void *a, void *out);
-extern void func_02028b2c(void *a, void *out);
+extern void EfxTransform_EvaluateFirstAttachmentPosition(void *a, void *out);
+extern void EfxTransform_EvaluateSecondAttachmentPosition(void *a, void *out);
 extern void Vec3_AddTo(void *a, void *b);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
@@ -25,13 +25,13 @@ void func_0202c0e8(O *o)
     case 3:
         r = EfxTransform_Find(o->h10, q->f226);
         if (r == 0) return;
-        func_02028ae4(r, buf);
+        EfxTransform_EvaluateFirstAttachmentPosition(r, buf);
         Vec3_AddTo(o->f6c, buf);
         break;
     case 4:
         r = EfxTransform_Find(o->h10, q->f226);
         if (r == 0) return;
-        func_02028b2c(r, buf);
+        EfxTransform_EvaluateSecondAttachmentPosition(r, buf);
         Vec3_AddTo(o->f6c, buf);
         break;
     case 5:

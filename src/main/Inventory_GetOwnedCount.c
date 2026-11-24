@@ -2,7 +2,7 @@
 extern s8 *Inventory_FindEntry();
 s32 Inventory_GetOwnedCount(void)
 {
-    s8 *p = Inventory_FindEntry();
-    if (p) return p[3];
+    s8 *entryBytes = Inventory_FindEntry();
+    if (entryBytes) return entryBytes[3];
     return 0;
 }

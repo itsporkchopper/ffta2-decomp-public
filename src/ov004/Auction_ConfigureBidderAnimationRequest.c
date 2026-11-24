@@ -4,43 +4,43 @@ typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 typedef struct {
     u16 a;
-    u16 b;
+    u16 requestedAnimationId;
     s8 c;
     s8 d;
     u16 pad;
     s32 e;
 } E;
 
-void Auction_ConfigureBidderAnimationRequest(int idx)
+void Auction_ConfigureBidderAnimationRequest(int bidderIndex)
 {
-    E *e;
+    E *spriteState;
     int y;
     int x;
-    int v;
-    u8 *P;
+    int animationId;
+    u8 *auctionState;
 
-    P = gAuction.p;
-    e = (E *)(P + 0xa10) + idx;
+    auctionState = gAuction.p;
+    spriteState = (E *)(auctionState + 0xa10) + bidderIndex;
     y = x = 0;
-    switch (*(u32 *)(P + idx * 4u + 0x68u)) {
-    case 0: v = 3; break;
-    case 1: v = 1; break;
-    case 2: v = 9; break;
+    switch (*(u32 *)(auctionState + bidderIndex * 4u + 0x68u)) {
+    case 0: animationId = 3; break;
+    case 1: animationId = 1; break;
+    case 2: animationId = 9; break;
     case 3:
-        if (*(s8 *)(P + idx + 0x92u) != 100) {
+        if (*(s8 *)(auctionState + bidderIndex + 0x92u) != 100) {
             y = 5;
-            x = (s32)(*(u32 *)(P + *(s8 *)(P + 0x96d) * 4 + 0xf0) - *(u32 *)(P + 0x60));
+            x = (s32)(*(u32 *)(auctionState + *(s8 *)(auctionState + 0x96d) * 4 + 0xf0) - *(u32 *)(auctionState + 0x60));
         }
-        v = 6;
+        animationId = 6;
         break;
     case 4:
-    case 5: v = 0x12; break;
-    default: v = 0; break;
+    case 5: animationId = 0x12; break;
+    default: animationId = 0; break;
     }
-    if (*(s8 *)(P + idx + 0x8cu) != 0) v = 0;
-    e->b = v;
-    *(u8 *)(gAuction.p + idx + 0x8cu) = 0;
-    *(u8 *)(gAuction.p + idx + 0x80u) = y;
-    *(s32 *)(gAuction.p + idx * 4u + 0x98u) = x;
-    *(s32 *)(gAuction.p + idx * 4u + 0xb0u) = x;
+    if (*(s8 *)(auctionState + bidderIndex + 0x8cu) != 0) animationId = 0;
+    spriteState->requestedAnimationId = animationId;
+    *(u8 *)(gAuction.p + bidderIndex + 0x8cu) = 0;
+    *(u8 *)(gAuction.p + bidderIndex + 0x80u) = y;
+    *(s32 *)(gAuction.p + bidderIndex * 4u + 0x98u) = x;
+    *(s32 *)(gAuction.p + bidderIndex * 4u + 0xb0u) = x;
 }
