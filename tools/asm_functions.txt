@@ -117,7 +117,7 @@ MTX_RotY44_
 MTX_RotZ44_
 OS_ResetSystem
 OS_UnlockCartridgeAlias
-func_0200d44c
+DGTi_hash2_arm4_small
 OSi_WaitVCount0
 CP_SaveContext
 CPi_RestoreContext
