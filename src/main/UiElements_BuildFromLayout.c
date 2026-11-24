@@ -1,32 +1,32 @@
 #include "types.h"
 
 typedef struct {
-    u8 n;
+    u8 elementCount;
     u8 b1;
     u8 pad2[2];
-    s16 s4;
-    s16 s6;
-} H;
+    s16 originX;
+    s16 originY;
+} UiLayoutHeaderAccess;
 
 typedef struct {
     u8 pad0[5];
-    u8 b5;
+    u8 kind;
     u8 b6;
     u8 pad7;
-    s16 s8;
-    s16 sa;
-    s16 sc;
-    s16 se;
-} Sr;
+    s16 x;
+    s16 y;
+    s16 width;
+    s16 height;
+} UiElementDescriptorAccess;
 
 typedef struct {
-    Sr *src;
+    UiElementDescriptorAccess *src;
     void *owner;
-    u32 f8_0 : 8;
-    u32 f8_1 : 8;
+    u32 opacityWeight : 8;
+    u32 intensityWeight : 8;
     u32 f8_2 : 3;
-    u32 t : 3;
-    u32 f22 : 1;
+    u32 kind : 3;
+    u32 enabled : 1;
     u32 f23 : 1;
     u32 f24 : 2;
     u32 f26 : 1;
@@ -34,139 +34,139 @@ typedef struct {
     u32 f28 : 1;
     u32 f29 : 1;
     u32 f30 : 2;
-    s16 sc;
-    s16 se;
-    s16 s10;
-    s16 s12;
+    s16 x;
+    s16 y;
+    s16 width;
+    s16 height;
     u8 pad14[0xa];
     u16 h1e;
-} El;
+} UiElementAccess;
 
 typedef struct {
-    H *h;
-    El **arr;
-    s32 n;
-    u32 a;
+    UiLayoutHeaderAccess *layout;
+    UiElementAccess **elements;
+    s32 elementCount;
+    u32 resource;
     u8 pad10[4];
     u32 f14;
     u8 pad18[4];
-    u32 f1c_0 : 1;
+    u32 drawElements : 1;
     u32 f1c_1 : 1;
     u32 f1c_2 : 1;
-} C;
+} UiElementStorageAccess;
 
-extern H *func_020a3ad8(u32 a, u32 b);
-extern Sr *func_020afa98();
+extern UiLayoutHeaderAccess *func_020a3ad8(u32 a, u32 b);
+extern UiElementDescriptorAccess *func_020afa98();
 extern s32 UiElement_GetRuntimeSize(u32 t);
 extern s32 UiElement_GetDescriptorSize(u32 t);
-extern El **Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
+extern UiElementAccess **Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020afac4(El *e, u32 a);
-extern void func_020afea8(El *e, u32 a);
-extern void UiImage_InitFromDescriptor(El *e, u32 a, s32 k);
-extern void UiElement_InitChildList(El *e, u32 a, u32 x);
-extern u16 func_020afe18(El *e);
+extern void func_020afac4(UiElementAccess *e, u32 a);
+extern void func_020afea8(UiElementAccess *e, u32 a);
+extern void UiImage_InitFromDescriptor(UiElementAccess *e, u32 a, s32 k);
+extern void UiElement_InitChildList(UiElementAccess *e, u32 a, u32 x);
+extern u16 func_020afe18(UiElementAccess *e);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
-H *UiElements_BuildFromLayout(C *c_, u32 a_, u32 id, u32 arg)
+UiLayoutHeaderAccess *UiElements_BuildFromLayout(UiElementStorageAccess *storageArg, u32 resourceArg, u32 id, u32 parentObject)
 {
-    El *e2;
-    Sr *p;
-    u32 a = a_;
-    s32 k;
-    H *h;
-    C *c = c_;
-    El *e;
+    UiElementAccess *currentElement;
+    UiElementDescriptorAccess *descriptor;
+    u32 resource = resourceArg;
+    s32 imageIndex;
+    UiLayoutHeaderAccess *layout;
+    UiElementStorageAccess *storage = storageArg;
+    UiElementAccess *element;
     s32 i;
-    s32 sz;
-    s32 m;
-    s32 n;
+    s32 storageSize;
+    s32 signedStorageSize;
+    s32 elementCount;
 
-    h = func_020a3ad8(a, id);
-    k = 0;
-    if (h == 0) {
+    layout = func_020a3ad8(resource, id);
+    imageIndex = 0;
+    if (layout == 0) {
         return 0;
     }
-    n = h->n;
-    sz = n * 4;
-    p = func_020afa98(h);
+    elementCount = layout->elementCount;
+    storageSize = elementCount * 4;
+    descriptor = func_020afa98(layout);
     i = 0;
     goto c1;
 b1:
-    sz += UiElement_GetRuntimeSize(p->b5);
-    p = (Sr *)((u8 *)p + UiElement_GetDescriptorSize(p->b5));
+    storageSize += UiElement_GetRuntimeSize(descriptor->kind);
+    descriptor = (UiElementDescriptorAccess *)((u8 *)descriptor + UiElement_GetDescriptorSize(descriptor->kind));
     i++;
 c1:
-    if (i < n) goto b1;
-    c->h = h;
-    c->n = n;
+    if (i < elementCount) goto b1;
+    storage->layout = layout;
+    storage->elementCount = elementCount;
     {
-        s32 fl;
-        m = sz;
-        fl = sz < 0 ? 0 : (m = sz, 1);
-        c->arr = Mem_AllocFromHeap(3, m >= 0 ? m : -m, 2, fl);
+        s32 fromFront;
+        signedStorageSize = storageSize;
+        fromFront = storageSize < 0 ? 0 : (signedStorageSize = storageSize, 1);
+        storage->elements = Mem_AllocFromHeap(3, signedStorageSize >= 0 ? signedStorageSize : -signedStorageSize, 2, fromFront);
     }
-    MI_CpuFill8(c->arr, 0, m);
-    c->f1c_0 = 1;
-    c->f14 = h->b1 << 15;
-    c->a = a;
-    c->f1c_2 = 0;
-    p = func_020afa98(h);
-    e = (El *)((u8 *)c->arr + n * 4);
+    MI_CpuFill8(storage->elements, 0, signedStorageSize);
+    storage->drawElements = 1;
+    storage->f14 = layout->b1 << 15;
+    storage->resource = resource;
+    storage->f1c_2 = 0;
+    descriptor = func_020afa98(layout);
+    element = (UiElementAccess *)((u8 *)storage->elements + elementCount * 4);
     i = 0;
     goto c2;
 b2:
     {
-        c->arr[i] = e;
-        e->src = p;
-        *(u32 *)((u8 *)e + 8) = 0;
-        e->t = p->b5;
-        e->f22 = p->b6;
-        e->sc = p->s8 - h->s4;
-        e->se = p->sa - h->s6;
-        e->s10 = p->sc;
-        e->s12 = p->se;
-        e->owner = c;
-        e->f8_0 = 0x1f;
-        e->f8_1 = 0x1f;
-        e->f27 = 0;
-        e->f28 = 0;
-        e->f23 = p->b6 >> 1;
-        e->f24 = p->b6 >> 2;
-        e->f26 = p->b6 >> 4;
-        ((volatile El *)e)->f29 = 0;
-        switch (p->b5) {
+        storage->elements[i] = element;
+        element->src = descriptor;
+        *(u32 *)((u8 *)element + 8) = 0;
+        element->kind = descriptor->kind;
+        element->enabled = descriptor->b6;
+        element->x = descriptor->x - layout->originX;
+        element->y = descriptor->y - layout->originY;
+        element->width = descriptor->width;
+        element->height = descriptor->height;
+        element->owner = storage;
+        element->opacityWeight = 0x1f;
+        element->intensityWeight = 0x1f;
+        element->f27 = 0;
+        element->f28 = 0;
+        element->f23 = descriptor->b6 >> 1;
+        element->f24 = descriptor->b6 >> 2;
+        element->f26 = descriptor->b6 >> 4;
+        ((volatile UiElementAccess *)element)->f29 = 0;
+        switch (descriptor->kind) {
         case 1:
-            func_020afac4(e, a);
+            func_020afac4(element, resource);
             break;
         case 3:
-            func_020afea8(e, a);
+            func_020afea8(element, resource);
             break;
         case 2:
-            UiImage_InitFromDescriptor(e, a, k);
-            k++;
+            UiImage_InitFromDescriptor(element, resource, imageIndex);
+            imageIndex++;
             break;
         case 4:
-            UiElement_InitChildList(e, a, arg);
+            UiElement_InitChildList(element, resource, parentObject);
             break;
         }
-        e = (El *)((u8 *)e + UiElement_GetRuntimeSize(p->b5));
-        p = (Sr *)((u8 *)p + UiElement_GetDescriptorSize(p->b5));
+        element = (UiElementAccess *)((u8 *)element + UiElement_GetRuntimeSize(descriptor->kind));
+        descriptor = (UiElementDescriptorAccess *)((u8 *)descriptor + UiElement_GetDescriptorSize(descriptor->kind));
         i++;
     }
 c2:
-    if (i < n) goto b2;
+    if (i < elementCount) goto b2;
     i = 0;
     goto c3;
 b3:
-    e2 = c->arr[i];
-    if (e2->t == 1) {
-        e2->h1e = func_020afe18(e2);
+    currentElement = storage->elements[i];
+    if (currentElement->kind == 1) {
+        currentElement->h1e = func_020afe18(currentElement);
     }
     i++;
 c3:
-    if (i < n) goto b3;
-    return h;
+    if (i < elementCount) goto b3;
+    return layout;
 }

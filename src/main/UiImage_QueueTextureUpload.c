@@ -6,30 +6,30 @@ typedef struct {
     u8 pad13[9];
     u32 f1c_0 : 1;
     u32 f1c_1 : 1;
-} E;
+} UiElementUploadOwnerAccess;
 
 typedef struct {
     u8 pad0[0x38];
-    s32 f38;
-} A;
+    s32 textureAddress;
+} UiTextureUploadAccess;
 
 typedef struct {
     u32 f0;
-    E *e;
+    UiElementUploadOwnerAccess *owner;
     u8 pad8[0xc];
-    A *a;
-} O;
+    UiTextureUploadAccess *texture;
+} UiImageUploadAccess;
 
 extern void func_020a1670(s32 a, s32 b, s32 c, s32 d);
 
-void UiImage_QueueTextureUpload(O *o, s32 b, s32 c, s32 d)
+void UiImage_QueueTextureUpload(UiImageUploadAccess *image, s32 uploadIndex, s32 sourceAddress, s32 byteCount)
 {
-    A *a = o->a;
-    if (c == 0) {
+    UiTextureUploadAccess *texture = image->texture;
+    if (sourceAddress == 0) {
         return;
     }
-    if (o->e->f1c_1 != 0) {
-        b = o->e->b12;
+    if (image->owner->f1c_1 != 0) {
+        uploadIndex = image->owner->b12;
     }
-    func_020a1670(c, d * b + a->f38, d, 0);
+    func_020a1670(sourceAddress, byteCount * uploadIndex + texture->textureAddress, byteCount, 0);
 }

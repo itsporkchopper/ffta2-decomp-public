@@ -16,7 +16,7 @@ extern u8 *func_020cb59c(s32 i);
 extern void MI_CpuCopy8();
 extern void UnitActor_BindPaletteOverride(O *o);
 
-void func_0205ef90(O *o)
+void UnitActor_RefreshPaletteEffectMode(O *o)
 {
     s32 i = 0;
     u8 *p;

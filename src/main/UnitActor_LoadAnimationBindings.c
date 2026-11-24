@@ -11,7 +11,7 @@ typedef struct {
     N *f5b4[5];
 } W;
 
-extern u32 func_020585b4(W *, O *, u32, u32, u32, u32, u32, u32, u32, u32);
+extern u32 UnitActor_LoadAnimationCacheEntry(W *, O *, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void UnitActorManager_SetAnimationPaused(W *, O *, u32);
 extern N *func_02058ba4(O *);
 extern u8 *List_FindByKey(u8 *, u8 *);
@@ -24,7 +24,7 @@ extern void SpriteAnim_AttachInstance(I *, u8 *);
 
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
-u32 func_02058bd8(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u8 p6, u32 p7, u32 p8)
+u32 UnitActor_LoadAnimationBindings(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u8 p6, u32 p7, u32 p8)
 {
     u32 r;
     N *q;
@@ -32,11 +32,11 @@ u32 func_02058bd8(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u8 p6, u32 p7, u32 p
     N *p;
     u32 off;
     if (o->fda & 0x100) {
-        r = func_020585b4(w, o, a, b, p4, p5, p6, (o->fda & 4) != 0, p7, p8);
+        r = UnitActor_LoadAnimationCacheEntry(w, o, a, b, p4, p5, p6, (o->fda & 4) != 0, p7, p8);
     } else {
-        r = func_020585b4(w, o, a, b, p4, p5, p6, (o->fda & 4) != 0, p7, p8);
+        r = UnitActor_LoadAnimationCacheEntry(w, o, a, b, p4, p5, p6, (o->fda & 4) != 0, p7, p8);
         if (p5 != 0) {
-            func_020585b4(w, o, a, b, 1, p5, p6, (o->fda & 4) == 0, p7, p8);
+            UnitActor_LoadAnimationCacheEntry(w, o, a, b, 1, p5, p6, (o->fda & 4) == 0, p7, p8);
         }
     }
     if (p4 != 0) return r;

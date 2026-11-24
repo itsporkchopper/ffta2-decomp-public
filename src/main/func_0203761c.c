@@ -98,7 +98,7 @@ extern void EfxAudio_ReleaseArchive(void *, void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SetColor(void *a, s32 b);
 extern void UnitActor_SetAlpha(void *a, u8 b);
-extern u32 func_0205eb7c(void *p, void *node, void *o);
+extern u32 UnitActor_GetPaletteData(void *p, void *node, void *o);
 extern u32 UnitActor_GetPaletteAddress(void *node);
 extern void TransferQueue_Push(u32, u32, u32, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(void *, u32);
@@ -324,7 +324,7 @@ b21a:
                 u32 m;
                 UnitActor_SetColor(nd, 0x7fff);
                 UnitActor_SetAlpha(nd, 0x1f);
-                m = func_0205eb7c(g + 0x1b8 + 0x9c00, nd, &tmp);
+                m = UnitActor_GetPaletteData(g + 0x1b8 + 0x9c00, nd, &tmp);
                 TransferQueue_Push(1, UnitActor_GetPaletteAddress(nd), tmp, m);
                 UnitActor_SetPaletteUpdatesEnabled(nd, 1);
                 nd = nd->next;
@@ -364,7 +364,7 @@ b21b:
                 data_02128354[idx][0] = ((0x1f - cb) << 12) / e->f4;
                 data_0212835c[idx][0] = ((0x1fU - ca) << 12) / e->f4;
                 UnitActor_SetPaletteUpdatesEnabled(nd, 0);
-                *(u32 *)(data_02128584 + idx * 0x14) = func_0205eb7c(g + 0x1b8 + 0x9c00, nd, &tmp2);
+                *(u32 *)(data_02128584 + idx * 0x14) = UnitActor_GetPaletteData(g + 0x1b8 + 0x9c00, nd, &tmp2);
                 *(void **)(data_02128588 + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
                 *(void **)(data_0212858c + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
                 *(void **)(data_02128590 + idx * 0x14) = Mem_AllocByCategory(*(u32 *)(data_02128584 + idx * 0x14), 2);

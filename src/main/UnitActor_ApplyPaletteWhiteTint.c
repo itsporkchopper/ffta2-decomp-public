@@ -10,16 +10,16 @@ typedef struct O {
     u16 fec;
 } O;
 
-extern void func_0205def4(O *, s32);
+extern void UnitActor_UpdatePaletteEffects(O *, s32);
 extern void Palette_AddTint(void *, void *, s32, void *, s32);
 extern void UnitActor_UpdatePaletteOverride(O *);
 
-void func_0205bac4(O *o, void *b)
+void UnitActor_ApplyPaletteWhiteTint(O *o, void *b)
 {
     void *x = o->fe8;
     if (o->fd8 == 1) {
         o->fda &= ~0x200;
-        func_0205def4(o, 0x1f);
+        UnitActor_UpdatePaletteEffects(o, 0x1f);
         x = o->fe4;
     }
     Palette_AddTint(o->fe4, x, 0x7fff, b, o->fec >> 1);

@@ -22,7 +22,7 @@ typedef struct {
     u16 da;
 } O;
 
-u32 func_0205e7b4(u8 *self, O *o, u32 c, u32 d, u16 a5, u16 a6, u32 a7, u32 a8, u32 a9)
+u32 UnitActor_RequestCachedAnimationLayerChange(u8 *self, O *o, u32 c, u32 d, u16 a5, u16 a6, u32 a7, u32 a8, u32 a9)
 {
     u32 key;
     Q *q;

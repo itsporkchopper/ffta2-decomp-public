@@ -16,7 +16,7 @@ extern s32 Curve_EvaluateChannel(void *p, u32 v);
 extern void G3X_SetFogTable(void *p);
 extern void func_0208ff48(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
-extern void func_0205eb34(N *n, s32 v);
+extern void UnitActor_SetFogEnabled(N *n, s32 v);
 static inline void setfog(u16 rgb, s32 a)
 {
     *(vu32 *)0x4000358 = (u32)(rgb | (a << 16));
@@ -88,7 +88,7 @@ c:
         v = 1;
         goto c2;
     b2:
-        func_0205eb34(n, v);
+        UnitActor_SetFogEnabled(n, v);
         n = n->next;
     c2:
         if (n != 0) goto b2;
@@ -98,7 +98,7 @@ c:
     v = 0;
     goto c3;
 b3:
-    func_0205eb34(n, v);
+    UnitActor_SetFogEnabled(n, v);
     n = n->next;
 c3:
     if (n != 0) goto b3;

@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_common_subs off
 
-extern void func_0205def4(void *n, u32 a);
+extern void UnitActor_UpdatePaletteEffects(void *n, u32 a);
 
 typedef struct N {
     struct N *next;
@@ -39,7 +39,7 @@ void func_0205e128(S *o, s32 v)
     goto cond;
 body:
     n->da &= ~0x200;
-    func_0205def4(n, x);
+    UnitActor_UpdatePaletteEffects(n, x);
     n = n->next;
 cond:
     if (n != 0) goto body;

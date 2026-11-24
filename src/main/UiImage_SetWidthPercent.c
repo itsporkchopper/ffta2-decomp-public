@@ -2,27 +2,27 @@
 
 typedef struct {
     u8 pad0[0xc];
-    u16 h0c;
-} D;
+    u16 width;
+} UiImageWidthDescriptor;
 
 typedef struct {
-    D *d;
+    UiImageWidthDescriptor *descriptor;
     u8 pad4[4];
     u32 lo : 22;
-    u32 f : 1;
+    u32 enabled : 1;
     u32 pad : 6;
-    u32 h : 1;
+    u32 widthOverride : 1;
     u8 padc[4];
-    u16 h10;
-} O;
+    u16 width;
+} UiImageWidthAccess;
 
-void UiImage_SetWidthPercent(O *o, u32 n)
+void UiImage_SetWidthPercent(UiImageWidthAccess *image, u32 percentage)
 {
-    u32 t = o->d->h0c;
-    u16 v;
-    t = t * n;
-    v = t / 100;
-    o->h10 = v;
-    o->f = (v != 0);
-    o->h = 1;
+    u32 widthProduct = image->descriptor->width;
+    u16 storedWidth;
+    widthProduct = widthProduct * percentage;
+    storedWidth = widthProduct / 100;
+    image->width = storedWidth;
+    image->enabled = (storedWidth != 0);
+    image->widthOverride = 1;
 }

@@ -6,7 +6,7 @@ typedef struct N {
     struct N *next;
 } N;
 
-void func_0205ec30(u8 *o, u32 x)
+void UnitActorManager_SetPaletteUpdatesEnabled(u8 *o, u32 x)
 {
     N *n = *(N **)(o + 0x25a0);
     goto cond;

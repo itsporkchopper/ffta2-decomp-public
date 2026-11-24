@@ -2,25 +2,25 @@
 
 typedef struct {
     u8 pad0[0x12];
-    u16 h12;
-} A;
+    u16 paletteStride;
+} UiTexturePaletteAccess;
 
 typedef struct {
     u8 pad[0x14];
-    A *a;
+    UiTexturePaletteAccess *texture;
     u8 pad18[4];
-    u8 b1c;
-    u8 b1d;
-} O;
+    u8 paletteIndex;
+    u8 paletteBank;
+} UiImagePaletteAccess;
 
-extern void *UiTexture_GetPaletteAddress(A *a, u32 b);
+extern void *UiTexture_GetPaletteAddress(UiTexturePaletteAccess *a, u32 b);
 
-void *UiImage_GetPaletteAddress(O *o)
+void *UiImage_GetPaletteAddress(UiImagePaletteAccess *image)
 {
-    A *a = o->a;
-    void *r = UiTexture_GetPaletteAddress(a, o->b1d);
-    if (o->b1d == 0) {
-        r = (void *)((u32)r + o->b1c * a->h12);
+    UiTexturePaletteAccess *texture = image->texture;
+    void *paletteAddress = UiTexture_GetPaletteAddress(texture, image->paletteBank);
+    if (image->paletteBank == 0) {
+        paletteAddress = (void *)((u32)paletteAddress + image->paletteIndex * texture->paletteStride);
     }
-    return r;
+    return paletteAddress;
 }

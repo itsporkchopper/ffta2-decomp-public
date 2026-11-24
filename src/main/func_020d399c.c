@@ -4,13 +4,13 @@ typedef struct { u32 a, b, c, d, e; } G;
 extern F data_02128340;
 extern G data_021315cc;
 extern u8 *Battle_GetContext(void);
-extern void func_0205ec30(u8 *, s32);
+extern void UnitActorManager_SetPaletteUpdatesEnabled(u8 *, s32);
 extern u32 UnitActor_FindByUnit(u8 *, u32);
 void func_020d399c(u32 a, u32 b, u32 c)
 {
     u8 *p = Battle_GetContext();
     if (data_02128340.f0 == 1) {
-        func_0205ec30(Battle_GetContext() + 0x1b8 + 0x9c00, 1);
+        UnitActorManager_SetPaletteUpdatesEnabled(Battle_GetContext() + 0x1b8 + 0x9c00, 1);
         data_02128340.f1 = 0;
         return;
     }

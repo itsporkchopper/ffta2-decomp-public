@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern BOOL func_0205eb20(void *o);
+extern BOOL UnitActor_IsFogEnabled(void *o);
 extern void func_0203ed9c(void *a, u32 b);
 
 typedef struct {
@@ -15,9 +15,9 @@ typedef struct {
     u16 da;
 } O;
 
-BOOL func_0205eb34(O *o, u32 v)
+BOOL UnitActor_SetFogEnabled(O *o, u32 v)
 {
-    BOOL old = func_0205eb20(o);
+    BOOL old = UnitActor_IsFogEnabled(o);
     if (v != 0) {
         o->da |= 0x10;
     } else {

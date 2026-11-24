@@ -9,7 +9,7 @@ extern void UnitActor_SetAnimationFrame(O *, u32);
 extern void SpriteAnim_SetFrame(I *, u32);
 
 #pragma opt_common_subs off
-void func_020594dc(W *w, u32 v)
+void UnitActorManager_SetGroupAnimationFrame(W *w, u32 v)
 {
     u32 t;
     s32 i;

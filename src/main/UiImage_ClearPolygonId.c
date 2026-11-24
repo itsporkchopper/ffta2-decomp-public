@@ -2,10 +2,10 @@
 
 typedef struct {
     u8 pad[0x1b];
-    u8 b1b;
-} O;
+    u8 polygonId;
+} UiImagePolygonAccess;
 
-void UiImage_ClearPolygonId(O *o)
+void UiImage_ClearPolygonId(UiImagePolygonAccess *image)
 {
-    o->b1b = 0;
+    image->polygonId = 0;
 }

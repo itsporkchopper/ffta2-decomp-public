@@ -1,8 +1,8 @@
 #include "types.h"
 
-s32 UiElement_GetRuntimeSize(u32 v)
+s32 UiElement_GetRuntimeSize(u32 kind)
 {
-    switch (v) {
+    switch (kind) {
     case 1:
         return 0x20;
     case 3:

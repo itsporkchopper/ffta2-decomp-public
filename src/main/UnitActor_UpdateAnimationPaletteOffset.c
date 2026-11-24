@@ -10,7 +10,7 @@ extern void UnitActor_BindPaletteOverrideThunk(O *);
 
 static inline BOOL bit(O *o) { return (Unit_GetProperty(o->fc, 8) & 1) != 0; }
 
-u32 func_02058054(O *o, N *n)
+u32 UnitActor_UpdateAnimationPaletteOffset(O *o, N *n)
 {
     u8 v;
     if (bit(o)) {

@@ -14,73 +14,73 @@ typedef struct {
 typedef struct {
     u8 pad0[8];
     u32 lo : 19;
-    u32 t : 3;
-    u32 f22 : 1;
+    u32 kind : 3;
+    u32 enabled : 1;
     u32 hi : 9;
-    u16 h0c;
+    u16 x;
     u8 pade[0x13];
     u8 b21;
-    s8 s22;
-    s8 s23;
-} El;
+    s8 phaseStep;
+    s8 phaseIndex;
+} UiImageOffsetAccess;
 
 typedef struct {
     u32 f0;
-    El **arr;
-    s32 n;
-} O;
+    UiImageOffsetAccess **elements;
+    s32 elementCount;
+} UiElementStorageAccess;
 
-typedef struct { s8 a[3]; } S3;
+typedef struct { s8 limits[3]; } UiImagePhaseLimits;
 
 extern const u8 data_0211a98c[];
 extern const s16 data_02114774[];
-extern s32 func_020afaa0(El *e);
+extern s32 func_020afaa0(UiImageOffsetAccess *e);
 
 #pragma opt_strength_reduction off
 
-void UiElements_UpdateImageOffsets(O *o)
+void UiElements_UpdateImageOffsets(UiElementStorageAccess *storage)
 {
-    S3 tab;
-    El *e;
+    UiImagePhaseLimits phaseLimits;
+    UiImageOffsetAccess *image;
     s32 i;
     s32 v;
     s32 ang;
-    s32 lim;
-    s32 d;
+    s32 phaseLimit;
+    s32 xOffset;
 
-    tab = *(const S3 *)(data_0211a98c + 9);
-    i = o->n - 1;
+    phaseLimits = *(const UiImagePhaseLimits *)(data_0211a98c + 9);
+    i = storage->elementCount - 1;
     goto cond;
 body:
-    e = o->arr[i];
-    if (e->f22 == 0) goto next;
-    if (e->t != 2) goto next;
-    v = (u8)(e->b21 & 7);
+    image = storage->elements[i];
+    if (image->enabled == 0) goto next;
+    if (image->kind != 2) goto next;
+    v = (u8)(image->b21 & 7);
     if (v == 0) goto next;
     if (v & 4) goto next;
-    lim = tab.a[e->s23];
-    switch (e->s23) {
+    phaseLimit = phaseLimits.limits[image->phaseIndex];
+    switch (image->phaseIndex) {
     case 0:
-        ang = (u16)((e->s22 << 14) / lim);
+        ang = (u16)((image->phaseStep << 14) / phaseLimit);
         break;
     case 1:
-        ang = (u16)(((lim - e->s22) << 14) / lim);
+        ang = (u16)(((phaseLimit - image->phaseStep) << 14) / phaseLimit);
         break;
     case 2:
         ang = 0;
         break;
     }
-    d = (data_02114774[(ang >> 4) * 2] * 4) / 4096;
+    xOffset = (data_02114774[(ang >> 4) * 2] * 4) / 4096;
     if (v == 1) {
-        d = -d;
+        xOffset = -xOffset;
     }
-    e->h0c = d + func_020afaa0(e);
-    e->s22 = e->s22 + 1;
-    if (e->s22 >= lim) {
-        e->s22 = 0;
-        e->s23 = e->s23 + 1;
-        if (e->s23 == 3) {
-            e->s23 = 0;
+    image->x = xOffset + func_020afaa0(image);
+    image->phaseStep = image->phaseStep + 1;
+    if (image->phaseStep >= phaseLimit) {
+        image->phaseStep = 0;
+        image->phaseIndex = image->phaseIndex + 1;
+        if (image->phaseIndex == 3) {
+            image->phaseIndex = 0;
         }
     }
 next:

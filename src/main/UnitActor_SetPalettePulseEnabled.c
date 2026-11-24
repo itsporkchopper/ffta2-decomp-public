@@ -2,7 +2,7 @@
 
 extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
 extern void UnitActor_BindPaletteOverride(void *o);
-extern void func_0205def4(void *o, u32 a);
+extern void UnitActor_UpdatePaletteEffects(void *o, u32 a);
 
 typedef struct {
     u8 pad[0xd8];
@@ -14,7 +14,7 @@ typedef struct {
     u16 ec;
 } O;
 
-void func_0205e8b4(O *o, u32 x)
+void UnitActor_SetPalettePulseEnabled(O *o, u32 x)
 {
     u32 a, b;
     if (x != 0) {
@@ -29,5 +29,5 @@ void func_0205e8b4(O *o, u32 x)
         UnitActor_BindPaletteOverride(o);
         return;
     }
-    func_0205def4(o, 0x1f);
+    UnitActor_UpdatePaletteEffects(o, 0x1f);
 }

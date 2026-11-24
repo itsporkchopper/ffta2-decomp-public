@@ -2,98 +2,98 @@
 
 typedef struct {
     u8 pad0[0x10];
-    u8 b10;
-    u8 b11;
+    u8 firstColorIndex;
+    u8 secondColorIndex;
     u8 b12;
     u8 b13;
-    u8 b14;
-    u8 b15;
-    u8 b16;
-    u8 b17;
-} D;
+    u8 textureId;
+    u8 rectIndex;
+    u8 opacityWeight;
+    u8 defaultPaletteIndex;
+} UiImageDescriptorAccess;
 
 typedef struct {
     u8 pad0[0x1c];
     u32 f1c;
-} E;
+} UiElementOwnerAccess;
 
 typedef struct {
     u8 pad0[4];
-    u16 h4;
-    u16 h6;
-} X;
+    u16 width;
+    u16 height;
+} UiTextureRectSizeAccess;
 
 typedef struct {
     u8 pad0[6];
-    u8 b6;
-} P;
+    u8 textureFormat;
+} UiTextureFormatAccess;
 
 typedef struct {
-    D *d;
-    E *e;
-    u32 f8lo : 8;
+    UiImageDescriptorAccess *descriptor;
+    UiElementOwnerAccess *owner;
+    u32 opacityWeight : 8;
     u32 f8hi : 24;
     u8 padc[8];
-    P *p14;
+    UiTextureFormatAccess *texture;
     u8 pad18[2];
-    u8 b1a;
-    u8 b1b;
-    u8 b1c;
-    u8 b1d;
-    u16 h1e;
+    u8 rectIndex;
+    u8 polygonId;
+    u8 paletteIndex;
+    u8 paletteBank;
+    u16 tintColor;
     u8 pad20;
     u8 b21;
-} O;
+} UiImageInitAccess;
 
-extern P *func_020a3b8c(u32 a, u32 b);
-extern X *UiTexture_GetRect(P *p, u32 b);
-extern void func_020b0ba4(O *o, u32 a, u32 b, u32 c);
+extern UiTextureFormatAccess *func_020a3b8c(u32 a, u32 b);
+extern UiTextureRectSizeAccess *UiTexture_GetRect(UiTextureFormatAccess *p, u32 b);
+extern void func_020b0ba4(UiImageInitAccess *o, u32 a, u32 b, u32 c);
 
-void UiImage_InitFromDescriptor(O *o, u32 a)
+void UiImage_InitFromDescriptor(UiImageInitAccess *image, u32 resource)
 {
-    D *d = o->d;
-    u32 t = 0;
-    X *x;
+    UiImageDescriptorAccess *descriptor = image->descriptor;
+    u32 textureFormat = 0;
+    UiTextureRectSizeAccess *textureRect;
 
-    o->p14 = func_020a3b8c(a, d->b14);
-    o->b1a = d->b15;
-    o->f8lo = d->b16;
+    image->texture = func_020a3b8c(resource, descriptor->textureId);
+    image->rectIndex = descriptor->rectIndex;
+    image->opacityWeight = descriptor->opacityWeight;
     {
-        u8 v;
-        if (d->b12 == 0) {
-            v = d->b17;
+        u8 paletteIndex;
+        if (descriptor->b12 == 0) {
+            paletteIndex = descriptor->defaultPaletteIndex;
         } else {
-            v = d->b12 - 1;
+            paletteIndex = descriptor->b12 - 1;
         }
-        o->b1c = v;
+        image->paletteIndex = paletteIndex;
     }
-    o->b1d = 0;
-    o->b1b = 0;
-    o->b21 = (d->b13 >> 4) & 3;
-    o->h1e = 0x7fff;
-    func_020b0ba4(o, d->b10, d->b11, (u8)(d->b13 >> 2));
-    if (o->b21 & 3) {
-        o->e->f1c |= 4;
+    image->paletteBank = 0;
+    image->polygonId = 0;
+    image->b21 = (descriptor->b13 >> 4) & 3;
+    image->tintColor = 0x7fff;
+    func_020b0ba4(image, descriptor->firstColorIndex, descriptor->secondColorIndex, (u8)(descriptor->b13 >> 2));
+    if (image->b21 & 3) {
+        image->owner->f1c |= 4;
     }
-    if (o->p14 != 0) {
-        x = UiTexture_GetRect(o->p14, o->b1a);
-        if (x != 0) {
-            u32 h4 = x != 0 ? x->h4 : 0;
-            u32 h6;
-            if (h4 <= 1) {
-                d->b13 &= ~1;
+    if (image->texture != 0) {
+        textureRect = UiTexture_GetRect(image->texture, image->rectIndex);
+        if (textureRect != 0) {
+            u32 rectWidth = textureRect != 0 ? textureRect->width : 0;
+            u32 rectHeight;
+            if (rectWidth <= 1) {
+                descriptor->b13 &= ~1;
             }
-            h6 = x != 0 ? x->h6 : 0;
-            if (h6 <= 1) {
-                d->b13 &= ~2;
+            rectHeight = textureRect != 0 ? textureRect->height : 0;
+            if (rectHeight <= 1) {
+                descriptor->b13 &= ~2;
             }
         }
-        t = o->p14->b6;
+        textureFormat = image->texture->textureFormat;
     }
-    if (o->f8lo != 0x1f) {
-        o->b1b = 0x1c;
+    if (image->opacityWeight != 0x1f) {
+        image->polygonId = 0x1c;
     }
-    if (t == 1 || t == 6) {
-        o->b1b = 0x1c;
+    if (textureFormat == 1 || textureFormat == 6) {
+        image->polygonId = 0x1c;
     }
 }

@@ -4,43 +4,43 @@ typedef struct {
     u8 pad0[6];
     u8 b6;
     u8 pad7[9];
-    u8 b10;
-    u8 b11;
-    u8 b12;
+    u8 layoutId;
+    u8 rowCount;
+    u8 columnCount;
     u8 b13;
     u8 b14;
-} D;
+} UiChildListDescriptorAccess;
 
 typedef struct {
     u8 pad0[4];
-    s16 s4;
-    s16 s6;
-} E0;
+    s16 originX;
+    s16 originY;
+} UiLayoutOriginAccess;
 
 typedef struct {
-    E0 *e0;
-} E;
+    UiLayoutOriginAccess *layout;
+} UiElementOwnerAccess;
 
 typedef struct {
     u8 pad0[4];
-    s16 s4;
-    s16 s6;
-    u16 h8;
-    u16 ha;
-} P;
+    s16 originX;
+    s16 originY;
+    u16 cellWidth;
+    u16 cellHeight;
+} UiListLayoutAccess;
 
 typedef struct {
     u8 pad0[0x40];
     u32 f40;
     u8 pad44[0x24];
-} Q;
+} UiListRenderObjectAccess;
 
 typedef struct {
     u8 pad0[0x20];
-    u16 h20;
-    u16 h22;
+    u16 width;
+    u16 height;
     u8 pad24[0x58];
-    Q *q7c;
+    UiListRenderObjectAccess *renderObject;
     u8 pad80[0x10];
     u16 h90;
     u16 h92;
@@ -56,74 +56,74 @@ typedef struct {
     u32 fc4_lo : 2;
     u32 fc4_a : 5;
     u32 fc4_b : 1;
-} X;
+} UiChildListAccess;
 
 typedef struct {
-    D *d;
-    E *e;
+    UiChildListDescriptorAccess *descriptor;
+    UiElementOwnerAccess *owner;
     u8 pad8[0xc];
-    X *x14;
-} O;
+    UiChildListAccess *childList;
+} UiChildListElementAccess;
 
 typedef struct {
-    u32 a;
-    u32 b;
-    P *p;
-    u16 w0;
-    u16 w1;
-    u16 h8;
-    u16 ha;
+    u32 parent;
+    u32 drawContext;
+    UiListLayoutAccess *layout;
+    u16 columnCount;
+    u16 rowCount;
+    u16 cellWidth;
+    u16 cellHeight;
     u16 z;
-    u32 z2;
-} S;
+    u32 drawCallback;
+} UiChildListCreateInfo;
 
-extern P *func_020a3ad8(u32 a, u32 b);
-extern X *UiList_Create(S *s);
-extern void UiObj_SetRect(X *x, s32 a, s32 b, u32 c, u32 d);
+extern UiListLayoutAccess *func_020a3ad8(u32 a, u32 b);
+extern UiChildListAccess *UiList_Create(UiChildListCreateInfo *s);
+extern void UiObj_SetRect(UiChildListAccess *x, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b18dc(void *q, s32 a);
 extern void UiElements_BuildFromLayout(void *q, u32 a, u32 b, u32 c);
-extern void UiObj_AttachChild(void *a, X *x);
+extern void UiObj_AttachChild(void *a, UiChildListAccess *x);
 
-s32 UiElement_InitChildList(O *o, u32 a, u8 *arg)
+s32 UiElement_InitChildList(UiChildListElementAccess *element, u32 resource, u8 *parentObject)
 {
-    D *d = o->d;
-    P *p = func_020a3ad8(a, d->b10);
-    E *e = o->e;
-    X *x;
-    Q *q;
-    S s;
+    UiChildListDescriptorAccess *descriptor = element->descriptor;
+    UiListLayoutAccess *layout = func_020a3ad8(resource, descriptor->layoutId);
+    UiElementOwnerAccess *owner = element->owner;
+    UiChildListAccess *childList;
+    UiListRenderObjectAccess *renderObject;
+    UiChildListCreateInfo createInfo;
 
-    s.b = (u32)arg;
-    s.h8 = p->h8;
-    s.ha = p->ha;
-    s.z2 = 0;
-    s.a = (u32)arg;
-    s.w0 = d->b12;
-    s.w1 = d->b11;
-    s.z = 0;
-    s.p = p;
-    x = o->x14 = UiList_Create(&s);
-    UiObj_SetRect(x, (s16)(p->s4 - e->e0->s4), (s16)(p->s6 - e->e0->s6),
-                  (u16)(p->h8 * d->b12), (u16)(p->ha * d->b11));
-    x->h90 = x->h20;
-    x->h92 = x->h22;
-    x->h98 = d->b11;
-    x->h9a = d->b12;
-    x->fc4_b = ((d->b6 >> 5) & 1) != 0;
-    x->bac = d->b13;
-    x->bad = d->b14;
-    x->haa = 0;
-    x->fc4_lo = 0;
-    x->hae = 0;
-    q = x->q7c;
-    q->f40 |= 2;
-    ((u8 *)q)[0x34] = d->b11;
-    ((u8 *)q)[0x35] = d->b12;
-    func_020b18dc((u8 *)q + 0x24, (s8)arg[0x37]);
-    UiElements_BuildFromLayout((u8 *)q + 0x24, a, d->b10, 0);
-    if ((u8 *)q + 0x24 != 0) {
-        q->f40 &= ~1;
+    createInfo.drawContext = (u32)parentObject;
+    createInfo.cellWidth = layout->cellWidth;
+    createInfo.cellHeight = layout->cellHeight;
+    createInfo.drawCallback = 0;
+    createInfo.parent = (u32)parentObject;
+    createInfo.columnCount = descriptor->columnCount;
+    createInfo.rowCount = descriptor->rowCount;
+    createInfo.z = 0;
+    createInfo.layout = layout;
+    childList = element->childList = UiList_Create(&createInfo);
+    UiObj_SetRect(childList, (s16)(layout->originX - owner->layout->originX), (s16)(layout->originY - owner->layout->originY),
+                  (u16)(layout->cellWidth * descriptor->columnCount), (u16)(layout->cellHeight * descriptor->rowCount));
+    childList->h90 = childList->width;
+    childList->h92 = childList->height;
+    childList->h98 = descriptor->rowCount;
+    childList->h9a = descriptor->columnCount;
+    childList->fc4_b = ((descriptor->b6 >> 5) & 1) != 0;
+    childList->bac = descriptor->b13;
+    childList->bad = descriptor->b14;
+    childList->haa = 0;
+    childList->fc4_lo = 0;
+    childList->hae = 0;
+    renderObject = childList->renderObject;
+    renderObject->f40 |= 2;
+    ((u8 *)renderObject)[0x34] = descriptor->rowCount;
+    ((u8 *)renderObject)[0x35] = descriptor->columnCount;
+    func_020b18dc((u8 *)renderObject + 0x24, (s8)parentObject[0x37]);
+    UiElements_BuildFromLayout((u8 *)renderObject + 0x24, resource, descriptor->layoutId, 0);
+    if ((u8 *)renderObject + 0x24 != 0) {
+        renderObject->f40 &= ~1;
     }
-    UiObj_AttachChild(arg, x);
+    UiObj_AttachChild(parentObject, childList);
     return 0;
 }

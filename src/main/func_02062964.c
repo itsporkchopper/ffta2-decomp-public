@@ -6,7 +6,7 @@ extern u32 func_020624e4(u8 *o, s32 op, u32 id, s32 mode, u16 *a, u16 *b);
 extern u8 *UnitActor_GetUnit(u8 *o);
 extern u32 Unit_ResolveSpriteResource(u8 *o, s32 x);
 extern void UnitActor_PreloadAnimation(u32 a, u8 *o, u32 r, s32 z);
-extern void func_0205e880(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z);
+extern void UnitActor_RequestCachedAnimationLayerChangeDefault(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z);
 extern void func_020628dc(u8 *o, u32 r, u32 id, s32 i, BOOL f);
 u32 func_02062964(u32 a, u8 *o, u32 id, s32 k, s32 unused, s32 *out, V *v)
 {
@@ -25,7 +25,7 @@ u32 func_02062964(u32 a, u8 *o, u32 id, s32 k, s32 unused, s32 *out, V *v)
     }
     UnitActor_PreloadAnimation(a, o, r, 0);
     if (he != 0) {
-        func_0205e880(a, o, 1, r, (u32)he, (u32)hc, 0);
+        UnitActor_RequestCachedAnimationLayerChangeDefault(a, o, 1, r, (u32)he, (u32)hc, 0);
         *out = 1;
         v->cb(1);
     }

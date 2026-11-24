@@ -1,8 +1,8 @@
 #include "types.h"
 
-s32 UiElement_GetDescriptorSize(u32 v)
+s32 UiElement_GetDescriptorSize(u32 kind)
 {
-    switch (v) {
+    switch (kind) {
     case 1:
         return 0x14;
     case 3:

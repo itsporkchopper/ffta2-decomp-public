@@ -5,40 +5,40 @@ typedef struct {
     u32 f4;
 } Dummy;
 
-typedef struct Ent {
-    u32 f0;
-    u32 f4;
+typedef struct UiTextElementAccess {
+    u32 descriptor;
+    u32 owner;
     u32 pad : 19;
     u32 kind : 3;
     u32 rest : 10;
     u8 pad2[8];
     u16 f14;
-} Ent;
+} UiTextElementAccess;
 
-typedef struct Tab {
+typedef struct UiElementResourceAccess {
     u32 f0;
-    Ent **list;
+    UiTextElementAccess **list;
     s32 count;
-    u32 fc;
-} Tab;
+    u32 resource;
+} UiElementResourceAccess;
 
-extern void func_020b03a8(Ent *e);
+extern void func_020b03a8(UiTextElementAccess *e);
 
-void UiElements_RebuildTextBuffers(Tab *t)
+void UiElements_RebuildTextBuffers(UiElementResourceAccess *storage)
 {
-    Ent *e;
+    UiTextElementAccess *textElement;
     s32 i;
 
-    if (t == 0 || t->fc == 0 || t->list == 0) {
+    if (storage == 0 || storage->resource == 0 || storage->list == 0) {
         return;
     }
-    i = t->count - 1;
+    i = storage->count - 1;
     goto cond;
 body:
-    e = t->list[i];
-    if (e->kind == 3) {
-        func_020b03a8(e);
-        e->f14 = 0;
+    textElement = storage->list[i];
+    if (textElement->kind == 3) {
+        func_020b03a8(textElement);
+        textElement->f14 = 0;
     }
     i--;
 cond:

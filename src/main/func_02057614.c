@@ -30,7 +30,7 @@ extern void func_02064a48(void *p);
 extern void ScriptVm_PushArguments(u32 a, const void *b, ...);
 extern s32 ScriptVm_CallFunction(u32 a, s32 b, s32 c);
 extern s32 func_02061bdc(void *p, s32 a, s32 b, u32 c, s32 d);
-extern void func_0205e280(void *p);
+extern void UnitActorManager_UpdateActorVisualStates(void *p);
 extern void func_020ef2f8(u32 v);
 extern void SpriteAnim_UpdateAll(void *p);
 extern void func_02066280(void *p);
@@ -92,7 +92,7 @@ void func_02057614(void)
             ScriptVm_CallFunction(Battle_GetContext()->f910, 5, 1);
         }
     }
-    func_0205e280(PTR(0x9db8));
+    UnitActorManager_UpdateActorVisualStates(PTR(0x9db8));
     if (U32(0xc924) != 0) func_020ef2f8(U32(0xc924));
     SpriteAnim_UpdateAll(PTR(0x3dec));
     func_02066280(PTR(0xc3e0));

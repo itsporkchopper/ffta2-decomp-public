@@ -7032,15 +7032,15 @@ src/main/func_02057fb0.c:
     complete
     .text       start:0x02057fb0 end:0x02058054
 
-src/main/func_02058054.c:
+src/main/UnitActor_UpdateAnimationPaletteOffset.c:
     complete
     .text       start:0x02058054 end:0x020580dc
 
-src/main/func_020580dc.c:
+src/main/UnitActor_RefreshAnimationPaletteOffset.c:
     complete
     .text       start:0x020580dc end:0x02058110
 
-src/main/func_02058110.c:
+src/main/Unit_GetDefaultSpriteResource.c:
     complete
     .text       start:0x02058110 end:0x02058160
 
@@ -7120,11 +7120,11 @@ src/main/UnitActor_IsPolygonIdInUse.c:
     complete
     .text       start:0x020596ac end:0x0205975c
 
-src/main/func_0205ef58.c:
+src/main/UnitActorManager_RebuildPaletteEffects.c:
     complete
     .text       start:0x0205ef58 end:0x0205ef90
 
-src/main/func_0205ef90.c:
+src/main/UnitActor_RefreshPaletteEffectMode.c:
     complete
     .text       start:0x0205ef90 end:0x0205f014
 
@@ -7204,7 +7204,7 @@ src/main/UnitActor_QueueAnimationWait.c:
     complete
     .text       start:0x02059b60 end:0x02059b98
 
-src/main/func_02059b98.c:
+src/main/UnitActor_QueueAnimationPreload.c:
     complete
     .text       start:0x02059b98 end:0x02059be4
 
@@ -7216,7 +7216,7 @@ src/main/UnitActor_QueueSoundEffect.c:
     complete
     .text       start:0x02059cdc end:0x02059d14
 
-src/main/func_02059d14.c:
+src/main/UnitActor_QueueBattleTaskPause.c:
     complete
     .text       start:0x02059d14 end:0x02059d30
 
@@ -7224,7 +7224,7 @@ src/main/func_02059d30.c:
     complete
     .text       start:0x02059d30 end:0x02059d5c
 
-src/main/func_02059d5c.c:
+src/main/UnitActor_SetPaletteDesaturationEnabled.c:
     complete
     .text       start:0x02059d5c end:0x02059d78
 
@@ -7392,7 +7392,7 @@ src/main/UnitActor_UpdatePaletteOverride.c:
     complete
     .text       start:0x0205ba54 end:0x0205ba88
 
-src/main/func_0205bac4.c:
+src/main/UnitActor_ApplyPaletteWhiteTint.c:
     complete
     .text       start:0x0205bac4 end:0x0205bb24
 
@@ -7444,11 +7444,11 @@ src/main/func_0205d784.c:
     complete
     .text       start:0x0205d784 end:0x0205d820
 
-src/main/func_0205e060.c:
+src/main/UnitActor_QueueCurrentAnimation.c:
     complete
     .text       start:0x0205e060 end:0x0205e0f8
 
-src/main/func_0205e1b4.c:
+src/main/UnitActor_ApplyPaletteTint.c:
     complete
     .text       start:0x0205e1b4 end:0x0205e280
 
@@ -7520,7 +7520,7 @@ src/main/UnitActor_SetAnimationLayerVisible.c:
     complete
     .text       start:0x0205e754 end:0x0205e7b4
 
-src/main/func_0205e880.c:
+src/main/UnitActor_RequestCachedAnimationLayerChangeDefault.c:
     complete
     .text       start:0x0205e880 end:0x0205e8b4
 
@@ -7536,7 +7536,7 @@ src/main/UnitActor_NextRandomU16.c:
     complete
     .text       start:0x0205e950 end:0x0205e974
 
-src/main/func_0205e8b4.c:
+src/main/UnitActor_SetPalettePulseEnabled.c:
     complete
     .text       start:0x0205e8b4 end:0x0205e924
 
@@ -7556,7 +7556,7 @@ src/main/func_02060ee4.c:
     complete
     .text       start:0x02060ee4 end:0x02060f18
 
-src/main/func_0205e7b4.c:
+src/main/UnitActor_RequestCachedAnimationLayerChange.c:
     complete
     .text       start:0x0205e7b4 end:0x0205e880
 
@@ -7644,7 +7644,7 @@ src/main/Unit_GetNthWeapon.c:
     complete
     .text       start:0x0205ea6c end:0x0205eaec
 
-src/main/func_0205eb7c.c:
+src/main/UnitActor_GetPaletteData.c:
     complete
     .text       start:0x0205eb7c end:0x0205ebac
 
@@ -7672,11 +7672,11 @@ src/main/UnitActor_SetScale.c:
     complete
     .text       start:0x0205eaec end:0x0205eb20
 
-src/main/func_0205eb20.c:
+src/main/UnitActor_IsFogEnabled.c:
     complete
     .text       start:0x0205eb20 end:0x0205eb34
 
-src/main/func_0205eb34.c:
+src/main/UnitActor_SetFogEnabled.c:
     complete
     .text       start:0x0205eb34 end:0x0205eb7c
 
@@ -7712,7 +7712,7 @@ src/main/func_020593ec.c:
     complete
     .text       start:0x020593ec end:0x02059428
 
-src/main/func_02059428.c:
+src/main/UnitActorManager_SetDoubleAnimationStepEnabled.c:
     complete
     .text       start:0x02059428 end:0x02059454
 
@@ -7724,7 +7724,7 @@ src/main/UnitActorManager_SetAnimationGroupPaused.c:
     complete
     .text       start:0x02059484 end:0x020594dc
 
-src/main/func_02059544.c:
+src/main/UnitActorManager_SetAnimationFrame.c:
     complete
     .text       start:0x02059544 end:0x02059578
 
@@ -7760,7 +7760,7 @@ src/main/func_02061414.c:
     complete
     .text       start:0x02061414 end:0x02061474
 
-src/main/func_0205ec30.c:
+src/main/UnitActorManager_SetPaletteUpdatesEnabled.c:
     complete
     .text       start:0x0205ec30 end:0x0205ec60
 
@@ -7780,7 +7780,7 @@ src/main/UnitActor_BindPaletteOverride.c:
     complete
     .text       start:0x0205eca8 end:0x0205ece8
 
-src/main/func_0205ece8.c:
+src/main/UnitActorManager_SetPaletteUpdatesWithRefresh.c:
     complete
     .text       start:0x0205ece8 end:0x0205ed58
 
@@ -7956,7 +7956,7 @@ src/main/func_02061ec0.c:
     complete
     .text       start:0x02061ec0 end:0x02062034
 
-src/main/func_02058bd8.c:
+src/main/UnitActor_LoadAnimationBindings.c:
     complete
     .text       start:0x02058bd8 end:0x02058e9c
 
@@ -22318,7 +22318,7 @@ src/main/func_0201f850.c:
     complete
     .text       start:0x0201f850 end:0x0201fa04
 
-src/main/func_020594dc.c:
+src/main/UnitActorManager_SetGroupAnimationFrame.c:
     complete
     .text       start:0x020594dc end:0x02059544
 
@@ -22370,7 +22370,7 @@ src/main/func_02047dd8.c:
     complete
     .text       start:0x02047dd8 end:0x02047f38
 
-src/main/func_0205848c.c:
+src/main/UnitActorManager_BindProjectionAnimations.c:
     complete
     .text       start:0x0205848c end:0x020585b4
 
@@ -22386,7 +22386,7 @@ src/main/func_020a4b40.c:
     complete
     .text       start:0x020a4b40 end:0x020a4b74
 
-src/main/func_0205ba88.c:
+src/main/UnitActor_PreparePaletteSource.c:
     complete
     .text       start:0x0205ba88 end:0x0205bac4
 
@@ -23394,7 +23394,7 @@ src/main/func_020de63c.c:
     complete
     .text       start:0x020de63c end:0x020de878
 
-src/main/func_020585b4.c:
+src/main/UnitActor_LoadAnimationCacheEntry.c:
     complete
     .text       start:0x020585b4 end:0x02058ba4
 
@@ -23470,7 +23470,7 @@ src/main/func_02036640.c:
     complete
     .text       start:0x02036640 end:0x02036690
 
-src/main/func_0205def4.c:
+src/main/UnitActor_UpdatePaletteEffects.c:
     complete
     .text       start:0x0205def4 end:0x0205e060
 
@@ -23979,7 +23979,7 @@ src/main/SpriteFrame_DrawTransformed.c:
     complete
     .text       start:0x0203c504 end:0x0203c8b0
 
-src/main/func_0205e280.c:
+src/main/UnitActorManager_UpdateActorVisualStates.c:
     complete
     .text       start:0x0205e280 end:0x0205e698
 

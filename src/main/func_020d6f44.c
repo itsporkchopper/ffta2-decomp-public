@@ -7,7 +7,7 @@ extern s32 gActiveFogEffectCount;
 extern void G3X_SetFogTable(void *p);
 extern void func_0208ff48(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
-extern void func_0205eb34(N *n, s32 v);
+extern void UnitActor_SetFogEnabled(N *n, s32 v);
 void func_020d6f44(O *o)
 {
     u8 i = 0;
@@ -35,7 +35,7 @@ c:
         v = 0;
         goto c2;
     b2:
-        func_0205eb34(n, v);
+        UnitActor_SetFogEnabled(n, v);
         n = n->next;
     c2:
         if (n != 0) goto b2;

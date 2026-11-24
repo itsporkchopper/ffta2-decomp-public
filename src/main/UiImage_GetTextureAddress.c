@@ -4,34 +4,34 @@ typedef struct {
     u8 pad0[0xc];
     u16 h0c;
     u8 pad0e[0x2a];
-    u8 *p38;
-} A;
+    u8 *textureAddress;
+} UiTextureAddressAccess;
 
 typedef struct {
     u8 pad0[0x12];
     u8 b12;
-} E;
+} UiElementTextureOwnerAccess;
 
 typedef struct {
     u32 f0;
-    E *e;
+    UiElementTextureOwnerAccess *owner;
     u8 pad[0xc];
-    A *a;
-} O;
+    UiTextureAddressAccess *texture;
+} UiImageTextureAccess;
 
-u8 *UiImage_GetTextureAddress(O *o)
+u8 *UiImage_GetTextureAddress(UiImageTextureAccess *image)
 {
-    u8 *p;
+    u8 *textureAddress;
     u32 h;
-    if (o->a == 0) {
+    if (image->texture == 0) {
         return 0;
     }
-    h = o->a->h0c;
-    p = o->a->p38;
+    h = image->texture->h0c;
+    textureAddress = image->texture->textureAddress;
     if (h & 0x40) {
-        p += o->e->b12 << 7;
+        textureAddress += image->owner->b12 << 7;
     } else if (h & 0x200) {
-        p += o->e->b12 << 9;
+        textureAddress += image->owner->b12 << 9;
     }
-    return p;
+    return textureAddress;
 }

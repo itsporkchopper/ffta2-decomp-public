@@ -5,8 +5,8 @@ extern u32 func_0204925c(void);
 extern s32 List_Count(void *n);
 extern void *UnitActor_GetUnit(void *o);
 extern u32 Unit_GetProperty(void *o, u32 k);
-extern void func_0205e1b4(void *n, u32 x);
-extern void func_0205def4(void *n, s32 x);
+extern void UnitActor_ApplyPaletteTint(void *n, u32 x);
+extern void UnitActor_UpdatePaletteEffects(void *n, s32 x);
 extern u32 func_020623ec(u32 o);
 extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern s32 UnitActor_SwitchAnimation(void *s, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
@@ -16,7 +16,7 @@ extern void UnitActor_GetTilePosition(void *n, u8 *a, u8 *b);
 extern s32 func_02065d80(void *t);
 extern void func_020662ac(u8 *s, u32 a, u32 b, u32 c, u32 d);
 extern void func_0206606c(void *n, u32 x);
-extern void func_0205e060(void *s, void *n);
+extern void UnitActor_QueueCurrentAnimation(void *s, void *n);
 
 typedef struct N {
     struct N *next;
@@ -56,7 +56,7 @@ static inline BOOL bit20(void *n)
 
 #define SS(o) ((S *)((o) + 0x2000))
 
-void func_0205e280(u8 *self)
+void UnitActorManager_UpdateActorVisualStates(u8 *self)
 {
     u8 *r4;
     u32 q;
@@ -112,27 +112,27 @@ body:
             switch (s->mode) {
             case 2:
                 if (!bit1(n)) {
-                    func_0205e1b4(n, 0x7c00);
+                    UnitActor_ApplyPaletteTint(n, 0x7c00);
                     goto L4d0;
                 }
             case 3:
                 if (s->mode != 2) {
                     if (bit1(n)) {
-                        func_0205e1b4(n, 0x1f);
+                        UnitActor_ApplyPaletteTint(n, 0x1f);
                         goto L4d0;
                     }
                 }
             case 4:
                 if (bit20(n)) goto L4d0;
                 if (bit1(n)) {
-                    func_0205e1b4(n, 0x1f);
+                    UnitActor_ApplyPaletteTint(n, 0x1f);
                 } else {
-                    func_0205e1b4(n, 0x7c00);
+                    UnitActor_ApplyPaletteTint(n, 0x7c00);
                 }
                 goto L4d0;
             default:
                 if (rem2 == nf || (n->da & 0x2080) != 0) {
-                    func_0205def4(n, r7);
+                    UnitActor_UpdatePaletteEffects(n, r7);
                 }
             }
         }
@@ -170,7 +170,7 @@ body:
             }
         }
         if (i != 0 && (n->da & 0x100)) {
-            func_0205e060(self, n);
+            UnitActor_QueueCurrentAnimation(self, n);
         }
     }
     n = n->next;

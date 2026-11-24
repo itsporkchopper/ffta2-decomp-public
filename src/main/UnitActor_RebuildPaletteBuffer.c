@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
-extern void func_0205def4(void *n, u32 x);
+extern void UnitActor_UpdatePaletteEffects(void *n, u32 x);
 
 typedef struct {
     u8 pad[0x6ad];
@@ -34,7 +34,7 @@ void UnitActor_RebuildPaletteBuffer(u8 *manager, ActorPaletteAccess *actor)
             x = ((ManagerPaletteFlagsAccess *)(manager + 0x2000))->fb ? 0x1f : 0;
             MI_CpuCopy8(actor->paletteSource, actor->paletteBuffer, actor->paletteByteCount);
             actor->actorFlags &= ~0x200;
-            func_0205def4(actor, (u8)x);
+            UnitActor_UpdatePaletteEffects(actor, (u8)x);
             return;
         }
         MI_CpuCopy8(actor->paletteSource, actor->paletteBuffer, actor->paletteByteCount);

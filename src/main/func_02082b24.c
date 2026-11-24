@@ -7,7 +7,7 @@ extern void func_020a0798(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020477b8(T *);
 extern void func_02082154(u8 *, u32, T *);
-extern void func_0205ece8(void *, u32);
+extern void UnitActorManager_SetPaletteUpdatesWithRefresh(void *, u32);
 extern u32 func_02024a34(void);
 extern u32 func_020249d4(void);
 extern void func_02024a48(u32, u32);
@@ -60,7 +60,7 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
     MI_CpuFill8(&w, 0, 0x218);
     func_020477b8(r9);
     func_02082154(self, 0, r9);
-    func_0205ece8(self + 0x1b8 + 0x9c00, 1);
+    UnitActorManager_SetPaletteUpdatesWithRefresh(self + 0x1b8 + 0x9c00, 1);
     h = fa();
     w.f110 = h;
     Efx_WaitForHandleReadyOrAbsent(h, r9);

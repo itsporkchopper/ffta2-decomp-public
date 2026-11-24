@@ -11,7 +11,7 @@ typedef struct {
     u16 ec;
 } O;
 
-u32 func_0205eb7c(u32 a, O *o, u32 *out)
+u32 UnitActor_GetPaletteData(u32 a, O *o, u32 *out)
 {
     u32 t;
     if (o->d8 != 1 || (t = o->e4) == 0) {

@@ -4,9 +4,9 @@ extern void UnitActorManager_SetAnimationLooping(u32, ActorInstanceFlagsAccess *
 extern void UnitActorManager_SetAnimationPaused(u32, ActorInstanceFlagsAccess *, u32);
 extern void UnitActor_ForceLayerPalettes(ActorInstanceFlagsAccess *, u32);
 extern void func_0205934c(u32, ActorInstanceFlagsAccess *, u32);
-extern void func_02059428(u32, ActorInstanceFlagsAccess *, u32);
+extern void UnitActorManager_SetDoubleAnimationStepEnabled(u32, ActorInstanceFlagsAccess *, u32);
 extern u32 UnitActor_ArePaletteUpdatesEnabled(ActorInstanceFlagsAccess *);
-extern void func_0205ef90(ActorInstanceFlagsAccess *);
+extern void UnitActor_RefreshPaletteEffectMode(ActorInstanceFlagsAccess *);
 extern void UnitActor_RebuildPaletteBuffer(u32, ActorInstanceFlagsAccess *);
 void UnitActor_ApplyAnimationControlFlags(u32 manager, ActorInstanceFlagsAccess *actor, u32 controlFlags)
 {
@@ -14,10 +14,10 @@ void UnitActor_ApplyAnimationControlFlags(u32 manager, ActorInstanceFlagsAccess 
     UnitActorManager_SetAnimationPaused(manager, actor, (controlFlags & 2) != 0);
     UnitActor_ForceLayerPalettes(actor, (controlFlags & 0x40) != 0);
     func_0205934c(manager, actor, (controlFlags & 0x400) != 0);
-    func_02059428(manager, actor, (controlFlags & 0x200) != 0);
+    UnitActorManager_SetDoubleAnimationStepEnabled(manager, actor, (controlFlags & 0x200) != 0);
     if (controlFlags & 0x800) {
         if (UnitActor_ArePaletteUpdatesEnabled(actor) != 0) {
-            func_0205ef90(actor);
+            UnitActor_RefreshPaletteEffectMode(actor);
             UnitActor_RebuildPaletteBuffer(manager, actor);
         }
     }

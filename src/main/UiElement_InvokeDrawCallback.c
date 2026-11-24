@@ -1,23 +1,23 @@
 #include "types.h"
-typedef struct O {
+typedef struct UiCallbackElementAccess {
     u8 pad[0xc];
-    s16 fc;
-    s16 fe;
-    s16 f10;
-    s16 f12;
-    u32 f14;
-    void (*f18)(u32, s32, s32, u32, struct O *, u32);
+    s16 x;
+    s16 y;
+    s16 width;
+    s16 height;
+    u32 callbackData;
+    void (*drawCallback)(u32, s32, s32, u32, struct UiCallbackElementAccess *, u32);
     u8 f1c;
-} O;
-void UiElement_InvokeDrawCallback(O *o, u32 a)
+} UiCallbackElementAccess;
+void UiElement_InvokeDrawCallback(UiCallbackElementAccess *element, u32 renderContext)
 {
-    s32 x = o->fc;
-    s32 y = o->fe;
-    if (o->f1c & 1) {
-        x = (s16)(x + o->f10);
+    s32 x = element->x;
+    s32 y = element->y;
+    if (element->f1c & 1) {
+        x = (s16)(x + element->width);
     }
-    if (o->f1c & 2) {
-        y = (s16)(y + o->f12);
+    if (element->f1c & 2) {
+        y = (s16)(y + element->height);
     }
-    o->f18(o->f14, x, y, 0, o, a);
+    element->drawCallback(element->callbackData, x, y, 0, element, renderContext);
 }

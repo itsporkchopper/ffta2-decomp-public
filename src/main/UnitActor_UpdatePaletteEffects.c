@@ -21,7 +21,7 @@ typedef struct {
     u16 ec;
 } O;
 
-void func_0205def4(O *o, u32 x)
+void UnitActor_UpdatePaletteEffects(O *o, u32 x)
 {
     u32 a;
     u32 b;

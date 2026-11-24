@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020580dc(void *o);
+extern void UnitActor_RefreshAnimationPaletteOffset(void *o);
 extern u32 SpriteAnim_GetPaletteData(void *a, void *b, u32 *c);
 
 typedef struct {
@@ -19,7 +19,7 @@ typedef struct {
 u32 UnitActor_GetSourcePalette(u8 *manager, O *actor, u32 *paletteDataOut)
 {
     u32 paletteSizeBytes;
-    func_020580dc(actor);
+    UnitActor_RefreshAnimationPaletteOffset(actor);
     if (actor->animationEntry == 0) {
         paletteSizeBytes = 0;
     } else {

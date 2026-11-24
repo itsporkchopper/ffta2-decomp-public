@@ -3,7 +3,7 @@
 extern s32 UnitActor_PreparePaletteBuffer(void *, void *);
 extern s32 UnitActor_GetSourcePalette(void *, void *, void *);
 
-BOOL func_0205ba88(void *a, void *b)
+BOOL UnitActor_PreparePaletteSource(void *a, void *b)
 {
     u32 v;
     BOOL fl;

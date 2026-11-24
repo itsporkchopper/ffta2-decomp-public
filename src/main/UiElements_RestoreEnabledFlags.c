@@ -3,37 +3,37 @@
 typedef struct {
     u8 pad0[6];
     u8 b6;
-} D;
+} UiElementEnableDescriptor;
 
 typedef struct {
-    D *d;
+    UiElementEnableDescriptor *descriptor;
     u8 pad4[4];
     u32 lo : 22;
-    u32 f : 1;
+    u32 enabled : 1;
     u32 hi : 9;
-} El;
+} UiElementEnableAccess;
 
 typedef struct {
     u32 f0;
-    El **arr;
-    s32 n;
+    UiElementEnableAccess **elements;
+    s32 elementCount;
     u8 padc[0x10];
     u32 lo : 4;
     u32 mid : 8;
     u32 hi : 20;
-} O;
+} UiElementStorageAccess;
 
-void UiElements_RestoreEnabledFlags(O *o)
+void UiElements_RestoreEnabledFlags(UiElementStorageAccess *storage)
 {
     s32 i;
-    o->mid = 0;
-    i = o->n - 1;
+    storage->mid = 0;
+    i = storage->elementCount - 1;
     goto cond;
 body:
     {
-        El *e = o->arr[i];
+        UiElementEnableAccess *element = storage->elements[i];
         i--;
-        e->f = e->d->b6;
+        element->enabled = element->descriptor->b6;
     }
 cond:
     if (i >= 0) goto body;

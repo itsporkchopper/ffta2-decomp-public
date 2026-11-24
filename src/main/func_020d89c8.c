@@ -7,7 +7,7 @@ typedef struct { u8 pad[0xda]; u16 hda; } O;
 extern void *Unit_GetNthWeapon(void *, s32);
 extern Inf *ItemData_GetRecord(void *);
 extern O *UnitActor_FindByUnit(void *, s32);
-extern void func_0205e7b4(void *, O *, u32, u32, u32, u32, u32, u32, u32);
+extern void UnitActor_RequestCachedAnimationLayerChange(void *, O *, u32, u32, u32, u32, u32, u32, u32);
 extern void func_020628dc(O *, u32, void *, s32, s32);
 s32 func_020d89c8(void *s)
 {
@@ -20,7 +20,7 @@ s32 func_020d89c8(void *s)
     if (r4 != 0) {
         r6 = ItemData_GetRecord(r4);
         r5 = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-        func_0205e7b4(Battle_GetContext() + 0x1b8 + 0x9c00, r5, 1, (u16)b, r6->h8, (u16)c, 0, d, 0);
+        UnitActor_RequestCachedAnimationLayerChange(Battle_GetContext() + 0x1b8 + 0x9c00, r5, 1, (u16)b, r6->h8, (u16)c, 0, d, 0);
         if (d != 0) {
             func_020628dc(r5, (u16)b, r4, 1, 0);
             func_020628dc(r5, (u16)b, r4, 1, 1);

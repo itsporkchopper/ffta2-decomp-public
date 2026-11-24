@@ -1,11 +1,11 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern void func_02059b98(u8 *a, u8 *b, s32 c);
+extern void UnitActor_QueueAnimationPreload(u8 *a, u8 *b, s32 c);
 
 void func_0206e668(s32 a, s32 b)
 {
     u8 *h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (h == 0) return;
-    func_02059b98(Battle_GetContext() + 0x1b8 + 0x9c00, h, b);
+    UnitActor_QueueAnimationPreload(Battle_GetContext() + 0x1b8 + 0x9c00, h, b);
 }

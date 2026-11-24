@@ -32,13 +32,13 @@ typedef struct Tk {
 extern void UnitActor_SetPivot(O *, s32, s32);
 extern Tk *Task_Create(s32, void *, s32, s32);
 extern void func_0205bb24(void);
-extern void func_0205bac4(O *, s32);
+extern void UnitActor_ApplyPaletteWhiteTint(O *, s32);
 extern u8 UnitActor_GetDirection(O *);
 extern void func_02063fd0(O *, s32);
 extern s32 UnitActor_SwitchAnimation(void *, O *, s32, u8, s32, s32, s32);
 extern void UnitActor_ApplyAnimationControlFlags(void *, O *, s32);
 extern void UnitActor_PreparePaletteBuffer(void *, O *);
-extern s32 func_0205ba88(void *, O *, s32);
+extern s32 UnitActor_PreparePaletteSource(void *, O *, s32);
 
 #pragma opt_lifetimes off
 void func_0205bc68(S *self)
@@ -60,7 +60,7 @@ void func_0205bc68(S *self)
     }
     i = 0;
     do {
-        func_0205bac4(x->f4, i);
+        UnitActor_ApplyPaletteWhiteTint(x->f4, i);
         self->fc(1);
         i++;
     } while (i <= 0x1f);
@@ -95,12 +95,12 @@ w2:
 b3:
     self->fc(1);
 c3:
-    if (func_0205ba88(x->f0, x->f4, 1) == 0) goto b3;
+    if (UnitActor_PreparePaletteSource(x->f0, x->f4, 1) == 0) goto b3;
     x->f18 = 0;
     x->fc = 1;
     i = 0x1f;
     do {
-        func_0205bac4(x->f4, i);
+        UnitActor_ApplyPaletteWhiteTint(x->f4, i);
         self->fc(1);
     } while (--i >= 0);
     if (flag != 0) {

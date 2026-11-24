@@ -25,16 +25,16 @@ extern void SpriteAnim_SetPaused(I *, u32);
 extern void func_0203f4bc(u32, I *, I *);
 extern void func_0203e0e0(u32, I *);
 extern BOOL func_0203eeb8(I *, u32);
-extern void func_02059544(W *, O *, u32);
+extern void UnitActorManager_SetAnimationFrame(W *, O *, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(O *, u32);
 extern void UnitActor_PollPaletteReady(W *, O *);
 extern void UnitActor_ApplyAnimationDirection(O *, N *, u32, u32);
 extern void func_02058248(O *, N *, u32);
-extern void func_0205848c(W *, O *, u32, u32);
+extern void UnitActorManager_BindProjectionAnimations(W *, O *, u32, u32);
 extern N *func_02057fb0(W *, O *);
-extern void func_020580dc(O *);
+extern void UnitActor_RefreshAnimationPaletteOffset(O *);
 extern u32 Unit_GetProperty(void *, u32);
-extern void func_02058054(O *, N *);
+extern void UnitActor_UpdateAnimationPaletteOffset(O *, N *);
 extern I *func_02058190(W *, u32);
 extern I *SpriteAnim_Create(u32, u32, u32, u32, u32);
 
@@ -43,7 +43,7 @@ static inline BOOL bit20(O *o) { return (Unit_GetProperty(UnitActor_GetUnit(o), 
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-u32 func_020585b4(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u32 p6, u32 p7, u32 p8, u32 p9)
+u32 UnitActor_LoadAnimationCacheEntry(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u32 p6, u32 p7, u32 p8, u32 p9)
 {
     u32 one;
     u32 r11;
@@ -83,7 +83,7 @@ lbody:
     }
     func_0203f2f8(r6->p10, p8);
     if (p4 == 0 && r6 == o->f74) {
-        func_02059544(w, o, 0);
+        UnitActorManager_SetAnimationFrame(w, o, 0);
         UnitActor_SetPaletteUpdatesEnabled(o, p9);
         return 1;
     }
@@ -120,11 +120,11 @@ l790:
         o->f74 = r6;
         UnitActor_PollPaletteReady(w, o);
         UnitActor_SetPaletteUpdatesEnabled(o, p9);
-        func_02059544(w, o, 0);
+        UnitActorManager_SetAnimationFrame(w, o, 0);
     }
 l8c4:
     func_02058248(o, r6, (u16)a);
-    if (r4 != 0 && p4 == 0) func_0205848c(w, o, r11, a);
+    if (r4 != 0 && p4 == 0) UnitActorManager_BindProjectionAnimations(w, o, r11, a);
     return r4;
 lnext:
     r5++;
@@ -132,7 +132,7 @@ lcond:
     if (r5 < 2) goto lbody;
     r6 = func_02057fb0(w, o);
     if (r6 == 0) return 0;
-    func_020580dc(o);
+    UnitActor_RefreshAnimationPaletteOffset(o);
     if (!bit20(o)) {
         r6->p10 = SpriteAnim_Create(w->f5a4, r11, a, b == 0, p5);
         func_0203f2f8(r6->p10, p8);
@@ -150,7 +150,7 @@ lcond:
             r6->p10->f144 |= 0x100000;
         }
     }
-    func_02058054(o, r6);
+    UnitActor_UpdateAnimationPaletteOffset(o, r6);
     if (o->bf4 & 2) {
         r6->p10->f144 |= 0x40000000;
     } else {

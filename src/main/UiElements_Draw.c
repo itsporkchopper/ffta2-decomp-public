@@ -1,13 +1,13 @@
 #include "types.h"
 
 typedef struct {
-    void *p0;
-    void *p4;
-    u32 f8_0 : 8;
-    u32 f8_1 : 8;
+    void *descriptor;
+    void *owner;
+    u32 opacityWeight : 8;
+    u32 intensityWeight : 8;
     u32 f8_2 : 3;
-    u32 t : 3;
-    u32 f22 : 1;
+    u32 kind : 3;
+    u32 enabled : 1;
     u32 f23 : 1;
     u32 f24 : 2;
     u32 f26 : 1;
@@ -16,127 +16,127 @@ typedef struct {
     u32 f29 : 1;
     u32 f30 : 1;
     u32 f31 : 1;
-    s16 sc;
-    s16 se;
-    u16 h10;
-    u16 h12;
+    s16 x;
+    s16 y;
+    u16 width;
+    u16 height;
     u8 pad14[4];
     s32 f18;
-} El;
+} UiElementDrawAccess;
 
 typedef struct {
     u32 f0;
-    El **arr;
-    u32 n;
+    UiElementDrawAccess **elements;
+    u32 elementCount;
     u8 padc[0xc];
     s32 f18;
-} A;
+} UiElementStorageAccess;
 
 typedef struct {
     u8 pad0[0x24];
-    s32 f24;
-    s32 f28;
+    s32 translationX;
+    s32 translationY;
     u8 pad2c[8];
     s32 f34;
-    s32 f38;
-    u8 b3c;
-    u8 b3d;
-    u8 b3e;
-    u8 b3f;
-} B;
+    s32 renderCounter;
+    u8 opacityFactor;
+    u8 intensityFactor;
+    u8 opacity;
+    u8 intensity;
+} UiElementRenderContextAccess;
 
 typedef struct {
     s16 x, y, w, h;
-} R;
+} UiElementBounds;
 
 typedef struct {
     u8 pad0[8];
-    u16 h8;
-    u16 ha;
+    u16 x0;
+    u16 y0;
     u8 padc[8];
-    u16 h14;
+    u16 x1;
     u8 pad16[0x18];
-    u16 h2e;
-} W;
+    u16 y3;
+} UiQuadPositionAccess;
 
 typedef struct {
-    R r;
-    W w;
-} L;
+    UiElementBounds bounds;
+    UiQuadPositionAccess vertices;
+} UiElementDrawScratch;
 
-extern void func_020573dc(R *r);
-extern void UiElement_InvokeDrawCallback(El *e, B *b);
-extern void UiText_DrawElement(El *e, B *b);
-extern void UiImage_DrawQuad(El *e, B *b, W *w);
+extern void func_020573dc(UiElementBounds *r);
+extern void UiElement_InvokeDrawCallback(UiElementDrawAccess *e, UiElementRenderContextAccess *b);
+extern void UiText_DrawElement(UiElementDrawAccess *e, UiElementRenderContextAccess *b);
+extern void UiImage_DrawQuad(UiElementDrawAccess *e, UiElementRenderContextAccess *b, UiQuadPositionAccess *w);
 
-void UiElements_Draw(A *a, B *b, s32 dx, s32 dy, s32 mode)
+void UiElements_Draw(UiElementStorageAccess *storage, UiElementRenderContextAccess *renderContext, s32 dx, s32 dy, s32 xyScale)
 {
-    L l;
-    El *e;
+    UiElementDrawScratch scratch;
+    UiElementDrawAccess *element;
     u32 i;
-    s32 m;
+    s32 scaleForClipping;
     s32 x;
     s32 y;
 
-    if (b->b3c <= 4) {
+    if (renderContext->opacityFactor <= 4) {
         return;
     }
     i = 0;
-    l.w.h8 = 0;
-    l.w.ha = 0;
-    l.w.h14 = 0;
-    l.w.h2e = 0;
-    x = b->f24 + dx;
-    y = b->f28 + dy;
-    m = *(volatile s32 *)&mode;
+    scratch.vertices.x0 = 0;
+    scratch.vertices.y0 = 0;
+    scratch.vertices.x1 = 0;
+    scratch.vertices.y3 = 0;
+    x = renderContext->translationX + dx;
+    y = renderContext->translationY + dy;
+    scaleForClipping = *(volatile s32 *)&xyScale;
     goto cond;
 body:
-    e = a->arr[i];
-    if (e->f22 == 0) goto next;
-    l.r.x = x + e->sc;
-    l.r.y = y + e->se;
-    l.r.w = l.r.x + e->h10;
-    l.r.h = l.r.y + e->h12;
-    if (m == 0x1000) {
-        if (l.r.x < 0x100 && l.r.y < 0xc0 && l.r.w > 0 && l.r.h > 0) goto draw;
-        b->f38++;
-        b->f34 -= 100;
+    element = storage->elements[i];
+    if (element->enabled == 0) goto next;
+    scratch.bounds.x = x + element->x;
+    scratch.bounds.y = y + element->y;
+    scratch.bounds.w = scratch.bounds.x + element->width;
+    scratch.bounds.h = scratch.bounds.y + element->height;
+    if (scaleForClipping == 0x1000) {
+        if (scratch.bounds.x < 0x100 && scratch.bounds.y < 0xc0 && scratch.bounds.w > 0 && scratch.bounds.h > 0) goto draw;
+        renderContext->renderCounter++;
+        renderContext->f34 -= 100;
         goto next;
     }
 draw:
-    b->b3e = (s32)(b->b3c * e->f8_0) >> 7;
-    b->b3f = (s32)(b->b3d * e->f8_1) >> 7;
-    if (b->b3e == 0) goto next;
-    if (e->f27) {
-        b->b3f = b->b3f >> 1;
+    renderContext->opacity = (s32)(renderContext->opacityFactor * element->opacityWeight) >> 7;
+    renderContext->intensity = (s32)(renderContext->intensityFactor * element->intensityWeight) >> 7;
+    if (renderContext->opacity == 0) goto next;
+    if (element->f27) {
+        renderContext->intensity = renderContext->intensity >> 1;
     }
-    switch (e->t) {
+    switch (element->kind) {
     case 0:
         break;
     case 1:
-        if (e->f30) {
-            func_020573dc(&l.r);
+        if (element->f30) {
+            func_020573dc(&scratch.bounds);
         }
-        if (e->f31) {
-            a->f18 = b->f34;
+        if (element->f31) {
+            storage->f18 = renderContext->f34;
         }
-        if (e->f18 != 0) {
-            UiElement_InvokeDrawCallback(e, b);
+        if (element->f18 != 0) {
+            UiElement_InvokeDrawCallback(element, renderContext);
         }
         break;
     case 3:
-        UiText_DrawElement(e, b);
+        UiText_DrawElement(element, renderContext);
         break;
     case 2:
-        UiImage_DrawQuad(e, b, &l.w);
+        UiImage_DrawQuad(element, renderContext, &scratch.vertices);
         break;
     case 4:
         break;
     }
-    b->f38++;
-    b->f34 -= 100;
+    renderContext->renderCounter++;
+    renderContext->f34 -= 100;
 next:
     i++;
 cond:
-    if (i < a->n) goto body;
+    if (i < storage->elementCount) goto body;
 }

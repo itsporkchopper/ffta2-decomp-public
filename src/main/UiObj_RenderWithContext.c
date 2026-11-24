@@ -1,59 +1,59 @@
 #include "types.h"
 
-typedef struct { s16 x, y; u8 z; } Out;
-typedef struct { u32 a, b, c; } V3;
+typedef struct { s16 x, y; u8 opacityFactor; } UiTransitionRenderParameters;
+typedef struct { u32 messageId, b, c; } UiObjectMessageAccess;
 
-typedef struct B {
+typedef struct UiRenderContextAccess {
     u8 m[0x34];
     s32 f34;
-    s32 f38;
-    u8 f3c;
-    u8 f3d;
-} B;
+    s32 renderCounter;
+    u8 opacityFactor;
+    u8 intensityFactor;
+} UiRenderContextAccess;
 
-typedef struct O {
+typedef struct UiObjectRenderAccess {
     u8 pad0[0x1c];
-    s16 f1c;
-    s16 f1e;
+    s16 x;
+    s16 y;
     u8 pad20[4];
     u8 f24[0x12];
-    u8 f36;
+    u8 processedCellCount;
     u8 pad37[9];
-    u32 f40 : 1;
+    u32 drawElements : 1;
     u32 f40r : 31;
-    B *f44;
+    UiRenderContextAccess *renderContext;
     u8 pad48[0x1c];
-    s32 f64;
-    s16 f68;
+    s32 xyScale;
+    s16 drawPriority;
     s16 f6a;
-    s16 f6c;
-    s16 f6e;
+    s16 pivotX;
+    s16 pivotY;
     s32 f70;
     s32 f74;
-} O;
+} UiObjectRenderAccess;
 
 typedef struct {
     u8 pad0[0x3c];
     u16 f3c;
-    u16 f3e;
+    u16 yOffset;
     s32 f40;
-    s32 f44;
-    u8 f48;
-    u8 f49;
-} G;
+    s32 renderCounter;
+    u8 opacityFactor;
+    u8 intensityFactor;
+} UiRenderScratchAccess;
 
-extern V3 data_0211a9ec;
-extern V3 data_0211a9f8;
-extern G data_02130f4c;
-extern B gUiRenderScratchContext;
+extern UiObjectMessageAccess data_0211a9ec;
+extern UiObjectMessageAccess data_0211a9f8;
+extern UiRenderScratchAccess data_02130f4c;
+extern UiRenderContextAccess gUiRenderScratchContext;
 extern void G3_MultMtx43(void *m);
 extern s32 G3X_GetClipMtx(void *buf);
 extern void MTX_Copy44To43_(void *src, void *dst);
 extern void func_0203c118(void);
 extern void G3_LoadMtx44(void);
-extern void UiObj_GetTransitionRenderParameters(O *o, Out *out);
-extern s32 UiObj_CallHandler(O *o, V3 *v);
-extern void UiElements_Draw(void *a, B *b, s32 x, s32 y, s32 z);
+extern void UiObj_GetTransitionRenderParameters(UiObjectRenderAccess *o, UiTransitionRenderParameters *out);
+extern s32 UiObj_CallHandler(UiObjectRenderAccess *o, UiObjectMessageAccess *v);
+extern void UiElements_Draw(void *a, UiRenderContextAccess *b, s32 x, s32 y, s32 z);
 
 static inline void trans(s32 x, s32 y, s32 z)
 {
@@ -69,59 +69,59 @@ static inline void scale(s32 x, s32 y, s32 z)
     *(vu32 *)0x400046c = z;
 }
 
-B *UiObj_RenderWithContext(O *o, B *p)
+UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderAccess *object, UiRenderContextAccess *parentContext)
 {
-    V3 va = data_0211a9ec;
-    V3 vb = data_0211a9f8;
-    u32 buf[16];
-    Out out;
-    s32 t;
-    s32 sa;
-    s32 sb;
+    UiObjectMessageAccess beforeRenderMessage = data_0211a9ec;
+    UiObjectMessageAccess afterRenderMessage = data_0211a9f8;
+    u32 clipMatrix[16];
+    UiTransitionRenderParameters out;
+    s32 renderCounter;
+    s32 pivotX;
+    s32 pivotY;
 
-    UiObj_GetTransitionRenderParameters(o, &out);
-    data_02130f4c.f48 = (out.z * p->f3c) >> 7;
+    UiObj_GetTransitionRenderParameters(object, &out);
+    data_02130f4c.opacityFactor = (out.opacityFactor * parentContext->opacityFactor) >> 7;
     data_02130f4c.f3c = 0;
-    data_02130f4c.f3e = 0;
-    t = p->f38;
-    data_02130f4c.f44 = t;
-    data_02130f4c.f40 = o->f70 - t * 100;
-    data_02130f4c.f49 = p->f3d;
-    sa = o->f6c;
-    sb = o->f6e;
+    data_02130f4c.yOffset = 0;
+    renderCounter = parentContext->renderCounter;
+    data_02130f4c.renderCounter = renderCounter;
+    data_02130f4c.f40 = object->f70 - renderCounter * 100;
+    data_02130f4c.intensityFactor = parentContext->intensityFactor;
+    pivotX = object->pivotX;
+    pivotY = object->pivotY;
     *(vu32 *)0x4000440 = 0;
     *(vu32 *)0x4000454 = 0;
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
     *(vu32 *)0x4000454 = 0;
-    trans(out.x + (o->f1c + sa), out.y + (o->f1e + sb), 0);
-    scale(o->f64, o->f64, 0x1000);
-    trans(-sa, -sb, 0);
-    G3_MultMtx43(p);
-    while (G3X_GetClipMtx(buf) != 0) {
+    trans(out.x + (object->x + pivotX), out.y + (object->y + pivotY), 0);
+    scale(object->xyScale, object->xyScale, 0x1000);
+    trans(-pivotX, -pivotY, 0);
+    G3_MultMtx43(parentContext);
+    while (G3X_GetClipMtx(clipMatrix) != 0) {
     }
-    MTX_Copy44To43_(buf, &gUiRenderScratchContext);
+    MTX_Copy44To43_(clipMatrix, &gUiRenderScratchContext);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
     func_0203c118();
     G3_LoadMtx44();
     *(vu32 *)0x4000440 = 2;
-    o->f44 = &gUiRenderScratchContext;
+    object->renderContext = &gUiRenderScratchContext;
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
     G3_MultMtx43(&gUiRenderScratchContext);
-    UiObj_CallHandler(o, &va);
-    if (o->f40) {
-        o->f36 = 0;
-        UiElements_Draw(o->f24, o->f44, 0, 0, o->f64);
+    UiObj_CallHandler(object, &beforeRenderMessage);
+    if (object->drawElements) {
+        object->processedCellCount = 0;
+        UiElements_Draw(object->f24, object->renderContext, 0, 0, object->xyScale);
     }
-    o->f44->f38 += 1;
-    o->f44->f34 -= 100;
-    UiObj_CallHandler(o, &vb);
+    object->renderContext->renderCounter += 1;
+    object->renderContext->f34 -= 100;
+    UiObj_CallHandler(object, &afterRenderMessage);
     *(vu32 *)0x4000448 = 1;
-    o->f44->f38 += 1;
-    o->f44->f34 -= 100;
-    o->f74 = o->f44->f34;
-    o->f44 = 0;
+    object->renderContext->renderCounter += 1;
+    object->renderContext->f34 -= 100;
+    object->f74 = object->renderContext->f34;
+    object->renderContext = 0;
     return &gUiRenderScratchContext;
 }

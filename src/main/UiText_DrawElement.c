@@ -1,61 +1,61 @@
 #include "types.h"
-typedef struct { u32 id : 8; u32 p1 : 15; u32 b23 : 1; u32 al : 2; } Fl;
-typedef struct { s32 f0; s16 f4; s16 f6; s32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u8 f1c; u8 f1d; u16 f1e; u8 f20_0 : 1; u8 f20_rest : 7; u8 pad[3]; } Q;
-typedef struct { u8 pad[0x32]; s16 f32; s32 f34; s32 f38; u8 pad2[2]; u8 f3e; u8 f3f; } P;
-typedef struct { u32 pad0; u32 pad1; Fl fl; s16 fc; s16 fe; u16 f10; u8 pad[6]; s32 f18; u32 f1c; u32 f20; u16 f24; u8 f26; } O;
+typedef struct { u32 id : 8; u32 p1 : 15; u32 b23 : 1; u32 alignment : 2; } UiTextElementBits;
+typedef struct { s32 bufferAddress; s16 x; s16 y; s32 z; u32 text; u32 paletteIndex; u32 f14; u32 scale; u8 opacity; u8 f1d; u16 color; u8 f20_0 : 1; u8 f20_rest : 7; u8 pad[3]; } UiTextDrawParameters;
+typedef struct { u8 pad[0x32]; s16 yOffset; s32 f34; s32 renderCounter; u8 pad2[2]; u8 opacity; u8 intensity; } UiTextRenderContextAccess;
+typedef struct { u32 pad0; u32 pad1; UiTextElementBits fl; s16 x; s16 y; u16 width; u8 pad[6]; s32 bufferAddress; u32 f1c; u32 text; u16 color; u8 paletteIndex; } UiTextElementAccess;
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Text_GetLineWidth(u32, u32);
-extern s32 func_020aff7c(O *);
-extern void func_0204d344(Q *);
+extern s32 func_020aff7c(UiTextElementAccess *);
+extern void func_0204d344(UiTextDrawParameters *);
 #pragma opt_propagation off
-void UiText_DrawElement(O *o, P *p)
+void UiText_DrawElement(UiTextElementAccess *textElement, UiTextRenderContextAccess *renderContext)
 {
-    Q q;
-    s32 s;
+    UiTextDrawParameters drawParameters;
+    s32 intensity;
     s32 x;
     s32 y;
-    u16 pc;
+    u16 color;
     u32 packed;
     u8 r, g, b;
-    if (o->f18 == -1 || o->f20 == 0) {
+    if (textElement->bufferAddress == -1 || textElement->text == 0) {
         return;
     }
-    s = p->f3f;
-    x = o->fc;
-    y = (s16)(p->f32 + o->fe);
-    MI_CpuFill8(&q, 0, 0x24);
-    q.f8 = -100;
-    q.f18 = 0x1000;
-    q.f1c = 0x1f;
-    q.f10 = 0;
-    q.f1e = 0x7fff;
-    switch (o->fl.al) {
+    intensity = renderContext->intensity;
+    x = textElement->x;
+    y = (s16)(renderContext->yOffset + textElement->y);
+    MI_CpuFill8(&drawParameters, 0, 0x24);
+    drawParameters.z = -100;
+    drawParameters.scale = 0x1000;
+    drawParameters.opacity = 0x1f;
+    drawParameters.paletteIndex = 0;
+    drawParameters.color = 0x7fff;
+    switch (textElement->fl.alignment) {
     case 1:
-        x = (s16)(x + o->f10 - Text_GetLineWidth(o->f20, o->f1c) - 1);
+        x = (s16)(x + textElement->width - Text_GetLineWidth(textElement->text, textElement->f1c) - 1);
         break;
     case 2:
-        x = (s16)(x + ((o->f10 - Text_GetLineWidth(o->f20, o->f1c) - 1) >> 1));
+        x = (s16)(x + ((textElement->width - Text_GetLineWidth(textElement->text, textElement->f1c) - 1) >> 1));
         break;
     }
-    pc = o->f24;
-    b = (((pc & 0x7c00) >> 10) * s) / 31;
-    r = ((pc & 0x1f) * s) / 31;
-    g = (((pc & 0x3e0) >> 5) * s) / 31;
-    q.f20_0 = o->fl.b23;
-    q.f4 = x;
-    q.f6 = y;
-    q.f8 = -p->f34;
+    color = textElement->color;
+    b = (((color & 0x7c00) >> 10) * intensity) / 31;
+    r = ((color & 0x1f) * intensity) / 31;
+    g = (((color & 0x3e0) >> 5) * intensity) / 31;
+    drawParameters.f20_0 = textElement->fl.b23;
+    drawParameters.x = x;
+    drawParameters.y = y;
+    drawParameters.z = -renderContext->f34;
     packed = r | (g << 5) | (b << 10);
-    q.f18 = 0x1000;
-    q.fc = o->f20;
-    q.f14 = o->f1c;
-    q.f0 = func_020aff7c(o);
-    q.f1c = p->f3e;
-    q.f10 = o->f26;
-    q.f1e = packed;
-    if (o->fl.b23) {
-        p->f38 += 1;
-        p->f34 -= 100;
+    drawParameters.scale = 0x1000;
+    drawParameters.text = textElement->text;
+    drawParameters.f14 = textElement->f1c;
+    drawParameters.bufferAddress = func_020aff7c(textElement);
+    drawParameters.opacity = renderContext->opacity;
+    drawParameters.paletteIndex = textElement->paletteIndex;
+    drawParameters.color = packed;
+    if (textElement->fl.b23) {
+        renderContext->renderCounter += 1;
+        renderContext->f34 -= 100;
     }
-    func_0204d344(&q);
+    func_0204d344(&drawParameters);
 }

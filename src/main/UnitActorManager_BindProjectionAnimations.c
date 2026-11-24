@@ -21,7 +21,7 @@ extern void UnitActor_ApplyAnimationDirection(void *, N *, u32, u32);
 extern void func_0203ed18(I *, u32, u32);
 
 #pragma opt_lifetimes off
-void func_0205848c(W *w, void *o, u32 msg, u32 a3)
+void UnitActorManager_BindProjectionAnimations(W *w, void *o, u32 msg, u32 a3)
 {
     s32 i;
     s32 z;

@@ -11,7 +11,7 @@ typedef struct N {
     u32 e8;
 } N;
 
-void func_0205ece8(u8 *o, u32 x)
+void UnitActorManager_SetPaletteUpdatesWithRefresh(u8 *o, u32 x)
 {
     u32 tmp;
     u32 *p;

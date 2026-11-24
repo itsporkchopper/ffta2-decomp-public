@@ -48,7 +48,7 @@ extern void func_0206dd60(s32);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SetColor(void *, u32);
 extern void UnitActor_SetAlpha(void *, u32);
-extern u32 func_0205eb7c(void *, void *, void *);
+extern u32 UnitActor_GetPaletteData(void *, void *, void *);
 extern u32 UnitActor_GetPaletteAddress(void *);
 extern void TransferQueue_Push(u32, u32, u32, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(void *, u32);
@@ -158,7 +158,7 @@ void func_020264fc(void)
             UnitActor_SetColor(list, 0x7fff);
             UnitActor_SetAlpha(list, 0x1f);
             if (data_02128340.f1 == 1) {
-                u32 r6 = func_0205eb7c(base + 0x1b8 + 0x9c00, list, &sp8);
+                u32 r6 = UnitActor_GetPaletteData(base + 0x1b8 + 0x9c00, list, &sp8);
                 TransferQueue_Push(1, UnitActor_GetPaletteAddress(list), sp8, r6);
                 UnitActor_SetPaletteUpdatesEnabled(list, 1);
             }

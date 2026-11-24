@@ -3,32 +3,32 @@
 typedef struct {
     u8 pad0[8];
     u32 lo : 19;
-    u32 t : 3;
-} El;
+    u32 kind : 3;
+} UiElementKindAccess;
 
 typedef struct {
     u32 f0;
-    El **arr;
-    u32 n;
-} O;
+    UiElementKindAccess **elements;
+    u32 elementCount;
+} UiElementStorageAccess;
 
-extern void func_020aff20(El *e);
+extern void func_020aff20(UiElementKindAccess *e);
 extern void Mem_Free(void *p);
 
-void UiElements_ReleaseStorage(O *o)
+void UiElements_ReleaseStorage(UiElementStorageAccess *storage)
 {
-    El **p;
+    UiElementKindAccess **elementCursor;
     u32 i;
 
-    if (o == 0 || (p = o->arr) == 0) {
+    if (storage == 0 || (elementCursor = storage->elements) == 0) {
         return;
     }
     i = 0;
     goto cond;
 body:
-    switch (p[0]->t) {
+    switch (elementCursor[0]->kind) {
     case 3:
-        func_020aff20(p[0]);
+        func_020aff20(elementCursor[0]);
         break;
     case 0:
     case 1:
@@ -37,9 +37,9 @@ body:
         break;
     }
     i++;
-    p++;
+    elementCursor++;
 cond:
-    if (i < o->n) goto body;
-    Mem_Free(o->arr);
-    o->arr = 0;
+    if (i < storage->elementCount) goto body;
+    Mem_Free(storage->elements);
+    storage->elements = 0;
 }

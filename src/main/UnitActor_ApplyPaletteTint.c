@@ -17,7 +17,7 @@ typedef struct {
     u16 ec;
 } O;
 
-void func_0205e1b4(O *o, u32 x)
+void UnitActor_ApplyPaletteTint(O *o, u32 x)
 {
     u32 t = (u16)((s32)o->ec >> 1);
     if (t == 0) return;
