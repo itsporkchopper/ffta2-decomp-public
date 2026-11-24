@@ -1,0 +1,119 @@
+func	func_02006e24	OSi_RescheduleThread	keep	No-argument scheduler selects a ready thread, saves context and invokes switch callbacks, matching SDK os_thread.c.
+func	func_02006c4c	OSi_InsertLinkToQueue	fix	Priority-sorted two-argument thread-link insertion matches SDK OSi_InsertLinkToQueue, not the proposed label.
+func	func_02006cc4	OSi_RemoveLinkFromQueue	keep	One-argument queue-head removal and tail/queue cleanup exactly match SDK os_thread.c.
+func	func_02009ffc	SND_AllocCommand	keep	Flags argument controls blocking allocation, reply draining and flush retry exactly as SDK snd_command.c.
+func	func_0200a084	SND_PushCommand	keep	One command pointer is appended to the reserved list under interrupt exclusion, matching SDK snd_command.c.
+func	func_0200a618	SNDi_GetFinishedCommandTag	keep	Invalidates and returns the shared work completion word consumed by SND_RecvCommandReply.
+func	func_0200ae3c	FSi_ReleaseCommand	keep	Unlinks file command, clears busy/status flags, records result and wakes waiters exactly as SDK fs_command.c.
+func	func_02006440	GX_SendFifo64B	keep	Two-argument assembly streams two 32-byte chunks to a fixed destination, exactly matching SDK gxasm.c.
+func	func_0200f12c	RTC_ConvertBcdToBinary	fix	Validates eight BCD nibbles then accumulates decimal weights; SDK equivalent is the static RtcBCD2HEX helper.
+func	func_01ff84c0	MIi_DmaSetParams_wait	keep	Four-argument DMA programming, dummy reads and channel-zero reset match SDK mi_dma.c.
+func	func_02003690	GX_VRAMCNT_SetLCDC_	keep	One bank mask enables LCDC mode for A through I exactly as SDK gx_vramcnt.c.
+func	func_0200bd48	FSi_SendCommand	keep	File and command arguments enqueue work, handle sync/async flags and dispatch exactly as SDK fs_archive.c.
+func	func_02006c28	OS_VSNPrintf	keep	OS_VSPrintf forwards four formatting arguments through this wrapper to the bounded formatter, matching SDK signature.
+func	func_02008e10	OSi_UnlockVram	keep	Two-argument bank mask/lock ID routine releases only banks owned by that ID exactly as SDK os_vramExclusive.c.
+data	data_0211e8e2	gGxVramLockId	fix	The u16 acquired by GX initialization is passed as ownership ID when disabling VRAM banks.
+data	data_0211e8e0	gGxSavedDisplayMode	fix	GX_SetGraphicsMode and display on/off helpers save and restore the display mode from this u16.
+data	data_0211b980	gGxDisplayState	fix	This symbol is a shared record containing the display-enabled flag and DMA channel, not only a flag.
+func	func_0201a6d0	FndList_SetFirstObject	fix	Two-argument helper clears the embedded links, assigns both list ends and increments count.
+func	func_02013ef4	vsnprintf	keep	Four-argument buffer/size/format/va-list wrapper formats through a callback and applies bounded NUL termination.
+func	func_02011e04	memcpy	keep	Three-argument byte copy reads source into destination for n bytes and returns the original destination.
+func	func_0200667c	OSi_EnterDmaCallback	keep	Stores DMA callback/argument and records prior IRQ enable state for channel+8, matching SDK os_interrupt.c.
+func	func_01ff8480	MIi_DmaSetParams	keep	Four-argument helper programs channel source, destination and control under interrupt exclusion, matching SDK mi_dma.c.
+func	func_0200c56c	FS_ReadFile	keep	Three-argument wrapper calls the verified read core with async false, matching SDK fs_file.c.
+func	func_0200c2b4	FSi_ReadFileCore	keep	Four-argument file/destination/length/async core bounds length, submits READFILE and waits when synchronous.
+func	func_0200a310	SND_IsFinishedCommandTag	keep	One-argument wrap-safe tag comparison against the finished tag matches SDK snd_command.c.
+func	func_0200a478	SndCommand_RequestProcessing	fix	Sends zero on sound PXI tag 7 until accepted; descriptive name scopes the SDK static RequestCommandProc.
+data	data_0211ed80	gSndCommandState	fix	Initialization and send/receive paths establish a record of free/reserved lists, queue indices and completion tags.
+data	data_0211eda4	gSndWaitingCommandLists	fix	Flush enqueues reserved command lists here and reply receive removes them using a wrapping index.
+func	func_020113c0	StdFormat_PutChar	fix	Bounded formatter helper emits one character if space remains and always advances its logical cursor.
+func	func_020113f0	StdFormat_FillChar	fix	Bounded formatter helper repeats a character up to capacity while advancing by the requested count.
+func	func_02002c30	FX_GetSqrtResult	keep	Waits for hardware square root completion and applies the SDK fixed-point rounding shift.
+func	func_02001db8	MTX_LookAt	keep	Position/up/target/output arguments construct normalized view axes and negative dot-product translation exactly as SDK fx_mtx43.c.
+func	func_0200e610	PMi_SendPxiData	keep	One data argument is retried on PM FIFO tag 8 until accepted, matching SDK spi/pm.c.
+func	func_0200a558	SNDi_IncAlarmId	keep	Increments the indexed callback record ID byte, exactly matching SDK snd_alarm.c.
+func	func_02006b38	OS_GetLockID	keep	No-argument assembly allocates the first available ARM9 lock ID from the two bitmap words, matching SDK os_spinLock.c.
+func	func_02006ba0	OS_ReleaseLockID	keep	One lock ID argument restores its bit in the correct shared bitmap word, matching SDK os_spinLock.c.
+data	data_02118774	gFxAtanIndexTable	fix	FX_Atan2Idx indexes these signed angle values using its fixed-point ratio and applies quadrant offsets.
+func	func_0200b138	FSi_SeekDirDirect	keep	File/directory-ID helper initializes seek position and dispatches SEEKDIR exactly as SDK fs_command_default.c.
+data	data_021193bc	gFsDefaultCommandHandlers	fix	FSi_TranslateCommand selects this function-pointer table by command when the archive requests default processing.
+func	func_0201aa50	ExpHeap_InitBlock	fix	Region/signature helper initializes the 16-byte heap-block header, payload size and null links.
+func	func_0201aa20	ExpHeap_InsertBlockAfter	fix	Three-argument list/block/predecessor helper inserts after the predecessor or at the head, updating both ends.
+func	func_0201a9f8	ExpHeap_RemoveBlock	fix	List/block helper unlinks the block from both neighbors and returns its predecessor.
+func	func_0200c3b8	FS_OpenFileFast	keep	File and two-word file ID arguments attach the archive and issue OPENFILEFAST exactly as SDK fs_file.c.
+func	func_0200b078	FSi_ReadTable	keep	Cursor/destination/length helper invokes archive table reader, waits for async completion and advances position exactly as SDK fs_command_default.c.
+func	func_02009df0	SNDi_LockMutex	keep	No-argument sound wrapper locks its global mutex exactly as SDK snd_main.c.
+func	func_02009e04	SNDi_UnlockMutex	keep	No-argument sound wrapper unlocks the same global mutex exactly as SDK snd_main.c.
+func	func_02007974	OS_LockMutex	keep	One mutex argument supports recursive ownership and sleeps competing threads, matching SDK os_mutex.c.
+func	func_020079f8	OS_UnlockMutex	keep	One mutex argument decrements owner recursion count and wakes waiters when released, matching SDK os_mutex.c.
+data	data_0211ed4c	gSndMutex	fix	Initialized as a mutex and used by both verified sound lock/unlock wrappers.
+func	func_020097d8	MI_UncompressLZ8	keep	Source/destination assembly decodes Nintendo LZ header, flag bytes and backreferences into byte writes.
+func	func_020066c4	OSi_EnterTimerCallback	keep	Timer/callback/argument helper installs callback and enables timerNo+3 IRQ, matching SDK os_interrupt.c.
+func	func_020089d0	OSi_AlarmHandler	keep	Assembly preserves r0/lr and calls the alarm timer arranger exactly as SDK os_alarm.c.
+func	func_0200641c	GX_SendFifo48B	keep	Two-argument assembly streams four 12-byte chunks to a fixed destination exactly as SDK gxasm.c.
+func	func_02000dc0	MTX_ScaleApply33	keep	Five-argument source/destination/x/y/z helper scales the three matrix rows in fixed point, matching SDK fx_mtx33.c.
+func	func_02009528	MI_Copy36B	keep	Two-argument assembly copies three incrementing 12-byte chunks exactly as SDK mi_memory.c.
+func	func_02008ec4	MI_DmaFill32	keep	Channel/destination/value/size helper sets a fixed 32-bit source and waits for DMA completion, matching SDK mi_dma.c.
+func	func_020171f4	MslDecimal_MultiplySignificands	fix	Result/x/y helper multiplies numeric decimal significands, combines exponents and rounds excess digits; original static label unproven.
+func	func_02017098	MslDecimal_IncrementDigits	fix	Decimal/digits helper only propagates an increment through numeric digits and increases exponent on carry, rather than choosing a rounding direction.
+func	func_02012e04	MslDecimal_RoundAsciiDigits	fix	Decimal/length helper rounds ASCII decimal digits with ties to even and updates exponent and length.
+func	func_02011444	StdFormat_PutString	fix	Bounded formatter helper copies at most capacity bytes and advances its cursor by the requested string length.
+func	func_0200c57c	FS_SeekFile	keep	File/offset/origin helper applies SET/CUR/END base and clamps the file cursor exactly as SDK fs_file.c.
+func	func_0200c428	FS_OpenFile	keep	ROM assembly preserves incoming path in r1, resolves its file ID and opens the supplied file handle, matching SDK fs_file.c.
+func	func_0200c330	FS_ConvertPathToFileID	keep	Output-ID/path helper initializes a temporary FSFile and invokes path lookup with those arguments, matching SDK fs_file.c.
+func	func_0200e084	PMi_DummyCallback	keep	Result/argument callback stores the result through its argument exactly as SDK spi/pm.c.
+func	func_0200e044	PMi_WaitBusy	keep	No-argument helper polls PM lock and services PXI receive when IRQs are disabled exactly as SDK spi/pm.c.
+data	data_0211b998	gOsConsoleTypeCache	fix	OS_GetConsoleType writes and returns this u32 cache value.
+func	func_02007b10	DC_FlushAll	keep	No-argument assembly drains write buffer and flushes every cache index/set exactly as SDK os_cache.c.
+func	func_0200ba5c	FSi_NextCommand	keep	One archive argument cancels queued files, handles suspend/activation flags and chooses the next command exactly as SDK fs_archive.c.
+func	func_0200bc70	FSi_ExecuteAsyncCommand	keep	One file argument dispatches commands until asynchronous completion or queue exhaustion and wakes synchronous waiters, matching SDK fs_archive.c.
+func	func_02030454	Mem_FreeAny	fix	Tries pool frees through 021144c8/020865d0 then falls back to Mem_Free.
+func	func_02030214	Mem_AllocByCategory	fix	Maps category through heap-id table and allocation mode to heap or pool allocation.
+data	data_0211bf90	gAllocCategoryHeapIds	keep	02030214 and 02030338 index this table by category before choosing heap or pool.
+data	data_0211bf8c	gAllocMode	keep	020304b8 sets the selector used only for category-4 allocation routing.
+func	func_0205355c	Obj_GetStateById	fix	Obj_FindById resolves the object and callers wait on its +0x1a4 state values.
+func	func_0204a954	Text_IsControlCode	fix	02085774 parses Msg_GetString bytes using this two-byte control-code marker test.
+func	func_0204a984	Text_GetControlCode	fix	The message-width parser 02085318 switches on this marker byte low-five-bit opcode.
+func	func_0204a968	Text_ControlCodeEquals	fix	Message parsers use this comparison for newline and embedded-text control opcodes.
+func	func_020883f4	Bg_SetSubScroll	fix	020882ec commits these x/y arrays to Engine B BG0..3 horizontal/vertical offset registers.
+func	func_020672ec	Battle_GetContext	fix	0206f4f4 allocates its 0xc950 context while loading battle/atprocess.sbn and unit-animation data.
+data	data_02129a74	gBattleControl	fix	0206f4f4/0206f810 manage battle-context pointer plus flags/counters in this global struct.
+func	func_0201eab4	Pad_Enable	fix	Clears the input-disable word tested by Pad_Update before reading keys.
+func	func_0201eb1c	Pad_Disable	fix	Sets the input-disable flag then Pad_Reset clears reported keys.
+func	func_0201f53c	Scene_GetCurrentId	fix	0201f1f4 sets this id from a pending request and selects its task-table entry.
+data	data_02126160	gCurrentSceneId	keep	0201f1f4 stores the active task-table index here before Task_Create.
+data	data_021260d8	gSceneTable	keep	0201f384 fills entries and 0201f1f4 uses each callback/stack size for Task_Create.
+func	func_0201f4f8	Scene_RequestChange	fix	Stores the pending scene id with bit 15 set for the dispatcher to consume.
+func	func_0201fc38	FileEntry_Alloc	fix	Finds a free archive-file entry and resolves filename to offset and uncompressed size.
+data	data_0212622c	gFileEntries	keep	0201fc38 allocates these 96 entries and 0201f850 reads their archive offsets into buffers.
+func	func_0201fe38	FileEntry_Open	fix	Allocates an archive-file entry through 0201fc38 without starting its read.
+func	func_0201fea0	FileEntry_GetSize	fix	Returns the uncompressed size that 0201fe48 uses for the destination allocation.
+func	func_0201fe48	FileEntry_OpenAndRead	fix	Allocates an entry and destination buffer then queues the read.
+func	func_0201ff60	FileEntry_StartRead	fix	Stores destination and length, sets queued state 2, and inserts the entry into the read queue.
+func	func_0201ff28	FileEntry_Unqueue	fix	Removes the matching entry index from the file-read queue by storing 0xff.
+func	func_0201ffe8	FileEntry_Close	fix	Unqueues the file read and changes its entry to free state 0.
+func	func_02020000	FileEntry_IsDone	fix	Tests state 3, which 0201f850 assigns after reading and optional decompression.
+data	data_02127704	gFileEntryQueue	keep	0201fea8 queues entry indices and 0201f850 consumes them for archive reads.
+func	func_02084844	MsgGroup_FindIndex	fix	Msg_GetString and Msg_LoadGroup use this search over 1000-id group ranges.
+func	func_0208481c	MsgGroup_GetNumber	fix	Returns the message group base-id divided by 1000, as used by 02084e74.
+func	func_02084a98	MsgGroup_GetLoadState	fix	Msg_LoadGroup and Msg_GetString test the returned pending/unloaded/loaded states.
+func	func_02084ca0	MsgGroup_FreeEntry	fix	Frees both group buffers and closes both file entries before clearing their fields.
+func	func_02084d38	MsgGroup_Unload	fix	Resolves a message-group number to its index and frees that group entry.
+func	func_0205d828	UnitActor_FindByUnit	fix	020597e8 stores the unit pointer as actor key; ROM tail-calls List_FindByKey with manager list and live r1 key.
+func	func_0205d820	UnitActor_GetUnit	fix	Returns actor+0xc, initialized from the unit pointer and used by 0205d83c for unit coordinates.
+func	func_020643cc	UnitActor_IsQueueEmptyByUnit	fix	Finds the unit actor then tests its queued-action list, treating a missing actor as empty.
+func	func_020643b8	UnitActor_IsQueueEmpty	fix	Tests the list head that 02064358 appends action nodes to and fade tasks remove from.
+func	func_020635d0	Unit_TestFlag	fix	Tests the bit array at unit+0x28 returned by property 0x27 of 020b4e18.
+func	func_02062f00	Unit_SetFlag	fix	Writes a requested bit in the same unit+0x28 flags array through BitArray_Set.
+func	func_020621f8		drop	Only unit flag bit 1 is established; trace its setters and 02064080 action behavior before naming the flag.
+func	func_0208ac10		drop	Global byte is a scene-entry selector but its mode meanings are unproven; trace writers and 0208a94c scene routing.
+func	func_0208ac20		drop	Stores the same unclassified scene-entry selector; trace values 3/4/5/7 through 0208a94c and overlay011.
+func	func_0205373c	Obj_RequestCloseById	fix	Marks object phase 3 through 0204eabc; 0204fa24 then slides it offscreen and reports completion.
+func	func_0205e974	UnitActor_SetAlpha	fix	Actor+0x5a aliases render-instance+0x3e, passed through 020400a0/0203f708 to polygon alpha.
+func	func_02083330	SaveData_GetMainBlock	fix	020898e8 serializes this 0x3400 block with checksum/cipher and 0210db3c restores it after validated reads.
+func	func_0207b998		drop	Returns a per-result linked-list head but result domain is unproven; trace the producer 0207a444 and consumer 0207bbfc.
+func	func_0208f048	Map_IsInitialized	fix	Tests the map-loader context has reached state 2 after loading MapCtrl.bin in 0208e6cc.
+func	func_0208f200	Map_IsLoaded	fix	Tests active state 16 reached after map data, texture, palette and object loading in 0208e6cc.
+func	func_02086670	Unit_GetByBattleSlot	fix	Resolves one of 18 battle entries through 020b5874 and returns its +0 unit pointer; -1 yields null.
+func	func_020835a4	TransferQueue_Push	fix	Queues or executes a source/destination/size transfer dispatched by the id-indexed callback table.
+func	func_02084e74	Msg_CopyRecord	fix	Uses the Msg_GetString group format to allocate and copy record bytes plus metadata and computed text width.

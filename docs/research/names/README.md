@@ -1,6 +1,8 @@
 # Proposed names (2026-11-23)
 
-Proposals only: nothing here has been applied to `config/` or `src/`.
+Historical proposals, with verification decisions recorded separately.
+The initial high-confidence pass applied 247 names; these input tables
+retain the original symbols so old research remains traceable.
 Four agents read matched sources, ROM disassembly and reference counts
 for about fifteen minutes each and wrote one row per symbol:
 
@@ -17,3 +19,23 @@ established. SDK names in A and the WM/WH names in D's ov013 rows come
 from the agents' recall of the NitroSDK API checked against the code,
 not from a reference in the repo. Before applying a name, reread its
 evidence; apply through `tools/renames.txt` and the gated build.
+
+
+## Naming campaign
+
+`verified-2026-11-23.tsv` records independently checked rows, no header:
+`kind`, `symbol`, `final_name`, `verdict` (keep/fix/drop), `reason`.
+A drop preserves an evidence gap; it is not a name to apply. Symbol names
+in evidence may be historical: use `python3 tools/rename.py which NAME`.
+`evidence-2026-11-23-sdk-main.md` gives source and primary-reference support
+for the first SDK/game group. Further verification groups are tracked in
+`docs/sessions/naming.md` and `build/research/names/naming-pass1/`.
+
+The scope includes function/global names and parameters, locals and known
+structure fields. Renames must describe proven behavior or data ownership;
+an address, field offset or unexplained flag number is not a useful name.
+Short loop indices and vector components need no cosmetic expansion.
+Change identifiers only, retaining types, layout, declarations and logic.
+Apply cross-tree names through `tools/rename.py`, run the selftests, and
+land only through the original-ROM SHA-1 gate. A build proves unchanged
+output; independent semantic review establishes whether the names are right.

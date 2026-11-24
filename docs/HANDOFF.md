@@ -18,8 +18,9 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 - The assembly routines in `tools/asm_functions.txt`, including all 18
   Thumb BIOS stubs, now have registered `.s` sources. The old
   `agent/asmsrc` branch/worktree was superseded and removed.
-- 247 symbols have descriptive names (2026-11-23), applied with
-  `tools/rename.py` and recorded in `tools/renames.txt`: NitroSDK/MSL
+- 422 symbols now have names without address placeholders (2026-11-23),
+  including 393 recorded renames through `tools/rename.py` /
+  `tools/renames.txt`: NitroSDK/MSL
   names as in the SDK (`MI_CpuFill8`, `OS_DisableInterrupts`), game code
   as `Module_VerbNoun` (`Task_Create`, `Mem_Free`, `Pad_GetPressed`),
   globals as `gCamelCase` (`gPad`, `gAuction`). Everything else is
@@ -47,10 +48,14 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Current round
 
-Assembly completion finished on 2026-11-23 using Codex subagents. All sources
-are landed locally through the SHA-1 gate; no push was requested or made.
-No matching batch is open. Round evidence: `docs/sessions/asm100.md` and
-`docs/history.md`. Other paused sessions remain paused.
+Naming campaign active (2026-11-23), using read-only investigation agents.
+The first group adds 115 verified names (99 functions, 16 globals), with
+four unsupported proposals retained as follow-up work. All changes are
+identifier-only; selftests and independent semantic/mechanical review pass.
+Landing remains SHA-1 gated, without pushing. Current work and queued
+proposals: `docs/sessions/naming.md`; persistent evidence:
+`docs/research/names/verified-2026-11-23.tsv` and its companion evidence file.
+Assembly coverage remains 100%. Other paused sessions remain paused.
 
 ### Assembly source workflow
 
@@ -65,16 +70,18 @@ an adjacent stale C draft. `rename.py` updates assembly labels/references too.
 
 ### Next steps, in order
 
-1. More names. `docs/research/names/` holds 707 proposals; the 258
-   "high" rows are done (247 applied, 2 dropped as not established,
-   the rest were overlay descriptions). Medium (265) and low (202) rows
-   are NOT verified. Procedure that worked: split rows into files of
+1. Continue naming. The initial 258 "high" rows are done (247 applied,
+   2 dropped as not established, the rest overlay descriptions). The
+   current campaign initially found 460 still-applicable proposal rows
+   (458 distinct symbols); see the session ledger for verification and
+   landing status. Extend beyond these proposals to remaining functions,
+   globals, parameters, locals and understood structure fields. Procedure that worked: split rows into files of
    about 60, one read-only agent per file with
    `build/research/names/verify/PROMPT.txt` (keep / fix / drop per
    row), then `rename.py apply OUT.tsv` in a worktree, selftest, land.
    Most 3D drawing, sound and effect code has no proposal yet, and
-   func_020672ec / data_02129a74 (849 references; a battle-process
-   state block) still need a name.
+   Battle_GetContext / gBattleControl now identify the battle context
+   and its control record, supported by scene setup and resource loading.
 2. Native target and the rest of the plan (Tasks 5-6 of
    `docs/superpowers/plans/2026-10-12-ffta2-decomp.md`): not started;
    ask the user before starting.
