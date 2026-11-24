@@ -10,14 +10,14 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Every C function matches: 7485/7626 functions (98.2%), 98.7% of code
-  bytes (2026-11-23; `tools/status.py` for current figures). `ninja`
-  rebuilds a ROM with the original SHA-1
+- All 7626/7626 functions and 1508502/1508502 code bytes are built from
+  matching source (100%, 2026-11-23): 7484 C functions and 142 assembly
+  functions. The gated full build and a direct comparison reproduce the
+  original ROM byte-for-byte, SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- The 141 unmatched functions are hand-written assembly
-  (`tools/asm_functions.txt`: 124 routines, one already built from an
-  assembly source, and the 18 Thumb `svc` BIOS stubs at 0x02000000).
-  Bringing them in as assembly sources is in progress: "Next steps", 1.
+- The assembly routines in `tools/asm_functions.txt`, including all 18
+  Thumb BIOS stubs, now have registered `.s` sources. The old
+  `agent/asmsrc` branch/worktree was superseded and removed.
 - 247 symbols have descriptive names (2026-11-23), applied with
   `tools/rename.py` and recorded in `tools/renames.txt`: NitroSDK/MSL
   names as in the SDK (`MI_CpuFill8`, `OS_DisableInterrupts`), game code
@@ -47,42 +47,25 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Current round
 
-Paused by the user on 2026-11-23 (evening). Nothing is running, no claim
-is open, main is clean and pushed. Round notes: `docs/history.md`.
+Assembly completion finished on 2026-11-23 using Codex subagents. All sources
+are landed locally through the SHA-1 gate; no push was requested or made.
+No matching batch is open. Round evidence: `docs/sessions/asm100.md` and
+`docs/history.md`. Other paused sessions remain paused.
+
+### Assembly source workflow
+
+`python3 tools/asmsrc.py gen --all`, `check --all`, and `add --all` generate,
+verify and register the assembly list using current config names. Generation
+preserves handwritten sources without `--force`; check validates symbol
+exports, instruction mode, relocations and the whole `.text` envelope.
+Short Thumb functions keep original alignment halfwords outside their label
+and `.size`; their word-aligned registration must not consume other symbols,
+relocations or registered sources. A registered `.s` takes precedence over
+an adjacent stale C draft. `rename.py` updates assembly labels/references too.
 
 ### Next steps, in order
 
-1. Finish the assembly sources (the only way to 100%).
-   - Proven: an assembly source builds through the `mwasm` rule in
-     `tools/configure.py` and passes the gated build. The first one,
-     `src/main/DC_WaitWriteBufferEmpty.s` (the old func_02007ba0), is
-     on main; its delinks entry was written by hand.
-   - Unlanded work: branch `agent/asmsrc` (worktree
-     `../ffta2-decomp-asmsrc`, one commit `72aa5aa5`, cut BEFORE the
-     renames). It has `tools/asmsrc.py` (gen / check / add / show; its
-     docstring is the spec), edits to `tools/match.py` and
-     `tools/configure.py`, 130 generated `.s` files and their delinks
-     entries. `asmsrc.py check --all` printed MATCH for all 130 there;
-     the 12 without a source are Thumb `svc` stubs the agent had not
-     reached. Nothing of it has been through the link.
-   - Do NOT merge that branch: its sources, file names and delinks
-     entries use pre-rename names, and main's `match.py` changed since
-     (`build_asm_ref`, `registered_files`). Instead, in a fresh worktree
-     of main: copy `tools/asmsrc.py`; port its `match.py` and
-     `configure.py` hunks by hand (`git diff main...agent/asmsrc --
-     tools/`); run `asmsrc.py gen --all` (names come from the config by
-     address, so it regenerates with the new names), `check --all`,
-     `add --all`; `sh tools/selftest.sh` (read the exit status); land
-     with `tools/land.sh`. If the gated build fails, register the
-     families one at a time (CP15/cache, memory fill/copy, OS context,
-     matrix, soft float, crt0, itcm, `svc` stubs in the secure area,
-     then the two compiler-shaped ones) to find the one that breaks.
-   - Then finish the 12 `svc` stubs, add `asmsrc.py` to selftest and
-     AGENTS.md, and delete the `agent/asmsrc` branch and worktree.
-   - Triage of the routines: `build/research/asm-triage-20261123.md`
-     (local). Four are compiler-shaped but use `clz`, `mov sp` or `msr`,
-     which C cannot express without inline asm: they stay assembly.
-2. More names. `docs/research/names/` holds 707 proposals; the 258
+1. More names. `docs/research/names/` holds 707 proposals; the 258
    "high" rows are done (247 applied, 2 dropped as not established,
    the rest were overlay descriptions). Medium (265) and low (202) rows
    are NOT verified. Procedure that worked: split rows into files of
@@ -92,7 +75,7 @@ is open, main is clean and pushed. Round notes: `docs/history.md`.
    Most 3D drawing, sound and effect code has no proposal yet, and
    func_020672ec / data_02129a74 (849 references; a battle-process
    state block) still need a name.
-3. Native target and the rest of the plan (Tasks 5-6 of
+2. Native target and the rest of the plan (Tasks 5-6 of
    `docs/superpowers/plans/2026-10-12-ffta2-decomp.md`): not started;
    ask the user before starting.
 

@@ -604,3 +604,32 @@ The board was archived with `board.py clear` (build/board-*.tsv).
   `old = q->w48` read first, `if (old < w)`. The three parts only match
   together. With it every C function matches; the 18 BIOS `svc` stubs
   were listed as asm the same day.
+
+
+## Assembly source completion (2026-11-23)
+
+- Finished all 141 remaining functions: 136 main, 4 ITCM and 1 overlay.
+  Together with the existing DC routine, 142 assembly functions accompany
+  7484 C functions. All 7626 functions and 1508502 code bytes are covered.
+- Salvaged the old assembly generator without merging its pre-rename
+  branch. Regenerated sources from current symbols and relocations;
+  `check --all` reports 142/142 MATCH. Removed the obsolete clean
+  `agent/asmsrc` worktree and branch after the successful landing.
+- The 12 awkward BIOS stubs keep original prefix/suffix halfwords outside
+  their labels and explicit sizes, in word-aligned text envelopes. An
+  independent native link fixture reproduced the secure area exactly;
+  envelope safety checks reject swallowed symbols, relocations or sources.
+- Added exact registered-source selection, assembly-aware renames, and
+  strict assembly checks for exports, mode, size, relocation presence,
+  kind and target, and extra allocated sections. Review reproduced and
+  fixed false matches with native assembler fixtures. 37 focused tests,
+  both configured Python 3.9 selftests, and independent reviews passed.
+- Independent audits verified all assembly call/load targets and interior
+  exports, and all 7484 existing C functions. The full gated landing
+  `ffta2-decomp-land-20261123-195609.log` passed, link 41 s, main a28c9206.
+  Rebuilt ROM SHA-1: `7ec7646c527be6af87e3c7ab0ed454f952842001`;
+  direct `cmp` against baserom.nds also passed. Nothing was pushed.
+- Changes: db1583ae (assembly renames), 8792653a (tooling), b495fbb9
+  (sources/registrations), eca44bd7 (workflow docs). Local reports:
+  `build/research/asm100-*-report.md`, `asm100-final-review.md`;
+  final checks: `asm100-check-strict.log`, `build/selftest/asm100-strict.log`.
