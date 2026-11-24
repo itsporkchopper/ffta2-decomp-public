@@ -45,10 +45,10 @@ INITi_CpuClear32
 func_02000970
 func_02000a1c
 func_02000ab0
-func_02000c78
+MTX_Identity22_
 MTX_Scale22_
-func_02000d4c
-func_02000d70
+MTX_Identity33_
+MTX_Copy33To44_
 MTX_Scale33_
 MTX_RotZ33_
 MTX_Identity43_
