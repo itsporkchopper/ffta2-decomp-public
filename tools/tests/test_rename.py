@@ -89,6 +89,141 @@ class AssemblyRenameTest(unittest.TestCase):
                 finally:
                     source.unlink()
 
+    def git_init(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True)
+
+    def snapshot(self):
+        files = {str(p.relative_to(self.root)): p.read_bytes()
+                 for p in self.root.rglob("*")
+                 if p.is_file() and ".git" not in p.relative_to(self.root).parts}
+        index = subprocess.check_output(["git", "ls-files", "--stage"], cwd=self.root)
+        return files, index
+
+    def cli(self, command, pairs, *flags):
+        # Run the real CLI in a child process, redirecting only its fixture paths.
+        code = """import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import match, rename
+root = Path(sys.argv[2])
+rename.ROOT = root
+rename.RENAMES = root / 'tools/renames.txt'
+match.CONFIG = root / 'config/usa/arm9'
+sys.argv = ['rename.py'] + sys.argv[3:]
+raise SystemExit(rename.main())
+"""
+        return subprocess.run(
+            [sys.executable, "-B", "-c", code, str(Path(rename.__file__).parent),
+             str(self.root), command, str(pairs), *flags],
+            cwd=self.root, capture_output=True, text=True)
+
+    def collision_fixture(self):
+        src = self.root / "src/main"
+        (src / "func_02000010.c").write_text("void func_02000010(void) {}\n")
+        (src / "func_02000020.c").write_text("void func_02000020(void) {}\n")
+        (src / "func_02000020.s").write_text("func_02000020\n    b func_02000010\n")
+        (self.config / "delinks.txt").write_text(
+            "src/main/func_02000010.c\nsrc/main/func_02000020.s\n")
+        pairs = self.root / "pairs.txt"
+        pairs.write_text("func_02000010 OS_UnlockCartridge\n"
+                         "func_02000020 OS_UnLockCartridge\n")
+        self.git_init()
+        return pairs
+
+    def test_cli_rejects_casefold_batch_without_changing_files_or_index(self):
+        # Missing portable path validation must fail even on a case-sensitive host.
+        pairs = self.collision_fixture()
+        before = self.snapshot()
+        for command in ("check", "apply"):
+            with self.subTest(command=command):
+                result = self.cli(command, pairs)
+                self.assertEqual(self.snapshot(), before, result.stderr)
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn("BAD", result.stdout)
+
+    def test_direct_apply_preflights_before_any_text_rewrites(self):
+        pairs = self.collision_fixture()
+        before = self.snapshot()
+        caught = None
+        try:
+            rename.apply(rename.read_pairs(pairs))
+        except (ValueError, subprocess.CalledProcessError) as exc:
+            caught = exc
+        self.assertEqual(self.snapshot(), before)
+        self.assertIsInstance(caught, ValueError)
+
+    def test_cli_rejects_occupied_sidecar_destination_before_rewriting(self):
+        # Token scans miss sidecars; git mv must not discover this after writes.
+        src = self.root / "src/main"
+        (src / "func_02000010.c").write_text("void func_02000010(void) {}\n")
+        (src / "func_02000010.c.key").write_text("old sidecar\n")
+        (src / "OS_First.c.key").write_text("unrelated existing sidecar\n")
+        pairs = self.root / "pairs.txt"
+        pairs.write_text("func_02000010 OS_First\n")
+        self.git_init()
+        before = self.snapshot()
+        result = self.cli("apply", pairs)
+        self.assertEqual(self.snapshot(), before, result.stderr)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+    def test_cli_rejects_distinct_owner_object_collision_across_suffixes(self):
+        # .c and .s filenames differ, but configure maps both to the same .o.
+        src = self.root / "src/main"
+        (src / "func_02000010.c").write_text("void func_02000010(void) {}\n")
+        (src / "func_02000020.s").write_text("func_02000020\n    bx lr\n")
+        pairs = self.root / "pairs.txt"
+        pairs.write_text("func_02000010 OS_First\nfunc_02000020 OS_FIRST\n")
+        self.git_init()
+        before = self.snapshot()
+        result = self.cli("apply", pairs)
+        self.assertEqual(self.snapshot(), before, result.stderr)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+    def test_apply_allows_same_owner_c_draft_and_assembly(self):
+        src = self.root / "src/main"
+        for suffix in (".c", ".s", ".c.key"):
+            (src / ("func_02000010" + suffix)).write_text("func_02000010\n")
+        pairs = self.root / "pairs.txt"
+        pairs.write_text("func_02000010 OS_First\n")
+        self.git_init()
+        result = self.cli("apply", pairs)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for suffix in (".c", ".s", ".c.key"):
+            self.assertTrue((src / ("OS_First" + suffix)).is_file())
+            self.assertFalse((src / ("func_02000010" + suffix)).exists())
+        self.assertEqual(self.renames.read_text(), "func_02000010 OS_First\n")
+
+    def test_case_only_move_of_same_owner_is_allowed(self):
+        src = self.root / "src/main"
+        (src / "func_02000010.c").write_text("void func_02000010(void) {}\n")
+        pairs = self.root / "pairs.txt"
+        pairs.write_text("func_02000010 FUNC_02000010\n")
+        self.git_init()
+        result = self.cli("apply", pairs)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(sorted(p.name for p in src.iterdir()), ["FUNC_02000010.c"])
+        self.assertEqual((src / "FUNC_02000010.c").read_text(),
+                         "void FUNC_02000010(void) {}\n")
+
+    def test_skip_bad_applies_only_safe_pairs(self):
+        src = self.root / "src/main"
+        (src / "func_02000010.c").write_text("void func_02000010(void) {}\n")
+        (src / "func_02000020.c").write_text("void func_02000020(void) {}\n")
+        (src / "func_02000020.c.key").write_text("old sidecar\n")
+        (src / "OS_Second.c.key").write_text("existing sidecar\n")
+        pairs = self.root / "pairs.txt"
+        pairs.write_text("func_02000010 OS_First\nfunc_02000020 OS_Second\n")
+        self.git_init()
+        result = self.cli("apply", pairs, "--skip-bad")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("BAD", result.stdout)
+        self.assertEqual((src / "OS_First.c").read_text(), "void OS_First(void) {}\n")
+        self.assertEqual((src / "func_02000020.c").read_text(),
+                         "void func_02000020(void) {}\n")
+        self.assertEqual((src / "OS_Second.c.key").read_text(), "existing sidecar\n")
+        self.assertEqual(self.renames.read_text(), "func_02000010 OS_First\n")
+
 
 if __name__ == "__main__":
     unittest.main()

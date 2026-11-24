@@ -17,6 +17,9 @@ identifier that is not a keyword, not a symbol already, not the NEW of
 another pair, and not a word that already occurs anywhere in src/ or
 include/ (C, headers and assembly; a local, field, typedef, macro or
 assembly label of that name would collide).
+Source destinations and their .o paths must also be distinct ignoring
+case, so a batch is safe on case-insensitive filesystems. A C draft and
+assembly for the same symbol may share an object path.
 
 apply rewrites every whole-word occurrence of OLD in config/, src/,
 tools/asm_functions.txt and tools/compiler_overrides.txt, moves the
@@ -99,6 +102,42 @@ def source_words() -> set[str]:
     return words
 
 
+def source_plan(pairs: list[tuple[str, str]]) -> tuple[list[tuple[Path, Path]], dict[str, str]]:
+    """Preflight the same all-suffix moves apply executes, before any writes."""
+    occupied = {}
+    objects = {}
+    for path in sorted((ROOT / "src").rglob("*")):
+        occupied.setdefault(str(path).casefold(), []).append(path)
+        if path.is_file() and path.suffix in (".c", ".s"):
+            objects.setdefault(str(path.with_suffix(".o")).casefold(), set()).add(
+                path.name.split(".")[0])
+    moves, bad = [], {}
+    for old, new in pairs:
+        proposed = [(src, src.with_name(new + src.name[len(old):]))
+                    for src in sorted((ROOT / "src").glob(f"*/{old}.*"))]
+        why = None
+        for src, dst in proposed:
+            others = [p for p in occupied.get(str(dst).casefold(), []) if p != src]
+            if others:
+                why = f"NEW source path collides with {others[0].relative_to(ROOT)} (ignoring case)"
+                break
+            if src.is_file() and src.suffix in (".c", ".s"):
+                obj = dst.with_suffix(".o")
+                owners = objects.get(str(obj).casefold(), set()) - {old}
+                if owners:
+                    why = f"NEW object path {obj.relative_to(ROOT)} collides with {sorted(owners)[0]} (ignoring case)"
+                    break
+        if why:
+            bad[old] = why
+            continue
+        moves.extend(proposed)
+        for src, dst in proposed:
+            occupied.setdefault(str(dst).casefold(), []).append(src)
+            if src.is_file() and src.suffix in (".c", ".s"):
+                objects.setdefault(str(dst.with_suffix(".o")).casefold(), set()).add(old)
+    return moves, bad
+
+
 def validate(pairs: list[tuple[str, str]]) -> tuple[list[tuple[str, str]], list[str]]:
     syms = symbol_names()
     words = source_words()
@@ -125,10 +164,19 @@ def validate(pairs: list[tuple[str, str]]) -> tuple[list[tuple[str, str]], list[
             good.append((old, new))
             seen_old.add(old)
             seen_new.add(new)
+    _, collisions = source_plan(good)
+    for old, new in good:
+        if old in collisions:
+            bad.append(f"{old} -> {new}: {collisions[old]}")
+    good = [(old, new) for old, new in good if old not in collisions]
     return good, bad
 
 
 def apply(pairs: list[tuple[str, str]]) -> None:
+    moves, collisions = source_plan(pairs)
+    if collisions:
+        raise ValueError("source rename collision: " + "; ".join(
+            f"{old}: {why}" for old, why in collisions.items()))
     table = dict(pairs)
     pat = re.compile(r"\b(" + "|".join(re.escape(o) for o in sorted(table, key=len, reverse=True)) + r")\b")
     changed = 0
@@ -139,11 +187,9 @@ def apply(pairs: list[tuple[str, str]]) -> None:
             p.write_text(new, errors="surrogateescape")
             changed += 1
     moved = 0
-    for old, new in pairs:
-        for src in sorted((ROOT / "src").glob(f"*/{old}.*")):
-            dst = src.with_name(new + src.name[len(old):])
-            subprocess.run(["git", "mv", str(src), str(dst)], cwd=ROOT, check=True)
-            moved += 1
+    for src, dst in moves:
+        subprocess.run(["git", "mv", str(src), str(dst)], cwd=ROOT, check=True)
+        moved += 1
     text = RENAMES.read_text()
     if text and not text.endswith("\n"):
         text += "\n"
