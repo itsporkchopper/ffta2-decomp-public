@@ -1,0 +1,167 @@
+function_symbol	scope	old_identifier	new_identifier	evidence
+func_02007034	field:T	f4	contextR0	OSContext.r[0] receives the thread entry/destructor argument; SDK context.h and thread.c agree.
+func_02007034	field:T	f3c	contextLr	OSContext.lr receives OS_ExitThread as the return target during thread creation.
+func_02007034	field:T	prio	priority	SDK thread parameter and OSThread.priority drive insertion order and priority changes.
+func_02007034	field:T	f74	profiler	OSThread.profiler is cleared at creation in both matched C and SDK OS_CreateThread.
+func_02007034	field:T	f78	waitQueue	OSThread.queue is the queue removed during thread teardown; SDK OSThread layout and teardown accesses agree.
+func_02007034	field:T	f7c	waitPrev	Flattened OSThread.link.prev in the SDK queue-link model, cleared during thread creation.
+func_02007034	field:T	f80	waitNext	Flattened OSThread.link.next in the SDK queue-link model, cleared during thread creation.
+func_02007034	field:T	f84	mutex	SDK mutex parameter/local or OSThread.mutex field; matched ownership/wait operations establish the role.
+func_02007034	field:T	f88	mutexQueueHead	OSThread.mutexQueue.head is used by SDK owned-mutex enqueue, unlink and drain operations.
+func_02007034	field:T	f8c	mutexQueueTail	OSThread.mutexQueue.tail is updated by SDK owned-mutex enqueue and unlink operations.
+func_02007034	field:T	f90	stackTop	SDK OS_CreateThread stores stack minus stackSize here; stack-warning writes use this lower stack boundary.
+func_02007034	field:T	f94	stackBottom	SDK OS_CreateThread stores the supplied stack pointer here and writes its end sentinel at minus four.
+func_02007034	field:T	f98	stackWarningOffset	SDK stack-warning offset field receives the offset used for the warning sentinel.
+func_02007034	field:T	f9c	joinQueueHead	Flattened OSThread.joinQueue.head is cleared at creation and its address is passed to OS_WakeupThread on exit.
+func_02007034	field:T	fa0	joinQueueTail	Flattened OSThread.joinQueue.tail is cleared together with its head in SDK OS_CreateThread.
+func_02007034	field:T	fa4	specific	OSThread.specific is the three-entry thread-specific storage array cleared during creation.
+func_02007034	field:T	fb0	alarmForSleep	OSThread.alarmForSleep receives the local sleep alarm, is tested by cancellation and cleared by wake callback.
+func_02007034	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_02007034	param	fn	entryFunc	SDK OS_CreateThread entry function is passed to OS_InitContext as its PC.
+func_02007034	param	top	stack	SDK OS_CreateThread stack parameter establishes the stored bottom and initial context stack pointer.
+func_02007034	param	size	stackSize	SDK OS_CreateThread stackSize determines lower boundary and the byte length of stack clearing.
+func_02007034	param	prio	priority	SDK thread parameter and OSThread.priority drive insertion order and priority changes.
+func_02007034	local	s	savedInterrupts	Value returned by OS_DisableInterrupts and later supplied to OS_RestoreInterrupts.
+func_02007130	field:data_0211e9a4	cur	currentThread	Matched current-thread accesses agree with SDK OS_GetCurrentThread / OSi_GetCurrentThread; local sleep pointer is cleared by its callback.
+func_02007150	field:T	w0	contextCpsr	OSContext.cpsr is the word whose IRQ-disable bit is set before loading the destructor context.
+func_02007150	field:T	w4	contextR0	OSContext.r[0] receives the thread entry/destructor argument; SDK context.h and thread.c agree.
+func_02007150	field:data_0211e9a4	f1c	destructorStack	OSi_StackForDestructor in SDK thread.c supplies the alternate stack for OSi_ExitThread_ArgSpecified.
+func_02007150	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_02007150	param	x	arg	SDK destructor user argument is placed in context.r[0] or passed to the destructor callback.
+func_020071ac	field:T	cb	destructor	SDK OSThread.destructor is installed by OS_SetThreadDestructor and called once by OSi_ExitThread.
+func_020071ac	field:data_0211e9a4	cur	currentThreadPtr	SDK OSi_CurrentThreadPtr is assigned the current-thread field address during OS_InitThread and dereferenced here.
+func_020071ac	param	x	arg	SDK destructor user argument is placed in context.r[0] or passed to the destructor callback.
+func_020071ac	local	t	currentThread	Matched current-thread accesses agree with SDK OS_GetCurrentThread / OSi_GetCurrentThread; local sleep pointer is cleared by its callback.
+func_020071ac	local	cb	destructor	SDK OSThread.destructor is installed by OS_SetThreadDestructor and called once by OSi_ExitThread.
+func_020071e4	field:T	q78	waitQueue	OSThread.queue is the queue removed during thread teardown; SDK OSThread layout and teardown accesses agree.
+func_020071e4	field:T	f9c	joinQueueHead	Flattened OSThread.joinQueue.head is cleared at creation and its address is passed to OS_WakeupThread on exit.
+func_020071e4	field:data_0211e9a4	cur	currentThreadPtr	SDK OSi_CurrentThreadPtr is assigned the current-thread field address during OS_InitThread and dereferenced here.
+func_020071e4	local	t	currentThread	Matched current-thread accesses agree with SDK OS_GetCurrentThread / OSi_GetCurrentThread; local sleep pointer is cleared by its callback.
+func_02007240	field:T	q78	waitQueue	OSThread.queue is the queue removed during thread teardown; SDK OSThread layout and teardown accesses agree.
+func_02007240	field:T	f9c	joinQueueHead	Flattened OSThread.joinQueue.head is cleared at creation and its address is passed to OS_WakeupThread on exit.
+func_02007240	field:data_0211e9a4	cur	currentThread	Matched current-thread accesses agree with SDK OS_GetCurrentThread / OSi_GetCurrentThread; local sleep pointer is cleared by its callback.
+func_02007240	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_02007240	local	s	savedInterrupts	Value returned by OS_DisableInterrupts and later supplied to OS_RestoreInterrupts.
+func_020072bc	field:T	fb0	alarmForSleep	OSThread.alarmForSleep receives the local sleep alarm, is tested by cancellation and cleared by wake callback.
+func_020072bc	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_020073b4	field:data_0211e9a4	head	threadList	SDK OSi_ThreadInfo.list supplies the priority-sorted thread list walked here.
+func_020073b4	local	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_020073f8	field:T	stk	stackTop	SDK OS_CreateThread stores stack minus stackSize here; stack-warning writes use this lower stack boundary.
+func_020073f8	field:T	f98	stackWarningOffset	SDK stack-warning offset field receives the offset used for the warning sentinel.
+func_020073f8	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_020073f8	param	v	offset	SDK OS_SetThreadStackWarningOffset byte offset is stored and used for the warning sentinel.
+func_02007414	field:T	prio	priority	SDK thread parameter and OSThread.priority drive insertion order and priority changes.
+func_02007414	field:data_0211e9a4	head	threadList	SDK OSi_ThreadInfo.list supplies the priority-sorted thread list walked here.
+func_02007414	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_02007414	param	prio	priority	SDK thread parameter and OSThread.priority drive insertion order and priority changes.
+func_02007414	local	c	candidateThread	Traversal candidate in the verified SDK OS_SetThreadPriority global thread-list search.
+func_02007414	local	prev	prevThread	Predecessor retained while finding the thread to reorder in SDK OS_SetThreadPriority.
+func_02007414	local	s	savedInterrupts	Value returned by OS_DisableInterrupts and later supplied to OS_RestoreInterrupts.
+func_020074bc	field:T	fb0	alarmForSleep	OSThread.alarmForSleep receives the local sleep alarm, is tested by cancellation and cleared by wake callback.
+func_020074bc	field:data_0211e9a4	cur	currentThreadPtr	SDK OSi_CurrentThreadPtr is assigned the current-thread field address during OS_InitThread and dereferenced here.
+func_020074bc	param	ms	msec	SDK OS_Sleep millisecond duration is converted to tick units for OS_SetAlarm.
+func_020074bc	local	t	currentThread	Matched current-thread accesses agree with SDK OS_GetCurrentThread / OSi_GetCurrentThread; local sleep pointer is cleared by its callback.
+func_020074bc	local	s	savedInterrupts	Value returned by OS_DisableInterrupts and later supplied to OS_RestoreInterrupts.
+func_02007564	field:T	fb0	alarmForSleep	OSThread.alarmForSleep receives the local sleep alarm, is tested by cancellation and cleared by wake callback.
+func_02007564	param	pp	threadPtr	Callback receives the address of the sleep-local thread pointer and clears it before waking that thread.
+func_02007564	local	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_02007624	field:T	fb4	destructor	SDK OSThread.destructor is installed by OS_SetThreadDestructor and called once by OSi_ExitThread.
+func_02007624	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_02007624	param	v	destructor	SDK OSThread.destructor is installed by OS_SetThreadDestructor and called once by OSi_ExitThread.
+func_02007760	field:Q	w0	sendQueueHead	Flattened OSMessageQueue.queueSend.head; SDK message.h defines sender wait queue before receiver wait queue.
+func_02007760	field:Q	w4	sendQueueTail	Flattened OSMessageQueue.queueSend.tail; initialized together with sender wait-queue head.
+func_02007760	field:Q	w8	receiveQueueHead	Flattened OSMessageQueue.queueReceive.head; receive sleeps here and jam wakes it.
+func_02007760	field:Q	wc	receiveQueueTail	Flattened OSMessageQueue.queueReceive.tail; initialized together with receiver wait-queue head.
+func_02007760	field:Q	buf	msgArray	SDK message ring-buffer storage supplied at initialization and indexed on receive/jam.
+func_02007760	field:Q	size	msgCount	SDK ring-buffer capacity used for modulo wrap and the full-queue check.
+func_02007760	field:Q	first	firstIndex	SDK first occupied ring index, advanced on receive and decremented on jam.
+func_02007760	field:Q	count	usedCount	SDK occupied-message count, decremented by receive and incremented by jam.
+func_02007760	param	q	queue	SDK OSMessageQueue pointer used for verified initialization/receive/jam operations.
+func_02007760	param	buf	msgArray	SDK message ring-buffer storage supplied at initialization and indexed on receive/jam.
+func_02007760	param	size	msgCount	SDK ring-buffer capacity used for modulo wrap and the full-queue check.
+func_0200781c	field:Q	w0	sendQueueHead	Flattened OSMessageQueue.queueSend.head; SDK message.h defines sender wait queue before receiver wait queue.
+func_0200781c	field:Q	w4	sendQueueTail	Flattened OSMessageQueue.queueSend.tail; initialized together with sender wait-queue head.
+func_0200781c	field:Q	w8	receiveQueueHead	Flattened OSMessageQueue.queueReceive.head; receive sleeps here and jam wakes it.
+func_0200781c	field:Q	wc	receiveQueueTail	Flattened OSMessageQueue.queueReceive.tail; initialized together with receiver wait-queue head.
+func_0200781c	field:Q	buf	msgArray	SDK message ring-buffer storage supplied at initialization and indexed on receive/jam.
+func_0200781c	field:Q	size	msgCount	SDK ring-buffer capacity used for modulo wrap and the full-queue check.
+func_0200781c	field:Q	first	firstIndex	SDK first occupied ring index, advanced on receive and decremented on jam.
+func_0200781c	field:Q	count	usedCount	SDK occupied-message count, decremented by receive and incremented by jam.
+func_0200781c	param	q	queue	SDK OSMessageQueue pointer used for verified initialization/receive/jam operations.
+func_0200781c	param	out	messageOut	SDK OS_ReceiveMessage output pointer receives the oldest message when non-null.
+func_0200781c	param	block	flags	SDK message flags test OS_MESSAGE_BLOCK bit 1 before sleeping.
+func_0200781c	local	s	savedInterrupts	Value returned by OS_DisableInterrupts and later supplied to OS_RestoreInterrupts.
+func_020078c0	field:Q	w0	sendQueueHead	Flattened OSMessageQueue.queueSend.head; SDK message.h defines sender wait queue before receiver wait queue.
+func_020078c0	field:Q	w4	sendQueueTail	Flattened OSMessageQueue.queueSend.tail; initialized together with sender wait-queue head.
+func_020078c0	field:Q	w8	receiveQueueHead	Flattened OSMessageQueue.queueReceive.head; receive sleeps here and jam wakes it.
+func_020078c0	field:Q	wc	receiveQueueTail	Flattened OSMessageQueue.queueReceive.tail; initialized together with receiver wait-queue head.
+func_020078c0	field:Q	buf	msgArray	SDK message ring-buffer storage supplied at initialization and indexed on receive/jam.
+func_020078c0	field:Q	size	msgCount	SDK ring-buffer capacity used for modulo wrap and the full-queue check.
+func_020078c0	field:Q	first	firstIndex	SDK first occupied ring index, advanced on receive and decremented on jam.
+func_020078c0	field:Q	count	usedCount	SDK occupied-message count, decremented by receive and incremented by jam.
+func_020078c0	param	q	queue	SDK OSMessageQueue pointer used for verified initialization/receive/jam operations.
+func_020078c0	param	msg	message	SDK OS_JamMessage payload inserted at the decremented first index.
+func_020078c0	param	block	flags	SDK message flags test OS_MESSAGE_BLOCK bit 1 before sleeping.
+func_020078c0	local	s	savedInterrupts	Value returned by OS_DisableInterrupts and later supplied to OS_RestoreInterrupts.
+func_0200795c	field:M	w0	waitQueueHead	Flattened OSMutex.queue.head from SDK mutex.h, initialized before owner/count fields.
+func_0200795c	field:M	w4	waitQueueTail	Flattened OSMutex.queue.tail from SDK mutex.h, initialized before owner/count fields.
+func_0200795c	field:M	w8	ownerThread	SDK OSMutex.thread ownership field cleared during initialization and owned-mutex teardown.
+func_0200795c	field:M	wc	lockCount	SDK OSMutex.count recursion count cleared during initialization and teardown.
+func_0200795c	param	m	mutex	SDK mutex parameter/local or OSThread.mutex field; matched ownership/wait operations establish the role.
+func_0200795c	local	z	zero	Local zero value assigned to all mutex initialization fields.
+func_02007a54	field:M	w0	waitQueueHead	Flattened OSMutex.queue.head from SDK mutex.h, initialized before owner/count fields.
+func_02007a54	field:M	w4	waitQueueTail	Flattened OSMutex.queue.tail from SDK mutex.h, initialized before owner/count fields.
+func_02007a54	field:M	w8	ownerThread	SDK OSMutex.thread ownership field cleared during initialization and owned-mutex teardown.
+func_02007a54	field:M	wc	lockCount	SDK OSMutex.count recursion count cleared during initialization and teardown.
+func_02007a54	field:T	head	mutexQueueHead	OSThread.mutexQueue.head is used by SDK owned-mutex enqueue, unlink and drain operations.
+func_02007a54	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_02007a54	local	m	mutex	SDK mutex parameter/local or OSThread.mutex field; matched ownership/wait operations establish the role.
+func_02007a90	field:T	head	mutexQueueHead	OSThread.mutexQueue.head is used by SDK owned-mutex enqueue, unlink and drain operations.
+func_02007a90	field:T	tail	mutexQueueTail	OSThread.mutexQueue.tail is updated by SDK owned-mutex enqueue and unlink operations.
+func_02007a90	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_02007a90	param	m	mutex	SDK mutex parameter/local or OSThread.mutex field; matched ownership/wait operations establish the role.
+func_02007a90	local	tail	tailMutex	Previous tail of the thread owned-mutex queue, used as the new mutex predecessor.
+func_02007ab4	field:T	head	mutexQueueHead	OSThread.mutexQueue.head is used by SDK owned-mutex enqueue, unlink and drain operations.
+func_02007ab4	field:T	tail	mutexQueueTail	OSThread.mutexQueue.tail is updated by SDK owned-mutex enqueue and unlink operations.
+func_02007ab4	param	t	thread	SDK OSThread parameter/local participates in the verified thread lifecycle or owned-mutex operation.
+func_02007ab4	param	m	mutex	SDK mutex parameter/local or OSThread.mutex field; matched ownership/wait operations establish the role.
+func_02007ab4	local	next	nextMutex	Successor of the mutex being removed, used to repair its predecessor or queue tail.
+func_02007ab4	local	prev	prevMutex	Predecessor of the mutex being removed, used to repair its successor or queue head.
+func_020087a0	param	p	alarm	SDK OSAlarm parameter or macro argument used for alarm initialization, scheduling or cancellation.
+func_020087b0	field:A	fn	handler	SDK OSAlarm.handler callback checked for use, installed by OS_SetAlarm and cleared by cancellation.
+func_020087b0	field:A	fire_lo	fireLo	Low word of SDK OSAlarm.fire; the existing F macro accesses its 64-bit value without layout changes.
+func_020087b0	field:A	fire_hi	fireHi	High word of SDK OSAlarm.fire, adjacent to its low word in the existing representation.
+func_020087b0	field:A	per_lo	periodLo	Low word of SDK OSAlarm.period, used by existing P macro and cleared for one-shot/canceled alarms.
+func_020087b0	field:A	per_hi	periodHi	High word of SDK OSAlarm.period, cleared with its low word.
+func_020087b0	field:A	st_lo	startLo	Low word of SDK OSAlarm.start; existing S macro obtains the periodic start time.
+func_020087b0	field:A	st_hi	startHi	High word of SDK OSAlarm.start, adjacent to its low word in the existing representation.
+func_020087b0	macro:P:param	a	alarm	SDK OSAlarm parameter or macro argument used for alarm initialization, scheduling or cancellation.
+func_020087b0	macro:F:param	a	alarm	SDK OSAlarm parameter or macro argument used for alarm initialization, scheduling or cancellation.
+func_020087b0	macro:S:param	a	alarm	SDK OSAlarm parameter or macro argument used for alarm initialization, scheduling or cancellation.
+func_020087b0	param	a	alarm	SDK OSAlarm parameter or macro argument used for alarm initialization, scheduling or cancellation.
+func_020087b0	param	t	fireTick	SDK OSi_InsertAlarm fire deadline, replaced by the next aligned periodic deadline when necessary.
+func_020087b0	local	p	queuedAlarm	Alarm-list cursor; after reaching the end, the same existing variable holds the queue tail.
+func_020087b0	local	per	period	Periodic alarm interval read through existing P macro.
+func_020087b0	local	q	elapsedPeriods	Unsigned division counts periods already elapsed between the periodic start and current tick.
+func_020087b0	local	d	tickDifference	Signed difference between the incoming alarm fire tick and a queued alarm fire tick.
+func_020088dc	field:A	fn	handler	SDK OSAlarm.handler callback checked for use, installed by OS_SetAlarm and cleared by cancellation.
+func_020088dc	field:A	fire_lo	fireLo	Low word of SDK OSAlarm.fire; the existing F macro accesses its 64-bit value without layout changes.
+func_020088dc	field:A	fire_hi	fireHi	High word of SDK OSAlarm.fire, adjacent to its low word in the existing representation.
+func_020088dc	field:A	per_lo	periodLo	Low word of SDK OSAlarm.period, used by existing P macro and cleared for one-shot/canceled alarms.
+func_020088dc	field:A	per_hi	periodHi	High word of SDK OSAlarm.period, cleared with its low word.
+func_020088dc	field:A	st_lo	startLo	Low word of SDK OSAlarm.start; existing S macro obtains the periodic start time.
+func_020088dc	field:A	st_hi	startHi	High word of SDK OSAlarm.start, adjacent to its low word in the existing representation.
+func_020088dc	param	a	alarm	SDK OSAlarm parameter or macro argument used for alarm initialization, scheduling or cancellation.
+func_020088dc	param	t	delayTicks	SDK OS_SetAlarm relative tick delay added to OS_GetTick before queue insertion.
+func_020088dc	param	fn	handler	SDK OSAlarm.handler callback checked for use, installed by OS_SetAlarm and cleared by cancellation.
+func_020088dc	local	irq	savedInterrupts	Value returned by OS_DisableInterrupts and later supplied to OS_RestoreInterrupts.
+func_02008948	field:A	fn	handler	SDK OSAlarm.handler callback checked for use, installed by OS_SetAlarm and cleared by cancellation.
+func_02008948	field:A	fire_lo	fireLo	Low word of SDK OSAlarm.fire; the existing F macro accesses its 64-bit value without layout changes.
+func_02008948	field:A	fire_hi	fireHi	High word of SDK OSAlarm.fire, adjacent to its low word in the existing representation.
+func_02008948	field:A	per_lo	periodLo	Low word of SDK OSAlarm.period, used by existing P macro and cleared for one-shot/canceled alarms.
+func_02008948	field:A	per_hi	periodHi	High word of SDK OSAlarm.period, cleared with its low word.
+func_02008948	field:A	st_lo	startLo	Low word of SDK OSAlarm.start; existing S macro obtains the periodic start time.
+func_02008948	field:A	st_hi	startHi	High word of SDK OSAlarm.start, adjacent to its low word in the existing representation.
+func_02008948	param	a	alarm	SDK OSAlarm parameter or macro argument used for alarm initialization, scheduling or cancellation.
+func_02008948	local	irq	savedInterrupts	Value returned by OS_DisableInterrupts and later supplied to OS_RestoreInterrupts.
+func_02008948	local	n	nextAlarm	Successor of the canceled alarm, used for list repair and timer rearming.

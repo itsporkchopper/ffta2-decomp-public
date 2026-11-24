@@ -364,3 +364,235 @@ data	data_027e1328	gCurrentTransformMatrix	fix	Receives 0x40-byte matrix from 01
 func	func_ov015_021334c4	StaffRoll_CreateWindow	fix	Spawns staff-roll callback 02133164 with background/slide resource arguments and stores resulting window in global +0xc.
 func	func_ov015_0213350c	StaffRoll_IsWindowDone	fix	Polls stored staff-roll window completion and clears pointer when finished; StaffRoll_StateStep waits on it before audio teardown.
 data	data_0212b0a0	gMainSaveBlock	fix	The block is serialized as 0x3400 bytes by 0210d6f4 through 020898e8 and restored to the same address by 0210db3c.
+func	func_0205e9ac	UnitActor_SetPivot	fix	Actor+0x54/+0x55 alias render-instance+0x38/+0x39, used as the rotation pivot by0203f708.
+func	func_0205e9c0	UnitActor_SetRotation	fix	Actor+0x58 aliases render-instance rotation+0x3c consumed by0203f708, subject to special-unit exclusions.
+func	func_0205eaec	UnitActor_SetScale	fix	Actor+0x4c/+0x50 alias render-instance scaleX/scaleY+0x30/+0x34 passed to geometry scaling.
+func	func_02065d94		drop	Unit-type0x84 has a six-tile footprint but its type meaning is unproven; inspect UnitType data/name initialization and0205d368.
+func	func_02065fb4		drop	Derived unit-type category2 has a nine-tile footprint but category meaning is unproven; trace02065d80 and UnitType record+0x32.
+func	func_02059694	UnitActor_SetVisible	fix	Sets embedded render-instance flags bit0, which020400a0 requires before drawing its linked sprite instance.
+func	func_020304b8	Mem_SetAllocMode	fix	Sets gAllocMode used by the established category allocation routing and restored by Mem_ResetAllocMode.
+func	func_0204c8d8	TextObject_TranslateArray	fix	Translates x/y of text objects created by0204c124; window opening/closing applies it to choice text arrays.
+func	func_020566b0	Obj_EnableChoiceById	fix	Clears the disabled-choice bit;02050fd8 restores white text and02051d68 accepts confirmation.
+func	func_0204aa4c	Text_MakeControlCode	fix	Builds the marker byte parsed by Text_IsControlCode and Text_GetControlCode in encoded messages.
+func	func_0204a9a0	Text_GetControlArgument	fix	Returns the second byte of two-byte message controls used by02085318 to resolve embedded text and width changes.
+func	func_020496cc		drop	Waits for handle state0/2 but the handle entity remains unproven; classify02027de8 constructors before naming this wait.
+func	func_0201fa04	FileEntry_HasFreeSlot	fix	Scans the established96-entry archive-read table for free state0.
+func	func_0208b124	Map_GetCell	fix	Bounds-checks width/height and indexes the twelve-byte tile records used by map cell queries02090250/02090298.
+func	func_0207b980		drop	Returns the outer result-list head but owner meaning remains unproven; trace0207a444 and0207bbfc before naming it.
+func	func_0205395c	Obj_IsCurrentById	fix	Returns the current flag managed together with the object-manager current pointer by020538e0/02053924.
+func	func_0201f558	Scene_SetSubmode	fix	Sets the secondary scene selector combined with scene2 by02100f10 and exposed by Scene_GetSubmode.
+func	func_0201f384	Scene_RegisterTask	fix	Registers task callback and stack size in the scene table consumed by0201f1f4.
+func	func_0208fd7c	Map_SetLayerColorMode	fix	Selects direct RGB versus intensity-multiplied layer color in0208c688 and forwards the auxiliary layer mode.
+func	func_0208fea4	Map_SetLayerColorIntensity	fix	Sets the fourth color channel multiplied into RGB by020d7034, including auxiliary map layers.
+func	func_02089508		drop	Global event-mode enum is used by battle scripts but its state-domain is unproven; trace0209d348 and0209f178 mode producers.
+func	func_020894f8		drop	Stores the same unclassified event-mode enum; trace0209d348 state restoration and mode-specific battle tasks.
+func	func_02029ee4	Curve_EvaluateAttachedPosition	fix	Wrapper evaluates a vector curve then applies map, viewport, unit or cached-transform positional attachment in02029ef0.
+func	func_020490e8	File_ReadAllocated	fix	Opens archive file, gets size, allocates via a chosen heap callback, starts read, yields until done and closes it.
+func	func_0201fce4	FileEntry_OpenPacked	fix	Allocates a file entry from adjacent six-byte pack directory records, resolving packed offset and decoded size.
+func	func_0201fea8	FileEntry_Enqueue	fix	Inserts the file-entry index into the high/normal-priority portions of the archive-read queue.
+func	func_02083470	GraphicsTransferQueue_Submit	fix	Submits source/destination/size and ownership to a chosen transfer ring, or executes immediately through the graphics callback table.
+func	func_020836e8	GraphicsTransferQueue_ContainsTransfer	fix	Searches both graphics-copy rings for matching source/destination address pairs.
+data	data_0212e4a4	gGraphicsTransferState	fix	Global contains transfer-manager pointer plus immediate-mode flag, not merely a bare queue pointer.
+func	func_02029dd8		drop	Resolves unit slots used by positional attachments but source/target-list role remains unproven; trace02029d7c/02029ef0 and list writers.
+func	func_0207b990		drop	Returns next on the unclassified outer result list; trace0207a444/0207bbfc and owner-head0207b980.
+func	func_0206e718	UnitActor_SetVisibleByUnit	fix	Finds the unit actor and toggles embedded render-instance bit0 through the proven visibility setter02059694.
+func	func_0205d570	UnitActor_FindUnitAtTile	fix	Forwards manager/x/y to0205d4f8, which searches actor unit footprints at the requested tile and returns that unit.
+func	func_0204ea48	Obj_SetUpdateEnabled	fix	Sets bit1 required by0204fa24/02050fd8 before progressing object state or input handling.
+func	func_0204ea60	Obj_SetDrawEnabled	fix	Sets bit2 tested by0204e4ac before issuing the object background draw commands.
+func	func_0204c884	TextObject_DestroyById	fix	Finds a text object built by0204c124, releases its resources/string buffer and unlinks/frees it through0204bdac.
+func	func_0206e078	UnitActor_GetWorldPositionByUnit	fix	Returns actor world x/height/z at0x30/0x32/0x34 via0205da24, as consumed by movement02096f28.
+func	func_0206d858	UnitActor_SetAlphaByUnit	fix	Looks up the unit actor and invokes the render-proven UnitActor_SetAlpha setter.
+func	func_02065d80		drop	UnitType byte+0x32 drives footprint/render categories but category meaning is unproven; trace record initialization and0205d368 branches.
+func	func_0205d9b0	UnitActor_GetEffectiveTilePosition	fix	Reads world x/z from a saved render-instance override when present, otherwise the current actor, then divides by32.
+func	func_0205d83c	UnitActor_GetBattleSlotPosition	fix	Reads grid coordinates from the reciprocal battle-slot record for the actor unit.
+func	func_0206dd80	Battle_GetCameraMoveState	fix	Returns camera-move state set by0206ddd4 and cleared when camera interpolation02043738 finishes in02057614.
+func	func_0201f698		drop	Byte has only initialization and setter references in matched sources; inspect relocation aliases before assigning any filesystem mode meaning.
+func	func_02026e88		drop	Resets several unclassified graphical-runtime subsystems; classify handle/resource ownership via0202754c and0202802c before naming it.
+func	func_0201ddf8	Task_SetPostCallback	fix	Sets task+0x48 callback invoked by Task_RunAll after resuming a stack task.
+func	func_02086658	Oam_PackShapeAndSize	fix	Packs OBJ shape into attribute0 bits14..15 and size into attribute1 bits14..15, consumed by sub-engine OAM uploads.
+func	func_0208333c	SaveData_GetSecondaryBlock	fix	Returns the companion0x1600 block serialized and restored alongside the main0x3400 save block; broader contents remain unclassified.
+func	func_0206dc30	Battle_ClearArrowCardInstances	fix	Clears instance count for the renderer whose loader selects battle/arrow_card/card.bin or arrowNN.bin resources.
+func	func_020670a8		drop	Battle-slot byte+0x3f bit4 is marked during result application but exact meaning is unproven; trace its readers and0207af50.
+func	func_0205967c		drop	Actor bit0x4000 tracks a hidden/fade-related condition but exact role is unproven; trace0205b930 and0207c7a0 restoration paths.
+func	func_02047790	UnitSelection_WaitUntilIdle	fix	Yields until the unit-selection UI state is0/1;020ad488 and020ac1bc use other states for selection transitions.
+func	func_0206e4c4	UnitActor_QueueFadeByUnit	fix	Queues task command6 selecting the proven actor fade-in/fade-out routines0205b848/0205b74c plus a queue barrier.
+func	func_0206df28	UnitActor_GetEffectiveRenderPositionByUnit	fix	Copies the saved override render-instance position when present, otherwise actor render position, via0205d96c.
+func	func_020709b0	BattleResult_GetOutcomeFlags	fix	Aggregates per-target result flags, signed changes and status arrays, returning zero when the +4 field aggregate is zero.
+func	func_02020e98	AudioStream_GetVolumePercent	fix	Converts the fixed-point volume that02020d9c applies to streamed audio channels through the SND command queue.
+func	func_02052fbc	Obj_SetChoiceIndicatorsVisible	fix	Controls the flag that525e8 tests before drawing choice cursor/selection and scrolling indicators.
+func	func_0203f438	SpriteAnim_SetFrame	fix	Sets frame index/counters through0203f350 for the current direction and retries direction0 when unavailable.
+func	func_0201ffa4	FileEntry_ReadBlocking	fix	Queues the archive read then yields the current task until FileEntry_IsDone reports completion.
+func	func_02030338	Mem_AllocTailByCategory	fix	Uses category routing with tail direction for ordinary heaps and the alternate tail allocator for mode1 resource heaps.
+func	func_0204ac60	Text_Concat	fix	Copies two encoded-message strings into one destination, preserving two-byte controls and writing one final terminator.
+func	func_0204b328	Text_GetNextSegment	fix	Returns bytes following control0 unless stopped by control1 or null, preserving control argument bytes while scanning.
+func	func_02070478	BattleCalc_CallFunction	fix	Binds one of five battle/calc script buffers, pushes typed arguments and invokes a bytecode function by id.
+func	func_02070174	BattleCalc_Release	fix	Decrements references and frees the five battle/calc script buffers and VM context when the last reference is released.
+func	func_02053a58	Obj_GetChoiceIndexById	fix	Returns the active selection index used by text-window and list-window input handlers.
+func	func_02053aa8	Obj_GetSelectedItemById	fix	Uses the current list-window selection to return its u16 item value.
+func	func_02053ae0	Obj_FindItemIndexById	fix	Searches the list-window item-value array and returns the matching choice index.
+func	func_020290b4		drop	Compound-key lookup is clear but graphical-runtime node domain is unproven; trace node constructors and binary resource at node+0xe0.
+func	func_02054da8	Obj_CreateMessageWindow	fix	Creates a text-window object from the decoded Msg_CopyRecord descriptor and initializes its message/layout flags.
+func	func_020bca94	BattleSlot_GetArray	fix	Returns the base used by 020b5874 and 020b546c to traverse the eighteen battle-slot records.
+func	func_020bca88	Battle_GetUnitTable	fix	Returns the eighteen-pointer live unit table searched by tile coordinates in 0205d6ec and maintained by 020b8c0c/020b8c48.
+func	func_020a0c74		drop	The saved word contains flags used by rendering and selection but their complete option domain needs its UI setters traced from 020a0c28 and 02108524.
+func	func_020bd280	UnitRoster_GetArray	fix	Returns the saved roster base iterated as twenty-four 0x11c-byte unit records by 020bb110 and 020bc078.
+func	func_020e501c	ResourceLoad_Start	fix	Delegates to 020e4b98 which creates the resource-loading UI task or completes its callback immediately when resources are already present.
+func	func_020e0bfc	UiTextPanel_SetNormalBrightnessById	fix	Finds the text panel and clears or sets the child dimming bit which the drawing loop uses to halve brightness.
+func	func_020b27c4	UiObj_SetDrawPriority	fix	Stores the priority used by 020b249c and 020b1a94 to order children and root UI objects, marking the corresponding list dirty.
+func	func_020b3790	UiList_SetItemDrawCallback	fix	Sets the callback invoked by 020b3208 for each visible list cell before drawing its element contents.
+func	func_020b3968	UiList_GetVisibleRowCount	fix	Returns the visible row count used by 020b38ec to size list height and by 0210b8fc to clamp scrolling.
+func	func_020d3a5c		drop	This reads a saved field distinct from the queue count at plus seven; establish its progression meaning through setter 020d3a6c and unlock checks before naming it.
+func	func_020d3a80	EventScript_Enqueue	fix	Appends a script index to the queue that 02091074 executes through 020991d4 and then removes from the front.
+func	func_020d0fe0	BattleEffect_FindActorPaletteRecord	fix	Finds the per-actor palette record used by 020d1e80 to animate palettes and by 020d29d4 to restore them.
+func	func_020a2d04	UiTexture_Release	fix	Releases a cached DST texture through 020a35a0, cancelling its pending resource job and freeing associated allocations.
+func	func_020a37dc	UiTexture_GetPaletteAddress	fix	Returns a palette slot address subsequently written to the texture palette hardware register by 020b0734 and 020a42d0.
+func	func_020adbe4		drop	The field is a multi-state value whose subsystem is unproved; trace its state machine in 020a88d8 and initialization in 020a6ad0.
+func	func_020a4850	UiLayout_Load	fix	Builds the default layout-load request for 020a477c, which formats the literal menu/dsl_bin language-dependent path.
+func	func_020b039c	UiText_Clear	fix	Forwards to 020aff20 which releases the text rendering allocation and clears its string and rendering state.
+func	func_020fad98	BattleMapObject_GetTileData	fix	Returns the linked map-object record containing packed tile coordinates and flags used by 020fae00 and 020fa81c.
+func	func_020f94f8	DualScreen3D_SwapOnVBlank	fix	Alternates display routing, VRAM capture banks and frame parity while the geometry engine is idle during the display swap interval.
+func	func_020f97d8	DualScreen3D_IsEnabled	keep	Returns the exact flag gating alternating screen capture and the corresponding projection adjustment.
+data	data_02131bb8	gDualScreen3D	keep	The state drives alternating display capture, screen-routing mode, frame parity and dual-screen projection selection.
+func	func_020a082c	Scene3D_SetupProjection	keep	Configures orthographic projection and view transforms by scene, accounting for dual-screen frame parity.
+func	func_020d602c	Scene3D_DrawScreenLayers	fix	Draws the enabled gradient and textured screen layers through 020d52e0 and 020d4be0 using the map viewport state.
+func	func_020d6d4c	Fog_UpdateParameters	fix	Updates interpolated fog color and alpha, density table and fog-enable settings on the map layers and battle actors.
+data	data_02131178	gHitRectRegistry	fix	The registered rectangle-set pointers are scanned by 020ca90c to reject points overlapped by other enabled sets.
+data	data_02131644	gUiWindows	fix	Stores UI object handles for several windows including the message-panel pool at plus 0x14, rather than only that pool.
+func	func_020e0cf0	UiTextPanel_GetStateById	fix	Finds the named message-text panel and returns its show, active or hide lifecycle state through 020deaac.
+func	func_020e113c	HelpWindow_IsCreated	fix	Tests whether the message or item-help window handle assigned by 020e1494 is present.
+func	func_020e11c4	HelpWindow_GetState	fix	Returns the state of the global message or item-help window created from 020e1494.
+func	func_020e115c	HelpWindow_IsClosed	fix	Returns true when the help window handle is absent and its replacement or update task is idle.
+func	func_020e1190	HelpWindow_IsReady	fix	Requires an existing help window in fully-open state three, established by 0204fa24, with no replacement operation pending.
+func	func_020e10c8	HelpWindow_RequestClose	fix	Requests asynchronous closure of the current help window and cancels its pending replacement task and payload.
+func	func_020a4e88	UiColor_Get	fix	Returns the indexed BGR555 color used for UI text and image vertices, including the hardware color writes in 020b0734.
+func	func_020c37a8		drop	The compound unit predicate combines record flags and three indexed unit bits whose common gameplay meaning is unproved; inspect its target-confirmation and AI callers.
+func	func_021022bc	MenuGraphics_FinishTilemapLoad	fix	Completes the four-word-header resource load whose payload 0210241c uploads through the GXS_LoadBG screen-map APIs.
+func	func_02094160	Unit_ResolveSelector	fix	Resolves encoded unit selectors through battle-slot, special-selector and current-unit getters, each returning a unit record.
+func	func_020a0798		drop	The stored mode toggles a map flag but its full mode semantics are unproved; trace 020a0788 consumers and 020904b4 map-flag readers.
+func	func_020afc78	UiNumber_SetValue	fix	Formats the value into child image digits through 020b0c0c, using the layout digit count and padding flag.
+func	func_02091a9c	Text_SetPrimaryArgument	fix	Sets the primary dynamic-text argument consumed by 020fa2ac for unit, item, ability and message substitutions.
+func	func_020e0efc	UiTextPanel_SetGroupOffset	fix	Stores the coordinate pair that 020de63c adds to the message-panel layout position for its selected group.
+func	func_020a2ae8	Sound_PlayMenuEffect	fix	Plays an effect through the handle loaded from literal sound/common/menu_common.sdat by 020a2918.
+func	func_020a2b0c	Sound_PlayBattleEffect	fix	Plays an effect through the handle loaded from literal sound/common/battle_common.sdat by 020a2918.
+func	func_020b02dc	UiText_SetString	fix	Stores the text pointer, sizes its rendering allocation by decoded character count and redraws through 0204d4f8.
+func	func_020b020c	UiText_SetMessage	fix	Resolves the message ID through Msg_GetString and applies the same text allocation and redraw path as UiText_SetString.
+func	func_02006c34	OSi_GetUnusedThreadId	keep	No-argument monotonic thread-ID allocation is consumed by the verified six-argument thread creator.
+func	func_02006cf8	OSi_RemoveSpecifiedLinkFromQueue	keep	Queue/thread helper finds the specified thread and updates both links and queue endpoints.
+func	func_02006d4c	OSi_RemoveMutexLinkFromQueue	keep	One mutex-queue argument pops its head, repairs previous pointer and clears tail when empty.
+func	func_02006d7c	OSi_InsertThreadToList	keep	One thread argument is inserted into the global list sorted by priority.
+func	func_02006ddc	OSi_RemoveThreadFromList	keep	One thread argument is unlinked from the global singly linked thread list.
+func	func_02006eec	OS_InitThread	keep	No-argument initialization establishes launcher/current thread, stack sentinels and the ready idle thread.
+func	func_02007034	OS_CreateThread	keep	Thread/function/argument/stack/size/priority parameters initialize context, stack sentinels, links and destructor.
+func	func_02007130	OS_ExitThread	keep	No-argument exit disables interrupts then exits the current thread with null destructor argument.
+func	func_02007150	OSi_ExitThread_ArgSpecified	keep	Thread/argument helper switches to the destructor stack when configured, otherwise invokes thread exit directly.
+func	func_020071ac	OSi_ExitThread	keep	One destructor argument is delivered to the current thread destructor before final destruction.
+func	func_020071e4	OSi_ExitThread_Destroy	keep	Current-thread teardown unlocks mutexes, unlinks queues, marks terminated, wakes joiners and reschedules.
+func	func_02007240	OS_DestroyThread	keep	One thread argument tears down mutexes, sleep alarm and queues before marking terminated and rescheduling.
+func	func_020072bc	OSi_CancelThreadAlarmForSleep	keep	ROM assembly loads thread+0xb0 as the argument of alarm cancellation when nonzero.
+func	func_020073b4	OS_SelectThread	keep	No-argument selection returns the first global thread whose state is ready.
+func	func_020073f8	OS_SetThreadStackWarningOffset	keep	Thread/offset helper stores warning offset and writes SDK warning sentinel at stackTop+offset.
+func	func_02007414	OS_SetThreadPriority	keep	Thread/priority helper rejects missing or idle threads, reorders changed priorities and reschedules.
+func	func_020074bc	OS_Sleep	keep	Milliseconds argument becomes tick duration for a local alarm that suspends and later wakes the current thread.
+func	func_02007564	OSi_SleepAlarmCallback	keep	Thread-pointer-pointer callback clears the waiting pointer and sleep-alarm field before waking the thread.
+func	func_02007584	OS_SetSwitchThreadCallback	keep	One callback argument replaces the thread-switch callback under IRQ exclusion and returns the previous callback.
+func	func_020075ac	OSi_IdleThreadProc	keep	Thread-entry callback enables interrupts and loops forever on OS_Halt; OS_InitThread supplies it as idle entry.
+func	func_020075bc	OS_DisableScheduler	keep	No-argument helper increments the scheduler-disable nesting count under IRQ exclusion and returns its prior value.
+func	func_020075f0	OS_EnableScheduler	keep	No-argument helper decrements a nonzero scheduler-disable nesting count and returns its prior value.
+func	func_02007624	OS_SetThreadDestructor	keep	Thread/destructor arguments store the destructor at the field consumed by OSi_ExitThread.
+func	func_02007760	OS_InitMessageQueue	keep	Queue/buffer/count parameters clear sender and receiver wait queues and initialize ring-buffer state.
+func	func_0200781c	OS_ReceiveMessage	keep	Queue/output/flags parameters optionally block, remove the first ring-buffer message and wake senders.
+func	func_020078c0	OS_JamMessage	keep	Queue/message/flags parameters optionally block and prepend a message by decrementing the ring-buffer first index.
+func	func_0200795c	OS_InitMutex	keep	One mutex argument clears its thread wait queue, owner and recursion count.
+func	func_02007a54	OSi_UnlockAllMutex	keep	One thread argument drains its owned-mutex queue, clears ownership/count and wakes each mutex queue.
+func	func_02007a90	OSi_EnqueueTail	keep	Thread/mutex arguments append the mutex to that thread owned-mutex list, updating both endpoints.
+func	func_02007ab4	OSi_DequeueItem	keep	Thread/mutex arguments remove the mutex from that thread owned-mutex list, updating both endpoints.
+func	func_02008760	OS_InitAlarm	keep	No-argument initializer reserves timer 1, clears the alarm queue once and disables its IRQ.
+func	func_020087a0	OS_CreateAlarm	keep	One alarm argument clears its handler and tag fields, matching SDK os_alarm.c.
+func	func_020087b0	OSi_InsertAlarm	keep	Alarm/fire-tick arguments compute the next periodic deadline and insert in sorted order, rearming timer for a new head.
+func	func_020088dc	OS_SetAlarm	keep	Alarm/tick-delay/handler/argument parameters install a one-shot alarm at OS_GetTick plus delay.
+func	func_02008948	OS_CancelAlarm	keep	One alarm argument is removed from the queue, with head timer rearming and handler/period clearing.
+func	func_02009e18	SND_CommandInit	keep	No-argument initializer links all 256 command packets, initializes tags/shared work and submits the shared-work command.
+func	func_0200a360	SND_CountFreeCommand	keep	No-argument helper counts nodes on the free command list under IRQ exclusion.
+func	func_0200a39c	SND_CountReservedCommand	keep	No-argument helper counts nodes on the reserved command list under IRQ exclusion.
+func	func_0200a3d8	SND_CountWaitingCommand	keep	No-argument helper returns the 256-packet capacity minus free and reserved packet counts.
+func	func_0200a418	SndCommand_InitPxi	fix	No-argument sound helper registers the tag-7 callback and waits for ARM7 readiness when command support is available.
+func	func_0200a4a0	SndCommand_AllocFreePacket	fix	No-argument helper removes the free-list head under IRQ exclusion and clears its tail when exhausted.
+func	func_0200a4e8	SndCommand_IsAvailable	fix	No-argument support probe returns true outside emulation or tests the SDK emulator command-support register.
+func	func_0200beec	FS_InitArchive	keep	Clears the entire archive record and initializes its synchronous/status wait queues.
+func	func_0200bf18	FS_FindArchive	keep	Name/length parameters pack a case-folded archive name and search the registered archive list under IRQ exclusion.
+func	func_0200bf58	FS_RegisterArchiveName	keep	Archive/name/length arguments reject duplicates, append archive registration and initialize the first current directory.
+func	func_0200c00c	FS_LoadArchive	keep	Archive/base/FAT/FAT-size/FNT/FNT-size/read/write arguments set archive tables and callbacks and mark it loaded.
+func	func_0200c07c	FS_SetArchiveProc	keep	Archive/callback/flags arguments set the command hook, clearing callback or flags when either is absent.
+func	func_0200c09c	FS_NotifyArchiveAsyncEnd	keep	Archive/result arguments complete the active command and continue async work or wake synchronous waiters.
+func	func_0200c120	FS_Init	keep	One default-DMA argument initializes the filesystem once through the ROM archive initializer.
+func	func_0200c170	FSi_FindPath	keep	File/path/file-ID-output/directory-output arguments resolve archive prefixes/current directory and dispatch FINDPATH.
+func	func_0200c370	FS_OpenFileDirect	keep	File/archive/top/bottom/file-index arguments issue OPENFILEDIRECT then mark the handle as a file.
+func	func_0200c4ac	FS_WaitAsync	keep	One file argument waits for command completion or takes synchronous ownership, then returns command success.
+func	func_02000c78	MTX_Identity22_	keep	One destination argument receives fixed-point diagonal 0x1000 and zero off-diagonal entries; exact SDK assembly.
+func	func_02000c9c	MTX_Concat22	keep	Left/right/output matrix arguments multiply 2x2 fixed-point matrices with temporary output when aliasing the right input.
+func	func_02000d4c	MTX_Identity33_	keep	One destination argument receives three fixed-point unit diagonal entries and six zero entries; exact SDK assembly.
+func	func_02000d70	MTX_Copy33To44_	keep	Source/destination arguments expand three matrix rows with zero fourth components and append homogeneous unit row; exact SDK assembly.
+func	func_02000e98	MTX_RotAxis33	keep	Destination/axis/sine/cosine arguments construct the SDK fixed-point arbitrary-axis rotation matrix.
+func	func_02000ff0	MTX_Inverse33	keep	Source/destination arguments compute fixed-point cofactors, reject zero determinant and return the inverse with alias protection.
+func	func_020012e0	MTX_Concat33	keep	Left/right/output matrix arguments compute fixed-point 3x3 multiplication with right-input alias protection.
+func	func_02002da0	VEC_CrossProduct	keep	Vector/vector/output arguments compute all three rounded fixed-point cross-product components before storing them.
+data	data_0211c078	gUnitCgRomIndexPath	keep	FileEntry_Open -> size/allocation -> blocking read into data_02128f94.b; verified bytes 'char/rom/rom_idx/UnitCg.rom_idx'.
+data	data_0211c098	gUnitSstRomIndexPath	keep	FileEntry_Open -> size/allocation -> blocking read into data_02128f94.c; verified bytes 'char/rom/rom_idx/UnitSst.rom_idx'.
+data	data_0211c0bc	gNaUnitAnimTablePath	keep	FileEntry_Open -> FileEntry_GetSize -> FileEntry_StartRead into callback-allocated buffer; verified bytes 'char/NaUnitAnimTable.bin'.
+data	data_0211c9b4	gFontUseMojiTablePath	keep	FileEntry_Open -> blocking read into font state +0xc; verified bytes 'menu/font/UseMoji_table.bin'.
+data	data_0211c9d0	gFontUseMojiImagePath	keep	FileEntry_Open -> blocking read into font state +0x1c; reads its first halfword; verified bytes 'menu/font/UseMoji_image.bin'.
+data	data_0211c9ec	gFontWidthTablePath	keep	FileEntry_Open -> blocking read into font state +4; verified bytes 'menu/font/FontWidthTable.bin'.
+data	data_0211ca0c	gFontPalettePath	keep	FileEntry_Open -> blocking read; first byte counts palettes; copies count*32 palette bytes into two buffers; verified bytes 'menu/font/fontpalette.bin'.
+data	data_0211ca28	gMsgRomIndexPathFmt	keep	OS_SPrintf substitutes current language index; FileEntry_Open -> blocking read into font/message state +0x28; verified bytes 'system/rom/JD_message_rom_%d.idx'.
+data	data_0211ca6c	gMsgGroupPakPathFmt	keep	OS_SPrintf substitutes language index; func_0201fce4 opens group entry from loaded message index, followed by blocking read; verified bytes 'system/rom/JD_message_%d.pak'.
+data	data_0211cc14	gMapCtrlAsyncPath	keep	case 0 passes path to func_0208acf4, which opens file and starts asynchronous read; verified bytes 'map/rom/MapCtrl.bin'.
+data	data_0211cc28	gMapDataIndexAsyncPath	keep	case 3 passes index path to func_0208acf4 -> FileEntry_Open/FileEntry_StartRead; verified bytes 'map/rom/MapData.idx'.
+data	data_0211cc3c	gMapTextureIndexAsyncPath	keep	case 3 passes index path to func_0208acf4 -> FileEntry_Open/FileEntry_StartRead; verified bytes 'map/rom/TexData.idx'.
+data	data_0211cc50	gMapPaletteIndexAsyncPath	keep	case 3 passes index path to func_0208acf4 -> FileEntry_Open/FileEntry_StartRead; verified bytes 'map/rom/PlttData.idx'.
+data	data_0211cc7c	gMapDataArchivePath	keep	case 5 passes archive path plus loaded MapData index and selected map ID to func_0208adfc -> func_0201fce4/FileEntry_StartRead; verified bytes 'map/rom/MapData.dat'.
+data	data_0211ccb8	gMapTextureDataArchivePath	keep	case 6 flag-clear branch passes texture archive path plus loaded TexData index to func_0208adfc -> func_0201fce4/FileEntry_StartRead; verified bytes 'map/rom/TexData.dat'.
+data	data_0211cce0	gMapPaletteDataArchivePath	keep	case 7 passes palette archive path plus loaded PlttData index to func_0208adfc -> func_0201fce4/FileEntry_StartRead; verified bytes 'map/rom/PlttData.dat'.
+data	data_0211ccf8	gMapCtrlSyncPath	keep	passes path to func_0208aca4 -> FileEntry_Open/size/allocation/blocking read; stores same MapCtrl pointer used by async loader; verified bytes 'map/rom/MapCtrl.bin'.
+data	data_0211cd0c	gMapDataIndexSyncPath	keep	func_0208aca4 loads whole file synchronously into same MapData index used by archive-entry loader; verified bytes 'map/rom/MapData.idx'.
+data	data_0211cd20	gMapTextureIndexSyncPath	keep	func_0208aca4 loads whole file synchronously into same TexData index used by archive-entry loader; verified bytes 'map/rom/TexData.idx'.
+data	data_0211cd34	gMapPaletteIndexSyncPath	keep	func_0208aca4 loads whole file synchronously into same PlttData index used by archive-entry loader; verified bytes 'map/rom/PlttData.idx'.
+data	data_0211cd4c	gEventAllRomIndexPath	keep	func_020a3f8c opens/reads index into data_0212ef24[0], used by func_02093964 to open ev_all.pak entries; verified bytes 'event/rom/ev_all_rom.idx'.
+data	data_0211cd68	gEventMessageIndexInitPathFmt	keep	formats language index then func_020a3f8c opens/reads index into data_0212ef24[1] during five-index initialization; verified bytes 'event/rom/ev_msg%d_rom.idx'.
+data	data_0211cd84	gBtScrAllRomIndexPath	keep	func_020a3f8c opens/reads index into data_0212ef24[2], used by func_02093964 for btscr_all.pak entries; verified bytes 'event/rom/btscr_all_rom.idx'.
+data	data_0211cda0	gEventMidiRomIndexPath	keep	func_020a3f8c opens/reads event_midi index into data_0212ef24[3]; verified bytes 'sound/event/event_midi_rom.idx'.
+data	data_0211cdc0	gEventSeRomIndexPath	keep	func_020a3f8c opens/reads event_se index into data_0212ef24[4]; verified bytes 'sound/event/event_se_rom.idx'.
+data	data_0211cde0	gEventMessageIndexReloadPathFmt	keep	frees existing data_0212ef24[1], formats current language index then synchronously reloads that message index; verified bytes 'event/rom/ev_msg%d_rom.idx'.
+data	data_0211cdfc	gEventMessagePakPathFmt	keep	formats language index, opens selected entry with data_0212ef24[1] through func_0201fce4, then reads message data; verified bytes 'event/rom/ev_msg%d.pak'.
+data	data_0211ce14	gEventAllPakPath	keep	func_0201fce4 opens selected ev_all archive entry using data_0212ef24[0]; blocking read follows; verified bytes 'event/rom/ev_all.pak'.
+data	data_0211ce2c	gBtScrAllPakPath	keep	func_0201fce4 opens optional btscr_all archive entry using data_0212ef24[2]; blocking read follows; verified bytes 'event/rom/btscr_all.pak'.
+data	data_0211ce44	gBgmStreamPathFmt	keep	formats stream number; func_02020b68 opens resulting path with FS_OpenFile and configures sound channels/timer; verified bytes 'strm/bgm%02d.bin'.
+data	data_0211ce58	gEventMidiPakPath	keep	func_0204222c uses current event MIDI index plus path to open archive entry through func_0201fce4; verified bytes 'sound/event/event_midi.pak'.
+data	data_0211ced8	gEventSePakPath	keep	func_0204222c uses current event SE index plus path to open selected archive entry through func_0201fce4; verified bytes 'sound/event/event_se.pak'.
+data	data_0211d08c	gSoundCommonSdatPathFmt	keep	formats supplied sound bank name; func_020424ec/func_020421f4 -> FileEntry_Open; verified bytes 'sound/common/%s.sdat'.
+data	data_0211d0d8	gUiTextureSizeLocalizedPathFmt	keep	localized branch formats language directory and texture name, then FileEntry_Open/GetSize/Close; verified bytes 'menu/dst_bin/%s/%s_dst.bin'.
+data	data_0211d0f4	gUiTextureSizeSharedPathFmt	keep	shared branch formats texture name, then FileEntry_Open/GetSize/Close; verified bytes 'menu/dst_bin/%s_dst.bin'.
+data	data_0211d10c	gUiTextureLoadLocalizedPathFmt	keep	localized branch formats language directory/name then func_020a3ce8 -> func_020a3f8c -> FileEntry_OpenAndRead; verified bytes 'menu/dst_bin/%s/%s_dst.bin'.
+data	data_0211d128	gUiTextureLoadSharedPathFmt	keep	shared branch formats texture name then func_020a3ce8 -> func_020a3f8c -> FileEntry_OpenAndRead; verified bytes 'menu/dst_bin/%s_dst.bin'.
+data	data_0211d140	gMenuDslLocalizedPathFmt	keep	formats language directory and resource name; func_020a3ce8 -> func_020a3f8c -> FileEntry_OpenAndRead; verified bytes 'menu/dsl_bin/%s/%s_dsl.bin'.
+data	data_0211d15c	gFaceRomIndexPath	keep	func_020a3f8c opens/reads face index into data_0212f27c+0xc, consumed by face archive loader; verified bytes 'menu/face_rom/face_rom.idx'.
+data	data_0211d178	gFaceTextureLoadNameFmt	keep	formats face number into texture name passed to func_020a2c7c; corresponding face.pak entry is loaded by func_020a3d14; verified bytes 'face%03d'.
+data	data_0211d184	gFacePakPath	keep	func_020a3d14 -> func_020a4004 -> func_0201fce4 opens face archive entry using loaded face index; verified bytes 'menu/face_rom/face.pak'.
+data	data_0211d19c	gFaceTextureFindNameFmt	keep	formats resolved face number into name passed to UiTexture_FindByName; verified bytes 'face%03d'.
+data	data_0211d1a8	gMenuColorPath	keep	func_020a3f8c opens/reads menu color resource; size is used to derive halfword count; verified bytes 'menu/dst_bin/menu_color.bin'.
+data	data_0211d1c4	gItemIconBhd00Path	keep	func_020a3f8c opens/reads itemicon00.bhd into data_0212f27c+0x14; verified bytes 'menu/icon_rom/itemicon00.bhd'.
+data	data_0211d1e4	gItemIconBhd01Path	keep	func_020a3f8c opens/reads itemicon01.bhd into data_0212f27c+0x18; verified bytes 'menu/icon_rom/itemicon01.bhd'.
+data	data_0211d204	gItemIconBhd02Path	keep	func_020a3f8c opens/reads itemicon02.bhd into data_0212f27c+0x1c; verified bytes 'menu/icon_rom/itemicon02.bhd'.
+data	data_0211d224	gItemIconPakAllocPathFmt	keep	formats icon archive index; func_020a3f8c allocates/reads archive and stores returned file entry plus its data buffer; verified bytes 'menu/icon_rom/itemicon%02d.pak'.
+data	data_0211d244	gItemIconPakReadPathFmt	keep	formats icon archive index; FileEntry_Open/FileEntry_StartRead loads archive into caller-provided buffer; verified bytes 'menu/icon_rom/itemicon%02d.pak'.
+data	data_0211d264	gItemIconPakReadOnePathFmt	keep	formats icon archive index; FileEntry_Open then func_0201ff84 reads selected 0x80-byte icon region; verified bytes 'menu/icon_rom/itemicon%02d.pak'.
+data	data_0211d284	gItemIconPalettePath	keep	func_020a3f8c opens/reads itemicon.plt and records file entry/data buffer; verified bytes 'menu/icon_rom/itemicon.plt'.
+data	data_0211d30c	gAtlPakPath	keep	func_0201fce4 opens indexed atl.pak entry using preloaded atl_rom index then FileEntry_StartRead; verified bytes 'menu/atl_rom/atl.pak'.
+data	data_0211d324	gMenuSubResPosLoadPathFmt	keep	formats current language directory; FileEntry_Open/GetSize/allocation/StartRead stores whole SubResPos resource; verified bytes 'menu/nc_rom/%s/SubResPos.bin'.
+data	data_0211d344	gAtlRomIndexPath	keep	FileEntry_Open/GetSize/allocation/blocking read stores index used by atl.pak loader; verified bytes 'menu/atl_rom/atl_rom.idx'.
+data	data_0211d4ec	gSystemDataPakPath	keep	func_020a4004 -> func_0201fce4 opens numbered system table from sysdata.pak with loaded index; verified bytes 'system/rom/sysdata.pak'.
+data	data_0211d504	gSystemDataRomIndexPath	keep	func_020a3f8c synchronously loads sysdata_rom.idx before initial SystemData_LoadTable calls; verified bytes 'system/rom/sysdata_rom.idx'.
+data	data_0211d520	gEntryDataRomIndexPath	keep	func_020a3f8c synchronously loads entrydata_rom.idx used to select two entrydata.pak members; verified bytes 'system/rom/entrydata_rom.idx'.
+data	data_0211d540	gEntryDataPakPath	keep	func_020a4004 -> func_0201fce4 reads two indexed members using loaded entrydata index; verified bytes 'system/rom/entrydata.pak'.
+data	data_0211e6fc	gMenuNcRomIndexPathFmt	keep	formats language directory, opens index and starts read; waits until complete before closing; verified bytes 'menu/nc_rom/%s/nc_rom.idx'.
+data	data_0211e71c	gMenuNcPakPathFmt	keep	formats language directory, opens selected archive entry using loaded NC index through func_0201fce4 and starts read; verified bytes 'menu/nc_rom/%s/nc.pak'.
+data	data_0211e734	gMenuSubResPosCopyPathFmt	keep	formats language directory, opens/reads SubResPos, waits, decodes four lengths and copies selected section; verified bytes 'menu/nc_rom/%s/SubResPos.bin'.
