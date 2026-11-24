@@ -1,0 +1,30 @@
+{
+  "status": "EXACT_FIRST4_TUPLES_UNCHANGED",
+  "approved_UI41_reviewed_inputs": [
+    {
+      "path": "ui_locals_01_UI41_review_receipt/ui_extra_01_independent_reviewed.tsv",
+      "sha256": "addb5d8cc60aed682ffe3b3fb232ae8669be05f73954b3476aff5a85fe07e2f6",
+      "bytes": 8674
+    },
+    {
+      "path": "ui_locals_01_UI41_review_receipt/ui_extra_01_independent_errata.md",
+      "sha256": "c5715f7205ee45322e3f45ea2915fc3d78068806b3c43dcb43eb845dcd1d2264",
+      "bytes": 1183
+    },
+    {
+      "path": "ui_locals_01_UI41_review_receipt/ui_extra_01_independent_errata.json",
+      "sha256": "4e93cdbe7bb085765388581c9a1d99d67d9850a0f04684fce32271c5dccb87fd",
+      "bytes": 3320
+    }
+  ],
+  "hypothetical41_mapping_unchanged": true,
+  "scope310_processed_counter_final": true,
+  "frozen_UI01_original_unchanged": true,
+  "reason_only_changes": [
+    [
+      "func_020b3208",
+      "Draws intersecting list item cells through the actual draw callback, maintains drawn-cell byte at+0x36 and original matrix/context bookkeeping; byte at+0x35 is not written here.",
+      "Invokes the draw callback for intersecting list item cells and preserves original matrix/context bookkeeping; byte at+0x36 counts processed intersecting cells, including callbacks returning0. Byte at+0x35 is not written here."
+    ]
+  ]
+}

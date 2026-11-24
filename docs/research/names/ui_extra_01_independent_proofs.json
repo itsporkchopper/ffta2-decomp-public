@@ -1,0 +1,1007 @@
+{
+  "status": "PASS_WITH_MANDATORY_REASON_EVIDENCE_CLARIFICATION",
+  "independent_protocol": "Fresh author input/hash/wholeNDS extraction+bounds+qualifiedrefs;fresh238ARM Clang AST/layout/tokens;fresh namespace parsing/nativecheck;full241body/caller semantic read;strict7711sourcecomposition. No author validator import or execution.",
+  "author_frozen_metadata": {
+    "path": "ui_extra_01_final_metadata.json",
+    "sha256": "e64983f090183784ea58f8cddd6a3fd340fb006c22a9bfbf757b827fe4824d47",
+    "bytes": 5557
+  },
+  "author_inventory": {
+    "path": "ui_extra_01_inventory.tsv",
+    "sha256": "6771eeb527c9b32a370dfa7ea9c7d485b0acb231f8053552624366c2785da405",
+    "bytes": 1216426
+  },
+  "mechanical": {
+    "path": "ui_extra_01_independent_mechanical_proofs.json",
+    "sha256": "b6f62ec5f7f4dc3f33be2361ad7632b1de891f6ca035d062545dac23f2b54bf5",
+    "bytes": 2637111
+  },
+  "AST": {
+    "path": "ui_extra_01_independent_ast_proofs.json",
+    "sha256": "fa537040c38e67459f72074ed39982e4aa8063e7952ec22c1fc2da29d92437c6",
+    "bytes": 453896
+  },
+  "namespace": {
+    "path": "ui_extra_01_independent_namespace_proofs.json",
+    "sha256": "4e1c23f381fa19fe4636527d83998dc6a074ba2d53dd077e3bd758f803f7a3ba",
+    "bytes": 204738
+  },
+  "ABI": {
+    "path": "ui_extra_01_independent_abi_proofs.json",
+    "sha256": "05e77cad495a90e57e0c6033ba21926891ce7e1a63b12323fd6b7bdd14317660",
+    "bytes": 29999
+  },
+  "current_composition": {
+    "path": "ui_extra_01_independent_current_composition.json",
+    "sha256": "464a0081c7b75db66ce29e0649864fe7ed3c65656faa931de14b1462a984c08b",
+    "bytes": 2510999
+  },
+  "initial_capture": {
+    "path": "ui_extra_01_independent_initial_capture.json",
+    "sha256": "55926ded7ca52ec5023c2ad01f1603b0a8e64fdbc79acc68848307c18efd147e",
+    "bytes": 1255700
+  },
+  "semantic_rows": [
+    {
+      "symbol": "func_020b4c24",
+      "new_name": "UiList_InitHitRects",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Complete initializer calls HitRects_Init, attaches controller+0x8c, stores only one bit while branching on full fourth operand; rectangle builders run only for full zero.",
+      "primary_model": {
+        "name": "func_020b4c24",
+        "module": "main",
+        "path": "src/main/func_020b4c24.c",
+        "source_sha256": "7f08e6c0b39ecdefa0c581da5c98bde16554c49293704eb093bbbb7033edefab",
+        "ROM_sha256": "4c0ad0f641d878e95f30c2af09c73ba88f3b8af17d658f3ce0d3aac2638a67a3",
+        "registered_start": 34294820,
+        "registered_end": 34294916
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b4c84",
+      "new_name": "UiList_RebuildHitRects",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Complete rebuild tests registration, unregisters, invokes initializer, restores membership, then reads newly reset enabled byte. Consumers rebuild after rect/row changes.",
+      "primary_model": {
+        "name": "func_020b4c84",
+        "module": "main",
+        "path": "src/main/func_020b4c84.c",
+        "source_sha256": "1cab9f0cf3375d32aca7a319cc076e8fb913e222738163dfa064e65bb2bcd11d",
+        "ROM_sha256": "08aaa528d9bcfbf77f8458e3b1d0418c41246157e1a737fa261728df42da2e6d",
+        "registered_start": 34294916,
+        "registered_end": 34295020
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b4cec",
+      "new_name": "UiResourceBatch_InitPool",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Original literal-tail MI_CpuFill8 targets the entire48-byte BSS pool; r1=0,r2=0x30.",
+      "primary_model": {
+        "name": "func_020b4cec",
+        "module": "main",
+        "path": "src/main/func_020b4cec.c",
+        "source_sha256": "d2997308f000a33810218618855c5ad2c19d1ba6b167595de09b391efc9b669f",
+        "ROM_sha256": "7c5ce3703e96d2687cb8bfaafebb74b697ea89abab23b5f2fb4b7a6240ac18cd",
+        "registered_start": 34295020,
+        "registered_end": 34295048
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b4d08",
+      "new_name": "UiResourceBatch_NotifyComplete",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Batch callback tests ended byte9, sends owner message7 and clears used byte8; no decrement or extra success guarantee.",
+      "primary_model": {
+        "name": "func_020b4d08",
+        "module": "main",
+        "path": "src/main/func_020b4d08.c",
+        "source_sha256": "f8482b5e340de4087f0f8ef8e4da58e9c4fec4104661c82a3f9697978b2b5dbf",
+        "ROM_sha256": "18e3dfed2d6c669c93890d0c22b4325c817bc33058886f5e97bb30d0c9280a8a",
+        "registered_start": 34295048,
+        "registered_end": 34295096
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b4d38",
+      "new_name": "UiResourceBatch_Reserve",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Scans four12-byte records and reserves first unused; sets owner/callback/used/ended/pending fields, leaves byte11 opaque. No heap allocation.",
+      "primary_model": {
+        "name": "func_020b4d38",
+        "module": "main",
+        "path": "src/main/func_020b4d38.c",
+        "source_sha256": "1ace9eaaa2f571e16c20b3ba26ad3faec1de041c3c20fe7822b866ab098b6eb0",
+        "ROM_sha256": "adc9286b92e564ce9b2da17323502db1889f87e86fa95b4d20d02bfeedbd7274",
+        "registered_start": 34295096,
+        "registered_end": 34295184
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b4d90",
+      "new_name": "UiResourceBatch_EndSubmission",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Marks submission ended and releases an idle slot directly without notification. Pending completion later reaches NotifyComplete.",
+      "primary_model": {
+        "name": "func_020b4d90",
+        "module": "main",
+        "path": "src/main/func_020b4d90.c",
+        "source_sha256": "a7c30b326a38c2e117c7710e1eb06252a3b8cafef9d83019e8a6d5d3e2ab03cf",
+        "ROM_sha256": "eb6c1aa00ccb40b2321bf7bdd05b78542491c5aecc9c20d03bb7abba642eb732",
+        "registered_start": 34295184,
+        "registered_end": 34295220
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b4db4",
+      "new_name": "UiResourceBatch_RequestTexture",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Installs actual callback pointer, increments pending u8 and delegates texture request. Cached/failure paths are not inferred balanced.",
+      "primary_model": {
+        "name": "func_020b4db4",
+        "module": "main",
+        "path": "src/main/func_020b4db4.c",
+        "source_sha256": "2fb5171848d3baa8aebd5824425fe853cbe0d652c87698c5cc7252bcb183ed6b",
+        "ROM_sha256": "2e705d44c3321af5ec7f0aeebc92af0d0a52ca62fa0ce1a03418a49327da6b3d",
+        "registered_start": 34295220,
+        "registered_end": 34295272
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b4de8",
+      "new_name": "UiResourceBatch_RequestDsl",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Same batch count/callback protocol for literal DSL path. Original void DSL callee leaves physical r0 for caller; no prototype repair.",
+      "primary_model": {
+        "name": "func_020b4de8",
+        "module": "main",
+        "path": "src/main/func_020b4de8.c",
+        "source_sha256": "5069acff47ac1415fcc14718f5ff0a0e1d6f7c306774196fd0769e988435ff58",
+        "ROM_sha256": "91153d8c748845a0bd51594a9402dc44ba7abf5889cc5c53fadc315e8ec369ff",
+        "registered_start": 34295272,
+        "registered_end": 34295320
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020ca97c",
+      "new_name": "HitRects_IsRegistered",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Scans actual eight-pointer HitRect registry for equality; null returns false. Caller registration-preservation contract independently verified.",
+      "primary_model": {
+        "name": "func_020ca97c",
+        "module": "main",
+        "path": "src/main/func_020ca97c.c",
+        "source_sha256": "9a4626da189dd9a92dda5ce45c90d40915b80c099fccdfe799a233f21c318026",
+        "ROM_sha256": "1877c24b745f733eecd40e2b6a5215388849c26553a35e33620273f7f017706f",
+        "registered_start": 34384252,
+        "registered_end": 34384316
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b49e8",
+      "new_name": "UiList_AddScrollbarHitRects",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Builds scrollbar interaction rectangles using list geometry/scroll fields and actual HitRects_Add; numeric flag policies remain opaque.",
+      "primary_model": {
+        "name": "func_020b49e8",
+        "module": "main",
+        "path": "src/main/func_020b49e8.c",
+        "source_sha256": "afa1138b3e216d9970ab3e88ea0776de733a3bf1ee7b72fffa9abc320fa0080a",
+        "ROM_sha256": "38835853434c280b2f9f9c968fa5f50b82fe903b482b32f6a403bcea3bd51100",
+        "registered_start": 34294248,
+        "registered_end": 34294484
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b4ad4",
+      "new_name": "UiList_AddGridHitRects",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Traverses grid rows/columns and adds per-cell clipped hit rectangles with caller flags; no category interpretation.",
+      "primary_model": {
+        "name": "func_020b4ad4",
+        "module": "main",
+        "path": "src/main/func_020b4ad4.c",
+        "source_sha256": "36008bf7aa76db460e391af0bb8d19eb5f727caa0e64597920679c856eccceae",
+        "ROM_sha256": "358dc3554767c039db2644eac8c8d800305530d204ae6c3bfecf28126561498b",
+        "registered_start": 34294484,
+        "registered_end": 34294820
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b37c4",
+      "new_name": "UiList_ConfigureGrid",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Sets column count/item count/ceiling row count, child dimensions, and conditionally visible rows/scrollbar/hitrect invalidation; nonzero third policy operand retains early return.",
+      "primary_model": {
+        "name": "func_020b37c4",
+        "module": "main",
+        "path": "src/main/func_020b37c4.c",
+        "source_sha256": "167100e1feca6aac91c0564eafde045ed205b1551bae0e999fc5951b6ffa53ec",
+        "ROM_sha256": "f57045548b7fea79e5ebb18dda946f6817077c18c265e06a95223c307ef71df5",
+        "registered_start": 34289604,
+        "registered_end": 34289900
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b281c",
+      "new_name": "UiObj_SendReadyMessage",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Constructs three-word message7,b,c and calls actual owner handler. Resource completion and object init callers establish ready notification, not success of every resource.",
+      "primary_model": {
+        "name": "func_020b281c",
+        "module": "main",
+        "path": "src/main/func_020b281c.c",
+        "source_sha256": "4da750e0123f118cde82ba0c9786a3dd9a737242d9c40f44e9935389f9ec564a",
+        "ROM_sha256": "1d2ca031b1290316e49f0c8da9beb284486675cde3ba272fb2f5dae52494d2d9",
+        "registered_start": 34285596,
+        "registered_end": 34285636
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a4818",
+      "new_name": "UiDsl_RequestLoad",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Zero/init12-byte stack descriptor, fill context/name/mode and submit actual DSL loader. Source void/physical r0 forwarding remain unchanged.",
+      "primary_model": {
+        "name": "func_020a4818",
+        "module": "main",
+        "path": "src/main/func_020a4818.c",
+        "source_sha256": "c19b072a9c5ce495311408c64fad29721eafa0db123333489e06ce04bb58610e",
+        "ROM_sha256": "3196b1d6e1a3349dde81104c244c3fe4c72cb46c2acd4e368cc98776fdfe1bae",
+        "registered_start": 34228248,
+        "registered_end": 34228304
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a4768",
+      "new_name": "UiDsl_InitLoadDescriptor",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Exactly zeroes12-byte caller descriptor; no allocation or whole resource owner claim.",
+      "primary_model": {
+        "name": "func_020a4768",
+        "module": "main",
+        "path": "src/main/func_020a4768.c",
+        "source_sha256": "d33873b13612f8d7640a864a7b2b1dbb473e9553e54eb00fb480e985666653d9",
+        "ROM_sha256": "94c5c68b126cd198a81f3e57ab30d75c579dab3116187533e4f65d0262cefaa9",
+        "registered_start": 34228072,
+        "registered_end": 34228092
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a477c",
+      "new_name": "UiDsl_SubmitLoadDescriptor",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Formats original localized DSL path, starts file request, sets kind2/4 and exact flags, performs both context stores, returns request buffer+4.",
+      "primary_model": {
+        "name": "func_020a477c",
+        "module": "main",
+        "path": "src/main/func_020a477c.c",
+        "source_sha256": "a99573f365b49dd847fb7bf81220a20106571c7ca62947235091d2dfb4019215",
+        "ROM_sha256": "3d88a2a09f73318c4ca437948893292e9fd03e14d617ca8c18685b67920edcf6",
+        "registered_start": 34228092,
+        "registered_end": 34228248
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a3ce8",
+      "new_name": "UiResource_BeginFileLoadRequest",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Mode1 file-record result, free request record, buffer from FileEntry+0x10, active state1. Source void leaves physical request pointer r0.",
+      "primary_model": {
+        "name": "func_020a3ce8",
+        "module": "main",
+        "path": "src/main/func_020a3ce8.c",
+        "source_sha256": "a3c14c3e4e93a7f50be9df323a9a417284b5f89cc204dff23e7949a31718863b",
+        "ROM_sha256": "1156cc3caac30b792689370eccae6116d617fe725cbbf485b7258133394c408b",
+        "registered_start": 34225384,
+        "registered_end": 34225428
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a2c7c",
+      "new_name": "UiTexture_ReserveCacheEntry",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Scans24 cache entries, duplicate checks only before first free, copies24-byte name and reserves entry/count. No create/initialize-all-cache guarantee.",
+      "primary_model": {
+        "name": "func_020a2c7c",
+        "module": "main",
+        "path": "src/main/func_020a2c7c.c",
+        "source_sha256": "4baa04b545ff1c7d777a5752c4248672ac42b2815e75d7daace679a2aaa98d3e",
+        "ROM_sha256": "8122d16b9a7b8844ba98438d558f3ab53ce0ff2ab66c3b26556ccbea653cf526",
+        "registered_start": 34221180,
+        "registered_end": 34221316
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a3f2c",
+      "new_name": "UiTexture_IsLoadRequestInactive",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Null,missing,foreign or inactive request is inactive; matched active20-slot record false. Hidden incoming r0 sites from FindByName preserved.",
+      "primary_model": {
+        "name": "func_020a3f2c",
+        "module": "main",
+        "path": "src/main/func_020a3f2c.c",
+        "source_sha256": "976a992aa6774a553d455644c1f01d0cf3a52c8349efc96f1f35c8e4e1be6ee6",
+        "ROM_sha256": "f4b6280eb4de2eb860dbbcd157fc657c6d16128b575c2251884d0c9e327817df",
+        "registered_start": 34225964,
+        "registered_end": 34226060
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020e3a78",
+      "new_name": "ResourceLoad_Poll",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Per-entry load polling accepts terminal states0/3/4, sends ready+payload when all terminal, retains partial mutations/cleanup scheduling.",
+      "primary_model": {
+        "name": "func_020e3a78",
+        "module": "main",
+        "path": "src/main/func_020e3a78.c",
+        "source_sha256": "c88330051a1f375e06c0ac4b33ee33e72cb4b04e167a252444ee876d2105fd67",
+        "ROM_sha256": "d7299d4a5232049079e88526da7ddf72486c8c3429cb77b841304d8e6a8365e4",
+        "registered_start": 34486904,
+        "registered_end": 34488044
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020e3eec",
+      "new_name": "ResourceLoad_Cleanup",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Guarded cleanup dispatch releases state3 resources only, clears others without cancellation inference, retains flags and original descriptor categories.",
+      "primary_model": {
+        "name": "func_020e3eec",
+        "module": "main",
+        "path": "src/main/func_020e3eec.c",
+        "source_sha256": "dc57aa3120e11003ba058aaecc2a8eb1980efe4e3b1d2d400050a85ca4adff45",
+        "ROM_sha256": "781582832fca1362b750abf71c26db1904bb3e7a63671dd6ec117ce81d3008ea",
+        "registered_start": 34488044,
+        "registered_end": 34488508
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020e40bc",
+      "new_name": "ResourceLoad_HandleMessage",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Complete object message1/7/8/2 initialization/completion/poll/cleanup dispatcher, all numeric descriptor kinds retained. Variable descriptor counts/u8 wrap preserved.",
+      "primary_model": {
+        "name": "func_020e40bc",
+        "module": "main",
+        "path": "src/main/func_020e40bc.c",
+        "source_sha256": "05ef868cff6c83556af3d6b6078f6ef6a58bcdf1aea553fe9078bef2137aa6e1",
+        "ROM_sha256": "ccd93fe8eafe85e5e6e5c06189df54d7c78302a91a7e3c38639c6b951801df14",
+        "registered_start": 34488508,
+        "registered_end": 34491288
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020e502c",
+      "new_name": "ResourceLoad_StartReferencedTextures",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Builds referenced texture descriptors from shallow names, starts loader with original data as payload; fixed20 stack storage and full returned count untouched.",
+      "primary_model": {
+        "name": "func_020e502c",
+        "module": "main",
+        "path": "src/main/func_020e502c.c",
+        "source_sha256": "eeb898502f2e7d1ea63091c0c843ec789c41c1e3a82aa0faf0f76d0f767e46f1",
+        "ROM_sha256": "636742ec3017749e1b9601ba96014c40c3206d4afac6d73f1c7f2a553c936696",
+        "registered_start": 34492460,
+        "registered_end": 34492600
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b379c",
+      "new_name": "UiList_GetRowsForHeight",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Signed height/cell-height ceiling row arithmetic with null guard; no zero/negative normalization claim.",
+      "primary_model": {
+        "name": "func_020b379c",
+        "module": "main",
+        "path": "src/main/func_020b379c.c",
+        "source_sha256": "42a1e59f890fa320d6951713526ef6430a89e8da237975f8d6d67e6b0ef06501",
+        "ROM_sha256": "94cf48a6a8b066dcaf376da1200155ae4884218d6dedf0caee4d23c25f6da997",
+        "registered_start": 34289564,
+        "registered_end": 34289604
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b38ec",
+      "new_name": "UiList_SetVisibleRowCount",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Uses style/cell geometry and minimum rows to change height/child visible-row byte+0x34; original dereference and truncation behavior unchanged.",
+      "primary_model": {
+        "name": "func_020b38ec",
+        "module": "main",
+        "path": "src/main/func_020b38ec.c",
+        "source_sha256": "2274467bf5b27887378334eac1ec173d32651b2b8fd02660aff6276a43f1b07a",
+        "ROM_sha256": "b9b855bd2f37fe4a45e2aeb45526c8a4500d6c053059061cf2837707b21ea527",
+        "registered_start": 34289900,
+        "registered_end": 34290024
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b397c",
+      "new_name": "UiList_GetVisibleColumnCount",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Child+0x35 visible-column byte comes from actual definition+0x12 producer020b0e4c and is consumed as horizontal viewport limit. DrawItems writes+0x36 instead.",
+      "primary_model": {
+        "name": "func_020b397c",
+        "module": "main",
+        "path": "src/main/func_020b397c.c",
+        "source_sha256": "fc2f9080ab4196cf826af7165f0ec7a719783dadab3c2755ceef1c8ffb2e4678",
+        "ROM_sha256": "d0393d8784c2f383e7448eca4ba0b5f826d6746ce1d0aa8eb83aebfdd156a341",
+        "registered_start": 34290044,
+        "registered_end": 34290064
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b3684",
+      "new_name": "UiList_Create",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Creates controller0xcc and child0x7c through actual UiObj_Create (caller storage/pool/heap fallback), sets contexts/callbacks/cell geometry and initializes grid.",
+      "primary_model": {
+        "name": "func_020b3684",
+        "module": "main",
+        "path": "src/main/func_020b3684.c",
+        "source_sha256": "3d445ed3fc99d043b92ef280564e194b9b876458fac9987abffe7bcdc106854f",
+        "ROM_sha256": "7d8d2c4f139dfa6765d2aa5cf9fd22dd657d8d6f2b635166ed4dfd21e35f2a9d",
+        "registered_start": 34289284,
+        "registered_end": 34289552
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b472c",
+      "new_name": "UiList_HandleInput",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Complete input gateway checks flags, delegates navigation, updates selection/scroll and sends change/confirm/cancel messages; callers supply pressed/repeat/held/touch values.",
+      "primary_model": {
+        "name": "func_020b472c",
+        "module": "main",
+        "path": "src/main/func_020b472c.c",
+        "source_sha256": "06ab1ebe8d9123878663e278635e26bf98e1d6ea6abcaa7711b81c9681408d7a",
+        "ROM_sha256": "568003883b0c3192cb7cb9f88d7540a45fab9972e0bb1f8b73c4981a11fa8b1a",
+        "registered_start": 34293548,
+        "registered_end": 34293972
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b3cf8",
+      "new_name": "UiList_UpdateNavigation",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Complete grid navigation uses actual touch HitRects and pad inputs to adjust selection and scroll; retained numeric policies, wrap/asymmetry and capacity behavior.",
+      "primary_model": {
+        "name": "func_020b3cf8",
+        "module": "main",
+        "path": "src/main/func_020b3cf8.c",
+        "source_sha256": "e915087f2de8acd6b3d0d465f1f65438eb50172fdcfc8e531cc8bd7da4cea20b",
+        "ROM_sha256": "0c4417a97c3a0a6b25bed2ae63ed7877e5e6f4d91412c9c1c719df2f1b91fda2",
+        "registered_start": 34290936,
+        "registered_end": 34293548
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a3cb8",
+      "new_name": "UiResource_ReleaseAllLoadRequests",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Traverses20 actual load requests and calls ReleaseLoadRequest on active records; this does not promise freeing buffers, pending decrements or callbacks.",
+      "primary_model": {
+        "name": "func_020a3cb8",
+        "module": "main",
+        "path": "src/main/func_020a3cb8.c",
+        "source_sha256": "9713a3313151b4c8144a48b3b9a4a2b210f9017ec5ab6e6d83d40986809106fa",
+        "ROM_sha256": "2ec721f9722e2d1bf77910e7ae4af224e21a8d8a255ea5f57cc177d48808562c",
+        "registered_start": 34225336,
+        "registered_end": 34225384
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a3f8c",
+      "new_name": "UiResource_LoadFileByMode",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Mode1 returns FileEntry record; other modes return optional positive-size heap buffer after blocking read/close. Actual allocator third operand unused/fourth heap-end selector retained.",
+      "primary_model": {
+        "name": "func_020a3f8c",
+        "module": "main",
+        "path": "src/main/func_020a3f8c.c",
+        "source_sha256": "6a975189ce95a2ccecee009ac91249b928c1c79229a1b95b6abc18559a68269a",
+        "ROM_sha256": "08ca4a526cd6027b49927a8cad0cf52e6a607cba8c0b4788f4a184cceb6ddabd",
+        "registered_start": 34226060,
+        "registered_end": 34226180
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a3924",
+      "new_name": "UiResource_FreeLoadedData",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Headerbyte2==0x80 triggers referenced cached texture release, then frees loaded data. Fixed20 local pointer array and unchecked full count preserved.",
+      "primary_model": {
+        "name": "func_020a3924",
+        "module": "main",
+        "path": "src/main/func_020a3924.c",
+        "source_sha256": "c8f6ce1807e092854427f5ae7d2173b3668c9ada3429edfc75e05859b0cb20eb",
+        "ROM_sha256": "e9f8e672de565c3ac76ddb88657127f33dc80a1d261db2f20f6fe4192376837d",
+        "registered_start": 34224420,
+        "registered_end": 34224576
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020e19a0",
+      "new_name": "UiResource_CopyTextureNamePointers",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Copies at most caller max pointers to entry+1, returns full reference count; shallow pointers, no string-copy interpretation.",
+      "primary_model": {
+        "name": "func_020e19a0",
+        "module": "main",
+        "path": "src/main/func_020e19a0.c",
+        "source_sha256": "e726338d829d2dae130760a0a3b0eaaa13d743953b0a6b818a0ce02f1862b659",
+        "ROM_sha256": "b11e0a918001f8f9edefa882813a485608da77197cc46d4de17307458aae8cd6",
+        "registered_start": 34478496,
+        "registered_end": 34478592
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020e4b98",
+      "new_name": "ResourceLoad_StartWithPayload",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Complete start/ready predicate builds loader object+descriptors or synchronous notification, preserves payload, u8 expanded count and underdeclared incoming registers.",
+      "primary_model": {
+        "name": "func_020e4b98",
+        "module": "main",
+        "path": "src/main/func_020e4b98.c",
+        "source_sha256": "f52d6acbcd4bed2d0ef0e4329e32cd075f162c1db542923cea2ab6015a0de813",
+        "ROM_sha256": "49ac20a09c7362383aebe21dabe5fb7f2344245499a4270b6343af65947de771",
+        "registered_start": 34491288,
+        "registered_end": 34491864
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a3b14",
+      "new_name": "UiResource_GetTextureNameCount",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Reads original header offset table to referenced texture-name block and returns its byte count; absent block zero.",
+      "primary_model": {
+        "name": "func_020a3b14",
+        "module": "main",
+        "path": "src/main/func_020a3b14.c",
+        "source_sha256": "1ded066141c20a78eecadce12227057e2c533fca9614449dc4bcb340d0f2fec5",
+        "ROM_sha256": "08927d60d0b6f30af0d9b3ef4398df2223a00d34309311c129c95ebfa8bfb92e",
+        "registered_start": 34224916,
+        "registered_end": 34224948
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a3b34",
+      "new_name": "UiResource_GetTextureNameEntry",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Length-prefixed entry traversal, rejects exactly15 only; negative and wrapping u8 loop behavior retained.",
+      "primary_model": {
+        "name": "func_020a3b34",
+        "module": "main",
+        "path": "src/main/func_020a3b34.c",
+        "source_sha256": "20649f4b7277733319157927fc263446823e9d55f2a49391dafa8b281b44655d",
+        "ROM_sha256": "217cc8ddac4a1f19d1b6a0049255d96616c12e9a8e92d0b4d7ab902b61177dcc",
+        "registered_start": 34224948,
+        "registered_end": 34225036
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b39dc",
+      "new_name": "UiList_UpdateScrollOffset",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Changes child x/y from negative signed scroll positions times cell dimensions, returns changed; one formal and surplus caller operands preserved.",
+      "primary_model": {
+        "name": "func_020b39dc",
+        "module": "main",
+        "path": "src/main/func_020b39dc.c",
+        "source_sha256": "59601bb9d55c35b00ef172e6bd110602bb40368dbfb370fd8e7b56c0f77e8909",
+        "ROM_sha256": "dd99afc193e6b9819c686b8493df89a46e055527ce6697e8366b13414c06dce7",
+        "registered_start": 34290140,
+        "registered_end": 34290244
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020a34f8",
+      "new_name": "UiTexture_PollTransfers",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Polls actual transfer handles, clears completed fields before later pending checks, sets final ready bit; one formal/ignored caller r1 retained.",
+      "primary_model": {
+        "name": "func_020a34f8",
+        "module": "main",
+        "path": "src/main/func_020a34f8.c",
+        "source_sha256": "dba4bb54fc49ec1ddb79bef34b17104907de798377efadc25f58fb774104c547",
+        "ROM_sha256": "9d5eff15f32d40b0bf2147fd441772a93ae1deeb748dba1fc40be8400bc46a52",
+        "registered_start": 34223352,
+        "registered_end": 34223520
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b3490",
+      "new_name": "UiList_RenderHandler",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Actual UiObj child handler dispatches message11 to item/scrollbar rendering, ignores1, otherwise Stub_ReturnZero.",
+      "primary_model": {
+        "name": "func_020b3490",
+        "module": "main",
+        "path": "src/main/func_020b3490.c",
+        "source_sha256": "7442c2ef1648ef59960619b3916cf5ceced417fe3b9653133256a791a382fff7",
+        "ROM_sha256": "736df01c69a5f99d6910ba40fa16c0105a7716fa24e6e126a7b23da9b6c27c43",
+        "registered_start": 34288784,
+        "registered_end": 34289084
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "func_020b3208",
+      "new_name": "UiList_DrawItems",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Complete intersecting-cell callback/render loop, exact matrix writes and context bounds. Both callback-zero and callback-nonzero paths increment+0x36; callback-zero skips rendering and x stepping.",
+      "primary_model": {
+        "name": "func_020b3208",
+        "module": "main",
+        "path": "src/main/func_020b3208.c",
+        "source_sha256": "e50980f40dbb2d732f1dbc3f40ae53dbe44035919531a2eae832b77f10d45884",
+        "ROM_sha256": "9ba9bf42ac980f08455d7c62aa1c48ffb31081f0bf3d026a3c4b628048f23ea5",
+        "registered_start": 34288136,
+        "registered_end": 34288784
+      },
+      "complete_body_and_receivers_read": true,
+      "unknown_policies_types_tails_not_inferred": true
+    },
+    {
+      "symbol": "data_02130f98",
+      "new_name": "gUiResourceBatchPool",
+      "name_verdict": "approve",
+      "independent_primary_closure": "Whole48-byte object is four12-byte records: exact full clear, four-slot scan, adjacent boundary02130fc8, no named/anonymous interior or enclosing sized alias, all21 image scan has only2base literals. Byte11 stays opaque.",
+      "primary_model": {
+        "module": "main",
+        "start": 34803608,
+        "end": 34803656,
+        "bytes": 48,
+        "record_count": 4,
+        "record_stride": 12,
+        "aliases": [
+          {
+            "name": "data_02130f98",
+            "kind": "bss",
+            "module": "main",
+            "start": 34803608,
+            "end": null,
+            "raw": "data_02130f98 kind:bss addr:0x02130f98"
+          }
+        ],
+        "interior_symbols": [],
+        "sized_parent_overlaps": [],
+        "next_all_kind_symbol": {
+          "name": "data_02130fc8",
+          "kind": "bss",
+          "module": "main",
+          "start": 34803656,
+          "end": null,
+          "raw": "data_02130fc8 kind:bss addr:0x02130fc8"
+        },
+        "qualified_refs": [
+          {
+            "source_module": "main",
+            "source_address": 34295044,
+            "source_owner": "func_020b4cec",
+            "target_module": "main",
+            "target_address": 34803608,
+            "target_owner": "data_02130f98",
+            "kind": "load",
+            "word": "0x2130f98"
+          },
+          {
+            "source_module": "main",
+            "source_address": 34295180,
+            "source_owner": "func_020b4d38",
+            "target_module": "main",
+            "target_address": 34803608,
+            "target_owner": "data_02130f98",
+            "kind": "load",
+            "word": "0x2130f98"
+          }
+        ],
+        "independent_all21_image_word_scan": [
+          {
+            "module": "main",
+            "address": 34295044,
+            "value": 34803608
+          },
+          {
+            "module": "main",
+            "address": 34295180,
+            "value": 34803608
+          }
+        ]
+      },
+      "complete_body_and_receivers_read": null,
+      "unknown_policies_types_tails_not_inferred": true
+    }
+  ],
+  "complete_read_partition": {
+    "selected_owners": 40,
+    "complete_receiving_C_callers": 109,
+    "remaining_support_models": 92,
+    "registered_ASM_models": 3,
+    "total241": true,
+    "caller_receipts": [
+      {
+        "path": "ui_extra_01_independent_caller_bodies/00.txt",
+        "sha256": "b8989cd873f182d7b71e7a4bf8a917c450c7035b392f58b884c99bc6394f8274",
+        "bytes": 22381
+      },
+      {
+        "path": "ui_extra_01_independent_caller_bodies/01.txt",
+        "sha256": "8414c0ad17f31919b106ddfe65d961865d5ce91357d4184ae9958ef94c439a83",
+        "bytes": 19966
+      },
+      {
+        "path": "ui_extra_01_independent_caller_bodies/02.txt",
+        "sha256": "c72ae724be3a12d2f6603030bc945243fb85bfc4631d597074635aecca49247d",
+        "bytes": 22491
+      },
+      {
+        "path": "ui_extra_01_independent_caller_bodies/03.txt",
+        "sha256": "7b4a4b11967a69702fdd5f464fb356480eec4d7f3161d9e6b45bf942744840c7",
+        "bytes": 21426
+      },
+      {
+        "path": "ui_extra_01_independent_caller_bodies/04.txt",
+        "sha256": "eda643e585b6061a70467775e7c0317eb169c4ef558682bd9a949a67c88cbc4d",
+        "bytes": 23048
+      },
+      {
+        "path": "ui_extra_01_independent_caller_bodies/05.txt",
+        "sha256": "a6d948db1a070344d96215238a3f706b3075bda0c0d7cf91e7c3e1507932fbd6",
+        "bytes": 22233
+      },
+      {
+        "path": "ui_extra_01_independent_caller_bodies/06.txt",
+        "sha256": "54ff3c32de9116472eab8dff6e8bb69fb13388503e6de9378a94215d79de8a6b",
+        "bytes": 23979
+      },
+      {
+        "path": "ui_extra_01_independent_caller_bodies/07.txt",
+        "sha256": "5d162610d79949e432cd568cb1f5557ddc91d63d70cbe9e9f8152205bd8fe5c1",
+        "bytes": 23024
+      },
+      {
+        "path": "ui_extra_01_independent_caller_bodies/08.txt",
+        "sha256": "7fd1b9ee52567f781df63fdb54863f3923527db76cebbe5b2c3291943f216439",
+        "bytes": 23832
+      }
+    ],
+    "support_receipts": [
+      {
+        "path": "ui_extra_01_independent_support_bodies/00.txt",
+        "sha256": "7df9a90a6dcc33ad22aa2e71530378c1c32c4f9a6e98342742e90e3987ac91ed",
+        "bytes": 23769
+      },
+      {
+        "path": "ui_extra_01_independent_support_bodies/01.txt",
+        "sha256": "e559e0151e5c6ceee608356c026a9b8b14c8f78e1055b776db11bf9d7998cb39",
+        "bytes": 23236
+      },
+      {
+        "path": "ui_extra_01_independent_support_bodies/02.txt",
+        "sha256": "504a6838bca864602bf7d5c159e87453ea53cfdca8c76a459817ca11491e9d3d",
+        "bytes": 21157
+      }
+    ]
+  },
+  "metrics": {
+    "author_artifacts": 10050,
+    "author_raw_files": 8003,
+    "initial_actual_production_paths": 7711,
+    "current_actual_production_paths": 7711,
+    "all_modules": 21,
+    "all_kind_bounds": 9945,
+    "primary_models": 241,
+    "C_models": 238,
+    "registered_ASM_models": 3,
+    "full_AST_reference_edges": 15923,
+    "call_nodes": 2709,
+    "macro_reference_edges": 397,
+    "C_identifier_edits": 458,
+    "ASM_identifier_edits": 2,
+    "total_identifier_edits": 460,
+    "critical_original_ARM_words": 77,
+    "additional_counter_erratum_words": 10,
+    "incoming_function_refs": 225,
+    "outgoing_refs": 252,
+    "unique_physical_refs": 424,
+    "whole_pool_bytes": 48,
+    "pool_records": 4,
+    "pool_stride": 12,
+    "pool_pointer_literals": 2
+  },
+  "original_resource_path_reads": [
+    {
+      "name": "gMenuDslLocalizedPathFmt",
+      "module": "main",
+      "address": "0x211d140",
+      "bytes": 27,
+      "hex": "6d656e752f64736c5f62696e2f25732f25735f64736c2e62696e00",
+      "text": "menu/dsl_bin/%s/%s_dsl.bin",
+      "sha256": "b9dc6d298a5f64fa268bacc3f9117a72435bca47527513528a7891e433c76e5b",
+      "ownership_claim": "read bytes only throughNUL;already-named literal,no new interval proposal",
+      "independent_original_ROM_bytes_verified": true
+    },
+    {
+      "name": "gUiTextureLoadLocalizedPathFmt",
+      "module": "main",
+      "address": "0x211d10c",
+      "bytes": 27,
+      "hex": "6d656e752f6473745f62696e2f25732f25735f6473742e62696e00",
+      "text": "menu/dst_bin/%s/%s_dst.bin",
+      "sha256": "f15b6bd121009124cf965efaa8e34c6b85d78f38e0fee978dd4531ec236f40d2",
+      "ownership_claim": "read bytes only throughNUL;already-named literal,no new interval proposal",
+      "independent_original_ROM_bytes_verified": true
+    },
+    {
+      "name": "gUiTextureLoadSharedPathFmt",
+      "module": "main",
+      "address": "0x211d128",
+      "bytes": 24,
+      "hex": "6d656e752f6473745f62696e2f25735f6473742e62696e00",
+      "text": "menu/dst_bin/%s_dst.bin",
+      "sha256": "e4455823342cde62ed2b838a85f0b8e30bf5648972b412234d3c3aeddc045c47",
+      "ownership_claim": "read bytes only throughNUL;already-named literal,no new interval proposal",
+      "independent_original_ROM_bytes_verified": true
+    }
+  ],
+  "root_selected40_coverage": {
+    "path": "ui_extra_01_root_selected40_brief_coverage.json",
+    "sha256": "d5ba36fdcee7f5e31339567967fe701e7d404901bad689e1c560b67892d8d8f2",
+    "bytes": 6133
+  },
+  "root_brief_logs": [
+    {
+      "path": "ui_extra_01_root_briefs.log",
+      "sha256": "c7ac216f3a8e00cb48f919073a7febbc07409c3e63fa15d7476a2ae5bbb4c324",
+      "bytes": 4219
+    },
+    {
+      "path": "ui_extra_01_root_completion_support_briefs.log",
+      "sha256": "fdd5f4f83d2c8c81e954e22a2f067ef78628c78bdc86d570f4573742ff5e5cdb",
+      "bytes": 10050
+    },
+    {
+      "path": "ui_extra_01_root_extra_support_briefs.log",
+      "sha256": "a23b66e81e026bb89ee7d93995c8be1c41aa42a9368c66fd41328929748c7d7f",
+      "bytes": 8724
+    },
+    {
+      "path": "ui_extra_01_root_navigation_support_briefs.log",
+      "sha256": "0783747194006f900a1066070912bc9796d3a4166e6e9fab739330967028ac6f",
+      "bytes": 5724
+    },
+    {
+      "path": "ui_extra_01_root_producer_support_briefs.log",
+      "sha256": "722875e21351a0d198e10e7adff62b89e81a4eeefd44c8dc622887d4aff1f7c9",
+      "bytes": 3254
+    },
+    {
+      "path": "ui_extra_01_root_support_briefs.log",
+      "sha256": "25388a82b3d28461be2a85fcb35ec6e44b252aec5c8162d4a68b17f5126985c9",
+      "bytes": 8180
+    }
+  ],
+  "erratum": {
+    "path": "ui_extra_01_independent_errata.json",
+    "sha256": "4e93cdbe7bb085765388581c9a1d99d67d9850a0f04684fce32271c5dccb87fd",
+    "bytes": 3320
+  },
+  "reviewed_table": {
+    "path": "ui_extra_01_independent_reviewed.tsv",
+    "sha256": "addb5d8cc60aed682ffe3b3fb232ae8669be05f73954b3476aff5a85fe07e2f6",
+    "bytes": 8674
+  },
+  "originals_immutable": true,
+  "name_fixes": 0,
+  "name_drops": 0,
+  "mandatory_reason_clarifications": 1,
+  "formal_canonical_drop_exceptions": 0,
+  "prior_noncanonical_hold": {
+    "path": "build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+    "sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+    "bytes": 1685,
+    "snapshot": "ui_extra_01_observations/prior_leads/build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+    "line": 7,
+    "exact_row": "func_020b4c24 / func_020b4c84 / func_020b4cec..func_020b4de8\tSeparate hit-rectangle and four-record async texture callback group found during reconnaissance.\tOutside this coherent Unit partition; its full async ownership/cancellation and callback contract needs a separately announced investigation.",
+    "row_sha256": "d0b3fc1a32bc1671ff076307361a64c4d250ffa8d79c6b0e6669377441694cbe"
+  },
+  "ten_author_holds_retained": {
+    "path": "ui_extra_01_unresolved.tsv",
+    "sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+    "bytes": 1525
+  },
+  "production_mutations": 0,
+  "Git_operations": 0,
+  "production_compiles": 0,
+  "full_builds": 0,
+  "author_validator_imports": 0,
+  "author_validator_executions": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+    "executable_sha256": "0bd93edaf7552f46edeb6bda6ad5388982d9b45e85c2b5c84e730a5eaadac76d"
+  },
+  "seal_script_sha256": "aed4aa715abc4faf79220e905aa17d8644106a85049a7d3c4fea115e9bc2d742"
+}

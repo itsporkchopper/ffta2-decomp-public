@@ -1,0 +1,97 @@
+{
+  "status": "MANDATORY_REASON_EVIDENCE_CLARIFICATION_ONLY",
+  "all41_first_four_tuples_unchanged": true,
+  "source_ABI_patch_changes": 0,
+  "author_originals_unchanged": true,
+  "original_table": {
+    "path": "ui_extra_01_out.tsv",
+    "sha256": "8bd1db8f22624a006dc69160173ee3f1d44acb0cec66f34610d8879a0a7e0c16",
+    "bytes": 8626
+  },
+  "original_evidence": {
+    "path": "ui_extra_01_evidence.md",
+    "sha256": "29f8a3d873450add9d280c0c72f9be7b433afedcbd803a524cb33776d1f783e7",
+    "bytes": 32117
+  },
+  "old_row": "func\tfunc_020b3208\tUiList_DrawItems\tkeep\tDraws intersecting list item cells through the actual draw callback, maintains drawn-cell byte at+0x36 and original matrix/context bookkeeping; byte at+0x35 is not written here.",
+  "old_row_sha256": "e295068ee442ae760a94bf31fcf6902fb18f898c6e93ed2c5a55c20ddc03f0dd",
+  "reviewed_row": "func\tfunc_020b3208\tUiList_DrawItems\tkeep\tInvokes the draw callback for intersecting list item cells and preserves original matrix/context bookkeeping; byte at+0x36 counts processed intersecting cells, including callbacks returning0. Byte at+0x35 is not written here.",
+  "reviewed_row_sha256": "617a4cc8859d7acf21cdf4e6ef9fe50c16d76131aea22725d99436f8c783f05d",
+  "reviewed_table": {
+    "path": "ui_extra_01_independent_reviewed.tsv",
+    "sha256": "addb5d8cc60aed682ffe3b3fb232ae8669be05f73954b3476aff5a85fe07e2f6",
+    "bytes": 8674
+  },
+  "evidence_locations": [
+    312,
+    326
+  ],
+  "replacement_interpretation": "Counter+0x36 counts processed intersecting cells, even when callback returns0 and no renderer executes. It does not measure successful drawing. Visible-column byte+0x35 remains independently proved from020b0e4c definition+0x12.",
+  "primary_source": {
+    "path": "ui_extra_01_independent_initial_current/src/main/func_020b3208.c",
+    "sha256": "e50980f40dbb2d732f1dbc3f40ae53dbe44035919531a2eae832b77f10d45884",
+    "bytes": 2692
+  },
+  "original_ROM_words": [
+    {
+      "module": "main",
+      "address": "0x20b32bc",
+      "word": "0xe5ca8036"
+    },
+    {
+      "module": "main",
+      "address": "0x20b32e4",
+      "word": "0xe28a5036"
+    },
+    {
+      "module": "main",
+      "address": "0x20b334c",
+      "word": "0xe12fff3c"
+    },
+    {
+      "module": "main",
+      "address": "0x20b3350",
+      "word": "0xe3500000"
+    },
+    {
+      "module": "main",
+      "address": "0x20b3354",
+      "word": "0x1a000003"
+    },
+    {
+      "module": "main",
+      "address": "0x20b3358",
+      "word": "0xe5d50000"
+    },
+    {
+      "module": "main",
+      "address": "0x20b335c",
+      "word": "0xe2800001"
+    },
+    {
+      "module": "main",
+      "address": "0x20b3360",
+      "word": "0xe5c50000"
+    },
+    {
+      "module": "main",
+      "address": "0x20b3364",
+      "word": "0xea00002c"
+    },
+    {
+      "module": "main",
+      "address": "0x20b33f8",
+      "word": "0xe5c50000"
+    }
+  ],
+  "full_ROM_envelope": {
+    "name": "func_020b3208",
+    "module": "main",
+    "path": "src/main/func_020b3208.c",
+    "source_sha256": "e50980f40dbb2d732f1dbc3f40ae53dbe44035919531a2eae832b77f10d45884",
+    "ROM_sha256": "9ba9bf42ac980f08455d7c62aa1c48ffb31081f0bf3d026a3c4b628048f23ea5",
+    "registered_start": 34288136,
+    "registered_end": 34288784
+  },
+  "required_durable_companion": "ui_extra_01_independent_errata.md"
+}

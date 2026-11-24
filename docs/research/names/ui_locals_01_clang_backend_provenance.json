@@ -1,0 +1,10 @@
+{
+  "invoked_program": "/usr/bin/clang",
+  "invoked_program_sha256": "179301dcb41ea78accc3fa0048a7e6f6710d891945a751a34addd622020c1818",
+  "current_xcrun_find": "/Library/Developer/CommandLineTools/usr/bin/clang",
+  "current_xcrun_find_resolved": "/Library/Developer/CommandLineTools/usr/bin/clang",
+  "current_backend_sha256": "dd5f78089485eba849609694933d55768c58ff27d629ee96fd3cb5a707bf2f16",
+  "current_backend_version": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "historical_backend_path_not_independently_recorded": true,
+  "historical_invoked_path_wrapper_hash_version_and_source_inputs_recorded": true
+}
