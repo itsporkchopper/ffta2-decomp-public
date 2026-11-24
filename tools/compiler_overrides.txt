@@ -8,7 +8,7 @@
 # (also sp1 and base) and scores 183 under sp1p5. Under sp1p2 the other 15
 # SDK-range drafts of that batch scored the same as under sp1p5.
 # 2026-10-26 (rnd): the 5 unmatched drafts left in 0x02000000-0x02012000
-# (func_02006834/02006eec/0200f1ac/0200f414/02010c58) score the same under
+# (OS_InitLock/02006eec/0200f1ac/0200f414/02010c58) score the same under
 # every 2.0 version (base..sp2p4) and worse under every 1.2 and dsi one.
 func_0206e8f8 2.0/sp1p6
 func_0201149c 2.0/sp1p2
