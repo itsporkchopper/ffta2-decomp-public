@@ -4,7 +4,7 @@ extern s32 Unit_ResolveSelector(u32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 UnitRoster_FindByProperty(s32, u32);
-extern s32 func_020bc154(s32, s32);
+extern s32 Unit_HasEquippedItem(s32, s32);
 extern s32 func_0209177c(void);
 extern s32 func_020ba3b4(u32, s32, s32, s32);
 
@@ -60,7 +60,7 @@ s32 func_021134fc(u32 a, s32 b, s32 c)
         h = g(a & 0xff);
         fl = (Unit_GetProperty(h, 6) == 0) ? 1 : r;
         if (fl != 0) { r = 0; break; }
-        r = func_020bc154(h, bb);
+        r = Unit_HasEquippedItem(h, bb);
         break;
     case 5:
         if (func_0209177c() == 1) r = 1;

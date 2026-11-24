@@ -80,7 +80,7 @@ extern s32 func_02048bb4(u32);
 extern void func_020670a8(s32);
 extern void func_0206706c(s32);
 extern s32 func_0207a444(void *, void *, void *, s32, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32);
-extern u32 func_020b82c8(u32, u32);
+extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern u8 *Unit_GetProperty(s32, s32);
 extern void AbilityData_GetRecord(u32);
 extern u8 *func_0207b898(void *);
@@ -169,16 +169,16 @@ body:
         switch (n->h18) {
         case 0x341:
             L.r.w0c = 0x3d;
-            L.r.w10 = (u16)func_020b82c8(0x3d, 3);
+            L.r.w10 = (u16)UnitType_FindAbilityEntryIndex(0x3d, 3);
             *(u32 *)(Unit_GetProperty(n->f10, 1) + 0x14) |= 0x2000;
             break;
         case 0x343:
             L.r.w0c = 0x1d5;
-            L.r.w10 = (u16)func_020b82c8(0x1d5, 0x8f);
+            L.r.w10 = (u16)UnitType_FindAbilityEntryIndex(0x1d5, 0x8f);
             break;
         case 0x34b:
             L.r.w0c = 0x154;
-            L.r.w10 = (u16)func_020b82c8(0x154, 0x2b);
+            L.r.w10 = (u16)UnitType_FindAbilityEntryIndex(0x154, 0x2b);
             break;
         }
         L.r.b0 = x;

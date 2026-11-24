@@ -7,7 +7,7 @@ extern s32 func_02048da8(u32);
 extern s32 func_02063d78(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
 extern s32 func_020636dc(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h, void *i);
 extern void MI_CpuCopy8(u32 a, void *b, u32 n);
-extern u32 func_020b8664(u32 a, u32 b);
+extern u32 Unit_CalculateAbilityCost(u32 a, u32 b);
 typedef struct { u8 p[0x10]; u32 b[3]; u8 pad[0x10]; } E;
 typedef struct { u8 p0[0x10]; u32 f10; u32 pad; u32 f18; u32 f1c; u32 f20; u16 f24; } S;
 #pragma opt_strength_reduction off
@@ -58,7 +58,7 @@ void func_020c63ec(u32 *a, S *s, s32 c, E *d, s32 n)
         s->f20 |= 0x10;
         return;
     case 0x340: {
-        u32 r = func_020b8664(s->f10, s->f24);
+        u32 r = Unit_CalculateAbilityCost(s->f10, s->f24);
         if (r <= Unit_GetProperty(s->f10, 0x1f)) s->f20 |= 0x20;
         return;
     }

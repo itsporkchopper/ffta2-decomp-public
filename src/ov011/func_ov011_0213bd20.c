@@ -64,7 +64,7 @@ extern s32 func_020b51d4(Obj *);
 extern Ent *func_020cb494(s32);
 extern s32 UnitData_GetProperty(s32, s32, s32);
 extern void *Msg_GetString(u16, s32, s32);
-extern s32 func_020b7c40(Obj *, u8, void *);
+extern s32 Unit_SummarizeAbilityGroupLearning(Obj *, u8, void *);
 extern s32 func_ov011_0213bc9c(Obj *);
 extern s32 SaveData_GetFlag(void);
 extern s32 func_020ef63c(s32, s32, s32, s32, void *, s32, s32);
@@ -132,12 +132,12 @@ s32 func_ov011_0213bd20(Self *self) {
             it->f10 = 1;
         }
         if (e->b6 != 0 && e->b7 != 0) {
-            if (func_020b7c40(obj, e->b6, 0) < e->b7) {
+            if (Unit_SummarizeAbilityGroupLearning(obj, e->b6, 0) < e->b7) {
                 it->f9 = 0;
             }
         }
         if (e->b8 != 0 && e->b9 != 0) {
-            if (func_020b7c40(obj, e->b8, 0) < e->b9) {
+            if (Unit_SummarizeAbilityGroupLearning(obj, e->b8, 0) < e->b9) {
                 it->f9 = 0;
             }
         }
@@ -168,7 +168,7 @@ s32 func_ov011_0213bd20(Self *self) {
             it->ba = Unit_CalculateDerivedProperty(obj, 0, 0x75) - buf[6];
             obj->b6 = c;
         }
-        func_020b7c40(obj, (u8)UnitData_GetProperty(0, e->b3, 0x7a), sz);
+        Unit_SummarizeAbilityGroupLearning(obj, (u8)UnitData_GetProperty(0, e->b3, 0x7a), sz);
         if (sz[0] == sz[1]) {
             it->f8 = 1;
         }
@@ -190,7 +190,7 @@ s32 func_ov011_0213bd20(Self *self) {
             it->f10 = 1;
             it->h6 = 0xcb91;
             it->f11 = 1;
-            func_020b7c40(obj, (u8)UnitData_GetProperty(0, (u8)it->h4, 0x7a), sz);
+            Unit_SummarizeAbilityGroupLearning(obj, (u8)UnitData_GetProperty(0, (u8)it->h4, 0x7a), sz);
             if (sz[0] == sz[1]) {
                 it->f8 = 1;
             }
@@ -220,7 +220,7 @@ s32 func_ov011_0213bd20(Self *self) {
             it->f10 = 1;
             it->h6 = 0xcb91;
             it->f11 = 1;
-            func_020b7c40(obj, (u8)UnitData_GetProperty(0, (u8)it->h4, 0x7a), sz);
+            Unit_SummarizeAbilityGroupLearning(obj, (u8)UnitData_GetProperty(0, (u8)it->h4, 0x7a), sz);
             if (sz[0] == sz[1]) {
                 it->f8 = 1;
             }

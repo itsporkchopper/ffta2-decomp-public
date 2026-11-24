@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 
-extern void func_0202dc34(u8 *o, s32 t);
+extern void EfxNodeResource_RelocateCommonTables(u8 *o, s32 t);
 extern void Curve_RelocateVectorTables(u8 *p, s32 t);
 extern void Curve_RelocateChannelTables(u8 *p, s32 t);
 extern s32 func_02036aac(s32 a, s32 b, s32 c);
@@ -10,7 +10,7 @@ u8 *func_02030020(u8 *o, s32 t)
 {
     u8 *p;
     s32 i;
-    func_0202dc34(o, t);
+    EfxNodeResource_RelocateCommonTables(o, t);
     Curve_RelocateVectorTables(o + 0x27c, t);
     Curve_RelocateVectorTables(o + 0x2b0, t);
     Curve_RelocateChannelTables(o + 0x2e4, t);

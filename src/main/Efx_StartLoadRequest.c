@@ -9,7 +9,7 @@ extern const char data_0211c23c[], data_0211c24c[], data_0211c258[], data_0211c2
 extern const char data_0211c278[], data_0211c288[], data_0211c294[], data_0211c2ac[];
 extern void sprintf(char *d, const char *f, u32 a);
 extern void strcat(char *d, const char *s);
-extern u32 func_0201d65c(void);
+extern u32 Language_GetResourceCode(void);
 extern void OS_SPrintf(char *d, const char *f, u32 a);
 extern u32 FileEntry_Open(char *s);
 extern void FileEntry_StartRead(u32 a, u32 b, u32 c);
@@ -39,7 +39,7 @@ BOOL Efx_StartLoadRequest(u32 resourceKind, u32 resourceId, u32 sizeBytes, u32 r
         strcat(path, pathSuffix);
         break;
     case 8:
-        OS_SPrintf(path, data_0211c294, func_0201d65c());
+        OS_SPrintf(path, data_0211c294, Language_GetResourceCode());
         sprintf(pathSuffix, data_0211c2ac, resourceId);
         strcat(path, pathSuffix);
         break;

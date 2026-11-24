@@ -14,7 +14,7 @@ typedef struct {
 
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020b5110(void *);
-extern void func_020b8654(void *, s32);
+extern void Unit_ClearPrimaryAbilityLearning(void *, s32);
 extern s32 Unit_GetDataProperty(void *, s32);
 extern void BattleSlot_UpdateDerivedProperties(void);
 
@@ -27,7 +27,7 @@ O *func_02098bf8(O *o)
 {
     if (zero6(o)) return 0;
     if (func_020b5110(o) == 0) return 0;
-    func_020b8654(o, 1);
+    Unit_ClearPrimaryAbilityLearning(o, 1);
     o->f6 = 0x34;
     o->f10 = Unit_GetDataProperty(o, 0x4d);
     o->f12 = Unit_GetDataProperty(o, 0x4e);

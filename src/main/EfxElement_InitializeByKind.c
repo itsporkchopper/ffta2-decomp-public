@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_02030e0c(u8 *p, s32 a, s32 b);
+extern s32 EfxElement_InitializeCommonState(u8 *p, s32 a, s32 b);
 extern s32 func_020334f0(u8 *p, s32 a, s32 b);
 extern s32 func_02032bb8(u8 *p, s32 a, s32 b);
 extern s32 func_02031c98(u8 *p, s32 a, s32 b);
@@ -14,7 +14,7 @@ extern s32 func_020f9ca8(u8 *p, s32 a, s32 b);
 s32 EfxElement_InitializeByKind(u8 *element, s32 nodeContext, s32 b)
 {
     switch (*element) {
-    case 0: return func_02030e0c(element, nodeContext, b);
+    case 0: return EfxElement_InitializeCommonState(element, nodeContext, b);
     case 2: return func_020334f0(element, nodeContext, b);
     case 5: return func_02032bb8(element, nodeContext, b);
     case 0xa2: return func_02031c98(element, nodeContext, b);

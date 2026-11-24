@@ -10,7 +10,7 @@ extern const char data_0211c194[], data_0211c1a4[], data_0211c1b0[], data_0211c1
 extern const char data_0211c218[], data_0211c230[];
 extern void sprintf(char *d, const char *f, u32 a);
 extern void strcat(char *d, const char *s);
-extern u32 func_0201d65c(void);
+extern u32 Language_GetResourceCode(void);
 extern void OS_SPrintf(char *d, const char *f, u32 a);
 extern u32 FileEntry_Open(char *s);
 extern u32 FileEntry_GetSize(u32 a);
@@ -41,16 +41,16 @@ u32 Efx_GetResourceFileSize(u32 resourceKind, u32 resourceId)
         strcat(path, pathSuffix);
         break;
     case 4:
-        OS_SPrintf(path, data_0211c1b0, func_0201d65c());
+        OS_SPrintf(path, data_0211c1b0, Language_GetResourceCode());
         break;
     case 6:
-        OS_SPrintf(path, data_0211c1d4, func_0201d65c());
+        OS_SPrintf(path, data_0211c1d4, Language_GetResourceCode());
         break;
     case 7:
         { S30 *dst = (S30 *)path; const S30 *src = (const S30 *)data_0211c1f8; *dst = *src; }
         break;
     case 8:
-        OS_SPrintf(path, data_0211c218, func_0201d65c());
+        OS_SPrintf(path, data_0211c218, Language_GetResourceCode());
         sprintf(pathSuffix, data_0211c230, resourceId);
         strcat(path, pathSuffix);
         break;

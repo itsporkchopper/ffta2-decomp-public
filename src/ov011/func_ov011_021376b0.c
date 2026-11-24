@@ -33,9 +33,9 @@ extern u32 Unit_GetProperty(u8 *, s32);
 extern s32 func_0208ac10(void);
 extern s32 func_020bc1e8(u8 *);
 extern Ent *func_020cb02c(s32);
-extern void func_020b7ffc(void *, L8 *);
+extern void AbilityGroup_CopyUnitMask(void *, L8 *);
 extern s32 BitArray_Test(L8 *, u32);
-extern s32 func_020b7c40(u8 *, u32, u32 *);
+extern s32 Unit_SummarizeAbilityGroupLearning(u8 *, u32, u32 *);
 extern void func_0208a780(void *, void *, s32, s32, void *);
 extern s32 func_ov011_02137674(s32 *, s32 *);
 extern u8 func_ov011_02137600(Self *);
@@ -89,9 +89,9 @@ go:
             goto done;
         }
         p = func_020cb02c(k);
-        func_020b7ffc((u8 *)p + 4, &st.l8);
+        AbilityGroup_CopyUnitMask((u8 *)p + 4, &st.l8);
         if (BitArray_Test(&st.l8, a5) != 0 || p->b4) {
-            r = func_020b7c40(o, (u8)k, &st.l10);
+            r = Unit_SummarizeAbilityGroupLearning(o, (u8)k, &st.l10);
             if (k == a10 || p->b4 || r != 0) {
                 tab->w[tab->h2] = k & 0xff;
                 tab->h2 = tab->h2 + 1;

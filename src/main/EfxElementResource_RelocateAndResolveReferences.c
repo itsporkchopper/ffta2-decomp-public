@@ -1,0 +1,52 @@
+#include "types.h"
+
+extern void *func_0202ba84(void *p, s32 a);
+extern void func_ov000_01fff9fc(void *p, s32 a);
+extern void Curve_RelocateVectorTables(void *p, s32 a);
+extern void Curve_RelocateChannelTables(void *p, s32 a);
+extern void func_ov000_01ffee54(void *p, s32 a);
+extern void func_ov000_01fffa38(void *p, s32 a);
+extern void *func_02036aac(s32 a, s32 b, s32 c);
+
+typedef struct { u8 b[0xd8]; } ED8;
+typedef struct {
+    u8 pad[0x150];
+    ED8 componentBlocks[4];
+    u8 q[0x30];
+    void *resolvedReferences[0x20];
+} P;
+
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+void *EfxElementResource_RelocateAndResolveReferences(P *elementResource, s32 relocationDelta)
+{
+    u8 *referenceSelectors;
+    s32 i;
+    func_0202ba84(elementResource, relocationDelta);
+    func_ov000_01fff9fc((u8 *)elementResource + 0x50, relocationDelta);
+    Curve_RelocateVectorTables((u8 *)elementResource + 0x94, relocationDelta);
+    Curve_RelocateVectorTables((u8 *)elementResource + 0xc8, relocationDelta);
+    Curve_RelocateVectorTables((u8 *)elementResource + 0xfc, relocationDelta);
+    Curve_RelocateChannelTables((u8 *)elementResource + 0x130, relocationDelta);
+    func_ov000_01ffee54((u8 *)elementResource + 0x140, relocationDelta);
+    i = 0;
+    goto c1;
+b1:
+    func_ov000_01fffa38(&elementResource->componentBlocks[i], relocationDelta);
+    i++;
+c1:
+    if (i < 4) goto b1;
+    referenceSelectors = elementResource->q;
+    i = 0;
+    goto c2;
+b2:
+    if (referenceSelectors[i] != 0) {
+        elementResource->resolvedReferences[i] = func_02036aac(0, 0x54, referenceSelectors[i]);
+    } else {
+        elementResource->resolvedReferences[i] = 0;
+    }
+    i++;
+c2:
+    if (i < 0x20) goto b2;
+    return (u8 *)elementResource + 0x560;
+}

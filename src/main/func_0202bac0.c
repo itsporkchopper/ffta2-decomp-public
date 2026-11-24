@@ -2,7 +2,7 @@
 
 extern void func_0202ba84(void *p, s32 a);
 extern void func_0202befc(void *p, s32 a);
-extern void func_0202be28(void *p, s32 a);
+extern void EfxElementResource_RelocateAndResolveReferences(void *p, s32 a);
 extern void func_0202b9e4(void *p, s32 a);
 extern void func_02040e5c(void *p, s32 a);
 extern void func_020e7e90(void *p, s32 a);
@@ -18,7 +18,7 @@ void func_0202bac0(u8 *p, s32 a)
     switch (p[0x44]) {
     case 0: func_0202ba84(p, a); break;
     case 2: func_0202befc(p, a); break;
-    case 5: func_0202be28(p, a); break;
+    case 5: EfxElementResource_RelocateAndResolveReferences(p, a); break;
     case 0xa2: func_0202b9e4(p, a); break;
     case 13: func_02040e5c(p, a); break;
     case 14: func_020e7e90(p, a); break;

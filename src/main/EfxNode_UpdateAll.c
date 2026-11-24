@@ -4,7 +4,7 @@ typedef struct L { struct L *prev; struct L *next; } L;
 typedef struct G { s32 f0; L *head; L *tail; } G;
 extern G *data_02128b80;
 extern L *gEfxCurrentNode;
-extern s32 func_0202e9a8(L *l, s32 t);
+extern s32 EfxNode_Update(L *l, s32 t);
 extern void EfxNode_Release(L *l);
 
 void EfxNode_UpdateAll(s32 delta)
@@ -17,7 +17,7 @@ void EfxNode_UpdateAll(s32 delta)
 b:
     nextNode = node->next;
     gEfxCurrentNode = node;
-    if (func_0202e9a8(node, delta) == 0) EfxNode_Release(node);
+    if (EfxNode_Update(node, delta) == 0) EfxNode_Release(node);
     node = nextNode;
 c:
     if (node != 0) goto b;

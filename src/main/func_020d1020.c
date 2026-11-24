@@ -28,7 +28,7 @@ extern struct {
 extern u8 data_021315cc[];
 
 extern s32 Battle_GetContext(void);
-extern s32 func_02030e0c(u8 *, s32, s32);
+extern s32 EfxElement_InitializeCommonState(u8 *, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern s32 func_02029d7c(s32);
@@ -74,7 +74,7 @@ u32 func_020d1020(S *s, s32 a, s32 b)
     u32 z8;
 
     g = (u8 *)Battle_GetContext();
-    if (func_02030e0c((u8 *)s, a, b) == 0) return 0;
+    if (EfxElement_InitializeCommonState((u8 *)s, a, b) == 0) return 0;
     o = s->f10;
     MI_CpuFill8(s->e, 0, 0x168);
     MI_CpuFill8(data_021315cc, 0, 0x14);

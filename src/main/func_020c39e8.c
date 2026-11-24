@@ -9,7 +9,7 @@ typedef struct { u32 u; u8 b4; u8 b5; u8 b6[4]; u16 ha; u8 pc[0x70]; u16 h7c; } 
 typedef struct { u32 w; u8 pad[0xc]; u32 f10; u8 p14[4]; u8 b18; u8 b19; } LN;
 typedef struct { u32 pad : 12; u32 b12 : 1; } BF;
 extern s32 func_020c3980(O *o, u32 id);
-extern s32 func_020b8664(u32 u, u32 id);
+extern s32 Unit_CalculateAbilityCost(u32 u, u32 id);
 extern u8 *Battle_GetContext(void);
 extern T *func_02082a50(u8 *g);
 extern void func_02082a30(u8 *g, T *t);
@@ -33,7 +33,7 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
     T *t;
     u8 *p;
     lo = func_020c3980(o, id);
-    v = func_020b8664(o->u, id);
+    v = Unit_CalculateAbilityCost(o->u, id);
     if (v != 0) {
         s32 s = o->h7c - v;
         if (s < 0) s = 0;

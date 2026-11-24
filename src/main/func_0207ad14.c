@@ -55,7 +55,7 @@ typedef struct C {
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *func_0207b898(void *);
-extern u32 func_020b82c8(u32, u32);
+extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern E *func_0207b8dc(void *, s32, s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_02070acc(void *, void *);
@@ -88,7 +88,7 @@ body:
     t = (T *)func_0207b898(a);
     ((u8 *)t)[0x35] = 3;
     t->f1c = 0x3b;
-    t->f20 = (u16)func_020b82c8(0x3b, 3);
+    t->f20 = (u16)UnitType_FindAbilityEntryIndex(0x3b, 3);
     e = func_0207b8dc(t, 0, 0);
     e->f10 = n->f10;
     y = Unit_GetBattleSlotProperty(e->f10, 0x2f);

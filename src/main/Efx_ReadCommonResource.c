@@ -1,7 +1,7 @@
 #include "types.h"
 extern const char data_0211c2b8[], data_0211c2d0[], data_0211c2f4[], data_0211c318[];
 extern void OS_SPrintf(char *d, const char *f, u32 a);
-extern u32 func_0201d65c(void);
+extern u32 Language_GetResourceCode(void);
 extern u32 FileEntry_Open(const char *s);
 extern void FileEntry_ReadBlocking(u32 a, u32 b, u32 c);
 extern void FileEntry_Close(u32 a);
@@ -14,11 +14,11 @@ void Efx_ReadCommonResource(u32 resourceKind, u32 x, u32 sizeBytes, u32 buffer)
         fileEntry = FileEntry_Open(data_0211c2b8);
         break;
     case 4:
-        OS_SPrintf(path, data_0211c2d0, func_0201d65c());
+        OS_SPrintf(path, data_0211c2d0, Language_GetResourceCode());
         fileEntry = FileEntry_Open(path);
         break;
     case 6:
-        OS_SPrintf(path, data_0211c2f4, func_0201d65c());
+        OS_SPrintf(path, data_0211c2f4, Language_GetResourceCode());
         fileEntry = FileEntry_Open(path);
         break;
     case 8:

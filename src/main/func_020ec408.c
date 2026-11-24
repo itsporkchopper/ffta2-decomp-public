@@ -11,7 +11,7 @@ extern u8 *Battle_GetContext(void);
 extern void func_02082154(u8 *, u32, T *);
 extern void func_020ec94c(void);
 extern s32 func_020ec984(void);
-extern u8 *func_0201d65c(void);
+extern u8 *Language_GetResourceCode(void);
 extern void OS_SPrintf(char *, const u8 *, ...);
 extern Tbl *File_ReadAllocated(char *, u32 *, T *, u32);
 extern u32 func_020e8e90(Tbl *, Tbl *);
@@ -70,9 +70,9 @@ c0:
         r4 = 0;
         t2 = 0;
     } else {
-        OS_SPrintf(buf, (u8 *)data_0211e338, func_0201d65c());
+        OS_SPrintf(buf, (u8 *)data_0211e338, Language_GetResourceCode());
         r6 = File_ReadAllocated(buf, &sz1, self, 1);
-        OS_SPrintf(buf, (u8 *)data_0211e35c, func_0201d65c());
+        OS_SPrintf(buf, (u8 *)data_0211e35c, Language_GetResourceCode());
         r7 = File_ReadAllocated(buf, &sz2, self, 1);
         w.f18 = r6->f4;
         r4 = (Tk *)func_020e8e90(r6, r7);

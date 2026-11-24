@@ -61,7 +61,7 @@ extern void func_0201f698(u32);
 extern void func_02113fac(void);
 extern void func_02113fc0(void);
 extern s32 func_0210cf9c(u16 *);
-extern u32 func_0201d63c(void);
+extern u32 Language_GetResourceIndex(void);
 extern s32 func_0210d16c(u32, u16 *, u8 *, u32, u32);
 extern void OS_ReleaseLockID(u32);
 extern void func_021129b8(s32);
@@ -443,7 +443,7 @@ fin:
                     w.key[1] = 0x41;
                     w.key[2] = 0x4e;
                     w.key[3] = 0x47;
-                    w.key[4] = func_0201d63c();
+                    w.key[4] = Language_GetResourceIndex();
                     r = func_0210d16c(0, &w.buf36, w.key, 5, r - 5);
                     OS_ReleaseLockID(w.buf36);
                     w.buf36 = 0;

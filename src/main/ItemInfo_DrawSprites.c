@@ -26,7 +26,7 @@ extern u32 ItemAbility_BuildLearningRows(u32 o, u32 h, u32 c, void *out);
 extern u32 ItemInfo_GetAbilityIconIndex(u32 a);
 extern void ItemInfo_UploadAbilityProgressBar(u8 a, u32 b, u16 c);
 extern void ItemInfo_UploadJobLabel(u8 a, u32 b);
-extern s32 func_020b8978(u32 a);
+extern s32 AbilityProgress_GetDisplayValue(u32 a);
 extern void ItemInfo_DrawNumber(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
 extern u32 Unit_GetProperty(u32 o, u32 i);
 extern s32 _s32_div_f(s32 a, s32 b);
@@ -103,7 +103,7 @@ void ItemInfo_DrawSprites(u32 a)
             case 4: x = data_02132c14[0x7c / 2]; y = data_02132c14[0x84 / 2]; break;
             case 5: x = data_02132c14[0x7e / 2]; y = data_02132c14[0x84 / 2]; break;
             }
-            ItemInfo_DrawNumber(0, (s16)func_020b8978(q), 3, (s16)(gItemInfoDetailPanel[0].fc + x), (s16)(gItemInfoDetailPanel[0].fe + y), data_02132c14[0xc / 2], 0, 0, -1, 0, 0);
+            ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(q), 3, (s16)(gItemInfoDetailPanel[0].fc + x), (s16)(gItemInfoDetailPanel[0].fe + y), data_02132c14[0xc / 2], 0, 0, -1, 0, 0);
         }
     n4:
         i++;
@@ -133,7 +133,7 @@ void ItemInfo_DrawSprites(u32 a)
                     if (((E *)p)->b8 != 0) {
                         MenuGraphics_DrawSubSpriteRange(data_02132ae0.f0c + (i + 0x26) * 8, 7, -1, gItemInfoDetailPanel[0].fc, gItemInfoDetailPanel[0].fe, 1, 0, -1);
                         ItemInfo_UploadAbilityProgressBar(i, ((E *)p)->bb, ((E *)p)->ba);
-                        ItemInfo_DrawNumber(0, (s16)func_020b8978(((E *)p)->ba), 3, (s16)(gItemInfoDetailPanel[0].fc + data_02132c14[0x60 / 2]), (s16)(gItemInfoDetailPanel[0].fe + data_02132c76[i]), data_02132c14[0xc / 2], 0, 0, -1, 0, 0);
+                        ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(((E *)p)->ba), 3, (s16)(gItemInfoDetailPanel[0].fc + data_02132c14[0x60 / 2]), (s16)(gItemInfoDetailPanel[0].fe + data_02132c76[i]), data_02132c14[0xc / 2], 0, 0, -1, 0, 0);
                     }
                 }
             }

@@ -23,7 +23,7 @@ typedef struct {
     u32 f214;
 } S;
 
-extern s32 func_02030e0c(void);
+extern s32 EfxElement_InitializeCommonState(void);
 extern void func_02040f7c(S *s);
 extern s32 DualScreen3D_IsEnabled(void);
 extern void func_0204a874(s32 a);
@@ -31,7 +31,7 @@ extern void func_0204a874(s32 a);
 s32 func_02040ee4(S *s)
 {
     P *p;
-    if (func_02030e0c() == 0) {
+    if (EfxElement_InitializeCommonState() == 0) {
         return 0;
     }
     p = s->f10;

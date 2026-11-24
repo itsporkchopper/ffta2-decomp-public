@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern void *func_0202dc34(void *p, s32 a);
+extern void *EfxNodeResource_RelocateCommonTables(void *p, s32 a);
 extern void Curve_RelocateChannelTables(void *p, s32 a);
 extern void Curve_RelocateVectorTables(void *p, s32 a);
 
 void *func_0202bfec(u8 *p, s32 a)
 {
-    func_0202dc34(p, a);
+    EfxNodeResource_RelocateCommonTables(p, a);
     Curve_RelocateChannelTables(p + 0x27c, a);
     Curve_RelocateChannelTables(p + 0x28c, a);
     Curve_RelocateChannelTables(p + 0x29c, a);

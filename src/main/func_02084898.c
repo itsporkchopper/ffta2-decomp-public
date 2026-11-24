@@ -2,7 +2,7 @@
 extern struct { u8 pad[0x28]; u32 f28; } data_0212e4b0;
 extern u8 gMsgRomIndexPathFmt[];
 extern void Mem_FreeThunk();
-extern u32 func_0201d63c(void);
+extern u32 Language_GetResourceIndex(void);
 extern void OS_SPrintf();
 extern u32 FileEntry_Open();
 extern u32 FileEntry_GetSize(void);
@@ -17,7 +17,7 @@ void func_02084898(void)
         Mem_FreeThunk();
         data_0212e4b0.f28 = 0;
     }
-    OS_SPrintf(buf, gMsgRomIndexPathFmt, func_0201d63c());
+    OS_SPrintf(buf, gMsgRomIndexPathFmt, Language_GetResourceIndex());
     h = FileEntry_Open(buf);
     sz = FileEntry_GetSize();
     r = Mem_AllocFromHeap(0, sz, 6, 0);

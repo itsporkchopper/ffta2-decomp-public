@@ -17,8 +17,8 @@ extern void SystemData_LoadTable(u32, s32);
 extern u32 Unit_ResolveSelector(u32);
 extern u32 func_020a48b0(u32);
 extern void func_02099e50(u32, u32);
-extern u32 func_0201d63c(void);
-extern u32 func_0201d65c(void);
+extern u32 Language_GetResourceIndex(void);
+extern u32 Language_GetResourceCode(void);
 extern void OS_SPrintf(void *, u32, u32);
 extern u32 FileEntry_Open(void *);
 extern s32 FileEntry_GetSize(u32);
@@ -201,7 +201,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 x8 = (u16)r6->f4;
                 if ((u32)x8 < 3) {
                     if (data_021316c0[x8] == 0) {
-                        OS_SPrintf(buf98, *(u32 *)(data_0211e0f4 + 4 + x8 * 4), func_0201d63c());
+                        OS_SPrintf(buf98, *(u32 *)(data_0211e0f4 + 4 + x8 * 4), Language_GetResourceIndex());
                         q->fc = FileEntry_Open(buf98);
                         x9 = FileEntry_GetSize(q->fc);
                         n = r6->b1;
@@ -222,17 +222,17 @@ s32 func_020e40bc(O *op, u32 *mp) {
                     switch (x8) {
                     case 3:
                         r5 = data_021316b4[3];
-                        OS_SPrintf(buf58, data_0211e0f8[3], func_0201d63c());
+                        OS_SPrintf(buf58, data_0211e0f8[3], Language_GetResourceIndex());
                         nm = buf58;
                         break;
                     case 4:
                         r5 = data_021316b4[4];
-                        OS_SPrintf(buf58, data_0211e0f8[4], func_0201d63c());
+                        OS_SPrintf(buf58, data_0211e0f8[4], Language_GetResourceIndex());
                         nm = buf58;
                         break;
                     case 5:
                         r5 = data_021316b4[5];
-                        OS_SPrintf(buf58, data_0211e0f8[5], func_0201d63c());
+                        OS_SPrintf(buf58, data_0211e0f8[5], Language_GetResourceIndex());
                         nm = buf58;
                         break;
                     }
@@ -249,7 +249,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
             }
             case 7: {
                 u32 nm = q->f4;
-                OS_SPrintf(buf18, nm, func_0201d65c());
+                OS_SPrintf(buf18, nm, Language_GetResourceCode());
                 q->fc = FileEntry_Open(buf18);
                 x8 = FileEntry_GetSize(q->fc);
                 n = r6->b1;

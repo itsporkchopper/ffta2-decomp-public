@@ -24,7 +24,7 @@ typedef struct {
 } Self;
 
 extern u8 *PartyMenu_GetSelectedEntry(void *);
-extern void func_020b8920(u8 *, s32);
+extern void Unit_ClearEquipmentAbility(u8 *, s32);
 extern void func_ov011_02134a6c(void *, s32);
 extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
@@ -50,7 +50,7 @@ void func_ov011_02136310(u8 *a, s32 n) {
         *(u16 *)(o + 0x4e) = 0;
         break;
     case 0x64:
-        func_020b8920(o, 0);
+        Unit_ClearEquipmentAbility(o, 0);
         break;
     }
     self->fl |= 0x800;

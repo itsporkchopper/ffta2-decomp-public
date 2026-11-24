@@ -39,7 +39,7 @@ extern void func_02066b14(u8 *h);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern void func_020c9a5c(u8 *h, u32 a, u32 b);
 extern s32 func_020ac130(u8 *h);
-extern void func_020ba740(u8 *h);
+extern void Unit_AssignNumber(u8 *h);
 extern s32 func_020adbe4(void);
 extern void EventScript_FinalizeTaskContext(S *s);
 static inline u32 chk(u8 *h, u32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
@@ -190,7 +190,7 @@ void func_0209b344(S *s)
     case 13:
         h = o->f8;
         if (func_020ac130(h) == 0) return;
-        func_020ba740(h);
+        Unit_AssignNumber(h);
         o->fd = 14;
         break;
     case 14:

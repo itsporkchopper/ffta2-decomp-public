@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void OS_GetOwnerInfo(void *p);
-extern void func_0201d64c(s32 v);
+extern void Language_SetResourceIndex(s32 v);
 
 s32 func_0210d28c(void)
 {
@@ -24,6 +24,6 @@ s32 func_0210d28c(void)
         break;
     }
     if (r == 1) r = 0;
-    func_0201d64c(r);
+    Language_SetResourceIndex(r);
     return r;
 }

@@ -2,13 +2,13 @@
 typedef struct { u32 a, b, c, d, e, f, g, h, i; } G;
 extern G data_02129960;
 extern u8 data_02129984[];
-extern s32 func_02030e0c(void);
+extern s32 EfxElement_InitializeCommonState(void);
 extern void func_0204a7dc(u8 *p);
 extern void func_0204a874(u32 a);
 extern void MTX_Identity22_(u8 *p);
 BOOL func_0204a758(u8 *p)
 {
-    if (func_02030e0c() == 0) return 0;
+    if (EfxElement_InitializeCommonState() == 0) return 0;
     func_0204a7dc(p);
     data_02129960.f = 0;
     data_02129960.e = 0;

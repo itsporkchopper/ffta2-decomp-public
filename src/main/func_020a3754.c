@@ -1,7 +1,7 @@
 #include "types.h"
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020a287c(s32);
-extern s32 func_0201d65c(void);
+extern s32 Language_GetResourceCode(void);
 extern void OS_SPrintf(void *, const char *, ...);
 extern s32 FileEntry_Open(void *);
 extern s32 FileEntry_GetSize(s32);
@@ -13,7 +13,7 @@ s32 func_020a3754(s32 k) {
     s32 a, b;
     MI_CpuFill8(buf, 0, 0x80);
     if (func_020a287c(k) != 0) {
-        OS_SPrintf(buf, gUiTextureSizeLocalizedPathFmt, func_0201d65c(), k);
+        OS_SPrintf(buf, gUiTextureSizeLocalizedPathFmt, Language_GetResourceCode(), k);
     } else {
         OS_SPrintf(buf, gUiTextureSizeSharedPathFmt, k);
     }

@@ -9,9 +9,9 @@ typedef struct {
 } Q;
 
 extern s32 Unit_GetProperty(s32 p, s32 k);
-extern void func_020b84ac(s32 p, s32 k, s32 v, s32 f);
+extern void Unit_LearnAbility(s32 p, s32 k, s32 v, s32 f);
 extern s32 func_020bc1e8(s32 p);
-extern void func_020b8644(s32 p, s32 k);
+extern void Unit_LearnPrimaryAbilities(s32 p, s32 k);
 
 static inline BOOL chk(s32 p)
 {
@@ -26,25 +26,25 @@ void func_02096098(s32 p, Q *q)
         return;
     }
     if ((Unit_GetProperty(p, 0xa) & 0xff) != 0) {
-        func_020b84ac(p, 0xa, q->h0e, 0);
-        func_020b84ac(p, 0xa, q->h10, 0);
-        func_020b84ac(p, 0xa, q->h12, 0);
-        func_020b84ac(p, 0xa, q->h14, 0);
-        func_020b84ac(p, 0xa, q->h16, 0);
-        func_020b84ac(p, 0xa, q->h18, 0);
+        Unit_LearnAbility(p, 0xa, q->h0e, 0);
+        Unit_LearnAbility(p, 0xa, q->h10, 0);
+        Unit_LearnAbility(p, 0xa, q->h12, 0);
+        Unit_LearnAbility(p, 0xa, q->h14, 0);
+        Unit_LearnAbility(p, 0xa, q->h16, 0);
+        Unit_LearnAbility(p, 0xa, q->h18, 0);
     }
     r = Unit_GetProperty(p, 0xb) & 0xff;
     if (func_020bc1e8(p) != 0) {
         if (q->b1a == 0x56) goto skip;
     }
     if (r == 0) goto skip;
-    func_020b84ac(p, 0xb, q->h1c, 0);
-    func_020b84ac(p, 0xb, q->h1e, 0);
-    func_020b84ac(p, 0xb, q->h20, 0);
-    func_020b84ac(p, 0xb, q->h22, 0);
+    Unit_LearnAbility(p, 0xb, q->h1c, 0);
+    Unit_LearnAbility(p, 0xb, q->h1e, 0);
+    Unit_LearnAbility(p, 0xb, q->h20, 0);
+    Unit_LearnAbility(p, 0xb, q->h22, 0);
 skip:
     func_020bc1e8(p);
-    func_020b84ac(p, 0, q->h24, 1);
-    func_020b84ac(p, 0, q->h26, 2);
-    func_020b8644(p, 0);
+    Unit_LearnAbility(p, 0, q->h24, 1);
+    Unit_LearnAbility(p, 0, q->h26, 2);
+    Unit_LearnPrimaryAbilities(p, 0);
 }

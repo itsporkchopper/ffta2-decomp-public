@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s32 func_0201d63c(void);
+extern s32 Language_GetResourceIndex(void);
 
 u32 func_ov010_02133f7c(void)
 {
-    switch (func_0201d63c()) {
+    switch (Language_GetResourceIndex()) {
     case 0:
         return 0;
     case 1:

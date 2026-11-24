@@ -23,8 +23,8 @@ extern s32 Unit_GetProperty(void *, s32);
 extern u8 Unit_AdjustGeneratedGrowthStage(u8, u16);
 extern void *Battle_FindUnitAtTile(u8, u8);
 extern void *func_02093ea4(S *);
-extern void func_020ba740(void *);
-extern void func_020b8644(void *, s32);
+extern void Unit_AssignNumber(void *);
+extern void Unit_LearnPrimaryAbilities(void *, s32);
 
 static inline BOOL bit(void *p, u32 m)
 {
@@ -58,8 +58,8 @@ void *func_02098554(void *a, u8 b, u8 c, u8 d)
         ((R *)a)->f8 = 0;
     }
     q = func_02093ea4(&s);
-    func_020ba740(q);
-    func_020b8644(q, 0);
+    Unit_AssignNumber(q);
+    Unit_LearnPrimaryAbilities(q, 0);
     r = (R *)Unit_GetProperty(q, 1);
     r->f4 = Unit_GetProperty(q, 0x1d);
     r->f6 = 0;

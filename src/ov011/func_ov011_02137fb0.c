@@ -40,7 +40,7 @@ typedef struct {
 
 extern void *PartyMenu_GetSelectedEntry(Self *);
 extern s32 Unit_GetProperty(void *, s32);
-extern s32 func_020b87b0(void *, u32);
+extern s32 Unit_PreviewEquipmentAbilityChange(void *, u32);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02134638(Self *);
 extern void func_ov011_02137e28(Self *, Arg *);
@@ -80,7 +80,7 @@ s32 func_ov011_02137fb0(Self *self, Arg *arg) {
             func_ov011_02134638(self);
             return 0;
         }
-        if (func_020b87b0(o, v) != 0) {
+        if (Unit_PreviewEquipmentAbilityChange(o, v) != 0) {
             if (self->map != 0) {
                 self->map->ba = 11;
             }

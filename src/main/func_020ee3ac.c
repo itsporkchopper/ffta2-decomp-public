@@ -13,7 +13,7 @@ typedef struct {
 extern const char data_0211e468[];
 extern const s32 data_0211e448[];
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_0201d65c(void);
+extern s32 Language_GetResourceCode(void);
 extern void OS_SPrintf(char *buf, const char *fmt, s32 a, s32 b);
 extern s32 File_OpenForRead(char *name, u32 *sz, CB *c);
 extern s32 Mem_AllocHeap5Tail(u32 sz);
@@ -36,7 +36,7 @@ s32 func_020ee3ac(S *s, CB *c)
     i = 0;
     goto cond;
 body:
-    OS_SPrintf(buf, data_0211e468, func_0201d65c(), data_0211e448[i]);
+    OS_SPrintf(buf, data_0211e468, Language_GetResourceCode(), data_0211e448[i]);
     h[i] = File_OpenForRead(buf, &v, c);
     x = Mem_AllocHeap5Tail(v);
     FileEntry_StartRead(h[i], x, v);

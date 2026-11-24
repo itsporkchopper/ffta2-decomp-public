@@ -80,7 +80,7 @@ extern s32 SystemData_GetTable(s32 a);
 extern void SubOam_ClearRange(s32 a, s32 b);
 extern void MenuGraphics_DrawSubSprites(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_020ea9b0(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-extern s32 func_020bacb8(void);
+extern s32 UnitRoster_CountUnits(void);
 extern s32 func_020f638c(void);
 extern s32 func_020e8900(s32 a);
 extern s32 func_020f6290(void);
@@ -245,7 +245,7 @@ c1:
             func_020ea9b0(t1, P[0x2a / 2], P[0x2c / 2], P[0x2e / 2], 4, 0, 5);
             t2 = *(u32 *)(SV() + 0x5dc);
             func_020ea9b0(t2, P[0x30 / 2], P[0x32 / 2], P[0x34 / 2], 8, 0, 6);
-            nb = func_020bacb8();
+            nb = UnitRoster_CountUnits();
             m = func_020f638c();
             xo = 0;
             yo = 0;

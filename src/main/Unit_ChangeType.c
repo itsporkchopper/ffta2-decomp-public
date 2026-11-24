@@ -12,9 +12,9 @@ extern void MI_CpuCopy8(s32 src, void *dst, s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Unit_ClearEquipmentSlots(s32 a);
 extern void Unit_InitRecord(s32 a, UnitReinitConfigView *s);
-extern void func_020b8644(s32 a, s32 b);
+extern void Unit_LearnPrimaryAbilities(s32 a, s32 b);
 extern s32 func_020bc1e8(s32 a);
-extern s32 func_020bae78(s32 a, s32 b);
+extern s32 Unit_HasLearnedAbility(s32 a, s32 b);
 extern s32 Unit_CheckEquipment(s32 a, void *buf, u32 mask, s8 idx);
 extern void Unit_SetEquipmentSlot(s32 a, u8 i, u32 v, s32 one);
 
@@ -49,7 +49,7 @@ void Unit_ChangeType(s32 unit, u8 newUnitType)
     config.hc = 0;
     config.flags = Unit_GetProperty(unit, 8) | 0x8000;
     Unit_InitRecord(unit, &config);
-    func_020b8644(unit, 0);
+    Unit_LearnPrimaryAbilities(unit, 0);
     if ((originalNameMessageAndFlag & 0x8000) == 0) {
         *(u16 *)(unit + 0xc) &= ~0x8000;
     }
@@ -63,12 +63,12 @@ void Unit_ChangeType(s32 unit, u8 newUnitType)
         }
     }
     if (x28 != 0) {
-        if (func_020bae78(unit, x28) != 0) {
+        if (Unit_HasLearnedAbility(unit, x28) != 0) {
             *(u16 *)(unit + 0x4e) = x28;
         }
     }
     if (x29 != 0) {
-        if (func_020bae78(unit, x29) != 0) {
+        if (Unit_HasLearnedAbility(unit, x29) != 0) {
             *(u16 *)(unit + 0x50) = x29;
         }
     }

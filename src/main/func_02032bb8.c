@@ -4,7 +4,7 @@
 typedef struct { s32 a; s32 b; } P;
 typedef struct { u8 pad[0x4d0]; u8 pad4 : 4; u8 b4 : 1; u8 f4d1; } X;
 typedef struct { u8 pad0[0x10]; u8 *d; u8 pad1[0x250 - 0x14]; s32 f250; P p[2]; } O;
-extern s32 func_02030e0c(O *o, void *a, s32 b);
+extern s32 EfxElement_InitializeCommonState(O *o, void *a, s32 b);
 extern void func_02032ce4(O *o);
 extern s32 Rand_NextBelow(s32 a);
 extern s32 func_ov000_01ffe35c(s32 n);
@@ -18,7 +18,7 @@ s32 func_02032bb8(O *o, void *a, s32 b)
     u8 *d;
     s32 i;
     s32 off;
-    if (func_02030e0c(o, a, b) == 0) return 0;
+    if (EfxElement_InitializeCommonState(o, a, b) == 0) return 0;
     func_02032ce4(o);
     d = o->d;
     pa = d + 0x1fc;

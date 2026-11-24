@@ -25,7 +25,7 @@ extern E *ItemData_GetRecord(u32 h);
 extern void Unit_CalculateEquipmentStats(void *out, u32 o, u32 z);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 SaveData_GetByteVariable(u32 n);
-extern void func_020b7c40(u32 o, u32 id, void *out);
+extern void Unit_SummarizeAbilityGroupLearning(u32 o, u32 id, void *out);
 extern void ItemInfo_DrawSprites(u32 a);
 
 static inline s32 valid(u32 h) { if (h != 0 && h < 0x19c) return 1; return 0; }
@@ -125,7 +125,7 @@ not13:
     }
 fin:
     o = gItemInfoState.f14;
-    func_020b7c40(o, Unit_GetProperty(o, 0xa) & 0xff, &l.a0);
+    Unit_SummarizeAbilityGroupLearning(o, Unit_GetProperty(o, 0xa) & 0xff, &l.a0);
     MenuGraphics_DrawSubSprites(-1, data_02132ae0.f0c + 0x148, (s16)(_s32_div_f(l.a0 * 0x5e, l.a1) + 0x22), 0x60, 3, 0, -1, 0);
     ItemInfo_DrawSprites(0);
     MenuGraphics_QueueSubOam();

@@ -6,7 +6,7 @@ extern struct { u8 pad[0x28]; u32 f28; } data_0212e4b0;
 extern u8 gMsgGroupPakPathFmt[];
 extern s32 MsgGroup_FindIndex();
 extern s32 MsgGroup_GetLoadState();
-extern u32 func_0201d63c(void);
+extern u32 Language_GetResourceIndex(void);
 extern void OS_SPrintf();
 extern u32 FileEntry_OpenPacked();
 extern s32 FileEntry_GetSize(void);
@@ -20,7 +20,7 @@ s32 func_02084bc0(u32 a, s32 b)
     e = (E *)(u32)(MsgGroup_FindIndex((u16)(b * 1000)));
     if (MsgGroup_GetLoadState(b) != 0) return 0;
     e = &gMsgGroups[(s32)e];
-    OS_SPrintf(buf, gMsgGroupPakPathFmt, func_0201d63c());
+    OS_SPrintf(buf, gMsgGroupPakPathFmt, Language_GetResourceIndex());
     e->f8 = FileEntry_OpenPacked(data_0212e4b0.f28, buf, b, 1);
     e->fc = FileEntry_GetSize();
     { s32 m = e->fc; s32 f; f = m < 0 ? 0 : (m = m, 1); if (m < 0) m = -m; e->f10 = Mem_AllocFromHeap(a, m, 1, f); }

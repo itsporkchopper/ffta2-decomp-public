@@ -34,7 +34,7 @@ extern void UnitActor_Release(void *, u32);
 extern void func_020611b8(void *, u32, u32, u32, u32 *, u32, u32);
 extern s32 func_020adbe4(void);
 extern void func_020ad2dc(u32 *, u32, u32);
-extern void func_020baa44(u32);
+extern void Unit_RemoveFromBattle(u32);
 extern void func_02062034(void);
 extern void func_0206eb8c(u32);
 extern void func_02082388(u8 *, T *, u32, u32, u32);
@@ -123,7 +123,7 @@ c3:
                 r9->f0c(1);
             } while (func_020adbe4() != 1);
         }
-        func_020baa44(d);
+        Unit_RemoveFromBattle(d);
         func_02062034();
     }
     func_0206eb8c(r8);

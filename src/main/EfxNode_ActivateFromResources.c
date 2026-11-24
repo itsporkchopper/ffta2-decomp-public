@@ -11,10 +11,10 @@ extern T *data_02128b74;
 extern K *data_02128f44;
 extern L *EfxNode_Find(s32 a, s32 b, s32 c);
 extern L *EfxNode_Create(void);
-extern s32 func_0202dd74(L *l, P5 *p, u8 *q, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern s32 EfxNode_Initialize(L *l, P5 *p, u8 *q, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void EfxNode_AddTransformKeyReference(s32 a, s32 b);
 extern s32 func_ov000_01ffed38(P5 *p, s32 n);
-extern void func_0202ed64(L *l, s32 t, s32 s);
+extern void EfxNode_EmitElement(L *l, s32 t, s32 s);
 
 u32 EfxNode_ActivateFromResources(s32 idx, s32 elementResourceId, s32 r2, s32 r3, s32 compoundKey, s32 s1, s32 sourceObject)
 {
@@ -33,7 +33,7 @@ u32 EfxNode_ActivateFromResources(s32 idx, s32 elementResourceId, s32 r2, s32 r3
     if (node == 0) {
         node = EfxNode_Create();
         if (node == 0) return 0;
-        if (func_0202dd74(node, nodeResource, elementResource, r2, r3, compoundKey, s1, sourceObject) == 0) return 0;
+        if (EfxNode_Initialize(node, nodeResource, elementResource, r2, r3, compoundKey, s1, sourceObject) == 0) return 0;
         EfxNode_AddTransformKeyReference(compoundKey, node->contextIndex);
     }
     node->f104 = sourceObject;
@@ -42,7 +42,7 @@ u32 EfxNode_ActivateFromResources(s32 idx, s32 elementResourceId, s32 r2, s32 r3
     i = 0;
     goto c;
 b:
-    func_0202ed64(node, r3, sourceObject);
+    EfxNode_EmitElement(node, r3, sourceObject);
     i++;
 c:
     if (i < activationCount) goto b;

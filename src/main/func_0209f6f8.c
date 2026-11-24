@@ -1,8 +1,8 @@
 #include "types.h"
 extern u8 *Unit_ResolveSelector(s32 a);
 extern s32 Unit_GetProperty(u8 *p, s32 a);
-extern s32 func_020b81f0(u32 a, u32 b, u32 c);
-extern void func_020b84ac(u8 *p, u32 a, u32 b, u32 c);
+extern s32 UnitType_FindForAbility(u32 a, u32 b, u32 c);
+extern void Unit_LearnAbility(u8 *p, u32 a, u32 b, u32 c);
 s32 func_0209f6f8(u8 *self, u8 *cmd) {
     u8 *p = Unit_ResolveSelector(cmd[2]);
     u16 idw = cmd[3] | (cmd[4] << 8);
@@ -17,9 +17,9 @@ s32 func_0209f6f8(u8 *self, u8 *cmd) {
     if (kind == 0) {
         s32 a = Unit_GetProperty(p, 5);
         s32 b = Unit_GetProperty(p, 4);
-        v = func_020b81f0(a & 0xff, b & 0xff, id);
+        v = UnitType_FindForAbility(a & 0xff, b & 0xff, id);
         if (v == 0xff) return 0x10;
     }
-    func_020b84ac(p, (u16)(v | 0xf000), id, kind);
+    Unit_LearnAbility(p, (u16)(v | 0xf000), id, kind);
     return 0x10;
 }

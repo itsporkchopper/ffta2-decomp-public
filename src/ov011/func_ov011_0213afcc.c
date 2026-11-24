@@ -56,9 +56,9 @@ extern void func_ov011_0213af98(Item *, s32);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020bc1e8(void *);
 extern void *Msg_GetString(u16, s32, s32);
-extern s32 func_020b7c40(void *, u8, u16 *);
+extern s32 Unit_SummarizeAbilityGroupLearning(void *, u8, u16 *);
 extern Ent *func_020cb02c(s32);
-extern void func_020b7ffc(void *, void *);
+extern void AbilityGroup_CopyUnitMask(void *, void *);
 extern s32 BitArray_Test(void *, s32);
 extern void func_020b37c4(Obj *, s16, s32, s32);
 extern void func_020b3be0(Obj *, s32, s32, s32);
@@ -116,7 +116,7 @@ s32 func_ov011_0213afcc(Self *self) {
     it[1].f25 = 0;
     it[1].f26 = 1;
     it[1].f27 = 1;
-    func_020b7c40(obj, (u8)it[1].id, sz);
+    Unit_SummarizeAbilityGroupLearning(obj, (u8)it[1].id, sz);
     {
         u16 t6 = sz[1];
         it[1].h4 = sz[0];
@@ -135,7 +135,7 @@ s32 func_ov011_0213afcc(Self *self) {
         it->f26 = 0;
         it->f25 = 0;
         it->f27 = 1;
-        func_020b7c40(obj, (u8)it->id, sz);
+        Unit_SummarizeAbilityGroupLearning(obj, (u8)it->id, sz);
         {
             u16 t6 = sz[1];
             it->h4 = sz[0];
@@ -163,11 +163,11 @@ body:
             goto next;
         }
         e = func_020cb02c(i);
-        func_020b7ffc((u8 *)e + 4, tmp);
+        AbilityGroup_CopyUnitMask((u8 *)e + 4, tmp);
         if (BitArray_Test(tmp, a4) == 0 && !e->fl4) {
             goto next;
         }
-        r = func_020b7c40(obj, (u8)i, sz);
+        r = Unit_SummarizeAbilityGroupLearning(obj, (u8)i, sz);
         if (i != id) {
             if (!e->fl4 && r == 0) {
                 goto next;

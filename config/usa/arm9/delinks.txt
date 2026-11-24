@@ -2596,11 +2596,11 @@ src/main/ExpHeap_AllocateTail.c:
     complete
     .text       start:0x0201ad24 end:0x0201add4
 
-src/main/func_0201d794.c:
+src/main/Graphics_InitDisplayState.c:
     complete
     .text       start:0x0201d794 end:0x0201d8a4
 
-src/main/func_0201d8a4.c:
+src/main/Graphics_InitHardware.c:
     complete
     .text       start:0x0201d8a4 end:0x0201d8b4
 
@@ -2612,11 +2612,11 @@ src/main/Pad_Enable.c:
     complete
     .text       start:0x0201eab4 end:0x0201eac8
 
-src/main/func_0201d8b4.c:
+src/main/System_InitCoreServices.c:
     complete
     .text       start:0x0201d8b4 end:0x0201d968
 
-src/main/func_0201d968.c:
+src/main/Graphics_EnableDisplays.c:
     complete
     .text       start:0x0201d968 end:0x0201d990
 
@@ -2624,7 +2624,7 @@ src/main/Pad_GetHeld.c:
     complete
     .text       start:0x0201eac8 end:0x0201ead8
 
-src/main/func_0201d990.c:
+src/main/System_InitApplicationServices.c:
     complete
     .text       start:0x0201d990 end:0x0201d9b0
 
@@ -2632,7 +2632,7 @@ src/main/Pad_GetPressed.c:
     complete
     .text       start:0x0201ead8 end:0x0201eae8
 
-src/main/func_0201d9b0.c:
+src/main/Task_ResetListPointers.c:
     complete
     .text       start:0x0201d9b0 end:0x0201d9d0
 
@@ -2992,7 +2992,7 @@ src/main/func_0201d62c.c:
     complete
     .text       start:0x0201d62c end:0x0201d63c
 
-src/main/func_0201d63c.c:
+src/main/Language_GetResourceIndex.c:
     complete
     .text       start:0x0201d63c end:0x0201d64c
 
@@ -3000,7 +3000,7 @@ src/main/func_0201e3a8.c:
     complete
     .text       start:0x0201e3a8 end:0x0201e408
 
-src/main/func_0201d64c.c:
+src/main/Language_SetResourceIndex.c:
     complete
     .text       start:0x0201d64c end:0x0201d65c
 
@@ -3012,7 +3012,7 @@ src/main/func_0201e4dc.c:
     complete
     .text       start:0x0201e4dc end:0x0201e4f8
 
-src/main/func_0201d65c.c:
+src/main/Language_GetResourceCode.c:
     complete
     .text       start:0x0201d65c end:0x0201d6c0
 
@@ -3020,7 +3020,7 @@ src/main/func_0201e408.c:
     complete
     .text       start:0x0201e408 end:0x0201e448
 
-src/main/func_0201d6c0.c:
+src/main/System_HandleVBlank.c:
     complete
     .text       start:0x0201d6c0 end:0x0201d720
 
@@ -3028,7 +3028,7 @@ src/main/func_0201e448.c:
     complete
     .text       start:0x0201e448 end:0x0201e490
 
-src/main/func_0201d720.c:
+src/main/Graphics_InitMemoryAndTransferQueues.c:
     complete
     .text       start:0x0201d720 end:0x0201d794
 
@@ -3848,7 +3848,7 @@ src/main/EfxTransformResource_ReleaseTable.c:
     complete
     .text       start:0x02028df0 end:0x02028e50
 
-src/main/func_0202ed64.c:
+src/main/EfxNode_EmitElement.c:
     complete
     .text       start:0x0202ed64 end:0x0202f014
 
@@ -3876,7 +3876,7 @@ src/main/func_02029d7c.c:
     complete
     .text       start:0x02029d7c end:0x02029dd8
 
-src/main/func_0202f014.c:
+src/main/EfxNode_EvaluateEmissionState.c:
     complete
     .text       start:0x0202f014 end:0x0202f1a0
 
@@ -3888,7 +3888,7 @@ src/main/EfxElementResource_Bind.c:
     complete
     .text       start:0x0202bdd4 end:0x0202be28
 
-src/main/func_0202f1a0.c:
+src/main/EfxNode_ApplySourceElementState.c:
     complete
     .text       start:0x0202f1a0 end:0x0202f388
 
@@ -4264,11 +4264,11 @@ src/main/Efx_CopyInstanceStateToContext.c:
     complete
     .text       start:0x02027a78 end:0x02027b10
 
-src/main/func_0202dc34.c:
+src/main/EfxNodeResource_RelocateCommonTables.c:
     complete
     .text       start:0x0202dc34 end:0x0202dcf4
 
-src/main/func_0202dcf4.c:
+src/main/EfxNodeResource_RelocateByKind.c:
     complete
     .text       start:0x0202dcf4 end:0x0202dd74
 
@@ -14610,7 +14610,7 @@ src/main/Battle_FindUnitByTemplate.c:
     complete
     .text       start:0x020b596c end:0x020b5980
 
-src/main/func_020b57b0.c:
+src/main/Battle_FindUnitBySelectionPolicy.c:
     complete
     .text       start:0x020b57b0 end:0x020b57c4
 
@@ -14618,7 +14618,7 @@ src/main/BattleSlot_GetByOneBasedIndex.c:
     complete
     .text       start:0x020b5874 end:0x020b58a8
 
-src/main/func_020b58bc.c:
+src/main/Battle_GetContextUnit.c:
     complete
     .text       start:0x020b58bc end:0x020b58d0
 
@@ -14690,31 +14690,31 @@ src/main/func_020b61b8.c:
     complete
     .text       start:0x020b61b8 end:0x020b63c0
 
-src/main/func_020b7ffc.c:
+src/main/AbilityGroup_CopyUnitMask.c:
     complete
     .text       start:0x020b7ffc end:0x020b801c
 
-src/main/func_020b82a0.c:
+src/main/AbilityGroup_FindEntryIndexOrZero.c:
     complete
     .text       start:0x020b82a0 end:0x020b82c8
 
-src/main/func_020b82c8.c:
+src/main/UnitType_FindAbilityEntryIndex.c:
     complete
     .text       start:0x020b82c8 end:0x020b82fc
 
-src/main/func_020b84ac.c:
+src/main/Unit_LearnAbility.c:
     complete
     .text       start:0x020b84ac end:0x020b84c0
 
-src/main/func_020b8644.c:
+src/main/Unit_LearnPrimaryAbilities.c:
     complete
     .text       start:0x020b8644 end:0x020b8654
 
-src/main/func_020b8654.c:
+src/main/Unit_ClearPrimaryAbilityLearning.c:
     complete
     .text       start:0x020b8654 end:0x020b8664
 
-src/main/func_020b8978.c:
+src/main/AbilityProgress_GetDisplayValue.c:
     complete
     .text       start:0x020b8978 end:0x020b89a0
 
@@ -14730,7 +14730,7 @@ src/main/func_020b3990.c:
     complete
     .text       start:0x020b3990 end:0x020b39dc
 
-src/main/func_020b81f0.c:
+src/main/UnitType_FindForAbility.c:
     complete
     .text       start:0x020b81f0 end:0x020b82a0
 
@@ -14742,7 +14742,7 @@ src/main/func_020b38ec.c:
     complete
     .text       start:0x020b38ec end:0x020b3968
 
-src/main/func_020b801c.c:
+src/main/UnitType_TestAbilityGroupCompatibility.c:
     complete
     .text       start:0x020b801c end:0x020b80c8
 
@@ -14838,19 +14838,19 @@ src/main/UiText_Clear.c:
     complete
     .text       start:0x020b039c end:0x020b03a8
 
-src/main/func_020b84c0.c:
+src/main/Unit_LearnAbilityByTypeSearch.c:
     complete
     .text       start:0x020b84c0 end:0x020b851c
 
-src/main/func_020b851c.c:
+src/main/Unit_SetPrimaryAbilityLearning.c:
     complete
     .text       start:0x020b851c end:0x020b8644
 
-src/main/func_020b8664.c:
+src/main/Unit_CalculateAbilityCost.c:
     complete
     .text       start:0x020b8664 end:0x020b87b0
 
-src/main/func_020b87b0.c:
+src/main/Unit_PreviewEquipmentAbilityChange.c:
     complete
     .text       start:0x020b87b0 end:0x020b8920
 
@@ -14954,7 +14954,7 @@ src/main/func_020b791c.c:
     complete
     .text       start:0x020b791c end:0x020b79d0
 
-src/main/func_020bacb8.c:
+src/main/UnitRoster_CountUnits.c:
     complete
     .text       start:0x020bacb8 end:0x020bad14
 
@@ -14962,11 +14962,11 @@ src/main/func_020bad14.c:
     complete
     .text       start:0x020bad14 end:0x020badac
 
-src/main/func_020badac.c:
+src/main/UnitTemplate_GetNameString.c:
     complete
     .text       start:0x020badac end:0x020badd4
 
-src/main/func_020badd4.c:
+src/main/UnitType_GetNameString.c:
     complete
     .text       start:0x020badd4 end:0x020bae00
 
@@ -14974,15 +14974,15 @@ src/main/UnitRoster_FindByProperty.c:
     complete
     .text       start:0x020bae00 end:0x020bae78
 
-src/main/func_020ba740.c:
+src/main/Unit_AssignNumber.c:
     complete
     .text       start:0x020ba740 end:0x020ba924
 
-src/main/func_020bae78.c:
+src/main/Unit_HasLearnedAbility.c:
     complete
     .text       start:0x020bae78 end:0x020bb110
 
-src/main/func_020bb110.c:
+src/main/UnitRoster_HasLearnedAbility.c:
     complete
     .text       start:0x020bb110 end:0x020bb158
 
@@ -15002,7 +15002,7 @@ src/main/Unit_PlaceInBattle.c:
     complete
     .text       start:0x020ba9f8 end:0x020baa44
 
-src/main/func_020b82fc.c:
+src/main/Unit_SetAbilityLearned.c:
     complete
     .text       start:0x020b82fc end:0x020b84ac
 
@@ -15018,15 +15018,15 @@ src/main/func_020bb32c.c:
     complete
     .text       start:0x020bb32c end:0x020bb3e4
 
-src/main/func_020bb3e4.c:
+src/main/Battle_CollectUnitsByPredicate.c:
     complete
     .text       start:0x020bb3e4 end:0x020bb4e0
 
-src/main/func_020bb4e0.c:
+src/main/Unit_CompareAssignedNumbers.c:
     complete
     .text       start:0x020bb4e0 end:0x020bb50c
 
-src/main/func_020b7c40.c:
+src/main/Unit_SummarizeAbilityGroupLearning.c:
     complete
     .text       start:0x020b7c40 end:0x020b7e14
 
@@ -15034,7 +15034,7 @@ src/main/func_020a90f8.c:
     complete
     .text       start:0x020a90f8 end:0x020a9190
 
-src/main/func_020baa44.c:
+src/main/Unit_RemoveFromBattle.c:
     complete
     .text       start:0x020baa44 end:0x020bacb8
 
@@ -15146,7 +15146,7 @@ src/main/func_020bd200.c:
     complete
     .text       start:0x020bd200 end:0x020bd228
 
-src/main/func_020b8920.c:
+src/main/Unit_ClearEquipmentAbility.c:
     complete
     .text       start:0x020b8920 end:0x020b8978
 
@@ -15326,7 +15326,7 @@ src/main/func_020c0e98.c:
     complete
     .text       start:0x020c0e98 end:0x020c0fa0
 
-src/main/func_020bc078.c:
+src/main/UnitRoster_EvaluateEquipmentLearningProgress.c:
     complete
     .text       start:0x020bc078 end:0x020bc0cc
 
@@ -15378,7 +15378,7 @@ src/main/func_020c13c0.c:
     complete
     .text       start:0x020c13c0 end:0x020c13d0
 
-src/main/func_020bc154.c:
+src/main/Unit_HasEquippedItem.c:
     complete
     .text       start:0x020bc154 end:0x020bc1e8
 
@@ -15438,7 +15438,7 @@ src/main/func_020bc570.c:
     complete
     .text       start:0x020bc570 end:0x020bc620
 
-src/main/func_020bc620.c:
+src/main/AbilityGroup_FindEntryIndex.c:
     complete
     .text       start:0x020bc620 end:0x020bc680
 
@@ -21842,7 +21842,7 @@ src/main/func_02044f84.c:
     complete
     .text       start:0x02044f84 end:0x02045088
 
-src/main/func_02030e0c.c:
+src/main/EfxElement_InitializeCommonState.c:
     complete
     .text       start:0x02030e0c end:0x020312cc
 
@@ -22086,7 +22086,7 @@ src/main/func_0209cb80.c:
     complete
     .text       start:0x0209cb80 end:0x0209cc00
 
-src/main/func_020b546c.c:
+src/main/BattleSlot_FindBySelectionPolicy.c:
     complete
     .text       start:0x020b546c end:0x020b57b0
 
@@ -22102,7 +22102,7 @@ src/main/func_020dbac8.c:
     complete
     .text       start:0x020dbac8 end:0x020dc0d4
 
-src/main/func_020b80c8.c:
+src/main/AbilityEntry_TestUnitCompatibility.c:
     complete
     .text       start:0x020b80c8 end:0x020b81f0
 
@@ -22362,7 +22362,7 @@ src/main/SpriteAnim_OnFrameGraphicsLoaded.c:
     complete
     .text       start:0x0203e404 end:0x0203e460
 
-src/main/func_020313d0.c:
+src/main/EfxElement_UpdateCommonState.c:
     complete
     .text       start:0x020313d0 end:0x020316cc
 
@@ -22734,7 +22734,7 @@ src/main/func_02030020.c:
     complete
     .text       start:0x02030020 end:0x020300a8
 
-src/main/func_0202e9a8.c:
+src/main/EfxNode_Update.c:
     complete
     .text       start:0x0202e9a8 end:0x0202ec9c
 
@@ -23022,7 +23022,7 @@ src/main/func_02045178.c:
     complete
     .text       start:0x02045178 end:0x02045218
 
-src/main/func_020b7f70.c:
+src/main/JobLabel_FindUnitTypeForAbility.c:
     complete
     .text       start:0x020b7f70 end:0x020b7ffc
 
@@ -23234,7 +23234,7 @@ src/main/func_020c07e0.c:
     complete
     .text       start:0x020c07e0 end:0x020c08a0
 
-src/main/func_020b7e14.c:
+src/main/UnitType_TestJobLabelCompatibility.c:
     complete
     .text       start:0x020b7e14 end:0x020b7f70
 
@@ -23637,7 +23637,7 @@ src/main/ItemMenu_RunItemList.c:
 src/main/__ieee754_pow.c:
     complete
     .text       start:0x0201524c end:0x020163d4
-src/main/func_0202dd74.c:
+src/main/EfxNode_Initialize.c:
     complete
     .text       start:0x0202dd74 end:0x0202e8c8
 
@@ -24021,7 +24021,7 @@ src/main/func_020c5f50.c:
 src/main/func_020c5758.c:
     complete
     .text       start:0x020c5758 end:0x020c5850
-src/main/func_0202be28.c:
+src/main/EfxElementResource_RelocateAndResolveReferences.c:
     complete
     .text       start:0x0202be28 end:0x0202befc
 

@@ -4,7 +4,7 @@ typedef struct { s32 f[5]; } H;
 extern G gEventResources;
 extern H gEventArchiveIndices;
 extern u8 gEventMessagePakPathFmt[];
-extern s32 func_0201d63c();
+extern s32 Language_GetResourceIndex();
 extern void OS_SPrintf();
 extern s32 FileEntry_OpenPacked();
 extern s32 FileEntry_GetSize();
@@ -33,7 +33,7 @@ void EventScript_PrepareLoadedResources(s32 a)
     n = gEventArchiveIndices.f[1];
     gEventResources.f[3] = (s32)base + base[2];
     gEventResources.f[4] = (s32)base + base[3];
-    OS_SPrintf(buf, gEventMessagePakPathFmt, func_0201d63c());
+    OS_SPrintf(buf, gEventMessagePakPathFmt, Language_GetResourceIndex());
     h = FileEntry_OpenPacked(n, buf, a, 1);
     n = FileEntry_GetSize();
     if (n > 0) {

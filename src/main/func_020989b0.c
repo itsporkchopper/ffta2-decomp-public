@@ -14,7 +14,7 @@ typedef struct {
 
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 Unit_GetDataProperty(void *, s32);
-extern void func_020b84ac(void *, s32, s32, s32);
+extern void Unit_LearnAbility(void *, s32, s32, s32);
 extern void BattleSlot_UpdateDerivedProperties(void);
 
 static inline BOOL zero6(void *t)
@@ -48,9 +48,9 @@ O *func_020989b0(O *o, void *b)
     o->f23 = Unit_GetDataProperty(o, 0x72);
     o->f24 = Unit_GetDataProperty(o, 0x73);
     o->f25 = Unit_GetDataProperty(o, 0x74);
-    func_020b84ac(o, 0xa, 0x180, 0);
-    func_020b84ac(o, 0xa, 0x184, 0);
-    func_020b84ac(o, 0xa, 0x187, 0);
+    Unit_LearnAbility(o, 0xa, 0x180, 0);
+    Unit_LearnAbility(o, 0xa, 0x184, 0);
+    Unit_LearnAbility(o, 0xa, 0x187, 0);
     r2 = 0;
     switch (r5) {
     case 0x9e: r2 = 0x183; break;
@@ -59,7 +59,7 @@ O *func_020989b0(O *o, void *b)
     case 0xa1: r2 = 0x186; break;
     case 0xa2: r2 = 0x185; break;
     }
-    if (r2 != 0) func_020b84ac(o, 0xa, r2, 0);
+    if (r2 != 0) Unit_LearnAbility(o, 0xa, r2, 0);
     if (Unit_GetProperty(o, 1) != 0) BattleSlot_UpdateDerivedProperties();
     return o;
 }

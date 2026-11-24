@@ -6,7 +6,7 @@ extern u32 SaveData_GetFlag(u16 v);
 extern u32 SaveData_GetByteVariable(u16 v);
 extern u32 func_020ef450(u8 v);
 extern u32 func_020ef41c(u8 v);
-extern u32 func_020bb110(u16 v, u32 f);
+extern u32 UnitRoster_HasLearnedAbility(u16 v, u32 f);
 u32 func_020f3124(u32 id)
 {
     T *t;
@@ -36,7 +36,7 @@ u32 func_020f3124(u32 id)
         flag = 1;
     }
     if (t->h14 != 0) {
-        if (func_020bb110(t->h14, 1) == 0) return 0;
+        if (UnitRoster_HasLearnedAbility(t->h14, 1) == 0) return 0;
         flag = 1;
     }
     return flag == 0 ? 2 : 1;

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*yieldCallback)(u32 a); } O;
 extern const char gMenuSubResPosCopyPathFmt[];
-extern u32 func_0201d65c(void);
+extern u32 Language_GetResourceCode(void);
 extern void OS_SPrintf(char *buf, const char *fmt, u32 n);
 extern u32 FileEntry_Open(char *name);
 extern u32 FileEntry_GetSize(void);
@@ -21,7 +21,7 @@ void MenuGraphics_LoadSubResourcePositions(O *task, u32 sectionIndex, void *dest
     u8 *sectionData;
     s32 headerIndex;
     u32 headerSize;
-    OS_SPrintf(path, gMenuSubResPosCopyPathFmt, func_0201d65c());
+    OS_SPrintf(path, gMenuSubResPosCopyPathFmt, Language_GetResourceCode());
     fileHandle = FileEntry_Open(path);
     fileSize = FileEntry_GetSize();
     fileData = Mem_AllocSigned(5, fileSize);

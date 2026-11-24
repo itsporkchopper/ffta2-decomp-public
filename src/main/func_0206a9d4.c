@@ -61,7 +61,7 @@ extern s32 func_02062464(s32);
 extern s32 abs(s32);
 extern void func_0206cf80(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_020adb38(void);
-extern s32 func_020b82c8(s32, s32);
+extern s32 UnitType_FindAbilityEntryIndex(s32, s32);
 extern void func_0206c760(s32, s32, s32, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern void func_020660f4(s32, s32, s32);
@@ -222,7 +222,7 @@ B:
         goto Lend;
     }
     L15:
-        func_0206c760(a, 0xe5, (u16)func_020b82c8(0x3b, 0x1d), 4);
+        func_0206c760(a, 0xe5, (u16)UnitType_FindAbilityEntryIndex(0x3b, 0x1d), 4);
         done = 1;
         goto Lend;
     }

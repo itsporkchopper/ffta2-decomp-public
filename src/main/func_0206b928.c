@@ -10,7 +10,7 @@ extern void UnitActor_QueueFadeByUnit(s32, s32, s32);
 extern void func_020adca4(s32, s32);
 extern s32 UnitActor_FindByUnit(u8 *, s32);
 extern void UnitActor_Release(u8 *, s32);
-extern void func_020baa44(s32);
+extern void Unit_RemoveFromBattle(s32);
 extern void func_020441e0(s32, u8 *, u8 *);
 extern void Unit_PlaceInBattle(s32, u32, u32, s32);
 extern s32 UnitActor_GetOrCreateDefault(u8 *, s32);
@@ -56,7 +56,7 @@ b3: x3 = g[i];
     if (x3 != 0 && fl[i] != 0) {
         x3 = UnitActor_FindByUnit(Battle_GetContext()->f9db8, x3);
         UnitActor_Release(Battle_GetContext()->f9db8, x3);
-        func_020baa44(g[i]);
+        Unit_RemoveFromBattle(g[i]);
     }
     i++;
 c3: if ((u32)i < 6) goto b3;

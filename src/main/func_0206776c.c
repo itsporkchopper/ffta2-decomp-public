@@ -8,8 +8,8 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u32 func_020b82c8(u32 a, u32 b);
-extern u32 func_020b8664(u32 a, u32 b);
+extern u32 UnitType_FindAbilityEntryIndex(u32 a, u32 b);
+extern u32 Unit_CalculateAbilityCost(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u32 func_0206fdb8(u8 *a, s32 b, u32 c, void *d, void *e);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
@@ -148,7 +148,7 @@ top:
         *(u32 *)(self + 0x208) = func_0206fdb8(Battle_GetContext(), A, B, &w[0], &t74);
     } else {
         w[0].f0 = 0x276;
-        w[0].f4 = (u16)func_020b82c8(0x276, 0x82);
+        w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0x276, 0x82);
         F(u32, 0xc930) |= 0x40000000;
         en[0].fl.a1 = 1;
         en[0].fl.a11 = 1;
@@ -169,7 +169,7 @@ top:
     case 5:
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0x39;
-        w[0].f4 = (u16)func_020b82c8(0x39, 3);
+        w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0x39, 3);
         r5 = *(u32 *)(self + 0x208);
         r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
@@ -177,7 +177,7 @@ top:
     case 6:
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0xc1;
-        w[0].f4 = (u16)func_020b82c8(0xc1, 0x1d);
+        w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0xc1, 0x1d);
         r5 = *(u32 *)(self + 0x208);
         r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
@@ -185,7 +185,7 @@ top:
     case 7:
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0xd9;
-        w[0].f4 = (u16)func_020b82c8(0xd9, 0x1b);
+        w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0xd9, 0x1b);
         r5 = *(u32 *)(self + 0x208);
         r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
@@ -193,7 +193,7 @@ top:
     case 8:
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0xf9;
-        w[0].f4 = (u16)func_020b82c8(0xf9, 0x20);
+        w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0xf9, 0x20);
         r5 = *(u32 *)(self + 0x208);
         r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
@@ -201,7 +201,7 @@ top:
     case 9:
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0xbc;
-        w[0].f4 = (u16)func_020b82c8(0xbc, 0x14);
+        w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0xbc, 0x14);
         r5 = *(u32 *)(self + 0x208);
         r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
@@ -209,7 +209,7 @@ top:
     case 10:
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0x3d;
-        w[0].f4 = (u16)func_020b82c8(0x3d, 3);
+        w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0x3d, 3);
         r5 = *(u32 *)(self + 0x208);
         r5 &= 0xff;
         *(u32 *)(self + 0x208) = 0x80000000;
@@ -218,7 +218,7 @@ top:
         func_020a0798(0);
         MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0x70;
-        w[0].f4 = (u16)func_020b82c8(0x70, 0xa);
+        w[0].f4 = (u16)UnitType_FindAbilityEntryIndex(0x70, 0xa);
         UnitActor_GetBattleSlotPosition((void *)UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
         r5 = *(u32 *)(self + 0x208) & 0xff;
         F(u32, 0xc930) |= 0x20000000;
@@ -331,13 +331,13 @@ e78:
             t40.lo = 6;
             r4 = Unit_GetProperty(A, 0x1f);
             {
-                s32 d = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
+                s32 d = r4 - Unit_CalculateAbilityCost(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
                 if (d < 0) d = 0;
                 t40.h0c = d;
             }
             r4 = Unit_GetProperty(A, 0x1d);
             {
-                s32 d = r4 - func_020b8664(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
+                s32 d = r4 - Unit_CalculateAbilityCost(A, (u16)*(u32 *)((u8 *)en + 0xc + r6));
                 if (d < 0) d = 0;
                 t40.h0e = d;
             }

@@ -2,7 +2,7 @@
 extern const char *gAuctionResourceFileNames[];
 extern const char gAuctionLocalizedResourcePathFmt[];
 extern const char gAuctionSharedResourcePathFmt[];
-extern s32 func_0201d65c(void);
+extern s32 Language_GetResourceCode(void);
 extern void OS_SPrintf(char *buf, const char *fmt, ...);
 extern s32 FileEntry_Open(char *buf);
 extern s32 FileEntry_GetSize(void);
@@ -15,7 +15,7 @@ s32 Auction_StartResourceRead(s32 id, s32 *outFileHandle, s32 *outFileSize)
     s32 fileSize, readBuffer, fromFront, allocationSize;
 
     if ((u32)(id - 6) <= 1) {
-        OS_SPrintf(pathBuffer, gAuctionLocalizedResourcePathFmt, func_0201d65c(), gAuctionResourceFileNames[id]);
+        OS_SPrintf(pathBuffer, gAuctionLocalizedResourcePathFmt, Language_GetResourceCode(), gAuctionResourceFileNames[id]);
     } else {
         OS_SPrintf(pathBuffer, gAuctionSharedResourcePathFmt, gAuctionResourceFileNames[id]);
     }

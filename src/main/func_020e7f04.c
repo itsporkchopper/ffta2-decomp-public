@@ -2,7 +2,7 @@
 
 typedef struct T { u8 pad[0x10]; u32 w; u32 h; u16 kind; } T;
 typedef struct S { u8 pad[0x10]; u8 *p; u8 pad2[0x1f8]; u32 f20c; u32 f210; } S;
-extern s32 func_02030e0c(void);
+extern s32 EfxElement_InitializeCommonState(void);
 extern void func_020e8008(void *p);
 extern void func_020e860c(void *p);
 
@@ -11,7 +11,7 @@ s32 func_020e7f04(S *s)
     u8 *q;
     T *t;
     vu16 *bg = (vu16 *)0x0400000e;
-    if (func_02030e0c() == 0) return 0;
+    if (EfxElement_InitializeCommonState() == 0) return 0;
     q = s->p;
     s->f20c = 0;
     s->f210 = 0;

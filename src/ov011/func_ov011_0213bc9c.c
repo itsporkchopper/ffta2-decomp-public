@@ -10,17 +10,17 @@ typedef struct {
 
 extern s32 Unit_GetProperty(void *, s32);
 extern Ent *func_ov011_0213bc64(u32);
-extern s32 func_020b7c40(void *, u8, void *);
+extern s32 Unit_SummarizeAbilityGroupLearning(void *, u8, void *);
 
 s32 func_ov011_0213bc9c(void *obj) {
     Ent *e = func_ov011_0213bc64((u8)Unit_GetProperty(obj, 6));
     if (e->b6 != 0 && e->b7 != 0) {
-        if (func_020b7c40(obj, e->b6, 0) < e->b7) {
+        if (Unit_SummarizeAbilityGroupLearning(obj, e->b6, 0) < e->b7) {
             return 0;
         }
     }
     if (e->b8 != 0 && e->b9 != 0) {
-        if (func_020b7c40(obj, e->b8, 0) < e->b9) {
+        if (Unit_SummarizeAbilityGroupLearning(obj, e->b8, 0) < e->b9) {
             return 0;
         }
     }

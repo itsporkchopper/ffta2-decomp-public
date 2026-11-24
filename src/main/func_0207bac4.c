@@ -20,8 +20,8 @@ extern u16 func_020474f8(u32 a);
 extern u32 Unit_GetProperty(void *a, u32 b);
 extern s32 func_020621f8(void *a);
 extern s32 Unit_TestFlag(void *a, u32 b);
-extern s32 func_020bae78(void *a, u32 b);
-extern void func_020b84c0(void *a, u32 b);
+extern s32 Unit_HasLearnedAbility(void *a, u32 b);
+extern void Unit_LearnAbilityByTypeSearch(void *a, u32 b);
 extern Q *Mem_AllocHeap5(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void *List_Append(void *a, void *b);
@@ -45,8 +45,8 @@ qbody:
                 && (u16)Unit_GetProperty(q->f10, 0x29) == 0x360
                 && func_020621f8(q->f10) == 0
                 && Unit_TestFlag(q->f10, 9) == 0
-                && func_020bae78(q->f10, r9) == 0) {
-                func_020b84c0(q->f10, r9);
+                && Unit_HasLearnedAbility(q->f10, r9) == 0) {
+                Unit_LearnAbilityByTypeSearch(q->f10, r9);
                 r6 = Mem_AllocHeap5(0x20);
                 MI_CpuFill8(r6, 0, 0x20);
                 r6->f10 = q->f10;

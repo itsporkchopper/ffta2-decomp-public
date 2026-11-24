@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
-extern s32 func_02030e0c();
+extern s32 EfxElement_InitializeCommonState();
 extern void func_020f0338(void *);
 extern s32 Rand_NextBelow(u32);
 typedef struct {
@@ -20,7 +20,7 @@ u32 func_020f0214(T *a)
 {
     u8 *g;
     s32 i;
-    if (func_02030e0c() == 0) return 0;
+    if (EfxElement_InitializeCommonState() == 0) return 0;
     g = a->g;
     func_020f0338(a);
     i = 1;

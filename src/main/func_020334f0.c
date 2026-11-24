@@ -75,7 +75,7 @@ typedef struct {
     u8 x1 : 1;
 } S;
 
-extern s32 func_02030e0c(O *, S *);
+extern s32 EfxElement_InitializeCommonState(O *, S *);
 extern void func_020337e8(O *);
 extern s32 func_ov000_01ffe35c(s32);
 extern s32 FX_ModS32(u32, u32);
@@ -90,7 +90,7 @@ u32 func_020334f0(O *o, S *s)
     s32 i;
     s32 n;
 
-    if (func_02030e0c(o, s) == 0) {
+    if (EfxElement_InitializeCommonState(o, s) == 0) {
         return sum;
     }
     o->w250 = 0;

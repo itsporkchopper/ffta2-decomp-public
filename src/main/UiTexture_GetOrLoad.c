@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x18]; void *f18; } T2;
 extern T *UiTexture_FindByName(s32);
 extern T *func_020a2c7c(s32);
 extern s32 func_020a287c(s32);
-extern s32 func_0201d65c(void);
+extern s32 Language_GetResourceCode(void);
 extern void OS_SPrintf(void *, const char *, ...);
 extern E *func_020a3ce8(void *, s32);
 extern s32 func_020a2d50(u32);
@@ -22,7 +22,7 @@ T *UiTexture_GetOrLoad(s32 a, s32 name, u32 c, s32 d) {
     }
     t = func_020a2c7c(name);
     if (func_020a287c(name) != 0) {
-        OS_SPrintf(buf, gUiTextureLoadLocalizedPathFmt, func_0201d65c(), name);
+        OS_SPrintf(buf, gUiTextureLoadLocalizedPathFmt, Language_GetResourceCode(), name);
     } else {
         OS_SPrintf(buf, gUiTextureLoadSharedPathFmt, name);
     }

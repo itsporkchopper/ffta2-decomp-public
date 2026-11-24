@@ -26,7 +26,7 @@ typedef struct {
 
 extern Obj *PartyMenu_GetSelectedEntry(Self *);
 extern s32 Unit_GetProperty(void *, s32);
-extern void func_020b8920(void *, u32);
+extern void Unit_ClearEquipmentAbility(void *, u32);
 extern s32 func_0208ac10(void);
 extern void *UiElement_FindById(void *, s32);
 extern u32 Msg_GetString(u16, s32, s32);
@@ -46,7 +46,7 @@ void func_ov011_02137e28(Self *self, Arg *arg) {
         v = Unit_GetProperty(o, 0x28);
         break;
     case 0x64:
-        func_020b8920(o, e->h4);
+        Unit_ClearEquipmentAbility(o, e->h4);
         o->h50 = e->h4;
         v = Unit_GetProperty(o, 0x29);
         break;

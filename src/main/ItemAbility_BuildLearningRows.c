@@ -12,8 +12,8 @@ typedef struct {
 extern void MI_CpuFill8(void *, u32, u32);
 extern ItemAbilityFieldsView *ItemData_GetRecord(u32);
 extern u32 Unit_GetProperty(u32, u32);
-extern u32 func_020b7f70(u32, u32);
-extern u32 func_020b82c8(u32, u32);
+extern u32 JobLabel_FindUnitTypeForAbility(u32, u32);
+extern u32 UnitType_FindAbilityEntryIndex(u32, u32);
 extern u8 *Unit_GetAbilityProgressPointer(u32, u32, u32, u32, s32 *, s32 *, u32);
 u32 ItemAbility_BuildLearningRows(u32 unit, u32 itemId, u32 clearRowCount, u8 *rows)
 {
@@ -63,8 +63,8 @@ body:
             r11 = Unit_GetProperty(unit, 6) & 0xff;
         } else {
             t = abilityIds[i];
-            r11 = func_020b7f70(t, labelIds[i]);
-            x10 = func_020b82c8(t, r11);
+            r11 = JobLabel_FindUnitTypeForAbility(t, labelIds[i]);
+            x10 = UnitType_FindAbilityEntryIndex(t, r11);
         }
         abilityProgress = Unit_GetAbilityProgressPointer(unit, abilityId, x10, r11, &progressLimit, &v30, 0);
     }

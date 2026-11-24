@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020b8664(u32 a, u32 b);
+extern s32 Unit_CalculateAbilityCost(u32 a, u32 b);
 
 #pragma opt_strength_reduction off
 s32 func_020c6328(u32 a, u8 *s)
@@ -8,7 +8,7 @@ s32 func_020c6328(u32 a, u8 *s)
     i = m = 0;
     goto cond;
 body:
-    r = func_020b8664(a, *(u16 *)(s + i * 0x1c + 0x18));
+    r = Unit_CalculateAbilityCost(a, *(u16 *)(s + i * 0x1c + 0x18));
     if (m < r) m = r;
     i++;
 cond:

@@ -13,7 +13,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern s32 Unit_GetProperty(void *, s32);
-extern s32 func_020bae78(void *, s32);
+extern s32 Unit_HasLearnedAbility(void *, s32);
 extern u16 func_ov011_0214107c(void *, u16 *, s32, s32, s32);
 
 #pragma opt_lifetimes off
@@ -30,7 +30,7 @@ s32 func_ov011_02141340(Self *self, u16 *out) {
     MI_CpuFill8(buf, r, 10);
     v = Unit_GetProperty(o, 0x29);
     if (v != 0) {
-        if (func_020bae78(o, v) == 0) o->h50 = 0;
+        if (Unit_HasLearnedAbility(o, v) == 0) o->h50 = 0;
     }
     buf[0] = func_ov011_0214107c(o, buf, 0, 2, 0);
     if (buf[0] != 0) buf[1] = func_ov011_0214107c(o, buf, 0, 2, 1);

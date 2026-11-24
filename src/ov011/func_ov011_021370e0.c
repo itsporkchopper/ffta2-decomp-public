@@ -47,7 +47,7 @@ extern void func_020b491c(void *, s32, s32);
 extern Obj *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
-extern s32 func_020b8978(u32);
+extern s32 AbilityProgress_GetDisplayValue(u32);
 extern void UiNumber_SetValue(void *, s32, s32);
 extern void func_020afcdc(void *, u32);
 extern void func_020b0c04(void *, u32);
@@ -68,7 +68,7 @@ s32 func_ov011_021370e0(Self *self, void *a, s32 b, s32 c) {
     o = UiElement_FindById(a, 0xd);
     UiElement_SetVisibleWithChildren(o, x);
     if (x != 0) {
-        UiNumber_SetValue(o, 0, func_020b8978(e->lo));
+        UiNumber_SetValue(o, 0, AbilityProgress_GetDisplayValue(e->lo));
     }
     o = UiElement_FindById(a, 5);
     UiElement_SetVisibleWithChildren(o, x);

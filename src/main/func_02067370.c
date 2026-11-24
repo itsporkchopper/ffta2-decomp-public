@@ -21,7 +21,7 @@ extern void func_02082ebc(u32 a, u32 b);
 extern s32 func_02082ee4(u32 a);
 extern void func_02082ef0(u32 a);
 extern void UnitActor_Release(u8 *g, u32 a);
-extern void func_020baa44(u32 a);
+extern void Unit_RemoveFromBattle(u32 a);
 extern void func_02082388(u8 *o, C *c, s32 a, s32 b, s32 d);
 u32 func_02067370(u8 *o, C *c, u32 r6, u32 r4)
 {
@@ -74,7 +74,7 @@ c4:
     func_02082ef0(r4);
     t = UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x9db8, r6);
     UnitActor_Release(o + 0x9db8, t);
-    func_020baa44(r6);
+    Unit_RemoveFromBattle(r6);
     func_02082388(o, c, 0, 0, 0);
     return r5;
 }

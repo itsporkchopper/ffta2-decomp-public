@@ -61,7 +61,7 @@ extern u32 data_0212830c[];
 extern G *gEfxCurrentInstance;
 extern Z data_0212876c;
 extern u32 data_02128854[];
-extern s32 func_02030e0c(void *o);
+extern s32 EfxElement_InitializeCommonState(void *o);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u16 func_0208fe34(s32 a);
 extern u8 func_0208fef0(s32 a);
@@ -81,7 +81,7 @@ BOOL func_020d6478(O *o)
     N *p;
     u32 t;
     u32 k;
-    if (func_02030e0c(o) == 0) {
+    if (EfxElement_InitializeCommonState(o) == 0) {
         return 0;
     }
     r = o->f10;

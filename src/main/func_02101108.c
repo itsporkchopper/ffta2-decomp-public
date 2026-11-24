@@ -8,7 +8,7 @@ typedef struct {
 extern void *gMenuGraphicsControl;
 extern const char gMenuNcRomIndexPathFmt[];
 extern void Mem_Free(void *);
-extern s32 func_0201d65c(void);
+extern s32 Language_GetResourceCode(void);
 extern void OS_SPrintf(char *, const char *, s32);
 extern s32 FileEntry_Open(char *);
 extern s32 FileEntry_GetSize(s32);
@@ -25,7 +25,7 @@ void func_02101108(Cb *p)
     if (gMenuGraphicsControl != 0) {
         Mem_Free(gMenuGraphicsControl);
     }
-    OS_SPrintf(buf, gMenuNcRomIndexPathFmt, func_0201d65c());
+    OS_SPrintf(buf, gMenuNcRomIndexPathFmt, Language_GetResourceCode());
     a = FileEntry_Open(buf);
     b = FileEntry_GetSize(a);
     gMenuGraphicsControl = Mem_AllocFromHeap(0, b, 6, 0);

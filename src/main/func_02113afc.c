@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020bb110(s32 a, s32 b);
+extern s32 UnitRoster_HasLearnedAbility(s32 a, s32 b);
 s32 func_02113afc(s32 a)
 {
-    return func_020bb110(a, 1);
+    return UnitRoster_HasLearnedAbility(a, 1);
 }

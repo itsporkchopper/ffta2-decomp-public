@@ -4,8 +4,8 @@ extern u8 *func_020cb0ac(s32 id);
 extern u8 *func_020cb0fc(s32 id);
 extern Rec *AbilityData_GetRecord(s32 id);
 extern u8 *func_020cb190(s32 id);
-extern s32 func_020b7e14(s32 a, s32 b, s32 c, s32 d, s32 *out);
-extern s32 func_020b80c8(s32 a, s32 b, s32 c, s32 d, s32 e, s32 *f);
+extern s32 UnitType_TestJobLabelCompatibility(s32 a, s32 b, s32 c, s32 d, s32 *out);
+extern s32 AbilityEntry_TestUnitCompatibility(s32 a, s32 b, s32 c, s32 d, s32 e, s32 *f);
 s32 func_020bbb00(s32 a, s32 b, s32 c, s32 id, s32 s0, s32 s1, u32 *s2, s32 *s3) {
     u8 *r;
     Rec *q;
@@ -18,7 +18,7 @@ s32 func_020bbb00(s32 a, s32 b, s32 c, s32 id, s32 s0, s32 s1, u32 *s2, s32 *s3)
         r = func_020cb0ac(id);
         if (s2 != 0) *s2 = r[0];
         if (b != 0 && s1 != 0 && s0 != 0) {
-            if (func_020b7e14(b, c, s1, s0 & 0xff, s3) == 0) return -1;
+            if (UnitType_TestJobLabelCompatibility(b, c, s1, s0 & 0xff, s3) == 0) return -1;
         }
         return r[1];
     }
@@ -26,7 +26,7 @@ s32 func_020bbb00(s32 a, s32 b, s32 c, s32 id, s32 s0, s32 s1, u32 *s2, s32 *s3)
         r = func_020cb0fc(id);
         if (s2 != 0) *s2 = r[0];
         if (b != 0 && s1 != 0 && s0 != 0) {
-            if (func_020b7e14(b, c, s1, s0 & 0xff, s3) == 0) return -1;
+            if (UnitType_TestJobLabelCompatibility(b, c, s1, s0 & 0xff, s3) == 0) return -1;
         }
         return r[1];
     }
@@ -34,7 +34,7 @@ s32 func_020bbb00(s32 a, s32 b, s32 c, s32 id, s32 s0, s32 s1, u32 *s2, s32 *s3)
         if (b == 0) return 0x334 - 0x335;
         q = AbilityData_GetRecord(id);
         c8 = func_020cb190(s0);
-        v = func_020b80c8(a, b, c, s1, s0, s3);
+        v = AbilityEntry_TestUnitCompatibility(a, b, c, s1, s0, s3);
         if (q->b22) {
             if (!q->b23) return -2;
         }

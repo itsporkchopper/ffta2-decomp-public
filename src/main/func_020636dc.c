@@ -29,7 +29,7 @@ extern u32 SaveData_GetByteVariable(u32);
 extern u32 func_020635ec(u32, u32);
 extern Obj *AbilityData_GetRecord(u32);
 extern u32 func_020621f8(u32);
-extern u32 func_020b8664(u32, u32);
+extern u32 Unit_CalculateAbilityCost(u32, u32);
 extern u32 func_020b5254(u32);
 extern u32 func_02048b24(u32);
 extern u32 func_02048b88(u32);
@@ -85,7 +85,7 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
     case 0x340:
         if (o->b12 == 0) return 0;
         {
-            u32 q = func_020b8664(b, g);
+            u32 q = Unit_CalculateAbilityCost(b, g);
             if (func_020b5254(b) != 0) {
                 if (!(Unit_GetProperty(b, 0x1d) > q)) return 0;
             } else {

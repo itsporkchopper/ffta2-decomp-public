@@ -2,17 +2,17 @@
 
 typedef struct { u8 pad[0xc]; u8 b0; u8 b1; } S;
 extern S *func_020bcb88(void);
-extern s32 func_020badac(s32);
-extern s32 func_020badd4(void);
+extern s32 UnitTemplate_GetNameString(s32);
+extern s32 UnitType_GetNameString(void);
 
 s32 func_02096ef0(void)
 {
     S *s = func_020bcb88();
     if (s->b0 != 0) {
-        return func_020badac(s->b0);
+        return UnitTemplate_GetNameString(s->b0);
     }
     if (s->b1 == 0) {
         return 0;
     }
-    return func_020badd4();
+    return UnitType_GetNameString();
 }

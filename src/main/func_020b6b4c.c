@@ -62,7 +62,7 @@ extern s32 func_020b63c0(void *w, u32 v, s32 a, s32 b);
 extern s32 func_020b64e8(void *w, s32 k, s32 a, s32 b);
 extern s32 Unit_TestFlagSafe(void *w, u32 v);
 extern u8 func_020b7728(void *w, u32 id, s32 a);
-extern u32 func_020b8664(void *w, u32 id);
+extern u32 Unit_CalculateAbilityCost(void *w, u32 id);
 
 static inline BOOL isz(void *r)
 {
@@ -145,7 +145,7 @@ body:
         if (b14 == 0 && !rec->b23) goto next;
         b0c = 0;
     } else if (rec->b3 != 0) {
-        b14 = func_020b8664(w, e->h0) & 0xff;
+        b14 = Unit_CalculateAbilityCost(w, e->h0) & 0xff;
         b10 = 1;
     }
     if (out != 0) {
