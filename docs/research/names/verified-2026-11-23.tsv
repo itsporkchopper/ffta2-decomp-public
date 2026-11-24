@@ -1820,3 +1820,100 @@ func	func_020d78c0	UnitActorAfterimage_Destroy	fix	Detach owned snapshot instanc
 func	func_020d864c	BattleScriptNative_CreateUnitActorAfterimages	fix	Allocate zeroed per-unit afterimage record with requested snapshot capacity and link into script-owned keyed list.
 func	func_020d86e8	BattleScriptNative_DestroyUnitActorAfterimages	fix	Find unit-keyed afterimage allocation, unlink and destroy it.
 func	func_020d8730	BattleScriptNative_UpdateUnitActorAfterimages	fix	Find unit-keyed afterimage allocation and perform snapshot/fade update when decoded mode is zero.
+func	func_0200ce4c	DGT_Hash2Reset	keep	Primary named object and all 80 ROM bytes match the one-context SHA-1 reset API and header signature.
+func	func_0200ce9c	DGT_Hash2SetSource	keep	Primary named 340-byte object matches every nonrelocation byte and all five resolved relocations; context/source/length ABI matches header.
+func	func_0200cff0	DGT_Hash2GetDigest	keep	Primary named 508-byte object matches every nonrelocation byte and both target relocations; context then output ABI matches header.
+func	func_0200d1ec	DGT_Hash2CalcHmac	keep	Primary named 148-byte object matches with all five relocations resolved, proving digest/source/length/key/keyLength argument order.
+func	func_0200d280	Dgt_ComputeHmac	fix	Descriptive alias for primary HmacCalc; entire 440-byte six-argument digest descriptor implementation equals ROM.
+func	func_0200d44c	DGTi_hash2_arm4_small	keep	Primary assembly symbol code from offset 20 to section end matches all 640 ROM bytes; actual callback takes context/source/byteLength.
+func	func_0201a9cc	ExpHeap_GetAllocationRegion	fix	Primary static block-region helper subtracts stored alignment padding and includes the complete header plus payload.
+func	func_0201aa7c	ExpHeap_Init	fix	Primary static start/end/options initializer installs EXPH header and initializes one free block, empty used list and default group/mode.
+func	func_0201aaf0	ExpHeap_AllocateUsedBlock	fix	Primary static five-argument splitter preserves viable free fragments, clears consumed memory and records direction/padding/group in a used block.
+func	func_0201ac70	ExpHeap_AllocateHead	fix	Primary static heap/size/alignment search walks free blocks forward using first-fit or smallest-block mode and upward alignment.
+func	func_0201ad24	ExpHeap_AllocateTail	fix	Primary static heap/size/alignment search walks backward using first-fit or smallest-block mode and downward placement.
+func	func_0201add4	ExpHeap_RecycleRegion	fix	Primary static heap-region recycler merges adjacent free blocks and reinserts a complete free header in address order.
+func	func_0201bbf4	NNS_SndStrmFreeChannel	keep	Primary stream channel release unlocks its channel mask then clears mask and channel count.
+func	func_0201bc1c	NNS_SndStrmStart	keep	Primary stream start sends channel/alarm timer masks and installs sleep callbacks exactly once.
+func	func_0201bc70	NNS_SndStrmStop	keep	Primary stream stop delegates force-stop only when the stream is active.
+func	func_0201bc8c	NNS_SndStrmSetVolume	keep	Primary stream/volume setter combines stream and per-channel decibels then programs packed hardware volume/shift.
+func	func_0201bcf8	NnsStream_ForceStop	fix	Descriptive alias for primary static ForceStopStrm; stops timers, removes sleep callbacks, synchronizes commands and releases stream state.
+func	func_0201bd6c	NnsStream_ReleaseState	fix	Descriptive alias for primary static ShutdownStrm; frees alarm, unlinks the stream and clears its active flag.
+func	func_0201cd00	NnsSndArc_DisposeWaveArchiveTable	fix	Primary four-argument table disposal clears matching archive memory and destroys wave links without treating offsets as loaded wave bytes.
+func	func_0201cd20	NnsSndArc_DisposeSingleWave	fix	Primary four-argument single-wave callback clears only a matching wave address and invalidates its disposed byte range.
+func	func_0201cd68	NnsSndArc_LoadSingleWave	fix	Primary archive/wave/file/heap loader computes length from saved offsets or file size, allocates callback-owned memory and installs its address.
+func	func_0201ce30	NnsSndArc_LoadInstrumentWaves	fix	Primary five-argument bank traversal loads only PCM waves whose instrument wave-archive slot matches the requested slot.
+func	func_0201cef0	NNS_SndArcPlayerSetup	keep	Primary heap-based setup configures all 32 player records and creates each requested count of player heaps.
+func	func_0201cf8c	NNS_SndArcPlayerStartSeq	keep	Primary handle/sequence wrapper resolves sequence info and delegates its default player, bank and priority.
+func	func_0201cfd4	NNS_SndArcPlayerStartSeqArcEx	keep	Primary six-argument archive sequence wrapper validates the resident entry and substitutes defaults only for negative player/bank/priority values.
+func	func_0201d080	NnsSndArc_StartSequence	fix	Descriptive alias for primary private six-argument StartSeq; allocates player/heap, loads bank and sequence, rolls back failures and starts playback.
+func	func_0201d17c	NnsSndArc_StartArchiveSequence	fix	Descriptive alias for primary private eight-argument StartSeqArc; loads the selected bank and starts a resident archive entry at its relative sequence offset.
+func	func_0201d240	NNSi_SndArcStrmMain	keep	Primary no-argument update visits four stream players, handles prepare/finish state, mixes fader volume and stops completed fades.
+func	func_0201d350	NnsArcStream_ReleasePlayer	fix	Primary static player release clears both handle links and active/start/play flags.
+func	func_0201d37c	NnsArcStream_ForceStop	fix	Primary static stream-player stop locks both worker mutexes, stops playback, cancels active input and shuts down state.
+func	func_0201d414	NnsArcStream_ShutdownPlayer	fix	Primary static active-player shutdown releases channels, closes input, removes both worker command lists and frees player state.
+func	func_0201d478	NnsArcStream_ReleaseChannels	fix	Primary static channel release decrements allocation reference count and frees stream channels only when it reaches zero.
+func	func_0201d49c	NnsArcStream_RemovePlayerCommands	fix	Primary static command-list/player filter removes and recycles only matching player commands under IRQ lock.
+func	func_0201d50c	NnsArcStream_ReleaseCommand	fix	Primary static command recycling appends a complete command node to the free list under IRQ lock.
+data	data_02124d70	gNnsCurrentSoundArchive	fix	Complete four-byte primary current archive pointer is exactly bounded by the next scratch record and read/written by current-archive APIs.
+data	data_02124d74	gNnsWaveArchiveHeaderScratch	fix	Complete sixty-byte primary SNDWaveArc scratch header is filled by an exact sixty-byte read and ends at the next configured symbol.
+data	data_02123dcc	gNnsSequenceFreeList	fix	Complete twelve-byte primary free-sequence list has exact configured bounds and receives initialized or released sequence players.
+data	data_02123dd8	gNnsSequencePriorityList	fix	Complete twelve-byte primary ascending-priority list has exact bounds and supplies priority-based eviction candidates.
+data	data_02123de4	gNnsSequencePlayers	fix	Whole sixteen-element primary sequence-player array has 68-byte stride and exact 1088-byte configured extent with no interior aliases.
+data	data_0212544c	gNnsArchiveStreamPlayers	fix	Whole four-element primary archive-stream-player array has 372-byte stride and exact 1488-byte extent with no interior aliases.
+func	func_021031b8	DropItemRenderer_Init	fix	Clear embedded renderer and launch loader for actual drop-item frame resource.
+func	func_02103204	DropItemRenderer_Destroy	fix	Kill renderer draw task and free frame runtime; preserve original handle condition and context counter.
+func	func_02103248	DropItemRenderer_IsLoadFinished	fix	Test frame handle nonzero; failed load sentinel minus one also counts as finished.
+func	func_0210325c	DropItemRenderer_WaitForLoad	fix	Yield through supplied wait callback until frame-load completion predicate succeeds.
+func	func_02103290	DropItemRenderer_FindFreeInstance	fix	Scan four 0x38-byte instance slots and return first with zero reference count.
+func	func_021032c4	DropItemRenderer_CreateInstance	fix	Clear free slot, assign monotonic key/reference and prepend to drawable instance list.
+func	func_02103318	DropItemRenderer_ReleaseInstance	fix	Decrement instance reference count; at zero unlink it and kill its owned animation task.
+func	func_02103064	DropItemRenderer_LoadTask	fix	Read drop-item frame resource, construct runtime, upload texture/palette and launch draw task.
+func	func_02102f6c	DropItemRenderer_DrawTask	fix	Project changed world positions and draw every active drop-item instance with scale/alpha/depth.
+func	func_02103368	DropItemRenderer_HasInstances	fix	Test whether renderer active instance list is nonempty; actual owners wait on this before destruction.
+func	func_0210337c	DropItemRenderer_RunBounceTask	fix	Animate a three-point vertical curve, scale/alpha pulse, wait and fade, then release drop-item instance.
+func	func_0210364c	DropItemRenderer_SpawnBounceAtTile	fix	Allocate instance at sampled tile position and launch owned bounce coroutine.
+func	func_020d8dac	BattleScriptNative_InitDropItemRenderer	fix	Initialize script-owned drop-item renderer and wait for its frame load.
+func	func_020d8dd0	BattleScriptNative_DestroyDropItemRenderer	fix	Destroy embedded script-owned drop-item renderer.
+func	func_020d8de8	BattleScriptNative_CreateDropItemInstance	fix	Create pooled drop-item instance and return its pointer through VM result.
+func	func_020d8e08	BattleScriptNative_ReleaseDropItemInstance	fix	Decode instance pointer and release its reference in script-owned renderer.
+func	func_020d8e3c	BattleScriptNative_SetDropItemWorldPosition	fix	Decode instance/xyz and write world-position halfwords read by drop-item projector.
+func	func_020d8e98	BattleScriptNative_SetDropItemAlpha	fix	Decode instance/alpha; write byte passed to frame draw alpha argument without extra clamping.
+func	func_020d8ecc	BattleScriptNative_SetDropItemScale	fix	Read instance and two raw words with%d%d%d; interpret scale words as F32 and round times4096 coefficients.
+func	func_021036b0	ItemIconRenderer_LoadTask	fix	Load common icon palette then drain keyed pending texture requests into uploaded icon resources.
+func	func_02103b04	ItemIconRenderer_DrawTask	fix	Find loaded icon resource for each instance, update its projection and draw.
+func	func_021038b8	ItemIconRenderer_DrawInstance	fix	Draw visible nontransparent 16x16 icon with instance position/offset/rotation/scale and resource addresses.
+func	func_02103b54	ItemIconRenderer_Init	fix	Clear renderer, mark palette uninitialized and create its loader/draw tasks.
+func	func_02103bb8	ItemIconRenderer_Destroy	fix	Release loaded icon-resource references, kill tasks and free renderer palette allocation.
+func	func_02103c1c	ItemIconRenderer_FindFreeResource	fix	Scan eight 0x20-byte cache records for zero reference count.
+func	func_02103c4c	ItemIconRenderer_RetainResource	fix	Retain existing pending/loaded icon key or initialize free cache slot and queue its texture load.
+func	func_02103cf4	ItemIconRenderer_ReleaseResource	fix	Decrement pending/loaded icon reference; at final loaded reference unlink and release texture allocation.
+func	func_02103d6c	ItemIconRenderer_AreLoadsComplete	fix	Return true when palette is initialized and pending resource queue is empty.
+func	func_02103d94	ItemIconInstance_Init	fix	Clear instance, set icon key/reference,4096 scales,alpha31 and visible flag.
+func	func_02103de0	ItemIconRenderer_AddInstance	fix	Prepend supplied instance to renderer drawable list; original ARM proves forwarded instance argument.
+func	func_02103df8	ItemIconRenderer_RemoveInstance	fix	Remove supplied instance from renderer drawable list; original ARM proves forwarded instance argument.
+func	func_02103e10	ItemIconInstance_UpdateProjectedPosition	fix	Compare current/cached world triplets; project changed position and cache it with existing depth adjustment.
+func	func_020d7330	ItemIconRenderer_DestroyOwned	fix	Free all heap-owned drawable instances, destroy renderer and free renderer allocation.
+func	func_020d936c	BattleScriptNative_SetItemIconRendererEnabled	fix	Lazily allocate/init/wait for icon renderer when enabled; wait/destroy/free/clear when disabled.
+func	func_020d9420	BattleScriptNative_CreateItemIconInstance	fix	Retain requested icon resource, wait for loads, allocate/init/link instance and return pointer in VM result.
+func	func_020d94bc	BattleScriptNative_SetItemIconScale	fix	Decode instance/two float scales and store rounded4096 coefficients used by renderer.
+func	func_020d9580	BattleScriptNative_SetItemIconWorldPosition	fix	Write instance current world xyz halfwords consumed by projection cache updater.
+func	func_020d95dc	BattleScriptNative_SetItemIconAlpha	fix	Write instance alpha byte used by draw guard and polygon alpha parameter.
+func	func_020d9610	BattleScriptNative_SetItemIconRotation	fix	Store16bit angle consumed by draw transform sin/cos table index; units65536 per turn.
+func	func_020d964c	BattleScriptNative_DestroyItemIconInstance	fix	Unlink instance from renderer drawable list and free its heap allocation.
+func	func_020d9688	BattleScriptNative_SetItemIconDepthOffset	fix	Write halfword added to projected icon vertex depth.
+func	func_020d96bc	BattleScriptNative_SetItemIconScreenOffset	fix	Write two halfwords added to projected icon screen x/y during drawing.
+func	func_020a4ebc	ItemIcon_GetBankIndex	fix	Clamp icon key high-byte bank selector to highest of three bank records.
+func	func_020a4ed4	ItemIcon_StartBankLoad	fix	Start allocated asynchronous read for selected item-icon PAK bank and record ownership/header.
+func	func_020a4f64	ItemIcon_StartBankRead	fix	Start selected item-icon PAK read into caller buffer and mark data as borrowed.
+func	func_020a5000	ItemIcon_UnloadSlot	fix	Close active load handle, free owned slot data and clear slot pointers/flags/header.
+func	func_020a506c	ItemIcon_StartTextureRead	fix	Start128byte icon texture subread from bank into caller buffer and return packed palette index.
+func	func_020a512c	ItemIcon_StartPaletteLoad	fix	Start allocated asynchronous load of actual item-icon palette resource into palette slot.
+func	func_020a5178	ItemIcon_PollLoads	fix	Poll all five load slots; close completed handles and return whether every read finished.
+func	func_020a51d4	ItemIcon_CopyTextureAndGetPaletteIndex	fix	Optionally copy128byte icon texture from loaded bank and return its packed two-bit palette index.
+func	func_020a5268	ItemIcon_GetPaletteData	fix	Return loaded palette slot data pointer.
+func	func_02092058	Map_ProjectWorldPositionVector	fix	Vector-form isometric projection with same scalar world/screen/depth formulas and original alias order.
+func	func_0203c3dc	Sprite_ApplyDrawTransform	fix	Apply screen translation/Z rotation/scale; optionally capture resulting clip transform and restore original matrix state.
+data	data_0212f290	gItemIconBankHeaders	fix	Three loaded BHD-header pointers; producers load00/01/02 resources and consumers decode packed palette metadata.
+data	data_0212f2cc	gItemIconLoadSlots	fix	Five16byte asynchronous load records:three PAK banks,palette slot and single-texture read slot.
+data	data_0212f2fc	gItemIconPaletteLoadSlot	fix	Complete16byte palette load record aliasing index3 of the five-slot array.
+data	data_0212f30c	gItemIconTextureReadSlot	fix	Complete16byte single-texture read record aliasing index4 of the five-slot array.
