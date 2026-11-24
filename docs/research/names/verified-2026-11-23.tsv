@@ -2109,3 +2109,80 @@ data	data_0211bf9c	gEfxParseVersion	fix	Exactly bounded mutable4byte parse-versi
 data	data_0211bfa0	gEfxVersion10Magic	fix	Whole8byte EFX0010 NUL-terminated parser signature.
 data	data_0211bfa8	gEfxVersion9Magic	fix	Whole8byte EFX0009 NUL-terminated parser signature.
 data	data_0211bfb0	gEfxVersion8Magic	fix	Whole8byte EFX0008 NUL-terminated parser signature.
+data	data_02118878	gGxTexturePaletteBankPageBases	fix	Whole primary eight-u16 palette-bank page-base table matches every byte, hardware-derived initializer and indexed load consumer.
+data	data_0211b9a0	gFsRomArchiveName	fix	Complete four-byte ROM archive name matches the primary registration call, exact bytes and length-three argument.
+data	data_0211b9a4	gFsOverlayDigestKeyState	fix	Whole two-word digest descriptor matches the primary key-pointer and length declarations, exact initializer and HMAC consumer.
+data	data_0211bac8	gCardRomHeaderAddress	fix	Whole primary ROM-header address scalar matches its hardware initializer and both ROM-control readers at header offset 0x60.
+data	data_02120ac0	gCardIpcArgumentBuffer	fix	Whole primary CARD IPC argument buffer is assigned to common.cmd and explicitly cleared and flushed for 96 bytes; newer backup-spec fields remain unimported.
+data	data_02120b20	gCardCommonAndThreadStack	fix	Entire interval is proven 544-byte ARM9 common state plus its 1024-byte worker stack, including cache-page fields and exact thread-stack boundary.
+data	data_02121380	gCardPulledOutState	fix	Whole two-word pull-out group contains the occurrence flag and user callback; all primary-matched init, query and FIFO callback uses agree.
+data	data_02121388	gCtrdgAccessEnabled	fix	Whole primary four-byte access-enable flag matches setter and permission behavior; cross-boundary lockID source views belong to the separate next record.
+data	data_02121568	gCtrdgTaskWorkPointer	fix	Whole primary task-work pointer is installed by thread initialization and checked by the matching worker loop without claiming its pointed-to record.
+data	data_02121998	gFndRootListInitialized	fix	Whole primary four-byte initialization guard controls one-time root-list initialization and is then set true.
+data	data_02123dc0	gNnsSoundResourceLocks	fix	Whole three-word resource-lock group matches primary mask declarations and distinct capture, alarm and channel clear operations.
+data	data_02119420	gDgtHash2HmacDescriptorTemplates	fix	Complete original section contains exactly three 28-byte Hash2 HMAC descriptor templates; all bytes and each original wrapper reference match.
+data	data_021219d0	gNnsSoundPreSleepCallback	fix	Whole primary sleep-callback record matches function, argument and next-link fields, exact initialization and pre-sleep list insertion.
+data	data_021246f4	gNnsStreamChannels	fix	Whole primary sixteen-entry stream-channel array matches eight-byte buffer/volume records and the actual indexed channel-volume consumer.
+data	data_02125428	gNnsArchiveStreamThreadMutex	fix	Complete 24-byte mutex field alias matches the primary thread model and direct plus prepare-thread-relative lock operations.
+data	data_02125440	gNnsArchiveStreamThreadCommandList	fix	Complete twelve-byte list field alias matches the primary thread model and direct plus prepare-thread-relative command removal.
+data	data_0211b9b0	gDgtHash2ProcessorAndTestVectors	fix	Whole heterogeneous primary group matches the processor pointer and three complete test arrays, all relocated targets and four independently recomputed vectors.
+func	func_02025448	EfxPool_BeginResourceLoad	fix	Queue existing slot when shared loader busy; otherwise size/allocate/start actual EFX load and update original states/lock.
+func	func_020254d4	EfxPool_ImportLoadedResource	fix	Create type1 resource group, parse loaded EFX buffer, release request and queue referenced image resources with original checks.
+func	func_02025924	EfxPool_UpdateLoads	fix	Advance pending/read/import/cancel/upload phases over live16-slot request list; preserve original state tests.
+func	func_02025874	EfxPool_TryCompleteLoadCancellation	fix	Poll load completion; then cancel/reset request,unlink/recycle slot and clear shared load lock.
+func	func_02025764	EfxPool_TryReleaseEntry	fix	Perform original state-dependent entry/resource release protocol and return whether slot recycling is permitted.
+func	func_02025338	EfxPool_TryReleaseInstance	fix	Respect original countdown, then release matching resource group and unlink/recycle its pool entry.
+func	func_020241e0	EfxPool_CreateLoadRequest	fix	Acquire free pool entry, assign generation/resource key/options and begin selected EFX resource load.
+func	func_020242f0	Efx_RequestMagicResource	fix	Request actual magic EFX resource, preserving special dual-screen resource-id range and minus-one sentinel.
+func	func_0202443c	EfxPool_CreateInstance	fix	Build instance from original request only for loaded pool entry; preserve minus-one dual-screen adapter and all payload/options.
+func	func_02025178	EfxPool_GetHandleStatus	fix	Validate complete pool key and map original entry/instance state into shared status codes without renaming numeric modes.
+func	func_020238c0	EfxMap_BeginResourceLoad	fix	Serialize actual map_common EFX reads using original lock and request fields.
+func	func_02023938	EfxMap_ImportLoadedResource	fix	Create type3 group, parse loaded map-common EFX, release load request and mark original ready state.
+func	func_02023c1c	EfxMap_UpdateLoads	fix	Advance eight map-effect load entries, including cancellation completion and table compaction.
+func	func_020239fc	EfxMap_TryReleaseEntry	fix	Execute original map-effect state-dependent teardown, including shared-resource retention and delayed-load branches.
+func	func_02023b38	EfxMap_TryFinishLoadRelease	fix	Clear handle/state/lock only when its underlying EFX request slot is free.
+func	func_02023b74	EfxMap_FindSharedResourceGroup	fix	Find another loaded/instantiated entry with same resource key and return its resource group.
+func	func_02023be0	EfxMap_FindFreeHandleEntry	fix	Return first of eight map handle entries whose key is zero.
+func	func_020232b8	EfxMap_CreateLoadRequest	fix	Assign type3 generated handle, reuse matching resource group or begin serialized map-common load.
+func	func_02023424	EfxMap_CreateInstance	fix	Create type3 instance bound to loaded map request and apply original payload/defaults/context setup.
+func	func_020237fc	EfxMap_ReleaseInstance	fix	Release completed instance/group according to sharing and compact owning map handle entry.
+func	func_02023260	EfxMap_Init	fix	Clear eight-entry handle table/id counter/load lock and release current type3 instances.
+func	func_020236b4	EfxMap_GetHandleStatus	fix	Resolve map handle and map original loader/instance states into common status codes.
+func	func_02021824	EfxCommon_AcquireHandleEntry	fix	Return first free common handle record; when full release first instance and compact table for final-slot reuse.
+func	func_02021b74	EfxCommon_FindHandleEntry	fix	Find common handle record, stopping at first zero key.
+func	func_02021a78	EfxCommon_UnregisterInstance	fix	Find common record by instance pointer and compact table without freeing the instance.
+func	func_02021930	EfxCommon_GetHandleStatus	fix	Find common handle and return original shared lifecycle status mapping.
+func	func_02021490	EfxCommon_InitForScene	fix	Reset common handle/auxiliary lists and type2 instances, then load original scene-selected common resources.
+func	func_020215f4	EfxCommon_ClearInstancesAndAuxiliaryResources	fix	Clear common handle/list state, release type2 instances and release auxiliary parsed resources.
+func	func_02021af4	EfxCommon_LoadDefaultResources	fix	Load/parse actual common c_all EFX resource into type2 group and load its two auxiliary resources.
+func	func_020d0ca8	EfxCommon_LoadResourceBundle	fix	Load/parse selected actual common EFX bundle into type2 resource group, then free source buffer.
+func	func_020d0ef0	EfxCommon_LoadWorldMapResources	fix	Forward fixed common-bundle kind4, whose actual path is c_all_worldmap.efx.
+func	func_020d0f5c	EfxCommon_LoadAuctionResources	fix	Forward fixed common-bundle kind6, whose actual path is c_all_auction.efx.
+func	func_020d0f88	EfxCommon_LoadTitleResources	fix	Forward fixed common-bundle kind7, whose actual path is c_all_title.efx.
+func	func_020276b8	Efx_ReleaseInstancesByType	fix	Destroy each instance in selected type list and clear its head, preserving resource-group ownership.
+func	func_02026fa0	Efx_UpdateInstancesByType	fix	Bind/update each typed instance through original sequence/lifecycle state machine and class-specific release.
+func	func_02021458	DList_FreeAllNodes	fix	Unlink and Mem_FreeAny every node in supplied list using preserved next pointer.
+func	func_02027de8	Efx_GetHandleStatus	fix	Prior-drop resolution:actual EFX constructors establish three tagged handle classes; retain minus-one dual-screen status adapter.
+func	func_020496fc	Efx_IsHandleReadyOrAbsent	fix	Accept zero handle immediately; otherwise original status2 or0 completes readiness predicate; hidden handle forwarding proved by ROM.
+func	func_020496cc	Efx_WaitForHandleReadyOrAbsent	fix	Prior-drop resolution:yield at least once, then wait for actual EFX ready/absent predicate; retain exact statuses0/2.
+func	func_020496a4	Efx_IsHandleFinishedOrAbsent	fix	Accept zero handle immediately or original status5/0 from actual EFX status dispatcher.
+func	func_02049674	Efx_WaitForHandleFinishedOrAbsent	fix	Yield at least once then wait for actual EFX finished/absent predicate; retain exact statuses0/5.
+func	func_020f9bbc	DualScreen3D_GetEffectStatus	fix	Return exactly bounded dual-screen effect lifecycle status word used by minus-one EFX adapter.
+func	func_020f9bcc	DualScreen3D_SetEffectStatus	fix	Store raw dual-screen effect status code without assigning numeric enum meanings.
+func	func_020f9bac	DualScreen3D_SetEffectResourceId	fix	Store halfword used by actual dual-screen magic-resource loader and resource-table selection.
+func	func_020f9778	DualScreen3D_StartEffectTask	fix	Set original effect/task state, create actual dual-screen effect coroutine and initialize render state.
+func	func_020f9b68	DualScreen3D_SetEffectRequest	fix	Clear24byte request context and copy exact four original request fields into it.
+func	func_020f9948	DualScreen3D_InitRenderState	fix	Initialize render matrix/color/alpha and original auxiliary bytes without guessing their meanings.
+func	func_020f999c	DualScreen3D_SetTransform	fix	Compose actual translation,three angle-index rotations and scale into render matrix; preserve by-value vector ABI.
+func	func_020f9ae8	DualScreen3D_SetColorAndAlpha	fix	Clamp/pack RGB5 and alpha1..31 into fields consumed by actual quad render packet.
+func	func_020f9acc	DualScreen3D_GetRenderState	fix	Return address of actual shared dual-screen render state.
+func	func_020f9ad8	DualScreen3D_SetSortDepthOffset	fix	Store offset subtracted from projected-position Z in actual queued quad sort key.
+func	func_02022060	EfxAux_ParseResource	fix	Parse actual c_trap/c_kirari binary resource into owned channel/resource arrays; preserve opaque flag and key arithmetic.
+func	func_020223c0	EfxAux_AllocPlaybackBuffers	fix	Reset runtime counter and allocate/clear playback arrays from parsed resource counts.
+func	func_02022494	EfxAux_FreePlaybackBuffers	fix	Free/clear owned runtime arrays and reset runtime counter without freeing parsed resource object.
+func	func_02022520	EfxAux_ClearResource	fix	Free nested parsed channel/array buffers plus playback buffers; owner object allocation remains caller-owned.
+func	func_02021f40	EfxCommon_LoadAuxiliaryResources	fix	Load actual c_trap.bin/c_kirari.bin, parse each into owned global resource and release temporary file buffers.
+func	func_02021ffc	EfxCommon_ReleaseAuxiliaryResources	fix	Clear/free both parsed auxiliary resource objects and clear owner pointers.
+data	data_0211e4b0	gDualScreen3DEffectStatus	fix	Exactly bounded four-byte lifecycle status for actual dual-screen effect task and EFX minus-one adapter.
+func	func_02023f40	EfxMapController_GetStatus	fix	Return common map-handle status for actual current map-controller handle.
+data	data_02127f14	gEfxMapController	fix	Exactly bounded20byte controller owns resource key,current handle,last selector,opaque control word and work buffer.

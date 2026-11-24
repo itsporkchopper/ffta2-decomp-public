@@ -1,0 +1,56 @@
+[
+  {
+    "old_source": "docs/research/names/verified-2026-11-23.tsv",
+    "old_line": 248,
+    "old_row_text": "func\tfunc_02027de8\t\tdrop\tDispatch result is lifecycle state but handle entity remains unproven; trace resource constructors0202443c/02023424 and their file loaders.",
+    "old_row": [
+      "func",
+      "func_02027de8",
+      "",
+      "drop",
+      "Dispatch result is lifecycle state but handle entity remains unproven; trace resource constructors0202443c/02023424 and their file loaders."
+    ],
+    "proposed_new_row": [
+      "func",
+      "func_02027de8",
+      "Efx_GetHandleStatus",
+      "fix",
+      "Prior-drop resolution:actual EFX constructors establish three tagged handle classes; retain minus-one dual-screen status adapter."
+    ],
+    "stronger_proof": [
+      "Script10 actual EFX headers0010/0009/0008 and all three loader/group/instance ownership chains establish handle entity.",
+      "Original handle status dispatch preserves full incoming handle and has explicit0xffffffff DualScreen3D adapter.",
+      "Pool/map status2 corresponds imported resource ready for instance construction; actual callers request resource,wait,then invoke instance factory.",
+      "Completion is separate:original instance update marks terminal state3 or class entry7,reported as5; absence/invalid status0 also completes predicates.",
+      "DualScreen adapter:magic resource bridge sets status2 before start; task launch sets3; actual task finishes display/resource restoration before storing5."
+    ],
+    "history_policy": "Keep exact old drop as history; append separately reviewed resolution. No silent replacement."
+  },
+  {
+    "old_source": "docs/research/names/verified-2026-11-23.tsv",
+    "old_line": 378,
+    "old_row_text": "func\tfunc_020496cc\t\tdrop\tWaits for handle state0/2 but the handle entity remains unproven; classify02027de8 constructors before naming this wait.",
+    "old_row": [
+      "func",
+      "func_020496cc",
+      "",
+      "drop",
+      "Waits for handle state0/2 but the handle entity remains unproven; classify02027de8 constructors before naming this wait."
+    ],
+    "proposed_new_row": [
+      "func",
+      "func_020496cc",
+      "Efx_WaitForHandleReadyOrAbsent",
+      "fix",
+      "Prior-drop resolution:yield at least once, then wait for actual EFX ready/absent predicate; retain exact statuses0/2."
+    ],
+    "stronger_proof": [
+      "Script10 actual EFX headers0010/0009/0008 and all three loader/group/instance ownership chains establish handle entity.",
+      "Original handle status dispatch preserves full incoming handle and has explicit0xffffffff DualScreen3D adapter.",
+      "Pool/map status2 corresponds imported resource ready for instance construction; actual callers request resource,wait,then invoke instance factory.",
+      "Completion is separate:original instance update marks terminal state3 or class entry7,reported as5; absence/invalid status0 also completes predicates.",
+      "DualScreen adapter:magic resource bridge sets status2 before start; task launch sets3; actual task finishes display/resource restoration before storing5."
+    ],
+    "history_policy": "Keep exact old drop as history; append separately reviewed resolution. No silent replacement."
+  }
+]
