@@ -62,7 +62,7 @@ extern void UiList_SetItemDrawCallback(u8 *, void *);
 extern void UiList_AddGridHitRects(u8 *, u32, u32, u32);
 extern void Text_Copy(void *, void *);
 extern void NameEntry_WriteCharacter(O *, void *);
-extern void func_020b2574(O *, T *);
+extern void UiObj_ConfigureTransitions(O *, T *);
 extern void UiObj_ShowTree(O *);
 extern void UiObj_HideTree(O *);
 extern void UiObj_Destroy(O *);
@@ -134,7 +134,7 @@ c2:
 d2:
         if (o != 0) o->g0 = 1;
         t = data_ov012_0213752c;
-        func_020b2574(o, &t);
+        UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         if (o != 0) *(u32 *)((u8 *)o + 0x70) = 0x4650;
         break;

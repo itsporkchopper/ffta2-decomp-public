@@ -53,7 +53,7 @@ extern void UiObj_RequestDestroy(void *);
 extern void UiTexture_Release(void *);
 extern void Mem_Free(void *);
 extern void func_020e0f6c(void);
-extern s32 func_020b204c(s32);
+extern s32 UiObj_TestRegistryAbsence(s32);
 extern void WorldMap_ReleaseListedEffects(void);
 extern void Task_Kill(void *);
 extern void EventScript_DestroyQueueTask(void);
@@ -98,7 +98,7 @@ void WorldMap_Exit(Self *self)
     r5 = 1;
     r6 = 0;
     for (;;) {
-        if (func_020b204c(r6) != 0) break;
+        if (UiObj_TestRegistryAbsence(r6) != 0) break;
         self->wait(r5);
     }
     WorldMap_ReleaseListedEffects();

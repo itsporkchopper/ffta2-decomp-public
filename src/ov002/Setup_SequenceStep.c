@@ -7,7 +7,7 @@ extern void func_02020070(s32);
 extern void func_020210b4(s32);
 extern void func_020caefc(void);
 extern void EventScript_BeginArchiveIndexLoads(void);
-extern void func_020b1908(void);
+extern void UiObj_InitRegistryAndPool(void);
 extern void func_020a4d78(void);
 extern void func_020a4868(void);
 extern void func_02084408(void);
@@ -48,7 +48,7 @@ void Setup_SequenceStep(O *o) {
         func_020210b4(0);
         func_020caefc();
         EventScript_BeginArchiveIndexLoads();
-        func_020b1908();
+        UiObj_InitRegistryAndPool();
         func_020a4d78();
         func_020a4868();
         func_02084408();

@@ -78,7 +78,7 @@ extern u32 func_020e6448(void);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern void ItemMenu_SetQuantity(u32);
 extern void func_020e639c(void);
-extern u32 func_020b204c(void *);
+extern u32 UiObj_TestRegistryAbsence(void *);
 extern void func_ov008_02135ca8(void);
 extern void func_ov008_0213671c(void);
 extern void func_ov008_02136318(void);
@@ -348,7 +348,7 @@ lc4:
     if (func_020e649c() != 6) goto lb4;
     k = 1;
 lw5:
-    if (func_020b204c(a) == 0 || func_020b204c(b) == 0 || func_020b204c(c) == 0) {
+    if (UiObj_TestRegistryAbsence(a) == 0 || UiObj_TestRegistryAbsence(b) == 0 || UiObj_TestRegistryAbsence(c) == 0) {
         o->cb(k);
         goto lw5;
     }

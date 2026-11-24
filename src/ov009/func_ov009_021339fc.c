@@ -26,7 +26,7 @@ extern void SndPlayer_UnloadArchive(void *a);
 extern void OS_ReleaseLockID(u32 a);
 extern void func_0201f698(s32 a);
 extern void UiObj_RequestDestroy(void *a);
-extern s32 func_020b204c(void *a);
+extern s32 UiObj_TestRegistryAbsence(void *a);
 extern void func_020e0f6c(void);
 extern s32 func_0210cea4(void);
 extern void func_02112c40(void *a, s32 b);
@@ -61,7 +61,7 @@ void func_ov009_021339fc(C *c)
     one = 1;
     p = gSaveMenu->w4;
     for (;;) {
-        if (func_020b204c(p)) break;
+        if (UiObj_TestRegistryAbsence(p)) break;
         c->cb(one);
     }
     func_020e0f6c();
@@ -71,7 +71,7 @@ void func_ov009_021339fc(C *c)
     one = 1;
     p = 0;
     for (;;) {
-        if (func_020b204c(p)) break;
+        if (UiObj_TestRegistryAbsence(p)) break;
         c->cb(one);
     }
     Task_Kill(gSaveMenu->w8);

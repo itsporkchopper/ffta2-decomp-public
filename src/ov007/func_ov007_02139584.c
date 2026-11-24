@@ -53,7 +53,7 @@ extern void func_ov007_0213953c(A *a, u32 b);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
 extern void HitRects_Init(void *a);
 extern void HitRects_Add(void *a, R *r, u32 c);
-extern void func_020b2574(A *a, B *b);
+extern void UiObj_ConfigureTransitions(A *a, B *b);
 extern void UiObj_ShowTree(A *a);
 extern void HitRects_Register(void *a);
 extern void UiObj_HideTree(A *a);
@@ -105,7 +105,7 @@ u32 func_ov007_02139584(A *a, u32 *m)
         rc.b = rc.y + a->h22 - 4;
         HitRects_Add((u8 *)a + 0x84, &rc, 8);
         buf = data_ov007_02142622;
-        func_020b2574(a, &buf);
+        UiObj_ConfigureTransitions(a, &buf);
         UiObj_ShowTree(a);
         break;
     }

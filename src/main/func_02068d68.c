@@ -2,7 +2,7 @@
 extern u8 *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const void *, ...);
 extern u32 UnitActor_FindByUnit(u8 *, u32);
-extern void func_020642a0(u8 *, u32, u32);
+extern void UnitActor_QueueStateAnimation(u8 *, u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern const u8 data_0211c504[];
 s32 func_02068d68(void *self)
@@ -12,7 +12,7 @@ s32 func_02068d68(void *self)
     ScriptVm_ReadArguments(self, data_0211c504, &v);
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, v);
     if (h != 0) {
-        func_020642a0(Battle_GetContext() + 0x9db8, h, 0);
+        UnitActor_QueueStateAnimation(Battle_GetContext() + 0x9db8, h, 0);
         h = 1;
         goto cond;
     body:

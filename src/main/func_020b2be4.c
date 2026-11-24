@@ -17,10 +17,10 @@ typedef struct T {
 typedef struct { T *a[0x1c]; T *t[0x1c]; } Tab;
 
 extern Tab data_02130fc8;
-extern void func_020b249c(T *t);
-extern void func_020b1a94(u32 a);
+extern void UiObj_SortChildrenByPriority(T *t);
+extern void UiObj_RebuildOrderedRegistry(u32 a);
 extern s32 func_020b2b94(T *t);
-extern T *func_020b1d90(T *t, T **out);
+extern T *UiObj_StepPreorderCursor(T *t, T **out);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -42,14 +42,14 @@ b1:
         flag = 1;
     }
     if (o->g4 == 0) goto x1;
-    func_020b249c(o);
+    UiObj_SortChildrenByPriority(o);
     o->g4 = 0;
 x1:
     i++;
 c1:
     if (i < 0x1c) goto b1;
     if (flag != 0) {
-        func_020b1a94(a);
+        UiObj_RebuildOrderedRegistry(a);
     }
     i = 0;
     goto c2;
@@ -62,7 +62,7 @@ b2:
     if (func_020b2b94(o) != 0) goto x2;
     if (o->f18 == 0) goto x2;
     for (;;) {
-        o = func_020b1d90(o, &n);
+        o = UiObj_StepPreorderCursor(o, &n);
         if (o == 0) break;
         if (n == 0) continue;
         if (n->g2 == 0) continue;

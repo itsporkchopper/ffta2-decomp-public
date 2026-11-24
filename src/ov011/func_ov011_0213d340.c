@@ -5,7 +5,7 @@ typedef struct {
     void *p88[16];
 } Self;
 
-extern s32 func_020b204c(void *);
+extern s32 UiObj_TestRegistryAbsence(void *);
 
 s32 func_ov011_0213d340(Self *self) {
     s32 i = 0;
@@ -13,7 +13,7 @@ s32 func_ov011_0213d340(Self *self) {
     goto cond;
 body:
     if (self->p88[i] != 0) {
-        if (func_020b204c(self->p88[i]) == 0) {
+        if (UiObj_TestRegistryAbsence(self->p88[i]) == 0) {
             return 0;
         }
         self->p88[i] = (void *)z;

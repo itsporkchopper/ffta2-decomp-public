@@ -36,7 +36,7 @@ extern void Auction_ResetBidderSlotSelections(void);
 extern void func_ov004_021390e0(O *, int, int);
 extern void func_ov004_0213cda0(void);
 extern void UiObj_RequestDestroy(int);
-extern int func_020b204c(int);
+extern int UiObj_TestRegistryAbsence(int);
 extern void Auction_DestroyListedUiObjects(void);
 extern void func_ov004_02136634(int);
 extern void func_ov004_021381f0(void);
@@ -140,15 +140,15 @@ done:
     UiObj_RequestDestroy(h1);
     UiObj_RequestDestroy(h2);
     for (;;) {
-        if (func_020b204c(h0) != 0) break;
+        if (UiObj_TestRegistryAbsence(h0) != 0) break;
         o->fn(1);
     }
     for (;;) {
-        if (func_020b204c(h1) != 0) break;
+        if (UiObj_TestRegistryAbsence(h1) != 0) break;
         o->fn(1);
     }
     for (;;) {
-        if (func_020b204c(h2) != 0) break;
+        if (UiObj_TestRegistryAbsence(h2) != 0) break;
         o->fn(1);
     }
     Auction_DestroyListedUiObjects();

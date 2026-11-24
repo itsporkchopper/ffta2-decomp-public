@@ -82,7 +82,7 @@ extern X *UiList_Create(S *s);
 extern void UiObj_SetRect(X *x, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b18dc(void *q, s32 a);
 extern void func_020b1084(void *q, u32 a, u32 b, u32 c);
-extern void func_020b20d0(void *a, X *x);
+extern void UiObj_AttachChild(void *a, X *x);
 
 s32 func_020b0e4c(O *o, u32 a, u8 *arg)
 {
@@ -124,6 +124,6 @@ s32 func_020b0e4c(O *o, u32 a, u8 *arg)
     if ((u8 *)q + 0x24 != 0) {
         q->f40 &= ~1;
     }
-    func_020b20d0(arg, x);
+    UiObj_AttachChild(arg, x);
     return 0;
 }

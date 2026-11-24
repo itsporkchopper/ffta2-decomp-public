@@ -63,7 +63,7 @@ extern void *Mem_AllocByCategory(u32 n, s32 z);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void *func_020a5278(void *a, s32 b, s32 c);
 extern void func_020b0c04(void *a, void *b);
-extern void func_020b2574(void *o, Pt *p);
+extern void UiObj_ConfigureTransitions(void *o, Pt *p);
 extern void UiObj_ShowTree(void *o);
 extern void Sound_PlayMenuEffect(s32 a);
 extern void HitRects_Register(void *a);
@@ -133,7 +133,7 @@ s32 ItemMenu_HandleItemListEvent(O *o, s32 *m)
         o->f1d8 = func_020a5278(data_0211e1ec, o->b8d, 3);
         func_020b0c04(o->f20c, o->f1d8);
         buf = *(P4 *)data_0211b818;
-        func_020b2574(o, buf.p);
+        UiObj_ConfigureTransitions(o, buf.p);
         o->b84 &= ~2;
         UiObj_ShowTree(o);
         Sound_PlayMenuEffect(0xc);

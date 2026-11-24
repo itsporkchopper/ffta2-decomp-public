@@ -15,7 +15,7 @@ extern const T data_ov008_02139a4c;
 extern u32 func_02107120(void);
 extern Q *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b2574(S *s, T *t);
+extern void UiObj_ConfigureTransitions(S *s, T *t);
 extern u32 UiElement_FindById(void *a, u32 b);
 extern void UiObj_ShowTree(S *s);
 extern u32 Stub_ReturnZero(S *s, u32 a);
@@ -37,7 +37,7 @@ u32 func_ov008_02133794(S *s, u32 *m)
         }
         UiObj_SetRect(s, q->h4, q->h6, q->h8, q->ha);
         t = data_ov008_02139a4c;
-        func_020b2574(s, &t);
+        UiObj_ConfigureTransitions(s, &t);
         s->w88 = UiElement_FindById(s->x, 10);
         s->w8c = UiElement_FindById(s->x, 11);
         s->w90 = UiElement_FindById(s->x, 12);

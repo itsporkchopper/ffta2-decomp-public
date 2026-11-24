@@ -81,7 +81,7 @@ extern void UiList_InitHitRects(void *p, void *q, s32 a, s32 b);
 extern void HitRects_Register(void *p);
 extern void HitRects_Unregister(void *p);
 extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
-extern void func_020b2574(void *o, void *p);
+extern void UiObj_ConfigureTransitions(void *o, void *p);
 extern void UiObj_ShowTree(void *o);
 extern void UiObj_Destroy(void *o);
 extern void UiObj_HideTree(void *o);
@@ -124,7 +124,7 @@ u32 func_0210ba24(O *o, Msg *m)
         ItemSelect_SetListContents(o, a->f4);
         UiList_InitHitRects(o->f1e8, o->f98, 0xffff, 0);
         l = data_0211b898;
-        func_020b2574(o, &l);
+        UiObj_ConfigureTransitions(o, &l);
         UiObj_ShowTree(o);
         break;
     }

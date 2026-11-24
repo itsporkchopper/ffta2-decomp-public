@@ -10,8 +10,8 @@ extern u8 *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern u8 *UiElement_FindById(void *a, s32 b);
 extern void UiObj_SetRect(void *self, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *self);
-extern void func_020b2910(void *self);
-extern void func_020b293c(void *self);
+extern void UiObj_SaveRenderCounters(void *self);
+extern void UiObj_RestoreRenderCounters(void *self);
 extern s32 Stub_ReturnZero(void *self, s32 a);
 extern void Auction_PlaySound(s32 a);
 extern void func_ov004_021357c8(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag);
@@ -72,7 +72,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                 s32 j;
                 flag18 = 0;
                 if (ent->active == 0) goto kn;
-                func_020b2910(self);
+                UiObj_SaveRenderCounters(self);
                 j = 0;
                 i = 0;
                 base = (k * 0x1a + 0xe) << 12;
@@ -192,7 +192,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                 mc:
                     if (i < j) goto mb;
                 }
-                func_020b293c(self);
+                UiObj_RestoreRenderCounters(self);
             }
         kn:
             k++;

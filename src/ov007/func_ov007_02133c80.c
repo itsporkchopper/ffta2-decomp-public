@@ -46,7 +46,7 @@ extern void *UiElement_FindById(void *a, u32 b);
 extern void UiNumber_SetValue(void *a, u32 b, u32 c);
 extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern void UiObj_SetRect(S *a, s32 b, s32 c, u32 d, u32 e);
-extern void func_020b2574(S *a, void *b);
+extern void UiObj_ConfigureTransitions(S *a, void *b);
 extern void UiObj_SetDrawPriority(S *a, u32 b);
 extern void UiObj_ShowTree(S *a);
 extern u32 func_020e51f0(u32 a, void *b);
@@ -94,7 +94,7 @@ u32 func_ov007_02133c80(S *a, Msg *m)
         UiText_SetMessage(UiElement_FindById(a->sub, 0xc), (u16)(a->f84 + 0xfa0), 0);
         UiObj_SetRect(a, r->s4, r->s6, r->u8, r->u10);
         buf = data_ov007_0214226c;
-        func_020b2574(a, &buf);
+        UiObj_ConfigureTransitions(a, &buf);
         UiObj_SetDrawPriority(a, 0x65);
         UiObj_ShowTree(a);
         if (a->f88 == 0) {

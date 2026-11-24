@@ -13,7 +13,7 @@ typedef struct G {
 } G;
 extern G *gWorldMap;
 extern void UiObj_SetDrawPriority(Obj *o, u32 a);
-extern void func_020b286c(Obj *o, u32 a);
+extern void UiObj_SetXYScaleF32(Obj *o, u32 a);
 extern u32 Stub_ReturnZero(Obj *o, u32 a);
 extern void func_020a4600(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, void *h);
 
@@ -31,7 +31,7 @@ u32 func_ov003_02136254(Obj *o, u32 *ev)
             s16 y = gWorldMap->f124;
             s16 x = gWorldMap->f120;
             if (o != 0) { o->f6c = x; o->f6e = y; }
-            func_020b286c(o, gWorldMap->f114);
+            UiObj_SetXYScaleF32(o, gWorldMap->f114);
         }
         break;
     case 11: {

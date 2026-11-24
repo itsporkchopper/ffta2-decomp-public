@@ -6,8 +6,8 @@ extern A *func_020cb14c(u32 h);
 extern B *AbilityData_GetRecord(u32 h);
 extern u32 func_020624e4(u8 *o, s32 op, u32 id, u8 mode, u16 *a, u16 *b);
 extern u8 *UnitActor_GetUnit(u8 *o);
-extern u32 func_020622f8(u8 *o, s32 x);
-extern void func_02059018(u32 a, u8 *o, u32 r, s32 z);
+extern u32 Unit_ResolveSpriteResource(u8 *o, s32 x);
+extern void UnitActor_PreloadAnimation(u32 a, u8 *o, u32 r, s32 z);
 extern s32 func_0205e880(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z);
 extern s32 func_0205e7b4(u32 a, u8 *o, s32 b, u32 r, u32 h1, u32 h2, s32 z, s32 y, s32 x);
 extern void func_020628dc(u8 *o, u32 r, u32 id, s32 i, BOOL f);
@@ -28,11 +28,11 @@ u32 func_02062ab4(u32 a, u8 *o, u32 id, u16 k, u16 h, u8 mode, s32 flag, V *v)
     } else {
         r = func_020624e4(o, op, id, mode, &b1, &b2);
     }
-    if ((u16)(func_020622f8(UnitActor_GetUnit(o), 0) + 0xff86) <= 1) {
+    if ((u16)(Unit_ResolveSpriteResource(UnitActor_GetUnit(o), 0) + 0xff86) <= 1) {
         if (r == 0x36) r = 7;
     }
     if (r == 0xff) goto end;
-    func_02059018(a, o, r, 0);
+    UnitActor_PreloadAnimation(a, o, r, 0);
     if (id == 0 || b1 == 0) goto end;
     if (flag != 0) {
         func_020624e4(o, op, id, mode, &b3, &b4);

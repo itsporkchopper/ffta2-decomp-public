@@ -42,7 +42,7 @@ extern u32 *UiElement_FindById(void *a, u32 b);
 extern void UiObj_SetHitTestEnabled(X *x, u32 a);
 extern void UiList_SetItemDrawCallback(X *x, void *f);
 extern void UiList_InitHitRects(X *x, void *a, u32 b, u32 c);
-extern void func_020b2574(S *s, T *t);
+extern void UiObj_ConfigureTransitions(S *s, T *t);
 extern void UiObj_ShowTree(S *s);
 extern void Sound_PlayMenuEffect(u32 a);
 extern u32 Pad_GetPressed(void);
@@ -128,7 +128,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
             ((u8 *)s->x88)[0xbf] = 0x4a;
         }
         t = data_ov008_02139a5c;
-        func_020b2574(s, &t);
+        UiObj_ConfigureTransitions(s, &t);
         UiObj_ShowTree(s);
         Sound_PlayMenuEffect(0xc);
         break;

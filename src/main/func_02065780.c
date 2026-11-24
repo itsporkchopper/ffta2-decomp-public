@@ -21,7 +21,7 @@ extern BOOL func_02090384(u8 *, u32, u32);
 extern s32 func_0209235c(s32, s32);
 extern void func_02065600(O *, s32, s32, s32, u32, s16 *);
 extern BOOL func_02058200(u32);
-extern s32 func_020622f8(u32, u32);
+extern s32 Unit_ResolveSpriteResource(u32, u32);
 extern BOOL func_0205eb20(O *);
 extern void SpriteFrame_DrawTransformed(void *, s32, s32, s32, s16, s32, s32, u32, s8, s32, u8, s32, s16 *, u16, s16, u16, s32);
 extern s32 func_0203c30c(s32, s32, s32, s32, s16, s32, s8, s32, u8, s32, s32);
@@ -68,7 +68,7 @@ void func_02065780(u8 *a, O *o)
         if (o->ff4 & 0x80) r5 = 0;
         if (r5) return;
         r5 = (fl2 & 0x100) != 0;
-        switch (func_020622f8(UnitActor_GetUnit(o), r5)) {
+        switch (Unit_ResolveSpriteResource(UnitActor_GetUnit(o), r5)) {
         case 0x68: case 0x6a: case 0x86:
             tab = data_02119ce0; m = 4; break;
         case 0x6e: case 0x70: case 0x71: case 0x77: case 0x81: case 0x82: case 0x83: case 0x84: case 0x85: case 0x8b: case 0x8c:
@@ -142,7 +142,7 @@ void func_02065780(u8 *a, O *o)
                 if (f5 & 0x800000) x = s6;
                 s34 = x;
             }
-            if (!func_02040740(func_020622f8(UnitActor_GetUnit(o), 1))) {
+            if (!func_02040740(Unit_ResolveSpriteResource(UnitActor_GetUnit(o), 1))) {
                 if (o->f74) {
                     if (o->f74->p->f142 >= 2) r8 |= 2;
                 }

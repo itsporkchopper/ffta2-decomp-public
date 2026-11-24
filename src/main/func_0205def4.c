@@ -4,7 +4,7 @@
 extern void Palette_PulseTint(u32 a, u32 b, u32 c, u32 d);
 extern void UnitActor_BindPaletteOverride(void *o);
 extern void UnitActor_ResetPaletteBuffer(void *o, u32 b, u32 x);
-extern void func_0205ba54(void *o);
+extern void UnitActor_UpdatePaletteOverride(void *o);
 extern void func_020489bc(u32 a, u32 b, u32 c, u32 d);
 extern void func_020489dc(u32 a, u32 b, u32 c, u32 d);
 extern void func_020489fc(u32 a, u32 b, u32 c, u32 d);
@@ -46,32 +46,32 @@ void func_0205def4(O *o, u32 x)
         case 1:
             if (t == 0) break;
             UnitActor_ResetPaletteBuffer(o, b, x);
-            func_0205ba54(o);
+            UnitActor_UpdatePaletteOverride(o);
             o->da |= 0x200;
             break;
         case 2:
             if (t == 0) break;
             func_020489bc(a, b, x, t);
-            func_0205ba54(o);
+            UnitActor_UpdatePaletteOverride(o);
             break;
         case 3:
             if (t == 0) break;
             func_020489dc(a, b, x, t);
-            func_0205ba54(o);
+            UnitActor_UpdatePaletteOverride(o);
             break;
         case 4:
             if (t == 0) break;
             func_020489fc(a, b, x, t);
-            func_0205ba54(o);
+            UnitActor_UpdatePaletteOverride(o);
             break;
         case 5:
             if (t == 0) break;
             func_02048a1c(a, b, x, t);
-            func_0205ba54(o);
+            UnitActor_UpdatePaletteOverride(o);
             break;
         default:
             MI_CpuCopy8(b, a, e);
-            func_0205ba54(o);
+            UnitActor_UpdatePaletteOverride(o);
             o->da |= 0x200;
             break;
         }

@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 extern u8 *gAuctionSub;
 extern u32 *data_0212f280;
 extern void UiObj_RequestDestroy(void);
-extern s32 func_020b204c(void *);
+extern s32 UiObj_TestRegistryAbsence(void *);
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern void func_020e0f6c(void);
@@ -31,7 +31,7 @@ void func_ov005_021359dc(C *c, s32 a, s32 b)
         UiObj_RequestDestroy();
         h = *(void **)(gAuctionSub + 0x44);
         w1:
-        if (func_020b204c(h) == 0) {
+        if (UiObj_TestRegistryAbsence(h) == 0) {
             c->cb(1);
             goto w1;
         }
@@ -41,7 +41,7 @@ void func_ov005_021359dc(C *c, s32 a, s32 b)
         UiObj_RequestDestroy();
         h = *(void **)(gAuctionSub + 0x3c);
         w2:
-        if (func_020b204c(h) == 0) {
+        if (UiObj_TestRegistryAbsence(h) == 0) {
             c->cb(1);
             goto w2;
         }
@@ -52,7 +52,7 @@ void func_ov005_021359dc(C *c, s32 a, s32 b)
         UiObj_RequestDestroy();
         h = *(void **)(gAuctionSub + 0x40);
         w3:
-        if (func_020b204c(h) == 0) {
+        if (UiObj_TestRegistryAbsence(h) == 0) {
             c->cb(1);
             goto w3;
         }
@@ -60,7 +60,7 @@ void func_ov005_021359dc(C *c, s32 a, s32 b)
     }
     func_020e0f6c();
     w4:
-        if (func_020b204c(0) == 0) {
+        if (UiObj_TestRegistryAbsence(0) == 0) {
             c->cb(1);
             goto w4;
         }

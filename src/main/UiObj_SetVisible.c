@@ -42,15 +42,15 @@ typedef struct O {
 
 typedef struct { u32 a, b, c; } V3;
 
-extern void func_020b20b0(O *o, u8 v);
-extern void func_020b20d0(O *p, O *c);
+extern void UiObj_SetVisibilityFlag(O *o, u8 v);
+extern void UiObj_AttachChild(O *p, O *c);
 
 void UiObj_SetVisible(O *o, u8 v)
 {
     if (o->b0 != 0) {
-        func_020b20b0(o, v);
+        UiObj_SetVisibilityFlag(o, v);
         return;
     }
     o->b2 = v;
-    func_020b20d0(0, o);
+    UiObj_AttachChild(0, o);
 }

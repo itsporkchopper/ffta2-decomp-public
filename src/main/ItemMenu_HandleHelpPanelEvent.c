@@ -23,7 +23,7 @@ extern H data_02132410;
 extern const Q data_0211b808;
 extern P *func_020b1084(void *, u32, u32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
-extern void func_020b2574(S *, Q *);
+extern void UiObj_ConfigureTransitions(S *, Q *);
 extern s32 Heap_AllocById(u32, u32);
 extern void func_02107854(u32, u32);
 extern void func_0210a9e0(u32, u32);
@@ -49,7 +49,7 @@ s32 ItemMenu_HandleHelpPanelEvent(S *self, M *msg)
         }
         UiObj_SetRect(self, p->f4, p->f6, p->f8, p->fa);
         q = data_0211b808;
-        func_020b2574(self, &q);
+        UiObj_ConfigureTransitions(self, &q);
         self->f84 &= ~2;
         self->fc8 = -1;
         break;

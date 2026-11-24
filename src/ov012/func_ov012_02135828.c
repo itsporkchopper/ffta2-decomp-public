@@ -46,7 +46,7 @@ extern T data_ov012_0213751c;
 
 extern P *func_020b1084(void *, u32, u32, void *);
 extern void UiObj_SetRect(O *, s32, s32, u32, u32);
-extern void func_020b2574(O *, T *);
+extern void UiObj_ConfigureTransitions(O *, T *);
 extern void UiObj_ShowTree(O *);
 extern void UiObj_HideTree(O *);
 extern void UiObj_Destroy(O *);
@@ -82,7 +82,7 @@ s32 func_ov012_02135828(O *o, M *m)
         func_ov012_02135514(o, a->w4);
         func_ov012_0213552c(o, 1);
         t = data_ov012_0213751c;
-        func_020b2574(o, &t);
+        UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         if (o != 0) *(u32 *)((u8 *)o + 0x70) = 0x4e20;
         break;

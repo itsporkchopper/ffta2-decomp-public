@@ -12,7 +12,7 @@ extern void ResourceLoad_RequestDestroy(u32 a);
 extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void func_020fe9d8(void *o, u32 a);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b2574(void *o, void *t);
+extern void UiObj_ConfigureTransitions(void *o, void *t);
 extern void UiObj_ShowTree(void *o);
 extern void UiObj_HideTree(void *o);
 extern void Stub_ReturnZero(void *o, s32 a);
@@ -54,7 +54,7 @@ s32 func_020feab0(O *o, M *m)
         o->b7c = 3;
         UiObj_SetRect(o, r->h4, (s16)(r->h6 + r->ha * o->b80), r->h8, r->ha);
         t = data_0211b640;
-        func_020b2574(o, &t);
+        UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         break;
     case 5:

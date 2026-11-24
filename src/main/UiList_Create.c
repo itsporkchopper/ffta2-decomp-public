@@ -47,7 +47,7 @@ typedef struct UiListControllerView {
 } UiListControllerView;
 
 extern UiListControllerView *UiObj_Create(void *p, s32 size, void *fn, s32 z);
-extern void func_020b20d0(UiListControllerView *o, void *c);
+extern void UiObj_AttachChild(UiListControllerView *o, void *c);
 extern void UiList_ConfigureGrid(UiListControllerView *o, s32 a, s32 b, s32 c);
 extern s32 func_020b31e8();
 extern s32 UiList_RenderHandler();
@@ -82,7 +82,7 @@ UiListControllerView *UiList_Create(UiListCreateInfo *info)
     list->fc4_5 = 1;
     list->fc4_6 = 0;
     list->fbc = 0xffff;
-    func_020b20d0(list, child);
+    UiObj_AttachChild(list, child);
     UiList_ConfigureGrid(list, list->columnCount, list->itemCount, 1);
     return list;
 }

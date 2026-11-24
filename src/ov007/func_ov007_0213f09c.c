@@ -9,7 +9,7 @@ extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void UiTextPanel_HideById(u32 a);
 extern void func_ov007_0213f03c(u8 *p, u32 v);
 extern void func_ov007_0213f050(u8 *p, u32 v);
-extern void func_020b2574(u8 *p, Tbl *t);
+extern void UiObj_ConfigureTransitions(u8 *p, Tbl *t);
 extern void UiObj_ShowTree(u8 *p);
 extern void UiObj_Destroy(u8 *p);
 extern void UiObj_HideTree(u8 *p);
@@ -28,7 +28,7 @@ s32 func_ov007_0213f09c(u8 *p, u32 *m)
         func_ov007_0213f03c(p, a->a);
         func_ov007_0213f050(p, a->b);
         t = data_ov007_021427b8;
-        func_020b2574(p, &t);
+        UiObj_ConfigureTransitions(p, &t);
         UiObj_ShowTree(p);
         break;
     }

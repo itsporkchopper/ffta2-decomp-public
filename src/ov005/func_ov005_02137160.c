@@ -13,7 +13,7 @@ extern T *func_020b1084(void *, s32, s32, void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern u8 *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
-extern void func_020b2574(void *, void *);
+extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
@@ -62,7 +62,7 @@ L1:
             const Pair *src = data_ov005_02138d16.p;
             do { *dst = *src; src++; dst++; } while (--count != 0);
         }
-        func_020b2574(o, &loc);
+        UiObj_ConfigureTransitions(o, &loc);
         UiObj_ShowTree(o);
         goto Lend;
     }

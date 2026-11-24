@@ -16,7 +16,7 @@ extern s32 func_02090384(void *out, u8 a, u8 b);
 extern s32 func_020428b4(void *p);
 extern BOOL func_02044270(void *p);
 extern BOOL func_020442dc(void *p);
-extern s32 func_0205d2f4(u32 h, u8 a, u8 b, u8 c, u8 d);
+extern s32 Unit_FootprintContainsTile(u32 h, u8 a, u8 b, u8 c, u8 d);
 extern s32 Battle_GetContext(void);
 extern s32 func_0205d784(s32 base, u8 a, u8 b);
 extern u32 UnitActor_GetUnit(void);
@@ -30,7 +30,7 @@ BOOL func_02044344(S *s, s32 x, s32 y) {
     if (abs(func_020428b4(buf) - s->s6) > s->lim) return 0;
     if (func_02044270(buf) == 0) return 0;
     if (s->f1 == 0) {
-        if (func_0205d2f4(s->h, s->x, s->y, (u8)x, (u8)y) != 0) return 0;
+        if (Unit_FootprintContainsTile(s->h, s->x, s->y, (u8)x, (u8)y) != 0) return 0;
     }
     if (s->f0 != 0) {
         if (func_020442dc(buf) == 0) return 0;

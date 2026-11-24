@@ -39,13 +39,13 @@ extern void func_020e6550(O *o, u32 a, u32 b);
 extern void func_ov007_0213916c(A *a, u32 b, u32 c);
 extern void func_ov007_021391fc(A *a);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
-extern void func_020b2574(A *a, B *b);
+extern void UiObj_ConfigureTransitions(A *a, B *b);
 extern void UiObj_SetDrawPriority(A *a, u32 b);
 extern void UiObj_ShowTree(A *a);
 extern void UiObj_HideTree(A *a);
 extern void func_020afd68(O *o);
-extern void func_020b2910(A *a);
-extern void func_020b293c(A *a);
+extern void UiObj_SaveRenderCounters(A *a);
+extern void UiObj_RestoreRenderCounters(A *a);
 extern void UiObj_Destroy(A *a);
 extern u32 Stub_ReturnZero(A *a, u32 b);
 extern u8 data_ov007_02142970[];
@@ -109,7 +109,7 @@ cnd:
         func_ov007_021391fc(a);
         UiObj_SetRect(a, t->s4, t->s6, t->u8, t->ua);
         buf = data_ov007_02142612;
-        func_020b2574(a, &buf);
+        UiObj_ConfigureTransitions(a, &buf);
         if (data_ov007_02142970[0] != 2) {
             UiObj_SetDrawPriority(a, 0x63);
         } else {
@@ -131,12 +131,12 @@ cnd:
         if (data_ov007_02142970[0] == 2) {
             func_020afd68(G(0x40));
         } else {
-            func_020b2910(a);
+            UiObj_SaveRenderCounters(a);
         }
         break;
     case 11:
         if (data_ov007_02142970[0] != 2) {
-            func_020b293c(a);
+            UiObj_RestoreRenderCounters(a);
         }
         break;
     case 6:

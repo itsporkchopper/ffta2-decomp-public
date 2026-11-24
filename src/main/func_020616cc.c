@@ -56,7 +56,7 @@ extern s32 func_02093394(Q *q, u8 *buf, s32 x, s32 y);
 extern s32 abs(s32 v);
 extern void func_0205dac0(P *p, u8 *buf, s32 x, s32 y, s32 z);
 extern void func_0206087c(s32 a, P *p, u8 *buf, s32 d, C *c);
-extern void func_020642a0(s32 a, P *p, s32 b);
+extern void UnitActor_QueueStateAnimation(s32 a, P *p, s32 b);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
 extern void func_0205cca8(P *p);
 
@@ -162,7 +162,7 @@ c2:
             r4 = Unit_GetBattleSlotProperty(b, 0x2e);
             func_0205dac0(p, w.buf, (u8)r4, (u8)Unit_GetBattleSlotProperty(b, 0x2f), 0);
             func_0206087c(a, p, w.buf, 2, cb);
-            func_020642a0(a, p, 0);
+            UnitActor_QueueStateAnimation(a, p, 0);
 w3:
             if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, b) == 0) {
                 cb->fn(1);

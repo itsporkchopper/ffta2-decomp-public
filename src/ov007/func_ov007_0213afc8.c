@@ -41,7 +41,7 @@ extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern u32 func_020ca90c(void *a, u32 b, u32 c);
-extern void func_020b2844(void *a, u32 b, u32 c);
+extern void UiObj_SendControlEvent(void *a, u32 b, u32 c);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_ov007_0213af90(void *a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
@@ -96,7 +96,7 @@ void func_ov007_0213afc8(S *a) {
             r2 = 0;
             if (r4 & 2) {
                 a->f5 = 0;
-                func_020b2844(a, 0x8002, r2);
+                UiObj_SendControlEvent(a, 0x8002, r2);
                 return;
             }
             if (r5 & 0x40) {

@@ -30,7 +30,7 @@ extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
 extern BOOL UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *Unit_GetProperty(u32, u32);
 extern void func_020e0bc8(u32);
-extern BOOL func_0205f014(u32, O *, u32, u32, u32, u32, u32);
+extern BOOL UnitActor_SwitchAnimation(u32, O *, u32, u32, u32, u32, u32);
 extern void func_02047f38(B *);
 extern void func_0209478c(u8 *);
 u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
@@ -130,7 +130,7 @@ dpad:
             } else {
                 r4 = 1;
                 for (;;) {
-                    if (func_0205f014(a, o, v10, v18, 0, 0, 0)) break;
+                    if (UnitActor_SwitchAnimation(a, o, v10, v18, 0, 0, 0)) break;
                     f->fn(r4);
                 }
                 func_020e0bc8(0);

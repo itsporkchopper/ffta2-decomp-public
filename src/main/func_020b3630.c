@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_020b2844(void *p, s32 a, s32 b);
+extern s32 UiObj_SendControlEvent(void *p, s32 a, s32 b);
 
 s32 func_020b3630(u8 *o, s32 x)
 {
@@ -17,7 +17,7 @@ s32 func_020b3630(u8 *o, s32 x)
             s32 e = *(s16 *)(o + 0x9e);
             v = e * (c + d) + (a + b);
         }
-        return func_020b2844(p, x, v);
+        return UiObj_SendControlEvent(p, x, v);
     }
     return 0;
 }

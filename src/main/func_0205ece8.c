@@ -2,7 +2,7 @@
 
 extern void UnitActor_SetPaletteUpdatesEnabled(void *n, u32 x);
 extern u32 UnitActor_GetSourcePalette(void *o, void *n, u32 *out);
-extern void func_0205ed58(void *o, void *n);
+extern void UnitActor_RebuildPaletteBuffer(void *o, void *n);
 extern void UnitActor_BindPaletteOverrideThunk(void *n);
 
 typedef struct N {
@@ -25,7 +25,7 @@ body:
         if (UnitActor_GetSourcePalette(o, n, p) != 0) {
             n->e8 = tmp;
         }
-        func_0205ed58(o, n);
+        UnitActor_RebuildPaletteBuffer(o, n);
         UnitActor_BindPaletteOverrideThunk(n);
     }
     n = n->next;

@@ -35,8 +35,8 @@ extern void func_0205bb24(void);
 extern void func_0205bac4(O *, s32);
 extern u8 UnitActor_GetDirection(O *);
 extern void func_02063fd0(O *, s32);
-extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
-extern void func_02064420(void *, O *, s32);
+extern s32 UnitActor_SwitchAnimation(void *, O *, s32, u8, s32, s32, s32);
+extern void UnitActor_ApplyAnimationControlFlags(void *, O *, s32);
 extern void UnitActor_PreparePaletteBuffer(void *, O *);
 extern s32 func_0205ba88(void *, O *, s32);
 
@@ -80,11 +80,11 @@ void func_0205bc68(S *self)
     func_02063fd0(x->f4, 0);
     x->f4->fda &= ~0x400;
 w1:
-    if (func_0205f014(x->f0, x->f4, 1, id, 0, 1, 0) == 0) {
+    if (UnitActor_SwitchAnimation(x->f0, x->f4, 1, id, 0, 1, 0) == 0) {
         self->fc(1);
         goto w1;
     }
-    func_02064420(x->f0, x->f4, 2);
+    UnitActor_ApplyAnimationControlFlags(x->f0, x->f4, 2);
 w2:
     UnitActor_PreparePaletteBuffer(x->f0, x->f4);
     if ((x->f4->ff4 & 0x40) == 0) {

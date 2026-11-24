@@ -146,7 +146,7 @@ extern void func_0210a534(u32, s32);
 extern s32 func_020bd270(void);
 extern void ItemMenu_SetQuantity(u8);
 extern void Sound_PlayMenuExtEffect(s32);
-extern s32 func_020b204c(void *);
+extern s32 UiObj_TestRegistryAbsence(void *);
 extern s32 func_ov008_02138edc(void);
 extern void func_ov008_02138db0(void);
 extern void SystemData_FreeTable(s32);
@@ -726,7 +726,7 @@ L_a148:
 L_a158:
     r4 = 1;
 L_a15c:
-    if (func_020b204c(r6) == 0 || func_020b204c(r7) == 0 || func_020b204c(r8) == 0 || func_020b204c(x2c) == 0) {
+    if (UiObj_TestRegistryAbsence(r6) == 0 || UiObj_TestRegistryAbsence(r7) == 0 || UiObj_TestRegistryAbsence(r8) == 0 || UiObj_TestRegistryAbsence(x2c) == 0) {
         a->fc(r4);
         goto L_a15c;
     }

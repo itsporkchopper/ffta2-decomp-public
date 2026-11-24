@@ -29,7 +29,7 @@ extern void UiTextPanel_HideById(s32);
 extern void Efx_RequestHandleRelease(s32);
 extern void TextObject_DestroyById(s32);
 extern void UiObj_RequestDestroy(s32);
-extern s32 func_020b204c(s32);
+extern s32 UiObj_TestRegistryAbsence(s32);
 extern void func_020e0f6c(void);
 extern void Task_SetPostCallback(CB *, s32);
 extern void Task_Kill(s32);
@@ -72,18 +72,18 @@ cond:
     UiObj_RequestDestroy(data_ov006_02136200->f110);
     h = data_ov006_02136200->f20;
   w0:
-    if (func_020b204c(h) == 0) { a->f(1); goto w0; }
+    if (UiObj_TestRegistryAbsence(h) == 0) { a->f(1); goto w0; }
     h = data_ov006_02136200->f24;
   w1:
-    if (func_020b204c(h) == 0) { a->f(1); goto w1; }
+    if (UiObj_TestRegistryAbsence(h) == 0) { a->f(1); goto w1; }
     h = data_ov006_02136200->f110;
   w2:
-    if (func_020b204c(h) == 0) { a->f(1); goto w2; }
+    if (UiObj_TestRegistryAbsence(h) == 0) { a->f(1); goto w2; }
     a->f(2);
     func_020e0f6c();
     h = 0;
   w3:
-    if (func_020b204c(h) == 0) { a->f(1); goto w3; }
+    if (UiObj_TestRegistryAbsence(h) == 0) { a->f(1); goto w3; }
     Task_SetPostCallback(a, 0);
     Task_Kill(data_ov006_02136200->f0);
     Task_Kill(data_ov006_02136200->f4);

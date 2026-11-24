@@ -40,7 +40,7 @@ extern const L data_0211b8a8;
 extern Z *func_020b1084(void *a, void *b, s32 c, void *d);
 extern void ItemSelect_SetItemHelp(void *o, u32 v);
 extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
-extern void func_020b2574(void *o, void *p);
+extern void UiObj_ConfigureTransitions(void *o, void *p);
 extern void UiObj_ShowTree(void *o);
 extern void UiObj_Destroy(void *o);
 extern void UiObj_HideTree(void *o);
@@ -66,7 +66,7 @@ u32 ItemSelect_HandleHelpPanelEvent(O *o, Msg *m)
         ItemSelect_SetItemHelp(o, a->h0);
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
         l = data_0211b8a8;
-        func_020b2574(o, &l);
+        UiObj_ConfigureTransitions(o, &l);
         UiObj_ShowTree(o);
         break;
     }

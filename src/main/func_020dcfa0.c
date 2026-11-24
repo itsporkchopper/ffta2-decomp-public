@@ -37,7 +37,7 @@ extern void *UiElement_FindById(void *p, s32 v);
 extern void func_020b0b84(void *p, s32 v);
 extern void func_020b0c0c(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
-extern void func_020b2574(void *o, void *p);
+extern void UiObj_ConfigureTransitions(void *o, void *p);
 extern void UiObj_ShowTree(void *o);
 extern void UiObj_Destroy(void *o);
 extern u32 Stub_ReturnZero(void *o, s32 v);
@@ -71,7 +71,7 @@ u32 func_020dcfa0(O *o, Msg *m)
         func_020b0b84(UiElement_FindById(o->f24, 5), 0);
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
         l = data_0211b054;
-        func_020b2574(o, &l);
+        UiObj_ConfigureTransitions(o, &l);
         UiObj_ShowTree(o);
         break;
     }

@@ -63,7 +63,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020a5278(void *, u32, u32);
 extern void func_020b0c04(u32, u32);
 extern void UiList_InitHitRects(void *, void *, u32, u32);
-extern void func_020b2574(void *, void *);
+extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern void Sound_PlayMenuEffect(u32);
 extern u32 Pad_GetPressed(void);
@@ -156,7 +156,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
             *(u8 *)(o->x88 + 0xbf) = 0x4a;
         }
         tbl = data_ov008_02139a9c;
-        func_020b2574(o, &tbl);
+        UiObj_ConfigureTransitions(o, &tbl);
         UiObj_ShowTree(o);
         Sound_PlayMenuEffect(0xc);
         break;

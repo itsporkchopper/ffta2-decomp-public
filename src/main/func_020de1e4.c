@@ -34,7 +34,7 @@ extern Tbl data_0211b084;
 extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
 extern Rec *UiElement_FindById(void *p, s32 n);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
-extern void func_020b2574(Obj *o, void *t);
+extern void UiObj_ConfigureTransitions(Obj *o, void *t);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
 
 s32 func_020de1e4(Obj *self, s32 *msg)
@@ -61,7 +61,7 @@ s32 func_020de1e4(Obj *self, s32 *msg)
         self->f80 = b->fc - a->fc;
         UiObj_SetRect(self, r->f4, r->f6, r->f8, r->fa);
         t = data_0211b084;
-        func_020b2574(self, &t);
+        UiObj_ConfigureTransitions(self, &t);
         break;
     case 3:
         self->f7c = 3;

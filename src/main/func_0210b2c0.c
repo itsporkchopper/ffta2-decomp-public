@@ -83,7 +83,7 @@ extern void HitRects_Init(void *p);
 extern void UiImage_SetTextureRectIndex(void *e, u32 v);
 extern void HitRects_Add(void *p, void *r, s32 n);
 extern void ItemSelect_SetCategorySelection(void *o, u32 v);
-extern void func_020b2574(void *o, void *p);
+extern void UiObj_ConfigureTransitions(void *o, void *p);
 extern void UiObj_ShowTree(void *o);
 extern void HitRects_Register(void *p);
 extern void HitRects_Unregister(void *p);
@@ -164,7 +164,7 @@ c2:
             UiElement_FindById(o->f24, 9)->f8 &= ~0x400000;
         }
         l = data_0211b858;
-        func_020b2574(o, &l);
+        UiObj_ConfigureTransitions(o, &l);
         UiObj_ShowTree(o);
         break;
     }

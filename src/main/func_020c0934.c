@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern s32 func_0205d2f4(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern s32 Unit_FootprintContainsTile(u32 a, u32 b, u32 c, u32 d, u32 e);
 #pragma opt_strength_reduction off
 s32 func_020c0934(u8 *p, s32 n, u32 o)
 {
@@ -10,7 +10,7 @@ s32 func_020c0934(u8 *p, s32 n, u32 o)
     i = 0;
     goto cond;
 body:
-    if (func_0205d2f4(o, a, b, p[i * 2], p[i * 2 + 1]) != 0) return 1;
+    if (Unit_FootprintContainsTile(o, a, b, p[i * 2], p[i * 2 + 1]) != 0) return 1;
     i++;
 cond:
     if (i < n) goto body;

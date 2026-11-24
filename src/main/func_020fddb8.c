@@ -25,10 +25,10 @@ extern E *UiElement_FindById(void *p, u32 id);
 extern void func_020fd948(O *o);
 extern void func_020fdcf8(O *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b2574(void *o, void *t);
+extern void UiObj_ConfigureTransitions(void *o, void *t);
 extern void UiObj_ShowTree(void *o);
-extern void func_020b2910(void *o);
-extern void func_020b293c(void *o);
+extern void UiObj_SaveRenderCounters(void *o);
+extern void UiObj_RestoreRenderCounters(void *o);
 extern s32 Stub_ReturnZero(void *o, s32 a);
 s32 func_020fddb8(O *o, M *m)
 {
@@ -58,7 +58,7 @@ s32 func_020fddb8(O *o, M *m)
         o->b7c = 3;
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         tab = *(Tab *)data_0211b61a;
-        func_020b2574(o, &tab);
+        UiObj_ConfigureTransitions(o, &tab);
         UiObj_ShowTree(o);
         break;
     case 5:
@@ -66,10 +66,10 @@ s32 func_020fddb8(O *o, M *m)
         break;
     case 10:
         if (((s32)(*(u32 *)&o->f98 << 31) >> 31) != 0) func_020fdcf8(o);
-        if (o->b85 != o->b84 - 1) func_020b2910(o);
+        if (o->b85 != o->b84 - 1) UiObj_SaveRenderCounters(o);
         break;
     case 11:
-        if (o->b85 != o->b84 - 1) func_020b293c(o);
+        if (o->b85 != o->b84 - 1) UiObj_RestoreRenderCounters(o);
         break;
     case 6:
         o->b7c = 6;

@@ -39,20 +39,20 @@ typedef struct {
 } O;
 extern u32 UnitActor_GetUnit(O *);
 extern u32 Unit_GetProperty(u32, u32);
-extern u32 func_020624c8(O *);
-extern void func_02064420(u32, O *, u32);
-extern u32 func_0205f014(u32, O *, u32, u32, u32, u32, u32);
+extern u32 UnitActor_GetAnimationIdOrNone(O *);
+extern void UnitActor_ApplyAnimationControlFlags(u32, O *, u32);
+extern u32 UnitActor_SwitchAnimation(u32, O *, u32, u32, u32, u32, u32);
 extern u32 UnitActor_PollPaletteReady(u32, O *);
-extern void func_0205ba54(O *);
+extern void UnitActor_UpdatePaletteOverride(O *);
 extern u32 UnitActor_IsAnimationLooping(O *);
 extern void UnitActorManager_SetAnimationLooping(u32, O *, u32);
 extern u32 UnitActor_IsAnimationPaused(O *);
 extern u32 UnitActor_IsAnimationFinished(O *);
 extern u8 *Battle_GetContext(void);
-extern u32 func_0205d21c(u32, O *, u32);
-extern void func_02059018(u32, O *, u32, u32);
+extern u32 UnitActor_PruneAnimationCaches(u32, O *, u32);
+extern void UnitActor_PreloadAnimation(u32, O *, u32, u32);
 extern void UnitActorManager_SetAnimationPaused(u32, O *, u32);
-extern void func_02063e1c(O *, u32);
+extern void UnitActor_SetAnimationFrame(O *, u32);
 extern W *Task_Create(u32, u32, u32, u32);
 extern u16 UnitActor_GetAnimationId(O *);
 extern u8 UnitActor_GetDirection(O *);
@@ -74,11 +74,11 @@ void UnitActor_ProcessCommandQueue(u32 manager, O *actor)
 body:
     switch (command->kind) {
     case 16:
-        x = func_020624c8(actor);
+        x = UnitActor_GetAnimationIdOrNone(actor);
         if (x != command->h14) {
             command->kind = 0;
         } else {
-            func_02064420(manager, actor, command->flags);
+            UnitActor_ApplyAnimationControlFlags(manager, actor, command->flags);
             command->kind = 0xc;
         }
     case 0:
@@ -87,8 +87,8 @@ body:
             u32 f40, f80;
             f40 = (commandFlags & 0x40) ? 1 : 0;
             f80 = (commandFlags & 0x80) ? 1 : 0;
-            if (func_0205f014(manager, actor, command->h14, command->facing, 0, f80, f40) == 0) return;
-            func_02064420(manager, actor, command->flags);
+            if (UnitActor_SwitchAnimation(manager, actor, command->h14, command->facing, 0, f80, f40) == 0) return;
+            UnitActor_ApplyAnimationControlFlags(manager, actor, command->flags);
         }
     case 12:
         command->kind = 0xc;
@@ -97,7 +97,7 @@ body:
         }
         break;
     case 14:
-        func_0205ba54(actor);
+        UnitActor_UpdatePaletteOverride(actor);
         break;
     case 1:
         if (UnitActor_IsAnimationLooping(actor) != 0) UnitActorManager_SetAnimationLooping(manager, actor, 0);
@@ -106,21 +106,21 @@ body:
         return;
     case 2:
         if (*(u32 *)(Battle_GetContext() + 0x3dd0) != 0) return;
-        if (func_0205d21c(manager, actor, command->h14) != 0) break;
+        if (UnitActor_PruneAnimationCaches(manager, actor, command->h14) != 0) break;
         {
             u32 commandFlags = command->flags;
             u32 f40, f80;
             f40 = (commandFlags & 0x40) ? 1 : 0;
             f80 = (commandFlags & 0x80) ? 1 : 0;
-            if (func_0205f014(manager, actor, command->h14, command->facing, 0, f80, f40) == 0) return;
+            if (UnitActor_SwitchAnimation(manager, actor, command->h14, command->facing, 0, f80, f40) == 0) return;
         }
-        func_02064420(manager, actor, command->flags);
+        UnitActor_ApplyAnimationControlFlags(manager, actor, command->flags);
         return;
     case 13:
         if (*(u32 *)(Battle_GetContext() + 0x3dd0) == 0) break;
         return;
     case 3:
-        func_02059018(manager, actor, command->h14, 0);
+        UnitActor_PreloadAnimation(manager, actor, command->h14, 0);
         break;
     case 4:
         if (actor->animationEntry == 0) return;
@@ -139,7 +139,7 @@ body:
                 }
             }
         }
-        func_02063e1c(actor, 0);
+        UnitActor_SetAnimationFrame(actor, 0);
         UnitActorManager_SetAnimationPaused(manager, actor, 1);
         break;
     case 5: {

@@ -19,7 +19,7 @@ extern u32 func_020e524c(u32 a);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern void func_020b0c04(u8 *e, u32 a);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b2574(u8 *p, Tbl *t);
+extern void UiObj_ConfigureTransitions(u8 *p, Tbl *t);
 extern void UiObj_ShowTree(u8 *p);
 extern void UiObj_SetDrawPriority(u8 *p, u32 v);
 extern void UiObj_Destroy(u8 *p);
@@ -64,7 +64,7 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
         }
         func_020b0c04(UiElement_FindById((u8 *)(base + 0x24), 3), r5);
         t = data_ov007_021427d0;
-        func_020b2574(p, &t);
+        UiObj_ConfigureTransitions(p, &t);
         UiObj_ShowTree(p);
         UiObj_SetDrawPriority(p, 0x63);
         if (p != 0) {

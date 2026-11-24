@@ -19,7 +19,7 @@ extern s32 UiResource_AreLoadsComplete();
 extern s32 func_0211196c();
 extern s32 ItemInfo_GetSharedGraphicsData();
 extern void UiObj_ShowTree();
-extern s32 func_020b204c();
+extern s32 UiObj_TestRegistryAbsence();
 extern void MsgGroup_Unload();
 extern void Task_Kill();
 extern void func_ov008_02139680();
@@ -44,7 +44,7 @@ void func_ov008_02139948(A *a)
         a->state = 2;
         break;
     case 2:
-        if (func_020b204c(g->f10) == 0) return;
+        if (UiObj_TestRegistryAbsence(g->f10) == 0) return;
         g->f10 = 0;
         MsgGroup_Unload(0x1f);
         if (g->fc != 0) {

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_02062378(void *o, u32 a, u32 b);
+extern u32 UnitActor_ResolveAnimationResource(void *o, u32 a, u32 b);
 extern void *List_FindByKey(void *a, u32 k);
 extern u32 func_0203dde0(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 
@@ -26,7 +26,7 @@ u32 func_0205e7b4(u8 *self, O *o, u32 c, u32 d, u16 a5, u16 a6, u32 a7, u32 a8, 
 {
     u32 key;
     Q *q;
-    u32 t = func_02062378(o, d, (o->da & 4) != 0);
+    u32 t = UnitActor_ResolveAnimationResource(o, d, (o->da & 4) != 0);
     key = d | (t << 16);
     q = List_FindByKey(o->f78, key);
     if (q == 0) {

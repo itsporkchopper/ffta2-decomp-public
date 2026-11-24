@@ -53,7 +53,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 ItemInfo_GetDetailTransitionState(void);
-extern s32 func_020b2844(void *, s32, s32);
+extern s32 UiObj_SendControlEvent(void *, s32, s32);
 extern s32 func_020efb70(void *, u8);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
@@ -113,11 +113,11 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                         }
                         if ((r4 & 0x100) && self->lo != 0) {
                             if (ItemInfo_GetDetailTransitionState() == 2 || self->f1) {
-                                func_020b2844(self, 0x8005, 0);
+                                UiObj_SendControlEvent(self, 0x8005, 0);
                             }
                         } else if (r4 & 0x200) {
                             if (func_0210ac14() == 0) {
-                                func_020b2844(self, 0x8004, 0);
+                                UiObj_SendControlEvent(self, 0x8004, 0);
                             }
                         }
                     }

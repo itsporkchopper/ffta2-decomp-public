@@ -15,7 +15,7 @@ extern Ob *UiElement_FindById(u8 *p, u32 i);
 extern void UiList_SetItemDrawCallback(u32 a, void *b);
 extern void func_020b3be0(u32 a, u32 b, u32 c, u32 d);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b2574(u8 *p, Tbl *t);
+extern void UiObj_ConfigureTransitions(u8 *p, Tbl *t);
 extern void UiObj_ShowTree(u8 *p);
 extern void func_020e6524(Tg *a, u32 b, u32 c);
 extern void UiObj_HideTree(u8 *p);
@@ -64,7 +64,7 @@ s32 func_ov007_0213fdc8(u8 *p, s32 *m)
         if (a->e.f1) {
             t.v[4] = 0;
         }
-        func_020b2574(p, &t);
+        UiObj_ConfigureTransitions(p, &t);
         UiObj_ShowTree(p);
         if (*(u32 *)(p + 0x88) != 0) {
             g = *(Tg **)(*(u32 *)(p + 0x88) + 0x7c);

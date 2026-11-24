@@ -36,7 +36,7 @@ extern void UiList_SetItemDrawCallback(void *a, void *b);
 extern void func_020df370(void);
 extern void func_020df488(O *o);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, s32 c, s32 d);
-extern void func_020b2574(O *o, void *p);
+extern void UiObj_ConfigureTransitions(O *o, void *p);
 extern void UiObj_ShowTree(O *o);
 extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
 extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
@@ -85,7 +85,7 @@ s32 func_020df578(O *self, M *m)
         func_020df488(self);
         UiObj_SetRect(self, q->h4, q->h6, q->h8, q->ha);
         buf = data_0211b104;
-        func_020b2574(self, &buf);
+        UiObj_ConfigureTransitions(self, &buf);
         UiObj_ShowTree(self);
         UiTextPanel_SetGroupOffset(0, 0, 0);
         UiTextPanel_SetGroupOffset(2, 0, 0);

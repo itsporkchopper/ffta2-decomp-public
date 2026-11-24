@@ -4,7 +4,7 @@ extern void *UnitActor_GetUnit(void *o);
 extern u32 Unit_GetProperty(void *o, u32 k);
 extern u32 UnitActor_GetSourcePalette(void *s, void *n, u32 *out);
 extern u32 Mem_AllocHeap6(u32 a, u32 b);
-extern void func_0205ed58(void *s, void *n);
+extern void UnitActor_RebuildPaletteBuffer(void *s, void *n);
 extern void UnitActor_BindPaletteOverrideThunk(void *n);
 
 typedef struct {
@@ -41,7 +41,7 @@ u32 UnitActor_PreparePaletteBuffer(void *manager, N *actor)
         ret |= 2;
     }
     if (actor->paletteSizeBytes != 0) {
-        func_0205ed58(manager, actor);
+        UnitActor_RebuildPaletteBuffer(manager, actor);
         UnitActor_BindPaletteOverrideThunk(actor);
     }
     return ret;

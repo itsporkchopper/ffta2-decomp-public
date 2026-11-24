@@ -17,7 +17,7 @@ extern N *List_FindByKey(N *, u32);
 extern N *List_Remove(N *, N *);
 extern N *List_Prepend(N *, N *);
 extern void func_0203f4bc(u32, I *, I *);
-extern void func_02065e5c(void *, N *, u32, u32);
+extern void UnitActor_ApplyAnimationDirection(void *, N *, u32, u32);
 extern void func_0203ed18(I *, u32, u32);
 
 #pragma opt_lifetimes off
@@ -45,7 +45,7 @@ body:
     }
     n->p10->f144 |= 1;
     n->p10->f144 &= ~0x80;
-    func_02065e5c(o, n, 0, 0);
+    UnitActor_ApplyAnimationDirection(o, n, 0, 0);
     func_0203ed18(n->p10, z, 1);
     w->f5b0[i] = n;
     i++;

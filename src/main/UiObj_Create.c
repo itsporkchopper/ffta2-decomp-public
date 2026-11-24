@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void *func_020b1a04(void);
+extern void *UiObj_ReservePoolSlot(void);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
-extern void func_020b1bc4(void *o, u32 size, u32 vt, void *src, u32 a, u32 b);
+extern void UiObj_InitRecord(void *o, u32 size, u32 vt, void *src, u32 a, u32 b);
 
 void *UiObj_Create(void *self, u32 size, u32 vt, void *src)
 {
@@ -14,7 +14,7 @@ void *UiObj_Create(void *self, u32 size, u32 vt, void *src)
         p = self;
     } else {
         if (size <= 0xc0) {
-            p = func_020b1a04();
+            p = UiObj_ReservePoolSlot();
             if (p != 0) {
                 flag = 1;
             }
@@ -30,6 +30,6 @@ void *UiObj_Create(void *self, u32 size, u32 vt, void *src)
     case 0:
         isnew = 1;
     }
-    func_020b1bc4(p, size, vt, src, isnew, flag);
+    UiObj_InitRecord(p, size, vt, src, isnew, flag);
     return p;
 }

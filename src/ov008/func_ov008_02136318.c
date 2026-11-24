@@ -13,7 +13,7 @@ extern L data_ov008_02139a8c;
 extern u32 func_02107120(void);
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b2574(O *o, L *l);
+extern void UiObj_ConfigureTransitions(O *o, L *l);
 extern u32 UiElement_FindById(void *a, u32 b);
 extern void UiObj_ShowTree(O *o);
 extern void func_02107854(u32 a, s32 b);
@@ -38,7 +38,7 @@ u32 func_ov008_02136318(O *o, u32 *msg)
         r = getr(o, t);
         UiObj_SetRect(o, r->a, r->b, r->c, r->d);
         l = data_ov008_02139a8c;
-        func_020b2574(o, &l);
+        UiObj_ConfigureTransitions(o, &l);
         o->o88 = UiElement_FindById(o->f24, 0xa);
         o->o8c = UiElement_FindById(o->f24, 0xb);
         o->o90 = UiElement_FindById(o->f24, 0xc);

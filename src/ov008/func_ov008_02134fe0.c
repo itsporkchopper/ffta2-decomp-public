@@ -72,7 +72,7 @@ extern void MenuTransition_Start(u32 a, Obj *o);
 extern void func_ov008_02137b08(u32 a);
 extern void MenuText_ShowModalMessage(Obj *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
-extern u32 func_020b204c(void *p);
+extern u32 UiObj_TestRegistryAbsence(void *p);
 extern void UiObj_RequestDestroy(void *p);
 extern void func_ov008_02137980(u32 a);
 extern u32 func_ov008_02137aec(void);
@@ -212,7 +212,7 @@ e2:
     UiObj_SetHitTestEnabled(((W *)a)->w88, 1);
 loopA:
     sp0c = 1;
-    if (func_020b204c(a) != 0 && func_020b204c(b) != 0) goto done;
+    if (UiObj_TestRegistryAbsence(a) != 0 && UiObj_TestRegistryAbsence(b) != 0) goto done;
     if (SaveData_GetFlag(0x30) != 0 || gShop->flag18b2 != 0) {
         if (gShop->flag1717 != 0) {
             UiObj_RequestDestroy(a);
@@ -225,7 +225,7 @@ loopA:
     UiObj_RequestDestroy(b);
     do {
         o->cb(1);
-    } while (func_020b204c(a) == 0 || func_020b204c(b) == 0);
+    } while (UiObj_TestRegistryAbsence(a) == 0 || UiObj_TestRegistryAbsence(b) == 0);
     func_ov008_02137980(1);
 c5:
     if (func_ov008_02137aec() == 0) {
@@ -441,7 +441,7 @@ c12:
 b13:
                 o->cb(1);
 c13:
-                if (func_020b204c(b) == 0 || func_020b204c(v2) == 0) goto b13;
+                if (UiObj_TestRegistryAbsence(b) == 0 || UiObj_TestRegistryAbsence(v2) == 0) goto b13;
                 b = 0;
                 break;
             }

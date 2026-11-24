@@ -13,7 +13,7 @@ extern void EventMessage_ReadRecord(u32 a, u32 b, u32 c, void *d);
 extern E *UiElement_FindById(void *a, u32 b);
 extern void UiText_SetString(E *e, u32 a, u32 b);
 extern u32 Text_GetNextSegment(u32 a);
-extern void func_020b2574(void *o, const u8 *p);
+extern void UiObj_ConfigureTransitions(void *o, const u8 *p);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
 extern s32 Stub_ReturnZero(void *o, s32 a);
@@ -66,7 +66,7 @@ s32 func_0209c2c8(u8 *o, M *m)
             if (i < 7) goto b2;
         }
     done:
-        func_020b2574(o, data_0211a32a);
+        UiObj_ConfigureTransitions(o, data_0211a32a);
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         UiObj_ShowTree(o);
     } else {

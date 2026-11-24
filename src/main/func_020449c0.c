@@ -7,7 +7,7 @@ extern s32 func_02065fb4(s32 h);
 extern BOOL func_02044270(void *buf);
 extern s32 func_0209235c(s32 x, s32 y);
 extern s32 abs(s32 v);
-extern s32 func_0205d2f4(s32 h, s32 a, s32 b, s32 x, s32 y);
+extern s32 Unit_FootprintContainsTile(s32 h, s32 a, s32 b, s32 x, s32 y);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -40,7 +40,7 @@ body:
     if (func_02090384(cell, (u8)px, (u8)py) != 0) {
         if (func_02044270(cell) != 0) {
             if (abs(lang - func_0209235c((s16)(px * 32 + 16), (s16)(py * 32 + 16))) <= lthr) {
-                if (q == 0 || func_0205d2f4(a, lua, lub, (u8)px, (u8)py) == 0) {
+                if (q == 0 || Unit_FootprintContainsTile(a, lua, lub, (u8)px, (u8)py) == 0) {
                     if (out != 0) {
                         out[n * 2] = px;
                         out[n * 2 + 1] = py;

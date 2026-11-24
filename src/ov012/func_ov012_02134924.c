@@ -91,7 +91,7 @@ extern u8 UiList_GetVisibleColumnCount(C *);
 extern void func_ov012_0213467c(O *, u32);
 extern void func_ov012_021346a4(O *, u32);
 extern void func_ov012_021346e8(O *, s32, s32);
-extern void func_020b2574(O *, T *);
+extern void UiObj_ConfigureTransitions(O *, T *);
 extern void UiObj_ShowTree(O *);
 extern void UiObj_HideTree(O *);
 extern void UiObj_Destroy(O *);
@@ -143,7 +143,7 @@ s32 func_ov012_02134924(O *o, M *m)
         func_ov012_021346e8(o, a->w4, a->w8);
         if (o != 0) o->g0 = 1;
         t = data_ov012_021374ec;
-        func_020b2574(o, &t);
+        UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         if (o->child->p7c != 0) *(u32 *)(o->child->p7c + 0x70) = 0x4a38;
         break;

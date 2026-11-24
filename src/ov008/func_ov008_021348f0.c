@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern const u16 data_ov008_02139a6c[8];
-extern void func_020b2574(u32 a, void *b);
+extern void UiObj_ConfigureTransitions(u32 a, void *b);
 extern void UiObj_ShowTree(u32 a);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void func_ov008_021348c4(void);
@@ -16,7 +16,7 @@ u32 func_ov008_021348f0(u32 a, u32 *b)
     switch (*b) {
     case 1:
         t = *(const T16 *)data_ov008_02139a6c;
-        func_020b2574(a, &t);
+        UiObj_ConfigureTransitions(a, &t);
         UiObj_ShowTree(a);
         break;
     case 3:

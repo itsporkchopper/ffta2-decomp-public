@@ -50,7 +50,7 @@ extern P *func_020b1084(void *, u32, u32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
 extern E *UiElement_FindById(void *, u32);
 extern void HitRects_Init(void *);
-extern void func_020b2574(S *, Q *);
+extern void UiObj_ConfigureTransitions(S *, Q *);
 extern void UiObj_ShowTree(S *);
 extern void HitRects_SetEnabled(void *, u32);
 extern void HitRects_Register(void *);
@@ -95,7 +95,7 @@ s32 ItemMenu_HandleCategoryPanelEvent(S *self, M *msg)
         HitRects_Init(self->fd4);
         self->f218 = 1;
         q = data_0211b7f8;
-        func_020b2574(self, &q);
+        UiObj_ConfigureTransitions(self, &q);
         self->f84 &= ~2;
         UiObj_ShowTree(self);
         break;

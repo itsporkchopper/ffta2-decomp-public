@@ -28,7 +28,7 @@ extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void *UiElement_FindById(void *a, u32 b);
 extern void HitRects_Init(void *a);
-extern void func_020b2574(void *a, void *b);
+extern void UiObj_ConfigureTransitions(void *a, void *b);
 extern void UiObj_ShowTree(void *a);
 extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern u16 func_020afaa0(void *a);
@@ -75,7 +75,7 @@ u32 func_ov008_02135ca8(M *m, u32 *p)
         HitRects_Init(m->sub_d4);
         m->f218 = 1;
         t = *(const T16 *)data_ov008_02139a7c;
-        func_020b2574(m, &t);
+        UiObj_ConfigureTransitions(m, &t);
         UiObj_ShowTree(m);
         break;
     }

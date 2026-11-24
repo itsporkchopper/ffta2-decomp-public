@@ -11,7 +11,7 @@ extern P *func_020b1084(void *, u32, u32, void *);
 extern void *UiElement_FindById(void *, u32);
 extern void UiNumber_SetValue(void *, u32, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
-extern void func_020b2574(void *, void *);
+extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern s32 Stub_ReturnZero(void *, u32);
 
@@ -30,7 +30,7 @@ s32 func_ov005_021343f4(Obj *o, s32 *msg)
         }
         UiObj_SetRect(o, p->s4, p->s6, p->h8, p->ha);
         t = data_ov005_02138d06;
-        func_020b2574(o, &t);
+        UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         break;
     }

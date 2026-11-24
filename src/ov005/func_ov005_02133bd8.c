@@ -17,7 +17,7 @@ extern void func_0201e698(void *, u32, u32, u32, u32, u32, u32);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
 extern void func_ov005_021363c8(void *, u32, u32);
 extern void UiObj_RequestDestroy(void *);
-extern s32 func_020b204c(void *);
+extern s32 UiObj_TestRegistryAbsence(void *);
 extern s32 func_ov005_0213387c(void);
 
 s32 func_ov005_02133bd8(Obj *a)
@@ -102,7 +102,7 @@ s32 func_ov005_02133bd8(Obj *a)
     }
     one = 1;
 w1:
-    if (func_020b204c(h) == 0) {
+    if (UiObj_TestRegistryAbsence(h) == 0) {
         a->cb(one);
         goto w1;
     }
@@ -111,7 +111,7 @@ w1:
         one = 1;
         w = *(void **)(gAuctionSub + 0x44);
 w2:
-        if (func_020b204c(w) == 0) {
+        if (UiObj_TestRegistryAbsence(w) == 0) {
             a->cb(one);
             goto w2;
         }

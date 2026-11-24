@@ -14,7 +14,7 @@ extern u32 data_0212f280;
 extern void Auction_ReleaseMainGraphics(void);
 extern void Auction_ReleaseAuxGraphics(void);
 extern void func_020e0f6c(void);
-extern int func_020b204c(int);
+extern int UiObj_TestRegistryAbsence(int);
 extern void Task_Kill(u32);
 extern void Sound_UnloadCommonBanks(int);
 extern void func_02026e88(void);
@@ -33,7 +33,7 @@ void func_ov004_021377fc(u32 *arg)
     Auction_ReleaseAuxGraphics();
     func_020e0f6c();
     for (;;) {
-        if (func_020b204c(0) != 0) break;
+        if (UiObj_TestRegistryAbsence(0) != 0) break;
         ((void (*)(int))arg[3])(1);
     }
     Task_Kill(gAuction.s->p[0]);

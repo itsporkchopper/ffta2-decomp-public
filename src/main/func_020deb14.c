@@ -41,7 +41,7 @@ extern const u8 data_0211b0c0[];
 extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
 extern void *UiElement_FindById(void *p, s32 n);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
-extern void func_020b2574(Obj *o, const void *t);
+extern void UiObj_ConfigureTransitions(Obj *o, const void *t);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_SetDrawPriority(Obj *o, s32 a);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
@@ -86,11 +86,11 @@ s32 func_020deb14(Obj *self, Msg *msg)
         break;
     case 3:
         if (self->f86 != 0) {
-            func_020b2574(self, data_0211b0b0);
+            UiObj_ConfigureTransitions(self, data_0211b0b0);
         } else {
-            func_020b2574(self, data_0211b0c0);
+            UiObj_ConfigureTransitions(self, data_0211b0c0);
         }
-        if (self->f7c & 0x80) func_020b2574(self, 0);
+        if (self->f7c & 0x80) UiObj_ConfigureTransitions(self, 0);
         self->f80 = 1;
         break;
     case 5:

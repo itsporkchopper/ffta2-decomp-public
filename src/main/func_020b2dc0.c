@@ -45,7 +45,7 @@ typedef struct {
 extern V3 data_0211a9ec;
 extern V3 data_0211a9f8;
 extern G data_02130f4c;
-extern B data_02130f58;
+extern B gUiRenderScratchContext;
 extern void G3_MultMtx43(void *m);
 extern s32 G3X_GetClipMtx(void *buf);
 extern void MTX_Copy44To43_(void *src, void *dst);
@@ -100,16 +100,16 @@ B *func_020b2dc0(O *o, B *p)
     G3_MultMtx43(p);
     while (G3X_GetClipMtx(buf) != 0) {
     }
-    MTX_Copy44To43_(buf, &data_02130f58);
+    MTX_Copy44To43_(buf, &gUiRenderScratchContext);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
     func_0203c118();
     G3_LoadMtx44();
     *(vu32 *)0x4000440 = 2;
-    o->f44 = &data_02130f58;
+    o->f44 = &gUiRenderScratchContext;
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
-    G3_MultMtx43(&data_02130f58);
+    G3_MultMtx43(&gUiRenderScratchContext);
     UiObj_CallHandler(o, &va);
     if (o->f40) {
         o->f36 = 0;
@@ -123,5 +123,5 @@ B *func_020b2dc0(O *o, B *p)
     o->f44->f34 -= 100;
     o->f74 = o->f44->f34;
     o->f44 = 0;
-    return &data_02130f58;
+    return &gUiRenderScratchContext;
 }

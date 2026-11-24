@@ -40,7 +40,7 @@ typedef struct S {
     void (*fc)(s32);
 } S;
 
-extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
+extern s32 UnitActor_SwitchAnimation(void *, O *, s32, u8, s32, s32, s32);
 extern void UnitActor_SetAlpha(O *, u8);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
@@ -63,7 +63,7 @@ void func_0205b37c(S *self)
 b1:
     self->fc(1);
 c1:
-    if (func_0205f014(a->f0, a->f8, 2, a->f12, 0, 0, 0) == 0) goto b1;
+    if (UnitActor_SwitchAnimation(a->f0, a->f8, 2, a->f12, 0, 0, 0) == 0) goto b1;
     v1 = *(V *)&a->f4->f30;
     i = 0;
     goto c2;
@@ -84,7 +84,7 @@ c2:
 b3:
     self->fc(1);
 c3:
-    if (func_0205f014(a->f0, a->f8, 2, a->f13, 0, 0, 0) == 0) goto b3;
+    if (UnitActor_SwitchAnimation(a->f0, a->f8, 2, a->f13, 0, 0, 0) == 0) goto b3;
     i = 0;
     goto c4;
 b4:
@@ -100,7 +100,7 @@ c4:
 b5:
     self->fc(1);
 c5:
-    if (func_0205f014(a->f0, a->f8, 3, a->f13, 0, 0, 0) == 0) goto b5;
+    if (UnitActor_SwitchAnimation(a->f0, a->f8, 3, a->f13, 0, 0, 0) == 0) goto b5;
     a->f8->fc4->f12 = 0;
     a->f8->fc4 = List_Remove(a->f8->fc4, a->f8->fc4);
     Mem_Free(a);

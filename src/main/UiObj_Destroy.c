@@ -24,7 +24,7 @@ typedef struct O {
 typedef struct { u32 a, b, c; } V3;
 extern const V3 data_0211a9a4;
 extern void UiObj_CallHandler(O *o, void *v);
-extern void func_020b1f68(O *o);
+extern void UiObj_ReleaseTreeRecords(O *o);
 extern void UiObj_SetVisible(O *o, s32 v);
 
 void UiObj_Destroy(O *o)
@@ -37,7 +37,7 @@ void UiObj_Destroy(O *o)
     v = data_0211a9a4;
     UiObj_CallHandler(o, &v);
     if (o->b0 == 0) {
-        func_020b1f68(o);
+        UiObj_ReleaseTreeRecords(o);
         return;
     }
     UiObj_SetVisible(o, 0);

@@ -12,7 +12,7 @@ extern P *func_020b1084(void *, u32, u32, void *);
 extern void *UiElement_FindById(void *, u32);
 extern void UiText_SetMessage(void *, u16, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
-extern void func_020b2574(void *, void *);
+extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern void func_020b0c04(void *, u32);
 extern void func_020b0dd4(void *, u32, void *, u32);
@@ -40,7 +40,7 @@ s32 func_ov005_021341ac(Obj *o, s32 *msg)
         UiText_SetMessage(w, v, 0);
         UiObj_SetRect(o, p->s4, p->s6, p->h8, p->ha);
         t = data_ov005_02138ce6;
-        func_020b2574(o, &t);
+        UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         w = UiElement_FindById(o->sub24, 2);
         func_020b0c04(w, *(u32 *)(gAuctionSub + 0x3fc));

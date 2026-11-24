@@ -11,7 +11,7 @@ typedef struct E { u8 b0, b1, b2, b3; } E;
 #define S32(o) (*(s32 *)(b + (o)))
 #define FL(o) (*(float *)(b + (o)))
 
-extern s32 func_0205f014(void *a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g);
+extern s32 UnitActor_SwitchAnimation(void *a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void UnitActor_SetAnimationPaused(u8 *b, s32 x);
 extern void Sound_PlayBattleEffect();
 extern void func_02090384(void *buf, s32 x, s32 y);
@@ -22,7 +22,7 @@ extern s32 func_02042924(s32 x, s32 y, void *p);
 extern void SpriteAnim_SetFrame(void *p, s32 x);
 extern float _ffltu(u32 v);
 extern void Curve_EvaluatePointF32(void *out, void *p, s32 n, float t);
-extern void func_02059018(void *a, u8 *b, s32 c, s32 d);
+extern void UnitActor_PreloadAnimation(void *a, u8 *b, s32 c, s32 d);
 extern void UnitActor_SetAnimationLooping(u8 *b, s32 x);
 extern u8 *Battle_GetContext(void);
 extern s32 func_0205f368(void *a, s32 x, s32 y, u8 *b);
@@ -80,7 +80,7 @@ top:
     case 0:
     case 0x20:
         if (S16(0x84) == 0) {
-            if (func_0205f014(a, b, 1, cmd->b0, 0, 0, 0) == 0) return 0;
+            if (UnitActor_SwitchAnimation(a, b, 1, cmd->b0, 0, 0, 0) == 0) return 0;
             UnitActor_SetAnimationPaused(b, 1);
             if (U16(0xda) & 4) Sound_PlayBattleEffect(0x2f);
             S32(0x8c) = S16(0x30) << 8;
@@ -121,12 +121,12 @@ top:
         switch (U8(0x87)) {
         case 0:
             if (cmd->b1 != 2) {
-                if (func_0205f014(a, b, 3, cmd->b0, again, again, again) == 0) return 0;
+                if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, again, again, again) == 0) return 0;
                 U8(0x87) = 1;
                 S32(0x8c) = 6;
                 break;
             }
-            if (func_0205f014(a, b, 1, cmd->b0, again, again, again) == 0) return 0;
+            if (UnitActor_SwitchAnimation(a, b, 1, cmd->b0, again, again, again) == 0) return 0;
             S32(0x8c) = 0;
             if (U8(0x86) & 1) SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 3);
             else SpriteAnim_SetFrame(*(u8 **)(*(u8 **)(b + 0x74) + 0x10), 1);
@@ -137,7 +137,7 @@ top:
                 break;
             }
             if (cmd->b1 != 2) {
-                if (func_0205f014(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
+                if (UnitActor_SwitchAnimation(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
             }
             U8(0x87) = 2;
             func_02090384(L.l58, cmd->b2, cmd->b3);
@@ -197,7 +197,7 @@ top:
             }
             break;
         case 3:
-            if (func_0205f014(a, b, 3, cmd->b0, again, again, again) == 0) return 0;
+            if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, again, again, again) == 0) return 0;
             S32(0x8c) = 6;
             U8(0x87) = 4;
             break;
@@ -210,8 +210,8 @@ top:
     case 0x10:
         switch (U8(0x87)) {
         case 0:
-            if (func_0205f014(a, b, 3, cmd->b0, 0, 0, 0) == 0) return 0;
-            func_02059018(a, b, 5, 0);
+            if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, 0, 0, 0) == 0) return 0;
+            UnitActor_PreloadAnimation(a, b, 5, 0);
             U8(0x87) = 1;
             U8(0x94) = 8;
             return 0;
@@ -221,7 +221,7 @@ top:
                 U8(0x94) = U8(0x94) - 1;
                 return 0;
             }
-            if (func_0205f014(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
+            if (UnitActor_SwitchAnimation(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
             UnitActor_SetAnimationLooping(b, 1);
             UnitActor_SetAnimationPaused(b, 0);
             U8(0x87) = 2;
@@ -290,7 +290,7 @@ top:
             i = v >> 12;
             if (S16(0x32) < i) {
                 U8(0x87) = 5;
-                if (func_0205f014(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
+                if (UnitActor_SwitchAnimation(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
                 UnitActor_SetAnimationPaused(b, 0);
                 S16(0x84) = S16(0x84) + 1;
                 MI_CpuFill8(b + 0x8c, 0, 0x14);
@@ -311,7 +311,7 @@ top:
         switch (U8(0x87)) {
         case 4:
             if (S32(0x98) == 0) {
-                if (func_0205f014(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
+                if (UnitActor_SwitchAnimation(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
                 UnitActor_SetAnimationPaused(b, 1);
                 S32(0x9c) = S16(0x30) << 8;
                 S32(0xa0) = S16(0x32) << 8;
@@ -382,7 +382,7 @@ top:
                 S16(0x84) = 0;
                 break;
             }
-            if (func_0205f014(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
+            if (UnitActor_SwitchAnimation(a, b, 2, cmd->b0, 0, 0, 0) == 0) return 0;
             U8(0x87) = 7;
             Sound_PlayBattleEffect(0x31);
             break;
@@ -397,7 +397,7 @@ top:
                 break;
             }
             S16(0x32) = v;
-            if (func_0205f014(a, b, 3, cmd->b0, 0, 0, 0) == 0) return 0;
+            if (UnitActor_SwitchAnimation(a, b, 3, cmd->b0, 0, 0, 0) == 0) return 0;
             U8(0x87) = 8;
             S32(0x9c) = 8;
             break;
@@ -478,7 +478,7 @@ top:
     case 0xff:
         if (S16(0x84) == 0) {
             v = UnitActor_GetDirection(b);
-            if (func_0205f014(a, b, 1, v, 0, 0, 0) == 0) return 0;
+            if (UnitActor_SwitchAnimation(a, b, 1, v, 0, 0, 0) == 0) return 0;
             UnitActor_SetAnimationPaused(b, 1);
             S16(0x84) = S16(0x84) + 1;
         }

@@ -12,7 +12,7 @@ typedef struct O {
 
 extern void func_0205def4(O *, s32);
 extern void Palette_AddTint(void *, void *, s32, void *, s32);
-extern void func_0205ba54(O *);
+extern void UnitActor_UpdatePaletteOverride(O *);
 
 void func_0205bac4(O *o, void *b)
 {
@@ -23,5 +23,5 @@ void func_0205bac4(O *o, void *b)
         x = o->fe4;
     }
     Palette_AddTint(o->fe4, x, 0x7fff, b, o->fec >> 1);
-    func_0205ba54(o);
+    UnitActor_UpdatePaletteOverride(o);
 }

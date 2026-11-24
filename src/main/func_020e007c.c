@@ -37,7 +37,7 @@ extern P *func_020de134(s32 a);
 extern void func_020de188(P *p, s32 a);
 extern s32 Unit_GetProperty(s32 o, s32 n);
 extern s32 func_020dd648(P *p);
-extern void func_020b24fc(P *p, s32 a, void *t);
+extern void UiObj_ConfigureTransitionSlot(P *p, s32 a, void *t);
 extern void UiObj_ShowTree(P *p);
 
 static inline s32 g0(Opt *c) { if (c == 0) return 0; return c->f0; }
@@ -85,13 +85,13 @@ s32 func_020e007c(s32 a, s32 b, Opt *c)
         if (c) z = c->f0; else z = 0;
         if (z == 0) n = (s32)&data_0211b064[p->f85];
     }
-    func_020b24fc(p, 0, (void *)n);
+    UiObj_ConfigureTransitionSlot(p, 0, (void *)n);
     {
         s32 z;
         if (c) z = c->f1; else z = 0;
         if (z == 0) q = (u8 *)&data_0211b064[p->f85] + 8;
     }
-    func_020b24fc(p, 1, q);
+    UiObj_ConfigureTransitionSlot(p, 1, q);
     UiObj_ShowTree(p);
     p->g7 = 0;
     return 1;

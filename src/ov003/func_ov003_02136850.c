@@ -84,7 +84,7 @@ extern s32 func_ov003_0213380c(s32);
 extern s32 func_020918b4(void);
 extern u8 SaveData_GetByteVariable(u32);
 extern s32 func_020cad30(s32);
-extern void func_020b286c(S *, float);
+extern void UiObj_SetXYScaleF32(S *, float);
 extern s32 Stub_ReturnZero(S *, s32);
 
 s32 func_ov003_02136850(S *self, s32 *msg)
@@ -223,7 +223,7 @@ b7:
     i++;
 c7:
     if ((u32)i < 0x15) goto b7;
-    func_020b286c(self, gWorldMap->f110);
+    UiObj_SetXYScaleF32(self, gWorldMap->f110);
     self->h1c = (-gWorldMap->ec) / 4096;
     self->h1e = (-gWorldMap->f0) / 4096;
     goto fin;

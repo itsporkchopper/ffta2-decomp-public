@@ -43,8 +43,8 @@ typedef struct O {
 typedef struct { u32 a, b, c; } V3;
 
 extern const V3 data_0211a9bc;
-extern void func_020b2148(O *o, s32 v);
-extern O *func_020b1d90(O *o, O **out);
+extern void UiObj_BeginVisibilityTransition(O *o, s32 v);
+extern O *UiObj_StepPreorderCursor(O *o, O **out);
 extern void UiObj_CallHandler(O *o, V3 *v);
 
 void UiObj_HideTree(O *o)
@@ -52,12 +52,12 @@ void UiObj_HideTree(O *o)
     V3 v = data_0211a9bc;
     O *out;
 
-    func_020b2148(o, 0);
+    UiObj_BeginVisibilityTransition(o, 0);
     if (o == 0 || o->count == 0) {
         return;
     }
     for (;;) {
-        o = func_020b1d90(o, &out);
+        o = UiObj_StepPreorderCursor(o, &out);
         if (o == 0) {
             return;
         }

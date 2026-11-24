@@ -9,7 +9,7 @@ extern void func_0205e1b4(void *n, u32 x);
 extern void func_0205def4(void *n, s32 x);
 extern u32 func_020623ec(u32 o);
 extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
-extern s32 func_0205f014(void *s, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern s32 UnitActor_SwitchAnimation(void *s, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_02090ae8(void);
 extern s32 func_02065fcc(void *n);
 extern void UnitActor_GetTilePosition(void *n, u8 *a, u8 *b);
@@ -139,7 +139,7 @@ body:
     L4d0:
         if (n->da & 1) {
             q = func_020623ec(n->fc);
-            if (func_0205f014(self, n, q, (u8)Unit_GetBattleSlotProperty(n->fc, 0x30), 0, 0, 0) != 0) {
+            if (UnitActor_SwitchAnimation(self, n, q, (u8)Unit_GetBattleSlotProperty(n->fc, 0x30), 0, 0, 0) != 0) {
                 n->da &= ~1;
             }
         }

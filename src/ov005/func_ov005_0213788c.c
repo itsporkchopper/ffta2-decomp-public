@@ -21,7 +21,7 @@ extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern void Pad_ClearPressed(void);
 extern void UiTextPanel_HideById(s32);
 extern void UiObj_RequestDestroy(void *);
-extern s32 func_020b204c(void *);
+extern s32 UiObj_TestRegistryAbsence(void *);
 
 void func_ov005_0213788c(C *c)
 {
@@ -84,12 +84,12 @@ void func_ov005_0213788c(C *c)
     UiObj_RequestDestroy(a);
     UiObj_RequestDestroy(b);
 w1:
-    if (func_020b204c(a) == 0) {
+    if (UiObj_TestRegistryAbsence(a) == 0) {
         c->cb(1);
         goto w1;
     }
 w2:
-    if (func_020b204c(b) == 0) {
+    if (UiObj_TestRegistryAbsence(b) == 0) {
         c->cb(1);
         goto w2;
     }

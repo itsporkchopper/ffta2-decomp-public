@@ -14,7 +14,7 @@ typedef struct { u8 pad[0x2000]; u8 pad2[0x5a4]; u32 f5a4; } W;
 
 extern void *UnitActor_GetUnit(O *);
 extern u32 func_02062208(void *);
-extern u32 func_02062378(O *, u32, u32);
+extern u32 UnitActor_ResolveAnimationResource(O *, u32, u32);
 extern u32 func_020582e0(W *, u32, u32, u32, u32, u32);
 extern N *List_FindByKey(N *, u32);
 extern N *List_Remove(N *, N *);
@@ -28,7 +28,7 @@ extern BOOL func_0203eeb8(I *, u32);
 extern void func_02059544(W *, O *, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(O *, u32);
 extern void UnitActor_PollPaletteReady(W *, O *);
-extern void func_02065e5c(O *, N *, u32, u32);
+extern void UnitActor_ApplyAnimationDirection(O *, N *, u32, u32);
 extern void func_02058248(O *, N *, u32);
 extern void func_0205848c(W *, O *, u32, u32);
 extern N *func_02057fb0(W *, O *);
@@ -60,7 +60,7 @@ u32 func_020585b4(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u32 p6, u32 p7, u32 
         if (o->f74 != 0) o->f74->p10->f144 &= ~1;
         return 1;
     }
-    r11 = func_02062378(o, (u16)a, p7);
+    r11 = UnitActor_ResolveAnimationResource(o, (u16)a, p7);
     if (r11 == 0xffff) {
         o->f74 = 0;
         return 1;
@@ -116,7 +116,7 @@ l790:
         r6->p10->f144 |= 1;
         r6->p10->f144 &= ~0x80;
         if (func_0203eeb8(r6->p10, p6) == 0) p6 = 0;
-        func_02065e5c(o, r6, p6, 0);
+        UnitActor_ApplyAnimationDirection(o, r6, p6, 0);
         o->f74 = r6;
         UnitActor_PollPaletteReady(w, o);
         UnitActor_SetPaletteUpdatesEnabled(o, p9);
@@ -181,7 +181,7 @@ lcond:
         o->f78 = List_Prepend(o->f78, r6);
     }
     if (func_0203eeb8(r6->p10, p6) == 0) p6 = 0;
-    func_02065e5c(o, r6, p6, 0);
+    UnitActor_ApplyAnimationDirection(o, r6, p6, 0);
     func_02058248(o, r6, (u16)a);
     return 0;
 }

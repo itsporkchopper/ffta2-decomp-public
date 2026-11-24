@@ -42,7 +42,7 @@ extern void func_020ca4ac(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void UiTextPanel_HideById(s32);
 extern void UiObj_RequestDestroy(Obj *);
-extern s32 func_020b204c(Obj *);
+extern s32 UiObj_TestRegistryAbsence(Obj *);
 extern u8 *SaveData_GetMainBlock(void);
 
 void func_ov004_0213c4cc(C *a)
@@ -175,13 +175,13 @@ done:
     UiObj_RequestDestroy(r4);
     k = 1;
 w2:
-    if (func_020b204c(r11) == 0) {
+    if (UiObj_TestRegistryAbsence(r11) == 0) {
         a->cb(k);
         goto w2;
     }
     k = 1;
 w3:
-    if (func_020b204c(r4) == 0) {
+    if (UiObj_TestRegistryAbsence(r4) == 0) {
         a->cb(k);
         goto w3;
     }

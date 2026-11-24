@@ -4,10 +4,10 @@
 typedef struct E { struct E *next; struct E *prev; u8 pad[8]; u8 kind; u8 val; u16 fl; u16 arg; } E;
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 func_020622f8(s32 a, s32 b);
+extern s32 Unit_ResolveSpriteResource(s32 a, s32 b);
 extern s32 func_02040740(s32 v);
 extern s32 UnitActor_GetDirection(u8 *a);
-extern u16 func_020624c8(u8 *a);
+extern u16 UnitActor_GetAnimationIdOrNone(u8 *a);
 extern s32 UnitActor_IsAnimationPaused(u8 *a);
 extern s32 UnitActor_IsAnimationLooping(u8 *a);
 extern E *UnitActor_EnqueueCommand(u8 *a, u8 *b);
@@ -30,9 +30,9 @@ s32 UnitActor_QueueTurnByUnit(s32 a, s32 b, u16 c)
 
     h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     if (h == 0) return 0;
-    if (func_02040740(func_020622f8(a, 0)) != 0) return 0;
+    if (func_02040740(Unit_ResolveSpriteResource(a, 0)) != 0) return 0;
     if (b == UnitActor_GetDirection(h)) return 0;
-    r6 = func_020624c8(h);
+    r6 = UnitActor_GetAnimationIdOrNone(h);
     n = *(E **)(h + 0xc4);
     if (n == 0) {
         r9 = UnitActor_IsAnimationPaused(h);

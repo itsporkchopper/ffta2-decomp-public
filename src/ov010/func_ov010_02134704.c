@@ -8,7 +8,7 @@ typedef struct {
 extern u8 *gTitle;
 
 extern void UiObj_RequestDestroy(u32 a);
-extern s32 func_020b204c(u32 a);
+extern s32 UiObj_TestRegistryAbsence(u32 a);
 extern void Task_Kill(u32 a);
 extern void MenuGraphics_ReleaseSubBgPalette(void *a, s32 b);
 extern void MenuGraphics_ReleaseSubBgCharacters(void *a, s32 b, s32 c);
@@ -26,7 +26,7 @@ extern void GraphicsHeap_Shutdown(void);
 
 #define Q (gTitle)
 #define W32(o) (*(s32 *)(Q + (o)))
-#define WAITH(o) { u32 h = W32(o); for (;;) { if (func_020b204c(h)) break; ((Self *)self)->cb(1); } }
+#define WAITH(o) { u32 h = W32(o); for (;;) { if (UiObj_TestRegistryAbsence(h)) break; ((Self *)self)->cb(1); } }
 
 void func_ov010_02134704(u8 *self)
 {

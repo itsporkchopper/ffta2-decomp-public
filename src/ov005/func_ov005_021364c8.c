@@ -33,7 +33,7 @@ extern s32 func_02053d0c(void *);
 extern void func_ov005_021363c8(C *, u32, s32);
 extern void *func_ov005_0213402c(s32);
 extern void UiObj_RequestDestroy(void *);
-extern s32 func_020b204c(void *);
+extern s32 UiObj_TestRegistryAbsence(void *);
 extern s32 func_ov005_021335f8(void);
 
 s32 func_ov005_021364c8(C *c, s32 d, void *h, ...)
@@ -133,7 +133,7 @@ w1:
         p = gAuctionSub->v44;
         if (p != 0) {
             wl1:
-            if (func_020b204c(p) == 0) {
+            if (UiObj_TestRegistryAbsence(p) == 0) {
                 c->cb(1);
                 goto wl1;
             }
@@ -143,7 +143,7 @@ w1:
     p = gAuctionSub->v3c;
     if (p != 0) {
         wl2:
-        if (func_020b204c(p) == 0) {
+        if (UiObj_TestRegistryAbsence(p) == 0) {
             c->cb(1);
             goto wl2;
         }
@@ -153,7 +153,7 @@ w1:
         p = gAuctionSub->v40;
         if (p != 0) {
             wl3:
-            if (func_020b204c(p) == 0) {
+            if (UiObj_TestRegistryAbsence(p) == 0) {
                 c->cb(1);
                 goto wl3;
             }

@@ -4,7 +4,7 @@ typedef struct { float a, b, c, d; } F4;
 extern void *UnitActor_GetUnit(void *o);
 extern u32 Unit_GetBattleSlotProperty(void *o, s32 n);
 extern void UnitActor_SetAnimationPaused(void *o, s32 v);
-extern void func_02063e1c(void *o, u32 v);
+extern void UnitActor_SetAnimationFrame(void *o, u32 v);
 extern s32 VEC_Distance(V *a, V *b);
 extern void VEC_Subtract(V *a, V *b, V *out);
 extern void VEC_Normalize(V *a, V *out);
@@ -48,7 +48,7 @@ void func_02059e2c(Ctx *c)
 
     t = Unit_GetBattleSlotProperty(UnitActor_GetUnit(s->obj), 0x45);
     UnitActor_SetAnimationPaused(s->obj, 1);
-    func_02063e1c(s->obj, 0);
+    UnitActor_SetAnimationFrame(s->obj, 0);
     w.v94.x = s->obj->x << 12;
     w.v94.z = s->obj->y << 12;
     w.v88.x = s->x << 12;
@@ -133,7 +133,7 @@ void func_02059e2c(Ctx *c)
             }
             qprev = q;
         }
-        func_02063e1c(s->obj, (u16)(s16)idx);
+        UnitActor_SetAnimationFrame(s->obj, (u16)(s16)idx);
         if (flag != 0) {
             if (func_02059d78(&w.v4c, &w.v40, &w.va0) == 0) {
                 flag = 0;
@@ -151,7 +151,7 @@ void func_02059e2c(Ctx *c)
         if (tt < 0x1000) { tt += s->step; continue; }
         break;
     }
-    func_02063e1c(s->obj, 0);
+    UnitActor_SetAnimationFrame(s->obj, 0);
     o = s->obj;
     Mem_Free(s);
     for (;;) {

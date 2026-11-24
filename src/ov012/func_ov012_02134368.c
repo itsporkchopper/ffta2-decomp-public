@@ -11,7 +11,7 @@ extern u8 *UiElement_FindById(u8 *, u32);
 extern void UiText_SetMessage(u8 *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u8);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
-extern void func_020b2574(O *, T *);
+extern void UiObj_ConfigureTransitions(O *, T *);
 extern void UiObj_ShowTree(O *);
 extern void UiObj_HideTree(O *);
 extern void UiObj_Destroy(O *);
@@ -38,7 +38,7 @@ s32 func_ov012_02134368(O *self, u32 *msg) {
         *(u32 *)((u8 *)self + 0x80) = 0;
         UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
         t = data_ov012_021374dc;
-        func_020b2574(self, &t);
+        UiObj_ConfigureTransitions(self, &t);
         UiObj_ShowTree(self);
         if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x4a38;
         break;

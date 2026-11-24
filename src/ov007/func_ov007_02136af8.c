@@ -63,7 +63,7 @@ extern void UiText_SetMessage(B *b, u32 id, u32 z);
 extern s32 func_02085498(u32 id, u32 v);
 extern void HitRects_Add(void *p, Rc *r, u32 n);
 extern void func_ov007_02136a64(O *o, u32 idx);
-extern void func_020b2574(O *o, T *t);
+extern void UiObj_ConfigureTransitions(O *o, T *t);
 extern void UiObj_ShowTree(O *o);
 extern void HitRects_Register(void *p);
 extern void UiObj_HideTree(O *o);
@@ -134,7 +134,7 @@ c2:
         }
         func_ov007_02136a64(o, arg[1]);
         tmp = data_ov007_021425da;
-        func_020b2574(o, &tmp);
+        UiObj_ConfigureTransitions(o, &tmp);
         UiObj_ShowTree(o);
         break;
     case 5:

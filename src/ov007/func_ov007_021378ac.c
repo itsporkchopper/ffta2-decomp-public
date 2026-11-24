@@ -30,7 +30,7 @@ extern void func_ov007_021371d0(O *o, void *a, u32 b);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_ov007_02137724(O *o);
 extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
-extern void func_020b2574(O *o, void *p);
+extern void UiObj_ConfigureTransitions(O *o, void *p);
 extern void UiObj_ShowTree(O *o);
 extern void HitRects_Register(void *p);
 extern void UiObj_HideTree(O *o);
@@ -107,7 +107,7 @@ u32 func_ov007_021378ac(O *o, u32 *m)
                 d++;
             }
         }
-        func_020b2574(o, tmp);
+        UiObj_ConfigureTransitions(o, tmp);
         UiObj_ShowTree(o);
         break;
     }

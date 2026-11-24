@@ -105,7 +105,7 @@ extern void UiObj_SendReadyMessage(S *s, s32 a, s32 b);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_ShowTree(S *s);
 extern s32 Stub_ReturnZero(S *s, s32 a);
-extern void func_020b2844(S *s, u32 a, s32 b);
+extern void UiObj_SendControlEvent(S *s, u32 a, s32 b);
 extern void UiObj_RequestDestroy(S *s);
 extern void func_020c0064(R *r);
 extern u32 BattleSlot_GetProperty(u32 a, u32 b);
@@ -235,7 +235,7 @@ s32 func_020bf890(S *s, u32 *msg)
                 u32 st;
                 Sound_PlayMenuEffect(8);
                 func_020bf788(s);
-                func_020b2844(s, 0x8003, Obj_GetSelectedItemById(s->f84));
+                UiObj_SendControlEvent(s, 0x8003, Obj_GetSelectedItemById(s->f84));
                 st = s->w2.st;
                 if (st == 6) {
                     func_020919bc(0);
@@ -285,7 +285,7 @@ s32 func_020bf890(S *s, u32 *msg)
         case 10:
         case 11:
             if (s->f7de != 0) {
-                func_020b2844(s, 0x8000, Obj_GetSelectedItemById(s->f84));
+                UiObj_SendControlEvent(s, 0x8000, Obj_GetSelectedItemById(s->f84));
             }
             break;
         case 2:
@@ -293,7 +293,7 @@ s32 func_020bf890(S *s, u32 *msg)
                 if (HelpWindow_IsClosed() != 0) {
                     u32 st;
                     func_020bf788(s);
-                    func_020b2844(s, 0x8003, Obj_GetSelectedItemById(s->f84));
+                    UiObj_SendControlEvent(s, 0x8003, Obj_GetSelectedItemById(s->f84));
                     st = s->w2.st;
                     if (st == 6) {
                         func_020919bc(0);
@@ -301,10 +301,10 @@ s32 func_020bf890(S *s, u32 *msg)
                         func_020919bc(1);
                     }
                 } else {
-                    func_020b2844(s, 0x8000, Obj_GetSelectedItemById(s->f84));
+                    UiObj_SendControlEvent(s, 0x8000, Obj_GetSelectedItemById(s->f84));
                 }
             } else {
-                func_020b2844(s, 0x8000, Obj_GetSelectedItemById(s->f84));
+                UiObj_SendControlEvent(s, 0x8000, Obj_GetSelectedItemById(s->f84));
             }
             s->w.x15 = 1;
             break;

@@ -9,7 +9,7 @@ extern void *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void func_020e3468(void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
-extern void func_020b2574(void *, void *);
+extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern void func_020d7280(void *);
 extern u8 *func_020bd270(void);
@@ -109,7 +109,7 @@ s32 func_020e34a4(O *o, u32 *m) {
             bb.h[1] = 0x40;
             bb.h[5] = 0x40;
         }
-        func_020b2574(o, &bb);
+        UiObj_ConfigureTransitions(o, &bb);
         o->f80 = 3;
         UiObj_ShowTree(o);
         break;

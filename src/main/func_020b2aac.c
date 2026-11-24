@@ -23,7 +23,7 @@ typedef struct { u8 pad[0x70]; T *t[0x1c]; } Tab;
 extern const V3 data_0211a9e0;
 extern Tab data_02130fc8;
 extern s32 UiObj_CallHandler(T *t, void *v);
-extern T *func_020b1d90(T *t, T **out);
+extern T *UiObj_StepPreorderCursor(T *t, T **out);
 
 #pragma opt_strength_reduction off
 void func_020b2aac(u32 a)
@@ -44,7 +44,7 @@ body:
     }
     if (o->f18 == 0) goto next;
     for (;;) {
-        o = func_020b1d90(o, &n);
+        o = UiObj_StepPreorderCursor(o, &n);
         if (o == 0) break;
         if (n == 0) continue;
         if (n->g7 == 0 && n->f6b == a) {

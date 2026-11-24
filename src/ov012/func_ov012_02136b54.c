@@ -34,7 +34,7 @@ extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern s32 func_020ca90c(void *, u32, u32);
 extern void Touch_SuppressRelease(void);
-extern void func_020b2844(A *, u32, s32);
+extern void UiObj_SendControlEvent(A *, u32, s32);
 extern void func_ov012_0213669c(O *, u32, u32);
 extern void func_ov012_021365d4(O *, u32);
 extern void func_ov012_02135db8(void *, s32);
@@ -96,8 +96,8 @@ void func_ov012_02136b54(O *o)
                     nx = a->f88 - 1;
                     if (r4 > nx) r4 = nx;
                     a->f98 = fl;
-                    func_020b2844(a, 0x8000, r8 * a->f88 + r4);
-                    func_020b2844(a, 0x8001, r8 * a->f88 + r4);
+                    UiObj_SendControlEvent(a, 0x8000, r8 * a->f88 + r4);
+                    UiObj_SendControlEvent(a, 0x8001, r8 * a->f88 + r4);
                     func_ov012_021366c0(o, 0, (u32)r8 | ((u32)r4 << 16));
                     return;
                 }

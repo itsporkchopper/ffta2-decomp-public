@@ -18,7 +18,7 @@ extern void UiList_ConfigureGrid(void *, s32, u32, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiText_SetMessage(void *, u32, u32);
 extern void func_020b3be0(void *, u32, u32, u32);
-extern void func_020b2574(void *, void *);
+extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiList_InitHitRects(void *, void *, u32, u32);
 extern void UiObj_ShowTree(void *);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
@@ -72,7 +72,7 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
         UiText_SetMessage(UiElement_FindById(&o->pad[0x24], 0x19), 0x3e89, 0);
         func_020b3be0(o->f7c, 0, 4, 1);
         t = data_ov005_02138cd6;
-        func_020b2574(o, &t);
+        UiObj_ConfigureTransitions(o, &t);
         UiList_InitHitRects(o->f7c, o->sub80, 0xffff, 0);
         *(R16 *)ra = o->r0;
         ra[1] += 0x10;

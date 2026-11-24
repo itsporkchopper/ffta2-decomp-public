@@ -7100,11 +7100,11 @@ src/main/func_0205b654.c:
     complete
     .text       start:0x0205b654 end:0x0205b684
 
-src/main/func_02059798.c:
+src/main/UnitActor_UpdateInstanceTileVertexColorMode.c:
     complete
     .text       start:0x02059798 end:0x020597e8
 
-src/main/func_0205975c.c:
+src/main/UnitActor_ChoosePolygonId.c:
     complete
     .text       start:0x0205975c end:0x02059798
 
@@ -7116,7 +7116,7 @@ src/main/func_0204fa0c.c:
     complete
     .text       start:0x0204fa0c end:0x0204fa24
 
-src/main/func_020596ac.c:
+src/main/UnitActor_IsPolygonIdInUse.c:
     complete
     .text       start:0x020596ac end:0x0205975c
 
@@ -7180,7 +7180,7 @@ src/main/UnitActor_GetOrCreateDefault.c:
     complete
     .text       start:0x02059a0c end:0x02059a48
 
-src/main/func_02059a48.c:
+src/main/UnitActor_SetTileVertexColorUpdatesEnabled.c:
     complete
     .text       start:0x02059a48 end:0x02059a8c
 
@@ -7192,7 +7192,7 @@ src/main/UnitActor_QueueAnimationCommand.c:
     complete
     .text       start:0x02059abc end:0x02059af4
 
-src/main/func_02059af4.c:
+src/main/UnitActor_QueueAnimationCacheCleanup.c:
     complete
     .text       start:0x02059af4 end:0x02059b28
 
@@ -7276,7 +7276,7 @@ src/main/func_0205d8d0.c:
     complete
     .text       start:0x0205d8d0 end:0x0205d8f0
 
-src/main/func_0205f014.c:
+src/main/UnitActor_SwitchAnimation.c:
     complete
     .text       start:0x0205f014 end:0x0205f368
 
@@ -7352,11 +7352,11 @@ src/main/UnitActor_GetWorldPosition.c:
     complete
     .text       start:0x0205da24 end:0x0205da40
 
-src/main/func_0205d4f8.c:
+src/main/UnitActor_FindAtTile.c:
     complete
     .text       start:0x0205d4f8 end:0x0205d570
 
-src/main/func_0205d2f4.c:
+src/main/Unit_FootprintContainsTile.c:
     complete
     .text       start:0x0205d2f4 end:0x0205d368
 
@@ -7388,7 +7388,7 @@ src/main/func_02060844.c:
     complete
     .text       start:0x02060844 end:0x0206087c
 
-src/main/func_0205ba54.c:
+src/main/UnitActor_UpdatePaletteOverride.c:
     complete
     .text       start:0x0205ba54 end:0x0205ba88
 
@@ -7404,7 +7404,7 @@ src/main/func_0205d178.c:
     complete
     .text       start:0x0205d178 end:0x0205d21c
 
-src/main/func_0205d21c.c:
+src/main/UnitActor_PruneAnimationCaches.c:
     complete
     .text       start:0x0205d21c end:0x0205d2f4
 
@@ -7428,7 +7428,7 @@ src/main/func_0205cac4.c:
     complete
     .text       start:0x0205cac4 end:0x0205cb4c
 
-src/main/func_0205cce4.c:
+src/main/UnitActor_SyncTilePlacement.c:
     complete
     .text       start:0x0205cce4 end:0x0205cddc
 
@@ -7436,7 +7436,7 @@ src/main/func_02062140.c:
     complete
     .text       start:0x02062140 end:0x020621f8
 
-src/main/func_0205d6ec.c:
+src/main/Battle_FindUnitCoveringTile.c:
     complete
     .text       start:0x0205d6ec end:0x0205d774
 
@@ -7496,15 +7496,15 @@ src/main/func_02062270.c:
     complete
     .text       start:0x02062270 end:0x020622f8
 
-src/main/func_020622f8.c:
+src/main/Unit_ResolveSpriteResource.c:
     complete
     .text       start:0x020622f8 end:0x02062378
 
-src/main/func_02062378.c:
+src/main/UnitActor_ResolveAnimationResource.c:
     complete
     .text       start:0x02062378 end:0x020623ac
 
-src/main/func_020623ac.c:
+src/main/Unit_ResolveAnimationResource.c:
     complete
     .text       start:0x020623ac end:0x020623ec
 
@@ -7596,7 +7596,7 @@ src/main/func_02062464.c:
     complete
     .text       start:0x02062464 end:0x020624c8
 
-src/main/func_020624c8.c:
+src/main/UnitActor_GetAnimationIdOrNone.c:
     complete
     .text       start:0x020624c8 end:0x020624e4
 
@@ -7612,7 +7612,7 @@ src/main/func_02058fbc.c:
     complete
     .text       start:0x02058fbc end:0x02059018
 
-src/main/func_02059018.c:
+src/main/UnitActor_PreloadAnimation.c:
     complete
     .text       start:0x02059018 end:0x0205902c
 
@@ -7788,7 +7788,7 @@ src/main/func_0205bedc.c:
     complete
     .text       start:0x0205bedc end:0x0205c0bc
 
-src/main/func_0205902c.c:
+src/main/UnitActor_LoadAnimation.c:
     complete
     .text       start:0x0205902c end:0x0205911c
 
@@ -7888,7 +7888,7 @@ src/main/func_02061540.c:
     complete
     .text       start:0x02061540 end:0x02061600
 
-src/main/func_0205ed58.c:
+src/main/UnitActor_RebuildPaletteBuffer.c:
     complete
     .text       start:0x0205ed58 end:0x0205ee10
 
@@ -7976,7 +7976,7 @@ src/main/UnitActor_FindFreeCommand.c:
     complete
     .text       start:0x02063ddc end:0x02063e1c
 
-src/main/func_02063e1c.c:
+src/main/UnitActor_SetAnimationFrame.c:
     complete
     .text       start:0x02063e1c end:0x02063e38
 
@@ -8008,7 +8008,7 @@ src/main/func_02058e9c.c:
     complete
     .text       start:0x02058e9c end:0x02058fbc
 
-src/main/func_020642a0.c:
+src/main/UnitActor_QueueStateAnimation.c:
     complete
     .text       start:0x020642a0 end:0x020642b0
 
@@ -8112,11 +8112,11 @@ src/main/func_02065db0.c:
     complete
     .text       start:0x02065db0 end:0x02065dfc
 
-src/main/func_02065dfc.c:
+src/main/UnitActor_IsAnimationDirectionCompatible.c:
     complete
     .text       start:0x02065dfc end:0x02065e5c
 
-src/main/func_02065e5c.c:
+src/main/UnitActor_ApplyAnimationDirection.c:
     complete
     .text       start:0x02065e5c end:0x02065ea8
 
@@ -8136,7 +8136,7 @@ src/main/func_02064080.c:
     complete
     .text       start:0x02064080 end:0x0206411c
 
-src/main/func_02064420.c:
+src/main/UnitActor_ApplyAnimationControlFlags.c:
     complete
     .text       start:0x02064420 end:0x02064510
 
@@ -8180,7 +8180,7 @@ src/main/func_02064bd4.c:
     complete
     .text       start:0x02064bd4 end:0x02064c54
 
-src/main/func_0206411c.c:
+src/main/UnitActor_QueueStateAnimationTransition.c:
     complete
     .text       start:0x0206411c end:0x020642a0
 
@@ -14078,7 +14078,7 @@ src/main/func_020afac4.c:
     complete
     .text       start:0x020afac4 end:0x020afae8
 
-src/main/func_020b1908.c:
+src/main/UiObj_InitRegistryAndPool.c:
     complete
     .text       start:0x020b1908 end:0x020b1950
 
@@ -14090,7 +14090,7 @@ src/main/func_020afcdc.c:
     complete
     .text       start:0x020afcdc end:0x020afd00
 
-src/main/func_020b1954.c:
+src/main/UiObj_AddToRegistry.c:
     complete
     .text       start:0x020b1954 end:0x020b199c
 
@@ -14098,7 +14098,7 @@ src/main/func_020afa64.c:
     complete
     .text       start:0x020afa64 end:0x020afa98
 
-src/main/func_020b1a04.c:
+src/main/UiObj_ReservePoolSlot.c:
     complete
     .text       start:0x020b1a04 end:0x020b1a70
 
@@ -14110,7 +14110,7 @@ src/main/func_020ac1bc.c:
     complete
     .text       start:0x020ac1bc end:0x020ac4c8
 
-src/main/func_020b1a70.c:
+src/main/UiObj_ComparePriorityEntries.c:
     complete
     .text       start:0x020b1a70 end:0x020b1a94
 
@@ -14118,7 +14118,7 @@ src/main/func_020a5524.c:
     complete
     .text       start:0x020a5524 end:0x020a5778
 
-src/main/func_020b199c.c:
+src/main/UiObj_RemoveFromRegistry.c:
     complete
     .text       start:0x020b199c end:0x020b1a04
 
@@ -14214,7 +14214,7 @@ src/main/func_020af8a4.c:
     complete
     .text       start:0x020af8a4 end:0x020af900
 
-src/main/func_020b1bc4.c:
+src/main/UiObj_InitRecord.c:
     complete
     .text       start:0x020b1bc4 end:0x020b1cfc
 
@@ -14286,15 +14286,15 @@ src/main/UiObj_Create.c:
     complete
     .text       start:0x020b1cfc end:0x020b1d90
 
-src/main/func_020b1d90.c:
+src/main/UiObj_StepPreorderCursor.c:
     complete
     .text       start:0x020b1d90 end:0x020b1e0c
 
-src/main/func_020b1e0c.c:
+src/main/UiObj_StepPostorderCursor.c:
     complete
     .text       start:0x020b1e0c end:0x020b1e98
 
-src/main/func_020b1e98.c:
+src/main/UiObj_ReleaseRecord.c:
     complete
     .text       start:0x020b1e98 end:0x020b1ef4
 
@@ -14306,11 +14306,11 @@ src/main/func_020adf88.c:
     complete
     .text       start:0x020adf88 end:0x020adfb0
 
-src/main/func_020b1ef4.c:
+src/main/UiObj_RemoveChildEntry.c:
     complete
     .text       start:0x020b1ef4 end:0x020b1f68
 
-src/main/func_020b1f68.c:
+src/main/UiObj_ReleaseTreeRecords.c:
     complete
     .text       start:0x020b1f68 end:0x020b1fdc
 
@@ -14318,15 +14318,15 @@ src/main/UiObj_Destroy.c:
     complete
     .text       start:0x020b1fdc end:0x020b204c
 
-src/main/func_020b204c.c:
+src/main/UiObj_TestRegistryAbsence.c:
     complete
     .text       start:0x020b204c end:0x020b20b0
 
-src/main/func_020b20b0.c:
+src/main/UiObj_SetVisibilityFlag.c:
     complete
     .text       start:0x020b20b0 end:0x020b20d0
 
-src/main/func_020b20d0.c:
+src/main/UiObj_AttachChild.c:
     complete
     .text       start:0x020b20d0 end:0x020b2148
 
@@ -14334,11 +14334,11 @@ src/main/func_020ae3f8.c:
     complete
     .text       start:0x020ae3f8 end:0x020ae470
 
-src/main/func_020b24fc.c:
+src/main/UiObj_ConfigureTransitionSlot.c:
     complete
     .text       start:0x020b24fc end:0x020b2574
 
-src/main/func_020b2574.c:
+src/main/UiObj_ConfigureTransitions.c:
     complete
     .text       start:0x020b2574 end:0x020b25c8
 
@@ -14358,7 +14358,7 @@ src/main/func_020ae860.c:
     complete
     .text       start:0x020ae860 end:0x020ae8c0
 
-src/main/func_020b249c.c:
+src/main/UiObj_SortChildrenByPriority.c:
     complete
     .text       start:0x020b249c end:0x020b24fc
 
@@ -14386,11 +14386,11 @@ src/main/UiObj_SendReadyMessage.c:
     complete
     .text       start:0x020b281c end:0x020b2844
 
-src/main/func_020b2844.c:
+src/main/UiObj_SendControlEvent.c:
     complete
     .text       start:0x020b2844 end:0x020b286c
 
-src/main/func_020b286c.c:
+src/main/UiObj_SetXYScaleF32.c:
     complete
     .text       start:0x020b286c end:0x020b28c4
 
@@ -14438,11 +14438,11 @@ src/main/func_020aff7c.c:
     complete
     .text       start:0x020aff7c end:0x020affac
 
-src/main/func_020b2148.c:
+src/main/UiObj_BeginVisibilityTransition.c:
     complete
     .text       start:0x020b2148 end:0x020b2380
 
-src/main/func_020b2380.c:
+src/main/UiObj_PollVisibilityTransition.c:
     complete
     .text       start:0x020b2380 end:0x020b249c
 
@@ -14490,11 +14490,11 @@ src/main/func_020b28f0.c:
     complete
     .text       start:0x020b28f0 end:0x020b2910
 
-src/main/func_020b2910.c:
+src/main/UiObj_SaveRenderCounters.c:
     complete
     .text       start:0x020b2910 end:0x020b293c
 
-src/main/func_020b293c.c:
+src/main/UiObj_RestoreRenderCounters.c:
     complete
     .text       start:0x020b293c end:0x020b2968
 
@@ -23274,7 +23274,7 @@ src/main/func_020b0c0c.c:
     complete
     .text       start:0x020b0c0c end:0x020b0d4c
 
-src/main/func_020b1a94.c:
+src/main/UiObj_RebuildOrderedRegistry.c:
     complete
     .text       start:0x020b1a94 end:0x020b1bc4
 

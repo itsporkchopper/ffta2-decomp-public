@@ -28,7 +28,7 @@ extern void *func_020b1084(void *a, void *b, u32 c, void *d);
 extern void HitRects_Init(void *a);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void HitRects_Add(void *a, void *b, u32 c);
-extern void func_020b2574(void *o, void *a);
+extern void UiObj_ConfigureTransitions(void *o, void *a);
 extern void UiObj_SetDrawPriority(void *o, u32 a);
 extern void UiObj_ShowTree(void *o);
 extern void HitRects_SetEnabled(void *a, u32 b);
@@ -72,7 +72,7 @@ u32 func_ov007_0213c0d4(Obj *o, u32 *ev)
         box[3] = o->f1e + o->f22;
         HitRects_Add((u8 *)o + 0x84, box, 2);
         arr = data_ov007_021426fc;
-        func_020b2574(o, &arr);
+        UiObj_ConfigureTransitions(o, &arr);
         UiObj_SetDrawPriority(o, 0x61);
         UiObj_ShowTree(o);
         break;

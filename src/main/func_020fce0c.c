@@ -13,7 +13,7 @@ extern u32 ResourceLoad_Start(S *s, s32 a, void *o);
 extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void func_020fca64(O *o, u32 a, u32 b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020b2574(void *o, void *t);
+extern void UiObj_ConfigureTransitions(void *o, void *t);
 extern void UiObj_SetVisible(void *o, s32 a);
 extern void func_020fcdd0(O *o);
 extern void Sound_PlayMenuExtEffect(s32 a);
@@ -51,7 +51,7 @@ s32 func_020fce0c(O *o, M *m)
         func_020fca64(o, d->f18, d->f1c);
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         tab = *(Tab *)data_0211b5e2;
-        func_020b2574(o, &tab);
+        UiObj_ConfigureTransitions(o, &tab);
         UiObj_SetVisible(o, 0);
         o->fa8 |= 0x80;
         break;

@@ -44,7 +44,7 @@ typedef struct V {
 
 extern void Dir_GetDelta(u8, s8 *, s8 *);
 extern void UnitActor_SetVisible(O *, s32);
-extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
+extern s32 UnitActor_SwitchAnimation(void *, O *, s32, u8, s32, s32, s32);
 extern void UnitActor_GetTilePosition(P *, u8 *, u8 *);
 extern void *UnitActor_GetUnit(O *);
 extern s16 func_0205f3d4(void *, u8, u8);
@@ -75,7 +75,7 @@ void func_0205b110(S *self)
 body:
     self->fc(1);
 cond:
-    if (func_0205f014(a->f0, a->f8, 3, a->f12, 0, 0, 0) == 0) goto body;
+    if (UnitActor_SwitchAnimation(a->f0, a->f8, 3, a->f12, 0, 0, 0) == 0) goto body;
     a->f8->f32 += 0x30;
     self->fc(1);
     a->f8->f30 = a->f4->f30 + d[1] * 8;

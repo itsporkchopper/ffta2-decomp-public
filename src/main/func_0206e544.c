@@ -7,7 +7,7 @@ extern s32 func_02065f28(s32 a);
 extern s32 func_0206e510(s32 a, s32 b);
 extern void UnitActor_QueueAnimationByUnit(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void UnitActor_SetAnimationLooping(u8 *a, s32 b);
-extern void func_0205d21c(u8 *a, u8 *b, s32 c);
+extern void UnitActor_PruneAnimationCaches(u8 *a, u8 *b, s32 c);
 
 void func_0206e544(s32 a, s32 b, s32 c, s32 d)
 {
@@ -27,5 +27,5 @@ void func_0206e544(s32 a, s32 b, s32 c, s32 d)
     }
     UnitActor_SetAnimationLooping(h, c != 0);
     if (d == 0) return;
-    func_0205d21c(Battle_GetContext() + 0x1b8 + 0x9c00, h, cur);
+    UnitActor_PruneAnimationCaches(Battle_GetContext() + 0x1b8 + 0x9c00, h, cur);
 }

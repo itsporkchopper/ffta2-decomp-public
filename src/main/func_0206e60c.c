@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
-extern s32 func_020624c8(u8 *a);
-extern void func_0205d21c(u8 *a, u8 *b, s32 c);
+extern s32 UnitActor_GetAnimationIdOrNone(u8 *a);
+extern void UnitActor_PruneAnimationCaches(u8 *a, u8 *b, s32 c);
 
 void func_0206e60c(void)
 {
@@ -9,8 +9,8 @@ void func_0206e60c(void)
     goto cond;
 body:
     {
-        s32 v = func_020624c8(p);
-        func_0205d21c(Battle_GetContext() + 0x1b8 + 0x9c00, p, v);
+        s32 v = UnitActor_GetAnimationIdOrNone(p);
+        UnitActor_PruneAnimationCaches(Battle_GetContext() + 0x1b8 + 0x9c00, p, v);
         p = *(u8 **)p;
     }
 cond:

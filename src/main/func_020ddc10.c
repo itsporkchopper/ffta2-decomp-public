@@ -95,7 +95,7 @@ extern void func_020afb54(void *p, void *f, Obj *o, s32 c);
 extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
 extern void UiText_Clear(void *p);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
-extern void func_020b2574(Obj *o, const void *t);
+extern void UiObj_ConfigureTransitions(Obj *o, const void *t);
 extern void func_020dd6f8(Obj *o);
 extern void func_020dd6b4(Obj *o);
 extern void func_020dd2e4(s32 h);
@@ -169,7 +169,7 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         p2->f8 |= 0x40000000;
         UiText_Clear(UiElement_FindById(o->f24, ent->h30));
         UiObj_SetRect(o, rec->f4, rec->f6, rec->f8, rec->fa);
-        func_020b2574(o, data_0211b064 + o->f85 * 16);
+        UiObj_ConfigureTransitions(o, data_0211b064 + o->f85 * 16);
         o->f84 = 2;
         break;
     case 3:

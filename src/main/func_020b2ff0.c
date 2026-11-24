@@ -31,7 +31,7 @@ extern Tab (data_02130fc8);
 extern void MTX_Identity43_(B *b);
 extern void MI_Copy48B(B *src, B *dst);
 extern B *func_020b2dc0(T *t, B *b);
-extern T *func_020b1d90(T *t, T **out);
+extern T *UiObj_StepPreorderCursor(T *t, T **out);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -78,7 +78,7 @@ ibody:
     cnt = 2;
     idx = 1;
     for (;;) {
-        o = func_020b1d90(cur, &n);
+        o = UiObj_StepPreorderCursor(cur, &n);
         if (o == 0) break;
         flag = 0;
         if (o != cur) {
