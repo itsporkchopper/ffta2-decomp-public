@@ -1,0 +1,194 @@
+{
+  "status": "PASS_NEUTRAL_OPERATION_SEPARATE_NONCANONICAL_RESEARCH_CLOSURE",
+  "canonical_drop_resolutions": 0,
+  "old_exact_resolver_research_row": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+    "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+    "line": 5,
+    "exact_row": "func_020bbb00\tComplete ability-index/status resolver feeds progress-pointer lookup; maps ability ranges/tables and numeric eligibility outputs.\tByte-index/-2/null mapping is now primary support, but exact category/search-policy labels remain opaque; no whole-function proposal here.",
+    "row_sha256": "04c82ed78054f097f7ea311803888019451da416ef10531822d554230213819d",
+    "initial_table_snapshot": "unit_extra_04_tables/b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb.tsv"
+  },
+  "all12_original_research_observations": [
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/game_extra_05_unresolved.tsv",
+      "file_sha256": "beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3",
+      "line": 9,
+      "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+      "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b",
+      "initial_table_snapshot": "unit_extra_04_tables/beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+      "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+      "line": 9,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "initial_table_snapshot": "unit_extra_04_tables/d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/game_extra_05_unresolved.tsv",
+      "file_sha256": "beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3",
+      "line": 9,
+      "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+      "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b",
+      "initial_table_snapshot": "unit_extra_04_tables/beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+      "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+      "line": 9,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "initial_table_snapshot": "unit_extra_04_tables/d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+      "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+      "line": 5,
+      "exact_row": "func_020bbb00\tComplete ability-index/status resolver feeds progress-pointer lookup; maps ability ranges/tables and numeric eligibility outputs.\tByte-index/-2/null mapping is now primary support, but exact category/search-policy labels remain opaque; no whole-function proposal here.",
+      "row_sha256": "04c82ed78054f097f7ea311803888019451da416ef10531822d554230213819d",
+      "initial_table_snapshot": "unit_extra_04_tables/b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_03_historical_research/build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+      "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+      "line": 9,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "initial_table_snapshot": "unit_extra_04_tables/d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_03_historical_research/build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+      "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+      "line": 5,
+      "exact_row": "func_020bbb00\tComplete ability-index/status resolver feeds progress-pointer lookup; maps ability ranges/tables and numeric eligibility outputs.\tByte-index/-2/null mapping is now primary support, but exact category/search-policy labels remain opaque; no whole-function proposal here.",
+      "row_sha256": "04c82ed78054f097f7ea311803888019451da416ef10531822d554230213819d",
+      "initial_table_snapshot": "unit_extra_04_tables/b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_locals_02_namespace/build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+      "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+      "line": 9,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "initial_table_snapshot": "unit_extra_04_tables/d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0.tsv"
+    },
+    {
+      "path": "docs/research/names/evidence-2026-11-24-efx-menu-auction.md",
+      "file_sha256": "2bc355e11717ca1b3147b2fa43fcc5a55884b0662323475eb8bf709d7abe036d",
+      "line": 547,
+      "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+      "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b",
+      "capture_stage": "additional research observation after initial source freeze"
+    },
+    {
+      "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+      "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+      "line": 159,
+      "exact_row": "The full original bodies of every receiving caller were inspected, including the complete large event-op dispatcher `func_020cceb0`, the battle effect dispatcher `func_0206a9d4`, the item-info consumers and all involved ov007/008/011 consumers. All directly matched model definitions were checked. Further decisive support bodies include `Unit_GetTilePosition`, `Unit_GetDirection`, `Unit_GetBattleSlotProperty`, `UnitActor_GetTilePosition`, `func_020b851c`, `func_020bbf0c`, `func_020bbb00`, the name generator and message lookup/load path. These source bytes are included in the full immutable original tree even when they are not an immediate261-relocation endpoint.",
+      "row_sha256": "e2fb1a8d17175f9f1e0ada185b9ba5c4eb18f3bb908a31c77318f276ecb1a4a4",
+      "capture_stage": "additional research observation after initial source freeze"
+    },
+    {
+      "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+      "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+      "line": 229,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "capture_stage": "additional research observation after initial source freeze"
+    },
+    {
+      "path": "docs/research/names/evidence-2026-11-24-unit-efx-elements.md",
+      "file_sha256": "9750b1c52e1e7af1209f79ee6c02a265a28df47a98b45c99361f54d621eb6991",
+      "line": 338,
+      "exact_row": "func_020bbb00\tComplete ability-index/status resolver feeds progress-pointer lookup; maps ability ranges/tables and numeric eligibility outputs.\tByte-index/-2/null mapping is now primary support, but exact category/search-policy labels remain opaque; no whole-function proposal here.",
+      "row_sha256": "04c82ed78054f097f7ea311803888019451da416ef10531822d554230213819d",
+      "capture_stage": "additional research observation after initial source freeze"
+    }
+  ],
+  "original_closure_file": {
+    "path": "unit_extra_04_research_lead_closure.json",
+    "sha256": "3c9d44ed0b4d5da4e2e565d4a1e9edf5606a689368d15ab44c9d7a1ae3a60b45"
+  },
+  "new_exact_proposal": {
+    "old": "func_020bbb00",
+    "proposed": "Unit_ResolveAbilityProgressIndex",
+    "decision": "approve",
+    "reason_correction_required": false,
+    "complete_owner_path": "src/main/func_020bbb00.c",
+    "complete_owner_sha256": "87e7689457787e705fc7d5838a5a570378495cef19f646b74d2765ac5b3aee3b",
+    "module": "main",
+    "start": 34323200,
+    "end": 34323944,
+    "whole_operation_assessment": "Neutral complete operation resolves progress-byte index or -1/-2, with optional threshold and compatibility output. Sole consumer uses unit+52+index for0..199 and original80 sentinel for-2; ninth caller operand is surplus. Old category/search hold remains verbatim.",
+    "actual_primary_chain": [
+      {
+        "name": "Unit_GetAbilityProgressPointer",
+        "path": "src/main/Unit_GetAbilityProgressPointer.c",
+        "source_sha256": "4a288e13f2de612dd03728ff963644205d99a69bfbd043042d1159ff685209cf"
+      },
+      {
+        "name": "func_020cb0ac",
+        "path": "src/main/func_020cb0ac.c",
+        "source_sha256": "79a19f8c0c1569ef197cdb1cd68204e04c08dcbf74989ffb92baf1b68039a82f"
+      },
+      {
+        "name": "func_020cb0fc",
+        "path": "src/main/func_020cb0fc.c",
+        "source_sha256": "0f5e014f49417bbc5aaa65b045956d2ed356b1590a8ab879251f2d58c55963d8"
+      },
+      {
+        "name": "func_020cb190",
+        "path": "src/main/func_020cb190.c",
+        "source_sha256": "ecbc58722d13c255f58a60e03e313df9b2fe9029fa471f19b295099e6d318e1e"
+      },
+      {
+        "name": "AbilityEntry_TestUnitCompatibility",
+        "path": "src/main/AbilityEntry_TestUnitCompatibility.c",
+        "source_sha256": "b5bf118007c8b702461034b0bde9237b41f8373f0821ea09e66eadf6b261ad3d"
+      },
+      {
+        "name": "UnitType_TestJobLabelCompatibility",
+        "path": "src/main/UnitType_TestJobLabelCompatibility.c",
+        "source_sha256": "5a5239338506f2c0001513f0f69364989e7055ecbaf1d61703e982af6fa93938"
+      }
+    ]
+  },
+  "stronger_complete_consumer_proof": {
+    "path": "src/main/Unit_GetAbilityProgressPointer.c",
+    "source_sha256": "4a288e13f2de612dd03728ff963644205d99a69bfbd043042d1159ff685209cf",
+    "actual_main_ARM_interval": [
+      34323944,
+      34324236
+    ],
+    "disassembly_path": "unit_extra_04_independent_asm/Unit_GetAbilityProgressPointer.txt",
+    "disassembly_sha256": "75c35b3952cd1e2ae0b5882b22ef206cd4afa657a99259d039ef5c6ec5d97c1e",
+    "ordinary_index_domain": [
+      0,
+      199
+    ],
+    "unit_byte_address": "Unit_GetProperty(unit,0x26)+4+index = unit+0x52+index",
+    "minus2_original_sentinel": {
+      "address": 34712068,
+      "byte": "80"
+    },
+    "other_negative_results": "NULL",
+    "resolver_formals": 8,
+    "actual_call_operands": 9,
+    "surplus_ninth_operand_and_incomplete_C_ABI_preserved": true
+  },
+  "old_category_search_policy_labels_remain_opaque": true,
+  "zero_rewrite_of_original_hold_or_canonical_history": true,
+  "new10_holds_file": {
+    "path": "unit_extra_04_unresolved.tsv",
+    "sha256": "f64c4ef8635d4d51486b349ac6f15a97d3833176a13d4b03afbaf1994396c156",
+    "rows": 10
+  },
+  "old10_leads_file": {
+    "path": "unit_extra_04_retained_unit03_leads.tsv",
+    "sha256": "20d8ef87d8235c3c0266069751b4762d85b3ec6512021be752197b365e817073",
+    "rows": 10,
+    "byte_identical_source": "unit_extra_03_unresolved.tsv"
+  }
+}

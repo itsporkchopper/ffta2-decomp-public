@@ -1,0 +1,17 @@
+{
+  "status": "ROOT_CAUSE_CONFIRMED_SINGLE_INPUT_PATH_CORRECTION",
+  "failing_owner": "func_020b7378",
+  "observed_loaded_path": "unit_locals_05_proposed/src/main/func_020b7378.c",
+  "observed_loaded_sha256": "8cf04fea3740c102835d8bf5840a111800f4e43b1d529b1e8154ad91768f583f",
+  "required_manifest_path": "unit_locals_05_proposed_final/src/main/func_020b7378.c",
+  "required_manifest_sha256": "717542ece7b503cebcb7aa3de1c630629006e9d7ff0e7bb6a2adcc2270264350",
+  "reproduction": "Observed full replay proposed bytes equal old202 snapshot and differ from final200 manifest;fresh26owner proof already passed final200.",
+  "old_script_sha256": "49cde79ee42f79932d7784db03784f03c8758cb7d888b0ca9dcfde455ff008e4",
+  "corrected_script_sha256": "6edf83c588a704f3ce1bd57d5a3ea205ae589e26267a65528819f3a18c2d7a6c",
+  "old_script_preserved": "unit_locals_05_full_models_initial_path_failure.py",
+  "raw_failed_outputs_preserved": "unit_locals_05_full_models_final_initial_path_failure",
+  "change": "Read exact per-file proposed_copy from manifest and assert proposed_sha256 before analysis.",
+  "scope_patch_or_map_or_base_or_final_proposed_changed": false,
+  "source_or_production_changed": false,
+  "final_full_replay_required": true
+}

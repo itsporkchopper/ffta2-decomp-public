@@ -1,0 +1,113 @@
+{
+  "status": "SEPARATE_STRONGER_OPERATION_CLOSURE_PENDING_INDEPENDENT_REVIEW",
+  "old_research_rows_unchanged": [
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/game_extra_05_unresolved.tsv",
+      "file_sha256": "beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3",
+      "line": 9,
+      "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+      "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b",
+      "initial_table_snapshot": "unit_extra_04_tables/beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+      "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+      "line": 9,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "initial_table_snapshot": "unit_extra_04_tables/d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/game_extra_05_unresolved.tsv",
+      "file_sha256": "beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3",
+      "line": 9,
+      "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+      "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b",
+      "initial_table_snapshot": "unit_extra_04_tables/beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+      "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+      "line": 9,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "initial_table_snapshot": "unit_extra_04_tables/d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+      "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+      "line": 5,
+      "exact_row": "func_020bbb00\tComplete ability-index/status resolver feeds progress-pointer lookup; maps ability ranges/tables and numeric eligibility outputs.\tByte-index/-2/null mapping is now primary support, but exact category/search-policy labels remain opaque; no whole-function proposal here.",
+      "row_sha256": "04c82ed78054f097f7ea311803888019451da416ef10531822d554230213819d",
+      "initial_table_snapshot": "unit_extra_04_tables/b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_03_historical_research/build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+      "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+      "line": 9,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "initial_table_snapshot": "unit_extra_04_tables/d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_03_historical_research/build/research/names/naming-pass1/unit_extra_02_unresolved.tsv",
+      "file_sha256": "b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb",
+      "line": 5,
+      "exact_row": "func_020bbb00\tComplete ability-index/status resolver feeds progress-pointer lookup; maps ability ranges/tables and numeric eligibility outputs.\tByte-index/-2/null mapping is now primary support, but exact category/search-policy labels remain opaque; no whole-function proposal here.",
+      "row_sha256": "04c82ed78054f097f7ea311803888019451da416ef10531822d554230213819d",
+      "initial_table_snapshot": "unit_extra_04_tables/b1ab5f5ab4f55723de9e2f7adb89d43171b420fe6d9467044fe62008cf4fdceb.tsv"
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_locals_02_namespace/build/research/names/naming-pass1/unit_extra_01_unresolved.tsv",
+      "file_sha256": "d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0",
+      "line": 9,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "initial_table_snapshot": "unit_extra_04_tables/d05efabf1b01584b7173b03828fd97fdd8c90ca9b50115cf499e8904b606deb0.tsv"
+    },
+    {
+      "path": "docs/research/names/evidence-2026-11-24-efx-menu-auction.md",
+      "file_sha256": "2bc355e11717ca1b3147b2fa43fcc5a55884b0662323475eb8bf709d7abe036d",
+      "line": 547,
+      "exact_row": "func_020bbde8\tReturns a unit ability byte pointer or sentinel after func_020bbb00 resolution.\tResolve search flags and sentinel semantics through 020bbb00 and all callers before a meaningful complete operation name.",
+      "row_sha256": "a5090ec085651bee55575f8c505e55e3d62b8459f71c28f079cc7206f438ba0b",
+      "capture_stage": "additional research observation after initial source freeze"
+    },
+    {
+      "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+      "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+      "line": 159,
+      "exact_row": "The full original bodies of every receiving caller were inspected, including the complete large event-op dispatcher `func_020cceb0`, the battle effect dispatcher `func_0206a9d4`, the item-info consumers and all involved ov007/008/011 consumers. All directly matched model definitions were checked. Further decisive support bodies include `Unit_GetTilePosition`, `Unit_GetDirection`, `Unit_GetBattleSlotProperty`, `UnitActor_GetTilePosition`, `func_020b851c`, `func_020bbf0c`, `func_020bbb00`, the name generator and message lookup/load path. These source bytes are included in the full immutable original tree even when they are not an immediate261-relocation endpoint.",
+      "row_sha256": "e2fb1a8d17175f9f1e0ada185b9ba5c4eb18f3bb908a31c77318f276ecb1a4a4",
+      "capture_stage": "additional research observation after initial source freeze"
+    },
+    {
+      "path": "docs/research/names/evidence-2026-11-24-efx-node-unit.md",
+      "file_sha256": "94e3049265069771ed714315347bde5159a61faa27e695a2b213092a9745687b",
+      "line": 229,
+      "exact_row": "func_020efde8\tSeparate closure proves learning-row operation; item category0x45..51 and auxiliary row flags remain numeric.\tTrace special-category records and func_020bbb00 output selectors with all ability-kind consumers before naming each opaque row byte or expanding neutral A/R/P labels.",
+      "row_sha256": "5c3eabff12cc1aee69674181650ec79afcb088e72a2e56a185bfbdbca42c2123",
+      "capture_stage": "additional research observation after initial source freeze"
+    },
+    {
+      "path": "docs/research/names/evidence-2026-11-24-unit-efx-elements.md",
+      "file_sha256": "9750b1c52e1e7af1209f79ee6c02a265a28df47a98b45c99361f54d621eb6991",
+      "line": 338,
+      "exact_row": "func_020bbb00\tComplete ability-index/status resolver feeds progress-pointer lookup; maps ability ranges/tables and numeric eligibility outputs.\tByte-index/-2/null mapping is now primary support, but exact category/search-policy labels remain opaque; no whole-function proposal here.",
+      "row_sha256": "04c82ed78054f097f7ea311803888019451da416ef10531822d554230213819d",
+      "capture_stage": "additional research observation after initial source freeze"
+    }
+  ],
+  "old_formal_global_keep_fix_drop_decisions": [],
+  "new_candidate": "Unit_ResolveAbilityProgressIndex",
+  "new_primary_proof": "Full sole receiving consumer Unit_GetAbilityProgressPointer resolves the return to unit+0x52+index with0..199 bounds, -2 to an original0x80 sentinel and other negatives toNULL; full resolver selects R/P index bytes or six ordinary metadata mappings and outputs threshold/compatibility marker. Original complete tables and actual compatibility/learned-bit consumers establish the byte-index operation without naming any category/search policy. The earlier row explicitly recognized index/status resolution but made no whole-name decision.",
+  "unresolved_labels_retained": [
+    "search-policy inputs",
+    "raw metadata flags",
+    "numeric categories",
+    "auxiliary marker meanings",
+    "ninth caller argument omitted by resolver definition"
+  ],
+  "old_unit03_lead_table_sha256": "20d8ef87d8235c3c0266069751b4762d85b3ec6512021be752197b365e817073",
+  "old_unit03_leads_preserved_verbatim": true
+}

@@ -1,0 +1,180 @@
+{
+  "status": "IMMUTABLE202_CANDIDATE_PRESERVED_FINAL200_SELECTION_NARROWED",
+  "candidate202_bindings": 202,
+  "candidate202_tokens": 826,
+  "candidate202_base_root": "unit_locals_05_base",
+  "candidate202_proposed_root": "unit_locals_05_proposed",
+  "all202_proposed_snapshots_unchanged": true,
+  "preserved_files": [
+    {
+      "original_path": "unit_locals_05.patch",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05.patch",
+      "sha256": "02b943f0a15cfe9fc9d685f7e31b744047bcd86cb8dbb4699f3e6ec59c16baac",
+      "bytes": 61461
+    },
+    {
+      "original_path": "unit_locals_05_map.tsv",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_map.tsv",
+      "sha256": "8a247f82ac56961179d6d554e7484a461008a5b6f533453d955cba14c8a2f943",
+      "bytes": 73504
+    },
+    {
+      "original_path": "unit_locals_05_manifest.json",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_manifest.json",
+      "sha256": "056dc1685d652aa0c12ece9f7d82aa5b530cfbf3ee1d66ce6154fd4774d6ceea",
+      "bytes": 393148
+    },
+    {
+      "original_path": "unit_locals_05_plans.json",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_plans.json",
+      "sha256": "f9d90579be8acf68138dbfd96b5e7c86fb2708a9922cb9da389b0068fa9d1475",
+      "bytes": 12197
+    },
+    {
+      "original_path": "unit_locals_05_plans.py",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_plans.py",
+      "sha256": "7b43702b41fd4ddede9ace5c2c87a6e66874ae44b9f4f4571b4576c1e7cfef1f",
+      "bytes": 6644
+    },
+    {
+      "original_path": "unit_locals_05_selected_identities.json",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_selected_identities.json",
+      "sha256": "ae7f9670cba64e70e0f9dcf0a519c33f3ce1f69a6bd1767f542366528e765cb2",
+      "bytes": 97437
+    },
+    {
+      "original_path": "unit_locals_05_semantics.json",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_semantics.json",
+      "sha256": "a3203fd19753d872114c7f07d27e599ade3d7e8f1d558b160bd84b83ba905413",
+      "bytes": 183255
+    },
+    {
+      "original_path": "unit_locals_05_semantics.py",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_semantics.py",
+      "sha256": "30317e1a2d1f7762dc96f53000ab5db3b9de62d9f23be1cab3cb3f60bf22cd85",
+      "bytes": 13546
+    },
+    {
+      "original_path": "unit_locals_05_base_hashes.tsv",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_base_hashes.tsv",
+      "sha256": "4fff22a7fdd4c8eb5c9e97560b2df0282f281e1567dd49f039a9b1b0cdf76014",
+      "bytes": 4063
+    },
+    {
+      "original_path": "unit_locals_05_ast.py",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_ast.py",
+      "sha256": "744a65a3539093f5a69611db41a9a6a0aeb2455e3893e1805ed6a45af75fed4a",
+      "bytes": 11364
+    },
+    {
+      "original_path": "unit_locals_05_ast_proofs.json",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_ast_proofs.json",
+      "sha256": "09f7633a65a227b5704701dc808b712088e8dc420d220190651362cfd4552afc",
+      "bytes": 280079
+    },
+    {
+      "original_path": "unit_locals_05_full_models.py",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_full_models.py",
+      "sha256": "44c60c30226e1d0b37991103c396657b3484f15e1822c8da4ac17feb97d28b0e",
+      "bytes": 9761
+    },
+    {
+      "original_path": "unit_locals_05_full_model_proofs.json",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_full_model_proofs.json",
+      "sha256": "5ed87a996e019994dfe8b5c7ad57323cf4aa8f6ed1571ed7f09589375f9af6f7",
+      "bytes": 344140
+    },
+    {
+      "original_path": "unit_locals_05_candidate27.py",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_candidate27.py",
+      "sha256": "b58fa9b9ffbab139dfe99b75cbcec6dd3fcb94ea146a3d59b14e8ca1dc5a6361",
+      "bytes": 5414
+    },
+    {
+      "original_path": "unit_locals_05_candidate27_compatibility.json",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_candidate27_compatibility.json",
+      "sha256": "da2c74a977883130b99cb40f4857aaaf30968ea6e9dc63846ba5840c6bd0b01f",
+      "bytes": 119786
+    },
+    {
+      "original_path": "unit_locals_05_rom.py",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_rom.py",
+      "sha256": "f44465b78bddb86cb6ebb774bf3ba652a9f90362442b0d35157c5db50e4b03a6",
+      "bytes": 8815
+    },
+    {
+      "original_path": "unit_locals_05_rom_proofs.json",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_rom_proofs.json",
+      "sha256": "6fe867f15cac76baaaba07a53d9c774583aec1673aa2343f219ec55fef9d47de",
+      "bytes": 2554394
+    },
+    {
+      "original_path": "unit_locals_05_generate.py",
+      "preserved_path": "unit_locals_05_candidate202_files/unit_locals_05_generate.py",
+      "sha256": "35e7b2e19846f8a3499d207343ec01324777362ee09c56097374692fedf0090d",
+      "bytes": 10578
+    }
+  ],
+  "removed_declaration_identities": [
+    {
+      "owner": "func_020b7378",
+      "binding": {
+        "kind": "VarDecl",
+        "category": "local",
+        "function": "func_020b7378",
+        "record": null,
+        "old": "half",
+        "new": "halfCapacity",
+        "scope": "local:func_020b7378",
+        "declaration_offset": 472,
+        "declaration_line": 22,
+        "type": {
+          "desugaredQualType": "int",
+          "qualType": "s32",
+          "typeAliasDeclId": "0x92d13a000"
+        },
+        "AST_id": "0x92d13bf60",
+        "evidence": "src/main/func_020b7378.c:22; Original n/2 row partition and clear/builder count; odd,negative and narrowing behavior stay exact. Primary complete source/model/ROM receipts: unit_locals_05_semantics.json and frozen unit_extra_04_primary_proofs.json."
+      },
+      "reason": "Existing half already states the arithmetic intermediate;retain useful short name rather than count a capacity refinement"
+    },
+    {
+      "owner": "func_020b7504",
+      "binding": {
+        "kind": "VarDecl",
+        "category": "local",
+        "function": "func_020b7504",
+        "record": null,
+        "old": "half",
+        "new": "halfCapacity",
+        "scope": "local:func_020b7504",
+        "declaration_offset": 774,
+        "declaration_line": 47,
+        "type": {
+          "desugaredQualType": "int",
+          "qualType": "s32",
+          "typeAliasDeclId": "0x887582000"
+        },
+        "AST_id": "0x887585ca8",
+        "evidence": "src/main/func_020b7504.c:47; Original n/2 row partition and clear/builder count; odd,negative and narrowing behavior stay exact. Primary complete source/model/ROM receipts: unit_locals_05_semantics.json and frozen unit_extra_04_primary_proofs.json."
+      },
+      "reason": "Existing half already states the arithmetic intermediate;retain useful short name rather than count a capacity refinement"
+    }
+  ],
+  "final_bindings": 200,
+  "final_tokens": 817,
+  "final_proposed_root": "unit_locals_05_proposed_final",
+  "selected_owners_unchanged": 26,
+  "noop_owner_unchanged": "func_020bb9e0",
+  "types_layout_control_expressions_unchanged": true,
+  "final_proofs_required_separately": true,
+  "script_sha256": "6e0bd5d5b3cb384fa88e2c99ea83fac73f11c587e42f77bbdea30bea9196929d",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "production_mutations": 0,
+  "Git_operations": 0,
+  "builds": 0
+}

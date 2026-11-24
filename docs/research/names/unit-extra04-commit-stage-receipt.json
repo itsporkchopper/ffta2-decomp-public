@@ -1,0 +1,24 @@
+{
+  "status": "PASS_ADDITIVE_COMMITTED_HEAD_NOTIFICATION",
+  "coordinator_reported_committed_HEAD": "461ea2d723564855389170de3cbea63878e5231d",
+  "core_committed_base_HEAD": "d87beda7fce4d9de5e3d5e21b64a70e25232eaa0",
+  "actual_source_composition": "initial d87+EFX125+Runtime1 ->strict Unit161 fb002833 ->simultaneous55 aliases/moves;root commits same bytes as461ea2d",
+  "core_metadata_sha256": "2f7a5f0c076db35746950b96f4900ac924950d195ba6f916556a22abf3ca8896",
+  "core_inventory_sha256": "d8e28f23960aeec0c8f437e5d0f89c6fae679b5c568dc38aeadde78c5cb63578",
+  "all25412_core_artifacts_freshly_reread_unchanged": true,
+  "all7711_current_production_paths_freshly_exact": true,
+  "all33_durable_maps_freshly_exact": true,
+  "registry2907_canonical2716_exact": true,
+  "initial37_supported27_selected_holds10_oldUnit03leads10_preserved": true,
+  "root_callback5_briefs_terminal_PASS": "unit_extra_04_root_callback_support_briefs.log;root sequential session13052,post55",
+  "gate27": "Root reports no-push full ROM gate session9871 running;no completed gate is claimed by this investigator",
+  "sealed_core_files_modified": 0,
+  "Git_operations": 0,
+  "production_mutations": 0,
+  "builds": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved_executable": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}
