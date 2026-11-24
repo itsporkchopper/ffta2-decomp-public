@@ -7,15 +7,15 @@ typedef struct O {
     u16 fec;
 } O;
 
-extern s32 func_0205ec1c(O *);
-extern void func_0205eca8(O *);
+extern s32 UnitActor_ArePaletteUpdatesEnabled(O *);
+extern void UnitActor_BindPaletteOverride(O *);
 extern void *UnitActor_GetUnit(O *);
 extern void func_020d399c(void *, void *, u32);
 
 void func_0205ba54(O *o)
 {
-    if (func_0205ec1c(o) != 0) {
-        func_0205eca8(o);
+    if (UnitActor_ArePaletteUpdatesEnabled(o) != 0) {
+        UnitActor_BindPaletteOverride(o);
     } else {
         func_020d399c(UnitActor_GetUnit(o), o->fe4, o->fec);
     }

@@ -6,8 +6,8 @@ typedef struct {
 } T;
 
 extern T gPowerManagementState;
-extern u32 func_0200e414(u32);
-extern u32 func_0200e3c0(u32, u32, u32);
+extern u32 PMi_SetLED(u32);
+extern u32 PMi_SetLEDAsync(u32, u32, u32);
 
 u32 func_0200e86c(u32 a, u32 b, u32 c, u32 d)
 {
@@ -20,9 +20,9 @@ u32 func_0200e86c(u32 a, u32 b, u32 c, u32 d)
             }
             if (b != 0) {
                 if (d != 0) {
-                    func_0200e414(b);
+                    PMi_SetLED(b);
                 } else {
-                    func_0200e3c0(b, 0, 0);
+                    PMi_SetLEDAsync(b, 0, 0);
                 }
             }
             *(vu16 *)0x4000304 |= 1;
@@ -32,9 +32,9 @@ u32 func_0200e86c(u32 a, u32 b, u32 c, u32 d)
         gPowerManagementState.f10 = *(u32 *)0x27ffc3c;
         if (b != 0) {
             if (d != 0) {
-                func_0200e414(b);
+                PMi_SetLED(b);
             } else {
-                func_0200e3c0(b, 0, 0);
+                PMi_SetLEDAsync(b, 0, 0);
             }
         }
     }

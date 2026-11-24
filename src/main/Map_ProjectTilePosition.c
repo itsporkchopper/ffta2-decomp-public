@@ -1,6 +1,6 @@
 #include "types.h"
 extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s16, s16, s16);
-void Map_ProjectTilePosition(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f)
+void Map_ProjectTilePosition(s16 *screenXOut, s16 *screenYOut, s16 *depthOut, s16 tileX, s16 tileHeight, s16 tileY)
 {
-    Map_ProjectWorldPosition(a, b, c, d * 32 + 16, e * 16, f * 32 + 16);
+    Map_ProjectWorldPosition(screenXOut, screenYOut, depthOut, tileX * 32 + 16, tileHeight * 16, tileY * 32 + 16);
 }

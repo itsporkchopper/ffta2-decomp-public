@@ -15,7 +15,7 @@ extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void Mem_Free(void *p);
 extern void func_020925ec(void *p);
 extern void func_020407b0(void *p, u32 a);
-extern void func_0205ee10(void *o, N *n);
+extern void UnitActor_PreparePaletteBuffer(void *o, N *n);
 extern void func_02090140(u8 *a, u8 *b);
 extern B *func_02092664(u32 a, u32 b);
 extern u32 UnitActor_GetUnit(N *n);
@@ -54,7 +54,7 @@ b2:
         Mem_Free(n->e4);
         n->e4 = 0;
     }
-    func_0205ee10(o, n);
+    UnitActor_PreparePaletteBuffer(o, n);
     n = n->next;
 c2:
     if (n != 0) goto b2;

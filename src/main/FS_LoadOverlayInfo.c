@@ -25,9 +25,9 @@ extern u8 gFsRomArchive[];
 extern void MI_CpuCopy8(u8 *, F *, u32);
 extern void FS_InitFile(B *);
 extern void FS_CloseFile(B *);
-extern S func_0200c878(F *);
+extern S FS_GetOverlayFileID(F *);
 extern BOOL FS_OpenFileFast(B *, S);
-extern BOOL func_0200c8a0(F *, u32, u32, u8 *, u32, u32, u32, u32);
+extern BOOL FSi_LoadOverlayInfoCore(F *, u32, u32, u8 *, u32, u32, u32, u32);
 
 BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
 {
@@ -51,7 +51,7 @@ BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
         MI_CpuCopy8(base + off, f, 0x20);
         f->f20 = flag;
         FS_InitFile(&b);
-        s = func_0200c878(f);
+        s = FS_GetOverlayFileID(f);
         if (!FS_OpenFileFast(&b, s)) {
             return 0;
         }
@@ -61,6 +61,6 @@ BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
         return 1;
     } else {
         u32 *p = (u32 *)0x027ffe50;
-        return func_0200c8a0(f, flag, n, gFsRomArchive, p[0], p[1], p[2], p[3]);
+        return FSi_LoadOverlayInfoCore(f, flag, n, gFsRomArchive, p[0], p[1], p[2], p[3]);
     }
 }

@@ -21,11 +21,11 @@ extern s32 func_02027de8(u32 a);
 extern s32 func_02027cec(u32 a, u32 b);
 extern void func_020248b8(u32 a, void *b, u32 c);
 extern void func_020248f8(u32 a, u32 b);
-extern void func_02094bec(u8 *h, u32 a, u32 b);
+extern void EventScript_SetUnitOpacityEnabled(u8 *h, u32 a, u32 b);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
 extern s32 LineStepper_IsDone(void *p);
-extern void func_02094ddc(u8 *h, u32 a, u32 b);
+extern void EventScript_SetUnitAppearance(u8 *h, u32 a, u32 b);
 extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
 extern u32 EventAudio_GetPlayer(u32 a);
@@ -102,14 +102,14 @@ void func_0209b344(S *s)
     case 7:
         h = o->f8;
         if (func_02027cec(o->f40, 2) != 0) return;
-        func_02094bec(h, 1, 0);
+        EventScript_SetUnitOpacityEnabled(h, 1, 0);
         o->fd = 10;
         break;
     case 8: {
         s32 a, b;
         h = o->f8;
         LineStepper_Init((u8 *)o + 0x26, 0, 0, 0x1f, 0x10);
-        func_02094ddc(h, 0, 0);
+        EventScript_SetUnitAppearance(h, 0, 0);
         UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
         a = 0;
         b = 0;
@@ -121,7 +121,7 @@ void func_0209b344(S *s)
         }
         LineStepper_Init((u8 *)o + 0x10, a, 0, b, 0x10);
         func_0206e0bc(h, L.x, L.y, L.z);
-        func_02094bec(h, 1, 0);
+        EventScript_SetUnitOpacityEnabled(h, 1, 0);
         if (o->f4d != 0) {
             u32 v = EventAudio_GetPlayer(1);
             if (v != 0) SndPlayer_Start(v, o->f4d & 0x7f);
@@ -132,7 +132,7 @@ void func_0209b344(S *s)
     case 9:
         h = o->f8;
         LineStepper_Step((u8 *)o + 0x26);
-        func_02094ddc(h, 0, *(s16 *)((u8 *)o + 0x26) & 0xff);
+        EventScript_SetUnitAppearance(h, 0, *(s16 *)((u8 *)o + 0x26) & 0xff);
         LineStepper_Step((u8 *)o + 0x10);
         UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
         switch (o->f48) {

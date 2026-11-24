@@ -1,16 +1,16 @@
 #include "types.h"
-void Map_ProjectWorldPosition(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f)
+void Map_ProjectWorldPosition(s16 *screenXOut, s16 *screenYOut, s16 *depthOut, s16 worldX, s16 worldHeight, s16 worldZ)
 {
-    if (a != 0) {
-        *a = (d - f) >> 1;
-        *a += 0x200;
+    if (screenXOut != 0) {
+        *screenXOut = (worldX - worldZ) >> 1;
+        *screenXOut += 0x200;
     }
-    if (b != 0) {
-        *b = ((d + f) >> 2) - (e >> 1);
-        *b += 0x100;
+    if (screenYOut != 0) {
+        *screenYOut = ((worldX + worldZ) >> 2) - (worldHeight >> 1);
+        *screenYOut += 0x100;
     }
-    if (c != 0) {
-        *c = d + f;
-        *c += 0x80;
+    if (depthOut != 0) {
+        *depthOut = worldX + worldZ;
+        *depthOut += 0x80;
     }
 }

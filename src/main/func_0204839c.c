@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
 extern s32 FX_Div(s32 a, s32 b);
-extern s32 func_0204820c(u32 c);
+extern s32 Color_GetGrayLevel(u32 c);
 extern s32 func_0204925c();
 extern s16 data_02114774[];
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
@@ -19,7 +19,7 @@ u16 func_0204839c(u32 c, u32 x)
     s32 q;
     s32 ang;
     s32 s;
-    q = func_0204820c(c);
+    q = Color_GetGrayLevel(c);
     r0 = func_0204925c();
     q = q * 30 / 31;
     w = q + r0;

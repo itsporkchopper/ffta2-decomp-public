@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern void func_0200ccac(u32);
+extern void FS_EndOverlay(u32);
 
 BOOL FS_StopOverlay(u32 a)
 {
-    func_0200ccac(a);
+    FS_EndOverlay(a);
     return 1;
 }

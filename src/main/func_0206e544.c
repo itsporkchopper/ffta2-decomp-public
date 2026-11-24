@@ -1,12 +1,12 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 func_02059280(void);
+extern s32 UnitActor_GetAnimationId(void);
 extern s32 func_ov007_02135874(s32 a);
 extern s32 func_02065f28(s32 a);
 extern s32 func_0206e510(s32 a, s32 b);
 extern void UnitActor_QueueAnimationByUnit(s32 a, s32 b, s32 c, s32 d, s32 e);
-extern void func_02059618(u8 *a, s32 b);
+extern void UnitActor_SetAnimationLooping(u8 *a, s32 b);
 extern void func_0205d21c(u8 *a, u8 *b, s32 c);
 
 void func_0206e544(s32 a, s32 b, s32 c, s32 d)
@@ -14,7 +14,7 @@ void func_0206e544(s32 a, s32 b, s32 c, s32 d)
     u8 *h = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     s32 cur, want;
     if (h == 0) return;
-    cur = func_02059280();
+    cur = UnitActor_GetAnimationId();
     if (c != 0) {
         want = func_ov007_02135874(b);
     } else {
@@ -25,7 +25,7 @@ void func_0206e544(s32 a, s32 b, s32 c, s32 d)
         UnitActor_QueueAnimationByUnit(a, want, 0, f, d);
         return;
     }
-    func_02059618(h, c != 0);
+    UnitActor_SetAnimationLooping(h, c != 0);
     if (d == 0) return;
     func_0205d21c(Battle_GetContext() + 0x1b8 + 0x9c00, h, cur);
 }

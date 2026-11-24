@@ -2,7 +2,7 @@
 typedef struct { void (*f0)(void *); } H;
 typedef struct { u32 *p0; u8 pad4[0x34]; void (*f38)(u32); u32 f3c; u8 pad40[4]; u32 o44; u8 pad48[0x10c - 0x48]; u32 o10c; u8 pad110[4]; u32 f114; } G;
 extern G data_02120b20;
-extern H data_02121160;
+extern H gCardRomState;
 extern s32 CARDi_ReadFromCache(void *);
 extern void CARDi_ReadRomIDCore(void);
 extern void CARDi_CheckPulledOutCore(void);
@@ -15,7 +15,7 @@ void CARDi_ReadRomSyncCore(void) {
     void (*cb)(u32);
     u32 arg;
     u32 irq;
-    p = &data_02121160;
+    p = &gCardRomState;
     if (CARDi_ReadFromCache(p) != 0) {
         ((H *)p)->f0(p);
     }

@@ -79,14 +79,14 @@ extern s32 func_0206ec5c(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern s32 func_02065d80(u32 a);
 extern void func_020662ac(u8 *s, u32 a, u32 b, u32 c, u32 d);
-extern s32 func_020591ec(u32 a);
-extern s32 func_020591cc(u32 a);
+extern s32 UnitActor_IsAnimationFinished(u32 a);
+extern s32 UnitActor_IsAnimationPaused(u32 a);
 extern void func_02062d84(u32 a, u32 b, u32 c, u32 d);
 extern void func_02049674(u32 a, Vt *b);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *a);
 extern s32 func_02027cec(u32 a, u32 b);
 extern void func_02027e44(u32 a);
-extern void func_02059b28(u8 *a);
+extern void UnitActor_QueueAllAnimationWaits(u8 *a);
 extern void func_0207d230(Q *q);
 extern s32 func_0207d178(Q *q);
 extern void func_0207d144(Q *q);
@@ -476,9 +476,9 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         }
     }
     if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, w->f38) == 0) goto top;
-    if (func_020591ec(r5) == 0 && func_020591cc(r5) == 0) goto top;
+    if (UnitActor_IsAnimationFinished(r5) == 0 && UnitActor_IsAnimationPaused(r5) == 0) goto top;
     if (lq.f28.b5) {
-        if (func_020591ec(r5) == 0) goto top;
+        if (UnitActor_IsAnimationFinished(r5) == 0) goto top;
         lq.f28.b6 = 1;
         goto top;
     }
@@ -511,7 +511,7 @@ done:
     func_020d3a2c(0);
     func_02041584(0);
     do { YIELD(1); } while (data_02128340.b2);
-    func_02059b28(OTHER);
+    UnitActor_QueueAllAnimationWaits(OTHER);
     {
         s32 v;
         goto investigator_cleanup_cond;

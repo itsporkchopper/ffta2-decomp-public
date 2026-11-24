@@ -23,7 +23,7 @@ extern void SpriteAnim_SetFrame(void *p, s32 x);
 extern float _ffltu(u32 v);
 extern void func_0204304c(void *out, void *p, s32 n, float t);
 extern void func_02059018(void *a, u8 *b, s32 c, s32 d);
-extern void func_02059618(u8 *b, s32 x);
+extern void UnitActor_SetAnimationLooping(u8 *b, s32 x);
 extern u8 *Battle_GetContext(void);
 extern s32 func_0205f368(void *a, s32 x, s32 y, u8 *b);
 extern void VEC_Subtract(void *a, void *b, void *c);
@@ -222,7 +222,7 @@ top:
                 return 0;
             }
             if (func_0205f014(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
-            func_02059618(b, 1);
+            UnitActor_SetAnimationLooping(b, 1);
             UnitActor_SetAnimationPaused(b, 0);
             U8(0x87) = 2;
             S32(0x8c) = S16(0x32) << 12;
@@ -346,7 +346,7 @@ top:
                         U8(0x87) = 0xff;
                     } else {
                         U8(0x87) = 6;
-                        func_02059618(b, 1);
+                        UnitActor_SetAnimationLooping(b, 1);
                         UnitActor_SetAnimationPaused(b, 0);
                         MI_CpuFill8(b + 0x8c, 0, 0x14);
                         Sound_PlayBattleEffect(0x32);

@@ -15,7 +15,7 @@ extern s32 Unit_TestFlag(void *, s32);
 extern void UnitActor_SetAlpha(N *, s32);
 extern void UnitActor_SetVisible(N *, s32);
 extern void func_0205967c(N *, s32);
-extern void func_0205b9cc(W *, N *, s32, s32);
+extern void UnitActor_QueueFade(W *, N *, s32, s32);
 
 void func_0205b930(W *w)
 {
@@ -27,7 +27,7 @@ lb:
         UnitActor_SetAlpha(p, z);
         UnitActor_SetVisible(p, 1);
         func_0205967c(p, 0);
-        func_0205b9cc(w, p, 0x10, 0);
+        UnitActor_QueueFade(w, p, 0x10, 0);
     }
     p = p->next;
 lc:

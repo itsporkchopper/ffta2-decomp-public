@@ -3,7 +3,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char data_0211dc4c[];
-extern s32 func_02059280(void);
+extern s32 UnitActor_GetAnimationId(void);
 extern s32 UnitActor_GetDirection(void *);
 s32 func_020d7efc(void *s)
 {
@@ -12,7 +12,7 @@ s32 func_020d7efc(void *s)
     void *p;
     ScriptVm_ReadArguments(s, data_0211dc4c, &a, &b, &c);
     p = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    *b = func_02059280();
+    *b = UnitActor_GetAnimationId();
     *c = UnitActor_GetDirection(p);
     return 2;
 }

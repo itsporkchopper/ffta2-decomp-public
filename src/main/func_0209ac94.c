@@ -9,7 +9,7 @@ typedef struct {
     u8 f4c, f4d, f4e, f4f;
 } O;
 typedef struct { u32 pad; u32 pad2; O *o; } S;
-extern u32 func_02094a18(u8 *h, u32 a, u32 b, u32 c, u32 d, u32 e);
+extern u32 EventScript_QueueUnitAnimation(u8 *h, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 EventScript_QueueUnitTurn(u8 *h, u32 a);
 extern u32 func_02024888();
 extern s32 func_02027de8(u32 a);
@@ -17,16 +17,16 @@ extern s32 func_02027cec(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
 extern void func_020248b8(u32 a, void *b, u32 c);
 extern void func_020248f8(u32 a, u32 b);
-extern void func_02094bec(u8 *h, u32 a, u32 b);
+extern void EventScript_SetUnitOpacityEnabled(u8 *h, u32 a, u32 b);
 extern void *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
-extern s32 func_02094e74(u8 *h, u32 a);
+extern s32 EventScript_GetUnitAppearanceValue(u8 *h, u32 a);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
 extern s32 LineStepper_IsDone(void *p);
 extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
-extern void func_02094ddc(u8 *h, u32 a, u32 b);
+extern void EventScript_SetUnitAppearance(u8 *h, u32 a, u32 b);
 extern s32 func_020941b8(void);
 extern s32 func_020adbe4(void);
 extern void BitArray_Set(u32 a, u32 b, u32 c);
@@ -50,7 +50,7 @@ void func_0209ac94(S *s)
     case 0:
         h = o->f8;
         if (o->f4f != 0) {
-            o->f10 = func_02094a18(h, 0, o->f4c, 0, 0, 0);
+            o->f10 = EventScript_QueueUnitAnimation(h, 0, o->f4c, 0, 0, 0);
             o->fd = 4;
             o->f4e = 1;
             return;
@@ -79,7 +79,7 @@ void func_0209ac94(S *s)
     case 3: {
         h = o->f8;
         if (func_02027cec(o->f1c, 3) != 0) return;
-        func_02094bec(h, 0, 0);
+        EventScript_SetUnitOpacityEnabled(h, 0, 0);
         o->fd = 9;
         break;
     }
@@ -96,13 +96,13 @@ void func_0209ac94(S *s)
     }
     case 6:
         h = o->f8;
-        o->f10 = func_02094a18(h, 1, o->f4c, 1, 0, 0);
+        o->f10 = EventScript_QueueUnitAnimation(h, 1, o->f4c, 1, 0, 0);
         o->fd = 4;
         o->f4e = 5;
         break;
     case 5: {
         h = o->f8;
-        LineStepper_Init(&o->e1, func_02094e74(h, 0), 0, 0, 0x10);
+        LineStepper_Init(&o->e1, EventScript_GetUnitAppearanceValue(h, 0), 0, 0, 0x10);
         p = 0;
         q = 0;
         UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
@@ -119,7 +119,7 @@ void func_0209ac94(S *s)
     case 7: {
         h = o->f8;
         LineStepper_Step(&o->e1);
-        func_02094ddc(h, 0, o->e1 & 0xff);
+        EventScript_SetUnitAppearance(h, 0, o->e1 & 0xff);
         LineStepper_Step(&o->e0);
         UnitActor_GetWorldPositionByUnit(h, &L.x, &L.y, &L.z);
         switch (o->f4c) {

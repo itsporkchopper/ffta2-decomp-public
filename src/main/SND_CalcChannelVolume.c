@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 data_021190e8[];
+extern u8 gSndVolumeTable[];
 u16 SND_CalcChannelVolume(s32 v) {
     u32 t;
     s32 r;
@@ -8,7 +8,7 @@ u16 SND_CalcChannelVolume(s32 v) {
     } else if (v > 0) {
         v = 0;
     }
-    t = data_021190e8[v + 0x2d3];
+    t = gSndVolumeTable[v + 0x2d3];
     if (v < -0xf0) {
         r = 3;
     } else if (v < -0x78) {

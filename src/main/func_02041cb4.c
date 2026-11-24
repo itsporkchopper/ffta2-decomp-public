@@ -12,10 +12,10 @@ typedef struct B {
 } B;
 
 extern void FS_InitFile(B *);
-extern S func_0200c878(F *);
+extern S FS_GetOverlayFileID(F *);
 extern BOOL FS_OpenFileFast(B *, S);
 extern u32 func_02041c98(F *);
-extern void func_0200c83c(F *);
+extern void FS_ClearOverlayImage(F *);
 extern s32 FS_ReadFile(B *, u32, u32);
 extern void FS_CloseFile(B *);
 
@@ -28,12 +28,12 @@ BOOL func_02041cb4(F *f)
     u32 p;
 
     FS_InitFile(&b);
-    s = func_0200c878(f);
+    s = FS_GetOverlayFileID(f);
     if (!FS_OpenFileFast(&b, s)) {
         return 0;
     }
     n = func_02041c98(f);
-    func_0200c83c(f);
+    FS_ClearOverlayImage(f);
     p = f->f4;
     for (;;) {
         if (n > 0x800) {

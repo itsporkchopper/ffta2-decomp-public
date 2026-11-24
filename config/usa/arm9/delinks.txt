@@ -1324,7 +1324,7 @@ src/main/PXI_SendWordByFifo.c:
     complete
     .text       start:0x0200ac9c end:0x0200ad24
 
-src/main/func_0200d9c8.c:
+src/main/TP_Init.c:
     complete
     .text       start:0x0200d9c8 end:0x0200da40
 
@@ -1332,27 +1332,27 @@ src/main/PMi_DummyCallback.c:
     complete
     .text       start:0x0200e084 end:0x0200e08c
 
-src/main/func_0200ea7c.c:
+src/main/PM_AppendPostSleepCallback.c:
     complete
     .text       start:0x0200ea7c end:0x0200ea94
 
-src/main/func_0200ea94.c:
+src/main/PM_DeletePreSleepCallback.c:
     complete
     .text       start:0x0200ea94 end:0x0200eaac
 
-src/main/func_0200eaac.c:
+src/main/PM_DeletePostSleepCallback.c:
     complete
     .text       start:0x0200eaac end:0x0200eac4
 
-src/main/func_0200eb30.c:
+src/main/RTC_GetTimeAsync.c:
     complete
     .text       start:0x0200eb30 end:0x0200eba4
 
-src/main/func_0200e008.c:
+src/main/PMi_Lock.c:
     complete
     .text       start:0x0200e008 end:0x0200e044
 
-src/main/func_0200eba4.c:
+src/main/RTC_GetTime.c:
     complete
     .text       start:0x0200eba4 end:0x0200ebdc
 
@@ -1376,7 +1376,7 @@ src/main/SND_CountWaitingCommand.c:
     complete
     .text       start:0x0200a3d8 end:0x0200a3f4
 
-src/main/func_0200eac4.c:
+src/main/RTC_Init.c:
     complete
     .text       start:0x0200eac4 end:0x0200eb30
 
@@ -1420,7 +1420,7 @@ src/main/SNDi_CallAlarmHandler.c:
     complete
     .text       start:0x0200a5a8 end:0x0200a5ec
 
-src/main/func_0200dff0.c:
+src/main/TP_WaitBusy.c:
     complete
     .text       start:0x0200dff0 end:0x0200e008
 
@@ -1460,7 +1460,7 @@ src/main/FS_CloseFile.c:
     complete
     .text       start:0x0200c470 end:0x0200c4ac
 
-src/main/func_02010f9c.c:
+src/main/CTRDGi_TaskThread.c:
     complete
     .text       start:0x02010f9c end:0x0201108c
 
@@ -1480,7 +1480,7 @@ src/main/StdFormat_PutChar.c:
     complete
     .text       start:0x020113c0 end:0x020113f0
 
-src/main/func_0200e0cc.c:
+src/main/PM_Init.c:
     complete
     .text       start:0x0200e0cc end:0x0200e170
 
@@ -1504,15 +1504,15 @@ src/main/RTC_ConvertBcdToBinary.c:
     complete
     .text       start:0x0200f12c end:0x0200f19c
 
-src/main/func_0200f19c.c:
+src/main/RtcGetResultCallback.c:
     complete
     .text       start:0x0200f19c end:0x0200f1ac
 
-src/main/func_0200f1c4.c:
+src/main/RTCi_ReadRawTimeAsync.c:
     complete
     .text       start:0x0200f1c4 end:0x0200f1d4
 
-src/main/func_0200f1d4.c:
+src/main/RTCi_WriteRawStatus2Async.c:
     complete
     .text       start:0x0200f1d4 end:0x0200f1e4
 
@@ -1520,7 +1520,7 @@ src/main/abs.c:
     complete
     .text       start:0x02011d18 end:0x02011d24
 
-src/main/func_0200f1e4.c:
+src/main/RtcSendPxiCommand.c:
     complete
     .text       start:0x0200f1e4 end:0x0200f20c
 
@@ -1576,19 +1576,19 @@ src/main/FSi_ReadRomCallback.c:
     complete
     .text       start:0x0200c60c end:0x0200c654
 
-src/main/func_0200c654.c:
+src/main/FSi_WriteDummyCallback.c:
     complete
     .text       start:0x0200c654 end:0x0200c65c
 
-src/main/func_0200c65c.c:
+src/main/FSi_RomArchiveProc.c:
     complete
     .text       start:0x0200c65c end:0x0200c6c8
 
-src/main/func_0200c6c8.c:
+src/main/FSi_ReadDummyCallback.c:
     complete
     .text       start:0x0200c6c8 end:0x0200c6d0
 
-src/main/func_0200c6d0.c:
+src/main/FSi_EmptyArchiveProc.c:
     complete
     .text       start:0x0200c6d0 end:0x0200c6d8
 
@@ -1596,11 +1596,11 @@ src/main/func_0200e238.c:
     complete
     .text       start:0x0200e238 end:0x0200e2cc
 
-src/main/func_0200e398.c:
+src/main/PMi_ReadRegister.c:
     complete
     .text       start:0x0200e398 end:0x0200e3c0
 
-src/main/func_0200e2cc.c:
+src/main/PM_SendUtilityCommandAsync.c:
     complete
     .text       start:0x0200e2cc end:0x0200e32c
 
@@ -1608,15 +1608,15 @@ src/main/FSi_InitRom.c:
     complete
     .text       start:0x0200c6d8 end:0x0200c820
 
-src/main/func_0200c820.c:
+src/main/FSi_GetOverlayBinarySize.c:
     complete
     .text       start:0x0200c820 end:0x0200c83c
 
-src/main/func_0200c83c.c:
+src/main/FS_ClearOverlayImage.c:
     complete
     .text       start:0x0200c83c end:0x0200c878
 
-src/main/func_0200c878.c:
+src/main/FS_GetOverlayFileID.c:
     complete
     .text       start:0x0200c878 end:0x0200c8a0
 
@@ -1652,15 +1652,15 @@ src/main/CTRDGi_GetAgbMakerCodeAtInit.c:
     complete
     .text       start:0x020108e0 end:0x02010904
 
-src/main/func_0200e3c0.c:
+src/main/PMi_SetLEDAsync.c:
     complete
     .text       start:0x0200e3c0 end:0x0200e414
 
-src/main/func_0200e414.c:
+src/main/PMi_SetLED.c:
     complete
     .text       start:0x0200e414 end:0x0200e43c
 
-src/main/func_0200e43c.c:
+src/main/PM_SetBackLightAsync.c:
     complete
     .text       start:0x0200e43c end:0x0200e4b8
 
@@ -1708,11 +1708,11 @@ src/main/CARD_LockBackup.c:
     complete
     .text       start:0x0200f610 end:0x0200f620
 
-src/main/func_0200e4b8.c:
+src/main/PM_SetBackLight.c:
     complete
     .text       start:0x0200e4b8 end:0x0200e4e0
 
-src/main/func_0200e58c.c:
+src/main/PM_ForceToPowerOff.c:
     complete
     .text       start:0x0200e58c end:0x0200e5b4
 
@@ -1724,7 +1724,7 @@ src/main/func_0200e4e0.c:
     complete
     .text       start:0x0200e4e0 end:0x0200e58c
 
-src/main/func_0200e5b4.c:
+src/main/PM_GetBackLight.c:
     complete
     .text       start:0x0200e5b4 end:0x0200e610
 
@@ -1740,27 +1740,27 @@ src/main/func_0200e960.c:
     complete
     .text       start:0x0200e960 end:0x0200e97c
 
-src/main/func_0200e97c.c:
+src/main/PMi_PrependList.c:
     complete
     .text       start:0x0200e97c end:0x0200e990
 
-src/main/func_0200e990.c:
+src/main/PMi_AppendList.c:
     complete
     .text       start:0x0200e990 end:0x0200e9dc
 
-src/main/func_0200e9dc.c:
+src/main/PMi_DeleteList.c:
     complete
     .text       start:0x0200e9dc end:0x0200ea24
 
-src/main/func_0200ea24.c:
+src/main/PMi_ExecuteList.c:
     complete
     .text       start:0x0200ea24 end:0x0200ea4c
 
-src/main/func_0200ea4c.c:
+src/main/PM_AppendPreSleepCallback.c:
     complete
     .text       start:0x0200ea4c end:0x0200ea64
 
-src/main/func_0200ea64.c:
+src/main/PM_PrependPreSleepCallback.c:
     complete
     .text       start:0x0200ea64 end:0x0200ea7c
 
@@ -1964,11 +1964,11 @@ src/main/strcmp.c:
     complete
     .text       start:0x02014120 end:0x02014234
 
-src/main/func_0200faf0.c:
+src/main/CARDi_RequestStreamCommand.c:
     complete
     .text       start:0x0200faf0 end:0x0200fbd8
 
-src/main/func_0200cb24.c:
+src/main/FSi_CompareDigest.c:
     complete
     .text       start:0x0200cb24 end:0x0200cbb8
 
@@ -2008,7 +2008,7 @@ src/main/CARD_IdentifyBackup.c:
     complete
     .text       start:0x0200fc14 end:0x0200fd4c
 
-src/main/func_0200ccac.c:
+src/main/FS_EndOverlay.c:
     complete
     .text       start:0x0200ccac end:0x0200cd9c
 
@@ -2036,7 +2036,7 @@ src/main/func_0200cff0.c:
     complete
     .text       start:0x0200cff0 end:0x0200d1ec
 
-src/main/func_0200da40.c:
+src/main/TP_GetUserInfo.c:
     complete
     .text       start:0x0200da40 end:0x0200dad4
 
@@ -2060,11 +2060,11 @@ src/main/FSi_WriteFileCommand.c:
     complete
     .text       start:0x0200b198 end:0x0200b1c4
 
-src/main/func_0200decc.c:
+src/main/TP_GetCalibratedPoint.c:
     complete
     .text       start:0x0200decc end:0x0200dff0
 
-src/main/func_0200dc90.c:
+src/main/TP_WaitRawResult.c:
     complete
     .text       start:0x0200dc90 end:0x0200dce0
 
@@ -2104,7 +2104,7 @@ src/main/FS_NotifyArchiveAsyncEnd.c:
     complete
     .text       start:0x0200c09c end:0x0200c120
 
-src/main/func_0200c8a0.c:
+src/main/FSi_LoadOverlayInfoCore.c:
     complete
     .text       start:0x0200c8a0 end:0x0200c998
 
@@ -2112,7 +2112,7 @@ src/main/FS_LoadOverlayInfo.c:
     complete
     .text       start:0x0200c998 end:0x0200ca94
 
-src/main/func_0200ebdc.c:
+src/main/RtcCommonCallback.c:
     complete
     .text       start:0x0200ebdc end:0x0200f12c
 
@@ -2120,11 +2120,11 @@ src/main/PMi_WaitBusy.c:
     complete
     .text       start:0x0200e044 end:0x0200e084
 
-src/main/func_0200e08c.c:
+src/main/PMi_CallCallbackAndUnlock.c:
     complete
     .text       start:0x0200e08c end:0x0200e0cc
 
-src/main/func_0200dbfc.c:
+src/main/TP_RequestSamplingAsync.c:
     complete
     .text       start:0x0200dbfc end:0x0200dc90
 
@@ -5008,7 +5008,7 @@ src/main/ScriptVm_DispatchNativeFunction.c:
     complete
     .text       start:0x0203c094 end:0x0203c0d8
 
-src/main/func_0203dc10.c:
+src/main/SpriteAnim_InvalidatePaletteUploads.c:
     complete
     .text       start:0x0203dc10 end:0x0203dc44
 
@@ -6252,7 +6252,7 @@ src/main/func_02049724.c:
     complete
     .text       start:0x02049724 end:0x020499a4
 
-src/main/func_0204856c.c:
+src/main/Color_BlendFx32Channels.c:
     complete
     .text       start:0x0204856c end:0x0204867c
 
@@ -6264,7 +6264,7 @@ src/main/Color_Bgr555ToFx32.c:
     complete
     .text       start:0x0204867c end:0x020486b0
 
-src/main/func_0204820c.c:
+src/main/Color_GetGrayLevel.c:
     complete
     .text       start:0x0204820c end:0x02048274
 
@@ -6308,7 +6308,7 @@ src/main/func_0204c8cc.c:
     complete
     .text       start:0x0204c8cc end:0x0204c8d8
 
-src/main/func_02048274.c:
+src/main/Color_BlendBgr555.c:
     complete
     .text       start:0x02048274 end:0x0204839c
 
@@ -6432,7 +6432,7 @@ src/main/func_0204d6dc.c:
     complete
     .text       start:0x0204d6dc end:0x0204d720
 
-src/main/func_02048948.c:
+src/main/Color_Desaturate.c:
     complete
     .text       start:0x02048948 end:0x02048978
 
@@ -7064,7 +7064,7 @@ src/main/func_02058248.c:
     complete
     .text       start:0x02058248 end:0x020582bc
 
-src/main/func_02059618.c:
+src/main/UnitActor_SetAnimationLooping.c:
     complete
     .text       start:0x02059618 end:0x02059654
 
@@ -7188,7 +7188,7 @@ src/main/func_02059a8c.c:
     complete
     .text       start:0x02059a8c end:0x02059abc
 
-src/main/func_02059abc.c:
+src/main/UnitActor_QueueAnimationCommand.c:
     complete
     .text       start:0x02059abc end:0x02059af4
 
@@ -7196,11 +7196,11 @@ src/main/func_02059af4.c:
     complete
     .text       start:0x02059af4 end:0x02059b28
 
-src/main/func_02059b28.c:
+src/main/UnitActor_QueueAllAnimationWaits.c:
     complete
     .text       start:0x02059b28 end:0x02059b60
 
-src/main/func_02059b60.c:
+src/main/UnitActor_QueueAnimationWait.c:
     complete
     .text       start:0x02059b60 end:0x02059b98
 
@@ -7212,7 +7212,7 @@ src/main/func_0203eeb8.c:
     complete
     .text       start:0x0203eeb8 end:0x0203eef4
 
-src/main/func_02059cdc.c:
+src/main/UnitActor_QueueSoundEffect.c:
     complete
     .text       start:0x02059cdc end:0x02059d14
 
@@ -7280,7 +7280,7 @@ src/main/func_0205f014.c:
     complete
     .text       start:0x0205f014 end:0x0205f368
 
-src/main/func_0205a4c4.c:
+src/main/UnitActor_IsWaitingForTask.c:
     complete
     .text       start:0x0205a4c4 end:0x0205a4e8
 
@@ -7308,11 +7308,11 @@ src/main/func_0205e0f8.c:
     complete
     .text       start:0x0205e0f8 end:0x0205e128
 
-src/main/func_02059be4.c:
+src/main/UnitActor_QueueAnimation.c:
     complete
     .text       start:0x02059be4 end:0x02059cdc
 
-src/main/func_0205b74c.c:
+src/main/UnitActor_RunFadeOutTask.c:
     complete
     .text       start:0x0205b74c end:0x0205b848
 
@@ -7320,7 +7320,7 @@ src/main/func_0205da50.c:
     complete
     .text       start:0x0205da50 end:0x0205dac0
 
-src/main/func_0205b848.c:
+src/main/UnitActor_RunFadeInTask.c:
     complete
     .text       start:0x0205b848 end:0x0205b930
 
@@ -7360,7 +7360,7 @@ src/main/func_0205d2f4.c:
     complete
     .text       start:0x0205d2f4 end:0x0205d368
 
-src/main/func_0205b9cc.c:
+src/main/UnitActor_QueueFade.c:
     complete
     .text       start:0x0205b9cc end:0x0205ba54
 
@@ -7524,11 +7524,11 @@ src/main/func_0205e880.c:
     complete
     .text       start:0x0205e880 end:0x0205e8b4
 
-src/main/func_0205e924.c:
+src/main/UnitActor_BindPaletteOverrideThunk.c:
     complete
     .text       start:0x0205e924 end:0x0205e930
 
-src/main/func_0205e930.c:
+src/main/UnitActor_SetAlphaLocked.c:
     complete
     .text       start:0x0205e930 end:0x0205e950
 
@@ -7572,19 +7572,19 @@ src/main/func_0205913c.c:
     complete
     .text       start:0x0205913c end:0x0205915c
 
-src/main/func_020591ac.c:
+src/main/UnitActor_IsAnimationLooping.c:
     complete
     .text       start:0x020591ac end:0x020591cc
 
-src/main/func_020591cc.c:
+src/main/UnitActor_IsAnimationPaused.c:
     complete
     .text       start:0x020591cc end:0x020591ec
 
-src/main/func_020591ec.c:
+src/main/UnitActor_IsAnimationFinished.c:
     complete
     .text       start:0x020591ec end:0x0205920c
 
-src/main/func_0205920c.c:
+src/main/UnitActor_ForceLayerPalettes.c:
     complete
     .text       start:0x0205920c end:0x02059248
 
@@ -7656,7 +7656,7 @@ src/main/UnitActor_SetColor.c:
     complete
     .text       start:0x0205e984 end:0x0205e994
 
-src/main/func_0205e994.c:
+src/main/UnitActor_GetColor.c:
     complete
     .text       start:0x0205e994 end:0x0205e9ac
 
@@ -7688,7 +7688,7 @@ src/main/UnitActor_SetAnimationPaused.c:
     complete
     .text       start:0x02059264 end:0x02059280
 
-src/main/func_02059280.c:
+src/main/UnitActor_GetAnimationId.c:
     complete
     .text       start:0x02059280 end:0x0205929c
 
@@ -7716,11 +7716,11 @@ src/main/func_02059428.c:
     complete
     .text       start:0x02059428 end:0x02059454
 
-src/main/func_02059454.c:
+src/main/UnitActorManager_SetAnimationPaused.c:
     complete
     .text       start:0x02059454 end:0x02059484
 
-src/main/func_02059484.c:
+src/main/UnitActorManager_SetAnimationGroupPaused.c:
     complete
     .text       start:0x02059484 end:0x020594dc
 
@@ -7728,7 +7728,7 @@ src/main/func_02059544.c:
     complete
     .text       start:0x02059544 end:0x02059578
 
-src/main/func_0205ebac.c:
+src/main/UnitActor_GetSourcePalette.c:
     complete
     .text       start:0x0205ebac end:0x0205ebfc
 
@@ -7736,7 +7736,7 @@ src/main/func_02061300.c:
     complete
     .text       start:0x02061300 end:0x02061370
 
-src/main/func_02059578.c:
+src/main/UnitActorManager_SetAnimationLooping.c:
     complete
     .text       start:0x02059578 end:0x020595a8
 
@@ -7752,7 +7752,7 @@ src/main/func_020597e8.c:
     complete
     .text       start:0x020597e8 end:0x02059a0c
 
-src/main/func_0205ec1c.c:
+src/main/UnitActor_ArePaletteUpdatesEnabled.c:
     complete
     .text       start:0x0205ec1c end:0x0205ec30
 
@@ -7776,7 +7776,7 @@ src/main/func_02061488.c:
     complete
     .text       start:0x02061488 end:0x02061540
 
-src/main/func_0205eca8.c:
+src/main/UnitActor_BindPaletteOverride.c:
     complete
     .text       start:0x0205eca8 end:0x0205ece8
 
@@ -7832,7 +7832,7 @@ src/main/func_0205c2d0.c:
     complete
     .text       start:0x0205c2d0 end:0x0205c2f4
 
-src/main/func_0205ee10.c:
+src/main/UnitActor_PreparePaletteBuffer.c:
     complete
     .text       start:0x0205ee10 end:0x0205eef0
 
@@ -7844,7 +7844,7 @@ src/main/func_0205c2f4.c:
     complete
     .text       start:0x0205c2f4 end:0x0205c400
 
-src/main/func_0205eef0.c:
+src/main/UnitActor_PollPaletteReady.c:
     complete
     .text       start:0x0205eef0 end:0x0205ef2c
 
@@ -7972,7 +7972,7 @@ src/main/func_02063674.c:
     complete
     .text       start:0x02063674 end:0x020636dc
 
-src/main/func_02063ddc.c:
+src/main/UnitActor_FindFreeCommand.c:
     complete
     .text       start:0x02063ddc end:0x02063e1c
 
@@ -8028,7 +8028,7 @@ src/main/UnitActor_EnqueueCommand.c:
     complete
     .text       start:0x02064358 end:0x02064388
 
-src/main/func_02064388.c:
+src/main/UnitActor_PrependCommand.c:
     complete
     .text       start:0x02064388 end:0x020643b8
 
@@ -8068,7 +8068,7 @@ src/main/func_02065fb4.c:
     complete
     .text       start:0x02065fb4 end:0x02065fcc
 
-src/main/func_020595a8.c:
+src/main/UnitActorManager_SetAnimationGroupLooping.c:
     complete
     .text       start:0x020595a8 end:0x02059618
 
@@ -8304,7 +8304,7 @@ src/main/func_02068b60.c:
     complete
     .text       start:0x02068b60 end:0x02068bb0
 
-src/main/func_0205a66c.c:
+src/main/UnitActor_BlendPalette.c:
     complete
     .text       start:0x0205a66c end:0x0205a7ac
 
@@ -8468,7 +8468,7 @@ src/main/func_02067370.c:
     complete
     .text       start:0x02067370 end:0x020675f0
 
-src/main/func_02064524.c:
+src/main/UnitActor_ProcessCommandQueue.c:
     complete
     .text       start:0x02064524 end:0x02064a48
 
@@ -8880,7 +8880,7 @@ src/main/func_0206d7b8.c:
     complete
     .text       start:0x0206d7b8 end:0x0206d7fc
 
-src/main/func_0206d7fc.c:
+src/main/UnitActor_GetAlphaByUnit.c:
     complete
     .text       start:0x0206d7fc end:0x0206d828
 
@@ -8904,7 +8904,7 @@ src/main/func_0206e1b8.c:
     complete
     .text       start:0x0206e1b8 end:0x0206e20c
 
-src/main/func_0206d88c.c:
+src/main/UnitActor_GetColorByUnit.c:
     complete
     .text       start:0x0206d88c end:0x0206d8c0
 
@@ -8912,7 +8912,7 @@ src/main/func_0206e20c.c:
     complete
     .text       start:0x0206e20c end:0x0206e248
 
-src/main/func_0206d8c0.c:
+src/main/UnitActor_SetColorByUnit.c:
     complete
     .text       start:0x0206d8c0 end:0x0206d8f4
 
@@ -8940,7 +8940,7 @@ src/main/func_0206da64.c:
     complete
     .text       start:0x0206da64 end:0x0206daa0
 
-src/main/func_0206e248.c:
+src/main/UnitActor_QueueSoundEffectByUnit.c:
     complete
     .text       start:0x0206e248 end:0x0206e294
 
@@ -9072,7 +9072,7 @@ src/main/func_0206e880.c:
     complete
     .text       start:0x0206e880 end:0x0206e8b4
 
-src/main/func_0206e8b4.c:
+src/main/UnitActor_BlendPaletteByUnit.c:
     complete
     .text       start:0x0206e8b4 end:0x0206e8f8
 
@@ -9104,7 +9104,7 @@ src/main/func_0206dcf8.c:
     complete
     .text       start:0x0206dcf8 end:0x0206dd28
 
-src/main/func_0206dd28.c:
+src/main/UnitActor_SetAlphaFactorByUnit.c:
     complete
     .text       start:0x0206dd28 end:0x0206dd60
 
@@ -9284,11 +9284,11 @@ src/main/func_0206dc98.c:
     complete
     .text       start:0x0206dc98 end:0x0206dcc8
 
-src/main/func_0206de14.c:
+src/main/Direction_WrapCycleIndex.c:
     complete
     .text       start:0x0206de14 end:0x0206de38
 
-src/main/func_0206de38.c:
+src/main/Direction_FindCycleIndex.c:
     complete
     .text       start:0x0206de38 end:0x0206deac
 
@@ -12060,7 +12060,7 @@ src/main/func_0209a6e4.c:
     complete
     .text       start:0x0209a6e4 end:0x0209a774
 
-src/main/func_02094a18.c:
+src/main/EventScript_QueueUnitAnimation.c:
     complete
     .text       start:0x02094a18 end:0x02094ab8
 
@@ -12072,11 +12072,11 @@ src/main/func_02094b34.c:
     complete
     .text       start:0x02094b34 end:0x02094bec
 
-src/main/func_02094bec.c:
+src/main/EventScript_SetUnitOpacityEnabled.c:
     complete
     .text       start:0x02094bec end:0x02094ca0
 
-src/main/func_02094ca0.c:
+src/main/EventScript_SetAllUnitOpacityEnabled.c:
     complete
     .text       start:0x02094ca0 end:0x02094d6c
 
@@ -12088,11 +12088,11 @@ src/main/func_020928bc.c:
     complete
     .text       start:0x020928bc end:0x02092c9c
 
-src/main/func_02094ddc.c:
+src/main/EventScript_SetUnitAppearance.c:
     complete
     .text       start:0x02094ddc end:0x02094e74
 
-src/main/func_02094e74.c:
+src/main/EventScript_GetUnitAppearanceValue.c:
     complete
     .text       start:0x02094e74 end:0x02094eb4
 
@@ -12140,7 +12140,7 @@ src/main/func_02096098.c:
     complete
     .text       start:0x02096098 end:0x02096210
 
-src/main/func_0209aae8.c:
+src/main/EventScript_CreateUnitAppearanceTask.c:
     complete
     .text       start:0x0209aae8 end:0x0209ab40
 
@@ -12156,7 +12156,7 @@ src/main/func_02096210.c:
     complete
     .text       start:0x02096210 end:0x020963e8
 
-src/main/func_0209ab40.c:
+src/main/EventScript_UpdateUnitAppearanceTask.c:
     complete
     .text       start:0x0209ab40 end:0x0209ac04
 
@@ -13120,7 +13120,7 @@ src/main/EventScript_OpBranchOnSaveFlag.c:
     complete
     .text       start:0x0209dfb0 end:0x0209e024
 
-src/main/func_0209df3c.c:
+src/main/EventScript_OpSetUnitAppearance.c:
     complete
     .text       start:0x0209df3c end:0x0209dfb0
 
@@ -13140,7 +13140,7 @@ src/main/func_020a1670.c:
     complete
     .text       start:0x020a1670 end:0x020a169c
 
-src/main/func_0209dee4.c:
+src/main/EventScript_OpSetUnitOpacityEnabled.c:
     complete
     .text       start:0x0209dee4 end:0x0209df3c
 
@@ -21746,11 +21746,11 @@ src/main/CARDi_SetCardDma.c:
     complete
     .text       start:0x0200fe50 end:0x0200fea4
 
-src/main/func_0200f918.c:
+src/main/CARDi_RequestStreamCommandCore.c:
     complete
     .text       start:0x0200f918 end:0x0200faf0
 
-src/main/func_0200f20c.c:
+src/main/RTC_GetDayOfWeek.c:
     complete
     .text       start:0x0200f20c end:0x0200f2c8
 
@@ -21802,7 +21802,7 @@ src/main/func_02076638.c:
     complete
     .text       start:0x02076638 end:0x020766b0
 
-src/main/func_02048978.c:
+src/main/Palette_Desaturate.c:
     complete
     .text       start:0x02048978 end:0x020489bc
 
@@ -22070,11 +22070,11 @@ src/main/func_020bf890.c:
     complete
     .text       start:0x020bf890 end:0x020c0064
 
-src/main/func_0209e108.c:
+src/main/EventScript_OpPlayUnitAnimationWithLayerPalettes.c:
     complete
     .text       start:0x0209e108 end:0x0209e188
 
-src/main/func_0209d8d8.c:
+src/main/EventScript_OpPlayUnitAnimation.c:
     complete
     .text       start:0x0209d8d8 end:0x0209d954
 
@@ -22278,7 +22278,7 @@ src/main/func_02081f24.c:
     complete
     .text       start:0x02081f24 end:0x02082154
 
-src/main/func_0200d748.c:
+src/main/TPi_TpCallback.c:
     complete
     .text       start:0x0200d748 end:0x0200d9c8
 
@@ -22398,7 +22398,7 @@ src/main/func_020a51d4.c:
     complete
     .text       start:0x020a51d4 end:0x020a5268
 
-src/main/func_0205deb0.c:
+src/main/UnitActor_ResetPaletteBuffer.c:
     complete
     .text       start:0x0205deb0 end:0x0205def4
 
@@ -22494,7 +22494,7 @@ src/main/EventScript_FindThreadSlot.c:
     complete
     .text       start:0x0209137c end:0x020913e0
 
-src/main/func_0209fa44.c:
+src/main/EventScript_OpQueueUnitAnimation.c:
     complete
     .text       start:0x0209fa44 end:0x0209faa4
 
@@ -22638,7 +22638,7 @@ src/main/OS_GetInitArenaHi.c:
     complete
     .text       start:0x02007dd4 end:0x02007eb8
 
-src/main/func_0200dad4.c:
+src/main/TP_SetCalibrateParam.c:
     complete
     .text       start:0x0200dad4 end:0x0200dbfc
 
@@ -22654,7 +22654,7 @@ src/main/func_020238c0.c:
     complete
     .text       start:0x020238c0 end:0x02023938
 
-src/main/func_0200e170.c:
+src/main/PMi_CommonCallback.c:
     complete
     .text       start:0x0200e170 end:0x0200e238
 
@@ -22726,7 +22726,7 @@ src/main/CARDi_TryReadCardDma.c:
     complete
     .text       start:0x0200ff74 end:0x02010100
 
-src/main/func_0200e32c.c:
+src/main/PMi_ReadRegisterAsync.c:
     complete
     .text       start:0x0200e32c end:0x0200e398
 
@@ -23546,7 +23546,7 @@ src/main/func_02051d68.c:
     complete
     .text       start:0x02051d68 end:0x020525e8
 
-src/main/func_0200dce0.c:
+src/main/TP_CalcCalibrateParam.c:
     complete
     .text       start:0x0200dce0 end:0x0200decc
 
@@ -24089,7 +24089,7 @@ src/main/func_020c4364.c:
     complete
     .text       start:0x020c4364 end:0x020c4914
 
-src/main/func_020486b0.c:
+src/main/Palette_AddTint.c:
     complete
     .text       start:0x020486b0 end:0x020487c4
 
@@ -24771,15 +24771,15 @@ src/main/func_0200d44c.s:
     complete
     .text       start:0x0200d44c end:0x0200d6cc
 
-src/main/func_0200d6cc.s:
+src/main/CP_SaveContext.s:
     complete
     .text       start:0x0200d6cc end:0x0200d70c
 
-src/main/func_0200d70c.s:
+src/main/CPi_RestoreContext.s:
     complete
     .text       start:0x0200d70c end:0x0200d748
 
-src/main/func_0200f1ac.s:
+src/main/RtcWaitBusy.s:
     complete
     .text       start:0x0200f1ac end:0x0200f1c4
 

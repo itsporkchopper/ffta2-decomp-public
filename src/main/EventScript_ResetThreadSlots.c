@@ -1,5 +1,5 @@
 #include "types.h"
-typedef struct { s32 f0; s32 s[12]; } G;
+typedef struct { s32 primaryTask; s32 threadTasks[12]; } G;
 extern G *gEventScriptManagerControl;
 void EventScript_ResetThreadSlots(void)
 {
@@ -8,7 +8,7 @@ void EventScript_ResetThreadSlots(void)
     i = 0;
     goto cond;
 body:
-    gEventScriptManagerControl->s[i] = -1;
+    gEventScriptManagerControl->threadTasks[i] = -1;
     i++;
 cond:
     if (i < 12) goto body;

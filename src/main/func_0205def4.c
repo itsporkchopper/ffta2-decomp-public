@@ -2,8 +2,8 @@
 #pragma opt_propagation off
 
 extern void func_02048528(u32 a, u32 b, u32 c, u32 d);
-extern void func_0205eca8(void *o);
-extern void func_0205deb0(void *o, u32 b, u32 x);
+extern void UnitActor_BindPaletteOverride(void *o);
+extern void UnitActor_ResetPaletteBuffer(void *o, u32 b, u32 x);
 extern void func_0205ba54(void *o);
 extern void func_020489bc(u32 a, u32 b, u32 c, u32 d);
 extern void func_020489dc(u32 a, u32 b, u32 c, u32 d);
@@ -35,7 +35,7 @@ void func_0205def4(O *o, u32 x)
         t = (u16)((s32)o->ec >> 1);
         if (t != 0) {
             func_02048528(a, b, t, 0x7fff);
-            func_0205eca8(o);
+            UnitActor_BindPaletteOverride(o);
             o->da &= ~0x200;
         }
     } else if (!(o->da & 0x200)) {
@@ -45,7 +45,7 @@ void func_0205def4(O *o, u32 x)
         switch (d) {
         case 1:
             if (t == 0) break;
-            func_0205deb0(o, b, x);
+            UnitActor_ResetPaletteBuffer(o, b, x);
             func_0205ba54(o);
             o->da |= 0x200;
             break;

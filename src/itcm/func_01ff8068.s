@@ -2,8 +2,8 @@
     .text
     .extern gOsThreadInfo
     .extern data_027e0060
-    .extern func_0200d6cc
-    .extern func_0200d70c
+    .extern CP_SaveContext
+    .extern CPi_RestoreContext
     .global func_01ff8068
     .type func_01ff8068, @function
     .arm
@@ -118,7 +118,7 @@ func_01ff8068:
 .L_01ff81d8:
     .word gOsThreadInfo
 .L_01ff81dc:
-    .word func_0200d6cc
+    .word CP_SaveContext
 .L_01ff81e0:
-    .word func_0200d70c
+    .word CPi_RestoreContext
     .size func_01ff8068, .-func_01ff8068

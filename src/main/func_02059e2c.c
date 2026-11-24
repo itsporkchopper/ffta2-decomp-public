@@ -16,7 +16,7 @@ extern s32 func_02059dd0(s32 ang, V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void func_0204304c(F4 *out, F4 *p, s32 n, float t);
 extern void Mem_Free(void *o);
-extern BOOL func_0205a4c4(void *o);
+extern BOOL UnitActor_IsWaitingForTask(void *o);
 extern void *List_Remove(void *a, void *b);
 
 typedef struct {
@@ -155,7 +155,7 @@ void func_02059e2c(Ctx *c)
     o = s->obj;
     Mem_Free(s);
     for (;;) {
-        if (func_0205a4c4(o) != 0) break;
+        if (UnitActor_IsWaitingForTask(o) != 0) break;
         c->yield(1);
     }
     o->fc4->f12 = 0;

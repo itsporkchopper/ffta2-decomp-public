@@ -6,7 +6,7 @@ extern u8 *AbilityData_GetRecord(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
 extern u8 Unit_GetDirection(u32 a);
-extern void func_02059280(u8 *a);
+extern void UnitActor_GetAnimationId(u8 *a);
 extern u8 func_020a0788(void);
 extern void func_02047dd8(void *a, u32 b);
 extern u32 func_0206558c(u32 a);
@@ -76,7 +76,7 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     MI_CpuFill8(&xx, 0, 0x10);
     p = (P *)UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);
     dir0 = Unit_GetDirection(c);
-    func_02059280((u8 *)p);
+    UnitActor_GetAnimationId((u8 *)p);
     tk = func_020a0788();
     func_02047dd8(&xx, *(u32 *)(b + 0xc000 + 0x90c));
     if (func_0206558c(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;

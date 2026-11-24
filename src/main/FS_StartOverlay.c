@@ -16,8 +16,8 @@ typedef struct O {
 
 extern T data_0211e8d4[];
 extern u8 data_0211e8d0[];
-extern u32 func_0200c820(O *);
-extern BOOL func_0200cb24(T *, u8 *, u32);
+extern u32 FSi_GetOverlayBinarySize(O *);
+extern BOOL FSi_CompareDigest(T *, u8 *, u32);
 extern void MI_CpuFill8(u8 *, u32, u32);
 extern void OS_Terminate(void);
 extern void func_02000970(u8 *);
@@ -25,7 +25,7 @@ extern void DC_FlushRange(u8 *, u32);
 
 void FS_StartOverlay(O *o)
 {
-    u32 n = func_0200c820(o);
+    u32 n = FSi_GetOverlayBinarySize(o);
     void (**p)(void);
     void (**e)(void);
 
@@ -33,7 +33,7 @@ void FS_StartOverlay(O *o)
         BOOL ok = 0;
         if (o->hi & 2) {
             if (o->f0 < (T *)(data_0211e8d0 + 4) - data_0211e8d4) {
-                ok = func_0200cb24(&data_0211e8d4[o->f0], o->f4, n);
+                ok = FSi_CompareDigest(&data_0211e8d4[o->f0], o->f4, n);
             }
         }
         if (!ok) {

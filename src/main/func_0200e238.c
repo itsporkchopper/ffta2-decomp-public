@@ -7,13 +7,13 @@ typedef struct {
 } T;
 
 extern T gPowerManagementState;
-extern s32 func_0200e008(void);
+extern s32 PMi_Lock(void);
 extern void PMi_SendPxiData(u32);
 extern void func_0200e86c(u32, u32, u32, u32);
 
 u32 func_0200e238(u32 a, u32 b)
 {
-    if (func_0200e008() == 0) {
+    if (PMi_Lock() == 0) {
         return 1;
     }
     gPowerManagementState.f4 = 0;

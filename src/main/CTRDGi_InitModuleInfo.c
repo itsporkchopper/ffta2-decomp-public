@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u32 f0; } data_021213a0;
 extern u16 data_0212138c[];
-extern u8 data_021213c0[];
+extern u8 gCtrdgHeaderBuffer[];
 extern u8 data_021213c4[];
 extern vu16 abs_04000300;
 extern u32 OS_SetIrqMask(u32);
@@ -43,14 +43,14 @@ void CTRDGi_InitModuleInfo(void) {
     x = (EXMEM & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(s1);
     EXMEM &= ~0x8000;
-    DC_InvalidateRange((void *)((u32)data_021213c0 + 0x80), 0x40);
-    MI_DmaCopy16(1, 0x8000080, (void *)((u32)data_021213c0 + 0x80), 0x40);
+    DC_InvalidateRange((void *)((u32)gCtrdgHeaderBuffer + 0x80), 0x40);
+    MI_DmaCopy16(1, 0x8000080, (void *)((u32)gCtrdgHeaderBuffer + 0x80), 0x40);
     EXMEM = (EXMEM & ~0x8000) | (x << 15);
     CTRDGi_RestoreAccessCycle(s1);
     CTRDGi_UnlockByProcessor(data_0212138c[1], s2);
     if (*(u8 *)0x27fff9b != 0 || *(u8 *)0x27fff9a == 0) {
         s32 i;
-        u8 *r = data_021213c0;
+        u8 *r = gCtrdgHeaderBuffer;
         x = 0x27ffc30;
         *(u16 *)x = *(u16 *)(r + 0xbe);
         i = 0;
@@ -67,7 +67,7 @@ c2:
     }
     MIi_CpuCopy32(0xffff0020, data_021213c4, 0x9c);
     DC_FlushAll();
-    CTRDGi_SendtoPxi((((u32)data_021213c0 - 0x2000000) >> 5 << 6) | 1);
+    CTRDGi_SendtoPxi((((u32)gCtrdgHeaderBuffer - 0x2000000) >> 5 << 6) | 1);
     goto cond;
 body:
     WaitByLoop(1);

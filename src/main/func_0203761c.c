@@ -106,7 +106,7 @@ extern void Map_SetLayerColor(s32 a, s32 b);
 extern void Map_SetLayerColorIntensity(s32 a, s32 b);
 extern void Map_SetLayerColorMode(s32 a, s32 b);
 extern void func_0208ffa4(s32 a, s32 b);
-extern u16 func_0205e994(void *);
+extern u16 UnitActor_GetColor(void *);
 extern void *Mem_AllocByCategory(u32, u32);
 extern u32 func_020a2804(u32 id);
 extern u16 func_0208fe34(s32 a);
@@ -350,7 +350,7 @@ c21a:
             goto c21b;
 b21b:
             {
-                u16 c = func_0205e994(nd);
+                u16 c = UnitActor_GetColor(nd);
                 s32 cr = c & 0x1f;
                 s32 cg = ((c & 0x3e0) >> 5) & 0xff;
                 s32 cb = ((c & 0x7c00) >> 10) & 0xff;

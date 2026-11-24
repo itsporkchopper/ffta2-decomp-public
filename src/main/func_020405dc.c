@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern u32 SpriteAnim_GetPaletteData(void *a, u8 *b, u32 *out);
-extern void func_020486b0(void *a, u32 out, u32 c, u32 d, u32 n);
-extern void func_0203dc10(u8 *b);
+extern void Palette_AddTint(void *a, u32 out, u32 c, u32 d, u32 n);
+extern void SpriteAnim_InvalidatePaletteUploads(u8 *b);
 
 void func_020405dc(void *a, u8 *b, u32 c, u32 d)
 {
@@ -12,6 +12,6 @@ void func_020405dc(void *a, u8 *b, u32 c, u32 d)
     if (n == 0 || (q = *(void **)(b + 0x14c)) == 0) {
         return;
     }
-    func_020486b0(q, out, c, d, n);
-    func_0203dc10(b);
+    Palette_AddTint(q, out, c, d, n);
+    SpriteAnim_InvalidatePaletteUploads(b);
 }

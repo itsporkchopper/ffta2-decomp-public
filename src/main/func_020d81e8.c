@@ -3,7 +3,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 extern const char data_0211dc80[];
-extern s32 func_02059280(void *);
+extern s32 UnitActor_GetAnimationId(void *);
 extern s32 func_0205f014(void *, void *, s32, s32, s32, s32, s32);
 typedef struct { void (*f[4])(s32); } V;
 typedef struct { V *v; } W;
@@ -20,7 +20,7 @@ s32 func_020d81e8(S *s)
     p = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     for (;;) {
         g = Battle_GetContext();
-        q = func_02059280(p);
+        q = UnitActor_GetAnimationId(p);
         if (func_0205f014(g + 0x1b8 + 0x9c00, p, q, (u8)b, 0, 0, 0) != 0) break;
         w->v->f[3](1);
     }

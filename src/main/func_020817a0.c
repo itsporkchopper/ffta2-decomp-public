@@ -20,7 +20,7 @@ extern void func_0206ddd4(s32, s32, s32);
 extern s32 Battle_GetCameraMoveState(void);
 extern void func_0208158c(void *, s32, s32, void *);
 extern s32 func_0206d828(void *);
-extern s32 func_0206d7fc(void *);
+extern s32 UnitActor_GetAlphaByUnit(void *);
 extern void UnitActor_QueueFadeByUnit(void *, s32, s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 func_02103248(void *);
@@ -79,7 +79,7 @@ c1:
         Q *q = UnitActor_FindByUnit((s32)s->f9db8, n->f10);
         if (q != 0) {
             q->f4 |= 1;
-            if (func_0206d828(n->f10) != 0 && func_0206d7fc(n->f10) != 0) {
+            if (func_0206d828(n->f10) != 0 && UnitActor_GetAlphaByUnit(n->f10) != 0) {
                 UnitActor_QueueFadeByUnit(n->f10, 0x10, 1);
                 goto c2;
 b2:

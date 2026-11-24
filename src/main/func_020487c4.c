@@ -1,6 +1,6 @@
 #include "types.h"
 extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
-extern void func_0204856c(s32 *o0, s32 *o1, s32 *o2, s32 f0, s32 f1, s32 f2, s32 t0, s32 t1, s32 t2, s32 t);
+extern void Color_BlendFx32Channels(s32 *o0, s32 *o1, s32 *o2, s32 f0, s32 f1, s32 f2, s32 t0, s32 t1, s32 t2, s32 t);
 extern s32 FX_Div(s32 a, s32 b);
 extern u32 func_02048134(u32 c);
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
@@ -37,7 +37,7 @@ body:
     } else if (d > 0x1f000) {
         d = 0x1f000;
     }
-    func_0204856c(&r, &g, &b, r, g, b, a, c, d, tt);
+    Color_BlendFx32Channels(&r, &g, &b, r, g, b, a, c, d, tt);
     dst[i] = (r >> 12) | ((g >> 12) << 5) | ((b >> 12) << 10);
     i++;
 cond:

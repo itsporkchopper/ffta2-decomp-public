@@ -1,37 +1,37 @@
 #include "types.h"
-typedef struct { s16 a, b, c, d; u32 f8; u32 fc; u16 h10; u16 h12; } M;
+typedef struct { s16 startX, startY, endX, endY; u32 f8; u32 interpolationMode; u16 stepCount; u16 elapsedSteps; } M;
 extern s16 data_02114774[];
 extern s32 _s32_div_f(s32, s32);
 extern void LineStepper_Step(void *);
-BOOL MapView_UpdateMove(M *m, s16 *ox, s16 *oy)
+BOOL MapView_UpdateMove(M *move, s16 *viewXOut, s16 *viewYOut)
 {
-    s32 t, dx, dy, x, px, py;
-    if (m->h10 == 0) return 1;
-    if (m->h12 == m->h10) {
-        *ox = m->c;
-        *oy = m->d;
+    s32 t, dx, dy, startX, weightedDeltaX, weightedDeltaY;
+    if (move->stepCount == 0) return 1;
+    if (move->elapsedSteps == move->stepCount) {
+        *viewXOut = move->endX;
+        *viewYOut = move->endY;
         return 1;
     }
-    m->h12 = m->h12 + 1;
-    if (m->fc == 0) {
-        x = m->a;
-        dx = m->c - x;
-        dy = m->d - m->b;
-        t = (u16)_s32_div_f(m->h12 << 14, m->h10);
+    move->elapsedSteps = move->elapsedSteps + 1;
+    if (move->interpolationMode == 0) {
+        startX = move->startX;
+        dx = move->endX - startX;
+        dy = move->endY - move->startY;
+        t = (u16)_s32_div_f(move->elapsedSteps << 14, move->stepCount);
         t = data_02114774[(t >> 4) * 2];
-        px = dx * t;
-        py = dy * t;
-        *ox = x + (px / 4096);
-        *oy = (py / 4096) + m->b;
+        weightedDeltaX = dx * t;
+        weightedDeltaY = dy * t;
+        *viewXOut = startX + (weightedDeltaX / 4096);
+        *viewYOut = (weightedDeltaY / 4096) + move->startY;
     } else {
-        LineStepper_Step((u8 *)m + 0x14);
-        LineStepper_Step((u8 *)m + 0x2a);
-        *ox = *(s16 *)((u8 *)m + 0x14);
-        *oy = *(s16 *)((u8 *)m + 0x2a);
+        LineStepper_Step((u8 *)move + 0x14);
+        LineStepper_Step((u8 *)move + 0x2a);
+        *viewXOut = *(s16 *)((u8 *)move + 0x14);
+        *viewYOut = *(s16 *)((u8 *)move + 0x2a);
     }
-    if (m->h12 != m->h10) return 0;
-    m->h10 = 0;
-    *ox = m->c;
-    *oy = m->d;
+    if (move->elapsedSteps != move->stepCount) return 0;
+    move->stepCount = 0;
+    *viewXOut = move->endX;
+    *viewYOut = move->endY;
     return 1;
 }

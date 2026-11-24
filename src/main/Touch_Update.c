@@ -2,9 +2,9 @@
 
 typedef struct { u16 h0, h2, h4, h6, h8, ha, hc, he; u8 b10, b11, b12, b13; u16 h14; s16 h16; } D;
 extern D gTouch;
-extern void func_0200dbfc(void);
-extern s32 func_0200dc90(void *);
-extern void func_0200decc(void *, void *);
+extern void TP_RequestSamplingAsync(void);
+extern s32 TP_WaitRawResult(void *);
+extern void TP_GetCalibratedPoint(void *, void *);
 
 void Touch_Update(void)
 {
@@ -13,9 +13,9 @@ void Touch_Update(void)
     if (d->b10 == 0) return;
     d->h14 = 0;
     do {
-        func_0200dbfc();
-    } while (func_0200dc90(s) != 0);
-    func_0200decc(d, s);
+        TP_RequestSamplingAsync();
+    } while (TP_WaitRawResult(s) != 0);
+    TP_GetCalibratedPoint(d, s);
     if (s[2] == 1 && s[3] == 0) {
         if (d->h0 > 0x100 || d->h2 > 0xc0) return;
         if (d->b13 != 0) return;

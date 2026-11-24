@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u8 pad10[8]; u32 f18; } D;
 extern D data_021213a0;
-extern u8 data_02121480[];
+extern u8 gCtrdgTaskThreadWork[];
 extern void CTRDGi_InitCommon(void);
 extern void PXI_Init(void);
 extern s32 PXI_IsCallbackReady(u32, u32);
@@ -25,7 +25,7 @@ void CTRDG_Init(void) {
     PXI_SetFifoRecvCallback(0xd, 0);
     PXI_SetFifoRecvCallback(0xd, (void *)CTRDGi_PulledOutCallback);
     data_021213a0.f18 = 0;
-    CTRDGi_InitTaskThread(data_02121480);
+    CTRDGi_InitTaskThread(gCtrdgTaskThreadWork);
     PXI_SetFifoRecvCallback(0x11, (void *)CTRDGi_CallbackForSetPhi);
     CTRDG_Enable(0);
 }

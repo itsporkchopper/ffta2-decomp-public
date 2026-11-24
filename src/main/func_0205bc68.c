@@ -37,7 +37,7 @@ extern u8 UnitActor_GetDirection(O *);
 extern void func_02063fd0(O *, s32);
 extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
 extern void func_02064420(void *, O *, s32);
-extern void func_0205ee10(void *, O *);
+extern void UnitActor_PreparePaletteBuffer(void *, O *);
 extern s32 func_0205ba88(void *, O *, s32);
 
 #pragma opt_lifetimes off
@@ -86,7 +86,7 @@ w1:
     }
     func_02064420(x->f0, x->f4, 2);
 w2:
-    func_0205ee10(x->f0, x->f4);
+    UnitActor_PreparePaletteBuffer(x->f0, x->f4);
     if ((x->f4->ff4 & 0x40) == 0) {
         self->fc(1);
         goto w2;

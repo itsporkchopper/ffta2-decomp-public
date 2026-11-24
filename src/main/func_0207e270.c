@@ -30,7 +30,7 @@ extern s32 Array_ContainsS16(void *a, u32 b, u32 c);
 extern Vv *func_0207c150(u32 a, u8 *b);
 extern void Sound_PlayBattleEffect(u32 v);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
-extern s32 func_020591ec(u32 a);
+extern s32 UnitActor_IsAnimationFinished(u32 a);
 
 static inline s32 fxr(float *p) {
     float v;
@@ -122,7 +122,7 @@ cond:
                         break;
                     }
                     o->f0c(1);
-                    if (func_020591ec(r8h) != 0) break;
+                    if (UnitActor_IsAnimationFinished(r8h) != 0) break;
                 }
             }
             s->b0 = 0;

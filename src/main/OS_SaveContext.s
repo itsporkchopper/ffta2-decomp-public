@@ -1,6 +1,6 @@
 ; OS_SaveContext: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern func_0200d6cc
+    .extern CP_SaveContext
     .global OS_SaveContext
     .type OS_SaveContext, @function
     .arm
@@ -24,5 +24,5 @@ OS_SaveContext:
     mov r0, #0x0
     bx lr
 .L_020076f8:
-    .word func_0200d6cc
+    .word CP_SaveContext
     .size OS_SaveContext, .-OS_SaveContext

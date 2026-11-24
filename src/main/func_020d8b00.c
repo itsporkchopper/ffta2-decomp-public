@@ -7,8 +7,8 @@ extern void UnitActor_QueueAnimationByUnit(s32, u32, u32, u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 extern s32 func_0205911c(s16 *, void *, s32);
 extern void func_02059248(void *, s32, s32);
-extern s32 func_020591ec(void *);
-extern void func_02059454(void *, void *, s32);
+extern s32 UnitActor_IsAnimationFinished(void *);
+extern void UnitActorManager_SetAnimationPaused(void *, void *, s32);
 typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; } W;
 typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
 s32 func_020d8b00(S *s)
@@ -53,7 +53,7 @@ inext:
 icond:
     if (i < 4) goto ibody;
     if (e == 0) goto end;
-    if (func_020591ec(o) != 0) goto end;
+    if (UnitActor_IsAnimationFinished(o) != 0) goto end;
     w->vt->f(1);
 test:
     if (e != 0) goto top;
@@ -66,6 +66,6 @@ fbody:
     i++;
 fcond:
     if (i < 4) goto fbody;
-    func_02059454(Battle_GetContext() + 0x1b8 + 0x9c00, o, 1);
+    UnitActorManager_SetAnimationPaused(Battle_GetContext() + 0x1b8 + 0x9c00, o, 1);
     return 2;
 }

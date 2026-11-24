@@ -8,20 +8,20 @@ typedef struct {
 } T;
 
 extern T gPowerManagementState;
-extern void func_0200ea24(u32);
+extern void PMi_ExecuteList(u32);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern u32 OS_DisableIrqMask(u32);
 extern void OS_SetIrqMask(u32);
 extern s32 CTRDG_IsExisting(void);
 extern u32 func_0200e960(void);
-extern void func_0200e5b4(u32 *, u32 *);
-extern void func_0200e4b8(u32, u32);
+extern void PM_GetBackLight(u32 *, u32 *);
+extern void PM_SetBackLight(u32, u32);
 extern s32 func_0200e238(u32, u32);
 extern void OS_Halt(void);
 extern void func_0200e86c(u32, u32, u32, u32);
-extern void func_0200e414(u32);
-extern void func_0200e58c(void);
+extern void PMi_SetLED(u32);
+extern void PM_ForceToPowerOff(void);
 extern void OS_SpinWait(u32);
 
 
@@ -49,7 +49,7 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
     c = pc;
     flag = 0;
     d0 = 0;
-    func_0200ea24(gPowerManagementState.fc);
+    PMi_ExecuteList(gPowerManagementState.fc);
     ime = *(vu16 *)0x4000208;
     *(vu16 *)0x4000208 = 0;
     l.s0 = OS_DisableInterrupts();
@@ -71,8 +71,8 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
     t0 = *(u32 *)0x4000000;
     t1 = *(u32 *)0x4001000;
     l.sv = func_0200e960();
-    func_0200e5b4(&l.x, &l.y);
-    func_0200e4b8(2, 0);
+    PM_GetBackLight(&l.x, &l.y);
+    PM_SetBackLight(2, 0);
     l.w = *(vu32 *)0x27ffc3c;
     do {
         n = *(vu32 *)0x27ffc3c;
@@ -100,7 +100,7 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
         if (l.sv == 1) {
             func_0200e86c(1, 1, 1, 1);
         } else {
-            func_0200e414(1);
+            PMi_SetLED(1);
         }
         *(u32 *)0x4000000 = t0;
         *(u32 *)0x4001000 = t1;
@@ -112,7 +112,7 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
     *(vu16 *)0x4000208;
     *(vu16 *)0x4000208 = ime;
     if (flag != 0) {
-        func_0200e58c();
+        PM_ForceToPowerOff();
     }
-    func_0200ea24(gPowerManagementState.f14);
+    PMi_ExecuteList(gPowerManagementState.f14);
 }

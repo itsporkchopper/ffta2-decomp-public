@@ -1,5 +1,5 @@
 #include "types.h"
-void MapView_CancelMove(u8 *o)
+void MapView_CancelMove(u8 *move)
 {
-    *(u16 *)(o + 0x10) = 0;
+    *(u16 *)(move + 0x10) = 0;
 }

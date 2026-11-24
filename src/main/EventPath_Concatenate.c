@@ -8,74 +8,74 @@ extern void MI_CpuCopy8();
 extern void MI_CpuFill8();
 extern s32 EventPath_GetNodeCount();
 extern void func_020915b8();
-typedef struct { u8 a, b, c, d; } E;
-typedef struct { u8 f0, f1; E b2[16]; E b1[16]; } L;
-void EventPath_Concatenate(u32 a, u32 b, u32 c)
+typedef struct { u8 a, endMarker, tileX, tileY; } E;
+typedef struct { u8 firstEndpointIndex, secondEndpointIndex; E secondPathCopy[16]; E firstPathCopy[16]; } L;
+void EventPath_Concatenate(u32 destinationIndex, u32 firstSourceIndex, u32 secondSourceIndex)
 {
-    L l;
-    E *s;
-    E *t;
-    E *p;
-    E *q1;
-    E *q2;
-    E *d1;
-    E *s1;
-    E *s2;
-    E *d2;
-    E *s3;
-    E *d3;
-    s32 n;
-    s32 e1;
-    s32 e2;
+    L joinData;
+    E *firstPath;
+    E *secondPath;
+    E *destination;
+    E *firstCopy;
+    E *secondCopy;
+    E *firstOutPoint;
+    E *firstInPoint;
+    E *secondInPoint;
+    E *secondOutPoint;
+    E *lastPoint;
+    E *terminalPoint;
+    s32 pointCount;
+    s32 firstCount;
+    s32 secondCount;
     s32 i;
-    s = (E *)EventPath_GetBuffer(b);
-    t = (E *)EventPath_GetBuffer(c);
-    EventPath_FindSharedEndpoint(&l, s, t);
-    MI_CpuCopy8(s, l.b1, 0x40);
-    MI_CpuCopy8(t, l.b2, 0x40);
-    p = (E *)EventPath_GetBuffer(a);
-    MI_CpuFill8(p, 0, 0x40);
-    e1 = EventPath_GetNodeCount(l.b1);
-    e2 = EventPath_GetNodeCount(l.b2);
-    n = 0;
-    if (l.f0 == 0) {
-        i = e1 - 1;
+    firstPath = (E *)EventPath_GetBuffer(firstSourceIndex);
+    secondPath = (E *)EventPath_GetBuffer(secondSourceIndex);
+    EventPath_FindSharedEndpoint(&joinData, firstPath, secondPath);
+    MI_CpuCopy8(firstPath, joinData.firstPathCopy, 0x40);
+    MI_CpuCopy8(secondPath, joinData.secondPathCopy, 0x40);
+    destination = (E *)EventPath_GetBuffer(destinationIndex);
+    MI_CpuFill8(destination, 0, 0x40);
+    firstCount = EventPath_GetNodeCount(joinData.firstPathCopy);
+    secondCount = EventPath_GetNodeCount(joinData.secondPathCopy);
+    pointCount = 0;
+    if (joinData.firstEndpointIndex == 0) {
+        i = firstCount - 1;
         goto c1;
     b1:
-        q1 = l.b1;
-        s1 = &q1[i];
-        d1 = &p[n];
-        n++;
-        d1->c = s1->c;
-        d1->d = s1->d;
+        firstCopy = joinData.firstPathCopy;
+        firstInPoint = &firstCopy[i];
+        firstOutPoint = &destination[pointCount];
+        pointCount++;
+        firstOutPoint->tileX = firstInPoint->tileX;
+        firstOutPoint->tileY = firstInPoint->tileY;
         i--;
     c1:
         if (i >= 0) goto b1;
     } else {
-        MI_CpuCopy8(l.b1, &p[n], e1 * 4);
-        n += e1;
+        MI_CpuCopy8(joinData.firstPathCopy, &destination[pointCount], firstCount * 4);
+        pointCount += firstCount;
     }
-    if (l.f1 == 0) {
-        MI_CpuCopy8(&l.b2[1], &p[n], e2 * 4 - 1);
-        n += e2 - 1;
+    if (joinData.secondEndpointIndex == 0) {
+        MI_CpuCopy8(&joinData.secondPathCopy[1], &destination[pointCount], secondCount * 4 - 1);
+        pointCount += secondCount - 1;
     } else {
-        i = e2 - 2;
+        i = secondCount - 2;
         goto c2;
     b2:
-        q2 = l.b2;
-        s2 = &q2[i];
-        d2 = &p[n];
-        n++;
-        d2->c = s2->c;
-        d2->d = s2->d;
+        secondCopy = joinData.secondPathCopy;
+        secondInPoint = &secondCopy[i];
+        secondOutPoint = &destination[pointCount];
+        pointCount++;
+        secondOutPoint->tileX = secondInPoint->tileX;
+        secondOutPoint->tileY = secondInPoint->tileY;
         i--;
     c2:
         if (i >= 0) goto b2;
     }
-    s3 = &p[n - 1];
-    d3 = &p[n];
-    d3->c = s3->c;
-    d3->d = s3->d;
-    d3->b = 0xff;
-    func_020915b8(a);
+    lastPoint = &destination[pointCount - 1];
+    terminalPoint = &destination[pointCount];
+    terminalPoint->tileX = lastPoint->tileX;
+    terminalPoint->tileY = lastPoint->tileY;
+    terminalPoint->endMarker = 0xff;
+    func_020915b8(destinationIndex);
 }

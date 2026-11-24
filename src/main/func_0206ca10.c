@@ -7,7 +7,7 @@ extern s32 Dir_FromDelta(s32, s32);
 
 extern u32 func_02064510(s32, s32);
 extern void UnitActor_QueueAnimationByUnit(s32, u16, s32, u32, s32);
-extern void func_0206e248(s32, s32, s32);
+extern void UnitActor_QueueSoundEffectByUnit(s32, s32, s32);
 void func_0206ca10(s32 a, s32 b, s32 c, s32 d, u16 s0, s32 s1, s32 s2)
 {
     u8 q[4];
@@ -33,5 +33,5 @@ void func_0206ca10(s32 a, s32 b, s32 c, s32 d, u16 s0, s32 s1, s32 s2)
     }
     if (s2 != 0) t = (u8)(t | 2);
     UnitActor_QueueAnimationByUnit(b, s0, d, t, 0);
-    if (s1 != 0) func_0206e248(b, 0x22, 0);
+    if (s1 != 0) UnitActor_QueueSoundEffectByUnit(b, 0x22, 0);
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
-extern void func_0205eca8(void *o);
+extern void UnitActor_BindPaletteOverride(void *o);
 extern void func_0205def4(void *o, u32 a);
 
 typedef struct {
@@ -26,7 +26,7 @@ void func_0205e8b4(O *o, u32 x)
     if (a == 0 || (b = o->e8) == 0) return;
     if (o->d8 != 1) {
         MI_CpuCopy8(b, a, o->ec);
-        func_0205eca8(o);
+        UnitActor_BindPaletteOverride(o);
         return;
     }
     func_0205def4(o, 0x1f);

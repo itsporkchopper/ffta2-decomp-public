@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x144]; u32 f144; } I;
 typedef struct { u8 pad[0x10]; I *p10; } N;
 typedef struct { u8 pad[0x74]; N *f74; u8 pad2[0x62]; u16 fda; } O;
 
-extern u32 func_0205ec1c(O *);
+extern u32 UnitActor_ArePaletteUpdatesEnabled(O *);
 extern u32 UnitActor_GetDirection(O *);
 extern u32 func_02058bd8(void *, O *, u32, u32, u32, u32, u32, u32, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(O *, u32);
@@ -17,7 +17,7 @@ extern void func_0205eb34(O *, u32);
 u32 func_0205902c(void *w, O *o, u32 a, u32 b, u32 c, u32 d)
 {
     u32 t, r;
-    t = func_0205ec1c(o);
+    t = UnitActor_ArePaletteUpdatesEnabled(o);
     r = func_02058bd8(w, o, a, b, 0, c, UnitActor_GetDirection(o), d, t);
     if (r == 0) return r;
     UnitActor_SetPaletteUpdatesEnabled(o, t);

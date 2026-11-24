@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void SpriteAnim_QueueAllTextureUploads(void *p);
-extern void func_0203dc10(void *p);
+extern void SpriteAnim_InvalidatePaletteUploads(void *p);
 
 typedef struct N {
     struct N *next;
@@ -19,7 +19,7 @@ void func_0203dc44(G *g)
     n = g->fa4;
     goto c;
 b:
-    func_0203dc10(n);
+    SpriteAnim_InvalidatePaletteUploads(n);
     n = n->next;
 c:
     if (n != 0) goto b;

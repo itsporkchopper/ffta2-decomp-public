@@ -12,7 +12,7 @@ typedef struct {
 } W;
 
 extern u32 func_020585b4(W *, O *, u32, u32, u32, u32, u32, u32, u32, u32);
-extern void func_02059454(W *, O *, u32);
+extern void UnitActorManager_SetAnimationPaused(W *, O *, u32);
 extern N *func_02058ba4(O *);
 extern u8 *List_FindByKey(u8 *, u8 *);
 extern u8 *List_Remove(u8 *, u8 *);
@@ -40,7 +40,7 @@ u32 func_02058bd8(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u8 p6, u32 p7, u32 p
         }
     }
     if (p4 != 0) return r;
-    if (r != 0) func_02059454(w, o, 0);
+    if (r != 0) UnitActorManager_SetAnimationPaused(w, o, 0);
     if (o->f74 != 0) {
         if (o->f74->p10->f150 == 0) {
             q = func_02058ba4(o);

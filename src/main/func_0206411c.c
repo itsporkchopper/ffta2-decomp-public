@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xda]; u16 f; } O;
 extern u32 UnitActor_GetUnit(O *);
 extern u32 func_020623ec(u32);
 extern u32 func_020624c8(O *);
-extern u32 func_020591cc(O *);
+extern u32 UnitActor_IsAnimationPaused(O *);
 extern void func_02063e1c(O *, u32);
 extern T *UnitActor_EnqueueCommand(u32, O *);
 extern u8 UnitActor_GetDirection(O *);
@@ -17,7 +17,7 @@ void func_0206411c(u32 a, O *o, u32 c, u32 d)
     if (c != 0) {
         u32 r7 = func_020623ec(UnitActor_GetUnit(o));
         if (d == 0 && r7 != func_020624c8(o)) goto other;
-        if (func_020591cc(o) != 0) {
+        if (UnitActor_IsAnimationPaused(o) != 0) {
             func_02063e1c(o, 0);
             return;
         }

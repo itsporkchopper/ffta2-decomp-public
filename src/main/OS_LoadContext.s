@@ -1,6 +1,6 @@
 ; OS_LoadContext: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
-    .extern func_0200d70c
+    .extern CPi_RestoreContext
     .global OS_LoadContext
     .type OS_LoadContext, @function
     .arm
@@ -22,5 +22,5 @@ OS_LoadContext:
     mov r0, r0
     subs pc, lr, #0x4
 .L_0200773c:
-    .word func_0200d70c
+    .word CPi_RestoreContext
     .size OS_LoadContext, .-OS_LoadContext

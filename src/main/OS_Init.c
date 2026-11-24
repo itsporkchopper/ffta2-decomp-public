@@ -14,7 +14,7 @@ extern void OS_InitThread(void);
 extern void OS_InitReset(void);
 extern void CTRDG_Init(void);
 extern void CARD_Init(void);
-extern void func_0200e0cc(void);
+extern void PM_Init(void);
 extern void OSi_WaitVCount0(void);
 
 void OS_Init(void)
@@ -33,6 +33,6 @@ void OS_Init(void)
     OS_InitReset();
     CTRDG_Init();
     CARD_Init();
-    func_0200e0cc();
+    PM_Init();
     OSi_WaitVCount0();
 }

@@ -20,11 +20,11 @@ extern void FS_InitArchive(void *);
 extern void FS_RegisterArchiveName(void *, void *, u32);
 extern void FS_SetArchiveProc(void *, void *, u32);
 extern BOOL FS_LoadArchive(void *, u32, u32, u32, u32, u32, void *, void *);
-extern void func_0200c654(void);
-extern void func_0200c65c(void);
+extern void FSi_WriteDummyCallback(void);
+extern void FSi_RomArchiveProc(void);
 extern void FSi_ReadRomCallback(void);
-extern void func_0200c6c8(void);
-extern void func_0200c6d0(void);
+extern void FSi_ReadDummyCallback(void);
+extern void FSi_EmptyArchiveProc(void);
 
 void FSi_InitRom(u32 defaultDmaNo)
 {
@@ -45,15 +45,15 @@ void FSi_InitRom(u32 defaultDmaNo)
         gFsRomState.fc = 0;
         gFsRomState.f10 = -1;
         gFsRomState.f14 = 0;
-        FS_SetArchiveProc(gFsRomArchive, func_0200c6d0, -1);
-        FS_LoadArchive(gFsRomArchive, 0, 0, 0, 0, 0, func_0200c6c8, func_0200c654);
+        FS_SetArchiveProc(gFsRomArchive, FSi_EmptyArchiveProc, -1);
+        FS_LoadArchive(gFsRomArchive, 0, 0, 0, 0, 0, FSi_ReadDummyCallback, FSi_WriteDummyCallback);
     } else {
         u32 fntOffset, fatOffset;
-        FS_SetArchiveProc(gFsRomArchive, func_0200c65c, 0x602);
+        FS_SetArchiveProc(gFsRomArchive, FSi_RomArchiveProc, 0x602);
         fntOffset = systemInfo->fntOffset;
         if (fntOffset != -1 && fntOffset != 0 && (fatOffset = systemInfo->fatOffset) != -1 && fatOffset != 0) {
             FS_LoadArchive(gFsRomArchive, 0, fatOffset, systemInfo->fatLength, fntOffset, systemInfo->fntLength,
-                          FSi_ReadRomCallback, func_0200c654);
+                          FSi_ReadRomCallback, FSi_WriteDummyCallback);
         }
     }
 }

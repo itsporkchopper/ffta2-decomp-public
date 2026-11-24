@@ -27,7 +27,7 @@ extern void func_0203e0e0(u32, I *);
 extern BOOL func_0203eeb8(I *, u32);
 extern void func_02059544(W *, O *, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(O *, u32);
-extern void func_0205eef0(W *, O *);
+extern void UnitActor_PollPaletteReady(W *, O *);
 extern void func_02065e5c(O *, N *, u32, u32);
 extern void func_02058248(O *, N *, u32);
 extern void func_0205848c(W *, O *, u32, u32);
@@ -118,7 +118,7 @@ l790:
         if (func_0203eeb8(r6->p10, p6) == 0) p6 = 0;
         func_02065e5c(o, r6, p6, 0);
         o->f74 = r6;
-        func_0205eef0(w, o);
+        UnitActor_PollPaletteReady(w, o);
         UnitActor_SetPaletteUpdatesEnabled(o, p9);
         func_02059544(w, o, 0);
     }
@@ -168,7 +168,7 @@ lcond:
                 o->f74->p10->f144 &= ~1;
             }
             o->f74 = r6;
-            func_0205eef0(w, o);
+            UnitActor_PollPaletteReady(w, o);
             UnitActor_SetPaletteUpdatesEnabled(o, p9);
         }
         r6->p10->f144 |= 1;

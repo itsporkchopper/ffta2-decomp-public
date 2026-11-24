@@ -11,7 +11,7 @@ typedef struct O {
 } O;
 
 extern void func_0205def4(O *, s32);
-extern void func_020486b0(void *, void *, s32, void *, s32);
+extern void Palette_AddTint(void *, void *, s32, void *, s32);
 extern void func_0205ba54(O *);
 
 void func_0205bac4(O *o, void *b)
@@ -22,6 +22,6 @@ void func_0205bac4(O *o, void *b)
         func_0205def4(o, 0x1f);
         x = o->fe4;
     }
-    func_020486b0(o->fe4, x, 0x7fff, b, o->fec >> 1);
+    Palette_AddTint(o->fe4, x, 0x7fff, b, o->fec >> 1);
     func_0205ba54(o);
 }

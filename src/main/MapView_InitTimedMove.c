@@ -1,17 +1,17 @@
 #include "types.h"
-typedef struct { s16 a, b, c, d; u32 f8; u32 fc; u16 h10; u16 h12; } M;
+typedef struct { s16 startX, startY, endX, endY; u32 f8; u32 interpolationMode; u16 stepCount; u16 elapsedSteps; } M;
 extern void LineStepper_Init(void *, s32, s32, s32, s32);
-void MapView_InitTimedMove(M *m, s16 a, s16 b, s16 c, s16 d, u16 n, s32 mode)
+void MapView_InitTimedMove(M *move, s16 startX, s16 startY, s16 endX, s16 endY, u16 stepCount, s32 interpolationMode)
 {
-    m->a = a;
-    m->b = b;
-    m->c = c;
-    m->d = d;
-    m->h12 = 0;
-    m->h10 = n;
-    m->f8 = 0;
-    m->fc = mode;
-    if (mode != 1) return;
-    LineStepper_Init((u8 *)m + 0x14, a, 0, c, (s16)n);
-    LineStepper_Init((u8 *)m + 0x2a, b, 0, d, (s16)n);
+    move->startX = startX;
+    move->startY = startY;
+    move->endX = endX;
+    move->endY = endY;
+    move->elapsedSteps = 0;
+    move->stepCount = stepCount;
+    move->f8 = 0;
+    move->interpolationMode = interpolationMode;
+    if (interpolationMode != 1) return;
+    LineStepper_Init((u8 *)move + 0x14, startX, 0, endX, (s16)stepCount);
+    LineStepper_Init((u8 *)move + 0x2a, startY, 0, endY, (s16)stepCount);
 }

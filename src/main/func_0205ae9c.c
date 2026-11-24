@@ -40,7 +40,7 @@ extern s32 Dir_FromDelta(s8, s8);
 extern s32 func_02062ab4(void *, void *, u16, s32, s32, s32, s32, void *);
 extern G *Battle_GetContext(void);
 extern void *List_Remove(void *, void *);
-extern void func_02059be4(void *, void *, s32, s32, s32, s32, s32);
+extern void UnitActor_QueueAnimation(void *, void *, s32, s32, s32, s32, s32);
 extern void *List_Append(void *, void *);
 extern void Mem_Free(void *);
 
@@ -63,7 +63,7 @@ cond:
     a->f4->fc4 = List_Remove(a->f4->fc4, a->f4->fc4);
     q = a->f4->fc4;
     a->f4->fc4 = 0;
-    func_02059be4(a->f0, a->f4, r6, r7, 0, 0, 0);
+    UnitActor_QueueAnimation(a->f0, a->f4, r6, r7, 0, 0, 0);
     if (q != 0) {
         a->f4->fc4 = List_Append(a->f4->fc4, q);
     }

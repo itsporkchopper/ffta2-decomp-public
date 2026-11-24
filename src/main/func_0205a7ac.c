@@ -9,8 +9,8 @@ extern s32 UnitActor_GetDirection(void *o);
 extern s32 func_02064510(s32 a, s32 b);
 extern s32 func_02062464(void *o);
 extern s32 func_020623ec(void *o);
-extern void func_02059be4(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern void func_02059b60(void *a, void *n, s32 f);
+extern void UnitActor_QueueAnimation(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void UnitActor_QueueAnimationWait(void *a, void *n, s32 f);
 extern void UnitActor_SetAnimationPaused(void *o, s32 v);
 extern void UnitActor_SetVisible(void *o, s32 v);
 extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, void *t);
@@ -20,7 +20,7 @@ extern void VEC_MultAdd(s32 t, V *dir, V *base, V *out);
 extern s32 FX_Div(s32 a, s32 b);
 extern void UnitActor_SetColor(void *o, u32 v);
 extern void UnitActor_SetAlpha(void *o, u32 v);
-extern BOOL func_0205a4c4(void *o);
+extern BOOL UnitActor_IsWaitingForTask(void *o);
 extern void Sound_PlayBattleEffect(s32 n);
 extern s32 Unit_GetDataProperty(void *o, s32 n);
 extern void func_0206ee84(void *a, s32 b, s32 c, s32 d);
@@ -65,7 +65,7 @@ void func_0205a7ac(Ctx *c)
     r4 = Dir_FromDelta((s8)(s->x - b11), (s8)(s->y - b10));
     r7 = func_02064510(r4, UnitActor_GetDirection(s->obj));
     r4 = func_02062464(UnitActor_GetUnit(s->obj));
-    func_02059be4(s->a, s->obj, r4, UnitActor_GetDirection(s->obj), (r7 | 0x82) & 0xff, 0, 1);
+    UnitActor_QueueAnimation(s->a, s->obj, r4, UnitActor_GetDirection(s->obj), (r7 | 0x82) & 0xff, 0, 1);
     rx = (s16)(s->x * 32 + 16);
     ry = (s16)(s->y * 32 + 16);
     bx = (s16)(b11 * 32 + 16);
@@ -95,9 +95,9 @@ lc:
     if (r7 != 0) {
         r4 = 1;
         w1:
-        if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w1; }
+        if (UnitActor_IsWaitingForTask(s->obj) == 0) { c->yield(r4); goto w1; }
         UnitActor_SetAnimationPaused(s->obj, 0);
-        func_02059b60(s->a, s->obj, 1);
+        UnitActor_QueueAnimationWait(s->a, s->obj, 1);
         goto end;
     }
     {
@@ -146,20 +146,20 @@ l2:
     UnitActor_SetAnimationPaused(s->obj, 0);
     Sound_PlayBattleEffect(0x12);
     r4 = func_020623ec(UnitActor_GetUnit(s->obj));
-    func_02059be4(s->a, s->obj, r4, UnitActor_GetDirection(s->obj), 2, 0, 1);
-    func_02059b60(s->a, s->obj, 1);
+    UnitActor_QueueAnimation(s->a, s->obj, r4, UnitActor_GetDirection(s->obj), 2, 0, 1);
+    UnitActor_QueueAnimationWait(s->a, s->obj, 1);
     goto end;
 ac00:
-    func_02059b60(s->a, s->obj, 1);
-    func_02059be4(s->a, s->obj, 3, UnitActor_GetDirection(s->obj), 0, 0, 1);
+    UnitActor_QueueAnimationWait(s->a, s->obj, 1);
+    UnitActor_QueueAnimation(s->a, s->obj, 3, UnitActor_GetDirection(s->obj), 0, 0, 1);
     goto end;
 special:
     r4 = ((r8 - (r6 << 12)) >> 1) + (r6 << 12);
-    func_02059be4(s->a, s->obj, 5, UnitActor_GetDirection(s->obj), 4, 0, 1);
+    UnitActor_QueueAnimation(s->a, s->obj, 5, UnitActor_GetDirection(s->obj), 4, 0, 1);
     Sound_PlayBattleEffect(0x30);
     r9 = 1;
 w2:
-    if (func_0205a4c4(s->obj) == 0) { c->yield(r9); goto w2; }
+    if (UnitActor_IsWaitingForTask(s->obj) == 0) { c->yield(r9); goto w2; }
     c->yield(0x10);
     r9 = 0;
 l3:
@@ -187,11 +187,11 @@ l4:
         goto l4;
     }
     s->obj->z = r6;
-    func_02059b60(s->a, s->obj, 1);
-    func_02059be4(s->a, s->obj, 3, UnitActor_GetDirection(s->obj), 0, 0, 1);
+    UnitActor_QueueAnimationWait(s->a, s->obj, 1);
+    UnitActor_QueueAnimation(s->a, s->obj, 3, UnitActor_GetDirection(s->obj), 0, 0, 1);
     r4 = 1;
 w3:
-    if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w3; }
+    if (UnitActor_IsWaitingForTask(s->obj) == 0) { c->yield(r4); goto w3; }
 end:
     if (s->fn != 0) s->fn(UnitActor_GetUnit(s->obj), s->f10, c);
     s->obj->z = func_02042924(s->obj->x, s->obj->y, (void *)t);
@@ -201,7 +201,7 @@ end:
     }
     r4 = 1;
     w4:
-        if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w4; }
+        if (UnitActor_IsWaitingForTask(s->obj) == 0) { c->yield(r4); goto w4; }
     s->obj->fc4->f12 = 0;
     s->obj->fc4 = List_Remove(s->obj->fc4, s->obj->fc4);
     s->obj->ff4 &= ~0x80;

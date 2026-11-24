@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_0205ebac(u32 a, void *o, u32 *out);
+extern u32 UnitActor_GetSourcePalette(u32 a, void *o, u32 *out);
 
 typedef struct {
     u8 pad[0xd8];
@@ -15,7 +15,7 @@ u32 func_0205eb7c(u32 a, O *o, u32 *out)
 {
     u32 t;
     if (o->d8 != 1 || (t = o->e4) == 0) {
-        return func_0205ebac(a, o, out);
+        return UnitActor_GetSourcePalette(a, o, out);
     }
     *out = t;
     return o->ec;

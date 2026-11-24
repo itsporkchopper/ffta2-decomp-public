@@ -20,7 +20,7 @@ extern s32 func_020a5778(void *h, u32 a, u32 b, u32 c);
 extern void func_020a57e0(void *a, void *b, u32 c, u32 d);
 extern s32 func_0206da0c(void *k, u8 *out);
 extern void MI_CpuCopy8(void *d, void *s, u32 n);
-extern void func_02048978(void *a, void *b, u32 c, u32 d);
+extern void Palette_Desaturate(void *a, void *b, u32 c, u32 d);
 extern void func_020489bc(void *a, void *b, u32 c, u32 d);
 extern void func_020489dc(void *a, void *b, u32 c, u32 d);
 extern void func_020489fc(void *a, void *b, u32 c, u32 d);
@@ -118,7 +118,7 @@ b1:
                 b->f2f0 = nv;
                 switch (nv & 0xff) {
                 case 1:
-                    func_02048978(b->f2c0, b->f280, sp0, 0x10);
+                    Palette_Desaturate(b->f2c0, b->f280, sp0, 0x10);
                     MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 case 2:

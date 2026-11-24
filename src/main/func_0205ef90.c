@@ -14,7 +14,7 @@ extern void *UnitActor_GetUnit(O *o);
 extern s32 Unit_TestFlag(void *a, s32 i);
 extern u8 *func_020cb59c(s32 i);
 extern void MI_CpuCopy8();
-extern void func_0205eca8(O *o);
+extern void UnitActor_BindPaletteOverride(O *o);
 
 void func_0205ef90(O *o)
 {
@@ -37,6 +37,6 @@ cond:
 done:
     if (o->fe4 != 0 && o->fe8 != 0) {
         MI_CpuCopy8(o->fe8, o->fe4, o->fec);
-        func_0205eca8(o);
+        UnitActor_BindPaletteOverride(o);
     }
 }

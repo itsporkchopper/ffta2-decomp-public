@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern BOOL func_0205ec1c(void *o);
+extern BOOL UnitActor_ArePaletteUpdatesEnabled(void *o);
 extern void SpriteAnim_SetPaletteUpdatesEnabled(void *a, u32 b);
 
 typedef struct {
@@ -17,7 +17,7 @@ typedef struct {
 
 BOOL UnitActor_SetPaletteUpdatesEnabled(O *o, u32 v)
 {
-    BOOL old = func_0205ec1c(o);
+    BOOL old = UnitActor_ArePaletteUpdatesEnabled(o);
     if (v != 0) {
         o->da &= ~8;
     } else {

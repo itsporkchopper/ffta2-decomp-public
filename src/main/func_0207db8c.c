@@ -34,7 +34,7 @@ extern V *func_0207c150(u32 a, u8 *b);
 extern void Sound_PlayBattleEffect(u32 v);
 extern void func_0206e334(u32 id);
 extern void func_0206e20c(u32 id);
-extern void func_0206e248(u32 id, u32 a, u32 b);
+extern void UnitActor_QueueSoundEffectByUnit(u32 id, u32 a, u32 b);
 extern void func_0206e7a8(u32 id, s32 a, s32 b, s32 c);
 extern u32 *Mem_AllocHeap5Tail(u32 n);
 extern void func_0206e814(u32 id, s32 a, s32 b, void *fn, void *arg);
@@ -149,7 +149,7 @@ kbody:
         if (r5 < 1) goto b0;
         func_0206e334(h);
         if (buf.p1 != 0) func_0206e20c(h);
-        if (buf.p0 != 0) func_0206e248(h, 0x4f, 0x18);
+        if (buf.p0 != 0) UnitActor_QueueSoundEffectByUnit(h, 0x4f, 0x18);
         break;
     case 1:
         if (it1c->h4 & 0x400) {

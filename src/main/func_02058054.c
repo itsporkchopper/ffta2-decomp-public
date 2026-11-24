@@ -6,7 +6,7 @@ typedef struct { u8 pad[0xc]; u32 fc; u8 pad2[0xda - 0x10]; u16 fda; } O;
 
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 Unit_GetDataProperty(u32, u32);
-extern void func_0205e924(O *);
+extern void UnitActor_BindPaletteOverrideThunk(O *);
 
 static inline BOOL bit(O *o) { return (Unit_GetProperty(o->fc, 8) & 1) != 0; }
 
@@ -22,7 +22,7 @@ u32 func_02058054(O *o, N *n)
     }
     if (v != n->p10->f5b) {
         n->p10->f5b = v;
-        func_0205e924(o);
+        UnitActor_BindPaletteOverrideThunk(o);
     }
     return v;
 }

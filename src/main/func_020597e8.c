@@ -14,7 +14,7 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020406bc(void *p);
 extern void func_0205cce4(void *n);
 extern void *List_Prepend(void *l, void *n);
-extern void func_02059be4(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void UnitActor_QueueAnimation(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_020642a0(void *a, void *n, s32 z);
 extern void *UnitActor_EnqueueCommand(void *a, void *n);
 extern void func_020e6f78(u32 id);
@@ -75,7 +75,7 @@ cond:
     a->s.f5a0 = List_Prepend(a->s.f5a0, n);
     switch (c < 0xff) {
     default:
-        func_02059be4(a, n, c, d, e, 0, 0);
+        UnitActor_QueueAnimation(a, n, c, d, e, 0, 0);
         break;
     case 0:
         func_020642a0(a, n, 0);

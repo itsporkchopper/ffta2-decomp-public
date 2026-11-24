@@ -1,51 +1,51 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-typedef struct { u8 a, b, c, d; } E;
-s32 EventPath_FindSharedEndpoint(u8 *o, E *x, E *y)
+typedef struct { u8 a, endMarker, tileX, tileY; } E;
+s32 EventPath_FindSharedEndpoint(u8 *endpointIndices, E *firstPath, E *secondPath)
 {
-    u32 xc, xd, yc, yd;
+    u32 firstX, firstY, secondX, secondY;
     s32 i;
-    E *e;
-    o[0] = 0;
-    o[1] = 0;
-    xc = x[0].c;
-    yc = y[0].c;
-    xd = x[0].d;
-    yd = y[0].d;
-    if (xc == yc && xd == yd) return 1;
+    E *point;
+    endpointIndices[0] = 0;
+    endpointIndices[1] = 0;
+    firstX = firstPath[0].tileX;
+    secondX = secondPath[0].tileX;
+    firstY = firstPath[0].tileY;
+    secondY = secondPath[0].tileY;
+    if (firstX == secondX && firstY == secondY) return 1;
     i = 0;
     goto c1;
 b1:
-    e = &y[i];
-    if (e->b == 0xff) {
-        yc = e->c;
-        yd = e->d;
-        o[1] = i;
+    point = &secondPath[i];
+    if (point->endMarker == 0xff) {
+        secondX = point->tileX;
+        secondY = point->tileY;
+        endpointIndices[1] = i;
         goto d1;
     }
     i++;
 c1:
     if (i < 0x10) goto b1;
 d1:
-    if (xc == yc && xd == yd) return 2;
+    if (firstX == secondX && firstY == secondY) return 2;
     i = 0;
     goto c2;
 b2:
-    e = &x[i];
-    if (e->b == 0xff) {
-        xc = e->c;
-        xd = e->d;
-        o[0] = i;
+    point = &firstPath[i];
+    if (point->endMarker == 0xff) {
+        firstX = point->tileX;
+        firstY = point->tileY;
+        endpointIndices[0] = i;
         goto d2;
     }
     i++;
 c2:
     if (i < 0x10) goto b2;
 d2:
-    if (xc == yc && xd == yd) return 3;
-    yc = y[0].c;
-    yd = y[0].d;
-    o[1] = 0;
-    if (xc == yc && xd == yd) return 4;
+    if (firstX == secondX && firstY == secondY) return 3;
+    secondX = secondPath[0].tileX;
+    secondY = secondPath[0].tileY;
+    endpointIndices[1] = 0;
+    if (firstX == secondX && firstY == secondY) return 4;
     return 0;
 }

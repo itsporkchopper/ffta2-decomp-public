@@ -8,13 +8,13 @@ extern s32 func_020622f8(s32 a, s32 b);
 extern s32 func_02040740(s32 v);
 extern s32 UnitActor_GetDirection(u8 *a);
 extern u16 func_020624c8(u8 *a);
-extern s32 func_020591cc(u8 *a);
-extern s32 func_020591ac(u8 *a);
+extern s32 UnitActor_IsAnimationPaused(u8 *a);
+extern s32 UnitActor_IsAnimationLooping(u8 *a);
 extern E *UnitActor_EnqueueCommand(u8 *a, u8 *b);
-extern s32 func_0206de38(s32 a, s32 b, s32 c);
+extern s32 Direction_FindCycleIndex(s32 a, s32 b, s32 c);
 extern s32 abs(s32 a);
-extern s32 func_0206de14(s32 a);
-extern u8 data_0211a188[];
+extern s32 Direction_WrapCycleIndex(s32 a);
+extern u8 gDirectionCycle[];
 
 s32 UnitActor_QueueTurnByUnit(s32 a, s32 b, u16 c)
 {
@@ -35,8 +35,8 @@ s32 UnitActor_QueueTurnByUnit(s32 a, s32 b, u16 c)
     r6 = func_020624c8(h);
     n = *(E **)(h + 0xc4);
     if (n == 0) {
-        r9 = func_020591cc(h);
-        r10 = func_020591ac(h);
+        r9 = UnitActor_IsAnimationPaused(h);
+        r10 = UnitActor_IsAnimationLooping(h);
     } else {
         goto c1;
     b1:
@@ -45,8 +45,8 @@ s32 UnitActor_QueueTurnByUnit(s32 a, s32 b, u16 c)
         if (n->next != 0) goto b1;
         for (;;) {
             if (n == 0) {
-                r9 = func_020591cc(h);
-                r10 = func_020591ac(h);
+                r9 = UnitActor_IsAnimationPaused(h);
+                r10 = UnitActor_IsAnimationLooping(h);
                 break;
             }
             if (n->kind == 0 || n->kind == 4) {
@@ -66,9 +66,9 @@ s32 UnitActor_QueueTurnByUnit(s32 a, s32 b, u16 c)
         n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 ? 4 : 0));
         n->val = b;
     } else {
-        p = func_0206de38(0, UnitActor_GetDirection(h), 1);
-        last = func_0206de38(p, b, 1);
-        q = func_0206de38(p, b, -1);
+        p = Direction_FindCycleIndex(0, UnitActor_GetDirection(h), 1);
+        last = Direction_FindCycleIndex(p, b, 1);
+        q = Direction_FindCycleIndex(p, b, -1);
         step = abs(last - p);
         if (step < abs(q - p)) {
             step = 1;
@@ -82,7 +82,7 @@ s32 UnitActor_QueueTurnByUnit(s32 a, s32 b, u16 c)
             n->kind = 0;
             n->arg = r6;
             n->fl = (u8)((r9 ? 2 : 0) | 1 | (r10 == 0 ? 0 : 4));
-            n->val = data_0211a188[func_0206de14(q)];
+            n->val = gDirectionCycle[Direction_WrapCycleIndex(q)];
             if (q == last) break;
             n = UnitActor_EnqueueCommand(Battle_GetContext() + 0x1b8 + 0x9c00, h);
             n->kind = 5;

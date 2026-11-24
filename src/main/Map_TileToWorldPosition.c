@@ -1,7 +1,7 @@
 #include "types.h"
-void Map_TileToWorldPosition(s16 *a, s16 *b, s16 *c, s32 d, s16 e, s16 f)
+void Map_TileToWorldPosition(s16 *worldXOut, s16 *worldHeightOut, s16 *worldZOut, s32 tileX, s16 tileHeight, s16 tileY)
 {
-    if (a != 0) *a = d * 32 + 16;
-    if (b != 0) *b = e * 16;
-    if (c != 0) *c = f * 32 + 16;
+    if (worldXOut != 0) *worldXOut = tileX * 32 + 16;
+    if (worldHeightOut != 0) *worldHeightOut = tileHeight * 16;
+    if (worldZOut != 0) *worldZOut = tileY * 32 + 16;
 }
