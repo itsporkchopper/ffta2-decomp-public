@@ -2423,3 +2423,53 @@ func	func_ov004_021343e8	Auction_DeactivateBlinkSprite	fix	Clear supplied blink 
 func	func_ov004_021343f4	Auction_StartBlinkSprite	fix	Get free blink record,mark active,store two metadata indices,clear counter/selector and store OAM draw attribute;update loop alternates the two indices every24 calls.
 func	func_ov004_0213442c	Auction_UpdateBlinkSprites	fix	If auxiliary owner exists,clear sub-OAM range,draw each active record using one of two metadata indices,advance24-call toggle and flush OAM.
 func	func_ov004_02133bd8	Auction_CreateTextObject	fix	Zero text descriptor,convert supplied grid coordinates by8,obtain message string or special ID1 saved-metadata string,then create text object and return ID.
+func	func_020a1b3c	Bg_ConfigureSubLayout	keep	Selects a sub-screen BG layout, calls GXS_SetGraphicsMode, and writes display/BG priority, character and screen control registers for cases zero through five.
+func	func_02106fdc	MenuText_OpenMessageWindow	keep	Copies the selected message record, constructs and requests opening of its message window, optionally playing the caller effect, and returns its object ID.
+func	func_02107098	MenuText_ShowModalMessage	keep	Opens the message window, disables the caller UI hit test while yielding to dismissal state five, destroys the window, and restores caller hit testing.
+func	func_02106e44	ItemMenu_CanSellItem	keep	Tests the item sale flag or nonzero extended-item sale value; actual sell-list validation consumes this predicate without reclassifying its numeric ranges.
+func	func_02106eec	ItemMenu_GetSellPrice	keep	Computes the displayed unit sale price from actual item record prices and multiplier; the sell branch credits that value and removes inventory quantity.
+func	func_02107140	ItemMenu_CheckPurchase	keep	Rejects a price above the saved funds or an owned quantity at least ninety-nine; its result gates actual purchase confirmation.
+func	func_02107174	ItemMenu_CheckSale	keep	Rejects unsellable or zero-quantity items and equal comparison quantities; its result gates actual sale confirmation.
+func	func_021071ac	ItemMenu_HandleCategoryPanelEvent	keep	Initializes eight category tab pairs and hit rectangles, refreshes enabled/selected category labels, and registers or hides the panel through UI events.
+func	func_02107634	ItemMenu_MoveCategorySelection	keep	Moves among enabled item categories by directional key or explicit tab index, preserving the observed wrap and selection-sound behavior.
+func	func_021077b0	ItemMenu_UpdateItemHelp	keep	Updates four item help text elements for the selected item through the shared item-help formatter when the panel redraw flag is set.
+func	func_021078a0	ItemMenu_HandleHelpPanelEvent	keep	Allocates/releases the item-help text buffer, creates/hides its UI text panels, and refreshes selected item help through the actual panel event callback.
+func	func_02107ac4	ItemMenu_CreateHelpPanel	keep	Creates the item-help UI object using the matched help-panel event handler and exact object size.
+func	func_02107ae4	ItemMenu_DrawItemRow	keep	Draws an item name, icon, price and inventory counts for the current buy/sell/equipment list row and marks unavailable entries.
+func	func_02107e68	ItemMenu_HandleItemListEvent	keep	Initializes the item list widget and per-visible-row icon storage, routes pad/touch list input, updates selected ItemInfo item, and frees its textures on destruction.
+func	func_02108450	ItemMenu_IsItemListed	keep	Filters an item by the requested category and the observed availability/unlock predicates before the category-list builder includes its ID.
+func	func_02108524	ItemMenu_BuildItemList	keep	Builds the category item-ID array from available or owned entries, applying unit equipment compatibility when requested and retaining the actual sorting conditions.
+func	func_02108730	ItemMenu_SetItemCategory	keep	Selects the item category, rebuilds its list, restores or clamps scroll/selection, and refreshes the selected ItemInfo item and linked panels.
+func	func_021088c4	ItemMenu_DismissPanels	keep	Waits for the existing text transition to finish, then hides or requests destruction of the caller item-menu panels and optionally plays the closing effect.
+func	func_0210899c	ItemMenu_HandleQuantitySelectorEvent	keep	Initializes the selected item icon and quantity hit regions, displays unit and total price, tracks open/closed events, and clears the selector owner pointer on destruction.
+func	func_02108d50	ItemMenu_OpenQuantitySelector	keep	Resets the selector poll delay and creates the quantity selector for the caller item ID and icon row.
+func	func_02108d98	ItemMenu_PollQuantitySelectorOpen	keep	Advances the original delay counter and reports the selector open flag after the first frame.
+func	func_02108dd4	ItemMenu_RequestQuantitySelectorClose	keep	Resets the selector poll delay and requests destruction of the current quantity selector.
+func	func_02108df4	ItemMenu_PollQuantitySelectorClosed	keep	Advances the original delay counter and reports when selector destruction has cleared its owner pointer.
+func	func_02108e2c	ItemMenu_GetQuantityTouchRegion	keep	Reads touch coordinates and returns the hit rectangle index in the quantity selector, or minus one when no touch position is available.
+func	func_02108e6c	ItemMenu_SetQuantity	keep	Writes the quantity selector value consumed by its quantity and total-price display when the selector exists.
+func	func_02108e84	ItemMenu_RunItemList	keep	Runs the shared category/item/help/quantity UI coroutine with actual purchase, sale or unit-equipment selection behavior, preserving all raw state values.
+func	func_0210a230	ItemMenu_RunBuyList	keep	Allocates the exact item-list runtime block, selects mode zero whose confirmed purchase branch debits price and adds item quantity, runs it, and releases the block.
+func	func_0210a298	ItemMenu_RunSellList	keep	Allocates the item-list runtime block, selects mode one whose confirmed sale branch credits price and removes item quantity, runs it, and releases the block.
+func	func_0210a334	ItemMenu_RunEquipmentList	keep	Loads shared list resources, selects mode two that uses the selected unit equipment slot and compatibility checks, runs the item list, and releases temporary resources.
+func	func_0210a690	ItemMenu_RequestEquipmentList	keep	Records the selected unit and equipment slot, initializes the shared result/control values, and schedules the actual equipment-list coroutine under the original state guard.
+func	func_0210ab28	ItemMenu_GetBuyPrice	keep	Computes the displayed item purchase price using the observed table and modifier arithmetic; actual purchase confirmation subtracts this price times quantity.
+func	func_0210ad1c	ItemMenu_FormatItemHelp	keep	Populates the item help text segments and type/attribute annotations from actual item records and message strings, using the caller text storage and elements.
+func	func_0210b144	ItemSelect_SetItemFlags	keep	Searches the selector category rows for a matching item ID and sets or clears the caller mask in its per-item flag byte.
+func	func_0210b1d8	ItemSelect_SetCategorySelection	keep	Stores the selected category index, updates its label, and changes the selected/unselected tab image visibility using the actual category mapping.
+func	func_0210b5a8	ItemSelect_CreateCategoryPanel	keep	Creates the selector category-tab panel with the actual matched event handler and forwarded category-row/layout arguments.
+func	func_0210b8fc	ItemSelect_SetListContents	keep	Sets the item list count, clamps visible scroll/selected index, copies the exact sixteen-byte caller row descriptor, and updates the list widget selection.
+func	func_0210b9c8	ItemSelect_ProcessListInput	keep	Forwards pressed/repeated/held pad and touch flags to the selector list widget unless its existing input-disable bit is set.
+func	func_0210bca4	ItemSelect_CreateListPanel	keep	Creates the item selector list panel with the actual list-row descriptor, layout, parent and resource arguments.
+func	func_0210bcec	ItemSelect_GetSelectedItem	keep	Returns the selected item ID from the list widget index, preserving the null and empty-list sentinel results.
+func	func_0210bd5c	ItemSelect_GetFirstVisibleIndex	keep	Returns the first visible item-list index from the actual widget scroll/column fields, or zero for a missing object/widget.
+func	func_0210bd98	ItemSelect_SetListInputEnabled	keep	Stores the inverted list-input-disable bit and forwards the original enable value to UiObj_SetHitTestEnabled on its list widget.
+func	func_0210bdd0	ItemSelect_SetItemHelp	keep	Stores the selected item ID and assigns up to three actual item-description message segments to the selector help elements.
+func	func_0210beac	ItemSelect_HandleHelpPanelEvent	keep	Initializes the selector item-help layout and text, responds to display/hide events, and destroys the help panel when requested after the observed close event.
+func	func_0210c00c	ItemSelect_CreateHelpPanel	keep	Creates the selector item-help UI object with the caller item ID and layout through the actual help-panel event handler.
+func	func_0210c2a0	ItemSelect_UpdateSelectedItemHelp	keep	Reads the selected item from the child list panel and updates the sibling item-help panel when both exist.
+func	func_0210c2d0	ItemSelect_HandleWindowEvent	keep	Loads selector resources/category rows, creates linked category/list/help children, dispatches selection events and tears down those owned children/resources.
+func	func_0210cb84	ItemSelect_ConsumeResult	keep	Copies the pending selector action, selected category and selected item into caller output when provided, clears the action byte, and reports whether a result existed.
+func	func_0210cc4c	ItemSelect_TryConsumeResult	keep	Checks the actual parent selector object type and forwards to the result-consuming helper, returning zero for null or other UI object types.
+func	func_0210ce04	ItemSelect_CreateWindow	keep	Creates the parent item-selection UI object with forwarded layout/options and the actual selector-window event handler; original ROM returns the created pointer through r0.
+func	func_0210cf24	SaveMenu_RunScene	keep	Loads the save-menu overlay, runs SaveMenu_Main, unloads it, requests the returned scene and yields forever through the caller task callback.
