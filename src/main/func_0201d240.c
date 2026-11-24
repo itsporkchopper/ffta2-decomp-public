@@ -29,9 +29,9 @@ extern const s16 data_021189e8[];
 extern void func_0201d37c(S *o);
 extern void func_0201bc1c(S *o);
 extern void func_0201bc8c(S *o, s32 v);
-extern void func_0201d5ec(void *p);
-extern s32 func_0201d5b8(void *p);
-extern s32 func_0201d604(void *p);
+extern void NNSi_SndFaderUpdate(void *p);
+extern s32 NNSi_SndFaderGet(void *p);
+extern s32 NNSi_SndFaderIsFinished(void *p);
 
 
 void func_0201d240(void)
@@ -60,9 +60,9 @@ void func_0201d240(void)
         if (!o->f1) {
             continue;
         }
-        func_0201d5ec(o->sub);
+        NNSi_SndFaderUpdate(o->sub);
         v = t[o->w154];
-        idx = func_0201d5b8(o->sub) >> 8;
+        idx = NNSi_SndFaderGet(o->sub) >> 8;
         w = t[idx];
         v = t[o->w158] + (w + v);
         if (v != o->w15c) {
@@ -72,7 +72,7 @@ void func_0201d240(void)
         if (!o->f3) {
             continue;
         }
-        if (func_0201d604(o->sub) != 0) {
+        if (NNSi_SndFaderIsFinished(o->sub) != 0) {
             func_0201d37c(o);
         }
     }

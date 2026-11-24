@@ -21,8 +21,8 @@ typedef struct {
 
 extern S gSndPlayers[];
 extern s32 _s32_div_f(s32, s32);
-extern void func_0201b4f0(void *, s32);
-extern void func_0201b284(void);
+extern void NNS_SndPlayerSetVolume(void *, s32);
+extern void NNS_SndMain(void);
 
 #pragma opt_strength_reduction off
 void SndPlayer_UpdateSystem(void)
@@ -46,12 +46,12 @@ body:
             }
             if (player->appliedVolumeFx12 != player->volumeFx12) {
                 player->appliedVolumeFx12 = player->volumeFx12;
-                func_0201b4f0(player->sequenceHandle, player->volumeFx12 / 0x1000);
+                NNS_SndPlayerSetVolume(player->sequenceHandle, player->volumeFx12 / 0x1000);
             }
         }
     }
     i++;
 cond:
     if (i < 11) goto body;
-    func_0201b284();
+    NNS_SndMain();
 }

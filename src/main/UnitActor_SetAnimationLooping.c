@@ -1,11 +1,11 @@
 #include "types.h"
-typedef struct { u8 p[0x144]; u32 f144; } B;
-typedef struct { u8 p[0x10]; B *f10; } C;
-typedef struct { u8 p[0x74]; C *f74; } A;
+typedef struct { u8 p[0x144]; u32 flags; } B;
+typedef struct { u8 p[0x10]; B *animation; } C;
+typedef struct { u8 p[0x74]; C *animationEntry; } A;
 
-void UnitActor_SetAnimationLooping(A *a, s32 f)
+void UnitActor_SetAnimationLooping(A *actor, s32 looping)
 {
-    if (a->f74 == 0) return;
-    a->f74->f10->f144 &= ~0x400;
-    if (f) a->f74->f10->f144 |= 0x400;
+    if (actor->animationEntry == 0) return;
+    actor->animationEntry->animation->flags &= ~0x400;
+    if (looping) actor->animationEntry->animation->flags |= 0x400;
 }

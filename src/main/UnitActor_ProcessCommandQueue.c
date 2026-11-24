@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u8 pad[0x61]; s8 b61; } Q;
-typedef struct { u8 pad[0x10]; Q *q; } R;
-typedef struct { u8 pad[8]; u32 w8; } W;
+typedef struct { u8 pad[0x10]; Q *animation; } R;
+typedef struct { u8 pad[8]; u32 userData; } W;
 typedef struct T {
     u8 pad[0x10];
-    u8 b10;
-    u8 b11;
-    u16 h12;
+    u8 kind;
+    u8 facing;
+    u16 flags;
     union {
         s32 f14;
         struct { u16 h14; u16 h16; } hh;
@@ -27,15 +27,15 @@ typedef struct {
 } Odummy;
 typedef struct {
     u8 pad0[0x74];
-    R *p74;
+    R *animationEntry;
     u8 pad1[0xc4 - 0x78];
-    T *list;
+    T *commandHead;
     u8 pad2[0xda - 0xc8];
     u16 hda;
     u8 pad3[0xe4 - 0xdc];
-    u32 we4;
+    u32 paletteBuffer;
     u8 pad4[0xec - 0xe8];
-    u16 hec;
+    u16 paletteSizeBytes;
 } O;
 extern u32 UnitActor_GetUnit(O *);
 extern u32 Unit_GetProperty(u32, u32);
@@ -64,151 +64,151 @@ extern void UnitActor_ResetPaletteBuffer(O *);
 extern void Palette_AddTint(u32, u32, u32, u32, u32);
 extern void UnitActor_BindPaletteOverride(O *);
 extern T *List_Remove(T *, T *);
-void UnitActor_ProcessCommandQueue(u32 a, O *o)
+void UnitActor_ProcessCommandQueue(u32 manager, O *actor)
 {
-    T *t;
+    T *command;
     u32 x;
-    Unit_GetProperty(UnitActor_GetUnit(o), 8);
-    t = o->list;
+    Unit_GetProperty(UnitActor_GetUnit(actor), 8);
+    command = actor->commandHead;
     goto cond;
 body:
-    switch (t->b10) {
+    switch (command->kind) {
     case 16:
-        x = func_020624c8(o);
-        if (x != t->h14) {
-            t->b10 = 0;
+        x = func_020624c8(actor);
+        if (x != command->h14) {
+            command->kind = 0;
         } else {
-            func_02064420(a, o, t->h12);
-            t->b10 = 0xc;
+            func_02064420(manager, actor, command->flags);
+            command->kind = 0xc;
         }
     case 0:
-        if (t->b10 != 0xc) {
-            u32 hh = t->h12;
+        if (command->kind != 0xc) {
+            u32 commandFlags = command->flags;
             u32 f40, f80;
-            f40 = (hh & 0x40) ? 1 : 0;
-            f80 = (hh & 0x80) ? 1 : 0;
-            if (func_0205f014(a, o, t->h14, t->b11, 0, f80, f40) == 0) return;
-            func_02064420(a, o, t->h12);
+            f40 = (commandFlags & 0x40) ? 1 : 0;
+            f80 = (commandFlags & 0x80) ? 1 : 0;
+            if (func_0205f014(manager, actor, command->h14, command->facing, 0, f80, f40) == 0) return;
+            func_02064420(manager, actor, command->flags);
         }
     case 12:
-        t->b10 = 0xc;
-        if ((t->h12 & 0x100) != 0 || t->b10 == 0xe) {
-            if (UnitActor_PollPaletteReady(a, o) == 0) return;
+        command->kind = 0xc;
+        if ((command->flags & 0x100) != 0 || command->kind == 0xe) {
+            if (UnitActor_PollPaletteReady(manager, actor) == 0) return;
         }
         break;
     case 14:
-        func_0205ba54(o);
+        func_0205ba54(actor);
         break;
     case 1:
-        if (UnitActor_IsAnimationLooping(o) != 0) UnitActorManager_SetAnimationLooping(a, o, 0);
-        if (UnitActor_IsAnimationPaused(o) != 0) break;
-        if (UnitActor_IsAnimationFinished(o) != 0) break;
+        if (UnitActor_IsAnimationLooping(actor) != 0) UnitActorManager_SetAnimationLooping(manager, actor, 0);
+        if (UnitActor_IsAnimationPaused(actor) != 0) break;
+        if (UnitActor_IsAnimationFinished(actor) != 0) break;
         return;
     case 2:
         if (*(u32 *)(Battle_GetContext() + 0x3dd0) != 0) return;
-        if (func_0205d21c(a, o, t->h14) != 0) break;
+        if (func_0205d21c(manager, actor, command->h14) != 0) break;
         {
-            u32 hh = t->h12;
+            u32 commandFlags = command->flags;
             u32 f40, f80;
-            f40 = (hh & 0x40) ? 1 : 0;
-            f80 = (hh & 0x80) ? 1 : 0;
-            if (func_0205f014(a, o, t->h14, t->b11, 0, f80, f40) == 0) return;
+            f40 = (commandFlags & 0x40) ? 1 : 0;
+            f80 = (commandFlags & 0x80) ? 1 : 0;
+            if (func_0205f014(manager, actor, command->h14, command->facing, 0, f80, f40) == 0) return;
         }
-        func_02064420(a, o, t->h12);
+        func_02064420(manager, actor, command->flags);
         return;
     case 13:
         if (*(u32 *)(Battle_GetContext() + 0x3dd0) == 0) break;
         return;
     case 3:
-        func_02059018(a, o, t->h14, 0);
+        func_02059018(manager, actor, command->h14, 0);
         break;
     case 4:
-        if (o->p74 == 0) return;
-        if (UnitActor_IsAnimationFinished(o) == 0) {
-            u32 r = UnitActor_IsAnimationPaused(o);
-            u32 h = t->h12;
-            if (r == 0) {
-                if ((h & 2) != 0) {
-                    if (o->p74->q->b61 != 0) return;
-                    UnitActorManager_SetAnimationPaused(a, o, 1);
+        if (actor->animationEntry == 0) return;
+        if (UnitActor_IsAnimationFinished(actor) == 0) {
+            u32 paused = UnitActor_IsAnimationPaused(actor);
+            u32 commandFlags = command->flags;
+            if (paused == 0) {
+                if ((commandFlags & 2) != 0) {
+                    if (actor->animationEntry->animation->b61 != 0) return;
+                    UnitActorManager_SetAnimationPaused(manager, actor, 1);
                 }
             } else {
-                if ((h & 2) == 0) {
-                    UnitActorManager_SetAnimationPaused(a, o, 0);
+                if ((commandFlags & 2) == 0) {
+                    UnitActorManager_SetAnimationPaused(manager, actor, 0);
                     return;
                 }
             }
         }
-        func_02063e1c(o, 0);
-        UnitActorManager_SetAnimationPaused(a, o, 1);
+        func_02063e1c(actor, 0);
+        UnitActorManager_SetAnimationPaused(manager, actor, 1);
         break;
     case 5: {
-        s32 v = t->h14 - 1;
-        if (v > 0) {
-            t->h14 = v;
+        s32 remainingDelay = command->h14 - 1;
+        if (remainingDelay > 0) {
+            command->h14 = remainingDelay;
             return;
         }
-        t->h14 = 0;
+        command->h14 = 0;
         break;
     }
     case 6: {
-        W *w = Task_Create(5, t->f14, 0x1000, 0xa9);
-        w->w8 = t->f18;
+        W *task = Task_Create(5, command->f14, 0x1000, 0xa9);
+        task->userData = command->f18;
         break;
     }
     case 7:
         return;
     case 8: {
-        u32 f1 = (o->hda & 0x100) != 0;
-        u32 b = t->b14;
+        u32 f1 = (actor->hda & 0x100) != 0;
+        u32 b = command->b14;
         if (b != 0 && f1) break;
         if (b == 0 && !f1) break;
-        o->hda &= ~0x100;
-        o->hda |= (t->b14 != 0) ? 0x100 : 0;
-        t->b10 = 0;
-        t->h14 = UnitActor_GetAnimationId(o);
-        t->b11 = UnitActor_GetDirection(o);
-        t->h12 = 1;
-        t->h12 |= (UnitActor_IsAnimationLooping(o) != 0) ? 4 : 0;
-        t->h12 |= (UnitActor_IsAnimationPaused(o) != 0) ? 2 : 0;
+        actor->hda &= ~0x100;
+        actor->hda |= (command->b14 != 0) ? 0x100 : 0;
+        command->kind = 0;
+        command->h14 = UnitActor_GetAnimationId(actor);
+        command->facing = UnitActor_GetDirection(actor);
+        command->flags = 1;
+        command->flags |= (UnitActor_IsAnimationLooping(actor) != 0) ? 4 : 0;
+        command->flags |= (UnitActor_IsAnimationPaused(actor) != 0) ? 2 : 0;
         return;
     }
     case 9:
-        if (t->h14 != 0) {
-            t->h14 = t->h14 - 1;
+        if (command->h14 != 0) {
+            command->h14 = command->h14 - 1;
             return;
         }
-        Sound_PlayBattleEffect(t->h16_);
+        Sound_PlayBattleEffect(command->h16_);
         break;
     case 10:
-        if (t->b14 != 0) {
+        if (command->b14 != 0) {
             Task_Pause(*(u32 *)(Battle_GetContext() + 0xc90c));
         } else {
             Task_Resume(*(u32 *)(Battle_GetContext() + 0xc90c));
         }
         break;
     case 11:
-        UnitActor_SetPaletteUpdatesEnabled(o, t->b14);
+        UnitActor_SetPaletteUpdatesEnabled(actor, command->b14);
         break;
     case 15: {
-        u32 r7 = (u16)(o->hec >> 1);
-        if (r7 != 0) {
-            UnitActor_ResetPaletteBuffer(o);
-            Palette_AddTint(o->we4, o->we4, t->h1c, t->f14 >> 12, r7);
-            UnitActor_BindPaletteOverride(o);
+        u32 colorCount = (u16)(actor->paletteSizeBytes >> 1);
+        if (colorCount != 0) {
+            UnitActor_ResetPaletteBuffer(actor);
+            Palette_AddTint(actor->paletteBuffer, actor->paletteBuffer, command->h1c, command->f14 >> 12, colorCount);
+            UnitActor_BindPaletteOverride(actor);
         }
-        if (t->f18 == 0) break;
-        if (t->f14 <= 0) break;
-        t->f14 = t->f14 - t->f18;
-        if (t->f14 < 0) t->f14 = 0;
+        if (command->f18 == 0) break;
+        if (command->f14 <= 0) break;
+        command->f14 = command->f14 - command->f18;
+        if (command->f14 < 0) command->f14 = 0;
         return;
     }
     default:
         return;
     }
-    o->list = List_Remove(o->list, t);
-    t->h12 = 0;
-    t = o->list;
+    actor->commandHead = List_Remove(actor->commandHead, command);
+    command->flags = 0;
+    command = actor->commandHead;
 cond:
-    if (t != 0) goto body;
+    if (command != 0) goto body;
 }

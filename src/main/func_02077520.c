@@ -140,7 +140,7 @@ extern s32 func_020631c8(u32, u8 *);
 extern s32 func_02063204(u32 *, s32, u8 *, s32);
 extern s32 func_0205cc84(u32, s32, s32);
 extern u32 Rand_NextU32(u32);
-extern u32 func_02059a0c(u8 *, u32);
+extern u32 UnitActor_GetOrCreateDefault(u8 *, u32);
 extern void UnitActor_SetAlpha(u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *Battle_GetContext(void);
@@ -946,7 +946,7 @@ l79d44:
                 s88 = func_02062e9c(tgt, id);
                 func_020758d8(g, r->u.el, res214, cnt, s8c, s88, 0, 0, 0, tgt, 0, 0, 0, p8, 1);
                 r->n = r->n + 1;
-                UnitActor_SetAlpha(func_02059a0c(g + 0x9db8, tl[k3]), 0);
+                UnitActor_SetAlpha(UnitActor_GetOrCreateDefault(g + 0x9db8, tl[k3]), 0);
                 goto d7a11c;
             d7a10c:
                 (*(void (**)(u32))(*(u32 *)(g + 0xc90c) + 0xc))(1);

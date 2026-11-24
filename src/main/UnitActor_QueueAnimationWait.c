@@ -1,15 +1,15 @@
 #include "types.h"
 extern void *UnitActor_PrependCommand(void *a, void *n);
 extern void *UnitActor_EnqueueCommand(void *a, void *n);
-typedef struct { u8 p[0x10]; u8 f10; u8 f11; u16 f12; u16 f14; } O;
-void UnitActor_QueueAnimationWait(void *a, void *n, s32 f)
+typedef struct { u8 p[0x10]; u8 kind; u8 facing; u16 flags; u16 f14; } O;
+void UnitActor_QueueAnimationWait(void *manager, void *actor, s32 prepend)
 {
-    void *(*fn)(void *, void *);
-    O *o;
-    if (f != 0) fn = UnitActor_PrependCommand; else fn = UnitActor_EnqueueCommand;
-    o = fn(a, n);
-    o->f10 = 1;
-    o->f14 = 0;
-    o->f12 = 1;
-    o->f11 = 0;
+    void *(*insertCommand)(void *, void *);
+    O *command;
+    if (prepend != 0) insertCommand = UnitActor_PrependCommand; else insertCommand = UnitActor_EnqueueCommand;
+    command = insertCommand(manager, actor);
+    command->kind = 1;
+    command->f14 = 0;
+    command->flags = 1;
+    command->facing = 0;
 }

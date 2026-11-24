@@ -25,7 +25,7 @@ extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
 extern void func_0201c010(S *, u32);
 extern void func_0201cef0(u32);
-extern void func_0201b4c4(void *);
+extern void NNS_SndHandleInit(void *);
 
 s32 SndPlayer_FinishArchiveLoad(S *player)
 {
@@ -39,6 +39,6 @@ s32 SndPlayer_FinishArchiveLoad(S *player)
     player->loadFileEntry = 0;
     func_0201c010(player, player->archiveData);
     func_0201cef0(0);
-    func_0201b4c4(player->sequenceHandle);
+    NNS_SndHandleInit(player->sequenceHandle);
     return 1;
 }

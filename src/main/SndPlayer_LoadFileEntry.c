@@ -25,7 +25,7 @@ extern S *SndPlayer_ResetVolume(u32);
 extern s32 FileEntry_GetSize(u32);
 extern u32 Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void FileEntry_StartRead(u32, u32, s32);
-extern void func_0201b4c4(void *);
+extern void NNS_SndHandleInit(void *);
 
 #pragma opt_strength_reduction off
 S *SndPlayer_LoadFileEntry(u32 fileEntry, u32 slotIndex)
@@ -65,7 +65,7 @@ S *SndPlayer_LoadFileEntry(u32 fileEntry, u32 slotIndex)
         player->ownsArchiveData = 1;
     }
     FileEntry_StartRead(player->loadFileEntry, player->archiveData, archiveSize);
-    func_0201b4c4(player->sequenceHandle);
+    NNS_SndHandleInit(player->sequenceHandle);
     reservedSlotOffset = 0;
     goto cond;
 body:

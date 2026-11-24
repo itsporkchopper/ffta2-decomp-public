@@ -9,9 +9,9 @@ extern void UnitActor_BindPaletteOverrideThunk(void *n);
 
 typedef struct {
     u8 pad[0xe4];
-    u32 e4;
-    u32 e8;
-    u16 ec;
+    u32 paletteBuffer;
+    u32 sourcePalette;
+    u16 paletteSizeBytes;
     u8 pad2[0xf4 - 0xee];
     u8 f4;
 } N;
@@ -21,28 +21,28 @@ static inline BOOL chk(void *n)
     return (Unit_GetProperty(UnitActor_GetUnit(n), 8) & 0x20) != 0;
 }
 
-u32 UnitActor_PreparePaletteBuffer(void *s, N *n)
+u32 UnitActor_PreparePaletteBuffer(void *manager, N *actor)
 {
-    u32 tmp;
+    u32 sourcePalette;
     u32 ret = 1;
-    u32 r, t;
-    if (chk(n)) return 1;
-    r = UnitActor_GetSourcePalette(s, n, &tmp);
-    if (r == 0) return 0;
-    if (n->e4 == 0) {
-        n->ec = r;
-        t = tmp;
-        n->e8 = t;
-        n->e4 = Mem_AllocHeap6(r, t);
-        n->f4 |= 0x40;
-    } else if (n->ec = r, n->e8 != tmp) {
-        n->e8 = tmp;
-        n->f4 |= 0x40;
+    u32 paletteSizeBytes, paletteData;
+    if (chk(actor)) return 1;
+    paletteSizeBytes = UnitActor_GetSourcePalette(manager, actor, &sourcePalette);
+    if (paletteSizeBytes == 0) return 0;
+    if (actor->paletteBuffer == 0) {
+        actor->paletteSizeBytes = paletteSizeBytes;
+        paletteData = sourcePalette;
+        actor->sourcePalette = paletteData;
+        actor->paletteBuffer = Mem_AllocHeap6(paletteSizeBytes, paletteData);
+        actor->f4 |= 0x40;
+    } else if (actor->paletteSizeBytes = paletteSizeBytes, actor->sourcePalette != sourcePalette) {
+        actor->sourcePalette = sourcePalette;
+        actor->f4 |= 0x40;
         ret |= 2;
     }
-    if (n->ec != 0) {
-        func_0205ed58(s, n);
-        UnitActor_BindPaletteOverrideThunk(n);
+    if (actor->paletteSizeBytes != 0) {
+        func_0205ed58(manager, actor);
+        UnitActor_BindPaletteOverrideThunk(actor);
     }
     return ret;
 }

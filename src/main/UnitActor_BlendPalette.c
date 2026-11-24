@@ -1,45 +1,45 @@
 #include "types.h"
 extern u16 Color_ClampChannel(s32 v);
 extern void UnitActor_BindPaletteOverride(void *o);
-extern void (*const data_02119c98[])(s32, s32, s32, s32 *, s32 *, s32 *);
-typedef struct { u8 p[0xe4]; u16 *dst; u16 *src; u16 n; } O;
+extern void (*const gPaletteColorTransforms[])(s32, s32, s32, s32 *, s32 *, s32 *);
+typedef struct { u8 p[0xe4]; u16 *paletteBuffer; u16 *sourcePalette; u16 paletteSizeBytes; } O;
 
-void UnitActor_BlendPalette(O *o, s32 col, s32 w, s32 mode)
+void UnitActor_BlendPalette(O *actor, s32 color, s32 blendWeight, s32 mode)
 {
     s32 r;
-    s32 r0;
-    s32 tr;
+    s32 sourceRed;
+    s32 colorRed;
     s32 g;
-    u16 half;
-    s32 c;
-    s32 g0;
-    s32 b0;
-    s32 tg;
+    u16 colorCount;
+    s32 sourceColor;
+    s32 sourceGreen;
+    s32 sourceBlue;
+    s32 colorGreen;
     u16 i;
-    void (*fn)(s32, s32, s32, s32 *, s32 *, s32 *);
-    s32 tb;
+    void (*transformColor)(s32, s32, s32, s32 *, s32 *, s32 *);
+    s32 colorBlue;
     s32 b;
-    if (o->dst == 0 || o->src == 0) return;
-    tr = col & 0x1f;
-    tg = (col >> 5) & 0x1f;
-    tb = (col >> 10) & 0x1f;
-    half = (s32)o->n >> 1;
-    fn = data_02119c98[mode];
+    if (actor->paletteBuffer == 0 || actor->sourcePalette == 0) return;
+    colorRed = color & 0x1f;
+    colorGreen = (color >> 5) & 0x1f;
+    colorBlue = (color >> 10) & 0x1f;
+    colorCount = (s32)actor->paletteSizeBytes >> 1;
+    transformColor = gPaletteColorTransforms[mode];
     i = 0;
     goto cond;
 body:
-    c = o->src[i];
-    r = c & 0x1f;
-    g = (c >> 5) & 0x1f;
-    b = (c >> 10) & 0x1f;
-    r0 = r; g0 = g; b0 = b;
-    fn(tr, tg, tb, &r, &g, &b);
-    r = Color_ClampChannel(r0 + ((w * (r - r0)) >> 5));
-    g = Color_ClampChannel(g0 + ((w * (g - g0)) >> 5));
-    b = Color_ClampChannel(b0 + ((w * (b - b0)) >> 5));
-    o->dst[i] = r | (g << 5) | (b << 10);
+    sourceColor = actor->sourcePalette[i];
+    r = sourceColor & 0x1f;
+    g = (sourceColor >> 5) & 0x1f;
+    b = (sourceColor >> 10) & 0x1f;
+    sourceRed = r; sourceGreen = g; sourceBlue = b;
+    transformColor(colorRed, colorGreen, colorBlue, &r, &g, &b);
+    r = Color_ClampChannel(sourceRed + ((blendWeight * (r - sourceRed)) >> 5));
+    g = Color_ClampChannel(sourceGreen + ((blendWeight * (g - sourceGreen)) >> 5));
+    b = Color_ClampChannel(sourceBlue + ((blendWeight * (b - sourceBlue)) >> 5));
+    actor->paletteBuffer[i] = r | (g << 5) | (b << 10);
     i++;
 cond:
-    if (i < half) goto body;
-    UnitActor_BindPaletteOverride(o);
+    if (i < colorCount) goto body;
+    UnitActor_BindPaletteOverride(actor);
 }

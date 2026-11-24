@@ -3,7 +3,7 @@ typedef struct { u32 a, b, c, d, e, f, g, h, i; } G;
 extern G data_02129960;
 extern void OS_SetIrqFunction(u32 a, void (*f)(void));
 extern void OS_EnableIrqMask(u32 a);
-extern void func_02003498(u32 a);
+extern void GX_HBlankIntr(u32 a);
 extern void OS_DisableIrqMask(u32 a);
 extern void func_0204a418(void);
 void func_0204a874(u32 on)
@@ -15,7 +15,7 @@ void func_0204a874(u32 on)
             *ime = 0;
             OS_SetIrqFunction(2, func_0204a418);
             OS_EnableIrqMask(2);
-            func_02003498(1);
+            GX_HBlankIntr(1);
             *ime;
             *ime = 1;
         }
@@ -25,7 +25,7 @@ void func_0204a874(u32 on)
         *ime;
         *ime = 0;
         OS_DisableIrqMask(2);
-        func_02003498(0);
+        GX_HBlankIntr(0);
         *ime;
         *ime = 1;
     }

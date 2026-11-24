@@ -6,7 +6,7 @@ typedef struct { u32 self; u8 p[0x20]; u32 f24; u32 a[18]; s16 h70; } O;
 extern u32 *Battle_GetUnitTable(void);
 extern s32 func_02063414(u32 a, u32 b);
 extern s32 Unit_GetProperty(u32 a, s32 b);
-extern s32 func_0206d828(u32 a);
+extern s32 UnitActor_IsVisibleByUnit(u32 a);
 extern s32 func_020621f8(u32 a);
 extern s32 func_02062228(u32 a, u32 b);
 extern u32 Rand_NextU32(u32 a);
@@ -40,7 +40,7 @@ b1:
     if (func_02063414(o->self, p) == 0) goto nx;
     if (chk(p)) {
         if (f40 == 0) goto nx;
-        if (func_0206d828(p) == 0) goto nx;
+        if (UnitActor_IsVisibleByUnit(p) == 0) goto nx;
     }
     if (func_020621f8(p) != 0) {
         if (f4 == 0) goto nx;

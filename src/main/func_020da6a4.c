@@ -34,7 +34,7 @@ extern Node *List_Remove(Node *, Node *);
 extern void func_020d78c0(Node *);
 extern void func_020d7330(void);
 extern void Task_Kill(void);
-extern void func_020da5b8(void);
+extern void BattleScript_DispatchNative(void);
 
 void func_020da6a4(S *self, s32 b, O *o, Node *flag)
 {
@@ -64,7 +64,7 @@ w2:
             goto w2;
         }
         FileEntry_Close((s32)o);
-        o = ScriptVm_Create(m, 0x800, func_020da5b8);
+        o = ScriptVm_Create(m, 0x800, BattleScript_DispatchNative);
         o->f2d0 = self;
         st = 2;
     }

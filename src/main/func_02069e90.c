@@ -9,7 +9,7 @@ extern void UnitActor_SetAlpha(void *p, s32 a);
 extern s32 func_020e0300(s32 a);
 extern s32 func_020e02d4(s32 a);
 extern void func_020478e4(s32 a, s32 b, s32 c, s32 d);
-extern void func_0205cddc(u8 *p, void *h);
+extern void UnitActor_Release(u8 *p, void *h);
 extern void func_020baa44(s32 a);
 s32 func_02069e90(void *self)
 {
@@ -50,7 +50,7 @@ s32 func_02069e90(void *self)
         i++;
     cond:
         if (i < 2) goto body;
-        func_0205cddc(Battle_GetContext() + 0x1b8 + 0x9c00, h);
+        UnitActor_Release(Battle_GetContext() + 0x1b8 + 0x9c00, h);
         func_020baa44(a);
     }
     return 2;

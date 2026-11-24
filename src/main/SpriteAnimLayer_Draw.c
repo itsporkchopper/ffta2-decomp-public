@@ -21,8 +21,8 @@ static inline void G3_Translate(s32 x, s32 y, s32 z) { REG(0x4000470) = x; REG(0
 static inline void G3_Scale(s32 x, s32 y, s32 z) { REG(0x400046c) = x; REG(0x400046c) = y; REG(0x400046c) = z; }
 extern const s16 data_02114774[8192];
 extern void G3_RotZ(s32 a, s32 b);
-extern s32 func_0203f6f0(s32 a);
-extern s32 func_0203f6fc(s32 a);
+extern s32 Texture_GetWidthCodeThunk(s32 a);
+extern s32 Texture_GetHeightCodeThunk(s32 a);
 extern void func_ov000_01ffb8bc(void *d, s32 a, void *pts, void *col, void *v, s32 h);
 
 s32 SpriteAnimLayer_Draw(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3e, s32 tx0, s32 ty0,
@@ -152,8 +152,8 @@ s32 SpriteAnimLayer_Draw(XX *x, s32 p1, s32 p2, V3 *v, u32 flags, u16 f44, u8 f3
     if (cnt > 0) do {
         en = (Ent *)((u8 *)x->f4 + 4 + k2 * 8);
         d.f8c = (s32)(x->f10 + off);
-        d.f78 = func_0203f6f0(en->w);
-        d.f7c = func_0203f6fc(en->h);
+        d.f78 = Texture_GetWidthCodeThunk(en->w);
+        d.f7c = Texture_GetHeightCodeThunk(en->h);
         w = (s32)((u32)(s32)en->w << 12);
         h = (s32)((u32)(s32)en->h << 12);
         if (t & 2) {

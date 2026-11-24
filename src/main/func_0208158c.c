@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern s32 Unit_GetProperty(void *, s32);
-extern s32 func_0206d828(void *);
+extern s32 UnitActor_IsVisibleByUnit(void *);
 extern s32 func_0209b99c(void *);
 extern void func_0209bacc(void *);
 extern s32 func_0209bc98(void);
@@ -24,8 +24,8 @@ void func_0208158c(void *p, s32 q, u32 flags, T *t)
     s32 h;
     switch (flags & 0x7f) {
     case 0:
-        if (func_0206d828(p) == 0) return;
-        if (func_0209b99c(p) != 0 && (flags & 0x80) == 0 && func_0206d828(p) != 0) {
+        if (UnitActor_IsVisibleByUnit(p) == 0) return;
+        if (func_0209b99c(p) != 0 && (flags & 0x80) == 0 && UnitActor_IsVisibleByUnit(p) != 0) {
             func_0209bacc(p);
             q = 1;
             goto c1;

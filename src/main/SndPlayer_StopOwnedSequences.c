@@ -22,7 +22,7 @@ typedef struct {
 extern S gSndPlayers[];
 
 extern s32 gSndSequencePlayerOwners[];
-extern void func_0201b468(u32, u32);
+extern void NNS_SndPlayerStopSeqByPlayerNo(u32, u32);
 
 void SndPlayer_StopOwnedSequences(S *player)
 {
@@ -30,7 +30,7 @@ void SndPlayer_StopOwnedSequences(S *player)
     goto cond;
 body:
     if (player->slotIndex == gSndSequencePlayerOwners[sequencePlayerIndex]) {
-        func_0201b468(sequencePlayerIndex, 0);
+        NNS_SndPlayerStopSeqByPlayerNo(sequencePlayerIndex, 0);
         gSndSequencePlayerOwners[sequencePlayerIndex] = -1;
     }
     sequencePlayerIndex++;

@@ -23,8 +23,8 @@ extern void func_0201e21c(u32);
 extern void func_0202107c(void);
 extern void GX_DisableBankForLCDC(void);
 extern void GX_SetBankForTex(u32);
-extern void func_02003748(u32);
-extern void func_020039d8(u32);
+extern void GX_SetBankForBG(u32);
+extern void GX_SetBankForOBJ(u32);
 extern void GX_SetBankForTexPltt(u32);
 extern void GX_SetBankForSubBG(u32);
 extern void GX_SetBankForSubOBJ(u32);
@@ -44,8 +44,8 @@ void func_020210b4(u32 a)
     case 2:
         GX_DisableBankForLCDC();
         GX_SetBankForTex(0xb);
-        func_02003748(0x10);
-        func_020039d8(0x20);
+        GX_SetBankForBG(0x10);
+        GX_SetBankForOBJ(0x20);
         GX_SetBankForTexPltt(0x40);
         GX_SetBankForSubBG(4);
         GX_SetBankForSubOBJ(0x100);
@@ -115,8 +115,8 @@ void func_020210b4(u32 a)
     case 9:
         GX_DisableBankForLCDC();
         GX_SetBankForTex(0xb);
-        func_02003748(0x10);
-        func_020039d8(0x20);
+        GX_SetBankForBG(0x10);
+        GX_SetBankForOBJ(0x20);
         GX_SetBankForTexPltt(0x40);
         GX_SetBankForSubBG(4);
         GX_SetBankForSubOBJ(0x100);

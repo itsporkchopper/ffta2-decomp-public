@@ -76,8 +76,8 @@ typedef struct {
 } X;
 
 extern u32 func_ov000_01ffcf68(void);
-extern s32 func_02047600(s32);
-extern s32 func_020476b4(s32 a);
+extern s32 Texture_GetWidthCode(s32);
+extern s32 Texture_GetHeightCode(s32 a);
 extern void func_ov000_01ffb8bc(T2 *a, T1 *b, s16 *c, s16 *d, V *e, u32 f);
 
 #pragma opt_strength_reduction off
@@ -168,8 +168,8 @@ body:
             acc += (u32)e->w * e->h;
             break;
         }
-        t2.f14 = func_02047600(e->w);
-        t2.f18 = func_020476b4(e->h);
+        t2.f14 = Texture_GetWidthCode(e->w);
+        t2.f18 = Texture_GetHeightCode(e->h);
         ww = e->w << 12;
         hh = e->h << 12;
         v[0].x = z;

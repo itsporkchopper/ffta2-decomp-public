@@ -8,7 +8,7 @@ typedef struct {
 } Self;
 
 extern s32 func_02090250(u32, u32);
-extern void func_0204068c(void *, s32, s32, s32);
+extern void SpriteInstance_SetWorldPosition(void *, s32, s32, s32);
 
 #pragma opt_propagation off
 void func_ov011_02142af8(Self *self) {
@@ -17,5 +17,5 @@ void func_ov011_02142af8(Self *self) {
     s16 x = a * 32 + 16;
     s16 y = b * 32 + 16;
     s16 z = (s16)(func_02090250(a, b) << 4);
-    func_0204068c(self->b4, x, z, y);
+    SpriteInstance_SetWorldPosition(self->b4, x, z, y);
 }

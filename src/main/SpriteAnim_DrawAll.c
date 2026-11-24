@@ -9,9 +9,9 @@ typedef struct {
 extern void *__alloca(u32 n);
 extern s32 EventScript_IsQueueActive(void);
 extern u32 SpriteAnim_Draw(N *n, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
-extern s32 func_0204007c(N *n, u32 a, u32 b);
+extern s32 SpriteAnim_DispatchPositionUpdate(N *n, u32 a, u32 b);
 extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, u32 z);
-extern s32 func_0204037c(void *a, void *b);
+extern s32 SpriteAnim_CompareProjectedDepth(void *a, void *b);
 
 void SpriteAnim_DrawAll(S *s)
 {
@@ -41,14 +41,14 @@ c1:
         n = s->list;
         goto c2;
 b2:
-        if (func_0204007c(n, s->f5fb4, 1) != 0) {
+        if (SpriteAnim_DispatchPositionUpdate(n, s->f5fb4, 1) != 0) {
             arr[cnt++] = n;
         }
         n = n->next;
 c2:
         if (n != 0) goto b2;
         if (cnt != 0) {
-            MATH_QSort(arr, cnt, 4, func_0204037c, 0);
+            MATH_QSort(arr, cnt, 4, SpriteAnim_CompareProjectedDepth, 0);
         }
         cnt--;
         goto c3;

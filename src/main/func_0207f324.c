@@ -56,7 +56,7 @@ extern void func_0207db8c(Q *q, u32 b, u32 c, u32 d);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
 extern u32 UnitActor_FindByUnit(u8 *a, u32 b);
-extern void func_0205e754(u32 a, u32 b, u32 c, u32 d);
+extern void UnitActor_SetAnimationLayerVisible(u32 a, u32 b, u32 c, u32 d);
 extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s32 func_02048b88(u32 a);
 extern s32 func_02048b24(u32 a);
@@ -110,8 +110,8 @@ static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
 #define BLOCKX(N) \
     if (w->f38 != 0 && ltff(a)) { \
         if (w->b35 == 1) { \
-            func_0205e754(r5, a->h4, 1, 1); \
-            func_0205e754(r5, a->h4, 2, 0); \
+            UnitActor_SetAnimationLayerVisible(r5, a->h4, 1, 1); \
+            UnitActor_SetAnimationLayerVisible(r5, a->h4, 2, 0); \
         } \
         if (w->b35 != 7 && w->b35 != 8) { \
             if (w->v12 == 0 || w->v12 > 4) { \

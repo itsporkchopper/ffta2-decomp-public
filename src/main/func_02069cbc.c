@@ -11,7 +11,7 @@ extern void func_02065db0(s32 a, s32 b);
 extern void func_0206ebdc(s32 a);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
 extern void func_020ba9f8(s32 a, s32 b, s32 c, s32 d);
-extern void *func_02059a0c(u8 *p, s32 a);
+extern void *UnitActor_GetOrCreateDefault(u8 *p, s32 a);
 extern void UnitActor_SetAlpha(void *p, s32 a);
 s32 func_02069cbc(S *self)
 {
@@ -40,7 +40,7 @@ s32 func_02069cbc(S *self)
         }
     } else {
         func_020ba9f8(a, (u8)b, (u8)c, (u8)d);
-        p = func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, a);
+        p = UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, a);
         UnitActor_SetAlpha(p, 1);
         t = 1;
     w2:

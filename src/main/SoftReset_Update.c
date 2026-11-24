@@ -8,7 +8,7 @@ extern S gSoftResetControl;
 extern u32 SoftReset_IsKeyComboHeld(void);
 extern void func_02113ddc(u32 a);
 extern void OS_WaitVBlankIntr(void);
-extern void func_02003500(void);
+extern void GX_DispOff(void);
 extern void OS_Sleep(u32 a);
 extern void OS_ResetSystem(u32 a);
 
@@ -32,7 +32,7 @@ void SoftReset_Update(void)
     }
     func_02113ddc(0);
     OS_WaitVBlankIntr();
-    func_02003500();
+    GX_DispOff();
     *(vu32 *)0x04001000 &= ~0x10000;
     OS_WaitVBlankIntr();
     OS_WaitVBlankIntr();

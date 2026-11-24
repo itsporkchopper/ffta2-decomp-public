@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 
-extern void func_02048528(u32 a, u32 b, u32 c, u32 d);
+extern void Palette_PulseTint(u32 a, u32 b, u32 c, u32 d);
 extern void UnitActor_BindPaletteOverride(void *o);
 extern void UnitActor_ResetPaletteBuffer(void *o, u32 b, u32 x);
 extern void func_0205ba54(void *o);
@@ -34,7 +34,7 @@ void func_0205def4(O *o, u32 x)
     if (o->da & 0x80) {
         t = (u16)((s32)o->ec >> 1);
         if (t != 0) {
-            func_02048528(a, b, t, 0x7fff);
+            Palette_PulseTint(a, b, t, 0x7fff);
             UnitActor_BindPaletteOverride(o);
             o->da &= ~0x200;
         }

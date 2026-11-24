@@ -76,7 +76,7 @@ extern void OS_SPrintf(void *d, const void *s, u32 a);
 extern const u8 gBattleMburstScriptPath[];
 extern const u8 gBattleSpaScriptPathFmt[];
 extern const u8 data_0211c930[];
-extern void func_020da5b8(void);
+extern void BattleScript_DispatchNative(void);
 extern u16 func_02048f74(u32 a, u32 b, u32 c, u32 d);
 extern u32 func_02062ab4(void *g, u8 *h, u32 a, u16 b, u16 c, u8 d, s32 e, Vt *v);
 extern void func_021145a0(void);
@@ -148,14 +148,14 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
         func_0206db7c(0, 0, 0, 0, 1, a0->vt);
     }
     if (s->b35 != 7 && s->b35 != 8) goto notgame;
-    o->f8 = ScriptVm_Create(File_ReadAllocated((void *)gBattleMburstScriptPath, &l.x, a0->vt, 1), 0x800, func_020da5b8);
+    o->f8 = ScriptVm_Create(File_ReadAllocated((void *)gBattleMburstScriptPath, &l.x, a0->vt, 1), 0x800, BattleScript_DispatchNative);
     goto afterstr;
 notgame:
     {
         u32 k = s->h12;
         if (k != 0 && k <= 4) {
             OS_SPrintf(l.buf, gBattleSpaScriptPathFmt, k);
-            o->f8 = ScriptVm_Create(File_ReadAllocated(l.buf, &l.xx, a0->vt, 1), 0x800, func_020da5b8);
+            o->f8 = ScriptVm_Create(File_ReadAllocated(l.buf, &l.xx, a0->vt, 1), 0x800, BattleScript_DispatchNative);
         }
     }
 afterstr:
@@ -243,7 +243,7 @@ cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f3
         Obj *ob = o->f8;
         u32 r5 = r->b2;
         if (ob != 0) {
-            ob->f21c = func_020da5b8;
+            ob->f21c = BattleScript_DispatchNative;
             ScriptVm_PushArguments(o->f8, data_0211c930, s->f38, s->b34);
             {
                 s32 n = ScriptVm_CallFunction(o->f8, 0, 1);

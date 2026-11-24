@@ -24,7 +24,7 @@ extern S gSndPlayers[];
 extern S *SndPlayer_ResetVolume(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
-extern void func_0201b4c4(void *);
+extern void NNS_SndHandleInit(void *);
 
 S *SndPlayer_CopyArchiveView(u32 destinationSlot, u32 sourceSlot)
 {
@@ -36,6 +36,6 @@ S *SndPlayer_CopyArchiveView(u32 destinationSlot, u32 sourceSlot)
     destinationPlayer->active = 1;
     destinationPlayer->slotIndex = destinationSlot;
     MI_CpuCopy8(sourcePlayer, destinationPlayer, 0x94);
-    func_0201b4c4(destinationPlayer->sequenceHandle);
+    NNS_SndHandleInit(destinationPlayer->sequenceHandle);
     return destinationPlayer;
 }

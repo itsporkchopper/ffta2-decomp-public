@@ -14,12 +14,12 @@ extern N *func_0207b9a0(void *, N *);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 Battle_GetContext(void);
 extern Q *UnitActor_FindByUnit(s32, void *);
-extern s32 func_02059654(void);
+extern s32 UnitActor_IsVisible(void);
 extern void UnitActor_GetRenderPositionByUnit(void *, void *);
 extern void func_0206ddd4(s32, s32, s32);
 extern s32 Battle_GetCameraMoveState(void);
 extern void func_0208158c(void *, s32, s32, void *);
-extern s32 func_0206d828(void *);
+extern s32 UnitActor_IsVisibleByUnit(void *);
 extern s32 UnitActor_GetAlphaByUnit(void *);
 extern void UnitActor_QueueFadeByUnit(void *, s32, s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
@@ -49,7 +49,7 @@ top:
     {
         Q *q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, n->f10);
         if (q != 0) {
-            if (func_02059654() == 0) sel = 1;
+            if (UnitActor_IsVisible() == 0) sel = 1;
         }
     }
     if (flag == 0) {
@@ -79,7 +79,7 @@ c1:
         Q *q = UnitActor_FindByUnit((s32)s->f9db8, n->f10);
         if (q != 0) {
             q->f4 |= 1;
-            if (func_0206d828(n->f10) != 0 && UnitActor_GetAlphaByUnit(n->f10) != 0) {
+            if (UnitActor_IsVisibleByUnit(n->f10) != 0 && UnitActor_GetAlphaByUnit(n->f10) != 0) {
                 UnitActor_QueueFadeByUnit(n->f10, 0x10, 1);
                 goto c2;
 b2:

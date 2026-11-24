@@ -34,8 +34,8 @@ typedef struct {
     u8 out[0x30];
 } L;
 extern void func_0203c3dc(void *out, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-extern s32 func_02047600(s32 a);
-extern s32 func_020476b4(s32 a);
+extern s32 Texture_GetWidthCode(s32 a);
+extern s32 Texture_GetHeightCode(s32 a);
 extern s32 func_ov000_01ffcf68(void);
 extern void func_ov000_01ffb8bc(void *a, void *b, void *c, void *d, void *e, s32 f);
 void func_021038b8(P *p, E *e)
@@ -76,8 +76,8 @@ void func_021038b8(P *p, E *e)
     l.ob.st2 = l.ob.st;
     l.ob.f30 = p->f14;
     l.ob.f28 = p->f10;
-    l.ob.f14 = func_02047600(0x10);
-    l.ob.f18 = func_020476b4(0x10);
+    l.ob.f14 = Texture_GetWidthCode(0x10);
+    l.ob.f18 = Texture_GetHeightCode(0x10);
     z = e->z + e->f26;
     if (e->b29 & 2) {
         l.m[0] = 0xf000;

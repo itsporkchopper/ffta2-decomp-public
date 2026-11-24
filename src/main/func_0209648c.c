@@ -32,7 +32,7 @@ extern void func_02096098(s32 p, Q *q);
 extern void func_02096210(s32 p, Q *q, s32 n);
 extern u8 *Unit_GetProperty(s32 p, s32 k);
 extern u8 *Battle_GetContext(void);
-extern void func_02059a0c(u8 *a, s32 p);
+extern void UnitActor_GetOrCreateDefault(u8 *a, s32 p);
 extern void UnitActor_SetAlphaByUnit(s32 p, s32 k);
 extern s32 func_020ba924(L *l);
 
@@ -102,7 +102,7 @@ s32 func_0209648c(s32 a, u32 b, u32 c, u32 d, u8 e)
         }
     }
     if (g == 0) {
-        func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, p);
+        UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, p);
     }
     if (fl != 0) {
         UnitActor_SetAlphaByUnit(p, 0);

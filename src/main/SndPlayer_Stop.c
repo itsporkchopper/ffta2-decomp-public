@@ -21,12 +21,12 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-extern void func_0201b458(void *);
+extern void NNS_SndPlayerStopSeq(void *);
 
 void SndPlayer_Stop(S *player)
 {
     player->volumeFx12 = 0;
     player->fadeStepsRemaining = 0;
     player->appliedVolumeFx12 = 0;
-    func_0201b458(player->sequenceHandle);
+    NNS_SndPlayerStopSeq(player->sequenceHandle);
 }

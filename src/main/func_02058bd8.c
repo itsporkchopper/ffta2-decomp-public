@@ -19,8 +19,8 @@ extern u8 *List_Remove(u8 *, u8 *);
 extern u8 *List_Append(u8 *, u8 *);
 extern void *UnitActor_GetUnit(O *);
 extern u32 func_02065d94(void *);
-extern void func_02040658(I *, u8 *);
-extern void func_02040640(I *, u8 *);
+extern void SpriteAnim_DetachInstance(I *, u8 *);
+extern void SpriteAnim_AttachInstance(I *, u8 *);
 
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
@@ -67,12 +67,12 @@ u32 func_02058bd8(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u8 p6, u32 p7, u32 p
                 goto icond;
             ibody:
                 if (List_FindByKey(w->f5b4[i]->p10->f150, w->f5ac + off) != 0) {
-                    func_02040658(w->f5b4[i]->p10, w->f5ac + off);
+                    SpriteAnim_DetachInstance(w->f5b4[i]->p10, w->f5ac + off);
                 }
                 p = p->next;
             icond:
                 if (p != 0) goto ibody;
-                func_02040640(w->f5b0[i]->p10, w->f5ac + off);
+                SpriteAnim_AttachInstance(w->f5b0[i]->p10, w->f5ac + off);
             }
         }
         i++;

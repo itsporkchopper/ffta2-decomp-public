@@ -2,9 +2,9 @@
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *, u32);
 
-u32 UnitActor_GetAlphaByUnit(u32 a)
+u32 UnitActor_GetAlphaByUnit(u32 unit)
 {
-    u8 *r = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a);
-    if (r == 0) return 0;
-    return r[0x5a];
+    u8 *actor = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, unit);
+    if (actor == 0) return 0;
+    return actor[0x5a];
 }

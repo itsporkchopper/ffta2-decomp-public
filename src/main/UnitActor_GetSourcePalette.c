@@ -5,29 +5,29 @@ extern u32 SpriteAnim_GetPaletteData(void *a, void *b, u32 *c);
 
 typedef struct {
     u8 pad[0x10];
-    void *f10;
+    void *animation;
 } Q;
 
 typedef struct {
     u8 pad[0x74];
-    Q *f74;
+    Q *animationEntry;
     u8 pad2[0xe8 - 0x78];
-    u32 e8;
-    u16 ec;
+    u32 sourcePalette;
+    u16 paletteSizeBytes;
 } O;
 
-u32 UnitActor_GetSourcePalette(u8 *a, O *o, u32 *out)
+u32 UnitActor_GetSourcePalette(u8 *manager, O *actor, u32 *paletteDataOut)
 {
-    u32 r;
-    func_020580dc(o);
-    if (o->f74 == 0) {
-        r = 0;
+    u32 paletteSizeBytes;
+    func_020580dc(actor);
+    if (actor->animationEntry == 0) {
+        paletteSizeBytes = 0;
     } else {
-        r = SpriteAnim_GetPaletteData(*(void **)(a + 0x25a4), o->f74->f10, out);
+        paletteSizeBytes = SpriteAnim_GetPaletteData(*(void **)(manager + 0x25a4), actor->animationEntry->animation, paletteDataOut);
     }
-    if (r == 0) {
-        *out = o->e8;
-        r = o->ec;
+    if (paletteSizeBytes == 0) {
+        *paletteDataOut = actor->sourcePalette;
+        paletteSizeBytes = actor->paletteSizeBytes;
     }
-    return r;
+    return paletteSizeBytes;
 }

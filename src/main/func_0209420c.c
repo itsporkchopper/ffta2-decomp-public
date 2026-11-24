@@ -2,7 +2,7 @@
 extern u8 *Battle_GetContext(void);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 UnitActor_FindByUnit();
-extern void func_0205cddc();
+extern void UnitActor_Release();
 extern void func_020baa44();
 static inline BOOL f8(u32 a) { return (Unit_GetProperty(a, 8) & 8) != 0; }
 void func_0209420c(u32 a)
@@ -11,7 +11,7 @@ void func_0209420c(u32 a)
     u32 r;
     if (f8(a)) {
         r = UnitActor_FindByUnit(p + 0x9c00, a);
-        if (r != 0) func_0205cddc(p + 0x9c00, r);
+        if (r != 0) UnitActor_Release(p + 0x9c00, r);
     }
     func_020baa44(a);
 }

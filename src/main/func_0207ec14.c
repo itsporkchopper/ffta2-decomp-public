@@ -51,7 +51,7 @@ extern s32 func_02048a3c(u32 a);
 extern void func_02024750(u32 a, u32 b, u32 c, u8 *d, u32 e, u32 f);
 extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
-extern s32 func_020da5b8(S *s, u32 m);
+extern s32 BattleScript_DispatchNative(S *s, u32 m);
 
 s32 func_0207ec14(S *self, u32 msg)
 {
@@ -209,5 +209,5 @@ s32 func_0207ec14(S *self, u32 msg)
         return 2;
     }
     Ldef:
-    return func_020da5b8(self, msg);
+    return BattleScript_DispatchNative(self, msg);
 }

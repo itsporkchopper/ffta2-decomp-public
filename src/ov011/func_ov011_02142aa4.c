@@ -7,7 +7,7 @@ typedef struct {
 } Self;
 
 extern u32 Unit_GetProperty(void *, s32);
-extern void func_0204069c(void *, u32);
+extern void SpriteInstance_SetColor(void *, u32);
 
 static inline BOOL fl(void *o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
@@ -16,5 +16,5 @@ static inline BOOL fl(void *o, u32 m) {
 void func_ov011_02142aa4(Self *self) {
     if (self->p58 == 0) return;
     if (fl(self->p0, 0x200)) return;
-    func_0204069c((u8 *)self + 4, 0x7fff);
+    SpriteInstance_SetColor((u8 *)self + 4, 0x7fff);
 }

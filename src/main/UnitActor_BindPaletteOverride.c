@@ -4,28 +4,28 @@ extern void SpriteAnim_InvalidatePaletteUploads(void *a);
 
 typedef struct {
     u8 pad[0x14c];
-    u32 f14c;
+    u32 paletteOverride;
 } R;
 
 typedef struct {
     u8 pad[0x10];
-    R *f10;
+    R *animation;
 } Q;
 
 typedef struct {
     u8 pad[0x74];
-    Q *f74;
+    Q *animationEntry;
     u8 pad2[0xda - 0x78];
     u16 da;
     u8 pad3[0xe4 - 0xdc];
-    u32 e4;
+    u32 paletteBuffer;
 } O;
 
-u32 UnitActor_BindPaletteOverride(O *o)
+u32 UnitActor_BindPaletteOverride(O *actor)
 {
-    if (o->f74 == 0) return 0;
-    o->f74->f10->f14c = o->e4;
-    o->da |= 0x2000;
-    SpriteAnim_InvalidatePaletteUploads(o->f74->f10);
+    if (actor->animationEntry == 0) return 0;
+    actor->animationEntry->animation->paletteOverride = actor->paletteBuffer;
+    actor->da |= 0x2000;
+    SpriteAnim_InvalidatePaletteUploads(actor->animationEntry->animation);
     return 1;
 }

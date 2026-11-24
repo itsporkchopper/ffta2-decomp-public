@@ -9,7 +9,7 @@ extern void *UnitActor_GetUnit(N *);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020621f8(void *);
 extern void func_0205d654(void *);
-extern void func_0205cddc(S *, N *);
+extern void UnitActor_Release(S *, N *);
 extern void Unit_SetFlag(void *, s32, s32);
 extern void UnitActor_SetVisibleByUnit(void *, s32);
 extern void UnitActor_SetAlphaByUnit(void *, s32);
@@ -57,7 +57,7 @@ loop:
         if (n->f4 & 1) {
             if (!m(o, 1)) a[i] = 1;
         }
-        func_0205cddc(s, n);
+        UnitActor_Release(s, n);
         c[i] = func_020621f8(o);
         b[i] = 1;
         p[i] = o;

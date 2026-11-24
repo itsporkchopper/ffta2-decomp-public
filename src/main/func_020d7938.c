@@ -5,7 +5,7 @@ extern const char data_0211dbf4[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern O *UnitActor_FindByUnit(void *, s32);
-extern void func_0205da24(O *, s16 *, s16 *, s16 *);
+extern void UnitActor_GetWorldPosition(O *, s16 *, s16 *, s16 *);
 #pragma opt_propagation off
 s32 func_020d7938(void *self)
 {
@@ -17,7 +17,7 @@ s32 func_020d7938(void *self)
     o = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
     l = o->f70;
     if (l == 0) {
-        func_0205da24(o, &p[0], &p[1], &p[2]);
+        UnitActor_GetWorldPosition(o, &p[0], &p[1], &p[2]);
     } else {
         u16 x = l->x;
         u16 y = l->y;

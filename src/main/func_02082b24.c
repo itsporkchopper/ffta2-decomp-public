@@ -22,7 +22,7 @@ extern u8 *Mem_AllocHeap5(u32);
 extern void ScriptVm_BindProgram(void *, u32, u32, void *);
 extern Task *Task_Create(u32, void *, u32, u32);
 extern void func_02082afc(void);
-extern void func_020da5b8(void);
+extern void BattleScript_DispatchNative(void);
 extern void ScriptVm_PrepareEntryCall(void *, const void *, u32, u32, s32);
 extern void Task_Pause(T *);
 extern u32 Unit_GetProperty(u32, u32);
@@ -30,7 +30,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_AreAllQueuesEmpty(void *);
 extern void func_02049674(u32, T *);
 extern u32 UnitActor_FindByUnit(void *, u32);
-extern void func_0205cddc(void *, u32);
+extern void UnitActor_Release(void *, u32);
 extern void func_020611b8(void *, u32, u32, u32, u32 *, u32, u32);
 extern s32 func_020adbe4(void);
 extern void func_020ad2dc(u32 *, u32, u32);
@@ -79,7 +79,7 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
     sz = ScriptVm_GetContextSizeForProgram(r7, 0x800);
     buf = Mem_AllocHeap5(sz);
     MI_CpuFill8(buf, 0, sz);
-    ScriptVm_BindProgram(buf, r7, 0x800, func_020da5b8);
+    ScriptVm_BindProgram(buf, r7, 0x800, BattleScript_DispatchNative);
     task = Task_Create(5, func_02082afc, 0x1000, 0xa9);
     task->f8 = &st;
     st.f4 = (u32)&w;
@@ -115,7 +115,7 @@ b3:
 c3:
     if (*(u32 *)(Battle_GetContext() + 0x3000 + 0xdd0) != 0) goto b3;
     if (d != 0) {
-        func_0205cddc(self + 0x1b8 + 0x9c00, UnitActor_FindByUnit(self + 0x1b8 + 0x9c00, d));
+        UnitActor_Release(self + 0x1b8 + 0x9c00, UnitActor_FindByUnit(self + 0x1b8 + 0x9c00, d));
         func_020611b8(self + 0x380 + 0xc000, 0, 0x18, 0, &d, 1, *(u16 *)(self + 0xc400 + 0x66));
         if (func_020adbe4() != 0) {
             func_020ad2dc(&d, 1, 1);

@@ -1,10 +1,10 @@
 #include "types.h"
-typedef struct { u8 p[0x10]; u8 f10; u8 f11; u16 f12; u16 f14; } O;
-void UnitActor_QueueAnimationCommand(void *a, O *(*fn)(void *, s32), s32 b, u16 c, u8 d, u32 e)
+typedef struct { u8 p[0x10]; u8 kind; u8 facing; u16 flags; u16 animationId; } O;
+void UnitActor_QueueAnimationCommand(void *manager, O *(*insertCommand)(void *, s32), s32 actor, u16 animationId, u8 facing, u32 flags)
 {
-    O *o = fn(a, b);
-    o->f10 = 0;
-    o->f14 = c;
-    o->f12 = e | 1;
-    o->f11 = d;
+    O *command = insertCommand(manager, actor);
+    command->kind = 0;
+    command->animationId = animationId;
+    command->flags = flags | 1;
+    command->facing = facing;
 }

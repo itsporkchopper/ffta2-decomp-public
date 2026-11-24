@@ -87,7 +87,7 @@ extern void MTX_Scale43_(M *, s32, s32, s32);
 extern void MTX_RotZ43_(M *, s32, s32);
 extern void MTX_Concat43(M *, M *, M *);
 extern s32 FX_Div(s32, s32);
-extern s32 func_02048134(u32);
+extern s32 Color_GetWeightedGrayLevel(u32);
 extern s32 GraphicsTransferQueue_ContainsTransfer(void *, void *);
 extern void TransferQueue_Push(s32, void *, void *, u32);
 
@@ -353,7 +353,7 @@ void func_020e91e8(Self *self, M *mat, N *node, s32 id, float t, s16 lv, void (*
             Bb = (Bb * (fxm(c2B, blend) >> 12)) / 31;
             break;
         case 4: {
-            s32 v = func_02048134((u16)((c2R >> 12) | ((c2G >> 12) << 5) | ((c2B >> 12) << 10)));
+            s32 v = Color_GetWeightedGrayLevel((u16)((c2R >> 12) | ((c2G >> 12) << 5) | ((c2B >> 12) << 10)));
             R += (blend * ((v * (c2R >> 12)) / 31 - R)) / 31;
             G += (blend * ((v * (c2G >> 12)) / 31 - G)) / 31;
             Bb += (blend * ((v * (c2B >> 12)) / 31 - Bb)) / 31;

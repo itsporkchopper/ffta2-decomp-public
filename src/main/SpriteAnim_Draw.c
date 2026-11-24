@@ -17,7 +17,7 @@ typedef struct {
 } A;
 
 extern s32 SpriteAnim_IsDrawable(A *a);
-extern s32 func_0204007c(A *a, u32 b, u32 c);
+extern s32 SpriteAnim_DispatchPositionUpdate(A *a, u32 b, u32 c);
 extern s32 func_02040740(u32 v);
 extern u32 SpriteAnimLayer_Draw(E *x, u32 a, u32 b, V *v, u32 flags, u32 f44, u32 f3e, s32 f38, s32 f39,
                          u32 f30, u32 f34, u32 f3c, u32 r9, u16 *p, s32 lr, u32 ip);
@@ -37,7 +37,7 @@ u32 SpriteAnim_Draw(A *anim, u32 polygonId, u32 c, u32 updatePositionCallback, u
         return polygonId;
     }
     if (updatePositions != 0) {
-        func_0204007c(anim, updatePositionCallback, c);
+        SpriteAnim_DispatchPositionUpdate(anim, updatePositionCallback, c);
     }
     t = anim->flags;
     instance = anim->instances;

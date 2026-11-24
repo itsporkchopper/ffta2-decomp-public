@@ -72,7 +72,7 @@ extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern void UiNumber_SetValue(void *a, u32 b, u32 c);
 extern u32 func_020f5230(u32 a);
-extern Q *func_0206d78c(u32 a);
+extern Q *UnitActor_GetRenderInstanceByUnit(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, void *c);
 extern u32 Text_GetSizeWithTerminator(u32 a);
 extern void func_0204acf4(void *a, u32 b, u32 c);
@@ -141,7 +141,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
         UiElement_SetVisibleWithChildren(sp0, r7);
     }
     if (r4 != 0 && ((u32 *)((u8 *)a + 0x394))[d] != 0) {
-        Q *q = func_0206d78c(((u32 *)((u8 *)a + 0x394))[d]);
+        Q *q = UnitActor_GetRenderInstanceByUnit(((u32 *)((u8 *)a + 0x394))[d]);
         W1 *w = *(W1 **)((u8 *)a + 0x3f0);
         s32 x = a->f30c + w->f1c;
         if (d % 2 == 0) x += 0xe;

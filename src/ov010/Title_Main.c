@@ -31,8 +31,8 @@ extern G *gTitle;
 
 
 extern void func_ov010_0213400c(A *a);
-extern void func_0201b2b4(u32);
-extern void func_02003608(u32, u32);
+extern void NNS_SndSetMasterVolume(u32);
+extern void GXx_SetMasterBrightness_(u32, u32);
 extern void func_0201ddf0(A *a, void *f);
 extern void func_021129a4(void);
 extern void func_0208a55c(u32, u32, u32);
@@ -96,8 +96,8 @@ s32 Title_Main(A *a)
     s32 r;
 
     func_ov010_0213400c(a);
-    func_0201b2b4(0x7f);
-    func_02003608(0x400006c, 0);
+    NNS_SndSetMasterVolume(0x7f);
+    GXx_SetMasterBrightness_(0x400006c, 0);
     func_0201ddf0(a, func_ov010_02134a18);
     sel = gTitle->wec;
     r6 = gTitle->wf0;

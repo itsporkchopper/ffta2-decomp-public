@@ -224,7 +224,7 @@ src/main/GXS_LoadOBJPltt.c:
     complete
     .text       start:0x0200542c end:0x02005484
 
-src/main/func_020039d8.c:
+src/main/GX_SetBankForOBJ.c:
     complete
     .text       start:0x020039d8 end:0x02003b28
 
@@ -496,7 +496,7 @@ src/main/VEC_CrossProduct.c:
     complete
     .text       start:0x02002da0 end:0x02002e24
 
-src/main/func_02003f94.c:
+src/main/GX_SetBankForClearImage.c:
     complete
     .text       start:0x02003f94 end:0x020040c8
 
@@ -824,7 +824,7 @@ src/main/OS_SetThreadPriority.c:
     complete
     .text       start:0x02007414 end:0x020074bc
 
-src/main/func_0200334c.c:
+src/main/GX_Init.c:
     complete
     .text       start:0x0200334c end:0x02003498
 
@@ -880,15 +880,15 @@ src/main/OSi_DequeueItem.c:
     complete
     .text       start:0x02007ab4 end:0x02007ad8
 
-src/main/func_02003498.c:
+src/main/GX_HBlankIntr.c:
     complete
     .text       start:0x02003498 end:0x020034cc
 
-src/main/func_020034cc.c:
+src/main/GX_VBlankIntr.c:
     complete
     .text       start:0x020034cc end:0x02003500
 
-src/main/func_02003500.c:
+src/main/GX_DispOff.c:
     complete
     .text       start:0x02003500 end:0x0200353c
 
@@ -900,7 +900,7 @@ src/main/GXS_SetGraphicsMode.c:
     complete
     .text       start:0x020035ec end:0x02003608
 
-src/main/func_02003608.c:
+src/main/GXx_SetMasterBrightness_.c:
     complete
     .text       start:0x02003608 end:0x02003630
 
@@ -928,7 +928,7 @@ src/main/OSi_CountUpTick.c:
     complete
     .text       start:0x020085cc end:0x02008634
 
-src/main/func_0200353c.c:
+src/main/GX_DispOn.c:
     complete
     .text       start:0x0200353c end:0x02003584
 
@@ -988,7 +988,7 @@ src/main/GX_VRAMCNT_SetLCDC_.c:
     complete
     .text       start:0x02003690 end:0x02003748
 
-src/main/func_02003748.c:
+src/main/GX_SetBankForBG.c:
     complete
     .text       start:0x02003748 end:0x020039d8
 
@@ -1592,7 +1592,7 @@ src/main/FSi_EmptyArchiveProc.c:
     complete
     .text       start:0x0200c6d0 end:0x0200c6d8
 
-src/main/func_0200e238.c:
+src/main/PMi_SendSleepStart.c:
     complete
     .text       start:0x0200e238 end:0x0200e2cc
 
@@ -1720,7 +1720,7 @@ src/main/PMi_SendPxiData.c:
     complete
     .text       start:0x0200e610 end:0x0200e63c
 
-src/main/func_0200e4e0.c:
+src/main/PM_ForceToPowerOffAsync.c:
     complete
     .text       start:0x0200e4e0 end:0x0200e58c
 
@@ -1732,11 +1732,11 @@ src/main/CARDi_LockResource.c:
     complete
     .text       start:0x0200f304 end:0x0200f388
 
-src/main/func_0200e940.c:
+src/main/PM_SetLCDPower.c:
     complete
     .text       start:0x0200e940 end:0x0200e960
 
-src/main/func_0200e960.c:
+src/main/PM_GetLCDPower.c:
     complete
     .text       start:0x0200e960 end:0x0200e97c
 
@@ -1776,7 +1776,7 @@ src/main/vsnprintf.c:
     complete
     .text       start:0x02013ef4 end:0x02013f5c
 
-src/main/func_0200e86c.c:
+src/main/PMi_SetLCDPower.c:
     complete
     .text       start:0x0200e86c end:0x0200e940
 
@@ -2236,19 +2236,19 @@ src/main/ExpHeap_RemoveBlock.c:
     complete
     .text       start:0x0201a9f8 end:0x0201aa20
 
-src/main/func_0201b9cc.c:
+src/main/NnsSeqPlayer_InsertPriorityList.c:
     complete
     .text       start:0x0201b9cc end:0x0201ba20
 
-src/main/func_0201ba20.c:
+src/main/NnsSeqPlayer_ForceStopSequence.c:
     complete
     .text       start:0x0201ba20 end:0x0201ba58
 
-src/main/func_0201ba58.c:
+src/main/NnsSeqPlayer_AllocateByPriority.c:
     complete
     .text       start:0x0201ba58 end:0x0201bac0
 
-src/main/func_0201bac0.c:
+src/main/NnsSeqPlayer_ReleaseState.c:
     complete
     .text       start:0x0201bac0 end:0x0201bb44
 
@@ -2308,99 +2308,99 @@ src/main/func_0201b1d0.c:
     complete
     .text       start:0x0201b1d0 end:0x0201b1fc
 
-src/main/func_0201b1fc.c:
+src/main/NNS_SndInit.c:
     complete
     .text       start:0x0201b1fc end:0x0201b284
 
-src/main/func_0201b284.c:
+src/main/NNS_SndMain.c:
     complete
     .text       start:0x0201b284 end:0x0201b2b4
 
-src/main/func_0201b2b4.c:
+src/main/NNS_SndSetMasterVolume.c:
     complete
     .text       start:0x0201b2b4 end:0x0201b2c0
 
-src/main/func_0201b2c0.c:
+src/main/NnsSound_BeginSleep.c:
     complete
     .text       start:0x0201b2c0 end:0x0201b2f8
 
-src/main/func_0201b2f8.c:
+src/main/NnsSound_EndSleep.c:
     complete
     .text       start:0x0201b2f8 end:0x0201b304
 
-src/main/func_0201b304.c:
+src/main/NNS_SndUnlockChannel.c:
     complete
     .text       start:0x0201b304 end:0x0201b334
 
-src/main/func_0201b334.c:
+src/main/NNS_SndUnlockCapture.c:
     complete
     .text       start:0x0201b334 end:0x0201b350
 
-src/main/func_0201b350.c:
+src/main/NNS_SndFreeAlarm.c:
     complete
     .text       start:0x0201b350 end:0x0201b370
 
-src/main/func_0201b370.c:
+src/main/NNSi_SndInitResourceMgr.c:
     complete
     .text       start:0x0201b370 end:0x0201b38c
 
-src/main/func_0201b38c.c:
+src/main/NNS_SndPlayerSetPlayableSeqCount.c:
     complete
     .text       start:0x0201b38c end:0x0201b3ac
 
-src/main/func_0201b3ac.c:
+src/main/NNS_SndPlayerSetAllocatableChannel.c:
     complete
     .text       start:0x0201b3ac end:0x0201b3c4
 
-src/main/func_0201b3c4.c:
+src/main/NNS_SndPlayerCreateHeap.c:
     complete
     .text       start:0x0201b3c4 end:0x0201b458
 
-src/main/func_0201b458.c:
+src/main/NNS_SndPlayerStopSeq.c:
     complete
     .text       start:0x0201b458 end:0x0201b468
 
-src/main/func_0201b468.c:
+src/main/NNS_SndPlayerStopSeqByPlayerNo.c:
     complete
     .text       start:0x0201b468 end:0x0201b4c4
 
-src/main/func_0201b4c4.c:
+src/main/NNS_SndHandleInit.c:
     complete
     .text       start:0x0201b4c4 end:0x0201b4d0
 
-src/main/func_0201b4d0.c:
+src/main/NNS_SndHandleReleaseSeq.c:
     complete
     .text       start:0x0201b4d0 end:0x0201b4f0
 
-src/main/func_0201b4f0.c:
+src/main/NNS_SndPlayerSetVolume.c:
     complete
     .text       start:0x0201b4f0 end:0x0201b504
 
-src/main/func_0201b504.c:
+src/main/NNS_SndPlayerSetInitialVolume.c:
     complete
     .text       start:0x0201b504 end:0x0201b518
 
-src/main/func_0201b518.c:
+src/main/NNS_SndPlayerSetChannelPriority.c:
     complete
     .text       start:0x0201b518 end:0x0201b538
 
-src/main/func_0201b538.c:
+src/main/NNS_SndPlayerSetSeqNo.c:
     complete
     .text       start:0x0201b538 end:0x0201b55c
 
-src/main/func_0201b55c.c:
+src/main/NNS_SndPlayerSetSeqArcNo.c:
     complete
     .text       start:0x0201b55c end:0x0201b588
 
-src/main/func_0201b588.c:
+src/main/NNSi_SndPlayerInit.c:
     complete
     .text       start:0x0201b588 end:0x0201b63c
 
-src/main/func_0201b63c.c:
+src/main/NNSi_SndPlayerMain.c:
     complete
     .text       start:0x0201b63c end:0x0201b7a0
 
-src/main/func_0201b7a0.c:
+src/main/NNSi_SndPlayerAllocSeqPlayer.c:
     complete
     .text       start:0x0201b7a0 end:0x0201b838
 
@@ -2408,11 +2408,11 @@ src/main/func_0201b838.c:
     complete
     .text       start:0x0201b838 end:0x0201b844
 
-src/main/func_0201b844.c:
+src/main/NNSi_SndPlayerStartSeq.c:
     complete
     .text       start:0x0201b844 end:0x0201b894
 
-src/main/func_0201b894.c:
+src/main/NNSi_SndPlayerStopSeq.c:
     complete
     .text       start:0x0201b894 end:0x0201b8e0
 
@@ -2420,19 +2420,19 @@ src/main/func_0201b8e0.c:
     complete
     .text       start:0x0201b8e0 end:0x0201b934
 
-src/main/func_0201b934.c:
+src/main/NnsSeqPlayer_InitState.c:
     complete
     .text       start:0x0201b934 end:0x0201b97c
 
-src/main/func_0201b97c.c:
+src/main/NnsSeqPlayer_InsertPlayerList.c:
     complete
     .text       start:0x0201b97c end:0x0201b9cc
 
-src/main/func_0201bb44.c:
+src/main/NnsSeqPlayer_DisposeHeap.c:
     complete
     .text       start:0x0201bb44 end:0x0201bb94
 
-src/main/func_0201bb94.c:
+src/main/NnsSeqPlayer_SetPriority.c:
     complete
     .text       start:0x0201bb94 end:0x0201bbf4
 
@@ -2484,11 +2484,11 @@ src/main/func_0201bd6c.c:
     complete
     .text       start:0x0201bd6c end:0x0201bd9c
 
-src/main/func_0201bd9c.c:
+src/main/NNSi_SndCaptureInit.c:
     complete
     .text       start:0x0201bd9c end:0x0201bdb4
 
-src/main/func_0201bdb4.c:
+src/main/NNSi_SndCaptureMain.c:
     complete
     .text       start:0x0201bdb4 end:0x0201be3c
 
@@ -2512,11 +2512,11 @@ src/main/func_0201cd68.c:
     complete
     .text       start:0x0201cd68 end:0x0201ce30
 
-src/main/func_0201bf2c.c:
+src/main/NNSi_SndCaptureBeginSleep.c:
     complete
     .text       start:0x0201bf2c end:0x0201bf8c
 
-src/main/func_0201bf8c.c:
+src/main/NNSi_SndCaptureEndSleep.c:
     complete
     .text       start:0x0201bf8c end:0x0201c010
 
@@ -2964,23 +2964,23 @@ src/main/func_0201d538.c:
     complete
     .text       start:0x0201d538 end:0x0201d578
 
-src/main/func_0201d578.c:
+src/main/NNSi_SndFaderInit.c:
     complete
     .text       start:0x0201d578 end:0x0201d590
 
-src/main/func_0201d590.c:
+src/main/NNSi_SndFaderSet.c:
     complete
     .text       start:0x0201d590 end:0x0201d5b8
 
-src/main/func_0201d5b8.c:
+src/main/NNSi_SndFaderGet.c:
     complete
     .text       start:0x0201d5b8 end:0x0201d5ec
 
-src/main/func_0201d5ec.c:
+src/main/NNSi_SndFaderUpdate.c:
     complete
     .text       start:0x0201d5ec end:0x0201d604
 
-src/main/func_0201d604.c:
+src/main/NNSi_SndFaderIsFinished.c:
     complete
     .text       start:0x0201d604 end:0x0201d61c
 
@@ -5028,11 +5028,11 @@ src/main/SpriteInstance_Init.c:
     complete
     .text       start:0x0203f468 end:0x0203f4bc
 
-src/main/func_0203f6f0.c:
+src/main/Texture_GetWidthCodeThunk.c:
     complete
     .text       start:0x0203f6f0 end:0x0203f6fc
 
-src/main/func_0203f6fc.c:
+src/main/Texture_GetHeightCodeThunk.c:
     complete
     .text       start:0x0203f6fc end:0x0203f708
 
@@ -5132,7 +5132,7 @@ src/main/SndPlayer_ResetVolume.c:
     complete
     .text       start:0x02042058 end:0x02042080
 
-src/main/func_0204000c.c:
+src/main/SpriteAnim_UpdateInstancePositions.c:
     complete
     .text       start:0x0204000c end:0x02040040
 
@@ -5144,7 +5144,7 @@ src/main/SpriteAnim_IsDrawable.c:
     complete
     .text       start:0x02040054 end:0x0204007c
 
-src/main/func_0204007c.c:
+src/main/SpriteAnim_DispatchPositionUpdate.c:
     complete
     .text       start:0x0204007c end:0x020400a0
 
@@ -5156,31 +5156,31 @@ src/main/func_02040630.c:
     complete
     .text       start:0x02040630 end:0x02040640
 
-src/main/func_02040640.c:
+src/main/SpriteAnim_AttachInstance.c:
     complete
     .text       start:0x02040640 end:0x02040658
 
-src/main/func_02040658.c:
+src/main/SpriteAnim_DetachInstance.c:
     complete
     .text       start:0x02040658 end:0x02040670
 
-src/main/func_02040670.c:
+src/main/SpriteInstance_SetScale.c:
     complete
     .text       start:0x02040670 end:0x0204067c
 
-src/main/func_0204067c.c:
+src/main/SpriteInstance_SetAlpha.c:
     complete
     .text       start:0x0204067c end:0x0204068c
 
-src/main/func_0204068c.c:
+src/main/SpriteInstance_SetWorldPosition.c:
     complete
     .text       start:0x0204068c end:0x0204069c
 
-src/main/func_0204069c.c:
+src/main/SpriteInstance_SetColor.c:
     complete
     .text       start:0x0204069c end:0x020406a4
 
-src/main/func_020406a4.c:
+src/main/SpriteInstance_UpdateFlags.c:
     complete
     .text       start:0x020406a4 end:0x020406bc
 
@@ -5276,7 +5276,7 @@ src/main/func_0203ed08.c:
     complete
     .text       start:0x0203ed08 end:0x0203ed18
 
-src/main/func_0204037c.c:
+src/main/SpriteAnim_CompareProjectedDepth.c:
     complete
     .text       start:0x0204037c end:0x02040434
 
@@ -5284,7 +5284,7 @@ src/main/func_020405dc.c:
     complete
     .text       start:0x020405dc end:0x02040630
 
-src/main/func_020406bc.c:
+src/main/SpriteInstance_InitForProjection.c:
     complete
     .text       start:0x020406bc end:0x02040720
 
@@ -5624,7 +5624,7 @@ src/main/func_02042ae0.c:
     complete
     .text       start:0x02042ae0 end:0x02042d8c
 
-src/main/func_0203fd2c.c:
+src/main/SpriteInstance_UpdateProjectedPosition.c:
     complete
     .text       start:0x0203fd2c end:0x0204000c
 
@@ -5808,11 +5808,11 @@ src/main/Dir_GetDelta.c:
     complete
     .text       start:0x02047564 end:0x020475bc
 
-src/main/func_02047600.c:
+src/main/Texture_GetWidthCode.c:
     complete
     .text       start:0x02047600 end:0x020476b4
 
-src/main/func_020476b4.c:
+src/main/Texture_GetHeightCode.c:
     complete
     .text       start:0x020476b4 end:0x02047768
 
@@ -6256,7 +6256,7 @@ src/main/Color_BlendFx32Channels.c:
     complete
     .text       start:0x0204856c end:0x0204867c
 
-src/main/func_02048528.c:
+src/main/Palette_PulseTint.c:
     complete
     .text       start:0x02048528 end:0x0204856c
 
@@ -7004,7 +7004,7 @@ src/main/func_02057d30.c:
     complete
     .text       start:0x02057d30 end:0x02057d50
 
-src/main/func_02057dcc.c:
+src/main/UnitActor_FindFree.c:
     complete
     .text       start:0x02057dcc end:0x02057e00
 
@@ -7068,7 +7068,7 @@ src/main/UnitActor_SetAnimationLooping.c:
     complete
     .text       start:0x02059618 end:0x02059654
 
-src/main/func_02059654.c:
+src/main/UnitActor_IsVisible.c:
     complete
     .text       start:0x02059654 end:0x02059668
 
@@ -7140,7 +7140,7 @@ src/main/UnitActor_GetUnit.c:
     complete
     .text       start:0x0205d820 end:0x0205d828
 
-src/main/func_0205d870.c:
+src/main/UnitActor_SetPositionSource.c:
     complete
     .text       start:0x0205d870 end:0x0205d878
 
@@ -7176,7 +7176,7 @@ src/main/func_0205f404.c:
     complete
     .text       start:0x0205f404 end:0x0205f450
 
-src/main/func_02059a0c.c:
+src/main/UnitActor_GetOrCreateDefault.c:
     complete
     .text       start:0x02059a0c end:0x02059a48
 
@@ -7288,19 +7288,19 @@ src/main/Color_ClampChannel.c:
     complete
     .text       start:0x0205a4e8 end:0x0205a508
 
-src/main/func_0205a508.c:
+src/main/Color_TintGrayChannels.c:
     complete
     .text       start:0x0205a508 end:0x0205a57c
 
-src/main/func_0205a57c.c:
+src/main/Color_MultiplyChannels.c:
     complete
     .text       start:0x0205a57c end:0x0205a5d4
 
-src/main/func_0205a5d4.c:
+src/main/Color_SubtractChannels.c:
     complete
     .text       start:0x0205a5d4 end:0x0205a620
 
-src/main/func_0205a620.c:
+src/main/Color_AddChannels.c:
     complete
     .text       start:0x0205a620 end:0x0205a66c
 
@@ -7332,11 +7332,11 @@ src/main/func_0205d8f0.c:
     complete
     .text       start:0x0205d8f0 end:0x0205d928
 
-src/main/func_0205d928.c:
+src/main/UnitActor_CopyRenderInstance.c:
     complete
     .text       start:0x0205d928 end:0x0205d96c
 
-src/main/func_0205d96c.c:
+src/main/UnitActor_GetEffectiveRenderPosition.c:
     complete
     .text       start:0x0205d96c end:0x0205d9b0
 
@@ -7348,7 +7348,7 @@ src/main/UnitActor_GetTilePosition.c:
     complete
     .text       start:0x0205d9f8 end:0x0205da24
 
-src/main/func_0205da24.c:
+src/main/UnitActor_GetWorldPosition.c:
     complete
     .text       start:0x0205da24 end:0x0205da40
 
@@ -7512,11 +7512,11 @@ src/main/func_020623ec.c:
     complete
     .text       start:0x020623ec end:0x02062464
 
-src/main/func_0205e698.c:
+src/main/UnitActor_SetCachedAnimationLayerVisible.c:
     complete
     .text       start:0x0205e698 end:0x0205e754
 
-src/main/func_0205e754.c:
+src/main/UnitActor_SetAnimationLayerVisible.c:
     complete
     .text       start:0x0205e754 end:0x0205e7b4
 
@@ -7532,7 +7532,7 @@ src/main/UnitActor_SetAlphaLocked.c:
     complete
     .text       start:0x0205e930 end:0x0205e950
 
-src/main/func_0205e950.c:
+src/main/UnitActor_NextRandomU16.c:
     complete
     .text       start:0x0205e950 end:0x0205e974
 
@@ -7748,7 +7748,7 @@ src/main/func_02061370.c:
     complete
     .text       start:0x02061370 end:0x02061414
 
-src/main/func_020597e8.c:
+src/main/UnitActor_GetOrCreate.c:
     complete
     .text       start:0x020597e8 end:0x02059a0c
 
@@ -7836,7 +7836,7 @@ src/main/UnitActor_PreparePaletteBuffer.c:
     complete
     .text       start:0x0205ee10 end:0x0205eef0
 
-src/main/func_0205ef2c.c:
+src/main/UnitActor_ReleasePaletteBuffer.c:
     complete
     .text       start:0x0205ef2c end:0x0205ef58
 
@@ -8872,7 +8872,7 @@ src/main/func_0206bf34.c:
     complete
     .text       start:0x0206bf34 end:0x0206bf88
 
-src/main/func_0206d78c.c:
+src/main/UnitActor_GetRenderInstanceByUnit.c:
     complete
     .text       start:0x0206d78c end:0x0206d7b8
 
@@ -8888,7 +8888,7 @@ src/main/UnitActor_QueueAnimationWaitByUnit.c:
     complete
     .text       start:0x0206e100 end:0x0206e140
 
-src/main/func_0206d828.c:
+src/main/UnitActor_IsVisibleByUnit.c:
     complete
     .text       start:0x0206d828 end:0x0206d858
 
@@ -9132,15 +9132,15 @@ src/main/UnitActor_GetEffectiveRenderPositionByUnit.c:
     complete
     .text       start:0x0206df28 end:0x0206df54
 
-src/main/func_0206df54.c:
+src/main/UnitActor_SetPositionSourceByUnit.c:
     complete
     .text       start:0x0206df54 end:0x0206df80
 
-src/main/func_0206df80.c:
+src/main/UnitActor_CopyRenderInstanceByUnit.c:
     complete
     .text       start:0x0206df80 end:0x0206dfac
 
-src/main/func_0206dfec.c:
+src/main/UnitActor_SetDepthOffsetByUnit.c:
     complete
     .text       start:0x0206dfec end:0x0206e018
 
@@ -13180,7 +13180,7 @@ src/main/func_0209ede8.c:
     complete
     .text       start:0x0209ede8 end:0x0209ee34
 
-src/main/func_0209e0b8.c:
+src/main/EventScript_OpSetUnitDepthOffset.c:
     complete
     .text       start:0x0209e0b8 end:0x0209e0d8
 
@@ -16674,11 +16674,11 @@ src/main/func_020d47a8.c:
     complete
     .text       start:0x020d47a8 end:0x020d47f8
 
-src/main/func_020d7cc4.c:
+src/main/BattleScriptNative_GetUnitActorAlpha.c:
     complete
     .text       start:0x020d7cc4 end:0x020d7d08
 
-src/main/func_020d7d08.c:
+src/main/BattleScriptNative_SetUnitActorAlpha.c:
     complete
     .text       start:0x020d7d08 end:0x020d7d50
 
@@ -16694,39 +16694,39 @@ src/main/func_020d7de0.c:
     complete
     .text       start:0x020d7de0 end:0x020d7e30
 
-src/main/func_020d7e30.c:
+src/main/BattleScriptNative_SetUnitActorVisible.c:
     complete
     .text       start:0x020d7e30 end:0x020d7e74
 
-src/main/func_020d7e74.c:
+src/main/BattleScriptNative_PlayUnitActorAnimation.c:
     complete
     .text       start:0x020d7e74 end:0x020d7efc
 
-src/main/func_020d7efc.c:
+src/main/BattleScriptNative_GetUnitActorAnimationAndDirection.c:
     complete
     .text       start:0x020d7efc end:0x020d7f60
 
-src/main/func_020d7f60.c:
+src/main/BattleScriptNative_SetUnitActorAnimationLooping.c:
     complete
     .text       start:0x020d7f60 end:0x020d7fb8
 
-src/main/func_020d7fb8.c:
+src/main/BattleScriptNative_SetUnitActorAnimationPaused.c:
     complete
     .text       start:0x020d7fb8 end:0x020d8010
 
-src/main/func_020d8010.c:
+src/main/BattleScriptNative_SetUnitActorRotation.c:
     complete
     .text       start:0x020d8010 end:0x020d805c
 
-src/main/func_020d8144.c:
+src/main/BattleScriptNative_SetUnitActorPivot.c:
     complete
     .text       start:0x020d8144 end:0x020d81a4
 
-src/main/func_020d81a4.c:
+src/main/BattleScriptNative_GetUnitActorDirection.c:
     complete
     .text       start:0x020d81a4 end:0x020d81e8
 
-src/main/func_020d805c.c:
+src/main/BattleScriptNative_SetUnitActorScale.c:
     complete
     .text       start:0x020d805c end:0x020d8144
 
@@ -16742,7 +16742,7 @@ src/main/func_020d83b4.c:
     complete
     .text       start:0x020d83b4 end:0x020d83f8
 
-src/main/func_020d83f8.c:
+src/main/BattleScriptNative_GetDirectionDelta.c:
     complete
     .text       start:0x020d83f8 end:0x020d84cc
 
@@ -16750,7 +16750,7 @@ src/main/func_020d8328.c:
     complete
     .text       start:0x020d8328 end:0x020d83b4
 
-src/main/func_020d81e8.c:
+src/main/BattleScriptNative_SetUnitActorDirection.c:
     complete
     .text       start:0x020d81e8 end:0x020d8288
 
@@ -16774,7 +16774,7 @@ src/main/func_020d84cc.c:
     complete
     .text       start:0x020d84cc end:0x020d8518
 
-src/main/func_020d8518.c:
+src/main/BattleScriptNative_QueueUnitActorStateAnimation.c:
     complete
     .text       start:0x020d8518 end:0x020d8570
 
@@ -17010,7 +17010,7 @@ src/main/func_020d9974.c:
     complete
     .text       start:0x020d9974 end:0x020d99a8
 
-src/main/func_020da5b8.c:
+src/main/BattleScript_DispatchNative.c:
     complete
     .text       start:0x020da5b8 end:0x020da5ec
 
@@ -21514,7 +21514,7 @@ src/main/func_02038ab4.c:
     complete
     .text       start:0x02038ab4 end:0x02038ad8
 
-src/main/func_020487c4.c:
+src/main/Palette_TintByGrayLevel.c:
     complete
     .text       start:0x020487c4 end:0x02048948
 
@@ -21778,7 +21778,7 @@ src/main/RangePool_Create.c:
     complete
     .text       start:0x020492ac end:0x02049300
 
-src/main/func_0204839c.c:
+src/main/Color_PulseTint.c:
     complete
     .text       start:0x0204839c end:0x02048528
 
@@ -22690,7 +22690,7 @@ src/main/SpriteResource_HasAnimationLayer.c:
     complete
     .text       start:0x0203cbb4 end:0x0203cc04
 
-src/main/func_0200e63c.c:
+src/main/PM_GoSleepMode.c:
     complete
     .text       start:0x0200e63c end:0x0200e86c
 
@@ -22818,7 +22818,7 @@ src/main/func_0205575c.c:
     complete
     .text       start:0x0205575c end:0x02055ab0
 
-src/main/func_0205cddc.c:
+src/main/UnitActor_Release.c:
     complete
     .text       start:0x0205cddc end:0x0205cff8
 
@@ -23162,7 +23162,7 @@ src/main/func_020372e4.c:
     complete
     .text       start:0x020372e4 end:0x020373a4
 
-src/main/func_02048134.c:
+src/main/Color_GetWeightedGrayLevel.c:
     complete
     .text       start:0x02048134 end:0x0204820c
 
@@ -24763,7 +24763,7 @@ src/main/MI_UncompressHuffman.s:
     complete
     .text       start:0x02009874 end:0x0200996c
 
-src/main/func_0200996c.s:
+src/main/MI_UncompressRL8.s:
     complete
     .text       start:0x0200996c end:0x020099d8
 

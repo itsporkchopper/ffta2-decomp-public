@@ -2,16 +2,16 @@
 extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
 extern s32 FX_Div(s32 a, s32 b);
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
-u16 Color_BlendBgr555(u32 c1, u32 c2, s32 t)
+u16 Color_BlendBgr555(u32 startColor, u32 endColor, s32 strength)
 {
-    s32 r1, g1, b1, r2, g2, b2;
+    s32 startRedFx12, startGreenFx12, startBlueFx12, endRedFx12, endGreenFx12, endBlueFx12;
     s32 r, g, b;
-    t = t << 12;
-    Color_Bgr555ToFx32(c1, &r1, &g1, &b1);
-    Color_Bgr555ToFx32(c2, &r2, &g2, &b2);
-    r = (r1 + FX_Div(fxm(r2 - r1, t), 0x1f000)) >> 12;
-    g = (g1 + FX_Div(fxm(g2 - g1, t), 0x1f000)) >> 12;
-    b = (b1 + FX_Div(fxm(b2 - b1, t), 0x1f000)) >> 12;
+    strength = strength << 12;
+    Color_Bgr555ToFx32(startColor, &startRedFx12, &startGreenFx12, &startBlueFx12);
+    Color_Bgr555ToFx32(endColor, &endRedFx12, &endGreenFx12, &endBlueFx12);
+    r = (startRedFx12 + FX_Div(fxm(endRedFx12 - startRedFx12, strength), 0x1f000)) >> 12;
+    g = (startGreenFx12 + FX_Div(fxm(endGreenFx12 - startGreenFx12, strength), 0x1f000)) >> 12;
+    b = (startBlueFx12 + FX_Div(fxm(endBlueFx12 - startBlueFx12, strength), 0x1f000)) >> 12;
     if (r < 0) {
         r = 0;
     } else if (r > 0x1f) {

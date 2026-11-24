@@ -2,16 +2,16 @@
 
 typedef struct T {
     u8 pad[0x10];
-    u8 f10;
-    u8 f11;
-    u16 f12;
-    void *f14;
-    void *f18;
+    u8 kind;
+    u8 facing;
+    u16 flags;
+    void *callback;
+    void *context;
 } T;
 
 typedef struct A {
-    void *f0;
-    s32 f4;
+    void *actor;
+    s32 stepCount;
 } A;
 
 extern T *UnitActor_EnqueueCommand(void *, void *);
@@ -20,18 +20,18 @@ extern A *Mem_AllocHeap5(u32);
 extern void UnitActor_RunFadeOutTask(void);
 extern void UnitActor_RunFadeInTask(void);
 
-void UnitActor_QueueFade(void *a, void *b, s32 c, s32 d)
+void UnitActor_QueueFade(void *manager, void *actor, s32 stepCount, s32 fadeOut)
 {
-    T *t = UnitActor_EnqueueCommand(a, b);
-    A *p;
-    t->f10 = 6;
-    t->f12 = 1;
-    t->f11 = UnitActor_GetDirection(b);
-    t->f14 = d ? (void *)UnitActor_RunFadeOutTask : (void *)UnitActor_RunFadeInTask;
-    p = t->f18 = Mem_AllocHeap5(8);
-    p->f0 = b;
-    p->f4 = c;
-    t = UnitActor_EnqueueCommand(a, b);
-    t->f10 = 7;
-    t->f12 = 1;
+    T *command = UnitActor_EnqueueCommand(manager, actor);
+    A *fadeContext;
+    command->kind = 6;
+    command->flags = 1;
+    command->facing = UnitActor_GetDirection(actor);
+    command->callback = fadeOut ? (void *)UnitActor_RunFadeOutTask : (void *)UnitActor_RunFadeInTask;
+    fadeContext = command->context = Mem_AllocHeap5(8);
+    fadeContext->actor = actor;
+    fadeContext->stepCount = stepCount;
+    command = UnitActor_EnqueueCommand(manager, actor);
+    command->kind = 7;
+    command->flags = 1;
 }

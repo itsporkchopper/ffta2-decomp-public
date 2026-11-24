@@ -23,7 +23,7 @@ extern void func_020611b8(void *, s32, s32, s32, u32 *, s32, s32);
 extern s32 func_020adbe4(void);
 extern void func_020ad2dc(u32 *, s32, s32);
 extern void *UnitActor_FindByUnit(void *, u32);
-extern void func_0205cddc(void *, void *);
+extern void UnitActor_Release(void *, void *);
 extern void func_0205d69c(u32);
 extern void func_0206cea0(u32, s32, s32, Vt *);
 
@@ -69,7 +69,7 @@ s32 func_0206c0f8(void *s)
             } while (func_020adbe4() != 1);
         }
         r5 = (u32)Battle_GetContext();
-        func_0205cddc((u8 *)r5 + 0x1b8 + 0x9c00, UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, id));
+        UnitActor_Release((u8 *)r5 + 0x1b8 + 0x9c00, UnitActor_FindByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, id));
         func_0205d69c(id);
     }
     if (r4 != 0) {

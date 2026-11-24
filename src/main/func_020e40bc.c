@@ -33,7 +33,7 @@ extern void func_020a4ed4(u32, u32);
 extern s32 func_020a5268();
 extern void func_020a512c(u32);
 extern u32 func_0206d710(u32, u32, u32, u32);
-extern u16 *func_0206d78c(u32);
+extern u16 *UnitActor_GetRenderInstanceByUnit(u32);
 extern void func_0206d758(u32, void *);
 extern void func_020a3a70(void);
 extern s32 func_020cbab8(void);
@@ -345,7 +345,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 x8 = s->f0;
                 q->f8 = func_0206d710(x8, s->h4, s->lo, s->b6);
                 if (s->hi == 1) {
-                    u16 *h = func_0206d78c(q->f8);
+                    u16 *h = UnitActor_GetRenderInstanceByUnit(q->f8);
                     h[0x10] = 0;
                     h[0x11] = 0;
                     h[0x12] = 0;

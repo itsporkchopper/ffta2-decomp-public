@@ -4,7 +4,7 @@ typedef struct N { struct N *next; u8 pad[0x68]; u32 f6c; } N;
 typedef struct { N *f0; } L;
 
 extern N *List_Remove(N *head, N *n);
-extern void func_0206df54(u32 a, u32 b);
+extern void UnitActor_SetPositionSourceByUnit(u32 a, u32 b);
 extern void Mem_Free(void *p);
 
 void func_0207d230(L *l)
@@ -16,7 +16,7 @@ void func_0207d230(L *l)
 body:
     nx = n->next;
     l->f0 = List_Remove(l->f0, n);
-    func_0206df54(n->f6c, z);
+    UnitActor_SetPositionSourceByUnit(n->f6c, z);
     Mem_Free(n);
     n = nx;
 cond:

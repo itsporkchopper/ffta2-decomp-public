@@ -4,8 +4,8 @@ typedef struct { u8 pad[8]; O *o; } R;
 extern struct { u32 f0; R *f4; u32 f8, fc, f10, f14; } data_0212eff8;
 extern s32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
-extern void func_0201b2b4(s32 a);
-extern void func_02003608(s32 a, s32 b);
+extern void NNS_SndSetMasterVolume(s32 a);
+extern void GXx_SetMasterBrightness_(s32 a, s32 b);
 extern void func_020894f8(s32 a);
 extern void func_0206f9f4(void);
 extern void func_02024f18(void);
@@ -30,8 +30,8 @@ void func_0209c73c(R *r)
         o->st = 2;
         return;
     case 2:
-        func_0201b2b4(o->f10 * 127 / 16);
-        func_02003608(0x0400006c, o->f10 - 0x10);
+        NNS_SndSetMasterVolume(o->f10 * 127 / 16);
+        GXx_SetMasterBrightness_(0x0400006c, o->f10 - 0x10);
         if (o->f10 > 0) {
             o->f10--;
             return;

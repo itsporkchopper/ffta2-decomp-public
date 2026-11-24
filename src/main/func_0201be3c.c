@@ -8,9 +8,9 @@ extern u32 SND_GetCurrentCommandTag(void);
 extern void SND_FlushCommand(u32 a);
 extern void SND_WaitForCommandProc(u32 a);
 extern s32 OS_ReceiveMessage(void *p, u32 a, u32 b);
-extern void func_0201b334(s32 a);
-extern void func_0201b304(u32 a);
-extern void func_0201b350(s32 a);
+extern void NNS_SndUnlockCapture(s32 a);
+extern void NNS_SndUnlockChannel(u32 a);
+extern void NNS_SndFreeAlarm(s32 a);
 extern void SND_SetOutputSelector(u32 a, u32 b, u32 c, u32 d);
 void func_0201be3c(void)
 {
@@ -27,9 +27,9 @@ void func_0201be3c(void)
         while (OS_ReceiveMessage(data_0212477c, 0, 0) != 0) {
         }
     }
-    if (g->f28 != 0) func_0201b334(g->f28);
-    if (g->f20 != 0) func_0201b304(g->f20);
-    if (f) func_0201b350(g->f2c);
+    if (g->f28 != 0) NNS_SndUnlockCapture(g->f28);
+    if (g->f20 != 0) NNS_SndUnlockChannel(g->f20);
+    if (f) NNS_SndFreeAlarm(g->f2c);
     if (g->f4 == 1) SND_SetOutputSelector(0, 0, 0, 0);
     g->f0 = 0;
 }

@@ -13,7 +13,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern u8 func_020b8c88(u16);
 extern void *func_02093ea4(S *);
 extern u8 *Battle_GetContext(void);
-extern void func_02059a0c(u8 *, void *);
+extern void UnitActor_GetOrCreateDefault(u8 *, void *);
 extern void func_02097ecc(void *, s32, s32, s32);
 
 s32 func_02097dec(A *a, s32 flag)
@@ -38,7 +38,7 @@ s32 func_02097dec(A *a, s32 flag)
     if (p == 0) {
         return 0;
     }
-    func_02059a0c(Battle_GetContext() + 0x1b8 + 0x9c00, p);
+    UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, p);
     func_02097ecc(p, a->b4, a->b5, w);
     return 1;
 }

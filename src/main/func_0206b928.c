@@ -9,11 +9,11 @@ extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void UnitActor_QueueFadeByUnit(s32, s32, s32);
 extern void func_020adca4(s32, s32);
 extern s32 UnitActor_FindByUnit(u8 *, s32);
-extern void func_0205cddc(u8 *, s32);
+extern void UnitActor_Release(u8 *, s32);
 extern void func_020baa44(s32);
 extern void func_020441e0(s32, u8 *, u8 *);
 extern void func_020ba9f8(s32, u32, u32, s32);
-extern s32 func_02059a0c(u8 *, s32);
+extern s32 UnitActor_GetOrCreateDefault(u8 *, s32);
 extern void UnitActor_SetVisible(s32, s32);
 extern void UnitActor_SetAlpha(s32, s32);
 extern void func_0206e544(s32, u32, s32, s32);
@@ -55,7 +55,7 @@ c2: if (Battle_GetContext() == 0) r = 1; else r = UnitActor_AreAllQueuesEmpty(Ba
 b3: x3 = g[i];
     if (x3 != 0 && fl[i] != 0) {
         x3 = UnitActor_FindByUnit(Battle_GetContext()->f9db8, x3);
-        func_0205cddc(Battle_GetContext()->f9db8, x3);
+        UnitActor_Release(Battle_GetContext()->f9db8, x3);
         func_020baa44(g[i]);
     }
     i++;
@@ -66,7 +66,7 @@ c3: if ((u32)i < 6) goto b3;
 b4: if (g[i] != 0 && (fl[i] != 0 || g[i] != Battle_GetContext()->f940[i])) {
         func_020441e0(i, &pr[1], &pr[0]);
         func_020ba9f8(g[i], pr[1], pr[0], 0);
-        x4 = func_02059a0c(Battle_GetContext()->f9db8, g[i]);
+        x4 = UnitActor_GetOrCreateDefault(Battle_GetContext()->f9db8, g[i]);
         UnitActor_SetVisible(x4, 1);
         UnitActor_SetAlpha(x4, 0);
         func_0206e544(g[i], b2[i], i == 0, 1);

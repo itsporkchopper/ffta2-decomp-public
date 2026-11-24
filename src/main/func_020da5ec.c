@@ -11,7 +11,7 @@ extern void FileEntry_StartRead(s32, s32, s32);
 extern s32 FileEntry_IsDone(s32);
 extern void FileEntry_Close(s32);
 extern void ScriptVm_Create(s32, s32, void *);
-extern void func_020da5b8(void);
+extern void BattleScript_DispatchNative(void);
 
 void func_020da5ec(T *t, s32 a)
 {
@@ -34,5 +34,5 @@ w2:
         goto w2;
     }
     FileEntry_Close(h);
-    ScriptVm_Create(m, 0x800, func_020da5b8);
+    ScriptVm_Create(m, 0x800, BattleScript_DispatchNative);
 }

@@ -15,7 +15,7 @@ extern S gSndPlayers[11];
 extern s32 gSndSequencePlayerOwners[];
 extern u8 *gSndArchiveBuffer;
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_0201b1fc(void);
+extern void NNS_SndInit(void);
 extern u8 *Mem_AllocFromHeap(u32, u32, u32, u32);
 
 void SndPlayer_InitSystem(void)
@@ -30,7 +30,7 @@ body:
     i++;
 cond:
     if (i < 0x20) goto body;
-    func_0201b1fc();
+    NNS_SndInit();
     archiveBuffer = Mem_AllocFromHeap(1, 0x59800, 1, 1);
     gSndArchiveBuffer = archiveBuffer;
     gSndPlayers[0].archiveData = archiveBuffer;

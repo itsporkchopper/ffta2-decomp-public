@@ -1,24 +1,24 @@
 #include "types.h"
 extern s32 FX_Div(s32 a, s32 b);
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
-void Color_BlendFx32Channels(s32 *o0, s32 *o1, s32 *o2, s32 f0, s32 f1, s32 f2, s32 t0, s32 t1, s32 t2, s32 t)
+void Color_BlendFx32Channels(s32 *redOut, s32 *greenOut, s32 *blueOut, s32 startRedFx12, s32 startGreenFx12, s32 startBlueFx12, s32 endRedFx12, s32 endGreenFx12, s32 endBlueFx12, s32 strengthFx12)
 {
-    *o0 = f0 + FX_Div(fxm((t0 - f0), t), 0x1f000);
-    *o1 = f1 + FX_Div(fxm((t1 - f1), t), 0x1f000);
-    *o2 = f2 + FX_Div(fxm((t2 - f2), t), 0x1f000);
-    if (*o0 < 0) {
-        *o0 = 0;
-    } else if (*o0 > 0x1f000) {
-        *o0 = 0x1f000;
+    *redOut = startRedFx12 + FX_Div(fxm((endRedFx12 - startRedFx12), strengthFx12), 0x1f000);
+    *greenOut = startGreenFx12 + FX_Div(fxm((endGreenFx12 - startGreenFx12), strengthFx12), 0x1f000);
+    *blueOut = startBlueFx12 + FX_Div(fxm((endBlueFx12 - startBlueFx12), strengthFx12), 0x1f000);
+    if (*redOut < 0) {
+        *redOut = 0;
+    } else if (*redOut > 0x1f000) {
+        *redOut = 0x1f000;
     }
-    if (*o1 < 0) {
-        *o1 = 0;
-    } else if (*o1 > 0x1f000) {
-        *o1 = 0x1f000;
+    if (*greenOut < 0) {
+        *greenOut = 0;
+    } else if (*greenOut > 0x1f000) {
+        *greenOut = 0x1f000;
     }
-    if (*o2 < 0) {
-        *o2 = 0;
-    } else if (*o2 > 0x1f000) {
-        *o2 = 0x1f000;
+    if (*blueOut < 0) {
+        *blueOut = 0;
+    } else if (*blueOut > 0x1f000) {
+        *blueOut = 0x1f000;
     }
 }

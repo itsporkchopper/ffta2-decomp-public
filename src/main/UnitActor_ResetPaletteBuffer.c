@@ -5,16 +5,16 @@ typedef struct {
     u8 pad[0xd8];
     u16 d8;
     u8 pad2[0xe4 - 0xda];
-    u32 e4;
-    u32 e8;
-    u16 ec;
+    u32 paletteBuffer;
+    u32 sourcePalette;
+    u16 paletteSizeBytes;
 } O;
-void UnitActor_ResetPaletteBuffer(O *o)
+void UnitActor_ResetPaletteBuffer(O *actor)
 {
-    u32 t = (u16)(o->ec >> 1);
-    if (o->d8 == 1) {
-        Palette_Desaturate(o->e4, o->e8, 0x1f, t);
+    u32 colorCount = (u16)(actor->paletteSizeBytes >> 1);
+    if (actor->d8 == 1) {
+        Palette_Desaturate(actor->paletteBuffer, actor->sourcePalette, 0x1f, colorCount);
         return;
     }
-    MI_CpuCopy8(o->e8, o->e4, o->ec);
+    MI_CpuCopy8(actor->sourcePalette, actor->paletteBuffer, actor->paletteSizeBytes);
 }

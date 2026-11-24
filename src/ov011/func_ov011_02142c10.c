@@ -16,8 +16,8 @@ typedef struct {
 } G;
 
 extern G data_ov011_02143ca8;
-extern void func_020406bc(void *);
-extern void func_02040640(void *, void *);
+extern void SpriteInstance_InitForProjection(void *);
+extern void SpriteAnim_AttachInstance(void *, void *);
 extern void func_ov011_02142af8(void *);
 
 void func_ov011_02142c10(Ent *self) {
@@ -27,8 +27,8 @@ void func_ov011_02142c10(Ent *self) {
     if (p == 0) return;
     if (self->p58 != 0) return;
     self->p58 = p;
-    func_020406bc(self->b4);
-    func_02040640(self->p58, self->b4);
+    SpriteInstance_InitForProjection(self->b4);
+    SpriteAnim_AttachInstance(self->p58, self->b4);
     func_ov011_02142af8(self);
     g->b148 = 0x1f;
     e->p58 = 0;

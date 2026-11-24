@@ -22,7 +22,7 @@ typedef struct {
 extern S gSndPlayers[];
 
 extern void SndPlayer_Stop(S *);
-extern void func_0201b4d0(void *);
+extern void NNS_SndHandleReleaseSeq(void *);
 extern void SndPlayer_StopOwnedSequences(S *);
 extern s32 SND_RecvCommandReply(u32);
 extern u32 SND_GetCurrentCommandTag(void);
@@ -37,7 +37,7 @@ void SndPlayer_UnloadArchive(S *player)
     u32 r;
     s32 reservedSlotOffset;
     SndPlayer_Stop(player);
-    func_0201b4d0(player->sequenceHandle);
+    NNS_SndHandleReleaseSeq(player->sequenceHandle);
     SndPlayer_StopOwnedSequences(player);
     r = 0;
     while (SND_RecvCommandReply(r) != 0) {

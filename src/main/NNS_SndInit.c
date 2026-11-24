@@ -1,0 +1,46 @@
+#include "types.h"
+
+typedef struct {
+    s8 f0;
+    u8 pad1[3];
+    u32 f4;
+    u32 f8;
+    u32 fc;
+    u32 f10;
+    u32 f14;
+    u32 pad18;
+    u32 f1c;
+    u32 f20;
+} S;
+
+extern S data_021219c0;
+extern u8 data_021219d0[];
+extern u8 data_021219dc[];
+extern void SND_Init(void);
+extern void PM_PrependPreSleepCallback(void *p);
+extern void PM_AppendPostSleepCallback(void *p);
+extern void NNSi_SndInitResourceMgr(void);
+extern void NNSi_SndCaptureInit(void);
+extern void NNSi_SndPlayerInit(void);
+extern void NnsSound_BeginSleep(void);
+extern void NnsSound_EndSleep(void);
+
+void NNS_SndInit(void)
+{
+    if (data_021219c0.fc != 0) {
+        return;
+    }
+    data_021219c0.fc = 1;
+    SND_Init();
+    data_021219c0.f10 = (u32)NnsSound_BeginSleep;
+    data_021219c0.f14 = 0;
+    data_021219c0.f1c = (u32)NnsSound_EndSleep;
+    data_021219c0.f20 = 0;
+    PM_PrependPreSleepCallback(data_021219d0);
+    PM_AppendPostSleepCallback(data_021219dc);
+    NNSi_SndInitResourceMgr();
+    NNSi_SndCaptureInit();
+    NNSi_SndPlayerInit();
+    data_021219c0.f0 = -1;
+    data_021219c0.f4 = 1;
+}

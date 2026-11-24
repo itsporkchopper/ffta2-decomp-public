@@ -18,8 +18,8 @@ typedef struct {
     s32 paletteAddress;
 } D;
 extern void func_0203c3dc(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang);
-extern s32 func_02047600(s32 a);
-extern s32 func_020476b4(s32 a);
+extern s32 Texture_GetWidthCode(s32 a);
+extern s32 Texture_GetHeightCode(s32 a);
 extern void func_ov000_01ffb8bc(void *d, s32 a, void *pts, void *col, void *v, s32 h);
 void SpriteFrame_DrawTransformed(Pk *frameSet, s32 frameId, s32 drawX, s32 drawY, s16 drawZ, s32 scaleX, s32 scaleY, u32 flags, s8 g, s32 polygonId, u8 alpha, s32 usePieceDepth, s16 *pieceDepths, u16 rotation, s16 verticalOffset, u16 color, s32 depthOffset)
 {
@@ -94,8 +94,8 @@ void SpriteFrame_DrawTransformed(Pk *frameSet, s32 frameId, s32 drawX, s32 drawY
         do {
             drawParams.textureAddress = (s32)(textureBase + textureByteOffset);
             textureByteOffset = (s32)((u32)textureByteOffset + (u32)(quad->w * quad->h));
-            drawParams.textureWidthCode = func_02047600(quad->w);
-            drawParams.textureHeightCode = func_020476b4(quad->h);
+            drawParams.textureWidthCode = Texture_GetWidthCode(quad->w);
+            drawParams.textureHeightCode = Texture_GetHeightCode(quad->h);
             w = quad->w;
             textureWidthFx12 = (s32)((u32)w << 12);
             textureHeightFx12 = (s32)((u32)(s32)quad->h << 12);

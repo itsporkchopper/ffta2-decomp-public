@@ -2,25 +2,25 @@
 
 typedef struct Q {
     u8 pad[0x12];
-    u16 f12;
+    u16 flags;
 } Q;
 
 typedef struct O {
     u8 pad[0x5a];
-    u8 f5a;
+    u8 alpha;
     u8 pad2[0xc4 - 0x5b];
-    Q *fc4;
+    Q *commandHead;
 } O;
 
 typedef struct X {
-    O *o;
-    u32 cnt;
+    O *actor;
+    u32 stepCount;
 } X;
 
 typedef struct S {
     u8 pad[8];
-    X *f8;
-    void (*fc)(s32);
+    X *context;
+    void (*yield)(s32);
 } S;
 
 extern void UnitActor_SetAlphaLocked(O *, s32);
@@ -29,36 +29,36 @@ extern void UnitActor_SetVisible(O *, s32);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
 
-void UnitActor_RunFadeOutTask(S *self)
+void UnitActor_RunFadeOutTask(S *task)
 {
-    X *x = self->f8;
-    s32 v;
-    s32 step;
+    X *fadeContext = task->context;
+    s32 alphaFx12;
+    s32 alphaStepFx12;
     u32 i;
-    UnitActor_SetAlphaLocked(x->o, 1);
-    v = x->o->f5a << 12;
-    if (x->cnt != 0 && v != 0) {
-        step = v / x->cnt;
-        if (step <= 0) step = 1;
+    UnitActor_SetAlphaLocked(fadeContext->actor, 1);
+    alphaFx12 = fadeContext->actor->alpha << 12;
+    if (fadeContext->stepCount != 0 && alphaFx12 != 0) {
+        alphaStepFx12 = alphaFx12 / fadeContext->stepCount;
+        if (alphaStepFx12 <= 0) alphaStepFx12 = 1;
         i = 0;
         goto lc;
     lb:
         {
-            v -= step;
-            if (v < 0) v = 0;
-            UnitActor_SetAlphaLocked(x->o, 0);
-            UnitActor_SetAlpha(x->o, v >> 12);
-            UnitActor_SetAlphaLocked(x->o, 1);
-            self->fc(1);
+            alphaFx12 -= alphaStepFx12;
+            if (alphaFx12 < 0) alphaFx12 = 0;
+            UnitActor_SetAlphaLocked(fadeContext->actor, 0);
+            UnitActor_SetAlpha(fadeContext->actor, alphaFx12 >> 12);
+            UnitActor_SetAlphaLocked(fadeContext->actor, 1);
+            task->yield(1);
             i++;
         }
     lc:
-        if (i < x->cnt) goto lb;
+        if (i < fadeContext->stepCount) goto lb;
     }
-    UnitActor_SetAlphaLocked(x->o, 0);
-    UnitActor_SetAlpha(x->o, 0);
-    UnitActor_SetVisible(x->o, 0);
-    x->o->fc4->f12 = 0;
-    x->o->fc4 = List_Remove(x->o->fc4, x->o->fc4);
-    Mem_Free(x);
+    UnitActor_SetAlphaLocked(fadeContext->actor, 0);
+    UnitActor_SetAlpha(fadeContext->actor, 0);
+    UnitActor_SetVisible(fadeContext->actor, 0);
+    fadeContext->actor->commandHead->flags = 0;
+    fadeContext->actor->commandHead = List_Remove(fadeContext->actor->commandHead, fadeContext->actor->commandHead);
+    Mem_Free(fadeContext);
 }
