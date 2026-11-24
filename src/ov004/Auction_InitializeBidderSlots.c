@@ -1,0 +1,43 @@
+#include "types.h"
+#pragma opt_lifetimes off
+typedef struct { u32 a; u32 b; u8 *q; } GG;
+extern GG gAuction;
+extern u8 data_021318ac[][8];
+extern u8 data_021318e4[];
+extern s32 func_020e8b6c(void);
+#define EB(i, o) (*((u8 *)(gAuction.q) + (i) * 0x118 + (o)))
+#define EP(i, o) (*(u8 **)((u8 *)(gAuction.q) + (i) * 0x118 + (o)))
+#pragma opt_strength_reduction off
+void Auction_InitializeBidderSlots(void)
+{
+    s32 j; s32 i; s32 z1; s32 z2; 
+    i = 0; z1 = 0; z2 = 0;
+    goto c1;
+b1:
+    EB(i, 0x124) = z1;
+    j = z1;
+    goto c3;
+b3:
+    { u8 *e = (u8 *)gAuction.q; e += i * 0x118; e[j + 0x128] = z2; }
+    j++;
+c3:
+    if (j <= 3) goto b3;
+    i++;
+c1:
+    if (i < 6) goto b1;
+    i = 0;
+    goto c2;
+b2:
+    EB(i, 0x124) = 1;
+    EB(i, 0x125) = 4;
+    EB(i, 0x127) = data_021318e4[i];
+    EB(i, 0x126) = z1;
+    EP(i, 0x114) = &data_021318ac[i][0];
+    EP(i, 0x118) = &data_021318ac[i][1];
+    EP(i, 0x11c) = &data_021318ac[i][2];
+    EP(i, 0x120) = &data_021318ac[i][3];
+    i++;
+c2:
+    if (i < func_020e8b6c()) goto b2;
+}
+#pragma opt_strength_reduction reset

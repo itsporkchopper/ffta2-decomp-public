@@ -18,7 +18,7 @@ extern void func_020e7e38(s32);
 extern s32 func_ov004_0213c99c(C *, s32, s32);
 extern void Efx_RequestHandleRelease(s32);
 extern void func_ov004_0213a468(C *);
-extern void func_ov004_0213d1d0(void);
+extern void Auction_RegisterInputHitRects(void);
 
 s32 func_ov004_0213cb64(C *a, u32 keys)
 {
@@ -85,6 +85,6 @@ c3:
         if (i < 32) goto b3;
     }
     *(s32 *)((u8 *)gAuction.d + 0x9f0) = r;
-    func_ov004_0213d1d0();
+    Auction_RegisterInputHitRects();
     return r;
 }

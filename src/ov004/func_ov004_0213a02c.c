@@ -15,7 +15,7 @@ typedef struct {
 extern int func_020e8b6c(void);
 extern int func_020b28c4(u32);
 extern int UnitData_GetProperty(int, int, int);
-extern void func_ov004_02139fd8(void);
+extern void Auction_ResetBidderSpriteStates(void);
 extern int Auction_CreateSpriteContext(u16, u16);
 extern void func_ov004_0213398c(int, s16, s16, s16);
 extern void func_ov004_0213399c(int, int);
@@ -37,7 +37,7 @@ void func_ov004_0213a02c(A *arg)
     int cls;
 
     e = (E *)(gAuction.p + 0xa10);
-    func_ov004_02139fd8();
+    Auction_ResetBidderSpriteStates();
     base = func_020b28c4(*(u32 *)(gAuction.p + 0x34));
     i = 0;
     goto c1;

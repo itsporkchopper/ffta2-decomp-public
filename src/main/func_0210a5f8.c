@@ -22,7 +22,7 @@ typedef struct {
 } P;
 
 extern G data_02132410;
-extern s32 func_020f151c(u32 a);
+extern s32 Inventory_GetOwnedCount(u32 a);
 
 u32 func_0210a5f8(P *p)
 {
@@ -31,7 +31,7 @@ u32 func_0210a5f8(P *p)
         p->lo = *(u16 *)(t + t[0xa09] * 2 + 8);
         p->f0 = *(u32 *)(data_02132410.f8 + 0xa10);
         if (data_02132410.f20 == 8 || data_02132410.f20 == 0xa) {
-            if (func_020f151c((u16)p->lo) == 99) p->fl = 1;
+            if (Inventory_GetOwnedCount((u16)p->lo) == 99) p->fl = 1;
             else p->fl = 0;
         }
     }

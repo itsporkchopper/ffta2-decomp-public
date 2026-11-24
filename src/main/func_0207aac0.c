@@ -42,7 +42,7 @@ extern E *func_0207b8dc(void *, s32, s32);
 extern void Unit_SetFlag(s32, s32, s32);
 extern u32 Unit_GetProperty(s32, s32);
 extern u16 BattleCalc_CallFunction(void *, s32, s32, void *, s32);
-extern void func_020f1358(u32, s32);
+extern void Inventory_AdjustQuantity(u32, s32);
 extern void *Mem_AllocHeap5Tail(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 data_0211c8f4[];
@@ -99,7 +99,7 @@ b3:
 work:
     e->h1c = BattleCalc_CallFunction(g + 0xc400, 4, 0x4007, data_0211c8f4, e->f10);
     if (e->h1c != 0) {
-        func_020f1358(e->h1c, 1);
+        Inventory_AdjustQuantity(e->h1c, 1);
         n = Mem_AllocHeap5Tail(0x20);
         MI_CpuFill8(n, 0, 0x20);
         ((Z *)n)->h10 = e->h1c;

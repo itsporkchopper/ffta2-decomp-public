@@ -12,13 +12,13 @@ extern int data_02131cc8;
 extern int UiObj_Create(int, int, void *, int);
 extern void Pad_ClearPressed(void);
 extern void func_020ca4ac(void);
-extern void func_ov004_02136ad8(void);
-extern void func_ov004_02134064(void);
+extern void Auction_InitializeBidderSlots(void);
+extern void Auction_WriteBidderSlotTilemap(void);
 extern void func_ov004_02133fb8(int);
 extern void func_ov004_02133d98(int);
 extern void func_ov004_02134178(int, int);
 extern void func_ov004_0213cfc4(void);
-extern void func_ov004_02139164(void);
+extern void Auction_QueueMainTilemaps(void);
 extern void func_ov004_02139198(void);
 extern void func_020e8964(O *, int);
 extern u8 *func_020e89a0(void);
@@ -27,17 +27,17 @@ extern u32 func_020e89b4(u32);
 extern int func_020e8a70(int);
 extern void Text_SetPrimaryArgument(int);
 extern void func_02091b20(int);
-extern int func_ov004_021392c0(O *, int);
-extern int func_ov004_021387ac(O *, int, int);
-extern void func_ov004_02139314(int);
-extern int func_ov004_02138ad0(O *, int, int);
+extern int Auction_LoadItemIconAndGetBankIndex(O *, int);
+extern int Auction_ShowChoiceMessageWithDescription(O *, int, int);
+extern void Auction_ReleaseItemIcon(int);
+extern int Auction_ShowChoiceMessage(O *, int, int);
 extern void UiObj_SetVisible(int, int);
-extern void func_ov004_02134814(void);
+extern void Auction_ResetBidderSlotSelections(void);
 extern void func_ov004_021390e0(O *, int, int);
 extern void func_ov004_0213cda0(void);
 extern void UiObj_RequestDestroy(int);
 extern int func_020b204c(int);
-extern void func_ov004_02138768(void);
+extern void Auction_DestroyListedUiObjects(void);
 extern void func_ov004_02136634(int);
 extern void func_ov004_021381f0(void);
 extern void func_ov004_02138288(void);
@@ -62,18 +62,18 @@ int func_ov004_0213932c(O *o)
     h2 = UiObj_Create(0, 0x7c, func_ov004_0213864c, 0);
     Pad_ClearPressed();
     func_020ca4ac();
-    func_ov004_02136ad8();
+    Auction_InitializeBidderSlots();
     gAuction.p[0x971] = 1;
     for (;;) {
         if (*(s8 *)(gAuction.p + 0x970) != 0) break;
         o->fn(1);
     }
-    func_ov004_02134064();
+    Auction_WriteBidderSlotTilemap();
     func_ov004_02133fb8(1);
     func_ov004_02133d98(data_021318a6);
     func_ov004_02134178(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
     func_ov004_0213cfc4();
-    func_ov004_02139164();
+    Auction_QueueMainTilemaps();
     func_ov004_02139198();
     o->fn(4);
     func_020e8964(o, 0);
@@ -97,19 +97,19 @@ int func_ov004_0213932c(O *o)
             hh = *(u16 *)(r5 + data_021318a6 * 2 + 0x2c);
             Text_SetPrimaryArgument(hh);
             func_02091b20(1);
-            r4 = func_ov004_021392c0(o, hh);
+            r4 = Auction_LoadItemIconAndGetBankIndex(o, hh);
             { int t2 = r10; r10 = 0xac22; if (func_020e8a70(t2) != 0) r10 = 0xac23; }
-            r10 = func_ov004_021387ac(o, r10, 0x10);
-            func_ov004_02139314(r4);
+            r10 = Auction_ShowChoiceMessageWithDescription(o, r10, 0x10);
+            Auction_ReleaseItemIcon(r4);
             if (r10 == 0) goto done;
-            if (func_ov004_02138ad0(o, 0xac20, 0x20) == 0) break;
+            if (Auction_ShowChoiceMessage(o, 0xac20, 0x20) == 0) break;
         }
         func_020e8964(o, 1);
         UiObj_SetVisible(h0, 0);
         UiObj_SetVisible(h1, 0);
         UiObj_SetVisible(h2, 0);
         *(s32 *)(gAuction.p + 0x9f0) = 1;
-        func_ov004_02134814();
+        Auction_ResetBidderSlotSelections();
         func_ov004_021390e0(o, 0xac21, 0);
         *(s32 *)(gAuction.p + 0x9f0) = 0;
         UiObj_SetVisible(h0, 1);
@@ -128,7 +128,7 @@ int func_ov004_0213932c(O *o)
             func_ov004_02133d98(data_021318a6);
             func_ov004_02134178(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
             func_ov004_0213cfc4();
-            func_ov004_02139164();
+            Auction_QueueMainTilemaps();
             o->fn(4);
             func_020e8964(o, 0);
         }
@@ -151,11 +151,11 @@ done:
         if (func_020b204c(h2) != 0) break;
         o->fn(1);
     }
-    func_ov004_02138768();
+    Auction_DestroyListedUiObjects();
     func_ov004_02136634(data_021318a6);
     gAuction.p[0x96c] = 0;
     gAuction.p[0x96d] = 0;
     gAuction.p[0x96e] = 0;
-    func_ov004_02134814();
+    Auction_ResetBidderSlotSelections();
     return r10;
 }

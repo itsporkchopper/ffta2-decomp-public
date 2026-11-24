@@ -34,7 +34,7 @@ extern void func_020a0820(void);
 extern void func_020a4c54(void);
 extern void func_020a4c64(void);
 extern void func_0208f96c(void);
-extern s32 func_ov004_021369a4(s32 id, s32 *out, s32 *sz);
+extern s32 Auction_StartResourceRead(s32 id, s32 *out, s32 *sz);
 extern void Auction_BeginMainGraphicsLoad(s32 a);
 extern void Auction_BeginAuxGraphicsLoad(s32 a);
 extern void func_020f655c(void);
@@ -50,7 +50,7 @@ extern u32 func_020cb770(s32 a);
 extern u32 func_020cb7a8(s32 a);
 extern s32 func_020e89b4(u32 a);
 extern s32 func_020e89a0(void);
-extern void func_ov004_02134844(s32 a);
+extern void Auction_InitializeMessageIds(s32 a);
 extern u32 func_ov004_02136a60(s32 p, s32 b, u8 *out, s32 idx);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 Mem_Free(s32 a);
@@ -62,14 +62,14 @@ extern s32 FileEntry_OpenAndRead(void *a, s32 b);
 extern s32 FileEntry_GetSize(s32 a);
 extern u8 func_020a3828(u32 a, s32 b, s32 c);
 extern s32 func_020a34f8(u32 a, s32 b);
-extern void func_ov004_0213dc64(void *self, s32 idx);
+extern void Auction_LoadItemIconTileGraphics(void *self, s32 idx);
 extern s32 ScriptVm_GetContextSizeForProgram(s32 a, s32 b);
 extern void ScriptVm_BindProgram(s32 a, s32 b, s32 c, void *d);
 extern void ScriptVm_PrepareEntryCall(s32 a, void *b);
 extern void Task_SetPostCallback(void *self, void *b);
 extern void func_020e0f28(void);
 extern void func_ov004_02134948(void);
-extern void func_ov004_0213659c(void);
+extern void Auction_UpdateScriptAndBlinkSprites(void);
 
 #define Q (gAuction.q)
 #define W32(o) (*(s32 *)(Q + (o)))
@@ -114,14 +114,14 @@ void func_ov004_02136d70(u8 *self)
     W32(0x14) = Task_Create(6, func_020a4c54, 0, 0xa6);
     W32(0x18) = Task_Create(6, func_020a4c64, 0, 0xaa);
     W32(0x1c) = Task_Create(6, func_0208f96c, 0, 0xac);
-    v0 = func_ov004_021369a4(0, &o0, &sz0);
-    v1 = func_ov004_021369a4(1, &o1, &sz1);
-    v2 = func_ov004_021369a4(2, &o2, &sz2);
-    v3 = func_ov004_021369a4(3, &o3, &sz3);
-    v4 = func_ov004_021369a4(4, &o4_, &sz4);
-    v5 = func_ov004_021369a4(5, &o5, &sz5);
-    v6 = func_ov004_021369a4(6, &o6, &sz6);
-    v7 = func_ov004_021369a4(7, &o7, &sz6);
+    v0 = Auction_StartResourceRead(0, &o0, &sz0);
+    v1 = Auction_StartResourceRead(1, &o1, &sz1);
+    v2 = Auction_StartResourceRead(2, &o2, &sz2);
+    v3 = Auction_StartResourceRead(3, &o3, &sz3);
+    v4 = Auction_StartResourceRead(4, &o4_, &sz4);
+    v5 = Auction_StartResourceRead(5, &o5, &sz5);
+    v6 = Auction_StartResourceRead(6, &o6, &sz6);
+    v7 = Auction_StartResourceRead(7, &o7, &sz6);
     Auction_BeginMainGraphicsLoad(6);
     Auction_BeginAuxGraphicsLoad(6);
     func_020f655c();
@@ -163,7 +163,7 @@ lc:
 ld:
     *(s8 *)(Q + n + 0xd8c) = r9;
     *(s8 *)(Q + n + 0xd91) = r9;
-    func_ov004_02134844(r5);
+    Auction_InitializeMessageIds(r5);
     W32(0x40) = func_ov004_02136a60(v0, sz0, &st0, 0);
     W32(0x44) = func_ov004_02136a60(v1, sz1, &st1, 1);
     W32(0x48) = func_ov004_02136a60(v3, sz3, &st2, 2);
@@ -232,13 +232,13 @@ ld:
     Mem_Free(W32(0x980));
     Mem_Free(W32(0x988));
     Mem_Free(W32(0x990));
-    func_ov004_0213dc64(self, r5);
+    Auction_LoadItemIconTileGraphics(self, r5);
     sg = ScriptVm_GetContextSizeForProgram(v2, 0x400);
     { s32 neg, a; a = sg; neg = sg < 0 ? 0 : (a = sg, 1); if (a < 0) a = -a; W32(0x5c) = (s32)Mem_AllocFromHeap(6, a, 3, neg); }
     MI_CpuFill8((void *)W32(0x5c), 0, sg);
     ScriptVm_BindProgram(W32(0x5c), v2, 0x400, func_ov004_02134948);
     ScriptVm_PrepareEntryCall(W32(0x5c), data_ov004_0213e0b8);
-    Task_SetPostCallback(self, func_ov004_0213659c);
+    Task_SetPostCallback(self, Auction_UpdateScriptAndBlinkSprites);
     func_020e0f28();
     WAIT(FileEntry_AreAllDone());
     func_02020070(0x800);

@@ -23,9 +23,9 @@ extern void MenuGraphics_DrawSubSpriteRange(void *p, s32 a, s32 b, s32 c, s32 d,
 extern void MenuGraphics_QueueSubOam(void);
 extern u32 func_020bc1e8(u32 o);
 extern u32 func_020efde8(u32 o, u32 h, u32 c, void *out);
-extern u32 func_0210f888(u32 a);
+extern u32 ItemInfo_GetAbilityIconIndex(u32 a);
 extern void ItemInfo_UploadAbilityProgressBar(u8 a, u32 b, u16 c);
-extern void func_0210e294(u8 a, u32 b);
+extern void ItemInfo_UploadJobLabel(u8 a, u32 b);
 extern s32 func_020b8978(u32 a);
 extern void ItemInfo_DrawNumber(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
 extern u32 Unit_GetProperty(u32 o, u32 i);
@@ -123,12 +123,12 @@ void ItemInfo_DrawSprites(u32 a)
     b3:
         {
             p = buf + i * 12;
-            k = func_0210f888(((E *)p)->h4);
+            k = ItemInfo_GetAbilityIconIndex(((E *)p)->h4);
             if (((E *)p)->b7 == 0) {
                 if (((E *)p)->bb & 0x80) {
                     MenuGraphics_DrawSubSpriteRange(data_02132ae0.f0c + (i + 0x26) * 8, 0, 1, gItemInfoDetailPanel[0].fc, gItemInfoDetailPanel[0].fe, 1, 0, -1);
                 } else {
-                    func_0210e294(i, ((E *)p)->b9);
+                    ItemInfo_UploadJobLabel(i, ((E *)p)->b9);
                     MenuGraphics_DrawSubSpriteRange(data_02132ae0.f0c + (i + 0x26) * 8, 5, 6, gItemInfoDetailPanel[0].fc, gItemInfoDetailPanel[0].fe, 1, 0, -1);
                     if (((E *)p)->b8 != 0) {
                         MenuGraphics_DrawSubSpriteRange(data_02132ae0.f0c + (i + 0x26) * 8, 7, -1, gItemInfoDetailPanel[0].fc, gItemInfoDetailPanel[0].fe, 1, 0, -1);

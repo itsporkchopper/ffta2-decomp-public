@@ -8,7 +8,7 @@ extern u32 SaveData_GetByteVariable(u32 a);
 extern void SaveData_SetByteVariable(u32 a, u8 b);
 extern u32 Rand_NextU32(u32 a);
 extern u16 *func_020cb930(u32 a);
-extern void func_020f1358(u32 a, u32 b);
+extern void Inventory_AdjustQuantity(u32 a, u32 b);
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
@@ -50,7 +50,7 @@ b2:
     default: x = p[2]; break;
     }
     o->h86[i] = x;
-    func_020f1358(x, 1);
+    Inventory_AdjustQuantity(x, 1);
     i++;
 c2:
     if ((s32)i < (s32)o->b85) goto b2;

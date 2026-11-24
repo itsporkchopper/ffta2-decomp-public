@@ -55,7 +55,7 @@ extern s32 func_020f77b4(void *);
 extern void func_ov007_0213daf0(u32, u32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_020e63cc(s32);
-extern void func_020f1358(u32, s32);
+extern void Inventory_AdjustQuantity(u32, s32);
 extern u32 func_020f76e4(void *);
 extern u32 func_020e6448(void);
 extern u32 func_020e5540(u32);
@@ -265,7 +265,7 @@ s32 func_020f795c(Sx *self)
                 i = 0;
                 goto c5;
             b5:
-                func_020f1358(self->e[i].h2, (s8)-self->e[i].b4);
+                Inventory_AdjustQuantity(self->e[i].h2, (s8)-self->e[i].b4);
                 i++;
             c5:
                 if (i < self->b0) goto b5;
@@ -278,7 +278,7 @@ s32 func_020f795c(Sx *self)
                 i = 0;
                 goto c10;
             b10:
-                func_020f1358(self->e[i].h2, (s8)self->e[i].b4);
+                Inventory_AdjustQuantity(self->e[i].h2, (s8)self->e[i].b4);
                 i++;
             c10:
                 if (i < self->b0) goto b10;

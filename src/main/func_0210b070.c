@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 pad[4]; u8 b4; } R;
-extern s32 func_020f151c(u32 a);
+extern s32 Inventory_GetOwnedCount(u32 a);
 extern R *func_020cb444(u32 a);
 
 u32 func_0210b070(u32 a, u16 *buf, s32 max)
@@ -12,7 +12,7 @@ u32 func_0210b070(u32 a, u16 *buf, s32 max)
     i = n = 0;
     goto cond;
 body:
-    if (func_020f151c((u16)(i + 0x1af)) == 0) goto next;
+    if (Inventory_GetOwnedCount((u16)(i + 0x1af)) == 0) goto next;
     if (a != 0xff) {
         r = func_020cb444(i + 0x1af);
         if (r == 0) goto next;

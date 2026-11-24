@@ -43,7 +43,7 @@ extern u16 Unit_GetNthWeapon(u32, s32);
 extern s32 func_02045c74(u32, u32, u32);
 extern u16 func_020623ec(u32);
 extern u16 func_020b68b0(u32);
-extern void func_020f1358(u32, s32);
+extern void Inventory_AdjustQuantity(u32, s32);
 extern void func_020bd2fc(s32);
 extern s32 func_02046b68(void *, u32, s32, s32, s32);
 extern s32 func_02045f50(void *, u32, u32, u32, u32, s32, s32, s32, s32);
@@ -235,9 +235,9 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         }
         if (f6 != 0) {
             if (func_020b68b0(d->fc) != 0) {
-                func_020f1358(func_020b68b0(d->fc), -1);
+                Inventory_AdjustQuantity(func_020b68b0(d->fc), -1);
             } else if (d->f14 == 6) {
-                func_020f1358(d->t18.half, -1);
+                Inventory_AdjustQuantity(d->t18.half, -1);
             }
             if (d->f14 == 7) func_020bd2fc(-(s32)d->t18.word);
         }
@@ -728,7 +728,7 @@ l7926c:
                     *(u32 *)(p0 + 0x18) = List_Append(*(u32 *)(p0 + 0x18), bk);
                 }
             }
-            if (!flg(r6, 1)) func_020f1358(d->t18.half, 1);
+            if (!flg(r6, 1)) Inventory_AdjustQuantity(d->t18.half, 1);
             s58 = 1;
             goto n79a14;
         case 0x347:

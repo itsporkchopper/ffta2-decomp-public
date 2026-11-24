@@ -40,8 +40,8 @@ extern struct { u32 f0; u32 f4_unused; Q *listState; } data_02132410;
 extern void UiElement_SetVisibleWithChildren(void *o, s32 f);
 extern void UiNumber_SetValue(void *o, s32 a, s32 b);
 extern void UiText_SetMessage(void *o, u32 a, s32 b);
-extern u32 func_020f1534(u32 id);
-extern u32 func_020f151c(u32 id);
+extern u32 Inventory_GetEquippedCount(u32 id);
+extern u32 Inventory_GetOwnedCount(u32 id);
 extern s32 ItemMenu_GetBuyPrice(u32 id);
 extern s32 ItemMenu_GetSellPrice(u32 id);
 extern s32 ItemMenu_CheckPurchase(u32 id, s32 a, u32 b);
@@ -85,8 +85,8 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
         UiElement_SetVisibleWithChildren(listPanel->selectionMarker, 0);
     }
     UiText_SetMessage(listPanel->itemNameElement, (u16)(data_02132410.listState->itemStorage[itemIndex] + 0x2af8), 0);
-    r7 = func_020f1534(itemId) & 0xff;
-    ownedQuantity = func_020f151c(itemId) & 0xff;
+    r7 = Inventory_GetEquippedCount(itemId) & 0xff;
+    ownedQuantity = Inventory_GetOwnedCount(itemId) & 0xff;
     if (data_02132410.listState->mode == 0) {
         unitPrice = ItemMenu_GetBuyPrice(itemId);
         if (ItemMenu_CheckPurchase(itemId, unitPrice, ownedQuantity) != 0) {

@@ -14102,7 +14102,7 @@ src/main/func_020b1a04.c:
     complete
     .text       start:0x020b1a04 end:0x020b1a70
 
-src/main/func_020a5450.c:
+src/main/JobLabel_CopyTexture.c:
     complete
     .text       start:0x020a5450 end:0x020a5524
 
@@ -18670,11 +18670,11 @@ src/main/func_020f1234.c:
     complete
     .text       start:0x020f1234 end:0x020f12a4
 
-src/main/func_020f151c.c:
+src/main/Inventory_GetOwnedCount.c:
     complete
     .text       start:0x020f151c end:0x020f1534
 
-src/main/func_020f1534.c:
+src/main/Inventory_GetEquippedCount.c:
     complete
     .text       start:0x020f1534 end:0x020f154c
 
@@ -18694,7 +18694,7 @@ src/main/func_020f018c.c:
     complete
     .text       start:0x020f018c end:0x020f0214
 
-src/main/func_020f16a0.c:
+src/main/Unit_ClearEquipmentSlot.c:
     complete
     .text       start:0x020f16a0 end:0x020f180c
 
@@ -18702,11 +18702,11 @@ src/main/func_020f180c.c:
     complete
     .text       start:0x020f180c end:0x020f1850
 
-src/main/func_020f154c.c:
+src/main/Inventory_RegisterUnitEquipment.c:
     complete
     .text       start:0x020f154c end:0x020f15c4
 
-src/main/func_020f15c4.c:
+src/main/Inventory_DecrementEquippedCount.c:
     complete
     .text       start:0x020f15c4 end:0x020f160c
 
@@ -18714,11 +18714,11 @@ src/main/func_020f1850.c:
     complete
     .text       start:0x020f1850 end:0x020f19b0
 
-src/main/func_020f1494.c:
+src/main/Inventory_FindEntry.c:
     complete
     .text       start:0x020f1494 end:0x020f151c
 
-src/main/func_020f19b0.c:
+src/main/Unit_SetEquipmentSlot.c:
     complete
     .text       start:0x020f19b0 end:0x020f1a04
 
@@ -18730,7 +18730,7 @@ src/main/func_020ee96c.c:
     complete
     .text       start:0x020ee96c end:0x020ee974
 
-src/main/func_020f1358.c:
+src/main/Inventory_AdjustQuantity.c:
     complete
     .text       start:0x020f1358 end:0x020f1494
 
@@ -20666,7 +20666,7 @@ src/main/func_0210cd6c.c:
     complete
     .text       start:0x0210cd6c end:0x0210cd8c
 
-src/main/func_0210cd8c.c:
+src/main/ItemSelect_SetItemSelectable.c:
     complete
     .text       start:0x0210cd8c end:0x0210cdcc
 
@@ -20718,7 +20718,7 @@ src/main/ItemInfo_UpdateUnitLabels.c:
     complete
     .text       start:0x0210f920 end:0x0210f9ec
 
-src/main/func_0210f888.c:
+src/main/ItemInfo_GetAbilityIconIndex.c:
     complete
     .text       start:0x0210f888 end:0x0210f8ec
 
@@ -20910,7 +20910,7 @@ src/main/func_0210dd04.c:
     complete
     .text       start:0x0210dd04 end:0x0210dd54
 
-src/main/func_0210dd54.c:
+src/main/JobLabel_GetAtlasIndex.c:
     complete
     .text       start:0x0210dd54 end:0x0210dd8c
 
@@ -21034,7 +21034,7 @@ src/main/ItemInfo_UpdateItemName.c:
     complete
     .text       start:0x02111a50 end:0x02111ad4
 
-src/main/func_0210e294.c:
+src/main/ItemInfo_UploadJobLabel.c:
     complete
     .text       start:0x0210e294 end:0x0210e378
 

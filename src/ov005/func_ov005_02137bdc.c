@@ -33,7 +33,7 @@ extern void AuctionSub_SetWindowText(s32, s32);
 extern void Text_SetPrimaryArgument(s32);
 extern void func_02091b20(s32);
 extern s32 func_0204bb00(u16, s32);
-extern void func_020f1358(u16, s32);
+extern void Inventory_AdjustQuantity(u16, s32);
 extern void func_0201e698(O *, s32, s32, s32, s32, s32, s32);
 extern void func_0204bce8(s32);
 extern s32 SaveData_GetByteVariable(s32);
@@ -182,7 +182,7 @@ reward_wait_body:
                     obj->cb(1);
 reward_wait_cond:
                     if (func_0204bb00(h, 0) == 0) goto reward_wait_body;
-                    func_020f1358(h, 1);
+                    Inventory_AdjustQuantity(h, 1);
                     func_0201e698(obj, 0xac35, 0x58, 0, 0, 0, 0);
                     func_0204bce8(0);
             }
@@ -197,7 +197,7 @@ bonus_wait_body:
                 obj->cb(1);
 bonus_wait_cond:
                 if (func_0204bb00(h, 0) == 0) goto bonus_wait_body;
-                func_020f1358(h, 1);
+                Inventory_AdjustQuantity(h, 1);
                 func_0201e698(obj, 0xac36, 0x58, 0, 0, 0, 0);
                 func_0204bce8(0);
             }

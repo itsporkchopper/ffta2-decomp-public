@@ -24,7 +24,7 @@ extern void *data_0211e60c;
 extern void *Mem_AllocHeap5(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void *List_Append(void *, void *);
-extern void func_020f1358(u32, u32);
+extern void Inventory_AdjustQuantity(u32, u32);
 extern s32 DropItemRenderer_IsLoadFinished(void *);
 extern s32 DropItemRenderer_SpawnBounceAtTile(void *, u32, u32);
 extern void func_020249c8(u32);
@@ -87,7 +87,7 @@ body:
         n->f10 = id;
         n->f1c = 0;
         *head = List_Append(*head, n);
-        func_020f1358(id, 1);
+        Inventory_AdjustQuantity(id, 1);
         goto w1c;
 w1b:
         d->fc(1);

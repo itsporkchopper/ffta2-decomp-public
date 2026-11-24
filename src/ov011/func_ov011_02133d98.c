@@ -36,7 +36,7 @@ extern void func_ov011_02140f58(void *, u8, s32);
 extern void *Unit_GetProperty(Obj *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern u32 func_020f1850(Obj *, u8, u16, s32);
-extern void func_020f19b0(Obj *, u8, u16, s32);
+extern void Unit_SetEquipmentSlot(Obj *, u8, u16, s32);
 extern void func_ov011_02140f20(void *, u16);
 extern void func_0210a748(s32);
 extern void func_021116a0(Obj *, s32);
@@ -67,7 +67,7 @@ cond:
         if (i < 5) goto body;
     }
     save = self->lo;
-    func_020f19b0(o, (u8)self->w90, save, 0);
+    Unit_SetEquipmentSlot(o, (u8)self->w90, save, 0);
     func_ov011_02140f20(self->ctx->p6c, save);
     self->ctx->p6c->h66 |= (u16)m;
     func_0210a748(0);

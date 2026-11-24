@@ -2,9 +2,9 @@
 #define MINIT m->a[0] = 0x1000; m->a[1] = 0; m->a[2] = 0; m->a[3] = 0; m->a[4] = 0; m->a[5] = 0x1000; m->a[6] = 0; m->a[7] = 0; m->a[8] = 0; m->a[9] = 0; m->a[10] = 0x1000; m->a[11] = 0;
 typedef struct { s32 x, y, z, w; } V;
 typedef struct { s32 c[4]; } Row;
-typedef struct { s32 a[12]; s32 x, y, z, w; s32 p0, p1; u8 fl : 1; } M;
+typedef struct { s32 a[12]; s32 x, y, z, w; s32 p0, p1; u8 cacheValid : 1; } M;
 typedef struct { u8 pad[0x3c]; u8 type; u8 sub; u8 f3e : 1; } A;
-typedef struct { u8 pad[0xf0]; s32 f0f0; u8 pad2[2]; s8 f0f6; u8 f0f7; u8 f0f8; } S;
+typedef struct { u8 pad[0xf0]; s32 positionWhole; u8 pad2[2]; s8 contextIndex; u8 f0f7; u8 f0f8; } S;
 typedef struct {
     u8 pad[0x1ef]; u8 f1ef; u8 pad2[0x2c]; u8 f21c; u8 f21d;
     s16 s21e, s220, s222; u32 p224;
@@ -38,16 +38,16 @@ extern void MTX_Identity44_(void *p);
 
 #pragma opt_lifetimes off
 #define TAIL out->x += m->x; out->y += m->y; out->z += m->z; return 1
-s32 Curve_EvaluateAttachedPositionCore(A *a, S *self, M *m, V *out)
+s32 Curve_EvaluateAttachedPositionCore(A *descriptor, S *transform, M *m, V *out)
 {
     s16 vv[4];
     s32 r7;
-    s32 idx;
-    s32 lr0;
-    lr0 = self->f0f0;
-    idx = self->f0f6;
-    *out = Curve_EvaluateVector(a, lr0);
-    switch (a->type) {
+    s32 contextIndex;
+    s32 curvePosition;
+    curvePosition = transform->positionWhole;
+    contextIndex = transform->contextIndex;
+    *out = Curve_EvaluateVector(descriptor, curvePosition);
+    switch (descriptor->type) {
     default:
         if (Map_IsLoaded()) {
             s16 sx, sy, sz;
@@ -98,15 +98,15 @@ s32 Curve_EvaluateAttachedPositionCore(A *a, S *self, M *m, V *out)
         }
     case 5:
     L_5:
-        if (m->fl == 0 || gEfxCurrentInstance->b3 == 1) {
+        if (m->cacheValid == 0 || gEfxCurrentInstance->b3 == 1) {
             if (Map_IsLoaded()) {
-                u32 p = self->f0f7, q;
+                u32 p = transform->f0f7, q;
                 s16 vx, vy, vz, tx, ty, tz;
-                if (p == 0 && self->f0f8 == 0) {
+                if (p == 0 && transform->f0f8 == 0) {
                     p = gEfxCurrentInstance->f21c;
                     q = gEfxCurrentInstance->f21d;
                 } else {
-                    q = self->f0f8;
+                    q = transform->f0f8;
                 }
                 if (gEfxCurrentInstance->b3 || gEfxCurrentInstance->b4) {
                     func_02092234(&tx, &ty, &tz, p, q);
@@ -122,13 +122,13 @@ s32 Curve_EvaluateAttachedPositionCore(A *a, S *self, M *m, V *out)
                 m->y = ((-vy) << 12) / 100;
                 m->z = _dfix(0.2 * _dflt(vz << 7));
                 m->w = 0x1000;
-                m->fl = 1;
+                m->cacheValid = 1;
             }
         }
         TAIL;
     case 9:
-        if (m->fl == 0 || gEfxCurrentInstance->b3 == 1) {
-            u8 n = a->sub + 1;
+        if (m->cacheValid == 0 || gEfxCurrentInstance->b3 == 1) {
+            u8 n = descriptor->sub + 1;
             if (Map_IsLoaded()) {
                 u8 p, q;
                 s16 vx, vy, vz, tx, ty, tz;
@@ -147,17 +147,17 @@ s32 Curve_EvaluateAttachedPositionCore(A *a, S *self, M *m, V *out)
                 m->y = ((-vy) << 12) / 100;
                 m->z = _dfix(0.2 * _dflt(vz << 7));
                 m->w = 0x1000;
-                m->fl = 1;
+                m->cacheValid = 1;
             }
         }
         TAIL;
     case 1: {
-        s32 r = func_02029d7c(idx);
+        s32 r = func_02029d7c(contextIndex);
         if (r == -1) goto L_bd8;
         r7 = Unit_GetByBattleSlot(r);
     }
     L_5a8:
-        if (m->fl == 0 || gEfxCurrentInstance->b3 == 1 || a->f3e == 1) {
+        if (m->cacheValid == 0 || gEfxCurrentInstance->b3 == 1 || descriptor->f3e == 1) {
             if (Map_IsLoaded()) {
                 u8 *h = UnitActor_FindByUnit((u8 *)(Battle_GetContext() + 0x1b8 + 0x9c00), r7);
                 u8 p, q;
@@ -165,7 +165,7 @@ s32 Curve_EvaluateAttachedPositionCore(A *a, S *self, M *m, V *out)
                 s32 neg = -1;
                 s32 k = Unit_GetDirection(r7);
                 if (h == 0) goto L_5;
-                switch (a->sub) {
+                switch (descriptor->sub) {
                 case 0:
                     func_0206deec(r7, vv);
                     q1 = Unit_GetDataProperty(r7, 0x83);
@@ -220,17 +220,17 @@ s32 Curve_EvaluateAttachedPositionCore(A *a, S *self, M *m, V *out)
                 m->z = _dfix(128.0 * (0.2 * _dflt(vv[2])));
                 m->w = 0x1000;
             }
-            m->fl = 1;
+            m->cacheValid = 1;
         }
         TAIL;
     case 2: {
-        s32 r = func_02029dd8(idx);
+        s32 r = func_02029dd8(contextIndex);
         if (r == -1) goto L_bd8;
         r7 = Unit_GetByBattleSlot(r);
         goto L_5a8;
     }
     case 3:
-        if (m->fl == 0) {
+        if (m->cacheValid == 0) {
             u8 cnt = 0;
             s32 i;
             s32 base;
@@ -271,14 +271,14 @@ s32 Curve_EvaluateAttachedPositionCore(A *a, S *self, M *m, V *out)
             m->y = ((-sy) << 12) / 100;
             m->z = _dfix(0.2 * _dflt(maxz << 7));
             m->w = 0x1000;
-            m->fl = 1;
+            m->cacheValid = 1;
         }
         TAIL;
     case 11:
         return 0;
     }
 L_bd8:
-    if (lr0 != 0) {
+    if (curvePosition != 0) {
         TAIL;
     }
     MI_CpuFill8(m, 0, 0x40);

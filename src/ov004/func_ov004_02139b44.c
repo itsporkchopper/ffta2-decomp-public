@@ -6,8 +6,8 @@ extern s8 data_021318a6;
 typedef struct { u16 a; u16 b; } St;
 
 extern int func_020e8b6c(void);
-extern void func_ov004_02137d90(void);
-extern int func_ov004_02137cec(int);
+extern void Auction_BuildBidderOrderWithRandomTies(void);
+extern int Auction_FindBidderOrderTieStart(int);
 
 #define P (gAuction.p)
 
@@ -25,12 +25,12 @@ void func_ov004_02139b44(u32 sel, St *s)
 /*E*/
 
     ent = *(u8 **)(P + 0x954) + data_021318a6 * 0x1c;
-    func_ov004_02137d90();
+    Auction_BuildBidderOrderWithRandomTies();
     i = 0;
     goto cond;
 body:
     t = *(s8 *)(P + i * 8 + 0x924);
-    r = func_ov004_02137cec(t) + 1;
+    r = Auction_FindBidderOrderTieStart(t) + 1;
     j = 0;
     goto c2;
 b2:

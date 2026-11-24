@@ -8,7 +8,7 @@ typedef struct {
 extern const char data_0211e6e8[];
 extern const char data_0211e6f0[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020f1358(s32, s32);
+extern s32 Inventory_AdjustQuantity(s32, s32);
 extern s32 func_020976e0(s32, s32, s32, s32, s32);
 extern s32 func_020cceb0();
 
@@ -19,7 +19,7 @@ s32 EventScript_DispatchVmNative(S *self, s32 msg)
         s32 a;
         s32 b;
         ScriptVm_ReadArguments(self, data_0211e6e8, &a, &b);
-        self->f208 = func_020f1358((u16)a, (s8)b);
+        self->f208 = Inventory_AdjustQuantity((u16)a, (s8)b);
         return 2;
     }
     case 0x4001: {

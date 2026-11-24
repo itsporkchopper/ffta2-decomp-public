@@ -10,7 +10,7 @@ typedef struct { u32 pad[3]; void (*cb)(int); } A;
 
 extern int func_020e8b6c(void);
 extern void func_ov004_0213a4c8(A *, int, int, int);
-extern void func_ov004_0213aad0(int);
+extern void Auction_ConfigureBidderAnimationRequest(int);
 
 
 void func_ov004_0213abc8(A *arg)
@@ -42,7 +42,7 @@ body:
             }
             if (gAuction.p->t[i] != 0) {
                 gAuction.p->t[i]--;
-                if (gAuction.p->t[i] == 0) func_ov004_0213aad0(i);
+                if (gAuction.p->t[i] == 0) Auction_ConfigureBidderAnimationRequest(i);
             }
             i++;
 cond:

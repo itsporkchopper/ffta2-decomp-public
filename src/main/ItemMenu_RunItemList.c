@@ -100,7 +100,7 @@ extern s32 func_ov008_02138e80(void);
 extern u16 *Unit_GetProperty(void *, s32);
 extern void *func_020a0c74(void);
 extern void func_020efae0(void *, void *, s32, void *);
-extern s32 func_020f151c(s32);
+extern s32 Inventory_GetOwnedCount(s32);
 extern s32 func_0210a3d0(u32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern s32 func_0210aa3c(void);
@@ -121,7 +121,7 @@ extern s32 ItemMenu_CheckPurchase(u32, s32, s32);
 extern s32 MenuText_OpenMessageWindow(s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
 extern void Obj_DestroyById(s32 *);
-extern s32 func_020f1534(u32);
+extern s32 Inventory_GetEquippedCount(u32);
 extern s32 ItemMenu_CheckSale(u32, u32, u32);
 extern void *ItemData_GetRecord(u32);
 extern void MenuText_ShowModalMessage(void *, void *, s32, s32, s32, s32);
@@ -141,7 +141,7 @@ extern void ItemMenu_RequestQuantitySelectorClose(void);
 extern void func_020f2088(u32, s32);
 extern void func_020e63cc(s32);
 extern s32 func_020e6448(void);
-extern void func_020f1358(u32, s32);
+extern void Inventory_AdjustQuantity(u32, s32);
 extern void func_0210a534(u32, s32);
 extern s32 func_020bd270(void);
 extern void ItemMenu_SetQuantity(u8);
@@ -250,7 +250,7 @@ b_inner:
     func_020efae0(data_02132410.fc, &idb, data_02132410.b10, &sp40);
     if (sp40 != 0) {
         data_02132410.f8->fa24[r4] = 0;
-        if (func_020f151c(b44[r5]) < 0x63) {
+        if (Inventory_GetOwnedCount(b44[r5]) < 0x63) {
             data_02132410.f8->rows[r4][r5] &= ~1;
         } else {
             data_02132410.f8->rows[r4][r5] |= 1;
@@ -392,7 +392,7 @@ L_9524:
         }
         if ((r5 & 1) && data_02132410.f8->fa08 != 0) {
             r4 = *data_02132410.f8->fa0c;
-            r10 = (u8)func_020f151c(r4);
+            r10 = (u8)Inventory_GetOwnedCount(r4);
             sp38 = -1;
             r5 = 0;
             if (data_02132410.f8->f4 == 0) {
@@ -412,7 +412,7 @@ L_9524:
                 goto L_a148;
             } else if (data_02132410.f8->f4 == 1) {
                 s32 k;
-                u8 lv = func_020f1534(r4);
+                u8 lv = Inventory_GetEquippedCount(r4);
                 k = ItemMenu_CheckSale(r4, lv, r10);
                 if (k == 1) {
                     sp38 = MenuText_OpenMessageWindow((s32)abs_0000c35a, 1, 0xb, r5);
@@ -628,7 +628,7 @@ L_9524:
             func_020e63cc(sp1c);
             r4 = 1;
             WAITC(r4, func_020e6448() == 0)
-            func_020f1358(*data_02132410.f8->fa0c, (s8)sp18);
+            Inventory_AdjustQuantity(*data_02132410.f8->fa0c, (s8)sp18);
             ItemMenu_SetItemCategory(r7, (u8)data_02132410.f8->fa10, 0);
             if (r5 != 0) func_0210a534(r10, 0);
             goto L_a148;
@@ -644,7 +644,7 @@ L_9524:
         sp14 = 0;
         sp10 = 0;
         if (data_02132410.f8->f4 == 0) {
-            r10 = (u8)func_020f151c(r10);
+            r10 = (u8)Inventory_GetOwnedCount(r10);
             goto L_9f9c;
         L_9f88:
             r4 = (u8)(r4 + 1);
@@ -660,7 +660,7 @@ L_9524:
                 }
             }
         } else if (data_02132410.f8->f4 == 1) {
-            r4 = (u8)(func_020f151c(r10) - func_020f1534(r10));
+            r4 = (u8)(Inventory_GetOwnedCount(r10) - Inventory_GetEquippedCount(r10));
         } else if (data_02132410.f8->f4 == 2) {
             r4 = 1;
             sp10 = r4;

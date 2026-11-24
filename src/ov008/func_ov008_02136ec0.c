@@ -54,7 +54,7 @@ extern u32 Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
-extern u32 func_020f151c(u32);
+extern u32 Inventory_GetOwnedCount(u32);
 extern u32 ItemMenu_CanSellItem(u32);
 extern u32 ItemMenu_GetSellPrice(u32);
 extern void MenuText_ShowModalMessage(void *, void *, u32, u32, u32, u32);
@@ -75,7 +75,7 @@ extern u32 ItemMenu_GetQuantityTouchRegion(void);
 extern void ItemMenu_RequestQuantitySelectorClose(void);
 extern void func_020e63cc(s32);
 extern u32 func_020e6448(void);
-extern void func_020f1358(u32, s32);
+extern void Inventory_AdjustQuantity(u32, s32);
 extern void ItemMenu_SetQuantity(u32);
 extern void func_020e639c(void);
 extern u32 func_020b204c(void *);
@@ -171,7 +171,7 @@ lc1:
             }
             if ((m & 1) && gShop.p->f19c != 0) {
                 v = gShop.p->arr[gShop.p->f19d];
-                func_020f151c(v);
+                Inventory_GetOwnedCount(v);
                 if (ItemMenu_CanSellItem(v) == 0) {
                     MenuText_ShowModalMessage(o, b->x88, 0xc35a, 1, 0xb, 0);
                     break;
@@ -271,7 +271,7 @@ lc1:
                 o->cb(m);
             lc3:
                 if (func_020e6448() == 0) goto lb3;
-                func_020f1358(v, (s8)d);
+                Inventory_AdjustQuantity(v, (s8)d);
                 func_ov008_02136d20(b, gShop.p->f19e);
             } else if (m & 2) {
                 ItemMenu_RequestQuantitySelectorClose();
@@ -279,7 +279,7 @@ lc1:
                 Sound_PlayMenuEffect(4);
             } else {
                 u32 ch = 0;
-                u8 mx = func_020f151c(v);
+                u8 mx = Inventory_GetOwnedCount(v);
                 if (n & 0x40) {
                     ch = 1;
                     if (gShop.p->f19f < mx) {

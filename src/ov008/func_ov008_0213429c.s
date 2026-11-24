@@ -12,7 +12,7 @@
     .extern ItemRecipe_GetData
     .extern SaveData_GetFlag
     .extern func_020d3a5c
-    .extern func_020f1494
+    .extern Inventory_FindEntry
     .extern func_020f2058
     .extern func_ov008_021336c0
     .extern func_ov008_02134284
@@ -45,7 +45,7 @@ func_ov008_0213429c:
     add r0, r0, #0x100
     mov r0, r0, lsl #16
     mov r0, r0, lsr #16
-    bl func_020f1494
+    bl Inventory_FindEntry
     ldr r1, [r5]
     add r1, r1, r4, lsl #2
     str r0, [r1, #0x4]

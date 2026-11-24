@@ -7,7 +7,7 @@ typedef struct {
 } P;
 
 extern u32 Unit_GetProperty(void *w, s32 k);
-extern P *func_020f1494(s32 v);
+extern P *Inventory_FindEntry(s32 v);
 
 static inline BOOL c1(void *w)
 {
@@ -32,6 +32,6 @@ u8 func_020b77a4(void *w, s32 id)
     if (ok != 0) {
         return 0x63;
     }
-    p = func_020f1494(id);
+    p = Inventory_FindEntry(id);
     return p->b - p->a;
 }

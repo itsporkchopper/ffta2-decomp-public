@@ -2,10 +2,10 @@
 
 extern void Curve_RelocateChannelTables(void *p, u32 b);
 
-u8 *EfxTransformResource_RelocateControlPointCurves(u8 *a, u32 b)
+u8 *EfxTransformResource_RelocateControlPointCurves(u8 *controlPointCurves, u32 relocationBase)
 {
-    Curve_RelocateChannelTables(a, b);
-    Curve_RelocateChannelTables(a + 0x10, b);
-    Curve_RelocateChannelTables(a + 0x20, b);
-    return a + 0x80;
+    Curve_RelocateChannelTables(controlPointCurves, relocationBase);
+    Curve_RelocateChannelTables(controlPointCurves + 0x10, relocationBase);
+    Curve_RelocateChannelTables(controlPointCurves + 0x20, relocationBase);
+    return controlPointCurves + 0x80;
 }

@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_020b87b0(s32 p);
-extern void func_020f16a0(s32 p, u8 i, s32 one);
+extern void Unit_ClearEquipmentSlot(s32 p, u8 i, s32 one);
 
 s32 func_020b8920(s32 p)
 {
@@ -15,7 +15,7 @@ s32 func_020b8920(s32 p)
     goto cond;
 body:
     if (m & (1 << i)) {
-        func_020f16a0(p, i, 1);
+        Unit_ClearEquipmentSlot(p, i, 1);
     }
     i++;
 cond:

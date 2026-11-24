@@ -9,8 +9,8 @@ extern int func_020e8b6c(void);
 extern u8 *Task_Create(int, void *, int, int);
 extern void func_ov004_0213a670(void);
 extern void Auction_PlaySound(int);
-extern void func_ov004_02134064(void);
-extern void func_ov004_02139164(void);
+extern void Auction_WriteBidderSlotTilemap(void);
+extern void Auction_QueueMainTilemaps(void);
 
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -64,7 +64,7 @@ c3:
         arg->cb(1);
     }
     if (any) {
-        func_ov004_02134064();
-        func_ov004_02139164();
+        Auction_WriteBidderSlotTilemap();
+        Auction_QueueMainTilemaps();
     }
 }

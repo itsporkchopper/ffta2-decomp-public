@@ -18,9 +18,9 @@ extern void SubOam_ClearRange(s32 a, s32 b);
 extern void ItemInfo_DrawNumber(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
 extern s32 SaveData_GetByteVariable(s32 a);
 extern u32 func_020efde8(s32 a, u32 b, s32 c, void *out);
-extern u32 func_0210f888(u32 a);
+extern u32 ItemInfo_GetAbilityIconIndex(u32 a);
 extern void MenuGraphics_DrawSubSpriteRange(void *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
-extern void func_0210e294(u32 a, u32 b);
+extern void ItemInfo_UploadJobLabel(u32 a, u32 b);
 extern s32 func_020b8978(u32 a);
 extern void MenuGraphics_DrawSubSprites(s32 a, void *p, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void MenuText_UpdateCachedMessage(void *p, u32 v, s32 a, s32 b, s32 c, void *q, s32 d);
@@ -93,10 +93,10 @@ t:
 body1:
     {
         q = &e[i];
-        r8 = func_0210f888(q->h4);
+        r8 = ItemInfo_GetAbilityIconIndex(q->h4);
         if (q->b7 == 0) {
             MenuGraphics_DrawSubSpriteRange(data_02132ae0.fc + (i + 0x37), 3, -1, 0x80, 0x60, 2, 0, -1);
-            func_0210e294((u8)i, q->b9);
+            ItemInfo_UploadJobLabel((u8)i, q->b9);
             ItemInfo_DrawNumber(0, (s16)func_020b8978(q->ba), 3, C(0xa8), data_02132cbe[i], C(0xc), 0, 0, -1, 2, 0);
         }
         MenuGraphics_DrawSubSprites(-1, data_02132ae0.fc + (r8 + 0x19), C(0xb0), data_02132cc6[i], 2, 0, -1, 0);

@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_020f16a0(void *o, u32 i, s32 v);
+extern void Unit_ClearEquipmentSlot(void *o, u32 i, s32 v);
 #pragma opt_strength_reduction off
 void func_020f1644(u8 *o, u32 id)
 {
@@ -12,7 +12,7 @@ void func_020f1644(u8 *o, u32 id)
 body:
     t = *(u16 *)(o + 0x44 + i * 2);
     if (t == id) {
-        func_020f16a0(o, i & 0xff, 1);
+        Unit_ClearEquipmentSlot(o, i & 0xff, 1);
         return;
     }
     i++;

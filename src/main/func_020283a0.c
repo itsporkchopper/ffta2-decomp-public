@@ -11,32 +11,32 @@ extern void Vec3_AddTo(void *a, void *b);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(void *a, void *b);
 
-void func_020283a0(u8 *a, void *b, void *c, V *d, V *out)
+void func_020283a0(u8 *controlPointCurves, void *curvePosition, void *startPoint, V *endPoint, V *positionOut)
 {
     V v50;
     V v40;
-    M m;
-    s32 r;
-    s32 x;
-    s32 y;
-    u32 idx;
-    v40 = *d;
-    func_ov000_01ffe980(&v40, c);
+    M basisMatrix;
+    s32 axisWeight;
+    s32 radius;
+    s32 angle;
+    u32 trigIndex;
+    v40 = *endPoint;
+    func_ov000_01ffe980(&v40, startPoint);
     v50.x = 0;
     v50.z = 0;
     v50.y = 0x1000;
-    func_ov000_01ffe7a4(&m, &v40, &v50);
-    r = Curve_EvaluateChannel(a, b);
-    func_ov000_01ffe444(&v40, r);
-    Vec3_AddTo(&v40, c);
-    *(V *)&m.m[12] = v40;
-    Mtx_SetCurrent(&m);
-    x = Curve_EvaluateChannel(a + 0x10, b);
-    y = Curve_EvaluateChannel(a + 0x20, b);
+    func_ov000_01ffe7a4(&basisMatrix, &v40, &v50);
+    axisWeight = Curve_EvaluateChannel(controlPointCurves, curvePosition);
+    func_ov000_01ffe444(&v40, axisWeight);
+    Vec3_AddTo(&v40, startPoint);
+    *(V *)&basisMatrix.m[12] = v40;
+    Mtx_SetCurrent(&basisMatrix);
+    radius = Curve_EvaluateChannel(controlPointCurves + 0x10, curvePosition);
+    angle = Curve_EvaluateChannel(controlPointCurves + 0x20, curvePosition);
     v50.x = 0;
-    idx = ((u16)y >> 4) * 2;
-    v50.y = (x * data_02114774[idx]) >> 12;
-    v50.z = (x * data_02114774[idx + 1]) >> 12;
+    trigIndex = ((u16)angle >> 4) * 2;
+    v50.y = (radius * data_02114774[trigIndex]) >> 12;
+    v50.z = (radius * data_02114774[trigIndex + 1]) >> 12;
     Mtx_TransformPoint(&v50, &v50);
-    *out = v50;
+    *positionOut = v50;
 }

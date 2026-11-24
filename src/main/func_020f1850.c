@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 Unit_GetProperty(void *o, u32 i);
-extern u32 func_020f16a0(void *o, u32 idx, s32 flag);
+extern u32 Unit_ClearEquipmentSlot(void *o, u32 idx, s32 flag);
 extern s32 func_020f002c(u32 id);
 extern s32 func_020f180c(u32 id);
 typedef struct { u8 pad[0x24]; u8 f : 1; } Fl;
@@ -15,7 +15,7 @@ u32 func_020f1850(u8 *o, u32 idx, u32 x, s32 flag)
     u32 v;
     if (o == 0) return r;
     v = (u16)Unit_GetProperty(o, 0x29);
-    func_020f16a0(o, idx, flag);
+    Unit_ClearEquipmentSlot(o, idx, flag);
     r |= 1 << idx;
     if (v == 0x35c) {
         if (v != (u16)Unit_GetProperty(o, 0x29)) {
@@ -25,7 +25,7 @@ u32 func_020f1850(u8 *o, u32 idx, u32 x, s32 flag)
             b1:
                 if (i != idx) {
                     if (func_020f002c(*(u16 *)(o + i * 2 + 0x44)) != 0) {
-                        func_020f16a0(o, i & 0xff, flag);
+                        Unit_ClearEquipmentSlot(o, i & 0xff, flag);
                         r |= 1 << i;
                     }
                 }
@@ -44,7 +44,7 @@ u32 func_020f1850(u8 *o, u32 idx, u32 x, s32 flag)
                 b2:
                     if (i != idx) {
                         if (func_020f180c(*(u16 *)(o + i * 2 + 0x44)) != 0) {
-                            func_020f16a0(o, i & 0xff, flag);
+                            Unit_ClearEquipmentSlot(o, i & 0xff, flag);
                             r |= 1 << i;
                         }
                     }

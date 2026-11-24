@@ -7,7 +7,7 @@ typedef struct {
 
 extern s32 func_ov011_02141340(Self *, u16 *);
 extern void func_020f160c(void *);
-extern void func_020f19b0(void *, u8, u32, s32);
+extern void Unit_SetEquipmentSlot(void *, u8, u32, s32);
 
 void func_ov011_021414e8(Self *self) {
     u16 buf[5];
@@ -22,7 +22,7 @@ void func_ov011_021414e8(Self *self) {
     goto cond;
 body:
     if (buf[i] >= 1 && buf[i] <= 0x19b) {
-        func_020f19b0(o, i, buf[i], 1);
+        Unit_SetEquipmentSlot(o, i, buf[i], 1);
     }
     i++;
 cond:

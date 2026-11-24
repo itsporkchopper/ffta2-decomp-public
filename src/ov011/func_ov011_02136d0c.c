@@ -79,7 +79,7 @@ extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020efde8(u8 *, u32, s32, u8 *);
 extern u32 _u32_div_f(u32, u32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_020a5450(void *, u32);
+extern void JobLabel_CopyTexture(void *, u32);
 extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_020b0c04(void *, void *);
 extern void func_020b0dd4(void *, s32, void *, s32);
@@ -157,7 +157,7 @@ body: {
         sub->b200 = 0;
         MI_CpuFill8(sub, 0, 0x200);
         if (*(u8 *)(tab + off + 0x6d7) == 0) {
-            func_020a5450(sub, *(u8 *)(tab + off + 0x6d9));
+            JobLabel_CopyTexture(sub, *(u8 *)(tab + off + 0x6d9));
         }
         i++;
         e++;

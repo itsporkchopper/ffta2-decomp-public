@@ -3,7 +3,7 @@ typedef struct { s32 x, y, z, w; } V;
 typedef struct { s32 a[12]; s32 x, y, z, w; } Mt;
 typedef struct { u8 pad[0x3c]; u8 type; u8 sub; } A;
 typedef struct { u8 pad[0xa7]; u8 a7; u8 pad2; s8 a9; s8 aa; s8 ab; } P;
-typedef struct { u8 pad[0xe0]; P *p; u8 pad1[0xc]; s32 f0f0; u8 pad2[2]; s8 f0f6; u8 f0f7; u8 f0f8; } S;
+typedef struct { u8 pad[0xe0]; P *resource; u8 pad1[0xc]; s32 positionWhole; u8 pad2[2]; s8 contextIndex; u8 f0f7; u8 f0f8; } S;
 typedef struct {
     u8 pad[0x1ef]; u8 f1ef; u8 pad2[0x2c]; u8 f21c; u8 f21d;
     s16 s21e, s220, s222; u32 p224;
@@ -47,14 +47,14 @@ extern void MTX_Concat44(void *a, void *b, void *c);
 #pragma opt_lifetimes off
 #define FIN out->x = loc.x; out->y = loc.y; out->z = loc.z; return 1
 #define ADD out->x = (s32)((u32)out->x + (u32)loc.x); out->y = (s32)((u32)out->y + (u32)loc.y); out->z = (s32)((u32)out->z + (u32)loc.z); return 1
-s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
+s32 func_0202ac50(A *descriptor, S *transform, Mt *attachmentMatrix, Mt *out)
 {
     V loc;
     Mt mc, m8, m4;
     s16 vv[4];
     s32 r7;
-    loc = Curve_EvaluateVector(a, self->f0f0);
-    switch (a->type) {
+    loc = Curve_EvaluateVector(descriptor, transform->positionWhole);
+    switch (descriptor->type) {
     default:
         if (Map_IsLoaded()) {
             s16 sx, sy, sz;
@@ -94,23 +94,23 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     case 5:
     L_5:
         if (Map_IsLoaded()) {
-            u32 p = self->f0f7, q;
+            u32 p = transform->f0f7, q;
             s16 vx, vy, vz;
-            if (p == 0 && self->f0f8 == 0) {
+            if (p == 0 && transform->f0f8 == 0) {
                 p = gEfxCurrentInstance->f21c;
                 q = gEfxCurrentInstance->f21d;
             } else {
-                q = self->f0f8;
+                q = transform->f0f8;
             }
             Map_ProjectTileSurfacePosition(&vx, &vy, &vz, p, q);
             loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
             loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(vz));
         }
-        *out = *m;
+        *out = *attachmentMatrix;
         ADD;
     case 9: {
-        u8 n = a->sub + 1;
+        u8 n = descriptor->sub + 1;
         if (Map_IsLoaded()) {
             u8 p, q;
             s16 vx, vy, vz;
@@ -120,11 +120,11 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
             loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(vz));
         }
-        *out = *m;
+        *out = *attachmentMatrix;
         ADD;
     }
     case 1: {
-        s32 r = func_02029d7c(self->f0f6);
+        s32 r = func_02029d7c(transform->contextIndex);
         if (r == -1) goto L_924;
         r7 = Unit_GetByBattleSlot(r);
     }
@@ -136,7 +136,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             s8 q1 = 0, q0 = 0;
             s32 k = Unit_GetDirection(r7);
             if (h == 0) goto L_5;
-            switch (a->sub) {
+            switch (descriptor->sub) {
             case 0:
                 func_0206deec(r7, vv);
                 q1 = Unit_GetDataProperty(r7, 0x83);
@@ -186,33 +186,33 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             loc.y = (s32)((u32)loc.y - (u32)((vv[1] * 0x1000) / 100));
             loc.z = _dfix(_dflt(loc.z) + 128.0 * (0.2 * _dflt(vv[2])));
         }
-        *out = *m;
-        if (a->type == 1) {
+        *out = *attachmentMatrix;
+        if (descriptor->type == 1) {
             u32 t = 0;
             G *g = gEfxCurrentInstance;
             u32 b1 = g->b1;
             if (b1 == 0 && g->b2 == 0) {
                 MTX_Identity44_(&mc);
             } else if (b1 != 0 && gEfxCurrentInstance->b2 == 0) {
-                if (self->p->a7 == 1) {
+                if (transform->resource->a7 == 1) {
                     MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
                 } else {
                     { volatile SP *p = &data_02115774; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
-                    t = (u16)(self->p->a9 * 0xffff / 360);
+                    t = (u16)(transform->resource->a9 * 0xffff / 360);
                 }
             } else if (b1 != 0 && gEfxCurrentInstance->b2 != 0) {
-                if (self->p->a7 == 1) {
+                if (transform->resource->a7 == 1) {
                     MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
                     { volatile s16 *p = data_02117674; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&m4, v0, v1); }
                     MTX_Concat44(&m4, &mc, &mc);
-                    t = (u16)(self->p->ab * 0xffff / 360);
+                    t = (u16)(transform->resource->ab * 0xffff / 360);
                 } else {
                     { volatile SP *p = &data_02116774; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
-                    t = (u16)(self->p->aa * 0xffff / 360);
+                    t = (u16)(transform->resource->aa * 0xffff / 360);
                 }
             } else {
                 { volatile s16 *p = data_02117674; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&mc, v0, v1); }
-                t = (u16)(self->p->ab * 0xffff / 360);
+                t = (u16)(transform->resource->ab * 0xffff / 360);
             }
             {
                 s32 k = ((u16)t >> 4) * 2;
@@ -223,7 +223,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         }
         ADD;
     case 2: {
-        s32 r = func_02029dd8(self->f0f6);
+        s32 r = func_02029dd8(transform->contextIndex);
         if (r == -1) goto L_924;
         r7 = Unit_GetByBattleSlot(r);
         goto L_15c;
@@ -269,7 +269,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         loc.x = (s32)((u32)loc.x + (u32)((sx * 0x1000) / 100));
         loc.y = (s32)((u32)loc.y + (u32)(((-sy) * 0x1000) / 100));
         loc.z = (s32)((u32)loc.z + (u32)(_dfix(0.2 * _dflt((s32)((u32)maxz << 7)))));
-        *out = *m;
+        *out = *attachmentMatrix;
         ADD;
     }
     case 11:
@@ -279,11 +279,11 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         goto L_924;
     }
 L_924:
-    if (self->f0f0 != 0) {
-        *out = *m;
+    if (transform->positionWhole != 0) {
+        *out = *attachmentMatrix;
         ADD;
     }
-    MI_CpuFill8(m, 0, 0x40);
+    MI_CpuFill8(attachmentMatrix, 0, 0x40);
     MI_CpuFill8(out, 0, 0x40);
     return 0;
 }

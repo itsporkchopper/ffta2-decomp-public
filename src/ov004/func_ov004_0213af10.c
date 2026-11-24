@@ -7,15 +7,15 @@ typedef struct { u32 pad[3]; void (*cb)(int); } A;
 extern int func_020e8b6c(void);
 extern void func_ov004_0213ae9c(void);
 extern int _s32_div_f(int, int);
-extern void func_ov004_02136bf0(void);
+extern void Auction_SnapshotBidderSlotValues(void);
 extern void func_ov004_02137b98(int, int);
 extern void func_ov004_02139b44(int, void *);
-extern void func_ov004_02134064(void);
+extern void Auction_WriteBidderSlotTilemap(void);
 extern void func_ov004_02133fb8(int);
-extern void func_ov004_02139164(void);
-extern int func_ov004_02136c70(void);
+extern void Auction_QueueMainTilemaps(void);
+extern int Auction_HaveBidderSlotValuesChanged(void);
 extern void Auction_PlaySound(int);
-extern void func_ov004_02134814(void);
+extern void Auction_ResetBidderSlotSelections(void);
 
 #pragma opt_strength_reduction off
 void func_ov004_0213af10(A *arg, int b)
@@ -34,7 +34,7 @@ void func_ov004_0213af10(A *arg, int b)
     h = _s32_div_f(0xf0, b);
     arg->cb(4);
     do {
-        func_ov004_02136bf0();
+        Auction_SnapshotBidderSlotValues();
         arg->cb(h);
         i = 1;
         goto cond;
@@ -44,12 +44,12 @@ body:
 cond:
         if (i < func_020e8b6c()) goto body;
         func_ov004_02139b44(*(s8 *)(gAuction.p + 0x96d), 0);
-        func_ov004_02134064();
+        Auction_WriteBidderSlotTilemap();
         func_ov004_02133fb8(1);
-        func_ov004_02139164();
+        Auction_QueueMainTilemaps();
         arg->cb(4);
-        if (func_ov004_02136c70()) Auction_PlaySound(0x8008);
-        func_ov004_02134814();
+        if (Auction_HaveBidderSlotValuesChanged()) Auction_PlaySound(0x8008);
+        Auction_ResetBidderSlotSelections();
         *(s8 *)(gAuction.p + 0x96d) = *(s8 *)(gAuction.p + 0x96d) + 1;
         *(s8 *)(gAuction.p + 0x96e) = *(s8 *)(gAuction.p + 0x96e) + 1;
     } while (*(s8 *)(gAuction.p + 0x96d) < *(s32 *)(gAuction.p + 0xcc));

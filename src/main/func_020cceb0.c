@@ -290,8 +290,8 @@ extern s32 func_020cce30();
 extern s32 func_020f0078();
 extern s32 func_020f00d4();
 extern s32 func_020f00f8();
-extern s32 func_020f1358(u16, s8);
-extern s32 func_020f151c();
+extern s32 Inventory_AdjustQuantity(u16, s8);
+extern s32 Inventory_GetOwnedCount();
 extern s32 func_020f1644();
 static inline s32 hf(s32 o, s32 m) { return (Unit_GetProperty(o, 8) & m) != 0; }
 static inline s32 hz(s32 o, s32 k) { return Unit_GetProperty(o, k) == 0; }
@@ -1576,7 +1576,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0xb00: {
         ScriptVm_ReadArguments(s, data_0211db48, &G.l_d0);
-        s->f208 = func_020f151c(((u32)(G.l_d0 << 16) >> 16));
+        s->f208 = Inventory_GetOwnedCount(((u32)(G.l_d0 << 16) >> 16));
         return 2;
     }
     case 0xb01: {
@@ -1614,7 +1614,7 @@ s32 func_020cceb0(S *s, u32 op)
         s32 l_14;
         s32 l_10;
         ScriptVm_ReadArguments(s, data_0211db68, &l_14, &l_10);
-        func_020f1358(l_14, l_10);
+        Inventory_AdjustQuantity(l_14, l_10);
         return 2;
     }
     case 0xb06: {

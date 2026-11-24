@@ -47,13 +47,13 @@ extern void EventAudio_SetPlayer(s32, s32);
 extern s32 SndPlayer_FinishArchiveLoad(s32);
 extern void Text_SetPrimaryArgument(u32);
 extern void func_020bd2fc(u32);
-extern void func_020f1358(u32, s32);
+extern void Inventory_AdjustQuantity(u32, s32);
 extern s32 func_020bd290(s32);
-extern s32 func_ov004_021392c0(C *, u32);
+extern s32 Auction_LoadItemIconAndGetBankIndex(C *, u32);
 extern void SndPlayer_Start(s32, s32);
 extern void func_0201e698(C *, u32, s32, s32, s32, s32, s32);
 extern void SndPlayer_Stop(s32);
-extern void func_ov004_02139314(s32);
+extern void Auction_ReleaseItemIcon(s32);
 
 
 void func_ov004_0213bf1c(C *a)
@@ -161,7 +161,7 @@ b2:
             case 8:
                 Text_SetPrimaryArgument(*(u16 *)(lim + 2));
                 data_02131cc0.value = 0x1bea;
-                func_020f1358(*(u16 *)(lim + 2), 1);
+                Inventory_AdjustQuantity(*(u16 *)(lim + 2), 1);
                 spare = *(u16 *)(lim + 2);
                 v = 0xac31;
                 break;
@@ -175,7 +175,7 @@ b2:
             }
             }
             data_02131cc4.value = i + 0x1bd8;
-            x = func_ov004_021392c0(a, spare);
+            x = Auction_LoadItemIconAndGetBankIndex(a, spare);
             if (h != 0) {
                 SndPlayer_FadeVolume(h, 0, 0x64);
                 SndPlayer_Start(h, 0);
@@ -187,7 +187,7 @@ b2:
                 SndPlayer_Stop(h);
                 a->cb(0x10);
             }
-            func_ov004_02139314(x);
+            Auction_ReleaseItemIcon(x);
         }
     }
     i++;

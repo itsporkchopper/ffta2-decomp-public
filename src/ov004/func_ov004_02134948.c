@@ -18,10 +18,10 @@ extern u32 SaveData_GetByteVariable(u32 a);
 extern s32 func_020e88e8(s32 a);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
-extern void func_ov004_02137fec(void);
-extern s32 func_ov004_02137cec(s32 a);
-extern s32 func_ov004_02137ca4(s32 a);
-extern void func_ov004_02137d90(void);
+extern void Auction_BuildBidderOrderWithSlotTies(void);
+extern s32 Auction_FindBidderOrderTieStart(s32 a);
+extern s32 Auction_FindBidderOrderIndex(s32 a);
+extern void Auction_BuildBidderOrderWithRandomTies(void);
 extern s32 func_ov004_02136940(void);
 extern s32 func_ov004_021368bc(s32 a);
 extern s32 Auction_FindCurrentBidderIndex(void);
@@ -111,8 +111,8 @@ d01:
             }
             break;
         case 5:
-            func_ov004_02137fec();
-            if (func_ov004_02137cec(SEL) == 0) {
+            Auction_BuildBidderOrderWithSlotTies();
+            if (Auction_FindBidderOrderTieStart(SEL) == 0) {
                 r10 = 0;
                 goto scan1_cond;
 scan1_body:
@@ -202,8 +202,8 @@ pat1_done:;
             }
             break;
         case 7:
-            func_ov004_02137fec();
-            r0 = func_ov004_02137ca4(SEL);
+            Auction_BuildBidderOrderWithSlotTies();
+            r0 = Auction_FindBidderOrderIndex(SEL);
             if (r0 != 0) {
                 r2 = *(s8 *)(Q + 0x96d);
                 r6 = ENT(0);
@@ -301,16 +301,16 @@ count_cond:
             *(s32 *)(self + 0x208) = **(u8 **)(Q + r4 * 0x118 + b1 * 4 + 0x114);
             break;
         case 7:
-            func_ov004_02137d90();
-            *(s32 *)(self + 0x208) = func_ov004_02137cec(SEL);
+            Auction_BuildBidderOrderWithRandomTies();
+            *(s32 *)(self + 0x208) = Auction_FindBidderOrderTieStart(SEL);
             break;
         case 8:
-            func_ov004_02137d90();
+            Auction_BuildBidderOrderWithRandomTies();
             *(s32 *)(self + 0x208) = *(s32 *)(Q + 0x928);
             break;
         case 9:
-            func_ov004_02137d90();
-            r4 = func_ov004_02137ca4(SEL) + 1;
+            Auction_BuildBidderOrderWithRandomTies();
+            r4 = Auction_FindBidderOrderIndex(SEL) + 1;
             if (r4 >= func_020e8b6c()) {
                 *(s32 *)(self + 0x208) = 0;
             } else {
@@ -318,13 +318,13 @@ count_cond:
             }
             break;
         case 10:
-            func_ov004_02137d90();
-            r0 = func_ov004_02137ca4(SEL);
+            Auction_BuildBidderOrderWithRandomTies();
+            r0 = Auction_FindBidderOrderIndex(SEL);
             *(s32 *)(self + 0x208) = ENT(r0);
             break;
         case 11:
-            func_ov004_02137d90();
-            r0 = func_ov004_02137ca4(0x20);
+            Auction_BuildBidderOrderWithRandomTies();
+            r0 = Auction_FindBidderOrderIndex(0x20);
             *(s32 *)(self + 0x208) = ENT(r0);
             break;
         case 12:

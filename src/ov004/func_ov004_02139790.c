@@ -1,13 +1,13 @@
 #include "types.h"
 
 typedef struct { u16 a; u16 a2; u16 b; u16 c; u16 d; } S;
-extern void func_ov004_02137d90(void);
-extern int func_ov004_02137cec(int);
+extern void Auction_BuildBidderOrderWithRandomTies(void);
+extern int Auction_FindBidderOrderTieStart(int);
 
 void func_ov004_02139790(S *s)
 {
-    func_ov004_02137d90();
-    switch (func_ov004_02137cec(0x20)) {
+    Auction_BuildBidderOrderWithRandomTies();
+    switch (Auction_FindBidderOrderTieStart(0x20)) {
     case 0:
         s->b++;
         if (s->b > 999) s->b = 999;

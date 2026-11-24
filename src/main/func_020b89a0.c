@@ -16,7 +16,7 @@ extern void func_020b8644(s32 a, s32 b);
 extern s32 func_020bc1e8(s32 a);
 extern s32 func_020bae78(s32 a, s32 b);
 extern s32 func_020ef574(s32 a, void *buf, u32 mask, s8 idx);
-extern void func_020f19b0(s32 a, u8 i, u32 v, s32 one);
+extern void Unit_SetEquipmentSlot(s32 a, u8 i, u32 v, s32 one);
 
 void func_020b89a0(s32 a, u8 b)
 {
@@ -92,7 +92,7 @@ c1:
     goto c2;
 b2:
     if (buf[i] >= 1 && buf[i] <= 0x19b) {
-        func_020f19b0(a, i, buf[i], 1);
+        Unit_SetEquipmentSlot(a, i, buf[i], 1);
     }
     i++;
 c2:

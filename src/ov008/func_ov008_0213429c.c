@@ -20,7 +20,7 @@ typedef struct {
 
 extern u8 *gShop;
 extern u32 func_020d3a5c(void);
-extern u32 func_020f1494(u32 a);
+extern u32 Inventory_FindEntry(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern R *func_020cb60c(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
@@ -57,7 +57,7 @@ void func_ov008_0213429c(S *s)
 
     lim = func_020d3a5c();
     for (i = 0; i < 0xcc; i++) {
-        ((u32 *)(G + 4))[i] = func_020f1494((u16)(i + 0x1af));
+        ((u32 *)(G + 4))[i] = Inventory_FindEntry((u16)(i + 0x1af));
     }
     MI_CpuFill8(G + 0x334, 0, 0x13e0);
     G[0x1714] = 0;

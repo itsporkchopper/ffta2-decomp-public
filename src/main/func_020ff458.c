@@ -21,7 +21,7 @@ extern void func_020f5ad4(u32 a, void *b, s32 c);
 extern u32 func_020fc084(u32 a, u32 b);
 extern void func_020bd2fc(u32 a);
 extern void *Mem_AllocFromHeap(u32 a, s32 b, u32 c, u32 d);
-extern void func_020f1358(u32 a, s32 b);
+extern void Inventory_AdjustQuantity(u32 a, s32 b);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern X *UiElement_FindById(void *a, s32 b);
 extern void UiText_SetMessage(void *a, u32 b, s32 c);
@@ -95,7 +95,7 @@ b1:
     q->b2 = one;
     q->b3 = o->a[i].b4;
     o->b86++;
-    func_020f1358(o->a[i].h2, (s8)o->a[i].b4);
+    Inventory_AdjustQuantity(o->a[i].h2, (s8)o->a[i].b4);
     o->bba[i] = ItemIcon_CopyTextureAndGetPaletteIndex(n, o->a[i].h2);
     n = (u8 *)n + 0x80;
     i++;

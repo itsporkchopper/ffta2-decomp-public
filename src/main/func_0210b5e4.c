@@ -45,7 +45,7 @@ extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern void func_020b0dd4(void *p, s32 a, void *b, s32 c);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void UiText_SetMessage(void *p, u32 v, u32 z);
-extern s32 func_020f151c(u32 id);
+extern s32 Inventory_GetOwnedCount(u32 id);
 extern void UiNumber_SetValue(void *p, s32 a, s32 b);
 extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
 
@@ -81,7 +81,7 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
     e = UiElement_FindById(sub, 4);
     UiText_SetMessage(e, (u16)(id + 0x2af8), 0);
     e->b27 = a;
-    r = func_020f151c(id);
+    r = Inventory_GetOwnedCount(id);
     UiNumber_SetValue(UiElement_FindById(sub, 5), 0, r);
     k = (s32)p->b5 >= 2 ? (s32)p->b5 - 2 : 0;
     e = UiElement_FindById(sub, 9);

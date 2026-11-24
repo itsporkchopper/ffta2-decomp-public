@@ -82,7 +82,7 @@ extern void MI_CpuFill8();
 extern u32 Msg_GetString();
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex();
 extern s32 func_020efde8();
-extern void func_020a5450();
+extern void JobLabel_CopyTexture();
 extern void func_020b37c4();
 extern void func_020b18dc();
 extern void func_020b17d0();
@@ -132,7 +132,7 @@ body:
         MI_CpuFill8(b, 0, 0x200);
         if (*((u8 *)a + m + 0x6d7) == 0) {
             d->b18 = 1;
-            func_020a5450(b, *((u8 *)a + m + 0x6d9));
+            JobLabel_CopyTexture(b, *((u8 *)a + m + 0x6d9));
         }
         i++;
         d++;

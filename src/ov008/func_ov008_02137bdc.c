@@ -48,7 +48,7 @@ extern void func_ov008_021349f8(u16 *out, u16 *v);
 extern void func_ov008_021378d0(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020f2058(u32 v);
-extern u32 func_020f151c(u32 v);
+extern u32 Inventory_GetOwnedCount(u32 v);
 
 #define FILL(k) \
     if (r->e[k].id != 0) { \
@@ -152,7 +152,7 @@ cond:
     if (i < 10) goto body;
     if (data_ov008_02139b60.f8 == 0) {
         v = (u16)(data_ov008_02139b60.f6 + 0x5dc0);
-    } else if (func_020f151c(data_ov008_02139b60.f8) == 0) {
+    } else if (Inventory_GetOwnedCount(data_ov008_02139b60.f8) == 0) {
         v = 0x4662;
     } else {
         v = (u16)(data_ov008_02139b60.f8 + 0x2af8);

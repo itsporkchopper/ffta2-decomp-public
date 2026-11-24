@@ -30,7 +30,7 @@ struct Self {
 extern Obj *PartyMenu_GetSelectedEntry(Self *);
 extern void *Unit_GetProperty(void *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern void func_020f16a0(void *, s32, s32);
+extern void Unit_ClearEquipmentSlot(void *, s32, s32);
 extern void func_ov011_02140f58(void *, s32, s32);
 extern void func_ov011_02134a6c(Self *, u32 *);
 extern void Sound_PlayMenuHenseiEffect(s32);
@@ -39,11 +39,11 @@ void func_ov011_02135068(Self *self, u32 *msg) {
     u16 buf[0x25];
     Obj *obj = PartyMenu_GetSelectedEntry(self);
     if (self->q->hec == 3) {
-        func_020f16a0(obj, (u8)msg[2], 1);
+        Unit_ClearEquipmentSlot(obj, (u8)msg[2], 1);
     } else {
         s32 i;
         MI_CpuCopy8(Unit_GetProperty(obj, 0x25), buf, 0x4a);
-        func_020f16a0(obj, (u8)msg[2], 0);
+        Unit_ClearEquipmentSlot(obj, (u8)msg[2], 0);
         i = 0;
         goto cond;
 body:

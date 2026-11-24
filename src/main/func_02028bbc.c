@@ -6,22 +6,22 @@ extern void func_020298a4(void *self, s32 msg);
 extern void func_02029cd4(void *self, s32 msg);
 
 typedef struct { u8 pad[0x9e]; u8 mode; } M;
-typedef struct { u8 pad[0xe0]; M *m; } S;
+typedef struct { u8 pad[0xe0]; M *resource; } S;
 
-void func_02028bbc(S *self, s32 msg)
+void func_02028bbc(S *transform, s32 matrixOut)
 {
-    switch (self->m->mode) {
+    switch (transform->resource->mode) {
     case 0:
-        func_02029550(self, msg);
+        func_02029550(transform, matrixOut);
         break;
     case 1:
-        func_02028d94(self, msg);
+        func_02028d94(transform, matrixOut);
         break;
     case 2:
-        func_020298a4(self, msg);
+        func_020298a4(transform, matrixOut);
         break;
     case 3:
-        func_02029cd4(self, msg);
+        func_02029cd4(transform, matrixOut);
         break;
     }
 }

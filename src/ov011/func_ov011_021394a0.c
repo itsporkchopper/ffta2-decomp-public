@@ -47,7 +47,7 @@ typedef struct {
 extern Obj *PartyMenu_GetSelectedEntry(Self *);
 extern void func_020f1850(void *, u32, u32, s32);
 extern u32 func_020efae0(void *, void *, u32, u32 *);
-extern void func_020f19b0(void *, u32, u32, s32);
+extern void Unit_SetEquipmentSlot(void *, u32, u32, s32);
 extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02134638(Self *);
@@ -82,7 +82,7 @@ cond:
         if (i < 5) goto body;
     }
 done:
-    func_020f19b0(o, t->b2, *it->p, 1);
+    Unit_SetEquipmentSlot(o, t->b2, *it->p, 1);
     it->w8 = w;
     it->f0 = flag;
     ItemInfo_RequestRefresh();

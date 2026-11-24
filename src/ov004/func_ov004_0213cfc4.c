@@ -6,7 +6,7 @@ extern G gAuction;
 extern void SaveData_GetByteVariable(s32);
 extern void func_020e89b4(void);
 extern s32 func_020e8a70(void);
-extern void func_ov004_02136d24(s32, s32, s32, s32, s32);
+extern void Auction_WriteFourTileGlyph(s32, s32, s32, s32, s32);
 
 void func_ov004_0213cfc4(void)
 {
@@ -17,6 +17,6 @@ void func_ov004_0213cfc4(void)
         G *g = &gAuction;
         D *d = g->d;
         s32 k = d->sel;
-        func_ov004_02136d24(*(s32 *)(g->p + 0x88), 0, 3, k, d->tbl[k]);
+        Auction_WriteFourTileGlyph(*(s32 *)(g->p + 0x88), 0, 3, k, d->tbl[k]);
     }
 }

@@ -13,7 +13,7 @@ typedef struct { u16 a; u16 b; u32 c; u32 h; } E;
 typedef struct { s16 s; u16 pad; u32 pad4; u32 pad8; void (*fn)(int); } O;
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
-extern void func_ov004_02138c80(void);
+extern void Auction_DrawColoredQuadTask(void);
 
 extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, int, int);
@@ -23,12 +23,12 @@ extern int Obj_GetStateById(int);
 extern int func_020e8b6c(void);
 extern int Task_Create(int, void *, int, int);
 extern void func_ov004_02133fb8(int);
-extern void func_ov004_02139164(void);
+extern void Auction_QueueMainTilemaps(void);
 extern void func_0208a55c(int, int, int);
 extern int func_0208a5bc(void);
 extern void func_ov004_0213cd34(int);
 extern void func_ov004_0213af10(O *, int);
-extern void func_ov004_02137d90(void);
+extern void Auction_BuildBidderOrderWithRandomTies(void);
 extern void Obj_CloseAndDestroy(O *, int *, int);
 extern void Auction_QueueSpriteAnimationCommand(u32, int, int, int, int);
 extern int Auction_IsSpriteCommandQueueEmpty(u32);
@@ -60,9 +60,9 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     c.fl &= ~1;
     c.fl &= ~2;
     h = Obj_CreateMessageWindow(&c, buf);
-    t = Task_Create(6, func_ov004_02138c80, 0x800, o->s);
+    t = Task_Create(6, Auction_DrawColoredQuadTask, 0x800, o->s);
     func_ov004_02133fb8(1);
-    func_ov004_02139164();
+    Auction_QueueMainTilemaps();
     o->fn(4);
     func_0208a55c(0, 0x10, 0);
     Obj_RequestOpenById(h);
@@ -76,7 +76,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     }
     func_ov004_0213cd34(0);
     func_ov004_0213af10(o, val);
-    func_ov004_02137d90();
+    Auction_BuildBidderOrderWithRandomTies();
     Obj_CloseAndDestroy(o, &h, 0);
     i = 1;
     goto c1;

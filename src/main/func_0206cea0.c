@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u16 h0; u8 pad[0xe]; u16 h10; u8 pad2[0xa]; u8 b1c; u8 pad3[3]; } T;
 typedef struct { T t; u8 buf[0xf0]; } W;
-extern void func_020f1358(s32, s32);
+extern void Inventory_AdjustQuantity(s32, s32);
 extern void DropItemRenderer_Init(void *);
 extern s32 DropItemRenderer_IsLoadFinished(void *);
 extern s32 DropItemRenderer_SpawnBounceAtTile(void *, s32, s32);
@@ -13,7 +13,7 @@ extern void func_02049724(void *, Vt *);
 void func_0206cea0(u16 a, s32 b, s32 c, Vt *vt)
 {
     W w;
-    func_020f1358(a, 1);
+    Inventory_AdjustQuantity(a, 1);
     DropItemRenderer_Init(w.buf);
     goto c1;
 b1:

@@ -1,8 +1,8 @@
 #include "types.h"
-extern s32 func_020f151c(u32 a);
-extern s32 func_020f1534(u32 a);
+extern s32 Inventory_GetOwnedCount(u32 a);
+extern s32 Inventory_GetEquippedCount(u32 a);
 s32 func_ov007_0213df14(u32 a)
 {
-    s32 r = func_020f151c(a);
-    return r - func_020f1534(a);
+    s32 r = Inventory_GetOwnedCount(a);
+    return r - Inventory_GetEquippedCount(a);
 }

@@ -30,7 +30,7 @@ extern void UiText_SetMessage(W *w, u32 a, u32 b);
 extern u32 ItemMenu_CanSellItem(u32 a);
 extern u32 UiColor_Get(u32 a);
 extern void func_020b0460(W *w, u32 a);
-extern u32 func_020f151c(u32 a);
+extern u32 Inventory_GetOwnedCount(u32 a);
 extern u32 ItemMenu_GetSellPrice(u32 a);
 extern void UiNumber_SetValue(u32 h, u32 a, u32 b);
 extern Q *func_020cb444(u32 a);
@@ -81,7 +81,7 @@ u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
         o->wac->f |= 0x8000000;
         func_020b0460(o->wac, UiColor_Get(0));
     }
-    t = (u8)func_020f151c(v);
+    t = (u8)Inventory_GetOwnedCount(v);
     u = ItemMenu_GetSellPrice(v);
     UiElement_SetVisibleWithChildren(o->hc4, 0);
     UiElement_SetVisibleWithChildren(o->ha8, 1);

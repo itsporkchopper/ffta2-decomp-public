@@ -20,9 +20,9 @@ extern u32 Rand_NextU32(int);
 extern void Text_SetPrimaryArgument(int);
 extern void func_02091b20(int);
 extern void Auction_PlaySound(u16);
-extern int func_ov004_021392c0(void *, int);
+extern int Auction_LoadItemIconAndGetBankIndex(void *, int);
 extern void func_ov004_021356f0(void *, int, int);
-extern void func_ov004_02139314(int);
+extern void Auction_ReleaseItemIcon(int);
 extern void func_ov004_02139824(int, int);
 
 #define P (gAuction.p)
@@ -68,7 +68,7 @@ d2:
     h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);
     Text_SetPrimaryArgument(h);
     func_02091b20(1);
-    r = func_ov004_021392c0(a, h);
+    r = Auction_LoadItemIconAndGetBankIndex(a, h);
     if (b) {
         p = P; v = *(u16 *)(p + 0x8d9e);
     } else if (c) {
@@ -98,7 +98,7 @@ d2:
         w = 0x30;
     }
     func_ov004_021356f0(a, v, w);
-    func_ov004_02139314(r);
+    Auction_ReleaseItemIcon(r);
     func_ov004_02139824(data_021318a6, B8(0x924));
     q[0xa1] |= 0x10;
 }
