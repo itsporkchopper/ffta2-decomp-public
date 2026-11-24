@@ -1,4 +1,1 @@
 # func	date	score	scorer	batch	remaining diff / tried (scorer v1 = before 2026-10-24 04:36, v2 = after; not comparable)
-func_0200f1ac	2026-10-25	3	v2	900	Final aligned 3; ROM chooses ip for global pointer, generated r1. Unchanged baseline: full ASM proves leaf polling loop, exact size, volatile32 load each iteration and no calls/parameters. Prior direct-global/array/return/overwritten-param attempts already exhausted; retain baseline for fresh exact current-tool search instead of repeating deadends. Required search complete; original ABI/call behavior retained.
-func_0200d44c	2026-10-26	129	v2	-	trial.py toptest: the i < 20 loop as if/goto with the test at the top (131 -> 129)
-func_ov008_0213429c	2026-10-29	108	v2	-	rnd sweep: #pragma optimization_level 2 after the opt_* pragmas: 122 -> 108 (levels 1 and 3 no better).
