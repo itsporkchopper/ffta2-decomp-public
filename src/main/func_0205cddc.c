@@ -4,7 +4,7 @@ extern void *UnitActor_GetUnit(void *o);
 extern s32 func_02065d94(void *o);
 extern Nd *List_Remove(Nd *l, Nd *n);
 extern Nd *List_FindByKey(Nd *l, void *k);
-extern void func_0203e398(u32 a, void *b);
+extern void SpriteAnim_Release(u32 a, void *b);
 extern void Mem_Free(void *p);
 extern void func_020e7010(void *p);
 extern void func_0205ef2c(void *o);
@@ -27,7 +27,7 @@ void func_0205cddc(u8 *a, u8 *o)
         goto c2;
     b2:
         ((Nd **)(a + 0x25b4))[i] = List_Remove(((Nd **)(a + 0x25b4))[i], n);
-        func_0203e398(*(u32 *)(a + 0x25a4), n->f10);
+        SpriteAnim_Release(*(u32 *)(a + 0x25a4), n->f10);
         n->f10 = 0;
         n->fc = 0;
         n = ((Nd **)(a + 0x25b4))[i];
@@ -53,7 +53,7 @@ b3:
     if (List_FindByKey(*(Nd **)(n->f10 + 0x150), o + 0x1c) != 0) {
         *(Nd **)(n->f10 + 0x150) = List_Remove(*(Nd **)(n->f10 + 0x150), (Nd *)(o + 0x1c));
     }
-    func_0203e398(*(u32 *)(a + 0x25a4), n->f10);
+    SpriteAnim_Release(*(u32 *)(a + 0x25a4), n->f10);
     n->f10 = 0;
     n->fc = 0;
     n = nx;
@@ -71,7 +71,7 @@ b4:
     if (List_FindByKey(*(Nd **)(n->f10 + 0x150), o + 0x1c) != 0) {
         *(Nd **)(n->f10 + 0x150) = List_Remove(*(Nd **)(n->f10 + 0x150), (Nd *)(o + 0x1c));
     }
-    func_0203e398(*(u32 *)(a + 0x25a4), n->f10);
+    SpriteAnim_Release(*(u32 *)(a + 0x25a4), n->f10);
     n->f10 = 0;
     n->fc = 0;
     n = nx;

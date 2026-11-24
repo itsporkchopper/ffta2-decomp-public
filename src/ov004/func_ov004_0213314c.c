@@ -7,12 +7,12 @@ extern Node *func_ov004_02133094(u8 *a, Ctx *c);
 extern Node *List_FindByKey(Node *l, u32 k);
 extern Node *List_Remove(Node *l, void *k);
 extern Node *List_Prepend(Node *l, void *k);
-extern void func_0203f1f0(u8 *o, u32 v);
+extern void SpriteAnim_SetDirection(u8 *o, u32 v);
 extern void SpriteAnim_SetFrame(u8 *o, u32 v);
-extern void func_0203f330(u8 *o, u32 v);
+extern void SpriteAnim_SetPaused(u8 *o, u32 v);
 extern BOOL func_02040040(u8 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u8 *func_0203dc74(u8 *a, u32 b, u32 c, u32 d, u32 e);
+extern u8 *SpriteAnim_Create(u8 *a, u32 b, u32 c, u32 d, u32 e);
 extern void func_0203e0e0(u8 *a, u8 *o);
 extern void func_0203f4bc(u8 *a, u8 *o1, u8 *o2);
 static inline BOOL bit2(u32 x) { return (x & 2) != 0; }
@@ -22,11 +22,11 @@ BOOL func_ov004_0213314c(u8 *a, Ctx *c, Cmd *cmd) {
         c->cur->obj[0x5b] = c->f3a;
         if (c->cur->id == cmd->a) {
             if (c->cur->obj[0x142] != cmd->b) {
-                func_0203f1f0(c->cur->obj, cmd->b & 0xff);
+                SpriteAnim_SetDirection(c->cur->obj, cmd->b & 0xff);
                 return 0;
             }
             SpriteAnim_SetFrame(c->cur->obj, 0);
-            func_0203f330(c->cur->obj, (cmd->flags & 1) ? 1 : 0);
+            SpriteAnim_SetPaused(c->cur->obj, (cmd->flags & 1) ? 1 : 0);
             *(u32 *)(c->cur->obj + 0x144) &= ~0x400;
             if (((cmd->flags & 2) ? 1 : 0) != 0) {
                 *(u32 *)(c->cur->obj + 0x144) |= 0x400;
@@ -42,8 +42,8 @@ BOOL func_ov004_0213314c(u8 *a, Ctx *c, Cmd *cmd) {
         n->used = n->used + 1;
         c->list94 = List_Prepend(c->list94, n);
         n->id = cmd->a;
-        n->obj = func_0203dc74(a + 0x1ec + 0x3c00, c->f38, cmd->a, 1, 0);
-        func_0203f1f0(n->obj, cmd->b & 0xff);
+        n->obj = SpriteAnim_Create(a + 0x1ec + 0x3c00, c->f38, cmd->a, 1, 0);
+        SpriteAnim_SetDirection(n->obj, cmd->b & 0xff);
         n->obj[0x142] = cmd->b;
         func_0203e0e0(a + 0x1ec + 0x3c00, n->obj);
     }
@@ -54,7 +54,7 @@ BOOL func_ov004_0213314c(u8 *a, Ctx *c, Cmd *cmd) {
     }
     c->cur = n;
     *(u32 *)(n->obj + 0x144) |= 1;
-    func_0203f1f0(c->cur->obj, cmd->b & 0xff);
+    SpriteAnim_SetDirection(c->cur->obj, cmd->b & 0xff);
     c->list94 = List_Remove(c->list94, c->cur);
     c->list94 = List_Prepend(c->list94, c->cur);
     if (List_FindByKey(*(Node **)(c->cur->obj + 0x150), (u32)c->key) == 0) {

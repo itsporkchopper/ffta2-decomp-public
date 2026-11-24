@@ -10,13 +10,13 @@ extern A *Mem_AllocHeap5(s32 n);
 extern void FileEntry_StartRead(s32 a, A *b, s32 c);
 extern s32 FileEntry_IsDone(s32 a);
 extern void FileEntry_Close(s32 a);
-extern void func_0203c1b8(A *a);
+extern void SpriteFrame_GetRuntimeSize(A *a);
 extern B *func_02042724(void);
 extern s32 func_020a23b8(s32 a);
 extern s32 func_020a25e8(s32 a);
-extern void func_0203c1c8(B *a, A *b, s32 c, s32 d);
-extern s32 func_0203c210(A *a, s32 b);
-extern s32 func_0203c24c(A *a, s32 b);
+extern void SpriteFrame_InitRuntime(B *a, A *b, s32 c, s32 d);
+extern s32 SpriteFrame_QueueTextureUpload(A *a, s32 b);
+extern s32 SpriteFrame_QueuePaletteUpload(A *a, s32 b);
 extern s32 GraphicsTransferQueue_ContainsTransfer(s32 a, s32 b);
 extern void Mem_Free(A *a);
 
@@ -43,20 +43,20 @@ w2:
         goto w2;
     }
     FileEntry_Close(r6);
-    func_0203c1b8(r5);
+    SpriteFrame_GetRuntimeSize(r5);
     r4 = func_02042724();
     r6 = func_020a23b8(r5->h2 << 4);
-    func_0203c1c8(r4, r5, r6, func_020a25e8(r5->h6 << 4));
+    SpriteFrame_InitRuntime(r4, r5, r6, func_020a25e8(r5->h6 << 4));
     goto c3;
 b3:
     w->fn(1);
 c3:
-    if ((r6 = func_0203c210(r5, r4->f4)) == 0) goto b3;
+    if ((r6 = SpriteFrame_QueueTextureUpload(r5, r4->f4)) == 0) goto b3;
     goto c4;
 b4:
     w->fn(1);
 c4:
-    if ((r7 = func_0203c24c(r5, r4->f8)) == 0) goto b4;
+    if ((r7 = SpriteFrame_QueuePaletteUpload(r5, r4->f8)) == 0) goto b4;
     do {
         w->fn(1);
     } while (GraphicsTransferQueue_ContainsTransfer(r6, r4->f4) != 0 || GraphicsTransferQueue_ContainsTransfer(r7, r4->f8) != 0);

@@ -8,8 +8,8 @@ extern void func_02047f38(void);
 extern void func_0207270c(u32 a);
 extern void *ScriptVm_Destroy(void);
 extern void func_02057d50(void *p);
-extern void func_0203db14(void *p);
-extern void func_0203cb3c(void *p);
+extern void SpriteAnim_FreeManager(void *p);
+extern void SpriteResource_FreeCache(void *p);
 extern void func_020924d0(void);
 extern void BattleCalc_Release(void *p);
 extern void func_0206ef60(void);
@@ -34,8 +34,8 @@ void func_0206f810(void)
             Mem_Free(ScriptVm_Destroy());
         }
         func_02057d50(gBattleControl.p + 0x9db8);
-        func_0203db14(gBattleControl.p + 0x3dec);
-        func_0203cb3c(gBattleControl.p);
+        SpriteAnim_FreeManager(gBattleControl.p + 0x3dec);
+        SpriteResource_FreeCache(gBattleControl.p);
         func_020924d0();
         BattleCalc_Release(gBattleControl.p + 0xc46c);
         func_0206ef60();

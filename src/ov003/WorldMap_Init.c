@@ -135,7 +135,7 @@ extern s32 func_020d0f00(s32, void *, void *);
 extern void func_020d0f0c(s32, s32);
 extern void func_ov003_02133630(s32);
 extern u32 func_02100c70(void);
-extern s32 func_02098ea4(s32);
+extern s32 EventAudio_LoadMidi(s32);
 extern s32 func_02042268(s32);
 extern void func_ov003_02137208(void);
 extern void func_ov003_02134bc0(s32, s32);
@@ -369,7 +369,7 @@ void WorldMap_Init(Self *self)
         func_020d0f0c(o->f10, gWorldMap->f2d8);
     }
     if ((func_02100c70() & 1) == 0) {
-        gWorldMap->f8470 = func_02098ea4(0x26);
+        gWorldMap->f8470 = EventAudio_LoadMidi(0x26);
         WAIT(func_02042268(gWorldMap->f8470));
     }
     func_ov003_02137208();

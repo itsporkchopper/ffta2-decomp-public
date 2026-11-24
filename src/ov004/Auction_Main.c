@@ -71,7 +71,7 @@ extern void func_020e8964(C *, s32);
 extern void func_ov004_02139de4(C *);
 extern void func_ov004_02139eac(C *);
 extern void func_ov004_0213d1d0(void);
-extern s32 func_0209179c(s32);
+extern s32 EventAudio_GetPlayer(s32);
 extern void func_ov004_0213ce44(C *);
 extern void SndPlayer_FadeVolume(s32, s32, s32);
 extern void func_ov004_0213d01c(void);
@@ -198,7 +198,7 @@ top:
     func_ov004_02139de4(a);
     func_ov004_02139eac(a);
     func_ov004_0213d1d0();
-    s8v = func_0209179c(0);
+    s8v = EventAudio_GetPlayer(0);
     func_ov004_0213ce44(a);
     if (s8v != 0) {
         SndPlayer_FadeVolume(s8v, 0x3c, 0x32);

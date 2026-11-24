@@ -28,7 +28,7 @@ extern s32 LineStepper_IsDone(void *p);
 extern void func_02094ddc(u8 *h, u32 a, u32 b);
 extern void UnitActor_GetWorldPositionByUnit(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
-extern u32 func_0209179c(u32 a);
+extern u32 EventAudio_GetPlayer(u32 a);
 extern void SndPlayer_Start(u32 a, u32 b);
 extern u32 func_02094494(u8 *h, u32 a);
 extern void *Battle_GetContext(void);
@@ -41,7 +41,7 @@ extern void func_020c9a5c(u8 *h, u32 a, u32 b);
 extern s32 func_020ac130(u8 *h);
 extern void func_020ba740(u8 *h);
 extern s32 func_020adbe4(void);
-extern void func_020991a8(S *s);
+extern void EventScript_FinalizeTaskContext(S *s);
 static inline u32 chk(u8 *h, u32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
 void func_0209b344(S *s)
 {
@@ -123,7 +123,7 @@ void func_0209b344(S *s)
         func_0206e0bc(h, L.x, L.y, L.z);
         func_02094bec(h, 1, 0);
         if (o->f4d != 0) {
-            u32 v = func_0209179c(1);
+            u32 v = EventAudio_GetPlayer(1);
             if (v != 0) SndPlayer_Start(v, o->f4d & 0x7f);
         }
         o->fd = 9;
@@ -194,7 +194,7 @@ void func_0209b344(S *s)
         o->fd = 14;
         break;
     case 14:
-        func_020991a8(s);
+        EventScript_FinalizeTaskContext(s);
         break;
     }
 }

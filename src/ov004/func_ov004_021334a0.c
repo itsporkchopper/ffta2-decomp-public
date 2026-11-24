@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct Node Node;
 struct Node { Node *next; };
-extern void func_020400a0(Node *n, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
+extern void SpriteAnim_Draw(Node *n, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 void func_ov004_021334a0(u8 *a) {
     Node *n = *(Node **)(a + 0x5fa4);
     goto cond;
 body:
-    func_020400a0(n, 0, 0, *(u32 *)(a + 0x5fb4), 0, 0, 1);
+    SpriteAnim_Draw(n, 0, 0, *(u32 *)(a + 0x5fb4), 0, 0, 1);
     n = n->next;
 cond:
     if (n != 0) goto body;

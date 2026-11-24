@@ -20,7 +20,7 @@ extern G data_ov011_02143ca8;
 extern s32 func_0208ac10(void);
 extern u32 Unit_GetProperty(void *, s32);
 extern void func_02040658(void *, void *);
-extern void func_0203e398(void *, void *);
+extern void SpriteAnim_Release(void *, void *);
 
 static inline BOOL fl(void *o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
@@ -31,7 +31,7 @@ void func_ov011_021429fc(Self *self) {
     s32 r;
     if (self->p58 != 0) {
         func_02040658(self->p58, (u8 *)self + 4);
-        func_0203e398(g->p10, self->p58);
+        SpriteAnim_Release(g->p10, self->p58);
         self->p58 = 0;
     }
     r = func_0208ac10();

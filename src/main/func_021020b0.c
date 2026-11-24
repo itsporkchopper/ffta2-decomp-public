@@ -6,9 +6,9 @@ extern void Mem_FreeThunk(u8 *p);
 extern s32 func_020a2120(u32 a, u32 b);
 extern void DC_FlushRange(u8 *a, u32 b);
 extern void GXS_LoadBG0Char(u8 *a, s32 b, u32 c);
-extern void func_02005a00(u8 *a, s32 b, u32 c);
+extern void GXS_LoadBG1Char(u8 *a, s32 b, u32 c);
 extern void GXS_LoadBG2Char(u8 *a, s32 b, u32 c);
-extern void func_02005b80(u8 *a, s32 b, u32 c);
+extern void GXS_LoadBG3Char(u8 *a, s32 b, u32 c);
 void func_021020b0(O *o, u32 a)
 {
     if (o->f1c != -1) {
@@ -21,13 +21,13 @@ void func_021020b0(O *o, u32 a)
         GXS_LoadBG0Char(o->f18, o->f1c, o->f14);
         break;
     case 1:
-        func_02005a00(o->f18, o->f1c, o->f14);
+        GXS_LoadBG1Char(o->f18, o->f1c, o->f14);
         break;
     case 2:
         GXS_LoadBG2Char(o->f18, o->f1c, o->f14);
         break;
     case 3:
-        func_02005b80(o->f18, o->f1c, o->f14);
+        GXS_LoadBG3Char(o->f18, o->f1c, o->f14);
         break;
     }
     if (o->a == 1) {

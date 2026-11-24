@@ -9,9 +9,9 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020859f0(s32 a, s32 b, s32 c);
 extern void func_02085a18(s32 a, s32 b, s32 c, u8 *r, u8 *g, u8 *bl);
 extern void DC_FlushRange(void *p, u32 n);
-extern void func_02006190(void);
-extern void func_020061c4(void *p, u32 d, u32 n);
-extern void func_02006230(void);
+extern void GX_BeginLoadTexPltt(void);
+extern void GX_LoadTexPltt(void *p, u32 d, u32 n);
+extern void GX_EndLoadTexPltt(void);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -53,7 +53,7 @@ b2:
 c2:
     if (i < n / 2) goto b2;
     DC_FlushRange(data_0212ead0, 0x40);
-    func_02006190();
-    func_020061c4(data_0212ead0, dst, n);
-    func_02006230();
+    GX_BeginLoadTexPltt();
+    GX_LoadTexPltt(data_0212ead0, dst, n);
+    GX_EndLoadTexPltt();
 }

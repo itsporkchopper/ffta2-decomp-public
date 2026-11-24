@@ -4,7 +4,7 @@ extern G data_02129960;
 extern const s16 data_02114774[];
 extern u8 data_027e0000[];
 extern s32 func_020f97e8(void);
-extern void func_0200513c(u32 a);
+extern void G3X_SetHOffset(u32 a);
 extern u32 func_020838c4(void);
 #define FXC(x) ((s32)((x) > 0.0f ? (0.5f + 4096.0f * (x)) : (4096.0f * (x) - 0.5f)))
 #define SETD(v) *(vu32 *)0x4000000 = (*(vu32 *)0x4000000 & ~0x1f00) | (v)
@@ -23,7 +23,7 @@ void func_0204a418(void)
         s32 ang = (u16)((m >> 12) + (data_02129960.f1c >> 12));
         s32 sn = data_02114774[(ang >> 4) * 2];
         s32 r = (s32)((float)(data_02129960.f14 >> 12) * ((float)sn / 4096.0f));
-        if (*(u32 *)(p + 0x80) != 0) func_0200513c(r);
+        if (*(u32 *)(p + 0x80) != 0) G3X_SetHOffset(r);
         if (*(u32 *)(data_02129960.p + 0x84) != 0) *(vu32 *)0x4000014 = r & 0x1ff;
         if (*(u32 *)(data_02129960.p + 0x88) != 0) *(vu32 *)0x4000018 = r & 0x1ff;
         if (*(u32 *)(data_02129960.p + 0x8c) != 0) *(vu32 *)0x4000038 = (func_020838c4() << 8) + (r << 8);

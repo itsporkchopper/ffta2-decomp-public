@@ -23,7 +23,7 @@ extern void func_02065600(O *, s32, s32, s32, u32, s16 *);
 extern BOOL func_02058200(u32);
 extern s32 func_020622f8(u32, u32);
 extern BOOL func_0205eb20(O *);
-extern void func_0203c504(void *, s32, s32, s32, s16, s32, s32, u32, s8, s32, u8, s32, s16 *, u16, s16, u16, s32);
+extern void SpriteFrame_DrawTransformed(void *, s32, s32, s32, s16, s32, s32, u32, s8, s32, u8, s32, s16 *, u16, s16, u16, s32);
 extern s32 func_0203c30c(s32, s32, s32, s32, s16, s32, s8, s32, u8, s32, s32);
 extern BOOL func_02040740(u32);
 extern u8 func_02065d80(u32);
@@ -88,7 +88,7 @@ void func_02065780(u8 *a, O *o)
             r7 = 1;
             if (func_0205eb20(o)) r7 |= 0x40000;
             if (o->f74->p->f142 == 2 || o->f74->p->f142 == 3) r7 |= 2;
-            func_0203c504(*(void **)(a + 0x269c), tab[r6], o->fc8, o->fca, o->fcc, o->f4c, 0x1000, r7, 0, 0x15, o->f5a, 0, 0, 0, 8, o->f60, (s16)(o->f64 - 5 + o->f5c));
+            SpriteFrame_DrawTransformed(*(void **)(a + 0x269c), tab[r6], o->fc8, o->fca, o->fcc, o->f4c, 0x1000, r7, 0, 0x15, o->f5a, 0, 0, 0, 8, o->f60, (s16)(o->f64 - 5 + o->f5c));
         }
         return;
     } else {

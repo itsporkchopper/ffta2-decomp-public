@@ -75,7 +75,7 @@ extern s32 func_02093c6c(s32);
 extern void func_020caa84(Self *, s32);
 extern void func_ov003_02133ecc(void);
 extern void func_ov003_021340cc(u32);
-extern void func_020d3aa4(void);
+extern void EventScript_PopQueuedScript(void);
 extern void EventScript_Enqueue(s16);
 extern s32 func_02093acc(s32);
 extern u32 func_ov003_02139e78(Self *, s32, s32);
@@ -229,7 +229,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
         }
         if (d == i) {
             func_02093c6c(0xd);
-            func_020d3aa4();
+            EventScript_PopQueuedScript();
             EventScript_Enqueue(2);
             func_02093acc(1);
             func_ov003_02139e78(self, 0xd, 1);

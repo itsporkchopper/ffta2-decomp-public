@@ -15,7 +15,7 @@ extern s32 func_020918d4(void);
 extern void func_020918e4(s32);
 extern void func_02091984(s32);
 extern s32 func_02093c6c(s32);
-extern void func_020d3aa4(void);
+extern void EventScript_PopQueuedScript(void);
 extern void EventScript_Enqueue(s32);
 extern void Scene_RequestChange(s32);
 extern void func_ov011_02143858(T *);
@@ -57,13 +57,13 @@ void func_0208a94c(T *t)
             case 4:
                 func_02091984(1);
                 r = func_02093c6c(4);
-                func_020d3aa4();
+                EventScript_PopQueuedScript();
                 EventScript_Enqueue(8);
                 break;
             case 6:
                 func_02091984(1);
                 r = func_02093c6c(6);
-                func_020d3aa4();
+                EventScript_PopQueuedScript();
                 EventScript_Enqueue(8);
                 break;
             }

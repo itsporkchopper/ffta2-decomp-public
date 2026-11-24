@@ -16,8 +16,8 @@ extern void func_020bcea8(u32 a);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void func_02091a4c(s32 a, s32 b);
 extern void func_02096050(void);
-extern s32 func_02091b04(void);
-extern void func_02020ef0(u32 a, u32 b);
+extern s32 EventAudio_IsStreamActive(void);
+extern void AudioStream_FadeVolumePercent(u32 a, u32 b);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void func_02020b00(void);
 extern s32 func_02020ae4(void);
@@ -27,7 +27,7 @@ extern void func_02093b84(u32 a);
 extern void func_02093acc(u32 a);
 extern void EventScript_Enqueue(u32 a);
 extern P *func_020bcb88(void);
-extern void func_02098db0(u32 a, u32 b);
+extern void EventAudio_PlayStream(u32 a, u32 b);
 
 s32 func_02089bcc(T *t)
 {
@@ -55,8 +55,8 @@ s32 func_02089bcc(T *t)
     Map_GetViewPosition(&pr[1], &pr[0]);
     func_02091a4c(pr[1], pr[0]);
     func_02096050();
-    if (func_02091b04() != 0) {
-        func_02020ef0(0x20, 0);
+    if (EventAudio_IsStreamActive() != 0) {
+        AudioStream_FadeVolumePercent(0x20, 0);
         for (;;) {
             if (AudioStream_GetVolumePercent() == 0) break;
             t->f0c(1);
@@ -81,7 +81,7 @@ s32 func_02089bcc(T *t)
     } else {
         func_02093e0c(r4);
         t->f0c(1);
-        func_02098db0(func_020bcb88()->f0f, 0x64);
+        EventAudio_PlayStream(func_020bcb88()->f0f, 0x64);
     }
     return r;
 }

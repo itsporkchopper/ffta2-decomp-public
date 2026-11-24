@@ -21,12 +21,12 @@ extern void func_ov005_02137b14(void);
 extern void func_ov005_02134a60(s32, s32);
 extern void func_ov005_02137b9c(s32);
 extern u8 *func_020cb7a8(s32);
-extern s32 func_0209179c(s32);
+extern s32 EventAudio_GetPlayer(s32);
 extern void SndPlayer_FadeVolume(s32, s32, s32);
-extern s32 func_02098f2c(s32);
-extern void func_02098edc(s32);
-extern s32 func_02098ea4(s32);
-extern void func_0209178c(s32, s32);
+extern s32 EventAudio_StopPlayer(s32);
+extern void EventAudio_UnloadPlayer(s32);
+extern s32 EventAudio_LoadMidi(s32);
+extern void EventAudio_SetPlayer(s32, s32);
 extern s32 func_02042268(s32);
 extern void SndPlayer_Start(s32, s32);
 extern void AuctionSub_SetWindowText(s32, s32);
@@ -124,20 +124,20 @@ unit_cond:
     if (p[10] != 0) cnt++;
     if (p[11] != 0) cnt++;
     if (cnt == r11) {
-        SndPlayer_FadeVolume(func_0209179c(0), 0x1e, 0);
+        SndPlayer_FadeVolume(EventAudio_GetPlayer(0), 0x1e, 0);
         obj->cb(0x1e);
-        w0: if (func_02098f2c(0) == 0) { obj->cb(1); goto w0; }
-        func_02098edc(0);
-        r4 = func_02098ea4(0x25);
-        func_0209178c(0, r4);
+        w0: if (EventAudio_StopPlayer(0) == 0) { obj->cb(1); goto w0; }
+        EventAudio_UnloadPlayer(0);
+        r4 = EventAudio_LoadMidi(0x25);
+        EventAudio_SetPlayer(0, r4);
         w1: if (func_02042268(r4) == 0) { obj->cb(1); goto w1; }
         SndPlayer_FadeVolume(r4, 0, 0x64);
         SndPlayer_Start(r4, 0);
         obj->cb(0xf0);
-        w2: if (func_02098f2c(0) == 0) { obj->cb(1); goto w2; }
-        func_02098edc(0);
-        r4 = func_02098ea4(0x29);
-        func_0209178c(0, r4);
+        w2: if (EventAudio_StopPlayer(0) == 0) { obj->cb(1); goto w2; }
+        EventAudio_UnloadPlayer(0);
+        r4 = EventAudio_LoadMidi(0x29);
+        EventAudio_SetPlayer(0, r4);
         w3: if (func_02042268(r4) == 0) { obj->cb(1); goto w3; }
         obj->cb(0x1e);
         SndPlayer_FadeVolume(r4, 0, 0x64);

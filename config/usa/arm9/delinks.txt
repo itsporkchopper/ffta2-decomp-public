@@ -52,7 +52,7 @@ src/main/G2S_GetBG2CharPtr.c:
     complete
     .text       start:0x020049d8 end:0x02004a18
 
-src/main/func_02004a18.c:
+src/main/G2_GetBG3CharPtr.c:
     complete
     .text       start:0x02004a18 end:0x02004a70
 
@@ -212,11 +212,11 @@ src/main/G3_MultMtx43.c:
     complete
     .text       start:0x02004c00 end:0x02004c1c
 
-src/main/func_02004c1c.c:
+src/main/G3_MultTransMtx33.c:
     complete
     .text       start:0x02004c1c end:0x02004c58
 
-src/main/func_020053d4.c:
+src/main/GX_LoadOBJPltt.c:
     complete
     .text       start:0x020053d4 end:0x0200542c
 
@@ -228,15 +228,15 @@ src/main/func_020039d8.c:
     complete
     .text       start:0x020039d8 end:0x02003b28
 
-src/main/func_02003b28.c:
+src/main/GX_SetBankForBGExtPltt.c:
     complete
     .text       start:0x02003b28 end:0x02003c28
 
-src/main/func_02003c28.c:
+src/main/GX_SetBankForOBJExtPltt.c:
     complete
     .text       start:0x02003c28 end:0x02003cd4
 
-src/main/func_02004df8.c:
+src/main/G3X_InitMtxStack.c:
     complete
     .text       start:0x02004df8 end:0x02004e90
 
@@ -248,19 +248,19 @@ src/main/GX_SetBankForTexPltt.c:
     complete
     .text       start:0x02003eac end:0x02003f94
 
-src/main/func_02004c58.c:
+src/main/G3X_Init.c:
     complete
     .text       start:0x02004c58 end:0x02004d64
 
-src/main/func_02004d64.c:
+src/main/G3X_Reset.c:
     complete
     .text       start:0x02004d64 end:0x02004dd0
 
-src/main/func_02004dd0.c:
+src/main/G3X_ClearFifo.c:
     complete
     .text       start:0x02004dd0 end:0x02004df8
 
-src/main/func_02005484.c:
+src/main/GX_LoadOAM.c:
     complete
     .text       start:0x02005484 end:0x020054d8
 
@@ -268,7 +268,7 @@ src/main/GXS_LoadOAM.c:
     complete
     .text       start:0x020054d8 end:0x02005530
 
-src/main/func_02005530.c:
+src/main/GX_LoadOBJ.c:
     complete
     .text       start:0x02005530 end:0x02005588
 
@@ -276,7 +276,7 @@ src/main/GXS_LoadOBJ.c:
     complete
     .text       start:0x02005588 end:0x020055e0
 
-src/main/func_020055e0.c:
+src/main/GX_LoadBG0Scr.c:
     complete
     .text       start:0x020055e0 end:0x02005640
 
@@ -284,15 +284,15 @@ src/main/GXS_LoadBG0Scr.c:
     complete
     .text       start:0x02005640 end:0x020056a0
 
-src/main/func_020056a0.c:
+src/main/GX_LoadBG1Scr.c:
     complete
     .text       start:0x020056a0 end:0x02005700
 
-src/main/func_02005700.c:
+src/main/GXS_LoadBG1Scr.c:
     complete
     .text       start:0x02005700 end:0x02005760
 
-src/main/func_02005760.c:
+src/main/GX_LoadBG2Scr.c:
     complete
     .text       start:0x02005760 end:0x020057c0
 
@@ -300,7 +300,7 @@ src/main/GXS_LoadBG2Scr.c:
     complete
     .text       start:0x020057c0 end:0x02005820
 
-src/main/func_02005820.c:
+src/main/GX_LoadBG3Scr.c:
     complete
     .text       start:0x02005820 end:0x02005880
 
@@ -308,7 +308,7 @@ src/main/GXS_LoadBG3Scr.c:
     complete
     .text       start:0x02005880 end:0x020058e0
 
-src/main/func_020058e0.c:
+src/main/GX_LoadBG0Char.c:
     complete
     .text       start:0x020058e0 end:0x02005940
 
@@ -316,15 +316,15 @@ src/main/GXS_LoadBG0Char.c:
     complete
     .text       start:0x02005940 end:0x020059a0
 
-src/main/func_020059a0.c:
+src/main/GX_LoadBG1Char.c:
     complete
     .text       start:0x020059a0 end:0x02005a00
 
-src/main/func_02005a00.c:
+src/main/GXS_LoadBG1Char.c:
     complete
     .text       start:0x02005a00 end:0x02005a60
 
-src/main/func_02005a60.c:
+src/main/GX_LoadBG2Char.c:
     complete
     .text       start:0x02005a60 end:0x02005ac0
 
@@ -332,19 +332,19 @@ src/main/GXS_LoadBG2Char.c:
     complete
     .text       start:0x02005ac0 end:0x02005b20
 
-src/main/func_02005b20.c:
+src/main/GX_LoadBG3Char.c:
     complete
     .text       start:0x02005b20 end:0x02005b80
 
-src/main/func_02005b80.c:
+src/main/GXS_LoadBG3Char.c:
     complete
     .text       start:0x02005b80 end:0x02005be0
 
-src/main/func_02004e90.c:
+src/main/G3X_ResetMtxStack.c:
     complete
     .text       start:0x02004e90 end:0x02004f20
 
-src/main/func_02004f20.c:
+src/main/G3X_SetFog.c:
     complete
     .text       start:0x02004f20 end:0x02004f78
 
@@ -352,11 +352,11 @@ src/main/G3X_GetClipMtx.c:
     complete
     .text       start:0x02004f78 end:0x02004fa8
 
-src/main/func_02004fa8.c:
+src/main/G3X_SetFogTable.c:
     complete
     .text       start:0x02004fa8 end:0x02004fbc
 
-src/main/func_02004fbc.c:
+src/main/G3X_SetToonTable.c:
     complete
     .text       start:0x02004fbc end:0x02004fd4
 
@@ -364,11 +364,11 @@ src/main/G3X_SetClearColor.c:
     complete
     .text       start:0x02004fd4 end:0x02004ffc
 
-src/main/func_0200509c.c:
+src/main/G3X_GetMtxStackLevelPV.c:
     complete
     .text       start:0x0200509c end:0x020050cc
 
-src/main/func_020050cc.c:
+src/main/G3X_GetMtxStackLevelPJ.c:
     complete
     .text       start:0x020050cc end:0x020050fc
 
@@ -376,7 +376,7 @@ src/main/G3X_GetPositionTestResult.c:
     complete
     .text       start:0x020050fc end:0x0200513c
 
-src/main/func_0200513c.c:
+src/main/G3X_SetHOffset.c:
     complete
     .text       start:0x0200513c end:0x0200514c
 
@@ -392,43 +392,43 @@ src/main/OS_VSNPrintf.c:
     complete
     .text       start:0x02006c28 end:0x02006c34
 
-src/main/func_02005be0.c:
+src/main/GX_BeginLoadBGExtPltt.c:
     complete
     .text       start:0x02005be0 end:0x02005c80
 
-src/main/func_02005c80.c:
+src/main/GX_LoadBGExtPltt.c:
     complete
     .text       start:0x02005c80 end:0x02005cf0
 
-src/main/func_02005cf0.c:
+src/main/GX_EndLoadBGExtPltt.c:
     complete
     .text       start:0x02005cf0 end:0x02005d38
 
-src/main/func_02005d38.c:
+src/main/GX_BeginLoadOBJExtPltt.c:
     complete
     .text       start:0x02005d38 end:0x02005d80
 
-src/main/func_02005d80.c:
+src/main/GX_LoadOBJExtPltt.c:
     complete
     .text       start:0x02005d80 end:0x02005dec
 
-src/main/func_02005dec.c:
+src/main/GX_EndLoadOBJExtPltt.c:
     complete
     .text       start:0x02005dec end:0x02005e30
 
-src/main/func_02005e48.c:
+src/main/GXS_LoadBGExtPltt.c:
     complete
     .text       start:0x02005e48 end:0x02005eac
 
-src/main/func_02005f04.c:
+src/main/GXS_LoadOBJExtPltt.c:
     complete
     .text       start:0x02005f04 end:0x02005f68
 
-src/main/func_02004ffc.c:
+src/main/G3X_InitTable.c:
     complete
     .text       start:0x02004ffc end:0x0200509c
 
-src/main/func_020051e0.c:
+src/main/G3i_PerspectiveW_.c:
     complete
     .text       start:0x020051e0 end:0x0200523c
 
@@ -440,15 +440,15 @@ src/main/G3i_LookAt_.c:
     complete
     .text       start:0x020052a0 end:0x020052ec
 
-src/main/func_020052ec.c:
+src/main/G3_RotZ.c:
     complete
     .text       start:0x020052ec end:0x02005328
 
-src/main/func_02005328.c:
+src/main/GX_LoadBGPltt.c:
     complete
     .text       start:0x02005328 end:0x0200537c
 
-src/main/func_0200537c.c:
+src/main/GXS_LoadBGPltt.c:
     complete
     .text       start:0x0200537c end:0x020053d4
 
@@ -524,11 +524,11 @@ src/main/OSi_RemoveMutexLinkFromQueue.c:
     complete
     .text       start:0x02006d4c end:0x02006d7c
 
-src/main/func_02004200.c:
+src/main/GX_SetBankForSubBGExtPltt.c:
     complete
     .text       start:0x02004200 end:0x02004280
 
-src/main/func_02004280.c:
+src/main/GX_SetBankForSubOBJExtPltt.c:
     complete
     .text       start:0x02004280 end:0x02004300
 
@@ -564,19 +564,19 @@ src/main/OS_ResetRequestIrqMask.c:
     complete
     .text       start:0x02006798 end:0x020067c4
 
-src/main/func_02006274.c:
+src/main/GX_BeginLoadClearImage.c:
     complete
     .text       start:0x02006274 end:0x02006304
 
-src/main/func_02006304.c:
+src/main/GX_LoadClearImageColor.c:
     complete
     .text       start:0x02006304 end:0x0200636c
 
-src/main/func_0200636c.c:
+src/main/GX_LoadClearImageDepth.c:
     complete
     .text       start:0x0200636c end:0x020063d8
 
-src/main/func_020063d8.c:
+src/main/GX_EndLoadClearImage.c:
     complete
     .text       start:0x020063d8 end:0x0200641c
 
@@ -616,23 +616,23 @@ src/main/func_020065dc.c:
     complete
     .text       start:0x020065dc end:0x020065f4
 
-src/main/func_02005e30.c:
+src/main/GXS_BeginLoadBGExtPltt.c:
     complete
     .text       start:0x02005e30 end:0x02005e48
 
-src/main/func_02005eac.c:
+src/main/GXS_EndLoadBGExtPltt.c:
     complete
     .text       start:0x02005eac end:0x02005eec
 
-src/main/func_02005eec.c:
+src/main/GXS_BeginLoadOBJExtPltt.c:
     complete
     .text       start:0x02005eec end:0x02005f04
 
-src/main/func_02005f68.c:
+src/main/GXS_EndLoadOBJExtPltt.c:
     complete
     .text       start:0x02005f68 end:0x02005fa8
 
-src/main/func_02004ab8.c:
+src/main/G2x_SetBGyAffine_.c:
     complete
     .text       start:0x02004ab8 end:0x02004b68
 
@@ -644,23 +644,23 @@ src/main/MTX_ScaleApply43.c:
     complete
     .text       start:0x02001668 end:0x0200169c
 
-src/main/func_02006004.c:
+src/main/GX_LoadTex.c:
     complete
     .text       start:0x02006004 end:0x02006144
 
-src/main/func_02006144.c:
+src/main/GX_EndLoadTex.c:
     complete
     .text       start:0x02006144 end:0x02006190
 
-src/main/func_02006190.c:
+src/main/GX_BeginLoadTexPltt.c:
     complete
     .text       start:0x02006190 end:0x020061c4
 
-src/main/func_020061c4.c:
+src/main/GX_LoadTexPltt.c:
     complete
     .text       start:0x020061c4 end:0x02006230
 
-src/main/func_02006230.c:
+src/main/GX_EndLoadTexPltt.c:
     complete
     .text       start:0x02006230 end:0x02006274
 
@@ -1260,7 +1260,7 @@ src/main/func_0200a8d8.c:
     complete
     .text       start:0x0200a8d8 end:0x0200a8f8
 
-src/main/func_02005fa8.c:
+src/main/GX_BeginLoadTex.c:
     complete
     .text       start:0x02005fa8 end:0x02006004
 
@@ -3120,7 +3120,7 @@ src/main/func_02021ffc.c:
     complete
     .text       start:0x02021ffc end:0x02022060
 
-src/main/func_02020d9c.c:
+src/main/AudioStream_UpdateVolumeFade.c:
     complete
     .text       start:0x02020d9c end:0x02020e98
 
@@ -3128,15 +3128,15 @@ src/main/AudioStream_GetVolumePercent.c:
     complete
     .text       start:0x02020e98 end:0x02020edc
 
-src/main/func_02020edc.c:
+src/main/AudioStream_SetVolumePercent.c:
     complete
     .text       start:0x02020edc end:0x02020ef0
 
-src/main/func_02020ef0.c:
+src/main/AudioStream_FadeVolumePercent.c:
     complete
     .text       start:0x02020ef0 end:0x02020f74
 
-src/main/func_02020f74.c:
+src/main/AudioStream_IsActive.c:
     complete
     .text       start:0x02020f74 end:0x02020f90
 
@@ -4884,7 +4884,7 @@ src/main/func_0203a24c.c:
     complete
     .text       start:0x0203a24c end:0x0203a254
 
-src/main/func_0203c288.c:
+src/main/SpriteFrame_FreeRuntime.c:
     complete
     .text       start:0x0203c288 end:0x0203c2c8
 
@@ -4912,15 +4912,15 @@ src/main/func_0203c118.c:
     complete
     .text       start:0x0203c118 end:0x0203c134
 
-src/main/func_0203c134.c:
+src/main/SpriteResource_WaitForFileSlot.c:
     complete
     .text       start:0x0203c134 end:0x0203c160
 
-src/main/func_0203c160.c:
+src/main/SpriteFrame_GetLayoutData.c:
     complete
     .text       start:0x0203c160 end:0x0203c16c
 
-src/main/func_0203c1b8.c:
+src/main/SpriteFrame_GetRuntimeSize.c:
     complete
     .text       start:0x0203c1b8 end:0x0203c1c8
 
@@ -4928,15 +4928,15 @@ src/main/func_0203dc44.c:
     complete
     .text       start:0x0203dc44 end:0x0203dc74
 
-src/main/func_0203c1c8.c:
+src/main/SpriteFrame_InitRuntime.c:
     complete
     .text       start:0x0203c1c8 end:0x0203c210
 
-src/main/func_0203c210.c:
+src/main/SpriteFrame_QueueTextureUpload.c:
     complete
     .text       start:0x0203c210 end:0x0203c24c
 
-src/main/func_0203c24c.c:
+src/main/SpriteFrame_QueuePaletteUpload.c:
     complete
     .text       start:0x0203c24c end:0x0203c288
 
@@ -4964,27 +4964,27 @@ src/main/ScriptVm_DispatchBuiltin.c:
     complete
     .text       start:0x0203c0d8 end:0x0203c0f8
 
-src/main/func_0203db90.c:
+src/main/SpriteAnim_FindFree.c:
     complete
     .text       start:0x0203db90 end:0x0203dbc4
 
-src/main/func_0203c95c.c:
+src/main/SpriteResource_InitCache.c:
     complete
     .text       start:0x0203c95c end:0x0203c9ac
 
-src/main/func_0203c9ac.c:
+src/main/SpriteResource_StartAnimationTableRead.c:
     complete
     .text       start:0x0203c9ac end:0x0203c9f0
 
-src/main/func_0203c9f0.c:
+src/main/SpriteResource_DecodeAnimationTable.c:
     complete
     .text       start:0x0203c9f0 end:0x0203ca24
 
-src/main/func_0203ca24.c:
+src/main/SpriteResource_FinishAnimationTableRead.c:
     complete
     .text       start:0x0203ca24 end:0x0203ca78
 
-src/main/func_0203ca78.c:
+src/main/SpriteResource_InitCacheBlocking.c:
     complete
     .text       start:0x0203ca78 end:0x0203cac4
 
@@ -5000,7 +5000,7 @@ src/main/func_0203cba8.c:
     complete
     .text       start:0x0203cba8 end:0x0203cbb4
 
-src/main/func_0203c16c.c:
+src/main/SpriteFrame_GetLayoutDataSize.c:
     complete
     .text       start:0x0203c16c end:0x0203c1b8
 
@@ -5012,11 +5012,11 @@ src/main/func_0203dc10.c:
     complete
     .text       start:0x0203dc10 end:0x0203dc44
 
-src/main/func_0203f318.c:
+src/main/SpriteAnim_SetLayerPaletteOffset.c:
     complete
     .text       start:0x0203f318 end:0x0203f330
 
-src/main/func_0203f330.c:
+src/main/SpriteAnim_SetPaused.c:
     complete
     .text       start:0x0203f330 end:0x0203f350
 
@@ -5024,7 +5024,7 @@ src/main/SpriteAnim_SetFrame.c:
     complete
     .text       start:0x0203f438 end:0x0203f468
 
-src/main/func_0203f468.c:
+src/main/SpriteInstance_Init.c:
     complete
     .text       start:0x0203f468 end:0x0203f4bc
 
@@ -5036,19 +5036,19 @@ src/main/func_0203f6fc.c:
     complete
     .text       start:0x0203f6fc end:0x0203f708
 
-src/main/func_0203cd18.c:
+src/main/SpriteResource_RequestFrameGraphics.c:
     complete
     .text       start:0x0203cd18 end:0x0203ce04
 
-src/main/func_0203cc04.c:
+src/main/SpriteResource_RetainAnimation.c:
     complete
     .text       start:0x0203cc04 end:0x0203cc98
 
-src/main/func_0203cc98.c:
+src/main/SpriteResource_PurgeUnusedGraphics.c:
     complete
     .text       start:0x0203cc98 end:0x0203cd18
 
-src/main/func_0203db14.c:
+src/main/SpriteAnim_FreeManager.c:
     complete
     .text       start:0x0203db14 end:0x0203db90
 
@@ -5056,11 +5056,11 @@ src/main/func_0203e0e0.c:
     complete
     .text       start:0x0203e0e0 end:0x0203e100
 
-src/main/func_0203e398.c:
+src/main/SpriteAnim_Release.c:
     complete
     .text       start:0x0203e398 end:0x0203e404
 
-src/main/func_0203cf54.c:
+src/main/SpriteResource_FindFreeGraphicsEntry.c:
     complete
     .text       start:0x0203cf54 end:0x0203cf90
 
@@ -5068,19 +5068,19 @@ src/main/func_0203cf90.c:
     complete
     .text       start:0x0203cf90 end:0x0203cfd8
 
-src/main/func_0203cfd8.c:
+src/main/SpriteResource_FindFreeAnimationEntry.c:
     complete
     .text       start:0x0203cfd8 end:0x0203d00c
 
-src/main/func_0203d00c.c:
+src/main/SpriteResource_FindFreePaletteEntry.c:
     complete
     .text       start:0x0203d00c end:0x0203d054
 
-src/main/func_0203d054.c:
+src/main/SpriteResource_AllocBuffer.c:
     complete
     .text       start:0x0203d054 end:0x0203d08c
 
-src/main/func_0203d08c.c:
+src/main/SpriteResource_DecodeArchiveEntry.c:
     complete
     .text       start:0x0203d08c end:0x0203d0f0
 
@@ -5100,31 +5100,31 @@ src/main/func_02040c88.c:
     complete
     .text       start:0x02040c88 end:0x02040d08
 
-src/main/func_0203e460.c:
+src/main/SpriteAnim_GetPaletteSize.c:
     complete
     .text       start:0x0203e460 end:0x0203e49c
 
-src/main/func_0203e49c.c:
+src/main/SpriteAnimLayer_QueueTextureUpload.c:
     complete
     .text       start:0x0203e49c end:0x0203e4e0
 
-src/main/func_0203ebc8.c:
+src/main/SpriteAnim_QueueAllTextureUploads.c:
     complete
     .text       start:0x0203ebc8 end:0x0203ebf4
 
-src/main/func_0203ebf4.c:
+src/main/SpriteAnim_IsLooping.c:
     complete
     .text       start:0x0203ebf4 end:0x0203ec08
 
-src/main/func_0203ec08.c:
+src/main/SpriteAnim_IsPaused.c:
     complete
     .text       start:0x0203ec08 end:0x0203ec1c
 
-src/main/func_0203ec1c.c:
+src/main/SpriteAnim_IsFinished.c:
     complete
     .text       start:0x0203ec1c end:0x0203ec30
 
-src/main/func_0203eb80.c:
+src/main/SpriteAnim_QueueTextureUploads.c:
     complete
     .text       start:0x0203eb80 end:0x0203ebc8
 
@@ -5140,7 +5140,7 @@ src/main/func_02040040.c:
     complete
     .text       start:0x02040040 end:0x02040054
 
-src/main/func_02040054.c:
+src/main/SpriteAnim_IsDrawable.c:
     complete
     .text       start:0x02040054 end:0x0204007c
 
@@ -5252,7 +5252,7 @@ src/main/func_02044108.c:
     complete
     .text       start:0x02044108 end:0x02044158
 
-src/main/func_0203edb4.c:
+src/main/SpriteAnim_ArePaletteUpdatesEnabled.c:
     complete
     .text       start:0x0203edb4 end:0x0203edc8
 
@@ -5260,7 +5260,7 @@ src/main/func_0204417c.c:
     complete
     .text       start:0x0204417c end:0x020441e0
 
-src/main/func_0203edf0.c:
+src/main/SpriteAnim_GetPaletteAddress.c:
     complete
     .text       start:0x0203edf0 end:0x0203edf8
 
@@ -5268,7 +5268,7 @@ src/main/func_020440a0.c:
     complete
     .text       start:0x020440a0 end:0x02044108
 
-src/main/func_0203edf8.c:
+src/main/SpriteAnim_GetPaletteData.c:
     complete
     .text       start:0x0203edf8 end:0x0203ee80
 
@@ -5316,7 +5316,7 @@ src/main/func_02042350.c:
     complete
     .text       start:0x02042350 end:0x020423a0
 
-src/main/func_0203edc8.c:
+src/main/SpriteAnim_SetPaletteUpdatesEnabled.c:
     complete
     .text       start:0x0203edc8 end:0x0203edf0
 
@@ -5340,11 +5340,11 @@ src/main/func_02042588.c:
     complete
     .text       start:0x02042588 end:0x020425a8
 
-src/main/func_0203f180.c:
+src/main/SpriteAnim_UpdateAll.c:
     complete
     .text       start:0x0203f180 end:0x0203f1f0
 
-src/main/func_0203f2c0.c:
+src/main/SpriteAnim_SetLayerPaused.c:
     complete
     .text       start:0x0203f2c0 end:0x0203f2f8
 
@@ -5424,7 +5424,7 @@ src/main/func_0203da58.c:
     complete
     .text       start:0x0203da58 end:0x0203da7c
 
-src/main/func_0203da7c.c:
+src/main/SpriteAnim_InitManager.c:
     complete
     .text       start:0x0203da7c end:0x0203db14
 
@@ -5492,11 +5492,11 @@ src/main/func_02043738.c:
     complete
     .text       start:0x02043738 end:0x020437f0
 
-src/main/func_0203d78c.c:
+src/main/SpriteResource_ReleaseAnimation.c:
     complete
     .text       start:0x0203d78c end:0x0203d9bc
 
-src/main/func_0203cb3c.c:
+src/main/SpriteResource_FreeCache.c:
     complete
     .text       start:0x0203cb3c end:0x0203cba8
 
@@ -5508,7 +5508,7 @@ src/main/func_02042858.c:
     complete
     .text       start:0x02042858 end:0x020428b4
 
-src/main/func_0203dc74.c:
+src/main/SpriteAnim_Create.c:
     complete
     .text       start:0x0203dc74 end:0x0203dde0
 
@@ -5568,7 +5568,7 @@ src/main/func_02041798.c:
     complete
     .text       start:0x02041798 end:0x02041884
 
-src/main/func_02040434.c:
+src/main/SpriteAnim_DrawAll.c:
     complete
     .text       start:0x02040434 end:0x02040580
 
@@ -5872,7 +5872,7 @@ src/main/func_020473b0.c:
     complete
     .text       start:0x020473b0 end:0x020474c0
 
-src/main/func_0203c8b0.c:
+src/main/SpriteResource_LoadArchiveIndexes.c:
     complete
     .text       start:0x0203c8b0 end:0x0203c95c
 
@@ -6352,7 +6352,7 @@ src/main/func_0204bf04.c:
     complete
     .text       start:0x0204bf04 end:0x0204bf7c
 
-src/main/func_0203e4e0.c:
+src/main/SpriteAnimLayer_Update.c:
     complete
     .text       start:0x0203e4e0 end:0x0203eb80
 
@@ -6812,7 +6812,7 @@ src/main/func_02053e10.c:
     complete
     .text       start:0x02053e10 end:0x02053e70
 
-src/main/func_0203e100.c:
+src/main/SpriteAnim_ReleaseLayer.c:
     complete
     .text       start:0x0203e100 end:0x0203e398
 
@@ -6928,7 +6928,7 @@ src/main/func_02057584.c:
     complete
     .text       start:0x02057584 end:0x020575b8
 
-src/main/func_0203eef4.c:
+src/main/SpriteAnim_Update.c:
     complete
     .text       start:0x0203eef4 end:0x0203f180
 
@@ -9328,7 +9328,7 @@ src/main/func_0206f204.c:
     complete
     .text       start:0x0206f204 end:0x0206f264
 
-src/main/func_0206f264.c:
+src/main/Battle_NextRandomU16.c:
     complete
     .text       start:0x0206f264 end:0x0206f2b8
 
@@ -11396,7 +11396,7 @@ src/main/func_020916d0.c:
     complete
     .text       start:0x020916d0 end:0x020916e8
 
-src/main/func_0209178c.c:
+src/main/EventAudio_SetPlayer.c:
     complete
     .text       start:0x0209178c end:0x0209179c
 
@@ -11408,7 +11408,7 @@ src/main/func_020916e8.c:
     complete
     .text       start:0x020916e8 end:0x02091704
 
-src/main/func_0209179c.c:
+src/main/EventAudio_GetPlayer.c:
     complete
     .text       start:0x0209179c end:0x020917ac
 
@@ -11480,7 +11480,7 @@ src/main/func_02091ae4.c:
     complete
     .text       start:0x02091ae4 end:0x02091b04
 
-src/main/func_02091894.c:
+src/main/EventScript_GetResult.c:
     complete
     .text       start:0x02091894 end:0x020918a4
 
@@ -11488,11 +11488,11 @@ src/main/EventScript_KillThreads.c:
     complete
     .text       start:0x02091538 end:0x0209157c
 
-src/main/func_020918a4.c:
+src/main/EventScript_SetResult.c:
     complete
     .text       start:0x020918a4 end:0x020918b4
 
-src/main/func_02091b04.c:
+src/main/EventAudio_IsStreamActive.c:
     complete
     .text       start:0x02091b04 end:0x02091b10
 
@@ -11664,7 +11664,7 @@ src/main/func_02091da0.c:
     complete
     .text       start:0x02091da0 end:0x02091de4
 
-src/main/func_02091074.c:
+src/main/EventScript_UpdateQueueTask.c:
     complete
     .text       start:0x02091074 end:0x020912b8
 
@@ -11772,19 +11772,19 @@ src/main/func_0208c3f0.c:
     complete
     .text       start:0x0208c3f0 end:0x0208c474
 
-src/main/func_02093570.c:
+src/main/EventScript_BeginArchiveIndexLoads.c:
     complete
     .text       start:0x02093570 end:0x02093624
 
-src/main/func_02093624.c:
+src/main/EventScript_FinishArchiveIndexLoads.c:
     complete
     .text       start:0x02093624 end:0x02093694
 
-src/main/func_02093694.c:
+src/main/EventScript_ReloadMessageIndex.c:
     complete
     .text       start:0x02093694 end:0x020936f8
 
-src/main/func_020936f8.c:
+src/main/EventScript_InitResourceState.c:
     complete
     .text       start:0x020936f8 end:0x02093738
 
@@ -11792,7 +11792,7 @@ src/main/func_0208c50c.c:
     complete
     .text       start:0x0208c50c end:0x0208c564
 
-src/main/func_020938d0.c:
+src/main/EventScript_ReleaseResources.c:
     complete
     .text       start:0x020938d0 end:0x02093964
 
@@ -11800,7 +11800,7 @@ src/main/func_0208c564.c:
     complete
     .text       start:0x0208c564 end:0x0208c608
 
-src/main/func_02093964.c:
+src/main/EventScript_LoadResources.c:
     complete
     .text       start:0x02093964 end:0x02093a8c
 
@@ -11808,7 +11808,7 @@ src/main/func_0208c688.c:
     complete
     .text       start:0x0208c688 end:0x0208c6f4
 
-src/main/func_02093bec.c:
+src/main/EventScript_GetScriptOffsets.c:
     complete
     .text       start:0x02093bec end:0x02093bfc
 
@@ -11836,7 +11836,7 @@ src/main/func_02093e0c.c:
     complete
     .text       start:0x02093e0c end:0x02093e18
 
-src/main/func_02093c2c.c:
+src/main/EventScript_GetVm.c:
     complete
     .text       start:0x02093c2c end:0x02093c3c
 
@@ -11844,11 +11844,11 @@ src/main/func_02093e18.c:
     complete
     .text       start:0x02093e18 end:0x02093e24
 
-src/main/func_02093c4c.c:
+src/main/EventAudio_GetMidiArchiveIndex.c:
     complete
     .text       start:0x02093c4c end:0x02093c5c
 
-src/main/func_02093c5c.c:
+src/main/EventAudio_GetSoundEffectArchiveIndex.c:
     complete
     .text       start:0x02093c5c end:0x02093c6c
 
@@ -11988,7 +11988,7 @@ src/main/func_02098d58.c:
     complete
     .text       start:0x02098d58 end:0x02098db0
 
-src/main/func_02098db0.c:
+src/main/EventAudio_PlayStream.c:
     complete
     .text       start:0x02098db0 end:0x02098dec
 
@@ -12008,7 +12008,7 @@ src/main/func_0209a068.c:
     complete
     .text       start:0x0209a068 end:0x0209a114
 
-src/main/func_02098ea4.c:
+src/main/EventAudio_LoadMidi.c:
     complete
     .text       start:0x02098ea4 end:0x02098edc
 
@@ -12168,11 +12168,11 @@ src/main/func_020963e8.c:
     complete
     .text       start:0x020963e8 end:0x0209648c
 
-src/main/func_02098edc.c:
+src/main/EventAudio_UnloadPlayer.c:
     complete
     .text       start:0x02098edc end:0x02098f2c
 
-src/main/func_02098f2c.c:
+src/main/EventAudio_StopPlayer.c:
     complete
     .text       start:0x02098f2c end:0x02098f4c
 
@@ -12208,7 +12208,7 @@ src/main/func_0209648c.c:
     complete
     .text       start:0x0209648c end:0x020966f0
 
-src/main/func_020991a8.c:
+src/main/EventScript_FinalizeTaskContext.c:
     complete
     .text       start:0x020991a8 end:0x020991d4
 
@@ -12416,7 +12416,7 @@ src/main/func_0209cc68.c:
     complete
     .text       start:0x0209cc68 end:0x0209cd60
 
-src/main/func_0209cd60.c:
+src/main/EventScript_OpQueryBinaryValue.c:
     complete
     .text       start:0x0209cd60 end:0x0209cda4
 
@@ -12468,7 +12468,7 @@ src/main/func_0209ceb0.c:
     complete
     .text       start:0x0209ceb0 end:0x0209cf88
 
-src/main/func_0209cf88.c:
+src/main/EventScript_OpPlayStream.c:
     complete
     .text       start:0x0209cf88 end:0x0209cfb4
 
@@ -12476,11 +12476,11 @@ src/main/func_0209cfb4.c:
     complete
     .text       start:0x0209cfb4 end:0x0209cfd4
 
-src/main/func_0209cfd4.c:
+src/main/EventScript_OpFadeStreamVolume.c:
     complete
     .text       start:0x0209cfd4 end:0x0209d02c
 
-src/main/func_0209d02c.c:
+src/main/EventScript_OpLoadMidi.c:
     complete
     .text       start:0x0209d02c end:0x0209d0a0
 
@@ -12488,35 +12488,35 @@ src/main/func_0209790c.c:
     complete
     .text       start:0x0209790c end:0x02097a0c
 
-src/main/func_0209d0a0.c:
+src/main/EventScript_OpUnloadMidi.c:
     complete
     .text       start:0x0209d0a0 end:0x0209d0e4
 
-src/main/func_0209d0e4.c:
+src/main/EventScript_OpStartMidi.c:
     complete
     .text       start:0x0209d0e4 end:0x0209d118
 
-src/main/func_0209d118.c:
+src/main/EventScript_OpFadeMidiVolume.c:
     complete
     .text       start:0x0209d118 end:0x0209d158
 
-src/main/func_0209d158.c:
+src/main/EventScript_OpLoadSoundEffects.c:
     complete
     .text       start:0x0209d158 end:0x0209d1b4
 
-src/main/func_0209d1b4.c:
+src/main/EventScript_OpUnloadSoundEffects.c:
     complete
     .text       start:0x0209d1b4 end:0x0209d1c8
 
-src/main/func_0209d1c8.c:
+src/main/EventScript_OpPlaySoundEffect.c:
     complete
     .text       start:0x0209d1c8 end:0x0209d1f0
 
-src/main/func_0209d1f0.c:
+src/main/EventScript_OpFadeSoundEffectVolume.c:
     complete
     .text       start:0x0209d1f0 end:0x0209d230
 
-src/main/func_0209d230.c:
+src/main/EventScript_OpQueryTernaryValue.c:
     complete
     .text       start:0x0209d230 end:0x0209d284
 
@@ -12748,7 +12748,7 @@ src/main/func_0209f82c.c:
     complete
     .text       start:0x0209f82c end:0x0209f848
 
-src/main/func_0209f8f0.c:
+src/main/EventScript_OpWaitUnitActorQueue.c:
     complete
     .text       start:0x0209f8f0 end:0x0209f90c
 
@@ -13116,7 +13116,7 @@ src/main/func_0209f0f8.c:
     complete
     .text       start:0x0209f0f8 end:0x0209f118
 
-src/main/func_0209dfb0.c:
+src/main/EventScript_OpBranchOnSaveFlag.c:
     complete
     .text       start:0x0209dfb0 end:0x0209e024
 
@@ -13164,7 +13164,7 @@ src/main/func_020a0c28.c:
     complete
     .text       start:0x020a0c28 end:0x020a0c74
 
-src/main/func_0209ed88.c:
+src/main/EventScript_OpSetUnitActorVisible.c:
     complete
     .text       start:0x0209ed88 end:0x0209edb4
 
@@ -13240,11 +13240,11 @@ src/main/func_0209e34c.c:
     complete
     .text       start:0x0209e34c end:0x0209e36c
 
-src/main/func_0209e36c.c:
+src/main/EventScript_OpQueryUnaryValue.c:
     complete
     .text       start:0x0209e36c end:0x0209e3a0
 
-src/main/func_0209e3a0.c:
+src/main/EventScript_OpBranchOnValueComparison.c:
     complete
     .text       start:0x0209e3a0 end:0x0209e400
 
@@ -13276,7 +13276,7 @@ src/main/func_020a1ac0.c:
     complete
     .text       start:0x020a1ac0 end:0x020a1b3c
 
-src/main/func_0209e468.c:
+src/main/EventScript_OpCallVmFunction.c:
     complete
     .text       start:0x0209e468 end:0x0209e540
 
@@ -13408,7 +13408,7 @@ src/main/func_020a2aac.c:
     complete
     .text       start:0x020a2aac end:0x020a2ae8
 
-src/main/func_0209e65c.c:
+src/main/EventScript_OpPlayMenuEffect.c:
     complete
     .text       start:0x0209e65c end:0x0209e670
 
@@ -15914,7 +15914,7 @@ src/main/func_020d3a2c.c:
     complete
     .text       start:0x020d3a2c end:0x020d3a48
 
-src/main/func_020d3a48.c:
+src/main/SaveData_GetEventState.c:
     complete
     .text       start:0x020d3a48 end:0x020d3a5c
 
@@ -15930,19 +15930,19 @@ src/main/EventScript_Enqueue.c:
     complete
     .text       start:0x020d3a80 end:0x020d3aa4
 
-src/main/func_020d3aa4.c:
+src/main/EventScript_PopQueuedScript.c:
     complete
     .text       start:0x020d3aa4 end:0x020d3aec
 
-src/main/func_020d3aec.c:
+src/main/EventScript_PeekQueuedScript.c:
     complete
     .text       start:0x020d3aec end:0x020d3afc
 
-src/main/func_020d3afc.c:
+src/main/EventScript_GetQueueCount.c:
     complete
     .text       start:0x020d3afc end:0x020d3b0c
 
-src/main/func_020d3b0c.c:
+src/main/EventScript_ClearQueue.c:
     complete
     .text       start:0x020d3b0c end:0x020d3b2c
 
@@ -20050,7 +20050,7 @@ src/main/func_020fbfc0.c:
     complete
     .text       start:0x020fbfc0 end:0x020fc084
 
-src/main/func_02100e34.c:
+src/main/EventScript_DispatchVmNative.c:
     complete
     .text       start:0x02100e34 end:0x02100f10
 
@@ -21182,7 +21182,7 @@ src/main/func_0210d460.c:
     complete
     .text       start:0x0210d460 end:0x0210d52c
 
-src/main/func_02113a58.c:
+src/main/EventScript_ReadSavedByteForText.c:
     complete
     .text       start:0x02113a58 end:0x02113a70
 
@@ -21226,7 +21226,7 @@ src/main/func_02113398.c:
     complete
     .text       start:0x02113398 end:0x021133d0
 
-src/main/func_02113414.c:
+src/main/EventScript_DispatchValueQuery.c:
     complete
     .text       start:0x02113414 end:0x0211344c
 
@@ -21294,7 +21294,7 @@ src/main/ResourceHeap_Free.c:
     complete
     .text       start:0x021144c8 end:0x02114510
 
-src/main/func_02113720.c:
+src/main/EventScript_QuerySavedByte.c:
     complete
     .text       start:0x02113720 end:0x0211372c
 
@@ -21358,7 +21358,7 @@ src/main/func_0211465c.c:
     complete
     .text       start:0x0211465c end:0x02114698
 
-src/main/func_0211392c.c:
+src/main/EventScript_SetTextArgumentAndReturnValue.c:
     complete
     .text       start:0x0211392c end:0x02113940
 
@@ -21418,7 +21418,7 @@ src/main/func_02113fd4.c:
     complete
     .text       start:0x02113fd4 end:0x02114000
 
-src/main/func_0211344c.c:
+src/main/EventScript_TestIntegerComparison.c:
     complete
     .text       start:0x0211344c end:0x021134fc
 
@@ -21962,7 +21962,7 @@ src/main/func_020845e8.c:
     complete
     .text       start:0x020845e8 end:0x020846c8
 
-src/main/func_02093738.c:
+src/main/EventScript_PrepareLoadedResources.c:
     complete
     .text       start:0x02093738 end:0x020938d0
 
@@ -22338,7 +22338,7 @@ src/main/func_02038eac.c:
     complete
     .text       start:0x02038eac end:0x02038f6c
 
-src/main/func_0203f350.c:
+src/main/SpriteAnim_TrySetFrame.c:
     complete
     .text       start:0x0203f350 end:0x0203f438
 
@@ -22358,7 +22358,7 @@ src/main/func_020262f8.c:
     complete
     .text       start:0x020262f8 end:0x02026360
 
-src/main/func_0203e404.c:
+src/main/SpriteAnim_OnFrameGraphicsLoaded.c:
     complete
     .text       start:0x0203e404 end:0x0203e460
 
@@ -22686,7 +22686,7 @@ src/main/func_0202fc14.c:
     complete
     .text       start:0x0202fc14 end:0x0202fd64
 
-src/main/func_0203cbb4.c:
+src/main/SpriteResource_HasAnimationLayer.c:
     complete
     .text       start:0x0203cbb4 end:0x0203cc04
 
@@ -22694,7 +22694,7 @@ src/main/func_0200e63c.c:
     complete
     .text       start:0x0200e63c end:0x0200e86c
 
-src/main/func_0203dbc4.c:
+src/main/SpriteAnim_GetLayerResourceIds.c:
     complete
     .text       start:0x0203dbc4 end:0x0203dc10
 
@@ -22706,7 +22706,7 @@ src/main/func_0200fea4.c:
     complete
     .text       start:0x0200fea4 end:0x0200ff74
 
-src/main/func_0203ce04.c:
+src/main/SpriteResource_RequestAnimation.c:
     complete
     .text       start:0x0203ce04 end:0x0203cf54
 
@@ -23190,7 +23190,7 @@ src/main/func_020444c0.c:
     complete
     .text       start:0x020444c0 end:0x02044748
 
-src/main/func_020400a0.c:
+src/main/SpriteAnim_Draw.c:
     complete
     .text       start:0x020400a0 end:0x02040350
 
@@ -23202,7 +23202,7 @@ src/main/func_0204cdf4.c:
     complete
     .text       start:0x0204cdf4 end:0x0204d344
 
-src/main/func_0203d0f0.c:
+src/main/SpriteResource_UpdateLoads.c:
     complete
     .text       start:0x0203d0f0 end:0x0203d78c
 
@@ -23901,7 +23901,7 @@ src/main/func_0203dde0.c:
     complete
     .text       start:0x0203dde0 end:0x0203e0e0
 
-src/main/func_0203f1f0.c:
+src/main/SpriteAnim_SetDirection.c:
     complete
     .text       start:0x0203f1f0 end:0x0203f2c0
 
@@ -23975,7 +23975,7 @@ src/main/func_0204b7cc.c:
     complete
     .text       start:0x0204b7cc end:0x0204ba74
 
-src/main/func_0203c504.c:
+src/main/SpriteFrame_DrawTransformed.c:
     complete
     .text       start:0x0203c504 end:0x0203c8b0
 
@@ -24299,7 +24299,7 @@ src/main/func_020b3cf8.c:
     complete
     .text       start:0x020b3cf8 end:0x020b472c
 
-src/main/func_0203f708.c:
+src/main/SpriteAnimLayer_Draw.c:
     complete
     .text       start:0x0203f708 end:0x0203fd2c
 
@@ -24543,7 +24543,7 @@ src/main/MTX_RotZ44_.s:
     complete
     .text       start:0x02002184 end:0x020021a8
 
-src/main/func_0200514c.s:
+src/main/GXi_NopClearFifo128_.s:
     complete
     .text       start:0x0200514c end:0x020051e0
 

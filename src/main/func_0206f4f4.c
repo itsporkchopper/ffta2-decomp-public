@@ -8,8 +8,8 @@ extern void func_02049108(void *a, void *b, s32 c);
 extern void func_020477e0(void);
 extern void func_020440a0(void);
 extern void func_02049168(void *a, void *b, void *c, void *d, s32 e, s32 f);
-extern void func_0203c95c(void *a, void *b, void *c, void *d);
-extern void func_0203da7c(void *a, void *b);
+extern void SpriteResource_InitCache(void *a, void *b, void *c, void *d);
+extern void SpriteAnim_InitManager(void *a, void *b);
 extern void func_02057918(void *a, void *b);
 extern void func_020fa8e0(void *a, void *b);
 extern void func_02022e8c(s32 a);
@@ -38,8 +38,8 @@ void func_0206f4f4(M *m)
     func_02049168(l.st, gBattleNaUnitAnimTablePath, func_0206f360, r4, 0xa9, 0x1000);
     func_02049168(l.st, gBattleNaSplashPath, func_0206f388, r4, 0xa9, 0x1000);
     func_02049168(l.st, gBattleNaShadowPath, func_0206f3f4, r4, 0xa9, 0x1000);
-    func_0203c95c(r4, func_02042700, Mem_AllocHeap5, Mem_AllocHeap5Tail);
-    func_0203da7c(r4 + 0x3dec, r4);
+    SpriteResource_InitCache(r4, func_02042700, Mem_AllocHeap5, Mem_AllocHeap5Tail);
+    SpriteAnim_InitManager(r4 + 0x3dec, r4);
     func_02057918(r4 + 0x9db8, r4 + 0x3dec);
     for (;;) {
         f = gBattleControl.f4;

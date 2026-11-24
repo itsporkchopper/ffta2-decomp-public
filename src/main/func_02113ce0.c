@@ -1,12 +1,12 @@
 #include "types.h"
-extern s32 func_02020f74(void);
+extern s32 AudioStream_IsActive(void);
 extern s32 func_02021018(void);
 extern s32 func_02057468(void);
 extern s32 func_020574b4(void);
 extern struct { u32 a; u32 b; } data_02132e60;
 u32 func_02113ce0(void)
 {
-    if (func_02020f74() != 0) {
+    if (AudioStream_IsActive() != 0) {
         if (func_02021018() == 0) return 0;
     }
     if (func_02057468() != 0) {

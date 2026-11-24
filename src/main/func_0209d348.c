@@ -2,7 +2,7 @@
 extern void func_020894f8(u32);
 extern void func_020bc570(void);
 extern void func_02091904(u32);
-extern u32 func_020d3aec(void);
+extern u32 EventScript_PeekQueuedScript(void);
 extern void func_02091924(u32);
 extern void func_0209194c(u32);
 extern void func_020a0670(u32);
@@ -15,7 +15,7 @@ s32 func_0209d348(u32 *o, u8 *p)
     if (p[2] == 2) {
         func_020bc570();
         func_02091904(o[4]);
-        func_02091924((u16)func_020d3aec());
+        func_02091924((u16)EventScript_PeekQueuedScript());
         func_0209194c(0);
         func_020a0670(0);
         return 0x23;

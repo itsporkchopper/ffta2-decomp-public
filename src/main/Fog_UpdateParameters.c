@@ -13,7 +13,7 @@ typedef struct {
 extern u32 data_021315f0[];
 extern u32 func_ov000_01fff668(void *p, u32 v);
 extern s32 Curve_EvaluateChannel(void *p, u32 v);
-extern void func_02004fa8(void *p);
+extern void G3X_SetFogTable(void *p);
 extern void func_0208ff48(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 extern void func_0205eb34(N *n, s32 v);
@@ -67,7 +67,7 @@ b:
     i++;
 c:
     if (i < 8) goto b;
-    func_02004fa8(data_021315f0);
+    G3X_SetFogTable(data_021315f0);
     if (r->fa4 & 1) {
         func_0208ff48(0, 1);
     } else {

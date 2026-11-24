@@ -36,7 +36,7 @@ extern u32 Unit_GetBattleSlotProperty(u8 *h, u32 a);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
 extern s32 Unit_TestFlagSafe(u8 *h, u32 a);
 extern void func_0209420c(u8 *h);
-extern void func_020991a8(S *s);
+extern void EventScript_FinalizeTaskContext(S *s);
 static inline u32 chk(u8 *h, u32 m) { return (Unit_GetProperty(h, 8) & m) != 0; }
 void func_0209ac94(S *s)
 {
@@ -169,7 +169,7 @@ void func_0209ac94(S *s)
         }
         func_0209420c(h);
         if (k != 0) BitArray_Set(Unit_GetProperty(h, 0x27), 1, 1);
-        func_020991a8(s);
+        EventScript_FinalizeTaskContext(s);
         break;
     }
     }

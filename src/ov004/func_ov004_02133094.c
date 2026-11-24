@@ -4,7 +4,7 @@ struct Node { Node *next; u32 pad4; u32 used; u32 id; u8 *obj; };
 typedef struct { u8 pad[0x10]; Node pool[2]; u8 pad2[0x94 - 0x38]; Node *head; } Ctx;
 extern Node *List_FindByKey(Node *l, void *k);
 extern Node *List_Remove(Node *l, void *k);
-extern void func_0203e398(void *a, void *b);
+extern void SpriteAnim_Release(void *a, void *b);
 #pragma opt_strength_reduction off
 Node *func_ov004_02133094(u8 *base, Ctx *c) {
     u32 i;
@@ -27,6 +27,6 @@ c2:
     }
     n->used = 0;
     c->head = List_Remove(c->head, n);
-    func_0203e398(base + 0x1ec + 0x3c00, n->obj);
+    SpriteAnim_Release(base + 0x1ec + 0x3c00, n->obj);
     return n;
 }

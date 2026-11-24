@@ -18,7 +18,7 @@ extern void func_020880d8(s32, s32);
 extern s32 func_02090e34(void);
 extern s32 func_02086dfc(s32);
 extern s32 AudioStream_GetVolumePercent(void);
-extern void func_02020ef0(s32, s32);
+extern void AudioStream_FadeVolumePercent(s32, s32);
 extern void func_02089214(s32);
 extern void func_020ab8f0(void);
 extern void GX_SetBankForLCDC(s32);
@@ -126,7 +126,7 @@ void func_020f8edc(S *self)
     WHILE(func_02090e34());
     UNTIL(func_02086dfc(3));
     v = AudioStream_GetVolumePercent();
-    func_02020ef0(0x78, v / 4);
+    AudioStream_FadeVolumePercent(0x78, v / 4);
     func_02089214(0);
     func_020ab8f0();
     WAIT(1);
@@ -161,7 +161,7 @@ void func_020f8edc(S *self)
     for (;;) {
         if (func_020f8e6c() != 0) {
             func_02088108(3, 0);
-            func_02020ef0(0x78, v);
+            AudioStream_FadeVolumePercent(0x78, v);
             break;
         }
         WAIT(1);

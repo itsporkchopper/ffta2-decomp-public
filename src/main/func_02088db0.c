@@ -3,7 +3,7 @@
 typedef struct { u8 pad[8]; s32 state; } S;
 extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
-extern s32 func_02091b04(void);
+extern s32 EventAudio_IsStreamActive(void);
 extern void func_0208871c(void);
 extern void func_020912b8(s32);
 extern void func_020894b8(s32);
@@ -22,7 +22,7 @@ void func_02088db0(S *s)
     switch (s->state) {
     case 0:
         if (FileEntry_AreAllDone() == 0) return;
-        if (func_02091b04() == 0) {
+        if (EventAudio_IsStreamActive() == 0) {
             func_02020070(0x40000);
         } else {
             func_02020070(0x800);

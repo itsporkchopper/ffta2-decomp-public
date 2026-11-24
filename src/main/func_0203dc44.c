@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0203ebc8(void *p);
+extern void SpriteAnim_QueueAllTextureUploads(void *p);
 extern void func_0203dc10(void *p);
 
 typedef struct N {
@@ -15,7 +15,7 @@ typedef struct {
 void func_0203dc44(G *g)
 {
     N *n;
-    func_0203ebc8(g);
+    SpriteAnim_QueueAllTextureUploads(g);
     n = g->fa4;
     goto c;
 b:

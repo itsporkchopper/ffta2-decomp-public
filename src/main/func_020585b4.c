@@ -21,7 +21,7 @@ extern N *List_Remove(N *, N *);
 extern N *List_Prepend(N *, N *);
 extern BOOL func_02040040(I *);
 extern void func_0203f2f8(I *, u32);
-extern void func_0203f330(I *, u32);
+extern void SpriteAnim_SetPaused(I *, u32);
 extern void func_0203f4bc(u32, I *, I *);
 extern void func_0203e0e0(u32, I *);
 extern BOOL func_0203eeb8(I *, u32);
@@ -36,7 +36,7 @@ extern void func_020580dc(O *);
 extern u32 Unit_GetProperty(void *, u32);
 extern void func_02058054(O *, N *);
 extern I *func_02058190(W *, u32);
-extern I *func_0203dc74(u32, u32, u32, u32, u32);
+extern I *SpriteAnim_Create(u32, u32, u32, u32, u32);
 
 static inline BOOL bit20(O *o) { return (Unit_GetProperty(UnitActor_GetUnit(o), 8) & 0x20) != 0; }
 
@@ -134,9 +134,9 @@ lcond:
     if (r6 == 0) return 0;
     func_020580dc(o);
     if (!bit20(o)) {
-        r6->p10 = func_0203dc74(w->f5a4, r11, a, b == 0, p5);
+        r6->p10 = SpriteAnim_Create(w->f5a4, r11, a, b == 0, p5);
         func_0203f2f8(r6->p10, p8);
-        func_0203f330(r6->p10, 1);
+        SpriteAnim_SetPaused(r6->p10, 1);
     } else {
         ip = func_02058190(w, a | (r11 << 16));
         r6->p10 = ip;
@@ -144,9 +144,9 @@ lcond:
             one = 0;
             ip->f8++;
         } else {
-            r6->p10 = func_0203dc74(w->f5a4, r11, a, b == 0, p5);
+            r6->p10 = SpriteAnim_Create(w->f5a4, r11, a, b == 0, p5);
             func_0203f2f8(r6->p10, p8);
-            func_0203f330(r6->p10, 1);
+            SpriteAnim_SetPaused(r6->p10, 1);
             r6->p10->f144 |= 0x100000;
         }
     }

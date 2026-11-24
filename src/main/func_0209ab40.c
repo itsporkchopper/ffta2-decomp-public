@@ -6,7 +6,7 @@ extern void func_02094ddc(u32 a, u32 b, u32 c);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
 extern s32 LineStepper_IsDone(void *p);
-extern void func_020991a8(S *s);
+extern void EventScript_FinalizeTaskContext(S *s);
 void func_0209ab40(S *s)
 {
     O *o = s->o;
@@ -25,7 +25,7 @@ void func_0209ab40(S *s)
         if (LineStepper_IsDone(&o->e0) != 0) o->fd = 2;
         break;
     case 2:
-        func_020991a8(s);
+        EventScript_FinalizeTaskContext(s);
         break;
     }
 }

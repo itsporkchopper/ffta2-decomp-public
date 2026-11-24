@@ -2,7 +2,7 @@
 typedef struct { u32 f0; u8 *f4; u32 f8, fc, f10, f14; u8 *f18; s32 f1c; u32 f20; u32 a:1; u32 b:1; u32 c:1; } O;
 extern void DC_FlushRange(u8 *a, u32 b);
 extern void GXS_LoadBG0Scr(u8 *a, s32 b, u32 c);
-extern void func_02005700(u8 *a, s32 b, u32 c);
+extern void GXS_LoadBG1Scr(u8 *a, s32 b, u32 c);
 extern void GXS_LoadBG2Scr(u8 *a, s32 b, u32 c);
 extern void GXS_LoadBG3Scr(u8 *a, s32 b, u32 c);
 extern void Mem_FreeAny(u8 *p);
@@ -20,7 +20,7 @@ void func_0210241c(O *o, u32 a)
         GXS_LoadBG0Scr(o->f18, o->f1c, o->f14);
         break;
     case 1:
-        func_02005700(o->f18, o->f1c, o->f14);
+        GXS_LoadBG1Scr(o->f18, o->f1c, o->f14);
         break;
     case 2:
         GXS_LoadBG2Scr(o->f18, o->f1c, o->f14);

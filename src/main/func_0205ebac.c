@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_020580dc(void *o);
-extern u32 func_0203edf8(void *a, void *b, u32 *c);
+extern u32 SpriteAnim_GetPaletteData(void *a, void *b, u32 *c);
 
 typedef struct {
     u8 pad[0x10];
@@ -23,7 +23,7 @@ u32 func_0205ebac(u8 *a, O *o, u32 *out)
     if (o->f74 == 0) {
         r = 0;
     } else {
-        r = func_0203edf8(*(void **)(a + 0x25a4), o->f74->f10, out);
+        r = SpriteAnim_GetPaletteData(*(void **)(a + 0x25a4), o->f74->f10, out);
     }
     if (r == 0) {
         *out = o->e8;

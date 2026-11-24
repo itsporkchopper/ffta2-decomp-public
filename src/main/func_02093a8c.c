@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { s32 f[8]; u16 h20; } G;
-extern G data_0212ef38;
+extern G gEventResources;
 extern void Scene_SetSubmode();
 extern void func_02093b84();
 extern void func_020d3b50();
@@ -9,7 +9,7 @@ void func_02093a8c(u16 a, s32 b, s32 c)
 {
     Scene_SetSubmode(0);
     func_02093b84(1);
-    data_0212ef38.h20 = a;
+    gEventResources.h20 = a;
     func_020d3b50(b);
     func_020bcae0(c);
 }

@@ -10,7 +10,7 @@ extern G *gWorldMap;
 extern s32 SaveData_GetFlag(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern void func_ov003_02136d40(u32 *a, u32 b);
-extern void *func_02098ea4(u32 a);
+extern void *EventAudio_LoadMidi(u32 a);
 extern s32 func_02042268(void *a);
 extern void SndPlayer_Start(void *a, u32 b);
 extern N *func_ov003_02137158(void);
@@ -24,7 +24,7 @@ u32 func_ov003_02139d40(u32 *a)
     N *n;
     if (SaveData_GetFlag(0x2c) != 0) {
     func_ov003_02136d40(a, 0x1e);
-    gWorldMap->p8470 = func_02098ea4(0x30);
+    gWorldMap->p8470 = EventAudio_LoadMidi(0x30);
     for (;;) {
         if (func_02042268(gWorldMap->p8470) != 0) break;
         ((void (*)(u32))a[3])(1);

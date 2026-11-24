@@ -3,7 +3,7 @@ typedef struct Nd { struct Nd *next; u32 f4, f8, fc, f10; } Nd;
 extern u32 func_020582bc(u32 a, s32 b);
 extern Nd *List_FindByKey(Nd *l, u32 k);
 extern Nd *List_Remove(Nd *l, Nd *n);
-extern void func_0203e398(u32 a, u32 b);
+extern void SpriteAnim_Release(u32 a, u32 b);
 extern void MI_CpuFill8(void *a, s32 b, s32 c);
 extern const u16 data_02119c70[];
 
@@ -24,7 +24,7 @@ body:
         if ((Nd *)tab[i] == n) tab[i] = 0;
         if (n != 0) {
             *(Nd **)(a + i * 4 + 0x25b4) = List_Remove(*(Nd **)(a + i * 4 + 0x25b4), n);
-            func_0203e398(*(u32 *)(a + 0x25a4), n->f10);
+            SpriteAnim_Release(*(u32 *)(a + 0x25a4), n->f10);
             MI_CpuFill8(n, 0, 0x14);
         }
     }

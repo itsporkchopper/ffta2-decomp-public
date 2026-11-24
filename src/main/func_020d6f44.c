@@ -4,7 +4,7 @@ typedef struct { u8 p[0xa4]; u8 fa4; } R;
 typedef struct { u8 p[0x10]; R *f10; } O;
 extern u32 data_02131610[];
 extern s32 data_021315ec;
-extern void func_02004fa8(void *p);
+extern void G3X_SetFogTable(void *p);
 extern void func_0208ff48(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 extern void func_0205eb34(N *n, s32 v);
@@ -20,7 +20,7 @@ b:
     i++;
 c:
     if (i < 8) goto b;
-    func_02004fa8(data_02131610);
+    G3X_SetFogTable(data_02131610);
     if (r->fa4 & 1) {
         func_0208ff48(0, 0);
     }

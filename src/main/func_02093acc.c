@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { s32 f[8]; u16 h20; } G;
-extern G data_0212ef38;
+extern G gEventResources;
 extern u32 func_02093e18();
 extern u16 *func_020d3bb0();
-extern s32 func_02093964();
+extern s32 EventScript_LoadResources();
 s32 func_02093acc(s32 m)
 {
     u32 a;
@@ -11,7 +11,7 @@ s32 func_02093acc(s32 m)
     u16 *p;
     u32 id;
     a = func_02093e18();
-    id = data_0212ef38.h20;
+    id = gEventResources.h20;
     b = 0;
     if (id == 0 || id == 0xffff) goto skip;
     p = func_020d3bb0();
@@ -30,7 +30,7 @@ skip:
     switch (m) {
     case 0:
     case 1:
-        return func_02093964(a, b);
+        return EventScript_LoadResources(a, b);
     default:
         return 0;
     }

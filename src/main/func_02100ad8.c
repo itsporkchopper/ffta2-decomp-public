@@ -43,8 +43,8 @@ extern s32 func_020cbab8(void);
 extern s32 SystemData_GetTable(s32);
 extern s32 ResourceLoad_Start(const char *, s32, W *);
 extern void UiObj_SetRect(W *, s32, s32, s32, s32);
-extern s32 func_02091b04(void);
-extern void func_02020ef0(s32, s32);
+extern s32 EventAudio_IsStreamActive(void);
+extern void AudioStream_FadeVolumePercent(s32, s32);
 extern void UiObj_ShowTree(W *);
 extern void func_0210086c(W *, s32);
 extern s32 func_0210099c(W *);
@@ -71,8 +71,8 @@ s32 func_02100ad8(W *self, M *m)
         }
         self->f90 = ResourceLoad_Start(data_0211b6e8, r5, self);
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
-        if (func_02091b04() != 0) {
-            func_02020ef0(0x1e, 0);
+        if (EventAudio_IsStreamActive() != 0) {
+            AudioStream_FadeVolumePercent(0x1e, 0);
             *(u32 *)&self->fl |= 2;
         }
         data_02131ce0.f8 = self;

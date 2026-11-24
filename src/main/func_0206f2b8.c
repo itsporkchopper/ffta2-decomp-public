@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_0203c8b0();
+extern void SpriteResource_LoadArchiveIndexes();
 void func_0206f2b8(void)
 {
-    func_0203c8b0();
+    SpriteResource_LoadArchiveIndexes();
 }

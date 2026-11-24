@@ -7,7 +7,7 @@ extern void func_02047f98(u32 a);
 extern void func_020ecea8(void *p);
 extern void func_020ef364(u32 a);
 extern void func_02058e9c(void *p);
-extern void func_02040434(void *p);
+extern void SpriteAnim_DrawAll(void *p);
 extern void func_02065d24(void *p);
 extern void func_020661cc(void *p);
 void func_0206fc34(void)
@@ -19,7 +19,7 @@ void func_0206fc34(void)
     if (*(u32 *)(Battle_GetContext() + 0xc5e4) != 0) func_020ecea8(Battle_GetContext() + 0xc5e0);
     if (*(u32 *)(Battle_GetContext() + 0xc924) != 0) func_020ef364(*(u32 *)(Battle_GetContext() + 0xc924));
     func_02058e9c(Battle_GetContext() + 0x9db8);
-    func_02040434(Battle_GetContext() + 0x3dec);
+    SpriteAnim_DrawAll(Battle_GetContext() + 0x3dec);
     func_02065d24(Battle_GetContext() + 0x9db8);
     func_020661cc(Battle_GetContext() + 0xc3e0);
 }

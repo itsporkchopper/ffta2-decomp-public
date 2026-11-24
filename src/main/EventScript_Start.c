@@ -5,7 +5,7 @@ typedef struct { u32 f0; u32 f4; T *context; } S;
 
 extern S *EventScript_CreateTask(s32, s32, s32, s32);
 extern void EventScript_UpdateTask(void);
-extern u32 *func_02093bec(void);
+extern u32 *EventScript_GetScriptOffsets(void);
 
 S *EventScript_Start(s32 scriptId)
 {
@@ -15,7 +15,7 @@ S *EventScript_Start(s32 scriptId)
     u32 codeAddress;
     task = EventScript_CreateTask(0x60, (s32)EventScript_UpdateTask, 0x83, 0);
     context = task->context;
-    scriptOffsets = func_02093bec();
+    scriptOffsets = EventScript_GetScriptOffsets();
     codeAddress = (u32)scriptOffsets + scriptOffsets[scriptId];
     context->threadId = 0xff;
     context->state = 1;

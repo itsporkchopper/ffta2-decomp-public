@@ -24,15 +24,15 @@ extern void func_020e0950(s32 v);
 extern void func_020575c8(void *p);
 extern void func_020440a0(void);
 extern void func_02047f5c(u32 v);
-extern void func_0203cc98(void *p);
-extern void func_0203d0f0(void *p);
+extern void SpriteResource_PurgeUnusedGraphics(void *p);
+extern void SpriteResource_UpdateLoads(void *p);
 extern void func_02064a48(void *p);
 extern void ScriptVm_PushArguments(u32 a, const void *b, ...);
 extern s32 ScriptVm_CallFunction(u32 a, s32 b, s32 c);
 extern s32 func_02061bdc(void *p, s32 a, s32 b, u32 c, s32 d);
 extern void func_0205e280(void *p);
 extern void func_020ef2f8(u32 v);
-extern void func_0203f180(void *p);
+extern void SpriteAnim_UpdateAll(void *p);
 extern void func_02066280(void *p);
 extern const u8 data_0211c434[], data_0211c438[], data_0211c43c[];
 
@@ -70,8 +70,8 @@ void func_02057614(void)
     if (*((u8 *)Battle_GetContext() + 0xc464) == 1) func_020575c8(PTR(0x9db8));
     func_020440a0();
     if (U32(0xc920) != 0) func_02047f5c(U32(0xc920));
-    func_0203cc98(Battle_GetContext());
-    func_0203d0f0(Battle_GetContext());
+    SpriteResource_PurgeUnusedGraphics(Battle_GetContext());
+    SpriteResource_UpdateLoads(Battle_GetContext());
     func_02064a48(PTR(0x9db8));
     if (Battle_GetContext()->f930 & 1) {
         ScriptVm_PushArguments(Battle_GetContext()->f910, data_0211c434);
@@ -94,6 +94,6 @@ void func_02057614(void)
     }
     func_0205e280(PTR(0x9db8));
     if (U32(0xc924) != 0) func_020ef2f8(U32(0xc924));
-    func_0203f180(PTR(0x3dec));
+    SpriteAnim_UpdateAll(PTR(0x3dec));
     func_02066280(PTR(0xc3e0));
 }

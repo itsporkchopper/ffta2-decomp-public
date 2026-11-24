@@ -47,7 +47,7 @@ extern void func_021023e4(void *a, s32 b);
 extern s32 func_02101e54(void *a);
 extern s32 func_0210219c(void *a);
 extern s32 func_02102514(void *a);
-extern u32 func_02098ea4(s32 a);
+extern u32 EventAudio_LoadMidi(s32 a);
 extern s32 func_02042268(u32 a);
 extern u32 UiObj_Create(s32 a, s32 b, void *c, s32 d);
 extern void UiObj_SetVisible(u32 a, s32 b);
@@ -145,7 +145,7 @@ void func_ov010_0213400c(u8 *self)
     func_021023e4(Q + 0x9c, 0);
     func_021023e4(Q + 0xc4, 2);
     WAIT(func_02101e54(Q + 0x30) && func_0210219c(Q + 0x54) && func_0210219c(Q + 0x78) && func_02102514(Q + 0x9c) && func_02102514(Q + 0xc4));
-    W32(0x10c) = func_02098ea4(1);
+    W32(0x10c) = EventAudio_LoadMidi(1);
     WAIT(func_02042268(W32(0x10c)));
     W32(0x1c) = UiObj_Create(0, 0x7c, func_ov010_02132fc0, 0);
     W32(0x20) = UiObj_Create(0, 0x1c0, func_ov010_02133088, 0);

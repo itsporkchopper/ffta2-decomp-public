@@ -20,7 +20,7 @@ typedef struct {
 } G;
 
 extern G data_ov011_02143ca8;
-extern s32 func_0203edf8(void *, void *, void *);
+extern s32 SpriteAnim_GetPaletteData(void *, void *, void *);
 extern void Mem_Free(void *);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
@@ -33,7 +33,7 @@ s32 func_ov011_02142c84(void) {
     void *buf;
     s32 sg, m;
     if (e->p58 == 0) return 1;
-    v = func_0203edf8(g->p10, e->p58, &buf);
+    v = SpriteAnim_GetPaletteData(g->p10, e->p58, &buf);
     if (v == 0) return 0;
     if (g->p18 != 0) {
         Mem_Free(g->p18);

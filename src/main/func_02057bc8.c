@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
-extern u32 func_0203c210(u32 a, u32 b);
-extern u32 func_0203c24c(u32 a, u32 b);
+extern u32 SpriteFrame_QueueTextureUpload(u32 a, u32 b);
+extern u32 SpriteFrame_QueuePaletteUpload(u32 a, u32 b);
 extern s32 GraphicsTransferQueue_ContainsTransfer(u32 a, u32 b);
 void func_02057bc8(u32 a, u32 b, u32 c, O *o)
 {
@@ -10,13 +10,13 @@ void func_02057bc8(u32 a, u32 b, u32 c, O *o)
 b1:
     o->cb(1);
 c1:
-    r = func_0203c210(a, b);
+    r = SpriteFrame_QueueTextureUpload(a, b);
     if (r == 0) goto b1;
     goto c2;
 b2:
     o->cb(1);
 c2:
-    s = func_0203c24c(a, c);
+    s = SpriteFrame_QueuePaletteUpload(a, c);
     if (s == 0) goto b2;
     do {
         o->cb(1);

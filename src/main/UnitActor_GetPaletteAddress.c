@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_0203edf0(void *a);
+extern s32 SpriteAnim_GetPaletteAddress(void *a);
 
 typedef struct {
     u8 pad[0x10];
@@ -15,5 +15,5 @@ typedef struct {
 s32 UnitActor_GetPaletteAddress(O *o)
 {
     if (o->f74 == 0) return -1;
-    return func_0203edf0(o->f74->f10);
+    return SpriteAnim_GetPaletteAddress(o->f74->f10);
 }

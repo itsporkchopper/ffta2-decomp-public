@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern void func_02006190(void);
-extern void func_020061c4(s32, s32, s32);
-extern void func_02006230(void);
+extern void GX_BeginLoadTexPltt(void);
+extern void GX_LoadTexPltt(s32, s32, s32);
+extern void GX_EndLoadTexPltt(void);
 extern void func_02087d20(s32, s32, s32);
 
 void func_01ff9310(s32 a, s32 b, s32 c) {
-    func_02006190();
-    func_020061c4(a, b, c);
-    func_02006230();
+    GX_BeginLoadTexPltt();
+    GX_LoadTexPltt(a, b, c);
+    GX_EndLoadTexPltt();
     func_02087d20(a, b, c);
 }

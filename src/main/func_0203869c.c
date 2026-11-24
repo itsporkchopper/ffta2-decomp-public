@@ -17,7 +17,7 @@ extern void func_020a2ba0(s32);
 extern void Sound_PlayBattleEffect(s32);
 extern void func_020a2b78(s32);
 extern void Sound_PlayMenuEffect(s32);
-extern u32 func_0209179c(s32);
+extern u32 EventAudio_GetPlayer(s32);
 extern u32 func_020f9bdc(void);
 
 void func_0203869c(void *a, S *s)
@@ -38,7 +38,7 @@ void func_0203869c(void *a, S *s)
         return;
     }
     if (strstr(s->name, data_0211bfe4) != 0) {
-        u32 r = func_0209179c(1);
+        u32 r = EventAudio_GetPlayer(1);
         if (r == 0) return;
         SndPlayer_Start(r, s->f2a - 1);
         return;

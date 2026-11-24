@@ -25,7 +25,7 @@ extern s32 FileEntry_GetSize(u32);
 extern u32 Mem_AllocFromHeap(u32, s32, s32, s32);
 extern void FileEntry_StartRead(u32, u32, s32);
 extern u32 FileEntry_OpenPacked(u32, void *, u32, s32);
-extern u32 func_02098ea4(u32);
+extern u32 EventAudio_LoadMidi(u32);
 extern s32 func_020a2aac(u32);
 extern void func_020a2a64(u32);
 extern void func_020a2a08(u32);
@@ -261,7 +261,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 break;
             }
             case 8:
-                q->f8 = func_02098ea4(q->f4);
+                q->f8 = EventAudio_LoadMidi(q->f4);
                 q->state = 2;
                 o->b85++;
                 break;

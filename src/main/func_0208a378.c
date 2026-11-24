@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_0208ac20(s32);
-extern void func_020d3b0c(void);
+extern void EventScript_ClearQueue(void);
 extern void func_02093b84(s32);
 extern void func_02093e18(void);
 extern void func_02089568(void);
@@ -15,7 +15,7 @@ void func_0208a378(void)
 {
     u32 *p;
     func_0208ac20(4);
-    func_020d3b0c();
+    EventScript_ClearQueue();
     func_02093b84(0);
     func_02093e18();
     func_02089568();

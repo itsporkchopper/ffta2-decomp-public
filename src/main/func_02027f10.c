@@ -4,7 +4,7 @@ typedef struct G { s32 f0; s32 f4; s32 f8; } G;
 extern G data_021289cc;
 extern void func_020ab8b0(void);
 extern s32 AudioStream_GetVolumePercent(void);
-extern void func_02020ef0(u32 a, s32 b);
+extern void AudioStream_FadeVolumePercent(u32 a, s32 b);
 extern void func_02023200(u32 a);
 extern void func_02023f58(u32 a, u32 b);
 extern void func_0209083c(void);
@@ -19,7 +19,7 @@ void func_02027f10(u32 p)
     if (p < 0x289 || p > 0x289 + 0xc) {
         r = AudioStream_GetVolumePercent();
         data_021289cc.f4 = r;
-        func_02020ef0(0x3c, r / 2);
+        AudioStream_FadeVolumePercent(0x3c, r / 2);
     } else {
         data_021289cc.f4 = 0x288 - 0x289;
     }

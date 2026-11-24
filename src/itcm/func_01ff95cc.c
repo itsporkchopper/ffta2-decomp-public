@@ -32,7 +32,7 @@ extern G *gGraphicsTransferState;
 extern E *GraphicsTransferQueue_GetReadEntry(R *r);
 extern s32 func_01ff958c(R *r);
 extern void func_01ff94dc(E *e);
-extern void func_02004ab8(u32 a, void *b, s32 c, s32 d, s32 e, s32 f);
+extern void G2x_SetBGyAffine_(u32 a, void *b, s32 c, s32 d, s32 e, s32 f);
 #define VCOUNT (*(volatile u16 *)0x4000006)
 #pragma opt_lifetimes off
 void func_01ff95cc(void)
@@ -96,6 +96,6 @@ cond2:
     if (g->pending != 1) {
         return;
     }
-    func_02004ab8(0x4000030, g->buf, g->s24, g->s26, g->s28, g->s2a);
+    G2x_SetBGyAffine_(0x4000030, g->buf, g->s24, g->s26, g->s28, g->s2a);
     gGraphicsTransferState->pending = 0;
 }

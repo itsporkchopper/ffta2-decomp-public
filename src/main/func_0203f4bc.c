@@ -14,8 +14,8 @@ typedef struct {
 extern void func_0203cac4(u32 v);
 extern u32 List_Remove(u32 a, u8 *b);
 extern void Mem_Free(void *p);
-extern u32 func_0203edb4(O *c);
-extern void func_0203edc8(O *b, u32 v);
+extern u32 SpriteAnim_ArePaletteUpdatesEnabled(O *c);
+extern void SpriteAnim_SetPaletteUpdatesEnabled(O *b, u32 v);
 
 #pragma opt_strength_reduction off
 void func_0203f4bc(A *a, O *b, O *c)
@@ -82,7 +82,7 @@ body:
 cond:
     if (i < c->f140) goto body;
     b->f14c = c->f14c;
-    func_0203edc8(b, func_0203edb4(c));
+    SpriteAnim_SetPaletteUpdatesEnabled(b, SpriteAnim_ArePaletteUpdatesEnabled(c));
     c->f144 = c->f144 & ~1;
     b->f144 = b->f144 & ~0x1080;
 }

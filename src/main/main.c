@@ -12,7 +12,7 @@ extern void func_0201d8a4(void);
 extern void func_0201d990(void);
 extern void func_0201f3a8(void);
 extern void func_0201d968(void);
-extern void func_02004d64(void);
+extern void G3X_Reset(void);
 extern void Pad_Update(void);
 extern void Touch_Update(void);
 extern void func_02113d8c(void);
@@ -37,7 +37,7 @@ void main(void) {
     func_0201f3a8();
     func_0201d968();
     for (;;) {
-        func_02004d64();
+        G3X_Reset();
         Pad_Update();
         Touch_Update();
         func_02113d8c();

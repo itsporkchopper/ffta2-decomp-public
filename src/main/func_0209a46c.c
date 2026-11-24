@@ -11,7 +11,7 @@ typedef struct { u32 pad; u32 pad2; u32 f8; u8 pad3[1]; u8 fd; u8 pad4[2]; u16 f
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern void Text_SetPrimaryArgument(u32 a);
 extern void func_02091b20(u32 a);
-extern u32 func_02091894();
+extern u32 EventScript_GetResult();
 extern s32 func_0204bb00(u32 a, u32 b);
 extern void func_0204bce8(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -23,7 +23,7 @@ extern u32 Obj_CreateMessageWindow(void *a, void *b);
 extern void Obj_RequestOpenById(s32);
 extern s32 Obj_GetStateById(u32 a);
 extern void Obj_DestroyById(void *p);
-extern void func_020991a8(S *s);
+extern void EventScript_FinalizeTaskContext(S *s);
 void func_0209a46c(S *s)
 {
     O *o = s->o;
@@ -31,7 +31,7 @@ void func_0209a46c(S *s)
     switch (o->fd) {
     case 0:
         if (o->f10 == 0 || o->f10 == 1 || o->f10 == 0x400) {
-            if (o->f12 == 0xffff) o->f12 = func_02091894();
+            if (o->f12 == 0xffff) o->f12 = EventScript_GetResult();
             o->fd = 3;
             break;
         }
@@ -108,7 +108,7 @@ void func_0209a46c(S *s)
         break;
     case 4:
         func_0204bce8(0);
-        func_020991a8(s);
+        EventScript_FinalizeTaskContext(s);
         break;
     }
 }

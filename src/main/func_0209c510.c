@@ -15,7 +15,7 @@ extern void func_02024e78(void);
 extern s32 func_0209c4e0(O *o);
 extern s32 func_02024ea0(void);
 extern void func_020a3924(u32 a);
-extern void func_020991a8(R *r);
+extern void EventScript_FinalizeTaskContext(R *r);
 extern void Task_Kill(R *r);
 void func_0209c510(R *r)
 {
@@ -53,7 +53,7 @@ void func_0209c510(R *r)
         return;
     case 4:
         func_020a3924(o->f10);
-        func_020991a8(r);
+        EventScript_FinalizeTaskContext(r);
         Task_Kill(r);
         data_0212eff8.f8 = 0;
         return;

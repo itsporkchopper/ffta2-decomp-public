@@ -6,7 +6,7 @@ typedef struct {
 } Q;
 typedef struct { u8 pad[0x208]; u32 f208; u8 pad2[0xc4]; Q *q; } S;
 extern u8 *Battle_GetContext(void);
-extern u32 func_0206f264(void);
+extern u32 Battle_NextRandomU16(void);
 extern s32 func_020cceb0(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211c824[], data_0211c830[];
@@ -19,7 +19,7 @@ s32 BattleCalc_DispatchNative(S *self, s32 msg)
     s32 a12, b12, c12, d12;
     switch (msg) {
     case 4:
-        self->f208 = func_0206f264();
+        self->f208 = Battle_NextRandomU16();
         return 2;
     case 0x11:
         ScriptVm_ReadArguments(self, data_0211c824, &a11, &b11, &c11, &d11, &ev11);

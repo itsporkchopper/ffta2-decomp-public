@@ -6,7 +6,7 @@ typedef struct O { u8 pad[0x74]; N *f74; } O;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
 
 extern void UnitActor_SetAnimationPaused(O *, u32);
-extern void func_0203f330(I *, u32);
+extern void SpriteAnim_SetPaused(I *, u32);
 
 void func_02059484(W *w, u32 v)
 {
@@ -17,7 +17,7 @@ void func_02059484(W *w, u32 v)
     goto cond;
 body:
     if (w->f5b0[i] != 0) {
-        func_0203f330(w->f5b0[i]->p10, v);
+        SpriteAnim_SetPaused(w->f5b0[i]->p10, v);
     }
     i++;
 cond:

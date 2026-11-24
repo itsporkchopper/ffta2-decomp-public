@@ -29,7 +29,7 @@ typedef struct {
 
 extern u32 data_0211dee8[];
 extern void func_020daa9c();
-extern u32 func_0209179c(s32 v);
+extern u32 EventAudio_GetPlayer(s32 v);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e5d28(void *o, void *p, s32 n);
 extern void UiSequence_AppendCommand(void *o, s32 k, u32 v);
@@ -55,7 +55,7 @@ void func_020dcd3c(O *o)
     r->bf = 0;
     r->f10 = q;
     func_020e5d28(o, (u8 *)o + 0xb0, 0x18);
-    t = func_0209179c(0);
+    t = EventAudio_GetPlayer(0);
     o->f1a4 = t;
     o->h1a8 = 0;
     o->h1aa = 0xb4;

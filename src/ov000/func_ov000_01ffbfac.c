@@ -85,7 +85,7 @@ extern u8 data_027e1244[];
 extern u32 func_ov000_01ffcf68(void);
 extern void G3_LoadMtx44(void *);
 extern void G3_LoadMtx43(void *);
-extern void func_02004c1c(u32, Qd *);
+extern void G3_MultTransMtx33(u32, Qd *);
 extern void *func_0203c118(void);
 extern u32 G3X_GetClipMtx(void *);
 extern void MI_Copy64B(void *, void *);
@@ -120,7 +120,7 @@ void func_ov000_01ffbfac(Src *p, u32 a1, Qd *q, s32 hw, s16 hh, u16 w1, Uv *uv, 
     *(vu32 *)0x4000444 = 0;
     G3_LoadMtx43(data_027e1244);
     q->f8 += L.w[idx];
-    func_02004c1c(a1, q);
+    G3_MultTransMtx33(a1, q);
     do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;

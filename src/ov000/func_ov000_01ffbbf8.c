@@ -85,7 +85,7 @@ extern BOOL DualScreen3D_IsEnabled(void);
 extern BOOL func_020f97e8(void);
 extern void G3_LoadMtx44(void *);
 extern void G3_LoadMtx43(void *);
-extern void func_02004c1c(u32, Q *);
+extern void G3_MultTransMtx33(u32, Q *);
 extern void *func_0203c118(void);
 extern u32 G3X_GetClipMtx(void *);
 extern void func_ov000_01ffaf1c(void *, u32, u32, u32);
@@ -113,7 +113,7 @@ void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u
     *(vu32 *)0x4000444 = 0;
     G3_LoadMtx43(data_027e1244);
     q->f8 += L.w[idx];
-    func_02004c1c(a1, q);
+    G3_MultTransMtx33(a1, q);
     r4->f54 = 1;
     x = (s16)((((s64)v * 0x800) + 0x800) >> 12);
     w = (s16)((((s64)w0 * 0x800) + 0x800) >> 12);

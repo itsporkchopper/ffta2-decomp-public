@@ -4,7 +4,7 @@ extern void *func_02057dcc(void *a);
 extern u32 Rand_NextU32(s32 z);
 extern void UnitActor_SetColor(void *n, s32 v);
 extern void UnitActor_SetAlpha(void *n, s32 v);
-extern void func_0203f468(void *p);
+extern void SpriteInstance_Init(void *p);
 extern u32 Unit_GetProperty(u32 id, s32 n);
 extern s32 func_0205975c(void *a);
 extern void func_02059a48(void *n, s32 f);
@@ -47,7 +47,7 @@ void *func_020597e8(A *a, u32 id, u32 c, u32 d, u32 e)
     UnitActor_SetColor(n, 0x7fff);
     UnitActor_SetAlpha(n, 0x1f);
     n->fc = id;
-    func_0203f468(n->f1c);
+    SpriteInstance_Init(n->f1c);
     if (fl(id)) v = 5; else v = func_0205975c(a);
     n->f64 = v;
     n->f28 = n->f1c;

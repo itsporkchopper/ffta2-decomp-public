@@ -5,10 +5,10 @@ typedef struct { u8 pad[0x10]; I *p10; } N;
 typedef struct O { u8 pad[0x74]; N *f74; } O;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
 
-extern void func_0203f2c0(I *);
+extern void SpriteAnim_SetLayerPaused(I *);
 
 void func_02059248(O *o)
 {
     if (o->f74 == 0) return;
-    func_0203f2c0(o->f74->p10);
+    SpriteAnim_SetLayerPaused(o->f74->p10);
 }

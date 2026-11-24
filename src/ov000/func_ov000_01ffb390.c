@@ -15,13 +15,13 @@ typedef struct {
 } Ctx;
 extern Ctx *data_027e1070;
 extern void func_ov000_01ffada4(void);
-extern void func_02004fbc(void *);
+extern void G3X_SetToonTable(void *);
 extern void func_02041890(void);
 extern u8 data_027e1134[];
 
 void func_ov000_01ffb390(s32 x) {
     func_ov000_01ffada4();
-    func_02004fbc(data_027e1134);
+    G3X_SetToonTable(data_027e1134);
     if (x != 0) {
         *(vu32 *)0x4000540 = 1;
     }

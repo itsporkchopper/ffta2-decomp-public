@@ -23,11 +23,11 @@ extern u32 *func_020bca7c(void);
 extern void func_020bce78(void);
 extern void func_0206f000(void);
 extern void Mem_Free(u8 *p);
-extern void func_020d3b0c(void);
+extern void EventScript_ClearQueue(void);
 extern s32 func_02091914(void);
 extern void EventScript_Enqueue(s32 a);
-extern u32 *func_02093bec(void);
-extern s32 func_020d3aec(void);
+extern u32 *EventScript_GetScriptOffsets(void);
+extern s32 EventScript_PeekQueuedScript(void);
 extern s32 func_020918f4(void);
 extern void func_0209194c(s32 a);
 extern void func_020894f8(s32 a);
@@ -71,10 +71,10 @@ s32 func_0209f178(S *self, u8 *cmd) {
             Mem_Free(self->f14);
             self->flag = 0;
         }
-        func_020d3b0c();
+        EventScript_ClearQueue();
         EventScript_Enqueue((s16)func_02091914());
-        t = func_02093bec();
-        self->f14 = (u8 *)t + t[func_020d3aec()];
+        t = EventScript_GetScriptOffsets();
+        self->f14 = (u8 *)t + t[EventScript_PeekQueuedScript()];
         self->f10 = func_020918f4();
         p = func_020bca7c();
         *p &= ~0x200;

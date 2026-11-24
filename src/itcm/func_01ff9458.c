@@ -1,10 +1,10 @@
 #include "types.h"
-extern void func_02005eec(void);
-extern void func_02005f04(u32 a, u32 b, u32 c);
-extern void func_02005f68(void);
+extern void GXS_BeginLoadOBJExtPltt(void);
+extern void GXS_LoadOBJExtPltt(u32 a, u32 b, u32 c);
+extern void GXS_EndLoadOBJExtPltt(void);
 void func_01ff9458(u32 a, u32 b, u32 c)
 {
-    func_02005eec();
-    func_02005f04(a, b, c);
-    func_02005f68();
+    GXS_BeginLoadOBJExtPltt();
+    GXS_LoadOBJExtPltt(a, b, c);
+    GXS_EndLoadOBJExtPltt();
 }

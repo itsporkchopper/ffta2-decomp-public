@@ -48,7 +48,7 @@ extern void func_ov011_02142ffc(s32);
 extern s32 func_ov011_02143230(void);
 extern s32 func_ov011_02143b74(void);
 extern s32 func_0208abf0(void);
-extern void *func_02098ea4(s32);
+extern void *EventAudio_LoadMidi(s32);
 extern s32 func_02042268(void *);
 extern void SndPlayer_Start(void *, s32);
 extern void func_ov011_02143318(void);
@@ -149,7 +149,7 @@ s32 func_ov011_02143350(void) {
         } else if (func_0208abf0() == 0) {
             data_ov011_02143ca8.h0 = 0x11;
         } else {
-            void *t = func_02098ea4(0x27);
+            void *t = EventAudio_LoadMidi(0x27);
             g->p20 = t;
             data_ov011_02143ca8.h0 = 2;
             if (t == 0) data_ov011_02143ca8.h0 = 0x11;

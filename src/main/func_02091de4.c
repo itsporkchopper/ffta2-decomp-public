@@ -2,7 +2,7 @@
 extern void func_020c00ec(s32);
 extern void func_020d3b2c(s32);
 extern void func_02091da0(s32);
-extern s32 func_020d3afc(void);
+extern s32 EventScript_GetQueueCount(void);
 extern u32 func_02091b30(void);
 extern void func_02091b40(u32);
 extern void SaveData_GetByteVariable(s32);
@@ -24,7 +24,7 @@ s32 func_02091de4(s32 a)
         if (a == 1) func_020c00ec(0);
         func_020d3b2c(2);
         func_02091da0(a - 1);
-        if (func_020d3afc() != 0) r4 = 1; else r4 = 0;
+        if (EventScript_GetQueueCount() != 0) r4 = 1; else r4 = 0;
         goto end;
     }
     func_020d3b2c(4);
@@ -35,7 +35,7 @@ s32 func_02091de4(s32 a)
             func_02091b40(0xffff);
             goto L1;
         }
-        if (func_020d3afc() != 0) return 1;
+        if (EventScript_GetQueueCount() != 0) return 1;
         return r4;
     }
     if (a == 13) return 1;
@@ -51,7 +51,7 @@ L1:
         func_02093e0c(0x60);
         if (func_02093acc(1) == 0) return 0;
         func_02091da0(a);
-        if (func_020d3afc() != 0) r4 = 1; else r4 = 0;
+        if (EventScript_GetQueueCount() != 0) r4 = 1; else r4 = 0;
         if (func_020d3b40() == 2) func_02093e0c(0x61);
     }
 end:

@@ -15,7 +15,7 @@ extern void Scene_SetSubmode(s32);
 extern s32 func_0210dca4(u8 *);
 extern void func_0201e544(s32);
 extern void func_020849c0(void);
-extern void func_02093694(void);
+extern void EventScript_ReloadMessageIndex(void);
 extern void func_02101108(u8 *);
 extern s32 func_02093c6c(s32);
 extern void func_0201ee78(s32);
@@ -60,7 +60,7 @@ void func_021129c8(u8 *o)
         break;
     case 4:
         func_020849c0();
-        func_02093694();
+        EventScript_ReloadMessageIndex();
         func_02101108(o);
         Scene_SetSubmode(0);
         r = 9;

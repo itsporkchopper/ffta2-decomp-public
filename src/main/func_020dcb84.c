@@ -36,8 +36,8 @@ extern void func_020e52fc(void *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void *ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(void *p);
-extern s32 func_02091b04(void);
-extern void func_02020ef0(s32 a, s32 b);
+extern s32 EventAudio_IsStreamActive(void);
+extern void AudioStream_FadeVolumePercent(s32 a, s32 b);
 extern void func_020dca44(void *o);
 extern s32 AudioStream_GetVolumePercent(void);
 extern void func_02020b00(void);
@@ -66,8 +66,8 @@ u32 func_020dcb84(O *o, Msg *m)
         o->fb0 = ResourceLoad_Start(&o->t, 2, o);
         o->a = 0;
         o->b = 0;
-        if (func_02091b04() != 0) {
-            func_02020ef0(0x1e, 0);
+        if (EventAudio_IsStreamActive() != 0) {
+            AudioStream_FadeVolumePercent(0x1e, 0);
             o->a = -1;
         }
         gUiWindows.f30 = o;

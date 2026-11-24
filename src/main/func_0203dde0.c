@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern BOOL func_0203cbb4(void *c, u32 a, u32 b, s32 i, s32 j);
-extern void func_0203d78c(void *c, s32 v);
-extern void func_0203ce04(void *c, u32 a, u32 b, u32 c3, u32 d);
+extern BOOL SpriteResource_HasAnimationLayer(void *c, u32 a, u32 b, s32 i, s32 j);
+extern void SpriteResource_ReleaseAnimation(void *c, s32 v);
+extern void SpriteResource_RequestAnimation(void *c, u32 a, u32 b, u32 c3, u32 d);
 
 typedef struct {
     u8 pad[0x5fa0];
@@ -40,7 +40,7 @@ u32 func_0203dde0(G *g, E *e, u8 x, u16 a, u16 b, u32 c, u32 d)
     i = 0;
     goto l1;
 b1:
-    if (func_0203cbb4(g->fa0, a, b, 0, i)) {
+    if (SpriteResource_HasAnimationLayer(g->fa0, a, b, 0, i)) {
         if (a != *(u16 *)((u8 *)e + i * 0x44u + 0x5c)) {
             all = 0;
         }
@@ -56,7 +56,7 @@ l1:
         j = 0;
         goto i2;
     b2i:
-        if (func_0203cbb4(g->fa0, a, b, i, j)) {
+        if (SpriteResource_HasAnimationLayer(g->fa0, a, b, i, j)) {
             v = e->tab[i][j];
             if (v != -1) {
                 if (v == 0) {
@@ -77,10 +77,10 @@ l1:
         j = 0;
         goto i3;
     b3i:
-        if (func_0203cbb4(g->fa0, a, b, i, j)) {
+        if (SpriteResource_HasAnimationLayer(g->fa0, a, b, i, j)) {
             v = e->tab[i][j];
             if (v != -1) {
-                func_0203d78c(g->fa0, v);
+                SpriteResource_ReleaseAnimation(g->fa0, v);
             }
             e->tab[i][j] = 0;
         }
@@ -96,7 +96,7 @@ l1:
     b4:
         v = e->tab[i][x];
         if (v != -1) {
-            func_0203d78c(g->fa0, v);
+            SpriteResource_ReleaseAnimation(g->fa0, v);
         }
         e->tab[i][x] = 0;
         i++;
@@ -108,7 +108,7 @@ l1:
         i = 0;
         goto o5;
     b5:
-        if (func_0203cbb4(g->fa0, a, b, 0, i)) {
+        if (SpriteResource_HasAnimationLayer(g->fa0, a, b, 0, i)) {
             s = (u8 *)e + i * 0x44u;
             *(u16 *)(s + 0x58) = 0xffff;
             s[0x5a] = 0xff;
@@ -139,6 +139,6 @@ l1:
     if (e->f140 < (s32)all) {
         e->f140 = (u8)all;
     }
-    func_0203ce04(g->fa0, a, b, c, d);
+    SpriteResource_RequestAnimation(g->fa0, a, b, c, d);
     return 1;
 }

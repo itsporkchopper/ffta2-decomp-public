@@ -11,7 +11,7 @@ extern u32 func_02054034(void *a, void *b);
 extern s32 Obj_GetStateById(u32 a);
 extern void Obj_GetChoiceIndexById(u32 a);
 extern void func_02099e94(void);
-extern void func_020991a8(S *s);
+extern void EventScript_FinalizeTaskContext(S *s);
 void func_02099f1c(S *s)
 {
     O *o = s->o;
@@ -43,7 +43,7 @@ void func_02099f1c(S *s)
         break;
     case 4:
         func_02099e94();
-        func_020991a8(s);
+        EventScript_FinalizeTaskContext(s);
         break;
     }
 }

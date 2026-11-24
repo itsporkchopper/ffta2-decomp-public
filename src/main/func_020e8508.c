@@ -6,7 +6,7 @@ extern void TransferQueue_Push(s32 a, s32 b, s32 c, u32 d);
 extern void *Mem_AllocByCategory(u32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 a, u32 b);
 extern void DC_FlushRange(void *p, u32 a);
-extern void func_02005820(void *p, s32 a, u32 b);
+extern void GX_LoadBG3Scr(void *p, s32 a, u32 b);
 extern void Mem_FreeAny(void *p);
 extern void func_020e858c(void *o);
 
@@ -20,7 +20,7 @@ void func_020e8508(O *o)
             h = Mem_AllocByCategory(o->f1c, 2);
             MI_CpuFill8(h, 0, o->f1c);
             DC_FlushRange(h, o->f1c);
-            func_02005820(h, 0, o->f1c);
+            GX_LoadBG3Scr(h, 0, o->f1c);
             Mem_FreeAny(h);
         }
     }

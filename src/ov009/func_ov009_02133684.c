@@ -50,7 +50,7 @@ extern void func_020a4768(void *p);
 extern u32 func_020a477c(void *p);
 extern u32 UiLayout_Load(void *p, s32 a);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void *func_02098ea4(s32 a);
+extern void *EventAudio_LoadMidi(s32 a);
 extern s32 func_02042268(void *a);
 extern void func_020e0f28(void);
 extern void *UiObj_Create(s32 a, s32 b, void *f, s32 c);
@@ -112,7 +112,7 @@ u32 func_ov009_02133684(C *c)
         if (UiResource_AreLoadsComplete()) break;
         c->cb(one);
     }
-    gSaveMenu->w30 = func_02098ea4(0x2c);
+    gSaveMenu->w30 = EventAudio_LoadMidi(0x2c);
     one = 1;
     for (;;) {
         if (func_02042268(gSaveMenu->w30)) break;

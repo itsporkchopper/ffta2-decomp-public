@@ -12,7 +12,7 @@ extern void func_02024f18(void);
 extern BOOL func_0209c640(void);
 extern s32 func_0206fa20(void);
 extern s32 func_02025044(void);
-extern void func_020991a8(R *r);
+extern void EventScript_FinalizeTaskContext(R *r);
 extern void Task_Kill(R *r);
 void func_0209c73c(R *r)
 {
@@ -56,7 +56,7 @@ void func_0209c73c(R *r)
     case 4:
         break;
     case 5:
-        func_020991a8(r);
+        EventScript_FinalizeTaskContext(r);
         Task_Kill(r);
         data_0212eff8.f4 = 0;
         return;

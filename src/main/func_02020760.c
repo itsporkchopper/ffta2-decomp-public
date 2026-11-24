@@ -6,7 +6,7 @@ extern s8 data_021277e5;
 
 extern void func_02020288(s32 a);
 extern void func_02020fac(void);
-extern void func_02020d9c(void);
+extern void AudioStream_UpdateVolumeFade(void);
 extern void func_0201e204(void);
 
 void func_02020760(void)
@@ -21,7 +21,7 @@ void func_02020760(void)
                 func_02020fac();
             }
         }
-        func_02020d9c();
+        AudioStream_UpdateVolumeFade();
         func_0201e204();
     }
 }

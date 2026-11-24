@@ -14,7 +14,7 @@ extern void func_020a2a64(s32 a);
 extern s32 func_020885bc(void);
 extern void func_02026454(void);
 extern void func_02088ebc(s32 a);
-extern u32 func_02098ea4(s32 a);
+extern u32 EventAudio_LoadMidi(s32 a);
 extern s32 func_02042268(u32 a);
 extern void StaffRoll_CreateWindow(void);
 extern s32 StaffRoll_IsWindowDone(void);
@@ -47,7 +47,7 @@ void StaffRoll_StateStep(Self *self)
         if (func_020885bc() == 0) return;
         func_02026454();
         func_02088ebc(0);
-        g->a = (O *)func_02098ea4(0x11);
+        g->a = (O *)EventAudio_LoadMidi(0x11);
         self->state = 5;
         break;
     case 5:

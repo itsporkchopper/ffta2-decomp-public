@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x2000]; u8 pad2[0x5a4]; u32 f5a4; } W;
 
 extern BOOL func_02040040(u32);
 extern N *List_Remove(N *, N *);
-extern void func_0203e398(u32, u32);
+extern void SpriteAnim_Release(u32, u32);
 
 N *func_02057e7c(W *w, O *o)
 {
@@ -59,7 +59,7 @@ N *func_02057e7c(W *w, O *o)
         }
     }
     if (r == 0) return 0;
-    func_0203e398(w->f5a4, r->p10);
+    SpriteAnim_Release(w->f5a4, r->p10);
     r->p10 = 0;
     r->pc = 0;
     return r;

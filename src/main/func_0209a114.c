@@ -23,7 +23,7 @@ extern void Obj_RequestOpenById();
 extern s32 Obj_GetStateById(u32 a);
 extern void Obj_GetChoiceIndexById(u32 a);
 extern void Obj_DestroyById(void *p);
-extern void func_020991a8(S *s);
+extern void EventScript_FinalizeTaskContext(S *s);
 void func_0209a114(S *s)
 {
     O *o = s->o;
@@ -86,7 +86,7 @@ void func_0209a114(S *s)
             UiTexture_FindByName(data_0211cec0);
             UiTexture_Release();
         }
-        func_020991a8(s);
+        EventScript_FinalizeTaskContext(s);
         break;
     }
 }

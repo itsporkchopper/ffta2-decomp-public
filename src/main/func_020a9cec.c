@@ -16,7 +16,7 @@ extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_021025a8(void *, s32, s32);
 extern s32 func_020a2148(s32, s32);
 extern void DC_FlushRange(void *, s32);
-extern void func_02005a00(void *, s32, s32);
+extern void GXS_LoadBG1Char(void *, s32, s32);
 extern void Mem_FreeThunk(void *);
 extern void func_02101d4c(void *);
 extern s32 func_021026a4(void *);
@@ -51,7 +51,7 @@ s32 func_020a9cec(void)
         if (data_02130e10.f1c == -1) {
             data_02130e10.f1c = func_020a2148(1, 0x14);
             DC_FlushRange(data_02130e10.f18 + 0x2000, 0x280);
-            func_02005a00(data_02130e10.f18 + 0x2000, data_02130e10.f1c << 5, 0x280);
+            GXS_LoadBG1Char(data_02130e10.f18 + 0x2000, data_02130e10.f1c << 5, 0x280);
             Mem_FreeThunk(data_02130e10.f18);
             data_02130e10.f18 = 0;
         }

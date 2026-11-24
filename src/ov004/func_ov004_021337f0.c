@@ -4,7 +4,7 @@ struct Node { Node *next; u32 pad4; u32 used; u32 pad; u8 *obj; };
 typedef struct { u8 pad0[8]; s32 used; u8 pad1[0x90 - 12]; Node *l90; Node *l94; } Elem;
 extern u8 *data_ov004_0213e0c0;
 extern Node *List_Remove(Node *l, void *k);
-extern void func_0203e398(u8 *a, u8 *o);
+extern void SpriteAnim_Release(u8 *a, u8 *o);
 void func_ov004_021337f0(Elem *e) {
     Node *n;
     Node *next;
@@ -23,7 +23,7 @@ c1:
     n = e->l94;
     goto c2;
 b2:
-    func_0203e398(data_ov004_0213e0c0 + 0x1ec + 0x3c00, n->obj);
+    SpriteAnim_Release(data_ov004_0213e0c0 + 0x1ec + 0x3c00, n->obj);
     n = e->l94 = List_Remove(e->l94, n);
 c2:
     if (n != 0) goto b2;

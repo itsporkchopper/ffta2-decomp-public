@@ -4,10 +4,10 @@ typedef struct { u8 pad[0x144]; u32 f144; } I;
 typedef struct { u8 pad[0x10]; I *p10; } N;
 typedef struct { u8 pad[0x74]; N *f74; u8 pad2[0x60]; u16 fda; } O;
 
-extern u32 func_0203ebf4(I *);
+extern u32 SpriteAnim_IsLooping(I *);
 
 u32 func_020591ac(O *o)
 {
     if (o->f74 == 0) return 0;
-    return func_0203ebf4(o->f74->p10);
+    return SpriteAnim_IsLooping(o->f74->p10);
 }

@@ -38,12 +38,12 @@ extern struct { u32 value; } data_02131cc4;
 extern struct { u32 value; } data_02131cd8;
 
 extern u8 *func_020e89a0(void);
-extern s32 func_0209179c(s32);
+extern s32 EventAudio_GetPlayer(s32);
 extern void SndPlayer_FadeVolume(s32, s32, s32);
-extern s32 func_02098f2c(s32);
-extern void func_02098edc(s32);
-extern s32 func_02098ea4(s32);
-extern void func_0209178c(s32, s32);
+extern s32 EventAudio_StopPlayer(s32);
+extern void EventAudio_UnloadPlayer(s32);
+extern s32 EventAudio_LoadMidi(s32);
+extern void EventAudio_SetPlayer(s32, s32);
 extern s32 func_02042268(s32);
 extern void Text_SetPrimaryArgument(u32);
 extern void func_020bd2fc(u32);
@@ -81,19 +81,19 @@ c1:
     if (i < 10) goto b1;
 out1:
     if (found) {
-        s32 r = func_0209179c(0);
+        s32 r = EventAudio_GetPlayer(0);
         if (r != 0) {
             SndPlayer_FadeVolume(r, 0x1e, 0);
             a->cb(0x1e);
 w1:
-            if (func_02098f2c(0) == 0) {
+            if (EventAudio_StopPlayer(0) == 0) {
                 a->cb(1);
                 goto w1;
             }
         }
-        func_02098edc(0);
-        h = func_02098ea4(0x2f);
-        func_0209178c(0, h);
+        EventAudio_UnloadPlayer(0);
+        h = EventAudio_LoadMidi(0x2f);
+        EventAudio_SetPlayer(0, h);
 w2:
         if (func_02042268(h) == 0) {
             a->cb(1);
@@ -196,19 +196,19 @@ c2:
     if (i < 10) goto b2;
     if (found == 0) return;
     {
-        s32 r = func_0209179c(0);
+        s32 r = EventAudio_GetPlayer(0);
         if (r != 0) {
             SndPlayer_FadeVolume(r, 0x1e, 0);
             a->cb(0x1e);
 w3:
-            if (func_02098f2c(0) == 0) {
+            if (EventAudio_StopPlayer(0) == 0) {
                 a->cb(1);
                 goto w3;
             }
         }
-        func_02098edc(0);
-        h = func_02098ea4(0x29);
-        func_0209178c(0, h);
+        EventAudio_UnloadPlayer(0);
+        h = EventAudio_LoadMidi(0x29);
+        EventAudio_SetPlayer(0, h);
 w4:
         if (func_02042268(h) == 0) {
             a->cb(1);
