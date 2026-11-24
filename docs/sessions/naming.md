@@ -1,34 +1,29 @@
 # Naming campaign
 
-Goal: meaningful names for all functions/globals/parameters/locals/fields.
+Goal: meaningful names for all functions, globals, parameters, locals and fields.
 No push authorized or performed. Branch: agent/naming.
-Main 3ad971ca contains five successful naming landings.
-ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001 remains invariant.
+Main 9b6377e1 contains six successful naming landings.
+Original ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-Landed: 720 symbol renames and 570 scoped bindings; all selftests,
-independent reviews and full ROM gates pass. Cleared stale asm_ref each time.
+Landing 7 is committed and ready for its full ROM gate:
+- 217 symbols: sound 60, SDK state 56, SDK functions 60, game state 41.
+- 263 scoped sound bindings; all 25 reviewed owners MATCH.
+- Both Python 3.9 selftests and independent naming/tool reviews PASS.
+- Preflight fix add7f890 prevents filename/object collisions before writes.
+- Namespace records 360940bf; source/config ec811a18.
+- Interrupted extra101 was fully recovered, then corrected and reapplied.
+- OS_UnlockCartridgeAlias preserves the distinct SDK tail alias whose exact
+  upstream spelling OS_UnLockCartridge collides with OS_UnlockCartridge.
+- Original failed manifests and complete recovery proofs remain in build.
 
-Landing 6 is committed and ready for its gate:
-- 180 symbols: render60, VM/event02 60, SDK03 60.
-- 230 scoped bindings across25 render files; all25 functions MATCH.
-- Both Python3.9 selftests PASS; independent review6 PASS.
-- Sidecar SpriteAnim_ReleaseLayer.c.key received exact namespace updates.
-- Evidence corrected: callers fill4 equal colors; sink emits1 COLOR perquad.
-- Commits4b337232 tools and56fdee16 source/config.
-- Current tree:900 symbol renames,800 scoped;1207 non-placeholder symbols.
-- Anonymous remaining:6609 functions,1423 data,702 BSS,4 labels.
-- Persistent verified TSV has958 decisions,900 accepted;58 unsupported
-  decisions retain concrete leads. Original458 proposals all reviewed.
+Current tree: 1117 campaign symbol names and 1063 scoped bindings.
+1424 named symbols; anonymous: 6505 functions,1421 data,591 BSS,4 labels.
+Durable ledger:1175 decisions,1117 accepted,58 unsupported with leads.
 
-Ready but NOT APPLIED:
-- sound_extra_01:60 names (44 functions,16 globals), RIFF/IMA/resource proof.
-- sdk_state_01:56 BSS names, exact grouped extent and interior-alias proof.
-  Important: thread-info/idle/launcher/stack group and arena boundary aliases;
-  FS archive state includes currentDir, not merely list head.
-
-Artifacts: build/research/names/naming-pass1/ contains all inputs,outputs,
-patches,hashes,audits,reviews,evidence and unresolved leads.
-Tracked evidence: docs/research/names/verified-2026-11-23.tsv and companions.
-Next: gate landing6; prepare sound scoped patch before sound globals;
-review/apply SDK state names plus sound, and continue beyond these batches.
-Keep types/layout/order/controlflow unchanged. Other sessions remain paused.
+Artifacts: build/research/names/naming-pass1 contains manifests, patches,
+hashes, independent AST reviews, recovery scripts and byte/path proofs.
+Final manifest: landing7_final_verified.tsv; original landing7_verified.tsv
+is the frozen failed input. Review: landing7_review.md.
+Next: gated landing WITHOUT push; clear stale build/asm_ref; continue naming.
+Sound pass02 and SDK pass05 investigations are active (read-only).
+Keep types, layout, order and control flow. Other sessions remain paused.
