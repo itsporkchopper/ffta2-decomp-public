@@ -1,7 +1,7 @@
 # ffta2-decomp
 
 Matching decompilation of Final Fantasy Tactics A2 (Nintendo DS, USA). The
-goal is C source under `src/` that rebuilds a ROM byte-identical to the
+goal is C and assembly under `src/` that rebuild a ROM byte-identical to the
 original (SHA-1 `7ec7646c527be6af87e3c7ab0ed454f952842001`).
 
 Read `docs/HANDOFF.md` first (current state and round), then run
@@ -11,15 +11,16 @@ branches, the batch queue, processes.
 ## Layout
 
 - `src/<module>/<func>.c`: one function per file (`main`, `itcm`,
-  `ov000`-`ov015`; Thumb functions use `.thumb.c`). Unregistered drafts of
-  unmatched functions live here too.
+  `ov000`-`ov015`; Thumb C uses `.thumb.c`, assembly `.s`). Unregistered
+  drafts live here too.
 - `config/usa/arm9/`: dsd config. `symbols.txt` and `relocs.txt` describe
   the ROM; `delinks.txt` lists registered sources.
 - `include/types.h`: shared types (u8/u16/u32/s8/s16/s32/BOOL/fx32).
 - `tools/`: each tool's docstring says what it does and how to call it.
   Matching: `match.py` (check/score/add plus brief, lines, regs, args,
   diff, siblings), `search.py` (variant search; shared history in
-  `searchhist.py`), `permute.py`, `ghidra_export.py` (pseudocode in
+  `searchhist.py`), `asmsrc.py` (assembly gen/check/add/show), `permute.py`,
+  `ghidra_export.py` (pseudocode in
   `build/ghidra/c/`). Causes: `sweep.py`, `spill.py`, `blockmodel.py`,
   `alias.py`, `renumber.py`. Coordination: `claim.py` (batch queue),
   `status.py`, `msg.py` (messages), `board.py` (confirmed fixes),
@@ -46,14 +47,14 @@ builds. Needs python3, ninja, arm-none-eabi binutils, git, curl.
 ## Matching one function
 
 ```
-python3 tools/match.py brief FUNC     # start here: score, diff kind, guide sections, attempts, board posts, calls, siblings
+python3 tools/match.py brief FUNC     # start here: score, history, calls, guide
 python3 tools/match.py asm FUNC       # ROM disassembly
-python3 tools/match.py args FUNC      # per call: registers the ROM sets vs what the callee reads and we pass
-python3 tools/match.py diff FUNC      # kind of difference left: size, pool, registers, slots, schedule, mixed
-python3 tools/match.py lines FUNC     # source lines whose code differs; aim edits and search.py --focus there
-python3 tools/match.py regs FUNC      # variables in a different register than the ROM uses
-python3 tools/xray.py FUNC            # why each value got its register (the compiler's allocator), what-ifs
-python3 tools/match.py align FUNC     # instructions only one side has (registers ignored): size gaps
+python3 tools/match.py args FUNC      # ROM/callee/source argument registers
+python3 tools/match.py diff FUNC      # size, pool, registers, slots, schedule
+python3 tools/match.py lines FUNC     # differing source lines; search --focus
+python3 tools/match.py regs FUNC      # differing variable registers
+python3 tools/xray.py FUNC            # allocator decisions and what-ifs
+python3 tools/match.py align FUNC     # instruction gaps, ignoring registers
 python3 tools/match.py siblings FUNC  # matched functions with similar callees, shape
 python3 tools/match.py check FUNC     # compile, diff against the ROM
 python3 tools/match.py score FUNC [variant.c]   # one number; 0 = match
@@ -89,7 +90,10 @@ pattern; they are too long to read whole.
   `permute.py` all honour it, and `blobs/` has those compilers. Add an
   entry only for a function that matches under that version and not under
   sp1p5 (check with `MWCC=2.0/sp1p2 python3 tools/match.py check FUNC`).
-- Skip functions listed in `tools/asm_functions.txt`.
+- Do not decompile `tools/asm_functions.txt` functions as C. Use
+  `python3 tools/asmsrc.py gen FUNC`, then `check FUNC` and `add FUNC`;
+  `--all` handles the list. Names and relocations come from config.
+  Generation preserves handwritten `.s` without `--force`.
 - Commit messages are terse conventional plain English (`src:`, `tools:`,
   `docs:`, `config:`). Commit `tools/` and `docs/` changes separately from
   `src/` matches. No co-author or attribution lines.
