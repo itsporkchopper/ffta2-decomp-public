@@ -9,7 +9,7 @@ extern u8 *data_ov010_021357a0;
 
 extern void func_020b26d8(u32 a);
 extern s32 func_020b204c(u32 a);
-extern void func_0201dcb8(u32 a);
+extern void Task_Kill(u32 a);
 extern void func_02101f00(void *a, s32 b);
 extern void func_0210221c(void *a, s32 b, s32 c);
 extern void func_021025a8(void *a, s32 b, s32 c);
@@ -21,7 +21,7 @@ extern void func_020a3cb8(void);
 extern void func_020b1950(void);
 extern void func_02042534(u32 a, s32 b, s32 c);
 extern void func_020423a0(u32 a);
-extern void func_0201f188(void *a);
+extern void Mem_Free(void *a);
 extern void func_020a152c(void);
 
 #define Q (data_ov010_021357a0)
@@ -45,7 +45,7 @@ void func_ov010_02134704(u8 *self)
     i = 0;
     goto cond;
 body:
-    func_0201dcb8(((u32 *)Q)[i]);
+    Task_Kill(((u32 *)Q)[i]);
     i++;
 cond:
     if (i < 6) goto body;
@@ -63,6 +63,6 @@ cond:
     func_02042534(W32(0x10c), 2, 0);
     ((Self *)self)->cb(2);
     func_020423a0(W32(0x10c));
-    func_0201f188(Q);
+    Mem_Free(Q);
     func_020a152c();
 }

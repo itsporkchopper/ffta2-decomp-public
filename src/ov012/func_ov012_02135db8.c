@@ -11,16 +11,16 @@ typedef struct O {
     u32 wb8;
 } O;
 
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
 extern s32 func_020b2800(u32, s32 *);
 extern void func_020a2ae8(u32);
 
 void func_ov012_02135db8(O *o, s32 x)
 {
     s32 m[3];
-    u32 a = func_0201ead8();
-    u32 b = func_0201eae8();
+    u32 a = Pad_GetPressed();
+    u32 b = Pad_GetRepeat();
     s32 sel = -1;
     if (o->f0) return;
     if (x != -1) {

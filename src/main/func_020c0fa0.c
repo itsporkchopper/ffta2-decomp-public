@@ -12,7 +12,7 @@ extern s32 func_02062228(u32 a, u32 b);
 extern s32 func_02063414(u32 a, u32 b);
 extern u32 func_020b5424(u32 a, u32 b);
 extern s32 func_020475bc(s32 a, s32 b);
-extern void func_02047564(s32 t, s8 *x, s8 *y);
+extern void Dir_GetDelta(s32 t, s8 *x, s8 *y);
 extern s32 abs(s32 v);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -66,8 +66,8 @@ body:
                 if (tt == m) {
                     k = 3;
                 } else {
-                    func_02047564(tt, &dx, &dy);
-                    func_02047564(m, &vx, &vy);
+                    Dir_GetDelta(tt, &dx, &dy);
+                    Dir_GetDelta(m, &vx, &vy);
                     if (!(dx == vx && dy == vy)) k = 2;
                 }
             }

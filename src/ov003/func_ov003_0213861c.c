@@ -20,7 +20,7 @@ extern void func_ov003_02138524(void);
 extern void func_ov003_0213366c(s32);
 extern s32 func_020cad30(s32);
 extern O *func_020b1888(void *, s32);
-extern void *func_020850f8(u32, s32, void *);
+extern void *Msg_GetString(u32, s32, void *);
 extern void func_020b02dc(O *, void *, s32);
 extern O *func_0204b328(void *);
 
@@ -56,7 +56,7 @@ void func_ov003_0213861c(void)
         a = func_020b1888(g->f168 + 0x24, 4);
         b = func_020b1888(gWorldMap->f168 + 0x24, 5);
         c = func_020b1888(gWorldMap->f168 + 0x24, 6);
-        r7 = func_020850f8((u16)v, 0, &sp0);
+        r7 = Msg_GetString((u16)v, 0, &sp0);
         func_020b02dc(a, r7, sp0);
         a->b22 = 1;
         a = func_0204b328(r7);

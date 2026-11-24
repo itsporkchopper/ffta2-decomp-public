@@ -17,8 +17,8 @@ extern u32 G2S_GetBG0ScrPtr(void);
 extern u32 G2S_GetBG3ScrPtr(void);
 extern void MI_CpuCopy8(u32, u32, s32);
 extern void MI_CpuFill8(u32, s32, s32);
-extern u32 func_02086094(s32, s32);
-extern void func_0208610c(u32);
+extern u32 Mem_AllocSigned(s32, s32);
+extern void Mem_FreeThunk(u32);
 extern void func_020ae3f8(void);
 extern s32 func_020ae470(u32, u32);
 extern s32 func_020ae860(void);
@@ -48,16 +48,16 @@ c1:
     MI_CpuCopy8(t, G2S_GetBG3CharPtr(), 0x4000);
     t = G2S_GetBG0ScrPtr();
     MI_CpuCopy8(t, G2S_GetBG3ScrPtr(), 0x40);
-    a5 = func_02086094(5, 0x280);
-    a6 = func_02086094(5, 0x20);
+    a5 = Mem_AllocSigned(5, 0x280);
+    a6 = Mem_AllocSigned(5, 0x20);
 top:
     func_020ae3f8();
     if (func_020ae470(a5, a6) == 0) {
         cb->f(1);
         goto top;
     }
-    func_0208610c(a5);
-    func_0208610c(a6);
+    Mem_FreeThunk(a5);
+    Mem_FreeThunk(a6);
     *(vu32 *)0x04001000 = (*(vu32 *)0x04001000 & ~0xe000) | (1 << 13);
     *(vu16 *)0x04001040 = 0xff;
     *(vu16 *)0x04001044 = 0x1e;

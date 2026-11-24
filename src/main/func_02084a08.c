@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 typedef struct { u32 f0, f4, f8, fc, f10, f14, f18, f1c; } E;
-extern E data_0212e4e8[];
+extern E gMsgGroups[];
 extern s32 func_02020000();
 extern void func_0201ffe8();
 s32 func_02084a08(void)
@@ -11,7 +11,7 @@ s32 func_02084a08(void)
     goto cond;
 body:
     {
-        E *e = &data_0212e4e8[i];
+        E *e = &gMsgGroups[i];
         if (e->f8 != 0) {
             if (func_02020000(e->f8) != 0) {
                 func_0201ffe8(e->f8);

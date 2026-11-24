@@ -3,12 +3,12 @@
 typedef struct { s16 h0; u8 p2[0x16]; s32 f18; s32 f : 1; } M;
 extern s16 data_02114774[];
 extern s32 func_0201ecf0(void *);
-extern void func_0201ec58(void *);
+extern void LineStepper_Step(void *);
 extern void func_0208fc00(s32);
 BOOL func_0208c608(M *m)
 {
     if (func_0201ecf0(m) != 0) return 1;
-    func_0201ec58(m);
+    LineStepper_Step(m);
     if (m->f != 0) {
         func_0208fc00(m->h0);
     } else {

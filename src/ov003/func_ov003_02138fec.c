@@ -100,11 +100,11 @@ extern void sprintf(void *buf, const char *fmt, ...);
 extern void func_ov003_02134a30(void);
 extern s32 func_0201fe38(const char *name);
 extern s32 func_0201fea0(s32 h);
-extern void *func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void func_0201ff60(s32 h, void *dst, s32 n);
 extern void func_0201ff84(s32 h, void *dst, s32 off, s32 n);
 extern void func_0201ffe8(s32 h);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 extern s32 func_02020014(void);
 extern s32 func_020d0c50(u16 a);
 extern s32 func_020d0bf8(u16 a);
@@ -130,7 +130,7 @@ static inline void *alloc(s32 sz)
     if (a < 0) {
         a = -a;
     }
-    return func_0201f134(6, a, 3, ge);
+    return Mem_AllocFromHeap(6, a, 3, ge);
 }
 
 static inline void *alloc2(s32 sz)
@@ -138,7 +138,7 @@ static inline void *alloc2(s32 sz)
     s32 ge;
     s32 a = sz;
     ge = sz < 0 ? 0 : (a = sz, 1);
-    return func_0201f134(6, a >= 0 ? a : -a, 3, ge);
+    return Mem_AllocFromHeap(6, a >= 0 ? a : -a, 3, ge);
 }
 
 void func_ov003_02138fec(CB *cb)
@@ -181,7 +181,7 @@ void func_ov003_02138fec(CB *cb)
     end = p[2];
     h3 = func_0201fe38(data_ov003_0213f064);
     v = (end - start + 1) * 0x810;
-    GP(void *, 0x8370) = func_0201f134(6, 0x600, 3, 1);
+    GP(void *, 0x8370) = Mem_AllocFromHeap(6, 0x600, 3, 1);
     GP(void *, 0xe0) = alloc2(v);
     func_0201ff84(h3, GP(void *, 0xe0), start * 0x810, v);
     file_wait:
@@ -211,7 +211,7 @@ void func_ov003_02138fec(CB *cb)
     GP(u32, 0x114) = 0x3f000000;
     GP(s32, 0x8378) = 0;
     GP(void *, 0x8368) = res;
-    func_0201f188(img);
+    Mem_Free(img);
     k = 0;
     o = func_ov003_02137158();
     GP(Obj *, 0x1c4) = o;
@@ -385,5 +385,5 @@ depth_body: {
     k++;
 depth_test:
     if (k < n) goto depth_body;
-    func_0201f188(arr);
+    Mem_Free(arr);
 }

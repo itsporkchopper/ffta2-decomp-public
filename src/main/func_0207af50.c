@@ -86,8 +86,8 @@ extern void func_020cb068(u32);
 extern u8 *func_0207b898(void *);
 extern Ek *func_0207b8dc(void *, s32, s32);
 extern s32 abs(s32);
-extern void *func_020427b8(u32);
-extern u32 func_020415a0(u32, void *);
+extern void *Mem_AllocHeap5Tail(u32);
+extern u32 List_Append(u32, void *);
 extern void func_020bd2fc(u32);
 extern s32 func_020ec1ac(void *, s32);
 
@@ -285,11 +285,11 @@ body:
             if (v < -999) v = -999;
             else if (v > 999) v = 999;
             k->s6e = v;
-            z = func_020427b8(0x20);
+            z = Mem_AllocHeap5Tail(0x20);
             MI_CpuFill8(z, 0, 0x20);
             z->s10 = k->s6e;
             z->b1c = 1;
-            *(u32 *)(a + 0x18) = func_020415a0(*(u32 *)(a + 0x18), z);
+            *(u32 *)(a + 0x18) = List_Append(*(u32 *)(a + 0x18), z);
             func_020bd2fc((u16)z->s10);
             break;
         }

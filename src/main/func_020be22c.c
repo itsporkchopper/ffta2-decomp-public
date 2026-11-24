@@ -2,7 +2,7 @@
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
-extern u32 func_020850f8(u32 a, s32 b, s32 c);
+extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern u32 func_020b7818(u32 a, s32 b, u8 *c, s32 d);
 extern u32 func_020b77a4(u32 a, s32 b);
 typedef struct {
@@ -43,7 +43,7 @@ s32 func_020be22c(S *self, A *a, u8 *b)
     goto cond;
 body:
     {
-        *(u32 *)(b + i * 4 + 4) = func_020850f8((u16)(*(u16 *)((u8 *)self + j * 2 + 0x500 + 0xc4) + 0x2f8 + 0x2800), 0, 0);
+        *(u32 *)(b + i * 4 + 4) = Msg_GetString((u16)(*(u16 *)((u8 *)self + j * 2 + 0x500 + 0xc4) + 0x2f8 + 0x2800), 0, 0);
         *(u16 *)(b + i * 2 + 0x408) = j + 0xa;
         r = func_020b77a4(self->f7c, *(u16 *)((u8 *)self + j * 2 + 0x500 + 0xc4));
         ((Bit *)(b + 0x10c + 0x400))->pad = 1;
@@ -54,7 +54,7 @@ body:
 cond:
     if (j < self->lo) goto body;
     a->f0 = 2;
-    a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+    a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
     a->f20 = 0;
     a->f1a = i > 5 ? 5 : i;
     return i;

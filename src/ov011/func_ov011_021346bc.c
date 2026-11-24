@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 func_0208ac10(void);
-extern void *func_0201f134(s32, s32, s32, s32);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 
 s32 func_ov011_021346bc(u8 *self, s32 n) {
@@ -10,7 +10,7 @@ s32 func_ov011_021346bc(u8 *self, s32 n) {
         if (func_0208ac10() == 7) {
             t = 5;
         }
-        *(void **)(self + 0x218) = func_0201f134(t, n >= 0 ? n : -n, 2, 0);
+        *(void **)(self + 0x218) = Mem_AllocFromHeap(t, n >= 0 ? n : -n, 2, 0);
     }
     MI_CpuFill8(*(void **)(self + 0x218), 0, n);
     return 0;

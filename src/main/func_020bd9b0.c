@@ -4,11 +4,11 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e06e4(s32 a, void *b);
 extern void func_020e086c(s32 v);
 extern s32 func_02084a98(s32 a);
-extern void func_02084af8(s32 a, s32 b, s32 c);
+extern void Msg_LoadGroup(s32 a, s32 b, s32 c);
 extern u32 func_020b6140(u32 a, s32 b);
-extern u32 func_020850f8(u32 a, s32 b, s32 c);
+extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern s32 func_020d0bf8(s32 a);
-extern void func_0208a6a4(u8 *p, s32 i, s32 v);
+extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern u32 func_020b4e18(u32 a, s32 b);
 extern s32 func_020b6f4c(u32 a, void *w);
 extern void func_020bd444(void *self, s32 i);
@@ -59,25 +59,25 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
     w.b1 = 3;
     if (func_02084a98(0x2f) == 0) {
         self->f7d4[0] = 0x2f;
-        func_02084af8(5, 0x2f, 1);
+        Msg_LoadGroup(5, 0x2f, 1);
     }
     if (func_02084a98(0x1e) == 0) {
         self->f7d4[1] = 0x1e;
-        func_02084af8(5, 0x1e, 1);
+        Msg_LoadGroup(5, 0x1e, 1);
     }
     if (func_02084a98(0x1f) == 0) {
         self->f7d4[2] = 0x1f;
-        func_02084af8(5, 0x1f, 1);
+        Msg_LoadGroup(5, 0x1f, 1);
     }
     if (func_020b6140(self->f7c, 0x8f) == 0) {
-        *(u32 *)(b + 4) = func_020850f8(0xed7, 0, 0);
+        *(u32 *)(b + 4) = Msg_GetString(0xed7, 0, 0);
         *(u16 *)(b + 0x408) = 5;
-        if (func_020d0bf8(0x33) != 0) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, 0, 1);
+        if (func_020d0bf8(0x33) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, 0, 1);
         n++;
     }
     v = func_020b4e18(self->f7c, 0xa) & 0xff;
     if (v != 0) {
-        *(u32 *)(b + n * 4 + 4) = func_020850f8((u16)(v + 0x7d0), 0, 0);
+        *(u32 *)(b + n * 4 + 4) = Msg_GetString((u16)(v + 0x7d0), 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 6;
         w.b0 = v;
         if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
@@ -85,7 +85,7 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
     }
     v = func_020b4e18(self->f7c, 0xb) & 0xff;
     if (v != 0) {
-        *(u32 *)(b + n * 4 + 4) = func_020850f8((u16)(v + 0x7d0), 0, 0);
+        *(u32 *)(b + n * 4 + 4) = Msg_GetString((u16)(v + 0x7d0), 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 7;
         w.b0 = v;
         if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
@@ -93,20 +93,20 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
         n++;
     }
     if (func_020bc1e8(self->f7c) != 0) {
-        *(u32 *)(b + n * 4 + 4) = func_020850f8(0x826, 0, 0);
+        *(u32 *)(b + n * 4 + 4) = Msg_GetString(0x826, 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 8;
         w.b0 = 0x56;
         if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
         n++;
     }
     if (nz(func_020bc250(self->f7c))) {
-        *(u32 *)(b + n * 4 + 4) = func_020850f8(0x828, 0, 0);
+        *(u32 *)(b + n * 4 + 4) = Msg_GetString(0x828, 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 9;
         if (func_020bc2f8(self->f7c) == 0) func_020bd444(self, n);
         if (func_020b5980(self->f7c, 0x21) != 0) func_020bd444(self, n);
         n++;
     }
-    a->f34 = func_020850f8(0x2336, 0, 0);
+    a->f34 = Msg_GetString(0x2336, 0, 0);
     a->f0 = 2;
     a->f20 = 0;
     a->f1a = n;

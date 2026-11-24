@@ -33,7 +33,7 @@ typedef struct {
 extern u8 *func_ov011_021345dc(Self *);
 extern void func_ov011_02134638(Self *);
 extern u8 *func_020b1888(void *, s32);
-extern void *func_020850f8(u16, s32, s32);
+extern void *Msg_GetString(u16, s32, s32);
 extern void func_020b02dc(void *, void *, s32);
 extern void func_02112360(void);
 extern void func_020a2b54(s32);
@@ -49,7 +49,7 @@ s32 func_ov011_0213b65c(Self *self, Msg *msg) {
     }
     func_ov011_021345dc(self)[0xf] = it->id;
     p = func_020b1888(self->x24, 0x10);
-    func_020b02dc(p, func_020850f8(it->id + 0x7d0, 0, 0), 0);
+    func_020b02dc(p, Msg_GetString(it->id + 0x7d0, 0, 0), 0);
     func_02112360();
     func_020a2b54(0);
     func_ov011_02134638(self);

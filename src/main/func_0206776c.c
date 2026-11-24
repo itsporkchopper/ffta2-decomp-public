@@ -32,7 +32,7 @@ extern s32 func_02098118(s32);
 extern void func_02097f74(s32, u8 *, u8 *);
 extern s32 func_020984d8(s32 a);
 extern void func_020984a8(void *a);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 extern u32 func_02067370(u8 *o, u32 c, u32 r6, u32 r4);
 extern void func_020675f0(s32);
 extern void func_020672fc(s32 a);
@@ -42,7 +42,7 @@ extern void func_0206d6d8(void);
 extern s32 func_020c37a8(u32 a);
 extern void func_02067668(u32 p);
 extern void func_020c0154(s32 unused, s32 n, s32 flag);
-extern void func_0201f188(void *a);
+extern void Mem_Free(void *a);
 extern void func_020925ec(void);
 extern u8 *func_020bca7c();
 extern u32 func_02066ab0(void);
@@ -258,7 +258,7 @@ top:
         r4 = func_02098118(A);
         func_02097f74(r4, &b2d, &b2c);
         if (func_020984d8(-1) != 0) {
-            u32 tick = func_0201eb88(0);
+            u32 tick = Rand_NextU32(0);
             if (ge(b2d, tick % 99 + 1)) goto c15;
         }
         func_020984a8((void *)r4);
@@ -398,7 +398,7 @@ wend:
             func_0206eb8c(A0);
             if (h != 0 && *(u32 *)((u8 *)h + 0xc0) != 0) {
                 func_020925ec();
-                func_0201f188((void *)*(u32 *)((u8 *)h + 0xc0));
+                Mem_Free((void *)*(u32 *)((u8 *)h + 0xc0));
                 *(u32 *)((u8 *)h + 0xc0) = 0;
             }
             func_0206eb8c(A);

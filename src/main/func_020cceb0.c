@@ -268,8 +268,8 @@ extern s32 func_02066b44();
 extern u8 *func_020672ec(void);
 extern s32 func_0208a3f4();
 extern s32 func_0208a3fc();
-extern s32 func_0208a674();
-extern s32 func_0208a6a4();
+extern s32 BitArray_Test();
+extern s32 BitArray_Set();
 extern s32 func_02090384();
 extern s32 func_02094860();
 extern s32 func_020984d8();
@@ -646,15 +646,15 @@ s32 func_020cceb0(S *s, u32 op)
         if (G.l_d8 != 0) {
             s32 o = func_020b4e18(G.l_d8, 0x27);
             if (l_ac != 0) {
-                if (func_0208a674(o, l_b0) == 0) func_0208a6a4(func_020672ec() + 0x4c0 + 0xc000, l_b0, 1);
-                func_0208a6a4(func_020672ec() + 0xb4 + 0xc400, l_b0, 0);
+                if (BitArray_Test(o, l_b0) == 0) BitArray_Set(func_020672ec() + 0x4c0 + 0xc000, l_b0, 1);
+                BitArray_Set(func_020672ec() + 0xb4 + 0xc400, l_b0, 0);
             } else {
-                func_0208a6a4(func_020672ec() + 0x4c0 + 0xc000, l_b0, 0);
-                if (func_0208a674(o, l_b0) != 0) func_0208a6a4(func_020672ec() + 0xb4 + 0xc400, l_b0, 1);
+                BitArray_Set(func_020672ec() + 0x4c0 + 0xc000, l_b0, 0);
+                if (BitArray_Test(o, l_b0) != 0) BitArray_Set(func_020672ec() + 0xb4 + 0xc400, l_b0, 1);
             }
             if (l_a8 == 0) {
                 if (s->f2d8 != 0) *(s32 *)0 = 1;
-                func_0208a6a4(o, l_b0, l_ac);
+                BitArray_Set(o, l_b0, l_ac);
             }
         }
         return 2;
@@ -1043,8 +1043,8 @@ s32 func_020cceb0(S *s, u32 op)
         l_5c = l_5c << 1;
         o = func_020cb4d0(l_60);
         s->f208 = 0;
-        if (func_0208a674(o, l_5c) != 0) s->f208 |= 1;
-        if (func_0208a674(o, l_5c + 1) != 0) s->f208 |= 2;
+        if (BitArray_Test(o, l_5c) != 0) s->f208 |= 1;
+        if (BitArray_Test(o, l_5c + 1) != 0) s->f208 |= 2;
         return 2;
     }
     case 0x6b4: {

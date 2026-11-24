@@ -63,9 +63,9 @@ extern s32 Stub_ReturnZero(Self *, s32);
 extern void func_020ca9bc(void *);
 extern void func_020caa18(void *);
 extern void func_020e0b90(s32);
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
-extern u32 func_0201eac8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
+extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern s32 func_020e0cc0(s32);
 extern s32 func_020b472c(Obj *, u32, u32, u32, u32);
@@ -106,9 +106,9 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
         func_ov011_021349ec(self, msg);
         break;
     case 12: {
-        u32 a = func_0201ead8();
-        u32 b = func_0201eae8();
-        u32 c = func_0201eac8();
+        u32 a = Pad_GetPressed();
+        u32 b = Pad_GetRepeat();
+        u32 c = Pad_GetHeld();
         u32 d = func_020ca450();
         if (d & 2) {
             if (func_020e0cc0(0x41) == 3) {

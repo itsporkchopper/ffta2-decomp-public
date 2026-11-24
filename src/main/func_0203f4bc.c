@@ -12,8 +12,8 @@ typedef struct {
 } A;
 
 extern void func_0203cac4(u32 v);
-extern u32 func_020415ec(u32 a, u8 *b);
-extern void func_0201f188(void *p);
+extern u32 List_Remove(u32 a, u8 *b);
+extern void Mem_Free(void *p);
 extern u32 func_0203edb4(O *c);
 extern void func_0203edc8(O *b, u32 v);
 
@@ -73,8 +73,8 @@ body:
         r7->f30 = 0;
         if (r8->fc != 0) {
             func_0203cac4(*(u32 *)(r8->fc + 0x18));
-            *(u32 *)(a->g + 0x3dd0) = func_020415ec(*(u32 *)(a->g + 0x3dd0), r8->fc);
-            func_0201f188(r8->fc);
+            *(u32 *)(a->g + 0x3dd0) = List_Remove(*(u32 *)(a->g + 0x3dd0), r8->fc);
+            Mem_Free(r8->fc);
             r8->fc = 0;
         }
         i++;

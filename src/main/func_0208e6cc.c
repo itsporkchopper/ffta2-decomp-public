@@ -35,7 +35,7 @@ extern s32 func_0208adfc();
 extern s32 func_0208af4c();
 extern void OS_SPrintf(void *, void *, ...);
 extern s32 func_020836e8(s32, s32);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 extern void func_0208bcf4(void *, u32);
 extern s32 func_020d5aa8(void *, u32, void *);
 extern s32 func_020d5c7c(void);
@@ -43,7 +43,7 @@ extern void func_0208bef0(void *, void *);
 extern void func_0208b22c(void *);
 extern void func_020d5cb0(void);
 
-static inline void fr(void *p) { if (p) func_0201f188(p); }
+static inline void fr(void *p) { if (p) Mem_Free(p); }
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off

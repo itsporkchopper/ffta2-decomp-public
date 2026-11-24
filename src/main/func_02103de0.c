@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x108]; void *list; } S;
-extern void *func_020415d8(void *l);
+extern void *List_Prepend(void *l);
 void func_02103de0(S *s)
 {
-    s->list = func_020415d8(s->list);
+    s->list = List_Prepend(s->list);
 }

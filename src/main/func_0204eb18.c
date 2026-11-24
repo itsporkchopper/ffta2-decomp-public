@@ -1,6 +1,6 @@
 #include "types.h"
 extern void MI_CpuFill8(void *p, int v, int n);
-extern void func_0208610c(s32);
+extern void Mem_FreeThunk(s32);
 void func_0204eb18(u8 *p)
 {
     u8 i;
@@ -8,7 +8,7 @@ void func_0204eb18(u8 *p)
     *(s32 *)p = 0;
     *(u16 *)(p + 4) = 0;
     if (*(s32 *)(p + 8) != 0) {
-        func_0208610c(*(s32 *)(p + 8));
+        Mem_FreeThunk(*(s32 *)(p + 8));
         *(s32 *)(p + 8) = 0;
     }
     z = 0;

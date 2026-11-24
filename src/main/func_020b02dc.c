@@ -20,7 +20,7 @@ typedef struct {
     u8 b27;
 } O;
 
-extern void func_020850f8(u32 a, s32 *b, s32 *c);
+extern void Msg_GetString(u32 a, s32 *b, s32 *c);
 extern void func_020a18a4(s32 a, s32 *b);
 extern u32 func_0204aa60(s32 a);
 extern s32 func_020a1768(s32 a, u32 b);

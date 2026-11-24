@@ -6,8 +6,8 @@ extern u8 data_0212f054[];
 extern u8 data_0212f140[];
 extern u8 data_0212f148[];
 extern void func_020862b4(void *, void *, u32);
-extern R *func_020861a0(void *, u32, u32);
-extern void func_02085864(R *, void *);
+extern R *Pool_AllocEntryThunk(void *, u32, u32);
+extern void DList_Append(R *, void *);
 extern void func_020a16c8(u32);
 void func_020a1ac0(void) {
     R *r;
@@ -15,9 +15,9 @@ void func_020a1ac0(void) {
     func_020a16c8(1);
     data_0212f12c[1].a = 0x40000;
     data_0212f12c[1].b = 0x14000;
-    r = func_020861a0(data_0212f054, 4, 0x14);
+    r = Pool_AllocEntryThunk(data_0212f054, 4, 0x14);
     r->f8 = data_0212f12c[1].a;
     r->fc = data_0212f12c[1].b;
-    func_02085864(r, data_0212f148);
+    DList_Append(r, data_0212f148);
     data_0212f12c[1].e = 1;
 }

@@ -8,7 +8,7 @@ typedef struct {
 } P;
 typedef struct { u32 a; P *p; } G;
 extern G data_ov008_02139b40;
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern void func_020a2ae8(u32 a);
 
 #pragma opt_loop_invariants off
@@ -47,7 +47,7 @@ cond:
     } else if (dir != 0) {
         if (cur != 0) {
             ((volatile G *)&data_ov008_02139b40)->p->f19e = list[cur - 1];
-        } else if ((func_0201ead8() & 0x20) == 0) {
+        } else if ((Pad_GetPressed() & 0x20) == 0) {
             ok = 0;
         } else {
             ((volatile G *)&data_ov008_02139b40)->p->f19e = list[n - 1];
@@ -55,7 +55,7 @@ cond:
     } else {
         if (cur < n - 1) {
             ((volatile G *)&data_ov008_02139b40)->p->f19e = list[cur + 1];
-        } else if ((func_0201ead8() & 0x10) == 0) {
+        } else if ((Pad_GetPressed() & 0x10) == 0) {
             ok = 0;
         } else {
             ((volatile G *)&data_ov008_02139b40)->p->f19e = list[0];

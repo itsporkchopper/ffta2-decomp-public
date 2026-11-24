@@ -11,7 +11,7 @@ extern S *func_020fec7c(u8 a, u16 b, u32 c, u32 d);
 extern void func_020fecd0(S *a, u32 b);
 extern S *func_020fc424(S *a);
 extern void func_020b2658(S *a);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 
@@ -71,7 +71,7 @@ void func_020fee04(S *o)
         if (i < nn) goto b1;
     e1:
         if (i < nn) return;
-        r6 = func_0201ead8();
+        r6 = Pad_GetPressed();
         r4 = func_020ca450();
         if (Touch_GetPos(&sa, &sb) != 0) {
             if (r4 & 2) r6 = 3;

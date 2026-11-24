@@ -9,7 +9,7 @@ extern G6 data_02132634[];
 extern u32 data_021326d4;
 
 extern void func_020883f4(u32 a, s32 b, u32 c);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern void func_02111568(void);
 extern void func_02111504(void);
 extern void func_0210e3e0(void);
@@ -37,11 +37,11 @@ void func_0210ecf4(void)
         return;
     case 2:
         if (data_02132bc4[0].f0 != 4) return;
-        if (func_0201ead8() & 0x20) {
+        if (Pad_GetPressed() & 0x20) {
             func_02111568();
             return;
         }
-        if ((func_0201ead8() & 0x10) == 0) return;
+        if ((Pad_GetPressed() & 0x10) == 0) return;
         func_02111504();
         return;
     case 3:

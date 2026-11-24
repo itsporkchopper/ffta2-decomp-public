@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_0204aa60(u8 *p);
-extern u8 *func_02086094(s32 n, s32 size);
+extern u8 *Mem_AllocSigned(s32 n, s32 size);
 extern s32 func_0204a954(s32 c);
 extern s32 func_0204a968(s32 c, s32 k);
 extern u8 *func_0204a9a0(u8 *p);
@@ -12,7 +12,7 @@ extern void func_020845e8(s32 c, u8 *dst, s32 n, s32 h);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02083460(s32 v);
 extern void func_020835a4(s32 a, void *b, void *c, s32 d);
-extern void func_0208610c(void *p);
+extern void Mem_FreeThunk(void *p);
 extern void func_020a1670(void *a, void *b, s32 n, s32 f);
 
 u8 *func_0204d4f8(void *x, u8 *p, s32 unused, s32 flag)
@@ -30,7 +30,7 @@ u8 *func_0204d4f8(void *x, u8 *p, s32 unused, s32 flag)
     u32 cnt;
     n = func_0204aa60(p);
     size = n << 6;
-    buf = func_02086094(5, size);
+    buf = Mem_AllocSigned(5, size);
     dst = buf;
     k = 0;
     i = 0;
@@ -68,7 +68,7 @@ cond:
         func_02083460(1);
         func_020835a4(0, x, buf, size);
         func_02083460(0);
-        func_0208610c(buf);
+        Mem_FreeThunk(buf);
     } else {
         func_020a1670(buf, x, size, 1);
     }

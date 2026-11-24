@@ -78,7 +78,7 @@ typedef struct {
 
 extern const Ents data_0211b8c0;
 extern s32 func_02085498(u32, s32);
-extern s32 func_020850f8(u32, s32, s32);
+extern s32 Msg_GetString(u32, s32, s32);
 extern s32 func_0204aa60(s32);
 extern F *func_020a0c74(void);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -139,9 +139,9 @@ body1:
     cc = *(u16 *)((u8 *)&w.ents.e[0].h[2] + i * 8);
     v = func_02085498(cc, 0);
     if (v > mB) mB = v;
-    v = func_0204aa60(func_020850f8(bb, 0, 0));
+    v = func_0204aa60(Msg_GetString(bb, 0, 0));
     if (v > mC) mC = v;
-    v = func_0204aa60(func_020850f8(cc, 0, 0));
+    v = func_0204aa60(Msg_GetString(cc, 0, 0));
     if (v > mC) mC = v;
     i = i + 1;
 cond1:
@@ -182,14 +182,14 @@ cond1:
 body2:
     {
         s32 t0, k0;
-        t0 = func_020850f8(*(u16 *)((u8 *)pc + i * 8), 0, 0);
+        t0 = Msg_GetString(*(u16 *)((u8 *)pc + i * 8), 0, 0);
         pA = w.s1.A;
         mC = (s32)&w.ents.e[0].h[0];
         pf = w.fl;
         mA = (s32)w.s1.B;
         k0 = pf[i];
         pA[i] = t0;
-        ((s32 *)mA)[i] = func_020850f8(*(u16 *)((u8 *)((u16 *)mC + i * 4) + k0 * 2), 0, 0);
+        ((s32 *)mA)[i] = Msg_GetString(*(u16 *)((u8 *)((u16 *)mC + i * 4) + k0 * 2), 0, 0);
     }
     i = i + 1;
 cond2:
@@ -236,7 +236,7 @@ cond2:
             d = (s32)((u32)st - 0xc);
             pf[idx] = pf[idx] ^ 1;
             if ((u32)d <= 1) func_020a2ae8(1);
-            func_02056700(w.h1, idx, func_020850f8(*(u16 *)((u8 *)((&w.ents.e[0].h[0]) + idx * 4) + pf[idx] * 2), 0, 0), 1);
+            func_02056700(w.h1, idx, Msg_GetString(*(u16 *)((u8 *)((&w.ents.e[0].h[0]) + idx * 4) + pf[idx] * 2), 0, 0), 1);
             last = 0xfe;
         }
         if (idx == last && (u32)d > 1) goto skip;

@@ -11,8 +11,8 @@ extern void MATH_QSort(void *base, s32 n, s32 sz, void *cmp, s32 e);
 extern s32 func_0205c594(void *a, void *b);
 extern s32 func_02042658(s32 n);
 extern s32 abs(s32 x);
-extern u16 func_02049d5c(void);
-extern void func_0201f188(void *p);
+extern u16 Rand_NextU16(void);
+extern void Mem_Free(void *p);
 
 void func_0205c6bc(void *o, s32 ax, s32 ay, u8 *outx, u8 *outy)
 {
@@ -88,10 +88,10 @@ c3:
         if (i < n) goto b3;
 d3:
         if (last < 0) last = n;
-        k = first + func_02049d5c() % (last - first);
+        k = first + Rand_NextU16() % (last - first);
         if (k >= n) k = n - 1;
         *outx = (u32)ax + P[k][0];
         *outy = (u32)ay + P[k][1];
     }
-    func_0201f188(buf);
+    Mem_Free(buf);
 }

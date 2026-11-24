@@ -11,7 +11,7 @@ extern s32 func_0201fa04(void);
 extern void OS_SPrintf(char *, const char *, s32);
 extern void *func_0201fe38(char *);
 extern u32 func_0201fea0(void *);
-extern u16 *func_020427d8(u32);
+extern u16 *Mem_AllocHeap5(u32);
 extern void func_0201ff60(void *, void *, u32);
 extern s32 func_02020000(void *);
 extern void func_0201ffe8(void *);
@@ -21,7 +21,7 @@ extern u32 func_020a23b8(u32);
 extern void func_0203c1c8(P *, void *, u32, u32);
 extern void *func_0203c210(void *, void *);
 extern s32 func_020836e8(void *, void *);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 void func_020ecbb0(O *o, s32 b, T *t, u32 d)
 {
     char buf[0x104];
@@ -38,7 +38,7 @@ void func_020ecbb0(O *o, s32 b, T *t, u32 d)
     }
     h = func_0201fe38(buf);
     n = func_0201fea0(h);
-    r4 = func_020427d8(n);
+    r4 = Mem_AllocHeap5(n);
     func_0201ff60(h, r4, n);
     for (;;) {
         if (func_02020000(h) != 0) break;
@@ -57,7 +57,7 @@ c1:
 b2:
     t->f0c(1);
     if (func_020836e8(r9, o->f4->f4) != 0) goto b2;
-    func_0201f188(r4);
+    Mem_Free(r4);
     if (b < 0) o->f0 = 2;
     else o->f0 = 1;
 }

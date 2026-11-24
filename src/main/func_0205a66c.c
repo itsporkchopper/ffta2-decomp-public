@@ -1,5 +1,5 @@
 #include "types.h"
-extern u16 func_0205a4e8(s32 v);
+extern u16 Color_ClampChannel(s32 v);
 extern void func_0205eca8(void *o);
 extern void (*const data_02119c98[])(s32, s32, s32, s32 *, s32 *, s32 *);
 typedef struct { u8 p[0xe4]; u16 *dst; u16 *src; u16 n; } O;
@@ -34,9 +34,9 @@ body:
     b = (c >> 10) & 0x1f;
     r0 = r; g0 = g; b0 = b;
     fn(tr, tg, tb, &r, &g, &b);
-    r = func_0205a4e8(r0 + ((w * (r - r0)) >> 5));
-    g = func_0205a4e8(g0 + ((w * (g - g0)) >> 5));
-    b = func_0205a4e8(b0 + ((w * (b - b0)) >> 5));
+    r = Color_ClampChannel(r0 + ((w * (r - r0)) >> 5));
+    g = Color_ClampChannel(g0 + ((w * (g - g0)) >> 5));
+    b = Color_ClampChannel(b0 + ((w * (b - b0)) >> 5));
     o->dst[i] = r | (g << 5) | (b << 10);
     i++;
 cond:

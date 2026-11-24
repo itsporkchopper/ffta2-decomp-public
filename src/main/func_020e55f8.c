@@ -33,7 +33,7 @@ typedef struct C23 { u32 w0; u16 h4; u16 h6; } C23;
 extern u32 func_020e1a00(O *o, u32 p);
 extern u32 func_020e1ba8(O *o, u32 p);
 extern u32 func_020e1bf4(O *o, u32 p);
-extern u32 func_0201ead8();
+extern u32 Pad_GetPressed();
 extern u32 func_020ca450();
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern void func_020b2658(O *o);
@@ -114,7 +114,7 @@ top:
         }
         break;
     case 6: {
-        u32 t = func_0201ead8();
+        u32 t = Pad_GetPressed();
         if (e->p & t) r6 = 1;
         t = func_020ca450();
         if (t & 2) r6 = 1;
@@ -124,7 +124,7 @@ top:
         u32 x = e->p;
         u32 mask = (u16)x;
         u16 lim = (s32)x >> 16;
-        u32 held = func_0201ead8();
+        u32 held = Pad_GetPressed();
         u32 st = func_020ca450();
         if (o->b3 == 0) {
             o->fa4 = 0;

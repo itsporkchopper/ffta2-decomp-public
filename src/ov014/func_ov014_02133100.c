@@ -26,8 +26,8 @@ extern s32 func_0210d550(void *p);
 extern s32 func_0210d59c(Q *q, s32 *out);
 extern s32 func_0210d674(Q *q, s32 a);
 extern s32 func_0210d93c(void *self, s32 a, void *b, s32 c);
-extern void func_0208a6a4(void *p, s32 a, s32 b);
-extern u32 func_0201eb88(s32 a);
+extern void BitArray_Set(void *p, s32 a, s32 b);
+extern u32 Rand_NextU32(s32 a);
 extern s32 func_0210d6c4(Q *q);
 extern void func_02091a9c(s32 a);
 extern s32 func_ov014_02132fc0(void *self, s32 a, s32 b);
@@ -61,8 +61,8 @@ s32 func_ov014_02133100(void *self, u8 *p, s32 arg)
     r7 = p + 0x35c0;
     if (func_0210d93c(self, r5, r7, arg) == 1) return 1;
     r7 += 8;
-    func_0208a6a4(r7 + 0x2694, 0x38, 1);
-    r7[0x2797] = func_0201eb88(0) % 20;
+    BitArray_Set(r7 + 0x2694, 0x38, 1);
+    r7[0x2797] = Rand_NextU32(0) % 20;
     n = func_0210d6c4(q);
     if (r5 >= 0) {
         q->e[r5].f5 = 1;

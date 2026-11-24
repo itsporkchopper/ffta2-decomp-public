@@ -30,7 +30,7 @@ typedef struct {
 
 extern void *func_020b1888(void *, s32);
 extern Flags *func_020e89a0(void);
-extern void *func_020850f8(u16, s32, s32 *);
+extern void *Msg_GetString(u16, s32, s32 *);
 extern void func_020b02dc(void *, void *, s32);
 extern void *func_0204b328(void *);
 
@@ -58,7 +58,7 @@ void func_ov004_0213b1cc(Obj *o)
     items[0] = func_020b1888((u8 *)o + 0x24, 0x16);
     items[1] = func_020b1888((u8 *)o + 0x24, 0x17);
     items[2] = func_020b1888((u8 *)o + 0x24, 0x18);
-    h = func_020850f8((u16)v, 0, &out);
+    h = Msg_GetString((u16)v, 0, &out);
     i = 0;
     goto cond;
 body:

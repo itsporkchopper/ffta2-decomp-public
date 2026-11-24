@@ -21,7 +21,7 @@ extern int func_02054da8(C *, void *);
 extern void func_0205370c(int);
 extern int func_0205355c(int);
 extern int func_020e8b6c(void);
-extern int func_0201db30(int, void *, int, int);
+extern int Task_Create(int, void *, int, int);
 extern void func_ov004_02133fb8(int);
 extern void func_ov004_02139164(void);
 extern void func_0208a55c(int, int, int);
@@ -34,7 +34,7 @@ extern void func_ov004_021338ec(u32, int, int, int, int);
 extern int func_ov004_02133978(u32);
 extern void func_ov004_02139840(O *, int, int);
 extern void func_020e8964(O *, int);
-extern void func_0201dcb8(int);
+extern void Task_Kill(int);
 
 
 #pragma opt_strength_reduction off
@@ -60,7 +60,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     c.fl &= ~1;
     c.fl &= ~2;
     h = func_02054da8(&c, buf);
-    t = func_0201db30(6, func_ov004_02138c80, 0x800, o->s);
+    t = Task_Create(6, func_ov004_02138c80, 0x800, o->s);
     func_ov004_02133fb8(1);
     func_ov004_02139164();
     o->fn(4);
@@ -103,5 +103,5 @@ c2:
     }
     func_ov004_02139840(o, 1, 0);
     func_020e8964(o, 1);
-    func_0201dcb8(t);
+    Task_Kill(t);
 }

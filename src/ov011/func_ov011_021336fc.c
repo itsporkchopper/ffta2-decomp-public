@@ -31,7 +31,7 @@ typedef struct {
 } ListA;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern u32 func_020850f8(u16, s32, s32);
+extern u32 Msg_GetString(u16, s32, s32);
 extern s32 func_020e0ea0(void);
 extern void *func_02055ab0(void *, void *);
 extern void func_0205370c(void);
@@ -56,7 +56,7 @@ s32 func_ov011_021336fc(u8 *self) {
     id = 0x23a7;
     goto c1;
 l1:
-    b->w[n] = func_020850f8(id, 0, 0);
+    b->w[n] = Msg_GetString(id, 0, 0);
     b->h[n] = id - 0x23a6;
     n++;
     id++;

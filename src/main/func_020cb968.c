@@ -7,7 +7,7 @@ extern u32 data_02131450[];
 extern void func_020cba08(void);
 extern u32 func_020a3f8c(u8 *a, s32 b, s32 c);
 extern u32 *func_020a4004(u32 h, u8 *name, u32 idx, u32 d, s32 e, s32 f);
-extern void func_0201f188(u32);
+extern void Mem_Free(u32);
 
 void func_020cb968(u32 a, u32 b)
 {
@@ -33,5 +33,5 @@ cond:
     if (h == 0) {
         return;
     }
-    func_0201f188(h);
+    Mem_Free(h);
 }

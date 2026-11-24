@@ -3,12 +3,12 @@
 typedef struct { u32 p[0x11]; u32 sz[0x11]; } G;
 extern G data_0212f054;
 extern void MI_CpuFill8(void *, u32, u32);
-extern void *func_02086094(u32, u32);
+extern void *Mem_AllocSigned(u32, u32);
 #define ALLOC_ALL(L) i = 0; \
     goto c##L; \
 b##L: \
     if (((u32 *)((u8 *)&data_0212f054 + 0x44))[i] != 0) { \
-        data_0212f054.p[i] = (u32)func_02086094(i, ((u32 *)((u8 *)&data_0212f054 + 0x44))[i] * 0x14); \
+        data_0212f054.p[i] = (u32)Mem_AllocSigned(i, ((u32 *)((u8 *)&data_0212f054 + 0x44))[i] * 0x14); \
         MI_CpuFill8((void *)data_0212f054.p[i], 0, ((u32 *)((u8 *)&data_0212f054 + 0x44))[i] * 0x14); \
     } \
     i++; \

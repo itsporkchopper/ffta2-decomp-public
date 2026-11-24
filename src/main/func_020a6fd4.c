@@ -39,7 +39,7 @@ extern u32 func_020e6d14(void *);
 extern void func_0205361c(void *);
 extern s32 FX_ModS32(s32, s32);
 extern s32 FX_DivS32(s32, s32);
-extern s32 func_020850f8(u32, void *, void *);
+extern s32 Msg_GetString(u32, void *, void *);
 extern s32 func_02085498(u32, u32);
 extern s32 func_02085414(void *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -52,7 +52,7 @@ extern void func_0204ac60(void *, s32, void *);
 extern void func_020a6b64(u32);
 extern void func_020a6e40(void *, s32, s32);
 extern void func_020a6f00(u32, u32, u32);
-extern void *func_02053150(s32);
+extern void *Obj_FindById(s32);
 typedef struct { u16 id; u16 p; u32 sz; E12x *buf; } E12;
 extern E12 *func_020a6ec0(u32);
 #pragma opt_strength_reduction off
@@ -132,7 +132,7 @@ body:
                 w.c.f10 = 0;
                 w.c.h0 = 0x28;
                 w.c.h2 = 0x68;
-                func_020850f8(r4, &w.c.f8, &w.c.f14);
+                Msg_GetString(r4, &w.c.f8, &w.c.f14);
                 w.c.f1c = r4;
                 data_02130510.f6cc = func_02056fb4(&w.c);
                 data_02130510.f6d4 = e->f25;
@@ -209,14 +209,14 @@ L7398:
             w.a.a = 2;
             w.a.e = (u8 *)&w.w18;
             func_0204af24(w.buf34, &w.a);
-            r9 = func_020850f8(0x237b, 0, 0);
+            r9 = Msg_GetString(0x237b, 0, 0);
             func_0204ac60(data_02130f0c, r9, w.buf34);
             w.b.f8 = (u32)data_02130f0c;
             w.b.h0 = 0xb8 - (func_02085414(data_02130f0c, 0) >> 1);
             data_02130510.f6d0 = func_02056fb4(&w.b);
         } else {
             w.b.f1c = r6;
-            func_020850f8(r6, &w.b.f8, &w.b.f14);
+            Msg_GetString(r6, &w.b.f8, &w.b.f14);
             w.b.h0 = 0xb8 - (func_02085498(r6, 0) >> 1);
             {
                 E12 *t = func_020a6ec0(w.b.f1c);
@@ -224,7 +224,7 @@ L7398:
                 cc = func_02056fb4(&w.b);
                 data_02130510.f6d0 = cc;
                 if (t == 0) {
-                    Z *z = func_02053150(cc);
+                    Z *z = Obj_FindById(cc);
                     func_020a6f00(w.b.f1c, z->f38c, z->f390);
                 }
             }

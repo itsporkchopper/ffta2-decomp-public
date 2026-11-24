@@ -54,8 +54,8 @@ extern void func_ov007_0213d78c(u32 a);
 extern void func_ov007_0213d79c(u32 a);
 extern void func_02089360(void);
 extern void func_020893c0(void);
-extern u32 func_0201db30(u32 a, void *b, u32 c, u32 d);
-extern void func_0201dcb8(u32 a);
+extern u32 Task_Create(u32 a, void *b, u32 c, u32 d);
+extern void Task_Kill(u32 a);
 extern void func_ov007_02132ff4(void);
 extern void func_ov007_02133000(void);
 extern void func_ov007_02134a24(S *a);
@@ -98,8 +98,8 @@ u32 func_ov007_02135158(S *a, M *m)
         func_ov007_0213d78c(2);
         func_ov007_0213d79c(0);
         func_02089360();
-        a->f2d8 = func_0201db30(3, func_ov007_02132ff4, 0, 0xa4);
-        a->f2dc = func_0201db30(3, func_ov007_02133000, 0, 0xa4);
+        a->f2d8 = Task_Create(3, func_ov007_02132ff4, 0, 0xa4);
+        a->f2dc = Task_Create(3, func_ov007_02133000, 0, 0xa4);
         data_ov007_02142960 = a;
         break;
     }
@@ -144,11 +144,11 @@ u32 func_ov007_02135158(S *a, M *m)
         func_020e50b8(a->f2d4);
         func_020893c0();
         if (a->f2d8 != 0) {
-            func_0201dcb8(a->f2d8);
+            Task_Kill(a->f2d8);
             a->f2d8 = 0;
         }
         if (a->f2dc != 0) {
-            func_0201dcb8(a->f2dc);
+            Task_Kill(a->f2dc);
             a->f2dc = 0;
         }
         data_ov007_02142960 = 0;

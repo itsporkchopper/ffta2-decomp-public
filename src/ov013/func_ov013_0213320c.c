@@ -11,7 +11,7 @@ extern void func_ov013_02135688(void);
 extern void func_ov013_0213300c(s32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_ov013_02135af4(s32 a, s32 b, s32 c);
-extern u32 func_0201eb88(s32 a);
+extern u32 Rand_NextU32(s32 a);
 extern void func_ov013_02132fdc(s32 a);
 extern void func_ov013_02134e80(void *f, void *d, u32 mode);
 extern void func_ov013_021331d0(void);
@@ -30,7 +30,7 @@ void func_ov013_0213320c(s32 mode)
             MI_CpuFill8(data_ov013_0213c24c, 0, 0xf00);
             func_ov013_02135af4(4, data_ov013_021381e0.fa, data_ov013_021381e0.f4);
         }
-        data_ov013_021381e0.f14 = func_0201eb88(0) % 30 + 0xf0;
+        data_ov013_021381e0.f14 = Rand_NextU32(0) % 30 + 0xf0;
         func_ov013_02132fdc(1);
     }
         break;
@@ -42,7 +42,7 @@ void func_ov013_0213320c(s32 mode)
         s32 *q = &data_ov013_0213d16c;
         *p = z; *q = m;
         func_ov013_02134e80(func_ov013_021331d0, data_ov013_021381b0, z);
-        data_ov013_021381e0.f14 = func_0201eb88(0) % 30 + 0xb4;
+        data_ov013_021381e0.f14 = Rand_NextU32(0) % 30 + 0xb4;
         func_ov013_02132fdc(3);
     }
         break;

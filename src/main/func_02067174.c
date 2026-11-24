@@ -10,9 +10,9 @@ typedef struct N {
     u16 ec;
 } N;
 typedef struct { u8 pad[0x25a0]; N *head; void *p5a4; } O;
-extern void *func_020427d8(u32 n);
+extern void *Mem_AllocHeap5(u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 extern void func_020925ec(void *p);
 extern void func_020407b0(void *p, u32 a);
 extern void func_0205ee10(void *o, N *n);
@@ -32,15 +32,15 @@ void func_02067174(O *o, u32 arg)
     goto c1;
 b1:
     if (n->e4 != 0) {
-        buf = func_020427d8(n->ec);
+        buf = Mem_AllocHeap5(n->ec);
         MI_CpuCopy8(n->e4, buf, n->ec);
-        func_0201f188(n->e4);
+        Mem_Free(n->e4);
         n->e4 = buf;
         n->e8 = 0;
     }
     if (n->c0 != 0) {
         func_020925ec(n->c0);
-        func_0201f188(n->c0);
+        Mem_Free(n->c0);
         n->c0 = 0;
     }
     n = n->next;
@@ -51,7 +51,7 @@ c1:
     goto c2;
 b2:
     if (n->e4 != 0) {
-        func_0201f188(n->e4);
+        Mem_Free(n->e4);
         n->e4 = 0;
     }
     func_0205ee10(o, n);
@@ -62,7 +62,7 @@ c2:
     goto c3;
 b3:
     if (n->c0 != 0) {
-        func_0201f188(n->c0);
+        Mem_Free(n->c0);
         n->c0 = 0;
         func_02090140(&pr[1], &pr[0]);
         n->c0 = func_02092664(pr[1], pr[0]);

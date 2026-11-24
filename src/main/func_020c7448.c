@@ -9,7 +9,7 @@ extern G *data_02131168;
 extern u32 func_020635d0(u32 o, u32 n);
 extern L *func_020ca0dc(u32 *a);
 extern s32 func_02045748(u32 id);
-extern s32 func_02049d5c(void);
+extern s32 Rand_NextU16(void);
 extern void func_020c7334(void *a, Ent *e);
 extern s32 func_020c72e8(u32 *a, Ent *e);
 extern void func_020c7128(Ent *e, s32 *x, s32 *y);
@@ -17,8 +17,8 @@ extern u32 func_020b4e18(u32 o, u32 n);
 extern u32 func_020b5424(u32 o, u32 n);
 extern s32 abs(s32 v);
 extern s32 func_020c72a0(u32 *a, s32 n);
-extern Ent *func_020415ec(Ent *h, Ent *e);
-extern Ent *func_020415d8(Ent *h, Ent *e);
+extern Ent *List_Remove(Ent *h, Ent *e);
+extern Ent *List_Prepend(Ent *h, Ent *e);
 extern void func_0208a780(void *buf, void *base, u32 sz, u32 n, void *cmp);
 extern void func_020c08e4(void);
 #pragma opt_loop_invariants off
@@ -63,7 +63,7 @@ body:
         }
         switch (k) {
         case 0:
-            e->f14 = func_02049d5c() % 256 + 1;
+            e->f14 = Rand_NextU16() % 256 + 1;
             func_020c7334(a, e);
             break;
         case 1:
@@ -183,7 +183,7 @@ body:
             if (e->f14 > 0) e->f14 = 0x2710;
         }
         if (mode & 0x400) {
-            if (e->f14 > 0) e->f14 = func_02049d5c() % e->f14 + 1;
+            if (e->f14 > 0) e->f14 = Rand_NextU16() % e->f14 + 1;
         }
         if (e->f20 & 0x20) {
             if (e->f14 > 0) {
@@ -202,7 +202,7 @@ body:
     push:
         list[cnt] = e;
         cnt++;
-        l->head = func_020415ec(l->head, e);
+        l->head = List_Remove(l->head, e);
         e = l->head;
     }
 cond:
@@ -214,7 +214,7 @@ cond:
         j = cnt - 1;
         goto jc;
     jb:
-        l->head = func_020415d8(l->head, list[j]);
+        l->head = List_Prepend(l->head, list[j]);
         j--;
     jc:
         if (j >= 0) goto jb;

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 pad[0x10]; u8 *f10; u8 pad2[0x0c]; } E;
-extern E data_0212e4e8[];
+extern E gMsgGroups[];
 
 extern u8 *func_02083348(void);
 extern s32 func_02084844(s32);
@@ -19,7 +19,7 @@ void func_02085620(void)
     a = func_02083348();
     n = func_02084844(1);
     idx = FX_ModS32(1, 1000);
-    e = &data_0212e4e8[n];
+    e = &gMsgGroups[n];
     MI_CpuCopy8(e->f10 + (idx * 10 + 6), &v, 4);
     func_0204abc8(a + 0x2c, e->f10 + v);
 }

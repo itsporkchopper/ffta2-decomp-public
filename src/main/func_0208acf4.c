@@ -6,7 +6,7 @@ extern void func_0208ac30(E *);
 extern s32 func_0201fa04(void);
 extern s32 func_0201fe38(s32);
 extern s32 func_0201fea0(void);
-extern s32 func_0201f134(s32, s32, s32, s32);
+extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void func_0201ff60(s32, s32, s32);
 
 #pragma opt_strength_reduction off
@@ -33,13 +33,13 @@ found:
     v = func_0201fea0();
     switch (kind) {
     case 6:
-        r = func_0201f134(6, v >= 0 ? v : -v, 5, 1);
+        r = Mem_AllocFromHeap(6, v >= 0 ? v : -v, 5, 1);
         break;
     case 5:
-        r = func_0201f134(5, v >= 0 ? v : -v, 5, 0);
+        r = Mem_AllocFromHeap(5, v >= 0 ? v : -v, 5, 0);
         break;
     default:
-        r = func_0201f134(kind, v >= 0 ? v : -v, 5, 0);
+        r = Mem_AllocFromHeap(kind, v >= 0 ? v : -v, 5, 0);
         break;
     }
     func_0201ff60(p->a, r, v);

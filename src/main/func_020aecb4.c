@@ -13,7 +13,7 @@ extern void func_020ada80(void);
 extern void func_020883f4(s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02098690(u32 *);
-extern void func_020850f8(u32, u32 *, u32 *);
+extern void Msg_GetString(u32, u32 *, u32 *);
 extern u32 func_02056fb4(S *);
 extern u32 G2S_GetBG0CharPtr(void);
 
@@ -70,7 +70,7 @@ void func_020aecb4(Ctx *c)
     A.f6 = 0;
     func_02098690(t1);
     if (t1[1] == 0) {
-        func_020850f8(0xbb8, &A.f8, &A.f14);
+        Msg_GetString(0xbb8, &A.f8, &A.f14);
     } else {
         A.f8 = t1[1];
         A.f14 = t1[2];
@@ -149,7 +149,7 @@ after:
     D.f6 = 0;
     func_02098690(t2);
     if (t2[1] == 0) {
-        func_020850f8(0xbb8, &D.f8, &D.f14);
+        Msg_GetString(0xbb8, &D.f8, &D.f14);
     } else {
         D.f8 = t2[1];
         D.f14 = t2[2];

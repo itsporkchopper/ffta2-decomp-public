@@ -91,7 +91,7 @@ typedef struct {
 
 extern L data_021299d0;
 
-extern N *func_02086094(s32 heap, s32 size);
+extern N *Mem_AllocSigned(s32 heap, s32 size);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0204ab30(u8 *s);
 extern s32 func_0204a954(u32 c);
@@ -102,12 +102,12 @@ extern s32 func_02085318(u8 *p, s32 z);
 extern E8 *func_0204baac(N *n);
 extern s32 func_0204ba74(u32 w);
 extern s32 func_0204aec4(u8 *a, u8 *b);
-extern void func_0208610c(u8 *p);
+extern void Mem_FreeThunk(u8 *p);
 extern s32 func_0204ab94(u8 *s);
 extern void func_0204abc8(u8 *d, u8 *s);
 extern s32 func_0204af24(u8 *dst, P *p);
 extern u8 func_02085414(u8 *h, s32 unused);
-extern void func_02085864(N *n, L *l);
+extern void DList_Append(N *n, L *l);
 
 N *func_0204c124(A *a)
 {
@@ -131,9 +131,9 @@ N *func_0204c124(A *a)
     s32 m;
 
     if (a->b15c_3 == 1) {
-        n = func_02086094(a->f158, 0x158);
+        n = Mem_AllocSigned(a->f158, 0x158);
     } else {
-        n = func_02086094(3, 0x158);
+        n = Mem_AllocSigned(3, 0x158);
     }
     MI_CpuFill8(n, 0, 0x158);
     MI_CpuFill8((u8 *)n + 8, 0, 0x1c);
@@ -235,9 +235,9 @@ lc:
         buf1[cnt] = 0;
         if (func_0204aec4(buf1, n->f11c) == 0) {
             if (n->f148_4 != 0) {
-                func_0208610c(n->f11c);
+                Mem_FreeThunk(n->f11c);
             }
-            n->f11c = (u8 *)func_02086094(3, func_0204ab94(buf1));
+            n->f11c = (u8 *)Mem_AllocSigned(3, func_0204ab94(buf1));
             n->f148_4 = 1;
             func_0204abc8(n->f11c, buf1);
         }
@@ -248,7 +248,7 @@ lc:
         pp.f8 = &h;
         func_0204af24(buf2, &pp);
         len2 = func_0204ab30(buf2);
-        n->f11c = (u8 *)func_02086094(3, len2 + 1);
+        n->f11c = (u8 *)Mem_AllocSigned(3, len2 + 1);
         n->f148_4 = 1;
         func_0204abc8(n->f11c, buf2);
         k = 0;
@@ -281,7 +281,7 @@ ld:
         n->fa = n->fa - n->f127;
         break;
     }
-    func_02085864(n, &data_021299d0);
+    DList_Append(n, &data_021299d0);
     data_021299d0.c8++;
     data_021299d0.sa++;
     return n;

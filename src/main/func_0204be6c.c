@@ -4,7 +4,7 @@ typedef struct N { u8 pad0[4]; struct N *next; } N;
 typedef struct { N *head; N *head2; u8 c8; u8 c9; } L;
 extern L data_021299d0;
 extern u8 data_021299d4[];
-extern void func_02085914(N *n, void *l);
+extern void DList_RemoveAndFree(N *n, void *l);
 
 void func_0204be6c(void)
 {
@@ -16,7 +16,7 @@ void func_0204be6c(void)
     goto cond;
 body:
     nx = n->next;
-    func_02085914(n, q);
+    DList_RemoveAndFree(n, q);
     l->c9--;
     n = nx;
 cond:

@@ -10,12 +10,12 @@ typedef struct {
     u16 pad2;
     u32 f14;
 } G;
-extern G data_02125fe4;
+extern G gPad;
 
-extern void func_0201ea78(void);
+extern void Pad_Reset(void);
 
 void func_0201eb1c(void)
 {
-    data_02125fe4.f14 = 1;
-    func_0201ea78();
+    gPad.f14 = 1;
+    Pad_Reset();
 }

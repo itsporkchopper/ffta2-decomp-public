@@ -11,7 +11,7 @@ extern s8 data_ov013_0213d18d;
 extern s8 data_ov013_0213d18e;
 extern s8 data_02129a6b;
 
-extern u32 func_0201eb88(s32 a);
+extern u32 Rand_NextU32(s32 a);
 extern Q *func_ov013_02133574(void);
 extern void func_ov013_02135cc0(void);
 extern void func_ov013_02132fdc(s32 a);
@@ -25,7 +25,7 @@ s32 func_ov013_021338fc(s32 a, s32 b)
         data_ov013_0213d170.fc = 0;
         data_ov013_0213d170.f0 = 1;
         data_ov013_021381e0[0].f2++;
-        data_ov013_021381e0[0].f14 = a + func_0201eb88(0) % 60;
+        data_ov013_021381e0[0].f14 = a + Rand_NextU32(0) % 60;
         data_ov013_0213d184 = 0;
     case 1:
     {

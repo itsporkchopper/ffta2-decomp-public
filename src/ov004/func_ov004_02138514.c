@@ -8,7 +8,7 @@ extern int func_020e8a70(void);
 extern void func_020e89a0(void);
 extern u8 *func_020b1888(u8 *, int);
 extern void func_020b020c(u8 *, u32, int);
-extern void func_020850f8(u32, u32 *, int);
+extern void Msg_GetString(u32, u32 *, int);
 extern void func_020b02dc(u8 *, u32, int);
 extern u32 func_0204b328(u32);
 
@@ -29,7 +29,7 @@ void func_ov004_02138514(u8 *obj)
     r = func_020e88e8(data_021318a6) + 0xd2f0;
     func_020e89b4(data_021318a6);
     if (func_020e8a70() != 0) r = 0xd310;
-    func_020850f8((u16)r, &v, 0);
+    Msg_GetString((u16)r, &v, 0);
     func_020b02dc(func_020b1888(obj + 0x24, 4), v, 0);
     r = (u32)func_020b1888(obj + 0x24, 5);
     if (v != 0) v = func_0204b328(v);

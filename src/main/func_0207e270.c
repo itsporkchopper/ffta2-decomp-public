@@ -26,7 +26,7 @@ extern void func_02021c9c(u32 v);
 extern u8 *func_020672ec(void);
 extern s32 func_020643cc(void *a, u32 b);
 extern u32 func_0205913c(void *a, u32 b);
-extern s32 func_0207c654(void *a, u32 b, u32 c);
+extern s32 Array_ContainsS16(void *a, u32 b, u32 c);
 extern Vv *func_0207c150(u32 a, u8 *b);
 extern void func_020a2b0c(u32 v);
 extern void func_0206e100(u32 id);
@@ -115,7 +115,7 @@ cond:
             } while (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, *(u32 *)((u8 *)e + 0x10)) == 0);
             {
                 for (;;) {
-                    if (func_0207c654(buf, func_0205913c(buf, r8h), 0) != 0) {
+                    if (Array_ContainsS16(buf, func_0205913c(buf, r8h), 0) != 0) {
                         Vv *v = func_0207c150(s->f0c->h2e, s->f08 + 0xc);
                         if (s->f0c->h12_3 == 0 && v != 0) func_020a2b0c(v->h8);
                         func_0206e100(*(u32 *)((u8 *)e + 0x10));

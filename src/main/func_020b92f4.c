@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_020b6140(void *p, u32 n);
-extern u32 func_0201eb88(u32 n);
+extern u32 Rand_NextU32(u32 n);
 
 u16 func_020b92f4(void *p)
 {
@@ -23,5 +23,5 @@ u16 func_020b92f4(void *p)
         b = 0xcc;
         break;
     }
-    return a + func_0201eb88(0) % b;
+    return a + Rand_NextU32(0) % b;
 }

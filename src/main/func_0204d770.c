@@ -31,8 +31,8 @@ extern s32 FX_ModS32(s32 a, s32 b);
 extern u32 *func_020a0c74(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
-extern void *func_02086094(s32 heap, s32 size);
-extern void func_0208610c(void *p);
+extern void *Mem_AllocSigned(s32 heap, s32 size);
+extern void Mem_FreeThunk(void *p);
 extern s32 func_02085414(void *p, s32 v);
 extern void func_0204abc8(void *a, void *b);
 extern s32 func_0204c7f0(void *p);
@@ -252,7 +252,7 @@ inner_exit:
         desc.dflt = 0x1f;
         desc.b0 = 0;
         desc.max = 0x7fff;
-        desc.text = func_02086094(3, cnt + 1);
+        desc.text = Mem_AllocSigned(3, cnt + 1);
         desc.b1 = 1;
         func_0204abc8(desc.text, buf92);
         MI_CpuCopy8(values, desc.values, 0xf8);
@@ -385,16 +385,16 @@ inner_exit:
                 if (y->own == 0) {
                     y->f8 = p + 2;
                 } else {
-                    y->f8 = func_02086094(3, y->f4);
+                    y->f8 = Mem_AllocSigned(3, y->f4);
                     MI_CpuCopy8(p + 2, y->f8, y->f4);
                 }
                 y->fc = y->f8;
             }
-            if (y->own != 0) func_0208610c(s);
+            if (y->own != 0) Mem_FreeThunk(s);
         } else {
             y->fc = p + 2;
             if ((s32)((u8 *)y->fc - (u8 *)y->f8) >= y->f4) {
-                if (y->own != 0) func_0208610c(y->f8);
+                if (y->own != 0) Mem_FreeThunk(y->f8);
                 y->f8 = 0;
                 y->fc = 0;
                 y->f4 = 0;
@@ -414,12 +414,12 @@ inner_exit:
                     if (y->own == 0) {
                         y->f8 = p;
                     } else {
-                        y->f8 = func_02086094(3, y->f4);
+                        y->f8 = Mem_AllocSigned(3, y->f4);
                         MI_CpuCopy8(p, y->f8, y->f4);
                     }
                     y->fc = y->f8;
                 }
-                if (y->own != 0) func_0208610c(s);
+                if (y->own != 0) Mem_FreeThunk(s);
             } else {
                 y->fc = p;
             }

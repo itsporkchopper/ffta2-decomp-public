@@ -23,9 +23,9 @@ typedef struct {
 
 extern G *data_ov009_02134e6c;
 
-extern void func_0201eb08(void);
+extern void Pad_ClearPressed(void);
 extern void func_020ca9bc(void *a);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca7b4(void *a, u32 b, u32 c, u32 d);
@@ -47,10 +47,10 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
     u8 bx[2];
 
     data_ov009_02134e6c->w20 = prev;
-    func_0201eb08();
+    Pad_ClearPressed();
     func_020ca9bc(o->o80);
     for (;;) {
-        keys = func_0201ead8();
+        keys = Pad_GetPressed();
         t = func_020ca450();
         if (t != 0 && Touch_GetPos(&bx[1], &bx[0])) {
             if (t & 1) {

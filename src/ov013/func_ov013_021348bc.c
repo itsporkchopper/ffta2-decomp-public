@@ -8,9 +8,9 @@ extern void func_ov013_02134100(void);
 extern void func_0201ee98(s32 a);
 extern void func_0208a3f0(void);
 extern void func_ov013_021346fc(void *a);
-extern void func_0201eb88(s32 a);
-extern u32 func_0201db30(s32 a, void *b, s32 c, s32 d);
-extern void func_0201dcb8(u32 a);
+extern void Rand_NextU32(s32 a);
+extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
+extern void Task_Kill(u32 a);
 extern void func_ov013_0213480c(void *a);
 extern void func_0208a3ec(void);
 extern void func_0201ee78(s32 a);
@@ -30,18 +30,18 @@ s32 func_ov013_021348bc(Self *self)
     for (;;) {
         v = *p;
         if (v != 0) break;
-        func_0201eb88(0);
+        Rand_NextU32(0);
         self->cb(1);
     }
     switch (v) {
     case 1:
         data_ov013_0213d18f = 0;
-        h = func_0201db30(6, func_ov013_02134100, 0x4000, self->f0);
+        h = Task_Create(6, func_ov013_02134100, 0x4000, self->f0);
         for (;;) {
             if (data_ov013_0213d18f != 0) break;
             self->cb(1);
         }
-        func_0201dcb8(h);
+        Task_Kill(h);
         switch (data_ov013_0213d18e) {
         case 0: break;
         case 1: r = 1; break;

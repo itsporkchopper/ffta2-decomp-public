@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_020415ec(void *p, void *n);
+extern void *List_Remove(void *p, void *n);
 extern void func_0203e100(void *g, void *n, s32 i);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
@@ -19,7 +19,7 @@ void func_0203e398(G *g, N *n)
     s32 i;
     n->f8 = n->f8 - 1;
     if (n->f8 > 0) return;
-    g->fa4 = func_020415ec(g->fa4, n);
+    g->fa4 = List_Remove(g->fa4, n);
     i = 0;
     goto c;
 b:

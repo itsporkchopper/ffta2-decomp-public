@@ -7,13 +7,13 @@ struct Obj {
     u32 : 1; u32 b1 : 1; u32 b2 : 1; u32 : 1; u32 b4 : 1;
 };
 typedef struct { Obj *o; s32 a; s32 f; u32 x : 1; u32 y : 1; u32 z : 1; } S;
-extern Obj *func_02053150(s32 id);
+extern Obj *Obj_FindById(s32 id);
 extern void func_0204fcb8(Obj *o, s32 a, s32 f);
 extern void func_020502c0(S *s);
 void func_02053788(s32 id, s32 a)
 {
     S s;
-    Obj *o = func_02053150(id);
+    Obj *o = Obj_FindById(id);
     if (o == 0) return;
     switch (o->type) {
     case 0:

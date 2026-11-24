@@ -5,7 +5,7 @@ extern void func_0201ffe8(u32 h);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_02030214(u32 a, u32 b);
 extern u32 func_020860d4(u32 a);
-extern u32 func_02086094(u32 a, u32 n);
+extern u32 Mem_AllocSigned(u32 a, u32 n);
 extern void func_02030454(void *p);
 s32 func_02101f58(O *o)
 {
@@ -24,7 +24,7 @@ s32 func_02101f58(O *o)
         } else if (o->b == 1) {
             o->f18 = func_020860d4(o->f14);
         } else {
-            o->f18 = func_02086094(5, o->f14);
+            o->f18 = Mem_AllocSigned(5, o->f14);
         }
         MI_CpuCopy8(o->f4 + 16, (void *)o->f18, o->f14);
         o->f1c = -1;

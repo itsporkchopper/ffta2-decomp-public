@@ -54,12 +54,12 @@ extern char data_021316e8[];
 
 extern u32 func_0201fce4(void *, void *, s32, s32);
 extern u32 func_0201fea0(u32);
-extern void *func_02086094(s32, s32);
+extern void *Mem_AllocSigned(s32, s32);
 extern void func_0201ff60(u32, void *, u32);
 extern s32 func_02020000(u32);
 extern void func_0201ffe8(u32);
 extern void func_020e729c(void *, S *, s32);
-extern void func_0208610c(void *);
+extern void Mem_FreeThunk(void *);
 extern s32 func_02087e5c(void);
 extern void *func_020a370c(void *);
 extern u32 func_020a37dc(void *, s32);
@@ -73,7 +73,7 @@ extern s32 func_0208f048(void);
 extern void func_0208fac0(s16 *, s16 *);
 extern Q *func_020a38e8(void *, s32);
 extern void func_0206dfac(u32, s16 *);
-extern void func_02085914(S *, void *);
+extern void DList_RemoveAndFree(S *, void *);
 
 typedef struct C3 { u8 b, g, r; } C3;
 
@@ -147,7 +147,7 @@ void func_020e72e0(A *a)
 b1:
     h = hs[i];
     x = b54[i] = func_0201fea0(h);
-    b48[i] = func_02086094(5, x);
+    b48[i] = Mem_AllocSigned(5, x);
     func_0201ff60(h, b48[i], x);
     i++;
 c1:
@@ -182,7 +182,7 @@ b3:
     if (hs[i] != 0) func_0201ffe8(hs[i]);
     pp = b48[i];
     func_020e729c(pp, a->f8, i);
-    func_0208610c(pp);
+    Mem_FreeThunk(pp);
     i++;
 c3:
     if (i < 3) goto b3;
@@ -191,7 +191,7 @@ c3:
         P *pe = func_020a370c(data_0211e288);
         pal = func_020a37dc(pe, 0);
         n = *(u16 *)((u8 *)pe + 0x12);
-        buf = func_02086094(5, n);
+        buf = Mem_AllocSigned(5, n);
         func_020835a4(0x24, buf, pal + 0x6894000, n);
         goto cw;
     bw:
@@ -288,11 +288,11 @@ cl:
     i = 0;
     goto c5;
 b5:
-    if (a->f8->a[i].p != 0) func_0208610c((void *)a->f8->a[i].p);
-    if (a->f8->b[i].p != 0) func_0208610c((void *)a->f8->b[i].p);
-    if (a->f8->c[i].p != 0) func_0208610c((void *)a->f8->c[i].p);
+    if (a->f8->a[i].p != 0) Mem_FreeThunk((void *)a->f8->a[i].p);
+    if (a->f8->b[i].p != 0) Mem_FreeThunk((void *)a->f8->b[i].p);
+    if (a->f8->c[i].p != 0) Mem_FreeThunk((void *)a->f8->c[i].p);
     i++;
 c5:
     if (i < 3) goto b5;
-    func_02085914(a->f8, data_021316e8);
+    DList_RemoveAndFree(a->f8, data_021316e8);
 }

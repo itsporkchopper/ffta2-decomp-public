@@ -6,7 +6,7 @@ extern s32 func_020635d0(void *, s32);
 extern s32 func_020bb9e0(s32, s32, void *, s32);
 extern s32 func_02062228(void *, s32);
 extern void *func_020b4e18(s32, s32);
-extern s32 func_0208a674(void *, s32);
+extern s32 BitArray_Test(void *, s32);
 extern s32 func_02048e20(s32);
 
 s32 func_020ca144(A *a)
@@ -30,7 +30,7 @@ ibody:
     j = 0;
     goto jcond;
 jbody:
-    if (func_0208a674(e, j) != 0) {
+    if (BitArray_Test(e, j) != 0) {
         if (func_02048e20(j) != 0) return 1;
     }
     j++;

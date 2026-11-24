@@ -15,12 +15,12 @@ typedef struct {
 extern u8 gAuction[];
 extern u8 *func_020e89a0(void);
 extern s32 func_020e8a70(s32);
-extern u8 *func_0201f134(s32, s32, s32, s32);
+extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern s32 func_020a506c(void *, u32);
 extern s32 func_020a5178(void);
 extern void func_02085c0c(void *, void *, s32, s32, s32, s32, s32);
 extern void func_02011e04(void *, void *, s32);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 extern u8 *data_ov004_0213e0c8_p;
 
 void func_ov004_0213dc64(Arg *arg, s32 idx)
@@ -33,7 +33,7 @@ void func_ov004_0213dc64(Arg *arg, s32 idx)
     u8 buf[0x80];
     d = func_020e89a0();
     if (func_020e8a70(idx) == 0) return;
-    blk = func_0201f134(6, 0x200, 3, 1);
+    blk = Mem_AllocFromHeap(6, 0x200, 3, 1);
     n = 0;
     k = n;
     goto c;
@@ -57,5 +57,5 @@ c:
     if (k < 5) goto b;
 done:
     func_02011e04(*(u8 **)(*(u8 **)gAuction + 0x3c) + 0x6000, blk, 0x200);
-    func_0201f188(blk);
+    Mem_Free(blk);
 }

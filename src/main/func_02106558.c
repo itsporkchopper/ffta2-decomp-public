@@ -25,10 +25,10 @@ extern s32 func_020917cc(void);
 extern void func_02041dd0(u32);
 extern u32 func_020a4850(void *, u32);
 extern s32 func_02084a98(u32);
-extern void func_02084af8(u32, u32, u32);
+extern void Msg_LoadGroup(u32, u32, u32);
 extern s32 func_020a3ef4(void);
 extern void func_020e0f28(void);
-extern G *func_0201f134(u32, u32, u32, u32);
+extern G *Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_020917dc(u32);
@@ -38,7 +38,7 @@ extern void func_0210641c(void);
 extern s32 func_02106450(void);
 extern u8 *func_020cb288(u32);
 extern void func_0210647c(void);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 extern void func_020e0f6c(void);
 extern void func_020a3924(u32);
 extern void func_02084d38(u32);
@@ -56,7 +56,7 @@ extern s32 func_020ab878(void);
 
 static inline void fr(void *p)
 {
-    if (p != 0) func_0201f188(p);
+    if (p != 0) Mem_Free(p);
 }
 
 void func_02106558(S *self)
@@ -69,14 +69,14 @@ void func_02106558(S *self)
         if (func_020917cc() != 1) return;
         func_02041dd0(data_0211e7f0);
         data_0212f280 = func_020a4850(data_0211e824, 2);
-        if (func_02084a98(0x11) == 0) func_02084af8(6, 0x11, 1);
+        if (func_02084a98(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
         self->f8 = 1;
     case 1:
         if (func_02084a98(0x11) != 2) return;
         if (func_020a3ef4() == 0) return;
         func_020e0f28();
         if (data_02132400.f8 == 0) {
-            data_02132400.f8 = func_0201f134(0, 0x688, 5, 1);
+            data_02132400.f8 = Mem_AllocFromHeap(0, 0x688, 5, 1);
             MI_CpuFill8(data_02132400.f8, 0, 0x688);
             MI_CpuCopy8(data_0211b72c, data_02132400.f8, 10);
             func_020917dc(2);

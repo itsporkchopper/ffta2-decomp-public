@@ -8,7 +8,7 @@ extern s32 func_020b5424(u32 a, u32 b);
 extern s32 func_020c0300(u32 a, u32 b, u8 x, u8 y);
 extern u8 *func_020c2910(S *s, u8 x, u8 y);
 extern E *func_020c4bec(S *s);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
@@ -42,7 +42,7 @@ ib:
         }
         *(Pr *)(e->f + 4) = *(Pr *)q;
         *(Pr *)(e->f + 6) = *(Pr *)(q + 2);
-        e->f[7] = func_0201eb88(0);
+        e->f[7] = Rand_NextU32(0);
         e->f[0] = i;
         e->f[1] = jj;
         e->f[2] = ux;

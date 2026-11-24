@@ -11,13 +11,13 @@ extern s32 func_020917cc(void);
 extern void func_02041dd0(u32);
 extern u32 func_020a4850(const u8 *, s32);
 extern s32 func_02084a98(s32);
-extern void func_02084af8(s32, s32, s32);
+extern void Msg_LoadGroup(s32, s32, s32);
 extern s32 func_02091bfc(void);
 extern void func_020f867c(void);
 extern s32 func_020f86b0(void);
 extern void func_020f5f40(s32);
 extern void func_020f6074(s32);
-extern void func_0201f188(Q *);
+extern void Mem_Free(Q *);
 extern void func_020e0f6c(void);
 extern void func_020a3924(u32);
 extern void func_02084d38(s32);
@@ -38,7 +38,7 @@ extern void func_ov007_0213554c(void);
 extern s32 func_020ab878(void);
 extern s32 func_020a3ef4(void);
 extern void func_020e0f28(void);
-extern Q *func_0201f134(s32, s32, s32, s32);
+extern Q *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MI_CpuCopy8(const u8 *, void *, s32);
 
@@ -52,7 +52,7 @@ void func_020f87d0(u32 *self)
         if (func_020917cc() != 1) return;
         func_02041dd0(data_0211e48c);
         data_0212f280 = func_020a4850(data_0211e4a8, 2);
-        if (func_02084a98(0x11) == 0) func_02084af8(6, 0x11, 1);
+        if (func_02084a98(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
         self[2] = 1;
     case 1:
         if (func_02084a98(0x11) != 2) return;
@@ -63,7 +63,7 @@ void func_020f87d0(u32 *self)
             self[2] = 6;
             return;
         }
-        data_02131b7c.q = func_0201f134(0, 0x67c, 5, 1);
+        data_02131b7c.q = Mem_AllocFromHeap(0, 0x67c, 5, 1);
         MI_CpuFill8(data_02131b7c.q, 0, 0x67c);
         MI_CpuCopy8(data_0211b23c, data_02131b7c.q, 0xc);
         func_020f5f40(0);
@@ -88,7 +88,7 @@ void func_020f87d0(u32 *self)
             func_020f5f40(0);
             func_020f6074(0);
             if (data_02131b7c.q != 0) {
-                if (data_02131b7c.q != 0) func_0201f188(data_02131b7c.q);
+                if (data_02131b7c.q != 0) Mem_Free(data_02131b7c.q);
                 data_02131b7c.q = 0;
             }
             func_020e0f6c();

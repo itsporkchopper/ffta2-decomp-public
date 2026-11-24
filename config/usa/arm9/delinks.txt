@@ -2604,7 +2604,7 @@ src/main/func_0201d8a4.c:
     complete
     .text       start:0x0201d8a4 end:0x0201d8b4
 
-src/main/func_0201ea78.c:
+src/main/Pad_Reset.c:
     complete
     .text       start:0x0201ea78 end:0x0201eab4
 
@@ -2620,7 +2620,7 @@ src/main/func_0201d968.c:
     complete
     .text       start:0x0201d968 end:0x0201d990
 
-src/main/func_0201eac8.c:
+src/main/Pad_GetHeld.c:
     complete
     .text       start:0x0201eac8 end:0x0201ead8
 
@@ -2628,7 +2628,7 @@ src/main/func_0201d990.c:
     complete
     .text       start:0x0201d990 end:0x0201d9b0
 
-src/main/func_0201ead8.c:
+src/main/Pad_GetPressed.c:
     complete
     .text       start:0x0201ead8 end:0x0201eae8
 
@@ -2636,15 +2636,15 @@ src/main/func_0201d9b0.c:
     complete
     .text       start:0x0201d9b0 end:0x0201d9d0
 
-src/main/func_0201eae8.c:
+src/main/Pad_GetRepeat.c:
     complete
     .text       start:0x0201eae8 end:0x0201eaf8
 
-src/main/func_0201eaf8.c:
+src/main/Pad_GetReleased.c:
     complete
     .text       start:0x0201eaf8 end:0x0201eb08
 
-src/main/func_0201eb08.c:
+src/main/Pad_ClearPressed.c:
     complete
     .text       start:0x0201eb08 end:0x0201eb1c
 
@@ -2656,23 +2656,23 @@ src/main/func_020170e8.c:
     complete
     .text       start:0x020170e8 end:0x02017128
 
-src/main/func_0201dcb8.c:
+src/main/Task_Kill.c:
     complete
     .text       start:0x0201dcb8 end:0x0201dcc4
 
-src/main/func_0201dcc4.c:
+src/main/Task_KillById.c:
     complete
     .text       start:0x0201dcc4 end:0x0201dcf4
 
-src/main/func_0201dd24.c:
+src/main/Task_PauseById.c:
     complete
     .text       start:0x0201dd24 end:0x0201dd54
 
-src/main/func_0201dd54.c:
+src/main/Task_Resume.c:
     complete
     .text       start:0x0201dd54 end:0x0201dd60
 
-src/main/func_0201dcf4.c:
+src/main/Task_Pause.c:
     complete
     .text       start:0x0201dcf4 end:0x0201dd24
 
@@ -2728,15 +2728,15 @@ src/main/func_0201eb38.c:
     complete
     .text       start:0x0201eb38 end:0x0201eb88
 
-src/main/func_0201eb88.c:
+src/main/Rand_NextU32.c:
     complete
     .text       start:0x0201eb88 end:0x0201ebc8
 
-src/main/func_0201ebc8.c:
+src/main/LineStepper_Init.c:
     complete
     .text       start:0x0201ebc8 end:0x0201ec58
 
-src/main/func_0201ec58.c:
+src/main/LineStepper_Step.c:
     complete
     .text       start:0x0201ec58 end:0x0201ecf0
 
@@ -2804,7 +2804,7 @@ src/main/func_0201eeb4.c:
     complete
     .text       start:0x0201eeb4 end:0x0201eec0
 
-src/main/func_0201eec0.c:
+src/main/Mem_GetHeapEntry.c:
     complete
     .text       start:0x0201eec0 end:0x0201eed8
 
@@ -2860,11 +2860,11 @@ src/main/func_0201c6e4.c:
     complete
     .text       start:0x0201c6e4 end:0x0201c768
 
-src/main/func_0201f134.c:
+src/main/Mem_AllocFromHeap.c:
     complete
     .text       start:0x0201f134 end:0x0201f188
 
-src/main/func_0201f188.c:
+src/main/Mem_Free.c:
     complete
     .text       start:0x0201f188 end:0x0201f1a4
 
@@ -3652,7 +3652,7 @@ src/main/func_0202336c.c:
     complete
     .text       start:0x0202336c end:0x02023424
 
-src/main/func_0201d9d0.c:
+src/main/Task_RunAll.c:
     complete
     .text       start:0x0201d9d0 end:0x0201db2c
 
@@ -5472,7 +5472,7 @@ src/main/func_02042798.c:
     complete
     .text       start:0x02042798 end:0x020427b8
 
-src/main/func_020427b8.c:
+src/main/Mem_AllocHeap5Tail.c:
     complete
     .text       start:0x020427b8 end:0x020427d8
 
@@ -5524,19 +5524,19 @@ src/main/func_02041584.c:
     complete
     .text       start:0x02041584 end:0x020415a0
 
-src/main/func_020415a0.c:
+src/main/List_Append.c:
     complete
     .text       start:0x020415a0 end:0x020415d8
 
-src/main/func_020415d8.c:
+src/main/List_Prepend.c:
     complete
     .text       start:0x020415d8 end:0x020415ec
 
-src/main/func_020415ec.c:
+src/main/List_Remove.c:
     complete
     .text       start:0x020415ec end:0x02041624
 
-src/main/func_02041624.c:
+src/main/List_FindByKey.c:
     complete
     .text       start:0x02041624 end:0x0204164c
 
@@ -5544,7 +5544,7 @@ src/main/func_0204164c.c:
     complete
     .text       start:0x0204164c end:0x020416a4
 
-src/main/func_020416a4.c:
+src/main/List_Count.c:
     complete
     .text       start:0x020416a4 end:0x020416c8
 
@@ -5804,7 +5804,7 @@ src/main/func_02047518.c:
     complete
     .text       start:0x02047518 end:0x02047564
 
-src/main/func_02047564.c:
+src/main/Dir_GetDelta.c:
     complete
     .text       start:0x02047564 end:0x020475bc
 
@@ -5996,7 +5996,7 @@ src/main/func_020458f4.c:
     complete
     .text       start:0x020458f4 end:0x02045908
 
-src/main/func_02049d5c.c:
+src/main/Rand_NextU16.c:
     complete
     .text       start:0x02049d5c end:0x02049d74
 
@@ -6260,7 +6260,7 @@ src/main/func_02048528.c:
     complete
     .text       start:0x02048528 end:0x0204856c
 
-src/main/func_0204867c.c:
+src/main/Color_Bgr555ToFx32.c:
     complete
     .text       start:0x0204867c end:0x020486b0
 
@@ -6600,7 +6600,7 @@ src/main/func_02051684.c:
     complete
     .text       start:0x02051684 end:0x02051760
 
-src/main/func_02053150.c:
+src/main/Obj_FindById.c:
     complete
     .text       start:0x02053150 end:0x02053188
 
@@ -7284,7 +7284,7 @@ src/main/func_0205a4c4.c:
     complete
     .text       start:0x0205a4c4 end:0x0205a4e8
 
-src/main/func_0205a4e8.c:
+src/main/Color_ClampChannel.c:
     complete
     .text       start:0x0205a4e8 end:0x0205a508
 
@@ -9892,7 +9892,7 @@ src/main/func_0207c5c4.c:
     complete
     .text       start:0x0207c5c4 end:0x0207c654
 
-src/main/func_0207c654.c:
+src/main/Array_ContainsS16.c:
     complete
     .text       start:0x0207c654 end:0x0207c684
 
@@ -10292,15 +10292,15 @@ src/main/func_02082618.c:
     complete
     .text       start:0x02082618 end:0x020826a0
 
-src/main/func_02085864.c:
+src/main/DList_Append.c:
     complete
     .text       start:0x02085864 end:0x020858ac
 
-src/main/func_020858ac.c:
+src/main/DList_Remove.c:
     complete
     .text       start:0x020858ac end:0x02085914
 
-src/main/func_02085914.c:
+src/main/DList_RemoveAndFree.c:
     complete
     .text       start:0x02085914 end:0x0208592c
 
@@ -10356,7 +10356,7 @@ src/main/func_02086658.c:
     complete
     .text       start:0x02086658 end:0x02086664
 
-src/main/func_02086664.c:
+src/main/Util_ZeroToOne.c:
     complete
     .text       start:0x02086664 end:0x02086670
 
@@ -10444,7 +10444,7 @@ src/main/func_020883f4.c:
     complete
     .text       start:0x020883f4 end:0x02088410
 
-src/main/func_02086148.c:
+src/main/Pool_AllocEntry.c:
     complete
     .text       start:0x02086148 end:0x020861a0
 
@@ -10520,7 +10520,7 @@ src/main/func_02086220.c:
     complete
     .text       start:0x02086220 end:0x02086244
 
-src/main/func_02086244.c:
+src/main/DList_FreeAllToPool.c:
     complete
     .text       start:0x02086244 end:0x02086284
 
@@ -10532,7 +10532,7 @@ src/main/func_020862b4.c:
     complete
     .text       start:0x020862b4 end:0x02086304
 
-src/main/func_020861a0.c:
+src/main/Pool_AllocEntryThunk.c:
     complete
     .text       start:0x020861a0 end:0x020861ac
 
@@ -10552,7 +10552,7 @@ src/main/func_020860d4.c:
     complete
     .text       start:0x020860d4 end:0x0208610c
 
-src/main/func_0208610c.c:
+src/main/Mem_FreeThunk.c:
     complete
     .text       start:0x0208610c end:0x02086118
 
@@ -10564,11 +10564,11 @@ src/main/func_0207e270.c:
     complete
     .text       start:0x0207e270 end:0x0207ea24
 
-src/main/func_0208a674.c:
+src/main/BitArray_Test.c:
     complete
     .text       start:0x0208a674 end:0x0208a6a4
 
-src/main/func_0208a6a4.c:
+src/main/BitArray_Set.c:
     complete
     .text       start:0x0208a6a4 end:0x0208a6ec
 
@@ -21790,11 +21790,11 @@ src/main/func_0201f6a8.c:
     complete
     .text       start:0x0201f6a8 end:0x0201f7e4
 
-src/main/func_0201db30.c:
+src/main/Task_Create.c:
     complete
     .text       start:0x0201db30 end:0x0201dcb8
 
-src/main/func_0201e8a8.c:
+src/main/Pad_Update.c:
     complete
     .text       start:0x0201e8a8 end:0x0201ea78
 
@@ -21890,7 +21890,7 @@ src/main/func_02087ce0.c:
     complete
     .text       start:0x02087ce0 end:0x02087d20
 
-src/main/func_02084af8.c:
+src/main/Msg_LoadGroup.c:
     complete
     .text       start:0x02084af8 end:0x02084bc0
 
@@ -21898,7 +21898,7 @@ src/main/func_02087eb8.c:
     complete
     .text       start:0x02087eb8 end:0x02087fbc
 
-src/main/func_020427d8.c:
+src/main/Mem_AllocHeap5.c:
     complete
     .text       start:0x020427d8 end:0x02042800
 
@@ -21954,7 +21954,7 @@ src/main/func_020a4d00.c:
     complete
     .text       start:0x020a4d00 end:0x020a4d78
 
-src/main/func_02086094.c:
+src/main/Mem_AllocSigned.c:
     complete
     .text       start:0x02086094 end:0x020860b8
 
@@ -22422,7 +22422,7 @@ src/main/func_02085258.c:
     complete
     .text       start:0x02085258 end:0x02085318
 
-src/main/func_020850f8.c:
+src/main/Msg_GetString.c:
     complete
     .text       start:0x020850f8 end:0x02085224
 
@@ -22622,7 +22622,7 @@ src/main/func_020012e0.c:
     complete
     .text       start:0x020012e0 end:0x02001500
 
-src/main/func_0201e858.c:
+src/main/Pad_Init.c:
     complete
     .text       start:0x0201e858 end:0x0201e8a8
 

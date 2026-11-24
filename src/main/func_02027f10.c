@@ -9,7 +9,7 @@ extern void func_02023200(u32 a);
 extern void func_02023f58(u32 a, u32 b);
 extern void func_0209083c(void);
 extern s32 func_02090f08(void);
-extern void func_0201db30(u32 a, void *f, u32 c, u32 d);
+extern void Task_Create(u32 a, void *f, u32 c, u32 d);
 extern void func_02027ee4(void);
 
 void func_02027f10(u32 p)
@@ -27,7 +27,7 @@ void func_02027f10(u32 p)
     func_02023f58(1, 1);
     func_0209083c();
     if (func_02090f08() != 0) {
-        func_0201db30(5, func_02027ee4, 0x400, 0xad);
+        Task_Create(5, func_02027ee4, 0x400, 0xad);
     } else {
         data_021289cc.f8 = 0;
     }

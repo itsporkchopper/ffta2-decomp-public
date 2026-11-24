@@ -9,7 +9,7 @@ extern s32 func_020b59a8(s32 a, s32 b, s32 c);
 extern s32 func_020b6140(s32 a, s32 b);
 extern Q *func_020cb02c(s32 i);
 extern void func_020b7ffc(void *src, P2 *dst);
-extern s32 func_0208a674(P2 *p, s32 b);
+extern s32 BitArray_Test(P2 *p, s32 b);
 extern s32 func_020b801c(s32 a, s32 b, s32 c);
 
 s32 func_020b80c8(s32 a, s32 b, s32 c, s32 d, s32 e, s32 *f)
@@ -45,7 +45,7 @@ body:
     }
     q = func_020cb02c(i);
     func_020b7ffc(&q->pt, tp);
-    if (func_0208a674(tp, b) == 0) goto next;
+    if (BitArray_Test(tp, b) == 0) goto next;
     if (flag != 0) {
         if (func_020b801c(b, c, (u8)i) == 0) goto next;
     }

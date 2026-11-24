@@ -18,7 +18,7 @@ extern void func_0208fa4c(s32, s32);
 extern void func_0208fc00(u32);
 extern void MI_CpuFill8();
 extern void func_0209001c();
-extern void func_0201ebc8();
+extern void LineStepper_Init();
 
 void func_02090b20(u32 a0)
 {
@@ -75,11 +75,11 @@ ycond:
         data_0212eea8->b0 = 1;
         if (data_0212eea8->b0 != 0) {
             func_0209001c(L.r[0], L.r[1], a0, 0, 1);
-            func_0201ebc8(data_0212eea8->f_a8, 0x1000, 0, (s16)sc, (s16)a0);
+            LineStepper_Init(data_0212eea8->f_a8, 0x1000, 0, (s16)sc, (s16)a0);
             data_0212eea8->c0 = 0;
         } else {
             func_0209001c(L.r[0], L.r[1], a0, 0, 0);
-            func_0201ebc8(data_0212eea8->f_a8, 0, 0, 0x4000, (s16)a0);
+            LineStepper_Init(data_0212eea8->f_a8, 0, 0, 0x4000, (s16)a0);
             data_0212eea8->c0 = 0x1000 - sc;
         }
         data_0212eea8->b3 = 1;

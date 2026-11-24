@@ -16,7 +16,7 @@ extern u8 *func_020e89a0(void);
 extern int func_020e88e8(int);
 extern int func_020e89b4(int);
 extern int func_020e8a70(int);
-extern u32 func_0201eb88(int);
+extern u32 Rand_NextU32(int);
 extern void func_02091a9c(int);
 extern void func_02091b20(int);
 extern void func_ov004_02134510(u16);
@@ -81,7 +81,7 @@ d2:
             (t == 0x20 && func_020e8a70(func_020e89b4(data_021318a6)))) {
             p = P; v = *(u16 *)(p + 0x8da2);
         } else {
-            switch (func_0201eb88(0) % 3) {
+            switch (Rand_NextU32(0) % 3) {
             case 0: p = P; v = *(u16 *)(p + 0x8da4); break;
             case 1: p = P; v = *(u16 *)(p + 0x8da6); break;
             default: p = P; v = *(u16 *)(p + 0x8da8); break;

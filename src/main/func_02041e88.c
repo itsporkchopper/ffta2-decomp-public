@@ -16,7 +16,7 @@ extern s32 data_02128fb8[];
 extern u8 *data_02129038;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_0201b1fc(void);
-extern u8 *func_0201f134(u32, u32, u32, u32);
+extern u8 *Mem_AllocFromHeap(u32, u32, u32, u32);
 
 void func_02041e88(void)
 {
@@ -31,7 +31,7 @@ body:
 cond:
     if (i < 0x20) goto body;
     func_0201b1fc();
-    p = func_0201f134(1, 0x59800, 1, 1);
+    p = Mem_AllocFromHeap(1, 0x59800, 1, 1);
     data_02129038 = p;
     data_0212903c[0].p = p;
     data_0212903c[0].sz = 0x7800;

@@ -18,7 +18,7 @@ typedef struct {
 extern u8 *func_ov011_021345dc(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020b5980(u8 *, s32);
-extern u32 func_020850f8(u16, s32, s32);
+extern u32 Msg_GetString(u16, s32, s32);
 extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern void func_ov011_02134c58(void *, s32, s32, s32);
@@ -35,7 +35,7 @@ s32 func_ov011_02136648(Self *self) {
 body:
     if (func_020b5980(o, i) != 0) {
         self->tab[n].h4 = i;
-        self->tab[n].w0 = func_020850f8(self->tab[n].h4 + 0x2ee0, 0, 0);
+        self->tab[n].w0 = Msg_GetString(self->tab[n].h4 + 0x2ee0, 0, 0);
         n++;
     }
     i++;

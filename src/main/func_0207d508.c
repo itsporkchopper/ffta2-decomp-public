@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern s32 func_0208a674(void *a, s32 i);
+extern s32 BitArray_Test(void *a, s32 i);
 extern void func_0206ee28(void *a, s32 i);
 
 void func_0207d508(void *a, void *b, void *c) {
     s32 i = 0;
     goto cond;
 body:
-    if (func_0208a674(a, i) != 0) {
+    if (BitArray_Test(a, i) != 0) {
         func_0206ee28((i == 0x13 || i == 0x3b) ? c : b, i + 0xd);
     }
     i++;

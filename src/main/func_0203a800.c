@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct N { struct N *next; u32 pad[3]; s32 f10; } N;
-extern void func_0201dcb8(s32);
-extern void func_0201f188(void *);
+extern void Task_Kill(s32);
+extern void Mem_Free(void *);
 s32 func_0203a800(u8 *o) {
     N *n;
     s32 r;
@@ -9,10 +9,10 @@ s32 func_0203a800(u8 *o) {
     n = *(N **)(o + 0x220);
     goto cond;
 body:
-    func_0201dcb8(n->f10);
+    Task_Kill(n->f10);
     n = n->next;
 cond:
     if (n != 0) goto body;
-    func_0201f188(o);
+    Mem_Free(o);
     return r;
 }

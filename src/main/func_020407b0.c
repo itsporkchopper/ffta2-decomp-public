@@ -10,9 +10,9 @@ typedef struct R { struct R *next; u8 p0[0x2c]; E e[4]; u8 p1[0x140 - 0x30 - 4 *
 typedef struct { u8 pad[0x5fa0]; G *g; R *list; } S;
 
 extern void MI_CpuCopy8(void *a, void *b, void *c);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 extern void func_02042778(void);
-extern void *func_02041624(void *a, u32 b);
+extern void *List_FindByKey(void *a, u32 b);
 
 #pragma opt_strength_reduction off
 #define LOOPA(head, fld) \
@@ -24,7 +24,7 @@ b##head##fld: \
     if (q->f10 != 0) { \
         v = s->g->fdc(f); \
         MI_CpuCopy8(q->f10, v, f); \
-        func_0201f188(q->f10); \
+        Mem_Free(q->f10); \
         q->f10 = v; \
     } \
     q = q->next; \
@@ -41,7 +41,7 @@ e##head##fld: \
         v = s->g->fd8(f); \
         if (v == 0) goto n##head##fld; \
         MI_CpuCopy8(q->f10, v, f); \
-        func_0201f188(q->f10); \
+        Mem_Free(q->f10); \
         q->f10 = v; \
     } \
 n##head##fld: \
@@ -90,7 +90,7 @@ ib:
             k = x->f8[7];
             x->f4 = x->f0->f18->f10 + *(u16 *)(x->f0->f18->f10 + k * 8);
             if (x->f14 != 0) {
-                u8 *t = func_02041624(a->g->l4, k | ((u32)x->f0->f1c << 16));
+                u8 *t = List_FindByKey(a->g->l4, k | ((u32)x->f0->f1c << 16));
                 if (t != 0 && *(void **)(t + 0x10) != 0) {
                     x->f14 = *(void **)(t + 0x10);
                 }

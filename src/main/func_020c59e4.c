@@ -24,7 +24,7 @@ extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, s32 x, s32 y, u32 n);
 extern s32 func_020c0fa0(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c4bec(S *s);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -146,7 +146,7 @@ s32 func_020c59e4(S *s, u32 id, s32 flag, s32 x)
         { u8 a = q2[0], b = q2[1]; e[4] = a; e[5] = b; }
         { u8 a = q2[2], b = q2[3]; e[6] = a; e[7] = b; }
         e[6] = t;
-        e[7] = func_0201eb88(0);
+        e[7] = Rand_NextU32(0);
         e[2] = b2d;
         e[3] = b2c;
         e[0] = p->x;

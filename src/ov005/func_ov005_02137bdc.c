@@ -16,7 +16,7 @@ extern void func_ov005_0213627c(O *);
 extern void func_ov005_02136334(O *);
 extern s32 func_ov005_021335f8(void);
 extern void func_020e8948(s32, u32);
-extern Task *func_0201db30(s32, void *, s32, s32);
+extern Task *Task_Create(s32, void *, s32, s32);
 extern void func_ov005_02137b14(void);
 extern void func_ov005_02134a60(s32, s32);
 extern void func_ov005_02137b9c(s32);
@@ -94,7 +94,7 @@ unit_body:
             func_020e8948(id, v18);
             s1c[0] = 0;
             s1c[1] = i;
-            t = func_0201db30(6, func_ov005_02137b14, 0x1000, *(s16 *)obj);
+            t = Task_Create(6, func_ov005_02137b14, 0x1000, *(s16 *)obj);
             t->arg = s1c;
             func_ov005_02134a60(i, 1);
             k = 0;

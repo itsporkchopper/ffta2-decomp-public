@@ -53,7 +53,7 @@ extern s32 func_020643cc(u8 *, u32);
 extern void func_0206eb8c(u32);
 extern s32 func_0206da64(u32);
 extern void func_0206d9d4(u32);
-extern void func_0201dcb8(u32);
+extern void Task_Kill(u32);
 extern s32 func_020894c8(void);
 extern s32 func_020907c0(u32);
 extern s32 func_020cae38(void);
@@ -231,7 +231,7 @@ void func_020992b4(A *a)
     }
     case 19:
         if (t->fc == 0) return;
-        if (t->f8 != 0) func_0201dcb8(t->f8);
+        if (t->f8 != 0) Task_Kill(t->f8);
         t->fd = 1;
         return;
     case 26:

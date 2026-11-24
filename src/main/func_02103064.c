@@ -3,19 +3,19 @@
 typedef struct { u8 pad[8]; u8 *f8; void (*fc)(s32); } A;
 typedef struct { u8 pad[2]; u16 f2; u8 pad2[2]; u16 f6; } Q;
 extern u8 data_0211e754[];
-extern void func_020427b8(void);
+extern void Mem_AllocHeap5Tail(void);
 extern void func_02102f6c(void);
 extern Q *func_02049090(void *, s32 *, void *, void *);
 extern s32 func_0203c1b8(void);
-extern s32 func_020427d8(void);
+extern s32 Mem_AllocHeap5(void);
 extern s32 func_020a23b8(s32);
 extern s32 func_020a25e8(s32);
 extern void func_0203c1c8(s32, Q *, s32, s32);
 extern s32 func_0203c210(Q *, s32);
 extern s32 func_020836e8(s32, s32);
 extern s32 func_0203c24c(Q *, s32);
-extern void func_0201f188(Q *);
-extern u8 *func_0201db30(s32, void *, s32, s32);
+extern void Mem_Free(Q *);
+extern u8 *Task_Create(s32, void *, s32, s32);
 
 void func_02103064(A *a)
 {
@@ -27,13 +27,13 @@ void func_02103064(A *a)
     u8 *o;
     Q *q;
     o = a->f8;
-    q = func_02049090(data_0211e754, &sp, a, (void *)func_020427b8);
+    q = func_02049090(data_0211e754, &sp, a, (void *)Mem_AllocHeap5Tail);
     if (q == 0) {
         *(s32 *)(o + 0xe0) = -1;
         return;
     }
     func_0203c1b8();
-    h = func_020427d8();
+    h = Mem_AllocHeap5();
     x = func_020a23b8(q->f2 << 4);
     y = func_020a25e8(q->f6 << 4);
     func_0203c1c8(h, q, x, y);
@@ -49,11 +49,11 @@ c3: if ((x = func_0203c24c(q, y)) == 0) goto b3;
     goto c4;
 b4: a->fc(1);
 c4: if (func_020836e8(x, y) != 0) goto b4;
-    func_0201f188(q);
+    Mem_Free(q);
     a->fc(1);
     *(s32 *)(o + 0xe0) = h;
     {
-        u8 *r = func_0201db30(6, (void *)func_02102f6c, 0, 0xb5);
+        u8 *r = Task_Create(6, (void *)func_02102f6c, 0, 0xb5);
         *(u8 **)(o + 0xe4) = r;
         *(u8 **)(r + 8) = o;
     }

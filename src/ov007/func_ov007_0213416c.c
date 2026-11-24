@@ -10,8 +10,8 @@ typedef struct Sx {
     s32 b5 : 1;
 } Sx;
 
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
 extern void func_020ac718(u32 a);
 
 void func_ov007_0213416c(Sx *a)
@@ -20,8 +20,8 @@ void func_ov007_0213416c(Sx *a)
     if (a->b5 != 0) {
         return;
     }
-    t = func_0201ead8();
-    r = func_0201eae8();
+    t = Pad_GetPressed();
+    r = Pad_GetRepeat();
     if (t & 0x200) {
         v = 1;
     } else if (t & 0x100) {

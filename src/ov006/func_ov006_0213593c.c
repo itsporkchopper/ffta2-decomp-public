@@ -32,7 +32,7 @@ extern void func_020b26d8(s32);
 extern s32 func_020b204c(s32);
 extern void func_020e0f6c(void);
 extern void func_0201ddf8(CB *, s32);
-extern void func_0201dcb8(s32);
+extern void Task_Kill(s32);
 extern void func_02102a44(s32, s32);
 extern void func_02102d24(void);
 extern void func_02102954(void *, s32);
@@ -46,7 +46,7 @@ extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
 extern void func_020f65b8(void);
-extern void func_0201f188(s32);
+extern void Mem_Free(s32);
 extern void func_020a152c(void);
 
 #pragma opt_strength_reduction off
@@ -85,12 +85,12 @@ cond:
   w3:
     if (func_020b204c(h) == 0) { a->f(1); goto w3; }
     func_0201ddf8(a, 0);
-    func_0201dcb8(data_ov006_02136200->f0);
-    func_0201dcb8(data_ov006_02136200->f4);
-    func_0201dcb8(data_ov006_02136200->f8);
-    func_0201dcb8(data_ov006_02136200->fc);
-    func_0201dcb8(data_ov006_02136200->f10);
-    func_0201dcb8(data_ov006_02136200->f14);
+    Task_Kill(data_ov006_02136200->f0);
+    Task_Kill(data_ov006_02136200->f4);
+    Task_Kill(data_ov006_02136200->f8);
+    Task_Kill(data_ov006_02136200->fc);
+    Task_Kill(data_ov006_02136200->f10);
+    Task_Kill(data_ov006_02136200->f14);
     switch (data_ov006_02136100) {
     case 2:
         func_02102a44(0, -1);
@@ -113,11 +113,11 @@ cond:
     func_020a3cb8();
     func_020b1950();
     func_020f65b8();
-    if (data_ov006_02136200->f5c0 != 0) func_0201f188(data_ov006_02136200->f5c0);
-    if (data_ov006_02136200->f5c4 != 0) func_0201f188(data_ov006_02136200->f5c4);
-    if (data_ov006_02136200->f5c8 != 0) func_0201f188(data_ov006_02136200->f5c8);
-    func_0201f188(data_ov006_02136200->f108);
-    func_0201f188((s32)data_ov006_02136200);
+    if (data_ov006_02136200->f5c0 != 0) Mem_Free(data_ov006_02136200->f5c0);
+    if (data_ov006_02136200->f5c4 != 0) Mem_Free(data_ov006_02136200->f5c4);
+    if (data_ov006_02136200->f5c8 != 0) Mem_Free(data_ov006_02136200->f5c8);
+    Mem_Free(data_ov006_02136200->f108);
+    Mem_Free((s32)data_ov006_02136200);
     data_ov006_02136200 = 0;
     func_020a152c();
 }

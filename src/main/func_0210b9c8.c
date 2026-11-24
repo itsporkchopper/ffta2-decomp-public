@@ -12,9 +12,9 @@ typedef struct {
     void *f1e8;
 } O;
 
-extern s32 func_0201ead8(void);
-extern s32 func_0201eae8(void);
-extern s32 func_0201eac8(void);
+extern s32 Pad_GetPressed(void);
+extern s32 Pad_GetRepeat(void);
+extern s32 Pad_GetHeld(void);
 extern s32 func_020ca450(void);
 extern void func_020b472c(void *p, s32 a, s32 b, s32 c, s32 d);
 
@@ -25,8 +25,8 @@ void func_0210b9c8(O *o)
 
     if (o == 0 || (p = o->f1e8) == 0) return;
     if (o->f80_5) return;
-    a = func_0201ead8();
-    b = func_0201eae8();
-    c = func_0201eac8();
+    a = Pad_GetPressed();
+    b = Pad_GetRepeat();
+    c = Pad_GetHeld();
     func_020b472c(p, a, b, c, func_020ca450());
 }

@@ -73,7 +73,7 @@ extern void func_ov011_021346bc(Self *, s32);
 extern Obj *func_020b1888(void *, s32);
 extern void func_ov011_02134aec(Self *);
 extern void func_020e0c78(s32, s32);
-extern u32 func_020850f8(u16, s32, s32);
+extern u32 Msg_GetString(u16, s32, s32);
 extern u32 func_020a51d4(void *, u32);
 extern u8 *func_ov011_021345dc(Self *);
 extern s32 func_020efde8(u8 *, u32, s32, u8 *);
@@ -121,7 +121,7 @@ s32 func_ov011_02136d0c(Self *self) {
     tab = self->tab;
     e = (Ent *)(tab + 0x6a0);
     e->h4 = self->w208;
-    e->w0 = func_020850f8(e->h4 + 0x2af8, 0, 0);
+    e->w0 = Msg_GetString(e->h4 + 0x2af8, 0, 0);
     ((Tab *)tab)->b80 = func_020a51d4(tab, e->h4);
     o = func_ov011_021345dc(self);
     if (self->in->h600 == 0x12 || self->in->h600 == 0x13 || self->in->h600 == 0x16) {
@@ -135,7 +135,7 @@ body: {
         off = i * 12;
         h = *(u16 *)(tab + off + 0x6d4);
         e->h4 = h;
-        e->w0 = func_020850f8(h + 0xbb8, 0, 0);
+        e->w0 = Msg_GetString(h + 0xbb8, 0, 0);
         e->lo = *(u8 *)(tab + off + 0x6da);
         if (o == 0) {
             if (*(u8 *)(tab + off + 0x6d7) == 0) {

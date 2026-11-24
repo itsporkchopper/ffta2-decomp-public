@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void *func_020b1a04(void);
-extern void *func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void func_020b1bc4(void *o, u32 size, u32 vt, void *src, u32 a, u32 b);
 
 void *func_020b1cfc(void *self, u32 size, u32 vt, void *src)
@@ -20,7 +20,7 @@ void *func_020b1cfc(void *self, u32 size, u32 vt, void *src)
             }
         }
         if (flag == 0) {
-            p = func_0201f134(3, (s32)size >= 0 ? (s32)size : -(s32)size, 2, 0);
+            p = Mem_AllocFromHeap(3, (s32)size >= 0 ? (s32)size : -(s32)size, 2, 0);
         }
     }
     switch ((u32)self) {

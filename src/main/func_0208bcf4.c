@@ -15,7 +15,7 @@ typedef struct { u8 p0[0x10]; u8 off; u8 n; } D;
 extern s32 func_0208afa0(void *);
 extern void func_0208b840(void *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void *func_0201f134(s32, s32, s32, s32);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 void func_0208bcf4(S *s0, D *d0)
@@ -68,7 +68,7 @@ c2:
         Ent *q;
         u8 *t;
         s32 sz = n << 4;
-        q = func_0201f134(6, sz >= 0 ? sz : -sz, 5, 1);
+        q = Mem_AllocFromHeap(6, sz >= 0 ? sz : -sz, 5, 1);
         MI_CpuFill8(q, 0, sz);
         i = 0;
         s->fec = q;

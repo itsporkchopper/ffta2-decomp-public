@@ -2,7 +2,7 @@
 extern s32 data_02131100;
 extern struct { u16 h; u16 p; } data_02131130[];
 extern struct { u8 b; u8 p[3]; } data_02131132[];
-extern u32 func_020850f8(u32 a, s32 b, s32 c);
+extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern void func_0206e018(u32 a, u8 *b, u8 *c);
 extern s32 func_020bcd18(u32 a, u32 b);
 extern s32 func_020bcd68(s32 a);
@@ -10,8 +10,8 @@ extern s32 func_020986d0(u32 a);
 extern s32 func_02098938(u32 a);
 extern s32 func_020b5980(u32 a, s32 b);
 extern s32 func_020d0bf8(s32 a);
-extern s32 func_0208a674(u8 *p, s32 i);
-extern void func_0208a6a4(u8 *p, s32 i, s32 v);
+extern s32 BitArray_Test(u8 *p, s32 i);
+extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern void func_020bd444(void *self, s32 i);
 typedef struct {
     u8 pad0[0x7c];
@@ -62,7 +62,7 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
         }
         if (r4 != 0) {
             self->a = r4;
-            *(u32 *)(b + 4) = func_020850f8((u16)(r4 + 0x4d + 0x2300), 0, 0);
+            *(u32 *)(b + 4) = Msg_GetString((u16)(r4 + 0x4d + 0x2300), 0, 0);
             *(u16 *)(b + 0x408) = 1;
             r6 = 1;
         } else {
@@ -71,31 +71,31 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
                 self->a = r;
                 v = func_020bcd68(r);
                 self->d = 1;
-                *(u32 *)(b + 4) = func_020850f8((u16)(v + 0x35c + 0x2000), 0, 0);
+                *(u32 *)(b + 4) = Msg_GetString((u16)(v + 0x35c + 0x2000), 0, 0);
                 *(u16 *)(b + 0x408) = 1;
                 r6 = 1;
             }
         }
         if (r6 != 0) {
             if (func_020b5980(self->f7c, 0xb) != 0 || func_020b5980(self->f7c, 0x20) != 0 || func_020b5980(self->f7c, 0xe) != 0) func_020bd444(self, 0);
-            if ((self->f5ac & 1) == 0) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, 0, 1);
+            if ((self->f5ac & 1) == 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, 0, 1);
             n++;
         }
     }
-    *(u32 *)(b + n * 4 + 4) = func_020850f8(0x2335, 0, 0);
+    *(u32 *)(b + n * 4 + 4) = Msg_GetString(0x2335, 0, 0);
     *(u16 *)(b + n * 2 + 0x408) = 2;
-    if ((self->f5ac & 2) == 0) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, n, 1);
+    if ((self->f5ac & 2) == 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n, 1);
     h = self->f7c;
     if (either(h, 0x1f, 0x46) != 0) func_020bd444(self, n);
-    *(u32 *)(b + (n + 1) * 4 + 4) = func_020850f8(0x2336, 0, 0);
+    *(u32 *)(b + (n + 1) * 4 + 4) = Msg_GetString(0x2336, 0, 0);
     *(u16 *)(b + (n + 1) * 2 + 0x408) = 3;
-    if ((self->f5ac & 1) == 0) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, n + 1, 1);
-    if (func_020d0bf8(0x32) != 0) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, n + 1, 1);
+    if ((self->f5ac & 1) == 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 1, 1);
+    if (func_020d0bf8(0x32) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 1, 1);
     if (func_020b5980(self->f7c, 0xb) != 0 || func_020b5980(self->f7c, 0x20) != 0) func_020bd444(self, n + 1);
-    *(u32 *)(b + (n + 2) * 4 + 4) = func_020850f8(0x2337, 0, 0);
+    *(u32 *)(b + (n + 2) * 4 + 4) = Msg_GetString(0x2337, 0, 0);
     *(u16 *)(b + (n + 2) * 2 + 0x408) = 4;
-    if (func_020d0bf8(0x33) != 0) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, n + 2, 1);
-    if (func_020d0bf8(0x32) != 0 && (self->f5ac & 2) != 0) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, n + 2, 1);
+    if (func_020d0bf8(0x33) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 2, 1);
+    if (func_020d0bf8(0x32) != 0 && (self->f5ac & 2) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 2, 1);
     a->f0 = (n + 3) == 4;
     a->f20 = 2;
     a->f1a = n + 3;
@@ -107,7 +107,7 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
     goto cond;
 body:
     if (n + 3 == 4 && k == 0) goto next;
-    if (func_0208a674((u8 *)self + 0x3c4 + 0x400, k) != 0) goto next;
+    if (BitArray_Test((u8 *)self + 0x3c4 + 0x400, k) != 0) goto next;
     data_02131130[self->id].h = *(u16 *)(b + k * 2 + 0x408);
     data_02131132[self->id].b = 0;
     goto done;

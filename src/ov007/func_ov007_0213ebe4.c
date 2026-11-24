@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_0201ebc8(u8 *p, s32 a, s32 b, s32 c, s32 d);
+extern void LineStepper_Init(u8 *p, s32 a, s32 b, s32 c, s32 d);
 extern void func_ov007_0213eb50(u8 *p);
 
 void func_ov007_0213ebe4(u8 *p, s16 a, s16 b, u16 n)
@@ -23,9 +23,9 @@ void func_ov007_0213ebe4(u8 *p, s16 a, s16 b, u16 n)
         return;
     }
     if (*(s16 *)(p + 0x84) != a) {
-        func_0201ebc8(p + 0x8c, *(s16 *)(p + 0x84), 0, a, (s16)n);
+        LineStepper_Init(p + 0x8c, *(s16 *)(p + 0x84), 0, a, (s16)n);
     }
     if (*(s16 *)(p + 0x86) != b) {
-        func_0201ebc8(p + 0xa2, *(s16 *)(p + 0x86), 0, b, (s16)n);
+        LineStepper_Init(p + 0xa2, *(s16 *)(p + 0x86), 0, b, (s16)n);
     }
 }

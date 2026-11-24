@@ -126,7 +126,7 @@ extern s32 func_020e115c(void);
 extern s32 func_020e0cf0(s32 a);
 extern s32 func_020e0cc0(s32 a);
 extern void func_020e0bfc(s32 a, s32 b);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern void func_020a2ae8(s32 a);
 extern void func_020bf788(S *s);
 extern u32 func_020bf400(S *s);
@@ -231,7 +231,7 @@ s32 func_020bf890(S *s, u32 *msg)
             goto end;
         }
         if (s->w.x15 != 0) {
-            if ((func_0201ead8() & 0x800) || func_020e0cc0(0x10) == 3) {
+            if ((Pad_GetPressed() & 0x800) || func_020e0cc0(0x10) == 3) {
                 u32 st;
                 func_020a2ae8(8);
                 func_020bf788(s);
@@ -246,7 +246,7 @@ s32 func_020bf890(S *s, u32 *msg)
             }
         }
         if (s->w.x15 != 0) {
-            if ((func_0201ead8() & 0x400) || func_020e0cc0(0x20) == 3) {
+            if ((Pad_GetPressed() & 0x400) || func_020e0cc0(0x20) == 3) {
                 if ((s->f5ac & 1) != 0) {
                     if (func_020bf380(s) != 0) goto fe34;
                     goto next;

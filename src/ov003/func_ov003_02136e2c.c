@@ -51,11 +51,11 @@ extern G *gWorldMap;
 extern void *data_0212f280;
 extern void func_020b26d8(void *);
 extern void func_020a2d04(void *);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 extern void func_020e0f6c(void);
 extern s32 func_020b204c(s32);
 extern void func_ov003_021377d0(void);
-extern void func_0201dcb8(void *);
+extern void Task_Kill(void *);
 extern void func_020912e4(void);
 extern void func_ov003_021337b4(void);
 extern void func_02026e88(void);
@@ -93,7 +93,7 @@ void func_ov003_02136e2c(Self *self)
         func_020a2d04(gWorldMap->fe8);
         gWorldMap->fe8 = 0;
     }
-    func_0201f188(gWorldMap->f8370);
+    Mem_Free(gWorldMap->f8370);
     func_020e0f6c();
     r5 = 1;
     r6 = 0;
@@ -103,14 +103,14 @@ void func_ov003_02136e2c(Self *self)
     }
     func_ov003_021377d0();
     self->wait(2);
-    func_0201dcb8(gWorldMap->f190);
-    func_0201dcb8(gWorldMap->f194);
-    func_0201dcb8(gWorldMap->f198);
-    func_0201dcb8(gWorldMap->f19c);
-    func_0201dcb8(gWorldMap->f1a0);
-    func_0201dcb8(gWorldMap->f1a4);
-    func_0201dcb8(gWorldMap->f1a8);
-    func_0201dcb8(gWorldMap->f1ac);
+    Task_Kill(gWorldMap->f190);
+    Task_Kill(gWorldMap->f194);
+    Task_Kill(gWorldMap->f198);
+    Task_Kill(gWorldMap->f19c);
+    Task_Kill(gWorldMap->f1a0);
+    Task_Kill(gWorldMap->f1a4);
+    Task_Kill(gWorldMap->f1a8);
+    Task_Kill(gWorldMap->f1ac);
     func_020912e4();
     func_ov003_021337b4();
     gWorldMap->b8393 = 0;
@@ -126,18 +126,18 @@ void func_ov003_02136e2c(Self *self)
     func_020cae98(9);
     func_020cae98(0xb);
     func_020cae98(0xa);
-    func_0201f188(gWorldMap->fc0);
-    func_0201f188(gWorldMap->fc8);
-    func_0201f188(gWorldMap->fcc);
-    func_0201f188(gWorldMap->fd0);
-    func_0201f188(gWorldMap->fd4);
-    func_0201f188(gWorldMap->fc4);
-    func_0201f188(gWorldMap->fd8);
+    Mem_Free(gWorldMap->fc0);
+    Mem_Free(gWorldMap->fc8);
+    Mem_Free(gWorldMap->fcc);
+    Mem_Free(gWorldMap->fd0);
+    Mem_Free(gWorldMap->fd4);
+    Mem_Free(gWorldMap->fc4);
+    Mem_Free(gWorldMap->fd8);
     if (gWorldMap->fe4 != 0) {
-        func_0201f188(gWorldMap->fe4);
+        Mem_Free(gWorldMap->fe4);
     }
     func_ov003_02136d40(self, 0x10);
-    func_0201f188(gWorldMap);
+    Mem_Free(gWorldMap);
     gWorldMap = 0;
     func_020a152c();
 }

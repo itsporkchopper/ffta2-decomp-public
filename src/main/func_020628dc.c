@@ -5,15 +5,15 @@ typedef struct { u8 pad[7]; u8 b7; } S;
 typedef struct { u8 pad[0x78]; void *f78; void *f7c; } O;
 extern S *func_020cb3bc(s32 a);
 extern s32 func_02062378(O *o, u32 a, s32 b);
-extern R *func_02041624(void *p, u32 k);
+extern R *List_FindByKey(void *p, u32 k);
 void func_020628dc(O *o, u32 a, s32 b, s32 i, s32 c)
 {
     S *s = func_020cb3bc(b);
     R *r;
     u32 k;
     k = a | (func_02062378(o, a, c) << 16);
-    r = func_02041624(o->f7c, k);
-    if (r == 0) r = func_02041624(o->f78, k);
+    r = List_FindByKey(o->f7c, k);
+    if (r == 0) r = List_FindByKey(o->f78, k);
     if (r == 0) return;
     ((E *)(r->p + i * 0x44))->b5b = s->b7;
     *(u16 *)(r->p + 0x66 + i * 0x44) |= 2;

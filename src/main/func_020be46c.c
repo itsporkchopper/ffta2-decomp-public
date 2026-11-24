@@ -1,6 +1,6 @@
 #include "types.h"
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
-extern u32 func_020850f8(u32 a, s32 b, s32 c);
+extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern u32 func_020b4e18(u32 a, s32 b);
 extern u8 *func_020bd270(void);
 extern void func_020bd444(void *self, s32 i);
@@ -51,7 +51,7 @@ body:
     {
         u32 h;
         s32 f;
-        *(u32 *)(b + i * 4 + 4) = func_020850f8((u16)(j + 0x38c + 0x2000), 0, 0);
+        *(u32 *)(b + i * 4 + 4) = Msg_GetString((u16)(j + 0x38c + 0x2000), 0, 0);
         *(u16 *)(b + i * 2 + 0x408) = j + 0xa;
         h = self->f7c;
         f = 1;
@@ -77,7 +77,7 @@ body:
 cond:
     if (j < 4) goto body;
     a->f0 = 2;
-    a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+    a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
     a->f20 = 0;
     a->f1a = i > 5 ? 5 : i;
     MI_CpuFill8(&buf, 0, 0x10);

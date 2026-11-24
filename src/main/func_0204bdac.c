@@ -22,8 +22,8 @@ typedef struct {
 
 extern L data_021299d0;
 extern void func_020a18a4(s32 a, s32 *b);
-extern void func_0208610c(s32 p);
-extern void func_02085914(N *n, L *l);
+extern void Mem_FreeThunk(s32 p);
+extern void DList_RemoveAndFree(N *n, L *l);
 
 void func_0204bdac(N *n)
 {
@@ -38,9 +38,9 @@ void func_0204bdac(N *n)
         }
     }
     if (n->b4 != 0) {
-        func_0208610c(n->f11c);
+        Mem_FreeThunk(n->f11c);
         n->f11c = 0;
     }
-    func_02085914(n, &data_021299d0);
+    DList_RemoveAndFree(n, &data_021299d0);
     data_021299d0.c8--;
 }

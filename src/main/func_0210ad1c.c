@@ -21,7 +21,7 @@ typedef struct {
 } Obj;
 
 extern Ent *func_020cb3bc(u32 a);
-extern u32 func_020850f8(u32 a, u32 b, u32 *c);
+extern u32 Msg_GetString(u32 a, u32 b, u32 *c);
 extern void func_020b02dc(Obj *o, u32 h, u32 sz);
 extern s32 func_0204aa60(u32 h);
 extern u32 func_0204b328(u32 h);
@@ -61,7 +61,7 @@ initial_loop_test:
         b = d;
         d = a;
     }
-    h = func_020850f8((u16)(id + 0x9858), 0, &sz);
+    h = Msg_GetString((u16)(id + 0x9858), 0, &sz);
     p->f18 = base;
     func_020b02dc(p, h, sz);
     p->f8 |= 0x400000;
@@ -76,25 +76,25 @@ initial_loop_test:
     func_020b02dc(d, h, 0);
     d->f8 |= 0x400000;
     if (id != 0 && e != 0) {
-        x = func_020850f8((u16)(e->h0 + 0x4662), 0, &sz);
+        x = Msg_GetString((u16)(e->h0 + 0x4662), 0, &sz);
         func_0204abc8(dst, x);
         if (func_02048a78(id) != 0) {
             if (e->b24 == 1) {
-                x = func_020850f8(0x4661, 0, &sz);
+                x = Msg_GetString(0x4661, 0, &sz);
                 func_0204ac60(dst, dst, x);
             } else {
-                x = func_020850f8(0x4660, 0, &sz);
+                x = Msg_GetString(0x4660, 0, &sz);
                 func_0204ac60(dst, dst, x);
             }
         }
         if (e->b4 != 0) {
-            x = func_020850f8(0x465f, 0, &sz);
+            x = Msg_GetString(0x465f, 0, &sz);
             func_0204ac60(dst, dst, x);
-            x = func_020850f8((u16)(e->b4 + 0x46bc), 0, &sz);
+            x = Msg_GetString((u16)(e->b4 + 0x46bc), 0, &sz);
             func_0204ac60(dst, dst, x);
         }
         if (e->b12 != 0) {
-            h = func_020850f8((u16)(e->b12 + 0x46c4), 0, &sz);
+            h = Msg_GetString((u16)(e->b12 + 0x46c4), 0, &sz);
             func_020b02dc(d, h, sz);
         }
         if (h != 0) base += (u32)func_0204aa60(h) << 6;
@@ -105,7 +105,7 @@ initial_loop_test:
         if (ok != 0) {
             if (h != 0) base += (u32)func_0204aa60(h) << 6;
             c->f18 = base;
-            func_020b02dc(c, func_020850f8(0x4686, 0, &sz), sz);
+            func_020b02dc(c, Msg_GetString(0x4686, 0, &sz), sz);
         } else {
             func_020b02dc(c, 0, 0);
         }

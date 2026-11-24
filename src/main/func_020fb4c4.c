@@ -37,8 +37,8 @@ extern void func_020826a0(u8 *, u32);
 extern void func_0207270c(u32);
 extern void func_02063574(u32);
 extern void func_02049724(u32, DD *);
-extern u32 func_020415ec(u32, u32);
-extern void func_0201f188(u32);
+extern u32 List_Remove(u32, u32);
+extern void Mem_Free(u32);
 extern void func_02082388(u8 *, DD *, s32, s32, s32);
 extern void func_0203a94c(u32, const void *, ...);
 extern void func_0203a9c4(u32, u32, u32);
@@ -221,8 +221,8 @@ lad0:
         goto hc1;
     hb1:
         q = head;
-        head = func_020415ec(q, q);
-        func_0201f188(q);
+        head = List_Remove(q, q);
+        Mem_Free(q);
     hc1:
         if (head != 0) goto hb1;
     }
@@ -241,8 +241,8 @@ lad0:
             goto hc2;
         hb2:
             q = head;
-            head = func_020415ec(q, q);
-            func_0201f188(q);
+            head = List_Remove(q, q);
+            Mem_Free(q);
         hc2:
             if (head != 0) goto hb2;
         }

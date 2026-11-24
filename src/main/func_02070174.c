@@ -3,7 +3,7 @@ typedef struct { u32 a, b; } E;
 typedef struct { E e[5]; u8 pad[0x10]; u32 f38; u8 pad2[0xa]; s8 f46; } Q;
 extern void func_0203a800(void);
 extern void func_0201ffe8(u32 a);
-extern void func_0201f188(u32 a);
+extern void Mem_Free(u32 a);
 extern void func_020ebf64(void *a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 void func_02070174(Q *q)
@@ -16,7 +16,7 @@ void func_02070174(Q *q)
     goto cond;
 body:
     if (q->e[i].a != 0) func_0201ffe8(q->e[i].a);
-    if (q->e[i].b != 0) func_0201f188(q->e[i].b);
+    if (q->e[i].b != 0) Mem_Free(q->e[i].b);
     i++;
 cond:
     if (i < 5) goto body;

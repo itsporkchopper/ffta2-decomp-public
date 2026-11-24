@@ -61,7 +61,7 @@ extern s32 func_0210d674(void *e, s32 a);
 extern void func_02091a9c(s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
-extern void func_0208a6a4(void *p, u32 a, u32 b);
+extern void BitArray_Set(void *p, u32 a, u32 b);
 extern s32 func_0210d6c4(void *b);
 extern u32 func_ov009_021349a4(C *c, u32 a, u32 b);
 extern void func_0210d6f4(void *a, void *b);
@@ -129,7 +129,7 @@ u32 func_ov009_0213456c(C *c)
             continue;
         }
         saved = data_ov009_02134e64;
-        func_0208a6a4(saved + 0x269c, 0xe, 1);
+        BitArray_Set(saved + 0x269c, 0xe, 1);
         k = func_0210d6c4(b);
         if (x >= 0) {
             b->rec[x].b5 = 1;

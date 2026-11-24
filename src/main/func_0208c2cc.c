@@ -2,7 +2,7 @@
 typedef struct { s16 a, b, c, d; u32 f8; u32 fc; u16 h10; u16 h12; } M;
 extern s16 data_02114774[];
 extern s32 _s32_div_f(s32, s32);
-extern void func_0201ec58(void *);
+extern void LineStepper_Step(void *);
 BOOL func_0208c2cc(M *m, s16 *ox, s16 *oy)
 {
     s32 t, dx, dy, x, px, py;
@@ -24,8 +24,8 @@ BOOL func_0208c2cc(M *m, s16 *ox, s16 *oy)
         *ox = x + (px / 4096);
         *oy = (py / 4096) + m->b;
     } else {
-        func_0201ec58((u8 *)m + 0x14);
-        func_0201ec58((u8 *)m + 0x2a);
+        LineStepper_Step((u8 *)m + 0x14);
+        LineStepper_Step((u8 *)m + 0x2a);
         *ox = *(s16 *)((u8 *)m + 0x14);
         *oy = *(s16 *)((u8 *)m + 0x2a);
     }

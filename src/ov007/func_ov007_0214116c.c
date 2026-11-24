@@ -66,7 +66,7 @@ extern void func_ov007_021401b4(u32 o, u32 v);
 extern void func_020e0b90(u32 a);
 extern void func_ov007_02141d7c(u32 o);
 extern BOOL func_ov007_02140b24(P *p);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern u32 func_020e0cc0(u32 a);
 extern void func_ov007_02140fd0(P *p);
@@ -309,7 +309,7 @@ c3:
     case 12:
         if (func_ov007_02140b24(p) != 0) {
             if (p->f72c.b2 == 0 && p->f728 == 0) {
-                r4 = func_0201ead8();
+                r4 = Pad_GetPressed();
                 if (func_020ca450() & 2) {
                     if (func_020e0cc0(0x70) == 3) {
                         r4 = 0x800;

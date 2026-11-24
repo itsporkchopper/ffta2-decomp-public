@@ -21,7 +21,7 @@ extern void func_0205d9f8(O *, u8 *, u8 *);
 extern u8 func_02064f50(u32, u32, u32);
 extern u8 func_02064dcc(u32, u32, u32);
 extern void func_02082ac4(u8 *);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_02064c54(u32, O *, u8 *, u8 *);
 extern void *func_020a0c74(void);
 extern void func_020a2ae8(u32);
@@ -84,7 +84,7 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
             }
             func_02082ac4(func_020672ec());
         } else {
-            r8 = func_0201ead8();
+            r8 = Pad_GetPressed();
             if (!(r8 & 0xf0)) r7 = func_02064c54(0, o, &l.b20, &l.b21);
             if (r7 != 0) { r8 = r7; goto dpad; }
         }

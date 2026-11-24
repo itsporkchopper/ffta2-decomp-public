@@ -5,9 +5,9 @@ typedef struct { u8 id; u8 p1; s16 h2; s16 h4, h6, h8, ha; } Ec;
 typedef struct { u32 flags; s16 h4, h6, h8, ha; L l0; L l1; } Er;
 typedef struct { u8 t; u8 b1; s16 h2; s16 h4, h6; u8 pad[0x20]; Er *p28; } Cmd;
 
-extern void func_0201ec58(L *);
+extern void LineStepper_Step(L *);
 extern u32 func_0201ecf0(L *);
-extern void func_0201ebc8(L *, s32, s32, s32, s32);
+extern void LineStepper_Init(L *, s32, s32, s32, s32);
 extern Ec *func_020d3dac(void *s, u32 id);
 
 void func_020d47f8(void *s, Cmd *c)
@@ -16,8 +16,8 @@ void func_020d47f8(void *s, Cmd *c)
     s32 f = 0;
     Ec *e;
 
-    func_0201ec58(&r->l0);
-    func_0201ec58(&r->l1);
+    LineStepper_Step(&r->l0);
+    LineStepper_Step(&r->l1);
     if (func_0201ecf0(&r->l0) != 0) {
         f = 1;
     }
@@ -52,6 +52,6 @@ void func_020d47f8(void *s, Cmd *c)
     if (f == 0) {
         return;
     }
-    func_0201ebc8(&r->l0, c->h4, 0, (s16)(c->h4 + r->h4), r->h8);
-    func_0201ebc8(&r->l1, c->h6, 0, (s16)(c->h6 + r->h6), r->h8);
+    LineStepper_Init(&r->l0, c->h4, 0, (s16)(c->h4 + r->h4), r->h8);
+    LineStepper_Init(&r->l1, c->h6, 0, (s16)(c->h6 + r->h6), r->h8);
 }

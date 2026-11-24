@@ -22,9 +22,9 @@ extern s32 func_020621f8(void *a);
 extern s32 func_020635d0(void *a, u32 b);
 extern s32 func_020bae78(void *a, u32 b);
 extern void func_020b84c0(void *a, u32 b);
-extern Q *func_020427d8(u32 a);
+extern Q *Mem_AllocHeap5(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void *func_020415a0(void *a, void *b);
+extern void *List_Append(void *a, void *b);
 
 void func_0207bac4(O *o)
 {
@@ -47,13 +47,13 @@ qbody:
                 && func_020635d0(q->f10, 9) == 0
                 && func_020bae78(q->f10, r9) == 0) {
                 func_020b84c0(q->f10, r9);
-                r6 = func_020427d8(0x20);
+                r6 = Mem_AllocHeap5(0x20);
                 MI_CpuFill8(r6, 0, 0x20);
                 r6->f10 = q->f10;
                 r6->h14 = r9;
                 r6->h16 = 0xb;
                 r6->b1c = 8;
-                o->f18 = func_020415a0(o->f18, r6);
+                o->f18 = List_Append(o->f18, r6);
             }
             q = func_0207b9a0(n, q);
 qcond:

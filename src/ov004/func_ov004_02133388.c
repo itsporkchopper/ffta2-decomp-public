@@ -2,7 +2,7 @@
 typedef struct Node Node;
 struct Node { Node *next; u32 pad4; u32 used; u32 kind; u8 *obj; };
 typedef struct { u8 pad[0x90]; Node *list; Node *head94; Node *head; } Ctx;
-extern Node *func_020415ec(Node *l, void *k);
+extern Node *List_Remove(Node *l, void *k);
 extern BOOL func_ov004_0213314c(u8 *a, Ctx *c, Node *n);
 extern BOOL func_0203ebf4(u8 *o);
 extern BOOL func_0203ec1c(u8 *o);
@@ -26,7 +26,7 @@ body:
         break;
     }
     n->used = 0;
-    c->list = func_020415ec(c->list, n);
+    c->list = List_Remove(c->list, n);
     n = next;
 cond:
     if (n != 0) goto body;

@@ -66,7 +66,7 @@ extern void func_020e1cc0(s32 h);
 extern void func_0205373c(s32 h);
 extern void func_0205361c(s32 *h);
 extern s32 func_020e5490(O *o);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern void func_020e552c(O *o);
 
 s32 func_020e2ae4(O *o, M *m)
@@ -153,7 +153,7 @@ s32 func_020e2ae4(O *o, M *m)
         if (o->fb6 != 0) {
             if (func_020e5490(o) != 0) {
                 if (o->fba >= o->fb8) {
-                    if (o->fb6 & func_0201ead8()) {
+                    if (o->fb6 & Pad_GetPressed()) {
                         func_020e552c(o);
                     }
                 }

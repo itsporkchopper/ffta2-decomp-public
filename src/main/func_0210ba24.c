@@ -74,8 +74,8 @@ extern E *func_020b1888(void *p, u32 id);
 extern void func_020b3790(void *p, void *fn);
 extern s32 func_020e524c(u32 v);
 extern void func_020b0c04(void *p, s32 v);
-extern void *func_0201f134(s32 a, s32 b, s32 c, s32 d);
-extern void func_0201f188(void *p);
+extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
+extern void Mem_Free(void *p);
 extern void func_0210b8fc(void *o, s32 a);
 extern void func_020b4c24(void *p, void *q, s32 a, s32 b);
 extern void func_020ca9bc(void *p);
@@ -119,7 +119,7 @@ u32 func_0210ba24(O *o, Msg *m)
         func_020b1888(o->f24, 0x2a)->f8 &= ~0x400000;
         r7 = func_020e524c(a->f10);
         func_020b0c04(func_020b1888((u8 *)(o->f1e8 ? o->f1e8->f7c : 0) + 0x24, 0x10), r7);
-        o->f1e4 = func_0201f134(5, 0x400, 5, 0);
+        o->f1e4 = Mem_AllocFromHeap(5, 0x400, 5, 0);
         func_020b278c(o, z->h4, z->h6, z->h8, z->ha);
         func_0210b8fc(o, a->f4);
         func_020b4c24(o->f1e8, o->f98, 0xffff, 0);
@@ -151,7 +151,7 @@ u32 func_0210ba24(O *o, Msg *m)
         break;
     case 2:
         if (o->f1e4 != 0) {
-            if (o->f1e4 != 0) func_0201f188(o->f1e4);
+            if (o->f1e4 != 0) Mem_Free(o->f1e4);
             o->f1e4 = 0;
         }
         break;

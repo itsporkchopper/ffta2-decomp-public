@@ -52,19 +52,19 @@ extern void func_ov004_02136d70(C *);
 extern void func_ov004_021335fc(void);
 extern s32 func_ov004_0213364c(void);
 extern u8 *func_02083330(void);
-extern u8 *func_0201db30(s32, void *, s32, s32);
+extern u8 *Task_Create(s32, void *, s32, s32);
 extern void func_ov004_0213a2c4(void);
 extern void func_ov004_02133c7c(C *);
 extern void func_ov004_02133d98(s32);
 extern void func_ov004_0213cfc4(void);
 extern void func_ov004_02139164(void);
-extern void func_0201dcf4(void *);
+extern void Task_Pause(void *);
 extern s32 func_ov004_0213932c(C *);
 extern s32 func_020b1cfc(s32, s32, void *, s32);
 extern void func_ov004_02135ca4(void);
 extern void func_ov004_02136420(void);
 extern void func_ov004_0213a02c(C *);
-extern void func_0201dd54(void *);
+extern void Task_Resume(void *);
 extern s32 func_ov004_02133bd8(s32, s32, s32);
 extern void func_ov004_02133fb8(s32);
 extern void func_020e8964(C *, s32);
@@ -80,12 +80,12 @@ extern void func_ov004_0213abc8(void);
 extern s32 func_020d0f6c(s32, s32, s32);
 extern void func_020d0f7c(s32, s32);
 extern s32 func_02027de8(s32);
-extern void func_0201dcb8(void *);
+extern void Task_Kill(void *);
 extern void func_ov004_02134510(s32);
 extern void func_ov004_0213acc4(void);
 extern void func_ov004_0213ad30(void);
-extern u32 func_0201ead8(void);
-extern u32 func_0201eac8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca7b4(void *, s32, s32, s32);
@@ -171,13 +171,13 @@ cs:
     if (i < 5) goto bs;
 fs:
     ((volatile G *)&gAuction)->d->k2 = i;
-    h14 = func_0201db30(6, func_ov004_0213a2c4, 0x1000, a->x);
+    h14 = Task_Create(6, func_ov004_0213a2c4, 0x1000, a->x);
     func_ov004_02133c7c(a);
     func_ov004_02133d98(data_021318a6);
     func_ov004_0213cfc4();
     func_ov004_02139164();
 top:
-    func_0201dcf4(h14);
+    Task_Pause(h14);
     if (func_ov004_0213932c(a) != 0) goto end;
     DD->cnt = 0;
     DD->h34 = func_020b1cfc(0, 0x7c, func_ov004_02135ca4, 0);
@@ -185,7 +185,7 @@ top:
         DD->h38 = func_020b1cfc(0, 0x80, func_ov004_02136420, 0);
     }
     func_ov004_0213a02c(a);
-    func_0201dd54(h14);
+    Task_Resume(h14);
     {
         s32 hh = func_ov004_02133bd8(0x3e97, 0x17, 0x16);
         DD->stack[DD->sp++] = hh;
@@ -204,7 +204,7 @@ top:
         func_02042534(s8v, 0x3c, 0x32);
         a->cb(0x3c);
     }
-    r4 = func_0201db30(6, func_ov004_0213d01c, 0x400, a->x);
+    r4 = Task_Create(6, func_ov004_0213d01c, 0x400, a->x);
     r10 = func_020d0f6c(6, 0, 0);
     func_020d0f7c(r10, 1);
 w3:
@@ -214,7 +214,7 @@ w3:
         a->cb(1);
         goto w3;
     }
-    func_0201dcb8(r4);
+    Task_Kill(r4);
     a->cb(8);
     func_ov004_02134510(0x801c);
     a->cb(0x20);
@@ -226,13 +226,13 @@ w3:
     DD->flag = 1;
     (*p10)++;
     if (*p10 > 999) *p10 = 999;
-    h0c = func_0201db30(6, func_ov004_0213abc8, 0x1000, a->x);
+    h0c = Task_Create(6, func_ov004_0213abc8, 0x1000, a->x);
     func_ov004_0213ad30();
     s18 = 0;
     a->cb(1);
 loop:
-    keys = func_0201ead8();
-    keys2 = func_0201eac8();
+    keys = Pad_GetPressed();
+    keys2 = Pad_GetHeld();
     s0 = func_020ca450();
     if (s0 & 5) {
         if (Touch_GetPos(&b1d, &b1c) != 0) {
@@ -342,7 +342,7 @@ c7:
         func_ov004_0213d264();
         func_ov004_02134510(0x801d);
         a->cb(0x18);
-        r4 = func_0201db30(6, func_ov004_0213d064, 0x400, a->x);
+        r4 = Task_Create(6, func_ov004_0213d064, 0x400, a->x);
         r10 = func_020d0f6c(7, 0, 0);
         func_020d0f7c(r10, 1);
 w8:
@@ -352,7 +352,7 @@ w8:
             a->cb(1);
             goto w8;
         }
-        func_0201dcb8(r4);
+        Task_Kill(r4);
         if (s8v != 0) {
             func_02042534(s8v, 0x3c, 0x64);
             a->cb(0x3c);
@@ -391,14 +391,14 @@ b10:
 c10:
     if (i < 0x20) goto b10;
     func_ov004_0213a468(a);
-    func_0201dcb8(h0c);
+    Task_Kill(h0c);
     DD->flag = 0;
     DD->k = DD->k + 1;
     if (DD->sa[DD->k] != 0) goto top;
 end:
     REG &= ~0x8000;
     func_ov004_0213d264();
-    func_0201dcb8(h14);
+    Task_Kill(h14);
     func_ov004_0213c4cc(a);
     if (func_020d3a5c() == 0x172) {
         func_020d0c78(0xc3, func_020ef450());

@@ -16,7 +16,7 @@ extern s32 func_0209c4e0(O *o);
 extern s32 func_02024ea0(void);
 extern void func_020a3924(u32 a);
 extern void func_020991a8(R *r);
-extern void func_0201dcb8(R *r);
+extern void Task_Kill(R *r);
 void func_0209c510(R *r)
 {
     O *o = r->o;
@@ -54,7 +54,7 @@ void func_0209c510(R *r)
     case 4:
         func_020a3924(o->f10);
         func_020991a8(r);
-        func_0201dcb8(r);
+        Task_Kill(r);
         data_0212eff8.f8 = 0;
         return;
     }

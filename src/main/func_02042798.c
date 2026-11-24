@@ -21,12 +21,12 @@ typedef struct {
 
 extern S data_0212903c[];
 
-extern s32 func_0201f134(u32, s32, u32, u32);
+extern s32 Mem_AllocFromHeap(u32, s32, u32, u32);
 
 s32 func_02042798(s32 a)
 {
     if (a < 0) {
         a = -a;
     }
-    return func_0201f134(6, a, 4, 0);
+    return Mem_AllocFromHeap(6, a, 4, 0);
 }

@@ -46,14 +46,14 @@ extern void func_02042534(void *, u32, u32);
 extern void func_02042460(void *, u32);
 extern void func_020b274c(void *, u32);
 extern void func_020caa18(u32);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern void func_020ca9bc(void *);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca7b4(void *, u32, u32, u32);
 extern void func_020a2ae8(u32);
 extern void func_020a2b30(u32);
-extern void func_0201eb08(void);
+extern void Pad_ClearPressed(void);
 extern s32 func_ov010_02133f7c(void);
 extern void func_02042588(void *);
 extern void func_ov010_02133fc8(u32);
@@ -159,7 +159,7 @@ l2c:
         cnt = 0;
         func_020caa18(0);
         for (;;) {
-            keys = func_0201ead8();
+            keys = Pad_GetPressed();
             w.t = func_020ca450();
             obj = data_ov010_021357a0->w20;
             func_020ca9bc((u8 *)obj + 0x7c);
@@ -225,10 +225,10 @@ e0:
                         func_020a2ae8(1);
                         func_020b274c(data_ov010_021357a0->w20, 0);
                         func_020b274c(data_ov010_021357a0->w28, 1);
-                        func_0201eb08();
+                        Pad_ClearPressed();
                         a->cb(1);
                         for (;;) {
-                            keys = func_0201ead8();
+                            keys = Pad_GetPressed();
                             ta = func_020ca450();
                             if (ta != 0 && Touch_GetPos(&w.cx, &w.cy) != 0) {
                                 if (ta & 5) {
@@ -311,10 +311,10 @@ ep1:
                         func_020a2ae8(1);
                         func_020b274c(data_ov010_021357a0->w20, 0);
                         func_020b274c(data_ov010_021357a0->w2c, 1);
-                        func_0201eb08();
+                        Pad_ClearPressed();
                         a->cb(1);
                         for (;;) {
-                            keys = func_0201ead8();
+                            keys = Pad_GetPressed();
                             tb = func_020ca450();
                             if (tb != 0 && Touch_GetPos(&w.cx, &w.cy) != 0) {
                                 if (tb & 5) {

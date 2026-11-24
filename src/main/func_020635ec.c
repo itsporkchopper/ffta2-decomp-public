@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 extern u32 func_020cb50c(u32 k);
-extern s32 func_0208a674(u32 a, s32 k);
+extern s32 BitArray_Test(u32 a, s32 k);
 BOOL func_020635ec(u32 a, u32 b)
 {
     u32 c = func_020cb50c(b);
@@ -10,8 +10,8 @@ BOOL func_020635ec(u32 a, u32 b)
     i = 0;
     goto cond;
 body:
-    x = func_0208a674(a, i);
-    if (func_0208a674(c, i * 2) == 0) {
+    x = BitArray_Test(a, i);
+    if (BitArray_Test(c, i * 2) == 0) {
         if (x != 0) return 0;
     }
     i++;

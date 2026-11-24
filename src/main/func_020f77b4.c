@@ -11,8 +11,8 @@ typedef struct {
     void *fd4;
 } O;
 extern struct { u32 pad; u8 *p; } data_02131b7c;
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
 extern s32 func_ov007_0213d8f8(s32);
 extern void func_ov007_0213d9bc(void *, u16 *, u16 *, s32);
 s32 func_020f77b4(O *o)
@@ -24,8 +24,8 @@ s32 func_020f77b4(O *o)
     u32 idx;
     u32 t;
     u32 v;
-    a = func_0201ead8();
-    b = func_0201eae8();
+    a = Pad_GetPressed();
+    b = Pad_GetRepeat();
     if (!o->f84_3) return -1;
     r = &((R *)(data_02131b7c.p + 0x410))[data_02131b7c.p[0xd]];
     cnt = func_ov007_0213d8f8(data_02131b7c.p[1]);

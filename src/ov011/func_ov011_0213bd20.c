@@ -63,7 +63,7 @@ extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020b51d4(Obj *);
 extern Ent *func_020cb494(s32);
 extern s32 func_020b59a8(s32, s32, s32);
-extern void *func_020850f8(u16, s32, s32);
+extern void *Msg_GetString(u16, s32, s32);
 extern s32 func_020b7c40(Obj *, u8, void *);
 extern s32 func_ov011_0213bc9c(Obj *);
 extern s32 func_020d0bf8(void);
@@ -121,7 +121,7 @@ s32 func_ov011_0213bd20(Self *self) {
             }
         }
         it->h4 = e->b3;
-        it->w0 = (u32)func_020850f8(it->h4 + 0x3e8, 0, 0);
+        it->w0 = (u32)Msg_GetString(it->h4 + 0x3e8, 0, 0);
         it->f9 = 1;
         it->f12 = 1;
         it->h6 = i + 0xcb2f;
@@ -152,7 +152,7 @@ s32 func_ov011_0213bd20(Self *self) {
         }
         if (e->h0 != 0) {
             if (func_020d0bf8() == 0) {
-                it->w0 = (u32)func_020850f8(0x23c2, 0, 0);
+                it->w0 = (u32)Msg_GetString(0x23c2, 0, 0);
                 it->f9 = 0;
                 it->f14 = 1;
             }
@@ -185,7 +185,7 @@ s32 func_ov011_0213bd20(Self *self) {
             func_020b9d28((u8 *)buf, obj, cnt);
             c = (u8)func_020b4e18(obj, 6);
             it->h4 = c;
-            it->w0 = (u32)func_020850f8(it->h4 + 0x3e8, 0, 0);
+            it->w0 = (u32)Msg_GetString(it->h4 + 0x3e8, 0, 0);
             it->f9 = 0;
             it->f10 = 1;
             it->h6 = 0xcb91;
@@ -199,7 +199,7 @@ s32 func_ov011_0213bd20(Self *self) {
             {
                 s32 k = 0x34;
                 it->h4 = k;
-                it->w0 = (u32)func_020850f8(k + 0x3e8, 0, 0);
+                it->w0 = (u32)Msg_GetString(k + 0x3e8, 0, 0);
             }
             it->f9 = 1;
             it->f10 = 0;
@@ -215,7 +215,7 @@ s32 func_ov011_0213bd20(Self *self) {
         }
         if (func_020b4e18(obj, 4) == 7) {
             it->h4 = func_020b4e18(obj, 6);
-            it->w0 = (u32)func_020850f8(it->h4 + 0x3e8, 0, 0);
+            it->w0 = (u32)Msg_GetString(it->h4 + 0x3e8, 0, 0);
             it->f9 = 0;
             it->f10 = 1;
             it->h6 = 0xcb91;

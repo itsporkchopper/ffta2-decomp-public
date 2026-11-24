@@ -73,7 +73,7 @@ extern void func_020b020c(void *a, u32 b, u32 c);
 extern void func_020afc78(void *a, u32 b, u32 c);
 extern u32 func_020f5230(u32 a);
 extern Q *func_0206d78c(u32 a);
-extern u32 func_020850f8(u32 a, u32 b, void *c);
+extern u32 Msg_GetString(u32 a, u32 b, void *c);
 extern u32 func_0204ab94(u32 a);
 extern void func_0204acf4(void *a, u32 b, u32 c);
 extern void func_020b02dc(void *a, u32 b, u32 c);
@@ -165,11 +165,11 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     if (r4 != 0) {
         u32 t7, t11, n5, n0;
         if (r5) {
-            t7 = func_020850f8(0x42a2, 0, &sp8);
+            t7 = Msg_GetString(0x42a2, 0, &sp8);
         } else {
-            t7 = func_020850f8(0x42a4, 0, &sp8);
+            t7 = Msg_GetString(0x42a4, 0, &sp8);
         }
-        t11 = func_020850f8((u16)(r4->f2 + 0xfa0), 0, 0);
+        t11 = Msg_GetString((u16)(r4->f2 + 0xfa0), 0, 0);
         r5 = (Ob *)func_0204ab94(t7);
         n0 = func_0204ab94(t11);
         if ((u32)r5 + n0 > 0x3e) {

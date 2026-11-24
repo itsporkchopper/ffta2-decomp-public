@@ -7,7 +7,7 @@ extern void func_020b26d8(void);
 extern s32 func_020b204c(u32 a);
 extern void func_020e0f6c(void);
 extern void func_020a3924(u32 a);
-extern void func_0201f188(void *a);
+extern void Mem_Free(void *a);
 
 void func_ov013_0213480c(u32 *a)
 {
@@ -25,6 +25,6 @@ void func_ov013_0213480c(u32 *a)
     func_020a3924(data_ov013_0213d190->a);
     func_020a3924(data_0212f280);
     data_0212f280 = 0;
-    func_0201f188(data_ov013_0213d190);
+    Mem_Free(data_ov013_0213d190);
     data_ov013_0213d190 = 0;
 }

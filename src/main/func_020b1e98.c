@@ -12,7 +12,7 @@ typedef struct {
 
 extern void func_020b133c(void *p);
 extern void func_020b199c(void *p);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 
 void func_020b1e98(O *o)
 {
@@ -28,6 +28,6 @@ void func_020b1e98(O *o)
         o->busy = 0;
         o->id = 0;
     } else {
-        func_0201f188(o);
+        Mem_Free(o);
     }
 }

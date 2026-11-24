@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct N { struct N *next; u8 pad[4]; s32 f8; u32 fc; void *f10; } N;
 typedef struct { u8 pad[0x3dc4]; N *f3dc4; } C;
-extern N *func_020415ec(N *l, N *n);
-extern void func_0201f188(void *p);
+extern N *List_Remove(N *l, N *n);
+extern void Mem_Free(void *p);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 static inline BOOL fl(u32 v)
 {
@@ -16,8 +16,8 @@ void func_0203cc98(C *c)
 body:
     n = p->next;
     if (fl(p->fc) && p->f8 <= 0) {
-        c->f3dc4 = func_020415ec(c->f3dc4, p);
-        func_0201f188(p->f10);
+        c->f3dc4 = List_Remove(c->f3dc4, p);
+        Mem_Free(p->f10);
         MI_CpuFill8(p, 0, 0x18);
     }
     p = n;

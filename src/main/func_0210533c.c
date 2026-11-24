@@ -6,8 +6,8 @@ typedef struct {
     s32 fa0;
 } S;
 
-extern u16 func_0201ead8(void);
-extern u16 func_0201eae8(void);
+extern u16 Pad_GetPressed(void);
+extern u16 Pad_GetRepeat(void);
 extern void func_ov007_0213d9bc(s32, u16 *, u16 *, s32);
 extern u32 func_ov007_021420d0(s32);
 extern u32 func_ov007_02142100(s32);
@@ -24,8 +24,8 @@ u32 func_0210533c(S *s)
     s32 r7;
     s32 r4;
     u32 r5;
-    a[1] = func_0201ead8();
-    a[0] = func_0201eae8();
+    a[1] = Pad_GetPressed();
+    a[0] = Pad_GetRepeat();
     r7 = 0;
     r4 = r7;
     func_ov007_0213d9bc(s->f9c, &a[1], &a[0], 0x100);

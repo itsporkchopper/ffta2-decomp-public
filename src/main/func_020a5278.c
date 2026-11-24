@@ -7,7 +7,7 @@ extern E *func_020a3bac(void);
 extern void func_020a3250(T *, s32, u32);
 extern void *func_020a5268(void);
 extern s32 func_020a31b0(T *);
-extern u8 *func_0201f134(s32, s32, s32, s32);
+extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 T *func_020a5278(s32 name, u8 a, u8 c)
 {
@@ -37,7 +37,7 @@ T *func_020a5278(s32 name, u8 a, u8 c)
     n = func_020a31b0(t);
     m = n;
     sg = n < 0 ? 0 : (m = n, 1);
-    buf = func_0201f134(5, m >= 0 ? m : -m, 2, sg);
+    buf = Mem_AllocFromHeap(5, m >= 0 ? m : -m, 2, sg);
     MI_CpuFill8(buf, 0, m);
     e->f4 = buf;
     func_020a3250(e->f14, (s32)buf, e->fc);

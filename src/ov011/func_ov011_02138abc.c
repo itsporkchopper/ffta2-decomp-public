@@ -62,7 +62,7 @@ typedef struct {
 } Flags;
 
 extern Flags *func_020a0c74(void);
-extern u32 func_020850f8(u16, s32, s32);
+extern u32 Msg_GetString(u16, s32, s32);
 extern u16 *func_020b4e18(void *, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 
@@ -123,7 +123,7 @@ b3:
     it->p = p;
     it->w8 = z;
     it->f0 = flag;
-    it->w4 = func_020850f8(*it->p + 0x2af8, 0, 0);
+    it->w4 = Msg_GetString(*it->p + 0x2af8, 0, 0);
     e->idx[e->cnt] = e->cnt;
     e->cnt = e->cnt + 1;
     goto next2;

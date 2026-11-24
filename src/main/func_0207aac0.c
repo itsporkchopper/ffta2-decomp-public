@@ -35,15 +35,15 @@ typedef struct C {
 } C;
 
 extern u8 *func_0207b898(void *);
-extern N *func_020415ec(N *, N *);
-extern u32 func_020415a0(u32, void *);
+extern N *List_Remove(N *, N *);
+extern u32 List_Append(u32, void *);
 extern s32 func_020b5980(s32, s32);
 extern E *func_0207b8dc(void *, s32, s32);
 extern void func_02062f00(s32, s32, s32);
 extern u32 func_020b4e18(s32, s32);
 extern u16 func_02070478(void *, s32, s32, void *, s32);
 extern void func_020f1358(u32, s32);
-extern void *func_020427b8(u32);
+extern void *Mem_AllocHeap5Tail(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 data_0211c8f4[];
 
@@ -81,7 +81,7 @@ c1:
     goto c3;
 b3:
     m = n->next;
-    c->l0c = func_020415ec(c->l0c, n);
+    c->l0c = List_Remove(c->l0c, n);
     if (n->h14 == 3) goto next;
     if (n->h14 == 0 && func_020b5980(n->f10, 1) == 0) goto next;
     e = func_0207b8dc(t, 0, 0);
@@ -91,7 +91,7 @@ b3:
     if (n->b0) {
         e->b1b |= 0x80;
         func_02062f00(e->f10, 5, 0);
-        c->l10 = func_020415a0(c->l10, n);
+        c->l10 = List_Append(c->l10, n);
         goto next;
     }
     if ((e->h18 & 0x7f) == 0 && !chk400(e) && chk1(e) && !n->b2) goto work;
@@ -100,11 +100,11 @@ work:
     e->h1c = func_02070478(g + 0xc400, 4, 0x4007, data_0211c8f4, e->f10);
     if (e->h1c != 0) {
         func_020f1358(e->h1c, 1);
-        n = func_020427b8(0x20);
+        n = Mem_AllocHeap5Tail(0x20);
         MI_CpuFill8(n, 0, 0x20);
         ((Z *)n)->h10 = e->h1c;
         ((Z *)n)->b1c = 0;
-        *(u32 *)(b + 0x18) = func_020415a0(*(u32 *)(b + 0x18), n);
+        *(u32 *)(b + 0x18) = List_Append(*(u32 *)(b + 0x18), n);
     }
 next:
     n = m;

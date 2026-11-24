@@ -88,14 +88,14 @@ extern void func_0206e8f8(u32 h, u32 a, u32 n);
 extern u32 func_02062964(void *g, u8 *h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
 extern void func_0206e6ac(u32 a, u32 b, u32 c, u8 d, u32 e);
 extern void func_0206e100(u32 h);
-extern void *func_0201db30(u32 a, void *cb, u32 b, u32 c);
+extern void *Task_Create(u32 a, void *cb, u32 b, u32 c);
 extern void func_0207c684(void *v);
 extern void *func_020da5ec(Vt *v, u32 a);
 extern void func_0203a94c(void *o, const void *f, u32 a, u32 b);
 extern s32 func_0203a9c4(void *o, u32 a, u32 b);
 extern u32 func_020242f0(u32 a, u32 b);
 extern void func_020496cc(u32 a, Vt *v);
-extern void func_0201dcb8(void *p);
+extern void Task_Kill(void *p);
 
 #define WAIT_FREE() do { a0->vt->wait(1); } while (*(s32 *)(func_020672ec() + 0x3000 + 0xdd0) != 0)
 #define WAIT_LOAD(n) goto c##n; b##n: a0->vt->wait(1); c##n: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0) goto b##n;
@@ -227,7 +227,7 @@ cA: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0) goto bA;
                 func_0206e100(s->f38);
                 st = func_020672ec();
                 *(s8 *)(st + 0xc000 + 0x93c) = *(s8 *)(st + 0xc900 + 0x3c) + 1;
-                th = func_0201db30(0xc, func_0207c684, 0x400, 0xa9);
+                th = Task_Create(0xc, func_0207c684, 0x400, 0xa9);
                 ((T **)th)[2] = &l.tt;
                 l.tt.a = r9;
                 t = th;
@@ -262,7 +262,7 @@ cA: if (func_020643cc(func_020672ec() + 0x1b8 + 0x9c00, s->f38) == 0) goto bA;
     if (t != 0) {
         u8 *st;
         a0->vt->wait(1);
-        func_0201dcb8(t);
+        Task_Kill(t);
         st = func_020672ec();
         *(s8 *)(st + 0xc000 + 0x93c) = *(s8 *)(st + 0xc900 + 0x3c) - 1;
     }

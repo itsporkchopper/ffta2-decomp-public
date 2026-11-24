@@ -15,7 +15,7 @@ typedef struct { u8 pad[8]; N *f8; } G;
 extern N *func_020755dc(G *a, u32 b);
 extern N *func_020755ac(N *n);
 extern N *func_02075594(G *a);
-extern N *func_020415a0(N *a, N *b);
+extern N *List_Append(N *a, N *b);
 N *func_02075f40(G *a, u32 b, u32 c, u32 d, u16 e, u16 f, s16 g)
 {
     N *n;
@@ -56,7 +56,7 @@ N *func_02075f40(G *a, u32 b, u32 c, u32 d, u16 e, u16 f, s16 g)
     n->h1c = f;
     n->s1e = g;
     if (p == 0) {
-        a->f8 = func_020415a0(a->f8, n);
+        a->f8 = List_Append(a->f8, n);
     } else {
         n->f4 = p;
         n->f0 = p->f0;

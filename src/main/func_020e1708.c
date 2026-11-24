@@ -29,13 +29,13 @@ extern void func_0205384c(s32 w);
 extern void func_02084e74(u16 id, void *buf);
 extern void func_020a19d0(s32 h, s32 n);
 extern void func_02053788(s32 w, void *buf);
-extern void *func_02086094(s32 a, s32 b);
+extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e11dc(void *p, u16 id);
 extern s32 func_0204ab94(void *p);
 extern void func_02084f5c(void *a, s32 b, s32 c, void *d);
-extern void func_0208610c(void *p);
-extern void func_0201db30(s32 a, void *f, s32 b, s32 c);
+extern void Mem_FreeThunk(void *p);
+extern void Task_Create(s32 a, void *f, s32 b, s32 c);
 
 void func_020e1708(P *p)
 {
@@ -60,16 +60,16 @@ void func_020e1708(P *p)
         data_0211e0ec.f1 = 1;
     } else if (data_021316a8.f4.b.b1 == 1 && p->f4.b.b1 == 1) {
         func_0205384c(w);
-        r5 = func_02086094(5, 0xc8);
+        r5 = Mem_AllocSigned(5, 0xc8);
         MI_CpuFill8(r5, 0, 0xc8);
         func_020e11dc(r5, p->f0);
         func_02084f5c(r5, func_0204ab94(r5), 0, buf);
         func_020a19d0(data_0211e0ec.h, 0x3200);
         func_02053788(data_0211e0ec.w, buf);
-        func_0208610c(r5);
+        Mem_FreeThunk(r5);
         data_0211e0ec.f1 = 1;
     } else {
-        func_0201db30(5, func_020e168c, 0x1000, 0xaf);
+        Task_Create(5, func_020e168c, 0x1000, 0xaf);
         data_0211e0ec.f1 = 0;
     }
     data_021316a8 = *p;

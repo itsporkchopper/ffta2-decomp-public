@@ -25,8 +25,8 @@ extern void func_020a2b0c(s32 n);
 extern s32 func_020b6140(void *o, s32 n);
 extern void func_0206ee84(void *a, s32 b, s32 c, s32 d);
 extern void func_0206edd0(s32 a, void *p, u32 b);
-extern void func_0201f188(void *s);
-extern void *func_020415ec(void *a, void *b);
+extern void Mem_Free(void *s);
+extern void *List_Remove(void *a, void *b);
 
 typedef struct { u8 p[0x12]; u16 f12; } Fc;
 typedef struct {
@@ -203,7 +203,7 @@ end:
     w4:
         if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w4; }
     s->obj->fc4->f12 = 0;
-    s->obj->fc4 = func_020415ec(s->obj->fc4, s->obj->fc4);
+    s->obj->fc4 = List_Remove(s->obj->fc4, s->obj->fc4);
     s->obj->ff4 &= ~0x80;
-    func_0201f188(s);
+    Mem_Free(s);
 }

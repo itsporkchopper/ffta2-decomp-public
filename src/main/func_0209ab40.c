@@ -3,8 +3,8 @@ typedef struct { u8 pad[8]; u32 f8; u8 pad2; u8 fd; u8 pad3[2]; s16 e0; u8 e0pad
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern s32 func_02094e74(u32 a, u32 b);
 extern void func_02094ddc(u32 a, u32 b, u32 c);
-extern void func_0201ebc8(void *p, s32 a, s32 b, s32 c, s32 d);
-extern void func_0201ec58(void *p);
+extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void LineStepper_Step(void *p);
 extern s32 func_0201ecf0(void *p);
 extern void func_020991a8(S *s);
 void func_0209ab40(S *s)
@@ -15,12 +15,12 @@ void func_0209ab40(S *s)
     case 0: {
         s32 v = o->f27;
         if (v == 0xff) v = func_02094e74(o->f8, o->f26);
-        func_0201ebc8(&o->e0, v, 0, o->f28, o->f29);
+        LineStepper_Init(&o->e0, v, 0, o->f28, o->f29);
         o->fd = 1;
         break;
     }
     case 1:
-        func_0201ec58(&o->e0);
+        LineStepper_Step(&o->e0);
         func_02094ddc(o->f8, o->f26, o->e0 & 0xff);
         if (func_0201ecf0(&o->e0) != 0) o->fd = 2;
         break;

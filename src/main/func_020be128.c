@@ -1,6 +1,6 @@
 #include "types.h"
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
-extern u32 func_020850f8(u32 a, s32 b, s32 c);
+extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern u32 func_020b7818(u32 a, s32 b, s32 c, s32 d);
 extern void func_020bd444(void *self, s32 i);
 typedef struct {
@@ -33,7 +33,7 @@ s32 func_020be128(S *self, A *a, u8 *b)
     goto cond;
 body:
     {
-        *(u32 *)(b + i * 4 + 4) = func_020850f8((u16)(j + 0x93 + 0x2300), 0, 0);
+        *(u32 *)(b + i * 4 + 4) = Msg_GetString((u16)(j + 0x93 + 0x2300), 0, 0);
         *(u16 *)(b + i * 2 + 0x408) = j + 0xa;
         self->lo = func_020b7818(self->f7c, 0x80, 0, (j + 0x81) & 0xff);
         if (self->lo == 0) func_020bd444(self, i);
@@ -43,7 +43,7 @@ body:
 cond:
     if (j < 6) goto body;
     a->f0 = 2;
-    a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+    a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
     a->f20 = 0;
     a->f1a = i > 5 ? 5 : i;
     return i;

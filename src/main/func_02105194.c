@@ -31,8 +31,8 @@ typedef struct {
 } S;
 
 extern H data_02132400;
-extern u16 func_0201ead8(void);
-extern u16 func_0201eae8(void);
+extern u16 Pad_GetPressed(void);
+extern u16 Pad_GetRepeat(void);
 extern s32 func_021050fc(S *);
 extern u32 func_ov007_0213d8f8(u8);
 extern void func_ov007_0213d9bc(s32, u16 *, u16 *, s32);
@@ -44,8 +44,8 @@ s32 func_02105194(S *s)
     s32 n;
     u32 c;
     s32 v;
-    a[1] = func_0201ead8();
-    a[0] = func_0201eae8();
+    a[1] = Pad_GetPressed();
+    a[0] = Pad_GetRepeat();
     if (func_021050fc(s) == 0) return -1;
     e = &data_02132400.f8->e[data_02132400.f8->fd];
     n = func_ov007_0213d8f8(data_02132400.f8->f2);

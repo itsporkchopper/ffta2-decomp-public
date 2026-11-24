@@ -3,7 +3,7 @@
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 typedef struct E { s32 *tab; u32 a; u32 b; u8 n; u8 pad[3]; } E;
-extern void *func_02086094(s32 a, s32 b);
+extern void *Mem_AllocSigned(s32 a, s32 b);
 
 s32 *func_020e7230(s32 *src, E *e)
 {
@@ -15,7 +15,7 @@ s32 *func_020e7230(s32 *src, E *e)
     u8 n = *(u8 *)src;
     src = (s32 *)((u8 *)src + 4);
     e->n = n;
-    e->tab = func_02086094(3, n * 8);
+    e->tab = Mem_AllocSigned(3, n * 8);
     i = 0;
     goto cond;
 body:

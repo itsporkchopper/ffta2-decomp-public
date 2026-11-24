@@ -8,7 +8,7 @@ extern s32 func_02045548(u32 v);
 extern void func_0206e018(u32 a, u8 *b, u8 *c);
 extern u32 func_020b5424(u32 a, u32 b);
 extern s32 func_020475bc(s32 a, s32 b);
-extern void func_02047564(u32 a, s8 *b, s8 *c);
+extern void Dir_GetDelta(u32 a, s8 *b, s8 *c);
 extern N *func_0207d27c(O *o, u32 v);
 extern u32 func_0205d828(void *a, u32 b);
 extern void func_0205b684(void *a, u32 b, u32 c, void *d, u32 e, u32 f, u32 g);
@@ -29,7 +29,7 @@ void func_0207d55c(O *o, u32 a, u32 b, u32 c, u32 flag, u8 dir) {
         w.d[0] = w.c4[2] - w.c4[0];
         r = func_020475bc(w.d[1], w.d[0]);
     } else {
-        func_02047564(dir, &w.d[1], &w.d[0]);
+        Dir_GetDelta(dir, &w.d[1], &w.d[0]);
         w.d[1] *= -1;
         w.d[0] *= -1;
         r = func_020475bc(w.d[1], w.d[0]);

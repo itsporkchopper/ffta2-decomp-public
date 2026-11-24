@@ -5,7 +5,7 @@ typedef struct {
 } E;
 extern s32 data_02126028[];
 
-extern E *func_0201eec0(u32 n);
+extern E *Mem_GetHeapEntry(u32 n);
 extern u32 func_0204d764(void);
 extern u32 func_02007dc0(u32 a);
 extern u32 func_02007dac(u32 a);
@@ -21,7 +21,7 @@ extern void func_0201afec(u32 a, u32 b);
 void func_0201eed8(u32 a, u32 b, s32 c, u32 d)
 {
     s32 *tab = data_02126028;
-    E *e = func_0201eec0(b);
+    E *e = Mem_GetHeapEntry(b);
     if (e == 0) {
         return;
     }

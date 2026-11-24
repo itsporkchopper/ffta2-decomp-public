@@ -7,7 +7,7 @@ extern s32 func_020b5980(u32, u32);
 extern BOOL func_02063414(u32, u32);
 extern s32 func_0205d368(u8 *, u32, u32, u32);
 extern BOOL func_02062228(u32, u32);
-extern void func_02047564(u32, s8 *, s8 *);
+extern void Dir_GetDelta(u32, s8 *, s8 *);
 extern BOOL func_0205d2f4(u32, u32, u8, u8, u8);
 extern BOOL func_0205cc84(u32, s32, s32);
 extern BOOL func_02046a84(u32, u32, u32, u32, u8);
@@ -55,7 +55,7 @@ jbody:
         goto kcond;
 kbody:
         {
-            func_02047564(k, &s2d, &s2c);
+            Dir_GetDelta(k, &s2d, &s2c);
             dx = pr[0] + s2d;
             dy = pr[1] + s2c;
             uy = (u8)dy;

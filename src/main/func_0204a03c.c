@@ -13,14 +13,14 @@ extern u32 func_0201d65c(void);
 extern void OS_SPrintf(char *d, const char *f, u32 a);
 extern u32 func_0201fe38(char *s);
 extern void func_0201ff60(u32 a, u32 b, u32 c);
-extern u32 func_02086094(u32 a, u32 b);
+extern u32 Mem_AllocSigned(u32 a, u32 b);
 BOOL func_0204a03c(u32 k, u32 arg, u32 x, u32 idx)
 {
     char b[256];
     char a[256];
     E *e = &data_021298dc[idx];
     e->b = x;
-    e->c = func_02086094(5, x);
+    e->c = Mem_AllocSigned(5, x);
     switch (k) {
     case 1:
         *(S15 *)b = *(S15 *)data_0211c23c;

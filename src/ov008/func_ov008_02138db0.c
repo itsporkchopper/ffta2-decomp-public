@@ -9,7 +9,7 @@ typedef struct {
 extern G *data_ov008_02139d10;
 extern void func_020a2d04(u32 a);
 extern void func_020a3924(u32 a);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 
 void func_ov008_02138db0(void)
 {
@@ -21,6 +21,6 @@ void func_ov008_02138db0(void)
     func_020a2d04(g->f8);
     func_020a3924(g->f0);
     g->f0 = 0;
-    func_0201f188(data_ov008_02139d10);
+    Mem_Free(data_ov008_02139d10);
     data_ov008_02139d10 = 0;
 }

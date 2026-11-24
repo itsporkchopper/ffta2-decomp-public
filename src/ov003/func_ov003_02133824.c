@@ -12,7 +12,7 @@ extern void func_ov003_02133740(u32 a);
 extern s32 func_ov003_021332ec(u32 a);
 extern s32 func_ov003_02132fe8(u32 a);
 extern void func_02112d28(u32 a);
-extern void func_0201eb08(void);
+extern void Pad_ClearPressed(void);
 
 void func_ov003_02133824(u32 a)
 {
@@ -62,5 +62,5 @@ void func_ov003_02133824(u32 a)
     if (*(s8 *)(gWorldMap + 0x8390) != 0) {
         func_ov003_02133740(1);
     }
-    func_0201eb08();
+    Pad_ClearPressed();
 }

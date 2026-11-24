@@ -22,8 +22,8 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02054da8(St *, void *);
 extern void func_0205370c(void);
 extern s32 func_0205355c(s32);
-extern void func_0201eb08(void);
-extern s32 func_0201ead8(void);
+extern void Pad_ClearPressed(void);
+extern s32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern void func_0201e80c(u8 *, s32 *, s32);
@@ -64,9 +64,9 @@ void func_02112b20(u8 *o, s32 id, s16 v)
         if (func_0205355c(w.h) == 2) break;
         (*(void (**)(s32))(o + 0xc))(1);
     }
-    func_0201eb08();
+    Pad_ClearPressed();
     for (;;) {
-        r = func_0201ead8();
+        r = Pad_GetPressed();
         if ((func_020ca450() & 2) != 0) {
             if (Touch_GetPos(&w.pr[1], &w.pr[0]) != 0) r = 1;
         }

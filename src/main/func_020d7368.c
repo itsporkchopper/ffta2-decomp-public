@@ -16,7 +16,7 @@ typedef struct {
     u8 p16[6];
     E e[1];
 } O;
-extern void *func_020415ec(void *a, void *b);
+extern void *List_Remove(void *a, void *b);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 #pragma opt_strength_reduction off
 E *func_020d7368(O *o)
@@ -35,7 +35,7 @@ b:
     i++;
 c:
     if (i < ((volatile O *)o)->h14) goto b;
-    q->f150 = func_020415ec(q->f150, best);
+    q->f150 = List_Remove(q->f150, best);
     MI_CpuFill8(best, 0, 0x54);
     return best;
 }

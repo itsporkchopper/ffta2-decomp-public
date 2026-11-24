@@ -17,7 +17,7 @@ typedef struct {
     u32 o90;
 } O;
 extern G data_ov008_02139b40;
-extern u32 func_020850f8(u32 a, u32 b, u32 c);
+extern u32 Msg_GetString(u32 a, u32 b, u32 c);
 extern void func_020b02dc(u32 a, u32 b, u32 c);
 extern u32 func_0204b328(u32 a);
 
@@ -37,9 +37,9 @@ void func_ov008_02136244(O *o)
     fl = p->f19c;
     x = *q;
     if (fl != 0) {
-        r = func_020850f8((u16)(x + 0x9858), 0, 0);
+        r = Msg_GetString((u16)(x + 0x9858), 0, 0);
     } else {
-        r = func_020850f8(0x9858, 0, 0);
+        r = Msg_GetString(0x9858, 0, 0);
     }
     func_020b02dc(o->o88, r, 0);
     if (r != 0) {

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_0201eb88(s32 x);
+extern u32 Rand_NextU32(s32 x);
 extern s32 func_020b4e18(s32 o, s32 n);
 extern s32 func_020b6140(s32 o, s32 n);
 
@@ -14,7 +14,7 @@ s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
     s32 v;
     s32 t;
 
-    m3 = func_0201eb88(0) % 3;
+    m3 = Rand_NextU32(0) % 3;
     base = func_020b4e18(a, sel);
     w = func_020b6140(a, c) * 10;
     lvl = func_020b4e18(a, 0xe);
@@ -24,7 +24,7 @@ s32 func_020b8ee0(s32 a, s32 sel, s32 c, s32 d, s32 mn, s32 mx)
         } else {
             q = func_020b6140(a, d);
         }
-        if (func_0201eb88(0) % 100 < q) {
+        if (Rand_NextU32(0) % 100 < q) {
             if (lvl > 1) {
                 w = 10;
             }

@@ -2,7 +2,7 @@
 
 extern u8 *func_020b1888(u8 *, s32);
 extern void func_020b0458(u8 *, s32);
-extern u32 func_020850f8(u32, s32, s32);
+extern u32 Msg_GetString(u32, s32, s32);
 extern u32 func_0204b328(u32);
 extern void func_020b02dc(u8 *, u32, s32);
 
@@ -22,7 +22,7 @@ void func_ov012_021334e4(u8 *self) {
     func_020b0458(c, 8);
     y = 0;
     if (((u16 *)(self + 0x1c))[self[0x27]] == 0xffff) return;
-    x = func_020850f8(((u16 *)(self + 0x1c))[self[0x27]], 0, 0);
+    x = Msg_GetString(((u16 *)(self + 0x1c))[self[0x27]], 0, 0);
     if (x != 0) y = func_0204b328(x);
     if (x != 0 && y != 0) {
         func_020b02dc(b, x, 0);

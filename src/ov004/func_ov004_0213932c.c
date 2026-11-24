@@ -10,7 +10,7 @@ extern int data_02131ccc;
 extern int data_02131cc8;
 
 extern int func_020b1cfc(int, int, void *, int);
-extern void func_0201eb08(void);
+extern void Pad_ClearPressed(void);
 extern void func_020ca4ac(void);
 extern void func_ov004_02136ad8(void);
 extern void func_ov004_02134064(void);
@@ -60,7 +60,7 @@ int func_ov004_0213932c(O *o)
     h0 = func_020b1cfc(0, 0x7c, func_ov004_021381f0, 0);
     h1 = func_020b1cfc(0, 0x7c, func_ov004_02138288, 0);
     h2 = func_020b1cfc(0, 0x7c, func_ov004_0213864c, 0);
-    func_0201eb08();
+    Pad_ClearPressed();
     func_020ca4ac();
     func_ov004_02136ad8();
     gAuction.p[0x971] = 1;

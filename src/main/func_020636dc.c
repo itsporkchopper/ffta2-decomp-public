@@ -24,7 +24,7 @@ typedef struct {
 } Loc;
 extern u32 func_0205ea6c(u32, u32);
 extern u32 func_020b4e18(u32, u32);
-extern u32 func_0208a674(u32, u32);
+extern u32 BitArray_Test(u32, u32);
 extern u32 func_020d0c50(u32);
 extern u32 func_020635ec(u32, u32);
 extern Obj *func_020cb068(u32);
@@ -49,7 +49,7 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
     if (b == 0) return 0;
     v14 = func_0205ea6c(b, 0);
     *h = func_020b4e18(b, 0x28);
-    if (func_0208a674(i, 0x3a) != 0) *h = 0x33d;
+    if (BitArray_Test(i, 0x3a) != 0) *h = 0x33d;
     if (*h == 0) {
         v10 = 0;
         r10 = 1;
@@ -66,7 +66,7 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
         if (r10 == 0 || func_020d0c50(0x171) != 0x40) return 0;
         *h = 0x33d;
     }
-    if (func_0208a674(i, 1) != 0) return 0;
+    if (BitArray_Test(i, 1) != 0) return 0;
     if (func_020635ec(i, *h) == 0) return 0;
     o = func_020cb068(g);
     if (o->b6 != 0) return 0;
@@ -146,7 +146,7 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
             return 0;
         }
     case 0x348:
-        if (func_0208a674(i, 0x39) != 0) return 0;
+        if (BitArray_Test(i, 0x39) != 0) return 0;
         break;
     case 0x34a:
         if (g != 0x31f) return 0;

@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_0203e398(void *p, void *n);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 extern void func_020a27ac(void);
 extern void func_020a256c(void);
 
@@ -25,10 +25,10 @@ c:
     n = g->fa4;
     if (n != 0) goto b;
     if (g->fac != 0) {
-        func_0201f188((void *)g->fac);
+        Mem_Free((void *)g->fac);
     }
     if (g->fb0 != 0) {
-        func_0201f188((void *)g->fb0);
+        Mem_Free((void *)g->fb0);
     }
     g->fac = 0;
     g->fb0 = 0;

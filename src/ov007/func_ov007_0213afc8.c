@@ -34,9 +34,9 @@ typedef struct {
     s16 fa6;
     s16 fa8;
 } V;
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
-extern u32 func_0201eac8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
+extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca7b4(void *a, u32 b, u32 c, u32 d);
@@ -59,8 +59,8 @@ void func_ov007_0213afc8(S *a) {
     if (a->f84 != 1) {
         return;
     }
-    r4 = func_0201ead8();
-    r5 = func_0201eae8();
+    r4 = Pad_GetPressed();
+    r5 = Pad_GetRepeat();
     r6 = func_020ca450();
     if (a->p3f0 == 0) {
         return;
@@ -147,8 +147,8 @@ void func_ov007_0213afc8(S *a) {
         }
     }
     r7 = (u32)a->p3f0;
-    r6 = func_0201ead8();
-    r5 = func_0201eae8();
-    r4 = func_0201eac8();
+    r6 = Pad_GetPressed();
+    r5 = Pad_GetRepeat();
+    r4 = Pad_GetHeld();
     func_020b472c((void *)r7, r6, r5, r4, func_020ca450());
 }

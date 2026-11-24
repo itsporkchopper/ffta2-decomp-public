@@ -15,7 +15,7 @@ typedef struct {
 
 extern G data_ov011_02143ca8;
 extern void func_ov011_021429fc(Ent *);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 
 void func_ov011_021432ac(void) {
     G *g = &data_ov011_02143ca8;
@@ -29,11 +29,11 @@ body:
 cond:
     if (i < g->b145) goto body;
     if (g->e8 != 0) {
-        func_0201f188(g->e8);
+        Mem_Free(g->e8);
         g->e8 = 0;
     }
     if (g->p18 != 0) {
-        func_0201f188(g->p18);
+        Mem_Free(g->p18);
         g->p18 = 0;
     }
 }

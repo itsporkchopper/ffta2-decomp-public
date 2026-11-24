@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern u32 data_02125a28;
-extern u32 data_02125a2c;
+extern u32 gTaskListHead;
+extern u32 gCurrentTask;
 
 void func_0201d9b0(void)
 {
-    data_02125a28 = 0;
-    data_02125a2c = 0;
+    gTaskListHead = 0;
+    gCurrentTask = 0;
 }

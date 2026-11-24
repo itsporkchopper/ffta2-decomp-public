@@ -33,8 +33,8 @@ typedef struct {
 } S;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern void *func_0201f134(s32, s32, s32, s32);
-extern void func_0201f188(void *);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
+extern void Mem_Free(void *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -60,7 +60,7 @@ void func_0208b840(S *s)
     n = s->fd0->n;
     sz2 = n * 0x3c;
     sz = sz2 + n * 2;
-    buf = func_0201f134(5, sz >= 0 ? sz : -sz, 5, 0);
+    buf = Mem_AllocFromHeap(5, sz >= 0 ? sz : -sz, 5, 0);
     MI_CpuFill8(buf, 0, sz);
     arr = (u16 *)((u8 *)buf + sz2);
     MI_CpuCopy8(s->fd0->e, buf, sz2);
@@ -220,7 +220,7 @@ cI2:
 cI:
         if ((s32)i < ((F1 *)s->fe0)->cnt) goto bI;
     }
-    if (buf != 0) func_0201f188(buf);
+    if (buf != 0) Mem_Free(buf);
     {
         E *e = s->fd0->e;
         i = 0;

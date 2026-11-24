@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern u8 data_0212604c[];
+extern u8 gHeapTable[];
 extern u8 data_02126028[];
 extern void MI_CpuFill8(u8 *p, u32 v, u32 n);
 extern void func_0201eed8(u32 a, u32 b, s32 c, u32 d);
 
 void func_0201eff0(void)
 {
-    MI_CpuFill8(data_0212604c, 0, 0x88);
+    MI_CpuFill8(gHeapTable, 0, 0x88);
     MI_CpuFill8(data_02126028, 0xff, 0x24);
     func_0201eed8(0, 0, 0xc800, 0);
     func_0201eed8(0, 1, 0x5d000, 0xc800);

@@ -20,7 +20,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020fa2ac(u32, u32 *);
-extern void func_020850f8(u16, void *, void *);
+extern void Msg_GetString(u16, void *, void *);
 extern void func_02056fb4(void *);
 
 void func_ov005_021346bc(u32 a, s32 b, s32 c, u32 d)
@@ -38,7 +38,7 @@ void func_ov005_021346bc(u32 a, s32 b, s32 c, u32 d)
     if (a == 1) {
         r.f8 = func_020fa2ac(a, 0);
     } else {
-        func_020850f8(a, &r.f8, &r.f14);
+        Msg_GetString(a, &r.f8, &r.f14);
         r.h1c = a;
     }
     r.bc = 0;

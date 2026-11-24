@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 func_0209235c(s16 a, s16 b);
 extern s32 abs(s32 a);
-extern u32 func_0201eb88(s32 a);
+extern u32 Rand_NextU32(s32 a);
 
 #pragma opt_propagation off
 void func_02047b70(s32 kind, s32 dir, s32 x, s32 y, s8 *dx, s8 *dy)
@@ -67,7 +67,7 @@ void func_02047b70(s32 kind, s32 dir, s32 x, s32 y, s8 *dx, s8 *dy)
             *dx *= -1; *dy *= -1;
             return;
         }
-        if (func_0201eb88(0) % 100 < 50) {
+        if (Rand_NextU32(0) % 100 < 50) {
             *dx *= -1; *dy *= -1;
         }
     } else {

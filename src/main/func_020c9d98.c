@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[8]; s32 f8; u8 pad2[0x10]; } E;
 
-extern s32 func_02049d5c(void);
+extern s32 Rand_NextU16(void);
 extern void func_0208a780(void *, void *, s32, s32, void *);
 extern s32 func_020c9d50();
 
@@ -15,7 +15,7 @@ s32 func_020c9d98(E *base, s32 n, s32 m)
     i = 0;
     goto cond;
 body:
-    base[i].f8 = func_02049d5c();
+    base[i].f8 = Rand_NextU16();
     i++;
 cond:
     if (i < n) goto body;

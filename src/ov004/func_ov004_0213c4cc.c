@@ -26,7 +26,7 @@ typedef struct {
 
 extern Glob gAuction;
 extern void func_020e8964(C *, s32);
-extern void func_0201eb08(void);
+extern void Pad_ClearPressed(void);
 extern Obj *func_020b1cfc(s32, s32, void *, s32);
 extern void func_020b48f4(void *, s32);
 extern void func_ov004_0213bf1c(C *);
@@ -37,7 +37,7 @@ extern void func_020e0ac0(s32, s32, s32, s32);
 extern void func_020b274c(Obj *, s32);
 extern void func_020a2ae8(s32);
 extern void func_020e0bfc(s32, s32);
-extern s32 func_0201ead8(void);
+extern s32 Pad_GetPressed(void);
 extern void func_020ca4ac(void);
 extern s32 func_020e0cc0(s32);
 extern void func_020e0b90(s32);
@@ -59,7 +59,7 @@ void func_ov004_0213c4cc(C *a)
     s32 k;
 
     func_020e8964(a, 0x20);
-    func_0201eb08();
+    Pad_ClearPressed();
     i = 0;
     z = i;
     goto c1;
@@ -107,9 +107,9 @@ loop:
         func_020e0bfc(0x80, 0);
         func_020b48f4(r4->f7c, 1);
         *(s32 *)(gAuction.g + 0x8ef0) = 0;
-        func_0201eb08();
+        Pad_ClearPressed();
         for (;;) {
-            k = func_0201ead8();
+            k = Pad_GetPressed();
             if (*(s8 *)(gAuction.g + 0xd63) != 0) {
                 k = 2;
                 func_020ca4ac();
@@ -121,7 +121,7 @@ loop:
             }
             a->cb(1);
         }
-        func_0201eb08();
+        Pad_ClearPressed();
         *(s32 *)(gAuction.g + 0x8ef0) = 1;
         func_020b48f4(r11->f7c, 1);
         func_020b48f4(r4->f7c, 0);
@@ -129,7 +129,7 @@ loop:
         func_020e0bfc(0x80, 1);
         flag = 0;
     }
-    k = func_0201ead8();
+    k = Pad_GetPressed();
     if (flag2 != 0) {
         if (func_020e0cc0(0x80) == 3) {
             k = 0x400;
@@ -144,9 +144,9 @@ loop:
         func_020b48f4(r11->f7c, 0);
         func_020b48f4(r4->f7c, 1);
         *(s32 *)(gAuction.g + 0x8ef0) = 0;
-        func_0201eb08();
+        Pad_ClearPressed();
         for (;;) {
-            k = func_0201ead8();
+            k = Pad_GetPressed();
             if (*(s8 *)(gAuction.g + 0xd63) != 0) {
                 k = 2;
                 func_020ca4ac();
@@ -158,7 +158,7 @@ loop:
             }
             a->cb(1);
         }
-        func_0201eb08();
+        Pad_ClearPressed();
         *(s32 *)(gAuction.g + 0x8ef0) = 1;
         func_020b48f4(r11->f7c, 1);
         func_020b48f4(r4->f7c, 0);

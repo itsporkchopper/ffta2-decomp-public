@@ -17,13 +17,13 @@ typedef struct {
 
 extern const u16 data_02119c70[];
 extern u32 func_020582bc(u32, u32);
-extern N *func_02041624(N *, u32);
+extern N *List_FindByKey(N *, u32);
 extern N *func_02057fb0(W *, N *);
 extern I *func_0203dc74(u32, u32, u32, u32, u32);
 extern void func_0203f2f8(I *, u32);
 extern void func_0203f330(I *, u32);
 extern void func_0203e0e0(u32, I *);
-extern N *func_020415d8(N *, N *);
+extern N *List_Prepend(N *, N *);
 extern BOOL func_02040040(I *);
 
 BOOL func_020582e0(W *w, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5)
@@ -42,7 +42,7 @@ BOOL func_020582e0(W *w, u32 msg, u32 a2, u32 a3, u32 a4, u32 a5)
     goto cond;
 body:
     r6 = func_020582bc((u16)a2, i);
-    buf[i] = func_02041624(w->f5b4[i], r6 | (tab[i] << 16));
+    buf[i] = List_FindByKey(w->f5b4[i], r6 | (tab[i] << 16));
     if (buf[i] == 0) {
         ok = 0;
         t = buf[i] = func_02057fb0(w, 0);
@@ -67,7 +67,7 @@ body:
         n->fc = r6 | (tab[i] << 16);
         func_0203e0e0(w->f5a4, n->p10);
         n->p10->f144 &= ~1;
-        w->f5b4[i] = func_020415d8(w->f5b4[i], n);
+        w->f5b4[i] = List_Prepend(w->f5b4[i], n);
     } else {
         if (func_02040040(buf[i]->p10) == 0) ok = 0;
     }

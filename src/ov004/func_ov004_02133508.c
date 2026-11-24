@@ -11,7 +11,7 @@ extern void func_ov004_02133470(void *);
 extern void func_ov004_021334f0(void *);
 extern void func_0203ca78(u8 *a, void *b, void *c, void *d, void *e);
 extern void func_0203da7c(u8 *a, u8 *b);
-extern u32 *func_0201db30(u32 a, void *f, u32 b, u32 c);
+extern u32 *Task_Create(u32 a, void *f, u32 b, u32 c);
 extern u8 *data_ov004_0213e0c0;
 void func_ov004_02133508(u8 *p) {
     u8 *a = *(u8 **)(p + 8);
@@ -24,8 +24,8 @@ void func_ov004_02133508(u8 *p) {
     *(void **)(a + 0x9000 + 0xda8) = func_ov004_0213303c;
     *(void **)(a + 0x9000 + 0xdac) = func_ov004_02133050;
     *(void **)(a + 0x9000 + 0xdb0) = func_ov004_02133070;
-    *(u32 **)(a + 0xa000 + 0x4dc) = func_0201db30(6, func_ov004_02133470, 0, 0xa7);
-    *(u32 **)(a + 0xa000 + 0x4e0) = func_0201db30(6, func_ov004_021334f0, 0, 0xae);
+    *(u32 **)(a + 0xa000 + 0x4dc) = Task_Create(6, func_ov004_02133470, 0, 0xa7);
+    *(u32 **)(a + 0xa000 + 0x4e0) = Task_Create(6, func_ov004_021334f0, 0, 0xae);
     (*(u32 **)(a + 0xa000 + 0x4dc))[2] = (u32)a;
     (*(u32 **)(a + 0xa000 + 0x4e0))[2] = (u32)a;
     data_ov004_0213e0c0 = a;

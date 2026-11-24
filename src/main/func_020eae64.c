@@ -73,7 +73,7 @@ extern void func_020eaafc(void *o);
 extern s32 func_020d3a5c(void);
 extern s32 func_020fa2ac(s32 a, s32 b);
 extern void func_0204abc8(void *a, s32 b);
-extern s32 func_020850f8(s32 a, s32 b, s32 c);
+extern s32 Msg_GetString(s32 a, s32 b, s32 c);
 extern s32 func_02056fb4(void *q);
 extern s32 func_0201f53c(void);
 extern s32 func_020caed0(s32 a);
@@ -156,7 +156,7 @@ c1:
     if ((u32)func_020d3a5c() >= 0x46) {
         func_0204abc8(q.f8, func_020fa2ac(1, 0));
     } else {
-        func_0204abc8(q.f8, func_020850f8(0x23c2, 0, 0));
+        func_0204abc8(q.f8, Msg_GetString(0x23c2, 0, 0));
     }
     data_0211e2d4[0] = func_02056fb4(&q);
     if (func_0201f53c() == 4) {
@@ -295,7 +295,7 @@ c1:
                 o->f0c(1);
             wc2:
                 if (func_02084a98(7) != 2) goto wb2;
-                func_0204abc8(q.f8, func_020850f8((u16)(n + 0x358 + 0x1800), 0, 0));
+                func_0204abc8(q.f8, Msg_GetString((u16)(n + 0x358 + 0x1800), 0, 0));
                 if (data_0211e2d4[3] != -1) func_0205361c(data_0211e2e0);
                 data_0211e2d4[3] = func_02056fb4(&q);
                 cnt = n;
@@ -311,9 +311,9 @@ c1:
                 q.f10 = 0;
                 q.a = P[0x5c / 2];
                 q.b = P[0x5e / 2];
-                func_0204abc8(buf, func_020850f8((u16)(w.x14 + 0x3e0 + 0x2000), 0, 0));
-                func_0204ac60(buf, buf, func_020850f8(0x2328, 0, 0));
-                func_0204ac60(buf, buf, func_020850f8((u16)(n + 0x328 + 0x2000), 0, 0));
+                func_0204abc8(buf, Msg_GetString((u16)(w.x14 + 0x3e0 + 0x2000), 0, 0));
+                func_0204ac60(buf, buf, Msg_GetString(0x2328, 0, 0));
+                func_0204ac60(buf, buf, Msg_GetString((u16)(n + 0x328 + 0x2000), 0, 0));
                 q.f1c = n + 0x328 + 0x2000;
                 q.f8 = buf;
                 if (data_0211e2d4[2] != -1) func_0205361c(data_0211e2dc);

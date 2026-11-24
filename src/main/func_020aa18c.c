@@ -4,7 +4,7 @@ extern void func_020a18a4(s32, void *);
 extern u32 func_020a1768(s32, u32);
 extern void DC_FlushRange(u32, u32);
 extern void GXS_LoadOBJ(u32, u32, u32);
-extern void func_0208610c(u32);
+extern void Mem_FreeThunk(u32);
 extern char data_02130d78[];
 extern char data_02130d94[];
 extern struct { u8 pad[0x6d6]; u8 f6d6; } data_02130510;
@@ -21,6 +21,6 @@ void func_020aa18c(void)
     DC_FlushRange(data_02130da0.f18, data_02130da0.f14);
     GXS_LoadOBJ(data_02130da0.f18, data_02130da0.f1c, data_02130da0.f14);
     if (data_02130510.f6d6 != 0) return;
-    func_0208610c(data_02130da0.f18);
+    Mem_FreeThunk(data_02130da0.f18);
     data_02130da0.f18 = 0;
 }

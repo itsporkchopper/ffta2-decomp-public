@@ -17,10 +17,10 @@ extern s32 func_02092664(s32, s32);
 extern void func_020926cc(s32, s32);
 extern void func_0209277c(s32);
 extern s32 func_020927b4(s32);
-extern T *func_020427d8(s32);
+extern T *Mem_AllocHeap5(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020b5424(s32, s32);
-extern s32 func_0201eb88(s32);
+extern s32 Rand_NextU32(s32);
 extern s32 func_020635d0(s32, s32);
 extern s32 func_020b5980(s32, s32);
 extern s32 func_020ca144(T *);
@@ -31,7 +31,7 @@ extern s32 func_020c2a20(s32);
 extern s32 func_020c292c(O *, const char *, s32, void *);
 extern s32 func_0203a760(s32, s32);
 extern s32 func_02042724(s32);
-extern s32 func_0201f134(s32, s32, s32, s32);
+extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void func_02082a98(void *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -69,7 +69,7 @@ l0:
     }
     func_02090140(&c3, &c2);
     size = (c3 * c2 - 1) * 4 + 0x10;
-    t = func_020427d8(size + 0x11000);
+    t = Mem_AllocHeap5(size + 0x11000);
     data_02131168.q = t;
     MI_CpuFill8(t, 0, size + 0x11000);
     t->f0 = p0;
@@ -83,7 +83,7 @@ l0:
     cnt = c3 * c2;
     goto c1;
 l1:
-    t->e[n * 4 + 3] = func_0201eb88(i);
+    t->e[n * 4 + 3] = Rand_NextU32(i);
     n++;
 c1:
     if (n < cnt) goto l1;
@@ -129,7 +129,7 @@ c1:
     if (cnt != 0) {
         sum = sum / cnt;
         if (sum == 0) sum = 2;
-        t->f6 = (u32)func_0201eb88(0) % (u32)sum;
+        t->f6 = (u32)Rand_NextU32(0) % (u32)sum;
     }
     avg = func_020c2a20(p0);
     t->f7e = (u8)avg;
@@ -143,7 +143,7 @@ l4:
     p1->fn(1);
 c4:
     if (func_020701f8((u8 *)func_020672ec() + 0xc46c) == 0) goto l4;
-    t->f1c = func_0201f134(0xc, 0x1700, 4, 0);
+    t->f1c = Mem_AllocFromHeap(0xc, 0x1700, 4, 0);
     MI_CpuFill8((void *)t->f1c, 0xff, 0x1700);
     func_02082a98(func_020672ec());
     data_02131168.q = 0;

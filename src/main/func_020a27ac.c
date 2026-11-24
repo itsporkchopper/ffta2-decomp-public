@@ -3,16 +3,16 @@ typedef struct { u32 f0, f4, f8, fc; } N;
 typedef struct { u32 pad[2]; u32 f8, fc; } R;
 extern struct { N *a; N *b; } data_0212f048;
 extern u8 data_0212f054[];
-extern void func_02086244(void *, void *);
-extern R *func_020861a0(void *, u32, u32);
-extern void func_02085864(R *, void *);
+extern void DList_FreeAllToPool(void *, void *);
+extern R *Pool_AllocEntryThunk(void *, u32, u32);
+extern void DList_Append(R *, void *);
 void func_020a27ac(void) {
     N *g = data_0212f048.b;
     R *r;
-    func_02086244(&g->f8, data_0212f054);
-    func_02086244(&g->fc, data_0212f054);
-    r = func_020861a0(data_0212f054, 6, 0x14);
+    DList_FreeAllToPool(&g->f8, data_0212f054);
+    DList_FreeAllToPool(&g->fc, data_0212f054);
+    r = Pool_AllocEntryThunk(data_0212f054, 6, 0x14);
     r->f8 = g->f0;
     r->fc = g->f4;
-    func_02085864(r, &g->f8);
+    DList_Append(r, &g->f8);
 }

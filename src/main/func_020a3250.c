@@ -15,8 +15,8 @@ typedef struct {
     u8 f3c[4];
     u32 f40;
 } O;
-extern void func_0201f188(void *);
-extern E *func_0201f134(u32, u32, u32, u32);
+extern void Mem_Free(void *);
+extern E *Mem_AllocFromHeap(u32, u32, u32, u32);
 extern u32 func_020a2f38(O *);
 extern u32 func_020a2f90(O *);
 extern u32 func_020a30d8(O *);
@@ -38,7 +38,7 @@ void func_020a3250(O *o, E *src, u32 k) {
     o->fc |= 2;
     o->fe = k;
     if (o->f8 != 0) {
-        func_0201f188(o->f8);
+        Mem_Free(o->f8);
         o->f8 = 0;
     }
     if (o->fc & 0x10) {
@@ -51,7 +51,7 @@ void func_020a3250(O *o, E *src, u32 k) {
         n = o->cnt << 3;
         m = n;
         fl = n < 0 ? 0 : (m = n, 1);
-        o->f8 = func_0201f134(3, m >= 0 ? m : -m, 2, fl);
+        o->f8 = Mem_AllocFromHeap(3, m >= 0 ? m : -m, 2, fl);
         i = 0;
         goto c1;
     b1:
@@ -64,7 +64,7 @@ void func_020a3250(O *o, E *src, u32 k) {
         n = o->cnt << 3;
         m = n;
         fl = n < 0 ? 0 : (m = n, 1);
-        o->f8 = func_0201f134(3, m >= 0 ? m : -m, 2, fl);
+        o->f8 = Mem_AllocFromHeap(3, m >= 0 ? m : -m, 2, fl);
         i = 0;
         goto c2;
     b2:
@@ -81,7 +81,7 @@ void func_020a3250(O *o, E *src, u32 k) {
         n = o->cnt << 3;
         m = n;
         fl = n < 0 ? 0 : (m = n, 1);
-        o->f8 = func_0201f134(3, m >= 0 ? m : -m, 2, fl);
+        o->f8 = Mem_AllocFromHeap(3, m >= 0 ? m : -m, 2, fl);
         {
             E *s = src + 1;
             E *d = o->f8;

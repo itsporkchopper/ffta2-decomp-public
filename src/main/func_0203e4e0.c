@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_0203e460(u32 a);
-extern u8 *func_02041624(void *l, u32 k);
+extern u8 *List_FindByKey(void *l, u32 k);
 extern u8 *func_0203cd18(void *c, u32 a, u32 b, void *d);
 extern s32 func_020837b8(u32 a);
 extern s32 func_0208364c(u32 a, u32 b, u32 c, u32 d);
@@ -147,10 +147,10 @@ l664:
         loaded = 0;
         if (p->fc != 0) return ret;
         key = cur[7] | (p->f0->f1c << 16);
-        obj = (Obj *)func_02041624(g->fa0->f3dc4, key);
+        obj = (Obj *)List_FindByKey(g->fa0->f3dc4, key);
         if (obj == 0) {
             key = ((p->f0->f1c << 16) | cur[7]) | 0x80000000;
-            obj = (Obj *)func_02041624(g->fa0->f3dc4, key);
+            obj = (Obj *)List_FindByKey(g->fa0->f3dc4, key);
             if (obj == 0) {
                 p->fc = func_0203cd18(g->fa0, p->f0->f1c, cur[7], p->f0);
                 if (((Obj *)p->fc)->f64 == 0) {
@@ -231,7 +231,7 @@ l918:
             }
         }
         p->f24 = r7;
-        r6 = func_02041624(g->fa0->f3dcc, p->f0->f1c);
+        r6 = List_FindByKey(g->fa0->f3dcc, p->f0->f1c);
         if (x6 != 0 && (p->f36 & 2) == 0) {
             p->f20 = x6;
         } else {

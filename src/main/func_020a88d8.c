@@ -28,7 +28,7 @@ extern struct { u8 pad[0x10]; s32 f10; s32 f14; u8 pad2[0x58 - 0x18]; } data_021
 extern s32 func_020a87e8(void);
 extern s32 func_02020000(u32);
 extern void func_0201ffe8(u32);
-extern void func_0208610c(u32);
+extern void Mem_FreeThunk(u32);
 extern void func_020a2ae8(s32);
 extern void func_020ac1bc(u32, void *, s32);
 extern void func_020a5eb8(void);
@@ -49,7 +49,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020a8564(void);
 extern void func_020a8748(void);
 extern void func_020adfb0(u32, s32);
-extern s32 func_0201db30(s32, void *, s32, s32);
+extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_020aea28(void);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -88,7 +88,7 @@ bq:
             func_0201ffe8(q->h);
             q->h = 0;
             if (q->g != 0) {
-                func_0208610c(q->g);
+                Mem_FreeThunk(q->g);
                 q->g = 0;
             }
         }
@@ -353,7 +353,7 @@ b5:
 c5:
             if (j < x5->b1) goto b5;
             if (found5 == 0) goto L3b;
-            data_02130510.f860 = func_0201db30(3, func_020aea28, 0x2000, 0xaf);
+            data_02130510.f860 = Task_Create(3, func_020aea28, 0x2000, 0xaf);
             data_02130174.f10 = 0;
         }
         if (data_02130174.f10 == 0) return;

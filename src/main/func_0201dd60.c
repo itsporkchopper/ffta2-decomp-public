@@ -5,7 +5,7 @@ typedef struct T {
     u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20;
     u8 pad24[0x18]; u32 f3c; u8 pad40[0xc]; s32 f4c; s32 f50; u32 f54;
 } T;
-extern T *data_02125a2c;
+extern T *gCurrentTask;
 extern void func_0201de40(void *p);
 extern void func_0201de78(void);
 
@@ -29,7 +29,7 @@ void func_0201dd60(T *t, u32 fn)
     t->f6 = 0;
     t->f8 = 0;
     t->pause = 0;
-    if (data_02125a2c == t) {
+    if (gCurrentTask == t) {
         func_0201de78();
     }
 }

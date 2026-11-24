@@ -13,7 +13,7 @@ typedef struct {
 } O;
 
 extern void func_020aff20(El *e);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 
 void func_020b133c(O *o)
 {
@@ -40,6 +40,6 @@ body:
     p++;
 cond:
     if (i < o->n) goto body;
-    func_0201f188(o->arr);
+    Mem_Free(o->arr);
     o->arr = 0;
 }

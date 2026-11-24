@@ -10,8 +10,8 @@ extern Cfg *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
 extern u8 *func_020b1888(u8 *p, u32 n);
 extern void func_020b3790(u32 a, void *b);
 extern void func_020b020c(u8 *e, u32 a, u32 b);
-extern u32 func_0201f134(u32 a, u32 b, u32 c, u32 d);
-extern void func_0201f188(u32 a);
+extern u32 Mem_AllocFromHeap(u32 a, u32 b, u32 c, u32 d);
+extern void Mem_Free(u32 a);
 extern void func_ov007_0213f250(u8 *p, u32 id);
 extern BOOL func_ov007_0213f478(u8 *p, u8 *base, u32 unused, s32 idx);
 extern u32 func_020e501c(u8 *a, u32 b, u8 *c);
@@ -46,7 +46,7 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
         *(u32 *)(p + 0xac) = v;
         func_020b3790(v, func_ov007_0213f478);
         func_020b020c(func_020b1888(p + 0x24, 9), 0x42a5, 0);
-        *(u32 *)(p + 0xa8) = func_0201f134(5, 0x300, 5, *(u32 *)(p + 0x80) = 0);
+        *(u32 *)(p + 0xa8) = Mem_AllocFromHeap(5, 0x300, 5, *(u32 *)(p + 0x80) = 0);
         func_ov007_0213f250(p, a[0]);
         *(u32 *)(p + 0xb0) = func_020e501c(data_ov007_021427c8, 1, p);
         func_020b278c(p, c->a, c->b, c->c, c->d);
@@ -90,7 +90,7 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
     case 2:
         if (*(u32 *)(p + 0xa8) != 0) {
             if (*(u32 *)(p + 0xa8) != 0) {
-                func_0201f188(*(u32 *)(p + 0xa8));
+                Mem_Free(*(u32 *)(p + 0xa8));
             }
             *(u32 *)(p + 0xa8) = 0;
         }

@@ -7,7 +7,7 @@ extern u8 data_0211ce14[], data_0211ce2c[];
 extern void func_020938d0(void);
 extern s32 func_0201fce4();
 extern s32 func_0201fea0();
-extern s32 func_0201f134();
+extern s32 Mem_AllocFromHeap();
 extern void func_0201ffa4();
 extern void func_0201ffe8();
 extern void func_02093738();
@@ -23,7 +23,7 @@ s32 func_02093964(s32 a, s32 b)
         func_0201ffe8(h);
         return 0;
     }
-    p = func_0201f134(2, n >= 0 ? n : -n, 2, 0);
+    p = Mem_AllocFromHeap(2, n >= 0 ? n : -n, 2, 0);
     func_0201ffa4(h, p, n);
     func_0201ffe8(h);
     data_0212ef38.f[0] = p;
@@ -34,7 +34,7 @@ s32 func_02093964(s32 a, s32 b)
             func_0201ffe8(h);
             goto end;
         }
-        p = func_0201f134(2, n >= 0 ? n : -n, 2, 0);
+        p = Mem_AllocFromHeap(2, n >= 0 ? n : -n, 2, 0);
         func_0201ffa4(h, p, n);
         func_0201ffe8(h);
         data_0212ef38.f[2] = p;

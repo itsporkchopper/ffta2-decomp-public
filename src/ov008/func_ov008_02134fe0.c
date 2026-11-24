@@ -58,7 +58,7 @@ extern D *data_ov008_02139b40;
 #define G ((u8 *)data_ov008_02139b40)
 #define ENT(i) ((Ent *)(G + 0x334))[i]
 
-extern s32 func_02084af8(u32 a, s32 b, u32 c);
+extern s32 Msg_LoadGroup(u32 a, s32 b, u32 c);
 extern u32 func_02084a08(void);
 extern u32 func_020a2aac(u32 a);
 extern void func_020a2a08(u32 a);
@@ -114,7 +114,7 @@ extern void func_020b25c8(void *p);
 extern u32 func_02101b84(void);
 extern void func_0204bce8(u32 a);
 extern u32 func_020ca450(void);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_020e0cc0(u32 a);
 extern void func_020a2ae8(u32 a);
 extern void func_02084d38(u32 a);
@@ -148,7 +148,7 @@ void func_ov008_02134fe0(Obj *o, void *b, s32 i, void *a)
     sp10 = 0;
     sp14 = 1;
     p40 = (void *)sp10;
-    func_02084af8(5, 0x35, 1);
+    Msg_LoadGroup(5, 0x35, 1);
     a = (void *)1;
     goto c0;
 b0:
@@ -349,7 +349,7 @@ c16:
         }
     } else {
         x = func_020ca450();
-        y = func_0201ead8();
+        y = Pad_GetPressed();
         if (x & 2) {
             if (func_020e0cc0(0x4b) == 3) {
                 y = 0x800;
@@ -446,7 +446,7 @@ c13:
                 break;
             }
             x = func_020ca450();
-            y = func_0201ead8();
+            y = Pad_GetPressed();
             if (x & 2) {
                 if (func_020e0cc0(0x49) == 3) {
                     y = 0x100;

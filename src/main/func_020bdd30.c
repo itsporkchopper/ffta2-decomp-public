@@ -1,6 +1,6 @@
 #include "types.h"
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
-extern u32 func_020850f8(u32 a, s32 b, s32 c);
+extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020b5980(u32 a, s32 b);
 extern u32 func_020b7504(s32 a, u8 *b, u32 c, void *w);
@@ -8,7 +8,7 @@ extern u32 func_020b6b4c(s32 a, u8 *b, u32 c, void *w);
 extern s32 func_020b5254(u32 a);
 extern u32 func_020b5278(u32 a, s32 b);
 extern s32 func_020d0bf8(s32 a);
-extern void func_0208a6a4(u8 *p, s32 i, s32 v);
+extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern void func_020bd444(void *self, s32 i);
 typedef struct {
     u8 pad0[0x7c];
@@ -87,19 +87,19 @@ s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
         w.b2 = 1;
         self->lo = func_020b7504(0x40, base, self->f7c, &w);
         a->f0 = 2;
-        a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+        a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
         break;
     case 0:
         w.b0 = self->f5b0;
         self->lo = func_020b6b4c(0x40, base, self->f7c, &w);
         a->f0 = 2;
-        a->f34 = func_020850f8((u16)(self->f5b0 + 0x7d0), 0, 0);
+        a->f34 = Msg_GetString((u16)(self->f5b0 + 0x7d0), 0, 0);
         break;
     case 2:
         w.b2 = 0;
         self->lo = func_020b7504(0x40, base, self->f7c, &w);
         a->f0 = 2;
-        a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+        a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
         break;
     }
     if (func_020b5254(self->f7c) != 0) {
@@ -112,7 +112,7 @@ body:
     {
         s3 = (u8 *)self + 0x3c4;
         e = (E *)((u8 *)self + 0x1c4 + 0x400) + i;
-        *(u32 *)(b + n * 4 + 4) = func_020850f8((u16)(e->id + 0x3b8 + 0x800), 0, 0);
+        *(u32 *)(b + n * 4 + 4) = Msg_GetString((u16)(e->id + 0x3b8 + 0x800), 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = i + 10;
         if (e->k2) {
             a->f2c = 2;
@@ -135,7 +135,7 @@ body:
             /* mwcc emits ARM register LSL using the low8 count bits, zero for32..255. */
             if (func_020b5278(self->f80, 0x38) & (1 << ((u16)e->id - 0x289))) func_020bd444(self, n);
         }
-        if (func_020d0bf8(0x33) != 0 && e->id != 0x3f) func_0208a6a4(s3 + 0x400, n, 1);
+        if (func_020d0bf8(0x33) != 0 && e->id != 0x3f) BitArray_Set(s3 + 0x400, n, 1);
         n++;
         i++;
     }

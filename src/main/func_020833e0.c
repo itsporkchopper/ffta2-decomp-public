@@ -1,11 +1,11 @@
 #include "types.h"
-extern u8 *func_02086094(u32, u32);
+extern u8 *Mem_AllocSigned(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_01ff951c(void *);
 extern u8 *data_0212e4a4;
 void func_020833e0(void)
 {
-    data_0212e4a4 = func_02086094(3, 0x122c);
+    data_0212e4a4 = Mem_AllocSigned(3, 0x122c);
     MI_CpuFill8(data_0212e4a4, 0, 0x122c);
     data_0212e4a4[0x804] = 0x80;
     func_01ff951c(data_0212e4a4);

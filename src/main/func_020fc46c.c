@@ -12,7 +12,7 @@ extern Row data_0211b4c4[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern C *func_020cb288(u32);
 extern u32 func_020b4e18(u32, u32);
-extern void *func_020850f8(u32, u32, u32);
+extern void *Msg_GetString(u32, u32, u32);
 extern u32 func_0204ab94(void *);
 extern void func_0204ac60(void *, void *, void *);
 extern s32 func_0204ab30(void *);
@@ -22,8 +22,8 @@ extern s32 func_0204acf4(void *, void *, void *);
 #define APP(bp, h, idv) \
     { \
         v = idv; \
-        x = func_020850f8(h, 0, 0); \
-        v = (u32)func_020850f8(v, 0, 0); \
+        x = Msg_GetString(h, 0, 0); \
+        v = (u32)Msg_GetString(v, 0, 0); \
         m = func_0204ab94(x); \
         if (m + func_0204ab94((void *)v) > 0x3e) return 0; \
         func_0204ac60(bp, x, (void *)v); \
@@ -105,8 +105,8 @@ s32 func_020fc46c(A *a)
         break;
     }
     {
-        x = func_020850f8(t->fa, 0, 0);
-        v = (u32)func_020850f8((u16)(t->fc + r8), 0, 0);
+        x = Msg_GetString(t->fa, 0, 0);
+        v = (u32)Msg_GetString((u16)(t->fc + r8), 0, 0);
         m = func_0204ab94(x);
         if (m + func_0204ab94((void *)v) > 0x3e) return 0;
         func_0204ac60(w.a, x, (void *)v);

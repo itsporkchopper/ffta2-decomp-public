@@ -1,16 +1,16 @@
 #include "types.h"
-extern s32 func_0201eac8(void);
-extern s32 func_0201eae8(void);
-extern s32 func_0201ead8(void);
+extern s32 Pad_GetHeld(void);
+extern s32 Pad_GetRepeat(void);
+extern s32 Pad_GetPressed(void);
 extern s32 func_020ca450(void);
 extern s32 func_0208f048(void);
 extern void func_0209fda8(u8 *self, s32 a);
 extern void func_020a0024(u8 *self, s32 a, s32 b, s32 c);
 extern void func_0209fe7c(u8 *self);
 void func_0209fcd8(u8 *self) {
-    s32 a = func_0201eac8();
-    s32 b = func_0201eae8();
-    s32 c = func_0201ead8();
+    s32 a = Pad_GetHeld();
+    s32 b = Pad_GetRepeat();
+    s32 c = Pad_GetPressed();
     s32 d = func_020ca450();
     if (self[4] == 0) return;
     if (self[3] != 0) return;

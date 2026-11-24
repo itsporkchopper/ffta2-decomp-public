@@ -81,8 +81,8 @@ extern u32 *func_020b1888(void *, u32);
 extern void func_020afb64(void *, u32);
 extern void func_ov007_0213b2e4(void *, void *);
 extern u8 func_ov007_02136894(u32, void *, void *, u32);
-extern u32 func_0201f134(u32, u32, u32, u32);
-extern void func_0201f188(void *);
+extern u32 Mem_AllocFromHeap(u32, u32, u32, u32);
+extern void Mem_Free(void *);
 extern void *func_020e501c(void *, u32, void *);
 extern void func_020e0efc(u32, u32, u32);
 extern void func_020e0ac0(u32, u32, u32, u32);
@@ -107,7 +107,7 @@ extern void func_ov007_0213de9c(void *);
 extern void func_020e50b8(void *);
 extern u32 Stub_ReturnZero(void *, u32);
 
-static inline void fr(void *p) { if (p != 0) func_0201f188(p); }
+static inline void fr(void *p) { if (p != 0) Mem_Free(p); }
 
 #pragma opt_strength_reduction off
 u32 func_ov007_0213b45c(O *o, Ev *ev)
@@ -204,7 +204,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
                 o->f2e8 = 0;
                 break;
             default:
-                o->f2e8 = (void *)func_0201f134(5, 0x300, 5, 0);
+                o->f2e8 = (void *)Mem_AllocFromHeap(5, 0x300, 5, 0);
                 break;
             }
             m[0].a = 0xb;

@@ -16,7 +16,7 @@ extern u32 data_0212f280;
 
 extern u16 *func_0201f54c(void);
 extern void func_021013f4(void);
-extern u8 *func_0201f134(s32, s32, s32, s32);
+extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_ov005_02133120(s32);
 extern void func_020f655c(void);
@@ -47,7 +47,7 @@ extern void func_ov005_02138b14(void *);
 extern void func_ov005_02135004(s32, s32, s32);
 extern void func_ov005_02133534(void *);
 extern void func_020e0f28(void);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 
 #pragma opt_propagation off
 void func_ov005_0213563c(C *c)
@@ -62,7 +62,7 @@ void func_ov005_0213563c(C *c)
     u8 *p;
 
     if (*func_0201f54c() != 6) func_021013f4();
-    data_ov005_02138dc0 = func_0201f134(6, 0x994, 3, 1);
+    data_ov005_02138dc0 = Mem_AllocFromHeap(6, 0x994, 3, 1);
     MI_CpuFill8(data_ov005_02138dc0, 0, 0x994);
     func_ov005_02133120(6);
     func_020f655c();
@@ -136,5 +136,5 @@ void func_ov005_0213563c(C *c)
     func_ov005_02135004(*(s32 *)(data_ov005_02138dc0 + 0x15c), 1, 0);
     func_ov005_02133534(c);
     func_020e0f28();
-    func_0201f188(r4);
+    Mem_Free(r4);
 }

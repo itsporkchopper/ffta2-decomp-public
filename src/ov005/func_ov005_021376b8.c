@@ -15,9 +15,9 @@ extern void func_020b25c8(void *);
 extern void func_ov005_02137504(void *);
 extern void func_020ca9bc(void *);
 extern void func_020caa18(void *);
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
-extern u32 func_0201eac8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
+extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern void func_020b472c(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, s32);
@@ -72,9 +72,9 @@ L12:
         u32 a, b, c2;
         data_ov005_02138dc0->f3f3 = 0;
         p = o->p;
-        a = func_0201ead8();
-        b = func_0201eae8();
-        c2 = func_0201eac8();
+        a = Pad_GetPressed();
+        b = Pad_GetRepeat();
+        c2 = Pad_GetHeld();
         func_020b472c(p, a, b, c2, func_020ca450());
         goto Lend;
     }

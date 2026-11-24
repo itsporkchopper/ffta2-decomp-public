@@ -7,7 +7,7 @@ extern E *func_02066134(O *);
 extern void func_02092234(u8 *, u8 *, u8 *, u32, u32);
 extern void func_02092058(u8 *, u8 *);
 extern s32 func_0208fb5c(u8 *);
-extern u32 func_020415d8(u32, E *);
+extern u32 List_Prepend(u32, E *);
 void func_020662ac(O *o, u32 b, u32 c, u32 d, u32 e)
 {
     E *p;
@@ -25,5 +25,5 @@ void func_020662ac(O *o, u32 b, u32 c, u32 d, u32 e)
     p->f16 = 0;
     p->f19 = 1;
     if (d) p->f19 |= 2;
-    o->f70 = func_020415d8(o->f70, p);
+    o->f70 = List_Prepend(o->f70, p);
 }

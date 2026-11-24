@@ -19,10 +19,10 @@ extern const char data_0211dee0[];
 extern O *func_020da5ec(T *, s32);
 extern void strcpy(char *, s32);
 extern void func_0203a800(O *);
-extern void func_0201f188(void);
+extern void Mem_Free(void);
 extern s32 func_0201fe38(char *);
 extern s32 func_0201fea0(void);
-extern s32 func_020427d8(void);
+extern s32 Mem_AllocHeap5(void);
 extern void func_0201ff60(s32, s32, s32);
 extern s32 func_02020000(s32);
 extern void func_0201ffe8(s32);
@@ -30,10 +30,10 @@ extern O *func_0203a7b8(s32, s32, void *);
 extern s32 func_0207b9b8(Q *);
 extern void func_0203a97c(O *, const char *, s32, s32, s32);
 extern s32 func_0203b6cc(O *);
-extern Node *func_020415ec(Node *, Node *);
+extern Node *List_Remove(Node *, Node *);
 extern void func_020d78c0(Node *);
 extern void func_020d7330(void);
-extern void func_0201dcb8(void);
+extern void Task_Kill(void);
 extern void func_020da5b8(void);
 
 void func_020da6a4(S *self, s32 b, O *o, Node *flag)
@@ -52,10 +52,10 @@ top:
     if (st == 3) {
         strcpy(buf, o->f2d4);
         func_0203a800(o);
-        func_0201f188();
+        Mem_Free();
         o = (O *)func_0201fe38(buf);
         st = func_0201fea0();
-        m = func_020427d8();
+        m = Mem_AllocHeap5();
         func_0201ff60((s32)o, m, st);
         st = 1;
 w2:
@@ -78,13 +78,13 @@ w2:
         goto top;
     }
     if (self->f124 != 0) {
-        func_0201f188();
+        Mem_Free();
     }
     flag = self->f11c;
     goto cond;
 body:
     st = (s32)flag->next;
-    self->f11c = func_020415ec(self->f11c, flag);
+    self->f11c = List_Remove(self->f11c, flag);
     func_020d78c0(flag);
     flag = (Node *)st;
 cond:
@@ -93,8 +93,8 @@ cond:
         func_020d7330();
     }
     if (data_02131634 != 0) {
-        func_0201dcb8();
+        Task_Kill();
     }
     func_0203a800(o);
-    func_0201f188();
+    Mem_Free();
 }

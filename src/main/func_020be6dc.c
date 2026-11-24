@@ -1,9 +1,9 @@
 #include "types.h"
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
-extern u32 func_020850f8(u32 a, s32 b, s32 c);
+extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern u32 func_020bb9e0(s32 a, s32 b, u8 *c, s32 d);
 extern u32 func_020b4e18(u32 a, s32 b);
-extern void func_0208a6a4(u8 *p, s32 i, s32 v);
+extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern s32 func_0205cc84(u32 a, s32 b, s32 c);
 extern u32 *func_020bca7c(void);
 extern void func_020bd444(void *self, s32 i);
@@ -51,16 +51,16 @@ body:
     {
         u32 h;
         s32 f;
-        *(u32 *)(b + j * 4 + 4) = func_020850f8((u16)func_020b4e18(self->f5c4[i], 9), 0, 0);
+        *(u32 *)(b + j * 4 + 4) = Msg_GetString((u16)func_020b4e18(self->f5c4[i], 9), 0, 0);
         *(u16 *)(b + j * 2 + 0x408) = j + 0xa;
         h = self->f7c;
         f = 1;
         if (!chk(h, 1)) {
             if (!chk(h, 4)) f = 0;
         }
-        if (f) func_0208a6a4((u8 *)self + 0x3c4 + 0x400, j, 1);
+        if (f) BitArray_Set((u8 *)self + 0x3c4 + 0x400, j, 1);
         if (func_0205cc84(self->f5c4[j], (s8)(u8)self->b, (s8)(u8)self->c) == 0) {
-            func_0208a6a4((u8 *)self + 0x3c4 + 0x400, j, 1);
+            BitArray_Set((u8 *)self + 0x3c4 + 0x400, j, 1);
         } else if (((*func_020bca7c() << 23) >> 31) != 0) {
             func_020bd444(self, j);
         }
@@ -70,7 +70,7 @@ body:
 cond:
     if (i < self->lo) goto body;
     a->f0 = 2;
-    a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
+    a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
     a->f20 = 0;
     a->f1a = j > 5 ? 5 : j;
     return j;

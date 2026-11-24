@@ -13,7 +13,7 @@ typedef struct {
 
 typedef struct { u8 pad[0x2e]; u8 f; u8 pad2[1]; } T;
 extern int func_020e8b6c(void);
-extern u32 func_0201eb88(int);
+extern u32 Rand_NextU32(int);
 
 #pragma opt_strength_reduction off
 void func_ov004_0213ad30(void)
@@ -39,7 +39,7 @@ body:
     v = tbl[*(s8 *)(gAuction.p + i * 0x118 + 0x127)].f;
     *(u8 *)(gAuction.p + i + 0x92) = v;
     *(s32 *)(gAuction.p + i * 4 + 0x98) = 0x1e;
-    r = func_0201eb88(0);
+    r = Rand_NextU32(0);
     if (r % 100 < v) {
         ((s32 *)(gAuction.p + 0x98))[i] += q * v / 100;
     }

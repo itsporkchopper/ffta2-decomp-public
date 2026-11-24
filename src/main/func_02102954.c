@@ -5,7 +5,7 @@ extern void *func_020a193c(u32 a, s32 b);
 extern void func_020a18a4(u32 a, s32 *p);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_021144c8(u32 a, void *p);
-extern void func_0208610c(u8 *p);
+extern void Mem_FreeThunk(u8 *p);
 void func_02102954(O *o, s32 a)
 {
     u32 i;
@@ -33,7 +33,7 @@ void func_02102954(O *o, s32 a)
         o->fc = 0;
     }
     if (o->f18 != 0) {
-        func_0208610c(o->f18);
+        Mem_FreeThunk(o->f18);
         o->f18 = 0;
     }
 }

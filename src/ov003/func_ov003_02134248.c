@@ -18,7 +18,7 @@ typedef struct {
 
 extern G *gWorldMap;
 extern void func_020b26d8(void *);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 extern void func_020a2d04(void *);
 extern void func_02027e44(u32);
 extern void func_ov003_02133760(s32);
@@ -34,11 +34,11 @@ void func_ov003_02134248(void)
         gWorldMap->f160 = 0;
     }
     if (gWorldMap->fe0 != 0) {
-        func_0201f188(gWorldMap->fe0);
+        Mem_Free(gWorldMap->fe0);
         gWorldMap->fe0 = 0;
     }
     if (gWorldMap->f8370 != 0) {
-        func_0201f188(gWorldMap->f8370);
+        Mem_Free(gWorldMap->f8370);
         gWorldMap->f8370 = 0;
     }
     func_ov003_02133760(0);
@@ -47,7 +47,7 @@ void func_ov003_02134248(void)
         gWorldMap->f8368 = 0;
     }
     if (gWorldMap->fdc != 0) {
-        func_0201f188(gWorldMap->fdc);
+        Mem_Free(gWorldMap->fdc);
         gWorldMap->fdc = 0;
     }
     i = 0;
@@ -64,7 +64,7 @@ cond:
     if (i < 0x10) goto body;
     func_ov003_02138ea8();
     if (gWorldMap->f8360 != 0) {
-        func_0201f188(gWorldMap->f8360);
+        Mem_Free(gWorldMap->f8360);
         gWorldMap->f8360 = 0;
     }
 }

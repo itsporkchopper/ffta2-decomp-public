@@ -6,7 +6,7 @@ extern G gAuction;
 typedef struct { s16 x; s16 pad; s32 p4; s32 p8; void (*cb)(int); } Arg;
 
 extern int func_020e8b6c(void);
-extern u8 *func_0201db30(int, void *, int, int);
+extern u8 *Task_Create(int, void *, int, int);
 extern void func_ov004_0213a670(void);
 
 #pragma opt_strength_reduction off
@@ -36,7 +36,7 @@ b2:
     if (cur == 1) w = 4;
     if (cur == 2) w = 5;
     if (w >= 0) {
-        u8 *r = func_0201db30(6, func_ov004_0213a670, 0x800, arg->x);
+        u8 *r = Task_Create(6, func_ov004_0213a670, 0x800, arg->x);
         int off = (s32)(i * 20u);
         *(u8 **)(r + 8) = buf + off;
         *(s32 *)(buf + 8u + off) = 1;

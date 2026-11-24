@@ -5,8 +5,8 @@ extern void func_0206e078(u32 a, s16 *b, s16 *c, s16 *d);
 extern void func_0206e0bc(u32 a, s32 b, s32 c, s32 d);
 extern s32 FX_Sqrt(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
-extern void func_0201ebc8(void *p, s32 a, s32 b, s32 c, s32 d);
-extern void func_0201ec58(void *p);
+extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void LineStepper_Step(void *p);
 extern s32 func_0201ecf0(void *p);
 extern void func_020991a8(S *s);
 void func_0209a774(S *s)
@@ -28,16 +28,16 @@ void func_0209a774(S *s)
             s32 dist = FX_Sqrt(((tx - x) * (tx - x) + (ty - y) * (ty - y) + (tz - z) * (tz - z)) << 12);
             d = _s32_div_f(dist / 4096, o->f5e);
         }
-        func_0201ebc8(o->e0, x, 0, tx, d);
-        func_0201ebc8(o->e1, y, 0, ty, d);
-        func_0201ebc8(o->e2, z, 0, tz, d);
+        LineStepper_Init(o->e0, x, 0, tx, d);
+        LineStepper_Init(o->e1, y, 0, ty, d);
+        LineStepper_Init(o->e2, z, 0, tz, d);
         o->fd = 1;
         break;
     }
     case 1:
-        func_0201ec58(o->e0);
-        func_0201ec58(o->e1);
-        func_0201ec58(o->e2);
+        LineStepper_Step(o->e0);
+        LineStepper_Step(o->e1);
+        LineStepper_Step(o->e2);
         func_0206e0bc(o->f8, *(s16 *)o->e0, *(s16 *)o->e1, *(s16 *)o->e2);
         if (func_0201ecf0(o->e0) == 0) return;
         if (func_0201ecf0(o->e1) == 0) return;

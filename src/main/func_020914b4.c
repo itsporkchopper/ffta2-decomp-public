@@ -6,8 +6,8 @@ typedef struct { u8 pad[0x14]; u32 f14; s32 f : 1; } O2;
 extern G *data_0212eec8;
 extern void func_02093ea0(u8);
 extern void func_02093e70(u8);
-extern void func_0201f188();
-extern void func_0201dcb8();
+extern void Mem_Free();
+extern void Task_Kill();
 void func_020914b4(H *h)
 {
     O2 *o;
@@ -16,11 +16,11 @@ void func_020914b4(H *h)
     func_02093ea0(((u8 *)o)[0xf]);
     func_02093e70(((u8 *)o)[0xf]);
     if (o->f != 0) {
-        func_0201f188(o->f14);
+        Mem_Free(o->f14);
         o->f = 0;
     }
     if (h == data_0212eec8->f0) data_0212eec8->f0 = 0;
-    func_0201f188(o);
+    Mem_Free(o);
     h->o = 0;
-    func_0201dcb8(h);
+    Task_Kill(h);
 }

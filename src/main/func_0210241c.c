@@ -7,7 +7,7 @@ extern void GXS_LoadBG2Scr(u8 *a, s32 b, u32 c);
 extern void GXS_LoadBG3Scr(u8 *a, s32 b, u32 c);
 extern void func_02030454(u8 *p);
 extern void func_021144c8(u32 a, u8 *p);
-extern void func_0208610c(u8 *p);
+extern void Mem_FreeThunk(u8 *p);
 void func_0210241c(O *o, u32 a)
 {
     if (o->f1c != -1) {
@@ -37,7 +37,7 @@ void func_0210241c(O *o, u32 a)
     } else if (o->c == 1) {
         func_021144c8(4, o->f18);
     } else {
-        func_0208610c(o->f18);
+        Mem_FreeThunk(o->f18);
     }
     o->f18 = 0;
 }

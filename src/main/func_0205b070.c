@@ -21,7 +21,7 @@ typedef struct A {
 
 extern T *func_02064358(void *, void *);
 extern u8 func_02064d9c(void *);
-extern void *func_020427d8(u32);
+extern void *Mem_AllocHeap5(u32);
 extern void func_0205a7ac(void);
 
 void func_0205b070(void *a, void *b, u8 c, u8 d, s16 e, u32 f, u32 g)
@@ -32,7 +32,7 @@ void func_0205b070(void *a, void *b, u8 c, u8 d, s16 e, u32 f, u32 g)
     t->f12 = 1;
     t->f11 = func_02064d9c(b);
     t->f14 = func_0205a7ac;
-    p = t->f18 = func_020427d8(0x14);
+    p = t->f18 = Mem_AllocHeap5(0x14);
     p->f4 = b;
     p->f0 = a;
     p->f8 = c;

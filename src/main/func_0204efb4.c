@@ -22,8 +22,8 @@ struct M {
 };
 
 extern struct { u8 a; u8 pad; u16 b; } data_021299e0;
-extern u32 func_0201ead8(void);
-extern void func_0201eae8(void);
+extern u32 Pad_GetPressed(void);
+extern void Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *x, u8 *y);
 extern s32 func_020ca90c(s32 a, u32 x, u32 y);
@@ -56,8 +56,8 @@ s32 func_0204efb4(M *pp)
     b = a;
     fl = 0;
     ow = p->ow;
-    k = func_0201ead8();
-    func_0201eae8();
+    k = Pad_GetPressed();
+    Pad_GetRepeat();
     t = func_020ca450();
     if (p->state != 7 && p->b4 == 0 && (t & 4)) {
         if (Touch_GetPos(&xy[1], &xy[0]) != 0) {

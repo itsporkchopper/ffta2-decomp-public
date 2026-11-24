@@ -15,7 +15,7 @@ extern void func_ov004_02133e24(void);
 extern void func_ov004_021342a0(void);
 extern void func_020e0f6c(void);
 extern int func_020b204c(int);
-extern void func_0201dcb8(u32);
+extern void Task_Kill(u32);
 extern void func_020a2a64(int);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
@@ -24,7 +24,7 @@ extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
 extern void func_0203a800(void);
-extern void func_0201f188();
+extern void Mem_Free();
 extern void func_020a152c(void);
 
 void func_ov004_021377fc(u32 *arg)
@@ -36,14 +36,14 @@ void func_ov004_021377fc(u32 *arg)
         if (func_020b204c(0) != 0) break;
         ((void (*)(int))arg[3])(1);
     }
-    func_0201dcb8(gAuction.s->p[0]);
-    func_0201dcb8(gAuction.s->p[1]);
-    func_0201dcb8(gAuction.s->p[2]);
-    func_0201dcb8(gAuction.s->p[3]);
-    func_0201dcb8(gAuction.s->p[4]);
-    func_0201dcb8(gAuction.s->p[5]);
-    func_0201dcb8(gAuction.s->p[6]);
-    func_0201dcb8(gAuction.s->p[7]);
+    Task_Kill(gAuction.s->p[0]);
+    Task_Kill(gAuction.s->p[1]);
+    Task_Kill(gAuction.s->p[2]);
+    Task_Kill(gAuction.s->p[3]);
+    Task_Kill(gAuction.s->p[4]);
+    Task_Kill(gAuction.s->p[5]);
+    Task_Kill(gAuction.s->p[6]);
+    Task_Kill(gAuction.s->p[7]);
     func_020a2a64(8);
     func_02026e88();
     func_02083d20();
@@ -57,11 +57,11 @@ void func_ov004_021377fc(u32 *arg)
     func_020b1950();
     if (gAuction.s->p[0x17] != 0) {
         func_0203a800();
-        func_0201f188();
+        Mem_Free();
         gAuction.s->p[0x17] = 0;
     }
-    func_0201f188(gAuction.s->p[0x266]);
-    func_0201f188((u32)gAuction.s);
+    Mem_Free(gAuction.s->p[0x266]);
+    Mem_Free((u32)gAuction.s);
     gAuction.s = 0;
     func_020a152c();
 }

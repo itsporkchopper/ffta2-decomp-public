@@ -57,9 +57,9 @@ extern Ec *func_020d3de4(S *s, u8 id);
 extern Er *func_020d3ed4(S *s, Ee *e);
 extern Er *func_020d3d48(u8 *buf);
 extern void OS_SPrintf(u8 *, const char *, u32);
-extern void *func_0201f134(s32, s32, s32, s32);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_0201ebc8(void *p, s16 a, s16 b, s16 c, s16 d);
+extern void LineStepper_Init(void *p, s16 a, s16 b, s16 c, s16 d);
 extern Sp *func_020a38e8(void *, u32);
 
 u32 func_020d3f10(S *s, void *rd)
@@ -122,7 +122,7 @@ u32 func_020d3f10(S *s, void *rd)
             s32 b = s->f3d * 0x4c;
             s32 d = s->f3f * 0xc;
             s32 t = d + (a + b);
-            void *p = func_0201f134(6, t >= 0 ? t : -t, 5, 1);
+            void *p = Mem_AllocFromHeap(6, t >= 0 ? t : -t, 5, 1);
             MI_CpuFill8(p, 0, t);
             s->p74 = (Ee *)p;
             s->p78 = (Er *)((u8 *)p + a);
@@ -247,8 +247,8 @@ u32 func_020d3f10(S *s, void *rd)
         r->h6 = c.h[1];
         r->h8 = c.u[2];
         r->ha = 0x1000 / ((e->h10 - e->h8) / 2);
-        func_0201ebc8(r->sub0c, e->h4, 0, (s16)(e->h4 + r->h4), r->h8);
-        func_0201ebc8(r->sub22, e->h6, 0, (s16)(e->h6 + r->h6), r->h8);
+        LineStepper_Init(r->sub0c, e->h4, 0, (s16)(e->h4 + r->h4), r->h8);
+        LineStepper_Init(r->sub22, e->h6, 0, (s16)(e->h6 + r->h6), r->h8);
         ((Fl *)&r->flags)->f0 = 1;
         e->p28 = r;
         break;

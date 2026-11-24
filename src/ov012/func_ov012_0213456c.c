@@ -7,7 +7,7 @@ typedef struct { u16 a[8]; } Row;
 extern Row (data_ov012_02137496)[];
 extern Q *func_020b1888(u8 *, s32);
 extern void func_020b020c(Q *, u32, s32);
-extern void func_020850f8(u32, u8 *, u8 *);
+extern void Msg_GetString(u32, u8 *, u8 *);
 
 s32 func_ov012_0213456c(O *self, u8 *obj, s32 unused, s32 val) {
     s32 f;
@@ -27,7 +27,7 @@ s32 func_ov012_0213456c(O *self, u8 *obj, s32 unused, s32 val) {
         func_020b020c(q, sum, 0);
         if (val == self->f8a - 1) self->b1 = 0;
     } else {
-        func_020850f8(sum, (u8 *)q + 0x20, (u8 *)q + 0x1c);
+        Msg_GetString(sum, (u8 *)q + 0x20, (u8 *)q + 0x1c);
     }
     return 1;
 }

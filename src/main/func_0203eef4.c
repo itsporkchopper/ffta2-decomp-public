@@ -2,7 +2,7 @@
 
 extern u32 func_0203ee80(void *e, u32 b);
 extern u32 func_0203dbc4(void *e, s32 i, u16 *a, u16 *b);
-extern u32 func_02041624(void *l, u32 k);
+extern u32 List_FindByKey(void *l, u32 k);
 extern s32 func_0209171c(void);
 extern u32 func_0203e4e0(void *g, void *p, u32 a, u32 b, u32 c, u32 d, u32 e);
 
@@ -65,7 +65,7 @@ void func_0203eef4(G *g, E *e)
             } else {
                 key = (B | ((y << 8) | ((w & 3) << 4))) | (x << 16);
             }
-            e->tab[w][B] = (u32)func_02041624(g->fa0->f3dc0, key);
+            e->tab[w][B] = (u32)List_FindByKey(g->fa0->f3dc0, key);
             v = e->tab[w][B];
             if (v == 0) ok1 = 0;
         }

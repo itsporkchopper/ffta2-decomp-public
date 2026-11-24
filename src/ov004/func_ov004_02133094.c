@@ -2,8 +2,8 @@
 typedef struct Node Node;
 struct Node { Node *next; u32 pad4; u32 used; u32 id; u8 *obj; };
 typedef struct { u8 pad[0x10]; Node pool[2]; u8 pad2[0x94 - 0x38]; Node *head; } Ctx;
-extern Node *func_02041624(Node *l, void *k);
-extern Node *func_020415ec(Node *l, void *k);
+extern Node *List_FindByKey(Node *l, void *k);
+extern Node *List_Remove(Node *l, void *k);
 extern void func_0203e398(void *a, void *b);
 #pragma opt_strength_reduction off
 Node *func_ov004_02133094(u8 *base, Ctx *c) {
@@ -22,11 +22,11 @@ b2:
     n = n->next;
 c2:
     if (n->next != 0) goto b2;
-    if (func_02041624(*(Node **)(n->obj + 0x150), (u8 *)c + 0x3c) != 0) {
-        *(Node **)(n->obj + 0x150) = func_020415ec(*(Node **)(n->obj + 0x150), (u8 *)c + 0x3c);
+    if (List_FindByKey(*(Node **)(n->obj + 0x150), (u8 *)c + 0x3c) != 0) {
+        *(Node **)(n->obj + 0x150) = List_Remove(*(Node **)(n->obj + 0x150), (u8 *)c + 0x3c);
     }
     n->used = 0;
-    c->head = func_020415ec(c->head, n);
+    c->head = List_Remove(c->head, n);
     func_0203e398(base + 0x1ec + 0x3c00, n->obj);
     return n;
 }

@@ -6,7 +6,7 @@ typedef struct { u8 p[0x6b8]; u32 f6b8; u8 p2[0x2c]; u32 f6e8; } G;
 extern BOOL func_020ee310(G *, u32);
 extern void func_020ee6c8(G *, u16 *, u32, s16 *);
 extern E *func_020ee7b8(G *, u32, u32, u32, u32);
-extern u8 *func_02041624(u32, u32);
+extern u8 *List_FindByKey(u32, u32);
 extern T *func_020e8d64(S *, u32);
 extern void func_020ee96c();
 extern void func_020ee974();
@@ -44,7 +44,7 @@ BOOL func_020eeae0(G *g, u32 v, u16 *p, u32 c)
     e->f20 = e->f20 + off[0];
     e->f22 = e->f22 + off[1];
     e->f29 = id;
-    e->f10->f10 = *(u32 *)(func_02041624(g->f6b8, id) + 0x10);
+    e->f10->f10 = *(u32 *)(List_FindByKey(g->f6b8, id) + 0x10);
     e->f10->f14 = g->f6e8;
     e->f10->f1c = (u32)g;
     switch (t) {

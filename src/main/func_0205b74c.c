@@ -26,8 +26,8 @@ typedef struct S {
 extern void func_0205e930(O *, s32);
 extern void func_0205e974(O *, u8);
 extern void func_02059694(O *, s32);
-extern void *func_020415ec(void *, void *);
-extern void func_0201f188(void *);
+extern void *List_Remove(void *, void *);
+extern void Mem_Free(void *);
 
 void func_0205b74c(S *self)
 {
@@ -59,6 +59,6 @@ void func_0205b74c(S *self)
     func_0205e974(x->o, 0);
     func_02059694(x->o, 0);
     x->o->fc4->f12 = 0;
-    x->o->fc4 = func_020415ec(x->o->fc4, x->o->fc4);
-    func_0201f188(x);
+    x->o->fc4 = List_Remove(x->o->fc4, x->o->fc4);
+    Mem_Free(x);
 }

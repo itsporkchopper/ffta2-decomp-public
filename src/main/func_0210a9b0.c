@@ -20,9 +20,9 @@ typedef struct {
 extern G data_02132410;
 
 extern void func_0210a934(void);
-extern void func_0201db30(s32 a, void *b, s32 c, s32 d);
+extern void Task_Create(s32 a, void *b, s32 c, s32 d);
 
 void func_0210a9b0(void)
 {
-    func_0201db30(5, func_0210a934, 0x400, 0xaf);
+    Task_Create(5, func_0210a934, 0x400, 0xaf);
 }

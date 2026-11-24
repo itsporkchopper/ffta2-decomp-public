@@ -22,7 +22,7 @@ extern void func_020a2d04(void);
 extern void func_021013f4(void);
 extern void func_020ebd50(s32);
 extern void func_020a3924(void *);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 
 void func_ov005_021359dc(C *c, s32 a, s32 b)
 {
@@ -84,7 +84,7 @@ void func_ov005_021359dc(C *c, s32 a, s32 b)
     {
         void *p = data_ov005_02138dc0;
         data_0212f280 = 0;
-        func_0201f188(p);
+        Mem_Free(p);
     }
     data_ov005_02138dc0 = 0;
 }

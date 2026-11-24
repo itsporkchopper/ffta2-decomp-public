@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_0201eb88(s32 x);
+extern u32 Rand_NextU32(s32 x);
 
 u8 func_020b8d64(s32 a, u32 b)
 {
@@ -9,7 +9,7 @@ u8 func_020b8d64(s32 a, u32 b)
         if (b & 2) {
             a++;
         } else {
-            r = func_0201eb88(0) % 3;
+            r = Rand_NextU32(0) % 3;
             if (r == 0) {
                 a++;
             } else if (r == 2) {

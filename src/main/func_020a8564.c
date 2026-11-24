@@ -6,7 +6,7 @@ typedef struct { u8 p0[0x90]; A a[0x18]; u8 p1[0x4778 - 0x90 - 0x18 * 0x2f4]; B 
 extern G *data_0213050c;
 extern s32 func_02020000(u32);
 extern void func_0201ffe8(u32);
-extern void func_0208610c(u32);
+extern void Mem_FreeThunk(u32);
 extern void func_021144c8(s32, void *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -27,12 +27,12 @@ body_a:
             func_0201ffe8(a->h);
             a->h = 0;
             if (a->g != 0) {
-                func_0208610c(a->g);
+                Mem_FreeThunk(a->g);
                 a->g = 0;
             }
             } else { return 0; }
         } else if (a->g != 0) {
-            func_0208610c(a->g);
+            Mem_FreeThunk(a->g);
             a->g = 0;
         }
     }
@@ -49,12 +49,12 @@ body_b:
             func_0201ffe8(b->h);
             b->h = 0;
             if (b->g != 0) {
-                func_0208610c(b->g);
+                Mem_FreeThunk(b->g);
                 b->g = 0;
             }
             } else { return 0; }
         } else if (b->g != 0) {
-            func_0208610c(b->g);
+            Mem_FreeThunk(b->g);
             b->g = 0;
         }
     }
@@ -71,12 +71,12 @@ body_c:
             func_0201ffe8(c->h);
             c->h = 0;
             if (c->g != 0) {
-                func_0208610c(c->g);
+                Mem_FreeThunk(c->g);
                 c->g = 0;
             }
             } else { return 0; }
         } else if (c->g != 0) {
-            func_0208610c(c->g);
+            Mem_FreeThunk(c->g);
             c->g = 0;
         }
     }

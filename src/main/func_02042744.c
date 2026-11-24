@@ -22,8 +22,8 @@ typedef struct {
 extern S data_0212903c[];
 
 extern s32 func_0201f1bc(u32);
-extern u32 func_0201f134(u32, s32, u32, u32);
-extern void func_0201f188(u32);
+extern u32 Mem_AllocFromHeap(u32, s32, u32, u32);
+extern void Mem_Free(u32);
 
 void func_02042744(u32 a)
 {
@@ -34,5 +34,5 @@ void func_02042744(u32 a)
     if (n < 0) {
         n = -n;
     }
-    func_0201f188(func_0201f134(a, n, 4, 0));
+    Mem_Free(Mem_AllocFromHeap(a, n, 4, 0));
 }

@@ -17,7 +17,7 @@ typedef struct {
     u32 f120;
     u32 f124;
 } O;
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void *func_020e5238(u32 a, u32 b);
@@ -31,7 +31,7 @@ s32 func_020fd3bc(O *o)
     if (o->f9c.b1 != 0) return 0;
     if (o->h9a == 0) return 0;
     if (o->h98 != 0 && o->h94 < o->h98) return 0;
-    r6 = func_0201ead8();
+    r6 = Pad_GetPressed();
     r5 = func_020ca450();
     if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
         if (r5 & 2) r6 = o->h9a;

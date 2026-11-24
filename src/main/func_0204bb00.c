@@ -7,7 +7,7 @@ extern u8 *data_021299ac[];
 extern struct { u32 pad0; u32 pad4; s32 f8; s32 state; u32 f10; } data_02129998;
 extern s32 func_020a5268(void);
 extern void func_020a512c(s32 a);
-extern u8 *func_02086094(s32 a, s32 b);
+extern u8 *Mem_AllocSigned(s32 a, s32 b);
 extern u32 func_020a506c(s32 a, u32 b);
 extern s32 func_020a5178(void);
 extern s32 func_020a1768(s32 a, s32 b);
@@ -26,7 +26,7 @@ s32 func_0204bb00(u32 a, s32 i)
         } else {
             data_02129998.f8 = 0;
         }
-        data_021299b4[i] = func_02086094(3, 0x80);
+        data_021299b4[i] = Mem_AllocSigned(3, 0x80);
         data_02129998.f10 = func_020a506c((s32)data_021299b4[i], a);
         data_02129998.state = 1;
         break;
@@ -38,7 +38,7 @@ s32 func_0204bb00(u32 a, s32 i)
     case 2:
         data_021299c4[i] = func_020a1768(1, 0x80);
         func_020a1670(data_021299b4[i], data_021299c4[i], 0x80, 0);
-        data_021299ac[i] = func_02086094(3, 0x20);
+        data_021299ac[i] = Mem_AllocSigned(3, 0x20);
         {
             s32 base = func_020a5268();
             MI_CpuCopy8(base + ((data_02129998.f10 << 5) & ~1), data_021299ac[i], 0x20);

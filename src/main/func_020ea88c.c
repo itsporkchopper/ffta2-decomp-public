@@ -8,7 +8,7 @@ typedef struct {
 
 extern u32 func_020ea7fc(u32 n);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern void func_0201dcb8(u32 p);
+extern void Task_Kill(u32 p);
 extern void func_020a18a4(s32 a, void *b);
 
 void func_020ea88c(T *t)
@@ -16,7 +16,7 @@ void func_020ea88c(T *t)
     u32 n;
     u32 i;
     if (t->f8 != 0) {
-        func_0201dcb8(t->f8);
+        Task_Kill(t->f8);
         t->f8 = 0;
     }
     i = 0;

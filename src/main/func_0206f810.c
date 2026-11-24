@@ -3,7 +3,7 @@ typedef struct { u8 *p; u8 f4; } G;
 extern G data_02129a74;
 extern u8 *func_020672ec(void);
 extern void func_020c2e84(void);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 extern void func_02047f38(void);
 extern void func_0207270c(u32 a);
 extern void *func_0203a800(void);
@@ -21,7 +21,7 @@ void func_0206f810(void)
     func_020c2e84();
     if (data_02129a74.p != 0) {
         if (F(0xc940) != 0) {
-            func_0201f188((void *)*(u32 *)(func_020672ec() + 0xc940));
+            Mem_Free((void *)*(u32 *)(func_020672ec() + 0xc940));
             *(u32 *)(func_020672ec() + 0xc940) = 0;
         }
         if (F(0xc920) != 0) {
@@ -31,7 +31,7 @@ void func_0206f810(void)
         func_0207270c(F(0xc91c));
         F(0xc91c) = 0;
         if (F(0xc910) != 0) {
-            func_0201f188(func_0203a800());
+            Mem_Free(func_0203a800());
         }
         func_02057d50(data_02129a74.p + 0x9db8);
         func_0203db14(data_02129a74.p + 0x3dec);
@@ -41,7 +41,7 @@ void func_0206f810(void)
         func_0206ef60();
         func_0206ed84();
         func_0206dbec();
-        func_0201f188(data_02129a74.p);
+        Mem_Free(data_02129a74.p);
     }
     data_02129a74.p = 0;
     data_02129a74.f4 = 0;

@@ -50,11 +50,11 @@ extern const u8 data_0211c3cc[];
 extern G data_021299e8;
 extern Tab *func_020a370c(const u8 *);
 extern Rect *func_020a38e8(Tab *, s32);
-extern void *func_02086094(s32, s32);
+extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0204e430(Obj *);
 extern void func_0204ea90(Obj *);
-extern void func_02085864(Obj *, void *);
+extern void DList_Append(Obj *, void *);
 extern void func_0204fcb8(Obj *, u8 *, s32);
 extern s32 func_020a37dc(Tab *, s32);
 
@@ -73,7 +73,7 @@ s32 func_02054034(Par *p0, u8 *q0)
     t = func_020a370c(data_0211c3cc);
     r5 = func_020a38e8(t, 0);
     r6 = func_020a38e8(t, 1);
-    o = (Obj *)func_02086094(3, 0x368);
+    o = (Obj *)Mem_AllocSigned(3, 0x368);
     MI_CpuFill8(o, 0, 0x368);
     o->f35c = p->f0;
     o->f360 = p->f8;
@@ -190,7 +190,7 @@ b3:
     i++;
 c3:
     if (i < 3) goto b3;
-    func_02085864(o, data_021299e8.list);
+    DList_Append(o, data_021299e8.list);
     data_021299e8.list->cnt++;
     func_0204fcb8(o, q, p->fc);
     o->fl350.b1 = p->f14.b0;

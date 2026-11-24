@@ -38,13 +38,13 @@ extern void func_020e02b8(s32);
 extern s32 func_020956f4(void);
 extern s32 func_020e02d4(s32);
 extern s32 func_02084a98(u32);
-extern void func_02084af8(u32, u32, s32);
+extern void Msg_LoadGroup(u32, u32, s32);
 extern void *func_020a48b0(void *);
 extern void func_02099e50(void *, s32);
 extern s32 func_020a3ef4(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020b6140(void *, s32);
-extern u32 func_0201eb88(s32);
+extern u32 Rand_NextU32(s32);
 extern void func_02084e74(u16, void *);
 extern void *func_02054034(void *, void *);
 extern s32 func_0205355c(void *);
@@ -119,7 +119,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             break;
         case 2:
             if (func_02084a98(self->a84) == 0) {
-                func_02084af8(self->a88, self->a84, 1);
+                Msg_LoadGroup(self->a88, self->a84, 1);
                 self->fl.f0 = 1;
             }
             func_02099e50(func_020a48b0(*((Ctx *)self->ctx)->p6c), 0);
@@ -143,7 +143,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             a[0] = 2;
             a[2] = 1;
             r4 = func_020b6140(*((Ctx *)self->ctx)->p6c, 0xb5);
-            r = func_0201eb88(0);
+            r = Rand_NextU32(0);
             func_02084e74((u16)(0xbb80 + (u8)(r4 + (u8)(r % 3))), b);
             self->h = func_02054034(a, b);
             self->st = 5;

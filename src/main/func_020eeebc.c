@@ -3,7 +3,7 @@ typedef struct N { struct N *next; u8 p[0x10]; float f14; float f18; u8 p2[0x14]
 typedef struct M { struct M *next; u32 f4; u32 f8; u32 fc; u8 f10, f11; u16 f12; s16 f14; u8 f16; u8 p17; u16 f18, f1a, f1c; } M;
 typedef struct { u8 p[0x6ac]; N *f6ac; M *f6b0; M *f6b4; } G;
 extern M *func_020eee24(G *);
-extern M *func_020415a0(M *, M *);
+extern M *List_Append(M *, M *);
 extern s32 abs(s32);
 #pragma opt_propagation off
 typedef struct { u16 a, b; } Pt;
@@ -25,7 +25,7 @@ void func_020eeebc(G *g, u16 *b, u32 c, u32 d, u8 s1, u8 s2)
     e->fc = d;
     e->f8 = e->f8 + 1;
     if (d <= 1) {
-        g->f6b0 = func_020415a0(g->f6b0, e);
+        g->f6b0 = List_Append(g->f6b0, e);
         return;
     }
     p = g->f6ac;
@@ -52,5 +52,5 @@ c2:
         s32 w = n * 16 + (n - 1) * 8;
         if (e->f14 < w) e->f14 = w;
     }
-    g->f6b4 = func_020415a0(g->f6b4, e);
+    g->f6b4 = List_Append(g->f6b4, e);
 }

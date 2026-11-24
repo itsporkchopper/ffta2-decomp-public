@@ -1,7 +1,7 @@
 #include "types.h"
 extern void *func_0205d828(void *a);
 extern void *func_02057dcc(void *a);
-extern u32 func_0201eb88(s32 z);
+extern u32 Rand_NextU32(s32 z);
 extern void func_0205e984(void *n, s32 v);
 extern void func_0205e974(void *n, s32 v);
 extern void func_0203f468(void *p);
@@ -13,7 +13,7 @@ extern void *func_02042798(s32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020406bc(void *p);
 extern void func_0205cce4(void *n);
-extern void *func_020415d8(void *l, void *n);
+extern void *List_Prepend(void *l, void *n);
 extern void func_02059be4(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_020642a0(void *a, void *n, s32 z);
 extern void *func_02064358(void *a, void *n);
@@ -41,7 +41,7 @@ void *func_020597e8(A *a, u32 id, u32 c, u32 d, u32 e)
     if (t != 0) return t;
     n = func_02057dcc(a);
     base = *(u32 *)0x027ffc3c;
-    n->f10 = base + func_0201eb88(0);
+    n->f10 = base + Rand_NextU32(0);
     n->f14 = 0x5d588b65;
     n->f18 = 0x269ec3;
     func_0205e984(n, 0x7fff);
@@ -72,7 +72,7 @@ cond:
         a->s.f5a8 = n;
     }
     func_0205cce4(n);
-    a->s.f5a0 = func_020415d8(a->s.f5a0, n);
+    a->s.f5a0 = List_Prepend(a->s.f5a0, n);
     switch (c < 0xff) {
     default:
         func_02059be4(a, n, c, d, e, 0, 0);

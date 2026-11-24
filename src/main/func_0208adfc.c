@@ -8,7 +8,7 @@ extern s32 func_0201fce4(s32, s32, s32, s32);
 extern s32 func_02020060(s32);
 extern void func_02020068(s32, s32);
 extern s32 func_0201fea0(s32);
-extern s32 func_0201f134(s32, s32, s32, s32);
+extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void func_0201ff60(s32, s32, s32);
 
 #pragma opt_strength_reduction off
@@ -33,19 +33,19 @@ found:
     p->a = func_0201fce4(x, y, z, 1);
     w = func_02020060(x);
     if (w != 0) {
-        p->b = func_0201f134(6, w >= 0 ? w : -w, 5, 1);
+        p->b = Mem_AllocFromHeap(6, w >= 0 ? w : -w, 5, 1);
         func_02020068(p->a, p->b);
     }
     y = func_0201fea0(p->a);
     switch (kind) {
     case 6:
-        kind = func_0201f134(6, y >= 0 ? y : -y, 5, 1);
+        kind = Mem_AllocFromHeap(6, y >= 0 ? y : -y, 5, 1);
         break;
     case 5:
-        kind = func_0201f134(5, y >= 0 ? y : -y, 5, 0);
+        kind = Mem_AllocFromHeap(5, y >= 0 ? y : -y, 5, 0);
         break;
     default:
-        kind = func_0201f134(kind, y >= 0 ? y : -y, 5, 0);
+        kind = Mem_AllocFromHeap(kind, y >= 0 ? y : -y, 5, 0);
         break;
     }
     func_0201ff60(p->a, kind, y);

@@ -9,7 +9,7 @@ extern int func_020e88e8(int);
 extern u32 func_020e89b4(s32);
 extern u32 func_020e8a70(s32);
 extern int func_020e8b6c(void);
-extern u32 func_0201eb88(s32);
+extern u32 Rand_NextU32(s32);
 extern void func_ov004_02137d58(void *, int, int);
 
 typedef struct { s8 id; u8 pad[3]; s32 val; } T;
@@ -74,7 +74,7 @@ inner_body:
             } else if (t[i].id != 0x20) {
                 if (t[j].id == 0x20) {
                     func_ov004_02137d58(t, i, j);
-                } else if (func_0201eb88(0) & 1) {
+                } else if (Rand_NextU32(0) & 1) {
                     func_ov004_02137d58(t, i, j);
                 }
             }

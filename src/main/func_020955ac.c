@@ -4,8 +4,8 @@ extern s32 func_020bca94(void);
 extern s32 func_020b5278(s32 a, s32 b);
 extern s32 func_020b4e18(s32 a, s32 b);
 extern s32 func_020b5980(s32 a, s32 b);
-extern s32 func_0208a674(s32 a, s32 b);
-extern void func_0208a6a4(s32 a, s32 b, s32 c);
+extern s32 BitArray_Test(s32 a, s32 b);
+extern void BitArray_Set(s32 a, s32 b, s32 c);
 extern void func_0206ece0(void);
 
 static inline s32 z(s32 a) { return func_020b4e18(a, 6) == 0; }
@@ -26,8 +26,8 @@ body:
     if (func_020b5980(r, 1) != 0) goto next;
     r = func_020b4e18(r, 0x27);
     if (r != 0) {
-        if (func_0208a674(r, 0xe) != 0) {
-            func_0208a6a4(r, 0xe, 0);
+        if (BitArray_Test(r, 0xe) != 0) {
+            BitArray_Set(r, 0xe, 0);
         }
     }
 next:

@@ -5,7 +5,7 @@ extern void func_020a2d04(u32);
 extern void func_02084d38(u32);
 extern void func_020cae98(u32);
 extern void func_02099e94(void);
-extern void func_0201f188(u32);
+extern void Mem_Free(u32);
 extern void func_020423a0(u32);
 extern void func_020a2a64(u32);
 extern void func_020a5000(u32);
@@ -61,15 +61,15 @@ body:
         case 6: {
             u32 k = (u16)e->f4;
             if (k < 3) {
-                func_0201f188(data_021316c0[k]);
+                Mem_Free(data_021316c0[k]);
                 data_021316c0[k] = 0;
             } else {
-                func_0201f188(e->f8);
+                Mem_Free(e->f8);
             }
             break;
         }
         case 7:
-            func_0201f188(e->f8);
+            Mem_Free(e->f8);
             break;
         case 8:
             func_020423a0(e->f8);

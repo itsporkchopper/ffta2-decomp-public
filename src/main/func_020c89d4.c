@@ -10,7 +10,7 @@ extern void func_020fa95c(u8 *a, u8 *b, u8 *c);
 extern s32 func_020b4e18(u32 a, s32 b);
 extern N **func_020c9ef4(u8 *s);
 extern s32 func_020456c8(u32 a);
-extern s32 func_02049d5c(void);
+extern s32 Rand_NextU16(void);
 extern void func_0208a780(void *a, void *b, s32 c, s32 d, void *e);
 extern s32 func_020c89b4(void *a, void *b);
 extern u8 *func_020672ec(void);
@@ -70,7 +70,7 @@ s32 func_020c89d4(u8 *self, u16 *a, s32 b, s32 c, u8 *s0, u8 *s1, s32 s2)
 bn:
     if (func_020456c8(n->h10) != 0) {
         arr[cnt].a = n->h10;
-        arr[cnt].b = func_02049d5c();
+        arr[cnt].b = Rand_NextU16();
         cnt++;
     }
     n = n->next;

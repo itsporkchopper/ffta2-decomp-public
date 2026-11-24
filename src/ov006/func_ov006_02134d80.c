@@ -17,8 +17,8 @@ typedef struct G {
 extern G *data_ov006_02136200;
 extern u8 *func_020e89a0(void);
 extern s32 func_020e8a70(s32);
-extern u8 *func_0201f134(s32, s32, s32, s32);
-extern void func_0201f188(void *);
+extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
+extern void Mem_Free(void *);
 extern s32 func_020a506c(void *, u32);
 extern s32 func_020a5178(void);
 extern void func_02085c0c(void *, void *, s32, s32, s32, s32, s32);
@@ -35,7 +35,7 @@ void func_ov006_02134d80(CB *a)
     u8 *buf;
     p = func_020e89a0();
     if (func_020e8a70(data_ov006_02136200->f100) == 0) return;
-    buf = func_0201f134(6, 0x200, 3, 1);
+    buf = Mem_AllocFromHeap(6, 0x200, 3, 1);
     j = 0;
     i = 0;
     goto cond;
@@ -56,6 +56,6 @@ cond:
     if (i < 5) goto body;
 done:
     func_02011e04(data_ov006_02136200->f484 + 0x6000, buf, 0x200);
-    func_0201f188(buf);
+    Mem_Free(buf);
 }
 #pragma opt_strength_reduction reset

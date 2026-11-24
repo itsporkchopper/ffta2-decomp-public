@@ -2,7 +2,7 @@
 extern s32 func_021013e4(void);
 extern s32 func_021143f0(s32 a, s32 b);
 extern s32 func_0211445c(s32 a, s32 b);
-extern s32 func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern s32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern s32 data_0211bf90[];
 extern s32 data_0211bf8c;
 static inline s32 ab(s32 k, s32 n)
@@ -11,7 +11,7 @@ static inline s32 ab(s32 k, s32 n)
     s32 m = n;
     f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
-    return func_0201f134(k, m, 7, f);
+    return Mem_AllocFromHeap(k, m, 7, f);
 }
 s32 func_02030338(s32 n, s32 i)
 {
@@ -36,6 +36,6 @@ s32 func_02030338(s32 n, s32 i)
         }
     } else {
         if (n < 0) n = -n;
-        return func_0201f134(t, n, 7, 0);
+        return Mem_AllocFromHeap(t, n, 7, 0);
     }
 }

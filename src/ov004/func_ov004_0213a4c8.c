@@ -4,7 +4,7 @@ typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 typedef struct { s16 x; } Arg;
 
-extern u8 *func_0201db30(int, void *, int, int);
+extern u8 *Task_Create(int, void *, int, int);
 extern void func_ov004_0213a350(void);
 
 #pragma opt_propagation off
@@ -37,7 +37,7 @@ d2:
     off = i * 0x18;
     *(s32 *)(gAuction.p + off + 0xa5c) = key;
     *(u32 *)(gAuction.p + off + 0xa6c) = 0;
-    h = func_0201db30(6, func_ov004_0213a350, 0x1000, arg->x);
+    h = Task_Create(6, func_ov004_0213a350, 0x1000, arg->x);
     *(u8 **)(gAuction.p + off + 0xa58) = h;
     {
         u8 *q = gAuction.p + 0x258 + 0x800;

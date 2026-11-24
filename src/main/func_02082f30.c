@@ -25,7 +25,7 @@ extern s32 func_02070acc(void *, void *);
 extern u32 func_020709b0(void *, s32);
 extern u32 func_020669c4(u32);
 extern N *func_02082efc(void *);
-extern N *func_020415a0(N *, N *);
+extern N *List_Append(N *, N *);
 extern u8 *func_020b4e18(u32, u32);
 
 void func_02082f30(u32 self, Sf *out_, u32 r7_, u8 *r6_, s32 n, u16 h)
@@ -87,7 +87,7 @@ body:
     e = func_02082efc(out);
     if (e == 0) goto next;
     e->f8++;
-    out->list = func_020415a0(out->list, e);
+    out->list = List_Append(out->list, e);
     e->f10 = r4;
     e->f14 = r10;
     e->f18 = func_020b5424(r4, 0x2e);

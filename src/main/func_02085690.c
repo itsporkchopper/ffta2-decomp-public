@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 
 typedef struct { u8 pad[0x10]; u8 *f10; u8 pad2[0x0c]; } E;
-extern E data_0212e4e8[];
+extern E gMsgGroups[];
 
 extern u8 *func_02083348(void);
 extern s32 func_02084844(s32);
@@ -26,7 +26,7 @@ void func_02085690(void)
     e = (E *)func_02084844(0x32e8);
     m = func_0208481c();
     idx = FX_ModS32(0x32e8, 1000);
-    e = &data_0212e4e8[(s32)e];
+    e = &gMsgGroups[(s32)e];
     if (func_02084a98(m) != 2) {
         func_02084bc0(8, 13);
         MI_CpuCopy8(e->f10 + (idx * 10 + 6), &w, 4);

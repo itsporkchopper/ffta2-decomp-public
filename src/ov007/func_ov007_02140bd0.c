@@ -3,7 +3,7 @@
 extern void func_ov007_02140104(u32 o, s16 *out);
 extern void func_ov007_0213f800(u32 o, s16 *out);
 extern s32 FX_Sqrt(s32 v);
-extern void func_0201ebc8(u8 *p, s32 a, s32 b, s32 c, s32 d);
+extern void LineStepper_Init(u8 *p, s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_ov007_021409f0(u8 *p, s32 a, s32 b);
 
@@ -83,10 +83,10 @@ u16 func_ov007_02140bd0(u8 *p, u32 a, u32 b)
                 }
             }
             if (*(s16 *)(p + 0x6d8) != nx) {
-                func_0201ebc8(p + 0x6d8, *(s16 *)(p + 0x6d8), 0, (s16)nx, r6);
+                LineStepper_Init(p + 0x6d8, *(s16 *)(p + 0x6d8), 0, (s16)nx, r6);
             }
             if (*(s16 *)(p + 0x6ee) != ny) {
-                func_0201ebc8(p + 0x6ee, *(s16 *)(p + 0x6ee), 0, (s16)ny, r6);
+                LineStepper_Init(p + 0x6ee, *(s16 *)(p + 0x6ee), 0, (s16)ny, r6);
             }
         } else {
             MI_CpuFill8(p + 0x6d8, 0, 0x16);

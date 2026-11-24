@@ -18,7 +18,7 @@ extern B data_02132208;
 
 extern void func_020978fc(void);
 extern void func_02104950(void *);
-extern void func_0201db30(s32, void *, s32, s32);
+extern void Task_Create(s32, void *, s32, s32);
 
 void func_02104b20(void)
 {
@@ -29,5 +29,5 @@ void func_02104b20(void)
     data_02132208.f32 = 0;
     data_02132208.f33 = 0;
     data_02132208.f34 = 0;
-    func_0201db30(3, func_02104950, 0x400, 0xbc);
+    Task_Create(3, func_02104950, 0x400, 0xbc);
 }

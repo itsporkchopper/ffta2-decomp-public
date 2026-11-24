@@ -6,8 +6,8 @@
 typedef struct { u8 p0[0x10]; u16 h10; u8 p1[7]; u8 b19; u8 p2[2]; } E;
 typedef struct { void *head; u16 h4; s16 n; E e[1]; } A;
 extern s32 func_020b79d0(s32, void *, void *, s32);
-extern void *func_020415d8(void *, void *);
-extern u16 func_020416a4(void *);
+extern void *List_Prepend(void *, void *);
+extern u16 List_Count(void *);
 
 void func_020c9f64(void *x, A *a, s32 y)
 {
@@ -31,7 +31,7 @@ ibody:
     ee = (A *)((u8 *)a + i * sizeof(E));
     ent = &base[j];
     if (ent->h10 == id && ee->e[0].b19 == 0) {
-        a->head = func_020415d8(a->head, ent);
+        a->head = List_Prepend(a->head, ent);
         goto next;
     }
     j++;
@@ -41,5 +41,5 @@ next:
     i++;
 ocond:
     if (i < n) goto obody;
-    a->h4 = func_020416a4(a->head);
+    a->h4 = List_Count(a->head);
 }

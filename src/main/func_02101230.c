@@ -15,7 +15,7 @@ extern E14 data_02132164[];
 extern s32 data_02132108;
 extern s32 data_02132104;
 extern s32 func_02100f10(s32);
-extern void func_0201dcb8(s32);
+extern void Task_Kill(s32);
 extern void func_020ebc64(void);
 
 void func_02101230(s32 a)
@@ -29,7 +29,7 @@ void func_02101230(s32 a)
         if (e->f8 != 0) {
             e->f8();
         }
-        func_0201dcb8(data_02132108);
+        Task_Kill(data_02132108);
         data_02132108 = 0;
     }
     data_0213210c = nxt;

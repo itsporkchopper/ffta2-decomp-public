@@ -16,7 +16,7 @@ typedef struct {
     s8 cnt;
 } Self;
 
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020e0cc0(s32);
@@ -39,7 +39,7 @@ static inline s32 hit(s32 x, s32 y, s32 l, s32 tp, s32 r, s32 bt)
 }
 s32 func_ov011_02140ab4(Self *self) {
     P *r4 = self->p6c;
-    u32 r5 = func_0201ead8();
+    u32 r5 = Pad_GetPressed();
     u32 f = func_020ca450();
     P *q;
     s32 i;

@@ -12,7 +12,7 @@ typedef struct {
 extern struct { u8 b0, b1; u8 pad[2]; s32 f4; s32 f8; } data_0211e0ec;
 extern T6 data_021316a8;
 extern void func_02084e74(u32, void *);
-extern u8 *func_02086094(u32, u32);
+extern u8 *Mem_AllocSigned(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020e11dc(u8 *, u32);
 extern u32 func_0204ab94(u8 *);
@@ -21,7 +21,7 @@ extern s32 func_0201f53c(void);
 extern void func_020a19d0(s32, u32);
 extern s32 func_02054da8(void *, void *);
 extern void func_0205370c(void);
-extern void func_0208610c(void *);
+extern void Mem_FreeThunk(void *);
 
 void func_020e1494(A *a)
 {
@@ -32,7 +32,7 @@ void func_020e1494(A *a)
         func_02084e74(a->h0, w.buf);
     } else {
         if (a->f4_1 != 1) return;
-        p = func_02086094(5, 0xc8);
+        p = Mem_AllocSigned(5, 0xc8);
         MI_CpuFill8(p, 0, 0xc8);
         func_020e11dc(p, a->h0);
         func_02084f5c(p, func_0204ab94(p), 0, w.buf);
@@ -62,6 +62,6 @@ void func_020e1494(A *a)
     }
     data_0211e0ec.f8 = func_02054da8(&w.s, w.buf);
     func_0205370c();
-    if (p != 0) func_0208610c(p);
+    if (p != 0) Mem_FreeThunk(p);
     data_021316a8 = *(T6 *)a;
 }

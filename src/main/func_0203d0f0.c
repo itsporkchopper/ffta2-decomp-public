@@ -32,11 +32,11 @@ extern void func_0201ff60(u32 a, void *b, u32 c);
 extern void func_0201ff84(u32 a, void *b, u32 c, u32 d);
 extern s32 func_02020000(u32 h);
 extern void func_0201ffe8(u32 h);
-extern void func_0201f188(void *p);
-extern void *func_020415a0(void *l, void *n);
-extern void *func_020415d8(void *l, void *n);
-extern void *func_020415ec(void *l, void *n);
-extern N *func_02041624(void *l, u32 k);
+extern void Mem_Free(void *p);
+extern void *List_Append(void *l, void *n);
+extern void *List_Prepend(void *l, void *n);
+extern void *List_Remove(void *l, void *n);
+extern N *List_FindByKey(void *l, u32 k);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020097d8(void *d, void *s);
 extern void func_0203cac4(void *p);
@@ -94,16 +94,16 @@ top:
             break;
         }
         if (t->f60 != 0) {
-            c->f3dc0 = func_020415a0(c->f3dc0, t->f60);
+            c->f3dc0 = List_Append(c->f3dc0, t->f60);
             t->f60 = 0;
             break;
         }
         t->n--;
         if (t->n < 0) {
-            func_0201f188(t->f10);
+            Mem_Free(t->f10);
             func_0203cac4(t->f18);
-            c->f3dd0 = func_020415ec(c->f3dd0, t);
-            func_0201f188(t);
+            c->f3dd0 = List_Remove(c->f3dd0, t);
+            Mem_Free(t);
             return;
         }
         if (func_0201fa04() <= 0) {
@@ -119,7 +119,7 @@ b1:
         goto c2;
 b2:
         X = (t->fc << 16) | (i | (((j & 3) << 4) | (id << 8)));
-        o2 = func_02041624(c->f3dc0, X);
+        o2 = List_FindByKey(c->f3dc0, X);
         if (o2 != 0) {
             func_0203cc04(o2, c, t->fc);
             again = 0;
@@ -152,25 +152,25 @@ b4:
                 o->b1e = j;
                 o->b1f = i;
                 o->f8++;
-                x = (u32)func_02041624(c->f3dcc, t->fc);
+                x = (u32)List_FindByKey(c->f3dcc, t->fc);
                 if (XR == 0) {
                     again = func_0203d08c(c, t->f10, 0xf0, &buf, &bufb);
                     x = (u32)func_0203d00c(c);
                     XR->f10 = buf;
                     XR->f14 = (void *)again;
                     XR->fc = t->fc;
-                    c->f3dcc = func_020415d8(c->f3dcc, XR);
+                    c->f3dcc = List_Prepend(c->f3dcc, XR);
                 }
                 XR->f8++;
                 o->f14 = XR;
-                x = (u32)func_02041624(c->f3dc8, t->fc);
+                x = (u32)List_FindByKey(c->f3dc8, t->fc);
                 if (XR == 0) {
                     again = func_0203d08c(c, t->f10, 0xff, &buf, &bufb);
                     x = (u32)func_0203cf90(c);
                     XR->f10 = buf;
                     XR->f14 = (void *)again;
                     XR->fc = t->fc;
-                    c->f3dc8 = func_020415d8(c->f3dc8, XR);
+                    c->f3dc8 = List_Prepend(c->f3dc8, XR);
                 }
                 XR->f8++;
                 o->f18 = XR;
@@ -181,16 +181,16 @@ b4:
                     goto c5;
 b5:
                     if (XE->b0 == 1) {
-                        o2 = func_02041624(c->f3dc4, (t->fc << 16) | XE->b7);
+                        o2 = List_FindByKey(c->f3dc4, (t->fc << 16) | XE->b7);
                         if (o2 != 0) {
                             o2->f8++;
                         } else {
-                            again = (s32)func_02041624(t->f18, XE->b7);
+                            again = (s32)List_FindByKey(t->f18, XE->b7);
                             if (AN == 0) {
                                 again = (s32)c->f3de0(0x18);
                                 MI_CpuFill8(AN, 0, 0x18);
                                 AN->fc = XE->b7;
-                                t->f18 = func_020415a0(t->f18, AN);
+                                t->f18 = List_Append(t->f18, AN);
                             }
                             AN->f8++;
                         }
@@ -202,7 +202,7 @@ c5:
                     t->b5f = 1;
                 }
                 if (t->b5e & 1) o->f20 |= 1;
-                t->f60 = func_020415d8(t->f60, o);
+                t->f60 = List_Prepend(t->f60, o);
             }
         }
         j++;
@@ -232,13 +232,13 @@ c3:
             else IO->f10 = (void *)func_0203d054(c, JE->h2);
             IO->f14 = (void *)(u32)JE->h2;
             func_020097d8(IN->f10, IO->f10);
-            t->f18 = func_020415ec(t->f18, IN);
+            t->f18 = List_Remove(t->f18, IN);
             if (fl(t->fc)) IO->fc = IN->fc | (t->fc << 16) | 0x80000000;
             else IO->fc = IN->fc | (t->fc << 16);
-            c->f3dc4 = func_020415a0(c->f3dc4, IO);
+            c->f3dc4 = List_Append(c->f3dc4, IO);
             IO->f8 = IN->f8;
-            if (IN->f10 != 0) func_0201f188(IN->f10);
-            func_0201f188(IN);
+            if (IN->f10 != 0) Mem_Free(IN->f10);
+            Mem_Free(IN);
         }
         if (t->f18 != 0) break;
         if (t->b5f != 2) {
@@ -246,9 +246,9 @@ c3:
             return;
         }
         if (t->f64 != 0) t->f64(t, t->f68);
-        c->f3dd0 = func_020415ec(c->f3dd0, t);
+        c->f3dd0 = List_Remove(c->f3dd0, t);
         func_0203cac4(t->f18);
-        func_0201f188(t);
+        Mem_Free(t);
         return;
     default:
         break;

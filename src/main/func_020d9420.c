@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211dd94[];
-extern void *func_020427d8(s32);
+extern void *Mem_AllocHeap5(s32);
 extern void func_02103c4c(void *, u32);
 extern s32 func_02103d6c(void *);
 extern void func_02103d94(void *, void *, u32);
@@ -20,7 +20,7 @@ body:
     w->vt->f(1);
 cond:
     if (func_02103d6c(w->f120) == 0) goto body;
-    p = func_020427d8(0x38);
+    p = Mem_AllocHeap5(0x38);
     func_02103d94(w->f120, p, (u16)a);
     func_02103de0(w->f120, p);
     s->f208 = p;

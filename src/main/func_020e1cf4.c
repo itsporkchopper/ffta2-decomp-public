@@ -24,7 +24,7 @@ typedef struct {
 } Buf;
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020850f8(u16 a, u32 *b, void *c);
+extern void Msg_GetString(u16 a, u32 *b, void *c);
 extern s32 func_02054ea4(void *a, void *b);
 extern void func_0205370c(void);
 extern void func_020b25c8(void *o);
@@ -38,7 +38,7 @@ void func_020e1cf4(O *o)
     i = 0;
     goto cond;
 body:
-    func_020850f8(o->fd2[i], &s.a[i], s.rest);
+    Msg_GetString(o->fd2[i], &s.a[i], s.rest);
     i++;
 cond:
     if (i < o->fd0) {

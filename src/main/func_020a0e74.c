@@ -21,8 +21,8 @@ extern void func_020a16c8(u32);
 extern void *func_02042798(u32);
 extern void func_020a2398(void);
 extern void func_020a25c8(void);
-extern R *func_020861a0(void *, u32, u32);
-extern void func_02085864(R *, void *);
+extern R *Pool_AllocEntryThunk(void *, u32, u32);
+extern void DList_Append(R *, void *);
 extern void func_020a20fc(u32);
 extern u32 func_020a2120(u32, u32);
 extern void func_020a21fc(u32, void *, u32, u32, u32);
@@ -59,19 +59,19 @@ c0:
         func_020a2398();
         data_0212f048[0]->a = 0x2e000;
         data_0212f048[0]->b = 0x12000;
-        r = func_020861a0(data_0212f054, 6, 0x14);
+        r = Pool_AllocEntryThunk(data_0212f054, 6, 0x14);
         r->f8 = data_0212f048[0]->a;
         r->fc = data_0212f048[0]->b;
-        func_02085864(r, (u8 *)data_0212f048[0] + 8);
+        DList_Append(r, (u8 *)data_0212f048[0] + 8);
         data_0212f048[1] = func_02042798(0x14);
         MI_CpuFill8(data_0212f048[1], 0, 0x14);
         func_020a25c8();
         data_0212f048[1]->a = 0;
         data_0212f048[1]->b = 0x800;
-        r = func_020861a0(data_0212f054, 6, 0x14);
+        r = Pool_AllocEntryThunk(data_0212f054, 6, 0x14);
         r->f8 = data_0212f048[1]->a;
         r->fc = data_0212f048[1]->b;
-        func_02085864(r, (u8 *)data_0212f048[1] + 8);
+        DList_Append(r, (u8 *)data_0212f048[1] + 8);
         {
             A z = {0, 0, 0, 0};
             A a;
@@ -83,10 +83,10 @@ b1:
             func_020a20fc(i);
             data_0212f0dc[i].a = z.v[i];
             ((E *)&data_0212f0dc[0].b)[i].a = a.v[i];
-            r = func_020861a0(data_0212f054, 3, 0x14);
+            r = Pool_AllocEntryThunk(data_0212f054, 3, 0x14);
             r->f8 = data_0212f0dc[i].a;
             r->fc = ((E *)&data_0212f0dc[0].b)[i].a;
-            func_02085864(r, &data_0212f0dc[i].c);
+            DList_Append(r, &data_0212f0dc[i].c);
             if (i != 0) {
                 u32 n = func_020a2120(i, 0x20);
                 MI_CpuFill8(data_0212f25c, 0, 0x20);
@@ -116,15 +116,15 @@ c1:
         goto c2;
 b2:
         if (i < 8) {
-            r = func_020861a0(data_0212f054, 4, 0x14);
+            r = Pool_AllocEntryThunk(data_0212f054, 4, 0x14);
         } else if (i < 13) {
-            r = func_020861a0(data_0212f054, 3, 0x14);
+            r = Pool_AllocEntryThunk(data_0212f054, 3, 0x14);
         } else {
-            r = func_020861a0(data_0212f054, 6, 0x14);
+            r = Pool_AllocEntryThunk(data_0212f054, 6, 0x14);
         }
         r->f8 = data_0212f12c[i].a;
         r->fc = data_0212f130[i].a;
-        func_02085864(r, &data_0212f12c[i].c);
+        DList_Append(r, &data_0212f12c[i].c);
         data_0212f13c[i].a = i;
         i++;
 c2:
@@ -140,10 +140,10 @@ b3:
             func_020a20fc(i);
             data_0212f0dc[i].a = z.v[i];
             ((E *)&data_0212f0dc[0].b)[i].a = a.v[i];
-            r = func_020861a0(data_0212f054, 3, 0x14);
+            r = Pool_AllocEntryThunk(data_0212f054, 3, 0x14);
             r->f8 = data_0212f0dc[i].a;
             r->fc = ((E *)&data_0212f0dc[0].b)[i].a;
-            func_02085864(r, &data_0212f0dc[i].c);
+            DList_Append(r, &data_0212f0dc[i].c);
             if (i != 0) {
                 u32 n = func_020a2120(i, 0x20);
                 MI_CpuFill8(data_0212f25c, 0, 0x20);
@@ -176,10 +176,10 @@ b4:
             func_020a20fc(i);
             data_0212f0dc[i].a = z.v[i];
             ((E *)&data_0212f0dc[0].b)[i].a = a.v[i];
-            r = func_020861a0(data_0212f054, 3, 0x14);
+            r = Pool_AllocEntryThunk(data_0212f054, 3, 0x14);
             r->f8 = data_0212f0dc[i].a;
             r->fc = ((E *)&data_0212f0dc[0].b)[i].a;
-            func_02085864(r, &data_0212f0dc[i].c);
+            DList_Append(r, &data_0212f0dc[i].c);
             i++;
 c4:
             if (i < 4) goto b4;
@@ -216,15 +216,15 @@ c4:
     goto c5;
 b5:
     if (i < 8) {
-            r = func_020861a0(data_0212f054, 4, 0x14);
+            r = Pool_AllocEntryThunk(data_0212f054, 4, 0x14);
         } else if (i < 13) {
-            r = func_020861a0(data_0212f054, 3, 0x14);
+            r = Pool_AllocEntryThunk(data_0212f054, 3, 0x14);
         } else {
-            r = func_020861a0(data_0212f054, 6, 0x14);
+            r = Pool_AllocEntryThunk(data_0212f054, 6, 0x14);
         }
     r->f8 = data_0212f12c[i].a;
     r->fc = data_0212f130[i].a;
-    func_02085864(r, &data_0212f12c[i].c);
+    DList_Append(r, &data_0212f12c[i].c);
     data_0212f13c[i].a = i;
     i++;
 c5:

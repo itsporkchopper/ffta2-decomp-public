@@ -35,7 +35,7 @@ extern void func_020fdfdc(O *o);
 extern void func_020f5618(u32 a);
 extern O *func_020fc424(O *o);
 extern void func_020b2658(void *o);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void func_02042534(void *a, u32 b, u32 c);
@@ -135,7 +135,7 @@ s32 func_020fe260(O *o, M *m)
             o->h88--;
             break;
         }
-        b = func_0201ead8();
+        b = Pad_GetPressed();
         a = func_020ca450();
         if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
             if (a & 2) b = 3;

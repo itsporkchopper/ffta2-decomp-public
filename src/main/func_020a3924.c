@@ -4,7 +4,7 @@ extern s32 func_020a3b14(u8 *);
 extern s32 func_020a3b34(u8 *, s32);
 extern T *func_020a370c(s32);
 extern void func_020a2d04(T *);
-extern void func_0201f188(u8 *);
+extern void Mem_Free(u8 *);
 void func_020a3924(u8 *o) {
     s32 buf[20];
     s32 i;
@@ -33,5 +33,5 @@ b2:
 c2:
         if (i < n) goto b2;
     }
-    func_0201f188(o);
+    Mem_Free(o);
 }

@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xd]; u8 st; u8 pad2[2]; s32 f10; } O;
 typedef struct { u8 pad[8]; O *o; } R;
 extern struct { u32 f0; R *f4; u32 f8, fc, f10, f14; } data_0212eff8;
-extern s32 func_0201ead8(void);
+extern s32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern void func_0201b2b4(s32 a);
 extern void func_02003608(s32 a, s32 b);
@@ -13,7 +13,7 @@ extern BOOL func_0209c640(void);
 extern s32 func_0206fa20(void);
 extern s32 func_02025044(void);
 extern void func_020991a8(R *r);
-extern void func_0201dcb8(R *r);
+extern void Task_Kill(R *r);
 void func_0209c73c(R *r)
 {
     O *o = r->o;
@@ -21,7 +21,7 @@ void func_0209c73c(R *r)
     if (o == 0) return;
     switch (o->st) {
     case 0:
-        v = func_0201ead8();
+        v = Pad_GetPressed();
         if (func_020ca450() & 2) v = 1;
         if (v & 3) o->st = 1;
         return;
@@ -57,7 +57,7 @@ void func_0209c73c(R *r)
         break;
     case 5:
         func_020991a8(r);
-        func_0201dcb8(r);
+        Task_Kill(r);
         data_0212eff8.f4 = 0;
         return;
     }

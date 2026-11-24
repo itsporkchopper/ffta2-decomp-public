@@ -9,7 +9,7 @@ extern u32 func_020d3a5c(void);
 extern E *func_020cb6c4(s32);
 extern s32 func_020d0bf8(u16);
 extern s32 func_020cad30(s32);
-extern u32 func_0201eb88(s32);
+extern u32 Rand_NextU32(s32);
 extern void func_ov005_02135c10(s32);
 
 void func_ov005_02135f68(s32 k)
@@ -49,7 +49,7 @@ b2:
         if (k == 0x11) v = p->b9;
         if (t == 5) v = 100;
         if (v == 0) goto next;
-        if (func_0201eb88(0) % 100 > v) goto next;
+        if (Rand_NextU32(0) % 100 > v) goto next;
         func_ov005_02135c10(i);
         if (func_020e8b6c() == 6) return;
         if (data_ov005_02138dc0->lim == func_020e8b6c()) return;

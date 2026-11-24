@@ -13,7 +13,7 @@ typedef struct {
 
 extern G *data_ov008_02139d10;
 extern u32 func_020b1cfc();
-extern void func_02084af8();
+extern void Msg_LoadGroup();
 extern s32 func_02084a98();
 extern s32 func_020a3ef4();
 extern s32 func_0211196c();
@@ -21,7 +21,7 @@ extern s32 func_0211195c();
 extern void func_020b25c8();
 extern s32 func_020b204c();
 extern void func_02084d38();
-extern void func_0201dcb8();
+extern void Task_Kill();
 extern void func_ov008_02139680();
 
 void func_ov008_02139948(A *a)
@@ -32,7 +32,7 @@ void func_ov008_02139948(A *a)
         if (g->f10 == 0) {
             g->f10 = func_020b1cfc(0, 0x1dc, func_ov008_02139680, 0);
         }
-        func_02084af8(5, 0x1f, 1);
+        Msg_LoadGroup(5, 0x1f, 1);
         a->state = 1;
         break;
     case 1:
@@ -48,7 +48,7 @@ void func_ov008_02139948(A *a)
         g->f10 = 0;
         func_02084d38(0x1f);
         if (g->fc != 0) {
-            func_0201dcb8(g->fc);
+            Task_Kill(g->fc);
             g->fc = 0;
         }
         a->state = 3;

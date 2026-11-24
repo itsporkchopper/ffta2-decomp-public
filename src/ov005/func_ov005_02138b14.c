@@ -6,7 +6,7 @@ extern u8 *data_ov005_02138dc0;
 extern const u8 data_0211e1ec[];
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
-extern u8 *func_0201f134(s32, s32, s32, s32);
+extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern s32 func_020a506c(u8 *, s32);
 extern s32 func_020a5178(void);
 extern void func_02085c0c(u8 *, u8 *, s32, s32, s32, s32, s32);
@@ -15,7 +15,7 @@ extern u32 func_020a5278(const u8 *, s32, s32);
 extern s32 func_020a3ef4(void);
 extern void func_020a5000(s32);
 extern void func_02011e04(u8 *, u8 *, s32);
-extern void func_0201f188(u8 *);
+extern void Mem_Free(u8 *);
 
 #pragma opt_strength_reduction off
 void func_ov005_02138b14(O *obj)
@@ -28,7 +28,7 @@ void func_ov005_02138b14(O *obj)
     u8 *buf;
 
     if (!func_ov005_021335f8()) return;
-    buf = func_0201f134(6, 0x200, 3, 1);
+    buf = Mem_AllocFromHeap(6, 0x200, 3, 1);
     n = 0;
     i = n;
     goto cond;
@@ -56,5 +56,5 @@ done:
     w3: if (func_020a3ef4() == 0) { obj->cb(1); goto w3; }
     func_020a5000(3);
     func_02011e04(*(u8 **)(data_ov005_02138dc0 + 0xa8) + 0x6000, buf, 0x200);
-    func_0201f188(buf);
+    Mem_Free(buf);
 }

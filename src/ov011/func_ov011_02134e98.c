@@ -45,7 +45,7 @@ typedef struct {
 
 extern void *func_ov011_021345dc(Self *);
 extern u16 *func_020b4e18(void *, s32);
-extern void *func_020850f8(s32, s32, s32);
+extern void *Msg_GetString(s32, s32, s32);
 extern u32 func_020a51d4(void *, u16);
 extern void func_020b1834(void *);
 extern void func_ov011_02134c58(Self *, s32, s32, s32);
@@ -71,15 +71,15 @@ body:
     if (i == 5) {
         e->h8c = 0;
         if (self->q->hec == 3) {
-            e->p88 = func_020850f8(id + 0xf, 0, 0);
+            e->p88 = Msg_GetString(id + 0xf, 0, 0);
             e->h8e = 0x1c;
         } else {
-            e->p88 = func_020850f8(id, 0, 0);
+            e->p88 = Msg_GetString(id, 0, 0);
             e->h8e = 0x1c;
         }
     } else {
         e->h8c = tbl[i];
-        e->p88 = func_020850f8((u16)(e->h8c + 0x2af8), 0, 0);
+        e->p88 = Msg_GetString((u16)(e->h8c + 0x2af8), 0, 0);
         e->h8e = i + 0x17;
         e->lo = func_020a51d4(e, e->h8c);
         e->f84 = 1;

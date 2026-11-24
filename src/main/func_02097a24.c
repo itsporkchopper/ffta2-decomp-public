@@ -8,7 +8,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern u32 func_020b4e18(void *, s32);
 extern void func_0208a780(void *, void *, s32, s32, void *);
 extern void func_02097a0c(void);
-extern void func_0208a6a4(u32, s32, s32);
+extern void BitArray_Set(u32, s32, s32);
 extern void func_02096bec(s32, u8 *, u8 *);
 extern s32 func_02096b14(void);
 extern s32 func_020ba268(u32, u32);
@@ -59,7 +59,7 @@ b2:
     q = arr[i];
     ((O *)q)->h &= ~0x800;
     *(q + 4) = 0;
-    func_0208a6a4(func_020b4e18(q, 0x27), 1, 0);
+    BitArray_Set(func_020b4e18(q, 0x27), 1, 0);
     found = 0;
     k = 0;
     pr[1] = 0;
@@ -79,7 +79,7 @@ after:
         u32 a = func_020b4e18(q, 0x1d);
         u32 b = func_020b4e18(q, 0x1e);
         if (a < (b >> 2)) {
-            func_0208a6a4(func_020b4e18(q, 0x27), 3, 1);
+            BitArray_Set(func_020b4e18(q, 0x27), 3, 1);
         }
         func_020ba9f8(q, pr[1], pr[0], key);
         func_02059a0c(func_020672ec() + 0x1b8 + 0x9c00, q);

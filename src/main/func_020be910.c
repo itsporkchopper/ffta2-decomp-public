@@ -7,7 +7,7 @@ extern u32 func_02055ab0(void *p, u8 *q);
 extern void func_0205668c(u32 a, s32 b);
 extern void func_020566d4(u32 a, s32 b);
 extern void func_020538e0(u32 a);
-extern s32 func_0208a674(u8 *p, s32 i);
+extern s32 BitArray_Test(u8 *p, s32 i);
 extern s32 (*const data_0211aa08[])(void *self, void *w, u8 *b);
 extern struct { u16 h; u16 p; } data_02131130[];
 extern struct { u8 b; u8 p[3]; } data_02131132[];
@@ -124,7 +124,7 @@ d1:
     i = 0;
     goto c2;
 b2:
-    if (func_0208a674(p + 0x3c4 + 0x400, i) != 0) func_0205668c(*(u32 *)(p + 0x84), i & 0xff);
+    if (BitArray_Test(p + 0x3c4 + 0x400, i) != 0) func_0205668c(*(u32 *)(p + 0x84), i & 0xff);
     i++;
 c2:
     if (i < cnt) goto b2;

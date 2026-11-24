@@ -14,12 +14,12 @@ typedef struct {
 extern G *data_021315e4;
 extern s32 func_020d3d18(void);
 extern void func_020a2d04(void *);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 
 static inline void fr(void *p)
 {
     if (p != 0) {
-        func_0201f188(p);
+        Mem_Free(p);
     }
 }
 

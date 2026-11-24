@@ -5,8 +5,8 @@ typedef struct Q {
     s32 fc;
 } Q;
 
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
 extern s32 func_02044108(void);
 extern void func_02044158(u8 *x, u8 *y);
 extern Q *func_0205d784(s32 a, s32 x, s32 y);
@@ -28,8 +28,8 @@ s32 func_02061bdc(s32 a, s32 b, s32 c, s32 unused, s32 d)
     s32 r;
     Q *p;
 
-    k1 = func_0201ead8();
-    k2 = func_0201eae8();
+    k1 = Pad_GetPressed();
+    k2 = Pad_GetRepeat();
     if (d != 0) k1 = (u16)(k1 | 0x100);
     if (((k1 | k2) & 0x300) == 0) {
         if (func_02044108() != 0) {

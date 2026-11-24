@@ -35,7 +35,7 @@ extern s32 func_020e8a70(s32);
 extern s32 func_020e88e8(s32);
 extern void func_020b020c(void *, u32, u32);
 extern void func_020b02dc(void *, u32, u32);
-extern void func_020850f8(u32, u32 *, u32 *);
+extern void Msg_GetString(u32, u32 *, u32 *);
 extern u32 func_0204b328(u32);
 
 s32 func_ov006_021330c4(u8 *a, u32 *b)
@@ -77,7 +77,7 @@ s32 func_ov006_021330c4(u8 *a, u32 *b)
         g2 = data_ov006_02136200;
         if (g2->f5d0 != 0) {
             g2->f5d0 = 0;
-            func_020850f8((u16)data_ov006_02136200->f5d4, tmp, 0);
+            Msg_GetString((u16)data_ov006_02136200->f5d4, tmp, 0);
             func_020b02dc(func_020b1888(a + 0x24, 4), tmp[0], 0);
             p = func_020b1888(a + 0x24, 5);
             if (tmp[0] != 0) {

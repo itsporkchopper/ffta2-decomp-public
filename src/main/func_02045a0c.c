@@ -2,7 +2,7 @@
 typedef struct { u8 a; u8 b; u8 pad[2]; s32 v; } E;
 typedef struct { u8 a, b; } Pr;
 extern void *__alloca(u32 n);
-extern s32 func_0201eb88(s32 a);
+extern s32 Rand_NextU32(s32 a);
 extern s32 func_020459ec(E *a, E *b);
 extern void func_0208a780(void *buf, void *base, s32 size, s32 n, s32 (*cmp)(E *, E *));
 #pragma opt_strength_reduction off
@@ -15,7 +15,7 @@ void func_02045a0c(u8 *arr, s32 n) {
     i = 0;
     goto c1;
 b1:
-    tmp[i].v = func_0201eb88(0);
+    tmp[i].v = Rand_NextU32(0);
     *(Pr *)&tmp[i] = ((Pr *)arr)[i];
     i++;
 c1:

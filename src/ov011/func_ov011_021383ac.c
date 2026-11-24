@@ -17,9 +17,9 @@ typedef struct {
     s32 w20c;
 } Self;
 
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
-extern u32 func_0201eac8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
+extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern s32 func_020e0cc0(s32);
 extern s32 func_020b472c(void *, u32, u32, u32, u32);
@@ -33,9 +33,9 @@ void func_ov011_021383ac(Self *self) {
     u32 c;
     u32 d;
     u16 h;
-    a = func_0201ead8();
-    b = func_0201eae8();
-    c = func_0201eac8();
+    a = Pad_GetPressed();
+    b = Pad_GetRepeat();
+    c = Pad_GetHeld();
     d = func_020ca450();
     if (d & 2) {
         if (func_020e0cc0(0x49) == 3) {

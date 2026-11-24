@@ -3,7 +3,7 @@ typedef struct { u32 head; } H;
 extern H *func_020c9ef4(u32 o);
 extern void func_020c9f28(H *h, u32 n);
 extern void func_0208a780(void *a, void *b, s32 c, s32 d, u32 e);
-extern u32 func_020415d8(u32 a, u32 b);
+extern u32 List_Prepend(u32 a, u32 b);
 extern u32 data_0211aa7c[];
 void func_020c4110(u32 o, s32 k)
 {
@@ -24,7 +24,7 @@ c1:
     n--;
     goto c2;
 b2:
-    h->head = func_020415d8(h->head, buf[n]);
+    h->head = List_Prepend(h->head, buf[n]);
     n--;
 c2:
     if (n >= 0) goto b2;

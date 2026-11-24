@@ -5,7 +5,7 @@ extern s32 func_020cad30(s32);
 extern s32 func_020e88e8(s32);
 extern u8 *func_020cb738(s32);
 extern u8 *func_020cb6c4(s32);
-extern u32 func_0201eb88(s32);
+extern u32 Rand_NextU32(s32);
 extern void func_ov005_02135c10(s32);
 
 void func_ov005_02135cd4(s32 v, s32 k)
@@ -29,7 +29,7 @@ void func_ov005_02135cd4(s32 v, s32 k)
     if (k == 0x11) sum += q[9];
     if (sum > 99) sum = 99;
     if (sum == 0) return;
-    r = func_0201eb88(0);
+    r = Rand_NextU32(0);
     if (r % 100 > sum) return;
     func_ov005_02135c10(idx);
 }

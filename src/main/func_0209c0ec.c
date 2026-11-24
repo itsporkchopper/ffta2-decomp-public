@@ -4,7 +4,7 @@ typedef struct { u8 pad[8]; O *o; } R;
 typedef struct { u32 f0; u16 h4; u16 p6; u32 f8; u32 fc; u32 x[2]; } A;
 extern struct { u32 f0, f4, f8, fc, f10, f14; } data_0212eff8;
 extern s32 func_02084a98(u32 a);
-extern void func_02084af8(s32 a, u32 b, s32 c);
+extern void Msg_LoadGroup(s32 a, u32 b, s32 c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02084e74(u32 a, void *b);
 extern u32 func_02054034(void *a, void *b);
@@ -12,7 +12,7 @@ extern s32 func_0205355c(u32 a);
 extern void func_02084d38(u32 a);
 extern void func_02099e94(void);
 extern void func_020991a8(R *r);
-extern void func_0201dcb8(R *r);
+extern void Task_Kill(R *r);
 void func_0209c0ec(R *r)
 {
     O *o = r->o;
@@ -23,7 +23,7 @@ void func_0209c0ec(R *r)
     switch (o->st) {
     case 0:
         if (func_02084a98(o->f10) == 0) {
-            func_02084af8(8, o->f10, 1);
+            Msg_LoadGroup(8, o->f10, 1);
             o->b0c = 1;
         }
         o->st = 1;
@@ -54,7 +54,7 @@ void func_0209c0ec(R *r)
     case 3:
         func_02099e94();
         func_020991a8(r);
-        func_0201dcb8(r);
+        Task_Kill(r);
         data_0212eff8.fc = 0;
         break;
     }

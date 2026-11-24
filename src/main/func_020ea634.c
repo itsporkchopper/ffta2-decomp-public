@@ -37,7 +37,7 @@ typedef struct {
 } B;
 
 extern E *func_020ea5ec(T *t);
-extern u32 func_020415d8(u32 a, E *e);
+extern u32 List_Prepend(u32 a, E *e);
 extern void func_020a18a4(s32 a, void *b);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u16 func_0204aa60(u32 a);
@@ -51,7 +51,7 @@ void func_020ea634(A *a, B *b, u32 c, u32 d, u32 e, u16 f)
     p = b->f1c;
     if (p == 0) {
         b->f1c = func_020ea5ec(a->fc);
-        a->fc->f0 = func_020415d8(a->fc->f0, b->f1c);
+        a->fc->f0 = List_Prepend(a->fc->f0, b->f1c);
         b->f1c->f8 = b->f1c->f8 + 1;
     } else {
         if (p->f10 != -1) {

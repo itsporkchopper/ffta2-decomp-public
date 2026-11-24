@@ -45,9 +45,9 @@ extern void func_020b4c24(X *x, void *a, u32 b, u32 c);
 extern void func_020b2574(S *s, T *t);
 extern void func_020b25c8(S *s);
 extern void func_020a2ae8(u32 a);
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
-extern u32 func_0201eac8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
+extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern void func_020b472c(X *x, u32 a, u32 b, u32 c, u32 d);
 extern void func_ov008_021336c0(u32 a);
@@ -136,9 +136,9 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         G[0x1717] = 0;
         {
             X *x = s->x88;
-            u32 a = func_0201ead8();
-            u32 b = func_0201eae8();
-            u32 c = func_0201eac8();
+            u32 a = Pad_GetPressed();
+            u32 b = Pad_GetRepeat();
+            u32 c = Pad_GetHeld();
             func_020b472c(x, a, b, c, func_020ca450());
         }
         break;

@@ -9,7 +9,7 @@ extern s32 func_020b4e18(u32 a, s32 b);
 extern s32 func_0206d828(u32 a);
 extern s32 func_020621f8(u32 a);
 extern s32 func_02062228(u32 a, u32 b);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 extern u32 _u32_div_f(u32 a, u32 b);
 extern void func_0208a780(void *a, void *b, s32 c, s32 d, u32 e);
 extern u32 data_0211aa3c[];
@@ -67,7 +67,7 @@ c1:
             o->f24 += func_020b4e18(o->a[i], 0x1d);
             break;
         case 4:
-            ((B *)&buf[0].k)[i].v = func_0201eb88(0);
+            ((B *)&buf[0].k)[i].v = Rand_NextU32(0);
             break;
         }
         buf[i].v = o->a[i];

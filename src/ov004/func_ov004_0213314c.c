@@ -4,9 +4,9 @@ struct Node { Node *next; u32 pad4; u32 used; u32 id; u8 *obj; };
 typedef struct { u8 pad[0x10]; u32 flags; u16 a; u16 b; } Cmd;
 typedef struct { u8 pad[0x38]; u16 f38; u16 f3a; u8 key[0x54]; Node *list90; Node *list94; Node *cur; } Ctx;
 extern Node *func_ov004_02133094(u8 *a, Ctx *c);
-extern Node *func_02041624(Node *l, u32 k);
-extern Node *func_020415ec(Node *l, void *k);
-extern Node *func_020415d8(Node *l, void *k);
+extern Node *List_FindByKey(Node *l, u32 k);
+extern Node *List_Remove(Node *l, void *k);
+extern Node *List_Prepend(Node *l, void *k);
 extern void func_0203f1f0(u8 *o, u32 v);
 extern void func_0203f438(u8 *o, u32 v);
 extern void func_0203f330(u8 *o, u32 v);
@@ -35,12 +35,12 @@ BOOL func_ov004_0213314c(u8 *a, Ctx *c, Cmd *cmd) {
             return 0;
         }
     }
-    n = func_02041624(c->list94, cmd->a);
+    n = List_FindByKey(c->list94, cmd->a);
     if (n == 0) {
         n = func_ov004_02133094(a, c);
         MI_CpuFill8(n, 0, 0x14);
         n->used = n->used + 1;
-        c->list94 = func_020415d8(c->list94, n);
+        c->list94 = List_Prepend(c->list94, n);
         n->id = cmd->a;
         n->obj = func_0203dc74(a + 0x1ec + 0x3c00, c->f38, cmd->a, 1, 0);
         func_0203f1f0(n->obj, cmd->b & 0xff);
@@ -55,10 +55,10 @@ BOOL func_ov004_0213314c(u8 *a, Ctx *c, Cmd *cmd) {
     c->cur = n;
     *(u32 *)(n->obj + 0x144) |= 1;
     func_0203f1f0(c->cur->obj, cmd->b & 0xff);
-    c->list94 = func_020415ec(c->list94, c->cur);
-    c->list94 = func_020415d8(c->list94, c->cur);
-    if (func_02041624(*(Node **)(c->cur->obj + 0x150), (u32)c->key) == 0) {
-        *(Node **)(c->cur->obj + 0x150) = func_020415d8(*(Node **)(c->cur->obj + 0x150), c->key);
+    c->list94 = List_Remove(c->list94, c->cur);
+    c->list94 = List_Prepend(c->list94, c->cur);
+    if (List_FindByKey(*(Node **)(c->cur->obj + 0x150), (u32)c->key) == 0) {
+        *(Node **)(c->cur->obj + 0x150) = List_Prepend(*(Node **)(c->cur->obj + 0x150), c->key);
     }
     return 0;
 }

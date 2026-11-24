@@ -42,15 +42,15 @@ typedef struct V {
 
 
 
-extern void func_02047564(u8, s8 *, s8 *);
+extern void Dir_GetDelta(u8, s8 *, s8 *);
 extern void func_02059694(O *, s32);
 extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
 extern void func_0205d9f8(P *, u8 *, u8 *);
 extern void *func_0205d820(O *);
 extern s16 func_0205f3d4(void *, u8, u8);
 extern void func_0205e974(O *, u8);
-extern void *func_020415ec(void *, void *);
-extern void func_0201f188(void *);
+extern void *List_Remove(void *, void *);
+extern void Mem_Free(void *);
 
 #pragma opt_strength_reduction off
 void func_0205b110(S *self)
@@ -69,7 +69,7 @@ void func_0205b110(S *self)
     s32 dz;
 
     a = self->f8;
-    func_02047564(a->f12, &d[1], &d[0]);
+    Dir_GetDelta(a->f12, &d[1], &d[0]);
     func_02059694(a->f8, 0);
     goto cond;
 body:
@@ -111,6 +111,6 @@ lc:
     a->f4->f30 = (s16)v1.x - d[1] * 8;
     a->f4->f34 = (s16)v1.z - d[0] * 8;
     a->f8->fc4->f12 = 0;
-    a->f8->fc4 = func_020415ec(a->f8->fc4, a->f8->fc4);
-    func_0201f188(a);
+    a->f8->fc4 = List_Remove(a->f8->fc4, a->f8->fc4);
+    Mem_Free(a);
 }

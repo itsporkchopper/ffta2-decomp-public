@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211dd90[];
-extern void *func_020427d8(s32);
+extern void *Mem_AllocHeap5(s32);
 extern void func_02103b54(void *);
 extern s32 func_02103d6c(void *);
 extern void func_020d7330(void *);
@@ -15,7 +15,7 @@ s32 func_020d936c(S *s)
     func_01ff9218(s, data_0211dd90, &a);
     if (a != 0) {
         if (w->f120 == 0) {
-            w->f120 = func_020427d8(0x118);
+            w->f120 = Mem_AllocHeap5(0x118);
             func_02103b54(w->f120);
             goto c1;
 b1:

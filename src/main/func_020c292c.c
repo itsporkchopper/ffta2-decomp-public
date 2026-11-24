@@ -6,7 +6,7 @@ extern s32 func_0201fa04(s32);
 extern s32 func_0201fe38(void *);
 extern s32 func_0201fea0(s32);
 extern void func_0201ffe8(s32);
-extern s32 func_020427d8(void);
+extern s32 Mem_AllocHeap5(void);
 extern void func_0201ff60(s32, s32, s32);
 extern s32 func_02020000(s32);
 s32 func_020c292c(O *o, s32 a, s32 b, T *t)
@@ -23,7 +23,7 @@ s32 func_020c292c(O *o, s32 a, s32 b, T *t)
         t->f0 = 0;
         return func_020c292c(o, a, b, t);
     }
-    t->f4 = func_020427d8();
+    t->f4 = Mem_AllocHeap5();
     func_0201ff60(t->f0, t->f4, r);
     do {
         o->fn(1);

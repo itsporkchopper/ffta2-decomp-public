@@ -6,11 +6,11 @@ extern s32 func_020456c8(s32 a);
 extern s32 func_020c37a8(s32 a);
 extern s32 func_020470d0(s32 a);
 extern s32 func_02045f50(void *buf, s32 a, s32 b, s32 c, s32 d, u8 e, u8 f, s8 g, s8 h);
-extern void *func_020427d8(s32 n);
+extern void *Mem_AllocHeap5(s32 n);
 extern s32 func_02066f5c(s32 a);
 extern void func_02090588(u32 a, u32 b, u32 c);
 extern void func_02072368(void *buf, s32 n, s32 a, s32 b, void *g);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -40,7 +40,7 @@ s32 func_02072480(u8 *g0, s32 a0, s32 b0, s32 c0, u8 e, u8 f, s8 h, s8 k, s32 d)
     dd = d;
     n = func_02045f50(0, a, b, c, dd, e, f, h, k);
     if (n == 0) return 1;
-    buf = func_020427d8(n * 2);
+    buf = Mem_AllocHeap5(n * 2);
     func_02045f50(buf, a, b, c, dd, e, f, h, k);
     i = 0;
     goto cond;
@@ -50,7 +50,7 @@ body:
 cond:
     if (i < n) goto body;
     func_02072368(buf, n, c, a, g);
-    func_0201f188(buf);
+    Mem_Free(buf);
     func_02090550(1);
     return 1;
 }

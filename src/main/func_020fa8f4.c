@@ -6,7 +6,7 @@ extern E *func_020fa794(void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020fad24(u32);
 extern void func_020fa81c(E *, u32, u32);
-extern void *func_020415d8(void *, E *);
+extern void *List_Prepend(void *, E *);
 E *func_020fa8f4(O *o, u32 k)
 {
     E *e = func_020fa794(o);
@@ -15,6 +15,6 @@ E *func_020fa8f4(O *o, u32 k)
     e->fc = k;
     e->f8++;
     func_020fa81c(e, func_020fad24(k), 0);
-    o->f1e0 = func_020415d8(o->f1e0, e);
+    o->f1e0 = List_Prepend(o->f1e0, e);
     return e;
 }

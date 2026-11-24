@@ -21,15 +21,15 @@ extern void func_02094bec(u8 *h, u32 a, u32 b);
 extern void *func_020672ec(void);
 extern s32 func_020643cc(void *a, u32 b);
 extern s32 func_02094e74(u8 *h, u32 a);
-extern void func_0201ebc8(void *p, s32 a, s32 b, s32 c, s32 d);
-extern void func_0201ec58(void *p);
+extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void LineStepper_Step(void *p);
 extern s32 func_0201ecf0(void *p);
 extern void func_0206e078(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
 extern void func_02094ddc(u8 *h, u32 a, u32 b);
 extern s32 func_020941b8(void);
 extern s32 func_020adbe4(void);
-extern void func_0208a6a4(u32 a, u32 b, u32 c);
+extern void BitArray_Set(u32 a, u32 b, u32 c);
 extern void func_0206d578(u32 a);
 extern void func_020ad2dc(void *a, u32 b, u32 c);
 extern u32 func_020b5424(u8 *h, u32 a);
@@ -102,7 +102,7 @@ void func_0209ac94(S *s)
         break;
     case 5: {
         h = o->f8;
-        func_0201ebc8(&o->e1, func_02094e74(h, 0), 0, 0, 0x10);
+        LineStepper_Init(&o->e1, func_02094e74(h, 0), 0, 0, 0x10);
         p = 0;
         q = 0;
         func_0206e078(h, &L.x, &L.y, &L.z);
@@ -112,15 +112,15 @@ void func_0209ac94(S *s)
         case 3: p = L.z; q = (s16)(p - o->f4d); break;
         case 1: p = L.x; q = (s16)(p - o->f4d); break;
         }
-        func_0201ebc8(&o->e0, p, 0, q, 0x10);
+        LineStepper_Init(&o->e0, p, 0, q, 0x10);
         o->fd = 7;
         break;
     }
     case 7: {
         h = o->f8;
-        func_0201ec58(&o->e1);
+        LineStepper_Step(&o->e1);
         func_02094ddc(h, 0, o->e1 & 0xff);
-        func_0201ec58(&o->e0);
+        LineStepper_Step(&o->e0);
         func_0206e078(h, &L.x, &L.y, &L.z);
         switch (o->f4c) {
         case 0: L.z = o->e0; break;
@@ -140,7 +140,7 @@ void func_0209ac94(S *s)
         t = (func_020b4e18(h, 8) & 0x40) ? f : 0;
         if (t != 0) f = 0;
         if (f != 0 && func_020adbe4() == 1) {
-            func_0208a6a4(func_020b4e18(h, 0x27), 1, 1);
+            BitArray_Set(func_020b4e18(h, 0x27), 1, 1);
             func_0206d578(0);
             o->f14 = (u32)h;
             if (chk(h, 0x800)) func_020ad2dc(&o->f14, 1, 0);
@@ -163,12 +163,12 @@ void func_0209ac94(S *s)
                 func_020d0c78(id, func_020b5424(h, 0x3b) & 0xff);
             }
             if (func_020b5980(h, 1) != 0) {
-                func_0208a6a4(func_020b4e18(h, 0x27), 1, 0);
+                BitArray_Set(func_020b4e18(h, 0x27), 1, 0);
                 k = 1;
             }
         }
         func_0209420c(h);
-        if (k != 0) func_0208a6a4(func_020b4e18(h, 0x27), 1, 1);
+        if (k != 0) BitArray_Set(func_020b4e18(h, 0x27), 1, 1);
         func_020991a8(s);
         break;
     }

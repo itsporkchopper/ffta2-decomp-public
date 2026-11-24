@@ -16,7 +16,7 @@ extern void func_020c9f28(L *l, N *n);
 extern s32 func_02045728(u32 a);
 extern s32 func_02045748(u32 a);
 extern Q *func_020cb068(u32 a);
-extern s16 func_020416a4(N *n);
+extern s16 List_Count(N *n);
 s32 func_020c3f30(O *o, u32 fl)
 {
     u32 hi;
@@ -80,6 +80,6 @@ next:
     n = nx;
 cond:
     if (n != 0) goto body;
-    l->h4 = func_020416a4(l->head);
+    l->h4 = List_Count(l->head);
     return l->h4;
 }

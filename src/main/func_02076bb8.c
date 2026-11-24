@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 func_020634ec(u32 id);
 extern u32 func_020b5424(u32 id, u32 k);
-extern void func_02047564(s32 a, s8 *x, s8 *y);
+extern void Dir_GetDelta(s32 a, s8 *x, s8 *y);
 extern s32 func_020475bc(s32 a, s32 b);
 extern void func_020831d8(void *p);
 extern s32 func_0205cb4c(u32 id, s32 a, s32 b, s32 c, s32 d);
@@ -91,11 +91,11 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
     px = (u8)func_020b5424(id, 0x2e);
     py = (u8)func_020b5424(id, 0x2f);
     if (a11 != 0) {
-        func_02047564(a10, &dx, &dy);
+        Dir_GetDelta(a10, &dx, &dy);
     } else {
         dx = px - x;
         dy = py - y;
-        func_02047564(func_020475bc(dx, dy), &dx, &dy);
+        Dir_GetDelta(func_020475bc(dx, dy), &dx, &dy);
     }
     nx = (s8)(u8)(px + dx);
     ny = (s8)(u8)(py + dy);

@@ -10,7 +10,7 @@ extern struct { Node *p0; u32 p4; } data_02127cfc;
 extern u8 data_02127cf8[];
 extern void func_020223c0(u32);
 extern Node *func_02030214(u32, u32);
-extern void func_02085864(Node *, void *);
+extern void DList_Append(Node *, void *);
 
 Node *func_02022f40(u8 key)
 {
@@ -30,6 +30,6 @@ Node *func_02022f40(u8 key)
     }
     m = func_02030214(0x18, 2);
     m->f8 = key;
-    func_02085864(m, data_02127cf8 + 4);
+    DList_Append(m, data_02127cf8 + 4);
     return m;
 }

@@ -13,7 +13,7 @@ typedef struct {
 extern Q *func_020cbac8(void);
 extern s32 func_02096a58(s32 a);
 extern s32 func_020967b0(s32 a);
-extern u32 func_0201eb88(s32 a);
+extern u32 Rand_NextU32(s32 a);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -45,7 +45,7 @@ body1:
     i++;
 cond1:
     if (i < n) goto body1;
-    cnt = func_0201eb88(0) % cnt;
+    cnt = Rand_NextU32(0) % cnt;
     k = 0;
     i = 0;
     goto cond2;
@@ -83,7 +83,7 @@ body3:
     i++;
 cond3:
     if (i < n) goto body3;
-    cnt = func_0201eb88(0) % cnt;
+    cnt = Rand_NextU32(0) % cnt;
     k = 0;
     i = 0;
     goto cond4;

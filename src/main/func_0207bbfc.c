@@ -31,7 +31,7 @@ typedef struct {
 } P;
 typedef struct { u8 pad[0x10]; u16 h10; } D;
 
-extern u8 *func_020427d8(u32 n);
+extern u8 *Mem_AllocHeap5(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern Q *func_020b4e18(u32 a, u32 k);
 extern u32 func_0207a444(O *a, G *g, L *l, u32 p5, u8 p6, u8 p7, u16 z1, u32 p8, void *buf, u32 f, u32 z2, u32 z3, u32 sz, u32 z4);
@@ -48,7 +48,7 @@ extern void func_0207af50(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
 extern void func_0207aac0(G *g, O *a, void *buf);
 extern void func_0207ad14(O *a, G *g, void *buf);
 extern void func_0207bac4(O *a);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 extern s32 func_0207ba38(void *a, void *b);
 extern D data_02129a74;
 
@@ -69,7 +69,7 @@ u32 func_0207bbfc(O *a, G *g, L *l, s32 n, u32 p5, u8 p6, u8 p7, u32 p8)
     Nd *nd;
     Nd *nx;
 
-    buf = func_020427d8(0x3d8);
+    buf = Mem_AllocHeap5(0x3d8);
     i = found = 0;
     goto c1;
 b1:
@@ -153,6 +153,6 @@ c6:
         func_0207ad14(a, g, buf);
     }
     func_0207bac4(a);
-    func_0201f188(buf);
+    Mem_Free(buf);
     return 1;
 }

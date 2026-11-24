@@ -9,9 +9,9 @@ typedef struct {
 } C;
 typedef struct { u8 pad[0x1c]; u16 arr[0x20]; s16 n; u8 b5e; } U;
 extern BOOL func_0203cbb4(void *c, u32 a, u32 b, s32 j, s32 i);
-extern void *func_02041624(void *l, u32 k);
+extern void *List_FindByKey(void *l, u32 k);
 extern void func_0203cc04(void *r, void *c, u32 a);
-extern void *func_020415a0(void *l, void *n);
+extern void *List_Append(void *l, void *n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 void func_0203ce04(C *c, u32 a, u32 b, s32 flag, s32 g)
 {
@@ -29,7 +29,7 @@ obody:
     goto icond;
 ibody:
     if (func_0203cbb4(c, a, b, j, i)) {
-        r = func_02041624(c->f3dc0, i | (((j & 3) << 4) | (b << 8)) | (a << 16));
+        r = List_FindByKey(c->f3dc0, i | (((j & 3) << 4) | (b << 8)) | (a << 16));
         if (r != 0) {
             func_0203cc04(r, c, a);
             found = 1;
@@ -42,12 +42,12 @@ icond:
 ocond:
     if (i < 4) goto obody;
     if (found == 1) return;
-    t = func_02041624(c->f3dd0, a);
+    t = List_FindByKey(c->f3dd0, a);
     if (t == 0) {
         t = c->f3ddc(0x78);
         MI_CpuFill8(t, 0, 0x78);
         *(u32 *)((u8 *)t + 0xc) = a;
-        c->f3dd0 = func_020415a0(c->f3dd0, t);
+        c->f3dd0 = List_Append(c->f3dd0, t);
     }
     s = t->n;
     t->n = s + 1;

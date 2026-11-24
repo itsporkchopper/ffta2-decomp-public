@@ -110,8 +110,8 @@ extern s32 func_0210a5f8(s32);
 extern void func_021088c4(s32, s32, void *, void *, void *, void *, void *);
 extern void func_020a2ae8(s32);
 extern s32 func_0210a3c0(void);
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern s32 func_020e0cc0(s32);
 extern s32 Touch_GetPos(u8 *, u8 *);
@@ -366,8 +366,8 @@ L_92b8:
     }
 L_9524:
     if (r7->f84.b1 == 0) goto L_a148;
-    r5 = func_0201ead8();
-    sp0c = func_0201eae8();
+    r5 = Pad_GetPressed();
+    sp0c = Pad_GetRepeat();
     inp = func_020ca450();
     r4 = inp;
     switch (data_02132410.f8->f0) {
@@ -521,7 +521,7 @@ L_9524:
         r5 = 0;
         goto L_9c0c;
     L_9b78:
-        if (func_0201ead8() & 0x200) {
+        if (Pad_GetPressed() & 0x200) {
             if (func_ov008_02138f5c() == 0) {
                 func_ov008_02138f08(r11);
                 if (data_02132410.f0 != 0) {

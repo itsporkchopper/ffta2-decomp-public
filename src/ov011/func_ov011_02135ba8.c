@@ -38,7 +38,7 @@ typedef struct {
 extern void *func_ov011_021345dc(Self *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u16 func_020b4e18(void *, s32);
-extern void *func_020850f8(s32, s32, s32);
+extern void *Msg_GetString(s32, s32, s32);
 extern s32 func_020bc1e8(void *);
 extern s32 func_0208ac10(void);
 extern s32 func_020b5278(void *, s32);
@@ -56,19 +56,19 @@ u32 func_ov011_02135ba8(Self *self) {
     e = self->e218;
     MI_CpuFill8(e, 0, 0x2e4);
     e->h8c = func_020b4e18(obj, 0xa);
-    *(void **)((u8 *)e + 0x88) = func_020850f8((u16)(e->h8c + 0x7d0), 0, 0);
+    *(void **)((u8 *)e + 0x88) = Msg_GetString((u16)(e->h8c + 0x7d0), 0, 0);
     e->h8e = 0x60;
     if (self->q->hec == 5) {
         e->f90 = 1;
         e->g90 = 1;
     }
     e[1].h8c = func_020b4e18(obj, 0xb);
-    *(void **)((u8 *)e + 0x94 + 0x88) = func_020850f8((u16)(e[1].h8c + 0x7d0), 0, 0);
+    *(void **)((u8 *)e + 0x94 + 0x88) = Msg_GetString((u16)(e[1].h8c + 0x7d0), 0, 0);
     e[1].h8e = 0x61;
     e += 2;
     if (func_020bc1e8(obj) != 0) {
         e->h8c = 0x56;
-        *(void **)((u8 *)e + 0x88) = func_020850f8((u16)(e->h8c + 0x7d0), 0, 0);
+        *(void **)((u8 *)e + 0x88) = Msg_GetString((u16)(e->h8c + 0x7d0), 0, 0);
         e->h8e = 0x62;
         if (self->q->hec == 5) {
             e->f90 = 1;
@@ -77,7 +77,7 @@ u32 func_ov011_02135ba8(Self *self) {
         e++;
     }
     e->h8c = func_020b4e18(obj, 0x28);
-    *(void **)((u8 *)e + 0x88) = func_020850f8((u16)(e->h8c + 0xbb8), 0, 0);
+    *(void **)((u8 *)e + 0x88) = Msg_GetString((u16)(e->h8c + 0xbb8), 0, 0);
     e->h8e = 0x63;
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
         void *p = (void *)func_020b4e18(obj, 1);
@@ -86,7 +86,7 @@ u32 func_ov011_02135ba8(Self *self) {
         }
     }
     e[1].h8c = func_020b4e18(obj, 0x29);
-    *(void **)((u8 *)e + 0x94 + 0x88) = func_020850f8((u16)(e[1].h8c + 0xbb8), 0, 0);
+    *(void **)((u8 *)e + 0x94 + 0x88) = Msg_GetString((u16)(e[1].h8c + 0xbb8), 0, 0);
     e[1].h8e = 0x64;
     n = ((u32)(e + 2) - (u32)self->e218) / 0x94;
     func_020b37c4(self->o, self->o->h9e, (u16)n, 0);

@@ -9,7 +9,7 @@ extern s32 func_020b6140(u32 o, u32 k);
 extern s32 func_0206deac(u32 o);
 extern u32 func_020a48b0(u32 o);
 extern void func_02099e50(u32 a, u32 b);
-extern u32 func_0201eb88(s32 a);
+extern u32 Rand_NextU32(s32 a);
 static inline BOOL zero6(u32 o) {
     return func_020b4e18(o, 6) == 0;
 }
@@ -52,7 +52,7 @@ void func_0209bacc(u32 arg)
     o->h14 = 0x9c40;
     a = func_020b6140(arg, 0xb5) & 0xff;
     if (!nz4(arg)) {
-        u32 x = func_0201eb88(0);
+        u32 x = Rand_NextU32(0);
         a = (a + (u8)(x % 3)) & 0xff;
     }
     o->h14 = o->h14 + a;

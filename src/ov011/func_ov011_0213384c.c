@@ -12,7 +12,7 @@ typedef struct {
 } Self;
 
 extern s32 func_0205355c(void *);
-extern u32 func_0201eae8(void);
+extern u32 Pad_GetRepeat(void);
 extern s32 func_ov011_0213ea98(void *, u16);
 extern s32 func_0205395c(void *);
 extern void func_02053924(void *);
@@ -25,7 +25,7 @@ extern void func_0205361c(void *);
 s32 func_ov011_0213384c(Self *self) {
     switch (func_0205355c(self->h)) {
     case 3:
-        if (func_ov011_0213ea98(self->obj, func_0201eae8() & 0x300) == 0x11) {
+        if (func_ov011_0213ea98(self->obj, Pad_GetRepeat() & 0x300) == 0x11) {
             self->obj[0][2] = 0x15;
             if (func_0205395c(self->h) != 0) {
                 func_02053924(self->h);

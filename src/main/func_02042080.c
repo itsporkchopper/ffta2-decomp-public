@@ -23,7 +23,7 @@ extern S data_0212903c[];
 
 extern S *func_02042058(u32);
 extern s32 func_0201fea0(u32);
-extern u32 func_0201f134(u32, u32, u32, u32);
+extern u32 Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void func_0201ff60(u32, u32, s32);
 extern void func_0201b4c4(void *);
 
@@ -57,11 +57,11 @@ S *func_02042080(u32 a, u32 idx)
     }
     s->f5 = 0;
     if (idx == 6) {
-        s->a98 = func_0201f134(5, 0x41800, 1, 0);
+        s->a98 = Mem_AllocFromHeap(5, 0x41800, 1, 0);
         s->f5 = 1;
     }
     if (idx == 8) {
-        s->a98 = func_0201f134(5, 0x4b000, 1, 0);
+        s->a98 = Mem_AllocFromHeap(5, 0x4b000, 1, 0);
         s->f5 = 1;
     }
     func_0201ff60(s->aa0, s->a98, r);

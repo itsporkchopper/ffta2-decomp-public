@@ -36,7 +36,7 @@ extern void func_0206e334(u32 id);
 extern void func_0206e20c(u32 id);
 extern void func_0206e248(u32 id, u32 a, u32 b);
 extern void func_0206e7a8(u32 id, s32 a, s32 b, s32 c);
-extern u32 *func_020427b8(u32 n);
+extern u32 *Mem_AllocHeap5Tail(u32 n);
 extern void func_0206e814(u32 id, s32 a, s32 b, void *fn, void *arg);
 extern void func_0207db24();
 extern void func_0206ca10(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
@@ -156,7 +156,7 @@ kbody:
             if (*(s16 *)((u8 *)e + 0x100 + 0x4e) <= 0) {
                 func_0206e7a8(h, *(s8 *)((u8 *)e + 0x100 + 0x74), *(s8 *)((u8 *)e + 0x100 + 0x75), *(s16 *)((u8 *)e + 0x100 + 0x4e));
             } else {
-                u32 *q = func_020427b8(0xc);
+                u32 *q = Mem_AllocHeap5Tail(0xc);
                 q[0] = (u32)o;
                 q[1] = (u32)((u8 *)e + 0x140);
                 q[2] = (u32)e;

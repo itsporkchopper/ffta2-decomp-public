@@ -5,7 +5,7 @@ extern s32 func_020984d8(s32 a);
 extern s32 func_020967dc(s32 a);
 extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern u32 func_0205d774(u32 a, u32 b);
-extern s32 func_02049d5c(void);
+extern s32 Rand_NextU16(void);
 extern void func_020c4200(u8 *s, s32 k, u32 n);
 extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
 s32 func_020c8fc0(u8 *self, s32 a, s32 b, u8 *c)
@@ -43,7 +43,7 @@ cd:
         s32 r;
         if (v == 0) return 0;
         q = v >> 2;
-        r = func_02049d5c() % q;
+        r = Rand_NextU16() % q;
         func_020c4200(self, b, 0);
         func_020c41a4(self, r, c, c + 1);
     }

@@ -10,7 +10,7 @@ typedef struct {
 } E;
 typedef struct { u8 pad[0xc]; void *fc; } G;
 extern E *func_02075578(G *g);
-extern void *func_020415a0(void *a, E *b);
+extern void *List_Append(void *a, E *b);
 void func_020766e8(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, G *h)
 {
     E *x = func_02075578(h);
@@ -25,5 +25,5 @@ void func_020766e8(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, G *h)
     x->b0 = (u16)d;
     x->b1 = (u16)e;
     x->b3 = (u16)g;
-    h->fc = func_020415a0(h->fc, x);
+    h->fc = List_Append(h->fc, x);
 }

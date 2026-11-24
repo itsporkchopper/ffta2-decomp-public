@@ -13,7 +13,7 @@ extern u8 data_ov010_02135780[];
 
 extern s32 func_02020014(void);
 extern void func_02020070(u32 a);
-extern u8 *func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern void func_ov010_02133f08(void *self, s32 *a, s32 *b);
@@ -25,7 +25,7 @@ extern void func_020a1b3c(s32 a);
 extern void func_020a0e74(s32 a);
 extern void func_020838e4(s32 a);
 extern void func_02026454(void);
-extern u32 func_0201db30(s32 a, void *b, s32 c, s32 d);
+extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
 extern void func_02083fd0(void);
 extern void func_020840a0(void);
 extern void func_ov000_01ffb4f0(void);
@@ -69,7 +69,7 @@ void func_ov010_0213400c(u8 *self)
 
     WAIT(func_02020014());
     func_02020070(0x40000);
-    Q = func_0201f134(6, 0x144, 3, 1);
+    Q = Mem_AllocFromHeap(6, 0x144, 3, 1);
     MI_CpuFill8(Q, 0, 0x144);
     func_0208a55c(1, 0, 0);
     func_ov010_02133f08(self, &s4, &s0);
@@ -97,12 +97,12 @@ void func_ov010_0213400c(u8 *self)
     func_020a0e74(9);
     func_020838e4(9);
     func_02026454();
-    W32(0) = func_0201db30(6, func_02083fd0, 0, 0xa9);
-    W32(4) = func_0201db30(6, func_020840a0, 0, 0xad);
-    W32(8) = func_0201db30(6, func_ov000_01ffb4f0, 0, 0xb0);
-    W32(0xc) = func_0201db30(6, func_020a082c, 0, 0xab);
-    W32(0x10) = func_0201db30(6, func_020a0820, 0, 0xa8);
-    W32(0x14) = func_0201db30(6, func_0208f96c, 0, 0xac);
+    W32(0) = Task_Create(6, func_02083fd0, 0, 0xa9);
+    W32(4) = Task_Create(6, func_020840a0, 0, 0xad);
+    W32(8) = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
+    W32(0xc) = Task_Create(6, func_020a082c, 0, 0xab);
+    W32(0x10) = Task_Create(6, func_020a0820, 0, 0xa8);
+    W32(0x14) = Task_Create(6, func_0208f96c, 0, 0xac);
     func_020a4768(&sp);
     sp.p = data_ov010_02135760;
     sp.c = 1;

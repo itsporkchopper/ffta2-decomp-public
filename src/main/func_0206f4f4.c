@@ -16,7 +16,7 @@ extern void func_02022e8c(s32 a);
 extern void func_020491e4(void *a, void *b);
 extern u8 data_0211c734[], data_0211c74c[], data_0211c768[], data_0211c77c[], data_0211c790[];
 extern void func_0206f2c4(void), func_0206f360(void), func_0206f388(void), func_0206f3f4(void), func_0206f474(void);
-extern void func_02042700(void), func_020427d8(void), func_020427b8(void);
+extern void func_02042700(void), Mem_AllocHeap5(void), Mem_AllocHeap5Tail(void);
 void func_0206f4f4(M *m)
 {
     struct { u8 st[12]; u8 buf[0x140]; } l;
@@ -38,7 +38,7 @@ void func_0206f4f4(M *m)
     func_02049168(l.st, data_0211c74c, func_0206f360, r4, 0xa9, 0x1000);
     func_02049168(l.st, data_0211c768, func_0206f388, r4, 0xa9, 0x1000);
     func_02049168(l.st, data_0211c77c, func_0206f3f4, r4, 0xa9, 0x1000);
-    func_0203c95c(r4, func_02042700, func_020427d8, func_020427b8);
+    func_0203c95c(r4, func_02042700, Mem_AllocHeap5, Mem_AllocHeap5Tail);
     func_0203da7c(r4 + 0x3dec, r4);
     func_02057918(r4 + 0x9db8, r4 + 0x3dec);
     for (;;) {

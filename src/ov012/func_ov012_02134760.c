@@ -3,16 +3,16 @@
 typedef struct { u8 pad[0x87]; u8 f87; u8 f88; u8 pad2[3]; s32 f8c; s32 f90; s32 f94; s32 b0 : 1; u32 f9c; u32 fa0; } O;
 typedef struct { s32 k; s32 v; u32 p; } M;
 
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
-extern u32 func_0201eac8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
+extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern s32 func_020b2800(u32, M *);
 extern void func_020b472c(u32, u32, u32, u32, u32);
 
 void func_ov012_02134760(O *o) {
-    u32 a = func_0201ead8();
-    u32 b = func_0201eae8();
+    u32 a = Pad_GetPressed();
+    u32 b = Pad_GetRepeat();
     M m;
     u32 p;
     u32 r1, r2, r3;
@@ -49,8 +49,8 @@ void func_ov012_02134760(O *o) {
         }
     }
     p = o->f9c;
-    r1 = func_0201ead8();
-    r2 = func_0201eae8();
-    r3 = func_0201eac8();
+    r1 = Pad_GetPressed();
+    r2 = Pad_GetRepeat();
+    r3 = Pad_GetHeld();
     func_020b472c(p, r1, r2, r3, func_020ca450());
 }

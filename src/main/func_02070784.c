@@ -8,7 +8,7 @@ typedef struct {
     u32 on : 1;
 } E;
 extern void func_020706b8(E *, s32, s16 *, s16 *);
-extern s32 func_0208a674(void *, s32);
+extern s32 BitArray_Test(void *, s32);
 extern s32 func_02070534(E *);
 extern s32 func_02070504(E *);
 extern s32 func_02048e20(s32);
@@ -51,7 +51,7 @@ body:
     if (*(u32 *)((u8 *)e + i * 0x2c) & 4) r |= 0x100;
     if (*(u32 *)((u8 *)e + i * 0x2c) & 8) r |= 0x200;
     if ((*(u32 *)((u8 *)e + i * 0x2c) & 4) && (*(u32 *)((u8 *)e + i * 0x2c) & 8)) r |= 0x1000;
-    if (func_0208a674((u8 *)p + 0x1c, 0x3b)) r |= 0x400;
+    if (BitArray_Test((u8 *)p + 0x1c, 0x3b)) r |= 0x400;
     if (p->on) r |= 0x20;
     fl = p->flags;
     if ((fl & 0x8000) || (fl & 0x20000) || (fl & 0x10000) || (fl & 0x1000) || (fl & 0x40)) r |= 0x40;
@@ -59,7 +59,7 @@ body:
         k = 0;
         goto c1;
 b1:
-        if (func_0208a674((u8 *)p + 0x1c, k)) {
+        if (BitArray_Test((u8 *)p + 0x1c, k)) {
             if (func_02048e20(k) || k == 0x35) r |= 0x40;
             else r |= 0x80;
             goto d1;
@@ -73,7 +73,7 @@ d1:;
         k = 0;
         goto c2;
 b2:
-        if (func_0208a674((u8 *)p + 0x10, k)) {
+        if (BitArray_Test((u8 *)p + 0x10, k)) {
             if (func_02048e20(k)) r |= 0x880;
             else r |= 0x40;
             goto d2;

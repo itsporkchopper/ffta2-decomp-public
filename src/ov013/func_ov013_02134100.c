@@ -40,7 +40,7 @@ extern void func_02057458(s32 a);
 extern s32 WH_GetSystemState(void);
 extern void func_ov013_02135cc0(void);
 extern void func_ov013_02132fdc(s32 a);
-extern s32 func_0201ead8(void);
+extern s32 Pad_GetPressed(void);
 extern s32 func_020ca450(void);
 extern s32 func_020e0cc0(s32 a);
 extern void func_020e0bfc(s32 a, s32 b);
@@ -114,7 +114,7 @@ c0:
             goto next;
         }
         if (data_ov013_0213d18d == 0) {
-            r8 = func_0201ead8();
+            r8 = Pad_GetPressed();
             if (func_020ca450() & 2) {
                 if (func_020e0cc0(1) == 3) r8 = 2;
             }

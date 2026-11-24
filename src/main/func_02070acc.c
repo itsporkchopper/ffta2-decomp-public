@@ -22,7 +22,7 @@ extern void func_020670a8(u32 a);
 extern s32 func_0206f204(u32 a, s32 probability);
 extern void func_0206706c(u32 a);
 extern void func_0205d62c(void *a, u32 b);
-extern void func_0208a6a4(void *p, s32 i, s32 v);
+extern void BitArray_Set(void *p, s32 i, s32 v);
 extern u32 func_020634ec(u32 o);
 extern s32 func_02063524(u32 o);
 extern void func_02063574(u32 o);
@@ -384,7 +384,7 @@ lok:
         r8->f28 |= 0x200;
     } else if (v58 != 0 && r5 == 0 && func_02047068(b->id) != 0) {
         v58 = 0;
-        func_0208a6a4(b->g + 0xb4 + 0xc400, 0xe, 1);
+        BitArray_Set(b->g + 0xb4 + 0xc400, 0xe, 1);
         r8->f0 |= 0x10;
     }
     if (r4 == 0xa8) r8->f28 |= 0x100;

@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; u32 used; void *self; u8 pad1[0x38 - 0x10]; u16 f38
 extern u8 *data_ov004_0213e0c0;
 extern Elem *func_ov004_02133704(u8 *a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern Node *func_020415d8(Node *l, void *k);
+extern Node *List_Prepend(Node *l, void *k);
 Elem *func_ov004_0213374c(u32 a, u32 b) {
     Elem *e = func_ov004_02133704(data_ov004_0213e0c0);
     if (e != 0) {
@@ -20,7 +20,7 @@ Elem *func_ov004_0213374c(u32 a, u32 b) {
         e->f3a = b;
         e->f38 = a;
         e->f48 = (u32)e->key;
-        *(Node **)(data_ov004_0213e0c0 + 0xa000 + 0x4d8) = func_020415d8(*(Node **)(data_ov004_0213e0c0 + 0xa000 + 0x4d8), e);
+        *(Node **)(data_ov004_0213e0c0 + 0xa000 + 0x4d8) = List_Prepend(*(Node **)(data_ov004_0213e0c0 + 0xa000 + 0x4d8), e);
     }
     return e;
 }

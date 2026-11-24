@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_0207261c(void *o, s32 v);
-extern s32 func_020415ec(s32 a, void *b);
-extern void func_0201f188(void *a);
+extern s32 List_Remove(s32 a, void *b);
+extern void Mem_Free(void *a);
 typedef struct { u8 pad[0x14]; s32 f14; } P;
 typedef struct { u8 pad[0x3c]; s32 f3c; s32 f40; s32 f44; } O;
 void func_02072690(P *p, O *o)
@@ -22,6 +22,6 @@ c2: if (v != 0) goto b2;
 b3: func_0207261c(o, v);
     v = o->f44;
 c3: if (v != 0) goto b3;
-    p->f14 = func_020415ec(p->f14, o);
-    func_0201f188(o);
+    p->f14 = List_Remove(p->f14, o);
+    Mem_Free(o);
 }

@@ -7,7 +7,7 @@ extern void func_02101f00(void *, s32);
 extern void func_0210221c(void *, s32, s32);
 extern void func_021025a8(void *, s32, s32);
 extern void func_020a21c8(s32, u32);
-extern void func_0208610c(s32);
+extern void Mem_FreeThunk(s32);
 extern void func_02101ea8(void *, s32);
 extern void func_02102954(void *, s32);
 extern void func_020a9250(void);
@@ -25,7 +25,7 @@ void func_020a968c(void)
         data_02130e10.f1c = -1;
     }
     if (data_02130e10.f18 != 0) {
-        func_0208610c(data_02130e10.f18);
+        Mem_FreeThunk(data_02130e10.f18);
         data_02130e10.f18 = 0;
     }
     func_02101ea8(data_02130dec, 1);

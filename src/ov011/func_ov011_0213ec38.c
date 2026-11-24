@@ -31,7 +31,7 @@ typedef struct {
 
 extern u32 func_0208abd0(void);
 extern u32 func_020bb9e0(u32, u32, u32 *, u32);
-extern void *func_0201f134(s32, s32, s32, s32);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 func_020b4e18(u32, s32);
 extern u8 func_020b5424(u32, s32);
@@ -45,7 +45,7 @@ static inline void *alloc(s32 sz) {
     if (a < 0) {
         a = -a;
     }
-    return func_0201f134(5, a, 2, ge);
+    return Mem_AllocFromHeap(5, a, 2, ge);
 }
 
 static inline BOOL chk(u32 r, s32 n, u32 m) {

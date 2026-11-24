@@ -111,9 +111,9 @@ extern void func_02111788(void);
 extern void func_020e0efc(u32, u32, u32);
 extern void func_020e0b90(u32);
 extern void func_ov011_021349ec(Obj *, void *);
-extern s32 func_0201ead8(void);
-extern s32 func_0201eae8(void);
-extern s32 func_0201eac8(void);
+extern s32 Pad_GetPressed(void);
+extern s32 Pad_GetRepeat(void);
+extern s32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern s32 func_020e0cc0(u32);
 extern s32 func_ov011_0213ac3c(void *, u32);
@@ -215,9 +215,9 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         func_ov011_021349ec(o, m);
         break;
     case 12: {
-        s32 a = func_0201ead8();
-        s32 b = func_0201eae8();
-        s32 c = func_0201eac8();
+        s32 a = Pad_GetPressed();
+        s32 b = Pad_GetRepeat();
+        s32 c = Pad_GetHeld();
         u32 d = func_020ca450();
         s32 e = -1;
         if (d & 2) {

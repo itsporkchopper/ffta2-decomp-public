@@ -39,10 +39,10 @@ extern s32 func_02048f74(s32, s32, s32, s32);
 extern s32 func_020475bc(s8, s8);
 extern s32 func_02062ab4(void *, void *, u16, s32, s32, s32, s32, void *);
 extern G *func_020672ec(void);
-extern void *func_020415ec(void *, void *);
+extern void *List_Remove(void *, void *);
 extern void func_02059be4(void *, void *, s32, s32, s32, s32, s32);
-extern void *func_020415a0(void *, void *);
-extern void func_0201f188(void *);
+extern void *List_Append(void *, void *);
+extern void Mem_Free(void *);
 
 void func_0205ae9c(S *self)
 {
@@ -60,12 +60,12 @@ body:
 cond:
     if (func_020672ec()->f3dd0 != 0) goto body;
     a->f4->fc4->f12 = 0;
-    a->f4->fc4 = func_020415ec(a->f4->fc4, a->f4->fc4);
+    a->f4->fc4 = List_Remove(a->f4->fc4, a->f4->fc4);
     q = a->f4->fc4;
     a->f4->fc4 = 0;
     func_02059be4(a->f0, a->f4, r6, r7, 0, 0, 0);
     if (q != 0) {
-        a->f4->fc4 = func_020415a0(a->f4->fc4, q);
+        a->f4->fc4 = List_Append(a->f4->fc4, q);
     }
-    func_0201f188(a);
+    Mem_Free(a);
 }

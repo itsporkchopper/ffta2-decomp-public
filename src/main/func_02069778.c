@@ -17,11 +17,11 @@ extern s32 func_020b5424(s32 a, s32 b);
 extern s32 func_02066f5c(s32 a);
 extern void func_02093240(void *p, s32 a, s32 b);
 extern void func_020607ec(u8 *p, s32 a);
-extern s32 func_0201eac8(void);
+extern s32 Pad_GetHeld(void);
 extern void func_0205e128(u8 *p, s32 a);
 extern void func_02090640(void);
 extern void func_02090550(s32 a);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 s32 func_02069778(void *self)
 {
     s32 a;
@@ -65,7 +65,7 @@ s32 func_02069778(void *self)
     ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(1);
     t = 1;
 w2:
-    if (func_0201eac8() & 2) {
+    if (Pad_GetHeld() & 2) {
         ((V *)*(u32 *)(func_020672ec() + 0xc000 + 0x90c))->f0c(t);
         goto w2;
     }
@@ -73,7 +73,7 @@ w2:
     func_0205e128(func_020672ec() + 0x1b8 + 0x9c00, 1);
     func_02090640();
     func_02090550(0);
-    if (c != 0) func_0201f188(c);
+    if (c != 0) Mem_Free(c);
     func_020a0798(st);
     *(u32 *)(func_020672ec() + 0xc000 + 0x930) = fl;
     func_0206d8f4((*(u32 *)(func_020672ec() + 0xc000 + 0x930) & 1) != 0);

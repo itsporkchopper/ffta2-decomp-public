@@ -1,10 +1,10 @@
 #include "types.h"
 typedef struct { u8 pad0[0xc]; s32 kind; u8 pad1[0x290 - 0x10]; s32 f290; } Obj;
-extern Obj *func_02053150(s32 id);
+extern Obj *Obj_FindById(s32 id);
 
 s32 func_02053fdc(s32 id, s32 v)
 {
-    Obj *o = func_02053150(id);
+    Obj *o = Obj_FindById(id);
     s32 r;
     r = 0;
     if (o != 0) {

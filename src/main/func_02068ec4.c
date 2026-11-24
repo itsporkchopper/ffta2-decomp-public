@@ -5,7 +5,7 @@ extern void func_01ff9218(void *, const char *, ...);
 extern u8 *func_020672ec(void);
 extern H *func_0205d828(u8 *a, s32 b);
 extern void func_020925ec(void);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 s32 func_02068ec4(void *self)
 {
     s32 x;
@@ -15,7 +15,7 @@ s32 func_02068ec4(void *self)
     if (h != 0) {
         if (h->f0c0 == 0) return 2;
         func_020925ec();
-        func_0201f188(h->f0c0);
+        Mem_Free(h->f0c0);
         h->f0c0 = 0;
     }
     return 2;

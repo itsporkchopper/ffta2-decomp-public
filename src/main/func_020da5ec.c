@@ -6,7 +6,7 @@ extern s32 func_0201fa04(void);
 extern void OS_SPrintf(char *, const char *, s32);
 extern s32 func_0201fe38(char *);
 extern s32 func_0201fea0(void);
-extern s32 func_020427d8(void);
+extern s32 Mem_AllocHeap5(void);
 extern void func_0201ff60(s32, s32, s32);
 extern s32 func_02020000(s32);
 extern void func_0201ffe8(s32);
@@ -26,7 +26,7 @@ w1:
     OS_SPrintf(buf, data_0211dec4, a);
     h = func_0201fe38(buf);
     n = func_0201fea0();
-    m = func_020427d8();
+    m = Mem_AllocHeap5();
     func_0201ff60(h, m, n);
 w2:
     if (func_02020000(h) == 0) {

@@ -69,8 +69,8 @@ extern void func_ov007_0213dda4(void *p);
 extern void func_020e0b90(u32 a);
 extern void *func_ov007_02136288(void *p);
 extern void func_020b2658(A *a);
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern u32 func_020e0cc0(u32 a);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
@@ -214,8 +214,8 @@ u32 func_ov007_021383fc(A *a, u32 *m)
         }
         break;
     case 12:
-        r4 = func_0201ead8();
-        r5 = func_0201eae8();
+        r4 = Pad_GetPressed();
+        r5 = Pad_GetRepeat();
         r7 = func_020ca450();
         r6 = 0;
         if (a->b0 != 0) {

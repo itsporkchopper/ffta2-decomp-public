@@ -22,8 +22,8 @@ extern u16 data_0212615e;
 
 extern void MI_CpuFill8(u8 *p, u32 v, u32 n);
 extern void func_0201ee78(u32 n);
-extern void func_0201db30(u32 a, u32 b, u32 c, u32 d);
-extern void func_0201dcc4(u32 a);
+extern void Task_Create(u32 a, u32 b, u32 c, u32 d);
+extern void Task_KillById(u32 a);
 
 void func_0201f1f4(O *self)
 {
@@ -51,7 +51,7 @@ void func_0201f1f4(O *self)
             func_0201ee78(0);
         }
         t = &data_021260d8[data_02126160];
-        func_0201db30(0, t->a, t->b, 0x80);
+        Task_Create(0, t->a, t->b, 0x80);
         data_0212615e = 0xffff;
         self->state = 3;
         return;
@@ -63,7 +63,7 @@ void func_0201f1f4(O *self)
             return;
         }
         *(vu32 *)0x04000540 = 1;
-        func_0201dcc4(0x80);
+        Task_KillById(0x80);
         data_0212615e = data_0212615e & 0x7fff;
         data_0212618c->h4 = data_0212615e;
         self->state = 1;

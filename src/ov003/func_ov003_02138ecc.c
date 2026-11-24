@@ -12,7 +12,7 @@ extern void sprintf(void *buf, const char *fmt, s32 a);
 extern H *func_0201fe48(void *buf, s32 a);
 extern s32 func_02020000(H *h);
 extern void func_0201ffe8(H *h);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -58,7 +58,7 @@ xtest:
         y++;
 ytest:
         if (y < im->h) goto ybody;
-        func_0201f188(im);
+        Mem_Free(im);
     }
     start++;
 test:

@@ -31,7 +31,7 @@ typedef struct {
 } ListA;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern u32 func_020850f8(u16, s32, s32);
+extern u32 Msg_GetString(u16, s32, s32);
 extern s32 func_020e0ea0(void);
 extern s32 func_0208ac10(void);
 extern void *func_02055ab0(void *, void *);
@@ -56,50 +56,50 @@ void func_ov011_0213e178(u8 *self) {
     switch (func_0208ac10()) {
     case 0:
     case 4:
-        b->w[0] = func_020850f8(0x237e, 0, 0);
+        b->w[0] = Msg_GetString(0x237e, 0, 0);
         b->h[0] = 3;
-        b->w[1] = func_020850f8(0x237f, 0, 0);
+        b->w[1] = Msg_GetString(0x237f, 0, 0);
         b->h[1] = 5;
-        b->w[2] = func_020850f8(0x2380, 0, 0);
+        b->w[2] = Msg_GetString(0x2380, 0, 0);
         b->h[2] = 6;
-        b->w[3] = func_020850f8(0x2381, 0, 0);
+        b->w[3] = Msg_GetString(0x2381, 0, 0);
         b->h[3] = 7;
         n = 4;
         if (func_0208ac10() == 0) {
-            b->w[4] = func_020850f8(0x2382, 0, 0);
+            b->w[4] = Msg_GetString(0x2382, 0, 0);
             b->h[4] = 8;
             n = 5;
         }
         func_ov011_0213d3ec(self);
         break;
     case 1:
-        b->w[0] = func_020850f8(0x23b5, 0, 0);
+        b->w[0] = Msg_GetString(0x23b5, 0, 0);
         b->h[0] = 10;
-        b->w[1] = func_020850f8(0x237c, 0, 0);
+        b->w[1] = Msg_GetString(0x237c, 0, 0);
         b->h[1] = 2;
-        b->w[2] = func_020850f8(0x237d, 0, 0);
+        b->w[2] = Msg_GetString(0x237d, 0, 0);
         b->h[2] = 4;
-        b->w[3] = func_020850f8(0x23b6, 0, 0);
+        b->w[3] = Msg_GetString(0x23b6, 0, 0);
         b->h[3] = 11;
         n = 4;
         break;
     case 2:
-        b->w[0] = func_020850f8(0x2382, 0, 0);
+        b->w[0] = Msg_GetString(0x2382, 0, 0);
         b->h[0] = 12;
-        b->w[1] = func_020850f8(0x237c, 0, 0);
+        b->w[1] = Msg_GetString(0x237c, 0, 0);
         b->h[1] = 2;
-        b->w[2] = func_020850f8(0x237d, 0, 0);
+        b->w[2] = Msg_GetString(0x237d, 0, 0);
         b->h[2] = 4;
-        b->w[3] = func_020850f8(0x23b6, 0, 0);
+        b->w[3] = Msg_GetString(0x23b6, 0, 0);
         b->h[3] = 11;
         n = 4;
         break;
     case 3:
-        b->w[0] = func_020850f8(0x237c, 0, 0);
+        b->w[0] = Msg_GetString(0x237c, 0, 0);
         b->h[0] = 2;
-        b->w[1] = func_020850f8(0x237d, 0, 0);
+        b->w[1] = Msg_GetString(0x237d, 0, 0);
         b->h[1] = 4;
-        b->w[2] = func_020850f8(0x2383, 0, 0);
+        b->w[2] = Msg_GetString(0x2383, 0, 0);
         b->h[2] = 9;
         n = 3;
         break;

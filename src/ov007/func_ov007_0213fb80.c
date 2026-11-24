@@ -2,9 +2,9 @@
 
 typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; } Fl;
 
-extern u16 func_0201ead8(void);
-extern u16 func_0201eae8(void);
-extern u32 func_0201eac8(void);
+extern u16 Pad_GetPressed(void);
+extern u16 Pad_GetRepeat(void);
+extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern u32 func_020e0cc0(u32 a);
 extern BOOL Touch_GetPos(u8 *a, u8 *b);
@@ -25,9 +25,9 @@ void func_ov007_0213fb80(u8 *p)
     u8 b9;
     u8 b8;
 
-    k4 = func_0201ead8();
-    k5 = func_0201eae8();
-    v = func_0201eac8();
+    k4 = Pad_GetPressed();
+    k5 = Pad_GetRepeat();
+    v = Pad_GetHeld();
     t = func_020ca450();
     q = *(u8 **)(p + 0x720);
 

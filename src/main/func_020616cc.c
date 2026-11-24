@@ -42,7 +42,7 @@ extern s32 func_0206dd80(void);
 extern void func_02082ac4();
 extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
 extern void func_0206d8f4(s32 a);
-extern s32 func_0201ead8(void);
+extern s32 Pad_GetPressed(void);
 extern s32 func_02061600(s32 a);
 extern void func_020e0bc8(s32 a);
 extern void func_0209050c(u8 *x, u8 *y);
@@ -119,7 +119,7 @@ c2:
         r5 = t34;
         r5 &= 0xffff;
         for (;;) {
-            r4 = func_02061600(func_0201ead8());
+            r4 = func_02061600(Pad_GetPressed());
             if (r4 & 2) {
                 r6 = 0;
                 func_020a2ae8(4);

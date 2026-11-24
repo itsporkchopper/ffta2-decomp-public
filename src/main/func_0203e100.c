@@ -1,12 +1,12 @@
 #include "types.h"
 
 extern u32 func_0203dbc4(void *e, s32 i, u16 *a, u16 *b);
-extern u8 *func_02041624(void *l, u32 k);
+extern u8 *List_FindByKey(void *l, u32 k);
 extern void func_0203d78c(void *c, u32 v);
 extern void func_0203cac4(void *p);
-extern void *func_020415ec(void *l, void *n);
+extern void *List_Remove(void *l, void *n);
 extern void func_0201ffe8(void *p);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern void func_0203d9dc(void *g, u32 v);
 extern void func_0203da18(void *g, u32 v);
@@ -75,19 +75,19 @@ ob:
     } else {
         key = (idx | ((y << 8) | ((i & 3) << 4))) | (x << 16);
     }
-    *(u32 *)((u8 *)e + i * 16 + idx * 4 + 0x10) = (u32)func_02041624(g->fa0->f3dc0, key);
+    *(u32 *)((u8 *)e + i * 16 + idx * 4 + 0x10) = (u32)List_FindByKey(g->fa0->f3dc0, key);
     v = *(u32 *)((u8 *)e + i * 16 + idx * 4 + 0x10);
     if (v != 0) goto rel;
-    r = (R *)func_02041624(g->fa0->f3dd0, x);
+    r = (R *)List_FindByKey(g->fa0->f3dd0, x);
     if (r == 0) goto onext;
     r->f8 = r->f8 - 1;
     if (r->f8 > 0) goto more;
     func_0203cac4(r->f18);
-    g->fa0->f3dd0 = func_020415ec(g->fa0->f3dd0, r);
+    g->fa0->f3dd0 = List_Remove(g->fa0->f3dd0, r);
     if (r->f14 != 0) {
         func_0201ffe8(r->f14);
     }
-    func_0201f188(r);
+    Mem_Free(r);
     goto onext;
 more:
     m = 0;
@@ -98,7 +98,7 @@ mb:
         r->f5c = r->f5c - 1;
         goto onext;
     }
-    p = func_02041624(r->f60, x);
+    p = List_FindByKey(r->f60, x);
     if (p != 0) {
         func_0203d78c(g->fa0, (u32)p);
     }

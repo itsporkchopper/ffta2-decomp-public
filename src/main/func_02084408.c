@@ -4,7 +4,7 @@ extern G data_0212e4b0;
 extern volatile s32 data_0211c9a8;
 extern u8 data_0211c9ec[];
 extern u8 data_0211ca0c[];
-extern void *func_02086094();
+extern void *Mem_AllocSigned();
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_020842f0(void);
@@ -14,14 +14,14 @@ extern u32 func_0201fea0(void);
 extern void *func_02084244();
 extern void func_0201ffa4();
 extern void func_0201ffe8();
-extern void func_0208610c();
+extern void Mem_FreeThunk();
 void func_02084408(void)
 {
     u32 h, sz;
     u8 *p;
     void *t;
     u32 c;
-    data_0212e4b0.f20 = func_02086094(9, 0x2400);
+    data_0212e4b0.f20 = Mem_AllocSigned(9, 0x2400);
     MI_CpuFill8(data_0212e4b0.f20, 0, 0x2400);
     data_0212e4b0.f2 = 0;
     data_0212e4b0.f10 = 0;
@@ -43,7 +43,7 @@ void func_02084408(void)
     func_0201ffe8(h);
     h = func_0201fe38(data_0211ca0c);
     sz = func_0201fea0();
-    p = func_02086094(5, sz);
+    p = Mem_AllocSigned(5, sz);
     func_0201ffa4(h, p, sz);
     func_0201ffe8(h);
     c = p[0];
@@ -52,5 +52,5 @@ void func_02084408(void)
     data_0212e4b0.f14 = func_02084244(data_0212e4b0.n << 5);
     MI_CpuCopy8(p + 1, data_0212e4b0.f18, data_0212e4b0.n << 5);
     MI_CpuCopy8(p + 1, data_0212e4b0.f14, data_0212e4b0.n << 5);
-    func_0208610c(p);
+    Mem_FreeThunk(p);
 }

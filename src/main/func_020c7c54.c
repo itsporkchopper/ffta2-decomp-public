@@ -2,7 +2,7 @@
 extern s32 func_020c3d00(void *o, u32 a, u32 b);
 extern u32 func_020c3ce4(void *o, s32 i);
 extern u32 func_020b5424(u32 id, u32 k);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 extern s32 func_020475bc(s32 a, s32 b);
 s32 func_020c7c54(u32 *o)
 {
@@ -11,7 +11,7 @@ s32 func_020c7c54(u32 *o)
     u32 c;
     u32 ax, ay, bx, by;
     n = func_020c3d00(o, 2, 0);
-    if (n == 0) return func_0201eb88(0) & 3;
+    if (n == 0) return Rand_NextU32(0) & 3;
     i = 0;
     goto cd;
 b:
@@ -26,5 +26,5 @@ nx:
     i++;
 cd:
     if (i < n) goto b;
-    return func_0201eb88(0) & 3;
+    return Rand_NextU32(0) & 3;
 }

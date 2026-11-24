@@ -3,12 +3,12 @@ typedef struct Obj Obj;
 typedef struct { Obj *head; u16 n; } List;
 typedef struct { u32 f0; List *list; Obj *cur; } G;
 extern G data_021299e8;
-extern Obj *func_02053150(s32 id);
+extern Obj *Obj_FindById(s32 id);
 
 struct Obj { u8 pad0[0xc]; s32 type; u8 pad[0x288 - 0x10]; s32 f288; };
 s32 func_02053574(s32 id)
 {
-    Obj *o = func_02053150(id);
+    Obj *o = Obj_FindById(id);
     if (o != 0) {
         switch (o->type) {
         case 0: return o->f288;

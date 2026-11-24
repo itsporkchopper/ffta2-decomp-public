@@ -4,7 +4,7 @@ extern u32 func_0207b980(void *);
 extern u32 func_0207b990(void *, u32);
 extern u32 func_0207b998(void *);
 extern u32 func_0207b9a0(void *, u32);
-extern void func_02047564(u32, u8 *, u8 *);
+extern void Dir_GetDelta(u32, u8 *, u8 *);
 extern s32 func_0207a558(void *, s32, s32 *, s32, s32, s32);
 extern s32 func_0207a644(s32 *, s32, s32, s32);
 extern s32 func_0207a228(void *, void *, s32, s32, s32);
@@ -42,7 +42,7 @@ b1:
     q = func_0207b9a0(p, q);
 c1:
     if (n < 12 && q != 0) goto b1;
-    func_02047564(p[0x34], &pr[1], &pr[0]);
+    Dir_GetDelta(p[0x34], &pr[1], &pr[0]);
     m = 0;
     i = 0;
     goto c2;

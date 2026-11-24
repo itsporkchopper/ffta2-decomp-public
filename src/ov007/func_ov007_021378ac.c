@@ -34,9 +34,9 @@ extern void func_020b2574(O *o, void *p);
 extern void func_020b25c8(O *o);
 extern void func_020ca9bc(void *p);
 extern void func_020b2658(O *o);
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
-extern u32 func_0201eac8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
+extern u32 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern void func_020b472c(void *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 func_020b2800(void *p);
@@ -124,9 +124,9 @@ u32 func_ov007_021378ac(O *o, u32 *m)
     case 12:
         if (!o->b5) {
             u8 *t = o->f1d8;
-            u32 a = func_0201ead8();
-            u32 b = func_0201eae8();
-            u32 c = func_0201eac8();
+            u32 a = Pad_GetPressed();
+            u32 b = Pad_GetRepeat();
+            u32 c = Pad_GetHeld();
             func_020b472c(t, a, b, c, func_020ca450());
         }
         break;

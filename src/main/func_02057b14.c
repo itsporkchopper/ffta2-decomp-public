@@ -5,7 +5,7 @@ extern u32 func_020490e8(const void *a, u32 *b, u32 c, s32 d);
 extern void func_02057a5c(u32 a, u32 *b);
 extern void func_02057ad8(A *o, u32 a, u32 b, u32 c);
 extern void func_02057a78(u32 a, u32 b, u32 c);
-extern void func_0201f188(u32 a);
+extern void Mem_Free(u32 a);
 void func_02057b14(A *o, u32 b, u32 c, s32 d)
 {
     u32 s4, s0;
@@ -15,5 +15,5 @@ void func_02057b14(A *o, u32 b, u32 c, s32 d)
         func_02057ad8(o, r, s0, c);
     }
     func_02057a78(r, o->f[1], b);
-    func_0201f188(r);
+    Mem_Free(r);
 }

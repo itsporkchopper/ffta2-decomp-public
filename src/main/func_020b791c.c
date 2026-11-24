@@ -4,7 +4,7 @@ extern u32 func_020b4e18(void *w, s32 k);
 extern void *func_020b8dcc(s32 k);
 extern void *func_020f011c(void *p);
 extern u32 func_020f0078(void *p, s32 k);
-extern u32 func_0201eb88(s32 k);
+extern u32 Rand_NextU32(s32 k);
 
 static inline BOOL c1(void *w)
 {
@@ -41,5 +41,5 @@ body:
     k++;
 cond:
     if (k < 4) goto body;
-    return buf[func_0201eb88(0) & 3];
+    return buf[Rand_NextU32(0) & 3];
 }

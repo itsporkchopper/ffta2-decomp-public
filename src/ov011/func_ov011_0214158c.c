@@ -122,8 +122,8 @@ extern s32 func_ov011_0213d340(G *);
 extern void func_ov011_0213ead8(G *);
 extern void func_ov011_0213f154(G *);
 extern void func_ov011_0213f190(void);
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern s32 func_020a0788(void);
 extern s32 func_ov011_02141574(void);
@@ -146,7 +146,7 @@ extern void func_ov011_02142b58(Sub *, s32);
 extern s32 func_02024ccc(void);
 extern s32 func_ov011_02142aec(void);
 extern s32 func_ov011_02142c84(void);
-extern s32 func_0201db30(s32, void *, s32, s32);
+extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_ov011_02141014(void);
 extern void func_ov011_02140fc4(void);
 extern void func_02024cf0(s32, s32, void *, G *);
@@ -453,8 +453,8 @@ void func_ov011_0214158c(Task *task) {
         task->st = 0x35;
         return;
     case 53:
-        a = func_0201ead8();
-        b = func_0201eae8() & 0x300;
+        a = Pad_GetPressed();
+        b = Pad_GetRepeat() & 0x300;
         c = func_020ca450();
         if (func_020a0788() != 5) {
             func_020a0798(5);
@@ -613,7 +613,7 @@ void func_ov011_0214158c(Task *task) {
         if (func_02024ccc() == 0) return;
         if (func_ov011_02142aec() == 0) return;
         if (func_ov011_02142c84() == 0) return;
-        g->f61c = func_0201db30(5, func_ov011_02141014, 0, 0xa9);
+        g->f61c = Task_Create(5, func_ov011_02141014, 0, 0xa9);
         func_02024cf0(g->p6c->b6e, g->p6c->b6f, func_ov011_02140fc4, g);
         func_020a2b54(4);
         task->st = 0x2a;

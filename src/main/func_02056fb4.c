@@ -30,7 +30,7 @@ extern u8 *func_020fa2ac(u32 a, s32 b);
 extern u32 FX_ModS32(u32 a, u32 b);
 extern void func_02056830(u8 *o, s32 a, s32 b, u8 *c);
 extern void func_0205691c(u8 *o, s32 a, s32 b, u8 *c, u32 d);
-extern void func_02085864(u8 *o, L *l);
+extern void DList_Append(u8 *o, L *l);
 u32 func_02056fb4(A *a)
 {
     u32 *vals;
@@ -125,7 +125,7 @@ cond:
 end:
     func_02056830(o, a->w0, a->w1, data_02129a28);
     func_0205691c(o, a->w0, a->w1, data_02129a28, a->f20);
-    func_02085864(o, data_021299e8.list);
+    DList_Append(o, data_021299e8.list);
     data_021299e8.list->id++;
     return *(u32 *)(o + 8);
 }

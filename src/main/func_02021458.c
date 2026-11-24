@@ -5,7 +5,7 @@ typedef struct N {
     struct N *next;
 } N;
 
-extern void func_020858ac(N *, N *);
+extern void DList_Remove(N *, N *);
 extern void func_02030454(N *);
 
 void func_02021458(N *head)
@@ -16,7 +16,7 @@ void func_02021458(N *head)
     goto cond;
 body:
     next = p->next;
-    func_020858ac(p, head);
+    DList_Remove(p, head);
     func_02030454(p);
     p = next;
 cond:

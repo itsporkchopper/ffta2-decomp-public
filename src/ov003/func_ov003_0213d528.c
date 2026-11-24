@@ -84,9 +84,9 @@ extern void func_020cab04(Self *, s32);
 extern void func_ov003_02139e78(Self *, s32, s32);
 extern void func_ov003_0213b58c(Self *);
 extern s32 func_ov003_021388c0(void);
-extern u16 func_0201ead8(void);
-extern u16 func_0201eac8(void);
-extern u16 func_0201eae8(void);
+extern u16 Pad_GetPressed(void);
+extern u16 Pad_GetHeld(void);
+extern u16 Pad_GetRepeat(void);
 extern u16 func_020ca450(void);
 extern s32 func_ov003_0213d348(void);
 extern s32 func_ov003_02136568(void);
@@ -229,9 +229,9 @@ c2:
             keys2 = 0;
             k = 0;
         } else {
-            fl = func_0201ead8();
-            keys = func_0201eac8();
-            keys2 = func_0201eae8();
+            fl = Pad_GetPressed();
+            keys = Pad_GetHeld();
+            keys2 = Pad_GetRepeat();
             k = func_020ca450();
         }
         if (keys == 0 && k != 0) {

@@ -13,7 +13,7 @@ extern u8 *func_020cb738(u32 a);
 extern P *func_020cb6c4(u32 a);
 extern void func_ov003_0213add0(s32 a, s32 b, u32 c);
 extern s32 func_020e8b6c(void);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 extern void func_020e8948(s32 a, u32 b);
 extern u32 func_020e89b4(u32 a);
 extern s32 func_020e8a70(u32 a);
@@ -103,7 +103,7 @@ sbody:
     }
     if (r7 > 99) r7 = 99;
     if (r7 != 0) {
-        if (func_0201eb88(0) % 100 <= (u32)r7) {
+        if (Rand_NextU32(0) % 100 <= (u32)r7) {
             sel = r9;
             goto sdone;
         }

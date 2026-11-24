@@ -14,21 +14,21 @@ typedef struct {
     u32 nb;
 } Ctx;
 extern Ctx *data_027e1070;
-extern void func_0208610c(void *);
+extern void Mem_FreeThunk(void *);
 extern void func_02041884(void);
 
 void func_ov000_01ffb324(void) {
     if (data_027e1070 != NULL) {
         if (data_027e1070->f0 != 0) {
-            func_0208610c((void *)data_027e1070->f0);
+            Mem_FreeThunk((void *)data_027e1070->f0);
         }
         if (data_027e1070->a != NULL) {
-            func_0208610c(data_027e1070->a);
+            Mem_FreeThunk(data_027e1070->a);
         }
         if (data_027e1070->b != NULL) {
-            func_0208610c(data_027e1070->b);
+            Mem_FreeThunk(data_027e1070->b);
         }
-        func_0208610c(data_027e1070);
+        Mem_FreeThunk(data_027e1070);
     }
     func_02041884();
 }

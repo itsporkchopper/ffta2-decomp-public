@@ -4,8 +4,8 @@ typedef struct N { u32 f0; struct N *next; u32 a; u32 sz; } N;
 typedef struct L { N *head; } L;
 
 extern void func_020861ac(void *p, N *n);
-extern void func_020858ac(N *n, L *l);
-extern void func_02085864(N *n, L *l);
+extern void DList_Remove(N *n, L *l);
+extern void DList_Append(N *n, L *l);
 
 #pragma opt_lifetimes off
 void func_0208632c(N *n, L *l, void *p)
@@ -41,7 +41,7 @@ f2:
         if (m == 0) return;
         m->a = c->a;
         m->sz = m->sz + c->sz;
-        func_020858ac(c, l);
+        DList_Remove(c, l);
         func_020861ac(p, c);
         return;
     }
@@ -61,5 +61,5 @@ f3:
         func_020861ac(p, n);
         return;
     }
-    func_02085864(n, l);
+    DList_Append(n, l);
 }

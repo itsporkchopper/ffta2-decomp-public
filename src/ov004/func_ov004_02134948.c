@@ -12,7 +12,7 @@ extern u8 data_021318e4[];
 
 extern void func_01ff9218(u8 *self, const char *fmt, s32 *e, s32 *op, ...);
 extern s32 func_020cceb0(u8 *self, s32 id);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 extern s32 func_020e8b6c(void);
 extern u32 func_020d0c50(u32 a);
 extern s32 func_020e88e8(s32 a);
@@ -96,12 +96,12 @@ d01:
             r4 = a1;
             r6 = func_ov004_02134750();
             SLOT(r6) = 4;
-            r8 = func_0201eb88(0) % 100;
+            r8 = Rand_NextU32(0) % 100;
             if ((u32)r8 < *(u32 *)(Q + 0x974)) {
                 if (func_ov004_02134554(r6, r5)) SLOT(r6) = r5;
             }
             if (SLOT(r6) == 4) {
-                if (func_0201eb88(0) % 100 < r4) {
+                if (Rand_NextU32(0) % 100 < r4) {
                     r4 = func_ov004_021345e0(r6, r5 + 1);
                     if (r4 == 4) r4 = func_ov004_02134714(r6, r5 - 1);
                 } else {

@@ -14,7 +14,7 @@ extern u32 func_020a5bb4(void *o);
 extern void func_0201ffe8(void *p);
 extern void *func_0201fce4(void *a, void *b, s32 c, s32 d);
 extern u32 func_0201fea0(void);
-extern s32 func_02086094(s32 a, s32 b);
+extern s32 Mem_AllocSigned(s32 a, s32 b);
 extern void func_0201ff60(void *a, s32 b, s32 c);
 static inline s32 f80(void *o) { return (func_020b4e18(o, 8) & 0x80) != 0; }
 static inline s32 f1(void *o) { return (func_020b4e18(o, 8) & 1) != 0; }
@@ -58,7 +58,7 @@ s32 func_020a5524(void *o, void **hp, s32 *szp, s32 a3)
     *hp = func_0201fce4(*(void **)(data_02130174 + 8), data_0211d30c, r4, 1);
     *szp = func_0201fea0();
     if (a3 == 0) {
-        a3 = func_02086094(5, *szp);
+        a3 = Mem_AllocSigned(5, *szp);
     }
     func_0201ff60(*hp, a3, *szp);
     return a3;

@@ -4,7 +4,7 @@ extern void func_020210b4(s32);
 extern void func_020a0e74(s32);
 extern void func_020838e4(s32);
 extern void func_020cad6c(s32, s32);
-extern void func_02084af8(s32, s32, s32);
+extern void Msg_LoadGroup(s32, s32, s32);
 extern void func_02088410(s32);
 extern s32 func_020885bc(void);
 extern void func_02026454(void);
@@ -48,7 +48,7 @@ void func_ov012_02132fc0(u32 *self) {
         func_020a0e74(7);
         func_020838e4(7);
         func_020cad6c(0x2c, -1);
-        func_02084af8(8, 0x30, 1);
+        Msg_LoadGroup(8, 0x30, 1);
         func_02088410(7);
         self[2] = 4;
         break;

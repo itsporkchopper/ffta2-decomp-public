@@ -7,7 +7,7 @@ typedef struct {
     s32 f8; u32 fc; A *f10; R *f14; R *f18;
 } X;
 typedef struct { u8 pad[0x3dc4]; void *f3dc4; } C;
-extern R *func_02041624(void *l, u32 k);
+extern R *List_FindByKey(void *l, u32 k);
 void func_0203cc04(X *o, C *c, u32 k)
 {
     T *e;
@@ -19,7 +19,7 @@ void func_0203cc04(X *o, C *c, u32 k)
     goto cond;
 body:
     if (e->b0 == 1) {
-        R *r = func_02041624(c->f3dc4, e->b7 | (k << 16));
+        R *r = List_FindByKey(c->f3dc4, e->b7 | (k << 16));
         if (r != 0) r->f8++;
     }
     e++;

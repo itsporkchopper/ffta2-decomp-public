@@ -6,14 +6,14 @@ extern void func_0206e018(s32 a, u8 *b, u8 *c);
 extern s32 func_0205ea6c(s32 a, s32 b);
 extern s32 func_02046b68(void *buf, s32 o, s32 x, s32 y, s32 fl);
 extern s32 func_02045f50(void *buf, s32 o, s32 v, s32 w, s32 one, u8 x, u8 y, s8 h, s8 k);
-extern void *func_020427d8(s32 n);
+extern void *Mem_AllocHeap5(s32 n);
 extern void *func_0205d784(void *a, u32 b, u32 c);
 extern s32 func_0205d820(void *a);
 extern s32 func_020b4e18(s32 a, s32 b);
 extern s32 func_02045c74(s32 o, u32 w, s32 v);
 extern s32 func_02072774(s32 *a, s32 n, s32 v);
 extern s32 func_02071c1c(void *g, u32 w, s32 o, s32 t);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 typedef struct { u32 pad : 1; u32 b1 : 1; } Fl;
 typedef struct { u8 pad[0x20]; Fl f20; } Inf;
 static inline s32 chk(s32 v)
@@ -40,7 +40,7 @@ s32 func_02072804(s32 *out, u8 *g, s32 obj, void *cmp, u32 *wp, s8 h, s8 k, s32 
         n = func_02045f50(0, obj, v24, (u16)*wp, 1, x, y, h, k);
     }
     if (n == 0) return 0;
-    buf = func_020427d8(n * 2);
+    buf = Mem_AllocHeap5(n * 2);
     if (fl != 0) {
         func_02046b68(buf, obj, x, y, fl);
     } else {
@@ -65,6 +65,6 @@ next:
     i++;
 cond:
     if (i < n) goto body;
-    func_0201f188(buf);
+    Mem_Free(buf);
     return cnt;
 }

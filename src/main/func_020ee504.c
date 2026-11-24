@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x6ac]; s32 f6ac; s32 f6b0, f6b4; N *f6b8; s32 f6bc[8]; 
 
 extern void func_020ee5f0(S *s, s32 x);
 extern void func_020a18a4(s32 a, void *b);
-extern void func_0201f188(s32 a);
+extern void Mem_Free(s32 a);
 
 void func_020ee504(S *s)
 {
@@ -30,7 +30,7 @@ c2:
     i = 0;
     goto c3;
 b3:
-    func_0201f188(s->f6bc[i]);
+    Mem_Free(s->f6bc[i]);
     i++;
 c3:
     if (i < 8) goto b3;

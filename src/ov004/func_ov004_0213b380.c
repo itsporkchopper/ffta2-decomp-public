@@ -41,9 +41,9 @@ extern void func_ov004_0213b090(void);
 extern void func_020b25c8(Obj *);
 extern void func_020ca9bc(void *);
 extern void func_020caa18(void *);
-extern s32 func_0201ead8(void);
-extern s32 func_0201eae8(void);
-extern s32 func_0201eac8(void);
+extern s32 Pad_GetPressed(void);
+extern s32 Pad_GetRepeat(void);
+extern s32 Pad_GetHeld(void);
 extern s32 func_020ca450(void);
 extern void func_020b472c(void *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(Obj *, s32);
@@ -96,9 +96,9 @@ L12: {
         s32 a, b, cc;
         *(u8 *)((u8 *)gAuction.ctx + 0xd63) = 0;
         p = o->f7c;
-        a = func_0201ead8();
-        b = func_0201eae8();
-        cc = func_0201eac8();
+        a = Pad_GetPressed();
+        b = Pad_GetRepeat();
+        cc = Pad_GetHeld();
         func_020b472c(p, a, b, cc, func_020ca450());
         goto Lend;
     }

@@ -46,9 +46,9 @@ typedef struct {
     E e[1];
 } O;
 extern s32 _s32_div_f(s32 a, s32 b);
-extern E *func_020415ec(E *list, E *e);
-extern E *func_020415d8(E *list, E *e);
-extern s32 func_020416a4(E *list);
+extern E *List_Remove(E *list, E *e);
+extern E *List_Prepend(E *list, E *e);
+extern s32 List_Count(E *list);
 extern E *func_020d7368(O *o);
 extern void *func_ov000_01ffcf68(void);
 
@@ -84,7 +84,7 @@ b1:
         p->f3e = life;
         if (p->f3e == 0) {
             p->fc = 0;
-            q->f150 = func_020415ec(q->f150, p);
+            q->f150 = List_Remove(q->f150, p);
         }
         goto n0;
     }
@@ -103,14 +103,14 @@ c0:
     p->next = 0;
     p->f4 = 0;
     p->h44 = o->h18;
-    p->h40 = -(func_020416a4(q->f150) + 1);
+    p->h40 = -(List_Count(q->f150) + 1);
     p->f4c = o->f10->f68;
     life = p->f3e - dec;
     if (life < 0) {
         life = 0;
     }
     p->f3e = life;
-    q->f150 = func_020415d8(q->f150, p);
+    q->f150 = List_Prepend(q->f150, p);
     p = q->f150;
     goto c2;
 b2:

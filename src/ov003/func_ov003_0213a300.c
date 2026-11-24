@@ -28,7 +28,7 @@ extern u32 func_ov003_0213a170(u32 *a, s32 b, s32 c);
 extern u32 func_ov003_0213d2dc(void);
 extern float func_020197cc(float a);
 extern float _fdiv(float a, float b);
-extern s32 func_0201ead8(void);
+extern s32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern void func_020d0c78(u32 a, u32 b);
 
@@ -113,7 +113,7 @@ jbody:
                 q = gWorldMap->p1c4;
                 q->w4 = (s32)fx;
                 q->w8 = (s32)fy;
-                r4 = func_0201ead8();
+                r4 = Pad_GetPressed();
                 if ((func_020ca450() & 2) != 0) r4 = 2;
                 if ((r4 & 2) != 0) {
                     func_ov003_02132fc0(4);

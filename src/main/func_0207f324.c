@@ -44,8 +44,8 @@ extern u32 func_0207c0b4(W *w);
 extern void func_0207d2a4(Q *q, W *w);
 extern void func_02041584(u32 a);
 extern void func_020d3a2c(u32 a);
-extern void *func_0201db30(u32 a, void *f, u32 b, u32 c);
-extern void func_0201dcf4(Vt *v);
+extern void *Task_Create(u32 a, void *f, u32 b, u32 c);
+extern void Task_Pause(Vt *v);
 extern R4 *func_020cb14c(u32 a);
 extern s32 func_02065ee0(u32 a);
 extern void func_020250a8(u32 *out, u32 a);
@@ -68,7 +68,7 @@ extern void func_02059264(u32 a, u32 b);
 extern u32 func_0207f220(W *w);
 extern void func_0202443c(E *e);
 extern u32 func_0205913c(u8 *buf, u32 a);
-extern s32 func_0207c654(u8 *buf, u32 r6, u32 n);
+extern s32 Array_ContainsS16(u8 *buf, u32 r6, u32 n);
 extern Nd *func_0207c150(u32 a, u32 *b);
 extern u32 func_020cb3bc(u32 a);
 extern u32 func_0207c314(u32 a);
@@ -216,10 +216,10 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         ly.f21c = (u32)a;
         ly.f0 = (u32)w;
         *(void **)((u8 *)a->f8 + 0x21c) = (void *)func_0207ec14;
-        tk = func_0201db30(5, func_0207f1e0, 0x1400, 0xa9);
+        tk = Task_Create(5, func_0207f1e0, 0x1400, 0xa9);
         tk->f8 = (u32)&ly;
         ly.f4 = (u32)tk;
-        func_0201dcf4((Vt *)ly.vt);
+        Task_Pause((Vt *)ly.vt);
         ((Vt *)ly.vt)->fc(1);
     }
     lt.buf = buf124;
@@ -322,8 +322,8 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     YIELD(1);
     if (r5 == 0) r6 = 0;
     else r6 = func_0205913c(buf104, r5);
-    if (fA == 0 && func_0207c654(buf104, r6, 0) != 0) { r10 = 1; fA = 1; }
-    if (fL == 0 && func_0207c654(buf104, r6, 2) != 0) { r10 = 1; fL = 1; }
+    if (fA == 0 && Array_ContainsS16(buf104, r6, 0) != 0) { r10 = 1; fA = 1; }
+    if (fL == 0 && Array_ContainsS16(buf104, r6, 2) != 0) { r10 = 1; fL = 1; }
     if (r10 != 0) {
         sp0c = 0;
         rr = func_0207c150(lq.h20, &a->fc);
@@ -353,7 +353,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         if (r11 == 0 || !r11->p1b_4) func_02048c64(lq.h20, sp64);
         fA = 1;
     }
-    if (fB == 0 && func_0207c654(buf104, r6, r4->b3) != 0) {
+    if (fB == 0 && Array_ContainsS16(buf104, r6, r4->b3) != 0) {
         fB = 1;
         if (a->f0 != 0) {
             EBLOCK(le2);
@@ -369,15 +369,15 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
             if (r5) func_02059264(r5, 0);
         }
     }
-    if (fM == 0 && func_0207c654(buf104, r6, 0xf) != 0) {
+    if (fM == 0 && Array_ContainsS16(buf104, r6, 0xf) != 0) {
         func_020a2b0c(0x17);
         fM = 1;
     }
-    if (sp20 == 0 && func_0207c654(buf104, r6, 0x16) != 0) {
+    if (sp20 == 0 && Array_ContainsS16(buf104, r6, 0x16) != 0) {
         sp20 = 1;
         func_020a2b0c(0x5a);
     }
-    if (func_0207c654(buf104, r6, 0x15) != 0) {
+    if (Array_ContainsS16(buf104, r6, 0x15) != 0) {
         switch (sp1c) {
         case 0: func_020a2b0c(0x30); break;
         case 1: func_020a2b0c(0x31); break;
@@ -385,7 +385,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         }
         sp1c = (u8)(sp1c + 1);
     }
-    if (fC == 0 && func_0207c654(buf104, r6, r4->b6) != 0) {
+    if (fC == 0 && Array_ContainsS16(buf104, r6, r4->b6) != 0) {
         fC = 1;
         if (r4->b7 != 0) {
             if (r5) func_02059264(r5, fC);
@@ -393,7 +393,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
             if (r5) func_02059264(r5, 0);
         }
     }
-    if (fD == 0 && func_0207c654(buf104, r6, r4->b8) != 0) {
+    if (fD == 0 && Array_ContainsS16(buf104, r6, r4->b8) != 0) {
         fD = 1;
         if (r4->b9 != 0) {
             if (r5) func_02059264(r5, fD);
@@ -401,7 +401,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
             if (r5) func_02059264(r5, 0);
         }
     }
-    if (fE == 0 && func_0207c654(buf104, r6, r4->ba) != 0) {
+    if (fE == 0 && Array_ContainsS16(buf104, r6, r4->ba) != 0) {
         fE = 1;
         if (r4->bb != 0) {
             if (r5) func_02059264(r5, fE);
@@ -409,30 +409,30 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
             if (r5) func_02059264(r5, 0);
         }
     }
-    if (fK == 0 && func_0207c654(buf104, r6, 0x10) != 0) {
+    if (fK == 0 && Array_ContainsS16(buf104, r6, 0x10) != 0) {
         fK = 1;
         func_020a2b0c(0x57);
     }
-    if (fI == 0 && func_0207c654(buf104, r6, 0xe) != 0) {
+    if (fI == 0 && Array_ContainsS16(buf104, r6, 0xe) != 0) {
         fI = 1;
         if (func_0206ec5c(w->f38) != 0) {
             func_0206e018(w->f38, &pr[3], &pr[2]);
             func_020662ac((u8 *)ctx + 0x3e0 + 0xc000, pr[3], pr[2], func_02065d80(w->f38) != 0, 1);
         }
     }
-    if (fJ == 0 && func_0207c654(buf104, r6, 0xd) != 0) {
+    if (fJ == 0 && Array_ContainsS16(buf104, r6, 0xd) != 0) {
         fJ = 1;
         if (func_0206ec5c(w->f38) != 0) {
             func_0206e018(w->f38, &pr[1], &pr[0]);
             func_020662ac((u8 *)ctx + 0x3e0 + 0xc000, pr[1], pr[0], func_02065d80(w->f38) != 0, 0);
         }
     }
-    if (fF == 0 && func_0207c654(buf104, r6, 9) != 0) {
+    if (fF == 0 && Array_ContainsS16(buf104, r6, 9) != 0) {
         lq.b22 = 0;
         sp10 = 1;
         fF = 1;
     }
-    if (fG == 0 && func_0207c654(buf104, r6, 3) != 0) {
+    if (fG == 0 && Array_ContainsS16(buf104, r6, 3) != 0) {
         if (func_0207d880(w) != 0) lq.b22 = 1;
         sp10 = 1;
         fG = 1;
@@ -446,23 +446,23 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
             lq.f28.b2 = 1;
             lq.f10 = (u32)r11 + 0x1c;
             lq.f28.b0 = 1;
-            tk = func_0201db30(5, func_0207e270, 0x1000, 0xa9);
+            tk = Task_Create(5, func_0207e270, 0x1000, 0xa9);
             sp14 = (u32)tk;
             tk->f8 = (u32)&lq;
         } else if (func_02048c64(lq.h20, sp64) != 0) {
             Tk *tk;
             lq.f28.b2 = 1;
             lq.f10 = (u32)r11 + 0x1c;
-            tk = func_0201db30(5, func_0207ea24, 0x1000, 0xa9);
+            tk = Task_Create(5, func_0207ea24, 0x1000, 0xa9);
             sp14 = (u32)tk;
             tk->f8 = (u32)&lq;
         } else if (a->f0 == 0) {
-            Tk *tk = func_0201db30(5, func_0207f270, 0x1000, 0xa9);
+            Tk *tk = Task_Create(5, func_0207f270, 0x1000, 0xa9);
             lt.f_c = (u32)tk;
             tk->f8 = (u32)&lt;
         }
     }
-    if (fH == 0 && func_0207c654(buf104, r6, 1) != 0) {
+    if (fH == 0 && Array_ContainsS16(buf104, r6, 1) != 0) {
         fH = 1;
         if (r5 != 0) {
             func_02059264(r5, fH);

@@ -13,10 +13,10 @@ extern void func_0201d990(void);
 extern void func_0201f3a8(void);
 extern void func_0201d968(void);
 extern void func_02004d64(void);
-extern void func_0201e8a8(void);
+extern void Pad_Update(void);
 extern void Touch_Update(void);
 extern void func_02113d8c(void);
-extern void func_0201d9d0(u32, u32);
+extern void Task_RunAll(u32, u32);
 extern void func_0201edbc(void);
 extern void func_0201e25c(u32);
 extern void func_0201d6c0(void);
@@ -38,10 +38,10 @@ void main(void) {
     func_0201d968();
     for (;;) {
         func_02004d64();
-        func_0201e8a8();
+        Pad_Update();
         Touch_Update();
         func_02113d8c();
-        func_0201d9d0(0, 0);
+        Task_RunAll(0, 0);
         func_0201edbc();
         data_02126000++;
         func_0201e25c(1);

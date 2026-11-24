@@ -18,7 +18,7 @@ typedef struct {
 extern L *func_020ca0dc(A *a);
 extern H *func_020c9ef4(A *a);
 extern s32 func_020c6328(u32 a, H *h);
-extern Ent *func_020415ec(Ent *h, Ent *e);
+extern Ent *List_Remove(Ent *h, Ent *e);
 extern s32 func_020635d0(u32 o, u32 n);
 extern s32 func_020670c8(u32 o);
 extern s32 func_020670e4(u32 o);
@@ -26,11 +26,11 @@ extern u32 *func_020bca88(void);
 extern u32 func_020b4e18(u32 o, u32 n);
 extern u32 func_020b5424(u32 o, u32 n);
 extern u32 func_02062228(u32 e, u32 o);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 extern u32 func_0205d8d0(u32 o);
 extern Ent *func_020ca0f8(L *l, u32 id, u32 o);
 extern s32 func_0204164c(Ent *h, Ent *e);
-extern Ent *func_020415d8(Ent *h, Ent *e);
+extern Ent *List_Prepend(Ent *h, Ent *e);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020672ec(void);
 extern u32 func_02070acc(void *buf, T *t);
@@ -53,7 +53,7 @@ extern s32 func_02046ec4(u32 id);
 extern s32 func_020ca254(A *a, u32 o, u32 x, u32 y, u32 id);
 extern u32 func_020c7c4c(A *a);
 extern s32 func_02046e88(u32 id);
-extern s16 func_020416a4(Ent *h);
+extern s16 List_Count(Ent *h);
 extern s32 func_02070a7c(u32 v);
 extern void func_02067100(u32 o, u32 v);
 
@@ -93,7 +93,7 @@ s16 func_020c670c(A *a, u32 b, u32 c, u32 d, u32 e)
     m = func_020c6328(a->f0, h);
     goto c0;
 b0:
-    { Ent *hh = ((volatile L *)l)->head; l->head = func_020415ec(hh, hh); }
+    { Ent *hh = ((volatile L *)l)->head; l->head = List_Remove(hh, hh); }
 c0:
     if (l->head != 0) goto b0;
     if (func_020635d0(a->f0, 0x1d) == 0 && func_020635d0(a->f0, 0xa) == 0) fx = 1; else fx = 0;
@@ -111,7 +111,7 @@ bk:
     r9 = func_02062228(*(volatile u32 *)&e, o);
     if (c != 0) r9 ^= 1;
     if (d != 0) {
-        if (func_0201eb88(0) % 100 > 0x32) r9 = 1; else r9 = 0;
+        if (Rand_NextU32(0) % 100 > 0x32) r9 = 1; else r9 = 0;
     }
     if ((b & 2) && r9 != 0) r4 = 1;
     if (b & 1) { if (r9 == 0) r4 = 1; }
@@ -126,7 +126,7 @@ bnd:
         if (en->f20 & 8) goto nnd;
         if (func_0204164c(l->head, en) != 0) goto nnd;
         if (en->f18 == 0) goto nnd;
-        l->head = func_020415d8(l->head, en);
+        l->head = List_Prepend(l->head, en);
         goto nnd;
     }
     en = &l->ent[l->cnt];
@@ -251,7 +251,7 @@ bnd:
         u32 yy = func_020b5424(o, 0x2f);
         if (func_020ca254(a, o, (u8)xx, (u8)yy, en->f24) == 0) en->f20 |= 0x40;
     }
-    l->head = func_020415d8(l->head, en);
+    l->head = List_Prepend(l->head, en);
 inc:
     l->cnt++;
 nnd:
@@ -302,7 +302,7 @@ ck:
     cx:
         if (x != 0) goto bx;
     }
-    l->f4 = func_020416a4(l->head);
+    l->f4 = List_Count(l->head);
     if ((*(u32 *)((u8 *)a + 0x11008) & 1) && !(a->fa & 0x10) && func_020670c8(a->f0) != 0) {
         func_02067100(a->f0, 1);
         if (l->cnt != 0) {

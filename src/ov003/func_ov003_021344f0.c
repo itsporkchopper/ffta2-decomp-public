@@ -53,7 +53,7 @@ extern u8 *gWorldMap;
 extern u32 func_020e89a0(void);
 extern void func_ov003_02133630(u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 func_020850f8(s32, void *, void *);
+extern s32 Msg_GetString(s32, void *, void *);
 extern u16 func_020d3a5c(void);
 extern u8 func_020d0c50(u32);
 extern u8 *func_020cb7a8(s32);
@@ -123,20 +123,20 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     w.f20 = 0;
     MI_CpuFill8(buf, 0, 0x510);
     if (p->f1) {
-        func_020850f8(0x233e, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
+        Msg_GetString(0x233e, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
         a = (s8)w.cnt;
         w.cnt++;
     }
     k = -1;
     if (p->f0) {
-        func_020850f8(k + 0x2340, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
+        Msg_GetString(k + 0x2340, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
         k = w.cnt;
         b = (s8)k;
         w.cnt = k + 1;
     }
     if (p->f3) {
         w.f20 = 0;
-        func_020850f8(0x2341, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
+        Msg_GetString(0x2341, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
         c = (s8)w.cnt;
         w.cnt++;
     }
@@ -157,7 +157,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
             if ((s32)tick >= (s32)t) r5 = 1;
         }
         if (r5 != 0) {
-            func_020850f8(0x2340, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
+            Msg_GetString(0x2340, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
             e = (s8)w.cnt;
             w.cnt++;
         }
@@ -169,7 +169,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     ld:;
     }
     if (p->f5) {
-        func_020850f8(0x2390, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
+        Msg_GetString(0x2390, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
         d = (s8)w.cnt;
         w.cnt++;
     }

@@ -6,8 +6,8 @@ typedef struct {
     u8 pad[0x3dc4];
     void *f3dc4; u8 pad2[8]; T *f3dd0; u8 pad3[8]; void *(*f3ddc)(u32);
 } C;
-extern T *func_02041624(void *l, u32 k);
-extern T *func_020415a0(void *l, void *n);
+extern T *List_FindByKey(void *l, u32 k);
+extern T *List_Append(void *l, void *n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 T *func_0203cd18(C *c, u32 a, u32 b, u32 d)
 {
@@ -15,13 +15,13 @@ T *func_0203cd18(C *c, u32 a, u32 b, u32 d)
     T *t;
     U *u;
     u32 k;
-    r = func_02041624(c->f3dc4, b | (a << 16) | 0x80000000);
+    r = List_FindByKey(c->f3dc4, b | (a << 16) | 0x80000000);
     if (r != 0) {
         r->f8++;
         return 0;
     }
     k = a | 0x80000000;
-    r = func_02041624(c->f3dd0, k);
+    r = List_FindByKey(c->f3dd0, k);
     if (r != 0) {
         r->f18->f8++;
         return r;
@@ -35,6 +35,6 @@ T *func_0203cd18(C *c, u32 a, u32 b, u32 d)
     u->fc = b;
     t->f18 = (R *)u;
     t->f60 = d;
-    c->f3dd0 = func_020415a0(c->f3dd0, t);
+    c->f3dd0 = List_Append(c->f3dd0, t);
     return t;
 }

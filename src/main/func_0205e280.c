@@ -2,7 +2,7 @@
 #pragma opt_lifetimes off
 
 extern u32 func_0204925c(void);
-extern s32 func_020416a4(void *n);
+extern s32 List_Count(void *n);
 extern void *func_0205d820(void *o);
 extern u32 func_020b4e18(void *o, u32 k);
 extern void func_0205e1b4(void *n, u32 x);
@@ -95,7 +95,7 @@ void func_0205e280(u8 *self)
         r7 = 0x1f;
     }
     q = func_0204925c();
-    rem2 = q % func_020416a4(SS(self)->head);
+    rem2 = q % List_Count(SS(self)->head);
     v = r7 * SS(self)->cnt;
     r7 = v / 31;
     if (r7 < 0) r7 = 0;

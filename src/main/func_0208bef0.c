@@ -9,7 +9,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern BOOL func_0208b04c(u32, u32);
 extern BOOL func_0208b084(u32, u32);
 extern u32 func_02090250(u32, u32);
-extern void *func_0201f134(s32, s32, s32, s32);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 void func_0208bef0(O *o, I *in)
 {
     u8 x;
@@ -59,7 +59,7 @@ cy:
     o->b6 = maxx - minx + 1;
     o->b7 = maxy - miny + 1;
     size = o->w * o->h;
-    buf = func_0201f134(6, size >= 0 ? size : -size, 5, 1);
+    buf = Mem_AllocFromHeap(6, size >= 0 ? size : -size, 5, 1);
     MI_CpuFill8(buf, 0, size);
     o->fc = buf;
 }

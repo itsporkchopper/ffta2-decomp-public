@@ -37,7 +37,7 @@ extern s8 data_0213143d;
 extern s8 data_0213143f;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020850f8(u32, void *, void *);
+extern void Msg_GetString(u32, void *, void *);
 extern void *func_02055ab0(void *, void *);
 extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
@@ -82,11 +82,11 @@ s32 func_ov003_02132fe8(Self *self)
     }
     MI_CpuFill8(z, 0, 0x510);
     z->h0 = 0x2345;
-    func_020850f8(z->h0, &z->arr[0], (u8 *)z->arr + 0x400);
+    Msg_GetString(z->h0, &z->arr[0], (u8 *)z->arr + 0x400);
     z->h1 = 0x2346;
-    func_020850f8(z->h1, (u8 *)z->arr + 4, (u8 *)z->arr + 0x400);
+    Msg_GetString(z->h1, (u8 *)z->arr + 4, (u8 *)z->arr + 0x400);
     z->h2 = 0x2348;
-    func_020850f8(z->h2, (u8 *)z->arr + 8, (u8 *)z->arr + 0x400);
+    Msg_GetString(z->h2, (u8 *)z->arr + 8, (u8 *)z->arr + 0x400);
     s.b1a = 3;
     s.b1b = data_0213143f;
     z->cnt = s.b1a;

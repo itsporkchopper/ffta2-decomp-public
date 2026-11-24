@@ -77,9 +77,9 @@ typedef struct {
     s8 f1d6;
 } O;
 
-extern void *func_0201f134();
+extern void *Mem_AllocFromHeap();
 extern void MI_CpuFill8();
-extern u32 func_020850f8();
+extern u32 Msg_GetString();
 extern u32 func_020a51d4();
 extern s32 func_020efde8();
 extern void func_020a5450();
@@ -109,12 +109,12 @@ void func_ov008_02139208(O *o)
     s32 n;
     s32 m;
 
-    o->f80 = func_0201f134(5, 0x6f4, 2, 0);
+    o->f80 = Mem_AllocFromHeap(5, 0x6f4, 2, 0);
     MI_CpuFill8(o->f80, 0, 0x6f4);
     a = o->f80;
     t = a->t;
     t->f4 = o->f1d0;
-    t->f0 = func_020850f8((u16)(t->f4 + 0x2af8), 0, 0);
+    t->f0 = Msg_GetString((u16)(t->f4 + 0x2af8), 0, 0);
     a->f80 = func_020a51d4(a, t->f4);
     n = func_020efde8(0, t->f4, 3, &a->t[4]);
     d = (D *)&a->t[1];
@@ -124,7 +124,7 @@ body:
     {
         m = i * 12;
         d->f4 = *(u16 *)((u8 *)a + m + 0x6d4);
-        d->f0 = func_020850f8((u16)(d->f4 + 0x3b8 + 0x800), 0, 0);
+        d->f0 = Msg_GetString((u16)(d->f4 + 0x3b8 + 0x800), 0, 0);
         d->lo = *((u8 *)a + m + 0x6da);
         b = &a->b[i];
         b->flag0 = 1;

@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 extern s32 abs(s32 a);
 typedef struct { u8 pad[0x26]; s16 f26; s16 f28; s16 f2a; } S;
 
@@ -29,14 +29,14 @@ void func_020c7128(S *s, s32 *px, s32 *py)
     }
     v = *px;
     if (v > 0) {
-        *px = func_0201eb88(0) % abs(v) + 1;
+        *px = Rand_NextU32(0) % abs(v) + 1;
     } else if (v < 0) {
-        *px = -(func_0201eb88(0) % abs(v)) - 1;
+        *px = -(Rand_NextU32(0) % abs(v)) - 1;
     }
     v = *py;
     if (v > 0) {
-        *py = func_0201eb88(0) % abs(v) + 1;
+        *py = Rand_NextU32(0) % abs(v) + 1;
     } else if (v < 0) {
-        *py = -(func_0201eb88(0) % abs(v)) - 1;
+        *py = -(Rand_NextU32(0) % abs(v)) - 1;
     }
 }

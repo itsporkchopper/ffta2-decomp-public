@@ -5,7 +5,7 @@ typedef struct {
     s32 st;
 } S;
 
-extern void func_0201dcb8(S *);
+extern void Task_Kill(S *);
 extern void func_02089438(s32);
 extern void func_ov011_0214158c(S *);
 
@@ -16,7 +16,7 @@ void func_ov011_0214278c(S *s) {
         break;
     case 2:
         s->st = 1;
-        func_0201dcb8(s);
+        Task_Kill(s);
         func_02089438(0);
         break;
     default:

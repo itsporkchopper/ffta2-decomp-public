@@ -20,7 +20,7 @@ extern u32 func_020f5b00(u32 a, L *b);
 extern void func_020f5ad4(u32 a, void *b, s32 c);
 extern u32 func_020fc084(u32 a, u32 b);
 extern void func_020bd2fc(u32 a);
-extern void *func_0201f134(u32 a, s32 b, u32 c, u32 d);
+extern void *Mem_AllocFromHeap(u32 a, s32 b, u32 c, u32 d);
 extern void func_020f1358(u32 a, s32 b);
 extern u32 func_020a51d4(void *a, u32 b);
 extern X *func_020b1888(void *a, s32 b);
@@ -80,7 +80,7 @@ void func_020ff458(O *o)
         o->fd8_1 = 1;
     }
     k = o->ba1 << 7;
-    n = (void *)(o->fc0 = (u32)func_0201f134(5, k >= 0 ? k : -k, 5, 0));
+    n = (void *)(o->fc0 = (u32)Mem_AllocFromHeap(5, k >= 0 ? k : -k, 5, 0));
     i = 0;
     goto c1;
 b1:

@@ -19,9 +19,9 @@ extern void func_ov003_021376d8();
 extern void func_ov003_0213861c();
 extern void func_020cab04();
 extern void func_ov003_0213e018();
-extern u32 func_0201ead8();
-extern u32 func_0201eac8();
-extern u32 func_0201eae8();
+extern u32 Pad_GetPressed();
+extern u32 Pad_GetHeld();
+extern u32 Pad_GetRepeat();
 extern u32 func_020ca450();
 extern u32 Touch_GetPos();
 extern u32 func_ov003_02136568();
@@ -93,9 +93,9 @@ top:
         goto cond;
     body:
         {
-            r9 = func_0201ead8();
-            r5 = func_0201eac8();
-            r6 = func_0201eae8();
+            r9 = Pad_GetPressed();
+            r5 = Pad_GetHeld();
+            r6 = Pad_GetRepeat();
             r0 = func_020ca450();
             if (r0 != 0) {
                 if (r0 & 4) {

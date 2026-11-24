@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_02041624(void *a, u32 k);
+extern void *List_FindByKey(void *a, u32 k);
 
 typedef struct {
     u16 w;
@@ -21,7 +21,7 @@ typedef struct {
 void func_0205e698(S *s, u16 a, u32 b, u32 idx, u32 flag)
 {
     u32 key = b | (a << 16);
-    P *p = func_02041624(s->f7c, key);
+    P *p = List_FindByKey(s->f7c, key);
     if (p != 0) {
         if (flag != 0) {
             ((E *)(p->rec + 0x66))[idx].w &= ~4;
@@ -29,7 +29,7 @@ void func_0205e698(S *s, u16 a, u32 b, u32 idx, u32 flag)
             ((E *)(p->rec + 0x66))[idx].w |= 4;
         }
     }
-    p = func_02041624(s->f78, key);
+    p = List_FindByKey(s->f78, key);
     if (p == 0) return;
     if (flag != 0) {
         ((E *)(p->rec + 0x66))[idx].w &= ~4;

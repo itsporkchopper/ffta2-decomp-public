@@ -37,11 +37,11 @@ typedef struct P {
     u8 ff4;
 } P;
 
-extern Tk *func_0201db30(s32, void *, s32, s32);
+extern Tk *Task_Create(s32, void *, s32, s32);
 extern void func_0205bc68(void);
-extern s32 func_02049d5c(void);
-extern void *func_020415ec(void *, void *);
-extern void func_0201f188(void *);
+extern s32 Rand_NextU16(void);
+extern void *List_Remove(void *, void *);
+extern void Mem_Free(void *);
 
 void func_0205c0bc(S *self)
 {
@@ -51,12 +51,12 @@ void func_0205c0bc(S *self)
     if ((x->f4->fda & 0x100) != 0) {
         Tk *t;
         x->f4->ff4 |= 0x10;
-        t = func_0201db30(5, func_0205bc68, v, 0xa9);
+        t = Task_Create(5, func_0205bc68, v, 0xa9);
         t->f8 = self->f8;
     b1:
         v += (0x1800 - v) / 6;
         x->f4->f4c = 0x1000;
-        s = func_02049d5c();
+        s = Rand_NextU16();
         x->f4->f50 = v + s % 0x400;
         self->fc(1);
         if (x->fc == 0) goto b1;
@@ -78,6 +78,6 @@ void func_0205c0bc(S *self)
         x->f4->ff4 &= ~0x10;
     }
     x->f4->fc4->f12 = 0;
-    x->f4->fc4 = func_020415ec(x->f4->fc4, x->f4->fc4);
-    func_0201f188(x);
+    x->f4->fc4 = List_Remove(x->f4->fc4, x->f4->fc4);
+    Mem_Free(x);
 }

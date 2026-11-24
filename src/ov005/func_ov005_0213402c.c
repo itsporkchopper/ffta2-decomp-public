@@ -25,7 +25,7 @@ extern u8 *data_ov005_02138dc0;
 
 extern u8 *func_020e89a0(void);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020850f8(u32, void *, void *);
+extern void Msg_GetString(u32, void *, void *);
 extern void *func_02055ab0(void *, void *);
 extern s32 func_ov005_02133f18(void);
 extern s32 func_020d0bf8(u32);
@@ -58,11 +58,11 @@ void *func_ov005_0213402c(u32 a)
     s.b38 = 0x48;
     s.f48 |= 8;
     MI_CpuFill8(z, 0, 0x510);
-    func_020850f8(0x3e84, &z->arr[s.b1a], (u8 *)z->arr + 0x400);
+    Msg_GetString(0x3e84, &z->arr[s.b1a], (u8 *)z->arr + 0x400);
     s.b1a++;
-    func_020850f8(0x3e85, &z->arr[s.b1a], (u8 *)z->arr + 0x400);
+    Msg_GetString(0x3e85, &z->arr[s.b1a], (u8 *)z->arr + 0x400);
     s.b1a++;
-    func_020850f8(0x3e86, &z->arr[s.b1a], (u8 *)z->arr + 0x400);
+    Msg_GetString(0x3e86, &z->arr[s.b1a], (u8 *)z->arr + 0x400);
     s.b1a++;
     z->cnt = s.b1a;
     h = func_02055ab0(&s, z);

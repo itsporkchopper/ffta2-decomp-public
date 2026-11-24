@@ -11,7 +11,7 @@ extern void func_0203a770(s32, s32);
 extern Rec *func_020cb068(s32);
 extern s32 func_02045f50(Pt *, s32, u16, u16, s32, u8, u8, s8, s8);
 extern s32 func_020470b4(s32);
-extern Pt *func_020427d8(s32);
+extern Pt *Mem_AllocHeap5(s32);
 extern s32 func_0205d784(s32, s32, s32);
 extern void *func_020fae00(s32, s32, s32);
 extern u32 *func_020fad98(void *);
@@ -27,7 +27,7 @@ extern s32 func_02046f7c(s32);
 extern s32 func_02066dc8(u32 *, s32);
 extern s32 func_02047518(s32);
 extern s32 func_02063204(u32 *, s32, Pt *, s32);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, u8 e, u8 f, u8 g, u8 h, s32 i, s32 j, s32 k, u32 *out)
@@ -61,7 +61,7 @@ s32 func_02071d24(s32 a, s32 b, u16 c, u16 d, u8 e, u8 f, u8 g, u8 h, s32 i, s32
     n = func_02045f50(0, b, c, d, idx, e, f, sg, sh);
     if (n == 0) return 0;
     if (func_020470b4(d) != 0) return 1;
-    buf = func_020427d8(n * 2u);
+    buf = Mem_AllocHeap5(n * 2u);
     func_02045f50(buf, b, c, d, idx, e, f, sg, sh);
     s34 = 0;
     s38 = 0;
@@ -169,6 +169,6 @@ lc:
     }
 end:
     func_020a0798(mode);
-    func_0201f188(buf);
+    Mem_Free(buf);
     return r7 != 0;
 }

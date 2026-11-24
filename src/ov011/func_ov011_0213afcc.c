@@ -55,11 +55,11 @@ extern void func_ov011_02134c28(Self *);
 extern void func_ov011_0213af98(Item *, s32);
 extern s32 func_020b4e18(void *, s32);
 extern s32 func_020bc1e8(void *);
-extern void *func_020850f8(u16, s32, s32);
+extern void *Msg_GetString(u16, s32, s32);
 extern s32 func_020b7c40(void *, u8, u16 *);
 extern Ent *func_020cb02c(s32);
 extern void func_020b7ffc(void *, void *);
-extern s32 func_0208a674(void *, s32);
+extern s32 BitArray_Test(void *, s32);
 extern void func_020b37c4(Obj *, s16, s32, s32);
 extern void func_020b3be0(Obj *, s32, s32, s32);
 extern void func_020e0bfc(s32, s32);
@@ -107,12 +107,12 @@ s32 func_ov011_0213afcc(Self *self) {
     hasX = func_020bc1e8(obj);
 
     it[0].id = 0;
-    it[0].w0 = (u32)func_020850f8(0x23d8, 0, 0);
+    it[0].w0 = (u32)Msg_GetString(0x23d8, 0, 0);
     it[0].f26 = 0;
     it[0].f24 = 0;
     it[0].f25 = 0;
     it[1].id = id;
-    it[1].w0 = (u32)func_020850f8(it[1].id + 0x7d0, 0, 0);
+    it[1].w0 = (u32)Msg_GetString(it[1].id + 0x7d0, 0, 0);
     it[1].f25 = 0;
     it[1].f26 = 1;
     it[1].f27 = 1;
@@ -131,7 +131,7 @@ s32 func_ov011_0213afcc(Self *self) {
     start = (u8)(start + 2);
     if (hasX != 0) {
         it->id = 0x56;
-        it->w0 = (u32)func_020850f8(it->id + 0x7d0, 0, 0);
+        it->w0 = (u32)Msg_GetString(it->id + 0x7d0, 0, 0);
         it->f26 = 0;
         it->f25 = 0;
         it->f27 = 1;
@@ -164,7 +164,7 @@ body:
         }
         e = func_020cb02c(i);
         func_020b7ffc((u8 *)e + 4, tmp);
-        if (func_0208a674(tmp, a4) == 0 && !e->fl4) {
+        if (BitArray_Test(tmp, a4) == 0 && !e->fl4) {
             goto next;
         }
         r = func_020b7c40(obj, (u8)i, sz);
@@ -174,7 +174,7 @@ body:
             }
         }
         it->id = i;
-        it->w0 = (u32)func_020850f8(it->id + 0x7d0, 0, 0);
+        it->w0 = (u32)Msg_GetString(it->id + 0x7d0, 0, 0);
         {
             u16 t4 = sz[0];
             u16 t6 = sz[1];
@@ -244,7 +244,7 @@ done2:
     }
     {
         u8 *p = func_020b1888(self->x24, 0x10);
-        func_020b02dc(p, func_020850f8((u8)func_020b4e18(obj, 0xb) + 0x7d0, 0, 0), 0);
+        func_020b02dc(p, Msg_GetString((u8)func_020b4e18(obj, 0xb) + 0x7d0, 0, 0), 0);
     }
     {
         u16 h22 = self->h22;

@@ -29,8 +29,8 @@ typedef struct {
 } Self;
 
 extern s32 func_0205355c(s32);
-extern u32 func_0201eae8(void);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetRepeat(void);
+extern u32 Pad_GetPressed(void);
 extern s32 func_ov011_0213ea98(Self *, u32);
 extern s32 func_0208ac10(void);
 extern s32 func_020e115c(void);
@@ -52,7 +52,7 @@ extern void func_020a0798(s32);
 extern void func_020e0bfc(s32, s32);
 extern s32 func_020b4e18(u32, s32);
 extern void func_ov011_0213dc54(Self *);
-extern void func_02084af8(s32, s32, s32);
+extern void Msg_LoadGroup(s32, s32, s32);
 extern void func_ov011_0213d3b8(Self *, s32);
 extern u16 data_02131b86;
 
@@ -67,11 +67,11 @@ s32 func_ov011_0213f77c(Self *self) {
     u32 v;
     switch (func_0205355c(self->hcc)) {
     case 3:
-        r4 = func_ov011_0213ea98(self, (u16)(func_0201eae8() & 0x300));
+        r4 = func_ov011_0213ea98(self, (u16)(Pad_GetRepeat() & 0x300));
         if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {
             if (r4 == 0xb) {
                 if (func_020e115c() != 0 || func_020e1190() != 0) {
-                    r6 = func_0201ead8();
+                    r6 = Pad_GetPressed();
                     if (func_020ca450() & 2) {
                         if (func_020e0cc0(0x23) == 3) {
                             r6 = 0x400;
@@ -128,7 +128,7 @@ s32 func_ov011_0213f77c(Self *self) {
                     v = func_020b4e18(*self->p6c, 0x12) + 0x1770;
                     data_02131b86 = v;
                     func_ov011_0213dc54(self);
-                    func_02084af8(8, self->b605 = 6, 1);
+                    Msg_LoadGroup(8, self->b605 = 6, 1);
                 }
                 break;
             }

@@ -16,9 +16,9 @@ extern u32 func_020c37a8(u32 a);
 extern void func_020c0064(void *a);
 extern void func_0206fd30(void *a, void *b, u32 c);
 extern void func_02082ac4(u8 *a);
-extern void *func_020427d8(u32 a);
+extern void *Mem_AllocHeap5(u32 a);
 extern s32 func_020b7378(u32 a, void *b, u32 c);
-extern void func_0201f188(void *a);
+extern void Mem_Free(void *a);
 extern u32 func_020751f8(u32 a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
 
 #pragma opt_strength_reduction off
@@ -80,7 +80,7 @@ cond:
             buf.b = t->h14;
             buf.c = t->b20;
             buf.d = *(u32 *)((u8 *)t + 0x1c);
-            q = func_020427d8(0x400);
+            q = Mem_AllocHeap5(0x400);
             cnt = func_020b7378(0x20, q, r6);
             i = 0;
             v = buf.a;
@@ -94,7 +94,7 @@ lb:
 lc:
             if (i < cnt) goto lb;
 ld:
-            func_0201f188(q);
+            Mem_Free(q);
         }
         if (func_020751f8((u32)a, b, r6, 0, &buf, &s, 0, c) != 0) {
             a[2] = r6;

@@ -19,7 +19,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020ef514(u32, u32, void *);
 extern R *func_020cb3bc(u32);
-extern u32 func_0208a674(void *, u32);
+extern u32 BitArray_Test(void *, u32);
 u32 func_020ef63c(u32 a, u32 b, u32 c, u32 d, u16 *e, u32 m, s8 sidx)
 {
     u32 v;
@@ -87,7 +87,7 @@ b4:
         u32 x;
         v = (u32)func_020cb3bc(v);
         r = (R *)v;
-        x = func_0208a674(out, r->h0);
+        x = BitArray_Test(out, r->h0);
         if (r->b25_5) x = c;
         if (x == 0) {
             switch (r->h0) {

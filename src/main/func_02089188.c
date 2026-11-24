@@ -2,7 +2,7 @@
 
 typedef struct { void *p[0x18]; } G;
 extern G data_0212ee2c;
-extern void func_0201dcb8(void *);
+extern void Task_Kill(void *);
 
 void func_02089188(void)
 {
@@ -12,7 +12,7 @@ void func_02089188(void)
     goto cond;
 body:
     if (g->p[i] != 0) {
-        func_0201dcb8(g->p[i]);
+        Task_Kill(g->p[i]);
         g->p[i] = z;
     }
     i++;

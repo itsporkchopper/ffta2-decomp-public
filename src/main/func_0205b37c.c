@@ -42,8 +42,8 @@ typedef struct S {
 
 extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
 extern void func_0205e974(O *, u8);
-extern void *func_020415ec(void *, void *);
-extern void func_0201f188(void *);
+extern void *List_Remove(void *, void *);
+extern void Mem_Free(void *);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -102,6 +102,6 @@ b5:
 c5:
     if (func_0205f014(a->f0, a->f8, 3, a->f13, 0, 0, 0) == 0) goto b5;
     a->f8->fc4->f12 = 0;
-    a->f8->fc4 = func_020415ec(a->f8->fc4, a->f8->fc4);
-    func_0201f188(a);
+    a->f8->fc4 = List_Remove(a->f8->fc4, a->f8->fc4);
+    Mem_Free(a);
 }

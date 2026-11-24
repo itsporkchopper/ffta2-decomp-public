@@ -10,14 +10,14 @@ typedef struct O {
     u32 flag0 : 1;
 } O;
 extern void func_0204fde0(O *o);
-extern void func_0208610c(void *p);
+extern void Mem_FreeThunk(void *p);
 
 void func_0204fd9c(O *o)
 {
     func_0204fde0(o);
     if (o->p27c == 0) return;
     if (o->flag0) {
-        func_0208610c(o->p27c);
+        Mem_FreeThunk(o->p27c);
     }
     o->p27c = 0;
     o->h278 = 0;

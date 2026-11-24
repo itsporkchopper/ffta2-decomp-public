@@ -4,7 +4,7 @@ extern u8 *func_020b4e18(s32, s32);
 extern void func_02021c9c(u32);
 extern void func_0205b930(void *);
 extern void func_0207d508(s32, s32, s32);
-extern s32 func_0208a674(s32, s32);
+extern s32 BitArray_Test(s32, s32);
 extern void func_0206e37c(s32, s32, s32);
 extern void *func_020672ec(void);
 extern void func_020642b0(void *, s32, s32);
@@ -24,21 +24,21 @@ s32 func_0206cb50(u8 *g, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7,
     if (a6 & 0x80) func_0205b930(g + 0x1b8 + 0x9c00);
     if (!(a5 & 0x4000)) {
         func_0207d508(a3, a1, a2);
-        if (func_0208a674(a3, 0xb) != 0) {
+        if (BitArray_Test(a3, 0xb) != 0) {
             func_0206e37c(a1, 1, a7);
             o[0] = 1;
         }
-        if (func_0208a674(a4, 0xb) != 0) func_0206e37c(a1, 0, a7);
-        if (func_0208a674(a3, 9) != 0) {
+        if (BitArray_Test(a4, 0xb) != 0) func_0206e37c(a1, 0, a7);
+        if (BitArray_Test(a3, 9) != 0) {
             func_020642b0((u8 *)func_020672ec() + 0x1b8 + 0x9c00, a1, 1);
             func_0206e2f0(a1, 1);
             o[1] = 1;
         }
-        if (func_0208a674(a4, 9) != 0) {
+        if (BitArray_Test(a4, 9) != 0) {
             func_0206e2f0(a1, 0);
             o[1] = 1;
         }
-        if (func_0208a674(a4, 0xe) != 0) {
+        if (BitArray_Test(a4, 0xe) != 0) {
             func_0206ec8c(a1, 0);
             func_0206d858(a1, 0x1f);
             func_0206e718(a1, 1);

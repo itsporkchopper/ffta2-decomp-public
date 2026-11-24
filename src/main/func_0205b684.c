@@ -24,13 +24,13 @@ typedef struct R {
 
 extern T *func_02064358(void *, void *);
 extern u8 func_02064d9c(void *);
-extern R *func_020427d8(u32);
+extern R *Mem_AllocHeap5(u32);
 extern void func_0205b110(void);
 extern void func_0205b37c(void);
 
 void func_0205b684(void *a, void *b, void *c, V *d, u8 e, u8 f, s32 g)
 {
-    R *r = func_020427d8(0x14);
+    R *r = Mem_AllocHeap5(0x14);
     T *t;
     r->f4 = b;
     r->f8 = c;

@@ -13,7 +13,7 @@ extern G data_02127f14;
 extern void func_020237f0(void);
 extern void func_02114560(void);
 extern void func_02090ed0(u32);
-extern void func_0208610c(u32);
+extern void Mem_FreeThunk(u32);
 
 void func_02023d50(void)
 {
@@ -28,6 +28,6 @@ void func_02023d50(void)
     if (data_02127f14.e == 0) {
         return;
     }
-    func_0208610c(data_02127f14.e);
+    Mem_FreeThunk(data_02127f14.e);
     data_02127f14.e = 0;
 }

@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0xc]; void (*wait)(u32 n); } W;
 
 extern u16 *func_020cb3bc(u32 a);
 extern s32 func_0205913c(void *buf, u32 a);
-extern s32 func_0207c654(s16 *p, s32 n, s32 v);
+extern s32 Array_ContainsS16(s16 *p, s32 n, s32 v);
 extern void func_020a2b0c(u32 a);
 
 void func_0207c684(V *vv)
@@ -41,13 +41,13 @@ void func_0207c684(V *vv)
     for (;;) {
         r7 = func_0205913c(bp, r4);
         if (r8 == 0) {
-            if (func_0207c654((s16 *)bp, r7, 0xb) != 0) {
+            if (Array_ContainsS16((s16 *)bp, r7, 0xb) != 0) {
                 r8 = 1;
                 func_020a2b0c(r10);
             }
         }
         if (r9 == 0) {
-            if (func_0207c654((s16 *)bp, r7, 0x10) != 0) {
+            if (Array_ContainsS16((s16 *)bp, r7, 0x10) != 0) {
                 func_020a2b0c(0x57);
                 r9 = 1;
             }

@@ -8,7 +8,7 @@ extern s32 func_0201d63c();
 extern void OS_SPrintf();
 extern s32 func_0201fce4();
 extern s32 func_0201fea0();
-extern s32 func_0201f134();
+extern s32 Mem_AllocFromHeap();
 extern void func_0201ffa4();
 extern void func_0201ffe8();
 extern s32 func_0203a760();
@@ -37,7 +37,7 @@ void func_02093738(s32 a)
     h = func_0201fce4(n, buf, a, 1);
     n = func_0201fea0();
     if (n > 0) {
-        p = func_0201f134(2, n >= 0 ? n : -n, 2, 0);
+        p = Mem_AllocFromHeap(2, n >= 0 ? n : -n, 2, 0);
         func_0201ffa4(h, p, n);
     }
     func_0201ffe8(h);
@@ -54,7 +54,7 @@ void func_02093738(s32 a)
     n = func_0203a760(q, 0x200);
     m = n;
     fl = n < 0 ? 0 : (m = n, 1);
-    p = func_0201f134(2, m >= 0 ? m : -m, 2, fl);
+    p = Mem_AllocFromHeap(2, m >= 0 ? m : -m, 2, fl);
     MI_CpuFill8(p, 0, m);
     func_0203a788(p, q, 0x200, func_02100e34);
     data_0212ef38.f[7] = p;

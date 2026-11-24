@@ -30,7 +30,7 @@ typedef struct Tk {
 } Tk;
 
 extern void func_0205e9ac(O *, s32, s32);
-extern Tk *func_0201db30(s32, void *, s32, s32);
+extern Tk *Task_Create(s32, void *, s32, s32);
 extern void func_0205bb24(void);
 extern void func_0205bac4(O *, s32);
 extern u8 func_02064d9c(O *);
@@ -55,7 +55,7 @@ void func_0205bc68(S *self)
         x->f4->ff4 |= 0x20;
     }
     if (flag != 0) {
-        Tk *t = func_0201db30(5, func_0205bb24, 0x1000, 0xa9);
+        Tk *t = Task_Create(5, func_0205bb24, 0x1000, 0xa9);
         t->f8 = self->f8;
     }
     i = 0;

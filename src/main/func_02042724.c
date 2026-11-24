@@ -22,7 +22,7 @@ typedef struct {
 extern S data_0212903c[];
 
 extern s32 func_02042700(u32);
-extern s32 func_020427b8(u32);
+extern s32 Mem_AllocHeap5Tail(u32);
 
 s32 func_02042724(u32 n)
 {
@@ -30,5 +30,5 @@ s32 func_02042724(u32 n)
     if (r != 0) {
         return r;
     }
-    return func_020427b8(n);
+    return Mem_AllocHeap5Tail(n);
 }

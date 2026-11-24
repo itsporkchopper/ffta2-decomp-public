@@ -3,7 +3,7 @@ typedef struct { u8 f0[8]; u8 f8; u8 f9; } P;
 typedef struct { u8 pad[8]; void *f8; u16 fc; u16 fe; u8 pad3[8]; P *f18; u8 f1c; u8 pad4[0x1f]; s32 e[16]; } O;
 extern void func_020a2e68(O *, u32);
 extern void func_020a2f04(s32 *, u32);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 void func_020a35a0(O *o) {
     s32 *p;
     s32 i;
@@ -32,6 +32,6 @@ cond:
     if (o->f8 == 0) {
         return;
     }
-    func_0201f188(o->f8);
+    Mem_Free(o->f8);
     o->f8 = 0;
 }

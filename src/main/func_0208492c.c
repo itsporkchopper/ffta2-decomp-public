@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u16 v; u8 pad[30]; } E;
-extern u8 data_0212e4e8[];
+extern u8 gMsgGroups[];
 extern u16 data_0211a238[];
 extern E data_0212e4ec[];
 extern void func_02084898(void);
@@ -12,7 +12,7 @@ void func_0208492c(void)
 {
     s32 i;
     func_02084898();
-    MI_CpuFill8(data_0212e4e8, 0, 0x5e0);
+    MI_CpuFill8(gMsgGroups, 0, 0x5e0);
     i = 0;
     goto cond;
 body:

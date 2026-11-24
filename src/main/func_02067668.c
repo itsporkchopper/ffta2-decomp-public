@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_02084af8(u32, u32, u32);
+extern s32 Msg_LoadGroup(u32, u32, u32);
 extern s32 func_02084a98(u32);
 void func_02067668(u32 *p)
 {
@@ -11,7 +11,7 @@ void func_02067668(u32 *p)
 body:
     ((void (*)(u32))p[3])(one);
 cond:
-    if (func_02084af8(a, b, c) == 0) goto body;
+    if (Msg_LoadGroup(a, b, c) == 0) goto body;
     c = 1;
     b = 0x2f;
     for (;;) {

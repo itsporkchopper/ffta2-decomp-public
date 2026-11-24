@@ -3,10 +3,10 @@ extern void func_020e52fc(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void *func_020e501c(void *, s32, void *);
 extern void func_020e2e28(void *);
-extern void func_0201dcb8(void *);
+extern void Task_Kill(void *);
 extern void func_020b2658(void *);
 extern void func_020ea88c(void *);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 extern void func_020a18a4(s32, void *);
 extern void func_020e50b8(void *);
 extern float _fadd(float, float);
@@ -84,7 +84,7 @@ s32 func_020e3088(O *o, u32 *m) {
         }
         if (o->c8.f0) {
             if (o->e4) {
-                func_0201dcb8(o->e4);
+                Task_Kill(o->e4);
                 o->e4 = 0;
             }
             if (o != 0) o->f78 |= 0x80;
@@ -107,7 +107,7 @@ s32 func_020e3088(O *o, u32 *m) {
             o->e0 = 0;
         }
         if (o->dc) {
-            func_0201f188(o->dc);
+            Mem_Free(o->dc);
             o->dc = 0;
         }
         if (o->ac != -1) {

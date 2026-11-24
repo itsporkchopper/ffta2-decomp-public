@@ -6,7 +6,7 @@ extern u32 func_020d3a5c(void);
 extern u32 func_020f6458(void);
 extern u32 func_020d0c50(u32 a);
 extern void func_020d0c78(u32 a, u8 b);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 extern u16 *func_020cb930(u32 a);
 extern void func_020f1358(u32 a, u32 b);
 #pragma opt_lifetimes off
@@ -39,7 +39,7 @@ b2:
     id = data_0211b658[i];
     v = func_020d0c50(id);
     if ((s32)v >= (s32)n) {
-        v = (func_0201eb88(0) >> 16) % n;
+        v = (Rand_NextU32(0) >> 16) % n;
     } else {
         func_020d0c78(id, v + 1);
     }

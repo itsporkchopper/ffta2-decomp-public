@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_0204867c(u32 c, s32 *r, s32 *g, s32 *b);
+extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
 extern void func_0204856c(s32 *o0, s32 *o1, s32 *o2, s32 f0, s32 f1, s32 f2, s32 t0, s32 t1, s32 t2, s32 t);
 void func_020486b0(u16 *dst, u16 *src, u32 tint, s32 t, unsigned long n)
 {
@@ -9,12 +9,12 @@ void func_020486b0(u16 *dst, u16 *src, u32 tint, s32 t, unsigned long n)
     s32 a, c, d;
     unsigned long i;
     u32 bv, gv;
-    func_0204867c(tint, &R0, &G0, &B0);
+    Color_Bgr555ToFx32(tint, &R0, &G0, &B0);
     i = 0;
     tt = t << 12;
     goto cond;
 body:
-    func_0204867c(src[i], &r, &g, &b);
+    Color_Bgr555ToFx32(src[i], &r, &g, &b);
     a = r + R0;
     gv = g;
     c = gv + G0;

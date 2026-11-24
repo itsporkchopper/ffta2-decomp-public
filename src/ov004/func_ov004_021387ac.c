@@ -12,7 +12,7 @@ typedef struct { u32 pad[3]; void (*fn)(int); } O;
 typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f4 : 1; } Q;
 
 extern const u16 data_ov004_0213dd88[2];
-extern int func_0201ead8(void);
+extern int Pad_GetPressed(void);
 extern int func_020ca450(void);
 extern int Touch_GetPos(u8 *, u8 *);
 extern Q *func_020e89a0(void);
@@ -48,7 +48,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     arr[1] = data_ov004_0213dd88[1];
     do {
     for (;;) {
-        r4 = func_0201ead8();
+        r4 = Pad_GetPressed();
         if (func_020ca450() & 2) {
             if (Touch_GetPos(&pa, &pb) != 0) r4 = 1;
         }

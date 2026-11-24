@@ -15,9 +15,9 @@ extern BOOL func_02059d78(V *a, V *b, V *c);
 extern s32 func_02059dd0(s32 ang, V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void func_0204304c(F4 *out, F4 *p, s32 n, float t);
-extern void func_0201f188(void *o);
+extern void Mem_Free(void *o);
 extern BOOL func_0205a4c4(void *o);
-extern void *func_020415ec(void *a, void *b);
+extern void *List_Remove(void *a, void *b);
 
 typedef struct {
     u8 p0[0x30]; s16 x; s16 z; s16 y; u8 p1[0xc4 - 0x36]; struct { u8 p[0x12]; u16 f12; } *fc4;
@@ -153,11 +153,11 @@ void func_02059e2c(Ctx *c)
     }
     func_02063e1c(s->obj, 0);
     o = s->obj;
-    func_0201f188(s);
+    Mem_Free(s);
     for (;;) {
         if (func_0205a4c4(o) != 0) break;
         c->yield(1);
     }
     o->fc4->f12 = 0;
-    o->fc4 = func_020415ec(o->fc4, o->fc4);
+    o->fc4 = List_Remove(o->fc4, o->fc4);
 }

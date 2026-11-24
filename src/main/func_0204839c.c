@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_propagation off
-extern void func_0204867c(u32 c, s32 *r, s32 *g, s32 *b);
+extern void Color_Bgr555ToFx32(u32 c, s32 *r, s32 *g, s32 *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern s32 func_0204820c(u32 c);
 extern s32 func_0204925c();
@@ -28,7 +28,7 @@ u16 func_0204839c(u32 c, u32 x)
     s = data_02114774[(ang >> 4) * 2];
     h = ((fxm(s, 0xd000) + 0x12000) >> 12) & 0x1f;
     f = h << 12;
-    func_0204867c(x, &r1, &g1, &b1);
+    Color_Bgr555ToFx32(x, &r1, &g1, &b1);
     r = FX_Div(fxm(f, r1), 0x1f000) >> 12;
     g = FX_Div(fxm(f, g1), 0x1f000) >> 12;
     b = FX_Div(fxm(f, b1), 0x1f000) >> 12;

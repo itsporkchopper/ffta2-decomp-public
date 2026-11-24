@@ -6,7 +6,7 @@ extern void func_0201ffe8(u32 h);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void *func_021143f0(u32 a, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u8 *func_02086094(u32 a, u32 n);
+extern u8 *Mem_AllocSigned(u32 a, u32 n);
 extern void func_02030454(void *p);
 #pragma opt_strength_reduction off
 s32 func_021026a4(O *o)
@@ -58,7 +58,7 @@ s32 func_021026a4(O *o)
         if (i < o->f8) goto ibody;
         MI_CpuCopy8(o->f4 + pos, &o->f10, 4);
         MI_CpuCopy8(o->f4 + (pos + 4), &o->f14, 4);
-        o->f18 = func_02086094(k, o->f14);
+        o->f18 = Mem_AllocSigned(k, o->f14);
         MI_CpuCopy8(o->f4 + (pos + 8), o->f18, o->f14);
         o->f1c = -1;
         func_02030454(o->f4);

@@ -29,7 +29,7 @@ typedef struct G {
 extern G *data_ov006_02136200;
 extern volatile s8 data_021318a6;
 extern u8 *func_020e89a0(void);
-extern u16 func_0201eac8(void);
+extern u16 Pad_GetHeld(void);
 extern u32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca90c(s32, u8, u8);
@@ -40,7 +40,7 @@ void func_ov006_02135db8(void)
 {
     P *pp = data_ov006_02136200->f2c;
     u8 *p = func_020e89a0();
-    u16 fl = func_0201eac8();
+    u16 fl = Pad_GetHeld();
     s32 t;
     s32 i;
     G *gg;

@@ -38,7 +38,7 @@ extern s32 func_020bb9e0(s32, s32, void *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_ov011_02140778(s32);
 extern void func_0208a780(void *, void *, s32, s32, s32);
-extern void *func_0201f134(s32, s32, s32, s32);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void *func_ov011_02143b98(void);
 extern s32 func_0208ac10(void);
 extern void func_02111490(void *);
@@ -69,7 +69,7 @@ c1:
     func_0208a780(buf, dst, 4, g->b145, func_ov011_02140778(1));
     m = (g->b145 + 2) * 0x70;
     size = m; sg = m < 0 ? 0 : (size = m, 1);
-    g->e8 = func_0201f134(7, size >= 0 ? size : -size, 2, sg);
+    g->e8 = Mem_AllocFromHeap(7, size >= 0 ? size : -size, 2, sg);
     MI_CpuFill8(g->e8, 0, size);
     g->p10 = func_ov011_02143b98();
     i = 0;

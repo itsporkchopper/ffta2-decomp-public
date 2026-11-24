@@ -30,13 +30,13 @@ extern s32 func_020b204c(void *a);
 extern void func_020e0f6c(void);
 extern s32 func_0210cea4(void);
 extern void func_02112c40(void *a, s32 b);
-extern void func_0201dcb8(void *a);
+extern void Task_Kill(void *a);
 extern void func_02083d20(void);
 extern void func_020a3924(u32 a);
 extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
-extern void func_0201f188(void *a);
+extern void Mem_Free(void *a);
 extern void func_020a152c(void);
 extern void func_020cab94(void);
 extern void func_0201ee78(s32 a);
@@ -74,10 +74,10 @@ void func_ov009_021339fc(C *c)
         if (func_020b204c(p)) break;
         c->cb(one);
     }
-    func_0201dcb8(data_ov009_02134e6c->w8);
-    func_0201dcb8(data_ov009_02134e6c->wc);
-    func_0201dcb8(data_ov009_02134e6c->w10);
-    func_0201dcb8(data_ov009_02134e6c->w14);
+    Task_Kill(data_ov009_02134e6c->w8);
+    Task_Kill(data_ov009_02134e6c->wc);
+    Task_Kill(data_ov009_02134e6c->w10);
+    Task_Kill(data_ov009_02134e6c->w14);
     func_02083d20();
     func_020a3924(data_ov009_02134e6c->w0);
     func_020a3924(data_0212f280);
@@ -85,9 +85,9 @@ void func_ov009_021339fc(C *c)
     func_020a2c4c();
     func_020a3cb8();
     func_020b1950();
-    func_0201f188(data_ov009_02134e68);
-    func_0201f188(data_ov009_02134e64);
-    func_0201f188(data_ov009_02134e6c);
+    Mem_Free(data_ov009_02134e68);
+    Mem_Free(data_ov009_02134e64);
+    Mem_Free(data_ov009_02134e6c);
     func_020a152c();
     if (func_0210cea4() == 2) {
         func_020cab94();

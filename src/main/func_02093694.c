@@ -5,12 +5,12 @@ extern u8 data_0211cde0[];
 extern s32 func_020a3f8c();
 extern s32 func_0201d63c();
 extern void OS_SPrintf();
-extern void func_0201f188();
+extern void Mem_Free();
 void func_02093694(void)
 {
     u8 buf[0x40];
     if (data_0212ef24.f[1] != 0) {
-        func_0201f188();
+        Mem_Free();
         data_0212ef24.f[1] = 0;
     }
     OS_SPrintf(buf, data_0211cde0, func_0201d63c());

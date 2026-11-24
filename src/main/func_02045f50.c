@@ -22,7 +22,7 @@ extern s32 func_0204540c(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d);
 extern void func_02090140(u8 *a, u8 *b);
 extern s32 func_020b5424(s32 a, s32 b);
 extern s32 func_020b4e18(s32 a, s32 b);
-extern void func_02047564(s32 d, s8 *x, s8 *y);
+extern void Dir_GetDelta(s32 d, s8 *x, s8 *y);
 extern s32 func_02045218(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern s32 func_020bb9e0(s32 a, s32 b, s32 *c, s32 d);
 extern s32 func_02065ec4(s32 a);
@@ -147,7 +147,7 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         case 1: v = 0; break;
         case 3: v = 2; break;
         }
-        func_02047564(v, (s8 *)&v37, (s8 *)&v36);
+        Dir_GetDelta(v, (s8 *)&v37, (s8 *)&v36);
         return func_02045218(out, ptr, (s8)a5, (s8)a6, (s8)(a5 + (s8)v37), (s8)(a6 + (s8)v36), 0xff, s->b0e << 4, v39, v38);
     case 11:
         i = cnt = 0;
@@ -243,7 +243,7 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         case 1: t = 0; break;
         case 3: t = 2; break;
         }
-        func_02047564(t, (s8 *)&v33, (s8 *)&v32);
+        Dir_GetDelta(t, (s8 *)&v33, (s8 *)&v32);
         return func_02045218(out, ptr, (s8)a5, (s8)a6, (s8)(a5 + (s8)v33), (s8)(a6 + (s8)v32), s->b0d, s->b0e << 4, v35, v34);
     case 19:
         if (func_020967dc(0x7f) == 0xff) return 0;

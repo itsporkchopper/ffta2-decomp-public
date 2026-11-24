@@ -20,7 +20,7 @@ extern void func_02041a68(S *s);
 extern void MI_CpuCopy8(u8 *src, void *dst, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void *func_02030214(u32 n, u32 b);
-extern void *func_02086094(s32 a, u32 n);
+extern void *Mem_AllocSigned(s32 a, u32 n);
 extern s32 func_020a1768(s32 a, u32 n);
 extern void func_020835f8(s32 a, s32 b, u8 *c, u32 d);
 extern s32 data_0211c110;
@@ -76,7 +76,7 @@ icond:
     if (i < s->f10) goto ibody;
     MI_CpuCopy8(c, &s->f18, 4);
     c += 4;
-    s->f1c = func_02086094(5, s->f18);
+    s->f1c = Mem_AllocSigned(5, s->f18);
     MI_CpuCopy8(c, s->f1c, s->f18);
     n = s->f18;
     if (data_0211c110 == 4) {

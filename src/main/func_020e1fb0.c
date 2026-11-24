@@ -42,7 +42,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020b2800(u32 a, Req *r);
-extern void func_020850f8(u16 a, u32 *b, void *c);
+extern void Msg_GetString(u16 a, u32 *b, void *c);
 extern s32 func_02055ab0(void *a, void *b);
 extern void func_0205370c(void);
 extern void func_0205668c(s32 h, s32 i);
@@ -66,7 +66,7 @@ b1:
     q.idx = i;
     MI_CpuFill8(&w.id, 0, 8);
     func_020b2800(o->f7c, &q);
-    func_020850f8(w.id, &s.a[i], &w);
+    Msg_GetString(w.id, &s.a[i], &w);
     if (w.a != 0) {
         *(u32 *)s.rest = w.a;
     }

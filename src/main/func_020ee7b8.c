@@ -4,7 +4,7 @@ extern E *func_020ee598(void *);
 extern s32 func_020e8e90(u32, u32);
 extern s32 func_020a1768(s32, s32);
 extern u32 func_020e8ea4(u32, u32);
-extern void *func_020427b8(void);
+extern void *Mem_AllocHeap5Tail(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020e90b8(void *, s32);
 extern void func_020ee5d8(void *, E *);
@@ -29,7 +29,7 @@ E *func_020ee7b8(u8 *g, u32 v, u32 u, u32 i, u32 j)
     e->f14 = 0;
     e->f1c = 0.016666668f;
     n = func_020e8ea4(a, b);
-    e->f10 = func_020427b8();
+    e->f10 = Mem_AllocHeap5Tail();
     MI_CpuFill8(e->f10, 0, n);
     e->f10->f4 = a;
     e->f10->f0 = b;

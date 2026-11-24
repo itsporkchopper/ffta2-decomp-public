@@ -49,7 +49,7 @@ extern s32 func_02046b68(void *, u32, s32, s32, s32);
 extern s32 func_02045f50(void *, u32, u32, u32, u32, s32, s32, s32, s32);
 extern u32 func_0207b988(u32, E *);
 extern s32 func_0207b9b8(u32);
-extern u8 *func_020427d8(s32);
+extern u8 *Mem_AllocHeap5(s32);
 extern Item *func_0207b9f0(u32, s32);
 extern s32 func_02047068(u16);
 extern void func_02045a0c(u8 *, s32);
@@ -60,7 +60,7 @@ extern s32 func_02071c1c(u8 *, u32, u32, u32);
 extern s32 func_020770c4(u8 *, A *, E *, s32, s32);
 extern s32 func_02070acc(Rs *, L *);
 extern void func_02075690(u32, Rs *, s32, u32, u32);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 extern u16 func_02077008(void);
 extern s32 func_02048ca8(u16);
 extern u32 func_020fbe20(u8 *, u32, u32, u32);
@@ -116,9 +116,9 @@ extern s32 func_020760e8(R *, s16 *);
 extern s32 func_020635d0(u32, s32);
 extern void func_02075f40(void *, u32, u32, u32, u32, u32, s32);
 extern void func_02076080(R *, u32);
-extern void func_02047564(u32, u8 *, u8 *);
-extern u8 *func_020427b8(u32);
-extern u32 func_020415a0(u32, void *);
+extern void Dir_GetDelta(u32, u8 *, u8 *);
+extern u8 *Mem_AllocHeap5Tail(u32);
+extern u32 List_Append(u32, void *);
 extern s32 func_020470b4(u16);
 extern u32 func_02045908(u8 *);
 extern u32 func_020458f4(u32);
@@ -139,7 +139,7 @@ extern void func_02090140(u8 *, u8 *);
 extern s32 func_020631c8(u32, u8 *);
 extern s32 func_02063204(u32 *, s32, u8 *, s32);
 extern s32 func_0205cc84(u32, s32, s32);
-extern u32 func_0201eb88(u32);
+extern u32 Rand_NextU32(u32);
 extern u32 func_02059a0c(u8 *, u32);
 extern void func_0205e974(u32, u32);
 extern s32 func_020643cc(u8 *, u32);
@@ -279,7 +279,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     } else {
         sbc = func_02045f50(0, e->f38, e->f2e, (u16)d->fc, (d->b11 ? 0x20 : 0) | 1, p4, p5, (s8)e->a.x, (s8)e->a.y);
     }
-    sc8 = func_020427d8(sbc << 1);
+    sc8 = Mem_AllocHeap5(sbc << 1);
     if ((d->kind == 4 && func_0207b988(p0, e) != 0) || d->b10) {
         s44 = func_0207b988(p0, e);
         i = 0;
@@ -370,7 +370,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     c77e38:
         if (j < (s32)cnt) goto b77e14;
         func_02075690(p0, res3b4, cnt, e->f38, 0);
-        func_0201f188(sc8);
+        Mem_Free(sc8);
         return 0;
     }
     if (e->a.fc == 0x15f) {
@@ -385,7 +385,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         res3b4[0].f0 = 0x40;
         func_02075690(p0, res3b4, 1, e->f38, 0);
         e->f35 = 0xa;
-        func_0201f188(sc8);
+        Mem_Free(sc8);
         return 0;
     }
     if (d->kind == 0 && scc->b11 != 0) {
@@ -394,7 +394,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     s90 = func_020770c4(g, d, e, p13, p7);
     if (s90 < 0) {
         func_02072690(p0, e);
-        func_0201f188(sc8);
+        Mem_Free(sc8);
         return 0;
     }
     sa0 = (s16)abs(s90 - func_020b4e18(e->f38, 0x1f));
@@ -721,11 +721,11 @@ l7926c:
             }
             if (flg(e->f38, 1)) {
                 if (!flg(r6, 1)) {
-                    O8 *bk = (O8 *)func_020427b8(0x20);
+                    O8 *bk = (O8 *)Mem_AllocHeap5Tail(0x20);
                     MI_CpuFill8(bk, 0, 0x20);
                     *(u16 *)((u8 *)bk + 0x10) = d->t18.half;
                     *(u8 *)((u8 *)bk + 0x1c) = 0;
-                    *(u32 *)(p0 + 0x18) = func_020415a0(*(u32 *)(p0 + 0x18), bk);
+                    *(u32 *)(p0 + 0x18) = List_Append(*(u32 *)(p0 + 0x18), bk);
                 }
             }
             if (!flg(r6, 1)) func_020f1358(d->t18.half, 1);
@@ -794,7 +794,7 @@ l7926c:
             if (func_02076354(res, r7) != 0) s70 = 1;
             if (func_0207631c(res, r7) != 0) s6c = 1;
             if (func_020763f4(res, r7) != 0) {
-                func_02047564(e->f34, &q.q137, &q.q136);
+                Dir_GetDelta(e->f34, &q.q137, &q.q136);
                 q.q137 *= -1;
                 q.q136 *= -1;
                 s70 |= func_02076bb8(g, x7c, y78, 0x31f, r6, e->f38, r, p8, p7, func_020475bc(q.q137, q.q136), 0, 1, wk308);
@@ -888,9 +888,9 @@ l79d44:
             } else {
                 s54 = func_02066dc8(tl, 0xc);
                 if (func_020474c0(id) != 0) {
-                    func_0201f188(sc8);
+                    Mem_Free(sc8);
                     func_02090140(&q.q135, &q.q134);
-                    sc8 = func_020427d8(func_020631c8(e->f38, 0) << 1);
+                    sc8 = Mem_AllocHeap5(func_020631c8(e->f38, 0) << 1);
                     sbc = func_020631c8(e->f38, sc8);
                 }
                 s54 = func_02063204(tl, s54, sc8, sbc);
@@ -937,7 +937,7 @@ l79d44:
                 r->u.el[0].f6 = func_0205ea6c(e->f38, 0);
                 s50[8] = sc4[0];
                 s50[9] = sc4[1];
-                func_02065db0(tl[k3], func_0201eb88(0) & 3);
+                func_02065db0(tl[k3], Rand_NextU32(0) & 3);
                 r->dir = s50[0xa];
                 r->f18 = 0xfffe;
                 s8c = func_02062df8(tl[k3], (u16)e->a.fc);
@@ -969,7 +969,7 @@ l79d44:
     e->f32 = func_020623ec(e->f38);
     if (s98 != 0) {
         O8 *po = (O8 *)p8;
-        po->f0c = func_020415a0(po->f0c, s98);
+        po->f0c = List_Append(po->f0c, s98);
     }
     if (func_0207b9b8(e) == 0) {
         s9c |= 2;
@@ -977,7 +977,7 @@ l79d44:
     }
     func_020831d8(wk308);
     func_020766b0(e);
-    func_0201f188(sc8);
+    Mem_Free(sc8);
     func_0207680c(p0, g, p8, p7);
     return s9c;
 }

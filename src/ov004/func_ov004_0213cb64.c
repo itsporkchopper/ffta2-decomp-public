@@ -12,8 +12,8 @@ typedef struct { u8 *p; u32 b; D *d; } G;
 extern G gAuction;
 extern void func_ov004_0213d264(void);
 extern void func_ov004_021339a4(s32);
-extern void func_0201dcf4(s32);
-extern void func_0201dd54(s32);
+extern void Task_Pause(s32);
+extern void Task_Resume(s32);
 extern void func_020e7e38(s32);
 extern s32 func_ov004_0213c99c(C *, s32, s32);
 extern void func_02027e44(s32);
@@ -28,8 +28,8 @@ s32 func_ov004_0213cb64(C *a, u32 keys)
     func_ov004_0213d264();
     func_ov004_021339a4(1);
     gAuction.d->f9a0 = 1;
-    func_0201dcf4(gAuction.d->d58);
-    func_0201dcf4(gAuction.d->d5c);
+    Task_Pause(gAuction.d->d58);
+    Task_Pause(gAuction.d->d5c);
     i = 0;
     goto c1;
 b1:
@@ -37,7 +37,7 @@ b1:
         s32 off = i * 0x18;
         E *e0 = ((D0 *)gAuction.d)->ents;
         s32 h = ((E *)((u8 *)e0 + off))->a;
-        if (h != 0) func_0201dcf4(h);
+        if (h != 0) Task_Pause(h);
     }
     i++;
 c1:
@@ -46,8 +46,8 @@ c1:
     r = func_ov004_0213c99c(a, 0xabe5, 0x40);
     func_ov004_021339a4(0);
     gAuction.d->f9a0 = 0;
-    func_0201dd54(gAuction.d->d58);
-    func_0201dd54(gAuction.d->d5c);
+    Task_Resume(gAuction.d->d58);
+    Task_Resume(gAuction.d->d5c);
     func_020e7e38(0);
     if (r != 0) {
         if (gAuction.d->d84 != 0) {
@@ -63,7 +63,7 @@ b2:
             D0 *d = (D0 *)((u8 *)gAuction.d + off);
             if (d->ents[0].a != 0) {
                 d->ents[0].b = 1;
-                func_0201dd54(((D0 *)((u8 *)gAuction.d + off))->ents[0].a);
+                Task_Resume(((D0 *)((u8 *)gAuction.d + off))->ents[0].a);
             }
         }
         i++;
@@ -78,7 +78,7 @@ b3:
             s32 off = i * 0x18;
         E *e0 = ((D0 *)gAuction.d)->ents;
         s32 h = ((E *)((u8 *)e0 + off))->a;
-            if (h != 0) func_0201dd54(h);
+            if (h != 0) Task_Resume(h);
         }
         i++;
 c3:

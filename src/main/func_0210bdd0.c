@@ -8,7 +8,7 @@ typedef struct {
 } O;
 
 extern void *func_020b1888(void *p, u32 id);
-extern void *func_020850f8(u32 a, u32 b, s32 *out);
+extern void *Msg_GetString(u32 a, u32 b, s32 *out);
 extern void *func_0204b328(void *p);
 extern void func_020b02dc(void *p, void *q, s32 v);
 
@@ -25,7 +25,7 @@ void func_0210bdd0(O *o, u32 v)
         x = (u16)(x + v);
     }
     p = func_020b1888(o->sub, 10);
-    q = func_020850f8(x, 0, &out);
+    q = Msg_GetString(x, 0, &out);
     func_020b02dc(p, q, out);
     p = func_020b1888(o->sub, 11);
     if (q != 0) q = func_0204b328(q);

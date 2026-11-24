@@ -5,7 +5,7 @@ typedef struct {
 } Self;
 
 extern s32 func_0205355c(s32);
-extern s32 func_0201ead8(void);
+extern s32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern void func_0205373c(s32);
 extern u8 func_02053a58(s32);
@@ -17,7 +17,7 @@ BOOL func_ov011_0213f328(Self *self, u8 *out, u32 flags, s32 c) {
     case 3:
         if (c != 0) break;
         if (flags & 4) break;
-        r = func_0201ead8();
+        r = Pad_GetPressed();
         if (func_020ca450() & 2) {
             r = 1;
         }

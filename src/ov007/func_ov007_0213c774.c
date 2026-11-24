@@ -16,8 +16,8 @@ typedef struct {
     void *ff8;
 } O;
 
-extern u32 func_0201ead8(void);
-extern u32 func_0201eae8(void);
+extern u32 Pad_GetPressed(void);
+extern u32 Pad_GetRepeat(void);
 extern u32 func_020ca450(void);
 extern u32 func_020e0cc0(u32);
 extern u32 Touch_GetPos(u8 *, u8 *);
@@ -41,8 +41,8 @@ void func_ov007_0213c774(O *o)
     u32 a;
     u8 *p;
     u8 v[4];
-    a = func_0201ead8();
-    b = func_0201eae8();
+    a = Pad_GetPressed();
+    b = Pad_GetRepeat();
     t = func_020ca450();
     res = 0x13;
     changed = 0;

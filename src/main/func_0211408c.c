@@ -10,22 +10,22 @@ extern u32 data_02132eb4[];
 extern char data_02132f8c[];
 extern char data_02132f94[];
 extern u32 data_0211e8d0;
-extern s32 func_02086094(s32 a, u32 b);
+extern s32 Mem_AllocSigned(s32 a, u32 b);
 extern void func_02114000(s32 a);
 extern void func_021143b8(s32 a);
 extern u32 func_02113fd4(u32 a);
 extern u32 func_020860b8(s32 a, u32 b);
 extern void MI_CpuFill8(u32 a, u32 b, u32 c);
 extern void func_02086284(void *a, void *b);
-extern E *func_020861a0(void *a, s32 b, s32 c);
-extern void func_02085864(void *a, void *b);
+extern E *Pool_AllocEntryThunk(void *a, s32 b, s32 c);
+extern void DList_Append(void *a, void *b);
 extern void func_0211465c(void);
 void func_0211408c(void)
 {
     u8 i;
     E *e;
     data_02132ea0.f4 = 0x29ee0;
-    data_02132ea0.f0 = func_02086094(4, 0x29ee0);
+    data_02132ea0.f0 = Mem_AllocSigned(4, 0x29ee0);
     func_02114000(0x258);
     if (data_0211e8d0 != 0) {
         s16 n = 0x80;
@@ -50,10 +50,10 @@ cond1:
         data_02132f3c[4].f10 = 4;
         data_02132f3c[4].f0 = func_020860b8(3, 0xb400);
         data_02132f3c[4].f4 = 0xb400;
-        e = func_020861a0(data_02132eb4, 3, 0x14);
+        e = Pool_AllocEntryThunk(data_02132eb4, 3, 0x14);
         e->f8 = data_02132f3c[4].f0;
         e->fc = data_02132f3c[4].f4;
-        func_02085864(e, data_02132f94);
+        DList_Append(e, data_02132f94);
         data_0211e8d0 = 0;
     }
     i = 0;
@@ -62,10 +62,10 @@ body2:
     if (i != 2) {
         if (i != 3) {
             if (i != 4) {
-                e = func_020861a0(data_02132eb4, 4, 0x14);
+                e = Pool_AllocEntryThunk(data_02132eb4, 4, 0x14);
                 e->f8 = data_02132f3c[i].f0;
                 e->fc = data_02132f40[i].f0;
-                func_02085864(e, &data_02132f3c[i].f8);
+                DList_Append(e, &data_02132f3c[i].f8);
             }
         }
     }

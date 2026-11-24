@@ -8,7 +8,7 @@ typedef struct {
 } G;
 
 extern G *data_02128fac;
-extern void func_0208610c(u32 a);
+extern void Mem_FreeThunk(u32 a);
 
 void func_020416c8(void)
 {
@@ -20,14 +20,14 @@ void func_020416c8(void)
     goto cond;
 body:
     if (data_02128fac->f4[i] != 0) {
-        func_0208610c(data_02128fac->f4[i]);
+        Mem_FreeThunk(data_02128fac->f4[i]);
     }
     i = i + 1;
 cond:
     if (i < 2) goto body;
     if (data_02128fac->f10 != 0) {
-        func_0208610c(data_02128fac->f10);
+        Mem_FreeThunk(data_02128fac->f10);
     }
-    func_0208610c((u32)data_02128fac);
+    Mem_FreeThunk((u32)data_02128fac);
     data_02128fac = 0;
 }

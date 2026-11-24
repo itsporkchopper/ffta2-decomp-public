@@ -23,7 +23,7 @@ extern T510 data_02130510;
 extern void func_02101ea8(void *, s32);
 extern void DC_FlushRange(u32, u32);
 extern void GXS_LoadOBJPltt(u32, u32, u32);
-extern void func_0208610c(void *a);
+extern void Mem_FreeThunk(void *a);
 extern struct { u32 pad[4]; u32 f10; u32 f14; u32 f18; } data_02130dec;
 extern char data_02130dc8[];
 
@@ -36,7 +36,7 @@ void func_020aa2b8(void)
     DC_FlushRange(data_02130dec.f14, data_02130dec.f10);
     GXS_LoadOBJPltt(data_02130dec.f14, data_02130dec.f18, data_02130dec.f10);
     if (data_02130510.f6d6 != 0) return;
-    func_0208610c((void *)data_02130dec.f14);
+    Mem_FreeThunk((void *)data_02130dec.f14);
     data_02130dec.f14 = 0;
 }
 
@@ -77,7 +77,7 @@ extern void func_020af614(void);
 extern void func_020a88d8(void);
 extern void func_020a90f8(s32 a);
 extern void func_020a6ce8(s32 a, s32 b);
-extern s32 func_02084af8(s32 a, s32 b, s32 c);
+extern s32 Msg_LoadGroup(s32 a, s32 b, s32 c);
 extern s32 func_02084a98(s32 a);
 extern void func_02084d38(s32 a);
 extern void GX_SetBankForLCDC(s32 a);
@@ -91,7 +91,7 @@ extern void func_020aa2b8(void);
 extern void *func_020a5b6c(void *a);
 extern void func_020a5c04(void *);
 extern s32 func_020a5c70(void *);
-extern void *func_02086094(s32 a, s32 b);
+extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void func_020adf88(void);
 extern void func_020883f4(s32 a, s32 b, s32 c);
 extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
@@ -181,8 +181,8 @@ void func_020aa33c(void)
     case 9:
     case 11:
         if (d38 != 0) {
-            v38 = func_02084af8(5, 0xe, 1);
-            v3c = func_02084af8(5, 0xf, 1);
+            v38 = Msg_LoadGroup(5, 0xe, 1);
+            v3c = Msg_LoadGroup(5, 0xf, 1);
             d38 = 0;
         }
         if (v38 != 0) {
@@ -255,8 +255,8 @@ void func_020aa33c(void)
         if (i != 9) return;
         if (data_02130510.f76d == 1) {
             if (v40 == 0 && v44 == 0) {
-                v40 = func_02086094(5, 0xf00);
-                v44 = func_02086094(5, 0xc0);
+                v40 = Mem_AllocSigned(5, 0xf00);
+                v44 = Mem_AllocSigned(5, 0xc0);
                 func_020adf88();
                 func_020883f4(2, 2 - 6, 0);
                 func_020bb9e0(2, 0, arr, 6);
@@ -269,9 +269,9 @@ void func_020aa33c(void)
                 if (i < 6) goto b3;
             }
             if (func_020ae6a0(v40, v44) == 0) return;
-            func_0208610c(v40);
+            Mem_FreeThunk(v40);
             v40 = 0;
-            func_0208610c(v44);
+            Mem_FreeThunk(v44);
             v44 = 0;
         }
         state = 7;

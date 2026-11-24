@@ -71,8 +71,8 @@ extern void *func_0210b118(void *p);
 extern s32 func_0210cc30(void *p);
 extern void func_020b2658(void *o);
 extern void func_020b1fdc(void *o);
-extern s32 func_0201ead8(void);
-extern s32 func_0201eae8(void);
+extern s32 Pad_GetPressed(void);
+extern s32 Pad_GetRepeat(void);
 extern s32 func_020ca450(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca7b4(void *p, u32 a, u32 b, s32 c);
@@ -219,8 +219,8 @@ u32 func_0210c2d0(O *o, Msg *m)
     case 12: {
         s32 a, b, c, ch;
         u8 x1, x0;
-        a = func_0201ead8();
-        b = func_0201eae8();
+        a = Pad_GetPressed();
+        b = Pad_GetRepeat();
         c = func_020ca450();
         ch = 0;
         if (!o->f80_0) break;

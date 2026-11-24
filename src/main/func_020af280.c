@@ -3,7 +3,7 @@ extern struct { u8 pad[0x860]; u32 f860; u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; u32
 extern struct { u32 pad[5]; u32 f14; u32 pad2; u32 f1c; } data_02130174;
 extern void func_020adb38(void);
 extern void func_020adbf4(u32);
-extern void func_0201dcb8(u32);
+extern void Task_Kill(u32);
 void func_020af280(void)
 {
     func_020adb38();
@@ -12,7 +12,7 @@ void func_020af280(void)
     data_02130510.f0 = 1;
     data_02130510.f3 = 1;
     if (data_02130510.f860 != 0) {
-        func_0201dcb8(data_02130510.f860);
+        Task_Kill(data_02130510.f860);
         data_02130510.f860 = 0;
     }
     if (data_02130174.f1c != 0) {

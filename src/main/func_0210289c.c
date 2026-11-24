@@ -4,7 +4,7 @@ typedef struct { u32 f0; u8 *f4; u32 f8; E *fc; u32 f10, f14; u8 *f18; s32 f1c; 
 extern s32 func_020a1768(u32 a, u32 b);
 extern void DC_FlushRange(u8 *a, u32 b);
 extern void GXS_LoadOBJ(u8 *a, s32 b, u32 c);
-extern void func_0208610c(u8 *p);
+extern void Mem_FreeThunk(u8 *p);
 void func_0210289c(O *o)
 {
     if (o->f1c != -1) {
@@ -16,6 +16,6 @@ void func_0210289c(O *o)
     if (o->f24 & 1) {
         return;
     }
-    func_0208610c(o->f18);
+    Mem_FreeThunk(o->f18);
     o->f18 = 0;
 }

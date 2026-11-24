@@ -2,7 +2,7 @@
 extern u8 *func_020e89a0(void);
 extern u16 *func_020cb7e0(u32 a);
 extern s32 func_020d0bf8(u16 a);
-extern u32 func_0201eb88(u32 a);
+extern u32 Rand_NextU32(u32 a);
 extern u64 _u32_div_f(u32 a, u32 b);
 
 #define ADD(o)                                   \
@@ -32,5 +32,5 @@ void func_ov003_02133990(u32 idx)
     ADD(10)
     ADD(12)
     ADD(14)
-    base[idx] = buf[(u32)(_u32_div_f(func_0201eb88(0), n) >> 32)];
+    base[idx] = buf[(u32)(_u32_div_f(Rand_NextU32(0), n) >> 32)];
 }

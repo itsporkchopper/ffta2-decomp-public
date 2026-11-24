@@ -18,7 +18,7 @@ extern s32 func_0208f200(void);
 extern void func_0208a5f0(s16 *, s16 *, s16 *, u32, u32);
 extern double _dflt(s32);
 extern s32 _dfix(double);
-extern void func_02085864(Node *, u8 *);
+extern void DList_Append(Node *, u8 *);
 
 s32 func_02022ca0(u32 a, u32 b, u32 c)
 {
@@ -35,6 +35,6 @@ s32 func_02022ca0(u32 a, u32 b, u32 c)
         n->f14 = (-y << 12) / 100;
         n->f18 = _dfix(128.0 * (0.2 * _dflt(z)));
     }
-    func_02085864(n, data_02127d04);
+    DList_Append(n, data_02127d04);
     return n->fc;
 }

@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } S;
 extern s32 func_02020000(u32 h);
 extern void func_0201ffe8(u32 h);
 extern void func_0203c9f0(void *p, void *q);
-extern void func_0201f188(void *p);
+extern void Mem_Free(void *p);
 void func_0203ca24(void *p, R *r, S *s)
 {
 w:  if (func_02020000(r->a) == 0) {
@@ -13,5 +13,5 @@ w:  if (func_02020000(r->a) == 0) {
     }
     func_0201ffe8(r->a);
     func_0203c9f0(p, r->b);
-    func_0201f188(r->b);
+    Mem_Free(r->b);
 }

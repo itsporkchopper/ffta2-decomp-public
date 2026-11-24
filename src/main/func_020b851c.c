@@ -13,8 +13,8 @@ typedef struct { u16 id; u16 x; u32 y; } Ent;
 typedef struct { u32 pad[8]; u32 flag : 1; } Rec;
 
 extern s32 func_020b4e18(s32 o, s32 n);
-extern Ent *func_0201f134(s32 a, s32 b, s32 c, s32 d);
-extern void func_0201f188(void *p);
+extern Ent *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
+extern void Mem_Free(void *p);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020b6b4c(s32 a, void *p, s32 o, W *w);
 extern Rec *func_020cb068(s32 id);
@@ -33,7 +33,7 @@ void func_020b851c(s32 a, s32 b, s32 c)
     if (z6(a)) {
         return;
     }
-    buf = func_0201f134(8, 0x100, 2, 0);
+    buf = Mem_AllocFromHeap(8, 0x100, 2, 0);
     MI_CpuFill8(&w, 0, 4);
     w.d = 0;
     w.e = 0;
@@ -54,5 +54,5 @@ body:
     i++;
 cond:
     if (i < n) goto body;
-    func_0201f188(buf);
+    Mem_Free(buf);
 }

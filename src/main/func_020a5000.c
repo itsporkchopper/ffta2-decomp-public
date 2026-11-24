@@ -2,7 +2,7 @@
 typedef struct { void *f0; u32 f4; u32 f8; u32 fc; } E;
 extern E data_0212f2cc[];
 extern void func_0201ffe8(void *p);
-extern void func_0201f188(u32 p);
+extern void Mem_Free(u32 p);
 void func_020a5000(u32 idx)
 {
     E *e;
@@ -13,7 +13,7 @@ void func_020a5000(u32 idx)
     }
     if (e->fc & 1) {
         if (e->f8 != 0) {
-            func_0201f188(e->f8);
+            Mem_Free(e->f8);
             e->f8 = 0;
         }
     } else {

@@ -2,7 +2,7 @@
 
 #pragma opt_lifetimes off
 
-extern void func_020850f8(u32, s32 *, s32 *);
+extern void Msg_GetString(u32, s32 *, s32 *);
 extern u32 func_02085498(u32, s32);
 
 u8 func_020daa00(u16 id, s32 n)
@@ -15,7 +15,7 @@ u8 func_020daa00(u16 id, s32 n)
     i = mx = 0;
     goto cond;
 body:
-    func_020850f8(id, &a, &b);
+    Msg_GetString(id, &a, &b);
     v = func_02085498(id, b);
     if (v > mx) mx = v;
     i++;

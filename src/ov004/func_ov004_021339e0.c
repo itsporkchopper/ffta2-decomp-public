@@ -3,14 +3,14 @@ typedef struct { u8 pad[0x18]; s32 f18, f1c, f20; } A24;
 typedef struct { u8 pad[0x1c]; s32 f1c, f20; u32 f24 : 1; } A28;
 typedef struct { A24 a1, a2; A28 a3, a4; u8 pad[0x18]; s32 fb0; } G;
 extern G *gAuction;
-extern G *func_0201f134(u32, s32, u32, s32);
+extern G *Mem_AllocFromHeap(u32, s32, u32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02101bc0(void *, s32, s32);
 void func_ov004_021339e0(s32 arg)
 {
     A24 *p;
     A28 *q;
-    gAuction = func_0201f134(arg, 0xb4, 3, 1);
+    gAuction = Mem_AllocFromHeap(arg, 0xb4, 3, 1);
     MI_CpuFill8(gAuction, 0, 0xb4);
     gAuction->fb0 = -1;
     p = &gAuction->a1;

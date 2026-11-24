@@ -17,7 +17,7 @@ typedef struct {
 
 extern Ent *func_0201fc38(u32 a, u32 b);
 extern s32 func_0201fea0(Ent *e);
-extern u32 func_0201f134(u32 a, s32 b, u32 c, s32 d);
+extern u32 Mem_AllocFromHeap(u32 a, s32 b, u32 c, s32 d);
 extern void func_0201ff60(Ent *e, u32 p, s32 n);
 
 Ent *func_0201fe48(u32 a, u32 b)
@@ -28,7 +28,7 @@ Ent *func_0201fe48(u32 a, u32 b)
     s32 m = n;
     f = n < 0 ? 0 : (m = n, 1);
     if (m < 0) m = -m;
-    e->f10 = func_0201f134(b, m, 1, f);
+    e->f10 = Mem_AllocFromHeap(b, m, 1, f);
     func_0201ff60(e, e->f10, n);
     return e;
 }

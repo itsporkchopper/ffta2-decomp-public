@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0201dcb8(void);
+extern void Task_Kill(void);
 extern void func_02089438(s32);
 extern void func_ov012_02133764(void);
 
@@ -12,7 +12,7 @@ void func_02113300(u8 *o)
         break;
     case 1:
         *(s32 *)(o + 8) = 2;
-        func_0201dcb8();
+        Task_Kill();
         func_02089438(0);
         break;
     default:

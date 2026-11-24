@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern void func_0203eef4(void *g, void *n);
-extern void *func_020415ec(void *p, void *n);
-extern void *func_020415a0(void *p, void *n);
+extern void *List_Remove(void *p, void *n);
+extern void *List_Append(void *p, void *n);
 
 typedef struct N {
     struct N *next;
@@ -27,6 +27,6 @@ c:
     if (n != 0) goto b;
     n = g->fa4;
     if (n == 0) return;
-    g->fa4 = func_020415ec(n, n);
-    g->fa4 = func_020415a0(g->fa4, n);
+    g->fa4 = List_Remove(n, n);
+    g->fa4 = List_Append(g->fa4, n);
 }

@@ -5,7 +5,7 @@ extern s32 func_020e8b6c(void);
 extern void func_02101f00(u8 *p, u32 a);
 extern void func_0210221c(u8 *p, u32 a, u32 b);
 extern void func_021025a8(u8 *p, u32 a, u32 b);
-extern void func_0201f188(u8 *p);
+extern void Mem_Free(u8 *p);
 #pragma opt_strength_reduction off
 void func_ov004_02133e24(void) {
     s32 i = 0;
@@ -22,6 +22,6 @@ cond:
     func_0210221c(gAuction + 0x24, 0, 1);
     func_021025a8(gAuction + 0x48, 0, 1);
     func_021025a8(gAuction + 0x70, 2, 1);
-    func_0201f188(gAuction);
+    Mem_Free(gAuction);
     gAuction = 0;
 }

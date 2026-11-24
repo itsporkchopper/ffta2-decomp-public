@@ -22,8 +22,8 @@ extern s32 func_02027cec(u32 a, u32 b);
 extern void func_020248b8(u32 a, void *b, u32 c);
 extern void func_020248f8(u32 a, u32 b);
 extern void func_02094bec(u8 *h, u32 a, u32 b);
-extern void func_0201ebc8(void *p, s32 a, s32 b, s32 c, s32 d);
-extern void func_0201ec58(void *p);
+extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void LineStepper_Step(void *p);
 extern s32 func_0201ecf0(void *p);
 extern void func_02094ddc(u8 *h, u32 a, u32 b);
 extern void func_0206e078(u8 *h, s16 *a, s16 *b, s16 *c);
@@ -108,7 +108,7 @@ void func_0209b344(S *s)
     case 8: {
         s32 a, b;
         h = o->f8;
-        func_0201ebc8((u8 *)o + 0x26, 0, 0, 0x1f, 0x10);
+        LineStepper_Init((u8 *)o + 0x26, 0, 0, 0x1f, 0x10);
         func_02094ddc(h, 0, 0);
         func_0206e078(h, &L.x, &L.y, &L.z);
         a = 0;
@@ -119,7 +119,7 @@ void func_0209b344(S *s)
         case 3: b = L.z; L.z = b + o->f49; a = L.z; break;
         case 1: b = L.x; L.x = b + o->f49; a = L.x; break;
         }
-        func_0201ebc8((u8 *)o + 0x10, a, 0, b, 0x10);
+        LineStepper_Init((u8 *)o + 0x10, a, 0, b, 0x10);
         func_0206e0bc(h, L.x, L.y, L.z);
         func_02094bec(h, 1, 0);
         if (o->f4d != 0) {
@@ -131,9 +131,9 @@ void func_0209b344(S *s)
     }
     case 9:
         h = o->f8;
-        func_0201ec58((u8 *)o + 0x26);
+        LineStepper_Step((u8 *)o + 0x26);
         func_02094ddc(h, 0, *(s16 *)((u8 *)o + 0x26) & 0xff);
-        func_0201ec58((u8 *)o + 0x10);
+        LineStepper_Step((u8 *)o + 0x10);
         func_0206e078(h, &L.x, &L.y, &L.z);
         switch (o->f48) {
         case 0: L.z = *(s16 *)((u8 *)o + 0x10); break;

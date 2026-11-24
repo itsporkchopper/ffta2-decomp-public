@@ -50,7 +50,7 @@ extern u8 data_ov006_021361d0[], data_ov006_021361e4[];
 
 extern s32 func_02020014(void);
 extern void func_02020070(s32);
-extern void *func_0201f134(s32, s32, s32, s32);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u16 *func_0201f54c(void);
 extern void func_020210b4(s32);
@@ -58,7 +58,7 @@ extern void func_020a1b3c(s32);
 extern void func_020a0e74(s32);
 extern void func_020838e4(s32);
 extern void func_02026454(void);
-extern s32 func_0201db30(s32, void *, s32, s32);
+extern s32 Task_Create(s32, void *, s32, s32);
 extern void func_02083fd0(void);
 extern void func_020840a0(void);
 extern void func_ov000_01ffb4f0(void);
@@ -85,7 +85,7 @@ extern void func_0201ffe8(H *);
 extern s32 func_020cb688(s32);
 extern s32 func_020a3828(s32, s32, s32);
 extern s32 func_020a34f8(s32, s32);
-extern void func_0201f188(s32);
+extern void Mem_Free(s32);
 extern s32 func_020d0c50(s32);
 extern u8 *func_020e89a0(void);
 extern void func_02011e04(void *, void *, s32);
@@ -123,7 +123,7 @@ void func_ov006_02134eac(CB *a)
 w0:
     if (func_02020014() == 0) { a->f(1); goto w0; }
     func_02020070(0x40000);
-    data_ov006_02136200 = func_0201f134(6, 0x5d8, 3, 1);
+    data_ov006_02136200 = Mem_AllocFromHeap(6, 0x5d8, 3, 1);
     MI_CpuFill8(data_ov006_02136200, 0, 0x5d8);
     data_ov006_02136200->f248 = -1;
     data_ov006_02136200->sfc = -1;
@@ -144,12 +144,12 @@ w0:
     func_020a0e74(6);
     func_020838e4(6);
     func_02026454();
-    data_ov006_02136200->f0 = func_0201db30(6, func_02083fd0, 0, 0xa9);
-    data_ov006_02136200->f4 = func_0201db30(6, func_020840a0, 0, 0xad);
-    data_ov006_02136200->f8 = func_0201db30(6, func_ov000_01ffb4f0, 0, 0xb0);
-    data_ov006_02136200->fc = func_0201db30(6, func_020a082c, 0, 0xab);
-    data_ov006_02136200->f10 = func_0201db30(6, func_020a0820, 0, 0xa8);
-    data_ov006_02136200->f14 = func_0201db30(6, func_0208f96c, 0, 0xac);
+    data_ov006_02136200->f0 = Task_Create(6, func_02083fd0, 0, 0xa9);
+    data_ov006_02136200->f4 = Task_Create(6, func_020840a0, 0, 0xad);
+    data_ov006_02136200->f8 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
+    data_ov006_02136200->fc = Task_Create(6, func_020a082c, 0, 0xab);
+    data_ov006_02136200->f10 = Task_Create(6, func_020a0820, 0, 0xa8);
+    data_ov006_02136200->f14 = Task_Create(6, func_0208f96c, 0, 0xac);
     switch (data_ov006_02136100) {
     case 2:
         func_ov006_02133be8(6);
@@ -226,16 +226,16 @@ w4:
     data_ov006_02136200->f53 = func_020a3828(r5, data_ov006_02136200->f48, data_ov006_02136200->f4c);
 w5:
     if (func_020a34f8(r5, 0) == 0) { a->f(1); goto w5; }
-    func_0201f188(data_ov006_02136200->f30);
-    func_0201f188(data_ov006_02136200->f38);
-    func_0201f188(data_ov006_02136200->f40);
-    func_0201f188(data_ov006_02136200->f48);
+    Mem_Free(data_ov006_02136200->f30);
+    Mem_Free(data_ov006_02136200->f38);
+    Mem_Free(data_ov006_02136200->f40);
+    Mem_Free(data_ov006_02136200->f48);
     sel = func_020d0c50(0x16);
     p = func_020e89a0();
     if (data_ov006_02136100 == 2) {
-        data_ov006_02136200->f5c0 = func_0201f134(6, 0x1000, 3, 1);
-        data_ov006_02136200->f5c4 = func_0201f134(6, 0x400, 3, 1);
-        data_ov006_02136200->f5c8 = func_0201f134(6, 0x400, 3, 1);
+        data_ov006_02136200->f5c0 = Mem_AllocFromHeap(6, 0x1000, 3, 1);
+        data_ov006_02136200->f5c4 = Mem_AllocFromHeap(6, 0x400, 3, 1);
+        data_ov006_02136200->f5c8 = Mem_AllocFromHeap(6, 0x400, 3, 1);
         func_02011e04(data_ov006_02136200->f5c0, data_ov006_02136200->f484 + 0x6000, 0x1000);
         func_02011e04(data_ov006_02136200->f5c4, data_ov006_02136200->f484 + 0x6000, 0x400);
         func_02011e04(data_ov006_02136200->f5c8, data_ov006_02136200->f484 + 0x7000, 0x400);

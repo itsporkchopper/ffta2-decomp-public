@@ -50,11 +50,11 @@ typedef struct {
 extern u8 *func_ov011_021345dc(Self *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 func_020b4e18(u8 *, s32);
-extern void *func_0201f134(s32, s32, s32, s32);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern u16 func_020b6b4c(s32, void *, u8 *, M *);
-extern u32 func_020850f8(u16, s32, s32);
+extern u32 Msg_GetString(u16, s32, s32);
 extern u8 *func_020bbde8(u8 *, u16, u16, u8, s32 *, s32, s32);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 
 u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
     M m;
@@ -97,7 +97,7 @@ u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
         x1c = id + 0xbb8;
         break;
     }
-    p = func_0201f134(5, 0x200, 2, 1);
+    p = Mem_AllocFromHeap(5, 0x200, 2, 1);
     n = func_020b6b4c(0x3f, p, o, &m);
     tab = self->tab;
     e = (Ent *)(tab + 0x84);
@@ -106,7 +106,7 @@ u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
     if (self->in->h5ec == 0x10) {
         e->h4 = 0;
         e->h6 = 0;
-        e->w0 = func_020850f8(0x23d8, 0, 0);
+        e->w0 = Msg_GetString(0x23d8, 0, 0);
         e->lo = 0;
         e->b17 = 1;
         e->b18 = 0;
@@ -117,7 +117,7 @@ u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
 body: {
         e->h4 = src->h0;
         e->h6 = src->h2;
-        e->w0 = func_020850f8(e->h4 + 0xbb8, 0, 0);
+        e->w0 = Msg_GetString(e->h4 + 0xbb8, 0, 0);
         h6 = e->h6;
         h4 = e->h4;
         r = func_020bbde8(o, h4, h6, func_020b4e18(o, 6), &loc, 0, 1);
@@ -139,7 +139,7 @@ body: {
     }
 cond:
     if (i < n) goto body;
-    func_0201f188(p);
+    Mem_Free(p);
     if (out1 != 0) {
         *out1 = x1c;
     }

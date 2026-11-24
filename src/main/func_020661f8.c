@@ -3,7 +3,7 @@ typedef struct { u16 a, b; } T;
 extern const T data_02119d0c[];
 extern const T data_02119cf8[];
 typedef struct { u8 pad[0x16]; u8 f16; u8 f17; u8 f18; u8 f19; } E;
-extern u32 func_020415ec(u32);
+extern u32 List_Remove(u32);
 void func_020661f8(u8 *a, E *e)
 {
     const T *t;
@@ -19,5 +19,5 @@ void func_020661f8(u8 *a, E *e)
         return;
     }
     e->f19 = 0;
-    *(u32 *)(a + 0x70) = func_020415ec(*(u32 *)(a + 0x70));
+    *(u32 *)(a + 0x70) = List_Remove(*(u32 *)(a + 0x70));
 }

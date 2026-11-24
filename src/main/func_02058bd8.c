@@ -14,9 +14,9 @@ typedef struct {
 extern u32 func_020585b4(W *, O *, u32, u32, u32, u32, u32, u32, u32, u32);
 extern void func_02059454(W *, O *, u32);
 extern N *func_02058ba4(O *);
-extern u8 *func_02041624(u8 *, u8 *);
-extern u8 *func_020415ec(u8 *, u8 *);
-extern u8 *func_020415a0(u8 *, u8 *);
+extern u8 *List_FindByKey(u8 *, u8 *);
+extern u8 *List_Remove(u8 *, u8 *);
+extern u8 *List_Append(u8 *, u8 *);
 extern void *func_0205d820(O *);
 extern u32 func_02065d94(void *);
 extern void func_02040658(I *, u8 *);
@@ -45,15 +45,15 @@ u32 func_02058bd8(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u8 p6, u32 p7, u32 p
         if (o->f74->p10->f150 == 0) {
             q = func_02058ba4(o);
             if (q != 0) {
-                q->p10->f150 = func_020415ec(q->p10->f150, (u8 *)o + 0x1c);
+                q->p10->f150 = List_Remove(q->p10->f150, (u8 *)o + 0x1c);
             }
             o->f74->p10->f150 = (u8 *)o + 0x1c;
-        } else if (func_02041624(o->f74->p10->f150, (u8 *)o + 0x1c) == 0) {
+        } else if (List_FindByKey(o->f74->p10->f150, (u8 *)o + 0x1c) == 0) {
             q = func_02058ba4(o);
             if (q != 0) {
-                q->p10->f150 = func_020415ec(q->p10->f150, (u8 *)o + 0x1c);
+                q->p10->f150 = List_Remove(q->p10->f150, (u8 *)o + 0x1c);
             }
-            o->f74->p10->f150 = func_020415a0(o->f74->p10->f150, (u8 *)o + 0x1c);
+            o->f74->p10->f150 = List_Append(o->f74->p10->f150, (u8 *)o + 0x1c);
         }
     }
     if (func_02065d94(func_0205d820(o)) != 0) {
@@ -62,11 +62,11 @@ u32 func_02058bd8(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u8 p6, u32 p7, u32 p
     body:
         if (w->f5b0[i] != 0) {
             off = i * 0x54;
-            if (func_02041624(w->f5b0[i]->p10->f150, w->f5ac + off) == 0) {
+            if (List_FindByKey(w->f5b0[i]->p10->f150, w->f5ac + off) == 0) {
                 p = w->f5b4[i];
                 goto icond;
             ibody:
-                if (func_02041624(w->f5b4[i]->p10->f150, w->f5ac + off) != 0) {
+                if (List_FindByKey(w->f5b4[i]->p10->f150, w->f5ac + off) != 0) {
                     func_02040658(w->f5b4[i]->p10, w->f5ac + off);
                 }
                 p = p->next;

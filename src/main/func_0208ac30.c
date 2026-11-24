@@ -4,12 +4,12 @@ typedef struct { s32 a; void *b; } E;
 
 extern s32 func_02020000(s32);
 extern void func_0201ffe8(s32);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 
 static inline void fr(void *p)
 {
     if (p != 0) {
-        func_0201f188(p);
+        Mem_Free(p);
     }
 }
 

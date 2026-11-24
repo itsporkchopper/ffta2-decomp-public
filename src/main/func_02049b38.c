@@ -17,7 +17,7 @@ extern void func_0203b700(s32 a);
 extern u32 func_02053a58(u32 h);
 extern void func_0205361c(u32 *h);
 extern void func_0205373c(u32 h);
-extern u32 func_0201ead8(void);
+extern u32 Pad_GetPressed(void);
 extern u32 func_020ca450(void);
 extern void func_0204bce8(u32 a);
 u32 func_02049b38(u32 a, s32 b, O *o)
@@ -57,7 +57,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
         o->f(1);
         s = func_0205355c(h);
         if (w == 0) {
-            t = func_0201ead8();
+            t = Pad_GetPressed();
             if (func_020ca450() & 2) t = 1;
         } else {
             t = 0;

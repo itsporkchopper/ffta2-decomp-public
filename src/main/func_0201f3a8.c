@@ -18,7 +18,7 @@ extern void func_021011b8(void);
 extern void func_0201e4dc(void);
 
 extern void func_0201f384(u32 n, void (*f)(void), u32 b);
-extern void func_0201db30(u32 a, void (*f)(void), u32 b, u32 c);
+extern void Task_Create(u32 a, void (*f)(void), u32 b, u32 c);
 
 void func_0201f3a8(void)
 {
@@ -34,8 +34,8 @@ void func_0201f3a8(void)
     func_0201f384(8, func_0210cf24, 0x2000);
     func_0201f384(9, func_021129c8, 0x2000);
     func_0201e4dc();
-    func_0201db30(0, func_0201f1f4, 0, 1);
-    func_0201db30(0, func_0201f1e4, 0, 0x401);
-    func_0201db30(0, func_0201f1d8, 0, 0x403);
-    func_0201db30(0, func_021011b8, 0x1000, 0xa4);
+    Task_Create(0, func_0201f1f4, 0, 1);
+    Task_Create(0, func_0201f1e4, 0, 0x401);
+    Task_Create(0, func_0201f1d8, 0, 0x403);
+    Task_Create(0, func_021011b8, 0x1000, 0xa4);
 }

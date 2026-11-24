@@ -10,7 +10,7 @@ extern void *func_020eeaa0(G *, u32);
 extern void func_020ee6c8(G *, void *, u32, s16 *);
 extern E *func_020ee894(G *, u32, u32, u32);
 extern BOOL func_020eeae0(G *, u32, void *, u32);
-extern M *func_020415ec(M *, M *);
+extern M *List_Remove(M *, M *);
 typedef struct { u16 a, b; } Pt;
 void func_020ef014(G *g)
 {
@@ -42,7 +42,7 @@ b0:
                 e->f20 = e->f20 + off[0];
                 e->f22 = e->f22 + off[1];
                 m->f8 = 0;
-                g->f6b0 = func_020415ec(g->f6b0, m);
+                g->f6b0 = List_Remove(g->f6b0, m);
             }
         }
     }
@@ -63,7 +63,7 @@ b1:
         } else if (func_020eeaa0(g, m->f16) != 0) {
         } else if (func_020eeae0(g, m->f10, &m->f18, m->f16) != 0) {
             m->f8 = zero;
-            g->f6b4 = func_020415ec(g->f6b4, m);
+            g->f6b4 = List_Remove(g->f6b4, m);
             if (m->fc >= 2) {
                 if (m->next != 0) {
                     if (m->next->f16 == m->f16) g->h6de = 30;

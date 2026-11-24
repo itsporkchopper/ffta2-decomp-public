@@ -17,24 +17,24 @@ typedef struct {
 
 extern G *data_02128fac;
 extern void func_020416c8(void);
-extern u32 func_02086094(s32 a, u32 b);
+extern u32 Mem_AllocSigned(s32 a, u32 b);
 extern void func_02041744(s32 a);
 extern void func_02041770(void);
 
 void func_02041798(u8 a, u8 b)
 {
     func_020416c8();
-    data_02128fac = (G *)func_02086094(4, 0x1c);
+    data_02128fac = (G *)Mem_AllocSigned(4, 0x1c);
     data_02128fac->f0 = a;
     data_02128fac->fd = b;
     data_02128fac->fe = 0;
-    data_02128fac->f4 = func_02086094(4, data_02128fac->fd << 3);
+    data_02128fac->f4 = Mem_AllocSigned(4, data_02128fac->fd << 3);
     func_02041744(0);
-    data_02128fac->f8 = func_02086094(4, data_02128fac->fd << 3);
+    data_02128fac->f8 = Mem_AllocSigned(4, data_02128fac->fd << 3);
     func_02041744(1);
     data_02128fac->fc = 0;
     data_02128fac->f14 = data_02128fac->fd >> 2;
-    data_02128fac->f10 = func_02086094(4, data_02128fac->f14 << 2);
+    data_02128fac->f10 = Mem_AllocSigned(4, data_02128fac->f14 << 2);
     func_02041770();
     data_02128fac->f18 = 1;
 }

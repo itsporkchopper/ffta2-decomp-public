@@ -11,7 +11,7 @@ typedef struct {
 
 extern G data_02127f14;
 extern s32 func_02023f40(void);
-extern void func_0201db30(u32, void *, u32, u32);
+extern void Task_Create(u32, void *, u32, u32);
 extern void func_02023e54(void);
 extern u32 func_020235d4(u32, u32);
 
@@ -22,7 +22,7 @@ u32 func_02023ec8(u32 cmd)
     }
     if (data_02127f14.b != 0) {
         if (func_02023f40() == 0) {
-            func_0201db30(4, func_02023e54, 0x800, 0xad);
+            Task_Create(4, func_02023e54, 0x800, 0xad);
             return 1;
         }
         if (cmd != 10) {

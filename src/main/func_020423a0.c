@@ -29,7 +29,7 @@ extern u32 SND_GetCurrentCommandTag(void);
 extern void SND_FlushCommand(u32);
 extern void SND_WaitForCommandProc(u32);
 extern void func_0201ffe8(u32);
-extern void func_0201f188(u32);
+extern void Mem_Free(u32);
 
 #pragma opt_strength_reduction off
 void func_020423a0(S *s)
@@ -59,7 +59,7 @@ cond:
     if (s->f5 == 0) {
         return;
     }
-    func_0201f188(s->a98);
+    Mem_Free(s->a98);
     s->a98 = 0;
     s->f5 = 0;
 }

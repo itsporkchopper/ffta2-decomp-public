@@ -11,7 +11,7 @@ extern u32 func_020b4db4(void *, u32, s32);
 extern void func_020b4d90(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02084a98(u32);
-extern void func_02084af8(u32, u32, s32);
+extern void Msg_LoadGroup(u32, u32, s32);
 extern s32 func_020caed0(u32);
 extern void func_020cad6c(u32, s32);
 extern u32 func_02094160(u32);
@@ -22,7 +22,7 @@ extern u32 func_0201d65c(void);
 extern void OS_SPrintf(void *, u32, u32);
 extern u32 func_0201fe38(void *);
 extern s32 func_0201fea0(u32);
-extern u32 func_0201f134(u32, s32, s32, s32);
+extern u32 Mem_AllocFromHeap(u32, s32, s32, s32);
 extern void func_0201ff60(u32, u32, s32);
 extern u32 func_0201fce4(u32, void *, u32, s32);
 extern u32 func_02098ea4(u32);
@@ -151,7 +151,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 case 0: {
                     n = r6->b1;
                     if (n == 0xff) n = 8;
-                    func_02084af8(n, r6->f4, 1);
+                    Msg_LoadGroup(n, r6->f4, 1);
                     q->state = 2;
                     break;
                 }
@@ -206,7 +206,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                         x9 = func_0201fea0(q->fc);
                         n = r6->b1;
                         if (n == 0xff) n = 6;
-                        data_021316c0[x8] = func_0201f134(n, x9 >= 0 ? x9 : -x9, 5, 1);
+                        data_021316c0[x8] = Mem_AllocFromHeap(n, x9 >= 0 ? x9 : -x9, 5, 1);
                         func_0201ff60(q->fc, data_021316c0[x8], x9);
                         data_021316b4[0] |= 1 << x8;
                         q->state = 2;
@@ -240,7 +240,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                     x9 = func_0201fea0(q->fc);
                     n = r6->b1;
                     if (n == 0xff) n = 6;
-                    q->f8 = func_0201f134(n, x9 >= 0 ? x9 : -x9, 5, 1);
+                    q->f8 = Mem_AllocFromHeap(n, x9 >= 0 ? x9 : -x9, 5, 1);
                     func_0201ff60(q->fc, q->f8, x9);
                     q->state = 2;
                 }
@@ -254,7 +254,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 x8 = func_0201fea0(q->fc);
                 n = r6->b1;
                 if (n == 0xff) n = 5;
-                q->f8 = func_0201f134(n, x8 >= 0 ? x8 : -x8, 5, 1);
+                q->f8 = Mem_AllocFromHeap(n, x8 >= 0 ? x8 : -x8, 5, 1);
                 func_0201ff60(q->fc, q->f8, x8);
                 q->state = 2;
                 o->b85++;

@@ -66,7 +66,7 @@ extern void *func_020a1768(s32 a, s32 b);
 extern s32 func_020e8e90(void *a, void *b);
 extern s32 func_020e8ea4(void *a, void *b);
 extern s32 func_020ea7fc(s32 n);
-extern void *func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020ea810(void *a, s32 n, s32 c);
 extern void func_020e9060(void *a, void *b, void *c, void *d, void *e);
@@ -75,7 +75,7 @@ extern void *func_020e8d64(void *a, s32 b);
 extern void func_02098690(Buf *b);
 extern void func_020ea634(void *a, void *b, u32 c, u32 d, s32 e, s32 f);
 extern void func_020ea770(void *a, void *b, s32 c, s32 d);
-extern T *func_0201db30(s32 a, void *f, s32 b, s32 c);
+extern T *Task_Create(s32 a, void *f, s32 b, s32 c);
 extern void func_020e2d98(void);
 
 void func_020e2e28(O *o)
@@ -107,7 +107,7 @@ void func_020e2e28(O *o)
         f = 1;
     }
     total = r7 + r1;
-    r8 = func_0201f134(6, total >= 0 ? total : -total, 5, 1);
+    r8 = Mem_AllocFromHeap(6, total >= 0 ? total : -total, 5, 1);
     MI_CpuFill8(r8, 0, total);
     o->fdc = (Q *)r8;
     o->fe0 = 0;
@@ -139,7 +139,7 @@ void func_020e2e28(O *o)
         }
     }
     o->fdc->f18 = o->f82;
-    o->fe4 = func_0201db30(3, func_020e2d98, 0, 0xb5);
+    o->fe4 = Task_Create(3, func_020e2d98, 0, 0xb5);
     o->fe4->f8 = (u8 *)&o->fb4;
     o->fa3 = 1;
     o->fa4 = o->fa4;

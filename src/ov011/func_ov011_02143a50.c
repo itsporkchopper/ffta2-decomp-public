@@ -15,8 +15,8 @@ extern Big *data_ov011_02143df8;
 extern s32 func_ov011_02143b74(void);
 extern void func_0203db14(void *);
 extern void func_0203cb3c(void *);
-extern void func_0201dcb8(void *);
-extern void func_0201f188(void *);
+extern void Task_Kill(void *);
+extern void Mem_Free(void *);
 
 void func_ov011_02143a50(Self *self) {
     s32 one = 1;
@@ -27,8 +27,8 @@ cond:
     if (func_ov011_02143b74() == 0) goto body;
     func_0203db14((u8 *)data_ov011_02143df8 + 0x1ec + 0x3c00);
     func_0203cb3c(data_ov011_02143df8);
-    func_0201dcb8(data_ov011_02143df8->p9db8);
-    func_0201dcb8(data_ov011_02143df8->p9dbc);
-    func_0201f188(data_ov011_02143df8);
+    Task_Kill(data_ov011_02143df8->p9db8);
+    Task_Kill(data_ov011_02143df8->p9dbc);
+    Mem_Free(data_ov011_02143df8);
     data_ov011_02143df8 = 0;
 }

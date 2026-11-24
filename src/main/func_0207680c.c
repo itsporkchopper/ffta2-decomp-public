@@ -44,7 +44,7 @@ extern u32 func_02062df8(u32 id, u32 k);
 extern u32 func_02062e9c(u32 id, u32 k);
 extern void func_020758d8(u8 *g, void *out, void *arr, s32 count, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 id, u32 a11, u32 a12, u32 a13, void *a14, u32 a15);
 extern void func_020766e8(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, void *h);
-extern Node *func_020415ec(void *list, void *n);
+extern Node *List_Remove(void *list, void *n);
 extern const u8 data_0211c8c8[];
 extern const u8 data_0211c8d0[];
 
@@ -122,7 +122,7 @@ cond2:
     i++;
 cond1:
     if (i < cnt) goto body1;
-    n = C->f14 = func_020415ec(C->f14, n);
+    n = C->f14 = List_Remove(C->f14, n);
 cond0:
     if (n != 0) goto body0;
 }

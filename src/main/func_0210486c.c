@@ -5,7 +5,7 @@ extern void func_0210221c(void *, s32, s32);
 
 extern void func_02101ea8(void *, s32);
 extern void func_02102954(void *, s32);
-extern void func_0208610c(void);
+extern void Mem_FreeThunk(void);
 
 extern u8 data_021323d8[];
 extern u8 data_02132390[];
@@ -52,7 +52,7 @@ cond:
     data_02132208.fc = 0;
     data_02132208.f8 = 0;
     if (data_02132208.f4 != 0) {
-        func_0208610c();
+        Mem_FreeThunk();
         data_02132208.f4 = 0;
     }
 }

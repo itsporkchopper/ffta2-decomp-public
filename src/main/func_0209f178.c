@@ -7,7 +7,7 @@ typedef struct S {
 } S;
 extern s32 func_0209c8e8(u8 *cmd, void *fn);
 extern void func_0209d284(void);
-extern u8 *func_0201f134(s32 a, s32 b, s32 c, s32 d);
+extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuCopy8(u8 *cmd, u8 *p, s32 v);
 extern void func_020919dc(u8 *a, u8 *b);
 extern void func_020a06e4(s32 a, s32 b);
@@ -22,7 +22,7 @@ extern void func_02093acc(s32 a);
 extern u32 *func_020bca7c(void);
 extern void func_020bce78(void);
 extern void func_0206f000(void);
-extern void func_0201f188(u8 *p);
+extern void Mem_Free(u8 *p);
 extern void func_020d3b0c(void);
 extern s32 func_02091914(void);
 extern void func_020d3a80(s32 a);
@@ -41,7 +41,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
         s32 fl;
         s32 m = r;
         fl = r < 0 ? 0 : (m = r, 1);
-        self->f14 = func_0201f134(2, m >= 0 ? m : -m, 2, fl);
+        self->f14 = Mem_AllocFromHeap(2, m >= 0 ? m : -m, 2, fl);
         MI_CpuCopy8(cmd, self->f14, m);
         self->f10 = 0;
         self->flag = 1;
@@ -68,7 +68,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
         u32 *t;
         u32 *p;
         if (self->flag) {
-            func_0201f188(self->f14);
+            Mem_Free(self->f14);
             self->flag = 0;
         }
         func_020d3b0c();

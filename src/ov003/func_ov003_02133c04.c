@@ -6,7 +6,7 @@ typedef struct { u16 id, flag; } E;
 extern u8 *func_020e89a0(void);
 extern E *func_020cb818(s32);
 extern s32 func_020d0bf8(s32);
-extern s32 func_0201eb88(s32);
+extern s32 Rand_NextU32(s32);
 extern u32 _u32_div_f(u32, u32);
 
 #define ENT(k) \
@@ -39,7 +39,7 @@ void func_ov003_02133c04(s32 idx)
     ENT(5)
     ENT(6)
     ENT(7)
-    r = func_0201eb88(0);
+    r = Rand_NextU32(0);
     *(u16 *)(g + idx * 2 + 0x5c) = buf[(u32)r % n];
     i = 0;
     goto cond;

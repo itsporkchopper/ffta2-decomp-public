@@ -25,7 +25,7 @@ typedef struct {
 typedef struct { u8 pad[7]; u8 b7; } K;
 
 extern u8 *func_020b4e18(s32 p, s32 k);
-extern void func_0208a6a4(u8 *o, s32 a, s32 b);
+extern void BitArray_Set(u8 *o, s32 a, s32 b);
 extern K *func_020cb59c(s32 a);
 
 static inline BOOL chk(s32 p, u32 m)
@@ -43,11 +43,11 @@ void func_02096210(s32 p, Q *q, u32 n)
         return;
     }
     o = func_020b4e18(p, 0x27);
-    if (q->f4) func_0208a6a4(o, 0x1f, 1);
-    if (q->f5) func_0208a6a4(o, 0xd, 1);
-    if (q->f6) func_0208a6a4(o, 0x2e, 1);
-    if (q->f7) func_0208a6a4(o, 0xc, 1);
-    if (q->g0) func_0208a6a4(o, 0x20, 1);
+    if (q->f4) BitArray_Set(o, 0x1f, 1);
+    if (q->f5) BitArray_Set(o, 0xd, 1);
+    if (q->f6) BitArray_Set(o, 0x2e, 1);
+    if (q->f7) BitArray_Set(o, 0xc, 1);
+    if (q->g0) BitArray_Set(o, 0x20, 1);
     t = (T *)func_020b4e18(p, 1);
     t->b1d = n + 1;
     t->h18 = q->b0d;

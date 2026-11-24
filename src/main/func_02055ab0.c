@@ -68,11 +68,11 @@ extern G data_021299e8;
 extern const u8 data_0211c41c[], data_0211c428[];
 extern void *func_020a370c(const u8 *p);
 extern void *func_020a38e8(void *t, s32 i);
-extern void *func_02086094(s32 a, s32 b);
+extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_0201eac8(void);
-extern s32 func_0201ead8(void);
-extern s32 func_0201eae8(void);
+extern s32 Pad_GetHeld(void);
+extern s32 Pad_GetPressed(void);
+extern s32 Pad_GetRepeat(void);
 extern R *func_02055550(Q **o, s32 mode);
 extern void func_0204e430(O *o);
 extern s32 func_0205575c(O *o, A *a);
@@ -84,7 +84,7 @@ extern s32 func_02053f8c(void);
 extern s32 func_020a37dc(R *r, s32 v);
 extern void func_0204ea48(O *o, s32 v);
 extern void func_0204ea60(O *o, s32 v);
-extern void func_02085864(O *o, L *l);
+extern void DList_Append(O *o, L *l);
 extern void func_02051794(O *o, u8 *b, P2 c);
 extern s32 func_0204c7f0(W *w);
 extern void func_02052f38(O *o, s32 v);
@@ -112,12 +112,12 @@ s32 func_02055ab0(A *a, u8 *b)
     p14[2] = func_020a38e8(o, 2);
     pc[0] = func_020a38e8((void *)i, 6);
     pc[1] = func_020a38e8((void *)i, 7);
-    o = func_02086094(3, 0x908);
+    o = Mem_AllocSigned(3, 0x908);
     MI_CpuFill8(o, 0, 0x908);
     o->h674 = -1;
-    o->f820 = (s32)func_0201eac8;
-    o->f824 = (s32)func_0201ead8;
-    o->f828 = (s32)func_0201eae8;
+    o->f820 = (s32)Pad_GetHeld;
+    o->f824 = (s32)Pad_GetPressed;
+    o->f828 = (s32)Pad_GetRepeat;
     o->h82c = 1;
     o->h82e = 2;
     { s32 mode = a->f10;
@@ -130,7 +130,7 @@ s32 func_02055ab0(A *a, u8 *b)
     {
         u8 t = a->b1a;
         o->b68d = t;
-        o->f81c = (s32)func_02086094(3, (t + 2) << 3);
+        o->f81c = (s32)Mem_AllocSigned(3, (t + 2) << 3);
     }
     i = 0;
     goto cx;
@@ -343,7 +343,7 @@ cj:
         o->a[i] = 0;
         o->b[i] = 0;
     } LE(14, i, i++, i < 0x80)
-    func_02085864(o, data_021299e8.list);
+    DList_Append(o, data_021299e8.list);
     o->b698 = 0;
     if (o->f67c == 2) {
         o->b699 = o->b16 - 0x17;

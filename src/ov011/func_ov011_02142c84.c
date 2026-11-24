@@ -21,8 +21,8 @@ typedef struct {
 
 extern G data_ov011_02143ca8;
 extern s32 func_0203edf8(void *, void *, void *);
-extern void func_0201f188(void *);
-extern void *func_0201f134(s32, s32, s32, s32);
+extern void Mem_Free(void *);
+extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_02040580(void *, void *, void *, s32);
 
@@ -36,11 +36,11 @@ s32 func_ov011_02142c84(void) {
     v = func_0203edf8(g->p10, e->p58, &buf);
     if (v == 0) return 0;
     if (g->p18 != 0) {
-        func_0201f188(g->p18);
+        Mem_Free(g->p18);
         g->p18 = 0;
     }
     m = v; sg = v < 0 ? 0 : (m = v, 1);
-    g->p18 = func_0201f134(3, m >= 0 ? m : -m, 2, sg);
+    g->p18 = Mem_AllocFromHeap(3, m >= 0 ? m : -m, 2, sg);
     g->b148 = -2;
     MI_CpuCopy8(buf, g->p18, v);
     func_02040580(g->p10, e->p58, g->p18, 0);

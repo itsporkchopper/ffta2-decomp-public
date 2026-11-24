@@ -16,9 +16,9 @@ extern void *func_0205d820(O *);
 extern u32 func_02062208(void *);
 extern u32 func_02062378(O *, u32, u32);
 extern u32 func_020582e0(W *, u32, u32, u32, u32, u32);
-extern N *func_02041624(N *, u32);
-extern N *func_020415ec(N *, N *);
-extern N *func_020415d8(N *, N *);
+extern N *List_FindByKey(N *, u32);
+extern N *List_Remove(N *, N *);
+extern N *List_Prepend(N *, N *);
 extern BOOL func_02040040(I *);
 extern void func_0203f2f8(I *, u32);
 extern void func_0203f330(I *, u32);
@@ -71,9 +71,9 @@ u32 func_020585b4(W *w, O *o, u32 a, u32 b, u32 p4, u32 p5, u32 p6, u32 p7, u32 
     goto lcond;
 lbody:
     if (r5 == 0) {
-        r6 = func_02041624(o->f78, a | (r11 << 16));
+        r6 = List_FindByKey(o->f78, a | (r11 << 16));
     } else {
-        r6 = func_02041624(o->f7c, a | (r11 << 16));
+        r6 = List_FindByKey(o->f7c, a | (r11 << 16));
     }
     if (r6 == 0) goto lnext;
     if (o->bf4 & 2) {
@@ -95,11 +95,11 @@ lbody:
     goto l8c4;
 l790:
     if (r5 == 0) {
-        o->f78 = func_020415ec(o->f78, r6);
-        o->f78 = func_020415d8(o->f78, r6);
+        o->f78 = List_Remove(o->f78, r6);
+        o->f78 = List_Prepend(o->f78, r6);
     } else {
-        o->f7c = func_020415ec(o->f7c, r6);
-        o->f7c = func_020415d8(o->f7c, r6);
+        o->f7c = List_Remove(o->f7c, r6);
+        o->f7c = List_Prepend(o->f7c, r6);
     }
     if (p4 != 0 && r6 != o->f74) {
         r6->p10->f144 &= ~1;
@@ -176,9 +176,9 @@ lcond:
     }
     if (one != 0) func_0203e0e0(w->f5a4, r6->p10);
     if (b != 0) {
-        o->f7c = func_020415d8(o->f7c, r6);
+        o->f7c = List_Prepend(o->f7c, r6);
     } else {
-        o->f78 = func_020415d8(o->f78, r6);
+        o->f78 = List_Prepend(o->f78, r6);
     }
     if (func_0203eeb8(r6->p10, p6) == 0) p6 = 0;
     func_02065e5c(o, r6, p6, 0);

@@ -53,17 +53,17 @@ extern u32 func_0205d21c(u32, O *, u32);
 extern void func_02059018(u32, O *, u32, u32);
 extern void func_02059454(u32, O *, u32);
 extern void func_02063e1c(O *, u32);
-extern W *func_0201db30(u32, u32, u32, u32);
+extern W *Task_Create(u32, u32, u32, u32);
 extern u16 func_02059280(O *);
 extern u8 func_02064d9c(O *);
 extern void func_020a2b0c(u32);
-extern void func_0201dcf4(u32);
-extern void func_0201dd54(u32);
+extern void Task_Pause(u32);
+extern void Task_Resume(u32);
 extern void func_0205ec60(O *, u32);
 extern void func_0205deb0(O *);
 extern void func_020486b0(u32, u32, u32, u32, u32);
 extern void func_0205eca8(O *);
-extern T *func_020415ec(T *, T *);
+extern T *List_Remove(T *, T *);
 void func_02064524(u32 a, O *o)
 {
     T *t;
@@ -152,7 +152,7 @@ body:
         break;
     }
     case 6: {
-        W *w = func_0201db30(5, t->f14, 0x1000, 0xa9);
+        W *w = Task_Create(5, t->f14, 0x1000, 0xa9);
         w->w8 = t->f18;
         break;
     }
@@ -182,9 +182,9 @@ body:
         break;
     case 10:
         if (t->b14 != 0) {
-            func_0201dcf4(*(u32 *)(func_020672ec() + 0xc90c));
+            Task_Pause(*(u32 *)(func_020672ec() + 0xc90c));
         } else {
-            func_0201dd54(*(u32 *)(func_020672ec() + 0xc90c));
+            Task_Resume(*(u32 *)(func_020672ec() + 0xc90c));
         }
         break;
     case 11:
@@ -206,7 +206,7 @@ body:
     default:
         return;
     }
-    o->list = func_020415ec(o->list, t);
+    o->list = List_Remove(o->list, t);
     t->h12 = 0;
     t = o->list;
 cond:

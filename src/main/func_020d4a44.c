@@ -21,7 +21,7 @@ extern s32 func_0208f8b8(void);
 extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *func_020a40c0(void *, u8 *, s32);
 extern s32 func_020a3f2c(void *);
-extern void func_0201f188(void *);
+extern void Mem_Free(void *);
 extern u32 func_020d47a8(S *, u32, void *);
 
 u32 func_020d4a44(S *s)
@@ -45,7 +45,7 @@ u32 func_020d4a44(S *s)
             return 0;
         }
         if (s->p6c != 0) {
-            func_0201f188(s->p6c);
+            Mem_Free(s->p6c);
         }
         s->p6c = 0;
         s->fl.f1 = 0;
