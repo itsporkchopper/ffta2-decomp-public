@@ -3,66 +3,66 @@
 
 
 typedef struct { s16 x, y, w, h; } R;
-typedef struct { u8 pad[0xf4]; s32 lx; s32 ly; u8 pad2[0x83a0 - 0xfc]; R r[21]; } G;
+typedef struct { u8 pad[0xf4]; s32 maxScrollX; s32 maxScrollY; u8 pad2[0x83a0 - 0xfc]; R rectangles[21]; } G;
 extern G *gWorldMap;
 extern u32 func_020cad30(u32 i);
 
-void WorldMap_GetScrollBounds(s32 *o0, s32 *o1, s32 *o2, s32 *o3)
+void WorldMap_GetScrollBounds(s32 *minXOut, s32 *maxXOut, s32 *minYOut, s32 *maxYOut)
 {
-    u32 i;
+    u32 rectangleIndex;
     s32 minX, maxX, minY, maxY;
-    G *g;
-    s32 lx, ly;
+    G *worldMap;
+    s32 maxScrollX, maxScrollY;
 
     s32 zero = 0;
     maxX = 0x80000001;
     minX = maxX - 2;
-    *o0 = zero;
-    *o1 = zero;
-    *o2 = zero;
-    *o3 = zero;
+    *minXOut = zero;
+    *maxXOut = zero;
+    *minYOut = zero;
+    *maxYOut = zero;
     maxY = maxX;
     minY = minX;
-    i = 1;
+    rectangleIndex = 1;
     goto test;
 body:
     {
-        if (func_020cad30(i) == 1) {
-            R *r = &gWorldMap->r[i];
-            s32 x = r->x;
-            s32 xe = x + r->w;
+        if (func_020cad30(rectangleIndex) == 1) {
+            R *rectangle = &gWorldMap->rectangles[rectangleIndex];
+            s32 x = rectangle->x;
+            s32 endX = x + rectangle->w;
             s32 y;
-            s32 ye;
-            if (maxX < xe) maxX = xe;
+            s32 endY;
+            if (maxX < endX) maxX = endX;
             if (minX > x) minX = x;
-            y = r->y;
-            ye = y + r->h;
-            if (maxY < ye) maxY = ye;
+            y = rectangle->y;
+            endY = y + rectangle->h;
+            if (maxY < endY) maxY = endY;
             if (minY > y) minY = y;
         }
     }
-    i++;
+    rectangleIndex++;
 test:
-    if (i < 0x15) goto body;
+    if (rectangleIndex < 0x15) goto body;
     if (maxY == 0x80000001 || maxX == 0x80000001) return;
     if (minY == 0x7fffffff || minX == 0x7fffffff) return;
-    g = gWorldMap;
+    worldMap = gWorldMap;
     minX -= 0x30;
     if (minX < 0) minX = 0;
-    lx = g->lx;
-    if (minX > lx) minX = lx;
+    maxScrollX = worldMap->maxScrollX;
+    if (minX > maxScrollX) minX = maxScrollX;
     maxX -= 0xd0;
     if (maxX < minX) maxX = minX;
-    if (maxX > lx) maxX = lx;
+    if (maxX > maxScrollX) maxX = maxScrollX;
     minY -= 0x30;
-    ly = g->ly;
+    maxScrollY = worldMap->maxScrollY;
     if (minY < 0) minY = 0;
-    if (minY > ly) minY = ly;
+    if (minY > maxScrollY) minY = maxScrollY;
     maxY -= 0x80;
     if (maxY < minY) maxY = minY;
-    if (maxY > ly) maxY = ly;
-    *o0 = minX << 12;
-    *o1 = maxX << 12;
-    *o2 = minY << 12;
-    *o3 = maxY << 12;
+    if (maxY > maxScrollY) maxY = maxScrollY;
+    *minXOut = minX << 12;
+    *maxXOut = maxX << 12;
+    *minYOut = minY << 12;
+    *maxYOut = maxY << 12;
 }

@@ -1,12 +1,12 @@
 #include "types.h"
 #pragma opt_strength_reduction off
-u8 *Auction_FindFreeSpriteContext(u8 *a) {
-    u32 i = 0;
+u8 *Auction_FindFreeSpriteContext(u8 *spriteSystem) {
+    u32 contextIndex = 0;
     goto cond;
 body:
-    if (*(u32 *)(a + 0xa000 + i * 0x9c) == 0) return a + 0x9ff8 + i * 0x9c;
-    i++;
+    if (*(u32 *)(spriteSystem + 0xa000 + contextIndex * 0x9c) == 0) return spriteSystem + 0x9ff8 + contextIndex * 0x9c;
+    contextIndex++;
 cond:
-    if (i < 8) goto body;
+    if (contextIndex < 8) goto body;
     return 0;
 }

@@ -1,40 +1,40 @@
 #include "types.h"
 
-typedef struct { u8 pad[0xec]; s32 ex; s32 ey; } G;
+typedef struct { u8 pad[0xec]; s32 scrollX; s32 scrollY; } G;
 extern G *gWorldMap;
 
-u32 WorldMap_StepScrollOffset(s32 a, s32 b)
+u32 WorldMap_StepScrollOffset(s32 targetX, s32 targetY)
 {
-    u32 r = 1;
-    if (gWorldMap->ex < a) {
-        gWorldMap->ex += 0x2000;
-        if (gWorldMap->ex >= a) {
-            gWorldMap->ex = a;
+    u32 reachedTarget = 1;
+    if (gWorldMap->scrollX < targetX) {
+        gWorldMap->scrollX += 0x2000;
+        if (gWorldMap->scrollX >= targetX) {
+            gWorldMap->scrollX = targetX;
         } else {
-            r = 0;
+            reachedTarget = 0;
         }
     } else {
-        gWorldMap->ex -= 0x2000;
-        if (gWorldMap->ex <= a) {
-            gWorldMap->ex = a;
+        gWorldMap->scrollX -= 0x2000;
+        if (gWorldMap->scrollX <= targetX) {
+            gWorldMap->scrollX = targetX;
         } else {
-            r = 0;
+            reachedTarget = 0;
         }
     }
-    if (gWorldMap->ey < b) {
-        gWorldMap->ey += 0x2000;
-        if (gWorldMap->ey >= b) {
-            gWorldMap->ey = b;
+    if (gWorldMap->scrollY < targetY) {
+        gWorldMap->scrollY += 0x2000;
+        if (gWorldMap->scrollY >= targetY) {
+            gWorldMap->scrollY = targetY;
         } else {
-            r = 0;
+            reachedTarget = 0;
         }
     } else {
-        gWorldMap->ey -= 0x2000;
-        if (gWorldMap->ey <= b) {
-            gWorldMap->ey = b;
+        gWorldMap->scrollY -= 0x2000;
+        if (gWorldMap->scrollY <= targetY) {
+            gWorldMap->scrollY = targetY;
         } else {
-            r = 0;
+            reachedTarget = 0;
         }
     }
-    return r;
+    return reachedTarget;
 }

@@ -4,46 +4,46 @@
 #pragma opt_propagation off
 
 
-void WorldMap_BlendPalette(u16 *a, u16 *b, u16 *dst, u32 w, int n)
+void WorldMap_BlendPalette(u16 *firstPalette, u16 *secondPalette, u16 *outputPalette, u32 blendWeight, int sizeBytes)
 {
-    int i;
-    u16 pa, pb;
-    u32 c;
-    u32 hi;
-    u32 iw;
-    int m;
-    iw = 0x100 - w;
-    i = 0;
-    m = n;
+    int colorIndex;
+    u16 firstColor, secondColor;
+    u32 blendedChannel;
+    u32 packedColor;
+    u32 inverseWeight;
+    int byteCount;
+    inverseWeight = 0x100 - blendWeight;
+    colorIndex = 0;
+    byteCount = sizeBytes;
     goto test;
 body:
-    pb = *b++;
-    pa = *a++;
-    i++;
+    secondColor = *secondPalette++;
+    firstColor = *firstPalette++;
+    colorIndex++;
     {
-        u32 x = pa & 0x1f;
-        u32 y = pb & 0x1f;
-        c = (x * iw + y * w) >> 8;
+        u32 firstChannel = firstColor & 0x1f;
+        u32 secondChannel = secondColor & 0x1f;
+        blendedChannel = (firstChannel * inverseWeight + secondChannel * blendWeight) >> 8;
     }
-    hi = pb & 0x8000;
-    if (c > 0x1f) c = 0x1f;
-    pa >>= 5;
-    pb >>= 5;
-    hi |= c;
+    packedColor = secondColor & 0x8000;
+    if (blendedChannel > 0x1f) blendedChannel = 0x1f;
+    firstColor >>= 5;
+    secondColor >>= 5;
+    packedColor |= blendedChannel;
     {
-        u32 x = pa & 0x1f;
-        u32 y = pb & 0x1f;
-        c = (x * iw + y * w) >> 8;
+        u32 firstChannel = firstColor & 0x1f;
+        u32 secondChannel = secondColor & 0x1f;
+        blendedChannel = (firstChannel * inverseWeight + secondChannel * blendWeight) >> 8;
     }
-    if (c > 0x1f) c = 0x1f;
-    hi |= c << 5;
+    if (blendedChannel > 0x1f) blendedChannel = 0x1f;
+    packedColor |= blendedChannel << 5;
     {
-        u32 x = ((u32)pa >> 5) & 0x1f;
-        u32 y = ((u32)pb >> 5) & 0x1f;
-        c = (x * iw + y * w) >> 8;
+        u32 firstChannel = ((u32)firstColor >> 5) & 0x1f;
+        u32 secondChannel = ((u32)secondColor >> 5) & 0x1f;
+        blendedChannel = (firstChannel * inverseWeight + secondChannel * blendWeight) >> 8;
     }
-    if (c > 0x1f) c = 0x1f;
-    *dst++ = hi | (c << 10);
+    if (blendedChannel > 0x1f) blendedChannel = 0x1f;
+    *outputPalette++ = packedColor | (blendedChannel << 10);
 test:
-    if (i < m / 2) goto body;
+    if (colorIndex < byteCount / 2) goto body;
 }

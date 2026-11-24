@@ -4,31 +4,31 @@
 #pragma opt_propagation off
 
 typedef struct Slot {
-    s16 h0;
+    s16 active;
     s16 h2;
-    s32 f4, f8, fc, f10;
+    s32 positionX, positionY, verticalOffset, effectHandle;
     u8 pad14[0x44 - 0x14];
-    s32 f44, f48, f4c, f50, f54;
+    s32 scale, depth, f4c, f50, horizontalScaleMultiplier;
 } Slot;
 
 typedef struct G {
     u8 pad0[0xec];
-    s32 fec, ff0;
+    s32 scrollX, scrollY;
     u8 pad1[0x110 - 0xf4];
-    float f110;
+    float zoom;
     s32 f114;
     s32 f118, f11c;
     u8 pad2[0x128 - 0x120];
-    s32 f128, f12c, f130, f134, f138;
+    s32 zoomPivotX, zoomPivotY, f130, f134, f138;
     u8 pad3[0x1c0 - 0x13c];
     struct { u8 pad[0x10]; s32 f10; } *f1c0;
     u8 pad4[0x2d8 - 0x1c4];
     s32 f2d8, f2dc;
     Slot slots[32];
     u8 pad5[0x837c - 0x2e0 - 32 * 0x58];
-    s16 h837c;
+    s16 textObjectId;
     u8 pad837e[2];
-    s32 f8380, f8384;
+    s32 textX, textY;
 } G;
 
 extern G *gWorldMap;
@@ -42,86 +42,86 @@ extern void func_0204c9c8(void *, s32, s32, s32);
 
 void WorldMap_UpdateEffectTransformsAndTextPosition(void)
 {
-    s32 i;
-    G *g;
-    Slot *s;
+    s32 slotIndex;
+    G *worldMap;
+    Slot *slot;
     s32 x;
-    s32 ox;
-    s32 oy;
+    s32 scrollX;
+    s32 scrollY;
     s32 y;
-    G *h0;
-    s32 gx;
-    s32 gy;
+    G *zoomState;
+    s32 pivotX;
+    s32 pivotY;
     s32 sx;
     s32 sy;
     s32 n1;
     s32 n2;
-    s32 id;
+    s32 textObjectId;
 
-    g = gWorldMap;
-    if (g == 0) return;
-    if (g->f2d8 != g->f2dc) {
-        g->f2dc = g->f2d8;
+    worldMap = gWorldMap;
+    if (worldMap == 0) return;
+    if (worldMap->f2d8 != worldMap->f2dc) {
+        worldMap->f2dc = worldMap->f2d8;
         func_020d0f0c(gWorldMap->f1c0->f10, gWorldMap->f2d8);
     }
-    i = 0;
+    slotIndex = 0;
     goto cond;
 body:
-    s = (Slot *)((u8 *)gWorldMap + 0x2e0 + i * 0x58);
-    if (s->h0 == 0) goto next;
-    func_020d0f1c(s->f10, s->f50);
-    MTX_Identity43_((u8 *)s + 0x14);
-    switch (s->h2) {
+    slot = (Slot *)((u8 *)gWorldMap + 0x2e0 + slotIndex * 0x58);
+    if (slot->active == 0) goto next;
+    func_020d0f1c(slot->effectHandle, slot->f50);
+    MTX_Identity43_((u8 *)slot + 0x14);
+    switch (slot->h2) {
     case 0: {
-        h0 = gWorldMap;
-        sx = s->f4;
-        y = s->f8;
-        gx = h0->f128;
-        gy = h0->f12c;
-        sx = sx - gx;
-        y = y - gy;
-        ox = h0->fec;
-        oy = h0->ff0;
-        x = (s32)((float)sx * h0->f110);
-        y = (s32)((float)y * h0->f110);
-        x = x + gx - ox;
-        y = y + gy - oy;
+        zoomState = gWorldMap;
+        sx = slot->positionX;
+        y = slot->positionY;
+        pivotX = zoomState->zoomPivotX;
+        pivotY = zoomState->zoomPivotY;
+        sx = sx - pivotX;
+        y = y - pivotY;
+        scrollX = zoomState->scrollX;
+        scrollY = zoomState->scrollY;
+        x = (s32)((float)sx * zoomState->zoom);
+        y = (s32)((float)y * zoomState->zoom);
+        x = x + pivotX - scrollX;
+        y = y + pivotY - scrollY;
         break;
     }
     case 1: {
-        G *h = gWorldMap;
-        n1 = -h->f118;
-        n2 = -h->f11c;
-        sx = s->f4 - n1 - h->f130;
-        sy = s->f8 - n2 - h->f134;
-        x = h->f130 + (sx * h->f138) / 4096;
-        y = h->f134 + (sy * h->f138) / 4096;
+        G *coordinateState = gWorldMap;
+        n1 = -coordinateState->f118;
+        n2 = -coordinateState->f11c;
+        sx = slot->positionX - n1 - coordinateState->f130;
+        sy = slot->positionY - n2 - coordinateState->f134;
+        x = coordinateState->f130 + (sx * coordinateState->f138) / 4096;
+        y = coordinateState->f134 + (sy * coordinateState->f138) / 4096;
         break;
     }
     case 2:
-        x = s->f4;
-        y = s->f8;
+        x = slot->positionX;
+        y = slot->positionY;
         break;
     }
-    MTX_TransApply43((u8 *)s + 0x14, (u8 *)s + 0x14, x / 100, -(y + s->fc) / 100, -s->f48);
-    MTX_ScaleApply43((u8 *)s + 0x14, (u8 *)s + 0x14, s->f54 * s->f44, s->f44, 0x1000);
+    MTX_TransApply43((u8 *)slot + 0x14, (u8 *)slot + 0x14, x / 100, -(y + slot->verticalOffset) / 100, -slot->depth);
+    MTX_ScaleApply43((u8 *)slot + 0x14, (u8 *)slot + 0x14, slot->horizontalScaleMultiplier * slot->scale, slot->scale, 0x1000);
 next:
-    i++;
+    slotIndex++;
 cond:
-    if (i < 0x20) goto body;
-    g = gWorldMap;
-    id = g->h837c;
-    if (id == -1) return;
-    ox = g->fec;
-    x = g->f8380 - ox / 4096;
-    y = g->f8384 - g->ff0 / 4096;
+    if (slotIndex < 0x20) goto body;
+    worldMap = gWorldMap;
+    textObjectId = worldMap->textObjectId;
+    if (textObjectId == -1) return;
+    scrollX = worldMap->scrollX;
+    x = worldMap->textX - scrollX / 4096;
+    y = worldMap->textY - worldMap->scrollY / 4096;
     {
-        u32 w = (u32)func_0204d720(id);
-        if ((s32)((u32)x - (w >> 1)) < 5) {
-            x = (w >> 1) + 5;
-        } else if ((s32)(x + (w >> 1)) > 0xfb) {
-            x = 0xfb - (w >> 1);
+        u32 textWidth = (u32)func_0204d720(textObjectId);
+        if ((s32)((u32)x - (textWidth >> 1)) < 5) {
+            x = (textWidth >> 1) + 5;
+        } else if ((s32)(x + (textWidth >> 1)) > 0xfb) {
+            x = 0xfb - (textWidth >> 1);
         }
     }
-    func_0204c9c8(&gWorldMap->h837c, 1, (s16)x, (s16)y);
+    func_0204c9c8(&gWorldMap->textObjectId, 1, (s16)x, (s16)y);
 }
