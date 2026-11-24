@@ -596,3 +596,183 @@ data	data_0211d540	gEntryDataPakPath	keep	func_020a4004 -> func_0201fce4 reads t
 data	data_0211e6fc	gMenuNcRomIndexPathFmt	keep	formats language directory, opens index and starts read; waits until complete before closing; verified bytes 'menu/nc_rom/%s/nc_rom.idx'.
 data	data_0211e71c	gMenuNcPakPathFmt	keep	formats language directory, opens selected archive entry using loaded NC index through func_0201fce4 and starts read; verified bytes 'menu/nc_rom/%s/nc.pak'.
 data	data_0211e734	gMenuSubResPosCopyPathFmt	keep	formats language directory, opens/reads SubResPos, waits, decodes four lengths and copies selected section; verified bytes 'menu/nc_rom/%s/SubResPos.bin'.
+func	func_0203a750	ScriptVm_CalcContextSize	fix	Computes the fixed VM context plus four bytes for each requested stack/global storage word.
+func	func_0203a760	ScriptVm_GetContextSizeForProgram	fix	Uses the program header word count and requested runtime stack capacity to compute the VM allocation size.
+func	func_0203a770	ScriptVm_ClearGlobals	fix	Clears the requested words at the VM global-variable pointer used by the operand decoder.
+func	func_0203a788	ScriptVm_BindProgram	fix	Binds the program, local/global storage pointers, stack capacity and native callback, selecting the builtin dispatcher by default.
+func	func_0203a7b8	ScriptVm_Create	fix	Allocates and clears a sized VM context and binds its program and callback through 0203a788.
+func	func_0203a800	ScriptVm_Destroy	fix	Kills the context function tasks, frees the VM context and returns its previously bound program pointer.
+func	func_0203a838	ScriptVm_PushArgumentsV	fix	Reads integer or promoted-float variadic arguments and pushes them in reverse order followed by the return sentinel.
+func	func_0203a97c	ScriptVm_PrepareEntryCall	fix	Pushes variadic arguments and sets the instruction offset from the program entry offset at header plus twelve.
+func	func_0203a9c4	ScriptVm_CallFunction	fix	Searches the function-ID tree, executes the matching entry and optionally preserves/restores the existing VM frame.
+func	func_0203aab4	ScriptVm_Run	fix	Interprets typed stack operands, arithmetic callbacks, branches, calls, returns and native callbacks until return or yield.
+func	func_01ff90f4	ScriptVm_ApplyAssignment	fix	Pops an lvalue and value, stores through local/global direct or referenced storage with numeric conversion and pushes the assigned value.
+func	func_01ff9218	ScriptVm_ReadArguments	fix	Copies VM call arguments from the value stack to the output pointers described by the integer/float format string.
+func	func_0203b6cc	ScriptVm_ResumeAfterDelay	fix	Decrements the context wait counter and resumes the bytecode interpreter when it reaches zero.
+func	func_0203c094	ScriptVm_DispatchNativeFunction	fix	Finds the native function ID in a supplied ID/callback table and invokes it with the VM context.
+func	func_0203c0d8	ScriptVm_DispatchBuiltin	fix	Dispatches through the verified twenty-eight-entry builtin table and treats unknown IDs as completed calls.
+data	data_021199c4	gScriptBuiltinTable	fix	The ROM table contains twenty-eight native ID/callback pairs consumed by the default VM native dispatcher.
+func	func_0203b810	ScriptBuiltin_GetAbsoluteValue	fix	Builtin table ID one decodes an integer and writes abs(value) to the integer result register.
+func	func_0203b844	ScriptBuiltin_GetSquareRoot	fix	Decodes a float and writes the result of the verified floating square-root assembly algorithm to the float result register.
+func	func_0203b878	ScriptBuiltin_WaitFrames	fix	Stores the requested wait count in the field decremented by ScriptVm_ResumeAfterDelay and yields the interpreter.
+func	func_0203b8ac	ScriptBuiltin_GetRandomU16	fix	Advances the shared RNG and places the low sixteen bits of its final generated value in the VM integer result.
+func	func_0203b968	ScriptBuiltin_ReadPadState	fix	The native function ID selects held, pressed, repeated or released pad flags and stores them in the VM result register.
+func	func_0203b9f0	ScriptBuiltin_TestAButton	fix	Selects a pad event mode and returns whether its A-button bit is set.
+func	func_0203ba94	ScriptBuiltin_TestBButton	fix	Selects a pad event mode and returns whether its B-button bit is set.
+func	func_0203bbe4	ScriptBuiltin_PlayMenuCue	fix	Decodes a menu cue and routes it through the seven-cue selector 0203b700 to the menu sound archive.
+func	func_0203bc08	ScriptBuiltin_PlaySoundEffect	fix	Decodes archive selection and effect ID, then invokes the established menu or battle sound wrapper.
+func	func_0203bcf4	ScriptBuiltin_ReadSaveFlag	fix	Decodes a flag index, invokes SaveData_GetFlag and stores its result in the VM integer result register.
+func	func_0203bd30	ScriptBuiltin_WriteSaveFlag	fix	Decodes a saved flag index and boolean value, checks mutation permissions and invokes SaveData_SetFlag.
+func	func_0203bd8c	ScriptBuiltin_ReadSavedByte	fix	Reads the indexed saved byte variable into the VM integer result register.
+func	func_0203bdc8	ScriptBuiltin_WriteSavedByte	fix	Checks mutation permissions and writes the decoded value to the indexed saved byte variable.
+func	func_0203be1c	ScriptBuiltin_SetFunctionTaskEnabled	fix	Creates or kills a per-function task whose callback invokes the specified VM function with the original VM frame preserved.
+func	func_0203b780	ScriptVm_FindFreeFunctionTaskSlot	fix	Searches the context eight-record function-task array for a slot with zero usage count.
+func	func_0203b7bc	ScriptVm_RunFunctionTask	fix	Finds this task in its owner VM task list and calls the associated bytecode function with frame preservation.
+func	func_02099128	EventScript_CreateTask	fix	Allocates the event task and zeroed command context, binds their ownership pointers and optional completion linkage.
+func	func_020991d4	EventScript_Start	fix	Creates an event task and points its instruction stream at the indexed script in the loaded event bytecode offset table.
+func	func_020992b4	EventScript_UpdateTask	fix	Runs packed event commands then processes their explicit frame, callback, resource and child-task wait states on later updates.
+func	func_0209c888	EventScript_RunUntilYield	fix	Dispatches packed commands through the ROM length/callback table until a handler returns a status other than continue.
+func	func_0209c8e8	EventScript_MeasureCommandBlock	fix	Walks packed command lengths through the command whose handler matches the requested endpoint and returns total bytes.
+func	func_0209922c	EventScript_Fork	fix	Creates and registers a child event task sharing the parent bytecode stream at the requested relative instruction position.
+func	func_0209137c	EventScript_FindThreadSlot	fix	Returns an available thread slot or rejects an occupied matching thread ID encountered during the slot scan.
+func	func_020913e0	EventScript_AttachThread	fix	Stores a task in the selected event-thread slot only when that slot contains the empty sentinel.
+func	func_02091404	EventScript_DetachThread	fix	Finds the matching task among twelve event-thread slots and replaces it with the empty sentinel.
+func	func_02091458	EventScript_IsThreadRunning	fix	Checks whether a registered event thread has the requested logical ID, with the wildcard ID matching any occupied slot.
+func	func_020914b4	EventScript_DestroyTask	fix	Releases the event task context and owned bytecode copy, clears primary ownership when applicable and kills the task.
+func	func_02091538	EventScript_KillThreads	fix	Destroys all twelve registered event thread tasks and resets their slots to the empty sentinel.
+func	func_0209ca90	EventScript_OpForkThread	fix	The registered command decodes a logical thread ID and relative target and invokes EventScript_Fork.
+func	func_0209cadc	EventScript_OpForkAnonymousThread	fix	The registered command forks at a relative bytecode target using the special thread ID that skips duplicate-ID rejection.
+func	func_0209cb28	EventScript_OpEndThread	fix	Detaches the current task from its event-thread slot and returns the termination status handled by the event task runner.
+func	func_0209cb3c	EventScript_OpWaitThread	fix	Decodes the thread selector and enters the wait state polled by EventScript_IsThreadRunning until the selected threads finish.
+func	func_0209cb70	EventScript_OpKillThreads	fix	The ROM command table handler invokes the verified event-thread destruction routine and continues the stream.
+func	func_0209cc14	EventScript_OpWaitFramesU8	fix	Decodes a byte-sized frame count and enters the state that decrements it once per event task update.
+func	func_0209cc24	EventScript_OpWaitFramesU16	fix	Decodes a little-endian sixteen-bit frame count and enters the event frame-wait state.
+func	func_0209cc3c	EventScript_OpWaitFramesU32	fix	Decodes a little-endian thirty-two-bit frame count and enters the event frame-wait state.
+func	func_0209d28c	EventScript_OpJumpRelative	fix	Adds the decoded signed relative displacement to the command offset before the dispatcher advances by this command length.
+func	func_0209d2c4	EventScript_OpWriteSaveFlag	fix	Decodes the saved flag index and boolean byte from the packed command and calls SaveData_SetFlag.
+func	func_0209d2fc	EventScript_OpWriteSavedByte	fix	Decodes the saved byte-variable index and value from the packed command and writes it through SaveData_SetByteVariable.
+func	func_0209d324	EventScript_OpEnqueueScript	fix	Decodes a signed script index from the packed command and appends it through the verified saved event-script queue.
+func	func_0209d284	EventScript_OpEnd	fix	Returns the command termination status whose task-runner branch releases the current event task.
+data	data_0211a33c	gEventScriptOpcodeTable	fix	ROM records pair packed command byte lengths with callbacks used by EventScript_RunUntilYield and block measurement.
+data	data_0211a340	gEventScriptOpcodeHandlers	fix	This is the callback member at plus four of each eight-byte event command descriptor, indexed with descriptor stride.
+func	func_02070224	BattleCalc_DispatchNative	fix	The battle calculation callback implements RNG and calculation-register queries and delegates remaining calls to the battle native dispatcher.
+data	data_ov003_0213ef20	gWorldMapSSelectPalettePath	keep	FileEntry_OpenAndRead opens s_select.plt; returned bytes are later passed to func_020a3828 for world-map texture palette registration; verified bytes 'worldmap/s_select.plt'.
+data	data_ov003_0213ef38	gWorldMapS01PalettePath	keep	FileEntry_OpenAndRead opens s_01.plt; returned bytes are later passed to func_020a3828 for world-map texture palette registration; verified bytes 'worldmap/s_01.plt'.
+data	data_ov003_0213ef4c	gWorldMapSLocaPalettePath	keep	FileEntry_OpenAndRead opens s_loca.plt; returned bytes are later passed to func_020a3828 for world-map texture palette registration; verified bytes 'worldmap/s_loca.plt'.
+data	data_ov003_0213ef60	gWorldMapWolrdBackPalettePath	keep	FileEntry_OpenAndRead opens Wolrd_back.plt and registers it against stored world-map background texture; verified bytes 'worldmap/Wolrd_back.plt'.
+data	data_ov003_0213ef78	gWorldMapWolrdBack2PalettePath	keep	FileEntry_OpenAndRead opens Wolrd_back_2.plt and stores its loaded buffer in world-map state; verified bytes 'worldmap/Wolrd_back_2.plt'.
+data	data_ov003_0213ef94	gWorldMapWorldMiniPath	keep	FileEntry_OpenAndRead opens world_mini.bin and stores its loaded buffer in world-map state; verified bytes 'worldmap/world_mini.bin'.
+data	data_ov003_0213efac	gWorldMapWorldPath	keep	FileEntry_OpenAndRead opens World.bin; loaded data is interpreted as header plus x/y point pairs; verified bytes 'worldmap/World.bin'.
+data	data_ov003_0213efc0	gWorldMapShipLinePath	keep	FileEntry_OpenAndRead conditionally opens ship_line.bin and stores its loaded buffer; verified bytes 'worldmap/ship_line.bin'.
+data	data_ov003_0213efd8	gWorldMapAirLine2TexturePath	keep	FileEntry_OpenAndRead when saved world-map ID is 9 opens Air_Line_2.tex; parsed image supplies dimensions, pixel data and palette; verified bytes 'worldmap/Air_Line_2.tex'.
+data	data_ov003_0213eff0	gWorldMapAirLine1TexturePath	keep	FileEntry_OpenAndRead for other world-map IDs opens Air_Line_1.tex; parsed image supplies dimensions, pixel data and palette; verified bytes 'worldmap/Air_Line_1.tex'.
+data	data_ov003_0213f014	gWorldMapKakusiNodePathFmt	keep	sprintf substitutes node index; FileEntry_OpenAndRead loads image with x/y/width/height; pixel rows are copied into destination map image; verified bytes 'worldmap/kakusi/node%03d.bin'.
+data	data_ov003_0213f034	gWorldMapTexturePathFmt	keep	sprintf substitutes saved world-map ID; FileEntry_Open/GetSize/StartRead loads texture subsequently parsed as dimensions, image pixels and palette; verified bytes 'worldmap/%02d.tex'.
+data	data_ov003_0213f048	gWorldMapAreaPathFmt	keep	sprintf substitutes world-map ID and suffix pointer; FileEntry_Open/StartRead loads count and x/y point pairs for node placement; verified bytes 'worldmap/AREA_%02d_%s.bin'.
+data	data_ov003_0213f064	gWorldMapNodeGraPath	keep	FileEntry_Open and func_0201ff84 read selected contiguous node_gra records using start/end node indexes; verified bytes 'worldmap/node_gra.bin'.
+data	data_ov004_0213de18	gAuctionTipTextureFileName	keep	resource filename pointer at data_ov004_0213dec4[0]; caller 02136d70 requests resource IDs 0 through 7; loader formats auction path and FileEntry_Open/StartRead loads actual file; verified bytes 'Auc_Tip.tex'.
+data	data_ov004_0213de24	gAuctionTip2TextureFileName	keep	resource filename pointer at data_ov004_0213dec4[1]; caller 02136d70 requests resource IDs 0 through 7; loader formats auction path and FileEntry_Open/StartRead loads actual file; verified bytes 'Auc_Tip_2.tex'.
+data	data_ov004_0213de34	gAuctionMainSbnFileName	keep	resource filename pointer at data_ov004_0213dec4[2]; caller 02136d70 requests resource IDs 0 through 7; loader formats auction path and FileEntry_Open/StartRead loads actual file; verified bytes 'AuctionMain.sbn'.
+data	data_ov004_0213de44	gAuctionPointSignTextureFileName	keep	resource filename pointer at data_ov004_0213dec4[3]; caller 02136d70 requests resource IDs 0 through 7; loader formats auction path and FileEntry_Open/StartRead loads actual file; verified bytes 'Auc_pointsign.tex'.
+data	data_ov004_0213de58	gAuctionFigureTextureFileName	keep	resource filename pointer at data_ov004_0213dec4[4]; caller 02136d70 requests resource IDs 0 through 7; loader formats auction path and FileEntry_Open/StartRead loads actual file; verified bytes 'Auc_figure.tex'.
+data	data_ov004_0213de68	gAuctionBetTimingGaugeBarTextureFileName	keep	resource filename pointer at data_ov004_0213dec4[5]; caller 02136d70 requests resource IDs 0 through 7; loader formats auction path and FileEntry_Open/StartRead loads actual file; verified bytes 'Auc_bet_timingGauge_bar.tex'.
+data	data_ov004_0213de84	gAuctionNextPointIndicationTextureFileName	keep	resource filename pointer at data_ov004_0213dec4[6]; caller 02136d70 requests resource IDs 0 through 7; loader formats auction path and FileEntry_Open/StartRead loads actual file; verified bytes 'Auc_nextpoint_indication.tex'.
+data	data_ov004_0213dea4	gAuctionNextPointIndication2TextureFileName	keep	resource filename pointer at data_ov004_0213dec4[7]; caller 02136d70 requests resource IDs 0 through 7; loader formats auction path and FileEntry_Open/StartRead loads actual file; verified bytes 'Auc_nextpoint_indication_2.tex'.
+data	data_ov004_0213dec4	gAuctionResourceFileNames	keep	array of 8 filename pointers indexed by resource ID; loader passes selected string to OS_SPrintf then FileEntry_Open/StartRead; 02136d70 requests all IDs 0 through 7; verified pointer table.
+data	data_ov004_0213dee4	gAuctionTextureNames	keep	array of 7 texture-name pointers indexed by registration ID; caller 02136d70 passes IDs 0 through 6; selected pointer is name argument of func_020a4120 -> UiTexture_FindByName/texture creation; verified pointer table.
+data	data_ov004_0213df00	gAuctionLocalizedResourcePathFmt	keep	resource IDs 6/7 substitute current language directory and selected filename; FileEntry_Open/StartRead loads formatted path; verified bytes 'auction/%s/%s'.
+data	data_ov004_0213df10	gAuctionSharedResourcePathFmt	keep	resource IDs outside 6/7 substitute selected filename; FileEntry_Open/StartRead loads formatted path; verified bytes 'auction/%s'.
+data	data_ov004_0213e040	gAuctionSsNotRulePalettePath	keep	FileEntry_OpenAndRead loads ss_not_rule.plt; buffer and size stored in auction state; first four palette buffers are passed to func_020a3828; verified bytes 'auction/ss_not_rule.plt'.
+data	data_ov004_0213e058	gAuctionSsNotRuleSelPalettePath	keep	FileEntry_OpenAndRead loads ss_not_rule_sel.plt; buffer and size stored in auction state; first four palette buffers are passed to func_020a3828; verified bytes 'auction/ss_not_rule_sel.plt'.
+data	data_ov004_0213e074	gAuctionSsRulePalettePath	keep	FileEntry_OpenAndRead loads ss_rule.plt; buffer and size stored in auction state; first four palette buffers are passed to func_020a3828; verified bytes 'auction/ss_rule.plt'.
+data	data_ov004_0213e088	gAuctionSsRuleSelPalettePath	keep	FileEntry_OpenAndRead loads ss_rule_sel.plt; buffer and size stored in auction state; first four palette buffers are passed to func_020a3828; verified bytes 'auction/ss_rule_sel.plt'.
+data	data_ov004_0213e0a0	gAuctionGaugePalettePath	keep	FileEntry_OpenAndRead loads gauge_pal.plt; buffer and size stored in auction state; verified bytes 'auction/gauge_pal.plt'.
+data	data_ov005_02138d48	gAuctionSubBetTimingGaugeBarTexturePath	keep	FileEntry_OpenAndRead loads full auction texture path; func_ov005_021355c8 creates texture stored in named gAuctionSub state; verified bytes 'auction/Auc_bet_timingGauge_bar.tex'.
+data	data_ov006_0213617c	gWorldMapMiniWorldMiniPath	keep	FileEntry_OpenAndRead loads mini_world_mini.bin; returned buffer stored in scene state and freed by func_ov006_0213593c; verified bytes 'worldmap/mini_world_mini.bin'.
+data	data_0211c128	gBattleNaDirCursorPath	keep	FileEntry_Open/StartRead loads nadircursor.bin; resource header selects graphics/palette sizes and data uploaded with func_0203c210/func_0203c24c; verified bytes 'battle/nadircursor.bin'.
+data	data_0211c470	gNaXLShadowPath	keep	func_020490e8 -> func_02049090 -> func_02049018 opens path, allocates and reads file; local consumer parses resource and applies its data to actor state before freeing loaded bytes; verified bytes 'char/NaXLShadow.bin'.
+data	data_0211c484	gNaShadowPath	keep	func_020490e8 -> func_02049090 -> func_02049018 opens path, allocates and reads file; local consumer parses resource and applies its data to actor state before freeing loaded bytes; verified bytes 'char/NaShadow.bin'.
+data	data_0211c498	gNaSplashPath	keep	func_020490e8 -> func_02049090 -> func_02049018 opens path, allocates and reads file; local consumer parses resource and applies its data to actor state before freeing loaded bytes; verified bytes 'char/NaSplash.bin'.
+data	data_0211c4ac	gBattleSpCalcScriptPath	keep	func_020490e8 opens/loads sp_calc.sbn; func_0203a7b8 creates script VM with func_020cceb0 handler; verified bytes 'battle/calc/sp_calc.sbn'.
+data	data_0211c734	gBattleAtProcessPath	keep	battle initialization queues path through func_02049168 with func_0206f2c4 consumer; task func_02049120 passes queued path to func_020490e8 -> file open/read, then invokes callback on loaded result; verified bytes 'battle/atprocess.sbn'.
+data	data_0211c74c	gBattleNaUnitAnimTablePath	keep	battle initialization queues path through func_02049168 with func_0206f360 consumer; task func_02049120 passes queued path to func_020490e8 -> file open/read, then invokes callback on loaded result; verified bytes 'char/NaUnitAnimTable.bin'.
+data	data_0211c768	gBattleNaSplashPath	keep	battle initialization queues path through func_02049168 with func_0206f388 consumer; task func_02049120 passes queued path to func_020490e8 -> file open/read, then invokes callback on loaded result; verified bytes 'char/NaSplash.bin'.
+data	data_0211c77c	gBattleNaShadowPath	keep	battle initialization queues path through func_02049168 with func_0206f3f4 consumer; task func_02049120 passes queued path to func_020490e8 -> file open/read, then invokes callback on loaded result; verified bytes 'char/NaShadow.bin'.
+data	data_0211c790	gBattleNaXLShadowPath	keep	battle initialization queues path through func_02049168 with func_0206f474 consumer; task func_02049120 passes queued path to func_020490e8 -> file open/read, then invokes callback on loaded result; verified bytes 'char/NaXLShadow.bin'.
+data	data_0211c8f8	gBattleMburstScriptPath	keep	specific action modes load mburst.sbn then create script VM through func_020490e8 and func_0203a7b8 with func_020da5b8 command handler; verified bytes 'battle/abtanim/mburst.sbn'.
+data	data_0211c914	gBattleSpaScriptPathFmt	keep	formats numbered spa resource then loads it and creates script VM through func_020490e8 and func_0203a7b8 with func_020da5b8 command handler; verified bytes 'battle/abtanim/spa%4.4d.sbn'.
+data	data_0211c968	gBattleCrideOffScriptPath	keep	e nonzero branch loads resource via func_020490e8; func_0203a760/func_0203a788 size and initialize script VM, then func_0203a97c runs it with two units and facing angle; verified bytes 'battle/abtanim/crideoff.sbn'.
+data	data_0211c984	gBattleCrideScriptPath	keep	e zero branch loads resource via func_020490e8; func_0203a760/func_0203a788 size and initialize script VM, then func_0203a97c runs it with two units and facing angle; verified bytes 'battle/abtanim/cride.sbn'.
+data	data_0211db78	gMapBackgroundPathFmt	keep	OS_SPrintf substitutes supplied resource filename; func_0208f87c -> func_0208acf4 -> FileEntry_Open/StartRead loads resulting background path; verified bytes 'map/background/%s'.
+data	data_0211db8c	gWeatherDstFileNameFmt	keep	weather command case 1 formats resource ID then passes filename to func_020d3d48, which prefixes map/background/ and starts file read; verified bytes 'Weather_%02d_dst.bin'.
+data	data_0211dbb4	gWeatherBinFileNameFmt	keep	OS_SPrintf formats filename then func_020d3d48 prefixes map/background/ and starts file read into weather scene state; verified bytes 'Weather_%02d.bin'.
+data	data_0211dbc8	gBackdropBinFileNameFmt	keep	OS_SPrintf formats filename then func_020d3d48 prefixes map/background/ and starts file read into scene state; verified bytes 'Backdrop_%02d.bin'.
+data	data_0211dec4	gBattleAbtScriptPathFmt	keep	OS_SPrintf substitutes script ID; FileEntry_Open/StartRead reads file, waits and closes; func_0203a7b8 creates script VM with battle command handler; verified bytes 'battle/abtanim/abt%4.4d.sbn'.
+data	data_0211e2f0	gBattleLowScriptPathFmt	keep	OS_SPrintf substitutes supplied ID; func_02049018 -> FileEntry_Open, caller allocation then FileEntry_StartRead and wait/close load whole low resource; verified bytes 'battle/low/low%3.3x.sbn'.
+data	data_0211e39c	gBattleArrowCardPath	keep	negative-selection branch copies fixed card.bin path into buffer; FileEntry_Open/StartRead loads resource; graphics are initialized and uploaded before freeing file data; verified bytes 'battle/arrow_card/card.bin'.
+data	data_0211e3b8	gBattleArrowPathFmt	keep	nonnegative-selection branch formats arrow number; FileEntry_Open/StartRead loads resource; graphics are initialized and uploaded before freeing file data; verified bytes 'battle/arrow_card/arrow%2.2d.bin'.
+data	data_0211e754	gBattleNaBinDropItemPath	keep	func_02049090 opens/reads dropitem resource; header selects graphics/palette sizes, func_0203c210/func_0203c24c upload data, result stored in created task state; verified bytes 'battle/na_bin_dropitem.bin'.
+data	data_0211c0d8	gUnitSstPakPath	keep	func_0201fce4 opens selected indexed archive member; UnitSst is read into newly allocated buffer, UnitCg selected region is read via func_0201ff84; verified bytes 'char/rom/pak/UnitSst.pak'.
+data	data_0211c0f4	gUnitCgPakPath	keep	func_0201fce4 opens selected indexed archive member; UnitSst is read into newly allocated buffer, UnitCg selected region is read via func_0201ff84; verified bytes 'char/rom/pak/UnitCg.pak'.
+data	data_0211be84	gCommonCTrapPath	keep	FileEntry_Open/GetSize/allocation/blocking read loads common effect bin, then func_02022060 consumes loaded bytes; file data freed after result stored in shared state; verified bytes 'effect/common/c_trap.bin'.
+data	data_0211bea0	gCommonCKirariPath	keep	FileEntry_Open/GetSize/allocation/blocking read loads common effect bin, then func_02022060 consumes loaded bytes; file data freed after result stored in shared state; verified bytes 'effect/common/c_kirari.bin'.
+func	func_0200169c	MTX_RotZ43_	keep	Destination/sine/cosine Thumb assembly writes Z rotation with zero translation, exactly matching SDK fx_mtx43.c.
+func	func_020016b8	MTX_Inverse43	keep	Source/destination helper rejects singular matrices and inverts the 3x3 basis plus affine translation with alias protection.
+func	func_02001d18	MTX_MultVec43	keep	Vector/matrix/output helper applies the fixed-point 4x3 transform including translation, matching SDK parameter order.
+func	func_02001eec	MTX_Copy44To43_	keep	Source/destination assembly copies four 12-byte rows while skipping each source fourth component exactly as SDK fx_mtx44.c.
+func	func_0200280c	MTX_PerspectiveW	keep	Sine/cosine/aspect/near/far/W-scale/output parameters construct the SDK scaled perspective matrix and hardware division sequence.
+func	func_02008fb4	MI_DmaFill16	keep	Channel/destination/data/size helper programs fixed-source 16-bit DMA and waits until completion.
+func	func_020090a0	MI_DmaFill32Async	keep	Six arguments install an optional callback and start fixed-source 32-bit DMA, invoking the callback immediately for zero length.
+func	func_020092e0	MIi_CheckAnotherAutoDMA	keep	Channel/timing helper rejects conflicting active automatic DMA timings while permitting HBlank/VBlank coexistence.
+func	func_020094b4	MIi_CpuCopyFast	keep	Source/destination/size assembly copies 32-byte groups then remaining words, matching the SDK compiler-workaround implementation.
+func	func_0200950c	MI_Copy32B	keep	Source/destination assembly copies 12+12+8 bytes with incrementing pointers, exactly matching SDK mi_memory.c.
+func	func_020097d0	MI_SwapWord	keep	Value/destination assembly performs SWP and returns the previous word, exactly matching SDK mi_swap.c.
+func	func_02009874	MI_UncompressHuffman	keep	Source/destination assembly traverses Nintendo Huffman trees and packs decoded symbols into words, exactly matching SDK mi_uncompress.c.
+func	func_0200ab20	PXI_Init	keep	No-argument public initialization wrapper calls the verified FIFO initializer, matching SDK pxi_init.c.
+func	func_0200ab2c	PXI_InitFifo	keep	No-argument initializer resets callback/checker state, enables receive IRQ and performs the ARM9 IPC synchronization handshake.
+func	func_0200ad24	PXIi_HandlerRecvFifoNotEmpty	keep	No-argument IRQ handler drains tagged FIFO packets, calls registered callbacks and returns unhandled packets with the error bit set.
+func	func_0200b028	FSi_StrNICmp	keep	Two byte strings and a length are compared after ASCII case folding exactly as SDK fs_command_default.c.
+func	func_0200b16c	FSi_ReadFileCommand	keep	One file argument advances its cursor and invokes the archive read callback with archive/destination/old-position/length.
+func	func_0200b198	FSi_WriteFileCommand	keep	One file argument advances its cursor and invokes the archive write callback with archive/source/old-position/length.
+func	func_0200b1c4	FSi_SeekDirCommand	keep	One directory handle reads its eight-byte FNT entry and initializes directory position, file index and parent ID.
+func	func_0200b25c	FSi_ReadDirCommand	keep	One directory handle reads name/type bytes, optionally copies the name, resolves file/directory ID and advances FNT position.
+func	func_0200b918	FSi_OpenFileFastCommand	keep	One file handle resolves its ID through an eight-byte FAT entry, then translates OPENFILEDIRECT.
+func	func_0200b998	FSi_OpenFileDirectCommand	keep	One file handle copies requested top/bottom/index into its file properties and initializes the cursor.
+func	func_0200b9c0	FSi_CloseFileCommand	keep	The ROM default-handler table installs this success-returning stub specifically at CLOSEFILE index 8, matching SDK handler/signature.
+func	func_0200b9c8	FSi_GetPackedName	keep	Name/length helper lowercases and packs up to three archive-name bytes exactly as SDK fs_archive.c.
+func	func_0200ba20	FSi_ReadMemCallback	keep	Archive/destination/position/length callback copies from archive base plus position into destination and returns success.
+func	func_0200ba3c	FSi_WriteMemCallback	keep	Archive/source/position/length callback copies from source into archive base plus position and returns success.
+func	func_0200bd04	FSi_ExecuteSyncCommand	keep	One file argument translates and releases its command, starts the next queued async command and returns file success.
+func	func_0200c5e8	FSi_OnRomReadDone	keep	Archive completion callback reports filesystem error only when the card pull-out predicate is true, matching SDK fs_rom.c.
+func	func_0200c60c	FSi_ReadRomCallback	keep	Archive/destination/ROM-position/length callback starts asynchronous card read using the default DMA and completion callback, returning async status.
+func	func_0200c6d8	FSi_InitRom	keep	Default-DMA initializer allocates the card lock, initializes/registers the ROM archive and attaches ROM FAT/FNT callbacks from header regions.
+func	func_02004334	GX_ResetBankForBGExtPltt	keep	No-argument reset uses the bgExtPltt member proved by SDK GX_VRAMCnt_ layout; clears 0x40000000 main palette enable, matching SDK gx_vramcnt.c.
+func	func_02004358	GX_ResetBankForOBJExtPltt	keep	No-argument reset uses the objExtPltt member proved by SDK GX_VRAMCnt_ layout; clears 0x80000000 main palette enable, matching SDK gx_vramcnt.c.
+func	func_0200437c	GX_ResetBankForTex	keep	No-argument reset uses the tex member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_02004390	GX_ResetBankForTexPltt	keep	No-argument reset uses the texPltt member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_020043a4	GX_ResetBankForClearImage	keep	No-argument reset uses the clrImg member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_020043b8	GX_ResetBankForSubBG	keep	No-argument reset uses the sub_bg member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_020043cc	GX_ResetBankForSubOBJ	keep	No-argument reset uses the sub_obj member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_020043e0	GX_ResetBankForSubBGExtPltt	keep	No-argument reset uses the sub_bgExtPltt member proved by SDK GX_VRAMCnt_ layout; clears 0x40000000 sub palette enable, matching SDK gx_vramcnt.c.
+func	func_02004408	GX_ResetBankForSubOBJExtPltt	keep	No-argument reset uses the sub_objExtPltt member proved by SDK GX_VRAMCnt_ layout; clears 0x80000000 sub palette enable, matching SDK gx_vramcnt.c.
+func	func_02004510	GX_DisableBankForBG	keep	No-argument disable uses the bg member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_02004524	GX_DisableBankForOBJ	keep	No-argument disable uses the obj member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_02004538	GX_DisableBankForBGExtPltt	keep	No-argument disable uses the bgExtPltt member proved by SDK GX_VRAMCnt_ layout; clears 0x40000000 main palette enable, matching SDK gx_vramcnt.c.
+func	func_0200455c	GX_DisableBankForOBJExtPltt	keep	No-argument disable uses the objExtPltt member proved by SDK GX_VRAMCnt_ layout; clears 0x80000000 main palette enable, matching SDK gx_vramcnt.c.
+func	func_02004580	GX_DisableBankForTex	keep	No-argument disable uses the tex member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_02004594	GX_DisableBankForTexPltt	keep	No-argument disable uses the texPltt member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_020045a8	GX_DisableBankForClearImage	keep	No-argument disable uses the clrImg member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_020045d0	GX_DisableBankForSubBG	keep	No-argument disable uses the sub_bg member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_020045e4	GX_DisableBankForSubOBJ	keep	No-argument disable uses the sub_obj member proved by SDK GX_VRAMCnt_ layout, matching SDK gx_vramcnt.c.
+func	func_020045f8	GX_DisableBankForSubBGExtPltt	keep	No-argument disable uses the sub_bgExtPltt member proved by SDK GX_VRAMCnt_ layout; clears 0x40000000 sub palette enable, matching SDK gx_vramcnt.c.
+func	func_02004620	GX_DisableBankForSubOBJExtPltt	keep	No-argument disable uses the sub_objExtPltt member proved by SDK GX_VRAMCnt_ layout; clears 0x80000000 sub palette enable, matching SDK gx_vramcnt.c.
+func	func_02003630	GX_InitGXState	keep	No-argument initializer clears all 13 GX VRAM state fields and the A-I bank controls exactly as SDK gxstate.c.
+func	func_02004648	G2_GetBG0ScrPtr	keep	No-argument getter combines main BG0 screen-base bits, main display screen offset and 0x06000000 exactly as SDK gx_bgcnt.c.
+func	func_0200469c	G2_GetBG1ScrPtr	keep	No-argument getter combines main BG1 screen-base bits, main display screen offset and 0x06000000 exactly as SDK gx_bgcnt.c.
+func	func_020046d0	G2S_GetBG1ScrPtr	keep	No-argument getter reads sub BG1 screen-base bits and returns the corresponding offset from 0x06200000.
+func	func_020046f0	G2_GetBG2ScrPtr	keep	No-argument main BG2 screen getter handles tiled, extended bitmap and large-bitmap modes exactly as SDK gx_bgcnt.c.
+func	func_020047e8	G2_GetBG3ScrPtr	keep	No-argument main BG3 screen getter switches tiled/bitmap address scaling by BG mode and rejects unsupported mode 6.
+func	func_020048e0	G2_GetBG0CharPtr	keep	No-argument main BG0 character getter combines display character offset with 16-KiB character-base blocks.
+func	func_02004934	G2_GetBG1CharPtr	keep	No-argument main BG1 character getter combines display character offset with 16-KiB character-base blocks.
+func	func_02004968	G2S_GetBG1CharPtr	keep	No-argument sub BG1 character getter reads character-base bits and returns the corresponding 16-KiB block from sub BG VRAM.
+func	func_02004988	G2_GetBG2CharPtr	keep	No-argument main BG2 character getter returns null for bitmap mode and otherwise combines character offset and block index.

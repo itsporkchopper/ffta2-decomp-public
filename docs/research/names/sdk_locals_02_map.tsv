@@ -1,0 +1,182 @@
+function_symbol	scope	old_identifier	new_identifier	evidence
+func_0200b028	param	a	str1	SDK func_0200b028 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish str1.
+func_0200b028	param	b	str2	SDK func_0200b028 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish str2.
+func_0200b028	param	n	length	SDK func_0200b028 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish length.
+func_0200b028	local	x	foldedChar1	SDK func_0200b028 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish foldedChar1.
+func_0200b028	local	y	foldedChar2	SDK func_0200b028 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish foldedChar2.
+func_0200b16c	field:O	q	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b16c	field:O	f2c	filePosition	FSFile.prop.file.pos; matched read/write updates and direct-open initialization match file.h.
+func_0200b16c	field:O	f30	readDst	FSFile.arg.readfile.dst; supplied as destination argument 2 to archive.read_func.
+func_0200b16c	field:O	f34	requestedLength	FSReadFileInfo/FSWriteFileInfo.len_org follows buffer and precedes effective length in file.h.
+func_0200b16c	field:O	f38	readLength	FSFile.arg.readfile.len advances the file cursor and supplies read callback length.
+func_0200b16c	field:Q	fn48	readFunc	FSArchive.read_func callback in archive.h; actual call receives archive, buffer, position, length.
+func_0200b16c	field:Q	fn4c	writeFunc	FSArchive.write_func callback in archive.h; actual call receives archive, buffer, position, length.
+func_0200b16c	param	o	file	SDK func_0200b16c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish file.
+func_0200b16c	local	q	archive	SDK func_0200b16c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish archive.
+func_0200b16c	local	a	destination	SDK func_0200b16c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish destination.
+func_0200b16c	local	n	length	SDK func_0200b16c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish length.
+func_0200b198	field:O	q	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b198	field:O	f2c	filePosition	FSFile.prop.file.pos; matched read/write updates and direct-open initialization match file.h.
+func_0200b198	field:O	f30	writeSrc	FSFile.arg.writefile.src; supplied as source argument 2 to archive.write_func.
+func_0200b198	field:O	f34	requestedLength	FSReadFileInfo/FSWriteFileInfo.len_org follows buffer and precedes effective length in file.h.
+func_0200b198	field:O	f38	writeLength	FSFile.arg.writefile.len advances the file cursor and supplies write callback length.
+func_0200b198	field:Q	fn48	readFunc	FSArchive.read_func callback in archive.h; actual call receives archive, buffer, position, length.
+func_0200b198	field:Q	fn4c	writeFunc	FSArchive.write_func callback in archive.h; actual call receives archive, buffer, position, length.
+func_0200b198	param	o	file	SDK func_0200b198 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish file.
+func_0200b198	local	q	archive	SDK func_0200b198 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish archive.
+func_0200b198	local	a	source	SDK func_0200b198 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish source.
+func_0200b198	local	n	length	SDK func_0200b198 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish length.
+func_0200b1c4	field:P	f34	fntOffset	FSArchive.fnt base for eight-byte directory entries, or CARDRomHeader.fnt.offset passed as FS_LoadArchive FNT offset.
+func_0200b1c4	field:T	a	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b1c4	field:T	idx	ownId	FSDirPos.own_id indexes the directory FNT entry; distinct from its following file index field.
+func_0200b1c4	field:T	b	index	FSDirPos.index or FSArchiveFNT.index as qualified by type; matched seek-directory assignment copies the FNT first-file index.
+func_0200b1c4	field:T	c	position	FSDirPos.pos is tested with index to decide whether to initialize from the FNT entry.
+func_0200b1c4	field:X	p	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b1c4	field:B	w0	start	FSArchiveFNT.start adds to archive FNT base to locate the directory name stream.
+func_0200b1c4	field:B	h4	index	FSDirPos.index or FSArchiveFNT.index as qualified by type; matched seek-directory assignment copies the FNT first-file index.
+func_0200b1c4	field:B	h6	parent	FSArchiveFNT.parent supplies the masked 12-bit parent directory ID.
+func_0200b1c4	field:F	p	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b1c4	field:F	t20	dirPosition	FSDirPos state or flattened dir_id.pos as qualified by type; matched directory read/seek operations agree.
+func_0200b1c4	field:F	t30	requestedPosition	FSFile.arg.seekdir.pos is copied to FSFile.prop.dir.pos by the seek-directory handler.
+func_0200b1c4	param	f	dir	SDK func_0200b1c4 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish dir.
+func_0200b1c4	local	b	fntEntry	SDK func_0200b1c4 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish fntEntry.
+func_0200b1c4	local	x	tableCursor	SDK func_0200b1c4 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish tableCursor.
+func_0200b1c4	local	p	archive	SDK func_0200b1c4 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish archive.
+func_0200b1c4	local	t	requestedPos	SDK func_0200b1c4 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish requestedPos.
+func_0200b1c4	local	r	result	SDK func_0200b1c4 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish result.
+func_0200b25c	field:D	f0	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b25c	field:D	w8	dirPosition	FSDirPos state or flattened dir_id.pos as qualified by type; matched directory read/seek operations agree.
+func_0200b25c	field:D	fc	isDirectory	FSDirEntry.is_directory receives bit 7 of the directory entry header byte.
+func_0200b25c	field:D	f10	nameLength	FSDirEntry.name_len receives the low seven bits of the entry header byte.
+func_0200b25c	field:X	p	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b25c	field:F	p	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b25c	field:F	h26	fileIndex	FSFile.prop.dir.pos.index supplies then increments the ID of a non-directory entry.
+func_0200b25c	field:F	w28	dirPosition	FSDirPos state or flattened dir_id.pos as qualified by type; matched directory read/seek operations agree.
+func_0200b25c	field:F	w2c	parentDirId	FSFile.prop.dir.parent follows its FSDirPos in the actual file.h model.
+func_0200b25c	field:F	d30	entry	FSFile.arg.readdir.p_entry points to the caller output FSDirEntry.
+func_0200b25c	field:F	w34	skipName	FSFile.arg.readdir.skip_string selects reading or skipping the entry name bytes.
+func_0200b25c	field:Bf	b	nameFlags	Local one-byte FNT entry header contains name length in bits 0-6 and directory flag in bit 7.
+func_0200b25c	field:Bf	h	directoryId	Local two-byte FNT directory entry ID is read then masked to 12 bits.
+func_0200b25c	param	f	dir	SDK func_0200b25c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish dir.
+func_0200b25c	local	d	entry	SDK func_0200b25c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish entry.
+func_0200b25c	local	x	tableCursor	SDK func_0200b25c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish tableCursor.
+func_0200b25c	local	bf	entryHeader	SDK func_0200b25c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish entryHeader.
+func_0200b25c	local	r	result	SDK func_0200b25c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish result.
+func_0200b25c	local	c	nameFlags	SDK func_0200b25c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish nameFlags.
+func_0200b918	field:P	f2c	fatOffset	FSArchive.fat base used for file-ID lookup, or CARDRomHeader.fat.offset passed as FS_LoadArchive FAT offset.
+func_0200b918	field:P	f30	fatSize	FSArchive.fat_size bounds the file-ID-times-eight byte offset.
+func_0200b918	field:X	p	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b918	field:B	w0	top	FSArchiveFAT.top supplies the direct-open start position.
+func_0200b918	field:B	w4	bottom	FSArchiveFAT.bottom supplies the direct-open end position.
+func_0200b918	field:F	p	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200b918	field:F	w30	requestedTop	FSFile.arg.openfiledirect.top is written from the FAT top then copied to file top/current position.
+func_0200b918	field:F	w38	requestedFileId	FSFile.arg.openfiledirect.index is written from the resolved ID then copied to file own_id.
+func_0200b918	param	f	file	SDK func_0200b918 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish file.
+func_0200b918	local	b	fatEntry	SDK func_0200b918 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish fatEntry.
+func_0200b918	local	x	tableCursor	SDK func_0200b918 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish tableCursor.
+func_0200b918	local	p	archive	SDK func_0200b918 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish archive.
+func_0200b918	local	t	fileId	SDK func_0200b918 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish fileId.
+func_0200b918	local	r	result	SDK func_0200b918 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish result.
+func_0200b918	local	off	fatEntryOffset	SDK func_0200b918 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish fatEntryOffset.
+func_0200b998	field:F	w20	fileId	FSFile.prop.file.own_id is initialized from the direct-open index.
+func_0200b998	field:F	w24	fileTop	FSFile.prop.file.top receives the requested direct-open start.
+func_0200b998	field:F	w28	fileBottom	FSFile.prop.file.bottom receives the requested direct-open end.
+func_0200b998	field:F	w2c	filePosition	FSFile.prop.file.pos; matched read/write updates and direct-open initialization match file.h.
+func_0200b998	field:F	w30	requestedTop	FSFile.arg.openfiledirect.top is written from the FAT top then copied to file top/current position.
+func_0200b998	field:F	w34	requestedBottom	FSFile.arg.openfiledirect.bottom is copied into file bottom by this handler.
+func_0200b998	field:F	w38	requestedFileId	FSFile.arg.openfiledirect.index is written from the resolved ID then copied to file own_id.
+func_0200b998	param	f	file	SDK func_0200b998 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish file.
+func_0200b9c8	param	s	name	SDK func_0200b9c8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish name.
+func_0200b9c8	param	n	nameLength	SDK func_0200b9c8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish nameLength.
+func_0200b9c8	local	r	packedName	SDK func_0200b9c8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish packedName.
+func_0200b9c8	local	c	character	SDK func_0200b9c8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish character.
+func_0200b9c8	local	t	foldedCharacter	SDK func_0200b9c8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish foldedCharacter.
+func_0200ba20	field:F	buf	base	FSArchive.base; FS_GetArchiveOffset in archive.h adds position before memory callback copying.
+func_0200ba20	param	f	archive	SDK func_0200ba20 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish archive.
+func_0200ba20	param	a	destination	SDK func_0200ba20 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish destination.
+func_0200ba20	param	off	position	SDK func_0200ba20 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish position.
+func_0200ba20	param	n	size	SDK func_0200ba20 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish size.
+func_0200ba3c	field:F	buf	base	FSArchive.base; FS_GetArchiveOffset in archive.h adds position before memory callback copying.
+func_0200ba3c	param	f	archive	SDK func_0200ba3c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish archive.
+func_0200ba3c	param	dst	source	SDK func_0200ba3c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish source.
+func_0200ba3c	param	off	position	SDK func_0200ba3c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish position.
+func_0200ba3c	param	n	size	SDK func_0200ba3c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish size.
+func_0200bd04	field:O	p	archive	SDK FSFile.arc, FSDirPos.arc, FSDirEntry arc or FSiSyncReadParam.arc; matched pointer transfers and callback arguments agree.
+func_0200bd04	field:O	f10	command	FSFile.command is passed to FSi_TranslateCommand.
+func_0200bd04	field:O	f14	result	FSFile.error is checked against FS_RESULT_SUCCESS after synchronous execution.
+func_0200bd04	param	o	file	SDK func_0200bd04 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish file.
+func_0200bd04	local	r	result	SDK func_0200bd04 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish result.
+func_0200bd04	local	n	nextFile	SDK func_0200bd04 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish nextFile.
+func_0200c5e8	param	a	archive	SDK func_0200c5e8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish archive.
+func_0200c5e8	local	v	result	SDK func_0200c5e8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish result.
+func_0200c60c	param	a	archive	SDK func_0200c60c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish archive.
+func_0200c60c	param	b	destination	SDK func_0200c60c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish destination.
+func_0200c60c	param	c	position	SDK func_0200c60c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish position.
+func_0200c60c	param	d	length	SDK func_0200c60c equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish length.
+func_0200c6d8	field:H	f200	fntOffset	FSArchive.fnt base for eight-byte directory entries, or CARDRomHeader.fnt.offset passed as FS_LoadArchive FNT offset.
+func_0200c6d8	field:H	f204	fntLength	CARDRomHeader.fnt.length, adjacent to fnt.offset and passed as FS_LoadArchive FNT length.
+func_0200c6d8	field:H	f208	fatOffset	FSArchive.fat base used for file-ID lookup, or CARDRomHeader.fat.offset passed as FS_LoadArchive FAT offset.
+func_0200c6d8	field:H	f20c	fatLength	CARDRomHeader.fat.length, adjacent to fat.offset and passed as FS_LoadArchive FAT length.
+func_0200c6d8	field:G	f0	cardLockId	FSi_InitRom stores OS_GetLockID here; the ROM archive hook uses it for paired card lock/unlock.
+func_0200c6d8	field:G	f4	defaultDmaNo	FSi_InitRom stores its default DMA argument here; the ROM reader passes it to CARDi_ReadRom.
+func_0200c6d8	param	a	defaultDmaNo	SDK func_0200c6d8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish defaultDmaNo.
+func_0200c6d8	local	p	systemInfo	SDK func_0200c6d8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish systemInfo.
+func_0200c6d8	local	v1	fntOffset	SDK func_0200c6d8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish fntOffset.
+func_0200c6d8	local	v2	fatOffset	SDK func_0200c6d8 equivalent in fs_command_default.c, fs_archive.c or fs_rom.c and actual matched argument/data flow establish fatOffset.
+func_0200ab2c	local	irq	savedInterrupts	OS_DisableInterrupts return value is passed back to OS_RestoreInterrupts.
+func_0200ab2c	local	b	systemWork	SDK PXI_InitFifo ARM9 synchronization loop and system-work initialization establish systemWork.
+func_0200ab2c	local	sync	pxiSync	SDK PXI_InitFifo ARM9 synchronization loop and system-work initialization establish pxiSync.
+func_0200ab2c	local	t	timeout	SDK PXI_InitFifo ARM9 synchronization loop and system-work initialization establish timeout.
+func_0200ab2c	local	v	syncValue	SDK PXI_InitFifo ARM9 synchronization loop and system-work initialization establish syncValue.
+func_0200ab2c	local	n	syncRounds	SDK PXI_InitFifo ARM9 synchronization loop and system-work initialization establish syncRounds.
+func_0200ad24	field:W	a	tag	PXIFifoMessage.e.tag is the first 5-bit field and selects the registered callback.
+func_0200ad24	field:W	c	error	PXIFifoMessage.e.err is the next 1-bit field, checked/set when echoing unsupported packets.
+func_0200ad24	field:W	b	data	PXIFifoMessage.e.data is the final 26-bit payload passed as callback argument 2.
+func_0200ad24	local	w	message	SDK PXIi_HandlerRecvFifoNotEmpty packet decoding, FIFO status and receive-control use establish message.
+func_0200ad24	local	cnt	fifoControl	SDK PXIi_HandlerRecvFifoNotEmpty packet decoding, FIFO status and receive-control use establish fifoControl.
+func_0200ad24	local	r	status	SDK PXIi_HandlerRecvFifoNotEmpty packet decoding, FIFO status and receive-control use establish status.
+func_0200ad24	local	irq	savedInterrupts	OS_DisableInterrupts return value is passed back to OS_RestoreInterrupts.
+func_02008fb4	param	ch	dmaNo	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish dmaNo.
+func_02008fb4	param	dst	destination	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish destination.
+func_02008fb4	param	val	data	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish data.
+func_02008fb4	local	ctl	dmaControl	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish dmaControl.
+func_02008fb4	local	irq	savedInterrupts	OS_DisableInterrupts return value is passed back to OS_RestoreInterrupts.
+func_020090a0	param	ch	dmaNo	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish dmaNo.
+func_020090a0	param	dst	destination	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish destination.
+func_020090a0	param	val	data	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish data.
+func_020090a0	param	cb	callback	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish callback.
+func_020090a0	local	irq	savedInterrupts	OS_DisableInterrupts return value is passed back to OS_RestoreInterrupts.
+func_020092e0	param	a	dmaNo	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish dmaNo.
+func_020092e0	param	b	timingType	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish timingType.
+func_020092e0	local	p	controlReg	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish controlReg.
+func_020092e0	local	v	dmaControl	SDK mi_dma.c parameter order, hardware register use and callback/timing operations establish dmaControl.
+func_020016b8	local	p	resultMatrix	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes resultMatrix.
+func_020016b8	local	c0	det00	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes det00.
+func_020016b8	local	c1	det10	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes det10.
+func_020016b8	local	c2	det20	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes det20.
+func_020016b8	local	det	determinant	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes determinant.
+func_020016b8	local	inv	inverseDeterminant	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes inverseDeterminant.
+func_020016b8	local	k1	term	Existing local is reused for several scaled cofactors and translation products; generic intermediate name preserves those changing roles.
+func_020016b8	local	k2	inverseTerm02	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes inverseTerm02.
+func_020016b8	local	k3	inverseTerm11	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes inverseTerm11.
+func_020016b8	local	k4	inverseTerm12	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes inverseTerm12.
+func_020016b8	local	k5	inverseTerm21	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes inverseTerm21.
+func_020016b8	local	k6	inverseTerm22	Matched MTX_Inverse43 determinant, reciprocal or inverse-element expression directly establishes inverseTerm22.
+func_020016b8	local	a0	srcM00	MtxFx43 row-major component 00 is loaded from the corresponding indexed source element; SDK fx.h defines the layout.
+func_020016b8	local	a1	srcM01	MtxFx43 row-major component 01 is loaded from the corresponding indexed source element; SDK fx.h defines the layout.
+func_020016b8	local	a2	srcM02	MtxFx43 row-major component 02 is loaded from the corresponding indexed source element; SDK fx.h defines the layout.
+func_020016b8	local	a3	srcM10	MtxFx43 row-major component 10 is loaded from the corresponding indexed source element; SDK fx.h defines the layout.
+func_020016b8	local	a4	srcM11	MtxFx43 row-major component 11 is loaded from the corresponding indexed source element; SDK fx.h defines the layout.
+func_020016b8	local	a5	srcM12	MtxFx43 row-major component 12 is loaded from the corresponding indexed source element; SDK fx.h defines the layout.
+func_020016b8	local	a6	srcM20	MtxFx43 row-major component 20 is loaded from the corresponding indexed source element; SDK fx.h defines the layout.
+func_020016b8	local	a7	srcM21	MtxFx43 row-major component 21 is loaded from the corresponding indexed source element; SDK fx.h defines the layout.
+func_020016b8	local	a8	srcM22	MtxFx43 row-major component 22 is loaded from the corresponding indexed source element; SDK fx.h defines the layout.
+func_02001d18	param	v	vec	SDK MTX_MultVec43 signature is vector, matrix, destination; matched affine products confirm this argument role.
+func_02001d18	param	m	matrix	SDK MTX_MultVec43 signature is vector, matrix, destination; matched affine products confirm this argument role.
+func_02001d18	param	out	dst	SDK MTX_MultVec43 signature is vector, matrix, destination; matched affine products confirm this argument role.
+func_020047e8	local	mode	bgMode	SDK gx_bgcnt.c uses the same BG mode/control bits or screen-address component for bgMode.
+func_020047e8	local	cnt	bgControl	SDK gx_bgcnt.c uses the same BG mode/control bits or screen-address component for bgControl.
+func_020047e8	local	base	screenOffset	SDK gx_bgcnt.c uses the same BG mode/control bits or screen-address component for screenOffset.
+func_020047e8	local	scr	screenBlock	SDK gx_bgcnt.c uses the same BG mode/control bits or screen-address component for screenBlock.
+func_02004988	local	mode	bgMode	SDK gx_bgcnt.c uses the same BG mode/control bits or screen-address component for bgMode.
+func_02004988	local	cnt	bgControl	SDK gx_bgcnt.c uses the same BG mode/control bits or screen-address component for bgControl.

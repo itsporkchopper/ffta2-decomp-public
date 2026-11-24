@@ -18,8 +18,8 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 - The assembly routines in `tools/asm_functions.txt`, including all 18
   Thumb BIOS stubs, now have registered `.s` sources. The old
   `agent/asmsrc` branch/worktree was superseded and removed.
-- 847 symbols now have names without address placeholders (2026-11-23),
-  including 818 recorded renames through `tools/rename.py` /
+- 1027 symbols now have names without address placeholders (2026-11-23),
+  including 998 recorded renames through `tools/rename.py` /
   `tools/renames.txt`: NitroSDK/MSL
   names as in the SDK (`MI_CpuFill8`, `OS_DisableInterrupts`), game code
   as `Module_VerbNoun` (`Task_Create`, `Mem_Free`, `Pad_GetPressed`),
@@ -49,8 +49,8 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 ## Current round
 
 Naming campaign active (2026-11-23), using read-only investigation agents.
-Four groups cover 540 verified function/global renames plus 209 parameter,
-local, field and helper bindings in heap/list and SDK code. Unsupported proposals
+Five groups cover 720 verified function/global renames plus 570 parameter,
+local, field and helper bindings in heap/list, SDK and script code. Unsupported proposals
 retain concrete investigation leads. Changes are identifier-only; each
 group requires selftests, semantic/mechanical review and the full ROM gate.
 Landing remains SHA-1 gated, without pushing. Current work and queued
