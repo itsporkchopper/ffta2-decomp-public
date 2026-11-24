@@ -1,0 +1,24 @@
+#include "types.h"
+
+typedef struct B { u8 pad[0x38]; } B;
+extern void *gEfxCurrentInstance;
+extern void *data_02128b60;
+extern void *gEfxCurrentSequenceSlots;
+extern void *data_02128b80;
+extern void func_02029060(void);
+extern void func_02038dc4(void);
+extern void func_0202f69c(void);
+extern void Mem_FreeAny(B *n);
+
+void Efx_DestroyInstance(B *n)
+{
+    if (n == 0) return;
+    gEfxCurrentInstance = n;
+    data_02128b60 = (u8 *)n + 0x38;
+    func_02029060();
+    gEfxCurrentSequenceSlots = (u8 *)n + 0x40;
+    func_02038dc4();
+    data_02128b80 = (u8 *)n + 0x88;
+    func_0202f69c();
+    Mem_FreeAny(n);
+}

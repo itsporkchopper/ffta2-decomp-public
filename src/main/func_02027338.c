@@ -20,32 +20,32 @@ typedef struct O {
 } O;
 typedef struct Reg { vu32 a; vu32 b; } Reg;
 typedef struct Tab { O *tab[4]; } Tab;
-extern O *data_021289f0[4];
-extern struct { u8 pad[0x2a]; u16 h2a; u16 h2c; } data_021289e0;
-extern void *data_021289d8;
-extern void *data_021289dc;
+extern O *gEfxInstancesByType[4];
+extern struct { u8 pad[0x2a]; u16 h2a; u16 h2c; } gEfxResourceGroupsByType;
+extern void *gEfxCurrentResourceGroup;
+extern void *gEfxCurrentInstance;
 extern void *data_02128f1c;
 extern void *data_02128f34;
 extern void *data_02128b64;
 extern void *data_02128b84;
 extern void *data_02128b74;
 extern void *data_02128b60;
-extern void *data_02128f30;
+extern void *gEfxCurrentSequenceSlots;
 extern void *data_02128b80;
 extern void G3_MultMtx43(void *p);
 extern void MTX_Scale43_(void *p, s32 a, s32 b, s32 c);
-extern void func_02027a78(O *o);
+extern void Efx_CopyInstanceStateToContext(O *o);
 extern void func_020391f4(void);
 
 u32 func_02027338(s32 idx)
 {
-    O *n = data_021289f0[idx];
+    O *n = gEfxInstancesByType[idx];
     O *nx;
     u8 *p;
     u8 buf[0x30];
     Reg *r = (Reg *)0x04000444;
     if (n == 0) return 0;
-    if ((((data_021289e0.h2a & data_021289e0.h2c) >> (idx - 1)) & 1) == 0) return 0;
+    if ((((gEfxResourceGroupsByType.h2a & gEfxResourceGroupsByType.h2c) >> (idx - 1)) & 1) == 0) return 0;
     goto test;
 body:
     r->a = 0;
@@ -66,15 +66,15 @@ glob:
     p = n->owner;
     data_02128f1c = p + 0x10;
     data_02128b60 = (u8 *)n + 0x38;
-    data_021289d8 = p;
+    gEfxCurrentResourceGroup = p;
     data_02128f34 = p + 0x1c;
     data_02128b64 = p + 0x220;
     data_02128b84 = p + 0x224;
     data_02128b74 = p + 0x228;
-    data_02128f30 = (u8 *)n + 0x40;
-    data_021289dc = n;
+    gEfxCurrentSequenceSlots = (u8 *)n + 0x40;
+    gEfxCurrentInstance = n;
     data_02128b80 = (u8 *)n + 0x88;
-    func_02027a78(n);
+    Efx_CopyInstanceStateToContext(n);
     func_020391f4();
 next:
     n = nx;

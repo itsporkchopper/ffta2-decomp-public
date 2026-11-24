@@ -1,12 +1,12 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211ddb4[];
-typedef struct { u8 pad[0x2c]; u32 f2c; } T;
-s32 BattleScriptNative_SetItemIconRotation(void *s)
+typedef struct { u8 pad[0x2c]; u32 rotation; } T;
+s32 BattleScriptNative_SetItemIconRotation(void *vm)
 {
-    s32 a;
-    T *t;
-    ScriptVm_ReadArguments(s, data_0211ddb4, &t, &a);
-    t->f2c = (u16)a;
+    s32 rotation;
+    T *instance;
+    ScriptVm_ReadArguments(vm, data_0211ddb4, &instance, &rotation);
+    instance->rotation = (u16)rotation;
     return 2;
 }

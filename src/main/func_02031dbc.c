@@ -40,7 +40,7 @@ typedef struct {
     u32 b6 : 1;
 } G;
 
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 extern s16 data_02114774[8192];
 
 extern W4 func_ov000_01fff668(void *, s32);
@@ -268,22 +268,22 @@ body:
         if (j < n28) goto b2;
     }
     if (flag != 0) goto flagset;
-    if (data_021289dc != 0 && (data_021289dc->b5 == 1 || data_021289dc->b6 == 1)) {
+    if (gEfxCurrentInstance != 0 && (gEfxCurrentInstance->b5 == 1 || gEfxCurrentInstance->b6 == 1)) {
         ang = Curve_EvaluateChannel(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
         l.v1b8.z = ang;
-        if (data_021289dc->b5 == 1 && data_021289dc->b6 == 1) {
+        if (gEfxCurrentInstance->b5 == 1 && gEfxCurrentInstance->b6 == 1) {
             idx = AngIdx(ang);
             cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m9c, sn, cs);
             Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             MTX_Scale33_(&l.m144, (s32)(0u - (u32)l.v1b8.x), (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
-        } else if (data_021289dc->b5 == 1) {
+        } else if (gEfxCurrentInstance->b5 == 1) {
             ang = (s32)(0u - (u32)l.v1b8.z);
             idx = AngIdx(ang);
             l.v1b8.z = ang;
             cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m9c, sn, cs);
             Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             MTX_Scale33_(&l.m144, (s32)(0u - (u32)l.v1b8.x), l.v1b8.y, l.v1b8.z);
-        } else if (data_021289dc->b6 == 1) {
+        } else if (gEfxCurrentInstance->b6 == 1) {
             ang = (s32)(0u - (u32)l.v1b8.z);
             idx = AngIdx(ang);
             l.v1b8.z = ang;
@@ -304,7 +304,7 @@ body:
 flagset:
     Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
     MTX_Scale33_(&l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
-    if (data_021289dc != 0 && data_021289dc->b5 == 1) {
+    if (gEfxCurrentInstance != 0 && gEfxCurrentInstance->b5 == 1) {
         MTX_ScaleApply33(&l.m144, &l.m144, -0x1000, 0x1000, 0x1000);
     }
     j = 0;

@@ -1,16 +1,16 @@
 #include "types.h"
-extern s32 func_02027cec(s32, s32);
+extern s32 Efx_IsHandleSequenceActive(s32, s32);
 typedef struct T { u8 pad[0x110]; s32 f110; } T;
 s32 func_020d9d18(u8 *s)
 {
     T *t = *(T **)(s + 0x2d0);
     *(s32 *)(s + 0x208) = 0;
-    if (func_02027cec(t->f110, 1) != 0) return 2;
-    if (func_02027cec(t->f110, 2) != 0) return 2;
-    if (func_02027cec(t->f110, 3) != 0) return 2;
-    if (func_02027cec(t->f110, 4) != 0) return 2;
-    if (func_02027cec(t->f110, 5) != 0) return 2;
-    if (func_02027cec(t->f110, 6) != 0) return 2;
+    if (Efx_IsHandleSequenceActive(t->f110, 1) != 0) return 2;
+    if (Efx_IsHandleSequenceActive(t->f110, 2) != 0) return 2;
+    if (Efx_IsHandleSequenceActive(t->f110, 3) != 0) return 2;
+    if (Efx_IsHandleSequenceActive(t->f110, 4) != 0) return 2;
+    if (Efx_IsHandleSequenceActive(t->f110, 5) != 0) return 2;
+    if (Efx_IsHandleSequenceActive(t->f110, 6) != 0) return 2;
     *(s32 *)(s + 0x208) = 1;
     return 2;
 }

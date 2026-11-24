@@ -84,8 +84,8 @@ extern s32 UnitActor_IsAnimationPaused(u32 a);
 extern void func_02062d84(u32 a, u32 b, u32 c, u32 d);
 extern void func_02049674(u32 a, Vt *b);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *a);
-extern s32 func_02027cec(u32 a, u32 b);
-extern void func_02027e44(u32 a);
+extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
+extern void Efx_RequestHandleRelease(u32 a);
 extern void UnitActor_QueueAllAnimationWaits(u8 *a);
 extern void func_0207d230(Q *q);
 extern s32 func_0207d178(Q *q);
@@ -501,8 +501,8 @@ done:
     if (lq.f1c != 0) {
         goto object_test;
         object_body: YIELD(1);
-        object_test: if (func_02027cec(lq.f1c, 4) != 0) goto object_body;
-        func_02027e44(lq.f1c);
+        object_test: if (Efx_IsHandleSequenceActive(lq.f1c, 4) != 0) goto object_body;
+        Efx_RequestHandleRelease(lq.f1c);
         lq.f1c = 0;
     }
     do { YIELD(1); } while (ly.f224 != 0);

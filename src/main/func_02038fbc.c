@@ -17,15 +17,15 @@ typedef struct {
     s32 f1f8;
 } G;
 typedef struct { void *a[16]; s32 f40; s32 f44; } H;
-extern G *data_021289dc;
-extern H *data_02128f30;
+extern G *gEfxCurrentInstance;
+extern H *gEfxCurrentSequenceSlots;
 extern struct { u32 f0; u32 f4; } *data_02128b80;
 extern void func_02039fb0(void *, s32);
 extern void func_02039ef8(void *, s32);
 extern s32 _s32_div_f(s32, s32);
 extern void func_0202fdec(s32);
 extern s32 func_02039838(void *, s32);
-extern void func_0203965c(void *);
+extern void EfxSequence_ClearCommands(void *);
 extern void Mem_FreeAny(void *);
 
 #define GP (*(G **)g)
@@ -38,7 +38,7 @@ BOOL func_02038fbc(s32 dt0)
     s32 dt;
     s32 r;
     dt = dt0;
-    g = &data_021289dc;
+    g = &gEfxCurrentInstance;
     r = 0;
     if (GP->flag2) {
         GP->f1de -= dt >> 12;
@@ -46,29 +46,29 @@ BOOL func_02038fbc(s32 dt0)
             i = r;
             goto c1;
 b1:
-            if (data_02128f30->a[i]) func_02039fb0(data_02128f30->a[i], (s16)GP->f1f8);
+            if (gEfxCurrentSequenceSlots->a[i]) func_02039fb0(gEfxCurrentSequenceSlots->a[i], (s16)GP->f1f8);
             i++;
 c1:
             if (i < 16) goto b1;
-            data_021289dc->flag2 = 0;
+            gEfxCurrentInstance->flag2 = 0;
         } else {
             GP->f1e0 = GP->f1de << 12;
             g = GP;
             GG->f1e0 = _s32_div_f(GG->f1e0, GG->f1dc);
         }
     }
-    g = &data_021289dc;
+    g = &gEfxCurrentInstance;
     if (GP->flag3) {
         GP->f1de -= dt >> 12;
         if (GP->f1de == 0) {
             i = 0;
             goto c2;
 b2:
-            if (data_02128f30->a[i]) func_02039ef8(data_02128f30->a[i], (s16)GP->f1f8);
+            if (gEfxCurrentSequenceSlots->a[i]) func_02039ef8(gEfxCurrentSequenceSlots->a[i], (s16)GP->f1f8);
             i++;
 c2:
             if (i < 16) goto b2;
-            data_021289dc->flag3 = 0;
+            gEfxCurrentInstance->flag3 = 0;
         } else {
             GP->f1e0 = GP->f1de << 12;
             g = GP;
@@ -77,14 +77,14 @@ c2:
     }
     func_0202fdec(dt);
     i = 0;
-    data_02128f30->f44 = (s32)(((u32)data_02128f30->f44 + (u32)dt) & 0x7fffffffu);
+    gEfxCurrentSequenceSlots->f44 = (s32)(((u32)gEfxCurrentSequenceSlots->f44 + (u32)dt) & 0x7fffffffu);
     goto c3;
 b3:
-    if (data_02128f30->a[i] != 0) {
-        if (func_02039838(data_02128f30->a[i], dt) == 0) {
-            func_0203965c(data_02128f30->a[i]);
-            Mem_FreeAny(data_02128f30->a[i]);
-            data_02128f30->a[i] = 0;
+    if (gEfxCurrentSequenceSlots->a[i] != 0) {
+        if (func_02039838(gEfxCurrentSequenceSlots->a[i], dt) == 0) {
+            EfxSequence_ClearCommands(gEfxCurrentSequenceSlots->a[i]);
+            Mem_FreeAny(gEfxCurrentSequenceSlots->a[i]);
+            gEfxCurrentSequenceSlots->a[i] = 0;
             r = 1;
         } else {
             r = 1;
@@ -93,7 +93,7 @@ b3:
     i++;
 c3:
     if (i < 16) goto b3;
-    data_02128f30->f40 = data_02128f30->f44 >> 12;
+    gEfxCurrentSequenceSlots->f40 = gEfxCurrentSequenceSlots->f44 >> 12;
     if (data_02128b80->f4 != 0) r = 1;
     return r != 0;
 }

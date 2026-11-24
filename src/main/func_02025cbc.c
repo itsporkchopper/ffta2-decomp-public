@@ -50,7 +50,7 @@ extern struct {
     u32 w80;
 } data_0211bedc;
 extern void func_0209083c(void);
-extern u32 func_02021668(u32, void *, u32, u32);
+extern u32 EfxCommon_CreateInstance(u32, void *, u32, u32);
 extern void func_020217f8(u32, u8, u8);
 extern u32 func_02027de8(u32);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -82,9 +82,9 @@ b1:
                     i++;
 c1:
                     if (i < m->b5) goto b1;
-                    e->w0 = func_02021668(m->b1, buf, m->b5, e->b5);
+                    e->w0 = EfxCommon_CreateInstance(m->b1, buf, m->b5, e->b5);
                 } else if (m->b0 == 2) {
-                    e->w0 = func_02021668(m->b1, 0, 0, e->b5);
+                    e->w0 = EfxCommon_CreateInstance(m->b1, 0, 0, e->b5);
                     func_020217f8(e->w0, m->b5, m->data[0]);
                 }
                 return 1;
@@ -114,7 +114,7 @@ c2:
         if (i < m->b5) goto b2;
         switch (data_0211bedc.w80) {
         case 0:
-            data_02128014[0].w14 = func_02021668(m->b1, buf, m->b5, data_02128014[0].w14);
+            data_02128014[0].w14 = EfxCommon_CreateInstance(m->b1, buf, m->b5, data_02128014[0].w14);
             return 1;
         case 1:
         case 3:
@@ -129,7 +129,7 @@ c2:
     } else if (m->b0 == 2) {
         switch (data_0211bedc.w80) {
         case 0:
-            data_02128014[0].w14 = func_02021668(m->b1, 0, 0, data_02128014[0].w14);
+            data_02128014[0].w14 = EfxCommon_CreateInstance(m->b1, 0, 0, data_02128014[0].w14);
             func_020217f8(data_02128014[0].w14, m->b5, m->data[0]);
             return 1;
         case 1:

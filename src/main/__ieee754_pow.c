@@ -3,11 +3,11 @@
 extern double _dsqrt(double);
 extern double fabs(double);
 extern double scalbn(double, s32);
-extern const float data_0211bacc;
+extern const float gMslFloatNaN;
 extern s32 gMslErrno;
-extern const double data_02119584[2];
-extern const double data_02119594[2];
-extern const double data_021195a4[2];
+extern const double gMslPowLog2HighParts[2];
+extern const double gMslPowReductionBases[2];
+extern const double gMslPowLog2LowParts[2];
 
 #define HI(x) (*(1 + (s32 *)&(x)))
 #define LO(x) (*(u32 *)&(x))
@@ -130,7 +130,7 @@ double __ieee754_pow(double x, double y)
 
     if ((m | yisint) == 0) {
         gMslErrno = 0x21;
-        return (double)data_0211bacc;
+        return (double)gMslFloatNaN;
     }
 
     if (iy > 0x41e00000) {
@@ -177,14 +177,14 @@ double __ieee754_pow(double x, double y)
         }
         HI(ax) = ix;
 
-        u = ax - data_02119594[k];
-        v = 1.0 / (ax + data_02119594[k]);
+        u = ax - gMslPowReductionBases[k];
+        v = 1.0 / (ax + gMslPowReductionBases[k]);
         s = u * v;
         s_h = s;
         LO(s_h) = 0;
         t_h = 0.0;
         HI(t_h) = ((ix >> 1) | 0x20000000) + 0x00080000 + (k << 18);
-        t_l = ax - (t_h - data_02119594[k]);
+        t_l = ax - (t_h - gMslPowReductionBases[k]);
         s_l = v * ((u - s_h * t_h) - s_h * t_l);
         s2 = s * s;
         r = s2 * s2 * (L1 + s2 * (L2 + s2 * (L3 + s2 * (L4 + s2 * (L5 + s2 * L6)))));
@@ -199,11 +199,11 @@ double __ieee754_pow(double x, double y)
         LO(p_h) = 0;
         p_l = v - (p_h - u);
         z_h = CP_H * p_h;
-        z_l = data_021195a4[k] + (CP_L * p_h + p_l * CP);
+        z_l = gMslPowLog2LowParts[k] + (CP_L * p_h + p_l * CP);
         t = (double)n;
-        t1 = (((z_h + z_l) + data_02119584[k]) + t);
+        t1 = (((z_h + z_l) + gMslPowLog2HighParts[k]) + t);
         LO(t1) = 0;
-        t2 = z_l - (((t1 - t) - data_02119584[k]) - z_h);
+        t2 = z_l - (((t1 - t) - gMslPowLog2HighParts[k]) - z_h);
     }
 
     s = 1.0;

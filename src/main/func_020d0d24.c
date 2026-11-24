@@ -25,10 +25,10 @@ extern struct {
     u32 n;
 } data_02127d0c;
 extern void MI_CpuFill8(void *, u32, u32);
-extern u32 func_0202782c(void *);
-extern R *func_020279c0(void *);
+extern u32 Efx_FindResourceGroup(void *);
+extern R *Efx_CreateInstance(void *);
 extern O *func_02021824(u32);
-extern void func_020276fc(void *);
+extern void Efx_ReleaseInstance(void *);
 
 u32 func_020d0d24(u32 a, u32 b, u32 c)
 {
@@ -44,15 +44,15 @@ u32 func_020d0d24(u32 a, u32 b, u32 c)
     s1.b0 = 2;
     for (;;) {
         s1.h4 = 0;
-        h = func_0202782c(&s1);
+        h = Efx_FindResourceGroup(&s1);
         if (h != 0) break;
         a = 0;
     }
-    r = func_020279c0(&s2);
+    r = Efx_CreateInstance(&s2);
     if (r == 0) goto fail;
     o = func_02021824(a);
     if (o == 0) {
-        func_020276fc(r);
+        Efx_ReleaseInstance(r);
         goto fail;
     }
     o->c = (u32)r;

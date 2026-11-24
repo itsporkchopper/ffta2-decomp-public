@@ -26,7 +26,7 @@ extern u16 data_ov006_02136100;
 extern s32 data_0212f280;
 extern void func_020e8964(CB *, s32);
 extern void UiTextPanel_HideById(s32);
-extern void func_02027e44(s32);
+extern void Efx_RequestHandleRelease(s32);
 extern void TextObject_DestroyById(s32);
 extern void UiObj_RequestDestroy(s32);
 extern s32 func_020b204c(s32);
@@ -60,7 +60,7 @@ void func_ov006_0213593c(CB *a)
     goto cond;
 body:
     if (*(s32 *)(data_ov006_02136200->e[0] + i * 0x4c) != 0) {
-        func_02027e44(*(s32 *)(data_ov006_02136200->e[0] + i * 0x4c + 4));
+        Efx_RequestHandleRelease(*(s32 *)(data_ov006_02136200->e[0] + i * 0x4c + 4));
         *(s32 *)(data_ov006_02136200->e[0] + i * 0x4c) = 0;
     }
     i++;

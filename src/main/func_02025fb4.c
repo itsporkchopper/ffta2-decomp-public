@@ -7,7 +7,7 @@ extern struct {
     u8 b19;
 } data_02128014;
 extern s32 func_02027de8(u32);
-extern s32 func_02027cec(u32);
+extern s32 Efx_IsHandleSequenceActive(u32);
 extern void func_02026024(void);
 
 u32 func_02025fb4(void)
@@ -23,7 +23,7 @@ u32 func_02025fb4(void)
         return 1;
     }
     if (data_02128014.b19 != 0) {
-        if (func_02027cec(data_02128014.w14) == 0) {
+        if (Efx_IsHandleSequenceActive(data_02128014.w14) == 0) {
             return 1;
         }
     }

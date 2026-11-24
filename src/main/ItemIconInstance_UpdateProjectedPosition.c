@@ -2,16 +2,16 @@
 typedef struct { u16 a, b, c; } Pt;
 typedef struct {
     u8 pad[0x10];
-    s16 x, y, z;
-    s16 px, py, pz;
-    s16 qx, qy, qz;
+    s16 projectedX, projectedY, projectedZ;
+    s16 cachedWorldX, cachedWorldHeight, cachedWorldZ;
+    s16 worldX, worldHeight, worldZ;
 } N;
 extern void Map_ProjectWorldPositionVector(void *a, void *b);
 extern s32 func_0208fb5c(void *a);
-void ItemIconInstance_UpdateProjectedPosition(N *n)
+void ItemIconInstance_UpdateProjectedPosition(N *instance)
 {
-    if (n->px == n->qx && n->py == n->qy && n->pz == n->qz) return;
-    Map_ProjectWorldPositionVector(&n->x, &n->qx);
-    n->z += func_0208fb5c(&n->qx);
-    *(Pt *)&n->px = *(Pt *)&n->qx;
+    if (instance->cachedWorldX == instance->worldX && instance->cachedWorldHeight == instance->worldHeight && instance->cachedWorldZ == instance->worldZ) return;
+    Map_ProjectWorldPositionVector(&instance->projectedX, &instance->worldX);
+    instance->projectedZ += func_0208fb5c(&instance->worldX);
+    *(Pt *)&instance->cachedWorldX = *(Pt *)&instance->worldX;
 }

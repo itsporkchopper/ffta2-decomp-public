@@ -43,7 +43,7 @@ typedef struct L {
 
 extern u32 data_0211db74;
 extern D data_02128340;
-extern Cnt *data_021289dc;
+extern Cnt *gEfxCurrentInstance;
 extern u8 *Battle_GetContext(void);
 extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
@@ -197,16 +197,16 @@ void func_020d29d4(S *self)
         {
             s32 v = Unit_GetByBattleSlot(func_02029dd8(i));
             if (v == 0) {
-                i = data_021289dc->n;
+                i = gEfxCurrentInstance->n;
                 goto xj;
             }
             if (it == UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, v)) goto xj;
             i++;
         }
     cj:
-        if (i < data_021289dc->n) goto bj;
+        if (i < gEfxCurrentInstance->n) goto bj;
     xj:
-        if (i < data_021289dc->n) {
+        if (i < gEfxCurrentInstance->n) {
             it = it->next;
             goto c4;
         }
@@ -238,7 +238,7 @@ void func_020d29d4(S *self)
         BLK_TAIL(e, f)
         i++;
     c5:
-        if (i < data_021289dc->n) goto b5;
+        if (i < gEfxCurrentInstance->n) goto b5;
         d = 0;
         goto fin;
     case 6:
@@ -265,7 +265,7 @@ void func_020d29d4(S *self)
         BLK_TAIL(e, f)
         i++;
     c6:
-        if (i < data_021289dc->n) goto b6;
+        if (i < gEfxCurrentInstance->n) goto b6;
         d = 0;
         goto fin;
     case 7:

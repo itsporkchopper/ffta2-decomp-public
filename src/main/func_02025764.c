@@ -16,9 +16,9 @@ extern struct {
     u8 pad[0x290];
     u8 b290;
 } data_02128068;
-extern s32 func_0204a204(u32);
-extern void func_0204a26c(u32);
-extern void func_020275a0(u32);
+extern s32 Efx_PollLoadRequest(u32);
+extern void Efx_CancelLoadRequest(u32);
+extern void Efx_ReleaseResourceGroup(u32);
 
 u32 func_02025764(N *n)
 {
@@ -28,15 +28,15 @@ u32 func_02025764(N *n)
     case 1:
         return 1;
     case 2:
-        if (func_0204a204(n->wc) != 0) {
-            func_0204a26c(n->wc);
+        if (Efx_PollLoadRequest(n->wc) != 0) {
+            Efx_CancelLoadRequest(n->wc);
             data_02128068.b290 = 0;
             return 1;
         }
         n->b16 = 4;
         return 0;
     case 3:
-        func_0204a26c(n->wc);
+        Efx_CancelLoadRequest(n->wc);
         data_02128068.b290 = 0;
         return 1;
     case 4:
@@ -44,10 +44,10 @@ u32 func_02025764(N *n)
     case 5:
     case 8:
         data_02128068.b290 = 0;
-        func_020275a0(n->w4);
+        Efx_ReleaseResourceGroup(n->w4);
         return 1;
     case 6:
-        func_020275a0(n->w4);
+        Efx_ReleaseResourceGroup(n->w4);
         n->w8 = 0;
         n->b16 = 0;
         return 1;

@@ -33,7 +33,7 @@ extern D data_021315cc;
 extern struct {
     u8 pad[0x1ef];
     u8 n;
-} *data_021289dc;
+} *gEfxCurrentInstance;
 
 extern s32 Battle_GetContext(void);
 extern C *BattleEffect_FindActorPaletteRecord(S *, u32);
@@ -165,7 +165,7 @@ void func_020d1e80(S *s)
                 lp_4 = *(u32 *)lp_4;
                 goto c4;
             }
-            pn = &data_021289dc;
+            pn = &gEfxCurrentInstance;
             ic = 0;
             goto ci4;
         bi4:
@@ -197,7 +197,7 @@ void func_020d1e80(S *s)
             func_020d1d28(o, s, xa_5, col);
             ia_5++;
         c5:
-            if (ia_5 < data_021289dc->n) goto b5;
+            if (ia_5 < gEfxCurrentInstance->n) goto b5;
             return;
         case 6:
             xa_6 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
@@ -211,7 +211,7 @@ void func_020d1e80(S *s)
             func_020d1d28(o, s, xa_6, col);
             ia_6++;
         c6:
-            if (ia_6 < data_021289dc->n) goto b6;
+            if (ia_6 < gEfxCurrentInstance->n) goto b6;
             return;
         case 7:
             z7 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
@@ -299,9 +299,9 @@ void func_020d1e80(S *s)
         if (xb == UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, vb)) goto e4ie;
         ib4++;
     e4ic:
-        if (ib4 < data_021289dc->n) goto e4ib;
+        if (ib4 < gEfxCurrentInstance->n) goto e4ib;
     e4ie:
-        if (ib4 < data_021289dc->n) {
+        if (ib4 < gEfxCurrentInstance->n) {
             xb = *(u32 *)xb;
             goto e4c;
         }
@@ -323,7 +323,7 @@ void func_020d1e80(S *s)
         func_020d1d6c(o, s, eb, cb, cg, cr);
         ib5++;
     e5c:
-        if (ib5 < data_021289dc->n) goto e5b;
+        if (ib5 < gEfxCurrentInstance->n) goto e5b;
         return;
     case 6:
         xb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
@@ -341,7 +341,7 @@ void func_020d1e80(S *s)
         func_020d1d6c(o, s, eb, cb, cg, cr);
         ib6++;
     e6c:
-        if (ib6 < data_021289dc->n) goto e6b;
+        if (ib6 < gEfxCurrentInstance->n) goto e6b;
         return;
     case 7:
         zb = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));

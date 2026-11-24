@@ -28,7 +28,7 @@ typedef struct {
 } Dummy;
 
 typedef struct { u8 pad[0x1f2]; u16 f1f2_a : 11; u16 f1f2_f : 1; } G;
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 
 typedef struct {
     V16 a0;
@@ -48,8 +48,8 @@ void func_0202c22c(u8 *o, s32 a)
     *(V16 *)(o + 0x6c) = w.a0;
     r5 = Curve_EvaluateChannel((u8 *)q + 0x60, s);
     Curve_EvaluateVector(&w.va0, (u8 *)q + 0xa4, s);
-    if (data_021289dc->f1f2_f) {
-        Vec3_AddTo(&w.va0, (u8 *)data_021289dc + 0x1a4);
+    if (gEfxCurrentInstance->f1f2_f) {
+        Vec3_AddTo(&w.va0, (u8 *)gEfxCurrentInstance + 0x1a4);
     }
     Mtx_BuildFromRotation(&w.va0, &w.b50, q->f251);
     if (q->f264_d != 1 && q->f264_d != 2 && q->f264_d == 3) {

@@ -20,8 +20,8 @@ typedef struct {
     u16 h54;
 } G;
 
-extern G data_021289e0;
-extern u32 data_021289f0[];
+extern G gEfxResourceGroupsByType;
+extern u32 gEfxInstancesByType[];
 extern u32 data_02128a00[];
 extern void MI_CpuFill8(void *, u32, u32);
 
@@ -29,21 +29,21 @@ void func_02026ee0(void)
 {
     s32 i;
 
-    MI_CpuFill8(&data_021289e0, 0, 0x58);
+    MI_CpuFill8(&gEfxResourceGroupsByType, 0, 0x58);
     i = 0;
     goto c1;
 b1:
-    ((u32 *)&data_021289e0)[i] = 0;
-    data_021289f0[i] = 0;
+    ((u32 *)&gEfxResourceGroupsByType)[i] = 0;
+    gEfxInstancesByType[i] = 0;
     i++;
 c1:
     if (i < 4) goto b1;
-    data_021289e0.h28 = 0xf;
-    data_021289e0.h2a = 0xf;
-    data_021289e0.h2c = 0xf;
-    data_021289e0.h2e = 0;
-    data_021289e0.h30 = 0;
-    data_021289e0.w34 = 0;
+    gEfxResourceGroupsByType.h28 = 0xf;
+    gEfxResourceGroupsByType.h2a = 0xf;
+    gEfxResourceGroupsByType.h2c = 0xf;
+    gEfxResourceGroupsByType.h2e = 0;
+    gEfxResourceGroupsByType.h30 = 0;
+    gEfxResourceGroupsByType.w34 = 0;
     i = 0;
     goto c2;
 b2:
@@ -51,10 +51,10 @@ b2:
     i++;
 c2:
     if (i < 2) goto b2;
-    data_021289e0.w38 = 0;
-    data_021289e0.b3c = 0;
-    data_021289e0.b3d = 0;
-    data_021289e0.b3e = 0;
-    data_021289e0.h52 = 0x3c;
-    data_021289e0.h54 = 4;
+    gEfxResourceGroupsByType.w38 = 0;
+    gEfxResourceGroupsByType.b3c = 0;
+    gEfxResourceGroupsByType.b3d = 0;
+    gEfxResourceGroupsByType.b3e = 0;
+    gEfxResourceGroupsByType.h52 = 0x3c;
+    gEfxResourceGroupsByType.h54 = 4;
 }

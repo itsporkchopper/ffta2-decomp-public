@@ -1,20 +1,20 @@
 #include "types.h"
-typedef struct { u8 pad[8]; s32 cnt; u32 id; s32 f10; } E;
-typedef struct { u8 pad[0x100]; void *l100; void *l104; } S;
+typedef struct { u8 pad[8]; s32 referenceCount; u32 iconKey; s32 textureAddress; } E;
+typedef struct { u8 pad[0x100]; void *pendingResources; void *loadedResources; } S;
 extern E *List_FindByKey(void *l, u32 id);
 extern void *List_Remove(void *l, E *e);
 extern void TextureHeap_Free(s32 h);
-void ItemIconRenderer_ReleaseResource(S *s, u32 id)
+void ItemIconRenderer_ReleaseResource(S *renderer, u32 iconKey)
 {
-    E *e = List_FindByKey(s->l100, id);
-    if (e != 0) {
-        e->cnt--;
+    E *resource = List_FindByKey(renderer->pendingResources, iconKey);
+    if (resource != 0) {
+        resource->referenceCount--;
         return;
     }
-    e = List_FindByKey(s->l104, id);
-    e->cnt--;
-    if (e->cnt > 0) return;
-    s->l104 = List_Remove(s->l104, e);
-    if (e->f10 == -1) return;
-    TextureHeap_Free(e->f10);
+    resource = List_FindByKey(renderer->loadedResources, iconKey);
+    resource->referenceCount--;
+    if (resource->referenceCount > 0) return;
+    renderer->loadedResources = List_Remove(renderer->loadedResources, resource);
+    if (resource->textureAddress == -1) return;
+    TextureHeap_Free(resource->textureAddress);
 }

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_02027e44(void);
+extern void Efx_RequestHandleRelease(void);
 
 void func_020249c8(void)
 {
-    func_02027e44();
+    Efx_RequestHandleRelease();
 }

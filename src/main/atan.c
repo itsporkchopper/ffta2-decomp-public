@@ -5,17 +5,17 @@ extern double _dmul(double, double);
 extern double _dsub(double, double);
 extern double _ddiv(double, double);
 extern double fabs(double);
-extern const double data_021195b4[];
-extern const double data_021195d4[];
+extern const double gMslAtanLowParts[];
+extern const double gMslAtanHighPartsAndCoefficients[];
 
 #define HI(x) (*(1 + (s32 *)&(x)))
 #define LO(x) (*(u32 *)&(x))
 
-#define atanlo data_021195b4
-#define atanhi data_021195d4
-#define aT (data_021195b4 + 8)
-#define HI3 data_021195b4[7]
-#define LO3 data_021195b4[3]
+#define atanlo gMslAtanLowParts
+#define atanhi gMslAtanHighPartsAndCoefficients
+#define aT (gMslAtanLowParts + 8)
+#define HI3 gMslAtanLowParts[7]
+#define LO3 gMslAtanLowParts[3]
 
 double atan(double x)
 {
@@ -67,6 +67,6 @@ double atan(double x)
     if (id < 0) {
         return x - x * (s1 + s2);
     }
-    z = atanhi[id] - ((x * (s1 + s2) - (data_021195d4 - 4)[id]) - x);
+    z = atanhi[id] - ((x * (s1 + s2) - (gMslAtanHighPartsAndCoefficients - 4)[id]) - x);
     return (hx < 0) ? -z : z;
 }

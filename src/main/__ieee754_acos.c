@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern double _dsqrt(double);
-extern const float data_0211bacc;
+extern const float gMslFloatNaN;
 
 #define HI(x) (*(1 + (s32 *)&(x)))
 #define LO(x) (*(s32 *)&(x))
@@ -35,7 +35,7 @@ double __ieee754_acos(double x)
             }
             return PI;
         }
-        return (double)data_0211bacc;
+        return (double)gMslFloatNaN;
     }
     if (ix < 0x3fe00000) {
         if (ix <= 0x3c600000) {

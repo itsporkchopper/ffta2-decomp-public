@@ -16,7 +16,7 @@ extern void Task_Pause(s32);
 extern void Task_Resume(s32);
 extern void func_020e7e38(s32);
 extern s32 func_ov004_0213c99c(C *, s32, s32);
-extern void func_02027e44(s32);
+extern void Efx_RequestHandleRelease(s32);
 extern void func_ov004_0213a468(C *);
 extern void func_ov004_0213d1d0(void);
 
@@ -51,7 +51,7 @@ c1:
     func_020e7e38(0);
     if (r != 0) {
         if (gAuction.d->d84 != 0) {
-            func_02027e44(gAuction.d->d84);
+            Efx_RequestHandleRelease(gAuction.d->d84);
             gAuction.d->d84 = 0;
         }
         a->cb(2);

@@ -65,14 +65,14 @@ typedef struct {
     u32 f224;
 } G;
 extern O *data_02128f3c;
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 extern struct { u32 f0; u32 f4; } *data_02128b80;
 extern s32 func_0203a58c(void *, s32, s32);
 extern s32 func_0202f804(s32, s32);
 extern void func_020290fc(s32, s32);
 extern void func_0203a24c(void *);
 extern void Mem_FreeAny(void *);
-extern void func_02039ce8(O *, void *, s32);
+extern void EfxSequence_StartUntaggedCommand(O *, void *, s32);
 extern s32 func_02029e7c(s32);
 
 #pragma opt_propagation off
@@ -131,14 +131,14 @@ ck:
     i++;
 c0:
     if (i < 0x18) goto b0;
-    if (data_021289dc->f1f2_10) goto finish;
+    if (gEfxCurrentInstance->f1f2_10) goto finish;
     {
         S *s = o->f60;
         if (s->f1 != 0 && s->f18 > o->f64) {
             if (s->f18 > sec) {
                 ret |= 2;
             } else {
-                func_02039ce8(o, s->p[s->f1], -1);
+                EfxSequence_StartUntaggedCommand(o, s->p[s->f1], -1);
                 ret |= 1;
             }
         }
@@ -152,8 +152,8 @@ b1:
         u32 k = q2[i];
         if (k != 0 && s->f1a[i] > o->f64) {
             if (s->f1a[i] <= sec) {
-                func_02039ce8(o, s->p[k], -1);
-                if (i == 0) data_021289dc->f1fc = o->f6e - 1;
+                EfxSequence_StartUntaggedCommand(o, s->p[k], -1);
+                if (i == 0) gEfxCurrentInstance->f1fc = o->f6e - 1;
                 ret |= 1;
             } else {
                 ret |= 2;
@@ -174,7 +174,7 @@ c2:
         return 0;
     }
     if (ret != 0 || o->b0) {
-        if (ret > 1 || o->f60->f15 == 0 || o->f6d != data_021289dc->f1ef) goto b4c;
+        if (ret > 1 || o->f60->f15 == 0 || o->f6d != gEfxCurrentInstance->f1ef) goto b4c;
     }
 L2:
     i = 0;
@@ -188,7 +188,7 @@ c3:
     {
         S *s = o->f60;
         if (s->f8 != 0) {
-            func_02039ce8(o, s->p[s->f8], -1);
+            EfxSequence_StartUntaggedCommand(o, s->p[s->f8], -1);
             o->b1 = 1;
             goto finish;
         }
@@ -212,7 +212,7 @@ b4c:
         if (func_02029e7c(o->f6d) != -1) {
             s32 idx = o->f6d;
             s32 nxt = idx + 1;
-            G *g = data_021289dc;
+            G *g = gEfxCurrentInstance;
             u32 mask;
             s32 sh;
             u32 fb;
@@ -226,20 +226,20 @@ b4c:
                     cnt = g->f1ef;
                     fb = g->f10[idx];
                     if (cnt == 1 || idx == cnt - 1) {
-                        fn((*(G *volatile *)&data_021289dc)->f208, fb, 0, cnt - 1);
+                        fn((*(G *volatile *)&gEfxCurrentInstance)->f208, fb, 0, cnt - 1);
                     } else {
                         fn(g->f208, fb, g->f10[nxt], idx);
                     }
                 }
                 o->f74 = o->f74 + (o->f70 - 0x28);
             } else {
-                func_02039ce8(o, o->f60->p[o->f60->f9], idx);
+                EfxSequence_StartUntaggedCommand(o, o->f60->p[o->f60->f9], idx);
             }
             o->f6d++;
             goto finish;
         }
         o->f6d++;
-        if (o->f6d == data_021289dc->f1ef) goto L2;
+        if (o->f6d == gEfxCurrentInstance->f1ef) goto L2;
     }
 finish:
     o->f64 = sec;

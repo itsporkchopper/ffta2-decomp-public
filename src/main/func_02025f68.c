@@ -11,7 +11,7 @@ extern struct {
     u32 w80;
 } data_0211bedc;
 extern s32 func_02025b48(u32, u32, u32);
-extern u32 func_02027b10(u32, u32);
+extern u32 Efx_StartHandleSequence(u32, u32);
 
 u32 func_02025f68(u32 x)
 {
@@ -19,5 +19,5 @@ u32 func_02025f68(u32 x)
         return 0;
     }
     data_02128014.b19 = x;
-    return func_02027b10(data_02128014.w14, x);
+    return Efx_StartHandleSequence(data_02128014.w14, x);
 }

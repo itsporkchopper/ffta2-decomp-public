@@ -13,7 +13,7 @@ extern G data_02127f14;
 extern u32 func_020232b8(u32);
 extern s32 func_02023f40(void);
 extern s32 func_02023424(u32, u32, u32, u32);
-extern void func_020235d4(u32, u32);
+extern void EfxMap_StartSequence(u32, u32);
 
 void func_02023e54(G *g)
 {
@@ -24,6 +24,6 @@ body:
 cond:
     if (func_02023f40() != 2) goto body;
     if (func_02023424(0, 0, 0, data_02127f14.b) != 0) {
-        func_020235d4(data_02127f14.b, data_02127f14.c);
+        EfxMap_StartSequence(data_02127f14.b, data_02127f14.c);
     }
 }

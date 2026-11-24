@@ -24,7 +24,7 @@ extern u32 data_0211db74;
 extern struct {
     u8 pad[0x1ef];
     u8 n;
-} *data_021289dc;
+} *gEfxCurrentInstance;
 extern u8 data_021315cc[];
 
 extern s32 Battle_GetContext(void);
@@ -127,15 +127,15 @@ u32 func_020d1020(S *s, s32 a, s32 b)
     bi4:
         x4 = Unit_GetByBattleSlot(func_02029dd8(i));
         if (x4 == 0) {
-            i = data_021289dc->n;
+            i = gEfxCurrentInstance->n;
             goto ei4;
         }
         if (h4 == UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, x4)) goto ei4;
         i++;
     ci4:
-        if (i < data_021289dc->n) goto bi4;
+        if (i < gEfxCurrentInstance->n) goto bi4;
     ei4:
-        if (i < data_021289dc->n) { h4 = *(u32 *)h4; goto c4; }
+        if (i < gEfxCurrentInstance->n) { h4 = *(u32 *)h4; goto c4; }
         add(s, o, g, n, h4);
         n++;
         h4 = *(u32 *)h4;
@@ -150,7 +150,7 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         add(s, o, g, n, h);
         n++;
     c5:
-        if (n >= data_021289dc->n) break;
+        if (n >= gEfxCurrentInstance->n) break;
         goto b5;
     case 6:
         x = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));
@@ -164,7 +164,7 @@ u32 func_020d1020(S *s, s32 a, s32 b)
         add(s, o, g, n, h);
         n++;
     c6:
-        if (n >= data_021289dc->n + 1) break;
+        if (n >= gEfxCurrentInstance->n + 1) break;
         goto b6;
     case 7:
         z7 = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(*(s8 *)(s->f4 + 0x10b))));

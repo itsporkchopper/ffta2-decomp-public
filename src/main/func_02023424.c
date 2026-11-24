@@ -50,7 +50,7 @@ extern void func_02036c9c(void);
 extern void Mem_ResetAllocMode(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
-extern Obj *func_020279c0(Req *);
+extern Obj *Efx_CreateInstance(Req *);
 
 #pragma opt_strength_reduction off
 u32 func_02023424(u8 a, void *b, s32 c, u32 d)
@@ -90,7 +90,7 @@ found:
     req.a = 3;
     req.b = 1;
     req.d = d;
-    o = func_020279c0(&req);
+    o = Efx_CreateInstance(&req);
     if (o != 0) {
     s->fc = o;
     s->f18 = 6;

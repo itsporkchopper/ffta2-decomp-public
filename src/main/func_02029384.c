@@ -12,7 +12,7 @@ typedef struct Node {
 typedef struct { Node *first; Node *last; } G;
 typedef struct { u8 pad[0x1fc]; u32 v; } H;
 extern G *data_02128b60;
-extern H *data_021289dc;
+extern H *gEfxCurrentInstance;
 
 void func_02029384(u16 a)
 {
@@ -23,7 +23,7 @@ void func_02029384(u16 a)
     goto cond;
 body:
     next = n->next;
-    if (n->h != data_021289dc->v && n->h != b) {
+    if (n->h != gEfxCurrentInstance->v && n->h != b) {
         if (n->prev != 0) n->prev->next = next;
         else data_02128b60->first = next;
         if (next != 0) next->prev = n->prev;

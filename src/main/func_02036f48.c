@@ -17,7 +17,7 @@ typedef struct {
     u8 bit : 1;
 } G;
 
-extern G *data_021289d8;
+extern G *gEfxCurrentResourceGroup;
 extern void func_02036d10(N *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 Mem_AllocByCategory(u32, u32);
@@ -41,7 +41,7 @@ u8 *func_02036f48(N *n, s8 *p0) {
     MI_CpuCopy8(p + 7, &n->a8, 2);
     MI_CpuCopy8(p + 9, &n->aa, 2);
     p += 0xf;
-    if (data_021289d8->bit != 0) n->fl = 1;
+    if (gEfxCurrentResourceGroup->bit != 0) n->fl = 1;
     else n->fl = 0;
     if (n->a2 != 0) {
         switch (n->a0) {

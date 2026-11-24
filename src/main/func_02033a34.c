@@ -4,7 +4,7 @@ typedef struct { u32 w[4]; } V16;
 typedef struct { s32 f0, f4, f8, fc; } G;
 typedef struct { u8 pad[0x214]; s32 f214, f218; } D;
 extern G data_02128b8c;
-extern D *data_021289dc;
+extern D *gEfxCurrentInstance;
 extern void func_02033e2c(void *o, void *x);
 extern u16 FX_Atan2Idx(s32 a, s32 b);
 extern void func_02031bf8(void *o, void *a, void *b);
@@ -128,8 +128,8 @@ void func_02033a34(O *o, void *arg)
         w.s.b6 = q->f170 & 1;
         w.s.b7 = ((u8 *)o)[0x25d] & 1;
         w.s.b8 = (u8)((Qf *)q)->f13 & 1;
-        w.s.f4c = data_021289dc->f214;
-        w.s.f50 = data_021289dc->f218;
+        w.s.f4c = gEfxCurrentInstance->f214;
+        w.s.f50 = gEfxCurrentInstance->f218;
         c = func_02034164(q->f134, &w.s, ((Qf *)q)->f3);
         if (((Qf *)q)->f3) return;
         if (!((Qf *)q)->f2) return;
@@ -148,8 +148,8 @@ void func_02033a34(O *o, void *arg)
         w.s.b6 = q->f170 & 1;
         w.s.b7 = ((u8 *)o)[0x25d] & 1;
         w.s.b8 = (u8)((Qf *)q)->f13 & 1;
-        w.s.f4c = data_021289dc->f214;
-        w.s.f50 = data_021289dc->f218;
+        w.s.f4c = gEfxCurrentInstance->f214;
+        w.s.f50 = gEfxCurrentInstance->f218;
         func_02034164(q->f134, &w.s, 0);
     }
 }

@@ -11,7 +11,7 @@ typedef struct {
 
 extern E data_02128030[4];
 extern s32 func_02027de8(u32);
-extern s32 func_02027cec(u32, u32);
+extern s32 Efx_IsHandleSequenceActive(u32, u32);
 extern u32 func_020263d8(u32);
 
 u32 func_02026360(u32 a)
@@ -28,7 +28,7 @@ body:
             func_020263d8(a);
             return 1;
         }
-        return func_02027cec(e->w0, e->b7) == 0;
+        return Efx_IsHandleSequenceActive(e->w0, e->b7) == 0;
     }
     i++;
 cond:

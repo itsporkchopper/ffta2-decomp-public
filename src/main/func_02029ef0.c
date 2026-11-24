@@ -10,7 +10,7 @@ typedef struct {
     s16 s21e, s220, s222; u32 p224;
     u32 pad228 : 3; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1;
 } G;
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 extern V Curve_EvaluateVector(A *a, s32 b);
 extern s32 Map_IsLoaded(void);
 extern void Map_ProjectTileSurfacePosition(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
@@ -98,21 +98,21 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
         }
     case 5:
     L_5:
-        if (m->fl == 0 || data_021289dc->b3 == 1) {
+        if (m->fl == 0 || gEfxCurrentInstance->b3 == 1) {
             if (Map_IsLoaded()) {
                 u32 p = self->f0f7, q;
                 s16 vx, vy, vz, tx, ty, tz;
                 if (p == 0 && self->f0f8 == 0) {
-                    p = data_021289dc->f21c;
-                    q = data_021289dc->f21d;
+                    p = gEfxCurrentInstance->f21c;
+                    q = gEfxCurrentInstance->f21d;
                 } else {
                     q = self->f0f8;
                 }
-                if (data_021289dc->b3 || data_021289dc->b4) {
+                if (gEfxCurrentInstance->b3 || gEfxCurrentInstance->b4) {
                     func_02092234(&tx, &ty, &tz, p, q);
-                    tx += data_021289dc->s21e;
-                    ty += data_021289dc->s220;
-                    tz += data_021289dc->s222;
+                    tx += gEfxCurrentInstance->s21e;
+                    ty += gEfxCurrentInstance->s220;
+                    tz += gEfxCurrentInstance->s222;
                     Map_ProjectWorldPosition(&vx, &vy, &vz, tx, ty, tz);
                 } else {
                     Map_ProjectTileSurfacePosition(&vx, &vy, &vz, p, q);
@@ -127,17 +127,17 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
         }
         TAIL;
     case 9:
-        if (m->fl == 0 || data_021289dc->b3 == 1) {
+        if (m->fl == 0 || gEfxCurrentInstance->b3 == 1) {
             u8 n = a->sub + 1;
             if (Map_IsLoaded()) {
                 u8 p, q;
                 s16 vx, vy, vz, tx, ty, tz;
                 func_02026268(n, &p, &q);
-                if (data_021289dc->b3 || data_021289dc->b4) {
+                if (gEfxCurrentInstance->b3 || gEfxCurrentInstance->b4) {
                     func_02092234(&tx, &ty, &tz, p, q);
-                    tx += data_021289dc->s21e;
-                    ty += data_021289dc->s220;
-                    tz += data_021289dc->s222;
+                    tx += gEfxCurrentInstance->s21e;
+                    ty += gEfxCurrentInstance->s220;
+                    tz += gEfxCurrentInstance->s222;
                     Map_ProjectWorldPosition(&vx, &vy, &vz, tx, ty, tz);
                 } else {
                     Map_ProjectTileSurfacePosition(&vx, &vy, &vz, p, q);
@@ -157,7 +157,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
         r7 = Unit_GetByBattleSlot(r);
     }
     L_5a8:
-        if (m->fl == 0 || data_021289dc->b3 == 1 || a->f3e == 1) {
+        if (m->fl == 0 || gEfxCurrentInstance->b3 == 1 || a->f3e == 1) {
             if (Map_IsLoaded()) {
                 u8 *h = UnitActor_FindByUnit((u8 *)(Battle_GetContext() + 0x1b8 + 0x9c00), r7);
                 u8 p, q;
@@ -198,13 +198,13 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 }
                 {
                     s16 x = vv[0];
-                    G *g = data_021289dc;
+                    G *g = gEfxCurrentInstance;
                     if (g->b5 == 1) q1 = -q1;
                     vv[0] = x - q1;
                     vv[1] = vv[1] - q0;
                     if (g->b3 || g->b4) {
                         s16 s30, s2e, s2c, s2a, s28, s26;
-                        Map_ProjectWorldPosition(&s30, &s2e, &s2c, data_021289dc->s21e, data_021289dc->s220, data_021289dc->s222);
+                        Map_ProjectWorldPosition(&s30, &s2e, &s2c, gEfxCurrentInstance->s21e, gEfxCurrentInstance->s220, gEfxCurrentInstance->s222);
                         Map_ProjectWorldPosition(&s2a, &s28, &s26, 0, 0, 0);
                         s30 -= s2a;
                         s2e -= s28;
@@ -262,7 +262,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             }
             i++;
         L3c:
-            if ((u32)i < data_021289dc->f1ef) goto L3b;
+            if ((u32)i < gEfxCurrentInstance->f1ef) goto L3b;
             sx = minx + (maxx - minx) / 2;
             sy = miny + (maxy - miny) / 2;
             sz = maxz;

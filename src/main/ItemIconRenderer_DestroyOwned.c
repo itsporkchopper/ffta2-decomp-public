@@ -1,19 +1,19 @@
 #include "types.h"
 typedef struct N { struct N *next; } N;
-typedef struct { u8 p[0x108]; N *f108; } O;
+typedef struct { u8 p[0x108]; N *instances; } O;
 extern void Mem_Free(void *p);
 extern void ItemIconRenderer_Destroy(void *p);
-void ItemIconRenderer_DestroyOwned(O *o)
+void ItemIconRenderer_DestroyOwned(O *renderer)
 {
-    N *p = o->f108;
-    N *n;
+    N *instance = renderer->instances;
+    N *nextInstance;
     goto c;
 b:
-    n = p->next;
-    Mem_Free(p);
-    p = n;
+    nextInstance = instance->next;
+    Mem_Free(instance);
+    instance = nextInstance;
 c:
-    if (p != 0) goto b;
-    ItemIconRenderer_Destroy(o);
-    Mem_Free(o);
+    if (instance != 0) goto b;
+    ItemIconRenderer_Destroy(renderer);
+    Mem_Free(renderer);
 }

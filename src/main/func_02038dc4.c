@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_02038e5c(void);
+extern void Efx_ClearSequenceContexts(void);
 
 void func_02038dc4(void)
 {
-    func_02038e5c();
+    Efx_ClearSequenceContexts();
 }

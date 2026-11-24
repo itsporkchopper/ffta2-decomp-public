@@ -8,7 +8,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_0202443c(Req *);
-extern s32 func_020250f4(u32, u32);
+extern s32 EfxPool_StartSequence(u32, u32);
 
 s32 func_02024c50(u32 a)
 {
@@ -19,5 +19,5 @@ s32 func_02024c50(u32 a)
     if (func_0202443c(&q) == 0) {
         return 0;
     }
-    return func_020250f4(a, 1);
+    return EfxPool_StartSequence(a, 1);
 }

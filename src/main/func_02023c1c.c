@@ -21,7 +21,7 @@ typedef struct {
 
 extern G data_02127f28;
 extern void func_020238c0(E *);
-extern s32 func_0204a204(u32);
+extern s32 Efx_PollLoadRequest(u32);
 extern void func_02023938(E *);
 extern s32 func_02023b38(E *);
 
@@ -47,7 +47,7 @@ body:
         }
         break;
     case 2:
-        if (func_0204a204(e->e) != 0) {
+        if (Efx_PollLoadRequest(e->e) != 0) {
             e->st = 3;
         }
         break;

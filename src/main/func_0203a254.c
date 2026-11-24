@@ -17,7 +17,7 @@ typedef struct { u8 pad[0xc]; u32 f0c; } G;
 typedef struct { u8 pad[0x223]; } X;
 extern C *data_02128f44;
 extern C **data_02128f3c;
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 extern X ***data_02128b84;
 extern s32 func_020290b4(s32, s32);
 extern void func_02029174(s32, s32, s32, s32, s32, s32);
@@ -79,7 +79,7 @@ b3:
     if (e == 0) goto next;
     if (!e->b0) goto next;
     if (e->mode == 1) {
-        if (!(data_021289dc->f0c & (1 << c->fc))) goto next;
+        if (!(gEfxCurrentInstance->f0c & (1 << c->fc))) goto next;
     }
     if (e->f1 != 1) goto next;
     if (e->f10 == 0) goto next;

@@ -58,7 +58,7 @@ typedef struct {
 extern u32 data_0211dbec[];
 extern D data_02128308;
 extern u32 data_0212830c[];
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 extern Z data_0212876c;
 extern u32 data_02128854[];
 extern s32 func_02030e0c(void *o);
@@ -104,7 +104,7 @@ BOOL func_020d6478(O *o)
     MI_CpuFill8(&data_02128308, n, 0x38);
     data_02128308.f0 = 1;
     data_02128308.f34 = 0x1f;
-    g = data_021289dc;
+    g = gEfxCurrentInstance;
     if (g->f228.f0) {
         if (g->h1f2.f9 == 0) {
             t = Util_ZeroToOne(g->f8);
@@ -112,7 +112,7 @@ BOOL func_020d6478(O *o)
             t = Util_ZeroToOne(data_0212876c.fe4);
         }
         data_02128308.f4 = Unit_GetByBattleSlot(t);
-        g = data_021289dc;
+        g = gEfxCurrentInstance;
         n = 0;
         if (g->h1f2.f9 == 0) {
             goto c1;
@@ -122,7 +122,7 @@ BOOL func_020d6478(O *o)
             data_0212830c[k] = t;
             n = k;
         c1:
-            g = data_021289dc;
+            g = gEfxCurrentInstance;
             if (n < g->f1ef) goto b1;
         } else {
             goto c2;

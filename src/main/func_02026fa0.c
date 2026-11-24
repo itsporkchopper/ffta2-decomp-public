@@ -43,26 +43,26 @@ typedef struct {
     u16 h28;
 } G;
 
-extern G data_021289e0;
-extern P *data_021289f0[];
+extern G gEfxResourceGroupsByType;
+extern P *gEfxInstancesByType[];
 extern u8 *data_02128f1c;
-extern u8 *data_021289d8;
-extern P *data_021289dc;
+extern u8 *gEfxCurrentResourceGroup;
+extern P *gEfxCurrentInstance;
 extern u8 *data_02128f34;
 extern u8 *data_02128b64;
 extern u8 *data_02128b84;
 extern u8 *data_02128b74;
 extern u8 *data_02128b60;
-extern u8 *data_02128f30;
+extern u8 *gEfxCurrentSequenceSlots;
 extern u8 *data_02128b80;
-extern void func_02027a78(P *);
+extern void Efx_CopyInstanceStateToContext(P *);
 extern void func_02029310(u32);
 extern void func_0202fe54(void);
 extern s32 func_02038fbc(u32);
 extern void func_02038f6c(void);
-extern void func_02038eac(u32);
+extern void Efx_SelectSequenceResource(u32);
 extern void func_02021a78(P *);
-extern void func_020276fc(P *);
+extern void Efx_ReleaseInstance(P *);
 extern void func_02025338(P *);
 extern void func_020237fc(P *);
 
@@ -79,10 +79,10 @@ void func_02026fa0(u32 idx)
 
     a = 0;
     b = a;
-    if (((data_021289e0.h28 >> (idx - 1)) & 1) == 0) {
+    if (((gEfxResourceGroupsByType.h28 >> (idx - 1)) & 1) == 0) {
         a = 1;
     }
-    p = data_021289f0[idx];
+    p = gEfxInstancesByType[idx];
     if (p == 0) {
         return;
     }
@@ -99,12 +99,12 @@ body:
     data_02128b64 = q + 0x220;
     data_02128b84 = q + 0x224;
     data_02128b74 = q + 0x228;
-    data_021289d8 = q;
+    gEfxCurrentResourceGroup = q;
     data_02128b60 = (u8 *)p + 0x38;
-    data_02128f30 = (u8 *)p + 0x40;
+    gEfxCurrentSequenceSlots = (u8 *)p + 0x40;
     data_02128b80 = (u8 *)p + 0x88;
-    data_021289dc = p;
-    func_02027a78(p);
+    gEfxCurrentInstance = p;
+    Efx_CopyInstanceStateToContext(p);
     switch (p->b1ed) {
     case 0:
     case 7:
@@ -161,14 +161,14 @@ body:
         }
         break;
     case 2:
-        func_02038eac(p->b1f0);
+        Efx_SelectSequenceResource(p->b1f0);
         p->b1ed = 1;
         break;
     case 3:
         switch (p->b0) {
         case 2:
             func_02021a78(p);
-            func_020276fc(p);
+            Efx_ReleaseInstance(p);
             break;
         case 1:
             func_02025338(p);
@@ -177,12 +177,12 @@ body:
             func_020237fc(p);
             break;
         default:
-            func_020276fc(p);
+            Efx_ReleaseInstance(p);
             break;
         }
         break;
     case 4:
-        func_02038eac(p->b1f0);
+        Efx_SelectSequenceResource(p->b1f0);
         p->b1ed = 5;
         break;
     case 5:

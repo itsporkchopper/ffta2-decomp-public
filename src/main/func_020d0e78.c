@@ -10,7 +10,7 @@ extern struct {
     E e[32];
     s32 n;
 } data_02127d0c;
-extern u32 func_02027b58(u32, u32);
+extern u32 Efx_StartInstanceSequence(u32, u32);
 BOOL func_020d0e78(u32 a, u32 b)
 {
     s32 i;
@@ -23,7 +23,7 @@ body:
     if (a == data_02127d0c.e[i].a) {
         h = data_02127d0c.e[i].b;
         if (h == 0) return 0;
-        return func_02027b58(h, b) != 0;
+        return Efx_StartInstanceSequence(h, b) != 0;
     }
     i++;
 cond:

@@ -21,15 +21,15 @@ typedef struct {
 } G;
 
 extern G data_02128068;
-extern s32 func_0204a204(u32);
-extern void func_0204a26c(u32);
+extern s32 Efx_PollLoadRequest(u32);
+extern void Efx_CancelLoadRequest(u32);
 
 u32 func_02025874(N *n)
 {
-    if (func_0204a204(n->w0c) == 0) {
+    if (Efx_PollLoadRequest(n->w0c) == 0) {
         return 0;
     }
-    func_0204a26c(n->w0c);
+    Efx_CancelLoadRequest(n->w0c);
     if ((N *)n->w1c != 0) {
         ((N *)n->w1c)->w18 = n->w18;
     } else {

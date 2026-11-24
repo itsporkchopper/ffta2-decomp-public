@@ -2,117 +2,117 @@
 typedef struct { s16 x, y, z; } V3;
 typedef struct {
     u8 pad[0x10];
-    s16 x, y, z;
+    s16 projectedX, projectedY, projectedZ;
     u8 pad16[0xc];
-    s16 f22, f24, f26;
-    u8 b28, b29;
+    s16 screenOffsetX, screenOffsetY, depthOffset;
+    u8 alpha, flags;
     u16 pad2a;
-    u32 f2c;
-    s32 f30, f34;
+    u32 rotation;
+    s32 scaleX, scaleY;
 } E;
-typedef struct { u8 pad[0x10]; s32 f10, f14, f18; } P;
+typedef struct { u8 pad[0x10]; s32 textureAddress, paletteAddress, textureFormat; } P;
 typedef struct {
     s32 f0;
-    u8 b4;
+    u8 alpha;
     s32 f8;
-    s32 st;
+    s32 textureFormat;
     s32 one;
-    s32 f14;
-    s32 f18;
+    s32 textureWidthCode;
+    s32 textureHeightCode;
     s32 three;
     s32 f20;
     s32 flag;
-    s32 f28;
+    s32 textureAddress;
     s32 st2;
-    s32 f30;
+    s32 paletteAddress;
 } Ob;
 typedef struct {
-    s16 c[4];
-    V3 v[4];
-    s32 m[12];
-    Ob ob;
-    u8 out[0x30];
+    s16 vertexColors[4];
+    V3 vertices[4];
+    s32 texCoords[12];
+    Ob drawParams;
+    u8 transform[0x30];
 } L;
 extern void Sprite_ApplyDrawTransform(void *out, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern s32 Texture_GetWidthCode(s32 a);
 extern s32 Texture_GetHeightCode(s32 a);
 extern s32 func_ov000_01ffcf68(void);
 extern void func_ov000_01ffb8bc(void *a, void *b, void *c, void *d, void *e, s32 f);
-void ItemIconRenderer_DrawInstance(P *p, E *e)
+void ItemIconRenderer_DrawInstance(P *resource, E *instance)
 {
-    L l;
-    s16 z;
-    V3 *pv;
-    s32 t;
-    if ((e->b29 & 1) == 0 || e->b28 == 0) return;
-    Sprite_ApplyDrawTransform(l.out, (s16)(e->x + e->f22), (s16)(e->y + 8 + e->f24), (s16)(e->z + e->f26), e->f30, e->f34, e->b29, (u16)e->f2c);
-    l.c[0] = 0x7fff;
-    l.c[1] = 0x7fff;
-    l.c[2] = 0x7fff;
-    l.c[3] = 0x7fff;
-    t = p->f18;
-    l.ob.st = t;
-    switch (t) {
+    L drawState;
+    s16 vertexZ;
+    V3 *vertices;
+    s32 textureFormat;
+    if ((instance->flags & 1) == 0 || instance->alpha == 0) return;
+    Sprite_ApplyDrawTransform(drawState.transform, (s16)(instance->projectedX + instance->screenOffsetX), (s16)(instance->projectedY + 8 + instance->screenOffsetY), (s16)(instance->projectedZ + instance->depthOffset), instance->scaleX, instance->scaleY, instance->flags, (u16)instance->rotation);
+    drawState.vertexColors[0] = 0x7fff;
+    drawState.vertexColors[1] = 0x7fff;
+    drawState.vertexColors[2] = 0x7fff;
+    drawState.vertexColors[3] = 0x7fff;
+    textureFormat = resource->textureFormat;
+    drawState.drawParams.textureFormat = textureFormat;
+    switch (textureFormat) {
     case 0:
         return;
     case 2:
     case 3:
     case 4:
     case 5:
-        l.ob.flag = 1;
+        drawState.drawParams.flag = 1;
         break;
     case 1:
     case 6:
     case 7:
-        l.ob.flag = 0;
+        drawState.drawParams.flag = 0;
         break;
     }
-    l.ob.one = 1;
-    l.ob.three = 3;
-    l.ob.f20 = 0;
-    l.ob.f0 = 0;
-    l.ob.b4 = e->b28;
-    l.ob.f8 = 0;
-    l.ob.st2 = l.ob.st;
-    l.ob.f30 = p->f14;
-    l.ob.f28 = p->f10;
-    l.ob.f14 = Texture_GetWidthCode(0x10);
-    l.ob.f18 = Texture_GetHeightCode(0x10);
-    z = e->z + e->f26;
-    if (e->b29 & 2) {
-        l.m[0] = 0xf000;
-        l.m[3] = 0xf000;
-        l.m[6] = 0xf000 - 0x10000;
-        l.m[9] = 0xf000 - 0x10000;
+    drawState.drawParams.one = 1;
+    drawState.drawParams.three = 3;
+    drawState.drawParams.f20 = 0;
+    drawState.drawParams.f0 = 0;
+    drawState.drawParams.alpha = instance->alpha;
+    drawState.drawParams.f8 = 0;
+    drawState.drawParams.st2 = drawState.drawParams.textureFormat;
+    drawState.drawParams.paletteAddress = resource->paletteAddress;
+    drawState.drawParams.textureAddress = resource->textureAddress;
+    drawState.drawParams.textureWidthCode = Texture_GetWidthCode(0x10);
+    drawState.drawParams.textureHeightCode = Texture_GetHeightCode(0x10);
+    vertexZ = instance->projectedZ + instance->depthOffset;
+    if (instance->flags & 2) {
+        drawState.texCoords[0] = 0xf000;
+        drawState.texCoords[3] = 0xf000;
+        drawState.texCoords[6] = 0xf000 - 0x10000;
+        drawState.texCoords[9] = 0xf000 - 0x10000;
     } else {
-        l.m[0] = 0;
-        l.m[3] = 0;
-        l.m[6] = 0x10000;
-        l.m[9] = 0x10000;
+        drawState.texCoords[0] = 0;
+        drawState.texCoords[3] = 0;
+        drawState.texCoords[6] = 0x10000;
+        drawState.texCoords[9] = 0x10000;
     }
-    if (e->b29 & 4) {
-        l.m[1] = 0xf000;
-        l.m[4] = 0xf000 - 0x10000;
-        l.m[7] = 0xf000 - 0x10000;
-        l.m[10] = 0xf000;
+    if (instance->flags & 4) {
+        drawState.texCoords[1] = 0xf000;
+        drawState.texCoords[4] = 0xf000 - 0x10000;
+        drawState.texCoords[7] = 0xf000 - 0x10000;
+        drawState.texCoords[10] = 0xf000;
     } else {
-        l.m[1] = 0;
-        l.m[4] = 0x10000;
-        l.m[7] = 0x10000;
-        l.m[10] = 0;
+        drawState.texCoords[1] = 0;
+        drawState.texCoords[4] = 0x10000;
+        drawState.texCoords[7] = 0x10000;
+        drawState.texCoords[10] = 0;
     }
-    pv = l.v;
-    l.v[0].x = -8;
-    l.v[0].y = -8;
-    l.v[0].z = z;
-    pv[1].x = -8;
-    pv[1].y = 8;
-    pv[1].z = z;
-    pv[2].x = 8;
-    pv[2].y = 8;
-    pv[2].z = z;
-    pv[3].x = 8;
-    pv[3].y = -8;
-    pv[3].z = z;
-    func_ov000_01ffb8bc(&l.ob, l.out, l.v, l.c, l.m, func_ov000_01ffcf68());
+    vertices = drawState.vertices;
+    drawState.vertices[0].x = -8;
+    drawState.vertices[0].y = -8;
+    drawState.vertices[0].z = vertexZ;
+    vertices[1].x = -8;
+    vertices[1].y = 8;
+    vertices[1].z = vertexZ;
+    vertices[2].x = 8;
+    vertices[2].y = 8;
+    vertices[2].z = vertexZ;
+    vertices[3].x = 8;
+    vertices[3].y = -8;
+    vertices[3].z = vertexZ;
+    func_ov000_01ffb8bc(&drawState.drawParams, drawState.transform, drawState.vertices, drawState.vertexColors, drawState.texCoords, func_ov000_01ffcf68());
 }

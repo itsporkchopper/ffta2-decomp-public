@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_0202336c(void);
+extern void EfxMap_RequestRelease(void);
 
 void func_020237f0(void)
 {
-    func_0202336c();
+    EfxMap_RequestRelease();
 }

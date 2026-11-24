@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u8 pad[1]; u8 f1; } O;
-extern struct { u8 pad[3]; u8 flag : 1; u8 pad2[0x244]; void *f248; } *data_021289d8;
+extern struct { u8 pad[3]; u8 flag : 1; u8 pad2[0x244]; void *f248; } *gEfxCurrentResourceGroup;
 extern void Mem_FreeAny(void *);
 extern void func_02038a58(s32);
 extern void func_0203887c(void);
@@ -15,7 +15,7 @@ void func_020388bc(void)
     s32 i = 0;
     s32 j;
     E *e;
-    if (data_021289d8->flag) {
+    if (gEfxCurrentResourceGroup->flag) {
         goto c1;
 b1:
         e = data_02128f34->e[i];
@@ -34,9 +34,9 @@ c2:
         i++;
 c1:
         if (i < 0x80) goto b1;
-        if (data_021289d8->f248) {
-            Mem_FreeAny(data_021289d8->f248);
-            data_021289d8->f248 = 0;
+        if (gEfxCurrentResourceGroup->f248) {
+            Mem_FreeAny(gEfxCurrentResourceGroup->f248);
+            gEfxCurrentResourceGroup->f248 = 0;
         }
     } else {
         goto c3;

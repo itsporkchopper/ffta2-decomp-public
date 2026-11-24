@@ -1,6 +1,6 @@
 #include "types.h"
-typedef struct { u8 pad[0xe8]; void *h; } O;
-BOOL DropItemRenderer_HasInstances(O *o)
+typedef struct { u8 pad[0xe8]; void *instances; } O;
+BOOL DropItemRenderer_HasInstances(O *renderer)
 {
-    return o->h != 0;
+    return renderer->instances != 0;
 }

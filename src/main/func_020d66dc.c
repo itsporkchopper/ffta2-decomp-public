@@ -31,7 +31,7 @@ typedef struct {
     V4 v2;
 } O;
 extern s32 data_0211dbec;
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 extern u32 func_ov000_01fff668(void *p, u32 v);
 extern void Curve_EvaluateVector(V4 *out, void *p, u32 v);
 extern void func_ov000_01ffd048(s32 a, s32 b);
@@ -115,14 +115,14 @@ void func_020d66dc(O *o)
     }
     Curve_EvaluateVector(&b1, (u8 *)r + 0x94, o->f28);
     o->v1 = b1;
-    if (data_021289dc != 0) {
-        if (data_021289dc->f228.f5 == 1 || data_021289dc->f228.f6 == 1) {
-            if (data_021289dc->f228.f5 == 1 && data_021289dc->f228.f6 == 1) {
+    if (gEfxCurrentInstance != 0) {
+        if (gEfxCurrentInstance->f228.f5 == 1 || gEfxCurrentInstance->f228.f6 == 1) {
+            if (gEfxCurrentInstance->f228.f5 == 1 && gEfxCurrentInstance->f228.f6 == 1) {
                 o->v1.v[0] *= -1;
                 o->v1.v[1] *= -1;
-            } else if (data_021289dc->f228.f5 == 1) {
+            } else if (gEfxCurrentInstance->f228.f5 == 1) {
                 o->v1.v[0] *= -1;
-            } else if (data_021289dc->f228.f6 == 1) {
+            } else if (gEfxCurrentInstance->f228.f6 == 1) {
                 o->v1.v[1] *= -1;
             }
         }

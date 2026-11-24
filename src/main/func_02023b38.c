@@ -12,11 +12,11 @@ typedef struct {
 } E;
 
 extern u8 data_02127f28[];
-extern s32 func_0204a2a0(u32);
+extern s32 Efx_IsLoadRequestFree(u32);
 
 s32 func_02023b38(E *e)
 {
-    if (func_0204a2a0(e->e) == 0) {
+    if (Efx_IsLoadRequestFree(e->e) == 0) {
         return 0;
     }
     e->a = 0;

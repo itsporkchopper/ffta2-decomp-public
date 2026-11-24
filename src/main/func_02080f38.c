@@ -17,7 +17,7 @@ extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024ad4(s32, s32);
 extern s32 UnitActor_FindByUnit(s32, void *);
 extern void func_0205967c(s32, s32);
-extern void func_02027e44(s32);
+extern void Efx_RequestHandleRelease(s32);
 extern void func_02049674(s32, void *);
 void func_02080f38(S *s, A *a)
 {
@@ -71,7 +71,7 @@ void func_02080f38(S *s, A *a)
             func_0206ee28(a->f38, 0x1b);
             s->f90c->f0c(0x82);
             func_0205967c(UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, a->f38), 1);
-            func_02027e44(r4);
+            Efx_RequestHandleRelease(r4);
             func_0206dcf8(a->f38);
         } else {
             func_02049674(r4, s->f90c);

@@ -63,12 +63,12 @@ typedef struct {
 typedef struct { u32 x, y, z; } V3;
 typedef struct Nd { struct Nd *next; u8 pad[0x56]; u8 b5a; } Nd;
 
-extern A *data_021289dc;
+extern A *gEfxCurrentInstance;
 extern B *data_02128f44;
 extern u32 data_02128f3c;
-extern u32 data_021289d8;
+extern u32 gEfxCurrentResourceGroup;
 extern u32 data_02128f1c, data_02128f34, data_02128b64, data_02128b84, data_02128b74;
-extern u32 data_02128b60, data_02128f30, data_02128b80;
+extern u32 data_02128b60, gEfxCurrentSequenceSlots, data_02128b80;
 extern struct { u32 a; u8 b; } data_02128f24;
 extern u8 data_02128308[];
 extern G76 data_0212876c;
@@ -80,15 +80,15 @@ extern u8 data_02128584[], data_02128588[], data_0212858c[], data_02128590[], da
 
 extern void func_0202fda8(s32);
 extern void func_02029384(s32);
-extern void func_02027a78(A *);
+extern void Efx_CopyInstanceStateToContext(A *);
 extern u32 func_020b58a8(u32);
 extern void func_02091738(u32);
 extern void func_0203869c(u32, E *, s32, s32, s32);
 extern void func_02039f58(u32, u32);
 extern void func_020908a8(void);
 extern void func_0209083c(void);
-extern u32 func_02021668(u32, u32, u32, u32);
-extern void func_020218a4(u32, u32);
+extern u32 EfxCommon_CreateInstance(u32, u32, u32, u32);
+extern void EfxCommon_StartSequence(u32, u32);
 extern s32 func_02026ed0(void);
 extern void func_02026ec0(s32);
 extern void func_0203a008(u32, u32, u32);
@@ -124,17 +124,17 @@ extern void Battle_StartFourPointCameraMove(s32 a, s32 b, s32 c);
 static inline void setctx(A *a)
 {
     u32 p = a->p1d0;
-    data_021289d8 = p;
-    data_021289dc = a;
+    gEfxCurrentResourceGroup = p;
+    gEfxCurrentInstance = a;
     data_02128f1c = p + 0x10;
     data_02128f34 = p + 0x1c;
     data_02128b64 = p + 0x220;
     data_02128b84 = p + 0x224;
     data_02128b74 = p + 0x228;
     data_02128b60 = (u32)a + 0x38;
-    data_02128f30 = (u32)a + 0x40;
+    gEfxCurrentSequenceSlots = (u32)a + 0x40;
     data_02128b80 = (u32)a + 0x88;
-    func_02027a78(a);
+    Efx_CopyInstanceStateToContext(a);
 }
 
 #pragma opt_strength_reduction off
@@ -173,7 +173,7 @@ body:
     if (e->w2 > fx) goto end;
     if (e->w2 < fx - 1) goto next;
     if (e->b30 == 1) {
-        if (data_02128f44->cur != data_021289dc->b1ef - 1) goto next;
+        if (data_02128f44->cur != gEfxCurrentInstance->b1ef - 1) goto next;
     }
     switch (e->b0) {
     case 0x2a:
@@ -185,18 +185,18 @@ body:
         b = data_02128f44;
         k = b->cur;
         if (k == -1) k = 0;
-        a = data_021289dc;
+        a = gEfxCurrentInstance;
         n = a->b1ef;
         if (k >= n) break;
         if (a->bit8 == 1) break;
         if (a->bit9 == 0) {
             x = a->b10[k];
             sc = data_02128f3c;
-            sd = data_021289d8;
+            sd = gEfxCurrentResourceGroup;
             f = a->fn204;
             if (f != 0) {
                 if (n == 1 || k == n - 1) {
-                    f((*(A *volatile *)&data_021289dc)->p208, x, 0, n - 1);
+                    f((*(A *volatile *)&gEfxCurrentInstance)->p208, x, 0, n - 1);
                 } else if (data_02128f24.a != 0) {
                     data_02128f24.a = 0;
                     {
@@ -209,16 +209,16 @@ body:
                     f(a->p208, x, (&a->b10[k])[1], k);
                 }
             }
-            data_021289dc = a;
-            data_021289d8 = sd;
+            gEfxCurrentInstance = a;
+            gEfxCurrentResourceGroup = sd;
             setctx(a);
             data_02128f44 = b;
             data_02128f3c = sc;
-            data_021289dc->b1f1++;
+            gEfxCurrentInstance->b1f1++;
             func_02091738(func_020b58a8(x));
         } else {
             if (data_0212876c.bit4) a->fc |= 1 << k;
-            data_021289dc->b1f1++;
+            gEfxCurrentInstance->b1f1++;
         }
         break;
     }
@@ -226,23 +226,23 @@ body:
         b = data_02128f44;
         k = b->cur;
         if (k == -1) k = 0;
-        a = data_021289dc;
+        a = gEfxCurrentInstance;
         if (a->bit9 == 0) {
             x = a->b8;
             sc = data_02128f3c;
-            sd = data_021289d8;
+            sd = gEfxCurrentResourceGroup;
             f = a->fn20c;
             if (f != 0) f(a->p210, x, 0, 0);
-            data_021289dc = a;
-            data_021289d8 = sd;
+            gEfxCurrentInstance = a;
+            gEfxCurrentResourceGroup = sd;
             setctx(a);
             data_02128f44 = b;
             data_02128f3c = sc;
-            data_021289dc->b1f1++;
+            gEfxCurrentInstance->b1f1++;
             func_02091738(func_020b58a8(x));
         } else {
             if (data_0212876c.bit4) a->fc |= 1 << k;
-            data_021289dc->b1f1++;
+            gEfxCurrentInstance->b1f1++;
         }
         break;
     }
@@ -298,7 +298,7 @@ c6a:
     case 8:
         func_02039f58(data_02128f3c, (u32)data_02128f44);
         func_02029384(a1);
-        data_021289dc->b1ec &= ~4;
+        gEfxCurrentInstance->b1ec &= ~4;
         break;
     case 10:
         func_020908a8();
@@ -307,7 +307,7 @@ c6a:
         func_0209083c();
         break;
     case 13:
-        func_020218a4(func_02021668(data_021289dc->b8, (u32)data_021289dc + 0x10, data_021289dc->b1ef, e->f4), e->f8);
+        EfxCommon_StartSequence(EfxCommon_CreateInstance(gEfxCurrentInstance->b8, (u32)gEfxCurrentInstance + 0x10, gEfxCurrentInstance->b1ef, e->f4), e->f8);
         break;
     case 22:
         if (func_02026ed0() == 1) func_02026ec0(2);
@@ -497,15 +497,15 @@ b2b:
 n2b:
             cursor++;
 c2b:
-            if ((s32)cursor < data_021289dc->b1ef) goto b2b;
+            if ((s32)cursor < gEfxCurrentInstance->b1ef) goto b2b;
             s4a = minx + (maxx - minx) / 2;
             s48 = miny + (maxy - miny) / 2;
             s46 = maxz;
             goto show;
         }
         case 5:
-            s4e = data_021289dc->b21c;
-            s4c = data_021289dc->b21d;
+            s4e = gEfxCurrentInstance->b21c;
+            s4c = gEfxCurrentInstance->b21d;
             if (s4e == 0xff) MapCursor_GetTilePosition(&s4e, &s44, &s4c);
             Map_ProjectTileSurfacePosition(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
@@ -523,7 +523,7 @@ c2b:
     case 26: {
         C3 *p = (C3 *)data_02128f3c;
         s32 m = p->f70;
-        u32 base = (data_021289dc->b1ef - 1) * (u32)m;
+        u32 base = (gEfxCurrentInstance->b1ef - 1) * (u32)m;
         s32 h = p->f60->h26;
         u32 sum = h + base;
         if (h > 0 && m > 0) {

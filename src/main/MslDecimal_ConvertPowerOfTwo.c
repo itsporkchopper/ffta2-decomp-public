@@ -14,14 +14,14 @@ extern void __str2dec(decimal *, const char *, s16);
 extern void MslDecimal_MultiplySignificands(decimal *, const decimal *, const decimal *);
 extern const char data_0211bd30[];
 extern const char data_0211bd60[];
-extern const char data_0211bd88[];
+extern const char gMslDecimalTwoToNegative32Digits[];
 extern const char data_0211bda0[];
 extern const char data_0211bdb0[];
 extern const char data_0211bdb8[];
 extern const char data_0211bdc0[];
 extern const char data_0211bdc8[];
-extern const char data_0211bdd0[];
-extern const char data_0211bdd4[];
+extern const char gMslDecimalTwoToNegative4Digits[];
+extern const char gMslDecimalTwoToNegative3Digits[];
 extern const char data_0211bdd8[];
 extern const char data_0211bddc[];
 extern const char data_0211bde0[];
@@ -31,8 +31,8 @@ extern const char data_0211bdec[];
 extern const char data_0211bdf0[];
 extern const char data_0211bdf4[];
 extern const char data_0211bdf8[];
-extern const char data_0211bdfc[];
-extern const char data_0211be00[];
+extern const char gMslDecimalTwoTo7Digits[];
+extern const char gMslDecimalTwoTo8Digits[];
 
 void MslDecimal_ConvertPowerOfTwo(decimal *result, s32 n)
 {
@@ -47,7 +47,7 @@ void MslDecimal_ConvertPowerOfTwo(decimal *result, s32 n)
         __str2dec(result, data_0211bd60, -16);
         return;
     case -32:
-        __str2dec(result, data_0211bd88, -10);
+        __str2dec(result, gMslDecimalTwoToNegative32Digits, -10);
         return;
     case -16:
         __str2dec(result, data_0211bda0, -5);
@@ -65,10 +65,10 @@ void MslDecimal_ConvertPowerOfTwo(decimal *result, s32 n)
         __str2dec(result, data_0211bdc8, -2);
         return;
     case -4:
-        __str2dec(result, data_0211bdd0, -2);
+        __str2dec(result, gMslDecimalTwoToNegative4Digits, -2);
         return;
     case -3:
-        __str2dec(result, data_0211bdd4, -1);
+        __str2dec(result, gMslDecimalTwoToNegative3Digits, -1);
         return;
     case -2:
         __str2dec(result, data_0211bdd8, -1);
@@ -98,10 +98,10 @@ void MslDecimal_ConvertPowerOfTwo(decimal *result, s32 n)
         __str2dec(result, data_0211bdf8, 1);
         return;
     case 7:
-        __str2dec(result, data_0211bdfc, 2);
+        __str2dec(result, gMslDecimalTwoTo7Digits, 2);
         return;
     case 8:
-        __str2dec(result, data_0211be00, 2);
+        __str2dec(result, gMslDecimalTwoTo8Digits, 2);
         return;
     default:
         MslDecimal_ConvertPowerOfTwo(&d1, (s32)(n + ((n & 0x80000000) >> 31)) >> 1);

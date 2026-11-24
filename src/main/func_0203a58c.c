@@ -14,7 +14,7 @@ typedef struct { S *s; s16 id; u16 f6; s32 f8; s8 fc; u8 fd, fe, ff; } C;
 typedef struct { u8 pad[0xc]; u32 f0c; } G;
 extern C *data_02128f44;
 extern C **data_02128f3c;
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 extern s32 func_0203882c(E *, C *);
 
 #pragma opt_lifetimes off
@@ -63,7 +63,7 @@ b2:
     if (!e->b0) goto n2;
     if (e->f8 > (c->f8 >> 12)) { mv = 1; goto n2; }
     if (e->mode == 1) {
-        if (!(data_021289dc->f0c & (1 << c->fc))) goto n2;
+        if (!(gEfxCurrentInstance->f0c & (1 << c->fc))) goto n2;
     }
     if (e->f1 != 1) goto n2;
     if (e->f8 <= c->f6) goto n2;

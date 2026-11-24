@@ -33,7 +33,7 @@ typedef struct {
 } G;
 
 extern G data_02128068;
-extern void func_020275a0(struct A *);
+extern void Efx_ReleaseResourceGroup(struct A *);
 
 u32 func_02025338(O *o)
 {
@@ -56,7 +56,7 @@ lb:
 lc:
             if (o->b1f1 != o->b1ef) goto lb;
         }
-        func_020275a0(n->w4);
+        Efx_ReleaseResourceGroup(n->w4);
         if (n->prev != 0) {
             n->prev->next = n->next;
         } else {

@@ -11,7 +11,7 @@ typedef struct O {
     s32 f1f8; s32 f1fc; u8 pad4[0x0c]; s32 f20c; s32 f210;
 } O;
 
-extern Gl *data_021289dc;
+extern Gl *gEfxCurrentInstance;
 extern const s16 data_02114774[];
 extern void G2x_SetBlendAlpha_(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern s32 Map_IsInitialized(void);
@@ -77,7 +77,7 @@ void func_020e81bc(O *o)
     v.c = FX_Div(-sn, o->f104);
     v.d = FX_Div(cs, o->f104);
     {
-        Gl *g = data_021289dc;
+        Gl *g = gEfxCurrentInstance;
         s32 e5;
         if (g != 0) {
             e5 = g->b5;

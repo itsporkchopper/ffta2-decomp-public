@@ -30,7 +30,7 @@ typedef struct {
 } M;
 extern G data_02128068;
 extern void func_02037604(u8);
-extern BOOL func_020250f4(u32, s32);
+extern BOOL EfxPool_StartSequence(u32, s32);
 static inline N *find(u32 w)
 {
     N *n;
@@ -76,5 +76,5 @@ BOOL func_02024b28(M *m)
     }
     p->b21c = m->b6;
     p->b21d = m->b7;
-    return func_020250f4(m->h, m->b4);
+    return EfxPool_StartSequence(m->h, m->b4);
 }

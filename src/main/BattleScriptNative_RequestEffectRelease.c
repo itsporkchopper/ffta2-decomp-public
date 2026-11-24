@@ -1,0 +1,11 @@
+#include "types.h"
+extern void ScriptVm_ReadArguments(void *, const char *, ...);
+extern const char data_0211dd8c[];
+extern void Efx_RequestHandleRelease(s32);
+s32 BattleScriptNative_RequestEffectRelease(void *s)
+{
+    s32 a;
+    ScriptVm_ReadArguments(s, data_0211dd8c, &a);
+    Efx_RequestHandleRelease(a);
+    return 2;
+}

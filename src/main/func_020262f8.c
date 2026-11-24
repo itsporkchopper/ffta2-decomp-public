@@ -12,7 +12,7 @@ typedef struct {
 
 extern E data_02128030[4];
 extern s32 func_02025b48(u32, u32, u32);
-extern u32 func_02027b10(u32, u32);
+extern u32 Efx_StartHandleSequence(u32, u32);
 
 u32 func_020262f8(u32 a, u32 b)
 {
@@ -29,7 +29,7 @@ body:
         if (func_02025b48(0, e->w0, t) == 0) {
             return 0;
         }
-        return func_02027b10(e->w0, e->b7);
+        return Efx_StartHandleSequence(e->w0, e->b7);
     }
     i++;
 cond:

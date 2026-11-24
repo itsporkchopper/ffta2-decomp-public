@@ -27,10 +27,10 @@ typedef struct {
 
 extern u8 data_02127f28[];
 extern void MI_CpuFill8(void *, u32, u32);
-extern R *func_020278d8(void *);
-extern u32 func_0204a244(u32);
-extern void func_020304dc(u32, u32);
-extern void func_0204a254(u32);
+extern R *Efx_CreateResourceGroup(void *);
+extern u32 Efx_GetLoadBuffer(u32);
+extern void Efx_ParseResource(u32, u32);
+extern void Efx_ResetLoadRequest(u32);
 
 void func_02023938(E *e)
 {
@@ -41,13 +41,13 @@ void func_02023938(E *e)
     MI_CpuFill8(buf, 0, 0x24c);
     buf[0] = 3;
     *(u16 *)(buf + 4) = e->b;
-    r = func_020278d8(buf);
+    r = Efx_CreateResourceGroup(buf);
     if (r == 0) {
         return;
     }
     e->c = (u32)r;
-    func_020304dc(func_0204a244(e->e), e->f);
-    func_0204a254(e->e);
+    Efx_ParseResource(Efx_GetLoadBuffer(e->e), e->f);
+    Efx_ResetLoadRequest(e->e);
     i = 0;
     goto cond;
 body:

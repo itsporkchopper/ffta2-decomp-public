@@ -34,8 +34,8 @@ typedef struct {
 
 extern G data_02128068;
 extern D data_02127f28;
-extern s32 func_0204a204(u32);
-extern u32 func_02049ff4(u32);
+extern s32 Efx_PollLoadRequest(u32);
+extern u32 Efx_GetLoadSize(u32);
 extern s32 func_020836a4(void);
 extern s32 func_02023fac(N *);
 extern void func_02025448(N *);
@@ -59,8 +59,8 @@ body:
             }
             break;
         case 2:
-            if (func_0204a204(n->w0c) != 0) {
-                n->w10 = func_02049ff4(n->w0c);
+            if (Efx_PollLoadRequest(n->w0c) != 0) {
+                n->w10 = Efx_GetLoadSize(n->w0c);
                 if (n->w10 == 0xc60) {
                     n->b20 = 1;
                 }

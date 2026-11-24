@@ -13,7 +13,7 @@ extern struct {
     s32 n;
 } data_02127d0c;
 extern E data_02127efc;
-extern void func_020276fc(s32);
+extern void Efx_ReleaseInstance(s32);
 
 E *func_02021824(u32 unused)
 {
@@ -33,7 +33,7 @@ done:
     if (i != 32) {
         return &data_02127d0c.e[i];
     }
-    func_020276fc(data_02127d0c.e[0].b);
+    Efx_ReleaseInstance(data_02127d0c.e[0].b);
     j = 0;
     goto cond2;
 body2:

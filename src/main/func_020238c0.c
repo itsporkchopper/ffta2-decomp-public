@@ -12,9 +12,9 @@ typedef struct {
 } E;
 
 extern u8 data_02127f28[];
-extern u32 func_02049dac(u32, u32);
-extern u32 func_0204a004(void);
-extern void func_0204a03c(u32, u32, u32, u32);
+extern u32 Efx_GetResourceFileSize(u32, u32);
+extern u32 Efx_AcquireLoadRequest(void);
+extern void Efx_StartLoadRequest(u32, u32, u32, u32);
 
 s32 func_020238c0(E *e)
 {
@@ -22,9 +22,9 @@ s32 func_020238c0(E *e)
         e->st = 1;
         return 1;
     }
-    e->f = func_02049dac(2, (u16)e->b);
-    e->e = func_0204a004();
-    func_0204a03c(2, (u16)e->b, e->f, e->e);
+    e->f = Efx_GetResourceFileSize(2, (u16)e->b);
+    e->e = Efx_AcquireLoadRequest();
+    Efx_StartLoadRequest(2, (u16)e->b, e->f, e->e);
     e->st = 2;
     data_02127f28[0xe4] = 1;
     return 1;

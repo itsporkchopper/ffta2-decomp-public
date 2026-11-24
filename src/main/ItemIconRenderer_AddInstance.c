@@ -1,7 +1,7 @@
 #include "types.h"
-typedef struct { u8 pad[0x108]; void *list; } S;
+typedef struct { u8 pad[0x108]; void *instances; } S;
 extern void *List_Prepend(void *l);
-void ItemIconRenderer_AddInstance(S *s)
+void ItemIconRenderer_AddInstance(S *renderer)
 {
-    s->list = List_Prepend(s->list);
+    renderer->instances = List_Prepend(renderer->instances);
 }

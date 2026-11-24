@@ -13,7 +13,7 @@ extern G data_02127f14;
 extern s32 func_02023f40(void);
 extern void Task_Create(u32, void *, u32, u32);
 extern void func_02023e54(void);
-extern u32 func_020235d4(u32, u32);
+extern u32 EfxMap_StartSequence(u32, u32);
 
 u32 func_02023ec8(u32 cmd)
 {
@@ -28,7 +28,7 @@ u32 func_02023ec8(u32 cmd)
         if (cmd != 10) {
             data_02127f14.c = cmd;
         }
-        return func_020235d4(data_02127f14.b, cmd);
+        return EfxMap_StartSequence(data_02127f14.b, cmd);
     }
     return 0;
 }

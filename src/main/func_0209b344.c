@@ -18,9 +18,9 @@ extern s32 EventScript_MoveMapView(s32 a, s32 b, u32 c, u32 d);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern u32 func_02024888();
 extern s32 func_02027de8(u32 a);
-extern s32 func_02027cec(u32 a, u32 b);
+extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
 extern void func_020248b8(u32 a, void *b, u32 c);
-extern void func_020248f8(u32 a, u32 b);
+extern void EfxPool_StartSequenceThunk(u32 a, u32 b);
 extern void EventScript_SetUnitOpacityEnabled(u8 *h, u32 a, u32 b);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
@@ -96,12 +96,12 @@ void func_0209b344(S *s)
         if (func_02027de8(o->f40) != 2) return;
         L.c = Unit_GetProperty(o->f8, 2);
         func_020248b8(o->f40, &L.c, 1);
-        func_020248f8(o->f40, 2);
+        EfxPool_StartSequenceThunk(o->f40, 2);
         o->fd = 7;
         break;
     case 7:
         h = o->f8;
-        if (func_02027cec(o->f40, 2) != 0) return;
+        if (Efx_IsHandleSequenceActive(o->f40, 2) != 0) return;
         EventScript_SetUnitOpacityEnabled(h, 1, 0);
         o->fd = 10;
         break;

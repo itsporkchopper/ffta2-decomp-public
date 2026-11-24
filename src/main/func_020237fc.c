@@ -12,8 +12,8 @@ typedef struct {
 
 extern E data_02127f28[8];
 extern s32 func_02023b74(u32, E *);
-extern void func_020275a0(u32);
-extern void func_020276fc(u32);
+extern void Efx_ReleaseResourceGroup(u32);
+extern void Efx_ReleaseInstance(u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -31,9 +31,9 @@ body:
     }
     if (e->d == key) {
         if (func_02023b74(e->b, e) == 0) {
-            func_020275a0(e->c);
+            Efx_ReleaseResourceGroup(e->c);
         } else {
-            func_020276fc(e->d);
+            Efx_ReleaseInstance(e->d);
         }
         goto cond2;
     body2:

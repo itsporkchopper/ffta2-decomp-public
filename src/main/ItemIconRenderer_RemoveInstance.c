@@ -1,7 +1,7 @@
 #include "types.h"
-typedef struct { u8 pad[0x108]; void *list; } S;
+typedef struct { u8 pad[0x108]; void *instances; } S;
 extern void *List_Remove(void *l);
-void ItemIconRenderer_RemoveInstance(S *s)
+void ItemIconRenderer_RemoveInstance(S *renderer)
 {
-    s->list = List_Remove(s->list);
+    renderer->instances = List_Remove(renderer->instances);
 }

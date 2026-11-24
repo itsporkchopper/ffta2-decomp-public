@@ -3340,7 +3340,7 @@ src/main/func_02021824.c:
     complete
     .text       start:0x02021824 end:0x020218a4
 
-src/main/func_02021668.c:
+src/main/EfxCommon_CreateInstance.c:
     complete
     .text       start:0x02021668 end:0x020217f8
 
@@ -3372,7 +3372,7 @@ src/main/func_02022c08.c:
     complete
     .text       start:0x02022c08 end:0x02022ca0
 
-src/main/func_020218a4.c:
+src/main/EfxCommon_StartSequence.c:
     complete
     .text       start:0x020218a4 end:0x02021930
 
@@ -3380,7 +3380,7 @@ src/main/func_02021930.c:
     complete
     .text       start:0x02021930 end:0x020219fc
 
-src/main/func_020219fc.c:
+src/main/EfxCommon_ReleaseHandle.c:
     complete
     .text       start:0x020219fc end:0x02021a78
 
@@ -3552,7 +3552,7 @@ src/main/AudioStream_PlayFile.c:
     complete
     .text       start:0x02020b68 end:0x02020d9c
 
-src/main/func_020235d4.c:
+src/main/EfxMap_StartSequence.c:
     complete
     .text       start:0x020235d4 end:0x020236b4
 
@@ -3560,7 +3560,7 @@ src/main/func_02023424.c:
     complete
     .text       start:0x02023424 end:0x020235d4
 
-src/main/func_02024344.c:
+src/main/EfxPool_RequestRelease.c:
     complete
     .text       start:0x02024344 end:0x0202443c
 
@@ -3588,7 +3588,7 @@ src/main/func_02024904.c:
     complete
     .text       start:0x02024904 end:0x02024918
 
-src/main/func_020248f8.c:
+src/main/EfxPool_StartSequenceThunk.c:
     complete
     .text       start:0x020248f8 end:0x02024904
 
@@ -3648,7 +3648,7 @@ src/main/AudioStream_ThreadMain.c:
     complete
     .text       start:0x02020760 end:0x020207b4
 
-src/main/func_0202336c.c:
+src/main/EfxMap_RequestRelease.c:
     complete
     .text       start:0x0202336c end:0x02023424
 
@@ -3944,7 +3944,7 @@ src/main/func_02026138.c:
     complete
     .text       start:0x02026138 end:0x020261f4
 
-src/main/func_020275a0.c:
+src/main/Efx_ReleaseResourceGroup.c:
     complete
     .text       start:0x020275a0 end:0x02027668
 
@@ -3956,27 +3956,27 @@ src/main/func_020276b8.c:
     complete
     .text       start:0x020276b8 end:0x020276fc
 
-src/main/func_020276fc.c:
+src/main/Efx_ReleaseInstance.c:
     complete
     .text       start:0x020276fc end:0x02027768
 
-src/main/func_02027768.c:
+src/main/Efx_DestroyInstance.c:
     complete
     .text       start:0x02027768 end:0x020277c8
 
-src/main/func_0202782c.c:
+src/main/Efx_FindResourceGroup.c:
     complete
     .text       start:0x0202782c end:0x0202787c
 
-src/main/func_0202787c.c:
+src/main/Efx_FindInstance.c:
     complete
     .text       start:0x0202787c end:0x020278d8
 
-src/main/func_020278d8.c:
+src/main/Efx_CreateResourceGroup.c:
     complete
     .text       start:0x020278d8 end:0x020279c0
 
-src/main/func_020279c0.c:
+src/main/Efx_CreateInstance.c:
     complete
     .text       start:0x020279c0 end:0x02027a78
 
@@ -4064,7 +4064,7 @@ src/main/func_02027de8.c:
     complete
     .text       start:0x02027de8 end:0x02027e44
 
-src/main/func_02027e44.c:
+src/main/Efx_RequestHandleRelease.c:
     complete
     .text       start:0x02027e44 end:0x02027e84
 
@@ -4072,7 +4072,7 @@ src/main/func_02027ee4.c:
     complete
     .text       start:0x02027ee4 end:0x02027f10
 
-src/main/func_02027b10.c:
+src/main/Efx_StartHandleSequence.c:
     complete
     .text       start:0x02027b10 end:0x02027b58
 
@@ -4256,11 +4256,11 @@ src/main/func_02026ed0.c:
     complete
     .text       start:0x02026ed0 end:0x02026ee0
 
-src/main/func_02027b58.c:
+src/main/Efx_StartInstanceSequence.c:
     complete
     .text       start:0x02027b58 end:0x02027cec
 
-src/main/func_02027a78.c:
+src/main/Efx_CopyInstanceStateToContext.c:
     complete
     .text       start:0x02027a78 end:0x02027b10
 
@@ -4296,7 +4296,7 @@ src/main/func_0202ca30.c:
     complete
     .text       start:0x0202ca30 end:0x0202ced4
 
-src/main/func_02027cec.c:
+src/main/Efx_IsHandleSequenceActive.c:
     complete
     .text       start:0x02027cec end:0x02027de8
 
@@ -4488,11 +4488,11 @@ src/main/func_02027338.c:
     complete
     .text       start:0x02027338 end:0x0202754c
 
-src/main/func_020277c8.c:
+src/main/Efx_ReleaseInstancesByResourceGroup.c:
     complete
     .text       start:0x020277c8 end:0x0202782c
 
-src/main/func_020304dc.c:
+src/main/Efx_ParseResource.c:
     complete
     .text       start:0x020304dc end:0x02030adc
 
@@ -4656,7 +4656,7 @@ src/main/func_02038d18.c:
     complete
     .text       start:0x02038d18 end:0x02038d80
 
-src/main/func_02038d80.c:
+src/main/Efx_InitSequenceContexts.c:
     complete
     .text       start:0x02038d80 end:0x02038dc4
 
@@ -4664,11 +4664,11 @@ src/main/func_02038dc4.c:
     complete
     .text       start:0x02038dc4 end:0x02038dd0
 
-src/main/func_02038dd0.c:
+src/main/Efx_AttachSequenceResource.c:
     complete
     .text       start:0x02038dd0 end:0x02038e5c
 
-src/main/func_02038e5c.c:
+src/main/Efx_ClearSequenceContexts.c:
     complete
     .text       start:0x02038e5c end:0x02038eac
 
@@ -4700,7 +4700,7 @@ src/main/func_020373a4.c:
     complete
     .text       start:0x020373a4 end:0x02037498
 
-src/main/func_02039eac.c:
+src/main/EfxSequence_IsTagActive.c:
     complete
     .text       start:0x02039eac end:0x02039ef8
 
@@ -4708,7 +4708,7 @@ src/main/func_02037604.c:
     complete
     .text       start:0x02037604 end:0x0203761c
 
-src/main/func_02039dc8.c:
+src/main/EfxSequence_StartCommand.c:
     complete
     .text       start:0x02039dc8 end:0x02039eac
 
@@ -4788,7 +4788,7 @@ src/main/func_02039514.c:
     complete
     .text       start:0x02039514 end:0x02039574
 
-src/main/func_0203965c.c:
+src/main/EfxSequence_ClearCommands.c:
     complete
     .text       start:0x0203965c end:0x020396a4
 
@@ -4796,7 +4796,7 @@ src/main/ScriptBuiltin_ReadPadState.c:
     complete
     .text       start:0x0203b968 end:0x0203b9f0
 
-src/main/func_02039574.c:
+src/main/EfxSequence_Init.c:
     complete
     .text       start:0x02039574 end:0x0203965c
 
@@ -4876,7 +4876,7 @@ src/main/func_0203a1ec.c:
     complete
     .text       start:0x0203a1ec end:0x0203a21c
 
-src/main/func_0203a21c.c:
+src/main/EfxCommand_Init.c:
     complete
     .text       start:0x0203a21c end:0x0203a24c
 
@@ -4900,7 +4900,7 @@ src/main/func_0203c364.c:
     complete
     .text       start:0x0203c364 end:0x0203c3dc
 
-src/main/func_02039ce8.c:
+src/main/EfxSequence_StartUntaggedCommand.c:
     complete
     .text       start:0x02039ce8 end:0x02039dc8
 
@@ -6000,15 +6000,15 @@ src/main/Rand_NextU16.c:
     complete
     .text       start:0x02049d5c end:0x02049d74
 
-src/main/func_02049d74.c:
+src/main/EfxLoadRequest_Reset.c:
     complete
     .text       start:0x02049d74 end:0x02049dac
 
-src/main/func_02049ff4.c:
+src/main/Efx_GetLoadSize.c:
     complete
     .text       start:0x02049ff4 end:0x0204a004
 
-src/main/func_0204a244.c:
+src/main/Efx_GetLoadBuffer.c:
     complete
     .text       start:0x0204a244 end:0x0204a254
 
@@ -6028,23 +6028,23 @@ src/main/func_02048f74.c:
     complete
     .text       start:0x02048f74 end:0x02048fec
 
-src/main/func_0204a004.c:
+src/main/Efx_AcquireLoadRequest.c:
     complete
     .text       start:0x0204a004 end:0x0204a03c
 
-src/main/func_0204a204.c:
+src/main/Efx_PollLoadRequest.c:
     complete
     .text       start:0x0204a204 end:0x0204a244
 
-src/main/func_0204a254.c:
+src/main/Efx_ResetLoadRequest.c:
     complete
     .text       start:0x0204a254 end:0x0204a26c
 
-src/main/func_0204a26c.c:
+src/main/Efx_CancelLoadRequest.c:
     complete
     .text       start:0x0204a26c end:0x0204a2a0
 
-src/main/func_0204a2a0.c:
+src/main/Efx_IsLoadRequestFree.c:
     complete
     .text       start:0x0204a2a0 end:0x0204a2bc
 
@@ -6108,7 +6108,7 @@ src/main/func_02045bc4.c:
     complete
     .text       start:0x02045bc4 end:0x02045c24
 
-src/main/func_0204a2bc.c:
+src/main/Efx_ReadCommonResource.c:
     complete
     .text       start:0x0204a2bc end:0x0204a390
 
@@ -16842,7 +16842,7 @@ src/main/BattleScriptNative_MoveCameraToWorldPosition.c:
     complete
     .text       start:0x020d8778 end:0x020d886c
 
-src/main/func_020d88a0.c:
+src/main/BattleScriptNative_StartCurrentEffectSequence.c:
     complete
     .text       start:0x020d88a0 end:0x020d88d4
 
@@ -16898,11 +16898,11 @@ src/main/BattleScriptNative_GetDirectionFromDelta.c:
     complete
     .text       start:0x020d9274 end:0x020d92c0
 
-src/main/func_020d9348.c:
+src/main/BattleScriptNative_RequestEffectRelease.c:
     complete
     .text       start:0x020d9348 end:0x020d936c
 
-src/main/func_020d92c0.c:
+src/main/BattleScriptNative_StartCommonEffect.c:
     complete
     .text       start:0x020d92c0 end:0x020d9348
 
@@ -16962,7 +16962,7 @@ src/main/func_020d97c0.c:
     complete
     .text       start:0x020d97c0 end:0x020d980c
 
-src/main/func_020d980c.c:
+src/main/BattleScriptNative_RequestCurrentEffectRelease.c:
     complete
     .text       start:0x020d980c end:0x020d9824
 
@@ -17386,7 +17386,7 @@ src/main/func_020da014.c:
     complete
     .text       start:0x020da014 end:0x020da078
 
-src/main/func_020da078.c:
+src/main/BattleScriptNative_IsCurrentEffectSequenceActive.c:
     complete
     .text       start:0x020da078 end:0x020da0ac
 
@@ -17426,11 +17426,11 @@ src/main/func_020da280.c:
     complete
     .text       start:0x020da280 end:0x020da2f8
 
-src/main/func_020da2f8.c:
+src/main/BattleScriptNative_StartPooledEffectSequence.c:
     complete
     .text       start:0x020da2f8 end:0x020da354
 
-src/main/func_020da354.c:
+src/main/BattleScriptNative_WaitEffectSequence.c:
     complete
     .text       start:0x020da354 end:0x020da3d8
 
@@ -22326,7 +22326,7 @@ src/main/func_0204717c.c:
     complete
     .text       start:0x0204717c end:0x020473b0
 
-src/main/func_020250f4.c:
+src/main/EfxPool_StartSequence.c:
     complete
     .text       start:0x020250f4 end:0x02025178
 
@@ -22334,7 +22334,7 @@ src/main/func_0204b678.c:
     complete
     .text       start:0x0204b678 end:0x0204b738
 
-src/main/func_02038eac.c:
+src/main/Efx_SelectSequenceResource.c:
     complete
     .text       start:0x02038eac end:0x02038f6c
 
@@ -22346,7 +22346,7 @@ src/main/func_0204bf7c.c:
     complete
     .text       start:0x0204bf7c end:0x0204c0b0
 
-src/main/func_020396a4.c:
+src/main/EfxSequence_Restart.c:
     complete
     .text       start:0x020396a4 end:0x02039838
 
@@ -22774,7 +22774,7 @@ src/main/func_0204ca68.c:
     complete
     .text       start:0x0204ca68 end:0x0204cad4
 
-src/main/func_0204a03c.c:
+src/main/Efx_StartLoadRequest.c:
     complete
     .text       start:0x0204a03c end:0x0204a204
 
@@ -23574,7 +23574,7 @@ src/main/func_0210b2c0.c:
     complete
     .text       start:0x0210b2c0 end:0x0210b5a8
 
-src/main/func_02049dac.c:
+src/main/Efx_GetResourceFileSize.c:
     complete
     .text       start:0x02049dac end:0x02049ff4
 

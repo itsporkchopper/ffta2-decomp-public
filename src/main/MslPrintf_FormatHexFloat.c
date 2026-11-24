@@ -35,12 +35,12 @@ typedef struct { char b[4]; } B4;
 extern const char data_0211bcec[6];
 extern const char data_0211bcf4[5];
 extern const char data_0211bcfc[5];
-extern const char data_0211bd04[4];
-extern const char data_0211bd08[4];
+extern const char gMslPrintfUppercaseInfinity[4];
+extern const char gMslPrintfLowercaseInfinity[4];
 extern const char data_0211bd0c[5];
 extern const char data_0211bd14[5];
-extern const char data_0211bd1c[4];
-extern const char data_0211bd20[4];
+extern const char gMslPrintfUppercaseNaN[4];
+extern const char gMslPrintfLowercaseNaN[4];
 
 extern void __num2dec(Form *form, double x, Dec *dec);
 extern double fabs(double x);
@@ -96,7 +96,7 @@ char *MslPrintf_FormatHexFloat(double x, char *buff, Fmt f)
             if (conv == 'A') { sB5 = (const B5 *)data_0211bcf4; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bcfc; *(B5 *)p = *sB5; }
         } else {
             p = bf - 4;
-            if (conv == 'A') { sB4 = (const B4 *)data_0211bd04; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd08; *(B4 *)p = *sB4; }
+            if (conv == 'A') { sB4 = (const B4 *)gMslPrintfUppercaseInfinity; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)gMslPrintfLowercaseInfinity; *(B4 *)p = *sB4; }
         }
         return p;
     }
@@ -106,7 +106,7 @@ char *MslPrintf_FormatHexFloat(double x, char *buff, Fmt f)
             if (conv == 'A') { sB5 = (const B5 *)data_0211bd0c; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bd14; *(B5 *)p = *sB5; }
         } else {
             p = bf - 4;
-            if (conv == 'A') { sB4 = (const B4 *)data_0211bd1c; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)data_0211bd20; *(B4 *)p = *sB4; }
+            if (conv == 'A') { sB4 = (const B4 *)gMslPrintfUppercaseNaN; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)gMslPrintfLowercaseNaN; *(B4 *)p = *sB4; }
         }
         return p;
     }

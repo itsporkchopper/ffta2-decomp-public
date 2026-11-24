@@ -10,7 +10,7 @@ typedef struct {
     u32 pad228 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1;
 } G;
 typedef struct { s16 a, b; } SP;
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 extern SP data_02115774;
 extern SP data_02116774;
 extern s16 data_02117674[];
@@ -97,8 +97,8 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             u32 p = self->f0f7, q;
             s16 vx, vy, vz;
             if (p == 0 && self->f0f8 == 0) {
-                p = data_021289dc->f21c;
-                q = data_021289dc->f21d;
+                p = gEfxCurrentInstance->f21c;
+                q = gEfxCurrentInstance->f21d;
             } else {
                 q = self->f0f8;
             }
@@ -170,9 +170,9 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
                 s16 x = vv[0];
                 vv[0] = x - q1;
                 vv[1] = vv[1] - q0;
-                if (data_021289dc->b3 || data_021289dc->b4) {
+                if (gEfxCurrentInstance->b3 || gEfxCurrentInstance->b4) {
                     s16 s30, s2e, s2c, s2a, s28, s26;
-                    Map_ProjectWorldPosition(&s30, &s2e, &s2c, data_021289dc->s21e, data_021289dc->s220, data_021289dc->s222);
+                    Map_ProjectWorldPosition(&s30, &s2e, &s2c, gEfxCurrentInstance->s21e, gEfxCurrentInstance->s220, gEfxCurrentInstance->s222);
                     Map_ProjectWorldPosition(&s2a, &s28, &s26, 0, 0, 0);
                     s30 -= s2a;
                     s2e -= s28;
@@ -189,18 +189,18 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         *out = *m;
         if (a->type == 1) {
             u32 t = 0;
-            G *g = data_021289dc;
+            G *g = gEfxCurrentInstance;
             u32 b1 = g->b1;
             if (b1 == 0 && g->b2 == 0) {
                 MTX_Identity44_(&mc);
-            } else if (b1 != 0 && data_021289dc->b2 == 0) {
+            } else if (b1 != 0 && gEfxCurrentInstance->b2 == 0) {
                 if (self->p->a7 == 1) {
                     MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
                 } else {
                     { volatile SP *p = &data_02115774; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
                     t = (u16)(self->p->a9 * 0xffff / 360);
                 }
-            } else if (b1 != 0 && data_021289dc->b2 != 0) {
+            } else if (b1 != 0 && gEfxCurrentInstance->b2 != 0) {
                 if (self->p->a7 == 1) {
                     MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
                     { volatile s16 *p = data_02117674; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&m4, v0, v1); }
@@ -262,7 +262,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         }
         i++;
     L3c:
-        if ((u32)i < data_021289dc->f1ef) goto L3b;
+        if ((u32)i < gEfxCurrentInstance->f1ef) goto L3b;
         sx = minx + (maxx - minx) / 2;
         sy = miny + (maxy - miny) / 2;
         sz = maxz;

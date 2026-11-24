@@ -39,8 +39,8 @@ extern s32 func_02024888(void);
 extern s32 func_020496fc(s32 x);
 extern s32 Unit_GetProperty(void *p, s32 k);
 extern void func_020248b8(s32 a, void *b, s32 c);
-extern void func_020248f8(s32 a, s32 b);
-extern s32 func_02027cec(s32 a, s32 b);
+extern void EfxPool_StartSequenceThunk(s32 a, s32 b);
+extern s32 Efx_IsHandleSequenceActive(s32 a, s32 b);
 extern s32 UnitActor_GetDirection(u8 *b);
 
 s32 func_0205f450(u8 *a, u8 *b)
@@ -425,18 +425,18 @@ top:
                 U8(0x93) = 0x32;
                 break;
             }
-            func_020248f8(S32(0x8c), 1);
+            EfxPool_StartSequenceThunk(S32(0x8c), 1);
             U8(0x87) = U8(0x87) + 1;
         } else if (U8(0x87) == 2) {
             if (U8(0x93) != 0) {
                 U8(0x93) = U8(0x93) - 1;
                 break;
             }
-            func_020248f8(S32(0x8c), 1);
+            EfxPool_StartSequenceThunk(S32(0x8c), 1);
             U8(0x87) = U8(0x87) + 1;
         } else {
             if (U8(0x91) == 0) {
-                if (func_02027cec(S32(0x8c), 1) != 0) break;
+                if (Efx_IsHandleSequenceActive(S32(0x8c), 1) != 0) break;
                 U8(0x91) = 1;
                 U8(0x93) = 0;
             }
@@ -454,9 +454,9 @@ top:
                 break;
             }
             U8(0x87) = U8(0x87) + 1;
-            func_020248f8(S32(0x8c), 2);
+            EfxPool_StartSequenceThunk(S32(0x8c), 2);
         } else {
-            if (func_02027cec(S32(0x8c), 2) != 0) break;
+            if (Efx_IsHandleSequenceActive(S32(0x8c), 2) != 0) break;
             func_0208328c(0);
             U8(0x87) = 0xff;
         }

@@ -21,9 +21,9 @@ extern struct {
     u8 pad[0x290];
     u8 b290;
 } data_02128068;
-extern u32 func_02049dac(u32, u32);
-extern u32 func_0204a004(void);
-extern s32 func_0204a03c(u32, u32, u32, u32);
+extern u32 Efx_GetResourceFileSize(u32, u32);
+extern u32 Efx_AcquireLoadRequest(void);
+extern s32 Efx_StartLoadRequest(u32, u32, u32, u32);
 
 u32 func_02025448(N *n)
 {
@@ -31,9 +31,9 @@ u32 func_02025448(N *n)
         n->b16 = 1;
         return 1;
     }
-    n->w10 = func_02049dac(n->w24, n->h14);
-    n->wc = func_0204a004();
-    if (func_0204a03c(n->w24, n->h14, n->w10, n->wc) == 0) {
+    n->w10 = Efx_GetResourceFileSize(n->w24, n->h14);
+    n->wc = Efx_AcquireLoadRequest();
+    if (Efx_StartLoadRequest(n->w24, n->h14, n->w10, n->wc) == 0) {
         n->b20 = 1;
     }
     n->b16 = 2;

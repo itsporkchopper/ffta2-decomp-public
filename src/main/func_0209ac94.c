@@ -13,10 +13,10 @@ extern u32 EventScript_QueueUnitAnimation(u8 *h, u32 a, u32 b, u32 c, u32 d, u32
 extern u32 EventScript_QueueUnitTurn(u8 *h, u32 a);
 extern u32 func_02024888();
 extern s32 func_02027de8(u32 a);
-extern s32 func_02027cec(u32 a, u32 b);
+extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
 extern void func_020248b8(u32 a, void *b, u32 c);
-extern void func_020248f8(u32 a, u32 b);
+extern void EfxPool_StartSequenceThunk(u32 a, u32 b);
 extern void EventScript_SetUnitOpacityEnabled(u8 *h, u32 a, u32 b);
 extern void *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
@@ -72,13 +72,13 @@ void func_0209ac94(S *s)
         if (func_02027de8(o->f1c) != 2) return;
         L.c = Unit_GetProperty(o->f8, 2);
         func_020248b8(o->f1c, &L.c, 1);
-        func_020248f8(o->f1c, 3);
+        EfxPool_StartSequenceThunk(o->f1c, 3);
         o->fd = 3;
         break;
     }
     case 3: {
         h = o->f8;
-        if (func_02027cec(o->f1c, 3) != 0) return;
+        if (Efx_IsHandleSequenceActive(o->f1c, 3) != 0) return;
         EventScript_SetUnitOpacityEnabled(h, 0, 0);
         o->fd = 9;
         break;

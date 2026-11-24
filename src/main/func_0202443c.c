@@ -104,7 +104,7 @@ extern G data_02128068;
 extern void func_020f9778(void);
 extern void func_020f9b68(Req *);
 extern void MI_CpuFill8(void *, u32, u32);
-extern P *func_020279c0(Q *);
+extern P *Efx_CreateInstance(Q *);
 extern void MI_CpuCopy8(u32, void *, u32);
 extern void func_02026ec0(u32);
 
@@ -145,7 +145,7 @@ u32 func_0202443c(Req *r)
     q.a = 1;
     q.b = 1;
     q.h = r->h;
-    p = func_020279c0(&q);
+    p = Efx_CreateInstance(&q);
     if (p != 0) {
     n->w8 = p;
     n->lo16 = 6;

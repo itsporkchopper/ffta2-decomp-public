@@ -5,9 +5,9 @@ typedef struct Ops {
     s32 (*conv)(void *, u32);
 } Ops;
 
-extern struct { u32 a; u32 b; Ops *ops; } data_0211bbe4;
+extern struct { u32 a; u32 b; Ops *ops; } gMslCurrentLocale;
 
 s32 wctomb(void *buf, u32 ch)
 {
-    return data_0211bbe4.ops->conv(buf, ch);
+    return gMslCurrentLocale.ops->conv(buf, ch);
 }

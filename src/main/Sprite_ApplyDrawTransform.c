@@ -6,33 +6,33 @@ extern s32 G3X_GetClipMtx(void *p);
 extern void MTX_Copy44To43_(void *p, s32 q);
 extern void func_0203c118(void);
 extern void G3_LoadMtx44(void);
-void Sprite_ApplyDrawTransform(s32 p, s32 b, s32 c, s32 d, s32 e, s32 f, u32 flags, u16 ang)
+void Sprite_ApplyDrawTransform(s32 transformOut, s32 screenX, s32 screenY, s32 drawZ, s32 scaleX, s32 scaleY, u32 flags, u16 rotation)
 {
-    u32 buf[16];
-    u16 t = ang;
-    s32 i;
-    s32 j;
-    if (p != 0) {
+    u32 clipMatrix[16];
+    u16 adjustedRotation = rotation;
+    s32 tableIndex;
+    s32 cosineFx32;
+    if (transformOut != 0) {
         *(vu32 *)0x4000440 = 0;
         *(vu32 *)0x4000454 = 0;
         *(vu32 *)0x4000440 = 2;
         *(vu32 *)0x4000444 = 0;
         *(vu32 *)0x4000454 = 0;
     }
-    if (flags & 2) t = 0x10000 - ang;
-    if (flags & 4) t = 0x10000 - t;
-    i = (t >> 4) * 2;
-    *(vu32 *)0x4000470 = b;
-    *(vu32 *)0x4000470 = c;
+    if (flags & 2) adjustedRotation = 0x10000 - rotation;
+    if (flags & 4) adjustedRotation = 0x10000 - adjustedRotation;
+    tableIndex = (adjustedRotation >> 4) * 2;
+    *(vu32 *)0x4000470 = screenX;
+    *(vu32 *)0x4000470 = screenY;
     *(vu32 *)0x4000470 = 0;
-    j = data_02114774[i + 1];
-    G3_RotZ(data_02114774[i], j, 0);
-    *(vu32 *)0x400046c = e;
-    *(vu32 *)0x400046c = f;
+    cosineFx32 = data_02114774[tableIndex + 1];
+    G3_RotZ(data_02114774[tableIndex], cosineFx32, 0);
+    *(vu32 *)0x400046c = scaleX;
+    *(vu32 *)0x400046c = scaleY;
     *(vu32 *)0x400046c = 0x80000;
-    if (p == 0) return;
-    while (G3X_GetClipMtx(buf) != 0) {}
-    MTX_Copy44To43_(buf, p);
+    if (transformOut == 0) return;
+    while (G3X_GetClipMtx(clipMatrix) != 0) {}
+    MTX_Copy44To43_(clipMatrix, transformOut);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
     func_0203c118();

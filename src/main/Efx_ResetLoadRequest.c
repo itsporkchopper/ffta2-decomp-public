@@ -1,0 +1,8 @@
+#include "types.h"
+typedef struct { u32 a, b, c, d; } E;
+extern E data_021298dc[];
+extern void EfxLoadRequest_Reset(E *e);
+void Efx_ResetLoadRequest(u32 i)
+{
+    EfxLoadRequest_Reset(&data_021298dc[i]);
+}

@@ -41,7 +41,7 @@ extern s32 func_0201e4f8(void);
 extern void func_0210dd04(A *a, u32 b);
 extern s32 func_02112988(void);
 extern s32 func_ov010_02134954(A *a, u32 b, u32 c, s32 d);
-extern void func_02027e44(s32);
+extern void Efx_RequestHandleRelease(s32);
 extern void SndPlayer_FadeVolume(void *, u32, u32);
 extern void SndPlayer_Start(void *, u32);
 extern void UiObj_SetVisible(void *, u32);
@@ -121,16 +121,16 @@ s32 Title_Main(A *a)
             func_0210dd04(a, r == 0x400 ? 0x90a7 : 0x90ab);
         }
         if (func_02112988() != 0) {
-            func_02027e44(func_ov010_02134954(a, 2, 1, 0));
+            Efx_RequestHandleRelease(func_ov010_02134954(a, 2, 1, 0));
             a->cb(8);
-            func_02027e44(func_ov010_02134954(a, 4, 1, 0));
+            Efx_RequestHandleRelease(func_ov010_02134954(a, 4, 1, 0));
             a->cb(8);
             func_021129a4();
         }
         gTitle->w140 = 0;
         SndPlayer_FadeVolume(gTitle->w10c, 1, 0x64);
         SndPlayer_Start(gTitle->w10c, 0);
-        func_02027e44(func_ov010_02134954(a, 3, 1, 0));
+        Efx_RequestHandleRelease(func_ov010_02134954(a, 3, 1, 0));
         gTitle->w104 = 0;
         gTitle->w108 = 0;
         UiObj_SetVisible(gTitle->w1c, 1);
@@ -419,7 +419,7 @@ fin:
             if (func_0208a5bc() != 0) break;
             a->cb(one);
         }
-        func_02027e44(handle);
+        Efx_RequestHandleRelease(handle);
         SndPlayer_Stop(gTitle->w10c);
         UiObj_SetVisible(gTitle->w1c, 0);
         UiObj_SetVisible(gTitle->w20, 0);

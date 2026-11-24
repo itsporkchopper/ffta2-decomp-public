@@ -70,10 +70,10 @@ extern u8 data_0211bf78[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
-extern s32 func_020304dc(u32, u32);
-extern u32 func_020278d8(void *);
-extern u32 func_0204a244(u32);
-extern void func_0204a254(u32);
+extern s32 Efx_ParseResource(u32, u32);
+extern u32 Efx_CreateResourceGroup(void *);
+extern u32 Efx_GetLoadBuffer(u32);
+extern void Efx_ResetLoadRequest(u32);
 extern s32 strstr(u8 *, u8 *);
 extern void strcat(u8 *, u8 *);
 extern void func_020280a0(u32 *, u8 *, u32);
@@ -96,16 +96,16 @@ void func_020254d4(N *n)
     MI_CpuFill8(&q, 0, 0x24c);
     q.b0 = 1;
     q.h4 = n->h14;
-    n->w4 = func_020278d8(&q);
-    if (func_020304dc(func_0204a244(n->wc), n->w10) == 0) {
-        func_0204a254(n->wc);
+    n->w4 = Efx_CreateResourceGroup(&q);
+    if (Efx_ParseResource(Efx_GetLoadBuffer(n->wc), n->w10) == 0) {
+        Efx_ResetLoadRequest(n->wc);
         if (n->w24 == 5) {
             Mem_ResetAllocMode();
         }
         n->b16 = 4;
         return;
     }
-    func_0204a254(n->wc);
+    Efx_ResetLoadRequest(n->wc);
     i = 0;
     n->b16 = 8;
     u = data_02128f34->e[n->b20];

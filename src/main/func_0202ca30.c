@@ -28,7 +28,7 @@ typedef struct {
 } Q;
 
 typedef struct { u8 pad[0x1f2]; u16 f1f2_a : 11; u16 f1f2_f : 1; } G;
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 
 typedef struct {
     M64 b4;
@@ -52,8 +52,8 @@ void func_0202ca30(u8 *o, s32 a)
     Curve_EvaluateVector(&w.vc4, (u8 *)q + 0xa4, s);
     Curve_EvaluateVector(&w.v94, (u8 *)q + 0x27c, s);
     Curve_EvaluateVector(&w.vd4, (u8 *)q + 0x2b0, s);
-    if (data_021289dc->f1f2_f) {
-        Vec3_AddTo(&w.vc4, (u8 *)data_021289dc + 0x1a4);
+    if (gEfxCurrentInstance->f1f2_f) {
+        Vec3_AddTo(&w.vc4, (u8 *)gEfxCurrentInstance + 0x1a4);
     }
     Curve_EvaluateVector(&w.va4, (u8 *)q + 0x2e4, s);
     r5 = Curve_EvaluateChannel((u8 *)q + 0x60, s);

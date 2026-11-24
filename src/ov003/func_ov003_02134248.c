@@ -20,7 +20,7 @@ extern G *gWorldMap;
 extern void UiObj_RequestDestroy(void *);
 extern void Mem_Free(void *);
 extern void UiTexture_Release(void *);
-extern void func_02027e44(u32);
+extern void Efx_RequestHandleRelease(u32);
 extern void func_ov003_02133760(s32);
 extern void func_ov003_02138ea8(void);
 
@@ -55,7 +55,7 @@ void func_ov003_02134248(void)
     goto cond;
 body:
     if (gWorldMap->tab[i] != 0) {
-        func_02027e44(gWorldMap->tab[i]->f10);
+        Efx_RequestHandleRelease(gWorldMap->tab[i]->f10);
         *(u16 *)gWorldMap->tab[i] = z;
         gWorldMap->tab[i] = (void *)z;
     }

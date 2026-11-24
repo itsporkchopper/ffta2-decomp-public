@@ -1,18 +1,18 @@
 #include "types.h"
-typedef struct { u8 pad[8]; s32 used; s32 id; u8 pad2[0x2c]; } E;
-typedef struct { u8 pad[0xe8]; void *list; s32 cnt; } O;
+typedef struct { u8 pad[8]; s32 referenceCount; s32 key; u8 pad2[0x2c]; } E;
+typedef struct { u8 pad[0xe8]; void *instances; s32 keyCounter; } O;
 extern E *DropItemRenderer_FindFreeInstance(O *o);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void *List_Prepend(void *list, void *e);
-E *DropItemRenderer_CreateInstance(O *o)
+E *DropItemRenderer_CreateInstance(O *renderer)
 {
-    E *e = DropItemRenderer_FindFreeInstance(o);
-    if (e != 0) {
-        MI_CpuFill8(e, 0, 0x38);
-        o->cnt++;
-        e->id = o->cnt;
-        e->used++;
-        o->list = List_Prepend(o->list, e);
+    E *instance = DropItemRenderer_FindFreeInstance(renderer);
+    if (instance != 0) {
+        MI_CpuFill8(instance, 0, 0x38);
+        renderer->keyCounter++;
+        instance->key = renderer->keyCounter;
+        instance->referenceCount++;
+        renderer->instances = List_Prepend(renderer->instances, instance);
     }
-    return e;
+    return instance;
 }

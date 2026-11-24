@@ -22,7 +22,7 @@ typedef struct {
     u16 f : 1;
 } G;
 
-extern G *data_021289dc;
+extern G *gEfxCurrentInstance;
 
 extern V16 Curve_EvaluateVector(void *, u32);
 extern s32 Curve_EvaluateChannel(void *, s32);
@@ -63,8 +63,8 @@ void func_0202d574(u8 *o, s32 t)
     w0 = Curve_EvaluateChannel((u8 *)r + 0x27c, q);
     w1 = func_ov000_01ffed38((u8 *)r + 0x28c, q);
     vb = Curve_EvaluateVector((u8 *)r + 0x29c, q);
-    if (data_021289dc->f) {
-        Vec3_AddTo(&va, (u8 *)data_021289dc + 0x1a4);
+    if (gEfxCurrentInstance->f) {
+        Vec3_AddTo(&va, (u8 *)gEfxCurrentInstance + 0x1a4);
     }
     vc = Curve_EvaluateVector((u8 *)r + 0x2d0, q);
     w4 = Curve_EvaluateChannel((u8 *)r + 0x60, q);
