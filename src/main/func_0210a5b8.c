@@ -19,10 +19,10 @@ typedef struct {
 extern G data_02132410;
 
 extern u8 data_02132440[];
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 void func_0210a5b8(void)
 {
     data_02132410.f24 = 1;
-    func_02009594(data_02132440, 0, 0x19c);
+    MI_CpuFill8(data_02132440, 0, 0x19c);
 }

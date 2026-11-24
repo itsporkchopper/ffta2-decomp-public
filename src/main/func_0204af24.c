@@ -19,7 +19,7 @@ extern u8 func_0204aa4c(s32 v);
 extern u8 func_0204aa58(s32 a, s32 b);
 extern s32 func_020859ac(s32 h, s32 i);
 extern s32 func_02085960(s32 h);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u8 *func_020fa2ac(void *p, s32 n);
 
 #pragma opt_strength_reduction off
@@ -72,7 +72,7 @@ b01:
                 out[j] = func_0204a9a8(r);
                 j++;
             } else {
-                func_02009594(&sub, 0, 0x18);
+                MI_CpuFill8(&sub, 0, 0x18);
                 sub.type = 6;
                 j += func_0204af24(out + j, &sub) - 1;
             }

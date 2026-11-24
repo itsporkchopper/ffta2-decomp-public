@@ -24,9 +24,9 @@ typedef struct Hd {
     u8 b6, b7;
 } Hd;
 
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern u8 data_ov003_0213ee5c[];
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void *func_020a4120(void *, void *, void *, s32);
 extern u32 func_020a3828(void *, void *, s32);
 extern s32 func_020a3ef4(void);
@@ -46,7 +46,7 @@ void func_ov003_02137538(s32 idx, Self *self)
     u32 r;
     s8 *src;
 
-    g = data_ov003_0213f0a0;
+    g = gWorldMap;
     e = (Ent *)(g->fe0 + idx * 0x810);
     s.h0 = 0;
     s.h2 = 0x20;
@@ -55,7 +55,7 @@ void func_ov003_02137538(s32 idx, Self *self)
     src = e->data;
     s.b7 = 1;
     off = e->f8;
-    func_02009594(g->f8370, 0, 0x600);
+    MI_CpuFill8(g->f8370, 0, 0x600);
     i = 0;
     goto c1;
 b1:
@@ -63,31 +63,31 @@ b1:
     goto c2;
 b2:
     k = j + i * 0x20;
-    data_ov003_0213f0a0->f8370[k] = src[k];
+    gWorldMap->f8370[k] = src[k];
     j++;
 c2:
     if (j < 0x20) goto b2;
     i++;
 c1:
     if (i < s.h4) goto b1;
-    if (data_ov003_0213f0a0->f836c == 0) {
-        h = func_020a4120(&s, data_ov003_0213f0a0->f8370, data_ov003_0213ee5c, 3);
+    if (gWorldMap->f836c == 0) {
+        h = func_020a4120(&s, gWorldMap->f8370, data_ov003_0213ee5c, 3);
         r = func_020a3828(h, src + off, 0x200) & 0xff;
         one = 1;
         for (;;) {
             if (func_020a3ef4() != 0) break;
             self->wait(one);
         }
-        data_ov003_0213f0a0->f836c = h;
-        data_ov003_0213f0a0->b8374 = r;
+        gWorldMap->f836c = h;
+        gWorldMap->b8374 = r;
         return;
     }
-    func_020a362c(data_ov003_0213f0a0->f836c, data_ov003_0213f0a0->f8370);
-    func_020a36ac(data_ov003_0213f0a0->f836c, src + off, 0x200, data_ov003_0213f0a0->b8374);
+    func_020a362c(gWorldMap->f836c, gWorldMap->f8370);
+    func_020a36ac(gWorldMap->f836c, src + off, 0x200, gWorldMap->b8374);
     one = 1;
     j = 0;
     for (;;) {
-        if (func_020a34f8(data_ov003_0213f0a0->f836c, j) != 0) break;
+        if (func_020a34f8(gWorldMap->f836c, j) != 0) break;
         self->wait(one);
     }
 }

@@ -6,14 +6,14 @@ extern G data_ov013_021381e0;
 extern s32 data_ov013_02138208;
 extern s32 data_ov013_02138204;
 
-extern s32 func_ov013_02135668(void);
+extern s32 WH_GetSystemState(void);
 extern void func_ov013_02132fdc(s32 a);
 extern s32 func_ov013_021358c0(void);
 extern void func_ov013_02135af4(s32 a, s32 b, s32 c);
 
 void func_ov013_02133f30(void)
 {
-    s32 r = func_ov013_02135668();
+    s32 r = WH_GetSystemState();
     s32 t = data_ov013_021381e0.f1c;
     data_ov013_02138208 = r;
     data_ov013_02138204 = t;

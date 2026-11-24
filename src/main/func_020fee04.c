@@ -13,7 +13,7 @@ extern S *func_020fc424(S *a);
 extern void func_020b2658(S *a);
 extern u32 func_0201ead8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 
 static inline s32 done(S *p)
 {
@@ -73,7 +73,7 @@ void func_020fee04(S *o)
         if (i < nn) return;
         r6 = func_0201ead8();
         r4 = func_020ca450();
-        if (func_020ca3f8(&sa, &sb) != 0) {
+        if (Touch_GetPos(&sa, &sb) != 0) {
             if (r4 & 2) r6 = 3;
         }
         if ((r6 & 3) == 0) return;

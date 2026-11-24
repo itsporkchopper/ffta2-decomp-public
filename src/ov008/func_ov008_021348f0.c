@@ -6,7 +6,7 @@ extern void func_020b25c8(u32 a);
 extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
 extern void func_ov008_021348c4(void);
 extern void func_020e0b90(u32 a);
-extern void func_020b27f8(u32 a, u32 b);
+extern void Stub_ReturnZero(u32 a, u32 b);
 
 typedef struct { u16 v[8]; } T16;
 
@@ -27,7 +27,7 @@ u32 func_ov008_021348f0(u32 a, u32 *b)
         func_020e0b90(0x4b);
         break;
     default:
-        func_020b27f8(a, 0);
+        Stub_ReturnZero(a, 0);
         return;
     }
     return 0;

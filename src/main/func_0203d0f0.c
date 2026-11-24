@@ -37,7 +37,7 @@ extern void *func_020415a0(void *l, void *n);
 extern void *func_020415d8(void *l, void *n);
 extern void *func_020415ec(void *l, void *n);
 extern N *func_02041624(void *l, u32 k);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020097d8(void *d, void *s);
 extern void func_0203cac4(void *p);
 extern BOOL func_0203cbb4(void *c, u32 a, u32 b, s32 j, s32 i);
@@ -188,7 +188,7 @@ b5:
                             again = (s32)func_02041624(t->f18, XE->b7);
                             if (AN == 0) {
                                 again = (s32)c->f3de0(0x18);
-                                func_02009594(AN, 0, 0x18);
+                                MI_CpuFill8(AN, 0, 0x18);
                                 AN->fc = XE->b7;
                                 t->f18 = func_020415a0(t->f18, AN);
                             }

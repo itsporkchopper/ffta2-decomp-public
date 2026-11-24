@@ -22,7 +22,7 @@ typedef struct {
 } G;
 
 extern G data_02128068;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020276b8(u32);
 
 #pragma opt_strength_reduction off
@@ -34,7 +34,7 @@ void func_02024118(void)
     goto cond;
 body:
     e = &data_02128068.t[i];
-    func_02009594(e, 0, 0x28);
+    MI_CpuFill8(e, 0, 0x28);
     e->f = 1;
     e->idx = i;
     if (i == 0) {

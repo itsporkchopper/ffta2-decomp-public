@@ -6,7 +6,7 @@ extern u32 func_020b4e18(u32 a, u32 b);
 extern s32 func_02048da8(u32);
 extern s32 func_02063d78(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h);
 extern s32 func_020636dc(u32 a, u32 b, u32 c, u32 d, s32 e, s32 f, u32 g, void *h, void *i);
-extern void func_02009650(u32 a, void *b, u32 n);
+extern void MI_CpuCopy8(u32 a, void *b, u32 n);
 extern u32 func_020b8664(u32 a, u32 b);
 typedef struct { u8 p[0x10]; u32 b[3]; u8 pad[0x10]; } E;
 typedef struct { u8 p0[0x10]; u32 f10; u32 pad; u32 f18; u32 f1c; u32 f20; u16 f24; } S;
@@ -37,7 +37,7 @@ void func_020c63ec(u32 *a, S *s, s32 c, E *d, s32 n)
     if (func_02048da8(t) != 0) {
         if (func_02063d78(a[0], s->f10, 0xff, 0xff, -1, -1, s->f24, &v) == 0) return;
     } else {
-        func_02009650(func_020b4e18(s->f10, 0x27), buf, 0xc);
+        MI_CpuCopy8(func_020b4e18(s->f10, 0x27), buf, 0xc);
         i = 0;
         goto c0;
     b0:

@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
 extern u32 func_020850f8(u32 a, s32 b, s32 c);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020b5980(u32 a, s32 b);
 extern u32 func_020b7504(s32 a, u8 *b, u32 c, void *w);
 extern u32 func_020b6b4c(s32 a, u8 *b, u32 c, void *w);
@@ -78,7 +78,7 @@ s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
     r5 = self->h7da;
     a->f0 = n;
     flag = n;
-    func_02009594(&w, 0, 4);
+    MI_CpuFill8(&w, 0, 4);
     w.f24 = 1;
     w.f25 = 0;
     w.b1 = 3;

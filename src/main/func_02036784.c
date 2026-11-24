@@ -16,7 +16,7 @@ typedef struct {
 } K;
 
 extern G *data_02128f1c;
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern N *func_02036af4(K *);
 extern u32 func_02036be4(N *, u32);
 extern N *func_02030214(u32, u32);
@@ -41,7 +41,7 @@ u32 func_02036784(u32 a0)
     N *n;
     K k;
 
-    func_02009650((void *)a, &k, 4);
+    MI_CpuCopy8((void *)a, &k, 4);
     a += 4;
     n = func_02036af4(&k);
     if (n != 0) {

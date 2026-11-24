@@ -29,7 +29,7 @@ extern s32 func_02065ec4(s32 a);
 extern s32 func_020d0bf8(s32 a);
 extern s32 func_020967dc(s32 a);
 extern s32 func_0209698c(s32 a, u8 *b, u8 *c);
-extern s32 func_02011d18(s32 a);
+extern s32 abs(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 data_02119bd4[];
 extern u8 data_02119bd6[][16];
@@ -89,8 +89,8 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         z1:
             return 0;
         }
-        if (dx != 0) dx = _s32_div_f(dx, func_02011d18(dx));
-        if (dy != 0) dy = _s32_div_f(dy, func_02011d18(dy));
+        if (dx != 0) dx = _s32_div_f(dx, abs(dx));
+        if (dy != 0) dy = _s32_div_f(dy, abs(dy));
         return func_02044b74(out, ptr, a5, a6, (s8)(u8)dx, (s8)(u8)dy, 0xff, s->b0e << 4);
     case 2:
         if (m == 0) {
@@ -98,8 +98,8 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         }
         dx = a7 - a5;
         dy = a8 - a6;
-        if (dx != 0) dx = _s32_div_f(dx, func_02011d18(dx));
-        if (dy != 0) dy = _s32_div_f(dy, func_02011d18(dy));
+        if (dx != 0) dx = _s32_div_f(dx, abs(dx));
+        if (dy != 0) dy = _s32_div_f(dy, abs(dy));
         return func_020449c0(out, ptr, (s8)a5, (s8)a6, (s8)(u8)dx, (s8)(u8)dy, s->b0c, s->b0e << 4, -1, a5, a6);
     case 4:
         return func_02044da4(out, ptr, a5, a6, s->b0e << 4);
@@ -133,8 +133,8 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         ptr = func_020b5424(ptr, 0x45);
         dx = a7 - a5;
         dy = a8 - a6;
-        if (dx != 0) dx = _s32_div_f(dx, func_02011d18(dx));
-        if (dy != 0) dy = _s32_div_f(dy, func_02011d18(dy));
+        if (dx != 0) dx = _s32_div_f(dx, abs(dx));
+        if (dy != 0) dy = _s32_div_f(dy, abs(dy));
         m = (flags & 0x10) ? 1 : 0;
         return func_02044748(out, ptr, a5, a6, (s8)dx, (s8)dy, s2->b5, m);
     case 9:

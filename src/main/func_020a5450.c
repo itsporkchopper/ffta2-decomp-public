@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 func_0210dd54(s32 a);
 extern s32 func_0211195c(void);
-extern void func_02009650(void *dst, void *src, u32 n);
+extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 #pragma opt_strength_reduction off
 void func_020a5450(s32 dst0, s32 sel)
 {
@@ -26,7 +26,7 @@ bj:
     k = 0;
     goto ck;
 bk:
-    func_02009650(q, p, 4);
+    MI_CpuCopy8(q, p, 4);
     p += 0x20;
     q += 4;
     k++;

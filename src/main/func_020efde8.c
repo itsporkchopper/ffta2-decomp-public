@@ -9,7 +9,7 @@ typedef struct {
     u8 b1b, b1c, b1d;
     u16 h1e, h20, h22;
 } E;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern E *func_020cb3bc(u32);
 extern u32 func_020b4e18(u32, u32);
 extern u32 func_020b7f70(u32, u32);
@@ -36,7 +36,7 @@ u32 func_020efde8(u32 a, u32 b, u32 c, u8 *d)
     cnt = 0;
     v34 = 0;
     v30 = 0;
-    func_02009594(d, 0, c * 12);
+    MI_CpuFill8(d, 0, c * 12);
     if (b < 1 || b > 0x19b) return 0;
     e = func_020cb3bc(b);
     ids[0] = e->h1e;

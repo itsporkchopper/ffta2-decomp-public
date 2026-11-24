@@ -32,8 +32,8 @@ extern void *data_02128b74;
 extern void *data_02128b60;
 extern void *data_02128f30;
 extern void *data_02128b80;
-extern void func_02004c00(void *p);
-extern void func_02001650(void *p, s32 a, s32 b, s32 c);
+extern void G3_MultMtx43(void *p);
+extern void MTX_Scale43_(void *p, s32 a, s32 b, s32 c);
 extern void func_02027a78(O *o);
 extern void func_020391f4(void);
 
@@ -52,16 +52,16 @@ body:
     nx = n->next;
     if (n->h1e8 != 0) goto next;
     if (n->b7 == 1) goto next;
-    if (n->f214 != 0) func_02004c00(n->f214);
+    if (n->f214 != 0) G3_MultMtx43(n->f214);
     if (n->b5 != 1 && n->b6 != 1) goto glob;
     if (n->b5 == 1 && n->b6 == 1) {
-        func_02001650(buf, -0x1000, -0x1000, 0x1000);
+        MTX_Scale43_(buf, -0x1000, -0x1000, 0x1000);
     } else if (n->b5 == 1) {
-        func_02001650(buf, -0x1000, 0x1000, 0x1000);
+        MTX_Scale43_(buf, -0x1000, 0x1000, 0x1000);
     } else if (n->b6 == 1) {
-        func_02001650(buf, 0x1000, -0x1000, 0x1000);
+        MTX_Scale43_(buf, 0x1000, -0x1000, 0x1000);
     }
-    func_02004c00(buf);
+    G3_MultMtx43(buf);
 glob:
     p = n->owner;
     data_02128f1c = p + 0x10;

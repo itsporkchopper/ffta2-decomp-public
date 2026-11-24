@@ -23,13 +23,13 @@ typedef struct {
     u32 w90;
 } Self;
 
-extern void func_02009650(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_0211173c(void *);
 
 void func_ov011_02133f08(Self *self) {
     u16 buf[5];
     s32 i;
-    func_02009650(self->ctx->p6c->o->h44, buf, 10);
+    MI_CpuCopy8(self->ctx->p6c->o->h44, buf, 10);
     i = 0;
     goto cond;
 body:

@@ -16,7 +16,7 @@ typedef struct {
 } Self;
 
 extern u8 *func_ov011_021345dc(void *);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020b5980(u8 *, s32);
 extern u32 func_020850f8(u16, s32, s32);
 extern void func_020b37c4(void *, s32, s16, s32);
@@ -29,7 +29,7 @@ s32 func_ov011_02136648(Self *self) {
     s32 n;
     o = func_ov011_021345dc(self);
     n = 0;
-    func_02009594(self->tab, 0, self->cnt * 8);
+    MI_CpuFill8(self->tab, 0, self->cnt * 8);
     i = 0;
     goto cond;
 body:

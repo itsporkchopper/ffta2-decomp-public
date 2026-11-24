@@ -21,13 +21,13 @@ extern u16 data_0213195c[];
 extern u16 data_02131904[];
 extern u8 data_02131aa0[];
 
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void func_02101bc0(void *p, s32 a, s32 b);
 extern s32 func_02101c54(void *p);
 extern s32 func_02101f58(void *p);
 extern s32 func_021022bc(void *p);
 extern s32 func_021026a4(void *p);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern s32 func_020d0c50(s32 a);
 extern u8 *func_02083330(void);
 extern void func_020eaaa8(void *o, s32 f);
@@ -43,22 +43,22 @@ void func_020eaafc(O *o)
     s32 m1;
     s32 i;
 
-    func_02009594(data_02131a7c, 0, 0x24);
+    MI_CpuFill8(data_02131a7c, 0, 0x24);
     data_02131a7c[6] = -1;
     data_02131a7c[7] = 5;
-    func_02009594(data_02131a58, 0, 0x24);
+    MI_CpuFill8(data_02131a58, 0, 0x24);
     m1 = -1;
     data_02131a58[7] = m1;
-    func_02009594(&data_02131a30, 0, 0x28);
+    MI_CpuFill8(&data_02131a30, 0, 0x28);
     ((u32 *)&data_02131a30)[7] = m1;
     ((u32 *)&data_02131a30)[8] = 5;
-    func_02009594(data_02131a08, 0, 0x28);
+    MI_CpuFill8(data_02131a08, 0, 0x28);
     data_02131a08[7] = m1;
     data_02131a08[8] = 5;
-    func_02009594(data_021319e4, 0, 0x24);
+    MI_CpuFill8(data_021319e4, 0, 0x24);
     data_021319e4[6] = m1;
     data_021319e4[7] = 5;
-    func_02009594(data_021319bc, 0, 0x28);
+    MI_CpuFill8(data_021319bc, 0, 0x28);
     data_021319bc[7] = m1;
     data_021319bc[8] = 5;
 
@@ -80,10 +80,10 @@ void func_020eaafc(O *o)
         break;
     }
 
-    func_02009650(data_02131a30.f18 + 0x188 + 0x400, data_0213195c, 0x2c);
-    func_02009650(data_02131a30.f18 + 0x1c8 + 0x400, data_0213195c + 22, 0x2c);
-    func_02009650(data_02131a30.f18 + 0x188 + 0x400, data_02131904, 0x2c);
-    func_02009650(data_02131a30.f18 + 0x1c8 + 0x400, data_02131904 + 22, 0x2c);
+    MI_CpuCopy8(data_02131a30.f18 + 0x188 + 0x400, data_0213195c, 0x2c);
+    MI_CpuCopy8(data_02131a30.f18 + 0x1c8 + 0x400, data_0213195c + 22, 0x2c);
+    MI_CpuCopy8(data_02131a30.f18 + 0x188 + 0x400, data_02131904, 0x2c);
+    MI_CpuCopy8(data_02131a30.f18 + 0x1c8 + 0x400, data_02131904 + 22, 0x2c);
 
     {
         i = 0;

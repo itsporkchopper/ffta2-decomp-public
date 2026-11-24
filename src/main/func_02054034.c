@@ -51,7 +51,7 @@ extern G data_021299e8;
 extern Tab *func_020a370c(const u8 *);
 extern Rect *func_020a38e8(Tab *, s32);
 extern void *func_02086094(s32, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0204e430(Obj *);
 extern void func_0204ea90(Obj *);
 extern void func_02085864(Obj *, void *);
@@ -74,7 +74,7 @@ s32 func_02054034(Par *p0, u8 *q0)
     r5 = func_020a38e8(t, 0);
     r6 = func_020a38e8(t, 1);
     o = (Obj *)func_02086094(3, 0x368);
-    func_02009594(o, 0, 0x368);
+    MI_CpuFill8(o, 0, 0x368);
     o->f35c = p->f0;
     o->f360 = p->f8;
     func_0204e430(o);

@@ -8,8 +8,8 @@ extern Q data_02125a3c[];
 extern u8 data_02125e50[];
 extern u8 data_027e0068[];
 extern void func_02007240(void *t);
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 s);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 s);
 extern void func_0201def8(s32 i);
 extern void func_02007034(void *t, void *fn, u32 arg, void *stk, u32 size, u32 prio);
 
@@ -27,13 +27,13 @@ void func_0201dfac(Hd s0)
     if (e->fn == 0) return;
     off = qi * 0xc0;
     func_02007240(data_02125e50 + off);
-    s = func_02008b2c();
+    s = OS_DisableInterrupts();
     h = q->head;
     ee = q->e;
     if (ee[h].fn != 0) {
         ee[h].fn = 0;
         q->head = (h + 1) % 32;
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     func_02007034(data_02125e50 + off, func_0201def8, qi, data_027e0068 + (qi << 11) + 0x800, 0x800, qi + 0x14);
 }

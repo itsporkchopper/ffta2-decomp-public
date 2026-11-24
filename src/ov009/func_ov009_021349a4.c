@@ -21,7 +21,7 @@ typedef struct {
 typedef struct { u32 w[4]; } U;
 
 extern void func_02084e74(u16 a, U *u);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_02054da8(T *t, U *u);
 extern void func_0205370c(u32 h);
 extern s32 func_0205355c(u32 h);
@@ -35,7 +35,7 @@ u32 func_ov009_021349a4(C *self, u32 id, s16 c)
     s32 zero = 0;
 
     func_02084e74((u16)id, &u);
-    func_02009594(&t, 0, 0x24);
+    MI_CpuFill8(&t, 0, 0x24);
     t.a = 1;
     t.g = 0;
     t.f3 = 1;

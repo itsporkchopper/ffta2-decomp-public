@@ -56,9 +56,9 @@ extern Ec *func_020d3dac(S *s, u32 id);
 extern Ec *func_020d3de4(S *s, u8 id);
 extern Er *func_020d3ed4(S *s, Ee *e);
 extern Er *func_020d3d48(u8 *buf);
-extern void func_02006be8(u8 *, const char *, u32);
+extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *func_0201f134(s32, s32, s32, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0201ebc8(void *p, s16 a, s16 b, s16 c, s16 d);
 extern Sp *func_020a38e8(void *, u32);
 
@@ -103,7 +103,7 @@ u32 func_020d3f10(S *s, void *rd)
         if (s->f38 == 0xff) {
             u32 id = c.b1;
             s->f38 = id;
-            func_02006be8(buf, data_0211db8c, id);
+            OS_SPrintf(buf, data_0211db8c, id);
             s->p6c = func_020d3d48(buf);
             if (s->p6c != 0) {
                 ((Fl *)&s->flags)->f0 = 1;
@@ -123,7 +123,7 @@ u32 func_020d3f10(S *s, void *rd)
             s32 d = s->f3f * 0xc;
             s32 t = d + (a + b);
             void *p = func_0201f134(6, t >= 0 ? t : -t, 5, 1);
-            func_02009594(p, 0, t);
+            MI_CpuFill8(p, 0, t);
             s->p74 = (Ee *)p;
             s->p78 = (Er *)((u8 *)p + a);
             s->p7c = (Ec *)((u8 *)p + a + b);

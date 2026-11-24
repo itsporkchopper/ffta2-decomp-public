@@ -38,7 +38,7 @@ typedef struct {
 } O;
 extern const u8 data_0211b53c[];
 extern const u8 data_0211b4c4[];
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020fc46c(O *o);
 extern u32 func_020fd044(W *w, u32 b);
 extern void *func_020e5238(u32 a, u32 b);
@@ -49,8 +49,8 @@ void func_020fd074(O *o, u32 b)
     W w;
     S s;
     const u8 *tab;
-    func_02009594(&w, 0, 0x30);
-    func_02009594(&w, 0, 0x18);
+    MI_CpuFill8(&w, 0, 0x30);
+    MI_CpuFill8(&w, 0, 0x18);
     w.f0 = 2;
     w.f8 = 1;
     w.b14 = 1;

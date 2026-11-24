@@ -40,7 +40,7 @@ typedef struct {
     E *e;
 } G;
 
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern s32 func_020d0c50(u16 a);
 extern s32 func_020d0bf8(u16 a);
 extern void func_020d0c20(u16 a, s32 b);
@@ -52,8 +52,8 @@ extern void func_ov003_02132fc0(s32 a);
 extern void func_ov003_02138864(s32 i);
 extern Obj *func_ov003_02137158(void);
 
-#define EN(i) (data_ov003_0213f0a0->e + (i))
-#define FLG8391 (*(s8 *)((u8 *)data_ov003_0213f0a0 + 0x8391))
+#define EN(i) (gWorldMap->e + (i))
+#define FLG8391 (*(s8 *)((u8 *)gWorldMap + 0x8391))
 
 void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
 {
@@ -112,20 +112,20 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
         return;
     case 0x19:
         if (c == 0) return;
-        data_ov003_0213f0a0->st[i] = r;
+        gWorldMap->st[i] = r;
         func_020d0c20(a + 0x58d, 0);
         return;
     default:
         break;
     }
 
-    if (r != data_ov003_0213f0a0->st[i]) {
+    if (r != gWorldMap->st[i]) {
         if (r == 0) {
             if (e->f1e == 0) {
                 e->s2 = 1;
                 e->f1d = 0x3c;
                 e->f1e = 1;
-                func_020d0f0c(data_ov003_0213f0a0->p[i]->h, 2);
+                func_020d0f0c(gWorldMap->p[i]->h, 2);
                 if (*f1 == 0) {
                     func_ov003_02132fc0(0x8004);
                     *f1 = 1;
@@ -148,7 +148,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
         func_ov003_02138864(i);
         {
             Obj *o = func_ov003_02137158();
-            data_ov003_0213f0a0->p[i] = o;
+            gWorldMap->p[i] = o;
             o->f44 = 0x1000;
             o->s2 = 1;
             o->f4 = e->c << 12;
@@ -178,7 +178,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
                 e->f1d = s;
             }
             e->f1e = 0;
-            data_ov003_0213f0a0->st[i] = r;
+            gWorldMap->st[i] = r;
         }
         return;
     }
@@ -193,7 +193,7 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
     }
     switch (e->f1e) {
     case 0:
-        func_020d0f0c(data_ov003_0213f0a0->p[i]->h, 3);
+        func_020d0f0c(gWorldMap->p[i]->h, 3);
         e->f1e = 1;
         e->f1d = 0x3c;
         if (*f2 == 0) {

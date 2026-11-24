@@ -1,10 +1,10 @@
 #include "types.h"
 typedef struct { u32 f0; u8 *f4; u32 f8, fc, f10, f14; u8 *f18; s32 f1c; u32 f20; u32 a:1; u32 b:1; u32 c:1; } O;
-extern u32 func_0200467c();
+extern u32 G2S_GetBG0ScrPtr();
 extern u32 func_020046d0();
-extern u32 func_02004774();
-extern u32 func_0200486c();
-extern void func_02009594(u32 a, u32 b, u32 c);
+extern u32 G2S_GetBG2ScrPtr();
+extern u32 G2S_GetBG3ScrPtr();
+extern void MI_CpuFill8(u32 a, u32 b, u32 c);
 extern void func_02030454(u8 *p);
 extern void func_021144c8(u32 a, u8 *p);
 extern void func_0208610c(u8 *p);
@@ -15,19 +15,19 @@ void func_021025a8(O *o, u32 a, s32 c)
             u32 r;
             switch (a) {
             case 0:
-                r = func_0200467c();
+                r = G2S_GetBG0ScrPtr();
                 break;
             case 1:
                 r = func_020046d0();
                 break;
             case 2:
-                r = func_02004774();
+                r = G2S_GetBG2ScrPtr();
                 break;
             case 3:
-                r = func_0200486c();
+                r = G2S_GetBG3ScrPtr();
                 break;
             }
-            func_02009594(r, 0, o->f14);
+            MI_CpuFill8(r, 0, o->f14);
         }
         o->f1c = -1;
     }

@@ -14,16 +14,16 @@ typedef struct { s16 x, y, z, u, v, pad; } Q;
 typedef struct { u16 f0 : 1; u16 f1 : 1; } FW;
 #define FWAT(b, c) ((FW *)((u8 *)(b) + (c) * 8))
 
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 
 #define COPYMOD(DH, DX, OP) \
-    func_02009650(&q[0], &q[1], 12); \
+    MI_CpuCopy8(&q[0], &q[1], 12); \
     q[1].y += (DH); \
     q[1].v += (DH); \
-    func_02009650(&q[1], &q[2], 12); \
+    MI_CpuCopy8(&q[1], &q[2], 12); \
     q[2].x += (DX); \
     q[2].u OP (DX); \
-    func_02009650(&q[0], &q[3], 12); \
+    MI_CpuCopy8(&q[0], &q[3], 12); \
     q[3].x += (DX); \
     q[3].u OP (DX)
 

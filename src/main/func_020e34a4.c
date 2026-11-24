@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_020e33a0(s32, void *);
-extern void func_02009650(void *, void *, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void *func_020e501c(void *, s32, void *);
 extern void *func_020e51f0(void *, void *);
 extern void *func_020b1084(void *, void *, s32, void *);
@@ -18,7 +18,7 @@ extern void func_020bd290(s32);
 extern void func_020e3494(void *);
 extern void func_020b26d8(void *);
 extern void func_020e50b8(void *);
-extern s32 func_020b27f8(void *, s32);
+extern s32 Stub_ReturnZero(void *, s32);
 extern u32 data_0211b12c[2];
 extern u8 data_0211e1e8[];
 extern u32 data_0211b134[];
@@ -43,11 +43,11 @@ s32 func_020e34a4(O *o, u32 *m) {
             o->f7c = t;
             func_020e33a0(t, o);
         }
-        if (m[2] != 0) func_02009650((void *)m[2], (u8 *)o + 0x84, 0x10);
-        else func_02009594((u8 *)o + 0x84, 0, 0x10);
+        if (m[2] != 0) MI_CpuCopy8((void *)m[2], (u8 *)o + 0x84, 0x10);
+        else MI_CpuFill8((u8 *)o + 0x84, 0, 0x10);
         if (o->f7c == 4 && o->f84 == 0) o->f84 = 2;
         o->f80 = 1;
-        func_02009594((u8 *)o + 0x94, 0, 0x2c);
+        MI_CpuFill8((u8 *)o + 0x94, 0, 0x2c);
         o->fc8 = func_020e501c(&loc, 1, o);
         break;
     }
@@ -165,7 +165,7 @@ s32 func_020e34a4(O *o, u32 *m) {
         func_020e33a0(o->f7c, 0);
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

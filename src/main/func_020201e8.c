@@ -8,7 +8,7 @@ extern u8 data_02127778[];
 extern u8 data_02127780[];
 
 extern s32 func_0200c56c(u8 *o, u8 *p, s32 n);
-extern void func_02008e98(void);
+extern void OS_Terminate(void);
 extern void func_02020154(u8 *a, u8 *b, u8 *c, u8 *d, u8 *e);
 
 void func_020201e8(void)
@@ -22,7 +22,7 @@ void func_020201e8(void)
     }
     r = func_0200c56c(data_021277f0, data_02127790, n);
     if (r == -1) {
-        func_02008e98();
+        OS_Terminate();
         return;
     }
     func_02020154(data_02127790, (u8 *)(*(u32 *)&data_02127790 + 0x2c80), (u8 *)(*(u32 *)&data_02127790 + 0x2480), data_02127780, data_02127778);

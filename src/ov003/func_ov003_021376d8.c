@@ -17,7 +17,7 @@ typedef struct G {
 } G;
 typedef struct { s16 x, y; } P;
 
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern s8 data_ov003_0213ee2c[];
 extern s32 func_020d0bf8(u32);
 extern Slot *func_ov003_02137158(void);
@@ -35,8 +35,8 @@ void func_ov003_021376d8(void)
     P *q;
     id = 0x63a;
     i = 0;
-    tab = (P *)(data_ov003_0213f0a0->fd8 + 8);
-    data_ov003_0213f0a0->f2d4 = 0;
+    tab = (P *)(gWorldMap->fd8 + 8);
+    gWorldMap->f2d4 = 0;
     goto cond;
 body:
     if (func_020d0bf8((u16)id) != 0) {
@@ -45,8 +45,8 @@ body:
             off = v << 2;
             q = (P *)((u8 *)tab + off);
             s = func_ov003_02137158();
-            data_ov003_0213f0a0->f254[data_ov003_0213f0a0->f2d4] = s;
-            data_ov003_0213f0a0->f2d4++;
+            gWorldMap->f254[gWorldMap->f2d4] = s;
+            gWorldMap->f2d4++;
             s->f44 = 0x1000;
             s->h2 = 0;
             s->f4 = *(s16 *)((u8 *)tab + off) << 12;

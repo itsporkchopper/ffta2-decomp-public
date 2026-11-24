@@ -32,7 +32,7 @@ typedef struct {
 } T;
 
 extern T data_021209d0;
-extern void func_02008e98(void);
+extern void OS_Terminate(void);
 
 void func_0200d748(u32 tag, u32 data, u32 err)
 {
@@ -113,5 +113,5 @@ void func_0200d748(u32 tag, u32 data, u32 err)
     }
     return;
 def:
-    func_02008e98();
+    OS_Terminate();
 }

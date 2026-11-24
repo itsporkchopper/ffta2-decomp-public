@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 pad[0x5a2]; u16 a; } M;
-extern u8 *data_ov004_0213e0c8;
+extern u8 *gAuction;
 #pragma opt_strength_reduction off
 void func_ov004_02133fb8(s32 flag) {
-    u8 *g = data_ov004_0213e0c8;
+    u8 *g = gAuction;
     u16 *m;
     m = *(u16 **)(g + 0x60);
     if (flag != 0) { flag = 0; goto c2; }

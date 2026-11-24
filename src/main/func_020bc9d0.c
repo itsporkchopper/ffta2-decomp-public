@@ -5,7 +5,7 @@ typedef struct {
 } O;
 extern O *func_020bd280(void);
 extern u32 func_020b4e18(O *o, u32 m);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 static inline BOOL z(O *o) {
     return func_020b4e18(o, 6) == 0;
 }
@@ -23,7 +23,7 @@ body:
     o->f4 = 0;
     o->f34 = o->f36;
     o->f38 = 0;
-    func_02009594(o->f28, 0, 0xc);
+    MI_CpuFill8(o->f28, 0, 0xc);
 next:
     i++;
     o = (O *)((u8 *)o + 0x11c);

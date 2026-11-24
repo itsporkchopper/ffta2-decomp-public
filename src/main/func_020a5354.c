@@ -6,12 +6,12 @@ extern T *func_020a2c7c(s32);
 extern E *func_020a3bac(void);
 extern void func_020a3250(T *, s32, u32);
 extern void *func_0211196c(void);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern char data_0211d2a0[];
 extern char data_0212f2ac[];
 extern s32 func_020a31b0(T *);
 extern u8 *func_0201f134(s32, s32, s32, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 T *func_020a5354(u8 c)
 {
     T *t;
@@ -41,7 +41,7 @@ T *func_020a5354(u8 c)
     t->f7 = 3;
     dst = func_0211196c();
     s3 = data_0212f2ac;
-    func_02009650(dst, s3, t->f0);
+    MI_CpuCopy8(dst, s3, t->f0);
     t->f40 = s3;
     t->fc |= 0x200;
     t->fc &= ~4;
@@ -49,7 +49,7 @@ T *func_020a5354(u8 c)
     m = n;
     sg = n < 0 ? 0 : (m = n, 1);
     buf = func_0201f134(5, m >= 0 ? m : -m, 2, sg);
-    func_02009594(buf, 0, m);
+    MI_CpuFill8(buf, 0, m);
     e->f4 = buf;
     func_020a3250(e->f14, (s32)buf, e->fc);
     t->f18 = e;

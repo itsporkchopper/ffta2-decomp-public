@@ -65,12 +65,12 @@ extern s32 func_020f97e8(void);
 extern void func_020f9b58(s32 a);
 extern s32 func_0208f200(void);
 extern void func_0208fac0(s16 *a, s16 *b);
-extern void func_02004b68(u32 a, s32 b, s32 c, s32 d, s32 e);
+extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
 extern u32 func_02086658(u32 a, u32 b);
 extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
 extern void func_02041934(Oam *o);
 extern void func_02041994(s32 *m);
-extern s32 func_02002b60(s32 a, s32 b);
+extern s32 FX_Div(s32 a, s32 b);
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
@@ -115,7 +115,7 @@ void func_02041130(S *o)
             ay = 0x60;
         }
     }
-    func_02004b68(0x4000050, 0, 9, o->f210, o->f214);
+    G2x_SetBlendAlpha_(0x4000050, 0, 9, o->f210, o->f214);
     t = o->f208;
     if (t == 0) {
         t = q->f14;
@@ -211,10 +211,10 @@ body:
             k = idx * 2;
             sn = *(s16 *)((u8 *)data_02114774 + k * 2);
             cs = *(s16 *)((u8 *)data_02114774 + (k + 1) * 2);
-            m[0] = func_02002b60(cs, o->f100);
-            m[1] = func_02002b60(sn, o->f100);
-            m[2] = func_02002b60(-sn, o->f104);
-            m[3] = func_02002b60(cs, o->f104);
+            m[0] = FX_Div(cs, o->f100);
+            m[1] = FX_Div(sn, o->f100);
+            m[2] = FX_Div(-sn, o->f104);
+            m[3] = FX_Div(cs, o->f104);
             func_02041994(m);
         }
     }

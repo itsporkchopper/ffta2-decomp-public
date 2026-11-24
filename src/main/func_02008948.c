@@ -10,15 +10,15 @@ typedef struct A {
     u32 st_lo, st_hi;
 } A;
 extern struct { u32 pad; A *head; A *tail; } data_0211ed0c;
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_020086d4(A *);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OSi_SetTimer(A *);
 void func_02008948(A *a) {
     u32 irq;
     A *n;
-    irq = func_02008b2c();
+    irq = OS_DisableInterrupts();
     if (a->fn == 0) {
-        func_02008b40(irq);
+        OS_RestoreInterrupts(irq);
         return;
     }
     n = a->next;
@@ -32,11 +32,11 @@ void func_02008948(A *a) {
     } else {
         data_0211ed0c.head = n;
         if (n != 0) {
-            func_020086d4(n);
+            OSi_SetTimer(n);
         }
     }
     a->fn = 0;
     a->per_lo = 0;
     a->per_hi = 0;
-    func_02008b40(irq);
+    OS_RestoreInterrupts(irq);
 }

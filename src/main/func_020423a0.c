@@ -24,10 +24,10 @@ extern S data_0212903c[];
 extern void func_02042588(S *);
 extern void func_0201b4d0(void *);
 extern void func_02042350(S *);
-extern s32 func_02009eec(u32);
-extern u32 func_0200a2e4(void);
-extern void func_0200a0bc(u32);
-extern void func_0200a278(u32);
+extern s32 SND_RecvCommandReply(u32);
+extern u32 SND_GetCurrentCommandTag(void);
+extern void SND_FlushCommand(u32);
+extern void SND_WaitForCommandProc(u32);
 extern void func_0201ffe8(u32);
 extern void func_0201f188(u32);
 
@@ -40,11 +40,11 @@ void func_020423a0(S *s)
     func_0201b4d0(s->h94);
     func_02042350(s);
     r = 0;
-    while (func_02009eec(r) != 0) {
+    while (SND_RecvCommandReply(r) != 0) {
     }
-    r = func_0200a2e4();
-    func_0200a0bc(2);
-    func_0200a278(r);
+    r = SND_GetCurrentCommandTag();
+    SND_FlushCommand(2);
+    SND_WaitForCommandProc(r);
     if (s->aa0 != 0) {
         func_0201ffe8(s->aa0);
         s->aa0 = 0;

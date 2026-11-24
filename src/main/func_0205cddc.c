@@ -10,7 +10,7 @@ extern void func_020e7010(void *p);
 extern void func_0205ef2c(void *o);
 extern void func_0201dcb8(u32 p);
 extern void func_020925ec(u32 p);
-extern void func_02009594(void *a, s32 b, s32 c);
+extern void MI_CpuFill8(void *a, s32 b, s32 c);
 
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
@@ -83,7 +83,7 @@ c4:
         func_0201f188(*(void **)(o + 0xc0));
     }
     if (*(u32 *)(o + 0xe4) != 0) func_0201f188(*(void **)(o + 0xe4));
-    func_02009594(o, 0, 0xf8);
+    MI_CpuFill8(o, 0, 0xf8);
 }
 #pragma opt_common_subs reset
 #pragma opt_lifetimes reset

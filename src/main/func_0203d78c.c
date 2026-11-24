@@ -16,7 +16,7 @@ extern void func_0201f188(void *p);
 extern void func_0201ffe8(void *p);
 extern void *func_020415ec(void *l, void *n);
 extern L *func_02041624(void *l, u32 k);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 void func_0203d78c(C *c, O *o)
 {
     s32 i;
@@ -29,13 +29,13 @@ void func_0203d78c(C *c, O *o)
     if (o->f14->f8 <= 0) {
         func_0201f188(o->f14->f10);
         c->f3dcc = func_020415ec(c->f3dcc, o->f14);
-        func_02009594(o->f14, 0, 0x18);
+        MI_CpuFill8(o->f14, 0, 0x18);
     }
     o->f18->f8--;
     if (o->f18->f8 <= 0) {
         func_0201f188(o->f18->f10);
         c->f3dc8 = func_020415ec(c->f3dc8, o->f18);
-        func_02009594(o->f18, 0, 0x18);
+        MI_CpuFill8(o->f18, 0, 0x18);
     }
     i = 0;
     e = (T *)((u8 *)o->f10 + 4);
@@ -78,7 +78,7 @@ icond:
             if (r->f8 <= 0) {
                 func_0201f188(r->f10);
                 c->f3dc4 = func_020415ec(c->f3dc4, r);
-                func_02009594(r, 0, 0x18);
+                MI_CpuFill8(r, 0, 0x18);
             }
         }
     }
@@ -90,5 +90,5 @@ cond:
     if (o->f8 > 0) return;
     func_0201f188(o->f10);
     c->f3dc0 = func_020415ec(c->f3dc0, o);
-    func_02009594(o, 0, 0x28);
+    MI_CpuFill8(o, 0, 0x28);
 }

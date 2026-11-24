@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 func_020b4e18(void *w, s32 k);
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void *func_020b8dcc(s32 k);
 extern void *func_020f011c(void *p);
 extern u32 func_020f0078(void *p, s32 k);
@@ -38,7 +38,7 @@ u8 func_020b7818(void *w, s32 n, u16 *out, void *c)
             return 0;
         }
         if (out != 0) {
-            func_02009594(out, cnt, n * 2);
+            MI_CpuFill8(out, cnt, n * 2);
         }
         k = 0;
         goto cond;

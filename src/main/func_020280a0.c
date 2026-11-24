@@ -4,8 +4,8 @@
 typedef struct E { u8 cnt; u8 name[0x43]; u32 h; } E;
 extern E data_02128a3c[4];
 extern u8 data_0211bf84[];
-extern s32 func_02014120(u8 *a, u8 *b);
-extern void func_02013fd8(u8 *a, u8 *b);
+extern s32 strcmp(u8 *a, u8 *b);
+extern void strcpy(u8 *a, u8 *b);
 extern u32 func_020424ec(u8 *s);
 
 #pragma opt_lifetimes off
@@ -18,7 +18,7 @@ void func_020280a0(u32 *out, u8 *s, u32 flag)
     goto t1;
 b1:
     e = &data_02128a3c[i];
-    if (func_02014120(e->name, s) == 0) {
+    if (strcmp(e->name, s) == 0) {
         e->cnt = e->cnt + 1;
         *out = e->h;
         return;
@@ -30,9 +30,9 @@ t1:
     goto t2;
 b2:
     e2 = &data_02128a3c[i];
-    if (func_02014120(e2->name, data_0211bf84) == 0) {
+    if (strcmp(e2->name, data_0211bf84) == 0) {
         e2->cnt = 1;
-        func_02013fd8(e2->name, s);
+        strcpy(e2->name, s);
         if (flag != 0) {
             h = 0;
         } else {

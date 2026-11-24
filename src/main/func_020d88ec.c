@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211dce8[];
-extern void func_02009594(void *, s32, u32);
+extern void MI_CpuFill8(void *, s32, u32);
 extern u8 func_020b4e18(void *, s32);
 extern void func_02024b28(void *);
 typedef struct { u8 pad[0x110]; void *f110; } W;
@@ -14,7 +14,7 @@ s32 func_020d88ec(S *s)
     T t;
     W *w = s->f2d0;
     func_01ff9218(s, data_0211dce8, &a, &b, &c, &d);
-    func_02009594(&t, 0, 12);
+    MI_CpuFill8(&t, 0, 12);
     t.f0 = w->f110;
     t.b4 = a;
     if (b == 0) {

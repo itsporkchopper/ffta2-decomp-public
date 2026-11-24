@@ -428,7 +428,7 @@ src/ov003/func_ov003_0213e018.c:
     complete
     .text       start:0x0213e018 end:0x0213e294
 
-src/ov003/func_ov003_02137820.c:
+src/ov003/WorldMap_Init.c:
     complete
     .text       start:0x02137820 end:0x02138524
 

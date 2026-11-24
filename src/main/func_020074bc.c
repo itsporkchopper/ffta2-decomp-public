@@ -8,10 +8,10 @@ typedef struct T {
 extern struct { u8 pad[8]; T **cur; } data_0211e9a4;
 
 extern void func_020087a0(void *);
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 extern void func_020088dc(void *, u64, void *, void *);
-extern void func_020072d4(void *);
+extern void OS_SleepThread(void *);
 extern void func_02007564();
 
 void func_020074bc(u32 ms)
@@ -22,11 +22,11 @@ void func_020074bc(u32 ms)
 
     func_020087a0(alarm);
     t = *data_0211e9a4.cur;
-    s = func_02008b2c();
+    s = OS_DisableInterrupts();
     t->fb0 = alarm;
     func_020088dc(alarm, ((u64)ms * 0x82ea) >> 6, func_02007564, &t);
     while (t != 0) {
-        func_020072d4(0);
+        OS_SleepThread(0);
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
 }

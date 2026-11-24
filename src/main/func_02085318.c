@@ -9,7 +9,7 @@ extern s32 func_0204a984(s32);
 extern s32 func_020fa2ac(s32, s32);
 extern s32 func_02085414(s32, s32);
 extern s32 func_0204ba74(s32);
-extern void func_02009650(u8 *, void *, u32);
+extern void MI_CpuCopy8(u8 *, void *, u32);
 
 s32 func_02085318(u8 *p)
 {
@@ -39,6 +39,6 @@ s32 func_02085318(u8 *p)
             return 0;
         }
     }
-    func_02009650(data_0212e4b0.f1c + ((u8)(r4 - 1) * 4 + 2), &v, 4);
+    MI_CpuCopy8(data_0212e4b0.f1c + ((u8)(r4 - 1) * 4 + 2), &v, 4);
     return data_0212e4b0.f4[*(u16 *)(data_0212e4b0.f1c + v + 2) + 2];
 }

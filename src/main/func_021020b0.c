@@ -4,10 +4,10 @@ extern void func_02030454(u8 *p);
 extern void func_02086118(u8 *p);
 extern void func_0208610c(u8 *p);
 extern s32 func_020a2120(u32 a, u32 b);
-extern void func_02007b7c(u8 *a, u32 b);
-extern void func_02005940(u8 *a, s32 b, u32 c);
+extern void DC_FlushRange(u8 *a, u32 b);
+extern void GXS_LoadBG0Char(u8 *a, s32 b, u32 c);
 extern void func_02005a00(u8 *a, s32 b, u32 c);
-extern void func_02005ac0(u8 *a, s32 b, u32 c);
+extern void GXS_LoadBG2Char(u8 *a, s32 b, u32 c);
 extern void func_02005b80(u8 *a, s32 b, u32 c);
 void func_021020b0(O *o, u32 a)
 {
@@ -15,16 +15,16 @@ void func_021020b0(O *o, u32 a)
         return;
     }
     o->f1c = func_020a2120(a, o->f14);
-    func_02007b7c(o->f18, o->f14);
+    DC_FlushRange(o->f18, o->f14);
     switch (a) {
     case 0:
-        func_02005940(o->f18, o->f1c, o->f14);
+        GXS_LoadBG0Char(o->f18, o->f1c, o->f14);
         break;
     case 1:
         func_02005a00(o->f18, o->f1c, o->f14);
         break;
     case 2:
-        func_02005ac0(o->f18, o->f1c, o->f14);
+        GXS_LoadBG2Char(o->f18, o->f1c, o->f14);
         break;
     case 3:
         func_02005b80(o->f18, o->f1c, o->f14);

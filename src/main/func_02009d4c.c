@@ -1,3 +1,3 @@
 #include "types.h"
-extern void func_02009d74(u32, u32, u32, u32, u32);
-void func_02009d4c(u32 a, u32 b, u32 c, u32 d) { func_02009d74(6, a, b, c, d); }
+extern void PushCommand_impl(u32, u32, u32, u32, u32);
+void func_02009d4c(u32 a, u32 b, u32 c, u32 d) { PushCommand_impl(6, a, b, c, d); }

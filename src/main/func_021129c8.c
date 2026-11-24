@@ -4,7 +4,7 @@ extern char abs_0000000a[];
 extern struct { s8 f0; s8 f1; } data_02132e50;
 extern void func_0201ee98(s32);
 extern void func_02041dd0(s32);
-extern s32 func_ov010_02134a4c(u8 *);
+extern s32 Title_Main(u8 *);
 extern void func_02041e10(void);
 extern void func_0201eb38(void);
 extern s32 func_020da914(u8 *, s32);
@@ -27,7 +27,7 @@ void func_021129c8(u8 *o)
     s32 r;
     func_0201ee98(1);
     func_02041dd0((s32)abs_0000000a);
-    s = func_ov010_02134a4c(o);
+    s = Title_Main(o);
     func_02041e10();
     func_0201eb38();
     switch (s) {

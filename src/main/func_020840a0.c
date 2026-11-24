@@ -4,8 +4,8 @@ typedef struct { u32 a, b, c; } V3;
 extern V3 data_0211a220;
 extern V3 data_0211a22c;
 extern u32 func_0203c118(void);
-extern void func_0200523c();
-extern void func_020052a0();
+extern void G3i_OrthoW_();
+extern void G3i_LookAt_();
 extern void func_0208817c(void);
 extern s32 func_0201f53c(void);
 extern s32 func_0201f568(void);
@@ -22,14 +22,14 @@ void func_020840a0(void)
     V3 b;
     V3 a;
     V3 *q;
-    func_0200523c(0, 0xc0, 0, 0x100, 0, 0x80000, 0x1000, 1, func_0203c118());
+    G3i_OrthoW_(0, 0xc0, 0, 0x100, 0, 0x80000, 0x1000, 1, func_0203c118());
     q = &c;
     b = data_0211a220;
     q->a = 0;
     q->b = 0;
     q->c = 0;
     a = data_0211a22c;
-    func_020052a0(q, &a, &b, 1, d);
+    G3i_LookAt_(q, &a, &b, 1, d);
     func_0208817c();
     switch (func_0201f53c()) {
     default:

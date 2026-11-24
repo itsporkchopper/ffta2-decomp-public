@@ -2,13 +2,13 @@
 typedef struct { u8 pad[0xc]; void (*f)(u32 a); } O;
 extern const char data_0211e734[];
 extern u32 func_0201d65c(void);
-extern void func_02006be8(char *buf, const char *fmt, u32 n);
+extern void OS_SPrintf(char *buf, const char *fmt, u32 n);
 extern u32 func_0201fe38(char *name);
 extern u32 func_0201fea0(void);
 extern u8 *func_02086094(u32 a, u32 n);
 extern void func_0201ff60(u32 a, u8 *b, u32 c);
 extern s32 func_02020000(u32 h);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_0208610c(u8 *p);
 extern void func_0201ffe8(u32 h);
 #pragma opt_propagation off
@@ -21,7 +21,7 @@ void func_02102e30(O *o, u32 sel, void *dst)
     u8 *src;
     s32 i;
     u32 off;
-    func_02006be8(name, data_0211e734, func_0201d65c());
+    OS_SPrintf(name, data_0211e734, func_0201d65c());
     h = func_0201fe38(name);
     n = func_0201fea0();
     buf = func_02086094(5, n);
@@ -53,7 +53,7 @@ cc:
         src = buf + (off + (h4[2] + (h4[0] + h4[1])));
         break;
     }
-    func_02009650(src, dst, h4[sel]);
+    MI_CpuCopy8(src, dst, h4[sel]);
     func_0208610c(buf);
     func_0201ffe8(h);
 }

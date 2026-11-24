@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_0210d03c(u32 a, u32 b, void *c, u32 d, u32 e);
 extern u32 func_0210d568(void *p, u32 n);
 extern void func_0210cf6c(s32 a);
@@ -12,7 +12,7 @@ s32 func_0210d93c(u32 a, u32 idx, u8 *buf, u32 d)
     u32 i;
     u8 *q;
     u32 sum;
-    func_02009594(buf, 0, 0x3408);
+    MI_CpuFill8(buf, 0, 0x3408);
     if (func_0210d03c(a, d, buf, 0x3408, idx * 0x3408 + 0x1b8) != 0) return 1;
     func_0210cf6c((s8)buf[6]);
     q = buf + 8;

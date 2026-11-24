@@ -4,7 +4,7 @@
 typedef struct G { u8 pad[0x88ac]; s32 w88ac; s32 w88b0; } G;
 typedef struct A { u16 h0,h2; u8 b4,b5,b6,b7,b8,b9; u8 rest[38]; } A;
 typedef struct B { u8 b0; u8 pad1[7]; u8 b8,b9,ba,bb,bc,bd,be,padf; } B;
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern s32 func_020e8b6c(void);
 extern B *func_020cb7a8(u32 a);
 extern u32 func_020e89b4(u32 a);
@@ -86,15 +86,15 @@ rel2body:
 rel2cond:
             if (t < 8) goto rel2body;
             if (found != 0) {
-                sc += *func_020cb738(*(data_ov003_0213f0a0 + idx + 0x888a));
+                sc += *func_020cb738(*(gWorldMap + idx + 0x888a));
             }
             if (pass == 5 && sc > 0) sc = 100;
             if (sc == 0) goto inext;
             if (func_0201eb88(0) % 100 > (u32)sc) goto inext;
             func_ov003_0213a858(idx);
             if (func_020e8b6c() == 6) return;
-            if (((G *)data_ov003_0213f0a0)->w88b0 == func_020e8b6c()) return;
-            if (func_020e8b6c() >= ((G *)data_ov003_0213f0a0)->w88ac) return;
+            if (((G *)gWorldMap)->w88b0 == func_020e8b6c()) return;
+            if (func_020e8b6c() >= ((G *)gWorldMap)->w88ac) return;
 inext:
             idx++;
         }

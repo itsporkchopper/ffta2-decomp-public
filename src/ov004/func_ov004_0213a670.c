@@ -3,15 +3,15 @@
 #pragma opt_loop_invariants off
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct { s32 f0; s32 f4; s32 f8; s32 fc; s32 f10; } S;
 typedef struct { u32 pad[2]; S *s; void (*cb)(int); } A;
 
 extern int func_ov004_0213a650(int, int);
 extern int func_0201de00(void *, void *, int, int, void *, int, int);
-extern void func_0200157c(void *);
-extern void func_020015a4(void *, void *, int, int, int);
-extern void func_02001668(void *, void *, int, int, int);
+extern void MTX_Identity43_(void *);
+extern void MTX_TransApply43(void *, void *, int, int, int);
+extern void MTX_ScaleApply43(void *, void *, int, int, int);
 extern int func_02027de8(int);
 
 void func_ov004_0213a670(A *arg)
@@ -27,16 +27,16 @@ void func_ov004_0213a670(A *arg)
     int f0;
     int f4;
     s = arg->s;
-    h = func_0201de00(func_ov004_0213a650, data_ov004_0213e0c8.p + 0x198 + 0xc00, 0x2000, s->fc, mat, 0, 0);
+    h = func_0201de00(func_ov004_0213a650, gAuction.p + 0x198 + 0xc00, 0x2000, s->fc, mat, 0, 0);
     f0 = (s32)((u32)s->f0 << 12);
     f4 = (s32)((u32)s->f4 << 12);
     for (;;) {
         one = 1; m = mat; k = -100;
         x = f0 / 100;
         y = (s32)(0u - (u32)f4) / 100;
-        func_0200157c(m);
-        func_020015a4(m, m, x, y, k);
-        func_02001668(m, m, 0x1000, 0x1000, 0x1000);
+        MTX_Identity43_(m);
+        MTX_TransApply43(m, m, x, y, k);
+        MTX_ScaleApply43(m, m, 0x1000, 0x1000, 0x1000);
         if (func_02027de8(h) == 0) break;
         arg->cb(one);
     }
@@ -45,7 +45,7 @@ void func_ov004_0213a670(A *arg)
         s32 n = s->f10;
         u8 *c = (u8 *)(n * 0x118);
         int v;
-        c = *(u8 **)((s32)data_ov004_0213e0c8.p + 0x120 + (s32)c);
+        c = *(u8 **)((s32)gAuction.p + 0x120 + (s32)c);
         v = *c + 1;
         if (v > 0xff) v = 0xff;
         *c = v;

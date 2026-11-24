@@ -7,9 +7,9 @@ extern u32 func_0201c454(u32 a);
 extern u32 func_0201c38c(u32 a, void *b, u32 c, u32 d);
 extern u32 func_0201c0ec(void);
 extern u32 func_0201c5dc(u32 a, u32 b, void *c, u32 d, u32 e);
-extern void func_02009650(void *a, void *b, u32 c);
-extern void func_02009594(void *a, u32 b, u32 c);
-extern void func_02007b60(void *a, u32 b);
+extern void MI_CpuCopy8(void *a, void *b, u32 c);
+extern void MI_CpuFill8(void *a, u32 b, u32 c);
+extern void DC_StoreRange(void *a, u32 b);
 extern void func_0201c47c(u32 a, void *b);
 extern void func_0201cd00(void);
 
@@ -46,9 +46,9 @@ B *func_0201cb18(u32 a, u32 b, u32 c)
         if (x != r6 + 0x3c) {
             return 0;
         }
-        func_02009650(r5->body, r5->body + r5->w38, r6);
-        func_02009594(r5->body, 0, r6);
-        func_02007b60(r5, r4 + 0x3c);
+        MI_CpuCopy8(r5->body, r5->body + r5->w38, r6);
+        MI_CpuFill8(r5->body, 0, r6);
+        DC_StoreRange(r5, r4 + 0x3c);
         if (c != 0) {
             func_0201c47c(a, r5);
         }

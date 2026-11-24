@@ -10,8 +10,8 @@ typedef struct {
     u16 h50;
 } Obj;
 
-extern void func_02009594(void *, u32, u32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuFill8(void *, u32, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern s32 func_020b4e18(void *, s32);
 extern s32 func_020bae78(void *, s32);
 extern u16 func_ov011_0214107c(void *, u16 *, s32, s32, s32);
@@ -26,8 +26,8 @@ s32 func_ov011_02141340(Self *self, u16 *out) {
 
     r = 0;
     o = (Obj *)*self->p;
-    func_02009594(out, r, 10);
-    func_02009594(buf, r, 10);
+    MI_CpuFill8(out, r, 10);
+    MI_CpuFill8(buf, r, 10);
     v = func_020b4e18(o, 0x29);
     if (v != 0) {
         if (func_020bae78(o, v) == 0) o->h50 = 0;
@@ -48,7 +48,7 @@ b1:
 c1:
     if (i < 5) goto b1;
     o->h50 = v;
-    func_02009650((void *)func_020b4e18(o, 0x25), buf, 10);
+    MI_CpuCopy8((void *)func_020b4e18(o, 0x25), buf, 10);
     i = 0;
     goto c2;
 b2:

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { s32 x, y, z; } V3;
-extern void func_02002e24(V3 *);
+extern void VEC_Mag(V3 *);
 
 void func_ov000_01ffe8e8(V3 *p)
 {
@@ -15,5 +15,5 @@ void func_ov000_01ffe8e8(V3 *p)
     t.x = a;
     t.y = b;
     t.z = c;
-    func_02002e24(&t);
+    VEC_Mag(&t);
 }

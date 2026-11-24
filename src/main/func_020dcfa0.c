@@ -40,7 +40,7 @@ extern void func_020b278c(void *o, s16 a, s16 b, s32 c, u16 d);
 extern void func_020b2574(void *o, void *p);
 extern void func_020b25c8(void *o);
 extern void func_020b1fdc(void *o);
-extern u32 func_020b27f8(void *o, s32 v);
+extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 func_020dcfa0(O *o, Msg *m)
 {
@@ -89,7 +89,7 @@ u32 func_020dcfa0(O *o, Msg *m)
         data_02131644.f28 = 0;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

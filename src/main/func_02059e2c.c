@@ -5,15 +5,15 @@ extern void *func_0205d820(void *o);
 extern u32 func_020b5424(void *o, s32 n);
 extern void func_02059264(void *o, s32 v);
 extern void func_02063e1c(void *o, u32 v);
-extern s32 func_02003124(V *a, V *b);
-extern void func_02002d30(V *a, V *b, V *out);
-extern void func_02002e84(V *a, V *out);
-extern void func_020030c8(s32 t, V *dir, V *base, V *out);
+extern s32 VEC_Distance(V *a, V *b);
+extern void VEC_Subtract(V *a, V *b, V *out);
+extern void VEC_Normalize(V *a, V *out);
+extern void VEC_MultAdd(s32 t, V *dir, V *base, V *out);
 extern s32 func_02042924(s32 x, s32 y, u32 t);
 extern s32 func_020429d8(s32 a, s32 b, s32 c, s32 d, u32 t);
 extern BOOL func_02059d78(V *a, V *b, V *c);
 extern s32 func_02059dd0(s32 ang, V *a, V *b);
-extern s32 func_02002b60(s32 a, s32 b);
+extern s32 FX_Div(s32 a, s32 b);
 extern void func_0204304c(F4 *out, F4 *p, s32 n, float t);
 extern void func_0201f188(void *o);
 extern BOOL func_0205a4c4(void *o);
@@ -55,21 +55,21 @@ void func_02059e2c(Ctx *c)
     w.v88.z = s->y << 12;
     w.v88.y = 0;
     w.v94.y = 0;
-    ang0 = func_02003124(&w.v94, &w.v88);
-    func_02002d30(&w.v88, &w.v94, &w.v70);
-    func_02002e84(&w.v70, &w.v7c);
+    ang0 = VEC_Distance(&w.v94, &w.v88);
+    VEC_Subtract(&w.v88, &w.v94, &w.v70);
+    VEC_Normalize(&w.v70, &w.v7c);
     idx = 0;
     qprev = -1;
     flag = 0;
     tt = 0;
     for (;;) {
         if (tt > 0x1000) tt = 0x1000;
-        func_020030c8(tt, &w.v70, &w.v94, &w.va0);
+        VEC_MultAdd(tt, &w.v70, &w.v94, &w.va0);
         s->obj->x = w.va0.x >> 12;
         s->obj->z = func_02042924(s->obj->x, s->obj->y, t);
         s->obj->y = w.va0.z >> 12;
         if (flag == 0) {
-            func_020030c8(0x10000, &w.v7c, &w.va0, &w.v64);
+            VEC_MultAdd(0x10000, &w.v7c, &w.va0, &w.v64);
             if (func_02059d78(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
             q = func_02059dd0(ang0, &w.v94, &w.va0);
             if (qprev != q) idx = (idx + 1) & 3;
@@ -81,11 +81,11 @@ void func_02059e2c(Ctx *c)
                 o = s->obj;
                 if (func_020429d8((s16)x18, (s16)y14, o->x, o->y, t) == 0) {
                     s32 xs;
-                    func_020030c8(0x20000, &w.v7c, &w.va0, &w.v64);
+                    VEC_MultAdd(0x20000, &w.v7c, &w.va0, &w.v64);
                     if (func_02059d78(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
                     w.v4c = w.va0; w.v4c.y = 0;
                     w.v40 = w.v64; w.v40.y = 0;
-                    dist = func_02003124(&w.v4c, &w.v40);
+                    dist = VEC_Distance(&w.v4c, &w.v40);
                     flag = 1;
                     n = 3;
                     mul = 0x2000;
@@ -108,11 +108,11 @@ void func_02059e2c(Ctx *c)
                 o = s->obj;
                 if (func_020429d8((s16)x18, (s16)y14, o->x, o->y, t) == 0) {
                     s32 xs;
-                    func_020030c8(0x20000, &w.v7c, &w.va0, &w.v64);
+                    VEC_MultAdd(0x20000, &w.v7c, &w.va0, &w.v64);
                     if (func_02059d78(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
                     w.v4c = w.va0; w.v4c.y = 0;
                     w.v40 = w.v64; w.v40.y = 0;
-                    dist = func_02003124(&w.v4c, &w.v40);
+                    dist = VEC_Distance(&w.v4c, &w.v40);
                     flag = 1;
                     n = 2;
                     mul = 0x1000;
@@ -141,8 +141,8 @@ void func_02059e2c(Ctx *c)
             } else {
                 s32 d;
                 w.v58 = w.va0; w.v58.y = 0;
-                d = func_02003124(&w.v58, &w.v4c);
-                d = func_02002b60(d, dist);
+                d = VEC_Distance(&w.v58, &w.v4c);
+                d = FX_Div(d, dist);
                 func_0204304c(&w.out, (F4 *)w.p, n, (float)fxm(d, mul) / 4096.0f);
                 s->obj->z = (s16)(s32)(100.0f * w.out.b);
             }

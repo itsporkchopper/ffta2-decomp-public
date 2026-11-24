@@ -1,0 +1,39 @@
+#include "types.h"
+
+typedef struct T {
+    u8 pad0[0x64];
+    u32 state;
+    u8 pad68[0x10];
+    u32 f78;
+    u32 f7c;
+    u32 f80;
+} T;
+
+typedef struct { T *head; T *tail; } L;
+
+extern u32 OS_DisableInterrupts(void);
+extern T *func_02006cc4(L *);
+extern void func_02006e24(void);
+extern void OS_RestoreInterrupts(u32);
+
+void OS_WakeupThread(L *l)
+{
+    u32 s = OS_DisableInterrupts();
+    T *t;
+
+    if (l->head != 0) {
+        if (l->head != 0) {
+            do {
+                t = func_02006cc4(l);
+                t->state = 1;
+                t->f78 = 0;
+                t->f80 = 0;
+                t->f7c = 0;
+            } while (l->head != 0);
+        }
+        l->tail = 0;
+        l->head = 0;
+        func_02006e24();
+    }
+    OS_RestoreInterrupts(s);
+}

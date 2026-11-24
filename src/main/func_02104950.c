@@ -12,7 +12,7 @@ extern E data_0213231c[];
 extern E data_02132344[];
 extern s32 data_02132240;
 
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020978fc(void);
 extern void func_02101bc0(void *, s32, s32);
 extern s32 func_021022bc(void *);
@@ -32,13 +32,13 @@ typedef struct {
 
 void func_02104950(W *w)
 {
-    func_02009594(data_021322cc, 0, 0x28);
+    MI_CpuFill8(data_021322cc, 0, 0x28);
     data_021322cc[0].f1c = -1;
     data_021322cc[0].f20 = 5;
-    func_02009594(data_0213231c, 0, 0x28);
+    MI_CpuFill8(data_0213231c, 0, 0x28);
     data_021322cc[2].f1c = -1;
     data_021322cc[2].f20 = 5;
-    func_02009594(data_02132344, 0, 0x28);
+    MI_CpuFill8(data_02132344, 0, 0x28);
     data_021322cc[3].f1c = -1;
     data_021322cc[3].f20 = 5;
     if (func_020978fc() == 0) {

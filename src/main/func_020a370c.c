@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x1c]; u8 name[0x68]; } T;
 extern T data_0212f50c[];
-extern s32 func_02014120(void *, s32);
+extern s32 strcmp(void *, s32);
 T *func_020a370c(s32 k) {
     T *p;
     s32 i;
@@ -9,7 +9,7 @@ T *func_020a370c(s32 k) {
     i = 0;
     goto cond;
 body:
-    if (func_02014120(p->name, k) == 0) {
+    if (strcmp(p->name, k) == 0) {
         return p;
     }
     i++;

@@ -14,7 +14,7 @@ extern u8 data_ov013_02138201;
 extern u8 data_ov013_02138200;
 
 extern void func_02084e74(u16 a, void *b);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_02054da8(S *a, void *b);
 extern void func_02054f48(s32 a, s32 b);
 extern void func_0205370c(s32 a);
@@ -26,7 +26,7 @@ s32 func_ov013_02134024(Self *self, u32 id)
     S s;
     s32 h;
     func_02084e74(id, buf);
-    func_02009594(&s, 0, 0x24);
+    MI_CpuFill8(&s, 0, 0x24);
     s.f8 = 1;
     s.b3 = 1;
     s.b0 = 0;

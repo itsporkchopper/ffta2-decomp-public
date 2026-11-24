@@ -15,14 +15,14 @@ typedef struct {
 } T;
 
 extern u32 func_020ea7fc(u32 n);
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 *func_0201db30(void *a, void *b, s32 c, s32 d);
 extern void func_020ea7c8(void *);
 
 void func_020ea810(T *t, u32 n, void *h)
 {
     u32 i;
-    func_02009594(t, 0, func_020ea7fc(n));
+    MI_CpuFill8(t, 0, func_020ea7fc(n));
     t->f4 = n;
     t->f8 = func_0201db30(h, func_020ea7c8, 0, 0xb9);
     t->f8[2] = (u32)t;

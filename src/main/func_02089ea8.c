@@ -17,7 +17,7 @@ typedef struct Q { u32 w[3]; u16 h10; u16 h12; } Q;
 
 extern P *func_020bcb88(void);
 extern F *func_020bca7c(void);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020e0ea0(s32);
 extern u32 func_020850f8(u32 a, u32 b, u32 c);
 extern u32 func_02055ab0(B *b, A *a);
@@ -48,10 +48,10 @@ s32 func_02089ea8(T *t, u16 b)
 
     p = func_020bcb88();
     r = -1;
-    func_02009594(&bb, 0, 0x4c);
+    MI_CpuFill8(&bb, 0, 0x4c);
     bb.f20 = 0;
     bb.f24 = 0;
-    func_02009594(&a, 0, 0x510);
+    MI_CpuFill8(&a, 0, 0x510);
     bb.f4 = 1;
     bb.f8 = 1;
     bb.fc = 3;
@@ -93,7 +93,7 @@ out:
     if (func_0201d62c() != 0) func_0205668c(h, 1);
     if (func_0201d61c() != 0) func_0205668c(h, 2);
     if (func_020f1aac() + func_020f1b68() == 0) func_0205668c(h, 4);
-    func_02009594(&q, 0, 0x10);
+    MI_CpuFill8(&q, 0, 0x10);
     q.w[2] = 0;
     q.h10 = 0xfff;
     q.h12 = 0xfff;

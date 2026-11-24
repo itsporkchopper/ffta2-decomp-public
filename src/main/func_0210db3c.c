@@ -13,7 +13,7 @@ extern s32 func_0210da84(u32 a, u32 idx, u8 *buf, u32 d);
 extern s32 func_0210d828(u32 a, u8 *p, u32 n, u32 b);
 extern void *func_02083330(void);
 extern void *func_0208333c(void);
-extern void func_02009650(void *a, void *b, u32 n);
+extern void MI_CpuCopy8(void *a, void *b, u32 n);
 
 BOOL func_0210db3c(u32 a, u32 b)
 {
@@ -35,8 +35,8 @@ BOOL func_0210db3c(u32 a, u32 b)
     if (idx < 0) return 1;
     if (func_0210da84(a, idx, data_021325e4.f8 + 0x35c0, b) != 0) return 1;
     if ((s8)e[0x26] != 2) return 1;
-    func_02009650(data_021325e4.f8 + 0x1c0, func_02083330(), 0x3400);
-    func_02009650(data_021325e4.f8 + 0x1c8 + 0x3400, func_0208333c(), 0x1600);
+    MI_CpuCopy8(data_021325e4.f8 + 0x1c0, func_02083330(), 0x3400);
+    MI_CpuCopy8(data_021325e4.f8 + 0x1c8 + 0x3400, func_0208333c(), 0x1600);
     *(s8 *)(e + 7) = -1;
     return func_0210d828(a, g, n, b) == 1;
 }

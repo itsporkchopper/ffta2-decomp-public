@@ -2,7 +2,7 @@
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u8 pad10[8]; u32 (*f18)(void); } D;
 extern D data_021213a0;
 extern void func_02010ed4(void);
-extern void func_02008e98(void);
+extern void OS_Terminate(void);
 void func_02010e78(u32 a, u32 b) {
     u32 r;
     if ((b & 0x3f) == 0x11) {
@@ -16,6 +16,6 @@ void func_02010e78(u32 a, u32 b) {
         }
         data_021213a0.fc = 1;
     } else {
-        func_02008e98();
+        OS_Terminate();
     }
 }

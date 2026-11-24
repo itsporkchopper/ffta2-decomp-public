@@ -6,7 +6,7 @@ extern s32 data_ov013_0213d168;
 extern s32 data_ov013_0213d16c;
 extern u8 data_ov013_0213c24c[];
 
-extern s32 func_ov013_02135668(void);
+extern s32 WH_GetSystemState(void);
 extern void func_ov013_021350f8(void);
 extern void func_ov013_02135cc0(void);
 extern void func_ov013_02132fdc(s32 a);
@@ -21,17 +21,17 @@ s32 func_ov013_021333f0(s32 a)
         if (t != 0) return 0;
     }
     if (data_ov013_0213d168 != 0) {
-        if (func_ov013_02135668() == 2) func_ov013_021350f8();
+        if (WH_GetSystemState() == 2) func_ov013_021350f8();
 fin:
         func_ov013_02135cc0();
         func_ov013_02132fdc(0);
         return 0;
     }
-    if (func_ov013_02135668() == 2) {
+    if (WH_GetSystemState() == 2) {
         func_ov013_021350f8();
         return 1;
     }
-    if (func_ov013_02135668() == 1) {
+    if (WH_GetSystemState() == 1) {
         s32 i = data_ov013_0213d16c;
         if (i < 0) goto fin;
         func_ov013_02135bac(5, data_ov013_0213c24c + i * 0xc0);

@@ -1,13 +1,13 @@
 #include "types.h"
 typedef struct G { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; } G;
 extern G data_0211e900;
-extern s32 data_0211b984;
-extern void func_020091fc(s32 h);
+extern s32 GXi_DmaId;
+extern void MI_WaitDma(s32 h);
 extern void func_02004280(u32 a);
 void func_02005f68(void)
 {
-    if (data_0211b984 != -1) {
-        func_020091fc(data_0211b984);
+    if (GXi_DmaId != -1) {
+        MI_WaitDma(GXi_DmaId);
     }
     func_02004280(data_0211e900.f18);
     data_0211e900.f18 = 0;

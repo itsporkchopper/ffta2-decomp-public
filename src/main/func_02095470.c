@@ -3,8 +3,8 @@
 extern s32 func_02094160(s32 a);
 extern s32 func_02095374(u8 *p, s32 a, s32 b);
 extern u32 func_02090298(s32 a, s32 b);
-extern void func_02009650(void *d, void *s, u32 n);
-extern void func_02009594(void *d, s32 v, u32 n);
+extern void MI_CpuCopy8(void *d, void *s, u32 n);
+extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void func_0206daa0(s32 a, u8 *p);
 extern void func_0206d990(s32 a, s32 b, u8 *p, s32 c);
 
@@ -59,9 +59,9 @@ s32 func_02095470(u8 *p, s32 a1, s32 a2, s32 a3, s32 e4, s32 e5, s32 e6)
         if (e[1] == 0xff) {
             goto out;
         }
-        func_02009650(p + (i + 1) * 4, p + i * 4, (16 - (i + 1 + m)) * 4);
+        MI_CpuCopy8(p + (i + 1) * 4, p + i * 4, (16 - (i + 1 + m)) * 4);
         m++;
-        func_02009594(p + (16 - m) * 4, 0, 4);
+        MI_CpuFill8(p + (16 - m) * 4, 0, 4);
         goto c2;
     inc:
         i++;

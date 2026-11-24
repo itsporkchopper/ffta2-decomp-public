@@ -11,7 +11,7 @@ typedef struct E {
     u32 x;
 } E;
 
-extern s32 func_02014120(u32 a, u32 b);
+extern s32 strcmp(u32 a, u32 b);
 
 E *func_020e4dd8(u8 *o, u32 type, u32 key)
 {
@@ -30,7 +30,7 @@ body:
         if (e->st != 1 && e->st != 2 && e->st != 4) {
             switch (ty) {
             case 0: case 1: case 2:
-                if (func_02014120(key, e->v) == 0) return e;
+                if (strcmp(key, e->v) == 0) return e;
                 break;
             case 6:
                 if (key == e->v) return e;

@@ -7,14 +7,14 @@ extern void func_ov012_02133b28(void);
 extern void func_ov012_02133c30(void);
 extern void func_ov012_02133e14(void);
 extern void func_ov012_02133f0c(void);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020b1cfc(s32, s32, void *, void *);
 extern void func_020b25c8(u32);
 
 void func_ov012_021332dc(u32 *self) {
     B b;
     A a;
-    func_02009594(&a, 0, 0x18);
+    MI_CpuFill8(&a, 0, 0x18);
     b.z = 0;
     b.v = self[0];
     b.a = &a;

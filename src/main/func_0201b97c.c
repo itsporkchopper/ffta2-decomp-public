@@ -7,17 +7,17 @@ typedef struct {
     u8 f3d;
 } Ch;
 
-extern Ch *func_0201a864(void *list, Ch *prev);
+extern Ch *NNS_FndGetNextListObject(void *list, Ch *prev);
 extern void func_0201a7a0(void *list, Ch *at, Ch *n);
 
 void func_0201b97c(void *list, Ch *c)
 {
-    Ch *p = func_0201a864(list, 0);
+    Ch *p = NNS_FndGetNextListObject(list, 0);
     while (p != 0) {
         if (c->f3d < p->f3d) {
             break;
         }
-        p = func_0201a864(list, p);
+        p = NNS_FndGetNextListObject(list, p);
     }
     func_0201a7a0(list, p, c);
     c->f4 = list;

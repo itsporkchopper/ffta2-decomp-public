@@ -51,7 +51,7 @@ extern u8 data_ov006_021361d0[], data_ov006_021361e4[];
 extern s32 func_02020014(void);
 extern void func_02020070(s32);
 extern void *func_0201f134(s32, s32, s32, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u16 *func_0201f54c(void);
 extern void func_020210b4(s32);
 extern void func_020a1b3c(s32);
@@ -124,7 +124,7 @@ w0:
     if (func_02020014() == 0) { a->f(1); goto w0; }
     func_02020070(0x40000);
     data_ov006_02136200 = func_0201f134(6, 0x5d8, 3, 1);
-    func_02009594(data_ov006_02136200, 0, 0x5d8);
+    MI_CpuFill8(data_ov006_02136200, 0, 0x5d8);
     data_ov006_02136200->f248 = -1;
     data_ov006_02136200->sfc = -1;
     {
@@ -155,14 +155,14 @@ w0:
         func_ov006_02133be8(6);
         {
             G *g = data_ov006_02136200;
-            func_02009594(g->f530, 0, 0x28);
+            MI_CpuFill8(g->f530, 0, 0x28);
             *(s32 *)(g->f530 + 0x1c) = -1;
             *(s32 *)(g->f530 + 0x20) = 5;
             func_02101bc0(data_ov006_02136200->f530, 0x52, 2);
         }
         {
             u8 *g = (u8 *)data_ov006_02136200 + 0x158;
-            func_02009594(g + 0x400, 0, 0x24);
+            MI_CpuFill8(g + 0x400, 0, 0x24);
             *(s32 *)(g + 0x418) = -1;
             *(s32 *)(g + 0x41c) = 5;
             func_02101bc0((u8 *)data_ov006_02136200 + 0x558, 0x51, 2);

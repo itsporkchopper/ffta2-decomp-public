@@ -2,13 +2,13 @@
 typedef struct { s32 f0; s32 f4; u8 f8; u8 f9; u8 fa; u8 fb; } O;
 typedef struct { s32 f0; s32 f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 fd; u8 fe; u8 ff; s32 f10; s32 f14; } E;
 extern s32 func_0201d65c(void);
-extern void func_02006be8(void *, const char *, ...);
+extern void OS_SPrintf(void *, const char *, ...);
 extern E *func_020a3ce8(void *, s32);
 extern const char data_0211d140[];
 s32 func_020a477c(O *o) {
     u8 buf[0x80];
     E *e;
-    func_02006be8(buf, data_0211d140, func_0201d65c(), o->f4);
+    OS_SPrintf(buf, data_0211d140, func_0201d65c(), o->f4);
     e = func_020a3ce8(buf, o->f8 == 2 ? 3 : 6);
     e->fa = 2;
     e->f10 = o->f8;

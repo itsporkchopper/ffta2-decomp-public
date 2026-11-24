@@ -14,12 +14,12 @@ typedef struct {
 } R;
 extern u32 (data_ov007_02142970[]);
 extern u8 *func_020cb288(u32 a);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020f4f40(u32 a, u32 b);
 extern u32 func_ov007_02136304(R *r);
 extern u8 *func_020bd270(void);
 extern s32 func_ov007_0213df14(u32 a);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
@@ -39,7 +39,7 @@ u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
     u32 c1, c2;
 
     d = func_020cb288(a);
-    func_02009594(&r, 0, 0x20);
+    MI_CpuFill8(&r, 0, 0x20);
     if (d[0] == 4) r.f0 = 1;
     r.f4 = func_020f4f40(a, data_ov007_02142970[1]);
     r.f8 = 0;
@@ -113,6 +113,6 @@ u32 func_ov007_0213df34(u32 a, void *out, s32 flag)
         r.cnt2 = c2;
         r.cnt3 = 0;
     }
-    if (out != 0) func_02009650(&r, out, 0x20);
+    if (out != 0) MI_CpuCopy8(&r, out, 0x20);
     return ret;
 }

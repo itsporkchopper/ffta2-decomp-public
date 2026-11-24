@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xa]; u16 h; } O;
 extern s32 func_020cbab8(void);
 extern u32 func_02096a58(s32);
 extern u8 *func_020bd280(void);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u32 func_020b4e18(void *, s32);
 extern void func_0208a780(void *, void *, s32, s32, void *);
 extern void func_02097a0c(void);
@@ -40,7 +40,7 @@ s32 func_02097a24(void)
     }
     key = func_02096a58(0) & 0xff;
     q = func_020bd280();
-    func_02009594(arr, 0, 0x30);
+    MI_CpuFill8(arr, 0, 0x30);
     i = 0;
     goto c1;
 b1:

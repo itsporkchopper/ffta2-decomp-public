@@ -1,13 +1,13 @@
 #include "types.h"
 
 typedef struct { u32 a; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 
 typedef struct { s8 v; u8 pad[7]; } E;
 
 E *func_ov004_021343a8(void)
 {
-    u8 *b = data_ov004_0213e0c8.p;
+    u8 *b = gAuction.p;
     int i = 0;
     goto cond;
 body:

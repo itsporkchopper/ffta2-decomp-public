@@ -9,7 +9,7 @@ typedef struct { P2 *f0; u8 *f4; u8 *f8; u8 p0[8]; void *f14; u8 p1[0x18]; s8 f3
 typedef struct R { struct R *next; u8 p0[0x2c]; E e[4]; u8 p1[0x140 - 0x30 - 4 * 0x44]; s16 f140; } R;
 typedef struct { u8 pad[0x5fa0]; G *g; R *list; } S;
 
-extern void func_02009650(void *a, void *b, void *c);
+extern void MI_CpuCopy8(void *a, void *b, void *c);
 extern void func_0201f188(void *p);
 extern void func_02042778(void);
 extern void *func_02041624(void *a, u32 b);
@@ -23,7 +23,7 @@ b##head##fld: \
     f = q->fld; \
     if (q->f10 != 0) { \
         v = s->g->fdc(f); \
-        func_02009650(q->f10, v, f); \
+        MI_CpuCopy8(q->f10, v, f); \
         func_0201f188(q->f10); \
         q->f10 = v; \
     } \
@@ -40,7 +40,7 @@ e##head##fld: \
     if (q->f10 != 0) { \
         v = s->g->fd8(f); \
         if (v == 0) goto n##head##fld; \
-        func_02009650(q->f10, v, f); \
+        MI_CpuCopy8(q->f10, v, f); \
         func_0201f188(q->f10); \
         q->f10 = v; \
     } \

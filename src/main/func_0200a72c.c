@@ -6,7 +6,7 @@ struct S { N *a; S *b; };
 typedef struct { u8 pad[0x18]; S s[4]; } O;
 extern void func_02009df0(void);
 extern void func_02009e04(void);
-extern void func_02007b60(void *, u32);
+extern void DC_StoreRange(void *, u32);
 void func_0200a72c(O *o, u32 i, N *n) {
     func_02009df0();
     if (o->s[i].a != 0) {
@@ -18,7 +18,7 @@ void func_0200a72c(O *o, u32 i, N *n) {
         p = o->s[i].a->f18;
         if (&o->s[i] == p) {
             o->s[i].a->f18 = o->s[i].b;
-            func_02007b60(o->s[i].a, 0x3c);
+            DC_StoreRange(o->s[i].a, 0x3c);
         } else {
             if (p != 0) {
                 do {
@@ -28,7 +28,7 @@ void func_0200a72c(O *o, u32 i, N *n) {
                 } while (p != 0);
             }
             p->b = o->s[i].b;
-            func_02007b60(p, 8);
+            DC_StoreRange(p, 8);
         }
     }
     {
@@ -38,6 +38,6 @@ void func_0200a72c(O *o, u32 i, N *n) {
         o->s[i].a = n;
     }
     func_02009e04();
-    func_02007b60(o, 0x3c);
-    func_02007b60(n, 0x3c);
+    DC_StoreRange(o, 0x3c);
+    DC_StoreRange(n, 0x3c);
 }

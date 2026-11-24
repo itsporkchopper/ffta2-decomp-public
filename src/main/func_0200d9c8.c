@@ -17,8 +17,8 @@ typedef struct {
 
 extern T data_021209d0;
 extern void func_0200ab20(void);
-extern s32 func_0200ac78(u32, u32);
-extern void func_0200ac2c(u32, void *);
+extern s32 PXI_IsCallbackReady(u32, u32);
+extern void PXI_SetFifoRecvCallback(u32, void *);
 extern void func_0200d748(void);
 
 void func_0200d9c8(void)
@@ -35,7 +35,7 @@ void func_0200d9c8(void)
     data_021209d0.f34 = 0;
     data_021209d0.f3a = 0;
     data_021209d0.f38 = 0;
-    while (func_0200ac78(6, 1) == 0) {
+    while (PXI_IsCallbackReady(6, 1) == 0) {
     }
-    func_0200ac2c(6, func_0200d748);
+    PXI_SetFifoRecvCallback(6, func_0200d748);
 }

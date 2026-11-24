@@ -2,12 +2,12 @@
 
 typedef struct { void (*fn)(u32); u32 flag; u32 arg; } Ent;
 extern Ent data_0211e96c[];
-extern u32 func_02006738(u32);
+extern u32 OS_EnableIrqMask(u32);
 
 void func_020066c4(u32 i, void (*fn)(u32), u32 arg)
 {
     data_0211e96c[i].fn = fn;
     data_0211e96c[i].arg = arg;
-    func_02006738(1 << (i + 3));
+    OS_EnableIrqMask(1 << (i + 3));
     data_0211e96c[i].flag = 1;
 }

@@ -6,7 +6,7 @@ typedef struct {
     u8 pad1[0xec - 0xdc]; s32 ox; s32 oy;
     u8 pad2[0x1bc - 0xf4]; P *p; P *q;
 } S;
-extern S *data_ov003_0213f0a0;
+extern S *gWorldMap;
 extern const s8 data_ov003_0213ee2c[];
 extern s32 func_020d0c50(u32 a);
 extern void func_ov003_0213dd74(void);
@@ -15,14 +15,14 @@ void func_ov003_0213e6a0(void)
 {
     s32 k = (func_020d0c50(0x16) == 9) ? 10 : 9;
     s32 v = data_ov003_0213ee2c[k];
-    T *t = (T *)(data_ov003_0213f0a0->tbl + 8);
-    data_ov003_0213f0a0->q->x = t[v].x << 12;
-    data_ov003_0213f0a0->p->x = data_ov003_0213f0a0->q->x;
-    data_ov003_0213f0a0->q->y = t[v].y << 12;
-    data_ov003_0213f0a0->p->y = data_ov003_0213f0a0->q->y;
-    data_ov003_0213f0a0->p->z = 0;
-    data_ov003_0213f0a0->ox = (t[v].x + 0x80) << 12;
-    data_ov003_0213f0a0->oy = 0;
+    T *t = (T *)(gWorldMap->tbl + 8);
+    gWorldMap->q->x = t[v].x << 12;
+    gWorldMap->p->x = gWorldMap->q->x;
+    gWorldMap->q->y = t[v].y << 12;
+    gWorldMap->p->y = gWorldMap->q->y;
+    gWorldMap->p->z = 0;
+    gWorldMap->ox = (t[v].x + 0x80) << 12;
+    gWorldMap->oy = 0;
     func_ov003_0213dd74();
     func_ov003_02134d80();
 }

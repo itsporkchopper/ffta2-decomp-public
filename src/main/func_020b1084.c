@@ -60,7 +60,7 @@ extern Sr *func_020afa98();
 extern s32 func_020b103c(u32 t);
 extern s32 func_020b0ff4(u32 t);
 extern El **func_0201f134(s32 a, s32 b, s32 c, s32 d);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020afac4(El *e, u32 a);
 extern void func_020afea8(El *e, u32 a);
 extern void func_020b04a4(El *e, u32 a, s32 k);
@@ -108,7 +108,7 @@ c1:
         fl = sz < 0 ? 0 : (m = sz, 1);
         c->arr = func_0201f134(3, m >= 0 ? m : -m, 2, fl);
     }
-    func_02009594(c->arr, 0, m);
+    MI_CpuFill8(c->arr, 0, m);
     c->f1c_0 = 1;
     c->f14 = h->b1 << 15;
     c->a = a;

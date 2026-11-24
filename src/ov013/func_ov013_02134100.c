@@ -33,11 +33,11 @@ extern void func_ov013_02136734(void *f);
 extern void func_ov013_0213563c(s32 a);
 extern void func_0201ddf0(void *self, void *f);
 extern void func_0201ddf8(void *self, void *f);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_ov013_02134024(void *self, s32 id);
 extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
 extern void func_02057458(s32 a);
-extern s32 func_ov013_02135668(void);
+extern s32 WH_GetSystemState(void);
 extern void func_ov013_02135cc0(void);
 extern void func_ov013_02132fdc(s32 a);
 extern s32 func_0201ead8(void);
@@ -88,8 +88,8 @@ void func_ov013_02134100(Self *self)
     func_ov013_0213563c(0x400563);
     func_0201ddf0(self, func_ov013_02133f30);
     func_0201ddf8(self, func_ov013_02133fa0);
-    func_02009594(data_ov013_0213d1a0, 0, 0x40);
-    func_02009594(data_ov013_0213d1e0, 0, 0x20);
+    MI_CpuFill8(data_ov013_0213d1a0, 0, 0x40);
+    MI_CpuFill8(data_ov013_0213d1e0, 0, 0x20);
     i = 0;
     goto c0;
 b0:
@@ -106,7 +106,7 @@ c0:
     data_ov013_0213d18c = 0;
     r7 = 1;
     for (;;) {
-        if (func_ov013_02135668() == 8) {
+        if (WH_GetSystemState() == 8) {
             func_ov013_02135cc0();
             r7 = 0;
             func_ov013_02132fdc(r7);
@@ -144,7 +144,7 @@ c0:
             data_ov013_02138200 = 0;
         }
         func_020539bc(h, (u8)data_ov013_02138201);
-        if (func_ov013_02135668() == 3) {
+        if (WH_GetSystemState() == 3) {
             self->cb(1);
             goto next;
         }
@@ -188,15 +188,15 @@ done:
     if (func_ov013_02135678() == 0x14 || func_ov013_02135678() == 0xc) {
         data_ov013_0213d18e = 5;
     }
-    if (func_ov013_02135668() == 9 || func_ov013_02135668() == 10) {
+    if (WH_GetSystemState() == 9 || WH_GetSystemState() == 10) {
         func_ov013_02135ca4();
-        for (;;) { if (func_ov013_02135668() == 1) break; self->cb(1); }
+        for (;;) { if (WH_GetSystemState() == 1) break; self->cb(1); }
     }
     func_0201ddf0(self, 0);
     func_0201ddf8(self, 0);
-    if (func_ov013_02135668() == 2) func_ov013_021350f8();
+    if (WH_GetSystemState() == 2) func_ov013_021350f8();
     func_ov013_02135cc0();
-    for (;;) { if (func_ov013_02135668() == 1) break; self->cb(1); }
+    for (;;) { if (WH_GetSystemState() == 1) break; self->cb(1); }
     func_ov013_02135d7c();
     if (func_020574cc() != 0) {
         data_ov013_0213d18e = 6;

@@ -1,8 +1,8 @@
 #include "types.h"
 
 typedef struct { u32 a; u8 *p; u8 *q; } G;
-extern G data_ov004_0213e0c8;
-extern void func_02009594(void *p, s32 v, s32 n);
+extern G gAuction;
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020b293c(void *self);
 extern void func_020a42d0(u32 a, void *b, u32 c, s32 d);
 
@@ -24,7 +24,7 @@ void func_ov004_021357c8(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag
     s32 v;
 
     v = value;
-    if (*(u32 *)(data_ov004_0213e0c8.q + 0x4c) == 0) return;
+    if (*(u32 *)(gAuction.q + 0x4c) == 0) return;
     cnt = 0;
     for (;;) {
         digits[cnt] = (u8)(v % 10);
@@ -36,7 +36,7 @@ void func_ov004_021357c8(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag
     idx = 0;
     if (flag != 0) base = 11;
     oam = *(u32 *)(self + 0x44);
-    func_02009594(&s, 0, 0x20);
+    MI_CpuFill8(&s, 0, 0x20);
     s.b = tile;
     s.d = pal;
     s.m = 0x1f;
@@ -53,7 +53,7 @@ void func_ov004_021357c8(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag
         s.h = (t / 64) * 8;
         s.c = x;
         func_020b293c(self);
-        func_020a42d0(*(u32 *)(data_ov004_0213e0c8.q + 0x4c), &s, oam, 1);
+        func_020a42d0(*(u32 *)(gAuction.q + 0x4c), &s, oam, 1);
         x = (s16)(x - 8);
         idx++;
         cnt--;

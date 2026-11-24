@@ -10,7 +10,7 @@ typedef struct {
     u32 b0 : 1; u32 brest : 31;
 } L;
 typedef struct { u8 pad[0xd0]; s32 fd0; } O;
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_02091a9c(s32);
 extern s32 func_020e6010(L *);
 extern void func_020e5354(void);
@@ -20,7 +20,7 @@ extern void func_020dafbc(s32);
 void func_020db8b8(O *o, s32 a, s32 flag)
 {
     L l;
-    func_02009594(&l, 0, 0x34);
+    MI_CpuFill8(&l, 0, 0x34);
     *(O **)((u8 *)&l + 0x28) = o;
     if (flag != 0) {
         func_02091a9c(a + 0x2ee0);
@@ -30,7 +30,7 @@ void func_020db8b8(O *o, s32 a, s32 flag)
         l.h24 = 0xa839;
         l.h2c = 3;
     }
-    func_02009594(&l, 0, 0x24);
+    MI_CpuFill8(&l, 0, 0x24);
     l.f0 = 1;
     l.fc = 0;
     l.f18 = 0;

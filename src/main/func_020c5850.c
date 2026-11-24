@@ -8,7 +8,7 @@ extern s32 func_020b5424(u32 a, u32 b);
 extern O *func_020c0dd0(S *s, u32 a, u32 b);
 extern s32 func_020c0e98(S *s, u32 a, u32 b);
 extern s32 func_020c56fc(S *s, s8 *buf, u32 x, u32 y);
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 extern void func_020c5714(S *s, s8 *buf, u32 x, u32 y, s32 v, u32 add);
 
 #pragma opt_propagation off
@@ -41,8 +41,8 @@ body:
     {
         flag = 1;
         if (o->f20 & 0x10) {
-            s32 dx = func_02011d18(cx - list[k].x);
-            s32 dy = func_02011d18(cy - list[k].y);
+            s32 dx = abs(cx - list[k].x);
+            s32 dy = abs(cy - list[k].y);
             if (dx + dy <= 2) {
                 if (dx == 0 || dy == 0) {
                     flag = 0;

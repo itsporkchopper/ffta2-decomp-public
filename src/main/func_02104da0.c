@@ -34,7 +34,7 @@ typedef struct {
     void *f50;
 } W;
 
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02104cf0(E *, s32);
 extern void *func_020e5f60(void *);
 extern void func_020b278c(void *, s32, s32, s32, s32);
@@ -45,7 +45,7 @@ extern s32 func_020e5490(void *);
 extern s32 func_020e5540(void *);
 extern void func_020b2658(void *);
 extern void func_020e5560(void *);
-extern s32 func_020b27f8(void *, s32);
+extern s32 Stub_ReturnZero(void *, s32);
 
 #pragma opt_strength_reduction off
 s32 func_02104da0(O *o, Msg *m)
@@ -61,10 +61,10 @@ s32 func_02104da0(O *o, Msg *m)
         *(s32 *)((u8 *)o + 0x80) = 0;
         o->f84 = 0;
         o->f88 = a->f4;
-        func_02009594(&w, 0, 0x54);
+        MI_CpuFill8(&w, 0, 0x54);
         w.f4c = o->f88->a;
         w.f50 = o;
-        func_02009594(&w, 0, 0x4c);
+        MI_CpuFill8(&w, 0, 0x4c);
         w.f20 = 0;
         w.f24 = 0;
         w.f4 = 1;
@@ -131,7 +131,7 @@ s32 func_02104da0(O *o, Msg *m)
         break;
     case 0: case 2: case 4: case 5: case 7: case 9: case 10: case 11: case 12: case 13: case 15:
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

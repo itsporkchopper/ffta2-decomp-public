@@ -37,7 +37,7 @@ extern struct {
 
 extern s32 func_020672ec(void);
 extern C *func_020d0fe0(S *, u32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_ov000_01fff668(void *, u32);
 extern void func_ov000_01fff130(void *, void *, u32);
 extern s32 func_02029d7c(s32);
@@ -93,7 +93,7 @@ void func_020d1e80(S *s)
     if (data_021315cc.f0 != 0) {
         if (o->f_fd == 1 && o->f_fc == 2) {
             e = func_020d0fe0(s, data_021315cc.f8);
-            if (e != 0) func_02009650((void *)data_021315cc.fc, e->f4, data_021315cc.f10);
+            if (e != 0) MI_CpuCopy8((void *)data_021315cc.fc, e->f4, data_021315cc.f10);
             data_021315cc.f0 = 0;
         }
     }

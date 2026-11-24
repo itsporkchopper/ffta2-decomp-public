@@ -14,10 +14,10 @@ typedef struct Obj {
     Req *c0;
 } Obj;
 
-extern void func_02009594(void *p, u32 v, u32 n);
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 s);
-extern void func_020072d4(u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 s);
+extern void OS_SleepThread(u32 n);
 extern void func_02007130(void);
 extern struct { u32 a; u8 pad[0x22]; u8 b; } data_02121568;
 
@@ -27,19 +27,19 @@ void func_02010f9c(Obj *self)
     u32 s;
     void (*f1)(Req *);
     for (;;) {
-        func_02009594(&req, 0, 0x24);
-        s = func_02008b2c();
+        MI_CpuFill8(&req, 0, 0x24);
+        s = OS_DisableInterrupts();
         if (self->c0 == 0) {
             do {
-                func_020072d4(0);
+                OS_SleepThread(0);
             } while (self->c0 == 0);
         }
         req = *self->c0;
-        func_02008b40(s);
+        OS_RestoreInterrupts(s);
         if (req.f0 != 0) {
             req.r = req.f0(&req);
         }
-        s = func_02008b2c();
+        s = OS_DisableInterrupts();
         f1 = req.f1;
         data_02121568.b = 0;
         if (f1 != 0) {
@@ -47,7 +47,7 @@ void func_02010f9c(Obj *self)
         }
         if (data_02121568.a == 0) break;
         self->c0 = 0;
-        func_02008b40(s);
+        OS_RestoreInterrupts(s);
     }
     func_02007130();
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 *buf; u32 pos; } Q;
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 u32 func_020d3bf4(Q *q, void *r1)
 {
     u8 *buf = q->buf;
@@ -29,7 +29,7 @@ u32 func_020d3bf4(Q *q, void *r1)
     case 16: n = 8; break;
     case 17: n = 4; break;
     }
-    func_02009650(buf + pos, r1, n);
+    MI_CpuCopy8(buf + pos, r1, n);
     q->pos += n;
     return 0;
 }

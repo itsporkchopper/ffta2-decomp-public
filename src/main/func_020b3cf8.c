@@ -34,7 +34,7 @@ typedef struct { u8 pad[0xc4]; s32 lo : 8; s32 b8 : 1; } OS;
 
 extern u32 func_020b3968(O *o);
 extern u32 func_020b397c(O *o);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca7b4(u8 *p, s32 x, s32 y, s32 k);
 extern s32 func_020ca85c(u8 *p, s32 x, s32 y, s32 k);
 extern s32 func_020ca90c(u8 *p, s32 x, s32 y);
@@ -94,7 +94,7 @@ s32 func_020b3cf8(O *o, u16 *p9, u16 k8, s32 flag, u16 k5)
     old14 = o->fa8;
     if (flag != 0) goto L41c0;
     if (o->f8c == 0) goto L41c0;
-    if (func_020ca3f8(&pr[1], &pr[0]) == 0) goto L41c0;
+    if (Touch_GetPos(&pr[1], &pr[0]) == 0) goto L41c0;
     if ((k5 & 5) == 0) goto L3f0c;
     r6 = func_020ca7b4(o->f8c, pr[1], pr[0], 1);
     s10 = func_020ca7b4(o->f8c, pr[1], pr[0], 6);
@@ -152,7 +152,7 @@ L3f0c:
 L3fc4:
     if (o->b7 == 0 || o->faa == 0) goto L41c0;
     if ((k5 & 0xc) == 0) goto L41c0;
-    if (func_020ca3f8(&pr[1], &pr[0]) == 0) goto L41c0;
+    if (Touch_GetPos(&pr[1], &pr[0]) == 0) goto L41c0;
     r6 = func_020ca85c(o->f8c, pr[1], pr[0], 2);
     s10 = func_020ca7b4(o->f8c, pr[1], pr[0], 2);
     if (r6 != -1) {

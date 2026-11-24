@@ -11,7 +11,7 @@ typedef struct {
 extern u32 func_02049dac(u32, u32);
 extern u32 func_02030338(u32, u32);
 extern void func_0204a2bc(u32, u32, u32, u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020278d8(void *);
 extern void func_020304dc(u32, u32);
 extern void func_02030454(u32);
@@ -26,7 +26,7 @@ void func_02021af4(void)
     r5 = func_02049dac(0, 1);
     r4 = func_02030338(r5, 2);
     func_0204a2bc(0, 0, r5, r4);
-    func_02009594(&b, 0, 0x24c);
+    MI_CpuFill8(&b, 0, 0x24c);
     b.b0 = 2;
     b.h4 = 0;
     func_020278d8(&b);

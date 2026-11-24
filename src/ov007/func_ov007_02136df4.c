@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02009594(void *a, u32 b, u32 c);
+extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020850f8(u32 a, u32 b, u32 c);
 extern void func_0204abc8(void *a, u32 b);
 extern void func_0204acf4(void *a, void *b, u32 c);
@@ -16,7 +16,7 @@ void func_ov007_02136df4(u8 *p, u32 idx)
     if (p[0x7c] != 3) return;
     if (idx >= 7) return;
     p[0x84] = idx;
-    func_02009594(data_ov007_02142984, 0, 0x3e);
+    MI_CpuFill8(data_ov007_02142984, 0, 0x3e);
     r = func_020850f8(0x4274, 0, 0);
     func_0204abc8(data_ov007_02142984, r);
     v = data_ov007_021425ea[idx];

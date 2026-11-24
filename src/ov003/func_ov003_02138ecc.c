@@ -5,10 +5,10 @@ typedef struct { u8 pad[0x10]; Img *img; } H;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } Obj;
 typedef struct { u8 pad[0x12]; u8 f; u8 pad2[5]; } Ent;
 typedef struct { u8 pad[0x140]; Ent *t; } G;
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern const char data_ov003_0213f014[];
 extern s32 func_020d0bf8(u16 a);
-extern void func_02013f5c(void *buf, const char *fmt, s32 a);
+extern void sprintf(void *buf, const char *fmt, s32 a);
 extern H *func_0201fe48(void *buf, s32 a);
 extern s32 func_02020000(H *h);
 extern void func_0201ffe8(H *h);
@@ -22,14 +22,14 @@ void func_ov003_02138ecc(Obj *obj, s8 *dst, s32 w, s32 start, s32 end, void *buf
 {
     goto test;
 body:
-    if (data_ov003_0213f0a0->t[start].f != 0 && func_020d0bf8(start + 0x6a) != 0) {
+    if (gWorldMap->t[start].f != 0 && func_020d0bf8(start + 0x6a) != 0) {
         H *h;
         Img *im;
         s32 half;
         s32 x;
         s8 *src;
         s32 y;
-        func_02013f5c(buf, data_ov003_0213f014, start);
+        sprintf(buf, data_ov003_0213f014, start);
         h = func_0201fe48(buf, 6);
         im = h->img;
         for (;;) {

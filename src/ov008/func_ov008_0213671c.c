@@ -59,7 +59,7 @@ extern u8 *func_020b1888(void *, u32);
 extern void func_020b3790(void *, void *);
 extern u32 func_020b3968(void *);
 extern void *func_02030214(u32, u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020a5278(void *, u32, u32);
 extern void func_020b0c04(u32, u32);
 extern void func_020b4c24(void *, void *, u32, u32);
@@ -80,7 +80,7 @@ extern void func_020caa18(void *);
 extern void func_020e0b90(u32);
 extern void func_02030454(void *);
 extern void func_020a2d04(u32);
-extern s32 func_020b27f8(void *, u32);
+extern s32 Stub_ReturnZero(void *, u32);
 extern s32 func_ov008_02136434(void);
 
 typedef struct {
@@ -145,7 +145,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         goto c1;
     b1:
         o->p90[i] = (u32)func_02030214(0x80, 0);
-        func_02009594((void *)o->p90[i], 0, 0x80);
+        MI_CpuFill8((void *)o->p90[i], 0, 0x80);
         i++;
     c1:
         if (i < o->b8c) goto b1;
@@ -236,7 +236,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         break;
     }
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

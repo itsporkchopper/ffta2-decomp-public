@@ -3,7 +3,7 @@ typedef struct {
     u16 f0, f2, f4;
     struct { u16 a, b, c, d; } e[1];
 } Out;
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
 #pragma opt_strength_reduction off
 u32 func_ov007_0213d7f8(u8 *a, Out *out)
@@ -12,7 +12,7 @@ u32 func_ov007_0213d7f8(u8 *a, Out *out)
     u8 *s;
 
     if (a == 0 || out == 0) return 0;
-    func_02009594(out, 0, 0x1e);
+    MI_CpuFill8(out, 0, 0x1e);
     if (a[0x7c] == 0) {
         s = *(u8 **)(a + 0xa8);
         out->f4 = s[0];

@@ -9,7 +9,7 @@ typedef struct { u8 p[0x21]; u8 f21; } C;
 typedef struct { u8 a[0x3e]; u8 b[0x3e]; } W;
 extern Row data_0211b53c[];
 extern Row data_0211b4c4[];
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern C *func_020cb288(u32);
 extern u32 func_020b4e18(u32, u32);
 extern void *func_020850f8(u32, u32, u32);
@@ -46,7 +46,7 @@ s32 func_020fc46c(A *a)
     s32 r8;
     s32 fl;
     u32 k;
-    func_02009594(&w, 0, 0x7c);
+    MI_CpuFill8(&w, 0, 0x7c);
     a->f93 = 0;
     c = func_020cb288(a->f86);
     k = a->f91;
@@ -78,7 +78,7 @@ s32 func_020fc46c(A *a)
     func_0204ab94(w.b);
     func_0204ab94(w.a);
     c = (C *)func_0204acf4(a->fa0, w.a, w.b);
-    func_02009594(&w, 0, 0x7c);
+    MI_CpuFill8(&w, 0, 0x7c);
     switch (t->f8) {
     case 0: r8 = a->f88; break;
     case 1: r8 = a->f89; break;

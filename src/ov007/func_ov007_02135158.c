@@ -42,12 +42,12 @@ typedef struct {
 
 extern u8 data_ov007_02142284[];
 extern S *data_ov007_02142960;
-extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_020e501c(void *a, u32 b, void *c);
 extern void func_020e50b8(u32 a);
 extern void func_020b278c(S *a, u32 b, u32 c, u32 d, u32 e);
-extern u32 func_020b27f8(S *a, u32 b);
+extern u32 Stub_ReturnZero(S *a, u32 b);
 extern void func_020b25c8(S *a);
 extern void func_020f5b00(u32 a, void *b);
 extern void func_ov007_0213d78c(u32 a);
@@ -81,12 +81,12 @@ u32 func_ov007_02135158(S *a, M *m)
         a->f2c8 = 0;
         a->f2d0 = 0;
         a->f2cc = 0;
-        func_02009594((u8 *)a + 0xac, 0, 0x20);
-        func_02009594((u8 *)a + 0xcc, 0, 0x1f0);
+        MI_CpuFill8((u8 *)a + 0xac, 0, 0x20);
+        MI_CpuFill8((u8 *)a + 0xcc, 0, 0x1f0);
         if (r != 0) {
             a->b83 = r->b0;
-            func_02009650(r->f8, (u8 *)a + 0xac, 0x20);
-            func_02009650(r->f28, (u8 *)a + 0xcc, 0x1f0);
+            MI_CpuCopy8(r->f8, (u8 *)a + 0xac, 0x20);
+            MI_CpuCopy8(r->f28, (u8 *)a + 0xcc, 0x1f0);
             a->b4 = r->f4;
             if (a->b4) {
                 a->b7 = 1;
@@ -154,7 +154,7 @@ u32 func_ov007_02135158(S *a, M *m)
         data_ov007_02142960 = 0;
         break;
     default:
-        return func_020b27f8(a, 0);
+        return Stub_ReturnZero(a, 0);
     }
     return 0;
 }

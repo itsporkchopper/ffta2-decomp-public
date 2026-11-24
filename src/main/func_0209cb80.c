@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[8]; u32 f8; u8 pad2[0x10]; void *f1c; } O;
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02086e90(void *p);
 extern s32 func_0208a5a4(u32 a);
 #pragma opt_lifetimes off
@@ -16,7 +16,7 @@ s32 func_0209cb80(O *o, u8 *p)
     c = p[4];
     a = (t >> 4) & 0xf;
     b = t & 0xf;
-    func_02009594(&s, 0, 0x10);
+    MI_CpuFill8(&s, 0, 0x10);
     s.a = a;
     s.b = b;
     s.c = c;

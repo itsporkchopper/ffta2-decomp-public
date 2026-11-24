@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x6c0]; u8 f6c0; u8 pad2[0x15]; u8 f6d6; u8 pad3[0x95]; 
 extern G5 data_02130510;
 extern s32 data_02130c04[];
 extern void func_020ad230(s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_02061300(void *, s32, s32);
 extern void func_020a6b64(s32);
 #pragma opt_lifetimes off
@@ -28,7 +28,7 @@ body:
     e = &data_0213073c[i];
     e->b0 = 1;
     e->f4 = type;
-    func_02009594(e->ids, 0, 0x24);
+    MI_CpuFill8(e->ids, 0, 0x24);
     if (type == 6) {
         if (data_02130510.f6d6 != 0) {
             j = 0;

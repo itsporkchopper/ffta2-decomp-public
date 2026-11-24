@@ -2,14 +2,14 @@
 typedef struct { u8 pad[0x24]; u8 b24[0x58]; u8 b7c; u8 pad7d[3]; u16 h80; u16 h82; u8 b84; u8 pad85[11]; u32 f90; u8 f94[0xc]; u32 fa0; u32 fa4; } O;
 typedef struct { u32 id; u32 *p; } M;
 extern u8 data_0211e648[];
-extern void func_02009594(void *a, u32 b, u32 c);
+extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020e501c(void *a, s32 b, void *c);
 extern void func_020e50b8(u32 a);
 extern void func_020fecf0(O *o);
 extern void func_020fee04(O *o);
 extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b25c8(void *o);
-extern void func_020b27f8(void *o, s32 a);
+extern void Stub_ReturnZero(void *o, s32 a);
 s32 func_020ff11c(O *o, M *m)
 {
     switch (m->id) {
@@ -19,7 +19,7 @@ s32 func_020ff11c(O *o, M *m)
         o->h82 = 0;
         o->b84 = 0;
         o->f90 = 0;
-        func_02009594(o->f94, 0, 0xc);
+        MI_CpuFill8(o->f94, 0, 0xc);
         o->b7c = 1;
         o->fa4 = func_020e501c(data_0211e648, 4, o);
         break;
@@ -44,7 +44,7 @@ s32 func_020ff11c(O *o, M *m)
         }
         break;
     default:
-        func_020b27f8(o, 0);
+        Stub_ReturnZero(o, 0);
         return;
     }
     return 0;

@@ -12,7 +12,7 @@ extern E *func_0207b9a0(Z *z, E *e);
 extern u32 func_0205d828(void *a, u32 b);
 extern void func_0205b654(void *a, u32 b);
 extern Q *func_020427b8(u32 n);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_0206df80(u32 a, void *b);
 extern void func_0206e078(u32 a, u16 *b, u16 *c, u16 *d);
 extern u8 func_0206deac(u32 a);
@@ -36,7 +36,7 @@ body:
     if (e->f14 != 0) {
         func_0205b654(o->f14 + 0x1b8 + 0x9c00, func_0205d828(o->f14 + 0x1b8 + 0x9c00, e->f10));
         q = func_020427b8(0x74);
-        func_02009594(q, 0, 0x74);
+        MI_CpuFill8(q, 0, 0x74);
         func_0206df80(e->f14, q->f10);
         *(V3s *)&q->h64 = *(V3s *)&q->h24;
         func_0206e078(e->f10, &q->h64, &q->h66, &q->h68);

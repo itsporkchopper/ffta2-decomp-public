@@ -1,6 +1,6 @@
 #include "types.h"
 extern u16 *func_020c0d74(void);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0208a780(void *a, void *b, s32 c, s32 d, u32 e);
 extern u32 data_0211aa50[];
 u32 func_020c4200(u8 *o, u32 k, u32 nn)
@@ -13,7 +13,7 @@ u32 func_020c4200(u8 *o, u32 k, u32 nn)
         n = t[0x400];
     } else {
         n = (u16)(o[8] * o[9]);
-        func_02009594(t, 0xff, 0x800);
+        MI_CpuFill8(t, 0xff, 0x800);
         i = 0;
         goto c;
     b:

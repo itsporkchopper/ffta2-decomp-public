@@ -5,13 +5,13 @@ typedef struct Cfg { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } Cfg;
 
 extern Cfg *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
 extern u8 *func_020b1888(u8 *p, u32 n);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020b278c(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b25c8(u8 *p);
 extern void func_020b27c4(u8 *p, u32 v);
 extern void func_020b1fdc(u8 *p);
 extern void func_020b2658(u8 *p);
-extern s32 func_020b27f8(u8 *p, u32 v);
+extern s32 Stub_ReturnZero(u8 *p, u32 v);
 extern void func_ov007_0213e8a4(u8 *p);
 extern void func_ov007_0213e764(u8 *p);
 
@@ -31,7 +31,7 @@ s32 func_ov007_0213e9b8(u8 *p, u32 *m)
         } else {
             c = func_020b1084(p + 0x24, id, 8, p);
         }
-        func_02009594(p + 0xb8, 0, 6);
+        MI_CpuFill8(p + 0xb8, 0, 6);
         r = func_020b1888(p + 0x24, 0);
         *(s16 *)(p + 0xb8) = *(s16 *)(r + 0xc);
         *(s16 *)(p + 0xba) = *(s16 *)(r + 0xe);
@@ -62,7 +62,7 @@ s32 func_ov007_0213e9b8(u8 *p, u32 *m)
         }
         break;
     default:
-        return func_020b27f8(p, 0);
+        return Stub_ReturnZero(p, 0);
     }
     return 0;
 }

@@ -1,13 +1,13 @@
 #include "types.h"
 
 typedef struct { u32 a; u8 *p; u8 *q; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct { u8 pad[0x118]; } E;
 
 #pragma opt_strength_reduction off
 s32 func_ov004_02134750(void)
 {
-    u8 *g = data_ov004_0213e0c8.q;
+    u8 *g = gAuction.q;
     s32 i = 0;
     goto cond;
 body:

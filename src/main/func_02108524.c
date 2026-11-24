@@ -3,7 +3,7 @@
 typedef struct { u32 f0; u32 f4; } G8;
 extern struct { u32 f0; u32 f4_unused; G8 *f8; u32 fc; u8 f10; } data_02132410;
 typedef struct { u16 h0; u8 b2; s8 b3; } R;
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_02108450(u16 a, s32 b);
 extern u32 *func_020a0c74(void);
 extern void func_020efae0(u32 a, void *b, u32 c, void *d);
@@ -22,7 +22,7 @@ s32 func_02108524(u16 *out, u32 type)
     u32 res;
     struct { u16 h; u8 b6; u8 b7; } q;
 
-    func_02009594(out, 0, 0x200);
+    MI_CpuFill8(out, 0, 0x200);
     if (data_02132410.f8 == 0 || (mode = data_02132410.f8->f4) == 2) {
         u32 *r = func_020a0c74();
         i = 0;

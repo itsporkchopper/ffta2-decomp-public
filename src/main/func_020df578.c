@@ -46,7 +46,7 @@ extern void func_020ca730(void *p, void *r, s32 n);
 extern void func_020ca9bc(void *p);
 extern u32 func_0201ead8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca7b4(void *p, s32 a, s32 b, s32 c);
 extern s32 func_020e0cc0(s32 n);
 extern void func_020b26d8(O *o);
@@ -55,7 +55,7 @@ extern void func_020df524(O *o);
 extern void func_020caa18(void *p);
 extern void func_020e0bc8(s32 n);
 extern void func_020e50b8(s32 h);
-extern s32 func_020b27f8(O *o, s32 n);
+extern s32 Stub_ReturnZero(O *o, s32 n);
 
 s32 func_020df578(O *self, M *m)
 {
@@ -111,7 +111,7 @@ s32 func_020df578(O *self, M *m)
         k = func_0201ead8();
         t = func_020ca450();
         if (t != 0) {
-            if (func_020ca3f8(&pr[1], &pr[0]) != 0) {
+            if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
                 if (t & 4) {
                     if (func_020ca7b4(self->f90, pr[1], pr[0], 1) >= 0) k = 0x10;
                 } else if (t & 2) {
@@ -152,7 +152,7 @@ s32 func_020df578(O *self, M *m)
         data_02131644[2] = 0;
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

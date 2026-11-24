@@ -30,7 +30,7 @@ typedef struct {
 
 extern u32 func_0201ead8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *, u8 *);
+extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca7b4(void *, u32, u32, u32);
 extern s32 func_020ca90c(void *, u32, u32);
 extern void func_020ca4bc(void);
@@ -54,7 +54,7 @@ void func_ov012_02136b54(O *o)
     if (o->f84 != 2) return;
     keys = func_0201ead8();
     if (func_020ca450() & 4) {
-        if (func_020ca3f8(&x, &y) != 0) {
+        if (Touch_GetPos(&x, &y) != 0) {
             r4 = func_020ca7b4(o->f98, x, y, 4);
             r0 = func_020ca90c(o->f98, x, y);
             if (r4 != -1 && r0 == 0) {

@@ -33,7 +33,7 @@ extern s32 func_0208acf4(void *, s32, s32, void *);
 extern s32 func_0208ac30(void *);
 extern s32 func_0208adfc();
 extern s32 func_0208af4c();
-extern void func_02006be8(void *, void *, ...);
+extern void OS_SPrintf(void *, void *, ...);
 extern s32 func_020836e8(s32, s32);
 extern void func_0201f188(void *);
 extern void func_0208bcf4(void *, u32);
@@ -113,7 +113,7 @@ s32 func_0208e6cc(void)
             else data_0212eea8.p->f0 = 6;
         } else {
             r6 = data_0212eea8.p->fa8;
-            func_02006be8(b90, data_0211cc68, r6);
+            OS_SPrintf(b90, data_0211cc68, r6);
             r5 = (s32)data_0212eea8.p;
             data_0212eea8.p->f1bc = func_0208adfc(((G *)r5)->f1c8, 6, data_0212eebc, data_0211cc7c, r6, 0);
         }
@@ -131,7 +131,7 @@ s32 func_0208e6cc(void)
             r6++;
         c6:
             if (r6 < ((volatile G *)data_0212eea8.p)->fa8) goto l6;
-            func_02006be8(b50, data_0211cc90, r5);
+            OS_SPrintf(b50, data_0211cc90, r5);
             r6 = (s32)data_0212eea8.p;
             if (((G *)r6)->fl.b8 != 0) {
                 data_0212eea8.p->f1c0 = func_0208adfc(((G *)r6)->f1c8, 5, data_0212eeb8, data_0211cca4, r5, &vc);
@@ -156,7 +156,7 @@ s32 func_0208e6cc(void)
         c7:
             if (i < ((volatile G *)data_0212eea8.p)->fa8) goto l7;
             if (data_0212eea8.p->f4 < (*(T * volatile *)&data_0212eec0)->e[i].f3) r5 += data_0212eea8.p->f4;
-            func_02006be8(b10, data_0211cccc, r5);
+            OS_SPrintf(b10, data_0211cccc, r5);
             r6 = (s32)data_0212eea8.p;
             data_0212eea8.p->f1c4 = func_0208adfc(((G *)r6)->f1c8, 5, data_0212eeb4, data_0211cce0, r5, &v8);
             data_0212eea8.p->fe2 = v8;

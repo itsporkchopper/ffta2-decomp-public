@@ -1,0 +1,84 @@
+#include "types.h"
+
+typedef struct { u8 pad[0xb0]; s32 f; } O;
+typedef struct { O *a; u32 b; u32 c; u32 d; } G;
+typedef struct { u8 pad[8]; s32 state; } Self;
+extern G data_ov015_02133680;
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void func_020210b4(s32 a);
+extern void func_020a0e74(s32 a);
+extern void func_020838e4(s32 a);
+extern void func_02088410(s32 a);
+extern void func_ov015_02132fc0(void);
+extern void func_020a2a64(s32 a);
+extern s32 func_020885bc(void);
+extern void func_02026454(void);
+extern void func_02088ebc(s32 a);
+extern u32 func_02098ea4(s32 a);
+extern s32 func_02042268(u32 a);
+extern void func_ov015_021334c4(void);
+extern s32 func_ov015_0213350c(void);
+extern void func_020423a0(void *a);
+extern void func_020a2a08(s32 a);
+extern s32 func_020a2a14(s32 a);
+extern void func_02089188(void);
+extern void func_02026e88(void);
+extern void func_02083d20(void);
+extern void func_020a2c4c(void);
+extern void func_020a3cb8(void);
+extern void func_020b1950(void);
+extern void func_020a152c(void);
+
+void StaffRoll_StateStep(Self *self)
+{
+    G *g = &data_ov015_02133680;
+    switch (self->state) {
+    case 3:
+        MI_CpuFill8(g, 0, 0x10);
+        func_020210b4(6);
+        func_020a0e74(10);
+        func_020838e4(10);
+        func_02088410(10);
+        func_ov015_02132fc0();
+        func_020a2a64(7);
+        self->state = 4;
+        break;
+    case 4:
+        if (func_020885bc() == 0) return;
+        func_02026454();
+        func_02088ebc(0);
+        g->a = (O *)func_02098ea4(0x11);
+        self->state = 5;
+        break;
+    case 5:
+        if (func_02042268((u32)g->a) == 0) return;
+        func_ov015_021334c4();
+        self->state = 6;
+        break;
+    case 6:
+        if (func_ov015_0213350c() != 0) self->state = 7;
+        break;
+    case 7:
+        if (g->a->f != 0) return;
+        func_020423a0(g->a);
+        g->a = 0;
+        func_020a2a08(5);
+        self->state = 8;
+        break;
+    case 8:
+        if (func_020a2a14(5) == 0) return;
+        func_02089188();
+        func_02026e88();
+        func_02083d20();
+        func_020a2c4c();
+        func_020a3cb8();
+        func_020b1950();
+        func_020a152c();
+        self->state = 1;
+        break;
+    case 0:
+    case 1:
+    case 2:
+        break;
+    }
+}

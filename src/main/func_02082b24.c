@@ -4,7 +4,7 @@ typedef struct { u32 f0, f4, f8; } S12;
 typedef struct { u32 f0, f4; u8 pad[0x108]; u32 f110; u8 pad2[0x104]; } W;
 typedef struct { u8 pad[8]; S12 *f8; } Task;
 extern void func_020a0798(u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020477b8(T *);
 extern void func_02082154(u8 *, u32, T *);
 extern void func_0205ece8(void *, u32);
@@ -56,8 +56,8 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
     Task *task;
     s32 one;
     func_020a0798(0);
-    func_02009594(&st, 0, 0xc);
-    func_02009594(&w, 0, 0x218);
+    MI_CpuFill8(&st, 0, 0xc);
+    MI_CpuFill8(&w, 0, 0x218);
     func_020477b8(r9);
     func_02082154(self, 0, r9);
     func_0205ece8(self + 0x1b8 + 0x9c00, 1);
@@ -78,7 +78,7 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
     }
     sz = func_0203a760(r7, 0x800);
     buf = func_020427d8(sz);
-    func_02009594(buf, 0, sz);
+    MI_CpuFill8(buf, 0, sz);
     func_0203a788(buf, r7, 0x800, func_020da5b8);
     task = func_0201db30(5, func_02082afc, 0x1000, 0xa9);
     task->f8 = &st;

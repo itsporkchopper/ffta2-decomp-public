@@ -32,11 +32,11 @@ typedef struct {
     void (*wait)(s32);
 } Self;
 
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern s8 data_0213143c;
 extern s8 data_0213143e;
 
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020850f8(u32, void *, void *);
 extern void *func_02055ab0(void *, void *);
 extern s32 func_0201d61c(void);
@@ -67,8 +67,8 @@ s32 func_ov003_021332ec(Self *self)
     s32 r6;
     s32 r4;
 
-    z = (Z *)(data_ov003_0213f0a0 + 0x88b4);
-    func_02009594(&s, 0, 0x4c);
+    z = (Z *)(gWorldMap + 0x88b4);
+    MI_CpuFill8(&s, 0, 0x4c);
     s.f24 = 0;
     s.f0 = 0;
     s.f4 = 1;
@@ -83,7 +83,7 @@ s32 func_ov003_021332ec(Self *self)
     if (data_0213143e == 2) {
         s.f48 = 1;
     }
-    func_02009594(z, 0, 0x510);
+    MI_CpuFill8(z, 0, 0x510);
     s.b1b = data_0213143c;
     z->h0 = 0;
     func_020850f8(0x2342, &z->arr[0], (u8 *)z->arr + 0x400);

@@ -15,7 +15,7 @@ typedef struct {
     } e[16];
 } Ent;
 
-extern u8 data_ov004_0213e0c8[];
+extern u8 gAuction[];
 extern s32 func_020e8b6c(void);
 
 s32 func_ov004_0213cf50(void)
@@ -26,7 +26,7 @@ b:
     {
         s32 j, n;
         Ent *p;
-        p = (Ent *)(*(u8 **)(data_ov004_0213e0c8 + 8) + 0x114 + i * 0x118);
+        p = (Ent *)(*(u8 **)(gAuction + 8) + 0x114 + i * 0x118);
         j = 0;
         n = p->b12;
         goto c2;

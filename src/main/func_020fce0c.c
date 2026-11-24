@@ -8,7 +8,7 @@ typedef struct { u16 h[8]; } Tab;
 typedef struct { u8 a; u8 b; u8 pad[2]; void *p; } S;
 extern const u8 data_0211b5e2[];
 extern void func_020e52fc();
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_020e501c(S *s, s32 a, void *o);
 extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void func_020fca64(O *o, u32 a, u32 b);
@@ -32,11 +32,11 @@ s32 func_020fce0c(O *o, M *m)
     case 1:
         d = (D *)m->p;
         func_020e52fc();
-        func_02009650(d, (u8 *)o + 0xc0, 0x18);
+        MI_CpuCopy8(d, (u8 *)o + 0xc0, 0x18);
         o->b80 = 0x85;
         o->f7c = d->f2c;
         if (*(u32 *)((u8 *)o + 0xc8) != 0) {
-            func_02009650((void *)d->f28, (u8 *)o + 0xb8, 8);
+            MI_CpuCopy8((void *)d->f28, (u8 *)o + 0xb8, 8);
             s.a = 5;
             s.b = 0xff;
             s.p = (u8 *)o + 0xb8;

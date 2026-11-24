@@ -21,7 +21,7 @@ extern void func_020e6524(Tg *a, u32 b, u32 c);
 extern void func_020b2658(u8 *p);
 extern void func_020b1fdc(u8 *p);
 extern void func_020b2800(u32 a);
-extern s32 func_020b27f8(u8 *p, u32 v);
+extern s32 Stub_ReturnZero(u8 *p, u32 v);
 
 s32 func_ov007_0213fdc8(u8 *p, s32 *m)
 {
@@ -96,7 +96,7 @@ s32 func_ov007_0213fdc8(u8 *p, s32 *m)
         }
         break;
     default:
-        return func_020b27f8(p, 0);
+        return Stub_ReturnZero(p, 0);
     }
     return 0;
 }

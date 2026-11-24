@@ -9,7 +9,7 @@ typedef struct {
     u8 fc : 1;
 } S;
 
-extern void func_02009650(u8 *, void *, u32);
+extern void MI_CpuCopy8(u8 *, void *, u32);
 extern u8 func_02084d58(u16, u8 *, s32);
 
 void func_02085078(u8 *base, s32 unused, s32 idx, S *o)
@@ -18,8 +18,8 @@ void func_02085078(u8 *base, s32 unused, s32 idx, S *o)
     u32 v;
     off = idx * 10;
     o->fc = 0;
-    func_02009650(&base[off + 2], &o->f2, 4);
-    func_02009650(&base[off + 6], &v, 4);
+    MI_CpuCopy8(&base[off + 2], &o->f2, 4);
+    MI_CpuCopy8(&base[off + 6], &v, 4);
     o->f1 = *(base + off + 10);
     o->f4 = base + v;
     o->f8 = 0;

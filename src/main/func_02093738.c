@@ -5,14 +5,14 @@ extern G data_0212ef38;
 extern H data_0212ef24;
 extern u8 data_0211cdfc[];
 extern s32 func_0201d63c();
-extern void func_02006be8();
+extern void OS_SPrintf();
 extern s32 func_0201fce4();
 extern s32 func_0201fea0();
 extern s32 func_0201f134();
 extern void func_0201ffa4();
 extern void func_0201ffe8();
 extern s32 func_0203a760();
-extern void func_02009594();
+extern void MI_CpuFill8();
 extern void func_0203a788();
 extern void func_02100e34();
 #pragma opt_lifetimes off
@@ -33,7 +33,7 @@ void func_02093738(s32 a)
     n = data_0212ef24.f[1];
     data_0212ef38.f[3] = (s32)base + base[2];
     data_0212ef38.f[4] = (s32)base + base[3];
-    func_02006be8(buf, data_0211cdfc, func_0201d63c());
+    OS_SPrintf(buf, data_0211cdfc, func_0201d63c());
     h = func_0201fce4(n, buf, a, 1);
     n = func_0201fea0();
     if (n > 0) {
@@ -55,7 +55,7 @@ void func_02093738(s32 a)
     m = n;
     fl = n < 0 ? 0 : (m = n, 1);
     p = func_0201f134(2, m >= 0 ? m : -m, 2, fl);
-    func_02009594(p, 0, m);
+    MI_CpuFill8(p, 0, m);
     func_0203a788(p, q, 0x200, func_02100e34);
     data_0212ef38.f[7] = p;
 }

@@ -33,19 +33,19 @@ typedef struct {
 } V3;
 
 extern const V3 data_0211a998;
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void func_020b18dc(void *p, u8 v);
 extern void func_020b278c(O *o, s32 a, s32 b, s32 c, s32 d);
-extern void func_020b27f8();
+extern void Stub_ReturnZero();
 extern void func_020b2800(O *o, void *p);
 
 void func_020b1bc4(O *o, u32 size, u32 vt, V3 *src, u32 flag, u32 flag2)
 {
     V3 v = data_0211a998;
 
-    func_02009594(o, 0, size);
+    MI_CpuFill8(o, 0, size);
     if (vt == 0) {
-        vt = (u32)func_020b27f8;
+        vt = (u32)Stub_ReturnZero;
     }
     o->f0 = vt;
     o->f6b = 0;

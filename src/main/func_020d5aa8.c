@@ -32,7 +32,7 @@ typedef struct {
 } Dummy;
 
 extern G0 *data_021315e4;
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020d7014(void *);
 extern s32 func_0208fb04(void *);
 
@@ -47,7 +47,7 @@ BOOL func_020d5aa8(void *a, Tab *t, Key *k)
     s32 n;
 
     data_021315e4 = a;
-    func_02009594(a, 0, 0x98);
+    MI_CpuFill8(a, 0, 0x98);
     i = 0;
     z = 0;
     *(Tab **)data_021315e4 = t;

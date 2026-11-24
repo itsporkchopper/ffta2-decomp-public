@@ -3,15 +3,15 @@
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; } P;
 typedef struct { P *f0; u8 pad4[0x18]; u32 f1c; u32 f20; u32 f24; u32 f28; u32 f2c; u32 f30; u32 f34; void (*f38)(u32); u32 f3c; u32 f40; u32 o44[0x30]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; u8 pad118[8]; u8 f120[1]; } G;
 extern void func_02000b9c(u32);
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_02007324(u32 *);
-extern void func_0200738c(u32 *);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_WakeupThread(u32 *);
+extern void OS_WakeupThreadDirect(u32 *);
 extern u32 func_0200fc00(void);
-extern void func_02007b44(u8 *, u32);
-extern void func_02009650(u32, u32, u32);
-extern void func_02007b7c(u8 *, u32);
-extern void func_02007ba0(void);
+extern void DC_InvalidateRange(u8 *, u32);
+extern void MI_CpuCopy8(u32, u32, u32);
+extern void DC_FlushRange(u8 *, u32);
+extern void DC_WaitWriteBufferEmpty(void);
 extern s32 func_020104dc(G *, u32, u32);
 void func_0200f918(G *g) {
     // DECL_BEGIN
@@ -45,15 +45,15 @@ void func_0200f918(G *g) {
         }
         switch (mode) {
         case 0:
-            func_02007b44(buf, n);
+            DC_InvalidateRange(buf, n);
             g->f0->fc = g->f1c;
             g->f0->f10 = (u32)buf;
             break;
         case 1:
         case 2:
-            func_02009650(g->f1c, (u32)buf, n);
-            func_02007b7c(buf, n);
-            func_02007ba0();
+            MI_CpuCopy8(g->f1c, (u32)buf, n);
+            DC_FlushRange(buf, n);
+            DC_WaitWriteBufferEmpty();
             g->f0->fc = (u32)buf;
             g->f0->f10 = g->f20;
             break;
@@ -69,7 +69,7 @@ void func_0200f918(G *g) {
                 break;
             }
         } else if (mode == 0) {
-            func_02009650((u32)buf, g->f20, n);
+            MI_CpuCopy8((u32)buf, g->f20, n);
         }
         g->f1c += n;
         g->f20 += n;
@@ -78,13 +78,13 @@ void func_0200f918(G *g) {
     }
     cb = g->f38;
     carg = g->f3c;
-    s = func_02008b2c();
+    s = OS_DisableInterrupts();
     g->f114 &= ~0x4c;
-    func_02007324(&g->f10c);
+    OS_WakeupThread(&g->f10c);
     if (g->f114 & 0x10) {
-        func_0200738c(g->o44);
+        OS_WakeupThreadDirect(g->o44);
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     if (cb != 0) {
         cb(carg);
     }

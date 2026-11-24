@@ -4,18 +4,18 @@ typedef struct {
     u8 pad0[0x118]; s32 px; s32 py;
     u8 pad1[0x1bc - 0x120]; P *p;
 } S;
-extern S *data_ov003_0213f0a0;
-extern s32 func_020ca3f8(u8 *x, u8 *y);
+extern S *gWorldMap;
+extern s32 Touch_GetPos(u8 *x, u8 *y);
 extern s32 func_020ca90c(u32 a, u32 x, u32 y);
 u16 func_ov003_0213d408(u16 flags)
 {
     u8 x;
     u8 y;
-    P *p = data_ov003_0213f0a0->p;
-    if (func_020ca3f8(&x, &y) != 0) {
+    P *p = gWorldMap->p;
+    if (Touch_GetPos(&x, &y) != 0) {
         if (func_020ca90c(0, x, y) == 0) {
-            s32 ax = p->x + data_ov003_0213f0a0->px;
-            s32 ay = p->y + data_ov003_0213f0a0->py;
+            s32 ax = p->x + gWorldMap->px;
+            s32 ay = p->y + gWorldMap->py;
             s32 cx = ax / 4096;
             s32 cy = ay / 4096;
             s32 xx = x;

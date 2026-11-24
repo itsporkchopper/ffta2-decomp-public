@@ -1,18 +1,18 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern u8 *func_020b1084(u8 *, u32, int, u8 *);
 extern void func_020b278c(u8 *, int, int, int, int);
 extern void func_020b27c4(u8 *, int);
 extern void func_020b25c8(u8 *);
-extern int func_020b27f8(u8 *, int);
+extern int Stub_ReturnZero(u8 *, int);
 
 int func_ov004_021381f0(u8 *obj, int *arg)
 {
     if (*arg == 1) {
         u8 *r;
-        u32 v = *(u32 *)(data_ov004_0213e0c8.p + 0x28);
+        u32 v = *(u32 *)(gAuction.p + 0x28);
         if (obj == 0) {
             r = 0;
         } else {
@@ -22,7 +22,7 @@ int func_ov004_021381f0(u8 *obj, int *arg)
         func_020b27c4(obj, 0x64);
         func_020b25c8(obj);
     } else {
-        return func_020b27f8(obj, 0);
+        return Stub_ReturnZero(obj, 0);
     }
     return 0;
 }

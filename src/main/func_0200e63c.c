@@ -9,20 +9,20 @@ typedef struct {
 
 extern T data_02120a0c;
 extern void func_0200ea24(u32);
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern u32 func_02006768(u32);
-extern void func_0200670c(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern u32 OS_DisableIrqMask(u32);
+extern void OS_SetIrqMask(u32);
 extern s32 func_02010904(void);
 extern u32 func_0200e960(void);
 extern void func_0200e5b4(u32 *, u32 *);
 extern void func_0200e4b8(u32, u32);
 extern s32 func_0200e238(u32, u32);
-extern void func_02008ea8(void);
+extern void OS_Halt(void);
 extern void func_0200e86c(u32, u32, u32, u32);
 extern void func_0200e414(u32);
 extern void func_0200e58c(void);
-extern void func_02008b9c(u32);
+extern void OS_SpinWait(u32);
 
 
 #pragma opt_lifetimes off
@@ -52,10 +52,10 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
     func_0200ea24(data_02120a0c.fc);
     ime = *(vu16 *)0x4000208;
     *(vu16 *)0x4000208 = 0;
-    l.s0 = func_02008b2c();
-    l.s1 = func_02006768(0x3fffff);
-    func_0200670c(0x40000);
-    func_02008b40(l.s0);
+    l.s0 = OS_DisableInterrupts();
+    l.s1 = OS_DisableIrqMask(0x3fffff);
+    OS_SetIrqMask(0x40000);
+    OS_RestoreInterrupts(l.s0);
     *(vu16 *)0x4000208;
     *(vu16 *)0x4000208 = 1;
     if (a & 8) {
@@ -90,7 +90,7 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
     d0 = (u16)(a | (l.x << 5) | (l.y << 6));
     while (func_0200e238(d0, (u16)(b | c)) != 0) {
     }
-    func_02008ea8();
+    OS_Halt();
     if (a & 8) {
         if (*(u32 *)0x4000214 & 0x100000) {
             flag = 1;
@@ -105,10 +105,10 @@ void func_0200e63c(u32 pa, u32 pb, u32 pc)
         *(u32 *)0x4000000 = t0;
         *(u32 *)0x4001000 = t1;
     }
-    func_02008b9c(0x708100);
-    func_02008b2c();
-    func_0200670c(l.s1);
-    func_02008b40(l.s0);
+    OS_SpinWait(0x708100);
+    OS_DisableInterrupts();
+    OS_SetIrqMask(l.s1);
+    OS_RestoreInterrupts(l.s0);
     *(vu16 *)0x4000208;
     *(vu16 *)0x4000208 = ime;
     if (flag != 0) {

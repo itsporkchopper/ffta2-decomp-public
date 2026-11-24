@@ -48,8 +48,8 @@ extern void func_02036c8c(u32);
 extern void func_020304b8(u32);
 extern void func_02036c9c(void);
 extern void func_020304c8(void);
-extern void func_02009594(void *, u32, u32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuFill8(void *, u32, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern Obj *func_020279c0(Req *);
 
 #pragma opt_strength_reduction off
@@ -86,7 +86,7 @@ found:
         func_020304c8();
         return 0;
     }
-    func_02009594(&req, 0, 0x22c);
+    MI_CpuFill8(&req, 0, 0x22c);
     req.a = 3;
     req.b = 1;
     req.d = d;
@@ -95,7 +95,7 @@ found:
     s->fc = o;
     s->f18 = 6;
     o->f8 = a;
-    if (c > 0) func_02009650(b, (u8 *)o + 0x10, c);
+    if (c > 0) MI_CpuCopy8(b, (u8 *)o + 0x10, c);
     o->f1ef = c;
     o->f1b4 = 0x1000;
     o->f1b8 = 0x1000;

@@ -5,7 +5,7 @@
 extern u32 func_020b5424(u32 id, u32 k);
 extern s32 func_0205cc84(u32 a, s32 b, s32 c);
 extern u8 *func_020c2910(u8 *s, s32 a, s32 b);
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 extern void func_020c4200(u8 *s, s32 k, u32 n);
 extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
 extern s32 func_020c61e4(u8 *s, s32 a, s32 b);
@@ -40,8 +40,8 @@ bx:
     xb = x & 0xff;
     if (func_0205cc84(*(u32 *)self, (s8)xb, (s8)yy) != 0) {
         e = func_020c2910(self, x & 0xff, yy);
-        dx = func_02011d18(pr[1] - x);
-        dy = func_02011d18(pr[0] - y);
+        dx = abs(pr[1] - x);
+        dy = abs(pr[0] - y);
         dx += dy;
         if (dx > 0xff) dx = 0xff;
         e[2] = dx;

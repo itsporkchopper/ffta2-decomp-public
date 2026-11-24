@@ -36,7 +36,7 @@ typedef struct R {
 
 extern void func_0205d9f8(T *t, u8 *x, u8 *y);
 extern void func_02047b70(s32 a, s32 b, s32 c, s32 d, s8 *e, s8 *f);
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 
 s32 func_02060588(u8 *self, R *r, s32 res, T *t)
 {
@@ -71,8 +71,8 @@ body:
                 t->sx = t->s30;
                 t->sy = t->s34;
             }
-            a = func_02011d18(cur->b2 * 32 + 16 - r->s30);
-            v = a + func_02011d18(cur->b3 * 32 + 16 - r->s34);
+            a = abs(cur->b2 * 32 + 16 - r->s30);
+            v = a + abs(cur->b3 * 32 + 16 - r->s34);
             v = 0x1e - v;
             if (v < 0) v = 0;
             if (v > 0x1e) v = 0x1e;
@@ -82,8 +82,8 @@ body:
             t->s34 = t->sy + t->dy * h;
         } else if (t->flags & 0x20) {
             res = 0;
-            a = func_02011d18(xy[1] * 32 + 16 - r->s30);
-            v = a + func_02011d18(xy[0] * 32 + 16 - r->s34);
+            a = abs(xy[1] * 32 + 16 - r->s30);
+            v = a + abs(xy[0] * 32 + 16 - r->s34);
             v = 0x1e - v;
             if (v < 0) v = 0;
             if (v > 0x1e) v = 0x1e;

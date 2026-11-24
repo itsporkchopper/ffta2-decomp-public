@@ -12,18 +12,18 @@ typedef struct {
 } E;
 
 extern E data_02124224[];
-extern N *func_0201a864(void *list, void *prev);
-extern void func_0201a804(void *list, void *n);
+extern N *NNS_FndGetNextListObject(void *list, void *prev);
+extern void NNS_FndRemoveListObject(void *list, void *n);
 extern void func_0201c520(void *p);
 
 void *func_0201b8e0(u32 idx, N *dst)
 {
     E *e = &data_02124224[idx];
-    N *n = func_0201a864(e->list, 0);
+    N *n = NNS_FndGetNextListObject(e->list, 0);
     if (n == 0) {
         return 0;
     }
-    func_0201a804(e->list, n);
+    NNS_FndRemoveListObject(e->list, n);
     n->fc = dst;
     *(N **)((u8 *)dst + 8) = n;
     func_0201c520(n->f8);

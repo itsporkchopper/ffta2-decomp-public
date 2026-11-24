@@ -2,11 +2,11 @@
 
 typedef struct { u8 b0, b1, b2; u8 pad; } X;
 
-extern u16 data_0211e8e4[];
+extern u16 gGXState[];
 
 void func_02003630(void)
 {
-    u16 *p = data_0211e8e4;
+    u16 *p = gGXState;
     p[0] = 0;
     p[1] = 0;
     p[2] = 0;

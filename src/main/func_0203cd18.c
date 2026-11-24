@@ -8,7 +8,7 @@ typedef struct {
 } C;
 extern T *func_02041624(void *l, u32 k);
 extern T *func_020415a0(void *l, void *n);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 T *func_0203cd18(C *c, u32 a, u32 b, u32 d)
 {
     T *r;
@@ -27,11 +27,11 @@ T *func_0203cd18(C *c, u32 a, u32 b, u32 d)
         return r;
     }
     t = c->f3ddc(0x78);
-    func_02009594(t, 0, 0x78);
+    MI_CpuFill8(t, 0, 0x78);
     t->fc = k;
     ((u8 *)t)[0x5f] = 2;
     u = c->f3ddc(0x18);
-    func_02009594(u, 0, 0x18);
+    MI_CpuFill8(u, 0, 0x18);
     u->fc = b;
     t->f18 = (R *)u;
     t->f60 = d;

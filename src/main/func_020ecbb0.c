@@ -6,9 +6,9 @@ typedef struct { u16 f0; u16 pad; P *f4; } O;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const S27 data_0211e39c;
 extern const char data_0211e3b8[];
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_0201fa04(void);
-extern void func_02006be8(char *, const char *, s32);
+extern void OS_SPrintf(char *, const char *, s32);
 extern void *func_0201fe38(char *);
 extern u32 func_0201fea0(void *);
 extern u16 *func_020427d8(u32);
@@ -29,12 +29,12 @@ void func_020ecbb0(O *o, s32 b, T *t, u32 d)
     u32 n;
     u16 *r4;
     void *r9;
-    func_02009594(o, 0, 0x148);
+    MI_CpuFill8(o, 0, 0x148);
     while (func_0201fa04() <= 0) ;
     if (b < 0) {
         S27 *dst = (S27 *)buf; const S27 *src = &data_0211e39c; *dst = *src;
     } else {
-        func_02006be8(buf, data_0211e3b8, b + 1);
+        OS_SPrintf(buf, data_0211e3b8, b + 1);
     }
     h = func_0201fe38(buf);
     n = func_0201fea0(h);

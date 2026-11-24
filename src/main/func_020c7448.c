@@ -15,7 +15,7 @@ extern s32 func_020c72e8(u32 *a, Ent *e);
 extern void func_020c7128(Ent *e, s32 *x, s32 *y);
 extern u32 func_020b4e18(u32 o, u32 n);
 extern u32 func_020b5424(u32 o, u32 n);
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 extern s32 func_020c72a0(u32 *a, s32 n);
 extern Ent *func_020415ec(Ent *h, Ent *e);
 extern Ent *func_020415d8(Ent *h, Ent *e);
@@ -130,7 +130,7 @@ body:
             g = data_02131168;
             xx = (u8)func_020b5424(e->f10, 0x2e);
             y5 = (u8)func_020b5424(e->f10, 0x2f);
-            e->f14 = (s16)(func_02011d18(xx - g->f4) + func_02011d18(y5 - g->f5));
+            e->f14 = (s16)(abs(xx - g->f4) + abs(y5 - g->f5));
             func_020c7334(g, e);
             if (mode & 0x100) {
                 if (fl4(e)) e->f14 = 0x400;
@@ -140,7 +140,7 @@ body:
             g = data_02131168;
             xx = (u8)func_020b5424(e->f10, 0x2e);
             y6 = (u8)func_020b5424(e->f10, 0x2f);
-            e->f14 = (s16)(0x400 - (func_02011d18(xx - g->f4) + func_02011d18(y6 - g->f5)));
+            e->f14 = (s16)(0x400 - (abs(xx - g->f4) + abs(y6 - g->f5)));
             func_020c7334(g, e);
             if (mode & 0x100) {
                 if (fl4(e)) e->f14 = 0x400;
@@ -164,7 +164,7 @@ body:
             if (e->f2c >= 0) {
                 e->f14 = -1;
             } else {
-                e->f14 = func_02011d18(e->f2c);
+                e->f14 = abs(e->f2c);
                 if (mode & 0x100) {
                     if (fl4(e)) e->f14 = 0x2710;
                 }

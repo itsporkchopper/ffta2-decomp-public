@@ -17,7 +17,7 @@ extern u32 data_0212f280;
 extern u16 *func_0201f54c(void);
 extern void func_021013f4(void);
 extern u8 *func_0201f134(s32, s32, s32, s32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_ov005_02133120(s32);
 extern void func_020f655c(void);
 extern void func_02101bc0(void *, u32, u32);
@@ -63,16 +63,16 @@ void func_ov005_0213563c(C *c)
 
     if (*func_0201f54c() != 6) func_021013f4();
     data_ov005_02138dc0 = func_0201f134(6, 0x994, 3, 1);
-    func_02009594(data_ov005_02138dc0, 0, 0x994);
+    MI_CpuFill8(data_ov005_02138dc0, 0, 0x994);
     func_ov005_02133120(6);
     func_020f655c();
     d = data_ov005_02138dc0;
-    func_02009594(d + 0x160, 0, 0x28);
+    MI_CpuFill8(d + 0x160, 0, 0x28);
     *(s32 *)(d + 0x17c) = -1;
     *(s32 *)(d + 0x180) = 5;
     func_02101bc0(data_ov005_02138dc0 + 0x160, 0x52, 2);
     d = data_ov005_02138dc0;
-    func_02009594(d + 0x188, 0, 0x24);
+    MI_CpuFill8(d + 0x188, 0, 0x24);
     *(s32 *)(d + 0x1a0) = -1;
     *(s32 *)(d + 0x1a4) = 5;
     func_02101bc0(data_ov005_02138dc0 + 0x188, 0x51, 2);

@@ -18,7 +18,7 @@ typedef struct {
 
 extern u32 func_0201ead8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *, u8 *);
+extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020e0cc0(s32);
 extern s32 func_020ca90c(s32, s32, s32);
 extern void func_020a0708(s16 *, s16 *);
@@ -57,7 +57,7 @@ s32 func_ov011_02140ab4(Self *self) {
         return 2;
     }
     if (f & 2) {
-        if (func_020ca3f8(&b[1], &b[0]) != 0) {
+        if (Touch_GetPos(&b[1], &b[0]) != 0) {
             if (func_020e0cc0(0x26) == 3) {
                 r5 = 2;
             } else if (func_020ca90c(0, b[1], b[0]) == 0) {

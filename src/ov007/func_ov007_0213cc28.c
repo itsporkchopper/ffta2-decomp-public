@@ -60,7 +60,7 @@ extern struct { u8 f0; u8 f1; u8 pad[10]; void *fc; } data_ov007_02142970;
 extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 func_ov007_0213ca5c(void *o, u32 a, u32 b, u32 c);
 extern void func_020b25c8(void *o);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 func_ov007_021362d0(u32 a, u32 b);
 extern void func_ov007_0213cbf0(void *o, void *a, void *b);
 extern void func_ov007_0213b2e4(void *a, void *b);
@@ -81,7 +81,7 @@ extern void func_020b2658(void *o);
 extern void func_ov007_0213c774(void *o);
 extern void func_020b1fdc(void *o);
 extern void func_020e50b8(void *a);
-extern u32 func_020b27f8(void *o, u32 a);
+extern u32 Stub_ReturnZero(void *o, u32 a);
 
 u32 func_ov007_0213cc28(O *o, Ev *ev)
 {
@@ -115,7 +115,7 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
     case 7: {
         Msg m;
         if (o->fc_1) {
-        func_02009594(&m, 0, 0x20);
+        MI_CpuFill8(&m, 0, 0x20);
         if (o->f88 >= o->f89) {
             o->f88 = o->f89 - 1;
         }
@@ -263,7 +263,7 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
         }
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

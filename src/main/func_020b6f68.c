@@ -21,7 +21,7 @@ typedef struct {
     u8 pad6[2];
 } Out;
 
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 func_020b4e18(void *w, s32 k);
 extern s32 func_020b5980(void *w, u32 v);
 extern s32 func_020b6140(void *w, s32 k);
@@ -61,7 +61,7 @@ u16 func_020b6f68(s32 n, Out *out, void *w, Fl *f)
         return 0;
     }
     if (out != 0) {
-        func_02009594(out, 0, n << 3);
+        MI_CpuFill8(out, 0, n << 3);
     }
     if (isz(w) || c20(w)) {
         return 0;

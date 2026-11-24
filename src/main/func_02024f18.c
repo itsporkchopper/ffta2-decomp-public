@@ -30,7 +30,7 @@ extern void func_020d6cac(u32);
 extern void func_0202532c(u32);
 extern void func_0202833c(void);
 extern void func_02030454(u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 
 void func_02024f18(void)
 {
@@ -52,7 +52,7 @@ void func_02024f18(void)
         func_0202532c(*data_02128068.p284);
     }
     func_0202833c();
-    func_02009594(data_02128308, 0, 0x38);
+    MI_CpuFill8(data_02128308, 0, 0x38);
     i = 0;
     goto cond;
 body:
@@ -69,9 +69,9 @@ body:
         func_02030454(e->wc);
         e->wc = 0;
     }
-    func_02009594(e, 0, 0x14);
+    MI_CpuFill8(e, 0, 0x14);
     i++;
 cond:
     if (i < 0x12) goto body;
-    func_02009594(data_02128340, 0, 0x424);
+    MI_CpuFill8(data_02128340, 0, 0x424);
 }

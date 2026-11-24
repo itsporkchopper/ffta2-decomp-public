@@ -32,15 +32,15 @@ typedef struct M { u32 kind; u32 f4; u32 f8; } M;
 extern u8 data_ov007_02142858[];
 extern u8 data_ov007_02142930[];
 
-extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_020e501c(void *a, u32 b, void *c);
 extern void func_020b278c(P *p, s32 a, s32 b, u32 c, u32 d);
 extern void func_ov007_021407ac(P *p);
 extern void func_020b25c8(P *p);
 extern void func_020b2658(P *p);
 extern void func_020b1fdc(void *p);
-extern u32 func_020b27f8(P *p, u32 v);
+extern u32 Stub_ReturnZero(P *p, u32 v);
 extern u32 func_020e51f0(u32 a, void *b);
 extern u32 func_ov007_02140504(u32 a, Fl *b);
 extern u32 func_ov007_02140004(void *a, s32 b, u32 c, P *d, Fl *e);
@@ -86,9 +86,9 @@ u32 func_ov007_0214116c(P *p, M *m)
     case 1: {
         Fe *a;
         if (m->f8 != 0) {
-            func_02009650((void *)m->f8, &p->f704, 6);
+            MI_CpuCopy8((void *)m->f8, &p->f704, 6);
         } else {
-            func_02009594(&p->f704, 0, 6);
+            MI_CpuFill8(&p->f704, 0, 6);
         }
         p->f7c = 10;
         *(u32 *)&p->f80 = 0;
@@ -104,8 +104,8 @@ u32 func_ov007_0214116c(P *p, M *m)
         }
         p->f84 = 0;
         p->f85 = 0;
-        func_02009594((u8 *)p + 0x6d8, 0, 0x16);
-        func_02009594((u8 *)p + 0x6ee, 0, 0x16);
+        MI_CpuFill8((u8 *)p + 0x6d8, 0, 0x16);
+        MI_CpuFill8((u8 *)p + 0x6ee, 0, 0x16);
         p->obj[1] = 0;
         p->obj[0] = 0;
         p->obj[5] = 0;
@@ -129,7 +129,7 @@ u32 func_ov007_0214116c(P *p, M *m)
         s16 nx, ny;
         p->f84 = 0;
         r4 = func_020e51f0(p->f730, data_ov007_02142930);
-        func_02009594(&loc, 0, 4);
+        MI_CpuFill8(&loc, 0, 4);
         loc.b0 = p->f72c.b5;
         loc.b1 = p->f72c.b6;
         p->obj[6] = func_ov007_02140504(r4, &loc);
@@ -376,7 +376,7 @@ c4:
         }
         break;
     default:
-        return func_020b27f8(p, 0);
+        return Stub_ReturnZero(p, 0);
     }
     return 0;
 }

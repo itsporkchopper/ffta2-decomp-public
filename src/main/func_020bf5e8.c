@@ -17,7 +17,7 @@ extern u16 func_020bf400(void *s);
 extern void func_020e0bfc(s32 a, s32 b);
 extern void func_020e086c(u32 a);
 extern void func_020a2ae8(s32 a);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e167c(s32 a);
 extern void func_020e1494(void *p);
 extern void func_020e10c8(void);
@@ -40,7 +40,7 @@ s32 func_020bf5e8(u8 *s, s32 n)
             } else {
                 func_020e086c(0);
                 func_020e0bfc(0x10, 1);
-                func_02009594(&p, 0, 6);
+                MI_CpuFill8(&p, 0, 6);
                 p.a = v;
                 p.f = 1;
                 p.c = -16;
@@ -58,7 +58,7 @@ s32 func_020bf5e8(u8 *s, s32 n)
         }
         v = func_020bf400(s);
         if (*(u16 *)(s + 0x7d8) != v && v != 0xffff) {
-            func_02009594(&p, 0, 6);
+            MI_CpuFill8(&p, 0, 6);
             p.b = 0xff;
             p.a = v;
             p.f = 1;

@@ -3,7 +3,7 @@
 extern u8 *func_020bd270(void);
 extern s32 func_020b4e18(void *, s32);
 extern void *func_020b98a0(s32);
-extern void func_02009650(const void *, void *, s32);
+extern void MI_CpuCopy8(const void *, void *, s32);
 extern void func_020ba740(void *);
 extern void func_020b998c(void *);
 
@@ -24,7 +24,7 @@ void func_02098fec(void)
     if (zero6(q)) return;
     if (!nz4(q)) return;
     r5 = func_020b98a0(0);
-    func_02009650(q, r5, 0x11c);
+    MI_CpuCopy8(q, r5, 0x11c);
     func_020ba740(r5);
     func_020b998c(q);
 }

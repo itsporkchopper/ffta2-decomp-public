@@ -18,9 +18,9 @@ typedef struct G {
 
 extern G *data_ov006_02136200;
 extern void func_020d0f1c(s32, s32);
-extern void func_0200157c(void *);
-extern void func_020015a4(void *, void *, s32, s32, s32);
-extern void func_02001668(void *, void *, s32, s32, s32);
+extern void MTX_Identity43_(void *);
+extern void MTX_TransApply43(void *, void *, s32, s32, s32);
+extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
 extern void func_ov006_021335b4(void);
 
 #pragma opt_strength_reduction off
@@ -35,9 +35,9 @@ body:
         E *e = &data_ov006_02136200->e[i];
         if (e->used != 0) {
             func_020d0f1c(e->f4, e->f3c);
-            func_0200157c(e->f8);
-            func_020015a4(e->f8, e->f8, (e->f40 << 12) / 100, ((-e->f44) << 12) / 100, -e->f38);
-            func_02001668(e->f8, e->f8, 0x1000, 0x1000, 0x1000);
+            MTX_Identity43_(e->f8);
+            MTX_TransApply43(e->f8, e->f8, (e->f40 << 12) / 100, ((-e->f44) << 12) / 100, -e->f38);
+            MTX_ScaleApply43(e->f8, e->f8, 0x1000, 0x1000, 0x1000);
         }
     }
     i++;

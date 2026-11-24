@@ -2,7 +2,7 @@
 
 typedef struct { u32 a; u32 b; u8 *q; } G;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } Self;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern u8 data_021318a4;
 extern u32 data_0212f280;
 
@@ -23,7 +23,7 @@ extern void func_021013f4(void);
 extern void func_020a2a08(s32 a);
 extern s32 func_020a2a14(s32 a);
 extern u8 *func_0201f134(s32 a, s32 b, s32 c, s32 d);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_020d0c50(s32 a);
 extern u32 func_0201db30(s32 a, void *b, s32 c, s32 d);
 extern void func_02083fd0(void);
@@ -71,7 +71,7 @@ extern void func_020e0f28(void);
 extern void func_ov004_02134948(void);
 extern void func_ov004_0213659c(void);
 
-#define Q (data_ov004_0213e0c8.q)
+#define Q (gAuction.q)
 #define W32(o) (*(s32 *)(Q + (o)))
 #define WAIT(c) for (;;) { if (c) break; ((Self *)self)->cb(1); }
 
@@ -102,7 +102,7 @@ void func_ov004_02136d70(u8 *self)
     func_020a2a08(8);
     WAIT(func_020a2a14(8));
     Q = func_0201f134(6, 0x8ef4, 3, 1);
-    func_02009594(Q, 0, 0x8ef4);
+    MI_CpuFill8(Q, 0, 0x8ef4);
     W32(0xc8) = func_020d0c50(0x16);
     W32(0) = func_0201db30(6, func_02083fd0, 0, 0xa9);
     W32(4) = func_0201db30(6, func_020840a0, 0, 0xad);
@@ -235,7 +235,7 @@ ld:
     func_ov004_0213dc64(self, r5);
     sg = func_0203a760(v2, 0x400);
     { s32 neg, a; a = sg; neg = sg < 0 ? 0 : (a = sg, 1); if (a < 0) a = -a; W32(0x5c) = (s32)func_0201f134(6, a, 3, neg); }
-    func_02009594((void *)W32(0x5c), 0, sg);
+    MI_CpuFill8((void *)W32(0x5c), 0, sg);
     func_0203a788(W32(0x5c), v2, 0x400, func_ov004_02134948);
     func_0203a97c(W32(0x5c), data_ov004_0213e0b8);
     func_0201ddf8(self, func_ov004_0213659c);

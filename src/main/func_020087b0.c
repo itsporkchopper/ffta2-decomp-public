@@ -10,16 +10,16 @@ typedef struct A {
     u32 st_lo, st_hi;
 } A;
 extern struct { u32 pad; A *head; A *tail; } data_0211ed0c;
-extern u64 func_02008634(void);
+extern u64 OS_GetTick(void);
 extern u64 _ll_udiv(u64, u64);
-extern void func_020086d4(A *);
+extern void OSi_SetTimer(A *);
 #define P(a) (*(u64 *)&(a)->per_lo)
 #define F(a) (*(u64 *)&(a)->fire_lo)
 #define S(a) (*(u64 *)&(a)->st_lo)
 void func_020087b0(A *a, u64 t) {
     A *p;
     if (P(a) != 0) {
-        u64 now = func_02008634();
+        u64 now = OS_GetTick();
         t = S(a);
         if (t < now) {
             u64 per = P(a);
@@ -41,7 +41,7 @@ void func_020087b0(A *a, u64 t) {
                     return;
                 }
                 data_0211ed0c.head = a;
-                func_020086d4(a);
+                OSi_SetTimer(a);
                 return;
             }
             p = p->next;
@@ -57,5 +57,5 @@ void func_020087b0(A *a, u64 t) {
     }
     data_0211ed0c.tail = a;
     data_0211ed0c.head = a;
-    func_020086d4(a);
+    OSi_SetTimer(a);
 }

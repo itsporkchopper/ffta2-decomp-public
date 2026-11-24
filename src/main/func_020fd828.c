@@ -8,7 +8,7 @@ extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b2574(void *o, void *t);
 extern void func_020b25c8(void *o);
-extern s32 func_020b27f8(void *o, s32 a);
+extern s32 Stub_ReturnZero(void *o, s32 a);
 s32 func_020fd828(O *o, M *m)
 {
     Tab tab;
@@ -31,7 +31,7 @@ s32 func_020fd828(O *o, M *m)
         o->b7c = 6;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

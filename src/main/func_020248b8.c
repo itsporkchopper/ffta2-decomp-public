@@ -9,14 +9,14 @@ typedef struct {
     u32 pad10[8];
 } Req;
 
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_0202443c(Req *);
 
 u32 func_020248b8(u32 a, u32 b, u32 c)
 {
     Req r;
 
-    func_02009594(&r, 0, 0x30);
+    MI_CpuFill8(&r, 0, 0x30);
     r.h = a;
     r.w4 = b;
     r.w8 = c;

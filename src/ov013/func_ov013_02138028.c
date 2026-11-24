@@ -5,12 +5,12 @@ typedef struct {
     u16 f10;
 } B;
 
-extern u32 func_0201108c(u32 a);
+extern u32 MATH_CountPopulation(u32 a);
 
 u32 func_ov013_02138028(B *b, u32 v, u32 base, u32 n)
 {
     u32 r;
 
-    r = func_0201108c(v & ((1 << n) - 1));
+    r = MATH_CountPopulation(v & ((1 << n) - 1));
     return base + b->f10 * r;
 }

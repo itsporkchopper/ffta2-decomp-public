@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_020e52fc(void *);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void *func_020e501c(void *, s32, void *);
 extern void func_020e2e28(void *);
 extern void func_0201dcb8(void *);
@@ -31,7 +31,7 @@ s32 func_020e3088(O *o, u32 *m) {
         func_020e52fc(o);
         o->ac = -1;
         o->b0 = -1;
-        func_02009594((u8 *)o + 0xb4, 0, 0x30);
+        MI_CpuFill8((u8 *)o + 0xb4, 0, 0x30);
         o->e4 = 0;
         o->b4 = r4[8];
         i = 0;

@@ -8,7 +8,7 @@ extern s32 func_02103248(void *);
 extern s32 func_0210364c(void *, s32, s32);
 extern s32 func_02103368(void *);
 extern void func_02103204(void *);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02049724(void *, Vt *);
 void func_0206cea0(u16 a, s32 b, s32 c, Vt *vt)
 {
@@ -31,7 +31,7 @@ b3:
 c3:
     if (func_02103368(w.buf) != 0) goto b3;
     func_02103204(w.buf);
-    func_02009594(&w.t, 0, 0x20);
+    MI_CpuFill8(&w.t, 0, 0x20);
     w.t.h10 = a;
     w.t.b1c = 0;
     func_02049724(&w.t, vt);

@@ -3,7 +3,7 @@ typedef struct { u16 f0; u16 f2; u16 f4; u8 f6; u8 f7; u32 f8; u8 fc; u8 fd; u8 
 extern struct { u32 pad[3]; u32 fc; } data_0211d2ac;
 extern s32 data_02130174[];
 extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020850f8(u32 a, u32 *b, u32 *c);
 extern u32 func_02056fb4(S *s);
 extern void func_02098690(u32 *t);
@@ -12,10 +12,10 @@ void func_020af650(u32 a, u32 b)
     S s;
     u32 t[4];
     s32 c;
-    func_02009594(&s, 0, 0x28);
+    MI_CpuFill8(&s, 0, 0x28);
     s.f18 = 1;
     s.f10 = 0;
-    func_02009594(t, 0, 0x10);
+    MI_CpuFill8(t, 0, 0x10);
     c = data_02130174[10];
     s.f0 = 0x20;
     s.f2 = 0;

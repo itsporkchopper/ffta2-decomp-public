@@ -103,9 +103,9 @@ typedef struct P {
 extern G data_02128068;
 extern void func_020f9778(void);
 extern void func_020f9b68(Req *);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern P *func_020279c0(Q *);
-extern void func_02009650(u32, void *, u32);
+extern void MI_CpuCopy8(u32, void *, u32);
 extern void func_02026ec0(u32);
 
 static inline N *find(u32 w)
@@ -141,7 +141,7 @@ u32 func_0202443c(Req *r)
     if (n->lo16 != 5) {
         return 0;
     }
-    func_02009594(&q, 0, 0x22c);
+    MI_CpuFill8(&q, 0, 0x22c);
     q.a = 1;
     q.b = 1;
     q.h = r->h;
@@ -150,7 +150,7 @@ u32 func_0202443c(Req *r)
     n->w8 = p;
     n->lo16 = 6;
     p->b8 = r->b0;
-    func_02009650(r->w4, p->data, r->w8);
+    MI_CpuCopy8(r->w4, p->data, r->w8);
     p->b1ef = r->w8;
     p->w1b4 = 0x1000;
     p->w1b8 = 0x1000;

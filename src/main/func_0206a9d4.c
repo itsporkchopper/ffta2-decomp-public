@@ -39,7 +39,7 @@ extern s32 func_020621f8(s32);
 extern s32 func_0205d8b0(s32);
 extern s32 func_020635d0(s32, s32);
 extern s32 func_02071c1c(s32, s32, s32, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020e7098(void);
 extern s32 func_020b5424(s32, s32);
 extern s32 func_0207b874(void);
@@ -58,7 +58,7 @@ extern void func_020ada80(void);
 extern s32 func_020634ec(s32);
 extern s32 func_02070478();
 extern s32 func_02062464(s32);
-extern s32 func_02011d18(s32);
+extern s32 abs(s32);
 extern void func_0206cf80(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_020adb38(void);
 extern s32 func_020b82c8(s32, s32);
@@ -141,7 +141,7 @@ B:
         r5 = func_0205d8b0(a);
         r4 = func_020635d0(a, 0x33);
         if (func_02071c1c(func_020672ec(), 0x31f, a, r5) == 0) goto Lend;
-        func_02009594(&st, 0, 0x1c);
+        MI_CpuFill8(&st, 0, 0x1c);
         func_020e7098();
         st.f0 = 0;
         st.a = func_020b5424(r5, 0x2e);
@@ -207,12 +207,12 @@ B:
         } else {
             r10 = func_02062464(a);
         }
-        func_02009594((void *)(func_020672ec() + 0x4c0 + 0xc000), 0, 0xc);
-        func_02009594((void *)(func_020672ec() + 0xb4 + 0xc400), 0, 0xc);
+        MI_CpuFill8((void *)(func_020672ec() + 0x4c0 + 0xc000), 0, 0xc);
+        MI_CpuFill8((void *)(func_020672ec() + 0xb4 + 0xc400), 0, 0xc);
         r7 = func_02070478(func_020672ec() + 0x6c + 0xc400, 0, 0x4002, data_0211c624, a, r4, 0);
         q6 = func_020672ec();
         q5 = func_020672ec();
-        r11 = func_02011d18(r4);
+        r11 = abs(r4);
         q4 = func_020672ec();
         func_0206cf80(q6, *(s32 *)(q5 + 0xc90c), a, r11, r7, r10, r9,
                       q4 + 0x4c0 + 0xc000, func_020672ec() + 0xb4 + 0xc400, done);

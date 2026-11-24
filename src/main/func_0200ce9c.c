@@ -9,7 +9,7 @@ typedef struct C {
 } C;
 
 extern void (*data_0211b9b0)(C *, u8 *, u32);
-extern void func_02009650(u8 *, u8 *, u32);
+extern void MI_CpuCopy8(u8 *, u8 *, u32);
 
 void func_0200ce9c(C *c, u8 *data, u32 len)
 {
@@ -30,13 +30,13 @@ void func_0200ce9c(C *c, u8 *data, u32 len)
     if (fill != 0) {
         if (fill + len >= 0x40) {
             u32 k = 0x40 - fill;
-            func_02009650(data, buf + fill, k);
+            MI_CpuCopy8(data, buf + fill, k);
             len -= k;
             data += k;
             data_0211b9b0(c, buf, 0x40);
             c->fill = 0;
         } else {
-            func_02009650(data, buf + fill, len);
+            MI_CpuCopy8(data, buf + fill, len);
             c->fill += len;
             return;
         }
@@ -49,7 +49,7 @@ void func_0200ce9c(C *c, u8 *data, u32 len)
             data += n;
         } else {
             do {
-                func_02009650(data, buf, 0x40);
+                MI_CpuCopy8(data, buf, 0x40);
                 data += 0x40;
                 data_0211b9b0(c, buf, 0x40);
                 n -= 0x40;
@@ -58,6 +58,6 @@ void func_0200ce9c(C *c, u8 *data, u32 len)
     }
     c->fill = len;
     if (len != 0) {
-        func_02009650(data, buf, len);
+        MI_CpuCopy8(data, buf, len);
     }
 }

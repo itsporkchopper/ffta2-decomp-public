@@ -67,7 +67,7 @@ extern s32 func_020e8e90(void *a, void *b);
 extern s32 func_020e8ea4(void *a, void *b);
 extern s32 func_020ea7fc(s32 n);
 extern void *func_0201f134(s32 a, s32 b, s32 c, s32 d);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020ea810(void *a, s32 n, s32 c);
 extern void func_020e9060(void *a, void *b, void *c, void *d, void *e);
 extern void func_020ea920(void *a, void *b);
@@ -108,7 +108,7 @@ void func_020e2e28(O *o)
     }
     total = r7 + r1;
     r8 = func_0201f134(6, total >= 0 ? total : -total, 5, 1);
-    func_02009594(r8, 0, total);
+    MI_CpuFill8(r8, 0, total);
     o->fdc = (Q *)r8;
     o->fe0 = 0;
     if (f) {

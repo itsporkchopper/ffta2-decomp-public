@@ -7,12 +7,12 @@ extern G data_02131bb8;
 extern H data_02131bec;
 extern s32 func_ov000_01ffb4fc(void);
 extern void func_ov000_01ffb50c(s32);
-extern void func_02008b9c(s32);
-extern void func_020040e8(s32);
-extern void func_02004190(s32);
-extern void func_020035ec(s32);
-extern void func_02003584(s32, s32, s32);
-extern void func_020040c8(s32);
+extern void OS_SpinWait(s32);
+extern void GX_SetBankForSubBG(s32);
+extern void GX_SetBankForSubOBJ(s32);
+extern void GXS_SetGraphicsMode(s32);
+extern void GX_SetGraphicsMode(s32, s32, s32);
+extern void GX_SetBankForLCDC(s32);
 extern s32 func_020f8eac(void);
 extern s32 func_02086dfc(s32);
 extern void func_0204a3cc(s32, s32, s32);
@@ -22,40 +22,40 @@ void func_020f94f8(void)
     s32 vc;
     if (data_02131bb8.f18 == 0) return;
     vc = *(vu16 *)0x4000006;
-    if (vc <= 0xc1) func_02008b9c(0x310);
+    if (vc <= 0xc1) OS_SpinWait(0x310);
     if ((*(vu32 *)0x4000600 & 0x8000000) != 0) return;
     if (func_ov000_01ffb4fc() == 0) return;
     func_ov000_01ffb50c(0);
     if (data_02131bb8.f4 != 0 && (data_02131bb8.f14 & 1) == 0) {
         *(vu16 *)0x4000304 |= 0x8000;
-        func_020040e8(4);
-        func_020035ec(5);
+        GX_SetBankForSubBG(4);
+        GXS_SetGraphicsMode(5);
         {
             Sub *s = (Sub *)0x4001000;
             s->d = (s->d & ~0x1f00) | 0x400;
             s->c = (s->c & 0x43) | 0x84 | 0x4000;
         }
         if (func_020f8eac() != 0 && func_02086dfc(3) != 0) {
-            func_02003584(0xe, 5, 1);
+            GX_SetGraphicsMode(0xe, 5, 1);
         } else {
-            func_02003584(1, 5, 1);
+            GX_SetGraphicsMode(1, 5, 1);
         }
-        func_020040c8(8);
+        GX_SetBankForLCDC(8);
         *(vu32 *)0x4000064 = data_02131bec.f48 | (0xc0330000 | (data_02131bec.f49 << 8));
     } else if (data_02131bb8.f4 != 0) {
         *(vu16 *)0x4000304 &= ~0x8000;
-        func_02004190(8);
-        func_020035ec(5);
+        GX_SetBankForSubOBJ(8);
+        GXS_SetGraphicsMode(5);
         {
             Sub *s = (Sub *)0x4001000;
             s->d = (s->d & ~0x1f00) | 0x1000;
         }
         if (func_020f8eac() != 0 && func_02086dfc(3) != 0) {
-            func_02003584(0xa, 5, 1);
+            GX_SetGraphicsMode(0xa, 5, 1);
         } else {
-            func_02003584(1, 5, 1);
+            GX_SetGraphicsMode(1, 5, 1);
         }
-        func_020040c8(4);
+        GX_SetBankForLCDC(4);
         *(vu32 *)0x4000064 = data_02131bec.f48 | (0xc0320000 | (data_02131bec.f49 << 8));
     }
     data_02131bb8.f14++;

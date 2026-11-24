@@ -23,8 +23,8 @@ typedef struct {
 
 extern Ent data_0212622c[];
 
-extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_0201fa3c(u32 a, u32 *x, u32 *y, u32 *z);
 
 Ent *func_0201fce4(u8 *a, u32 b, s32 c, u32 d)
@@ -38,10 +38,10 @@ Ent *func_0201fce4(u8 *a, u32 b, s32 c, u32 d)
     Ent *e;
     T *pa;
     T *pb;
-    func_02009594(&ta, 0, 8);
-    func_02009594(&tb, 0, 8);
-    func_02009650(a + 4 + c * 6, &ta, 6);
-    func_02009650(a + 4 + (c + 1) * 6, &tb, 6);
+    MI_CpuFill8(&ta, 0, 8);
+    MI_CpuFill8(&tb, 0, 8);
+    MI_CpuCopy8(a + 4 + c * 6, &ta, 6);
+    MI_CpuCopy8(a + 4 + (c + 1) * 6, &tb, 6);
     pa = &ta;
     pb = &tb;
     e = data_0212622c;

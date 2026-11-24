@@ -15,7 +15,7 @@ typedef struct {
 
 extern void func_020b37c4(void *p, s32 a, s32 b, s32 c);
 extern s32 func_020b3968(void *p);
-extern void func_02009650(void *a, void *b, s32 n);
+extern void MI_CpuCopy8(void *a, void *b, s32 n);
 extern void func_020b3be0(void *p, s32 a, s32 b, s32 c);
 
 void func_0210b8fc(O *o, M *m)
@@ -44,6 +44,6 @@ void func_0210b8fc(O *o, M *m)
         m->h4 = 0;
         m->h6 = 0;
     }
-    func_02009650(m, (u8 *)o + 0x88, 0x10);
+    MI_CpuCopy8(m, (u8 *)o + 0x88, 0x10);
     func_020b3be0(o->f1e8, m->h4, m->h6, 0);
 }

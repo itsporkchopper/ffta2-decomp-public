@@ -16,14 +16,14 @@ typedef struct {
 
 extern u32 data_02128014;
 extern u32 data_02128018;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_0202443c(Req *);
 
 void func_02024cf0(u8 a, u8 b, u32 c, u32 d)
 {
     Req q;
 
-    func_02009594(&q, 0, 0x30);
+    MI_CpuFill8(&q, 0, 0x30);
     q.wc = data_02128014;
     q.b20 = a;
     q.b21 = b;

@@ -16,7 +16,7 @@ extern Big *data_ov011_02143df8;
 extern Big *func_ov011_02143900(s32);
 extern void func_ov011_02143930(void);
 extern void func_ov011_02143958(void);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0203ca78(void *, void *, void *, void *, void *);
 extern void func_020427b8(void);
 extern void func_020427d8(void);
@@ -27,7 +27,7 @@ void func_ov011_02143984(Obj *self) {
     Big *p;
     data_ov011_02143dfc = self->w8;
     p = func_ov011_02143900(0x9dc0);
-    func_02009594(p, 0, 0x9dc0);
+    MI_CpuFill8(p, 0, 0x9dc0);
     func_0203ca78(p, self, func_ov011_02143900, func_020427d8, func_020427b8);
     func_0203da7c((u8 *)p + 0x1ec + 0x3c00, p);
     p->p9db8 = func_0201db30(data_ov011_02143dfc, func_ov011_02143930, 0, 0xaa);

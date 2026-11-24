@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x74]; Nd *f74; Nd *f78; Nd *f7c; } O;
 extern Nd *func_020415ec(Nd *l, Nd *n);
 extern void func_0205cff8(void *a, u32 b);
 extern void func_0203e398(u32 a, u32 b);
-extern void func_02009594(void *a, s32 b, s32 c);
+extern void MI_CpuFill8(void *a, s32 b, s32 c);
 
 s32 func_0205d178(u8 *a, O *o)
 {
@@ -22,7 +22,7 @@ b2:
     o->f7c = func_020415ec(r, r);
     if (*(O **)(a + 0x2000 + 0x5a8) == o) func_0205cff8(a, (u16)r->fc);
     func_0203e398(*(u32 *)(a + 0x2000 + 0x5a4), r->f10);
-    func_02009594(r, 0, 0x14);
+    MI_CpuFill8(r, 0, 0x14);
 c2:
     if (((volatile O *)o)->f7c != 0) goto b2;
     return 1;

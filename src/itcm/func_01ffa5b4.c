@@ -3,7 +3,7 @@
 typedef struct { s16 x0, y0, x1, y1; } R;
 typedef struct { s16 x0, x1, x2, x3, y0, y1, y2, y3; s32 a0, a1, a2, a3, b0, b1, b2, b3; } Q;
 
-extern void func_02009650(void *a, void *b, u32 n);
+extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern Q *func_01ffa5b4(Q *q, R *rects, s32 n, Q *out);
 
 #pragma opt_lifetimes off
@@ -229,6 +229,6 @@ next:
     i++;
 c2:
     if (i < n) goto b2;
-    func_02009650(q, o, 0x30);
+    MI_CpuCopy8(q, o, 0x30);
     return o + 1;
 }

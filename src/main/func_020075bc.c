@@ -2,12 +2,12 @@
 
 extern struct { u32 pad0; u32 n; } data_0211e9a4;
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 
 u32 func_020075bc(void)
 {
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
     u32 old;
     u32 n;
 
@@ -16,6 +16,6 @@ u32 func_020075bc(void)
         old = n;
         data_0211e9a4.n = n + 1;
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     return old;
 }

@@ -17,8 +17,8 @@ typedef struct {
 extern G data_021299e8;
 extern u8 data_02129a28[];
 extern u8 *func_021143f0(s32 a, s32 b);
-extern void func_02009594(void *p, s32 v, s32 n);
-extern void func_02009650(void *s, void *d, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void MI_CpuCopy8(void *s, void *d, s32 n);
 extern void func_0204e430(u8 *o);
 extern s32 func_02085414(u8 *s, s32 v);
 extern s32 func_0204a954(u32 c);
@@ -27,7 +27,7 @@ extern u32 func_0204a984(u32 c);
 extern u32 func_0204a9a0(u8 *p);
 extern s32 func_0204ab30(u8 *s);
 extern u8 *func_020fa2ac(u32 a, s32 b);
-extern u32 func_02002cc0(u32 a, u32 b);
+extern u32 FX_ModS32(u32 a, u32 b);
 extern void func_02056830(u8 *o, s32 a, s32 b, u8 *c);
 extern void func_0205691c(u8 *o, s32 a, s32 b, u8 *c, u32 d);
 extern void func_02085864(u8 *o, L *l);
@@ -43,14 +43,14 @@ u32 func_02056fb4(A *a)
     u8 *r9;
     struct { volatile s32 line; u32 vals[62]; } frame;
     o = func_021143f0(4, 0x3a0);
-    func_02009594(o, 0, 0x3a0);
+    MI_CpuFill8(o, 0, 0x3a0);
     func_0204e430(o);
     *(u32 *)(o + 8) = data_021299e8.list->id;
     *(u32 *)(o + 0xc) = 3;
     *(Pt *)(o + 0x10) = *(Pt *)&a->a;
     *(Pt *)(o + 0x14) = *(Pt *)&a->c;
     *(u32 *)(o + 0x198) = a->f14;
-    func_02009594(o + 0x274, 0, 0xfc);
+    MI_CpuFill8(o + 0x274, 0, 0xfc);
     *(u32 *)(o + 0x384) = a->f10;
     *(u32 *)(o + 0x388) = a->f18;
     *(u16 *)(o + 0x372) = a->f1c;
@@ -63,8 +63,8 @@ u32 func_02056fb4(A *a)
     goto cond;
 body:
     n = 0;
-    func_02009594(frame.vals, 0, 0xf8);
-    func_02009594(data_02129a28, 0, 0x3e);
+    MI_CpuFill8(frame.vals, 0, 0xf8);
+    MI_CpuFill8(data_02129a28, 0, 0x3e);
     data = data_02129a28;
     vals = frame.vals;
     goto icond;
@@ -89,7 +89,7 @@ ibody:
         goto fcond;
     fbody:
         data[n] = r9[r4];
-        vals[n] = hi | func_02002cc0(*(u32 *)(o + 0x384), 4);
+        vals[n] = hi | FX_ModS32(*(u32 *)(o + 0x384), 4);
         r6 += 2;
         n = (u8)(n + 1);
         r4++;
@@ -100,14 +100,14 @@ ibody:
     case 13:
     case 15:
         data[n] = *r6; r6++;
-        vals[n] = hi | func_02002cc0(*(u32 *)(o + 0x384), 4);
+        vals[n] = hi | FX_ModS32(*(u32 *)(o + 0x384), 4);
         n = (u8)(n + 1);
         goto plain;
     }
     goto icond;
 plain:
     data[n] = *r6; r6++;
-    vals[n] = hi | func_02002cc0(*(u32 *)(o + 0x384), 4);
+    vals[n] = hi | FX_ModS32(*(u32 *)(o + 0x384), 4);
     n = (u8)(n + 1);
 icond:
     if (func_0204a968(*r6, 0) != 0) goto idone;
@@ -115,7 +115,7 @@ icond:
     if (*r6 != 0) goto ibody;
 idone:
     o[0x274] = n;
-    func_02009650(frame.vals, o + 0x278, 0xf8);
+    MI_CpuCopy8(frame.vals, o + 0x278, 0xf8);
     if (func_0204a968(*r6, 1) != 0 && *r6 == 0) goto end;
     if (func_0204a954(*r6) != 0) r6++;
     frame.line = (u8)(frame.line + 1);

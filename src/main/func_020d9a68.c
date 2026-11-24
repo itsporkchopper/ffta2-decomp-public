@@ -1,9 +1,9 @@
 #include "types.h"
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211ddfc[];
-extern void func_02009594(void *, s32, u32);
+extern void MI_CpuFill8(void *, s32, u32);
 extern void func_020d76f0(u32 *, s32, s32 *, s32 *);
-extern void func_020110d0(u32 *, s32, s32, void *, s32);
+extern void MATH_QSort(u32 *, s32, s32, void *, s32);
 extern s32 func_020d99a8(u32 *, s32);
 extern s32 func_020d77c0();
 extern u16 data_0213163e;
@@ -17,13 +17,13 @@ s32 func_020d9a68(S *s)
     s32 mode, x, y;
     t = (T *)s->f2d0;
     func_01ff9218(s, data_0211ddfc, &mode);
-    func_02009594(buf, 0, 0x30);
+    MI_CpuFill8(buf, 0, 0x30);
     switch (mode) {
     case 0:
         func_020d76f0(t->f124, t->h114, &x, &y);
         data_0213163e = x;
         data_0213163c = y;
-        func_020110d0(t->f124, t->h114, 4, func_020d77c0, 0);
+        MATH_QSort(t->f124, t->h114, 4, func_020d77c0, 0);
         s->f208 = t->h114;
         break;
     case 1: {

@@ -4,8 +4,8 @@ extern G data_0212f30c;
 extern u8 *data_0212f290[];
 extern char data_0211d264[];
 extern s32 func_020a4ebc(u32 b);
-extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_02006be8(void *buf, void *fmt, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void OS_SPrintf(void *buf, void *fmt, u32 n);
 extern void *func_0201fe38(void *buf);
 extern void func_0201ff84(void *h, u32 a, u32 off, u32 n);
 #pragma opt_propagation off
@@ -17,8 +17,8 @@ u32 func_020a506c(u32 a, u32 b)
     s32 t;
     if (g->h != 0) return 0;
     idx = func_020a4ebc(b);
-    func_02009594(buf, 0, 0x40);
-    func_02006be8(buf, data_0211d264, idx);
+    MI_CpuFill8(buf, 0, 0x40);
+    OS_SPrintf(buf, data_0211d264, idx);
     g->h = func_0201fe38(buf);
     goto cond;
 body:

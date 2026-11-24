@@ -3,7 +3,7 @@ extern struct { u8 pad[0x28]; u32 f28; } data_0212e4b0;
 extern u8 data_0211ca28[];
 extern void func_0208610c();
 extern u32 func_0201d63c(void);
-extern void func_02006be8();
+extern void OS_SPrintf();
 extern u32 func_0201fe38();
 extern u32 func_0201fea0(void);
 extern u32 func_0201f134();
@@ -17,7 +17,7 @@ void func_02084898(void)
         func_0208610c();
         data_0212e4b0.f28 = 0;
     }
-    func_02006be8(buf, data_0211ca28, func_0201d63c());
+    OS_SPrintf(buf, data_0211ca28, func_0201d63c());
     h = func_0201fe38(buf);
     sz = func_0201fea0();
     r = func_0201f134(0, sz, 6, 0);

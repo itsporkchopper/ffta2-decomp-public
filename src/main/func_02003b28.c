@@ -1,9 +1,9 @@
 #include "types.h"
-extern u16 data_0211e8e4[];
+extern u16 gGXState[];
 extern void func_02003690(u32);
 void func_02003b28(s32 m) {
-    data_0211e8e4[0] = ~m & (data_0211e8e4[0] | data_0211e8e4[7]);
-    data_0211e8e4[7] = m;
+    gGXState[0] = ~m & (gGXState[0] | gGXState[7]);
+    gGXState[7] = m;
     switch (m) {
     case 0x10:
         *(vu32 *)0x04000000 |= 0x40000000;
@@ -23,5 +23,5 @@ void func_02003b28(s32 m) {
         *(vu32 *)0x04000000 &= ~0x40000000;
         break;
     }
-    func_02003690(data_0211e8e4[0]);
+    func_02003690(gGXState[0]);
 }

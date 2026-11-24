@@ -11,7 +11,7 @@ typedef struct N {
 } N;
 typedef struct { u8 pad[0x25a0]; N *head; void *p5a4; } O;
 extern void *func_020427d8(u32 n);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_0201f188(void *p);
 extern void func_020925ec(void *p);
 extern void func_020407b0(void *p, u32 a);
@@ -33,7 +33,7 @@ void func_02067174(O *o, u32 arg)
 b1:
     if (n->e4 != 0) {
         buf = func_020427d8(n->ec);
-        func_02009650(n->e4, buf, n->ec);
+        MI_CpuCopy8(n->e4, buf, n->ec);
         func_0201f188(n->e4);
         n->e4 = buf;
         n->e8 = 0;

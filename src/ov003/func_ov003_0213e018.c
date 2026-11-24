@@ -7,7 +7,7 @@ typedef struct {
     u8 pad2[0x8474 - 0x144]; s8 sel[0x400];
     s32 cnt; s32 cur;
 } S;
-extern S *data_ov003_0213f0a0;
+extern S *gWorldMap;
 extern s8 data_ov003_0213ee2c[];
 extern s32 func_020d0c50(u32 a);
 extern s32 func_ov003_0213c418(s32 a, s32 b);
@@ -28,10 +28,10 @@ void func_ov003_0213e018(void)
     s32 k;
     mode = 0;
     sel = func_020d0c50(0x16);
-    data_ov003_0213f0a0->sel[0] = sel;
-    data_ov003_0213f0a0->cnt = 1;
-    data_ov003_0213f0a0->cur = 0;
-    e = &data_ov003_0213f0a0->a[sel];
+    gWorldMap->sel[0] = sel;
+    gWorldMap->cnt = 1;
+    gWorldMap->cur = 0;
+    e = &gWorldMap->a[sel];
     if (e->b0) {
         mode = 0;
     }
@@ -45,12 +45,12 @@ void func_ov003_0213e018(void)
     goto c1;
 b1:
     {
-        id1 = data_ov003_0213f0a0->b[i].id;
+        id1 = gWorldMap->b[i].id;
         if (id1 != 0) {
             if (func_ov003_0213c418(data_ov003_0213ee2c[sel], data_ov003_0213ee2c[id1]) == 1) {
                 if (func_ov003_0213c4d0(data_ov003_0213ee2c[id1]) != 0) {
-                    data_ov003_0213f0a0->sel[data_ov003_0213f0a0->cnt] = id1;
-                    data_ov003_0213f0a0->cnt++;
+                    gWorldMap->sel[gWorldMap->cnt] = id1;
+                    gWorldMap->cnt++;
                 }
             }
         }
@@ -62,7 +62,7 @@ c1:
     goto c2;
 b2:
     {
-        e2 = &data_ov003_0213f0a0->a[i];
+        e2 = &gWorldMap->a[i];
         if (i == sel) {
             goto n2;
         }
@@ -79,13 +79,13 @@ b2:
         goto c3;
 b3:
         {
-            id2 = data_ov003_0213f0a0->b[k].id;
+            id2 = gWorldMap->b[k].id;
             if (id2 != 0) {
                 if (func_ov003_0213c418(data_ov003_0213ee2c[i], data_ov003_0213ee2c[id2]) == 1) {
                     if (func_ov003_0213c4d0(data_ov003_0213ee2c[id2]) != 0) {
                         if (func_ov003_0213dfd0(id2) != 0) {
-                            data_ov003_0213f0a0->sel[data_ov003_0213f0a0->cnt] = id2;
-                            data_ov003_0213f0a0->cnt++;
+                            gWorldMap->sel[gWorldMap->cnt] = id2;
+                            gWorldMap->cnt++;
                         }
                     }
                 }
@@ -100,7 +100,7 @@ n2:
 c2:
     if (i <= 0x14) goto b2;
     {
-        S *s = data_ov003_0213f0a0;
+        S *s = gWorldMap;
         i = 0;
         goto c4;
 b4:

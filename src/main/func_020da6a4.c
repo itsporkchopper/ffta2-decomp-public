@@ -17,7 +17,7 @@ typedef struct { u8 pad[0x2d0]; S *f2d0; s32 f2d4; } O;
 extern s32 data_02131634;
 extern const char data_0211dee0[];
 extern O *func_020da5ec(T *, s32);
-extern void func_02013fd8(char *, s32);
+extern void strcpy(char *, s32);
 extern void func_0203a800(O *);
 extern void func_0201f188(void);
 extern s32 func_0201fe38(char *);
@@ -50,7 +50,7 @@ void func_020da6a4(S *self, s32 b, O *o, Node *flag)
     st = 2;
 top:
     if (st == 3) {
-        func_02013fd8(buf, o->f2d4);
+        strcpy(buf, o->f2d4);
         func_0203a800(o);
         func_0201f188();
         o = (O *)func_0201fe38(buf);

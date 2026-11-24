@@ -1,9 +1,9 @@
 #include "types.h"
-extern void func_020035ec(u32);
+extern void GXS_SetGraphicsMode(u32);
 #define D (*(vu32 *)0x04001000)
 #define BG(n) (*(vu16 *)(0x04001008 + (n) * 2))
 #define SETUP(p0, p1, p2, p3, v0, v1, v2, v3) \
-    func_020035ec(0); \
+    GXS_SetGraphicsMode(0); \
     D = (D & 0xffcfffef) | 0x10; \
     D = (D & ~0x1f00) | 0x1f00; \
     D = D & ~0xe000; \

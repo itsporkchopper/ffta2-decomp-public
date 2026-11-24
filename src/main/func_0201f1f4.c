@@ -20,7 +20,7 @@ extern u16 data_02126160;
 extern T data_021260d8[];
 extern u16 data_0212615e;
 
-extern void func_02009594(u8 *p, u32 v, u32 n);
+extern void MI_CpuFill8(u8 *p, u32 v, u32 n);
 extern void func_0201ee78(u32 n);
 extern void func_0201db30(u32 a, u32 b, u32 c, u32 d);
 extern void func_0201dcc4(u32 a);
@@ -34,7 +34,7 @@ void func_0201f1f4(O *self)
         z = 0;
         data_02126168 = z + 1;
         data_0212618c = (P *)data_0212616c;
-        func_02009594(data_0212616c, z, 8);
+        MI_CpuFill8(data_0212616c, z, 8);
         data_0212618c->h4 = 1;
         self->state = 1;
         return;
@@ -43,7 +43,7 @@ void func_0201f1f4(O *self)
             z = 0;
         data_02126168 = z + 1;
             data_0212618c = (P *)data_0212616c;
-            func_02009594(data_0212616c, z, 8);
+            MI_CpuFill8(data_0212616c, z, 8);
             data_0212618c->h4 = 1;
         }
         data_02126160 = data_0212618c->h4;

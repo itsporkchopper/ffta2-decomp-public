@@ -4,7 +4,7 @@ extern s32 func_02090384(void *out, u8 x, u8 y);
 extern void func_02090140(u8 *w, u8 *h);
 extern s32 func_020428e0(void *p, void *buf);
 extern s32 func_0209235c(s16 x, s16 y);
-extern s32 func_02011d18(s32 x);
+extern s32 abs(s32 x);
 extern BOOL func_02044270(void *p);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -42,11 +42,11 @@ body:
         res = func_0209235c(x2 * 32 + 16, y2 * 32 + 16);
         ok = res >= v;
     }
-    ar = func_02011d18(res);
+    ar = abs(res);
     if (ok) {
-        if (func_02011d18(ar - v) > ((range - i + 2) << 4)) goto done;
+        if (abs(ar - v) > ((range - i + 2) << 4)) goto done;
     } else {
-        if (func_02011d18(v - ar) > ((range - i + 3) << 4)) goto next;
+        if (abs(v - ar) > ((range - i + 3) << 4)) goto next;
     }
     if (func_02044270(L.buf)) {
         if (out != 0) {

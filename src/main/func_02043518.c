@@ -8,7 +8,7 @@ typedef struct {
     float f40, f44, f48;
 } O;
 extern void func_0208fac0(s16 *x, s16 *y);
-extern s32 func_02011d18(s32 x);
+extern s32 abs(s32 x);
 void func_02043518(O *o, s32 a, s32 b, s32 c) {
     s16 x, y;
     s32 sy, sx;
@@ -27,8 +27,8 @@ void func_02043518(O *o, s32 a, s32 b, s32 c) {
         o->f40 = 1.0f;
         return;
     }
-    d1 = func_02011d18(b - sy);
-    d2 = func_02011d18(a - sx);
+    d1 = abs(b - sy);
+    d2 = abs(a - sx);
     m = d2;
     if (m < d1) m = d1;
     if (c > m) {

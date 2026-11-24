@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 x, y, z, w; } V4;
 typedef struct { V4 r[4]; } M44;
-extern void func_02001ec0(M44 *);
+extern void MTX_Identity44_(M44 *);
 extern void func_ov000_01ffe4d8(V4 *);
 extern void func_ov000_01ffe0d8(V4 *, V4 *, V4 *);
 
@@ -15,7 +15,7 @@ void func_ov000_01ffe528(M44 *out, V4 *bp, V4 *ap)
 
     a = *ap;
     b = *bp;
-    func_02001ec0(&m);
+    MTX_Identity44_(&m);
     if (bp->x == 0 && bp->y == 0 && bp->z == 0) {
         goto done;
     }

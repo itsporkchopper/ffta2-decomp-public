@@ -11,7 +11,7 @@ typedef struct G {
     u8 pad0[0x18c]; u32 f18c;
     u8 pad1[0x8378 - 0x190]; u32 f8378;
 } G;
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern R *func_020b1084(void *, u32, s32, Obj *);
 extern void *func_020b1888(void *, s32);
 extern void func_020afd00(void *, s32);
@@ -19,7 +19,7 @@ extern void func_020b278c(Obj *, s32, s32, u32, u32);
 extern void func_020afbc0(void *, u32);
 extern void func_020afb64(void *, u32);
 extern void func_020afd68(void *);
-extern u32 func_020b27f8(Obj *, u32);
+extern u32 Stub_ReturnZero(Obj *, u32);
 
 u32 func_ov003_0213673c(Obj *o, u32 *ev)
 {
@@ -30,7 +30,7 @@ u32 func_ov003_0213673c(Obj *o, u32 *ev)
     u32 m;
     switch (ev[0]) {
     case 1:
-        v = data_ov003_0213f0a0->f18c;
+        v = gWorldMap->f18c;
         if (o == 0) {
             r = 0;
         } else {
@@ -42,7 +42,7 @@ u32 func_ov003_0213673c(Obj *o, u32 *ev)
         func_020b278c(o, r->h4, r->h6, r->h8, r->ha);
         break;
     case 8:
-        v = data_ov003_0213f0a0->f8378;
+        v = gWorldMap->f8378;
         m = v & 0xff;
         switch (v) { default: fl = 1; break; case 0: fl = 0; }
         h = func_020b1888(o->f24, 0);
@@ -51,7 +51,7 @@ u32 func_ov003_0213673c(Obj *o, u32 *ev)
         if (fl != 0) func_020afd68(h);
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

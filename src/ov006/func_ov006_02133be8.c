@@ -23,7 +23,7 @@ typedef struct G {
 } G;
 
 extern G *data_ov006_02136200;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02101bc0(void *, s32, s32);
 
 void func_ov006_02133be8(s32 a)
@@ -31,32 +31,32 @@ void func_ov006_02133be8(s32 a)
     A24 *p;
     A28 *q;
     p = &data_ov006_02136200->a1;
-    func_02009594(p, 0, 0x24);
+    MI_CpuFill8(p, 0, 0x24);
     p->f18 = -1;
     p->f1c = 5;
     p = &data_ov006_02136200->a2;
-    func_02009594(p, 0, 0x24);
+    MI_CpuFill8(p, 0, 0x24);
     p->f1c = -1;
     q = &data_ov006_02136200->a3;
-    func_02009594(q, 0, 0x28);
+    MI_CpuFill8(q, 0, 0x28);
     q->f1c = -1;
     q->f20 = 5;
     data_ov006_02136200->a3.f24 = 1;
     data_ov006_02136200->a3.f20 = a;
     q = &data_ov006_02136200->a4;
-    func_02009594(q, 0, 0x28);
+    MI_CpuFill8(q, 0, 0x28);
     q->f1c = -1;
     q->f20 = 5;
     data_ov006_02136200->a4.f24 = 1;
     data_ov006_02136200->a4.f20 = a;
     q = &data_ov006_02136200->a5;
-    func_02009594(q, 0, 0x28);
+    MI_CpuFill8(q, 0, 0x28);
     q->f1c = -1;
     q->f20 = 5;
     data_ov006_02136200->a5.f24 = 1;
     data_ov006_02136200->a5.f20 = a;
     q = &data_ov006_02136200->a6;
-    func_02009594(q, 0, 0x28);
+    MI_CpuFill8(q, 0, 0x28);
     q->f1c = -1;
     q->f20 = 5;
     data_ov006_02136200->a6.f24 = 1;

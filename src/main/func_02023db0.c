@@ -16,7 +16,7 @@ extern void func_02090ed0(u32);
 extern s32 func_02090f08(void);
 extern s32 func_02090f60(void);
 extern u32 func_02086094(u32, u32);
-extern void func_02009594(u32, u32, u32);
+extern void MI_CpuFill8(u32, u32, u32);
 
 s32 func_02023db0(void)
 {
@@ -32,7 +32,7 @@ s32 func_02023db0(void)
     func_02090ed0(1);
     if (func_02090f08() != 0 && func_02090f60() != 0) {
         data_02127f14.e = func_02086094(3, func_02090f60() << 3);
-        func_02009594(data_02127f14.e, 0, func_02090f60() << 3);
+        MI_CpuFill8(data_02127f14.e, 0, func_02090f60() << 3);
     }
     return r;
 }

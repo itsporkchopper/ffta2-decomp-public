@@ -11,7 +11,7 @@ typedef struct {
     E e[1];
 } S;
 extern S *data_ov007_02142960;
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 #pragma opt_strength_reduction off
 u8 func_ov007_0213557c(u32 id, u8 *dst, s32 max)
@@ -23,7 +23,7 @@ body:
         if (i >= max) {
             goto done;
         }
-        func_02009650(&data_ov007_02142960->e[i], dst + i * 0x20, 0x20);
+        MI_CpuCopy8(&data_ov007_02142960->e[i], dst + i * 0x20, 0x20);
         i++;
 cond:
         if (i < data_ov007_02142960->b82) goto body;

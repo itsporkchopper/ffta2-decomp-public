@@ -18,14 +18,14 @@ typedef struct {
 } S;
 
 extern void func_ov000_01ffe028(void *a, void *b, s32 c);
-extern void func_ov000_01ffe94c(void *a, void *b);
+extern void Vec3_AddTo(void *a, void *b);
 extern void func_ov000_01ffe980(void *a, void *b);
 extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
 extern void func_ov000_01ffe528(void *a, void *b, void *c);
 extern void func_ov000_01ffd224(void *a);
 extern void func_ov000_01ffd29c(void *a, void *b);
-extern void func_020021a8(void *a, void *b, void *c);
-extern void func_02002018(void *a, void *b, s32 c, s32 d, s32 e);
+extern void MTX_Concat44(void *a, void *b, void *c);
+extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
 extern void func_02028b74(void *self, void *v);
 extern void func_02028bbc(void *self, void *v);
 extern void func_02028ae4(void *self, void *v);
@@ -36,7 +36,7 @@ void func_02028874(S *self, void *arg)
     V v;
     Mt m;
     func_ov000_01ffe028((u8 *)self + 0x90, self, self->p->a0);
-    if (self->p->a1 == 0) func_ov000_01ffe94c(&self->v80, arg);
+    if (self->p->a1 == 0) Vec3_AddTo(&self->v80, arg);
     switch (self->p->a3) {
     case 2:
         func_02028b74(self, &m);
@@ -44,7 +44,7 @@ void func_02028874(S *self, void *arg)
         m.m[13] = 0;
         m.m[14] = 0;
         m.m[15] = 0x1000;
-        func_020021a8(&m, self, self);
+        MTX_Concat44(&m, self, self);
         break;
     case 3:
         func_02028bbc(self, &m);
@@ -52,7 +52,7 @@ void func_02028874(S *self, void *arg)
         m.m[13] = 0;
         m.m[14] = 0;
         m.m[15] = 0x1000;
-        func_020021a8(&m, self, self);
+        MTX_Concat44(&m, self, self);
         break;
     case 1:
         v = self->vc0;
@@ -76,7 +76,7 @@ void func_02028874(S *self, void *arg)
             func_ov000_01ffe528(&m, &v, (u8 *)self + 0xd0);
             break;
         }
-        func_020021a8(self, &m, self);
+        MTX_Concat44(self, &m, self);
         break;
     case 4:
         func_02028ae4(self, &v);
@@ -88,10 +88,10 @@ void func_02028874(S *self, void *arg)
     if (self->p->a1 != 0) {
         func_ov000_01ffd224(self);
         func_ov000_01ffd29c(&self->v80, &self->v80);
-        func_ov000_01ffe94c(&self->v80, arg);
+        Vec3_AddTo(&self->v80, arg);
     }
     self->m1 = self->m0;
-    func_02002018(self, self, self->b0, self->b4, self->b8);
+    MTX_ScaleApply44(self, self, self->b0, self->b4, self->b8);
     ((s32 *)self)[0x23] = 0x1000;
     *(V *)((u8 *)self + 0x30) = self->v80;
     *(V *)((u8 *)self + 0x70) = self->v80;

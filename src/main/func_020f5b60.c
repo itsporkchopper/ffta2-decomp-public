@@ -21,7 +21,7 @@ typedef struct {
     u8 b62;
 } S;
 
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern S *func_020cb288(u32);
 extern void func_020f26a0(S *, void *, s32);
 extern s32 func_020f2824(void *);
@@ -41,7 +41,7 @@ void func_020f5b60(D *d, S *s)
         return;
     }
     i = d->b22;
-    func_02009594(d, 0, 0x24);
+    MI_CpuFill8(d, 0, 0x24);
     d->b22 = i;
     if (s->b1 == 0) {
         p = s;

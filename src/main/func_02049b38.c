@@ -9,7 +9,7 @@ extern u32 func_02091a8c(void);
 extern s32 func_0204bb00(u16 a, u32 b);
 extern u32 func_02085774(u16 a);
 extern void func_02084e74(u16 a, void *b);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02054da8(A *a, void *b);
 extern void func_0205370c(u32 h);
 extern u32 func_0205355c(u32 h);
@@ -37,7 +37,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
     }
     w = func_02085774((u16)a);
     func_02084e74((u16)a, B);
-    func_02009594(&x, 0, 0x24);
+    MI_CpuFill8(&x, 0, 0x24);
     x.f18 = 0;
     x.f1c = 1;
     x.f4 = 0;

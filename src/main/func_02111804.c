@@ -3,18 +3,18 @@
 extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 fc; u32 f10; u32 f14; u32 f18; u32 f1c; u32 f20; u32 f24; u32 f28; u32 f2c; u32 f30; u32 f34; u32 f38; u8 pad_c[0x5a]; u16 h96; u8 pad_d[4]; u32 f9c; } data_02132634;
 extern struct { u8 pad[0x1c]; s32 f1c; u32 f20; } data_02132abc;
 extern struct { u8 pad[0x18]; s32 f18; s32 f1c; } data_02132b08;
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_02101bc0(void *p, s32 a, s32 b);
 
 void func_02111804(void)
 {
     if (data_02132634.fc != 0) return;
     data_02132634.f9c = 1;
-    func_02009594(&data_02132abc, 0, 0x24);
+    MI_CpuFill8(&data_02132abc, 0, 0x24);
     data_02132abc.f1c = -1;
     data_02132abc.f20 |= 2;
     func_02101bc0(&data_02132abc, 0x40, 0);
-    func_02009594(&data_02132b08, 0, 0x24);
+    MI_CpuFill8(&data_02132b08, 0, 0x24);
     data_02132b08.f18 = -1;
     data_02132b08.f1c = 5;
     func_02101bc0(&data_02132b08, 0x2a, 2);

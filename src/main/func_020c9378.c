@@ -2,7 +2,7 @@
 #pragma opt_common_subs off
 typedef struct { u8 p0[4]; u8 b4, b5; u8 p1[2]; u8 b8; u8 p2[0x1b]; u8 b24, b25; } G;
 extern G *data_02131168;
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 s32 func_020c9378(u16 *a, u16 *b)
 {
     G *g;
@@ -28,14 +28,14 @@ s32 func_020c9378(u16 *a, u16 *b)
     if (ax == (bx >> 24) && ay == (by >> 24)) return 0;
     cy = g->b25;
     cx = g->b24;
-    d1 = func_02011d18(cx - ax) + func_02011d18(cy - ay);
-    d2 = func_02011d18(cx - (bx >> 24)) + func_02011d18(cy - (by >> 24));
+    d1 = abs(cx - ax) + abs(cy - ay);
+    d2 = abs(cx - (bx >> 24)) + abs(cy - (by >> 24));
     if (d1 < d2) return -1;
     if (d1 > d2) return 1;
     cy = g->b5;
     cx = g->b4;
-    d1 = func_02011d18(cx - ax) + func_02011d18(cy - ay);
-    d2 = func_02011d18(cx - (bx >> 24)) + func_02011d18(cy - (by >> 24));
+    d1 = abs(cx - ax) + abs(cy - ay);
+    d2 = abs(cx - (bx >> 24)) + abs(cy - (by >> 24));
     if (d1 < d2) return -1;
     return d1 > d2;
 }

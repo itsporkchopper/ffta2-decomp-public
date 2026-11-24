@@ -4,7 +4,7 @@
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct N { struct N *next; u8 pad[0xf0]; u8 f4; } N;
 typedef struct { u8 pad[0x25a0]; N *head; } S;
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void *func_0205d820(N *);
 extern s32 func_020b4e18(void *, s32);
 extern s32 func_020621f8(void *);
@@ -41,9 +41,9 @@ void func_02081b38(S *s, s32 flag, T *t)
     s32 i;
     s32 j;
 /*D1*/
-    func_02009594(c, 0, 0x12);
-    func_02009594(b, 0, 0x12);
-    func_02009594(a, 0, 0x12);
+    MI_CpuFill8(c, 0, 0x12);
+    MI_CpuFill8(b, 0, 0x12);
+    MI_CpuFill8(a, 0, 0x12);
     n = s->head;
     i = 0;
     goto cond;

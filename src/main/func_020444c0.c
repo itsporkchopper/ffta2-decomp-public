@@ -20,7 +20,7 @@ extern s32 func_02090384(void *out, s32 x, s32 y);
 extern void *func_020b5424(u32 h, s32 k);
 extern s32 func_020428e0(void *p, void *buf);
 extern s32 func_020428b4(void *buf);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern BOOL func_02044344(S *s, s16 x, s16 y);
 s32 func_020444c0(P *out, s32 h, s32 range, s32 lim, s16 x, s16 y, u32 fa, u32 fb) {
     u8 buf[12];
@@ -37,7 +37,7 @@ s32 func_020444c0(P *out, s32 h, s32 range, s32 lim, s16 x, s16 y, u32 fa, u32 f
     if (func_02090384(buf, x, y) == 0) return cnt;
     if (h != 0) v = func_020428e0(func_020b5424(h, 0x45), buf);
     else v = func_020428b4(buf);
-    func_02009594(&s, 0, 0x10);
+    MI_CpuFill8(&s, 0, 0x10);
     s.h = h;
     s.w = ww;
     s.x = x;

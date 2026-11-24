@@ -15,7 +15,7 @@ typedef struct {
 } S;
 
 extern struct { u8 pad[0x44]; s32 f44; u32 f48; } data_0212eacc;
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_02085df8(S *s);
 
 #pragma opt_strength_reduction off
@@ -32,7 +32,7 @@ void func_0208817c(void)
     if (data_0212eacc.f44 == 0) {
         return;
     }
-    func_02009594(&s, 0, 0x54);
+    MI_CpuFill8(&s, 0, 0x54);
     c = 0x7fff;
     s.c[3] = c;
     t = ((volatile S *)&s)->c[3];

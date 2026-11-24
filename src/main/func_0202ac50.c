@@ -28,7 +28,7 @@ extern s32 func_02029dd8(s32 a);
 extern s32 func_02086670(s32 a);
 extern u32 func_020672ec(void);
 extern double _dflt(s32 a);
-extern s32 func_02017f20(double d);
+extern s32 _dfix(double d);
 extern u8 *func_0205d828(u8 *a, s32 b);
 extern s32 func_0206deac(s32 a);
 extern void func_0206deec(s32 a, s16 *v);
@@ -37,12 +37,12 @@ extern s32 func_020b6140(s32 a, s32 b);
 extern void func_0205d9b0(u8 *h, u8 *a, u8 *b);
 extern void func_02029d1c(s32 i, s8 *a, s8 *b);
 extern void func_02026268(s32 a, u8 *b, u8 *c);
-extern void func_02009594(void *p, s32 v, s32 n);
-extern void func_02001ec0(void *p);
-extern void func_02001ff8(void *p, s32 a, s32 b, s32 c);
-extern void func_02002160(void *p, s16 a, s16 b);
-extern void func_0200213c(void *p, s16 a, s16 b);
-extern void func_020021a8(void *a, void *b, void *c);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void MTX_Identity44_(void *p);
+extern void MTX_Scale44_(void *p, s32 a, s32 b, s32 c);
+extern void MTX_RotY44_(void *p, s16 a, s16 b);
+extern void MTX_RotX44_(void *p, s16 a, s16 b);
+extern void MTX_Concat44(void *a, void *b, void *c);
 
 #pragma opt_lifetimes off
 #define FIN out->x = loc.x; out->y = loc.y; out->z = loc.z; return 1
@@ -61,9 +61,9 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             func_0208a5f0(&sx, &sy, &sz, 7, 7);
             loc.x = (s32)((u32)loc.x + (u32)((sx * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)((sy * 0x1000) / 100));
-            loc.z = func_02017f20(_dflt(loc.z) + 128.0 * (0.2 * _dflt(sz)));
+            loc.z = _dfix(_dflt(loc.z) + 128.0 * (0.2 * _dflt(sz)));
         }
-        func_02001ec0(out);
+        MTX_Identity44_(out);
         FIN;
     case 6:
     L_6:
@@ -105,7 +105,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             func_0208a5f0(&vx, &vy, &vz, p, q);
             loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
-            loc.z = func_02017f20(_dflt(loc.z) + 0.2 * _dflt(vz));
+            loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(vz));
         }
         *out = *m;
         ADD;
@@ -118,7 +118,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             func_0208a5f0(&vx, &vy, &vz, p, q);
             loc.x = (s32)((u32)loc.x + (u32)((vx * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)((vy * 0x1000) / 100));
-            loc.z = func_02017f20(_dflt(loc.z) + 0.2 * _dflt(vz));
+            loc.z = _dfix(_dflt(loc.z) + 0.2 * _dflt(vz));
         }
         *out = *m;
         ADD;
@@ -184,7 +184,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             }
             loc.x = (s32)((u32)loc.x + (u32)((vv[0] * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)((vv[1] * 0x1000) / 100));
-            loc.z = func_02017f20(_dflt(loc.z) + 128.0 * (0.2 * _dflt(vv[2])));
+            loc.z = _dfix(_dflt(loc.z) + 128.0 * (0.2 * _dflt(vv[2])));
         }
         *out = *m;
         if (a->type == 1) {
@@ -192,33 +192,33 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             G *g = data_021289dc;
             u32 b1 = g->b1;
             if (b1 == 0 && g->b2 == 0) {
-                func_02001ec0(&mc);
+                MTX_Identity44_(&mc);
             } else if (b1 != 0 && data_021289dc->b2 == 0) {
                 if (self->p->a7 == 1) {
-                    func_02001ff8(&mc, -0x1000, 0x1000, 0x1000);
+                    MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
                 } else {
-                    { volatile SP *p = &data_02115774; s32 v1 = p->b; s32 v0 = p->a; func_02002160(&mc, v0, v1); }
+                    { volatile SP *p = &data_02115774; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
                     t = (u16)(self->p->a9 * 0xffff / 360);
                 }
             } else if (b1 != 0 && data_021289dc->b2 != 0) {
                 if (self->p->a7 == 1) {
-                    func_02001ff8(&mc, -0x1000, 0x1000, 0x1000);
-                    { volatile s16 *p = data_02117674; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; func_02002160(&m4, v0, v1); }
-                    func_020021a8(&m4, &mc, &mc);
+                    MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
+                    { volatile s16 *p = data_02117674; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&m4, v0, v1); }
+                    MTX_Concat44(&m4, &mc, &mc);
                     t = (u16)(self->p->ab * 0xffff / 360);
                 } else {
-                    { volatile SP *p = &data_02116774; s32 v1 = p->b; s32 v0 = p->a; func_02002160(&mc, v0, v1); }
+                    { volatile SP *p = &data_02116774; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
                     t = (u16)(self->p->aa * 0xffff / 360);
                 }
             } else {
-                { volatile s16 *p = data_02117674; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; func_02002160(&mc, v0, v1); }
+                { volatile s16 *p = data_02117674; s32 v1 = p[0x7d]; s32 v0 = p[0x7c]; MTX_RotY44_(&mc, v0, v1); }
                 t = (u16)(self->p->ab * 0xffff / 360);
             }
             {
                 s32 k = ((u16)t >> 4) * 2;
-                { volatile s16 *p = data_02114774; s32 v1 = p[k + 1]; s32 v0 = p[k]; func_0200213c(&m8, v0, v1); }
-                func_020021a8(&mc, &m8, &mc);
-                func_020021a8(out, &mc, out);
+                { volatile s16 *p = data_02114774; s32 v1 = p[k + 1]; s32 v0 = p[k]; MTX_RotX44_(&m8, v0, v1); }
+                MTX_Concat44(&mc, &m8, &mc);
+                MTX_Concat44(out, &mc, out);
             }
         }
         ADD;
@@ -268,7 +268,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         sz = maxz;
         loc.x = (s32)((u32)loc.x + (u32)((sx * 0x1000) / 100));
         loc.y = (s32)((u32)loc.y + (u32)(((-sy) * 0x1000) / 100));
-        loc.z = (s32)((u32)loc.z + (u32)(func_02017f20(0.2 * _dflt((s32)((u32)maxz << 7)))));
+        loc.z = (s32)((u32)loc.z + (u32)(_dfix(0.2 * _dflt((s32)((u32)maxz << 7)))));
         *out = *m;
         ADD;
     }
@@ -283,7 +283,7 @@ L_924:
         *out = *m;
         ADD;
     }
-    func_02009594(m, 0, 0x40);
-    func_02009594(out, 0, 0x40);
+    MI_CpuFill8(m, 0, 0x40);
+    MI_CpuFill8(out, 0, 0x40);
     return 0;
 }

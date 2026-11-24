@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 typedef struct {
     u8 p0[0x10]; u32 f10; u8 p1[0x0c]; s16 f20, f22, f24; u8 p2[0x0a];
@@ -9,7 +9,7 @@ typedef struct {
 
 void func_0203f468(S *s)
 {
-    func_02009594(s, 0, 0x54);
+    MI_CpuFill8(s, 0, 0x54);
     s->f10 |= 1;
     s->f30 = 0x1000;
     s->f34 = 0x1000;

@@ -2,7 +2,7 @@
 typedef struct { s16 a; s16 b; s32 pad; } E;
 typedef struct { s32 off; s32 n; } H;
 typedef struct { u8 pad[0x7de8]; E *edges; s32 n; s32 res; s32 pad2; u8 idx; } St;
-extern St *data_ov003_0213f0a0;
+extern St *gWorldMap;
 extern u32 func_ov003_0213c4d0(s32 x);
 extern u32 func_ov003_0213c4e0(s32 x);
 extern BOOL func_ov003_0213c418(s32 a, s32 b);
@@ -44,15 +44,15 @@ s32 func_ov003_0213cd84(H *h, s32 a, s32 b, s32 mode, s32 off) {
     }
 done:
     if (i == h->n) {
-        data_ov003_0213f0a0->res = 0xffff;
-        data_ov003_0213f0a0->edges = e;
-        data_ov003_0213f0a0->n = h->n;
-        func_0201de00(func_ov003_0213ca88, (u8 *)data_ov003_0213f0a0 + 0xde0, 0x2000, a, b, mode, *(volatile s32 *)&off);
+        gWorldMap->res = 0xffff;
+        gWorldMap->edges = e;
+        gWorldMap->n = h->n;
+        func_0201de00(func_ov003_0213ca88, (u8 *)gWorldMap + 0xde0, 0x2000, a, b, mode, *(volatile s32 *)&off);
     } else {
-        data_ov003_0213f0a0->res = 1;
-        data_ov003_0213f0a0->idx = i;
+        gWorldMap->res = 1;
+        gWorldMap->idx = i;
     }
-    if (data_ov003_0213f0a0->res != 0xffff) return 1;
+    if (gWorldMap->res != 0xffff) return 1;
     func_ov003_02132fc0(0xa);
     return 0;
 }

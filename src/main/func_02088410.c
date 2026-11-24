@@ -12,14 +12,14 @@ extern const char data_0211caf0[];
 extern const char data_0211cafc[];
 extern const char data_0211cb08[];
 extern const char data_0211cb14[];
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020cad6c(s32 a, s32 b);
 extern s32 func_0201f568(void);
 extern void func_020a41dc(s32 a, const char *s, s32 b, s32 c);
 
 void func_02088410(s32 m)
 {
-    func_02009594(data_0212ee2c, 0, 0x64);
+    MI_CpuFill8(data_0212ee2c, 0, 0x64);
     if (m == 10) {
         return;
     }

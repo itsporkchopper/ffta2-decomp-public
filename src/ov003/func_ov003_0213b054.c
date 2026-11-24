@@ -5,7 +5,7 @@
 
 typedef struct W { u8 pad[0x9c]; u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; } W;
 typedef struct P { u8 pad[0xd]; u8 b[20]; } P;
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern u8 data_021318e4[];
 extern W *func_020e89a0(void);
 extern u8 *func_020cb7a8(u32 a);
@@ -77,7 +77,7 @@ sbody:
         sel = r9;
         goto sdone;
     }
-    r7 = func_020cb738(*(data_ov003_0213f0a0 + r9 + 0x888a))[1];
+    r7 = func_020cb738(*(gWorldMap + r9 + 0x888a))[1];
     p = func_020cb6c4(r9);
     switch (r6) {
     case 1: r7 += p->b[0]; break;

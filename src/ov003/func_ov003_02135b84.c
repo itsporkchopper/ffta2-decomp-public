@@ -3,13 +3,13 @@
 typedef struct { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } T;
 typedef struct { u8 pad[0x6b]; u8 f6b; u8 pad2[4]; u32 f70; } O;
 typedef struct { u8 pad[0x18c]; u32 f; } G;
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void func_020b278c(void *a, s32 b, s32 c, u32 d, u32 e);
 extern u32 func_020b1888(void *a, u32 b);
 extern void func_020afd68(u32 a);
 extern void func_020b27c4(void *a, u32 b);
-extern u32 func_020b27f8(void *a, u32 b);
+extern u32 Stub_ReturnZero(void *a, u32 b);
 
 u32 func_ov003_02135b84(O *a, u32 *b)
 {
@@ -17,7 +17,7 @@ u32 func_ov003_02135b84(O *a, u32 *b)
     u32 f;
     switch (*b) {
     case 1:
-        f = data_ov003_0213f0a0->f;
+        f = gWorldMap->f;
         if (a == 0) {
             t = 0;
         } else {
@@ -31,7 +31,7 @@ u32 func_ov003_02135b84(O *a, u32 *b)
         func_020afd68(func_020b1888((u8 *)a + 0x24, 0));
         break;
     default:
-        return func_020b27f8(a, 0);
+        return Stub_ReturnZero(a, 0);
     }
     return 0;
 }

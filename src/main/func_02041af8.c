@@ -17,8 +17,8 @@ typedef struct {
 } S;
 
 extern void func_02041a68(S *s);
-extern void func_02009650(u8 *src, void *dst, u32 n);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuCopy8(u8 *src, void *dst, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void *func_02030214(u32 n, u32 b);
 extern void *func_02086094(s32 a, u32 n);
 extern s32 func_020a1768(s32 a, u32 n);
@@ -39,10 +39,10 @@ u8 *func_02041af8(S *s, u8 *p)
     u8 *it;
     u32 n;
     func_02041a68(s);
-    func_02009650(p, &s->f10, 1);
+    MI_CpuCopy8(p, &s->f10, 1);
     c = p + 1;
     s->f14 = func_02030214(s->f10 << 3, 0);
-    func_02009594(s->f14, 0, s->f10 << 3);
+    MI_CpuFill8(s->f14, 0, s->f10 << 3);
     i = 0;
     ten = 10;
     goto icond;
@@ -50,21 +50,21 @@ ibody:
     {
         base = s->f14;
         e = (E *)((u8 *)base + (i << 3));
-        func_02009650(c, e, 1);
+        MI_CpuCopy8(c, e, 1);
         c++;
         {
             u8 *q = func_02030214(*((u8 *)base + (i << 3)) << 4, 0);
             e->f4 = q;
-            func_02009594(q, 0, *((u8 *)base + (i << 3)) << 4);
+            MI_CpuFill8(q, 0, *((u8 *)base + (i << 3)) << 4);
         }
         j = 0;
         goto jcond;
     jbody:
         {
             it = e->f4 + j * 16;
-            func_02009650(c, it, ten);
-            func_02009650(c + 11, it + 10, 3);
-            func_02009650(c + 15, it + 13, 3);
+            MI_CpuCopy8(c, it, ten);
+            MI_CpuCopy8(c + 11, it + 10, 3);
+            MI_CpuCopy8(c + 15, it + 13, 3);
             c += 0x14;
             j++;
         }
@@ -74,10 +74,10 @@ ibody:
     i++;
 icond:
     if (i < s->f10) goto ibody;
-    func_02009650(c, &s->f18, 4);
+    MI_CpuCopy8(c, &s->f18, 4);
     c += 4;
     s->f1c = func_02086094(5, s->f18);
-    func_02009650(c, s->f1c, s->f18);
+    MI_CpuCopy8(c, s->f1c, s->f18);
     n = s->f18;
     if (data_0211c110 == 4) {
         s->f20 = func_020a1768(4, n);

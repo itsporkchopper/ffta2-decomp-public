@@ -6,7 +6,7 @@ extern void *func_0205d820();
 extern void func_02090384(void *v, u32 a, u32 b);
 extern s32 func_020428e0(void *r, void *v);
 extern u32 func_020b6140(void *o, u32 k);
-extern s32 func_02011d18(s32 a);
+extern s32 abs(s32 a);
 extern void *func_020672ec(void);
 extern u32 func_0205d784(void *a, u32 b, u32 c);
 extern u32 func_020b4e18(void *o, u32 k);
@@ -65,7 +65,7 @@ body:
         p[0] = sp18;
         goto L54;
     }
-    if (func_02011d18(r5) > 1 || func_02011d18(r6) > 1) {
+    if (abs(r5) > 1 || abs(r6) > 1) {
         sp0c = 1;
     }
     if (r5 < 0) {
@@ -99,7 +99,7 @@ body:
         if (rec[1] == 4) {
             p[1] = sp0c ? 0x20 : 0;
             if (r7 == 2) {
-                if (func_02011d18(sp10 - sp14) > 0x20) r8 = 1;
+                if (abs(sp10 - sp14) > 0x20) r8 = 1;
             }
         } else if (sp0c != 0) {
             if (r7 != 2) {
@@ -112,7 +112,7 @@ body:
             p[1] = 0x11;
         } else if (func_020429d8(x * 32 + 0x10, y * 32 + 0x10, p[2] * 32 + 0x10, p[3] * 32 + 0x10, rec) != 0) {
             p[1] = 0;
-        } else if (func_02011d18((sp10 - sp14) / 16) <= 1) {
+        } else if (abs((sp10 - sp14) / 16) <= 1) {
             p[1] = 2;
         } else if (r7 != 2) {
             p[1] = 4;

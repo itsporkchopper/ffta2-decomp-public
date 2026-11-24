@@ -67,15 +67,15 @@ extern u8 data_02119800[];
 extern u8 data_0211bf60[];
 extern u8 data_0211bf70[];
 extern u8 data_0211bf78[];
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020304b8(u32);
 extern void func_020304c8(void);
 extern s32 func_020304dc(u32, u32);
 extern u32 func_020278d8(void *);
 extern u32 func_0204a244(u32);
 extern void func_0204a254(u32);
-extern s32 func_02014270(u8 *, u8 *);
-extern void func_020140f0(u8 *, u8 *);
+extern s32 strstr(u8 *, u8 *);
+extern void strcat(u8 *, u8 *);
 extern void func_020280a0(u32 *, u8 *, u32);
 
 void func_020254d4(N *n)
@@ -93,7 +93,7 @@ void func_020254d4(N *n)
     if (n->w24 == 5) {
         func_020304b8(5);
     }
-    func_02009594(&q, 0, 0x24c);
+    MI_CpuFill8(&q, 0, 0x24c);
     q.b0 = 1;
     q.h4 = n->h14;
     n->w4 = func_020278d8(&q);
@@ -124,10 +124,10 @@ bk:
             e = r9 + 0x14 + k * 0x34;
             if (e[0] == 5 && *(u32 *)(e + 0x2c) == 0 && e[0x2a] != 0) {
                 buf = *(Buf *)data_02119800;
-                if (func_02014270(e + 0x12, data_0211bf60) == 0
-                    && func_02014270(e + 0x12, data_0211bf70) == 0
-                    && func_02014270(e + 0x12, data_0211bf78) == 0) {
-                    func_020140f0(buf.b, e + 0x12);
+                if (strstr(e + 0x12, data_0211bf60) == 0
+                    && strstr(e + 0x12, data_0211bf70) == 0
+                    && strstr(e + 0x12, data_0211bf78) == 0) {
+                    strcat(buf.b, e + 0x12);
                     func_020280a0((u32 *)(e + 0x2c), buf.b, 0);
                 }
             }

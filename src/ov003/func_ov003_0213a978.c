@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern s32 func_020d0c50(u32 a);
 
 #pragma opt_strength_reduction off
@@ -13,7 +13,7 @@ void func_ov003_0213a978(void)
     i = 0;
     goto c1;
 b1:
-    *(data_ov003_0213f0a0 + i + 0x888a) = 0;
+    *(gWorldMap + i + 0x888a) = 0;
     i++;
 c1:
     if (i <= 0x20) goto b1;
@@ -25,7 +25,7 @@ b2:
 b3:
     t = func_020d0c50((u16)j);
     if (t == i) {
-        u8 *c = data_ov003_0213f0a0 + 0x888a;
+        u8 *c = gWorldMap + 0x888a;
         (*(u8 (*)[1])(c + i))[0]++;
     }
     j++;

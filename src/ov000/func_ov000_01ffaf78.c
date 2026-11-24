@@ -38,13 +38,13 @@ extern V12 data_ov000_01fffd1c;
 extern V12 data_ov000_01fffd28;
 extern void func_ov000_01ffb324(void);
 extern void *func_02086094(s32, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_02041798(s32, s32);
-extern void func_0200523c(u32, s32, s32, s32, u32, u32, u32, u32, void *);
-extern void func_020052a0(void *, void *, void *, s32, void *);
+extern void G3i_OrthoW_(u32, s32, s32, s32, u32, u32, u32, u32, void *);
+extern void G3i_LookAt_(void *, void *, void *, s32, void *);
 extern void *func_0203c0f8(void);
-extern void func_02004bac(void *);
-extern void func_02001668(void *, void *, s32, s32, s32);
+extern void G3_LoadMtx44(void *);
+extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
 
 void func_ov000_01ffaf78(void)
 {
@@ -72,16 +72,16 @@ void func_ov000_01ffaf78(void)
     data_027e117c.f4 = 0x1f00c0;
     data_027e117c.f8 = 0;
     data_027e117c.fc = 0;
-    func_02009594(data_027e1190, 0, 0x40);
+    MI_CpuFill8(data_027e1190, 0, 0x40);
     data_027e117c.f54 = 0;
     data_027e1174.f0 = 0x1241;
     data_027e1174.f4 = 1;
     func_02041798(0, 0xc);
-    func_0200523c(0x600, -0x600, -0x800, 0x800, 0, 0x80000, 0x1000, 1, &data_027e1274[0]);
-    func_0200523c(0x1200, 0x600, -0x800, 0x800, 0, 0x80000, 0x1000, 1, &data_027e10b4[0]);
-    func_0200523c(-0x60, 0x60, -0x80, 0x80, 0, 0x80000, 0x1000, 1, &data_027e1074[0]);
+    G3i_OrthoW_(0x600, -0x600, -0x800, 0x800, 0, 0x80000, 0x1000, 1, &data_027e1274[0]);
+    G3i_OrthoW_(0x1200, 0x600, -0x800, 0x800, 0, 0x80000, 0x1000, 1, &data_027e10b4[0]);
+    G3i_OrthoW_(-0x60, 0x60, -0x80, 0x80, 0, 0x80000, 0x1000, 1, &data_027e1074[0]);
     *(vu32 *)0x4000440 = 0;
-    func_02004bac(func_0203c0f8());
+    G3_LoadMtx44(func_0203c0f8());
     a1 = data_ov000_01fffd04;
     p = &z1;
     p->a = 0;
@@ -90,11 +90,11 @@ void func_ov000_01ffaf78(void)
     b1 = data_ov000_01fffd10;
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
-    func_020052a0(&a1, &b1, p, 1, &data_027e1244[0]);
+    G3i_LookAt_(&a1, &b1, p, 1, &data_027e1244[0]);
     *(vu32 *)0x4000448 = 1;
-    func_0200523c(0xc00, -0xc00, -0x1000, 0x1000, 0, 0x80000, 0x1000, 1, &data_027e1204[0]);
+    G3i_OrthoW_(0xc00, -0xc00, -0x1000, 0x1000, 0, 0x80000, 0x1000, 1, &data_027e1204[0]);
     *(vu32 *)0x4000440 = 0;
-    func_02004bac(func_0203c0f8());
+    G3_LoadMtx44(func_0203c0f8());
     a2 = data_ov000_01fffd1c;
     p = &z2;
     p->a = 0;
@@ -103,9 +103,9 @@ void func_ov000_01ffaf78(void)
     b2 = data_ov000_01fffd28;
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
-    func_020052a0(&a2, &b2, p, 1, &data_027e11d4[0]);
+    G3i_LookAt_(&a2, &b2, p, 1, &data_027e11d4[0]);
     *(vu32 *)0x4000448 = 1;
-    func_02001668(data_027e11d4, data_027e11d4, 0x1000, 0x1000, 0x5000);
-    func_02009594(&data_027e1134[0], 0, 0x40);
+    MTX_ScaleApply43(data_027e11d4, data_027e11d4, 0x1000, 0x1000, 0x5000);
+    MI_CpuFill8(&data_027e1134[0], 0, 0x40);
     data_027e1068 = 0;
 }

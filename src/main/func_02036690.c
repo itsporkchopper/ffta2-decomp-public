@@ -3,7 +3,7 @@
 
 typedef struct { s32 x, y, z, w; } V;
 
-extern u32 func_02002b70(s32);
+extern u32 FX_Sqrt(s32);
 extern s32 _s32_div_f(s32, s32);
 
 void func_02036690(V *a, V *b, V *out, s32 n, s32 t) {
@@ -25,7 +25,7 @@ body:
         s = (s32)((u32)x * (u32)x);
         s = (s32)((u32)y * (u32)y + (u32)s);
         s = (s32)((u32)z * (u32)z + (u32)s);
-        q = _s32_div_f(0x1000, func_02002b70(s >> 12));
+        q = _s32_div_f(0x1000, FX_Sqrt(s >> 12));
         out->x = x * q;
         out->y = y * q;
         out->z = z * q;

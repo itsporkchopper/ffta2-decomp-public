@@ -41,7 +41,7 @@ extern s32 func_020901dc(u32, u32);
 extern s32 func_02090298(u32, u32);
 extern void func_02062f00(u32, u32, u32);
 extern s32 func_020b5424(s32, s32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02070acc(void *, void *);
 
 s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
@@ -72,7 +72,7 @@ s32 func_0207a228(u32 a, Ent *e, s32 key, s8 dx, s32 pdy)
         t = func_020b5424(key, 0x2f);
         u = func_020b5424(key, 0x2e);
         owner = e->owner;
-        func_02009594(&w.r, 0, 0x1c);
+        MI_CpuFill8(&w.r, 0, 0x1c);
         w.r.h0c = 0xe5;
         w.r.w14 = 0x1000;
         w.r.f0 = 0;

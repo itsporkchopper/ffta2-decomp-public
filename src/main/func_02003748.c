@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern u16 data_0211e8e4[];
+extern u16 gGXState[];
 extern void func_02003690(u32);
 
 #define R(a) (*(volatile u8 *)(a))
 
 void func_02003748(s32 m)
 {
-    data_0211e8e4[0] = ~m & (data_0211e8e4[0] | data_0211e8e4[1]);
-    data_0211e8e4[1] = m;
+    gGXState[0] = ~m & (gGXState[0] | gGXState[1]);
+    gGXState[1] = m;
     switch (m) {
     case 8:
         R(0x4000243) = 0x81;
@@ -73,5 +73,5 @@ void func_02003748(s32 m)
         R(0x4000246) = 0x81;
         break;
     }
-    func_02003690(data_0211e8e4[0]);
+    func_02003690(gGXState[0]);
 }

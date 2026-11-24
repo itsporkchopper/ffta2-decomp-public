@@ -42,7 +42,7 @@ extern G data_ov008_02139b40;
 
 extern void *func_021143f0(u32, u32);
 extern void func_021144c8(u32, void *);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void *func_020b1cfc(u32, u32, void *, u32);
 extern u32 func_ov008_02136c9c(void *, u8);
 extern void func_ov008_02136d20(void *, u32);
@@ -52,7 +52,7 @@ extern u32 func_020e649c(void);
 extern u32 func_0201ead8(void);
 extern u32 func_0201eae8(void);
 extern u32 func_020ca450(void);
-extern u32 func_020ca3f8(u8 *, u8 *);
+extern u32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca7b4(void *, u32, u32, u32);
 extern u32 func_020f151c(u32);
 extern u32 func_02106e44(u32);
@@ -119,7 +119,7 @@ void func_ov008_02136ec0(C *o)
 
     m = 0;
     data_ov008_02139b40.p = func_021143f0(4, 0x1d4);
-    func_02009594(data_ov008_02139b40.p, m, 0x1d4);
+    MI_CpuFill8(data_ov008_02139b40.p, m, 0x1d4);
     data_ov008_02139b40.p->mode = 0;
     a = func_020b1cfc(0, 0x21c, func_ov008_02135ca8, 0);
     b = func_020b1cfc(0, 0x214, func_ov008_0213671c, 0);
@@ -161,7 +161,7 @@ lc1:
         case 0:
             t = -1;
             if (k & 5) {
-                if (func_020ca3f8(&x11, &x10) != 0) {
+                if (Touch_GetPos(&x11, &x10) != 0) {
                     t = func_020ca7b4((u8 *)a + 0xd4, x11, x10, 4);
                     if (t != -1) {
                         m = 0;

@@ -1,8 +1,0 @@
-#include "types.h"
-
-s64 func_02002ba4(void)
-{
-    while (*(volatile u16 *)0x04000280 & 0x8000) {
-    }
-    return *(s64 *)0x040002a0;
-}

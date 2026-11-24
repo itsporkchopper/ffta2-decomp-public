@@ -46,7 +46,7 @@ extern void func_02102d6c(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
 extern void func_ov008_02137778(u32 a, u32 b);
 extern void func_ov008_021349f8(u16 *out, u16 *v);
 extern void func_ov008_021378d0(u32 v);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020f2058(u32 v);
 extern u32 func_020f151c(u32 v);
 
@@ -94,9 +94,9 @@ void func_ov008_02137bdc(u32 a0, u32 a1)
     func_02102d6c(&data_ov008_02139b78[idx + 3], (u16)(a1 + 0x2af8), data_ov008_02139c6c[7], data_ov008_02139c7c[idx], 1, &data_ov008_02139b94[idx + 3], 0);
     func_ov008_02137778(idx, a1);
     data_ov008_02139b60.h[idx] = a1;
-    func_02009594(vals, 0, 0x28);
-    func_02009594(ids, 0, 0x14);
-    func_02009594(cnt, 0, 0xa);
+    MI_CpuFill8(vals, 0, 0x28);
+    MI_CpuFill8(ids, 0, 0x14);
+    MI_CpuFill8(cnt, 0, 0xa);
     FILL(0)
     FILL(1)
     FILL(2)

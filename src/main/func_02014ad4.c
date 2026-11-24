@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern double _ddiv(double, double);
-extern double func_02016b14(double);
+extern double fabs(double);
 extern double func_020163d4(double);
 
 #define HI(x) (*(1 + (s32 *)&(x)))
@@ -81,7 +81,7 @@ double func_02014ad4(double y, double x)
     } else if (hx < 0 && k < -60) {
         z = 0.0;
     } else {
-        z = func_020163d4(func_02016b14(_ddiv(y, x)));
+        z = func_020163d4(fabs(_ddiv(y, x)));
     }
     switch (m) {
     case 0:

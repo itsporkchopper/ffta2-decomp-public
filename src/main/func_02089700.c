@@ -8,7 +8,7 @@ typedef struct S {
 typedef struct T2 { u32 w[4]; } T2;
 
 extern void func_02084e74(u16 a, T2 *o);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02054da8(S *s, T2 *t);
 extern void func_0205370c(void);
 extern u32 func_0205355c(u32 h);
@@ -20,7 +20,7 @@ u32 func_02089700(T *t, u32 a, u32 b)
     u32 h;
     t->f0c(8);
     func_02084e74(a, &t2);
-    func_02009594(&s, 0, 0x24);
+    MI_CpuFill8(&s, 0, 0x24);
     s.b3 = 1;
     s.b0 = 0;
     s.b1 = 0;

@@ -7,11 +7,11 @@ extern void func_020af564(s32, u32);
 extern void func_020aa120(void);
 extern void func_020aa268(void);
 extern void func_02102a44(s32, s32);
-extern void func_02000c90(s32 *, u32, u32);
+extern void MTX_Scale22_(s32 *, u32, u32);
 extern u8 *func_02102a10(void);
 extern void func_020a652c(u8 *, u32, u32, s32, u32, s32);
-extern void func_02007b7c(u8 *, u32);
-extern void func_020054d8(u8 *, u32, u32);
+extern void DC_FlushRange(u8 *, u32);
+extern void GXS_LoadOAM(u8 *, u32, u32);
 #pragma opt_propagation off
 #pragma opt_lifetimes off
 void func_020af900(u32 a)
@@ -45,7 +45,7 @@ w:
     func_020aa120();
     func_020aa268();
     func_02102a44(0, -1);
-    func_02000c90(v, 0x1000, 0x1000);
+    MTX_Scale22_(v, 0x1000, 0x1000);
     r7 = v[0] >> 4;
     r6 = v[1] >> 4;
     r5 = v[2] >> 4;
@@ -55,6 +55,6 @@ w:
     *(s16 *)(func_02102a10() + 0x96) = r5;
     *(s16 *)(func_02102a10() + 0x9e) = r4;
     func_020a652c(data_02130d78.fc + 0x28, 0xec, 0x40, -1, 1, -1);
-    func_02007b7c(func_02102a10(), 0x400);
-    func_020054d8(func_02102a10(), 0, 0x400);
+    DC_FlushRange(func_02102a10(), 0x400);
+    GXS_LoadOAM(func_02102a10(), 0, 0x400);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 extern void func_0201065c(u32, u32, u32);
 void func_0201074c(u32 a) {
     u16 *p = (u16 *)0x27ffc10;
@@ -14,7 +14,7 @@ void func_0201074c(u32 a) {
     }
     v = *q;
     if (a == v) return;
-    irq = func_02008b2c();
+    irq = OS_DisableInterrupts();
     func_0201065c(0xe, 0x11, 0);
-    func_02008b40(irq);
+    OS_RestoreInterrupts(irq);
 }

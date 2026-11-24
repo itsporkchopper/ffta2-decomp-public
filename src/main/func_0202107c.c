@@ -11,7 +11,7 @@ extern void func_020045d0(void);
 extern void func_020045e4(void);
 extern void func_020045f8(void);
 extern void func_02004620(void);
-extern void func_020045bc(void);
+extern void GX_DisableBankForLCDC(void);
 
 void func_0202107c(void)
 {
@@ -26,5 +26,5 @@ void func_0202107c(void)
     func_020045e4();
     func_020045f8();
     func_02004620();
-    func_020045bc();
+    GX_DisableBankForLCDC();
 }

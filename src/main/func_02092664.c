@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 f0; s32 f4; s32 f8; s32 fc; u8 a; u8 b; u8 c; u8 d; u8 e[4]; s32 f18; s32 f1c; } S;
 extern S *func_02042724(s32 n);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 S *func_02092664(s32 a, s32 b)
 {
     S *s = func_02042724((a * b - 1) * 6 + 0x28);
@@ -15,6 +15,6 @@ S *func_02092664(s32 a, s32 b)
     s->b = b;
     s->f18 = 0;
     s->f1c = 0;
-    func_02009594(s->e, 0, 4);
+    MI_CpuFill8(s->e, 0, 4);
     return s;
 }

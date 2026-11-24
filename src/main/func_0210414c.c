@@ -6,7 +6,7 @@ extern const u16 (data_0211e778[]);
 extern const u16 (data_0211e77a[]);
 extern s32 func_020978fc(void);
 extern s32 func_020d3a5c(void);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 #define T(t, o) (*(const u16 *)((const u8 *)(t) + (o)))
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -44,7 +44,7 @@ b1:
         j = 0;
         goto c2;
 b2:
-        func_02009594(dst + (T(tc, off) + j * 32) * 2, z1, T(tw, off) * 2);
+        MI_CpuFill8(dst + (T(tc, off) + j * 32) * 2, z1, T(tw, off) * 2);
         j++;
 c2:
         if (j < T(data_0211e77a, off)) goto b2;

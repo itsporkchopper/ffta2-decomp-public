@@ -72,7 +72,7 @@ typedef struct Z {
 
 extern s32 func_020b5424(s32, s32);
 extern s32 func_02063d78(s32, s32, s32, s32, s32, s32, u32, void *);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02063674(s32, u32);
 extern void func_02063ce0(s32, s32, void *, void *, void *, void *);
 extern u32 func_0205ea6c(s32, s32);
@@ -85,7 +85,7 @@ extern u8 *func_020b4e18(s32, s32);
 extern void func_020cb068(u32);
 extern u8 *func_0207b898(void *);
 extern Ek *func_0207b8dc(void *, s32, s32);
-extern s32 func_02011d18(s32);
+extern s32 abs(s32);
 extern void *func_020427b8(u32);
 extern u32 func_020415a0(u32, void *);
 extern void func_020bd2fc(u32);
@@ -121,7 +121,7 @@ body:
     x = (u8)func_020b5424(n->f10, 0x2e);
     y = (u8)func_020b5424(n->f10, 0x2f);
     if (func_02063d78(n->f14, n->f10, c, d, (s8)x, (s8)y, n->h1a, &L.o7c) == 0) goto next;
-    func_02009594(&L.r, 0, 0x1c);
+    MI_CpuFill8(&L.r, 0, 0x1c);
     if (e == 0) func_02063674(n->f10, n->h18);
     switch (n->h18) {
     case 0x33f:
@@ -280,13 +280,13 @@ body:
             t->h2c &= ~4;
             ((u8 *)k)[0x6d] = 2;
             ((u8 *)k)[0x6c] = 0;
-            k->s6e = func_02011d18(n->s1e * 10);
+            k->s6e = abs(n->s1e * 10);
             v = k->s6e;
             if (v < -999) v = -999;
             else if (v > 999) v = 999;
             k->s6e = v;
             z = func_020427b8(0x20);
-            func_02009594(z, 0, 0x20);
+            MI_CpuFill8(z, 0, 0x20);
             z->s10 = k->s6e;
             z->b1c = 1;
             *(u32 *)(a + 0x18) = func_020415a0(*(u32 *)(a + 0x18), z);

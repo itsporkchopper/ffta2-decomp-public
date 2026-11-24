@@ -15,8 +15,8 @@ typedef struct {
 } Ctx;
 extern Ctx *data_027e1070;
 extern void func_ov000_01ffad40(void);
-extern void func_02007b7c(u32, u32);
-extern void func_01ff85b8(s32, u32, u32);
+extern void DC_FlushRange(u32, u32);
+extern void MI_SendGXCommand(s32, u32, u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -38,8 +38,8 @@ void func_ov000_01ffada4(void)
 b1:
     e = data_027e1070->b + i;
     if (e->type == 0x11) goto n1;
-    func_02007b7c(e->a, e->b);
-    func_01ff85b8(3, e->a, e->b);
+    DC_FlushRange(e->a, e->b);
+    MI_SendGXCommand(3, e->a, e->b);
 n1:
     i++;
 c1:
@@ -47,8 +47,8 @@ c1:
     i = 0;
     goto c2;
 b2:
-    func_02007b7c(data_027e1070->a[i].a, data_027e1070->a[i].b);
-    func_01ff85b8(3, data_027e1070->a[i].a, data_027e1070->a[i].b);
+    DC_FlushRange(data_027e1070->a[i].a, data_027e1070->a[i].b);
+    MI_SendGXCommand(3, data_027e1070->a[i].a, data_027e1070->a[i].b);
     i++;
 c2:
     if (i < (*(Ctx *volatile *)&data_027e1070)->na) goto b2;
@@ -57,8 +57,8 @@ c2:
 b3:
     e3 = data_027e1070->b + i;
     if (e3->type == 0x12) goto n3;
-    func_02007b7c(e3->a, e3->b);
-    func_01ff85b8(3, e3->a, e3->b);
+    DC_FlushRange(e3->a, e3->b);
+    MI_SendGXCommand(3, e3->a, e3->b);
 n3:
     i++;
 c3:

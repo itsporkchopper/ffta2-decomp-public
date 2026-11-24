@@ -22,7 +22,7 @@ typedef struct {
 
 typedef struct { u32 w[4]; } Q;
 
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020a2ae8(s32);
 extern void func_02084e74(u32, void *);
 extern u32 func_02054da8(void *, void *);
@@ -33,7 +33,7 @@ u32 func_02106fdc(u32 a, u32 b, s32 c, u32 d)
     T t;
     Q q;
     u32 r;
-    func_02009594(&t, 0, 0x24);
+    MI_CpuFill8(&t, 0, 0x24);
     t.f0 = 1;
     t.f4 = 0;
     t.fc = 0;

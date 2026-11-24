@@ -17,7 +17,7 @@ typedef struct {
 
 extern E data_02124224[];
 extern void func_0201b4d0(void *p);
-extern Ch *func_0201a864(void *list, void *prev);
+extern Ch *NNS_FndGetNextListObject(void *list, void *prev);
 extern void func_0201ba20(Ch *c);
 extern Ch *func_0201ba58(u32 a);
 extern void func_0201b97c(void *list, Ch *c);
@@ -30,7 +30,7 @@ Ch *func_0201b7a0(Ch **p, u32 idx, s32 prio)
         func_0201b4d0(p);
     }
     if (e->f8 >= e->f18) {
-        c = func_0201a864(e, 0);
+        c = NNS_FndGetNextListObject(e, 0);
         if (c == 0) {
             return 0;
         }

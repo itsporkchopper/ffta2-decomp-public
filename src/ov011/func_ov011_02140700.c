@@ -12,7 +12,7 @@ typedef struct {
 extern s32 func_020d0bf8(s32);
 extern s32 func_020bacb8(void);
 extern s32 func_020b98a0(s32);
-extern void func_02009650(u32, s32, s32);
+extern void MI_CpuCopy8(u32, s32, s32);
 extern void func_020f154c(s32, s32);
 extern void func_020ba740(s32);
 extern void func_02091ae4(s32);
@@ -31,7 +31,7 @@ s32 func_ov011_02140700(Self *self) {
         return r5;
     }
     t = func_020b98a0(0);
-    func_02009650(self->p6c->w0, t, 0x11c);
+    MI_CpuCopy8(self->p6c->w0, t, 0x11c);
     func_020f154c(t, 1);
     func_020ba740(t);
     func_02091ae4(1);

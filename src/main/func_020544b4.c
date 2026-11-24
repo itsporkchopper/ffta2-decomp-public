@@ -70,7 +70,7 @@ typedef struct { u8 pad[4]; struct { u8 pad[8]; s32 cnt; } *list; } G;
 extern const u8 data_0211c3d8[], data_0211c3e4[];
 extern G data_021299e8;
 extern void *func_02086094(s32, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0204e430(Obj *);
 extern void func_0204ea48(Obj *, s32);
 extern void func_0204ea60(Obj *, s32);
@@ -98,7 +98,7 @@ Obj *func_020544b4(Par *p, u32 a, s32 b)
     Tab *t;
     Rect *arr[9];
     o = (Obj *)func_02086094(3, 0x390);
-    func_02009594(o, 0, 0x390);
+    MI_CpuFill8(o, 0, 0x390);
     o->f37c = p->f0;
     o->f380 = p->f8;
     o->f388 = p->fc;

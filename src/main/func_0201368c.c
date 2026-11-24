@@ -16,7 +16,7 @@ typedef struct Fmt {
 typedef BOOL (*WriteProc)(void *, const char *, u32);
 
 extern char *func_02014234(const char *s, int c);
-extern u32 func_02013fbc(const char *s);
+extern u32 strlen(const char *s);
 extern char *func_02011e50(char *fmt, char **arg, Fmt *out);
 extern char *func_0201262c(s64 num, char *buff, Fmt f);
 extern char *func_020123e0(s32 num, char *buff, Fmt f);
@@ -49,7 +49,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
     do {
         curr_format = func_02014234(format_ptr, '%');
         if (curr_format == 0) {
-            num_chars = func_02013fbc(format_ptr);
+            num_chars = strlen(format_ptr);
             chars_written = (s32)((u32)chars_written + (u32)num_chars);
             if (num_chars != 0 && !cb(ctx, format_ptr, num_chars)) {
                 return -1;
@@ -226,7 +226,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
                     num_chars = e - buff_ptr;
                 }
             } else {
-                num_chars = func_02013fbc(buff_ptr);
+                num_chars = strlen(buff_ptr);
             }
             goto conversion_done;
         c_110: {
@@ -268,7 +268,7 @@ s32 func_0201368c(WriteProc cb, void *ctx, const char *format_ptr, char *arg)
             goto conversion_done;
         c_104:
         conversion_error:
-            n = func_02013fbc(curr_format);
+            n = strlen(curr_format);
             if (n != 0) {
                 if (!cb(ctx, curr_format, n)) {
                     return -1;

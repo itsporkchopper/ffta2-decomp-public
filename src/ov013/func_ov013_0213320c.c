@@ -9,7 +9,7 @@ extern u8 data_ov013_021381b0[];
 
 extern void func_ov013_02135688(void);
 extern void func_ov013_0213300c(s32 a);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_ov013_02135af4(s32 a, s32 b, s32 c);
 extern u32 func_0201eb88(s32 a);
 extern void func_ov013_02132fdc(s32 a);
@@ -27,7 +27,7 @@ void func_ov013_0213320c(s32 mode)
         } else {
             data_ov013_021381e0.fa++;
             func_ov013_0213300c(1);
-            func_02009594(data_ov013_0213c24c, 0, 0xf00);
+            MI_CpuFill8(data_ov013_0213c24c, 0, 0xf00);
             func_ov013_02135af4(4, data_ov013_021381e0.fa, data_ov013_021381e0.f4);
         }
         data_ov013_021381e0.f14 = func_0201eb88(0) % 30 + 0xf0;

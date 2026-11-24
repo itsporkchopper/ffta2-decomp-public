@@ -13,7 +13,7 @@ typedef struct {
 typedef struct { s32 a; s32 b; } L;
 
 extern u8 data_0212ef60;
-extern void func_02009594(void *d, s32 v, u32 n);
+extern void MI_CpuFill8(void *d, s32 v, u32 n);
 extern void func_0206d530();
 extern void func_020dfcc0();
 extern void func_020dfcf4();
@@ -52,7 +52,7 @@ void *func_02095870(u32 c)
     u32 id;
     
 
-    func_02009594(&l, 0, 8);
+    MI_CpuFill8(&l, 0, 8);
     switch (c) {
     case 15:
         func_0206d530();

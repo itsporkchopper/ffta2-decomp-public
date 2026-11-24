@@ -5,7 +5,7 @@ extern void func_0203a800(void);
 extern void func_0201ffe8(u32 a);
 extern void func_0201f188(u32 a);
 extern void func_020ebf64(void *a);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 void func_02070174(Q *q)
 {
     s32 i;
@@ -21,5 +21,5 @@ body:
 cond:
     if (i < 5) goto body;
     func_020ebf64((u8 *)q + 0x28);
-    func_02009594(q, 0, 0x88);
+    MI_CpuFill8(q, 0, 0x88);
 }

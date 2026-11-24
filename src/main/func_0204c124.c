@@ -92,7 +92,7 @@ typedef struct {
 extern L data_021299d0;
 
 extern N *func_02086094(s32 heap, s32 size);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0204ab30(u8 *s);
 extern s32 func_0204a954(u32 c);
 extern u8 func_0204a9a0(u8 *p);
@@ -135,8 +135,8 @@ N *func_0204c124(A *a)
     } else {
         n = func_02086094(3, 0x158);
     }
-    func_02009594(n, 0, 0x158);
-    func_02009594((u8 *)n + 8, 0, 0x1c);
+    MI_CpuFill8(n, 0, 0x158);
+    MI_CpuFill8((u8 *)n + 8, 0, 0x1c);
     n->f14 = -1;
     n->f148_3 = 1;
     n->f20_0 = a->b15c_0;
@@ -242,7 +242,7 @@ lc:
             func_0204abc8(n->f11c, buf1);
         }
     } else {
-        func_02009594(&pp, 0, 0x18);
+        MI_CpuFill8(&pp, 0, 0x18);
         pp.type = 2;
         h = n->f11c;
         pp.f8 = &h;

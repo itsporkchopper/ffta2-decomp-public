@@ -2,7 +2,7 @@
 
 #pragma opt_strength_reduction off
 
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 extern u8 *func_020672ec(void);
 
 void func_02061300(s32 *out, s32 start, s32 n)
@@ -10,7 +10,7 @@ void func_02061300(s32 *out, s32 start, s32 n)
     s32 i = 0;
     s32 cnt;
     if (start < 0) {
-        cnt = func_02011d18(start);
+        cnt = abs(start);
         goto c0;
 b0:
         out[i] = 0;

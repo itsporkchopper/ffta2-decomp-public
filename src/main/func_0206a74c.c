@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211c5fc[];
 extern s32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *, u8 *);
+extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca90c(s32, s32, s32);
 extern void func_020a0708(s16 *, s16 *);
 extern s32 func_020e0cc0(void);
@@ -18,7 +18,7 @@ s32 func_0206a74c(S *s)
         if (!(f & 2)) goto end;
         {
             u8 x, y;
-            if (func_020ca3f8(&x, &y) != 0) {
+            if (Touch_GetPos(&x, &y) != 0) {
                 if (func_020ca90c(0, x, y) == 0) {
                     s16 px, py;
                     s32 lx, ly, hx, hy;

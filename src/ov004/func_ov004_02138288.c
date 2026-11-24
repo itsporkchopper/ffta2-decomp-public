@@ -11,14 +11,14 @@ typedef struct {
     s8 c[5];
 } H;
 typedef struct { u32 a; u32 b; H *d; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct { u32 w[2]; u32 a : 22; u32 f : 1; } F;
 extern s8 data_021318a6;
 extern u8 *func_020b1084(u8 *, u32, int, u8 *);
 extern void func_020b278c(u8 *, int, int, int, int);
 extern void func_020b27c4(u8 *, int);
 extern void func_020b25c8(u8 *);
-extern int func_020b27f8(u8 *, int);
+extern int Stub_ReturnZero(u8 *, int);
 extern u8 *func_020b1888(u8 *, int);
 extern void func_020afb64(u8 *, int);
 extern int func_020cad30(int);
@@ -36,7 +36,7 @@ int func_ov004_02138288(u8 *obj, int *arg)
     switch (k) {
     case 1: {
         u8 *r;
-        u32 v = data_ov004_0213e0c8.d->w28;
+        u32 v = gAuction.d->w28;
         if (obj == 0) {
             r = 0;
         } else {
@@ -67,17 +67,17 @@ c1:
         goto c2;
 b2:
         {
-            s8 *qq = data_ov004_0213e0c8.d->c;
+            s8 *qq = gAuction.d->c;
             int c = qq[i];
             if (c != 0) {
                 F *q = func_020afe8c(rv, c - 1);
                 int v;
                 if (func_020e88e8(c) == 0x20) {
-                    if (data_021318a6 == c) v = data_ov004_0213e0c8.d->v[3];
-                    else v = data_ov004_0213e0c8.d->v[2];
+                    if (data_021318a6 == c) v = gAuction.d->v[3];
+                    else v = gAuction.d->v[2];
                 } else {
-                    if (data_021318a6 == c) v = data_ov004_0213e0c8.d->v[1];
-                    else v = data_ov004_0213e0c8.d->v[0];
+                    if (data_021318a6 == c) v = gAuction.d->v[1];
+                    else v = gAuction.d->v[0];
                 }
                 func_020b0b68(q, v);
             }
@@ -88,7 +88,7 @@ c2:
         break;
     }
     default:
-        return func_020b27f8(obj, 0);
+        return Stub_ReturnZero(obj, 0);
     }
     return 0;
 }

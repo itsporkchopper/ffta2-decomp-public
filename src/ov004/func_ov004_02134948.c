@@ -4,7 +4,7 @@
 #include "types.h"
 
 typedef struct { u32 a; u8 *p; u8 *q; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern const char data_ov004_0213de00[];
 extern const char data_ov004_0213de0c[];
 extern s8 data_021318a6;
@@ -33,7 +33,7 @@ extern s32 func_ov004_0213461c(s32 a, s32 b, s32 c);
 extern s32 func_ov004_02134698(s32 a, s32 b, s32 c);
 extern s32 func_ov004_02134714(s32 a, s32 b);
 
-#define Q (data_ov004_0213e0c8.q)
+#define Q (gAuction.q)
 #define SLOT(i) (*(s32 *)(Q + 0x68 + (i) * 4))
 #define ENT(i) (*(s32 *)(Q + 0x928 + (i) * 8))
 #define SEL (*(s8 *)(Q + 0x96c))

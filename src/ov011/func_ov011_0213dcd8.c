@@ -18,7 +18,7 @@ typedef struct {
 extern s32 func_020e115c(void);
 extern s32 func_020e1190(void);
 extern void func_020e10c8(void);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_0208ac10(void);
 extern void func_020e167c(s32);
 extern void func_020e1494(Pkt *);
@@ -27,7 +27,7 @@ extern void func_020a2ae8(s32);
 extern u16 func_ov011_0213d7e4(Self *, s32, u32);
 
 static inline void build(Pkt *p, u16 v) {
-    func_02009594(p, 0, 6);
+    MI_CpuFill8(p, 0, 6);
     p->b3 = -16;
     if (v >= 0x9858 && v < 0x9858 + 1000) {
         p->h0 = v - 0x9858;

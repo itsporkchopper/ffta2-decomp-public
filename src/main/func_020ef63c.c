@@ -16,7 +16,7 @@ typedef struct {
     u8 b25_5 : 1;
     u8 b25_6 : 2;
 } R;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020ef514(u32, u32, void *);
 extern R *func_020cb3bc(u32);
 extern u32 func_0208a674(void *, u32);
@@ -28,7 +28,7 @@ u32 func_020ef63c(u32 a, u32 b, u32 c, u32 d, u16 *e, u32 m, s8 sidx)
     u16 list[5];
     u32 out[2];
     u8 cnt[7];
-    func_02009594(cnt, 0, 7);
+    MI_CpuFill8(cnt, 0, 7);
     i = 0;
     if (sidx >= 0) {
         goto c1;

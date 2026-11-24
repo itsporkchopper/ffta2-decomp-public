@@ -23,7 +23,7 @@ extern void func_ov007_0213d30c(O *a, u16 b);
 extern void func_ov007_0213d3a8(O *a);
 extern void func_020b278c(void *, s32, s32, u32, u32);
 extern void func_020b25c8(void *);
-extern u32 func_020b27f8(void *, s32);
+extern u32 Stub_ReturnZero(void *, s32);
 extern void func_020b1fdc(void *);
 u32 func_ov007_0213d3dc(O *a, M *m)
 {
@@ -58,7 +58,7 @@ u32 func_ov007_0213d3dc(O *a, M *m)
         }
         break;
     default:
-        return func_020b27f8(a, 0);
+        return Stub_ReturnZero(a, 0);
     }
     return 0;
 }

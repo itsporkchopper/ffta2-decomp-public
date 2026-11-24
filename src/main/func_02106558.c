@@ -29,8 +29,8 @@ extern void func_02084af8(u32, u32, u32);
 extern s32 func_020a3ef4(void);
 extern void func_020e0f28(void);
 extern G *func_0201f134(u32, u32, u32, u32);
-extern void func_02009594(void *, u32, u32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuFill8(void *, u32, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_020917dc(u32);
 extern u16 *func_0201f54c(void);
 extern s32 func_02091bfc(void);
@@ -77,8 +77,8 @@ void func_02106558(S *self)
         func_020e0f28();
         if (data_02132400.f8 == 0) {
             data_02132400.f8 = func_0201f134(0, 0x688, 5, 1);
-            func_02009594(data_02132400.f8, 0, 0x688);
-            func_02009650(data_0211b72c, data_02132400.f8, 10);
+            MI_CpuFill8(data_02132400.f8, 0, 0x688);
+            MI_CpuCopy8(data_0211b72c, data_02132400.f8, 10);
             func_020917dc(2);
             self->f8 = 2;
             if (*func_0201f54c() == 6) data_02132400.f8->f0 = 2;

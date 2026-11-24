@@ -7,7 +7,7 @@ extern u32 data_0211e87c;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } S;
 
 extern void func_0210e494();
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_0210e4cc(s32 a, S *s);
 extern void func_021121f0(u32 a);
 extern void func_0210ecf4(void);
@@ -20,7 +20,7 @@ void func_02111274(S *s)
 {
     data_02132634.f8 = 1;
     func_0210e494();
-    func_02009594(data_021326d4, 0, 0x14);
+    MI_CpuFill8(data_021326d4, 0, 0x14);
     data_02132634.f20 = 1;
     func_0210e4cc(0, s);
     if (data_02132634.f14 != 0) {

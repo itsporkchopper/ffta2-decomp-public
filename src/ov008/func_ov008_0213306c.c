@@ -28,7 +28,7 @@ typedef struct {
     u8 x[0x10c];
 } A;
 
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020d0bf8(u32 a);
 extern u32 func_020850f8(u32 a, u32 b, void *c);
 extern u32 func_02055ab0(void *b, void *a);
@@ -40,7 +40,7 @@ void func_ov008_0213306c(u32 *out, u32 arg)
     B b;
     A a;
 
-    func_02009594(&b, 0, 0x4c);
+    MI_CpuFill8(&b, 0, 0x4c);
     b.w24 = 0;
     b.w4 = 1;
     b.w8 = 2;
@@ -56,7 +56,7 @@ void func_ov008_0213306c(u32 *out, u32 arg)
             b.w48 |= 8;
         }
     }
-    func_02009594(&a, 0, 0x510);
+    MI_CpuFill8(&a, 0, 0x510);
     a.b0 = 3;
     a.w[0] = func_020850f8(0x5e2b, 0, a.x);
     a.w[1] = func_020850f8(0x5e2c, 0, a.x);

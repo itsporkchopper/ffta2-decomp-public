@@ -22,8 +22,8 @@ typedef struct {
 } S;
 
 extern void func_0208fac0(s16 *a, s16 *b);
-extern void func_0200157c(S *s);
-extern void func_02001650(S *s, s32 a, s32 b, s32 c);
+extern void MTX_Identity43_(S *s);
+extern void MTX_Scale43_(S *s, s32 a, s32 b, s32 c);
 extern void func_020ea930(u32 a, S *s, s32 b, u32 c, s32 d, s32 e);
 
 void func_020e2d98(O *o)
@@ -36,8 +36,8 @@ void func_020e2d98(O *o)
         return;
     }
     func_0208fac0(&y, &x);
-    func_0200157c(&s);
-    func_02001650(&s, 0x1000, 0x1000, 0x80000);
+    MTX_Identity43_(&s);
+    MTX_Scale43_(&s, 0x1000, 0x1000, 0x80000);
     s.x = y + 0x80;
     s.y = x + 0x60;
     func_020ea930(i->f28, &s, 0, i->f18, 1, 0x7f800);

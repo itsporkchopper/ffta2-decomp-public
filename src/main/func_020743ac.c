@@ -11,7 +11,7 @@ extern void func_0206dfac(u32 a, s16 *b);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
 extern s32 func_0206dd80(void);
 extern void func_020479fc(u32 a, u32 b);
-extern void func_02009594(void *a, u32 b, u32 c);
+extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020c37a8(u32 a);
 extern void func_020c0064(void *a);
 extern void func_0206fd30(void *a, void *b, u32 c);
@@ -64,7 +64,7 @@ cond:
         s.w[2] = r6;
         s.lo = 0xc;
         func_020479fc(r6, 1);
-        func_02009594(&buf, 0, 0x10);
+        MI_CpuFill8(&buf, 0, 0x10);
         if (func_020c37a8(c) == 0) {
             func_020c0064(&s);
             func_0206fd30(&s, &buf, *(u32 *)(b + 0xc000 + 0x90c));

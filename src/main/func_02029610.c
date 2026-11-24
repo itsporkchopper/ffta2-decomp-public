@@ -9,12 +9,12 @@ extern s32 func_02029ee4(void *a, void *b, void *c, void *d);
 extern s32 func_ov000_01ffeff4(void *p, s32 a);
 extern void func_ov000_01ffe980(void *a, void *b);
 extern void func_ov000_01ffe444(void *a, s32 b);
-extern void func_ov000_01ffe94c(void *a, void *b);
+extern void Vec3_AddTo(void *a, void *b);
 extern void func_ov000_01ffe198(s32 k, void *a, void *d);
 extern s32 func_ov000_01ffe910(void *a, void *b);
 extern void func_020284b8(void *p, s32 f, void *a, void *b, void *c, s32 x);
 extern void func_020283a0(void *p, s32 f, void *a, void *b, void *c);
-extern s32 func_02002b60(s32 a, s32 b);
+extern s32 FX_Div(s32 a, s32 b);
 extern void func_02028874(void *self, void *v);
 
 s32 func_02029610(S *self, s32 msg)
@@ -37,34 +37,34 @@ s32 func_02029610(S *self, s32 msg)
     n7 = func_ov000_01ffe910(&b, &c);
     tot = (n6 + n7) * 2;
     if (tot == 0) return 1;
-    x6 = func_02002b60(n6, tot);
-    x7 = 0x1000 - func_02002b60(n7, tot);
+    x6 = FX_Div(n6, tot);
+    x7 = 0x1000 - FX_Div(n7, tot);
     t = func_ov000_01ffeff4(p + 0x234, self->f0);
     if (t <= x6) {
         if (x6 * 2 == 0) {
             d = a;
         } else {
-            k = func_02002b60(t, x6 * 2);
+            k = FX_Div(t, x6 * 2);
             func_ov000_01ffe980(&c, &a);
             func_ov000_01ffe444(&c, k);
-            func_ov000_01ffe94c(&c, &a);
+            Vec3_AddTo(&c, &a);
             d = c;
         }
     } else if (t >= x7) {
         if (0x1000 - x6 * 2 == 0) {
             d = b;
         } else {
-            k = func_02002b60(t - x6 * 2, 0x1000 - x6 * 2);
+            k = FX_Div(t - x6 * 2, 0x1000 - x6 * 2);
             func_ov000_01ffe980(&b, &c);
             func_ov000_01ffe444(&b, k);
-            func_ov000_01ffe94c(&b, &c);
+            Vec3_AddTo(&b, &c);
             d = b;
         }
     } else {
         if (x7 - x6 == 0) {
             d = c;
         } else {
-            k = func_02002b60(t - x6, x7 - x6);
+            k = FX_Div(t - x6, x7 - x6);
             func_ov000_01ffe198(k, &a, &d);
         }
     }

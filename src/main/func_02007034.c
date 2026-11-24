@@ -26,21 +26,21 @@ typedef struct T {
     u32 fb0;
 } T;
 
-extern u32 func_02008b2c(void);
+extern u32 OS_DisableInterrupts(void);
 extern u32 func_02006c34(void);
 extern void func_02006d7c(T *);
 extern void func_0200762c(T *, void *, u8 *);
-extern void func_02009414(u32, void *, u32);
+extern void MIi_CpuClear32(u32, void *, u32);
 extern void func_02007624(T *, u32);
 extern void func_02007130(void);
-extern void func_02008b40(u32);
+extern void OS_RestoreInterrupts(u32);
 
 void func_02007034(T *t, void *fn, u32 arg, u8 *top, u32 size, u32 prio)
 {
     u32 s;
     s32 id;
 
-    s = func_02008b2c();
+    s = OS_DisableInterrupts();
     id = func_02006c34();
     t->prio = prio;
     t->id = (u32)id;
@@ -56,7 +56,7 @@ void func_02007034(T *t, void *fn, u32 arg, u8 *top, u32 size, u32 prio)
     func_0200762c(t, fn, (u8 *)((u32)top - 4));
     t->f4 = arg;
     t->f3c = (u32)func_02007130;
-    func_02009414(0, (void *)((u32)top - size + 4), size - 8);
+    MIi_CpuClear32(0, (void *)((u32)top - size + 4), size - 8);
     t->f84 = 0;
     t->f88 = 0;
     t->f8c = 0;
@@ -64,7 +64,7 @@ void func_02007034(T *t, void *fn, u32 arg, u8 *top, u32 size, u32 prio)
     t->f78 = 0;
     t->f80 = 0;
     t->f7c = 0;
-    func_02009414(0, &t->fa4, 0xc);
+    MIi_CpuClear32(0, &t->fa4, 0xc);
     t->fb0 = 0;
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
 }

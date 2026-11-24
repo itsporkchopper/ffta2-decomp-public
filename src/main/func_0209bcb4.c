@@ -5,7 +5,7 @@ typedef struct { u32 f0; u16 h4; u16 p6; u32 f8; u32 fc; u32 x[2]; } A;
 extern struct { u32 f0, f4, f8, fc, f10, f14; } data_0212eff8;
 extern s32 func_02084a98(u32 a);
 extern void func_02084af8(s32 a, u32 b, s32 c);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02084e74(u32 a, void *b);
 extern u32 func_02054034(void *a, void *b);
 extern s32 func_0205355c(u32 a);
@@ -30,9 +30,9 @@ void func_0209bcb4(R *r)
         return;
     case 1:
         if (func_02084a98(o->f10) != 2) return;
-        func_02009594(&a, 0, 0x18);
+        MI_CpuFill8(&a, 0, 0x18);
         a.fc = 0;
-        func_02009594(b, 0, 0x10);
+        MI_CpuFill8(b, 0, 0x10);
         a.f0 = o->b16;
         a.f8 = o->b17 != 0;
         if (a.f0 <= 1) a.h4 = 0x12;

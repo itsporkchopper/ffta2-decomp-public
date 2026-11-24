@@ -18,8 +18,8 @@ typedef struct {
 } G;
 
 extern G data_02121994;
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 
 void func_0200ccac(O *o)
 {
@@ -28,7 +28,7 @@ void func_0200ccac(O *o)
         N *r5 = 0;
         u32 r6 = o->f4;
         u32 r7 = r6 + (o->f8 + o->fc);
-        u32 s = func_02008b2c();
+        u32 s = OS_DisableInterrupts();
         N *ip = 0;
         N *lr = data_02121994.head;
         N *r8 = lr;
@@ -60,7 +60,7 @@ void func_0200ccac(O *o)
             }
             r8 = r9;
         }
-        func_02008b40(s);
+        OS_RestoreInterrupts(s);
         if (r4 == 0) {
             return;
         }

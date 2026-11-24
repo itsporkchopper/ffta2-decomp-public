@@ -17,7 +17,7 @@ typedef struct C {
     u16 b12 : 1;
 } C;
 
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_0205ea30(void *);
 extern s32 func_02077520(void *, void *, void *, void *, u8, u8, u16, u32, u32, u32, u32, u32, u32, u32);
 extern u32 func_0207b980(void *);
@@ -29,10 +29,10 @@ s32 func_0207a444(void *a, void *b, C *c, u8 *d, u8 e, u8 f, u16 g, u32 h, u32 i
     u8 buf[10];
     s32 r;
     u32 p;
-    func_02009650(d + 0x44, buf, 10);
+    MI_CpuCopy8(d + 0x44, buf, 10);
     if (c->b12) func_0205ea30(d);
     r = func_02077520(a, b, c, d, e, f, g, h, i, j, k, l, m, n);
-    if (c->b12) func_02009650(buf, d + 0x44, 10);
+    if (c->b12) MI_CpuCopy8(buf, d + 0x44, 10);
     p = func_0207b980(a);
     if (p != 0) {
         goto cond;

@@ -2,7 +2,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 extern u8 *func_0209157c();
-extern void func_02009594();
+extern void MI_CpuFill8();
 typedef struct { u8 a, b, c, d; } E;
 u32 func_02095374(E *o, u32 a, s32 f)
 {
@@ -12,7 +12,7 @@ u32 func_02095374(E *o, u32 a, s32 f)
     s32 x;
     s32 y;
     s = (E *)func_0209157c(a);
-    func_02009594(o, 0, 0x40);
+    MI_CpuFill8(o, 0, 0x40);
     if (f != 0) {
         n = 0;
         x = n;

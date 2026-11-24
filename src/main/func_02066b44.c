@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
 extern u32 func_020b5424(u32 a, u32 b);
-extern s32 func_02011d18(s32 a);
+extern s32 abs(s32 a);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 BOOL func_02066b44(u32 a)
@@ -26,8 +26,8 @@ body:
     if (o != self) {
         ox = (u8)func_020b5424(o, 0x2e);
         oy = (u8)func_020b5424(o, 0x2f);
-        ox = func_02011d18(ox - x);
-        oy = func_02011d18(oy - y);
+        ox = abs(ox - x);
+        oy = abs(oy - y);
         if (ox + oy <= 1)
             return 1;
     }

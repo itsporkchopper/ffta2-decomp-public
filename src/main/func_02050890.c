@@ -2,13 +2,13 @@
 
 typedef struct D { s32 w0; u8 pad4[4]; u8 b8; u8 b9; s16 ha; s16 hc; } D;
 typedef struct Sr { u8 pad0[0x68c]; u8 b68c, b68d, b68e, b68f; u8 pad690[9]; u8 b699; } Sr;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 
 #pragma opt_propagation off
 void func_02050890(D *d, Sr *s)
 {
     u32 v;
-    func_02009594(d, 0, 0x10);
+    MI_CpuFill8(d, 0, 0x10);
     v = -300;
     d->w0 = v;
     if (s == 0) {

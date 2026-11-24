@@ -41,7 +41,7 @@ extern void func_020b25c8(void *o);
 extern s32 func_020a3f2c(u32 h);
 extern void func_020a49c0(u32 h);
 extern void func_020dd2a0(E *e);
-extern u32 func_020b27f8(void *o, s32 v);
+extern u32 Stub_ReturnZero(void *o, s32 v);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -108,7 +108,7 @@ u32 func_020dd464(S2 *o, Msg *m)
         break;
     }
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

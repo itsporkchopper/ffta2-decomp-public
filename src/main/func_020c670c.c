@@ -31,7 +31,7 @@ extern u32 func_0205d8d0(u32 o);
 extern Ent *func_020ca0f8(L *l, u32 id, u32 o);
 extern s32 func_0204164c(Ent *h, Ent *e);
 extern Ent *func_020415d8(Ent *h, Ent *e);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020672ec(void);
 extern u32 func_02070acc(void *buf, T *t);
 extern u32 func_02070784(void *buf, u32 n, u32 f);
@@ -44,7 +44,7 @@ extern s32 func_02045748(u32 id);
 extern void func_020c629c(Ent *e, void *buf, u32 n);
 extern void func_020706b8(void *buf, u32 n, s16 *x, s16 *y);
 extern void func_020c6660(A *a, Ent *e, u32 r, u32 f);
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 extern u32 _u32_div_f(u32 numerator, u32 denominator);
 
 extern s32 func_02046f5c(u32 id);
@@ -130,8 +130,8 @@ bnd:
         goto nnd;
     }
     en = &l->ent[l->cnt];
-    func_02009594(en, 0, 0x48);
-    func_02009594(&t, 0, 0x1c);
+    MI_CpuFill8(en, 0, 0x48);
+    MI_CpuFill8(&t, 0, 0x1c);
     x44 = func_020b5424(o, 0x2f);
     x48 = func_020b5424(o, 0x2e);
     c5 = a->f5;
@@ -139,7 +139,7 @@ bnd:
     a0 = a->f0;
     id = nd->f10;
     v4c = func_020672ec();
-    func_02009594(&t, 0, 0x1c);
+    MI_CpuFill8(&t, 0, 0x1c);
     t.f0 = v4c;
     t.f4 = a0;
     t.f8 = o;
@@ -188,7 +188,7 @@ bnd:
     rv = en->f28;
     if (rv < 0) {
         sb = func_020b4e18(o, 0x1d);
-        w = sb + func_02011d18(rv);
+        w = sb + abs(rv);
         if (w < 0) {
             w = 0;
         } else if ((u32)w > func_020b4e18(o, 0x1e)) {
@@ -202,7 +202,7 @@ bnd:
         t1 = _u32_div_f(100 * func_020b4e18(o, 0x1d), func_020b4e18(o, 0x1e));
         if (t1 > 0x37 && !(en->f18 & 0x80)) en->f20 |= 0x100;
     } else {
-        sb = func_02011d18(rv);
+        sb = abs(rv);
         t1 = func_020b4e18(o, 0x1d) - (sb + sb / 2);
         if (t1 <= 0) en->f20 |= 0x80;
     }
@@ -214,7 +214,7 @@ bnd:
             en->f2a = -(t1 - m);
         } else {
             sb = func_020b4e18(o, 0x1f);
-            w2 = sb + func_02011d18(rv2);
+            w2 = sb + abs(rv2);
             if (w2 < 0) {
                 w2 = 0;
             } else if ((u32)w2 > func_020b4e18(o, 0x20)) {

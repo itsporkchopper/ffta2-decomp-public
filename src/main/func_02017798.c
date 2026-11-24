@@ -11,7 +11,7 @@ typedef struct {
 } decimal;
 
 extern s32 func_02017a54(double);
-extern s32 func_02017a68(double);
+extern s32 __fpclassifyd(double);
 extern double func_02016cf4(double, s32 *);
 extern double func_02016db0(double, s32);
 extern u32 func_020179c0(u64);
@@ -40,11 +40,11 @@ void func_02017798(decimal *d, double x)
         d->sig.text[0] = 0;
         return;
     }
-    if (func_02017a68(x) <= 2) {
+    if (__fpclassifyd(x) <= 2) {
         d->sign = sign;
         d->exp = 0;
         d->sig.length = 1;
-        d->sig.text[0] = (func_02017a68(x) == 1) ? 'N' : 'I';
+        d->sig.text[0] = (__fpclassifyd(x) == 1) ? 'N' : 'I';
         return;
     }
     if (sign) {

@@ -4,8 +4,8 @@ extern D data_021213a0;
 extern u8 data_02121480[];
 extern void func_020107fc(void);
 extern void func_0200ab20(void);
-extern s32 func_0200ac78(u32, u32);
-extern void func_0200ac2c(u32, void *);
+extern s32 PXI_IsCallbackReady(u32, u32);
+extern void PXI_SetFifoRecvCallback(u32, void *);
 extern void func_02010c58(void);
 extern void func_02010e4c(void);
 extern void func_02010e78(void);
@@ -18,14 +18,14 @@ void func_02010ba4(void) {
     func_020107fc();
     data_021213a0.fc = 0;
     func_0200ab20();
-    while (func_0200ac78(0xd, 1) == 0) {
+    while (PXI_IsCallbackReady(0xd, 1) == 0) {
     }
-    func_0200ac2c(0xd, (void *)func_02010e4c);
+    PXI_SetFifoRecvCallback(0xd, (void *)func_02010e4c);
     func_02010c58();
-    func_0200ac2c(0xd, 0);
-    func_0200ac2c(0xd, (void *)func_02010e78);
+    PXI_SetFifoRecvCallback(0xd, 0);
+    PXI_SetFifoRecvCallback(0xd, (void *)func_02010e78);
     data_021213a0.f18 = 0;
     func_02010efc(data_02121480);
-    func_0200ac2c(0x11, (void *)func_02010ee8);
+    PXI_SetFifoRecvCallback(0x11, (void *)func_02010ee8);
     func_02010b5c(0);
 }

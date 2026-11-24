@@ -8,7 +8,7 @@ extern s32 func_02029ee4(void *a, void *b, void *c, void *d);
 extern s32 func_ov000_01ffeff4(void *p, s32 a);
 extern void func_ov000_01ffe980(void *a, void *b);
 extern void func_ov000_01ffe444(void *a, s32 b);
-extern void func_ov000_01ffe94c(void *a, void *b);
+extern void Vec3_AddTo(void *a, void *b);
 extern void func_02028874(void *self, void *v);
 
 s32 func_02028c70(S *self, s32 msg)
@@ -23,7 +23,7 @@ s32 func_02028c70(S *self, s32 msg)
     r = func_ov000_01ffeff4(p + 0xac, self->f0);
     func_ov000_01ffe980(&a, &b);
     func_ov000_01ffe444(&a, r);
-    func_ov000_01ffe94c(&b, &a);
+    Vec3_AddTo(&b, &a);
     func_02028874(self, &b);
     return 1;
 }

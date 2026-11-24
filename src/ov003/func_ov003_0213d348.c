@@ -5,16 +5,16 @@ typedef struct {
     u8 pad1[0x118 - 0x10a]; s32 px; s32 py;
     u8 pad2[0x8360 - 0x120]; E *arr;
 } S;
-extern S *data_ov003_0213f0a0;
-extern s32 func_020ca3f8(u8 *x, u8 *y);
+extern S *gWorldMap;
+extern s32 Touch_GetPos(u8 *x, u8 *y);
 s32 func_ov003_0213d348(void)
 {
     u8 x;
     u8 y;
-    if (func_020ca3f8(&x, &y) != 0) {
-        s32 i = data_ov003_0213f0a0->idx;
-        s32 l = data_ov003_0213f0a0->arr[i].x + data_ov003_0213f0a0->px / 4096 - 8;
-        s32 t = data_ov003_0213f0a0->arr[i].y + data_ov003_0213f0a0->py / 4096 - 8;
+    if (Touch_GetPos(&x, &y) != 0) {
+        s32 i = gWorldMap->idx;
+        s32 l = gWorldMap->arr[i].x + gWorldMap->px / 4096 - 8;
+        s32 t = gWorldMap->arr[i].y + gWorldMap->py / 4096 - 8;
         s32 h = l + 16;
         s32 v = t + 16;
         s32 xx = x;

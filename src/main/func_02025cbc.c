@@ -53,7 +53,7 @@ extern void func_0209083c(void);
 extern u32 func_02021668(u32, void *, u32, u32);
 extern void func_020217f8(u32, u8, u8);
 extern u32 func_02027de8(u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_0202443c(Req *);
 
 u32 func_02025cbc(M *m)
@@ -118,7 +118,7 @@ c2:
             return 1;
         case 1:
         case 3:
-            func_02009594(&q2, 0, 0x30);
+            MI_CpuFill8(&q2, 0, 0x30);
             q2.b0 = m->b1;
             q2.w4 = (u32)buf;
             q2.w8 = m->b5;
@@ -134,7 +134,7 @@ c2:
             return 1;
         case 1:
         case 3:
-            func_02009594(&q1, 0, 0x30);
+            MI_CpuFill8(&q1, 0, 0x30);
             q1.b0 = m->b1;
             q1.b20 = m->b5;
             q1.b21 = m->data[0];

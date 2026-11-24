@@ -32,7 +32,7 @@ extern u32 func_02105a00(void);
 extern void func_020b1fdc(u32);
 extern void func_ov007_0213dedc(u32);
 extern void func_020e50b8(u32);
-extern s32 func_020b27f8(S *, u32);
+extern s32 Stub_ReturnZero(S *, u32);
 
 static inline void fr(u32 x)
 {
@@ -95,7 +95,7 @@ s32 func_0210624c(S *self, M *msg)
         data_02132400.f0 = 0;
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

@@ -3,7 +3,7 @@
 typedef struct { u32 a; u8 *p; u8 *q; } G;
 typedef struct { s8 active; u8 pad[3]; s32 x, velocity, delay; } N;
 typedef struct { u32 heads[4]; s8 active; u8 pad11; s8 count; u8 pad13[5]; N nodes[16]; } E;
-extern G (data_ov004_0213e0c8);
+extern G (gAuction);
 extern s8 (data_ov004_0213dd80[]);
 extern s8 (data_021318a6[]);
 extern u8 *func_020b1084(void *a, u32 b, s32 c, void *d);
@@ -12,7 +12,7 @@ extern void func_020b278c(void *self, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b25c8(void *self);
 extern void func_020b2910(void *self);
 extern void func_020b293c(void *self);
-extern s32 func_020b27f8(void *self, s32 a);
+extern s32 Stub_ReturnZero(void *self, s32 a);
 extern void func_ov004_02134510(s32 a);
 extern void func_ov004_021357c8(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag);
 extern void func_ov004_02135920(u8 *self, s32 x, s32 y, u32 p, s32 n);
@@ -22,7 +22,7 @@ extern void func_ov004_02135b34(u8 *self);
 extern void func_ov004_02138430(int a, int b, u8 *c, int d, int e, int f, int g);
 extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
 
-#define Q (data_ov004_0213e0c8.q)
+#define Q (gAuction.q)
 #define W32(o) (*(s32 *)(Q + (o)))
 
 #pragma opt_strength_reduction off
@@ -230,7 +230,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
         break;
     }
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

@@ -36,7 +36,7 @@ extern void func_020ca730(void *a, void *b, u32 c);
 extern void func_020ca724(void *a, u32 b);
 extern void func_020ca9bc(void *a);
 extern void func_020caa18(void *a);
-extern u32 func_020b27f8(void *a, u32 b);
+extern u32 Stub_ReturnZero(void *a, u32 b);
 
 #define SUB(m) ((void *)((u8 *)(m) + 0x24))
 
@@ -154,7 +154,7 @@ c2:
         func_020caa18(m->sub_d4);
         break;
     default:
-        return func_020b27f8(m, 0);
+        return Stub_ReturnZero(m, 0);
     }
     return 0;
 }

@@ -2,7 +2,7 @@
 
 typedef struct P { u8 pad[0x9c]; u8 f0 : 1; } P;
 typedef struct G { u8 pad0[0x8391]; s8 b8391; s8 b8392; s8 b8393; } G;
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern P *func_020e89a0(void);
 extern u32 func_02100c70(void);
 extern void func_ov003_02136d40(u32 *a, u32 b);
@@ -29,7 +29,7 @@ extern s32 func_02100c54(void);
 u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
 {
     u32 ret = 0;
-    s8 saved = data_ov003_0213f0a0->b8391;
+    s8 saved = gWorldMap->b8391;
     P *p;
     u32 r;
     s32 t;
@@ -41,10 +41,10 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
         if (bit != 0) func_ov003_02136d40(a, 0x1e);
         func_ov003_02133630(0);
         func_ov003_02133760(1);
-        data_ov003_0213f0a0->b8392 = 0;
-        data_ov003_0213f0a0->b8391 = 0;
+        gWorldMap->b8392 = 0;
+        gWorldMap->b8391 = 0;
         func_ov003_02133740(0);
-        if (data_ov003_0213f0a0->b8393 != 0) {
+        if (gWorldMap->b8393 != 0) {
             func_ov003_0213366c(0);
             func_ov003_021337b4();
         }
@@ -52,7 +52,7 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
         if (func_02100d28(a) == 1) {
             if (bit != 0) func_ov003_02136da8(a, 0x26);
             func_ov003_02133630(1);
-            data_ov003_0213f0a0->b8391 = saved;
+            gWorldMap->b8391 = saved;
             if (saved != 0) func_ov003_02133740(1);
             func_ov003_02133630(1);
             if (p->f0 == 0) {
@@ -60,7 +60,7 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
             } else {
                 if (func_020d0c50(0xc3) != func_020ef450()) func_ov003_02133630(0);
             }
-            if (data_ov003_0213f0a0->b8393 != 0) func_ov003_0213861c();
+            if (gWorldMap->b8393 != 0) func_ov003_0213861c();
         }
     }
     if (b != 0xc) {
@@ -69,8 +69,8 @@ u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
     }
     if (c > 0) {
         func_ov003_02133760(1);
-        data_ov003_0213f0a0->b8392 = 0;
-        data_ov003_0213f0a0->b8391 = 0;
+        gWorldMap->b8392 = 0;
+        gWorldMap->b8391 = 0;
         func_ov003_02133740(0);
         func_ov003_02133630(0);
         t = func_020d3b40();
@@ -101,7 +101,7 @@ after:
                 if (func_02100d28(a) == 1) func_ov003_02136da8(a, 0x26);
             }
         }
-        data_ov003_0213f0a0->b8391 = saved;
+        gWorldMap->b8391 = saved;
         if (saved != 0) func_ov003_02133740(1);
         func_ov003_02133630(1);
     }

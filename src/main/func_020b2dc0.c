@@ -46,11 +46,11 @@ extern V3 data_0211a9ec;
 extern V3 data_0211a9f8;
 extern G data_02130f4c;
 extern B data_02130f58;
-extern void func_02004c00(void *m);
-extern s32 func_02004f78(void *buf);
+extern void G3_MultMtx43(void *m);
+extern s32 G3X_GetClipMtx(void *buf);
 extern void func_02001eec(void *src, void *dst);
 extern void func_0203c118(void);
-extern void func_02004bac(void);
+extern void G3_LoadMtx44(void);
 extern void func_020b2d28(O *o, Out *out);
 extern s32 func_020b2800(O *o, V3 *v);
 extern void func_020b13b4(void *a, B *b, s32 x, s32 y, s32 z);
@@ -97,19 +97,19 @@ B *func_020b2dc0(O *o, B *p)
     trans(out.x + (o->f1c + sa), out.y + (o->f1e + sb), 0);
     scale(o->f64, o->f64, 0x1000);
     trans(-sa, -sb, 0);
-    func_02004c00(p);
-    while (func_02004f78(buf) != 0) {
+    G3_MultMtx43(p);
+    while (G3X_GetClipMtx(buf) != 0) {
     }
     func_02001eec(buf, &data_02130f58);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
     func_0203c118();
-    func_02004bac();
+    G3_LoadMtx44();
     *(vu32 *)0x4000440 = 2;
     o->f44 = &data_02130f58;
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
-    func_02004c00(&data_02130f58);
+    G3_MultMtx43(&data_02130f58);
     func_020b2800(o, &va);
     if (o->f40) {
         o->f36 = 0;

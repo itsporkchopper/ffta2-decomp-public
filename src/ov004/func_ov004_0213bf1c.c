@@ -32,7 +32,7 @@ typedef struct {
     u8 f0 : 1;
 } T1;
 
-extern struct { u8 pad[8]; u8 *g; } data_ov004_0213e0c8;
+extern struct { u8 pad[8]; u8 *g; } gAuction;
 extern struct { volatile u32 value; } data_02131cc0;
 extern struct { u32 value; } data_02131cc4;
 extern struct { u32 value; } data_02131cd8;
@@ -66,13 +66,13 @@ void func_ov004_0213bf1c(C *a)
     u32 h;
     u16 spare;
     h = found;
-    lim = *(u8 **)(data_ov004_0213e0c8.g + 0x95c);
+    lim = *(u8 **)(gAuction.g + 0x95c);
     tbl = func_020e89a0();
 
     i = 0;
     goto c1;
 b1:
-    if (*(s8 *)(data_ov004_0213e0c8.g + i + 0xd64) != 0) {
+    if (*(s8 *)(gAuction.g + i + 0xd64) != 0) {
         found = 1;
         goto out1;
     }
@@ -104,7 +104,7 @@ w2:
     goto c2;
 b2:
     {
-        u8 *g2 = data_ov004_0213e0c8.g;
+        u8 *g2 = gAuction.g;
         if (*(s8 *)(g2 + i + 0xd64) != 0) {
             u32 v;
             switch (i) {
@@ -123,32 +123,32 @@ b2:
             v = 0xac2f;
             switch (lim[1]) {
             case 2:
-                *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
+                *(u8 *)(gAuction.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x8;
                 data_02131cc0.value = 0x1be2;
                 break;
             case 3:
-                *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
+                *(u8 *)(gAuction.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x10;
                 data_02131cc0.value = 0x1be3;
                 break;
             case 4:
-                *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
+                *(u8 *)(gAuction.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x20;
                 data_02131cc0.value = 0x1be4;
                 break;
             case 5:
-                *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
+                *(u8 *)(gAuction.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x40;
                 data_02131cc0.value = 0x1be5;
                 break;
             case 6:
-                *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
+                *(u8 *)(gAuction.g + 0x8d9d) = 1;
                 tbl[0x9f] |= 0x80;
                 data_02131cc0.value = 0x1be6;
                 break;
             case 7:
-                *(u8 *)(data_ov004_0213e0c8.g + 0x8d9d) = 1;
+                *(u8 *)(gAuction.g + 0x8d9d) = 1;
                 ((T *)tbl)->f0 = 1;
                 data_02131cc0.value = 0x1be7;
                 break;

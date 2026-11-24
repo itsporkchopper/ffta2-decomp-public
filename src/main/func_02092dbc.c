@@ -7,8 +7,8 @@ typedef struct { s16 x, y; } D;
 typedef struct { u8 pad[0x10]; u8 w; u8 h; u8 sx; u8 sy; u8 mode; u8 b15; u8 pad2[2]; u32 f18; } O;
 extern const D data_0211a2fc[];
 extern N *func_02092808();
-extern void func_02009594();
-extern s32 func_02011d18();
+extern void MI_CpuFill8();
+extern s32 abs();
 extern s32 func_02090384(void *, u8, u8);
 extern s32 func_0205d774(u8, u8);
 extern s32 func_020428e0();
@@ -39,7 +39,7 @@ void func_02092dbc(O *o)
     s32 nx, ny;
     N *n;
     t.tail = 0;
-    func_02009594(t.q, 0xff, 0x800);
+    MI_CpuFill8(t.q, 0xff, 0x800);
     i = t.tail++;
     e0 = &t.q[i];
     t.q[i].x = o->sx;
@@ -65,8 +65,8 @@ top:
 body:
     nx = e->x + data_0211a2fc[d].x;
     ny = e->y + data_0211a2fc[d].y;
-    n = (N *)func_02011d18(data_0211a2fc[d].y);
-    adx = func_02011d18(data_0211a2fc[d].x);
+    n = (N *)abs(data_0211a2fc[d].y);
+    adx = abs(data_0211a2fc[d].x);
     r = (E *)(adx + (s32)n);
     if (o->mode != 2 && o->mode != 3) goto okm;
     if (adx > 1 || (s32)n > 1) goto next;
@@ -101,7 +101,7 @@ acc:
     n->b3 = e->y;
     n->h0 = cost;
     v28 = func_020428e0((u8 *)o + 0x14, &b2);
-    n->h4 = e->h6 + func_02011d18(v28 - func_020428e0((u8 *)o + 0x14, &b1));
+    n->h4 = e->h6 + abs(v28 - func_020428e0((u8 *)o + 0x14, &b1));
     if (flag != 0) n->h4 += 0x40;
     if (t.tail >= 0x100) t.tail = 0;
     if (r == 0) r = &t.q[t.tail++];

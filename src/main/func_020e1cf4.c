@@ -23,7 +23,7 @@ typedef struct {
     u8 rest[0x10c];
 } Buf;
 
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020850f8(u16 a, u32 *b, void *c);
 extern s32 func_02054ea4(void *a, void *b);
 extern void func_0205370c(void);
@@ -33,7 +33,7 @@ void func_020e1cf4(O *o)
 {
     Buf s;
     s32 i;
-    func_02009594(&s, 0, 0x510);
+    MI_CpuFill8(&s, 0, 0x510);
     s.n = o->fd0;
     i = 0;
     goto cond;

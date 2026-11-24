@@ -2,13 +2,13 @@
 
 typedef struct { u8 pad0[0x68]; s32 sel; u8 pad1[0xcc-0x6c]; s32 lim; u8 pad2[0x96d-0xd0]; s8 cur; } D;
 typedef struct { u8 *p; u32 b; D *d; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern void func_ov004_0213d0c0(s32);
 extern void func_ov004_02134510(s32);
 
 void func_ov004_0213d128(u32 a, u32 b)
 {
-    D *d = data_ov004_0213e0c8.d;
+    D *d = gAuction.d;
     u32 m;
     if (d->cur >= d->lim) return;
     m = a | b;

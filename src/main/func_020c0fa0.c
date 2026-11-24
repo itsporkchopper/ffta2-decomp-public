@@ -13,7 +13,7 @@ extern s32 func_02063414(u32 a, u32 b);
 extern u32 func_020b5424(u32 a, u32 b);
 extern s32 func_020475bc(s32 a, s32 b);
 extern void func_02047564(s32 t, s8 *x, s8 *y);
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
@@ -79,8 +79,8 @@ body:
             k = 1;
         }
         if (o != 0 && (o->f20 & 0x10)) {
-            s32 ax = func_02011d18(func_020b5424(t, 0x2e) - e);
-            s32 ay = func_02011d18(func_020b5424(t, 0x2f) - f);
+            s32 ax = abs(func_020b5424(t, 0x2e) - e);
+            s32 ay = abs(func_020b5424(t, 0x2f) - f);
             if (ax + ay <= 2 && !(ax != 0 && ay != 0)) {
                 if (d3 != 0x31f) return 0;
                 k = 0;

@@ -75,7 +75,7 @@ typedef struct {
     void (*fn)(s32);
 } Self;
 
-extern G *(data_ov003_0213f0a0);
+extern G *(gWorldMap);
 extern const s8 (data_ov003_0213ee2c[]);
 
 extern s32 func_020b1cfc(s32, s32, void *, s32);
@@ -106,63 +106,63 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     s32 w;
     s32 j;
 
-    data_ov003_0213f0a0->f160 = func_020b1cfc(0, 0x7c, func_ov003_02136128, 0);
-    func_020b25c8(data_ov003_0213f0a0->f160);
-    mi = data_ov003_0213f0a0->mi;
-    b = (T8 *)((u8 *)data_ov003_0213f0a0 + 0x3a0);
+    gWorldMap->f160 = func_020b1cfc(0, 0x7c, func_ov003_02136128, 0);
+    func_020b25c8(gWorldMap->f160);
+    mi = gWorldMap->mi;
+    b = (T8 *)((u8 *)gWorldMap + 0x3a0);
     e = (T8 *)((u8 *)b + 0x8000) + mi;
-    t = (P *)(data_ov003_0213f0a0->d8 + 8);
+    t = (P *)(gWorldMap->d8 + 8);
     sel = data_ov003_0213ee2c[mi];
     tp = &t[sel];
-    data_ov003_0213f0a0->f128 = (s32)((u32)t[sel].x << 12);
-    data_ov003_0213f0a0->f12c = (s32)((u32)tp->y << 12);
-    data_ov003_0213f0a0->f120 = (t[sel].x - e->x) * 2;
-    data_ov003_0213f0a0->f124 = (tp->y - e->y) * 2;
+    gWorldMap->f128 = (s32)((u32)t[sel].x << 12);
+    gWorldMap->f12c = (s32)((u32)tp->y << 12);
+    gWorldMap->f120 = (t[sel].x - e->x) * 2;
+    gWorldMap->f124 = (tp->y - e->y) * 2;
     v14 = (s32)((u32)(t[sel].x - 0x80) << 12);
     v10 = (s32)((u32)(tp->y - 0x4a) << 12);
-    ex0 = data_ov003_0213f0a0->ec;
-    ey0 = data_ov003_0213f0a0->f0;
+    ex0 = gWorldMap->ec;
+    ey0 = gWorldMap->f0;
     a7 = (s32)(((u32)(e->x * 2 - t[sel].x) << 12) - (u32)ex0);
     a8 = (s32)(((u32)(e->y * 2 - tp->y) << 12) - (u32)ey0);
-    a11 = (s32)((0x80u - (u32)data_ov003_0213f0a0->f120) << 12);
-    a6 = (s32)((0x4au - (u32)data_ov003_0213f0a0->f124) << 12);
-    q0 = data_ov003_0213f0a0->a1c4[0];
+    a11 = (s32)((0x80u - (u32)gWorldMap->f120) << 12);
+    a6 = (s32)((0x4au - (u32)gWorldMap->f124) << 12);
+    q0 = gWorldMap->a1c4[0];
     q0->f4 = (s32)((u32)tbl[idx].x << 12);
     q0->f8 = (s32)((u32)tbl[idx].y << 12);
-    q0->pad48 = H8(data_ov003_0213f0a0)->f360[idx].f24;
+    q0->pad48 = H8(gWorldMap)->f360[idx].f24;
     if (flag == 0) i = 0x100; else i = 0;
-    H8(data_ov003_0213f0a0)->f39c = 1;
+    H8(gWorldMap)->f39c = 1;
     goto cond;
 body:
     w = 0x100 - i;
-    data_ov003_0213f0a0->ec = (v14 * i + ex0 * w) / 256;
-    data_ov003_0213f0a0->f0 = (v10 * i + ey0 * w) / 256;
-    data_ov003_0213f0a0->f118 = (a11 * i + a7 * w) / 256;
-    data_ov003_0213f0a0->f11c = (a6 * i + a8 * w) / 256;
-    data_ov003_0213f0a0->f114 = 0.5f + 0.5f * (float)i / 256.0f;
-    data_ov003_0213f0a0->f110 = 1.0f + (float)i / 256.0f;
-    H8(data_ov003_0213f0a0)->f378 = (i * 31) / 256;
-    ((Q *)H8(data_ov003_0213f0a0)->f87c)->f4c = H8(data_ov003_0213f0a0)->f378;
+    gWorldMap->ec = (v14 * i + ex0 * w) / 256;
+    gWorldMap->f0 = (v10 * i + ey0 * w) / 256;
+    gWorldMap->f118 = (a11 * i + a7 * w) / 256;
+    gWorldMap->f11c = (a6 * i + a8 * w) / 256;
+    gWorldMap->f114 = 0.5f + 0.5f * (float)i / 256.0f;
+    gWorldMap->f110 = 1.0f + (float)i / 256.0f;
+    H8(gWorldMap)->f378 = (i * 31) / 256;
+    ((Q *)H8(gWorldMap)->f87c)->f4c = H8(gWorldMap)->f378;
     q0->f44 = ((i << 12) / 512) + 0x800;
-    data_ov003_0213f0a0->f1c0->f4c = 0x1f - (i * 0x3e) / 256;
-    if (data_ov003_0213f0a0->f1c0->f4c < 0) data_ov003_0213f0a0->f1c0->f4c = 0;
-    data_ov003_0213f0a0->f1c0->f44 = ((i << 12) / 256) + 0x1000;
-    data_ov003_0213f0a0->f130 = (s32)((u32)data_ov003_0213f0a0->f118 + ((u32)data_ov003_0213f0a0->f120 << 12));
-    data_ov003_0213f0a0->f134 = (s32)((u32)data_ov003_0213f0a0->f11c + ((u32)data_ov003_0213f0a0->f124 << 12));
-    data_ov003_0213f0a0->f138 = q0->f44;
+    gWorldMap->f1c0->f4c = 0x1f - (i * 0x3e) / 256;
+    if (gWorldMap->f1c0->f4c < 0) gWorldMap->f1c0->f4c = 0;
+    gWorldMap->f1c0->f44 = ((i << 12) / 256) + 0x1000;
+    gWorldMap->f130 = (s32)((u32)gWorldMap->f118 + ((u32)gWorldMap->f120 << 12));
+    gWorldMap->f134 = (s32)((u32)gWorldMap->f11c + ((u32)gWorldMap->f124 << 12));
+    gWorldMap->f138 = q0->f44;
     j = 0;
     goto jc;
 jb:
     {
-        Q *q = data_ov003_0213f0a0->a1c4[j];
+        Q *q = gWorldMap->a1c4[j];
         if (q != 0) {
             q->f44 = q0->f44;
-            q->f4c = H8(data_ov003_0213f0a0)->f378;
+            q->f4c = H8(gWorldMap)->f378;
         }
-        q = data_ov003_0213f0a0->a204[j];
+        q = gWorldMap->a204[j];
         if (q != 0) {
             q->f44 = q0->f44;
-            q->f4c = H8(data_ov003_0213f0a0)->f378;
+            q->f4c = H8(gWorldMap)->f378;
         }
     }
     j++;
@@ -172,36 +172,36 @@ jc:
     goto kc;
 kb:
     {
-        Q *q = data_ov003_0213f0a0->a254[j];
+        Q *q = gWorldMap->a254[j];
         j++;
-        q->f4c = data_ov003_0213f0a0->f1c0->f4c;
-        q->f44 = data_ov003_0213f0a0->f1c0->f44;
+        q->f4c = gWorldMap->f1c0->f4c;
+        q->f44 = gWorldMap->f1c0->f44;
     }
 kc:
-    if (j < data_ov003_0213f0a0->n2d4) goto kb;
-    func_ov003_02134b0c(data_ov003_0213f0a0->c4, data_ov003_0213f0a0->c8, (u16 *)data_ov003_0213f0a0, i, 0x40);
-    func_ov003_02134b0c(data_ov003_0213f0a0->c0, data_ov003_0213f0a0->c8, (u16 *)data_ov003_0213f0a0 + 0x20, i, 0x40);
-    func_ov003_02134b0c(data_ov003_0213f0a0->cc, data_ov003_0213f0a0->d0, (u16 *)data_ov003_0213f0a0 + 0x40, i, 0x40);
-    func_020a3884(data_ov003_0213f0a0->f178, data_ov003_0213f0a0->bfd, data_ov003_0213f0a0, 0x40);
-    func_020a3884(data_ov003_0213f0a0->f178, data_ov003_0213f0a0->bfc, (u16 *)data_ov003_0213f0a0 + 0x20, 0x40);
-    func_020a3884(data_ov003_0213f0a0->f184, data_ov003_0213f0a0->bff, (u16 *)data_ov003_0213f0a0 + 0x40, 0x40);
+    if (j < gWorldMap->n2d4) goto kb;
+    func_ov003_02134b0c(gWorldMap->c4, gWorldMap->c8, (u16 *)gWorldMap, i, 0x40);
+    func_ov003_02134b0c(gWorldMap->c0, gWorldMap->c8, (u16 *)gWorldMap + 0x20, i, 0x40);
+    func_ov003_02134b0c(gWorldMap->cc, gWorldMap->d0, (u16 *)gWorldMap + 0x40, i, 0x40);
+    func_020a3884(gWorldMap->f178, gWorldMap->bfd, gWorldMap, 0x40);
+    func_020a3884(gWorldMap->f178, gWorldMap->bfc, (u16 *)gWorldMap + 0x20, 0x40);
+    func_020a3884(gWorldMap->f184, gWorldMap->bff, (u16 *)gWorldMap + 0x40, 0x40);
     if (flag != 0) self->fn(1);
     i += 8;
 cond:
     if (i <= 0x100) goto body;
     {
         s32 o = (s32)((u32)idx * 0x30u);
-        G *gg = data_ov003_0213f0a0;
+        G *gg = gWorldMap;
         E30b *el = (E30b *)((u8 *)H8(gg)->f360 + o);
         gg->f1bc->f4 = (s32)((u32)el->f4 << 12);
-        gg = data_ov003_0213f0a0;
+        gg = gWorldMap;
         el = (E30b *)((u8 *)H8(gg)->f360 + o);
         gg->f1bc->f8 = (s32)((u32)el->f8 << 12);
-        data_ov003_0213f0a0->f1bc->fc = 0;
-        data_ov003_0213f0a0->f1bc->h2 = 1;
-        ((Q *)H8(data_ov003_0213f0a0)->f87c)->f4c = 0x1f;
+        gWorldMap->f1bc->fc = 0;
+        gWorldMap->f1bc->h2 = 1;
+        ((Q *)H8(gWorldMap)->f87c)->f4c = 0x1f;
         func_ov003_021377d0();
-        data_ov003_0213f0a0->f128 = 0;
-        data_ov003_0213f0a0->f12c = 0;
+        gWorldMap->f128 = 0;
+        gWorldMap->f12c = 0;
     }
 }

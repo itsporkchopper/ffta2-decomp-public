@@ -14,14 +14,14 @@ typedef struct {
 extern S *data_ov007_02142960;
 extern u32 func_ov007_02134378(S *s, s32 a, u32 b, u32 c);
 extern void *func_ov007_02133f48(S *s);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 u32 func_ov007_0213575c(u32 a, u32 b)
 {
     u32 r = func_ov007_02134378(data_ov007_02142960, -1, a, b);
     if (data_ov007_02142960->b7) {
         void *q = func_ov007_02133f48(data_ov007_02142960);
-        func_02009650(q, (u8 *)data_ov007_02142960 + 0xac, 0x20);
+        MI_CpuCopy8(q, (u8 *)data_ov007_02142960 + 0xac, 0x20);
         data_ov007_02142960->b7 = 0;
     }
     return r;

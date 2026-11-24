@@ -6,7 +6,7 @@ typedef struct { s32 k; u8 *p; u32 f8; } M;
 extern const u8 data_0211a31c[];
 extern const u8 data_0211a32a[];
 extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_02093c0c(void);
 extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
@@ -16,7 +16,7 @@ extern u32 func_0204b328(u32 a);
 extern void func_020b2574(void *o, const u8 *p);
 extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b25c8(void *o);
-extern s32 func_020b27f8(void *o, s32 a);
+extern s32 Stub_ReturnZero(void *o, s32 a);
 #pragma opt_lifetimes off
 s32 func_0209c2c8(u8 *o, M *m)
 {
@@ -30,7 +30,7 @@ s32 func_0209c2c8(u8 *o, M *m)
         if (o == 0) p = 0;
         else p = func_020b1084(o + 0x24, x, 0, o);
         tab = *(Tab *)data_0211a31c;
-        func_02009594(buf, 0, 0x10);
+        MI_CpuFill8(buf, 0, 0x10);
         {
             u32 a = func_02093c0c();
             func_02085078(a, func_02093c1c(), m->f8, buf);
@@ -70,7 +70,7 @@ s32 func_0209c2c8(u8 *o, M *m)
         func_020b278c(o, p->h4, p->h6, p->h8, p->ha);
         func_020b25c8(o);
     } else {
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

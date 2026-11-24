@@ -36,7 +36,7 @@ extern s32 func_0210d59c(void *e, s32 *out);
 extern s32 func_0210d674(void *e, s32 a);
 extern void func_0210cef4(s32 a);
 extern s32 func_0210cee4(void);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 #pragma opt_strength_reduction off
 void func_ov009_02134a5c(C *self, s32 *out)
@@ -80,7 +80,7 @@ c1:
     g = data_ov009_02134e6c;
     if (a < 0) {
         g->ent[0].flag = 0;
-        func_02009594(&g->ent[0].d, 0, 0x24);
+        MI_CpuFill8(&g->ent[0].d, 0, 0x24);
     } else {
         g->ent[0].flag = 1;
         g->ent[0].d = e->s[a].d;
@@ -89,7 +89,7 @@ c1:
     g = data_ov009_02134e6c;
     if (b < 0) {
         g->ent[1].flag = 0;
-        func_02009594(&g->ent[1].d, 0, 0x24);
+        MI_CpuFill8(&g->ent[1].d, 0, 0x24);
     } else {
         g->ent[1].flag = 1;
         g->ent[1].d = e->s[b].d;

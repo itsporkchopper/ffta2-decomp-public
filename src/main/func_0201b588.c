@@ -20,26 +20,26 @@ extern u8 data_02123dd8[];
 extern u8 data_02123dcc[];
 extern Ch data_02123de4[];
 extern E data_02124224[];
-extern void func_0201a6b8(void *p, u32 n);
-extern void func_0201a6fc(void *list, void *node);
+extern void NNS_FndInitList(void *p, u32 n);
+extern void NNS_FndAppendListObject(void *list, void *node);
 
 void func_0201b588(void)
 {
     s32 i;
     Ch *c;
     E *e;
-    func_0201a6b8(data_02123dd8, 0x14);
-    func_0201a6b8(data_02123dcc, 0x14);
+    NNS_FndInitList(data_02123dd8, 0x14);
+    NNS_FndInitList(data_02123dcc, 0x14);
     c = data_02123de4;
     for (i = 0; i < 16; i++, c++) {
         c->f2c = 0;
         c->f3c = i;
-        func_0201a6fc(data_02123dcc, c);
+        NNS_FndAppendListObject(data_02123dcc, c);
     }
     e = data_02124224;
     for (i = 0; i < 32; i++, e++) {
-        func_0201a6b8(e, 0xc);
-        func_0201a6b8((u8 *)e + 0xc, 0);
+        NNS_FndInitList(e, 0xc);
+        NNS_FndInitList((u8 *)e + 0xc, 0);
         e->f20 = 0x7f;
         e->f18 = 1;
         e->f1c = 0;

@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc]; void (*fn)(u32); } F;
 typedef struct { u8 pad[0x10]; u8 *p; } Q;
 typedef struct { u8 pad[0x3c]; u16 f3c; u16 f3e; u16 f40; u8 pad2[0x32]; Q *f74; } O;
 typedef struct { u8 pad[4]; s16 f4; s16 f6; s16 f8; u8 fb; u8 pad2[5]; } B;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *func_020672ec(void);
 extern u8 func_02064d9c(O *);
 extern u32 func_020a0788(void);
@@ -39,7 +39,7 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
     u8 r6;
     u32 r4, r7, r8, v10, v18, v14;
     struct { u8 b1c; u8 b1d; u8 b1e; u8 b1f; u8 b20; u8 b21; u8 pad[2]; B b; } l;
-    func_02009594(&l.b, 0, 0x10);
+    MI_CpuFill8(&l.b, 0, 0x10);
     G = func_020672ec();
     G[0xc93c] = (s8)G[0xc93c] + 1;
     r6 = func_02064d9c(o);

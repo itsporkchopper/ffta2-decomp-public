@@ -38,7 +38,7 @@ typedef struct I {
     s32 f404;
 } I;
 extern void func_0204eb18(void *p);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_02085414(s32 v, s32 z);
 extern s16 func_0204c7f0(S *s);
 extern void func_0204ccb4(s32 id, s32 v);
@@ -54,7 +54,7 @@ void func_02050438(O *o, I *in)
     i = 0;
     goto cond1;
 body1:
-    func_02009594(&s, 0, 0x160);
+    MI_CpuFill8(&s, 0, 0x160);
     s.f150 = 31;
     s.h152 = 0x7fff;
     s.b0 = 1;

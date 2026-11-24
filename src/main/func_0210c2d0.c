@@ -52,8 +52,8 @@ extern const u8 data_0211e864[];
 extern const u8 data_021325dc;
 extern char abs_000023de[];
 
-extern void func_02009650(void *src, void *dst, s32 n);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuCopy8(void *src, void *dst, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020caed0(s32 v);
 extern void func_0210c044(void *out, s32 a, void *buf, void *buf2, void *p);
 extern s32 func_020e501c(void *tbl, s32 n, void *o);
@@ -74,7 +74,7 @@ extern void func_020b1fdc(void *o);
 extern s32 func_0201ead8(void);
 extern s32 func_0201eae8(void);
 extern s32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca7b4(void *p, u32 a, u32 b, s32 c);
 extern void func_0210b1d8(void *o, u32 v);
 extern void func_0210b8fc(void *o, void *row);
@@ -84,7 +84,7 @@ extern s32 func_020e0cc0(s32 v);
 extern void func_0210b9c8(void *p);
 extern s32 func_0210bd5c(void *p);
 extern void func_020e50b8(void *p);
-extern u32 func_020b27f8(void *o, s32 v);
+extern u32 Stub_ReturnZero(void *o, s32 v);
 
 #define F(o, off, T) (*(T *)((u8 *)(o) + (off)))
 
@@ -101,9 +101,9 @@ u32 func_0210c2d0(O *o, Msg *m)
         s32 n;
         a = (A *)m->f4;
         if (m->f8 != 0) {
-            func_02009650((void *)m->f8, (u8 *)o + 0x86, 0x88);
+            MI_CpuCopy8((void *)m->f8, (u8 *)o + 0x86, 0x88);
         } else {
-            func_02009594((u8 *)o + 0x86, 0, 0x88);
+            MI_CpuFill8((u8 *)o + 0x86, 0, 0x88);
         }
         F(o, 0x7c, u8) = 0x13;
         F(o, 0x80, u32) = 0;
@@ -116,7 +116,7 @@ u32 func_0210c2d0(O *o, Msg *m)
         F(o, 0x44c, u32) &= ~1;
         F(o, 0x44c, u32) &= ~2;
         F(o, 0x408, u8) = 0x4a;
-        func_02009594((u8 *)o + 0x10e, 0, 0x198);
+        MI_CpuFill8((u8 *)o + 0x10e, 0, 0x198);
         if (func_020caed0(0x12) != 0) {
             func_0210c044((u8 *)o + 0x374, F(o, 0x84, u8), (u8 *)o + 0x10e, (u8 *)o + 0x2a6, (u8 *)o + 0x86);
             F(o, 0x44c, u32) |= 2;
@@ -228,7 +228,7 @@ u32 func_0210c2d0(O *o, Msg *m)
         if (o->h374 >= 2) {
             void *w;
             if ((c & 5) != 0 && (w = F(o, 0x3f8, void *)) != 0) {
-                if (func_020ca3f8(&x1, &x0) != 0) {
+                if (Touch_GetPos(&x1, &x0) != 0) {
                     s32 r = func_020ca7b4((u8 *)w + 0x84, x1, x0, 4);
                     if (r != -1 && r != o->h376) {
                         a = ch;
@@ -336,7 +336,7 @@ u32 func_0210c2d0(O *o, Msg *m)
         }
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

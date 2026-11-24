@@ -6,7 +6,7 @@ extern T *func_020a370c(s32);
 extern T *func_020a2c7c(s32);
 extern s32 func_020a287c(s32);
 extern s32 func_0201d65c(void);
-extern void func_02006be8(void *, const char *, ...);
+extern void OS_SPrintf(void *, const char *, ...);
 extern E *func_020a3ce8(void *, s32);
 extern s32 func_020a2d50(u32);
 extern s32 func_020a1810(s32, s32);
@@ -22,9 +22,9 @@ T *func_020a41dc(s32 a, s32 name, u32 c, s32 d) {
     }
     t = func_020a2c7c(name);
     if (func_020a287c(name) != 0) {
-        func_02006be8(buf, data_0211d10c, func_0201d65c(), name);
+        OS_SPrintf(buf, data_0211d10c, func_0201d65c(), name);
     } else {
-        func_02006be8(buf, data_0211d128, name);
+        OS_SPrintf(buf, data_0211d128, name);
     }
     e = func_020a3ce8(buf, 5);
     if (e == 0) {

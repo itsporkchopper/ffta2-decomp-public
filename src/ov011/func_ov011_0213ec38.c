@@ -32,7 +32,7 @@ typedef struct {
 extern u32 func_0208abd0(void);
 extern u32 func_020bb9e0(u32, u32, u32 *, u32);
 extern void *func_0201f134(s32, s32, s32, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u32 func_020b4e18(u32, s32);
 extern u8 func_020b5424(u32, s32);
 extern void func_0208a780(void *, void *, s32, s32, s32 (*)(void *, void *));
@@ -81,8 +81,8 @@ void func_ov011_0213ec38(Self *self) {
     self->n7 = func_020bb9e0(5, 0, work.list, 0x18);
     self->n8 = self->n7;
     self->w4 = alloc(0x70 * self->n7);
-    func_02009594(self->w4, 0, (s8)self->n7 * 0x70);
-    func_02009594(&work.groups, 0, 0x90);
+    MI_CpuFill8(self->w4, 0, (s8)self->n7 * 0x70);
+    MI_CpuFill8(&work.groups, 0, 0x90);
     i = b = c = a = 0;
     goto cond;
 body:
@@ -116,7 +116,7 @@ cond:
     if (a > 1) func_0208a780(work.stk, work.groups.A, 4, a, func_ov011_0213d448);
     if (b > 1) func_0208a780(work.stk, work.groups.B, 4, b, func_ov011_0213d448);
     if (c > 1) func_0208a780(work.stk, work.groups.C, 4, c, func_ov011_0213d448);
-    func_02009594(work.list, 0, 0x60);
+    MI_CpuFill8(work.list, 0, 0x60);
     k = 0;
     flag = chk(cur, 8, 1);
     if (flag) {

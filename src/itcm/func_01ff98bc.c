@@ -3,7 +3,7 @@
 typedef struct { s16 x0, y0, x1, y1; } R;
 typedef struct { s16 x0, x1, x2, x3, y0, y1, y2, y3; u16 c0, c1, c2, c3; u32 w0, w1, w2, w3, w4, w5, w6, w7; } Q;
 
-extern void func_02009650(void *a, void *b, u32 n);
+extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern u32 func_01ff9808(s32 a, s32 b, s32 c, s32 d);
 extern Q *func_01ff98bc(Q *q, R *rects, s32 n, Q *out);
 
@@ -254,6 +254,6 @@ next:
     i++;
 c2:
     if (i < n) goto b2;
-    func_02009650(q, o, 0x38);
+    MI_CpuCopy8(q, o, 0x38);
     return o + 1;
 }

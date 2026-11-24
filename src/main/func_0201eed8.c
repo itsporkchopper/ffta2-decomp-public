@@ -10,7 +10,7 @@ extern u32 func_0204d764(void);
 extern u32 func_02007dc0(u32 a);
 extern u32 func_02007dac(u32 a);
 extern u32 func_02008118(u32 a, u32 b, u32 c, u32 d);
-extern void func_02007f74(u32 a, u32 b);
+extern void OS_SetArenaLo(u32 a, u32 b);
 extern u32 func_020081c0(u32 a, u32 b, u32 c);
 extern void func_020080e8(u32 a, u32 b);
 extern s32 func_02008258(u32 a, u32 b);
@@ -35,7 +35,7 @@ void func_0201eed8(u32 a, u32 b, s32 c, u32 d)
             u32 x = func_02007dc0(a);
             u32 y = func_02007dac(a);
             u32 z = func_02008118(a, x, y, d);
-            func_02007f74(a, z);
+            OS_SetArenaLo(a, z);
             if (a == 3) {
                 return;
             }

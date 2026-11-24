@@ -2,10 +2,10 @@
 
 extern u32 data_0211ec20;
 
-extern u32 func_02007dd4(u32);
-extern u32 func_02007eb8(u32);
-extern void func_02007f60(u32, u32);
-extern void func_02007f74(u32, u32);
+extern u32 OS_GetInitArenaHi(u32);
+extern u32 OS_GetInitArenaLo(u32);
+extern void OS_SetArenaHi(u32, u32);
+extern void OS_SetArenaLo(u32, u32);
 
 void func_02007c3c(void)
 {
@@ -13,16 +13,16 @@ void func_02007c3c(void)
         return;
     }
     data_0211ec20 = 1;
-    func_02007f60(0, func_02007dd4(0));
-    func_02007f74(0, func_02007eb8(0));
-    func_02007f74(2, 0);
-    func_02007f60(2, 0);
-    func_02007f60(3, func_02007dd4(3));
-    func_02007f74(3, func_02007eb8(3));
-    func_02007f60(4, func_02007dd4(4));
-    func_02007f74(4, func_02007eb8(4));
-    func_02007f60(5, func_02007dd4(5));
-    func_02007f74(5, func_02007eb8(5));
-    func_02007f60(6, func_02007dd4(6));
-    func_02007f74(6, func_02007eb8(6));
+    OS_SetArenaHi(0, OS_GetInitArenaHi(0));
+    OS_SetArenaLo(0, OS_GetInitArenaLo(0));
+    OS_SetArenaLo(2, 0);
+    OS_SetArenaHi(2, 0);
+    OS_SetArenaHi(3, OS_GetInitArenaHi(3));
+    OS_SetArenaLo(3, OS_GetInitArenaLo(3));
+    OS_SetArenaHi(4, OS_GetInitArenaHi(4));
+    OS_SetArenaLo(4, OS_GetInitArenaLo(4));
+    OS_SetArenaHi(5, OS_GetInitArenaHi(5));
+    OS_SetArenaLo(5, OS_GetInitArenaLo(5));
+    OS_SetArenaHi(6, OS_GetInitArenaHi(6));
+    OS_SetArenaLo(6, OS_GetInitArenaLo(6));
 }

@@ -3,7 +3,7 @@
 #pragma opt_strength_reduction off
 extern s32 func_02030e0c();
 extern void func_020f0338(void *);
-extern s32 func_ov000_01ffe3bc(u32);
+extern s32 Rand_NextBelow(u32);
 typedef struct {
     u8 p0[0x10];
     u8 *g;
@@ -40,9 +40,9 @@ c2: if (i < g[0x2b8]) goto b2;
 b3: {
         G *e = (G *)(g + 0x108 + i * 0xd8);
         if (e->f_ac == 0) a->e[i].x = 0;
-        else a->e[i].x = func_ov000_01ffe3bc(e->f_ac);
+        else a->e[i].x = Rand_NextBelow(e->f_ac);
         if (e->f_b0 == 0) a->e[i].y = 0;
-        else a->e[i].y = func_ov000_01ffe3bc(e->f_b0);
+        else a->e[i].y = Rand_NextBelow(e->f_b0);
     }
     i++;
 c3: if (i < 2) goto b3;

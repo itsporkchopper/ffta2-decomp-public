@@ -35,7 +35,7 @@ typedef struct {
 
 extern G data_ov011_02143ca8;
 extern s32 func_020bb9e0(s32, s32, void *, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_ov011_02140778(s32);
 extern void func_0208a780(void *, void *, s32, s32, s32);
 extern void *func_0201f134(s32, s32, s32, s32);
@@ -58,7 +58,7 @@ void func_ov011_02142ffc(s32 arg) {
     s32 i;
     g->b145 = func_020bb9e0(6, 0, src, 0x18);
     g->b144 = 0;
-    func_02009594(dst, 0, 0x60);
+    MI_CpuFill8(dst, 0, 0x60);
     i = 0;
     goto c1;
 b1:
@@ -70,7 +70,7 @@ c1:
     m = (g->b145 + 2) * 0x70;
     size = m; sg = m < 0 ? 0 : (size = m, 1);
     g->e8 = func_0201f134(7, size >= 0 ? size : -size, 2, sg);
-    func_02009594(g->e8, 0, size);
+    MI_CpuFill8(g->e8, 0, size);
     g->p10 = func_ov011_02143b98();
     i = 0;
     g->p18 = 0;

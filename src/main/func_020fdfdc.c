@@ -36,7 +36,7 @@ typedef struct {
     Q *f94[6];
     u32 fac;
 } O;
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020bb9e0(s32 a, s32 b, void *c, s32 d);
 extern u32 func_020fc1b4(u32 a, u32 b, u32 c, s32 d);
 extern Cd *func_020b4e18(void *o, u32 a);
@@ -63,7 +63,7 @@ void func_020fdfdc(O *o)
     s32 k;
     s32 n;
     s32 j;
-    func_02009594(st, 0, 0x78);
+    MI_CpuFill8(st, 0, 0x78);
     o->b86 = func_020bb9e0(1, o->h80, arr1, 6);
     n = func_020bb9e0(4, 0, arr0, 6) & 0xff;
     r7 = 0;

@@ -3,7 +3,7 @@
 typedef struct { u8 x, y, p2, p3, b, c, d; } P;
 
 extern s32 func_020b5424(u32 a, u32 b);
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 
 s32 func_020c4914(P *a, P *b, u32 mode, u32 *ctx)
 {
@@ -49,8 +49,8 @@ s32 func_020c4914(P *a, P *b, u32 mode, u32 *ctx)
     case 8: {
         s8 px = func_020b5424(*ctx, 0x2e);
         s8 py = func_020b5424(*ctx, 0x2f);
-        s32 da = func_02011d18(px - a->x) + func_02011d18(py - a->y);
-        s32 db = func_02011d18(px - b->x) + func_02011d18(py - b->y);
+        s32 da = abs(px - a->x) + abs(py - a->y);
+        s32 db = abs(px - b->x) + abs(py - b->y);
         if (da < db) return -1;
         if (da > db) return 1;
         break;
@@ -58,8 +58,8 @@ s32 func_020c4914(P *a, P *b, u32 mode, u32 *ctx)
     case 9: {
         s8 px = func_020b5424(*ctx, 0x2e);
         s8 py = func_020b5424(*ctx, 0x2f);
-        s32 da = func_02011d18(px - a->x) + func_02011d18(py - a->y);
-        s32 db = func_02011d18(px - b->x) + func_02011d18(py - b->y);
+        s32 da = abs(px - a->x) + abs(py - a->y);
+        s32 db = abs(px - b->x) + abs(py - b->y);
         if (da > db) return -1;
         if (da < db) return 1;
         break;

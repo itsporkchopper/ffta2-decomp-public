@@ -25,7 +25,7 @@ extern struct { u8 a; u8 pad; u16 b; } data_021299e0;
 extern u32 func_0201ead8(void);
 extern void func_0201eae8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *x, u8 *y);
+extern s32 Touch_GetPos(u8 *x, u8 *y);
 extern s32 func_020ca90c(s32 a, u32 x, u32 y);
 extern s32 func_020ca7b4(s32 h, u32 x, u32 y, s32 z);
 extern void func_020a2ae8(s32 n);
@@ -60,7 +60,7 @@ s32 func_0204efb4(M *pp)
     func_0201eae8();
     t = func_020ca450();
     if (p->state != 7 && p->b4 == 0 && (t & 4)) {
-        if (func_020ca3f8(&xy[1], &xy[0]) != 0) {
+        if (Touch_GetPos(&xy[1], &xy[0]) != 0) {
             if (func_020ca90c(a, xy[1], xy[0]) == 0) k = 1;
         }
     }
@@ -184,7 +184,7 @@ s32 func_0204efb4(M *pp)
         if (ow->b4 == 0) break;
         q = (Q *)&p->n;
         if (ow->f19c != 0 && k == 0 && t != 0) {
-            if (func_020ca3f8(&xy[1], &xy[0]) != 0) {
+            if (Touch_GetPos(&xy[1], &xy[0]) != 0) {
                 if (t & 1) {
                     r = func_020ca7b4(ow->f19c, xy[1], xy[0], 1);
                     if (r != -1) q->s6 = r;

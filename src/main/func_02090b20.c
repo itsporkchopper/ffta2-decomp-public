@@ -16,7 +16,7 @@ extern u32 _u32_div_f(u32, u32);
 extern s32 _s32_div_f(s32, s32);
 extern void func_0208fa4c(s32, s32);
 extern void func_0208fc00(u32);
-extern void func_02009594();
+extern void MI_CpuFill8();
 extern void func_0209001c();
 extern void func_0201ebc8();
 
@@ -70,7 +70,7 @@ ycond:
     if (a0 <= 1) {
         func_0208fa4c(L.r[0], L.r[1]);
         func_0208fc00(sc);
-        func_02009594(data_0212eea8->f_a8, 0, 0x16);
+        MI_CpuFill8(data_0212eea8->f_a8, 0, 0x16);
     } else {
         data_0212eea8->b0 = 1;
         if (data_0212eea8->b0 != 0) {

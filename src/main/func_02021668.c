@@ -44,8 +44,8 @@ extern struct {
 
 extern void func_020304b8(u32);
 extern void func_020304c8(void);
-extern void func_02009594(void *, u32, u32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuFill8(void *, u32, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_0202782c(void *);
 extern X *func_020279c0(void *);
 extern void func_020276fc(void *);
@@ -60,7 +60,7 @@ u32 func_02021668(u8 a, void *src, u32 size, u8 d)
     B b;
 
     func_020304b8(6);
-    func_02009594(&x2, 0, 0x22c);
+    MI_CpuFill8(&x2, 0, 0x22c);
     x2.b0 = 2;
     x2.b1 = 1;
     data_02127d0c.n = data_02127d0c.n + 1;
@@ -88,7 +88,7 @@ u32 func_02021668(u8 a, void *src, u32 size, u8 d)
         *(u8 *)((u8 *)x + 0x10) = a;
         size = 1;
     } else {
-        func_02009650(src, (u8 *)x + 0x10, size);
+        MI_CpuCopy8(src, (u8 *)x + 0x10, size);
     }
     *(u8 *)((u8 *)x + 0x1ef) = size;
     x->w1b4 = 0x1000;

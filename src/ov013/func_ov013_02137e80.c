@@ -16,10 +16,10 @@ typedef struct {
     u16 f1c;
 } B;
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 v);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 v);
 extern s32 func_ov013_021366ec(void);
-extern void func_020093b8(s32 v, void *dst, u32 n);
+extern void MIi_CpuClear16(s32 v, void *dst, u32 n);
 extern s32 func_ov013_0213732c(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
 extern void func_ov013_02137abc(void);
 
@@ -33,7 +33,7 @@ void func_ov013_02137e80(B *p, s32 v)
     s32 idx;
     s32 r;
 
-    old = func_02008b2c();
+    old = OS_DisableInterrupts();
     if (*(u16 *)((u8 *)p + (p->f8 << 9)) == 0) {
         ok = func_ov013_021366ec();
         h = p->f8;
@@ -43,14 +43,14 @@ void func_ov013_02137e80(B *p, s32 v)
         } else {
             idx = n;
         }
-        func_020093b8(0, (u8 *)p + (idx << 9), 0x200);
+        MIi_CpuClear16(0, (u8 *)p + (idx << 9), 0x200);
         *(u16 *)((u8 *)p + (idx << 9)) = p->fe & (ok | 1);
         p->f8 = n;
         *(u16 *)((u8 *)p + (h << 9)) = p->fe;
         if (v == 1) {
             *(u16 *)((u8 *)p + (h << 9)) &= ~1;
         }
-        func_02008b40(old);
+        OS_RestoreInterrupts(old);
         r = func_ov013_0213732c(func_ov013_02137abc, p, (u8 *)p + (h << 9), p->f14, (u16)(p->fe & ok), p->f16, 1);
         if (r == 7) {
             *(u16 *)((u8 *)p + h * 2 + 0x800) = 0xffff;
@@ -59,7 +59,7 @@ void func_ov013_02137e80(B *p, s32 v)
             p->f1c = 5;
         }
     } else {
-        func_02008b40(old);
+        OS_RestoreInterrupts(old);
     }
 }
 #pragma opt_common_subs reset

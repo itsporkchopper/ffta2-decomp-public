@@ -17,7 +17,7 @@ extern void func_020b2574(O *o, L *l);
 extern u32 func_020b1888(void *a, u32 b);
 extern void func_020b25c8(O *o);
 extern void func_02107854(u32 a, s32 b);
-extern u32 func_020b27f8(O *o, u32 a);
+extern u32 Stub_ReturnZero(O *o, u32 a);
 extern void func_ov008_02136244(O *o);
 
 static inline R *getr(O *x, u32 t)
@@ -52,7 +52,7 @@ u32 func_ov008_02136318(O *o, u32 *msg)
         func_ov008_02136244(o);
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

@@ -4,7 +4,7 @@ extern u8 data_0213195c[];
 extern u8 data_02131988[];
 extern u8 data_02131904[];
 extern u8 data_02131930[];
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 void func_020eaaa8(u8 *o, s32 flag)
 {
@@ -17,6 +17,6 @@ void func_020eaaa8(u8 *o, s32 flag)
         a = data_02131904;
         b = data_02131930;
     }
-    func_02009650(a, o + 0x188 + 0x400, 0x2c);
-    func_02009650(b, o + 0x1c8 + 0x400, 0x2c);
+    MI_CpuCopy8(a, o + 0x188 + 0x400, 0x2c);
+    MI_CpuCopy8(b, o + 0x1c8 + 0x400, 0x2c);
 }

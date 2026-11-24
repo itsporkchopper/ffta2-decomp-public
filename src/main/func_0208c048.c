@@ -19,13 +19,13 @@ typedef struct {
     u32 f1ac;
 } G;
 extern G *data_0212eea8;
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0208b7ec(G *, s32, s32);
 extern void func_020d7014(void *);
 void func_0208c048(void)
 {
     if (data_0212eea8 == 0) return;
-    func_02009594((u8 *)data_0212eea8 + 0x20, 0, 0xf0);
+    MI_CpuFill8((u8 *)data_0212eea8 + 0x20, 0, 0xf0);
     func_0208b7ec(data_0212eea8, 0x180, 0xb0);
     data_0212eea8->f30 = 0x1000;
     data_0212eea8->fcc = 0;

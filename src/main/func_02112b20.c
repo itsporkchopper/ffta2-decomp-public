@@ -18,14 +18,14 @@ typedef struct {
 } St;
 
 extern void func_02084e74(u32, void *);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02054da8(St *, void *);
 extern void func_0205370c(void);
 extern s32 func_0205355c(s32);
 extern void func_0201eb08(void);
 extern s32 func_0201ead8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *, u8 *);
+extern s32 Touch_GetPos(u8 *, u8 *);
 extern void func_0201e80c(u8 *, s32 *, s32);
 
 typedef struct {
@@ -42,7 +42,7 @@ void func_02112b20(u8 *o, s32 id, s16 v)
     s32 r;
 
     func_02084e74((u16)id, w.buf);
-    func_02009594(&w.st, 0, 0x24);
+    MI_CpuFill8(&w.st, 0, 0x24);
     w.st.f0 = 1;
     w.st.b3 = 1;
     w.st.fc = 0;
@@ -68,7 +68,7 @@ void func_02112b20(u8 *o, s32 id, s16 v)
     for (;;) {
         r = func_0201ead8();
         if ((func_020ca450() & 2) != 0) {
-            if (func_020ca3f8(&w.pr[1], &w.pr[0]) != 0) r = 1;
+            if (Touch_GetPos(&w.pr[1], &w.pr[0]) != 0) r = 1;
         }
         if ((r & 3) != 0) break;
         (*(void (**)(s32))(o + 0xc))(1);

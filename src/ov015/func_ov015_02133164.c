@@ -26,7 +26,7 @@ extern void func_020b278c(Self *self, s32 a, s32 b, s32 c, s32 d);
 extern void func_02042460(u32 a, s32 b);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern void func_020b25c8(Self *self);
-extern void func_02006be8(void *buf, void *fmt, s32 n);
+extern void OS_SPrintf(void *buf, void *fmt, s32 n);
 extern void func_020a2d04(u32 a);
 extern u32 func_020a41dc(s32 a, void *b, s32 c, s32 d);
 extern s32 func_020a3f2c(u32 a);
@@ -34,7 +34,7 @@ extern void func_02042534(u32 a, s32 b, s32 c);
 extern void func_020b26d8(Self *self);
 extern void func_020a4698(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
 extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
-extern s32 func_020b27f8(Self *self, s32 a);
+extern s32 Stub_ReturnZero(Self *self, s32 a);
 
 s32 func_ov015_02133164(Self *self, Msg *msg)
 {
@@ -93,7 +93,7 @@ s32 func_ov015_02133164(Self *self, Msg *msg)
             break;
         case 4: {
             u8 buf[0x20];
-            func_02006be8(buf, data_ov015_02133658, self->f92 + 1);
+            OS_SPrintf(buf, data_ov015_02133658, self->f92 + 1);
             func_020a2d04(self->f80);
             self->f80 = func_020a41dc(0, buf, 1, 0);
             self->f91 = 5;
@@ -129,7 +129,7 @@ s32 func_ov015_02133164(Self *self, Msg *msg)
         break;
     }
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

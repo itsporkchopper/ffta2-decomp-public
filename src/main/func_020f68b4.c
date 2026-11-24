@@ -43,7 +43,7 @@ typedef struct {
 } W;
 typedef struct { u8 a; u8 b; u8 pad[2]; s32 c; } X;
 extern void func_020f6824(O *, s32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_020b596c(s32);
 extern void *func_020e60e4(void *);
 extern void func_020b278c(O *, s32, s32, s32, s32);
@@ -54,9 +54,9 @@ extern s32 func_020e5540(void *);
 extern void func_020b2658(O *);
 extern u32 func_0201ead8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *, u8 *);
+extern s32 Touch_GetPos(u8 *, u8 *);
 extern void func_020e5560(void *);
-extern s32 func_020b27f8(O *, s32);
+extern s32 Stub_ReturnZero(O *, s32);
 
 s32 func_020f68b4(O *o, Msg *m)
 {
@@ -72,8 +72,8 @@ s32 func_020f68b4(O *o, Msg *m)
         if (p->q != 0) {
             if (o->f84 == 2) o->q[0].a = p->q->h0;
         }
-        func_02009594(&w, 0, 0x30);
-        func_02009594(&w, 0, 0x18);
+        MI_CpuFill8(&w, 0, 0x30);
+        MI_CpuFill8(&w, 0, 0x18);
         w.f0 = 1;
         w.f4 = 0x12;
         w.f8 = 1;
@@ -124,7 +124,7 @@ s32 func_020f68b4(O *o, Msg *m)
                 if (o->f86 >= q->c) {
                     k = func_0201ead8();
                     if (func_020ca450() & 2) {
-                        if (func_020ca3f8(&pr[1], &pr[0]) != 0) k = q->d;
+                        if (Touch_GetPos(&pr[1], &pr[0]) != 0) k = q->d;
                     }
                     if (k & q->d) r = 2;
                 }
@@ -137,7 +137,7 @@ s32 func_020f68b4(O *o, Msg *m)
         o->f80_3 = 1;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

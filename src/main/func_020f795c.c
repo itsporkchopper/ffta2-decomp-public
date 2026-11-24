@@ -60,7 +60,7 @@ extern u32 func_020f76e4(void *);
 extern u32 func_020e6448(void);
 extern u32 func_020e5540(u32);
 extern void func_020e5560(u32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u32 func_020e6010(void *);
 extern void func_020e5354(void);
 extern s32 func_020e649c(void);
@@ -329,12 +329,12 @@ s32 func_020f795c(Sx *self)
         *(u32 *)((u8 *)self + 0xc8) = func_020f67f8(*(u32 *)((u8 *)self + 0xc8));
         if (*(u32 *)((u8 *)self + 0xc8) != 0) break;
         if (self->b7f == 5) {
-            func_02009594(&l.w, 0, 0x34);
+            MI_CpuFill8(&l.w, 0, 0x34);
             l.w.f28 = (u32)self;
             l.w.h24 = 0xafee;
             if (self->b0 >= 2) l.w.h24 = 0xafef;
             l.w.h2c = 3;
-            func_02009594(&l.w, 0, 0x24);
+            MI_CpuFill8(&l.w, 0, 0x24);
             {
             u32 fl;
             l.w.f0 = 1;

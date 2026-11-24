@@ -7,9 +7,9 @@ typedef struct {
 } G;
 
 extern G *data_02128fac;
-extern void func_02009594(u32 a, u32 b, u32 c);
+extern void MI_CpuFill8(u32 a, u32 b, u32 c);
 
 void func_02041770(void)
 {
-    func_02009594(data_02128fac->f10, 0, data_02128fac->f14 << 2);
+    MI_CpuFill8(data_02128fac->f10, 0, data_02128fac->f14 << 2);
 }

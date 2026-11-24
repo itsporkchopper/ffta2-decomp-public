@@ -33,7 +33,7 @@ typedef struct {
     u32 w620;
 } Self;
 
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020a0670(s32);
 extern void func_020a0798(s32);
 extern u32 func_020b4e18(u32, s32);
@@ -49,7 +49,7 @@ s32 func_ov011_0213f408(Self *self) {
     Req s;
     u32 id = 0xcb77;
     s32 n;
-    func_02009594(buf, 0, 0x10);
+    MI_CpuFill8(buf, 0, 0x10);
     func_020a0670(1);
     func_020a0798(4);
     self->b60c = 0x18;
@@ -109,7 +109,7 @@ s32 func_ov011_0213f408(Self *self) {
         break;
     }
     func_02084e74(id, buf);
-    func_02009594(&s, 0, 0x24);
+    MI_CpuFill8(&s, 0, 0x24);
     s.w1c = 1;
     s.w4 = 0;
     s.h10 = 0x7fff;

@@ -12,9 +12,9 @@ typedef struct {
 
 extern const char data_0211e468[];
 extern const s32 data_0211e448[];
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0201d65c(void);
-extern void func_02006be8(char *buf, const char *fmt, s32 a, s32 b);
+extern void OS_SPrintf(char *buf, const char *fmt, s32 a, s32 b);
 extern s32 func_02049018(char *name, u32 *sz, CB *c);
 extern s32 func_020427b8(u32 sz);
 extern void func_0201ff60(s32 a, s32 b, u32 c);
@@ -32,11 +32,11 @@ s32 func_020ee3ac(S *s, CB *c)
     s32 i;
     s32 x;
 
-    func_02009594(s, 0, 0x6ec);
+    MI_CpuFill8(s, 0, 0x6ec);
     i = 0;
     goto cond;
 body:
-    func_02006be8(buf, data_0211e468, func_0201d65c(), data_0211e448[i]);
+    OS_SPrintf(buf, data_0211e468, func_0201d65c(), data_0211e448[i]);
     h[i] = func_02049018(buf, &v, c);
     x = func_020427b8(v);
     func_0201ff60(h[i], x, v);

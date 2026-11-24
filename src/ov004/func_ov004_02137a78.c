@@ -1,11 +1,11 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern int func_020e8b6c(void);
 extern void func_ov004_02137980(int, int);
 
-#define SLOT(i) (*(s32 *)(data_ov004_0213e0c8.p + (i) * 4 + 0x68))
+#define SLOT(i) (*(s32 *)(gAuction.p + (i) * 4 + 0x68))
 
 typedef struct { u8 pad[10]; u16 f[5]; } S;
 #define INC(n) S_->f[n] += 1; if (S_->f[n] > 0x3e7) S_->f[n] = 0x3e7

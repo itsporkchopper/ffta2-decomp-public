@@ -28,7 +28,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 
 extern void func_02084e74(u16 a, U *u);
 extern u8 *func_020e89a0(void);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_02054da8(T *t, U *u);
 extern s32 func_02053d0c(u32 h);
 extern void func_02053e70(u32 h, s32 a, s32 b);
@@ -57,7 +57,7 @@ s32 func_ov004_0213c99c(C *self, s32 id, s32 unused)
 
     g = (G *)func_020e89a0();
     func_02084e74((u16)id, &u);
-    func_02009594(&t, 0, 0x24);
+    MI_CpuFill8(&t, 0, 0x24);
     t.c = 0;
     t.f3 = 1;
     t.f0 = 0;

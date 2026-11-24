@@ -7,12 +7,12 @@ typedef struct {
     u8 pad[5];
 } S;
 
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020e007c(s32, u32, void *);
 
 s32 func_ov011_0213ff04(u32 a) {
     S s;
-    func_02009594(&s, 0, 8);
+    MI_CpuFill8(&s, 0, 8);
     s.b2 = 2;
     return func_020e007c(0, a, &s);
 }

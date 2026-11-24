@@ -15,9 +15,9 @@ extern void func_02059264(void *o, s32 v);
 extern void func_02059694(void *o, s32 v);
 extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, void *t);
 extern s32 func_02042924(s32 x, s32 y, void *t);
-extern void func_02002d30(V *a, V *b, V *out);
-extern void func_020030c8(s32 t, V *dir, V *base, V *out);
-extern s32 func_02002b60(s32 a, s32 b);
+extern void VEC_Subtract(V *a, V *b, V *out);
+extern void VEC_MultAdd(s32 t, V *dir, V *base, V *out);
+extern s32 FX_Div(s32 a, s32 b);
 extern void func_0205e984(void *o, u32 v);
 extern void func_0205e974(void *o, u32 v);
 extern BOOL func_0205a4c4(void *o);
@@ -77,11 +77,11 @@ void func_0205a7ac(Ctx *c)
     dst.z = ry << 12;
     cur.y = 0;
     dst.y = 0;
-    func_02002d30(&dst, &cur, &dir);
+    VEC_Subtract(&dst, &cur, &dir);
     r8 = 0;
     goto lc;
 lb:
-    func_020030c8(r8, &dir, &cur, &pos);
+    VEC_MultAdd(r8, &dir, &cur, &pos);
     s->obj->x = pos.x >> 12;
     s->obj->y = pos.z >> 12;
     r6 = func_02042924(s->obj->x, s->obj->y, (void *)t);
@@ -116,7 +116,7 @@ l1:
             s->obj->z = z;
             r7 += 0xfae;
             r8 -= r7;
-            v = func_02002b60(r8 - (r6 << 12), r9);
+            v = FX_Div(r8 - (r6 << 12), r9);
             v = (s32)(((s64)v * 0x1f000 + 0x800) >> 12);
             if (v < 0) v = 0;
             r4 = v >> 12;

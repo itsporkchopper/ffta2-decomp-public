@@ -55,11 +55,11 @@ typedef struct {
 } Ent;
 
 extern Obj *func_ov011_021345dc(Self *);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020b6140(Obj *, s32);
 extern void func_020b9d28(void *, Obj *, s32);
 extern s32 func_020b4e18(Obj *, s32);
-extern void func_02009650(s32, void *, s32);
+extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020b51d4(Obj *);
 extern Ent *func_020cb494(s32);
 extern s32 func_020b59a8(s32, s32, s32);
@@ -95,14 +95,14 @@ s32 func_ov011_0213bd20(Self *self) {
     it = self->p218;
     obj = func_ov011_021345dc(self);
     cnt = 0;
-    func_02009594(it, 0, self->h1fe << 4);
+    MI_CpuFill8(it, 0, self->h1fe << 4);
     if (func_020b6140(obj, 0x8a) != 0) {
         func_020b9d28((u8 *)buf, obj, cnt);
         a = (u8)func_020b4e18(obj, 5);
         b = (u8)func_020b4e18(obj, 4);
         c = (u8)func_020b4e18(obj, 6);
         p10 = (u16)func_020b4e18(obj, 0x29);
-        func_02009650(func_020b4e18(obj, 0x25), name, 10);
+        MI_CpuCopy8(func_020b4e18(obj, 0x25), name, 10);
         p14 = func_020b51d4(obj);
         i = 0;
         goto cond;

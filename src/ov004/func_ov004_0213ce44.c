@@ -18,7 +18,7 @@ typedef struct {
 
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 
-extern u8 data_ov004_0213e0c8[];
+extern u8 gAuction[];
 extern s8 data_021318a6;
 extern s32 func_020e8900(s32);
 extern s32 func_020e8b6c(void);
@@ -26,7 +26,7 @@ extern s32 func_ov004_02137c34(void);
 
 void func_ov004_0213ce44(C *a)
 {
-    s32 cnt = (*(u8 **)(*(u8 **)(data_ov004_0213e0c8 + 8) + 0x964))[0x14];
+    s32 cnt = (*(u8 **)(*(u8 **)(gAuction + 8) + 0x964))[0x14];
     s32 want;
     s32 i;
     if (cnt == 0) return;
@@ -35,7 +35,7 @@ void func_ov004_0213ce44(C *a)
     goto c;
 b:
     {
-        Ent *p = (Ent *)(*(u8 **)(data_ov004_0213e0c8 + 8) + 0x114 + i * 0x118);
+        Ent *p = (Ent *)(*(u8 **)(gAuction + 8) + 0x114 + i * 0x118);
         if (p->b13 == want) {
             s32 j;
             s32 zero;

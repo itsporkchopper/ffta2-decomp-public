@@ -25,7 +25,7 @@ extern Q *func_020b4e18(s32 o, s32 k);
 extern s32 func_0205d828(void *a, s32 b);
 extern s32 func_020b5424(s32 o, s32 k);
 extern void func_020709c0(void *pg, s32 o, s32 b, s32 c, s32 d, u16 e);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_02070acc(void *buf, void *p);
 s32 func_02072ffc(u8 *pg, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, s32 buf, s32 cnt)
 {
@@ -72,12 +72,12 @@ s32 func_02072ffc(u8 *pg, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 
     q->f9 = coords[2];
     func_020709c0(pg, obj, p9, 0, 0, k);
     sz = (s32)((u32)cnt * 0x2cu);
-    func_02009594((void *)buf, 0, sz);
+    MI_CpuFill8((void *)buf, 0, sz);
     t25 = coords[1];
     t24 = coords[0];
     t26 = coords[2];
     t27 = coords[3];
-    func_02009594(&m, 0, 0x1c);
+    MI_CpuFill8(&m, 0, 0x1c);
     m.f0 = pg;
     m.f4 = (void *)obj;
     m.f8 = (void *)obj2;
@@ -130,12 +130,12 @@ c3: if (i < n) goto b3;
     q->f8 = s18;
     q->f9 = s14;
     func_020709c0(pg, obj, p9, 0, 0, k);
-    func_02009594((void *)buf, 0, sz);
+    MI_CpuFill8((void *)buf, 0, sz);
     u24 = coords[0];
     u25 = coords[1];
     u26 = coords[2];
     u27 = coords[3];
-    func_02009594(&m2, 0, 0x1c);
+    MI_CpuFill8(&m2, 0, 0x1c);
     m2.f0 = pg;
     m2.f4 = (void *)obj;
     m2.f8 = (void *)obj2;

@@ -3,12 +3,12 @@ typedef struct { u32 *f0; u8 pad4[4]; volatile s32 f8; volatile s32 fc; u32 f10;
 extern G data_02120b20;
 extern u32 data_02120ac0[];
 extern u8 data_02121140[];
-extern void func_02009458(u32, u32 *, u32);
-extern void func_02007b7c(u32 *, u32);
-extern void func_02009650(u32, u32, u32);
+extern void MIi_CpuClearFast(u32, u32 *, u32);
+extern void DC_FlushRange(u32 *, u32);
+extern void MI_CpuCopy8(u32, u32, u32);
 extern void func_02007034(u32 *, void *, u32, u8 *, u32, u32);
-extern void func_0200738c(u32 *);
-extern void func_0200ac2c(u32, void *);
+extern void OS_WakeupThreadDirect(u32 *);
+extern void PXI_SetFifoRecvCallback(u32, void *);
 extern void func_0201048c(void);
 extern void func_02010458(u32, u32, u32);
 extern void func_0200f54c(u32);
@@ -22,13 +22,13 @@ void func_0200f414(void) {
     g->fc = 0;
     g->f18 = 0;
     g->f0 = data_02120ac0;
-    func_02009458(0, data_02120ac0, 0x60);
-    func_02007b7c(data_02120ac0, 0x60);
+    MIi_CpuClearFast(0, data_02120ac0, 0x60);
+    DC_FlushRange(data_02120ac0, 0x60);
     g->f118 = -1;
     g->f11c = -1;
     if (!isNormal()) {
         p = 0x027ffe00;
-        func_02009650(p, p - 0x380, 0x160);
+        MI_CpuCopy8(p, p - 0x380, 0x160);
     }
     g->f108 = 4;
     g->f14 = 0;
@@ -36,8 +36,8 @@ void func_0200f414(void) {
     g->f110 = 0;
     g->f10c = 0;
     func_02007034(g->o44, func_0201048c, 0, data_02121140, 0x400, g->f108);
-    func_0200738c(g->o44);
-    func_0200ac2c(0xb, func_02010458);
+    OS_WakeupThreadDirect(g->o44);
+    PXI_SetFifoRecvCallback(0xb, func_02010458);
     if (!isNormal()) {
         func_0200f54c(1);
     }

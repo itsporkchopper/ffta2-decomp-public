@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern u32 func_ov013_02136980(void);
-extern void func_ov013_02134a04(s32 a);
-extern void func_ov013_02134a14(s32 a);
+extern void WH_ChangeSysState(s32 a);
+extern void WH_SetError(s32 a);
 extern u32 func_ov013_021358a0(void *f, u32 a);
 extern void func_ov013_021357ec(void);
 
@@ -10,13 +10,13 @@ u16 func_ov013_02135758(u16 a)
 {
     u32 m = func_ov013_02136980();
     if (m == 0x8000) {
-        func_ov013_02134a14(3);
-        func_ov013_02134a04(9);
+        WH_SetError(3);
+        WH_ChangeSysState(9);
         return 3;
     }
     if (m == 0) {
-        func_ov013_02134a14(0x16);
-        func_ov013_02134a04(9);
+        WH_SetError(0x16);
+        WH_ChangeSysState(9);
         return 0x18;
     }
     goto cond;

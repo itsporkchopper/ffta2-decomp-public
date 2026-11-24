@@ -17,7 +17,7 @@ typedef struct {
 extern u8 *func_020bca7c(void);
 extern D *func_020bcb88(void);
 extern void func_020f5b60(void *, void *);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 void func_020bcae0(S *s) {
     u8 *base = func_020bca7c();
     D *d;
@@ -36,6 +36,6 @@ void func_020bcae0(S *s) {
         d->f12 = 0;
         func_020f5b60(base + 0x13a0, s);
     } else {
-        func_02009594(base + 0x138c, 0, 0x14);
+        MI_CpuFill8(base + 0x138c, 0, 0x14);
     }
 }

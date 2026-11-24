@@ -9,7 +9,7 @@ typedef struct {
     s32 a : 1; s32 b : 1; s32 c : 1; s32 d : 1;
 } Out;
 extern void func_02034d14(Out *);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern void *func_02030214(u32, u32);
 extern s32 func_02036aac(s32, s32, s32);
 u8 *func_02034e48(Out *o, u8 *in) {
@@ -24,14 +24,14 @@ u8 *func_02034e48(Out *o, u8 *in) {
     o->a = f & 1;
     o->b = f >> 1;
     o->c = f >> 2;
-    func_02009650(p + 2, &o->h10, 2);
-    func_02009650(p + 4, &o->h12, 2);
-    func_02009650(p + 6, &o->h14, 2);
-    func_02009650(p + 8, &o->h16, 2);
-    func_02009650(p + 10, &o->h18, 2);
-    func_02009650(p + 12, &o->h1a, 2);
-    func_02009650(p + 14, &o->h1c, 2);
-    func_02009650(p + 16, &o->h1e, 2);
+    MI_CpuCopy8(p + 2, &o->h10, 2);
+    MI_CpuCopy8(p + 4, &o->h12, 2);
+    MI_CpuCopy8(p + 6, &o->h14, 2);
+    MI_CpuCopy8(p + 8, &o->h16, 2);
+    MI_CpuCopy8(p + 10, &o->h18, 2);
+    MI_CpuCopy8(p + 12, &o->h1a, 2);
+    MI_CpuCopy8(p + 14, &o->h1c, 2);
+    MI_CpuCopy8(p + 16, &o->h1e, 2);
     p += 18;
     if (o->h14 != 0) {
         n = o->h14 << 4;
@@ -39,7 +39,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
             o->f20 = (u32)p;
         } else {
             o->f20 = (u32)func_02030214(n, 0);
-            func_02009650(p, (void *)o->f20, n);
+            MI_CpuCopy8(p, (void *)o->f20, n);
         }
         p += n;
         n = 0;
@@ -54,7 +54,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
             p += n;
         } else {
             o->f24 = (u32)func_02030214(n, 0);
-            func_02009650(p, (void *)o->f24, n);
+            MI_CpuCopy8(p, (void *)o->f24, n);
             p += n;
         }
     }
@@ -65,7 +65,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
             p += n;
         } else {
             o->f28 = (u32)func_02030214(n, 0);
-            func_02009650(p, (void *)o->f28, n);
+            MI_CpuCopy8(p, (void *)o->f28, n);
             p += n;
         }
     }
@@ -76,13 +76,13 @@ u8 *func_02034e48(Out *o, u8 *in) {
             p += n;
         } else {
             o->f2c = (u32)func_02030214(n, 0);
-            func_02009650(p, (void *)o->f2c, n);
+            MI_CpuCopy8(p, (void *)o->f2c, n);
             p += n;
         }
     }
     if (o->h1e != 0) {
         n = o->h1e * 0x14;
-        func_02009650(p, &o->p1[0], n);
+        MI_CpuCopy8(p, &o->p1[0], n);
         p += n;
     }
     if (o->a) {
@@ -95,10 +95,10 @@ u8 *func_02034e48(Out *o, u8 *in) {
             p += n;
         } else {
             o->f170 = (u32)func_02030214(n, 0);
-            func_02009650(p, (void *)o->f170, n);
+            MI_CpuCopy8(p, (void *)o->f170, n);
             p += n;
             o->f174 = (u32)func_02030214(n, 0);
-            func_02009650(p, (void *)o->f174, n);
+            MI_CpuCopy8(p, (void *)o->f174, n);
             p += n;
         }
     }
@@ -107,7 +107,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
         o->f188 = (u32)p;
     } else {
         o->f188 = (u32)func_02030214(n, 0);
-        func_02009650(p, (void *)o->f188, n);
+        MI_CpuCopy8(p, (void *)o->f188, n);
     }
     p += n;
     n = o->h1c;
@@ -116,7 +116,7 @@ u8 *func_02034e48(Out *o, u8 *in) {
             o->f180 = (u32)p;
         } else {
             o->f180 = (u32)func_02030214(n, 0);
-            func_02009650(p, (void *)o->f180, n);
+            MI_CpuCopy8(p, (void *)o->f180, n);
         }
         p += n;
         o->f184 = (u32)func_02030214(o->h1c << 2, 0);

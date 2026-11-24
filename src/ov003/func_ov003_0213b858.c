@@ -8,7 +8,7 @@ typedef struct { s16 x; s16 y; } Pt;
 typedef struct { u8 pad0; u8 first; u8 last; u8 pad3[5]; } A8;
 typedef struct { u8 pad[3]; u8 link; u8 pad2[20]; } B18;
 typedef struct { void *p0; void *p1; void *p2; void (*fn)(s32); } Ctx;
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern s8 data_ov003_0213ee2c[];
 extern s32 func_020d0c50(s32 x);
 extern void func_020d0c78(s32 a, s32 b);
@@ -25,7 +25,7 @@ extern void func_ov003_0213e018(void);
 extern void func_ov003_0213b58c(Ctx *c);
 extern void func_ov003_02137208(void);
 
-#define G data_ov003_0213f0a0
+#define G gWorldMap
 #define W(o) (*(s32 *)(G + (o)))
 
 BOOL func_ov003_0213b858(Ctx *ctx) {

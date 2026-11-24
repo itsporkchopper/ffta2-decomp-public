@@ -5,8 +5,8 @@ typedef struct { u32 w; u16 h; u16 pad; } Out;
 typedef struct { u8 p[0x1b8]; s32 f1b8; } G;
 extern G data_02130510;
 extern u32 func_02086658(u32 a, u32 b);
-extern s32 func_020a6348(u32 v);
-extern s32 func_020a6420(u32 v);
+extern s32 ObjShapeSize_GetWidth(u32 v);
+extern s32 ObjShapeSize_GetHeight(u32 v);
 extern void func_020a64fc(Out *o);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -29,8 +29,8 @@ void func_020a66a4(Grp *g, s32 x, s32 y, s32 fl)
 body:
     e = &g->tab[i];
     v6 = func_02086658(e->fb, e->fc);
-    r7 = func_020a6348(v6);
-    w = func_020a6420(v6);
+    r7 = ObjShapeSize_GetWidth(v6);
+    w = ObjShapeSize_GetHeight(v6);
     gg = data_02130510.f1b8;
     nw = -w;
     a = e->y * gg;

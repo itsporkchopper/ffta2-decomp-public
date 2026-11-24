@@ -10,7 +10,7 @@ extern s32 func_0204a984(s32 c);
 extern u8 *func_0204a9a0(u8 *p);
 extern u32 func_0204ab30(u8 *s);
 extern s32 func_0204af24(u8 *out, St *st);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0204cdf4(O *o, u32 cnt, u8 *buf, s32 flag);
 
 static inline void gx3(vu32 *P, s16 a, s16 b, u32 c){ P[0x30/4]=a; P[0x30/4]=b; P[0x30/4]=c; }
@@ -42,7 +42,7 @@ body:
     if (func_0204a954(o->s[i]) != 0) {
         switch (func_0204a984(o->s[i]) - 10) {
         case 0:
-            func_02009594(&st, 0, 0x18);
+            MI_CpuFill8(&st, 0, 0x18);
             st.w0 = 8;
             st.w8 = func_0204a9a0(o->s + i);
             r = func_0204af24(buf + pos, &st) - 1;

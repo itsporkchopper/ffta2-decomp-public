@@ -21,7 +21,7 @@ typedef struct {
 extern G data_02132410;
 
 typedef struct { u32 a; u32 b; u32 c; u16 d; u16 e; } Msg;
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e6338(s32 a, Msg *m);
 extern void func_0210a9b0(void);
 
@@ -29,7 +29,7 @@ void func_0210a9e0(u16 a, u16 b)
 {
     Msg m;
     G *g;
-    func_02009594(&m, 0, 0x10);
+    MI_CpuFill8(&m, 0, 0x10);
     g = &data_02132410;
     m.a = 1;
     m.b = g->f28;

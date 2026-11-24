@@ -12,7 +12,7 @@ extern void func_020fa7c8(u8);
 extern u32 func_02022f10(void);
 extern u32 func_020242f0(u32, u32);
 extern void func_020496cc(u32, D *);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020fafb8(void);
 extern u32 func_0206deac(u32);
 extern void func_020250a8(void *, u32);
@@ -32,7 +32,7 @@ void func_020fb060(A *a, u32 b, u32 c, D *d)
     func_020fa7c8(func_020fad98(a->f4)->c);
     r4 = func_020242f0(func_02022f10(), 1);
     func_020496cc(r4, d);
-    func_02009594(&t, 0, 0x30);
+    MI_CpuFill8(&t, 0, 0x30);
     t.f0 = loc;
     t.f4 = &loc;
     t.f8 = 1;

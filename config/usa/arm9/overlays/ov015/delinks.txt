@@ -16,7 +16,7 @@ src/ov015/func_ov015_0213350c.c:
     complete
     .text       start:0x0213350c end:0x02133544
 
-src/ov015/func_ov015_0213300c.c:
+src/ov015/StaffRoll_StateStep.c:
     complete
     .text       start:0x0213300c end:0x02133164
 

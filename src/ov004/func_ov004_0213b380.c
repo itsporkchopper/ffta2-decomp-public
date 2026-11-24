@@ -30,7 +30,7 @@ typedef struct {
     u8 f80[1];
 } Obj;
 
-extern Glob data_ov004_0213e0c8;
+extern Glob gAuction;
 extern Rec *func_020b1084(void *, void *, s32, void *);
 extern void func_020b278c(Obj *, s32, s32, s32, s32);
 extern Item *func_020b1888(void *, s32);
@@ -46,7 +46,7 @@ extern s32 func_0201eae8(void);
 extern s32 func_0201eac8(void);
 extern s32 func_020ca450(void);
 extern void func_020b472c(void *, s32, s32, s32, s32);
-extern s32 func_020b27f8(Obj *, s32);
+extern s32 Stub_ReturnZero(Obj *, s32);
 
 s32 func_ov004_0213b380(Obj *o, s32 *msg)
 {
@@ -66,7 +66,7 @@ hi:
 L1: {
         Rec *r;
         Item *it;
-        void *f2c = data_ov004_0213e0c8.ctx->f2c;
+        void *f2c = gAuction.ctx->f2c;
 
         if (o == 0) {
             r = 0;
@@ -94,7 +94,7 @@ L4:
 L12: {
         u8 *p;
         s32 a, b, cc;
-        *(u8 *)((u8 *)data_ov004_0213e0c8.ctx + 0xd63) = 0;
+        *(u8 *)((u8 *)gAuction.ctx + 0xd63) = 0;
         p = o->f7c;
         a = func_0201ead8();
         b = func_0201eae8();
@@ -108,12 +108,12 @@ L13:
     case 0x8001:
         break;
     case 0x8002:
-        *(u8 *)((u8 *)data_ov004_0213e0c8.ctx + 0xd63) = 1;
+        *(u8 *)((u8 *)gAuction.ctx + 0xd63) = 1;
         break;
     }
     goto Lend;
 Ldef:
-    return func_020b27f8(o, 0);
+    return Stub_ReturnZero(o, 0);
 Lend:
     return 0;
 }

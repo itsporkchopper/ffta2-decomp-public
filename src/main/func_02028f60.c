@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 *func_02028eac(s32 idx, u8 mode, s32 size);
-extern void func_02009650(void *src, void *dst, s32 n);
+extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void func_020285f4(void *a, void *b);
 extern void func_02029408(void *a, void *b);
 
@@ -20,7 +20,7 @@ u8 *func_02028f60(u8 *src, s32 size)
     old = g->tab[id & 0xff];
     p = func_02028eac(id & 0xff, src[2], size);
     if (p == 0) return 0;
-    func_02009650(src + 4, p, size);
+    MI_CpuCopy8(src + 4, p, size);
     func_020285f4(p, p + data_027e1368);
     e = src + 4;
     if (old != 0) func_02029408(old, p);

@@ -9,20 +9,20 @@ typedef struct {
 } T;
 
 extern T data_021209d0;
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern s32 func_0200ac9c(u32, u32, u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern s32 PXI_SendWordByFifo(u32, u32, u32);
 
 static inline BOOL ok(void)
 {
-    return func_0200ac9c(6, 0x3000000, 0) >= 0;
+    return PXI_SendWordByFifo(6, 0x3000000, 0) >= 0;
 }
 
 void func_0200dbfc(void)
 {
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
     if (!ok()) {
-        func_02008b40(s);
+        OS_RestoreInterrupts(s);
         data_021209d0.f38 |= 1;
         if (data_021209d0.cb == 0) {
             return;
@@ -32,5 +32,5 @@ void func_0200dbfc(void)
     }
     data_021209d0.f3a |= 1;
     data_021209d0.f38 &= ~1;
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
 }

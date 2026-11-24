@@ -54,7 +54,7 @@ typedef struct {
 } R;
 
 extern void func_020e52fc(O *o);
-extern void func_02009650(void *src, void *dst, s32 n);
+extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 func_020e501c(R *r, s32 v, O *o);
 extern void func_020e6130(O *o, u32 a, u32 b);
 extern void func_020e61d0(O *o, u16 v);
@@ -80,7 +80,7 @@ s32 func_020e2ae4(O *o, M *m)
         func_020e52fc(o);
         o->fac = 0;
         o->fb4 = 0xffff;
-        func_02009650(d, o->fc4, 0x18);
+        MI_CpuCopy8(d, o->fc4, 0x18);
         o->fdc = -1;
         o->f80 = 0x83;
         o->f7c = d->f2c;
@@ -89,7 +89,7 @@ s32 func_020e2ae4(O *o, M *m)
         o->fba = 0;
         o->fa8_6 = 1;
         if (o->fcc != 0) {
-            func_02009650(d->f28, o->fbc, 8);
+            MI_CpuCopy8(d->f28, o->fbc, 8);
             r.a = 5;
             r.b = 0xff;
             r.p = o->fbc;

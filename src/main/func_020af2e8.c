@@ -9,7 +9,7 @@ extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern u32 func_020a5524(u32, u32 *, u32 *, u32);
 extern s32 func_020a5778(u32 *, u8 *, u32, u32);
 extern u32 func_020a5b6c(u32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_020a57e0(E *, u32 *, u32, u32);
 extern void func_020a5c04(u32);
 #pragma opt_strength_reduction off
@@ -49,7 +49,7 @@ s32 func_020af2e8(void)
             if (e->f2e4 != 0) {
                 if (func_020a5778(&e->f2e4, e->f280, 0, e->f2ec) != 0) {
                     t = func_020a5b6c(e->f2e0);
-                    func_02009650(e->f280, e->f2a0, 0x20);
+                    MI_CpuCopy8(e->f280, e->f2a0, 0x20);
                     e->f2f0 = 0;
                     func_020a57e0(e, &e->f2ec, 0, 1);
                     if (t != 0) {

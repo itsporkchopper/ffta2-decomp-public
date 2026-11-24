@@ -9,7 +9,7 @@ extern void func_020489bc(u32 a, u32 b, u32 c, u32 d);
 extern void func_020489dc(u32 a, u32 b, u32 c, u32 d);
 extern void func_020489fc(u32 a, u32 b, u32 c, u32 d);
 extern void func_02048a1c(u32 a, u32 b, u32 c, u32 d);
-extern void func_02009650(u32 a, u32 b, u32 c);
+extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
 
 typedef struct {
     u8 pad[0xd8];
@@ -70,7 +70,7 @@ void func_0205def4(O *o, u32 x)
             func_0205ba54(o);
             break;
         default:
-            func_02009650(b, a, e);
+            MI_CpuCopy8(b, a, e);
             func_0205ba54(o);
             o->da |= 0x200;
             break;

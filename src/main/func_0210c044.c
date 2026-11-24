@@ -35,7 +35,7 @@ typedef struct {
 extern const L data_0211b8b8;
 extern u32 func_0210b070(u32 a, u16 *buf, u32 max);
 extern void func_0210aca0(void *p, u32 n);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 void func_0210c044(Out *o0, s32 unused, u16 *buf, u8 *buf2, P *p0)
 {
@@ -80,7 +80,7 @@ b1:
     e->fc = buf2 + off;
     if (n != 0) {
         func_0210aca0(e->f8, (u8)n);
-        func_02009594(e->fc, 0, n);
+        MI_CpuFill8(e->fc, 0, n);
         off += n;
     }
     out->h0++;

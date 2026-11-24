@@ -32,7 +32,7 @@ typedef struct {
 typedef struct { u8 pad[0x10]; u16 h10; } D;
 
 extern u8 *func_020427d8(u32 n);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern Q *func_020b4e18(u32 a, u32 k);
 extern u32 func_0207a444(O *a, G *g, L *l, u32 p5, u8 p6, u8 p7, u16 z1, u32 p8, void *buf, u32 f, u32 z2, u32 z3, u32 sz, u32 z4);
 extern s32 func_02048e08(u32 id);
@@ -42,7 +42,7 @@ extern P *func_0207b980(O *a);
 extern P *func_0207b990(O *a, P *p);
 extern P *func_0207b998(P *p);
 extern P *func_0207b9a0(P *p, P *q);
-extern void func_020110d0(void *a, u32 b, u32 c, void *cb, u32 d);
+extern void MATH_QSort(void *a, u32 b, u32 c, void *cb, u32 d);
 extern void func_020766b0(P *p);
 extern void func_0207af50(O *a, G *g, u8 p6, u8 p7, s32 p8, void *buf);
 extern void func_0207aac0(G *g, O *a, void *buf);
@@ -81,8 +81,8 @@ b1:
 c1:
     if (i < n) goto b1;
 x1:
-    func_02009594(buf, 0, 0x3d8);
-    func_02009594(a, 0, 0x20);
+    MI_CpuFill8(buf, 0, 0x3d8);
+    MI_CpuFill8(a, 0, 0x20);
     q = func_020b4e18(p5, 1);
     a->h1c = l->fc;
     i = r4 = 0;
@@ -133,7 +133,7 @@ c3:
         x = func_0207b998(s30);
         goto c5;
 b5:
-        func_020110d0((u8 *)x + 0x98, x->cnt - 1, 0x38, func_0207ba38, 0);
+        MATH_QSort((u8 *)x + 0x98, x->cnt - 1, 0x38, func_0207ba38, 0);
         x = func_0207b9a0(s30, x);
 c5:
         if (x != 0) goto b5;

@@ -88,7 +88,7 @@ typedef struct {
 typedef struct { u8 pad[0x10]; Obj *img; } H;
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } CB;
 
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern const char data_ov003_0213f034[];
 extern const char data_ov003_0213f048[];
 extern const s32 data_ov003_0213edb8[];
@@ -96,7 +96,7 @@ extern const char data_ov003_0213f064[];
 extern const char data_ov003_0213f07c[];
 extern const s32 data_ov003_0213ec60[];
 
-extern void func_02013f5c(void *buf, const char *fmt, ...);
+extern void sprintf(void *buf, const char *fmt, ...);
 extern void func_ov003_02134a30(void);
 extern s32 func_0201fe38(const char *name);
 extern s32 func_0201fea0(s32 h);
@@ -120,7 +120,7 @@ extern s32 func_020a3ef4(void);
 extern s32 func_020d3a5c(void);
 extern s32 func_020b28f0(s32 a);
 
-#define GP(t, off) (*(t *)(data_ov003_0213f0a0 + (off)))
+#define GP(t, off) (*(t *)(gWorldMap + (off)))
 
 static inline void *alloc(s32 sz)
 {
@@ -163,14 +163,14 @@ void func_ov003_02138fec(CB *cb)
     Ent *e;
     s32 n;
 
-    func_02013f5c(buf, data_ov003_0213f034, GP(s16, 0x100));
+    sprintf(buf, data_ov003_0213f034, GP(s16, 0x100));
     func_ov003_02134a30();
     h1 = func_0201fe38((char *)buf);
     v = func_0201fea0(h1);
     img = alloc(v);
     func_0201ff60(h1, img, v);
 
-    func_02013f5c(buf, data_ov003_0213f048, GP(s16, 0x100), data_ov003_0213edb8[GP(s16, 0x100)]);
+    sprintf(buf, data_ov003_0213f048, GP(s16, 0x100), data_ov003_0213edb8[GP(s16, 0x100)]);
     h2 = func_0201fe38((char *)buf);
     v = func_0201fea0(h2);
     GP(void *, 0xdc) = alloc(v);
@@ -281,7 +281,7 @@ node_nine:
             }
 node_create:
             o = func_ov003_02137158();
-            ((Obj **)(data_ov003_0213f0a0 + 0x1c4))[k] = o;
+            ((Obj **)(gWorldMap + 0x1c4))[k] = o;
             o->f44 = 0x1000;
             o->s2 = 1;
             o->f4 = (pts + idx - start)->x << 12;

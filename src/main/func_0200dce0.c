@@ -7,8 +7,8 @@ typedef struct {
     s16 yDotSize;
 } TPCalibrateParam;
 
-extern u32 func_02008b2c(void);
-extern u32 func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern u32 OS_RestoreInterrupts(u32);
 
 static inline void CP_SetDiv32_32(u32 numer, u32 denom)
 {
@@ -44,7 +44,7 @@ BOOL func_0200dce0(TPCalibrateParam *calibrate, u16 raw_x1, u16 raw_y1, u16 dx1,
         return TRUE;
     }
 
-    enabled = func_02008b2c();
+    enabled = OS_DisableInterrupts();
 
     rx_width = raw_x1 - raw_x2;
     dx_width = dx1 - dx2;
@@ -57,21 +57,21 @@ BOOL func_0200dce0(TPCalibrateParam *calibrate, u16 raw_x1, u16 raw_y1, u16 dx1,
     CP_SetDiv32_32((u32)ry_width << 8, (u32)dy_width);
 
     if (tmp32 >= 0x8000 || tmp32 < -0x8000) {
-        func_02008b40(enabled);
+        OS_RestoreInterrupts(enabled);
         return TRUE;
     }
     calibrate->xDotSize = (s16)tmp32;
     tmp32 = ((s32)(raw_x1 + raw_x2) << 8) - calibrate->xDotSize * (dx1 + dx2);
     tmp32 = (s16)((tmp32 << 2) >> 9);
     if (tmp32 >= 0x8000 || tmp32 < -0x8000) {
-        func_02008b40(enabled);
+        OS_RestoreInterrupts(enabled);
         return TRUE;
     }
     calibrate->x0 = (s16)tmp32;
 
     CP_WaitDiv();
     tmp32 = CP_GetDivResult32();
-    func_02008b40(enabled);
+    OS_RestoreInterrupts(enabled);
 
     if (tmp32 >= 0x8000 || tmp32 < -0x8000) {
         return TRUE;

@@ -13,7 +13,7 @@ extern s32 func_020d3a5c(void);
 extern void func_020835a4(s32 a, s32 b, void *c, s32 d);
 extern s32 func_02086dfc(s32 a);
 extern void func_02102a88(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-extern void func_02004b68(u32 a, s32 b, s32 c, s32 d, s32 e);
+extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
 void func_02103f00(void)
 {
     s32 m = func_020978fc();
@@ -67,5 +67,5 @@ void func_02103f00(void)
         func_02102a88(-1, data_02132280.f0c + (b33 / 2 + 5) * 8, v, ((u8 *)&t)[(m - 1) / 2], 0, 1, -1, 1);
     }
     data_02132208.b33++;
-    func_02004b68(0x4001050, 0, 0x1f, 6, 8);
+    G2x_SetBlendAlpha_(0x4001050, 0, 0x1f, 6, 8);
 }

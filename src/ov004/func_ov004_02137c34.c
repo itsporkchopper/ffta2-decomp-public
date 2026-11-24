@@ -8,7 +8,7 @@ typedef struct {
 } E;
 typedef struct { u8 pad[0x114]; E ents[6]; } D;
 typedef struct { u32 a; u32 b; D *d; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
@@ -19,7 +19,7 @@ int func_ov004_02137c34(void)
     i = 0;
     goto cond;
 body:
-    d = data_ov004_0213e0c8.d;
+    d = gAuction.d;
     {
         E *e = &d->ents[i];
         if (e->active != 0) {

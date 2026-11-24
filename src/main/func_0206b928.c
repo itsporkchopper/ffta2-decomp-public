@@ -2,8 +2,8 @@
 typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0xc000 + 0x90c - 0x9db8]; Vt *vt; u8 pad3[0x30]; s32 *f940; } G;
 extern G *func_020672ec(void);
-extern void func_02009594(void *, s32, s32);
-extern void func_02009650(void *, void *, s32);
+extern void MI_CpuFill8(void *, s32, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_ov007_02135800(s32 *, u8 *, s32);
 extern s32 func_020643e8(u8 *);
 extern void func_0206e4c4(s32, s32, s32);
@@ -32,7 +32,7 @@ void func_0206b928(void)
     s32 x3;
     s32 x4;
     s32 r;
-    func_02009594(fl, 0, 0x18);
+    MI_CpuFill8(fl, 0, 0x18);
     func_ov007_02135800(func_020672ec()->f940 + 6, b2, 6);
     g = func_020672ec()->f940;
     i = 0;
@@ -86,6 +86,6 @@ c6: if (func_020672ec() == 0) r = 1; else r = func_020643e8(func_020672ec()->f9d
     {
         G *a = func_020672ec();
         G *b = func_020672ec();
-        func_02009650(a->f940 + 6, b->f940, 0x18);
+        MI_CpuCopy8(a->f940 + 6, b->f940, 0x18);
     }
 }

@@ -36,7 +36,7 @@ extern const u8 data_0211b114[];
 extern const u16 data_0211b030[];
 extern char abs_000007cd[];
 extern char abs_00000171[];
-extern void func_02009650(s32, void *, s32);
+extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020f63dc(void);
 extern s32 func_020d0bf8(s32);
 extern s32 func_020e501c(const char *, s32, O *);
@@ -47,7 +47,7 @@ extern void func_020b25c8(O *);
 extern void func_020e50b8(s32);
 extern void func_020b26d8(O *);
 extern void func_020db9a0(O *);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u8 func_020daa00(u32, s32);
 extern s32 func_02106a38(s32);
 extern s32 func_02093bb8(void);
@@ -59,13 +59,13 @@ extern s32 func_020afa64(void);
 extern void func_020af900(u16);
 extern void func_020daf88(void);
 extern void func_020db8b8(O *, s32, s32);
-extern s32 func_020b27f8(O *, s32);
+extern s32 Stub_ReturnZero(O *, s32);
 
 s32 func_020dbac8(O *o, Msg *m)
 {
     switch (m->f0) {
     case 1:
-        func_02009650(m->f4, (u8 *)o + 0xd8, 8);
+        MI_CpuCopy8(m->f4, (u8 *)o + 0xd8, 8);
         o->st = 0;
         o->st2 = 0;
         o->fc8 = 0;
@@ -123,7 +123,7 @@ s32 func_020dbac8(O *o, Msg *m)
         switch (m->f4) {
         case 0: {
             P0 *p = (P0 *)m->f8;
-            func_02009594(p, 0, 0x24);
+            MI_CpuFill8(p, 0, 0x24);
             p->f0 = 1;
             p->f4 = 0;
             p->f8 = 0;
@@ -148,7 +148,7 @@ s32 func_020dbac8(O *o, Msg *m)
             s32 three;
             s32 z;
             s32 two;
-            func_02009594(p, 0, 0x4c);
+            MI_CpuFill8(p, 0, 0x4c);
             z = 0;
             p->f20 = z;
             three = 3;
@@ -169,7 +169,7 @@ s32 func_020dbac8(O *o, Msg *m)
         }
         case 2: {
             P0 *p = (P0 *)m->f8;
-            func_02009594(p, 0, 0x24);
+            MI_CpuFill8(p, 0, 0x24);
             p->f0 = 1;
             p->f4 = 0;
             p->f8 = 0;
@@ -258,7 +258,7 @@ s32 func_020dbac8(O *o, Msg *m)
         data_02131644.f38 = 0;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

@@ -13,7 +13,7 @@ typedef struct {
     Blk *head;
 } Heap;
 
-extern u32 func_02011d18(u32 x);
+extern u32 abs(u32 x);
 
 u32 func_0201af68(Heap *h, u32 x)
 {
@@ -22,7 +22,7 @@ u32 func_0201af68(Heap *h, u32 x)
  u32 bestOff;
  Blk *b;
  u32 m;
- align = func_02011d18(x);
+ align = abs(x);
  best = 0;
  bestOff = best - 1;
  b = h->head;

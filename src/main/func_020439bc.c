@@ -2,7 +2,7 @@
 #pragma opt_common_subs off
 #pragma opt_propagation off
 typedef struct { s32 x, y, z, w; } Q;
-extern s32 func_02002b60(s32 a, s32 b);
+extern s32 FX_Div(s32 a, s32 b);
 #define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 void func_020439bc(s32 *m, Q *q) {
     s32 x = q->x, y = q->y, z = q->z, w = q->w;
@@ -16,7 +16,7 @@ void func_020439bc(s32 *m, Q *q) {
     tz = FM(z, z);
     tw = FM(w, w);
     n = tw + (tz + (tx + ty));
-    if (n > 0) s = func_02002b60(0x2000, n);
+    if (n > 0) s = FX_Div(0x2000, n);
     qx = FM(x, s);
     qy = FM(y, s);
     qz = FM(z, s);

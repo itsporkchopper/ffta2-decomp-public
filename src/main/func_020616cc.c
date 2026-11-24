@@ -48,12 +48,12 @@ extern void func_020e0bc8(s32 a);
 extern void func_0209050c(u8 *x, u8 *y);
 extern s32 func_020932d4(Q *q, s32 x, s32 y, s32 t);
 extern void func_02090640(void);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02090588(s32 a, s32 b, s32 c);
 extern void func_02090550(s32 a);
 extern void func_020477d4();
 extern s32 func_02093394(Q *q, u8 *buf, s32 x, s32 y);
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 extern void func_0205dac0(P *p, u8 *buf, s32 x, s32 y, s32 z);
 extern void func_0206087c(s32 a, P *p, u8 *buf, s32 d, C *c);
 extern void func_020642a0(s32 a, P *p, s32 b);
@@ -144,7 +144,7 @@ c2:
         if ((u8)func_020b5424(b, 0x2e) == w.x13 && (u8)func_020b5424(b, 0x2f) == w.y12) {
             r6 = 0;
         } else {
-            func_02009594(w.buf, 0, 0x80);
+            MI_CpuFill8(w.buf, 0, 0x80);
             func_02090640();
             func_02090588(w.x13, w.y12, (u8)func_02066f5c(b));
             func_02090550(1);
@@ -156,8 +156,8 @@ c2:
             *(s16 *)(tb + 0xc900 + 0x3e) = func_02093394(p->c0, w.buf, w.x13, w.y12) - 1;
             if (p->c0 == 0 || (p->c0 != 0 && p->c0->b14 == 3)) {
                 tb = func_020672ec();
-                r4 = func_02011d18(x0 - w.x13);
-                *(s16 *)(tb + 0xc900 + 0x3e) = r4 + func_02011d18(y0 - w.y12);
+                r4 = abs(x0 - w.x13);
+                *(s16 *)(tb + 0xc900 + 0x3e) = r4 + abs(y0 - w.y12);
             }
             r4 = func_020b5424(b, 0x2e);
             func_0205dac0(p, w.buf, (u8)r4, (u8)func_020b5424(b, 0x2f), 0);

@@ -4,8 +4,8 @@ typedef struct {
     s32 m[9];
 } M33;
 
-extern void func_02002c00(s32 v);
-extern s32 func_02002bc8(void);
+extern void FX_InvAsync(s32 v);
+extern s32 FX_GetDivResult(void);
 extern void func_02009528(const M33 *src, M33 *dst);
 
 s32 func_02000ff0(const M33 *src, M33 *dst) {
@@ -38,12 +38,12 @@ s32 func_02000ff0(const M33 *src, M33 *dst) {
     if (det == 0) {
         return -1;
     }
-    func_02002c00(det);
+    FX_InvAsync(det);
     k1 = ((s64)src->m[1] * src->m[8] - (s64)src->m[7] * src->m[2]) >> 12;
     k2 = ((s64)src->m[1] * src->m[5] - (s64)src->m[4] * src->m[2]) >> 12;
     k3 = ((s64)src->m[0] * src->m[8] - (s64)src->m[6] * src->m[2]) >> 12;
     k4 = ((s64)src->m[0] * src->m[5] - (s64)src->m[3] * src->m[2]) >> 12;
-    inv = func_02002bc8();
+    inv = FX_GetDivResult();
     p->m[0] = ((s64)inv * c0) >> 12;
     k1 = ((s64)inv * k1) >> 12;
     p->m[1] = -k1;

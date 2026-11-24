@@ -30,7 +30,7 @@ extern u32 func_020b59a8(s32, u32, u32);
 extern s32 func_020bae00(s32, u32);
 extern s32 func_020d0bf8(u32);
 extern u8 *func_02030214(s32, s32);
-extern void func_02009650(s32, void *, s32);
+extern void MI_CpuCopy8(s32, void *, s32);
 extern void func_020835f8(s32, s32, void *, s32);
 
 #pragma opt_strength_reduction off
@@ -58,10 +58,10 @@ void func_02112384(void)
 
     hd = *func_020cb3bc(data_02132634.f4);
     pp[0] = func_02030214(data_02132704.f14, 0);
-    func_02009650(data_02132704.f18, pp[0], data_02132704.f14);
+    MI_CpuCopy8(data_02132704.f18, pp[0], data_02132704.f14);
     B = func_02030214(data_02132704.f3c, 0);
     pp[1] = B;
-    func_02009650(data_02132704.f40, B, data_02132704.f3c);
+    MI_CpuCopy8(data_02132704.f40, B, data_02132704.f3c);
     i = 0;
     goto cond;
 body:

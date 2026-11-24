@@ -22,14 +22,14 @@ typedef struct {
 } Cfg;
 
 extern void func_02084e74(u16 a, void *b);
-extern void func_02009594(void *a, u32 b, u32 c);
+extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_02054da8(Cfg *a, void *b);
 extern void func_02054f48(u32 a, u32 b);
 extern void func_0205370c(u32 a);
 extern s32 func_0205355c(u32 a);
 extern u32 func_0201ead8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void func_0201e80c(Obj *a, u32 *b, u32 c);
 
 void func_ov003_021343bc(Obj *obj, u32 a, s16 b)
@@ -44,7 +44,7 @@ void func_ov003_021343bc(Obj *obj, u32 a, s16 b)
     u32 k;
 
     func_02084e74((u16)a, buf);
-    func_02009594(&cfg, 0, 0x24);
+    MI_CpuFill8(&cfg, 0, 0x24);
     cfg.f0 = 1;
     cfg.f18 = 0;
     cfg.bit3 = 1;
@@ -71,7 +71,7 @@ void func_ov003_021343bc(Obj *obj, u32 a, s16 b)
     while (1) {
         r10 = func_0201ead8();
         r9 = func_020ca450();
-        if (func_020ca3f8(&x, &y) != 0) {
+        if (Touch_GetPos(&x, &y) != 0) {
             if (r9 & 2) {
                 r10 = 1;
             }

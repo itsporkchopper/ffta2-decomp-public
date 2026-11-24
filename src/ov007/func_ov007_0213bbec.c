@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02009594(void *, int, int);
+extern void MI_CpuFill8(void *, int, int);
 extern void func_020b1cfc(int, int, void *, void *);
 extern void func_ov007_0213b45c(void);
 
@@ -19,7 +19,7 @@ void func_ov007_0213bbec(u16 a, u8 b)
 {
     struct { u32 x; Msg *p; u32 y; } w;
     Msg m;
-    func_02009594(&m, 0, 0x20);
+    MI_CpuFill8(&m, 0, 0x20);
     m.f0 = 1;
     m.f1 = 5;
     m.f2 = 3;

@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_02030184(void *p);
 extern void func_020388bc(void *p);
 extern void func_02028e50(void *p);
@@ -28,16 +28,16 @@ void func_02030b1c(M *m, s32 len)
     u16 t[2];
     switch (m->cmd) {
     case 0x401:
-        func_02009650(m->d, b, 0x40);
+        MI_CpuCopy8(m->d, b, 0x40);
         func_02030184(b);
-        func_02009650(b, data_0212896c, 0x40);
+        MI_CpuCopy8(b, data_0212896c, 0x40);
         break;
     case 0x500: func_020388bc(m); break;
     case 0x510: func_02028e50(m); break;
     case 0x520: func_0202f464(m); break;
     case 0x530: func_0202bc64(m); break;
     case 0x540:
-        func_02009650(m->d, t, 4);
+        MI_CpuCopy8(m->d, t, 4);
         func_02036a20(t);
         break;
     case 0x600: func_02038b30(m->d); break;
@@ -52,10 +52,10 @@ void func_02030b1c(M *m, s32 len)
     case 0xb00: func_02036784(m->d); break;
     case 0x1000: func_0202836c(m->d); break;
     case 0x5000:
-        func_02009650(m->d, &a, 1);
-        func_02009650(m->d + 1, &c, 4);
-        func_02009650(m->d + 5, &d, 4);
-        func_02009650(m->d + 9, &e, 4);
+        MI_CpuCopy8(m->d, &a, 1);
+        MI_CpuCopy8(m->d + 1, &c, 4);
+        MI_CpuCopy8(m->d + 5, &d, 4);
+        MI_CpuCopy8(m->d + 9, &e, 4);
         if (a == 0) func_02029cf8(0, (s8)c, (s8)d);
         break;
     }

@@ -6,7 +6,7 @@ extern u8 data_021316ec[];
 extern u8 data_021316f0[];
 extern u32 func_020b4e18(u32 o, u32 m);
 extern void *func_020672ec(void);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 static inline BOOL chk(u32 d)
 {
     return (func_020b4e18(d, 8) & 0x20) != 0;
@@ -26,7 +26,7 @@ body:
         func_020672ec();
         off = i * 0x24;
         b = data_021316ec;
-        func_02009594(b + off, 0, 0x24);
+        MI_CpuFill8(b + off, 0, 0x24);
         *(u32 *)(data_021316f0 + off) = d;
         b[off] = 1;
         return 1;

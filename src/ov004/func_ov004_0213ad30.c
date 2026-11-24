@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct {
     u16 a;
     u16 b;
@@ -26,28 +26,28 @@ void func_ov004_0213ad30(void)
     T *tbl;
     int k;
 
-    tbl = *(T **)(data_ov004_0213e0c8.p + 0x958);
-    if (*(s8 *)(data_ov004_0213e0c8.p + 0x96d) >= *(s32 *)(data_ov004_0213e0c8.p + 0xcc)) return;
-    ((E *)(data_ov004_0213e0c8.p + 0xa10))[0].b = 0;
-    k = *(s8 *)(data_ov004_0213e0c8.p + 0x96d);
-    d = *(s32 *)(data_ov004_0213e0c8.p + (k + 1) * 4 + 0xf0) - *(s32 *)(data_ov004_0213e0c8.p + k * 4 + 0xf0);
+    tbl = *(T **)(gAuction.p + 0x958);
+    if (*(s8 *)(gAuction.p + 0x96d) >= *(s32 *)(gAuction.p + 0xcc)) return;
+    ((E *)(gAuction.p + 0xa10))[0].b = 0;
+    k = *(s8 *)(gAuction.p + 0x96d);
+    d = *(s32 *)(gAuction.p + (k + 1) * 4 + 0xf0) - *(s32 *)(gAuction.p + k * 4 + 0xf0);
     q = d * 3 / 4 - 30;
     if (q < 0) q = 0;
     i = 1;
     goto cond;
 body:
-    v = tbl[*(s8 *)(data_ov004_0213e0c8.p + i * 0x118 + 0x127)].f;
-    *(u8 *)(data_ov004_0213e0c8.p + i + 0x92) = v;
-    *(s32 *)(data_ov004_0213e0c8.p + i * 4 + 0x98) = 0x1e;
+    v = tbl[*(s8 *)(gAuction.p + i * 0x118 + 0x127)].f;
+    *(u8 *)(gAuction.p + i + 0x92) = v;
+    *(s32 *)(gAuction.p + i * 4 + 0x98) = 0x1e;
     r = func_0201eb88(0);
     if (r % 100 < v) {
-        ((s32 *)(data_ov004_0213e0c8.p + 0x98))[i] += q * v / 100;
+        ((s32 *)(gAuction.p + 0x98))[i] += q * v / 100;
     }
-    *(u8 *)(data_ov004_0213e0c8.p + i + 0x80) = 4;
-    *(s8 *)(data_ov004_0213e0c8.p + i + 0x86) = -1;
-    *(u8 *)(data_ov004_0213e0c8.p + i + 0x8c) = 0;
-    ((E *)(data_ov004_0213e0c8.p + 0xa10))[i].b = 0;
-    *(s32 *)(data_ov004_0213e0c8.p + i * 4 + 0xb0) = *(s32 *)(data_ov004_0213e0c8.p + i * 4 + 0x98);
+    *(u8 *)(gAuction.p + i + 0x80) = 4;
+    *(s8 *)(gAuction.p + i + 0x86) = -1;
+    *(u8 *)(gAuction.p + i + 0x8c) = 0;
+    ((E *)(gAuction.p + 0xa10))[i].b = 0;
+    *(s32 *)(gAuction.p + i * 4 + 0xb0) = *(s32 *)(gAuction.p + i * 4 + 0x98);
     i++;
 cond:
     if (i < func_020e8b6c()) goto body;

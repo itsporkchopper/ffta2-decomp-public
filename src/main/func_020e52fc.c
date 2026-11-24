@@ -12,7 +12,7 @@ typedef struct O {
     u32 fa8;
 } O;
 
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
 void func_020e52fc(O *o)
 {
@@ -20,7 +20,7 @@ void func_020e52fc(O *o)
     o->f80 = 0xff;
     o->f81 = 0xff;
     o->f98 = 0;
-    func_02009594((u8 *)o + 0x88, 0, 0x10);
+    MI_CpuFill8((u8 *)o + 0x88, 0, 0x10);
     o->f9c = 0;
     o->fa0 = 0;
     o->fa1 = 0;

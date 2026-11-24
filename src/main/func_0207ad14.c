@@ -53,7 +53,7 @@ typedef struct C {
     N *l;
 } C;
 
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *func_0207b898(void *);
 extern u32 func_020b82c8(u32, u32);
 extern E *func_0207b8dc(void *, s32, s32);
@@ -84,7 +84,7 @@ void func_0207ad14(void *a, void *b, C *c)
     goto cond;
 body:
     nx = n->next;
-    func_02009594(buf, 0, 0xb0);
+    MI_CpuFill8(buf, 0, 0xb0);
     t = (T *)func_0207b898(a);
     ((u8 *)t)[0x35] = 3;
     t->f1c = 0x3b;
@@ -97,7 +97,7 @@ body:
     x2 = func_020b5424(e->f10, 0x2e);
     owner = e->f10;
     h = (u16)t->f1c;
-    func_02009594(&req, 0, 0x1c);
+    MI_CpuFill8(&req, 0, 0x1c);
     req.b12 = x;
     req.b10 = x2;
     req.b13 = y;

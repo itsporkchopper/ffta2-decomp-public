@@ -14,7 +14,7 @@ typedef struct {
 } T;
 extern const char data_0211c6b4[];
 extern void func_01ff9218(void *, const char *, ...);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern G *func_020672ec(void);
 extern u8 *func_020b4e18(s32, s32);
 extern s32 func_020b5424(s32, s32);
@@ -37,7 +37,7 @@ s32 func_0206c458(void *s)
     s32 v10;
     u8 *h;
     s32 x, y;
-    func_02009594(&t, 0, 0x38);
+    MI_CpuFill8(&t, 0, 0x38);
     func_01ff9218(s, data_0211c6b4, &v24, &v18, &v14, &v20, &v1c, &v10);
     t.a = v18;
     t.b = v14;

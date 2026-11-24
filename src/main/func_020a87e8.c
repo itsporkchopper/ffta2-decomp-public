@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x90]; A a[0x18]; } G;
 extern G *data_0213050c;
 extern s32 func_020a5778(void *, void *, s32, u32);
 extern u32 func_020a5b6c(u32);
-extern void func_02009650(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_020a57e0(void *, void *, s32, s32);
 extern void func_020a5c04(u32);
 #pragma opt_strength_reduction off
@@ -23,7 +23,7 @@ body:
     if (a->h != 0) {
         if (func_020a5778(&a->h, a->f280, 0, a->g) != 0) {
             r = func_020a5b6c(a->f2e0);
-            func_02009650(a->f280, a->f2a0, 0x20);
+            MI_CpuCopy8(a->f280, a->f2a0, 0x20);
             a->b2f0 = 0;
             if (a->fl == 1) {
                 func_020a57e0(a, &a->g, 3, 1);

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_020064d4(u32);
+extern void OSi_IrqCallback(u32);
 
 void func_020065ac(void)
 {
-    func_020064d4(5);
+    OSi_IrqCallback(5);
 }

@@ -59,7 +59,7 @@ extern void func_020e0bfc(u32 a, u32 b);
 extern void func_020ca9bc(void *a);
 extern void func_020caa18(void *a);
 extern void func_020e0b90(u32 a);
-extern u32 func_020b27f8(S *s, u32 a);
+extern u32 Stub_ReturnZero(S *s, u32 a);
 
 #define G data_ov008_02139b40
 
@@ -207,7 +207,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         *(u16 *)(G + 0x18bc) = 0;
         break;
     default:
-        return func_020b27f8(s, 0);
+        return Stub_ReturnZero(s, 0);
     }
     return 0;
 }

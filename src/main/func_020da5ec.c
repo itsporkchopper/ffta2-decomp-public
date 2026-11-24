@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const char data_0211dec4[];
 extern s32 func_0201fa04(void);
-extern void func_02006be8(char *, const char *, s32);
+extern void OS_SPrintf(char *, const char *, s32);
 extern s32 func_0201fe38(char *);
 extern s32 func_0201fea0(void);
 extern s32 func_020427d8(void);
@@ -23,7 +23,7 @@ w1:
         t->f0c(1);
         goto w1;
     }
-    func_02006be8(buf, data_0211dec4, a);
+    OS_SPrintf(buf, data_0211dec4, a);
     h = func_0201fe38(buf);
     n = func_0201fea0();
     m = func_020427d8();

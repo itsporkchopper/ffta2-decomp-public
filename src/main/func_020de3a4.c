@@ -37,12 +37,12 @@ typedef struct Spec {
 
 extern Gl data_02131644;
 
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020e5e08(Spec *s);
 extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b25c8(Obj *o);
 extern void func_020b1fdc(s32 h);
-extern s32 func_020b27f8(Obj *o, s32 a);
+extern s32 Stub_ReturnZero(Obj *o, s32 a);
 
 s32 func_020de3a4(Obj *self, s32 *msg)
 {
@@ -54,7 +54,7 @@ s32 func_020de3a4(Obj *self, s32 *msg)
         self->f7c = 0xffff;
         s.f24 = self->f7c;
         s.f28 = self;
-        func_02009594(&s, 0, 0x24);
+        MI_CpuFill8(&s, 0, 0x24);
         s.f1c = 1;
         s.fc = 0;
         s.f18 = 0;
@@ -84,7 +84,7 @@ s32 func_020de3a4(Obj *self, s32 *msg)
         data_02131644.f1c = 0;
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

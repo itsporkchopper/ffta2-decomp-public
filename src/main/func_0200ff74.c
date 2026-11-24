@@ -6,17 +6,17 @@ extern G data_02120b20;
 extern C *data_0211bac8;
 extern u32 func_020082bc(void);
 extern u32 func_01ff8000;
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 extern void func_02007bb8(u32, u32);
 extern void func_02007bac(void);
-extern void func_02007b60(u32, u32);
-extern void func_02007b44(u32, u32);
-extern void func_02007ba0(void);
+extern void DC_StoreRange(u32, u32);
+extern void DC_InvalidateRange(u32, u32);
+extern void DC_WaitWriteBufferEmpty(void);
 extern void func_02007b10(void);
-extern void func_020065f4(u32, void *);
-extern void func_02006798(u32);
-extern void func_02006738(u32);
+extern void OS_SetIrqFunction(u32, void *);
+extern void OS_ResetRequestIrqMask(u32);
+extern void OS_EnableIrqMask(u32);
 extern void func_0200fea4(void);
 extern void func_0200fe50(void);
 static inline BOOL istcm(u32 buf, u32 len)
@@ -52,7 +52,7 @@ BOOL func_0200ff74(S *a) {
     if (r7 != 0 && r5 != 0) r6 = 1;
     a->f4 = (data_0211bac8->f60 & ~0x7000000) | 0xa1000000;
     if (r6 != 0) {
-        u32 irq = func_02008b2c();
+        u32 irq = OS_DisableInterrupts();
         if (r5 < g->f118) {
             func_02007bb8(r9, r5);
         } else {
@@ -61,19 +61,19 @@ BOOL func_0200ff74(S *a) {
         if (r5 < g->f11c) {
             if (r10 != 0) {
                 r9 -= r10;
-                func_02007b60(r9, 0x20);
-                func_02007b60(r9 + r5, 0x20);
+                DC_StoreRange(r9, 0x20);
+                DC_StoreRange(r9 + r5, 0x20);
                 r5 += 0x20;
             }
-            func_02007b44(r9, r5);
-            func_02007ba0();
+            DC_InvalidateRange(r9, r5);
+            DC_WaitWriteBufferEmpty();
         } else {
             func_02007b10();
         }
-        func_020065f4(0x80000, (void *)func_0200fea4);
-        func_02006798(0x80000);
-        func_02006738(0x80000);
-        func_02008b40(irq);
+        OS_SetIrqFunction(0x80000, (void *)func_0200fea4);
+        OS_ResetRequestIrqMask(0x80000);
+        OS_EnableIrqMask(0x80000);
+        OS_RestoreInterrupts(irq);
         func_0200fe50();
     }
     return r6;

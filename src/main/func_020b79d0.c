@@ -10,7 +10,7 @@ typedef struct {
 } W;
 
 extern u32 func_020b4e18(s32 o, s32 n);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020b7504(s16 n, void *p, s32 o, W *w);
 extern s32 func_020b7218(s16 n, void *p, void *b, s32 o, s32 d, W *w);
 
@@ -34,10 +34,10 @@ s32 func_020b79d0(s32 n, void *buf, s32 obj, s32 d)
         return 0;
     }
     if (buf != 0) {
-        func_02009594(buf, 0, n * 8);
+        MI_CpuFill8(buf, 0, n * 8);
         p = (u8 *)buf + (n / 2) * 8;
     }
-    func_02009594(&w, 0, 4);
+    MI_CpuFill8(&w, 0, 4);
     w.e = 1;
     w.d = 1;
     w.b = 3;
@@ -45,7 +45,7 @@ s32 func_020b79d0(s32 n, void *buf, s32 obj, s32 d)
     h = n / 2;
     r = func_020b7218(func_020b7504(h, p, obj, &w), p, buf, obj, d, &w);
     if (p != 0) {
-        func_02009594(p, 0, h * 8);
+        MI_CpuFill8(p, 0, h * 8);
     }
     return r;
 }

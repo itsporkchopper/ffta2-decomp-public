@@ -3,7 +3,7 @@ extern u8 *func_020672ec(void);
 extern void func_020c28e8(void);
 extern void func_0209247c(void);
 extern void func_0206f4f4(void *m);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0203b6cc(void *h);
 extern void func_0206d8f4(s32 a);
 extern s32 func_0201fa04(void);
@@ -30,7 +30,7 @@ void func_0206fa3c(M *m)
     func_020c28e8();
     func_0209247c();
     func_0206f4f4(m);
-    func_02009594(buf, 0, 0x218);
+    MI_CpuFill8(buf, 0, 0x218);
     for (;;) {
         if (func_020672ec() == 0) break;
         HH->f2d0 = (u32 *)buf;
@@ -47,7 +47,7 @@ void func_0206fa3c(M *m)
             func_0201ff60(r7, r4, func_0201fea0(r7));
             for (;;) { if (func_02020000(r7) != 0) break; m->cb(1); }
             func_0201ffe8(r7);
-            func_02009594(HH, 0, 0x2dc);
+            MI_CpuFill8(HH, 0, 0x2dc);
             func_0203a788(HH, r4, 0x400, func_0206c69c);
             func_0203a97c(HH, data_0211c7a4, 0);
             b = func_020672ec();

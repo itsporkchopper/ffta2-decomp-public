@@ -9,7 +9,7 @@ extern void *func_020b4d38(void *);
 extern u32 func_020b4de8(void *, u32, s32);
 extern u32 func_020b4db4(void *, u32, s32);
 extern void func_020b4d90(void *);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02084a98(u32);
 extern void func_02084af8(u32, u32, s32);
 extern s32 func_020caed0(u32);
@@ -19,7 +19,7 @@ extern u32 func_020a48b0(u32);
 extern void func_02099e50(u32, u32);
 extern u32 func_0201d63c(void);
 extern u32 func_0201d65c(void);
-extern void func_02006be8(void *, u32, u32);
+extern void OS_SPrintf(void *, u32, u32);
 extern u32 func_0201fe38(void *);
 extern s32 func_0201fea0(u32);
 extern u32 func_0201f134(u32, s32, s32, s32);
@@ -124,7 +124,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
             base = o->e;
             n = o->b85;
             q = base + n;
-            func_02009594(q, 0, 0x10);
+            MI_CpuFill8(q, 0, 0x10);
             base[n].type = r6->type;
             q->b2 = r6->b1;
             q->f4 = r6->f4;
@@ -201,7 +201,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 x8 = (u16)r6->f4;
                 if ((u32)x8 < 3) {
                     if (data_021316c0[x8] == 0) {
-                        func_02006be8(buf98, *(u32 *)(data_0211e0f4 + 4 + x8 * 4), func_0201d63c());
+                        OS_SPrintf(buf98, *(u32 *)(data_0211e0f4 + 4 + x8 * 4), func_0201d63c());
                         q->fc = func_0201fe38(buf98);
                         x9 = func_0201fea0(q->fc);
                         n = r6->b1;
@@ -222,17 +222,17 @@ s32 func_020e40bc(O *op, u32 *mp) {
                     switch (x8) {
                     case 3:
                         r5 = data_021316b4[3];
-                        func_02006be8(buf58, data_0211e0f8[3], func_0201d63c());
+                        OS_SPrintf(buf58, data_0211e0f8[3], func_0201d63c());
                         nm = buf58;
                         break;
                     case 4:
                         r5 = data_021316b4[4];
-                        func_02006be8(buf58, data_0211e0f8[4], func_0201d63c());
+                        OS_SPrintf(buf58, data_0211e0f8[4], func_0201d63c());
                         nm = buf58;
                         break;
                     case 5:
                         r5 = data_021316b4[5];
-                        func_02006be8(buf58, data_0211e0f8[5], func_0201d63c());
+                        OS_SPrintf(buf58, data_0211e0f8[5], func_0201d63c());
                         nm = buf58;
                         break;
                     }
@@ -249,7 +249,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
             }
             case 7: {
                 u32 nm = q->f4;
-                func_02006be8(buf18, nm, func_0201d65c());
+                OS_SPrintf(buf18, nm, func_0201d65c());
                 q->fc = func_0201fe38(buf18);
                 x8 = func_0201fea0(q->fc);
                 n = r6->b1;

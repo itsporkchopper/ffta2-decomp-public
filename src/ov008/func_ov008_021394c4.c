@@ -16,7 +16,7 @@ typedef struct {
 extern s32 func_020e115c();
 extern s32 func_020e1190();
 extern void func_020a2ae8();
-extern void func_02009594();
+extern void MI_CpuFill8();
 extern void func_020e167c();
 extern void func_020e1494();
 extern void func_020e10c8();
@@ -33,7 +33,7 @@ u32 func_ov008_021394c4(O *o, u32 m, s32 a, s32 b)
             func_020a2ae8(10);
             goto ret0;
         }
-        func_02009594(&p, 0, 6);
+        MI_CpuFill8(&p, 0, 6);
         p.b3 = -16;
         p.id = id;
         p.flag0 = 1;
@@ -49,7 +49,7 @@ u32 func_ov008_021394c4(O *o, u32 m, s32 a, s32 b)
     }
     id = m + 0x7918;
     if (o->f1d4 != id && id != 0xffff) {
-        func_02009594(&p, 0, 6);
+        MI_CpuFill8(&p, 0, 6);
         p.b3 = -16;
         p.id = id;
         p.flag0 = 1;

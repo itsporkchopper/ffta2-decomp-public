@@ -6,12 +6,12 @@ typedef struct H {
     u8 p24[0x0c]; u32 f30; u8 p34[0x50]; T *f84; u32 f88; u32 f8c; u32 f90;
 } H;
 extern H *data_02124d70;
-extern void func_02009430(u32 a, void *b, u32 c);
+extern void MIi_CpuCopy32(u32 a, void *b, u32 c);
 #pragma opt_strength_reduction off
 void func_0201c010(H *h, u32 base)
 {
     u32 i, off;
-    func_02009430(base, h, 0x30);
+    MIi_CpuCopy32(base, h, 0x30);
     h->f8c = h->f18 == 0 ? 0 : base + h->f18;
     h->f84 = (T *)(h->f20 == 0 ? 0 : base + h->f20);
     h->f88 = h->f10 == 0 ? 0 : base + h->f10;

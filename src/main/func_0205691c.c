@@ -4,8 +4,8 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 extern void *func_02030214(s32 n, s32 i);
-extern void func_02009594(void *p, s32 v, s32 n);
-extern void func_02009650(void *s, void *d, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void MI_CpuCopy8(void *s, void *d, s32 n);
 extern s32 func_020845c8(void);
 extern void func_020846c8(u32 c, u8 *buf, s32 a, u32 b);
 extern s32 func_0204a954(u32 c);
@@ -46,9 +46,9 @@ void func_0205691c(u8 *o, u8 p1, u8 p2, u8 *p3, u8 *p5)
     if (p5 == 0) {
         buf = func_02030214(*(s32 *)(o + 0x38c) * 2, 0);
         *(u8 **)(o + 0x390) = buf;
-        func_02009594(buf, 0, *(s32 *)(o + 0x38c));
+        MI_CpuFill8(buf, 0, *(s32 *)(o + 0x38c));
         r7 = (u8 *)((u32)buf + (u32)*(s32 *)(o + 0x38c));
-        func_02009594(r7, 0, *(s32 *)(o + 0x38c));
+        MI_CpuFill8(r7, 0, *(s32 *)(o + 0x38c));
         sp20 = func_020845c8();
         r6 = *(s16 *)(o + 0x12) & 7;
         if (r6 < 4) v8 = r6 * w4;
@@ -86,12 +86,12 @@ b1:
         r4a = r6 << 3;
         if (r6 < 8) {
             a = r6 << 2;
-            func_02009650(&src[a], &dst[r4a], 4);
-            func_02009650(&src[a + 0x20], &dst[r4a + 4], 4);
+            MI_CpuCopy8(&src[a], &dst[r4a], 4);
+            MI_CpuCopy8(&src[a + 0x20], &dst[r4a + 4], 4);
         } else {
             b = (r6 - 8) << 2;
-            func_02009650(&src[b + 0x40], &dst[r4a], 4);
-            func_02009650(&src[b + 0x60], &dst[r4a + 4], 4);
+            MI_CpuCopy8(&src[b + 0x40], &dst[r4a], 4);
+            MI_CpuCopy8(&src[b + 0x60], &dst[r4a + 4], 4);
         }
         r6++;
 c1:
@@ -122,7 +122,7 @@ b3:
 c3:
             if (!(r3 < 8)) goto n2; goto b3;
         } else {
-            func_02009594(tmp, 0, 9);
+            MI_CpuFill8(tmp, 0, 9);
             ip = r7 + r8;
             tmp[0] = r7[r8] & 0xf;
             r3 = 0;

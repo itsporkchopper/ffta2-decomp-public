@@ -11,13 +11,13 @@ typedef struct B {
     u32 f[18];
 } B;
 
-extern void func_0200c148(B *);
+extern void FS_InitFile(B *);
 extern S func_0200c878(F *);
 extern BOOL func_0200c3b8(B *, S);
 extern u32 func_0200c820(F *);
 extern void func_0200c83c(F *);
 extern s32 func_0200c56c(B *, u32, u32);
-extern void func_0200c470(B *);
+extern void FS_CloseFile(B *);
 
 BOOL FS_LoadOverlayFile(F *f)
 {
@@ -25,7 +25,7 @@ BOOL FS_LoadOverlayFile(F *f)
     S s;
     u32 n;
 
-    func_0200c148(&b);
+    FS_InitFile(&b);
     s = func_0200c878(f);
     if (!func_0200c3b8(&b, s)) {
         return 0;
@@ -33,9 +33,9 @@ BOOL FS_LoadOverlayFile(F *f)
     n = func_0200c820(f);
     func_0200c83c(f);
     if (n != func_0200c56c(&b, f->f4, n)) {
-        func_0200c470(&b);
+        FS_CloseFile(&b);
         return 0;
     }
-    func_0200c470(&b);
+    FS_CloseFile(&b);
     return 1;
 }

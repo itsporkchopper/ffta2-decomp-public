@@ -27,7 +27,7 @@ extern void func_0201eb08(void);
 extern void func_020ca9bc(void *a);
 extern u32 func_0201ead8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca7b4(void *a, u32 b, u32 c, u32 d);
 extern s32 func_020ca90c(void *a, u32 b, u32 c);
 extern void func_020a2ae8(s32 a);
@@ -52,7 +52,7 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
     for (;;) {
         keys = func_0201ead8();
         t = func_020ca450();
-        if (t != 0 && func_020ca3f8(&bx[1], &bx[0])) {
+        if (t != 0 && Touch_GetPos(&bx[1], &bx[0])) {
             if (t & 1) {
                 r = func_020ca7b4(o->o80, bx[1], bx[0], 1);
                 q = func_020ca90c(o->o80, bx[1], bx[0]);

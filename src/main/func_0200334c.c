@@ -6,9 +6,9 @@ extern G data_0211b980;
 extern u16 data_0211e8e0[];
 extern void func_02003630(void);
 extern s32 func_02006b38(void);
-extern void func_02008e98(void);
+extern void OS_Terminate(void);
 extern void func_02008ec4(s32, u32, u32, u32);
-extern void func_02009414(u32, u32, u32);
+extern void MIi_CpuClear32(u32, u32, u32);
 
 void func_0200334c(void)
 {
@@ -22,7 +22,7 @@ void func_0200334c(void)
         do {
             r = func_02006b38();
             if (r == -3) {
-                func_02008e98();
+                OS_Terminate();
             }
             data_0211e8e0[1] = r;
         } while (data_0211e8e0[1] == 0);
@@ -34,9 +34,9 @@ void func_0200334c(void)
         *(volatile u16 *)0x0400006c = 0;
         func_02008ec4(data_0211b980.chan, 0x04001000, 0, 0x70);
     } else {
-        func_02009414(0, 0x04000008, 0x60);
+        MIi_CpuClear32(0, 0x04000008, 0x60);
         *(volatile u16 *)0x0400006c = 0;
-        func_02009414(0, 0x04001000, 0x70);
+        MIi_CpuClear32(0, 0x04001000, 0x70);
     }
     *(volatile u16 *)0x04000020 = 0x100;
     *(volatile u16 *)0x04000026 = 0x100;

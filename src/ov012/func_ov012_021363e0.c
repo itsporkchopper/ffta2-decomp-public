@@ -20,7 +20,7 @@ typedef struct {
     u32 a30 : 1;
 } P;
 
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020e6010(void *);
 extern void func_020e5354(void);
 extern void func_ov012_0213624c(void *, u32);
@@ -28,7 +28,7 @@ extern void func_ov012_0213624c(void *, u32);
 void func_ov012_021363e0(u8 *o)
 {
     P p;
-    func_02009594(&p, 0, 0x34);
+    MI_CpuFill8(&p, 0, 0x34);
     p.f28 = o;
     switch (o[0x85]) {
     case 0:
@@ -39,7 +39,7 @@ void func_ov012_021363e0(u8 *o)
         break;
     }
     p.a30 = 1;
-    func_02009594(&p, 0, 0x24);
+    MI_CpuFill8(&p, 0, 0x24);
     p.f0 = 1;
     p.fc = 0;
     p.f18 = 0;

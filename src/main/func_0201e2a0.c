@@ -3,8 +3,8 @@
 typedef struct E { u32 fn; u32 fn2; u32 arg; u32 a : 1; u32 q : 2; u32 i : 5; u32 id : 24; } E;
 typedef struct Q { s32 head; s32 pad; E e[32]; } Q;
 extern u8 data_02125a3c[];
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 s);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 s);
 
 u32 func_0201e2a0(u32 a, u32 b, u32 c, u32 d)
 {
@@ -13,7 +13,7 @@ u32 func_0201e2a0(u32 a, u32 b, u32 c, u32 d)
     s32 h;
     s32 cnt;
     u32 n;
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
     q = (Q *)(data_02125a3c + b * 0x208);
     h = *(s32 *)(data_02125a3c + b * 0x208);
     cnt = 0;
@@ -37,6 +37,6 @@ body:
 cond:
     if (cnt < 0x20) goto body;
 done:
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     return *(u32 *)((u8 *)e + 0xc);
 }

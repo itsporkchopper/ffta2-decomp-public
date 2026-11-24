@@ -48,7 +48,7 @@ typedef struct {
 } Req2;
 
 extern void func_020e52fc(O *o);
-extern void func_02009650(void *src, void *dst, s32 n);
+extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 func_0205355c(s32 h);
 extern void func_020538e0(s32 h);
 extern s32 func_02053a58(s32 h);
@@ -73,7 +73,7 @@ s32 func_020e21d8(O *o, M *m)
     case 1:
         d = m->d;
         func_020e52fc(o);
-        func_02009650(d, o->pac, 0x4c);
+        MI_CpuCopy8(d, o->pac, 0x4c);
         o->ff8 = d->f4c;
         o->ffa = d->f1b;
         o->f100 = -1;

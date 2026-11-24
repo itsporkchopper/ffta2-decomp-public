@@ -2,12 +2,12 @@
 
 typedef struct { float f0, f4, f8, fc; } T;
 extern double func_02016b34(double a);
-extern s32 func_02017f20(double a);
+extern s32 _dfix(double a);
 
 float func_ov003_02139b78(float a, s32 n, T *tbl)
 {
     s32 m = n - 1;
-    s32 idx = func_02017f20(func_02016b34(a));
+    s32 idx = _dfix(func_02016b34(a));
     float t;
     if (idx < 0) {
         idx = 0;

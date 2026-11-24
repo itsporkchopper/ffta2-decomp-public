@@ -2,7 +2,7 @@
 typedef struct { u8 pad0[8]; u32 f8; u8 pad[0x20 - 0xc]; } S;
 typedef struct { u8 pad0[0x1c]; u32 f1c; u32 f20; u32 f24; } G;
 extern G data_02120b20;
-extern void func_0200fdf0(u32, u32);
+extern void CARDi_SetRomOp(u32, u32);
 extern BOOL func_0200fd64(void *);
 void func_02010100(S *a) {
     G *g = &data_02120b20;
@@ -16,7 +16,7 @@ void func_02010100(S *a) {
             a->f8 = m;
             buf = (u32 *)((u8 *)a + 0x20);
         }
-        func_0200fdf0((m >> 8) | 0xb7000000, m << 24);
+        CARDi_SetRomOp((m >> 8) | 0xb7000000, m << 24);
         i = 0;
         n = 0;
         *(vu32 *)0x40001a4 = *(u32 *)((u8 *)a + 4);

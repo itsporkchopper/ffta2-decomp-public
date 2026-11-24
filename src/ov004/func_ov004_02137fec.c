@@ -22,7 +22,7 @@ typedef struct {
     s32 f9f0;
 } D;
 typedef struct { u32 a; u32 i; D *d; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 
 
 #pragma opt_strength_reduction off
@@ -40,7 +40,7 @@ void func_ov004_02137fec(void)
     int i;
     int k;
 
-    tab = data_ov004_0213e0c8.d->t;
+    tab = gAuction.d->t;
     i = 0;
     goto c1;
 b1:
@@ -54,7 +54,7 @@ c1:
     goto c2;
 b2:
     {
-        e = &data_ov004_0213e0c8.d->ents[i];
+        e = &gAuction.d->ents[i];
         j = 0;
         n = e->n12;
         goto c2j;
@@ -94,7 +94,7 @@ c3j:
 c3:
     if (i < func_020e8b6c()) goto b3;
 
-    if (data_ov004_0213e0c8.d->f9f0 == 0) return;
+    if (gAuction.d->f9f0 == 0) return;
     i = 0;
     goto c4;
 b4:

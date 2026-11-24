@@ -25,7 +25,7 @@ extern s32 func_02087b14(void);
 extern void func_02030454(u32 a);
 extern void func_0205ec60(L *l, s32 a);
 extern s32 func_020d6320(void);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -78,6 +78,6 @@ c2:
     if (w[1]) func_02030454(w[1]);
     if (w[2]) func_02030454(w[2]);
     if (w[3]) func_02030454(w[3]);
-    func_02009594(data_0212eb54, 0, 0x2a8);
+    MI_CpuFill8(data_0212eb54, 0, 0x2a8);
     data_0212eb3c.f2bc = -1;
 }

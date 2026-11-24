@@ -26,7 +26,7 @@ typedef struct Q {
 } Q;
 
 extern Tb data_ov007_02142840;
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern BOOL func_020f5120(u32 id);
 extern BOOL func_020f51f8(u32 id);
 extern u32 func_ov007_0213e2a4(u32 id);
@@ -60,11 +60,11 @@ void func_ov007_02140fd0(u8 *p)
     if (func_020f51f8(id) != 0) {
         r5 = 1;
     }
-    func_02009594(&q, 0, 0x34);
+    MI_CpuFill8(&q, 0, 0x34);
     q.p28 = p;
     q.h24 = t.v[r5][r6];
     q.h2c = 0x803;
-    func_02009594(&q, 0, 0x24);
+    MI_CpuFill8(&q, 0, 0x24);
     {
         u32 active = 1;
         u32 inactive = 0;

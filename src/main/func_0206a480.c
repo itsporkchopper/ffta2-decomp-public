@@ -7,7 +7,7 @@ extern void func_01ff9218(void *, const char *, ...);
 extern s32 func_020672ec(void);
 extern const char data_0211c5dc[];
 extern H *func_0205d828(s32, s32);
-extern s32 func_02003124(V *, V *);
+extern s32 VEC_Distance(V *, V *);
 extern s32 _s32_div_f(s32, s32);
 extern void func_0205c2f4(s32, H *, s16, s16, s16, s32);
 extern s32 func_020643cc(s32, s32);
@@ -26,7 +26,7 @@ s32 func_0206a480(S *s)
         v2.z = (c * 32 + 16) << 12;
         v2.y = 0;
         v1.y = 0;
-        r = func_02003124(&v1, &v2);
+        r = VEC_Distance(&v1, &v2);
         r = _s32_div_f(r, d);
         func_0205c2f4(func_020672ec() + 0x1b8 + 0x9c00, h, b * 32 + 16, c * 32 + 16, (s16)(r >> 12), 1);
         for (;;) {

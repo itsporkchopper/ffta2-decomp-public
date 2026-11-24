@@ -71,7 +71,7 @@ extern void func_020b1fdc(void *);
 extern void func_020e50b8(void *);
 extern void func_020847dc(void);
 extern void func_020847fc(void);
-extern s32 func_020b27f8(O *, u32);
+extern s32 Stub_ReturnZero(O *, u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -259,7 +259,7 @@ s32 func_ov012_02136e48(O *o, u32 *m)
         data_ov012_021375c8 = 0;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

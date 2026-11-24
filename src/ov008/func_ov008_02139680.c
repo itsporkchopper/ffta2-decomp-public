@@ -43,7 +43,7 @@ extern s32 func_020b472c();
 extern void func_020a2ae8();
 extern void func_020b3630();
 extern void func_020b26d8();
-extern u32 func_020b27f8();
+extern u32 Stub_ReturnZero();
 
 u32 func_ov008_02139680(O *o, M *m)
 {
@@ -132,7 +132,7 @@ u32 func_ov008_02139680(O *o, M *m)
         o->f1d2 = m->f0;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

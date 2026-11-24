@@ -61,7 +61,7 @@ typedef struct {
 } L;
 
 extern void func_020e52fc(O *o);
-extern void func_02009650(void *src, void *dst, s32 n);
+extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 func_0205355c(s32 h);
 extern s32 func_02053a58(s32 h);
 extern void func_020b2800(u32 a, void *r);
@@ -74,7 +74,7 @@ extern s32 func_020ca450(void);
 extern void func_020e605c(O *o, u16 v);
 extern s32 func_020e5490(O *o);
 extern u32 func_0201ead8(void);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void func_020e552c(O *o);
 
 s32 func_020e2588(O *o, M *m)
@@ -88,7 +88,7 @@ s32 func_020e2588(O *o, M *m)
         d = m->d;
         func_020e52fc(o);
         o->fac = 0xffff;
-        func_02009650(d, o->fb8, 0x24);
+        MI_CpuCopy8(d, o->fb8, 0x24);
         o->fdc = -1;
         o->f80 = 0x82;
         o->f7c = d->f28;
@@ -182,7 +182,7 @@ s32 func_020e2588(O *o, M *m)
                     if (o->fb2 >= o->fb0) {
                         v = func_0201ead8();
                         if (func_020ca450() & 2) {
-                            if (func_020ca3f8(&l.y, &l.x) != 0) {
+                            if (Touch_GetPos(&l.y, &l.x) != 0) {
                                 v = o->fae;
                             }
                         }

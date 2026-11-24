@@ -30,7 +30,7 @@ typedef struct {
     u32 u48;
 } ListA;
 
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u32 func_020850f8(u16, s32, s32);
 extern s32 func_020e0ea0(void);
 extern void *func_02055ab0(void *, void *);
@@ -42,10 +42,10 @@ s32 func_ov011_021336fc(u8 *self) {
     ListB *b = (ListB *)(self + 0x88);
     s32 n = 0;
     s32 id;
-    func_02009594(&a, 0, 0x4c);
+    MI_CpuFill8(&a, 0, 0x4c);
     a.u20 = 0;
     a.u24 = 0;
-    func_02009594(b, 0, 0x510);
+    MI_CpuFill8(b, 0, 0x510);
     a.u4 = 1;
     a.u8 = 1;
     a.uc = 3;

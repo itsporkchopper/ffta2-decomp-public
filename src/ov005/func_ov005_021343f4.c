@@ -13,7 +13,7 @@ extern void func_020afc78(void *, u32, u32);
 extern void func_020b278c(void *, s32, s32, u32, u32);
 extern void func_020b2574(void *, void *);
 extern void func_020b25c8(void *);
-extern s32 func_020b27f8(void *, u32);
+extern s32 Stub_ReturnZero(void *, u32);
 
 s32 func_ov005_021343f4(Obj *o, s32 *msg)
 {
@@ -37,7 +37,7 @@ s32 func_ov005_021343f4(Obj *o, s32 *msg)
     case 8:
         func_020afc78(func_020b1888(o->sub24, 2), 0, *(u32 *)(data_ov005_02138dc0 + 0x158));
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

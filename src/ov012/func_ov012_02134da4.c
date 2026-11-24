@@ -38,7 +38,7 @@ extern void func_020b2574(O *, T *);
 extern void func_020b25c8(O *);
 extern void func_020b2658(O *);
 extern void func_020b1fdc(O *);
-extern s32 func_020b27f8(O *, u32);
+extern s32 Stub_ReturnZero(O *, u32);
 
 static inline P *func_sel(O *o, u32 x) {
     if (o == 0) return 0;
@@ -75,7 +75,7 @@ s32 func_ov012_02134da4(O *o, M *m)
         if (o->f4) func_020b1fdc(o);
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

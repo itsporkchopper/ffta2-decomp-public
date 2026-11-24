@@ -41,7 +41,7 @@ typedef struct {
     O *f50;
 } W;
 extern s32 func_020d0bf8(s32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_ov007_0213e584(E *, u32);
 extern void *func_020e5f60(void *);
 extern void func_020b278c(O *, s32, s32, s32, s32);
@@ -54,7 +54,7 @@ extern void func_020b2658(O *);
 extern void func_020f6cc0(void *, u32);
 extern void func_020a2ae8(s32);
 extern void func_020e5560(void *);
-extern s32 func_020b27f8(O *, s32);
+extern s32 Stub_ReturnZero(O *, s32);
 
 static inline BOOL chk39(void) { return func_020d0bf8(0x39) != 0; }
 s32 func_020f6d58(O *o, Msg *m)
@@ -74,7 +74,7 @@ s32 func_020f6d58(O *o, Msg *m)
         tab = o->f88;
         w.f4c = *(u8 *)tab;
         w.f50 = o;
-        func_02009594(&w, 0, 0x4c);
+        MI_CpuFill8(&w, 0, 0x4c);
         z = 0;
         w.f20 = z;
         w.f24 = z;
@@ -142,7 +142,7 @@ s32 func_020f6d58(O *o, Msg *m)
         o->f80_3 = 1;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

@@ -5,7 +5,7 @@ typedef struct { u8 pad[0xa]; u8 fa; } Q;
 typedef struct { u8 pad[0x10]; Q *f10; } E;
 extern s32 func_020a3b14(u8 *);
 extern s32 func_020a3b34(u8 *, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern T *func_020a370c(s32);
 extern s32 func_020a3754(s32);
 extern s32 func_020a2d50(u32);
@@ -26,7 +26,7 @@ void func_020a39c0(u8 *o, u8 *list, E *e) {
     if (n == 0) {
         return;
     }
-    func_02009594(buf, 0, 0x50);
+    MI_CpuFill8(buf, 0, 0x50);
     i = 0;
     goto c1;
 b1:

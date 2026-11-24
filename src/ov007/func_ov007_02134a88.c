@@ -2,7 +2,7 @@
 #include "types.h"
 
 extern void func_020f5520(u32 a);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020f506c(u32 id, void *buf, u32 v);
 extern void func_020f5530(u32 id, u32 v);
 
@@ -22,7 +22,7 @@ void func_ov007_02134a88(u8 *p)
     goto c1;
 b1:
     q = p + 0xcc + i * 0x7c;
-    func_02009594(&buf, 0, 1);
+    MI_CpuFill8(&buf, 0, 1);
     buf.a = q[3];
     buf.b = q[5];
     func_020f506c(*(u16 *)q, &buf, p[i * 0x7c + 0x144]);

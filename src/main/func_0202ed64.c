@@ -23,7 +23,7 @@ extern s32 func_ov000_01ffe35c(s32 a);
 extern s32 func_ov000_01ffeff4(u8 *a, s32 b);
 extern void func_ov000_01fff130(V4 *o, u8 *a, s32 b);
 extern void func_ov000_01ffe41c(V4 *a, s32 b);
-extern void func_ov000_01ffe94c(V4 *a, V4 *b);
+extern void Vec3_AddTo(V4 *a, V4 *b);
 extern s32 func_ov000_01fff668(u8 *a, s32 b);
 extern void func_0202f014(O *o, s32 a, S *s);
 extern void func_0202f1a0(O *o, S *s);
@@ -82,7 +82,7 @@ void func_0202ed64(O *o, s32 t, S *s)
     if (r6->f276) {
         func_ov000_01fff130(&a54, r6->p174, q);
         func_ov000_01ffe41c(&a54, o->cnt - 1);
-        func_ov000_01ffe94c(&o->vac, &a54);
+        Vec3_AddTo(&o->vac, &a54);
         o->vbc.a = 0;
         o->vbc.b = 0;
         o->vbc.c = 0;

@@ -15,7 +15,7 @@ typedef struct {
 extern E data_02124224[];
 extern Blk *func_0201c5dc(u32 a, u32 size, void *fn, u32 z, u32 y);
 extern u32 func_0201c498(void *p, u32 size);
-extern void func_0201a6fc(void *list, void *node);
+extern void NNS_FndAppendListObject(void *list, void *node);
 extern void func_0201bb44(void);
 
 u32 func_0201b3c4(u32 idx, u32 heap, u32 size)
@@ -34,6 +34,6 @@ u32 func_0201b3c4(u32 idx, u32 heap, u32 size)
         return 0;
     }
     b->f8 = r;
-    func_0201a6fc(data_02124224[idx].list, b);
+    NNS_FndAppendListObject(data_02124224[idx].list, b);
     return 1;
 }

@@ -8,9 +8,9 @@ typedef struct {
 } List;
 
 extern List *func_0201a8f8(void *n);
-extern void func_0201a804(List *l, void *n);
+extern void NNS_FndRemoveListObject(List *l, void *n);
 
 void func_0201a99c(void *n)
 {
-    func_0201a804(func_0201a8f8(n), n);
+    NNS_FndRemoveListObject(func_0201a8f8(n), n);
 }

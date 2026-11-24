@@ -7,10 +7,10 @@ extern void func_02090140(u8 *a, u8 *b);
 extern void *func_0205c64c(void *arr, s32 n, s32 x, s32 y, void *o);
 extern s32 func_0205cc84(void *o, s32 x, s32 y);
 extern void *func_0205d774(u32 x, u32 y);
-extern void func_020110d0(void *base, s32 n, s32 sz, void *cmp, s32 e);
+extern void MATH_QSort(void *base, s32 n, s32 sz, void *cmp, s32 e);
 extern s32 func_0205c594(void *a, void *b);
 extern s32 func_02042658(s32 n);
-extern s32 func_02011d18(s32 x);
+extern s32 abs(s32 x);
 extern u16 func_02049d5c(void);
 extern void func_0201f188(void *p);
 
@@ -67,16 +67,16 @@ cy:
         *outx = ax;
         *outy = ay;
     } else {
-        func_020110d0(buf, n, 2, func_0205c594, 0);
-        k = func_02011d18(func_02042658(n - 1));
+        MATH_QSort(buf, n, 2, func_0205c594, 0);
+        k = abs(func_02042658(n - 1));
         if (k >= n) k = n - 1;
-        sum = func_02011d18(P[k][0]) + func_02011d18(P[k][1]);
+        sum = abs(P[k][0]) + abs(P[k][1]);
         first = -1;
         last = -1;
         i = 0;
         goto c3;
 b3:
-        t = func_02011d18(P[i][0]) + func_02011d18(P[i][1]);
+        t = abs(P[i][0]) + abs(P[i][1]);
         if (t == sum) {
             if (first < 0) first = i;
         } else if (first >= 0) {

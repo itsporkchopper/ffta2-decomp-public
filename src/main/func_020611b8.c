@@ -9,7 +9,7 @@ typedef struct O {
     u8 pad[1];
 } O;
 
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_02060d38(O *o, s32 a, s32 b, s32 c);
 extern void func_020610d4(O *o, s32 n, s32 f);
 extern void func_02060e5c(O *o, s32 c);
@@ -21,10 +21,10 @@ void func_020611b8(s32 *out, s32 iters, s32 nout, s32 flag, s32 p5, s32 p6, s32 
     O buf[18];
     s32 n, c, i, a;
 
-    func_02009594(buf, 0, 0xd8);
+    MI_CpuFill8(buf, 0, 0xd8);
     n = func_02060d38(buf, 1, p5, p6);
     if (n == 0) {
-        func_02009594(out, 0, nout * 4);
+        MI_CpuFill8(out, 0, nout * 4);
         return;
     }
     a = flag;

@@ -8,7 +8,7 @@ extern void func_020b278c(void *, s32, s32, s32, s32);
 extern void func_020b25c8(void *);
 extern s32 func_020b4e18(void *, s32);
 extern void func_020a4698(void *, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_020b27f8(void *, s32);
+extern s32 Stub_ReturnZero(void *, s32);
 
 static inline s32 chk(void *o) {
     return (func_020b4e18(o, 8) & 0x200) != 0;
@@ -59,7 +59,7 @@ cond:
         break;
     }
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

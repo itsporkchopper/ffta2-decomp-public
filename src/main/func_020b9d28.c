@@ -3,7 +3,7 @@
 typedef struct U U;
 
 extern u32 func_020b4e18(U *u, u32 n);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u16 func_020b99cc(U *u, u16 *arr, s32 kind);
 
 static inline BOOL z6(U *u)
@@ -20,7 +20,7 @@ void func_020b9d28(u16 *out, U *u, u16 *arr)
 {
     u32 r7;
 
-    if (out != 0) func_02009594(out, 0, 0x10);
+    if (out != 0) MI_CpuFill8(out, 0, 0x10);
     if (z6(u)) return;
     if (tm(u, 0x20)) return;
     r7 = 0;

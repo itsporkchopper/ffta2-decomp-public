@@ -87,9 +87,9 @@ extern u32 data_027e1174[];
 extern u32 data_027e1068;
 extern u32 func_ov000_01ffcf68(void);
 extern void func_02000d70(u32, void *);
-extern void func_02004be4(void *);
-extern u32 func_020050fc(void *, void *);
-extern u32 func_02004f78(void *);
+extern void G3_MultMtx44(void *);
+extern u32 G3X_GetPositionTestResult(void *, void *);
+extern u32 G3X_GetClipMtx(void *);
 extern void func_ov000_01ffaecc(void *, u32, u32);
 
 void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 a5)
@@ -118,7 +118,7 @@ void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 
     r4->f48 = a8->y;
     r4->f4c = a8->z;
     *(vu32 *)0x4000444 = 0;
-    func_02004be4((u8 *)r4 + 0x14);
+    G3_MultMtx44((u8 *)r4 + 0x14);
     { u32 w0, w1, w2; w2 = a2[2]; w0 = a2[0]; w1 = a2[1];
     *(vu32 *)0x40005c4 = w0 | (w1 << 16);
     *(vu32 *)0x40005c4 = w2; }
@@ -143,8 +143,8 @@ void func_ov000_01ffb53c(Src *p, u32 a1, V3 *a8, u16 *a2, u16 *a3, s32 *a4, u32 
     r4->f9c = a2[9] | ((u32)a2[10] << 16);
     r4->fa0 = a2[11];
     *(P8 *)&r4->fa4 = *(P8 *)data_027e1174;
-    do { } while (func_020050fc(&t, &q) != 0);
+    do { } while (G3X_GetPositionTestResult(&t, &q) != 0);
     func_ov000_01ffaecc(r4, 0xac, t.c);
-    do { } while (func_02004f78((u8 *)r4 + 0x14) != 0);
+    do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;
 }

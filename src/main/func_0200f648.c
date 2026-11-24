@@ -2,12 +2,12 @@
 typedef struct { u32 f0; u32 f4; u8 pad8[0x10]; u32 f18; u32 f1c; u32 f20; u32 f24; u32 f28; u32 f2c; u32 f30; u32 f34; u32 f38; u32 f3c; u32 f40; u32 f44; u8 f48; u8 pad49[3]; u32 f4c; } Q;
 typedef struct { Q *f0; } G;
 extern G data_02120b20;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 void func_0200f648(s32 a) {
     Q *q = data_02120b20.f0;
     u32 bit;
     u32 kind;
-    func_02009594(&q->f18, 0, 0x48);
+    MI_CpuFill8(&q->f18, 0, 0x48);
     q->f4 = a;
     q->f4c = 0x3f;
     if (a == 0) return;

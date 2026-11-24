@@ -31,8 +31,8 @@ typedef struct {
     u8 pd4[0xc];
     u8 *fe0;
 } S;
-extern void func_02009594(void *, s32, s32);
-extern void func_02009650(void *, void *, s32);
+extern void MI_CpuFill8(void *, s32, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern void *func_0201f134(s32, s32, s32, s32);
 extern void func_0201f188(void *);
 #pragma opt_strength_reduction off
@@ -61,9 +61,9 @@ void func_0208b840(S *s)
     sz2 = n * 0x3c;
     sz = sz2 + n * 2;
     buf = func_0201f134(5, sz >= 0 ? sz : -sz, 5, 0);
-    func_02009594(buf, 0, sz);
+    MI_CpuFill8(buf, 0, sz);
     arr = (u16 *)((u8 *)buf + sz2);
-    func_02009650(s->fd0->e, buf, sz2);
+    MI_CpuCopy8(s->fd0->e, buf, sz2);
     s->h16 = 0;
     i = 0;
     goto cA;
@@ -112,7 +112,7 @@ cC:
     goto cD;
 bD:
     e1 = &s->fd0->e[i];
-    func_02009650(&buf[arr[i]], e1, 0x3c);
+    MI_CpuCopy8(&buf[arr[i]], e1, 0x3c);
     i++;
 cD:
     if ((s32)i < s->h16) goto bD;
@@ -140,7 +140,7 @@ cE:
     goto cF;
 bF:
     e1 = &s->fd0->e[i];
-    func_02009650(&buf[arr[i]], e1, 0x3c);
+    MI_CpuCopy8(&buf[arr[i]], e1, 0x3c);
     i++;
 cF:
     if (i < n) goto bF;

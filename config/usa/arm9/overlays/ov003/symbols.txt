@@ -52,7 +52,7 @@ func_ov003_021372b8 kind:function(arm,size=0x280) addr:0x021372b8
 func_ov003_02137538 kind:function(arm,size=0x1a0) addr:0x02137538
 func_ov003_021376d8 kind:function(arm,size=0xf8) addr:0x021376d8
 func_ov003_021377d0 kind:function(arm,size=0x50) addr:0x021377d0
-func_ov003_02137820 kind:function(arm,size=0xd04) addr:0x02137820
+WorldMap_Init kind:function(arm,size=0xd04) addr:0x02137820
 func_ov003_02138524 kind:function(arm,size=0xf8) addr:0x02138524
 func_ov003_0213861c kind:function(arm,size=0x248) addr:0x0213861c
 func_ov003_02138864 kind:function(arm,size=0x5c) addr:0x02138864
@@ -172,4 +172,4 @@ data_ov003_0213f034 kind:data(any) addr:0x0213f034
 data_ov003_0213f048 kind:data(any) addr:0x0213f048
 data_ov003_0213f064 kind:data(any) addr:0x0213f064
 data_ov003_0213f07c kind:data(any) addr:0x0213f07c
-data_ov003_0213f0a0 kind:bss addr:0x0213f0a0
+gWorldMap kind:bss addr:0x0213f0a0

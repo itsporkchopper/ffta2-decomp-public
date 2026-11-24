@@ -1,11 +1,11 @@
 #include "types.h"
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-extern u8 *data_ov004_0213e0c8[];
+extern u8 *gAuction[];
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u16 func_020a4e88(u32 a);
 extern void func_ov004_02135a80(u16 *a, u16 *b, u16 *c, s32 d, s32 e);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020a42d0(u32 a, void *b, u32 c, s32 flag);
 
 typedef struct {
@@ -23,12 +23,12 @@ void func_ov004_02135b34(u8 *self)
     u8 *g;
     s32 idx;
 
-    g = data_ov004_0213e0c8[2];
+    g = gAuction[2];
     if (*(u32 *)(g + 0x50) == 0) return;
     r6 = *(s32 *)(g + 0x60);
     r4 = _s32_div_f((s32)((u32)r6 * 0xd1), *(s32 *)(g + 0x64));
     if (r4 == 0) return;
-    g = data_ov004_0213e0c8[2];
+    g = gAuction[2];
     if (r4 > 0xd1) r4 = 0xd1;
     idx = *(s8 *)(g + 0x96d);
     r5 = *(s32 *)(g + 0x9a4);
@@ -45,7 +45,7 @@ void func_ov004_02135b34(u8 *self)
     func_ov004_02135a80(&v0, &v1, &v2, _s32_div_f((s32)((u32)r6 << 8), r8), 2);
     r6 = _s32_div_f((s32)((u32)r6 * 5), r8);
     if (r6 > 5) r6 = 5;
-    func_02009594(&s, 0, 0x20);
+    MI_CpuFill8(&s, 0, 0x20);
     {
         u16 one;
         s32 m;
@@ -79,5 +79,5 @@ void func_ov004_02135b34(u8 *self)
         s.l = one;
         s.k = k;
     }
-    func_020a42d0(*(u32 *)(data_ov004_0213e0c8[2] + 0x50), &s, *(u32 *)(self + 0x44), 1);
+    func_020a42d0(*(u32 *)(gAuction[2] + 0x50), &s, *(u32 *)(self + 0x44), 1);
 }

@@ -6,7 +6,7 @@
 #pragma opt_strength_reduction off
 
 extern void func_01ff9218(void *, const char *, ...);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_020b4e18(u32 a, u32 b);
 extern u32 func_020b82c8(u32 a, u32 b);
 extern u32 func_020b8664(u32 a, u32 b);
@@ -130,16 +130,16 @@ s32 func_0206776c(u8 *self)
     u8 *p14;
     s32 r10;
     s32 r11;
-    func_02009594(en, 0, 0xa8);
+    MI_CpuFill8(en, 0, 0xa8);
     func_01ff9218(self, data_0211c4cc, &A, &B, &C);
     A0 = A;
-    func_02009594(&t74, 0, 0x14);
+    MI_CpuFill8(&t74, 0, 0x14);
     t74.b6 = 1;
     t74.lo = 0;
 top:
     r6 = 0;
     r7 = r6;
-    func_02009594(&w[0], r6, 0x10);
+    MI_CpuFill8(&w[0], r6, 0x10);
     r5 = r6;
     t74.h0c = func_020b4e18(A, 0x1f);
     t74.h0e = func_020b4e18(A, 0x1d);
@@ -161,13 +161,13 @@ top:
     if ((*(u32 *)(self + 0x208) & 0x8000000) == 0) goto fin;
     switch (*(u32 *)(self + 0x208) & 0xff) {
     case 1: case 2: case 3: case 4:
-        func_02009594(&w[0], 0, 0x10);
+        MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f4 = 0;
         w[0].f0 = 0x31f;
         r5 = *(u32 *)(self + 0x208) & 0xff;
         break;
     case 5:
-        func_02009594(&w[0], 0, 0x10);
+        MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0x39;
         w[0].f4 = (u16)func_020b82c8(0x39, 3);
         r5 = *(u32 *)(self + 0x208);
@@ -175,7 +175,7 @@ top:
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 6:
-        func_02009594(&w[0], 0, 0x10);
+        MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0xc1;
         w[0].f4 = (u16)func_020b82c8(0xc1, 0x1d);
         r5 = *(u32 *)(self + 0x208);
@@ -183,7 +183,7 @@ top:
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 7:
-        func_02009594(&w[0], 0, 0x10);
+        MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0xd9;
         w[0].f4 = (u16)func_020b82c8(0xd9, 0x1b);
         r5 = *(u32 *)(self + 0x208);
@@ -191,7 +191,7 @@ top:
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 8:
-        func_02009594(&w[0], 0, 0x10);
+        MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0xf9;
         w[0].f4 = (u16)func_020b82c8(0xf9, 0x20);
         r5 = *(u32 *)(self + 0x208);
@@ -199,7 +199,7 @@ top:
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 9:
-        func_02009594(&w[0], 0, 0x10);
+        MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0xbc;
         w[0].f4 = (u16)func_020b82c8(0xbc, 0x14);
         r5 = *(u32 *)(self + 0x208);
@@ -207,7 +207,7 @@ top:
         *(u32 *)(self + 0x208) = 0x80000000;
         break;
     case 10:
-        func_02009594(&w[0], 0, 0x10);
+        MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0x3d;
         w[0].f4 = (u16)func_020b82c8(0x3d, 3);
         r5 = *(u32 *)(self + 0x208);
@@ -216,7 +216,7 @@ top:
         break;
     case 12:
         func_020a0798(0);
-        func_02009594(&w[0], 0, 0x10);
+        MI_CpuFill8(&w[0], 0, 0x10);
         w[0].f0 = 0x70;
         w[0].f4 = (u16)func_020b82c8(0x70, 0xa);
         func_0205d83c((void *)func_0205d828(func_020672ec() + 0x1b8 + 0x9c00, A), &en[0].b0, &en[0].b1);
@@ -236,7 +236,7 @@ top:
         func_020700dc(func_020672ec() + 0x6c + 0xc400);
         r4 = 1;
         WAITWHILE(func_020701f8(func_020672ec() + 0x6c + 0xc400) == 0)
-        func_02009594(&w[0], 0, 0x10);
+        MI_CpuFill8(&w[0], 0, 0x10);
         r4 = A;
         r4 = func_020751f8(&en[0], func_020672ec(), r4, 0, &w[0], &t74, 1, r4);
         func_020e0834();
@@ -301,7 +301,7 @@ e78:
     for (;;) {
         fl20 = 0;
         r6 = (u32)&en[r7];
-        func_02009594((void *)r6, 0, 0x1c);
+        MI_CpuFill8((void *)r6, 0, 0x1c);
         if (func_020c37a8(A) != 0) {
             u32 ty = ((u8 (*)[16])((u8 *)w + 8))[r7][0];
             if (ty == 9) func_020c0154(0, 0x139, 1);
@@ -323,9 +323,9 @@ e78:
         if (r7 == 0 && st != 0 && ((u8 (*)[16])((u8 *)w + 8))[r7][0] == 9) {
             r7++;
             r8 = (u32)&en[r7];
-            func_02009594((void *)r8, 0, 0x1c);
+            MI_CpuFill8((void *)r8, 0, 0x1c);
             p14 = (u8 *)&w[r7];
-            func_02009594(p14, 0, 0x10);
+            MI_CpuFill8(p14, 0, 0x10);
             t40 = t74;
             r6 = (r7 - 1) * 0x1c;
             t40.lo = 6;
@@ -350,7 +350,7 @@ l18c:
                 r7--;
                 goto f230;
             }
-            func_02009594((u8 *)en + r4, r6, 0x1c);
+            MI_CpuFill8((u8 *)en + r4, r6, 0x1c);
             r9 = A;
             {
                 u32 ok;

@@ -5,7 +5,7 @@ typedef struct { s32 a; s32 b; } P;
 typedef struct { u8 pad0[0x10]; u8 *d; u8 pad1[0x24c - 0x14]; P p[2]; } O;
 extern s32 func_02030e0c(O *o, void *a, s32 b);
 extern void func_02031d54(O *o);
-extern s32 func_ov000_01ffe3bc(s32 a);
+extern s32 Rand_NextBelow(s32 a);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 s32 func_02031c98(O *o, void *a, s32 b)
@@ -26,9 +26,9 @@ body:
     {
         off = i * 0xd8;
         if (*(s32 *)(pa + off) == 0) o->p[i].a = z1;
-        else o->p[i].a = func_ov000_01ffe3bc(*(s32 *)(pa + off));
+        else o->p[i].a = Rand_NextBelow(*(s32 *)(pa + off));
         if (*(s32 *)(pb + off) == 0) o->p[i].b = 0;
-        else o->p[i].b = func_ov000_01ffe3bc(*(s32 *)(pb + off));
+        else o->p[i].b = Rand_NextBelow(*(s32 *)(pb + off));
     }
     i++;
 cond:

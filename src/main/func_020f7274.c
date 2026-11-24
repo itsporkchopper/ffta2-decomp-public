@@ -36,7 +36,7 @@ extern u8 data_0211b3ec[][3];
 extern char abs_0000b00a[];
 extern char abs_0000b05f[];
 extern char abs_0000aff1[];
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void *func_020f6b74(s32, void *);
 extern void func_020f7164(O *);
 extern void func_ov007_0213dd6c(void *, s32);
@@ -69,7 +69,7 @@ s32 func_020f7274(O *o, u32 st)
     if (o->state == st) return 1;
     switch (st) {
     case 2:
-        func_02009594(&sa, 0, 8);
+        MI_CpuFill8(&sa, 0, 8);
         sa.fl1 = 1;
         o->fc8 = func_020f6b74(0, &sa);
         func_020f7164(o);
@@ -95,7 +95,7 @@ s32 func_020f7274(O *o, u32 st)
         s32 r;
         func_020f7164(o);
         r = func_ov007_0213e5c0(o->b88, data_02131b7c[0].p->b0);
-        func_02009594(&sb, 0, 8);
+        MI_CpuFill8(&sb, 0, 8);
         sb.fl0 = 1;
         sb.fl1 = 1;
         sb.a = r;
@@ -118,7 +118,7 @@ s32 func_020f7274(O *o, u32 st)
         break;
     case 11:
         if (o->fd4 != 0) func_ov007_0213dedc(o->fd4);
-        func_02009594(&sc, 0, 4);
+        MI_CpuFill8(&sc, 0, 4);
         o->f84_3 = func_020f71e4(o);
         p = data_02131b7c[0].p;
         sc.fl0 = o->f84_3;

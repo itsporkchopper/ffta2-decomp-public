@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 typedef struct { u8 pad0[8]; u8 f8; u8 pad9[0x1b]; u8 f24; u8 f25; } G;
 extern G *data_02131168;
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 extern s32 func_020c08a0(u16 *a, u16 *b);
 s32 func_020c0720(u16 *a, u16 *b)
 {
@@ -24,8 +24,8 @@ s32 func_020c0720(u16 *a, u16 *b)
     cx = g->f24;
     cy = g->f25;
     y = *b;
-    d1 = func_02011d18(rx - cx) + func_02011d18(qx - cy);
-    d2 = func_02011d18((s8)(y % n) - cx) + func_02011d18((s8)(y / n) - cy);
+    d1 = abs(rx - cx) + abs(qx - cy);
+    d2 = abs((s8)(y % n) - cx) + abs((s8)(y / n) - cy);
     if (d1 < d2) return -1;
     if (d1 > d2) return 1;
     return func_020c08a0(a, b);

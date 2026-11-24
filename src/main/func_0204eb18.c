@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02009594(void *p, int v, int n);
+extern void MI_CpuFill8(void *p, int v, int n);
 extern void func_0208610c(s32);
 void func_0204eb18(u8 *p)
 {
@@ -18,8 +18,8 @@ void func_0204eb18(u8 *p)
     *(s32 *)(p + 0x18) = z - 1;
     *(s32 *)(p + 0x1c) = z;
     p[0x20] = z;
-    func_02009594(p + 0x24, 0, 0x80);
-    func_02009594(p + 0xa4, 0, 0x20);
+    MI_CpuFill8(p + 0x24, 0, 0x80);
+    MI_CpuFill8(p + 0xa4, 0, 0x20);
     i = 0;
     goto c;
  b: ((s16 *)(p + 0xac))[i] = -1; i++;

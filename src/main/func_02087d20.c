@@ -5,10 +5,10 @@ typedef struct { s32 k; u8 pad[28]; } E;
 extern struct { u8 pad[0x2b6]; u8 f2b6; u8 f2b7; } data_0212eb3c;
 extern E data_0212eb70[];
 extern u16 data_0212ead0[];
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020859f0(s32 a, s32 b, s32 c);
 extern void func_02085a18(s32 a, s32 b, s32 c, u8 *r, u8 *g, u8 *bl);
-extern void func_02007b7c(void *p, u32 n);
+extern void DC_FlushRange(void *p, u32 n);
 extern void func_02006190(void);
 extern void func_020061c4(void *p, u32 d, u32 n);
 extern void func_02006230(void);
@@ -37,7 +37,7 @@ b1:
     i++;
 c1:
     if (i < data_0212eb3c.f2b6) goto b1;
-    func_02009594(data_0212ead0, 0, n);
+    MI_CpuFill8(data_0212ead0, 0, n);
     i = 0;
     goto c2;
 b2:
@@ -52,7 +52,7 @@ b2:
     i++;
 c2:
     if (i < n / 2) goto b2;
-    func_02007b7c(data_0212ead0, 0x40);
+    DC_FlushRange(data_0212ead0, 0x40);
     func_02006190();
     func_020061c4(data_0212ead0, dst, n);
     func_02006230();

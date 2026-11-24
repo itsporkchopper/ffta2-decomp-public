@@ -20,7 +20,7 @@ extern s32 func_ov013_02136230(s32 a, s32 b, s32 c);
 extern s32 func_ov013_0213668c(void);
 extern s32 func_ov013_021366ec(void);
 extern s32 func_ov013_0213732c(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
-extern void func_020093e0(void *src, void *dst, u32 n);
+extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
 extern void func_ov013_02137e80(B *p, s32 v);
 extern void func_ov013_02137db4(B *p, s32 v, void *q);
 extern void func_ov013_02137abc(void);
@@ -80,7 +80,7 @@ s32 func_ov013_02137774(B *p, void *a, void *b)
         if (p->fc != p->fa) {
             idx = p->fc << 9;
             *(u16 *)((u8 *)p + idx) |= 1;
-            func_020093e0((u8 *)p + (p->fc << 9), b, 0x200);
+            MIi_CpuCopy16((u8 *)p + (p->fc << 9), b, 0x200);
             slot = 1;
             ret = 0;
             p->f1a = *(u16 *)((u8 *)p + p->fc * 2 + 0x800);
@@ -109,7 +109,7 @@ s32 func_ov013_02137774(B *p, void *a, void *b)
             if (!(r & 1)) {
                 *(u16 *)((u8 *)p + idx) = r | 1;
             } else {
-                func_020093e0((u8 *)p + idx, b, 0x200);
+                MIi_CpuCopy16((u8 *)p + idx, b, 0x200);
                 t = 1;
                 ret = 0;
                 p->f1a = *(u16 *)((u8 *)p + p->fc * 2 + 0x800);
@@ -118,7 +118,7 @@ s32 func_ov013_02137774(B *p, void *a, void *b)
         }
         if (t != 0) {
             q = (u8 *)p + (p->fa << 9);
-            func_020093e0(a, q + 0x20, p->f10);
+            MIi_CpuCopy16(a, q + 0x20, p->f10);
             r = func_ov013_0213732c(func_ov013_02137abc, p, q + 0x20, p->f10, p->fe, p->f16, 1);
             p->fa = (p->fa + 1) & 3;
             if (r != 2 && r != 0) {

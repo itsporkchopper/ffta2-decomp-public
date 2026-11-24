@@ -93,7 +93,7 @@ src/itcm/func_01ff8554.c:
     complete
     .text       start:0x01ff8554 end:0x01ff85b8
 
-src/itcm/func_01ff85b8.c:
+src/itcm/MI_SendGXCommand.c:
     complete
     .text       start:0x01ff85b8 end:0x01ff864c
 
@@ -101,67 +101,67 @@ src/itcm/func_01ff864c.c:
     complete
     .text       start:0x01ff864c end:0x01ff8678
 
-src/itcm/func_01ff8b20.c:
+src/itcm/ScriptOp_Eq.c:
     complete
     .text       start:0x01ff8b20 end:0x01ff8b84
 
-src/itcm/func_01ff8678.c:
+src/itcm/ScriptOp_Add.c:
     complete
     .text       start:0x01ff8678 end:0x01ff86d4
 
-src/itcm/func_01ff86d4.c:
+src/itcm/ScriptOp_Sub.c:
     complete
     .text       start:0x01ff86d4 end:0x01ff8730
 
-src/itcm/func_01ff8730.c:
+src/itcm/ScriptOp_Mul.c:
     complete
     .text       start:0x01ff8730 end:0x01ff878c
 
-src/itcm/func_01ff87e8.c:
+src/itcm/ScriptOp_BitOr.c:
     complete
     .text       start:0x01ff87e8 end:0x01ff8850
 
-src/itcm/func_01ff8850.c:
+src/itcm/ScriptOp_BitAnd.c:
     complete
     .text       start:0x01ff8850 end:0x01ff88b8
 
-src/itcm/func_01ff88b8.c:
+src/itcm/ScriptOp_BitXor.c:
     complete
     .text       start:0x01ff88b8 end:0x01ff8920
 
-src/itcm/func_01ff8920.c:
+src/itcm/ScriptOp_Shl.c:
     complete
     .text       start:0x01ff8920 end:0x01ff8988
 
-src/itcm/func_01ff8988.c:
+src/itcm/ScriptOp_Shr.c:
     complete
     .text       start:0x01ff8988 end:0x01ff89f0
 
-src/itcm/func_01ff8b84.c:
+src/itcm/ScriptOp_Ge.c:
     complete
     .text       start:0x01ff8b84 end:0x01ff8be8
 
-src/itcm/func_01ff8be8.c:
+src/itcm/ScriptOp_Gt.c:
     complete
     .text       start:0x01ff8be8 end:0x01ff8c4c
 
-src/itcm/func_01ff8c4c.c:
+src/itcm/ScriptOp_Le.c:
     complete
     .text       start:0x01ff8c4c end:0x01ff8cb0
 
-src/itcm/func_01ff8cb0.c:
+src/itcm/ScriptOp_Lt.c:
     complete
     .text       start:0x01ff8cb0 end:0x01ff8d14
 
-src/itcm/func_01ff8d14.c:
+src/itcm/ScriptOp_Ne.c:
     complete
     .text       start:0x01ff8d14 end:0x01ff8d78
 
-src/itcm/func_01ff8d78.c:
+src/itcm/ScriptOp_LogicalAnd.c:
     complete
     .text       start:0x01ff8d78 end:0x01ff8df4
 
-src/itcm/func_01ff8df4.c:
+src/itcm/ScriptOp_LogicalOr.c:
     complete
     .text       start:0x01ff8df4 end:0x01ff8e70
 
@@ -189,7 +189,7 @@ src/itcm/func_01ff83a8.c:
     complete
     .text       start:0x01ff83a8 end:0x01ff8480
 
-src/itcm/func_01ff878c.c:
+src/itcm/ScriptOp_Div.c:
     complete
     .text       start:0x01ff878c end:0x01ff87e8
 

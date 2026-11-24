@@ -25,10 +25,10 @@ extern void func_ov000_01ffd29c(void *, void *);
 extern void func_ov000_01ffe980(void *, void *);
 extern void func_ov000_01ffe528(void *, void *, void *);
 extern void func_ov000_01ffd3bc(void *, u32);
-extern void func_02001ec0(void *);
-extern s32 func_020031a0();
+extern void MTX_Identity44_(void *);
+extern s32 FX_Atan2Idx();
 extern void func_020363b0(void *, void *, void *, s32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 
 s32 func_020351ec(O *o, I *in) {
     L l;
@@ -54,15 +54,15 @@ s32 func_020351ec(O *o, I *in) {
         func_ov000_01ffd29c(&l.v10, &l.v10);
         l.v0 = data_02128d4c;
         func_ov000_01ffe980(&l.v0, &l.v10);
-        l.v0.w[1] = func_020031a0(l.v0.w[0], l.v0.w[2]);
-        func_02001ec0(&l.m20);
+        l.v0.w[1] = FX_Atan2Idx(l.v0.w[0], l.v0.w[2]);
+        MTX_Identity44_(&l.m20);
         func_ov000_01ffd3bc(&l.m20, l.v0.w[1]);
         break;
     case 0: case 1: case 2: case 3:
         break;
     }
     func_020363b0((void *)o->f28, &in->v40, b, o->h18);
-    func_02009650((void *)o->f2c, c, o->h18 << 3);
-    func_02009650((void *)o->f24, a, o->h16 << 4);
+    MI_CpuCopy8((void *)o->f2c, c, o->h18 << 3);
+    MI_CpuCopy8((void *)o->f24, a, o->h16 << 4);
     return 1;
 }

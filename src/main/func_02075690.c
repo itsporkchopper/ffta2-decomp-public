@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void *func_020427b8(u32 n);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void *func_020415a0(void *list, void *node);
 
 typedef struct { u32 flags; u32 w4; u32 w8; u32 wc; u32 pad[7]; } E;
@@ -23,7 +23,7 @@ body:
     off = i * 0x2c;
     if (*(u32 *)(e + off) & 0x80) {
         nd = func_020427b8(0x20);
-        func_02009594(nd, 0, 0x20);
+        MI_CpuFill8(nd, 0, 0x20);
         nd->v.w = arg;
         if (*(u32 *)(e + off + 0xc) == 0x93) nd->kind = 2;
         else nd->kind = 3;
@@ -31,40 +31,40 @@ body:
     }
     if (*(u32 *)(e + off) & 0x40) {
         nd = func_020427b8(0x20);
-        func_02009594(nd, 0, 0x20);
+        MI_CpuFill8(nd, 0, 0x20);
         nd->v.h = *(u32 *)(e + off + 8);
         nd->kind = 0;
         o->list = func_020415a0(o->list, nd);
     }
     if (*(u32 *)(e + off) & 0x20000) {
         nd = func_020427b8(0x20);
-        func_02009594(nd, 0, 0x20);
+        MI_CpuFill8(nd, 0, 0x20);
         nd->v.h = *(u32 *)(e + off + 8);
         nd->kind = 5;
         o->list = func_020415a0(o->list, nd);
     }
     if (*(u32 *)(e + off) & 0x10000) {
         nd = func_020427b8(0x20);
-        func_02009594(nd, 0, 0x20);
+        MI_CpuFill8(nd, 0, 0x20);
         nd->v.h = *(u32 *)(e + off + 8);
         nd->kind = 1;
         o->list = func_020415a0(o->list, nd);
     }
     if (*(u32 *)(e + off) & 0x40000) {
         nd = func_020427b8(0x20);
-        func_02009594(nd, 0, 0x20);
+        MI_CpuFill8(nd, 0, 0x20);
         nd->kind = 4;
         o->list = func_020415a0(o->list, nd);
     }
     if (*(u32 *)(e + off) & 0x1000000) {
         nd = func_020427b8(0x20);
-        func_02009594(nd, 0, 0x20);
+        MI_CpuFill8(nd, 0, 0x20);
         nd->kind = 6;
         o->list = func_020415a0(o->list, nd);
     }
     if (*(u32 *)(e + off) & 0x2000000) {
         nd = func_020427b8(0x20);
-        func_02009594(nd, 0, 0x20);
+        MI_CpuFill8(nd, 0, 0x20);
         nd->kind = 7;
         o->list = func_020415a0(o->list, nd);
     }

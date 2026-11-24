@@ -5,7 +5,7 @@ typedef struct {
     u16 pad6;
     u32 e[1];
 } R;
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 func_ov007_0213e298(u32 a);
 extern u8 *func_020cb288(u32 a);
 extern u32 func_020f524c(u32 a);
@@ -19,7 +19,7 @@ void func_ov007_0213e348(R *r, u16 id)
     u32 fl;
     s32 i;
     if (id == 0) return;
-    func_02009594(r, 0, 0x20);
+    MI_CpuFill8(r, 0, 0x20);
     r->id = id;
     r->b2 = func_ov007_0213e298(id);
     r->b3 = func_020cb288(id)[0x29];

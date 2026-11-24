@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct { s16 x; s16 pad; s32 p4; s32 p8; void (*cb)(int); } Arg;
 typedef struct { s32 x; s32 y; s32 busy; s32 st; s32 idx; } E;
 
@@ -33,7 +33,7 @@ c1:
     goto c2;
 b2:
     {
-        s8 *flags = (s8 *)(data_ov004_0213e0c8.p + 0x208 + 0x800);
+        s8 *flags = (s8 *)(gAuction.p + 0x208 + 0x800);
         if (flags[i] != 0) {
             u8 *r;
             flags[i] = 0;

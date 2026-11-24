@@ -3,7 +3,7 @@
 #pragma opt_lifetimes off
 typedef struct { u32 b0 : 1; } BF;
 extern BF *func_020a0c74(void);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca90c(s32 a, u32 b, u32 c);
 extern void func_020a0708(s16 *x, s16 *y);
 extern s32 func_0209ffd4(u32 x, u32 y);
@@ -57,7 +57,7 @@ void func_020a0024(u8 *self, u16 k1, u16 k2, s32 x0) {
         kb = 0x80; kc = 0x20; ka = 0x40; kd = 0x10;
         break;
     }
-    if ((x0 & 0xc) && func_020ca3f8(&tb[1], &tb[0]) != 0 && func_020ca90c(0, tb[1], tb[0]) == 0) {
+    if ((x0 & 0xc) && Touch_GetPos(&tb[1], &tb[0]) != 0 && func_020ca90c(0, tb[1], tb[0]) == 0) {
         s32 inside;
         func_020a0708(&hx, &hy);
         inside = inrect(tb[1], tb[0], hy - 8, hx - 0x10, 0x20, 0x10);

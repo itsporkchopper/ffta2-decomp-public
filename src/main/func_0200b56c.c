@@ -19,10 +19,10 @@ struct F {
     D d;
 };
 extern u8 data_0211b99c[];
-extern void func_0200c148(F *);
+extern void FS_InitFile(F *);
 extern void func_0200b138(F *, u32);
-extern s32 func_0200ae98(F *, u32);
-extern void func_02009650(void *, void *, u32);
+extern s32 FSi_TranslateCommand(F *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 static inline BOOL fl(F *o, u32 m) { switch (o->flags & m) { default: return 1; case 0: return 0; } }
 #pragma opt_propagation off
 s32 func_0200b56c(F *o) {
@@ -38,7 +38,7 @@ s32 func_0200b56c(F *o) {
     u32 r8;
     u32 r4;
     u8 *buf;
-    func_0200c148(&l);
+    FS_InitFile(&l);
     l.p = o->p;
     if (fl(o, 0x20)) {
         h = o->h24;
@@ -56,13 +56,13 @@ s32 func_0200b56c(F *o) {
                 if (i == 0) cnt = l.w2c;
                 l.w30 = (u8 *)&l.d;
                 l.w34 = 1;
-                if (func_0200ae98(&l, 3) == 0) {
+                if (FSi_TranslateCommand(&l, 3) == 0) {
                     for (;;) {
                         if (l.d.fc == 0 && *(u32 *)&l.d.h4 == key) {
                             h = l.h24;
                             break;
                         }
-                        if (func_0200ae98(&l, 3) != 0) break;
+                        if (FSi_TranslateCommand(&l, 3) != 0) break;
                     }
                 }
                 if (h != 0x10000) break;
@@ -89,13 +89,13 @@ s32 func_0200b56c(F *o) {
                 func_0200b138(&l, l.w2c);
                 l.w30 = (u8 *)&l.d;
                 l.w34 = 1;
-                if (func_0200ae98(&l, 3) == 0) {
+                if (FSi_TranslateCommand(&l, 3) == 0) {
                     for (;;) {
                         if (l.d.fc != 0 && l.d.h4 == r7) {
                             r8 += l.d.f10 + 1;
                             break;
                         }
-                        if (func_0200ae98(&l, 3) != 0) break;
+                        if (FSi_TranslateCommand(&l, 3) != 0) break;
                     }
                 }
                 r7 = l.h24;
@@ -115,21 +115,21 @@ s32 func_0200b56c(F *o) {
         else if (x <= 0xff00) sz = 2;
         else sz = 3;
     }
-    func_02009650(p, buf, sz);
-    func_02009650(data_0211b99c, buf + (off + sz), 2);
+    MI_CpuCopy8(p, buf, sz);
+    MI_CpuCopy8(data_0211b99c, buf + (off + sz), 2);
     func_0200b138(&l, h);
     if (key != 0x10000) {
         u32 n;
         l.w30 = (u8 *)&l.d;
         l.w34 = 0;
-        if (func_0200ae98(&l, 3) == 0) {
+        if (FSi_TranslateCommand(&l, 3) == 0) {
             for (;;) {
                 if (l.d.fc == 0 && *(u32 *)&l.d.h4 == key) break;
-                if (func_0200ae98(&l, 3) != 0) break;
+                if (FSi_TranslateCommand(&l, 3) != 0) break;
             }
         }
         n = l.d.f10 + 1;
-        func_02009650(l.d.name, buf + r4 - n, n);
+        MI_CpuCopy8(l.d.name, buf + r4 - n, n);
         r4 -= n;
     } else {
         *(buf + r4 - 1) = 0;
@@ -142,15 +142,15 @@ s32 func_0200b56c(F *o) {
             l.w34 = 0;
             buf[r4 - 1] = 0x2f;
             r4 -= 1;
-            if (func_0200ae98(&l, 3) == 0) {
+            if (FSi_TranslateCommand(&l, 3) == 0) {
                 for (;;) {
                     if (l.d.fc != 0 && l.d.h4 == h) {
                         h = l.d.f10;
-                        func_02009650(l.d.name, buf + r4 - h, h);
+                        MI_CpuCopy8(l.d.name, buf + r4 - h, h);
                         r4 -= h;
                         break;
                     }
-                    if (func_0200ae98(&l, 3) != 0) break;
+                    if (FSi_TranslateCommand(&l, 3) != 0) break;
                 }
             }
             h = l.h24;

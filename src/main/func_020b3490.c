@@ -53,7 +53,7 @@ extern void func_02050890(W *w, s32 x);
 extern void func_020508f0(W *w);
 extern u32 func_020b3968(T *t);
 extern s32 _s32_div_f(s32 a, s32 b);
-extern s32 func_020b27f8(S *s, s32 x);
+extern s32 Stub_ReturnZero(S *s, s32 x);
 
 s32 func_020b3490(S *s, s32 *msg)
 {
@@ -95,7 +95,7 @@ s32 func_020b3490(S *s, s32 *msg)
         func_020508f0(&w);
     }
         } else {
-            return func_020b27f8(s, 0);
+            return Stub_ReturnZero(s, 0);
         }
     }
     return 0;

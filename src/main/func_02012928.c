@@ -43,7 +43,7 @@ extern const char data_0211bd1c[4];
 extern const char data_0211bd20[4];
 
 extern void func_02017918(Form *form, double x, Dec *dec);
-extern double func_02016b14(double x);
+extern double fabs(double x);
 extern char *func_020123e0(s32 num, char *buff, Fmt f);
 
 char *func_02012928(double x, char *buff, Fmt f)
@@ -83,7 +83,7 @@ char *func_02012928(double x, char *buff, Fmt f)
     form.digits = 0x20;
     func_02017918(&form, xc, &dec);
 
-    if (func_02016b14(x) == 0.0) {
+    if (fabs(x) == 0.0) {
         p = bf - 6;
         sB6 = (const B6 *)data_0211bcec;
         *(B6 *)p = *sB6;

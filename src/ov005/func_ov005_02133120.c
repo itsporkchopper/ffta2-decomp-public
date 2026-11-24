@@ -15,7 +15,7 @@ typedef struct {
 } S;
 
 extern S *data_ov005_02138dc0;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02101bc0(void *, s32, s32);
 
 void func_ov005_02133120(s32 x)
@@ -25,11 +25,11 @@ void func_ov005_02133120(s32 x)
     B28 *q;
 
     p = &data_ov005_02138dc0->b0;
-    func_02009594(p, 0, 0x24);
+    MI_CpuFill8(p, 0, 0x24);
     p->a = -1;
     p->b = 5;
     p = &data_ov005_02138dc0->b1;
-    func_02009594(p, 0, 0x24);
+    MI_CpuFill8(p, 0, 0x24);
     p->a = -1;
     p->b = 5;
     data_ov005_02138dc0->b0.flag |= 1;
@@ -37,28 +37,28 @@ void func_ov005_02133120(s32 x)
     data_ov005_02138dc0->b1.flag |= 1;
     data_ov005_02138dc0->b1.b = x;
     r = &data_ov005_02138dc0->b2;
-    func_02009594(r, 0, 0x24);
+    MI_CpuFill8(r, 0, 0x24);
     r->a = -1;
     q = &data_ov005_02138dc0->b3;
-    func_02009594(q, 0, 0x28);
+    MI_CpuFill8(q, 0, 0x28);
     q->a = -1;
     q->b = 5;
     data_ov005_02138dc0->b3.flag = 1;
     data_ov005_02138dc0->b3.b = x;
     q = &data_ov005_02138dc0->b4;
-    func_02009594(q, 0, 0x28);
+    MI_CpuFill8(q, 0, 0x28);
     q->a = -1;
     q->b = 5;
     data_ov005_02138dc0->b4.flag = 1;
     data_ov005_02138dc0->b4.b = x;
     q = &data_ov005_02138dc0->b5;
-    func_02009594(q, 0, 0x28);
+    MI_CpuFill8(q, 0, 0x28);
     q->a = -1;
     q->b = 5;
     data_ov005_02138dc0->b5.flag = 1;
     data_ov005_02138dc0->b5.b = x;
     q = &data_ov005_02138dc0->b6;
-    func_02009594(q, 0, 0x28);
+    MI_CpuFill8(q, 0, 0x28);
     q->a = -1;
     q->b = 5;
     data_ov005_02138dc0->b6.flag = 1;

@@ -50,10 +50,10 @@ extern void func_020e50b8(void *p);
 extern void func_020b278c(void *o, u16 a, u16 b, s32 c, u16 d);
 extern void func_020b25c8(void *o);
 extern void func_020b26d8(void *o);
-extern u32 func_020b27f8(void *o, s32 v);
+extern u32 Stub_ReturnZero(void *o, s32 v);
 extern void func_020daf58(void *o, void *p);
 extern u32 func_020daa00(u16 a, s32 b);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 #pragma opt_propagation off
 u32 func_020dc0d4(O *o, Msg *m)
@@ -92,7 +92,7 @@ u32 func_020dc0d4(O *o, Msg *m)
         switch (m->f4) {
         case 0: {
             P *p = (P *)m->f8;
-            func_02009594(p, 0, 0x24);
+            MI_CpuFill8(p, 0, 0x24);
             p->f0 = 1;
             p->f4 = 0;
             p->f8 = 0;
@@ -113,7 +113,7 @@ u32 func_020dc0d4(O *o, Msg *m)
         }
         case 1: {
             Q *q = (Q *)m->f8;
-            func_02009594(q, 0, 0x4c);
+            MI_CpuFill8(q, 0, 0x4c);
             q->f20 = 0;
             q->f24 = 0;
             q->f4 = 3;
@@ -131,7 +131,7 @@ u32 func_020dc0d4(O *o, Msg *m)
         case 2: {
             P *p = (P *)m->f8;
             u32 r;
-            func_02009594(p, 0, 0x24);
+            MI_CpuFill8(p, 0, 0x24);
             p->f0 = 1;
             p->f4 = 0;
             p->f8 = 0;
@@ -174,7 +174,7 @@ u32 func_020dc0d4(O *o, Msg *m)
         data_02131644.f10 = 0;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

@@ -3,21 +3,21 @@ typedef struct { u8 pad0[0xc0]; u32 fc0; } S;
 extern S *data_02121568;
 extern u8 data_0212156c[];
 extern u8 data_02121990[];
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 extern void func_02010f88(void *);
 extern void func_02010f9c(void);
 extern void func_02007034(void *, void *, void *, void *, u32, u32);
-extern void func_0200738c(void *);
+extern void OS_WakeupThreadDirect(void *);
 void func_02010efc(S *a) {
-    u32 irq = func_02008b2c();
+    u32 irq = OS_DisableInterrupts();
     if (data_02121568 == 0) {
         data_02121568 = a;
         func_02010f88((u8 *)a + 0xc4);
         func_02010f88(data_0212156c);
         a->fc0 = 0;
         func_02007034(a, (void *)func_02010f9c, a, data_02121990, 0x400, 0x14);
-        func_0200738c(a);
+        OS_WakeupThreadDirect(a);
     }
-    func_02008b40(irq);
+    OS_RestoreInterrupts(irq);
 }

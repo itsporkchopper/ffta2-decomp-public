@@ -21,8 +21,8 @@ extern u8 data_ov007_02142970[];
 extern s32 func_ov007_0213557c(u32 a, Ent *buf, u32 n);
 extern s32 func_020f5b00(u32 a, Sm *s);
 extern void func_ov007_0213e348(Ent *e, u32 id);
-extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 typedef struct Fl { s32 b0 : 1; s32 b1 : 1; } Fl;
 
@@ -51,13 +51,13 @@ s32 func_ov007_0213e440(u32 a, Ent *out)
         d = out + i;
         s = sb + i;
         o = i << 5;
-        func_02009594(d, z, 0x20);
+        MI_CpuFill8(d, z, 0x20);
         *(u16 *)((u8 *)out + o) = *(u16 *)((u8 *)sb + o);
         d->b2 = s->b2;
         d->b3 = s->b3;
         d->b4 = s->b4;
         d->b5 = s->b5;
-        func_02009650(s->rest, d->rest, 0x18);
+        MI_CpuCopy8(s->rest, d->rest, 0x18);
         i++;
     c1:
         if (i < n) goto b1;

@@ -44,7 +44,7 @@ extern u32 func_020b4e18(s32, s32);
 extern u16 func_02070478(void *, s32, s32, void *, s32);
 extern void func_020f1358(u32, s32);
 extern void *func_020427b8(u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u8 data_0211c8f4[];
 
 static inline BOOL chk400(E *e) { return (func_020b4e18(e->f10, 8) & 0x400) != 0; }
@@ -101,7 +101,7 @@ work:
     if (e->h1c != 0) {
         func_020f1358(e->h1c, 1);
         n = func_020427b8(0x20);
-        func_02009594(n, 0, 0x20);
+        MI_CpuFill8(n, 0, 0x20);
         ((Z *)n)->h10 = e->h1c;
         ((Z *)n)->b1c = 0;
         *(u32 *)(b + 0x18) = func_020415a0(*(u32 *)(b + 0x18), n);

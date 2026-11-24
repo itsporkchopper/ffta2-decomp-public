@@ -15,10 +15,10 @@ typedef struct {
     s16 h8, ha, hc, he, h10, h12; u16 h14, h16; s16 h18;
     u8 b1a, b1b, b1c, b1d;
 } S;
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern void func_020b27c4(Obj *o, u32 a);
-extern u32 func_020b27f8(Obj *o, u32 a);
-extern void func_02009594(void *, u32, u32);
+extern u32 Stub_ReturnZero(Obj *o, u32 a);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020a42d0(void *, void *, void *, s32);
 
 #pragma opt_propagation off
@@ -35,33 +35,33 @@ u32 func_ov003_02136404(Obj *o, u32 *ev)
         if (o != 0) o->f6b = 1;
         break;
     case 11:
-        if (data_ov003_0213f0a0->fe8 == 0) break;
-        o->f1c = data_ov003_0213f0a0->f8880 - data_ov003_0213f0a0->fec / 4096;
-        o->f1e = data_ov003_0213f0a0->f8882 - data_ov003_0213f0a0->ff0 / 4096;
-        if (data_ov003_0213f0a0->f100 == 9) {
-            r5 = data_ov003_0213f0a0->f8888;
-            r4 = data_ov003_0213f0a0->f8884 - r5;
+        if (gWorldMap->fe8 == 0) break;
+        o->f1c = gWorldMap->f8880 - gWorldMap->fec / 4096;
+        o->f1e = gWorldMap->f8882 - gWorldMap->ff0 / 4096;
+        if (gWorldMap->f100 == 9) {
+            r5 = gWorldMap->f8888;
+            r4 = gWorldMap->f8884 - r5;
         } else {
-            r5 = data_ov003_0213f0a0->f8888;
+            r5 = gWorldMap->f8888;
             r4 = 0;
         }
-        func_02009594(&s, 0, 0x20);
+        MI_CpuFill8(&s, 0, 0x20);
         s.h12 = 0;
         s.h14 = r5;
         s.b1b = 0x1f;
         s.h18 = 0x7fff;
         s.b1c = 0x1f;
         s.h10 = r4;
-        s.h16 = data_ov003_0213f0a0->f8886;
+        s.h16 = gWorldMap->f8886;
         s.hc = s.h14;
         s.h8 = (u16)r4;
         s.he = s.h16;
         s.b1a = 1;
         p = o->p44;
-        func_020a42d0(data_ov003_0213f0a0->fe8, &s, p, 1);
+        func_020a42d0(gWorldMap->fe8, &s, p, 1);
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

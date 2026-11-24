@@ -3,7 +3,7 @@ typedef struct { u32 a, b, c; } T;
 typedef struct { u32 a, b; } T8;
 typedef struct { u32 f0; u32 f4; u32 w8; u32 fc; u32 f10; u8 name[0x80]; } D;
 typedef struct { u8 pad0[0x20]; T t20; u32 w2c; T t30; u8 *path; u32 isdir; T *out; } F;
-extern s32 func_0200ae98(F *, u32);
+extern s32 FSi_TranslateCommand(F *, u32);
 extern s32 func_0200b028(u8 *, u8 *, u32);
 extern void func_0200b138(F *, u32);
 s32 func_0200b388(F *f) {
@@ -14,7 +14,7 @@ s32 func_0200b388(F *f) {
     u32 k;
     u32 term;
     u32 c;
-    func_0200ae98(f, 2);
+    FSi_TranslateCommand(f, 2);
     c = *path;
     if (c != 0) {
         do {
@@ -47,7 +47,7 @@ s32 func_0200b388(F *f) {
             *(D **)((u8 *)f + 0x30) = &d;
             *(u32 *)((u8 *)f + 0x34) = 0;
             for (;;) {
-                if (func_0200ae98(f, 3) != 0) return 1;
+                if (FSi_TranslateCommand(f, 3) != 0) return 1;
                 if (term == d.fc && n == d.f10) {
                     if (func_0200b028(path, d.name, n) == 0) break;
                 }
@@ -55,7 +55,7 @@ s32 func_0200b388(F *f) {
             if (term != 0) {
                 f->t30 = *(T *)&d;
                 path += n;
-                func_0200ae98(f, 2);
+                FSi_TranslateCommand(f, 2);
             } else {
                 if (isdir != 0) return 1;
                 *(T8 *)f->out = *(T8 *)&d;

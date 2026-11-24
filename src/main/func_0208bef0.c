@@ -5,7 +5,7 @@
 typedef struct { u8 w, h; u8 pad2[2]; u8 b4, b5, b6, b7; u8 b8, b9; u8 pada[2]; void *fc; } O;
 typedef struct { u8 pad[8]; u8 w, h; } I;
 extern s32 func_0208b00c(void);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern BOOL func_0208b04c(u32, u32);
 extern BOOL func_0208b084(u32, u32);
 extern u32 func_02090250(u32, u32);
@@ -26,7 +26,7 @@ void func_0208bef0(O *o, I *in)
     miny = minx;
     maxy = maxx;
     if (func_0208b00c() == 0) return;
-    func_02009594(o, 0, 0x10);
+    MI_CpuFill8(o, 0, 0x10);
     o->w = in->w;
     o->h = in->h;
     o->b8 = minx;
@@ -60,6 +60,6 @@ cy:
     o->b7 = maxy - miny + 1;
     size = o->w * o->h;
     buf = func_0201f134(6, size >= 0 ? size : -size, 5, 1);
-    func_02009594(buf, 0, size);
+    MI_CpuFill8(buf, 0, size);
     o->fc = buf;
 }

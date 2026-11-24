@@ -26,8 +26,8 @@ typedef struct {
 } Msg;
 
 extern u8 data_ov007_02142970;
-extern void func_02009650(void *, void *, u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u8 func_ov007_021362b4(u32);
 extern void func_020f5ad4(u32, void *, u32);
 extern u8 func_ov007_0213df34(u32, void *, u32);
@@ -43,9 +43,9 @@ u32 func_ov007_0213ca5c(O *o, u32 a1, u32 a2, void *src)
     u32 w;
     u32 r5;
     if (src != 0) {
-        func_02009650(src, o->f90, 2);
+        MI_CpuCopy8(src, o->f90, 2);
     } else {
-        func_02009594(o->f90, cnt, 2);
+        MI_CpuFill8(o->f90, cnt, 2);
     }
     o->f84 = a1;
     o->f86 = a2;

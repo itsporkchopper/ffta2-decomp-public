@@ -9,8 +9,8 @@ extern s32 func_0204ab30(void);
 extern s32 func_0208481c(void);
 extern s32 func_02084a98(void);
 extern s32 func_02084844(s32);
-extern u32 func_02002cc0(s32, s32);
-extern void func_02009650(u8 *, void *, u32);
+extern u32 FX_ModS32(s32, s32);
+extern void MI_CpuCopy8(u8 *, void *, u32);
 
 s32 func_02085258(s32 id)
 {
@@ -33,11 +33,11 @@ s32 func_02085258(s32 id)
         return 0;
     }
     e = &data_0212e4e8[n];
-    idx = func_02002cc0(id, 1000);
+    idx = FX_ModS32(id, 1000);
     t = e->f10;
     if (*(u16 *)t <= idx) {
         return 0;
     }
-    func_02009650(t + (idx * 10 + 2), &v, 4);
+    MI_CpuCopy8(t + (idx * 10 + 2), &v, 4);
     return v - 1;
 }

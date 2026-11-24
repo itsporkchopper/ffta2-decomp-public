@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 a; u32 b; } Ent;
-extern void func_02007b7c(void *, u32);
-extern void func_020054d8(void *, s32, u32);
+extern void DC_FlushRange(void *, u32);
+extern void GXS_LoadOAM(void *, s32, u32);
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 void func_020f8ba0(Ent *p)
@@ -27,6 +27,6 @@ b3: p[n].a = ((u8)y | 0xc0000c00) | (((u32)x << 23) >> 7);
 c3: if (x < 0x100) goto b3;
     y += 0x40;
 c2: if (y < 0xc0) goto b2;
-    func_02007b7c(p, 0x400);
-    func_020054d8(p, 0, 0x400);
+    DC_FlushRange(p, 0x400);
+    GXS_LoadOAM(p, 0, 0x400);
 }

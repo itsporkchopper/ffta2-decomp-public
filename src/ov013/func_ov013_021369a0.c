@@ -7,20 +7,20 @@ typedef struct {
 
 extern P *func_ov013_021361bc(void);
 extern s32 func_ov013_021361cc(void);
-extern void func_02007b44(void *p, u32 n);
+extern void DC_InvalidateRange(void *p, u32 n);
 
 u16 func_ov013_021369a0(void)
 {
     P *p = func_ov013_021361bc();
     if (func_ov013_021361cc() != 0) return 0;
-    func_02007b44(p->f4, 2);
+    DC_InvalidateRange(p->f4, 2);
     switch (*(u16 *)p->f4) {
     case 9:
-        func_02007b44(p->f4 + 0x182, 2);
+        DC_InvalidateRange(p->f4 + 0x182, 2);
         if (*(u16 *)(p->f4 + 0x182) == 0) return 0;
     case 10:
     case 11:
-        func_02007b44(p->f4 + 0xbc, 2);
+        DC_InvalidateRange(p->f4 + 0xbc, 2);
         return *(u16 *)(p->f4 + 0xbc);
     default:
         return 0;

@@ -25,7 +25,7 @@ extern void func_0208610c(void *);
 extern void func_02101ea8(void *, s32);
 extern void *func_020bca88(void);
 extern void func_02061300(void *, s32, s32);
-extern s32 func_02002c84(s32, s32);
+extern s32 FX_DivS32(s32, s32);
 extern s32 func_020b4e18(s32, s32);
 extern s32 func_020a5da0(s32);
 extern void func_020a6c08(void *, s32);
@@ -172,7 +172,7 @@ b4:
     }
     e->f6 = 0xb8;
     e->fa = data_0211d2bc[i];
-    e->fc = func_02002c84(0xb8 - 0x1b8, 0x19);
+    e->fc = FX_DivS32(0xb8 - 0x1b8, 0x19);
     if (i == 0) goto n4;
     switch (mode) {
     case 0:

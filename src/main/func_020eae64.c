@@ -66,7 +66,7 @@ extern u8 data_0211e2dc[];
 extern u8 data_0211e2d8[];
 
 extern u8 *func_020bd270(void);
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void func_020a1b3c(s32 a);
 extern void func_021013f4(void);
 extern void func_020eaafc(void *o);
@@ -96,7 +96,7 @@ extern u8 *func_02083330(void);
 extern s32 func_020ef500(s32 a);
 extern s32 func_020ef4c8(s32 a, s32 b);
 extern void func_0204af24(void *a, void *b);
-extern s32 func_0200467c(void);
+extern s32 G2S_GetBG0ScrPtr(void);
 extern void func_020eaaa8(void *o, s32 f);
 extern void func_020883f4(s32 a, s32 b, s32 c);
 extern void func_02102d24(void);
@@ -136,7 +136,7 @@ c1:
     data_0211e2d4[2] = -1;
     data_0211e2d4[1] = -1;
     data_021318ec.b0 = 0xf1;
-    func_02009594(data_021319b4, 0, 5);
+    MI_CpuFill8(data_021319b4, 0, 5);
     if (data_021318ec.f4 != 0) {
         data_021318ec.f4 = 0;
         func_020a1b3c(2);
@@ -146,8 +146,8 @@ c1:
         func_020eaafc(o);
         data_021318ec.f14 = 1;
     }
-    func_02009594(data_02131b0c, 0, 0x3e);
-    func_02009594(&q, 0, 0x28);
+    MI_CpuFill8(data_02131b0c, 0, 0x3e);
+    MI_CpuFill8(&q, 0, 0x28);
     q.f18 = 1;
     q.f10 = 0;
     q.a = P[0x54 / 2];
@@ -284,7 +284,7 @@ c1:
             func_020ea9b0(n, P[0x4e / 2], P[0x50 / 2], P[0x52 / 2], 3, 0, -1);
             n = SV()[0x5e8];
             if (n != 0 && cnt != n) {
-                func_02009594(&q, 0, 0x28);
+                MI_CpuFill8(&q, 0, 0x28);
                 q.f18 = 1;
                 q.f10 = 0;
                 q.a = P[0x58 / 2];
@@ -306,7 +306,7 @@ c1:
                 n = func_020ef450();
                 w.x14 = func_020ef41c();
                 data_021318ec.b0 = func_020ef40c();
-                func_02009594(&q, 0, 0x28);
+                MI_CpuFill8(&q, 0, 0x28);
                 q.f18 = 1;
                 q.f10 = 0;
                 q.a = P[0x5c / 2];
@@ -320,7 +320,7 @@ c1:
                 data_0211e2d4[2] = func_02056fb4(&q);
                 k = func_020d0c50(0xc3);
                 if (k != 0) {
-                    func_02009594(&q, 0, 0x28);
+                    MI_CpuFill8(&q, 0, 0x28);
                     q.f18 = 1;
                     q.f10 = 0;
                     if ((((u32)(func_02083330() + 0x2000)[0xa8d] << 28) >> 31) == 1) {
@@ -346,7 +346,7 @@ c1:
                             v = 0;
                         }
                     }
-                    func_02009594(&r, 0, 0x18);
+                    MI_CpuFill8(&r, 0, 0x18);
                     r.f0 = 0;
                     r.b4 = 0;
                     r.f8 = &w.x14;
@@ -359,7 +359,7 @@ c1:
                         if (h != -1) func_0205361c(data_0211e2d8);
                     }
                     data_0211e2d4[1] = func_02056fb4(&q);
-                    func_020eaaa8(data_02131a30.f1c + func_0200467c(), v);
+                    func_020eaaa8(data_02131a30.f1c + G2S_GetBG0ScrPtr(), v);
                 } else {
                     if (data_0211e2d4[1] != -1) func_0205361c(data_0211e2d8);
                 }

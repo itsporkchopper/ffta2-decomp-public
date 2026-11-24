@@ -1,14 +1,14 @@
 #include "types.h"
 
-extern s32 data_0211b984;
-extern void func_02009034(s32, u32, u32, u32);
-extern void func_020093e0(u32, u32, u32);
+extern s32 GXi_DmaId;
+extern void MI_DmaCopy16(s32, u32, u32, u32);
+extern void MIi_CpuCopy16(u32, u32, u32);
 
 void func_02005328(u32 src, u32 dst, u32 size)
 {
-    if (data_0211b984 != -1 && size > 0x1c) {
-        func_02009034(data_0211b984, src, dst + 0x5000000, size);
+    if (GXi_DmaId != -1 && size > 0x1c) {
+        MI_DmaCopy16(GXi_DmaId, src, dst + 0x5000000, size);
         return;
     }
-    func_020093e0(src, dst + 0x5000000, size);
+    MIi_CpuCopy16(src, dst + 0x5000000, size);
 }

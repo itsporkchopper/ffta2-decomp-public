@@ -1,15 +1,15 @@
 #include "types.h"
 
-extern s32 func_02002b60(s32, s32);
-extern s64 func_02002ba4(void);
-extern s32 func_02002bc8(void);
+extern s32 FX_Div(s32, s32);
+extern s64 FX_GetDivResultFx64c(void);
+extern s32 FX_GetDivResult(void);
 
 void func_0200280c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 *out)
 {
     s32 t;
     s64 v;
     s32 w;
-    t = func_02002b60(b, a);
+    t = FX_Div(b, a);
     *(volatile u64 *)0x04000290 = (u64)0x1000 << 32;
     *(volatile u64 *)0x04000298 = (u64)(u32)(d - e);
     if (f != 0x1000) {
@@ -28,7 +28,7 @@ void func_0200280c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 *out)
     out[12] = 0;
     out[13] = 0;
     out[15] = 0;
-    v = func_02002ba4();
+    v = FX_GetDivResultFx64c();
     *(u64 *)0x04000290 = (u64)(u32)t << 32;
     *(u64 *)0x04000298 = (u64)(u32)c;
     if (f != 0x1000) {
@@ -40,5 +40,5 @@ void func_0200280c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 *out)
         w = (s32)(((s64)d2 * e + 0x800) >> 12);
     }
     out[14] = (s32)((v * w + 0x80000000LL) >> 32);
-    out[0] = func_02002bc8();
+    out[0] = FX_GetDivResult();
 }

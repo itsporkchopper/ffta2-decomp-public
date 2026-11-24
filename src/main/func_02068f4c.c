@@ -7,7 +7,7 @@ extern u8 *func_020672ec(void);
 extern H *func_0205d828(u8 *a, s32 b);
 extern s32 func_02068dfc(void *self, s32 x);
 extern s32 func_020927b4(void *p);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02093394(void *h, void *buf, s32 a, s32 b);
 extern s32 func_020b5424(s32 a, s32 b);
 extern void func_0205dac0(H *h, void *buf, s32 a, s32 b, s32 c);
@@ -31,7 +31,7 @@ s32 func_02068f4c(void *self)
                 goto w;
             }
         }
-        func_02009594(buf, 0, 0x100);
+        MI_CpuFill8(buf, 0, 0x100);
         func_02093394(h->f0c0, buf, (u8)b, (u8)c);
         t = func_020b5424(a, 0x2e);
         func_0205dac0(h, buf, (u8)t, (u8)func_020b5424(a, 0x2f), 0);

@@ -36,7 +36,7 @@ typedef struct {
 } Self;
 
 extern void *func_ov011_021345dc(Self *);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u16 func_020b4e18(void *, s32);
 extern void *func_020850f8(s32, s32, s32);
 extern s32 func_020bc1e8(void *);
@@ -54,7 +54,7 @@ u32 func_ov011_02135ba8(Self *self) {
     s32 u;
     obj = func_ov011_021345dc(self);
     e = self->e218;
-    func_02009594(e, 0, 0x2e4);
+    MI_CpuFill8(e, 0, 0x2e4);
     e->h8c = func_020b4e18(obj, 0xa);
     *(void **)((u8 *)e + 0x88) = func_020850f8((u16)(e->h8c + 0x7d0), 0, 0);
     e->h8e = 0x60;

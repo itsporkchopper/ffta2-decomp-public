@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_02011d18(s32 a);
+extern s32 abs(s32 a);
 extern s32 func_020bb9e0(s32 a, s32 b, s32 *c, s32 d);
 extern s32 func_020b5424(s32 a, s32 b);
 extern s32 func_020b5980(s32 a, s32 b);
@@ -7,7 +7,7 @@ extern s32 func_02062228(s32 a, s32 b);
 extern s32 func_0205d368(u8 *buf, s32 t, s32 a, s32 b);
 extern s32 func_02046a84(s32 a, s32 x, s32 y, s32 bx, s32 by);
 extern s32 func_02046b28(s8 *a, s8 *b);
-extern void func_020110d0(u8 *base, s32 n, s32 size, void *cmp, s32 z);
+extern void MATH_QSort(u8 *base, s32 n, s32 size, void *cmp, s32 z);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -84,7 +84,7 @@ s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
             r8 = 1;
             goto c4;
         b4:
-            if (func_02011d18(((s8 *)out)[0] + ((s8 *)out)[r8 * 2]) + func_02011d18(((s8 *)out)[1] + ((s8 *)(out + r8 * 2))[1]) == 0) {
+            if (abs(((s8 *)out)[0] + ((s8 *)out)[r8 * 2]) + abs(((s8 *)out)[1] + ((s8 *)(out + r8 * 2))[1]) == 0) {
                 r8 = (r8 == 1) ? 2 : 1;
                 q = &out[r8 * 2];
                 c0 = q[0];
@@ -105,7 +105,7 @@ s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
             r8 = r8;
         e4:;
         } else {
-            func_020110d0(out, count, 2, func_02046b28, 0);
+            MATH_QSort(out, count, 2, func_02046b28, 0);
         }
         r8 = 0;
         goto c5;

@@ -12,7 +12,7 @@ func_ov010_0213400c kind:function(arm,size=0x6f8) addr:0x0213400c
 func_ov010_02134704 kind:function(arm,size=0x250) addr:0x02134704
 func_ov010_02134954 kind:function(arm,size=0xc4) addr:0x02134954
 func_ov010_02134a18 kind:function(arm,size=0x34) addr:0x02134a18
-func_ov010_02134a4c kind:function(arm,size=0xcdc) addr:0x02134a4c
+Title_Main kind:function(arm,size=0xcdc) addr:0x02134a4c
 data_ov010_02135728 kind:data(any) addr:0x02135728
 data_ov010_02135760 kind:data(any) addr:0x02135760
 data_ov010_02135768 kind:data(any) addr:0x02135768

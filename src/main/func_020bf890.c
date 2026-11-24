@@ -104,12 +104,12 @@ extern void func_020be910(S *s, u32 a);
 extern void func_020b281c(S *s, s32 a, s32 b);
 extern void func_020b278c(S *s, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b25c8(S *s);
-extern s32 func_020b27f8(S *s, s32 a);
+extern s32 Stub_ReturnZero(S *s, s32 a);
 extern void func_020b2844(S *s, u32 a, s32 b);
 extern void func_020b26d8(S *s);
 extern void func_020c0064(R *r);
 extern u32 func_020b5278(u32 a, u32 b);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0205370c(s32 h);
 extern s32 func_02084a98(u32 a);
 extern s32 func_0205395c(s32 h);
@@ -164,9 +164,9 @@ s32 func_020bf890(S *s, u32 *msg)
         s->f7d5 = 0xff;
         s->f7da = q->fc;
         s->f7dc = q->fe;
-        func_02009594(&s->v5b4, 0, 0x10);
-        func_02009594(&s->r, 0, 0x14);
-        func_02009594(&s->v7c4, 0, 0x10);
+        MI_CpuFill8(&s->v5b4, 0, 0x10);
+        MI_CpuFill8(&s->r, 0, 0x14);
+        MI_CpuFill8(&s->v7c4, 0, 0x10);
         s->r.hw0 = s->f7da;
         s->r.hw1 = s->f7dc;
         if (q->b6) {
@@ -331,7 +331,7 @@ s32 func_020bf890(S *s, u32 *msg)
         }
         goto end;
     default:
-        return func_020b27f8(s, 0);
+        return Stub_ReturnZero(s, 0);
     }
 end:
     return 0;

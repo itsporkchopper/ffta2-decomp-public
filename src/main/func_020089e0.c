@@ -11,9 +11,9 @@ typedef struct A {
 } A;
 extern struct { u32 pad; A *head; A *tail; } data_0211ed0c;
 extern u8 data_027e0000[];
-extern u64 func_02008634(void);
-extern void func_02006768(u32);
-extern void func_020086d4(A *);
+extern u64 OS_GetTick(void);
+extern void OS_DisableIrqMask(u32);
+extern void OSi_SetTimer(A *);
 extern void func_020087b0(A *, u64);
 void func_020089e0(void) {
     A *a;
@@ -21,13 +21,13 @@ void func_020089e0(void) {
     void (*fn)(u32);
     u64 now;
     *(vu16 *)0x04000106 = 0;
-    func_02006768(0x10);
+    OS_DisableIrqMask(0x10);
     ((u32 *)data_027e0000)[0xffe] |= 0x10;
-    now = func_02008634();
+    now = OS_GetTick();
     a = data_0211ed0c.head;
     if (a == 0) return;
     if (now < *(u64 *)&a->fire_lo) {
-        func_020086d4(a);
+        OSi_SetTimer(a);
         return;
     }
     n = a->next;
@@ -49,6 +49,6 @@ void func_020089e0(void) {
         func_020087b0(a, 0);
     }
     if (data_0211ed0c.head != 0) {
-        func_020086d4(data_0211ed0c.head);
+        OSi_SetTimer(data_0211ed0c.head);
     }
 }

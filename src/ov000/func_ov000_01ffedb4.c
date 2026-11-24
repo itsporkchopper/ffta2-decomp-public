@@ -8,8 +8,8 @@ typedef struct {
     u16 lim[2];
     u8 n[2];
 } Curve;
-extern s32 func_02002cc0(s32, s32);
-extern s32 func_02002c84(s32, s32);
+extern s32 FX_ModS32(s32, s32);
+extern s32 FX_DivS32(s32, s32);
 
 s32 func_ov000_01ffedb4(Curve *c, s32 x, s32 sel) {
     Pt *p;
@@ -18,7 +18,7 @@ s32 func_ov000_01ffedb4(Curve *c, s32 x, s32 sel) {
     if (sel == 0) p = c->p0; else p = c->p4;
     lim = c->lim[sel];
     if (lim != 0 && x > lim) {
-        x = func_02002cc0(x, lim);
+        x = FX_ModS32(x, lim);
     }
     i = cy = 0;
     goto cond;
@@ -29,7 +29,7 @@ body:
     if (cx == x) return cy;
     if (cx > x) {
         cx = cx - px;
-        return py + func_02002c84((cy - py) * (x - px), cx);
+        return py + FX_DivS32((cy - py) * (x - px), cx);
     }
     px = cx;
     py = cy;

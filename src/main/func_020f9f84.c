@@ -18,13 +18,13 @@ typedef struct { s16 v[12]; } SB;
 typedef struct { s32 v[12]; } SC;
 typedef struct { s32 m[16]; } M44;
 extern s16 data_02114774[];
-extern void func_0200213c(M44 *, s32, s32);
-extern void func_02002160(M44 *, s32, s32);
-extern void func_02002184(M44 *, s32, s32);
-extern void func_02001ec0(void *);
-extern void func_02001f20(void *, void *, s32, s32, s32);
-extern void func_020021a8(M44 *, void *, void *);
-extern void func_02002018(void *, void *, s32, s32, s32);
+extern void MTX_RotX44_(M44 *, s32, s32);
+extern void MTX_RotY44_(M44 *, s32, s32);
+extern void MTX_RotZ44_(M44 *, s32, s32);
+extern void MTX_Identity44_(void *);
+extern void MTX_TransApply44(void *, void *, s32, s32, s32);
+extern void MTX_Concat44(M44 *, void *, void *);
+extern void MTX_ScaleApply44(void *, void *, s32, s32, s32);
 extern void func_ov000_01ffcab4(SA *, void *, SB *, u32, SC *, u32, u32, u32, u32, u32, u32, u32);
 #pragma opt_propagation off
 void func_020f9f84(O *o)
@@ -74,18 +74,18 @@ void func_020f9f84(O *o)
     c.v[10] = 0;
     c.v[11] = 0;
     cs = data_02114774[((s32)(u16)o->rx >> 4) * 2 + 1]; sn = data_02114774[((s32)(u16)o->rx >> 4) * 2];
-    func_0200213c(&mx, sn, cs);
+    MTX_RotX44_(&mx, sn, cs);
     i = ((s32)(u16)o->ry >> 4) * 2;
     cs = data_02114774[i + 1]; sn = data_02114774[i];
-    func_02002160(&my, sn, cs);
+    MTX_RotY44_(&my, sn, cs);
     i = ((s32)(u16)o->rz >> 4) * 2;
     cs = data_02114774[i + 1]; sn = data_02114774[i];
-    func_02002184(&mz, sn, cs);
-    func_02001ec0(&g);
-    func_02001f20(&g, &g, o->sx, o->sy, o->sz);
-    func_020021a8(&mx, &g, &g);
-    func_020021a8(&my, &g, &g);
-    func_020021a8(&mz, &g, &g);
-    func_02002018(&g, &g, o->tx, o->ty, o->tz);
+    MTX_RotZ44_(&mz, sn, cs);
+    MTX_Identity44_(&g);
+    MTX_TransApply44(&g, &g, o->sx, o->sy, o->sz);
+    MTX_Concat44(&mx, &g, &g);
+    MTX_Concat44(&my, &g, &g);
+    MTX_Concat44(&mz, &g, &g);
+    MTX_ScaleApply44(&g, &g, o->tx, o->ty, o->tz);
     func_ov000_01ffcab4(&a, &g, &b, col, &c, 0x20, o->f208, 0, 0, 0, 0, 1);
 }

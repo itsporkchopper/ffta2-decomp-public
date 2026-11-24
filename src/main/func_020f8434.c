@@ -10,7 +10,7 @@ extern void func_0211408c(void);
 extern u32 func_020e501c(const u8 *, s32, u8 *);
 extern void func_020e50b8(u32);
 extern void func_020b278c(u8 *, s32, s32, s32, s32);
-extern s32 func_020b27f8(u8 *, s32);
+extern s32 Stub_ReturnZero(u8 *, s32);
 extern void func_020b25c8(u8 *);
 extern void func_020b1fdc(u32);
 extern void func_ov007_0213d78c(s32);
@@ -101,7 +101,7 @@ s32 func_020f8434(u8 *self, u32 *msg)
         func_0211408c();
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

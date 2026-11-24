@@ -29,12 +29,12 @@ extern s32 func_ov000_01ffeff4(void *, s32);
 extern s32 func_ov000_01ffed38(void *, s32);
 extern s32 func_ov000_01ffe35c(s32);
 extern void func_ov000_01ffe66c(void *, void *, void *);
-extern void func_ov000_01ffe94c(void *, void *);
+extern void Vec3_AddTo(void *, void *);
 extern void func_ov000_01ffe028(void *, void *, u32);
-extern void func_02002018(void *, void *, u32, u32, u32);
+extern void MTX_ScaleApply44(void *, void *, u32, u32, u32);
 extern void func_ov000_01ffe7a4(void *, void *, void *);
-extern void func_020021a8(void *, void *, void *);
-extern s32 func_ov000_01ffe3bc(s32);
+extern void MTX_Concat44(void *, void *, void *);
+extern s32 Rand_NextBelow(s32);
 extern void func_ov000_01ffd224(void *);
 extern void func_ov000_01ffd29c(void *, void *);
 extern void func_ov000_01ffe4d8(void *);
@@ -64,20 +64,20 @@ void func_0202d574(u8 *o, s32 t)
     w1 = func_ov000_01ffed38((u8 *)r + 0x28c, q);
     vb = func_ov000_01fff130((u8 *)r + 0x29c, q);
     if (data_021289dc->f) {
-        func_ov000_01ffe94c(&va, (u8 *)data_021289dc + 0x1a4);
+        Vec3_AddTo(&va, (u8 *)data_021289dc + 0x1a4);
     }
     vc = func_ov000_01fff130((u8 *)r + 0x2d0, q);
     w4 = func_ov000_01ffeff4((u8 *)r + 0x60, q);
     if (w1 == 0) return;
     func_ov000_01ffe028(&vb, &m2, r->f251);
-    func_02002018(&m2, &m2, vc.x, vc.y, vc.z);
+    MTX_ScaleApply44(&m2, &m2, vc.x, vc.y, vc.z);
     switch (r->a6) {
     case 1:
     case 2:
         break;
     case 3:
         func_ov000_01ffe66c(&m1, o + 0x11c, o + 0x12c);
-        func_020021a8(&m2, &m1, &m2);
+        MTX_Concat44(&m2, &m1, &m2);
     }
     switch (r->a4) {
     case 0:
@@ -95,27 +95,27 @@ void func_0202d574(u8 *o, s32 t)
     s.x = 0;
     s.z = 0;
     func_ov000_01ffe028(&s, &m1, r->f251);
-    func_020021a8(&m1, &m2, &m2);
+    MTX_Concat44(&m1, &m2, &m2);
     func_ov000_01ffd224(&m2);
     s.y = 0;
     s.z = 0;
     s.x = w0;
     func_ov000_01ffd29c(&s, o + 0x6c);
     vd = func_ov000_01fff130((u8 *)r + 0x70, q);
-    func_ov000_01ffe94c(o + 0x6c, &vd);
+    Vec3_AddTo(o + 0x6c, &vd);
     switch (r->a2) {
     case 0:
         func_ov000_01ffe028(&va, &m2, r->f251);
         break;
     case 1:
         func_ov000_01ffe028(&va, &m1, r->f251);
-        func_020021a8(&m1, &m2, &m2);
+        MTX_Concat44(&m1, &m2, &m2);
         break;
     case 2:
         func_ov000_01ffe4d8(o + 0x11c);
         func_ov000_01ffe7a4(&m1, o + 0x11c, o + 0x12c);
         func_ov000_01ffe028(&va, &m2, (*(R **)(o + 0xec))->f251);
-        func_020021a8(&m2, &m1, &m2);
+        MTX_Concat44(&m2, &m1, &m2);
         break;
     }
     *(M4 *)(o + 0x2c) = m2;

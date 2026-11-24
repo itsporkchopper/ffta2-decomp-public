@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { s32 x, y, z; } V3;
-extern void func_02003124(V3 *, V3 *);
+extern void VEC_Distance(V3 *, V3 *);
 
 void func_ov000_01ffe910(V3 *a, V3 *b)
 {
@@ -20,5 +20,5 @@ void func_ov000_01ffe910(V3 *a, V3 *b)
     y.x = p;
     y.y = q;
     y.z = r;
-    func_02003124(&x, &y);
+    VEC_Distance(&x, &y);
 }

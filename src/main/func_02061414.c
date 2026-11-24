@@ -2,7 +2,7 @@
 
 #pragma opt_strength_reduction off
 
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 extern u8 *func_020672ec(void);
 
 s32 func_02061414(s32 id, s32 start)
@@ -14,7 +14,7 @@ s32 func_02061414(s32 id, s32 start)
 body:
     t = *(s32 *)(func_020672ec() + i * 4 + 0xc380);
     if (t == id) {
-        if (start < 0) i += func_02011d18(start);
+        if (start < 0) i += abs(start);
         return i;
     }
     i++;

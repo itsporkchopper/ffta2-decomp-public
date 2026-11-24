@@ -49,7 +49,7 @@ extern u16 func_0207c0b4(S *s);
 extern u16 func_0207c0d0(S *s);
 extern R *func_020cb14c(u32 id);
 extern void func_020cb190(u32 id);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *func_0205d828(void *g, u32 h);
 extern s32 func_02059668(u8 *h);
 extern s32 func_020635d0(u32 h, u32 k);
@@ -72,7 +72,7 @@ extern float _fmul(float a, float b);
 extern s32 _ffix(float a);
 extern void *func_020490e8(void *a, void *b, Vt *v, u32 z);
 extern void *func_0203a7b8(void *a, u32 b, void *c);
-extern void func_02006be8(void *d, const void *s, u32 a);
+extern void OS_SPrintf(void *d, const void *s, u32 a);
 extern const u8 data_0211c8f8[];
 extern const u8 data_0211c914[];
 extern const u8 data_0211c930[];
@@ -112,7 +112,7 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
     id = func_0207c0b4(s);
     if (s->h2c & 0x10) id = s->h36;
     r = func_020cb14c(id);
-    func_02009594(o, 0, 0xa0);
+    MI_CpuFill8(o, 0, 0xa0);
     *(u32 *)o->fc = 0;
     t = 0;
     if (s->f38 != 0) {
@@ -154,7 +154,7 @@ notgame:
     {
         u32 k = s->h12;
         if (k != 0 && k <= 4) {
-            func_02006be8(l.buf, data_0211c914, k);
+            OS_SPrintf(l.buf, data_0211c914, k);
             o->f8 = func_0203a7b8(func_020490e8(l.buf, &l.xx, a0->vt, 1), 0x800, func_020da5b8);
         }
     }

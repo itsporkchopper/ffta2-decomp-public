@@ -9,7 +9,7 @@ extern u8 data_ov013_021381d4[];
 extern u32 data_0212f280;
 
 extern Q *func_0201f134(s32 a, s32 b, s32 c, s32 d);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020a4768(void *a);
 extern s32 func_020a477c(void *a);
 extern u32 func_020a4850(void *a, s32 b);
@@ -23,7 +23,7 @@ void func_ov013_021346fc(Self *self)
 {
     struct { u32 a; u32 b; u8 c, d, e, f; } sp;
     data_ov013_0213d190 = func_0201f134(5, 0xc, 3, 1);
-    func_02009594(data_ov013_0213d190, 0, 0xc);
+    MI_CpuFill8(data_ov013_0213d190, 0, 0xc);
     data_ov013_0213d18e = 0;
     func_020a4768(&sp);
     sp.b = (u32)data_ov013_021381c8;

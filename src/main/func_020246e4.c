@@ -16,7 +16,7 @@ typedef struct {
     u32 pad28[2];
 } Req;
 
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020304b8(u32);
 extern void func_020304c8(void);
 extern u32 func_0202443c(Req *);
@@ -26,7 +26,7 @@ u32 func_020246e4(u32 a, u32 b, u32 c, u8 d, u8 e, u32 f)
     Req r;
     u32 res;
 
-    func_02009594(&r, 0, 0x30);
+    MI_CpuFill8(&r, 0, 0x30);
     r.a = a;
     r.b = b;
     r.c = c;

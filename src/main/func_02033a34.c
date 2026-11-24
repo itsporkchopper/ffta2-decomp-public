@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x214]; s32 f214, f218; } D;
 extern G data_02128b8c;
 extern D *data_021289dc;
 extern void func_02033e2c(void *o, void *x);
-extern u16 func_020031a0(s32 a, s32 b);
+extern u16 FX_Atan2Idx(s32 a, s32 b);
 extern void func_02031bf8(void *o, void *a, void *b);
 extern void func_ov000_01ffeb28(void *a, void *b, void *c);
 extern s32 func_ov000_01ffed38(void *a, s32 b);
@@ -91,7 +91,7 @@ void func_02033a34(O *o, void *arg)
         if (x < 5) {
             *(s32 *)((u8 *)o + 0xf8) = *(s32 *)((u8 *)o + 0x250);
         } else {
-            y = func_020031a0(c, delta);
+            y = FX_Atan2Idx(c, delta);
             y = -y; y += (s32)0xffffc001;
             *(s32 *)((u8 *)o + 0xf8) = y;
             *(s32 *)((u8 *)o + 0x250) = y;

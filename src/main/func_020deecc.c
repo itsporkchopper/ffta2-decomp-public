@@ -11,7 +11,7 @@ typedef struct Obj {
 } Obj;
 
 extern u32 func_020ca450(Obj *o);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca7b4(void *p, s32 a, s32 b, s32 c);
 
 s32 func_020deecc(Obj *o)
@@ -21,7 +21,7 @@ s32 func_020deecc(Obj *o)
     u8 x[2];
 
     r5 = func_020ca450(o);
-    r = func_020ca3f8(&x[1], &x[0]);
+    r = Touch_GetPos(&x[1], &x[0]);
     if (o == 0) return 0;
     if (o->f88_16 == 0) return 0;
     if (r5 == 0 || r == 0) return 0;

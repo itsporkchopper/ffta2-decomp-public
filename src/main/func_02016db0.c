@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern s32 func_02017a68(double);
-extern double func_02016aec(double, double);
+extern s32 __fpclassifyd(double);
+extern double copysign(double, double);
 
 #define HI(x) (*(1 + (s32 *)&(x)))
 #define LO(x) (*(s32 *)&(x))
@@ -13,7 +13,7 @@ double func_02016db0(double x, s32 n)
 {
     s32 k, hx, lx;
 
-    if (func_02017a68(x) <= 2 || 0.0 == x) {
+    if (__fpclassifyd(x) <= 2 || 0.0 == x) {
         return x;
     }
     hx = HI(x);
@@ -35,7 +35,7 @@ double func_02016db0(double x, s32 n)
     }
     k = k + n;
     if (k > 0x7fe) {
-        return HUGE_VAL_ * func_02016aec(HUGE_VAL_, x);
+        return HUGE_VAL_ * copysign(HUGE_VAL_, x);
     }
     if (k > 0) {
         HI(x) = (hx & 0x800fffff) | (k << 20);
@@ -43,9 +43,9 @@ double func_02016db0(double x, s32 n)
     }
     if (k <= -54) {
         if (n > 50000) {
-            return HUGE_VAL_ * func_02016aec(HUGE_VAL_, x);
+            return HUGE_VAL_ * copysign(HUGE_VAL_, x);
         } else {
-            return TINY_VAL_ * func_02016aec(TINY_VAL_, x);
+            return TINY_VAL_ * copysign(TINY_VAL_, x);
         }
     }
     k += 54;

@@ -2,14 +2,14 @@
 typedef struct { u8 p0[4]; u16 f4, f6, f8; u8 fa, fb; u32 fc0 : 1; u32 fcr : 31; u8 q[0x20]; } O;
 typedef struct { u32 f0; u32 f4; } I;
 extern u8 data_0211cc00[];
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void *func_020a370c(void *);
 extern u16 *func_020a38e8(void *, s32);
 s32 func_0208e3b8(O *o, I *in)
 {
     s32 r4, r5;
     u16 *p;
-    func_02009594(o, 0, 0x30);
+    MI_CpuFill8(o, 0, 0x30);
     o->f8 = 0x7fff;
     o->fa = 0x1f;
     if (in->f4 & 0x40) {

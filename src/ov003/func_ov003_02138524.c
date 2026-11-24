@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern const s8 data_ov003_0213ee2c[];
 extern s32 func_020918b4(void);
 extern s32 func_020cad30(s32 a);
@@ -18,10 +18,10 @@ void func_ov003_02138524(void)
     s32 k4;
     u8 *a;
     s16 *e;
-    if (*(s16 *)(data_ov003_0213f0a0 + 0x837c) != -1) return;
+    if (*(s16 *)(gWorldMap + 0x837c) != -1) return;
     if (func_020918b4() != 0) return;
-    if (func_020cad30(*(s16 *)(data_ov003_0213f0a0 + 0x100)) == 0) return;
-    g = data_ov003_0213f0a0;
+    if (func_020cad30(*(s16 *)(gWorldMap + 0x100)) == 0) return;
+    g = gWorldMap;
     d = *(u8 **)(g + 0xd8);
     id = *(s16 *)(g + 0x100);
     k = data_ov003_0213ee2c[id];
@@ -32,7 +32,7 @@ void func_ov003_02138524(void)
     *(s16 *)(buf + 0) = 0;
     *(s16 *)(buf + 2) = 0;
     *(s32 *)(buf + 0x154) = 1;
-    *(u16 *)(data_ov003_0213f0a0 + 0x837c) = func_0204c7f0(buf);
-    *(s32 *)(data_ov003_0213f0a0 + 0x8380) = *(s16 *)(a + k4);
-    *(s32 *)(data_ov003_0213f0a0 + 0x8384) = e[1];
+    *(u16 *)(gWorldMap + 0x837c) = func_0204c7f0(buf);
+    *(s32 *)(gWorldMap + 0x8380) = *(s16 *)(a + k4);
+    *(s32 *)(gWorldMap + 0x8384) = e[1];
 }

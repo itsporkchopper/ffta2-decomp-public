@@ -28,8 +28,8 @@ typedef struct T {
 typedef struct { T *a[0x1c]; T *t[0x1c]; } Tab;
 
 extern Tab (data_02130fc8);
-extern void func_0200157c(B *b);
-extern void func_02009544(B *src, B *dst);
+extern void MTX_Identity43_(B *b);
+extern void MI_Copy48B(B *src, B *dst);
 extern B *func_020b2dc0(T *t, B *b);
 extern T *func_020b1d90(T *t, T **out);
 
@@ -52,7 +52,7 @@ void func_020b2ff0(u32 a)
     B *pb;
     B *u2;
     e[0].p = (void *)0;
-    func_0200157c(&e[0].b);
+    MTX_Identity43_(&e[0].b);
     i = 0;
     pb0 = &e[0].b;
     pb0->f3c = 0x80;
@@ -70,7 +70,7 @@ ibody:
     if (o->f18 == 0) goto inext;
     pb = &e[1].b;
     e[1].p = o;
-    func_02009544(u, pb);
+    MI_Copy48B(u, pb);
     pb->f3c = u->f3c;
     pb->f3d = u->f3d;
     pb->f38 = u->f38;
@@ -112,7 +112,7 @@ kdone:
         e[cnt].p = n;
         {
             B *bp = &e[cnt].b;
-            func_02009544(u2, bp);
+            MI_Copy48B(u2, bp);
             bp->f3c = u2->f3c;
             bp->f3d = u2->f3d;
             bp->f38 = u2->f38;

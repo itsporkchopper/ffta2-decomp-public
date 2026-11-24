@@ -4,7 +4,7 @@ extern u32 func_020b5424(void *o, s32 k);
 extern void *func_0205c64c(void *arr, s32 n, s32 x, s32 y, void *o);
 extern s32 func_0205cc84(void *o, s32 x, s32 y);
 extern void *func_0205d774(u32 x, u32 y);
-extern s32 func_02011d18(s32 x);
+extern s32 abs(s32 x);
 extern const s8 data_02119ca8[];
 
 void func_0205c904(void *p, void *o, u32 px, u32 py, u8 *outx, u8 *outy)
@@ -40,8 +40,8 @@ bk:
         void *q = func_0205d774(px, py);
         if (q != 0 && q != o) goto nk;
     }
-    d = func_02011d18(nx - px);
-    d += func_02011d18(ny - py);
+    d = abs(nx - px);
+    d += abs(ny - py);
     if (best > d) {
         best = d;
         *outx = nx;

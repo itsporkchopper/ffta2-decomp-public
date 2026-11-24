@@ -70,7 +70,7 @@ extern u8 data_ov007_0214230c[];
 extern u8 data_ov007_02142970[];
 extern u16 data_ov007_021426dc[];
 
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020b18dc(void *, u32);
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
@@ -105,7 +105,7 @@ extern void func_020e0b90(u32);
 extern void func_020b1fdc(void *);
 extern void func_ov007_0213de9c(void *);
 extern void func_020e50b8(void *);
-extern u32 func_020b27f8(void *, u32);
+extern u32 Stub_ReturnZero(void *, u32);
 
 static inline void fr(void *p) { if (p != 0) func_0201f188(p); }
 
@@ -130,8 +130,8 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         lb[1] = data_ov007_0214230c[0x3cf];
         cnt = 0;
         d = (D *)ev->f4;
-        func_02009594((u8 *)o + 0x3e4, cnt, 0x10);
-        func_02009594((u8 *)o + 0x3f4, cnt, 4);
+        MI_CpuFill8((u8 *)o + 0x3e4, cnt, 0x10);
+        MI_CpuFill8((u8 *)o + 0x3f4, cnt, 4);
         if (o != 0) {
             func_020b18dc((u8 *)o + 0x24, cnt);
         }
@@ -345,7 +345,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         }
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

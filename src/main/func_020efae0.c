@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 func_020b4e18(u32, u32);
-extern void func_02009650(u32, void *, u32);
+extern void MI_CpuCopy8(u32, void *, u32);
 extern u32 func_020efa24(u32, u32, void *, s32);
 u32 func_020efae0(u32 a, u32 b, u32 c, u32 *out)
 {
@@ -8,7 +8,7 @@ u32 func_020efae0(u32 a, u32 b, u32 c, u32 *out)
     u32 f;
     s32 ok;
     if (a == 0) return 0;
-    func_02009650(func_020b4e18(a, 0x25), buf, 10);
+    MI_CpuCopy8(func_020b4e18(a, 0x25), buf, 10);
     f = func_020efa24(a, b, buf, (s8)c);
     ok = 1;
     if (f & 1) ok = 0;

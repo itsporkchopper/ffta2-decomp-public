@@ -42,8 +42,8 @@ typedef struct {
     u8 *g;
 } Glob;
 
-extern struct { u8 pad[8]; u8 *g; } data_ov004_0213e0c8;
-extern s32 func_020b27f8(Obj *, s32);
+extern struct { u8 pad[8]; u8 *g; } gAuction;
+extern s32 Stub_ReturnZero(Obj *, s32);
 extern void func_020b278c(Obj *, s32, s32, s32, s32);
 extern void *func_020b1084(void *, void *, s32, void *);
 extern void *func_020b1888(void *, s32);
@@ -59,7 +59,7 @@ extern void func_020b472c(void *, s32, s32, s32, s32);
 extern Tbl *func_020e89a0(void);
 extern void func_ov004_02134510(s32);
 
-#define GS8(off) (*(s8 *)(data_ov004_0213e0c8.g + (off)))
+#define GS8(off) (*(s8 *)(gAuction.g + (off)))
 
 typedef struct {
     u8 pad[8];
@@ -72,7 +72,7 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
     case 1: {
         void *r;
         void *it;
-        void *arg = *(void **)(data_ov004_0213e0c8.g + 0x2c);
+        void *arg = *(void **)(gAuction.g + 0x2c);
         if (o == 0) {
             r = 0;
         } else {
@@ -115,16 +115,16 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
     case 5:
         break;
     case 8: {
-        u8 *lim = *(u8 **)(data_ov004_0213e0c8.g + 0x95c);
+        u8 *lim = *(u8 **)(gAuction.g + 0x95c);
         Tbl *t;
         u16 *m;
         s32 changed, found;
-        *(volatile s8 *)(data_ov004_0213e0c8.g + 0xd62) = GS8(0xd62) + 1;
+        *(volatile s8 *)(gAuction.g + 0xd62) = GS8(0xd62) + 1;
         if ((GS8(0xd62) & 0xf) == 0) {
             t = func_020e89a0();
             changed = 0;
             found = changed;
-            m = (u16 *)(data_ov004_0213e0c8.g + 0x9f4);
+            m = (u16 *)(gAuction.g + 0x9f4);
     if (!found && t->v[0] < m[0]) {
         t->v[0] = t->v[0] + 1;
         if (t->v[0] > 999) t->v[0] = 999;
@@ -258,18 +258,18 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
         goto cond;
 body:
         {
-            u8 *g1 = data_ov004_0213e0c8.g;
+            u8 *g1 = gAuction.g;
             s8 *a6e = (s8 *)((s32)g1 + 0xd6e);
             s8 c = a6e[i];
             if (c != 0 && c < 8) {
                 s8 *a78;
                 *(s8 *)(g1 + 0xd60) = z;
-                a78 = (s8 *)(data_ov004_0213e0c8.g + 0xd78);
+                a78 = (s8 *)(gAuction.g + 0xd78);
                 a78[i] = a78[i] + 1;
-                if (*(s8 *)(data_ov004_0213e0c8.g + i + 0xd78) == 6) {
-                    a6e = (s8 *)(data_ov004_0213e0c8.g + 0xd6e);
+                if (*(s8 *)(gAuction.g + i + 0xd78) == 6) {
+                    a6e = (s8 *)(gAuction.g + 0xd6e);
                     a6e[i] = a6e[i] + 1;
-                    *(s8 *)(data_ov004_0213e0c8.g + i + 0xd78) = z;
+                    *(s8 *)(gAuction.g + i + 0xd78) = z;
                 }
             }
         }
@@ -280,7 +280,7 @@ cond:
         break;
     }
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

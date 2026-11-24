@@ -8,7 +8,7 @@ extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
 extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern s32 func_020c0fa0(void *s, u8 *base, u32 n, u32 b, u32 x, u32 y, u32 z);
 extern u8 *func_020c4bec(void *s);
-extern void func_02009594(u8 *p, u32 v, u32 n);
+extern void MI_CpuFill8(u8 *p, u32 v, u32 n);
 extern s32 func_02049d5c(void);
 
 typedef struct { u32 f0; u8 f4; u8 f5; u8 pad6[2]; u8 w; u8 h; u8 pad[0x1084 - 0xa]; s32 n; } T;
@@ -55,7 +55,7 @@ jb:
             if (e == 0) {
                 return s->n;
             }
-            func_02009594(e + 4, 0, 4);
+            MI_CpuFill8(e + 4, 0, 4);
             e[6] = r;
             e[7] = func_02049d5c() % 256;
             e[2] = s->f4;

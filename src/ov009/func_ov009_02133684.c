@@ -33,7 +33,7 @@ extern void func_0201ee98(s32 a);
 extern s32 func_02020014(void);
 extern void func_02020070(s32 a);
 extern void *func_0201f134(s32 a, s32 b, s32 c, s32 d);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern L *func_0201f54c(void);
 extern void func_0210cec4(s32 a);
 extern void func_020210b4(s32 a);
@@ -76,7 +76,7 @@ u32 func_ov009_02133684(C *c)
     data_ov009_02134e68 = func_0201f134(6, 0x3408, 3, 1);
     data_ov009_02134e64 = func_0201f134(6, 0x3408, 3, 1);
     data_ov009_02134e6c = func_0201f134(6, 0x264, 3, 1);
-    func_02009594(data_ov009_02134e6c, 0, 0x264);
+    MI_CpuFill8(data_ov009_02134e6c, 0, 0x264);
     data_ov009_02134e60 = 9;
     l = *func_0201f54c();
     if (l.a == 2 || l.a == 10) {

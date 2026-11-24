@@ -13,9 +13,9 @@ typedef struct O {
     P *f24;
 } O;
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_02007324(void *);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_WakeupThread(void *);
 extern void func_0200ae3c(P *, u32);
 extern u32 func_0200ba5c(O *);
 extern void func_0200bc70(u32);
@@ -45,10 +45,10 @@ void func_0200c09c(O *o, u32 v)
         return;
     } else {
         P *p = o->f24;
-        u32 s = func_02008b2c();
+        u32 s = OS_DisableInterrupts();
         p->f14 = v;
         o->f1c &= ~0x200;
-        func_02007324(o->fc);
-        func_02008b40(s);
+        OS_WakeupThread(o->fc);
+        OS_RestoreInterrupts(s);
     }
 }

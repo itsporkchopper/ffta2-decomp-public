@@ -14,7 +14,7 @@ typedef struct {
 extern S data_0212903c[11];
 extern s32 data_02128fb8[];
 extern u8 *data_02129038;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_0201b1fc(void);
 extern u8 *func_0201f134(u32, u32, u32, u32);
 
@@ -22,7 +22,7 @@ void func_02041e88(void)
 {
     s32 i;
     u8 *p;
-    func_02009594(data_0212903c, 0, 0x86c);
+    MI_CpuFill8(data_0212903c, 0, 0x86c);
     i = 0;
     goto cond;
 body:

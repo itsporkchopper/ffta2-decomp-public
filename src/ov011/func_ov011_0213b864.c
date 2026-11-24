@@ -59,7 +59,7 @@ extern void func_ov011_021349ec(Self *, Msg *);
 extern void func_ov011_02134a6c(Self *, Msg *);
 extern void func_ov011_02134638(Self *);
 extern s32 func_ov011_0213471c(Self *);
-extern s32 func_020b27f8(Self *, s32);
+extern s32 Stub_ReturnZero(Self *, s32);
 extern void func_020ca9bc(void *);
 extern void func_020caa18(void *);
 extern void func_020e0b90(s32);
@@ -198,7 +198,7 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
         func_ov011_0213471c(self);
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

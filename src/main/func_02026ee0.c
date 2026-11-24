@@ -23,13 +23,13 @@ typedef struct {
 extern G data_021289e0;
 extern u32 data_021289f0[];
 extern u32 data_02128a00[];
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 
 void func_02026ee0(void)
 {
     s32 i;
 
-    func_02009594(&data_021289e0, 0, 0x58);
+    MI_CpuFill8(&data_021289e0, 0, 0x58);
     i = 0;
     goto c1;
 b1:

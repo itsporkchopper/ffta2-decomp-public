@@ -4,7 +4,7 @@ extern void func_ov007_02136df4(void *p, u32 i);
 extern void func_020b25c8(void *p);
 extern void func_020b2658(void *p);
 extern void func_020b1fdc(void *p);
-extern void func_020b27f8(void *p, u32 q);
+extern void Stub_ReturnZero(void *p, u32 q);
 extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
 extern void func_020e0b90(u32 a);
 
@@ -42,7 +42,7 @@ u32 func_ov007_02136e9c(S *p, u32 *m)
         }
         break;
     default:
-        func_020b27f8(p, 0);
+        Stub_ReturnZero(p, 0);
         return;
     }
     return 0;

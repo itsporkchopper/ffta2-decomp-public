@@ -12,7 +12,7 @@ extern s32 func_020f22b0(R *r);
 extern void func_020f42f0(u32 id, u32 v);
 extern void func_020f6208(void);
 extern void func_020f62d4(void);
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 func_020bb9e0(u32 a, u32 id, u32 *buf, u32 n);
 extern void func_020f506c(u32 id, B *b, u32 z);
 void func_020f4334(u32 id, s32 flag)
@@ -55,7 +55,7 @@ c0:
     func_020f6208();
     func_020f62d4();
     if (flag == 0) return;
-    func_02009594(&b, 0, 1);
+    MI_CpuFill8(&b, 0, 1);
     b.n = func_020bb9e0(1, id, arr, 6);
     b.m = 1;
     func_020f506c(id, &b, 0);

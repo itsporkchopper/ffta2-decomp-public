@@ -5,7 +5,7 @@ typedef struct { void *f0; u16 f4; u8 p6[0xe]; u16 f14; u8 p16[0x1e]; u16 f34; u
 extern s32 func_ov013_02136230(s32 a, s32 b);
 extern s32 func_ov013_02136d78(S *s);
 extern void func_ov013_02136030(s32 a, s32 b);
-extern void func_02007b60(void *p, u32 n);
+extern void DC_StoreRange(void *p, u32 n);
 extern s32 func_ov013_021360a0(s32 a, s32 b, S *c);
 
 s32 func_ov013_02136c9c(s32 a, S *s)
@@ -28,9 +28,9 @@ s32 func_ov013_02136c9c(s32 a, S *s)
     }
     func_ov013_02136d78(s);
     func_ov013_02136030(7, a);
-    func_02007b60(s, 0x40);
+    DC_StoreRange(s, 0x40);
     if (s->f4 != 0) {
-        func_02007b60(s->f0, s->f4);
+        DC_StoreRange(s->f0, s->f4);
     }
     r = func_ov013_021360a0(7, 1, s);
     if (r == 0) {

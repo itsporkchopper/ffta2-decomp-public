@@ -4,7 +4,7 @@ extern double _dadd(double, double);
 extern double _dmul(double, double);
 extern double _dsub(double, double);
 extern double _ddiv(double, double);
-extern double func_02016b14(double);
+extern double fabs(double);
 extern const double data_021195b4[];
 extern const double data_021195d4[];
 
@@ -41,7 +41,7 @@ double func_020163d4(double x)
         }
         id = -1;
     } else {
-        x = func_02016b14(x);
+        x = fabs(x);
         if (ix < 0x3ff30000) {
             if (ix < 0x3fe60000) {
                 id = 0;

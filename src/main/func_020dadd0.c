@@ -11,7 +11,7 @@ extern s32 func_020b2800(s32, Cfg *);
 extern void func_020e605c(s32, s32);
 extern s32 func_020e5c78(O *);
 extern void func_020e5cb8(O *);
-extern s32 func_020b27f8(O *, s32);
+extern s32 Stub_ReturnZero(O *, s32);
 
 s32 func_020dadd0(O *self, Msg *m)
 {
@@ -63,7 +63,7 @@ s32 func_020dadd0(O *self, Msg *m)
         data_02131644.f4 = 0;
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

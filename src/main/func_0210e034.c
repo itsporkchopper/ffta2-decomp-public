@@ -8,8 +8,8 @@ typedef struct { u8 pad[0x1c]; u8 *f1c; } G2;
 extern G2 data_02132ae0;
 extern u8 data_02132d50[];
 extern void *func_02030214(u32 a, u32 b);
-extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_02009650(void *a, void *b, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern void func_020835f8(u32 a, u8 *b, void *c, u32 d);
 extern void func_020835a4(u32 a, u8 *b, void *c, u32 d);
 
@@ -40,7 +40,7 @@ void func_0210e034(u32 sel, u32 v1, u32 v2)
     }
     if (v2 == 0) {
         z = func_02030214(0x100, 0);
-        func_02009594(z, 0, 0x100);
+        MI_CpuFill8(z, 0, 0x100);
         func_020835f8(0x23, data_02132ae0.f1c + off, z, 0x100);
         return;
     }
@@ -54,16 +54,16 @@ void func_0210e034(u32 sel, u32 v1, u32 v2)
     start = 7 - q;
     rem = n & 7;
     if (rem == 0) start++;
-    func_02009650(data_02132d50, buf, 0x100);
+    MI_CpuCopy8(data_02132d50, buf, 0x100);
     i = start + 1;
     goto c1;
 b1:
-    func_02009594(buf + i * 0x20, 0, 0x20);
+    MI_CpuFill8(buf + i * 0x20, 0, 0x20);
     i++;
 c1:
     if (i < 8) goto b1;
     if (q + start == 8) {
-        func_02009594(buf + start * 0x20, 0, 0x20);
+        MI_CpuFill8(buf + start * 0x20, 0, 0x20);
     } else {
         i = 0;
         half = rem >> 1;

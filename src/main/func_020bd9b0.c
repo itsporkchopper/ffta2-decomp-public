@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 data_02131100;
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e06e4(s32 a, void *b);
 extern void func_020e086c(s32 v);
 extern s32 func_02084a98(s32 a);
@@ -49,11 +49,11 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
     W w;
     u32 v;
     s32 n = 0;
-    func_02009594(buf, 0, 12);
+    MI_CpuFill8(buf, 0, 12);
     func_020e06e4(n, buf);
     func_020e086c(n);
     data_02131100 = n;
-    func_02009594(&w, n, 4);
+    MI_CpuFill8(&w, n, 4);
     w.f24 = 1;
     w.f25 = 0;
     w.b1 = 3;

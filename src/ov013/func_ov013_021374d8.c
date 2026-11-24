@@ -19,8 +19,8 @@ typedef struct {
 extern s32 func_ov013_02136230(s32 a, s32 b, s32 c);
 extern s32 func_ov013_0213668c(void);
 extern s32 func_ov013_021366ec(void);
-extern void func_02009458(s32 v, void *dst, u32 n);
-extern u32 func_0201108c(u16 a);
+extern void MIi_CpuClearFast(s32 v, void *dst, u32 n);
+extern u32 MATH_CountPopulation(u16 a);
 extern void func_ov013_02136778(u32 a, void *cb, void *p);
 extern s32 func_ov013_0213732c(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
 extern void func_ov013_02137abc(void);
@@ -56,7 +56,7 @@ s32 func_ov013_021374d8(B *p, u32 b, u32 c, u32 d, s32 e)
     if (slot == 0) {
         ok = func_ov013_021366ec();
     }
-    func_02009458(0, p, 0x820);
+    MIi_CpuClearFast(0, p, 0x820);
     p->f8 = 0;
     p->fa = 0;
     p->fc = 0;
@@ -65,7 +65,7 @@ s32 func_ov013_021374d8(B *p, u32 b, u32 c, u32 d, s32 e)
     p->fe = 0;
     p->f18 = e != 0;
     p->fe = c | (1 << slot);
-    x = func_0201108c(c | (1 << slot));
+    x = MATH_CountPopulation(c | (1 << slot));
     p->f12 = x;
     p->f14 = d * x;
     if (p->f14 > 0x1fc) {

@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct { u32 pad[3]; void (*cb)(int); } A;
 typedef struct {
     u16 a;
@@ -25,7 +25,7 @@ void func_ov004_0213a2c4(A *arg)
         goto cond;
 body:
         {
-            E *e = (E *)(data_ov004_0213e0c8.p + 0xa10) + i;
+            E *e = (E *)(gAuction.p + 0xa10) + i;
             if (e->e != 0 && e->b != e->a) {
                 e->a = e->b;
                 func_ov004_021338ec(e->e, e->a, 2, 0, 1);

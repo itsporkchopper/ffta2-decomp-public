@@ -40,7 +40,7 @@ typedef struct {
     void *buf;
 } Req;
 
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020b2800(u32 a, Req *r);
 extern void func_020850f8(u16 a, u32 *b, void *c);
 extern s32 func_02055ab0(void *a, void *b);
@@ -55,16 +55,16 @@ void func_020e1fb0(O *o)
     u8 mask[16];
     W w;
     s32 i;
-    func_02009594(&s, 0, 0x510);
+    MI_CpuFill8(&s, 0, 0x510);
     s.n = o->ff8;
     q.cmd = 0xe;
     q.buf = &w.id;
-    func_02009594(mask, 0, 0x10);
+    MI_CpuFill8(mask, 0, 0x10);
     i = 0;
     goto c1;
 b1:
     q.idx = i;
-    func_02009594(&w.id, 0, 8);
+    MI_CpuFill8(&w.id, 0, 8);
     func_020b2800(o->f7c, &q);
     func_020850f8(w.id, &s.a[i], &w);
     if (w.a != 0) {

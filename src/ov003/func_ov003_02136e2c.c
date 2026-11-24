@@ -47,7 +47,7 @@ typedef struct Self {
     void (*wait)(s32);
 } Self;
 
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern void *data_0212f280;
 extern void func_020b26d8(void *);
 extern void func_020a2d04(void *);
@@ -71,29 +71,29 @@ extern void func_020a152c(void);
 void func_ov003_02136e2c(Self *self)
 {
     s32 r5, r6;
-    func_020b26d8(data_ov003_0213f0a0->f144);
-    func_020b26d8(data_ov003_0213f0a0->f148);
-    func_020b26d8(data_ov003_0213f0a0->f14c);
-    func_020b26d8(data_ov003_0213f0a0->f150);
-    func_020b26d8(data_ov003_0213f0a0->f154);
-    func_020b26d8(data_ov003_0213f0a0->f158);
-    func_020b26d8(data_ov003_0213f0a0->f15c);
-    func_020b26d8(data_ov003_0213f0a0->f164);
-    func_020b26d8(data_ov003_0213f0a0->f168);
-    func_020b26d8(data_ov003_0213f0a0->f16c);
-    func_020b26d8(data_ov003_0213f0a0->f174);
-    if (data_ov003_0213f0a0->f170 != 0) {
-        func_020b26d8(data_ov003_0213f0a0->f170);
+    func_020b26d8(gWorldMap->f144);
+    func_020b26d8(gWorldMap->f148);
+    func_020b26d8(gWorldMap->f14c);
+    func_020b26d8(gWorldMap->f150);
+    func_020b26d8(gWorldMap->f154);
+    func_020b26d8(gWorldMap->f158);
+    func_020b26d8(gWorldMap->f15c);
+    func_020b26d8(gWorldMap->f164);
+    func_020b26d8(gWorldMap->f168);
+    func_020b26d8(gWorldMap->f16c);
+    func_020b26d8(gWorldMap->f174);
+    if (gWorldMap->f170 != 0) {
+        func_020b26d8(gWorldMap->f170);
     }
-    if (data_ov003_0213f0a0->f836c != 0) {
-        func_020a2d04(data_ov003_0213f0a0->f836c);
-        data_ov003_0213f0a0->f836c = 0;
+    if (gWorldMap->f836c != 0) {
+        func_020a2d04(gWorldMap->f836c);
+        gWorldMap->f836c = 0;
     }
-    if (data_ov003_0213f0a0->fe8 != 0) {
-        func_020a2d04(data_ov003_0213f0a0->fe8);
-        data_ov003_0213f0a0->fe8 = 0;
+    if (gWorldMap->fe8 != 0) {
+        func_020a2d04(gWorldMap->fe8);
+        gWorldMap->fe8 = 0;
     }
-    func_0201f188(data_ov003_0213f0a0->f8370);
+    func_0201f188(gWorldMap->f8370);
     func_020e0f6c();
     r5 = 1;
     r6 = 0;
@@ -103,20 +103,20 @@ void func_ov003_02136e2c(Self *self)
     }
     func_ov003_021377d0();
     self->wait(2);
-    func_0201dcb8(data_ov003_0213f0a0->f190);
-    func_0201dcb8(data_ov003_0213f0a0->f194);
-    func_0201dcb8(data_ov003_0213f0a0->f198);
-    func_0201dcb8(data_ov003_0213f0a0->f19c);
-    func_0201dcb8(data_ov003_0213f0a0->f1a0);
-    func_0201dcb8(data_ov003_0213f0a0->f1a4);
-    func_0201dcb8(data_ov003_0213f0a0->f1a8);
-    func_0201dcb8(data_ov003_0213f0a0->f1ac);
+    func_0201dcb8(gWorldMap->f190);
+    func_0201dcb8(gWorldMap->f194);
+    func_0201dcb8(gWorldMap->f198);
+    func_0201dcb8(gWorldMap->f19c);
+    func_0201dcb8(gWorldMap->f1a0);
+    func_0201dcb8(gWorldMap->f1a4);
+    func_0201dcb8(gWorldMap->f1a8);
+    func_0201dcb8(gWorldMap->f1ac);
     func_020912e4();
     func_ov003_021337b4();
-    data_ov003_0213f0a0->b8393 = 0;
+    gWorldMap->b8393 = 0;
     func_02026e88();
     func_02083d20();
-    func_020a3924(data_ov003_0213f0a0->f18c);
+    func_020a3924(gWorldMap->f18c);
     func_020a3924(data_0212f280);
     data_0212f280 = 0;
     func_020a2c4c();
@@ -126,18 +126,18 @@ void func_ov003_02136e2c(Self *self)
     func_020cae98(9);
     func_020cae98(0xb);
     func_020cae98(0xa);
-    func_0201f188(data_ov003_0213f0a0->fc0);
-    func_0201f188(data_ov003_0213f0a0->fc8);
-    func_0201f188(data_ov003_0213f0a0->fcc);
-    func_0201f188(data_ov003_0213f0a0->fd0);
-    func_0201f188(data_ov003_0213f0a0->fd4);
-    func_0201f188(data_ov003_0213f0a0->fc4);
-    func_0201f188(data_ov003_0213f0a0->fd8);
-    if (data_ov003_0213f0a0->fe4 != 0) {
-        func_0201f188(data_ov003_0213f0a0->fe4);
+    func_0201f188(gWorldMap->fc0);
+    func_0201f188(gWorldMap->fc8);
+    func_0201f188(gWorldMap->fcc);
+    func_0201f188(gWorldMap->fd0);
+    func_0201f188(gWorldMap->fd4);
+    func_0201f188(gWorldMap->fc4);
+    func_0201f188(gWorldMap->fd8);
+    if (gWorldMap->fe4 != 0) {
+        func_0201f188(gWorldMap->fe4);
     }
     func_ov003_02136d40(self, 0x10);
-    func_0201f188(data_ov003_0213f0a0);
-    data_ov003_0213f0a0 = 0;
+    func_0201f188(gWorldMap);
+    gWorldMap = 0;
     func_020a152c();
 }

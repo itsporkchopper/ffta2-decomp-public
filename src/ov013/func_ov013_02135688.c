@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_02008d34(u16 *p);
-extern void func_ov013_02134a04(s32 a);
-extern void func_ov013_02134a14(s32 a);
+extern void OS_GetMacAddress(u16 *p);
+extern void WH_ChangeSysState(s32 a);
+extern void WH_SetError(s32 a);
 extern s32 func_ov013_02135758(s32 a);
 extern u32 data_ov013_0213e570;
 extern u16 data_ov013_0213e56c;
@@ -17,7 +17,7 @@ s32 func_ov013_02135688(void)
     u16 b;
     u16 c;
     u32 g;
-    func_02008d34(t);
+    OS_GetMacAddress(t);
     c = t[2];
     g = *(u32 *)0x027ffc3c;
     a = t[0];
@@ -25,15 +25,15 @@ s32 func_ov013_02135688(void)
     data_ov013_0213e570 = (a + g + b + c) * 0x10dcd + 0x3039;
     data_ov013_0213e56c = 0;
     data_ov013_0213e56a = 0x65;
-    func_ov013_02134a04(3);
+    WH_ChangeSysState(3);
     r = func_ov013_02135758(1);
     if (r == 0x18) {
-        func_ov013_02134a14(0x18);
-        func_ov013_02134a04(9);
+        WH_SetError(0x18);
+        WH_ChangeSysState(9);
         return 0;
     }
     if (r == 2) return 1;
-    func_ov013_02134a14(r);
-    func_ov013_02134a04(9);
+    WH_SetError(r);
+    WH_ChangeSysState(9);
     return 0;
 }

@@ -50,7 +50,7 @@ typedef struct {
     u32 b27 : 1;
 } Rec;
 
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 func_020b4e18(void *w, s32 k);
 extern s32 func_020b6924(s32 n, Out *out, void *w, Fl *f);
 extern s32 func_020b6a38(s32 n, Out *out, void *w, Fl *f);
@@ -100,7 +100,7 @@ s32 func_020b6b4c(s16 n, Out *out, void *w, Fl *f)
         return func_020b6a38(n, out, w, f);
     }
     if (out != 0) {
-        func_02009594(out, 0, n << 3);
+        MI_CpuFill8(out, 0, n << 3);
     }
     if (f->lo == 0) {
         return 0;

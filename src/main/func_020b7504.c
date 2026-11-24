@@ -20,7 +20,7 @@ typedef struct {
     u32 b8 : 1;
 } Rec;
 
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 func_020b4e18(void *w, s32 k);
 extern u16 func_020b6f68(s32 n, void *out, void *w, Fl *f);
 extern Rec *func_020cb068(s32 id);
@@ -51,7 +51,7 @@ s32 func_020b7504(s32 n, E *out, void *w, Fl *f)
         return 0;
     }
     if (out != 0) {
-        func_02009594(out, 0, n << 3);
+        MI_CpuFill8(out, 0, n << 3);
         tmp = out + n / 2;
     }
     if (isz(w) || c20(w)) {
@@ -93,7 +93,7 @@ icond:
     if (i < total) goto ibody;
 done:
     if (tmp != 0) {
-        func_02009594(tmp, 0, half << 3);
+        MI_CpuFill8(tmp, 0, half << 3);
     }
     return cnt;
 }

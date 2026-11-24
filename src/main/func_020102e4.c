@@ -5,10 +5,10 @@ extern u8 data_02121160[];
 extern struct { u32 f0; } data_02121140;
 extern u32 data_0211e9c8[];
 extern void func_0200f534(void);
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_020072d4(void *);
-extern void func_02009264(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_SleepThread(void *);
+extern void MI_StopDma(u32);
 extern BOOL func_0200ff74(void *);
 extern void func_02010440(void);
 extern void func_0200f2c8(void *);
@@ -18,22 +18,22 @@ void func_020102e4(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
     G *p = &data_02120b20;
     u32 irq;
     func_0200f534();
-    irq = func_02008b2c();
+    irq = OS_DisableInterrupts();
     goto cond;
 body:
-    func_020072d4(p->o10c);
+    OS_SleepThread(p->o10c);
 cond:
     if ((((volatile G *)p)->f114 & 4) != 0) goto body;
     p->f114 |= 4;
     p->f38 = e;
     p->f3c = f;
-    func_02008b40(irq);
+    OS_RestoreInterrupts(irq);
     p->f28 = a;
     p->f20 = c;
     p->f1c = b + data_02121140.f0;
     p->f24 = d;
     if (a <= 3) {
-        func_02009264(a);
+        MI_StopDma(a);
     }
     if (func_0200ff74(r4) != 0) {
         if (g != 0) return;

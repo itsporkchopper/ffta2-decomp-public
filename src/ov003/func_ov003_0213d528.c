@@ -61,7 +61,7 @@ typedef struct G {
     u8 b8392;
 } G;
 
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern s8 data_0213143e;
 extern s8 data_0213143d;
 
@@ -139,26 +139,26 @@ void func_ov003_0213d528(Self *self0, s32 a1)
 
     self = self0;
     func_020e89a0();
-    data_ov003_0213f0a0->f1bc->f50 = 0;
+    gWorldMap->f1bc->f50 = 0;
     func_020d0c78(0x14, 1);
-    data_ov003_0213f0a0->h8388 = -1;
-    data_ov003_0213f0a0->b8391 = 0;
-    data_ov003_0213f0a0->b8392 = 0;
+    gWorldMap->h8388 = -1;
+    gWorldMap->b8391 = 0;
+    gWorldMap->b8392 = 0;
     func_ov003_02138fec(self);
     idx = func_020d0c50(0x15);
     func_ov003_021337f4(idx, 1);
     i = 1;
     for (;;) {
-        e = &data_ov003_0213f0a0->f13c[i];
+        e = &gWorldMap->f13c[i];
         if (e->b1 <= idx && idx <= e->b2) {
-            base = &data_ov003_0213f0a0->f140[e->b1];
+            base = &gWorldMap->f140[e->b1];
             idx -= e->b1;
             break;
         }
         i++;
     }
-    t1 = (s32)data_ov003_0213f0a0->f8360;
-    n1 = data_ov003_0213f0a0->f8364;
+    t1 = (s32)gWorldMap->f8360;
+    n1 = gWorldMap->f8364;
     i = 0;
     goto c1;
 b1:
@@ -174,15 +174,15 @@ c1:
     if (i < n1) goto b1;
     func_ov003_02138e10(1);
     func_ov003_02139924(idx);
-    hdr = data_ov003_0213f0a0->fdc;
+    hdr = gWorldMap->fdc;
     func_ov003_021337b4();
     func_ov003_0213368c();
-    data_ov003_0213f0a0->h106 = idx;
-    data_ov003_0213f0a0->h10c = data_ov003_0213f0a0->h106;
-    data_ov003_0213f0a0->h108 = data_ov003_0213f0a0->h106;
-    data_ov003_0213f0a0->h10a = -1;
+    gWorldMap->h106 = idx;
+    gWorldMap->h10c = gWorldMap->h106;
+    gWorldMap->h108 = gWorldMap->h106;
+    gWorldMap->h10a = -1;
     func_ov003_021352f4(self, a1, hdr + 8, idx);
-    func_ov003_02137538(data_ov003_0213f0a0->h108, self);
+    func_ov003_02137538(gWorldMap->h108, self);
     i = func_02091f4c(0xc);
     if (func_02100c54() == 1 || i != 0) {
         func_ov003_02133630(0);
@@ -191,24 +191,24 @@ c1:
     if (a1 == 0 && data_0213143e == 0 && data_0213143d == 0) {
         func_020cab04(self, 0);
     }
-    sv = data_ov003_0213f0a0->f1c0;
-    data_ov003_0213f0a0->f1c0 = data_ov003_0213f0a0->f1c4;
-    data_ov003_0213f0a0->f838c = 0;
-    data_ov003_0213f0a0->f2dc = 1;
-    data_ov003_0213f0a0->f2d8 = 0;
+    sv = gWorldMap->f1c0;
+    gWorldMap->f1c0 = gWorldMap->f1c4;
+    gWorldMap->f838c = 0;
+    gWorldMap->f2dc = 1;
+    gWorldMap->f2d8 = 0;
     self->cb(2);
     func_ov003_02139e78(self, 0xc, i);
     func_ov003_0213d2dc();
     self->cb(1);
-    data_ov003_0213f0a0->f1bc->f50 = 1;
+    gWorldMap->f1bc->f50 = 1;
     p3e = &data_0213143e;
     p3d = &data_0213143d;
     pfl = &fl;
     pout = &out;
     k6 = 6;
     k10 = 10;
-    cur = data_ov003_0213f0a0->f8364;
-    keys = (s32)data_ov003_0213f0a0->f8360;
+    cur = gWorldMap->f8364;
+    keys = (s32)gWorldMap->f8360;
     i = 0;
     goto c2;
 b2:
@@ -220,7 +220,7 @@ c2:
     cur = -1;
     none = cur;
     prev = 1;
-    data_ov003_0213f0a0->b8391 = prev;
+    gWorldMap->b8391 = prev;
     for (;;) {
         func_ov003_0213b58c(self);
         if (func_ov003_021388c0() != 0) {
@@ -240,7 +240,7 @@ c2:
             } else if (k & 2) {
                 if (func_ov003_02136568() != 0) {
                     fl = 0x400;
-                } else if (cur == data_ov003_0213f0a0->h106) {
+                } else if (cur == gWorldMap->h106) {
                     fl = 1;
                     func_020ca4ac();
                 }
@@ -257,14 +257,14 @@ c2:
             if (idx != cur) cur = none;
             func_ov003_02132fc0(k6);
         }
-        if (res >= 0 && data_ov003_0213f0a0->h106 == idx && (fl & 1)) {
-            data_ov003_0213f0a0->f1bc->f50 = 0;
+        if (res >= 0 && gWorldMap->h106 == idx && (fl & 1)) {
+            gWorldMap->f1bc->f50 = 0;
             if (func_ov003_0213a170(self, idx, 1) & 1) {
                 switch (func_ov003_0213d2dc()) { case 0: goto L_db18; }
                 goto L_db28;
             }
-            data_ov003_0213f0a0->f1bc->f50 = 1;
-            keys = data_ov003_0213f0a0->f8360[idx].f14;
+            gWorldMap->f1bc->f50 = 1;
+            keys = gWorldMap->f8360[idx].f14;
             if (keys == 9) {
                 if ((keys = func_ov003_0213d2b0(&base[idx])) != 0) goto done;
             } else {
@@ -280,19 +280,19 @@ c2:
             }
         }
         func_ov003_0213cf94(e, self, 1);
-        if (res >= 0 && (h = data_ov003_0213f0a0->h106, h != idx) && (fl & 1)) {
+        if (res >= 0 && (h = gWorldMap->h106, h != idx) && (fl & 1)) {
             if (func_ov003_0213cd84(hdr, idx, h, 1, e->b1) == 1) {
                 func_ov003_02132fc0(1);
-                data_ov003_0213f0a0->f1bc->f50 = 0;
-                if (func_ov003_0213a300(self, hdr, hdr + 8, idx, data_ov003_0213f0a0->h106, e->b1) == 0) {
+                gWorldMap->f1bc->f50 = 0;
+                if (func_ov003_0213a300(self, hdr, hdr + 8, idx, gWorldMap->h106, e->b1) == 0) {
                 L_db18:
-                    data_ov003_0213f0a0->f1bc->f50 = 1;
+                    gWorldMap->f1bc->f50 = 1;
                 }
             L_db28:
-                idx = data_ov003_0213f0a0->h106;
-                data_ov003_0213f0a0->f2d8 = 1;
-                data_ov003_0213f0a0->f2dc = 0;
-                keys = data_ov003_0213f0a0->f8360[idx].f14;
+                idx = gWorldMap->h106;
+                gWorldMap->f2d8 = 1;
+                gWorldMap->f2dc = 0;
+                keys = gWorldMap->f8360[idx].f14;
                 if (keys == 9) {
                     if ((keys = func_ov003_0213d2b0(&base[idx])) != 0) goto done;
                 } else {
@@ -309,31 +309,31 @@ c2:
         self->cb(1);
     }
 done:
-    data_ov003_0213f0a0->f1bc->f50 = 0;
-    data_ov003_0213f0a0->f1c0 = sv;
-    data_ov003_0213f0a0->f2dc = 0;
-    data_ov003_0213f0a0->f2d8 = 0;
+    gWorldMap->f1bc->f50 = 0;
+    gWorldMap->f1c0 = sv;
+    gWorldMap->f2dc = 0;
+    gWorldMap->f2d8 = 0;
     func_ov003_02133760(0);
-    data_ov003_0213f0a0->b8392 = 0;
-    data_ov003_0213f0a0->b8391 = 0;
+    gWorldMap->b8392 = 0;
+    gWorldMap->b8391 = 0;
     func_ov003_02133740(0);
     {
         void *p;
-        p = func_020b1888(data_ov003_0213f0a0->f164 + 0x24, 0xb);
+        p = func_020b1888(gWorldMap->f164 + 0x24, 0xb);
         func_020b02dc(p, 0, 0);
         func_020b039c(p);
-        p = func_020b1888(data_ov003_0213f0a0->f164 + 0x24, 0xe);
+        p = func_020b1888(gWorldMap->f164 + 0x24, 0xe);
         func_020b02dc(p, 0, 0);
         func_020b039c(p);
-        p = func_020b1888(data_ov003_0213f0a0->f164 + 0x24, 0xf);
+        p = func_020b1888(gWorldMap->f164 + 0x24, 0xf);
         func_020b02dc(p, 0, 0);
         func_020b039c(p);
-        p = func_020b1888(data_ov003_0213f0a0->f164 + 0x24, 0x10);
+        p = func_020b1888(gWorldMap->f164 + 0x24, 0x10);
         func_020b02dc(p, 0, 0);
         func_020b039c(p);
     }
     func_ov003_02132fc0(0x8002);
     func_020d0c78(0x14, 0);
     func_ov003_02134eb0(self, keys);
-    data_ov003_0213f0a0->f1bc->f50 = 1;
+    gWorldMap->f1bc->f50 = 1;
 }

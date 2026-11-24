@@ -21,16 +21,16 @@ typedef struct {
 
 extern void func_0201e21c(u32);
 extern void func_0202107c(void);
-extern void func_020045bc(void);
-extern void func_02003cd4(u32);
+extern void GX_DisableBankForLCDC(void);
+extern void GX_SetBankForTex(u32);
 extern void func_02003748(u32);
 extern void func_020039d8(u32);
-extern void func_02003eac(u32);
-extern void func_020040e8(u32);
-extern void func_02004190(u32);
-extern void func_020040c8(u32);
-extern void func_02003584(u32, u32, u32);
-extern void func_020035ec(u32);
+extern void GX_SetBankForTexPltt(u32);
+extern void GX_SetBankForSubBG(u32);
+extern void GX_SetBankForSubOBJ(u32);
+extern void GX_SetBankForLCDC(u32);
+extern void GX_SetGraphicsMode(u32, u32, u32);
+extern void GXS_SetGraphicsMode(u32);
 extern u32 func_0201f568(void);
 extern void func_020a1b3c(u32);
 
@@ -42,15 +42,15 @@ void func_020210b4(u32 a)
     case 0:
     case 1:
     case 2:
-        func_020045bc();
-        func_02003cd4(0xb);
+        GX_DisableBankForLCDC();
+        GX_SetBankForTex(0xb);
         func_02003748(0x10);
         func_020039d8(0x20);
-        func_02003eac(0x40);
-        func_020040e8(4);
-        func_02004190(0x100);
-        func_020040c8(0x80);
-        func_02003584(1, 5, 1);
+        GX_SetBankForTexPltt(0x40);
+        GX_SetBankForSubBG(4);
+        GX_SetBankForSubOBJ(0x100);
+        GX_SetBankForLCDC(0x80);
+        GX_SetGraphicsMode(1, 5, 1);
         {
         volatile DC *d = DCA;
         volatile BC *b = BCA(0);
@@ -66,7 +66,7 @@ void func_020210b4(u32 a)
         b[3].mos = 0;
         }
         *(vu16 *)0x0400000a &= 0x43;
-        func_020035ec(0);
+        GXS_SetGraphicsMode(0);
         {
         volatile DC *d = DCB;
         volatile BC *b = BCB(0);
@@ -113,15 +113,15 @@ void func_020210b4(u32 a)
     case 7:
     case 8:
     case 9:
-        func_020045bc();
-        func_02003cd4(0xb);
+        GX_DisableBankForLCDC();
+        GX_SetBankForTex(0xb);
         func_02003748(0x10);
         func_020039d8(0x20);
-        func_02003eac(0x40);
-        func_020040e8(4);
-        func_02004190(0x100);
-        func_020040c8(0x80);
-        func_02003584(1, 0, 1);
+        GX_SetBankForTexPltt(0x40);
+        GX_SetBankForSubBG(4);
+        GX_SetBankForSubOBJ(0x100);
+        GX_SetBankForLCDC(0x80);
+        GX_SetGraphicsMode(1, 0, 1);
         {
         volatile DC *d = DCA;
         volatile BC *b = BCA(0);

@@ -4,7 +4,7 @@ extern u32 func_020850f8(u32 a, s32 b, s32 c);
 extern u32 func_020b4e18(u32 a, s32 b);
 extern u8 *func_020bd270(void);
 extern void func_020bd444(void *self, s32 i);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020e0ea0(s32 a);
 extern void func_020e6338(s32 a, void *b);
 typedef struct {
@@ -80,7 +80,7 @@ cond:
     a->f34 = func_020850f8((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
     a->f20 = 0;
     a->f1a = i > 5 ? 5 : i;
-    func_02009594(&buf, 0, 0x10);
+    MI_CpuFill8(&buf, 0, 0x10);
     buf.w2 = 2;
     buf.h0 = 0xfff;
     buf.h1 = func_020e0ea0(0) + 8;

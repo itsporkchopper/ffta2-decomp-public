@@ -4,15 +4,15 @@ extern u16 data_0212138c[];
 extern u8 data_021213c0[];
 extern u8 data_021213c4[];
 extern vu16 abs_04000300;
-extern u32 func_0200670c(u32);
+extern u32 OS_SetIrqMask(u32);
 extern void func_02010a8c(u32, void *);
 extern void func_02010a10(void *);
 extern void func_02010a58(void *);
 extern void func_02010ae8(u32, void *);
-extern void func_02007b44(void *, u32);
-extern void func_02009034(u32, u32, void *, u32);
+extern void DC_InvalidateRange(void *, u32);
+extern void MI_DmaCopy16(u32, u32, void *, u32);
 extern BOOL func_02010904(void);
-extern void func_02009430(u32, void *, u32);
+extern void MIi_CpuCopy32(u32, void *, u32);
 extern void func_02007b10(void);
 extern void func_02010b0c(u32);
 extern void WaitByLoop(u32);
@@ -36,15 +36,15 @@ void func_02010c58(void) {
     pf = &abs_04000300;
     t = *pf;
     if ((t & 1) == 0) return;
-    irq = func_0200670c(0x40000);
+    irq = OS_SetIrqMask(0x40000);
     old = IME;
     IME = 1;
     func_02010a8c(data_0212138c[1], s2);
     x = (EXMEM & 0x8000) >> 15;
     func_02010a10(s1);
     EXMEM &= ~0x8000;
-    func_02007b44((void *)((u32)data_021213c0 + 0x80), 0x40);
-    func_02009034(1, 0x8000080, (void *)((u32)data_021213c0 + 0x80), 0x40);
+    DC_InvalidateRange((void *)((u32)data_021213c0 + 0x80), 0x40);
+    MI_DmaCopy16(1, 0x8000080, (void *)((u32)data_021213c0 + 0x80), 0x40);
     EXMEM = (EXMEM & ~0x8000) | (x << 15);
     func_02010a58(s1);
     func_02010ae8(data_0212138c[1], s2);
@@ -65,7 +65,7 @@ c2:
         *(u8 *)0x27fff9b = func_02010904() != 0 ? 1 : 0;
         *(u8 *)0x27fff9a = 1;
     }
-    func_02009430(0xffff0020, data_021213c4, 0x9c);
+    MIi_CpuCopy32(0xffff0020, data_021213c4, 0x9c);
     func_02007b10();
     func_02010b0c((((u32)data_021213c0 - 0x2000000) >> 5 << 6) | 1);
     goto cond;
@@ -75,5 +75,5 @@ cond:
     if (data_0212138c[0] != 1) goto body;
     IME;
     IME = old;
-    func_0200670c(irq);
+    OS_SetIrqMask(irq);
 }

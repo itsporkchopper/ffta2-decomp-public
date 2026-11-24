@@ -7,9 +7,9 @@ typedef struct { u8 a[0xc]; u8 b[0xa0]; } W;
 extern void func_02040350(void *, s32);
 extern R *func_020cb14c(u32);
 extern s32 func_020672ec(void);
-extern void func_02009650(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_0205ea30(void *);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0207c7a0(S *, A *, void *);
 extern s32 func_0207c5c4(A *);
 extern void func_02080f38(S *, A *);
@@ -38,12 +38,12 @@ void func_020812dc(S *s, A *a)
         *(s8 *)(p + 0xc93c) = *(s8 *)(p + 0xc93c) + 1;
     }
     if (a->f38 != 0) {
-        func_02009650(a->f38 + 0x44, &w.a, 10);
+        MI_CpuCopy8(a->f38 + 0x44, &w.a, 10);
         if (a->f2c & 0x40) {
             func_0205ea30(a->f38);
         }
     }
-    func_02009594(&w.b, 0, 0xa0);
+    MI_CpuFill8(&w.b, 0, 0xa0);
     func_0207c7a0(s, a, &w.b);
     if (func_0207c5c4(a) != 0) {
         func_02080f38(s, a);
@@ -79,7 +79,7 @@ void func_020812dc(S *s, A *a)
     }
     func_0206ed84();
     if (a->f38 != 0 && (a->f2c & 0x40)) {
-        func_02009650(&w.a, a->f38 + 0x44, 10);
+        MI_CpuCopy8(&w.a, a->f38 + 0x44, 10);
     }
     if (r->f14 != 0) {
         u8 *p = (u8 *)func_020672ec();

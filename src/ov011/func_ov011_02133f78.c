@@ -71,7 +71,7 @@ extern void func_020b2658(void *);
 extern s32 func_0210aaf0(void);
 extern void func_021114bc(s32);
 extern s32 func_02112928(u16, s32, s32);
-extern s32 func_020b27f8(void *, s32);
+extern s32 Stub_ReturnZero(void *, s32);
 
 s32 func_ov011_02133f78(Self *self, u32 *msg) {
     switch (msg[0]) {
@@ -253,7 +253,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
         self->ctx->b1 = 0;
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

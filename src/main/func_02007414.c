@@ -10,8 +10,8 @@ typedef struct T {
 extern struct { u8 pad[0x2c]; T *head; } data_0211e9a4;
 extern T data_0211e9d8;
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 extern void func_02006d7c(T *);
 extern void func_02006e24(void);
 
@@ -19,14 +19,14 @@ u32 func_02007414(T *t, u32 prio)
 {
     T *c = data_0211e9a4.head;
     T *prev = 0;
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
 
     while (c != 0 && c != t) {
         prev = c;
         c = c->next;
     }
     if (c == 0 || c == &data_0211e9d8) {
-        func_02008b40(s);
+        OS_RestoreInterrupts(s);
         return 0;
     }
     if (c->prio != prio) {
@@ -39,6 +39,6 @@ u32 func_02007414(T *t, u32 prio)
         func_02006d7c(t);
         func_02006e24();
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     return 1;
 }

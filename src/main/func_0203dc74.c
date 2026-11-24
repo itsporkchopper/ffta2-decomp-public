@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 *func_0203db90(void *g);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0203cba8(void *p);
 extern BOOL func_0203cbb4(void *c, u32 a, u32 b, s32 i, s32 j);
 extern void func_0203f1f0(void *e, s32 v);
@@ -31,7 +31,7 @@ u8 *func_0203dc74(G *g, u32 a, u32 b, u32 c, u32 d)
     u32 j;
 
     e = func_0203db90(g);
-    func_02009594(e, 0, 0x154);
+    MI_CpuFill8(e, 0, 0x154);
     *(u32 *)(e + 0x144) = 0x8001;
     *(u16 *)(e + 0x148) = a;
     *(u16 *)(e + 0x14a) = b;

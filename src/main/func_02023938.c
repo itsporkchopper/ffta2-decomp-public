@@ -26,7 +26,7 @@ typedef struct {
 } R;
 
 extern u8 data_02127f28[];
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern R *func_020278d8(void *);
 extern u32 func_0204a244(u32);
 extern void func_020304dc(u32, u32);
@@ -38,7 +38,7 @@ void func_02023938(E *e)
     R *r;
     s32 i;
 
-    func_02009594(buf, 0, 0x24c);
+    MI_CpuFill8(buf, 0, 0x24c);
     buf[0] = 3;
     *(u16 *)(buf + 4) = e->b;
     r = func_020278d8(buf);

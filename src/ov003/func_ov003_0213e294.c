@@ -15,7 +15,7 @@ typedef struct G {
 } G;
 typedef struct { u8 pad[0xc]; void (*fn)(s32); } Self;
 
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern void func_ov003_021399a4(s16 *a, s32 n, void *c, void *d);
 extern float func_ov003_02139b78(float a, s32 n, void *c);
 extern float func_020197cc(float a);
@@ -46,20 +46,20 @@ void func_ov003_0213e294(Self *self)
     G *g;
 
     n = 0;
-    t = data_ov003_0213f0a0->tbl;
+    t = gWorldMap->tbl;
     e = (Ed *)((u8 *)(t + 2) + t[0] * 4);
     k = e->c;
     pts = (Pt *)((u8 *)e + t[1] * 8);
     for (;;) {
-        data_ov003_0213f0a0->sx[n] = pts[k].x;
-        data_ov003_0213f0a0->sy[n] = pts[k].y;
+        gWorldMap->sx[n] = pts[k].x;
+        gWorldMap->sy[n] = pts[k].y;
         if (k == e->d) break;
         k++;
         n++;
     }
-    func_ov003_021399a4(data_ov003_0213f0a0->sx, n + 1, data_ov003_0213f0a0->tmp, data_ov003_0213f0a0->tabA);
-    func_ov003_021399a4(data_ov003_0213f0a0->sy, n + 1, data_ov003_0213f0a0->tmp, data_ov003_0213f0a0->tabB);
-    g = data_ov003_0213f0a0;
+    func_ov003_021399a4(gWorldMap->sx, n + 1, gWorldMap->tmp, gWorldMap->tabA);
+    func_ov003_021399a4(gWorldMap->sy, n + 1, gWorldMap->tmp, gWorldMap->tabB);
+    g = gWorldMap;
     acc = 0;
     last = 0;
     if (g->s100 == 9) {
@@ -77,25 +77,25 @@ void func_ov003_0213e294(Self *self)
 body:
     {
         float u, x, y, d;
-        g = data_ov003_0213f0a0;
+        g = gWorldMap;
         if (g->s100 == 9) {
             u = fn - (float)k / 480.0f;
         } else {
             u = (float)k / 480.0f;
         }
         x = 4096.0f * func_ov003_02139b78(u, n + 1, g->tabA);
-        y = 4096.0f * func_ov003_02139b78(u, n + 1, data_ov003_0213f0a0->tabB);
+        y = 4096.0f * func_ov003_02139b78(u, n + 1, gWorldMap->tabB);
         d = func_020197cc((x - px) * (x - px) + (y - py) * (y - py));
         acc = acc + d;
         px = x;
         py = y;
         if (!(acc - last < 4096.0f)) {
             last = acc;
-            data_ov003_0213f0a0->q->x = (s32)x;
-            data_ov003_0213f0a0->p->x = data_ov003_0213f0a0->q->x;
-            data_ov003_0213f0a0->q->y = (s32)y;
-            data_ov003_0213f0a0->p->y = data_ov003_0213f0a0->q->y;
-            g = data_ov003_0213f0a0;
+            gWorldMap->q->x = (s32)x;
+            gWorldMap->p->x = gWorldMap->q->x;
+            gWorldMap->q->y = (s32)y;
+            gWorldMap->p->y = gWorldMap->q->y;
+            g = gWorldMap;
             g->s8888 = (g->s8884 * k) / (n * 0x1e0);
             func_ov003_0213dd74();
             func_ov003_02134d80();

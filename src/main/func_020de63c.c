@@ -63,7 +63,7 @@ extern void *data_0212f280;
 extern const u16 data_0211b078[];
 
 extern Rec *func_020a3ad8(void *g, u32 n);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020850f8(s32 a, s32 b, s32 c);
 extern void func_0204abc8(void *p, s32 a);
 extern void func_0204acf4(void *p, void *q, s32 a);
@@ -104,7 +104,7 @@ void func_020de63c(Obj *o, u8 a1, P *p)
             goto cond;
         body:
             {
-                func_02009594(buf, 0, 0x3e);
+                MI_CpuFill8(buf, 0, 0x3e);
                 func_0204abc8(buf, func_020850f8(0x4274, 0, 0));
                 func_0204acf4(buf, buf, func_020850f8(arr.h[j], 0, 0));
                 w = func_02085414(buf, 0);

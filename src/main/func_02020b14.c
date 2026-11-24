@@ -1,11 +1,11 @@
 #include "types.h"
 
 extern s8 data_021277e7;
-extern s32 func_02009eec(s32);
+extern s32 SND_RecvCommandReply(s32);
 extern void func_02020928(void);
-extern u32 func_0200a2e4(void);
-extern u32 func_0200a0bc(u32);
-extern void func_0200a278(u32);
+extern u32 SND_GetCurrentCommandTag(void);
+extern u32 SND_FlushCommand(u32);
+extern void SND_WaitForCommandProc(u32);
 
 void func_02020b14(void)
 {
@@ -16,11 +16,11 @@ void func_02020b14(void)
         return;
     }
     i = 0;
-    while (func_02009eec(i) != 0) {
+    while (SND_RecvCommandReply(i) != 0) {
     }
     func_02020928();
-    s = func_0200a2e4();
-    func_0200a0bc(2);
-    func_0200a278(s);
-    func_0200a0bc(0);
+    s = SND_GetCurrentCommandTag();
+    SND_FlushCommand(2);
+    SND_WaitForCommandProc(s);
+    SND_FlushCommand(0);
 }

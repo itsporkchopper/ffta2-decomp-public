@@ -1,12 +1,12 @@
 #include "types.h"
-extern u8 *data_ov004_0213e0c8[];
+extern u8 *gAuction[];
 extern u8 *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void func_020b278c(void *self, s32 a, s32 b, u32 c, u32 d);
 extern void *func_020b1888(void *a, s32 b);
 extern void func_020afb64(void *a, u8 b);
 extern void func_020b25c8(void *self);
 extern void func_020b274c(void *self, s32 a);
-extern s32 func_020b27f8(void *self, s32 a);
+extern s32 Stub_ReturnZero(void *self, s32 a);
 
 typedef struct {
     u8 pad0[0x24];
@@ -28,7 +28,7 @@ s32 func_ov004_02136420(T *self, s32 *msg)
     switch (*msg) {
     case 1: {
         u8 *r;
-        u32 arg = *(u32 *)(data_ov004_0213e0c8[2] + 0x24);
+        u32 arg = *(u32 *)(gAuction[2] + 0x24);
         if (self == 0) {
             r = 0;
         } else {
@@ -58,7 +58,7 @@ s32 func_ov004_02136420(T *self, s32 *msg)
         }
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

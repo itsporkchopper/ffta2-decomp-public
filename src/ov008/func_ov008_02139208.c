@@ -78,7 +78,7 @@ typedef struct {
 } O;
 
 extern void *func_0201f134();
-extern void func_02009594();
+extern void MI_CpuFill8();
 extern u32 func_020850f8();
 extern u32 func_020a51d4();
 extern s32 func_020efde8();
@@ -110,7 +110,7 @@ void func_ov008_02139208(O *o)
     s32 m;
 
     o->f80 = func_0201f134(5, 0x6f4, 2, 0);
-    func_02009594(o->f80, 0, 0x6f4);
+    MI_CpuFill8(o->f80, 0, 0x6f4);
     a = o->f80;
     t = a->t;
     t->f4 = o->f1d0;
@@ -129,7 +129,7 @@ body:
         b = &a->b[i];
         b->flag0 = 1;
         b->f200 = 0;
-        func_02009594(b, 0, 0x200);
+        MI_CpuFill8(b, 0, 0x200);
         if (*((u8 *)a + m + 0x6d7) == 0) {
             d->b18 = 1;
             func_020a5450(b, *((u8 *)a + m + 0x6d9));

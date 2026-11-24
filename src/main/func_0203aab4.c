@@ -15,25 +15,25 @@ typedef struct {
     s32 *stk;
 } S;
 typedef struct { s8 op; u8 len; s16 h2; s16 h4; s16 h6; } I;
-extern void func_01ff8678(void);
-extern void func_01ff86d4(void);
-extern void func_01ff8730(void);
-extern void func_01ff878c(void);
-extern void func_01ff87e8(void);
-extern void func_01ff8850(void);
-extern void func_01ff88b8(void);
-extern void func_01ff8920(void);
-extern void func_01ff8988(void);
+extern void ScriptOp_Add(void);
+extern void ScriptOp_Sub(void);
+extern void ScriptOp_Mul(void);
+extern void ScriptOp_Div(void);
+extern void ScriptOp_BitOr(void);
+extern void ScriptOp_BitAnd(void);
+extern void ScriptOp_BitXor(void);
+extern void ScriptOp_Shl(void);
+extern void ScriptOp_Shr(void);
 extern void func_01ff89f0(void);
 extern void func_01ff8aa0(void);
-extern void func_01ff8b20(void);
-extern void func_01ff8b84(void);
-extern void func_01ff8be8(void);
-extern void func_01ff8c4c(void);
-extern void func_01ff8cb0(void);
-extern void func_01ff8d14(void);
-extern void func_01ff8d78(void);
-extern void func_01ff8df4(void);
+extern void ScriptOp_Eq(void);
+extern void ScriptOp_Ge(void);
+extern void ScriptOp_Gt(void);
+extern void ScriptOp_Le(void);
+extern void ScriptOp_Lt(void);
+extern void ScriptOp_Ne(void);
+extern void ScriptOp_LogicalAnd(void);
+extern void ScriptOp_LogicalOr(void);
 extern void func_01ff864c(void *, S *);
 extern void func_01ff8fbc(S *, void *, void *, void *);
 extern void func_01ff907c(u8 **, void *, S *);
@@ -41,7 +41,7 @@ extern void func_01ff90f4(u8 **, void *, void *, S *);
 extern s32 func_01ff8e70(S *, s32 *, void *);
 extern s32 _ffix(s32);
 extern s32 _fflt(s32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 
 #define BIN(f) \
     func_01ff864c(&A, o); \
@@ -73,46 +73,46 @@ top:
         o->st[o->dep++] = *(E *)p;
         break;
     case 6:
-        BIN(func_01ff8678)
+        BIN(ScriptOp_Add)
     case 7:
-        BIN(func_01ff86d4)
+        BIN(ScriptOp_Sub)
     case 8:
-        BIN(func_01ff8730)
+        BIN(ScriptOp_Mul)
     case 9:
-        BIN(func_01ff878c)
+        BIN(ScriptOp_Div)
     case 10:
-        BIN(func_01ff87e8)
+        BIN(ScriptOp_BitOr)
     case 11:
-        BIN(func_01ff8850)
+        BIN(ScriptOp_BitAnd)
     case 12:
-        BIN(func_01ff88b8)
+        BIN(ScriptOp_BitXor)
     case 13:
-        BIN(func_01ff8920)
+        BIN(ScriptOp_Shl)
     case 14:
-        BIN(func_01ff8988)
+        BIN(ScriptOp_Shr)
     case 15:
         BIN(func_01ff89f0)
     case 16:
         BIN(func_01ff8aa0)
     case 17:
-        BIN(func_01ff8b20)
+        BIN(ScriptOp_Eq)
     case 18:
-        BIN(func_01ff8b84)
+        BIN(ScriptOp_Ge)
     case 19:
-        BIN(func_01ff8be8)
+        BIN(ScriptOp_Gt)
     case 20:
-        BIN(func_01ff8c4c)
+        BIN(ScriptOp_Le)
     case 21:
-        BIN(func_01ff8cb0)
+        BIN(ScriptOp_Lt)
     case 22:
-        BIN(func_01ff8d14)
+        BIN(ScriptOp_Ne)
     case 23:
         func_01ff907c(&p, &B, o);
         break;
     case 24:
-        BIN(func_01ff8d78)
+        BIN(ScriptOp_LogicalAnd)
     case 25:
-        BIN(func_01ff8df4)
+        BIN(ScriptOp_LogicalOr)
     case 26:
         func_01ff90f4(&p, &B, &A, o);
         break;
@@ -188,7 +188,7 @@ top:
         break;
     case 39: {
         u32 n = o->dep << 3;
-        func_02009650(o, &o->stk[o->sp], n);
+        MI_CpuCopy8(o, &o->stk[o->sp], n);
         o->sp += n >> 2;
         o->stk[o->sp++] = o->sp2;
         o->stk[o->sp++] = o->dep;
@@ -203,7 +203,7 @@ top:
         o->sp = k;
         o->sp2 = o->stk[k];
         o->sp = o->sp - ((u32)(o->dep << 3) >> 2);
-        func_02009650(&o->stk[o->sp], o, o->dep << 3);
+        MI_CpuCopy8(&o->stk[o->sp], o, o->dep << 3);
         break;
     }
     case 41:

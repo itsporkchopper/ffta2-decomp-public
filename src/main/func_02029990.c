@@ -7,11 +7,11 @@ extern s32 func_02029ee4(u8 *a, S *s, u8 *c, V *out);
 extern void func_020284b8(u8 *a, s32 b, V *c, V *d, V *e, s32 f);
 extern void func_020283a0(u8 *a, s32 b, V *c, V *d, V *e);
 extern s32 func_ov000_01ffe910(V *a, V *b);
-extern s32 func_02002b60(s32 a, s32 b);
+extern s32 FX_Div(s32 a, s32 b);
 extern s32 func_ov000_01ffeff4(u8 *a, s32 b);
 extern void func_ov000_01ffe980(V *a, V *b);
 extern void func_ov000_01ffe444(V *a, s32 b);
-extern void func_ov000_01ffe94c(V *a, V *b);
+extern void Vec3_AddTo(V *a, V *b);
 extern void func_ov000_01ffe198(s32 t, V *a, V *out);
 extern void func_02028874(S *s, V *v);
 
@@ -46,19 +46,19 @@ s32 func_02029990(S *self, u32 unused)
     l3 = func_ov000_01ffe910(&Dv, &C);
     t = (a + l2 + l3) << 1;
     if (t == 0) return 1;
-    a = func_02002b60(a, t);
-    e = func_02002b60(l2, t) + (a << 1);
+    a = FX_Div(a, t);
+    e = FX_Div(l2, t) + (a << 1);
     l2 = a << 1;
-    l3 = 0x1000 - func_02002b60(l3, t);
+    l3 = 0x1000 - FX_Div(l3, t);
     r = func_ov000_01ffeff4(d + 0x2b4, self->f0f0);
     if (r < a) {
         if (l2 == 0) {
             out = A;
         } else {
-            l3 = func_02002b60(r, l2);
+            l3 = FX_Div(r, l2);
             func_ov000_01ffe980(&B, &A);
             func_ov000_01ffe444(&B, l3);
-            func_ov000_01ffe94c(&B, &A);
+            Vec3_AddTo(&B, &A);
             out = B;
         }
     } else if (r >= l3) {
@@ -66,10 +66,10 @@ s32 func_02029990(S *self, u32 unused)
         if (k == 0) {
             out = Dv;
         } else {
-            l3 = func_02002b60(r - (0x1000 - k), k);
+            l3 = FX_Div(r - (0x1000 - k), k);
             func_ov000_01ffe980(&Dv, &C);
             func_ov000_01ffe444(&Dv, l3);
-            func_ov000_01ffe94c(&Dv, &C);
+            Vec3_AddTo(&Dv, &C);
             out = Dv;
         }
     } else if (r < e) {
@@ -77,14 +77,14 @@ s32 func_02029990(S *self, u32 unused)
         if (k == 0) {
             out = B;
         } else {
-            func_ov000_01ffe198(func_02002b60(r - a, k), &A, &out);
+            func_ov000_01ffe198(FX_Div(r - a, k), &A, &out);
         }
     } else {
         s32 k = l3 - e;
         if (k == 0) {
             out = C;
         } else {
-            func_ov000_01ffe198(func_02002b60(r - e, k), &B, &out);
+            func_ov000_01ffe198(FX_Div(r - e, k), &B, &out);
         }
     }
     func_02028874(self, &out);

@@ -18,8 +18,8 @@ extern T data_02120a0c;
 extern E data_02120a4c[];
 extern u32 data_02120a34;
 extern void func_0200ab20(void);
-extern s32 func_0200ac78(u32, u32);
-extern void func_0200ac2c(u32, void *);
+extern s32 PXI_IsCallbackReady(u32, u32);
+extern void PXI_SetFifoRecvCallback(u32, void *);
 extern void func_0200795c(void *);
 extern void func_0200e170(void);
 
@@ -33,9 +33,9 @@ void func_0200e0cc(void)
     data_02120a0c.f18 = 0;
     data_02120a0c.f1c = 0;
     func_0200ab20();
-    while (func_0200ac78(8, 1) == 0) {
+    while (PXI_IsCallbackReady(8, 1) == 0) {
     }
-    func_0200ac2c(8, func_0200e170);
+    PXI_SetFifoRecvCallback(8, func_0200e170);
     for (i = 0; i < 5; i++) {
         data_02120a4c[i].a = 0;
     }

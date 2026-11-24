@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void *func_02030338(s32 size, s32 z);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02028638(void *p, s32 a, s32 b);
 extern s32 func_02028660(void *p);
 
@@ -28,19 +28,19 @@ BOOL func_02029174(s32 idx, s32 unused, u16 id, s8 b, u8 s0, u8 s1)
     switch (src[0x9e]) {
     case 0:
         n = func_02030338(0x148, 0);
-        func_02009594(n, 0, 0x148);
+        MI_CpuFill8(n, 0, 0x148);
         break;
     case 1:
         n = func_02030338(0x194, 0);
-        func_02009594(n, 0, 0x194);
+        MI_CpuFill8(n, 0, 0x194);
         break;
     case 2:
         n = func_02030338(0x198, 0);
-        func_02009594(n, 0, 0x198);
+        MI_CpuFill8(n, 0, 0x198);
         break;
     case 3:
         n = func_02030338(0x19c, 0);
-        func_02009594(n, 0, 0x19c);
+        MI_CpuFill8(n, 0, 0x19c);
         break;
     }
     if (n == 0) return 0;

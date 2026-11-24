@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 func_02113fd4(u32 n);
-extern void func_02009594(u32 a, u32 b, u32 c);
+extern void MI_CpuFill8(u32 a, u32 b, u32 c);
 extern u32 data_02132eb4[];
 extern u32 data_02132ef8[];
 void func_02114000(u32 n)
@@ -18,5 +18,5 @@ cond:
     if (i < 0x11) goto body;
     data_02132eb4[0x15] = n;
     data_02132eb4[4] = func_02113fd4((n * 0x14 + 0x1f) & ~0x1f);
-    func_02009594(data_02132eb4[4], 0, data_02132eb4[0x15] * 0x14);
+    MI_CpuFill8(data_02132eb4[4], 0, data_02132eb4[0x15] * 0x14);
 }

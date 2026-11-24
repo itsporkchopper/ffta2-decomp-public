@@ -4,8 +4,8 @@
 #pragma opt_lifetimes off
 extern u8 *func_0209157c();
 extern void func_02095120();
-extern void func_02009650();
-extern void func_02009594();
+extern void MI_CpuCopy8();
+extern void MI_CpuFill8();
 extern s32 func_020950f0();
 extern void func_020915b8();
 typedef struct { u8 a, b, c, d; } E;
@@ -31,10 +31,10 @@ void func_020951fc(u32 a, u32 b, u32 c)
     s = (E *)func_0209157c(b);
     t = (E *)func_0209157c(c);
     func_02095120(&l, s, t);
-    func_02009650(s, l.b1, 0x40);
-    func_02009650(t, l.b2, 0x40);
+    MI_CpuCopy8(s, l.b1, 0x40);
+    MI_CpuCopy8(t, l.b2, 0x40);
     p = (E *)func_0209157c(a);
-    func_02009594(p, 0, 0x40);
+    MI_CpuFill8(p, 0, 0x40);
     e1 = func_020950f0(l.b1);
     e2 = func_020950f0(l.b2);
     n = 0;
@@ -52,11 +52,11 @@ void func_020951fc(u32 a, u32 b, u32 c)
     c1:
         if (i >= 0) goto b1;
     } else {
-        func_02009650(l.b1, &p[n], e1 * 4);
+        MI_CpuCopy8(l.b1, &p[n], e1 * 4);
         n += e1;
     }
     if (l.f1 == 0) {
-        func_02009650(&l.b2[1], &p[n], e2 * 4 - 1);
+        MI_CpuCopy8(&l.b2[1], &p[n], e2 * 4 - 1);
         n += e2 - 1;
     } else {
         i = e2 - 2;

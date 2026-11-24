@@ -12,7 +12,7 @@ extern s32 func_020591cc(u8 *a);
 extern s32 func_020591ac(u8 *a);
 extern E *func_02064358(u8 *a, u8 *b);
 extern s32 func_0206de38(s32 a, s32 b, s32 c);
-extern s32 func_02011d18(s32 a);
+extern s32 abs(s32 a);
 extern s32 func_0206de14(s32 a);
 extern u8 data_0211a188[];
 
@@ -69,8 +69,8 @@ s32 func_0206e8f8(s32 a, s32 b, u16 c)
         p = func_0206de38(0, func_02064d9c(h), 1);
         last = func_0206de38(p, b, 1);
         q = func_0206de38(p, b, -1);
-        step = func_02011d18(last - p);
-        if (step < func_02011d18(q - p)) {
+        step = abs(last - p);
+        if (step < abs(q - p)) {
             step = 1;
         } else {
             step = -1;

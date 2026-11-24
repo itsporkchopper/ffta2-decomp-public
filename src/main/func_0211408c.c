@@ -15,7 +15,7 @@ extern void func_02114000(s32 a);
 extern void func_021143b8(s32 a);
 extern u32 func_02113fd4(u32 a);
 extern u32 func_020860b8(s32 a, u32 b);
-extern void func_02009594(u32 a, u32 b, u32 c);
+extern void MI_CpuFill8(u32 a, u32 b, u32 c);
 extern void func_02086284(void *a, void *b);
 extern E *func_020861a0(void *a, s32 b, s32 c);
 extern void func_02085864(void *a, void *b);
@@ -32,7 +32,7 @@ void func_0211408c(void)
         u32 sz = (n * 0x14 + 0x1f) & ~0x1f;
         data_02132eb4[0x14] = n;
         data_02132eb4[3] = func_020860b8(3, sz);
-        func_02009594(data_02132eb4[3], 0, sz);
+        MI_CpuFill8(data_02132eb4[3], 0, sz);
     }
     i = 0;
     goto cond1;

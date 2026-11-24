@@ -19,7 +19,7 @@ extern u32 func_020a5524(void *k, void *a, void *b, u32 c);
 extern s32 func_020a5778(void *h, u32 a, u32 b, u32 c);
 extern void func_020a57e0(void *a, void *b, u32 c, u32 d);
 extern s32 func_0206da0c(void *k, u8 *out);
-extern void func_02009650(void *d, void *s, u32 n);
+extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern void func_02048978(void *a, void *b, u32 c, u32 d);
 extern void func_020489bc(void *a, void *b, u32 c, u32 d);
 extern void func_020489dc(void *a, void *b, u32 c, u32 d);
@@ -113,37 +113,37 @@ b1:
         if (nv != b->f2f0) {
             b->f2f1 = sp0;
             if (sp0 == 0 || nv == 0) {
-                func_02009650(b->f280, b->f2a0, 0x20);
+                MI_CpuCopy8(b->f280, b->f2a0, 0x20);
             } else {
                 b->f2f0 = nv;
                 switch (nv & 0xff) {
                 case 1:
                     func_02048978(b->f2c0, b->f280, sp0, 0x10);
-                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 case 2:
                     func_020489bc(b->f2c0, b->f280, sp0, 0x10);
-                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 case 3:
                     func_020489dc(b->f2c0, b->f280, sp0, 0x10);
-                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 case 4:
                     func_020489fc(b->f2c0, b->f280, sp0, 0x10);
-                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 case 5:
                     func_02048a1c(b->f2c0, b->f280, sp0, 0x10);
-                    func_02009650(b->f2c0, b->f2a0, 0x20);
+                    MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
                     break;
                 }
             }
         } else {
             if (sp0 == b->f2f1 || nv == 0) goto nx;
             b->f2f1 = sp0;
-            if (sp0 == 0) func_02009650(b->f280, b->f2a0, 0x20);
-            else func_02009650(b->f2c0, b->f2a0, 0x20);
+            if (sp0 == 0) MI_CpuCopy8(b->f280, b->f2a0, 0x20);
+            else MI_CpuCopy8(b->f2c0, b->f2a0, 0x20);
         }
         func_020835a4(0x1e, e->fc, b->f2a0, 0x20);
     }

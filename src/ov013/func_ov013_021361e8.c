@@ -12,13 +12,13 @@ typedef struct {
 } G;
 
 extern s32 func_ov013_021361cc(void);
-extern void func_02007b44(void *p, u32 n);
+extern void DC_InvalidateRange(void *p, u32 n);
 extern G data_ov013_0213f5c0;
 
 s32 func_ov013_021361e8(void)
 {
     s32 r = func_ov013_021361cc();
     if (r != 0) return r;
-    func_02007b44(data_ov013_0213f5c0.p->f4, 2);
+    DC_InvalidateRange(data_ov013_0213f5c0.p->f4, 2);
     return (*data_ov013_0213f5c0.p->f4 <= 1) ? 3 : 0;
 }

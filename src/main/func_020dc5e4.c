@@ -20,7 +20,7 @@ extern const u8 data_0211b044[];
 extern void *func_020e501c(const void *a, s32 b, void *c);
 extern void func_020e50b8(void *p);
 extern void func_020b26d8(void *o);
-extern u32 func_020b27f8(void *o, s32 v);
+extern u32 Stub_ReturnZero(void *o, s32 v);
 extern s32 func_020bd420(u32 v);
 extern void *func_020cb2cc(u32 v);
 extern void func_020dc4f0(void *p, u32 i);
@@ -54,7 +54,7 @@ u32 func_020dc5e4(O *o, Msg *m)
         data_02131644.fc = 0;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

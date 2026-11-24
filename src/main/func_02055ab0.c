@@ -69,7 +69,7 @@ extern const u8 data_0211c41c[], data_0211c428[];
 extern void *func_020a370c(const u8 *p);
 extern void *func_020a38e8(void *t, s32 i);
 extern void *func_02086094(s32 a, s32 b);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0201eac8(void);
 extern s32 func_0201ead8(void);
 extern s32 func_0201eae8(void);
@@ -113,7 +113,7 @@ s32 func_02055ab0(A *a, u8 *b)
     pc[0] = func_020a38e8((void *)i, 6);
     pc[1] = func_020a38e8((void *)i, 7);
     o = func_02086094(3, 0x908);
-    func_02009594(o, 0, 0x908);
+    MI_CpuFill8(o, 0, 0x908);
     o->h674 = -1;
     o->f820 = (s32)func_0201eac8;
     o->f824 = (s32)func_0201ead8;
@@ -358,7 +358,7 @@ cj:
     func_02051794(o, b, a->f2c);
     if (o->f67c == 2 && a->f34 != 0) {
         W w;
-        func_02009594(&w, 0, 0x160);
+        MI_CpuFill8(&w, 0, 0x160);
         w.g = 1;
         w.f150 = 0x1f;
         w.f152 = 0x7fff;

@@ -52,7 +52,7 @@ typedef struct {
     s16 y[0x20];
 } A;
 
-extern void func_02001ec0(M44 *);
+extern void MTX_Identity44_(M44 *);
 extern Col func_ov000_01fff668(void *, s32);
 extern void func_ov000_01ffeb28(Col *, Col *, Col *);
 extern s32 func_0201f53c(void);
@@ -62,13 +62,13 @@ extern u8 func_ov000_01ffcf68(void);
 extern void *func_ov000_01fffb84(E *, Q144 *, void *, s32);
 extern s32 func_ov000_01ffeff4(void *, s32);
 extern V4 func_ov000_01fff130(E *, s32);
-extern void func_02002f9c(V3s *, V3s *);
+extern void VEC_Fx16Normalize(V3s *, V3s *);
 extern void *func_ov000_01ffcf98(void);
 extern u8 *func_ov000_01ffd03c(void);
 extern void func_ov000_01ffc76c(SA *, M44 *, Quad *, u32, s32, s32, void *, u8 *, s32);
 extern void func_ov000_01ffcab4(SA *, M44 *, Quad *, u32, UV *, s32, s32, s32, s32, void *, u8 *, s32);
 
-#define NRM(p) if ((p).x != 0 || (p).y != 0 || (p).z != 0) func_02002f9c(&(p), &(p))
+#define NRM(p) if ((p).x != 0 || (p).y != 0 || (p).z != 0) VEC_Fx16Normalize(&(p), &(p))
 #define DIRV(p, hi, lo) { s16 dy = a->y[hi] - a->y[lo]; s16 dx = a->x[hi] - a->x[lo]; (p).x = dx; (p).z = 0; (p).y = dy; NRM(p); }
 static inline s32 FX_Mul(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 #define FXC(v) ((s32)((v) > 0.0f ? 0.5f + 4096.0f * (v) : 4096.0f * (v) - 0.5f))
@@ -103,7 +103,7 @@ void func_020f0518(A *a)
     s16 stB;
     s32 v20;
 
-    func_02001ec0(&mtx);
+    MTX_Identity44_(&mtx);
     if (a->pb[0] == 0) return;
     g = a->g;
     n = g->n;
@@ -161,11 +161,11 @@ bj:
         pa[3].z = 0;
         pa[3].x = pa[0].x + pa[1].x;
         pa[3].y = pa[0].y + pa[1].y;
-        if (pa[3].x != 0 || pa[3].y != 0 || pa[3].z != 0) func_02002f9c(&pa[3], &pa[3]);
+        if (pa[3].x != 0 || pa[3].y != 0 || pa[3].z != 0) VEC_Fx16Normalize(&pa[3], &pa[3]);
         pa[4].z = 0;
         pa[4].x = pa[1].x + pa[2].x;
         pa[4].y = pa[1].y + pa[2].y;
-        if (pa[4].x != 0 || pa[4].y != 0 || pa[4].z != 0) func_02002f9c(&pa[4], &pa[4]);
+        if (pa[4].x != 0 || pa[4].y != 0 || pa[4].z != 0) VEC_Fx16Normalize(&pa[4], &pa[4]);
         q.v[0].x = a->x[i] - FX_Mul(val, pa[3].y) - ox;
         q.v[0].y = oy + (a->y[i] + FX_Mul(val, pa[3].x));
         q.v[0].z = 0;
@@ -241,11 +241,11 @@ bj:
         pb[3].z = 0;
         pb[3].x = pb[0].x + pb[1].x;
         pb[3].y = pb[0].y + pb[1].y;
-        if (pb[3].x != 0 || pb[3].y != 0 || pb[3].z != 0) func_02002f9c(&pb[3], &pb[3]);
+        if (pb[3].x != 0 || pb[3].y != 0 || pb[3].z != 0) VEC_Fx16Normalize(&pb[3], &pb[3]);
         pb[4].z = 0;
         pb[4].x = pb[1].x + pb[2].x;
         pb[4].y = pb[1].y + pb[2].y;
-        if (pb[4].x != 0 || pb[4].y != 0 || pb[4].z != 0) func_02002f9c(&pb[4], &pb[4]);
+        if (pb[4].x != 0 || pb[4].y != 0 || pb[4].z != 0) VEC_Fx16Normalize(&pb[4], &pb[4]);
         q.v[0].x = a->x[i2] - FX_Mul(val, pb[3].y) - ox;
         q.v[0].y = oy + (a->y[i2] + FX_Mul(val, pb[3].x));
         q.v[0].z = 0;

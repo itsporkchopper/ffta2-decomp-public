@@ -114,7 +114,7 @@ extern u32 func_0201ead8(void);
 extern u32 func_0201eae8(void);
 extern u32 func_020ca450(void);
 extern s32 func_020e0cc0(s32);
-extern s32 func_020ca3f8(u8 *, u8 *);
+extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca7b4(void *, s32, s32, s32);
 extern s32 func_0210ab28(u32);
 extern s32 func_02107140(u32, s32, s32);
@@ -382,7 +382,7 @@ L_9524:
         }
         if (r7->b8e != 0) r5 = 1;
         if (r4 & 5) {
-            if (func_020ca3f8(&sp35, &sp34) != 0) {
+            if (Touch_GetPos(&sp35, &sp34) != 0) {
                 r10 = func_020ca7b4((u8 *)r6 + 0xd4, sp35, sp34, 4);
                 if (r10 != -1) {
                     r5 = 0;

@@ -5,19 +5,19 @@ typedef struct { s32 f0; s32 f4; } Msg;
 extern struct { O *f0; } data_02131644;
 extern const char data_0211afe8[];
 extern void func_020e52fc(O *);
-extern void func_02009650(s32, void *, s32);
+extern void MI_CpuCopy8(s32, void *, s32);
 extern s32 func_020e501c(const char *, s32, O *);
 extern void func_020daff4(O *);
 extern void func_020e55f8(void);
 extern void func_020e50b8(s32);
-extern s32 func_020b27f8(O *, s32);
+extern s32 Stub_ReturnZero(O *, s32);
 
 s32 func_020db0e0(O *self, Msg *m)
 {
     switch (m->f0) {
     case 1:
         func_020e52fc(self);
-        func_02009650(m->f4, (u8 *)self + 0xb0, 8);
+        MI_CpuCopy8(m->f4, (u8 *)self + 0xb0, 8);
         self->fac = func_020e501c(data_0211afe8, 1, self);
         data_02131644.f0 = self;
         break;
@@ -35,7 +35,7 @@ s32 func_020db0e0(O *self, Msg *m)
         data_02131644.f0 = 0;
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

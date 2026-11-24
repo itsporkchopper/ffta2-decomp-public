@@ -7,7 +7,7 @@ typedef struct { u16 a, c; u8 d, e; } G;
 typedef struct { u8 p[0x34]; G g[4]; } T;
 typedef struct { u16 h0, h2; u16 l[8]; u32 f; u32 x; } W;
 extern T *func_020cb288(u32 id);
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern s32 func_020f2478(u32 id, W *w);
 void func_020f3be4(u32 id, O *o)
 {
@@ -15,7 +15,7 @@ void func_020f3be4(u32 id, O *o)
     T *t;
     s32 n, j, i;
     t = func_020cb288(id);
-    func_02009594(o, 0, 0x24);
+    MI_CpuFill8(o, 0, 0x24);
     n = func_020f2478(id, &w);
     o->list[0] = w.h2;
     i = j = 1;

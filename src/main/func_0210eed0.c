@@ -46,7 +46,7 @@ extern void func_0210de50(u32 a, u32 b, u32 c);
 extern void func_0210ea28(void *p, void *q);
 extern u32 func_020bc1e8(u32 o);
 extern u32 func_020efde8(u32 o, u32 h, u32 c, void *out);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_021144c8(u32 a, void *p);
 extern void *func_021143f0(u32 a, u32 n);
 extern u32 func_020b6b4c(u32 a, void *p, u32 o, void *f);
@@ -114,7 +114,7 @@ void func_0210eed0(u32 a)
         return;
     }
     case 4: {
-        func_02009594(&l.f, 0, 4);
+        MI_CpuFill8(&l.f, 0, 4);
         { G *g_ = &data_02132634;
         l.f.p24 = 0;
         l.f.p25 = 0;
@@ -165,7 +165,7 @@ void func_0210eed0(u32 a)
         else data_02132634.f1 = (data_02132634.f2 - 1) / 6 + 1;
         if (data_02132634.f10) func_021144c8(4, data_02132634.f10);
         data_02132634.f10 = func_021143f0(4, 0x80);
-        func_02009594(data_02132634.f10, 0, 0x80);
+        MI_CpuFill8(data_02132634.f10, 0, 0x80);
         if (data_02132634.f18) func_021144c8(4, data_02132634.f18);
         data_02132634.f18 = func_021143f0(4, 0x80);
         i = 0;

@@ -2,8 +2,8 @@
 #pragma opt_lifetimes off
 
 typedef struct { u32 a; u8 *p; u8 *q; } G;
-extern G data_ov004_0213e0c8[];
-extern void func_02009594(void *p, s32 v, s32 n);
+extern G gAuction[];
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020a42d0(u32 a, void *b, u32 c, s32 flag);
 
 typedef struct {
@@ -17,9 +17,9 @@ void func_ov004_02135920(u8 *self, s32 x, s32 y, u32 p, s32 n)
 {
     S s;
     u32 r4;
-    if (*(u32 *)(data_ov004_0213e0c8[0].q + 0x4c) == 0) return;
+    if (*(u32 *)(gAuction[0].q + 0x4c) == 0) return;
     r4 = *(u32 *)(self + 0x44);
-    func_02009594(&s, 0, 0x20);
+    MI_CpuFill8(&s, 0, 0x20);
     s.m = 0x1f;
     s.n = 0x1f;
     s.k = 0x7fff;
@@ -33,5 +33,5 @@ void func_ov004_02135920(u8 *self, s32 x, s32 y, u32 p, s32 n)
     s.c = x;
     s.d = y;
     s.b = p;
-    func_020a42d0(*(u32 *)(data_ov004_0213e0c8[0].q + 0x4c), &s, r4, 1);
+    func_020a42d0(*(u32 *)(gAuction[0].q + 0x4c), &s, r4, 1);
 }

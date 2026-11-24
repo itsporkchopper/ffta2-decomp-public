@@ -22,20 +22,20 @@ typedef struct {
 extern S data_0212903c[];
 
 extern S *func_02042058(u32);
-extern void func_02009594(void *, u32, u32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuFill8(void *, u32, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_0201b4c4(void *);
 
 S *func_020425c8(u32 a, u32 b)
 {
     S *src = func_02042058(b);
     S *s;
-    func_02009594(func_02042058(a), 0, 0xc4);
+    MI_CpuFill8(func_02042058(a), 0, 0xc4);
     s = func_02042058(a);
     s->n = 1;
     s->f4 = 1;
     s->aa4 = a;
-    func_02009650(src, s, 0x94);
+    MI_CpuCopy8(src, s, 0x94);
     func_0201b4c4(s->h94);
     return s;
 }

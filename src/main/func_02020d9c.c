@@ -7,9 +7,9 @@ extern s32 data_021277a0;
 extern s32 data_021277a4;
 extern s32 data_021277b4;
 extern s32 data_021277b0;
-extern s32 func_02009eec(s32);
+extern s32 SND_RecvCommandReply(s32);
 extern void func_02009c30(s32, s32, s32);
-extern u32 func_0200a0bc(u32);
+extern u32 SND_FlushCommand(u32);
 
 void func_02020d9c(void)
 {
@@ -35,8 +35,8 @@ void func_02020d9c(void)
     }
     data_021277b0 = data_021277b4;
     i = 0;
-    while (func_02009eec(i) != 0) {
+    while (SND_RecvCommandReply(i) != 0) {
     }
     func_02009c30(3, data_021277b4 / 10000, 0);
-    func_0200a0bc(0);
+    SND_FlushCommand(0);
 }

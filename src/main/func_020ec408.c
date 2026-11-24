@@ -6,13 +6,13 @@ typedef struct { u8 pad[8]; u32 f8; void (*f0c)(s32); } T;
 typedef struct { u8 pad[8]; void *f8; } Tk;
 typedef struct { u32 pad : 8; u32 f : 1; } B;
 extern const char data_0211e338[], data_0211e35c[];
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *func_020672ec(void);
 extern void func_02082154(u8 *, u32, T *);
 extern void func_020ec94c(void);
 extern s32 func_020ec984(void);
 extern u8 *func_0201d65c(void);
-extern void func_02006be8(char *, const u8 *, ...);
+extern void OS_SPrintf(char *, const u8 *, ...);
 extern Tbl *func_020490e8(char *, u32 *, T *, u32);
 extern u32 func_020e8e90(Tbl *, Tbl *);
 extern u32 func_020e8ea4(Tbl *, Tbl *);
@@ -55,7 +55,7 @@ void func_020ec408(T *self)
     Obj *r5;
     Tbl *r6;
     Tbl *r7;
-    func_02009594(&w, 0, 0x1c);
+    MI_CpuFill8(&w, 0, 0x1c);
     w.fc = (self->f8 & 1) != 0;
     w.f10 = (self->f8 & 2) != 0;
     func_02082154(func_020672ec(), 0, self);
@@ -70,9 +70,9 @@ c0:
         r4 = 0;
         t2 = 0;
     } else {
-        func_02006be8(buf, (u8 *)data_0211e338, func_0201d65c());
+        OS_SPrintf(buf, (u8 *)data_0211e338, func_0201d65c());
         r6 = func_020490e8(buf, &sz1, self, 1);
-        func_02006be8(buf, (u8 *)data_0211e35c, func_0201d65c());
+        OS_SPrintf(buf, (u8 *)data_0211e35c, func_0201d65c());
         r7 = func_020490e8(buf, &sz2, self, 1);
         w.f18 = r6->f4;
         r4 = (Tk *)func_020e8e90(r6, r7);
@@ -80,7 +80,7 @@ c0:
         v2 = func_020a1768(9, (u32)r4 + (((u16 *)r7)[3] << 4));
         r4 = (Tk *)func_020e8ea4(r6, r7);
         r5 = func_020427d8((u32)r4);
-        func_02009594(r5, 0, (u32)r4);
+        MI_CpuFill8(r5, 0, (u32)r4);
         func_020e9060(r5, r6, r7, v1, v2);
         w.f0 = r5;
         r5->f18 = 0x1b;

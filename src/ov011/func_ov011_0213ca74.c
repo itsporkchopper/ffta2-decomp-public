@@ -115,7 +115,7 @@ typedef struct {
 } Self;
 
 extern s32 func_0208ac10(void);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern Obj *func_020b1cfc(s32, s32, void *, Hdr *);
 
 void func_ov011_0213ca74(Self *self) {
@@ -128,7 +128,7 @@ void func_ov011_0213ca74(Self *self) {
     hdr.b = 0;
     hdr.c = &cfg;
     if (func_0208ac10() != 7) {
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
         cfg.h4 = 0;
@@ -144,7 +144,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w28 = func_ov011_0213518c;
         self->w88 = func_020b1cfc(0, 0x220, func_ov011_021367e4, &hdr);
     }
-    func_02009594(&cfg, 0, 0x30);
+    MI_CpuFill8(&cfg, 0, 0x30);
     cfg.w0 = (u32)self;
     cfg.wc = self->w78;
     cfg.h4 = 0x10;
@@ -157,7 +157,7 @@ void func_ov011_0213ca74(Self *self) {
     cfg.w2c = func_ov011_021370e0;
     self->wa0 = func_020b1cfc(0, 0x220, func_ov011_021385e8, &hdr);
     if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 7) {
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w7c;
         cfg.h4 = 0x11;
@@ -170,7 +170,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w28 = func_ov011_021395ac;
         self->wa4 = func_020b1cfc(0, 0x220, func_ov011_02139d68, &hdr);
         a = self->wa4;
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w7c;
         cfg.h4 = 0x13;
@@ -180,7 +180,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w14 = func_ov011_0213ac9c;
         self->wac = func_020b1cfc(0, 0x220, func_ov011_0213ae54, &hdr);
         b = self->wac;
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w7c;
         cfg.h4 = 0x10;
@@ -197,7 +197,7 @@ void func_ov011_0213ca74(Self *self) {
         c->w1d4 = a;
     }
     if (func_0208ac10() != 5 && func_0208ac10() != 7) {
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
         cfg.h4 = 2;
@@ -214,7 +214,7 @@ void func_ov011_0213ca74(Self *self) {
         self->w8c = func_020b1cfc(0, 0x220, func_ov011_021367e4, &hdr);
     }
     if (func_0208ac10() != 5 && func_0208ac10() != 7) {
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
         cfg.h4 = 9;
@@ -229,7 +229,7 @@ void func_ov011_0213ca74(Self *self) {
         self->wb4 = func_020b1cfc(0, 0x220, func_ov011_021385e8, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
         cfg.h4 = 0x12;
@@ -244,7 +244,7 @@ void func_ov011_0213ca74(Self *self) {
         self->wbc = func_020b1cfc(0, 0x220, func_ov011_021385e8, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
         cfg.h4 = 0x12;
@@ -258,7 +258,7 @@ void func_ov011_0213ca74(Self *self) {
         self->wb8 = func_020b1cfc(0, 0x220, func_ov011_0213b864, &hdr);
     }
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
         cfg.h4 = 0xe;
@@ -272,7 +272,7 @@ void func_ov011_0213ca74(Self *self) {
         self->w90 = func_020b1cfc(0, 0x220, func_ov011_021367e4, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
-        func_02009594(&cfg, 0, 0x30);
+        MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
         cfg.wc = self->w78;
         cfg.h4 = 0xb;

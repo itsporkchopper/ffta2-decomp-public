@@ -16,7 +16,7 @@ extern S4 data_0211a98c;
 
 #pragma opt_strength_reduction off
 
-extern void func_02006be8(char *out, char *fmt, s32 v);
+extern void OS_SPrintf(char *out, char *fmt, s32 v);
 extern void func_020b0b90(O *o, u8 v);
 
 void func_020b0c0c(O *o, s32 base, s32 n, u32 flag, s32 val)
@@ -51,10 +51,10 @@ c1:
     }
     if (flag & 1) {
         x.a[2] = n + 0x30;
-        func_02006be8(out, (char *)&x, val);
+        OS_SPrintf(out, (char *)&x, val);
     } else {
         y.a[1] = n + 0x30;
-        func_02006be8(out, (char *)&y, val);
+        OS_SPrintf(out, (char *)&y, val);
     }
     i = 0;
     goto c2;

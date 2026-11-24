@@ -6,7 +6,7 @@ typedef struct {
     u8 pad2[0xb]; u8 pad3; s32 pc;
 } S;
 extern void *__alloca(u32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern s32 func_0203aab4(void *);
 
 s32 func_0203a9c4(u8 *o, u32 id, s32 flag) {
@@ -25,11 +25,11 @@ loop:
             buf = 0;
             if (flag != 0) {
                 buf = __alloca(0x2dc);
-                func_02009650(o, buf, 0x2dc);
+                MI_CpuCopy8(o, buf, 0x2dc);
             }
             *(s32 *)(o + 0x210) = e->v2 << 4;
             r = func_0203aab4(o);
-            if (buf != 0) func_02009650(buf, o, 0x2dc);
+            if (buf != 0) MI_CpuCopy8(buf, o, 0x2dc);
             *(s16 *)(o + 0x200) = *(s16 *)(o + 0x214);
             return r;
         }

@@ -62,7 +62,7 @@ extern G *data_021289dc;
 extern Z data_0212876c;
 extern u32 data_02128854[];
 extern s32 func_02030e0c(void *o);
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u16 func_0208fe34(s32 a);
 extern u8 func_0208fef0(s32 a);
 extern u8 func_0208ffd0(s32 a);
@@ -85,7 +85,7 @@ BOOL func_020d6478(O *o)
         return 0;
     }
     r = o->f10;
-    func_02009594(&o->h21c, 0, 12);
+    MI_CpuFill8(&o->h21c, 0, 12);
     if (r->fe != 0) {
         o->h21c = func_0208fe34(0);
         o->f21f = func_0208fef0(0);
@@ -101,7 +101,7 @@ BOOL func_020d6478(O *o)
     if (data_02128308.f0 != 0) goto ret;
     if (data_02128308.f34 != 0x1f) goto ret;
     n = 0;
-    func_02009594(&data_02128308, n, 0x38);
+    MI_CpuFill8(&data_02128308, n, 0x38);
     data_02128308.f0 = 1;
     data_02128308.f34 = 0x1f;
     g = data_021289dc;

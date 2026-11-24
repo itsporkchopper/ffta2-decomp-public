@@ -48,11 +48,11 @@ typedef struct {
     void (*fn)(u32);
 } Self;
 
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 
 extern u32 func_020e89a0(void);
 extern void func_ov003_02133630(u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_020850f8(s32, void *, void *);
 extern u16 func_020d3a5c(void);
 extern u8 func_020d0c50(u32);
@@ -102,14 +102,14 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
 
     z = (Z *)func_020e89a0();
     a = -1;
-    buf = data_ov003_0213f0a0 + 0xb4;
+    buf = gWorldMap + 0xb4;
     buf += 0x8800;
     b = a;
     c = a;
     d = a;
     e = a;
     func_ov003_02133630(0);
-    func_02009594(&w, 0, 0x4c);
+    MI_CpuFill8(&w, 0, 0x4c);
     w.f4 = 1;
     w.f10 = 1;
     w.b38 = 0x48;
@@ -121,7 +121,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     w.cnt = 0;
     w.fc = 0;
     w.f20 = 0;
-    func_02009594(buf, 0, 0x510);
+    MI_CpuFill8(buf, 0, 0x510);
     if (p->f1) {
         func_020850f8(0x233e, buf + 4 + w.cnt * 4, buf + 4 + 0x400);
         a = (s8)w.cnt;

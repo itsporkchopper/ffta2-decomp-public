@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[4]; s8 value; u8 tail[7]; } Row;
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct { s16 x; s16 pad; s32 p4; s32 p8; void (*cb)(int); } Arg;
 
 extern int func_020e8b6c(void);
@@ -29,7 +29,7 @@ c1:
     i = 0;
     goto c2;
 b2:
-    cur = ((Row *)((s32)data_ov004_0213e0c8.p + 0xa10))[i].value;
+    cur = ((Row *)((s32)gAuction.p + 0xa10))[i].value;
     w = -1;
     f = 0;
     if (cur == 0) { w = 3; f = 1; }
@@ -45,12 +45,12 @@ b2:
         *(s32 *)(buf + 4u + off) = (s32)(i * 0x1au + 0xeu);
         *(s32 *)(buf + 16u + off) = i;
     }
-    *(volatile u8 *)(data_ov004_0213e0c8.p + 0x8cu + i) = 0;
+    *(volatile u8 *)(gAuction.p + 0x8cu + i) = 0;
     if (f) {
-        *(u8 *)(data_ov004_0213e0c8.p + 0x80u + i) = 3;
-        *(u32 *)(data_ov004_0213e0c8.p + 0x98u + i * 4u) = 0x3c;
-        *(u32 *)(data_ov004_0213e0c8.p + 0xb0u + i * 4u) = 0x3c;
-        *(u8 *)(data_ov004_0213e0c8.p + 0x8cu + i) = 1;
+        *(u8 *)(gAuction.p + 0x80u + i) = 3;
+        *(u32 *)(gAuction.p + 0x98u + i * 4u) = 0x3c;
+        *(u32 *)(gAuction.p + 0xb0u + i * 4u) = 0x3c;
+        *(u8 *)(gAuction.p + 0x8cu + i) = 1;
     }
     i++;
 c2:

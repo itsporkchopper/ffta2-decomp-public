@@ -4,7 +4,7 @@
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_02085414(s32 a, s32 b);
 extern s32 func_020855cc(s32 a);
 extern void *func_020a1768(s32 a, s32 b);
@@ -141,7 +141,7 @@ c1:
 b2:
     {
         z = s->f68e - s->f68f;
-        func_02009594(&d, 0, 0x160);
+        MI_CpuFill8(&d, 0, 0x160);
         d.f150 = 0x1f;
         d.f152 = 0x7fff;
         d.f15c.f0 = 1;

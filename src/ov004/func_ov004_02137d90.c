@@ -3,7 +3,7 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern s8 data_021318a6;
 extern int func_020e88e8(int);
 extern u32 func_020e89b4(s32);
@@ -28,7 +28,7 @@ void func_ov004_02137d90(void)
     int n, j, i, k;
     T *nx;
 
-    t = (T *)(data_ov004_0213e0c8.p + 0x124 + 0x800);
+    t = (T *)(gAuction.p + 0x124 + 0x800);
     sp = func_020e88e8(data_021318a6);
     if (func_020e8a70(func_020e89b4(data_021318a6)) != 0) sp = 0x20;
     i = 0;
@@ -44,7 +44,7 @@ init_test:
     goto rows_test;
 rows_body:
     {
-        E *e = (E *)(data_ov004_0213e0c8.p + 0x114 + i * 0x118);
+        E *e = (E *)(gAuction.p + 0x114 + i * 0x118);
         n = e->n12;
         j = 0;
         goto slots_test;
@@ -90,7 +90,7 @@ inner_test:
 outer_test:
     if (i < func_020e8b6c()) goto outer_body;
 
-    if (*(s32 *)(data_ov004_0213e0c8.p + 0x9f0) == 0) return;
+    if (*(s32 *)(gAuction.p + 0x9f0) == 0) return;
     i = 0;
     goto c4;
 b4:

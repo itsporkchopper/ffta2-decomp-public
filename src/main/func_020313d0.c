@@ -13,15 +13,15 @@ typedef struct {
 extern u32 *data_02128b80;
 extern void func_0202fc14(s32 a, void *o);
 extern void func_02031abc(void *o, void *x);
-extern s32 func_02002cc0(s32 a, u32 b);
+extern s32 FX_ModS32(s32 a, u32 b);
 extern s32 func_ov000_01ffeff4(void *a, s32 b);
-extern s32 func_02002b60(s32 a, s32 b);
-extern void func_ov000_01ffe94c(V4 *a, V4 *b);
+extern s32 FX_Div(s32 a, s32 b);
+extern void Vec3_AddTo(V4 *a, V4 *b);
 extern void func_ov000_01ffe444(V4 *a, s32 b);
 extern void func_ov000_01ffe49c(V4 *a, s32 b);
 extern void func_020316cc(void *o);
 extern u8 *func_020290b4(void *h, u32 i);
-extern void func_02009650(void *a, void *b, u32 n);
+extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern u8 *func_0202ff28(void *a, s32 b, s32 c);
 extern s32 func_0202f388(void *a, void *b);
 
@@ -48,7 +48,7 @@ s32 func_020313d0(Q *o, X *x, s32 dt)
     o->f24 = o->f20 >> 12;
     pp = o->p10;
     if (pp->b47 != 0 && pp->h40 != 0) {
-        o->f28 = func_02002cc0(o->f24, pp->h40);
+        o->f28 = FX_ModS32(o->f24, pp->h40);
     } else {
         o->f28 = o->f24;
     }
@@ -62,22 +62,22 @@ s32 func_020313d0(Q *o, X *x, s32 dt)
     o->f1dc = fv;
     s.x = 0;
     r10 = (m7 >> 12) - r8;
-    s.y = func_02002b60(fv, -0xa000);
+    s.y = FX_Div(fv, -0xa000);
     r8 = 0;
     s.z = r8;
     goto cond;
 body:
         if (r4 == 0) {
-            func_ov000_01ffe94c(&o->v90, &o->va0);
+            Vec3_AddTo(&o->v90, &o->va0);
         } else {
             func_ov000_01ffe444(&o->v90, r10);
-            func_ov000_01ffe94c(&o->v90, &o->va0);
+            Vec3_AddTo(&o->v90, &o->va0);
             func_ov000_01ffe49c(&o->v90, r4);
-            func_ov000_01ffe94c(&o->v90, &s);
+            Vec3_AddTo(&o->v90, &s);
         }
-        func_ov000_01ffe94c(&o->v40, &o->v90);
-        func_ov000_01ffe94c(&o->va0, &o->vb0);
-        func_ov000_01ffe94c(&o->vc0, &o->vd0);
+        Vec3_AddTo(&o->v40, &o->v90);
+        Vec3_AddTo(&o->va0, &o->vb0);
+        Vec3_AddTo(&o->vc0, &o->vd0);
         r8++;
         o->vc0.x = (u16)o->vc0.x;
         o->vc0.y = (u16)o->vc0.y;
@@ -87,8 +87,8 @@ cond:
     if (o->f1) {
         p = func_020290b4(x->p10, o->h1e4);
         if (p != 0) {
-            func_02009650(p, o->b130, 0x30);
-            func_02009650(p + 0x40, o->m170, 0x40);
+            MI_CpuCopy8(p, o->b130, 0x30);
+            MI_CpuCopy8(p + 0x40, o->m170, 0x40);
         }
     }
     if (o->f2) {

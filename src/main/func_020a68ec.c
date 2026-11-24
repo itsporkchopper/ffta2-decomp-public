@@ -7,7 +7,7 @@ extern G data_02130510;
 extern char abs_04001050[];
 extern u32 func_02086658(u32 a, u32 b);
 extern void func_020a64fc(Out *o);
-extern void func_02004b68(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void G2x_SetBlendAlpha_(s32 a, s32 b, s32 c, s32 d, s32 e);
 #pragma opt_lifetimes off
 void func_020a68ec(Grp *g, s32 x0, s32 y0, s32 fl0, u8 a)
 {
@@ -62,5 +62,5 @@ void func_020a68ec(Grp *g, s32 x0, s32 y0, s32 fl0, u8 a)
         o.h = (fd << 12) | ((fl << 10) | fe);
     }
     func_020a64fc(&o);
-    func_02004b68((s32)abs_04001050, 0, 1, a, 0x10 - a);
+    G2x_SetBlendAlpha_((s32)abs_04001050, 0, 1, a, 0x10 - a);
 }

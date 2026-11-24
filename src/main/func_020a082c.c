@@ -9,8 +9,8 @@ extern void func_ov000_01ffd158(s32 a, s32 b, u32 c, void *d);
 extern s32 func_020f97d8(void);
 extern s32 func_020f97e8(void);
 extern s32 func_0203c118(void);
-extern void func_0200523c(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
-extern void func_020052a0(void *a, void *b, void *c, s32 d, void *e);
+extern void G3i_OrthoW_(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i);
+extern void G3i_LookAt_(void *a, void *b, void *c, s32 d, void *e);
 extern void func_020f9804(void);
 extern void func_ov000_01ffb3ec(void *p);
 extern void func_02026e58(void);
@@ -28,12 +28,12 @@ void func_020a082c(void) {
         func_ov000_01ffd158(data_0212f034.a, data_0212f034.b, data_0212f034.h, big);
         if (func_020f97d8() != 0) {
             if (func_020f97e8() != 0) {
-                func_0200523c(0xc00, -0xc00, 0x1000, -0x1000, 0, 0x80000, 0x1000, 1, func_0203c118());
+                G3i_OrthoW_(0xc00, -0xc00, 0x1000, -0x1000, 0, 0x80000, 0x1000, 1, func_0203c118());
             } else {
-                func_0200523c(0x2400, 0xc00, 0x1000, -0x1000, 0, 0x80000, 0x1000, 1, func_0203c118());
+                G3i_OrthoW_(0x2400, 0xc00, 0x1000, -0x1000, 0, 0x80000, 0x1000, 1, func_0203c118());
             }
         } else {
-            func_0200523c(0xc00, -0xc00, 0x1000, -0x1000, 0, 0x80000, 0x1000, 1, func_0203c118());
+            G3i_OrthoW_(0xc00, -0xc00, 0x1000, -0x1000, 0, 0x80000, 0x1000, 1, func_0203c118());
         }
         g = (vu32 *)0x4000440;
         g[0] = 2;
@@ -46,8 +46,8 @@ void func_020a082c(void) {
         v20 = data_0211a91c;
         v14 = data_0211a928;
         { s32 *p = (s32 *)&z; p[0] = 0; p[1] = 0; p[2] = 0; }
-        func_0200523c(0, -0x1800, 0, -0x2000, 0, 0x80000, 0x1000, 1, func_0203c118());
-        func_020052a0(&z, &v14, &v20, 1, big);
+        G3i_OrthoW_(0, -0x1800, 0, -0x2000, 0, 0x80000, 0x1000, 1, func_0203c118());
+        G3i_LookAt_(&z, &v14, &v20, 1, big);
         g = (vu32 *)0x4000440;
         g[0] = 2;
         g[0xb] = 0xc80;

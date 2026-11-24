@@ -23,7 +23,7 @@ extern u32 func_0210f8ec(u32 o);
 extern void func_021104a8(u32 a);
 extern E *func_020cb3bc(u32 h);
 extern void func_020b9d28(void *out, u32 o, u32 z);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020d0c50(u32 n);
 extern void func_020b7c40(u32 o, u32 id, void *out);
 extern void func_0210fa20(u32 a);
@@ -93,7 +93,7 @@ void func_02110504(void)
     if (data_021326d4 != 1 && data_021326d4 != 3) goto not13;
     {
     s16 *d = data_021326d8;
-    if (data_021326d4 == 3) func_02009594(l.b, 0, 0x10);
+    if (data_021326d4 == 3) MI_CpuFill8(l.b, 0, 0x10);
     DLT(4, 0x2e)
     DLT(5, 0x30)
     DLT(6, 0x32)

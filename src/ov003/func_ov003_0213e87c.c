@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern s8 data_0213143e;
 extern s8 data_0213143d;
 extern s8 data_ov003_0213ee2c[];
@@ -23,7 +23,7 @@ extern u32 func_0201ead8();
 extern u32 func_0201eac8();
 extern u32 func_0201eae8();
 extern u32 func_020ca450();
-extern u32 func_020ca3f8();
+extern u32 Touch_GetPos();
 extern u32 func_ov003_02136568();
 extern void func_020ca4ac();
 extern u32 func_ov003_0213e764();
@@ -52,7 +52,7 @@ typedef struct {
     void (*cb)(u32);
 } Obj;
 
-#define ST ((St *)data_ov003_0213f0a0)
+#define ST ((St *)gWorldMap)
 
 void func_ov003_0213e87c(Obj *obj)
 {
@@ -87,9 +87,9 @@ void func_ov003_0213e87c(Obj *obj)
 top:
     func_ov003_0213e018();
     {
-        *(u32 *)(data_ov003_0213f0a0 + 0x8460) = 0;
-        *(u32 *)(data_ov003_0213f0a0 + 0x8464) = 0x1f;
-        *(u32 *)(data_ov003_0213f0a0 + 0x8468) = 0;
+        *(u32 *)(gWorldMap + 0x8460) = 0;
+        *(u32 *)(gWorldMap + 0x8464) = 0x1f;
+        *(u32 *)(gWorldMap + 0x8468) = 0;
         goto cond;
     body:
         {
@@ -99,7 +99,7 @@ top:
             r0 = func_020ca450();
             if (r0 != 0) {
                 if (r0 & 4) {
-                    if (func_020ca3f8(buf + 1, buf)) {
+                    if (Touch_GetPos(buf + 1, buf)) {
                         r8 = ST->cur;
                     }
                 } else if (r0 & 2) {

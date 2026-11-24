@@ -20,7 +20,7 @@ typedef struct {
     u8 b1;
 } Rec;
 
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 func_020b4e18(void *w, s32 k);
 extern Rec *func_020cb0fc(u32 id);
 extern s32 func_020b61b8(void *w, s32 id, s32 a, Fl *f, s32 *out);
@@ -33,7 +33,7 @@ u32 func_020b6a38(u32 n, Out *out, void *w, Fl *f)
     s32 buf;
 
     if (out != 0) {
-        func_02009594(out, 0, n << 3);
+        MI_CpuFill8(out, 0, n << 3);
     }
     if (w != 0) {
         sel = (u16)func_020b4e18(w, 0x29);

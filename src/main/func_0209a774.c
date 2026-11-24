@@ -3,7 +3,7 @@ typedef struct { u8 pad[8]; u32 f8; u8 pad2[1]; u8 fd; u8 pad3[2]; u8 e0[0x16]; 
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern void func_0206e078(u32 a, s16 *b, s16 *c, s16 *d);
 extern void func_0206e0bc(u32 a, s32 b, s32 c, s32 d);
-extern s32 func_02002b70(s32 a);
+extern s32 FX_Sqrt(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern void func_0201ebc8(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void func_0201ec58(void *p);
@@ -25,7 +25,7 @@ void func_0209a774(S *s)
         if (o->f54 == 0) {
             d = o->f5e;
         } else {
-            s32 dist = func_02002b70(((tx - x) * (tx - x) + (ty - y) * (ty - y) + (tz - z) * (tz - z)) << 12);
+            s32 dist = FX_Sqrt(((tx - x) * (tx - x) + (ty - y) * (ty - y) + (tz - z) * (tz - z)) << 12);
             d = _s32_div_f(dist / 4096, o->f5e);
         }
         func_0201ebc8(o->e0, x, 0, tx, d);

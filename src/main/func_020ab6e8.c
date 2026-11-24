@@ -12,8 +12,8 @@ extern void func_020a9190(void);
 extern void func_021144c8(s32, s32);
 extern void func_02102a44(s32, s32);
 extern u32 func_02102a10(void);
-extern void func_02007b7c(u32, u32);
-extern void func_020054d8(u32, u32, u32);
+extern void DC_FlushRange(u32, u32);
+extern void GXS_LoadOAM(u32, u32, u32);
 extern s32 func_020a978c(void);
 extern void func_020a6f78(void);
 extern void func_020a6ba0(void);
@@ -53,8 +53,8 @@ s32 func_020ab6e8(void)
         data_02130174.f4 = 0;
     }
     func_02102a44(0, -1);
-    func_02007b7c(func_02102a10(), 0x400);
-    func_020054d8(func_02102a10(), 0, 0x400);
+    DC_FlushRange(func_02102a10(), 0x400);
+    GXS_LoadOAM(func_02102a10(), 0, 0x400);
     if (func_020a978c() == 0) return 0;
     func_020a6f78();
     func_020a6ba0();

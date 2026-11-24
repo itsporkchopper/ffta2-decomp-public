@@ -2,7 +2,7 @@
 
 typedef struct E { u8 pad[0x14]; s32 kind; u8 pad2[0x30 - 0x18]; } E;
 typedef struct G { u8 pad0[0x8360]; E *p8360; } G;
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern s32 func_02091f4c(u32 a);
 extern void func_ov003_02132fc0(u32 a);
 extern u32 func_ov003_02139e78(u32 *a, u32 b, s32 c);
@@ -18,7 +18,7 @@ u32 func_ov003_0213a170(u32 *a, s32 b, s32 c)
     if (t != 0 && c != 0) func_ov003_02132fc0(1);
     r = func_ov003_02139e78(a, 0xc, t);
     if ((r & 1) != 0) {
-        switch (data_ov003_0213f0a0->p8360[b].kind) {
+        switch (gWorldMap->p8360[b].kind) {
         case 5: case 6: case 8: case 0x11: case 0x12: case 0x13: case 0x14:
             func_ov003_02133630(0);
             break;
@@ -28,7 +28,7 @@ u32 func_ov003_0213a170(u32 *a, s32 b, s32 c)
             func_ov003_02133630(0);
             for (;;) {
                 if (func_ov003_02138920() != 0) {
-                    switch (data_ov003_0213f0a0->p8360[b].kind) {
+                    switch (gWorldMap->p8360[b].kind) {
                     case 5: case 6: case 8: case 0x11: case 0x12: case 0x13: case 0x14:
                         break;
                     default:

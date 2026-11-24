@@ -59,7 +59,7 @@ extern void func_020ca9bc(void *a);
 extern void func_020b2658(A *a);
 extern void func_020caa18(void *a);
 extern void func_020b1fdc(A *a);
-extern u32 func_020b27f8(A *a, u32 b);
+extern u32 Stub_ReturnZero(A *a, u32 b);
 extern u8 data_ov007_02142970[];
 extern B data_ov007_02142622;
 
@@ -129,7 +129,7 @@ u32 func_ov007_02139584(A *a, u32 *m)
         }
         break;
     default:
-        return func_020b27f8(a, 0);
+        return Stub_ReturnZero(a, 0);
     }
     return 0;
 }

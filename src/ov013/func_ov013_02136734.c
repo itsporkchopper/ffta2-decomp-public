@@ -5,20 +5,20 @@ typedef struct {
     void *fc8;
 } P;
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 v);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 v);
 extern s32 func_ov013_021361cc(void);
 extern P *func_ov013_021361bc(void);
 
 s32 func_ov013_02136734(void *f)
 {
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
     s32 r = func_ov013_021361cc();
     if (r != 0) {
-        func_02008b40(s);
+        OS_RestoreInterrupts(s);
         return r;
     }
     func_ov013_021361bc()->fc8 = f;
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     return 0;
 }

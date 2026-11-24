@@ -2,18 +2,18 @@
 
 typedef struct Th { u8 pad[0x64]; u32 f64; } Th;
 extern Th **data_0211e9ac;
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 s);
-extern void func_020073dc(Th *t, u32 a);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 s);
+extern void OS_RescheduleThread(Th *t, u32 a);
 
 void func_0201e448(Th *a, Th *b)
 {
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
     Th *p;
     a->f64 = 1;
     b->f64 = 1;
     p = *data_0211e9ac;
     p->f64 = 0;
-    func_020073dc(p, 0);
-    func_02008b40(s);
+    OS_RescheduleThread(p, 0);
+    OS_RestoreInterrupts(s);
 }

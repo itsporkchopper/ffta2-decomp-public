@@ -81,7 +81,7 @@ extern s32 func_02085498(u32, s32);
 extern s32 func_020850f8(u32, s32, s32);
 extern s32 func_0204aa60(s32);
 extern F *func_020a0c74(void);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02055ab0(void *, void *);
 extern void func_0205370c(s32 id);
 extern void func_020538e0(s32);
@@ -159,7 +159,7 @@ cond1:
     w.ids[5] = 0x90bc;
     w.ids[6] = 0x90e8;
     w.ids[7] = 0x90e9;
-    func_02009594(&w.s2, 0, 0x4c);
+    MI_CpuFill8(&w.s2, 0, 0x4c);
     w.s2.f18 = mA;
     w.s2.f32 = mC;
     w.s2.f24 = 0;
@@ -174,7 +174,7 @@ cond1:
     w.s2.b4 = 1;
     w.s2.f14 = (0x100 - (u16)w.s2.f18) / 2;
     w.s2.f16 = 0x18;
-    func_02009594(&w.s1, 0, 0x510);
+    MI_CpuFill8(&w.s1, 0, 0x510);
     w.s1.n = w.s2.f1a;
     i = 0;
     pc = &w.ents.e[0].h[2];
@@ -198,7 +198,7 @@ cond2:
     func_0205370c(w.h1);
     func_020538e0(w.h1);
     func_02084e74(w.ids[w.fl[0]], w.buf);
-    func_02009594(&w.st, 0, 0x24);
+    MI_CpuFill8(&w.st, 0, 0x24);
     w.st.f1c = 1;
     w.st.f8 = 1;
     w.st.f18 = 0;

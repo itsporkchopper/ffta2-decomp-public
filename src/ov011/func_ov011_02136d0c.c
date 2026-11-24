@@ -78,7 +78,7 @@ extern u32 func_020a51d4(void *, u32);
 extern u8 *func_ov011_021345dc(Self *);
 extern s32 func_020efde8(u8 *, u32, s32, u8 *);
 extern u32 _u32_div_f(u32, u32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020a5450(void *, u32);
 extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_020b0c04(void *, void *);
@@ -155,7 +155,7 @@ body: {
         sub = (Sub *)(tab + 0x88) + i;
         sub->f204 = 1;
         sub->b200 = 0;
-        func_02009594(sub, 0, 0x200);
+        MI_CpuFill8(sub, 0, 0x200);
         if (*(u8 *)(tab + off + 0x6d7) == 0) {
             func_020a5450(sub, *(u8 *)(tab + off + 0x6d9));
         }

@@ -87,7 +87,7 @@ src/ov000/func_ov000_01ffb3ec.c:
     complete
     .text       start:0x01ffb3ec end:0x01ffb4cc
 
-src/ov000/func_ov000_01ffe94c.c:
+src/ov000/Vec3_AddTo.c:
     complete
     .text       start:0x01ffe94c end:0x01ffe980
 
@@ -251,7 +251,7 @@ src/ov000/func_ov000_01ffe35c.c:
     complete
     .text       start:0x01ffe35c end:0x01ffe3bc
 
-src/ov000/func_ov000_01ffe3bc.c:
+src/ov000/Rand_NextBelow.c:
     complete
     .text       start:0x01ffe3bc end:0x01ffe41c
 

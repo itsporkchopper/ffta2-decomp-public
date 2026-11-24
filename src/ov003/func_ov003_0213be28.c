@@ -12,12 +12,12 @@ typedef struct {
     u8 pad4[0x8390 - 0x8368 - 4];
     s32 spd;
 } St;
-extern St *data_ov003_0213f0a0;
+extern St *gWorldMap;
 extern u32 func_ov003_0213c4e0(s32 x);
 extern BOOL func_ov003_0213bdb8(s32 x);
 extern void func_ov003_0213bd30(s32 *o);
 
-#define G data_ov003_0213f0a0
+#define G gWorldMap
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off

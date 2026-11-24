@@ -10,11 +10,11 @@ typedef struct {
     float f40;
 } O;
 
-extern s32 func_02011d18(s32 x);
+extern s32 abs(s32 x);
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern s32 func_020ed594(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
-extern s32 func_02003124(V *a, V *b);
-extern s32 func_02002b60(s32 a, s32 b);
+extern s32 VEC_Distance(V *a, V *b);
+extern s32 FX_Div(s32 a, s32 b);
 extern void func_0204304c(float *out, float *in, s32 a, float b);
 
 #pragma opt_strength_reduction off
@@ -38,7 +38,7 @@ s32 func_020ed764(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, u8 g, O *o, s32 h)
     s32 k;
     s16 ymid;
 
-    n = func_02011d18(e - c) + func_02011d18(f - d);
+    n = abs(e - c) + abs(f - d);
     n &= 0xff;
     if (n == 0) return 0;
     if (n > g) n = g;
@@ -110,12 +110,12 @@ cond:
     o->h34 = ev.z >> 12;
     o->f38 = fl[1];
     o->f3c = (float)res / 4096.0f;
-    n = func_02003124(&c5[2], &c5[0]) + func_02003124(&c5[4], &c5[2]);
-    n = func_02002b60(n, 0x4000);
+    n = VEC_Distance(&c5[2], &c5[0]) + VEC_Distance(&c5[4], &c5[2]);
+    n = FX_Div(n, 0x4000);
     if (n == 0) {
         o->f40 = 3.0f;
     } else {
-        o->f40 = (float)func_02002b60(0x3000, n) / 4096.0f;
+        o->f40 = (float)FX_Div(0x3000, n) / 4096.0f;
     }
     o->f3c = o->f3c + o->f40;
     o->f3c = o->f3c + o->f40;

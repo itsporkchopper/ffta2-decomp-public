@@ -15,7 +15,7 @@ extern s32 func_020ca450(void);
 extern void func_020b472c(u8 *, s32, s32, s32, s32);
 extern void func_020ca9bc(u8 *);
 extern void func_020caa18(u8 *);
-extern s32 func_020b27f8(u8 *, s32);
+extern s32 Stub_ReturnZero(u8 *, s32);
 
 s32 func_ov012_02133f0c(u8 *self, u32 *msg) {
     switch (msg[0]) {
@@ -79,7 +79,7 @@ s32 func_ov012_02133f0c(u8 *self, u32 *msg) {
         }
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

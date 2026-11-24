@@ -22,7 +22,7 @@ typedef struct {
 } M;
 
 extern s32 func_ov013_0213668c(void);
-extern void func_020093e0(void *src, void *dst, u32 n);
+extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
 
 void func_ov013_02137cc0(M *m)
 {
@@ -54,7 +54,7 @@ void func_ov013_02137cc0(M *m)
             if (!(bits & (1 << slot))) {
                 return;
             }
-            func_020093e0(src, (u8 *)b + (b->f8 << 9), n);
+            MIi_CpuCopy16(src, (u8 *)b + (b->f8 << 9), n);
             *(u16 *)((u8 *)b + b->f8 * 2 + 0x800) = m->f1a >> 1;
             b->f8 = (b->f8 + 1) & 3;
             break;

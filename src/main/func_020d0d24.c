@@ -24,7 +24,7 @@ extern struct {
     u8 pad[0x200];
     u32 n;
 } data_02127d0c;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_0202782c(void *);
 extern R *func_020279c0(void *);
 extern O *func_02021824(u32);
@@ -37,7 +37,7 @@ u32 func_020d0d24(u32 a, u32 b, u32 c)
     R *r;
     u32 h;
     O *o;
-    func_02009594(&s2, 0, 0x22c);
+    MI_CpuFill8(&s2, 0, 0x22c);
     s2.b0 = 2;
     s2.b1 = 1;
     s2.w4 = (++data_02127d0c.n & 0x0fffffff) | 0x20000000;

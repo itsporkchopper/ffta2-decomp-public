@@ -26,10 +26,10 @@ extern void func_02059018(void *a, u8 *b, s32 c, s32 d);
 extern void func_02059618(u8 *b, s32 x);
 extern u8 *func_020672ec(void);
 extern s32 func_0205f368(void *a, s32 x, s32 y, u8 *b);
-extern void func_02002d30(void *a, void *b, void *c);
-extern s32 func_02002c84(s32 a, s32 b);
-extern void func_02002cfc(void *a, void *b, void *c);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void VEC_Subtract(void *a, void *b, void *c);
+extern s32 FX_DivS32(s32 a, s32 b);
+extern void VEC_Add(void *a, void *b, void *c);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void *func_0205d820(u8 *b);
 extern s32 func_0205f3d4(void *p, s32 x, s32 y);
 extern void func_0208328c(s32 x);
@@ -268,13 +268,13 @@ top:
                 L.l20 = (j * 32 + 16) << 12;
                 flag = 0;
                 L.l24 = func_0205f368(a, cmd[j].b2, cmd[j].b3, b) << 12;
-                func_02002d30(&L.l20, &L.l2c, &L.l20);
-                L.l20 = func_02002c84(L.l20, j);
-                v = func_02002c84(L.l24, j);
+                VEC_Subtract(&L.l20, &L.l2c, &L.l20);
+                L.l20 = FX_DivS32(L.l20, j);
+                v = FX_DivS32(L.l24, j);
                 L.l24 = v;
                 k = flag;
                 for (;;) {
-                    func_02002cfc(&L.l2c, &L.l20, &L.l2c);
+                    VEC_Add(&L.l2c, &L.l20, &L.l2c);
                     i = func_0205f368(a, cmd[k].b2, cmd[k].b3, b);
                     if (v < (i << 12)) {
                         flag = 0;
@@ -293,13 +293,13 @@ top:
                 if (func_0205f014(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
                 func_02059264(b, 0);
                 S16(0x84) = S16(0x84) + 1;
-                func_02009594(b + 0x8c, 0, 0x14);
+                MI_CpuFill8(b + 0x8c, 0, 0x14);
                 S32(0x8c) = S16(0x32) << 12;
                 S32(0x90) = i << 12;
                 func_020a2b0c(0x32);
             } else {
                 S32(0x8c) = S16(0x32) << 12;
-                S32(0x90) = func_02002c84(L.l24, 0x18);
+                S32(0x90) = FX_DivS32(L.l24, 0x18);
                 if (S32(0x90) < -410) S32(0x90) = -410;
                 U16(0x94) = j + 1;
                 U16(0x96) = 0;
@@ -348,7 +348,7 @@ top:
                         U8(0x87) = 6;
                         func_02059618(b, 1);
                         func_02059264(b, 0);
-                        func_02009594(b + 0x8c, 0, 0x14);
+                        MI_CpuFill8(b + 0x8c, 0, 0x14);
                         func_020a2b0c(0x32);
                         S32(0x8c) = S16(0x32) << 12;
                         v = func_0205f3d4(func_0205d820(b), cmd->b2, cmd->b3);
@@ -409,7 +409,7 @@ top:
         break;
     case 0x30:
         if (U8(0x87) == 0) {
-            func_02009594(b + 0x8c, again, 8);
+            MI_CpuFill8(b + 0x8c, again, 8);
             func_0208328c(1);
             if (func_0205f404(func_0205d820(b)) != 0) S32(0x8c) = func_020248a0();
             else S32(0x8c) = func_02024888();

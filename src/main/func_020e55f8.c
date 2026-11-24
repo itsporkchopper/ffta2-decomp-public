@@ -35,7 +35,7 @@ extern u32 func_020e1ba8(O *o, u32 p);
 extern u32 func_020e1bf4(O *o, u32 p);
 extern u32 func_0201ead8();
 extern u32 func_020ca450();
-extern u32 func_020ca3f8(u8 *a, u8 *b);
+extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern void func_020b2658(O *o);
 extern void func_020b26d8(O *o);
 extern void func_020b27c4(u32 h, s32 v);
@@ -136,7 +136,7 @@ top:
         }
         o->fa4 = o->fa4 + 1;
         if (st & 2) {
-            if (func_020ca3f8(&pr[1], &pr[0]) != 0) held = (u16)mask;
+            if (Touch_GetPos(&pr[1], &pr[0]) != 0) held = (u16)mask;
         }
         if (held & mask) r6 = 1;
         break;

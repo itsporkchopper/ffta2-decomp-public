@@ -7,10 +7,10 @@ typedef struct {
     u8 pad3[2];
     u8 f26b0;
 } A;
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 void func_02057918(A *o, u32 v)
 {
-    func_02009594(o, 0, 0x26b4);
+    MI_CpuFill8(o, 0, 0x26b4);
     o->f25a4 = v;
     o->f26ad = 1;
     o->f26b0 = 0x1f;

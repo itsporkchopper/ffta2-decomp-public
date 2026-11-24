@@ -29,12 +29,12 @@ typedef struct {
     s16 h2a;
 } S;
 extern struct { u8 pad[0x1fc]; s32 f1fc; } *data_021289dc;
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 
 void func_02039574(O *o, S *s)
 {
     s32 i;
-    func_02009594(o, 0, 0x78);
+    MI_CpuFill8(o, 0, 0x78);
     o->f60 = s;
     o->f64 = 0;
     o->f68 = 0;

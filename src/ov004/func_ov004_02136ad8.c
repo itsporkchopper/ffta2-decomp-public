@@ -1,12 +1,12 @@
 #include "types.h"
 #pragma opt_lifetimes off
 typedef struct { u32 a; u32 b; u8 *q; } GG;
-extern GG data_ov004_0213e0c8;
+extern GG gAuction;
 extern u8 data_021318ac[][8];
 extern u8 data_021318e4[];
 extern s32 func_020e8b6c(void);
-#define EB(i, o) (*((u8 *)(data_ov004_0213e0c8.q) + (i) * 0x118 + (o)))
-#define EP(i, o) (*(u8 **)((u8 *)(data_ov004_0213e0c8.q) + (i) * 0x118 + (o)))
+#define EB(i, o) (*((u8 *)(gAuction.q) + (i) * 0x118 + (o)))
+#define EP(i, o) (*(u8 **)((u8 *)(gAuction.q) + (i) * 0x118 + (o)))
 #pragma opt_strength_reduction off
 void func_ov004_02136ad8(void)
 {
@@ -18,7 +18,7 @@ b1:
     j = z1;
     goto c3;
 b3:
-    { u8 *e = (u8 *)data_ov004_0213e0c8.q; e += i * 0x118; e[j + 0x128] = z2; }
+    { u8 *e = (u8 *)gAuction.q; e += i * 0x118; e[j + 0x128] = z2; }
     j++;
 c3:
     if (j <= 3) goto b3;

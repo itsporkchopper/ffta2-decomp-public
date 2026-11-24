@@ -5,7 +5,7 @@ extern u32 data_0211e9a0;
 extern P abs_027ffff0;
 extern void func_0200694c(u32, P *, u32);
 extern void func_020069d0(u32, P *, u32);
-extern void func_02009414(u32, u32, u32);
+extern void MIi_CpuClear32(u32, u32, u32);
 extern void WaitByLoop(u32);
 void func_02006834(void)
 {
@@ -22,7 +22,7 @@ void func_02006834(void)
     }
     ((s32 *)0x27fffb0)[0] = -1;
     ((s32 *)0x27fffb0)[1] = -0x10000;
-    func_02009414(0, 0x27fffc0, 0x28);
+    MIi_CpuClear32(0, 0x27fffc0, 0x28);
     *(vu16 *)0x4000204 |= 0x800;
     *(vu16 *)0x4000204 |= 0x80;
     func_020069d0(0x7e, &abs_027ffff0, 0);

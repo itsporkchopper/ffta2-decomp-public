@@ -7,12 +7,12 @@ extern s32 data_ov013_02138204;
 extern s32 data_ov013_0213d14c;
 extern s32 data_ov013_0213d168;
 
-extern s32 func_ov013_02135668(void);
+extern s32 WH_GetSystemState(void);
 extern void func_ov013_02133c68(void);
 
 void func_ov013_02133fa0(void)
 {
-    s32 r = func_ov013_02135668();
+    s32 r = WH_GetSystemState();
     data_ov013_02138208 = r;
     if (r == 3 || (r == 2 && data_ov013_0213d14c == 0)) {
         data_ov013_0213d168 = 1;

@@ -18,15 +18,15 @@ typedef struct {
 } G;
 
 extern G data_02120948;
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 extern s32 func_0200bf18(u32, u32);
 extern u32 func_0200b9c8(u32, u32);
 
 BOOL func_0200bf58(O *o, u32 a, u32 b)
 {
     BOOL r = 0;
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
 
     if (func_0200bf18(a, b) == 0) {
         O *p = data_02120948.head;
@@ -51,6 +51,6 @@ BOOL func_0200bf58(O *o, u32 a, u32 b)
         r = 1;
         o->flags |= 1;
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     return r;
 }

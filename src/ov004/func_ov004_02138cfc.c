@@ -12,11 +12,11 @@ typedef struct {
 typedef struct { u16 a; u16 b; u32 c; u32 h; } E;
 typedef struct { s16 s; u16 pad; u32 pad4; u32 pad8; void (*fn)(int); } O;
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern void func_ov004_02138c80(void);
 
 extern void func_02084e74(u32, void *);
-extern void func_02009594(void *, int, int);
+extern void MI_CpuFill8(void *, int, int);
 extern int func_02054da8(C *, void *);
 extern void func_0205370c(int);
 extern int func_0205355c(int);
@@ -43,11 +43,11 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     int h, t;
     u8 buf[16];
     C c;
-    E *e = (E *)(data_ov004_0213e0c8.p + 0xa10);
+    E *e = (E *)(gAuction.p + 0xa10);
     int i, j, cnt;
 
     func_02084e74((u16)id, buf);
-    func_02009594(&c, 0, 0x24);
+    MI_CpuFill8(&c, 0, 0x24);
     c.w7 = 1;
     c.w0 = 1;
     c.h4 = 0x7fff;
@@ -82,7 +82,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     goto c1;
 b1:
     {
-        u8 *b = data_ov004_0213e0c8.p;
+        u8 *b = gAuction.p;
         int r = (*(s8 *)(b + 0x900 + 0x24) == *(s8 *)(b + i * 0x118 + 0x127)) ? 0x19 : 4;
         func_ov004_021338ec(e[i].h, (u16)r, 2, 0, 1);
     }

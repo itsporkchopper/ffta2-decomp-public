@@ -7,7 +7,7 @@ typedef struct {
 } U;
 
 extern u32 func_020b4e18(U *u, u32 n);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern U *func_020bd280(void);
 extern U *func_020bca94(void);
 extern U *func_020b5278(U *q, u32 n);
@@ -42,7 +42,7 @@ void func_020b96c0(U *u, s32 flag)
     if (z6(u)) return;
     if (nz4(u)) return;
     if (u->fc & 0x8000) return;
-    func_02009594(buf, 0, 0x54);
+    MI_CpuFill8(buf, 0, 0x54);
     p = func_020bd280();
     i = 0;
     goto c1;

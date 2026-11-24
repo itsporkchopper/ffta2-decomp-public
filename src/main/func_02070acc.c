@@ -26,13 +26,13 @@ extern void func_0208a6a4(void *p, s32 i, s32 v);
 extern u32 func_020634ec(u32 o);
 extern s32 func_02063524(u32 o);
 extern void func_02063574(u32 o);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern s32 func_020ebfb4(void *p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_02062228(u32 a, u32 b);
 extern u32 func_020709b0(void *a, s32 n);
 extern void func_02066fd4(u32 a);
 extern s32 func_020ec1ac(void *o, u32 id);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 extern const char data_0211c83c[];
 extern const char data_0211c848[];
@@ -355,8 +355,8 @@ lok:
     if (r4 == 0) goto l197c;
     if (ok == 0) {
         if (r5 != 0) goto l197c;
-        func_02009594(b->g + 0x4c0 + 0xc000, 0, 0xc);
-        func_02009594(b->g + 0xb4 + 0xc400, 0, 0xc);
+        MI_CpuFill8(b->g + 0x4c0 + 0xc000, 0, 0xc);
+        MI_CpuFill8(b->g + 0xb4 + 0xc400, 0, 0xc);
         if (func_02070478(b->g + 0x6c + 0xc400, 0, r4, data_0211c878, b->o1, r6, b->id, 1, *(u32 *)(r11 + r7)) & 0x2000)
             r8->f0 |= 0x2000;
         goto l197c;
@@ -365,8 +365,8 @@ lok:
     }
     r8->f0 = 0;
     v30 = func_020635d0(r6, 1);
-    func_02009594(b->g + 0x4c0 + 0xc000, 0, 0xc);
-    func_02009594(b->g + 0xb4 + 0xc400, 0, 0xc);
+    MI_CpuFill8(b->g + 0x4c0 + 0xc000, 0, 0xc);
+    MI_CpuFill8(b->g + 0xb4 + 0xc400, 0, 0xc);
     func_0205d62c(&buf, r6);
     if (v64 != 0 && r4 == 1) {
         s32 d;
@@ -422,8 +422,8 @@ lok:
 l18ac:
     {
         e1 = (E *)(a + n * 0x2c);
-        func_02009650(b->g + 0x4c0 + 0xc000, (u8 *)e1 + 0x1c, 0xc);
-        func_02009650(b->g + 0xb4 + 0xc400, (u8 *)e1 + 0x10, 0xc);
+        MI_CpuCopy8(b->g + 0x4c0 + 0xc000, (u8 *)e1 + 0x1c, 0xc);
+        MI_CpuCopy8(b->g + 0xb4 + 0xc400, (u8 *)e1 + 0x10, 0xc);
     }
     g = b->g;
     if ((*(u32 *)(g + 0xc930) & 0x40000000) == 0) {

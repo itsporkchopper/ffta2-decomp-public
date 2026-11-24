@@ -43,9 +43,9 @@ extern s32 func_020a5e30(u32, void *, s32);
 extern void func_020a5e60(u32);
 extern void func_020a5dec(void *);
 extern u32 func_020b4e18(u32, s32);
-extern s32 func_02002c84(s32, s32);
+extern s32 FX_DivS32(s32, s32);
 extern void func_020a6c08(void *, u32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020a8564(void);
 extern void func_020a8748(void);
 extern void func_020adfb0(u32, s32);
@@ -286,9 +286,9 @@ c3g:
             e->f4 = data_0211d2bc[i3 + kk];
             e->fa = data_0211d2bc[i3];
             if (i3 == 4) {
-                e->fc = func_02002c84((e->fa - e->f4) * 2, 10);
+                e->fc = FX_DivS32((e->fa - e->f4) * 2, 10);
             } else {
-                e->fc = func_02002c84(e->fa - e->f4, 10);
+                e->fc = FX_DivS32(e->fa - e->f4, 10);
             }
             e->b2c = 0;
             func_020a6c08(e->f10, e->key);
@@ -328,7 +328,7 @@ c4:
             data_02130510.f6bc = 1;
             data_02130510.f1b0 = 0;
             data_02130174.f14 = 6;
-            func_02009594(&data_02130510, 0, 0x1b0);
+            MI_CpuFill8(&data_02130510, 0, 0x1b0);
             func_020a8564();
             func_020a8748();
         }

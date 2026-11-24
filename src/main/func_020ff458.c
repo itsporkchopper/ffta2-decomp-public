@@ -34,7 +34,7 @@ extern u32 func_020bc078(u32 a, u32 b);
 extern void func_020afb64(void *a, u8 b);
 extern u32 func_020fc330(u32 a, u32 b);
 extern void func_020e655c(void *a, u32 b);
-extern void func_02009594(void *a, u32 b, u32 c);
+extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern void func_020ebd08(void *a);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -163,7 +163,7 @@ b2:
     i2++;
 c2:
     if (i2 < 4) goto b2;
-    func_02009594(buf, 0, 4);
+    MI_CpuFill8(buf, 0, 4);
     buf[0] = o->hb2[0];
     buf[1] = o->hb2[1];
     buf[2] = o->hb2[2];

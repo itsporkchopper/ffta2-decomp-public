@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02008d34(u8 *p);
+extern void OS_GetMacAddress(u8 *p);
 
 u16 func_ov013_02136ac0(void)
 {
@@ -8,7 +8,7 @@ u16 func_ov013_02136ac0(void)
     u16 sum;
     s32 i;
 
-    func_02008d34(buf);
+    OS_GetMacAddress(buf);
     sum = i = 0;
     for (; i < 6; i++) {
         sum = sum + buf[i];

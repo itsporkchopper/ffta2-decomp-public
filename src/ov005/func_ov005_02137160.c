@@ -21,7 +21,7 @@ extern s32 func_020e0cc0(s32);
 extern u32 func_0201eae8(void);
 extern u32 func_0201eac8(void);
 extern void func_020b472c(void *, u32, u32, u32, u32);
-extern s32 func_020b27f8(void *, s32);
+extern s32 Stub_ReturnZero(void *, s32);
 extern s32 func_ov005_02136fd8(void *, void *, void *, u32);
 
 s32 func_ov005_02137160(O *o, M *m)
@@ -91,7 +91,7 @@ L13:
         }
         goto Lend;
 Ldef:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
 Lend:
     return 0;
 }

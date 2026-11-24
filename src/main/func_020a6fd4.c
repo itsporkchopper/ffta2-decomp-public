@@ -37,12 +37,12 @@ extern s32 func_020e6e58(u32, u32);
 extern u8 func_020e6f28(u32);
 extern u32 func_020e6d14(void *);
 extern void func_0205361c(void *);
-extern s32 func_02002cc0(s32, s32);
-extern s32 func_02002c84(s32, s32);
+extern s32 FX_ModS32(s32, s32);
+extern s32 FX_DivS32(s32, s32);
 extern s32 func_020850f8(u32, void *, void *);
 extern s32 func_02085498(u32, u32);
 extern s32 func_02085414(void *, u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_02056fb4(void *);
 extern u32 func_020b4e18(u32, u32);
 extern u32 func_020b5424(u32, u32);
@@ -111,14 +111,14 @@ body:
                 func_020a652c(FC + ((r4 + 0xf) << 3), 0x14, 0x68, r9, 2, func_020e6f28(r4));
             }
             r9 = func_020e6d14(e->f10);
-            r4 = func_02002cc0(r9, 10);
-            j = func_02002c84(r9, 10);
+            r4 = FX_ModS32(r9, 10);
+            j = FX_DivS32(r9, 10);
             func_020a652c(FC + ((r4 + 0x3c) << 3), 0x18, 0x61, -1, 2, 3);
             r4 = j;
             func_020a652c(FC + ((r4 + 0x3c) << 3), 0x13, 0x61, -1, 2, 3);
             r9 = e->f24;
-            r4 = func_02002cc0(r9, 10);
-            j = func_02002c84(r9, 10);
+            r4 = FX_ModS32(r9, 10);
+            j = FX_DivS32(r9, 10);
             func_020a652c(FC + ((r4 + 0x3c) << 3), 0x26, 0x61, -1, 2, 3);
             r4 = j;
             func_020a652c(FC + ((r4 + 0x3c) << 3), 0x21, 0x61, -1, 2, 3);
@@ -127,7 +127,7 @@ body:
                 if (data_02130510.f6d4 == e->f25 && data_02130510.f6cc != -1) goto L7398;
                 r4 = (u16)(e->f25 + 0x2ee0);
                 if (data_02130510.f6cc != -1) func_0205361c(data_02130bdc);
-                func_02009594(&w.c, 0, 0x28);
+                MI_CpuFill8(&w.c, 0, 0x28);
                 w.c.f18 = 1;
                 w.c.f10 = 0;
                 w.c.h0 = 0x28;
@@ -158,8 +158,8 @@ L7398:
             func_020a652c(FC + 0x240, 0x80, 0x5f, -1, 2, -1);
         } else {
             r9 = func_020b4e18(h, 0xe);
-            r4 = func_02002cc0(r9, 10);
-            j = func_02002c84(r9, 10);
+            r4 = FX_ModS32(r9, 10);
+            j = FX_DivS32(r9, 10);
             func_020a652c(FC + ((r4 + 0x3c) << 3), 0x9a, 0x61, -1, 2, -1);
             r4 = j;
             func_020a652c(FC + ((r4 + 0x3c) << 3), 0x95, 0x61, -1, 2, -1);
@@ -180,7 +180,7 @@ L7398:
             if (data_02130510.b11 != 1) goto L7754;
         }
         func_020a6b64(r6);
-        func_02009594(&w.b, 0, 0x28);
+        MI_CpuFill8(&w.b, 0, 0x28);
         w.b.f18 = 1;
         w.b.h2 = 0x68;
         r4 = 0;
@@ -205,7 +205,7 @@ L7398:
             pb = &data_02130510;
             if ((s32)r6 < (s32)pb->f6c0) goto b7644;
             w.w18 = w.w18 + r4;
-            func_02009594(&w.a, 0, 0x18);
+            MI_CpuFill8(&w.a, 0, 0x18);
             w.a.a = 2;
             w.a.e = (u8 *)&w.w18;
             func_0204af24(w.buf34, &w.a);

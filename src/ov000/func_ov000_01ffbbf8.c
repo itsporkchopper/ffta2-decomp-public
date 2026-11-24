@@ -83,11 +83,11 @@ extern u8 data_027e1244[];
 extern u32 func_ov000_01ffcf68(void);
 extern BOOL func_020f97d8(void);
 extern BOOL func_020f97e8(void);
-extern void func_02004bac(void *);
-extern void func_02004bc8(void *);
+extern void G3_LoadMtx44(void *);
+extern void G3_LoadMtx43(void *);
 extern void func_02004c1c(u32, Q *);
 extern void *func_0203c118(void);
-extern u32 func_02004f78(void *);
+extern u32 G3X_GetClipMtx(void *);
 extern void func_ov000_01ffaf1c(void *, u32, u32, u32);
 
 void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u32 idx)
@@ -107,11 +107,11 @@ void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u
     r4->fc = p->f30 >> (4 - (p->f2c == 2));
     *(vu32 *)0x4000444 = 0;
     *(vu32 *)0x4000440 = 0;
-    if (func_020f97d8() && !func_020f97e8()) func_02004bac(data_027e10b4);
-    else func_02004bac(data_027e1274);
+    if (func_020f97d8() && !func_020f97e8()) G3_LoadMtx44(data_027e10b4);
+    else G3_LoadMtx44(data_027e1274);
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
-    func_02004bc8(data_027e1244);
+    G3_LoadMtx43(data_027e1244);
     q->f8 += L.w[idx];
     func_02004c1c(a1, q);
     r4->f54 = 1;
@@ -135,10 +135,10 @@ void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u
     r4->f94 = 0;
     *(P8 *)&r4->f98 = *(P8 *)data_027e1174;
     func_ov000_01ffaf1c(r4, 0xa0, q->f8, idx);
-    do { } while (func_02004f78((u8 *)r4 + 0x14) != 0);
+    do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
     *(vu32 *)0x4000448 = 1;
     *(vu32 *)0x4000440 = 0;
-    func_02004bac(func_0203c118());
+    G3_LoadMtx44(func_0203c118());
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000448 = 1;
 }

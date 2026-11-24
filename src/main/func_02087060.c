@@ -59,8 +59,8 @@ extern u32 func_020a2804(u32 id);
 extern s32 func_020859f0(s32 a, s32 b, s32 c);
 extern u16 func_02085a18(s32 y, s32 u, s32 v, u8 *ro, u8 *go, u8 *bo);
 extern s32 func_020d6320(void);
-extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_02009650(void *s, void *d, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuCopy8(void *s, void *d, u32 n);
 extern u32 func_0205eb7c(void *p, void *node, void *o);
 extern u32 func_0205ebfc(void *node);
 extern void func_0205ec60(void *node, u32 z);
@@ -158,7 +158,7 @@ s32 func_02087060(A *a0)
             if (((U *)t)->r != 0) func_02030454(((U *)t)->r);
             if (((U *)t)->g != 0) func_02030454(((U *)t)->g);
             if (((U *)t)->b != 0) func_02030454(((U *)t)->b);
-            func_02009594(data_0212eb54, 0, 0x2a8);
+            MI_CpuFill8(data_0212eb54, 0, 0x2a8);
             data_0212eb3c.f2bc = -1;
         }
         s = func_020672ec();
@@ -202,7 +202,7 @@ s32 func_02087060(A *a0)
         un = &data_0212edd8;
         un->out = func_020d62c4(&un->n);
         un->pal = func_02030214(un->n * 2, 0);
-        func_02009650(un->out, un->pal, un->n * 2);
+        MI_CpuCopy8(un->out, un->pal, un->n * 2);
         un->r = func_02030214(un->n * 4, 0);
         un->g = func_02030214(un->n * 4, 0);
         un->b = func_02030214(un->n * 4, 0);

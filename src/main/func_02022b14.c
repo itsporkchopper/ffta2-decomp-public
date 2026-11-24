@@ -33,7 +33,7 @@ typedef struct {
 } Obj;
 
 extern s32 func_020228d4(Obj *, s32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_02022914(u32, S *, u32, u32);
 
 void func_02022b14(Obj *o, u32 *src, s32 idx, u32 flag)
@@ -43,7 +43,7 @@ void func_02022b14(Obj *o, u32 *src, s32 idx, u32 flag)
 
     a = o->f4[idx];
     b = func_020228d4(o, o->f18[a]);
-    func_02009594(&s, 0, 0x54);
+    MI_CpuFill8(&s, 0, 0x54);
     s.f3c = o->f2c[idx];
     if (flag != 0) {
         o->f3c[a].f30 = src[4];

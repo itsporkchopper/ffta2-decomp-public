@@ -8,7 +8,7 @@ extern Q data_02128770;
 extern u8 data_02128780[];
 extern u8 data_02128790[];
 extern u8 data_021287a0[];
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 void func_02027a78(O *o)
 {
@@ -20,8 +20,8 @@ void func_02027a78(O *o)
         data_0212876c.f18 = 0;
         data_0212876c.f1c = 0;
     } else {
-        func_02009650((u8 *)o + 0x1a4, data_02128780, 0x10);
+        MI_CpuCopy8((u8 *)o + 0x1a4, data_02128780, 0x10);
     }
-    func_02009650((u8 *)o + 0x194, data_02128790, 0x10);
-    func_02009650((u8 *)o + 0x1c4, data_021287a0, 4);
+    MI_CpuCopy8((u8 *)o + 0x194, data_02128790, 0x10);
+    MI_CpuCopy8((u8 *)o + 0x1c4, data_021287a0, 4);
 }

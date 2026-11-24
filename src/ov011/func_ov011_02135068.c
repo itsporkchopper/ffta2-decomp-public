@@ -29,7 +29,7 @@ struct Self {
 
 extern Obj *func_ov011_021345dc(Self *);
 extern void *func_020b4e18(void *, s32);
-extern void func_02009650(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_020f16a0(void *, s32, s32);
 extern void func_ov011_02140f58(void *, s32, s32);
 extern void func_ov011_02134a6c(Self *, u32 *);
@@ -42,7 +42,7 @@ void func_ov011_02135068(Self *self, u32 *msg) {
         func_020f16a0(obj, (u8)msg[2], 1);
     } else {
         s32 i;
-        func_02009650(func_020b4e18(obj, 0x25), buf, 0x4a);
+        MI_CpuCopy8(func_020b4e18(obj, 0x25), buf, 0x4a);
         func_020f16a0(obj, (u8)msg[2], 0);
         i = 0;
         goto cond;

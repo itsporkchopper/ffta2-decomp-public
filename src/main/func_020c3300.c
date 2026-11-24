@@ -10,7 +10,7 @@ extern s32 func_020b5424(void *, s32);
 extern s32 func_02046f3c(u32);
 extern s32 func_02046efc(u32);
 extern s32 func_02046f1c(u32);
-extern s32 func_02011d18(s32);
+extern s32 abs(s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -64,7 +64,7 @@ b2:
         if (e->f10 == 0x31f) goto n2;
         if (func_02046f3c(e->f10) != 0 || func_02046efc(e->f10) != 0) {
             if (ob != 0 && cb > 1) {
-                if (func_02011d18(bx - s->f4) + func_02011d18(by - s->f5) > e->f18) {
+                if (abs(bx - s->f4) + abs(by - s->f5) > e->f18) {
                     e->f19 = 1;
                     e->f1a = 1;
                     cb--;
@@ -72,7 +72,7 @@ b2:
             }
         } else if (func_02046f1c(e->f10) != 0 && oa != 0) {
             if (ca > 1) {
-                if (func_02011d18(ax - s->f4) + func_02011d18(ay - s->f5) > e->f18) {
+                if (abs(ax - s->f4) + abs(ay - s->f5) > e->f18) {
                     e->f19 = 1;
                     e->f1a = 1;
                     cb--;

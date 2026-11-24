@@ -2,7 +2,7 @@
 extern u32 *func_020bca7c(void);
 extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
 extern u32 func_020b5424(u32 a, u32 b);
-extern void func_020110d0(u32 *base, s32 n, s32 size, void *cmp, s32 e);
+extern void MATH_QSort(u32 *base, s32 n, s32 size, void *cmp, s32 e);
 extern s32 func_02066d94(u32 *a, u32 *b);
 typedef struct { u32 pad : 8; u32 f : 1; } F;
 #pragma opt_lifetimes off
@@ -28,7 +28,7 @@ b1:
 c1:
     if (i < n) goto b1;
     i = 0;
-    func_020110d0(list, n, 4, func_02066d94, 0);
+    MATH_QSort(list, n, 4, func_02066d94, 0);
     goto c2;
 b2:
     if (list[i] == 0) {

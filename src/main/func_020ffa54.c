@@ -12,7 +12,7 @@ typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } R;
 typedef struct { u8 pad[0x14]; O *f14; } X;
 typedef struct { u16 h0; u16 pad; u32 f4; u32 f8; } I;
 extern u8 data_0211e668[];
-extern void func_02009594(void *a, u32 b, u32 c);
+extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020e501c(void *a, s32 b, void *c);
 extern void func_020e50b8(u32 a);
 extern u32 func_020e5238(u32 a, s32 b);
@@ -36,11 +36,11 @@ extern void func_020ff910(O *o);
 extern void func_020b2658(O *o);
 extern u32 func_0201ead8(void);
 extern u32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void func_020ebd3c(void);
 extern void func_020fc3fc(u32 a);
 extern void func_0201f188(u32 a);
-extern void func_020b27f8(void *o, s32 a);
+extern void Stub_ReturnZero(void *o, s32 a);
 s32 func_020ffa54(O *o, M *m)
 {
     I *in;
@@ -61,7 +61,7 @@ s32 func_020ffa54(O *o, M *m)
         o->h80 = 0;
         o->h82 = 0x3c;
         o->b7c = 1;
-        func_02009594(o->fc4, 0, 0x10);
+        MI_CpuFill8(o->fc4, 0, 0x10);
         o->fe4 = func_020e501c(data_0211e668, 2, o);
         break;
     case 7:
@@ -116,7 +116,7 @@ s32 func_020ffa54(O *o, M *m)
         }
         v = func_0201ead8();
         k = func_020ca450();
-        if (func_020ca3f8(&pr[1], &pr[0]) != 0) {
+        if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
             if (k & 2) v = 3;
         }
         if ((v & 3) == 0) break;
@@ -151,7 +151,7 @@ s32 func_020ffa54(O *o, M *m)
         }
         break;
     default:
-        func_020b27f8(o, 0);
+        Stub_ReturnZero(o, 0);
         return;
     }
     return 0;

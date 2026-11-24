@@ -11,21 +11,21 @@ typedef struct T {
 
 extern struct { u8 pad[0x28]; T *cur; } data_0211e9a4;
 
-extern u32 func_02008b2c(void);
+extern u32 OS_DisableInterrupts(void);
 extern void func_020071e4(void);
 extern void func_020075bc(void);
 extern void func_02007a54(T *);
 extern void func_020072bc(T *);
 extern void func_02006cf8(void *, T *);
 extern void func_02006ddc(T *);
-extern void func_02007324(void *);
+extern void OS_WakeupThread(void *);
 extern void func_020075f0(void);
-extern void func_02008b40(u32);
-extern void func_020073dc(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_RescheduleThread(void);
 
 void func_02007240(T *t)
 {
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
 
     if (data_0211e9a4.cur == t) {
         func_020071e4();
@@ -38,8 +38,8 @@ void func_02007240(T *t)
     }
     func_02006ddc(t);
     t->state = 2;
-    func_02007324(&t->f9c);
+    OS_WakeupThread(&t->f9c);
     func_020075f0();
-    func_02008b40(s);
-    func_020073dc();
+    OS_RestoreInterrupts(s);
+    OS_RescheduleThread();
 }

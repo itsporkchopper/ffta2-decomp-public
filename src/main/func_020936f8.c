@@ -1,9 +1,9 @@
 #include "types.h"
 extern s32 data_0212ef38[9];
-extern void func_02009594();
+extern void MI_CpuFill8();
 void func_020936f8(void)
 {
-    func_02009594(data_0212ef38, 0, 0x24);
+    MI_CpuFill8(data_0212ef38, 0, 0x24);
     data_0212ef38[0] = -1;
     data_0212ef38[1] = -1;
     data_0212ef38[3] = -1;

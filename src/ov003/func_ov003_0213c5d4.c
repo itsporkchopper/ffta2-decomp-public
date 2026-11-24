@@ -3,7 +3,7 @@
 typedef struct N { s16 id; u8 b2; u8 flag; struct N *kid[8]; struct N *parent; } N;
 typedef struct { s16 a; s16 b; s32 pad; } E;
 typedef struct { N nodes[0x200]; s32 x0; s32 cnt; E *edges; s32 ecount; } Pl;
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern u32 func_ov003_0213c4d0(s32 x);
 extern u32 func_ov003_0213c4e0(s32 x);
 extern u32 func_ov003_0213c4f8(s32 a, s32 b, s32 c, s32 d);
@@ -41,7 +41,7 @@ extern s32 func_ov003_0213c5d4(s32 t, s32 end, N *par, s32 mode, s32 off, s32 ex
 
 s32 func_ov003_0213c5d4(s32 t, s32 end, N *par, s32 mode, s32 off, s32 extra) {
     s32 ok;
-    Pl *pool = (Pl *)(data_ov003_0213f0a0 + 0x2de0);
+    Pl *pool = (Pl *)(gWorldMap + 0x2de0);
     E *e = pool->edges;
     s32 n = pool->ecount;
     s32 i = 0;

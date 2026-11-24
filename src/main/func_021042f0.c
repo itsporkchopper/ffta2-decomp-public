@@ -7,8 +7,8 @@ extern u8 data_021322a8[], data_02132280[], data_0213236c[], data_02132390[], da
 extern u8 data_02132244[], data_02132262[];
 #define I(sym, off) (*(s32 *)((sym) + (off)))
 #define U(sym, off) (*(u8 **)((sym) + (off)))
-extern void func_02009594(void *p, s32 v, s32 n);
-extern void func_02009650(void *d, void *s, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void MI_CpuCopy8(void *d, void *s, s32 n);
 extern void func_020a1b3c(s32 a);
 extern void func_021013f4(void);
 extern void func_02101bc0(void *o, s32 id, s32 n);
@@ -22,9 +22,9 @@ extern void func_0210414c(void);
 extern void func_02101df8(void *o);
 extern void *func_02086094(s32 a, s32 b);
 extern void func_02101f00(void *o, s32 a);
-extern void func_02007b7c(s32 a, s32 b);
-extern void func_02005940(s32 a, s32 b, s32 c);
-extern void func_02005ac0(s32 a, s32 b, s32 c);
+extern void DC_FlushRange(s32 a, s32 b);
+extern void GXS_LoadBG0Char(s32 a, s32 b, s32 c);
+extern void GXS_LoadBG2Char(s32 a, s32 b, s32 c);
 extern void func_0208610c(s32 a);
 extern void func_0210241c(void *o, s32 a);
 extern void func_02101d4c(void *o);
@@ -54,30 +54,30 @@ void func_021042f0(W *w)
     data_02132208.f10 = 0;
     func_020a1b3c(1);
     func_021013f4();
-    func_02009594(data_021323d8, 0, 0x24);
+    MI_CpuFill8(data_021323d8, 0, 0x24);
     I(data_021323d8, 0x18) = -1;
     I(data_021323d8, 0x1c) = 5;
-    func_02009594(data_021323b4, 0, 0x24);
+    MI_CpuFill8(data_021323b4, 0, 0x24);
     I(data_021323b4, 0x18) = -1;
     I(data_021323b4, 0x1c) = 5;
-    func_02009594(data_02132390, 0, 0x24);
+    MI_CpuFill8(data_02132390, 0, 0x24);
     I(data_02132390, 0x1c) = -1;
-    func_02009594(data_0213236c, 0, 0x24);
+    MI_CpuFill8(data_0213236c, 0, 0x24);
     I(data_0213236c, 0x1c) = -1;
     i = 0;
     goto c1;
 b1:
     off = i * 0x28;
-    func_02009594(data_021322cc + off, 0, 0x28);
+    MI_CpuFill8(data_021322cc + off, 0, 0x28);
     I(data_021322e8, off) = -1;
     I(data_021322ec, off) = 5;
     i++;
 c1:
     if (i < 4) goto b1;
-    func_02009594(data_021322a8, 0, 0x24);
+    MI_CpuFill8(data_021322a8, 0, 0x24);
     I(data_021322a8, 0x18) = -1;
     I(data_021322a8, 0x1c) = 5;
-    func_02009594(data_02132280, 0, 0x28);
+    MI_CpuFill8(data_02132280, 0, 0x28);
     I(data_02132280, 0x1c) = -1;
     I(data_02132280, 0x20) = 5;
     func_02101bc0(data_021323d8, 0x11, 2);
@@ -117,18 +117,18 @@ top:
         goto top;
     }
     func_0210414c();
-    func_02009650(U(data_021323d8, 0x14) + 0x1a2, data_02132244, 0x1e);
-    func_02009650(U(data_021323d8, 0x14) + 0x1a2, data_02132262, 0x1e);
+    MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132244, 0x1e);
+    MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132262, 0x1e);
     func_02101df8(data_021323d8);
     data_02132208.f4 = (u32)func_02086094(3, I(data_021323b4, 0x10));
-    func_02009650(U(data_021323b4, 0x14), (void *)data_02132208.f4, I(data_021323b4, 0x10));
+    MI_CpuCopy8(U(data_021323b4, 0x14), (void *)data_02132208.f4, I(data_021323b4, 0x10));
     func_02101f00(data_021323b4, 0);
-    func_02007b7c(I(data_02132390, 0x18), I(data_02132390, 0x14));
-    func_02005940(I(data_02132390, 0x18), 0, I(data_02132390, 0x14));
+    DC_FlushRange(I(data_02132390, 0x18), I(data_02132390, 0x14));
+    GXS_LoadBG0Char(I(data_02132390, 0x18), 0, I(data_02132390, 0x14));
     func_0208610c(I(data_02132390, 0x18));
     I(data_02132390, 0x18) = 0;
-    func_02007b7c(I(data_0213236c, 0x18), I(data_0213236c, 0x14));
-    func_02005ac0(I(data_0213236c, 0x18), 0, I(data_0213236c, 0x14));
+    DC_FlushRange(I(data_0213236c, 0x18), I(data_0213236c, 0x14));
+    GXS_LoadBG2Char(I(data_0213236c, 0x18), 0, I(data_0213236c, 0x14));
     func_0208610c(I(data_0213236c, 0x18));
     I(data_0213236c, 0x18) = 0;
     func_0210241c(data_021322cc, 0);

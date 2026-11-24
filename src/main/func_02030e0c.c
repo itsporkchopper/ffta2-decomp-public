@@ -22,9 +22,9 @@ extern void func_02029174(u16 h, s32 z, O *o, s32 x, s32 a, s32 b);
 extern u8 *func_020290b4(void *h, u32 id);
 extern void func_ov000_01ffd224(void *a);
 extern void func_ov000_01ffd29c(V4 *a, V4 *b);
-extern void func_02009650(void *a, void *b, u32 n);
+extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern s32 func_0202ec9c(S *s);
-extern void func_02001ec0(void *a);
+extern void MTX_Identity44_(void *a);
 extern s32 func_ov000_01ffed38(void *a, s32 t);
 extern void func_020363b0(void *a, void *b, void *c, s32 d);
 extern void func_0202fc14(s32 a, void *o);
@@ -71,7 +71,7 @@ s32 func_02030e0c(O *o, S *s, s32 t)
         r = func_020290b4(s->f10, o->f0c->h226);
         o->f08 = r;
         if (r != 0) {
-            func_02009650(r, o->b130, 0x80);
+            MI_CpuCopy8(r, o->b130, 0x80);
             o->f08 = o->b130;
             func_ov000_01ffd224(o->f08);
             func_ov000_01ffd29c(&o->v40, &o->v50);
@@ -86,7 +86,7 @@ s32 func_02030e0c(O *o, S *s, s32 t)
                 func_ov000_01ffd224(r);
                 func_ov000_01ffd29c(&o->v40, &o->v50);
                 if (((R *)s->f104)->f0c->b223 == 9) {
-                    func_02009650(o->f08, o->b130, 0x80);
+                    MI_CpuCopy8(o->f08, o->b130, 0x80);
                     o->f08 = o->b130;
                     o->fl1 |= 2;
                 }
@@ -98,7 +98,7 @@ s32 func_02030e0c(O *o, S *s, s32 t)
         r = func_020290b4(s->f10, o->h1e4);
         o->f08 = r;
         if (r != 0) {
-            func_02009650(r, o->b130, 0x80);
+            MI_CpuCopy8(r, o->b130, 0x80);
             o->f08 = o->b130;
             o->fl1 |= 2;
         }
@@ -114,9 +114,9 @@ s32 func_02030e0c(O *o, S *s, s32 t)
             o->h1f4 = qq->f04->bf;
             o->h1f6 = qq->f04->be;
             o->f08 = o->b130;
-            func_02001ec0(o->b130);
+            MTX_Identity44_(o->b130);
             o->v160 = qq->v50;
-            func_02001ec0(&o->v170);
+            MTX_Identity44_(&o->v170);
             o->v1a0 = qq->v50;
             o->fl1 |= 4;
         }

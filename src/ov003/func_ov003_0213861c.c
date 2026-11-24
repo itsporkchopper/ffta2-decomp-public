@@ -14,7 +14,7 @@ typedef struct G {
     u8 pad3[0x8393 - 0x837e]; s8 b8393;
 } G;
 
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern void func_ov003_021337b4(void);
 extern void func_ov003_02138524(void);
 extern void func_ov003_0213366c(s32);
@@ -35,27 +35,27 @@ void func_ov003_0213861c(void)
     O *b;
     s32 id;
 
-    if (data_ov003_0213f0a0->h837c == -1) {
-        if (data_ov003_0213f0a0->h100 != 0) {
-            data_ov003_0213f0a0->h104 = data_ov003_0213f0a0->h100 - 1;
+    if (gWorldMap->h837c == -1) {
+        if (gWorldMap->h100 != 0) {
+            gWorldMap->h104 = gWorldMap->h100 - 1;
         }
     }
-    if (data_ov003_0213f0a0->h104 == data_ov003_0213f0a0->h100) return;
-    data_ov003_0213f0a0->h104 = data_ov003_0213f0a0->h100;
+    if (gWorldMap->h104 == gWorldMap->h100) return;
+    gWorldMap->h104 = gWorldMap->h100;
     func_ov003_021337b4();
-    if (data_ov003_0213f0a0->h100 != 0) {
+    if (gWorldMap->h100 != 0) {
         func_ov003_02138524();
     }
-    g = data_ov003_0213f0a0;
+    g = gWorldMap;
     if (g->h100 != 0) {
         if (func_020cad30(g->h100) == 0) return;
-        g = data_ov003_0213f0a0;
+        g = gWorldMap;
         id = g->h100;
         sp0 = 0;
         v = id + 0x7d00;
         a = func_020b1888(g->f168 + 0x24, 4);
-        b = func_020b1888(data_ov003_0213f0a0->f168 + 0x24, 5);
-        c = func_020b1888(data_ov003_0213f0a0->f168 + 0x24, 6);
+        b = func_020b1888(gWorldMap->f168 + 0x24, 5);
+        c = func_020b1888(gWorldMap->f168 + 0x24, 6);
         r7 = func_020850f8((u16)v, 0, &sp0);
         func_020b02dc(a, r7, sp0);
         a->b22 = 1;
@@ -78,11 +78,11 @@ void func_ov003_0213861c(void)
             func_020b02dc(c, 0, 0);
             c->b22 = 0;
         }
-        data_ov003_0213f0a0->b8393 = 1;
+        gWorldMap->b8393 = 1;
         func_ov003_0213366c(1);
         return;
     }
     if (g->b8393 == 0) return;
-    data_ov003_0213f0a0->b8393 = 0;
+    gWorldMap->b8393 = 0;
     func_ov003_0213366c(0);
 }

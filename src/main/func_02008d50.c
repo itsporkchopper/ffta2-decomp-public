@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_020093e0(void *, void *, u32);
+extern void MIi_CpuCopy16(void *, void *, u32);
 typedef struct {
     u8 pad0[2];
     u8 f2 : 4;
@@ -26,8 +26,8 @@ void func_02008d50(u8 *dst) {
     dst[3] = src->f4;
     *(u16 *)(dst + 0x1a) = src->f1a;
     *(u16 *)(dst + 0x52) = src->f50;
-    func_020093e0((u8 *)src + 6, dst + 4, 0x14);
-    func_020093e0((u8 *)src + 0x1c, dst + 0x1c, 0x34);
+    MIi_CpuCopy16((u8 *)src + 6, dst + 4, 0x14);
+    MIi_CpuCopy16((u8 *)src + 0x1c, dst + 0x1c, 0x34);
     *(u16 *)(dst + 0x18) = 0;
     *(u16 *)(dst + 0x50) = 0;
 }

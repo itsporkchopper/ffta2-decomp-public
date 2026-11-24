@@ -10,12 +10,12 @@ extern u8 *func_020b4e18(u32 id, u32 k);
 extern s32 func_020b5278(void *p, u32 k);
 extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, u32 e);
 extern s32 func_02042924(s16 a, s16 b, u32 c);
-extern s32 func_02011d18(s32 a);
+extern s32 abs(s32 a);
 extern u32 func_02090298(u32 a, u32 b);
 extern s16 func_02070478(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f);
 extern u32 func_020b5980(u32 id, u32 k);
-extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_02009650(void *d, void *s, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern void func_02062f00(u32 id, u32 a, u32 b);
 extern u32 func_02063524(u32 id);
 extern void func_02063574(u32 id);
@@ -120,7 +120,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
         cy = (s16)((w << 5) + 0x10);
         if (func_020429d8(ax, cy, bx, by, f24) == 0) {
             r4 = func_02042924(bx, by, f24);
-            r4 = func_02011d18(r4 - func_02042924(ax, cy, f24));
+            r4 = abs(r4 - func_02042924(ax, cy, f24));
             flag = (func_02090298(ux, uy) & 2) ? 1 : 0;
             ent->h14e = func_02070478(g + 0x6c + 0xc400, 4, 0x4000, data_0211c8dc, id, r4 / 16, flag);
             if (ent->h14e != 0) {
@@ -129,11 +129,11 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
                 ent->lo148 = 1;
                 ent->b14d = 1;
                 ent->b14c = 1;
-                func_02009594(g + 0x4c0 + 0xc000, 0, 0xc);
-                func_02009594(g + 0xb4 + 0xc400, 0, 0xc);
+                MI_CpuFill8(g + 0x4c0 + 0xc000, 0, 0xc);
+                MI_CpuFill8(g + 0xb4 + 0xc400, 0, 0xc);
                 func_02070478(g + 0x6c + 0xc400, 0, 0x4002, data_0211c8e4, id, ent->h14e, a9);
-                func_02009650(g + 0xb4 + 0xc400, ent->c15c, 0xc);
-                func_02009650(g + 0x4c0 + 0xc000, ent->c168, 0xc);
+                MI_CpuCopy8(g + 0xb4 + 0xc400, ent->c15c, 0xc);
+                MI_CpuCopy8(g + 0x4c0 + 0xc000, ent->c168, 0xc);
                 flag = 0;
                 if (rr == 0) {
                     w = func_020b5980(id, 1);

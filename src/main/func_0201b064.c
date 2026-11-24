@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02009414(u32 a, u32 b, u32 c);
+extern void MIi_CpuClear32(u32 a, u32 b, u32 c);
 
 u32 func_0201b064(u32 *h, u32 size, u32 align)
 {
@@ -14,7 +14,7 @@ u32 func_0201b064(u32 *h, u32 size, u32 align)
     }
     n = end - cur;
     if (((u8)h[-1]) & 1) {
-        func_02009414(0, cur, n);
+        MIi_CpuClear32(0, cur, n);
     }
     h[0] = end;
     return p;

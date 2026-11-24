@@ -4,7 +4,7 @@ typedef struct { P *p; u32 pos; } X;
 typedef struct { u32 w0; u32 w4; } B;
 typedef struct { u8 pad0[8]; P *p; u8 pad[0x24]; u32 w30; u32 w34; u32 w38; } F;
 extern s32 func_0200b078(X *, void *, u32);
-extern s32 func_0200ae98(F *, u32);
+extern s32 FSi_TranslateCommand(F *, u32);
 s32 func_0200b918(F *f) {
     B b;
     X x;
@@ -21,7 +21,7 @@ s32 func_0200b918(F *f) {
         f->w30 = b.w0;
         f->w34 = b.w4;
         f->w38 = t;
-        return func_0200ae98(f, 7);
+        return FSi_TranslateCommand(f, 7);
     }
     return 1;
 }

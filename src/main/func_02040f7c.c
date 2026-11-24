@@ -37,7 +37,7 @@ typedef struct {
 } L;
 
 extern void func_ov000_01fff130(V *out, void *k, s32 n);
-extern void func_ov000_01ffe94c(void *a, void *b);
+extern void Vec3_AddTo(void *a, void *b);
 extern void func_ov000_01ffe9b4(void *a, void *b);
 extern void func_ov000_01ffd224(u32 a);
 extern void func_ov000_01ffd29c(void *a, void *b);
@@ -55,7 +55,7 @@ void func_02040f7c(S *o)
     p = o->f10;
     func_ov000_01fff130(&l.a, (u8 *)p + 0x94, *(s32 *)(ob + 0x28));
     *(V *)(ob + 0x1f8) = l.a;
-    func_ov000_01ffe94c(ob + 0x1f8, ob + 0x40);
+    Vec3_AddTo(ob + 0x1f8, ob + 0x40);
     if (o->f8 != 0) {
         func_ov000_01ffd224(o->f8);
         func_ov000_01ffd29c(ob + 0x1f8, ob + 0x1f8);
@@ -65,7 +65,7 @@ void func_02040f7c(S *o)
     func_ov000_01fff130(&l.b, (u8 *)p + 0xc8, *(s32 *)(ob + 0x28));
     *(V *)(ob + 0xf0) = l.b;
     if (((Fl *)p)->b3) {
-        func_ov000_01ffe94c(ob + 0xf0, ob + 0xc0);
+        Vec3_AddTo(ob + 0xf0, ob + 0xc0);
     }
     func_ov000_01fff130(&l.c, (u8 *)p + 0xfc, *(s32 *)(ob + 0x28));
     *(V *)(ob + 0x100) = l.c;

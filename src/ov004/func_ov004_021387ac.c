@@ -14,10 +14,10 @@ typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f4 : 1; } Q;
 extern const u16 data_ov004_0213dd88[2];
 extern int func_0201ead8(void);
 extern int func_020ca450(void);
-extern int func_020ca3f8(u8 *, u8 *);
+extern int Touch_GetPos(u8 *, u8 *);
 extern Q *func_020e89a0(void);
 extern void func_02084e74(u16, void *);
-extern void func_02009594(void *, int, int);
+extern void MI_CpuFill8(void *, int, int);
 extern int func_02054da8(C *, void *);
 extern void func_0205370c(int);
 extern int func_02053d0c(int);
@@ -50,7 +50,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     for (;;) {
         r4 = func_0201ead8();
         if (func_020ca450() & 2) {
-            if (func_020ca3f8(&pa, &pb) != 0) r4 = 1;
+            if (Touch_GetPos(&pa, &pb) != 0) r4 = 1;
         }
         if (r4 & 1) break;
         o->fn(1);
@@ -58,7 +58,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     retry = 0;
     q = func_020e89a0();
     func_02084e74(id, buf);
-    func_02009594(&c, 0, 0x24);
+    MI_CpuFill8(&c, 0, 0x24);
     c.fl |= 8;
     c.fl &= ~1;
     c.fl &= ~2;
@@ -79,7 +79,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
         func_02053e70(h1, (r8 ^ 1) & 0xff, 1);
     }
     func_02084e74(arr[func_02053d0c(h1)], buf);
-    func_02009594(&c, 0, 0x24);
+    MI_CpuFill8(&c, 0, 0x24);
     c.w7 = 1;
     c.w2 = 1;
     c.h4 = 0x7fff;

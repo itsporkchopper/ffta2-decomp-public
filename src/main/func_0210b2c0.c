@@ -89,7 +89,7 @@ extern void func_020ca9bc(void *p);
 extern void func_020caa18(void *p);
 extern void func_020b1fdc(void *o);
 extern void func_020b2658(void *o);
-extern u32 func_020b27f8(void *o, s32 v);
+extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 func_0210b2c0(O *o, Msg *m)
 {
@@ -188,7 +188,7 @@ c2:
         }
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

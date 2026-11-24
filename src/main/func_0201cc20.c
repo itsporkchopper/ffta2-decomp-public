@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 a);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 a);
 extern u32 func_0201c0d4(u32 a);
 extern u32 func_0201c454(u32 a);
 extern void func_0201c47c(u32 a, u32 b);
@@ -14,11 +14,11 @@ void func_0201cc20(u32 a, u32 b, u32 c)
     if (b == 0) {
         return;
     }
-    r5 = func_02008b2c();
+    r5 = OS_DisableInterrupts();
     r4 = func_0201c0d4(b);
     if (a == func_0201c454(c)) {
         func_0201c47c(c, 0);
     }
     func_0201c0d4(r4);
-    func_02008b40(r5);
+    OS_RestoreInterrupts(r5);
 }

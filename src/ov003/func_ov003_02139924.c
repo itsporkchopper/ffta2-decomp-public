@@ -2,7 +2,7 @@
 
 typedef struct { u8 p0[4]; s32 x; s32 y; } O;
 typedef struct { u8 pad[0x1bc]; O *o; u8 pad2[0x8360 - 0x1c0]; u8 *e; s32 n; } G;
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -12,9 +12,9 @@ void func_ov003_02139924(s32 sel)
     s32 n;
     u8 *e;
     O *o;
-    e = data_ov003_0213f0a0->e;
-    o = data_ov003_0213f0a0->o;
-    n = data_ov003_0213f0a0->n;
+    e = gWorldMap->e;
+    o = gWorldMap->o;
+    n = gWorldMap->n;
     i = 0;
     goto test;
 body:

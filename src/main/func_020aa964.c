@@ -20,7 +20,7 @@ extern struct {
 } data_02130510;
 extern void func_02102a44(s32, s32);
 extern void func_02102d24(void);
-extern void func_02000c90(s32 *, u32, u32);
+extern void MTX_Scale22_(s32 *, u32, u32);
 extern u8 *func_02102a10(void);
 extern void func_020a652c(u8 *, u32, u32, s32, u32, s32);
 extern void func_020a68ec(u8 *, u32, u32, s32, u32);
@@ -31,8 +31,8 @@ extern void func_020af564(s32, s32);
 extern void func_020af5f4(s32 *);
 extern void func_020af614(void);
 extern void func_020aa2b8(void);
-extern void func_02007b7c(u8 *, u32);
-extern void func_020054d8(u8 *, u32, u32);
+extern void DC_FlushRange(u8 *, u32);
+extern void GXS_LoadOAM(u8 *, u32, u32);
 extern void func_020aa18c(void);
 extern void func_020a8564(void);
 extern void func_020a8748(void);
@@ -43,7 +43,7 @@ extern void func_020aa230(void);
 extern void func_020a6fd4(void);
 extern void func_020a90bc(void);
 extern void func_020a9190(void);
-extern s32 func_02002b60(s32, s32);
+extern s32 FX_Div(s32, s32);
 #define HU(p, o) (*(u16 *)((u8 *)(p) + (o)))
 #define H(p, o) (*(s16 *)((u8 *)(p) + (o)))
 #pragma opt_propagation off
@@ -74,7 +74,7 @@ void func_020aa964(void)
     case 0:
     case 12:
     case 13:
-        func_02000c90(w.ve.q, 0x1000, 0x1000);
+        MTX_Scale22_(w.ve.q, 0x1000, 0x1000);
         *(volatile s16 *)(data_021301cc + 6) = w.ve.q[0] >> 4;
         *(volatile s16 *)(data_021301cc + 0xe) = w.ve.q[1] >> 4;
         *(volatile s16 *)(data_021301cc + 0x16) = w.ve.q[2] >> 4;
@@ -118,7 +118,7 @@ void func_020aa964(void)
                         if ((s32)*vc > 0x96) goto wl;
                         func_020af614();
                         func_020aa2b8();
-                        func_02000c90(w.vc.q, 0x1000, 0x1000);
+                        MTX_Scale22_(w.vc.q, 0x1000, 0x1000);
                         a = w.vc.q[0] >> 4;
                         b = w.vc.q[1] >> 4;
                         c = w.vc.q[2] >> 4;
@@ -128,8 +128,8 @@ void func_020aa964(void)
                         H(func_02102a10(), 0x96) = c;
                         H(func_02102a10(), 0x9e) = d;
                         func_020a652c(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
-                        func_02007b7c(func_02102a10(), 0x400);
-                        func_020054d8(func_02102a10(), 0, 0x400);
+                        DC_FlushRange(func_02102a10(), 0x400);
+                        GXS_LoadOAM(func_02102a10(), 0, 0x400);
                         func_020aa18c();
                         func_020a8564();
                         func_020a8748();
@@ -187,7 +187,7 @@ void func_020aa964(void)
                     if ((s32)*(vu16 *)0x4000006 > 0x96) goto w2;
                     func_020aa0cc();
                     if (data_0211d2ac.f8 != -1) {
-                        func_02000c90(w.vb.q, 0x1000, 0x1000);
+                        MTX_Scale22_(w.vb.q, 0x1000, 0x1000);
                         a5 = w.vb.q[0] >> 4;
                         b5 = w.vb.q[1] >> 4;
                         c5 = w.vb.q[2] >> 4;
@@ -197,8 +197,8 @@ void func_020aa964(void)
                         H(func_02102a10(), 0x96) = c5;
                         H(func_02102a10(), 0x9e) = d5;
                         func_020a652c(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
-                        func_02007b7c(func_02102a10(), 0x400);
-                        func_020054d8(func_02102a10(), 0, 0x400);
+                        DC_FlushRange(func_02102a10(), 0x400);
+                        GXS_LoadOAM(func_02102a10(), 0, 0x400);
                     }
                     func_020aa230();
                     func_020a8748();
@@ -272,8 +272,8 @@ void func_020aa964(void)
     H(p, 0x8e) = H(data_021301cc, 0xe);
     H(p, 0x96) = H(data_021301cc, 0x16);
     H(p, 0x9e) = H(data_021301cc, 0x1e);
-    t = func_02002b60(0x1000, data_02130510.f1b8);
-    func_02000c90(w.vt.q, t, t);
+    t = FX_Div(0x1000, data_02130510.f1b8);
+    MTX_Scale22_(w.vt.q, t, t);
     xq = w.vt.q[0]; fd = xq >> 4;
     xq = w.vt.q[1]; fa = xq >> 4;
     xq = w.vt.q[2]; fb = xq >> 4;
@@ -286,8 +286,8 @@ void func_020aa964(void)
     HU(p, 0xae) = (u16)fa;
     HU(p, 0xb6) = (u16)fb;
     HU(p, 0xbe) = (u16)fc;
-    t = func_02002b60(0x1000, data_02130510.f1c0);
-    func_02000c90(w.vt.q, t, t);
+    t = FX_Div(0x1000, data_02130510.f1c0);
+    MTX_Scale22_(w.vt.q, t, t);
     fd = w.vt.q[0] >> 4;
     fa = w.vt.q[1] >> 4;
     fb = w.vt.q[2] >> 4;
@@ -305,11 +305,11 @@ void func_020aa964(void)
 bl:
     if (data_02130510.e[i].f24 != 0) {
         if (data_02130510.e[i].f20 != 0) {
-            t = func_02002b60(0x1000, data_02130510.e[i].f20);
+            t = FX_Div(0x1000, data_02130510.e[i].f20);
         } else {
             t = 0;
         }
-        func_02000c90(w.vt.q, t, t);
+        MTX_Scale22_(w.vt.q, t, t);
         a = w.vt.q[0] >> 4;
         b = w.vt.q[1] >> 4;
         c = w.vt.q[2] >> 4;

@@ -5,12 +5,12 @@ typedef struct { u8 pad[0xc]; u16 f0c; u16 f0e; } G;
 extern G data_02132bc4;
 extern s32 data_02132bd8[];
 
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
 void func_0210e378(void)
 {
     s32 i;
-    func_02009594(&data_02132bc4, 0, 0x50);
+    MI_CpuFill8(&data_02132bc4, 0, 0x50);
     data_02132bc4.f0c = 0x180;
     data_02132bc4.f0e = 0x60;
     i = 0;

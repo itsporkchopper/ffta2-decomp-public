@@ -24,7 +24,7 @@ extern s32 func_02029dd8(s32 a);
 extern s32 func_02086670(s32 a);
 extern s32 func_020672ec(void);
 extern double _dflt(s32 a);
-extern s32 func_02017f20(double d);
+extern s32 _dfix(double d);
 extern u8 *func_0205d828(u8 *a, s32 b);
 extern s32 func_0206deac(s32 a);
 extern void func_0206deec(s32 a, s16 *v);
@@ -33,8 +33,8 @@ extern s8 func_020b6140(s32 a, s32 b);
 extern void func_0205d9b0(u8 *h, u8 *a, u8 *b);
 extern void func_02029d1c(s32 i, s8 *a, s8 *b);
 extern void func_02026268(s32 a, u8 *b, u8 *c);
-extern void func_02009594(void *p, s32 v, s32 n);
-extern void func_02001ec0(void *p);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void MTX_Identity44_(void *p);
 
 #pragma opt_lifetimes off
 #define TAIL out->x += m->x; out->y += m->y; out->z += m->z; return 1
@@ -54,7 +54,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             func_0208a5f0(&sx, &sy, &sz, 7, 7);
             out->x += (sx << 12) / 100;
             out->y -= (sy << 12) / 100;
-            out->z = func_02017f20(_dflt(out->z) + 128.0 * (0.2 * _dflt(sz)));
+            out->z = _dfix(_dflt(out->z) + 128.0 * (0.2 * _dflt(sz)));
         }
         return 1;
     case 4:
@@ -120,7 +120,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 MINIT;
                 m->x = (vx << 12) / 100;
                 m->y = ((-vy) << 12) / 100;
-                m->z = func_02017f20(0.2 * _dflt(vz << 7));
+                m->z = _dfix(0.2 * _dflt(vz << 7));
                 m->w = 0x1000;
                 m->fl = 1;
             }
@@ -145,7 +145,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 MINIT;
                 m->x = (vx << 12) / 100;
                 m->y = ((-vy) << 12) / 100;
-                m->z = func_02017f20(0.2 * _dflt(vz << 7));
+                m->z = _dfix(0.2 * _dflt(vz << 7));
                 m->w = 0x1000;
                 m->fl = 1;
             }
@@ -217,7 +217,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 MINIT;
                 m->x = (vv[0] << 12) / 100;
                 m->y = ((-vv[1]) << 12) / 100;
-                m->z = func_02017f20(128.0 * (0.2 * _dflt(vv[2])));
+                m->z = _dfix(128.0 * (0.2 * _dflt(vv[2])));
                 m->w = 0x1000;
             }
             m->fl = 1;
@@ -269,7 +269,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
             MINIT;
             m->x = (sx << 12) / 100;
             m->y = ((-sy) << 12) / 100;
-            m->z = func_02017f20(0.2 * _dflt(maxz << 7));
+            m->z = _dfix(0.2 * _dflt(maxz << 7));
             m->w = 0x1000;
             m->fl = 1;
         }
@@ -281,6 +281,6 @@ L_bd8:
     if (lr0 != 0) {
         TAIL;
     }
-    func_02009594(m, 0, 0x40);
+    MI_CpuFill8(m, 0, 0x40);
     return 0;
 }

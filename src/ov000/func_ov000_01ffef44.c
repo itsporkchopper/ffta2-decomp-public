@@ -5,7 +5,7 @@ typedef struct {
     u16 mode : 4;
     u16 rest : 8;
 } Obj;
-extern s32 func_ov000_01ffe3bc(s32);
+extern s32 Rand_NextBelow(s32);
 
 s32 func_ov000_01ffef44(Obj *o, s32 base, s32 limit, s32 k)
 {
@@ -28,7 +28,7 @@ s32 func_ov000_01ffef44(Obj *o, s32 base, s32 limit, s32 k)
             if (d == 0) {
                 return base;
             }
-            return base + func_ov000_01ffe3bc(d);
+            return base + Rand_NextBelow(d);
         }
     } else {
         switch (o->mode) {

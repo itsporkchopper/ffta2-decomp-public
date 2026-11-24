@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern double func_020183d8(double);
-extern double func_02016b14(double);
+extern double fabs(double);
 extern double func_02017ad8(double, s32);
 extern const float data_0211bacc;
 extern s32 data_02121990;
@@ -108,7 +108,7 @@ double func_0201524c(double x, double y)
         }
     }
 
-    ax = func_02016b14(x);
+    ax = fabs(x);
     if (lx == 0) {
         if (ix == 0x7ff00000 || ix == 0 || ix == 0x3ff00000) {
             z = ax;

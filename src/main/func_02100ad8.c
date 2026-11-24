@@ -49,7 +49,7 @@ extern void func_020b25c8(W *);
 extern void func_0210086c(W *, s32);
 extern s32 func_0210099c(W *);
 extern void func_020e50b8(s32);
-extern s32 func_020b27f8(W *, s32);
+extern s32 Stub_ReturnZero(W *, s32);
 
 s32 func_02100ad8(W *self, M *m)
 {
@@ -101,7 +101,7 @@ s32 func_02100ad8(W *self, M *m)
         data_02131ce0.f8 = 0;
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

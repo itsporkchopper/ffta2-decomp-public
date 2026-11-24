@@ -27,11 +27,11 @@ typedef struct {
     Ent e[4];
     s16 s[4];
 } D2;
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 void func_020f26a0(Src *s, D2 *d, s32 flag)
 {
     if (s == 0 || d == 0) return;
-    func_02009594(d, 0, 0x1e);
+    MI_CpuFill8(d, 0, 0x1e);
     d->h0 = s->h4c;
     d->h2 = s->b4e;
     d->b4 = s->b4f;

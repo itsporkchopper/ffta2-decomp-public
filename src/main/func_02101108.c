@@ -9,7 +9,7 @@ extern void *data_02131cf0;
 extern const char data_0211e6fc[];
 extern void func_0201f188(void *);
 extern s32 func_0201d65c(void);
-extern void func_02006be8(char *, const char *, s32);
+extern void OS_SPrintf(char *, const char *, s32);
 extern s32 func_0201fe38(char *);
 extern s32 func_0201fea0(s32);
 extern void *func_0201f134(s32, s32, s32, s32);
@@ -25,7 +25,7 @@ void func_02101108(Cb *p)
     if (data_02131cf0 != 0) {
         func_0201f188(data_02131cf0);
     }
-    func_02006be8(buf, data_0211e6fc, func_0201d65c());
+    OS_SPrintf(buf, data_0211e6fc, func_0201d65c());
     a = func_0201fe38(buf);
     b = func_0201fea0(a);
     data_02131cf0 = func_0201f134(0, b, 6, 0);

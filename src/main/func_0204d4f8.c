@@ -9,7 +9,7 @@ extern u8 *func_020fa2ac(u8 *p, s32 v);
 extern u32 func_0204ab30(void);
 extern s32 func_020845c8(void);
 extern void func_020845e8(s32 c, u8 *dst, s32 n, s32 h);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_02083460(s32 v);
 extern void func_020835a4(s32 a, void *b, void *c, s32 d);
 extern void func_0208610c(void *p);
@@ -52,7 +52,7 @@ body:
         jc:
             if (j < cnt) goto jb;
         } else if (func_0204a968(c, 11) != 0) {
-            func_02009594(dst, 0, 0x40);
+            MI_CpuFill8(dst, 0, 0x40);
             k++;
         }
         i++;

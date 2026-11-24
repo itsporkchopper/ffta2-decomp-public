@@ -6,8 +6,8 @@ typedef struct { s32 def; s32 count; u32 lo; u32 hi; H *heaps; } A;
 
 extern A *data_0211ec28[];
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 
 #pragma opt_propagation off
 s32 func_020081c0(u32 idx, u32 lo, u32 hi)
@@ -18,7 +18,7 @@ s32 func_020081c0(u32 idx, u32 lo, u32 hi)
     s32 i;
     s32 n;
 
-    s = func_02008b2c();
+    s = OS_DisableInterrupts();
     a = data_0211ec28[idx];
     lo = (lo + 0x1f) & ~0x1f;
     n = a->count;
@@ -35,13 +35,13 @@ s32 func_020081c0(u32 idx, u32 lo, u32 hi)
                 b->size = h->size;
                 h->free = b;
                 h->used = 0;
-                func_02008b40(s);
+                OS_RestoreInterrupts(s);
                 return i;
             }
             i++;
             h++;
         } while (i < n);
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     return -1;
 }

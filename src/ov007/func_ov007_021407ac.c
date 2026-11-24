@@ -2,7 +2,7 @@
 
 typedef struct E { u16 id; u8 m; u8 lo : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; } E;
 
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_ov007_02140594(u8 *p, u32 id);
 extern s32 func_020f5e4c(u32 id);
 extern u8 data_ov007_02142820[];
@@ -31,7 +31,7 @@ void func_ov007_021407ac(u8 *p)
 b1:
     e = &b0[i];
     k = i << 2;
-    func_02009594(e, 0, 4);
+    MI_CpuFill8(e, 0, 4);
     *(u16 *)((u8 *)b0 + k) = 0xffff;
     e->lo = 0xb;
     i++;

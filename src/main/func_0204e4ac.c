@@ -18,7 +18,7 @@ static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(
 static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
 
 
-extern void func_02009594(void *p, int v, int n);
+extern void MI_CpuFill8(void *p, int v, int n);
 extern void func_02085df8(void *p);
 extern u8 func_ov000_01ffcf68(void);
 
@@ -58,7 +58,7 @@ void func_0204e4ac(O *o, s32 a)
     R(0x4000440) = 1;
     R(0x4000444) = f;
     if (o->fl270.b8 == 1) {
-        func_02009594(buf, 0, 0x54);
+        MI_CpuFill8(buf, 0, 0x54);
         *(s32 *)(buf + 0x20) = 0;
         *(s32 *)(buf + 4) = 0xfa;
         *(s32 *)(buf + 0xc) = 0x100000;

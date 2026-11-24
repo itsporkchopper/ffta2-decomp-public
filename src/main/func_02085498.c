@@ -10,8 +10,8 @@ extern s32 func_02084d58(u32, u8 *, s32);
 extern s32 func_02084844(s32);
 extern s32 func_0208481c(void);
 extern s32 func_02084a98(void);
-extern u32 func_02002cc0(s32, s32);
-extern void func_02009650(u8 *, void *, u32);
+extern u32 FX_ModS32(s32, s32);
+extern void MI_CpuCopy8(u8 *, void *, u32);
 
 s32 func_02085498(s32 id, s32 arg)
 {
@@ -38,13 +38,13 @@ s32 func_02085498(s32 id, s32 arg)
         return 0;
     }
     e = &data_0212e4e8[(s32)e];
-    idx = func_02002cc0(id, 1000);
+    idx = FX_ModS32(id, 1000);
     t = e->f10;
     if (*(u16 *)t <= idx) {
         return 0;
     }
     off = idx * 10;
-    func_02009650(t + (off + 2), &a, 4);
-    func_02009650(t + (off + 6), &v, 4);
+    MI_CpuCopy8(t + (off + 2), &a, 4);
+    MI_CpuCopy8(t + (off + 6), &v, 4);
     return func_02084d58(a, t + v, arg);
 }

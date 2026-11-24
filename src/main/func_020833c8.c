@@ -1,6 +1,6 @@
 #include "types.h"
-extern s32 func_020057c0();
+extern s32 GXS_LoadBG2Scr();
 s32 func_020833c8(void)
 {
-    return func_020057c0();
+    return GXS_LoadBG2Scr();
 }

@@ -9,26 +9,26 @@ typedef struct {
     s32 count;
 } Q;
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_020072d4(void *);
-extern void func_02007324(void *);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_SleepThread(void *);
+extern void OS_WakeupThread(void *);
 
 u32 func_020078c0(Q *q, s32 msg, u32 block)
 {
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
 
     while (q->size <= q->count) {
         if (!(block & 1)) {
-            func_02008b40(s);
+            OS_RestoreInterrupts(s);
             return 0;
         }
-        func_020072d4(q);
+        OS_SleepThread(q);
     }
     q->first = (q->first + q->size - 1) % q->size;
     q->buf[q->first] = msg;
     q->count++;
-    func_02007324(&q->w8);
-    func_02008b40(s);
+    OS_WakeupThread(&q->w8);
+    OS_RestoreInterrupts(s);
     return 1;
 }

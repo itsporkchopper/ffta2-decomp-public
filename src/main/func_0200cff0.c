@@ -9,7 +9,7 @@ typedef struct C {
 } C;
 
 extern void (*data_0211b9b0)(C *, u32 *, u32);
-extern void func_02009414(u32, void *, u32);
+extern void MIi_CpuClear32(u32, void *, u32);
 
 void func_0200cff0(C *c, u8 *out)
 {
@@ -80,5 +80,5 @@ void func_0200cff0(C *c, u8 *out)
     out[18] = t >> 8;
     out[19] = t;
     c->fill = 0;
-    func_02009414(0, &c, 4);
+    MIi_CpuClear32(0, &c, 4);
 }

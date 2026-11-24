@@ -3,9 +3,9 @@ typedef struct P P;
 typedef struct O O;
 struct O { O *prev; O *next; P *p; u32 flags; u32 f10; u32 f14; u8 q[1]; };
 struct P { u8 pad0[0x1c]; u32 f1c; u8 pad20[0x34]; s32 (*fn)(O *, u32); u32 mask; };
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_020072d4(void *);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_SleepThread(void *);
 extern void func_0200ae3c(O *, s32);
 extern s32 func_0200bd04(O *);
 extern void func_0200bc70(O *);
@@ -24,10 +24,10 @@ s32 func_0200bd48(O *o, u32 i) {
     o->f10 = i;
     o->f14 = 2;
     o->flags |= 1;
-    irq = func_02008b2c();
+    irq = OS_DisableInterrupts();
     if (p->f1c & 0x80) {
         func_0200ae3c(o, 3);
-        func_02008b40(irq);
+        OS_RestoreInterrupts(irq);
         return 0;
     }
     if (m & 0x1fc) o->flags |= 4;
@@ -50,26 +50,26 @@ s32 func_0200bd48(O *o, u32 i) {
     if (p->f1c & 8) c = 1;
     if (c || fb(p, 0x10)) goto locked;
     p->f1c |= 0x10;
-    func_02008b40(irq);
+    OS_RestoreInterrupts(irq);
     if (p->mask & 0x200) p->fn(o, 9);
-    irq = func_02008b2c();
+    irq = OS_DisableInterrupts();
     o->flags |= 0x40;
     if (!fa(o, 4)) {
-        func_02008b40(irq);
+        OS_RestoreInterrupts(irq);
         func_0200bc70(o);
         return 1;
     }
-    func_02008b40(irq);
+    OS_RestoreInterrupts(irq);
     goto done;
 locked:
     if (!fa(o, 4)) {
-        func_02008b40(irq);
+        OS_RestoreInterrupts(irq);
         return 1;
     }
     do {
-        func_020072d4(o->q);
+        OS_SleepThread(o->q);
     } while (!(((volatile O *)o)->flags & 0x40));
-    func_02008b40(irq);
+    OS_RestoreInterrupts(irq);
 done:
     return func_0200bd04(o);
 }

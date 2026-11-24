@@ -12,10 +12,10 @@ extern s32 func_02101f58(void *);
 extern void func_021020b0(void *, s32);
 extern s32 func_021022bc(void *);
 extern void func_0210241c(void *, s32);
-extern void func_02009650(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_021025a8(void *, s32, s32);
 extern s32 func_020a2148(s32, s32);
-extern void func_02007b7c(void *, s32);
+extern void DC_FlushRange(void *, s32);
 extern void func_02005a00(void *, s32, s32);
 extern void func_0208610c(void *);
 extern void func_02101d4c(void *);
@@ -40,8 +40,8 @@ s32 func_020a9cec(void)
     }
     if (func_021022bc(&data_02130e5c) != 0) {
         if (data_02130e5c.f18 != 0) {
-            func_02009650(data_02130e5c.f18, data_0213038c, 0x180);
-            func_02009650(data_02130e5c.f18 + 0x1c0, data_0213028c, 0x100);
+            MI_CpuCopy8(data_02130e5c.f18, data_0213038c, 0x180);
+            MI_CpuCopy8(data_02130e5c.f18 + 0x1c0, data_0213028c, 0x100);
             func_021025a8(&data_02130e5c, 0, 0);
         }
     } else {
@@ -50,7 +50,7 @@ s32 func_020a9cec(void)
     if (func_02101f58(&data_02130e10) != 0) {
         if (data_02130e10.f1c == -1) {
             data_02130e10.f1c = func_020a2148(1, 0x14);
-            func_02007b7c(data_02130e10.f18 + 0x2000, 0x280);
+            DC_FlushRange(data_02130e10.f18 + 0x2000, 0x280);
             func_02005a00(data_02130e10.f18 + 0x2000, data_02130e10.f1c << 5, 0x280);
             func_0208610c(data_02130e10.f18);
             data_02130e10.f18 = 0;

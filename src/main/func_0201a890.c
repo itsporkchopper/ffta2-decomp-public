@@ -17,14 +17,14 @@ typedef struct Node {
     u32 flags;
 } Node;
 
-extern Node *func_0201a864(List *l, Node *n);
+extern Node *NNS_FndGetNextListObject(List *l, Node *n);
 
 Node *func_0201a890(List *l, u32 addr)
 {
     Node *n;
     Node *r;
 
-    for (n = func_0201a864(l, 0); n != 0; n = func_0201a864(l, n)) {
+    for (n = NNS_FndGetNextListObject(l, 0); n != 0; n = NNS_FndGetNextListObject(l, n)) {
         if (n->start <= addr && addr < n->end) {
             r = func_0201a890(&n->sub, addr);
             if (r == 0) {

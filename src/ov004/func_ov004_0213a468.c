@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct { u32 pad[3]; void (*cb)(int); } A;
 
 #pragma opt_strength_reduction off
@@ -11,7 +11,7 @@ void func_ov004_0213a468(A *arg)
     int i;
 
     for (;;) {
-        b = data_ov004_0213e0c8.p;
+        b = gAuction.p;
         i = 0;
         goto cond;
 body:

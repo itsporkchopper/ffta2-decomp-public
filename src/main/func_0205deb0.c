@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_02048978(u32 a, u32 b, u32 c, u32 d);
-extern void func_02009650(u32 a, u32 b, u32 c);
+extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
 typedef struct {
     u8 pad[0xd8];
     u16 d8;
@@ -16,5 +16,5 @@ void func_0205deb0(O *o)
         func_02048978(o->e4, o->e8, 0x1f, t);
         return;
     }
-    func_02009650(o->e8, o->e4, o->ec);
+    MI_CpuCopy8(o->e8, o->e4, o->ec);
 }

@@ -3,7 +3,7 @@ extern u8 *func_020bca94(void);
 extern u32 func_020b5278(u8 *o, u32 k);
 extern u32 func_020b4e18(u32 o, u32 m);
 extern s32 func_020b5424(u32 o, u32 k);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 static inline BOOL z(u32 o) {
     return func_020b4e18(o, 6) == 0;
 }
@@ -26,7 +26,7 @@ s32 func_020bb714(u32 *out, s32 max) {
     n = 0;
     n2 = 0;
     best = -1;
-    func_02009594(arr, 0, 0x30);
+    MI_CpuFill8(arr, 0, 0x30);
     if (max > 12) max = 12;
     i = 0;
     goto cond;

@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u16 h0, h2, h4, h6; } P;
 typedef struct { s32 f0; s32 f4; u16 f8; u16 fa; u16 fc; u16 fe; u16 f10; u16 f12; u16 f14; u16 f16; u16 f18; u8 f1a; u8 f1b; u8 f1c; u8 f1d; } S;
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020a42d0(s32, S *, s32, s32);
 extern P *func_020a38e8(s32, s32);
 void func_020a4698(s32 a, s32 b, u8 c, u16 d, s16 e, s32 f, u8 g, s32 h) {
@@ -14,7 +14,7 @@ void func_020a4698(s32 a, s32 b, u8 c, u16 d, s16 e, s32 f, u8 g, s32 h) {
     }
     x = t ? t->h4 : (u16)0;
     y = t ? t->h6 : (u16)0;
-    func_02009594(&s, 0, 0x20);
+    MI_CpuFill8(&s, 0, 0x20);
     s.f1b = 0x1f;
     s.f1c = 0x1f;
     s.f18 = 0x7fff;

@@ -7,7 +7,7 @@ typedef struct {
 
 extern s32 func_0210d03c(void *o, void *h, void *buf, s32 five, s32 c);
 extern s32 func_0210d16c(void *o, void *h, void *buf, s32 five, s32 c);
-extern s32 func_02014120(void *a, void *b);
+extern s32 strcmp(void *a, void *b);
 extern s32 func_0210d28c(void);
 extern void func_0201d64c(s32 v);
 extern u8 data_0211e874[];
@@ -21,7 +21,7 @@ s32 func_0210d2fc(void *h, s32 n)
     if (r == 0) {
         v = l.v;
         l.v = 0;
-        if (func_02014120(data_0211e874, l.t) == 0 && v >= 0 && v <= 3 && v != 1) {
+        if (strcmp(data_0211e874, l.t) == 0 && v >= 0 && v <= 3 && v != 1) {
             func_0201d64c(v);
         } else {
             l.v = func_0210d28c();

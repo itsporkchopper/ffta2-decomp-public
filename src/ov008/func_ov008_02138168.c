@@ -43,7 +43,7 @@ extern void func_02102a88(s32 a, void *p, s32 b, s32 c, u32 d, u32 e, s32 f, u32
 extern void func_02102c24(void *p, u8 a, s8 b, s32 c, s16 d, u32 e, u32 f, s8 g);
 extern void func_02102d24(void);
 extern u32 func_020cb60c(u32 v);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_ov008_02133634(u32 a, u8 b);
 
 #define TAB ((E8 *)data_ov008_02139bb0[3])
@@ -152,7 +152,7 @@ c3:
     }
     if (B.f10 == 1) {
         j = func_020cb60c(B.f6);
-        func_02009594(buf, 1, 5);
+        MI_CpuFill8(buf, 1, 5);
         i = 0;
         goto c4;
 b4:

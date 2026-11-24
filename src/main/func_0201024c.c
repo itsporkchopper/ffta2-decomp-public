@@ -6,10 +6,10 @@ extern H data_02121160;
 extern s32 func_0200fd64(void *);
 extern void func_020101f0(void);
 extern void func_0201074c(void);
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_02007324(void *);
-extern void func_0200738c(void *);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_WakeupThread(void *);
+extern void OS_WakeupThreadDirect(void *);
 void func_0201024c(void) {
     void *p;
     void (*cb)(u32);
@@ -25,13 +25,13 @@ void func_0201024c(void) {
     *((G *)p)->p0 = 0;
     cb = ((G *)p)->f38;
     arg = ((G *)p)->f3c;
-    irq = func_02008b2c();
+    irq = OS_DisableInterrupts();
     ((G *)p)->f114 &= ~0x4c;
-    func_02007324(&((G *)p)->o10c);
+    OS_WakeupThread(&((G *)p)->o10c);
     if (((G *)p)->f114 & 0x10) {
-        func_0200738c(&((G *)p)->o44);
+        OS_WakeupThreadDirect(&((G *)p)->o44);
     }
-    func_02008b40(irq);
+    OS_RestoreInterrupts(irq);
     if (cb != 0) {
         cb(arg);
     }

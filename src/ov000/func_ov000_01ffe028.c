@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_ov000_01ffd76c();
-extern void func_02001ec0(void *);
+extern void MTX_Identity44_(void *);
 extern void func_ov000_01ffd3bc(void *, u32);
 extern void func_ov000_01ffd414(void *, u32);
 extern void func_ov000_01ffd364(void *, u32);
@@ -15,13 +15,13 @@ void func_ov000_01ffe028(u32 *a, void *b, u32 c)
         func_ov000_01ffd76c(a, b);
         break;
     case 1:
-        func_02001ec0(b);
+        MTX_Identity44_(b);
         func_ov000_01ffd3bc(b, a[1]);
         func_ov000_01ffd414(b, a[2]);
         func_ov000_01ffd364(b, a[0]);
         break;
     case 2:
-        func_02001ec0(b);
+        MTX_Identity44_(b);
         func_ov000_01ffd414(b, a[2]);
         func_ov000_01ffd364(b, a[0]);
         func_ov000_01ffd3bc(b, a[1]);

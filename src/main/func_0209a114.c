@@ -9,7 +9,7 @@ typedef struct {
 typedef struct { u32 pad; u32 pad2; u32 f8; u8 pad3[1]; u8 fd; u8 pad4[2]; u16 f10; u8 f12, f13, f14, f15, f16, f17, f18, f19, f1a; } O;
 typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern const char data_0211ce9c[], data_0211cea8[], data_0211ceb4[], data_0211cec0[];
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020a370c(const char *s);
 extern void func_020a41dc(u32 a, const char *b, u32 c, u32 d);
 extern s32 func_020a3f2c();
@@ -46,11 +46,11 @@ void func_0209a114(S *s)
         W w;
         u32 b[4];
         u32 t;
-        func_02009594(&w, 0, 0x24);
+        MI_CpuFill8(&w, 0, 0x24);
         w.f0 = 1; w.f4 = 0; w.f8 = 0; w.fc = 0; w.f18 = 0; w.f1c = 1;
         w.b3 = 1;
         w.f10 = 0x7fff; w.f12 = 0x7fff;
-        func_02009594(b, 0, 0x10);
+        MI_CpuFill8(b, 0, 0x10);
         func_020916d0(0);
         w.b3 = 0; w.b5 = 1;
         if (o->f15 != 0) {

@@ -39,7 +39,7 @@ typedef struct {
 extern E *func_020ea5ec(T *t);
 extern u32 func_020415d8(u32 a, E *e);
 extern void func_020a18a4(s32 a, void *b);
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u16 func_0204aa60(u32 a);
 extern u32 func_020a1768(s32 a, s32 b);
 extern void func_0204d4f8(u32 a, u32 b, u32 c, s32 d);
@@ -59,7 +59,7 @@ void func_020ea634(A *a, B *b, u32 c, u32 d, u32 e, u16 f)
         }
     }
     p = b->f1c;
-    func_02009594(&p->f10, 0, 0x24);
+    MI_CpuFill8(&p->f10, 0, 0x24);
     p->f18 = -100;
     p->f28 = 0x1000;
     p->b2c = 0x1f;

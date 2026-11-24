@@ -23,10 +23,10 @@ typedef struct {
     u32 f10c[16];
 } P;
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 v);
-extern void func_02009594(void *p, s32 v, u32 n);
-extern void func_02008d34(void *p);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 v);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
+extern void OS_GetMacAddress(void *p);
 extern s32 func_ov013_021361cc(void);
 extern P *func_ov013_021361bc(void);
 extern u16 func_ov013_021366bc(void);
@@ -39,7 +39,7 @@ s32 func_ov013_02136778(u32 a, void (*f)(M *), u32 c)
     s32 r;
     P *p;
     if (f != 0) {
-        func_02009594(&m, 0, 0x44);
+        MI_CpuFill8(&m, 0, 0x44);
         m.type = 0x82;
         m.f2 = 0;
         m.f4 = 0x19;
@@ -50,12 +50,12 @@ s32 func_ov013_02136778(u32 a, void (*f)(M *), u32 c)
         m.f1a = 0xffff;
         m.f1c = c;
         m.f12 = 0;
-        func_02008d34(&m.pad14);
+        OS_GetMacAddress(&m.pad14);
     }
-    s = func_02008b2c();
+    s = OS_DisableInterrupts();
     r = func_ov013_021361cc();
     if (r != 0) {
-        func_02008b40(s);
+        OS_RestoreInterrupts(s);
         return r;
     }
     p = func_ov013_021361bc();
@@ -66,6 +66,6 @@ s32 func_ov013_02136778(u32 a, void (*f)(M *), u32 c)
         m.f20 = func_ov013_0213668c();
         f(&m);
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     return 0;
 }

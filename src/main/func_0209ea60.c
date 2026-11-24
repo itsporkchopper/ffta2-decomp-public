@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 func_0209163c(void);
 extern s32 func_02091608(void);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020916a8(u32 i);
 extern s32 func_02094160(u32 a);
 extern s32 func_020b4e18(s32 o, s32 m);
@@ -15,7 +15,7 @@ s32 func_0209ea60(void *s, u8 *a) {
     s32 n = func_0209163c();
     s32 k; u8 i;
     if (func_02091608() == 0) return 0x10;
-    func_02009594(buf, 0, 0x12);
+    MI_CpuFill8(buf, 0, 0x12);
     buf[0] = a[3];
     buf[2] = 1;
     buf[3] = 1;

@@ -4,7 +4,7 @@
 #pragma opt_common_subs off
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern s8 data_021318a6;
 extern u16 data_02131cd6;
 extern u8 data_021318e0[];
@@ -25,7 +25,7 @@ extern void func_ov004_021356f0(void *, int, int);
 extern void func_ov004_02139314(int);
 extern void func_ov004_02139824(int, int);
 
-#define P (data_ov004_0213e0c8.p)
+#define P (gAuction.p)
 #define B8(o) (*(s8 *)(P + (o)))
 #define B16(o) (*(u16 *)(P + (o)))
 

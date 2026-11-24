@@ -43,8 +43,8 @@ extern s32 func_020607ac(s32 a, O *b);
 extern s32 func_0209235c(s32 a, s32 b);
 extern void func_02092058(s16 *out, s16 *in);
 extern void func_02043f70(s32 *p, V3 *a, V3 *b, s32 c, s32 d);
-extern void func_02002d30(s32 *a, s32 *b, s32 *c);
-extern s32 func_02002e24(s32 *a);
+extern void VEC_Subtract(s32 *a, s32 *b, s32 *c);
+extern s32 VEC_Mag(s32 *a);
 extern s32 func_02043fe4(s32 *p, s32 a);
 extern void func_0208fa4c(s32 a, s32 b);
 
@@ -101,9 +101,9 @@ void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
             w.p[5] = w.s12 << 12;
             w.p[6] = 0;
             w.p[9] = 0;
-            func_02002d30(&w.p[4], &w.p[7], w.buf18);
-            if (r7 == 0) w.p[11] = func_02002e24(w.buf18) / 16;
-            else w.p[11] = func_02002e24(w.buf18) / 8;
+            VEC_Subtract(&w.p[4], &w.p[7], w.buf18);
+            if (r7 == 0) w.p[11] = VEC_Mag(w.buf18) / 16;
+            else w.p[11] = VEC_Mag(w.buf18) / 8;
             if (w.p[11] >= 0x4000) w.p[11] = 0x4000;
             r6 = func_02043fe4(w.p, 0x2000);
             w.s8 = w.p[7] >> 12;

@@ -20,7 +20,7 @@ typedef struct {
 extern void func_02009a84(u32 a);
 extern void func_02009afc(u32 a, u32 b, u32 c);
 extern void func_0201b934(Ch *c);
-extern u32 func_0200a2e4(void);
+extern u32 SND_GetCurrentCommandTag(void);
 
 void func_0201b844(Ch *c)
 {
@@ -30,7 +30,7 @@ void func_0201b844(Ch *c)
         func_02009afc(c->f3c, 0xffff, s->f1c);
     }
     func_0201b934(c);
-    c->f30 = func_0200a2e4();
+    c->f30 = SND_GetCurrentCommandTag();
     c->f2f = 1;
     c->f2c = 1;
 }

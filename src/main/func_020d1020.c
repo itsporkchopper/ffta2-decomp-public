@@ -29,8 +29,8 @@ extern u8 data_021315cc[];
 
 extern s32 func_020672ec(void);
 extern s32 func_02030e0c(u8 *, s32, s32);
-extern void func_02009594(void *, u32, u32);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuFill8(void *, u32, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
 extern s32 func_02086670(s32);
@@ -50,11 +50,11 @@ static inline void add(S *s, O *o, u8 *g, u32 idx, u32 h)
     if (o->f_fd == 1 && o->b1 == 0) {
         s->e[idx].fc = func_0205eb7c(g + 0x1b8 + 0x9c00, h, &tmp);
         s->e[idx].f8 = func_02030214(s->e[idx].fc, 0);
-        func_02009594(s->e[idx].f8, 0, s->e[idx].fc);
+        MI_CpuFill8(s->e[idx].f8, 0, s->e[idx].fc);
         s->e[idx].f10 = func_0205ebfc(h);
         if (data_0211db74 != 0) func_0205ec60(h, 0);
         s->e[idx].f4 = func_02030214(s->e[idx].fc, 0);
-        func_02009650(tmp, s->e[idx].f4, s->e[idx].fc);
+        MI_CpuCopy8(tmp, s->e[idx].f4, s->e[idx].fc);
     }
 }
 
@@ -76,8 +76,8 @@ u32 func_020d1020(S *s, s32 a, s32 b)
     g = (u8 *)func_020672ec();
     if (func_02030e0c((u8 *)s, a, b) == 0) return 0;
     o = s->f10;
-    func_02009594(s->e, 0, 0x168);
-    func_02009594(data_021315cc, 0, 0x14);
+    MI_CpuFill8(s->e, 0, 0x168);
+    MI_CpuFill8(data_021315cc, 0, 0x14);
     switch (o->f_fc) {
     case 0:
         n = 0;

@@ -24,12 +24,12 @@ extern struct {
 } data_021277c0;
 extern u8 *data_02127790;
 
-extern s32 func_02009eec(s32);
+extern s32 SND_RecvCommandReply(s32);
 extern void func_02020928(void);
-extern u32 func_0200a2e4(void);
-extern u32 func_0200a0bc(u32);
-extern void func_0200a278(u32);
-extern void func_0200c470(void *);
+extern u32 SND_GetCurrentCommandTag(void);
+extern u32 SND_FlushCommand(u32);
+extern void SND_WaitForCommandProc(u32);
+extern void FS_CloseFile(void *);
 extern void func_0200c428(void *, u32);
 extern void func_02020984(void);
 extern void func_020201c0(void);
@@ -38,7 +38,7 @@ extern void func_02020288(u32);
 extern void func_02009bf0(u32, u32);
 extern void func_02009c58(u32, u32, u8 *, u32, u32, u32, u32, u32, u32, u32);
 extern void func_02009bb0(u32, u32, u32, void (*)(void), u32);
-extern void func_02009b24(u32, u32, u32, u32);
+extern void SND_StartTimer(u32, u32, u32, u32);
 extern void func_020207b4(void);
 
 void func_02020b68(u32 a)
@@ -52,13 +52,13 @@ void func_02020b68(u32 a)
     u32 r5;
 
     i = 0;
-    while (func_02009eec(i) != 0) {
+    while (SND_RecvCommandReply(i) != 0) {
     }
     if (data_021277e7 != 0) {
         func_02020928();
-        s = func_0200a2e4();
-        func_0200a0bc(2);
-        func_0200a278(s);
+        s = SND_GetCurrentCommandTag();
+        SND_FlushCommand(2);
+        SND_WaitForCommandProc(s);
     }
     k = 0x1360f0;
     v = data_021277f0.f0c;
@@ -76,7 +76,7 @@ void func_02020b68(u32 a)
         f = 1;
     }
     if (f != 0) {
-        func_0200c470(&data_021277f0);
+        FS_CloseFile(&data_021277f0);
     }
     func_0200c428(&data_021277f0, a);
     func_02020984();
@@ -93,6 +93,6 @@ void func_02020b68(u32 a)
     func_02009c58(0, 1, data_02127790 + 0x1480, 1, 0, 0x400, 0x7f, 0, r4, 0x7f);
     data_021277e5 = 0;
     func_02009bb0(0, r5, r5, func_020207b4, 0);
-    func_02009b24(3, 0, 1, 0);
-    func_0200a0bc(0);
+    SND_StartTimer(3, 0, 1, 0);
+    SND_FlushCommand(0);
 }

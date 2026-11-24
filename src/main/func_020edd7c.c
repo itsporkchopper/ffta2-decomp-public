@@ -6,10 +6,10 @@ typedef struct { float f[0x1a]; s32 n; } O;
 
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern s32 func_020ed594(s32 a, s32 b, V *arr, s32 n, V *e, s32 *f, s32 *g, s32 h);
-extern s32 func_02003124(V *a, V *b);
-extern s32 func_02002b60(s32 a, s32 b);
-extern void func_02002d30(V *a, V *b, V *r);
-extern void func_020030c8(s32 k, V *a, V *b, V *r);
+extern s32 VEC_Distance(V *a, V *b);
+extern s32 FX_Div(s32 a, s32 b);
+extern void VEC_Subtract(V *a, V *b, V *r);
+extern void VEC_MultAdd(s32 k, V *a, V *b, V *r);
 
 #pragma opt_strength_reduction off
 void func_020edd7c(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, O *o, s32 h)
@@ -34,8 +34,8 @@ void func_020edd7c(s32 a, s32 b, u32 c, u32 d, u8 e, u8 f, O *o, s32 h)
     r = func_020ed594(a, b, p, 2, &out, &fl[0], &fl[1], 0);
     if (b == fl[0]) {
         s32 t, u;
-        t = func_02002b60(func_02003124(&p[1], &p[0]), 0x8000);
-        u = func_02002b60(0x1000, t);
+        t = FX_Div(VEC_Distance(&p[1], &p[0]), 0x8000);
+        u = FX_Div(0x1000, t);
         o->f[0x18] = (float)r / 4096.0f;
         o->f[0x19] = (float)u / 4096.0f;
         o->f[0x18] = o->f[0x18] + o->f[0x19];
@@ -53,10 +53,10 @@ cond:
         if (i < 2) goto body;
         return;
     }
-    func_02002d30(&p[1], &p[0], &dl);
-    func_020030c8(0x99a, &dl, &p[0], &q[2]);
-    func_020030c8(0x4cd, &dl, &p[0], &q[1]);
-    func_020030c8(0x19a, &dl, &p[0], &q[0]);
+    VEC_Subtract(&p[1], &p[0], &dl);
+    VEC_MultAdd(0x99a, &dl, &p[0], &q[2]);
+    VEC_MultAdd(0x4cd, &dl, &p[0], &q[1]);
+    VEC_MultAdd(0x19a, &dl, &p[0], &q[0]);
     q[2].y += 0x30000;
     q[0].y += 0x50000;
     q[1].y += 0x80000;
@@ -79,10 +79,10 @@ cond:
     o->n = 5;
     {
         s32 s, t;
-        s = func_02003124(&q[2], &p[0]);
-        s += func_02003124(&q[1], &q[2]);
-        s += func_02003124(&q[0], &q[1]);
-        t = func_02002b60(s + func_02003124(&p[1], &q[0]), 0x8000);
-        o->f[0x19] = (float)func_02002b60(0x5000, t) / 4096.0f;
+        s = VEC_Distance(&q[2], &p[0]);
+        s += VEC_Distance(&q[1], &q[2]);
+        s += VEC_Distance(&q[0], &q[1]);
+        t = FX_Div(s + VEC_Distance(&p[1], &q[0]), 0x8000);
+        o->f[0x19] = (float)FX_Div(0x5000, t) / 4096.0f;
     }
 }

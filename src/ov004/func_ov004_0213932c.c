@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct { u32 pad[3]; void (*fn)(int); } O;
 
 extern s8 data_021318a6;
@@ -52,8 +52,8 @@ int func_ov004_0213932c(O *o)
     u8 *r5;
     int v;
 
-    *(s32 *)(data_ov004_0213e0c8.p + 0x9ec) = 0;
-    q = data_ov004_0213e0c8.p;
+    *(s32 *)(gAuction.p + 0x9ec) = 0;
+    q = gAuction.p;
     v = *(s8 *)(q + *(s8 *)(q + 0x972) + 0xd8c);
     data_021318a6 = v;
     *(s32 *)(q + 0x60) = 0;
@@ -63,15 +63,15 @@ int func_ov004_0213932c(O *o)
     func_0201eb08();
     func_020ca4ac();
     func_ov004_02136ad8();
-    data_ov004_0213e0c8.p[0x971] = 1;
+    gAuction.p[0x971] = 1;
     for (;;) {
-        if (*(s8 *)(data_ov004_0213e0c8.p + 0x970) != 0) break;
+        if (*(s8 *)(gAuction.p + 0x970) != 0) break;
         o->fn(1);
     }
     func_ov004_02134064();
     func_ov004_02133fb8(1);
     func_ov004_02133d98(data_021318a6);
-    func_ov004_02134178(*(s8 *)(data_ov004_0213e0c8.p + 0x972), *(s8 *)(data_ov004_0213e0c8.p + 0x973));
+    func_ov004_02134178(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
     func_ov004_0213cfc4();
     func_ov004_02139164();
     func_ov004_02139198();
@@ -79,7 +79,7 @@ int func_ov004_0213932c(O *o)
     func_020e8964(o, 0);
     r5 = func_020e89a0();
     for (;;) {
-        q = data_ov004_0213e0c8.p;
+        q = gAuction.p;
         v = ((s8 *)(q + 0xd8c))[*(s8 *)(q + 0x972)];
         ((s8 *)(q + 0xd8c))[*(s8 *)(q + 0x972)] = 0;
         data_021318a6 = v;
@@ -90,7 +90,7 @@ int func_ov004_0213932c(O *o)
         }
         for (;;) {
             r10 = func_020e89b4(func_020d0c50(0x16));
-            q = data_ov004_0213e0c8.p;
+            q = gAuction.p;
             data_02131ccc = *(s8 *)(q + 0x972) + 1;
             data_02131cc8 = *(s8 *)(q + 0x973);
             data_02131cd4 = data_021318a6 + 0xfa0;
@@ -108,25 +108,25 @@ int func_ov004_0213932c(O *o)
         func_020b274c(h0, 0);
         func_020b274c(h1, 0);
         func_020b274c(h2, 0);
-        *(s32 *)(data_ov004_0213e0c8.p + 0x9f0) = 1;
+        *(s32 *)(gAuction.p + 0x9f0) = 1;
         func_ov004_02134814();
         func_ov004_021390e0(o, 0xac21, 0);
-        *(s32 *)(data_ov004_0213e0c8.p + 0x9f0) = 0;
+        *(s32 *)(gAuction.p + 0x9f0) = 0;
         func_020b274c(h0, 1);
         func_020b274c(h1, 1);
         func_020b274c(h2, 1);
         func_ov004_0213cda0();
-        *(s32 *)(data_ov004_0213e0c8.p + 0x60) = 0;
-        q = data_ov004_0213e0c8.p;
+        *(s32 *)(gAuction.p + 0x60) = 0;
+        q = gAuction.p;
         *(s8 *)(q + 0x972) = *(s8 *)(q + 0x972) + 1;
-        q = data_ov004_0213e0c8.p;
+        q = gAuction.p;
         v = *(s8 *)(q + 0x972);
         v = ((s8 *)((s32)q + 0xd8c))[v];
         if (v != 0) {
             data_021318a6 = v;
-            data_ov004_0213e0c8.p[0x8d9c] = 1;
+            gAuction.p[0x8d9c] = 1;
             func_ov004_02133d98(data_021318a6);
-            func_ov004_02134178(*(s8 *)(data_ov004_0213e0c8.p + 0x972), *(s8 *)(data_ov004_0213e0c8.p + 0x973));
+            func_ov004_02134178(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
             func_ov004_0213cfc4();
             func_ov004_02139164();
             o->fn(4);
@@ -153,9 +153,9 @@ done:
     }
     func_ov004_02138768();
     func_ov004_02136634(data_021318a6);
-    data_ov004_0213e0c8.p[0x96c] = 0;
-    data_ov004_0213e0c8.p[0x96d] = 0;
-    data_ov004_0213e0c8.p[0x96e] = 0;
+    gAuction.p[0x96c] = 0;
+    gAuction.p[0x96d] = 0;
+    gAuction.p[0x96e] = 0;
     func_ov004_02134814();
     return r10;
 }

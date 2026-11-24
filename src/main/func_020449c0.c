@@ -6,7 +6,7 @@ extern s32 func_020428e0(s32 h, void *buf);
 extern s32 func_02065fb4(s32 h);
 extern BOOL func_02044270(void *buf);
 extern s32 func_0209235c(s32 x, s32 y);
-extern s32 func_02011d18(s32 v);
+extern s32 abs(s32 v);
 extern s32 func_0205d2f4(s32 h, s32 a, s32 b, s32 x, s32 y);
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -39,7 +39,7 @@ body:
     if (px < 0 || py < 0 || !(px < sz[1] && py < sz[0])) goto done;
     if (func_02090384(cell, (u8)px, (u8)py) != 0) {
         if (func_02044270(cell) != 0) {
-            if (func_02011d18(lang - func_0209235c((s16)(px * 32 + 16), (s16)(py * 32 + 16))) <= lthr) {
+            if (abs(lang - func_0209235c((s16)(px * 32 + 16), (s16)(py * 32 + 16))) <= lthr) {
                 if (q == 0 || func_0205d2f4(a, lua, lub, (u8)px, (u8)py) == 0) {
                     if (out != 0) {
                         out[n * 2] = px;

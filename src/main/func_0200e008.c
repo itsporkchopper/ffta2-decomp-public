@@ -6,17 +6,17 @@ typedef struct {
 } T;
 
 extern T data_02120a0c;
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 
 u32 func_0200e008(void)
 {
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
     if (data_02120a0c.f18 != 0) {
-        func_02008b40(s);
+        OS_RestoreInterrupts(s);
         return 0;
     }
     data_02120a0c.f18 = 1;
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     return 1;
 }

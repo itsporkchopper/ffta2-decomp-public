@@ -9,7 +9,7 @@ typedef struct {
     u32 pad26 : 6;
 } Fl;
 
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 func_020b4e18(void *w, s32 k);
 extern u16 func_020b6f68(s32 n, void *out, void *w, Fl *f);
 extern s32 func_020b7218(s32 n, void *tmp, void *out, void *w, u32 a, Fl *f);
@@ -23,18 +23,18 @@ s32 func_020b7378(s32 n, u8 *out, void *w)
     s32 r;
 
     sel = (u16)func_020b4e18(w, 0x1f);
-    func_02009594(&f, 0, 4);
+    MI_CpuFill8(&f, 0, 4);
     f.b24 = 1;
     f.b25 = 1;
     f.mid = 3;
     if (out != 0) {
-        func_02009594(out, 0, n << 3);
+        MI_CpuFill8(out, 0, n << 3);
         tmp = out + (n / 2) * 8;
     }
     half = n / 2;
     r = func_020b7218((s16)func_020b6f68((s16)half, tmp, w, &f), tmp, out, w, sel, &f);
     if (tmp != 0) {
-        func_02009594(tmp, 0, half << 3);
+        MI_CpuFill8(tmp, 0, half << 3);
     }
     return r;
 }

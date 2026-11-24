@@ -14,7 +14,7 @@ typedef struct {
 extern void func_ov011_02134744(void *, void *);
 extern s32 func_ov011_0213471c(void *);
 extern void func_020b27c4(void *, s32);
-extern void func_020b27f8(void *, s32);
+extern void Stub_ReturnZero(void *, s32);
 extern void func_020ca724(void *, s32);
 extern void func_020ca9bc(void *);
 extern void func_020caa18(void *);
@@ -52,7 +52,7 @@ s32 func_ov011_0213ae54(Self *self, s32 *msg) {
         func_ov011_0213471c(self);
         break;
     default:
-        func_020b27f8(self, 0);
+        Stub_ReturnZero(self, 0);
         return;
     }
     return 0;

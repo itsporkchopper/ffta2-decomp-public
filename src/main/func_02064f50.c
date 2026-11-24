@@ -4,7 +4,7 @@ extern s32 func_02049d5c(void);
 extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern BOOL func_02062228(u32, u32);
 extern s32 func_020b5424(u32, u32);
-extern s32 func_02011d18(s32);
+extern s32 abs(s32);
 extern u8 func_020475bc(s32, s32);
 /* best lives in the unused fourth argument register slot (r3 is never read) */
 u8 func_02064f50(u32 a, s32 b, s32 c, s32 best)
@@ -38,7 +38,7 @@ body:
             dy = func_020b5424(arr[i], 0x2f);
             dx = dx - b;
             dy = dy - c;
-            sum = func_02011d18(dx) + func_02011d18(dy);
+            sum = abs(dx) + abs(dy);
             if (sum < best) { xo = dx; best = sum; yo = dy; }
         }
     }

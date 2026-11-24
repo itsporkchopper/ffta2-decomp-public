@@ -15,10 +15,10 @@ extern void func_020075bc(void);
 extern void func_02007a54(T *);
 extern void func_02006cf8(void *, T *);
 extern void func_02006ddc(T *);
-extern void func_02007324(void *);
+extern void OS_WakeupThread(void *);
 extern void func_020075f0(void);
-extern void func_020073dc(void);
-extern void func_02008e98(void);
+extern void OS_RescheduleThread(void);
+extern void OS_Terminate(void);
 
 void func_020071e4(void)
 {
@@ -31,8 +31,8 @@ void func_020071e4(void)
     }
     func_02006ddc(t);
     t->state = 2;
-    func_02007324(&t->f9c);
+    OS_WakeupThread(&t->f9c);
     func_020075f0();
-    func_020073dc();
-    func_02008e98();
+    OS_RescheduleThread();
+    OS_Terminate();
 }

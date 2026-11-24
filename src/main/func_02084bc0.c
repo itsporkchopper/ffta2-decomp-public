@@ -7,7 +7,7 @@ extern u8 data_0211ca6c[];
 extern s32 func_02084844();
 extern s32 func_02084a98();
 extern u32 func_0201d63c(void);
-extern void func_02006be8();
+extern void OS_SPrintf();
 extern u32 func_0201fce4();
 extern s32 func_0201fea0(void);
 extern u32 func_0201f134();
@@ -20,7 +20,7 @@ s32 func_02084bc0(u32 a, s32 b)
     e = (E *)(u32)(func_02084844((u16)(b * 1000)));
     if (func_02084a98(b) != 0) return 0;
     e = &data_0212e4e8[(s32)e];
-    func_02006be8(buf, data_0211ca6c, func_0201d63c());
+    OS_SPrintf(buf, data_0211ca6c, func_0201d63c());
     e->f8 = func_0201fce4(data_0212e4b0.f28, buf, b, 1);
     e->fc = func_0201fea0();
     { s32 m = e->fc; s32 f; f = m < 0 ? 0 : (m = m, 1); if (m < 0) m = -m; e->f10 = func_0201f134(a, m, 1, f); }

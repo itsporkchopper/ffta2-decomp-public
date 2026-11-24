@@ -8,7 +8,7 @@ typedef struct {
     u8 g3 : 1;
     u8 g4 : 4;
 } Obj;
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern Obj *func_020e89a0(void);
 extern s32 func_020d0c50(s32 x);
 extern s32 func_020ef450(void);
@@ -27,7 +27,7 @@ extern void func_ov003_021343bc(s32 a, s32 b, s32 c);
 extern void func_ov003_02138524(void);
 extern void func_ov003_0213b054(void);
 
-#define S data_ov003_0213f0a0
+#define S gWorldMap
 #define OBJ50 (*(s32 *)(*(u8 **)(S + 0x1bc) + 0x50))
 
 void func_ov003_0213b58c(s32 a) {

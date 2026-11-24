@@ -40,7 +40,7 @@ typedef struct P {
 extern Tk *func_0201db30(s32, void *, s32, s32);
 extern void func_0205bc68(void);
 extern u16 func_02049d5c(void);
-extern s32 func_02011d18(s32);
+extern s32 abs(s32);
 extern void *func_020415ec(void *, void *);
 extern void func_0201f188(void *);
 
@@ -61,7 +61,7 @@ void func_0205bedc(S *self)
         v += (0x800 - v) / 32;
         x->f4->f4c = 0x1000;
         s = func_02049d5c();
-        x->f4->f50 = v + s % func_02011d18(0x800 - v);
+        x->f4->f50 = v + s % abs(0x800 - v);
         self->fc(1);
         i++;
     c1:
@@ -70,7 +70,7 @@ void func_0205bedc(S *self)
         v += (0x400 - v) / 32;
         x->f4->f4c = 0x1000;
         s = func_02049d5c();
-        x->f4->f50 = v + s % func_02011d18(0x400 - v);
+        x->f4->f50 = v + s % abs(0x400 - v);
         if (x->fc == 0) {
             self->fc(1);
             goto b2;

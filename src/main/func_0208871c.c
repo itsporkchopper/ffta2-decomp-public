@@ -7,7 +7,7 @@ extern void *func_020bca7c(void);
 extern s32 func_021013e4(void *p);
 extern void func_021013d4(s32 a);
 extern void func_020210b4(s32 a);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020a0e74(s32 a);
 extern void func_020838e4(s32 a);
 extern void func_02088410(s32 a);
@@ -21,7 +21,7 @@ void func_0208871c(void)
         func_021013d4(0xb);
     }
     func_020210b4(1);
-    func_02009594(data_0212ee1e, 0, 0xc);
+    MI_CpuFill8(data_0212ee1e, 0, 0xc);
     func_020a0e74(2);
     func_020838e4(2);
     func_02088410(2);

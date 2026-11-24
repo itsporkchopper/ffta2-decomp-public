@@ -3,7 +3,7 @@
 #pragma opt_propagation off
 typedef struct { u8 pad[0xa]; u16 f0a; u8 pad2[0x2c]; } E;
 typedef struct { u8 pad[0x1a]; u8 cnt : 4; u8 hi : 4; u8 f1b : 4; u8 hi2 : 4; u8 pad2[0x44]; E e[1]; } S;
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void *func_020b58a8(void *);
 extern s32 func_020672ec(void);
 extern void func_0207d8b0(s32, void *, s32, E *, s32, void *, s32, s32);
@@ -16,7 +16,7 @@ s32 func_02081e54(S *s, void *x)
     E *e;
     void *h;
     s32 i;
-    func_02009594(buf, 0, 8);
+    MI_CpuFill8(buf, 0, 8);
     h = func_020b58a8(x);
     i = 0;
     goto cond;

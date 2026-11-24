@@ -17,7 +17,7 @@ typedef struct {
     E e[1];
 } O;
 extern void *func_020415ec(void *a, void *b);
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 #pragma opt_strength_reduction off
 E *func_020d7368(O *o)
 {
@@ -36,6 +36,6 @@ b:
 c:
     if (i < ((volatile O *)o)->h14) goto b;
     q->f150 = func_020415ec(q->f150, best);
-    func_02009594(best, 0, 0x54);
+    MI_CpuFill8(best, 0, 0x54);
     return best;
 }

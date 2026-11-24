@@ -23,8 +23,8 @@ typedef struct {
 
 extern void func_ov013_02137db4(B *b, u32 v, u32 q);
 extern void func_ov013_02137e80(B *b, s32 v);
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 v);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 v);
 
 #pragma opt_propagation off
 void func_ov013_02137b94(M *m)
@@ -54,7 +54,7 @@ void func_ov013_02137b94(M *m)
     case 0x1a:
         s = m->f12;
         one = 1;
-        old = func_02008b2c();
+        old = OS_DisableInterrupts();
         h = b->f8;
         bit = ~(one << s);
         *(u16 *)((u8 *)b + (h << 9)) &= bit;
@@ -62,7 +62,7 @@ void func_ov013_02137b94(M *m)
             j = (h + 1) & 3;
             *(u16 *)((u8 *)b + (j << 9)) &= bit;
         }
-        func_02008b40(old);
+        OS_RestoreInterrupts(old);
         func_ov013_02137e80(b, 0);
         if (b->f18 == 1) {
             func_ov013_02137e80(b, 0);

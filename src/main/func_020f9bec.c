@@ -5,7 +5,7 @@ extern G data_02131bb8;
 typedef struct { u8 b[14]; } B14;
 extern B14 data_02131c3c;
 extern const B14 data_0211e5fc;
-extern void func_020140f0(void *, u32);
+extern void strcat(void *, u32);
 extern u32 func_020421f4(void *, u32);
 void func_020f9bec(u32 a, u32 b)
 {
@@ -15,7 +15,7 @@ void func_020f9bec(u32 a, u32 b)
     d = &data_02131c3c;
     s = &data_0211e5fc;
     *d = *s;
-    func_020140f0(&data_02131c3c, a);
+    strcat(&data_02131c3c, a);
     if (b != 0) {
         data_02131bb8.fc = 0;
     } else {

@@ -18,10 +18,10 @@ extern T data_0211e8d4[];
 extern u8 data_0211e8d0[];
 extern u32 func_0200c820(O *);
 extern BOOL func_0200cb24(T *, u8 *, u32);
-extern void func_02009594(u8 *, u32, u32);
-extern void func_02008e98(void);
+extern void MI_CpuFill8(u8 *, u32, u32);
+extern void OS_Terminate(void);
 extern void func_02000970(u8 *);
-extern void func_02007b7c(u8 *, u32);
+extern void DC_FlushRange(u8 *, u32);
 
 void FS_StartOverlay(O *o)
 {
@@ -37,15 +37,15 @@ void FS_StartOverlay(O *o)
             }
         }
         if (!ok) {
-            func_02009594(o->f4, 0, n);
-            func_02008e98();
+            MI_CpuFill8(o->f4, 0, n);
+            OS_Terminate();
             return;
         }
     }
     if (o->hi & 1) {
         func_02000970(o->f4 + n);
     }
-    func_02007b7c(o->f4, o->f8);
+    DC_FlushRange(o->f4, o->f8);
     p = o->f10;
     e = o->f14;
     for (; p < e; p++) {

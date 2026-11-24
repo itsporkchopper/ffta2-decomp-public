@@ -11,13 +11,13 @@ typedef struct B {
     u32 f[18];
 } B;
 
-extern void func_0200c148(B *);
+extern void FS_InitFile(B *);
 extern S func_0200c878(F *);
 extern BOOL func_0200c3b8(B *, S);
 extern u32 func_02041c98(F *);
 extern void func_0200c83c(F *);
 extern s32 func_0200c56c(B *, u32, u32);
-extern void func_0200c470(B *);
+extern void FS_CloseFile(B *);
 
 BOOL func_02041cb4(F *f)
 {
@@ -27,7 +27,7 @@ BOOL func_02041cb4(F *f)
     s32 chunk;
     u32 p;
 
-    func_0200c148(&b);
+    FS_InitFile(&b);
     s = func_0200c878(f);
     if (!func_0200c3b8(&b, s)) {
         return 0;
@@ -44,7 +44,7 @@ BOOL func_02041cb4(F *f)
             n = 0;
         }
         if (chunk != func_0200c56c(&b, p, chunk)) {
-            func_0200c470(&b);
+            FS_CloseFile(&b);
             return 0;
         }
         if (n > 0) {
@@ -53,6 +53,6 @@ BOOL func_02041cb4(F *f)
         }
         break;
     }
-    func_0200c470(&b);
+    FS_CloseFile(&b);
     return 1;
 }

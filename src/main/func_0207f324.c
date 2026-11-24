@@ -39,7 +39,7 @@ typedef struct { u8 b0; u8 p[3]; u8 *buf; s32 ecnt; u32 f0; void *fnA; Q *qa; vo
 
 extern u32 func_020cb190(u32 a);
 extern void func_020d6c9c(u32 a);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_0207c0b4(W *w);
 extern void func_0207d2a4(Q *q, W *w);
 extern void func_02041584(u32 a);
@@ -126,7 +126,7 @@ static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
     }
 
 #define EBLOCK(ee) \
-    func_02009594(&(ee), 0, 0x30); \
+    MI_CpuFill8(&(ee), 0, 0x30); \
     (ee).buf = buf124; \
     (ee).b0 = sp5c; \
     (ee).ecnt = cnt; \
@@ -187,9 +187,9 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     lq.f18 = a->f0;
     rec68 = (R68 *)func_020cb190(w->f20 & 0xffff);
     func_020d6c9c(0x1000);
-    func_02009594(&lq, 0, 0x2c);
-    func_02009594(&ly, 0, 0x228);
-    func_02009594(&lt, 0, 0x10);
+    MI_CpuFill8(&lq, 0, 0x2c);
+    MI_CpuFill8(&ly, 0, 0x228);
+    MI_CpuFill8(&lt, 0, 0x10);
     ((u32 *)&ly)[2] = *(u32 *)((u8 *)ctx + 0xc90c);
     ly.f224 = 0;
     ly.f220 = &lq;

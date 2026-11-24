@@ -11,7 +11,7 @@ extern void func_0203f1f0(u8 *o, u32 v);
 extern void func_0203f438(u8 *o, u32 v);
 extern void func_0203f330(u8 *o, u32 v);
 extern BOOL func_02040040(u8 *o);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *func_0203dc74(u8 *a, u32 b, u32 c, u32 d, u32 e);
 extern void func_0203e0e0(u8 *a, u8 *o);
 extern void func_0203f4bc(u8 *a, u8 *o1, u8 *o2);
@@ -38,7 +38,7 @@ BOOL func_ov004_0213314c(u8 *a, Ctx *c, Cmd *cmd) {
     n = func_02041624(c->list94, cmd->a);
     if (n == 0) {
         n = func_ov004_02133094(a, c);
-        func_02009594(n, 0, 0x14);
+        MI_CpuFill8(n, 0, 0x14);
         n->used = n->used + 1;
         c->list94 = func_020415d8(c->list94, n);
         n->id = cmd->a;

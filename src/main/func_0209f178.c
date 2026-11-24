@@ -8,7 +8,7 @@ typedef struct S {
 extern s32 func_0209c8e8(u8 *cmd, void *fn);
 extern void func_0209d284(void);
 extern u8 *func_0201f134(s32 a, s32 b, s32 c, s32 d);
-extern void func_02009650(u8 *cmd, u8 *p, s32 v);
+extern void MI_CpuCopy8(u8 *cmd, u8 *p, s32 v);
 extern void func_020919dc(u8 *a, u8 *b);
 extern void func_020a06e4(s32 a, s32 b);
 extern void func_02091a18(s16 *a, s16 *b);
@@ -42,7 +42,7 @@ s32 func_0209f178(S *self, u8 *cmd) {
         s32 m = r;
         fl = r < 0 ? 0 : (m = r, 1);
         self->f14 = func_0201f134(2, m >= 0 ? m : -m, 2, fl);
-        func_02009650(cmd, self->f14, m);
+        MI_CpuCopy8(cmd, self->f14, m);
         self->f10 = 0;
         self->flag = 1;
         func_020919dc(&b[1], &b[0]);

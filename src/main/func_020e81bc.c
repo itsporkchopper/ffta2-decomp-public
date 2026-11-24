@@ -13,13 +13,13 @@ typedef struct O {
 
 extern Gl *data_021289dc;
 extern const s16 data_02114774[];
-extern void func_02004b68(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void G2x_SetBlendAlpha_(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern s32 func_0208f048(void);
 extern s32 func_020f97d8(void);
 extern s32 func_020f97e8(void);
 extern void func_0208fac0(s16 *a, s16 *b);
-extern s32 func_02002b60(s32 a, s32 b);
-extern void func_02000c90(s32 *m, u32 a, u32 b);
+extern s32 FX_Div(s32 a, s32 b);
+extern void MTX_Scale22_(s32 *m, u32 a, u32 b);
 extern void func_02000c9c(void *a, void *b, void *c);
 extern void func_02083834(V4 v, s16 a, s16 b, s16 c, s16 d);
 
@@ -42,7 +42,7 @@ void func_020e81bc(O *o)
     s32 idx;
 
     if (o->f0 == 0 || (k = o->k)->f150 == 0) return;
-    func_02004b68(0x4000050, 8, 1, o->f20c, o->f210);
+    G2x_SetBlendAlpha_(0x4000050, 8, 1, o->f20c, o->f210);
     a = o->f1f8 * 100;
     b = -o->f1fc * 100;
     r7 = -(s16)(a / 4096);
@@ -72,10 +72,10 @@ void func_020e81bc(O *o)
     idx = ((u16)o->f0f8) >> 4;
     sn = data_02114774[idx * 2];
     cs = data_02114774[idx * 2 + 1];
-    v.a = func_02002b60(cs, o->f100);
-    v.b = func_02002b60(sn, o->f100);
-    v.c = func_02002b60(-sn, o->f104);
-    v.d = func_02002b60(cs, o->f104);
+    v.a = FX_Div(cs, o->f100);
+    v.b = FX_Div(sn, o->f100);
+    v.c = FX_Div(-sn, o->f104);
+    v.d = FX_Div(cs, o->f104);
     {
         Gl *g = data_021289dc;
         s32 e5;
@@ -83,14 +83,14 @@ void func_020e81bc(O *o)
             e5 = g->b5;
             if (e5 != 1 && g->b6 != 1) goto end;
             if (e5 == 1 && g->b6 == 1) {
-                func_02000c90(m, -0x1000, -0x1000);
+                MTX_Scale22_(m, -0x1000, -0x1000);
                 r7 = -0x80 - r7;
                 r8 = -0x40 - r8;
             } else if (e5 == 1) {
-                func_02000c90(m, -0x1000, 0x1000);
+                MTX_Scale22_(m, -0x1000, 0x1000);
                 r7 = -0x80 - r7;
             } else if (g->b6 == 1) {
-                func_02000c90(m, 0x1000, -0x1000);
+                MTX_Scale22_(m, 0x1000, -0x1000);
                 r8 = -0x40 - r8;
             }
             func_02000c9c(&v, m, &v);

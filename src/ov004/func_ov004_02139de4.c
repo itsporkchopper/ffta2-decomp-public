@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern s8 data_021318a6;
 extern s32 data_02131cc8;
 extern s32 data_02131ccc;
@@ -26,9 +26,9 @@ void func_ov004_02139de4(void *a)
 
     func_020d0c50(0x16);
     r = func_020e89b4();
-    x = *(s8 *)(data_ov004_0213e0c8.p + 0x973);
+    x = *(s8 *)(gAuction.p + 0x973);
     data_02131cc8 = x;
-    data_02131ccc = *(s8 *)(data_ov004_0213e0c8.p + 0x972) + 1;
+    data_02131ccc = *(s8 *)(gAuction.p + 0x972) + 1;
     q = func_020e89a0();
     if (func_020e8a70(r)) {
         h = *(u16 *)(q + data_021318a6 * 2 + 0x2c);

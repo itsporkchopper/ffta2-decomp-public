@@ -1,12 +1,12 @@
 #include "types.h"
 typedef struct { u32 f0; u8 *f4; u32 f8, fc, f10; u8 *f14; s32 f18; u32 f1c, f20; } O;
-extern void func_02009594(u32 a, u32 b, u32 c);
+extern void MI_CpuFill8(u32 a, u32 b, u32 c);
 extern void func_0208610c(u8 *a);
 void func_02101f00(O *o, s32 a)
 {
     if (o->f18 != -1) {
         if (a != 0) {
-            func_02009594(0x5000400, 0, 0x200);
+            MI_CpuFill8(0x5000400, 0, 0x200);
         }
         o->f18 = -1;
     }

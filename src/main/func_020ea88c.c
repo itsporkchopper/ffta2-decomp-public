@@ -7,7 +7,7 @@ typedef struct {
 } T;
 
 extern u32 func_020ea7fc(u32 n);
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void func_0201dcb8(u32 p);
 extern void func_020a18a4(s32 a, void *b);
 
@@ -32,6 +32,6 @@ body:
     i = (u16)(i + 1);
 cond:
     if (i < n) goto body;
-    func_02009594(t, 0, func_020ea7fc(n));
+    MI_CpuFill8(t, 0, func_020ea7fc(n));
     t->f4 = n;
 }

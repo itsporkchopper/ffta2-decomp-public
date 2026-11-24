@@ -7,7 +7,7 @@ extern Ent data_02130c80[];
 extern s32 func_020a5778(u32 *, u8 *, s32, u32);
 extern void func_020a57e0(u8 *, u32 *, s32, s32);
 extern void func_02085d84(u8 *);
-extern void func_02009650(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern s32 func_020835a4(u32, u32, void *, u32);
 extern s32 func_020836e8(u32, u32);
 #pragma opt_strength_reduction off
@@ -43,14 +43,14 @@ body:
             goto c2;
         b2:
             j = k * 4;
-            func_02009650(blk + (j + 3) * 0x20, buf + k * 0x80, 0x20);
-            func_02009650(blk + (j + 2) * 0x20, buf + (j + 1) * 0x20, 0x20);
-            func_02009650(blk + (j + 1) * 0x20, buf + (j + 2) * 0x20, 0x20);
-            func_02009650(blk + k * 0x80, buf + (j + 3) * 0x20, 0x20);
+            MI_CpuCopy8(blk + (j + 3) * 0x20, buf + k * 0x80, 0x20);
+            MI_CpuCopy8(blk + (j + 2) * 0x20, buf + (j + 1) * 0x20, 0x20);
+            MI_CpuCopy8(blk + (j + 1) * 0x20, buf + (j + 2) * 0x20, 0x20);
+            MI_CpuCopy8(blk + k * 0x80, buf + (j + 3) * 0x20, 0x20);
             k++;
         c2:
             if (k < 5) goto b2;
-            func_02009650(buf, blk, 0x280);
+            MI_CpuCopy8(buf, blk, 0x280);
             func_020835a4(0x16, e->f1c, blk, 0x280);
             func_020835a4(0x1f, (i + 2) << 5, tgt, 0x20);
             e->f0 = 4;

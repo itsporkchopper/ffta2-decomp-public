@@ -16,7 +16,7 @@ typedef struct {
 typedef struct { u8 pad[0x20]; u32 pad2 : 11; u32 fl : 1; } H;
 typedef struct N { struct N *next; struct N *prev; s32 f8; u32 pad2; u32 f10; u32 f14; u8 f18, f19, f1a, f1b; } N;
 typedef struct { N rows[6]; N *list; } Sf;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern H *func_020cb068(u32);
 extern u32 func_020b5424(u32, u32);
 extern u32 func_0205d774(u32, u32);
@@ -46,7 +46,7 @@ void func_02082f30(u32 self, Sf *out_, u32 r7_, u8 *r6_, s32 n, u16 h)
     u32 fl;
     u8 *q;
 
-    func_02009594(out, 0, 0xac);
+    MI_CpuFill8(out, 0, 0xac);
     if (func_020cb068(h)->fl == 0) return;
     v8 = (u8)func_020b5424(r7, 0x2e);
     v4 = (u8)func_020b5424(r7, 0x2f);
@@ -58,7 +58,7 @@ body:
     if (func_020635d0(r4, 0x14) == 0) goto next;
     r10 = (r6 + i * 2)[1];
     r9 = r6[i * 2];
-    func_02009594(&l, 0, 0x1c);
+    MI_CpuFill8(&l, 0, 0x1c);
     l.f0 = self;
     l.on = 1;
     l.b1 = 0;
@@ -74,7 +74,7 @@ body:
     l.f11 = v4;
     l.f14 = 0x1000;
     l.f0e = h;
-    func_02009594(buf, 0, 0xb0);
+    MI_CpuFill8(buf, 0, 0xb0);
     r = func_02070acc(buf, &l);
     if (r == 0) goto next;
     fl = func_020709b0(buf, r);

@@ -29,7 +29,7 @@ typedef struct {
 extern G data_02128068;
 extern s8 data_0211beec[];
 extern s8 data_0211bf3d[];
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_020304b8(u32);
 extern void func_020304c8(void);
 extern void func_02026ea0(u32);
@@ -71,7 +71,7 @@ u32 func_02024750(u32 h, s32 idx, u8 c, void *src, u32 len, u32 x)
         return 0;
     }
     n->w8[8] = c;
-    func_02009650(src, n->w8 + 0x10, len);
+    MI_CpuCopy8(src, n->w8 + 0x10, len);
     n->w8[0x1ef] = len;
     row = data_0211beec + (n->h14 - 0x176) * 9;
     a = row[n->w8[0x1f0]];

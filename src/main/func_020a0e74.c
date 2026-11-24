@@ -16,7 +16,7 @@ extern const u32 data_0211a934[4];
 extern const u32 data_0211a944[4];
 extern const u32 data_0211a954[4];
 extern void func_020a0c84(u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020a16c8(u32);
 extern void *func_02042798(u32);
 extern void func_020a2398(void);
@@ -31,7 +31,7 @@ void func_020a0e74(u32 mode) {
     u32 i;
     R *r;
     func_020a0c84(mode);
-    func_02009594(data_0212f12c, 0, 0x12c);
+    MI_CpuFill8(data_0212f12c, 0, 0x12c);
     i = 0;
     goto c0;
 b0:
@@ -55,7 +55,7 @@ c0:
     case 2:
     case 3:
         data_0212f048[0] = func_02042798(0x14);
-        func_02009594(data_0212f048[0], 0, 0x14);
+        MI_CpuFill8(data_0212f048[0], 0, 0x14);
         func_020a2398();
         data_0212f048[0]->a = 0x2e000;
         data_0212f048[0]->b = 0x12000;
@@ -64,7 +64,7 @@ c0:
         r->fc = data_0212f048[0]->b;
         func_02085864(r, (u8 *)data_0212f048[0] + 8);
         data_0212f048[1] = func_02042798(0x14);
-        func_02009594(data_0212f048[1], 0, 0x14);
+        MI_CpuFill8(data_0212f048[1], 0, 0x14);
         func_020a25c8();
         data_0212f048[1]->a = 0;
         data_0212f048[1]->b = 0x800;
@@ -79,7 +79,7 @@ c0:
             i = 0;
             goto c1;
 b1:
-            func_02009594(&data_0212f0dc[i], 0, 0x14);
+            MI_CpuFill8(&data_0212f0dc[i], 0, 0x14);
             func_020a20fc(i);
             data_0212f0dc[i].a = z.v[i];
             ((E *)&data_0212f0dc[0].b)[i].a = a.v[i];
@@ -89,7 +89,7 @@ b1:
             func_02085864(r, &data_0212f0dc[i].c);
             if (i != 0) {
                 u32 n = func_020a2120(i, 0x20);
-                func_02009594(data_0212f25c, 0, 0x20);
+                MI_CpuFill8(data_0212f25c, 0, 0x20);
                 func_020a21fc(i, data_0212f25c, n, 0x20, 0);
             }
             i++;
@@ -136,7 +136,7 @@ c2:
             i = 0;
             goto c3;
 b3:
-            func_02009594(&data_0212f0dc[i], 0, 0x14);
+            MI_CpuFill8(&data_0212f0dc[i], 0, 0x14);
             func_020a20fc(i);
             data_0212f0dc[i].a = z.v[i];
             ((E *)&data_0212f0dc[0].b)[i].a = a.v[i];
@@ -146,7 +146,7 @@ b3:
             func_02085864(r, &data_0212f0dc[i].c);
             if (i != 0) {
                 u32 n = func_020a2120(i, 0x20);
-                func_02009594(data_0212f25c, 0, 0x20);
+                MI_CpuFill8(data_0212f25c, 0, 0x20);
                 func_020a21fc(i, data_0212f25c, n, 0x20, 0);
             }
             i++;
@@ -172,7 +172,7 @@ c3:
             i = 0;
             goto c4;
 b4:
-            func_02009594(&data_0212f0dc[i], 0, 0x14);
+            MI_CpuFill8(&data_0212f0dc[i], 0, 0x14);
             func_020a20fc(i);
             data_0212f0dc[i].a = z.v[i];
             ((E *)&data_0212f0dc[0].b)[i].a = a.v[i];

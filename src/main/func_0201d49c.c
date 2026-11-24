@@ -24,23 +24,23 @@ typedef struct S {
 } S;
 
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32 a);
-extern u32 *func_0201a864(void *a, u32 *b);
-extern void func_0201a804(void *a, u32 *b);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32 a);
+extern u32 *NNS_FndGetNextListObject(void *a, u32 *b);
+extern void NNS_FndRemoveListObject(void *a, u32 *b);
 extern void func_0201d50c(u32 *a);
 
 void func_0201d49c(void *a, u32 b)
 {
-    u32 r4 = func_02008b2c();
+    u32 r4 = OS_DisableInterrupts();
     u32 *r5;
     u32 *r6;
-    for (r5 = func_0201a864(a, 0); r5 != 0; r5 = r6) {
-        r6 = func_0201a864(a, r5);
+    for (r5 = NNS_FndGetNextListObject(a, 0); r5 != 0; r5 = r6) {
+        r6 = NNS_FndGetNextListObject(a, r5);
         if (r5[2] == b) {
-            func_0201a804(a, r5);
+            NNS_FndRemoveListObject(a, r5);
             func_0201d50c(r5);
         }
     }
-    func_02008b40(r4);
+    OS_RestoreInterrupts(r4);
 }

@@ -28,7 +28,7 @@ extern u8 *data_0212eea8;
 extern void *func_0208dde0(OO *, void *);
 extern u8 *func_0208b158(void *, u32, u32);
 extern void func_0208de6c(void *, void *, OO *, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u8 func_02090250(s32, s32);
 extern void func_02092154(s16 *, s16 *, s16 *, s32, s32, s32);
 extern C12 *func_0208b124(void *, u32, u32);
@@ -74,7 +74,7 @@ xbody:
     if (np == 0) goto xnext;
     if (((N *)np)->lo == 0) goto xnext;
     func_0208de6c(l_a, l_r, &o, ((N *)np)->lo);
-    func_02009594(&s, 0, 0x30);
+    MI_CpuFill8(&s, 0, 0x30);
     s.f8 = 0x7fff;
     s.fa = 0x1f;
     ret = func_02090250(x, y);

@@ -31,7 +31,7 @@ extern u32 func_0201eae8(void);
 extern u32 func_0201eac8(void);
 extern u32 func_020ca450(void);
 extern void func_020b472c(void *, u32, u32, u32, u32);
-extern s32 func_020b27f8(void *, u32);
+extern s32 Stub_ReturnZero(void *, u32);
 extern s32 func_ov005_02133614(void);
 
 s32 func_ov005_0213387c(Obj *o, s32 *msg)
@@ -137,7 +137,7 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
         }
         goto L_ret;
     L_def:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
 L_ret:
     return 0;

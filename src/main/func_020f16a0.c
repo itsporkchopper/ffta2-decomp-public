@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_020efb70(void *o, u32 i);
 extern u32 func_020b4e18(void *o, u32 i);
 extern void func_020f15c4(u32 id);
@@ -19,7 +19,7 @@ u32 func_020f16a0(u8 *o, u32 idx, s32 flag)
     if (idx >= 5) return 0;
     id = *(u16 *)(o + idx * 2 + 0x44);
     if (id < 1 || id > 0x19b) return 0;
-    func_02009650(o + 0x44, buf, 10);
+    MI_CpuCopy8(o + 0x44, buf, 10);
     r = func_020efb70(o, idx);
     a = 0;
     b = 0;

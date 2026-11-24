@@ -24,7 +24,7 @@ typedef struct { u8 cnt; u8 pad[3]; u32 arr[0x100]; u32 arr2[0x40]; } Z;
 extern u8 *data_ov005_02138dc0;
 
 extern u8 *func_020e89a0(void);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020850f8(u32, void *, void *);
 extern void *func_02055ab0(void *, void *);
 extern s32 func_ov005_02133f18(void);
@@ -43,7 +43,7 @@ void *func_ov005_0213402c(u32 a)
     g = data_ov005_02138dc0;
     z = (Z *)(g + 0x484);
     func_020e89a0();
-    func_02009594(&s, 0, 0x4c);
+    MI_CpuFill8(&s, 0, 0x4c);
     s.f24 = 0;
     s.f0 = 0;
     s.f4 = 1;
@@ -57,7 +57,7 @@ void *func_ov005_0213402c(u32 a)
     s.f20 = 0xb;
     s.b38 = 0x48;
     s.f48 |= 8;
-    func_02009594(z, 0, 0x510);
+    MI_CpuFill8(z, 0, 0x510);
     func_020850f8(0x3e84, &z->arr[s.b1a], (u8 *)z->arr + 0x400);
     s.b1a++;
     func_020850f8(0x3e85, &z->arr[s.b1a], (u8 *)z->arr + 0x400);

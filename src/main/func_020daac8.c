@@ -25,7 +25,7 @@ typedef struct { s32 id[3]; } Ids;
 typedef struct { s32 f0; s32 f4; void *f8; } Cfg;
 
 extern const Ids data_0211afdc;
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020b2800(s32, Cfg *);
 extern void func_020e5d1c(O *, Cmd *, s32);
 extern void func_020b278c(O *, s32, s32, s32, s32);
@@ -108,7 +108,7 @@ c4:
 
     cfg.f0 = 0x12;
     if (fl[0] != 0) {
-        func_02009594(&o->a1, 0, 0x34);
+        MI_CpuFill8(&o->a1, 0, 0x34);
         cfg.f4 = 0;
         cfg.f8 = &o->a1;
         h = func_020b2800(o->f7c, &cfg);
@@ -117,7 +117,7 @@ c4:
         o->e[0].f10 = &o->a1;
     }
     if (fl[1] != 0) {
-        func_02009594(&o->a2, 0, 0x54);
+        MI_CpuFill8(&o->a2, 0, 0x54);
         cfg.f4 = 1;
         cfg.f8 = &o->a2;
         h = func_020b2800(o->f7c, &cfg);
@@ -126,7 +126,7 @@ c4:
         o->e[1].f10 = &o->a2;
     }
     if (fl[2] != 0) {
-        func_02009594(&o->a3, 0, 0x34);
+        MI_CpuFill8(&o->a3, 0, 0x34);
         cfg.f4 = 2;
         cfg.f8 = &o->a3;
         h = func_020b2800(o->f7c, &cfg);

@@ -7,7 +7,7 @@ extern struct { Slot s[9]; s32 f1b0; s32 f1b4; s32 f1b8; s32 f1bc; s32 f1c0; s32
 extern struct { u32 w; u8 pad[0x2c]; } data_02130540[];
 extern s16 data_0211d2be[];
 extern u32 func_020b4e18(u32, s32);
-extern s32 func_02002c84(s32, s32);
+extern s32 FX_DivS32(s32, s32);
 extern void func_020a9190(void);
 extern void func_020a6b64(s32);
 extern void func_020adc24(void);
@@ -33,7 +33,7 @@ body:
         }
         p->f4 = data_0211d2be[i];
         p->fa = -0x32;
-        p->fc = func_02002c84(-0x100, 0x19);
+        p->fc = FX_DivS32(-0x100, 0x19);
     }
     i++;
 cond:

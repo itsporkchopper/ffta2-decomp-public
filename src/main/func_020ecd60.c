@@ -2,7 +2,7 @@
 
 typedef struct { u8 b0, b1; u16 h2; s16 a, b, c; } E;
 typedef struct { u16 f0; u16 n; u32 pad; E e[1]; } S;
-extern void func_02009650(void *dst, void *src, u32 n);
+extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -24,7 +24,7 @@ b2:
     {
         E *e = &s->e[i];
         if (e->b1 != 0) { i++; goto c2; }
-        if (s->n - i != 0) func_02009650(e + 1, e, (s->n - i) * 10);
+        if (s->n - i != 0) MI_CpuCopy8(e + 1, e, (s->n - i) * 10);
         s->n--;
     }
 c2:

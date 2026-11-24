@@ -50,7 +50,7 @@ extern S6c *data_02128f3c;
 
 extern void func_0202e8c8(O *, u32);
 extern void *func_02030338(u32, u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_0202e9a8(O *, s32);
 
 /* Allocate o->f14 list nodes of SZ bytes, zero them and link them into a
@@ -59,7 +59,7 @@ extern u32 func_0202e9a8(O *, s32);
     u8 *base; \
     base = func_02030338(o->f14 * (SZ), 0); \
     if (base == 0) goto fail; \
-    func_02009594(base, 0, o->f14 * (SZ)); \
+    MI_CpuFill8(base, 0, o->f14 * (SZ)); \
     o->ffc = (E *)base; \
     o->ff8 = 0; \
     o->f100 = 0; \
@@ -93,7 +93,7 @@ c##K: \
     u8 *base; \
     base = func_02030338(o->f14 * (SZ), 0); \
     if (base == 0) goto fail; \
-    func_02009594(base, 0, o->f14 * (SZ)); \
+    MI_CpuFill8(base, 0, o->f14 * (SZ)); \
     o->ffc = (E *)base; \
     o->ff8 = 0; \
     o->f100 = 0; \

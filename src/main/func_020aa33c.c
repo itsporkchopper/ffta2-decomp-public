@@ -21,8 +21,8 @@ extern T510 data_02130510;
    0x02130174-0x021301bc and .data 0x0211d2ac-0x0211d2e8; other functions of
    the unit reach them through data_02130174 and data_0211d2ac. */
 extern void func_02101ea8(void *, s32);
-extern void func_02007b7c(u32, u32);
-extern void func_0200542c(u32, u32, u32);
+extern void DC_FlushRange(u32, u32);
+extern void GXS_LoadOBJPltt(u32, u32, u32);
 extern void func_0208610c(void *a);
 extern struct { u32 pad[4]; u32 f10; u32 f14; u32 f18; } data_02130dec;
 extern char data_02130dc8[];
@@ -33,8 +33,8 @@ void func_020aa2b8(void)
         func_02101ea8(data_02130dc8, 0);
     }
     data_02130dec.f18 = 0;
-    func_02007b7c(data_02130dec.f14, data_02130dec.f10);
-    func_0200542c(data_02130dec.f14, data_02130dec.f18, data_02130dec.f10);
+    DC_FlushRange(data_02130dec.f14, data_02130dec.f10);
+    GXS_LoadOBJPltt(data_02130dec.f14, data_02130dec.f18, data_02130dec.f10);
     if (data_02130510.f6d6 != 0) return;
     func_0208610c((void *)data_02130dec.f14);
     data_02130dec.f14 = 0;
@@ -80,9 +80,9 @@ extern void func_020a6ce8(s32 a, s32 b);
 extern s32 func_02084af8(s32 a, s32 b, s32 c);
 extern s32 func_02084a98(s32 a);
 extern void func_02084d38(s32 a);
-extern void func_020040c8(s32 a);
-extern void func_020040e8(s32 a);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void GX_SetBankForLCDC(s32 a);
+extern void GX_SetBankForSubBG(s32 a);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020a934c(void);
 extern s32 func_020aa05c(void);
 extern void func_020aa068(void);
@@ -196,9 +196,9 @@ void func_020aa33c(void)
             r4 = v2c;
             v2c = r4 + 1;
             if (r4 == 1) {
-                func_020040c8(4);
-                func_02009594((void *)0x6840000, 0, 0x20000);
-                func_020040e8(4);
+                GX_SetBankForLCDC(4);
+                MI_CpuFill8((void *)0x6840000, 0, 0x20000);
+                GX_SetBankForSubBG(4);
                 func_020a934c();
                 return;
             }

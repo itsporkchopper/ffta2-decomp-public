@@ -10,7 +10,7 @@ typedef struct {
 extern u32 data_02128014[];
 extern u8 data_0211bedc[];
 extern u8 data_0211bf59[];
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_0202443c(Req *);
 extern void func_020d6cac(u32);
 
@@ -21,7 +21,7 @@ void func_02024e08(void)
     if (data_02128014[2] == 0) {
         return;
     }
-    func_02009594(&q, 0, 0x30);
+    MI_CpuFill8(&q, 0, 0x30);
     q.w0c = data_02128014[2];
     data_0211bedc[0x7d] = 0x1f;
     q.w2c = (u32)data_0211bf59;

@@ -18,7 +18,7 @@ typedef struct {
 
 extern const char data_0211dba4[];
 extern s32 func_0208f8b8(void);
-extern void func_02006be8(u8 *, const char *, u32);
+extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *func_020a40c0(void *, u8 *, s32);
 extern s32 func_020a3f2c(void *);
 extern void func_0201f188(void *);
@@ -32,7 +32,7 @@ u32 func_020d4a44(S *s)
 
     if (s->fl.f0) {
         if (func_0208f8b8() != 0) {
-            func_02006be8(buf, data_0211dba4, s->f38);
+            OS_SPrintf(buf, data_0211dba4, s->f38);
             s->p70 = func_020a40c0(s->p6c, buf, 4);
             s->fl.f0 = 0;
             s->fl.f1 = 1;

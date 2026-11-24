@@ -14,11 +14,11 @@ typedef struct {
     } e[16];
 } Ent;
 
-extern u8 data_ov004_0213e0c8[];
+extern u8 gAuction[];
 
 void func_ov004_0213cd34(int idx)
 {
-    Ent *p = (Ent *)(*(u8 **)(data_ov004_0213e0c8 + 8) + 0x114 + idx * 0x118);
+    Ent *p = (Ent *)(*(u8 **)(gAuction + 8) + 0x114 + idx * 0x118);
     int i;
     p->b12 = 0;
     i = 0;

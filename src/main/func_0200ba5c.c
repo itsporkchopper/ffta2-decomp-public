@@ -3,10 +3,10 @@ typedef struct P P;
 typedef struct O O;
 struct O { u8 pad0[4]; O *next; P *p; u32 flags; u8 pad10[8]; u8 q[0x30]; };
 struct P { u8 pad0[0x14]; u8 q14[8]; u32 f1c; u8 pad20[4]; O *head; u8 pad28[0x2c]; s32 (*fn)(O *, u32); u32 mask; };
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_02007324(void *);
-extern void func_0200c148(O *);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_WakeupThread(void *);
+extern void FS_InitFile(O *);
 extern void func_0200ae3c(O *, s32);
 static inline BOOL f1(P *p, u32 m) { switch (((volatile P *)p)->f1c & m) { default: return 1; case 0: return 0; } }
 static inline BOOL f2(O *o, u32 m) { switch (((volatile O *)o)->flags & m) { default: return 1; case 0: return 0; } }
@@ -14,7 +14,7 @@ O *func_0200ba5c(P *p) {
     u32 irq;
     O *o;
     O *n;
-    irq = func_02008b2c();
+    irq = OS_DisableInterrupts();
     if (f1(p, 0x20)) {
         p->f1c &= ~0x20;
         o = p->head;
@@ -33,31 +33,31 @@ O *func_0200ba5c(P *p) {
     if (!f1(p, 0x40) && !f1(p, 8) && (n = p->head) != 0) {
         BOOL c = !f1(p, 0x10);
         if (c) p->f1c |= 0x10;
-        func_02008b40(irq);
+        OS_RestoreInterrupts(irq);
         if (c && (p->mask & 0x200)) p->fn(n, 9);
-        irq = func_02008b2c();
+        irq = OS_DisableInterrupts();
         n->flags |= 0x40;
         if (f2(n, 4)) {
-            func_02007324(n->q);
-            func_02008b40(irq);
+            OS_WakeupThread(n->q);
+            OS_RestoreInterrupts(irq);
             return 0;
         }
-        func_02008b40(irq);
+        OS_RestoreInterrupts(irq);
         return n;
     }
     if (f1(p, 0x10)) {
         p->f1c &= ~0x10;
         if (p->mask & 0x400) {
             O l;
-            func_0200c148(&l);
+            FS_InitFile(&l);
             l.p = p;
             p->fn(&l, 10);
         }
     }
     if (f1(p, 0x40)) {
         p->f1c = (p->f1c & ~0x40) | 8;
-        func_02007324(p->q14);
+        OS_WakeupThread(p->q14);
     }
-    func_02008b40(irq);
+    OS_RestoreInterrupts(irq);
     return 0;
 }

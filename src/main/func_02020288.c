@@ -42,11 +42,11 @@ extern s32 data_0212779c;
 extern s32 data_021277d8;
 extern s32 data_02127798;
 
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0200c57c(void *p, u32 a, u32 b);
 extern void func_020201c0(void);
 extern void func_020201e8(void);
-extern void func_020093e0(void *dst, void *src, u32 n);
+extern void MIi_CpuCopy16(void *dst, void *src, u32 n);
 extern void func_020094b4(void *dst, void *src, u32 n);
 
 void func_02020288(s32 a)
@@ -74,8 +74,8 @@ void func_02020288(s32 a)
         r5 = (u16 *)(data_02127790 + 0x1c80);
     }
     if (data_021277e6 != 0) {
-        func_02009594(r4, 0, 0x800);
-        func_02009594(r5, 0, 0x800);
+        MI_CpuFill8(r4, 0, 0x800);
+        MI_CpuFill8(r5, 0, 0x800);
         if (data_021277e6 > 1) {
             data_021277e6--;
         }
@@ -114,8 +114,8 @@ void func_02020288(s32 a)
         }
         if (data_02127794 > 0) {
             k = data_02127794 * 2;
-            func_020093e0(r9 + data_0212779c, r5, k);
-            func_020093e0(r8 + data_0212779c, r4, k);
+            MIi_CpuCopy16(r9 + data_0212779c, r5, k);
+            MIi_CpuCopy16(r8 + data_0212779c, r4, k);
             i += data_02127794;
         }
         break;
@@ -181,8 +181,8 @@ void func_02020288(s32 a)
             k = 0x400 - j;
         }
         t = k * 2;
-        func_020093e0(r9 + j, r5 + i, t);
-        func_020093e0(r8 + j, r4 + i, t);
+        MIi_CpuCopy16(r9 + j, r5 + i, t);
+        MIi_CpuCopy16(r8 + j, r4 + i, t);
         i += k;
         u = j + k;
         k = u & 0x3ff;
@@ -197,8 +197,8 @@ void func_02020288(s32 a)
         j = k * 2;
         t = data_0212778c + 0x400;
         data_0212778c = t;
-        func_020093e0(r9, r5 + i, j);
-        func_020093e0(r8, r4 + i, j);
+        MIi_CpuCopy16(r9, r5 + i, j);
+        MIi_CpuCopy16(r8, r4 + i, j);
         data_0212779c = k & 0x3ff;
         data_02127794 = 0x400 - k;
         return;

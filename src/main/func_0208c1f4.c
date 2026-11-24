@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s16 a, b, c, d; u32 f8; u32 fc; u16 h10; u16 h12; } M;
 extern void func_0201ebc8(void *, s32, s32, s32, s32);
-extern s32 func_02002b70(s32);
+extern s32 FX_Sqrt(s32);
 void func_0208c1f4(M *m, s16 a, s16 b, s16 c, s16 d, u16 n, s32 mode)
 {
     s32 dy = (d - b) * 2;
@@ -12,7 +12,7 @@ void func_0208c1f4(M *m, s16 a, s16 b, s16 c, s16 d, u16 n, s32 mode)
     m->c = c;
     m->d = d;
     m->h12 = 0;
-    r = func_02002b70((dx * dx + dy * dy) << 12);
+    r = FX_Sqrt((dx * dx + dy * dy) << 12);
     m->h10 = (u16)(n - 1 + r / 4096) / n;
     if (m->h10 == 0) m->h10 = 1;
     m->f8 = 1;

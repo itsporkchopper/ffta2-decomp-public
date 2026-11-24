@@ -4,7 +4,7 @@ extern u8 *func_020bca94(void);
 extern u32 func_020b5278(void *r, s32 id);
 extern u32 func_020b4e18(void *w, s32 id);
 extern u32 func_020b5980(void *w, s32 id);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0208a780(void *buf, void *base, s32 sz, s32 n, void *cmp);
 extern s32 func_020b5454(void *a, void *b);
 
@@ -43,7 +43,7 @@ u32 func_020b546c(s32 id)
 
     p = func_020bca94();
     n = 0;
-    func_02009594(list, 0, 0x48);
+    MI_CpuFill8(list, 0, 0x48);
     i = 0;
     goto cond;
 body:

@@ -17,7 +17,7 @@ extern void func_020b25c8(void *);
 extern void func_020b0c04(void *, u32);
 extern void func_020b0dd4(void *, u32, void *, u32);
 extern void func_020b0b7c(void *, u32);
-extern s32 func_020b27f8(void *, u32);
+extern s32 Stub_ReturnZero(void *, u32);
 
 s32 func_ov005_021341ac(Obj *o, s32 *msg)
 {
@@ -47,7 +47,7 @@ s32 func_ov005_021341ac(Obj *o, s32 *msg)
         func_020b0dd4(w, 0, data_ov005_02138dc0 + 0x400, 0x80);
         func_020b0b7c(w, *(u32 *)(data_ov005_02138dc0 + 0x480));
     } else {
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

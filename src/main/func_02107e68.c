@@ -60,7 +60,7 @@ extern void func_020b3790(void *w, void *fn);
 extern void func_020b4c24(void *w, void *a, s32 b, s32 c);
 extern u32 func_020b3968(void *w);
 extern void *func_02030214(u32 n, s32 z);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void *func_020a5278(void *a, s32 b, s32 c);
 extern void func_020b0c04(void *a, void *b);
 extern void func_020b2574(void *o, Pt *p);
@@ -76,7 +76,7 @@ extern void func_020b472c(void *w, s32 a, s32 b, s32 c, s32 d);
 extern void func_0211213c(u32 a);
 extern void func_02030454(void *p);
 extern void func_020a2d04(void *p);
-extern s32 func_020b27f8(void *o, s32 a);
+extern s32 Stub_ReturnZero(void *o, s32 a);
 extern void func_02107ae4(void);
 
 s32 func_02107e68(O *o, s32 *m)
@@ -126,7 +126,7 @@ s32 func_02107e68(O *o, s32 *m)
         goto lc1;
         lb1:
         o->f1d4[i] = func_02030214(0x80, 0);
-        func_02009594(o->f1d4[i], 0, 0x80);
+        MI_CpuFill8(o->f1d4[i], 0, 0x80);
         i++;
         lc1:
         if (i < o->b8d) goto lb1;
@@ -217,7 +217,7 @@ s32 func_02107e68(O *o, s32 *m)
         o->b84 |= 4;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

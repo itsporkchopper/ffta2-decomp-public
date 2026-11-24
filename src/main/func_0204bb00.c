@@ -13,7 +13,7 @@ extern s32 func_020a5178(void);
 extern s32 func_020a1768(s32 a, s32 b);
 extern void func_020a1670(u8 *a, s32 b, s32 c, s32 d);
 extern void func_020a169c(u8 *a, s32 b, s32 c, s32 d);
-extern void func_02009650(s32 a, u8 *b, s32 c);
+extern void MI_CpuCopy8(s32 a, u8 *b, s32 c);
 extern s32 func_020836e8(s32 a, s32 b);
 
 s32 func_0204bb00(u32 a, s32 i)
@@ -41,7 +41,7 @@ s32 func_0204bb00(u32 a, s32 i)
         data_021299ac[i] = func_02086094(3, 0x20);
         {
             s32 base = func_020a5268();
-            func_02009650(base + ((data_02129998.f10 << 5) & ~1), data_021299ac[i], 0x20);
+            MI_CpuCopy8(base + ((data_02129998.f10 << 5) & ~1), data_021299ac[i], 0x20);
         }
         if (a == 0x27b) {
             *(u16 *)(data_021299ac[i] + 4) = 0x318c;

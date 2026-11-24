@@ -49,7 +49,7 @@ typedef struct {
     u8 pade[2];
 } Buf;
 
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_021117b8(void *);
 extern s32 func_020e115c(void);
 extern void func_ov011_0213dcd8(Big *, s32, void *, s32, s32);
@@ -67,7 +67,7 @@ void func_ov011_0213c404(Self *self, Msg *msg) {
     }
     it = self->p218 + idx;
     five = 1;
-    func_02009594(&buf, 0, 0x10);
+    MI_CpuFill8(&buf, 0, 0x10);
     buf.h8 = it->b8;
     buf.ha = it->b9;
     buf.hc = it->ba;

@@ -3,7 +3,7 @@
 extern void func_020e086c(s32 a);
 extern void func_020e0834(void);
 extern u16 *func_020cb068(s32 a);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020e06e4(s32 a, void *b);
 extern u32 *func_020a0c74(void);
 extern void func_020e08a0(u32 a);
@@ -21,7 +21,7 @@ void func_020c0154(s32 unused, s32 n, s32 flag)
     if (n > 0x335) return;
     p = func_020cb068(n);
     if (flag != 0) {
-        func_02009594(buf, 0, 12);
+        MI_CpuFill8(buf, 0, 12);
         func_020e06e4(0, buf);
         func_020e086c(1);
     }

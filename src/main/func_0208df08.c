@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern u8 data_0211cbd8[];
 extern u16 *func_020a370c(u8 *);
 extern u16 *func_020a38e8(u16 *, s32);
@@ -18,7 +18,7 @@ s32 func_0208df08(O *o, I *in)
 {
     s32 b, a;
     u16 *r;
-    func_02009594(o, 0, 0x30);
+    MI_CpuFill8(o, 0, 0x30);
     o->f8 = 0x7fff;
     o->fa = 0x1f;
     if (in->f4 & 0x40) {

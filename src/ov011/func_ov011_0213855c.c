@@ -10,7 +10,7 @@ typedef struct {
 
 extern u8 *func_ov011_021345dc(Self *);
 extern void func_02112360(void);
-extern void func_02009650(void *, void *, s32);
+extern void MI_CpuCopy8(void *, void *, s32);
 extern u16 func_02111624(void);
 extern void func_0211173c(void *);
 
@@ -25,7 +25,7 @@ void func_ov011_0213855c(Self *self) {
         return;
     }
     func_02112360();
-    func_02009650(o + 0x44, buf, 10);
+    MI_CpuCopy8(o + 0x44, buf, 10);
     i = 0;
     goto cond;
 body:

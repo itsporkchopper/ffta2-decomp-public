@@ -146,7 +146,7 @@ extern void func_021114bc(s32);
 extern s32 func_02111664(void *);
 extern s32 func_02112928(u32, u32, u32);
 extern void func_ov011_0213471c(Obj *);
-extern s32 func_020b27f8(Obj *, u32);
+extern s32 Stub_ReturnZero(Obj *, u32);
 
 #pragma opt_propagation off
 s32 func_ov011_02139d68(Obj *o, Msg *m)
@@ -445,7 +445,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         func_ov011_0213471c(o);
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

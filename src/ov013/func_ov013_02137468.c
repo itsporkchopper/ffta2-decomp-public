@@ -4,7 +4,7 @@ typedef struct { u8 p0[4]; u8 *f4; } S;
 
 extern S *func_ov013_021361bc(void);
 extern s32 func_ov013_02136230(s32 a, s32 b, s32 c);
-extern void func_02007b44(void *p, u32 n);
+extern void DC_InvalidateRange(void *p, u32 n);
 extern void func_ov013_02136030(s32 a, s32 b);
 extern s32 func_ov013_021360a0(s32 a, s32 b);
 
@@ -18,7 +18,7 @@ s32 func_ov013_02137468(s32 a)
     if (r != 0) {
         return r;
     }
-    func_02007b44(s->f4 + 0xc, 4);
+    DC_InvalidateRange(s->f4 + 0xc, 4);
     if (*(u32 *)(s->f4 + 0xc) == 0) {
         return 3;
     }

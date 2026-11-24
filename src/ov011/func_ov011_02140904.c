@@ -22,7 +22,7 @@ typedef struct {
     u8 b609;
 } Self;
 
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_ov011_02142af8(P *);
 extern void func_020a0798(s32);
 extern void func_020a06e4(s32, s32);
@@ -38,7 +38,7 @@ void func_ov011_02140904(Self *self) {
     u8 col;
     u32 w;
     r6 = 0;
-    func_02009594(buf, 0, 0x60);
+    MI_CpuFill8(buf, 0, 0x60);
     r4 = 0;
     goto c1;
 b1:
@@ -65,7 +65,7 @@ b1:
     r4++;
 c1:
     if (r4 < 24) goto b1;
-    func_02009594(&self->arr[0], 0, 0x64);
+    MI_CpuFill8(&self->arr[0], 0, 0x64);
     r5 = 0;
     r4 = r5;
     goto c3;

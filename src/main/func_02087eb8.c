@@ -13,7 +13,7 @@ typedef struct {
 } G;
 
 extern G data_0212eb3c;
-extern void func_02001ec0(void *m);
+extern void MTX_Identity44_(void *m);
 extern s32 func_ov000_01ffcf68(void);
 extern s32 func_0203c118(void);
 extern void func_ov000_01ffc76c(P *p, void *m, s16 *v, s32 c, s32 a, s32 b, s32 d, s32 e, s32 f);
@@ -41,7 +41,7 @@ void func_02087eb8(s32 arg)
         p.b = 0x1f;
     }
     p.c = 0;
-    func_02001ec0(m);
+    MTX_Identity44_(m);
     c = 0;
     v[0] = 0;
     v[1] = 0;

@@ -55,7 +55,7 @@ extern s32 func_ov007_02136058(u8);
 extern void func_ov007_0213dda4(s32);
 extern void func_0210cc84(s32);
 extern void func_ov007_021360b4(s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_021050fc(S *);
 extern s32 func_ov007_0213d91c(u8, u16, void *, s32);
 extern s32 func_ov007_02141ca0(void *, s32);
@@ -122,7 +122,7 @@ s32 func_02105460(S *s, u32 st)
         if (s->f9c != 0) {
             func_ov007_0213dedc(s->f9c);
         }
-        func_02009594(&b9, 0, 4);
+        MI_CpuFill8(&b9, 0, 4);
         if (func_021050fc(s) != 0) {
             b9.b0 = 1;
         }
@@ -160,7 +160,7 @@ s32 func_02105460(S *s, u32 st)
         s->fa0 = func_ov007_02141ca0(0, data_02132400.f8->f468);
         break;
     case 13:
-        func_02009594(&b13, 0, 4);
+        MI_CpuFill8(&b13, 0, 4);
         b13.b0 = 1;
         func_ov007_0213d79c(1);
         s->fa0 = func_ov007_02141ca0(&b13, data_02132400.f8->f468);

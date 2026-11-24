@@ -27,7 +27,7 @@ typedef struct {
     s16 D[0x20];
 } T;
 extern void func_ov000_01fff130(V4 *, void *, u32);
-extern void func_ov000_01ffe94c(void *, void *);
+extern void Vec3_AddTo(void *, void *);
 extern void func_ov000_01ffd224(u32);
 extern void func_ov000_01ffd29c(void *, void *);
 extern s32 func_ov000_01ffed38(void *, u32);
@@ -44,7 +44,7 @@ void func_020f0338(T *a)
     func_ov000_01fff130(&t, g + 0x50, a->f28);
     d = &a->v;
     *d = t;
-    func_ov000_01ffe94c(d, a->f40);
+    Vec3_AddTo(d, a->f40);
     if (a->f8 != 0) {
         func_ov000_01ffd224(a->f8);
         func_ov000_01ffd29c(d, d);

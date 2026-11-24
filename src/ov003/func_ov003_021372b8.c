@@ -31,12 +31,12 @@ typedef struct G {
     s32 f8380, f8384;
 } G;
 
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern void func_020d0f0c(s32, s32);
 extern void func_020d0f1c(s32, s32);
-extern void func_0200157c(void *);
-extern void func_020015a4(void *, void *, s32, s32, s32);
-extern void func_02001668(void *, void *, s32, s32, s32);
+extern void MTX_Identity43_(void *);
+extern void MTX_TransApply43(void *, void *, s32, s32, s32);
+extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
 extern s32 func_0204d720(s32);
 extern void func_0204c9c8(void *, s32, s32, s32);
 
@@ -58,22 +58,22 @@ void func_ov003_021372b8(void)
     s32 n2;
     s32 id;
 
-    g = data_ov003_0213f0a0;
+    g = gWorldMap;
     if (g == 0) return;
     if (g->f2d8 != g->f2dc) {
         g->f2dc = g->f2d8;
-        func_020d0f0c(data_ov003_0213f0a0->f1c0->f10, data_ov003_0213f0a0->f2d8);
+        func_020d0f0c(gWorldMap->f1c0->f10, gWorldMap->f2d8);
     }
     i = 0;
     goto cond;
 body:
-    s = (Slot *)((u8 *)data_ov003_0213f0a0 + 0x2e0 + i * 0x58);
+    s = (Slot *)((u8 *)gWorldMap + 0x2e0 + i * 0x58);
     if (s->h0 == 0) goto next;
     func_020d0f1c(s->f10, s->f50);
-    func_0200157c((u8 *)s + 0x14);
+    MTX_Identity43_((u8 *)s + 0x14);
     switch (s->h2) {
     case 0: {
-        h0 = data_ov003_0213f0a0;
+        h0 = gWorldMap;
         sx = s->f4;
         y = s->f8;
         gx = h0->f128;
@@ -89,7 +89,7 @@ body:
         break;
     }
     case 1: {
-        G *h = data_ov003_0213f0a0;
+        G *h = gWorldMap;
         n1 = -h->f118;
         n2 = -h->f11c;
         sx = s->f4 - n1 - h->f130;
@@ -103,13 +103,13 @@ body:
         y = s->f8;
         break;
     }
-    func_020015a4((u8 *)s + 0x14, (u8 *)s + 0x14, x / 100, -(y + s->fc) / 100, -s->f48);
-    func_02001668((u8 *)s + 0x14, (u8 *)s + 0x14, s->f54 * s->f44, s->f44, 0x1000);
+    MTX_TransApply43((u8 *)s + 0x14, (u8 *)s + 0x14, x / 100, -(y + s->fc) / 100, -s->f48);
+    MTX_ScaleApply43((u8 *)s + 0x14, (u8 *)s + 0x14, s->f54 * s->f44, s->f44, 0x1000);
 next:
     i++;
 cond:
     if (i < 0x20) goto body;
-    g = data_ov003_0213f0a0;
+    g = gWorldMap;
     id = g->h837c;
     if (id == -1) return;
     ox = g->fec;
@@ -123,5 +123,5 @@ cond:
             x = 0xfb - (w >> 1);
         }
     }
-    func_0204c9c8(&data_ov003_0213f0a0->h837c, 1, (s16)x, (s16)y);
+    func_0204c9c8(&gWorldMap->h837c, 1, (s16)x, (s16)y);
 }

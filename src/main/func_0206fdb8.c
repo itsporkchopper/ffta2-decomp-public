@@ -17,7 +17,7 @@ extern void func_0206d8f4(s32 a);
 extern void func_020c2aac(s32 a, M *m, u32 f);
 extern s32 func_020c2fc0(void);
 extern void func_020c2e84(void);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020c00ec(void *p);
 extern void func_020c0064(void *p);
 extern u32 func_0206fd30(E *e, L *d, M *m);
@@ -52,7 +52,7 @@ u32 func_0206fdb8(u8 *a, s32 b, u32 c, L *d, E *e)
         q = *(Q **)(a + 0xc92c);
         if (q != 0) {
             L l;
-            func_02009594(&l, 0, 0x10);
+            MI_CpuFill8(&l, 0, 0x10);
             switch (q->f10) {
             case 0:
                 l.f0 = 0x10000004;

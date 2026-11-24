@@ -2,7 +2,7 @@
 typedef struct { s16 x, y; u16 w, h; } R;
 typedef struct { u32 f0; u32 f4; R d; R s; u16 f18; u8 f1a; u8 f1b; u8 f1c; u8 pad[3]; } B;
 typedef struct { u8 pad[7]; u8 f7; u8 pad2[4]; u16 fc; } O;
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern R *func_020a38e8(O *o, u32 i);
 extern void func_020a42d0(O *o, B *b, u32 c, u32 d);
 #pragma opt_loop_invariants off
@@ -19,7 +19,7 @@ void func_020a49d4(O *o, s32 x, s32 y, s32 a3, u32 unused, u32 a4)
     if (o == 0) return;
     if ((o->fc & 4) == 0) return;
     n = o->f7;
-    func_02009594(&b, 0, 0x20);
+    MI_CpuFill8(&b, 0, 0x20);
     b.f4 = a3;
     b.f1c = 0x1f;
     b.f18 = 0x7fff;

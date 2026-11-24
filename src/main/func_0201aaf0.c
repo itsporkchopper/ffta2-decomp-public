@@ -40,7 +40,7 @@ extern void func_0201a9cc(Range *r, void *blk);
 extern void *func_0201a9f8(L2 *l, void *blk);
 extern Blk *func_0201aa50(Range *r, u16 magic);
 extern void *func_0201aa20(L2 *l, void *n, void *after);
-extern void func_02009414(u32 a, u32 b, u32 c);
+extern void MIi_CpuClear32(u32 a, u32 b, u32 c);
 
 u32 func_0201aaf0(Heap *h, void *blk, u32 addr, u32 size, u16 flag)
 {
@@ -72,7 +72,7 @@ u32 func_0201aaf0(Heap *h, void *blk, u32 addr, u32 size, u16 flag)
     }
     gap = hi.start - lo.end;
     if ((u8)*(u32 *)((u8 *)h - 4) & 1) {
-        func_02009414(0, lo.end, gap);
+        MIi_CpuClear32(0, lo.end, gap);
     }
     mid.start = r5;
     mid.end = hi.start;

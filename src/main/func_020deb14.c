@@ -44,7 +44,7 @@ extern void func_020b0b7c(void *p, s32 v);
 extern void func_020b2574(Obj *o, const void *t);
 extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b27c4(Obj *o, s32 a);
-extern s32 func_020b27f8(Obj *o, s32 a);
+extern s32 Stub_ReturnZero(Obj *o, s32 a);
 extern void func_020de61c(Obj *o);
 extern void func_020dedb8(Obj *o, void *buf);
 extern void func_020ca704(void *p);
@@ -135,7 +135,7 @@ s32 func_020deb14(Obj *self, Msg *msg)
         self->f88_18 = 0;
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 func_0209235c(s16 a, s16 b);
-extern s32 func_02011d18(s32 a);
+extern s32 abs(s32 a);
 extern u32 func_0201eb88(s32 a);
 
 #pragma opt_propagation off
@@ -58,8 +58,8 @@ void func_02047b70(s32 kind, s32 dir, s32 x, s32 y, s8 *dx, s8 *dy)
     }
     d2 = c - a;
     if ((d1 < 0 && d2 < 0) || (d1 > 0 && d2 > 0) || d1 == d2) {
-        s32 p = func_02011d18(d1);
-        s32 q = func_02011d18(d2);
+        s32 p = abs(d1);
+        s32 q = abs(d2);
         if (p < q) {
             return;
         }

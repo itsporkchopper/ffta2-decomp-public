@@ -28,7 +28,7 @@ typedef struct {
 } Self;
 
 extern s32 func_ov011_02140778(s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0208a780(void *, void *, s32, s32, s32);
 extern void func_ov011_02142af8(P *);
 extern void func_020a06e4(s32, s32);
@@ -44,7 +44,7 @@ void func_ov011_02140788(Self *self, s32 idx) {
     s32 ip;
     r5 = 0;
     r7 = self->p4;
-    func_02009594(buf, 0, 0x60);
+    MI_CpuFill8(buf, 0, 0x60);
     r8 = 0;
     goto c1;
 b1:
@@ -57,7 +57,7 @@ b1:
 c1:
     if (r8 < self->cnt) goto b1;
     func_0208a780(s1, buf, 4, r5, func_ov011_02140778(idx));
-    func_02009594(&self->arr[0], 0, 0x64);
+    MI_CpuFill8(&self->arr[0], 0, 0x64);
     r9 = 0;
     r8 = r9;
     goto c2;

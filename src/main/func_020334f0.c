@@ -78,7 +78,7 @@ typedef struct {
 extern s32 func_02030e0c(O *, S *);
 extern void func_020337e8(O *);
 extern s32 func_ov000_01ffe35c(s32);
-extern s32 func_02002cc0(u32, u32);
+extern s32 FX_ModS32(u32, u32);
 extern s32 func_02026eb0(void);
 
 u32 func_020334f0(O *o, S *s)
@@ -131,10 +131,10 @@ c1:
         }
     } else if (p->d) {
         if (p->b131 == 0) {
-            o->b258 = func_02002cc0(s->w18, p->w134->w20);
+            o->b258 = FX_ModS32(s->w18, p->w134->w20);
         } else {
             l = p->w138;
-            n = func_02002cc0(s->w18, l->cnt);
+            n = FX_ModS32(s->w18, l->cnt);
             i = 0;
             goto c2;
 b2:

@@ -9,7 +9,7 @@ typedef struct E {
     u32 ptr[6];
 } E;
 
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_ov007_02133708(u8 *r, u32 id, u32 *ptrs, u32 cnt);
 extern u8 *func_020cbac8(void);
 extern u8 *func_020cbab8(void);
@@ -31,13 +31,13 @@ void func_ov007_021341d4(u8 *a, s32 idx)
         return;
     }
     r = a + 0xec + off;
-    func_02009594(r, 0, 0x54);
+    MI_CpuFill8(r, 0, 0x54);
     if (e->n != 0) {
         func_ov007_02133708(r, e->id, e->ptr, 6);
         e->f5 = r[0xb];
     }
     a += 0x140;
-    func_02009594(a + off, 0, 6);
+    MI_CpuFill8(a + off, 0, 6);
     if (e->n == 0) {
         return;
     }

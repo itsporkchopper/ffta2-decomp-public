@@ -8,9 +8,9 @@ typedef struct O {
     u8 f18[4];
 } O;
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_020072d4(void *);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_SleepThread(void *);
 extern BOOL func_0200bd04(O *);
 
 static inline BOOL has(u32 v, u32 m)
@@ -27,22 +27,22 @@ BOOL func_0200c4ac(O *o)
 {
     u32 s;
     u32 r5 = 0;
-    s = func_02008b2c();
+    s = OS_DisableInterrupts();
 
     if (has(o->fc, 1)) {
         r5 = (((volatile O *)o)->fc & 0x44) == 0;
         if (r5) {
             o->fc |= 4;
             do {
-                func_020072d4(o->f18);
+                OS_SleepThread(o->f18);
             } while (!(o->fc & 0x40));
         } else {
             do {
-                func_020072d4(o->f18);
+                OS_SleepThread(o->f18);
             } while (has(o->fc, 1));
         }
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     if (r5) {
         return func_0200bd04(o);
     }

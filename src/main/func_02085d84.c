@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 
-extern void func_02009650(u8 *, u8 *, u32);
+extern void MI_CpuCopy8(u8 *, u8 *, u32);
 
 void func_02085d84(u8 *p)
 {
@@ -24,5 +24,5 @@ icond:
     i++;
 ocond:
     if (i < 8) goto obody;
-    func_02009650(buf, p, 0x20);
+    MI_CpuCopy8(buf, p, 0x20);
 }

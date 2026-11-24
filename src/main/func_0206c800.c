@@ -12,7 +12,7 @@ typedef struct {
     u32 d;
     u8 pad3[0x1c - 0x14];
 } T;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern G *func_020672ec(void);
 extern u8 func_020b5424(s32, s32);
 extern u32 func_0207b874(void);
@@ -22,7 +22,7 @@ extern u8 *func_0207b980(u32);
 void func_0206c800(s32 a, s32 b, s32 c, u8 d)
 {
     T t;
-    func_02009594(&t, 0, 0x1c);
+    MI_CpuFill8(&t, 0, 0x1c);
     t.f0 = 0;
     t.a = func_020b5424(a, 0x2e);
     t.b = func_020b5424(a, 0x2f);

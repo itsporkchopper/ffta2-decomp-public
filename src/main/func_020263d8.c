@@ -12,7 +12,7 @@ typedef struct {
 extern E data_02128030[4];
 extern s32 func_02027de8(u32);
 extern void func_02027e44(u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 
 u32 func_020263d8(u32 a)
 {
@@ -32,7 +32,7 @@ body:
         if (r != 0) {
             func_02027e44(e->w0);
         }
-        func_02009594(e, 0, 8);
+        MI_CpuFill8(e, 0, 8);
         return 1;
     }
     i++;

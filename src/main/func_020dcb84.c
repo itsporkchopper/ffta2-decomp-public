@@ -33,7 +33,7 @@ extern G1 data_02131644;
 extern const u8 data_0211e080[];
 
 extern void func_020e52fc(void *o);
-extern void func_02009650(void *src, void *dst, s32 n);
+extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void *func_020e501c(void *a, s32 b, void *c);
 extern void func_020e50b8(void *p);
 extern s32 func_02091b04(void);
@@ -45,14 +45,14 @@ extern s32 func_02020ae4(void);
 extern void func_02020b14(void);
 extern void func_020e55f8(void *o);
 extern void func_020bc9d0(void);
-extern u32 func_020b27f8(void *o, s32 v);
+extern u32 Stub_ReturnZero(void *o, s32 v);
 
 u32 func_020dcb84(O *o, Msg *m)
 {
     switch (m->f0) {
     case 1:
         func_020e52fc(o);
-        func_02009650(m->f4, &o->fb4, 8);
+        MI_CpuCopy8(m->f4, &o->fb4, 8);
         o->t.b0 = 1;
         o->t.b1 = 0xff;
         o->t.f4 = data_0211e080;
@@ -100,7 +100,7 @@ u32 func_020dcb84(O *o, Msg *m)
         data_02131644.f30 = 0;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

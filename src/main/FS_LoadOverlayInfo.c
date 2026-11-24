@@ -22,9 +22,9 @@ typedef struct G {
 extern G data_02120964;
 extern G data_0212096c;
 extern u8 data_02120974[];
-extern void func_02009650(u8 *, F *, u32);
-extern void func_0200c148(B *);
-extern void func_0200c470(B *);
+extern void MI_CpuCopy8(u8 *, F *, u32);
+extern void FS_InitFile(B *);
+extern void FS_CloseFile(B *);
 extern S func_0200c878(F *);
 extern BOOL func_0200c3b8(B *, S);
 extern BOOL func_0200c8a0(F *, u32, u32, u8 *, u32, u32, u32, u32);
@@ -48,16 +48,16 @@ BOOL FS_LoadOverlayInfo(F *f, u32 flag, u32 n)
         if (off >= g->f4) {
             return 0;
         }
-        func_02009650(base + off, f, 0x20);
+        MI_CpuCopy8(base + off, f, 0x20);
         f->f20 = flag;
-        func_0200c148(&b);
+        FS_InitFile(&b);
         s = func_0200c878(f);
         if (!func_0200c3b8(&b, s)) {
             return 0;
         }
         f->f24 = b.f24;
         f->f28 = b.f28 - b.f24;
-        func_0200c470(&b);
+        FS_CloseFile(&b);
         return 1;
     } else {
         u32 *p = (u32 *)0x027ffe50;

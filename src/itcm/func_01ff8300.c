@@ -12,12 +12,12 @@ typedef struct {
 } Hdr;
 
 extern void func_01ff83a8(u32, void *, u32);
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 extern void func_02007ae4(void);
 extern void func_02007ad8(void);
 extern void func_02007bac(void);
-extern void func_02007ba0(void);
+extern void DC_WaitWriteBufferEmpty(void);
 
 void func_01ff8300(void) {
     u32 off = *(u32 *)0x27ffc2c;
@@ -34,12 +34,12 @@ void func_01ff8300(void) {
     a7src = h->arm7Src;
     a7ram = h->arm7Ram;
     a7size = h->arm7Size;
-    old = func_02008b2c();
+    old = OS_DisableInterrupts();
     func_02007ae4();
     func_02007ad8();
-    func_02008b40(old);
+    OS_RestoreInterrupts(old);
     func_02007bac();
-    func_02007ba0();
+    DC_WaitWriteBufferEmpty();
     a9src += off;
     if (a9src < 0x8000) {
         u32 d = 0x8000 - a9src;

@@ -2,10 +2,10 @@
 
 typedef struct { s32 x, y, z; } V;
 
-extern void func_02002d30(V *a, V *b, V *r);
-extern s32 func_02002e24(V *v);
-extern s32 func_02002b60(s32 a, s32 b);
-extern void func_020030c8(s32 k, V *a, V *b, V *r);
+extern void VEC_Subtract(V *a, V *b, V *r);
+extern s32 VEC_Mag(V *v);
+extern s32 FX_Div(s32 a, s32 b);
+extern void VEC_MultAdd(s32 k, V *a, V *b, V *r);
 extern u8 *func_020672ec(void);
 extern s32 func_0205d570(void *a, s32 x, s32 z);
 extern s32 func_02063414(s32 a, s32 b);
@@ -16,7 +16,7 @@ extern s32 func_02065fb4(s32 w);
 extern u32 func_020b4e18(s32 w, s32 id);
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern s16 func_0209235c(s32 a, s32 b);
-extern s32 func_02003124(V *a, V *b);
+extern s32 VEC_Distance(V *a, V *b);
 extern void func_0204269c(s32 *o, s32 *a, s32 *b);
 extern s32 func_020b5980(s32 w, s32 id);
 
@@ -51,12 +51,12 @@ s32 func_020ecf58(s32 a, s32 b, V *c, V *d, V *e, s32 *f, s32 *g, s32 h)
     s32 i;
     s32 dist;
 
-    func_02002d30(d, c, &V1);
-    n = func_02002b60(func_02002e24(&V1), 0x4000);
+    VEC_Subtract(d, c, &V1);
+    n = FX_Div(VEC_Mag(&V1), 0x4000);
     if (n == 0) {
         step = 0x1000;
     } else {
-        step = func_02002b60(0x1000, n);
+        step = FX_Div(0x1000, n);
         if (step == 0) step = 1;
     }
     k18 = 0xff;
@@ -66,7 +66,7 @@ s32 func_020ecf58(s32 a, s32 b, V *c, V *d, V *e, s32 *f, s32 *g, s32 h)
     t = 0;
 loop:
     if (t > 0x1000) t = 0x1000;
-    func_020030c8(t, &V1, c, &P);
+    VEC_MultAdd(t, &V1, c, &P);
     x = ((P.x >> 12) / 32) & 0xff;
     z = ((P.z >> 12) / 32) & 0xff;
     if (k18 == x && k14 == z) goto after;
@@ -121,7 +121,7 @@ after:
         if (w != 0 && bound > P.y) {
             T = P;
             T.y = 0;
-            if (func_02003124(&T, &R) >= lim) goto next;
+            if (VEC_Distance(&T, &R) >= lim) goto next;
             *f = w;
             if (fl20(w)) *f = 0;
             if (h != 0) {
@@ -135,7 +135,7 @@ after:
         if (bound + 0x10000 <= P.y) goto next;
         T = P;
         T.y = 0;
-        if (func_02003124(&T, &R) < lim + 0x4000) *g = 1;
+        if (VEC_Distance(&T, &R) < lim + 0x4000) *g = 1;
         goto next;
     }
     func_02092234(&sb[2], &sb[1], &sb[0], buf[0], buf[1]);

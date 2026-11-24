@@ -19,7 +19,7 @@ typedef struct {
 
 extern G *data_021289d8;
 extern void func_02036d10(N *);
-extern void func_02009650(void *, void *, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_02030214(u32, u32);
 extern u32 func_0201f1bc(u32);
 extern s32 func_02036df0(N *);
@@ -36,10 +36,10 @@ u8 *func_02036f48(N *n, s8 *p0) {
     n->a0 = t;
     if ((t & 0xff) == 0xff) goto end;
     n->a2 = p[1];
-    func_02009650(p + 3, &n->a4, 2);
-    func_02009650(p + 5, &n->a6, 2);
-    func_02009650(p + 7, &n->a8, 2);
-    func_02009650(p + 9, &n->aa, 2);
+    MI_CpuCopy8(p + 3, &n->a4, 2);
+    MI_CpuCopy8(p + 5, &n->a6, 2);
+    MI_CpuCopy8(p + 7, &n->a8, 2);
+    MI_CpuCopy8(p + 9, &n->aa, 2);
     p += 0xf;
     if (data_021289d8->bit != 0) n->fl = 1;
     else n->fl = 0;
@@ -55,7 +55,7 @@ u8 *func_02036f48(N *n, s8 *p0) {
             p += sz;
         } else {
             n->b4 = func_02030214(sz, 2);
-            func_02009650(p, (void *)n->b4, sz);
+            MI_CpuCopy8(p, (void *)n->b4, sz);
             p += sz;
         }
     }
@@ -77,7 +77,7 @@ u8 *func_02036f48(N *n, s8 *p0) {
     } else {
         if (sz > func_0201f1bc(5)) n->b0 = func_02030214(sz, 0);
         else n->b0 = func_02030214(sz, 2);
-        func_02009650(p, (void *)n->b0, sz);
+        MI_CpuCopy8(p, (void *)n->b0, sz);
         p += sz;
     }
     switch (n->a0) {

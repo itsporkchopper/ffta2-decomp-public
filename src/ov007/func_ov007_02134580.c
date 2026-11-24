@@ -60,8 +60,8 @@ typedef struct F { s32 b0 : 1; s32 b1 : 1; s32 pad : 30; } F;
 extern u8 data_ov007_021421c8[];
 extern u32 data_02131b88;
 
-extern void func_02009594(void *p, u32 v, u32 n);
-extern void func_02009650(void *src, void *dst, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_ov007_0213e2a4(u32 a);
 extern u32 func_ov007_0213d91c(u32 a, u32 b, void *c, u32 d);
 extern u32 func_ov007_02133f74(S *a, s32 i);
@@ -105,7 +105,7 @@ u32 func_ov007_02134580(S *a, u32 state)
         arr[3] = data_ov007_021421c8[0xb7];
         arr[4] = data_ov007_021421c8[0xb8];
         arr[5] = data_ov007_021421c8[0xb9];
-        func_02009594(&fl, 0, 4);
+        MI_CpuFill8(&fl, 0, 4);
         fl.b1 = 1;
         r4 = func_ov007_0213e2a4(a->id);
         a->f2c4 = func_ov007_0213d91c(arr[r4], a->id, &fl, 0);
@@ -132,8 +132,8 @@ u32 func_ov007_02134580(S *a, u32 state)
         break;
     case 6:
         r4 = 0;
-        func_02009594(&q, 0, 0x34);
-        func_02009594(&q, 0, 0x24);
+        MI_CpuFill8(&q, 0, 0x34);
+        MI_CpuFill8(&q, 0, 0x24);
         q.w1c = 1;
         q.b3 = 1;
         q.wc = 0;
@@ -189,7 +189,7 @@ u32 func_ov007_02134580(S *a, u32 state)
         k = func_ov007_02135614();
         e = func_ov007_02133f48(a);
         if (a->b7 == 0) {
-            func_02009650(e, a->fac, 0x20);
+            MI_CpuCopy8(e, a->fac, 0x20);
         }
         a->f2c0 = func_ov007_02133f08(e[2], a->idx, a->count, k);
         a->b4 = 1;

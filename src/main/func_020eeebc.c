@@ -4,7 +4,7 @@ typedef struct M { struct M *next; u32 f4; u32 f8; u32 fc; u8 f10, f11; u16 f12;
 typedef struct { u8 p[0x6ac]; N *f6ac; M *f6b0; M *f6b4; } G;
 extern M *func_020eee24(G *);
 extern M *func_020415a0(M *, M *);
-extern s32 func_02011d18(s32);
+extern s32 abs(s32);
 #pragma opt_propagation off
 typedef struct { u16 a, b; } Pt;
 void func_020eeebc(G *g, u16 *b, u32 c, u32 d, u8 s1, u8 s2)
@@ -33,7 +33,7 @@ void func_020eeebc(G *g, u16 *b, u32 c, u32 d, u8 s1, u8 s2)
 b1:
     if (p->f30 == s2) {
         if (p->f18 - p->f14 <= 0) v = 0;
-        else v = func_02011d18((s32)(p->f18 / (p->f18 - p->f14)) >> 2);
+        else v = abs((s32)(p->f18 / (p->f18 - p->f14)) >> 2);
         if (v > e->f14) e->f14 = v;
     }
     p = p->next;

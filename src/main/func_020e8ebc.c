@@ -33,7 +33,7 @@ typedef struct C {
 } C;
 extern E *func_020e8ce8(u32 a, u32 i);
 extern u8 *func_020e8cb4(u32 a, u32 i);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 u8 *func_020e8ebc(u8 *o, u32 a, u32 b, u16 c, u32 dd, u32 *outd)
 {
     u32 d = dd;
@@ -70,7 +70,7 @@ eb:
     }
     m <<= 1;
     cell = (C *)o;
-    func_02009594(o, 0, 0x3c);
+    MI_CpuFill8(o, 0, 0x3c);
     cell->w4 = c;
     if (m == 0) {
         o += 0x3c;

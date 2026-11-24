@@ -4,10 +4,10 @@
 #pragma opt_loop_invariants off
 extern s32 func_020635d0(u32 id, u32 k);
 extern s32 func_020755dc(u32 a, u32 id);
-extern s32 func_02011d18(s32 a);
+extern s32 abs(s32 a);
 extern s32 func_020758a4(u32 a, u32 b);
 extern s16 func_02070478(void *p, u32 a, u32 b, const void *c, u32 d, u32 e, u32 f, u32 g, u32 h);
-extern void func_02009650(void *d, void *s, u32 n);
+extern void MI_CpuCopy8(void *d, void *s, u32 n);
 extern u32 func_020709b0(void *a, s32 n);
 typedef struct { u8 pad[0x20]; u32 b0 : 2; u32 b2 : 1; } CB;
 extern CB *func_020cb068(u32 a);
@@ -110,15 +110,15 @@ body:
             case 2: out->a[k].b0d = 1; break;
             }
             k = ((IX *)&out->h8)->idx;
-            out->a[k].v = func_02011d18(out->a[k].v);
+            out->a[k].v = abs(out->a[k].v);
         }
         if (a13 == 0 && a9 != 0 && func_020758a4(a12, a11) != 0) {
             if (e->w0 & 4) {
-                func_02070478(g + 0x6c + 0xc400, 0, 0x11, data_0211c8b0, id, a9, 0x31f, 0, func_02011d18(out->a[((IX *)&out->h8)->idx].v));
+                func_02070478(g + 0x6c + 0xc400, 0, 0x11, data_0211c8b0, id, a9, 0x31f, 0, abs(out->a[((IX *)&out->h8)->idx].v));
                 out->h8 |= 0x200;
             }
             if (e->w0 & 8) {
-                func_02070478(g + 0x6c + 0xc400, 0, 0x12, data_0211c8bc, id, a9, 0x31f, 0, func_02011d18(out->a[((IX *)&out->h8)->idx].v));
+                func_02070478(g + 0x6c + 0xc400, 0, 0x12, data_0211c8bc, id, a9, 0x31f, 0, abs(out->a[((IX *)&out->h8)->idx].v));
                 out->h8 |= 0x200;
             }
         }
@@ -132,8 +132,8 @@ body:
     if (e->w0 & 0x800) out->h4 |= 0x2000;
     if (e->w0 & 0x20) out->h4 |= 0x20;
     if (i == 0) {
-        func_02009650(e->w1c, out->w28, 0xc);
-        func_02009650(e->w10, out->w1c, 0xc);
+        MI_CpuCopy8(e->w1c, out->w28, 0xc);
+        MI_CpuCopy8(e->w10, out->w1c, 0xc);
     } else {
         m = 0;
         goto m1;

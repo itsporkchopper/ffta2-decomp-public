@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 extern void func_0204867c(u32 c, s32 *r, s32 *g, s32 *b);
-extern s32 func_02002b60(s32 a, s32 b);
+extern s32 FX_Div(s32 a, s32 b);
 extern s32 func_0204820c(u32 c);
 extern s32 func_0204925c();
 extern s16 data_02114774[];
@@ -29,9 +29,9 @@ u16 func_0204839c(u32 c, u32 x)
     h = ((fxm(s, 0xd000) + 0x12000) >> 12) & 0x1f;
     f = h << 12;
     func_0204867c(x, &r1, &g1, &b1);
-    r = func_02002b60(fxm(f, r1), 0x1f000) >> 12;
-    g = func_02002b60(fxm(f, g1), 0x1f000) >> 12;
-    b = func_02002b60(fxm(f, b1), 0x1f000) >> 12;
+    r = FX_Div(fxm(f, r1), 0x1f000) >> 12;
+    g = FX_Div(fxm(f, g1), 0x1f000) >> 12;
+    b = FX_Div(fxm(f, b1), 0x1f000) >> 12;
     if (r < 0) {
         r = 0;
     } else if (r > 0x1f) {

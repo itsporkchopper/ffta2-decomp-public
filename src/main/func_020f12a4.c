@@ -4,8 +4,8 @@
 #include "types.h"
 typedef struct { u16 id; s8 b2; s8 b3; } E;
 extern E *func_020f1234(u32, s32 *);
-extern void func_02009650(void *, void *, u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuCopy8(void *, void *, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 void func_020f12a4(u32 a)
 {
     s32 n;
@@ -32,9 +32,9 @@ b2: {
         if (e->b3 != 0) {
             i++;
         } else {
-            func_02009650(&p[i + 1], e, (n - (i + 1 + z)) * 4);
+            MI_CpuCopy8(&p[i + 1], e, (n - (i + 1 + z)) * 4);
             z++;
-            func_02009594(&p[n - z], 0, 4);
+            MI_CpuFill8(&p[n - z], 0, 4);
         }
     }
 c2: if (i < cnt) goto b2;

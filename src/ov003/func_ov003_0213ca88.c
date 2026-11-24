@@ -5,7 +5,7 @@ typedef enum { K_MIN=(-2147483647-1), K_MAX=2147483647 } K;
 typedef struct N { s16 id; u8 b2; u8 flag; struct N *kid[8]; struct N *parent; } N;
 typedef struct { s16 a; s16 b; s32 pad; } E;
 typedef struct { N nodes[0x200]; N *root; s32 cnt; E *edges; s32 ecount; } Pl;
-extern u8 *data_ov003_0213f0a0;
+extern u8 *gWorldMap;
 extern u32 func_ov003_0213c4d0(s32 x);
 extern u32 func_ov003_0213c4e0(s32 x);
 extern u32 func_ov003_0213c4f8(s32 a, s32 b, s32 c, s32 d);
@@ -20,7 +20,7 @@ void func_ov003_0213ca88(s32 a0, s32 a1, s32 mode, s32 off) {
     signed long i;
     s32 n;
     N *p;
-    pool = (Pl *)(data_ov003_0213f0a0 + 0x2de0);
+    pool = (Pl *)(gWorldMap + 0x2de0);
     e = pool->edges;
     n = pool->ecount;
     pool->root = &pool->nodes[0];
@@ -121,8 +121,8 @@ f1:
     goto g1;
 g0:
     if (pool->nodes[0].kid[k] != 0) {
-        *(volatile s32 *)(data_ov003_0213f0a0 + 0x7df4) = 1;
-        data_ov003_0213f0a0[0x7e18] = pool->nodes[0].kid[k]->id;
+        *(volatile s32 *)(gWorldMap + 0x7df4) = 1;
+        gWorldMap[0x7e18] = pool->nodes[0].kid[k]->id;
         func_ov003_0213c898(pool->nodes[0].kid[k], a1);
     }
     k++;

@@ -23,7 +23,7 @@ typedef struct {
     u16 f14, f16;
 } T;
 
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern T *func_020caff0(void);
 extern u32 func_020b6140(U *u, u32 n);
 extern u32 func_020b4e18(U *u, u32 n);
@@ -47,9 +47,9 @@ U *func_020b9360(U *u, S *s)
     fl = s->fe & 0x8000;
     if (fl == 0) {
         if (s->fe & 0x40) {
-            func_02009594(u, 0, 0x14);
+            MI_CpuFill8(u, 0, 0x14);
         } else {
-            func_02009594(u, 0, 0x11c);
+            MI_CpuFill8(u, 0, 0x11c);
         }
     }
     s->fe &= ~0x8000;

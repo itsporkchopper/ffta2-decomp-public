@@ -41,7 +41,7 @@ typedef struct {
     Ctx2 *ctx;
 } Glob;
 
-extern Glob data_ov004_0213e0c8;
+extern Glob gAuction;
 extern void *func_020b1888(void *, s32);
 extern void func_020b020c(void *, u16, s32);
 extern u16 *func_020e89a0(void);
@@ -57,12 +57,12 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     s32 fl;
     Item *it;
     Item11 *i11;
-    u8 *limits = *(u8 **)((u8 *)data_ov004_0213e0c8.ctx + 0x95c);
+    u8 *limits = *(u8 **)((u8 *)gAuction.ctx + 0x95c);
     Item *it13;
 
     it = func_020b1888(a, 0);
     func_020b020c(it, (u16)((u32)idx + 0x1bd8), 0);
-    it->f22 = *(u32 *)((u8 *)data_ov004_0213e0c8.ctx + 0x8ef0) & 1;
+    it->f22 = *(u32 *)((u8 *)gAuction.ctx + 0x8ef0) & 1;
     v = 0;
     tbl = func_020e89a0();
     switch (idx) {
@@ -92,7 +92,7 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
     it13->f22 = fl;
     i11 = func_020b1888(a, 0x10);
     {
-        s8 *ar = data_ov004_0213e0c8.ctx->arr;
+        s8 *ar = gAuction.ctx->arr;
         s8 c = ar[idx];
         s32 on;
         if (c == 0 || c > 6) {
@@ -102,7 +102,7 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
         }
         ((Item *)i11)->f22 = on;
         if (on) {
-            func_020b0b90(i11, *(s8 *)((u8 *)data_ov004_0213e0c8.ctx + idx + 0xd6e) + 0x32);
+            func_020b0b90(i11, *(s8 *)((u8 *)gAuction.ctx + idx + 0xd6e) + 0x32);
         }
     }
     return 1;

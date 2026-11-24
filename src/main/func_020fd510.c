@@ -34,7 +34,7 @@ extern void func_020fd074(O *o, u32 b);
 extern u32 func_020e51f0(u32 a, void *b);
 extern void func_020b278c(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b25c8(void *o);
-extern s32 func_020b27f8(void *o, s32 a);
+extern s32 Stub_ReturnZero(void *o, s32 a);
 extern s32 func_020e5490(u32 a);
 extern s32 func_020fd3bc(O *o);
 extern s32 func_020fd318(O *o);
@@ -117,7 +117,7 @@ s32 func_020fd510(O *o, M *m)
         }
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

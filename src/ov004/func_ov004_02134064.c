@@ -1,6 +1,6 @@
 #include "types.h"
 #pragma opt_loop_invariants off
-extern u8 *data_ov004_0213e0c8;
+extern u8 *gAuction;
 extern u8 data_021318ac[];
 extern u8 data_021318ad[];
 extern u8 data_021318ae[];
@@ -14,7 +14,7 @@ void func_ov004_02134064(void) {
     s32 i;
     s32 j;
     u16 *m;
-    m = *(u16 **)(data_ov004_0213e0c8 + 0x60);
+    m = *(u16 **)(gAuction + 0x60);
     i = 0;
     goto c0;
 b0:

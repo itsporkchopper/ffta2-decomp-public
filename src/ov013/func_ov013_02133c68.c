@@ -7,15 +7,15 @@ extern s32 data_ov013_0213c20c[];
 extern u8 data_ov013_0213d1e0[];
 extern G data_ov013_021381e0;
 
-extern s32 func_ov013_02135668(void);
+extern s32 WH_GetSystemState(void);
 extern s32 func_ov013_02135c50(void *a);
 extern void *func_ov013_02135c30(s32 i);
-extern void func_02009650(void *a, void *b, s32 n);
+extern void MI_CpuCopy8(void *a, void *b, s32 n);
 
 void func_ov013_02133c68(void)
 {
     u16 i;
-    if (func_ov013_02135668() == 5) {
+    if (WH_GetSystemState() == 5) {
         if (func_ov013_02135c50(data_ov013_0213d1e0) != 0) {
             i = 0;
             goto c1;
@@ -24,7 +24,7 @@ void func_ov013_02133c68(void)
                 void *r = func_ov013_02135c30(i);
                 T *t = &data_ov013_0213d1a0[i];
                 if (r != 0) {
-                    func_02009650(r, t, 0x10);
+                    MI_CpuCopy8(r, t, 0x10);
                     data_ov013_0213c20c[i] = 1;
                 } else {
                     data_ov013_0213c20c[i] = 0;

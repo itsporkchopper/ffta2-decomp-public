@@ -31,7 +31,7 @@ typedef struct { u32 w[17]; } B44;
 typedef struct { u32 w[4]; } B16;
 typedef struct { u8 pad[0xc]; u32 f0c; } O8;
 
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern E *func_0207b898(u32);
 extern void func_02062f00(u32, u32, u32);
 extern void func_020709c0(u8 *, u32, s32, s32, s32, u16);
@@ -66,7 +66,7 @@ extern s32 func_02048ca8(u16);
 extern u32 func_020fbe20(u8 *, u32, u32, u32);
 extern void func_02082f30(u8 *, void *, u32, u8 *, s32, u32);
 extern void func_02072690(u32, E *);
-extern s32 func_02011d18(s32);
+extern s32 abs(s32);
 extern s32 func_020764f0(u32, void *);
 extern s32 func_02076560(u32, s32, void *);
 extern u32 func_0205d618(s32);
@@ -195,7 +195,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     s32 i;
     u32 cnt;
 
-    func_02009594(wk308, 0, 0xac);
+    MI_CpuFill8(wk308, 0, 0xac);
     s9c = 0;
     s98 = 0;
     e = func_0207b898(p0);
@@ -342,7 +342,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         vy = e->a.y;
         vx = e->a.x;
         hh = e->f38;
-        func_02009594(&d184, 0, 0x1c);
+        MI_CpuFill8(&d184, 0, 0x1c);
         d184.b = hh;
         d184.b0 = p4;
         d184.b1 = p5;
@@ -379,7 +379,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         id = e->f36;
     }
     if (func_02048ca8((u16)e->a.fc) != 0) {
-        func_02009594(res3b4, 0, 0xb0);
+        MI_CpuFill8(res3b4, 0, 0xb0);
         func_020770c4(g, d, e, p13, p7);
         res3b4[0].f8 = func_020fbe20(g + 0xc728, d->x, d->y, e->f38);
         res3b4[0].f0 = 0x40;
@@ -397,7 +397,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         func_0201f188(sc8);
         return 0;
     }
-    sa0 = (s16)func_02011d18(s90 - func_020b4e18(e->f38, 0x1f));
+    sa0 = (s16)abs(s90 - func_020b4e18(e->f38, 0x1f));
     sb8 = 0;
     goto c79aa0;
 b77ff8:
@@ -433,7 +433,7 @@ b780e8:
         func_020ed62c(e->f38, r6, e->f2e, &buf2c4);
         r6 = buf2c4.w[14];
     } else {
-        func_02009594(&buf2c4, 0, 0x44);
+        MI_CpuFill8(&buf2c4, 0, 0x44);
     }
     s60 = func_02083260(wk308, r6);
     s68 = 0;
@@ -450,7 +450,7 @@ b780e8:
     s38 = func_020621f8(r6);
     s34 = func_020b5980(r6, 2);
     s64 = 0;
-    func_02009594(res, 0, 0xb0);
+    MI_CpuFill8(res, 0, 0xb0);
     s70 = 0;
     if (r6 == 0) {
         r7 = 0;
@@ -474,7 +474,7 @@ b780e8:
         if (d->b8 != 0 || s60 != 0 || d->b15) s40 = 1;
         else s40 = 0;
         hh = e->f38;
-        func_02009594(&d1ec, 0, 0x1c);
+        MI_CpuFill8(&d1ec, 0, 0x1c);
         d1ec.b = hh;
         d1ec.a = (u32)g;
         d1ec.c = r6;
@@ -500,7 +500,7 @@ b780e8:
         if (r7 == 0) {
             if (s60 != 0) {
                 r7 = 1;
-                func_02009594(res, 0, 0xb0);
+                MI_CpuFill8(res, 0, 0xb0);
             } else {
                 if ((sac != 0 || r5 != 0) == 0) goto n79a58;
                 d1ec.f3 = 1;
@@ -617,7 +617,7 @@ l78744:
         if (d->b8 != 0 || s60 != 0) s3c = 1; else s3c = 0;
         if (sac != 0 || func_020621f8(r6) != 0 || func_020b5980(r6, 2) != 0) r7 = 1; else r7 = 0;
         s4c = e->f38;
-        func_02009594(&d1d0, 0, 0x1c);
+        MI_CpuFill8(&d1d0, 0, 0x1c);
         d1d0.a = (u32)g;
         d1d0.b = s4c;
         d1d0.c = r6;
@@ -722,7 +722,7 @@ l7926c:
             if (flg(e->f38, 1)) {
                 if (!flg(r6, 1)) {
                     O8 *bk = (O8 *)func_020427b8(0x20);
-                    func_02009594(bk, 0, 0x20);
+                    MI_CpuFill8(bk, 0, 0x20);
                     *(u16 *)((u8 *)bk + 0x10) = d->t18.half;
                     *(u8 *)((u8 *)bk + 0x1c) = 0;
                     *(u32 *)(p0 + 0x18) = func_020415a0(*(u32 *)(p0 + 0x18), bk);
@@ -760,7 +760,7 @@ l7926c:
             func_02076080(r, 0x20);
             r7 = e->f38;
             s48 = e->a.fc;
-            func_02009594(&d168, 0, 0x1c);
+            MI_CpuFill8(&d168, 0, 0x1c);
             d168.a = (u32)g;
             d168.b = r7;
             d168.c = r7;
@@ -913,7 +913,7 @@ l79d44:
                 u8 x8 = ((volatile u8 *)sc4)[0];
                 tgt = tl[k3];
                 own = e->f38;
-                func_02009594(&d14c, 0, 0x1c);
+                MI_CpuFill8(&d14c, 0, 0x1c);
                 d14c.b = own;
                 d14c.b2 = x8;
                 d14c.c = tgt;

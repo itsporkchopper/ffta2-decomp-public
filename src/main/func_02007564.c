@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0xb0]; u32 fb0; } T;
 
-extern void func_0200738c(T *);
+extern void OS_WakeupThreadDirect(T *);
 
 void func_02007564(T **pp)
 {
@@ -10,5 +10,5 @@ void func_02007564(T **pp)
 
     *pp = 0;
     t->fb0 = 0;
-    func_0200738c(t);
+    OS_WakeupThreadDirect(t);
 }

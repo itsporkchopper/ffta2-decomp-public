@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_0201a6b8(void *l, u32 n);
+extern void NNS_FndInitList(void *l, u32 n);
 void func_0201c644(void *l)
 {
-    func_0201a6b8(l, 0);
+    NNS_FndInitList(l, 0);
 }

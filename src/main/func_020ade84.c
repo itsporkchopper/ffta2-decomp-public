@@ -7,7 +7,7 @@ extern struct { u8 pad[0x1b0]; s32 f1b0; } data_02130510;
 extern u32 *func_020a5970(u32);
 extern s32 func_020a5778(void *, s32, s32, u32);
 extern void func_0208610c(u32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
 s32 func_020ade84(u32 a) {
@@ -34,7 +34,7 @@ body:
                     func_0208610c(s->f510);
                     s->f510 = 0;
                 }
-                func_02009594(s, 0, 0x520);
+                MI_CpuFill8(s, 0, 0x520);
                 return 0;
             }
         }

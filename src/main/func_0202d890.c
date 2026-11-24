@@ -32,22 +32,22 @@ extern s32 func_ov000_01ffeff4(void *, s32);
 extern s32 func_ov000_01ffed38(void *, s32);
 extern s32 func_ov000_01ffe35c(s32);
 extern void func_ov000_01ffe66c(void *, void *, void *);
-extern void func_ov000_01ffe94c(void *, void *);
+extern void Vec3_AddTo(void *, void *);
 extern void func_ov000_01ffe028(void *, void *, u32);
-extern void func_02002018(void *, void *, u32, u32, u32);
+extern void MTX_ScaleApply44(void *, void *, u32, u32, u32);
 extern void func_ov000_01ffe7a4(void *, void *, void *);
-extern void func_020021a8(void *, void *, void *);
-extern s32 func_ov000_01ffe3bc(s32);
+extern void MTX_Concat44(void *, void *, void *);
+extern s32 Rand_NextBelow(s32);
 extern void func_ov000_01ffd224(void *);
 extern void func_ov000_01ffd29c(void *, void *);
 extern void func_ov000_01ffe4d8(void *);
 extern void func_ov000_01ffe444(void *, s32);
 extern void func_0202c0e8(void *);
 
-extern void func_02009650(void *, void *, u32);
-extern void func_02001ec0(void *);
+extern void MI_CpuCopy8(void *, void *, u32);
+extern void MTX_Identity44_(void *);
 extern u32 func_02013f88(void);
-extern u32 func_02002cc0(u32, u32);
+extern u32 FX_ModS32(u32, u32);
 
 #pragma opt_propagation off
 void func_0202d890(u8 *o, s32 t, s32 w)
@@ -79,19 +79,19 @@ void func_0202d890(u8 *o, s32 t, s32 w)
     va = func_ov000_01fff130((u8 *)r + 0xa4, q);
     vb = func_ov000_01fff130((u8 *)r + 0x27c, q);
     if (data_021289dc->f) {
-        func_ov000_01ffe94c(&va, (u8 *)data_021289dc + 0x1a4);
+        Vec3_AddTo(&va, (u8 *)data_021289dc + 0x1a4);
     }
     vc = func_ov000_01fff130((u8 *)r + 0x2b0, q);
     w4 = func_ov000_01ffeff4((u8 *)r + 0x60, q);
     func_ov000_01ffe028(&vb, &m2, r->f251);
-    func_02002018(&m2, &m2, vc.x, vc.y, vc.z);
+    MTX_ScaleApply44(&m2, &m2, vc.x, vc.y, vc.z);
     switch (r->a6) {
     case 1:
     case 2:
         break;
     case 3:
         func_ov000_01ffe66c(&m1, o + 0x11c, o + 0x12c);
-        func_020021a8(&m2, &m1, &m2);
+        MTX_Concat44(&m2, &m1, &m2);
     }
     func_ov000_01ffd224(&m2);
     idx = 0;
@@ -121,7 +121,7 @@ void func_0202d890(u8 *o, s32 t, s32 w)
             return;
         case 2:
         default:
-            v = func_02002cc0(func_02013f88(), p->f14);
+            v = FX_ModS32(func_02013f88(), p->f14);
             break;
         case 3:
             v = *(u16 *)(o + 0x16);
@@ -134,35 +134,35 @@ void func_0202d890(u8 *o, s32 t, s32 w)
             b = p2->f20[v];
             func_ov000_01ffe444(&s, 0x1000 - w);
             func_ov000_01ffe444(&b, w);
-            func_ov000_01ffe94c(&s, &b);
+            Vec3_AddTo(&s, &b);
         } else {
             s = p->f20[v];
         }
     }
     if (h->f4a0 != 0) {
-        func_02009650(&s, o + 0x6c, 0);
-        func_02001ec0(&m2);
+        MI_CpuCopy8(&s, o + 0x6c, 0);
+        MTX_Identity44_(&m2);
     } else {
         func_ov000_01ffd29c(&s, o + 0x6c);
     }
     vd = func_ov000_01fff130((u8 *)r + 0x70, q);
-    func_ov000_01ffe94c(o + 0x6c, &vd);
+    Vec3_AddTo(o + 0x6c, &vd);
     switch (r->a2) {
     case 0:
         func_ov000_01ffe028(&va, &m2, r->f251);
         break;
     case 1:
         func_ov000_01ffe028(&va, &m1, r->f251);
-        func_020021a8(&m1, &m2, &m2);
+        MTX_Concat44(&m1, &m2, &m2);
         break;
     case 2:
         func_ov000_01ffe4d8(o + 0x11c);
         func_ov000_01ffe7a4(&m1, o + 0x11c, o + 0x12c);
         func_ov000_01ffe028(&va, &m2, (*(R **)(o + 0xec))->f251);
-        func_020021a8(&m2, &m1, &m2);
+        MTX_Concat44(&m2, &m1, &m2);
         break;
     }
-    func_02009650(&m2, o + 0x2c, 0x40);
+    MI_CpuCopy8(&m2, o + 0x2c, 0x40);
     func_0202c0e8(o);
     func_ov000_01ffd224(o + 0x2c);
     if (r->b5) {

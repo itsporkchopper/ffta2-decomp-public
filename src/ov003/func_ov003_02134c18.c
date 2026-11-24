@@ -4,7 +4,7 @@
 
 typedef struct { s16 x, y, w, h; } R;
 typedef struct { u8 pad[0xf4]; s32 lx; s32 ly; u8 pad2[0x83a0 - 0xfc]; R r[21]; } G;
-extern G *data_ov003_0213f0a0;
+extern G *gWorldMap;
 extern u32 func_020cad30(u32 i);
 
 void func_ov003_02134c18(s32 *o0, s32 *o1, s32 *o2, s32 *o3)
@@ -28,7 +28,7 @@ void func_ov003_02134c18(s32 *o0, s32 *o1, s32 *o2, s32 *o3)
 body:
     {
         if (func_020cad30(i) == 1) {
-            R *r = &data_ov003_0213f0a0->r[i];
+            R *r = &gWorldMap->r[i];
             s32 x = r->x;
             s32 xe = x + r->w;
             s32 y;
@@ -46,7 +46,7 @@ test:
     if (i < 0x15) goto body;
     if (maxY == 0x80000001 || maxX == 0x80000001) return;
     if (minY == 0x7fffffff || minX == 0x7fffffff) return;
-    g = data_ov003_0213f0a0;
+    g = gWorldMap;
     minX -= 0x30;
     if (minX < 0) minX = 0;
     lx = g->lx;

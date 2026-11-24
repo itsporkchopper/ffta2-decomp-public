@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 extern int func_020e8b6c(void);
 
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
 void func_ov004_02139fd8(void)
 {
     int i = 0;
-    E *e = (E *)(data_ov004_0213e0c8.p + 0xa10);
+    E *e = (E *)(gAuction.p + 0xa10);
     goto cond;
 body:
     e[i].e = 0;

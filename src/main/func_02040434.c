@@ -10,7 +10,7 @@ extern void *__alloca(u32 n);
 extern s32 func_02091bfc(void);
 extern u32 func_020400a0(N *n, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 func_0204007c(N *n, u32 a, u32 b);
-extern void func_020110d0(void *base, u32 n, u32 size, void *cmp, u32 z);
+extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, u32 z);
 extern s32 func_0204037c(void *a, void *b);
 
 void func_02040434(S *s)
@@ -48,7 +48,7 @@ b2:
 c2:
         if (n != 0) goto b2;
         if (cnt != 0) {
-            func_020110d0(arr, cnt, 4, func_0204037c, 0);
+            MATH_QSort(arr, cnt, 4, func_0204037c, 0);
         }
         cnt--;
         goto c3;

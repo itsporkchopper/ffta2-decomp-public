@@ -5,7 +5,7 @@
 #pragma opt_lifetimes off
 extern void func_020915b8();
 extern u8 *func_0209157c();
-extern void func_02009594();
+extern void MI_CpuFill8();
 void func_02094eb4(u32 a, u8 b, u8 c, u8 d, u8 e)
 {
     s8 cur;
@@ -19,7 +19,7 @@ void func_02094eb4(u32 a, u8 b, u8 c, u8 d, u8 e)
     if (b == d && c == e) return;
     func_020915b8(a);
     p = func_0209157c(a);
-    func_02009594(p, 0, 0x40);
+    MI_CpuFill8(p, 0, 0x40);
     n = 0;
     r2 = 0;
     r1 = 0;

@@ -34,7 +34,7 @@ extern void func_020ca9bc(void *a);
 extern void func_020caa18(void *a);
 extern s32 func_0210ab28(u32 a);
 extern s32 func_02106eec(u32 a);
-extern s32 func_020b27f8(void *o, s32 a);
+extern s32 Stub_ReturnZero(void *o, s32 a);
 
 s32 func_0210899c(O *o, s32 *m)
 {
@@ -148,7 +148,7 @@ s32 func_0210899c(O *o, s32 *m)
         data_02132410.f18 = 0;
         break;
     default:
-        return func_020b27f8(o, 0);
+        return Stub_ReturnZero(o, 0);
     }
     return 0;
 }

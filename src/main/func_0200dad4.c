@@ -9,8 +9,8 @@ typedef struct {
 typedef struct { s16 a, b, c, d; } P;
 
 extern T data_021209d0;
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
 
 static inline void setdiv(u32 n, u32 d)
 {
@@ -35,7 +35,7 @@ void func_0200dad4(P *p)
         data_021209d0.f34 = 0;
         return;
     }
-    s = func_02008b2c();
+    s = OS_DisableInterrupts();
     if (p->c != 0) {
         setdiv(0x10000000, (u32)p->c);
         data_021209d0.f1c = p->a;
@@ -56,6 +56,6 @@ void func_0200dad4(P *p)
         data_021209d0.f2c = 0;
         data_021209d0.f30 = 0;
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
     data_021209d0.f34 = 1;
 }

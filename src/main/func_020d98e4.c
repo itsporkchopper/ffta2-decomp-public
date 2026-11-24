@@ -3,7 +3,7 @@ extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211ddf8[];
 extern s32 func_020d75b0(void *, s32);
 extern void *func_020427d8(u32);
-extern void func_02009594(void *, s32, u32);
+extern void MI_CpuFill8(void *, s32, u32);
 typedef struct S { u8 pad0[0x208]; s32 f208; u8 pad1[0xc4]; u8 *f2d0; } S;
 typedef struct T { u8 pad[0x114]; u16 h114; u8 pad2[0xe]; void *f124; } T;
 s32 func_020d98e4(S *s)
@@ -17,7 +17,7 @@ s32 func_020d98e4(S *s)
     t->h114 = s->f208;
     n = s->f208 << 2;
     t->f124 = func_020427d8(n);
-    func_02009594(t->f124, 0, n);
+    MI_CpuFill8(t->f124, 0, n);
     func_020d75b0(t->f124, a);
     return 2;
 }

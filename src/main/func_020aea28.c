@@ -11,12 +11,12 @@ extern struct { u8 pad[0x10]; u32 f10; } data_02130174;
 extern B *func_020bca7c(void);
 extern void func_020ec94c(void);
 extern s32 func_020ec984(void);
-extern u32 func_02004914(void);
-extern u32 func_02004a70(void);
-extern u32 func_0200467c(void);
-extern u32 func_0200486c(void);
-extern void func_02009650(u32, u32, s32);
-extern void func_02009594(u32, s32, s32);
+extern u32 G2S_GetBG0CharPtr(void);
+extern u32 G2S_GetBG3CharPtr(void);
+extern u32 G2S_GetBG0ScrPtr(void);
+extern u32 G2S_GetBG3ScrPtr(void);
+extern void MI_CpuCopy8(u32, u32, s32);
+extern void MI_CpuFill8(u32, s32, s32);
 extern u32 func_02086094(s32, s32);
 extern void func_0208610c(u32);
 extern void func_020ae3f8(void);
@@ -44,10 +44,10 @@ c1:
     if (func_020ec984() == 0) goto b1;
     }
     ((volatile P2 *)0x400100e)->p = 3;
-    t = func_02004914();
-    func_02009650(t, func_02004a70(), 0x4000);
-    t = func_0200467c();
-    func_02009650(t, func_0200486c(), 0x40);
+    t = G2S_GetBG0CharPtr();
+    MI_CpuCopy8(t, G2S_GetBG3CharPtr(), 0x4000);
+    t = G2S_GetBG0ScrPtr();
+    MI_CpuCopy8(t, G2S_GetBG3ScrPtr(), 0x40);
     a5 = func_02086094(5, 0x280);
     a6 = func_02086094(5, 0x20);
 top:
@@ -90,8 +90,8 @@ b3:
     cb->f(1);
 c3:
     if (func_020ae8c0() != 0) goto b3;
-    func_02009594(func_02004a70(), 0, 0x4000);
-    func_02009594(func_0200486c(), 0, 0x1000);
+    MI_CpuFill8(G2S_GetBG3CharPtr(), 0, 0x4000);
+    MI_CpuFill8(G2S_GetBG3ScrPtr(), 0, 0x1000);
     ((volatile P2 *)0x400100e)->p = 0;
     ((volatile Dc *)0x4001000)->m = 0;
     cb->f(0x3c);

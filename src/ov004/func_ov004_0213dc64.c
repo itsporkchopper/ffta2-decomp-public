@@ -12,7 +12,7 @@ typedef struct {
     u16 w2c[1];
 } S;
 
-extern u8 data_ov004_0213e0c8[];
+extern u8 gAuction[];
 extern u8 *func_020e89a0(void);
 extern s32 func_020e8a70(s32);
 extern u8 *func_0201f134(s32, s32, s32, s32);
@@ -48,7 +48,7 @@ w:
             arg->cb(1);
             goto w;
         }
-        ((*(u8 **)(data_ov004_0213e0c8 + 8)) + n)[0x8d98] = r + 0xd;
+        ((*(u8 **)(gAuction + 8)) + n)[0x8d98] = r + 0xd;
         func_02085c0c(blk + n * 0x80, buf, 0, 3, 0x10, 0x10, 0);
         n++;
         k++;
@@ -56,6 +56,6 @@ w:
 c:
     if (k < 5) goto b;
 done:
-    func_02011e04(*(u8 **)(*(u8 **)data_ov004_0213e0c8 + 0x3c) + 0x6000, blk, 0x200);
+    func_02011e04(*(u8 **)(*(u8 **)gAuction + 0x3c) + 0x6000, blk, 0x200);
     func_0201f188(blk);
 }

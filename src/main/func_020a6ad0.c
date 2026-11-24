@@ -5,12 +5,12 @@ typedef struct {
 } G;
 extern G data_02130510;
 extern u8 data_02130bbc[];
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 #pragma opt_strength_reduction off
 void func_020a6ad0(void)
 {
     u32 i;
-    func_02009594(&data_02130510, 0, 0x868);
+    MI_CpuFill8(&data_02130510, 0, 0x868);
     data_02130510.f1b0 = 0;
     data_02130510.f1b8 = 0x2000;
     data_02130510.f1c0 = 0x2000;

@@ -6,7 +6,7 @@ extern G5 data_02130510;
 extern s32 data_02130c04[];
 extern s16 data_0211d2bc[];
 extern s16 data_0213051c[];
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020acea4(s32);
 extern void func_020a2ae8(s32);
 extern void func_02061300(void *, s32, s32);
@@ -15,7 +15,7 @@ extern s32 func_020a5e30(s32, void *, s32);
 extern void func_020a5e60(s32);
 extern void func_020a5dec(void *);
 extern s32 func_020b4e18(s32, s32);
-extern s32 func_02002c84(s32, s32);
+extern s32 FX_DivS32(s32, s32);
 extern void func_020a6c08(void *, s32);
 extern float _fflt(s32);
 extern float _fmul(float, float);
@@ -32,8 +32,8 @@ s32 func_020ac718(s32 mode) {
     u8 i;
     s32 b[9];
     s32 a[4];
-    func_02009594(b, 0, 0x24);
-    func_02009594(a, 0, 0x10);
+    MI_CpuFill8(b, 0, 0x24);
+    MI_CpuFill8(a, 0, 0x10);
     if (data_02130174.fc == 0 || data_02130174.f14 == 0 || data_02130174.f14 == 6) {
         return 0;
     }
@@ -199,9 +199,9 @@ s32 func_020ac718(s32 mode) {
         e->f4 = *(s16 *)((u8 *)data_0211d2bc + (i + 1) * 2);
         e->fa = data_0211d2bc[i];
         if ((u8)(i + 253) <= 1) {
-            e->fc = func_02002c84((e->fa - e->f4) << 1, 10);
+            e->fc = FX_DivS32((e->fa - e->f4) << 1, 10);
         } else {
-            e->fc = func_02002c84(e->fa - e->f4, 10);
+            e->fc = FX_DivS32(e->fa - e->f4, 10);
         }
         func_020a6c08(e->sub, e->id);
         i++;
@@ -244,9 +244,9 @@ s32 func_020ac718(s32 mode) {
     sk:
         e->fa = data_0211d2bc[i];
         if ((u8)(i + 252) <= 1) {
-            e->fc = func_02002c84((e->fa - e->f4) << 1, 10);
+            e->fc = FX_DivS32((e->fa - e->f4) << 1, 10);
         } else {
-            e->fc = func_02002c84(e->fa - e->f4, 10);
+            e->fc = FX_DivS32(e->fa - e->f4, 10);
         }
         func_020a6c08(e->sub, e->id);
         i++;

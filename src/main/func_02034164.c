@@ -34,10 +34,10 @@ extern s16 *func_ov000_01ffb4cc(void);
 extern s16 *func_ov000_01ffb4d8(void);
 extern s32 *func_ov000_01ffb4e4(void);
 extern void func_02000e98(void *m, void *v, s32 sn, s32 cs);
-extern void func_02001500(void *v, void *m, void *o);
-extern void func_02001ff8(void *m, s32 x, s32 y, s32 z);
-extern void func_02001ec0(void *m);
-extern void func_02002018(void *a, void *b, s32 x, s32 y, s32 z);
+extern void MTX_MultVec33(void *v, void *m, void *o);
+extern void MTX_Scale44_(void *m, s32 x, s32 y, s32 z);
+extern void MTX_Identity44_(void *m);
+extern void MTX_ScaleApply44(void *a, void *b, s32 x, s32 y, s32 z);
 extern void func_ov000_01ffcab4(void *a, void *b, void *c, u16 col, void *pts, s32 s2c, s32 s44, s32 s4c, s32 s50, s32 z1, s32 z2, s32 one);
 
 static inline s32 fxm(s32 a, s32 b)
@@ -160,7 +160,7 @@ rotate_body:
             v3[0] = x0 + (s16)(((s64)r8[0] * ay + 0x800) >> 12);
             v3[1] = y0 + (s16)(((s64)r8[1] * ay + 0x800) >> 12);
             v3[2] = z0 + (s16)(((s64)r8[2] * ay + 0x800) >> 12);
-            func_02001500(v3, m, v3);
+            MTX_MultVec33(v3, m, v3);
             k = j * 6;
             *(s16 *)((u8 *)&pa[0].x + k) = v3[0];
             *(s16 *)((u8 *)&pa[0].y + k) = v3[1];
@@ -172,11 +172,11 @@ rotate_body:
 rotate_cond:
         if (j < 4) goto rotate_body;
         if (f28 != 0) {
-            func_02001ff8(ma, 0x2000, 0x2000, 0x1000);
+            MTX_Scale44_(ma, 0x2000, 0x2000, 0x1000);
         } else if (f24 != 0) {
-            func_02001ff8(ma, 0x2000, 0x1000, 0x1000);
+            MTX_Scale44_(ma, 0x2000, 0x1000, 0x1000);
         } else {
-            func_02001ec0(ma);
+            MTX_Identity44_(ma);
         }
         ma[12] = s->f38[12];
         ma[13] = s->f38[13];
@@ -274,9 +274,9 @@ plain_cond:
         mb[14] = s->f38[14];
         mb[15] = 0x1000;
         if (f28 != 0) {
-            func_02002018(mb, mb, 0x2000, 0x2000, 0x1000);
+            MTX_ScaleApply44(mb, mb, 0x2000, 0x2000, 0x1000);
         } else if (f24 != 0) {
-            func_02002018(mb, mb, 0x2000, 0x1000, 0x1000);
+            MTX_ScaleApply44(mb, mb, 0x2000, 0x1000, 0x1000);
         }
         a = 0;
         b = 0;

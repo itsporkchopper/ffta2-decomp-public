@@ -3,7 +3,7 @@ extern u32 func_020b4e18(u32, u32);
 extern u32 func_020bd280();
 extern u32 func_020ba970();
 extern u32 func_020b98a0();
-extern void func_02009594();
+extern void MI_CpuFill8();
 extern void func_020b9360();
 extern void func_020b96c0();
 extern u32 func_020b59a8();
@@ -68,7 +68,7 @@ u32 func_02093ea4(S *a)
         h = func_020b98a0(1);
         if (h == 0) return h;
     l2:
-        func_02009594(&l, 0, 0x1c);
+        MI_CpuFill8(&l, 0, 0x1c);
         *(Q2 *)&l = *(Q2 *)a;
         l.fe |= 0x10;
         func_020b9360(h, &l);
@@ -82,7 +82,7 @@ u32 func_02093ea4(S *a)
         }
         h = func_020b98a0(2);
         if (h == 0) return h;
-        func_02009594(&l, f, 0x1c);
+        MI_CpuFill8(&l, f, 0x1c);
         *(Q2 *)&l = *(Q2 *)a;
         l.fe |= 0x40;
         s4 = 0;

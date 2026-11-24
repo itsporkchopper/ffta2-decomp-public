@@ -13,7 +13,7 @@ extern struct {
 extern u8 data_02128050[];
 extern u32 func_02025b00(u32);
 extern u32 func_020241e0(u32, u16, u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 
 u32 func_02025be4(u32 kind, u16 a1, u32 a2)
 {
@@ -34,6 +34,6 @@ u32 func_02025be4(u32 kind, u16 a1, u32 a2)
     data_02128014.b18 = 0;
     data_0211bedc.w80 = kind;
     data_02128014.b19 = 0;
-    func_02009594(data_02128050, 0, 0x18);
+    MI_CpuFill8(data_02128050, 0, 0x18);
     return 1;
 }

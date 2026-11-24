@@ -27,10 +27,10 @@ extern u8 func_0204a9a0(u8 *p);
 extern u8 *func_020fa2ac(u32 v, s32 *out);
 extern u32 func_0204ab30(u8 *s);
 extern s32 func_020ca6e0(s32 v);
-extern s32 func_02002cc0(s32 a, s32 b);
+extern s32 FX_ModS32(s32 a, s32 b);
 extern u32 *func_020a0c74(void);
-extern void func_02009594(void *p, s32 v, s32 n);
-extern void func_02009650(void *src, void *dst, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
+extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void *func_02086094(s32 heap, s32 size);
 extern void func_0208610c(void *p);
 extern s32 func_02085414(void *p, s32 v);
@@ -121,7 +121,7 @@ inner_body:
     case 7:
         U32(x, 0x19c) = func_020ca6e0(1);
         U8(y, 0xa4) = (r7 >> 4) + 2;
-        U8(y, 0xa5) = func_02002cc0(r7, 0x10);
+        U8(y, 0xa5) = FX_ModS32(r7, 0x10);
         f20 = 1;
         f1c = S8(y, 0xa4);
         c0 = (u8)(c0 + 1);
@@ -246,7 +246,7 @@ inner_exit:
         buf92[cnt] = 0;
         n24 = cnt;
         id3c = -1;
-        func_02009594(&desc, 0, 0x160);
+        MI_CpuFill8(&desc, 0, 0x160);
         desc.accum = a28;
         desc.b0 = 1;
         desc.dflt = 0x1f;
@@ -255,8 +255,8 @@ inner_exit:
         desc.text = func_02086094(3, cnt + 1);
         desc.b1 = 1;
         func_0204abc8(desc.text, buf92);
-        func_02009650(values, desc.values, 0xf8);
-        func_02009650(buf54, desc.flags, 0x3e);
+        MI_CpuCopy8(values, desc.values, 0xf8);
+        MI_CpuCopy8(buf54, desc.flags, 0x3e);
         desc.extra = U32(x, 0x198);
         j = 0;
         goto accum_cond;
@@ -386,7 +386,7 @@ inner_exit:
                     y->f8 = p + 2;
                 } else {
                     y->f8 = func_02086094(3, y->f4);
-                    func_02009650(p + 2, y->f8, y->f4);
+                    MI_CpuCopy8(p + 2, y->f8, y->f4);
                 }
                 y->fc = y->f8;
             }
@@ -415,7 +415,7 @@ inner_exit:
                         y->f8 = p;
                     } else {
                         y->f8 = func_02086094(3, y->f4);
-                        func_02009650(p, y->f8, y->f4);
+                        MI_CpuCopy8(p, y->f8, y->f4);
                     }
                     y->fc = y->f8;
                 }

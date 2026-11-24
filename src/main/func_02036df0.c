@@ -10,7 +10,7 @@ typedef struct {
 } N;
 
 extern u32 data_0211bfb8;
-extern s32 func_02002cc0(s32, s32);
+extern s32 FX_ModS32(s32, s32);
 extern s32 func_020a1768(s32, s32);
 extern void func_020a169c(u32, s32, s32, s32);
 extern void func_020a1670(u32, u32, s32, s32);
@@ -24,8 +24,8 @@ s32 func_02036df0(N *n) {
     s32 i;
     if (n->b0 == 0) return 0;
     s = n->a2 << 1;
-    if (func_02002cc0(s, 4) != 0) {
-        s += 4 - func_02002cc0(s, 4);
+    if (FX_ModS32(s, 4) != 0) {
+        s += 4 - FX_ModS32(s, 4);
     }
     n->bc = func_020a1768(3, s);
     r = n->bc;

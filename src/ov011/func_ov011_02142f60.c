@@ -18,7 +18,7 @@ typedef struct {
 
 extern u8 data_ov011_02143ccc[];
 extern Ent *func_020cbac8(void);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02091aac(void);
 extern void func_020963e8(void *, void *);
 extern u8 func_020b8c88(s32);
@@ -33,7 +33,7 @@ void func_ov011_02142f60(void) {
     Ent *e;
     u8 *d = data_ov011_02143ccc;
     lp = &l;
-    func_02009594(lp, 0, 0x1c);
+    MI_CpuFill8(lp, 0, 0x1c);
     e = base + func_02091aac();
     func_020963e8(lp, e);
     lp->b3 = func_020b8c88(0);

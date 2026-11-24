@@ -21,13 +21,13 @@ typedef struct {
 extern u8 *data_ov008_02139b40;
 extern u32 func_020d3a5c(void);
 extern u32 func_020f1494(u32 a);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern R *func_020cb60c(u32 a);
 extern u32 func_020d0bf8(u32 a);
 extern Q *func_020cb648(u32 a);
 extern u32 func_020f2058(u32 a);
 extern void *func_02086094(u32 a, u32 b);
-extern void func_020110d0(void *base, u32 n, u32 size, void *cmp, void *buf);
+extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, void *buf);
 extern void func_0208610c(void *p);
 extern void func_020b37c4(void *a, s32 b, u32 c, u32 d);
 extern s32 func_020b3968(void *a);
@@ -59,7 +59,7 @@ void func_ov008_0213429c(S *s)
     for (i = 0; i < 0xcc; i++) {
         ((u32 *)(G + 4))[i] = func_020f1494((u16)(i + 0x1af));
     }
-    func_02009594(G + 0x334, 0, 0x13e0);
+    MI_CpuFill8(G + 0x334, 0, 0x13e0);
     G[0x1714] = 0;
     i = 0;
     goto c0;
@@ -155,7 +155,7 @@ d3:
     if (j3 == 10) {
         if (i != *(u16 *)(G + 0x18bc)) {
             G[0x1714]--;
-            func_02009594(&ENT(G[0x1714]), 0, 0x30);
+            MI_CpuFill8(&ENT(G[0x1714]), 0, 0x30);
         }
     } else {
         if (i == *(u16 *)(G + 0x18bc)) {
@@ -173,7 +173,7 @@ c0:
         sz = 4;
     }
     buf = func_02086094(5, sz);
-    func_020110d0(G + 0x334, G[0x1714], 0x30, func_ov008_02134284, buf);
+    MATH_QSort(G + 0x334, G[0x1714], 0x30, func_ov008_02134284, buf);
     func_0208610c(buf);
     func_020b37c4(s->x88, s->x88->h9e, G[0x1714], 0);
     if (*(u16 *)(G + 0x1718) != 0) {

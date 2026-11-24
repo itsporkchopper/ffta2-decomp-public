@@ -35,7 +35,7 @@ extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
 extern Rec *func_020b1888(void *p, s32 n);
 extern void func_020b278c(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b2574(Obj *o, void *t);
-extern s32 func_020b27f8(Obj *o, s32 a);
+extern s32 Stub_ReturnZero(Obj *o, s32 a);
 
 s32 func_020de1e4(Obj *self, s32 *msg)
 {
@@ -79,7 +79,7 @@ s32 func_020de1e4(Obj *self, s32 *msg)
         data_02131644.f20 = 0;
         break;
     default:
-        return func_020b27f8(self, 0);
+        return Stub_ReturnZero(self, 0);
     }
     return 0;
 }

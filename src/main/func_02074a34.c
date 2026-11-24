@@ -3,7 +3,7 @@
 #pragma opt_strength_reduction off
 
 extern u8 *func_020cb068(u32 a);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *func_0205d828(u8 *a, u32 b);
 extern u8 func_0206deac(u32 a);
 extern void func_02059280(u8 *a);
@@ -73,7 +73,7 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     lc:
         if (ui < 4) goto lb;
     }
-    func_02009594(&xx, 0, 0x10);
+    MI_CpuFill8(&xx, 0, 0x10);
     p = (P *)func_0205d828(b + 0x1b8 + 0x9c00, c);
     dir0 = func_0206deac(c);
     func_02059280((u8 *)p);

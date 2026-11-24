@@ -10,7 +10,7 @@ extern s32 func_0205975c(void *a);
 extern void func_02059a48(void *n, s32 f);
 extern s32 func_02065d94(u32 id);
 extern void *func_02042798(s32 n);
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020406bc(void *p);
 extern void func_0205cce4(void *n);
 extern void *func_020415d8(void *l, void *n);
@@ -56,7 +56,7 @@ void *func_020597e8(A *a, u32 id, u32 c, u32 d, u32 e)
     if (func_02065d94(id) != 0) {
         if (a->s.f5ac == 0) {
             a->s.f5ac = func_02042798(0x1a4);
-            func_02009594(a->s.f5ac, 0, 0x1a4);
+            MI_CpuFill8(a->s.f5ac, 0, 0x1a4);
             i = 0;
             goto cond;
 body:
@@ -68,7 +68,7 @@ cond:
             if (i < 5) goto body;
         }
         a->s.f5b0 = func_02042798(0x14);
-        func_02009594(a->s.f5b0, 0, 0x14);
+        MI_CpuFill8(a->s.f5b0, 0, 0x14);
         a->s.f5a8 = n;
     }
     func_0205cce4(n);

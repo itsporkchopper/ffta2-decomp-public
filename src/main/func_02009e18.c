@@ -11,7 +11,7 @@ extern void func_0200a418(void);
 extern void func_0200a640(void *);
 extern u32 *func_02009ffc(u32);
 extern void func_0200a084(u32 *);
-extern void func_0200a0bc(u32);
+extern void SND_FlushCommand(u32);
 #pragma opt_strength_reduction off
 void func_02009e18(void) {
     s32 i;
@@ -41,5 +41,5 @@ cond:
     p[1] = 0x1d;
     p[2] = (u32)data_021208c0;
     func_0200a084(p);
-    func_0200a0bc(1);
+    SND_FlushCommand(1);
 }

@@ -3,10 +3,10 @@ extern struct { u32 f0; u8 pad[0x44]; u32 f48; } data_02124774;
 typedef struct G { u32 f0; u32 f4; u8 pad[0x18]; u32 f20; u32 f24; s32 f28; s32 f2c; } G;
 extern G data_021247bc;
 extern u8 data_0212477c[];
-extern void func_02009b4c(u32 a, u32 b, u32 c, u32 d);
-extern u32 func_0200a2e4(void);
-extern void func_0200a0bc(u32 a);
-extern void func_0200a278(u32 a);
+extern void SND_StopTimer(u32 a, u32 b, u32 c, u32 d);
+extern u32 SND_GetCurrentCommandTag(void);
+extern void SND_FlushCommand(u32 a);
+extern void SND_WaitForCommandProc(u32 a);
 extern s32 func_0200781c(void *p, u32 a, u32 b);
 extern void func_0201b334(s32 a);
 extern void func_0201b304(u32 a);
@@ -19,11 +19,11 @@ void func_0201be3c(void)
     u32 r;
     if (data_02124774.f48 == 0) return;
     f = g->f2c >= 0;
-    func_02009b4c(g->f24, g->f28, f ? 1 << g->f2c : 0, 0);
+    SND_StopTimer(g->f24, g->f28, f ? 1 << g->f2c : 0, 0);
     if (f) {
-        r = func_0200a2e4();
-        func_0200a0bc(1);
-        func_0200a278(r);
+        r = SND_GetCurrentCommandTag();
+        SND_FlushCommand(1);
+        SND_WaitForCommandProc(r);
         while (func_0200781c(data_0212477c, 0, 0) != 0) {
         }
     }

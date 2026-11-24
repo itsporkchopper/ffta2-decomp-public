@@ -7,8 +7,8 @@ extern struct { u8 pad[0x18]; u32 f18; } data_02130dec;
 extern struct { u8 pad[0x76e]; u8 f76e; } data_02130510;
 extern u32 func_020b4e18(u32, s32);
 extern void func_020a5c04(P *);
-extern u32 func_02004774(void);
-extern void func_02009650(void *, u32, s32);
+extern u32 G2S_GetBG2ScrPtr(void);
+extern void MI_CpuCopy8(void *, u32, s32);
 extern void func_020bd0cc(u32);
 static inline BOOL t1(u32 a) { return (func_020b4e18(a, 8) & 1) != 0; }
 static inline BOOL t4(u32 a) { return (func_020b4e18(a, 8) & 4) != 0; }
@@ -58,11 +58,11 @@ body:
         r++;
     rc:
         if (r < 5) goto rb;
-        func_02009650(m[0], func_02004774() + (data_02130510.f76e * 5 + 0x81) * 2, 8);
-        func_02009650(m[1], func_02004774() + (data_02130510.f76e * 5 + 0xa1) * 2, 8);
-        func_02009650(m[2], func_02004774() + (data_02130510.f76e * 5 + 0xc1) * 2, 8);
-        func_02009650(m[3], func_02004774() + (data_02130510.f76e * 5 + 0xe1) * 2, 8);
-        func_02009650(m[4], func_02004774() + (data_02130510.f76e * 5 + 0x101) * 2, 8);
+        MI_CpuCopy8(m[0], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0x81) * 2, 8);
+        MI_CpuCopy8(m[1], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0xa1) * 2, 8);
+        MI_CpuCopy8(m[2], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0xc1) * 2, 8);
+        MI_CpuCopy8(m[3], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0xe1) * 2, 8);
+        MI_CpuCopy8(m[4], G2S_GetBG2ScrPtr() + (data_02130510.f76e * 5 + 0x101) * 2, 8);
         func_020bd0cc(a);
         data_02130510.f76e++;
         return;

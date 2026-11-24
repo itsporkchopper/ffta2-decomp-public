@@ -13,7 +13,7 @@ extern struct { u8 b0, b1; u8 pad[2]; s32 f4; s32 f8; } data_0211e0ec;
 extern T6 data_021316a8;
 extern void func_02084e74(u32, void *);
 extern u8 *func_02086094(u32, u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020e11dc(u8 *, u32);
 extern u32 func_0204ab94(u8 *);
 extern void func_02084f5c(u8 *, u32, u32, void *);
@@ -33,11 +33,11 @@ void func_020e1494(A *a)
     } else {
         if (a->f4_1 != 1) return;
         p = func_02086094(5, 0xc8);
-        func_02009594(p, 0, 0xc8);
+        MI_CpuFill8(p, 0, 0xc8);
         func_020e11dc(p, a->h0);
         func_02084f5c(p, func_0204ab94(p), 0, w.buf);
     }
-    func_02009594(&w.s, 0, 0x24);
+    MI_CpuFill8(&w.s, 0, 0x24);
     w.s.f8 = 1;
     w.s.f4 = 0;
     w.s.fc = 0;

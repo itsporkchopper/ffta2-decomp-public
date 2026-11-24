@@ -22,7 +22,7 @@ extern u8 *func_020672ec(void);
 extern u32 func_02070478(void *, u32, u32, void *, u32);
 extern void *data_0211e60c;
 extern void *func_020427d8(u32);
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern void *func_020415a0(void *, void *);
 extern void func_020f1358(u32, u32);
 extern s32 func_02103248(void *);
@@ -83,7 +83,7 @@ body:
         N *n;
         if (id == 0) goto next;
         n = func_020427d8(0x20);
-        func_02009594(n, 0, 0x20);
+        MI_CpuFill8(n, 0, 0x20);
         n->f10 = id;
         n->f1c = 0;
         *head = func_020415a0(*head, n);

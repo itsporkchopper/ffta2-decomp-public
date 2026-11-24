@@ -5,22 +5,22 @@ typedef struct { u32 w0, w4; T *owner; s32 count; } M;
 
 extern struct { u32 w0; T *cur; } data_0211e9c8;
 
-extern u32 func_02008b2c(void);
-extern void func_02008b40(u32);
-extern void func_02007324(void *);
+extern u32 OS_DisableInterrupts(void);
+extern void OS_RestoreInterrupts(u32);
+extern void OS_WakeupThread(void *);
 extern void func_02007ab4(T *, M *);
 
 void func_020079f8(M *m)
 {
-    u32 s = func_02008b2c();
+    u32 s = OS_DisableInterrupts();
     T *t = data_0211e9c8.cur;
 
     if (m->owner == t) {
         if (--m->count == 0) {
             func_02007ab4(t, m);
             m->owner = 0;
-            func_02007324(m);
+            OS_WakeupThread(m);
         }
     }
-    func_02008b40(s);
+    OS_RestoreInterrupts(s);
 }

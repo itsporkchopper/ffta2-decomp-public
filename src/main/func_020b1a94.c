@@ -22,7 +22,7 @@ typedef struct {
 } G;
 
 extern G data_02130fc8;
-extern void func_02009594(void *p, s32 v, u32 n);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern s32 func_020b1a70();
 extern void func_0208a780(void *work, void *base, u32 size, u32 n, void *cmp);
 
@@ -37,7 +37,7 @@ void func_020b1a94(void)
     s32 n;
     g = &data_02130fc8;
 
-    func_02009594(buf, 0, 0xe0);
+    MI_CpuFill8(buf, 0, 0xe0);
     n = 0;
     i = 0;
     goto c1;
@@ -69,7 +69,7 @@ c2:
     if (cnt > 0) {
         func_0208a780(work, buf, 8, cnt, func_020b1a70);
     }
-    func_02009594(g->b, 0, 0x70);
+    MI_CpuFill8(g->b, 0, 0x70);
     n = 0;
     i = 0;
     goto c3;

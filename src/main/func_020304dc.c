@@ -10,11 +10,11 @@ extern const char data_0211bfb0[];
 extern s32 data_0211bf9c;
 extern C *data_021289d8;
 extern u32 data_027e1368;
-extern s32 func_02014120(const char *a, const char *b);
+extern s32 strcmp(const char *a, const char *b);
 extern u8 *func_02030214(s32 n, s32 i);
 extern void func_02030adc(u8 *p, s32 n);
-extern void func_02009650(u8 *src, u8 *dst, s32 n);
-extern void func_02009594(u8 *dst, s32 v, s32 n);
+extern void MI_CpuCopy8(u8 *src, u8 *dst, s32 n);
+extern void MI_CpuFill8(u8 *dst, s32 v, s32 n);
 extern void func_0202f5fc(u8 *a, s32 n);
 extern void func_0202bdd4(u8 *a, s32 n);
 extern void func_02028fe8(u8 *a, s32 n);
@@ -36,11 +36,11 @@ s32 func_020304dc(u8 *buf, s32 size)
     s32 t;
     C *c;
 
-    if (func_02014120((const char *)buf, data_0211bfa0) == 0) {
+    if (strcmp((const char *)buf, data_0211bfa0) == 0) {
         data_0211bf9c = 10;
-    } else if (func_02014120((const char *)buf, data_0211bfa8) == 0) {
+    } else if (strcmp((const char *)buf, data_0211bfa8) == 0) {
         data_0211bf9c = 9;
-    } else if (func_02014120((const char *)buf, data_0211bfb0) == 0) {
+    } else if (strcmp((const char *)buf, data_0211bfb0) == 0) {
         data_0211bf9c = 8;
     } else {
         data_0211bf9c = 10;
@@ -74,7 +74,7 @@ body:
                 c->f23c = p;
             } else {
                 data_021289d8->f23c = func_02030214(r10, 0);
-                func_02009650(p, data_021289d8->f23c, (r10 / 16) * 16);
+                MI_CpuCopy8(p, data_021289d8->f23c, (r10 / 16) * 16);
             }
             r6 = data_021289d8->f23c;
             q = r6 + 4;
@@ -108,7 +108,7 @@ body:
                 c->f240 = p;
             } else {
                 data_021289d8->f240 = func_02030214(r10, 0);
-                func_02009650(p, data_021289d8->f240, (r10 / 16) * 16);
+                MI_CpuCopy8(p, data_021289d8->f240, (r10 / 16) * 16);
             }
             r6 = data_021289d8->f240;
             q = r6 + 4;
@@ -139,7 +139,7 @@ body:
         x7:
             r10 = (q - p) - 4;
             data_021289d8->f244 = func_02030214(r10, 0);
-            func_02009650(p, data_021289d8->f244, (r10 / 16) * 16);
+            MI_CpuCopy8(p, data_021289d8->f244, (r10 / 16) * 16);
             r6 = data_021289d8->f244;
             q = r6 + 4;
             r8 = *(s32 *)r6;
@@ -191,10 +191,10 @@ body:
             r6 = data_021289d8->f248;
             goto c2;
         b2:
-            func_02009650(q - 4, r6, (len / 16) * 16);
+            MI_CpuCopy8(q - 4, r6, (len / 16) * 16);
             t = *(u16 *)(q + 2);
             if (t == 0x600) {
-                func_02009594(r6 + len, r8, 0x7c - len);
+                MI_CpuFill8(r6 + len, r8, 0x7c - len);
                 r6 += 0x7c;
             } else if (t == 0x610) {
                 t = r6[0x13];

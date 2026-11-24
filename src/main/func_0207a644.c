@@ -6,8 +6,8 @@ typedef struct Ent {
 } Ent;
 
 extern s32 func_020b5424(s32, s32);
-extern s32 func_02011d18(s32);
-extern void func_020110d0(void *, s32, s32, void *, s32);
+extern s32 abs(s32);
+extern void MATH_QSort(void *, s32, s32, void *, s32);
 extern s32 func_0207a624(void *, void *);
 
 #pragma opt_strength_reduction off
@@ -50,15 +50,15 @@ b3:
         switch (mode) {
         case 0:
         case 2: {
-            s32 a = func_02011d18(ey - y0);
-            s32 b = func_02011d18(x0 - 1 - ex);
+            s32 a = abs(ey - y0);
+            s32 b = abs(x0 - 1 - ex);
             ent[m].key = b + (a << 8);
             break;
         }
         case 1:
         case 3: {
-            s32 a = func_02011d18(ex - x0);
-            s32 b = func_02011d18(-1);
+            s32 a = abs(ex - x0);
+            s32 b = abs(-1);
             ent[m].key = b + (a << 8);
             break;
         }
@@ -68,7 +68,7 @@ b3:
     i++;
 c3:
     if (i < n) goto b3;
-    func_020110d0(ent, m, 8, func_0207a624, 0);
+    MATH_QSort(ent, m, 8, func_0207a624, 0);
     i = 0;
     goto c4;
 b4:

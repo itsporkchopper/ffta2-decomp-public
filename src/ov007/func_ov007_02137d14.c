@@ -8,7 +8,7 @@ typedef struct { u8 n; u8 pad; u16 buf[0x201]; E e[3]; } G;
 
 extern u32 func_ov007_02136180(u32 m);
 extern u8 func_ov007_021361a4(u32 m, u32 i);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020f5eb8(u32 a, void *p, u32 r);
 extern void func_020f5ec4(u32 c);
 extern u32 func_020f52dc(u32 a, void *p, u32 r);
@@ -36,7 +36,7 @@ void func_ov007_02137d14(G *g, u32 mode)
         return;
     }
     g->n = func_ov007_02136180(mode);
-    func_02009594(g->e, 0, 0x24);
+    MI_CpuFill8(g->e, 0, 0x24);
     off = 0;
     i = 0;
     goto cond;

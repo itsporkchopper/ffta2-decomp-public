@@ -28,7 +28,7 @@ extern u32 func_ov000_01fff668(void *, u32);
 extern V16 func_ov000_01fff130(void *, u32);
 extern u32 func_ov000_01ffed38(void *, u32);
 extern void func_ov000_01ffe028(void *, void *, u32);
-extern void func_02002018(void *, void *, u32, u32, u32);
+extern void MTX_ScaleApply44(void *, void *, u32, u32, u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -79,7 +79,7 @@ b2:
     func_ov000_01ffe028(o->f30 + i, o->f3c + i * 64, 4);
     {
         V16 *p = o->f34 + i;
-        func_02002018(o->f3c + i * 64, o->f3c + i * 64, p->a, p->b, p->c);
+        MTX_ScaleApply44(o->f3c + i * 64, o->f3c + i * 64, p->a, p->b, p->c);
     }
     i++;
 c2:

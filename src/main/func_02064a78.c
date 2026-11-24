@@ -11,7 +11,7 @@ typedef struct {
     u32 f4 : 1;
 } S;
 typedef struct { S s; u8 buf[0xb0]; } L;
-extern void func_02009594(void *, u32, u32);
+extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020b5424(u32, u32);
 extern u32 func_020672ec(void);
 extern u32 func_02070acc(void *, S *);
@@ -20,13 +20,13 @@ void func_02064a78(u32 a, u32 b, u16 c)
 {
     L l;
     u32 r7, r6, r5, r4, r;
-    func_02009594(l.buf, 0, 0xb0);
+    MI_CpuFill8(l.buf, 0, 0xb0);
     r7 = func_020b5424(a, 0x2f);
     r6 = func_020b5424(a, 0x2e);
     r5 = func_020b5424(b, 0x2f);
     r4 = func_020b5424(b, 0x2e);
     r = func_020672ec();
-    func_02009594(&l.s, 0, 0x1c);
+    MI_CpuFill8(&l.s, 0, 0x1c);
     l.s.w14 = 0x1000;
     l.s.f0 = 1;
     l.s.f1 = 0;

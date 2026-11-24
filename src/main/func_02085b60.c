@@ -4,7 +4,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
-extern void func_02009650(u8 *, u8 *, u32);
+extern void MI_CpuCopy8(u8 *, u8 *, u32);
 
 void func_02085b60(u8 *dst, u8 *src, s32 a, s32 b, u8 size, s32 count, u32 pal)
 {
@@ -18,7 +18,7 @@ void func_02085b60(u8 *dst, u8 *src, s32 a, s32 b, u8 size, s32 count, u32 pal)
     u32 p3;
     s32 k;
     if (a + 1 == b - 2) {
-        func_02009650(src, dst, size);
+        MI_CpuCopy8(src, dst, size);
         return;
     }
     if (a != 0 || b != 2) {

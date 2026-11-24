@@ -24,11 +24,11 @@ src/ov013/func_ov013_021348bc.c:
     complete
     .text       start:0x021348bc end:0x02134a04
 
-src/ov013/func_ov013_02134a04.c:
+src/ov013/WH_ChangeSysState.c:
     complete
     .text       start:0x02134a04 end:0x02134a14
 
-src/ov013/func_ov013_02134a14.c:
+src/ov013/WH_SetError.c:
     complete
     .text       start:0x02134a14 end:0x02134a38
 
@@ -184,7 +184,7 @@ src/ov013/func_ov013_02135658.c:
     complete
     .text       start:0x02135658 end:0x02135668
 
-src/ov013/func_ov013_02135668.c:
+src/ov013/WH_GetSystemState.c:
     complete
     .text       start:0x02135668 end:0x02135678
 

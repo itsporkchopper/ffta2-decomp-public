@@ -2,9 +2,9 @@
 
 extern void func_ov007_02140104(u32 o, s16 *out);
 extern void func_ov007_0213f800(u32 o, s16 *out);
-extern s32 func_02002b70(s32 v);
+extern s32 FX_Sqrt(s32 v);
 extern void func_0201ebc8(u8 *p, s32 a, s32 b, s32 c, s32 d);
-extern void func_02009594(void *p, u32 v, u32 n);
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_ov007_021409f0(u8 *p, s32 a, s32 b);
 
 #pragma opt_lifetimes off
@@ -69,9 +69,9 @@ u16 func_ov007_02140bd0(u8 *p, u32 a, u32 b)
             if (dy < 0) {
                 dy = -dy;
             }
-            len = func_02002b70((dx * dx + dy * dy) << 12) / 4096;
+            len = FX_Sqrt((dx * dx + dy * dy) << 12) / 4096;
             func_ov007_0213f800(*(u32 *)(p + 0x720), sz);
-            rr = func_02002b70((sz[0] * (sz[0] * 2)) << 12) / 4096;
+            rr = FX_Sqrt((sz[0] * (sz[0] * 2)) << 12) / 4096;
             p[0x85] = 0;
             r6 = 4;
             if (len > rr) {
@@ -89,8 +89,8 @@ u16 func_ov007_02140bd0(u8 *p, u32 a, u32 b)
                 func_0201ebc8(p + 0x6ee, *(s16 *)(p + 0x6ee), 0, (s16)ny, r6);
             }
         } else {
-            func_02009594(p + 0x6d8, 0, 0x16);
-            func_02009594(p + 0x6ee, 0, 0x16);
+            MI_CpuFill8(p + 0x6d8, 0, 0x16);
+            MI_CpuFill8(p + 0x6ee, 0, 0x16);
             func_ov007_021409f0(p, (s16)nx, (s16)ny);
             p[0x85] = 0;
         }

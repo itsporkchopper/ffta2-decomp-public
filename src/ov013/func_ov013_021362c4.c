@@ -53,13 +53,13 @@ typedef struct {
     u16 f90, f92;
 } G;
 
-extern void func_02007b44(void *p, u32 n);
-extern void func_02007b60(void *p, u32 n);
-extern void func_02008e98(void);
-extern void func_02009594(void *p, s32 v, u32 n);
-extern void func_02009650(void *src, void *dst, u32 n);
-extern void func_020093e0(void *a, void *b, s32 n);
-extern void func_020093b8(void *a, void *b, s32 n);
+extern void DC_InvalidateRange(void *p, u32 n);
+extern void DC_StoreRange(void *p, u32 n);
+extern void OS_Terminate(void);
+extern void MI_CpuFill8(void *p, s32 v, u32 n);
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
+extern void MIi_CpuCopy16(void *a, void *b, s32 n);
+extern void MIi_CpuClear16(void *a, void *b, s32 n);
 extern void func_ov013_02135fc0(void);
 extern void func_ov013_02136670(void);
 extern G data_ov013_0213f5c0;
@@ -80,18 +80,18 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
     u16 r8;
     u16 r9;
     if (err != 0) return;
-    func_02007b44(p->f10, 0x100);
-    if (p->f16 == 0) func_02007b44(p->f4, 0x800);
-    if (m != (u8 *)p->f10) func_02007b44(m, 0x100);
+    DC_InvalidateRange(p->f10, 0x100);
+    if (p->f16 == 0) DC_InvalidateRange(p->f4, 0x800);
+    if (m != (u8 *)p->f10) DC_InvalidateRange(m, 0x100);
     if (*(u16 *)m >= 0x2c) {
         if (*(u16 *)m == 0x80) {
-            if (*(u16 *)(m + 2) == 0x13) func_02008e98();
+            if (*(u16 *)(m + 2) == 0x13) OS_Terminate();
             if (p->fc8 != 0) p->fc8((M *)m);
         } else if (*(u16 *)m == 0x82) {
             if (p->fcc[*(u16 *)(m + 6)] != 0) {
                 *(u32 *)(m + 0x1c) = p->f10c[*(u16 *)(m + 6)];
                 *(u16 *)(m + 0x22) = p->f14c;
-                func_02007b44(*(u8 **)(m + 8), *(u16 *)(p->f4 + 0x72));
+                DC_InvalidateRange(*(u8 **)(m + 8), *(u16 *)(p->f4 + 0x72));
                 p->fcc[*(u16 *)(m + 6)]((M *)m);
             }
         } else if (*(u16 *)m == 0x81) {
@@ -102,7 +102,7 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
         }
     } else {
         if (*(u16 *)m == 0xe && (u16)(*(u16 *)(m + 4) + 0xfff5) <= 1 && *(u16 *)(m + 2) == 0) {
-            func_02007b44(*(u8 **)(m + 8), *(u16 *)(p->f4 + 0x72));
+            DC_InvalidateRange(*(u8 **)(m + 8), *(u16 *)(p->f4 + 0x72));
         }
         t = *(u16 *)m;
         if (t == 2 && *(u16 *)(m + 2) == 0) {
@@ -139,7 +139,7 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
                 if (r5 == 7) p->f14c = p->f14c | (1 << r6);
                 else p->f14c = p->f14c & ~(1 << r6);
                 p->f150 = r7;
-                func_02009594(data_ov013_0213f610, 0, 0x44);
+                MI_CpuFill8(data_ov013_0213f610, 0, 0x44);
                 data_ov013_0213f5c0.t50 = 0x82;
                 data_ov013_0213f5c0.f52 = 0;
                 data_ov013_0213f5c0.f54 = r5;
@@ -151,9 +151,9 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
                 data_ov013_0213f5c0.f72 = p->f14c;
                 data_ov013_0213f5c0.f6a = 0xffff;
                 data_ov013_0213f5c0.f8c = w;
-                func_02009650(src, data_ov013_0213f624, 6);
-                if (r11 != 0) func_020093e0(r11, data_ov013_0213f634, 0x18);
-                else func_020093b8(0, data_ov013_0213f634, 0x18);
+                MI_CpuCopy8(src, data_ov013_0213f624, 6);
+                if (r11 != 0) MIi_CpuCopy16(r11, data_ov013_0213f634, 0x18);
+                else MIi_CpuClear16(0, data_ov013_0213f634, 0x18);
                 data_ov013_0213f5c0.f90 = (r7 == 0) ? r8 : r9;
                 if (r7 != 0) r9 = r8;
                 data_ov013_0213f5c0.f92 = r9;
@@ -171,9 +171,9 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
             }
         }
     }
-    func_02007b44(p->f10, 0x100);
+    DC_InvalidateRange(p->f10, 0x100);
     func_ov013_02136670();
     if (m == (u8 *)p->f10) return;
     *(u16 *)m |= 0x8000;
-    func_02007b60(m, 0x100);
+    DC_StoreRange(m, 0x100);
 }

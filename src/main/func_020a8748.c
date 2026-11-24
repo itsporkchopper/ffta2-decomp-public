@@ -6,14 +6,14 @@ extern struct { u32 pad[5]; u32 f14; u32 f18; u32 f1c; } data_02130da0;
 extern struct { u32 pad[4]; u32 f10; u32 f14; u32 f18; } data_02130dec;
 extern void func_020a8564(void);
 extern void *func_021143f0(s32, s32);
-extern void func_02009594(void *, s32, s32);
+extern void MI_CpuFill8(void *, s32, s32);
 #pragma opt_strength_reduction off
 void func_020a8748(void)
 {
     u32 i;
     func_020a8564();
     data_0213050c = func_021143f0(4, 0x579c);
-    func_02009594(data_0213050c, 0, 0x579c);
+    MI_CpuFill8(data_0213050c, 0, 0x579c);
     i = 0;
     goto cond;
 body:

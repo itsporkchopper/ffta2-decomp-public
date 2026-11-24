@@ -6,7 +6,7 @@ typedef struct { void *f0; u32 *f4; } GG;
 extern GG data_021301f4;
 extern u8 data_02130ef4[];
 extern s32 func_02020000(void *);
-extern void func_02009650(u32, void *, u32);
+extern void MI_CpuCopy8(u32, void *, u32);
 extern void func_020a9250(void);
 s32 func_020a929c(void)
 {
@@ -22,7 +22,7 @@ body:
         i++;
 cond:
         if (i < 4) goto body;
-        { u32 t = h[2] + (h[0] + h[1]) + 0x10; func_02009650((u32)data_021301f4.f4 + t, data_02130ef4, h[3]); }
+        { u32 t = h[2] + (h[0] + h[1]) + 0x10; MI_CpuCopy8((u32)data_021301f4.f4 + t, data_02130ef4, h[3]); }
         func_020a9250();
         return 1;
     }

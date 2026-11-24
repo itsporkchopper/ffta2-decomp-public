@@ -5,11 +5,11 @@ typedef struct { u32 f0; u32 f4; } H;
 extern G data_02120b20;
 extern H data_02121160;
 extern void func_020099d8(u32, u32, u32, u32);
-extern void func_0200fdf0(u32, u32);
+extern void CARDi_SetRomOp(u32, u32);
 void func_0200fe50(void) {
     G *g = (G *)(u32)&data_02120b20;
     H *h = (H *)(u32)&data_02121160;
     func_020099d8(g->f28, 0x04100010, g->f20, 0x200);
-    func_0200fdf0((g->f1c >> 8) | 0xb7000000, g->f1c << 24);
+    CARDi_SetRomOp((g->f1c >> 8) | 0xb7000000, g->f1c << 24);
     *(vu32 *)0x040001a4 = h->f4;
 }

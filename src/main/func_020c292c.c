@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; s32 (*fn)(s32); } O;
 typedef struct { s32 f0; s32 f4; } T;
-extern void func_02006be8(void *);
+extern void OS_SPrintf(void *);
 extern s32 func_0201fa04(s32);
 extern s32 func_0201fe38(void *);
 extern s32 func_0201fea0(s32);
@@ -13,7 +13,7 @@ s32 func_020c292c(O *o, s32 a, s32 b, T *t)
 {
     u8 buf[0x104];
     s32 r;
-    func_02006be8(buf);
+    OS_SPrintf(buf);
     while (func_0201fa04(o->fn(1)) == 0) {
     }
     t->f0 = func_0201fe38(buf);

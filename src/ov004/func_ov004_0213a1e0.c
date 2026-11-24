@@ -3,7 +3,7 @@
 #pragma opt_lifetimes off
 
 typedef struct { u32 a; u32 b; u8 *p; } G;
-extern G data_ov004_0213e0c8;
+extern G gAuction;
 typedef struct { u32 pad[3]; void (*cb)(int); } A;
 typedef struct {
     u16 a;
@@ -27,7 +27,7 @@ void func_ov004_0213a1e0(A *arg)
     int done;
     int off;
     int cnt;
-    E *e = (E *)(data_ov004_0213e0c8.p + 0xa10);
+    E *e = (E *)(gAuction.p + 0xa10);
     int i;
 /*E*/
 

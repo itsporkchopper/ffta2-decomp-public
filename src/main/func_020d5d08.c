@@ -24,7 +24,7 @@ extern G *data_021315e4;
 extern const char data_0211dbb4[];
 extern const char data_0211dbc8[];
 extern s32 func_020d3d18(void);
-extern void func_02006be8(u8 *, const char *);
+extern void OS_SPrintf(u8 *, const char *);
 extern void *func_020d3d48(u8 *);
 extern s32 func_0208f8b8(void);
 extern s32 func_020d4a44(G *);
@@ -54,7 +54,7 @@ void func_020d5d08(void)
         b = 0;
         if (ent->h2 != 0xffff) {
             if (g->p80 == 0) {
-                func_02006be8(buf, data_0211dbb4);
+                OS_SPrintf(buf, data_0211dbb4);
                 data_021315e4->p80 = func_020d3d48(buf);
             }
             g = data_021315e4;
@@ -66,7 +66,7 @@ void func_020d5d08(void)
         }
         if (ent->h4 != 0xffff) {
             if (g->p84 == 0) {
-                func_02006be8(buf, data_0211dbc8);
+                OS_SPrintf(buf, data_0211dbc8);
                 data_021315e4->p84 = func_020d3d48(buf);
             }
             g = data_021315e4;

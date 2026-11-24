@@ -10,7 +10,7 @@ extern void func_020b278c(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b25c8(u8 *p);
 extern void func_020b1fdc(u8 *p);
 extern void func_020b2658(u8 *p);
-extern s32 func_020b27f8(u8 *p, u32 v);
+extern s32 Stub_ReturnZero(u8 *p, u32 v);
 extern u16 data_ov007_021427b0[];
 
 #pragma opt_strength_reduction off
@@ -60,7 +60,7 @@ s32 func_ov007_0213ee54(u8 *p, u32 *m)
         }
         break;
     default:
-        return func_020b27f8(p, 0);
+        return Stub_ReturnZero(p, 0);
     }
     return 0;
 }

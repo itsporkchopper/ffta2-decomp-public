@@ -5,7 +5,7 @@ typedef struct { u32 f0; u32 f4; u8 f8; u8 pad9[3]; u32 fc; } H;
 typedef struct { u16 a; u8 b2; u8 pad2; u32 pad3; } S2;
 typedef struct { u8 a; u8 b; u16 w; } Out;
 typedef struct { u16 pad : 3; u16 f3 : 5; } Out2;
-extern void func_02009594(void *p, s32 v, s32 n);
+extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u8 func_020a0788(void);
 extern s32 func_0206d8f4(s32 a);
 extern void func_0206d6d8(void);
@@ -34,7 +34,7 @@ extern s32 func_020e0274(s32 *r);
 extern void func_02049518(void *o, s32 a, s32 b, s32 c, s32 e);
 extern s32 func_0201ead8(void);
 extern s32 func_020ca450(void);
-extern s32 func_020ca3f8(u8 *a, u8 *b);
+extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca7b4(s32 h, u32 x, u32 y, s32 z);
 extern void func_020a2ae8(s32 a);
 extern void func_020479fc(s32 a, s32 b);
@@ -83,7 +83,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
     s32 flag30;
     s32 v2;
     s32 ok;
-    func_02009594(arr138, 0, 0x48);
+    MI_CpuFill8(arr138, 0, 0x48);
     irq = func_020a0788();
     if (*(u32 *)(g + 0xc930) & 1) {
         flag34 = 1;
@@ -114,7 +114,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         }
     }
     i9 = 0;
-    func_02009594(&s70, 0, 8);
+    MI_CpuFill8(&s70, 0, 8);
     if (p9 != 0) {
         s70.a = 0x235b;
     } else if (p10 != 0) {
@@ -190,7 +190,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         }
         r10 = func_0201ead8();
         if (func_020ca450() & 2) {
-            if (func_020ca3f8(&s55, &s54) != 0) {
+            if (Touch_GetPos(&s55, &s54) != 0) {
                 if (func_020ca7b4(h3c, s55, s54, 0x10) >= 0) {
                     r10 = 1;
                 } else {
@@ -245,7 +245,7 @@ L3c50:
                         func_020479fc(0, 0);
                         func_0206d8f4(flag34);
                     } else {
-                        func_02009594(&s70, 0, 8);
+                        MI_CpuFill8(&s70, 0, 8);
                         s70.b2 = 2;
                         func_020478e4(func_0205d820(ent), 1, 0, &s70);
                         func_0206d8f4(flag34);
