@@ -119,11 +119,11 @@ OS_ResetSystem
 OS_UnlockCartridgeAlias
 func_0200d44c
 OSi_WaitVCount0
-func_0200d6cc
-func_0200d70c
+CP_SaveContext
+CPi_RestoreContext
 _ffix
 func_ov008_0213429c
-func_0200f1ac
+RtcWaitBusy
 # 2026-11-23: the 18 NitroSDK BIOS call stubs in the secure area (Thumb
 # `svc #N; bx lr`, some with a mov before or after): each verified in
 # match.py asm. C cannot express svc without inline asm.
