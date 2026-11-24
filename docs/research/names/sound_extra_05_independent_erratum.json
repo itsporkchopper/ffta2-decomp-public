@@ -1,0 +1,48 @@
+{
+  "kind": "additive independent reason-only erratum",
+  "baseline": "b7c8ec67523afb20645bea8557ce0f3568c8de2b",
+  "original_tsv_sha256": "35ee18086651bf760c068a4a581681446e971715ec0f717566af0a53c964048b",
+  "reviewed_tsv_sha256": "abf3bc8fe778d7457b72229ba24f9557c5496b55358242e93544ed6ecc7ff2c0",
+  "original_evidence_sha256": "d5a6117bf36db216ed93ab61c8e8343effcf2a1d00ae9b3be9dbf128f09c35b6",
+  "original_candidates_sha256": "4e91661e3a5b93c82aacf0059c5f2891fb0249e51bc351127eab65a1b0e0dc08",
+  "original_inventory_sha256": "fefd681e5883705a688e6ed32119baa2dcc753234e059f79dff2e32276db7667",
+  "original_package_preserved": true,
+  "first_four_tuples_and_order_preserved": true,
+  "changed_fifth_column_rows": [
+    {
+      "old": "func_02028b74",
+      "new": "EfxTransform_EvaluateFirstAttachmentMatrix",
+      "original_reason": "Complete four-kind dispatcher chooses the first attached matrix adapter using actual descriptor+9e. All incoming BuildMatrices/node-position callers and all four targets/output-address r1 forwarding are verified; defaults and void ABI unchanged.",
+      "corrected_reason": "Complete four-kind dispatcher chooses the first attached matrix adapter using actual descriptor+9e. The sole incoming BuildMatrices caller and all four targets/output-address r1 forwarding are verified; defaults and void ABI unchanged.",
+      "sole_incoming": [
+        {
+          "source_module": "main",
+          "source_function": "EfxTransform_BuildMatrices",
+          "site": "0x20288e8",
+          "word": "0xeb0000a1",
+          "target": "0x2028b74",
+          "target_module": "main"
+        }
+      ]
+    },
+    {
+      "old": "func_02028bbc",
+      "new": "EfxTransform_EvaluateSecondAttachmentMatrix",
+      "original_reason": "Complete four-kind dispatcher chooses the second attached matrix adapter using actual descriptor+9e. All incoming BuildMatrices/node-position callers and all four targets/output-address r1 forwarding are verified; defaults and void ABI unchanged.",
+      "corrected_reason": "Complete four-kind dispatcher chooses the second attached matrix adapter using actual descriptor+9e. The sole incoming BuildMatrices caller and all four targets/output-address r1 forwarding are verified; defaults and void ABI unchanged.",
+      "sole_incoming": [
+        {
+          "source_module": "main",
+          "source_function": "EfxTransform_BuildMatrices",
+          "site": "0x2028920",
+          "word": "0xeb0000a5",
+          "target": "0x2028bbc",
+          "target_module": "main"
+        }
+      ]
+    }
+  ],
+  "scope": "Only the two matrix-dispatcher reason strings in original TSV and corresponding candidate reason fields are superseded. Original evidence already correctly counts one incoming BuildMatrices call for each matrix dispatcher. The two position-dispatcher reasons retain their proved BuildMatrices and node-position callers.",
+  "name_changes": 0,
+  "production_changes": 0
+}

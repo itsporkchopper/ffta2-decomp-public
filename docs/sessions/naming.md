@@ -1,39 +1,40 @@
 # Naming campaign
 
 Goal active: meaningful names for functions/globals/parameters/locals/fields.
-No push authorized/performed. Branch agent/naming;base/main HEAD923799fd.
-Twenty-two full ROM gates PASS;checkpoint23 applied,not committed/landed.
+No push. Branch agent/naming;main stillb7c8ec67,24changes uncommitted.
+23 ROM gates PASS;latest87860 exit0,all7626functions match.
 ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001.
-Through23:2474 campaign names,4139 scoped bindings;2781 named symbols.
-Anonymous:5274 functions,1364 data,523 BSS,3 labels. Registry2752.
-Ledger2561:2474 unique accepts,87 historical drops,83 unresolved IDs.
+Through24applied:2497 campaign names,4345 scoped bindings;2804named.
+Anonymous:5251functions,1364data,523BSS,3labels. Registry2775.
+Ledger2584:2497unique accepts,87historical drops,83unresolved IDs.
 
-Checkpoint23:46 symbols(45 functions+one complete4-byte data pair),
-92 scoped bindings/27 owners/325 token edits. All27 MATCH,72 briefs PASS.
-ExactCurve patchfb1b2cf7;354 artifacts+independent1762260a verdict PASS.
-Game13reviewed92886580 andAuction33reviewed89fd90 canonical inputs;
-both independent PASS,2+9 reason-only corrections,names/actions/order exact.
-Positive full-source/map/getter audit:zero landed default-policy bindings
-need correction. Current27 scope delta exact,zero316 Auction-model overlap.
-Global46valid0refused;110 files rewritten,45 moves;asm_ref guard-cleared.
-Exact2515-ledger prefix+46 appended;all four resolved-drop histories intact.
-Durable copies:curve map/evidence,four exact errata MD/JSON,full composite
-reports and all three unresolved tables. Counts include bare kind:bss.
-Selftests session15560 exit0,both Python3.9 runs and final audit PASS.
+24source:exact Auction27/145patch79502b3b +Inventory15/61b99b28a8
+then23Sound05 reviewed aliasesabf3bc8f;206bindings/42owners/877edits.
+All42MATCH (86032/9628 exit0),all65pre-edit briefs,allapprovedhashes PASS.
+Global23apply96914 exit0:29rewritten files/23moves;asm_ref guardcleared.
+Exact2561rawledger prefix+23 appended;all accepted-old/new IDs unique.
+Seven new durable files:four exact scope map/evidence copies,Sounderratum
+MD/JSON,andfull compositeevidence-2026-11-24-effect-auction-inventory.md.
+All3original+independent reports/all3leads tables/primary geometryreceipt
+preserved;no type/ABI/source correction. Current source is stable.
 
-Next:SoundExtra05(name_sound_01) exact23 anonymous curve functions;
-initial raw/proposed92 copies frozen;whole contracts/callers/ROM pending.
-Actual current stage:923799fd+92patch+46aliases,registry2752/ledger2561.
-Its95 raw models have zero46 old-symbol refs;compose exact92 patch and
-preserve initial raw snapshots/stage labels with measured correction.
-Next:AuctionLocals02(name_script_04),new bindings in32 approved owners;
-exclude all24 maps and preserve prior binding identities;partition pending.
-Source root explicitly NAMING;investigators make no production edits.
+SDK1 owns final aggregate24audit,using audited private composer;final
+source7711paths/counts/module-kind-address-size-order proof PASS.
+Docsready;selftests3929 exit0,both Python3.9 runs and finalaudit PASS.
+Review8 originalpartialcomposer/WIP preserved,not a final24verdict.
+Inventory approval uses decision=approve/empty singularfix/drop,notstatus;
+rootguard corrected before writes;all61newdecl/24oldidentities verified.
 
-Allocator erratum additive;Mem_AllocFromHeap input3 ignored,input4 signed32;
-Mem_AllocSigned(heapId,signedSize) forwards6. Current names remain correct.
-Bounded-data plan/addendum read-only,not implemented. Unknown tails remain
-SortCenterX/NNS player/EFX cache;no duplicate-address aliases introduced.
-Four resolved-drop IDs each retain exact old drop+one acceptance:
+Next:EFX06 authorSDK1 FROZEN25functions/0globals,2held+5totalleads.
+Review8 independent review active;264artifacts/all7644raw+68inputs/77
+models and current42patch+23alias composition PASS;semantic replay pending.
+Next:UnitExtra01 authorGameb1 exact25candidate partition frozen;8335raw
+files/593decision inputs preserved. Root25briefs PASS67830.
+Search only(no allocation),reroll bounded42,and tile round-trip proved;
+efde8 older research lead preserved with separate closure,notcanonicaldrop.
+Source explicitly NAMING;investigators make no production edits.
+All allocator/helper/default-policy errata remain authoritative.
+Bounded-data plan/addendum read-only;unknown tails remain unclassified.
+Four resolved-drop IDs preserve exact old drop+one acceptance:
 02027e44,02027de8,020496cc,020290b4. Never overwrite history.
 Artifacts:build/research/names/naming-pass1. Other sessions stay paused.
