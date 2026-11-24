@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_020a1734(u32);
+extern u32 GraphicsHeap_GetUsedSizeById(u32);
 u32 func_020a2824(void) {
-    return func_020a1734(1) == 0;
+    return GraphicsHeap_GetUsedSizeById(1) == 0;
 }

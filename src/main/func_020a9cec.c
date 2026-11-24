@@ -14,7 +14,7 @@ extern s32 MenuGraphics_FinishTilemapLoad(void *);
 extern void func_0210241c(void *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_021025a8(void *, s32, s32);
-extern s32 func_020a2148(s32, s32);
+extern s32 SubBgChar_AllocTiles(s32, s32);
 extern void DC_FlushRange(void *, s32);
 extern void GXS_LoadBG1Char(void *, s32, s32);
 extern void Mem_FreeThunk(void *);
@@ -49,7 +49,7 @@ s32 func_020a9cec(void)
     }
     if (func_02101f58(&data_02130e10) != 0) {
         if (data_02130e10.f1c == -1) {
-            data_02130e10.f1c = func_020a2148(1, 0x14);
+            data_02130e10.f1c = SubBgChar_AllocTiles(1, 0x14);
             DC_FlushRange(data_02130e10.f18 + 0x2000, 0x280);
             GXS_LoadBG1Char(data_02130e10.f18 + 0x2000, data_02130e10.f1c << 5, 0x280);
             Mem_FreeThunk(data_02130e10.f18);

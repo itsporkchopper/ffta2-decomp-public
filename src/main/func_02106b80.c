@@ -5,8 +5,8 @@ typedef struct { u32 f0; u32 f4; u8 f8; u8 f9; } L;
 extern u8 data_0211e838[];
 extern u8 data_0211e844[];
 extern u32 data_0212f280;
-extern void func_0211431c(void);
-extern void func_0211426c(void);
+extern void ResourceHeap_Shutdown(void);
+extern void ResourceHeap_InitCompactLayout(void);
 extern void func_020a4768(void *);
 extern void func_020a477c(void *);
 extern void func_02107130(void);
@@ -24,8 +24,8 @@ void func_02106b80(S *a, s32 b)
     L l;
     s32 i;
     if (b == 0) {
-        func_0211431c();
-        func_0211426c();
+        ResourceHeap_Shutdown();
+        ResourceHeap_InitCompactLayout();
     }
     func_020a4768(&l);
     l.f4 = (u32)data_0211e838;

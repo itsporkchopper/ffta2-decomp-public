@@ -5,14 +5,14 @@ extern E gHeaps[];
 extern u8 gHeapEntryPools[];
 extern u8 data_0212f140[];
 extern u8 data_0212f148[];
-extern void func_020862b4(void *, void *, u32);
+extern void Heap_ResetFreeRegions(void *, void *, u32);
 extern R *Pool_AllocEntryThunk(void *, u32, u32);
 extern void DList_Append(R *, void *);
-extern void func_020a16c8(u32);
+extern void GraphicsHeap_ResetById(u32);
 void func_020a1ac0(void) {
     R *r;
-    func_020862b4(data_0212f140, gHeapEntryPools, 4);
-    func_020a16c8(1);
+    Heap_ResetFreeRegions(data_0212f140, gHeapEntryPools, 4);
+    GraphicsHeap_ResetById(1);
     gHeaps[1].a = 0x40000;
     gHeaps[1].b = 0x14000;
     r = Pool_AllocEntryThunk(gHeapEntryPools, 4, 0x14);

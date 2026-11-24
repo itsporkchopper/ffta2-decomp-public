@@ -2,11 +2,11 @@
 typedef struct { u8 pad[0xc]; u16 fc; u8 pad2[0xa]; void *f18; } T;
 typedef struct { s32 f0; s32 f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; s32 f10; T *f14; } E;
 extern T *func_020a2c7c(s32);
-extern E *func_020a3bac(void);
+extern E *UiResource_GetFreeLoadRequest(void);
 extern void func_020a3250(T *, s32, u32);
 T *func_020a40c0(s32 a, s32 b, u32 c) {
     T *t = func_020a2c7c(b);
-    E *e = func_020a3bac();
+    E *e = UiResource_GetFreeLoadRequest();
     e->f8 = 2;
     e->fa = 1;
     e->f14 = t;

@@ -15,7 +15,7 @@ extern const s32 data_0211e448[];
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0201d65c(void);
 extern void OS_SPrintf(char *buf, const char *fmt, s32 a, s32 b);
-extern s32 func_02049018(char *name, u32 *sz, CB *c);
+extern s32 File_OpenForRead(char *name, u32 *sz, CB *c);
 extern s32 Mem_AllocHeap5Tail(u32 sz);
 extern void FileEntry_StartRead(s32 a, s32 b, u32 c);
 extern s32 func_020ee278(s32 *a, s32 n);
@@ -37,7 +37,7 @@ s32 func_020ee3ac(S *s, CB *c)
     goto cond;
 body:
     OS_SPrintf(buf, data_0211e468, func_0201d65c(), data_0211e448[i]);
-    h[i] = func_02049018(buf, &v, c);
+    h[i] = File_OpenForRead(buf, &v, c);
     x = Mem_AllocHeap5Tail(v);
     FileEntry_StartRead(h[i], x, v);
     ((s32 *)((u8 *)s + 0x6bc))[i] = x;

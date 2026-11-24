@@ -10,7 +10,7 @@ extern void UnitRoster_GetArray(void);
 extern void func_0208abe0(void);
 extern void func_02041e44(s32, s32);
 extern void func_02041e74(s32);
-extern u16 *func_0201f54c(void);
+extern u16 *Scene_GetPreviousState(void);
 extern s32 func_020918d4(void);
 extern void func_020918e4(s32);
 extern void func_02091984(s32);
@@ -42,7 +42,7 @@ void func_0208a94c(T *t)
         func_02041e44((s32)abs_0000000b, 1);
         return;
     case 1:
-        p = func_0201f54c();
+        p = Scene_GetPreviousState();
         r = *p;
         t->f8 = 2;
         if (func_020918d4() == 10) {

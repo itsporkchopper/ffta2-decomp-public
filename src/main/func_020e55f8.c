@@ -54,7 +54,7 @@ extern void func_020e62e0(u32 h, void *p);
 extern void SndPlayer_Start(void *p, u32 v);
 extern void SndPlayer_FadeVolume(u32 a, u32 b, u32 c);
 extern const u32 data_0211b188[];
-extern u32 func_020a2aac(u32 v);
+extern u32 Sound_HasCommonBank(u32 v);
 extern void Sound_PlayMenuEffect(u32 v);
 extern void Sound_PlayBattleEffect(u32 v);
 extern void Sound_PlayMenuExtEffect(u32 v);
@@ -252,7 +252,7 @@ top:
         u16 lo = x;
         u16 idx = (s32)x >> 16;
         r6 = 1;
-        if (func_020a2aac(data_0211b188[idx]) != 0) {
+        if (Sound_HasCommonBank(data_0211b188[idx]) != 0) {
             switch (idx) {
             case 0: Sound_PlayMenuEffect(lo); break;
             case 1: Sound_PlayBattleEffect(lo); break;

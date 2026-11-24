@@ -10,7 +10,7 @@ extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void func_020cba08(void);
 extern void func_02088618(void);
-extern void func_020a152c(void);
+extern void GraphicsHeap_Shutdown(void);
 
 void func_020887b0(void)
 {
@@ -30,5 +30,5 @@ void func_020887b0(void)
     func_02083d20();
     func_020cba08();
     func_02088618();
-    func_020a152c();
+    GraphicsHeap_Shutdown();
 }

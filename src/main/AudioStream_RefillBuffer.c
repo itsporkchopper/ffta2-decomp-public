@@ -24,22 +24,22 @@ typedef struct {
 extern s8 gAudioStreamActive;
 extern u8 *gAudioStreamBuffer;
 extern s8 gAudioStreamDrainCountdown;
-extern s32 data_021277bc;
+extern s32 gAudioStreamRemainingBytes;
 extern Hdr *gAudioStreamHeader;
 extern Rd gAudioStreamFile;
-extern s32 data_021277c0[];
-extern s32 data_0212778c;
-extern s32 data_02127788;
-extern s32 data_021277e0;
-extern s32 data_021277dc;
-extern P8 data_02127780;
-extern P8 data_02127770;
-extern P8 data_02127778;
-extern P8 data_02127768;
-extern s32 data_021277b8;
-extern s32 data_02127794;
-extern s32 data_0212779c;
-extern s32 data_021277d8;
+extern s32 gAudioStreamFileHeader[];
+extern s32 gAudioStreamDecodedSamplePosition;
+extern s32 gAudioStreamLoopBlockStartSample;
+extern s32 gAudioStreamLoopFileOffset;
+extern s32 gAudioStreamLoopStartSample;
+extern P8 gAudioStreamImaDecoder0;
+extern P8 gAudioStreamLoopImaDecoder0;
+extern P8 gAudioStreamImaDecoder1;
+extern P8 gAudioStreamLoopImaDecoder1;
+extern s32 gAudioStreamLoopRemainingBytes;
+extern s32 gAudioStreamCarrySampleCount;
+extern s32 gAudioStreamCarrySampleOffset;
+extern s32 gAudioStreamLoopEndSample;
 extern s32 data_02127798;
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -82,16 +82,16 @@ void AudioStream_RefillBuffer(s32 bufferHalf)
         return;
     }
     firstDecodedBlock = (u16 *)(gAudioStreamBuffer + 0x2480);
-    remainingBytes = data_021277bc;
+    remainingBytes = gAudioStreamRemainingBytes;
     secondDecodedBlock = (u16 *)(gAudioStreamBuffer + 0x2c80);
     if (remainingBytes <= 0) {
         FS_SeekFile(&gAudioStreamFile, (gAudioStreamHeader->markerCount - 1) * 8 + 0x24, 0);
-        m = data_021277c0[1] - 0x10;
+        m = gAudioStreamFileHeader[1] - 0x10;
         u = m - 0x14;
-        data_021277bc = u - ((gAudioStreamHeader->markerCount - 1) << 3);
+        gAudioStreamRemainingBytes = u - ((gAudioStreamHeader->markerCount - 1) << 3);
         AudioStream_ResetImaStates();
-        data_0212778c = 0;
-        data_02127788 = 0;
+        gAudioStreamDecodedSamplePosition = 0;
+        gAudioStreamLoopBlockStartSample = 0;
         return;
     }
     writtenSamples = 0;
@@ -99,31 +99,31 @@ void AudioStream_RefillBuffer(s32 bufferHalf)
     case 0:
         break;
     case 1:
-        if (data_021277e0 == 0) {
-            k = data_021277dc;
-            m = data_0212778c;
+        if (gAudioStreamLoopFileOffset == 0) {
+            k = gAudioStreamLoopStartSample;
+            m = gAudioStreamDecodedSamplePosition;
             if (m <= k && k < m + 0x400) {
-                data_02127770.predictorFx8 = data_02127780.predictorFx8;
-                data_02127770.stepIndex = data_02127780.stepIndex;
-                data_02127768.predictorFx8 = data_02127778.predictorFx8;
-                data_02127768.stepIndex = data_02127778.stepIndex;
-                data_021277b8 = remainingBytes;
-                data_021277e0 = gAudioStreamFile.filePosition - gAudioStreamFile.fileStartOffset;
-                data_02127788 = m;
+                gAudioStreamLoopImaDecoder0.predictorFx8 = gAudioStreamImaDecoder0.predictorFx8;
+                gAudioStreamLoopImaDecoder0.stepIndex = gAudioStreamImaDecoder0.stepIndex;
+                gAudioStreamLoopImaDecoder1.predictorFx8 = gAudioStreamImaDecoder1.predictorFx8;
+                gAudioStreamLoopImaDecoder1.stepIndex = gAudioStreamImaDecoder1.stepIndex;
+                gAudioStreamLoopRemainingBytes = remainingBytes;
+                gAudioStreamLoopFileOffset = gAudioStreamFile.filePosition - gAudioStreamFile.fileStartOffset;
+                gAudioStreamLoopBlockStartSample = m;
             }
         }
-        if (data_02127794 > 0) {
-            k = data_02127794 * 2;
-            MIi_CpuCopy16(secondDecodedBlock + data_0212779c, secondRingOut, k);
-            MIi_CpuCopy16(firstDecodedBlock + data_0212779c, firstRingOut, k);
-            writtenSamples += data_02127794;
+        if (gAudioStreamCarrySampleCount > 0) {
+            k = gAudioStreamCarrySampleCount * 2;
+            MIi_CpuCopy16(secondDecodedBlock + gAudioStreamCarrySampleOffset, secondRingOut, k);
+            MIi_CpuCopy16(firstDecodedBlock + gAudioStreamCarrySampleOffset, firstRingOut, k);
+            writtenSamples += gAudioStreamCarrySampleCount;
         }
         break;
     case 2:
         break;
     }
     AudioStream_ReadDecodeChunk();
-    data_0212778c += 0x400;
+    gAudioStreamDecodedSamplePosition += 0x400;
     switch (gAudioStreamHeader->kind) {
     case 0:
         MIi_CpuCopyFast(firstDecodedBlock, firstRingOut, 0x800);
@@ -134,9 +134,9 @@ void AudioStream_RefillBuffer(s32 bufferHalf)
     default:
         return;
     }
-    if (data_021277d8 <= data_0212778c) {
-        t = data_021277d8 & 0x3ff;
-        data_0212778c = data_02127788;
+    if (gAudioStreamLoopEndSample <= gAudioStreamDecodedSamplePosition) {
+        t = gAudioStreamLoopEndSample & 0x3ff;
+        gAudioStreamDecodedSamplePosition = gAudioStreamLoopBlockStartSample;
         j = 0;
         do {
             firstRingOut[writtenSamples] = firstDecodedBlock[j];
@@ -144,18 +144,18 @@ void AudioStream_RefillBuffer(s32 bufferHalf)
             j++;
             writtenSamples++;
         } while (j != t && writtenSamples != 0x400);
-        data_02127780.predictorFx8 = data_02127770.predictorFx8;
-        data_02127780.stepIndex = data_02127770.stepIndex;
-        data_02127778.predictorFx8 = data_02127768.predictorFx8;
-        data_02127778.stepIndex = data_02127768.stepIndex;
-        data_021277bc = data_021277b8;
-        FS_SeekFile(&gAudioStreamFile, data_021277e0, 0);
-        k = data_021277dc & 0x3ff;
+        gAudioStreamImaDecoder0.predictorFx8 = gAudioStreamLoopImaDecoder0.predictorFx8;
+        gAudioStreamImaDecoder0.stepIndex = gAudioStreamLoopImaDecoder0.stepIndex;
+        gAudioStreamImaDecoder1.predictorFx8 = gAudioStreamLoopImaDecoder1.predictorFx8;
+        gAudioStreamImaDecoder1.stepIndex = gAudioStreamLoopImaDecoder1.stepIndex;
+        gAudioStreamRemainingBytes = gAudioStreamLoopRemainingBytes;
+        FS_SeekFile(&gAudioStreamFile, gAudioStreamLoopFileOffset, 0);
+        k = gAudioStreamLoopStartSample & 0x3ff;
         if (j == t) {
             goto cond;
         body:
             AudioStream_ReadDecodeChunk();
-            data_0212778c += 0x400;
+            gAudioStreamDecodedSamplePosition += 0x400;
             j = k;
             do {
                 firstRingOut[writtenSamples] = firstDecodedBlock[j];
@@ -166,12 +166,12 @@ void AudioStream_RefillBuffer(s32 bufferHalf)
             k = 0;
         cond:
             if (writtenSamples < 0x400) goto body;
-            data_02127794 = 0x400 - j;
+            gAudioStreamCarrySampleCount = 0x400 - j;
         } else {
-            data_02127794 = t - j;
+            gAudioStreamCarrySampleCount = t - j;
             data_02127798 = k;
         }
-        data_0212779c = j & 0x3ff;
+        gAudioStreamCarrySampleOffset = j & 0x3ff;
         return;
     }
         j = data_02127798;
@@ -186,8 +186,8 @@ void AudioStream_RefillBuffer(s32 bufferHalf)
         writtenSamples += k;
         u = j + k;
         k = u & 0x3ff;
-        data_0212779c = k;
-        data_02127794 = 0x400 - u;
+        gAudioStreamCarrySampleOffset = k;
+        gAudioStreamCarrySampleCount = 0x400 - u;
         data_02127798 = 0;
         if (writtenSamples >= 0x400) {
             return;
@@ -195,11 +195,11 @@ void AudioStream_RefillBuffer(s32 bufferHalf)
         AudioStream_ReadDecodeChunk();
         k = 0x400 - writtenSamples;
         j = k * 2;
-        t = data_0212778c + 0x400;
-        data_0212778c = t;
+        t = gAudioStreamDecodedSamplePosition + 0x400;
+        gAudioStreamDecodedSamplePosition = t;
         MIi_CpuCopy16(secondDecodedBlock, secondRingOut + writtenSamples, j);
         MIi_CpuCopy16(firstDecodedBlock, firstRingOut + writtenSamples, j);
-        data_0212779c = k & 0x3ff;
-        data_02127794 = 0x400 - k;
+        gAudioStreamCarrySampleOffset = k & 0x3ff;
+        gAudioStreamCarrySampleCount = 0x400 - k;
         return;
 }

@@ -4,9 +4,9 @@ typedef struct {
 } Q;
 extern struct { u8 *p; Q *q; } data_02131b7c;
 extern const u8 data_0211b3f4[];
-extern void func_0211431c(void);
-extern void func_0211426c(void);
-extern void func_0211408c(void);
+extern void ResourceHeap_Shutdown(void);
+extern void ResourceHeap_InitCompactLayout(void);
+extern void ResourceHeap_InitDefaultLayout(void);
 extern u32 ResourceLoad_Start(const u8 *, s32, u8 *);
 extern void ResourceLoad_RequestDestroy(u32);
 extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
@@ -30,8 +30,8 @@ s32 func_020f8434(u8 *self, u32 *msg)
     s32 t;
     switch (*msg) {
     case 1:
-        func_0211431c();
-        func_0211426c();
+        ResourceHeap_Shutdown();
+        ResourceHeap_InitCompactLayout();
         self[0x81] = 0;
         self[0x82] = 0;
         *(u32 *)(self + 0x84) = 0;
@@ -97,8 +97,8 @@ s32 func_020f8434(u8 *self, u32 *msg)
         }
         ResourceLoad_RequestDestroy(*(u32 *)(self + 0xe0));
         data_02131b7c.p = 0;
-        func_0211431c();
-        func_0211408c();
+        ResourceHeap_Shutdown();
+        ResourceHeap_InitDefaultLayout();
         break;
     default:
         return Stub_ReturnZero(self, 0);

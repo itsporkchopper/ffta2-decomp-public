@@ -37,7 +37,7 @@ extern s32 func_020f8eac(void);
 extern void func_020880bc(s32, s32);
 extern s32 func_020f8e6c(void);
 extern void func_02088108(s32, s32);
-extern s32 func_020a1734(s32);
+extern s32 GraphicsHeap_GetUsedSizeById(s32);
 extern void SndPlayer_FadeOutAndStop(u32, s32);
 extern void func_020f8cc4(S *);
 extern void GX_SetGraphicsMode(s32, s32, s32);
@@ -167,7 +167,7 @@ void func_020f8edc(S *self)
         WAIT(1);
     }
     for (;;) {
-        if (func_020a1734(1) == 0) {
+        if (GraphicsHeap_GetUsedSizeById(1) == 0) {
             SndPlayer_FadeOutAndStop(gDualScreen3D.fc, 4);
             WAIT(6);
             func_020f8cc4(self);

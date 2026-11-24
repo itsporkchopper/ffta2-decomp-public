@@ -26,9 +26,9 @@ extern u32 Mem_AllocFromHeap(u32, s32, s32, s32);
 extern void FileEntry_StartRead(u32, u32, s32);
 extern u32 FileEntry_OpenPacked(u32, void *, u32, s32);
 extern u32 EventAudio_LoadMidi(u32);
-extern s32 func_020a2aac(u32);
+extern s32 Sound_HasCommonBank(u32);
 extern void Sound_UnloadCommonBanks(u32);
-extern void func_020a2a08(u32);
+extern void Sound_RequestCommonBanks(u32);
 extern void func_020a4ed4(u32, u32);
 extern s32 func_020a5268();
 extern void func_020a512c(u32);
@@ -266,7 +266,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                 o->b85++;
                 break;
             case 9: {
-                if (func_020a2aac(q->f4) != 0) {
+                if (Sound_HasCommonBank(q->f4) != 0) {
                     q->state = 1;
                 } else {
                     x9 = 0;
@@ -283,7 +283,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                     b9b:
                         {
                             n = data_0211b170[x9];
-                            if (func_020a2aac(n) != 0) {
+                            if (Sound_HasCommonBank(n) != 0) {
                                 q->fc = n;
                                 Sound_UnloadCommonBanks(n);
                                 goto d9b;
@@ -294,7 +294,7 @@ s32 func_020e40bc(O *op, u32 *mp) {
                         if ((u32)x9 < 3) goto b9b;
                     }
                 d9b:
-                    func_020a2a08(q->f4);
+                    Sound_RequestCommonBanks(q->f4);
                     q->state = 2;
                 }
                 q->f8 = 0;

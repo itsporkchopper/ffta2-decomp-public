@@ -14,7 +14,7 @@ extern u8 data_ov005_02138da4[];
 extern u8 data_ov005_02138dac[];
 extern u32 data_0212f280;
 
-extern u16 *func_0201f54c(void);
+extern u16 *Scene_GetPreviousState(void);
 extern void func_021013f4(void);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -61,7 +61,7 @@ void func_ov005_0213563c(C *c)
     s32 i;
     u8 *p;
 
-    if (*func_0201f54c() != 6) func_021013f4();
+    if (*Scene_GetPreviousState() != 6) func_021013f4();
     gAuctionSub = Mem_AllocFromHeap(6, 0x994, 3, 1);
     MI_CpuFill8(gAuctionSub, 0, 0x994);
     func_ov005_02133120(6);

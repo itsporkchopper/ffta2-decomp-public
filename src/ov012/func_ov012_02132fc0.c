@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_020210b4(s32);
-extern void func_020a0e74(s32);
+extern void GraphicsHeap_Init(s32);
 extern void func_020838e4(s32);
 extern void SystemData_LoadTable(s32, s32);
 extern void Msg_LoadGroup(s32, s32, s32);
@@ -35,7 +35,7 @@ extern void func_02083d20(void);
 extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
-extern void func_020a152c(void);
+extern void GraphicsHeap_Shutdown(void);
 
 void func_ov012_02132fc0(u32 *self) {
     switch (self[2]) {
@@ -45,7 +45,7 @@ void func_ov012_02132fc0(u32 *self) {
         break;
     case 3:
         func_020210b4(9);
-        func_020a0e74(7);
+        GraphicsHeap_Init(7);
         func_020838e4(7);
         SystemData_LoadTable(0x2c, -1);
         Msg_LoadGroup(8, 0x30, 1);
@@ -110,7 +110,7 @@ void func_ov012_02132fc0(u32 *self) {
         func_020a2c4c();
         func_020a3cb8();
         func_020b1950();
-        func_020a152c();
+        GraphicsHeap_Shutdown();
         self[2] = 1;
         break;
     }

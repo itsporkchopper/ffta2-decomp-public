@@ -8,8 +8,8 @@ extern void *List_Remove(void *l, void *n);
 extern void FileEntry_Close(void *p);
 extern void Mem_Free(void *p);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
-extern void func_0203d9dc(void *g, u32 v);
-extern void func_0203da18(void *g, u32 v);
+extern void SpriteAnim_FreeTextureRange(void *g, u32 v);
+extern void SpriteAnim_FreePaletteRange(void *g, u32 v);
 
 typedef void (*Fn)(u32);
 
@@ -123,7 +123,7 @@ oc:
         if ((e->f144 & 0x100000) == 0) {
             (*(Fn *)((u8 *)g + 0x5fc0))(*(u32 *)(q + 0x40));
         } else {
-            func_0203d9dc(g, *(u32 *)(q + 0x40));
+            SpriteAnim_FreeTextureRange(g, *(u32 *)(q + 0x40));
         }
         *(u32 *)(p44 + off) = 0;
     }
@@ -132,7 +132,7 @@ oc:
     if ((e->f144 & 0x100000) == 0) {
         (*(Fn *)((u8 *)g + 0x5fc4))(*(u32 *)((u8 *)e + off + 0x4c));
     } else {
-        func_0203da18(g, *(u32 *)((u8 *)e + off + 0x4c));
+        SpriteAnim_FreePaletteRange(g, *(u32 *)((u8 *)e + off + 0x4c));
     }
     *(u32 *)(p50 + off) = 0;
 }

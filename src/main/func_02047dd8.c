@@ -11,7 +11,7 @@ extern void FileEntry_StartRead(s32 a, A *b, s32 c);
 extern s32 FileEntry_IsDone(s32 a);
 extern void FileEntry_Close(s32 a);
 extern void SpriteFrame_GetRuntimeSize(A *a);
-extern B *func_02042724(void);
+extern B *Mem_AllocHeap6OrHeap5Tail(void);
 extern s32 func_020a23b8(s32 a);
 extern s32 func_020a25e8(s32 a);
 extern void SpriteFrame_InitRuntime(B *a, A *b, s32 c, s32 d);
@@ -44,7 +44,7 @@ w2:
     }
     FileEntry_Close(r6);
     SpriteFrame_GetRuntimeSize(r5);
-    r4 = func_02042724();
+    r4 = Mem_AllocHeap6OrHeap5Tail();
     r6 = func_020a23b8(r5->h2 << 4);
     SpriteFrame_InitRuntime(r4, r5, r6, func_020a25e8(r5->h6 << 4));
     goto c3;

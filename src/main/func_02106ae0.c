@@ -8,8 +8,8 @@ extern u32 func_02107120(void);
 extern void func_020a3924(u32);
 extern void func_020a5000(s32);
 extern void SystemData_FreeTable(s32);
-extern void func_0211431c(void);
-extern void func_0211408c(void);
+extern void ResourceHeap_Shutdown(void);
+extern void ResourceHeap_InitDefaultLayout(void);
 
 void func_02106ae0(S *a, s32 b)
 {
@@ -34,7 +34,7 @@ void func_02106ae0(S *a, s32 b)
     if (b != 0) return;
     SystemData_FreeTable(0x19);
     SystemData_FreeTable(0x1a);
-    func_0211431c();
+    ResourceHeap_Shutdown();
     a->fc(1);
-    func_0211408c();
+    ResourceHeap_InitDefaultLayout();
 }

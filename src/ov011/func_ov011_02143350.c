@@ -28,7 +28,7 @@ extern void func_02090234(s32, s32, s32);
 extern void func_0208fb68(s32, s32);
 extern void func_020a07cc(void);
 extern s32 ResourceHeap_Alloc(s32, s32);
-extern void func_020a2a08(s32);
+extern void Sound_RequestCommonBanks(s32);
 extern void func_020a512c(s32);
 extern void func_020a4f64(s32, s32);
 extern void func_020887f8(void);
@@ -56,7 +56,7 @@ extern s32 func_0208abb8(void);
 extern void func_ov011_021432ac(void);
 extern void func_020a5000(s32);
 extern void ResourceHeap_Free(s32, s32);
-extern void func_0208f234(void);
+extern void Map_RequestUnload(void);
 extern s32 func_0208f268(void);
 extern void SndPlayer_FadeVolume(void *, s32, s32);
 extern void SndPlayer_UnloadArchive(void *);
@@ -64,10 +64,10 @@ extern s32 FileEntry_AreAllDone(void);
 extern void func_ov011_02143b4c(void);
 extern void func_020891c4(void);
 extern void func_020a065c(void);
-extern void func_0208f074(void);
+extern void Map_ReleaseContext(void);
 extern void Sound_UnloadCommonBanks(s32);
 extern void func_ov011_02142e90(void);
-extern s32 func_0208f0d4(void);
+extern s32 Map_IsContextMissing(void);
 extern s32 func_ov011_02143b30(void);
 
 s32 func_ov011_02143350(void) {
@@ -103,7 +103,7 @@ s32 func_ov011_02143350(void) {
         break;
     case 9:
         g->w1c = ResourceHeap_Alloc(0, 0x18000);
-        func_020a2a08(8);
+        Sound_RequestCommonBanks(8);
         func_020a512c(7);
         func_020a4f64(0, g->w1c);
         func_020a4f64(1, g->w1c + 0x8000);
@@ -184,7 +184,7 @@ s32 func_ov011_02143350(void) {
         data_ov011_02143ca8.h0 = 6;
         break;
     case 6:
-        func_0208f234();
+        Map_RequestUnload();
         data_ov011_02143ca8.h0 = 7;
         break;
     case 7:
@@ -208,7 +208,7 @@ s32 func_ov011_02143350(void) {
         func_ov011_02143b4c();
         func_020891c4();
         func_020a065c();
-        func_0208f074();
+        Map_ReleaseContext();
         Sound_UnloadCommonBanks(8);
         data_ov011_02143ca8.h0 = 0x10;
         break;
@@ -218,7 +218,7 @@ s32 func_ov011_02143350(void) {
         data_ov011_02143ca8.h0 = 0x13;
         break;
     case 19:
-        if (func_0208f0d4() == 0) break;
+        if (Map_IsContextMissing() == 0) break;
         if (func_ov011_02143b30() == 0) break;
         data_ov011_02143ca8.h0 = 0x14;
         return 4;

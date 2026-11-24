@@ -6,7 +6,7 @@ typedef struct { u8 a, b, c; } T;
 extern S *func_020894a8(void);
 extern void func_020a0798(s32 a);
 extern s32 func_0208946c(void);
-extern void func_0208f100(s32 a, T *t);
+extern void Map_RequestLoad(s32 a, T *t);
 extern void func_02091868(void);
 extern void func_0209183c(void);
 extern s32 func_0209182c(void);
@@ -22,7 +22,7 @@ void func_02088a54(void)
     t.a = s->b0;
     t.b = s->b1;
     t.c = s->b2;
-    func_0208f100(func_0208946c(), &t);
+    Map_RequestLoad(func_0208946c(), &t);
     if (s->b1 == 0) {
         return;
     }

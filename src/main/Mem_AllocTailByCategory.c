@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 func_021013e4(void);
 extern s32 ResourceHeap_Alloc(s32 a, s32 b);
-extern s32 func_0211445c(s32 a, s32 b);
+extern s32 ResourceHeap_AllocTail(s32 a, s32 b);
 extern s32 Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern s32 gAllocCategoryHeapIds[];
 extern s32 gAllocMode;
@@ -19,8 +19,8 @@ s32 Mem_AllocTailByCategory(s32 n, s32 i)
     if (t == 4) {
         switch (gAllocMode) {
         case 1:
-            if (func_021013e4() == 3) return func_0211445c(1, n);
-            return func_0211445c(0, n);
+            if (func_021013e4() == 3) return ResourceHeap_AllocTail(1, n);
+            return ResourceHeap_AllocTail(0, n);
         case 2:
             return ResourceHeap_Alloc(1, n);
         case 3:

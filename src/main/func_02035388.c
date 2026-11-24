@@ -28,7 +28,7 @@ extern G data_02128b8c;
 extern M64 data_02128e9c;
 extern u8 data_02128c9c[];
 extern V16 data_02128d4c;
-extern u8 *func_021146c8(u32);
+extern u8 *RenderScratch_GetBuffer(u32);
 extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
 extern void func_ov000_01ffd284(void *);
@@ -53,7 +53,7 @@ s32 func_02035388(O *o, I *in) {
     w = in->f1ac;
     iw = 0x1000 - w;
     p = in->f44;
-    a = func_021146c8(o->h18 * 8 + (o->h16 << 5) + o->h14 * 16 + o->h18 * 16);
+    a = RenderScratch_GetBuffer(o->h18 * 8 + (o->h16 << 5) + o->h14 * 16 + o->h18 * 16);
     b = a + o->h16 * 16 + o->h16 * 16;
     c = b + o->h14 * 16;
     d = c + o->h18 * 8;

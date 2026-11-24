@@ -21,13 +21,13 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-extern s32 func_0204263c(s32);
+extern s32 Rand_NextModulo(s32);
 
 s32 func_02042658(s32 a)
 {
-    s32 x = func_0204263c(a);
-    s32 y = func_0204263c(a);
-    s32 z = func_0204263c(a);
-    s32 w = func_0204263c(a);
+    s32 x = Rand_NextModulo(a);
+    s32 y = Rand_NextModulo(a);
+    s32 z = Rand_NextModulo(a);
+    s32 w = Rand_NextModulo(a);
     return (x + y - z - w) >> 1;
 }

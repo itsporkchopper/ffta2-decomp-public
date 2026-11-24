@@ -60,8 +60,8 @@ extern D *gShop;
 
 extern s32 Msg_LoadGroup(u32 a, s32 b, u32 c);
 extern u32 func_02084a08(void);
-extern u32 func_020a2aac(u32 a);
-extern void func_020a2a08(u32 a);
+extern u32 Sound_HasCommonBank(u32 a);
+extern void Sound_RequestCommonBanks(u32 a);
 extern u32 Sound_FinishCommonBankLoads(u32 a);
 extern u8 *ResourceHeap_Alloc(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -155,9 +155,9 @@ b0:
     o->cb((u32)a);
 c0:
     if (func_02084a08() == 0) goto b0;
-    if (func_020a2aac(8) == 0) {
+    if (Sound_HasCommonBank(8) == 0) {
         sp10 = 1;
-        func_020a2a08(8);
+        Sound_RequestCommonBanks(8);
         i = 1;
         a = (void *)8;
         goto c1;

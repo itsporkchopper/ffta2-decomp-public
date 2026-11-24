@@ -32,7 +32,7 @@ extern G *Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_020917dc(u32);
-extern u16 *func_0201f54c(void);
+extern u16 *Scene_GetPreviousState(void);
 extern s32 func_02091bfc(void);
 extern void func_0210641c(void);
 extern s32 func_02106450(void);
@@ -81,7 +81,7 @@ void func_02106558(S *self)
             MI_CpuCopy8(data_0211b72c, data_02132400.f8, 10);
             func_020917dc(2);
             self->f8 = 2;
-            if (*func_0201f54c() == 6) data_02132400.f8->f0 = 2;
+            if (*Scene_GetPreviousState() == 6) data_02132400.f8->f0 = 2;
             return;
         }
         self->f8 = 6;

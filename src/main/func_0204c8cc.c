@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_0204bdac(void *n);
+extern void TextObject_Destroy(void *n);
 void func_0204c8cc(void *n)
 {
-    func_0204bdac(n);
+    TextObject_Destroy(n);
 }

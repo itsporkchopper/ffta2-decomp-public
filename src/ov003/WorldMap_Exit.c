@@ -66,7 +66,7 @@ extern void func_020a3cb8(void);
 extern void func_020b1950(void);
 extern void SystemData_FreeTable(s32);
 extern void func_ov003_02136d40(Self *, s32);
-extern void func_020a152c(void);
+extern void GraphicsHeap_Shutdown(void);
 
 void WorldMap_Exit(Self *self)
 {
@@ -139,5 +139,5 @@ void WorldMap_Exit(Self *self)
     func_ov003_02136d40(self, 0x10);
     Mem_Free(gWorldMap);
     gWorldMap = 0;
-    func_020a152c();
+    GraphicsHeap_Shutdown();
 }

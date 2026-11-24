@@ -3,14 +3,14 @@ typedef struct { u32 pad[2]; u32 f8, fc; } N;
 typedef struct { u32 pad[2]; u32 f8, fc; } R;
 extern struct { N *a; N *b; } data_0212f048;
 extern u8 gHeapEntryPools[];
-extern N *func_02086304(N *, u32);
+extern N *Heap_FindRegionByAddress(N *, u32);
 extern R *Pool_AllocEntryThunk(void *, u32, u32);
 extern void func_0208632c(R *, void *, void *);
 extern void DList_Remove(N *, void *);
-extern void func_020861ac(void *, N *);
+extern void Pool_FreeEntry(void *, N *);
 u32 func_020a2738(N *p) {
     N *g = data_0212f048.b;
-    N *e = func_02086304(p, g->fc);
+    N *e = Heap_FindRegionByAddress(p, g->fc);
     R *r;
     if (e == 0) {
         return 0;
@@ -20,6 +20,6 @@ u32 func_020a2738(N *p) {
     r->fc = e->fc;
     func_0208632c(r, &g->f8, gHeapEntryPools);
     DList_Remove(e, &g->fc);
-    func_020861ac(gHeapEntryPools, e);
+    Pool_FreeEntry(gHeapEntryPools, e);
     return 1;
 }

@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern s32 data_021277ac;
-extern s32 data_021277a0;
+extern s32 gAudioStreamFadeStepsRemaining;
+extern s32 gAudioStreamFadeStepCount;
 extern s32 gAudioStreamFadeTargetVolume;
-extern s32 data_021277a8;
+extern s32 gAudioStreamFadeStartVolume;
 extern s32 gAudioStreamVolume;
 
 void AudioStream_FadeVolumePercent(s32 a, s32 b)
@@ -16,10 +16,10 @@ void AudioStream_FadeVolumePercent(s32 a, s32 b)
     if (v < 0) {
         v = 0;
     }
-    data_021277ac = a;
+    gAudioStreamFadeStepsRemaining = a;
     if (a > 0) {
-        data_021277a0 = a;
-        data_021277a8 = gAudioStreamVolume;
+        gAudioStreamFadeStepCount = a;
+        gAudioStreamFadeStartVolume = gAudioStreamVolume;
         gAudioStreamFadeTargetVolume = v;
     } else {
         gAudioStreamVolume = v;

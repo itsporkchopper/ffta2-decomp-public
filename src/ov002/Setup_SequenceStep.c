@@ -12,13 +12,13 @@ extern void func_020a4d78(void);
 extern void func_020a4868(void);
 extern void func_02084408(void);
 extern void func_0206f2b8(void);
-extern void func_0208ef60(void);
+extern void Map_LoadControlFilesBlocking(void);
 extern void func_0208492c(void);
 extern void func_020e662c(void);
 extern void EventScript_InitResourceState(void);
 extern void func_02093e24(void);
 extern void func_020b4cec(void);
-extern void func_020a3c9c(void);
+extern void UiResource_ClearLoadRequests(void);
 extern void func_020a2bc8(void);
 extern void func_020da8a0(void);
 extern s32 SystemData_PollLoads(void);
@@ -34,7 +34,7 @@ extern void SystemData_FreeTable(s32);
 extern void func_020da8c4(void);
 extern s32 func_02091bfc(void);
 extern void Sound_UnloadCommonBanks(s32);
-extern void func_020a2a08(s32);
+extern void Sound_RequestCommonBanks(s32);
 extern s32 Sound_FinishCommonBankLoads(s32);
 extern void func_020da8f4(void);
 
@@ -53,13 +53,13 @@ void Setup_SequenceStep(O *o) {
         func_020a4868();
         func_02084408();
         func_0206f2b8();
-        func_0208ef60();
+        Map_LoadControlFilesBlocking();
         func_0208492c();
         func_020e662c();
         EventScript_InitResourceState();
         func_02093e24();
         func_020b4cec();
-        func_020a3c9c();
+        UiResource_ClearLoadRequests();
         func_020a2bc8();
         func_020da8a0();
         o->state = 2;
@@ -91,7 +91,7 @@ void Setup_SequenceStep(O *o) {
     case 5:
         if (func_02091bfc() != 0) break;
         Sound_UnloadCommonBanks(2);
-        func_020a2a08(5);
+        Sound_RequestCommonBanks(5);
         o->state = 6;
         break;
     case 6:

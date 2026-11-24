@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 data_021277e8;
+extern s32 gAudioStreamAlarmBufferIndex;
 
 void AudioStream_OnBufferAlarm(void)
 {
-    data_021277e8 = (data_021277e8 + 1) & 1;
+    gAudioStreamAlarmBufferIndex = (gAudioStreamAlarmBufferIndex + 1) & 1;
 }

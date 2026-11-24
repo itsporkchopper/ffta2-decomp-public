@@ -1,0 +1,232 @@
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+#include "types.h"
+typedef struct { u32 a, b, c, d, e; } E;
+typedef struct { u32 a, b; u8 *c; } N;
+typedef struct { u32 pad[2]; u32 f8, fc; } R;
+typedef struct { u32 v[4]; } A;
+extern E gHeaps[];
+extern E gGraphicsHeapSizes[];
+extern E gGraphicsHeapIds[];
+extern E gSubBgCharacterHeaps[];
+extern u8 data_0212f25c[];
+extern u8 gHeapEntryPools[];
+extern N *data_0212f048[2];
+extern const u32 data_0211a934[4];
+extern const u32 data_0211a944[4];
+extern const u32 data_0211a954[4];
+extern void GraphicsHeap_InitEntryPools(u32);
+extern void MI_CpuFill8(void *, u32, u32);
+extern void GraphicsHeap_ResetById(u32);
+extern void *Mem_AllocHeap6(u32);
+extern void func_020a2398(void);
+extern void func_020a25c8(void);
+extern R *Pool_AllocEntryThunk(void *, u32, u32);
+extern void DList_Append(R *, void *);
+extern void SubBgChar_ResetHeap(u32);
+extern u32 SubBgChar_AllocBytes(u32, u32);
+extern void SubBgChar_QueueTransfer(u32, void *, u32, u32, u32);
+
+void GraphicsHeap_Init(u32 mode) {
+    u32 i;
+    R *r;
+    GraphicsHeap_InitEntryPools(mode);
+    MI_CpuFill8(gHeaps, 0, 0x12c);
+    i = 0;
+    goto c0;
+b0:
+    GraphicsHeap_ResetById(i);
+    i++;
+c0:
+    if (i < 0xf) goto b0;
+    switch (mode) {
+    default:
+        gHeaps[0].a = 0x58000;
+        gHeaps[0].b = 0x2000;
+        gHeaps[1].a = 0x40000;
+        gHeaps[1].b = 0x14000;
+        gHeaps[8].a = 0x5a000;
+        gHeaps[8].b = 0x6000;
+        gHeaps[11].a = 0x54000;
+        gHeaps[11].b = 0x4000;
+        gHeaps[2].a = 0x2a000;
+        gHeaps[2].b = 0x4000;
+        break;
+    case 2:
+    case 3:
+        data_0212f048[0] = Mem_AllocHeap6(0x14);
+        MI_CpuFill8(data_0212f048[0], 0, 0x14);
+        func_020a2398();
+        data_0212f048[0]->a = 0x2e000;
+        data_0212f048[0]->b = 0x12000;
+        r = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
+        r->f8 = data_0212f048[0]->a;
+        r->fc = data_0212f048[0]->b;
+        DList_Append(r, (u8 *)data_0212f048[0] + 8);
+        data_0212f048[1] = Mem_AllocHeap6(0x14);
+        MI_CpuFill8(data_0212f048[1], 0, 0x14);
+        func_020a25c8();
+        data_0212f048[1]->a = 0;
+        data_0212f048[1]->b = 0x800;
+        r = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
+        r->f8 = data_0212f048[1]->a;
+        r->fc = data_0212f048[1]->b;
+        DList_Append(r, (u8 *)data_0212f048[1] + 8);
+        {
+            A z = {0, 0, 0, 0};
+            A a;
+            a = *(const A *)data_0211a934;
+            i = 0;
+            goto c1;
+b1:
+            MI_CpuFill8(&gSubBgCharacterHeaps[i], 0, 0x14);
+            SubBgChar_ResetHeap(i);
+            gSubBgCharacterHeaps[i].a = z.v[i];
+            ((E *)&gSubBgCharacterHeaps[0].b)[i].a = a.v[i];
+            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+            r->f8 = gSubBgCharacterHeaps[i].a;
+            r->fc = ((E *)&gSubBgCharacterHeaps[0].b)[i].a;
+            DList_Append(r, &gSubBgCharacterHeaps[i].c);
+            if (i != 0) {
+                u32 n = SubBgChar_AllocBytes(i, 0x20);
+                MI_CpuFill8(data_0212f25c, 0, 0x20);
+                SubBgChar_QueueTransfer(i, data_0212f25c, n, 0x20, 0);
+            }
+            i++;
+c1:
+            if (i < 4) goto b1;
+        }
+        gHeaps[0].a = 0x58000;
+        gHeaps[0].b = 0x2000;
+        gHeaps[1].a = 0x40000;
+        gHeaps[1].b = 0x14000;
+        gHeaps[8].a = 0x5a000;
+        gHeaps[8].b = 0x6000;
+        gHeaps[11].a = 0x54000;
+        gHeaps[11].b = 0x4000;
+        gHeaps[2].a = 0x2a000;
+        gHeaps[2].b = 0x4000;
+        break;
+    case 4: case 5: case 6: case 7: case 8: case 10:
+        gHeaps[13].a = 0;
+        gHeaps[13].b = 0x2c000;
+        gHeaps[14].a = 0x2e00;
+        gHeaps[14].b = 0x1200;
+        i = 13;
+        goto c2;
+b2:
+        if (i < 8) {
+            r = Pool_AllocEntryThunk(gHeapEntryPools, 4, 0x14);
+        } else if (i < 13) {
+            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+        } else {
+            r = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
+        }
+        r->f8 = gHeaps[i].a;
+        r->fc = gGraphicsHeapSizes[i].a;
+        DList_Append(r, &gHeaps[i].c);
+        gGraphicsHeapIds[i].a = i;
+        i++;
+c2:
+        if (i <= 14) goto b2;
+        {
+            A z = {0, 0, 0, 0};
+            A a;
+            a = *(const A *)data_0211a944;
+            i = 0;
+            goto c3;
+b3:
+            MI_CpuFill8(&gSubBgCharacterHeaps[i], 0, 0x14);
+            SubBgChar_ResetHeap(i);
+            gSubBgCharacterHeaps[i].a = z.v[i];
+            ((E *)&gSubBgCharacterHeaps[0].b)[i].a = a.v[i];
+            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+            r->f8 = gSubBgCharacterHeaps[i].a;
+            r->fc = ((E *)&gSubBgCharacterHeaps[0].b)[i].a;
+            DList_Append(r, &gSubBgCharacterHeaps[i].c);
+            if (i != 0) {
+                u32 n = SubBgChar_AllocBytes(i, 0x20);
+                MI_CpuFill8(data_0212f25c, 0, 0x20);
+                SubBgChar_QueueTransfer(i, data_0212f25c, n, 0x20, 0);
+            }
+            i++;
+c3:
+            if (i < 4) goto b3;
+        }
+        gHeaps[0].a = 0x58000;
+        gHeaps[0].b = 0x2000;
+        gHeaps[1].a = 0x2c000;
+        gHeaps[1].b = 0x2e000;
+        gHeaps[8].a = 0x5a000;
+        gHeaps[8].b = 0x6000;
+        gHeaps[11].a = 0;
+        gHeaps[11].b = 0;
+        gHeaps[2].a = 0;
+        gHeaps[2].b = 0;
+        break;
+    case 9:
+        {
+            A z = {0, 0, 0, 0};
+            A a;
+            a = *(const A *)data_0211a954;
+            i = 0;
+            goto c4;
+b4:
+            MI_CpuFill8(&gSubBgCharacterHeaps[i], 0, 0x14);
+            SubBgChar_ResetHeap(i);
+            gSubBgCharacterHeaps[i].a = z.v[i];
+            ((E *)&gSubBgCharacterHeaps[0].b)[i].a = a.v[i];
+            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+            r->f8 = gSubBgCharacterHeaps[i].a;
+            r->fc = ((E *)&gSubBgCharacterHeaps[0].b)[i].a;
+            DList_Append(r, &gSubBgCharacterHeaps[i].c);
+            i++;
+c4:
+            if (i < 4) goto b4;
+        }
+        gHeaps[0].a = 0x40000;
+        gHeaps[0].b = 0x20000;
+        gHeaps[1].a = 0;
+        gHeaps[1].b = 0;
+        gHeaps[8].a = 0x10000;
+        gHeaps[8].b = 0x30000;
+        gHeaps[11].a = 0;
+        gHeaps[11].b = 0;
+        gHeaps[2].a = 0;
+        gHeaps[2].b = 0;
+        break;
+    }
+    gHeaps[3].a = 0xc00;
+    gHeaps[3].b = 0xc00;
+    gHeaps[9].a = 0x1800;
+    gHeaps[9].b = 0x1600;
+    gHeaps[4].a = 0;
+    gHeaps[4].b = 0x4000;
+    gHeaps[5].a = 0;
+    gHeaps[5].b = 0x200;
+    gHeaps[6].a = 0;
+    gHeaps[6].b = 0x4000;
+    gHeaps[7].a = 0x4000;
+    gHeaps[7].b = 0x200;
+    gHeaps[10].a = 0;
+    gHeaps[10].b = 0x4000;
+    gHeaps[12].a = 0x3e00;
+    gHeaps[12].b = 0x200;
+    i = 0;
+    goto c5;
+b5:
+    if (i < 8) {
+            r = Pool_AllocEntryThunk(gHeapEntryPools, 4, 0x14);
+        } else if (i < 13) {
+            r = Pool_AllocEntryThunk(gHeapEntryPools, 3, 0x14);
+        } else {
+            r = Pool_AllocEntryThunk(gHeapEntryPools, 6, 0x14);
+        }
+    r->f8 = gHeaps[i].a;
+    r->fc = gGraphicsHeapSizes[i].a;
+    DList_Append(r, &gHeaps[i].c);
+    gGraphicsHeapIds[i].a = i;
+    i++;
+c5:
+    if (i < 0xd) goto b5;
+}

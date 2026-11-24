@@ -23,12 +23,12 @@ typedef struct {
 } Top;
 
 extern u8 gAudioStreamFile[];
-extern Top data_021277c0;
+extern Top gAudioStreamFileHeader;
 extern Hdr *gAudioStreamHeader;
-extern s32 data_021277bc;
-extern s32 data_021277d4;
-extern s32 data_021277dc;
-extern s32 data_021277d8;
+extern s32 gAudioStreamRemainingBytes;
+extern s32 gAudioStreamCompressedChunkSize;
+extern s32 gAudioStreamLoopStartSample;
+extern s32 gAudioStreamLoopEndSample;
 
 extern void FS_ReadFile(u8 *o, void *p, s32 n);
 
@@ -40,15 +40,15 @@ void AudioStream_ReadHeader(void)
     u32 id;
     Hdr *h;
     s32 t, t2;
-    FS_ReadFile(gAudioStreamFile, &data_021277c0, 0x10);
+    FS_ReadFile(gAudioStreamFile, &gAudioStreamFileHeader, 0x10);
     FS_ReadFile(gAudioStreamFile, gAudioStreamHeader, 0xc);
     FS_ReadFile(gAudioStreamFile, &gAudioStreamHeader->e[0], gAudioStreamHeader->cnt * 8);
     h = gAudioStreamHeader;
-    t = data_021277c0.f4 - 0x10;
+    t = gAudioStreamFileHeader.f4 - 0x10;
     t2 = t - 0x14;
-    data_021277bc = t2 - ((h->cnt - 1) << 3);
-    if (data_021277c0.f8 == 0x20414d49) {
-        data_021277d4 = 0x400;
+    gAudioStreamRemainingBytes = t2 - ((h->cnt - 1) << 3);
+    if (gAudioStreamFileHeader.f8 == 0x20414d49) {
+        gAudioStreamCompressedChunkSize = 0x400;
     }
     f0 = f1 = -1;
     i = 0;
@@ -69,12 +69,12 @@ body:
     i++;
 cond:
     if (i < h->cnt) goto body;
-    data_021277dc = 0;
-    data_021277d8 = 0x7ffffffe;
+    gAudioStreamLoopStartSample = 0;
+    gAudioStreamLoopEndSample = 0x7ffffffe;
     if (f0 >= 0) {
-        data_021277dc = (s32)(h->e[f0].w & ~0x80000001) / 2;
+        gAudioStreamLoopStartSample = (s32)(h->e[f0].w & ~0x80000001) / 2;
     }
     if (f1 >= 0) {
-        data_021277d8 = (s32)(h->e[f1].w & ~0x80000001) / 2;
+        gAudioStreamLoopEndSample = (s32)(h->e[f1].w & ~0x80000001) / 2;
     }
 }

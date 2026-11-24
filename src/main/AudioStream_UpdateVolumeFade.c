@@ -1,12 +1,12 @@
 #include "types.h"
 
 extern s8 gAudioStreamActive;
-extern s32 data_021277ac;
-extern s32 data_021277a8;
-extern s32 data_021277a0;
+extern s32 gAudioStreamFadeStepsRemaining;
+extern s32 gAudioStreamFadeStartVolume;
+extern s32 gAudioStreamFadeStepCount;
 extern s32 gAudioStreamFadeTargetVolume;
 extern s32 gAudioStreamVolume;
-extern s32 data_021277b0;
+extern s32 gAudioStreamAppliedVolume;
 extern s32 SND_RecvCommandReply(s32);
 extern void func_02009c30(s32, s32, s32);
 extern u32 SND_FlushCommand(u32);
@@ -19,21 +19,21 @@ void AudioStream_UpdateVolumeFade(void)
     if (gAudioStreamActive == 0) {
         return;
     }
-    n = data_021277ac;
+    n = gAudioStreamFadeStepsRemaining;
     if (n > 0) {
         n = n - 1;
-        data_021277ac = n;
+        gAudioStreamFadeStepsRemaining = n;
         if (n > 0) {
-            s32 base = data_021277a8;
-            gAudioStreamVolume = base + ((data_021277a0 - n) * (gAudioStreamFadeTargetVolume - base)) / data_021277a0;
+            s32 base = gAudioStreamFadeStartVolume;
+            gAudioStreamVolume = base + ((gAudioStreamFadeStepCount - n) * (gAudioStreamFadeTargetVolume - base)) / gAudioStreamFadeStepCount;
         } else {
             gAudioStreamVolume = gAudioStreamFadeTargetVolume;
         }
     }
-    if (data_021277b0 == gAudioStreamVolume) {
+    if (gAudioStreamAppliedVolume == gAudioStreamVolume) {
         return;
     }
-    data_021277b0 = gAudioStreamVolume;
+    gAudioStreamAppliedVolume = gAudioStreamVolume;
     i = 0;
     while (SND_RecvCommandReply(i) != 0) {
     }

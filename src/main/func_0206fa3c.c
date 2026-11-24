@@ -2,7 +2,7 @@
 extern u8 *Battle_GetContext(void);
 extern void func_020c28e8(void);
 extern void func_0209247c(void);
-extern void func_0206f4f4(void *m);
+extern void Battle_CreateContext(void *m);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 ScriptVm_ResumeAfterDelay(void *h);
 extern void Battle_SetUnitSelectionEnabled(s32 a);
@@ -29,7 +29,7 @@ void func_0206fa3c(M *m)
     void *r4;
     func_020c28e8();
     func_0209247c();
-    func_0206f4f4(m);
+    Battle_CreateContext(m);
     MI_CpuFill8(buf, 0, 0x218);
     for (;;) {
         if (Battle_GetContext() == 0) break;

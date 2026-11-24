@@ -29,15 +29,15 @@ extern u8 data_ov009_02134e3c[];
 extern u8 data_ov009_02134e44[];
 extern u32 data_0212f280;
 
-extern void func_0201ee98(s32 a);
+extern void SoftReset_SetInhibit(s32 a);
 extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32 a);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern L *func_0201f54c(void);
+extern L *Scene_GetPreviousState(void);
 extern void func_0210cec4(s32 a);
 extern void func_020210b4(s32 a);
-extern void func_020a0e74(s32 a);
+extern void GraphicsHeap_Init(s32 a);
 extern void func_021013f4(void);
 extern void func_020838e4(s32 a);
 extern u32 Task_Create(s32 a, void *f, s32 b, s32 c);
@@ -56,7 +56,7 @@ extern void func_020e0f28(void);
 extern void *UiObj_Create(s32 a, s32 b, void *f, s32 c);
 extern void func_0201f698(s32 a);
 extern s32 func_0210cf9c(void *p);
-extern u32 func_0200fbec(void);
+extern u32 CARD_GetBackupTotalSize(void);
 extern void func_ov009_0213350c(void);
 
 u32 func_ov009_02133684(C *c)
@@ -66,7 +66,7 @@ u32 func_ov009_02133684(C *c)
     s32 one;
     s32 r;
 
-    func_0201ee98(1);
+    SoftReset_SetInhibit(1);
     one = 1;
     for (;;) {
         if (FileEntry_AreAllDone()) break;
@@ -78,7 +78,7 @@ u32 func_ov009_02133684(C *c)
     gSaveMenu = Mem_AllocFromHeap(6, 0x264, 3, 1);
     MI_CpuFill8(gSaveMenu, 0, 0x264);
     data_ov009_02134e60 = 9;
-    l = *func_0201f54c();
+    l = *Scene_GetPreviousState();
     if (l.a == 2 || l.a == 10) {
         func_0210cec4(2);
         data_ov009_02134e60 = 9;
@@ -87,7 +87,7 @@ u32 func_ov009_02133684(C *c)
         data_ov009_02134e60 = 4;
     }
     func_020210b4(4);
-    func_020a0e74(8);
+    GraphicsHeap_Init(8);
     func_021013f4();
     func_020838e4(8);
     gSaveMenu->w8 = Task_Create(6, func_02083fd0, 0, 0xa9);
@@ -131,5 +131,5 @@ u32 func_ov009_02133684(C *c)
     if (r < 0) {
         return 0;
     }
-    return func_0200fbec() >= 0xfe28;
+    return CARD_GetBackupTotalSize() >= 0xfe28;
 }

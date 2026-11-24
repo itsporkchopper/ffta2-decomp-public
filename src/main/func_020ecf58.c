@@ -17,7 +17,7 @@ extern u32 Unit_GetProperty(s32 w, s32 id);
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, u32 d, u32 e);
 extern s16 func_0209235c(s32 a, s32 b);
 extern s32 VEC_Distance(V *a, V *b);
-extern void func_0204269c(s32 *o, s32 *a, s32 *b);
+extern void Rect_Union(s32 *o, s32 *a, s32 *b);
 extern s32 Unit_TestFlagSafe(s32 w, s32 id);
 
 static inline BOOL fl20(s32 w)
@@ -151,7 +151,7 @@ b1:
     Q2[0] = sb[2];
     Q2[3] = sb[0];
     Q2[2] = sb[0];
-    func_0204269c(Q, Q, Q2);
+    Rect_Union(Q, Q, Q2);
     i++;
 c1:
     if (i < n) goto b1;

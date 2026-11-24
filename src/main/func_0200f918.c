@@ -7,12 +7,12 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_WakeupThread(u32 *);
 extern void OS_WakeupThreadDirect(u32 *);
-extern u32 func_0200fc00(void);
+extern u32 CARD_GetBackupSectorSize(void);
 extern void DC_InvalidateRange(u8 *, u32);
 extern void MI_CpuCopy8(u32, u32, u32);
 extern void DC_FlushRange(u8 *, u32);
 extern void DC_WaitWriteBufferEmpty(void);
-extern s32 func_020104dc(G *, u32, u32);
+extern s32 CARDi_Request(G *, u32, u32);
 void func_0200f918(G *g) {
     // DECL_BEGIN
     u32 mode;
@@ -31,7 +31,7 @@ void func_0200f918(G *g) {
     limit = 0x100;
     func_02000b9c(0x02000bc4);
     if (cmd == 0xb) {
-        limit = func_0200fc00();
+        limit = CARD_GetBackupSectorSize();
     }
     buf = g->f120;
     for (;;) {
@@ -62,9 +62,9 @@ void func_0200f918(G *g) {
             g->f0->f10 = g->f20;
             break;
         }
-        if (func_020104dc(g, cmd, arg) == 0) break;
+        if (CARDi_Request(g, cmd, arg) == 0) break;
         if (mode == 2) {
-            if (func_020104dc(g, 9, 1) != 0) {
+            if (CARDi_Request(g, 9, 1) != 0) {
             } else {
                 break;
             }

@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern s32 data_021277e8;
-extern s32 data_021277ec;
+extern s32 gAudioStreamAlarmBufferIndex;
+extern s32 gAudioStreamRefillBufferIndex;
 extern s8 gAudioStreamPauseState;
 
 extern void AudioStream_RefillBuffer(s32 a);
@@ -13,10 +13,10 @@ void AudioStream_ThreadMain(void)
 {
     s32 bufferHalf;
     for (;;) {
-        bufferHalf = data_021277ec;
-        if (data_021277e8 != bufferHalf) {
+        bufferHalf = gAudioStreamRefillBufferIndex;
+        if (gAudioStreamAlarmBufferIndex != bufferHalf) {
             AudioStream_RefillBuffer(bufferHalf);
-            data_021277ec = data_021277e8;
+            gAudioStreamRefillBufferIndex = gAudioStreamAlarmBufferIndex;
             if (gAudioStreamPauseState == 1) {
                 AudioStream_ProcessPause();
             }

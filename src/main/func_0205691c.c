@@ -13,7 +13,7 @@ extern u32 Text_GetControlArgument(u8 *p);
 extern u32 Text_GetControlCode(u32 c);
 extern s32 func_02085318(u8 *p, s32 v);
 extern void func_020845a0(s32 v);
-extern u32 func_020a2148(s32 a, s32 b);
+extern u32 SubBgChar_AllocTiles(s32 a, s32 b);
 extern void TransferQueue_PushAndFree(s32 a, s32 b, void *c, s32 d);
 extern void TransferQueue_Push(s32 a, s32 b, void *c, s32 d);
 typedef struct { u8 n; u8 pad[3]; u32 a[1]; } G;
@@ -194,7 +194,7 @@ c6:
 b9:
     {
         u16 *h = Mem_AllocByCategory(0xf8, 0);
-        h[0] = func_020a2148(*(s32 *)(o + 0x388), o[0x370]);
+        h[0] = SubBgChar_AllocTiles(*(s32 *)(o + 0x388), o[0x370]);
         *(u16 *)(o + r4 * 2 + 0x37c) = h[0];
         h[0] = h[0] | ((u32)(*(s32 *)(o + 0x384) >> 2) << 12);
         r5 = 1;

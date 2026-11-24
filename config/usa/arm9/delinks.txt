@@ -832,7 +832,7 @@ src/main/OS_Sleep.c:
     complete
     .text       start:0x020074bc end:0x02007564
 
-src/main/func_02007740.c:
+src/main/OS_IsRunOnEmulator.c:
     complete
     .text       start:0x02007740 end:0x02007748
 
@@ -908,23 +908,23 @@ src/main/GX_InitGXState.c:
     complete
     .text       start:0x02003630 end:0x02003690
 
-src/main/func_02008314.c:
+src/main/OS_InitException.c:
     complete
     .text       start:0x02008314 end:0x02008384
 
-src/main/func_02008528.c:
+src/main/OSi_SetTimerReserved.c:
     complete
     .text       start:0x02008528 end:0x02008544
 
-src/main/func_02008544.c:
+src/main/OS_InitTick.c:
     complete
     .text       start:0x02008544 end:0x020085bc
 
-src/main/func_020085bc.c:
+src/main/OS_IsTickAvailable.c:
     complete
     .text       start:0x020085bc end:0x020085cc
 
-src/main/func_020085cc.c:
+src/main/OSi_CountUpTick.c:
     complete
     .text       start:0x020085cc end:0x02008634
 
@@ -960,7 +960,7 @@ src/main/OS_CreateAlarm.c:
     complete
     .text       start:0x020087a0 end:0x020087b0
 
-src/main/func_02008ad0.c:
+src/main/OS_InitVAlarm.c:
     complete
     .text       start:0x02008ad0 end:0x02008b18
 
@@ -968,15 +968,15 @@ src/main/OS_WaitVBlankIntr.c:
     complete
     .text       start:0x02008ba8 end:0x02008bc4
 
-src/main/func_02008bc4.c:
+src/main/OS_InitReset.c:
     complete
     .text       start:0x02008bc4 end:0x02008c18
 
-src/main/func_02008c18.c:
+src/main/OSi_CommonCallback.c:
     complete
     .text       start:0x02008c18 end:0x02008c4c
 
-src/main/func_02008c4c.c:
+src/main/OSi_SendToPxi.c:
     complete
     .text       start:0x02008c4c end:0x02008c78
 
@@ -1072,7 +1072,7 @@ src/main/OS_AllocFromHeap.c:
     complete
     .text       start:0x02007fe0 end:0x020080e8
 
-src/main/func_020089e0.c:
+src/main/OSi_ArrangeTimer.c:
     complete
     .text       start:0x020089e0 end:0x02008ad0
 
@@ -1136,7 +1136,7 @@ src/main/SNDi_UnlockMutex.c:
     complete
     .text       start:0x02009e04 end:0x02009e18
 
-src/main/func_02008ddc.c:
+src/main/OSi_InitVramExclusive.c:
     complete
     .text       start:0x02008ddc end:0x02008e10
 
@@ -1148,11 +1148,11 @@ src/main/OS_Terminate.c:
     complete
     .text       start:0x02008e98 end:0x02008ea8
 
-src/main/func_02008eb4.c:
+src/main/MI_SetWramBank.c:
     complete
     .text       start:0x02008eb4 end:0x02008ec4
 
-src/main/func_02008d50.c:
+src/main/OS_GetOwnerInfo.c:
     complete
     .text       start:0x02008d50 end:0x02008dd4
 
@@ -1464,7 +1464,7 @@ src/main/func_02010f9c.c:
     complete
     .text       start:0x02010f9c end:0x0201108c
 
-src/main/func_0200f2c8.c:
+src/main/CARDi_SetTask.c:
     complete
     .text       start:0x0200f2c8 end:0x0200f304
 
@@ -1620,15 +1620,15 @@ src/main/func_0200c878.c:
     complete
     .text       start:0x0200c878 end:0x0200c8a0
 
-src/main/func_02010440.c:
+src/main/CARD_WaitRomAsync.c:
     complete
     .text       start:0x02010440 end:0x0201044c
 
-src/main/func_0201044c.c:
+src/main/CARDi_GetRomAccessor.c:
     complete
     .text       start:0x0201044c end:0x02010458
 
-src/main/func_020106b0.c:
+src/main/CARD_IsPulledOut.c:
     complete
     .text       start:0x020106b0 end:0x020106c0
 
@@ -1676,35 +1676,35 @@ src/main/FSi_ReadDirCommand.c:
     complete
     .text       start:0x0200b25c end:0x0200b388
 
-src/main/func_0200f524.c:
+src/main/CARD_IsEnabled.c:
     complete
     .text       start:0x0200f524 end:0x0200f534
 
-src/main/func_0200f534.c:
+src/main/CARD_CheckEnabled.c:
     complete
     .text       start:0x0200f534 end:0x0200f54c
 
-src/main/func_0200f54c.c:
+src/main/CARD_Enable.c:
     complete
     .text       start:0x0200f54c end:0x0200f55c
 
-src/main/func_0200f5a8.c:
+src/main/CARDi_TryWaitAsync.c:
     complete
     .text       start:0x0200f5a8 end:0x0200f5c4
 
-src/main/func_0200f5c4.c:
+src/main/CARD_GetResultCode.c:
     complete
     .text       start:0x0200f5c4 end:0x0200f5d8
 
-src/main/func_0200f5d8.c:
+src/main/CARD_LockRom.c:
     complete
     .text       start:0x0200f5d8 end:0x0200f5f4
 
-src/main/func_0200f5f4.c:
+src/main/CARD_UnlockRom.c:
     complete
     .text       start:0x0200f5f4 end:0x0200f610
 
-src/main/func_0200f610.c:
+src/main/CARD_LockBackup.c:
     complete
     .text       start:0x0200f610 end:0x0200f620
 
@@ -1728,7 +1728,7 @@ src/main/func_0200e5b4.c:
     complete
     .text       start:0x0200e5b4 end:0x0200e610
 
-src/main/func_0200f304.c:
+src/main/CARDi_LockResource.c:
     complete
     .text       start:0x0200f304 end:0x0200f388
 
@@ -1764,7 +1764,7 @@ src/main/func_0200ea64.c:
     complete
     .text       start:0x0200ea64 end:0x0200ea7c
 
-src/main/func_0200f388.c:
+src/main/CARDi_UnlockResource.c:
     complete
     .text       start:0x0200f388 end:0x0200f414
 
@@ -1804,7 +1804,7 @@ src/main/strncpy.c:
     complete
     .text       start:0x020140a0 end:0x020140f0
 
-src/main/func_0200f55c.c:
+src/main/CARDi_WaitAsync.c:
     complete
     .text       start:0x0200f55c end:0x0200f5a8
 
@@ -1812,23 +1812,23 @@ src/main/func_0201262c.c:
     complete
     .text       start:0x0201262c end:0x02012928
 
-src/main/func_0200fbd8.c:
+src/main/CARD_GetCurrentBackupType.c:
     complete
     .text       start:0x0200fbd8 end:0x0200fbec
 
-src/main/func_0200fbec.c:
+src/main/CARD_GetBackupTotalSize.c:
     complete
     .text       start:0x0200fbec end:0x0200fc00
 
-src/main/func_0200fc00.c:
+src/main/CARD_GetBackupSectorSize.c:
     complete
     .text       start:0x0200fc00 end:0x0200fc14
 
-src/main/func_0200fd4c.c:
+src/main/CARD_WaitBackupAsync.c:
     complete
     .text       start:0x0200fd4c end:0x0200fd58
 
-src/main/func_0200fd58.c:
+src/main/CARD_TryWaitBackupAsync.c:
     complete
     .text       start:0x0200fd58 end:0x0200fd64
 
@@ -1836,11 +1836,11 @@ src/main/strcat.c:
     complete
     .text       start:0x020140f0 end:0x02014120
 
-src/main/func_0200fd64.c:
+src/main/CARDi_ReadFromCache.c:
     complete
     .text       start:0x0200fd64 end:0x0200fdf0
 
-src/main/func_0200f620.c:
+src/main/CARD_UnlockBackup.c:
     complete
     .text       start:0x0200f620 end:0x0200f648
 
@@ -1888,11 +1888,11 @@ src/main/func_02010904.c:
     complete
     .text       start:0x02010904 end:0x02010a10
 
-src/main/func_0201074c.c:
+src/main/CARDi_CheckPulledOutCore.c:
     complete
     .text       start:0x0201074c end:0x020107ac
 
-src/main/func_020107ac.c:
+src/main/CARDi_SendtoPxi.c:
     complete
     .text       start:0x020107ac end:0x020107fc
 
@@ -1904,23 +1904,23 @@ src/main/func_02010834.c:
     complete
     .text       start:0x02010834 end:0x0201085c
 
-src/main/func_02010630.c:
+src/main/CARD_InitPulledOutCallback.c:
     complete
     .text       start:0x02010630 end:0x0201065c
 
-src/main/func_0201065c.c:
+src/main/CARDi_PulledOutCallback.c:
     complete
     .text       start:0x0201065c end:0x020106b0
 
-src/main/func_020106c0.c:
+src/main/CARD_TerminateForPulledOut.c:
     complete
     .text       start:0x020106c0 end:0x0201074c
 
-src/main/func_020103dc.c:
+src/main/CARD_Init.c:
     complete
     .text       start:0x020103dc end:0x02010440
 
-src/main/func_0201048c.c:
+src/main/CARDi_TaskThread.c:
     complete
     .text       start:0x0201048c end:0x020104dc
 
@@ -2004,7 +2004,7 @@ src/main/FSi_ExecuteAsyncCommand.c:
     complete
     .text       start:0x0200bc70 end:0x0200bd04
 
-src/main/func_0200fc14.c:
+src/main/CARD_IdentifyBackup.c:
     complete
     .text       start:0x0200fc14 end:0x0200fd4c
 
@@ -2012,11 +2012,11 @@ src/main/func_0200ccac.c:
     complete
     .text       start:0x0200ccac end:0x0200cd9c
 
-src/main/func_0201024c.c:
+src/main/CARDi_ReadRomSyncCore.c:
     complete
     .text       start:0x0201024c end:0x020102e4
 
-src/main/func_020101f0.c:
+src/main/CARDi_ReadRomIDCore.c:
     complete
     .text       start:0x020101f0 end:0x0201024c
 
@@ -2080,11 +2080,11 @@ src/main/FSi_TranslateCommand.c:
     complete
     .text       start:0x0200ae98 end:0x0200b028
 
-src/main/func_020104dc.c:
+src/main/CARDi_Request.c:
     complete
     .text       start:0x020104dc end:0x02010630
 
-src/main/func_020102e4.c:
+src/main/CARDi_ReadRom.c:
     complete
     .text       start:0x020102e4 end:0x020103dc
 
@@ -2128,7 +2128,7 @@ src/main/func_0200dbfc.c:
     complete
     .text       start:0x0200dbfc end:0x0200dc90
 
-src/main/func_02010458.c:
+src/main/CARDi_OnFifoRecv.c:
     complete
     .text       start:0x02010458 end:0x0201048c
 
@@ -2764,11 +2764,11 @@ src/main/func_0201ed04.c:
     complete
     .text       start:0x0201ed04 end:0x0201ed4c
 
-src/main/func_0201ed4c.c:
+src/main/SoftReset_Init.c:
     complete
     .text       start:0x0201ed4c end:0x0201ed70
 
-src/main/func_0201ed70.c:
+src/main/SoftReset_IsKeyComboHeld.c:
     complete
     .text       start:0x0201ed70 end:0x0201edbc
 
@@ -2788,15 +2788,15 @@ src/main/func_0201e1b8.c:
     complete
     .text       start:0x0201e1b8 end:0x0201e204
 
-src/main/func_0201edbc.c:
+src/main/SoftReset_Update.c:
     complete
     .text       start:0x0201edbc end:0x0201ee78
 
-src/main/func_0201ee78.c:
+src/main/SoftReset_ClearInhibit.c:
     complete
     .text       start:0x0201ee78 end:0x0201ee98
 
-src/main/func_0201ee98.c:
+src/main/SoftReset_SetInhibit.c:
     complete
     .text       start:0x0201ee98 end:0x0201eeb4
 
@@ -2872,11 +2872,11 @@ src/main/func_0201f1a4.c:
     complete
     .text       start:0x0201f1a4 end:0x0201f1bc
 
-src/main/func_0201f1bc.c:
+src/main/Mem_GetLargestAllocatableSize.c:
     complete
     .text       start:0x0201f1bc end:0x0201f1d4
 
-src/main/func_0201f1d8.c:
+src/main/Sound_UpdateTask.c:
     complete
     .text       start:0x0201f1d8 end:0x0201f1e4
 
@@ -2888,7 +2888,7 @@ src/main/func_0201c38c.c:
     complete
     .text       start:0x0201c38c end:0x0201c454
 
-src/main/func_0201f1f4.c:
+src/main/Scene_UpdateTask.c:
     complete
     .text       start:0x0201f1f4 end:0x0201f384
 
@@ -2900,7 +2900,7 @@ src/main/Scene_RequestChange.c:
     complete
     .text       start:0x0201f4f8 end:0x0201f53c
 
-src/main/func_0201f3a8.c:
+src/main/Scene_InitTasks.c:
     complete
     .text       start:0x0201f3a8 end:0x0201f4f8
 
@@ -2916,7 +2916,7 @@ src/main/Scene_GetCurrentId.c:
     complete
     .text       start:0x0201f53c end:0x0201f54c
 
-src/main/func_0201f54c.c:
+src/main/Scene_GetPreviousState.c:
     complete
     .text       start:0x0201f54c end:0x0201f558
 
@@ -5384,7 +5384,7 @@ src/main/ScriptVm_PrepareEntryCall.c:
     complete
     .text       start:0x0203a97c end:0x0203a9c4
 
-src/main/func_0203d9bc.c:
+src/main/SpriteAnim_AllocTextureRange.c:
     complete
     .text       start:0x0203d9bc end:0x0203d9dc
 
@@ -5392,7 +5392,7 @@ src/main/SndPlayer_CopyArchiveView.c:
     complete
     .text       start:0x020425c8 end:0x02042630
 
-src/main/func_0203d9dc.c:
+src/main/SpriteAnim_FreeTextureRange.c:
     complete
     .text       start:0x0203d9dc end:0x0203d9f8
 
@@ -5400,15 +5400,15 @@ src/main/SndPlayer_ReleaseArchiveView.c:
     complete
     .text       start:0x02042630 end:0x0204263c
 
-src/main/func_0203d9f8.c:
+src/main/SpriteAnim_AllocPaletteRange.c:
     complete
     .text       start:0x0203d9f8 end:0x0203da18
 
-src/main/func_0204263c.c:
+src/main/Rand_NextModulo.c:
     complete
     .text       start:0x0204263c end:0x02042658
 
-src/main/func_0203da18.c:
+src/main/SpriteAnim_FreePaletteRange.c:
     complete
     .text       start:0x0203da18 end:0x0203da34
 
@@ -5428,15 +5428,15 @@ src/main/SpriteAnim_InitManager.c:
     complete
     .text       start:0x0203da7c end:0x0203db14
 
-src/main/func_0204269c.c:
+src/main/Rect_Union.c:
     complete
     .text       start:0x0204269c end:0x020426f0
 
-src/main/func_020426f0.c:
+src/main/Mem_GetHeap6LargestAllocatableSize.c:
     complete
     .text       start:0x020426f0 end:0x02042700
 
-src/main/func_02042700.c:
+src/main/Mem_TryAllocHeap6.c:
     complete
     .text       start:0x02042700 end:0x02042724
 
@@ -5444,7 +5444,7 @@ src/main/func_020441e0.c:
     complete
     .text       start:0x020441e0 end:0x02044270
 
-src/main/func_02042724.c:
+src/main/Mem_AllocHeap6OrHeap5Tail.c:
     complete
     .text       start:0x02042724 end:0x02042744
 
@@ -5468,7 +5468,7 @@ src/main/func_02042788.c:
     complete
     .text       start:0x02042788 end:0x02042798
 
-src/main/func_02042798.c:
+src/main/Mem_AllocHeap6.c:
     complete
     .text       start:0x02042798 end:0x020427b8
 
@@ -5500,7 +5500,7 @@ src/main/SpriteResource_FreeCache.c:
     complete
     .text       start:0x0203cb3c end:0x0203cba8
 
-src/main/func_02042800.c:
+src/main/PackedResource_FindNode.c:
     complete
     .text       start:0x02042800 end:0x0204284c
 
@@ -5632,11 +5632,11 @@ src/main/func_02042d8c.c:
     complete
     .text       start:0x02042d8c end:0x02042e4c
 
-src/main/func_02042e4c.c:
+src/main/Math_LerpVec3Fx8.c:
     complete
     .text       start:0x02042e4c end:0x02042e9c
 
-src/main/func_02042e9c.c:
+src/main/Math_TransformVec4F32.c:
     complete
     .text       start:0x02042e9c end:0x0204304c
 
@@ -5696,7 +5696,7 @@ src/main/func_0203f4bc.c:
     complete
     .text       start:0x0203f4bc end:0x0203f6f0
 
-src/main/func_0204284c.c:
+src/main/PackedResource_GetEntry.c:
     complete
     .text       start:0x0204284c end:0x02042858
 
@@ -6048,19 +6048,19 @@ src/main/func_0204a2a0.c:
     complete
     .text       start:0x0204a2a0 end:0x0204a2bc
 
-src/main/func_02048fec.c:
+src/main/FileEntry_WaitForFreeSlot.c:
     complete
     .text       start:0x02048fec end:0x02049018
 
-src/main/func_02049018.c:
+src/main/File_OpenForRead.c:
     complete
     .text       start:0x02049018 end:0x0204905c
 
-src/main/func_0204905c.c:
+src/main/File_WaitForRead.c:
     complete
     .text       start:0x0204905c end:0x02049090
 
-src/main/func_02049090.c:
+src/main/File_ReadWithAllocator.c:
     complete
     .text       start:0x02049090 end:0x020490e8
 
@@ -6068,11 +6068,11 @@ src/main/File_ReadAllocated.c:
     complete
     .text       start:0x020490e8 end:0x02049108
 
-src/main/func_02049108.c:
+src/main/FileLoadQueue_Init.c:
     complete
     .text       start:0x02049108 end:0x02049120
 
-src/main/func_02049120.c:
+src/main/FileLoadQueue_ReadTask.c:
     complete
     .text       start:0x02049120 end:0x02049168
 
@@ -6112,11 +6112,11 @@ src/main/func_0204a2bc.c:
     complete
     .text       start:0x0204a2bc end:0x0204a390
 
-src/main/func_02049168.c:
+src/main/FileLoadQueue_Enqueue.c:
     complete
     .text       start:0x02049168 end:0x020491e4
 
-src/main/func_020491e4.c:
+src/main/FileLoadQueue_Wait.c:
     complete
     .text       start:0x020491e4 end:0x0204925c
 
@@ -6124,15 +6124,15 @@ src/main/func_0204925c.c:
     complete
     .text       start:0x0204925c end:0x0204926c
 
-src/main/func_0204926c.c:
+src/main/RangePool_FindFreeEntry.c:
     complete
     .text       start:0x0204926c end:0x020492ac
 
-src/main/func_02049404.c:
+src/main/RangePool_FindAllocation.c:
     complete
     .text       start:0x02049404 end:0x0204942c
 
-src/main/func_0204942c.c:
+src/main/RangePool_Free.c:
     complete
     .text       start:0x0204942c end:0x02049464
 
@@ -6324,19 +6324,19 @@ src/main/func_0204aec4.c:
     complete
     .text       start:0x0204aec4 end:0x0204af24
 
-src/main/func_0204bdac.c:
+src/main/TextObject_Destroy.c:
     complete
     .text       start:0x0204bdac end:0x0204be40
 
-src/main/func_0204be40.c:
+src/main/TextObject_DestroyAll.c:
     complete
     .text       start:0x0204be40 end:0x0204be6c
 
-src/main/func_0204be6c.c:
+src/main/TextObject_ClearSecondaryList.c:
     complete
     .text       start:0x0204be6c end:0x0204beb0
 
-src/main/func_0204beb0.c:
+src/main/TextObject_ResetLists.c:
     complete
     .text       start:0x0204beb0 end:0x0204bed4
 
@@ -9336,15 +9336,15 @@ src/main/func_0206f2b8.c:
     complete
     .text       start:0x0206f2b8 end:0x0206f2c4
 
-src/main/func_0206f2c4.c:
+src/main/Battle_OnAtProcessLoaded.c:
     complete
     .text       start:0x0206f2c4 end:0x0206f360
 
-src/main/func_0206f360.c:
+src/main/Battle_OnAnimationTableLoaded.c:
     complete
     .text       start:0x0206f360 end:0x0206f388
 
-src/main/func_0206f388.c:
+src/main/Battle_OnSplashLoaded.c:
     complete
     .text       start:0x0206f388 end:0x0206f3f4
 
@@ -9372,11 +9372,11 @@ src/main/func_02071be8.c:
     complete
     .text       start:0x02071be8 end:0x02071c1c
 
-src/main/func_0206f3f4.c:
+src/main/Battle_OnShadowLoaded.c:
     complete
     .text       start:0x0206f3f4 end:0x0206f474
 
-src/main/func_0206f474.c:
+src/main/Battle_OnXLShadowLoaded.c:
     complete
     .text       start:0x0206f474 end:0x0206f4f4
 
@@ -9460,7 +9460,7 @@ src/main/func_0207563c.c:
     complete
     .text       start:0x0207563c end:0x02075690
 
-src/main/func_0206f4f4.c:
+src/main/Battle_CreateContext.c:
     complete
     .text       start:0x0206f4f4 end:0x0206f714
 
@@ -10272,11 +10272,11 @@ src/main/func_02084398.c:
     complete
     .text       start:0x02084398 end:0x020843fc
 
-src/main/func_02086304.c:
+src/main/Heap_FindRegionByAddress.c:
     complete
     .text       start:0x02086304 end:0x0208632c
 
-src/main/func_0208645c.c:
+src/main/Heap_FindFreeRegion.c:
     complete
     .text       start:0x0208645c end:0x02086484
 
@@ -10336,15 +10336,15 @@ src/main/func_0208632c.c:
     complete
     .text       start:0x0208632c end:0x0208645c
 
-src/main/func_020864ac.c:
+src/main/Heap_AllocHead.c:
     complete
     .text       start:0x020864ac end:0x02086540
 
-src/main/func_02086540.c:
+src/main/Heap_AllocTail.c:
     complete
     .text       start:0x02086540 end:0x020865d0
 
-src/main/func_020865d0.c:
+src/main/Heap_FreeAddress.c:
     complete
     .text       start:0x020865d0 end:0x02086644
 
@@ -10516,7 +10516,7 @@ src/main/func_02086118.c:
     complete
     .text       start:0x02086118 end:0x02086148
 
-src/main/func_02086220.c:
+src/main/Heap_SumRegionSizes.c:
     complete
     .text       start:0x02086220 end:0x02086244
 
@@ -10524,11 +10524,11 @@ src/main/DList_FreeAllToPool.c:
     complete
     .text       start:0x02086244 end:0x02086284
 
-src/main/func_02086284.c:
+src/main/Heap_ResetDescriptor.c:
     complete
     .text       start:0x02086284 end:0x020862b4
 
-src/main/func_020862b4.c:
+src/main/Heap_ResetFreeRegions.c:
     complete
     .text       start:0x020862b4 end:0x02086304
 
@@ -10892,7 +10892,7 @@ src/main/func_0208a780.c:
     complete
     .text       start:0x0208a780 end:0x0208a94c
 
-src/main/func_020861ac.c:
+src/main/Pool_FreeEntry.c:
     complete
     .text       start:0x020861ac end:0x02086220
 
@@ -11056,11 +11056,11 @@ src/main/func_0208fc5c.c:
     complete
     .text       start:0x0208fc5c end:0x0208fc84
 
-src/main/func_0208ef60.c:
+src/main/Map_LoadControlFilesBlocking.c:
     complete
     .text       start:0x0208ef60 end:0x0208efdc
 
-src/main/func_0208efdc.c:
+src/main/Map_InitContext.c:
     complete
     .text       start:0x0208efdc end:0x0208f048
 
@@ -11068,11 +11068,11 @@ src/main/Map_IsInitialized.c:
     complete
     .text       start:0x0208f048 end:0x0208f074
 
-src/main/func_0208f074.c:
+src/main/Map_ReleaseContext.c:
     complete
     .text       start:0x0208f074 end:0x0208f0d4
 
-src/main/func_0208f0d4.c:
+src/main/Map_IsContextMissing.c:
     complete
     .text       start:0x0208f0d4 end:0x0208f0f0
 
@@ -11168,7 +11168,7 @@ src/main/Map_IsLoaded.c:
     complete
     .text       start:0x0208f200 end:0x0208f234
 
-src/main/func_0208f234.c:
+src/main/Map_RequestUnload.c:
     complete
     .text       start:0x0208f234 end:0x0208f268
 
@@ -12472,7 +12472,7 @@ src/main/EventScript_OpPlayStream.c:
     complete
     .text       start:0x0209cf88 end:0x0209cfb4
 
-src/main/func_0209cfb4.c:
+src/main/EventScript_OpDrainStream.c:
     complete
     .text       start:0x0209cfb4 end:0x0209cfd4
 
@@ -13104,7 +13104,7 @@ src/main/func_0209f030.c:
     complete
     .text       start:0x0209f030 end:0x0209f094
 
-src/main/func_0209f094.c:
+src/main/EventScript_OpLoadCommonSoundBank.c:
     complete
     .text       start:0x0209f094 end:0x0209f0d4
 
@@ -13128,7 +13128,7 @@ src/main/func_0209dea8.c:
     complete
     .text       start:0x0209dea8 end:0x0209ded0
 
-src/main/func_020a0e28.c:
+src/main/GraphicsHeap_FreeEntryPools.c:
     complete
     .text       start:0x020a0e28 end:0x020a0e74
 
@@ -13208,15 +13208,15 @@ src/main/func_0209e1ec.c:
     complete
     .text       start:0x0209e1ec end:0x0209e200
 
-src/main/func_020a16c8.c:
+src/main/GraphicsHeap_ResetById.c:
     complete
     .text       start:0x020a16c8 end:0x020a1700
 
-src/main/func_020a1700.c:
+src/main/GraphicsHeap_GetFreeSizeById.c:
     complete
     .text       start:0x020a1700 end:0x020a1734
 
-src/main/func_020a1734.c:
+src/main/GraphicsHeap_GetUsedSizeById.c:
     complete
     .text       start:0x020a1734 end:0x020a1768
 
@@ -13248,7 +13248,7 @@ src/main/EventScript_OpBranchOnValueComparison.c:
     complete
     .text       start:0x0209e3a0 end:0x0209e400
 
-src/main/func_020a1810.c:
+src/main/GraphicsHeap_AllocTailById.c:
     complete
     .text       start:0x020a1810 end:0x020a18a4
 
@@ -13284,11 +13284,11 @@ src/main/func_0209e400.c:
     complete
     .text       start:0x0209e400 end:0x0209e468
 
-src/main/func_020a20fc.c:
+src/main/SubBgChar_ResetHeap.c:
     complete
     .text       start:0x020a20fc end:0x020a2120
 
-src/main/func_020a2120.c:
+src/main/SubBgChar_AllocBytes.c:
     complete
     .text       start:0x020a2120 end:0x020a2148
 
@@ -13296,11 +13296,11 @@ src/main/func_020a2190.c:
     complete
     .text       start:0x020a2190 end:0x020a21c8
 
-src/main/func_020a21c8.c:
+src/main/SubBgChar_FreeTiles.c:
     complete
     .text       start:0x020a21c8 end:0x020a21fc
 
-src/main/func_020a2148.c:
+src/main/SubBgChar_AllocTiles.c:
     complete
     .text       start:0x020a2148 end:0x020a2190
 
@@ -13324,15 +13324,15 @@ src/main/func_020a2398.c:
     complete
     .text       start:0x020a2398 end:0x020a23b8
 
-src/main/func_020a22e8.c:
+src/main/SubBgChar_GetAddress.c:
     complete
     .text       start:0x020a22e8 end:0x020a2398
 
-src/main/func_020a21fc.c:
+src/main/SubBgChar_QueueTransfer.c:
     complete
     .text       start:0x020a21fc end:0x020a22e8
 
-src/main/func_020a152c.c:
+src/main/GraphicsHeap_Shutdown.c:
     complete
     .text       start:0x020a152c end:0x020a1670
 
@@ -13392,7 +13392,7 @@ src/main/Sound_LoadCommonBanks.c:
     complete
     .text       start:0x020a2918 end:0x020a2a08
 
-src/main/func_020a2a08.c:
+src/main/Sound_RequestCommonBanks.c:
     complete
     .text       start:0x020a2a08 end:0x020a2a14
 
@@ -13404,7 +13404,7 @@ src/main/Sound_UnloadCommonBanks.c:
     complete
     .text       start:0x020a2a64 end:0x020a2aac
 
-src/main/func_020a2aac.c:
+src/main/Sound_HasCommonBank.c:
     complete
     .text       start:0x020a2aac end:0x020a2ae8
 
@@ -13710,27 +13710,27 @@ src/main/func_020a3b8c.c:
     complete
     .text       start:0x020a3b8c end:0x020a3bac
 
-src/main/func_020a3bac.c:
+src/main/UiResource_GetFreeLoadRequest.c:
     complete
     .text       start:0x020a3bac end:0x020a3bfc
 
-src/main/func_020a3bfc.c:
+src/main/UiResource_IsRequestFileDone.c:
     complete
     .text       start:0x020a3bfc end:0x020a3c1c
 
-src/main/func_020a3c1c.c:
+src/main/UiResource_CloseRequestFile.c:
     complete
     .text       start:0x020a3c1c end:0x020a3c40
 
-src/main/func_020a3c40.c:
+src/main/UiResource_ReleaseLoadRequest.c:
     complete
     .text       start:0x020a3c40 end:0x020a3c78
 
-src/main/func_020a3c78.c:
+src/main/UiResource_FreeRequestBuffer.c:
     complete
     .text       start:0x020a3c78 end:0x020a3c9c
 
-src/main/func_020a3c9c.c:
+src/main/UiResource_ClearLoadRequests.c:
     complete
     .text       start:0x020a3c9c end:0x020a3cb8
 
@@ -13834,7 +13834,7 @@ src/main/ObjShapeSize_GetHeight.c:
     complete
     .text       start:0x020a6420 end:0x020a64fc
 
-src/main/func_020a3d54.c:
+src/main/UiResource_UpdateLoadRequests.c:
     complete
     .text       start:0x020a3d54 end:0x020a3ef4
 
@@ -21278,7 +21278,7 @@ src/main/func_02113c70.c:
     complete
     .text       start:0x02113c70 end:0x02113ca8
 
-src/main/func_021143b8.c:
+src/main/ResourceHeap_ResetById.c:
     complete
     .text       start:0x021143b8 end:0x021143f0
 
@@ -21286,7 +21286,7 @@ src/main/ResourceHeap_Alloc.c:
     complete
     .text       start:0x021143f0 end:0x0211445c
 
-src/main/func_0211445c.c:
+src/main/ResourceHeap_AllocTail.c:
     complete
     .text       start:0x0211445c end:0x021144c8
 
@@ -21354,7 +21354,7 @@ src/main/func_02113920.c:
     complete
     .text       start:0x02113920 end:0x0211392c
 
-src/main/func_0211465c.c:
+src/main/RenderScratch_Init.c:
     complete
     .text       start:0x0211465c end:0x02114698
 
@@ -21362,11 +21362,11 @@ src/main/EventScript_SetTextArgumentAndReturnValue.c:
     complete
     .text       start:0x0211392c end:0x02113940
 
-src/main/func_02114698.c:
+src/main/RenderScratch_Shutdown.c:
     complete
     .text       start:0x02114698 end:0x021146c8
 
-src/main/func_021146c8.c:
+src/main/RenderScratch_GetBuffer.c:
     complete
     .text       start:0x021146c8 end:0x021146e4
 
@@ -21414,7 +21414,7 @@ src/main/func_02113fc0.c:
     complete
     .text       start:0x02113fc0 end:0x02113fd4
 
-src/main/func_02113fd4.c:
+src/main/ResourceHeap_AllocArenaTail.c:
     complete
     .text       start:0x02113fd4 end:0x02114000
 
@@ -21426,7 +21426,7 @@ src/main/func_021129c8.c:
     complete
     .text       start:0x021129c8 end:0x02112b20
 
-src/main/func_02114000.c:
+src/main/ResourceHeap_InitEntryPool.c:
     complete
     .text       start:0x02114000 end:0x02114074
 
@@ -21446,11 +21446,11 @@ src/main/func_02107e68.c:
     complete
     .text       start:0x02107e68 end:0x02108378
 
-src/main/func_02114074.c:
+src/main/ResourceHeap_ClearEntryPool.c:
     complete
     .text       start:0x02114074 end:0x0211408c
 
-src/main/func_0211431c.c:
+src/main/ResourceHeap_Shutdown.c:
     complete
     .text       start:0x0211431c end:0x021143b8
 
@@ -21466,11 +21466,11 @@ src/main/func_021134fc.c:
     complete
     .text       start:0x021134fc end:0x02113720
 
-src/main/func_0211426c.c:
+src/main/ResourceHeap_InitCompactLayout.c:
     complete
     .text       start:0x0211426c end:0x0211431c
 
-src/main/func_0211408c.c:
+src/main/ResourceHeap_InitDefaultLayout.c:
     complete
     .text       start:0x0211408c end:0x0211426c
 
@@ -21774,7 +21774,7 @@ src/main/func_02039214.c:
     complete
     .text       start:0x02039214 end:0x020392fc
 
-src/main/func_020492ac.c:
+src/main/RangePool_Create.c:
     complete
     .text       start:0x020492ac end:0x02049300
 
@@ -23046,7 +23046,7 @@ src/main/func_020ade84.c:
     complete
     .text       start:0x020ade84 end:0x020adf88
 
-src/main/func_020a0c84.c:
+src/main/GraphicsHeap_InitEntryPools.c:
     complete
     .text       start:0x020a0c84 end:0x020a0e28
 
@@ -23294,7 +23294,7 @@ src/main/Scene3D_DrawScreenLayers.c:
     complete
     .text       start:0x020d602c end:0x020d60d0
 
-src/main/func_020a0e74.c:
+src/main/GraphicsHeap_Init.c:
     complete
     .text       start:0x020a0e74 end:0x020a152c
 
@@ -23370,11 +23370,11 @@ src/main/func_020fd318.c:
     complete
     .text       start:0x020fd318 end:0x020fd3bc
 
-src/main/func_0200f648.c:
+src/main/CARDi_IdentifyBackupCore.c:
     complete
     .text       start:0x0200f648 end:0x0200f918
 
-src/main/func_02010100.c:
+src/main/CARDi_ReadCard.c:
     complete
     .text       start:0x02010100 end:0x020101f0
 
@@ -23669,7 +23669,7 @@ src/main/func_02031c98.c:
     complete
     .text       start:0x02031c98 end:0x02031d30
 
-src/main/func_02049300.c:
+src/main/RangePool_AllocFromEnd.c:
     complete
     .text       start:0x02049300 end:0x02049404
 
@@ -23790,7 +23790,7 @@ src/main/func_02040d84.c:
     complete
     .text       start:0x02040d84 end:0x02040e48
 
-src/main/func_0200f414.c:
+src/main/CARDi_InitCommon.c:
     complete
     .text       start:0x0200f414 end:0x0200f524
 
@@ -24002,7 +24002,7 @@ src/main/func_0208e6cc.c:
     complete
     .text       start:0x0208e6cc end:0x0208ef60
 
-src/main/func_0208f100.c:
+src/main/Map_RequestLoad.c:
     complete
     .text       start:0x0208f100 end:0x0208f200
 
@@ -24139,7 +24139,7 @@ src/main/func_02003348.c:
     complete
     .text       start:0x02003348 end:0x0200334c
 
-src/main/func_020064d0.c:
+src/main/OS_IrqDummy.c:
     complete
     .text       start:0x020064d0 end:0x020064d4
 
@@ -24611,7 +24611,7 @@ src/main/IC_InvalidateRange.s:
     complete
     .text       start:0x02007bb8 end:0x02007bd4
 
-src/main/func_02007bd4.s:
+src/main/OSi_WaitVCount0.s:
     complete
     .text       start:0x02007bd4 end:0x02007bf4
 
@@ -24639,19 +24639,19 @@ src/main/OS_SetProtectionRegion2.s:
     complete
     .text       start:0x0200830c end:0x02008314
 
-src/main/func_02008384.s:
+src/main/OSi_ExceptionHandler.s:
     complete
     .text       start:0x02008384 end:0x02008408
 
-src/main/func_02008408.s:
+src/main/OSi_GetAndDisplayContext.s:
     complete
     .text       start:0x02008408 end:0x0200841c
 
-src/main/func_0200841c.s:
+src/main/OSi_SetExContext.s:
     complete
     .text       start:0x0200841c end:0x020084ac
 
-src/main/func_020084ac.s:
+src/main/OSi_DisplayExContext.s:
     complete
     .text       start:0x020084ac end:0x02008528
 
@@ -24691,11 +24691,11 @@ src/main/OS_SpinWait.s:
     complete
     .text       start:0x02008b9c end:0x02008ba8
 
-src/main/func_02008c78.s:
+src/main/OS_ResetSystem.s:
     complete
     .text       start:0x02008c78 end:0x02008d34
 
-src/main/func_02008dd4.s:
+src/main/OsCountZeroBits.s:
     complete
     .text       start:0x02008dd4 end:0x02008ddc
 

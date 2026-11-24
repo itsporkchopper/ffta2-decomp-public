@@ -6,7 +6,7 @@ typedef struct { u8 pad[8]; s32 state; } Self;
 extern G gStaffRoll;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020210b4(s32 a);
-extern void func_020a0e74(s32 a);
+extern void GraphicsHeap_Init(s32 a);
 extern void func_020838e4(s32 a);
 extern void func_02088410(s32 a);
 extern void StaffRoll_LoadResources(void);
@@ -19,7 +19,7 @@ extern s32 SndPlayer_FinishArchiveLoad(u32 a);
 extern void StaffRoll_CreateWindow(void);
 extern s32 StaffRoll_IsWindowDone(void);
 extern void SndPlayer_UnloadArchive(void *a);
-extern void func_020a2a08(s32 a);
+extern void Sound_RequestCommonBanks(s32 a);
 extern s32 Sound_FinishCommonBankLoads(s32 a);
 extern void func_02089188(void);
 extern void func_02026e88(void);
@@ -27,7 +27,7 @@ extern void func_02083d20(void);
 extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
-extern void func_020a152c(void);
+extern void GraphicsHeap_Shutdown(void);
 
 void StaffRoll_StateStep(Self *self)
 {
@@ -36,7 +36,7 @@ void StaffRoll_StateStep(Self *self)
     case 3:
         MI_CpuFill8(g, 0, 0x10);
         func_020210b4(6);
-        func_020a0e74(10);
+        GraphicsHeap_Init(10);
         func_020838e4(10);
         func_02088410(10);
         StaffRoll_LoadResources();
@@ -62,7 +62,7 @@ void StaffRoll_StateStep(Self *self)
         if (g->a->f != 0) return;
         SndPlayer_UnloadArchive(g->a);
         g->a = 0;
-        func_020a2a08(5);
+        Sound_RequestCommonBanks(5);
         self->state = 8;
         break;
     case 8:
@@ -73,7 +73,7 @@ void StaffRoll_StateStep(Self *self)
         func_020a2c4c();
         func_020a3cb8();
         func_020b1950();
-        func_020a152c();
+        GraphicsHeap_Shutdown();
         self->state = 1;
         break;
     case 0:

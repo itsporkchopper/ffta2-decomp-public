@@ -3,7 +3,7 @@
 extern void *UnitActor_GetUnit(void *o);
 extern u32 Unit_GetProperty(void *o, u32 k);
 extern u32 func_0205ebac(void *s, void *n, u32 *out);
-extern u32 func_02042798(u32 a, u32 b);
+extern u32 Mem_AllocHeap6(u32 a, u32 b);
 extern void func_0205ed58(void *s, void *n);
 extern void func_0205e924(void *n);
 
@@ -33,7 +33,7 @@ u32 func_0205ee10(void *s, N *n)
         n->ec = r;
         t = tmp;
         n->e8 = t;
-        n->e4 = func_02042798(r, t);
+        n->e4 = Mem_AllocHeap6(r, t);
         n->f4 |= 0x40;
     } else if (n->ec = r, n->e8 != tmp) {
         n->e8 = tmp;

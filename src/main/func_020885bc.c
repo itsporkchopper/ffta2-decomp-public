@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020a3d54(void);
+extern void UiResource_UpdateLoadRequests(void);
 extern s32 SystemData_PollLoads(void);
 extern s32 func_02084a08(void);
 extern s32 Scene_GetSubmode(void);
@@ -12,7 +12,7 @@ s32 func_020885bc(void)
     s32 a;
     s32 b;
 
-    func_020a3d54();
+    UiResource_UpdateLoadRequests();
     a = SystemData_PollLoads();
     b = func_02084a08();
     if (Scene_GetSubmode() == 7) {

@@ -15,7 +15,7 @@ extern G gFsRomState;
 extern u8 gFsRomArchive[];
 extern u8 data_0211b9a0[];
 extern u32 OS_GetLockID(void);
-extern void func_020103dc(void);
+extern void CARD_Init(void);
 extern void FS_InitArchive(void *);
 extern void FS_RegisterArchiveName(void *, void *, u32);
 extern void FS_SetArchiveProc(void *, void *, u32);
@@ -36,7 +36,7 @@ void FSi_InitRom(u32 defaultDmaNo)
     gFsRomState.fc = 0;
     gFsRomState.f10 = 0;
     gFsRomState.f14 = 0;
-    func_020103dc();
+    CARD_Init();
     FS_InitArchive(gFsRomArchive);
     FS_RegisterArchiveName(gFsRomArchive, data_0211b9a0, 3);
     systemInfo = (H *)0x027ffc40;

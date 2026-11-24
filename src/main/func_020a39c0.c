@@ -9,7 +9,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern T *UiTexture_FindByName(s32);
 extern s32 func_020a3754(s32);
 extern s32 func_020a2d50(u32);
-extern s32 func_020a1700(s32);
+extern s32 GraphicsHeap_GetFreeSizeById(s32);
 extern T *UiTexture_GetOrLoad(s32, s32, u32, s32);
 void func_020a39c0(u8 *o, u8 *list, E *e) {
     s32 buf[20];
@@ -47,7 +47,7 @@ b3:
     id = buf[k];
     if (UiTexture_FindByName(id) != 0) goto next;
     len = func_020a3754(id);
-    if (func_020a1700(func_020a2d50(c)) < len) goto next;
+    if (GraphicsHeap_GetFreeSizeById(func_020a2d50(c)) < len) goto next;
     t = UiTexture_GetOrLoad(0, id, c, len);
     t->fc |= 0x80;
     o[2] = 0x80;

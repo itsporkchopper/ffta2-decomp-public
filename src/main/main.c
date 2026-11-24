@@ -10,14 +10,14 @@ extern void AudioStream_Init(void);
 extern void func_0201f5bc(void);
 extern void func_0201d8a4(void);
 extern void func_0201d990(void);
-extern void func_0201f3a8(void);
+extern void Scene_InitTasks(void);
 extern void func_0201d968(void);
 extern void G3X_Reset(void);
 extern void Pad_Update(void);
 extern void Touch_Update(void);
 extern void func_02113d8c(void);
 extern void Task_RunAll(u32, u32);
-extern void func_0201edbc(void);
+extern void SoftReset_Update(void);
 extern void func_0201e25c(u32);
 extern void func_0201d6c0(void);
 extern u32 gFrameCounter;
@@ -34,7 +34,7 @@ void main(void) {
     func_0201f5bc();
     func_0201d8a4();
     func_0201d990();
-    func_0201f3a8();
+    Scene_InitTasks();
     func_0201d968();
     for (;;) {
         G3X_Reset();
@@ -42,7 +42,7 @@ void main(void) {
         Touch_Update();
         func_02113d8c();
         Task_RunAll(0, 0);
-        func_0201edbc();
+        SoftReset_Update();
         gFrameCounter++;
         func_0201e25c(1);
     }

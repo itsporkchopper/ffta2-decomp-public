@@ -21,13 +21,13 @@ typedef struct {
 
 extern S gSndPlayers[];
 
-extern s32 func_0201f1bc(u32);
+extern s32 Mem_GetLargestAllocatableSize(u32);
 extern u32 Mem_AllocFromHeap(u32, s32, u32, u32);
 extern void Mem_Free(u32);
 
 void func_02042744(u32 a)
 {
-    s32 n = func_0201f1bc(a);
+    s32 n = Mem_GetLargestAllocatableSize(a);
     if (n == 0) {
         return;
     }

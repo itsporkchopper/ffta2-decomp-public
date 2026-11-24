@@ -1,28 +1,28 @@
 #include "types.h"
 
 extern u16 OS_GetLockID(void);
-extern void func_0200f610(u32 a);
-extern void func_0200f620(u32 a);
-extern u32 func_0200fc14(u32 a);
-extern void func_0200f5c4(void);
-extern u32 func_0200fbd8(void);
-extern s32 func_0200fbec(void);
+extern void CARD_LockBackup(u32 a);
+extern void CARD_UnlockBackup(u32 a);
+extern u32 CARD_IdentifyBackup(u32 a);
+extern void CARD_GetResultCode(void);
+extern u32 CARD_GetCurrentBackupType(void);
+extern s32 CARD_GetBackupTotalSize(void);
 
 static inline BOOL chk(void)
 {
-    return (func_0200fbd8() & 0xff) == 1;
+    return (CARD_GetCurrentBackupType() & 0xff) == 1;
 }
 
 s32 func_0210cf9c(u16 *p)
 {
     u32 r;
     *p = OS_GetLockID();
-    func_0200f610(*p);
-    r = func_0200fc14(0x1001);
-    if (r == 0) func_0200f5c4();
-    func_0200f620(*p);
+    CARD_LockBackup(*p);
+    r = CARD_IdentifyBackup(0x1001);
+    if (r == 0) CARD_GetResultCode();
+    CARD_UnlockBackup(*p);
     if (r == 0) return -1;
     if (!chk()) return -1;
-    if (func_0200fbd8() != 0x1001) return 0x1000 - 0x1001 + 0;
-    return func_0200fbec() - 0x40;
+    if (CARD_GetCurrentBackupType() != 0x1001) return 0x1000 - 0x1001 + 0;
+    return CARD_GetBackupTotalSize() - 0x40;
 }

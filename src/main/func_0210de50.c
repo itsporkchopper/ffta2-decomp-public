@@ -5,7 +5,7 @@ extern void func_0210de1c(u32 idx, u32 a);
 extern u32 func_020a51d4(void *buf);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern void func_020a21fc(u32 a, void *b, u32 c, u32 d, u32 e);
+extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
 extern void TransferQueue_PushAndFree(u32 a, u32 b, void *c, u32 d);
 
 void func_0210de50(u32 idx, u32 flag, u32 sub)
@@ -26,7 +26,7 @@ void func_0210de50(u32 idx, u32 flag, u32 sub)
     r5 = (u8)func_020a51d4(buf);
     r8 = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(r8, buf, 0, 3, 0x10, 0x10, 0);
-    func_020a21fc(sub, r8, data_021326e8[idx], 0x80, 1);
+    SubBgChar_QueueTransfer(sub, r8, data_021326e8[idx], 0x80, 1);
     switch (sub) {
     case 0: r7 = 0x18; break;
     case 1: r7 = 0x19; break;

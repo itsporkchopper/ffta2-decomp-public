@@ -7,7 +7,7 @@ typedef struct {
 extern G data_ov011_02143ca8;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020210b4(s32);
-extern void func_020a0e74(s32);
+extern void GraphicsHeap_Init(s32);
 extern void func_020838e4(s32);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern s32 func_0208ac10(void);
@@ -18,7 +18,7 @@ void func_ov011_02142df8(void) {
     MI_CpuFill8(&data_ov011_02143ca8, 0, 0x14c);
     data_ov011_02143ca8.h0 = 1;
     func_020210b4(2);
-    func_020a0e74(3);
+    GraphicsHeap_Init(3);
     func_020838e4(3);
     Msg_LoadGroup(5, 0x34, 0);
     if (func_0208ac10() == 5) {

@@ -11,7 +11,7 @@ extern u32 func_020a3b14(u32 p);
 extern u32 UiTexture_FindByName(u32 p);
 extern u32 func_020a3f2c();
 extern u32 MsgGroup_GetLoadState(u32 p);
-extern u32 func_020a2aac(u32 p);
+extern u32 Sound_HasCommonBank(u32 p);
 extern s32 func_020e19a0(u32 p, u32 *buf, u32 n);
 extern void UiObj_CallHandler(u32 cb, L *l);
 extern u32 UiObj_Create(u32 a, u32 sz, void *fn, L *l);
@@ -55,7 +55,7 @@ b2:
         goto fail;
     }
     case 9:
-        switch (func_020a2aac(a[i].p)) { case 0: goto fail; }
+        switch (Sound_HasCommonBank(a[i].p)) { case 0: goto fail; }
         goto next;
     case 15:
         m = func_020e19a0(a[i].p, buf, 0x14);

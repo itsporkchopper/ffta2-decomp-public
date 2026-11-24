@@ -2,7 +2,7 @@
 
 typedef struct N { u8 pad0[4]; struct N *next; s16 id; } N;
 extern N *gTextObjectLists;
-extern void func_0204bdac(N *n);
+extern void TextObject_Destroy(N *n);
 
 void TextObject_DestroyById(s32 id)
 {
@@ -12,7 +12,7 @@ void TextObject_DestroyById(s32 id)
     goto cond;
 body:
     if (id == n->id) {
-        func_0204bdac(n);
+        TextObject_Destroy(n);
         return;
     }
     n = n->next;

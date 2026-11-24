@@ -5,10 +5,10 @@ extern u8 *List_FindByKey(void *l, u32 k);
 extern u8 *SpriteResource_RequestFrameGraphics(void *c, u32 a, u32 b, void *d);
 extern s32 func_020837b8(u32 a);
 extern s32 func_0208364c(u32 a, u32 b, u32 c, u32 d);
-extern void func_0203d9dc(void *g, u32 v);
-extern u32 func_0203d9bc(void *g, u32 v);
-extern void func_0203da18(void *g, u32 v);
-extern u32 func_0203d9f8(void *g, u32 v);
+extern void SpriteAnim_FreeTextureRange(void *g, u32 v);
+extern u32 SpriteAnim_AllocTextureRange(void *g, u32 v);
+extern void SpriteAnim_FreePaletteRange(void *g, u32 v);
+extern u32 SpriteAnim_AllocPaletteRange(void *g, u32 v);
 extern void SpriteAnim_OnFrameGraphicsLoaded(void);
 
 typedef u32 (*Fn1)(u32);
@@ -170,13 +170,13 @@ l664:
         if (*(u16 *)(r6 + 2) != p->f18) {
             if (p->f14 != 0) {
                 if (flags & 0x100000) {
-                    func_0203d9dc(g, p->f10);
+                    SpriteAnim_FreeTextureRange(g, p->f10);
                 } else {
                     (*(Fn1v *)((u8 *)g + 0x5fc0))(p->f10);
                 }
             }
             if (flags & 0x100000) {
-                p->f10 = func_0203d9bc(g, *(u16 *)(r6 + 2));
+                p->f10 = SpriteAnim_AllocTextureRange(g, *(u16 *)(r6 + 2));
                 loaded = 1;
             } else {
                 p->f10 = (*(Fn1 *)((u8 *)g + 0x5fb8))(*(u16 *)(r6 + 2));
@@ -219,13 +219,13 @@ l918:
         if (r7 != p->f24) {
             if (p->f20 != 0) {
                 if (flags & 0x100000) {
-                    func_0203da18(g, p->f1c);
+                    SpriteAnim_FreePaletteRange(g, p->f1c);
                 } else {
                     (*(Fn1v *)((u8 *)g + 0x5fc4))(p->f1c);
                 }
             }
             if (flags & 0x100000) {
-                p->f1c = func_0203d9f8(g, r7);
+                p->f1c = SpriteAnim_AllocPaletteRange(g, r7);
             } else {
                 p->f1c = (*(Fn1 *)((u8 *)g + 0x5fbc))(r7);
             }

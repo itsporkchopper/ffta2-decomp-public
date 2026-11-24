@@ -9,7 +9,7 @@ extern s32 func_0201d65c(void);
 extern void OS_SPrintf(void *, const char *, ...);
 extern E *func_020a3ce8(void *, s32);
 extern s32 func_020a2d50(u32);
-extern s32 func_020a1810(s32, s32);
+extern s32 GraphicsHeap_AllocTailById(s32, s32);
 extern const char gUiTextureLoadLocalizedPathFmt[];
 extern const char gUiTextureLoadSharedPathFmt[];
 T *UiTexture_GetOrLoad(s32 a, s32 name, u32 c, s32 d) {
@@ -35,7 +35,7 @@ T *UiTexture_GetOrLoad(s32 a, s32 name, u32 c, s32 d) {
     e->fc = c;
     e->f10 = a;
     if (d > 0 && t->f38 == -1) {
-        t->f38 = func_020a1810(func_020a2d50(c), d);
+        t->f38 = GraphicsHeap_AllocTailById(func_020a2d50(c), d);
     }
     t->fc |= 8;
     ((T2 *)t)->f18 = e;

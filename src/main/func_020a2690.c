@@ -7,7 +7,7 @@ extern N *func_02086484(N *, u32);
 extern R *Pool_AllocEntryThunk(void *, u32, u32);
 extern void DList_Append(R *, void *);
 extern void DList_Remove(N *, void *);
-extern void func_020861ac(void *, N *);
+extern void Pool_FreeEntry(void *, N *);
 extern void func_02087ce0(u32);
 u32 func_020a2690(u32 n) {
     R *r;
@@ -22,7 +22,7 @@ u32 func_020a2690(u32 n) {
         e->fc = e->fc - r->fc;
         if (e->fc == 0) {
             DList_Remove(e, &g->f8);
-            func_020861ac(gHeapEntryPools, e);
+            Pool_FreeEntry(gHeapEntryPools, e);
         }
         func_02087ce0(r->f8);
         return r->f8;

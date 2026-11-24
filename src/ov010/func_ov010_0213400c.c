@@ -22,7 +22,7 @@ extern s32 func_0201d62c(void);
 extern s32 func_ov010_02133f7c(void);
 extern void func_020210b4(s32 a);
 extern void func_020a1b3c(s32 a);
-extern void func_020a0e74(s32 a);
+extern void GraphicsHeap_Init(s32 a);
 extern void func_020838e4(s32 a);
 extern void func_02026454(void);
 extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
@@ -94,7 +94,7 @@ void func_ov010_0213400c(u8 *self)
     W32(0xf4) = func_ov010_02133f7c();
     func_020210b4(5);
     func_020a1b3c(5);
-    func_020a0e74(9);
+    GraphicsHeap_Init(9);
     func_020838e4(9);
     func_02026454();
     W32(0) = Task_Create(6, func_02083fd0, 0, 0xa9);

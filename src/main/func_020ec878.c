@@ -3,16 +3,16 @@ typedef struct { u32 f0, f4, f8; } G;
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern G data_02131b50;
 extern const char data_0211e380[];
-extern s32 func_020a2aac(s32);
+extern s32 Sound_HasCommonBank(s32);
 extern void Sound_UnloadCommonBanks(s32);
-extern void func_020a2a08(s32);
+extern void Sound_RequestCommonBanks(s32);
 extern s32 Sound_FinishCommonBankLoads(s32);
 extern u32 EventAudio_GetSoundEffectArchiveIndex(void);
 extern u32 SndPlayer_LoadPackedArchive(u32, const char *, u32, u32);
 extern s32 SndPlayer_FinishArchiveLoad(u32);
 void func_020ec878(T *t)
 {
-    s32 r4 = func_020a2aac(2);
+    s32 r4 = Sound_HasCommonBank(2);
     u32 h;
     if (r4 != 0) Sound_UnloadCommonBanks(2);
     h = SndPlayer_LoadPackedArchive(EventAudio_GetSoundEffectArchiveIndex(), data_0211e380, 0x29, 1);
@@ -28,7 +28,7 @@ b2:
 c2:
     if (data_02131b50.f4 != 0) goto b2;
     if (r4 != 0) {
-        func_020a2a08(2);
+        Sound_RequestCommonBanks(2);
         goto c3;
 b3:
         t->f0c(1);

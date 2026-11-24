@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern u32 data_02127780[2];
-extern u32 data_02127778[2];
+extern u32 gAudioStreamImaDecoder0[2];
+extern u32 gAudioStreamImaDecoder1[2];
 
 void AudioStream_ResetImaStates(void)
 {
-    data_02127780[0] = 0;
-    data_02127780[1] = 0;
-    data_02127778[0] = 0;
-    data_02127778[1] = 0;
+    gAudioStreamImaDecoder0[0] = 0;
+    gAudioStreamImaDecoder0[1] = 0;
+    gAudioStreamImaDecoder1[0] = 0;
+    gAudioStreamImaDecoder1[1] = 0;
 }

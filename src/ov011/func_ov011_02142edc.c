@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u16 *func_0201f54c(void);
+extern u16 *Scene_GetPreviousState(void);
 extern s32 func_0208ac10(void);
 extern void func_0208580c(s32);
 extern void func_02089188(void);
@@ -12,10 +12,10 @@ extern void MsgGroup_Unload(s32);
 extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
-extern void func_020a152c(void);
+extern void GraphicsHeap_Shutdown(void);
 
 void func_ov011_02142edc(void) {
-    u16 *p = func_0201f54c();
+    u16 *p = Scene_GetPreviousState();
     if (p[0] == 2 && p[1] == 0) {
         if (func_0208ac10() == 4) {
             func_0208580c(0);
@@ -35,5 +35,5 @@ void func_ov011_02142edc(void) {
     func_020a2c4c();
     func_020a3cb8();
     func_020b1950();
-    func_020a152c();
+    GraphicsHeap_Shutdown();
 }

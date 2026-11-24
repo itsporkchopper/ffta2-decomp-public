@@ -3,7 +3,7 @@
 typedef struct N { u32 f0; struct N *next; u32 a; u32 sz; } N;
 typedef struct L { N *head; } L;
 
-extern void func_020861ac(void *p, N *n);
+extern void Pool_FreeEntry(void *p, N *n);
 extern void DList_Remove(N *n, L *l);
 extern void DList_Append(N *n, L *l);
 
@@ -27,7 +27,7 @@ c1:
 f1:
     if (c != 0) {
         c->sz = c->sz + n->sz;
-        func_020861ac(p, n);
+        Pool_FreeEntry(p, n);
         m = l->head;
         goto c2;
 b2:
@@ -42,7 +42,7 @@ f2:
         m->a = c->a;
         m->sz = m->sz + c->sz;
         DList_Remove(c, l);
-        func_020861ac(p, c);
+        Pool_FreeEntry(p, c);
         return;
     }
     c = h;
@@ -58,7 +58,7 @@ f3:
     if (c != 0) {
         c->a = n->a;
         c->sz = c->sz + n->sz;
-        func_020861ac(p, n);
+        Pool_FreeEntry(p, n);
         return;
     }
     DList_Append(n, l);

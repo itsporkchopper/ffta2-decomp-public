@@ -17,7 +17,7 @@ extern void Sound_PlayBattleEffect();
 extern void func_02090384(void *buf, s32 x, s32 y);
 extern u8 *Unit_GetBattleSlotProperty(u8 *o, s32 k);
 extern s32 func_020428e0(void *a, void *b);
-extern void func_02042e4c(void *out, void *p, void *q, s32 t);
+extern void Math_LerpVec3Fx8(void *out, void *p, void *q, s32 t);
 extern s32 func_02042924(s32 x, s32 y, void *p);
 extern void SpriteAnim_SetFrame(void *p, s32 x);
 extern float _ffltu(u32 v);
@@ -104,7 +104,7 @@ top:
         }
         if (S16(0x84) >= 0x20) S16(0x84) = 0x20;
         p = Unit_GetBattleSlotProperty(*(u8 **)(b + 0xc), 0x45);
-        func_02042e4c(L.l64, b + 0x8c, b + 0x98, S16(0x84) << 3);
+        Math_LerpVec3Fx8(L.l64, b + 0x8c, b + 0x98, S16(0x84) << 3);
         S16(0x30) = (s32)L.l64[0] >> 8;
         if (p[1] == 4) v = (s32)L.l64[1] >> 8;
         else v = func_02042924(S16(0x30), S16(0x34), p);
@@ -327,7 +327,7 @@ top:
             S32(0x8c) = S32(0x8c) + S32(0x90);
             S32(0x98) = S32(0x98) + S16(0x82);
             if (S32(0x98) >= 0x20) S32(0x98) = 0x20;
-            func_02042e4c(L.l14, b + 0x9c, b + 0xa8, S32(0x98) << 3);
+            Math_LerpVec3Fx8(L.l14, b + 0x9c, b + 0xa8, S32(0x98) << 3);
             S16(0x30) = (s32)L.l14[0] >> 8;
             j = L.l14[1];
             S16(0x34) = (s32)L.l14[2] >> 8;

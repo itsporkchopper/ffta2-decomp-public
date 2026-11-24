@@ -37,9 +37,9 @@ extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
 extern void Mem_Free(void *a);
-extern void func_020a152c(void);
+extern void GraphicsHeap_Shutdown(void);
 extern void func_020cab94(void);
-extern void func_0201ee78(s32 a);
+extern void SoftReset_ClearInhibit(s32 a);
 
 void func_ov009_021339fc(C *c)
 {
@@ -88,9 +88,9 @@ void func_ov009_021339fc(C *c)
     Mem_Free(data_ov009_02134e68);
     Mem_Free(data_ov009_02134e64);
     Mem_Free(gSaveMenu);
-    func_020a152c();
+    GraphicsHeap_Shutdown();
     if (func_0210cea4() == 2) {
         func_020cab94();
     }
-    func_0201ee78(1);
+    SoftReset_ClearInhibit(1);
 }

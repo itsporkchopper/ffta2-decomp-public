@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 extern const char gBattleLowScriptPathFmt[];
 extern void OS_SPrintf(char *, const char *, s32);
-extern void *func_02049018(char *, u32 *, T *);
+extern void *File_OpenForRead(char *, u32 *, T *);
 extern void FileEntry_StartRead(void *, u32, u32);
 extern s32 FileEntry_IsDone(void *);
 extern void FileEntry_Close(void *);
@@ -13,7 +13,7 @@ u32 func_020ebdbc(s32 a, u32 (*f)(u32), T *t)
     void *h;
     u32 r;
     OS_SPrintf(buf, gBattleLowScriptPathFmt, a);
-    h = func_02049018(buf, &sz, t);
+    h = File_OpenForRead(buf, &sz, t);
     if (h == 0) return 0;
     r = f(sz);
     FileEntry_StartRead(h, r, sz);

@@ -22,7 +22,7 @@ extern void func_020b1950(void);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern void SndPlayer_UnloadArchive(u32 a);
 extern void Mem_Free(void *a);
-extern void func_020a152c(void);
+extern void GraphicsHeap_Shutdown(void);
 
 #define Q (gTitle)
 #define W32(o) (*(s32 *)(Q + (o)))
@@ -64,5 +64,5 @@ cond:
     ((Self *)self)->cb(2);
     SndPlayer_UnloadArchive(W32(0x10c));
     Mem_Free(Q);
-    func_020a152c();
+    GraphicsHeap_Shutdown();
 }

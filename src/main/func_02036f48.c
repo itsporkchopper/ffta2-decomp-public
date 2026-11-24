@@ -21,7 +21,7 @@ extern G *data_021289d8;
 extern void func_02036d10(N *);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 Mem_AllocByCategory(u32, u32);
-extern u32 func_0201f1bc(u32);
+extern u32 Mem_GetLargestAllocatableSize(u32);
 extern s32 func_02036df0(N *);
 
 #pragma opt_propagation off
@@ -75,7 +75,7 @@ u8 *func_02036f48(N *n, s8 *p0) {
         n->b0 = (u32)p;
         p += sz;
     } else {
-        if (sz > func_0201f1bc(5)) n->b0 = Mem_AllocByCategory(sz, 0);
+        if (sz > Mem_GetLargestAllocatableSize(5)) n->b0 = Mem_AllocByCategory(sz, 0);
         else n->b0 = Mem_AllocByCategory(sz, 2);
         MI_CpuCopy8(p, (void *)n->b0, sz);
         p += sz;

@@ -3,7 +3,7 @@
 typedef struct N { struct N *prev; struct N *next; } N;
 
 extern void DList_Remove(N *, N **);
-extern void func_020861ac(void *, N *);
+extern void Pool_FreeEntry(void *, N *);
 
 void DList_FreeAllToPool(N **head, void *pool)
 {
@@ -13,7 +13,7 @@ void DList_FreeAllToPool(N **head, void *pool)
 body:
     nx = n->next;
     DList_Remove(n, head);
-    func_020861ac(pool, n);
+    Pool_FreeEntry(pool, n);
     n = nx;
 cond:
     if (n != 0) goto body;

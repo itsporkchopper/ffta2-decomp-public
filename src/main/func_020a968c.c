@@ -6,7 +6,7 @@ extern u8 data_02130dec[], data_02130dc8[], data_02130da0[], data_02130d78[];
 extern void func_02101f00(void *, s32);
 extern void func_0210221c(void *, s32, s32);
 extern void func_021025a8(void *, s32, s32);
-extern void func_020a21c8(s32, u32);
+extern void SubBgChar_FreeTiles(s32, u32);
 extern void Mem_FreeThunk(s32);
 extern void func_02101ea8(void *, s32);
 extern void func_02102954(void *, s32);
@@ -21,7 +21,7 @@ void func_020a968c(void)
     func_021025a8(data_02130e34, 0, 1);
     v = data_02130e10.f1c;
     if (v != -1) {
-        func_020a21c8(1, (u16)v);
+        SubBgChar_FreeTiles(1, (u16)v);
         data_02130e10.f1c = -1;
     }
     if (data_02130e10.f18 != 0) {

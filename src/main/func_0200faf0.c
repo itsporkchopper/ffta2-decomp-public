@@ -6,7 +6,7 @@ extern void func_02000b9c(u32);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_SleepThread(u32 *);
-extern void func_0200f2c8(void *);
+extern void CARDi_SetTask(void *);
 extern void func_0200f918(G *);
 BOOL func_0200faf0(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g2, u32 h, u32 i) {
     G *g = (G *)(u32)&data_02120b20;
@@ -27,7 +27,7 @@ BOOL func_0200faf0(u32 a, u32 b, u32 c, u32 d, u32 e, s32 f, u32 g2, u32 h, u32 
     g->f30 = h;
     g->f34 = i;
     if (f != 0) {
-        func_0200f2c8(func_0200f918);
+        CARDi_SetTask(func_0200f918);
         return 1;
     }
     data_02120b20.f104 = gOsThreadInfo.f4;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 data_021277ec;
+extern s32 gAudioStreamRefillBufferIndex;
 extern s8 gAudioStreamPauseState;
 extern s32 SND_RecvCommandReply(s32);
 extern void SND_StopTimer(s32, s32, s32, s32);
@@ -13,7 +13,7 @@ void AudioStream_ProcessPause(void)
     u32 commandTag;
     s32 i;
 
-    if (data_021277ec != 0) {
+    if (gAudioStreamRefillBufferIndex != 0) {
         return;
     }
     i = 0;

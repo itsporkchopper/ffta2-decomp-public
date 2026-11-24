@@ -5,7 +5,7 @@ typedef struct { u8 pad[2]; u16 f2; u8 pad2[2]; u16 f6; } Q;
 extern u8 gBattleNaBinDropItemPath[];
 extern void Mem_AllocHeap5Tail(void);
 extern void func_02102f6c(void);
-extern Q *func_02049090(void *, s32 *, void *, void *);
+extern Q *File_ReadWithAllocator(void *, s32 *, void *, void *);
 extern s32 SpriteFrame_GetRuntimeSize(void);
 extern s32 Mem_AllocHeap5(void);
 extern s32 func_020a23b8(s32);
@@ -27,7 +27,7 @@ void func_02103064(A *a)
     u8 *o;
     Q *q;
     o = a->f8;
-    q = func_02049090(gBattleNaBinDropItemPath, &sp, a, (void *)Mem_AllocHeap5Tail);
+    q = File_ReadWithAllocator(gBattleNaBinDropItemPath, &sp, a, (void *)Mem_AllocHeap5Tail);
     if (q == 0) {
         *(s32 *)(o + 0xe0) = -1;
         return;

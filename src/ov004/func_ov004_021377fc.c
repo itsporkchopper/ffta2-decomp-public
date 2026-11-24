@@ -25,7 +25,7 @@ extern void func_020a3cb8(void);
 extern void func_020b1950(void);
 extern void ScriptVm_Destroy(void);
 extern void Mem_Free();
-extern void func_020a152c(void);
+extern void GraphicsHeap_Shutdown(void);
 
 void func_ov004_021377fc(u32 *arg)
 {
@@ -63,5 +63,5 @@ void func_ov004_021377fc(u32 *arg)
     Mem_Free(gAuction.s->p[0x266]);
     Mem_Free((u32)gAuction.s);
     gAuction.s = 0;
-    func_020a152c();
+    GraphicsHeap_Shutdown();
 }

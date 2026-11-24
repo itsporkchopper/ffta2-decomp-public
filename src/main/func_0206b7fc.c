@@ -5,12 +5,12 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void Mem_Free(void *);
-extern void *func_02042724(s32);
+extern void *Mem_AllocHeap6OrHeap5Tail(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 s32 func_0206b7fc(void)
 {
     if (Battle_GetContext()->f940 != 0) Mem_Free(Battle_GetContext()->f940);
-    Battle_GetContext()->f940 = func_02042724(0x38);
+    Battle_GetContext()->f940 = Mem_AllocHeap6OrHeap5Tail(0x38);
     MI_CpuFill8(Battle_GetContext()->f940, 0, 0x38);
     return 2;
 }

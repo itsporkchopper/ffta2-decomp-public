@@ -51,7 +51,7 @@ typedef struct {
     S s;
 } W;
 extern G data_02128b8c;
-extern u8 *func_021146c8(u32);
+extern u8 *RenderScratch_GetBuffer(u32);
 extern s32 func_02035388(O *, I *);
 extern s32 func_020351ec(O *, I *);
 extern u8 func_ov000_01ffcf68(void);
@@ -100,7 +100,7 @@ s32 func_02035660(O *o, I *in, P *p3) {
             return 0;
         }
     }
-    { u32 a = o->h16; u32 sz = a * 16; sz += a * 16; sz += o->h14 * 16; sz += o->h18 * 4; sz += o->h18 * 8; sz += o->h18 * 8; sz += o->h18 * 8; buf = func_021146c8(sz); }
+    { u32 a = o->h16; u32 sz = a * 16; sz += a * 16; sz += o->h14 * 16; sz += o->h18 * 4; sz += o->h18 * 8; sz += o->h18 * 8; sz += o->h18 * 8; buf = RenderScratch_GetBuffer(sz); }
     c = (u8 (*)[4])(buf + o->h16 * 16 + o->h16 * 16 + o->h14 * 16);
     p30 = (s32 *)((u8 *)c + o->h18 * 8);
     q38 = (u32 *)((u8 *)c + o->h18 * 4);

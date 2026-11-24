@@ -4,7 +4,7 @@ extern u32 data_ov008_02139b54[];
 extern u32 func_020a51d4(void *buf, u32 a);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern void func_020a21fc(u32 a, void *b, u32 c, u32 d, u32 e);
+extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
 extern void TransferQueue_PushAndFree(u32 a, u32 b, void *c, u32 d);
 extern void func_ov008_02137748(u32 i);
 
@@ -24,7 +24,7 @@ void func_ov008_02137778(u32 idx, u32 a1)
     q = func_020a51d4(buf, a1);
     p = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(p, buf, 0, 3, 16, 16, 0);
-    func_020a21fc(1, p, data_ov008_02139b54[idx], 0x80, 1);
+    SubBgChar_QueueTransfer(1, p, data_ov008_02139b54[idx], 0x80, 1);
     switch (idx) {
     case 0:
         r6 = 0xd2;

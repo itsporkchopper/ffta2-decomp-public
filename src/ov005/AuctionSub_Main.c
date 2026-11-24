@@ -7,7 +7,7 @@ extern u8 *gAuctionSub;
 extern s8 data_021318a4;
 extern s8 data_021318a5;
 extern u8 *func_020e89a0(void);
-extern u16 *func_0201f54c(void);
+extern u16 *Scene_GetPreviousState(void);
 extern void func_ov005_0213563c(O *);
 extern void func_ov005_02136e74(void);
 extern void func_ov005_02133004(void);
@@ -36,7 +36,7 @@ s32 AuctionSub_Main(O *obj)
 {
     s32 st;
     u8 *p8 = func_020e89a0();
-    u16 *p4 = func_0201f54c();
+    u16 *p4 = Scene_GetPreviousState();
     u8 *sv;
 
     func_ov005_0213563c(obj);

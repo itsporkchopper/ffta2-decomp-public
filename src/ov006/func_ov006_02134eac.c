@@ -52,10 +52,10 @@ extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern u16 *func_0201f54c(void);
+extern u16 *Scene_GetPreviousState(void);
 extern void func_020210b4(s32);
 extern void func_020a1b3c(s32);
-extern void func_020a0e74(s32);
+extern void GraphicsHeap_Init(s32);
 extern void func_020838e4(s32);
 extern void func_02026454(void);
 extern s32 Task_Create(s32, void *, s32, s32);
@@ -128,7 +128,7 @@ w0:
     data_ov006_02136200->f248 = -1;
     data_ov006_02136200->sfc = -1;
     {
-        u16 *q = func_0201f54c();
+        u16 *q = Scene_GetPreviousState();
         u16 v0 = q[0];
         u16 v1 = q[1];
         u32 xx;
@@ -141,7 +141,7 @@ w0:
     }
     func_020210b4(8);
     if (data_ov006_02136100 == 2) func_020a1b3c(3);
-    func_020a0e74(6);
+    GraphicsHeap_Init(6);
     func_020838e4(6);
     func_02026454();
     data_ov006_02136200->f0 = Task_Create(6, func_02083fd0, 0, 0xa9);

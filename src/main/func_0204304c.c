@@ -3,7 +3,7 @@ typedef struct { float a, b, c, d; } F4;
 extern const float data_02119ab4[];
 extern const float data_02119b34[];
 extern const float data_02119af4[];
-extern void func_02042e9c(float *out, const float *m, const float *v);
+extern void Math_TransformVec4F32(float *out, const float *m, const float *v);
 void func_0204304c(F4 *out, F4 *p, s32 n, float t) {
     F4 m[4];
     float u[4];
@@ -81,8 +81,8 @@ void func_0204304c(F4 *out, F4 *p, s32 n, float t) {
         m[3].d = p[i + 2].d;
         basis = data_02119af4;
     }
-    func_02042e9c(u, basis, v);
-    func_02042e9c((float *)out, (float *)m, u);
+    Math_TransformVec4F32(u, basis, v);
+    Math_TransformVec4F32((float *)out, (float *)m, u);
     ((float *)out)[0] *= 0.5f;
     ((float *)out)[1] *= 0.5f;
     ((float *)out)[2] *= 0.5f;

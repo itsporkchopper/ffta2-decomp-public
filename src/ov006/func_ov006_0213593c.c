@@ -47,7 +47,7 @@ extern void func_020a3cb8(void);
 extern void func_020b1950(void);
 extern void func_020f65b8(void);
 extern void Mem_Free(s32);
-extern void func_020a152c(void);
+extern void GraphicsHeap_Shutdown(void);
 
 #pragma opt_strength_reduction off
 void func_ov006_0213593c(CB *a)
@@ -119,6 +119,6 @@ cond:
     Mem_Free(data_ov006_02136200->f108);
     Mem_Free((s32)data_ov006_02136200);
     data_ov006_02136200 = 0;
-    func_020a152c();
+    GraphicsHeap_Shutdown();
 }
 #pragma opt_strength_reduction reset

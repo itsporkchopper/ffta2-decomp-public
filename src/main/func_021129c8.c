@@ -2,7 +2,7 @@
 
 extern char abs_0000000a[];
 extern struct { s8 f0; s8 f1; } data_02132e50;
-extern void func_0201ee98(s32);
+extern void SoftReset_SetInhibit(s32);
 extern void Overlay_LoadSlot(s32);
 extern s32 Title_Main(u8 *);
 extern void Overlay_UnloadCurrent(void);
@@ -18,14 +18,14 @@ extern void func_020849c0(void);
 extern void EventScript_ReloadMessageIndex(void);
 extern void func_02101108(u8 *);
 extern s32 func_02093c6c(s32);
-extern void func_0201ee78(s32);
+extern void SoftReset_ClearInhibit(s32);
 extern void Scene_RequestChange(u32);
 
 void func_021129c8(u8 *o)
 {
     s32 s;
     s32 r;
-    func_0201ee98(1);
+    SoftReset_SetInhibit(1);
     Overlay_LoadSlot((s32)abs_0000000a);
     s = Title_Main(o);
     Overlay_UnloadCurrent();
@@ -69,7 +69,7 @@ void func_021129c8(u8 *o)
         r = func_02093c6c(0xc);
         break;
     }
-    func_0201ee78(1);
+    SoftReset_ClearInhibit(1);
     Scene_RequestChange((u16)r);
     for (;;) {
         (*(void (**)(s32))(o + 0xc))(1);

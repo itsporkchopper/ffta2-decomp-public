@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020085bc(void);
+extern s32 OS_IsTickAvailable(void);
 extern u64 OS_GetTick(void);
 extern u64 _ll_udiv(u64 a, u64 b);
 extern void func_02113dec(void);
@@ -8,7 +8,7 @@ void func_02113ea0(void)
 {
     u64 now;
     s32 n;
-    if (func_020085bc() == 0 || data_02132e84.b == 0) return;
+    if (OS_IsTickAvailable() == 0 || data_02132e84.b == 0) return;
     if (data_02132e84.a != 0) {
         data_02132e84.c = OS_GetTick();
         return;

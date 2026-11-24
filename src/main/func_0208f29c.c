@@ -35,7 +35,7 @@ extern void Mem_Free(void *);
 extern void func_020d5f44(void);
 extern void func_020d5d08(void);
 extern void func_0208c048(void);
-extern void func_0208f074(void);
+extern void Map_ReleaseContext(void);
 
 static inline void fr(void *p) { if (p) Mem_Free(p); }
 
@@ -80,7 +80,7 @@ void func_0208f29c(void)
         if (gMapControl->f184 != 0) { fr(gMapControl->f184); gMapControl->f184 = 0; }
         func_0208c048();
         gMapControl->f0 = 2;
-        if (gMapControl->fl.b1 != 0) func_0208f074();
+        if (gMapControl->fl.b1 != 0) Map_ReleaseContext();
         break;
     }
     if (gMapControl->fl.b5 != 0) func_020d5d08();

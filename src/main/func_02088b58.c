@@ -26,10 +26,10 @@ extern s32 func_0206f084(void);
 extern void func_020891c4(void);
 extern void func_0206f810(void);
 extern void func_020a065c(void);
-extern void func_0208f074(void);
+extern void Map_ReleaseContext(void);
 extern void Sound_UnloadCommonBanks(s32);
-extern void func_020a2a08(s32);
-extern s32 func_0208f0d4(void);
+extern void Sound_RequestCommonBanks(s32);
+extern s32 Map_IsContextMissing(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
 
 s32 func_02088b58(void)
@@ -105,15 +105,15 @@ s32 func_02088b58(void)
                 func_020891c4();
                 func_0206f810();
                 func_020a065c();
-                func_0208f074();
+                Map_ReleaseContext();
                 Sound_UnloadCommonBanks(10);
-                func_020a2a08(4);
+                Sound_RequestCommonBanks(4);
                 func_020894b8(0xb);
             }
         }
         break;
     case 11:
-        if (func_0208f0d4() != 0) {
+        if (Map_IsContextMissing() != 0) {
             if (Sound_FinishCommonBankLoads(4) != 0) {
                 func_020894b8(0xc);
                 return 3;

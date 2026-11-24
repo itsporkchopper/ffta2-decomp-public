@@ -19,7 +19,7 @@ typedef struct {
 } L;
 extern u8 data_02128c9c[];
 extern V16 data_02128d4c;
-extern u8 *func_021146c8(u32);
+extern u8 *RenderScratch_GetBuffer(u32);
 extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
 extern void func_ov000_01ffe980(void *, void *);
@@ -33,7 +33,7 @@ extern void MI_CpuCopy8(void *, void *, u32);
 s32 func_020351ec(O *o, I *in) {
     L l;
     u8 *b; u8 *a; u8 *c;
-    a = func_021146c8(o->h16 * 16 + o->h16 * 16 + o->h18 * 8 + o->h14 * 16 + o->h18 * 16);
+    a = RenderScratch_GetBuffer(o->h16 * 16 + o->h16 * 16 + o->h18 * 8 + o->h14 * 16 + o->h18 * 16);
     b = a + o->h16 * 16 + o->h16 * 16 + o->h14 * 16;
     c = b + o->h18 * 8;
     switch (in->m) {

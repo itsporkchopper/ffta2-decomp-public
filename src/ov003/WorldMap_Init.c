@@ -92,7 +92,7 @@ extern u8 gWorldMapAirLine2TexturePath[], gWorldMapAirLine1TexturePath[], data_o
 extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern void func_020210b4(s32);
-extern void func_020a0e74(s32);
+extern void GraphicsHeap_Init(s32);
 extern void func_020838e4(s32);
 extern void func_02026454(void);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
@@ -170,7 +170,7 @@ void WorldMap_Init(Self *self)
     WAIT(FileEntry_AreAllDone());
     func_02020070(0x40000);
     func_020210b4(3);
-    func_020a0e74(4);
+    GraphicsHeap_Init(4);
     func_020838e4(4);
     func_02026454();
     gWorldMap = Mem_AllocFromHeap(6, 0x8dc4, 3, 1);

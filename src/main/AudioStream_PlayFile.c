@@ -4,16 +4,16 @@
 extern s8 gAudioStreamActive;
 extern s8 gAudioStreamDrainCountdown;
 extern s8 gAudioStreamPauseState;
-extern s32 data_021277ac;
-extern s32 data_021277b0;
+extern s32 gAudioStreamFadeStepsRemaining;
+extern s32 gAudioStreamAppliedVolume;
 extern s32 gAudioStreamVolume;
-extern s32 data_0212779c;
+extern s32 gAudioStreamCarrySampleOffset;
 extern s32 data_02127798;
-extern s32 data_02127794;
-extern s32 data_021277e0;
-extern s32 data_0212778c;
-extern s32 data_021277ec;
-extern s32 data_021277e8;
+extern s32 gAudioStreamCarrySampleCount;
+extern s32 gAudioStreamLoopFileOffset;
+extern s32 gAudioStreamDecodedSamplePosition;
+extern s32 gAudioStreamRefillBufferIndex;
+extern s32 gAudioStreamAlarmBufferIndex;
 extern struct {
     u8 pad[0xc];
     u32 f0c;
@@ -21,7 +21,7 @@ extern struct {
 extern struct {
     u8 pad[0xc];
     u32 f0c;
-} data_021277c0;
+} gAudioStreamFileHeader;
 extern u8 *gAudioStreamBuffer;
 
 extern s32 SND_RecvCommandReply(s32);
@@ -65,13 +65,13 @@ void AudioStream_PlayFile(u32 a)
     f = 0;
     gAudioStreamDrainCountdown = 0;
     gAudioStreamVolume = k;
-    data_021277ac = 0;
-    data_021277b0 = 0;
-    data_0212779c = 0;
+    gAudioStreamFadeStepsRemaining = 0;
+    gAudioStreamAppliedVolume = 0;
+    gAudioStreamCarrySampleOffset = 0;
     data_02127798 = 0;
-    data_02127794 = 0;
-    data_021277e0 = 0;
-    data_0212778c = 0;
+    gAudioStreamCarrySampleCount = 0;
+    gAudioStreamLoopFileOffset = 0;
+    gAudioStreamDecodedSamplePosition = 0;
     if (v & 0x10) {
         f = 1;
     }
@@ -81,9 +81,9 @@ void AudioStream_PlayFile(u32 a)
     FS_OpenFile(&gAudioStreamFile, a);
     AudioStream_ReadHeader();
     AudioStream_ResetImaStates();
-    data_021277ec = 0;
-    data_021277e8 = 0;
-    r4 = _s32_div_f(0xffb0ff, data_021277c0.f0c);
+    gAudioStreamRefillBufferIndex = 0;
+    gAudioStreamAlarmBufferIndex = 0;
+    r4 = _s32_div_f(0xffb0ff, gAudioStreamFileHeader.f0c);
     r5 = ((u32)r4 << 11) >> 6;
     gAudioStreamActive = 1;
     AudioStream_RefillBuffer(0);
