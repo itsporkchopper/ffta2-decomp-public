@@ -34,7 +34,7 @@ extern void func_020af5f4(void *);
 extern u32 G2S_GetBG2ScrPtr(void);
 extern u32 G2S_GetBG0ScrPtr(void);
 extern void MenuGraphics_ReleaseSubBgTilemap(u32 *, u32, u32);
-extern s32 func_020bb9e0(u32, u32, u32 *, u32);
+extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern void func_020adfb0(u32, u32);
 extern void func_020aea28(Ctx *);
 extern void MenuGraphics_ReleaseSubObjPalette(void *, u32);
@@ -173,9 +173,9 @@ after:
         p[1] = (p[1] & ~3) | 2;
     }
     if (data_02130174[7] != 0) {
-        func_020bb9e0(8, 0, buf, 6);
+        UnitList_CollectUnits(8, 0, buf, 6);
     } else {
-        func_020bb9e0(2, 0, buf, 6);
+        UnitList_CollectUnits(2, 0, buf, 6);
     }
     j = 0;
     r4 = 0;

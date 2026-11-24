@@ -24,7 +24,7 @@ extern s32 Rand_NextU32(s32);
 extern s32 Unit_TestFlag(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_020ca144(T *);
-extern s32 func_020bb9e0(s32, s32, s32 *, s32);
+extern s32 UnitList_CollectUnits(s32, s32, s32 *, s32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_02062228(s32, s32);
 extern s32 func_020c2a20(s32);
@@ -91,7 +91,7 @@ c1:
     flag = chk(p0);
     if (flag != 0) t->fl &= ~2;
     if (func_020ca144(t) != 0) t->fl |= 8;
-    n = func_020bb9e0(5, 0, buf, 0xc);
+    n = UnitList_CollectUnits(5, 0, buf, 0xc);
     cnt = 0;
     sum = 0;
     if (Unit_TestFlag(p0, 0x1d) != 0) {

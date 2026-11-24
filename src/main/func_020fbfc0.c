@@ -2,7 +2,7 @@
 typedef struct { u32 f0; u16 arr[8]; s32 b0 : 1; s32 fl : 1; u32 f18; } L;
 extern s32 func_020f5b00(void *, L *);
 extern u32 func_020f63cc(void);
-extern s32 func_020bb9e0(u32, u32, void *, u32);
+extern s32 UnitList_CollectUnits(u32, u32, void *, u32);
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
@@ -27,7 +27,7 @@ c1:
     i = n - 1;
     goto c2;
 b2:
-    if (func_020bb9e0(1, *(u16 *)((u8 *)l.arr + (i << 1)), buf, 6) > 0) return *(u16 *)((u8 *)l.arr + (i << 1));
+    if (UnitList_CollectUnits(1, *(u16 *)((u8 *)l.arr + (i << 1)), buf, 6) > 0) return *(u16 *)((u8 *)l.arr + (i << 1));
     i--;
 c2:
     if (i >= 0) goto b2;

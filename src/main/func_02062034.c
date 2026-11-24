@@ -1,6 +1,6 @@
 #include "types.h"
 extern BOOL func_020adbe4(void);
-extern s32 func_020bb9e0(s32 a, s32 b, u32 *out, s32 n);
+extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *out, s32 n);
 extern s32 func_020620c4(u32 o);
 extern void func_020ad95c(u32 *p, u8 n);
 void func_02062034(void)
@@ -9,7 +9,7 @@ void func_02062034(void)
     u32 a[12];
     s32 n, i, cnt;
     if (!func_020adbe4()) return;
-    n = func_020bb9e0(5, 0, b, 0xc);
+    n = UnitList_CollectUnits(5, 0, b, 0xc);
     cnt = 0;
     i = 0;
     goto cond;

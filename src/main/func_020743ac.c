@@ -17,7 +17,7 @@ extern void func_020c0064(void *a);
 extern void func_0206fd30(void *a, void *b, u32 c);
 extern void func_02082ac4(u8 *a);
 extern void *Mem_AllocHeap5(u32 a);
-extern s32 func_020b7378(u32 a, void *b, u32 c);
+extern s32 Unit_BuildUsableAbilityRows(u32 a, void *b, u32 c);
 extern void Mem_Free(void *a);
 extern u32 func_020751f8(u32 a, u8 *b, u32 c, u32 d, void *e, void *f, u32 g, u32 h);
 
@@ -81,7 +81,7 @@ cond:
             buf.c = t->b20;
             buf.d = *(u32 *)((u8 *)t + 0x1c);
             q = Mem_AllocHeap5(0x400);
-            cnt = func_020b7378(0x20, q, r6);
+            cnt = Unit_BuildUsableAbilityRows(0x20, q, r6);
             i = 0;
             v = buf.a;
             goto lc;

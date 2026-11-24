@@ -6,7 +6,7 @@ extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 UnitRoster_FindByProperty(s32, u32);
 extern s32 Unit_HasEquippedItem(s32, s32);
 extern s32 func_0209177c(void);
-extern s32 func_020ba3b4(u32, s32, s32, s32);
+extern s32 Battle_CountUnitMatches(u32, s32, s32, s32);
 
 #pragma opt_lifetimes off
 s32 func_021134fc(u32 a, s32 b, s32 c)
@@ -67,7 +67,7 @@ s32 func_021134fc(u32 a, s32 b, s32 c)
         break;
     case 6:
         h = (a == 1) ? 2 : 1;
-        r = func_020ba3b4((u16)h & 0xff, 1, 1, 1) <= 0;
+        r = Battle_CountUnitMatches((u16)h & 0xff, 1, 1, 1) <= 0;
         break;
     }
     return r;

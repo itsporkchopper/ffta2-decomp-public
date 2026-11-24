@@ -19,7 +19,7 @@ extern void func_020dfcc0();
 extern void func_020dfcf4();
 extern s32 func_02093bb8();
 extern void func_020bc3bc();
-extern void func_020bc570();
+extern void Battle_RenumberUnits();
 extern B *func_020bca7c(void);
 extern void SaveData_SetByteVariable(u32 a, s32 b);
 extern void func_020dfc04(L *l);
@@ -61,7 +61,7 @@ void *func_02095870(u32 c)
     case 1:
         func_02093bb8();
         func_020bc3bc();
-        func_020bc570();
+        Battle_RenumberUnits();
         if (func_020bca7c()->f9 == 0) {
             u16 k;
             k = 0x195;

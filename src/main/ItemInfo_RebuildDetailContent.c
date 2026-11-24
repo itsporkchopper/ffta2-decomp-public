@@ -49,7 +49,7 @@ extern u32 ItemAbility_BuildLearningRows(u32 o, u32 h, u32 c, void *out);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void ResourceHeap_Free(u32 a, void *p);
 extern void *ResourceHeap_Alloc(u32 a, u32 n);
-extern u32 func_020b6b4c(u32 a, void *p, u32 o, void *f);
+extern u32 Unit_BuildAbilityRows(u32 a, void *p, u32 o, void *f);
 extern u32 Unit_GetAbilityProgressPointer(u32 o, u32 a, u32 b, u32 c, void *d, u32 e, u32 f);
 
 void ItemInfo_RebuildDetailContent(u32 a)
@@ -160,7 +160,7 @@ void ItemInfo_RebuildDetailContent(u32 a)
         }
         if (gItemInfoState.f24) ResourceHeap_Free(4, gItemInfoState.f24);
         gItemInfoState.f24 = ResourceHeap_Alloc(4, 0x100);
-        gItemInfoState.f2 = func_020b6b4c(0x20, gItemInfoState.f24, gItemInfoState.f14, &l.f);
+        gItemInfoState.f2 = Unit_BuildAbilityRows(0x20, gItemInfoState.f24, gItemInfoState.f14, &l.f);
         if (gItemInfoState.f2 <= 6) gItemInfoState.f1 = 1;
         else gItemInfoState.f1 = (gItemInfoState.f2 - 1) / 6 + 1;
         if (gItemInfoState.f10) ResourceHeap_Free(4, gItemInfoState.f10);

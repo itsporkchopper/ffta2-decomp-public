@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
+extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *c, s32 d);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 abs(s32 a);
 #pragma opt_lifetimes off
@@ -16,7 +16,7 @@ BOOL func_02066b44(u32 a)
     s32 oy;
     u32 o;
     self = a;
-    n = func_020bb9e0(5, 0, list, 12);
+    n = UnitList_CollectUnits(5, 0, list, 12);
     x = (u8)Unit_GetBattleSlotProperty(self, 0x2e);
     y = (u8)Unit_GetBattleSlotProperty(self, 0x2f);
     i = 0;

@@ -3,8 +3,8 @@ extern struct { u32 pad[1]; u32 f4; } data_02131104;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Unit_TestFlagSafe(u32 a, s32 b);
-extern u32 func_020b7504(s32 a, u8 *b, u32 c, void *w);
-extern u32 func_020b6b4c(s32 a, u8 *b, u32 c, void *w);
+extern u32 Unit_BuildFilteredLoadoutAbilityRows(s32 a, u8 *b, u32 c, void *w);
+extern u32 Unit_BuildAbilityRows(s32 a, u8 *b, u32 c, void *w);
 extern s32 func_020b5254(u32 a);
 extern u32 BattleSlot_GetProperty(u32 a, s32 b);
 extern s32 SaveData_GetFlag(s32 a);
@@ -85,19 +85,19 @@ s32 func_020bdd30(S *self, A *a, u8 *b, s32 mode)
     switch (md) {
     case 1:
         w.b2 = 1;
-        self->lo = func_020b7504(0x40, base, self->f7c, &w);
+        self->lo = Unit_BuildFilteredLoadoutAbilityRows(0x40, base, self->f7c, &w);
         a->f0 = 2;
         a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
         break;
     case 0:
         w.b0 = self->f5b0;
-        self->lo = func_020b6b4c(0x40, base, self->f7c, &w);
+        self->lo = Unit_BuildAbilityRows(0x40, base, self->f7c, &w);
         a->f0 = 2;
         a->f34 = Msg_GetString((u16)(self->f5b0 + 0x7d0), 0, 0);
         break;
     case 2:
         w.b2 = 0;
-        self->lo = func_020b7504(0x40, base, self->f7c, &w);
+        self->lo = Unit_BuildFilteredLoadoutAbilityRows(0x40, base, self->f7c, &w);
         a->f0 = 2;
         a->f34 = Msg_GetString((u16)(data_02131104.f4 + 0x3b8 + 0x800), 0, 0);
         break;

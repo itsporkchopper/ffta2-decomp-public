@@ -30,7 +30,7 @@ typedef struct {
 } Self;
 
 extern u32 func_0208abd0(void);
-extern u32 func_020bb9e0(u32, u32, u32 *, u32);
+extern u32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Unit_GetProperty(u32, s32);
@@ -78,7 +78,7 @@ void func_ov011_0213ec38(Self *self) {
     self->f4 = 1;
     self->f5 = 1;
     self->f6 = 1;
-    self->n7 = func_020bb9e0(5, 0, work.list, 0x18);
+    self->n7 = UnitList_CollectUnits(5, 0, work.list, 0x18);
     self->n8 = self->n7;
     self->w4 = alloc(0x70 * self->n7);
     MI_CpuFill8(self->w4, 0, (s8)self->n7 * 0x70);

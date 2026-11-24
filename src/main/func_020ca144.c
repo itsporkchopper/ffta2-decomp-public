@@ -3,7 +3,7 @@
 typedef struct { void *p; } A;
 
 extern s32 Unit_TestFlag(void *, s32);
-extern s32 func_020bb9e0(s32, s32, void *, s32);
+extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
 extern s32 func_02062228(void *, s32);
 extern void *Unit_GetProperty(s32, s32);
 extern s32 BitArray_Test(void *, s32);
@@ -17,7 +17,7 @@ s32 func_020ca144(A *a)
     if (Unit_TestFlag(a->p, 0x1d) != 0) return 0;
     if (Unit_TestFlag(a->p, 0xa) != 0) return 0;
     f = Unit_TestFlag(a->p, 0x1e);
-    n = func_020bb9e0(5, 0, buf, 0xc);
+    n = UnitList_CollectUnits(5, 0, buf, 0xc);
     i = 0;
     goto icond;
 ibody:

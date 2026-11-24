@@ -10,7 +10,7 @@ extern u8 func_ov007_0213e298(u32 a);
 extern u8 *func_020cb288(u32 a);
 extern u32 func_020f524c(u32 a);
 extern void func_020f50bc(u32 a, u8 *b);
-extern u8 func_020bb9e0(u32 a, u32 b, u32 *c, u32 d);
+extern u8 UnitList_CollectUnits(u32 a, u32 b, u32 *c, u32 d);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 
 void func_ov007_0213e348(R *r, u16 id)
@@ -26,7 +26,7 @@ void func_ov007_0213e348(R *r, u16 id)
     if (func_020f524c(id) == 0) return;
     func_020f50bc(id, (u8 *)&st);
     r->b5 = st.m;
-    r->cnt = func_020bb9e0(1, id, r->e, 6);
+    r->cnt = UnitList_CollectUnits(1, id, r->e, 6);
     i = 0;
     goto cond;
 body:

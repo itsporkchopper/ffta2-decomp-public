@@ -8,46 +8,46 @@ extern u32 func_020f0078(void *p, s32 k);
 extern s32 func_020f1c18(u32 v, void *c);
 extern u32 func_020f1cc8(s32 n, void *out, void *c);
 
-static inline BOOL c1(void *w)
+static inline BOOL c1(void *unit)
 {
-    return (Unit_GetProperty(w, 8) & 1) != 0;
+    return (Unit_GetProperty(unit, 8) & 1) != 0;
 }
 
-static inline BOOL c4(void *w)
+static inline BOOL c4(void *unit)
 {
-    return (Unit_GetProperty(w, 8) & 4) != 0;
+    return (Unit_GetProperty(unit, 8) & 4) != 0;
 }
 
-u8 func_020b7818(void *w, s32 n, u16 *out, void *c)
+u8 Unit_BuildAvailableItemList(void *unit, s32 itemCapacity, u16 *out, void *c)
 {
     s32 ok = 1;
-    u32 v;
-    void *p;
+    u32 itemId;
+    void *stockRecordCode;
     s32 k;
     u8 cnt;
 
-    if (!c1(w)) {
-        if (!c4(w)) {
+    if (!c1(unit)) {
+        if (!c4(unit)) {
             ok = 0;
         }
     }
     if (ok != 0) {
-        p = func_020f011c(Battle_CalculateUnitGrowthAverage(0));
+        stockRecordCode = func_020f011c(Battle_CalculateUnitGrowthAverage(0));
         cnt = 0;
-        if (n <= 0) {
+        if (itemCapacity <= 0) {
             return 0;
         }
         if (out != 0) {
-            MI_CpuFill8(out, cnt, n * 2);
+            MI_CpuFill8(out, cnt, itemCapacity * 2);
         }
         k = 0;
         goto cond;
     body:
-        v = func_020f0078(p, k);
-        if (cnt == n) goto done;
-        if (func_020f1c18(v, c) != 0) {
+        itemId = func_020f0078(stockRecordCode, k);
+        if (cnt == itemCapacity) goto done;
+        if (func_020f1c18(itemId, c) != 0) {
             if (out != 0) {
-                out[cnt] = v;
+                out[cnt] = itemId;
             }
             cnt = cnt + 1;
         }
@@ -57,5 +57,5 @@ u8 func_020b7818(void *w, s32 n, u16 *out, void *c)
     done:
         return cnt;
     }
-    return func_020f1cc8(n, out, c);
+    return func_020f1cc8(itemCapacity, out, c);
 }

@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 abs(s32 a);
-extern s32 func_020bb9e0(s32 a, s32 b, s32 *c, s32 d);
+extern s32 UnitList_CollectUnits(s32 a, s32 b, s32 *c, s32 d);
 extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Unit_TestFlagSafe(s32 a, s32 b);
 extern s32 func_02062228(s32 a, s32 b);
@@ -21,7 +21,7 @@ s32 func_02046b68(u8 *out, s32 ptr, s32 x, s32 y, u16 mode)
     s32 a1, a2;
     s32 n, count, flag, idx, found, r8, t, m, j, i, k;
     u8 *q;
-    n = func_020bb9e0(5, 0, arr, 12);
+    n = UnitList_CollectUnits(5, 0, arr, 12);
     flag = count = 0;
     switch (mode) {
     case 5: case 6: case 7: case 8: case 9: case 10:

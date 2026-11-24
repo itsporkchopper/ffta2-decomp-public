@@ -14686,7 +14686,7 @@ src/main/Unit_GetDataProperty.c:
     complete
     .text       start:0x020b6140 end:0x020b61b8
 
-src/main/func_020b61b8.c:
+src/main/Unit_TestAbilityLearningFilter.c:
     complete
     .text       start:0x020b61b8 end:0x020b63c0
 
@@ -14746,15 +14746,15 @@ src/main/UnitType_TestAbilityGroupCompatibility.c:
     complete
     .text       start:0x020b801c end:0x020b80c8
 
-src/main/func_020b64e8.c:
+src/main/Unit_CheckAbilityCondition.c:
     complete
     .text       start:0x020b64e8 end:0x020b671c
 
-src/main/func_020b68b0.c:
+src/main/Ability_GetInventoryItemId.c:
     complete
     .text       start:0x020b68b0 end:0x020b6924
 
-src/main/func_020b671c.c:
+src/main/Unit_TestAbilityRowInclusion.c:
     complete
     .text       start:0x020b671c end:0x020b68b0
 
@@ -14770,7 +14770,7 @@ src/main/func_020b3c50.c:
     complete
     .text       start:0x020b3c50 end:0x020b3ce8
 
-src/main/func_020b6924.c:
+src/main/Unit_BuildRAbilityRows.c:
     complete
     .text       start:0x020b6924 end:0x020b6a38
 
@@ -14778,15 +14778,15 @@ src/main/func_020b3a44.c:
     complete
     .text       start:0x020b3a44 end:0x020b3be0
 
-src/main/func_020b6a38.c:
+src/main/Unit_BuildPAbilityRows.c:
     complete
     .text       start:0x020b6a38 end:0x020b6b4c
 
-src/main/func_020b79d0.c:
+src/main/Unit_BuildUsableFilteredLoadoutAbilityRows.c:
     complete
     .text       start:0x020b79d0 end:0x020b7afc
 
-src/main/func_020b7afc.c:
+src/main/Unit_BuildUsableItemAbilityRows.c:
     complete
     .text       start:0x020b7afc end:0x020b7c40
 
@@ -14806,7 +14806,7 @@ src/main/Unit_InitRecord.c:
     complete
     .text       start:0x020b9360 end:0x020b95c0
 
-src/main/func_020b6f4c.c:
+src/main/Unit_CountAbilityRows.c:
     complete
     .text       start:0x020b6f4c end:0x020b6f68
 
@@ -14818,15 +14818,15 @@ src/main/Unit_CheckGeneratedNameCollision.c:
     complete
     .text       start:0x020b95c0 end:0x020b96c0
 
-src/main/func_020b6f68.c:
+src/main/Unit_BuildLoadoutAbilityRows.c:
     complete
     .text       start:0x020b6f68 end:0x020b7218
 
-src/main/func_020b7454.c:
+src/main/Ability_CheckTileRequirement.c:
     complete
     .text       start:0x020b7454 end:0x020b7504
 
-src/main/func_020b7378.c:
+src/main/Unit_BuildUsableAbilityRows.c:
     complete
     .text       start:0x020b7378 end:0x020b7454
 
@@ -14934,23 +14934,23 @@ src/main/Unit_AdvanceGrowthStage.c:
     complete
     .text       start:0x020b9054 end:0x020b9268
 
-src/main/func_020b7818.c:
+src/main/Unit_BuildAvailableItemList.c:
     complete
     .text       start:0x020b7818 end:0x020b791c
 
-src/main/func_020b76ac.c:
+src/main/Unit_CheckAbilityItemAvailability.c:
     complete
     .text       start:0x020b76ac end:0x020b7728
 
-src/main/func_020b7728.c:
+src/main/Unit_GetAbilityItemCount.c:
     complete
     .text       start:0x020b7728 end:0x020b77a4
 
-src/main/func_020b77a4.c:
+src/main/Unit_GetAvailableItemCount.c:
     complete
     .text       start:0x020b77a4 end:0x020b7818
 
-src/main/func_020b791c.c:
+src/main/Unit_GetRandomStockItem.c:
     complete
     .text       start:0x020b791c end:0x020b79d0
 
@@ -15054,7 +15054,7 @@ src/main/func_020c0430.c:
     complete
     .text       start:0x020c0430 end:0x020c0450
 
-src/main/func_020bb50c.c:
+src/main/UnitRoster_CollectUnits.c:
     complete
     .text       start:0x020bb50c end:0x020bb714
 
@@ -15118,7 +15118,7 @@ src/main/func_020bb8cc.c:
     complete
     .text       start:0x020bb8cc end:0x020bb9e0
 
-src/main/func_020bb9e0.c:
+src/main/UnitList_CollectUnits.c:
     complete
     .text       start:0x020bb9e0 end:0x020bbb00
 
@@ -15202,7 +15202,7 @@ src/main/func_020bd420.c:
     complete
     .text       start:0x020bd420 end:0x020bd444
 
-src/main/func_020bbb00.c:
+src/main/Unit_ResolveAbilityProgressIndex.c:
     complete
     .text       start:0x020bbb00 end:0x020bbde8
 
@@ -15434,7 +15434,7 @@ src/main/func_020bc2f8.c:
     complete
     .text       start:0x020bc2f8 end:0x020bc3bc
 
-src/main/func_020bc570.c:
+src/main/Battle_RenumberUnits.c:
     complete
     .text       start:0x020bc570 end:0x020bc620
 
@@ -15510,7 +15510,7 @@ src/main/func_020be6dc.c:
     complete
     .text       start:0x020be6dc end:0x020be8b4
 
-src/main/func_020bc7c4.c:
+src/main/Battle_CountUnitsByDataGroup.c:
     complete
     .text       start:0x020bc7c4 end:0x020bc948
 
@@ -22514,7 +22514,7 @@ src/main/func_0209d5ec.c:
     complete
     .text       start:0x0209d5ec end:0x0209d688
 
-src/main/func_020b7218.c:
+src/main/Unit_FilterUsableAbilityRows.c:
     complete
     .text       start:0x020b7218 end:0x020b7378
 
@@ -22546,7 +22546,7 @@ src/main/func_020e8690.c:
     complete
     .text       start:0x020e8690 end:0x020e8778
 
-src/main/func_020b63c0.c:
+src/main/Unit_CheckAbilityEquipmentRequirement.c:
     complete
     .text       start:0x020b63c0 end:0x020b64e8
 
@@ -23724,7 +23724,7 @@ src/main/func_020c9ae8.c:
     complete
     .text       start:0x020c9ae8 end:0x020c9d50
 
-src/main/func_020b6b4c.c:
+src/main/Unit_BuildAbilityRows.c:
     complete
     .text       start:0x020b6b4c end:0x020b6f4c
 src/main/func_020c7d1c.c:
@@ -23762,7 +23762,7 @@ src/main/func_0210c044.c:
 src/main/ItemInfo_DrawSprites.c:
     complete
     .text       start:0x0210fa20 end:0x021104a8
-src/main/func_020ba3b4.c:
+src/main/Battle_CountUnitMatches.c:
     complete
     .text       start:0x020ba3b4 end:0x020ba740
 
@@ -23848,7 +23848,7 @@ src/main/func_020c4e50.c:
     complete
     .text       start:0x020c4e50 end:0x020c4f6c
 
-src/main/func_020b7504.c:
+src/main/Unit_BuildFilteredLoadoutAbilityRows.c:
     complete
     .text       start:0x020b7504 end:0x020b76ac
 src/main/ItemSelect_HandleWindowEvent.c:

@@ -5,7 +5,7 @@
 
 typedef struct { u8 p0[0x10]; u16 h10; u8 p1[7]; u8 b19; u8 p2[2]; } E;
 typedef struct { void *head; u16 h4; s16 n; E e[1]; } A;
-extern s32 func_020b79d0(s32, void *, void *, s32);
+extern s32 Unit_BuildUsableFilteredLoadoutAbilityRows(s32, void *, void *, s32);
 extern void *List_Prepend(void *, void *);
 extern u16 List_Count(void *);
 
@@ -19,7 +19,7 @@ void func_020c9f64(void *x, A *a, s32 y)
     u32 id;
     E *ent;
     s32 j;
-    n = func_020b79d0(0x80, buf, x, y);
+    n = Unit_BuildUsableFilteredLoadoutAbilityRows(0x80, buf, x, y);
     base = a->e;
     i = 0;
     goto ocond;

@@ -18,7 +18,7 @@ extern s32 func_020af7e0(void);
 extern s32 func_020af8a4(void);
 extern void func_020a8748(void);
 extern s32 func_020990c0(void);
-extern s32 func_020bb9e0(s32, s32, void *, s32);
+extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
 extern s32 func_020a5524(s32, void *, void *, s32);
 extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void Mem_FreeThunk(void *);
@@ -97,7 +97,7 @@ c0:
     case 0:
         data_02130510.f6d6 = 1;
         ofs = 0x100;
-        j = func_020bb9e0(func_020990c0(), 0, data_02130c04, 0x18);
+        j = UnitList_CollectUnits(func_020990c0(), 0, data_02130c04, 0x18);
         list = (s32 *)&data_02130510;
         i = 0;
         ((G5 *)list)->f76c = j;
@@ -113,7 +113,7 @@ c0:
     case 2:
         data_02130510.f6d6 = 2;
         ofs = 0x100;
-        j = func_020bb9e0(7, 0, data_02130c04, 0x18);
+        j = UnitList_CollectUnits(7, 0, data_02130c04, 0x18);
         list = (s32 *)&data_02130510;
         i = 0;
         ((G5 *)list)->f76c = j;

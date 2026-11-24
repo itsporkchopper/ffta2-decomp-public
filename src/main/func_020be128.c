@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
-extern u32 func_020b7818(u32 a, s32 b, s32 c, s32 d);
+extern u32 Unit_BuildAvailableItemList(u32 a, s32 b, s32 c, s32 d);
 extern void BattleMenu_DisableEntry(void *self, s32 i);
 typedef struct {
     u8 pad0[0x7c];
@@ -35,7 +35,7 @@ body:
     {
         *(u32 *)(b + i * 4 + 4) = Msg_GetString((u16)(j + 0x93 + 0x2300), 0, 0);
         *(u16 *)(b + i * 2 + 0x408) = j + 0xa;
-        self->lo = func_020b7818(self->f7c, 0x80, 0, (j + 0x81) & 0xff);
+        self->lo = Unit_BuildAvailableItemList(self->f7c, 0x80, 0, (j + 0x81) & 0xff);
         if (self->lo == 0) BattleMenu_DisableEntry(self, i);
         i++;
         j++;

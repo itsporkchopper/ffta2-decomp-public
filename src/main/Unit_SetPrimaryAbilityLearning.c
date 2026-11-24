@@ -16,7 +16,7 @@ extern s32 Unit_GetProperty(s32 o, s32 n);
 extern AbilityListRowView *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void Mem_Free(void *p);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_020b6b4c(s32 a, void *p, s32 o, AbilityListQueryView *w);
+extern s32 Unit_BuildAbilityRows(s32 a, void *p, s32 o, AbilityListQueryView *w);
 extern AbilityRecordView *AbilityData_GetRecord(s32 id);
 extern void Unit_SetAbilityLearned(s32 a, s32 b, s32 c, s32 d, s32 e);
 
@@ -39,7 +39,7 @@ void Unit_SetPrimaryAbilityLearning(s32 unit, s32 b, s32 learned)
     query.e = 0;
     query.b = 0;
     query.abilityGroupId = Unit_GetProperty(unit, 0xa);
-    n = func_020b6b4c(0x20, abilityRows, unit, &query);
+    n = Unit_BuildAbilityRows(0x20, abilityRows, unit, &query);
     i = 0;
     goto cond;
 body:

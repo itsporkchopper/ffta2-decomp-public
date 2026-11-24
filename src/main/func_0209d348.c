@@ -1,6 +1,6 @@
 #include "types.h"
 extern void func_020894f8(u32);
-extern void func_020bc570(void);
+extern void Battle_RenumberUnits(void);
 extern void func_02091904(u32);
 extern u32 EventScript_PeekQueuedScript(void);
 extern void func_02091924(u32);
@@ -13,7 +13,7 @@ s32 func_0209d348(u32 *o, u8 *p)
 {
     func_020894f8(p[2]);
     if (p[2] == 2) {
-        func_020bc570();
+        Battle_RenumberUnits();
         func_02091904(o[4]);
         func_02091924((u16)EventScript_PeekQueuedScript());
         func_0209194c(0);

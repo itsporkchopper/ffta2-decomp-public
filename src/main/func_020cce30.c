@@ -1,7 +1,7 @@
 #include "types.h"
 extern const char data_0211d6e4[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern s32 func_020ba3b4(s32, s32, s32, s32);
+extern s32 Battle_CountUnitMatches(s32, s32, s32, s32);
 extern void func_02096bec(s32, u8 *, u8 *);
 void func_020cce30(void *s)
 {
@@ -11,7 +11,7 @@ void func_020cce30(void *s)
     u8 pr[2];
     ScriptVm_ReadArguments(s, data_0211d6e4, &a, &b, &c);
     if (a < 0) {
-        a = (u8)func_020ba3b4(1, 0, 0, 0);
+        a = (u8)Battle_CountUnitMatches(1, 0, 0, 0);
         return;
     }
     func_02096bec(a, &pr[1], &pr[0]);

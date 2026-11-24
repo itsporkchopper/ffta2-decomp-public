@@ -17,7 +17,7 @@ extern void func_020af900(u32);
 extern s32 func_020ac110(void);
 extern s32 func_020ac100(void);
 extern void Bg_SetSubScroll(s32, s32, s32);
-extern void func_020bb9e0(s32, s32, void *, s32);
+extern void UnitList_CollectUnits(s32, s32, void *, s32);
 extern void func_020ae200(u32);
 extern u32 Mem_AllocSigned(s32, s32);
 extern s32 func_020ae6a0(u32, u32);
@@ -69,7 +69,7 @@ goto c7;
 b7: s->cb(1);
 c7: if (data_02130510.f1b0 != 1) goto b7;
         Bg_SetSubScroll(2, -4, 0);
-        func_020bb9e0(2, 0, buf, 6);
+        UnitList_CollectUnits(2, 0, buf, 6);
         i = 0;
         goto ci;
 bi:

@@ -94,7 +94,7 @@ extern s32 func_020a5c70(void *);
 extern void *Mem_AllocSigned(s32 a, s32 b);
 extern void func_020adf88(void);
 extern void Bg_SetSubScroll(s32 a, s32 b, s32 c);
-extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
+extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *c, s32 d);
 extern void func_020ae200(u32 a);
 extern s32 func_020ae6a0(void *a, void *b);
 extern void func_020aa964(void);
@@ -259,7 +259,7 @@ void func_020aa33c(void)
                 v44 = Mem_AllocSigned(5, 0xc0);
                 func_020adf88();
                 Bg_SetSubScroll(2, 2 - 6, 0);
-                func_020bb9e0(2, 0, arr, 6);
+                UnitList_CollectUnits(2, 0, arr, 6);
                 i = 0;
                 goto c3;
             b3:

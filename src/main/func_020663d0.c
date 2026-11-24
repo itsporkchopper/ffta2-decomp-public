@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { s8 x, y, f2, f3; } E;
-extern s32 func_020bb9e0(u32, u32, u32 *, u32);
+extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Unit_GetBattleSlotProperty(u32, u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
@@ -30,7 +30,7 @@ s32 func_020663d0(E *a, u32 o)
     u32 x;
     u8 y;
     u32 v10, e, flag;
-    cnt = func_020bb9e0(5, 0, arr, 0xc);
+    cnt = UnitList_CollectUnits(5, 0, arr, 0xc);
     n = 0;
     MI_CpuFill8(buf, n, 0xc0);
     if (a == 0) a = buf;

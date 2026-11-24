@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void **data_02131168;
-extern s32 func_020bb9e0(s32, s32, s32 *, s32);
+extern s32 UnitList_CollectUnits(s32, s32, s32 *, s32);
 extern s32 func_02062140(s32);
 extern s32 Unit_GetBattleSlotProperty(s32, s32);
 extern s32 func_0205c53c(void *, s32, s32);
@@ -12,7 +12,7 @@ s32 func_020c1e54(S *s)
     s32 buf[12];
     u8 b5, b4;
     s32 n, i, a, b;
-    n = func_020bb9e0(5, 0, buf, 0xc);
+    n = UnitList_CollectUnits(5, 0, buf, 0xc);
     s->f208 = 0;
     i = 0;
     goto cond;

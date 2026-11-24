@@ -17,7 +17,7 @@ extern s32 Unit_GetProperty(s32 o, s32 n);
 extern AbilityListRowView *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void Mem_Free(void *p);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_020b6b4c(s32 a, void *p, s32 o, AbilityListQueryView *w);
+extern s32 Unit_BuildAbilityRows(s32 a, void *p, s32 o, AbilityListQueryView *w);
 extern s32 func_020b5110(s32 o);
 extern u8 *Unit_GetAbilityProgressPointer(s32 a, s32 id, s32 x, s32 t, u32 *cnt, s32 z0, s32 z1);
 
@@ -50,7 +50,7 @@ s32 Unit_SummarizeAbilityGroupLearning(s32 unit, s32 abilityGroupId, AbilityLear
     query.e = 0;
     query.b = 0;
     query.abilityGroupId = abilityGroupId;
-    n = func_020b6b4c(0x20, abilityRows, unit, &query);
+    n = Unit_BuildAbilityRows(0x20, abilityRows, unit, &query);
     limitSum = 0;
     progressSum = 0;
     hits = 0;

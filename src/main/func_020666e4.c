@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_02090140(u8 *, u8 *);
 extern u32 Unit_GetProperty(u32, u32);
-extern s32 func_020ba3b4(u32, u32, u32, u32);
+extern s32 Battle_CountUnitMatches(u32, u32, u32, u32);
 extern s32 func_020663d0(u8 *, u32);
 extern void func_02097344(u32, u32, u32, u32, u32, u32, u32);
 static inline BOOL fl(u32 a) { return (Unit_GetProperty(a, 8) & 1) != 0; }
@@ -11,7 +11,7 @@ void func_020666e4(u32 a)
     u8 *e;
     s32 n, i, v, cnt;
     func_02090140(&l.b1, &l.b0);
-    cnt = func_020ba3b4((u8)(fl(a) ? 2 : 5), 1, 0, 1);
+    cnt = Battle_CountUnitMatches((u8)(fl(a) ? 2 : 5), 1, 0, 1);
     if (cnt > 1) v = 9; else v = 10;
     n = func_020663d0(l.buf, a);
     func_02097344(2, 1, v, 0, 0, l.b1, l.b0);

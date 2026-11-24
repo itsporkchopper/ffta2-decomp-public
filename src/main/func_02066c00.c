@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020bb9e0(s32 a, s32 b, u32 *c, s32 d);
+extern s32 UnitList_CollectUnits(s32 a, s32 b, u32 *c, s32 d);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern void func_02090140(u8 *a, u8 *b);
@@ -20,7 +20,7 @@ BOOL func_02066c00(s32 flag, u8 *outx, u8 *outy)
     s32 sy;
     s32 cnt;
     s32 qx, qy;
-    n = func_020bb9e0(5, 0, list, 12);
+    n = UnitList_CollectUnits(5, 0, list, 12);
     sy = 0;
     cnt = i = sx = sy;
     goto cond;

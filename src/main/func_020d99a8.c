@@ -1,5 +1,5 @@
 #include "types.h"
-extern s32 func_020bb9e0(s32, s32, u32 *, s32);
+extern s32 UnitList_CollectUnits(s32, s32, u32 *, s32);
 extern u32 Unit_GetProperty(u32, s32);
 extern void MATH_QSort(u32 *, s32, s32, void *, s32);
 extern s32 BattleScript_CompareUnitPresence();
@@ -12,7 +12,7 @@ s32 func_020d99a8(u32 *a, s32 b)
 {
     s32 n;
     s32 i;
-    n = func_020bb9e0(5, 0, a, b);
+    n = UnitList_CollectUnits(5, 0, a, b);
     if (n == 0) return 0;
     i = 0;
     goto c1;

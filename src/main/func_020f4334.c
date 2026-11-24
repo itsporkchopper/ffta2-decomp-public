@@ -13,7 +13,7 @@ extern void func_020f42f0(u32 id, u32 v);
 extern void func_020f6208(void);
 extern void func_020f62d4(void);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u32 func_020bb9e0(u32 a, u32 id, u32 *buf, u32 n);
+extern u32 UnitList_CollectUnits(u32 a, u32 id, u32 *buf, u32 n);
 extern void func_020f506c(u32 id, B *b, u32 z);
 void func_020f4334(u32 id, s32 flag)
 {
@@ -56,7 +56,7 @@ c0:
     func_020f62d4();
     if (flag == 0) return;
     MI_CpuFill8(&b, 0, 1);
-    b.n = func_020bb9e0(1, id, arr, 6);
+    b.n = UnitList_CollectUnits(1, id, arr, 6);
     b.m = 1;
     func_020f506c(id, &b, 0);
 }

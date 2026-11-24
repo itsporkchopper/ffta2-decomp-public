@@ -24,7 +24,7 @@ extern s32 Unit_GetBattleSlotProperty(s32 a, s32 b);
 extern s32 Unit_GetProperty(s32 a, s32 b);
 extern void Dir_GetDelta(s32 d, s8 *x, s8 *y);
 extern s32 func_02045218(u8 *out, s32 ptr, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-extern s32 func_020bb9e0(s32 a, s32 b, s32 *c, s32 d);
+extern s32 UnitList_CollectUnits(s32 a, s32 b, s32 *c, s32 d);
 extern s32 func_02065ec4(s32 a);
 extern s32 SaveData_GetFlag(s32 a);
 extern s32 func_020967dc(s32 a);
@@ -174,7 +174,7 @@ s32 func_02045f50(u8 *out, s32 ptr, u16 pA, u16 pB, u32 flags, u8 a5, s32 a6, s8
         if ((u32)i < 7) goto b11;
         return cnt;
     case 12:
-        n = func_020bb9e0(5, 0, arr, 12);
+        n = UnitList_CollectUnits(5, 0, arr, 12);
         cnt = 0;
         pp = out;
         a6 = (s32)arr;

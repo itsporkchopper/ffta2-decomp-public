@@ -278,8 +278,8 @@ extern s32 func_020b51d4();
 extern s32 Unit_GetBattleSlotProperty();
 extern s32 Battle_GetUnitBySlotIndex();
 extern s32 Unit_TestFlagSafe();
-extern s32 func_020ba3b4();
-extern s32 func_020bb9e0();
+extern s32 Battle_CountUnitMatches();
+extern s32 UnitList_CollectUnits();
 extern s32 func_020bca7c();
 extern s32 func_020bd2fc();
 extern s32 AbilityData_GetRecord();
@@ -751,9 +751,9 @@ s32 func_020cceb0(S *s, u32 op)
     case 0x6b5: {
         ScriptVm_ReadArguments(s, data_0211d890, &G.l_d0);
         s->f208 = 0;
-        if ((G.l_d0 & 1) != 0 && (G.l_d0 & 2) != 0) s->f208 = func_020ba3b4(7, 1, 0, 1);
-        else if ((G.l_d0 & 1) != 0) s->f208 = func_020ba3b4(5, 1, 0, 1);
-        else if ((G.l_d0 & 2) != 0) s->f208 = func_020ba3b4(2, 1, 0, 1);
+        if ((G.l_d0 & 1) != 0 && (G.l_d0 & 2) != 0) s->f208 = Battle_CountUnitMatches(7, 1, 0, 1);
+        else if ((G.l_d0 & 1) != 0) s->f208 = Battle_CountUnitMatches(5, 1, 0, 1);
+        else if ((G.l_d0 & 2) != 0) s->f208 = Battle_CountUnitMatches(2, 1, 0, 1);
         return 2;
     }
     case 0x660: {
@@ -1137,7 +1137,7 @@ s32 func_020cceb0(S *s, u32 op)
         return 2;
     }
     case 0x6b0: {
-        s->f208 = func_020bb9e0(9, 0, 0, 12);
+        s->f208 = UnitList_CollectUnits(9, 0, 0, 12);
         return 2;
     }
     case 0x6b1: {

@@ -51,7 +51,7 @@ extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Unit_GetProperty(u8 *, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
-extern u16 func_020b6b4c(s32, void *, u8 *, M *);
+extern u16 Unit_BuildAbilityRows(s32, void *, u8 *, M *);
 extern u32 Msg_GetString(u16, s32, s32);
 extern u8 *Unit_GetAbilityProgressPointer(u8 *, u16, u16, u8, s32 *, s32, s32);
 extern void Mem_Free(void *);
@@ -98,7 +98,7 @@ u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
         break;
     }
     p = Mem_AllocFromHeap(5, 0x200, 2, 1);
-    n = func_020b6b4c(0x3f, p, o, &m);
+    n = Unit_BuildAbilityRows(0x3f, p, o, &m);
     tab = self->tab;
     e = (Ent *)(tab + 0x84);
     src = (Src *)p;

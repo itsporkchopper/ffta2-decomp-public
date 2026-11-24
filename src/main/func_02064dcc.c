@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 Unit_TestFlag(u32, u32);
 extern void func_02064f50(u32, u32, u32);
-extern s32 func_020bb9e0(u32, u32, u32 *, u32);
+extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 func_02062228(u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
@@ -16,7 +16,7 @@ void func_02064dcc(u32 a, s32 b, s32 c)
         func_02064f50(a, b, c);
         return;
     }
-    n = func_020bb9e0(5, 0, buf, 0xc);
+    n = UnitList_CollectUnits(5, 0, buf, 0xc);
     found = 0;
     i = 0;
     goto cond;

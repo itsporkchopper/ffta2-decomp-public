@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 Unit_TestFlag(u32, s32);
 extern s32 Rand_NextU16(void);
-extern s32 func_020bb9e0(u32, u32, u32 *, u32);
+extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern BOOL func_02062228(u32, u32);
 extern s32 Unit_GetBattleSlotProperty(u32, u32);
 extern s32 abs(s32);
@@ -23,7 +23,7 @@ u8 func_02064f50(u32 a, s32 b, s32 c, s32 best)
     yo = 0;
     xo = 0;
     best = 0x400;
-    cnt = func_020bb9e0(5, 0, arr, 12);
+    cnt = UnitList_CollectUnits(5, 0, arr, 12);
     i = 0;
     goto cond;
 body:

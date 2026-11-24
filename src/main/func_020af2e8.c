@@ -5,7 +5,7 @@ extern W *data_0213050c;
 extern u32 data_02130174[];
 extern u32 data_0211d2ac[];
 extern void func_020a8748(void);
-extern s32 func_020bb9e0(u32, u32, u32 *, u32);
+extern s32 UnitList_CollectUnits(u32, u32, u32 *, u32);
 extern u32 func_020a5524(u32, u32 *, u32 *, u32);
 extern s32 func_020a5778(u32 *, u8 *, u32, u32);
 extern u32 func_020a5b6c(u32);
@@ -28,7 +28,7 @@ s32 func_020af2e8(void)
     if (data_0211d2ac[0x15] != 0) {
         data_0211d2ac[0x15] = 0;
         func_020a8748();
-        n = func_020bb9e0(8, 0, buf, 6);
+        n = UnitList_CollectUnits(8, 0, buf, 6);
         i = 0;
         goto c1;
     b1:

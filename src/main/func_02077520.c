@@ -42,7 +42,7 @@ extern void func_02065db0(u32, s32);
 extern u16 Unit_GetNthWeapon(u32, s32);
 extern s32 func_02045c74(u32, u32, u32);
 extern u16 func_020623ec(u32);
-extern u16 func_020b68b0(u32);
+extern u16 Ability_GetInventoryItemId(u32);
 extern void Inventory_AdjustQuantity(u32, s32);
 extern void func_020bd2fc(s32);
 extern s32 func_02046b68(void *, u32, s32, s32, s32);
@@ -234,8 +234,8 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
             if (!flg(hh, 0x20)) f6 = 1;
         }
         if (f6 != 0) {
-            if (func_020b68b0(d->fc) != 0) {
-                Inventory_AdjustQuantity(func_020b68b0(d->fc), -1);
+            if (Ability_GetInventoryItemId(d->fc) != 0) {
+                Inventory_AdjustQuantity(Ability_GetInventoryItemId(d->fc), -1);
             } else if (d->f14 == 6) {
                 Inventory_AdjustQuantity(d->t18.half, -1);
             }

@@ -1,7 +1,7 @@
 #include "types.h"
 extern u32 Unit_GetProperty(u32 o, u32 m);
 extern u32 UnitData_GetProperty(u32 a, u32 b, u32 c);
-extern s32 func_020bbb00(u32 o, u32 a, u32 b, s32 id, s32 s0, s32 s1, s32 s2, s32 s3, s32 s4);
+extern s32 Unit_ResolveAbilityProgressIndex(u32 o, u32 a, u32 b, s32 id, s32 s0, s32 s1, s32 s2, s32 s3, s32 s4);
 extern char data_0211aa04[];
 static inline BOOL z(u32 unit) {
     return Unit_GetProperty(unit, 6) == 0;
@@ -17,7 +17,7 @@ s32 Unit_GetAbilityProgressPointer(u32 unit, s32 id, s32 p2, s32 p3, s32 e0, s32
         x = Unit_GetProperty(unit, 5) & 0xff;
         y = Unit_GetProperty(unit, 4) & 0xff;
     }
-    indexResult = func_020bbb00(unit, x, y, id, p2, p3, e0, e1, e2);
+    indexResult = Unit_ResolveAbilityProgressIndex(unit, x, y, id, p2, p3, e0, e1, e2);
     if (unit == 0 || z(unit)) return 0;
     if (indexResult < 0 || indexResult >= 0xc8) {
         if (indexResult == -2) return (s32)data_0211aa04;

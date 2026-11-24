@@ -1,7 +1,7 @@
 #include "types.h"
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
-extern u32 func_020bb9e0(s32 a, s32 b, u8 *c, s32 d);
+extern u32 UnitList_CollectUnits(s32 a, s32 b, u8 *c, s32 d);
 extern u32 Unit_GetProperty(u32 a, s32 b);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern s32 func_0205cc84(u32 a, s32 b, s32 c);
@@ -44,7 +44,7 @@ s32 func_020be6dc(S *self, A *a, u8 *b)
     s32 j;
     self->e = 1;
     j = 0;
-    self->lo = func_020bb9e0(2, j, (u8 *)self + 0x1c4 + 0x400, 0xc);
+    self->lo = UnitList_CollectUnits(2, j, (u8 *)self + 0x1c4 + 0x400, 0xc);
     i = j;
     goto cond;
 body:

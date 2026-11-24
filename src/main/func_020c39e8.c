@@ -17,7 +17,7 @@ extern s32 func_020470d0(u32 id);
 extern s32 func_02045f50(u8 *p, u32 u, s32 r, u32 id, s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void func_02045a0c(u8 *p, s32 v);
 extern R *AbilityData_GetRecord(u32 id);
-extern u32 func_020b791c(u32 u);
+extern u32 Unit_GetRandomStockItem(u32 u);
 extern u32 func_020c7c4c(O *o);
 extern s32 func_02046e88(u32 id);
 extern s32 Unit_GetNthWeapon(u32 u, s32 v);
@@ -62,7 +62,7 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
         }
     }
     t->b20 = AbilityData_GetRecord(t->h16)->p[0xf];
-    if (t->b20 == 6) *(u16 *)&t->f1c = func_020b791c(o->u);
+    if (t->b20 == 6) *(u16 *)&t->f1c = Unit_GetRandomStockItem(o->u);
     if (o->ha & 4) {
         t->b20 = 9;
         goto end;

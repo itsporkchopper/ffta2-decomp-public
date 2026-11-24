@@ -4,7 +4,7 @@ extern G gEventScriptState;
 typedef struct { u8 p0[0x10]; u8 f10; } Q;
 extern s32 SaveData_GetFlag(s32);
 extern Q *func_020bcb88(void);
-extern s32 func_020ba3b4(s32, s32, s32, s32);
+extern s32 Battle_CountUnitMatches(s32, s32, s32, s32);
 s32 func_02091c6c(s32 a)
 {
     u32 t;
@@ -12,21 +12,21 @@ s32 func_02091c6c(s32 a)
     t = 0;
     if (q != 0) t = q->f10;
     gEventScriptState.f37 = 0;
-    if (SaveData_GetFlag(0x61a) != 0 || func_020ba3b4(1, 1, 1, 1) <= 0) {
+    if (SaveData_GetFlag(0x61a) != 0 || Battle_CountUnitMatches(1, 1, 1, 1) <= 0) {
         gEventScriptState.f37 = 2;
         return 0x10;
     }
     switch (t) {
     case 0:
     case 8:
-        if (func_020ba3b4(2, 1, 1, 1) <= 0) {
+        if (Battle_CountUnitMatches(2, 1, 1, 1) <= 0) {
             gEventScriptState.f37 = 1;
             return 0x10;
         }
         break;
     case 1:
     case 10:
-        if (func_020ba3b4(8, 1, 1, 1) <= 0) {
+        if (Battle_CountUnitMatches(8, 1, 1, 1) <= 0) {
             gEventScriptState.f37 = 1;
             return 0x10;
         }
