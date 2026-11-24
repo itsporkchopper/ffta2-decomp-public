@@ -1,34 +1,34 @@
 # Naming campaign
 
 Goal active: meaningful function/global/parameter/local/field names. No push.
-Root integrates in its own worktree;other matching sessions stay paused.
-Lastgatedmain30:2761461a3f0474b66f966d3af1cba80cf08170d9.
-Round31 source/docs ready;separate commits/fullROMgate pending.
+Root integrates in ownworktree;othermatchingsessionsstaypaused.
+Lastgatedmain31:8523562b89ffba0e44fcafea3ac2b9e4dfabf13a.
+Round32 source/docs ready;separatecommits/fullROMgate pending.
 OriginalROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001.
-Lastgateall7626functions/1508502bytes match;silentprebuildgrep~4min,link41s.
-Current3082named/3053registry;4975anonymous functions/1364data/521BSS/3labels.
-Canonical2862rows/2775accepts/87historicaldrops/83openIDs;fouroldresolutions.
-Thirty-seven durable maps hold5790primarybindings;associatedtagsseparate.
-Round31adds28UIfunctionnames+151scopedbindings/5tagsin25actorowners.
-Scope056d9135/map5dc2e3c4;finalpeerf1378abd PASS,unchanged151/5/665edits.
-Unit539artifacts/21corepins;130relevantfullfiles+header,165measuredavailable.
-No supportcohortcompiles;preselectioncolorComponentwithdrawalpreserved.
-Root25proposednativeMATCH42936;exactscopeapplied31795.
-UIfinal28table6f413927;peer4e6e1b00 PASS;4new/15oldglobal/13oldscopeholds.
-UI208models203C/5ASM;1594authorartifacts+919dependencyreceipts exact.
-Rootselector/descendantasymmetry,ignoredqueuestatus,uncheckedwidth preserved.
-Literal-tailr1/void-r0,sixoperandqueue/zero-Cmatrix ABI/prototypes unchanged.
-Early492→reconstructed4ade→capturedc674→final6f history retained.
-Scopezerooverlapall208UImodels;actualsourcebridgeexplicit.
-Rootpostscope28check63572 PASS;globalapply18696:152rewrites28moves.
-Sourceproof8f144563 PASS all7711/21tables9945fields/exactregistry/ledgerprefix.
-Checker-onlyledgerkindcorrection7c9fd042 retained;canonicalkindfunctionexact.
-19newdurables/18exactcopies/6fullreports/5leadtables ready.
-All229pathsstagedBEFOREfinalaudit;selftest75495exit0,both3.9ok;aggregatepending.
-All144rootbriefjobs/native/check/applyterminal;asm_refguardcleared.
-Shared31baseline4afbf80b:7711source/186namingdocs/56others.
-Corehistorymanifestda14f012/canonicalandmapindex/shared350TSVcontents sealed.
-Receipts:build/research/names/naming-pass1/landing31_*.
-All investigators readonlyproduction;root appliespeer-approvedchangesonly.
-Goalremainsallfunctions/variables;unknownflags/tailsstayopaque.
+Lastgateall7626functions/1508502bytes match;silentprebuildscan takesseveralmin.
+Current3110named/3081registry;4947anonymousfunctions/1364data/521BSS/3labels.
+Canonical2890rows/2803accepts/87historicaldrops/83openIDs;oldfourresolutions.
+Thirty-eight maps hold6234primarybindings;associatedtags countedseparately.
+Round32 adds28Unitfunctionnames+444UIbindings/10tags in28owners.
+UIpatch1661ac8d/mapee1db51c;finalpeer56a96f01 PASS,444/10/1801unchanged.
+Initial448 plan kept;fourrawlistfieldwithdrawals andframes->limits beforegeneration.
+All235fields checked at actual ARM offsets/widths across79records.
+Mixedf6a/f24[18]/matrixprefix/unusedQ.e[1]/depthpolicy/unknownflags stayraw.
+UI258authorartifacts+1021dependencies;208models/180supportreuse,0supportcompile.
+Root28proposednativeMATCH60979;exactscopeapplied41359.
+Unit28table70c666ad;peera7634c33 PASS;3held;1057artifacts/144models142C2ASM.
+Threeoldnoncanonicalleads retained;uniform59428/pulse e8b4 closed,mixed5934c held.
+Palette mode1 restore gated0x200;helpercan copy/bind,flag20 bypassnoownedpromise.
+Double-step/fog/paletteoffset labels fromcomplete actualconsumers;ABIunchanged.
+Unitpostscopecheck synchronous0chunkc622c2;globalapply51631:58rewrites28moves.
+Sourceproofebde2cb7 PASS all7711/21tables9945fields/exactledger+registry.
+Checker-only prospective-tablepath correction398e0003 preserved;no sourcefix.
+12newdurables/11exactcopies/6fullreports/4leadtables ready.
+All131paths stagedBEFOREaudit;selftest90546exit0,both3.9ok;aggregatepending.
+All120rootbriefobservations/native/check/applyterminal;asm_refguardcleared.
+Shared32baseline17306afb:7711source/205namingdocs/56others.
+Sharedhistorycecb39ab reuses350oldTSVcontents+12new,8782observations.
+Receipts:build/research/names/naming-pass1/landing32_*.
+Allinvestigators readonlyproduction;root appliespeer-approvedchangesonly.
+Goalremainsallfunctions/variables;unknownflags/tailsremainopaque.
 Bounded-data supportunimplemented;incompleteglobalsheld.

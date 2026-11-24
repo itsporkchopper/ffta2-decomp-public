@@ -1,0 +1,445 @@
+function_symbol	scope	old	new	evidence
+UiColor_ModulateRgb15	parameter:UiColor_ModulateRgb15	c1	baseColor	Actual DrawQuad supplies UiColor_Get result, context intensity and image RGB15 tint; own channel multiply/divide31 proves roles without clamping or unit changes. Useful r/g/b components remain.
+UiColor_ModulateRgb15	parameter:UiColor_ModulateRgb15	k	intensity	Actual DrawQuad supplies UiColor_Get result, context intensity and image RGB15 tint; own channel multiply/divide31 proves roles without clamping or unit changes. Useful r/g/b components remain.
+UiColor_ModulateRgb15	parameter:UiColor_ModulateRgb15	c2	tintColor	Actual DrawQuad supplies UiColor_Get result, context intensity and image RGB15 tint; own channel multiply/divide31 proves roles without clamping or unit changes. Useful r/g/b components remain.
+UiElement_GetDescriptorSize	parameter:UiElement_GetDescriptorSize	v	kind	Own numeric-kind size dispatch and complete layout walker prove descriptor kind; no enum-policy label.
+UiElement_GetRuntimeSize	parameter:UiElement_GetRuntimeSize	v	kind	Own numeric-kind size dispatch and complete runtime record walker prove element kind; no enum-policy label.
+UiElement_InitChildList	parameter:UiElement_InitChildList	o	element	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElement_InitChildList	parameter:UiElement_InitChildList	a	resource	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElement_InitChildList	parameter:UiElement_InitChildList	arg	parentObject	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElement_InitChildList	local:UiElement_InitChildList	d	descriptor	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElement_InitChildList	local:UiElement_InitChildList	p	layout	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElement_InitChildList	local:UiElement_InitChildList	e	owner	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElement_InitChildList	local:UiElement_InitChildList	x	childList	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElement_InitChildList	local:UiElement_InitChildList	q	renderObject	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElement_InitChildList	local:UiElement_InitChildList	s	createInfo	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElement_InitChildList	typedef:file	D	UiChildListDescriptorAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElement_InitChildList	typedef:file	E0	UiLayoutOriginAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElement_InitChildList	typedef:file	E	UiElementOwnerAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElement_InitChildList	typedef:file	P	UiListLayoutAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElement_InitChildList	typedef:file	Q	UiListRenderObjectAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElement_InitChildList	typedef:file	X	UiChildListAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElement_InitChildList	typedef:file	O	UiChildListElementAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElement_InitChildList	typedef:file	S	UiChildListCreateInfo	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElement_InitChildList	field:D	b10	layoutId	Complete own builder and actual UiList_Create/DrawItems receiver model prove layout ID and row/column roles. Other descriptor policy bytes remain raw.
+UiElement_InitChildList	field:D	b11	rowCount	Complete own builder and actual UiList_Create/DrawItems receiver model prove layout ID and row/column roles. Other descriptor policy bytes remain raw.
+UiElement_InitChildList	field:D	b12	columnCount	Complete own builder and actual UiList_Create/DrawItems receiver model prove layout ID and row/column roles. Other descriptor policy bytes remain raw.
+UiElement_InitChildList	field:E0	s4	originX	Own subtraction from child layout origin establishes exact relative origin components.
+UiElement_InitChildList	field:E0	s6	originY	Own subtraction from child layout origin establishes exact relative origin components.
+UiElement_InitChildList	field:E	e0	layout	Actual BuildFromLayout writes owner layout pointer at+0; own relative-origin use confirms.
+UiElement_InitChildList	field:P	s4	originX	Layout origin and cell dimensions flow into CreateInfo, viewport multiplication and actual UiList_Create cell geometry.
+UiElement_InitChildList	field:P	s6	originY	Layout origin and cell dimensions flow into CreateInfo, viewport multiplication and actual UiList_Create cell geometry.
+UiElement_InitChildList	field:P	h8	cellWidth	Layout origin and cell dimensions flow into CreateInfo, viewport multiplication and actual UiList_Create cell geometry.
+UiElement_InitChildList	field:P	ha	cellHeight	Layout origin and cell dimensions flow into CreateInfo, viewport multiplication and actual UiList_Create cell geometry.
+UiElement_InitChildList	field:X	h20	width	Actual UiObj_SetRect and UiList_Create child pointer at0x7c establish width0x20,height0x22,renderObject0x7c. Raw h90/h92/h98/h9a are distinct from receiver cell sizes0x94/0x96 and grid counts0x9c/0x9e; all four remain unchanged.
+UiElement_InitChildList	field:X	h22	height	Actual UiObj_SetRect and UiList_Create child pointer at0x7c establish width0x20,height0x22,renderObject0x7c. Raw h90/h92/h98/h9a are distinct from receiver cell sizes0x94/0x96 and grid counts0x9c/0x9e; all four remain unchanged.
+UiElement_InitChildList	field:X	q7c	renderObject	Actual UiObj_SetRect and UiList_Create child pointer at0x7c establish width0x20,height0x22,renderObject0x7c. Raw h90/h92/h98/h9a are distinct from receiver cell sizes0x94/0x96 and grid counts0x9c/0x9e; all four remain unchanged.
+UiElement_InitChildList	field:O	d	descriptor	Complete initializer resolves descriptor/owner, stores UiList_Create result and attaches it; no lifetime/type change.
+UiElement_InitChildList	field:O	e	owner	Complete initializer resolves descriptor/owner, stores UiList_Create result and attaches it; no lifetime/type change.
+UiElement_InitChildList	field:O	x14	childList	Complete initializer resolves descriptor/owner, stores UiList_Create result and attaches it; no lifetime/type change.
+UiElement_InitChildList	field:S	a	parent	Complete actual UiList_Create input offsets0/4/8/0c/0e/10/12/18 close all fields; zero callback, two parent-pointer copies, u16/s16 boundary and raw z field remain.
+UiElement_InitChildList	field:S	b	drawContext	Complete actual UiList_Create input offsets0/4/8/0c/0e/10/12/18 close all fields; zero callback, two parent-pointer copies, u16/s16 boundary and raw z field remain.
+UiElement_InitChildList	field:S	p	layout	Complete actual UiList_Create input offsets0/4/8/0c/0e/10/12/18 close all fields; zero callback, two parent-pointer copies, u16/s16 boundary and raw z field remain.
+UiElement_InitChildList	field:S	w0	columnCount	Complete actual UiList_Create input offsets0/4/8/0c/0e/10/12/18 close all fields; zero callback, two parent-pointer copies, u16/s16 boundary and raw z field remain.
+UiElement_InitChildList	field:S	w1	rowCount	Complete actual UiList_Create input offsets0/4/8/0c/0e/10/12/18 close all fields; zero callback, two parent-pointer copies, u16/s16 boundary and raw z field remain.
+UiElement_InitChildList	field:S	h8	cellWidth	Complete actual UiList_Create input offsets0/4/8/0c/0e/10/12/18 close all fields; zero callback, two parent-pointer copies, u16/s16 boundary and raw z field remain.
+UiElement_InitChildList	field:S	ha	cellHeight	Complete actual UiList_Create input offsets0/4/8/0c/0e/10/12/18 close all fields; zero callback, two parent-pointer copies, u16/s16 boundary and raw z field remain.
+UiElement_InitChildList	field:S	z2	drawCallback	Complete actual UiList_Create input offsets0/4/8/0c/0e/10/12/18 close all fields; zero callback, two parent-pointer copies, u16/s16 boundary and raw z field remain.
+UiElement_InvokeDrawCallback	parameter:UiElement_InvokeDrawCallback	o	element	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElement_InvokeDrawCallback	parameter:UiElement_InvokeDrawCallback	a	renderContext	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElement_InvokeDrawCallback	typedef:file	O	UiCallbackElementAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElement_InvokeDrawCallback	field:O	fc	x	Setter020afb54 writes +14/+18; own signedXY/dimension adjustment and six-operand callback call, plus actual dd5b8/fcd88 receivers, prove all complete fields. Flagbyte+1c remains raw.
+UiElement_InvokeDrawCallback	field:O	fe	y	Setter020afb54 writes +14/+18; own signedXY/dimension adjustment and six-operand callback call, plus actual dd5b8/fcd88 receivers, prove all complete fields. Flagbyte+1c remains raw.
+UiElement_InvokeDrawCallback	field:O	f10	width	Setter020afb54 writes +14/+18; own signedXY/dimension adjustment and six-operand callback call, plus actual dd5b8/fcd88 receivers, prove all complete fields. Flagbyte+1c remains raw.
+UiElement_InvokeDrawCallback	field:O	f12	height	Setter020afb54 writes +14/+18; own signedXY/dimension adjustment and six-operand callback call, plus actual dd5b8/fcd88 receivers, prove all complete fields. Flagbyte+1c remains raw.
+UiElement_InvokeDrawCallback	field:O	f14	callbackData	Setter020afb54 writes +14/+18; own signedXY/dimension adjustment and six-operand callback call, plus actual dd5b8/fcd88 receivers, prove all complete fields. Flagbyte+1c remains raw.
+UiElement_InvokeDrawCallback	field:O	f18	drawCallback	Setter020afb54 writes +14/+18; own signedXY/dimension adjustment and six-operand callback call, plus actual dd5b8/fcd88 receivers, prove all complete fields. Flagbyte+1c remains raw.
+UiElements_BuildFromLayout	parameter:UiElements_BuildFromLayout	c_	storageArg	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_BuildFromLayout	parameter:UiElements_BuildFromLayout	a_	resourceArg	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_BuildFromLayout	parameter:UiElements_BuildFromLayout	arg	parentObject	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	e2	currentElement	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	p	descriptor	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	a	resource	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	k	imageIndex	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	h	layout	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	c	storage	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	e	element	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	sz	storageSize	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	m	signedStorageSize	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	n	elementCount	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	local:UiElements_BuildFromLayout	fl	fromFront	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_BuildFromLayout	typedef:file	H	UiLayoutHeaderAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_BuildFromLayout	typedef:file	Sr	UiElementDescriptorAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_BuildFromLayout	typedef:file	El	UiElementAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_BuildFromLayout	typedef:file	C	UiElementStorageAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_BuildFromLayout	field:H	n	elementCount	Actual layout lookup/walker count and coordinate subtraction prove full bytes/halfwords; opaque header byte1 stays raw.
+UiElements_BuildFromLayout	field:H	s4	originX	Actual layout lookup/walker count and coordinate subtraction prove full bytes/halfwords; opaque header byte1 stays raw.
+UiElements_BuildFromLayout	field:H	s6	originY	Actual layout lookup/walker count and coordinate subtraction prove full bytes/halfwords; opaque header byte1 stays raw.
+UiElements_BuildFromLayout	field:Sr	b5	kind	Actual descriptor sizing, kind-specific builder dispatch and coordinate/dimension writes close these fields; packed byte6 remains raw.
+UiElements_BuildFromLayout	field:Sr	s8	x	Actual descriptor sizing, kind-specific builder dispatch and coordinate/dimension writes close these fields; packed byte6 remains raw.
+UiElements_BuildFromLayout	field:Sr	sa	y	Actual descriptor sizing, kind-specific builder dispatch and coordinate/dimension writes close these fields; packed byte6 remains raw.
+UiElements_BuildFromLayout	field:Sr	sc	width	Actual descriptor sizing, kind-specific builder dispatch and coordinate/dimension writes close these fields; packed byte6 remains raw.
+UiElements_BuildFromLayout	field:Sr	se	height	Actual descriptor sizing, kind-specific builder dispatch and coordinate/dimension writes close these fields; packed byte6 remains raw.
+UiElements_BuildFromLayout	field:El	f8_0	opacityWeight	Complete builder plus actual common render consumers prove weights, tag, enabled bit and geometry. Unknown union/tail fields and flags stay raw.
+UiElements_BuildFromLayout	field:El	f8_1	intensityWeight	Complete builder plus actual common render consumers prove weights, tag, enabled bit and geometry. Unknown union/tail fields and flags stay raw.
+UiElements_BuildFromLayout	field:El	t	kind	Complete builder plus actual common render consumers prove weights, tag, enabled bit and geometry. Unknown union/tail fields and flags stay raw.
+UiElements_BuildFromLayout	field:El	f22	enabled	Complete builder plus actual common render consumers prove weights, tag, enabled bit and geometry. Unknown union/tail fields and flags stay raw.
+UiElements_BuildFromLayout	field:El	sc	x	Complete builder plus actual common render consumers prove weights, tag, enabled bit and geometry. Unknown union/tail fields and flags stay raw.
+UiElements_BuildFromLayout	field:El	se	y	Complete builder plus actual common render consumers prove weights, tag, enabled bit and geometry. Unknown union/tail fields and flags stay raw.
+UiElements_BuildFromLayout	field:El	s10	width	Complete builder plus actual common render consumers prove weights, tag, enabled bit and geometry. Unknown union/tail fields and flags stay raw.
+UiElements_BuildFromLayout	field:El	s12	height	Complete builder plus actual common render consumers prove weights, tag, enabled bit and geometry. Unknown union/tail fields and flags stay raw.
+UiElements_BuildFromLayout	field:C	h	layout	Actual initialization and RenderWithContext controls Draw call; array/count/resource/layout storage are complete fields. Third heap arg stays literal ignored2,fourth fromFront controls signed32 alignment; no ABI repair.
+UiElements_BuildFromLayout	field:C	arr	elements	Actual initialization and RenderWithContext controls Draw call; array/count/resource/layout storage are complete fields. Third heap arg stays literal ignored2,fourth fromFront controls signed32 alignment; no ABI repair.
+UiElements_BuildFromLayout	field:C	n	elementCount	Actual initialization and RenderWithContext controls Draw call; array/count/resource/layout storage are complete fields. Third heap arg stays literal ignored2,fourth fromFront controls signed32 alignment; no ABI repair.
+UiElements_BuildFromLayout	field:C	a	resource	Actual initialization and RenderWithContext controls Draw call; array/count/resource/layout storage are complete fields. Third heap arg stays literal ignored2,fourth fromFront controls signed32 alignment; no ABI repair.
+UiElements_BuildFromLayout	field:C	f1c_0	drawElements	Actual initialization and RenderWithContext controls Draw call; array/count/resource/layout storage are complete fields. Third heap arg stays literal ignored2,fourth fromFront controls signed32 alignment; no ABI repair.
+UiElements_Draw	parameter:UiElements_Draw	a	storage	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_Draw	parameter:UiElements_Draw	b	renderContext	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_Draw	parameter:UiElements_Draw	mode	xyScale	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_Draw	local:UiElements_Draw	l	scratch	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_Draw	local:UiElements_Draw	e	element	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_Draw	local:UiElements_Draw	m	scaleForClipping	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_Draw	typedef:file	El	UiElementDrawAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_Draw	typedef:file	A	UiElementStorageAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_Draw	typedef:file	B	UiElementRenderContextAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_Draw	typedef:file	R	UiElementBounds	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_Draw	typedef:file	W	UiQuadPositionAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_Draw	typedef:file	L	UiElementDrawScratch	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_Draw	field:El	p0	descriptor	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:El	p4	owner	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:El	f8_0	opacityWeight	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:El	f8_1	intensityWeight	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:El	t	kind	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:El	f22	enabled	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:El	sc	x	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:El	se	y	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:El	h10	width	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:El	h12	height	Complete BuildFromLayout producer and own dispatch/opacity/culling use prove full pointers/weights/tag/geometry. Mixed +18 union and opaque flags stay raw.
+UiElements_Draw	field:A	arr	elements	Complete builder and own loop prove array and count; capture field+18 remains raw.
+UiElements_Draw	field:A	n	elementCount	Complete builder and own loop prove array and count; capture field+18 remains raw.
+UiElements_Draw	field:B	f24	translationX	Actual clip44to43 copy defines matrix translation words; element renderer computes factor*weight>>7, writes hardware alpha/color and increments counter for processed paths including clipping. Units and raw f34 remain.
+UiElements_Draw	field:B	f28	translationY	Actual clip44to43 copy defines matrix translation words; element renderer computes factor*weight>>7, writes hardware alpha/color and increments counter for processed paths including clipping. Units and raw f34 remain.
+UiElements_Draw	field:B	f38	renderCounter	Actual clip44to43 copy defines matrix translation words; element renderer computes factor*weight>>7, writes hardware alpha/color and increments counter for processed paths including clipping. Units and raw f34 remain.
+UiElements_Draw	field:B	b3c	opacityFactor	Actual clip44to43 copy defines matrix translation words; element renderer computes factor*weight>>7, writes hardware alpha/color and increments counter for processed paths including clipping. Units and raw f34 remain.
+UiElements_Draw	field:B	b3d	intensityFactor	Actual clip44to43 copy defines matrix translation words; element renderer computes factor*weight>>7, writes hardware alpha/color and increments counter for processed paths including clipping. Units and raw f34 remain.
+UiElements_Draw	field:B	b3e	opacity	Actual clip44to43 copy defines matrix translation words; element renderer computes factor*weight>>7, writes hardware alpha/color and increments counter for processed paths including clipping. Units and raw f34 remain.
+UiElements_Draw	field:B	b3f	intensity	Actual clip44to43 copy defines matrix translation words; element renderer computes factor*weight>>7, writes hardware alpha/color and increments counter for processed paths including clipping. Units and raw f34 remain.
+UiElements_Draw	field:W	h8	x0	Exact complete quad receiver maps these full halfwords to vertex0XY/vertex1X/vertex3Y; zero initialization preserved.
+UiElements_Draw	field:W	ha	y0	Exact complete quad receiver maps these full halfwords to vertex0XY/vertex1X/vertex3Y; zero initialization preserved.
+UiElements_Draw	field:W	h14	x1	Exact complete quad receiver maps these full halfwords to vertex0XY/vertex1X/vertex3Y; zero initialization preserved.
+UiElements_Draw	field:W	h2e	y3	Exact complete quad receiver maps these full halfwords to vertex0XY/vertex1X/vertex3Y; zero initialization preserved.
+UiElements_Draw	field:L	r	bounds	Complete scratch components feed culling/callback rectangle and quad vertex submission. Existing R x/y/w/h labels remain unchanged despite endpoint arithmetic.
+UiElements_Draw	field:L	w	vertices	Complete scratch components feed culling/callback rectangle and quad vertex submission. Existing R x/y/w/h labels remain unchanged despite endpoint arithmetic.
+UiElements_RebuildTextBuffers	parameter:UiElements_RebuildTextBuffers	t	storage	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_RebuildTextBuffers	local:UiElements_RebuildTextBuffers	e	textElement	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_RebuildTextBuffers	typedef:file	Ent	UiTextElementAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_RebuildTextBuffers	typedef:file	Tab	UiElementResourceAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_RebuildTextBuffers	field:Ent	f0	descriptor	Complete layout builder stores descriptor/owner at0/4 for all runtime kinds; unknown field14 and padded tail remain raw.
+UiElements_RebuildTextBuffers	field:Ent	f4	owner	Complete layout builder stores descriptor/owner at0/4 for all runtime kinds; unknown field14 and padded tail remain raw.
+UiElements_RebuildTextBuffers	field:Tab	fc	resource	Complete layout builder stores resource at+0c; own guard reads it. Useful list/count and unrelated unused Dummy stay unchanged.
+UiElements_ReleaseStorage	parameter:UiElements_ReleaseStorage	o	storage	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_ReleaseStorage	local:UiElements_ReleaseStorage	p	elementCursor	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_ReleaseStorage	typedef:file	El	UiElementKindAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_ReleaseStorage	typedef:file	O	UiElementStorageAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_ReleaseStorage	field:El	t	kind	Own kind3cleanup dispatch and complete builder prove the three-bit kind.
+UiElements_ReleaseStorage	field:O	arr	elements	Own pointer iteration/free and complete builder prove whole pointer/count fields; count is not reset.
+UiElements_ReleaseStorage	field:O	n	elementCount	Own pointer iteration/free and complete builder prove whole pointer/count fields; count is not reset.
+UiElements_RestoreEnabledFlags	parameter:UiElements_RestoreEnabledFlags	o	storage	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_RestoreEnabledFlags	local:UiElements_RestoreEnabledFlags	e	element	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_RestoreEnabledFlags	typedef:file	D	UiElementEnableDescriptor	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_RestoreEnabledFlags	typedef:file	El	UiElementEnableAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_RestoreEnabledFlags	typedef:file	O	UiElementStorageAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_RestoreEnabledFlags	field:El	d	descriptor	Complete descriptor pointer producer and bit22 copy from full descriptor byte preserve narrowing; descriptor packedbyte remains raw.
+UiElements_RestoreEnabledFlags	field:El	f	enabled	Complete descriptor pointer producer and bit22 copy from full descriptor byte preserve narrowing; descriptor packedbyte remains raw.
+UiElements_RestoreEnabledFlags	field:O	arr	elements	Complete builder and own reverse loop identify full fields; unknown eight-bit reset field remains raw.
+UiElements_RestoreEnabledFlags	field:O	n	elementCount	Complete builder and own reverse loop identify full fields; unknown eight-bit reset field remains raw.
+UiElements_UpdateImageOffsets	parameter:UiElements_UpdateImageOffsets	o	storage	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_UpdateImageOffsets	local:UiElements_UpdateImageOffsets	tab	phaseLimits	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_UpdateImageOffsets	local:UiElements_UpdateImageOffsets	e	image	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_UpdateImageOffsets	local:UiElements_UpdateImageOffsets	lim	phaseLimit	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_UpdateImageOffsets	local:UiElements_UpdateImageOffsets	d	xOffset	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_UpdateImageOffsets	typedef:file	El	UiImageOffsetAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_UpdateImageOffsets	typedef:file	O	UiElementStorageAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_UpdateImageOffsets	typedef:file	S3	UiImagePhaseLimits	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_UpdateImageOffsets	field:El	t	kind	Complete own phase counter arithmetic and actual image geometry consumer prove full fields; modeflags/sample-wave policy and signed arithmetic remain raw.
+UiElements_UpdateImageOffsets	field:El	f22	enabled	Complete own phase counter arithmetic and actual image geometry consumer prove full fields; modeflags/sample-wave policy and signed arithmetic remain raw.
+UiElements_UpdateImageOffsets	field:El	h0c	x	Complete own phase counter arithmetic and actual image geometry consumer prove full fields; modeflags/sample-wave policy and signed arithmetic remain raw.
+UiElements_UpdateImageOffsets	field:El	s22	phaseStep	Complete own phase counter arithmetic and actual image geometry consumer prove full fields; modeflags/sample-wave policy and signed arithmetic remain raw.
+UiElements_UpdateImageOffsets	field:El	s23	phaseIndex	Complete own phase counter arithmetic and actual image geometry consumer prove full fields; modeflags/sample-wave policy and signed arithmetic remain raw.
+UiElements_UpdateImageOffsets	field:O	arr	elements	Complete builder and own reverse iteration prove pointer array/count.
+UiElements_UpdateImageOffsets	field:O	n	elementCount	Complete builder and own reverse iteration prove pointer array/count.
+UiElements_UpdateImageOffsets	field:S3	a	limits	All3 signed bytes are ROM thresholds6,10,8 selected by existing phase index and compared with the counter incremented per invocation. No frame/time units, bounds or waveform policy inferred.
+UiElements_UpdateImageTextureBindings	parameter:UiElements_UpdateImageTextureBindings	o	storage	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_UpdateImageTextureBindings	parameter:UiElements_UpdateImageTextureBindings	a	enabled	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiElements_UpdateImageTextureBindings	local:UiElements_UpdateImageTextureBindings	e	image	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiElements_UpdateImageTextureBindings	typedef:file	D	UiImageTextureDescriptor	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_UpdateImageTextureBindings	typedef:file	El	UiImageTextureAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_UpdateImageTextureBindings	typedef:file	O	UiElementResourceAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiElements_UpdateImageTextureBindings	field:D	b14	textureId	Complete initializer and resource lookup consume full descriptor byte as texture ID.
+UiElements_UpdateImageTextureBindings	field:El	d	descriptor	Complete builder/kind2guard and actual quad texture receiver prove these full fields.
+UiElements_UpdateImageTextureBindings	field:El	t	kind	Complete builder/kind2guard and actual quad texture receiver prove these full fields.
+UiElements_UpdateImageTextureBindings	field:El	f14	texture	Complete builder/kind2guard and actual quad texture receiver prove these full fields.
+UiElements_UpdateImageTextureBindings	field:O	arr	elements	Complete layout builder stores resource pointer at+0c; own guard,lookup and loop prove full fields; literal zero local remains useful unchanged.
+UiElements_UpdateImageTextureBindings	field:O	n	elementCount	Complete layout builder stores resource pointer at+0c; own guard,lookup and loop prove full fields; literal zero local remains useful unchanged.
+UiElements_UpdateImageTextureBindings	field:O	fc	resource	Complete layout builder stores resource pointer at+0c; own guard,lookup and loop prove full fields; literal zero local remains useful unchanged.
+UiImage_ClearPolygonId	parameter:UiImage_ClearPolygonId	o	image	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_ClearPolygonId	typedef:file	O	UiImagePolygonAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_ClearPolygonId	field:O	b1b	polygonId	Own zero store and actual quad POLYGON_ATTR consumer prove fullbyte role.
+UiImage_DrawQuad	parameter:UiImage_DrawQuad	o	image	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_DrawQuad	parameter:UiImage_DrawQuad	b	renderContext	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_DrawQuad	parameter:UiImage_DrawQuad	w	vertices	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	b3f	intensity	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	d	descriptor	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	a	texture	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	h9	tintColor	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	x	textureRect	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	hh	texX	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	yy	texY	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	ww	texWidth	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	ll	texHeight	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	tex	textureAddress	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	local:UiImage_DrawQuad	t	textureFormat	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_DrawQuad	typedef:file	A	UiTextureRenderAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_DrawQuad	typedef:file	D	UiImageDrawDescriptorAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_DrawQuad	typedef:file	X	UiTextureRectAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_DrawQuad	typedef:file	O	UiImageDrawAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_DrawQuad	typedef:file	B	UiQuadRenderContextAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_DrawQuad	typedef:file	W	UiQuadVertices	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_DrawQuad	field:A	b6	textureFormat	Actual byte is shifted into TEXIMAGE format bits; size codes and other unknown policy fields stay raw.
+UiImage_DrawQuad	field:X	h0	x	All8 bytes of returned texture rectangle map to UV origin/dimensions in complete quad body.
+UiImage_DrawQuad	field:X	h2	y	All8 bytes of returned texture rectangle map to UV origin/dimensions in complete quad body.
+UiImage_DrawQuad	field:X	h4	width	All8 bytes of returned texture rectangle map to UV origin/dimensions in complete quad body.
+UiImage_DrawQuad	field:X	h6	height	All8 bytes of returned texture rectangle map to UV origin/dimensions in complete quad body.
+UiImage_DrawQuad	field:O	d	descriptor	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:O	f29	widthOverride	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:O	h0c	x	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:O	h0e	y	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:O	h10	width	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:O	h12	height	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:O	a	texture	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:O	b1a	rectIndex	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:O	b1b	polygonId	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:O	h1e	tintColor	Complete initializer/width setter and own UV, translation, polygon/color writes establish each whole field; unknown f28/descriptor flags remain.
+UiImage_DrawQuad	field:B	s32	yOffset	Actual signed Y addition, POLYGON alpha<<16 and RGB15 factor multiplication prove these scalar roles; raw f34 ordering value unchanged.
+UiImage_DrawQuad	field:B	b3e	opacity	Actual signed Y addition, POLYGON alpha<<16 and RGB15 factor multiplication prove these scalar roles; raw f34 ordering value unchanged.
+UiImage_DrawQuad	field:B	b3f	intensity	Actual signed Y addition, POLYGON alpha<<16 and RGB15 factor multiplication prove these scalar roles; raw f34 ordering value unchanged.
+UiImage_DrawQuad	field:W	f0	u0	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	f4	v0	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	h8	x0	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	ha	y0	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	fc	u1	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	f10	v1	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	h14	x1	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	h16	y1	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	f18	u2	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	f1c	v2	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	h20	x2	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	h22	y2	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	f24	u3	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	f28	v3	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	h2c	x3	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_DrawQuad	field:W	h2e	y3	All16 full fields are exact UV/XY components for the four sequential hardware vertices. No array/padding expansion or coordinate-unit change; u16 narrowing stays.
+UiImage_GetPaletteAddress	parameter:UiImage_GetPaletteAddress	o	image	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_GetPaletteAddress	local:UiImage_GetPaletteAddress	a	texture	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_GetPaletteAddress	local:UiImage_GetPaletteAddress	r	paletteAddress	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_GetPaletteAddress	typedef:file	A	UiTexturePaletteAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_GetPaletteAddress	typedef:file	O	UiImagePaletteAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_GetPaletteAddress	field:A	h12	paletteStride	Own bank-zero index multiplication uses this full u16 stride; actual palette getter and quad palette-port receiver close the address role.
+UiImage_GetPaletteAddress	field:O	a	texture	Initializer stores bank/index and getter selects texture bank entry then bank-zero stride offset; no allocation.
+UiImage_GetPaletteAddress	field:O	b1c	paletteIndex	Initializer stores bank/index and getter selects texture bank entry then bank-zero stride offset; no allocation.
+UiImage_GetPaletteAddress	field:O	b1d	paletteBank	Initializer stores bank/index and getter selects texture bank entry then bank-zero stride offset; no allocation.
+UiImage_GetTextureAddress	parameter:UiImage_GetTextureAddress	o	image	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_GetTextureAddress	local:UiImage_GetTextureAddress	p	textureAddress	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_GetTextureAddress	typedef:file	A	UiTextureAddressAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_GetTextureAddress	typedef:file	E	UiElementTextureOwnerAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_GetTextureAddress	typedef:file	O	UiImageTextureAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_GetTextureAddress	field:A	p38	textureAddress	Full pointer is returned plus optional owner-index arithmetic and consumed by quad TEXIMAGE address>>3. Composite flags remain raw.
+UiImage_GetTextureAddress	field:O	e	owner	Complete builder stores owner control at+4 and image initializer resolves texture at+14. Owner index policy remains raw.
+UiImage_GetTextureAddress	field:O	a	texture	Complete builder stores owner control at+4 and image initializer resolves texture at+14. Owner index policy remains raw.
+UiImage_InitFromDescriptor	parameter:UiImage_InitFromDescriptor	o	image	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_InitFromDescriptor	parameter:UiImage_InitFromDescriptor	a	resource	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_InitFromDescriptor	local:UiImage_InitFromDescriptor	d	descriptor	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_InitFromDescriptor	local:UiImage_InitFromDescriptor	t	textureFormat	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_InitFromDescriptor	local:UiImage_InitFromDescriptor	x	textureRect	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_InitFromDescriptor	local:UiImage_InitFromDescriptor	v	paletteIndex	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_InitFromDescriptor	local:UiImage_InitFromDescriptor	h4	rectWidth	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_InitFromDescriptor	local:UiImage_InitFromDescriptor	h6	rectHeight	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_InitFromDescriptor	typedef:file	D	UiImageDescriptorAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_InitFromDescriptor	typedef:file	E	UiElementOwnerAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_InitFromDescriptor	typedef:file	X	UiTextureRectSizeAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_InitFromDescriptor	typedef:file	P	UiTextureFormatAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_InitFromDescriptor	typedef:file	O	UiImageInitAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_InitFromDescriptor	field:D	b10	firstColorIndex	Actual initializer and b0ba4 setter feed quad color-index, texture/rect lookup, element opacity weighting and zero-override fallback. Composite flags and override encoding stay raw.
+UiImage_InitFromDescriptor	field:D	b11	secondColorIndex	Actual initializer and b0ba4 setter feed quad color-index, texture/rect lookup, element opacity weighting and zero-override fallback. Composite flags and override encoding stay raw.
+UiImage_InitFromDescriptor	field:D	b14	textureId	Actual initializer and b0ba4 setter feed quad color-index, texture/rect lookup, element opacity weighting and zero-override fallback. Composite flags and override encoding stay raw.
+UiImage_InitFromDescriptor	field:D	b15	rectIndex	Actual initializer and b0ba4 setter feed quad color-index, texture/rect lookup, element opacity weighting and zero-override fallback. Composite flags and override encoding stay raw.
+UiImage_InitFromDescriptor	field:D	b16	opacityWeight	Actual initializer and b0ba4 setter feed quad color-index, texture/rect lookup, element opacity weighting and zero-override fallback. Composite flags and override encoding stay raw.
+UiImage_InitFromDescriptor	field:D	b17	defaultPaletteIndex	Actual initializer and b0ba4 setter feed quad color-index, texture/rect lookup, element opacity weighting and zero-override fallback. Composite flags and override encoding stay raw.
+UiImage_InitFromDescriptor	field:X	h4	width	Actual UiTexture_GetRect bytes+4/+6 are width/height used to clear descriptor flip bits and build quad UV endpoints.
+UiImage_InitFromDescriptor	field:X	h6	height	Actual UiTexture_GetRect bytes+4/+6 are width/height used to clear descriptor flip bits and build quad UV endpoints.
+UiImage_InitFromDescriptor	field:P	b6	textureFormat	Same whole byte feeds TEXIMAGE format bits26 onward in actual quad and numeric format tests here; no subtype/range guarantee.
+UiImage_InitFromDescriptor	field:O	d	descriptor	Complete BuildFromLayout, initializer, palette getter and DrawQuad establish descriptor/owner pointers, weights, texture and hardware palette/polygon/color roles; unknown packed flags remain raw.
+UiImage_InitFromDescriptor	field:O	e	owner	Complete BuildFromLayout, initializer, palette getter and DrawQuad establish descriptor/owner pointers, weights, texture and hardware palette/polygon/color roles; unknown packed flags remain raw.
+UiImage_InitFromDescriptor	field:O	f8lo	opacityWeight	Complete BuildFromLayout, initializer, palette getter and DrawQuad establish descriptor/owner pointers, weights, texture and hardware palette/polygon/color roles; unknown packed flags remain raw.
+UiImage_InitFromDescriptor	field:O	p14	texture	Complete BuildFromLayout, initializer, palette getter and DrawQuad establish descriptor/owner pointers, weights, texture and hardware palette/polygon/color roles; unknown packed flags remain raw.
+UiImage_InitFromDescriptor	field:O	b1a	rectIndex	Complete BuildFromLayout, initializer, palette getter and DrawQuad establish descriptor/owner pointers, weights, texture and hardware palette/polygon/color roles; unknown packed flags remain raw.
+UiImage_InitFromDescriptor	field:O	b1b	polygonId	Complete BuildFromLayout, initializer, palette getter and DrawQuad establish descriptor/owner pointers, weights, texture and hardware palette/polygon/color roles; unknown packed flags remain raw.
+UiImage_InitFromDescriptor	field:O	b1c	paletteIndex	Complete BuildFromLayout, initializer, palette getter and DrawQuad establish descriptor/owner pointers, weights, texture and hardware palette/polygon/color roles; unknown packed flags remain raw.
+UiImage_InitFromDescriptor	field:O	b1d	paletteBank	Complete BuildFromLayout, initializer, palette getter and DrawQuad establish descriptor/owner pointers, weights, texture and hardware palette/polygon/color roles; unknown packed flags remain raw.
+UiImage_InitFromDescriptor	field:O	h1e	tintColor	Complete BuildFromLayout, initializer, palette getter and DrawQuad establish descriptor/owner pointers, weights, texture and hardware palette/polygon/color roles; unknown packed flags remain raw.
+UiImage_NextPolygonId	local:UiImage_NextPolygonId	r	polygonId	Own old-byte return feeds UpdatePolygonId then actual POLYGON_ATTR ID bits; global byte name/range/lifetime remain unchanged.
+UiImage_QueueTextureUpload	parameter:UiImage_QueueTextureUpload	o	image	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_QueueTextureUpload	parameter:UiImage_QueueTextureUpload	b	uploadIndex	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_QueueTextureUpload	parameter:UiImage_QueueTextureUpload	c	sourceAddress	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_QueueTextureUpload	parameter:UiImage_QueueTextureUpload	d	byteCount	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_QueueTextureUpload	local:UiImage_QueueTextureUpload	a	texture	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_QueueTextureUpload	typedef:file	E	UiElementUploadOwnerAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_QueueTextureUpload	typedef:file	A	UiTextureUploadAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_QueueTextureUpload	typedef:file	O	UiImageUploadAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_QueueTextureUpload	field:A	f38	textureAddress	Own destination=full stored address+byteCount*selectedindex feeds literal-zero transfer wrapper; s32 type and ignored queue status retained.
+UiImage_QueueTextureUpload	field:O	e	owner	Actual builder and initializer prove these pointers; owner-index flags and units remain raw.
+UiImage_QueueTextureUpload	field:O	a	texture	Actual builder and initializer prove these pointers; owner-index flags and units remain raw.
+UiImage_SetWidthPercent	parameter:UiImage_SetWidthPercent	o	image	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_SetWidthPercent	parameter:UiImage_SetWidthPercent	n	percentage	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_SetWidthPercent	local:UiImage_SetWidthPercent	t	widthProduct	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_SetWidthPercent	local:UiImage_SetWidthPercent	v	storedWidth	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiImage_SetWidthPercent	typedef:file	D	UiImageWidthDescriptor	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_SetWidthPercent	typedef:file	O	UiImageWidthAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_SetWidthPercent	field:D	h0c	width	Complete descriptor/builder and own percentage multiplication identify original descriptor width.
+UiImage_SetWidthPercent	field:O	d	descriptor	Own unsigned multiply/divide100 and u16 store, bit22 nonzero enable andbit29 override feed actual quad; no clamp/return fix.
+UiImage_SetWidthPercent	field:O	f	enabled	Own unsigned multiply/divide100 and u16 store, bit22 nonzero enable andbit29 override feed actual quad; no clamp/return fix.
+UiImage_SetWidthPercent	field:O	h	widthOverride	Own unsigned multiply/divide100 and u16 store, bit22 nonzero enable andbit29 override feed actual quad; no clamp/return fix.
+UiImage_SetWidthPercent	field:O	h10	width	Own unsigned multiply/divide100 and u16 store, bit22 nonzero enable andbit29 override feed actual quad; no clamp/return fix.
+UiImage_UpdatePolygonId	parameter:UiImage_UpdatePolygonId	o	image	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiImage_UpdatePolygonId	typedef:file	O	UiImagePolygonAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiImage_UpdatePolygonId	field:O	b1b	polygonId	Both existing providers feed fullbyte consumed by actual quad POLYGON_ATTR; selectorflags remain raw.
+UiNumber_UpdateDigitImages	parameter:UiNumber_UpdateDigitImages	o	images	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiNumber_UpdateDigitImages	parameter:UiNumber_UpdateDigitImages	n	fieldWidth	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiNumber_UpdateDigitImages	local:UiNumber_UpdateDigitImages	y	spaceFormat	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiNumber_UpdateDigitImages	local:UiNumber_UpdateDigitImages	x	zeroFormat	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiNumber_UpdateDigitImages	local:UiNumber_UpdateDigitImages	p	powerOfTen	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiNumber_UpdateDigitImages	local:UiNumber_UpdateDigitImages	c	character	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiNumber_UpdateDigitImages	typedef:file	O	UiDigitImageAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiNumber_UpdateDigitImages	typedef:file	S4	UiSpacePaddedNumberFormat	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiNumber_UpdateDigitImages	typedef:file	S5	UiZeroPaddedNumberFormat	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiNumber_UpdateDigitImages	field:O	f	enabled	Original ARM and complete setter/renderer prove bit22 enable at36-byte image steps.
+UiNumber_UpdateDigitImages	field:S4	a	format	All4 byte-array bytes are the copied %8d NUL template; width-byte mutation and raw array type retained.
+UiNumber_UpdateDigitImages	field:S5	a	format	All5 byte-array bytes are the copied %08d NUL template; width-byte mutation and raw array type retained. Noncanonical lead and signed-width quirks remain exact.
+UiObj_CompleteHideTransition	parameter:UiObj_CompleteHideTransition	o	object	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiObj_CompleteHideTransition	typedef:file	O	UiObjectTransitionAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_CompleteHideTransition	field:O	f62	transitionState	Complete InitRecord/visibility transition producer and own state1 branch prove this byte; other bitfield policies remain raw.
+UiObj_GetTransitionRenderParameters	parameter:UiObj_GetTransitionRenderParameters	o	object	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiObj_GetTransitionRenderParameters	local:UiObj_GetTransitionRenderParameters	e	slot	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_GetTransitionRenderParameters	local:UiObj_GetTransitionRenderParameters	sc	coefficient	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_GetTransitionRenderParameters	local:UiObj_GetTransitionRenderParameters	a	xOffset	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_GetTransitionRenderParameters	local:UiObj_GetTransitionRenderParameters	b	yOffset	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_GetTransitionRenderParameters	typedef:file	Out	UiTransitionRenderParameters	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_GetTransitionRenderParameters	typedef:file	E	UiTransitionSlotAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_GetTransitionRenderParameters	field:Out	z	opacityFactor	Complete RenderWithContext multiplies this full output byte with parent opacity factor; x/y useful components stay.
+UiObj_GetTransitionRenderParameters	field:E	a	xOffset	Own kind1 interpolation computes signed X/Y offset from these whole halfwords; kind/flag policies remain raw. Unused Q partial one-slot array remains raw.
+UiObj_GetTransitionRenderParameters	field:E	b	yOffset	Own kind1 interpolation computes signed X/Y offset from these whole halfwords; kind/flag policies remain raw. Unused Q partial one-slot array remains raw.
+UiObj_RenderMatchingRootTrees	parameter:UiObj_RenderMatchingRootTrees	a	selector	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	e	ancestorContexts	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	n	visitedObject	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	o	object	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	flag	cursorChanged	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	cnt	contextCount	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	pb0	rootContext	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	idx	parentContextIndex	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	u	renderedRootContext	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	cur	cursor	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	pb	savedRootContext	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	u2	renderedContext	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	w	parentObject	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	local:UiObj_RenderMatchingRootTrees	bp	savedContext	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderMatchingRootTrees	typedef:file	B	UiRenderContextAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_RenderMatchingRootTrees	typedef:file	E	UiAncestorRenderEntry	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_RenderMatchingRootTrees	typedef:file	T	UiObjectRenderTreeAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_RenderMatchingRootTrees	typedef:file	Tab	UiObjectRegistryAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_RenderMatchingRootTrees	field:B	f38	renderCounter	Complete render context receiver and own propagation prove fields; mixed56-byte prefix stays raw.
+UiObj_RenderMatchingRootTrees	field:B	f3c	opacityFactor	Complete render context receiver and own propagation prove fields; mixed56-byte prefix stays raw.
+UiObj_RenderMatchingRootTrees	field:B	f3d	intensityFactor	Complete render context receiver and own propagation prove fields; mixed56-byte prefix stays raw.
+UiObj_RenderMatchingRootTrees	field:E	p	ownerObject	Actual ancestor-object comparison plus68-byte entry stride and whole64-byte context copy/save prove both whole fields; original out-of-capacity store path is not repaired.
+UiObj_RenderMatchingRootTrees	field:E	b	context	Actual ancestor-object comparison plus68-byte entry stride and whole64-byte context copy/save prove both whole fields; original out-of-capacity store path is not repaired.
+UiObj_RenderMatchingRootTrees	field:T	f4	parent	Complete attachment/cursor/InitRecord plus own ROOT gates establish fields. Visited descendants do not receive visible/selector checks; cursor/output difference and NULL-before-deref quirk remain.
+UiObj_RenderMatchingRootTrees	field:T	f18	childCount	Complete attachment/cursor/InitRecord plus own ROOT gates establish fields. Visited descendants do not receive visible/selector checks; cursor/output difference and NULL-before-deref quirk remain.
+UiObj_RenderMatchingRootTrees	field:T	f6b	selector	Complete attachment/cursor/InitRecord plus own ROOT gates establish fields. Visited descendants do not receive visible/selector checks; cursor/output difference and NULL-before-deref quirk remain.
+UiObj_RenderMatchingRootTrees	field:T	g2	visible	Complete attachment/cursor/InitRecord plus own ROOT gates establish fields. Visited descendants do not receive visible/selector checks; cursor/output difference and NULL-before-deref quirk remain.
+UiObj_RenderMatchingRootTrees	field:Tab	a	registeredObjects	Complete original28-slot registry loops establish both full28-pointer arrays; whole global unknown tail remains raw, no global name implied.
+UiObj_RenderMatchingRootTrees	field:Tab	t	orderedObjects	Complete original28-slot registry loops establish both full28-pointer arrays; whole global unknown tail remains raw, no global name implied.
+UiObj_RenderWithContext	parameter:UiObj_RenderWithContext	o	object	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiObj_RenderWithContext	parameter:UiObj_RenderWithContext	p	parentContext	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiObj_RenderWithContext	local:UiObj_RenderWithContext	va	beforeRenderMessage	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderWithContext	local:UiObj_RenderWithContext	vb	afterRenderMessage	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderWithContext	local:UiObj_RenderWithContext	buf	clipMatrix	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderWithContext	local:UiObj_RenderWithContext	t	renderCounter	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderWithContext	local:UiObj_RenderWithContext	sa	pivotX	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderWithContext	local:UiObj_RenderWithContext	sb	pivotY	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_RenderWithContext	typedef:file	Out	UiTransitionRenderParameters	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_RenderWithContext	typedef:file	V3	UiObjectMessageAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_RenderWithContext	typedef:file	B	UiRenderContextAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_RenderWithContext	typedef:file	O	UiObjectRenderAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_RenderWithContext	typedef:file	G	UiRenderScratchAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_RenderWithContext	field:Out	z	opacityFactor	Complete transition producer and own factor multiplication prove the byte; x/y remain.
+UiObj_RenderWithContext	field:V3	a	messageId	Original literal records10/11 and complete UiObj_CallHandler transfer prove full message word; payload words remain raw.
+UiObj_RenderWithContext	field:B	f38	renderCounter	Complete parent context propagation and element renderer arithmetic establish factors/counter; not a successful-draw count. Mixed matrix-prefix array and f34 policy stay raw.
+UiObj_RenderWithContext	field:B	f3c	opacityFactor	Complete parent context propagation and element renderer arithmetic establish factors/counter; not a successful-draw count. Mixed matrix-prefix array and f34 policy stay raw.
+UiObj_RenderWithContext	field:B	f3d	intensityFactor	Complete parent context propagation and element renderer arithmetic establish factors/counter; not a successful-draw count. Mixed matrix-prefix array and f34 policy stay raw.
+UiObj_RenderWithContext	field:O	f1c	x	Complete SetRect/InitRecord/UiList_DrawItems and own matrix/draw dispatch prove full fields. processedCellCount includes intersecting cells whose callback returns0. Partial f24[18], f6a halfword spanning two independent bytes and rawf70/f74 stay unchanged.
+UiObj_RenderWithContext	field:O	f1e	y	Complete SetRect/InitRecord/UiList_DrawItems and own matrix/draw dispatch prove full fields. processedCellCount includes intersecting cells whose callback returns0. Partial f24[18], f6a halfword spanning two independent bytes and rawf70/f74 stay unchanged.
+UiObj_RenderWithContext	field:O	f36	processedCellCount	Complete SetRect/InitRecord/UiList_DrawItems and own matrix/draw dispatch prove full fields. processedCellCount includes intersecting cells whose callback returns0. Partial f24[18], f6a halfword spanning two independent bytes and rawf70/f74 stay unchanged.
+UiObj_RenderWithContext	field:O	f40	drawElements	Complete SetRect/InitRecord/UiList_DrawItems and own matrix/draw dispatch prove full fields. processedCellCount includes intersecting cells whose callback returns0. Partial f24[18], f6a halfword spanning two independent bytes and rawf70/f74 stay unchanged.
+UiObj_RenderWithContext	field:O	f44	renderContext	Complete SetRect/InitRecord/UiList_DrawItems and own matrix/draw dispatch prove full fields. processedCellCount includes intersecting cells whose callback returns0. Partial f24[18], f6a halfword spanning two independent bytes and rawf70/f74 stay unchanged.
+UiObj_RenderWithContext	field:O	f64	xyScale	Complete SetRect/InitRecord/UiList_DrawItems and own matrix/draw dispatch prove full fields. processedCellCount includes intersecting cells whose callback returns0. Partial f24[18], f6a halfword spanning two independent bytes and rawf70/f74 stay unchanged.
+UiObj_RenderWithContext	field:O	f68	drawPriority	Complete SetRect/InitRecord/UiList_DrawItems and own matrix/draw dispatch prove full fields. processedCellCount includes intersecting cells whose callback returns0. Partial f24[18], f6a halfword spanning two independent bytes and rawf70/f74 stay unchanged.
+UiObj_RenderWithContext	field:O	f6c	pivotX	Complete SetRect/InitRecord/UiList_DrawItems and own matrix/draw dispatch prove full fields. processedCellCount includes intersecting cells whose callback returns0. Partial f24[18], f6a halfword spanning two independent bytes and rawf70/f74 stay unchanged.
+UiObj_RenderWithContext	field:O	f6e	pivotY	Complete SetRect/InitRecord/UiList_DrawItems and own matrix/draw dispatch prove full fields. processedCellCount includes intersecting cells whose callback returns0. Partial f24[18], f6a halfword spanning two independent bytes and rawf70/f74 stay unchanged.
+UiObj_RenderWithContext	field:G	f3e	yOffset	Exact cross-owner alias +0c maps fields to scratch+32/+38/+3c/+3d; complete text/quad/element consumers prove full scalar bytes. This76-byte private access type does not claim the12-byte global owns scratch or mixed padding.
+UiObj_RenderWithContext	field:G	f44	renderCounter	Exact cross-owner alias +0c maps fields to scratch+32/+38/+3c/+3d; complete text/quad/element consumers prove full scalar bytes. This76-byte private access type does not claim the12-byte global owns scratch or mixed padding.
+UiObj_RenderWithContext	field:G	f48	opacityFactor	Exact cross-owner alias +0c maps fields to scratch+32/+38/+3c/+3d; complete text/quad/element consumers prove full scalar bytes. This76-byte private access type does not claim the12-byte global owns scratch or mixed padding.
+UiObj_RenderWithContext	field:G	f49	intensityFactor	Exact cross-owner alias +0c maps fields to scratch+32/+38/+3c/+3d; complete text/quad/element consumers prove full scalar bytes. This76-byte private access type does not claim the12-byte global owns scratch or mixed padding.
+UiObj_UpdateOrderingAndVisibility	parameter:UiObj_UpdateOrderingAndVisibility	a	selector	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiObj_UpdateOrderingAndVisibility	local:UiObj_UpdateOrderingAndVisibility	n	visitedObject	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_UpdateOrderingAndVisibility	local:UiObj_UpdateOrderingAndVisibility	tb	registry	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_UpdateOrderingAndVisibility	local:UiObj_UpdateOrderingAndVisibility	flag	registryOrderDirty	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_UpdateOrderingAndVisibility	local:UiObj_UpdateOrderingAndVisibility	o	object	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiObj_UpdateOrderingAndVisibility	typedef:file	T	UiObjectOrderAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_UpdateOrderingAndVisibility	typedef:file	Tab	UiObjectRegistryAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiObj_UpdateOrderingAndVisibility	field:T	f4	parent	Complete attachment/cursor/order/visibility contracts and actual own gates prove fields; selector value-domain/policy remains unnamed. Root early return and ignored descendant result stay exact.
+UiObj_UpdateOrderingAndVisibility	field:T	f18	childCount	Complete attachment/cursor/order/visibility contracts and actual own gates prove fields; selector value-domain/policy remains unnamed. Root early return and ignored descendant result stay exact.
+UiObj_UpdateOrderingAndVisibility	field:T	f6b	selector	Complete attachment/cursor/order/visibility contracts and actual own gates prove fields; selector value-domain/policy remains unnamed. Root early return and ignored descendant result stay exact.
+UiObj_UpdateOrderingAndVisibility	field:T	g2	visible	Complete attachment/cursor/order/visibility contracts and actual own gates prove fields; selector value-domain/policy remains unnamed. Root early return and ignored descendant result stay exact.
+UiObj_UpdateOrderingAndVisibility	field:T	g3	orderDirty	Complete attachment/cursor/order/visibility contracts and actual own gates prove fields; selector value-domain/policy remains unnamed. Root early return and ignored descendant result stay exact.
+UiObj_UpdateOrderingAndVisibility	field:T	g4	childOrderDirty	Complete attachment/cursor/order/visibility contracts and actual own gates prove fields; selector value-domain/policy remains unnamed. Root early return and ignored descendant result stay exact.
+UiObj_UpdateOrderingAndVisibility	field:Tab	a	registeredObjects	Complete registry producer/rebuilder and original28-iteration loops establish ALL28 pointers in each array; unknown whole232-byte global tail is not named or widened.
+UiObj_UpdateOrderingAndVisibility	field:Tab	t	orderedObjects	Complete registry producer/rebuilder and original28-iteration loops establish ALL28 pointers in each array; unknown whole232-byte global tail is not named or widened.
+UiText_DrawElement	parameter:UiText_DrawElement	o	textElement	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiText_DrawElement	parameter:UiText_DrawElement	p	renderContext	Complete own body and frozen producer/receiver operands establish the parameter role; original type and ABI remain.
+UiText_DrawElement	local:UiText_DrawElement	q	drawParameters	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiText_DrawElement	local:UiText_DrawElement	s	intensity	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiText_DrawElement	local:UiText_DrawElement	pc	color	Complete own dataflow identifies this temporary; declaration order, arithmetic and control remain.
+UiText_DrawElement	typedef:file	Fl	UiTextElementBits	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiText_DrawElement	typedef:file	Q	UiTextDrawParameters	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiText_DrawElement	typedef:file	P	UiTextRenderContextAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiText_DrawElement	typedef:file	O	UiTextElementAccess	Private declaration is an access model for these complete observed fields; no layout/global ownership expansion.
+UiText_DrawElement	field:Fl	al	alignment	Own switch uses values1/right and2/center with Text_GetLineWidth; other packed bits stay raw.
+UiText_DrawElement	field:Q	f0	bufferAddress	Complete4d344/4cdf4 consumers use buffer/text/coordinates/scale, POLYGON alpha and RGB15; paletteIndex feeds base+(index<<3). Raw text-mode/extra-quad flags remain.
+UiText_DrawElement	field:Q	f4	x	Complete4d344/4cdf4 consumers use buffer/text/coordinates/scale, POLYGON alpha and RGB15; paletteIndex feeds base+(index<<3). Raw text-mode/extra-quad flags remain.
+UiText_DrawElement	field:Q	f6	y	Complete4d344/4cdf4 consumers use buffer/text/coordinates/scale, POLYGON alpha and RGB15; paletteIndex feeds base+(index<<3). Raw text-mode/extra-quad flags remain.
+UiText_DrawElement	field:Q	f8	z	Complete4d344/4cdf4 consumers use buffer/text/coordinates/scale, POLYGON alpha and RGB15; paletteIndex feeds base+(index<<3). Raw text-mode/extra-quad flags remain.
+UiText_DrawElement	field:Q	fc	text	Complete4d344/4cdf4 consumers use buffer/text/coordinates/scale, POLYGON alpha and RGB15; paletteIndex feeds base+(index<<3). Raw text-mode/extra-quad flags remain.
+UiText_DrawElement	field:Q	f10	paletteIndex	Complete4d344/4cdf4 consumers use buffer/text/coordinates/scale, POLYGON alpha and RGB15; paletteIndex feeds base+(index<<3). Raw text-mode/extra-quad flags remain.
+UiText_DrawElement	field:Q	f18	scale	Complete4d344/4cdf4 consumers use buffer/text/coordinates/scale, POLYGON alpha and RGB15; paletteIndex feeds base+(index<<3). Raw text-mode/extra-quad flags remain.
+UiText_DrawElement	field:Q	f1c	opacity	Complete4d344/4cdf4 consumers use buffer/text/coordinates/scale, POLYGON alpha and RGB15; paletteIndex feeds base+(index<<3). Raw text-mode/extra-quad flags remain.
+UiText_DrawElement	field:Q	f1e	color	Complete4d344/4cdf4 consumers use buffer/text/coordinates/scale, POLYGON alpha and RGB15; paletteIndex feeds base+(index<<3). Raw text-mode/extra-quad flags remain.
+UiText_DrawElement	field:P	f32	yOffset	Own text placement, color multiplication, polygon alpha and +1 counter update match complete element/quad render consumers; not a successful-draw count.
+UiText_DrawElement	field:P	f38	renderCounter	Own text placement, color multiplication, polygon alpha and +1 counter update match complete element/quad render consumers; not a successful-draw count.
+UiText_DrawElement	field:P	f3e	opacity	Own text placement, color multiplication, polygon alpha and +1 counter update match complete element/quad render consumers; not a successful-draw count.
+UiText_DrawElement	field:P	f3f	intensity	Own text placement, color multiplication, polygon alpha and +1 counter update match complete element/quad render consumers; not a successful-draw count.
+UiText_DrawElement	field:O	fc	x	Own guard, alignment, text renderer parameters and aff7c buffer resolver prove complete scalar fields; -1 sentinel and raw mode fields are unchanged.
+UiText_DrawElement	field:O	fe	y	Own guard, alignment, text renderer parameters and aff7c buffer resolver prove complete scalar fields; -1 sentinel and raw mode fields are unchanged.
+UiText_DrawElement	field:O	f10	width	Own guard, alignment, text renderer parameters and aff7c buffer resolver prove complete scalar fields; -1 sentinel and raw mode fields are unchanged.
+UiText_DrawElement	field:O	f18	bufferAddress	Own guard, alignment, text renderer parameters and aff7c buffer resolver prove complete scalar fields; -1 sentinel and raw mode fields are unchanged.
+UiText_DrawElement	field:O	f20	text	Own guard, alignment, text renderer parameters and aff7c buffer resolver prove complete scalar fields; -1 sentinel and raw mode fields are unchanged.
+UiText_DrawElement	field:O	f24	color	Own guard, alignment, text renderer parameters and aff7c buffer resolver prove complete scalar fields; -1 sentinel and raw mode fields are unchanged.
+UiText_DrawElement	field:O	f26	paletteIndex	Own guard, alignment, text renderer parameters and aff7c buffer resolver prove complete scalar fields; -1 sentinel and raw mode fields are unchanged.

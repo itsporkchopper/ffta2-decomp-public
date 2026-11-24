@@ -1,0 +1,121 @@
+{
+  "status": "APPROVED_NONCANONICAL_CLOSURES_AND_PRECOMPILE_PRECISION_HISTORY",
+  "old_three_research_rows": [
+    {
+      "owner": "func_0205934c",
+      "source_file_sha256": "927fb8f046a4f6cd89359e96f0581a23d6908d40aa28bbc0c65225de1d2bf410",
+      "source_line": 19,
+      "source_snapshot": "landing31_shared_history/content/927fb8f046a4f6cd89359e96f0581a23d6908d40aa28bbc0c65225de1d2bf410.tsv",
+      "exact_row": "func_0205934c\tGroup animation-rate flag setter changes a different primary flag than linked instances.\tResolve complete update-loop behavior and preserve discrepancy before assigning a rate-mode name.",
+      "row_sha256": "b453b2cab0bfefd5827bb07e998e90de704d95f5bbc93b025fb5b445a724c512",
+      "original_status": "RETAINED_MIXED_PRIMARY_LINKED_RATE_HOLD",
+      "independent_resolution": "RETAINED_MIXED_RATE_HOLD",
+      "accepted_whole_operation_evidence": "ordinary bit27;primary bit26/five linked bit27;global gates and toggle retained;no uniform rate alias",
+      "canonical_drop_exception": false
+    },
+    {
+      "owner": "func_02059428",
+      "source_file_sha256": "927fb8f046a4f6cd89359e96f0581a23d6908d40aa28bbc0c65225de1d2bf410",
+      "source_line": 20,
+      "source_snapshot": "landing31_shared_history/content/927fb8f046a4f6cd89359e96f0581a23d6908d40aa28bbc0c65225de1d2bf410.tsv",
+      "exact_row": "func_02059428\tPaired animation-rate flag wrapper has conditional group semantics.\tDo not label an animation speed or suppress mode without proving all primary/linked effects.",
+      "row_sha256": "f4285f828d19af393a2fbe66f2b087efe7245b717f01f9abae04e6a527293e37",
+      "original_status": "SEPARATE_STRONGER_PRIMARY_CLOSURE_PROPOSED_NOT_YET_APPROVED",
+      "independent_resolution": "APPROVED_STRONGER_WHOLE_CONTRACT",
+      "accepted_whole_operation_evidence": "Ordinary actor or primary plus five linked entries receive uniform animationbit0x04000000. Actual SpriteAnim_Update invokes the layer updater twice only for bit-pair0x04000000 with global runtime gate off; first call advances time but skips graphics via its final argument, second advances and processes graphics. Existing paused/stall/other-rate/global gates remain.",
+      "canonical_drop_exception": false
+    },
+    {
+      "owner": "func_0205e8b4",
+      "source_file_sha256": "dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f",
+      "source_line": 13,
+      "source_snapshot": "landing31_shared_history/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+      "exact_row": "func_0205e8b4\tSets palette mode bit0x80 or restores source pixels, but the named visual mode is not established.\tRead0205def4 branch and02048528 operation before naming the mode.",
+      "row_sha256": "c872bcba44013c77b65b400440bd06861da16e3a678dc584f88b06bdc13f0c9c",
+      "original_status": "SEPARATE_STRONGER_PRIMARY_CLOSURE_PROPOSED_NOT_YET_APPROVED",
+      "independent_resolution": "APPROVED_STRONGER_WHOLE_CONTRACT",
+      "accepted_whole_operation_evidence": "Any nonzero input only sets actorbit0x80. Actual UpdatePaletteEffects dispatches this bit to Palette_PulseTint; Color_PulseTint derives a source-gray/frame-count sine pulse with white tint. Disabling clearsbit0x80; with both buffers non-mode1 copies and binds, while mode1 invokes the existing dirty-gated updater and may perform no palette write.",
+      "canonical_drop_exception": false
+    }
+  ],
+  "early25plus6_plan": {
+    "path": "unit_extra_06_semantic_plan01.json",
+    "sha256": "e4fe0db6c87ffb6829d397a618095736999093ae279d6d10872fe7af2e9ade77",
+    "bytes": 9950
+  },
+  "later28plus3_plan": {
+    "path": "unit_extra_06_semantic_plan02.json",
+    "sha256": "36bbb567fd79ccd275dc6b3a484f51408d139352d6f32ff9b80aa9b13843950c",
+    "bytes": 10826
+  },
+  "two_palette_index_to_offset_provisional_name_changes": [
+    {
+      "old": "func_02058054",
+      "initial_unapplied_name": "UnitActor_UpdateAnimationPaletteIndex",
+      "final": "UnitActor_UpdateAnimationPaletteOffset"
+    },
+    {
+      "old": "func_020580dc",
+      "initial_unapplied_name": "UnitActor_RefreshAnimationPaletteIndex",
+      "final": "UnitActor_RefreshAnimationPaletteOffset"
+    }
+  ],
+  "newly_supported_after_consumer_closure": [
+    "func_02059428",
+    "func_0205eb20",
+    "func_0205eb34"
+  ],
+  "two_precompile_reason_resolutions": [
+    {
+      "old": "func_0205ba88",
+      "original_plan01_evidence": "Prepares owned palette output buffer, returnsfalse if unavailable, otherwise tests actual source-palette bytecount; no source copy or balanced async cache guarantee.",
+      "final_exact_TSV_row": [
+        "func",
+        "func_0205ba88",
+        "UnitActor_PreparePaletteSource",
+        "keep",
+        "Calls PreparePaletteBuffer and returns0 if it returns0, otherwise returns whether GetSourcePalette yields nonzero bytes. Preparation can rebuild/copy/bind, and its raw unitflag0x20 bypass means a true result does not guarantee an owned output buffer; existing source fallback remains."
+      ],
+      "reason": "preparation may copy/rebuild/bind;raw unitflag20 bypass means true is not owned-buffer guarantee"
+    },
+    {
+      "old": "func_0205e8b4",
+      "original_plan01_evidence": "Sets bit0x80 for any nonzero input; disabling clears it and restores sourcebuffer or mode1 effect. Actual Palette_PulseTint/Color_PulseTint consumer still to verify before accepting visual effect label.",
+      "final_exact_TSV_row": [
+        "func",
+        "func_0205e8b4",
+        "UnitActor_SetPalettePulseEnabled",
+        "keep",
+        "Any nonzero input only sets actorbit0x80. Actual UpdatePaletteEffects dispatches this bit to Palette_PulseTint; Color_PulseTint derives a source-gray/frame-count sine pulse with white tint. Disabling clearsbit0x80; with both buffers non-mode1 copies and binds, while mode1 invokes the existing dirty-gated updater and may perform no palette write."
+      ],
+      "reason": "dirty-gated mode1 disable is not guaranteed restoration"
+    }
+  ],
+  "prior_colorComponent_parameter_withdrawal": [
+    {
+      "path": "unit_locals_06_plan_history.json",
+      "sha256": "e228c929c8006886af70e1b6da629444bded23b065b95ea26f1bd2b71bc60e89"
+    },
+    {
+      "path": "unit_locals_06_plan_draft01.json",
+      "sha256": "c9d4f101d1753918938877456407fd2e2a16a47951dd31f15285a79047008e27"
+    }
+  ],
+  "parameter_suggestion_not_global_drop": true,
+  "old_held_tables": [
+    {
+      "path": "unit_extra_05_unresolved.tsv",
+      "sha256": "4736325cbdc0f7a1540c15b24f02fa6e8a1d804a27b0b10aa4652ec9b9a4c842",
+      "bytes": 2795
+    },
+    {
+      "path": "unit_extra_04_unresolved.tsv",
+      "sha256": "f64c4ef8635d4d51486b349ac6f15a97d3833176a13d4b03afbaf1994396c156",
+      "bytes": 2341
+    }
+  ],
+  "actual144_models_vs_measured165_pool_distinct": true,
+  "early_plan_never_claimed_hypothetically_compiled": true,
+  "canonical_drop_resolutions": 0,
+  "unmodified_wrong_C_prototypes_and_hidden_operands": true
+}

@@ -1,0 +1,155 @@
+{
+  "status": "PRE_GENERATION_SEMANTIC_REVIEW_CORRECTION_NO_PROPOSED_C_OR_AST_EXISTED",
+  "original_plan": {
+    "path": "ui_locals_03_drafts/01_before_field_layout_review/ui_locals_03_semantic_plan.json",
+    "sha256": "2093edc29d00033d42f17588b0d578c90bebd5abdc3604bfeadb4bfff3f4be1b",
+    "primary": 448,
+    "fields": 239
+  },
+  "revised_plan": {
+    "path": "ui_locals_03_semantic_plan.json",
+    "sha256": "0d5a3c5ebf7647f1a44bf830c4b243567f88aff7649320dd6107bb093ba67ff8",
+    "primary": 444,
+    "fields": 235
+  },
+  "withdrawn_fields": [
+    {
+      "owner": "UiElement_InitChildList",
+      "path": "src/main/UiElement_InitChildList.c",
+      "declaration_id": "0xb5b597e80",
+      "declaration_ordinal": 31,
+      "kind": "FieldDecl",
+      "scope": "field:X",
+      "record": "X",
+      "old": "h90",
+      "new": "cellWidth",
+      "offset": 529,
+      "line": 45,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xb5b4ddd90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual UiObj_SetRect and complete UiList_Create/DrawItems establish each whole field. h90/h92 are cell dimensions overwritten by this initializer with viewport sizes; original quirk unchanged,not mislabeled saved dimensions."
+    },
+    {
+      "owner": "UiElement_InitChildList",
+      "path": "src/main/UiElement_InitChildList.c",
+      "declaration_id": "0xb5b597ee0",
+      "declaration_ordinal": 32,
+      "kind": "FieldDecl",
+      "scope": "field:X",
+      "record": "X",
+      "old": "h92",
+      "new": "cellHeight",
+      "offset": 542,
+      "line": 46,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xb5b4ddd90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual UiObj_SetRect and complete UiList_Create/DrawItems establish each whole field. h90/h92 are cell dimensions overwritten by this initializer with viewport sizes; original quirk unchanged,not mislabeled saved dimensions."
+    },
+    {
+      "owner": "UiElement_InitChildList",
+      "path": "src/main/UiElement_InitChildList.c",
+      "declaration_id": "0xb5b599060",
+      "declaration_ordinal": 35,
+      "kind": "FieldDecl",
+      "scope": "field:X",
+      "record": "X",
+      "old": "h9a",
+      "new": "columnCount",
+      "offset": 585,
+      "line": 49,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xb5b4ddd90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual UiObj_SetRect and complete UiList_Create/DrawItems establish each whole field. h90/h92 are cell dimensions overwritten by this initializer with viewport sizes; original quirk unchanged,not mislabeled saved dimensions."
+    },
+    {
+      "owner": "UiElement_InitChildList",
+      "path": "src/main/UiElement_InitChildList.c",
+      "declaration_id": "0xb5b599000",
+      "declaration_ordinal": 34,
+      "kind": "FieldDecl",
+      "scope": "field:X",
+      "record": "X",
+      "old": "h98",
+      "new": "rowCount",
+      "offset": 572,
+      "line": 48,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xb5b4ddd90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual UiObj_SetRect and complete UiList_Create/DrawItems establish each whole field. h90/h92 are cell dimensions overwritten by this initializer with viewport sizes; original quirk unchanged,not mislabeled saved dimensions."
+    }
+  ],
+  "unit_neutral_field_revision": [
+    {
+      "old": {
+        "owner": "UiElements_UpdateImageOffsets",
+        "path": "src/main/UiElements_UpdateImageOffsets.c",
+        "declaration_id": "0x7274ab8d0",
+        "declaration_ordinal": 24,
+        "kind": "FieldDecl",
+        "scope": "field:S3",
+        "record": "S3",
+        "old": "a",
+        "new": "frames",
+        "offset": 422,
+        "line": 33,
+        "type": {
+          "qualType": "s8[3]"
+        },
+        "isBitfield": false,
+        "ownedTagDecl_ids": [],
+        "evidence": "All3 signed bytes are ROM values6,10,8 selected by existing phase index and compared with signed phaseStep; no bounds/range repair."
+      },
+      "new": {
+        "owner": "UiElements_UpdateImageOffsets",
+        "path": "src/main/UiElements_UpdateImageOffsets.c",
+        "declaration_id": "0x7274ab8d0",
+        "declaration_ordinal": 24,
+        "kind": "FieldDecl",
+        "scope": "field:S3",
+        "record": "S3",
+        "old": "a",
+        "new": "limits",
+        "offset": 422,
+        "line": 33,
+        "type": {
+          "qualType": "s8[3]"
+        },
+        "isBitfield": false,
+        "ownedTagDecl_ids": [],
+        "evidence": "All3 signed bytes are ROM thresholds6,10,8 selected by existing phase index and compared with the counter incremented per invocation. No frame/time units, bounds or waveform policy inferred."
+      }
+    }
+  ],
+  "actual_receiver_offsets": {
+    "cellWidth": "0x94",
+    "cellHeight": "0x96",
+    "rowCount": "0x9c",
+    "columnCount": "0x9e"
+  },
+  "cause": "Initial plan assigned field roles from offset-like names without carrying all receiver padding spans. Actual Clang ARM layouts and complete models refute the four mappings; fields remain raw. Phase thresholds count invocations,not proven frames.",
+  "field_audit": {
+    "path": "ui_locals_03_field_audit.json",
+    "sha256": "7f4a178c7de0e8f1b22e942426b550e71eebb8fa44ab6a8e5041cba68c084d4d"
+  },
+  "no_count_refilling_or_source_fix": true
+}

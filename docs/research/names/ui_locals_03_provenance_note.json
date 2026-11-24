@@ -1,0 +1,33 @@
+{
+  "status": "ADDITIVE_PATH_WORDING_PRECISION_ORIGINAL_UI03_FILES_UNCHANGED",
+  "historical_receipts": [
+    {
+      "path": "ui_extra_03_initial_capture.json",
+      "sha256": "621f9e2c7c9b39f183135fae418d48c330d506c3a5b248bb9b8816559365938f",
+      "exact_historical_runtime_object": {
+        "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+        "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+        "binary_sha256": "0bd93edaf7552f46edeb6bda6ad5388982d9b45e85c2b5c84e730a5eaadac76d"
+      }
+    },
+    {
+      "path": "ui_extra_03_final_metadata.json",
+      "sha256": "ad4b122be1cd179daad14ce660ec28c341d143ed1531104408700d862137f70a",
+      "exact_historical_runtime_object": {
+        "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+        "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+        "binary_sha256": "0bd93edaf7552f46edeb6bda6ad5388982d9b45e85c2b5c84e730a5eaadac76d"
+      }
+    }
+  ],
+  "note": "UI03 prose used resolves to for the intermediate sys.executable path. Its original machine JSONs already recorded the correct final resolved Framework path and binary hash. This note changes no historical receipt and infers no upgrade/repointing mechanism.",
+  "current_dynamic_observation": {
+    "invoked": "/usr/bin/python3",
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+    "binary_sha256": "0bd93edaf7552f46edeb6bda6ad5388982d9b45e85c2b5c84e730a5eaadac76d"
+  }
+}

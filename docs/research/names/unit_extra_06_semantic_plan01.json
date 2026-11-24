@@ -1,0 +1,154 @@
+{
+  "status": "EARLY_SEMANTIC_PLAN_NOT_FINAL_APPROVAL",
+  "baseline": "8523562b89ffba0e44fcafea3ac2b9e4dfabf13a",
+  "candidate_owners": 31,
+  "tentative_supported": 25,
+  "pending_or_held": 6,
+  "rows": [
+    {
+      "old": "func_02058054",
+      "proposed": "UnitActor_UpdateAnimationPaletteIndex",
+      "whole_operation_evidence": "Selects UnitData0x57/0x58 under raw unitflag1 with raw actorflag0x100 override, writes active sprite recordbyte0x5b, and rebinds only when it changes. Palette-index domain still needs actual SpriteAnim_GetPaletteData receiver field proof."
+    },
+    {
+      "old": "func_020580dc",
+      "proposed": "UnitActor_RefreshAnimationPaletteIndex",
+      "whole_operation_evidence": "Null-safe active-entry wrapper preserves the lower helper binding and additional duplicate rebind when the returned index differs from priorbyte0x5b."
+    },
+    {
+      "old": "func_02058110",
+      "proposed": "Unit_GetDefaultSpriteResource",
+      "whole_operation_evidence": "Returns UnitData0x55 or0x53 under raw unitflag1; actual Unit_ResolveSpriteResource uses this fallback and SpriteAnim_Create consumes resolved resource, without naming flagentity."
+    },
+    {
+      "old": "func_0205848c",
+      "proposed": "UnitActorManager_BindProjectionAnimations",
+      "whole_operation_evidence": "Only resource0x91 updates five cache lists and five current entries, transfers animation instances/state, activates selected records and applies direction; table resources and per-index IDs remain raw."
+    },
+    {
+      "old": "func_020585b4",
+      "proposed": "UnitActor_LoadAnimationCacheEntry",
+      "whole_operation_evidence": "Handles raw admission, ff/ffff sentinels, cached readiness/reuse/reordering and SpriteAnim_Create for a new fixed cache-node; preload/bind policy inputs stay raw and new creation returns0."
+    },
+    {
+      "old": "func_02058bd8",
+      "proposed": "UnitActor_LoadAnimationBindings",
+      "whole_operation_evidence": "Invokes cache-entry loading, optional alternate preload, restores unpaused state, attaches actor instance and five projection instances while retaining same-head detach traversal quirk and status."
+    },
+    {
+      "old": "func_020594dc",
+      "proposed": "UnitActorManager_SetGroupAnimationFrame",
+      "whole_operation_evidence": "Requires manager primary actor, writes its frame plus present five projection frames using u16 input; does not imply other manager actors."
+    },
+    {
+      "old": "func_02059544",
+      "proposed": "UnitActorManager_SetAnimationFrame",
+      "whole_operation_evidence": "Dispatches primary actor to group frame update, otherwise only selected actor, preserving u16 narrowing and missing formal in loweractor setter."
+    },
+    {
+      "old": "func_02059b98",
+      "proposed": "UnitActor_QueueAnimationPreload",
+      "whole_operation_evidence": "Appends kinds0xd,3,0xd; actual queue case3 preloads specified u16ID and case13 waits on BattleContext+3dd0, without allocation/ready guarantee."
+    },
+    {
+      "old": "func_02059d14",
+      "proposed": "UnitActor_QueueBattleTaskPause",
+      "whole_operation_evidence": "Appends kind0xa with u8 boolean; actual receiver pauses/resumes existing BattleContext+c90c Task for nonzero/zero. The stored task-specific script role remains opaque."
+    },
+    {
+      "old": "func_02059d5c",
+      "proposed": "UnitActor_SetPaletteDesaturationEnabled",
+      "whole_operation_evidence": "Sets palette mode to0/1 from any nonzero input then rebuilds. Actual mode1 reset receiver desaturates source into buffer; no other numeric modes renamed."
+    },
+    {
+      "old": "func_0205ba88",
+      "proposed": "UnitActor_PreparePaletteSource",
+      "whole_operation_evidence": "Prepares owned palette output buffer, returnsfalse if unavailable, otherwise tests actual source-palette bytecount; no source copy or balanced async cache guarantee."
+    },
+    {
+      "old": "func_0205bac4",
+      "proposed": "UnitActor_ApplyPaletteWhiteTint",
+      "whole_operation_evidence": "Mode1 first clears dirty bit and updates effects at31, then Palette_AddTint to0x7fff with actual caller strength0..31, finally updates palette override."
+    },
+    {
+      "old": "func_0205def4",
+      "proposed": "UnitActor_UpdatePaletteEffects",
+      "whole_operation_evidence": "Dispatches pulse branch, mode1 reset, modes2..5 exact tint wrappers or raw copy; per-mode third control meanings differ and early x->colorComponent suggestion remains withdrawn history."
+    },
+    {
+      "old": "func_0205e060",
+      "proposed": "UnitActor_QueueCurrentAnimation",
+      "whole_operation_evidence": "Enqueues battle Task pause, current animationID/direction preserving current looping/paused controls, then resume. Does not guarantee completion or allocation."
+    },
+    {
+      "old": "func_0205e1b4",
+      "proposed": "UnitActor_ApplyPaletteTint",
+      "whole_operation_evidence": "Uses actual existingpalette buffers and count, selects gray-level tint or additive tint/desaturation branch under raw unitproperties and mode1, then binds; no faction/category labels."
+    },
+    {
+      "old": "func_0205e280",
+      "proposed": "UnitActorManager_UpdateActorVisualStates",
+      "whole_operation_evidence": "Per-frame caller runs after queue processing and before SpriteAnim_UpdateAll; updates palette modulation, pending state animations, conditional tile-placement effects and reload requests, with unknown modes/policies raw."
+    },
+    {
+      "old": "func_0205e7b4",
+      "proposed": "UnitActor_RequestCachedAnimationLayerChange",
+      "whole_operation_evidence": "Resolves current raw-cache resource, finds either cached list, sets raw layer policybit, then actual3dde0 releases/updates selected layers and requests resource/animation; retains async0/1 result."
+    },
+    {
+      "old": "func_0205e880",
+      "proposed": "UnitActor_RequestCachedAnimationLayerChangeDefault",
+      "whole_operation_evidence": "Forwards seven original inputs to extended layer-change operation with final two policy operands literal0; no meaning assigned to omitted policies."
+    },
+    {
+      "old": "func_0205e8b4",
+      "proposed": "UnitActor_SetPalettePulseEnabled",
+      "whole_operation_evidence": "Sets bit0x80 for any nonzero input; disabling clears it and restores sourcebuffer or mode1 effect. Actual Palette_PulseTint/Color_PulseTint consumer still to verify before accepting visual effect label."
+    },
+    {
+      "old": "func_0205eb7c",
+      "proposed": "UnitActor_GetPaletteData",
+      "whole_operation_evidence": "Returns mode1 processed buffer and stored bytecount when present; otherwise actual GetSourcePalette fallback, preserving output-pointer writes and result bytes."
+    },
+    {
+      "old": "func_0205ec30",
+      "proposed": "UnitActorManager_SetPaletteUpdatesEnabled",
+      "whole_operation_evidence": "Walks actual manager actor list and calls established setter for each, forwarding original control unchanged."
+    },
+    {
+      "old": "func_0205ece8",
+      "proposed": "UnitActorManager_SetPaletteUpdatesWithRefresh",
+      "whole_operation_evidence": "Sets palette update control for all actors; nonzero also obtains source, conditionally replaces pointer, rebuilds buffer and rebinds regardless of missing fresh source."
+    },
+    {
+      "old": "func_0205ef58",
+      "proposed": "UnitActorManager_RebuildPaletteEffects",
+      "whole_operation_evidence": "For each existing manager actor refreshes effectmode from unitflags then rebuilds palette, with list traversal and unknown manager policies unchanged."
+    },
+    {
+      "old": "func_0205ef90",
+      "proposed": "UnitActor_RefreshPaletteEffectMode",
+      "whole_operation_evidence": "Clears dirty bit, selects first nonzero effectmode tablebyte1 among73 raw unitflags and otherwise0, then restores and binds existing sourcebuffer; no gameplay status labels."
+    }
+  ],
+  "pending_or_held_reasons": {
+    "func_02058200": "Hardcoded animation-ID classifier0..5/0x11 plus another classifier; consumer flags not yet semantically established. Hold rather than label category.",
+    "func_0205934c": "Old noncanonical hold: manager primary path calls bit26 setter while linked paths and ordinary actor select bit27. Rate math consumer pending; no uniform half/double claim.",
+    "func_02059428": "Old noncanonical hold: dispatches uniform bit26 control through ordinary or primary+five entries; actual SpriteAnim_Update math pending before precise rate name.",
+    "func_0205e128": "Writes inverted managerboolean and applies mode-dependent0/31 controls to all actor buffers. Input policy not yet fully established; no global effects enabled/disabled claim.",
+    "func_0205eb20": "Tests actorflag0x10; actual flag->animation0x40000 rendering behavior pending; no name from raw bit alone.",
+    "func_0205eb34": "Sets actorflag0x10, forwards same control to animation0x40000 setter and returns previous value; renderer consumer pending."
+  },
+  "components": {
+    "unit_extra_06_initial_targets.json": "2648089f347d0a12ce050ac4a79dbd583afcddc173a54f98701ae665f3c47b3a",
+    "unit_extra_06_prebody_metadata.json": "babb085d6c94b37164428e9bc28fa7d822d71aba4e2ead8484bf11b1e558057b",
+    "unit_extra_06_reuse_receipt.json": "e3a13910e330c21c501f11d5bb718466bd0ed505291b874903310c6b41198267",
+    "unit_extra_06_ROM_metadata.json": "2a8bb1c03b3aba458675801d72340fc021f3c915ec64aa69a51175d100003537",
+    "unit_extra_06_additive_support.json": "0de713997422c27516a7ebb200ac56d0b9976e7296ec324959b04bcad884e031",
+    "landing32_unit_briefs.json": "c49f705d48afcf06562fb7493fb6004421787ddd5261f8a825017edbd9055401",
+    "landing32_unit_support_briefs.json": "4f0bbb439329bf8474e601ac6d01db75e5cd8689006eb84cc6c87687c7656978",
+    "landing32_unit06_history_advisory.json": "4bc998526f3e84c4245bdd31c3e1c5ccdd8cb577750d6dae9d453728c126820b"
+  },
+  "no_hypothetical_AST_or_proposed_compile_yet": true,
+  "production_mutations": 0
+}
