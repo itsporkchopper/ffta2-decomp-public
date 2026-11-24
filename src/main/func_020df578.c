@@ -39,16 +39,16 @@ extern void UiObj_SetRect(O *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b2574(O *o, void *p);
 extern void UiObj_ShowTree(O *o);
 extern void func_020e0efc(s32 a, s32 b, s32 c);
-extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
+extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void func_020a2ae8(s32 n);
-extern void func_020ca704(void *p);
-extern void func_020ca730(void *p, void *r, s32 n);
+extern void HitRects_Init(void *p);
+extern void HitRects_Add(void *p, void *r, s32 n);
 extern void HitRects_Register(void *p);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *p, s32 a, s32 b, s32 c);
-extern s32 func_020e0cc0(s32 n);
+extern s32 UiTextPanel_GetTouchStateById(s32 n);
 extern void UiObj_RequestDestroy(O *o);
 extern void func_020b1834(void *p);
 extern void func_020df524(O *o);
@@ -89,7 +89,7 @@ s32 func_020df578(O *self, M *m)
         UiObj_ShowTree(self);
         func_020e0efc(0, 0, 0);
         func_020e0efc(2, 0, 0);
-        func_020e0ac0(0, 3, 0x23de, 0);
+        UiTextPanel_Show(0, 3, 0x23de, 0);
         break;
     case 3:
         func_020a2ae8(0x16);
@@ -100,8 +100,8 @@ s32 func_020df578(O *self, M *m)
         r.t = self->h1e;
         r.r = r.l + self->h20;
         r.b = r.t + self->h22;
-        func_020ca704(self->f90);
-        func_020ca730(self->f90, &r, 1);
+        HitRects_Init(self->f90);
+        HitRects_Add(self->f90, &r, 1);
         HitRects_Register(self->f90);
         self->f84 = 4;
         break;
@@ -109,13 +109,13 @@ s32 func_020df578(O *self, M *m)
         if (self->f84 != 4) break;
         old = self->f85;
         k = Pad_GetPressed();
-        t = func_020ca450();
+        t = Touch_GetFlags();
         if (t != 0) {
             if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
                 if (t & 4) {
                     if (HitRects_FindAt(self->f90, pr[1], pr[0], 1) >= 0) k = 0x10;
                 } else if (t & 2) {
-                    if (func_020e0cc0(3) == 3) k = 2;
+                    if (UiTextPanel_GetTouchStateById(3) == 3) k = 2;
                 }
             }
         }

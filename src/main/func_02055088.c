@@ -31,7 +31,7 @@ typedef struct {
     u8 b38;
 } Cfg;
 
-extern u8 func_02085414(u8 *s, s32 z);
+extern u8 Text_GetLineWidth(u8 *s, s32 z);
 extern u8 func_020855cc(u8 *s);
 
 void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
@@ -63,10 +63,10 @@ void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
         z = i;
         goto c1;
     b1:
-        w = func_02085414(l->s[i], z);
+        w = Text_GetLineWidth(l->s[i], z);
         if (l->t[i] != 0 && c->f2c == 2) {
             if (l->b50c0 == 1) w += func_020855cc(l->t[i]);
-            else w += func_02085414(l->t[i], 0);
+            else w += Text_GetLineWidth(l->t[i], 0);
             w += c->b30 + c->b31;
         }
         if ((s32)w > (s32)maxw) maxw = w;
@@ -80,7 +80,7 @@ void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
         b2:
             if (l->t[i] != 0) {
                 if (l->b50c0 == 1) w = func_020855cc(l->t[i]);
-                else w = func_02085414(l->t[i], 0);
+                else w = Text_GetLineWidth(l->t[i], 0);
                 w += c->b30 + c->b31;
                 t = w;
                 if (z < t) z = t;
@@ -93,13 +93,13 @@ void func_02055088(Obj *o0, Cfg *c0, Lst *l0, s32 minw0)
         if (o->b68d < l->n) {
             o->w14 = maxw + 0x22 + extra;
             if (o->f67c == 2) {
-                t = func_02085414(c->f34, 0);
+                t = Text_GetLineWidth(c->f34, 0);
                 if ((s32)(t + 0x21) > o->w14) o->w14 = t + 0x21;
             }
         } else {
             o->w14 = maxw + 0x18 + extra;
             if (o->f67c == 2) {
-                t = func_02085414(c->f34, 0);
+                t = Text_GetLineWidth(c->f34, 0);
                 if ((s32)(t + 0x17) > o->w14) o->w14 = t + 0x17;
             }
         }

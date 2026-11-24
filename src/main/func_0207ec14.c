@@ -49,7 +49,7 @@ extern s32 func_02048b88(u32 a);
 extern s32 func_02048b50(u32 a);
 extern s32 func_02048a3c(u32 a);
 extern void func_02024750(u32 a, u32 b, u32 c, u8 *d, u32 e, u32 f);
-extern void func_0206e6ac(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
 extern s32 func_020da5b8(S *s, u32 m);
 
@@ -158,7 +158,7 @@ s32 func_0207ec14(S *self, u32 msg)
         default:
             w = y->f0;
             if (z->a28.f28_1 && z->h20 != 0) fl = 0x40; else fl = 0;
-            func_0206e6ac(w->f38, h, w->b34, (u8)fl, 0);
+            UnitActor_QueueAnimationByUnit(w->f38, h, w->b34, (u8)fl, 0);
             goto wt;
             body:
             p->f0->fc(1);

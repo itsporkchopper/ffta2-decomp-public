@@ -14,7 +14,7 @@ extern u32 func_ov007_021361d8(u32 a);
 extern u8 *func_020cb288(u32 a);
 extern O *UiElement_FindById(void *a, u32 b);
 extern void func_020b020c(O *o, u32 a, u32 b);
-extern void func_020afb64(O *o, u8 a);
+extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
 extern void func_020afc78(O *o, u32 a, u32 b);
 extern u32 func_020f4f08(u32 a);
 extern u32 func_020f4f30(u32 a);
@@ -22,7 +22,7 @@ extern u32 func_020f5054(u32 a);
 extern u32 func_020f4f40(u32 a, u32 b);
 extern u32 SaveData_GetFlag(u32 a);
 extern void func_020b0c0c(O *o, u32 a, u32 b, u32 c, u32 d);
-extern void func_020b0b90(O *o, u32 a);
+extern void UiImage_SetTextureRectIndex(O *o, u32 a);
 extern u8 data_ov007_02142780[];
 extern u8 data_ov007_02142970[];
 extern u32 data_ov007_02142974;
@@ -50,7 +50,7 @@ void func_ov007_02138dfc(u8 *a, s32 b)
             func_020b020c(o, (u16)(*(u16 *)(a + 0x86) + 0x1770), 0);
         }
         t = G(0x30);
-        func_020afb64(t, b);
+        UiElement_SetVisibleWithChildren(t, b);
         if (b != 0) {
             func_020afc78(t, 0, r5[2]);
         }
@@ -74,16 +74,16 @@ c1:
                     i = 0;
                     goto c2;
 b2:
-                    func_020b0b90(G(data_ov007_02142780[i]), 0x23);
+                    UiImage_SetTextureRectIndex(G(data_ov007_02142780[i]), 0x23);
                     i++;
 c2:
                     if (i < 3) goto b2;
                 }
-                func_020afb64(G(0x40), 0);
+                UiElement_SetVisibleWithChildren(G(0x40), 0);
             } else {
                 r4 = (u8)func_020f5054(*(u16 *)(a + 0x86));
                 func_020afc78(G(0x4d), 0, r4);
-                func_020afb64(G(0x38), 0);
+                UiElement_SetVisibleWithChildren(G(0x38), 0);
             }
         }
         r5 = 0;
@@ -99,7 +99,7 @@ c2:
         case 8:
         case 9:
             t = G(0x33);
-            func_020afb64(t, b);
+            UiElement_SetVisibleWithChildren(t, b);
             if (b != 0) {
                 func_020afc78(t, (u32)r5, func_020f4f40(*(u16 *)(a + 0x86), *(u32 *)(data_ov007_02142970 + 4)));
             }
@@ -119,7 +119,7 @@ c2:
         if (b != 0) {
             func_020b020c(o, (u16)(*(u16 *)(a + 0x86) + 0x1f40), 0);
         }
-        func_020afb64(G(0x40), 0);
+        UiElement_SetVisibleWithChildren(G(0x40), 0);
         return;
     case 2:
         o = G(0x2f);
@@ -127,7 +127,7 @@ c2:
         if (b != 0) {
             func_020b020c(o, (u16)(*(u16 *)(a + 0x86) + 0x2710), 0);
         }
-        func_020afb64(G(0x40), 0);
+        UiElement_SetVisibleWithChildren(G(0x40), 0);
         return;
     default:
         return;

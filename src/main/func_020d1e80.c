@@ -39,7 +39,7 @@ extern s32 Battle_GetContext(void);
 extern C *func_020d0fe0(S *, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_ov000_01fff668(void *, u32);
-extern void func_ov000_01fff130(void *, void *, u32);
+extern void Curve_EvaluateVector(void *, void *, u32);
 extern s32 func_02029d7c(s32);
 extern s32 func_02029dd8(s32);
 extern s32 Unit_GetByBattleSlot(s32);
@@ -115,11 +115,11 @@ void func_020d1e80(S *s)
             s->b21b = 0x1f;
         }
     }
-    func_ov000_01fff130(&t1, (u8 *)o + 0x50, s->f28);
+    Curve_EvaluateVector(&t1, (u8 *)o + 0x50, s->f28);
     qp = &s->q1f8;
     *qp = t1;
     s->q1f8.c = (u16)s->q1f8.c;
-    func_ov000_01fff130(&t2, (u8 *)o + 0x84, s->f28);
+    Curve_EvaluateVector(&t2, (u8 *)o + 0x84, s->f28);
     qp = &s->q208;
     *qp = t2;
 

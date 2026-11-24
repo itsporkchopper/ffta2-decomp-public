@@ -13,7 +13,7 @@ extern void func_020477b8(u32 a);
 extern void func_020479fc(u32 a, s32 b);
 extern void func_0206d6bc(void);
 extern s32 func_020c37a8(s32 a);
-extern void func_0206d8f4(s32 a);
+extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern void func_020c2aac(s32 a, M *m, u32 f);
 extern s32 func_020c2fc0(void);
 extern void func_020c2e84(void);
@@ -36,7 +36,7 @@ u32 func_0206fdb8(u8 *a, s32 b, u32 c, L *d, E *e)
     func_020479fc(b, 0);
     func_0206d6bc();
     if (func_020c37a8(b) != 0) {
-        func_0206d8f4(0);
+        Battle_SetUnitSelectionEnabled(0);
         if (*(u32 *)(a + 0xc92c) == 0) {
             u32 f = 0;
             if (c & 1) f |= 1;
@@ -70,7 +70,7 @@ u32 func_0206fdb8(u8 *a, s32 b, u32 c, L *d, E *e)
         return q->f10;
         }
     } else {
-        func_0206d8f4((c & 8) != 0);
+        Battle_SetUnitSelectionEnabled((c & 8) != 0);
         *(u32 *)(Battle_GetContext() + 0xc930) &= ~1;
         func_020c0064(e);
         switch (func_0206fd30(e, d, *(M **)(a + 0xc90c)) - 0x10000001) {
@@ -81,7 +81,7 @@ u32 func_0206fdb8(u8 *a, s32 b, u32 c, L *d, E *e)
             func_020479fc(0, 0);
             return 0x10000000;
         case 1:
-            func_0206d8f4(1);
+            Battle_SetUnitSelectionEnabled(1);
             *(u32 *)(a + 0xc930) |= 0x10;
         case 0:
             return 0x20000000;

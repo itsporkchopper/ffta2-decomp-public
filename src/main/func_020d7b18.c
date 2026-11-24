@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211dc18[];
-extern void func_0206e018(void *, u8 *, u8 *);
+extern void Unit_GetTilePosition(void *, u8 *, u8 *);
 extern s32 func_02045f50(void *, void *, u16, u16, s32, u8, u8, s32, s32);
 extern void *Mem_AllocHeap5(u32);
 extern void Mem_Free(void *);
@@ -17,7 +17,7 @@ s32 func_020d7b18(S *s)
     func_01ff9218(s, data_0211dc18, &a, &b, &c);
     if (a < 0) {
         Q *q;
-        func_0206e018(w->f8->f38, &u1, &u0);
+        Unit_GetTilePosition(w->f8->f38, &u1, &u0);
         q = w->f8;
         s->f208 = func_02045f50(0, q->f38, q->f2e, q->f1c, 1, u1, u0, q->f10, q->f11);
     } else {
@@ -25,7 +25,7 @@ s32 func_020d7b18(S *s)
         s32 n;
         u8 *buf;
         s->f208 = 1;
-        func_0206e018(w->f8->f38, &v1, &v0);
+        Unit_GetTilePosition(w->f8->f38, &v1, &v0);
         q = w->f8;
         n = func_02045f50(0, q->f38, q->f2e, q->f1c, 1, v1, v0, q->f10, q->f11);
         if (n == 0) {

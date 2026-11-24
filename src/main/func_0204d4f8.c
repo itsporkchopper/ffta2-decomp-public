@@ -6,7 +6,7 @@ extern s32 Text_IsControlCode(s32 c);
 extern s32 Text_ControlCodeEquals(s32 c, s32 k);
 extern u8 *func_0204a9a0(u8 *p);
 extern u8 *func_020fa2ac(u8 *p, s32 v);
-extern u32 func_0204ab30(void);
+extern u32 Text_GetLineLength(void);
 extern s32 func_020845c8(void);
 extern void func_020845e8(s32 c, u8 *dst, s32 n, s32 h);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -40,7 +40,7 @@ body:
     if (Text_IsControlCode(c) != 0) {
         if (Text_ControlCodeEquals(c, 10) != 0) {
             t = func_020fa2ac(func_0204a9a0(p + i), 0);
-            cnt = func_0204ab30();
+            cnt = Text_GetLineLength();
             h = func_020845c8();
             j = 0;
             goto jc;

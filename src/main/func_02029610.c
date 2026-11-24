@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x1e5]; u8 b0 : 1; u8 b1 : 1; } M;
 
 extern s32 func_020286b0(void *self);
 extern s32 func_02029ee4(void *a, void *b, void *c, void *d);
-extern s32 func_ov000_01ffeff4(void *p, s32 a);
+extern s32 Curve_EvaluateChannel(void *p, s32 a);
 extern void func_ov000_01ffe980(void *a, void *b);
 extern void func_ov000_01ffe444(void *a, s32 b);
 extern void Vec3_AddTo(void *a, void *b);
@@ -39,7 +39,7 @@ s32 func_02029610(S *self, s32 msg)
     if (tot == 0) return 1;
     x6 = FX_Div(n6, tot);
     x7 = 0x1000 - FX_Div(n7, tot);
-    t = func_ov000_01ffeff4(p + 0x234, self->f0);
+    t = Curve_EvaluateChannel(p + 0x234, self->f0);
     if (t <= x6) {
         if (x6 * 2 == 0) {
             d = a;

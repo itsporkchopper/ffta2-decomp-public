@@ -31,7 +31,7 @@ extern void GX_SetBankForSubOBJ(u32);
 extern void GX_SetBankForLCDC(u32);
 extern void GX_SetGraphicsMode(u32, u32, u32);
 extern void GXS_SetGraphicsMode(u32);
-extern u32 func_0201f568(void);
+extern u32 Scene_GetSubmode(void);
 extern void func_020a1b3c(u32);
 
 void func_020210b4(u32 a)
@@ -87,7 +87,7 @@ void func_020210b4(u32 a)
             func_020a1b3c(4);
             break;
         }
-        switch (func_0201f568()) {
+        switch (Scene_GetSubmode()) {
         case 0:
         case 8:
             func_020a1b3c(0);

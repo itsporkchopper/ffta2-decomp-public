@@ -1,14 +1,14 @@
 #include "types.h"
 typedef struct { u32 w[4]; } V16;
-extern void func_ov000_01fff130(void *out, void *in, s32 s);
+extern void Curve_EvaluateVector(void *out, void *in, s32 s);
 extern s32 func_ov000_01ffed38(void *in, s32 s);
 extern s32 func_ov000_01fff668(void *in, s32 s);
 extern void Vec3_AddTo(void *a, void *b);
 extern void func_ov000_01ffe9b4(void *a, void *b);
 extern void func_ov000_01ffeb28(void *a, void *b, void *c);
-extern void func_ov000_01ffe028(void *a, void *b, s32 c);
-extern void func_ov000_01ffd224(void *a);
-extern void func_ov000_01ffd29c(void *a, void *b);
+extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
+extern void Mtx_SetCurrent(void *a);
+extern void Mtx_TransformPoint(void *a, void *b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
 extern void func_0202fc14(s32 a, void *o);
@@ -33,7 +33,7 @@ void func_020337e8(u8 *o)
     if (*(u8 *)(q + 0x4e) == 0) {
         *(V16 *)(o + 0x238) = *(V16 *)(o + 0x40);
     } else {
-        func_ov000_01fff130(&t28, q + 0x13c, *(s32 *)(o + 0x28));
+        Curve_EvaluateVector(&t28, q + 0x13c, *(s32 *)(o + 0x28));
         *(V16 *)(o + 0x238) = t28;
         Vec3_AddTo(o + 0x238, o + 0x40);
     }
@@ -54,7 +54,7 @@ void func_020337e8(u8 *o)
     }
     *(s32 *)(o + 0x1d4) = *(s32 *)(o + 0x248);
     if ((((u32)*(u16 *)(q + 0x12c) << 26) >> 31) == 0) {
-        func_ov000_01fff130(&t18, q + 0x94, *(s32 *)(o + 0x28));
+        Curve_EvaluateVector(&t18, q + 0x94, *(s32 *)(o + 0x28));
         *(V16 *)(o + 0xf0) = t18;
         if (((Q *)q)->f49_b) {
             Vec3_AddTo(o + 0xf0, o + 0xc0);
@@ -63,15 +63,15 @@ void func_020337e8(u8 *o)
     if (o[0x25d] == 1) {
         s32 v = *(s32 *)(o + 0xf8); *(s32 *)(o + 0xf8) = -v; *(s32 *)(o + 0xf8) += 0xff; *(s32 *)(o + 0xf8) += 0x7f00;
     }
-    func_ov000_01fff130(&t8, q + 0xc8, *(s32 *)(o + 0x28));
+    Curve_EvaluateVector(&t8, q + 0xc8, *(s32 *)(o + 0x28));
     *(V16 *)(o + 0x100) = t8;
     if (((Q *)q)->f49_c) {
         func_ov000_01ffe9b4(o + 0x100, o + 0xe0);
     }
-    func_ov000_01ffe028(o + 0xf0, o + 0x1f8, q[0x48]);
+    Mtx_BuildFromRotation(o + 0xf0, o + 0x1f8, q[0x48]);
     if (*(u8 **)(o + 8)) {
-        func_ov000_01ffd224(*(u8 **)(o + 8));
-        func_ov000_01ffd29c(o + 0x238, o + 0x238);
+        Mtx_SetCurrent(*(u8 **)(o + 8));
+        Mtx_TransformPoint(o + 0x238, o + 0x238);
         MTX_Concat44(o + 0x1f8, *(u8 **)(o + 8) + 0x40, o + 0x1f8);
     }
     MTX_ScaleApply44(o + 0x1f8, o + 0x1f8, *(s32 *)(o + 0x100), *(s32 *)(o + 0x104), *(s32 *)(o + 0x108));

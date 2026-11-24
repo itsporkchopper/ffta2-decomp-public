@@ -10,8 +10,8 @@ typedef struct {
 } S;
 extern const char data_0211bfbc[], data_0211bfd0[], data_0211bfe4[], data_0211bfec[];
 extern s32 func_02042268(void);
-extern void func_02042534(u32, s32, s32);
-extern void func_02042460(u32, s32);
+extern void SndPlayer_FadeVolume(u32, s32, s32);
+extern void SndPlayer_Start(u32, s32);
 extern s32 strstr(char *, const char *);
 extern void func_020a2ba0(s32);
 extern void func_020a2b0c(s32);
@@ -23,8 +23,8 @@ extern u32 func_020f9bdc(void);
 void func_0203869c(void *a, S *s)
 {
     if (s->f2c != 0 && func_02042268() != 0) {
-        func_02042534(s->f2c, 0, 100 - s->vol);
-        func_02042460(s->f2c, s->f2a - 1);
+        SndPlayer_FadeVolume(s->f2c, 0, 100 - s->vol);
+        SndPlayer_Start(s->f2c, s->f2a - 1);
         return;
     }
     if (strstr(s->name, data_0211bfbc) != 0) {
@@ -40,11 +40,11 @@ void func_0203869c(void *a, S *s)
     if (strstr(s->name, data_0211bfe4) != 0) {
         u32 r = func_0209179c(1);
         if (r == 0) return;
-        func_02042460(r, s->f2a - 1);
+        SndPlayer_Start(r, s->f2a - 1);
         return;
     }
     if (strstr(s->name, data_0211bfec) == 0) return;
     if (func_020f9bdc() == 0) return;
     func_020a2ba0(100 - s->vol);
-    func_02042460(func_020f9bdc(), s->f2a - 1);
+    SndPlayer_Start(func_020f9bdc(), s->f2a - 1);
 }

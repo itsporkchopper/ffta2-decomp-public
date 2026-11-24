@@ -12,7 +12,7 @@ extern void func_020afc78(B *b, u32 a, u32 v);
 extern u32 func_020f4f08(u32 id);
 extern u32 func_020f4f30(u32 id);
 extern u32 func_020f4f40(u32 id, u32 a);
-extern void func_020b0b90(B *b, u32 v);
+extern void UiImage_SetTextureRectIndex(B *b, u32 v);
 extern u32 func_ov007_021364c0(u32 id);
 extern u32 func_020f5268(u32 id);
 extern u8 data_ov007_0214276c[];
@@ -49,7 +49,7 @@ u32 func_ov007_0213721c(u8 *p, void *l, u32 unused, u32 idx)
         goto cond;
 body:
         b = UiElement_FindById(l, data_ov007_0214276c[i]);
-        func_020b0b90(b, 0x23);
+        UiImage_SetTextureRectIndex(b, 0x23);
         i++;
 cond:
         if ((u32)i < 3) goto body;
@@ -71,9 +71,9 @@ cond:
         if (func_ov007_021364c0(id) != 0) {
             b = UiElement_FindById(l, 0x13);
             b->f = 1;
-            func_020b0b90(b, 8);
+            UiImage_SetTextureRectIndex(b, 8);
             if (func_020f5268(id) != 0) {
-                func_020b0b90(b, 7);
+                UiImage_SetTextureRectIndex(b, 7);
             }
         }
         break;

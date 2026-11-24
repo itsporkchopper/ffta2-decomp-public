@@ -21,7 +21,7 @@ extern void func_02089840(u8 *a, u32 b);
 extern s32 func_0210d770(T *t, s32 i, u8 *a, u32 *p);
 extern s32 func_020898bc(T *t, s32 i, u8 *a, u32 *p);
 extern s32 func_0210d828(T *t, R *r, s32 i, u32 *p);
-extern void func_0201e80c(T *t, u32 *h, u32 f);
+extern void Obj_CloseAndDestroy(T *t, u32 *h, u32 f);
 extern void func_0210ceb4(s32);
 
 #pragma opt_lifetimes off
@@ -67,26 +67,26 @@ s32 func_020898e8(T *t, u32 *p)
     func_0210d6f4(r8 + 0x1b8, SaveData_GetMainBlock());
     func_02089840(r8 + 0x35c0, func_0208333c());
     if (func_0210d770(t, r4, r8 + 0x1b8, p) == 1) {
-        func_0201e80c(t, &h, 0);
+        Obj_CloseAndDestroy(t, &h, 0);
         return 1;
     }
     if (func_020898bc(t, r5, r8 + 0x35c0, p) == 1) {
-        func_0201e80c(t, &h, 0);
+        Obj_CloseAndDestroy(t, &h, 0);
         return 1;
     }
     if (func_0210d828(t, r7, (r5 + 1) & 1, p) == 1) {
-        func_0201e80c(t, &h, 0);
+        Obj_CloseAndDestroy(t, &h, 0);
         return 1;
     }
     if (r6 != 0) {
         r4 = 0;
         r7->f4 = r4;
         if (func_0210d828(t, r7, r5, p) == 1) {
-            func_0201e80c(t, &h, r4);
+            Obj_CloseAndDestroy(t, &h, r4);
             return 1;
         }
     }
-    func_0201e80c(t, &h, 0);
+    Obj_CloseAndDestroy(t, &h, 0);
     func_0210ceb4(0);
     return 0;
 }

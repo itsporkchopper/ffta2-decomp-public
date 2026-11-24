@@ -80,7 +80,7 @@ extern Blk data_027e117c;
 extern u32 data_027e1174[];
 extern u32 func_ov000_01ffcf68(void);
 extern void func_02000d70(u32, void *);
-extern void func_0208fac0(s16 *, s16 *);
+extern void Map_GetViewPosition(s16 *, s16 *);
 extern u32 func_020f97d8(void);
 extern double _dflt(s32);
 extern void G3_MultMtx44(void *);
@@ -108,7 +108,7 @@ void func_ov000_01ffc3f8(Src *p, u32 a1, s32 *pos, u16 *a2, u16 a3, s32 *a4, u32
            | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
     r4->fc = p->f30 >> (4 - (p->f2c == 2));
     func_02000d70(a1, (u8 *)r4 + 0x14);
-    func_0208fac0(&x, &y);
+    Map_GetViewPosition(&x, &y);
     pos[0] = (s32)((u32)pos[0] - (u32)(((x + 0x80) * 0x1000) / 100));
     pos[1] = (s32)((u32)pos[1] + (u32)(((y + 0x60) * 0x1000) / 100));
     r4->f44 = pos[0];

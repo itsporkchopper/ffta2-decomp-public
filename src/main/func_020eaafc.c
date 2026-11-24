@@ -22,8 +22,8 @@ extern u16 data_02131904[];
 extern u8 data_02131aa0[];
 
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern void func_02101bc0(void *p, s32 a, s32 b);
-extern s32 func_02101c54(void *p);
+extern void MenuGraphics_BeginResourceLoad(void *p, s32 a, s32 b);
+extern s32 MenuGraphics_FinishResourceLoad(void *p);
 extern s32 func_02101f58(void *p);
 extern s32 func_021022bc(void *p);
 extern s32 func_021026a4(void *p);
@@ -62,20 +62,20 @@ void func_020eaafc(O *o)
     data_021319bc[7] = m1;
     data_021319bc[8] = 5;
 
-    func_02101bc0(data_02131a7c, 0xb, 2);
-    func_02101bc0(data_02131a58, 0xc, 0);
-    func_02101bc0(&data_02131a30, 0xd, 2);
-    func_02101bc0(data_02131a08, 0xe, 2);
-    func_02101bc0(data_021319e4, 0xf, 2);
-    func_02101bc0(data_021319bc, 0x10, 0);
+    MenuGraphics_BeginResourceLoad(data_02131a7c, 0xb, 2);
+    MenuGraphics_BeginResourceLoad(data_02131a58, 0xc, 0);
+    MenuGraphics_BeginResourceLoad(&data_02131a30, 0xd, 2);
+    MenuGraphics_BeginResourceLoad(data_02131a08, 0xe, 2);
+    MenuGraphics_BeginResourceLoad(data_021319e4, 0xf, 2);
+    MenuGraphics_BeginResourceLoad(data_021319bc, 0x10, 0);
 
     for (;;) {
         o->f0c(1);
-        if (func_02101c54(data_02131a7c) == 0) continue;
+        if (MenuGraphics_FinishResourceLoad(data_02131a7c) == 0) continue;
         if (func_02101f58(data_02131a58) == 0) continue;
         if (func_021022bc(&data_02131a30) == 0) continue;
         if (func_021022bc(data_02131a08) == 0) continue;
-        if (func_02101c54(data_021319e4) == 0) continue;
+        if (MenuGraphics_FinishResourceLoad(data_021319e4) == 0) continue;
         if (func_021026a4(data_021319bc) == 0) continue;
         break;
     }

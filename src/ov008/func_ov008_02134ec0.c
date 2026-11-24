@@ -13,7 +13,7 @@ extern u32 func_02091bfc(void);
 extern void func_02094160(u32 a);
 extern u32 func_020a48b0(void);
 extern void func_02099e50(u32 a, u32 b);
-extern u32 func_020a3ef4(void);
+extern u32 UiResource_AreLoadsComplete(void);
 
 void func_ov008_02134ec0(CB *p)
 {
@@ -39,7 +39,7 @@ w1:
     func_02094160(0x1a);
     func_02099e50(func_020a48b0(), 1);
     for (;;) {
-        if (func_020a3ef4() != 0) {
+        if (UiResource_AreLoadsComplete() != 0) {
             return;
         }
         p->cb(1);

@@ -9,11 +9,11 @@ extern u32 func_02085774(u16 a);
 extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02054da8(A *a, void *b);
-extern void func_0205370c(u32 h);
+extern void Obj_RequestOpenById(u32 h);
 extern u32 Obj_GetStateById(u32 h);
 extern void func_0203b700(s32 a);
 extern u32 func_02053a58(u32 h);
-extern void func_0205361c(u32 *h);
+extern void Obj_DestroyById(u32 *h);
 u32 func_020499a4(u32 a, s32 b, s32 c, O *o)
 {
     u8 B[0x10];
@@ -38,7 +38,7 @@ u32 func_020499a4(u32 a, s32 b, s32 c, O *o)
     x.b0 = (b >= 0);
     if (c != 0) x.f18 = 0;
     h = func_02054da8(&x, B);
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     do { o->f(1); } while (Obj_GetStateById(h) != 3);
     r = 1;
     func_0203b700(b);
@@ -48,7 +48,7 @@ u32 func_020499a4(u32 a, s32 b, s32 c, O *o)
         switch (Obj_GetStateById(h)) {
         case 7: r = func_02053a58(h); break;
         case 9: r = 0xfe; break;
-        case 5: func_0205361c(&h); break;
+        case 5: Obj_DestroyById(&h); break;
         case 6: run = 0; break;
         default: break;
         }

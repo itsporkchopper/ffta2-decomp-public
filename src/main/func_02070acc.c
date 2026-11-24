@@ -6,7 +6,7 @@
 
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern u32 func_0205ea6c(u32 a, u32 b);
+extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02047104(u32 a);
 extern s32 func_02045c74(u32 a, u32 b, u32 c);
 extern u32 func_020967dc(u32 a);
@@ -136,7 +136,7 @@ s32 func_02070acc(u8 *a, B *b)
         v4c = (u8)Unit_GetBattleSlotProperty(b->o2, 0x2e);
         v48 = (u8)Unit_GetBattleSlotProperty(b->o2, 0x2f);
     }
-    v38 = func_0205ea6c(b->o1, 0);
+    v38 = Unit_GetNthWeapon(b->o1, 0);
     h = n = 0;
     if (b->fl.f2 == 0) {
         *(u16 *)(b->g + 0xc400 + 0xae) = n;

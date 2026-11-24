@@ -53,7 +53,7 @@ extern T data_0211af78[];
 extern u32 Unit_GetProperty(s32 h, s32 i);
 extern P *UiElement_FindById(void *p, s32 v);
 extern void UiImage_SetPaletteIndex(P *p, s32 v);
-extern void func_020b0b90(P *p, s32 v);
+extern void UiImage_SetTextureRectIndex(P *p, s32 v);
 extern void func_020b0458(P *p, u8 v);
 extern void func_020b0c0c(P *p, s32 a, s32 b, s32 c, s32 d);
 extern u32 BattleSlot_GetProperty(u32 h, s32 v);
@@ -133,7 +133,7 @@ b3:
     r5 = (u32)UiElement_FindById(o->f24, t->h12[i]);
     UiImage_SetPaletteIndex((P *)r5, v);
     if (n > 0x3e7) {
-        func_020b0b90((P *)r5, 10);
+        UiImage_SetTextureRectIndex((P *)r5, 10);
         ((P *)r5)->f8_22 = 1;
     }
     i++;
@@ -151,7 +151,7 @@ b4:
     r5 = (u32)UiElement_FindById(o->f24, t->h1a[i]);
     UiImage_SetPaletteIndex((P *)r5, v);
     if (n > 0x3e7) {
-        func_020b0b90((P *)r5, 0x16);
+        UiImage_SetTextureRectIndex((P *)r5, 0x16);
         ((P *)r5)->f8_22 = 1;
     }
     i++;
@@ -195,9 +195,9 @@ c6:
     p = UiElement_FindById(o->f24, t->h2e);
     r5 = 1;
     if (o->a1 != 0) {
-        func_020b0b90(p, 0x1d);
+        UiImage_SetTextureRectIndex(p, 0x1d);
     } else if (o->a2 != 0) {
-        func_020b0b90(p, 0x1c);
+        UiImage_SetTextureRectIndex(p, 0x1c);
     } else {
         r5 = 0;
     }

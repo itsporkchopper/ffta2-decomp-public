@@ -48,7 +48,7 @@ extern u8 data_ov006_02136160[], data_ov006_02136168[], data_ov006_02136174[];
 extern u8 data_ov006_0213617c[], data_ov006_0213619c[], data_ov006_021361b4[];
 extern u8 data_ov006_021361d0[], data_ov006_021361e4[];
 
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -66,9 +66,9 @@ extern void func_020a082c(void);
 extern void func_020a0820(void);
 extern void func_0208f96c(void);
 extern void func_ov006_02133be8(s32);
-extern void func_02101bc0(void *, s32, s32);
+extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern s32 func_021026a4(void *);
-extern s32 func_02101c54(void *);
+extern s32 MenuGraphics_FinishResourceLoad(void *);
 extern void func_0210285c(void *);
 extern void func_02101d1c(void *);
 extern s32 func_02102900(void *);
@@ -77,10 +77,10 @@ extern void func_ov006_02134cd0(CB *);
 extern void func_020f655c(void);
 extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
 extern s32 func_020a4850(void *, s32);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern H *FileEntry_OpenAndRead(void *, s32);
 extern s32 FileEntry_GetSize(H *);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void FileEntry_Close(H *);
 extern s32 func_020cb688(s32);
 extern s32 func_020a3828(s32, s32, s32);
@@ -102,7 +102,7 @@ extern void func_0201ddf8(CB *, void *);
 extern void func_ov006_02135ce8(void);
 extern void func_020e0f28(void);
 extern void func_020e0efc(s32, s32, s32);
-extern void func_020e0ac0(s32, s32, s32, s32);
+extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void func_ov006_0213399c(s32);
 extern u8 *func_ov006_02132fc0(void);
 extern s32 func_020d0f00(s32, void *, void *);
@@ -121,7 +121,7 @@ void func_ov006_02134eac(CB *a)
     u8 *spr;
 
 w0:
-    if (func_02020014() == 0) { a->f(1); goto w0; }
+    if (FileEntry_AreAllDone() == 0) { a->f(1); goto w0; }
     func_02020070(0x40000);
     data_ov006_02136200 = Mem_AllocFromHeap(6, 0x5d8, 3, 1);
     MI_CpuFill8(data_ov006_02136200, 0, 0x5d8);
@@ -158,18 +158,18 @@ w0:
             MI_CpuFill8(g->f530, 0, 0x28);
             *(s32 *)(g->f530 + 0x1c) = -1;
             *(s32 *)(g->f530 + 0x20) = 5;
-            func_02101bc0(data_ov006_02136200->f530, 0x52, 2);
+            MenuGraphics_BeginResourceLoad(data_ov006_02136200->f530, 0x52, 2);
         }
         {
             u8 *g = (u8 *)data_ov006_02136200 + 0x158;
             MI_CpuFill8(g + 0x400, 0, 0x24);
             *(s32 *)(g + 0x418) = -1;
             *(s32 *)(g + 0x41c) = 5;
-            func_02101bc0((u8 *)data_ov006_02136200 + 0x558, 0x51, 2);
+            MenuGraphics_BeginResourceLoad((u8 *)data_ov006_02136200 + 0x558, 0x51, 2);
         }
     w1:
         if (func_021026a4(data_ov006_02136200->f530) == 0
-            || func_02101c54((u8 *)data_ov006_02136200 + 0x558) == 0) {
+            || MenuGraphics_FinishResourceLoad((u8 *)data_ov006_02136200 + 0x558) == 0) {
             a->f(1);
             goto w1;
         }
@@ -197,7 +197,7 @@ w0:
     data_ov006_02136200->f1c = func_020a4850(data_ov006_02136168, 1);
     data_0212f280 = func_020a4850(data_ov006_02136174, 2);
 w3:
-    if (func_020a3ef4() == 0) { a->f(1); goto w3; }
+    if (UiResource_AreLoadsComplete() == 0) { a->f(1); goto w3; }
     h0 = FileEntry_OpenAndRead(data_ov006_0213617c, 6);
     data_ov006_02136200->f108 = h0->f10;
     h1 = FileEntry_OpenAndRead(data_ov006_0213619c, 6);
@@ -213,7 +213,7 @@ w3:
     data_ov006_02136200->f48 = h4->f10;
     data_ov006_02136200->f4c = FileEntry_GetSize(h4);
 w4:
-    if (func_02020014() == 0 || func_020cae38() == 0) { a->f(1); goto w4; }
+    if (FileEntry_AreAllDone() == 0 || SystemData_PollLoads() == 0) { a->f(1); goto w4; }
     FileEntry_Close(h0);
     FileEntry_Close(h1);
     FileEntry_Close(h2);
@@ -267,7 +267,7 @@ w5:
     y = *(s16 *)(e + 0x56) + *(s16 *)(e + 0x5a) / 2;
     func_020e0f28();
     func_020e0efc(2, 0, 0x70);
-    func_020e0ac0(0, 0x80, 0x23de, 0);
+    UiTextPanel_Show(0, 0x80, 0x23de, 0);
     func_ov006_0213399c(0);
     spr = func_ov006_02132fc0();
     data_ov006_02136200->f2c = spr;
@@ -277,7 +277,7 @@ w5:
     *(s32 *)(spr + 4) = func_020d0f00(4, spr + 8, spr + 0x48);
     func_020d0f0c(*(s32 *)(spr + 4), 1);
 w6:
-    if (func_02020014() == 0) { a->f(1); goto w6; }
+    if (FileEntry_AreAllDone() == 0) { a->f(1); goto w6; }
     func_02020070(0x800);
     func_020e8964(a, 0);
 }

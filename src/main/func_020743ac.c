@@ -6,8 +6,8 @@ extern u32 func_0205d570(u8 *a, u8 b, u8 c);
 extern void func_02090640(void);
 extern void func_020727a0(u32 a, u32 b, u32 c);
 extern void func_020a06e4(u8 a, u8 b);
-extern void func_0206d8f4(u32 a);
-extern void func_0206dfac(u32 a, s16 *b);
+extern void Battle_SetUnitSelectionEnabled(u32 a);
+extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
 extern s32 func_0206dd80(void);
 extern void func_020479fc(u32 a, u32 b);
@@ -52,8 +52,8 @@ u32 func_020743ac(u32 *a, u8 *b, u32 c, u32 z, u32 *d, S *src, u8 m, u8 n)
         func_02090640();
         func_020727a0(c, (u16)*d, 4);
         func_020a06e4(m, n);
-        func_0206d8f4(0);
-        func_0206dfac(r6, pos);
+        Battle_SetUnitSelectionEnabled(0);
+        UnitActor_GetRenderPositionByUnit(r6, pos);
         func_0206ddd4(pos[0] - 0x80, pos[1] - 0x78, 0x10);
         goto cond;
 body:
@@ -70,7 +70,7 @@ cond:
             func_0206fd30(&s, &buf, *(u32 *)(b + 0xc000 + 0x90c));
             if (!nz(buf.a)) {
                 func_020727a0(c, (u16)*d, tk);
-                func_0206d8f4(1);
+                Battle_SetUnitSelectionEnabled(1);
                 return 0;
             }
         } else {

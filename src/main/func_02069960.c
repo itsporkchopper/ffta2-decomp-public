@@ -14,7 +14,7 @@ extern s32 func_020c2fc0(void);
 extern void func_020c2e84(void);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
 extern s32 func_020650c8(u8 *a, u8 *h, s32 b, s32 c, s32 d, u32 e);
-extern void func_020642b0(u8 *p, s32 a, s32 b);
+extern void UnitActor_QueueStateAnimationByUnit(u8 *p, s32 a, s32 b);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, s32 a);
 #pragma opt_propagation off
 s32 func_02069960(S *self)
@@ -53,7 +53,7 @@ s32 func_02069960(S *self)
         g = Battle_GetContext();
         self->f208 = func_020650c8(g + 0x1b8 + 0x9c00, h, b, c, d, *(u32 *)(Battle_GetContext() + 0xc000 + 0x90c));
         if (self->f208 == 0) {
-            func_020642b0(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
+            UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
             t = 1;
             goto c1;
         b1:

@@ -3,8 +3,8 @@ typedef struct { u32 p0[2]; u32 f8; u32 pc[4]; void *f1c; } S;
 extern s32 func_02094160(u32 a);
 extern s32 Unit_GetProperty(s32 o, s32 m);
 extern void func_0206e414(s32 o, u32 b, u32 c);
-extern void func_0206e100(s32 o);
-extern s32 func_0206deac(s32 o);
+extern void UnitActor_QueueAnimationWaitByUnit(s32 o);
+extern s32 Unit_GetDirection(s32 o);
 extern void func_0206e460(s32 o, s32 b);
 extern void func_0206d4e8(void);
 static inline BOOL z(s32 o) { return Unit_GetProperty(o, 6) == 0; }
@@ -14,12 +14,12 @@ s32 func_0209eec8(S *s, u8 *a) {
     if (z(o)) return 0x10;
     if ((m & 1) == 0) {
         func_0206e414(o, a[4], a[5]);
-        func_0206e100(o);
+        UnitActor_QueueAnimationWaitByUnit(o);
     } else {
         u32 r = a[4];
-        if (r == 0x1f) r = func_0206deac(o);
+        if (r == 0x1f) r = Unit_GetDirection(o);
         func_0206e460(o, r);
-        func_0206e100(o);
+        UnitActor_QueueAnimationWaitByUnit(o);
     }
     s->f8 = o;
     if (m >= 2) { s->f1c = func_0206d4e8; return 0x17; }

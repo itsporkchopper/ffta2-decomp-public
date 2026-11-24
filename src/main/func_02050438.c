@@ -39,7 +39,7 @@ typedef struct I {
 } I;
 extern void func_0204eb18(void *p);
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 func_02085414(s32 v, s32 z);
+extern s32 Text_GetLineWidth(s32 v, s32 z);
 extern s16 func_0204c7f0(S *s);
 extern void func_0204ccb4(s32 id, s32 v);
 
@@ -66,7 +66,7 @@ body1:
     if (o->fl1 == 0) {
         s.x = o->x + 8;
     } else {
-        s32 r = func_02085414(s.fc, 0);
+        s32 r = Text_GetLineWidth(s.fc, 0);
         s32 d = o->w14 - r;
         s.x = o->x + d / 2;
     }

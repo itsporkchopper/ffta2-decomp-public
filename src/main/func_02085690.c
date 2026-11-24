@@ -4,7 +4,7 @@
 typedef struct { u8 pad[0x10]; u8 *f10; u8 pad2[0x0c]; } E;
 extern E gMsgGroups[];
 
-extern u8 *func_02083348(void);
+extern u8 *SaveData_GetMetadata(void);
 extern s32 MsgGroup_FindIndex(s32);
 extern s32 MsgGroup_GetNumber(void);
 extern s32 MsgGroup_GetLoadState(s32);
@@ -12,7 +12,7 @@ extern void func_02084bc0(s32, s32);
 extern void MsgGroup_Unload(s32);
 extern u32 FX_ModS32(s32, s32);
 extern void MI_CpuCopy8(u8 *, void *, u32);
-extern void func_0204abc8(u8 *, u8 *);
+extern void Text_Copy(u8 *, u8 *);
 
 void func_02085690(void)
 {
@@ -22,7 +22,7 @@ void func_02085690(void)
     u16 idx;
     u32 w;
     u32 v;
-    a = func_02083348();
+    a = SaveData_GetMetadata();
     e = (E *)MsgGroup_FindIndex(0x32e8);
     m = MsgGroup_GetNumber();
     idx = FX_ModS32(0x32e8, 1000);
@@ -30,10 +30,10 @@ void func_02085690(void)
     if (MsgGroup_GetLoadState(m) != 2) {
         func_02084bc0(8, 13);
         MI_CpuCopy8(e->f10 + (idx * 10 + 6), &w, 4);
-        func_0204abc8(a + 0x18, e->f10 + w);
+        Text_Copy(a + 0x18, e->f10 + w);
         MsgGroup_Unload(13);
         return;
     }
     MI_CpuCopy8(e->f10 + (idx * 10 + 6), &v, 4);
-    func_0204abc8(a + 0x18, e->f10 + v);
+    Text_Copy(a + 0x18, e->f10 + v);
 }

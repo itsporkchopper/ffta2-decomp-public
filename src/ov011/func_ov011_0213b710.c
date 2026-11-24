@@ -35,7 +35,7 @@ extern Sub *UiElement_FindById(void *, s32);
 extern void func_020b02dc(void *, u32, s32);
 extern s32 func_020a4e88(s32);
 extern void func_020b0460(void *, s32);
-extern void func_020afb64(void *, s32);
+extern void UiElement_SetVisibleWithChildren(void *, s32);
 extern void func_020afcdc(void *, s32);
 
 s32 func_ov011_0213b710(Self *self, void *cont, s32 a, s32 idx) {
@@ -60,12 +60,12 @@ s32 func_ov011_0213b710(Self *self, void *cont, s32 a, s32 idx) {
         func_020b0460(p, func_020a4e88(0));
     }
     p = UiElement_FindById(cont, 8);
-    func_020afb64(p, (u8)flag);
+    UiElement_SetVisibleWithChildren(p, (u8)flag);
     if (flag != 0) {
         func_020afcdc(p, it->pct);
     }
     p = UiElement_FindById(cont, 0xd);
     p->f22 = it->f24;
-    func_020afb64(UiElement_FindById(cont, 0xe), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(cont, 0xe), 0);
     return 1;
 }

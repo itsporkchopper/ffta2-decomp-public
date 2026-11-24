@@ -2,7 +2,7 @@
 typedef struct { u32 f0; u32 f4; } P;
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; } E;
 extern P data_02132ea0;
-extern P data_02132f3c;
+extern P gResourceHeaps;
 extern char data_02132eb4[];
 extern char data_02132f44[];
 extern s32 Mem_AllocSigned(s32 a, u32 b);
@@ -26,11 +26,11 @@ body:
     i++;
 cond:
     if (i < 5) goto body;
-    data_02132f3c.f0 = func_02113fd4(0x10000);
-    data_02132f3c.f4 = 0x10000;
+    gResourceHeaps.f0 = func_02113fd4(0x10000);
+    gResourceHeaps.f4 = 0x10000;
     e = Pool_AllocEntryThunk(data_02132eb4, 4, 0x14);
-    e->f8 = data_02132f3c.f0;
-    e->fc = data_02132f3c.f4;
+    e->f8 = gResourceHeaps.f0;
+    e->fc = gResourceHeaps.f4;
     DList_Append(e, data_02132f44);
     func_0211465c();
 }

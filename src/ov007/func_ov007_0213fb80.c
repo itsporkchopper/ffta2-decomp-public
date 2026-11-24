@@ -5,8 +5,8 @@ typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; } Fl;
 extern u16 Pad_GetPressed(void);
 extern u16 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
-extern u32 func_020e0cc0(u32 a);
+extern u32 Touch_GetFlags(void);
+extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern BOOL Touch_GetPos(u8 *a, u8 *b);
 extern BOOL func_020ca90c(u32 a, u32 b, u32 c);
 extern s32 _s32_div_f(s32 a, s32 b);
@@ -28,7 +28,7 @@ void func_ov007_0213fb80(u8 *p)
     k4 = Pad_GetPressed();
     k5 = Pad_GetRepeat();
     v = Pad_GetHeld();
-    t = func_020ca450();
+    t = Touch_GetFlags();
     q = *(u8 **)(p + 0x720);
 
     if (q == 0) {
@@ -45,7 +45,7 @@ void func_ov007_0213fb80(u8 *p)
     }
     r9 = t & 2;
     if (r9) {
-        if (func_020e0cc0(0x71) == 3) {
+        if (UiTextPanel_GetTouchStateById(0x71) == 3) {
             k4 = 2;
         }
     }

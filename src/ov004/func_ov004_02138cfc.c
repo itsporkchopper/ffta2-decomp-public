@@ -18,7 +18,7 @@ extern void func_ov004_02138c80(void);
 extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, int, int);
 extern int func_02054da8(C *, void *);
-extern void func_0205370c(int);
+extern void Obj_RequestOpenById(int);
 extern int Obj_GetStateById(int);
 extern int func_020e8b6c(void);
 extern int Task_Create(int, void *, int, int);
@@ -29,7 +29,7 @@ extern int func_0208a5bc(void);
 extern void func_ov004_0213cd34(int);
 extern void func_ov004_0213af10(O *, int);
 extern void func_ov004_02137d90(void);
-extern void func_0201e80c(O *, int *, int);
+extern void Obj_CloseAndDestroy(O *, int *, int);
 extern void func_ov004_021338ec(u32, int, int, int, int);
 extern int func_ov004_02133978(u32);
 extern void func_ov004_02139840(O *, int, int);
@@ -65,7 +65,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     func_ov004_02139164();
     o->fn(4);
     func_0208a55c(0, 0x10, 0);
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     for (;;) {
         if (Obj_GetStateById(h) == 2) break;
         o->fn(1);
@@ -77,7 +77,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
     func_ov004_0213cd34(0);
     func_ov004_0213af10(o, val);
     func_ov004_02137d90();
-    func_0201e80c(o, &h, 0);
+    Obj_CloseAndDestroy(o, &h, 0);
     i = 1;
     goto c1;
 b1:

@@ -31,12 +31,12 @@ typedef struct W {
     s32 p[12];
 } W;
 
-extern void func_0208fac0(s16 *a, s16 *b);
+extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_GetUnit(O *o);
-extern void func_020642b0(u8 *a, s32 b, s32 c);
-extern void func_0205d9f8(O *o, u8 *x, u8 *y);
-extern s32 func_020475bc(s32 a, s32 b);
+extern void UnitActor_QueueStateAnimationByUnit(u8 *a, s32 b, s32 c);
+extern void UnitActor_GetTilePosition(O *o, u8 *x, u8 *y);
+extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void func_0206e8f8(s32 a, s32 b, s32 c);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, s32 b);
 extern s32 func_020607ac(s32 a, O *b);
@@ -60,11 +60,11 @@ void func_0206087c(s32 a, O *b, u8 *c, s32 d, E *e)
     b->h84 = 0;
     b->hda_1 = 1;
     b->a = 0;
-    func_0208fac0(&w.s8, &w.s6);
+    Map_GetViewPosition(&w.s8, &w.s6);
     tb = Battle_GetContext();
-    func_020642b0(tb + 0x1b8 + 0x9c00, UnitActor_GetUnit(b), 1);
-    func_0205d9f8(b, &w.x5, &w.y4);
-    v = func_020475bc((s8)(c[2] - w.x5), (s8)(c[3] - w.y4));
+    UnitActor_QueueStateAnimationByUnit(tb + 0x1b8 + 0x9c00, UnitActor_GetUnit(b), 1);
+    UnitActor_GetTilePosition(b, &w.x5, &w.y4);
+    v = Dir_FromDelta((s8)(c[2] - w.x5), (s8)(c[3] - w.y4));
     func_0206e8f8(UnitActor_GetUnit(b), v, 4);
     for (;;) {
         tb = Battle_GetContext();

@@ -1,15 +1,15 @@
 #include "types.h"
 
-extern void func_0208fac0(s16 *a, s16 *b);
-extern u32 func_0205ea6c(u32 a, u32 b);
+extern void Map_GetViewPosition(s16 *a, s16 *b);
+extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern void func_0204717c(s16 *o, u32 a, u32 b, u32 c, u32 d, u8 e, u8 f);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
 extern u32 func_020733c8(u32 a, u32 b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, u32 j, u32 k);
 extern u32 func_02047150(u32 a);
 extern u32 func_020456c8(u32 a);
-extern void func_0206e018(u32 a, u8 *b, u8 *c);
+extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern void func_020473b0(s16 *o, u32 a, u32 b, u32 c, u8 d);
-extern void func_0206dfac(u32 a, s16 *b);
+extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern u32 func_020a0788(void);
 extern void func_020727a0(u32 a, u32 b, u32 c);
 extern s32 func_0206dd80(void);
@@ -26,9 +26,9 @@ u32 func_02073f44(u32 a, u8 *b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, 
     u32 r;
     u32 tk;
 
-    func_0208fac0(&y, &x);
+    Map_GetViewPosition(&y, &x);
     if (i == 0) {
-        u32 t = func_0205ea6c(c, 0);
+        u32 t = Unit_GetNthWeapon(c, 0);
         func_0204717c(pos, c, t, (u16)*e, j, f, g);
         func_0206ddd4(pos[0], pos[1], 0x10);
     }
@@ -37,11 +37,11 @@ u32 func_02073f44(u32 a, u8 *b, u32 c, u32 d, u32 *e, u8 f, u8 g, u32 h, u32 i, 
         if (r == 0) {
             func_0206ddd4(y, x, 0x10);
         } else if (func_02047150((u16)*e) != 0 && func_020456c8((u16)*e) == 0) {
-            func_0206e018(c, &q1, &q2);
+            Unit_GetTilePosition(c, &q1, &q2);
             func_020473b0(pos, q1, q2, f, g);
             func_0206ddd4(pos[0], pos[1], 0x10);
         } else {
-            func_0206dfac(c, pos);
+            UnitActor_GetRenderPositionByUnit(c, pos);
             func_0206ddd4(pos[0] - 0x80, pos[1] - 0x78, 0x10);
         }
         tk = func_020a0788();

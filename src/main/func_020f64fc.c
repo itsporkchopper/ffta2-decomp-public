@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 pad[0xc]; void (*cb)(s32); } O;
 extern char abs_00000005[];
-extern void func_02041dd0(s32);
+extern void Overlay_LoadSlot(s32);
 extern s32 AuctionSub_Main(O *);
-extern void func_02041e10(void);
+extern void Overlay_UnloadCurrent(void);
 extern s32 func_020917cc(void);
 extern void func_02093d0c(s32);
 void func_020f64fc(O *o)
@@ -14,9 +14,9 @@ w:
         o->cb(t);
         goto w;
     }
-    func_02041dd0((s32)abs_00000005);
+    Overlay_LoadSlot((s32)abs_00000005);
     t = AuctionSub_Main(o);
-    func_02041e10();
+    Overlay_UnloadCurrent();
     func_02093d0c(t);
     t = 1;
     for (;;) {

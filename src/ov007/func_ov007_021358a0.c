@@ -9,7 +9,7 @@ typedef struct {
     u8 pad0[0x82];
     volatile u8 b82; u8 b83;
 } S;
-extern S *data_ov007_02142960;
+extern S *gClanPubWindow;
 
 #pragma opt_strength_reduction off
 u32 func_ov007_021358a0(u32 id)
@@ -22,7 +22,7 @@ u32 func_ov007_021358a0(u32 id)
     if (id == 0) {
         return 0;
     }
-    p = data_ov007_02142960;
+    p = gClanPubWindow;
     if (p == 0) {
         return 0;
     }

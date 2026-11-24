@@ -6,7 +6,7 @@ typedef struct { u32 flags; s16 h4, h6, h8, ha; L l0; L l1; } Er;
 typedef struct { u8 t; u8 b1; s16 h2; s16 h4, h6; u8 pad[0x20]; Er *p28; } Cmd;
 
 extern void LineStepper_Step(L *);
-extern u32 func_0201ecf0(L *);
+extern u32 LineStepper_IsDone(L *);
 extern void LineStepper_Init(L *, s32, s32, s32, s32);
 extern Ec *func_020d3dac(void *s, u32 id);
 
@@ -18,7 +18,7 @@ void func_020d47f8(void *s, Cmd *c)
 
     LineStepper_Step(&r->l0);
     LineStepper_Step(&r->l1);
-    if (func_0201ecf0(&r->l0) != 0) {
+    if (LineStepper_IsDone(&r->l0) != 0) {
         f = 1;
     }
     c->h4 = r->l0.x0;

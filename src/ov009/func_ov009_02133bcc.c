@@ -21,17 +21,17 @@ typedef struct {
     E e[1];
 } G;
 
-extern G *data_ov009_02134e6c;
+extern G *gSaveMenu;
 
 extern void Pad_ClearPressed(void);
 extern void HitRects_Register(void *a);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern s32 func_020ca90c(void *a, u32 b, u32 c);
 extern void func_020a2ae8(s32 a);
-extern s32 func_020e0cc0(s32 a);
+extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void func_0210ceb4(s32 a);
 extern void HitRects_Unregister(void *a);
 
@@ -39,19 +39,19 @@ extern void HitRects_Unregister(void *a);
 s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
 {
     s32 prev = sel;
-    O *o = data_ov009_02134e6c->w4;
+    O *o = gSaveMenu->w4;
     u32 keys;
     u32 t;
     s32 r;
     s32 q;
     u8 bx[2];
 
-    data_ov009_02134e6c->w20 = prev;
+    gSaveMenu->w20 = prev;
     Pad_ClearPressed();
     HitRects_Register(o->o80);
     for (;;) {
         keys = Pad_GetPressed();
-        t = func_020ca450();
+        t = Touch_GetFlags();
         if (t != 0 && Touch_GetPos(&bx[1], &bx[0])) {
             if (t & 1) {
                 r = HitRects_FindAt(o->o80, bx[1], bx[0], 1);
@@ -59,14 +59,14 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
                 if (r != -1 && q == 0) {
                     sel = r;
                 }
-                if (data_ov009_02134e6c->w20 != sel) {
+                if (gSaveMenu->w20 != sel) {
                     prev = -1;
                     keys = 0;
                     func_020a2ae8(8);
                 }
             } else if (t & 2) {
                 r = HitRects_FindAt(o->o80, bx[1], bx[0], 1);
-                if (func_020e0cc0(1) == 3) {
+                if (UiTextPanel_GetTouchStateById(1) == 3) {
                     keys = 2;
                 } else if (r != -1 && r != prev) {
                     sel = r;
@@ -87,10 +87,10 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
             if (sel > 1) sel = 0;
             func_020a2ae8(8);
         }
-        data_ov009_02134e6c->w20 = sel;
+        gSaveMenu->w20 = sel;
         if (keys & 1) {
             if (mode == 1) break;
-            if (data_ov009_02134e6c->e[sel].w0 != 0) {
+            if (gSaveMenu->e[sel].w0 != 0) {
                 func_020a2ae8(1);
                 break;
             }

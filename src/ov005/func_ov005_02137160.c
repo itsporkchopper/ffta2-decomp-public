@@ -16,8 +16,8 @@ extern void func_020b3790(void *, void *);
 extern void func_020b2574(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern u32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern void func_020b472c(void *, u32, u32, u32, u32);
@@ -74,10 +74,10 @@ L5:
 L12:
     {
         u32 r4 = Pad_GetPressed();
-        u32 r5 = func_020ca450();
+        u32 r5 = Touch_GetFlags();
         u32 r7;
         if (o->p->b5 && o->p->b6 && (r5 & 2)) {
-            if (func_020e0cc0(0x81) == 3) r4 = 2;
+            if (UiTextPanel_GetTouchStateById(0x81) == 3) r4 = 2;
         }
         r7 = Pad_GetRepeat();
         func_020b472c(o->p, r4, r7, Pad_GetHeld(), r5);

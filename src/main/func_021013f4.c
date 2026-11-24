@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_02102a44(s32, s32);
+extern void SubOam_ClearRange(s32, s32);
 extern void func_02102d44(void);
 extern void func_020043b8(void);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -11,7 +11,7 @@ extern void Bg_SetSubScroll(s32, s32, s32);
 
 void func_021013f4(void)
 {
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     func_02102d44();
     func_020043b8();
     MI_CpuFill8((void *)0x06840000, 0, 0x20000);

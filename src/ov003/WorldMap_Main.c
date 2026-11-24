@@ -22,7 +22,7 @@ extern void func_ov003_0213e018();
 extern u32 Pad_GetPressed();
 extern u32 Pad_GetHeld();
 extern u32 Pad_GetRepeat();
-extern u32 func_020ca450();
+extern u32 Touch_GetFlags();
 extern u32 Touch_GetPos();
 extern u32 func_ov003_02136568();
 extern void func_020ca4ac();
@@ -96,7 +96,7 @@ top:
             r9 = Pad_GetPressed();
             r5 = Pad_GetHeld();
             r6 = Pad_GetRepeat();
-            r0 = func_020ca450();
+            r0 = Touch_GetFlags();
             if (r0 != 0) {
                 if (r0 & 4) {
                     if (Touch_GetPos(buf + 1, buf)) {

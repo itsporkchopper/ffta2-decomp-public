@@ -2,8 +2,8 @@
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 extern u8 *AbilityData_GetRecord(s32 a);
-extern void func_0206e018(s32 a, u8 *b, u8 *c);
-extern s32 func_0205ea6c(s32 a, s32 b);
+extern void Unit_GetTilePosition(s32 a, u8 *b, u8 *c);
+extern s32 Unit_GetNthWeapon(s32 a, s32 b);
 extern s32 func_02046b68(void *buf, s32 o, s32 x, s32 y, s32 fl);
 extern s32 func_02045f50(void *buf, s32 o, s32 v, s32 w, s32 one, u8 x, u8 y, s8 h, s8 k);
 extern void *Mem_AllocHeap5(s32 n);
@@ -32,8 +32,8 @@ s32 func_02072804(s32 *out, u8 *g, s32 obj, void *cmp, u32 *wp, s8 h, s8 k, s32 
     s32 t;
     Inf *info;
     info = (Inf *)AbilityData_GetRecord(*wp);
-    func_0206e018(obj, &x, &y);
-    v24 = func_0205ea6c(obj, 0);
+    Unit_GetTilePosition(obj, &x, &y);
+    v24 = Unit_GetNthWeapon(obj, 0);
     if (fl != 0) {
         n = func_02046b68(0, obj, x, y, fl);
     } else {

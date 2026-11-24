@@ -4,7 +4,7 @@ typedef struct { u32 f0; u8 *f4; u32 f8; E *fc; u32 f10, f14; u8 *f18; s32 f1c; 
 extern s32 FileEntry_IsDone(void);
 extern void FileEntry_Close(u32 h);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern void *func_021143f0(u32 a, u32 n);
+extern void *ResourceHeap_Alloc(u32 a, u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *Mem_AllocSigned(u32 a, u32 n);
 extern void Mem_FreeAny(void *p);
@@ -30,7 +30,7 @@ s32 func_021026a4(O *o)
         o->f0 = 0;
         MI_CpuCopy8(o->f4, &o->f8, 4);
         pos += 4;
-        o->fc = func_021143f0(4, o->f8 * 8);
+        o->fc = ResourceHeap_Alloc(4, o->f8 * 8);
         MI_CpuFill8(o->fc, 0, o->f8 * 8);
         i = 0;
         goto icond;
@@ -39,7 +39,7 @@ s32 func_021026a4(O *o)
         MI_CpuCopy8(o->f4 + pos, e, 4);
         pos += 4;
         if (e->n != 0) {
-            e->p = func_021143f0(4, e->n * 16);
+            e->p = ResourceHeap_Alloc(4, e->n * 16);
             j = 0;
             goto jcond;
         jbody:

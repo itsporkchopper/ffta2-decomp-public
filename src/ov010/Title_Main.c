@@ -42,12 +42,12 @@ extern void func_0210dd04(A *a, u32 b);
 extern s32 func_02112988(void);
 extern s32 func_ov010_02134954(A *a, u32 b, u32 c, s32 d);
 extern void func_02027e44(s32);
-extern void func_02042534(void *, u32, u32);
-extern void func_02042460(void *, u32);
+extern void SndPlayer_FadeVolume(void *, u32, u32);
+extern void SndPlayer_Start(void *, u32);
 extern void UiObj_SetVisible(void *, u32);
 extern void HitRects_Unregister(u32);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern void HitRects_Register(void *);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
@@ -128,8 +128,8 @@ s32 Title_Main(A *a)
             func_021129a4();
         }
         gTitle->w140 = 0;
-        func_02042534(gTitle->w10c, 1, 0x64);
-        func_02042460(gTitle->w10c, 0);
+        SndPlayer_FadeVolume(gTitle->w10c, 1, 0x64);
+        SndPlayer_Start(gTitle->w10c, 0);
         func_02027e44(func_ov010_02134954(a, 3, 1, 0));
         gTitle->w104 = 0;
         gTitle->w108 = 0;
@@ -160,7 +160,7 @@ l2c:
         HitRects_Unregister(0);
         for (;;) {
             keys = Pad_GetPressed();
-            w.t = func_020ca450();
+            w.t = Touch_GetFlags();
             obj = gTitle->w20;
             HitRects_Register((u8 *)obj + 0x7c);
             if (w.t != 0 && Touch_GetPos(&w.cx, &w.cy) != 0) {
@@ -229,7 +229,7 @@ e0:
                         a->cb(1);
                         for (;;) {
                             keys = Pad_GetPressed();
-                            ta = func_020ca450();
+                            ta = Touch_GetFlags();
                             if (ta != 0 && Touch_GetPos(&w.cx, &w.cy) != 0) {
                                 if (ta & 5) {
                                     r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
@@ -315,7 +315,7 @@ ep1:
                         a->cb(1);
                         for (;;) {
                             keys = Pad_GetPressed();
-                            tb = func_020ca450();
+                            tb = Touch_GetFlags();
                             if (tb != 0 && Touch_GetPos(&w.cx, &w.cy) != 0) {
                                 if (tb & 5) {
                                     r = HitRects_FindAt((u8 *)obj + 0x7c, w.cx, w.cy, 1);
@@ -412,7 +412,7 @@ ep2:
         }
 fin:
         HitRects_Unregister(0);
-        func_02042534(gTitle->w10c, 0x1e, 0);
+        SndPlayer_FadeVolume(gTitle->w10c, 0x1e, 0);
         func_0208a55c(1, 0x1e, 0);
         one = 1;
         for (;;) {

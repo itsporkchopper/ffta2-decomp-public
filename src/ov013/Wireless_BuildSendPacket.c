@@ -10,7 +10,7 @@ extern H data_ov013_0213d170;
 extern Q *data_ov013_0213d190;
 extern s8 data_ov013_021381c0[];
 
-extern T *func_ov013_02133324(void);
+extern T *Wireless_GetSendPacket(void);
 extern s32 func_ov013_0213564c(void);
 
 #pragma opt_strength_reduction off
@@ -20,7 +20,7 @@ void Wireless_BuildSendPacket(void)
     s32 i;
     if (gWirelessSession.fc != 0) return;
     gWirelessSession.f8++;
-    t = func_ov013_02133324();
+    t = Wireless_GetSendPacket();
     { u8 fl; fl = gWirelessSession.f1c == 1 ? 0 : (fl = 0, 1); t->a = fl; }
     t->g = func_ov013_0213564c();
     t->h = 0;

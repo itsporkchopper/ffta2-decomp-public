@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 func_02083348(void);
+extern u32 SaveData_GetMetadata(void);
 u32 func_020a0c74(void) {
-    return func_02083348() + 4;
+    return SaveData_GetMetadata() + 4;
 }

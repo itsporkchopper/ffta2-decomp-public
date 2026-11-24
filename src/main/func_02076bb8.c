@@ -2,7 +2,7 @@
 extern u32 func_020634ec(u32 id);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern void Dir_GetDelta(s32 a, s8 *x, s8 *y);
-extern s32 func_020475bc(s32 a, s32 b);
+extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void func_020831d8(void *p);
 extern s32 func_0205cb4c(u32 id, s32 a, s32 b, s32 c, s32 d);
 extern s32 func_020ec09c(void *p, u32 e, u32 id);
@@ -95,7 +95,7 @@ s32 func_02076bb8(u8 *g, s32 x, s32 y, u16 d, u32 e, u32 id, Ent *ent, u32 a8, u
     } else {
         dx = px - x;
         dy = py - y;
-        Dir_GetDelta(func_020475bc(dx, dy), &dx, &dy);
+        Dir_GetDelta(Dir_FromDelta(dx, dy), &dx, &dy);
     }
     nx = (s8)(u8)(px + dx);
     ny = (s8)(u8)(py + dy);

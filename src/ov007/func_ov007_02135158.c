@@ -41,7 +41,7 @@ typedef struct {
 } R;
 
 extern u8 data_ov007_02142284[];
-extern S *data_ov007_02142960;
+extern S *gClanPubWindow;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_020e501c(void *a, u32 b, void *c);
@@ -100,7 +100,7 @@ u32 func_ov007_02135158(S *a, M *m)
         func_02089360();
         a->f2d8 = Task_Create(3, func_ov007_02132ff4, 0, 0xa4);
         a->f2dc = Task_Create(3, func_ov007_02133000, 0, 0xa4);
-        data_ov007_02142960 = a;
+        gClanPubWindow = a;
         break;
     }
     case 7:
@@ -151,7 +151,7 @@ u32 func_ov007_02135158(S *a, M *m)
             Task_Kill(a->f2dc);
             a->f2dc = 0;
         }
-        data_ov007_02142960 = 0;
+        gClanPubWindow = 0;
         break;
     default:
         return Stub_ReturnZero(a, 0);

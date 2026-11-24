@@ -96,13 +96,13 @@ extern void func_02088108(s32, s32);
 extern void func_020880d8(s32, s32);
 extern void func_02028198(void *, void *, s32);
 extern u8 *Battle_GetContext(void);
-extern void func_0205e984(void *a, s32 b);
+extern void UnitActor_SetColor(void *a, s32 b);
 extern void UnitActor_SetAlpha(void *a, u8 b);
 extern u32 func_0205eb7c(void *p, void *node, void *o);
-extern u32 func_0205ebfc(void *node);
+extern u32 UnitActor_GetPaletteAddress(void *node);
 extern void TransferQueue_Push(u32, u32, u32, u32);
-extern void func_0205ec60(void *, u32);
-extern void func_0208fdc4(s32 a, s32 b);
+extern void UnitActor_SetPaletteUpdatesEnabled(void *, u32);
+extern void Map_SetLayerColor(s32 a, s32 b);
 extern void func_0208fea4(s32 a, s32 b);
 extern void func_0208fd7c(s32 a, s32 b);
 extern void func_0208ffa4(s32 a, s32 b);
@@ -322,22 +322,22 @@ c6a:
 b21a:
             {
                 u32 m;
-                func_0205e984(nd, 0x7fff);
+                UnitActor_SetColor(nd, 0x7fff);
                 UnitActor_SetAlpha(nd, 0x1f);
                 m = func_0205eb7c(g + 0x1b8 + 0x9c00, nd, &tmp);
-                TransferQueue_Push(1, func_0205ebfc(nd), tmp, m);
-                func_0205ec60(nd, 1);
+                TransferQueue_Push(1, UnitActor_GetPaletteAddress(nd), tmp, m);
+                UnitActor_SetPaletteUpdatesEnabled(nd, 1);
                 nd = nd->next;
             }
 c21a:
             if (nd != 0) goto b21a;
-            func_0208fdc4(0, 0x7fff);
+            Map_SetLayerColor(0, 0x7fff);
             func_0208fea4(0, 0x1f);
             func_0208fd7c(0, 0);
-            func_0208fdc4(2, 0x7fff);
+            Map_SetLayerColor(2, 0x7fff);
             func_0208fea4(2, 0x1f);
             func_0208fd7c(2, 0);
-            func_0208fdc4(1, 0x7fff);
+            Map_SetLayerColor(1, 0x7fff);
             func_0208ffa4(1, 0x1f);
             func_0208fea4(1, 0x1f);
             func_0208fd7c(1, 0);
@@ -363,13 +363,13 @@ b21b:
                 data_0212834c[idx][0] = ((0x1f - cg) << 12) / e->f4;
                 data_02128354[idx][0] = ((0x1f - cb) << 12) / e->f4;
                 data_0212835c[idx][0] = ((0x1fU - ca) << 12) / e->f4;
-                func_0205ec60(nd, 0);
+                UnitActor_SetPaletteUpdatesEnabled(nd, 0);
                 *(u32 *)(data_02128584 + idx * 0x14) = func_0205eb7c(g + 0x1b8 + 0x9c00, nd, &tmp2);
                 *(void **)(data_02128588 + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
                 *(void **)(data_0212858c + idx * 0x14) = Mem_AllocByCategory((*(u32 *)(data_02128584 + idx * 0x14) * 0xc) >> 1, 2);
                 *(void **)(data_02128590 + idx * 0x14) = Mem_AllocByCategory(*(u32 *)(data_02128584 + idx * 0x14), 2);
                 data_02128594[idx * 0x14] = 0;
-                TransferQueue_Push(0x24, *(u32 *)(data_02128590 + idx * 0x14), func_020a2804(func_0205ebfc(nd)), *(u32 *)(data_02128584 + idx * 0x14));
+                TransferQueue_Push(0x24, *(u32 *)(data_02128590 + idx * 0x14), func_020a2804(UnitActor_GetPaletteAddress(nd)), *(u32 *)(data_02128584 + idx * 0x14));
                 cursor = 0;
                 goto c21c;
 b21c:

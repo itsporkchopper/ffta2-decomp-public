@@ -5,7 +5,7 @@ extern void func_020a0798(s32 a);
 extern void *func_0205d784(void *a, u32 b, u32 c);
 extern void *UnitActor_GetUnit(void *a);
 extern s32 func_02071c1c(void *g, s32 a, s32 b, void *c);
-extern void func_0205e984(void *a, s32 b);
+extern void UnitActor_SetColor(void *a, s32 b);
 typedef struct { u8 pad[0x90c]; struct { u8 pad[0xc]; void (*cb)(s32); } *f90c; } T;
 void func_02072368(u8 *buf, s32 n, s32 pa, s32 pb, u8 *g)
 {
@@ -37,7 +37,7 @@ body:
     aa = a;
     bb = b;
     if (func_02071c1c(g, aa, bb, q) == 0) {
-        func_0205e984(p, 0x4210);
+        UnitActor_SetColor(p, 0x4210);
     }
     cnt++;
     if (cnt < 3) goto next;

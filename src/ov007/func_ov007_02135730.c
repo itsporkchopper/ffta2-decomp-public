@@ -10,11 +10,11 @@ typedef struct {
     u8 pad1[0xcc - 0x84];
     E e[1];
 } S;
-extern S *data_ov007_02142960;
+extern S *gClanPubWindow;
 
 u32 func_ov007_02135730(void)
 {
-    S *p = data_ov007_02142960;
+    S *p = gClanPubWindow;
     if (p == 0) {
         return 6;
     }

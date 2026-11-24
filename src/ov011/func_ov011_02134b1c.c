@@ -10,11 +10,11 @@ typedef struct {
     Q *q;
 } Self;
 
-extern void func_020e0ac0(s32, s32, s32, s32);
+extern void UiTextPanel_Show(s32, s32, s32, s32);
 
 void func_ov011_02134b1c(Self *self, u32 v, s32 x) {
     if (self->q->hec != v) {
         return;
     }
-    func_020e0ac0(0, 0x22, x, 1);
+    UiTextPanel_Show(0, 0x22, x, 1);
 }

@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x20]; u32 f20; } K;
 typedef u8 P2[2];
 
 extern K *AbilityData_GetRecord(s32);
-extern void *func_0205ea6c(void *, s32);
+extern void *Unit_GetNthWeapon(void *, s32);
 extern s32 func_0205d368(void *, s32, s32, s32);
 extern s32 func_020c5758(A *, void *, s32, s32, s32, s32, s32);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
@@ -31,7 +31,7 @@ s32 func_020ca254(A *a, s32 b, s32 c, s32 d, s32 e)
     u32 y;
     k = AbilityData_GetRecord(e);
     p = (P2 *)((u8 *)a + 8 + 0x10000);
-    t = func_0205ea6c(a->p, 0);
+    t = Unit_GetNthWeapon(a->p, 0);
     if (((k->f20 << 30) >> 31) != 0) {
         n = func_0205d368(p, b, c, d);
     } else {

@@ -22,7 +22,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void *Mem_AllocByCategory(u32 n, u32 b);
 extern void *Mem_AllocSigned(s32 a, u32 n);
 extern s32 Heap_AllocById(s32 a, u32 n);
-extern void func_020835f8(s32 a, s32 b, u8 *c, u32 d);
+extern void TransferQueue_PushAndFree(s32 a, s32 b, u8 *c, u32 d);
 extern s32 data_0211c110;
 
 #pragma opt_strength_reduction off
@@ -81,11 +81,11 @@ icond:
     n = s->f18;
     if (data_0211c110 == 4) {
         s->f20 = Heap_AllocById(4, n);
-        func_020835f8(0x13, s->f20, s->f1c, s->f18);
+        TransferQueue_PushAndFree(0x13, s->f20, s->f1c, s->f18);
         s->f1c = 0;
     } else {
         s->f20 = Heap_AllocById(6, n);
-        func_020835f8(0x21, s->f20, s->f1c, s->f18);
+        TransferQueue_PushAndFree(0x21, s->f20, s->f1c, s->f18);
         s->f1c = 0;
     }
     return c + n;

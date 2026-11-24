@@ -13,7 +13,7 @@ extern u8 data_ov004_0213e018[], data_ov004_0213e024[], data_ov004_0213e030[], d
 extern u8 data_ov004_0213e040[], data_ov004_0213e058[], data_ov004_0213e074[], data_ov004_0213e088[];
 extern u8 data_ov004_0213e0a0[], data_ov004_0213e0b8[];
 
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32 a);
 extern void func_020210b4(s32 a);
 extern void func_020a0e74(s32 a);
@@ -40,7 +40,7 @@ extern void func_ov004_021341d8(s32 a);
 extern void func_020f655c(void);
 extern void func_ov004_02133b4c(void *self);
 extern void func_ov004_021342f0(void *self);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void FileEntry_Close(s32 a);
 extern u32 func_020cb688(s32 a);
 extern u32 func_020cb6c4(s32 a);
@@ -52,7 +52,7 @@ extern s32 func_020e89b4(u32 a);
 extern s32 func_020e89a0(void);
 extern void func_ov004_02134844(s32 a);
 extern u32 func_ov004_02136a60(s32 p, s32 b, u8 *out, s32 idx);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern s32 Mem_Free(s32 a);
 extern u32 UiTexture_GetOrLoad(s32 a, void *b, s32 c, s32 d);
 extern u32 func_020a4850(void *a, s32 b);
@@ -92,7 +92,7 @@ void func_ov004_02136d70(u8 *self)
     s32 r11, r9;
 
     data_021318a4 = 1;
-    WAIT(func_02020014());
+    WAIT(FileEntry_AreAllDone());
     func_02020070(0x40000);
     func_020210b4(7);
     func_020a0e74(5);
@@ -127,7 +127,7 @@ void func_ov004_02136d70(u8 *self)
     func_020f655c();
     func_ov004_02133b4c(self);
     func_ov004_021342f0(self);
-    for (;;) { if (func_02020014() != 0 && func_020cae38() != 0) break; ((Self *)self)->cb(1); }
+    for (;;) { if (FileEntry_AreAllDone() != 0 && SystemData_PollLoads() != 0) break; ((Self *)self)->cb(1); }
     FileEntry_Close(o0);
     FileEntry_Close(o1);
     FileEntry_Close(o2);
@@ -171,7 +171,7 @@ ld:
     W32(0x50) = func_ov004_02136a60(v5, sz5, &st4, 4);
     W32(0x54) = func_ov004_02136a60(v6, sz6, &st5, 5);
     W32(0x58) = func_ov004_02136a60(v7, sz6, &st6, 6);
-    WAIT(func_020a3ef4());
+    WAIT(UiResource_AreLoadsComplete());
     Mem_Free(v0);
     Mem_Free(v1);
     Mem_Free(v3);
@@ -201,7 +201,7 @@ ld:
     sp.b = (u32)data_ov004_0213e030;
     W32(0x2c) = func_020a477c(&sp);
     data_0212f280 = func_020a4850(data_ov004_0213e038, 2);
-    WAIT(func_020a3ef4());
+    WAIT(UiResource_AreLoadsComplete());
     s0 = FileEntry_OpenAndRead(data_ov004_0213e040, 6);
     r11 = FileEntry_OpenAndRead(data_ov004_0213e058, 6);
     v6 = FileEntry_OpenAndRead(data_ov004_0213e074, 6);
@@ -217,7 +217,7 @@ ld:
     W32(0x994) = FileEntry_GetSize(v7);
     W32(0x998) = *(s32 *)(r9 + 0x10);
     W32(0x99c) = FileEntry_GetSize(r9);
-    WAIT(func_02020014());
+    WAIT(FileEntry_AreAllDone());
     FileEntry_Close(s0);
     FileEntry_Close(r11);
     FileEntry_Close(v6);
@@ -240,6 +240,6 @@ ld:
     func_0203a97c(W32(0x5c), data_ov004_0213e0b8);
     func_0201ddf8(self, func_ov004_0213659c);
     func_020e0f28();
-    WAIT(func_02020014());
+    WAIT(FileEntry_AreAllDone());
     func_02020070(0x800);
 }

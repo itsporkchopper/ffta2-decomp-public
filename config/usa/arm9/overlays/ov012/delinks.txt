@@ -236,7 +236,7 @@ src/ov012/func_ov012_02135b84.c:
     complete
     .text       start:0x02135b84 end:0x02135bb4
 
-src/ov012/func_ov012_02135bb4.c:
+src/ov012/NameEntry_DeleteCharacter.c:
     complete
     .text       start:0x02135bb4 end:0x02135c98
 
@@ -244,7 +244,7 @@ src/ov012/func_ov012_02136760.c:
     complete
     .text       start:0x02136760 end:0x02136b54
 
-src/ov012/func_ov012_02135ce8.c:
+src/ov012/NameEntry_CommitText.c:
     complete
     .text       start:0x02135ce8 end:0x02135db8
 
@@ -252,7 +252,7 @@ src/ov012/func_ov012_02135db8.c:
     complete
     .text       start:0x02135db8 end:0x02135f6c
 
-src/ov012/func_ov012_02135b14.c:
+src/ov012/NameEntry_WriteCharacter.c:
     complete
     .text       start:0x02135b14 end:0x02135b84
 

@@ -4,7 +4,7 @@
 
 extern s32 data_02132bd8[];
 
-extern void func_0205361c(void *p);
+extern void Obj_DestroyById(void *p);
 extern void func_0210de1c(u32 idx, u32 a);
 
 void func_0210e3e0(void)
@@ -13,7 +13,7 @@ void func_0210e3e0(void)
     i = 0;
     goto c;
 b:
-    if (data_02132bd8[i] != -1) func_0205361c(&data_02132bd8[i]);
+    if (data_02132bd8[i] != -1) Obj_DestroyById(&data_02132bd8[i]);
     data_02132bd8[i] = -1;
     ((u16 *)(data_02132bd8 + 10))[i] = -1;
     i++;

@@ -6,8 +6,8 @@ extern u32 func_020623ec(u32);
 extern u32 func_020624c8(O *);
 extern u32 func_020591cc(O *);
 extern void func_02063e1c(O *, u32);
-extern T *func_02064358(u32, O *);
-extern u8 func_02064d9c(O *);
+extern T *UnitActor_EnqueueCommand(u32, O *);
+extern u8 UnitActor_GetDirection(O *);
 extern void func_02063f04(O *);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 void func_0206411c(u32 a, O *o, u32 c, u32 d)
@@ -21,11 +21,11 @@ void func_0206411c(u32 a, O *o, u32 c, u32 d)
             func_02063e1c(o, 0);
             return;
         }
-        t = func_02064358(a, o);
+        t = UnitActor_EnqueueCommand(a, o);
         t->h14 = func_020624c8(o);
         t->h12 = 3;
         t->b10 = 4;
-        t->b11 = func_02064d9c(o);
+        t->b11 = UnitActor_GetDirection(o);
         return;
     }
 other:
@@ -38,12 +38,12 @@ other:
         if (f & 0x1000) m = (u16)(m | 0x400);
         if (f & 0x400) m = (u16)(m | 2);
     }
-    t = func_02064358(a, o);
+    t = UnitActor_EnqueueCommand(a, o);
     t->h14 = func_020623ec(UnitActor_GetUnit(o));
     t->h12 = m;
     t->b10 = 0x10;
-    t->b11 = func_02064d9c(o);
-    t = func_02064358(a, o);
+    t->b11 = UnitActor_GetDirection(o);
+    t = UnitActor_EnqueueCommand(a, o);
     if (d != 0) {
         t->h14 = func_020624c8(o);
     } else {

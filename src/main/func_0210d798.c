@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_02083348(void);
+extern u8 *SaveData_GetMetadata(void);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
 extern u32 func_020bad14(void);
@@ -14,7 +14,7 @@ void func_0210d798(u8 *d, u8 n)
     u8 *s;
     u32 v;
     s32 i;
-    s = func_02083348();
+    s = SaveData_GetMetadata();
     v = SaveData_GetByteVariable(4);
     if (SaveData_GetFlag(0xe) != 0) v = (u16)(v | 0x8000);
     d[0x1f] = func_020bad14();

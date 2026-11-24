@@ -74,18 +74,18 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020b18dc(void *, u32);
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
-extern void *func_ov007_02135614(void);
+extern void *ClanPub_GetResource(void);
 extern void *func_020b1084(void *a, void *b, u32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 *UiElement_FindById(void *, u32);
-extern void func_020afb64(void *, u32);
+extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void func_ov007_0213b2e4(void *, void *);
 extern u8 func_ov007_02136894(u32, void *, void *, u32);
 extern u32 Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void Mem_Free(void *);
 extern void *func_020e501c(void *, u32, void *);
 extern void func_020e0efc(u32, u32, u32);
-extern void func_020e0ac0(u32, u32, u32, u32);
+extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void func_ov007_0213b340(void *);
 extern void func_020b2574(void *, void *);
 extern void UiObj_ShowTree(void *);
@@ -99,11 +99,11 @@ extern void func_020afd68(void *);
 extern void func_ov007_0213afc8(void *);
 extern void func_020b3be0(void *, u32, u32, u32);
 extern void HitRects_Unregister(void *);
-extern void func_ov007_0213dda4(void *);
+extern void MenuWidget_CloseTree(void *);
 extern void func_020a2ae8(u32);
-extern void func_020e0b90(u32);
+extern void UiTextPanel_HideById(u32);
 extern void UiObj_Destroy(void *);
-extern void func_ov007_0213de9c(void *);
+extern void MenuWidget_Destroy(void *);
 extern void ResourceLoad_RequestDestroy(void *);
 extern u32 Stub_ReturnZero(void *, u32);
 
@@ -143,7 +143,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             v = func_0210649c();
             break;
         case 2:
-            v = func_ov007_02135614();
+            v = ClanPub_GetResource();
             break;
         default:
             v = 0;
@@ -165,7 +165,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
                     fl = 1;
                 }
             }
-            func_020afb64(r, (u8)fl);
+            UiElement_SetVisibleWithChildren(r, (u8)fl);
         }
         i++;
     lc:
@@ -222,7 +222,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         func_020e0efc(0, 0, 0);
         func_020e0efc(2, 0, 0xad);
         if (o->f1d2 != 0xffff) {
-            func_020e0ac0(0, o->f1d5, o->f1d2, 0);
+            UiTextPanel_Show(0, o->f1d5, o->f1d2, 0);
         }
         func_ov007_0213b340(o);
         *(Arr *)arr = *(Arr *)data_ov007_021426dc;
@@ -315,12 +315,12 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
     case 4:
         HitRects_Unregister((u8 *)o + 0x8c);
         if (o->f3fc != 0) {
-            func_ov007_0213dda4(o->f3fc);
+            MenuWidget_CloseTree(o->f3fc);
         }
         if (o->f84 != 1 && !o->f2ec_3) {
             func_020a2ae8(4);
         }
-        func_020e0b90(o->f1d5);
+        UiTextPanel_HideById(o->f1d5);
         break;
     case 6:
         func_020e0efc(0, 0, 0);
@@ -332,7 +332,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         break;
     case 2:
         if (o->f3fc != 0) {
-            func_ov007_0213de9c(o->f3fc);
+            MenuWidget_Destroy(o->f3fc);
             o->f3fc = 0;
         }
         if (o->f400 != 0) {

@@ -7,7 +7,7 @@ extern void func_02099e94(void);
 extern u32 func_02107120(void);
 extern void func_020a3924(u32);
 extern void func_020a5000(s32);
-extern void func_020cae98(s32);
+extern void SystemData_FreeTable(s32);
 extern void func_0211431c(void);
 extern void func_0211408c(void);
 
@@ -32,8 +32,8 @@ void func_02106ae0(S *a, s32 b)
         func_020a5000(3);
     }
     if (b != 0) return;
-    func_020cae98(0x19);
-    func_020cae98(0x1a);
+    SystemData_FreeTable(0x19);
+    SystemData_FreeTable(0x1a);
     func_0211431c();
     a->fc(1);
     func_0211408c();

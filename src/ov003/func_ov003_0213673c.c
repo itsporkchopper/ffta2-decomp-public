@@ -17,7 +17,7 @@ extern void *UiElement_FindById(void *, s32);
 extern void func_020afd00(void *, s32);
 extern void UiObj_SetRect(Obj *, s32, s32, u32, u32);
 extern void func_020afbc0(void *, u32);
-extern void func_020afb64(void *, u32);
+extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void func_020afd68(void *);
 extern u32 Stub_ReturnZero(Obj *, u32);
 
@@ -47,7 +47,7 @@ u32 func_ov003_0213673c(Obj *o, u32 *ev)
         switch (v) { default: fl = 1; break; case 0: fl = 0; }
         h = UiElement_FindById(o->f24, 0);
         func_020afbc0(h, m);
-        func_020afb64(h, fl & 0xff);
+        UiElement_SetVisibleWithChildren(h, fl & 0xff);
         if (fl != 0) func_020afd68(h);
         break;
     default:

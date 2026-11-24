@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 Unit_GetProperty(s32, s32);
-extern void func_0206e018(s32, u8 *, u8 *);
+extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 func_020ba268(u32, u32);
 
 static inline BOOL z6(s32 o) { return Unit_GetProperty(o, 6) == 0; }
@@ -15,7 +15,7 @@ s32 func_020976e0(s32 a, u32 x0, u32 y0, u32 x1, u32 y1)
     if (z6(a)) {
         fl = 1;
     } else {
-        func_0206e018(a, &pr[1], &pr[0]);
+        Unit_GetTilePosition(a, &pr[1], &pr[0]);
     }
     if (x0 > x1) {
         x = x0;

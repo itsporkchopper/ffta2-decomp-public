@@ -4,7 +4,7 @@ extern s32 FileEntry_IsDone(void);
 extern void FileEntry_Close(u32 h);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 Mem_AllocByCategory(u32 a, u32 b);
-extern u32 func_021143f0(u32 a, u32 n);
+extern u32 ResourceHeap_Alloc(u32 a, u32 n);
 extern u32 Mem_AllocSigned(u32 a, u32 n);
 extern void Mem_FreeAny(void *p);
 s32 func_021022bc(O *o)
@@ -27,7 +27,7 @@ s32 func_021022bc(O *o)
         if (o->b == 1) {
             o->f18 = (u8 *)Mem_AllocByCategory(o->f14, 0);
         } else if (o->c == 1) {
-            o->f18 = (u8 *)func_021143f0(4, o->f14);
+            o->f18 = (u8 *)ResourceHeap_Alloc(4, o->f14);
         } else {
             o->f18 = (u8 *)Mem_AllocSigned(k, o->f14);
         }

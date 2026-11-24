@@ -44,7 +44,7 @@ extern void HitRects_Unregister(void *);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
-extern s32 func_020ca450(void);
+extern s32 Touch_GetFlags(void);
 extern void func_020b472c(void *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(Obj *, s32);
 
@@ -99,7 +99,7 @@ L12: {
         a = Pad_GetPressed();
         b = Pad_GetRepeat();
         cc = Pad_GetHeld();
-        func_020b472c(p, a, b, cc, func_020ca450());
+        func_020b472c(p, a, b, cc, Touch_GetFlags());
         goto Lend;
     }
 L13:

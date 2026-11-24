@@ -5,13 +5,13 @@ typedef struct { s32 f0; s32 f4; } L;
 extern const char data_0211c6c8[];
 extern G *Battle_GetContext(void);
 extern void func_0206ed34(Vt *);
-extern void func_0206e018(s32, u8 *, u8 *);
-extern s32 func_0206deac(s32);
-extern void func_0206e6ac(s32, u16, s32, u32, s32);
+extern void Unit_GetTilePosition(s32, u8 *, u8 *);
+extern s32 Unit_GetDirection(s32);
+extern void UnitActor_QueueAnimationByUnit(s32, u16, s32, u32, s32);
 extern void func_0206e3c8(s32, s32, s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 extern s32 func_0206cb50(void *, s32, s32, s32, s32, s32, s32, s32, u16, s32, s32, L *);
-extern void func_0206e100(s32);
+extern void UnitActor_QueueAnimationWaitByUnit(s32);
 extern void func_0206ee84(s32, s32, s32, s32);
 extern void func_02064058(void *, s32, s32);
 extern s32 func_0206ef30(void);
@@ -40,7 +40,7 @@ extern void func_0205cddc(void *, void *);
 extern void func_0205d69c(s32);
 extern void func_02082388(void *, Vt *, s32, s32, s32);
 extern void func_020ad788(void);
-extern void func_020642b0(void *, s32, s32);
+extern void UnitActor_QueueStateAnimationByUnit(void *, s32, s32);
 extern void func_02062034(void);
 static inline BOOL c400(s32 p) { return (Unit_GetProperty(p, 8) & 0x400) != 0; }
 static inline BOOL c1(s32 p) { return (Unit_GetProperty(p, 8) & 1) != 0; }
@@ -51,8 +51,8 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
     L loc;
     u8 q[2];
     func_0206ed34(vt);
-    func_0206e018(p2, &q[1], &q[0]);
-    if (p5 != 0xff) func_0206e6ac(p2, p5, func_0206deac(p2), 0, 0);
+    Unit_GetTilePosition(p2, &q[1], &q[0]);
+    if (p5 != 0xff) UnitActor_QueueAnimationByUnit(p2, p5, Unit_GetDirection(p2), 0, 0);
     if (p6 != 0) {
         func_0206e3c8(p2, 0x27, 0);
     } else {
@@ -63,9 +63,9 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
         vt->f(1);
     }
     r7 = 0;
-    if (func_0206cb50(a0, p2, p2, p7, p8, r7, p4, r7, p5, 1, r7, &loc) != 0) func_0206e100(p2);
+    if (func_0206cb50(a0, p2, p2, p7, p8, r7, p4, r7, p5, 1, r7, &loc) != 0) UnitActor_QueueAnimationWaitByUnit(p2);
     func_0206ee84(p2, p3, 0, p6);
-    func_0206e100(p2);
+    UnitActor_QueueAnimationWaitByUnit(p2);
     func_02064058((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2, 1);
     for (;;) {
         if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2) != 0 && func_0206ef30() != 0) break;
@@ -123,7 +123,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
         func_02070174((u8 *)Battle_GetContext() + 0x6c + 0xc400);
     }
     if (func_020adbe4() != 0) func_020ad788();
-    if (r4 != 0) func_020642b0((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2, 0);
+    if (r4 != 0) UnitActor_QueueStateAnimationByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, p2, 0);
     goto cond;
 body:
     Battle_GetContext()->vt->f(1);

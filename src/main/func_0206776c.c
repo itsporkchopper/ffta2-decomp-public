@@ -12,7 +12,7 @@ extern u32 func_020b82c8(u32 a, u32 b);
 extern u32 func_020b8664(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u32 func_0206fdb8(u8 *a, s32 b, u32 c, void *d, void *e);
-extern void func_0206d8f4(s32 a);
+extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern void func_020a0798(s32 a);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern void func_0205d83c(void *n, u8 *a, u8 *b);
@@ -49,20 +49,20 @@ extern u32 func_02066ab0(void);
 extern void func_020667ec(void);
 extern void func_020e7098(void);
 extern s32 func_020e70c0(void);
-extern void func_0203a94c(void *, const char *, ...);
+extern void ScriptVm_PushArguments(void *, const char *, ...);
 extern s32 func_0203a9c4(void *, u32, u32);
 extern u32 func_0207b874(void);
 extern void func_020ada80(void);
 extern void func_0203a770(s32, s32);
 extern void func_0208328c(s32);
 extern void func_02057958(u8 *p, s32 a);
-extern u32 func_0205ea6c(u32 a, u32 b);
+extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045c74(s32 a, s32 b, s32 c);
 extern s32 func_02045c24(s32 a, s32 b, s32 c);
 extern u32 func_020ec228(void *o, u32 id);
 extern void Unit_SetFlag(u32 a, u32 b, u32 c);
 extern void func_0207bbfc(u32, void *, void *, s32, s32, s32, s32, s32);
-extern void func_0206dfac(u32 a, s16 *b);
+extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
 extern s32 func_0206dd80(void);
 extern s32 func_020adb74(void);
@@ -73,7 +73,7 @@ extern void func_020660f4(void *, s32, s32);
 extern s32 func_020620c4(u32);
 extern void func_020e70fc(void);
 extern void func_020e70ac(void);
-extern s32 func_020643e8(u8 *);
+extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void func_0207270c(u32);
 extern const char data_0211c4cc[];
 extern const char data_0211c4d4[];
@@ -157,7 +157,7 @@ top:
         *(u32 *)(self + 0x208) = 0x80000276;
     }
     if (*(u32 *)(self + 0x208) & 0x80000000) goto e78;
-    func_0206d8f4(0);
+    Battle_SetUnitSelectionEnabled(0);
     if ((*(u32 *)(self + 0x208) & 0x8000000) == 0) goto fin;
     switch (*(u32 *)(self + 0x208) & 0xff) {
     case 1: case 2: case 3: case 4:
@@ -370,7 +370,7 @@ f230:
         MsgGroup_Unload(0x1e);
         MsgGroup_Unload(0x1f);
     } else {
-        func_0206dfac(A0, pos);
+        UnitActor_GetRenderPositionByUnit(A0, pos);
         func_0206ddd4(pos[0] - 0x80, pos[1] - 0x78, 0x10);
         r4 = 1;
         WAITWHILE(func_0206dd80() != 0)
@@ -425,7 +425,7 @@ wend:
         func_020477b8(F(u32, 0xc90c));
         r4 = 1;
         WAITWHILE(func_020e70c0() == 0)
-        func_0203a94c((void *)F(u32, 0xc910), data_0211c4d4);
+        ScriptVm_PushArguments((void *)F(u32, 0xc910), data_0211c4d4);
         func_0203a9c4((void *)F(u32, 0xc910), 2, 1);
         r4 = (u32)Battle_GetContext();
         *(u32 *)((u8 *)r4 + 0xc91c) = func_0207b874();
@@ -434,10 +434,10 @@ wend:
         func_0208328c(1);
         func_02057958(Battle_GetContext() + 0x1b8 + 0x9c00, 0x14);
         if (r5 == 0) {
-            if (func_02045c74(A, (u16)en[0].w.f0, func_0205ea6c(A, 0)) != 0 ||
-                func_02045c24(A, (u16)en[0].w.f0, func_0205ea6c(A, 0)) != 0)
+            if (func_02045c74(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0 ||
+                func_02045c24(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0)
                 en[0].fl.a2 = 1;
-            if (func_02045c24(A, (u16)en[0].w.f0, func_0205ea6c(A, 0)) != 0) {
+            if (func_02045c24(A, (u16)en[0].w.f0, Unit_GetNthWeapon(A, 0)) != 0) {
                 r11 = 0;
                 goto cp1c;
 cp1b:
@@ -520,7 +520,7 @@ fe:
     for (;;) {
         u8 *g = Battle_GetContext();
         s32 ret;
-        if (g == 0) ret = r5; else ret = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
+        if (g == 0) ret = r5; else ret = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
         if (ret != 0) break;
         WAIT(r4);
     }

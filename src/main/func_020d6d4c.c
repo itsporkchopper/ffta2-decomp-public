@@ -12,7 +12,7 @@ typedef struct {
 } O;
 extern u32 data_021315f0[];
 extern u32 func_ov000_01fff668(void *p, u32 v);
-extern s32 func_ov000_01ffeff4(void *p, u32 v);
+extern s32 Curve_EvaluateChannel(void *p, u32 v);
 extern void func_02004fa8(void *p);
 extern void func_0208ff48(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
@@ -54,7 +54,7 @@ void func_020d6d4c(O *o)
         o->c.a = 0x1f;
     }
     setfog(rgb, o->c.a);
-    o->f1fc = func_ov000_01ffeff4((u8 *)r + 0x94, o->f28);
+    o->f1fc = Curve_EvaluateChannel((u8 *)r + 0x94, o->f28);
     o->f1fc >>= 12;
     if (o->f1fc > 0x7f) {
         o->f1fc = 0x7f;

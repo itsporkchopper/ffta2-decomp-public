@@ -23,7 +23,7 @@ extern s16 data_ov008_02139c6c[];
 extern void func_ov008_02137bbc(s32 v);
 extern void func_ov008_02137748(u32 v);
 extern void func_ov008_021378d0(u32 v);
-extern void func_0205361c(void *p);
+extern void Obj_DestroyById(void *p);
 extern void Bg_SetSubScroll(u32 a, u32 b, s32 c);
 extern void func_02102d6c(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
 
@@ -39,11 +39,11 @@ void func_ov008_02137980(u32 mode)
         s->f0 = 0;
         s->f2 = 0;
         s->f4 = 0;
-        func_0205361c(data_ov008_02139b84);
+        Obj_DestroyById(data_ov008_02139b84);
         s->f3a = 0;
-        func_0205361c(data_ov008_02139b88);
+        Obj_DestroyById(data_ov008_02139b88);
         s->f3c = 0;
-        func_0205361c(data_ov008_02139b8c);
+        Obj_DestroyById(data_ov008_02139b8c);
         s->f3e = 0;
         func_ov008_02137748(0);
         func_ov008_02137748(1);

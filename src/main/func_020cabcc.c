@@ -4,8 +4,8 @@ typedef struct { u8 p[0x12]; u8 f12; u8 q[5]; } E;
 extern void func_020cab94(void);
 extern void SaveData_SetByteVariable(s32 a, s32 b);
 extern void SystemData_LoadTable(s32 a, s32 b);
-extern s32 func_020cae38(void);
-extern void func_020cae98(s32 a);
+extern s32 SystemData_PollLoads(void);
+extern void SystemData_FreeTable(s32 a);
 extern void func_0201e21c(s32 a);
 extern E *func_020cb20c(s32 a);
 extern void SaveData_SetFlag(u32 a, s32 b);
@@ -17,7 +17,7 @@ void func_020cabcc(void)
     SaveData_SetByteVariable(0x14, 1);
     SystemData_LoadTable(9, -1);
 w:
-    if (func_020cae38() == 0) {
+    if (SystemData_PollLoads() == 0) {
         func_0201e21c(1);
         goto w;
     }
@@ -29,5 +29,5 @@ body:
     i++;
 cond:
     if (i < 0x8a) goto body;
-    func_020cae98(9);
+    SystemData_FreeTable(9);
 }

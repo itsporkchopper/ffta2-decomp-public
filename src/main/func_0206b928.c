@@ -5,7 +5,7 @@ extern G *Battle_GetContext(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void func_ov007_02135800(s32 *, u8 *, s32);
-extern s32 func_020643e8(u8 *);
+extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void func_0206e4c4(s32, s32, s32);
 extern void func_020adca4(s32, s32);
 extern s32 UnitActor_FindByUnit(u8 *, s32);
@@ -47,7 +47,7 @@ b1: x1 = g[i];
 c1: if ((u32)i < 6) goto b1;
     goto c2;
 b2: Battle_GetContext()->vt->f(1);
-c2: if (Battle_GetContext() == 0) r = 1; else r = func_020643e8(Battle_GetContext()->f9db8);
+c2: if (Battle_GetContext() == 0) r = 1; else r = UnitActor_AreAllQueuesEmpty(Battle_GetContext()->f9db8);
     if (r == 0) goto b2;
     g = Battle_GetContext()->f940;
     i = 0;
@@ -81,7 +81,7 @@ b5: func_0206e4c4(*(s32 *)((u8 *)Battle_GetContext()->f940 + i * 4 + 0x18), 16, 
 c5: if ((u32)i < 6) goto b5;
     goto c6;
 b6: Battle_GetContext()->vt->f(1);
-c6: if (Battle_GetContext() == 0) r = 1; else r = func_020643e8(Battle_GetContext()->f9db8);
+c6: if (Battle_GetContext() == 0) r = 1; else r = UnitActor_AreAllQueuesEmpty(Battle_GetContext()->f9db8);
     if (r == 0) goto b6;
     {
         G *a = Battle_GetContext();

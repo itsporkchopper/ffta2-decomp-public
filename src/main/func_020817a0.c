@@ -15,7 +15,7 @@ extern s32 Unit_GetProperty(void *, s32);
 extern s32 Battle_GetContext(void);
 extern Q *UnitActor_FindByUnit(s32, void *);
 extern s32 func_02059654(void);
-extern void func_0206dfac(void *, void *);
+extern void UnitActor_GetRenderPositionByUnit(void *, void *);
 extern void func_0206ddd4(s32, s32, s32);
 extern s32 func_0206dd80(void);
 extern void func_0208158c(void *, s32, s32, void *);
@@ -24,7 +24,7 @@ extern s32 func_0206d7fc(void *);
 extern void func_0206e4c4(void *, s32, s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 func_02103248(void *);
-extern void func_0206e018(void *, void *, void *);
+extern void Unit_GetTilePosition(void *, void *, void *);
 extern s32 func_0210364c(void *, s32, s32);
 extern void func_020249c8(s32);
 extern s32 func_02103368(void *);
@@ -59,7 +59,7 @@ top:
         if (!hasf(n->f10)) goto adv;
     }
     if ((n->f18 & 0x7f) != 2 && sel == 0) {
-        func_0206dfac(n->f10, &w.x);
+        UnitActor_GetRenderPositionByUnit(n->f10, &w.x);
         func_0206ddd4(w.x - 0x80, w.y - 0x78, 0x10);
         goto c1;
 b1:
@@ -97,7 +97,7 @@ b3:
     s->f90c->f0c(1);
 c3:
     if (func_02103248(w.obj) == 0) goto b3;
-    func_0206e018(n->f10, &w.b1, &w.b0);
+    Unit_GetTilePosition(n->f10, &w.b1, &w.b0);
     goto c4;
 b4:
     s->f90c->f0c(1);

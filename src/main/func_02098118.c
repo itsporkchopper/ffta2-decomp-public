@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u32 Unit_GetProperty(void *, s32);
-extern void func_0206e018(void *, u8 *, u8 *);
+extern void Unit_GetTilePosition(void *, u8 *, u8 *);
 extern void *func_020ba268(u32, u32);
 extern s32 func_020455fc(void *, s32, s32, s32, s32, s32, s32);
 
@@ -15,7 +15,7 @@ void *func_02098118(void *a)
     void *t;
     s32 fl;
     if (z6(a)) return 0;
-    func_0206e018(a, &pr[1], &pr[0]);
+    Unit_GetTilePosition(a, &pr[1], &pr[0]);
     t = func_020ba268((u8)(pr[1] - 1), pr[0]);
     if (!z6(a)) {
         fl = 0;

@@ -7,7 +7,7 @@ extern s32 Text_IsControlCode(s32);
 extern s32 func_0204a9a0(u8 *);
 extern s32 Text_GetControlCode(s32);
 extern s32 func_020fa2ac(s32, s32);
-extern s32 func_02085414(s32, s32);
+extern s32 Text_GetLineWidth(s32, s32);
 extern s32 func_0204ba74(s32);
 extern void MI_CpuCopy8(u8 *, void *, u32);
 
@@ -23,7 +23,7 @@ s32 func_02085318(u8 *p)
         r4 = func_0204a9a0(p);
         switch (Text_GetControlCode(*p) - 10) {
         case 0:
-            return func_02085414(func_020fa2ac(r4, 0), 0);
+            return Text_GetLineWidth(func_020fa2ac(r4, 0), 0);
         case 2:
             return -r4;
         case 3:

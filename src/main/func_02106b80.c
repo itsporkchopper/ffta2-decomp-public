@@ -14,9 +14,9 @@ extern u32 func_020a4850(void *, u32);
 extern void func_020a4ed4(s32, s32);
 extern void func_020a512c(s32);
 extern void SystemData_LoadTable(s32, s32);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern s32 func_020a5178(void);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void func_020e0f28(void);
 
 void func_02106b80(S *a, s32 b)
@@ -51,7 +51,7 @@ void func_02106b80(S *a, s32 b)
         SystemData_LoadTable(0x1a, -1);
     }
     for (;;) {
-        if (func_020a3ef4() != 0 && func_020a5178() != 0 && func_020cae38() != 0) break;
+        if (UiResource_AreLoadsComplete() != 0 && func_020a5178() != 0 && SystemData_PollLoads() != 0) break;
         a->fc(1);
     }
     if (b != 0) return;

@@ -47,8 +47,8 @@ extern void func_0210ea28(void *p, void *q);
 extern u32 func_020bc1e8(u32 o);
 extern u32 func_020efde8(u32 o, u32 h, u32 c, void *out);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_021144c8(u32 a, void *p);
-extern void *func_021143f0(u32 a, u32 n);
+extern void ResourceHeap_Free(u32 a, void *p);
+extern void *ResourceHeap_Alloc(u32 a, u32 n);
 extern u32 func_020b6b4c(u32 a, void *p, u32 o, void *f);
 extern u32 func_020bbde8(u32 o, u32 a, u32 b, u32 c, void *d, u32 e, u32 f);
 
@@ -158,16 +158,16 @@ void func_0210eed0(u32 a)
             break;
         }
         }
-        if (data_02132634.f24) func_021144c8(4, data_02132634.f24);
-        data_02132634.f24 = func_021143f0(4, 0x100);
+        if (data_02132634.f24) ResourceHeap_Free(4, data_02132634.f24);
+        data_02132634.f24 = ResourceHeap_Alloc(4, 0x100);
         data_02132634.f2 = func_020b6b4c(0x20, data_02132634.f24, data_02132634.f14, &l.f);
         if (data_02132634.f2 <= 6) data_02132634.f1 = 1;
         else data_02132634.f1 = (data_02132634.f2 - 1) / 6 + 1;
-        if (data_02132634.f10) func_021144c8(4, data_02132634.f10);
-        data_02132634.f10 = func_021143f0(4, 0x80);
+        if (data_02132634.f10) ResourceHeap_Free(4, data_02132634.f10);
+        data_02132634.f10 = ResourceHeap_Alloc(4, 0x80);
         MI_CpuFill8(data_02132634.f10, 0, 0x80);
-        if (data_02132634.f18) func_021144c8(4, data_02132634.f18);
-        data_02132634.f18 = func_021143f0(4, 0x80);
+        if (data_02132634.f18) ResourceHeap_Free(4, data_02132634.f18);
+        data_02132634.f18 = ResourceHeap_Alloc(4, 0x80);
         i = 0;
         goto c4;
     b4:

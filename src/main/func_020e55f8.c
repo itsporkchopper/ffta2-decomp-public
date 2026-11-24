@@ -34,7 +34,7 @@ extern u32 func_020e1a00(O *o, u32 p);
 extern u32 func_020e1ba8(O *o, u32 p);
 extern u32 func_020e1bf4(O *o, u32 p);
 extern u32 Pad_GetPressed();
-extern u32 func_020ca450();
+extern u32 Touch_GetFlags();
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern void UiObj_HideTree(O *o);
 extern void UiObj_RequestDestroy(O *o);
@@ -51,8 +51,8 @@ extern u32 func_020afa64();
 extern void func_020af900(u32 v);
 extern void func_020e62b4(u32 h, u32 v);
 extern void func_020e62e0(u32 h, void *p);
-extern void func_02042460(void *p, u32 v);
-extern void func_02042534(u32 a, u32 b, u32 c);
+extern void SndPlayer_Start(void *p, u32 v);
+extern void SndPlayer_FadeVolume(u32 a, u32 b, u32 c);
 extern const u32 data_0211b188[];
 extern u32 func_020a2aac(u32 v);
 extern void func_020a2ae8(u32 v);
@@ -116,7 +116,7 @@ top:
     case 6: {
         u32 t = Pad_GetPressed();
         if (e->p & t) r6 = 1;
-        t = func_020ca450();
+        t = Touch_GetFlags();
         if (t & 2) r6 = 1;
         break;
     }
@@ -125,7 +125,7 @@ top:
         u32 mask = (u16)x;
         u16 lim = (s32)x >> 16;
         u32 held = Pad_GetPressed();
-        u32 st = func_020ca450();
+        u32 st = Touch_GetFlags();
         if (o->b3 == 0) {
             o->fa4 = 0;
             o->b3 = 1;
@@ -244,7 +244,7 @@ top:
         r6 = 1;
         break;
     case 21:
-        if (e->p != 0) func_02042460((void *)e->p, 0);
+        if (e->p != 0) SndPlayer_Start((void *)e->p, 0);
         r6 = 1;
         break;
     case 22: {
@@ -264,7 +264,7 @@ top:
     }
     case 23: {
         C23 *p = (C23 *)e->p;
-        if (p != 0) func_02042534(p->w0, p->h6, p->h4);
+        if (p != 0) SndPlayer_FadeVolume(p->w0, p->h6, p->h4);
         r6 = 1;
         break;
     }

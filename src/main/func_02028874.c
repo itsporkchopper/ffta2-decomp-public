@@ -17,13 +17,13 @@ typedef struct {
     P *p;
 } S;
 
-extern void func_ov000_01ffe028(void *a, void *b, s32 c);
+extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
 extern void Vec3_AddTo(void *a, void *b);
 extern void func_ov000_01ffe980(void *a, void *b);
 extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
 extern void func_ov000_01ffe528(void *a, void *b, void *c);
-extern void func_ov000_01ffd224(void *a);
-extern void func_ov000_01ffd29c(void *a, void *b);
+extern void Mtx_SetCurrent(void *a);
+extern void Mtx_TransformPoint(void *a, void *b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
 extern void func_02028b74(void *self, void *v);
@@ -35,7 +35,7 @@ void func_02028874(S *self, void *arg)
 {
     V v;
     Mt m;
-    func_ov000_01ffe028((u8 *)self + 0x90, self, self->p->a0);
+    Mtx_BuildFromRotation((u8 *)self + 0x90, self, self->p->a0);
     if (self->p->a1 == 0) Vec3_AddTo(&self->v80, arg);
     switch (self->p->a3) {
     case 2:
@@ -86,8 +86,8 @@ void func_02028874(S *self, void *arg)
         goto again;
     }
     if (self->p->a1 != 0) {
-        func_ov000_01ffd224(self);
-        func_ov000_01ffd29c(&self->v80, &self->v80);
+        Mtx_SetCurrent(self);
+        Mtx_TransformPoint(&self->v80, &self->v80);
         Vec3_AddTo(&self->v80, arg);
     }
     self->m1 = self->m0;

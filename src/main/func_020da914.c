@@ -7,10 +7,10 @@ extern void SaveData_SetByteVariable(s32, s32);
 extern void func_020cb968(s32, s32);
 extern s32 func_020cba64(void);
 extern void SystemData_LoadTable(s32, s32);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void func_020966f0(s32);
 extern void func_020cba08(void);
-extern void func_020cae98(s32);
+extern void SystemData_FreeTable(s32);
 extern void func_020da8c4(void);
 extern s32 func_02091bfc(void);
 extern void func_020da8f4(void);
@@ -32,11 +32,11 @@ c1:
 b2:
     t->f0c(1);
 c2:
-    if (func_020cae38() == 0) goto b2;
+    if (SystemData_PollLoads() == 0) goto b2;
     func_020966f0(1);
     func_020cba08();
-    func_020cae98(2);
-    func_020cae98(3);
+    SystemData_FreeTable(2);
+    SystemData_FreeTable(3);
     func_020da8c4();
     goto c3;
 b3:

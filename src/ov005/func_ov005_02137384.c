@@ -5,7 +5,7 @@ typedef struct P { u8 pad[0x9e]; s16 s9e; u8 p1[2]; s16 sa2; s16 sa4; s16 sa6; s
 typedef struct O { u8 pad[0x7c]; P *p; } O;
 extern B *func_020e89a0(void);
 extern void *UiElement_FindById(void *, s32);
-extern void func_020afb64(void *, u8);
+extern void UiElement_SetVisibleWithChildren(void *, u8);
 extern void func_020b020c(void *, u16, s32);
 
 s32 func_ov005_02137384(O *o, void *w, s32 unused, u32 id)
@@ -22,7 +22,7 @@ s32 func_ov005_02137384(O *o, void *w, s32 unused, u32 id)
     }
     if (v == id) eq = 1;
     else eq = 0;
-    func_020afb64(UiElement_FindById(w, 0), eq);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(w, 0), eq);
     b = func_020e89a0();
     switch (id) {
     case 0:

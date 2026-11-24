@@ -9,7 +9,7 @@ typedef struct {
 } O;
 
 extern void func_020a2ae8(u32);
-extern void func_ov012_02135ce8(void *);
+extern void NameEntry_CommitText(void *);
 extern void func_ov012_021363e0(O *);
 
 void func_ov012_02136594(O *o)
@@ -19,6 +19,6 @@ void func_ov012_02136594(O *o)
         return;
     }
     func_020a2ae8(1);
-    func_ov012_02135ce8(o->c);
+    NameEntry_CommitText(o->c);
     func_ov012_021363e0(o);
 }

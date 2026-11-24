@@ -1,7 +1,7 @@
 #include "types.h"
 extern void func_02084a08(void);
 extern s32 Scene_GetCurrentId(void);
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 extern void func_020a4c2c();
 extern void func_02053350(void);
 extern void func_0204bf04(void);
@@ -25,7 +25,7 @@ void func_02083fd0(void)
         func_020a4c2c(0);
         func_02053350();
         func_0204bf04();
-        switch (func_0201f568()) {
+        switch (Scene_GetSubmode()) {
         case 0:
             func_020aa33c();
             func_020e66c4();

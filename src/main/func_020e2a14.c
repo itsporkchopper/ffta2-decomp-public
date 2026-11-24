@@ -25,7 +25,7 @@ typedef struct {
 } O;
 
 extern s32 Obj_GetStateById(s32 h);
-extern void func_0205361c(s32 *h);
+extern void Obj_DestroyById(s32 *h);
 extern void ResourceLoad_RequestDestroy(void *p);
 
 void func_020e2a14(O *o)
@@ -37,7 +37,7 @@ void func_020e2a14(O *o)
         o->f78_7 = 1;
     }
     if (Obj_GetStateById(o->fdc) != 6) {
-        func_0205361c(&o->fdc);
+        Obj_DestroyById(&o->fdc);
     }
     o->fdc = -1;
     o->fa8_6 = 1;

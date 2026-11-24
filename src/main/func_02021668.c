@@ -43,7 +43,7 @@ extern struct {
 } data_02127d0c;
 
 extern void func_020304b8(u32);
-extern void func_020304c8(void);
+extern void Mem_ResetAllocMode(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 func_0202782c(void *);
@@ -108,9 +108,9 @@ u32 func_02021668(u8 a, void *src, u32 size, u8 d)
     *(u32 *)((u8 *)x + 0x208) = 0;
     *(u32 *)((u8 *)x + 0x214) = 0;
     *(u32 *)((u8 *)x + 0x218) = 0;
-    func_020304c8();
+    Mem_ResetAllocMode();
     return p->f0;
 fail:
-    func_020304c8();
+    Mem_ResetAllocMode();
     return 0;
 }

@@ -65,7 +65,7 @@ extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_ov007_0213e2a4(u32 a);
 extern u32 func_ov007_0213d91c(u32 a, u32 b, void *c, u32 d);
 extern u32 func_ov007_02133f74(S *a, s32 i);
-extern void func_ov007_0213de9c(u32 a);
+extern void MenuWidget_Destroy(u32 a);
 extern void func_ov007_021342a4(S *a, s32 idx, void *src, s32 cnt, s32 flag);
 extern u32 func_ov007_0213451c(S *a);
 extern void func_ov007_021340a4(S *a);
@@ -76,10 +76,10 @@ extern BOOL func_ov007_02133fdc(S *a);
 extern BOOL func_020f5230(u32 a);
 extern u32 func_020e6010(Q *q);
 extern void func_020e5354(void);
-extern void func_ov007_0213dda4(u32 a);
+extern void MenuWidget_CloseTree(u32 a);
 extern void func_ov007_0213413c(S *a, u32 b);
 extern void func_ov007_021344ac(S *a);
-extern u32 func_ov007_02135614(void);
+extern u32 ClanPub_GetResource(void);
 extern u8 *func_ov007_02133f48(S *a);
 extern u32 func_ov007_02133f08(u32 a, u32 b, u32 c, u32 d);
 extern void func_ov007_0213450c(void);
@@ -116,7 +116,7 @@ u32 func_ov007_02134580(S *a, u32 state)
         break;
     case 4:
         if (a->f2c8 != 0) {
-            func_ov007_0213de9c(a->f2c8);
+            MenuWidget_Destroy(a->f2c8);
         }
         func_ov007_021342a4(a, a->idx, a->fb4, 6, 1);
         r4 = func_ov007_0213451c(a);
@@ -181,12 +181,12 @@ u32 func_ov007_02134580(S *a, u32 state)
         }
         break;
     case 8:
-        func_ov007_0213dda4(a->f2c8);
+        MenuWidget_CloseTree(a->f2c8);
         func_ov007_0213413c(a, 0);
         break;
     case 10:
         func_ov007_021344ac(a);
-        k = func_ov007_02135614();
+        k = ClanPub_GetResource();
         e = func_ov007_02133f48(a);
         if (a->b7 == 0) {
             MI_CpuCopy8(e, a->fac, 0x20);
@@ -198,7 +198,7 @@ u32 func_ov007_02134580(S *a, u32 state)
     case 11:
         func_ov007_0213450c();
         if (a->f2c0 != 0) {
-            func_ov007_0213dda4(a->f2c0);
+            MenuWidget_CloseTree(a->f2c0);
             func_020a2ae8(5);
         }
         break;
@@ -219,14 +219,14 @@ u32 func_ov007_02134580(S *a, u32 state)
         break;
     case 15:
         if (a->f2c0 != 0) {
-            func_ov007_0213dda4(a->f2c0);
+            MenuWidget_CloseTree(a->f2c0);
         }
         if (a->f2c8 != 0) {
-            func_ov007_0213dda4(a->f2c8);
+            MenuWidget_CloseTree(a->f2c8);
         }
         func_ov007_0213413c(a, 0);
         if (a->f2c4 != 0) {
-            func_ov007_0213dda4(a->f2c4);
+            MenuWidget_CloseTree(a->f2c4);
             func_020a2ae8(5);
         }
         func_0208a49c(1, 3, 0x10, 0);

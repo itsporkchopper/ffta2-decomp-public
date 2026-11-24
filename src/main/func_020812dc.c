@@ -15,7 +15,7 @@ extern s32 func_0207c5c4(A *);
 extern void func_02080f38(S *, A *);
 extern s32 func_0207c448(A *);
 extern void func_0207f324(S *, A *, void *);
-extern s32 func_020643e8(s32);
+extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern void func_0207c410(void *);
 extern void func_02080e44(S *, A *);
 extern void func_0206dbec(void);
@@ -57,7 +57,7 @@ void func_020812dc(S *s, A *a)
         if (Battle_GetContext() == 0) {
             v = 1;
         } else {
-            v = func_020643e8(Battle_GetContext() + 0x9db8);
+            v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x9db8);
         }
     } while (v == 0);
     func_0207c410(&w.b[0xc]);
@@ -70,7 +70,7 @@ void func_020812dc(S *s, A *a)
         if (Battle_GetContext() == 0) {
             v = 1;
         } else {
-            v = func_020643e8(Battle_GetContext() + 0x9db8);
+            v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x9db8);
         }
     } while (v == 0);
     for (;;) {

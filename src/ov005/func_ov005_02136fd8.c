@@ -12,7 +12,7 @@ extern void *UiElement_FindById(void *, s32);
 extern void func_020b020c(void *, u16, s32);
 extern H *func_020e89a0(void);
 extern void func_020afc78(void *, s32, s32);
-extern void func_020afb64(void *, s32);
+extern void UiElement_SetVisibleWithChildren(void *, s32);
 
 s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
 {
@@ -57,7 +57,7 @@ s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
     r->fl |= 0x20000000;
     q = UiElement_FindById(w, 0xd);
     q->f = n;
-    func_020afb64(UiElement_FindById(w, 0xf), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(w, 0xf), 0);
     return 1;
 }
 

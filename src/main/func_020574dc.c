@@ -4,9 +4,9 @@ extern char abs_0000000d[];
 extern s8 data_02129a68[];
 extern s32 func_020917cc(void);
 extern void func_020917dc(s32 v);
-extern void func_02041dd0(s32 v);
+extern void Overlay_LoadSlot(s32 v);
 extern s32 Wireless_Main(O *o);
-extern void func_02041e10(void);
+extern void Overlay_UnloadCurrent(void);
 void func_020574dc(O *o)
 {
     s32 one;
@@ -19,10 +19,10 @@ void func_020574dc(O *o)
         o->cb(one);
     }
     func_020917dc(2);
-    func_02041dd0((s32)abs_0000000d);
+    Overlay_LoadSlot((s32)abs_0000000d);
     data_02129a68[2] = Wireless_Main(o);
     data_02129a68[0] = 0;
-    func_02041e10();
+    Overlay_UnloadCurrent();
     for (;;) {
         one = 1;
         o->cb(one);

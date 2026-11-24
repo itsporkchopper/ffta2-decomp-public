@@ -6,7 +6,7 @@ extern void MI_StopDma(u32);
 extern void OS_SetIrqMask(u32);
 extern void OS_ResetRequestIrqMask(u32);
 extern void func_02008c4c(u32);
-extern void func_01ff81e4(void);
+extern void OSi_DoResetSystem(void);
 void func_02008c78(u32 arg) {
     s32 cond = (*(vu16 *)0x027ffc40 == 2) ? 1 : 0;
     if (cond != 0) {
@@ -21,5 +21,5 @@ void func_02008c78(u32 arg) {
     OS_ResetRequestIrqMask(-1);
     *(vu32 *)0x027ffc20 = arg;
     func_02008c4c(0x10);
-    func_01ff81e4();
+    OSi_DoResetSystem();
 }

@@ -12,18 +12,18 @@ extern void func_02049b38(s32, s32);
 extern N *func_0207b998(void *);
 extern N *func_0207b9a0(void *, N *);
 extern s32 Unit_GetProperty(void *, s32);
-extern void func_0206e018(void *, void *, void *);
+extern void Unit_GetTilePosition(void *, void *, void *);
 extern void func_020fa810(s32);
 extern s32 func_02022f10(void);
 extern s32 func_020242f0(s32, s32);
 extern void func_020496cc(s32, void *);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_0206deac(void *);
+extern s32 Unit_GetDirection(void *);
 extern void func_020250a8(void *, s32);
 extern void func_0202443c(void *);
 extern s32 func_020496a4(s32);
 extern s32 Battle_GetContext(void);
-extern s32 func_020643e8(s32);
+extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 func_0206ef30(void);
 extern s32 func_0205d368(void *, void *, s32, s32);
@@ -49,7 +49,7 @@ void func_02081f24(u8 *s, void *list, T *t)
     goto c0;
 b0:
     w.b2 = Unit_GetProperty(n->f10, 2);
-    func_0206e018(n->f10, &w.b1, &w.b0);
+    Unit_GetTilePosition(n->f10, &w.b1, &w.b0);
     func_020fa810((u8)n->f18);
     h = func_020242f0(func_02022f10(), 1);
     func_020496cc(h, t);
@@ -64,7 +64,7 @@ b0:
     w.o.f10 = (void *)func_02081e54;
     w.o.f21 = w.b0;
     w.o.f18 = (void *)func_02081e54;
-    func_020250a8(w.o.f24, func_0206deac(n->f10));
+    func_020250a8(w.o.f24, Unit_GetDirection(n->f10));
     func_0202443c(&w.o);
 l1:
     t->f0c(1);
@@ -72,7 +72,7 @@ l1:
     if (Battle_GetContext() == 0) {
         v = 1;
     } else {
-        v = func_020643e8(Battle_GetContext() + 0x9db8);
+        v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x9db8);
     }
     if (v == 0) goto l1;
 l2:

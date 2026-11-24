@@ -2,7 +2,7 @@
 
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
-extern void func_0204abc8(void *a, u32 b);
+extern void Text_Copy(void *a, u32 b);
 extern void func_0204acf4(void *a, void *b, u32 c);
 extern void func_020e0d58(u32 a, void *b);
 extern u8 data_ov007_02142984[];
@@ -18,7 +18,7 @@ void func_ov007_02136df4(u8 *p, u32 idx)
     p[0x84] = idx;
     MI_CpuFill8(data_ov007_02142984, 0, 0x3e);
     r = Msg_GetString(0x4274, 0, 0);
-    func_0204abc8(data_ov007_02142984, r);
+    Text_Copy(data_ov007_02142984, r);
     v = data_ov007_021425ea[idx];
     if (v != 0xffff) {
         r = Msg_GetString(v, 0, 0);

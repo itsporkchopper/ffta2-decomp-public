@@ -5,14 +5,14 @@ extern void func_ov012_021331e0(void);
 extern void func_ov012_02133460(u8 *);
 extern s32 func_ov012_02133494(u8 *);
 extern void func_ov012_02133294(void);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void func_ov012_021332dc(u8 *);
 extern void func_ov012_0213342c(u8 *);
 extern void func_ov012_02133638(u8 *);
 extern void func_ov012_02133610(u8 *);
 extern void func_ov012_021334e4(u8 *);
 extern s32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 
 void CharaMake_StateStep(u32 *self) {
@@ -34,7 +34,7 @@ void CharaMake_StateStep(u32 *self) {
         self[2] = 1;
         break;
     case 6:
-        if (func_020a3ef4() == 0) return;
+        if (UiResource_AreLoadsComplete() == 0) return;
         func_ov012_021332dc(p);
         *(s8 *)(p + 0x28) = 0;
         *(s8 *)(p + 0x2c) = 0;
@@ -109,7 +109,7 @@ void CharaMake_StateStep(u32 *self) {
         if (*(s16 *)(p + 0x2a) < 0x20) *(s16 *)(p + 0x2a) = *(s16 *)(p + 0x2a) + 1;
         if (*(s16 *)(p + 0x2a) == 0x20) {
             r = Pad_GetPressed();
-            if (func_020ca450() & 2) {
+            if (Touch_GetFlags() & 2) {
                 if (Touch_GetPos(&b1, &b0) != 0) r = 1;
             }
             if (r & 1) {

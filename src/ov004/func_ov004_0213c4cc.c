@@ -33,14 +33,14 @@ extern void func_ov004_0213bf1c(C *);
 extern void func_ov004_0213b74c(void);
 extern void func_ov004_0213b380(void);
 extern void func_020e0efc(s32, s32, s32);
-extern void func_020e0ac0(s32, s32, s32, s32);
+extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void UiObj_SetVisible(Obj *, s32);
 extern void func_020a2ae8(s32);
 extern void func_020e0bfc(s32, s32);
 extern s32 Pad_GetPressed(void);
 extern void func_020ca4ac(void);
-extern s32 func_020e0cc0(s32);
-extern void func_020e0b90(s32);
+extern s32 UiTextPanel_GetTouchStateById(s32);
+extern void UiTextPanel_HideById(s32);
 extern void UiObj_RequestDestroy(Obj *);
 extern s32 func_020b204c(Obj *);
 extern u8 *SaveData_GetMainBlock(void);
@@ -87,10 +87,10 @@ w1:
     flag = flag2 = *(s8 *)(gAuction.g + 0x8d9d);
     if (flag != 0) {
         func_020e0efc(0, 0, -0xac);
-        func_020e0ac0(0, 0x80, 0x3e98, 0);
+        UiTextPanel_Show(0, 0x80, 0x3e98, 0);
     }
     func_020e0efc(2, 0, 0xad);
-    func_020e0ac0(1, 0x81, 0x23de, 0);
+    UiTextPanel_Show(1, 0x81, 0x23de, 0);
     UiObj_SetHitTestEnabled(r4->f7c, 0);
     UiObj_SetVisible(r4, 0);
     if (flag2 == 0) {
@@ -131,7 +131,7 @@ loop:
     }
     k = Pad_GetPressed();
     if (flag2 != 0) {
-        if (func_020e0cc0(0x80) == 3) {
+        if (UiTextPanel_GetTouchStateById(0x80) == 3) {
             k = 0x400;
             func_020ca4ac();
             a->cb(1);
@@ -169,8 +169,8 @@ loop:
     goto loop;
 done:
     func_020e8964(a, 1);
-    func_020e0b90(0x80);
-    func_020e0b90(0x81);
+    UiTextPanel_HideById(0x80);
+    UiTextPanel_HideById(0x81);
     UiObj_RequestDestroy(r11);
     UiObj_RequestDestroy(r4);
     k = 1;

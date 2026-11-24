@@ -68,7 +68,7 @@ typedef struct {
 typedef struct { u8 pad[4]; struct { u8 pad[8]; s32 cnt; } *list; } G;
 
 extern const u8 data_0211c3d8[], data_0211c3e4[];
-extern G data_021299e8;
+extern G gObjManager;
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_0204e430(Obj *);
@@ -142,7 +142,7 @@ Obj *func_020544b4(Par *p, u32 a, s32 b)
         s->h1e = 0x7fff;
         s->b20 = 0x1f;
     }
-    o->id = data_021299e8.list->cnt;
+    o->id = gObjManager.list->cnt;
     o->kind = 1;
     switch (o->f37c) {
     case 0:
@@ -337,7 +337,7 @@ blast:
     i++;
 clast:
     if (i < 10) goto blast;
-    DList_Append(o, data_021299e8.list);
-    data_021299e8.list->cnt++;
+    DList_Append(o, gObjManager.list);
+    gObjManager.list->cnt++;
     return o;
 }

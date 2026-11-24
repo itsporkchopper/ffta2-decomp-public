@@ -25,7 +25,7 @@ data_027e12c0 kind:bss addr:0x027e12c0
 data_027e12c8 kind:bss addr:0x027e12c8
 data_027e12d0 kind:bss addr:0x027e12d0
 data_027e12e8 kind:bss addr:0x027e12e8
-data_027e1328 kind:bss addr:0x027e1328
+gCurrentTransformMatrix kind:bss addr:0x027e1328
 data_027e1338 kind:bss addr:0x027e1338
 data_027e1348 kind:bss addr:0x027e1348
 data_027e1358 kind:bss addr:0x027e1358

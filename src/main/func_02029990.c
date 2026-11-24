@@ -8,7 +8,7 @@ extern void func_020284b8(u8 *a, s32 b, V *c, V *d, V *e, s32 f);
 extern void func_020283a0(u8 *a, s32 b, V *c, V *d, V *e);
 extern s32 func_ov000_01ffe910(V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
-extern s32 func_ov000_01ffeff4(u8 *a, s32 b);
+extern s32 Curve_EvaluateChannel(u8 *a, s32 b);
 extern void func_ov000_01ffe980(V *a, V *b);
 extern void func_ov000_01ffe444(V *a, s32 b);
 extern void Vec3_AddTo(V *a, V *b);
@@ -50,7 +50,7 @@ s32 func_02029990(S *self, u32 unused)
     e = FX_Div(l2, t) + (a << 1);
     l2 = a << 1;
     l3 = 0x1000 - FX_Div(l3, t);
-    r = func_ov000_01ffeff4(d + 0x2b4, self->f0f0);
+    r = Curve_EvaluateChannel(d + 0x2b4, self->f0f0);
     if (r < a) {
         if (l2 == 0) {
             out = A;

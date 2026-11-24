@@ -8,7 +8,7 @@ extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern s32 func_0210dd54(u32 v);
-extern void func_020835f8(u32 a, u8 *b, void *c, u32 d);
+extern void TransferQueue_PushAndFree(u32 a, u8 *b, void *c, u32 d);
 
 void func_0210e294(u32 sel0, u32 v)
 {
@@ -30,5 +30,5 @@ void func_0210e294(u32 sel0, u32 v)
     MI_CpuCopy8(g + 0x400, buf + 0x80, 0x80);
     MI_CpuCopy8(g + 0x80, buf + 0x100, 0x80);
     MI_CpuCopy8(g + 0x480, buf + 0x180, 0x80);
-    func_020835f8(0x23, data_02132ae0.f1c + sel, buf, 0x200);
+    TransferQueue_PushAndFree(0x23, data_02132ae0.f1c + sel, buf, 0x200);
 }

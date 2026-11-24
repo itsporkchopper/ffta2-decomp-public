@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-extern s32 func_0205d774(u32 a, u32 b);
+extern s32 Unit_FindAtTile(u32 a, u32 b);
 extern u32 func_02090298(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern void MATH_QSort(u32 *list, s32 n, s32 sz, void *cmp, s32 z);
@@ -26,7 +26,7 @@ s32 func_02063204(u32 *list, s32 n, u8 *pairs, s32 cnt)
     goto cond;
 body:
     p = pairs + i * 2;
-    if (func_0205d774(p[0], p[1]) != 0) goto next;
+    if (Unit_FindAtTile(p[0], p[1]) != 0) goto next;
     f = func_02090298(p[0], p[1]);
     if (f & 0x200) {
         j = 0;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_0205ec60(void *n, u32 x);
+extern void UnitActor_SetPaletteUpdatesEnabled(void *n, u32 x);
 extern u32 func_0205ebac(void *o, void *n, u32 *out);
 extern void func_0205ed58(void *o, void *n);
 extern void func_0205e924(void *n);
@@ -20,7 +20,7 @@ void func_0205ece8(u8 *o, u32 x)
     p = &tmp;
     goto cond;
 body:
-    func_0205ec60(n, x);
+    UnitActor_SetPaletteUpdatesEnabled(n, x);
     if (x != 0) {
         if (func_0205ebac(o, n, p) != 0) {
             n->e8 = tmp;

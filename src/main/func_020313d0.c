@@ -14,7 +14,7 @@ extern u32 *data_02128b80;
 extern void func_0202fc14(s32 a, void *o);
 extern void func_02031abc(void *o, void *x);
 extern s32 FX_ModS32(s32 a, u32 b);
-extern s32 func_ov000_01ffeff4(void *a, s32 b);
+extern s32 Curve_EvaluateChannel(void *a, s32 b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void Vec3_AddTo(V4 *a, V4 *b);
 extern void func_ov000_01ffe444(V4 *a, s32 b);
@@ -53,10 +53,10 @@ s32 func_020313d0(Q *o, X *x, s32 dt)
         o->f28 = o->f24;
     }
     if (o->p10->b44 >= 0xa0) return n;
-    m7 = o->f34 * func_ov000_01ffeff4(o->p10, o->f28);
+    m7 = o->f34 * Curve_EvaluateChannel(o->p10, o->f28);
     r4 = m7 >> 12;
-    r8 = o->f3c + func_ov000_01ffeff4((u8 *)o->p10 + 0x20, o->f28);
-    fv = o->f38 + func_ov000_01ffeff4((u8 *)o->p10 + 0x10, o->f28);
+    r8 = o->f3c + Curve_EvaluateChannel((u8 *)o->p10 + 0x20, o->f28);
+    fv = o->f38 + Curve_EvaluateChannel((u8 *)o->p10 + 0x10, o->f28);
     o->f1d8 = r4;
     o->f1e0 = r8;
     o->f1dc = fv;

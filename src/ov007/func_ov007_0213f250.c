@@ -10,10 +10,10 @@ extern u32 func_020f513c(u32 a);
 extern u8 *func_020cb288(u32 a);
 extern Ent *UiElement_FindById(u8 *p, u32 n);
 extern void func_020b020c(Ent *e, u32 a, u32 b);
-extern void func_020afb64(Ent *e, u32 a);
+extern void UiElement_SetVisibleWithChildren(Ent *e, u32 a);
 extern void func_020afc78(Ent *e, u32 a, u32 b);
 extern u32 func_ov007_0213e2a4(u32 a);
-extern void func_020b0b90(Ent *e, u32 a);
+extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
 extern void func_020f5ad4(u32 a, u8 *b, u32 c);
 extern void func_020b37c4(u32 a, s32 b, u32 c, u32 d);
@@ -47,7 +47,7 @@ void func_ov007_0213f250(u8 *p, u32 id)
     e = UiElement_FindById(p + 0x24, 0x14);
     e->f = on;
     e2 = UiElement_FindById(p + 0x24, 0x11);
-    func_020afb64(e2, (u8)on);
+    UiElement_SetVisibleWithChildren(e2, (u8)on);
     if (on) {
         func_020afc78(e2, 0, ((u8 *)r5)[2]);
     }
@@ -56,7 +56,7 @@ void func_ov007_0213f250(u8 *p, u32 id)
     on = (r5 == 0) ? 0 : (on = 0, 1);
     e2->f = on;
     if (on) {
-        func_020b0b90(e2, data_ov007_02142868[(u32)r5]);
+        UiImage_SetTextureRectIndex(e2, data_ov007_02142868[(u32)r5]);
         UiImage_SetPaletteIndex(e2, data_ov007_02142870[(u32)r5]);
     }
     e = UiElement_FindById(p + 0x24, 0x19);

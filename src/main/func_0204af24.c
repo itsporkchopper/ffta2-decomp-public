@@ -9,9 +9,9 @@ typedef struct {
     s32 pad10[2];
 } P;
 
-extern s32 func_0204ab30(u8 *s);
+extern s32 Text_GetLineLength(u8 *s);
 extern s32 func_0204ac60(u8 *d, u8 *s, u8 *t);
-extern s32 func_0204abc8(u8 *d, u8 *s);
+extern s32 Text_Copy(u8 *d, u8 *s);
 extern u8 func_0204a9a8(s32 v);
 extern u8 func_0204a9b4(s32 v);
 extern u8 func_0204a9c8(s32 v);
@@ -45,7 +45,7 @@ s32 func_0204af24(u8 *dst, P *p)
         base = 0;
         out = dst;
     } else if (p->mode == 1) {
-        base = func_0204ab30(dst);
+        base = Text_GetLineLength(dst);
         out = buf;
     }
     t = p->type;
@@ -150,14 +150,14 @@ c4:
         if (p->mode == 1) func_0204ac60(dst, dst, out);
         return n + 1 + base;
     case 8:
-        func_0204abc8(out, func_020fa2ac(p->f8, 0));
+        Text_Copy(out, func_020fa2ac(p->f8, 0));
         if (p->mode == 1) func_0204ac60(dst, dst, out);
-        return func_0204ab30(dst) + 1;
+        return Text_GetLineLength(dst) + 1;
     case 9:
         out[0] = func_0204aa4c(0xb);
         out[1] = func_0204aa58(0xb, (s32)p->f8);
         out[2] = 0;
         if (p->mode == 1) func_0204ac60(dst, dst, out);
-        return func_0204ab30(dst) + 1;
+        return Text_GetLineLength(dst) + 1;
     }
 }

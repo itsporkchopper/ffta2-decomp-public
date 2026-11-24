@@ -7,7 +7,7 @@ extern s32 FX_Sqrt(s32 a);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
-extern s32 func_0201ecf0(void *p);
+extern s32 LineStepper_IsDone(void *p);
 extern void func_020991a8(S *s);
 void func_0209a774(S *s)
 {
@@ -39,9 +39,9 @@ void func_0209a774(S *s)
         LineStepper_Step(o->e1);
         LineStepper_Step(o->e2);
         func_0206e0bc(o->f8, *(s16 *)o->e0, *(s16 *)o->e1, *(s16 *)o->e2);
-        if (func_0201ecf0(o->e0) == 0) return;
-        if (func_0201ecf0(o->e1) == 0) return;
-        if (func_0201ecf0(o->e2) != 0) o->fd = 2;
+        if (LineStepper_IsDone(o->e0) == 0) return;
+        if (LineStepper_IsDone(o->e1) == 0) return;
+        if (LineStepper_IsDone(o->e2) != 0) o->fd = 2;
         break;
     case 2:
         func_020991a8(s);

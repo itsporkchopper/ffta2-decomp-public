@@ -7,7 +7,7 @@ typedef struct Q { u8 pad[2]; u8 m; u8 kind : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1
 extern u32 data_ov007_021427e0[];
 extern Ent *UiElement_FindById(u8 *p, u32 n);
 extern void func_ov007_0213f820(u8 *p, u32 v, s16 *o);
-extern void func_020b0b90(Ent *e, u32 a);
+extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
 
 #pragma opt_lifetimes off
@@ -83,7 +83,7 @@ cond:
     e = UiElement_FindById(base, 0xb);
     e->f = on;
     if (on) {
-        func_020b0b90(e, a);
+        UiImage_SetTextureRectIndex(e, a);
         UiImage_SetPaletteIndex(e, b);
     }
     on = q->b5 ? 1 : 0;
@@ -93,7 +93,7 @@ cond:
     e = UiElement_FindById(base, 0xa);
     e->f = on;
     if (on) {
-        func_020b0b90(e, (u8)(q->b6 ? 0x20 : 0x1f));
+        UiImage_SetTextureRectIndex(e, (u8)(q->b6 ? 0x20 : 0x1f));
     }
     return 1;
 }

@@ -64,8 +64,8 @@ extern void *func_0210b5a8(s32 a, void *b, s32 c);
 extern void *func_0210bca4(s32 a, void *b, s32 c, void *d, s32 e);
 extern void *func_0210c00c(u32 a, s32 b);
 extern void func_020e0efc(s32 a, s32 b, s32 c);
-extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
-extern void func_020e0b90(s32 a);
+extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
+extern void UiTextPanel_HideById(s32 a);
 extern void func_0210cc84(void *p);
 extern void *func_0210b118(void *p);
 extern s32 func_0210cc30(void *p);
@@ -73,14 +73,14 @@ extern void UiObj_HideTree(void *o);
 extern void UiObj_Destroy(void *o);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
-extern s32 func_020ca450(void);
+extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *p, u32 a, u32 b, s32 c);
 extern void func_0210b1d8(void *o, u32 v);
 extern void func_0210b8fc(void *o, void *row);
 extern void func_0210c2a0(void *o);
 extern void func_020a2ae8(s32 v);
-extern s32 func_020e0cc0(s32 v);
+extern s32 UiTextPanel_GetTouchStateById(s32 v);
 extern void func_0210b9c8(void *p);
 extern s32 func_0210bd5c(void *p);
 extern void ResourceLoad_RequestDestroy(void *p);
@@ -182,7 +182,7 @@ u32 func_0210c2d0(O *o, Msg *m)
         if (o != 0) o->f78 &= ~0x80;
         func_020e0efc(0, 0, 0);
         func_020e0efc(2, 0, 0xb0);
-        func_020e0ac0(0, F(o, 0x408, u8), (s32)abs_000023de, 0);
+        UiTextPanel_Show(0, F(o, 0x408, u8), (s32)abs_000023de, 0);
         break;
     }
     case 8:
@@ -190,7 +190,7 @@ u32 func_0210c2d0(O *o, Msg *m)
             if (F(o, 0x3f8, void *) != 0) func_0210cc84(F(o, 0x3f8, void *));
             if (F(o, 0x3fc, void *) != 0) func_0210cc84(F(o, 0x3fc, void *));
             if (F(o, 0x400, void *) != 0) func_0210cc84(F(o, 0x400, void *));
-            func_020e0b90(F(o, 0x408, u8));
+            UiTextPanel_HideById(F(o, 0x408, u8));
             o->f80_1 = 0;
             F(o, 0x44c, u32) &= ~1;
             F(o, 0x44c, u32) |= 1;
@@ -221,7 +221,7 @@ u32 func_0210c2d0(O *o, Msg *m)
         u8 x1, x0;
         a = Pad_GetPressed();
         b = Pad_GetRepeat();
-        c = func_020ca450();
+        c = Touch_GetFlags();
         ch = 0;
         if (!o->f80_0) break;
         if (o->f80_5 || F(o, 0x85, u8) != 0) break;
@@ -266,7 +266,7 @@ u32 func_0210c2d0(O *o, Msg *m)
         }
         if (o->rows[o->h376].h2 == 0) {
             if (c & 2) {
-                if (func_020e0cc0(F(o, 0x408, u8)) == 3) a = 2;
+                if (UiTextPanel_GetTouchStateById(F(o, 0x408, u8)) == 3) a = 2;
             }
             if (a & 2) {
                 F(o, 0x85, u8) = 2;

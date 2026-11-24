@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_0201ecf0(u8 *p);
+extern s32 LineStepper_IsDone(u8 *p);
 extern void LineStepper_Step(u8 *p);
 extern void func_ov007_021409f0(u8 *p, s32 a, s32 b);
 extern BOOL func_ov007_02140b24(u8 *p);
@@ -9,11 +9,11 @@ extern void func_ov007_0214018c(u32 o, s32 v);
 void func_ov007_02140e14(u8 *p)
 {
     s32 r = 0;
-    if (func_0201ecf0(p + 0x6d8) == 0) {
+    if (LineStepper_IsDone(p + 0x6d8) == 0) {
         LineStepper_Step(p + 0x6d8);
         r = 1;
     }
-    if (func_0201ecf0(p + 0x6ee) == 0) {
+    if (LineStepper_IsDone(p + 0x6ee) == 0) {
         LineStepper_Step(p + 0x6ee);
         r = 1;
     }

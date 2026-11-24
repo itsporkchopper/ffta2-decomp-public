@@ -4,12 +4,12 @@
     .extern MI_CpuFill8
     .extern Mem_AllocSigned
     .extern Mem_FreeThunk
-    .extern data_ov008_02139b40
+    .extern gShop
     .extern func_020b37c4
     .extern func_020b3968
     .extern func_020b3be0
     .extern func_020cb60c
-    .extern func_020cb648
+    .extern ItemRecipe_GetData
     .extern SaveData_GetFlag
     .extern func_020d3a5c
     .extern func_020f1494
@@ -115,7 +115,7 @@ func_ov008_0213429c:
     ldrh r0, [r9, r0]
     cmp r0, #0x0
     beq .L_021344f4
-    bl func_020cb648
+    bl ItemRecipe_GetData
     cmp r0, #0x0
     beq .L_021344f4
     ldrh r2, [r0]
@@ -206,7 +206,7 @@ func_ov008_0213429c:
     mla r6, r3, r2, r1
     cmp r0, #0x0
     beq .L_02134618
-    bl func_020cb648
+    bl ItemRecipe_GetData
     cmp r0, #0x0
     beq .L_02134618
     add r1, r6, r5, lsl #2
@@ -444,7 +444,7 @@ func_ov008_0213429c:
     add sp, sp, #0x20
     ldmfd sp!, {r3-r11, pc}
 .L_021348b4:
-    .word data_ov008_02139b40
+    .word gShop
 .L_021348b8:
     .word 0x000013e0
 .L_021348bc:

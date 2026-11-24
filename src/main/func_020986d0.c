@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 func_020b5110(s32);
-extern void func_0206e018(s32, u8 *, u8 *);
+extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 func_020901dc(u8, u8);
 extern u32 func_02090298(u8, u8);
 extern s32 func_020b99cc(s32, s32, s32);
@@ -13,7 +13,7 @@ s32 func_020986d0(s32 a)
     XY p;
     u32 r, m;
     if (func_020b5110(a) != 0) {
-        func_0206e018(a, &p.x, &p.y);
+        Unit_GetTilePosition(a, &p.x, &p.y);
         if (func_020901dc(p.x, p.y) == 0) return 0;
         r = func_02090298(p.x, p.y);
         m = r & 2;

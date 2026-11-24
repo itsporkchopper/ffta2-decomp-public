@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_020566b0(s32 h, u32 v);
-extern void func_0205668c(s32 h, u32 v);
+extern void Obj_DisableChoiceById(s32 h, u32 v);
 
 void func_020e5fac(u8 *o, u32 v, s32 flag)
 {
@@ -11,5 +11,5 @@ void func_020e5fac(u8 *o, u32 v, s32 flag)
     h = *(s32 *)(o + 0x100);
     if (h == -1) return;
     if (flag != 0) func_020566b0(h, v & 0xff);
-    else func_0205668c(h, v & 0xff);
+    else Obj_DisableChoiceById(h, v & 0xff);
 }

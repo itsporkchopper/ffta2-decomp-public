@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[8]; s32 state; } O;
 
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern void func_020210b4(s32);
 extern void func_020caefc(void);
@@ -21,7 +21,7 @@ extern void func_020b4cec(void);
 extern void func_020a3c9c(void);
 extern void func_020a2bc8(void);
 extern void func_020da8a0(void);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void func_02093624(void);
 extern void func_020a4e18(void);
 extern void func_020a4890(void);
@@ -30,7 +30,7 @@ extern void func_020cb968(s32, s32);
 extern s32 func_020cba64(void);
 extern void func_020966f0(s32);
 extern void func_020cba08(void);
-extern void func_020cae98(s32);
+extern void SystemData_FreeTable(s32);
 extern void func_020da8c4(void);
 extern s32 func_02091bfc(void);
 extern void func_020a2a64(s32);
@@ -43,7 +43,7 @@ void Setup_SequenceStep(O *o) {
     case 0:
         break;
     case 1:
-        if (func_02020014() == 0) break;
+        if (FileEntry_AreAllDone() == 0) break;
         func_02020070(0x40000);
         func_020210b4(0);
         func_020caefc();
@@ -65,8 +65,8 @@ void Setup_SequenceStep(O *o) {
         o->state = 2;
         break;
     case 2:
-        if (func_02020014() == 0) break;
-        if (func_020cae38() == 0) break;
+        if (FileEntry_AreAllDone() == 0) break;
+        if (SystemData_PollLoads() == 0) break;
         func_02093624();
         func_020a4e18();
         func_020a4890();
@@ -75,7 +75,7 @@ void Setup_SequenceStep(O *o) {
         o->state = 3;
         break;
     case 3:
-        if (func_020cae38() == 0) break;
+        if (SystemData_PollLoads() == 0) break;
         func_020cb968(0, 7);
         o->state = 4;
         break;
@@ -83,8 +83,8 @@ void Setup_SequenceStep(O *o) {
         if (func_020cba64() == 0) break;
         func_020966f0(1);
         func_020cba08();
-        func_020cae98(2);
-        func_020cae98(3);
+        SystemData_FreeTable(2);
+        SystemData_FreeTable(3);
         func_020da8c4();
         o->state = 5;
         break;
@@ -96,7 +96,7 @@ void Setup_SequenceStep(O *o) {
         break;
     case 6:
         if (func_020a2a14(5) == 0) break;
-        if (func_02020014() == 0) break;
+        if (FileEntry_AreAllDone() == 0) break;
         func_02020070(0x800);
         func_020da8f4();
         o->state = 8;

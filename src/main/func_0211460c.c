@@ -1,5 +1,5 @@
 #include "types.h"
-extern struct { u8 pad[0x28]; u32 f28; u32 f2c; u32 padx[3]; u32 f3c; u32 f40; } data_02132f3c;
+extern struct { u8 pad[0x28]; u32 f28; u32 f2c; u32 padx[3]; u32 f3c; u32 f40; } gResourceHeaps;
 extern u8 data_02132eb4[];
 extern u8 data_02132f80[];
 extern u8 data_02132f84[];
@@ -9,7 +9,7 @@ void func_0211460c(void)
 {
     DList_FreeAllToPool(data_02132f80, data_02132eb4);
     DList_FreeAllToPool(data_02132f84, data_02132eb4);
-    if (data_02132f3c.f3c == 0) return;
-    Mem_FreeThunk(data_02132f3c.f3c);
-    data_02132f3c.f3c = 0;
+    if (gResourceHeaps.f3c == 0) return;
+    Mem_FreeThunk(gResourceHeaps.f3c);
+    gResourceHeaps.f3c = 0;
 }

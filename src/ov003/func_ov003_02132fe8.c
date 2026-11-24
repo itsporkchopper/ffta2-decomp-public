@@ -42,17 +42,17 @@ extern void *func_02055ab0(void *, void *);
 extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
 extern void *func_02053ae0(void *, u32);
-extern void func_0205668c(void *, void *);
-extern void func_0205370c(void *);
+extern void Obj_DisableChoiceById(void *, void *);
+extern void Obj_RequestOpenById(void *);
 extern s32 Obj_GetStateById(void *);
 extern s32 SaveData_GetByteVariable(s32);
 extern void func_ov003_021377d0(void);
 extern void func_ov003_021376d8(void);
 extern void func_020cab04(void *, s32);
-extern void func_020538e0(void *);
-extern void func_02053924(void *);
+extern void Obj_SetCurrentById(void *);
+extern void Obj_ClearCurrentById(void *);
 extern s32 func_02053a58(void *);
-extern void func_0201e80c(void *, void *, s32);
+extern void Obj_CloseAndDestroy(void *, void *, s32);
 extern void func_0210cec4(s32);
 extern void func_020caa84(void *, s32);
 
@@ -92,12 +92,12 @@ s32 func_ov003_02132fe8(Self *self)
     z->cnt = s.b1a;
     h = func_02055ab0(&s, z);
     if (func_0201d61c() != 0) {
-        func_0205668c(h, func_02053ae0(h, 0x2345));
+        Obj_DisableChoiceById(h, func_02053ae0(h, 0x2345));
     }
     if (func_0201d62c() != 0) {
-        func_0205668c(h, func_02053ae0(h, 0x2345));
+        Obj_DisableChoiceById(h, func_02053ae0(h, 0x2345));
     }
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     r4 = 1;
     for (;;) {
         if (Obj_GetStateById(h) == 2) break;
@@ -111,7 +111,7 @@ s32 func_ov003_02132fe8(Self *self)
         func_020cab04(self, 0);
         data_0213143d = 0;
     }
-    func_020538e0(h);
+    Obj_SetCurrentById(h);
     r6 = 0;
     r4 = 1;
     for (;;) {
@@ -122,9 +122,9 @@ s32 func_ov003_02132fe8(Self *self)
         if (Obj_GetStateById(h) == 9) break;
         self->wait(r4);
     }
-    func_02053924(h);
+    Obj_ClearCurrentById(h);
     r4 = func_02053a58(h);
-    func_0201e80c(self, &h, 0);
+    Obj_CloseAndDestroy(self, &h, 0);
     data_0213143f = r4;
     if (r6 != 0) {
         switch (r4) {

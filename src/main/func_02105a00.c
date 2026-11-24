@@ -85,7 +85,7 @@ extern s32 func_ov007_0213dca8(s32, void *);
 extern void func_ov007_0213d7f8(s32, void *);
 extern s32 func_0210cc4c(s32, void *);
 extern s32 func_ov007_0213608c(s32, void *);
-extern s32 func_ov007_0213deb0(s32);
+extern s32 MenuWidget_DestroyIfClosed(s32);
 extern s32 func_0210cd40(s32);
 extern s32 func_ov007_02136154(s32);
 extern s32 func_ov007_0213db68(s32);
@@ -194,7 +194,7 @@ s32 func_02105a00(S *s)
     case 8:
         switch (data_02132400.f8->f1) {
         case 0:
-            s->f98 = func_ov007_0213deb0(s->f98);
+            s->f98 = MenuWidget_DestroyIfClosed(s->f98);
             if (s->f98 != 0) break;
             switch (data_02132400.f8->f4) {
             case 1:
@@ -287,12 +287,12 @@ s32 func_02105a00(S *s)
     case 20:
         switch (data_02132400.f8->f1) {
         case 0:
-            s->f9c = func_ov007_0213deb0(s->f9c);
+            s->f9c = MenuWidget_DestroyIfClosed(s->f9c);
             if (s->f9c != 0) break;
             if (s->f7d != 1) return 6;
             return 0x16;
         case 3:
-            s->f9c = func_ov007_0213deb0(s->f9c);
+            s->f9c = MenuWidget_DestroyIfClosed(s->f9c);
             if (s->f9c != 0) break;
             if (s->f7d != 1) return 0x11;
             return 0x16;
@@ -349,7 +349,7 @@ s32 func_02105a00(S *s)
         return 0x17;
     case 22:
         if (func_0208a5bc() == 0) break;
-        s->f9c = func_ov007_0213deb0(s->f9c);
+        s->f9c = MenuWidget_DestroyIfClosed(s->f9c);
         s->fa0 = func_ov007_02141e5c(s->fa0);
         if (s->f9c == 0 && s->fa0 == 0) return 0x17;
         break;

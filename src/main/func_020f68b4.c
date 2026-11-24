@@ -53,7 +53,7 @@ extern s32 func_020e5490(void *);
 extern s32 func_020e5540(void *);
 extern void UiObj_HideTree(O *);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern void func_020e5560(void *);
 extern s32 Stub_ReturnZero(O *, s32);
@@ -123,7 +123,7 @@ s32 func_020f68b4(O *o, Msg *m)
             if (q->d != 0) {
                 if (o->f86 >= q->c) {
                     k = Pad_GetPressed();
-                    if (func_020ca450() & 2) {
+                    if (Touch_GetFlags() & 2) {
                         if (Touch_GetPos(&pr[1], &pr[0]) != 0) k = q->d;
                     }
                     if (k & q->d) r = 2;

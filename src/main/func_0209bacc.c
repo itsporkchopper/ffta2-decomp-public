@@ -6,7 +6,7 @@ extern R *func_02099128(s32 a, void *b, s32 c, s32 d);
 extern void func_0209bcb4(void);
 extern u32 Unit_GetProperty(u32 o, u32 m);
 extern s32 Unit_GetDataProperty(u32 o, u32 k);
-extern s32 func_0206deac(u32 o);
+extern s32 Unit_GetDirection(u32 o);
 extern u32 func_020a48b0(u32 o);
 extern void func_02099e50(u32 a, u32 b);
 extern u32 Rand_NextU32(s32 a);
@@ -35,7 +35,7 @@ void func_0209bacc(u32 arg)
     o->b16 = 1;
     fl = (Unit_GetProperty(arg, 8) & 1) != 0;
     if (!zero6(arg)) {
-        switch (func_0206deac(arg)) {
+        switch (Unit_GetDirection(arg)) {
         case 0: o->b16 = 1; break;
         case 2: o->b16 = 0; break;
         case 3: o->b16 = 2; break;

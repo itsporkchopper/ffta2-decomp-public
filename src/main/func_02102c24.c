@@ -4,7 +4,7 @@ typedef struct { u8 n; u8 pad[3]; R *p; } L;
 typedef struct { u32 w; u16 h4; u16 h6; } T;
 typedef struct { u32 f0, f4, f8, fc; u8 f10; } G;
 extern G data_02131cf0;
-extern T data_02131d04[];
+extern T gSubOamBuffer[];
 extern u32 func_02086658(u32 a, u32 b);
 extern void func_02102a2c(void);
 #pragma opt_strength_reduction off
@@ -13,7 +13,7 @@ u32 func_02102c24(L *l, s32 i, s32 end, u8 a3, u8 a4, u8 a5, u32 a6, s32 a7)
 {
     s32 x, y;
     s32 k;
-    T *tab = &data_02131d04[data_02131cf0.f10];
+    T *tab = &gSubOamBuffer[data_02131cf0.f10];
     u8 e;
     R *r;
     u32 v, c, hh;

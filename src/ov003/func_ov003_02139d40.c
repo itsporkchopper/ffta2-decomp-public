@@ -12,7 +12,7 @@ extern void SaveData_SetFlag(u32 a, u32 b);
 extern void func_ov003_02136d40(u32 *a, u32 b);
 extern void *func_02098ea4(u32 a);
 extern s32 func_02042268(void *a);
-extern void func_02042460(void *a, u32 b);
+extern void SndPlayer_Start(void *a, u32 b);
 extern N *func_ov003_02137158(void);
 extern u32 func_020d0f00(u32 a, void *b, void *c);
 extern void func_020d0f0c(u32 a, u32 b);
@@ -29,7 +29,7 @@ u32 func_ov003_02139d40(u32 *a)
         if (func_02042268(gWorldMap->p8470) != 0) break;
         ((void (*)(u32))a[3])(1);
     }
-    func_02042460(gWorldMap->p8470, 0);
+    SndPlayer_Start(gWorldMap->p8470, 0);
     SaveData_SetFlag(0x2c, 0);
     n = func_ov003_02137158();
     n->w44 = 0x1000;

@@ -1,15 +1,15 @@
 #include "types.h"
 
-extern void func_ov000_01fff130(void *out, void *in, s32 s);
-extern s32 func_ov000_01ffeff4(void *in, s32 s);
+extern void Curve_EvaluateVector(void *out, void *in, s32 s);
+extern s32 Curve_EvaluateChannel(void *in, s32 s);
 extern void Vec3_AddTo(void *a, void *b);
-extern void func_ov000_01ffe028(void *a, void *b, s32 c);
+extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
 extern void func_ov000_01ffe66c(void *a, void *b, void *c);
 extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
 extern void func_ov000_01ffe4d8(void *a);
 extern s32 Rand_NextBelow(s32 a);
-extern void func_ov000_01ffd224(void *a);
-extern void func_ov000_01ffd29c(void *a, void *b);
+extern void Mtx_SetCurrent(void *a);
+extern void Mtx_TransformPoint(void *a, void *b);
 extern void func_ov000_01ffe444(void *a, s32 b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
@@ -49,21 +49,21 @@ void func_0202ca30(u8 *o, s32 a)
     s32 s;
     q = *(Q **)(o + 0xec);
     s = a >> 12;
-    func_ov000_01fff130(&w.vc4, (u8 *)q + 0xa4, s);
-    func_ov000_01fff130(&w.v94, (u8 *)q + 0x27c, s);
-    func_ov000_01fff130(&w.vd4, (u8 *)q + 0x2b0, s);
+    Curve_EvaluateVector(&w.vc4, (u8 *)q + 0xa4, s);
+    Curve_EvaluateVector(&w.v94, (u8 *)q + 0x27c, s);
+    Curve_EvaluateVector(&w.vd4, (u8 *)q + 0x2b0, s);
     if (data_021289dc->f1f2_f) {
         Vec3_AddTo(&w.vc4, (u8 *)data_021289dc + 0x1a4);
     }
-    func_ov000_01fff130(&w.va4, (u8 *)q + 0x2e4, s);
-    r5 = func_ov000_01ffeff4((u8 *)q + 0x60, s);
-    func_ov000_01ffe028(&w.vd4, &w.b44, q->f251);
+    Curve_EvaluateVector(&w.va4, (u8 *)q + 0x2e4, s);
+    r5 = Curve_EvaluateChannel((u8 *)q + 0x60, s);
+    Mtx_BuildFromRotation(&w.vd4, &w.b44, q->f251);
     MTX_ScaleApply44(&w.b44, &w.b44, w.va4.w[0], w.va4.w[1], w.va4.w[2]);
     if (q->f264_d != 1 && q->f264_d != 2 && q->f264_d == 3) {
         func_ov000_01ffe66c(&w.b4, o + 0x11c, o + 0x12c);
         MTX_Concat44(&w.b44, &w.b4, &w.b44);
     }
-    func_ov000_01ffd224(&w.b44);
+    Mtx_SetCurrent(&w.b44);
     switch (q->f264_c) {
     case 0:
         w.vb4[0] = Rand_NextBelow(w.v94.w[0]) - (s32)w.v94.w[0] / 2;
@@ -132,38 +132,38 @@ void func_0202ca30(u8 *o, s32 a)
     case 2:
         break;
     }
-    func_ov000_01ffd29c(w.vb4, o + 0x6c);
-    func_ov000_01fff130(&w.v84, (u8 *)q + 0x70, s);
+    Mtx_TransformPoint(w.vb4, o + 0x6c);
+    Curve_EvaluateVector(&w.v84, (u8 *)q + 0x70, s);
     Vec3_AddTo(o + 0x6c, &w.v84);
     switch (q->f264_b) {
     case 0:
-        func_ov000_01ffe028(&w.vc4, &w.b44, q->f251);
+        Mtx_BuildFromRotation(&w.vc4, &w.b44, q->f251);
         break;
     case 1:
-        func_ov000_01ffe028(&w.vc4, &w.b4, q->f251);
+        Mtx_BuildFromRotation(&w.vc4, &w.b4, q->f251);
         MTX_Concat44(&w.b4, &w.b44, &w.b44);
         break;
     case 2:
         func_ov000_01ffe4d8(o + 0x11c);
         func_ov000_01ffe7a4(&w.b4, o + 0x11c, o + 0x12c);
-        func_ov000_01ffe028(&w.vc4, &w.b44, (*(Q **)(o + 0xec))->f251);
+        Mtx_BuildFromRotation(&w.vc4, &w.b44, (*(Q **)(o + 0xec))->f251);
         MTX_Concat44(&w.b44, &w.b4, &w.b44);
         break;
     }
     *(M64 *)(o + 0x2c) = w.b44;
     func_0202c0e8(o);
-    func_ov000_01ffd224(o + 0x2c);
+    Mtx_SetCurrent(o + 0x2c);
     if (q->f265_f) {
         w.vb4[0] = 0x1000;
         w.vb4[1] = 0;
         w.vb4[2] = 0;
-        func_ov000_01ffd29c(w.vb4, o + 0x7c);
+        Mtx_TransformPoint(w.vb4, o + 0x7c);
         func_ov000_01ffe4d8(o + 0x7c);
         func_ov000_01ffe444(o + 0x7c, r5);
     } else {
         w.vb4[0] = r5;
         w.vb4[1] = 0;
         w.vb4[2] = 0;
-        func_ov000_01ffd29c(w.vb4, o + 0x7c);
+        Mtx_TransformPoint(w.vb4, o + 0x7c);
     }
 }

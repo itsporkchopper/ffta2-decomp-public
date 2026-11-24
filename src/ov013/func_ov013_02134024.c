@@ -17,7 +17,7 @@ extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_02054da8(S *a, void *b);
 extern void func_02054f48(s32 a, s32 b);
-extern void func_0205370c(s32 a);
+extern void Obj_RequestOpenById(s32 a);
 extern s32 Obj_GetStateById(s32 a);
 
 s32 func_ov013_02134024(Self *self, u32 id)
@@ -40,7 +40,7 @@ s.f0 = 1;
 s.f8 = 1;
     h = func_02054da8(&s, buf);
     func_02054f48(h, 0);
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     for (;;) {
         if (Obj_GetStateById(h) == 2) break;
         self->cb(1);

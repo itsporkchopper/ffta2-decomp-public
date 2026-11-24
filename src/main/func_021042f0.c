@@ -11,10 +11,10 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *d, void *s, s32 n);
 extern void func_020a1b3c(s32 a);
 extern void func_021013f4(void);
-extern void func_02101bc0(void *o, s32 id, s32 n);
+extern void MenuGraphics_BeginResourceLoad(void *o, s32 id, s32 n);
 extern s32 func_020978fc(void);
 extern s32 func_020f61ec(void);
-extern s32 func_02101c54(void *o);
+extern s32 MenuGraphics_FinishResourceLoad(void *o);
 extern s32 func_02101f58(void *o);
 extern s32 func_021022bc(void *o);
 extern s32 func_021026a4(void *o);
@@ -29,7 +29,7 @@ extern void Mem_FreeThunk(s32 a);
 extern void func_0210241c(void *o, s32 a);
 extern void func_02101d4c(void *o);
 extern void func_0210289c(void *o);
-extern void func_02102a44(s32 a, s32 b);
+extern void SubOam_ClearRange(s32 a, s32 b);
 extern void func_02103f00(void);
 extern void func_02103e7c(void);
 extern void func_02102a88(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
@@ -80,15 +80,15 @@ c1:
     MI_CpuFill8(data_02132280, 0, 0x28);
     I(data_02132280, 0x1c) = -1;
     I(data_02132280, 0x20) = 5;
-    func_02101bc0(data_021323d8, 0x11, 2);
-    func_02101bc0(data_021323b4, 0x12, 2);
-    func_02101bc0(data_02132390, 0x13, 2);
-    func_02101bc0(data_0213236c, 0x14, 2);
+    MenuGraphics_BeginResourceLoad(data_021323d8, 0x11, 2);
+    MenuGraphics_BeginResourceLoad(data_021323b4, 0x12, 2);
+    MenuGraphics_BeginResourceLoad(data_02132390, 0x13, 2);
+    MenuGraphics_BeginResourceLoad(data_0213236c, 0x14, 2);
     if (func_020978fc() == 0) {
-        func_02101bc0(data_021322cc, 0x15, 2);
+        MenuGraphics_BeginResourceLoad(data_021322cc, 0x15, 2);
         *(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x1f00) | 0x100;
     } else {
-        func_02101bc0(data_021322cc, 0x16, 2);
+        MenuGraphics_BeginResourceLoad(data_021322cc, 0x16, 2);
         *(vu32 *)0x4001000 = (*(vu32 *)0x4001000 & ~0x1f00) | 0x1f00;
     }
     m = func_020f61ec();
@@ -97,21 +97,21 @@ c1:
     } else {
         r9 = (u8)((m % 50) / 5);
     }
-    if (r9 != 0) func_02101bc0(data_021322f4, r9 + 0x16, 2);
-    func_02101bc0(data_0213231c, 0x21, 2);
-    func_02101bc0(data_02132344, 0x22, 2);
-    func_02101bc0(data_021322a8, 0x23, 2);
-    func_02101bc0(data_02132280, 0x24, 2);
+    if (r9 != 0) MenuGraphics_BeginResourceLoad(data_021322f4, r9 + 0x16, 2);
+    MenuGraphics_BeginResourceLoad(data_0213231c, 0x21, 2);
+    MenuGraphics_BeginResourceLoad(data_02132344, 0x22, 2);
+    MenuGraphics_BeginResourceLoad(data_021322a8, 0x23, 2);
+    MenuGraphics_BeginResourceLoad(data_02132280, 0x24, 2);
 top:
-    if (func_02101c54(data_021323d8) == 0
-        || func_02101c54(data_021323b4) == 0
+    if (MenuGraphics_FinishResourceLoad(data_021323d8) == 0
+        || MenuGraphics_FinishResourceLoad(data_021323b4) == 0
         || func_02101f58(data_02132390) == 0
         || func_02101f58(data_0213236c) == 0
         || func_021022bc(data_021322cc) == 0
         || func_021022bc(data_021322f4) == 0
         || func_021022bc(data_0213231c) == 0
         || func_021022bc(data_02132344) == 0
-        || func_02101c54(data_021322a8) == 0
+        || MenuGraphics_FinishResourceLoad(data_021322a8) == 0
         || func_021026a4(data_02132280) == 0) {
         w->wait(1);
         goto top;
@@ -142,7 +142,7 @@ top:
     one = 1;
     goto c2;
 b2:
-    func_02102a44(0, neg);
+    SubOam_ClearRange(0, neg);
     func_02103f00();
     func_02103e7c();
     n = (u8)(m / 50);

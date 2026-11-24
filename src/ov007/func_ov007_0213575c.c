@@ -11,18 +11,18 @@ typedef struct {
     s32 b6 : 1;
     s32 b7 : 1;
 } S;
-extern S *data_ov007_02142960;
+extern S *gClanPubWindow;
 extern u32 func_ov007_02134378(S *s, s32 a, u32 b, u32 c);
 extern void *func_ov007_02133f48(S *s);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 u32 func_ov007_0213575c(u32 a, u32 b)
 {
-    u32 r = func_ov007_02134378(data_ov007_02142960, -1, a, b);
-    if (data_ov007_02142960->b7) {
-        void *q = func_ov007_02133f48(data_ov007_02142960);
-        MI_CpuCopy8(q, (u8 *)data_ov007_02142960 + 0xac, 0x20);
-        data_ov007_02142960->b7 = 0;
+    u32 r = func_ov007_02134378(gClanPubWindow, -1, a, b);
+    if (gClanPubWindow->b7) {
+        void *q = func_ov007_02133f48(gClanPubWindow);
+        MI_CpuCopy8(q, (u8 *)gClanPubWindow + 0xac, 0x20);
+        gClanPubWindow->b7 = 0;
     }
     return r;
 }

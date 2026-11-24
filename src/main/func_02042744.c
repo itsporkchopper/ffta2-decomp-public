@@ -19,7 +19,7 @@ typedef struct {
     u32 f6 : 1;
 } S;
 
-extern S data_0212903c[];
+extern S gSndPlayers[];
 
 extern s32 func_0201f1bc(u32);
 extern u32 Mem_AllocFromHeap(u32, s32, u32, u32);

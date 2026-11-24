@@ -62,8 +62,8 @@ extern s32 func_020d6320(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *s, void *d, u32 n);
 extern u32 func_0205eb7c(void *p, void *node, void *o);
-extern u32 func_0205ebfc(void *node);
-extern void func_0205ec60(void *node, u32 z);
+extern u32 UnitActor_GetPaletteAddress(void *node);
+extern void UnitActor_SetPaletteUpdatesEnabled(void *node, u32 z);
 extern void func_0208364c(u32 a, void *b, u32 c, u32 d);
 extern void func_02090a4c(void *a, void *b);
 extern void func_020d6364(void *a, void *b);
@@ -176,11 +176,11 @@ s32 func_02087060(A *a0)
     bd3:
         t = &data_0212eb58[j0];
         t->n = func_0205eb7c(s + 0x1b8 + 0x9c00, node1, &x);
-        t->id = func_0205ebfc(node1);
+        t->id = UnitActor_GetPaletteAddress(node1);
         t->pal = Mem_AllocByCategory(t->n, 0);
         func_0208364c(0x24, t->pal, func_020a2804(t->id), t->n);
         ALLOC4(t)
-        func_0205ec60(node1, 0);
+        UnitActor_SetPaletteUpdatesEnabled(node1, 0);
         node1 = node1->next;
         j0++;
     cd3:

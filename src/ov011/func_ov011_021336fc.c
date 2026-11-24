@@ -34,8 +34,8 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern s32 func_020e0ea0(void);
 extern void *func_02055ab0(void *, void *);
-extern void func_0205370c(void);
-extern void func_020538e0(void *);
+extern void Obj_RequestOpenById(void);
+extern void Obj_SetCurrentById(void *);
 
 s32 func_ov011_021336fc(u8 *self) {
     ListA a;
@@ -78,7 +78,7 @@ c2:
     if (id < n) goto l2;
 done:
     *(void **)(self + 0x80) = func_02055ab0(&a, b);
-    func_0205370c();
-    func_020538e0(*(void **)(self + 0x80));
+    Obj_RequestOpenById();
+    Obj_SetCurrentById(*(void **)(self + 0x80));
     return 1;
 }

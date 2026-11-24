@@ -50,16 +50,16 @@ typedef struct {
 extern void func_020e52fc(O *o);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern s32 Obj_GetStateById(s32 h);
-extern void func_020538e0(s32 h);
+extern void Obj_SetCurrentById(s32 h);
 extern s32 func_02053a58(s32 h);
 extern void UiObj_CallHandler(u32 a, void *r);
 extern void func_020e2184(O *o);
 extern void func_020e2130(O *o);
 extern void func_020e1cc0(s32 h);
 extern void Obj_RequestCloseById(s32 h);
-extern void func_0205361c(s32 *h);
-extern s32 func_020ca450(void);
-extern s32 func_020e0cc0(s32 v);
+extern void Obj_DestroyById(s32 *h);
+extern s32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32 v);
 extern void func_020a2ae8(s32 v);
 
 s32 func_020e21d8(O *o, M *m)
@@ -93,7 +93,7 @@ s32 func_020e21d8(O *o, M *m)
                 if (r != 2 && r != 3) {
                     goto e1;
                 }
-                func_020538e0(o->f100);
+                Obj_SetCurrentById(o->f100);
                 if (o->f7c != 0) {
                     p.cmd = 0xf;
                     p.a = o->ffa;
@@ -117,8 +117,8 @@ s32 func_020e21d8(O *o, M *m)
                 }
                 r = Obj_GetStateById(o->f100);
                 if (o->ffc != 0 && r == 3) {
-                    if (func_020ca450() & 2) {
-                        if (func_020e0cc0(o->ffc) == 3) {
+                    if (Touch_GetFlags() & 2) {
+                        if (UiTextPanel_GetTouchStateById(o->ffc) == 3) {
                             func_020a2ae8(4);
                             r = 9;
                         }
@@ -158,7 +158,7 @@ s32 func_020e21d8(O *o, M *m)
     case 2:
         if (o->f100 != -1) {
             Obj_RequestCloseById(o->f100);
-            func_0205361c(&o->f100);
+            Obj_DestroyById(&o->f100);
             o->f100 = -1;
         }
         break;

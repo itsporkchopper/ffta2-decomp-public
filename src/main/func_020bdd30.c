@@ -9,7 +9,7 @@ extern s32 func_020b5254(u32 a);
 extern u32 BattleSlot_GetProperty(u32 a, s32 b);
 extern s32 SaveData_GetFlag(s32 a);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
-extern void func_020bd444(void *self, s32 i);
+extern void BattleMenu_DisableEntry(void *self, s32 i);
 typedef struct {
     u8 pad0[0x7c];
     u32 f7c;
@@ -122,18 +122,18 @@ body:
                 u32 v = e->v;
                 ((Bit *)(b + 0x10c))->f400 = 1;
                 *(u32 *)(b + n * 4 + 0x204) = v;
-                if (v == 0) func_020bd444(self, n);
+                if (v == 0) BattleMenu_DisableEntry(self, n);
             }
         }
         if (flag) {
-            if (e->k4 || (e->k0 && r5 <= e->v)) func_020bd444(self, n);
+            if (e->k4 || (e->k0 && r5 <= e->v)) BattleMenu_DisableEntry(self, n);
         } else {
-            if (e->k4 || (e->k0 && r5 < e->v)) func_020bd444(self, n);
+            if (e->k4 || (e->k0 && r5 < e->v)) BattleMenu_DisableEntry(self, n);
         }
-        if (!e->k1 && sp4 != 0) func_020bd444(self, n);
+        if (!e->k1 && sp4 != 0) BattleMenu_DisableEntry(self, n);
         if (e->k3) {
             /* mwcc emits ARM register LSL using the low8 count bits, zero for32..255. */
-            if (BattleSlot_GetProperty(self->f80, 0x38) & (1 << ((u16)e->id - 0x289))) func_020bd444(self, n);
+            if (BattleSlot_GetProperty(self->f80, 0x38) & (1 << ((u16)e->id - 0x289))) BattleMenu_DisableEntry(self, n);
         }
         if (SaveData_GetFlag(0x33) != 0 && e->id != 0x3f) BitArray_Set(s3 + 0x400, n, 1);
         n++;

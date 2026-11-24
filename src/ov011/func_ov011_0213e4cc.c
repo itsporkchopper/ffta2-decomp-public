@@ -29,13 +29,13 @@ extern s32 func_0208ac10(void);
 extern void func_020a2ae8(s32);
 extern s32 func_ov011_0213dcd8(Self *, s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
-extern void func_0205370c(s32);
-extern void func_020538e0(s32);
+extern void Obj_RequestOpenById(s32);
+extern void Obj_SetCurrentById(s32);
 extern void func_ov011_0213d3ec(Self *);
 extern s32 func_020e02d4(s32);
 extern s32 func_ov011_0213e178(Self *);
 extern void func_ov011_0213dec0(Self *);
-extern void *func_ov011_0213d390(Self *, s32);
+extern void *PartyMenu_GetSlotObject(Self *, s32);
 extern void func_ov011_02133138(void *, u16);
 extern void UiObj_ShowTree(void *);
 extern void func_ov011_02133d0c(void *, u32, u32);
@@ -61,8 +61,8 @@ s32 func_ov011_0213e4cc(Self *self) {
         func_ov011_0213dcd8(self, 1, 0, 1, 1);
         if (self->wcc != -1) {
             if (Obj_GetStateById(self->wcc) == 5) {
-                func_0205370c(self->wcc);
-                func_020538e0(self->wcc);
+                Obj_RequestOpenById(self->wcc);
+                Obj_SetCurrentById(self->wcc);
                 if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {
                     func_ov011_0213d3ec(self);
                 }
@@ -74,46 +74,46 @@ s32 func_ov011_0213e4cc(Self *self) {
         }
         self->wcc = func_ov011_0213e178(self);
         func_ov011_0213dec0(self);
-        func_0205370c(self->wcc);
-        func_020538e0(self->wcc);
+        Obj_RequestOpenById(self->wcc);
+        Obj_SetCurrentById(self->wcc);
         return 0xb;
     case 2:
     case 3:
     case 20:
-        p = func_ov011_0213d390(self, 0);
+        p = PartyMenu_GetSlotObject(self, 0);
         break;
     case 13:
-        p = func_ov011_0213d390(self, 6);
+        p = PartyMenu_GetSlotObject(self, 6);
         break;
     case 14:
     case 18:
     case 19:
     case 22:
-        p = func_ov011_0213d390(self, 7);
+        p = PartyMenu_GetSlotObject(self, 7);
         break;
     case 4:
     case 5:
-        p = func_ov011_0213d390(self, 1);
+        p = PartyMenu_GetSlotObject(self, 1);
         break;
     case 15:
-        p = func_ov011_0213d390(self, 0xb);
+        p = PartyMenu_GetSlotObject(self, 0xb);
         break;
     case 16:
-        p = func_ov011_0213d390(self, 0xd);
+        p = PartyMenu_GetSlotObject(self, 0xd);
         break;
     case 17:
-        p = func_ov011_0213d390(self, 0xc);
+        p = PartyMenu_GetSlotObject(self, 0xc);
         break;
     case 9:
-        p = func_ov011_0213d390(self, 2);
+        p = PartyMenu_GetSlotObject(self, 2);
         break;
     case 6:
-        p = func_ov011_0213d390(self, 5);
+        p = PartyMenu_GetSlotObject(self, 5);
         break;
     case 8:
     case 10:
     case 12:
-        q = func_ov011_0213d390(self, 3);
+        q = PartyMenu_GetSlotObject(self, 3);
         if (q != 0) {
             func_ov011_02133138(q, self->h5ec);
             UiObj_ShowTree(q);
@@ -121,14 +121,14 @@ s32 func_ov011_0213e4cc(Self *self) {
         }
         break;
     case 7:
-        q = func_ov011_0213d390(self, 4);
+        q = PartyMenu_GetSlotObject(self, 4);
         if (q != 0) {
             UiObj_ShowTree(q);
             return 0x10;
         }
         break;
     case 21:
-        q = func_ov011_0213d390(self, 0xe);
+        q = PartyMenu_GetSlotObject(self, 0xe);
         if (q != 0) {
             func_ov011_02133d0c(q, self->w5f4, self->w5f8);
             UiObj_ShowTree(q);

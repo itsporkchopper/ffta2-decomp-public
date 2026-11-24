@@ -73,7 +73,7 @@ extern void func_ov004_02139eac(C *);
 extern void func_ov004_0213d1d0(void);
 extern s32 func_0209179c(s32);
 extern void func_ov004_0213ce44(C *);
-extern void func_02042534(s32, s32, s32);
+extern void SndPlayer_FadeVolume(s32, s32, s32);
 extern void func_ov004_0213d01c(void);
 extern void func_ov004_0213d064(void);
 extern void func_ov004_0213abc8(void);
@@ -86,7 +86,7 @@ extern void func_ov004_0213acc4(void);
 extern void func_ov004_0213ad30(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, s32, s32, s32);
 extern void func_020ca4ac(void);
@@ -201,7 +201,7 @@ top:
     s8v = func_0209179c(0);
     func_ov004_0213ce44(a);
     if (s8v != 0) {
-        func_02042534(s8v, 0x3c, 0x32);
+        SndPlayer_FadeVolume(s8v, 0x3c, 0x32);
         a->cb(0x3c);
     }
     r4 = Task_Create(6, func_ov004_0213d01c, 0x400, a->x);
@@ -219,7 +219,7 @@ w3:
     Auction_PlaySound(0x801c);
     a->cb(0x20);
     if (s8v != 0) {
-        func_02042534(s8v, 0x3c, 0x64);
+        SndPlayer_FadeVolume(s8v, 0x3c, 0x64);
         a->cb(0x3c);
     }
     func_ov004_0213acc4();
@@ -233,7 +233,7 @@ w3:
 loop:
     keys = Pad_GetPressed();
     keys2 = Pad_GetHeld();
-    s0 = func_020ca450();
+    s0 = Touch_GetFlags();
     if (s0 & 5) {
         if (Touch_GetPos(&b1d, &b1c) != 0) {
             s32 x = HitRects_FindAt((u8 *)DD + 0x8dac, b1d, b1c, 4);
@@ -336,7 +336,7 @@ c7:
         if (i < 0x20) goto b7;
         func_ov004_0213a468(a);
         if (s8v != 0) {
-            func_02042534(s8v, 0x3c, 0x32);
+            SndPlayer_FadeVolume(s8v, 0x3c, 0x32);
             a->cb(0x3c);
         }
         func_ov004_0213d264();
@@ -354,7 +354,7 @@ w8:
         }
         Task_Kill(r4);
         if (s8v != 0) {
-            func_02042534(s8v, 0x3c, 0x64);
+            SndPlayer_FadeVolume(s8v, 0x3c, 0x64);
             a->cb(0x3c);
         }
         func_ov004_02137d90();

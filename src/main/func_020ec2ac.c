@@ -2,7 +2,7 @@
 typedef struct { u32 f0, f4, f8, fc, f10; float f14, f18; } O;
 typedef struct { u32 f0, f4; O *f8; void (*fc)(s32); } Tk;
 extern u32 func_020ec9a0(void);
-extern void func_02042460(u32, u32);
+extern void SndPlayer_Start(u32, u32);
 void func_020ec2ac(Tk *t)
 {
     O *o = t->f8;
@@ -22,7 +22,7 @@ b2:
     t->fc(1);
 c2:
     if (o->f4 == 0) goto b2;
-    func_02042460(func_020ec9a0(), 4);
+    SndPlayer_Start(func_020ec9a0(), 4);
     goto c3;
 b3:
     t->fc(1);

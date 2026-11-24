@@ -87,7 +87,7 @@ extern void func_020b37c4();
 extern void func_020b18dc();
 extern void func_020b17d0();
 extern s32 func_020e0cf0();
-extern void func_020e0ac0();
+extern void UiTextPanel_Show();
 extern u8 *UiElement_FindById();
 extern void func_020b0c04();
 extern void func_020b0dd4();
@@ -145,7 +145,7 @@ cond:
     n = (s32)(o->f7c ? o->f7c->f7c : 0);
     if (n != 0) func_020b17d0((u8 *)n + 0x24);
     if (func_020e0cf0(0x48) != 4) {
-        func_020e0ac0(0, 0x48, 0x233b, 0);
+        UiTextPanel_Show(0, 0x48, 0x233b, 0);
     }
     d = (D *)UiElement_FindById(o->f24, 0x13);
     func_020b0c04(d, o->f84);

@@ -19,7 +19,7 @@ typedef struct {
     u32 f6 : 1;
 } S;
 
-extern S data_0212903c[];
+extern S gSndPlayers[];
 
 extern u8 *func_0201c0fc(u32);
 extern s32 data_02128fb8[];

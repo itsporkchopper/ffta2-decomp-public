@@ -6,7 +6,7 @@ typedef struct { u8 pad[0xc90c]; Vt *vt; } G;
 extern const char data_0211c6a0[];
 extern const char data_0211c6a4[];
 extern void func_01ff9218(void *, const char *, ...);
-extern void func_0206e018(u32, u8 *, u8 *);
+extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern u32 Unit_GetProperty(u32, s32);
 extern s32 Unit_TestFlagSafe(u32, s32);
 extern G *Battle_GetContext(void);
@@ -42,7 +42,7 @@ s32 func_0206c0f8(void *s)
 
     func_01ff9218(s, data_0211c6a0, &id);
     r4 = 0;
-    func_0206e018(id, &pr[1], &pr[0]);
+    Unit_GetTilePosition(id, &pr[1], &pr[0]);
     if (chk(id)) {
         func_020700dc((u8 *)Battle_GetContext() + 0x6c + 0xc400);
         r4 = 1;

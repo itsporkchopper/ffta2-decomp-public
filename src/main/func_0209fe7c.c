@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_0208fac0(s16 *x, s16 *y);
+extern void Map_GetViewPosition(s16 *x, s16 *y);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u32 tx, u32 ty);
 extern void func_0208fa4c(s32 x, s32 y);
 void func_0209fe7c(u8 *self) {
@@ -7,7 +7,7 @@ void func_0209fe7c(u8 *self) {
     s32 cx, cy, dx, dy, sx, sy;
     u32 tx = self[6];
     u32 ty = self[8];
-    func_0208fac0(&x, &y);
+    Map_GetViewPosition(&x, &y);
     func_0208a5f0(&a, &b, &c, tx, ty);
     cx = x;
     cy = y;

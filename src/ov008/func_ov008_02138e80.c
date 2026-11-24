@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 func_020a3ef4(void);
+extern u32 UiResource_AreLoadsComplete(void);
 
 u32 func_ov008_02138e80(void)
 {
-    return func_020a3ef4();
+    return UiResource_AreLoadsComplete();
 }

@@ -9,7 +9,7 @@ typedef struct G {
     E ents[0x30];
 } G;
 extern G *gAuctionSub;
-extern void func_02102a44(s32, s32);
+extern void SubOam_ClearRange(s32, s32);
 extern void func_02102a88(s32, void *, s32, s32, s32, s32, s32, s32);
 extern void func_02102d24(void);
 
@@ -17,7 +17,7 @@ extern void func_02102d24(void);
 void func_ov005_02136b98(void)
 {
     s32 i;
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     if (gAuctionSub->cnt != 0) {
         i = 0;
         goto c;

@@ -14,7 +14,7 @@ extern s16 data_02132cb6[];
 typedef struct { u8 pad[4]; u16 h4; u8 p6; u8 b7; u8 p8; u8 b9; u8 ba; u8 pb; } E12;
 
 extern u8 *ItemData_GetRecord(u32 a);
-extern void func_02102a44(s32 a, s32 b);
+extern void SubOam_ClearRange(s32 a, s32 b);
 extern void func_0210ea44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
 extern s32 SaveData_GetByteVariable(s32 a);
 extern u32 func_020efde8(s32 a, u32 b, s32 c, void *out);
@@ -51,7 +51,7 @@ t:
     if (ok != 0) {
         p = ItemData_GetRecord(data_02132634.h4);
     }
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     if (p != 0 && data_02132634.h4 != 0) {
         if (p[0x19] != 0) {
             func_0210ea44(0, p[0x19], 3, (s16)(C(0x2a) + C(0x2c)), C(0x2e), C(0xa), 0, 1, -1, 0, 0);

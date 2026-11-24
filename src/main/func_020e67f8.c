@@ -44,10 +44,10 @@ extern s32 func_020a37dc(T *t, s32 i);
 extern Q *UiTexture_GetRect(T *t, s32 i);
 extern s32 func_020f97d8(void);
 extern s32 Map_IsInitialized(void);
-extern s32 func_0208fac0(s16 *a, s16 *b);
+extern s32 Map_GetViewPosition(s16 *a, s16 *b);
 extern s32 func_020e6e58(u32 id, u32 f4);
 extern u8 func_020e65ec(u32 id);
-extern u32 func_0206dfac(u32 a, s16 *o);
+extern u32 UnitActor_GetRenderPositionByUnit(u32 a, s16 *o);
 
 
 #define REG(a) (*(vu32 *)(a))
@@ -111,7 +111,7 @@ void func_020e67f8(void)
         return;
     }
     if (Map_IsInitialized() != 0) {
-        func_0208fac0(&sx, &sy);
+        Map_GetViewPosition(&sx, &sy);
     }
     REG(0x40004a8) = (c >> 3) | (p6 << 26) | 0x40000000 | (a << 20) | (b << 23) | 0x20000000;
     REG(0x40004a4) = 0x1f0000c0 | (data_021316ec.b1b1 << 16);
@@ -138,7 +138,7 @@ body:
         Y = (q ? q->h2 : 0) << 12;
         A = w >> 1;
         B = hh >> 1;
-        func_0206dfac(e->f4, buf);
+        UnitActor_GetRenderPositionByUnit(e->f4, buf);
         REG(0x4000444) = 0;
         Trans(buf[0] - sx, buf[1] + e->b1e - sy - 0x20, -(0xa000 - buf[2] * 10));
         Scale(e->f18, e->f18, 0x1000);

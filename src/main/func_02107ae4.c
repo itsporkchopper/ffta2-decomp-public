@@ -37,7 +37,7 @@ typedef struct {
 } Q;
 typedef struct { u8 pad[0x24]; u8 lo : 5; u8 f5 : 1; u8 rest : 2; } E;
 extern struct { u32 f0; u32 f4_unused; Q *f8; } data_02132410;
-extern void func_020afb64(void *o, s32 f);
+extern void UiElement_SetVisibleWithChildren(void *o, s32 f);
 extern void func_020afc78(void *o, s32 a, s32 b);
 extern void func_020b020c(void *o, u32 a, s32 b);
 extern u32 func_020f1534(u32 id);
@@ -80,9 +80,9 @@ s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
         cur = w->fa8 + w->fa2 + w->f9e * (w->fa6 + w->fa4);
     }
     if (idx == cur) {
-        func_020afb64(o->f1dc, 1);
+        UiElement_SetVisibleWithChildren(o->f1dc, 1);
     } else {
-        func_020afb64(o->f1dc, 0);
+        UiElement_SetVisibleWithChildren(o->f1dc, 0);
     }
     func_020b020c(o->f1f0, (u16)(data_02132410.f8->h8[idx] + 0x2af8), 0);
     r7 = func_020f1534(id) & 0xff;
@@ -109,10 +109,10 @@ s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
             o->f1f0->f8.b27 = 0;
         }
     }
-    func_020afb64(o->f200, 0);
-    func_020afb64(o->f1ec, 1);
-    func_020afb64(o->f1e8, 1);
-    func_020afb64(o->f1e4, 1);
+    UiElement_SetVisibleWithChildren(o->f200, 0);
+    UiElement_SetVisibleWithChildren(o->f1ec, 1);
+    UiElement_SetVisibleWithChildren(o->f1e8, 1);
+    UiElement_SetVisibleWithChildren(o->f1e4, 1);
     func_020afc78(o->f1ec, 0, r6);
     func_020afc78(o->f1e8, 0, r7);
     func_020afc78(o->f1e4, 0, r8);
@@ -125,12 +125,12 @@ s32 func_02107ae4(O *o, s32 x, s32 y, u32 idx)
     UiImage_SetPaletteIndex(o->f20c, func_020a51d4(o->f1d4[r9], id));
     if (inr(id) != 0) {
         if (ItemData_GetRecord(id)->f5 == 1) {
-            func_020afb64(o->f1e0, 1);
+            UiElement_SetVisibleWithChildren(o->f1e0, 1);
         } else {
-            func_020afb64(o->f1e0, 0);
+            UiElement_SetVisibleWithChildren(o->f1e0, 0);
         }
     } else {
-        func_020afb64(o->f1e0, 0);
+        UiElement_SetVisibleWithChildren(o->f1e0, 0);
     }
     if (data_02132410.f8->f4 != 1 && func_0210a4d8(id) != 0) {
         o->f1fc->f8.b22 = 1;

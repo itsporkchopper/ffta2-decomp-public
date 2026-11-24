@@ -3,7 +3,7 @@ extern s32 func_020c3d00(void *o, u32 a, u32 b);
 extern u32 func_020c3ce4(void *o, s32 i);
 extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern u32 Rand_NextU32(u32 a);
-extern s32 func_020475bc(s32 a, s32 b);
+extern s32 Dir_FromDelta(s32 a, s32 b);
 s32 func_020c7c54(u32 *o)
 {
     s32 i;
@@ -21,7 +21,7 @@ b:
     ay = Unit_GetBattleSlotProperty(o[0], 0x2f) & 0xff;
     bx = Unit_GetBattleSlotProperty(c, 0x2e) & 0xff;
     by = Unit_GetBattleSlotProperty(c, 0x2f) & 0xff;
-    return func_020475bc((s8)(bx - ax), (s8)(by - ay));
+    return Dir_FromDelta((s8)(bx - ax), (s8)(by - ay));
 nx:
     i++;
 cd:

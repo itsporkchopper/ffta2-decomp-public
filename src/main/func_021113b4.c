@@ -5,7 +5,7 @@ extern void func_0210e940(void);
 extern void func_0210e474(void);
 extern void func_0210f9ec(void);
 extern void func_020a1b3c(s32 a);
-extern void func_021144c8(s32 a, u32 b);
+extern void ResourceHeap_Free(s32 a, u32 b);
 extern void func_0210ddd4(void);
 
 void func_021113b4(void)
@@ -19,17 +19,17 @@ void func_021113b4(void)
     func_020a1b3c(0);
     v = data_02132634.f24;
     if (v != 0) {
-        func_021144c8(4, v);
+        ResourceHeap_Free(4, v);
         data_02132634.f24 = 0;
     }
     v = data_02132634.f10;
     if (v != 0) {
-        func_021144c8(4, v);
+        ResourceHeap_Free(4, v);
         data_02132634.f10 = 0;
     }
     v = data_02132634.f18;
     if (v != 0) {
-        func_021144c8(4, v);
+        ResourceHeap_Free(4, v);
         data_02132634.f18 = 0;
     }
     func_0210ddd4();

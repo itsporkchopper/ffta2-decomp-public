@@ -17,7 +17,7 @@ extern S4 data_0211a98c;
 #pragma opt_strength_reduction off
 
 extern void OS_SPrintf(char *out, char *fmt, s32 v);
-extern void func_020b0b90(O *o, u8 v);
+extern void UiImage_SetTextureRectIndex(O *o, u8 v);
 
 void func_020b0c0c(O *o, s32 base, s32 n, u32 flag, s32 val)
 {
@@ -64,7 +64,7 @@ l2:
         if (c == 0x20) {
             o->f = 0;
         } else {
-            func_020b0b90(o, base + c - 0x30);
+            UiImage_SetTextureRectIndex(o, base + c - 0x30);
             o->f = 1;
         }
         o++;

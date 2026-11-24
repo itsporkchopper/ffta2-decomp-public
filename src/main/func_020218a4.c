@@ -14,7 +14,7 @@ extern struct {
 extern u32 data_02127d14[][4];
 
 extern void func_020304b8(u32);
-extern void func_020304c8(void);
+extern void Mem_ResetAllocMode(void);
 extern u32 func_02027b58(u32, s32);
 
 u32 func_020218a4(s32 key, s32 n)
@@ -39,7 +39,7 @@ body:
         }
         func_020304b8(6);
         r = func_02027b58(x, n);
-        func_020304c8();
+        Mem_ResetAllocMode();
         return r;
     }
     i++;

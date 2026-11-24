@@ -55,11 +55,11 @@ extern void func_02059454(u32, O *, u32);
 extern void func_02063e1c(O *, u32);
 extern W *Task_Create(u32, u32, u32, u32);
 extern u16 func_02059280(O *);
-extern u8 func_02064d9c(O *);
+extern u8 UnitActor_GetDirection(O *);
 extern void func_020a2b0c(u32);
 extern void Task_Pause(u32);
 extern void Task_Resume(u32);
-extern void func_0205ec60(O *, u32);
+extern void UnitActor_SetPaletteUpdatesEnabled(O *, u32);
 extern void func_0205deb0(O *);
 extern void func_020486b0(u32, u32, u32, u32, u32);
 extern void func_0205eca8(O *);
@@ -167,7 +167,7 @@ body:
         o->hda |= (t->b14 != 0) ? 0x100 : 0;
         t->b10 = 0;
         t->h14 = func_02059280(o);
-        t->b11 = func_02064d9c(o);
+        t->b11 = UnitActor_GetDirection(o);
         t->h12 = 1;
         t->h12 |= (func_020591ac(o) != 0) ? 4 : 0;
         t->h12 |= (func_020591cc(o) != 0) ? 2 : 0;
@@ -188,7 +188,7 @@ body:
         }
         break;
     case 11:
-        func_0205ec60(o, t->b14);
+        UnitActor_SetPaletteUpdatesEnabled(o, t->b14);
         break;
     case 15: {
         u32 r7 = (u16)(o->hec >> 1);

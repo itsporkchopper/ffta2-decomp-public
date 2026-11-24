@@ -15,12 +15,12 @@ extern s32 Obj_GetStateById(void *);
 extern u32 Pad_GetRepeat(void);
 extern s32 func_ov011_0213ea98(void *, u16);
 extern s32 func_0205395c(void *);
-extern void func_02053924(void *);
+extern void Obj_ClearCurrentById(void *);
 extern u16 func_02053aa8(void *);
 extern void func_020a2ae8(s32);
 extern void Obj_RequestCloseById(void *);
 extern void func_ov011_0213fd48(void *, s32);
-extern void func_0205361c(void *);
+extern void Obj_DestroyById(void *);
 
 s32 func_ov011_0213384c(Self *self) {
     switch (Obj_GetStateById(self->h)) {
@@ -28,7 +28,7 @@ s32 func_ov011_0213384c(Self *self) {
         if (func_ov011_0213ea98(self->obj, Pad_GetRepeat() & 0x300) == 0x11) {
             self->obj[0][2] = 0x15;
             if (func_0205395c(self->h) != 0) {
-                func_02053924(self->h);
+                Obj_ClearCurrentById(self->h);
             }
             return 7;
         }
@@ -36,7 +36,7 @@ s32 func_ov011_0213384c(Self *self) {
     case 7:
         self->h59a = func_02053aa8(self->h);
         if (func_0205395c(self->h) != 0) {
-            func_02053924(self->h);
+            Obj_ClearCurrentById(self->h);
         }
         if (self->h59a != 0xe) {
             return 3;
@@ -49,12 +49,12 @@ s32 func_ov011_0213384c(Self *self) {
     case 9:
         self->h59a = 0;
         if (func_0205395c(self->h) != 0) {
-            func_02053924(self->h);
+            Obj_ClearCurrentById(self->h);
         }
         Obj_RequestCloseById(self->h);
         break;
     case 5:
-        func_0205361c(&self->h);
+        Obj_DestroyById(&self->h);
         return self->h59a != 0xe ? 2 : 6;
     }
     return 1;

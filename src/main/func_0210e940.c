@@ -19,7 +19,7 @@ extern void func_021025a8(void *p, u32 a, u32 b);
 extern void func_02102954(void *p, u32 a);
 extern void func_02101ea8(void *p, u32 a);
 extern void func_02086118(u32 a);
-extern void func_021144c8(u32 a, u32 b);
+extern void ResourceHeap_Free(u32 a, u32 b);
 extern void func_021013f4(void);
 
 #pragma opt_strength_reduction off
@@ -43,7 +43,7 @@ void func_0210e940(void)
 b:
     v = data_02132674[i];
     if (v != 0) {
-        func_021144c8(4, v);
+        ResourceHeap_Free(4, v);
         data_02132674[i] = 0;
     }
     i++;

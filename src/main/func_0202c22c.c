@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern void func_ov000_01fff130(void *out, void *in, s32 s);
-extern s32 func_ov000_01ffeff4(void *in, s32 s);
+extern void Curve_EvaluateVector(void *out, void *in, s32 s);
+extern s32 Curve_EvaluateChannel(void *in, s32 s);
 extern void Vec3_AddTo(void *a, void *b);
-extern void func_ov000_01ffe028(void *a, void *b, s32 c);
+extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
 extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
 extern void func_ov000_01ffe4d8(void *a);
-extern void func_ov000_01ffd224(void *a);
-extern void func_ov000_01ffd29c(void *a, void *b);
+extern void Mtx_SetCurrent(void *a);
+extern void Mtx_TransformPoint(void *a, void *b);
 extern void func_ov000_01ffe444(void *a, s32 b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void func_0202c0e8(void *o);
@@ -44,14 +44,14 @@ void func_0202c22c(u8 *o, s32 a)
     Q *q = *(Q **)(o + 0xec);
     s32 s = a >> 12;
     s32 r5;
-    func_ov000_01fff130(&w.a0, (u8 *)q + 0x70, s);
+    Curve_EvaluateVector(&w.a0, (u8 *)q + 0x70, s);
     *(V16 *)(o + 0x6c) = w.a0;
-    r5 = func_ov000_01ffeff4((u8 *)q + 0x60, s);
-    func_ov000_01fff130(&w.va0, (u8 *)q + 0xa4, s);
+    r5 = Curve_EvaluateChannel((u8 *)q + 0x60, s);
+    Curve_EvaluateVector(&w.va0, (u8 *)q + 0xa4, s);
     if (data_021289dc->f1f2_f) {
         Vec3_AddTo(&w.va0, (u8 *)data_021289dc + 0x1a4);
     }
-    func_ov000_01ffe028(&w.va0, &w.b50, q->f251);
+    Mtx_BuildFromRotation(&w.va0, &w.b50, q->f251);
     if (q->f264_d != 1 && q->f264_d != 2 && q->f264_d == 3) {
         func_ov000_01ffe7a4(&w.b10, o + 0x11c, o + 0x12c);
         MTX_Concat44(&w.b50, &w.b10, &w.b50);
@@ -59,23 +59,23 @@ void func_0202c22c(u8 *o, s32 a)
     if (q->f264_b != 0 && q->f264_b != 1 && q->f264_b == 2) {
         func_ov000_01ffe4d8(o + 0x11c);
         func_ov000_01ffe7a4(&w.b10, o + 0x11c, o + 0x12c);
-        func_ov000_01ffe028(&w.va0, &w.b50, (*(Q **)(o + 0xec))->f251);
+        Mtx_BuildFromRotation(&w.va0, &w.b50, (*(Q **)(o + 0xec))->f251);
         MTX_Concat44(&w.b50, &w.b10, &w.b50);
     }
     *(M64 *)(o + 0x2c) = w.b50;
     func_0202c0e8(o);
-    func_ov000_01ffd224(o + 0x2c);
+    Mtx_SetCurrent(o + 0x2c);
     if (q->f265_f) {
         w.v90[0] = 0x1000;
         w.v90[1] = 0;
         w.v90[2] = 0;
-        func_ov000_01ffd29c(w.v90, o + 0x7c);
+        Mtx_TransformPoint(w.v90, o + 0x7c);
         func_ov000_01ffe4d8(o + 0x7c);
         func_ov000_01ffe444(o + 0x7c, r5);
     } else {
         w.v90[0] = r5;
         w.v90[1] = 0;
         w.v90[2] = 0;
-        func_ov000_01ffd29c(w.v90, o + 0x7c);
+        Mtx_TransformPoint(w.v90, o + 0x7c);
     }
 }

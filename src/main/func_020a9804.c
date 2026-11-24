@@ -8,7 +8,7 @@ extern void func_02101304(void);
 extern void func_020a1b3c(s32);
 extern void func_021013f4(void);
 extern void func_020a6ad0(void);
-extern u16 *func_021143f0(s32, s32);
+extern u16 *ResourceHeap_Alloc(s32, s32);
 u8 func_020a9804(s32 a)
 {
     u16 *p;
@@ -34,7 +34,7 @@ u8 func_020a9804(s32 a)
     data_0211d2ac.fc = -1;
     data_0211d2ac.f8 = -1;
     data_0211d2ac.f0 = -1;
-    p = func_021143f0(4, 2);
+    p = ResourceHeap_Alloc(4, 2);
     data_02130174.f4 = (u32)p;
     *p = 0;
     data_02130174.fc = 0;

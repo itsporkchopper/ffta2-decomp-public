@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_ov000_01ffeff4(void *p, s32 a);
+extern void *Curve_EvaluateChannel(void *p, s32 a);
 extern void func_02029d4c(void *p, s32 a);
 extern void func_02029610(void *self, s32 a);
 
@@ -11,7 +11,7 @@ void func_020295bc(S *self)
 {
     M *m = self->m;
     if (m->b1) {
-        self->r194 = func_ov000_01ffeff4((u8 *)m + 0x1d4, 0);
+        self->r194 = Curve_EvaluateChannel((u8 *)m + 0x1d4, 0);
     }
     func_02029d4c((u8 *)self + 0xfc, self->h);
     func_02029d4c((u8 *)self + 0x148, self->h);

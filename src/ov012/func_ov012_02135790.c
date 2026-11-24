@@ -19,7 +19,7 @@ typedef struct O {
 
 extern E data_ov012_02137470[];
 extern B *UiElement_FindById(void *, u32);
-extern void func_020ca730(void *, Rc *, u32);
+extern void HitRects_Add(void *, Rc *, u32);
 
 #pragma opt_strength_reduction off
 void func_ov012_02135790(O *o)
@@ -35,7 +35,7 @@ body:
         rc.y0 = o->y + b->ye;
         rc.x1 = rc.x0 + b->w10;
         rc.y1 = rc.y0 + b->h12;
-        func_020ca730(q + 0x98, &rc, 4);
+        HitRects_Add(q + 0x98, &rc, 4);
         i++;
     }
 cond:

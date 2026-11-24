@@ -72,7 +72,7 @@ src/ov007/func_ov007_021355f0.c:
     complete
     .text       start:0x021355f0 end:0x02135614
 
-src/ov007/func_ov007_02135614.c:
+src/ov007/ClanPub_GetResource.c:
     complete
     .text       start:0x02135614 end:0x02135644
 
@@ -704,7 +704,7 @@ src/ov007/func_ov007_0213681c.c:
     complete
     .text       start:0x0213681c end:0x02136894
 
-src/ov007/func_ov007_0213dc8c.c:
+src/ov007/MenuWidget_IsReady.c:
     complete
     .text       start:0x0213dc8c end:0x0213dca8
 
@@ -720,19 +720,19 @@ src/ov007/func_ov007_021383fc.c:
     complete
     .text       start:0x021383fc end:0x02138ba4
 
-src/ov007/func_ov007_0213dda4.c:
+src/ov007/MenuWidget_CloseTree.c:
     complete
     .text       start:0x0213dda4 end:0x0213de80
 
-src/ov007/func_ov007_0213de80.c:
+src/ov007/MenuWidget_IsClosed.c:
     complete
     .text       start:0x0213de80 end:0x0213de9c
 
-src/ov007/func_ov007_0213de9c.c:
+src/ov007/MenuWidget_Destroy.c:
     complete
     .text       start:0x0213de9c end:0x0213deb0
 
-src/ov007/func_ov007_0213dedc.c:
+src/ov007/MenuWidget_Dismiss.c:
     complete
     .text       start:0x0213dedc end:0x0213df14
 
@@ -740,7 +740,7 @@ src/ov007/func_ov007_0213df14.c:
     complete
     .text       start:0x0213df14 end:0x0213df34
 
-src/ov007/func_ov007_0213deb0.c:
+src/ov007/MenuWidget_DestroyIfClosed.c:
     complete
     .text       start:0x0213deb0 end:0x0213dedc
 

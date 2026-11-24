@@ -12,7 +12,7 @@ extern u32 Unit_GetByBattleSlot(u32);
 extern void UnitActor_SetAlpha(void *, u32);
 extern u32 func_0208ffd0(s32);
 extern void func_0208ffa4(s32, u32);
-extern void func_0208fac0(s16 *, s16 *);
+extern void Map_GetViewPosition(s16 *, s16 *);
 extern void func_02090b20(s32);
 extern void func_020880d8(s32, s32);
 extern s32 func_02090e34(void);
@@ -119,7 +119,7 @@ void func_020f8edc(S *self)
         if (ok != 0 && flag2 != 0) break;
         WAIT(1);
     }
-    func_0208fac0(&se, &sc);
+    Map_GetViewPosition(&se, &sc);
     func_02090b20(0x3c);
     WAIT(0x32);
     func_020880d8(3, 0x3c);

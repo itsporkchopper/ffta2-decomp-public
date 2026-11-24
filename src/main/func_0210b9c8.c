@@ -15,7 +15,7 @@ typedef struct {
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
-extern s32 func_020ca450(void);
+extern s32 Touch_GetFlags(void);
 extern void func_020b472c(void *p, s32 a, s32 b, s32 c, s32 d);
 
 void func_0210b9c8(O *o)
@@ -28,5 +28,5 @@ void func_0210b9c8(O *o)
     a = Pad_GetPressed();
     b = Pad_GetRepeat();
     c = Pad_GetHeld();
-    func_020b472c(p, a, b, c, func_020ca450());
+    func_020b472c(p, a, b, c, Touch_GetFlags());
 }

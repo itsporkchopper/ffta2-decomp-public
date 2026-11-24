@@ -15,7 +15,7 @@ extern s32 data_ov013_0213d16c;
 extern s32 data_ov013_0213d14c;
 extern s32 data_ov013_0213d168;
 extern u8 data_ov013_0213d1a0[];
-extern u8 data_ov013_0213d1e0[];
+extern u8 gWirelessSendPacket[];
 extern s32 data_ov013_0213c20c[];
 extern H data_ov013_0213d170;
 extern s8 data_ov013_0213d18d;
@@ -35,14 +35,14 @@ extern void func_0201ddf0(void *self, void *f);
 extern void func_0201ddf8(void *self, void *f);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_ov013_02134024(void *self, s32 id);
-extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
+extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void func_02057458(s32 a);
 extern s32 WH_GetSystemState(void);
 extern void WirelessManager_Finalize(void);
 extern void Wireless_SetPhase(s32 a);
 extern s32 Pad_GetPressed(void);
-extern s32 func_020ca450(void);
-extern s32 func_020e0cc0(s32 a);
+extern s32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void func_020e0bfc(s32 a, s32 b);
 extern s32 func_020574cc(void);
 extern void func_020539bc(s32 a, s32 b);
@@ -59,8 +59,8 @@ extern void WirelessManager_Reset(void);
 extern void func_ov013_021350f8(void);
 extern void func_ov013_02135d7c(void);
 extern void func_02057478(s32 a);
-extern void func_020e0b90(s32 a);
-extern void func_0201e80c(void *self, void *p, s32 c);
+extern void UiTextPanel_HideById(s32 a);
+extern void Obj_CloseAndDestroy(void *self, void *p, s32 c);
 extern void func_ov013_02132fc0(void);
 extern void func_ov013_02133f30(void);
 extern void func_ov013_02133fa0(void);
@@ -89,7 +89,7 @@ void func_ov013_02134100(Self *self)
     func_0201ddf0(self, func_ov013_02133f30);
     func_0201ddf8(self, func_ov013_02133fa0);
     MI_CpuFill8(data_ov013_0213d1a0, 0, 0x40);
-    MI_CpuFill8(data_ov013_0213d1e0, 0, 0x20);
+    MI_CpuFill8(gWirelessSendPacket, 0, 0x20);
     i = 0;
     goto c0;
 b0:
@@ -99,7 +99,7 @@ c0:
     if (i < 0x10) goto b0;
     data_ov013_0213d170.f0 = 0;
     h = func_ov013_02134024(self, 0xcb99);
-    func_020e0ac0(0, 1, 0x23de, 0);
+    UiTextPanel_Show(0, 1, 0x23de, 0);
     func_02057458(1);
     self->cb(1);
     data_ov013_0213d18d = 0;
@@ -115,8 +115,8 @@ c0:
         }
         if (data_ov013_0213d18d == 0) {
             r8 = Pad_GetPressed();
-            if (func_020ca450() & 2) {
-                if (func_020e0cc0(1) == 3) r8 = 2;
+            if (Touch_GetFlags() & 2) {
+                if (UiTextPanel_GetTouchStateById(1) == 3) r8 = 2;
             }
             if (r8 & 2) {
                 func_020e0bfc(1, 0);
@@ -206,8 +206,8 @@ done:
     }
     func_02057458(0);
     UiObj_SetVisible(data_ov013_0213d190->f4, 0);
-    func_020e0b90(1);
-    func_0201e80c(self, &h, 0);
+    UiTextPanel_HideById(1);
+    Obj_CloseAndDestroy(self, &h, 0);
     data_ov013_0213d18f = 1;
     for (;;) self->cb(1);
 }

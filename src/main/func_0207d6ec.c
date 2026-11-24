@@ -9,7 +9,7 @@ typedef struct { void *f0; u8 pad[4]; u16 f8; } V;
 extern u32 func_020b58a8(u32 v);
 extern void func_0207c0b4(Q *q);
 extern R *func_020cb14c(void);
-extern void func_0206e018(u32 a, u8 *b, u8 *c);
+extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern V *func_0207c150(u32 a, u8 *b);
 extern void func_020d6c9c(u32 v);
 extern s32 func_02048b6c(u32 v);
@@ -29,7 +29,7 @@ void func_0207d6ec(O *o, u32 b, u8 c, T *t) {
     r4 = func_020cb14c();
     x9 = o->f0c->f10;
     x8 = o->f0c->f11;
-    func_0206e018(r5, &x9, &x8);
+    Unit_GetTilePosition(r5, &x9, &x8);
     v = func_0207c150(o->f20, o->f08 + 0xc);
     if (v == 0) return;
     if (r4->f16_4 == 0) return;

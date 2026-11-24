@@ -17,7 +17,7 @@ extern void *func_020fae00(s32, s32, s32);
 extern u32 *func_020fad98(void *);
 extern s32 Unit_GetProperty(s32, s32);
 extern u32 func_020fad24(u32 *);
-extern s32 func_020475bc(s32, s32);
+extern s32 Dir_FromDelta(s32, s32);
 extern s32 func_0209877c(s32, s32);
 extern s32 UnitActor_GetUnit(s32);
 extern s32 func_02071c1c(s32, s32, s32, s32);
@@ -91,7 +91,7 @@ lb:
         }
         r7 = 0;
         if (k != 0) {
-            if (func_0209877c(b, func_020475bc((s8)(buf[idx].x - (u32)e), (s8)(buf[idx].y - (u32)f))) != 0) r7 = 1;
+            if (func_0209877c(b, Dir_FromDelta((s8)(buf[idx].x - (u32)e), (s8)(buf[idx].y - (u32)f))) != 0) r7 = 1;
         } else if (i == 1 || (g == buf[idx].x && h == buf[idx].y)) {
             s32 t;
             if (ent == 0) t = 0;

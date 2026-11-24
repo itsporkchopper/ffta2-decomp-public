@@ -10,7 +10,7 @@ extern u8 data_02132d50[];
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
-extern void func_020835f8(u32 a, u8 *b, void *c, u32 d);
+extern void TransferQueue_PushAndFree(u32 a, u8 *b, void *c, u32 d);
 extern void TransferQueue_Push(u32 a, u8 *b, void *c, u32 d);
 
 void func_0210e034(u32 sel, u32 v1, u32 v2)
@@ -41,7 +41,7 @@ void func_0210e034(u32 sel, u32 v1, u32 v2)
     if (v2 == 0) {
         z = Mem_AllocByCategory(0x100, 0);
         MI_CpuFill8(z, 0, 0x100);
-        func_020835f8(0x23, data_02132ae0.f1c + off, z, 0x100);
+        TransferQueue_PushAndFree(0x23, data_02132ae0.f1c + off, z, 0x100);
         return;
     }
     if (v1 >= v2) {
@@ -94,5 +94,5 @@ b2:
 c2:
         if (i < 8) goto b2;
     }
-    func_020835f8(0x23, data_02132ae0.f1c + off, buf, 0x100);
+    TransferQueue_PushAndFree(0x23, data_02132ae0.f1c + off, buf, 0x100);
 }

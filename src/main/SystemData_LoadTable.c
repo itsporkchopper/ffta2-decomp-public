@@ -2,7 +2,7 @@
 typedef struct { u32 v; u32 pad; } P;
 typedef struct { u8 p[0x10]; u32 f10; } R;
 extern P gSystemDataTables[];
-extern P data_0213145c[];
+extern P gSystemDataPendingRequests[];
 extern u32 data_02131444;
 extern u8 data_0211d4ec[];
 extern R *func_020a4004(u32 a, u8 *b, u32 c, s32 d, s32 e, s32 f);
@@ -12,7 +12,7 @@ void SystemData_LoadTable(u32 idx, s32 a)
     s32 t;
     u32 g;
     if (n > 0x2d) n = 0x2d;
-    if (gSystemDataTables[n].v != 0 || data_0213145c[n].v != 0) return;
+    if (gSystemDataTables[n].v != 0 || gSystemDataPendingRequests[n].v != 0) return;
     t = a;
     g = data_02131444;
     if (t == -1) {
@@ -29,6 +29,6 @@ void SystemData_LoadTable(u32 idx, s32 a)
     {
         R *r = func_020a4004(g, data_0211d4ec, n, t, 1, 1);
         gSystemDataTables[n].v = r->f10;
-        data_0213145c[n].v = (u32)r;
+        gSystemDataPendingRequests[n].v = (u32)r;
     }
 }

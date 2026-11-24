@@ -10,11 +10,11 @@ typedef struct T2 { u32 w[4]; } T2;
 extern void Msg_CopyRecord(u16 a, T2 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02054da8(S *s, T2 *t);
-extern void func_0205370c(void);
+extern void Obj_RequestOpenById(void);
 extern u32 Obj_GetStateById(u32 h);
 extern u32 func_02053a58(u32 h);
 extern u32 func_02053d0c(u32 h);
-extern void func_0201e80c(T *t, u32 *h, u32 f);
+extern void Obj_CloseAndDestroy(T *t, u32 *h, u32 f);
 
 BOOL func_0201e554(T *t, u32 a, s32 b, s32 c, u32 d, u32 e)
 {
@@ -40,7 +40,7 @@ BOOL func_0201e554(T *t, u32 a, s32 b, s32 c, u32 d, u32 e)
     s.b6 = d;
     if (c != 0) s.fc = 1;
     h = func_02054da8(&s, &t2);
-    func_0205370c();
+    Obj_RequestOpenById();
     r = 1;
     for (;;) {
         if (Obj_GetStateById(h) == 7) {
@@ -54,6 +54,6 @@ BOOL func_0201e554(T *t, u32 a, s32 b, s32 c, u32 d, u32 e)
         }
         t->f0c(r);
     }
-    func_0201e80c(t, &h, 1);
+    Obj_CloseAndDestroy(t, &h, 1);
     return r;
 }

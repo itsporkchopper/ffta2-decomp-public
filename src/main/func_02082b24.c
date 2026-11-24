@@ -13,9 +13,9 @@ extern u32 func_020249d4(void);
 extern void func_02024a48(u32, u32);
 extern void func_020249e8(u32, u32);
 extern void func_020496cc(u32, T *);
-extern void func_0206e018(u32, u8 *, u8 *);
-extern s32 func_020475bc(s32, s32);
-extern s32 func_0206deac(u32);
+extern void Unit_GetTilePosition(u32, u8 *, u8 *);
+extern s32 Dir_FromDelta(s32, s32);
+extern s32 Unit_GetDirection(u32);
 extern u32 func_020490e8(const void *, u32 *, T *, u32);
 extern u32 func_0203a760(u32, u32);
 extern u8 *Mem_AllocHeap5(u32);
@@ -27,7 +27,7 @@ extern void func_0203a97c(void *, const void *, u32, u32, s32);
 extern void Task_Pause(T *);
 extern u32 Unit_GetProperty(u32, u32);
 extern u8 *Battle_GetContext(void);
-extern s32 func_020643e8(void *);
+extern s32 UnitActor_AreAllQueuesEmpty(void *);
 extern void func_02049674(u32, T *);
 extern u32 UnitActor_FindByUnit(void *, u32);
 extern void func_0205cddc(void *, u32);
@@ -64,12 +64,12 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
     h = fa();
     w.f110 = h;
     func_020496cc(h, r9);
-    func_0206e018(r8, &bf, &be);
+    Unit_GetTilePosition(r8, &bf, &be);
     if (d != 0) {
-        func_0206e018(d, &bd, &bc);
-        ang = func_020475bc((s8)(bd - bf), (s8)(bc - be));
+        Unit_GetTilePosition(d, &bd, &bc);
+        ang = Dir_FromDelta((s8)(bd - bf), (s8)(bc - be));
     } else {
-        ang = func_0206deac(r8);
+        ang = Unit_GetDirection(r8);
     }
     if (e != 0) {
         r7 = func_020490e8(data_0211c968, &sz, r9, 1);
@@ -104,7 +104,7 @@ c2:
         u8 *t = Battle_GetContext();
         s32 v;
         if (t == 0) v = one;
-        else v = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
+        else v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
         if (v == 0) goto b2;
     }
     r9->f0c(1);

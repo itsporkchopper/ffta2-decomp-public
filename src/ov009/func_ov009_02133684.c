@@ -15,7 +15,7 @@ typedef struct {
     void *w30;
 } G;
 
-extern G *data_ov009_02134e6c;
+extern G *gSaveMenu;
 extern void *data_ov009_02134e68;
 extern void *data_ov009_02134e64;
 extern u8 data_ov009_02134e60;
@@ -30,7 +30,7 @@ extern u8 data_ov009_02134e44[];
 extern u32 data_0212f280;
 
 extern void func_0201ee98(s32 a);
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32 a);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -49,7 +49,7 @@ extern u32 UiTexture_GetOrLoad(s32 a, void *p, s32 b, s32 c);
 extern void func_020a4768(void *p);
 extern u32 func_020a477c(void *p);
 extern u32 func_020a4850(void *p, s32 a);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void *func_02098ea4(s32 a);
 extern s32 func_02042268(void *a);
 extern void func_020e0f28(void);
@@ -69,14 +69,14 @@ u32 func_ov009_02133684(C *c)
     func_0201ee98(1);
     one = 1;
     for (;;) {
-        if (func_02020014()) break;
+        if (FileEntry_AreAllDone()) break;
         c->cb(one);
     }
     func_02020070(0x40000);
     data_ov009_02134e68 = Mem_AllocFromHeap(6, 0x3408, 3, 1);
     data_ov009_02134e64 = Mem_AllocFromHeap(6, 0x3408, 3, 1);
-    data_ov009_02134e6c = Mem_AllocFromHeap(6, 0x264, 3, 1);
-    MI_CpuFill8(data_ov009_02134e6c, 0, 0x264);
+    gSaveMenu = Mem_AllocFromHeap(6, 0x264, 3, 1);
+    MI_CpuFill8(gSaveMenu, 0, 0x264);
     data_ov009_02134e60 = 9;
     l = *func_0201f54c();
     if (l.a == 2 || l.a == 10) {
@@ -90,10 +90,10 @@ u32 func_ov009_02133684(C *c)
     func_020a0e74(8);
     func_021013f4();
     func_020838e4(8);
-    data_ov009_02134e6c->w8 = Task_Create(6, func_02083fd0, 0, 0xa9);
-    data_ov009_02134e6c->wc = Task_Create(6, func_020840a0, 0, 0xad);
-    data_ov009_02134e6c->w10 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
-    data_ov009_02134e6c->w14 = Task_Create(6, func_0208f96c, 0, 0xac);
+    gSaveMenu->w8 = Task_Create(6, func_02083fd0, 0, 0xa9);
+    gSaveMenu->wc = Task_Create(6, func_020840a0, 0, 0xad);
+    gSaveMenu->w10 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
+    gSaveMenu->w14 = Task_Create(6, func_0208f96c, 0, 0xac);
     UiTexture_GetOrLoad(0, data_ov009_02134e00, 2, 0);
     UiTexture_GetOrLoad(0, data_ov009_02134e0c, 2, 0);
     UiTexture_GetOrLoad(0, data_ov009_02134e18, 2, 0);
@@ -105,24 +105,24 @@ u32 func_ov009_02133684(C *c)
     s.b = 1;
     s.c = 3;
     s.d = 2;
-    data_ov009_02134e6c->w0 = func_020a477c(&s);
+    gSaveMenu->w0 = func_020a477c(&s);
     data_0212f280 = func_020a4850(data_ov009_02134e44, 2);
     one = 1;
     for (;;) {
-        if (func_020a3ef4()) break;
+        if (UiResource_AreLoadsComplete()) break;
         c->cb(one);
     }
-    data_ov009_02134e6c->w30 = func_02098ea4(0x2c);
+    gSaveMenu->w30 = func_02098ea4(0x2c);
     one = 1;
     for (;;) {
-        if (func_02042268(data_ov009_02134e6c->w30)) break;
+        if (func_02042268(gSaveMenu->w30)) break;
         c->cb(one);
     }
     func_020e0f28();
-    data_ov009_02134e6c->w4 = (u32)UiObj_Create(0, 0x1c4, func_ov009_0213350c, 0);
+    gSaveMenu->w4 = (u32)UiObj_Create(0, 0x1c4, func_ov009_0213350c, 0);
     one = 1;
     for (;;) {
-        if (func_02020014()) break;
+        if (FileEntry_AreAllDone()) break;
         c->cb(one);
     }
     func_02020070(0x800);

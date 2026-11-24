@@ -3,7 +3,7 @@ extern void func_01ff9218(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern const char data_0211dd00[];
 extern void *UnitActor_FindByUnit(void *, s32);
-extern void func_0206e6ac(s32, u32, u32, u32, u32);
+extern void UnitActor_QueueAnimationByUnit(s32, u32, u32, u32, u32);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, s32);
 extern s32 func_0205911c(s16 *, void *, s32);
 extern void func_02059248(void *, s32, s32);
@@ -23,7 +23,7 @@ s32 func_020d8b00(S *s)
     w = s->f2d0;
     func_01ff9218(s, data_0211dd00, &a, &b, &c, &d, &e);
     o = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);
-    if (b != 0xff) func_0206e6ac(a, (u16)b, c & 0xff, 0, 0);
+    if (b != 0xff) UnitActor_QueueAnimationByUnit(a, (u16)b, c & 0xff, 0, 0);
 w0:
     w->vt->f(1);
     if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a) == 0) goto w0;

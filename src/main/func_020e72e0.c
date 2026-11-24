@@ -70,9 +70,9 @@ extern void func_02085a18(s32, s32, s32, u8 *, u8 *, u8 *);
 extern void func_020a169c(void *, u32, u32, s32);
 extern void func_020e71b0(S *);
 extern s32 Map_IsInitialized(void);
-extern void func_0208fac0(s16 *, s16 *);
+extern void Map_GetViewPosition(s16 *, s16 *);
 extern Q *UiTexture_GetRect(void *, s32);
-extern void func_0206dfac(u32, s16 *);
+extern void UnitActor_GetRenderPositionByUnit(u32, s16 *);
 extern void DList_RemoveAndFree(S *, void *);
 
 typedef struct C3 { u8 b, g, r; } C3;
@@ -236,7 +236,7 @@ bl:
             v = func_020a37dc(t, 0);
             func_020e71b0(a->f8);
             if (a->f8->b8_0 == 0) {
-                if (Map_IsInitialized() != 0) func_0208fac0(&L.x3e, &L.y3c);
+                if (Map_IsInitialized() != 0) Map_GetViewPosition(&L.x3e, &L.y3c);
             }
             *(vu32 *)0x40004a8 = (w38 >> 3) | (b6 << 26) | 0x40000000 | (b10 << 20) | (b11 << 23) | 0x20000000;
             *(vu32 *)0x40004a4 = 0x1f1f00c0;
@@ -259,7 +259,7 @@ bl:
             q14 = w >> 1;
             q10 = hh >> 1;
             if (a->f8->b8_0 == 0) {
-                func_0206dfac(a->f8->fc, L.bf);
+                UnitActor_GetRenderPositionByUnit(a->f8->fc, L.bf);
                 z = -0xa000;
             } else {
                 u32 f = a->f8->fc;

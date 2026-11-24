@@ -69,7 +69,7 @@ extern u8 data_0211bf70[];
 extern u8 data_0211bf78[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020304b8(u32);
-extern void func_020304c8(void);
+extern void Mem_ResetAllocMode(void);
 extern s32 func_020304dc(u32, u32);
 extern u32 func_020278d8(void *);
 extern u32 func_0204a244(u32);
@@ -100,7 +100,7 @@ void func_020254d4(N *n)
     if (func_020304dc(func_0204a244(n->wc), n->w10) == 0) {
         func_0204a254(n->wc);
         if (n->w24 == 5) {
-            func_020304c8();
+            Mem_ResetAllocMode();
         }
         n->b16 = 4;
         return;
@@ -143,6 +143,6 @@ cj:
 ci:
     if (i < 0x10) goto bi;
     if (n->w24 == 5) {
-        func_020304c8();
+        Mem_ResetAllocMode();
     }
 }

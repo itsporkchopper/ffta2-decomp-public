@@ -19,7 +19,7 @@ typedef struct {
 
 extern void Msg_CopyRecord(u16 id, void *buf);
 extern s32 func_02054da8(void *a, void *b);
-extern void func_0205370c(void);
+extern void Obj_RequestOpenById(void);
 extern void UiObj_ShowTree(void *o);
 
 void func_020e2464(O *o)
@@ -30,7 +30,7 @@ void func_020e2464(O *o)
     }
     Msg_CopyRecord(o->fac, buf);
     o->fdc = func_02054da8(o->fb8, buf);
-    func_0205370c();
+    Obj_RequestOpenById();
     o->fa3 = 1;
     o->fa4 = 0;
     o->fa8_6 = 0;

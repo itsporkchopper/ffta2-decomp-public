@@ -27,7 +27,7 @@ typedef struct { s32 v; u8 pad[0x10]; } E14;
 extern s32 func_020b3968(W *w);
 extern u16 Pad_GetHeld(void);
 extern u16 Pad_GetRepeat(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca85c(void *a, u32 b, u32 c, u32 d);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
@@ -76,7 +76,7 @@ void func_ov007_0213ad48(S *a) {
     }
     r6 = Pad_GetHeld();
     r7 = Pad_GetRepeat();
-    flags = func_020ca450();
+    flags = Touch_GetFlags();
     if (flags & 0xc) {
         if (Touch_GetPos(&x11, &x10) != 0) {
             r5 = func_020ca85c((u8 *)a + 0x8c, x11, x10, 2);

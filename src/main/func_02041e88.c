@@ -11,7 +11,7 @@ typedef struct {
     u32 f6 : 1;
 } S;
 
-extern S data_0212903c[11];
+extern S gSndPlayers[11];
 extern s32 data_02128fb8[];
 extern u8 *data_02129038;
 extern void MI_CpuFill8(void *, u32, u32);
@@ -22,7 +22,7 @@ void func_02041e88(void)
 {
     s32 i;
     u8 *p;
-    MI_CpuFill8(data_0212903c, 0, 0x86c);
+    MI_CpuFill8(gSndPlayers, 0, 0x86c);
     i = 0;
     goto cond;
 body:
@@ -33,29 +33,29 @@ cond:
     func_0201b1fc();
     p = Mem_AllocFromHeap(1, 0x59800, 1, 1);
     data_02129038 = p;
-    data_0212903c[0].p = p;
-    data_0212903c[0].sz = 0x7800;
-    data_0212903c[1].p = p + 0x7800;
-    data_0212903c[1].sz = 0x34000;
-    data_0212903c[2].p = p + 0x3b800;
-    data_0212903c[2].sz = 0x7800;
-    data_0212903c[3].p = p + 0x43000;
-    data_0212903c[3].sz = 0x7800;
-    data_0212903c[4].p = p + 0x4a800;
-    data_0212903c[4].sz = 0x7800;
-    data_0212903c[5].p = p + 0x52000;
-    data_0212903c[5].sz = 0x7800;
-    data_0212903c[6].p = 0;
-    data_0212903c[6].sz = 0x41800;
-    data_0212903c[6].f6 = 1;
-    data_0212903c[8].p = 0;
-    data_0212903c[8].sz = 0x4b000;
-    data_0212903c[8].f6 = 1;
-    data_0212903c[7].p = p;
-    data_0212903c[7].sz = 0x59800;
-    data_0212903c[9].p = p;
-    data_0212903c[9].sz = 0x59800;
-    data_0212903c[9].f6 = 1;
-    data_0212903c[10].p = 0;
-    data_0212903c[10].sz = 0;
+    gSndPlayers[0].p = p;
+    gSndPlayers[0].sz = 0x7800;
+    gSndPlayers[1].p = p + 0x7800;
+    gSndPlayers[1].sz = 0x34000;
+    gSndPlayers[2].p = p + 0x3b800;
+    gSndPlayers[2].sz = 0x7800;
+    gSndPlayers[3].p = p + 0x43000;
+    gSndPlayers[3].sz = 0x7800;
+    gSndPlayers[4].p = p + 0x4a800;
+    gSndPlayers[4].sz = 0x7800;
+    gSndPlayers[5].p = p + 0x52000;
+    gSndPlayers[5].sz = 0x7800;
+    gSndPlayers[6].p = 0;
+    gSndPlayers[6].sz = 0x41800;
+    gSndPlayers[6].f6 = 1;
+    gSndPlayers[8].p = 0;
+    gSndPlayers[8].sz = 0x4b000;
+    gSndPlayers[8].f6 = 1;
+    gSndPlayers[7].p = p;
+    gSndPlayers[7].sz = 0x59800;
+    gSndPlayers[9].p = p;
+    gSndPlayers[9].sz = 0x59800;
+    gSndPlayers[9].f6 = 1;
+    gSndPlayers[10].p = 0;
+    gSndPlayers[10].sz = 0;
 }

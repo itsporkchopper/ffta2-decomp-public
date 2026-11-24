@@ -2740,7 +2740,7 @@ src/main/LineStepper_Step.c:
     complete
     .text       start:0x0201ec58 end:0x0201ecf0
 
-src/main/func_0201ecf0.c:
+src/main/LineStepper_IsDone.c:
     complete
     .text       start:0x0201ecf0 end:0x0201ed04
 
@@ -2924,7 +2924,7 @@ src/main/func_0201f558.c:
     complete
     .text       start:0x0201f558 end:0x0201f568
 
-src/main/func_0201f568.c:
+src/main/Scene_GetSubmode.c:
     complete
     .text       start:0x0201f568 end:0x0201f578
 
@@ -3092,7 +3092,7 @@ src/main/func_02017ad8.c:
     complete
     .text       start:0x02017ad8 end:0x02017b04
 
-src/main/func_0201e80c.c:
+src/main/Obj_CloseAndDestroy.c:
     complete
     .text       start:0x0201e80c end:0x0201e858
 
@@ -3232,7 +3232,7 @@ src/main/func_0201e698.c:
     complete
     .text       start:0x0201e698 end:0x0201e80c
 
-src/main/func_02020014.c:
+src/main/FileEntry_AreAllDone.c:
     complete
     .text       start:0x02020014 end:0x02020060
 
@@ -3692,7 +3692,7 @@ src/main/func_020304b8.c:
     complete
     .text       start:0x020304b8 end:0x020304c8
 
-src/main/func_020304c8.c:
+src/main/Mem_ResetAllocMode.c:
     complete
     .text       start:0x020304c8 end:0x020304dc
 
@@ -5328,11 +5328,11 @@ src/main/func_020423a0.c:
     complete
     .text       start:0x020423a0 end:0x02042460
 
-src/main/func_02042460.c:
+src/main/SndPlayer_Start.c:
     complete
     .text       start:0x02042460 end:0x020424ec
 
-src/main/func_02042534.c:
+src/main/SndPlayer_FadeVolume.c:
     complete
     .text       start:0x02042534 end:0x02042588
 
@@ -5376,7 +5376,7 @@ src/main/func_0203ee80.c:
     complete
     .text       start:0x0203ee80 end:0x0203eeb8
 
-src/main/func_0203a94c.c:
+src/main/ScriptVm_PushArguments.c:
     complete
     .text       start:0x0203a94c end:0x0203a97c
 
@@ -5664,7 +5664,7 @@ src/main/func_02041d78.c:
     complete
     .text       start:0x02041d78 end:0x02041dd0
 
-src/main/func_02041dd0.c:
+src/main/Overlay_LoadSlot.c:
     complete
     .text       start:0x02041dd0 end:0x02041e10
 
@@ -5672,7 +5672,7 @@ src/main/func_0203a9c4.c:
     complete
     .text       start:0x0203a9c4 end:0x0203aab4
 
-src/main/func_02041e10.c:
+src/main/Overlay_UnloadCurrent.c:
     complete
     .text       start:0x02041e10 end:0x02041e44
 
@@ -5756,7 +5756,7 @@ src/main/func_02046f5c.c:
     complete
     .text       start:0x02046f5c end:0x02046f7c
 
-src/main/func_020475bc.c:
+src/main/Dir_FromDelta.c:
     complete
     .text       start:0x020475bc end:0x02047600
 
@@ -6212,11 +6212,11 @@ src/main/func_0204aa58.c:
     complete
     .text       start:0x0204aa58 end:0x0204aa60
 
-src/main/func_0204ab94.c:
+src/main/Text_GetSizeWithTerminator.c:
     complete
     .text       start:0x0204ab94 end:0x0204abc8
 
-src/main/func_0204ab30.c:
+src/main/Text_GetLineLength.c:
     complete
     .text       start:0x0204ab30 end:0x0204ab94
 
@@ -6312,7 +6312,7 @@ src/main/func_02048274.c:
     complete
     .text       start:0x02048274 end:0x0204839c
 
-src/main/func_0204abc8.c:
+src/main/Text_Copy.c:
     complete
     .text       start:0x0204abc8 end:0x0204ac18
 
@@ -6616,7 +6616,7 @@ src/main/func_020535b4.c:
     complete
     .text       start:0x020535b4 end:0x0205361c
 
-src/main/func_0205370c.c:
+src/main/Obj_RequestOpenById.c:
     complete
     .text       start:0x0205370c end:0x0205373c
 
@@ -6648,7 +6648,7 @@ src/main/func_020538bc.c:
     complete
     .text       start:0x020538bc end:0x020538e0
 
-src/main/func_020538e0.c:
+src/main/Obj_SetCurrentById.c:
     complete
     .text       start:0x020538e0 end:0x02053924
 
@@ -6692,7 +6692,7 @@ src/main/func_020532e8.c:
     complete
     .text       start:0x020532e8 end:0x02053350
 
-src/main/func_0205361c.c:
+src/main/Obj_DestroyById.c:
     complete
     .text       start:0x0205361c end:0x0205370c
 
@@ -6748,7 +6748,7 @@ src/main/func_02056640.c:
     complete
     .text       start:0x02056640 end:0x0205668c
 
-src/main/func_0205668c.c:
+src/main/Obj_DisableChoiceById.c:
     complete
     .text       start:0x0205668c end:0x020566b0
 
@@ -6764,7 +6764,7 @@ src/main/func_020566ec.c:
     complete
     .text       start:0x020566ec end:0x02056700
 
-src/main/func_02053924.c:
+src/main/Obj_ClearCurrentById.c:
     complete
     .text       start:0x02053924 end:0x0205395c
 
@@ -7152,7 +7152,7 @@ src/main/func_0205d618.c:
     complete
     .text       start:0x0205d618 end:0x0205d62c
 
-src/main/func_0205d774.c:
+src/main/Unit_FindAtTile.c:
     complete
     .text       start:0x0205d774 end:0x0205d784
 
@@ -7344,7 +7344,7 @@ src/main/func_0205d9b0.c:
     complete
     .text       start:0x0205d9b0 end:0x0205d9f8
 
-src/main/func_0205d9f8.c:
+src/main/UnitActor_GetTilePosition.c:
     complete
     .text       start:0x0205d9f8 end:0x0205da24
 
@@ -7640,7 +7640,7 @@ src/main/func_0205ea30.c:
     complete
     .text       start:0x0205ea30 end:0x0205ea6c
 
-src/main/func_0205ea6c.c:
+src/main/Unit_GetNthWeapon.c:
     complete
     .text       start:0x0205ea6c end:0x0205eaec
 
@@ -7652,7 +7652,7 @@ src/main/UnitActor_SetAlpha.c:
     complete
     .text       start:0x0205e974 end:0x0205e984
 
-src/main/func_0205e984.c:
+src/main/UnitActor_SetColor.c:
     complete
     .text       start:0x0205e984 end:0x0205e994
 
@@ -7684,7 +7684,7 @@ src/main/func_02059248.c:
     complete
     .text       start:0x02059248 end:0x02059264
 
-src/main/func_02059264.c:
+src/main/UnitActor_SetAnimationPaused.c:
     complete
     .text       start:0x02059264 end:0x02059280
 
@@ -7740,7 +7740,7 @@ src/main/func_02059578.c:
     complete
     .text       start:0x02059578 end:0x020595a8
 
-src/main/func_0205ebfc.c:
+src/main/UnitActor_GetPaletteAddress.c:
     complete
     .text       start:0x0205ebfc end:0x0205ec1c
 
@@ -7768,7 +7768,7 @@ src/main/func_02061474.c:
     complete
     .text       start:0x02061474 end:0x02061488
 
-src/main/func_0205ec60.c:
+src/main/UnitActor_SetPaletteUpdatesEnabled.c:
     complete
     .text       start:0x0205ec60 end:0x0205eca8
 
@@ -8012,7 +8012,7 @@ src/main/func_020642a0.c:
     complete
     .text       start:0x020642a0 end:0x020642b0
 
-src/main/func_020642b0.c:
+src/main/UnitActor_QueueStateAnimationByUnit.c:
     complete
     .text       start:0x020642b0 end:0x020642d8
 
@@ -8024,7 +8024,7 @@ src/main/func_0206433c.c:
     complete
     .text       start:0x0206433c end:0x02064358
 
-src/main/func_02064358.c:
+src/main/UnitActor_EnqueueCommand.c:
     complete
     .text       start:0x02064358 end:0x02064388
 
@@ -8040,7 +8040,7 @@ src/main/UnitActor_IsQueueEmptyByUnit.c:
     complete
     .text       start:0x020643cc end:0x020643e8
 
-src/main/func_020643e8.c:
+src/main/UnitActor_AreAllQueuesEmpty.c:
     complete
     .text       start:0x020643e8 end:0x02064420
 
@@ -8100,7 +8100,7 @@ src/main/func_02064bb4.c:
     complete
     .text       start:0x02064bb4 end:0x02064bd4
 
-src/main/func_02064d9c.c:
+src/main/UnitActor_GetDirection.c:
     complete
     .text       start:0x02064d9c end:0x02064dcc
 
@@ -8884,7 +8884,7 @@ src/main/func_0206d7fc.c:
     complete
     .text       start:0x0206d7fc end:0x0206d828
 
-src/main/func_0206e100.c:
+src/main/UnitActor_QueueAnimationWaitByUnit.c:
     complete
     .text       start:0x0206e100 end:0x0206e140
 
@@ -9020,7 +9020,7 @@ src/main/func_0206b758.c:
     complete
     .text       start:0x0206b758 end:0x0206b7e4
 
-src/main/func_0206d8f4.c:
+src/main/Battle_SetUnitSelectionEnabled.c:
     complete
     .text       start:0x0206d8f4 end:0x0206d94c
 
@@ -9048,7 +9048,7 @@ src/main/func_0206e668.c:
     complete
     .text       start:0x0206e668 end:0x0206e6ac
 
-src/main/func_0206e6ac.c:
+src/main/UnitActor_QueueAnimationByUnit.c:
     complete
     .text       start:0x0206e6ac end:0x0206e718
 
@@ -9124,7 +9124,7 @@ src/main/func_0206ddd4.c:
     complete
     .text       start:0x0206ddd4 end:0x0206de14
 
-src/main/func_0206deac.c:
+src/main/Unit_GetDirection.c:
     complete
     .text       start:0x0206deac end:0x0206deec
 
@@ -9144,7 +9144,7 @@ src/main/func_0206dfec.c:
     complete
     .text       start:0x0206dfec end:0x0206e018
 
-src/main/func_0206e018.c:
+src/main/Unit_GetTilePosition.c:
     complete
     .text       start:0x0206e018 end:0x0206e078
 
@@ -9224,7 +9224,7 @@ src/main/func_0206ef60.c:
     complete
     .text       start:0x0206ef60 end:0x0206ef78
 
-src/main/func_0206dfac.c:
+src/main/UnitActor_GetRenderPositionByUnit.c:
     complete
     .text       start:0x0206dfac end:0x0206dfec
 
@@ -10092,7 +10092,7 @@ src/main/func_0208333c.c:
     complete
     .text       start:0x0208333c end:0x02083348
 
-src/main/func_02083348.c:
+src/main/SaveData_GetMetadata.c:
     complete
     .text       start:0x02083348 end:0x02083354
 
@@ -10128,7 +10128,7 @@ src/main/TransferQueue_Push.c:
     complete
     .text       start:0x020835a4 end:0x020835f8
 
-src/main/func_020835f8.c:
+src/main/TransferQueue_PushAndFree.c:
     complete
     .text       start:0x020835f8 end:0x0208364c
 
@@ -10196,7 +10196,7 @@ src/main/func_0208582c.c:
     complete
     .text       start:0x0208582c end:0x02085850
 
-src/main/func_02085414.c:
+src/main/Text_GetLineWidth.c:
     complete
     .text       start:0x02085414 end:0x02085498
 
@@ -10936,7 +10936,7 @@ src/main/func_02090950.c:
     complete
     .text       start:0x02090950 end:0x0209097c
 
-src/main/func_0208b00c.c:
+src/main/Map_IsTileDataReady.c:
     complete
     .text       start:0x0208b00c end:0x0208b04c
 
@@ -11092,7 +11092,7 @@ src/main/func_0208fd7c.c:
     complete
     .text       start:0x0208fd7c end:0x0208fdc4
 
-src/main/func_0208fdc4.c:
+src/main/Map_SetLayerColor.c:
     complete
     .text       start:0x0208fdc4 end:0x0208fe34
 
@@ -11252,7 +11252,7 @@ src/main/func_0208fa4c.c:
     complete
     .text       start:0x0208fa4c end:0x0208fac0
 
-src/main/func_0208fac0.c:
+src/main/Map_GetViewPosition.c:
     complete
     .text       start:0x0208fac0 end:0x0208fb04
 
@@ -13782,7 +13782,7 @@ src/main/func_020a5da0.c:
     complete
     .text       start:0x020a5da0 end:0x020a5dec
 
-src/main/func_020a3ef4.c:
+src/main/UiResource_AreLoadsComplete.c:
     complete
     .text       start:0x020a3ef4 end:0x020a3f2c
 
@@ -14242,7 +14242,7 @@ src/main/func_020b0b84.c:
     complete
     .text       start:0x020b0b84 end:0x020b0b90
 
-src/main/func_020b0b90.c:
+src/main/UiImage_SetTextureRectIndex.c:
     complete
     .text       start:0x020b0b90 end:0x020b0b98
 
@@ -14418,7 +14418,7 @@ src/main/func_020afdbc.c:
     complete
     .text       start:0x020afdbc end:0x020afe10
 
-src/main/func_020afb64.c:
+src/main/UiElement_SetVisibleWithChildren.c:
     complete
     .text       start:0x020afb64 end:0x020afbc0
 
@@ -15206,7 +15206,7 @@ src/main/func_020bbb00.c:
     complete
     .text       start:0x020bbb00 end:0x020bbde8
 
-src/main/func_020bd444.c:
+src/main/BattleMenu_DisableEntry.c:
     complete
     .text       start:0x020bd444 end:0x020bd45c
 
@@ -15906,7 +15906,7 @@ src/main/func_020d0ca8.c:
     complete
     .text       start:0x020d0ca8 end:0x020d0d24
 
-src/main/func_020ca730.c:
+src/main/HitRects_Add.c:
     complete
     .text       start:0x020ca730 end:0x020ca7b4
 
@@ -16010,7 +16010,7 @@ src/main/func_020cb60c.c:
     complete
     .text       start:0x020cb60c end:0x020cb648
 
-src/main/func_020cb648.c:
+src/main/ItemRecipe_GetData.c:
     complete
     .text       start:0x020cb648 end:0x020cb688
 
@@ -16258,15 +16258,15 @@ src/main/func_020c9f28.c:
     complete
     .text       start:0x020c9f28 end:0x020c9f40
 
-src/main/func_020ca724.c:
+src/main/HitRects_SetEnabled.c:
     complete
     .text       start:0x020ca724 end:0x020ca730
 
-src/main/func_020ca704.c:
+src/main/HitRects_Init.c:
     complete
     .text       start:0x020ca704 end:0x020ca724
 
-src/main/func_020ca4e4.c:
+src/main/Touch_Disable.c:
     complete
     .text       start:0x020ca4e4 end:0x020ca4f8
 
@@ -16330,11 +16330,11 @@ src/main/func_020caefc.c:
     complete
     .text       start:0x020caefc end:0x020cafb4
 
-src/main/func_020cae98.c:
+src/main/SystemData_FreeTable.c:
     complete
     .text       start:0x020cae98 end:0x020caed0
 
-src/main/func_020cae38.c:
+src/main/SystemData_PollLoads.c:
     complete
     .text       start:0x020cae38 end:0x020cae98
 
@@ -16426,11 +16426,11 @@ src/main/func_020c9d98.c:
     complete
     .text       start:0x020c9d98 end:0x020c9e0c
 
-src/main/func_020ca484.c:
+src/main/Touch_SetFlags.c:
     complete
     .text       start:0x020ca484 end:0x020ca4ac
 
-src/main/func_020ca4bc.c:
+src/main/Touch_SuppressRelease.c:
     complete
     .text       start:0x020ca4bc end:0x020ca4e4
 
@@ -16446,7 +16446,7 @@ src/main/func_020c9d50.c:
     complete
     .text       start:0x020c9d50 end:0x020c9d98
 
-src/main/func_020ca450.c:
+src/main/Touch_GetFlags.c:
     complete
     .text       start:0x020ca450 end:0x020ca484
 
@@ -17446,7 +17446,7 @@ src/main/func_020e1fb0.c:
     complete
     .text       start:0x020e1fb0 end:0x020e2130
 
-src/main/func_020e0b90.c:
+src/main/UiTextPanel_HideById.c:
     complete
     .text       start:0x020e0b90 end:0x020e0bc8
 
@@ -17486,7 +17486,7 @@ src/main/func_020e0bc8.c:
     complete
     .text       start:0x020e0bc8 end:0x020e0bfc
 
-src/main/func_020e0ac0.c:
+src/main/UiTextPanel_Show.c:
     complete
     .text       start:0x020e0ac0 end:0x020e0b90
 
@@ -17510,7 +17510,7 @@ src/main/func_020e0c78.c:
     complete
     .text       start:0x020e0c78 end:0x020e0cc0
 
-src/main/func_020e0cc0.c:
+src/main/UiTextPanel_GetTouchStateById.c:
     complete
     .text       start:0x020e0cc0 end:0x020e0cf0
 
@@ -17746,7 +17746,7 @@ src/main/func_020df128.c:
     complete
     .text       start:0x020df128 end:0x020df1ac
 
-src/main/func_020df1ac.c:
+src/main/UiTextPanel_FindById.c:
     complete
     .text       start:0x020df1ac end:0x020df214
 
@@ -19790,7 +19790,7 @@ src/main/func_020fecd0.c:
     complete
     .text       start:0x020fecd0 end:0x020fecf0
 
-src/main/func_02101b20.c:
+src/main/MenuTransition_Start.c:
     complete
     .text       start:0x02101b20 end:0x02101b84
 
@@ -19806,7 +19806,7 @@ src/main/func_02101bb0.c:
     complete
     .text       start:0x02101bb0 end:0x02101bc0
 
-src/main/func_02101bc0.c:
+src/main/MenuGraphics_BeginResourceLoad.c:
     complete
     .text       start:0x02101bc0 end:0x02101c54
 
@@ -19846,7 +19846,7 @@ src/main/func_020feab0.c:
     complete
     .text       start:0x020feab0 end:0x020fec7c
 
-src/main/func_02101c54.c:
+src/main/MenuGraphics_FinishResourceLoad.c:
     complete
     .text       start:0x02101c54 end:0x02101d1c
 
@@ -20186,7 +20186,7 @@ src/main/func_02102954.c:
     complete
     .text       start:0x02102954 end:0x02102a10
 
-src/main/func_02102a10.c:
+src/main/SubOam_GetBuffer.c:
     complete
     .text       start:0x02102a10 end:0x02102a1c
 
@@ -20198,7 +20198,7 @@ src/main/func_02102a2c.c:
     complete
     .text       start:0x02102a2c end:0x02102a44
 
-src/main/func_02102a44.c:
+src/main/SubOam_ClearRange.c:
     complete
     .text       start:0x02102a44 end:0x02102a88
 
@@ -21114,7 +21114,7 @@ src/main/func_02112334.c:
     complete
     .text       start:0x02112334 end:0x02112360
 
-src/main/func_02112360.c:
+src/main/ItemInfo_RequestRefresh.c:
     complete
     .text       start:0x02112360 end:0x02112374
 
@@ -21282,7 +21282,7 @@ src/main/func_021143b8.c:
     complete
     .text       start:0x021143b8 end:0x021143f0
 
-src/main/func_021143f0.c:
+src/main/ResourceHeap_Alloc.c:
     complete
     .text       start:0x021143f0 end:0x0211445c
 
@@ -21290,7 +21290,7 @@ src/main/func_0211445c.c:
     complete
     .text       start:0x0211445c end:0x021144c8
 
-src/main/func_021144c8.c:
+src/main/ResourceHeap_Free.c:
     complete
     .text       start:0x021144c8 end:0x02114510
 

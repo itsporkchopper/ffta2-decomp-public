@@ -16,7 +16,7 @@ extern void UiObj_Destroy(u32);
 extern void func_ov007_0213d78c(s32);
 extern void func_ov007_0213d79c(s32);
 extern void func_ov007_0213d7ac(s32);
-extern void func_ov007_0213dedc(u32);
+extern void MenuWidget_Dismiss(u32);
 extern void func_020f54d0(void);
 extern s32 func_020f5268(u32);
 extern s32 SaveData_GetFlag(s32);
@@ -88,11 +88,11 @@ s32 func_020f8434(u8 *self, u32 *msg)
             *(u32 *)(self + 0xcc) = 0;
         }
         if (*(u32 *)(self + 0xd0) != 0) {
-            func_ov007_0213dedc(*(u32 *)(self + 0xd0));
+            MenuWidget_Dismiss(*(u32 *)(self + 0xd0));
             *(u32 *)(self + 0xd0) = 0;
         }
         if (*(u32 *)(self + 0xd4) != 0) {
-            func_ov007_0213dedc(*(u32 *)(self + 0xd4));
+            MenuWidget_Dismiss(*(u32 *)(self + 0xd4));
             *(u32 *)(self + 0xd4) = 0;
         }
         ResourceLoad_RequestDestroy(*(u32 *)(self + 0xe0));

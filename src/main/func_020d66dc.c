@@ -33,9 +33,9 @@ typedef struct {
 extern s32 data_0211dbec;
 extern G *data_021289dc;
 extern u32 func_ov000_01fff668(void *p, u32 v);
-extern void func_ov000_01fff130(V4 *out, void *p, u32 v);
+extern void Curve_EvaluateVector(V4 *out, void *p, u32 v);
 extern void func_ov000_01ffd048(s32 a, s32 b);
-extern void func_0208fdc4(s32 a, s32 b);
+extern void Map_SetLayerColor(s32 a, s32 b);
 extern void func_0208fd7c(s32 a, s32 b);
 extern void func_0208fea4(s32 a, s32 b);
 extern s32 func_02026ed0(void);
@@ -85,13 +85,13 @@ void func_020d66dc(O *o)
         }
         if (r->ffd == 0) {
             if (r->ffc & 1) {
-                func_0208fdc4(0, c5);
+                Map_SetLayerColor(0, c5);
             }
             if (r->ffc & 2) {
-                func_0208fdc4(2, c5);
+                Map_SetLayerColor(2, c5);
             }
             if (r->ffc & 4) {
-                func_0208fdc4(1, c5);
+                Map_SetLayerColor(1, c5);
                 if (func_02026ed0() == 0) {
                     func_0208ffa4(1, o->c[3]);
                 }
@@ -101,19 +101,19 @@ void func_020d66dc(O *o)
             if (r->ffc & 1) {
                 func_0208fd7c(0, 2);
                 func_0208fea4(0, 0x1f);
-                func_0208fdc4(0, 0x1f);
+                Map_SetLayerColor(0, 0x1f);
             }
             if (r->ffc & 4) {
                 func_0208fd7c(1, 2);
                 func_0208fea4(1, 0x1f);
-                func_0208fdc4(1, 0x1f);
+                Map_SetLayerColor(1, 0x1f);
             }
         }
     }
     if (r->ff1 != 0) {
         return;
     }
-    func_ov000_01fff130(&b1, (u8 *)r + 0x94, o->f28);
+    Curve_EvaluateVector(&b1, (u8 *)r + 0x94, o->f28);
     o->v1 = b1;
     if (data_021289dc != 0) {
         if (data_021289dc->f228.f5 == 1 || data_021289dc->f228.f6 == 1) {
@@ -127,7 +127,7 @@ void func_020d66dc(O *o)
             }
         }
     }
-    func_ov000_01fff130(&b2, (u8 *)r + 0xc8, o->f28);
+    Curve_EvaluateVector(&b2, (u8 *)r + 0xc8, o->f28);
     o->v2 = b2;
     {
         s32 x = fxm(o->v1.v[1], data_0211dbec);

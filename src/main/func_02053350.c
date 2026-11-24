@@ -12,12 +12,12 @@ struct Obj {
 typedef struct { Obj *head; u16 n; } List;
 typedef struct { u8 cnt; u8 pad[3]; List *list; Obj *cur; } G;
 typedef struct { s16 x0, y0, x1, y1; } R;
-extern G data_021299e8;
+extern G gObjManager;
 extern R data_021299f4[];
 extern s32 func_0204fa24(Obj *o);
 extern s32 func_02050074(Obj *o);
 extern s32 func_02050fd8(Obj *o);
-extern void func_0205361c(s32 *p);
+extern void Obj_DestroyById(s32 *p);
 void func_02053350(void)
 {
     Obj *next;
@@ -27,7 +27,7 @@ void func_02053350(void)
     s32 flag;
     dx = 0;
     dy = 0;
-    o = data_021299e8.list->head;
+    o = gObjManager.list->head;
     goto cond;
 body:
     next = o->next;
@@ -38,7 +38,7 @@ body:
         dy = 6;
         flag = 1;
         if (func_0204fa24(o) != 0) {
-            func_0205361c((s32 *)((u8 *)o + 8));
+            Obj_DestroyById((s32 *)((u8 *)o + 8));
             flag = 0;
         }
         break;
@@ -47,7 +47,7 @@ body:
         dy = -1;
         if (o->f388 == 0) flag = 1;
         if (func_02050074(o) != 0) {
-            func_0205361c((s32 *)((u8 *)o + 8));
+            Obj_DestroyById((s32 *)((u8 *)o + 8));
             flag = 0;
         }
         break;
@@ -56,17 +56,17 @@ body:
         dy = -1;
         flag = 1;
         if (func_02050fd8(o) != 0) {
-            func_0205361c((s32 *)((u8 *)o + 8));
+            Obj_DestroyById((s32 *)((u8 *)o + 8));
             flag = 0;
         }
         break;
     case 3:
         break;
     }
-    if (o->fl != 0 && o->st == 5) func_0205361c(o->f268);
-    if (flag != 0 && data_021299e8.cnt < 3 && o->st != 5) {
+    if (o->fl != 0 && o->st == 5) Obj_DestroyById(o->f268);
+    if (flag != 0 && gObjManager.cnt < 3 && o->st != 5) {
         s32 scale = o->scale;
-        s32 n = data_021299e8.cnt++;
+        s32 n = gObjManager.cnt++;
         R *r = &data_021299f4[n];
         s32 x0, x1, y0, y1, hx, hy, p, q;
         s16 cx, cy;

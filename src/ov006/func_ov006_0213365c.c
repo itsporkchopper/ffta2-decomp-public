@@ -46,7 +46,7 @@ extern void func_020b27c4(Obj *, s32);
 extern void *UiElement_FindById(void *, s32);
 extern s32 func_020afe10(void *);
 extern R *func_020afe8c(void *, s32);
-extern void func_020afb64(void *, s32);
+extern void UiElement_SetVisibleWithChildren(void *, s32);
 extern void UiObj_ShowTree(Obj *);
 extern s32 func_020cad30(s32);
 extern void func_020b0b70(void *);
@@ -86,7 +86,7 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
         *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x5a) = r->h12;
     c1:
         if (n < func_020afe10(h)) goto b1;
-        func_020afb64(UiElement_FindById((u8 *)self + 0x24, 0x14), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)self + 0x24, 0x14), 0);
         UiObj_ShowTree(self);
         break;
     }

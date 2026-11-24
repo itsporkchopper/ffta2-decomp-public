@@ -28,7 +28,7 @@ extern BOOL func_ov011_0213e8f8(Self *, s32);
 extern void func_ov011_0213e7fc(Self *, Item *);
 extern void func_ov011_021429cc(Item *);
 extern s32 func_0205395c(s32);
-extern void func_02053924(s32);
+extern void Obj_ClearCurrentById(s32);
 extern void func_020a2ae8(s32);
 
 s32 func_ov011_0213e984(Self *self, u32 keys, s32 flag) {
@@ -60,7 +60,7 @@ s32 func_ov011_0213e984(Self *self, u32 keys, s32 flag) {
         }
         if (self->wcc != -1) {
             if (func_0205395c(self->wcc) != 0) {
-                func_02053924(self->wcc);
+                Obj_ClearCurrentById(self->wcc);
             }
         }
         func_020a2ae8(8);

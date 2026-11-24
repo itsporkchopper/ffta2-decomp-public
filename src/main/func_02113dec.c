@@ -1,9 +1,9 @@
 #include "types.h"
 typedef struct { u8 pad[0x48]; u16 h48; u8 b4a; u8 b4b; } T;
-extern T *func_02083348(void);
+extern T *SaveData_GetMetadata(void);
 void func_02113dec(void)
 {
-    T *p = func_02083348();
+    T *p = SaveData_GetMetadata();
     if (++p->b4b < 0x3c) return;
     p->b4b = 0;
     if (++p->b4a < 0x3c) return;

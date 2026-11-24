@@ -38,7 +38,7 @@ extern u32 func_020b3968(Q *q);
 extern void func_020b38ec(Q *q);
 extern void func_020b18dc(void *a, u32 b);
 extern void func_020b3790(Q *q, void *cb);
-extern void func_0208fac0(void *a, void *b);
+extern void Map_GetViewPosition(void *a, void *b);
 extern u8 func_ov007_0213e440(u32 a, void *b, u32 c);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020e5260(u32 a, u32 b);
@@ -67,7 +67,7 @@ void func_ov007_0213ac28(S *a) {
         func_020b18dc(t + 0x24, 0x3e);
     }
     func_020b3790(a->p3f0, func_ov007_0213a70c);
-    func_0208fac0(&a->f30c, &a->f30e);
+    Map_GetViewPosition(&a->f30c, &a->f30e);
     a->f309 = func_ov007_0213e440(a->f88, a->f314, 4);
     MI_CpuFill8(a->f394, 0, 0x10);
     i = 0;

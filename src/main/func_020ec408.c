@@ -26,7 +26,7 @@ extern u32 func_02024c3c(void);
 extern void func_020ec2a0(u32, T *);
 extern void func_02024c50(u32);
 extern u32 func_020ec9a0(void);
-extern void func_02042460(u32, u32);
+extern void SndPlayer_Start(u32, u32);
 extern B *func_020bca7c(void);
 extern void func_020af1cc(void);
 extern s32 func_020af260(void);
@@ -92,7 +92,7 @@ c0:
     r11 = func_02024c3c();
     func_020ec2a0(r11, self);
     func_02024c50(r11);
-    func_02042460(func_020ec9a0(), 0);
+    SndPlayer_Start(func_020ec9a0(), 0);
     r8 = func_020bca7c()->f == 0;
     if (r8) {
         func_020af1cc();

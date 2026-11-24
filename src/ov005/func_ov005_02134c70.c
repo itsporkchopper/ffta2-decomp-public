@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov005_02133088(s32, s32, s32, s32, s32);
+extern void AuctionSub_QueueSprite(s32, s32, s32, s32, s32);
 
 void func_ov005_02134c70(s32 cnt, s32 row, u8 *arr, s32 kind)
 {
@@ -8,31 +8,31 @@ void func_ov005_02134c70(s32 cnt, s32 row, u8 *arr, s32 kind)
     if (cnt == 0) return;
     x = cnt * 0xd8 / 100;
     y = row * 32 + 0x36;
-    func_ov005_02133088(7, x + 0x14, y, 0, 1);
+    AuctionSub_QueueSprite(7, x + 0x14, y, 0, 1);
     switch (kind) {
     case 0:
-        if (arr[0x12] != 0) func_ov005_02133088(arr[0x12], x + 0x14, y - 10, 0, 1);
+        if (arr[0x12] != 0) AuctionSub_QueueSprite(arr[0x12], x + 0x14, y - 10, 0, 1);
         break;
     case 1:
-        if (arr[0x13] != 0) func_ov005_02133088(arr[0x13], x + 0x14, y - 10, 0, 1);
+        if (arr[0x13] != 0) AuctionSub_QueueSprite(arr[0x13], x + 0x14, y - 10, 0, 1);
         break;
     case 2:
-        if (arr[0x14] != 0) func_ov005_02133088(arr[0x14], x + 0x14, y - 10, 0, 1);
+        if (arr[0x14] != 0) AuctionSub_QueueSprite(arr[0x14], x + 0x14, y - 10, 0, 1);
         break;
     case 3:
-        if (arr[0x15] != 0) func_ov005_02133088(arr[0x15], x + 0x14, y - 10, 0, 1);
+        if (arr[0x15] != 0) AuctionSub_QueueSprite(arr[0x15], x + 0x14, y - 10, 0, 1);
         break;
     case 4:
-        if (arr[0x16] != 0) func_ov005_02133088(arr[0x16], x + 0x14, y - 10, 0, 1);
+        if (arr[0x16] != 0) AuctionSub_QueueSprite(arr[0x16], x + 0x14, y - 10, 0, 1);
         break;
     case 5:
-        if (arr[0x17] != 0) func_ov005_02133088(arr[0x17], x + 0x14, y - 10, 0, 1);
+        if (arr[0x17] != 0) AuctionSub_QueueSprite(arr[0x17], x + 0x14, y - 10, 0, 1);
         break;
     case 6:
-        if (arr[0x18] != 0) func_ov005_02133088(arr[0x18], x + 0x14, y - 10, 0, 1);
+        if (arr[0x18] != 0) AuctionSub_QueueSprite(arr[0x18], x + 0x14, y - 10, 0, 1);
         break;
     case 7:
-        if (arr[0x19] != 0) func_ov005_02133088(arr[0x19], x + 0x14, y - 10, 0, 1);
+        if (arr[0x19] != 0) AuctionSub_QueueSprite(arr[0x19], x + 0x14, y - 10, 0, 1);
         break;
     }
 }

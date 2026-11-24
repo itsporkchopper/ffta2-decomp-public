@@ -5,7 +5,7 @@ typedef struct {
     u32 w8;
 } Self;
 
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern s32 func_02091b04(void);
 extern void func_02020070(u32);
 extern void func_ov011_02142df8(void);
@@ -17,7 +17,7 @@ extern void func_ov011_02142edc(void);
 void func_ov011_02143858(Self *self) {
     switch (self->w8) {
     case 3:
-        if (func_02020014() == 0) return;
+        if (FileEntry_AreAllDone() == 0) return;
         if (func_02091b04() == 0) {
             func_02020070(0x40000);
         } else {

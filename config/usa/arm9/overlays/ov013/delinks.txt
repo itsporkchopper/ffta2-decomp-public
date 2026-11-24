@@ -16,7 +16,7 @@ src/ov013/func_ov013_0213300c.c:
     complete
     .text       start:0x0213300c end:0x02133088
 
-src/ov013/func_ov013_0213480c.c:
+src/ov013/Wireless_DestroyUi.c:
     complete
     .text       start:0x0213480c end:0x021348bc
 
@@ -76,7 +76,7 @@ src/ov013/func_ov013_02134e5c.c:
     complete
     .text       start:0x02134e5c end:0x02134e80
 
-src/ov013/func_ov013_02133324.c:
+src/ov013/Wireless_GetSendPacket.c:
     complete
     .text       start:0x02133324 end:0x02133330
 
@@ -212,7 +212,7 @@ src/ov013/func_ov013_02136c5c.c:
     complete
     .text       start:0x02136c5c end:0x02136c9c
 
-src/ov013/func_ov013_021346fc.c:
+src/ov013/Wireless_InitUi.c:
     complete
     .text       start:0x021346fc end:0x0213480c
 

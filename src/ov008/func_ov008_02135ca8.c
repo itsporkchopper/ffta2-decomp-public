@@ -21,19 +21,19 @@ typedef struct {
 } M;
 
 extern const u16 data_ov008_02139a7c[8];
-extern u8 *data_ov008_02139b40[];
+extern u8 *gShop[];
 
 extern u32 func_02107120(void);
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void *UiElement_FindById(void *a, u32 b);
-extern void func_020ca704(void *a);
+extern void HitRects_Init(void *a);
 extern void func_020b2574(void *a, void *b);
 extern void UiObj_ShowTree(void *a);
 extern void func_020b020c(void *a, u32 b, u32 c);
 extern u16 func_020afaa0(void *a);
-extern void func_020ca730(void *a, void *b, u32 c);
-extern void func_020ca724(void *a, u32 b);
+extern void HitRects_Add(void *a, void *b, u32 c);
+extern void HitRects_SetEnabled(void *a, u32 b);
 extern void HitRects_Register(void *a);
 extern void HitRects_Unregister(void *a);
 extern u32 Stub_ReturnZero(void *a, u32 b);
@@ -72,7 +72,7 @@ u32 func_ov008_02135ca8(M *m, u32 *p)
         m->f_c8 = UiElement_FindById(SUB(m), 8);
         m->f_cc = UiElement_FindById(SUB(m), 9);
         m->f_d0 = UiElement_FindById(SUB(m), 0x26);
-        func_020ca704(m->sub_d4);
+        HitRects_Init(m->sub_d4);
         m->f218 = 1;
         t = *(const T16 *)data_ov008_02139a7c;
         func_020b2574(m, &t);
@@ -91,11 +91,11 @@ b1:
         {
             a = m->a[i];
             b = m->b[i];
-            if (data_ov008_02139b40[1][0x1b0 + i] == 1) {
+            if (gShop[1][0x1b0 + i] == 1) {
                 a->fl = 0;
                 b->fl = 0;
             } else {
-                if (i == data_ov008_02139b40[1][0x19e]) {
+                if (i == gShop[1][0x19e]) {
                     a->fl = 1;
                     b->fl = 0;
                     func_020b020c(m->f_d0, (u16)(i + 0x46b5), 0);
@@ -119,7 +119,7 @@ c1:
             goto c2;
 b2:
             {
-                if (data_ov008_02139b40[1][0x1b0 + i] == 0) {
+                if (gShop[1][0x1b0 + i] == 0) {
                     cnt = (u8)(cnt + 1);
                     if (m->f218 != 0) {
                         Obj *o = m->a[i];
@@ -127,7 +127,7 @@ b2:
                         r.v[1] = m->y + o->e;
                         r.v[2] = r.v[0] + o->w;
                         r.v[3] = r.v[1] + o->h;
-                        func_020ca730(m->sub_d4, &r, 4);
+                        HitRects_Add(m->sub_d4, &r, 4);
                     }
                 }
             }
@@ -146,11 +146,11 @@ c2:
         break;
     }
     case 5:
-        func_020ca724(m->sub_d4, 1);
+        HitRects_SetEnabled(m->sub_d4, 1);
         HitRects_Register(m->sub_d4);
         break;
     case 4:
-        func_020ca724(m->sub_d4, 0);
+        HitRects_SetEnabled(m->sub_d4, 0);
         HitRects_Unregister(m->sub_d4);
         break;
     default:

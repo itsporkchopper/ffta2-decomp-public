@@ -24,7 +24,7 @@ extern s32 func_ov004_02137ca4(s32 a);
 extern void func_ov004_02137d90(void);
 extern s32 func_ov004_02136940(void);
 extern s32 func_ov004_021368bc(s32 a);
-extern s32 func_ov004_02134750(void);
+extern s32 Auction_FindCurrentBidderIndex(void);
 extern s32 func_ov004_021347d8(s32 a);
 extern s32 Auction_IsBidderSlotActive(s32 a, s32 b);
 extern s32 Auction_GetBidderSlotValue(s32 a, s32 b);
@@ -55,12 +55,12 @@ s32 func_ov004_02134948(u8 *self, s32 id)
         case 0:
             switch (a1) {
             case 0:
-                r4 = func_ov004_02134750();
+                r4 = Auction_FindCurrentBidderIndex();
                 SLOT(r4) = func_ov004_021347d8(r4);
                 break;
             case 1:
                 r4 = 4;
-                r6 = func_ov004_02134750();
+                r6 = Auction_FindCurrentBidderIndex();
                 r10 = 0;
                 goto c01;
 b01:
@@ -85,7 +85,7 @@ d01:
             *(u8 *)(Q + 0x96c) = a1;
             break;
         case 2:
-            r4 = func_ov004_02134750();
+            r4 = Auction_FindCurrentBidderIndex();
             ((u8 (*)[0x118])(Q + 0x128))[r4][a3] = a1;
             break;
         case 3:
@@ -94,7 +94,7 @@ d01:
         case 4:
             r5 = a3;
             r4 = a1;
-            r6 = func_ov004_02134750();
+            r6 = Auction_FindCurrentBidderIndex();
             SLOT(r6) = 4;
             r8 = Rand_NextU32(0) % 100;
             if ((u32)r8 < *(u32 *)(Q + 0x974)) {
@@ -171,7 +171,7 @@ pat1_done:;
                         else if (Auction_GetBidderSlotValue(r5, 0)) r6 = 1;
                     }
                     if (r6 != 4) {
-                        r5 = func_ov004_02134750();
+                        r5 = Auction_FindCurrentBidderIndex();
                         if (a1 >= 50) {
                             a1 = a1 - 50;
                             r4 = func_ov004_0213461c(r5, r6, a1);
@@ -193,7 +193,7 @@ pat1_done:;
             }
             break;
         case 6:
-            r4 = func_ov004_02134750();
+            r4 = Auction_FindCurrentBidderIndex();
             {
                 u8 *p;
                 r3 = (s32)(Q + r4 * 0x118);
@@ -219,7 +219,7 @@ pat2_body:
 pat2_cond:
                     if (r7 < 6) goto pat2_body;
 pat2_done:;
-                    r11 = func_ov004_02134750();
+                    r11 = Auction_FindCurrentBidderIndex();
                     r6 = r4;
                     r7 = Auction_GetBidderSlotValue(r11, 3);
                     r8 = Auction_GetBidderSlotValue(r11, 2);
@@ -297,7 +297,7 @@ count_cond:
             *(s32 *)(self + 0x208) = r2 + 1;
             break;
         case 6:
-            r4 = func_ov004_02134750();
+            r4 = Auction_FindCurrentBidderIndex();
             *(s32 *)(self + 0x208) = **(u8 **)(Q + r4 * 0x118 + b1 * 4 + 0x114);
             break;
         case 7:

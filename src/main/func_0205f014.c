@@ -15,7 +15,7 @@ typedef struct B {
     Sl *f74;
 } B;
 
-extern s32 func_02064d9c(B *b);
+extern s32 UnitActor_GetDirection(B *b);
 extern s32 func_0205902c(void *a, B *b, s32 c, s32 e, s32 f, s32 g);
 extern void func_02059454(void *a, B *b, s32 x);
 extern s32 func_0203eeb8(void *p, s32 d);
@@ -29,7 +29,7 @@ extern void func_0203f438(void *p, s32 x);
 s32 func_0205f014(void *a, B *b, s32 c, s32 d, s32 e, s32 f, s32 g)
 {
     s32 fl = 0;
-    if (d == 0xff) d = func_02064d9c(b);
+    if (d == 0xff) d = UnitActor_GetDirection(b);
     if (b->f74 == 0) {
         if (c == 0xff) return 1;
         if (func_0205902c(a, b, c, e, f, g) != 0) {

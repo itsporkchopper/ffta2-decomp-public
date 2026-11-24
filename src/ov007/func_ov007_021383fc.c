@@ -56,23 +56,23 @@ extern void func_ov007_02137fc4(A *a, u32 b);
 extern void func_ov007_02138278(A *a);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(A *a);
-extern void func_ov007_0213dedc(void *p);
+extern void MenuWidget_Dismiss(void *p);
 extern void *func_ov007_02136dbc(u32 a, u32 b);
 extern void *func_ov007_02136f9c(u32 a);
 extern u32 func_ov007_02137c84(u32 a, u32 b);
 extern void *func_ov007_02137b5c(u32 a, u32 b, It *c);
 extern void func_020e0efc(u32 a, u32 b, u32 c);
-extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
+extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void func_ov007_0213dd40(void *p, u32 a);
-extern u32 func_ov007_0213dc8c(void *p);
-extern void func_ov007_0213dda4(void *p);
-extern void func_020e0b90(u32 a);
+extern u32 MenuWidget_IsReady(void *p);
+extern void MenuWidget_CloseTree(void *p);
+extern void UiTextPanel_HideById(u32 a);
 extern void *func_ov007_02136288(void *p);
 extern void UiObj_HideTree(A *a);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
-extern u32 func_020ca450(void);
-extern u32 func_020e0cc0(u32 a);
+extern u32 Touch_GetFlags(void);
+extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern void func_ov007_02136a64(void *p, u32 a);
@@ -138,23 +138,23 @@ u32 func_ov007_021383fc(A *a, u32 *m)
         a->f87 = 0;
         if (a->s->n >= 2) {
             if (a->pac != 0) {
-                func_ov007_0213dedc(a->pac);
+                MenuWidget_Dismiss(a->pac);
             }
             a->pac = func_ov007_02136dbc(a->mode, a->s->cur);
         }
         if (a->f86 != 0) {
             if (a->pb0 != 0) {
-                func_ov007_0213dedc(a->pb0);
+                MenuWidget_Dismiss(a->pb0);
             }
             a->pb0 = func_ov007_02136f9c(func_ov007_02137c84(a->mode, a->f85));
         }
         if (a->pb4 != 0) {
-            func_ov007_0213dedc(a->pb4);
+            MenuWidget_Dismiss(a->pb4);
         }
         a->pb4 = func_ov007_02137b5c(a->f88, a->mode, &a->s->e[a->s->cur]);
         func_020e0efc(0, 0, 0);
         func_020e0efc(2, 0, 0xad);
-        func_020e0ac0(0, a->f88, 0x23de, 0);
+        UiTextPanel_Show(0, a->f88, 0x23de, 0);
         if (a != 0) {
             a->f78_7 = 0;
         }
@@ -167,17 +167,17 @@ u32 func_ov007_021383fc(A *a, u32 *m)
             if (a->b0 == 0) {
                 ok = 1;
                 if (a->pac != 0) {
-                    if (func_ov007_0213dc8c(a->pac) == 0) {
+                    if (MenuWidget_IsReady(a->pac) == 0) {
                         ok = 0;
                     }
                 }
                 if (a->pb0 != 0) {
-                    if (func_ov007_0213dc8c(a->pb0) == 0) {
+                    if (MenuWidget_IsReady(a->pb0) == 0) {
                         ok = 0;
                     }
                 }
                 if (a->pb4 != 0) {
-                    if (func_ov007_0213dc8c(a->pb4) == 0) {
+                    if (MenuWidget_IsReady(a->pb4) == 0) {
                         ok = 0;
                     }
                 }
@@ -185,15 +185,15 @@ u32 func_ov007_021383fc(A *a, u32 *m)
             }
             if (a->b1 != 0) {
                 if (a->pac != 0) {
-                    func_ov007_0213dda4(a->pac);
+                    MenuWidget_CloseTree(a->pac);
                 }
                 if (a->pb0 != 0) {
-                    func_ov007_0213dda4(a->pb0);
+                    MenuWidget_CloseTree(a->pb0);
                 }
                 if (a->pb4 != 0) {
-                    func_ov007_0213dda4(a->pb4);
+                    MenuWidget_CloseTree(a->pb4);
                 }
-                func_020e0b90(a->f88);
+                UiTextPanel_HideById(a->f88);
                 a->b1 = 0;
                 a->c0 = 1;
             } else if (a->c0 != 0) {
@@ -216,12 +216,12 @@ u32 func_ov007_021383fc(A *a, u32 *m)
     case 12:
         r4 = Pad_GetPressed();
         r5 = Pad_GetRepeat();
-        r7 = func_020ca450();
+        r7 = Touch_GetFlags();
         r6 = 0;
         if (a->b0 != 0) {
             if (a->b5 == 0 && a->f87 == 0) {
                 if (r7 & 2) {
-                    if (func_020e0cc0(0x63) == 3) {
+                    if (UiTextPanel_GetTouchStateById(0x63) == 3) {
                         r4 = 0x800;
                     }
                 }

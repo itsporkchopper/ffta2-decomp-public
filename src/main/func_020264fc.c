@@ -37,7 +37,7 @@ extern void func_02036c8c(u32);
 extern void func_020304b8(u32);
 extern void func_02023c1c(void);
 extern void func_02036c9c(void);
-extern void func_020304c8(void);
+extern void Mem_ResetAllocMode(void);
 extern void func_02025924(void);
 extern s32 func_02021c4c(void);
 extern void func_02026fa0(u32);
@@ -46,13 +46,13 @@ extern void func_0206dcc8(u32);
 extern void func_0206dcf8(u32);
 extern void func_0206dd60(s32);
 extern u8 *Battle_GetContext(void);
-extern void func_0205e984(void *, u32);
+extern void UnitActor_SetColor(void *, u32);
 extern void UnitActor_SetAlpha(void *, u32);
 extern u32 func_0205eb7c(void *, void *, void *);
-extern u32 func_0205ebfc(void *);
+extern u32 UnitActor_GetPaletteAddress(void *);
 extern void TransferQueue_Push(u32, u32, u32, u32);
-extern void func_0205ec60(void *, u32);
-extern void func_0208fdc4(u32, u32);
+extern void UnitActor_SetPaletteUpdatesEnabled(void *, u32);
+extern void Map_SetLayerColor(u32, u32);
 extern void func_0208fea4(u32, u32);
 extern void func_0208fd7c(u32, u32);
 extern void func_0208ffa4(u32, u32);
@@ -83,7 +83,7 @@ void func_020264fc(void)
     func_020304b8(4);
     func_02023c1c();
     func_02036c9c();
-    func_020304c8();
+    Mem_ResetAllocMode();
     func_02025924();
     data_02128768 = 1;
     if (func_02021c4c() != 0) {
@@ -92,14 +92,14 @@ void func_020264fc(void)
         func_02026fa0(2);
         func_020228ac();
         func_02036c9c();
-        func_020304c8();
+        Mem_ResetAllocMode();
     }
     func_02026fa0(1);
     func_02036c8c(2);
     func_020304b8(4);
     func_02026fa0(3);
     func_02036c9c();
-    func_020304c8();
+    Mem_ResetAllocMode();
 
     if (data_02128308.b0 == 1) {
         n = 0;
@@ -155,23 +155,23 @@ void func_020264fc(void)
             list = *(u32 **)(base + 0xc358);
             goto lc;
         lb:
-            func_0205e984(list, 0x7fff);
+            UnitActor_SetColor(list, 0x7fff);
             UnitActor_SetAlpha(list, 0x1f);
             if (data_02128340.f1 == 1) {
                 u32 r6 = func_0205eb7c(base + 0x1b8 + 0x9c00, list, &sp8);
-                TransferQueue_Push(1, func_0205ebfc(list), sp8, r6);
-                func_0205ec60(list, 1);
+                TransferQueue_Push(1, UnitActor_GetPaletteAddress(list), sp8, r6);
+                UnitActor_SetPaletteUpdatesEnabled(list, 1);
             }
             list = (u32 *)*list;
         lc:
             if (list != 0) goto lb;
-            func_0208fdc4(0, 0x7fff);
+            Map_SetLayerColor(0, 0x7fff);
             func_0208fea4(0, 0x1f);
             func_0208fd7c(0, 0);
-            func_0208fdc4(2, 0x7fff);
+            Map_SetLayerColor(2, 0x7fff);
             func_0208fea4(2, 0x1f);
             func_0208fd7c(2, 0);
-            func_0208fdc4(1, 0x7fff);
+            Map_SetLayerColor(1, 0x7fff);
             func_0208ffa4(1, 0x1f);
             func_0208fea4(1, 0x1f);
             func_0208fd7c(1, 0);
@@ -213,12 +213,12 @@ void func_020264fc(void)
                 ((E32 *)((u8 *)&data_02128340 + 16))[oi].v = b;
                 ((E32 *)((u8 *)&data_02128340 + 24))[oi].v = c;
                 ((E32 *)((u8 *)&data_02128340 + 32))[oi].v = d;
-                func_0205e984(active, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                UnitActor_SetColor(active, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
                 UnitActor_SetAlpha(active, (d >> 12) & 0xff);
             }
             if (data_02128340.f1 == 1) {
                 if (data_02128594[oi].b == 0) {
-                    if (func_020836e8(func_020a2804(func_0205ebfc(active)), (u32)data_02128590[oi].h) == 0) {
+                    if (func_020836e8(func_020a2804(UnitActor_GetPaletteAddress(active)), (u32)data_02128590[oi].h) == 0) {
                         data_02128594[oi].b = 1;
                     }
                 } else if (data_02128594[oi].b == 1) {
@@ -273,7 +273,7 @@ void func_020264fc(void)
                     if (k < (cnt >> 1)) goto gb;
                     {
                         u32 off = oi * 20;
-                        TransferQueue_Push(1, func_0205ebfc(active), *(u32 *)((u8 *)data_02128590 + off), cnt);
+                        TransferQueue_Push(1, UnitActor_GetPaletteAddress(active), *(u32 *)((u8 *)data_02128590 + off), cnt);
                     }
                 }
             }
@@ -289,7 +289,7 @@ void func_020264fc(void)
                 data_02128340.w[1] = a;
                 data_02128340.w[9] = b;
                 data_02128340.w[17] = c;
-                func_0208fdc4(0, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                Map_SetLayerColor(0, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
             }
             {
                 s32 dt = *(s32 *)&data_0211bf80;
@@ -299,7 +299,7 @@ void func_020264fc(void)
                 data_02128340.w[3] = a;
                 data_02128340.w[11] = b;
                 data_02128340.w[19] = c;
-                func_0208fdc4(2, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
+                Map_SetLayerColor(2, (u16)((a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10)));
             }
             {
                 s32 dt = *(s32 *)&data_0211bf80;
@@ -313,7 +313,7 @@ void func_020264fc(void)
                 col = (a >> 12 & 0x1f) | ((b >> 12 & 0x1f) << 5) | ((c >> 12 & 0x1f) << 10);
                 d = data_02128340.w[28] * dt + data_02128340.w[29];
                 data_02128340.w[29] = d;
-                func_0208fdc4(1, col);
+                Map_SetLayerColor(1, col);
                 func_0208ffa4(1, (d >> 12) & 0xff);
             }
         }

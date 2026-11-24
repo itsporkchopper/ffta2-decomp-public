@@ -8,7 +8,7 @@ typedef struct { u8 pad[0x12]; u16 w; } B1;
 extern void *UiElement_FindById(void *p, u32 i);
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
-extern void *func_ov007_02135614(void);
+extern void *ClanPub_GetResource(void);
 extern u8 *func_020a3ad8(void *p, u32 v);
 extern u8 data_ov007_0214230c[];
 extern u8 data_ov007_02142970[];
@@ -41,7 +41,7 @@ void func_ov007_02137724(u8 *p)
             r = func_0210649c();
             break;
         case 2:
-            r = func_ov007_02135614();
+            r = ClanPub_GetResource();
             break;
         }
         r = func_020a3ad8(r, 9);

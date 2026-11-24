@@ -39,7 +39,7 @@ extern void func_020e1df4(O *o);
 extern void func_020e1da0(O *o);
 extern void func_020e1cc0(s32 h);
 extern void Obj_RequestCloseById(s32 h);
-extern void func_0205361c(s32 *h);
+extern void Obj_DestroyById(s32 *h);
 
 s32 func_020e1e48(O *o, M *m)
 {
@@ -95,7 +95,7 @@ s32 func_020e1e48(O *o, M *m)
     case 2:
         if (o->ff4 != -1) {
             Obj_RequestCloseById(o->ff4);
-            func_0205361c(&o->ff4);
+            Obj_DestroyById(&o->ff4);
             o->ff4 = -1;
         }
         break;

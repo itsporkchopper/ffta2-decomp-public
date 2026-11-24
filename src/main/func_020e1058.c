@@ -3,12 +3,12 @@ extern u8 data_0211e0ec[];
 extern u8 data_0211e0f4[];
 extern void *data_021316a4;
 extern u8 data_021316a8[];
-extern void func_0205361c(void *);
+extern void Obj_DestroyById(void *);
 extern void Task_Kill(void *);
 extern void MI_CpuFill8(void *, u32, u32);
 void func_020e1058(void)
 {
-    if (*(s32 *)(data_0211e0ec + 8) != -1) func_0205361c(data_0211e0f4);
+    if (*(s32 *)(data_0211e0ec + 8) != -1) Obj_DestroyById(data_0211e0f4);
     if (data_021316a4 != 0) {
         Task_Kill(data_021316a4);
         data_021316a4 = 0;

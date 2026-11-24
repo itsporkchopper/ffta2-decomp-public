@@ -5,7 +5,7 @@ typedef struct { u8 pad[8]; s32 a; s32 b; } G;
 
 extern G *gAuctionSub;
 extern u8 *func_020cb7a8(s32);
-extern void func_ov005_02135c10(s32);
+extern void AuctionSub_TryAddBidder(s32);
 extern void func_ov005_02135ca4(s32);
 extern void func_ov005_02135cd4(s32, s32);
 
@@ -17,7 +17,7 @@ void func_ov005_02135dac(s32 k)
     a = func_020cb7a8(*(s32 *)((u8 *)gAuctionSub + 0x3e8));
     gAuctionSub->a = a[6];
     gAuctionSub->b = a[7];
-    func_ov005_02135c10(0x20);
+    AuctionSub_TryAddBidder(0x20);
     func_ov005_02135ca4(a[8]);
     func_ov005_02135ca4(a[9]);
     func_ov005_02135ca4(a[10]);

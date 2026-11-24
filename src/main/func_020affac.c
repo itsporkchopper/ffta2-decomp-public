@@ -4,7 +4,7 @@ typedef struct { s32 f0; s16 f4; s16 f6; s32 f8; u32 fc; u32 f10; u32 f14; u32 f
 typedef struct { u8 pad[0x32]; s16 f32; s32 f34; s32 f38; u8 pad2[2]; u8 f3e; u8 f3f; } P;
 typedef struct { u32 pad0; u32 pad1; Fl fl; s16 fc; s16 fe; u16 f10; u8 pad[6]; s32 f18; u32 f1c; u32 f20; u16 f24; u8 f26; } O;
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 func_02085414(u32, u32);
+extern s32 Text_GetLineWidth(u32, u32);
 extern s32 func_020aff7c(O *);
 extern void func_0204d344(Q *);
 #pragma opt_propagation off
@@ -31,10 +31,10 @@ void func_020affac(O *o, P *p)
     q.f1e = 0x7fff;
     switch (o->fl.al) {
     case 1:
-        x = (s16)(x + o->f10 - func_02085414(o->f20, o->f1c) - 1);
+        x = (s16)(x + o->f10 - Text_GetLineWidth(o->f20, o->f1c) - 1);
         break;
     case 2:
-        x = (s16)(x + ((o->f10 - func_02085414(o->f20, o->f1c) - 1) >> 1));
+        x = (s16)(x + ((o->f10 - Text_GetLineWidth(o->f20, o->f1c) - 1) >> 1));
         break;
     }
     pc = o->f24;

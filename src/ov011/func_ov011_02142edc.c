@@ -7,7 +7,7 @@ extern void func_02089188(void);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void func_02088618(void);
-extern void func_020cae98(s32);
+extern void SystemData_FreeTable(s32);
 extern void MsgGroup_Unload(s32);
 extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
@@ -26,7 +26,7 @@ void func_ov011_02142edc(void) {
     func_02083d20();
     func_02088618();
     if (func_0208ac10() == 5) {
-        func_020cae98(0xc);
+        SystemData_FreeTable(0xc);
     }
     if (func_0208ac10() == 5) {
         MsgGroup_Unload(0x32);

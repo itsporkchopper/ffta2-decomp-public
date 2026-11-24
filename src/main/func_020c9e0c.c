@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_0205ea6c(void *, s32);
+extern void *Unit_GetNthWeapon(void *, s32);
 extern s32 Unit_GetBattleSlotProperty(void *, s32);
 extern s32 func_020b7378(s32, void *, void *);
 extern s32 func_020b7afc(s32, void *, void *);
@@ -14,7 +14,7 @@ s32 func_020c9e0c(void *x, u8 *list, s32 max, s32 d, s32 flag, u16 *out)
     void *t;
     s32 cnt;
     *out = 0;
-    t = func_0205ea6c(x, 0);
+    t = Unit_GetNthWeapon(x, 0);
     h = 0;
     if (flag != 0) {
         h = (u16)Unit_GetBattleSlotProperty(x, 0x34);

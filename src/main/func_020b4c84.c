@@ -4,7 +4,7 @@ extern s32 func_020ca97c(void *p);
 extern void HitRects_Unregister(void *p);
 extern void func_020b4c24(void *w, void *p, s32 a, u32 b);
 extern void HitRects_Register(void *p);
-extern void func_020ca724(void *p, u32 b);
+extern void HitRects_SetEnabled(void *p, u32 b);
 
 void func_020b4c84(void *w, u8 *p, s32 a, u32 b)
 {
@@ -21,5 +21,5 @@ void func_020b4c84(void *w, u8 *p, s32 a, u32 b)
     if (t != 0) {
         HitRects_Register(p);
     }
-    func_020ca724(p, p[0x142]);
+    HitRects_SetEnabled(p, p[0x142]);
 }

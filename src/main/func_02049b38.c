@@ -11,14 +11,14 @@ extern u32 func_02085774(u16 a);
 extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_02054da8(A *a, void *b);
-extern void func_0205370c(u32 h);
+extern void Obj_RequestOpenById(u32 h);
 extern u32 Obj_GetStateById(u32 h);
 extern void func_0203b700(s32 a);
 extern u32 func_02053a58(u32 h);
-extern void func_0205361c(u32 *h);
+extern void Obj_DestroyById(u32 *h);
 extern void Obj_RequestCloseById(u32 h);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern void func_0204bce8(u32 a);
 u32 func_02049b38(u32 a, s32 b, O *o)
 {
@@ -49,7 +49,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
     x.f8 = 1;
     x.b0 = (b >= 0);
     h = func_02054da8(&x, B);
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     do { o->f(1); } while (Obj_GetStateById(h) != 3);
     func_0203b700(b);
     r = 1;
@@ -58,7 +58,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
         s = Obj_GetStateById(h);
         if (w == 0) {
             t = Pad_GetPressed();
-            if (func_020ca450() & 2) t = 1;
+            if (Touch_GetFlags() & 2) t = 1;
         } else {
             t = 0;
         }
@@ -74,7 +74,7 @@ u32 func_02049b38(u32 a, s32 b, O *o)
     }
     do { o->f(1); } while (Obj_GetStateById(h) != 5);
     o->f(1);
-    func_0205361c(&h);
+    Obj_DestroyById(&h);
     o->f(1);
     if (k != 0) func_0204bce8(0);
     return r;

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { s16 x, y; } Pt;
-extern void func_0206dfac(u32 a, Pt *out);
+extern void UnitActor_GetRenderPositionByUnit(u32 a, Pt *out);
 extern s32 _s32_div_f(s32 a, s32 b);
 void func_020d76f0(u32 *list, s32 n, s32 *ox, s32 *oy)
 {
@@ -12,7 +12,7 @@ void func_020d76f0(u32 *list, s32 n, s32 *ox, s32 *oy)
     i = sy;
     goto c;
 b:
-    func_0206dfac(list[i], &p[0]);
+    UnitActor_GetRenderPositionByUnit(list[i], &p[0]);
     i++;
     sx += p[0].x;
     sy += p[0].y;

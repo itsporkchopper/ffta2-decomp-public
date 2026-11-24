@@ -5,7 +5,7 @@ extern E data_ov012_0213749a[];
 extern E data_ov012_02137494[];
 
 extern u8 *UiElement_FindById(void *, u32);
-extern void func_020afb64(u8 *, u32);
+extern void UiElement_SetVisibleWithChildren(u8 *, u32);
 
 #pragma opt_strength_reduction off
 void func_ov012_02134f34(u8 *o)
@@ -16,7 +16,7 @@ body:
     {
         u8 *c;
         u16 *q;
-        func_020afb64(UiElement_FindById(o + 0x24, data_ov012_0213749a[i].h[0]), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(o + 0x24, data_ov012_0213749a[i].h[0]), 0);
         if (i == o[0x85]) {
             q = &data_ov012_02137494[i].h[4];
         } else {

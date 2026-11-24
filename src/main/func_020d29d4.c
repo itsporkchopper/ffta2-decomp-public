@@ -50,18 +50,18 @@ extern s32 func_02029dd8(s32);
 extern s32 Unit_GetByBattleSlot(s32);
 extern void *UnitActor_FindByUnit(u8 *, s32);
 extern E *func_020d0fe0(S *, void *);
-extern void func_0205e984(void *, s32);
+extern void UnitActor_SetColor(void *, s32);
 extern void UnitActor_SetAlpha(void *, s32);
 extern void func_0205e9c0(void *, s32);
 extern void func_0205eaec(void *, s32, s32);
-extern void func_0205ec60(void *, s32);
+extern void UnitActor_SetPaletteUpdatesEnabled(void *, s32);
 extern u16 *Mem_AllocByCategory(u32, s32);
 extern void Mem_FreeAny(void *);
-extern void func_020835f8(s32, void *, void *, u32);
+extern void TransferQueue_PushAndFree(s32, void *, void *, u32);
 
 #define BLK_HEAD(e, f) \
     if ((f)->b0 == 1 && (f)->b1 == 0) { \
-        func_0205e984((e)->p0, 0x7fff); \
+        UnitActor_SetColor((e)->p0, 0x7fff); \
         UnitActor_SetAlpha((e)->p0, 0x1f); \
         if ((f)->fd == 1) {
 
@@ -79,7 +79,7 @@ extern void func_020835f8(s32, void *, void *, u32);
 
 #define BLK_SHOW(e, k) \
             if (data_0211db74 != 0) { \
-                func_020835f8(1, (e)->p10, ((u16 * volatile *)bufs)[k], (e)->c); \
+                TransferQueue_PushAndFree(1, (e)->p10, ((u16 * volatile *)bufs)[k], (e)->c); \
             } else { \
                 Mem_FreeAny(((u16 * volatile *)bufs)[k]); \
             }
@@ -90,7 +90,7 @@ extern void func_020835f8(s32, void *, void *, u32);
     func_0205e9c0((e)->p0, 0); \
     func_0205eaec((e)->p0, 0x1000, 0x1000); \
     if ((f)->b1 == 0 && data_02128340.b0 == 0) { \
-        func_0205ec60((e)->p0, 1); \
+        UnitActor_SetPaletteUpdatesEnabled((e)->p0, 1); \
     }
 
 #define OBJ(fn, ex) \

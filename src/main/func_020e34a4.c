@@ -6,7 +6,7 @@ extern void *func_020e501c(void *, s32, void *);
 extern void *func_020e51f0(void *, void *);
 extern void *func_020b1084(void *, void *, s32, void *);
 extern void *UiElement_FindById(void *, u32);
-extern void func_020afb64(void *, u32);
+extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void func_020e3468(void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void func_020b2574(void *, void *);
@@ -72,7 +72,7 @@ s32 func_020e34a4(O *o, u32 *m) {
     b7:
         {
             void *q = UiElement_FindById((u8 *)o + 0x24, data_0211b134[i]);
-            func_020afb64(q, (u8)(i == k ? 1 : 0));
+            UiElement_SetVisibleWithChildren(q, (u8)(i == k ? 1 : 0));
         }
         i++;
     c7:

@@ -17,7 +17,7 @@ extern void G2x_SetBlendAlpha_(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern s32 Map_IsInitialized(void);
 extern s32 func_020f97d8(void);
 extern s32 func_020f97e8(void);
-extern void func_0208fac0(s16 *a, s16 *b);
+extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void MTX_Scale22_(s32 *m, u32 a, u32 b);
 extern void func_02000c9c(void *a, void *b, void *c);
@@ -49,7 +49,7 @@ void func_020e81bc(O *o)
     r8 = -(s16)(b / 4096);
     r6 = r5 = 0;
     if (Map_IsInitialized() != 0 && func_020f97d8() == 0) {
-        func_0208fac0(&px, &py);
+        Map_GetViewPosition(&px, &py);
         r7 = r7 + px;
         r8 = r8 + py;
     } else {

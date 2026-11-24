@@ -4,7 +4,7 @@ extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 fc; u32
 extern struct { u8 pad[0x1c]; s32 f1c; u32 f20; } data_02132abc;
 extern struct { u8 pad[0x18]; s32 f18; s32 f1c; } data_02132b08;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_02101bc0(void *p, s32 a, s32 b);
+extern void MenuGraphics_BeginResourceLoad(void *p, s32 a, s32 b);
 
 void func_02111804(void)
 {
@@ -13,9 +13,9 @@ void func_02111804(void)
     MI_CpuFill8(&data_02132abc, 0, 0x24);
     data_02132abc.f1c = -1;
     data_02132abc.f20 |= 2;
-    func_02101bc0(&data_02132abc, 0x40, 0);
+    MenuGraphics_BeginResourceLoad(&data_02132abc, 0x40, 0);
     MI_CpuFill8(&data_02132b08, 0, 0x24);
     data_02132b08.f18 = -1;
     data_02132b08.f1c = 5;
-    func_02101bc0(&data_02132b08, 0x2a, 2);
+    MenuGraphics_BeginResourceLoad(&data_02132b08, 0x2a, 2);
 }

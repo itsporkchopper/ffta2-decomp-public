@@ -22,14 +22,14 @@ extern void func_020b2574(void *, void *);
 extern void func_020b4c24(void *, void *, u32, u32);
 extern void UiObj_ShowTree(void *);
 extern void func_020e0efc(u32, u32, u32);
-extern void func_020e0ac0(u32, u32, u32, u32);
+extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void HitRects_Register(void *);
-extern void func_020e0b90(u32);
+extern void UiTextPanel_HideById(u32);
 extern void HitRects_Unregister(void *);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern void func_020b472c(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, u32);
 extern s32 func_ov005_02133614(void);
@@ -87,14 +87,14 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
         }
         UiObj_ShowTree(o);
         func_020e0efc(2, 0, 0x9d);
-        func_020e0ac0(1, 1, 0x23de, 0);
+        UiTextPanel_Show(1, 1, 0x23de, 0);
         goto L_ret;
     }
     L_5:
         HitRects_Register(o->sub80);
         goto L_ret;
     L_4:
-        func_020e0b90(1);
+        UiTextPanel_HideById(1);
         HitRects_Unregister(o->sub80);
         goto L_ret;
     L_c: {
@@ -102,7 +102,7 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
         u32 a = Pad_GetPressed();
         u32 b = Pad_GetRepeat();
         u32 c = Pad_GetHeld();
-        func_020b472c(s, a, b, c, func_020ca450());
+        func_020b472c(s, a, b, c, Touch_GetFlags());
         goto L_ret;
     }
     L_d:

@@ -18,10 +18,10 @@ typedef struct {
     u32 f124;
 } O;
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void *func_020e5238(u32 a, u32 b);
-extern void func_02042534(void *a, u32 b, u32 c);
+extern void SndPlayer_FadeVolume(void *a, u32 b, u32 c);
 s32 func_020fd3bc(O *o)
 {
     u8 pr[2];
@@ -32,7 +32,7 @@ s32 func_020fd3bc(O *o)
     if (o->h9a == 0) return 0;
     if (o->h98 != 0 && o->h94 < o->h98) return 0;
     r6 = Pad_GetPressed();
-    r5 = func_020ca450();
+    r5 = Touch_GetFlags();
     if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
         if (r5 & 2) r6 = o->h9a;
     }
@@ -40,7 +40,7 @@ s32 func_020fd3bc(O *o)
     if (o->b91 < o->b90 - 1) return 1;
     if (o->f9c.b0 == 0) return 1;
     if (o->h94 >= 0xf0) return 1;
-    func_02042534(func_020e5238(o->f124, 0x2e), 0x1e, 0);
+    SndPlayer_FadeVolume(func_020e5238(o->f124, 0x2e), 0x1e, 0);
     o->h96 = 0x22;
     o->h94 = 0;
     *(u32 *)&o->f9c |= 2;

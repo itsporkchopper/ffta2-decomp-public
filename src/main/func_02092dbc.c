@@ -10,7 +10,7 @@ extern N *func_02092808();
 extern void MI_CpuFill8();
 extern s32 abs();
 extern s32 func_02090384(void *, u8, u8);
-extern s32 func_0205d774(u8, u8);
+extern s32 Unit_FindAtTile(u8, u8);
 extern s32 func_020428e0();
 extern s32 func_020928bc();
 extern E *func_02092c9c();
@@ -75,7 +75,7 @@ okm:
     if (nx == e->px && ny == e->py) goto next;
     n = func_02092808(o, nx, ny);
     if (func_02090384(&b2, nx, ny) == 0 || b2.valid == 0) goto next;
-    q = func_0205d774(nx, ny);
+    q = Unit_FindAtTile(nx, ny);
     flag = 0;
     if (q != 0) flag = 1;
     func_02090384(&b1, e->x, e->y);

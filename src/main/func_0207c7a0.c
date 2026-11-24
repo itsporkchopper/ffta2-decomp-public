@@ -58,14 +58,14 @@ extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *g, u32 h);
 extern void func_0205967c(u8 *h, u32 z);
 extern void func_02059694(u8 *h, u32 z);
-extern void func_02059264(u8 *h, u32 z);
+extern void UnitActor_SetAnimationPaused(u8 *h, u32 z);
 extern void func_0207c564(S *s, Vt *v);
 extern void func_0207c49c(u32 a, u32 b, u32 c, Vt *v);
 extern s32 func_0207c5c4(S *s);
 extern s32 func_02048c08(u32 a, u32 b);
 extern s32 func_02048c64(u32 a, u32 b);
 extern Q *func_0207b998(S *s);
-extern void func_0206e018(u32 h, u8 *a, u8 *b);
+extern void Unit_GetTilePosition(u32 h, u8 *a, u8 *b);
 extern void func_0206db7c(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
 extern void func_0206db0c(u32 a, u32 b, u32 c, u32 d, u32 e, Vt *v);
 extern float _fmul(float a, float b);
@@ -86,12 +86,12 @@ extern s32 func_0207c2d0(void *l);
 extern void func_0207c250(S *s, void *l);
 extern void func_0206e8f8(u32 h, u32 a, u32 n);
 extern u32 func_02062964(void *g, u8 *h, u32 a, u32 b, u32 c, s32 *d, Vt *v);
-extern void func_0206e6ac(u32 a, u32 b, u32 c, u8 d, u32 e);
-extern void func_0206e100(u32 h);
+extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u8 d, u32 e);
+extern void UnitActor_QueueAnimationWaitByUnit(u32 h);
 extern void *Task_Create(u32 a, void *cb, u32 b, u32 c);
 extern void func_0207c684(void *v);
 extern void *func_020da5ec(Vt *v, u32 a);
-extern void func_0203a94c(void *o, const void *f, u32 a, u32 b);
+extern void ScriptVm_PushArguments(void *o, const void *f, u32 a, u32 b);
 extern s32 func_0203a9c4(void *o, u32 a, u32 b);
 extern u32 func_020242f0(u32 a, u32 b);
 extern void func_020496cc(u32 a, Vt *v);
@@ -125,7 +125,7 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
                 func_02059694(h, 1);
                 func_0206e4c4(s->f38, 0x10, 0);
                 WAIT_LOAD(2)
-                func_02059264(h, 1);
+                UnitActor_SetAnimationPaused(h, 1);
             }
         }
     }
@@ -135,7 +135,7 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
     if (func_02048c08(s->h2e, id) != 0) {
         Q *q = func_0207b998(s);
         if (q == 0) {
-            func_0206e018(s->f38, &l.pb[3], &l.pb[2]);
+            Unit_GetTilePosition(s->f38, &l.pb[3], &l.pb[2]);
             func_0206db7c(l.pb[3], l.pb[2], s->b10, s->b11, 0, a0->vt);
         } else {
             s32 v0 = _ffix(_fmul(100.0f, q->f1c));
@@ -164,7 +164,7 @@ afterstr:
         u8 *hh = UnitActor_FindByUnit((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
         u16 r9;
         Q *q;
-        func_0206e018(s->f38, &l.pb[1], &l.pb[0]);
+        Unit_GetTilePosition(s->f38, &l.pb[1], &l.pb[0]);
         o->h6 = func_02048f74(l.pb[1], l.pb[0], s->b10, s->b11);
         r9 = 0;
         q = func_0207b998(s);
@@ -220,11 +220,11 @@ afterstr:
                 void *th;
                 u8 *st;
                 r9 = UnitActor_FindByUnit((u8 *)a0 + 0x1b8 + 0x9c00, s->f38);
-                func_0206e6ac(s->f38, r5, s->b34, l.flag != 0 ? 0x40 : 0, 0);
+                UnitActor_QueueAnimationByUnit(s->f38, r5, s->b34, l.flag != 0 ? 0x40 : 0, 0);
                 goto cA;
 bA: a0->vt->wait(1);
 cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f38) == 0) goto bA;
-                func_0206e100(s->f38);
+                UnitActor_QueueAnimationWaitByUnit(s->f38);
                 st = Battle_GetContext();
                 *(s8 *)(st + 0xc000 + 0x93c) = *(s8 *)(st + 0xc900 + 0x3c) + 1;
                 th = Task_Create(0xc, func_0207c684, 0x400, 0xa9);
@@ -244,7 +244,7 @@ cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f3
         u32 r5 = r->b2;
         if (ob != 0) {
             ob->f21c = func_020da5b8;
-            func_0203a94c(o->f8, data_0211c930, s->f38, s->b34);
+            ScriptVm_PushArguments(o->f8, data_0211c930, s->f38, s->b34);
             {
                 s32 n = func_0203a9c4(o->f8, 0, 1);
                 if (n > 0) r5 = (u8)n;

@@ -36,7 +36,7 @@ extern u32 func_020f6c08(u32, void *);
 extern u32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
 extern u32 func_ov007_0213e6b4(s32);
-extern u32 func_ov007_0213deb0(u32);
+extern u32 MenuWidget_DestroyIfClosed(u32);
 extern void func_ov007_0213dd6c(u32, s32);
 extern void func_ov007_0213dd40(u32, s32);
 extern u32 func_020f6d08(u32);
@@ -44,7 +44,7 @@ extern u32 func_020f7090(u32, void *);
 extern u32 func_ov007_0213e65c(void *, u32);
 extern void func_020e639c(void);
 extern u32 func_020f67f8(u32);
-extern u32 func_ov007_0213dc8c(u32);
+extern u32 MenuWidget_IsReady(u32);
 extern u32 func_ov007_0213dca8(u32, void *);
 extern void func_ov007_0213d7f8(u32, void *);
 extern u32 func_ov007_0213db68(u32);
@@ -88,7 +88,7 @@ s32 func_020f795c(Sx *self)
     case 19:
         return 0x14;
     case 20:
-        *(u32 *)((u8 *)self + 0xd8) = func_ov007_0213deb0(*(u32 *)((u8 *)self + 0xd8));
+        *(u32 *)((u8 *)self + 0xd8) = MenuWidget_DestroyIfClosed(*(u32 *)((u8 *)self + 0xd8));
         if (*(u32 *)((u8 *)self + 0xd8) != 0) break;
         switch (self->b82) {
         case 1:
@@ -146,7 +146,7 @@ s32 func_020f795c(Sx *self)
     case 8:
         return 9;
     case 9: {
-        if (data_02131b7c.q->b0 == 3 && SaveData_GetFlag(0x4b) == 0 && func_ov007_0213dc8c(*(u32 *)((u8 *)self + 0xd0)) != 0) {
+        if (data_02131b7c.q->b0 == 3 && SaveData_GetFlag(0x4b) == 0 && MenuWidget_IsReady(*(u32 *)((u8 *)self + 0xd0)) != 0) {
             func_ov007_0213dd40(*(u32 *)((u8 *)self + 0xd0), 0);
             SaveData_SetFlag(0x4b, 1);
             self->b82 = 2;
@@ -166,7 +166,7 @@ s32 func_020f795c(Sx *self)
         return 0xa;
     }
     case 10:
-        *(u32 *)((u8 *)self + 0xd0) = func_ov007_0213deb0(*(u32 *)((u8 *)self + 0xd0));
+        *(u32 *)((u8 *)self + 0xd0) = MenuWidget_DestroyIfClosed(*(u32 *)((u8 *)self + 0xd0));
         if (*(u32 *)((u8 *)self + 0xd0) != 0) break;
         switch (data_02131b7c.q->b3) {
         case 1:
@@ -227,7 +227,7 @@ s32 func_020f795c(Sx *self)
             }
         }
     case 13:
-        *(u32 *)((u8 *)self + 0xd4) = func_ov007_0213deb0(*(u32 *)((u8 *)self + 0xd4));
+        *(u32 *)((u8 *)self + 0xd4) = MenuWidget_DestroyIfClosed(*(u32 *)((u8 *)self + 0xd4));
         if (*(u32 *)((u8 *)self + 0xd4) != 0) break;
         switch (data_02131b7c.q->b3) {
         case 1:

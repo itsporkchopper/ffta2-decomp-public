@@ -33,7 +33,7 @@ extern void func_0205e9ac(O *, s32, s32);
 extern Tk *Task_Create(s32, void *, s32, s32);
 extern void func_0205bb24(void);
 extern void func_0205bac4(O *, s32);
-extern u8 func_02064d9c(O *);
+extern u8 UnitActor_GetDirection(O *);
 extern void func_02063fd0(O *, s32);
 extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
 extern void func_02064420(void *, O *, s32);
@@ -76,7 +76,7 @@ void func_0205bc68(S *self)
     if (x->f14 != 0) {
         x->f4->fda |= 0x100;
     }
-    id = func_02064d9c(x->f4);
+    id = UnitActor_GetDirection(x->f4);
     func_02063fd0(x->f4, 0);
     x->f4->fda &= ~0x400;
 w1:

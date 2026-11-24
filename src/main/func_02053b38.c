@@ -11,7 +11,7 @@ typedef struct {
 } L;
 typedef struct { u32 f0; L *list; void *cur; } G;
 typedef struct { u8 p0[6]; u8 f6; u8 p1[0x12 - 7 - 0]; u16 f12; } H;
-extern G data_021299e8;
+extern G gObjManager;
 extern const u8 data_0211c3c0[];
 extern u8 *UiTexture_FindByName(const u8 *a);
 extern s32 func_02053f8c(void);
@@ -30,14 +30,14 @@ u8 *func_02053b38(void)
     h = UiTexture_FindByName(data_0211c3c0);
     a = func_02053f8c();
     b = *(u16 *)(h + 0x12);
-    data_021299e8.list->f1c = a * b + func_020a37dc(h, 0);
-    if (data_021299e8.list->f60 == 0) {
+    gObjManager.list->f1c = a * b + func_020a37dc(h, 0);
+    if (gObjManager.list->f60 == 0) {
         s[0] = UiTexture_GetRect(h, 0);
         s[1] = UiTexture_GetRect(h, 1);
-        data_021299e8.list->fc = h[6];
-        data_021299e8.list->f10 = h[0x10];
-        data_021299e8.list->f14 = h[0x11];
-        data_021299e8.list->f18 = *(u32 *)(h + 0x38);
+        gObjManager.list->fc = h[6];
+        gObjManager.list->f10 = h[0x10];
+        gObjManager.list->f14 = h[0x11];
+        gObjManager.list->f18 = *(u32 *)(h + 0x38);
         i = 0;
         goto cond;
     body:
@@ -48,18 +48,18 @@ u8 *func_02053b38(void)
         hh = p ? p[3] : 0;
         hh = b + (hh << 12);
         w = a + (w << 12);
-        data_021299e8.list->x[i].a = a;
-        data_021299e8.list->y[i].a = b;
-        data_021299e8.list->x[i].b = a;
-        data_021299e8.list->y[i].b = hh;
-        data_021299e8.list->x[i].c = w;
-        data_021299e8.list->y[i].c = hh;
-        data_021299e8.list->x[i].d = w;
-        data_021299e8.list->y[i].d = b;
+        gObjManager.list->x[i].a = a;
+        gObjManager.list->y[i].a = b;
+        gObjManager.list->x[i].b = a;
+        gObjManager.list->y[i].b = hh;
+        gObjManager.list->x[i].c = w;
+        gObjManager.list->y[i].c = hh;
+        gObjManager.list->x[i].d = w;
+        gObjManager.list->y[i].d = b;
         i++;
     cond:
         if (i < 2) goto body;
-        data_021299e8.list->f60 = 1;
+        gObjManager.list->f60 = 1;
     }
-    return (u8 *)data_021299e8.list + 0xc;
+    return (u8 *)gObjManager.list + 0xc;
 }

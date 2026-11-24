@@ -1,22 +1,22 @@
 #include "types.h"
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *, u8 *);
 extern u32 func_020ca90c(u32, u32, u32);
-extern void func_0205d9f8(u32, u8 *, u8 *);
+extern void UnitActor_GetTilePosition(u32, u8 *, u8 *);
 extern void func_02064bd4(u32, u32, s16 *, s16 *);
 extern void func_020a0708(s16 *, s16 *);
-extern u32 func_020e0cc0(u32);
+extern u32 UiTextPanel_GetTouchStateById(u32);
 u32 func_02064c54(u32 r7, u32 r8, u8 *r6, u8 *r5)
 {
     u32 r4;
     u8 s3, s2, s1, s0;
     s16 s6, s4;
-    r4 = func_020ca450();
+    r4 = Touch_GetFlags();
     if ((r4 & 7) == 0) goto end;
     if (Touch_GetPos(&s3, &s2) == 0) goto end;
     if (func_020ca90c(0, s3, s2) != 0) goto hi;
     if (r8 != 0) {
-        func_0205d9f8(r8, &s1, &s0);
+        UnitActor_GetTilePosition(r8, &s1, &s0);
         func_02064bd4(s1, s0, &s6, &s4);
     } else {
         func_020a0708(&s6, &s4);
@@ -48,7 +48,7 @@ u32 func_02064c54(u32 r7, u32 r8, u8 *r6, u8 *r5)
     goto end;
 hi:
     if ((r4 & 2) != 0) {
-        if (func_020e0cc0(3) == 3) r7 = 2;
+        if (UiTextPanel_GetTouchStateById(3) == 3) r7 = 2;
     }
 end:
     return r7;

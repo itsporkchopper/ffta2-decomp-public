@@ -64,7 +64,7 @@ extern void func_020a3924(void *);
 extern void func_020a2c4c(void);
 extern void func_020a3cb8(void);
 extern void func_020b1950(void);
-extern void func_020cae98(s32);
+extern void SystemData_FreeTable(s32);
 extern void func_ov003_02136d40(Self *, s32);
 extern void func_020a152c(void);
 
@@ -122,10 +122,10 @@ void WorldMap_Exit(Self *self)
     func_020a2c4c();
     func_020a3cb8();
     func_020b1950();
-    func_020cae98(8);
-    func_020cae98(9);
-    func_020cae98(0xb);
-    func_020cae98(0xa);
+    SystemData_FreeTable(8);
+    SystemData_FreeTable(9);
+    SystemData_FreeTable(0xb);
+    SystemData_FreeTable(0xa);
     Mem_Free(gWorldMap->fc0);
     Mem_Free(gWorldMap->fc8);
     Mem_Free(gWorldMap->fcc);

@@ -24,7 +24,7 @@ extern Slot data_02127f28[8];
 extern void func_02036c8c(u32);
 extern void func_020304b8(u32);
 extern void func_02036c9c(void);
-extern void func_020304c8(void);
+extern void Mem_ResetAllocMode(void);
 extern s32 func_02027b58(Obj *, s32);
 
 #pragma opt_strength_reduction off
@@ -46,12 +46,12 @@ b:
         func_020304b8(4);
         if (func_02027b58(s->fc, v) == 0) {
             func_02036c9c();
-            func_020304c8();
+            Mem_ResetAllocMode();
             return 0;
         }
         s->fc->nib = v;
         func_02036c9c();
-        func_020304c8();
+        Mem_ResetAllocMode();
         return 1;
     }
     i++;

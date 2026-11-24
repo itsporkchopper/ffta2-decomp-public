@@ -6,11 +6,11 @@ func_ov009_021339fc kind:function(arm,size=0x1d0) addr:0x021339fc
 func_ov009_02133bcc kind:function(arm,size=0x1e4) addr:0x02133bcc
 func_ov009_02133db0 kind:function(arm,size=0x2c) addr:0x02133db0
 func_ov009_02133ddc kind:function(arm,size=0x38) addr:0x02133ddc
-func_ov009_02133e14 kind:function(arm,size=0x354) addr:0x02133e14
+SaveMenu_WriteSlot kind:function(arm,size=0x354) addr:0x02133e14
 func_ov009_02134168 kind:function(arm,size=0x78) addr:0x02134168
 func_ov009_021341e0 kind:function(arm,size=0x68) addr:0x021341e0
 func_ov009_02134248 kind:function(arm,size=0x6c) addr:0x02134248
-func_ov009_021342b4 kind:function(arm,size=0x2b8) addr:0x021342b4
+SaveMenu_LoadSlot kind:function(arm,size=0x2b8) addr:0x021342b4
 func_ov009_0213456c kind:function(arm,size=0x438) addr:0x0213456c
 func_ov009_021349a4 kind:function(arm,size=0xb8) addr:0x021349a4
 func_ov009_02134a5c kind:function(arm,size=0x220) addr:0x02134a5c
@@ -27,4 +27,4 @@ data_ov009_02134e60 kind:bss addr:0x02134e60
 data_ov009_02134e62 kind:bss addr:0x02134e62
 data_ov009_02134e64 kind:bss addr:0x02134e64
 data_ov009_02134e68 kind:bss addr:0x02134e68
-data_ov009_02134e6c kind:bss addr:0x02134e6c
+gSaveMenu kind:bss addr:0x02134e6c

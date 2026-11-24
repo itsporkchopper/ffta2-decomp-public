@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 Scene_GetCurrentId(void);
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 extern void func_020843fc(void);
 extern void func_0205329c(void);
 extern void func_0204bef4(void);
@@ -34,7 +34,7 @@ void func_02083d20(void)
         break;
     case 2:
         func_020e1058();
-        switch (func_0201f568()) {
+        switch (Scene_GetSubmode()) {
         case 0:
             if (func_0208581c() != 0) {
                 MsgGroup_Unload(2);

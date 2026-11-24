@@ -19,7 +19,7 @@ typedef struct {
     u32 f6 : 1;
 } S;
 
-extern S data_0212903c[];
+extern S gSndPlayers[];
 
 extern S *func_02042058(u32);
 extern void MI_CpuFill8(void *, u32, u32);

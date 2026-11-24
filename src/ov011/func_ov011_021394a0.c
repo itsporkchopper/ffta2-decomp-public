@@ -48,7 +48,7 @@ extern Obj *PartyMenu_GetSelectedEntry(Self *);
 extern void func_020f1850(void *, u32, u32, s32);
 extern u32 func_020efae0(void *, void *, u32, u32 *);
 extern void func_020f19b0(void *, u32, u32, s32);
-extern void func_02112360(void);
+extern void ItemInfo_RequestRefresh(void);
 extern void func_020a2b54(s32);
 extern void func_ov011_02134638(Self *);
 
@@ -85,7 +85,7 @@ done:
     func_020f19b0(o, t->b2, *it->p, 1);
     it->w8 = w;
     it->f0 = flag;
-    func_02112360();
+    ItemInfo_RequestRefresh();
     func_020a2b54(0);
     self->f17 = 0;
     func_ov011_02134638(self);

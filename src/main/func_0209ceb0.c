@@ -12,7 +12,7 @@ extern void func_02091984(u32);
 extern void func_020917fc(u32);
 extern void func_0209181c(u32);
 extern void func_020917dc(u32);
-extern void func_0201f568(void);
+extern void Scene_GetSubmode(void);
 extern void func_02088ebc(void);
 extern void func_02091b40(u32);
 extern void func_0209176c(u32);
@@ -37,7 +37,7 @@ s32 func_0209ceb0(void *o, u8 *p)
     func_020917fc(0);
     func_0209181c(0);
     func_020917dc(0);
-    func_0201f568();
+    Scene_GetSubmode();
     func_02088ebc();
     func_02091b40(0xffff);
     func_0209176c(0);

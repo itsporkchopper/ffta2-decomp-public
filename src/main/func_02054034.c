@@ -47,7 +47,7 @@ typedef struct {
 typedef struct { u8 pad[4]; struct { u8 pad[8]; s32 cnt; } *list; } G;
 
 extern const u8 data_0211c3cc[];
-extern G data_021299e8;
+extern G gObjManager;
 extern Tab *UiTexture_FindByName(const u8 *);
 extern Rect *UiTexture_GetRect(Tab *, s32);
 extern void *Mem_AllocSigned(s32, s32);
@@ -78,7 +78,7 @@ s32 func_02054034(Par *p0, u8 *q0)
     o->f35c = p->f0;
     o->f360 = p->f8;
     func_0204e430(o);
-    o->id = data_021299e8.list->cnt;
+    o->id = gObjManager.list->cnt;
     o->kind = 0;
     if (p->f10 == 0) {
         if (o->f360 != 0) o->w14 = q[0] + 0x54;
@@ -190,8 +190,8 @@ b3:
     i++;
 c3:
     if (i < 3) goto b3;
-    DList_Append(o, data_021299e8.list);
-    data_021299e8.list->cnt++;
+    DList_Append(o, gObjManager.list);
+    gObjManager.list->cnt++;
     func_0204fcb8(o, q, p->fc);
     o->fl350.b1 = p->f14.b0;
     o->fl350.b3 = p->f14.b3;

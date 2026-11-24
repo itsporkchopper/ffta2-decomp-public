@@ -3,7 +3,7 @@ extern u8 *Battle_GetContext(void);
 extern u8 *func_020bca94(void);
 extern u32 BattleSlot_GetProperty();
 extern u32 Unit_GetProperty(u32, u32);
-extern void func_020642b0();
+extern void UnitActor_QueueStateAnimationByUnit();
 static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 void func_020944dc(u32 a)
 {
@@ -15,7 +15,7 @@ void func_020944dc(u32 a)
     goto cond;
 body:
     h = BattleSlot_GetProperty(p, 0x4a);
-    if (!z6(h)) func_020642b0(Battle_GetContext() + 0x1b8 + 0x9c00, h, a);
+    if (!z6(h)) UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, h, a);
     i++;
     p += 0x48;
 cond:

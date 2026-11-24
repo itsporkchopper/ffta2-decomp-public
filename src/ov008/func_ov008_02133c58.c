@@ -30,7 +30,7 @@ typedef struct {
 typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } Q;
 typedef struct { u16 h[8]; } T;
 
-extern u8 *data_ov008_02139b40;
+extern u8 *gShop;
 extern const T data_ov008_02139a5c;
 extern void func_ov008_02133898(void);
 
@@ -48,20 +48,20 @@ extern void func_020a2ae8(u32 a);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern void func_020b472c(X *x, u32 a, u32 b, u32 c, u32 d);
 extern void func_ov008_021336c0(u32 a);
 extern void func_ov008_02137b08(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
 extern void func_020e0efc(u32 a, u32 b, u32 c);
-extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
+extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void func_020e0bfc(u32 a, u32 b);
 extern void HitRects_Register(void *a);
 extern void HitRects_Unregister(void *a);
-extern void func_020e0b90(u32 a);
+extern void UiTextPanel_HideById(u32 a);
 extern u32 Stub_ReturnZero(S *s, u32 a);
 
-#define G data_ov008_02139b40
+#define G gShop
 
 u32 func_ov008_02133c58(S *s, u32 *m)
 {
@@ -139,7 +139,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
             u32 a = Pad_GetPressed();
             u32 b = Pad_GetRepeat();
             u32 c = Pad_GetHeld();
-            func_020b472c(x, a, b, c, func_020ca450());
+            func_020b472c(x, a, b, c, Touch_GetFlags());
         }
         break;
     case 13:
@@ -187,7 +187,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         break;
     case 3:
         func_020e0efc(2, 0, 0xad);
-        func_020e0ac0(0, 0x4a, 0x23de, 0);
+        UiTextPanel_Show(0, 0x4a, 0x23de, 0);
         break;
     case 8:
         if (SaveData_GetFlag(0x30) == 0 && G[0x18b2] == 0) {
@@ -201,7 +201,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         break;
     case 4:
         HitRects_Unregister(s->x100);
-        func_020e0b90(0x4a);
+        UiTextPanel_HideById(0x4a);
         break;
     case 6:
         *(u16 *)(G + 0x18bc) = 0;

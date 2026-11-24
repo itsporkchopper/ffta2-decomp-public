@@ -7,7 +7,7 @@ extern G *data_0213050c;
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
 extern void Mem_FreeThunk(u32);
-extern void func_021144c8(s32, void *);
+extern void ResourceHeap_Free(s32, void *);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 s32 func_020a8564(void)
@@ -83,7 +83,7 @@ body_c:
     i++;
 cond_c:
     if (i < 0x18) goto body_c;
-    func_021144c8(4, data_0213050c);
+    ResourceHeap_Free(4, data_0213050c);
     data_0213050c = 0;
     return 1;
 }

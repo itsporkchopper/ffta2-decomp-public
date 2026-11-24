@@ -5,8 +5,8 @@ extern s32 func_0206d828(void *);
 extern s32 func_0209b99c(void *);
 extern void func_0209bacc(void *);
 extern s32 func_0209bc98(void);
-extern s32 func_0206deac(void *);
-extern void func_0206e6ac(void *, s32, s32, s32, s32);
+extern s32 Unit_GetDirection(void *);
+extern void UnitActor_QueueAnimationByUnit(void *, s32, s32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern s32 Unit_GetDataProperty(void *, s32);
@@ -15,7 +15,7 @@ extern s32 func_02021c5c(s32);
 extern s32 func_02021c94(s32);
 extern void func_02027e44(s32);
 extern void func_0206e718(void *, s32);
-extern void func_020642b0(s32, void *, s32);
+extern void UnitActor_QueueStateAnimationByUnit(s32, void *, s32);
 extern void func_02024948(s32, s32);
 extern s32 func_020249b8(s32);
 void func_0208158c(void *p, s32 q, u32 flags, T *t)
@@ -34,7 +34,7 @@ b1:
 c1:
             if (func_0209bc98() == 0) goto b1;
         }
-        func_0206e6ac(p, 0x13, func_0206deac(p), 2, 0);
+        UnitActor_QueueAnimationByUnit(p, 0x13, Unit_GetDirection(p), 2, 0);
         q = 1;
         do {
             t->f0c(q);
@@ -56,7 +56,7 @@ b2:
         t->f0c(flags);
 c2:
         if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, p) == 0) goto b2;
-        func_020642b0(Battle_GetContext() + 0x9db8, p, 0);
+        UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x9db8, p, 0);
         flags = 1;
         goto c3;
 b3:

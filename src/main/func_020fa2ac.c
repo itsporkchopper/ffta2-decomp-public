@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_02083348(void);
+extern u8 *SaveData_GetMetadata(void);
 extern u8 *func_02091a8c(void);
 extern u8 *func_02091b10(void);
 extern u8 *func_02096ef0(s32 a);
@@ -19,11 +19,11 @@ u8 *func_020fa2ac(u32 id, s32 arg)
 {
     switch (id) {
     default:
-        return func_02083348() + 0x2c;
+        return SaveData_GetMetadata() + 0x2c;
     case 0:
-        return func_02083348() + 0x2c;
+        return SaveData_GetMetadata() + 0x2c;
     case 1:
-        return func_02083348() + 0x18;
+        return SaveData_GetMetadata() + 0x18;
     case 2:
         return func_02096ef0(1);
     case 3:

@@ -3,13 +3,13 @@
 typedef struct { u16 a, b; } Pt;
 extern u32 data_021326d4;
 extern Pt data_021326d8[4];
-extern void func_02112360();
+extern void ItemInfo_RequestRefresh();
 
 void func_021117b8(Pt *p)
 {
     u32 n;
     Pt *d;
-    func_02112360();
+    ItemInfo_RequestRefresh();
     data_021326d4 = 3;
     d = data_021326d8;
     n = 4;

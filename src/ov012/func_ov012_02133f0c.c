@@ -11,7 +11,7 @@ extern void func_020b4c24(u8 *, u8 *, s32, s32);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
-extern s32 func_020ca450(void);
+extern s32 Touch_GetFlags(void);
 extern void func_020b472c(u8 *, s32, s32, s32, s32);
 extern void HitRects_Register(u8 *);
 extern void HitRects_Unregister(u8 *);
@@ -43,7 +43,7 @@ s32 func_ov012_02133f0c(u8 *self, u32 *msg) {
         s32 a = Pad_GetPressed();
         s32 b = Pad_GetRepeat();
         s32 c = Pad_GetHeld();
-        func_020b472c(p, a, b, c, func_020ca450());
+        func_020b472c(p, a, b, c, Touch_GetFlags());
         break;
     }
     case 5:

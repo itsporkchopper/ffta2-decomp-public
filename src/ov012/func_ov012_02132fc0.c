@@ -23,11 +23,11 @@ extern void func_020917dc(s32);
 extern s32 func_02091bfc(void);
 extern void func_02093b84(s32);
 extern void func_020912e4(void);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern s32 func_020cb248(s32);
 extern s32 func_020cb288(s32);
 extern void func_020f5514(s32, s32);
-extern void func_020cae98(s32);
+extern void SystemData_FreeTable(s32);
 extern void func_02089188(void);
 extern void MsgGroup_Unload(s32);
 extern void func_02026e88(void);
@@ -89,22 +89,22 @@ void func_ov012_02132fc0(u32 *self) {
         break;
     case 10: {
         s32 a, b;
-        if (func_020cae38() == 0) return;
+        if (SystemData_PollLoads() == 0) return;
         a = func_020cb248(1);
         b = func_020cb288(1);
         func_020f5514(1, 1);
         func_02093a8c(1, a, b);
         func_02093e0c(0x67);
         func_020d3a80(0);
-        func_020cae98(10);
-        func_020cae98(11);
+        SystemData_FreeTable(10);
+        SystemData_FreeTable(11);
         self[2] = 11;
         break;
     }
     case 11:
         func_02089188();
         MsgGroup_Unload(0x30);
-        func_020cae98(0x2c);
+        SystemData_FreeTable(0x2c);
         func_02026e88();
         func_02083d20();
         func_020a2c4c();

@@ -2,7 +2,7 @@
 extern struct { u32 pad[1]; u32 f4; } data_02131104;
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
 extern s32 func_020bc7c4(u32 a, s32 b);
-extern void func_020bd444(void *self, s32 i);
+extern void BattleMenu_DisableEntry(void *self, s32 i);
 typedef struct {
     u32 f0;
     u8 pad4[0x1a - 4];
@@ -24,7 +24,7 @@ body:
     {
         *(u32 *)(b + i * 4 + 4) = Msg_GetString((u16)(i + 0x384 + 0x2000), 0, 0);
         *(u16 *)(b + i * 2 + 0x408) = j + 0xa;
-        if (func_020bc7c4(j & 0xff, 0) == 0) func_020bd444(self, i);
+        if (func_020bc7c4(j & 0xff, 0) == 0) BattleMenu_DisableEntry(self, i);
         i++;
         j++;
     }

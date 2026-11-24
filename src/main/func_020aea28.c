@@ -24,7 +24,7 @@ extern s32 func_020ae470(u32, u32);
 extern s32 func_020ae860(void);
 extern s32 func_020ae8c0(void);
 extern u32 func_020ec9a0(void);
-extern void func_02042460(u32, s32);
+extern void SndPlayer_Start(u32, s32);
 extern void func_020ec9b0(void);
 extern s32 func_020ec9dc(void);
 #pragma opt_strength_reduction off
@@ -69,7 +69,7 @@ bf:
     if (data_02130c80[i].f0 == 5) {
         data_02130c80[i].f0 = 6;
         if (first != 0) {
-            func_02042460(func_020ec9a0(), 2);
+            SndPlayer_Start(func_020ec9a0(), 2);
             first = 0;
         }
     }
@@ -82,7 +82,7 @@ b2:
 c2:
     if (func_020ae860() == 0) goto b2;
     if (first == 0) {
-        func_02042460(func_020ec9a0(), 3);
+        SndPlayer_Start(func_020ec9a0(), 3);
     }
     data_02130510.f76f = 0;
     goto c3;

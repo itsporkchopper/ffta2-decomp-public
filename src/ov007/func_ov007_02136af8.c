@@ -53,15 +53,15 @@ extern T data_ov007_021425da;
 
 extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
-extern u32 func_ov007_02135614(void);
+extern u32 ClanPub_GetResource(void);
 extern R *func_020b1084(void *p, u32 a, u32 b, void *o);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 func_ov007_021369cc(O *o, B **out);
-extern void func_020ca704(void *p);
+extern void HitRects_Init(void *p);
 extern u8 func_ov007_021361a4(u32 m, u32 i);
 extern void func_020b020c(B *b, u32 id, u32 z);
 extern s32 func_02085498(u32 id, u32 v);
-extern void func_020ca730(void *p, Rc *r, u32 n);
+extern void HitRects_Add(void *p, Rc *r, u32 n);
 extern void func_ov007_02136a64(O *o, u32 idx);
 extern void func_020b2574(O *o, T *t);
 extern void UiObj_ShowTree(O *o);
@@ -93,7 +93,7 @@ u32 func_ov007_02136af8(O *o, M *m)
             id = func_0210649c();
             break;
         case 2:
-            id = func_ov007_02135614();
+            id = ClanPub_GetResource();
             break;
         default:
             id = 0;
@@ -108,7 +108,7 @@ u32 func_ov007_02136af8(O *o, M *m)
         *(u32 *)((u8 *)o + 0x80) = 0;
         o->b1c8 = arg[0];
         n = func_ov007_021369cc(o, arr);
-        func_020ca704(o->sub);
+        HitRects_Init(o->sub);
         if (n != 0) {
             i = 0;
             goto c1;
@@ -120,7 +120,7 @@ b1:
                 rc.y0 = o->y + arr[i]->ye;
                 rc.x1 = rc.x0 + func_02085498(t, 0);
                 rc.y1 = rc.y0 + arr[i]->h12;
-                func_020ca730(o->sub, &rc, 4);
+                HitRects_Add(o->sub, &rc, 4);
             }
             i++;
 c1:

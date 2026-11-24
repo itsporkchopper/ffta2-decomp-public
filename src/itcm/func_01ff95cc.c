@@ -29,7 +29,7 @@ typedef struct {
     s16 s2a;
 } G;
 extern G *data_0212e4a4;
-extern E *func_01ff9574(R *r);
+extern E *GraphicsTransferQueue_GetReadEntry(R *r);
 extern s32 func_01ff958c(R *r);
 extern void func_01ff94dc(E *e);
 extern void func_02004ab8(u32 a, void *b, s32 c, s32 d, s32 e, s32 f);
@@ -51,14 +51,14 @@ void func_01ff95cc(void)
         return;
     }
     if (rb->count != 0) {
-        e = func_01ff9574(rb);
+        e = GraphicsTransferQueue_GetReadEntry(rb);
         goto cond1;
 body1:
         if (e->c != 0) {
             func_01ff94dc(e);
         }
         rb->total -= e->c;
-        e = func_01ff9574(rb);
+        e = GraphicsTransferQueue_GetReadEntry(rb);
         v = VCOUNT;
         if (v > 0xd1) {
             return;
@@ -70,7 +70,7 @@ cond1:
         if (func_01ff958c(rb) != 0) goto body1;
     }
     if (g->ra.count != 0) {
-        e = func_01ff9574(&g->ra);
+        e = GraphicsTransferQueue_GetReadEntry(&g->ra);
         goto cond2;
 body2:
         if (e->c != 0) {
@@ -81,7 +81,7 @@ body2:
             data_0212e4a4->arr[data_0212e4a4->n] = e->a;
             data_0212e4a4->n++;
         }
-        e = func_01ff9574(&g->ra);
+        e = GraphicsTransferQueue_GetReadEntry(&g->ra);
         v = VCOUNT;
         if (v > 0xd1) {
             return;

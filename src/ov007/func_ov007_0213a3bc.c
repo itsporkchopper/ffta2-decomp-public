@@ -30,7 +30,7 @@ extern void *UiElement_FindById(void *a, u32 b);
 extern void func_020b0dd4(void *a, u32 b, u32 c, u32 d);
 extern void UiImage_SetPaletteIndex(void *a, u32 b);
 extern void func_020b020c(void *a, u32 b, u32 c);
-extern void func_020afb64(void *a, u8 b);
+extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern void func_020b0c0c(void *a, u32 b, u32 c, u32 d, u32 e);
 
 u32 func_ov007_0213a3bc(S *a, void *b, u32 c, u32 d) {
@@ -73,7 +73,7 @@ u32 func_ov007_0213a3bc(S *a, void *b, u32 c, u32 d) {
     if (a->f6) {
         o->f22 = 0;
     }
-    func_020afb64(UiElement_FindById(b, 5), e);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(b, 5), e);
     if (e) {
         func_020b0c0c(UiElement_FindById(b, 6), 0x18, 2, 0, t->v);
     }

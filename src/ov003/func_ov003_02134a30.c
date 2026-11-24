@@ -2,14 +2,14 @@
 
 typedef struct { u8 pad[3]; u8 a; u8 b; u8 pad2[3]; } E8;
 extern u8 *gWorldMap;
-extern u8 *func_02083348(void);
+extern u8 *SaveData_GetMetadata(void);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern u32 Rand_NextU32(u32 a);
 
 void func_ov003_02134a30(void)
 {
     E8 *e;
-    u8 *p = func_02083348();
+    u8 *p = SaveData_GetMetadata();
     if (p[0x40] != p[0x41]) {
         p[0x41] = p[0x40];
         e = *(E8 **)(gWorldMap + 0x13c) + SaveData_GetByteVariable(0x16);

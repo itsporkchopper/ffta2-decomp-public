@@ -11,8 +11,8 @@ extern void func_020b020c(O *o, u32 a, u32 b);
 extern void func_020b039c(O *o);
 extern void func_020b0dd4(O *o, u32 a, u32 b, u32 c);
 extern void UiImage_SetPaletteIndex(O *o, u32 a);
-extern void func_020b0b90(O *o, u32 a);
-extern void func_020afb64(O *o, u8 a);
+extern void UiImage_SetTextureRectIndex(O *o, u32 a);
+extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
 extern void func_020afc78(O *o, u32 a, u32 b);
 
 #define G(id) UiElement_FindById(a + 0x24, id)
@@ -56,7 +56,7 @@ body:
             pal = (a + i)[0x2e4];
             func_020b0dd4(o4, (u8)i, *(u32 *)(a + 0x2e8) + (i + 4) * 0x80, 0x80);
             UiImage_SetPaletteIndex(o4, pal);
-            func_020b0b90(o4, (u8)i);
+            UiImage_SetTextureRectIndex(o4, (u8)i);
             text = (u16)(*(u16 *)(e + 4) + *(u16 *)(tbl + i * 4 + 2));
             break;
         case 1:
@@ -71,7 +71,7 @@ body:
                 UiImage_SetPaletteIndex(o, pal);
             }
             o = G(*(u16 *)(e + off + 0x10));
-            func_020afb64(o, ((tbl + i * 4)[4] != 0 && flag != 0) ? 1 : 0);
+            UiElement_SetVisibleWithChildren(o, ((tbl + i * 4)[4] != 0 && flag != 0) ? 1 : 0);
             break;
         case 2:
             r5 = 0;
@@ -94,7 +94,7 @@ body:
     } else if ((tbl + i * 4)[4] == 0xff) {
         r5 = 0;
     }
-    func_020afb64(oc, r5);
+    UiElement_SetVisibleWithChildren(oc, r5);
     if (r5 != 0) {
         func_020afc78(oc, 0, (tbl + i * 4)[4]);
     }

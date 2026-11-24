@@ -9,7 +9,7 @@ typedef struct {
 typedef struct { u8 p[0x388]; s32 m; } M;
 extern void *Mem_AllocByCategory(u32 a, s32 b);
 extern void MI_CpuFill8(void *a, s32 b, u32 c);
-extern void func_020835f8(s32 a, u32 b, void *c, u32 d);
+extern void TransferQueue_PushAndFree(s32 a, u32 b, void *c, u32 d);
 extern void func_020a21c8(s32 a, u32 b);
 void func_02052fd4(O *o, s32 flag)
 {
@@ -29,7 +29,7 @@ body:
             case 2: k = 0x16; break;
             case 3: k = 0x17; break;
             }
-            func_020835f8(k, o->h[i] << 5, t, o->n0 << 5);
+            TransferQueue_PushAndFree(k, o->h[i] << 5, t, o->n0 << 5);
         }
         func_020a21c8(((M *)o)->m, o->h[i]);
     }

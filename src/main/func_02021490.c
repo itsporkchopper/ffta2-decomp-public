@@ -19,12 +19,12 @@ extern struct {
 extern void func_02021458(void *);
 extern void func_020276b8(u32);
 extern s32 Scene_GetCurrentId(void);
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 extern void func_020304b8(u32);
 extern void func_02036c8c(u32);
 extern void func_02021af4(void);
 extern void func_02036c9c(void);
-extern void func_020304c8(void);
+extern void Mem_ResetAllocMode(void);
 extern void func_020d0ef0(void);
 extern void func_020d0f5c(void);
 extern void func_020d0f88(void);
@@ -48,29 +48,29 @@ cond:
     if (i < 32) goto body;
     data_02127d0c.n = 0;
     func_020276b8(2);
-    if (Scene_GetCurrentId() == 2 && func_0201f568() != 2 && func_0201f568() != 3
-        && func_0201f568() != 4 && func_0201f568() != 5 && func_0201f568() != 6
-        && func_0201f568() != 7 && func_0201f568() != 8) {
+    if (Scene_GetCurrentId() == 2 && Scene_GetSubmode() != 2 && Scene_GetSubmode() != 3
+        && Scene_GetSubmode() != 4 && Scene_GetSubmode() != 5 && Scene_GetSubmode() != 6
+        && Scene_GetSubmode() != 7 && Scene_GetSubmode() != 8) {
         func_020304b8(2);
         func_02036c8c(0);
         func_02021af4();
         func_02036c9c();
-        func_020304c8();
+        Mem_ResetAllocMode();
         return;
     }
     if (Scene_GetCurrentId() == 4 || Scene_GetCurrentId() == 6) {
         func_020304b8(3);
         func_020d0ef0();
-        func_020304c8();
+        Mem_ResetAllocMode();
     } else if (Scene_GetCurrentId() == 5) {
         func_020304b8(3);
         func_020d0f5c();
-        func_020304c8();
+        Mem_ResetAllocMode();
     } else if (Scene_GetCurrentId() == 9) {
         func_020304b8(2);
         func_02036c8c(0);
         func_020d0f88();
         func_02036c9c();
-        func_020304c8();
+        Mem_ResetAllocMode();
     }
 }

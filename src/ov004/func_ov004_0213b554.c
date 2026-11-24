@@ -47,7 +47,7 @@ extern void func_020b020c(void *, u16, s32);
 extern u16 *func_020e89a0(void);
 extern void func_020afc78(void *, s32, s32);
 extern s32 _s32_div_f(s32, s32);
-extern void func_020b0b90(void *, u8);
+extern void UiImage_SetTextureRectIndex(void *, u8);
 
 s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
 {
@@ -102,7 +102,7 @@ s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
         }
         ((Item *)i11)->f22 = on;
         if (on) {
-            func_020b0b90(i11, *(s8 *)((u8 *)gAuction.ctx + idx + 0xd6e) + 0x32);
+            UiImage_SetTextureRectIndex(i11, *(s8 *)((u8 *)gAuction.ctx + idx + 0xd6e) + 0x32);
         }
     }
     return 1;

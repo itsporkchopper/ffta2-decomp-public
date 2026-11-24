@@ -2,18 +2,18 @@
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void func_01ff9218(void *, const char *, ...);
 extern const char data_0211c5fc[];
-extern s32 func_020ca450(void);
+extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca90c(s32, s32, s32);
 extern void func_020a0708(s16 *, s16 *);
-extern s32 func_020e0cc0(void);
+extern s32 UiTextPanel_GetTouchStateById(void);
 s32 func_0206a74c(S *s)
 {
     s32 a;
     func_01ff9218(s, data_0211c5fc, &a);
     if (a >= 0x400) {
         s32 f;
-        f = func_020ca450();
+        f = Touch_GetFlags();
         s->f208 = 0;
         if (!(f & 2)) goto end;
         {
@@ -46,7 +46,7 @@ s32 func_0206a74c(S *s)
         }
         return 2;
     }
-    switch (func_020e0cc0()) {
+    switch (UiTextPanel_GetTouchStateById()) {
     case 1:
         s->f208 = 1;
         break;

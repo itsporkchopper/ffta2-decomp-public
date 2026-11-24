@@ -16,7 +16,7 @@ typedef struct {
 
 extern S *gAuctionSub;
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_02101bc0(void *, s32, s32);
+extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 
 void func_ov005_02133120(s32 x)
 {
@@ -63,11 +63,11 @@ void func_ov005_02133120(s32 x)
     q->b = 5;
     gAuctionSub->b6.flag = 1;
     gAuctionSub->b6.b = x;
-    func_02101bc0(&gAuctionSub->b0, 0x50, 2);
-    func_02101bc0(&gAuctionSub->b1, 0x57, 2);
-    func_02101bc0(&gAuctionSub->b2, 0x4f, 2);
-    func_02101bc0(&gAuctionSub->b3, 0x54, 2);
-    func_02101bc0(&gAuctionSub->b4, 0x55, 2);
-    func_02101bc0(&gAuctionSub->b5, 0x56, 2);
-    func_02101bc0(&gAuctionSub->b6, 0x53, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->b0, 0x50, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->b1, 0x57, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->b2, 0x4f, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->b3, 0x54, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->b4, 0x55, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->b5, 0x56, 2);
+    MenuGraphics_BeginResourceLoad(&gAuctionSub->b6, 0x53, 2);
 }

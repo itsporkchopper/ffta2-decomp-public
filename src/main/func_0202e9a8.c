@@ -53,11 +53,11 @@ typedef struct {
 } O;
 
 extern void func_02031860(N *, void *, s32);
-extern V16 func_ov000_01fff130(void *, s32);
+extern V16 Curve_EvaluateVector(void *, s32);
 extern u32 func_0202ec9c(void *);
 extern void *func_020290b4(u32, u32);
-extern void func_ov000_01ffd224(void *);
-extern void func_ov000_01ffd29c(void *, void *);
+extern void Mtx_SetCurrent(void *);
+extern void Mtx_TransformPoint(void *, void *);
 extern void func_ov000_01ffe980(void *, void *);
 extern float _fflt(s32);
 extern s32 func_ov000_01ffed38(void *, s32);
@@ -97,7 +97,7 @@ after:
     t = o->f20 >> 12;
     o->f24 = t;
     if (((Rb *)o->fec)->a6 == 3 || ((Rb *)o->fec)->a2 == 2) {
-        va = func_ov000_01fff130((u8 *)o->fec + 0x70, o->f24);
+        va = Curve_EvaluateVector((u8 *)o->fec + 0x70, o->f24);
         k = o->fec->k223;
         switch (k) {
         case 2:
@@ -107,8 +107,8 @@ after:
             if (x != 0) {
                 void *m = func_020290b4(o->f10, x);
                 if (m != 0) {
-                    func_ov000_01ffd224(m);
-                    func_ov000_01ffd29c(&va, &va);
+                    Mtx_SetCurrent(m);
+                    Mtx_TransformPoint(&va, &va);
                 }
             }
             break;

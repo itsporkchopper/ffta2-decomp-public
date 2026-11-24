@@ -37,7 +37,7 @@ src/itcm/func_01ff94dc.c:
     complete
     .text       start:0x01ff94dc end:0x01ff951c
 
-src/itcm/func_01ff951c.c:
+src/itcm/GraphicsTransferQueue_Reset.c:
     complete
     .text       start:0x01ff951c end:0x01ff9534
 
@@ -45,11 +45,11 @@ src/itcm/func_01ff9534.c:
     complete
     .text       start:0x01ff9534 end:0x01ff9574
 
-src/itcm/func_01ff9574.c:
+src/itcm/GraphicsTransferQueue_GetReadEntry.c:
     complete
     .text       start:0x01ff9574 end:0x01ff9580
 
-src/itcm/func_01ff9580.c:
+src/itcm/GraphicsTransferQueue_GetWriteEntry.c:
     complete
     .text       start:0x01ff9580 end:0x01ff958c
 
@@ -69,11 +69,11 @@ src/itcm/func_01ff9310.c:
     complete
     .text       start:0x01ff9310 end:0x01ff934c
 
-src/itcm/func_01ff81e4.c:
+src/itcm/OSi_DoResetSystem.c:
     complete
     .text       start:0x01ff81e4 end:0x01ff8218
 
-src/itcm/func_01ff8530.c:
+src/itcm/MIi_DmaSetParams_noInt.c:
     complete
     .text       start:0x01ff8530 end:0x01ff8554
 
@@ -89,7 +89,7 @@ src/itcm/MIi_DmaSetParams_wait.c:
     complete
     .text       start:0x01ff84c0 end:0x01ff8530
 
-src/itcm/func_01ff8554.c:
+src/itcm/MIi_DmaSetParams_wait_noInt.c:
     complete
     .text       start:0x01ff8554 end:0x01ff85b8
 
@@ -97,7 +97,7 @@ src/itcm/MI_SendGXCommand.c:
     complete
     .text       start:0x01ff85b8 end:0x01ff864c
 
-src/itcm/func_01ff864c.c:
+src/itcm/ScriptVm_PopOperand.c:
     complete
     .text       start:0x01ff864c end:0x01ff8678
 
@@ -165,15 +165,15 @@ src/itcm/ScriptOp_LogicalOr.c:
     complete
     .text       start:0x01ff8df4 end:0x01ff8e70
 
-src/itcm/func_01ff89f0.c:
+src/itcm/ScriptVm_ApplyPower.c:
     complete
     .text       start:0x01ff89f0 end:0x01ff8aa0
 
-src/itcm/func_01ff8e70.c:
+src/itcm/ScriptVm_DecodeOperand.c:
     complete
     .text       start:0x01ff8e70 end:0x01ff8fbc
 
-src/itcm/func_01ff907c.c:
+src/itcm/ScriptVm_ApplyLogicalNot.c:
     complete
     .text       start:0x01ff907c end:0x01ff90f4
 
@@ -181,11 +181,11 @@ src/itcm/func_01ff90f4.c:
     complete
     .text       start:0x01ff90f4 end:0x01ff9218
 
-src/itcm/func_01ff8300.c:
+src/itcm/OSi_ReloadRomData.c:
     complete
     .text       start:0x01ff8300 end:0x01ff83a8
 
-src/itcm/func_01ff83a8.c:
+src/itcm/OSi_ReadCardRom32.c:
     complete
     .text       start:0x01ff83a8 end:0x01ff8480
 
@@ -193,7 +193,7 @@ src/itcm/ScriptOp_Div.c:
     complete
     .text       start:0x01ff878c end:0x01ff87e8
 
-src/itcm/func_01ff8aa0.c:
+src/itcm/ScriptVm_ApplyModulo.c:
     complete
     .text       start:0x01ff8aa0 end:0x01ff8b20
 
@@ -209,7 +209,7 @@ src/itcm/func_01ffa034.c:
     complete
     .text       start:0x01ffa034 end:0x01ffa5b4
 
-src/itcm/func_01ff8fbc.c:
+src/itcm/ScriptVm_ApplyBinaryOp.c:
     complete
     .text       start:0x01ff8fbc end:0x01ff907c
 

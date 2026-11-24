@@ -2,11 +2,11 @@
 
 typedef struct V { s32 x, y, z, w; } V;
 typedef struct K { u8 pad[0x49]; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; } K;
-extern V func_ov000_01fff130(void *k, s32 n);
+extern V Curve_EvaluateVector(void *k, s32 n);
 extern void Vec3_AddTo(void *a, void *b);
 extern void func_ov000_01ffe9b4(void *a, void *b);
-extern void func_ov000_01ffd224(void *a);
-extern void func_ov000_01ffd29c(void *a, void *b);
+extern void Mtx_SetCurrent(void *a);
+extern void Mtx_TransformPoint(void *a, void *b);
 extern s32 func_ov000_01ffed38(void *a, s32 b);
 extern s32 func_ov000_01fff668(void *a, s32 b);
 extern void func_ov000_01ffeb28(void *a, void *b, void *c);
@@ -22,19 +22,19 @@ void func_020e8008(u8 *o)
     u8 *k = *(u8 **)(o + 0x10);
     s32 r;
 
-    va = func_ov000_01fff130(k + 0x94, *(s32 *)(o + 0x28));
+    va = Curve_EvaluateVector(k + 0x94, *(s32 *)(o + 0x28));
     *(V *)(o + 0x1f8) = va;
     Vec3_AddTo(o + 0x1f8, o + 0x40);
     if (*(u32 *)(o + 8) != 0) {
-        func_ov000_01ffd224(*(void **)(o + 8));
-        func_ov000_01ffd29c(o + 0x1f8, o + 0x1f8);
+        Mtx_SetCurrent(*(void **)(o + 8));
+        Mtx_TransformPoint(o + 0x1f8, o + 0x1f8);
     }
     *(V *)(o + 0x60) = *(V *)(o + 0x50);
     *(V *)(o + 0x50) = *(V *)(o + 0x1f8);
-    vb = func_ov000_01fff130(k + 0xc8, *(s32 *)(o + 0x28));
+    vb = Curve_EvaluateVector(k + 0xc8, *(s32 *)(o + 0x28));
     *(V *)(o + 0xf0) = vb;
     if (((K *)k)->b3) Vec3_AddTo(o + 0xf0, o + 0xc0);
-    vc = func_ov000_01fff130(k + 0xfc, *(s32 *)(o + 0x28));
+    vc = Curve_EvaluateVector(k + 0xfc, *(s32 *)(o + 0x28));
     *(V *)(o + 0x100) = vc;
     if (((K *)k)->b2) func_ov000_01ffe9b4(o + 0x100, o + 0xe0);
     r = func_ov000_01ffed38(k + 0x130, *(s32 *)(o + 0x28));

@@ -11,7 +11,7 @@ extern u32 func_020c37a8(u32 a);
 extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
 extern u32 func_02074614(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 f, u32 g, u32 h, u32 i, u32 j, u32 l, u32 k);
 extern void func_020727a0(u32 a, u32 b, u32 c);
-extern void func_0206d8f4(u32 a);
+extern void Battle_SetUnitSelectionEnabled(u32 a);
 extern void func_02049518(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 func_02074740(u32 a, u8 *b, u32 c, void *d, u32 *e, u32 s, u32 t);
 extern void func_0207244c(u8 *a);
@@ -19,7 +19,7 @@ extern void func_02090640(void);
 extern void func_020479fc(u32 a, u32 b);
 extern void func_02082ac4(u8 *a);
 extern void func_020a0798(u32 a);
-extern void func_0203a94c(u32 a, const char *b, u32 c);
+extern void ScriptVm_PushArguments(u32 a, const char *b, u32 c);
 extern void func_0203a9c4(u32 a, u32 b, u32 c);
 extern const char data_0211c8ac[];
 
@@ -63,11 +63,11 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
         p = UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);
         if (func_020c37a8(h) == 0) {
             func_020727a0(h, (u16)e->w[0], 1);
-            func_0206d8f4(1);
+            Battle_SetUnitSelectionEnabled(1);
             ((W *)(b + 0xc000))->t->f(1);
         } else {
             func_020727a0(h, (u16)e->w[0], 4);
-            func_0206d8f4(0);
+            Battle_SetUnitSelectionEnabled(0);
             func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
         }
         r = func_02074740((u32)a, b, c, p, (u32 *)e, f, h);
@@ -83,8 +83,8 @@ u32 func_020751f8(O *a, u8 *b, u32 c, u32 d, S16 *e, u32 f, u32 g, u32 h)
         ((W *)(b + 0xc000))->t->f(1);
     }
     func_020a0798(0);
-    func_0206d8f4(0);
-    func_0203a94c(((W *)(b + 0xc000))->w910, data_0211c8ac, c);
+    Battle_SetUnitSelectionEnabled(0);
+    ScriptVm_PushArguments(((W *)(b + 0xc000))->w910, data_0211c8ac, c);
     func_0203a9c4(((W *)(b + 0xc000))->w910, 5, 1);
     return r;
 }

@@ -7,12 +7,12 @@ typedef struct {
 } R;
 extern R *ItemData_GetRecord(u32);
 extern u8 *Msg_GetString(u16, u32, u32);
-extern void func_0204abc8(u8 *, u8 *);
+extern void Text_Copy(u8 *, u8 *);
 extern s32 func_02048a78(u32);
 extern void func_0204ac60(u8 *, u8 *, u8 *);
 extern void func_0204adf8(u8 *, u8 *, u8 *);
-extern u32 func_0204ab94(u8 *);
-extern u32 func_0204ab30(u8 *);
+extern u32 Text_GetSizeWithTerminator(u8 *);
+extern u32 Text_GetLineLength(u8 *);
 extern u8 func_0204aa4c(u32);
 extern u8 func_0204aa58(u32, u32);
 
@@ -39,7 +39,7 @@ void func_020e11dc(u8 *s, u32 id)
     if (id == 0) {
         s[0] = 0;
     } else if (rec != 0) {
-        func_0204abc8(s, Msg_GetString(rec->h0 + 0x4662, 0, 0));
+        Text_Copy(s, Msg_GetString(rec->h0 + 0x4662, 0, 0));
         if (func_02048a78(id) != 0) {
             if (rec->fl == 1) {
                 func_0204ac60(s, s, Msg_GetString(0x4661, 0, 0));
@@ -51,19 +51,19 @@ void func_020e11dc(u8 *s, u32 id)
             func_0204ac60(s, s, Msg_GetString(0x465f, 0, 0));
             func_0204ac60(s, s, Msg_GetString(rec->f4 + 0x46bc, 0, 0));
         }
-        n = func_0204ab94(s) - 1;
+        n = Text_GetSizeWithTerminator(s) - 1;
         TAIL(s, n);
         if (rec->f12 != 0) {
             func_0204adf8(s, s, Msg_GetString(rec->f12 + 0x46c4, 0, 0));
-            n = func_0204ab94(s) - 1;
+            n = Text_GetSizeWithTerminator(s) - 1;
             TAIL(s, n);
         }
     } else if (rng2(id)) {
-        func_0204abc8(s, Msg_GetString(0x4686, 0, 0));
-        n = func_0204ab94(s) - 1;
+        Text_Copy(s, Msg_GetString(0x4686, 0, 0));
+        n = Text_GetSizeWithTerminator(s) - 1;
         TAIL(s, n);
     }
     t = Msg_GetString(id + 0x9858, 0, 0);
-    len = func_0204ab94(s);
-    if (len + func_0204ab30(t) <= 0xc8) func_0204adf8(s, s, t);
+    len = Text_GetSizeWithTerminator(s);
+    if (len + Text_GetLineLength(t) <= 0xc8) func_0204adf8(s, s, t);
 }

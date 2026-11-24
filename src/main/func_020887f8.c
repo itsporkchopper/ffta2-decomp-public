@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x60]; s32 f60; } G;
 extern G data_0212ee2c;
 extern const char data_0211cb20[];
 extern const char data_0211cb30[];
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 extern void func_020a4aec(s32 a);
 extern void UiTexture_GetOrLoad(s32 a, const char *s, s32 b, s32 c);
 extern void func_020e18ec(void);
@@ -12,7 +12,7 @@ extern void func_020e18ec(void);
 void func_020887f8(void)
 {
     G *g = &data_0212ee2c;
-    if (func_0201f568() == 8) {
+    if (Scene_GetSubmode() == 8) {
         return;
     }
     if (g->f60 != 0) {

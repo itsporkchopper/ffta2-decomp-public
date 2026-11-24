@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
 extern s32 Scene_GetCurrentId(void);
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 extern s32 func_02087e78(s32);
 extern void func_020880d8(s32, s32);
 extern s32 func_02086dfc(s32);
@@ -9,9 +9,9 @@ extern void func_020af508(void *);
 extern void func_020af5f4(void *);
 extern void func_020af750(void *);
 extern void func_020a9190(void);
-extern void func_021144c8(s32, s32);
-extern void func_02102a44(s32, s32);
-extern u32 func_02102a10(void);
+extern void ResourceHeap_Free(s32, s32);
+extern void SubOam_ClearRange(s32, s32);
+extern u32 SubOam_GetBuffer(void);
 extern void DC_FlushRange(u32, u32);
 extern void GXS_LoadOAM(u32, u32, u32);
 extern s32 func_020a978c(void);
@@ -30,7 +30,7 @@ s32 func_020ab6e8(void)
 {
     s32 v;
     if (Scene_GetCurrentId() == 2) {
-        if (func_0201f568() != 0) {
+        if (Scene_GetSubmode() != 0) {
             if (data_02130174.f28 == 0) {
                 return 1;
             }
@@ -49,12 +49,12 @@ s32 func_020ab6e8(void)
     func_020a9190();
     v = data_02130174.f4;
     if (v != 0) {
-        func_021144c8(4, v);
+        ResourceHeap_Free(4, v);
         data_02130174.f4 = 0;
     }
-    func_02102a44(0, -1);
-    DC_FlushRange(func_02102a10(), 0x400);
-    GXS_LoadOAM(func_02102a10(), 0, 0x400);
+    SubOam_ClearRange(0, -1);
+    DC_FlushRange(SubOam_GetBuffer(), 0x400);
+    GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
     if (func_020a978c() == 0) return 0;
     func_020a6f78();
     func_020a6ba0();

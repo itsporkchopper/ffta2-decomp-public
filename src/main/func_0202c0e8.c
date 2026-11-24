@@ -4,8 +4,8 @@ extern void *func_020290b4(void *h, u32 id);
 extern void func_02028ae4(void *a, void *out);
 extern void func_02028b2c(void *a, void *out);
 extern void Vec3_AddTo(void *a, void *b);
-extern void func_ov000_01ffd224(void *a);
-extern void func_ov000_01ffd29c(void *a, void *b);
+extern void Mtx_SetCurrent(void *a);
+extern void Mtx_TransformPoint(void *a, void *b);
 
 typedef struct { u8 pad0[0x223]; u8 f223; u8 pad1[2]; u16 f226; } Q;
 
@@ -42,14 +42,14 @@ void func_0202c0e8(O *o)
     case 8:
         r = func_020290b4(o->h10, q->f226);
         if (r == 0) return;
-        func_ov000_01ffd224(r);
-        func_ov000_01ffd29c(o->f6c, o->f6c);
+        Mtx_SetCurrent(r);
+        Mtx_TransformPoint(o->f6c, o->f6c);
         break;
     case 11:
         r = func_020290b4(o->h10, q->f226);
         if (r == 0) return;
-        func_ov000_01ffd224(r);
-        func_ov000_01ffd29c(o->f6c, o->f6c);
+        Mtx_SetCurrent(r);
+        Mtx_TransformPoint(o->f6c, o->f6c);
         break;
     }
 }

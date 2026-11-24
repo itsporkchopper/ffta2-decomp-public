@@ -52,10 +52,10 @@ extern s32 func_02023f9c(void);
 extern P4 *func_020573b0(void *);
 extern P4 *func_020573d0(void);
 extern u8 *func_ov000_01fffb84(void *, void *, void *, s32);
-extern void func_ov000_01fff130(V16 *, void *, s32);
+extern void Curve_EvaluateVector(V16 *, void *, s32);
 extern s32 func_020f97d8(void);
 extern s32 FX_Div(s32, s32);
-extern s32 func_ov000_01ffeff4(void *, s32);
+extern s32 Curve_EvaluateChannel(void *, s32);
 extern void MTX_RotZ33_(void *, s32, s32);
 extern void MTX_Scale33_(void *, s32, s32, s32);
 extern void MTX_ScaleApply33(void *, void *, s32, s32, s32);
@@ -243,7 +243,7 @@ body:
         break;
     }
     o34 = i * 0x34;
-    func_ov000_01fff130(&l.v1b8, c + 0x94 + o34, *(s32 *)(self + 0x28));
+    Curve_EvaluateVector(&l.v1b8, c + 0x94 + o34, *(s32 *)(self + 0x28));
     if (func_020f97d8() != 0) {
         l.p138.x = l.v1b8.x >> 8;
         l.p138.y = l.v1b8.y >> 8;
@@ -269,40 +269,40 @@ body:
     }
     if (flag != 0) goto flagset;
     if (data_021289dc != 0 && (data_021289dc->b5 == 1 || data_021289dc->b6 == 1)) {
-        ang = func_ov000_01ffeff4(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
+        ang = Curve_EvaluateChannel(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
         l.v1b8.z = ang;
         if (data_021289dc->b5 == 1 && data_021289dc->b6 == 1) {
             idx = AngIdx(ang);
             cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m9c, sn, cs);
-            func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
+            Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             MTX_Scale33_(&l.m144, (s32)(0u - (u32)l.v1b8.x), (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
         } else if (data_021289dc->b5 == 1) {
             ang = (s32)(0u - (u32)l.v1b8.z);
             idx = AngIdx(ang);
             l.v1b8.z = ang;
             cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m9c, sn, cs);
-            func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
+            Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             MTX_Scale33_(&l.m144, (s32)(0u - (u32)l.v1b8.x), l.v1b8.y, l.v1b8.z);
         } else if (data_021289dc->b6 == 1) {
             ang = (s32)(0u - (u32)l.v1b8.z);
             idx = AngIdx(ang);
             l.v1b8.z = ang;
             cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m9c, sn, cs);
-            func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
+            Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
             MTX_Scale33_(&l.m144, l.v1b8.x, (s32)(0u - (u32)l.v1b8.y), l.v1b8.z);
         }
         func_020012e0(&l.m144, &l.m9c, &l.m144);
     } else {
-        ang = func_ov000_01ffeff4(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
+        ang = Curve_EvaluateChannel(c + 0xfc + i * 16, *(s32 *)(self + 0x28));
         idx = AngIdx(ang);
         l.v1b8.z = ang;
         cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.m144, sn, cs);
-        func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
+        Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
         MTX_ScaleApply33(&l.m144, &l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
     }
     goto after;
 flagset:
-    func_ov000_01fff130(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
+    Curve_EvaluateVector(&l.v1b8, c + 0x11c + o34, *(s32 *)(self + 0x28));
     MTX_Scale33_(&l.m144, l.v1b8.x, l.v1b8.y, l.v1b8.z);
     if (data_021289dc != 0 && data_021289dc->b5 == 1) {
         MTX_ScaleApply33(&l.m144, &l.m144, -0x1000, 0x1000, 0x1000);
@@ -332,12 +332,12 @@ after:
     if (c2.b[3] == 0) return;
     l.t168.b4[0] = c2.b[3];
     if (flag != 0) {
-        { s32 tm = *(s32 *)(self + 0x28); s32 a = func_ov000_01ffeff4(c + 0xfc + i * 16, tm); ang = a; }
+        { s32 tm = *(s32 *)(self + 0x28); s32 a = Curve_EvaluateChannel(c + 0xfc + i * 16, tm); ang = a; }
         idx = (u16)((u16)ang * (u32)-1);
         idx = AngIdx(idx);
         cs = CosIdx(idx); sn = SinIdx(idx); MTX_RotZ33_(&l.me4, sn, cs);
         func_02000ff0(&l.me4, &l.mc0);
-        { s32 tm = *(s32 *)(self + 0x28); func_ov000_01fff130(&l.v1b8, c + 0x184 + o34, tm); }
+        { s32 tm = *(s32 *)(self + 0x28); Curve_EvaluateVector(&l.v1b8, c + 0x184 + o34, tm); }
         VEC_Subtract(&l.t108[1], &l.t108[0], &l.t6c[0]);
         VEC_Subtract(&l.t108[3], &l.t108[0], &l.t6c[1]);
         vx = l.v1b8.x;
@@ -379,7 +379,7 @@ after:
             if (j < 4) goto b4;
         }
     } else {
-        func_ov000_01fff130(&l.v1b8, c + 0x184 + o34, *(s32 *)(self + 0x28));
+        Curve_EvaluateVector(&l.v1b8, c + 0x184 + o34, *(s32 *)(self + 0x28));
         vy = l.v1b8.y;
         l.t108[1].y = fxm(l.t108[1].y, vy);
         vx = l.v1b8.x;
@@ -393,7 +393,7 @@ after:
         float v;
         s32 xs;
         s32 xx;
-        func_ov000_01fff130(&l.v1b8, c + 0x1ec + off, *(s32 *)(self + 0x28));
+        Curve_EvaluateVector(&l.v1b8, c + 0x1ec + off, *(s32 *)(self + 0x28));
         xx = l.v1b8.x;
         if (fa > 0.0f) v = 0.5f + 4096.0f * fa;
         else v = 4096.0f * fa - 0.5f;

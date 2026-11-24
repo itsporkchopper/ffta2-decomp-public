@@ -6,7 +6,7 @@ typedef struct {
     u8 cell[4];
     s16 q[3];
 } L;
-extern s32 func_0208b00c(void);
+extern s32 Map_IsTileDataReady(void);
 extern void func_02092058(void *, void *);
 extern void func_02092114(void *, void *);
 extern void func_02092190(void *, void *);
@@ -28,7 +28,7 @@ s16 func_0208b408(s16 *p)
     fl1 = 0;
     fl2 = 0;
     r7 = 0; r8 = 0; r9 = 0; r10 = 0;
-    if (func_0208b00c() == 0) return r10;
+    if (Map_IsTileDataReady() == 0) return r10;
     func_02092058(l.q, p);
     func_02092114(l.cell, p);
     func_02092190(l.pt, l.cell);

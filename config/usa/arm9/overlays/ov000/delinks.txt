@@ -31,7 +31,7 @@ src/ov000/func_ov000_01ffd05c.c:
     complete
     .text       start:0x01ffd05c end:0x01ffd06c
 
-src/ov000/func_ov000_01ffe028.c:
+src/ov000/Mtx_BuildFromRotation.c:
     complete
     .text       start:0x01ffe028 end:0x01ffe0d8
 
@@ -47,7 +47,7 @@ src/ov000/func_ov000_01ffd23c.c:
     complete
     .text       start:0x01ffd23c end:0x01ffd268
 
-src/ov000/func_ov000_01ffd224.c:
+src/ov000/Mtx_SetCurrent.c:
     complete
     .text       start:0x01ffd224 end:0x01ffd23c
 
@@ -159,11 +159,11 @@ src/ov000/func_ov000_01ffed38.c:
     complete
     .text       start:0x01ffed38 end:0x01ffedb4
 
-src/ov000/func_ov000_01ffeff4.c:
+src/ov000/Curve_EvaluateChannel.c:
     complete
     .text       start:0x01ffeff4 end:0x01fff070
 
-src/ov000/func_ov000_01ffee74.c:
+src/ov000/Curve_ApplyRandomVariation.c:
     complete
     .text       start:0x01ffee74 end:0x01ffef44
 
@@ -211,19 +211,19 @@ src/ov000/func_ov000_01fff668.c:
     complete
     .text       start:0x01fff668 end:0x01fff9fc
 
-src/ov000/func_ov000_01fff130.c:
+src/ov000/Curve_EvaluateVector.c:
     complete
     .text       start:0x01fff130 end:0x01fff638
 
-src/ov000/func_ov000_01ffd364.c:
+src/ov000/Mtx_RotateX.c:
     complete
     .text       start:0x01ffd364 end:0x01ffd3bc
 
-src/ov000/func_ov000_01ffd3bc.c:
+src/ov000/Mtx_RotateY.c:
     complete
     .text       start:0x01ffd3bc end:0x01ffd414
 
-src/ov000/func_ov000_01ffd414.c:
+src/ov000/Mtx_RotateZ.c:
     complete
     .text       start:0x01ffd414 end:0x01ffd46c
 
@@ -243,7 +243,7 @@ src/ov000/func_ov000_01ffc76c.c:
     complete
     .text       start:0x01ffc76c end:0x01ffcab4
 
-src/ov000/func_ov000_01fff070.c:
+src/ov000/Curve_EvaluateTrack.c:
     complete
     .text       start:0x01fff070 end:0x01fff110
 
@@ -323,6 +323,6 @@ src/ov000/func_ov000_01ffb8bc.c:
     complete
     .text       start:0x01ffb8bc end:0x01ffbbf8
 
-src/ov000/func_ov000_01ffd29c.c:
+src/ov000/Mtx_TransformPoint.c:
     complete
     .text       start:0x01ffd29c end:0x01ffd364

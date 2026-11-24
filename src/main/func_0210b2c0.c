@@ -78,10 +78,10 @@ extern const u8 data_0211b82c[];
 extern Z *func_020b1084(void *a, void *b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
 extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
-extern void func_020afb64(void *e, s32 v);
-extern void func_020ca704(void *p);
-extern void func_020b0b90(void *e, u32 v);
-extern void func_020ca730(void *p, void *r, s32 n);
+extern void UiElement_SetVisibleWithChildren(void *e, s32 v);
+extern void HitRects_Init(void *p);
+extern void UiImage_SetTextureRectIndex(void *e, u32 v);
+extern void HitRects_Add(void *p, void *r, s32 n);
 extern void func_0210b1d8(void *o, u32 v);
 extern void func_020b2574(void *o, void *p);
 extern void UiObj_ShowTree(void *o);
@@ -126,11 +126,11 @@ u32 func_0210b2c0(O *o, Msg *m)
         n = 8 - (n16 & 0xff);
         goto c1;
 b1:
-        func_020afb64(UiElement_FindById(o->f24, *(const u16 *)(data_0211b828 + i * 6)), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(o->f24, *(const u16 *)(data_0211b828 + i * 6)), 0);
         i++;
 c1:
         if (i < n) goto b1;
-        func_020ca704(o->f84);
+        HitRects_Init(o->f84);
         i = 0;
         goto c2;
 b2:
@@ -144,7 +144,7 @@ b2:
             cb[i] = v;
             { u32 k = 0x34; id = (u8)(k + (v - 1) * 2); }
             e = UiElement_FindById(o->f24, tid);
-            func_020b0b90(e, id);
+            UiImage_SetTextureRectIndex(e, id);
             {
                 Z *zz = (Z *)e;
                 rc.x0 = o->h1c + zz->hc;
@@ -152,8 +152,8 @@ b2:
                 rc.x1 = rc.x0 + zz->h10;
                 rc.y1 = rc.y0 + zz->h12;
             }
-            func_020ca730(o->f84, &rc, 4);
-            func_020b0b90(UiElement_FindById(o->f24, *(const u16 *)(data_0211b82c + off)), (u8)(id + 1));
+            HitRects_Add(o->f84, &rc, 4);
+            UiImage_SetTextureRectIndex(UiElement_FindById(o->f24, *(const u16 *)(data_0211b82c + off)), (u8)(id + 1));
             i++;
         }
 c2:

@@ -5,9 +5,9 @@ typedef struct {
     u8 bits[0x40];
 } P;
 typedef struct { u32 a; P *p; } G;
-extern G data_ov008_02139b40;
+extern G gShop;
 extern u32 func_020f2058(u32 i);
-extern u16 *func_020cb648(u32 i);
+extern u16 *ItemRecipe_GetData(u32 i);
 
 static inline void setb(u8 *b, u32 id)
 {
@@ -23,10 +23,10 @@ void func_ov008_02136df0(void)
     goto cond;
 body:
     if (func_020f2058(i) == 0) {
-        r = func_020cb648(i);
-        if (r[0] != 0) setb(data_ov008_02139b40.p->bits, r[0]);
-        if (r[1] != 0) setb(data_ov008_02139b40.p->bits, r[1]);
-        if (r[2] != 0) setb(data_ov008_02139b40.p->bits, r[2]);
+        r = ItemRecipe_GetData(i);
+        if (r[0] != 0) setb(gShop.p->bits, r[0]);
+        if (r[1] != 0) setb(gShop.p->bits, r[1]);
+        if (r[2] != 0) setb(gShop.p->bits, r[2]);
     }
     i++;
 cond:

@@ -40,10 +40,10 @@ extern void func_02049724(u32, DD *);
 extern u32 List_Remove(u32, u32);
 extern void Mem_Free(u32);
 extern void func_02082388(u8 *, DD *, s32, s32, s32);
-extern void func_0203a94c(u32, const void *, ...);
+extern void ScriptVm_PushArguments(u32, const void *, ...);
 extern void func_0203a9c4(u32, u32, u32);
-extern void func_020642b0(u8 *, u32, u32);
-extern s32 func_020643e8(u8 *);
+extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
+extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void func_020e70fc(void);
 extern void func_020e70ac(void);
 extern void *data_0211e610;
@@ -229,7 +229,7 @@ lad0:
     if (f34 != 0) func_02070174(SYS);
     if (B != 0 && cnt != 0) {
         func_02082388(Battle_GetContext(), d, f30, f30, 0);
-        func_0203a94c(G(0x910), &data_0211e624);
+        ScriptVm_PushArguments(G(0x910), &data_0211e624);
         func_0203a9c4(G(0x910), 3, 1);
         if (f30 != 0) {
             func_02082154(Battle_GetContext(), 0, d);
@@ -249,14 +249,14 @@ lad0:
         i = 0;
         goto c5;
 b5:
-        func_020642b0(SYS2, w[i].h, 0);
+        UnitActor_QueueStateAnimationByUnit(SYS2, w[i].h, 0);
         i++;
 c5:
         if (i < cnt) goto b5;
 w5:
         d->fc(1);
         if (Battle_GetContext() == 0) fl = 1;
-        else fl = func_020643e8(SYS2);
+        else fl = UnitActor_AreAllQueuesEmpty(SYS2);
         if (fl == 0) goto w5;
         func_020e70fc();
         func_020e70ac();

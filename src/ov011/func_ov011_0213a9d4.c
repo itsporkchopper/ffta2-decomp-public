@@ -45,7 +45,7 @@ typedef struct {
 
 extern void *UiElement_FindById(void *, u32);
 extern s32 func_020afaa0(void *);
-extern void func_020ca730(void *, void *, u32);
+extern void HitRects_Add(void *, void *, u32);
 extern void func_020b020c(void *, u32, u32);
 
 #pragma opt_strength_reduction off
@@ -107,7 +107,7 @@ body2:
             v[2] = -16;
             v[3] = -16;
         }
-        func_020ca730(st->f40, v, 4);
+        HitRects_Add(st->f40, v, 4);
     }
     if (sel == i) {
         *(volatile u32 *)&st->p[i]->w8 |= 0x400000;

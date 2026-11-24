@@ -4,7 +4,7 @@ extern u8 *Battle_GetContext(void);
 extern const char data_0211dcf4[];
 typedef struct { u8 pad[8]; u16 h8; } Inf;
 typedef struct { u8 pad[0xda]; u16 hda; } O;
-extern void *func_0205ea6c(void *, s32);
+extern void *Unit_GetNthWeapon(void *, s32);
 extern Inf *ItemData_GetRecord(void *);
 extern O *UnitActor_FindByUnit(void *, s32);
 extern void func_0205e7b4(void *, O *, u32, u32, u32, u32, u32, u32, u32);
@@ -16,7 +16,7 @@ s32 func_020d89c8(void *s)
     Inf *r6;
     O *r5;
     func_01ff9218(s, data_0211dcf4, &a, &b, &c, &d);
-    r4 = func_0205ea6c((void *)a, 0);
+    r4 = Unit_GetNthWeapon((void *)a, 0);
     if (r4 != 0) {
         r6 = ItemData_GetRecord(r4);
         r5 = UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a);

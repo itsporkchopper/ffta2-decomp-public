@@ -31,7 +31,7 @@ extern s8 data_0211beec[];
 extern s8 data_0211bf3d[];
 extern void MI_CpuCopy8(void *, void *, u32);
 extern void func_020304b8(u32);
-extern void func_020304c8(void);
+extern void Mem_ResetAllocMode(void);
 extern void func_02026ea0(u32);
 extern s32 func_02027b58(u8 *, s32);
 
@@ -87,10 +87,10 @@ u32 func_02024750(u32 h, s32 idx, u8 c, void *src, u32 len, u32 x)
     func_02026ea0(x);
     if (func_02027b58(n->w8, b) == 0) {
         func_02026ea0(0);
-        func_020304c8();
+        Mem_ResetAllocMode();
         return 0;
     }
     func_02026ea0(0);
-    func_020304c8();
+    Mem_ResetAllocMode();
     return 1;
 }

@@ -5,7 +5,7 @@ extern s32 func_02059280(void);
 extern s32 func_ov007_02135874(s32 a);
 extern s32 func_02065f28(s32 a);
 extern s32 func_0206e510(s32 a, s32 b);
-extern void func_0206e6ac(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void UnitActor_QueueAnimationByUnit(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void func_02059618(u8 *a, s32 b);
 extern void func_0205d21c(u8 *a, u8 *b, s32 c);
 
@@ -22,7 +22,7 @@ void func_0206e544(s32 a, s32 b, s32 c, s32 d)
     }
     if (cur != want) {
         u8 f = (c != 0) ? 4 : 0;
-        func_0206e6ac(a, want, 0, f, d);
+        UnitActor_QueueAnimationByUnit(a, want, 0, f, d);
         return;
     }
     func_02059618(h, c != 0);

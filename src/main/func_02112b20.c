@@ -20,13 +20,13 @@ typedef struct {
 extern void Msg_CopyRecord(u32, void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02054da8(St *, void *);
-extern void func_0205370c(void);
+extern void Obj_RequestOpenById(void);
 extern s32 Obj_GetStateById(s32);
 extern void Pad_ClearPressed(void);
 extern s32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern void func_0201e80c(u8 *, s32 *, s32);
+extern void Obj_CloseAndDestroy(u8 *, s32 *, s32);
 
 typedef struct {
     u8 pr[2];
@@ -59,7 +59,7 @@ void func_02112b20(u8 *o, s32 id, s16 v)
     w.st.f18 = 0;
     w.st.f8 = 1;
     w.h = func_02054da8(&w.st, w.buf);
-    func_0205370c();
+    Obj_RequestOpenById();
     for (;;) {
         if (Obj_GetStateById(w.h) == 2) break;
         (*(void (**)(s32))(o + 0xc))(1);
@@ -67,11 +67,11 @@ void func_02112b20(u8 *o, s32 id, s16 v)
     Pad_ClearPressed();
     for (;;) {
         r = Pad_GetPressed();
-        if ((func_020ca450() & 2) != 0) {
+        if ((Touch_GetFlags() & 2) != 0) {
             if (Touch_GetPos(&w.pr[1], &w.pr[0]) != 0) r = 1;
         }
         if ((r & 3) != 0) break;
         (*(void (**)(s32))(o + 0xc))(1);
     }
-    func_0201e80c(o, &w.h, 0);
+    Obj_CloseAndDestroy(o, &w.h, 0);
 }

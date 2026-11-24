@@ -11,7 +11,7 @@ typedef struct {
     u32 f44;
 } H;
 
-extern G data_ov008_02139b40;
+extern G gShop;
 extern H data_ov008_02139b60;
 extern u8 data_ov008_02139c48[];
 extern u8 data_ov008_02139c24[];
@@ -27,14 +27,14 @@ extern void func_02101ea8(void *p, u32 a);
 extern void func_02102954(void *p, u32 a);
 extern void Mem_FreeAny(u32 a);
 extern void func_ov008_0213770c(void);
-extern void func_0205361c(void *p);
+extern void Obj_DestroyById(void *p);
 
 #pragma opt_strength_reduction off
 void func_ov008_02138cc0(void)
 {
     s32 i;
-    data_ov008_02139b40.f8 = 1;
-    data_ov008_02139b40.fc = 0;
+    gShop.f8 = 1;
+    gShop.fc = 0;
     func_02101f00(data_ov008_02139c48, 1);
     func_0210221c(data_ov008_02139c24, 0, 1);
     func_021025a8(data_ov008_02139bfc, 0, 1);
@@ -45,7 +45,7 @@ void func_ov008_02138cc0(void)
     i = 0;
     goto c;
 b:
-    func_0205361c(&data_ov008_02139b78[i]);
+    Obj_DestroyById(&data_ov008_02139b78[i]);
     i++;
 c:
     if (i < 7) goto b;

@@ -3,7 +3,7 @@ typedef struct { u8 pad[8]; u32 f8; u8 pad2; u8 fd; u8 pad3[2]; u32 f10; u8 pad4
 typedef struct { u8 pad[8]; O *o; } R;
 extern R *func_02099128(u32 a, void *b, s32 c, u32 *d);
 extern u32 func_02094160(u32 a);
-extern u8 func_0206deac(u32 a);
+extern u8 Unit_GetDirection(u32 a);
 extern void func_0209ac94(void);
 R *func_0209ac04(u32 *a, u8 *b)
 {
@@ -17,10 +17,10 @@ R *func_0209ac04(u32 *a, u8 *b)
     o->f4d = b[4];
     o->f4f = 0;
     if (o->f4c == 0x1f) {
-        o->f4c = func_0206deac(v);
+        o->f4c = Unit_GetDirection(v);
     } else if (o->f4c == 0x20) {
         o->f4f = 1;
-        o->f4c = func_0206deac(v);
+        o->f4c = Unit_GetDirection(v);
     }
     return r;
 }

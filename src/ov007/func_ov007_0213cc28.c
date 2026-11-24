@@ -67,15 +67,15 @@ extern void func_ov007_0213b2e4(void *a, void *b);
 extern void func_ov007_0213b340(void *a);
 extern void func_ov007_0213bda0(void *a, u32 b);
 extern void func_ov007_0213bdf4(void *a, u32 b);
-extern void func_ov007_0213dedc(void *a);
+extern void MenuWidget_Dismiss(void *a);
 extern void *func_ov007_02139504(u32 a, u32 b);
 extern void *func_ov007_0213bb5c(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f, u32 g, u32 h, u32 i);
 extern void *func_ov007_0213c09c(u32 a, u32 b);
 extern void *func_ov007_0213c2f0(void);
-extern u32 func_ov007_0213dc8c(void *a);
+extern u32 MenuWidget_IsReady(void *a);
 extern void func_ov007_0213c4f0(void *o, u32 k);
 extern void func_ov007_0213c610(void *o);
-extern void func_ov007_0213dda4(void *a);
+extern void MenuWidget_CloseTree(void *a);
 extern void *func_ov007_02136288(void *a);
 extern void UiObj_HideTree(void *o);
 extern void func_ov007_0213c774(void *o);
@@ -150,12 +150,12 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
         h = 0;
         o->f85 = h;
         if (o->fe8 != 0) {
-            func_ov007_0213dedc(o->fe8);
+            MenuWidget_Dismiss(o->fe8);
         }
         o->fe8 = func_ov007_02139504(o->f84, o->f86);
         if (!o->fc_4) {
             if (o->fec != 0) {
-                func_ov007_0213dedc(o->fec);
+                MenuWidget_Dismiss(o->fec);
             }
             func_ov007_0213cbf0(o, &d, &e);
             if (o->fd0 != 9) {
@@ -164,13 +164,13 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
             o->fec = func_ov007_0213bb5c(o->f84, r4, o->f86, d, e, *((u8 *)o + 0x91), (u32)o + 0x92, h, (u32)o->f100);
             if (o->f89 > 1) {
                 if (o->ff0 != 0) {
-                    func_ov007_0213dedc(o->ff0);
+                    MenuWidget_Dismiss(o->ff0);
                 }
                 o->ff0 = func_ov007_0213c09c(o->f89, o->f88);
             }
             if (o->fc_3) {
                 if (o->ff4 != 0) {
-                    func_ov007_0213dedc(o->ff4);
+                    MenuWidget_Dismiss(o->ff4);
                 }
                 o->ff4 = func_ov007_0213c2f0();
             }
@@ -184,10 +184,10 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
         if (!o->fc_1) {
             if (!o->f80_0) {
                 u32 v = 1;
-                if (o->fe8 != 0 && func_ov007_0213dc8c(o->fe8) == 0) v = 0;
-                if (o->fec != 0 && func_ov007_0213dc8c(o->fec) == 0) v = 0;
-                if (o->ff0 != 0 && func_ov007_0213dc8c(o->ff0) == 0) v = 0;
-                if (o->ff4 != 0 && func_ov007_0213dc8c(o->ff4) == 0) v = 0;
+                if (o->fe8 != 0 && MenuWidget_IsReady(o->fe8) == 0) v = 0;
+                if (o->fec != 0 && MenuWidget_IsReady(o->fec) == 0) v = 0;
+                if (o->ff0 != 0 && MenuWidget_IsReady(o->ff0) == 0) v = 0;
+                if (o->ff4 != 0 && MenuWidget_IsReady(o->ff4) == 0) v = 0;
                 o->f80_0 = v;
             }
             if (o->fd4 != 0) {
@@ -198,10 +198,10 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
             } else if (o->ff8 != 0) {
                 func_ov007_0213c610(o);
             } else if (o->f80_1) {
-                if (o->fe8 != 0) func_ov007_0213dda4(o->fe8);
-                if (o->fec != 0) func_ov007_0213dda4(o->fec);
-                if (o->ff0 != 0) func_ov007_0213dda4(o->ff0);
-                if (o->ff4 != 0) func_ov007_0213dda4(o->ff4);
+                if (o->fe8 != 0) MenuWidget_CloseTree(o->fe8);
+                if (o->fec != 0) MenuWidget_CloseTree(o->fec);
+                if (o->ff0 != 0) MenuWidget_CloseTree(o->ff0);
+                if (o->ff4 != 0) MenuWidget_CloseTree(o->ff4);
                 o->f80_1 = 0;
                 o->fc_0 = 1;
             } else if (o->fc_0) {

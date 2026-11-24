@@ -7,13 +7,13 @@ typedef struct {
     F4 s;
     float f40, f44, f48;
 } O;
-extern void func_0208fac0(s16 *x, s16 *y);
+extern void Map_GetViewPosition(s16 *x, s16 *y);
 extern s32 abs(s32 x);
 void func_02043518(O *o, s32 a, s32 b, s32 c) {
     s16 x, y;
     s32 sy, sx;
     s32 d1, d2, m;
-    func_0208fac0(&x, &y);
+    Map_GetViewPosition(&x, &y);
     sx = x;
     o->p0.a = (float)sx;
     sy = y;

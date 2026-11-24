@@ -4,7 +4,7 @@ typedef struct { u32 f0; u8 *f4; u32 f8; E *fc; u32 f10, f14; u8 *f18; s32 f1c; 
 extern void *func_020a193c(u32 a, s32 b);
 extern void Heap_FreeById(u32 a, s32 *p);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_021144c8(u32 a, void *p);
+extern void ResourceHeap_Free(u32 a, void *p);
 extern void Mem_FreeThunk(u8 *p);
 void func_02102954(O *o, s32 a)
 {
@@ -24,12 +24,12 @@ void func_02102954(O *o, s32 a)
         goto cond;
     body:
         if (o->fc[i].p != 0) {
-            func_021144c8(4, o->fc[i].p);
+            ResourceHeap_Free(4, o->fc[i].p);
         }
         i++;
     cond:
         if (i < o->f8) goto body;
-        func_021144c8(4, o->fc);
+        ResourceHeap_Free(4, o->fc);
         o->fc = 0;
     }
     if (o->f18 != 0) {

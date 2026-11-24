@@ -18,7 +18,7 @@ extern s32 Obj_GetStateById(s32);
 extern u16 func_02053a58(s32);
 extern void Obj_RequestCloseById(s32);
 extern void func_020a2ae8(s32);
-extern void func_0205361c(void *);
+extern void Obj_DestroyById(void *);
 extern void func_020a0670(s32);
 
 s32 func_ov011_0213f68c(Self *self) {
@@ -38,7 +38,7 @@ s32 func_ov011_0213f68c(Self *self) {
         func_020a2ae8(0xb);
         break;
     case 5:
-        func_0205361c(&self->wd0);
+        Obj_DestroyById(&self->wd0);
         break;
     case 6:
         if (self->b60a == 0x35) {

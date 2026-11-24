@@ -4,11 +4,11 @@ extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
 typedef struct { u8 pad[0x208]; u32 f208; } S;
 extern const char data_0211dc7c[];
-extern u32 func_02064d9c(void *);
+extern u32 UnitActor_GetDirection(void *);
 s32 func_020d81a4(S *s)
 {
     s32 a;
     func_01ff9218(s, data_0211dc7c, &a);
-    s->f208 = func_02064d9c(UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a));
+    s->f208 = UnitActor_GetDirection(UnitActor_FindByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a));
     return 2;
 }

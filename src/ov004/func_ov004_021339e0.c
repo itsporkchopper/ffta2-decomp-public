@@ -5,7 +5,7 @@ typedef struct { A24 a1, a2; A28 a3, a4; u8 pad[0x18]; s32 fb0; } G;
 extern G *gAuction;
 extern G *Mem_AllocFromHeap(u32, s32, u32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_02101bc0(void *, s32, s32);
+extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 void func_ov004_021339e0(s32 arg)
 {
     A24 *p;
@@ -32,8 +32,8 @@ void func_ov004_021339e0(s32 arg)
     q->f20 = 5;
     gAuction->a4.f24 = 1;
     gAuction->a4.f20 = arg;
-    func_02101bc0(&gAuction->a1, 0x50, 2);
-    func_02101bc0(&gAuction->a2, 0x4f, 2);
-    func_02101bc0(&gAuction->a3, 0x53, 2);
-    func_02101bc0(&gAuction->a4, 0x53, 2);
+    MenuGraphics_BeginResourceLoad(&gAuction->a1, 0x50, 2);
+    MenuGraphics_BeginResourceLoad(&gAuction->a2, 0x4f, 2);
+    MenuGraphics_BeginResourceLoad(&gAuction->a3, 0x53, 2);
+    MenuGraphics_BeginResourceLoad(&gAuction->a4, 0x53, 2);
 }

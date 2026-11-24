@@ -47,7 +47,7 @@ extern void func_020847bc(void);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void);
 extern void *func_020e51f0(void *, void *);
-extern void func_020ca704(void *);
+extern void HitRects_Init(void *);
 extern void *func_ov012_02134338(u32, void *);
 extern void *func_ov012_0213453c(u32, void *);
 extern void *func_ov012_02134cc0(u32, u32, u32, s32, s32, void *, void *);
@@ -110,7 +110,7 @@ s32 func_ov012_02136e48(O *o, u32 *m)
     case 3:
         o->f84 = 1;
         r4 = func_020e51f0(o->f200, data_ov012_021375b4);
-        func_020ca704(o->f98);
+        HitRects_Init(o->f98);
         o->arr[0] = func_ov012_02134338(o->f85, r4);
         o->arr[1] = func_ov012_0213453c(o->f85, r4);
         o->arr[2] = func_ov012_02134cc0(o->f85, o->f86, o->f87, -1, -1, r4, o);

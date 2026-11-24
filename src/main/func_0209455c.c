@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 extern u32 Unit_GetProperty(u32, u32);
-extern u32 func_0206deac();
+extern u32 Unit_GetDirection();
 extern void func_0206e078();
 static inline BOOL z6(u32 a) { return Unit_GetProperty(a, 6) == 0; }
 u32 func_0209455c(u32 a, s32 b, s32 c)
@@ -16,7 +16,7 @@ u32 func_0209455c(u32 a, s32 b, s32 c)
     s16 dy;
     s32 t;
     if (z6(a)) return 0;
-    r = func_0206deac(a);
+    r = Unit_GetDirection(a);
     func_0206e078(a, &x, &m, &y);
     tx = b * 32 + 16;
     ty = c * 32 + 16;

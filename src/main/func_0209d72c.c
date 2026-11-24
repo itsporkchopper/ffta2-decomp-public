@@ -1,9 +1,9 @@
 #include "types.h"
 extern s32 func_0208891c(void);
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 s32 func_0209d72c(void *o, void *p)
 {
     if (func_0208891c() == 0) return 0x10;
-    if (func_0201f568() == 8) return 0x20;
+    if (Scene_GetSubmode() == 8) return 0x20;
     return 0x1f;
 }

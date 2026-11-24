@@ -6,7 +6,7 @@ extern u8 *func_02042724(u32 n);
 extern void func_02090140(u8 *a, u8 *b);
 extern void *func_0205c64c(void *arr, s32 n, s32 x, s32 y, void *o);
 extern s32 func_0205cc84(void *o, s32 x, s32 y);
-extern void *func_0205d774(u32 x, u32 y);
+extern void *Unit_FindAtTile(u32 x, u32 y);
 extern void MATH_QSort(void *base, s32 n, s32 sz, void *cmp, s32 e);
 extern s32 func_0205c594(void *a, void *b);
 extern s32 func_02042658(s32 n);
@@ -50,7 +50,7 @@ bx:
     if (func_0205c64c(tmp, cnt, x, y, o) != 0) goto nx;
     if (func_0205cc84(o, (s8)x, yy) == 0) goto nx;
     {
-        void *p = func_0205d774(x, y);
+        void *p = Unit_FindAtTile(x, y);
         if (p != 0 && p != o) goto nx;
     }
     P[n][0] = x - ax;

@@ -1,16 +1,16 @@
 #include "types.h"
 extern void func_ov003_02134248(void *w);
 extern void WorldMap_Exit(void *w, s32 n);
-extern void func_02041e10(void);
+extern void Overlay_UnloadCurrent(void);
 extern void func_020f65b8(void);
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 extern void func_020caa5c(void *w, s32 n);
 void func_020caa84(void *w, s32 n)
 {
     s32 r;
     func_ov003_02134248(w);
     WorldMap_Exit(w, n);
-    func_02041e10();
+    Overlay_UnloadCurrent();
     switch (n) {
     case 3:
     case 8:
@@ -18,7 +18,7 @@ void func_020caa84(void *w, s32 n)
         func_020f65b8();
         break;
     case 2:
-        r = func_0201f568();
+        r = Scene_GetSubmode();
         if (r == 2 || r == 5) break;
         func_020f65b8();
         break;

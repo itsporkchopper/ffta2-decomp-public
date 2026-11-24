@@ -19,7 +19,7 @@ typedef struct {
     u32 f6 : 1;
 } S;
 
-extern S data_0212903c[];
+extern S gSndPlayers[];
 
 extern S *func_020421f4(u32, u32);
 
@@ -29,7 +29,7 @@ S *func_020424ec(u32 a)
     s32 i = 0;
     goto cond;
 body:
-    if (data_0212903c[i + 2].f4 == 0) {
+    if (gSndPlayers[i + 2].f4 == 0) {
         goto out;
     }
     i++;

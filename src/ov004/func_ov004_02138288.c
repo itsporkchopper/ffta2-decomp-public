@@ -20,7 +20,7 @@ extern void func_020b27c4(u8 *, int);
 extern void UiObj_ShowTree(u8 *);
 extern int Stub_ReturnZero(u8 *, int);
 extern u8 *UiElement_FindById(u8 *, int);
-extern void func_020afb64(u8 *, int);
+extern void UiElement_SetVisibleWithChildren(u8 *, int);
 extern int func_020cad30(int);
 extern F *func_020afe8c(u8 *, int);
 extern int func_020afe10(u8 *);
@@ -43,7 +43,7 @@ int func_ov004_02138288(u8 *obj, int *arg)
             r = func_020b1084(obj + 0x24, v, 1, obj);
         }
         UiObj_SetRect(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
-        func_020afb64(UiElement_FindById(obj + 0x24, 0x14), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(obj + 0x24, 0x14), 0);
         func_020b27c4(obj, 0x64);
         UiObj_ShowTree(obj);
         break;

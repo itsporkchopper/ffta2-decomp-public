@@ -52,7 +52,7 @@ typedef struct T {
 
 extern T data_ov012_0213752c;
 
-extern u8 *func_02083348(void);
+extern u8 *SaveData_GetMetadata(void);
 extern void func_020b18dc(void *, u32);
 extern P *func_020b1084(void *, u32, u32, void *);
 extern void UiObj_SetRect(O *, s32, s32, u32, u32);
@@ -60,8 +60,8 @@ extern u8 *UiElement_FindById(void *, u32);
 extern void func_020b37c4(u8 *, u32, u32, u32);
 extern void func_020b3790(u8 *, void *);
 extern void func_020b4ad4(u8 *, u32, u32, u32);
-extern void func_0204abc8(void *, void *);
-extern void func_ov012_02135b14(O *, void *);
+extern void Text_Copy(void *, void *);
+extern void NameEntry_WriteCharacter(O *, void *);
 extern void func_020b2574(O *, T *);
 extern void UiObj_ShowTree(O *);
 extern void UiObj_HideTree(O *);
@@ -95,11 +95,11 @@ s32 func_ov012_02135f6c(O *o, M *m)
         switch (o->b84) {
         case 0:
             o->b86 = 9;
-            src = func_02083348() + 0x2c;
+            src = SaveData_GetMetadata() + 0x2c;
             break;
         case 1:
             o->b86 = 9;
-            src = func_02083348() + 0x18;
+            src = SaveData_GetMetadata() + 0x18;
             break;
         }
         if (o != 0) func_020b18dc(o->sub, 2);
@@ -115,7 +115,7 @@ s32 func_ov012_02135f6c(O *o, M *m)
         o->bb1 = 0;
         goto c1;
 b1:
-        func_0204abc8(&o->h90[i], &o->bb0);
+        Text_Copy(&o->h90[i], &o->bb0);
         i++;
 c1:
         if (i < o->b86) goto b1;
@@ -126,7 +126,7 @@ c1:
 b2:
         if (*src == 0) goto d2;
         buf.c = *src;
-        func_ov012_02135b14(o, &buf);
+        NameEntry_WriteCharacter(o, &buf);
         i++;
         src++;
 c2:

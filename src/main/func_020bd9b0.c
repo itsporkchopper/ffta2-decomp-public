@@ -11,7 +11,7 @@ extern s32 SaveData_GetFlag(s32 a);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
 extern u32 Unit_GetProperty(u32 a, s32 b);
 extern s32 func_020b6f4c(u32 a, void *w);
-extern void func_020bd444(void *self, s32 i);
+extern void BattleMenu_DisableEntry(void *self, s32 i);
 extern s32 func_020b5110(u32 a);
 extern s32 func_020bc1e8(u32 a);
 extern s32 func_020bc250(u32 a);
@@ -80,7 +80,7 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
         *(u32 *)(b + n * 4 + 4) = Msg_GetString((u16)(v + 0x7d0), 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 6;
         w.b0 = v;
-        if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
+        if (func_020b6f4c(self->f7c, &w) == 0) BattleMenu_DisableEntry(self, n);
         n++;
     }
     v = Unit_GetProperty(self->f7c, 0xb) & 0xff;
@@ -88,22 +88,22 @@ s32 func_020bd9b0(S *self, A *a, u8 *b)
         *(u32 *)(b + n * 4 + 4) = Msg_GetString((u16)(v + 0x7d0), 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 7;
         w.b0 = v;
-        if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
-        if (func_020b5110(self->f7c) != 0) func_020bd444(self, n);
+        if (func_020b6f4c(self->f7c, &w) == 0) BattleMenu_DisableEntry(self, n);
+        if (func_020b5110(self->f7c) != 0) BattleMenu_DisableEntry(self, n);
         n++;
     }
     if (func_020bc1e8(self->f7c) != 0) {
         *(u32 *)(b + n * 4 + 4) = Msg_GetString(0x826, 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 8;
         w.b0 = 0x56;
-        if (func_020b6f4c(self->f7c, &w) == 0) func_020bd444(self, n);
+        if (func_020b6f4c(self->f7c, &w) == 0) BattleMenu_DisableEntry(self, n);
         n++;
     }
     if (nz(func_020bc250(self->f7c))) {
         *(u32 *)(b + n * 4 + 4) = Msg_GetString(0x828, 0, 0);
         *(u16 *)(b + n * 2 + 0x408) = 9;
-        if (func_020bc2f8(self->f7c) == 0) func_020bd444(self, n);
-        if (Unit_TestFlagSafe(self->f7c, 0x21) != 0) func_020bd444(self, n);
+        if (func_020bc2f8(self->f7c) == 0) BattleMenu_DisableEntry(self, n);
+        if (Unit_TestFlagSafe(self->f7c, 0x21) != 0) BattleMenu_DisableEntry(self, n);
         n++;
     }
     a->f34 = Msg_GetString(0x2336, 0, 0);

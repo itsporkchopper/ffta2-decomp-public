@@ -9,8 +9,8 @@ extern const u8 data_021318ac[4];
 
 extern u32 *UiElement_FindById(void *, u32);
 extern void func_020b020c(void *, u32, u32);
-extern void func_020afb64(void *, u32);
-extern void func_020b0b90(void *, u32);
+extern void UiElement_SetVisibleWithChildren(void *, u32);
+extern void UiImage_SetTextureRectIndex(void *, u32);
 extern u8 *func_020cb770(u32);
 extern void func_020afc78(void *, u32, u32);
 extern void func_020afc1c(void *, u32);
@@ -40,12 +40,12 @@ u32 func_ov005_02133614(Obj *o, void *h, u32 unused, s32 idx)
         if (sb != 0) { v = *(s16 *)(sb + 0x9e) * (*(s16 *)(sb + 0xa6) + *(s16 *)(sb + 0xa4)) + (*(s16 *)(sb + 0xa8) + *(s16 *)(sb + 0xa2)); } else { v = 0; }
         if (v != idx) eq = 0; else eq = 1;
     }
-    func_020afb64(UiElement_FindById(h, 0), (u8)eq);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(h, 0), (u8)eq);
     w = UiElement_FindById(h, 5);
     if (idx >= 4) {
         w[2] &= ~0x400000;
     } else {
-        func_020b0b90(w, (u8)(idx + 8));
+        UiImage_SetTextureRectIndex(w, (u8)(idx + 8));
         w[2] |= 0x400000;
     }
     if (idx >= 0 && idx <= 3) {
@@ -71,10 +71,10 @@ u32 func_ov005_02133614(Obj *o, void *h, u32 unused, s32 idx)
         func_020b18c4(h, 0x10);
         UiElement_FindById(h, 4)[2] &= ~0x8000000;
         q = UiElement_FindById(h, 6);
-        func_020afb64(q, 0);
+        UiElement_SetVisibleWithChildren(q, 0);
         func_020afc1c(q, 0);
         q = UiElement_FindById(h, 0xb);
-        func_020afb64(q, 0);
+        UiElement_SetVisibleWithChildren(q, 0);
         func_020afc1c(q, 0);
     }
     return 1;

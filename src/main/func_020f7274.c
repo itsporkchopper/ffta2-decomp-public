@@ -44,9 +44,9 @@ extern void *func_ov007_0213dc44(u32);
 extern void *func_020f7054(u32, void *, void *);
 extern s32 func_ov007_0213e5c0(void *, u32);
 extern void func_020f677c(void *);
-extern void func_ov007_0213dedc(void *);
+extern void MenuWidget_Dismiss(void *);
 extern void *func_ov007_0213d7bc(u32, void *, u32);
-extern void func_ov007_0213dda4(void *);
+extern void MenuWidget_CloseTree(void *);
 extern s32 func_020f71e4(O *);
 extern void *func_ov007_0213d91c(u32, u32, void *, u32);
 extern s32 func_ov007_0213df34(u32, void *, s32);
@@ -110,14 +110,14 @@ s32 func_020f7274(O *o, u32 st)
         func_020f677c(o->fc8);
         break;
     case 8:
-        if (o->fd0 != 0) func_ov007_0213dedc(o->fd0);
+        if (o->fd0 != 0) MenuWidget_Dismiss(o->fd0);
         o->fd0 = func_ov007_0213d7bc(data_02131b7c[0].p->b1, (u8 *)data_02131b7c[0].p + 0xc, *(u32 *)((u8 *)data_02131b7c[0].p + 0x454));
         break;
     case 10:
-        func_ov007_0213dda4(o->fd0);
+        MenuWidget_CloseTree(o->fd0);
         break;
     case 11:
-        if (o->fd4 != 0) func_ov007_0213dedc(o->fd4);
+        if (o->fd4 != 0) MenuWidget_Dismiss(o->fd4);
         MI_CpuFill8(&sc, 0, 4);
         o->f84_3 = func_020f71e4(o);
         p = data_02131b7c[0].p;
@@ -125,7 +125,7 @@ s32 func_020f7274(O *o, u32 st)
         o->fd4 = func_ov007_0213d91c(p->b2, p->h4, &sc, p->f45c);
         break;
     case 13:
-        func_ov007_0213dda4(o->fd4);
+        MenuWidget_CloseTree(o->fd4);
         break;
     case 14: {
         s32 r4;

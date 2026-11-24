@@ -32,8 +32,8 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 SaveData_GetFlag(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, void *c);
 extern u32 func_02055ab0(void *b, void *a);
-extern void func_0205668c(u32 a, u32 b);
-extern void func_0205370c(u32 a);
+extern void Obj_DisableChoiceById(u32 a, u32 b);
+extern void Obj_RequestOpenById(u32 a);
 
 void func_ov008_0213306c(u32 *out, u32 arg)
 {
@@ -69,10 +69,10 @@ void func_ov008_0213306c(u32 *out, u32 arg)
     }
     *out = func_02055ab0(&b, &a);
     if (SaveData_GetFlag(0x4c) == 1 && SaveData_GetFlag(0x30) == 0) {
-        func_0205668c(*out, 0);
-        func_0205668c(*out, 1);
-        func_0205668c(*out, 2);
-        func_0205668c(*out, 4);
+        Obj_DisableChoiceById(*out, 0);
+        Obj_DisableChoiceById(*out, 1);
+        Obj_DisableChoiceById(*out, 2);
+        Obj_DisableChoiceById(*out, 4);
     }
-    func_0205370c(*out);
+    Obj_RequestOpenById(*out);
 }

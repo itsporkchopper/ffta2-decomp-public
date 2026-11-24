@@ -34,9 +34,9 @@ typedef struct S {
 
 typedef struct B4 { u8 t; u8 p; u16 v; } B4;
 
-extern S *data_ov007_02142960;
+extern S *gClanPubWindow;
 
-extern BOOL func_ov007_0213dc8c(u32 a);
+extern BOOL MenuWidget_IsReady(u32 a);
 extern void func_020894f8(u32 a);
 extern BOOL func_0208a3c8(void);
 extern void func_ov007_0213450c(S *a);
@@ -55,7 +55,7 @@ extern u32 func_ov007_02133f74(S *a, s32 i);
 extern BOOL func_020e5540(u32 a);
 extern void func_020e5560(u32 a);
 extern void func_ov007_02134a88(S *a);
-extern u32 func_ov007_0213deb0(u32 a);
+extern u32 MenuWidget_DestroyIfClosed(u32 a);
 extern BOOL func_020cba64(void);
 extern BOOL func_02047768(void);
 extern void func_ov007_0213dd8c(u32 a, u32 b);
@@ -72,7 +72,7 @@ u32 func_ov007_02134b5c(S *a)
     u32 t;
     switch (a->f7c) {
     case 2:
-        if (func_ov007_0213dc8c(a->f2c4) == 0) {
+        if (MenuWidget_IsReady(a->f2c4) == 0) {
             break;
         }
         if (a->b5 == 0) {
@@ -84,11 +84,11 @@ u32 func_ov007_02134b5c(S *a)
             break;
         }
         func_ov007_0213450c(a);
-        data_ov007_02142960->b1 = 1;
+        gClanPubWindow->b1 = 1;
         func_ov007_02134468(a, 0);
         return 0xf;
     case 4:
-        if (func_ov007_0213dc8c(a->f2c8) == 0) {
+        if (MenuWidget_IsReady(a->f2c8) == 0) {
             break;
         }
         if (SaveData_GetFlag(0x7a1) == 0) {
@@ -103,7 +103,7 @@ u32 func_ov007_02134b5c(S *a)
         }
         return 5;
     case 5:
-        if (func_ov007_0213dc8c(a->f2c8) == 0) {
+        if (MenuWidget_IsReady(a->f2c8) == 0) {
             break;
         }
         func_ov007_0213413c(a, 1);
@@ -182,7 +182,7 @@ u32 func_ov007_02134b5c(S *a)
         }
         break;
     case 8:
-        a->f2c8 = func_ov007_0213deb0(a->f2c8);
+        a->f2c8 = MenuWidget_DestroyIfClosed(a->f2c8);
         if (a->f2c8 == 0) {
             return 0xa;
         }
@@ -198,7 +198,7 @@ u32 func_ov007_02134b5c(S *a)
                 break;
             }
         }
-        if (func_ov007_0213dc8c(a->f2c0) == 0) {
+        if (MenuWidget_IsReady(a->f2c0) == 0) {
             break;
         }
         if (SaveData_GetFlag(0x7a2) != 0) {
@@ -208,7 +208,7 @@ u32 func_ov007_02134b5c(S *a)
         SaveData_SetFlag(0x7a2, 1);
         return 0xc;
     case 11:
-        a->f2c0 = func_ov007_0213deb0(a->f2c0);
+        a->f2c0 = MenuWidget_DestroyIfClosed(a->f2c0);
         if (a->f2c0 == 0) {
             return a->b1 != 0 ? 0xf : 4;
         }
@@ -255,7 +255,7 @@ end12:
         }
         break;
     case 13:
-        a->f2cc = func_ov007_0213deb0(a->f2cc);
+        a->f2cc = MenuWidget_DestroyIfClosed(a->f2cc);
         if (a->f2cc == 0) {
             if (a->f2c8 != 0) {
                 func_ov007_0213dd8c(a->f2c8, 1);
@@ -280,9 +280,9 @@ end12:
         }
         return 0xf;
     case 15:
-        a->f2c0 = func_ov007_0213deb0(a->f2c0);
-        a->f2c8 = func_ov007_0213deb0(a->f2c8);
-        a->f2c4 = func_ov007_0213deb0(a->f2c4);
+        a->f2c0 = MenuWidget_DestroyIfClosed(a->f2c0);
+        a->f2c8 = MenuWidget_DestroyIfClosed(a->f2c8);
+        a->f2c4 = MenuWidget_DestroyIfClosed(a->f2c4);
         if (func_0208a5bc() == 0) {
             break;
         }

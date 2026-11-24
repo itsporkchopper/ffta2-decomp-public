@@ -3,11 +3,11 @@ typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern void func_01ff9218(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char data_0211c5f8[];
-extern void func_020e0b90(s32);
+extern void UiTextPanel_HideById(s32);
 s32 func_0206a70c(S *s)
 {
     s32 a;
     func_01ff9218(s, data_0211c5f8, &a);
-    func_020e0b90(a);
+    UiTextPanel_HideById(a);
     return 2;
 }

@@ -8,7 +8,7 @@ typedef struct {
 
 extern s32 func_ov011_02140ab4(void *);
 extern void func_ov011_0213fd48(void *, s32);
-extern void func_020e0b90(s32);
+extern void UiTextPanel_HideById(s32);
 
 s32 func_ov011_02133a44(Self *self) {
     switch (func_ov011_02140ab4(*(void **)((u8 *)self + 0x7c))) {
@@ -16,7 +16,7 @@ s32 func_ov011_02133a44(Self *self) {
         self->f0 = 1;
     case 2:
         func_ov011_0213fd48(*(void **)((u8 *)self + 0x7c), 1);
-        func_020e0b90(0x26);
+        UiTextPanel_HideById(0x26);
         self->f1 = 0;
         return 6;
     default:

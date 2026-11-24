@@ -24,7 +24,7 @@ typedef struct G {
 } G;
 
 extern G *data_ov006_02136200;
-extern void func_02102a44(s32, s32);
+extern void SubOam_ClearRange(s32, s32);
 extern void func_02102a88(s32, S8 *, s32, s32, u32, u32, s32, u32);
 extern void func_02102d24(void);
 
@@ -35,7 +35,7 @@ void func_ov006_021335b4(void)
     if (data_ov006_02136200->f444 == 0) {
         return;
     }
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     i = 0;
     goto cond;
 body: {

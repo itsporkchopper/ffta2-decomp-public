@@ -42,18 +42,18 @@ extern void *func_02055ab0(void *, void *);
 extern s32 func_0201d61c(void);
 extern u32 func_020d3a5c(void);
 extern void *func_02053ae0(void *, u32);
-extern void func_0205668c(void *, void *);
-extern void func_0205370c(void *);
+extern void Obj_DisableChoiceById(void *, void *);
+extern void Obj_RequestOpenById(void *);
 extern s32 Obj_GetStateById(void *);
 extern s32 SaveData_GetByteVariable(s32);
 extern void func_ov003_021377d0(void);
 extern void func_ov003_021376d8(void);
 extern void func_020cab04(void *, s32);
-extern void func_020538e0(void *);
-extern void func_02053924(void *);
+extern void Obj_SetCurrentById(void *);
+extern void Obj_ClearCurrentById(void *);
 extern s32 func_02053a58(void *);
 extern s32 func_02053aa8(void *);
-extern void func_0201e80c(void *, void *, s32);
+extern void Obj_CloseAndDestroy(void *, void *, s32);
 extern void func_0201f578(s32, s32);
 extern s32 func_02093c6c(s32);
 extern void func_020caa84(void *, s32);
@@ -95,14 +95,14 @@ s32 func_ov003_021332ec(Self *self)
     z->cnt = s.b1a;
     h = func_02055ab0(&s, z);
     if (func_0201d61c() != 0) {
-        func_0205668c(h, func_02053ae0(h, 1));
+        Obj_DisableChoiceById(h, func_02053ae0(h, 1));
     }
     if (func_020d3a5c() < 0x46) {
-        func_0205668c(h, func_02053ae0(h, 0));
+        Obj_DisableChoiceById(h, func_02053ae0(h, 0));
         func_02053ae0(h, 1);
-        func_0205668c(h, (void *)1);
+        Obj_DisableChoiceById(h, (void *)1);
     }
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     r4 = 1;
     for (;;) {
         if (Obj_GetStateById(h) == 2) break;
@@ -116,7 +116,7 @@ s32 func_ov003_021332ec(Self *self)
         func_020cab04(self, 0);
         data_0213143e = 0;
     }
-    func_020538e0(h);
+    Obj_SetCurrentById(h);
     r7 = 0;
     r4 = 1;
     for (;;) {
@@ -127,10 +127,10 @@ s32 func_ov003_021332ec(Self *self)
         if (Obj_GetStateById(h) == 9) break;
         self->wait(r4);
     }
-    func_02053924(h);
+    Obj_ClearCurrentById(h);
     r6 = func_02053a58(h);
     r4 = func_02053aa8(h);
-    func_0201e80c(self, &h, 0);
+    Obj_CloseAndDestroy(self, &h, 0);
     data_0213143c = r6;
     if (r7 != 0) {
         switch (r4) {

@@ -35,11 +35,11 @@ extern void func_02053e70(u32 h, s32 a, s32 b);
 extern void func_02053cdc(u32 h, s32 v);
 extern void func_020880d8(s32, s32);
 extern void func_020880bc(s32, s32);
-extern void func_0205370c(u32 h);
+extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
 extern s32 func_02053a58(u32 h);
 extern void func_0208a55c(s32, s32, s32);
-extern void func_0201e80c(void *self, u32 *h, s32 v);
+extern void Obj_CloseAndDestroy(void *self, u32 *h, s32 v);
 
 static inline void set_en(void)
 {
@@ -76,7 +76,7 @@ s32 func_ov004_0213c99c(C *self, s32 id, s32 unused)
     }
     func_02053cdc(h, 0x1f);
     func_020880d8(2, 0);
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     k = 1;
 w1:
     if (Obj_GetStateById(h) != 2) {
@@ -102,6 +102,6 @@ w2:
         func_020880bc(2, 0);
         func_02053cdc(h, 0);
     }
-    func_0201e80c(self, &h, 0);
+    Obj_CloseAndDestroy(self, &h, 0);
     return r;
 }

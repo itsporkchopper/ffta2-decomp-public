@@ -19,7 +19,7 @@ extern S data_ov008_02139b60;
 extern u8 data_ov008_02139b6a[];
 
 extern R *func_020cb60c(void);
-extern u32 func_020cb648(u16 v);
+extern u32 ItemRecipe_GetData(u16 v);
 extern void func_ov008_021349f8(u16 *out, u32 v);
 extern u8 *func_020cb444(u32 v);
 
@@ -33,7 +33,7 @@ void func_ov008_02137b08(u32 a)
     }
     data_ov008_02139b60.flag0 = 1;
     data_ov008_02139b60.f6 = a;
-    func_ov008_021349f8(buf, func_020cb648(r->f4));
+    func_ov008_021349f8(buf, ItemRecipe_GetData(r->f4));
     i = data_ov008_02139b60.f11 = 0;
     goto cond;
 body:

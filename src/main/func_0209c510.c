@@ -7,7 +7,7 @@ extern u32 func_0209c718(void);
 extern void func_02024d9c(s32 a);
 extern u32 func_020a4850(const char *a, s32 b);
 extern s32 func_02024dd8(void);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void func_0209c488(O *o);
 extern void func_02024e08(void);
 extern void func_0209c4c8(O *o);
@@ -33,7 +33,7 @@ void func_0209c510(R *r)
         return;
     case 1:
         if (func_02024dd8() == 0) return;
-        if (func_020a3ef4() == 0) return;
+        if (UiResource_AreLoadsComplete() == 0) return;
         func_0209c488(o);
         func_02024e08();
         o->st = 2;

@@ -13,9 +13,9 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern C *func_020cb288(u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern void *Msg_GetString(u32, u32, u32);
-extern u32 func_0204ab94(void *);
+extern u32 Text_GetSizeWithTerminator(void *);
 extern void func_0204ac60(void *, void *, void *);
-extern s32 func_0204ab30(void *);
+extern s32 Text_GetLineLength(void *);
 extern u32 func_0204aa4c(u32);
 extern u32 func_0204aa58(u32, u32);
 extern s32 func_0204acf4(void *, void *, void *);
@@ -24,10 +24,10 @@ extern s32 func_0204acf4(void *, void *, void *);
         v = idv; \
         x = Msg_GetString(h, 0, 0); \
         v = (u32)Msg_GetString(v, 0, 0); \
-        m = func_0204ab94(x); \
-        if (m + func_0204ab94((void *)v) > 0x3e) return 0; \
+        m = Text_GetSizeWithTerminator(x); \
+        if (m + Text_GetSizeWithTerminator((void *)v) > 0x3e) return 0; \
         func_0204ac60(bp, x, (void *)v); \
-        v = func_0204ab30(bp); \
+        v = Text_GetLineLength(bp); \
         (bp)[v] = func_0204aa4c(0); \
         ((bp) + 1)[v] = func_0204aa58(0, 0); \
         ((bp) + 2)[v] = 0; \
@@ -75,8 +75,8 @@ s32 func_020fc46c(A *a)
     default:
         return 0;
     }
-    func_0204ab94(w.b);
-    func_0204ab94(w.a);
+    Text_GetSizeWithTerminator(w.b);
+    Text_GetSizeWithTerminator(w.a);
     c = (C *)func_0204acf4(a->fa0, w.a, w.b);
     MI_CpuFill8(&w, 0, 0x7c);
     switch (t->f8) {
@@ -107,10 +107,10 @@ s32 func_020fc46c(A *a)
     {
         x = Msg_GetString(t->fa, 0, 0);
         v = (u32)Msg_GetString((u16)(t->fc + r8), 0, 0);
-        m = func_0204ab94(x);
-        if (m + func_0204ab94((void *)v) > 0x3e) return 0;
+        m = Text_GetSizeWithTerminator(x);
+        if (m + Text_GetSizeWithTerminator((void *)v) > 0x3e) return 0;
         func_0204ac60(w.a, x, (void *)v);
-        v = func_0204ab30(w.a);
+        v = Text_GetLineLength(w.a);
         (w.a)[v] = func_0204aa4c(9);
         ((w.a) + 1)[v] = func_0204aa58(9, 0);
         ((w.a) + 2)[v] = func_0204aa4c(1);
@@ -118,7 +118,7 @@ s32 func_020fc46c(A *a)
         ((w.a) + 4)[v] = 0;
     }
     bp = w.a;
-    if (func_0204ab94(a->fa0) + func_0204ab94(bp) > 0x80) return 0;
+    if (Text_GetSizeWithTerminator(a->fa0) + Text_GetSizeWithTerminator(bp) > 0x80) return 0;
     func_0204acf4(a->fa0 + ((s32)c - 1), a->fa0 + ((s32)c - 1), bp);
     return 1;
 }

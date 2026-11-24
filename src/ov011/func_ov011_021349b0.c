@@ -8,13 +8,13 @@ typedef struct {
 } Self;
 
 extern void func_021114bc(s32);
-extern void func_020e0b90(s32);
+extern void UiTextPanel_HideById(s32);
 
 void func_ov011_021349b0(Self *self) {
     if (self->f9) {
         func_021114bc(-1);
     }
     if (self->f10) {
-        func_020e0b90(0x20);
+        UiTextPanel_HideById(0x20);
     }
 }

@@ -5,14 +5,14 @@ typedef struct { u8 pad[0x10]; I *p10; } N;
 typedef struct O { u8 pad[0x74]; N *f74; } O;
 typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
 
-extern void func_02059264(O *, u32);
+extern void UnitActor_SetAnimationPaused(O *, u32);
 extern void func_0203f330(I *, u32);
 
 void func_02059484(W *w, u32 v)
 {
     s32 i;
     if (w->f5a8 == 0) return;
-    func_02059264(w->f5a8, v);
+    UnitActor_SetAnimationPaused(w->f5a8, v);
     i = 0;
     goto cond;
 body:

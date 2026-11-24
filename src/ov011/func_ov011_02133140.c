@@ -26,10 +26,10 @@ typedef struct {
 
 extern s32 Unit_GetProperty(void *, s32);
 extern void SystemData_LoadTable(s32, s32);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void func_020f5038(u16);
 extern void func_020f5624(void);
-extern void func_020cae98(s32);
+extern void SystemData_FreeTable(s32);
 extern void func_ov011_02140d24(void *);
 extern void func_020a0798(s32);
 extern void func_020a0670(s32);
@@ -41,7 +41,7 @@ extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, s32);
 extern void *func_020a48b0(void *);
 extern void func_02099e50(void *, s32);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_GetDataProperty(void *, s32);
 extern u32 Rand_NextU32(s32);
@@ -52,7 +52,7 @@ extern void func_02099e94(void);
 extern void func_ov011_02140548(void *);
 extern s32 func_ov011_02140660(void *);
 extern void *func_ov011_0213f1fc(s32, s32, s32, s32, s32);
-extern s32 func_ov011_0213f328(void *, s32, s32, s32);
+extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
 extern s32 func_ov011_0213ff04(void *);
 extern s32 func_ov011_02140700(void *);
 extern void MsgGroup_Unload(s32);
@@ -95,10 +95,10 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             self->st = 0x13;
             break;
         case 19:
-            if (func_020cae38() != 0) {
+            if (SystemData_PollLoads() != 0) {
                 func_020f5038(self->h90);
                 func_020f5624();
-                func_020cae98(0xb);
+                SystemData_FreeTable(0xb);
                 func_ov011_02140d24(self->ctx);
                 self->st = 0;
             }
@@ -126,7 +126,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             self->st = 3;
             break;
         case 3:
-            if (func_020a3ef4() != 0) {
+            if (UiResource_AreLoadsComplete() != 0) {
                 if (MsgGroup_GetLoadState(self->a84) == 2) {
                     self->st = 4;
                 }
@@ -180,7 +180,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             self->st = 9;
             break;
         case 9:
-            if (func_ov011_0213f328(&self->h, 0, 0, 0) != 0) {
+            if (PartyMenu_PollWindowInput(&self->h, 0, 0, 0) != 0) {
                 self->st = 0xa;
             }
             break;
@@ -222,7 +222,7 @@ s32 func_ov011_02133140(Self *self, u32 *msg) {
             self->st = 0xf;
             break;
         case 15:
-            if (func_ov011_0213f328(&self->h, 0, 0, 0) != 0) {
+            if (PartyMenu_PollWindowInput(&self->h, 0, 0, 0) != 0) {
                 self->st = 0x10;
             }
             break;

@@ -22,11 +22,11 @@ extern u8 data_0211e824[];
 extern u8 data_0211b72c[];
 extern u32 data_0212f280;
 extern s32 func_020917cc(void);
-extern void func_02041dd0(u32);
+extern void Overlay_LoadSlot(u32);
 extern u32 func_020a4850(void *, u32);
 extern s32 MsgGroup_GetLoadState(u32);
 extern void Msg_LoadGroup(u32, u32, u32);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void func_020e0f28(void);
 extern G *Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
@@ -42,7 +42,7 @@ extern void Mem_Free(void *);
 extern void func_020e0f6c(void);
 extern void func_020a3924(u32);
 extern void MsgGroup_Unload(u32);
-extern void func_02041e10(void);
+extern void Overlay_UnloadCurrent(void);
 extern void func_02088120(u32, u32);
 extern void func_02093d0c(u32);
 extern s32 func_020a9904(void);
@@ -67,13 +67,13 @@ void func_02106558(S *self)
     switch (self->f8) {
     case 0:
         if (func_020917cc() != 1) return;
-        func_02041dd0(data_0211e7f0);
+        Overlay_LoadSlot(data_0211e7f0);
         data_0212f280 = func_020a4850(data_0211e824, 2);
         if (MsgGroup_GetLoadState(0x11) == 0) Msg_LoadGroup(6, 0x11, 1);
         self->f8 = 1;
     case 1:
         if (MsgGroup_GetLoadState(0x11) != 2) return;
-        if (func_020a3ef4() == 0) return;
+        if (UiResource_AreLoadsComplete() == 0) return;
         func_020e0f28();
         if (data_02132400.f8 == 0) {
             data_02132400.f8 = Mem_AllocFromHeap(0, 0x688, 5, 1);
@@ -121,7 +121,7 @@ void func_02106558(S *self)
             func_020a3924(data_0212f280);
             data_0212f280 = 0;
             MsgGroup_Unload(0x11);
-            func_02041e10();
+            Overlay_UnloadCurrent();
             func_02088120(2, 1);
         }
         func_02093d0c(r5);
@@ -155,7 +155,7 @@ void func_02106558(S *self)
             func_020a3924(data_0212f280);
             data_0212f280 = 0;
             MsgGroup_Unload(0x11);
-            func_02041e10();
+            Overlay_UnloadCurrent();
             v = 10;
             self->f8 = v;
         } else {

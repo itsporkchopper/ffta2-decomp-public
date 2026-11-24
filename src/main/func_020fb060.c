@@ -14,12 +14,12 @@ extern u32 func_020242f0(u32, u32);
 extern void func_020496cc(u32, D *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020fafb8(void);
-extern u32 func_0206deac(u32);
+extern u32 Unit_GetDirection(u32);
 extern void func_020250a8(void *, u32);
 extern void func_0202443c(void *);
 extern s32 func_020496a4(u32);
 extern u8 *Battle_GetContext(void);
-extern s32 func_020643e8(void *);
+extern s32 UnitActor_AreAllQueuesEmpty(void *);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *, u32);
 extern s32 func_0206ef30(void);
 void func_020fb060(A *a, u32 b, u32 c, D *d)
@@ -43,13 +43,13 @@ void func_020fb060(A *a, u32 b, u32 c, D *d)
     t.f21 = c;
     t.f18 = (void *)func_020fafb8;
     t.f1c = a;
-    func_020250a8(t.f24, func_0206deac(a->f0));
+    func_020250a8(t.f24, Unit_GetDirection(a->f0));
     func_0202443c(&t);
 loop:
     d->fc(1);
     if (func_020496a4(r4) == 0) goto loop;
     if (Battle_GetContext() == 0) v = 1;
-    else v = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
+    else v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
     if (v == 0) goto loop;
 loop2:
     d->fc(1);

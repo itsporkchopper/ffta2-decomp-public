@@ -30,10 +30,10 @@ typedef struct B {
 
 extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
-extern u32 func_ov007_02135614(void);
+extern u32 ClanPub_GetResource(void);
 extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern O *UiElement_FindById(void *a, u32 b);
-extern void func_020afb64(O *o, u8 a);
+extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
 extern u32 func_ov000_01ffcf68(void);
 extern void func_020e6550(O *o, u32 a, u32 b);
 extern void func_ov007_0213916c(A *a, u32 b, u32 c);
@@ -74,7 +74,7 @@ u32 func_ov007_0213921c(A *a, u32 *m)
             r1 = func_0210649c();
             break;
         case 2:
-            r1 = func_ov007_02135614();
+            r1 = ClanPub_GetResource();
             break;
         default:
             r1 = 0;
@@ -95,7 +95,7 @@ bdy:
             if (data_ov007_02142784[i] == data_ov007_02142970[1]) {
                 fl = 1;
             }
-            func_020afb64(o, fl);
+            UiElement_SetVisibleWithChildren(o, fl);
             if (fl != 0 && data_ov007_02142970[0] != 2) {
                 func_020e6550(o, 2, func_ov000_01ffcf68());
             }

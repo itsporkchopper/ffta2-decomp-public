@@ -31,14 +31,14 @@ typedef struct {
 } G;
 
 extern S (data_ov008_02139b60);
-extern G (data_ov008_02139b40);
+extern G (gShop);
 extern u32 (data_ov008_02139bb0[10]);
 extern s16 (data_ov008_02139c6c[]);
 extern u8 (data_ov008_02139b6a[]);
 extern u8 (data_ov008_02139b6d[]);
 
 
-extern void func_02102a44(s32 a, s32 b);
+extern void SubOam_ClearRange(s32 a, s32 b);
 extern void func_02102a88(s32 a, void *p, s32 b, s32 c, u32 d, u32 e, s32 f, u32 g);
 extern void func_02102c24(void *p, u8 a, s8 b, s32 c, s16 d, u32 e, u32 f, s8 g);
 extern void func_02102d24(void);
@@ -49,7 +49,7 @@ extern u32 func_ov008_02133634(u32 a, u8 b);
 #define TAB ((E8 *)data_ov008_02139bb0[3])
 #define C data_ov008_02139c6c
 #define B data_ov008_02139b60
-#define G40 data_ov008_02139b40
+#define G40 gShop
 
 #pragma optimization_level 2
 void func_ov008_02138168(void)
@@ -67,7 +67,7 @@ void func_ov008_02138168(void)
     s32 kc;
     u8 buf[8];
 
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     i = 0;
     goto c1;
 b1:

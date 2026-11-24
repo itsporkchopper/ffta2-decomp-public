@@ -14,7 +14,7 @@ typedef struct Q {
 
 extern u8 *func_020cb288(u32 a);
 extern O *UiElement_FindById(void *a, u32 b);
-extern void func_020b0b90(O *o, u32 a);
+extern void UiImage_SetTextureRectIndex(O *o, u32 a);
 extern void UiImage_SetPaletteIndex(O *o, u32 a);
 extern void func_ov007_0213622c(u8 *a, u8 *b, u32 c, u32 d);
 extern u32 func_ov007_0213e2a4(u32 a);
@@ -66,7 +66,7 @@ b1:
             break;
         default:
             o->f = 1;
-            func_020b0b90(o, x);
+            UiImage_SetTextureRectIndex(o, x);
             break;
         }
     } else {
@@ -103,7 +103,7 @@ c2:
     }
     r4->f = r5;
     if (r5 != 0) {
-        func_020b0b90(r4, data_ov007_02142770[r6]);
+        UiImage_SetTextureRectIndex(r4, data_ov007_02142770[r6]);
         UiImage_SetPaletteIndex(r4, data_ov007_02142778[r6]);
     }
     o = G(data_ov007_02142308[0]);

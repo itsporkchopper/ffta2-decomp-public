@@ -2,7 +2,7 @@
 extern void *UnitActor_FindByUnit(void *a);
 extern void *func_02057dcc(void *a);
 extern u32 Rand_NextU32(s32 z);
-extern void func_0205e984(void *n, s32 v);
+extern void UnitActor_SetColor(void *n, s32 v);
 extern void UnitActor_SetAlpha(void *n, s32 v);
 extern void func_0203f468(void *p);
 extern u32 Unit_GetProperty(u32 id, s32 n);
@@ -16,7 +16,7 @@ extern void func_0205cce4(void *n);
 extern void *List_Prepend(void *l, void *n);
 extern void func_02059be4(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_020642a0(void *a, void *n, s32 z);
-extern void *func_02064358(void *a, void *n);
+extern void *UnitActor_EnqueueCommand(void *a, void *n);
 extern void func_020e6f78(u32 id);
 
 static inline BOOL fl(u32 id) { return (Unit_GetProperty(id, 8) & 0x20) != 0; }
@@ -44,7 +44,7 @@ void *func_020597e8(A *a, u32 id, u32 c, u32 d, u32 e)
     n->f10 = base + Rand_NextU32(0);
     n->f14 = 0x5d588b65;
     n->f18 = 0x269ec3;
-    func_0205e984(n, 0x7fff);
+    UnitActor_SetColor(n, 0x7fff);
     UnitActor_SetAlpha(n, 0x1f);
     n->fc = id;
     func_0203f468(n->f1c);
@@ -80,7 +80,7 @@ cond:
     case 0:
         func_020642a0(a, n, 0);
         {
-            O *o = func_02064358(a, n);
+            O *o = UnitActor_EnqueueCommand(a, n);
             o->f10 = 0xc;
             o->f12 = 0x101;
         }

@@ -1,14 +1,14 @@
 #include "types.h"
 #pragma opt_common_subs off
 
-extern u32 func_0205ea6c(u32 a, u32 b);
+extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern u32 func_02072480(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
 extern u32 func_020c37a8(u32 a);
 extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
 extern void func_020a06e4(u32 a, u32 b);
 extern void func_020a2ae8(u32 a);
 extern void func_02049518(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
+extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u16 Pad_GetPressed(void);
 extern u32 func_02061600(u32);
 extern void func_020e0bc8(u32 a);
@@ -39,7 +39,7 @@ u32 func_02074740(u32 a, u8 *b, u32 c, P *d, u32 *e, u32 s, u32 t)
     u32 v38;
 
 top:
-    if (func_02072480((u32)b, c, func_0205ea6c(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), 0, 0, 0) == 0) return 0;
+    if (func_02072480((u32)b, c, Unit_GetNthWeapon(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), 0, 0, 0) == 0) return 0;
     if (func_020c37a8(t) != 0) {
         q = ((W *)(b + 0xc000))->q;
         func_020a06a0(&v36, &v34, &v32);
@@ -53,7 +53,7 @@ top:
         x5 = q->b19;
         func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
     } else {
-        func_020e0ac0(0, 3, 0x23de, 0);
+        UiTextPanel_Show(0, 3, 0x23de, 0);
     }
     w = b + 0xc000;
 mid:
@@ -76,7 +76,7 @@ mid:
             x4 = v30;
             x5 = v2c;
         }
-        ok = func_02071d24((u32)b, c, func_0205ea6c(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), x4, x5, 0, 0, 0, &v38);
+        ok = func_02071d24((u32)b, c, Unit_GetNthWeapon(c, 0), (u16)*e, (u8)(d->x / 32), (u8)(d->y / 32), x4, x5, 0, 0, 0, &v38);
         if (func_020c37a8(t) != 0) ok = 1;
         if (ok == 0) {
             func_020a2ae8(10);

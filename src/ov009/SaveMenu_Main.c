@@ -7,19 +7,19 @@ typedef struct {
     s32 w30;
 } G;
 
-extern G *data_ov009_02134e6c;
+extern G *gSaveMenu;
 extern s8 data_ov009_02134e60;
 
 extern void func_0210ceb4(s32 a);
 extern void func_ov009_02133684(C *c);
 extern void func_ov009_02134a5c(C *c, s32 *out);
-extern void func_02042534(s32 a, s32 b, s32 c);
-extern void func_02042460(s32 a, s32 b);
+extern void SndPlayer_FadeVolume(s32 a, s32 b, s32 c);
+extern void SndPlayer_Start(s32 a, s32 b);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern s32 func_0208a5bc(void);
 extern s32 func_0210ced4(void);
-extern u32 func_ov009_021342b4(C *c);
-extern u32 func_ov009_02133e14(C *c);
+extern u32 SaveMenu_LoadSlot(C *c);
+extern u32 SaveMenu_WriteSlot(C *c);
 extern u32 func_ov009_0213456c(C *c);
 extern void func_0210dd04(C *c, u32 a);
 extern void func_ov009_02134c7c(C *c, u32 a);
@@ -34,8 +34,8 @@ s8 SaveMenu_Main(C *c)
     func_0210ceb4(0);
     func_ov009_02133684(c);
     func_ov009_02134a5c(c, &local);
-    func_02042534(data_ov009_02134e6c->w30, 1, 0x64);
-    func_02042460(data_ov009_02134e6c->w30, 0);
+    SndPlayer_FadeVolume(gSaveMenu->w30, 1, 0x64);
+    SndPlayer_Start(gSaveMenu->w30, 0);
     func_0208a55c(0x20, 0x1e, 0);
     for (;;) {
         if (func_0208a5bc() != 0) break;
@@ -46,10 +46,10 @@ s8 SaveMenu_Main(C *c)
         switch (func_0210ced4()) {
         case 0:
         case 3:
-            func_ov009_021342b4(c);
+            SaveMenu_LoadSlot(c);
             break;
         case 1:
-            func_ov009_02133e14(c);
+            SaveMenu_WriteSlot(c);
             break;
         case 2:
             func_ov009_0213456c(c);
@@ -66,7 +66,7 @@ s8 SaveMenu_Main(C *c)
             func_0210dd04(c, r == 0x400 ? 0x90a7 : 0x90ab);
         }
         if (func_0210ced4() == 1) {
-            func_ov009_02133e14(c);
+            SaveMenu_WriteSlot(c);
         }
         break;
     }

@@ -15,12 +15,12 @@ extern void Msg_CopyRecord(u32, void *);
 extern u8 *Mem_AllocSigned(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020e11dc(u8 *, u32);
-extern u32 func_0204ab94(u8 *);
+extern u32 Text_GetSizeWithTerminator(u8 *);
 extern void func_02084f5c(u8 *, u32, u32, void *);
 extern s32 Scene_GetCurrentId(void);
 extern void func_020a19d0(s32, u32);
 extern s32 func_02054da8(void *, void *);
-extern void func_0205370c(void);
+extern void Obj_RequestOpenById(void);
 extern void Mem_FreeThunk(void *);
 
 void func_020e1494(A *a)
@@ -35,7 +35,7 @@ void func_020e1494(A *a)
         p = Mem_AllocSigned(5, 0xc8);
         MI_CpuFill8(p, 0, 0xc8);
         func_020e11dc(p, a->h0);
-        func_02084f5c(p, func_0204ab94(p), 0, w.buf);
+        func_02084f5c(p, Text_GetSizeWithTerminator(p), 0, w.buf);
     }
     MI_CpuFill8(&w.s, 0, 0x24);
     w.s.f8 = 1;
@@ -61,7 +61,7 @@ void func_020e1494(A *a)
         func_020a19d0(data_0211e0ec.f4, 0x3200);
     }
     data_0211e0ec.f8 = func_02054da8(&w.s, w.buf);
-    func_0205370c();
+    Obj_RequestOpenById();
     if (p != 0) Mem_FreeThunk(p);
     data_021316a8 = *(T6 *)a;
 }

@@ -6,7 +6,7 @@ typedef struct { s32 k; s32 v; u32 p; } M;
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 UiObj_CallHandler(u32, M *);
 extern void func_020b472c(u32, u32, u32, u32, u32);
 
@@ -52,5 +52,5 @@ void func_ov012_02134760(O *o) {
     r1 = Pad_GetPressed();
     r2 = Pad_GetRepeat();
     r3 = Pad_GetHeld();
-    func_020b472c(p, r1, r2, r3, func_020ca450());
+    func_020b472c(p, r1, r2, r3, Touch_GetFlags());
 }

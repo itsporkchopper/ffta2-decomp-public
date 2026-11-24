@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u16 id; u16 p; u32 sz; void *buf; } E12;
 extern E12 data_021301fc[];
-extern void func_021144c8(u32 a, void *p);
+extern void ResourceHeap_Free(u32 a, void *p);
 #pragma opt_strength_reduction off
 void func_020a6f78(void)
 {
@@ -13,7 +13,7 @@ body:
         e->id = 0;
         e->sz = 0;
         if (e->buf != 0) {
-            func_021144c8(4, e->buf);
+            ResourceHeap_Free(4, e->buf);
             e->buf = 0;
         }
     }

@@ -28,8 +28,8 @@ extern s32 Heap_AllocById(u32, u32);
 extern void func_02107854(u32, u32);
 extern void func_0210a9e0(u32, u32);
 extern void func_020e0efc(u32, u32, u32);
-extern void func_020e0ac0(u32, u32, s32, u32);
-extern void func_020e0b90(u32);
+extern void UiTextPanel_Show(u32, u32, s32, u32);
+extern void UiTextPanel_HideById(u32);
 extern void UiObj_ShowTree(s32);
 extern void Heap_FreeById(u32, s32 *);
 extern void func_021077b0(S *);
@@ -64,7 +64,7 @@ s32 func_021078a0(S *self, M *msg)
             }
             func_020e0efc(0, 0, 0);
             func_020e0efc(2, 0, 0xad);
-            func_020e0ac0(0, 0x4a, (s32)abs_000023de, 0);
+            UiTextPanel_Show(0, 0x4a, (s32)abs_000023de, 0);
         }
         if (self->f80 != 0) UiObj_ShowTree(self->f80);
         ((Fl *)&self->f84)->b0 = 1;
@@ -76,7 +76,7 @@ s32 func_021078a0(S *self, M *msg)
         func_021077b0(self);
         break;
     case 4:
-        func_020e0b90(0x4a);
+        UiTextPanel_HideById(0x4a);
         self->f84 &= ~2;
         self->f84 &= ~4;
         break;

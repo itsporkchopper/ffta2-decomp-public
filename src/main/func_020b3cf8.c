@@ -38,7 +38,7 @@ extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(u8 *p, s32 x, s32 y, s32 k);
 extern s32 func_020ca85c(u8 *p, s32 x, s32 y, s32 k);
 extern s32 func_020ca90c(u8 *p, s32 x, s32 y);
-extern s32 func_020e0cc0(s32);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020b3ce8(O *o);
 extern s32 func_020b3a44(O *o, s32 a, s32 b);
 extern s32 func_020b39dc(O *o, s32 a, s32 b);
@@ -137,11 +137,11 @@ L3f0c:
         if (o->b11 != 0 && o->b10 != 0) {
             *p9 = o->hb6;
         } else if (o->fbf != 0) {
-            if (func_020e0cc0(o->fbf) == 3) {
+            if (UiTextPanel_GetTouchStateById(o->fbf) == 3) {
                 *p9 = o->hb6;
             }
         } else if (o->fbe != 0) {
-            if (func_020e0cc0(o->fbe) == 3) {
+            if (UiTextPanel_GetTouchStateById(o->fbe) == 3) {
                 *p9 = o->hb4;
             }
         }

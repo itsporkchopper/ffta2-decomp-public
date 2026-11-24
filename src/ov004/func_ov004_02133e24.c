@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *gAuction;
-extern void func_0205361c(void *p);
+extern void Obj_DestroyById(void *p);
 extern s32 func_020e8b6c(void);
 extern void func_02101f00(u8 *p, u32 a);
 extern void func_0210221c(u8 *p, u32 a, u32 b);
@@ -11,12 +11,12 @@ void func_ov004_02133e24(void) {
     s32 i = 0;
     goto cond;
 body:
-    func_0205361c(gAuction + 0x98 + i * 4);
+    Obj_DestroyById(gAuction + 0x98 + i * 4);
     i++;
 cond:
     if (i < func_020e8b6c()) goto body;
     if (*(s32 *)(gAuction + 0xb0) != -1) {
-        func_0205361c(gAuction + 0xb0);
+        Obj_DestroyById(gAuction + 0xb0);
     }
     func_02101f00(gAuction, 1);
     func_0210221c(gAuction + 0x24, 0, 1);

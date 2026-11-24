@@ -4,7 +4,7 @@ typedef struct { u32 f0; u32 f4; u32 f8; void (*fc)(s32); } S;
 extern u32 func_02106fdc(u32, u32, s32, u32);
 extern void UiObj_SetHitTestEnabled(u32, u32);
 extern s32 Obj_GetStateById(u32);
-extern void func_0205361c(u32 *);
+extern void Obj_DestroyById(u32 *);
 
 void func_02107098(S *a, u32 b, u32 c, u32 d, s8 e, u32 f)
 {
@@ -18,7 +18,7 @@ body:
     a->fc(t);
 cond:
     if (Obj_GetStateById(h) != 5) goto body;
-    func_0205361c((u32 *)&h);
+    Obj_DestroyById((u32 *)&h);
     if (b == 0) return;
     UiObj_SetHitTestEnabled(b, 1);
 }

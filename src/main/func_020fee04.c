@@ -3,8 +3,8 @@ typedef struct S S;
 struct S { u8 pad0[0x7c]; u8 b7c; u8 pad7d[3]; u16 h80; u16 h82; u8 b84; u8 b85; u16 h86[3]; u8 pad8c[4]; S *f90; S *f94[3]; u32 fa0; u32 fa4; };
 extern u32 func_020e5238(u32 a, s32 b);
 extern u32 func_020e524c(u32 a);
-extern void func_02042460(u32 a, s32 b);
-extern void func_02042534(u32 a, s32 b, s32 c);
+extern void SndPlayer_Start(u32 a, s32 b);
+extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern S *func_020fe9a4(u32 a);
 extern s32 func_020fecbc(S *a);
 extern S *func_020fec7c(u8 a, u16 b, u32 c, u32 d);
@@ -12,7 +12,7 @@ extern void func_020fecd0(S *a, u32 b);
 extern S *func_020fc424(S *a);
 extern void UiObj_HideTree(S *a);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 
 static inline s32 done(S *p)
@@ -38,7 +38,7 @@ void func_020fee04(S *o)
     switch (o->b7c) {
     case 3:
         if (o->f90 == 0) {
-            func_02042460(func_020e5238(o->fa4, 0x2f), 0);
+            SndPlayer_Start(func_020e5238(o->fa4, 0x2f), 0);
             o->h80 = 0;
             o->f90 = func_020fe9a4(o->fa0);
             o->h82 = 0x10;
@@ -72,7 +72,7 @@ void func_020fee04(S *o)
     e1:
         if (i < nn) return;
         r6 = Pad_GetPressed();
-        r4 = func_020ca450();
+        r4 = Touch_GetFlags();
         if (Touch_GetPos(&sa, &sb) != 0) {
             if (r4 & 2) r6 = 3;
         }
@@ -86,7 +86,7 @@ void func_020fee04(S *o)
         i++;
     c2:
         if (i < o->b85) goto b2;
-        func_02042534(func_020e5238(o->fa4, 0x2f), 0x1e, 0);
+        SndPlayer_FadeVolume(func_020e5238(o->fa4, 0x2f), 0x1e, 0);
         o->h82 = 0x1e;
         o->b7c = 5;
         break;

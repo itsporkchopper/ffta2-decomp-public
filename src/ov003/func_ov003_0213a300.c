@@ -29,7 +29,7 @@ extern u32 func_ov003_0213d2dc(void);
 extern float func_020197cc(float a);
 extern float _fdiv(float a, float b);
 extern s32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
 
 u32 func_ov003_0213a300(u32 *a, s32 *hdr, s32 *base, s32 cur, s32 unused, u32 add)
@@ -114,7 +114,7 @@ jbody:
                 q->w4 = (s32)fx;
                 q->w8 = (s32)fy;
                 r4 = Pad_GetPressed();
-                if ((func_020ca450() & 2) != 0) r4 = 2;
+                if ((Touch_GetFlags() & 2) != 0) r4 = 2;
                 if ((r4 & 2) != 0) {
                     WorldMap_PlaySound(4);
                     flag = 1;

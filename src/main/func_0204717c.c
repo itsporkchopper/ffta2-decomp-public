@@ -2,10 +2,10 @@
 typedef struct { u8 p0[0xb]; u8 b; } S;
 extern void *__alloca(u32 n);
 extern S *AbilityData_GetRecord(s32 c);
-extern void func_0206dfac(s32 a, s16 *v);
+extern void UnitActor_GetRenderPositionByUnit(s32 a, s16 *v);
 extern s32 func_020c37a8(s32 a, s32 b);
 extern s32 func_020456c8(s32 c);
-extern void func_0206e018(s32 a, u8 *x, u8 *y);
+extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
 extern s32 func_02045f50(u8 *buf, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_02092234(s16 *x, s16 *y, s16 *z, s32 a, s32 b);
 extern void func_02091fe4(s16 *x, s16 *y, s16 *z, s32 a, s32 b, s32 c);
@@ -19,7 +19,7 @@ void func_0204717c(s16 *out, s32 a, u8 b, s32 c, u16 e, s8 f, s8 g)
     s32 n, i, sx, sy, sz;
     s32 sv = b;
     buf = (u8 *)AbilityData_GetRecord(c);
-    func_0206dfac(a, v);
+    UnitActor_GetRenderPositionByUnit(a, v);
     out[0] = v[0] - 0x80;
     out[1] = v[1] - 0x60;
     out[2] = 0;
@@ -33,7 +33,7 @@ void func_0204717c(s16 *out, s32 a, u8 b, s32 c, u16 e, s8 f, s8 g)
         return;
     go:;
     }
-    func_0206e018(a, &ya, &xa);
+    Unit_GetTilePosition(a, &ya, &xa);
     n = func_02045f50(0, a, sv, c, 1, ya, xa, f, g);
     if (n == 0) return;
     {

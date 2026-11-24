@@ -3,7 +3,7 @@
 typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
 
 extern B *UiElement_FindById(void *p, u32 i);
-extern void func_020b0b90(B *b, u32 v);
+extern void UiImage_SetTextureRectIndex(B *b, u32 v);
 extern void func_ov007_0213713c(void *l, u32 i);
 extern u32 func_ov007_021361d8(u32 a);
 extern u32 func_ov007_0213721c(void *p, void *l, u32 a, u32 b);
@@ -61,7 +61,7 @@ u32 func_ov007_0213751c(u8 *p, void *l, u32 a2, u32 idx)
         flag = 1;
     }
     b = UiElement_FindById(l, 0x14);
-    func_020b0b90(b, (u8)(flag ? 0x25 : 0x24));
+    UiImage_SetTextureRectIndex(b, (u8)(flag ? 0x25 : 0x24));
     b = UiElement_FindById(l, 1);
     b->f = flag;
     b = UiElement_FindById(l, 2);

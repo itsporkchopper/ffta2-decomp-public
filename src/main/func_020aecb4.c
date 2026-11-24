@@ -19,15 +19,15 @@ extern u32 G2S_GetBG0CharPtr(void);
 
 extern u32 G2S_GetBG2CharPtr(void);
 extern void MI_CpuCopy8(u32, u32, u32);
-extern void func_02101bc0(u32 *, u32, u32);
+extern void MenuGraphics_BeginResourceLoad(u32 *, u32, u32);
 extern s32 func_021022bc(u32 *);
-extern s32 func_02101c54(u32 *);
+extern s32 MenuGraphics_FinishResourceLoad(u32 *);
 extern void func_021023e4(u32 *, u32);
 extern void func_02101d1c(u32 *);
 extern s32 func_02102514(u32 *);
 extern s32 func_02101e54(u32 *);
 extern u32 func_020ec9a0(void);
-extern void func_02042460(u32, u32);
+extern void SndPlayer_Start(u32, u32);
 extern void func_020af750(void *);
 extern void func_020af508(void *);
 extern void func_020af5f4(void *);
@@ -90,14 +90,14 @@ void func_020aecb4(Ctx *c)
     MI_CpuFill8(C, 0, 0x24);
     C[6] = -1;
     C[7] = 5;
-    func_02101bc0(B, 9, 2);
-    func_02101bc0(C, 10, 2);
+    MenuGraphics_BeginResourceLoad(B, 9, 2);
+    MenuGraphics_BeginResourceLoad(C, 10, 2);
     goto cond1;
 body1:
     c->f0c(1);
 cond1:
     if (func_021022bc(B) == 0) goto body1;
-    if (func_02101c54(C) == 0) goto body1;
+    if (MenuGraphics_FinishResourceLoad(C) == 0) goto body1;
     func_021023e4(B, 2);
     C[4] = 0xe0;
     func_02101d1c(C);
@@ -113,7 +113,7 @@ cond2:
         p = (vu16 *)0x400100a;
         *p = (*p & ~3) | 2;
     }
-    func_02042460(func_020ec9a0(), 1);
+    SndPlayer_Start(func_020ec9a0(), 1);
 loop:
     r4 -= r5;
     r5 = r5 + 0x82 + 0x600;

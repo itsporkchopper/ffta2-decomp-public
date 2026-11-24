@@ -20,7 +20,7 @@ typedef struct O {
     u8 padf4[5];
     u8 f9 : 1;
 } O;
-extern void func_ov000_01fff130(V *out, void *k, s32 n);
+extern void Curve_EvaluateVector(V *out, void *k, s32 n);
 
 u32 func_020286b0(O *self, s32 delta)
 {
@@ -39,7 +39,7 @@ u32 func_020286b0(O *self, s32 delta)
         if ((u32)self->ff0 > k->ha4) return 0;
     }
     if (k->b9f != 0) {
-        func_ov000_01fff130(&d, k, self->ff0);
+        Curve_EvaluateVector(&d, k, self->ff0);
         if (self->ff0 != 0) {
             if (d.x == self->v80.x && d.y == self->v80.y && d.z == self->v80.z) {
             } else {
@@ -54,12 +54,12 @@ u32 func_020286b0(O *self, s32 delta)
             self->d8 = 0;
         }
     } else {
-        func_ov000_01fff130(&c, k, self->ff0);
+        Curve_EvaluateVector(&c, k, self->ff0);
         self->v80 = c;
     }
-    func_ov000_01fff130(&b, (u8 *)self->e0 + 0x34, self->ff0);
+    Curve_EvaluateVector(&b, (u8 *)self->e0 + 0x34, self->ff0);
     self->v90 = b;
-    func_ov000_01fff130(&a, (u8 *)self->e0 + 0x68, self->ff0);
+    Curve_EvaluateVector(&a, (u8 *)self->e0 + 0x68, self->ff0);
     self->vb0 = a;
     self->f9 = 1;
     return 1;

@@ -50,8 +50,8 @@ func_ov008_02138168 kind:function(arm,size=0x668) addr:0x02138168
 func_ov008_021387d0 kind:function(arm,size=0xe0) addr:0x021387d0
 func_ov008_021388b0 kind:function(arm,size=0x138) addr:0x021388b0
 func_ov008_021389e8 kind:function(arm,size=0x27c) addr:0x021389e8
-func_ov008_02138c64 kind:function(arm,size=0x4c) addr:0x02138c64
-func_ov008_02138cb0 kind:function(arm,size=0x10) addr:0x02138cb0
+Shop_OpenSelectedPreview kind:function(arm,size=0x4c) addr:0x02138c64
+Shop_IsPreviewReady kind:function(arm,size=0x10) addr:0x02138cb0
 func_ov008_02138cc0 kind:function(arm,size=0xac) addr:0x02138cc0
 func_ov008_02138d6c kind:function(arm,size=0x44) addr:0x02138d6c
 func_ov008_02138db0 kind:function(arm,size=0x54) addr:0x02138db0
@@ -81,7 +81,7 @@ data_ov008_02139b04 kind:data(any) addr:0x02139b04
 data_ov008_02139b10 kind:data(any) addr:0x02139b10
 data_ov008_02139b24 kind:data(any) addr:0x02139b24
 data_ov008_02139b2c kind:data(any) addr:0x02139b2c
-data_ov008_02139b40 kind:bss addr:0x02139b40
+gShop kind:bss addr:0x02139b40
 data_ov008_02139b54 kind:bss addr:0x02139b54
 data_ov008_02139b60 kind:bss addr:0x02139b60
 data_ov008_02139b6a kind:bss addr:0x02139b6a

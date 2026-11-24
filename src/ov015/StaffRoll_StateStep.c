@@ -16,8 +16,8 @@ extern void func_02026454(void);
 extern void func_02088ebc(s32 a);
 extern u32 func_02098ea4(s32 a);
 extern s32 func_02042268(u32 a);
-extern void func_ov015_021334c4(void);
-extern s32 func_ov015_0213350c(void);
+extern void StaffRoll_CreateWindow(void);
+extern s32 StaffRoll_IsWindowDone(void);
 extern void func_020423a0(void *a);
 extern void func_020a2a08(s32 a);
 extern s32 func_020a2a14(s32 a);
@@ -52,11 +52,11 @@ void StaffRoll_StateStep(Self *self)
         break;
     case 5:
         if (func_02042268((u32)g->a) == 0) return;
-        func_ov015_021334c4();
+        StaffRoll_CreateWindow();
         self->state = 6;
         break;
     case 6:
-        if (func_ov015_0213350c() != 0) self->state = 7;
+        if (StaffRoll_IsWindowDone() != 0) self->state = 7;
         break;
     case 7:
         if (g->a->f != 0) return;

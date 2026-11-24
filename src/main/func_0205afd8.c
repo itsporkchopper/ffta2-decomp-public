@@ -17,28 +17,28 @@ typedef struct A {
     u8 fb;
 } A;
 
-extern T *func_02064358(void *, void *);
-extern u8 func_02064d9c(void *);
+extern T *UnitActor_EnqueueCommand(void *, void *);
+extern u8 UnitActor_GetDirection(void *);
 extern void *Mem_AllocHeap5(u32);
 extern void *UnitActor_GetUnit(void *);
-extern u16 func_0205ea6c(void *, u32);
+extern u16 Unit_GetNthWeapon(void *, u32);
 extern void func_0205ae9c(void *);
 
 void func_0205afd8(void *a, void *b, u8 c, u8 d)
 {
-    T *t = func_02064358(a, b);
+    T *t = UnitActor_EnqueueCommand(a, b);
     A *p;
     t->f10 = 6;
     t->f12 = 1;
-    t->f11 = func_02064d9c(b);
+    t->f11 = UnitActor_GetDirection(b);
     t->f14 = func_0205ae9c;
     p = t->f18 = Mem_AllocHeap5(0xc);
     p->f0 = a;
     p->f4 = b;
-    p->f8 = func_0205ea6c(UnitActor_GetUnit(b), 0);
+    p->f8 = Unit_GetNthWeapon(UnitActor_GetUnit(b), 0);
     p->fa = c;
     p->fb = d;
-    t = func_02064358(a, b);
+    t = UnitActor_EnqueueCommand(a, b);
     t->f10 = 7;
     t->f12 = 1;
 }

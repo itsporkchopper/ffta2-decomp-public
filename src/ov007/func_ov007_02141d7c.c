@@ -19,7 +19,7 @@ struct S {
     s32 g3 : 1;
 };
 
-extern void func_020e0b90(u32 v);
+extern void UiTextPanel_HideById(u32 v);
 
 void func_ov007_02141d7c(S *s)
 {
@@ -33,7 +33,7 @@ void func_ov007_02141d7c(S *s)
         s->g1 = 0;
         s->g2 = 0;
         s->g3 = 0;
-        func_020e0b90(0x71);
+        UiTextPanel_HideById(0x71);
         i = 0;
         goto cond;
 body:

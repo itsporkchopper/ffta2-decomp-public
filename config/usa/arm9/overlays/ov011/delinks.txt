@@ -432,7 +432,7 @@ src/ov011/func_ov011_0213d340.c:
     complete
     .text       start:0x0213d340 end:0x0213d390
 
-src/ov011/func_ov011_0213d390.c:
+src/ov011/PartyMenu_GetSlotObject.c:
     complete
     .text       start:0x0213d390 end:0x0213d3b8
 
@@ -756,7 +756,7 @@ src/ov011/func_ov011_0213f190.c:
     complete
     .text       start:0x0213f190 end:0x0213f1fc
 
-src/ov011/func_ov011_0213f328.c:
+src/ov011/PartyMenu_PollWindowInput.c:
     complete
     .text       start:0x0213f328 end:0x0213f408
 

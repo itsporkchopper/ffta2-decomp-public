@@ -20,7 +20,7 @@ typedef struct {
 typedef struct { u32 pad : 10; u32 b10 : 1; u32 pad2 : 1; u32 b12 : 1; } F28;
 typedef struct { u32 f0; s32 f4; s32 f8; u8 pad[0x1c]; F28 f28; } E;
 typedef struct { u8 pad[8]; u8 f8; u8 f9; } Q;
-extern void func_0206e018(s32 o, u8 *x, u8 *y);
+extern void Unit_GetTilePosition(s32 o, u8 *x, u8 *y);
 extern Q *Unit_GetProperty(s32 o, s32 k);
 extern s32 UnitActor_FindByUnit(void *a, s32 b);
 extern s32 Unit_GetBattleSlotProperty(s32 o, s32 k);
@@ -58,10 +58,10 @@ s32 func_02072ffc(u8 *pg, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 
         *p5 = 0xff;
         return 0;
     }
-    func_0206e018(obj, &coords[3], &coords[2]);
+    Unit_GetTilePosition(obj, &coords[3], &coords[2]);
     q = Unit_GetProperty(obj, 1);
     if (UnitActor_FindByUnit(pg + 0x1b8 + 0x9c00, obj2) != 0) {
-        func_0206e018(obj2, &coords[1], &coords[0]);
+        Unit_GetTilePosition(obj2, &coords[1], &coords[0]);
     } else {
         coords[1] = p7;
         coords[0] = p8;

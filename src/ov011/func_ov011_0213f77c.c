@@ -35,17 +35,17 @@ extern s32 func_ov011_0213ea98(Self *, u32);
 extern s32 func_0208ac10(void);
 extern s32 func_020e115c(void);
 extern s32 func_020e1190(void);
-extern u32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern u32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void func_020a2ae8(s32);
 extern void func_020e10c8(void);
 extern void func_020e02b8(s32);
-extern void func_020e0b90(s32);
+extern void UiTextPanel_HideById(s32);
 extern void func_020a0670(s32);
 extern void Obj_RequestCloseById(s32);
 extern s32 func_02053aa8(s32);
 extern s32 func_0205395c(s32);
-extern void func_02053924(s32);
+extern void Obj_ClearCurrentById(s32);
 extern s32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
 extern void func_020a0798(s32);
@@ -72,8 +72,8 @@ s32 func_ov011_0213f77c(Self *self) {
             if (r4 == 0xb) {
                 if (func_020e115c() != 0 || func_020e1190() != 0) {
                     r6 = Pad_GetPressed();
-                    if (func_020ca450() & 2) {
-                        if (func_020e0cc0(0x23) == 3) {
+                    if (Touch_GetFlags() & 2) {
+                        if (UiTextPanel_GetTouchStateById(0x23) == 3) {
                             r6 = 0x400;
                         }
                     }
@@ -88,8 +88,8 @@ s32 func_ov011_0213f77c(Self *self) {
                             self->w5fc = -1;
                             func_020e10c8();
                             func_020e02b8(0);
-                            func_020e0b90(0x26);
-                            func_020e0b90(0x23);
+                            UiTextPanel_HideById(0x26);
+                            UiTextPanel_HideById(0x23);
                             func_020a0670(1);
                             Obj_RequestCloseById(self->hcc);
                         }
@@ -102,7 +102,7 @@ s32 func_ov011_0213f77c(Self *self) {
         if (func_020e1190() != 0 || func_020e115c() != 0) {
             self->h5ee = func_02053aa8(self->hcc);
             if (func_0205395c(self->hcc) != 0) {
-                func_02053924(self->hcc);
+                Obj_ClearCurrentById(self->hcc);
             }
             switch (self->h5ee) {
             case 5:
@@ -150,8 +150,8 @@ s32 func_ov011_0213f77c(Self *self) {
             if (!self->f0) {
                 func_020e10c8();
             }
-            func_020e0b90(0x26);
-            func_020e0b90(0x23);
+            UiTextPanel_HideById(0x26);
+            UiTextPanel_HideById(0x23);
             func_020a2ae8(1);
             Obj_RequestCloseById(self->hcc);
         }
@@ -165,7 +165,7 @@ s32 func_ov011_0213f77c(Self *self) {
             case 6:
                 if (chk(*self->p6c, 8, 0x200)) {
                     if (func_0205395c(self->hcc) != 0) {
-                        func_02053924(self->hcc);
+                        Obj_ClearCurrentById(self->hcc);
                     }
                     func_020e10c8();
                     return 0xc;
@@ -189,7 +189,7 @@ s32 func_ov011_0213f77c(Self *self) {
                     func_ov011_0213d3b8(self, 1);
                 }
                 if (func_0205395c(self->hcc) != 0) {
-                    func_02053924(self->hcc);
+                    Obj_ClearCurrentById(self->hcc);
                 }
                 if (func_0208ac10() != 3 && func_0208ac10() != 6) {
                     self->b602 = 0x35;

@@ -35,13 +35,13 @@ extern u8 *Battle_GetContext(void);
 extern void func_02049518(C *c, s32 a, s32 b, s32 d, s32 e);
 extern void func_020a2ae8(s32 a);
 extern void func_020479fc(s32 a, s32 b);
-extern void func_0206e018(s32 a, u8 *x, u8 *y);
+extern void Unit_GetTilePosition(s32 a, u8 *x, u8 *y);
 extern void func_020473b0(s16 *out, s32 a, s32 b, s32 c, s32 d);
 extern void func_0206ddd4(s32 a, s32 b, s32 c);
 extern s32 func_0206dd80(void);
 extern void func_02082ac4();
-extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
-extern void func_0206d8f4(s32 a);
+extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
+extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 Pad_GetPressed(void);
 extern s32 func_02061600(s32 a);
 extern void func_020e0bc8(s32 a);
@@ -97,7 +97,7 @@ w1:
         func_020a06e4(w.x13, w.y12);
         func_020a2ae8(6);
         func_020479fc(0, 0);
-        func_0206e018(b, &w.c11, &w.c10);
+        Unit_GetTilePosition(b, &w.c11, &w.c10);
         func_020473b0(w.v14, w.c11, w.c10, w.x13, w.y12);
         func_0206ddd4(w.v14[0], w.v14[1], 0x14);
         r4 = r6;
@@ -112,9 +112,9 @@ c2:
         func_020a2ae8(1);
         func_020a0798(0);
     } else {
-        func_020e0ac0(0, 3, 0x23de, 0);
+        UiTextPanel_Show(0, 3, 0x23de, 0);
         func_020a0798(1);
-        func_0206d8f4(1);
+        Battle_SetUnitSelectionEnabled(1);
         cb->fn(1);
         r5 = t34;
         r5 &= 0xffff;
@@ -138,7 +138,7 @@ c2:
             }
             cb->fn(1);
         }
-        func_0206d8f4(0);
+        Battle_SetUnitSelectionEnabled(0);
     }
     if (r6 != 0) {
         if ((u8)Unit_GetBattleSlotProperty(b, 0x2e) == w.x13 && (u8)Unit_GetBattleSlotProperty(b, 0x2f) == w.y12) {

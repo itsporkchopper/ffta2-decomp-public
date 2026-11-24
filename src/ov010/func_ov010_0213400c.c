@@ -11,7 +11,7 @@ extern u8 data_ov010_02135768[];
 extern u8 data_ov010_02135774[];
 extern u8 data_ov010_02135780[];
 
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(u32 a);
 extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -35,10 +35,10 @@ extern void func_0208f96c(void);
 extern void func_020a4768(void *a);
 extern u32 func_020a477c(void *a);
 extern u32 UiTexture_GetOrLoad(s32 a, void *b, s32 c, s32 d);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void func_021013f4(void);
-extern void func_02101bc0(void *a, s32 b, s32 c);
-extern s32 func_02101c54(void *a);
+extern void MenuGraphics_BeginResourceLoad(void *a, s32 b, s32 c);
+extern s32 MenuGraphics_FinishResourceLoad(void *a);
 extern s32 func_02101f58(void *a);
 extern s32 func_021022bc(void *a);
 extern void func_02101da8(void *a);
@@ -67,7 +67,7 @@ void func_ov010_0213400c(u8 *self)
     s32 s4, s0;
     u8 *p;
 
-    WAIT(func_02020014());
+    WAIT(FileEntry_AreAllDone());
     func_02020070(0x40000);
     Q = Mem_AllocFromHeap(6, 0x144, 3, 1);
     MI_CpuFill8(Q, 0, 0x144);
@@ -113,7 +113,7 @@ void func_ov010_0213400c(u8 *self)
     UiTexture_GetOrLoad(0, data_ov010_02135768, 2, 0);
     UiTexture_GetOrLoad(0, data_ov010_02135774, 2, 0);
     UiTexture_GetOrLoad(0, data_ov010_02135780, 2, 0);
-    WAIT(func_020a3ef4());
+    WAIT(UiResource_AreLoadsComplete());
     func_021013f4();
     p = Q;
     MI_CpuFill8(p + 0x30, 0, 0x24);
@@ -133,12 +133,12 @@ void func_ov010_0213400c(u8 *self)
     p = Q;
     MI_CpuFill8(p + 0x78, 0, 0x24);
     *(s32 *)(p + 0x94) = -1;
-    func_02101bc0(Q + 0x30, 0x4a, 2);
-    func_02101bc0(Q + 0x54, 0x4b, 2);
-    func_02101bc0(Q + 0x78, 0x4c, 2);
-    func_02101bc0(Q + 0x9c, 0x4d, 2);
-    func_02101bc0(Q + 0xc4, 0x4e, 2);
-    WAIT(func_02101c54(Q + 0x30) && func_02101f58(Q + 0x54) && func_02101f58(Q + 0x78) && func_021022bc(Q + 0x9c) && func_021022bc(Q + 0xc4));
+    MenuGraphics_BeginResourceLoad(Q + 0x30, 0x4a, 2);
+    MenuGraphics_BeginResourceLoad(Q + 0x54, 0x4b, 2);
+    MenuGraphics_BeginResourceLoad(Q + 0x78, 0x4c, 2);
+    MenuGraphics_BeginResourceLoad(Q + 0x9c, 0x4d, 2);
+    MenuGraphics_BeginResourceLoad(Q + 0xc4, 0x4e, 2);
+    WAIT(MenuGraphics_FinishResourceLoad(Q + 0x30) && func_02101f58(Q + 0x54) && func_02101f58(Q + 0x78) && func_021022bc(Q + 0x9c) && func_021022bc(Q + 0xc4));
     func_02101da8(Q + 0x30);
     func_0210206c(Q + 0x54, 0);
     func_0210206c(Q + 0x78, 2);
@@ -157,6 +157,6 @@ void func_ov010_0213400c(u8 *self)
     UiObj_SetVisible(W32(0x24), 0);
     UiObj_SetVisible(W32(0x28), 0);
     UiObj_SetVisible(W32(0x2c), 0);
-    WAIT(func_02020014());
+    WAIT(FileEntry_AreAllDone());
     func_02020070(0x800);
 }

@@ -31,7 +31,7 @@ extern s32 func_020bae00(s32, u32);
 extern s32 SaveData_GetFlag(u32);
 extern u8 *Mem_AllocByCategory(s32, s32);
 extern void MI_CpuCopy8(s32, void *, s32);
-extern void func_020835f8(s32, s32, void *, s32);
+extern void TransferQueue_PushAndFree(s32, s32, void *, s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -131,6 +131,6 @@ c2:
 cond:
     t = data_0211e894[i];
     if (t != 0) goto body;
-    func_020835f8(0x18, data_02132704.f1c, pp[0], data_02132704.f14);
-    func_020835f8(0x1a, data_02132704.f44, B, data_02132704.f3c);
+    TransferQueue_PushAndFree(0x18, data_02132704.f1c, pp[0], data_02132704.f14);
+    TransferQueue_PushAndFree(0x1a, data_02132704.f44, B, data_02132704.f3c);
 }

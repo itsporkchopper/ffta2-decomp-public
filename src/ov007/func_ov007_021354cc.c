@@ -1,17 +1,17 @@
 #include "types.h"
 
-extern u8 *data_ov007_02142960;
+extern u8 *gClanPubWindow;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 void func_ov007_021354cc(u8 *out)
 {
-    if (data_ov007_02142960 == 0 || out == 0) {
+    if (gClanPubWindow == 0 || out == 0) {
         return;
     }
     MI_CpuFill8(out, 0, 0x218);
-    out[0] = data_ov007_02142960[0x83];
-    *(s32 *)(out + 4) = ((s32)(*(u32 *)(data_ov007_02142960 + 0xa8) << 27)) >> 31;
-    MI_CpuCopy8(data_ov007_02142960 + 0xac, out + 8, 0x20);
-    MI_CpuCopy8(data_ov007_02142960 + 0xcc, out + 0x28, 0x1f0);
+    out[0] = gClanPubWindow[0x83];
+    *(s32 *)(out + 4) = ((s32)(*(u32 *)(gClanPubWindow + 0xa8) << 27)) >> 31;
+    MI_CpuCopy8(gClanPubWindow + 0xac, out + 8, 0x20);
+    MI_CpuCopy8(gClanPubWindow + 0xcc, out + 0x28, 0x1f0);
 }

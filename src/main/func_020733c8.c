@@ -7,9 +7,9 @@ typedef struct { u8 a; u8 b; u16 w; } Out;
 typedef struct { u16 pad : 3; u16 f3 : 5; } Out2;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u8 func_020a0788(void);
-extern s32 func_0206d8f4(s32 a);
+extern s32 Battle_SetUnitSelectionEnabled(s32 a);
 extern void func_0206d6d8(void);
-extern s32 func_0205ea6c(s32 o, s32 k);
+extern s32 Unit_GetNthWeapon(s32 o, s32 k);
 extern s32 func_02072480(u8 *g, s32 a, s32 b, u16 c, u8 e, u8 f, s8 h, s8 k, s32 d);
 extern s32 func_02072804(u32 *out, u8 *g, s32 obj, void *cmp, H *wp, u8 h, u8 k, s32 fl);
 extern void func_02072a50(u32 *a, s32 n, s32 v);
@@ -19,7 +19,7 @@ extern s32 func_02047068(u16 a);
 extern void func_020727a0(s32 a, u16 b, s32 c);
 extern void func_020a06a0(s16 *a, s16 *b, s16 *c);
 extern s32 func_02072a84(u32 *a, s32 n, u32 x, u32 y);
-extern s32 func_0206e018(s32 o, u8 *x, u8 *y);
+extern s32 Unit_GetTilePosition(s32 o, u8 *x, u8 *y);
 extern void func_020a06e4(u8 x, u8 y);
 extern s32 func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, void *buf, s32 cnt);
 extern void func_020e035c(u8 a, s16 b);
@@ -27,13 +27,13 @@ extern s32 func_020c37a8(s32 a);
 extern void func_02072e3c(u8 *g, s32 n, s32 obj, u16 r4v, s32 p5, u8 A, u8 B, u8 C, u8 D, s32 E, s32 F, s32 G, void *arr, s32 an);
 extern s32 func_020e02d4(s32 a);
 extern s32 func_020ca6e0(s32 a);
-extern void func_020ca730(s32 h, s32 *r, s32 n);
+extern void HitRects_Add(s32 h, s32 *r, s32 n);
 extern void HitRects_Register(s32 h);
 extern s32 func_020e065c(s32 *r);
 extern s32 func_020e0274(s32 *r);
 extern void func_02049518(void *o, s32 a, s32 b, s32 c, s32 e);
 extern s32 Pad_GetPressed(void);
-extern s32 func_020ca450(void);
+extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);
 extern void func_020a2ae8(s32 a);
@@ -90,13 +90,13 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
     } else {
         flag34 = 0;
     }
-    func_0206d8f4(0);
+    Battle_SetUnitSelectionEnabled(0);
     func_0206d6d8();
     if (p10 == 0) {
         if (p9 != 0) {
             v2 = 0;
         } else {
-            v2 = func_0205ea6c(obj, 0);
+            v2 = Unit_GetNthWeapon(obj, 0);
         }
         if (func_02072480(g, obj, v2, wp->f0, (u8)(P->h30 / 32), (u8)(P->h34 / 32), (s8)p6, (s8)p7, 1) == 0) return 0;
     }
@@ -132,7 +132,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         i9 = func_02072a84(arr138, cnt44, (u8)s6a, (u8)s66);
         if (irq == 0 || i9 < 0) {
             i9 = 0;
-            func_0206e018(arr138[0], &s57, &s56);
+            Unit_GetTilePosition(arr138[0], &s57, &s56);
             func_020a06e4(s57, s56);
         }
         func_020727a0(p11, wp->f0, 4);
@@ -159,20 +159,20 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
         s78[1] = 0;
         s78[2] = 0x100;
         s78[3] = 0xc0;
-        func_020ca730(h3c, s78, 0x10);
+        HitRects_Add(h3c, s78, 0x10);
         HitRects_Register(h3c);
     } else if (cnt44 > 0) {
         if (p9 == 0) {
-            if (func_020e065c(s78) != 0) func_020ca730(h3c, s78, 0x10);
+            if (func_020e065c(s78) != 0) HitRects_Add(h3c, s78, 0x10);
         }
-        if (func_020e0274(s78) != 0) func_020ca730(h3c, s78, 0x10);
+        if (func_020e0274(s78) != 0) HitRects_Add(h3c, s78, 0x10);
         HitRects_Register(h3c);
     } else {
         switch ((s32)wp->f0) {
         case 0x198: case 0x199: case 0x19a: case 0x19b: case 0x1c5:
             if (func_020e0274(s78) != 0) {
                 s78[2] >>= 1;
-                func_020ca730(h3c, s78, 0x10);
+                HitRects_Add(h3c, s78, 0x10);
                 HitRects_Register(h3c);
             }
             break;
@@ -189,7 +189,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
             goto L3c50;
         }
         r10 = Pad_GetPressed();
-        if (func_020ca450() & 2) {
+        if (Touch_GetFlags() & 2) {
             if (Touch_GetPos(&s55, &s54) != 0) {
                 if (HitRects_FindAt(h3c, s55, s54, 0x10) >= 0) {
                     r10 = 1;
@@ -243,12 +243,12 @@ L3c50:
                     ent = func_0205d784(g + 0x1b8 + 0x9c00, (u8)s5c, (u8)s58);
                     if (ent == 0) {
                         func_020479fc(0, 0);
-                        func_0206d8f4(flag34);
+                        Battle_SetUnitSelectionEnabled(flag34);
                     } else {
                         MI_CpuFill8(&s70, 0, 8);
                         s70.b2 = 2;
                         func_020478e4(UnitActor_GetUnit(ent), 1, 0, &s70);
-                        func_0206d8f4(flag34);
+                        Battle_SetUnitSelectionEnabled(flag34);
                     }
                 }
                 r10 = 0;
@@ -261,7 +261,7 @@ L3c50:
                 if (p9 != 0) {
                     v2 = 0;
                 } else {
-                    v2 = func_0205ea6c(obj, 0);
+                    v2 = Unit_GetNthWeapon(obj, 0);
                 }
                 if (func_02071d24(g, obj, v2, wp->f0, (u8)(P->h30 / 32), (u8)(P->h34 / 32), p6, p7, 1, 1, p9, &s6c) == 0) {
                     flag38 = 1;

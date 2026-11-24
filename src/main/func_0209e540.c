@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 func_02094160(u32 a);
-extern void func_0206e018(u32 a, u8 *b, u8 *c);
+extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern u32 func_02096a58(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 func_020bd1bc(u32 a);
@@ -20,7 +20,7 @@ s32 func_0209e540(u8 *self, u8 *p) {
     case 0:
         t = func_02094160(p[4]);
         if (t == 0) return 0x10;
-        func_0206e018(t, &s[1], &s[0]);
+        Unit_GetTilePosition(t, &s[1], &s[0]);
         flag = 1;
         break;
     case 1:

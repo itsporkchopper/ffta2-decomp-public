@@ -47,8 +47,8 @@ extern void func_020b27c4(Obj *o, s32 a);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
 extern void func_020de61c(Obj *o);
 extern void func_020dedb8(Obj *o, void *buf);
-extern void func_020ca704(void *p);
-extern void func_020ca730(void *p, void *q, s32 n);
+extern void HitRects_Init(void *p);
+extern void HitRects_Add(void *p, void *q, s32 n);
 extern void HitRects_Register(void *p);
 extern void HitRects_Unregister(void *p);
 
@@ -95,8 +95,8 @@ s32 func_020deb14(Obj *self, Msg *msg)
         break;
     case 5:
         func_020dedb8(self, buf);
-        func_020ca704((u8 *)self + 0x8c);
-        func_020ca730((u8 *)self + 0x8c, buf, 1);
+        HitRects_Init((u8 *)self + 0x8c);
+        HitRects_Add((u8 *)self + 0x8c, buf, 1);
         HitRects_Register((u8 *)self + 0x8c);
         self->f88_16 = 1;
         self->f80 = 2;

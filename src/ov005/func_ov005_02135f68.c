@@ -10,7 +10,7 @@ extern E *func_020cb6c4(s32);
 extern s32 SaveData_GetFlag(u16);
 extern s32 func_020cad30(s32);
 extern u32 Rand_NextU32(s32);
-extern void func_ov005_02135c10(s32);
+extern void AuctionSub_TryAddBidder(s32);
 
 void func_ov005_02135f68(s32 k)
 {
@@ -50,7 +50,7 @@ b2:
         if (t == 5) v = 100;
         if (v == 0) goto next;
         if (Rand_NextU32(0) % 100 > v) goto next;
-        func_ov005_02135c10(i);
+        AuctionSub_TryAddBidder(i);
         if (func_020e8b6c() == 6) return;
         if (gAuctionSub->lim == func_020e8b6c()) return;
         if (func_020e8b6c() >= gAuctionSub->cap) return;

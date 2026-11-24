@@ -2,7 +2,7 @@
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 extern s32 func_0205c53c(u32 a, u32 b, u32 c);
-extern u32 func_0205d774(u32 a, u32 b);
+extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 func_02071c1c(u32 a, u32 b, u32 c, u32 d);
 s32 func_0207702c(u32 a, u8 *b, u8 *c, s32 d, u32 e, u16 f)
 {
@@ -11,7 +11,7 @@ s32 func_0207702c(u32 a, u8 *b, u8 *c, s32 d, u32 e, u16 f)
     goto cond;
 body:
     if (func_0205c53c(a, c[0], c[1]) != 0) {
-        t = func_0205d774(c[0], c[1]);
+        t = Unit_FindAtTile(c[0], c[1]);
         if (t != 0) {
             if (func_02071c1c(e, f, a, t) != 0) {
                 b[0] = c[0];

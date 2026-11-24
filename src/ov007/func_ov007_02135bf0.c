@@ -42,7 +42,7 @@ extern u32 func_ov007_02135928(S *a, u32 b, u32 c);
 extern u32 func_ov007_02135a68(S *a, u32 b, u32 c);
 extern s32 func_020e5490(u32 a);
 extern void func_020e552c(u32 a);
-extern void func_020e0b90(u32 a);
+extern void UiTextPanel_HideById(u32 a);
 extern u32 func_020e5574(u32 a);
 extern void UiObj_HideTree(S *a);
 extern void func_020e605c(u32 a, u32 b);
@@ -133,7 +133,7 @@ u32 func_ov007_02135bf0(S *a, M *m)
             }
             if (a->d4 != 0) {
                 func_020e552c(a->d4);
-                func_020e0b90(0x20);
+                UiTextPanel_HideById(0x20);
             }
             a->b1 = 0;
             a->d8 = 1;

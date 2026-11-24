@@ -8,7 +8,7 @@ extern void *func_020b58a8(void *);
 extern s32 Battle_GetContext(void);
 extern void func_0207d8b0(s32, void *, s32, E *, s32, void *, s32, s32);
 extern void func_0207d910(void *, E *, s32);
-extern void func_0206e6ac(void *, s32, s32, s32, s32);
+extern void UnitActor_QueueAnimationByUnit(void *, s32, s32, s32, s32);
 static inline BOOL lt(E *e) { return e->f0a < 0xff; }
 s32 func_02081e54(S *s, void *x)
 {
@@ -28,7 +28,7 @@ body:
 cond:
     if (i < s->cnt) goto body;
     if (lt(e)) {
-        func_0206e6ac(h, e->f0a, s->f1b, 0, 0);
+        UnitActor_QueueAnimationByUnit(h, e->f0a, s->f1b, 0, 0);
     }
     return -1;
 }

@@ -1,13 +1,13 @@
 #include "types.h"
-extern void func_0206dfac(u32 a, s16 *b);
+extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern s32 func_020d7770(s16 *p);
 s32 func_020d77c0(u32 *a, u32 *b)
 {
     s16 pa[3];
     s16 pb[3];
     s32 qa, qb;
-    func_0206dfac(*a, pa);
-    func_0206dfac(*b, pb);
+    UnitActor_GetRenderPositionByUnit(*a, pa);
+    UnitActor_GetRenderPositionByUnit(*b, pb);
     qa = func_020d7770(pa);
     qb = func_020d7770(pb);
     if (qa < qb) return -1;

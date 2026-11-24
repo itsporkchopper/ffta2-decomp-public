@@ -26,9 +26,9 @@ typedef struct {
     u32 w8;
 } W;
 
-extern G *data_ov009_02134e6c;
+extern G *gSaveMenu;
 extern W *UiElement_FindById(void *a, u32 b);
-extern void func_020afb64(void *w, u32 v);
+extern void UiElement_SetVisibleWithChildren(void *w, u32 v);
 extern void func_020afc78(void *w, u32 a, u32 v);
 extern void func_020b020c(void *w, u32 s, u32 z);
 extern void func_020b02dc(void *w, void *p, u32 z);
@@ -45,8 +45,8 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
 
     w = UiElement_FindById(p, 0x5c);
 
-    func_020afb64(w, 0);
-    g = data_ov009_02134e6c;
+    UiElement_SetVisibleWithChildren(w, 0);
+    g = gSaveMenu;
     if (g->w1c == 0) {
         return 1;
     }
@@ -54,37 +54,37 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
     if (e->w0 == 0) {
         if (g->w20 != idx) {
             w = UiElement_FindById(p, 0x2c);
-            func_020afb64(w, 1);
+            UiElement_SetVisibleWithChildren(w, 1);
             w = UiElement_FindById(p, 0x38);
-            func_020afb64(w, 0);
+            UiElement_SetVisibleWithChildren(w, 0);
         } else {
             w = UiElement_FindById(p, 0x2c);
-            func_020afb64(w, 0);
+            UiElement_SetVisibleWithChildren(w, 0);
             w = UiElement_FindById(p, 0x38);
-            func_020afb64(w, 1);
+            UiElement_SetVisibleWithChildren(w, 1);
         }
         w = UiElement_FindById(p, 0);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x16);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x44);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x46);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x49);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x4d);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x50);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x53);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x56);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x78);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x5a);
         w->w8 &= ~0x400000;
         w = UiElement_FindById(p, 0x5b);
@@ -97,38 +97,38 @@ u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
     } else {
         if (g->w20 != idx) {
             w = UiElement_FindById(p, 0);
-            func_020afb64(w, 1);
+            UiElement_SetVisibleWithChildren(w, 1);
             w = UiElement_FindById(p, 0x16);
-            func_020afb64(w, 0);
+            UiElement_SetVisibleWithChildren(w, 0);
         } else {
             w = UiElement_FindById(p, 0);
-            func_020afb64(w, 0);
+            UiElement_SetVisibleWithChildren(w, 0);
             w = UiElement_FindById(p, 0x16);
-            func_020afb64(w, 1);
+            UiElement_SetVisibleWithChildren(w, 1);
         }
         w = UiElement_FindById(p, 0x2c);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x38);
-        func_020afb64(w, 0);
+        UiElement_SetVisibleWithChildren(w, 0);
         w = UiElement_FindById(p, 0x44);
-        func_020afb64(w, 1);
+        UiElement_SetVisibleWithChildren(w, 1);
         w = UiElement_FindById(p, 0x46);
-        func_020afb64(w, 1);
+        UiElement_SetVisibleWithChildren(w, 1);
         w = UiElement_FindById(p, 0x49);
-        func_020afb64(w, 1);
+        UiElement_SetVisibleWithChildren(w, 1);
         w = UiElement_FindById(p, 0x4d);
-        func_020afb64(w, 1);
+        UiElement_SetVisibleWithChildren(w, 1);
         w = UiElement_FindById(p, 0x50);
-        func_020afb64(w, 1);
+        UiElement_SetVisibleWithChildren(w, 1);
         w = UiElement_FindById(p, 0x53);
-        func_020afb64(w, 1);
+        UiElement_SetVisibleWithChildren(w, 1);
         w = UiElement_FindById(p, 0x56);
-        func_020afb64(w, 1);
+        UiElement_SetVisibleWithChildren(w, 1);
         w = UiElement_FindById(p, 0x78);
         if (e->h20 & 0x8000) {
-            func_020afb64(w, 1);
+            UiElement_SetVisibleWithChildren(w, 1);
         } else {
-            func_020afb64(w, 0);
+            UiElement_SetVisibleWithChildren(w, 0);
         }
         w = UiElement_FindById(p, 0x5a);
         w->w8 |= 0x400000;

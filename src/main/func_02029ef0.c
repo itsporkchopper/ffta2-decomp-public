@@ -11,13 +11,13 @@ typedef struct {
     u32 pad228 : 3; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1;
 } G;
 extern G *data_021289dc;
-extern V func_ov000_01fff130(A *a, s32 b);
+extern V Curve_EvaluateVector(A *a, s32 b);
 extern s32 Map_IsLoaded(void);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern void func_02092234(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern void func_02091fe4(s16 *a, s16 *b, s16 *c, s32 d, s32 e, s32 f);
 extern s32 func_020f97d8(void);
-extern void func_0208fac0(s16 *a, s16 *b);
+extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern M *func_020f9acc(void);
 extern s32 func_02029d7c(s32 a);
 extern s32 func_02029dd8(s32 a);
@@ -26,7 +26,7 @@ extern s32 Battle_GetContext(void);
 extern double _dflt(s32 a);
 extern s32 _dfix(double d);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 func_0206deac(s32 a);
+extern s32 Unit_GetDirection(s32 a);
 extern void func_0206deec(s32 a, s16 *v);
 extern void func_0206df28(s32 a, s16 *v);
 extern s8 Unit_GetDataProperty(s32 a, s32 b);
@@ -46,7 +46,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
     s32 lr0;
     lr0 = self->f0f0;
     idx = self->f0f6;
-    *out = func_ov000_01fff130(a, lr0);
+    *out = Curve_EvaluateVector(a, lr0);
     switch (a->type) {
     default:
         if (Map_IsLoaded()) {
@@ -65,7 +65,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
     L_6:
         if (func_020f97d8() == 0) {
             s16 sx, sy;
-            func_0208fac0(&sx, &sy);
+            Map_GetViewPosition(&sx, &sy);
             out->x += ((sx + 0x80) << 12) / 100;
             out->y -= ((sy + 0x60) << 12) / 100;
             out->z = 0x14000;
@@ -163,7 +163,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
                 u8 p, q;
                 s8 q1 = 0, q0 = 0;
                 s32 neg = -1;
-                s32 k = func_0206deac(r7);
+                s32 k = Unit_GetDirection(r7);
                 if (h == 0) goto L_5;
                 switch (a->sub) {
                 case 0:

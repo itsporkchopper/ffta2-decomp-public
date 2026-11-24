@@ -3,7 +3,7 @@ extern void func_02084398(s32);
 extern void func_020882c4(void);
 extern void func_0204bed4(void);
 extern void func_02053260(void);
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 extern void Msg_LoadGroup();
 extern void func_020e1010(void);
 extern void func_020e6694(void);
@@ -25,7 +25,7 @@ void func_020838e4(s32 r4)
         func_020e1010();
         break;
     case 2:
-        switch (func_0201f568()) {
+        switch (Scene_GetSubmode()) {
         case 0:
             Msg_LoadGroup(8, 2, 1); Msg_LoadGroup(8, 3, 1); Msg_LoadGroup(8, 0xc, 1); Msg_LoadGroup(8, 0x25, 1); Msg_LoadGroup(8, 0xb, 1);
             break;

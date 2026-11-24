@@ -5,7 +5,7 @@ extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern BOOL func_02062228(u32, u32);
 extern s32 Unit_GetBattleSlotProperty(u32, u32);
 extern s32 abs(s32);
-extern u8 func_020475bc(s32, s32);
+extern u8 Dir_FromDelta(s32, s32);
 /* best lives in the unused fourth argument register slot (r3 is never read) */
 u8 func_02064f50(u32 a, s32 b, s32 c, s32 best)
 {
@@ -46,6 +46,6 @@ next:
     i++;
 cond:
     if (i < cnt) goto body;
-    if (xo != 0 || yo != 0) return func_020475bc(xo, yo);
+    if (xo != 0 || yo != 0) return Dir_FromDelta(xo, yo);
     return Rand_NextU16() % 4;
 }

@@ -19,9 +19,9 @@ extern u32 Unit_GetBattleSlotProperty(u32 id, u32 k);
 extern s32 func_020c4200(u8 *s, s32 k, u32 n);
 extern void func_020c41a4(u8 *s, s32 i, u8 *r, u8 *q);
 extern s32 func_02044308(u32 a, u32 b);
-extern u32 func_0205d774(u32 a, u32 b);
+extern u32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 func_020fae00(u8 *p, u32 a, u32 b);
-extern u32 func_0205ea6c(u32 a, s32 b);
+extern u32 Unit_GetNthWeapon(u32 a, s32 b);
 extern s32 func_02045f50(u8 *p, u32 a, u32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_020c60ec(u8 *s);
 extern void func_020c60fc(u8 *s);
@@ -87,7 +87,7 @@ cn:
 bm:
     func_020c41a4(self, m, &x, &y);
     if (func_02044308(x, y) == 0) goto nm;
-    q = func_0205d774(x, y);
+    q = Unit_FindAtTile(x, y);
     if (s0 != 0) {
         s0[0] = x;
         s0[1] = y;
@@ -100,7 +100,7 @@ bm:
     goto ck;
 bk:
     id = arr[k].a;
-    cnt2 = func_02045f50(tab, *(u32 *)self, func_0205ea6c(*(u32 *)self, 0), id, 0x10, x, y, (s8)x, (s8)y);
+    cnt2 = func_02045f50(tab, *(u32 *)self, Unit_GetNthWeapon(*(u32 *)self, 0), id, 0x10, x, y, (s8)x, (s8)y);
     if (cnt2 == 0) goto nk;
     func_020c60ec(self);
     w = self + 0x80 + *(s32 *)(self + 0x74) * 0x802;

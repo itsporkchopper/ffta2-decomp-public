@@ -21,13 +21,13 @@ extern s32 func_ov011_021339c4(Self *);
 extern s32 func_ov011_02133a04(Self *);
 extern s32 func_ov011_02133a44(Self *);
 extern s32 func_0205395c(s32);
-extern void func_020538e0(s32);
+extern void Obj_SetCurrentById(s32);
 extern s32 func_020956f4(void);
-extern void func_020e0ac0(s32, s32, s32, s32);
+extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void func_020a0798(s32);
 extern void func_020a0670(s32);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
-extern s32 func_ov011_0213f328(void *, void *, s32, u32);
+extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
 extern void func_020a2ae8(s32);
 extern void func_ov011_02140d58(void *);
 extern s32 Stub_ReturnZero(void *, s32);
@@ -60,7 +60,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
         case 7:
             if (self->obj[0][2] == 0x10) {
                 if (func_0205395c(self->h) == 0) {
-                    func_020538e0(self->h);
+                    Obj_SetCurrentById(self->h);
                 }
                 self->st = 1;
             }
@@ -79,7 +79,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
                 if (!self->f1) {
                     self->st = 0;
                 } else {
-                    func_020e0ac0(0, 0x26, 0x23de, 0);
+                    UiTextPanel_Show(0, 0x26, 0x23de, 0);
                     func_020a0798(5);
                     func_020a0670(0);
                     self->st = 5;
@@ -95,7 +95,7 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
             self->st = 0xa;
             break;
         case 10:
-            if (func_ov011_0213f328(&self->h84, &self->b599, 0, self->w59c) != 0) {
+            if (PartyMenu_PollWindowInput(&self->h84, &self->b599, 0, self->w59c) != 0) {
                 if (self->b599 == 0) {
                     func_ov011_02140d58(self->obj);
                 }

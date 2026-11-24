@@ -29,7 +29,7 @@ extern u8 data_ov003_0213ee5c[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern void *func_020a4120(void *, void *, void *, s32);
 extern u32 func_020a3828(void *, void *, s32);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void func_020a362c(void *, void *);
 extern void func_020a36ac(void *, void *, s32, u32);
 extern s32 func_020a34f8(void *, s32);
@@ -75,7 +75,7 @@ c1:
         r = func_020a3828(h, src + off, 0x200) & 0xff;
         one = 1;
         for (;;) {
-            if (func_020a3ef4() != 0) break;
+            if (UiResource_AreLoadsComplete() != 0) break;
             self->wait(one);
         }
         gWorldMap->f836c = h;

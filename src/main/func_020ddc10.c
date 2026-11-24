@@ -92,7 +92,7 @@ extern void *UiElement_FindById(void *p, s32 n);
 extern void func_020b0b84(void *p, s32 v);
 extern Dim *UiTexture_GetRect(void *a, s32 b);
 extern void func_020afb54(void *p, void *f, Obj *o, s32 c);
-extern void func_020afb64(void *p, s32 v);
+extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
 extern void func_020b039c(void *p);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void func_020b2574(Obj *o, const void *t);
@@ -164,7 +164,7 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         o->f96 = dm->f6;
         p2 = UiElement_FindById(o->f24, ent->h2);
         func_020afb54(p2, func_020dd5b8, o, (o->f85 == 0 ? 2 : 3) & 0xff);
-        func_020afb64(UiElement_FindById(o->f24, ent->h4), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(o->f24, ent->h4), 0);
         p2 = UiElement_FindById(o->f24, ent->h6);
         p2->f8 |= 0x40000000;
         func_020b039c(UiElement_FindById(o->f24, ent->h30));

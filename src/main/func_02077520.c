@@ -37,9 +37,9 @@ extern void Unit_SetFlag(u32, u32, u32);
 extern void func_020709c0(u8 *, u32, s32, s32, s32, u16);
 extern u32 Unit_GetBattleSlotProperty(u32, s32);
 extern u32 Unit_GetProperty(u32, u32);
-extern u8 func_020475bc(s32, s32);
+extern u8 Dir_FromDelta(s32, s32);
 extern void func_02065db0(u32, s32);
-extern u16 func_0205ea6c(u32, s32);
+extern u16 Unit_GetNthWeapon(u32, s32);
 extern s32 func_02045c74(u32, u32, u32);
 extern u16 func_020623ec(u32);
 extern u16 func_020b68b0(u32);
@@ -55,7 +55,7 @@ extern s32 func_02047068(u16);
 extern void func_02045a0c(u8 *, s32);
 extern s32 func_0207702c(u32, u8 *, u8 *, s32, u8 *, u16);
 extern s32 func_02048cf4(u16);
-extern u32 func_0205d774(u32, u32);
+extern u32 Unit_FindAtTile(u32, u32);
 extern s32 func_02071c1c(u8 *, u32, u32, u32);
 extern s32 func_020770c4(u8 *, A *, E *, s32, s32);
 extern s32 func_02070acc(Rs *, L *);
@@ -216,11 +216,11 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         e->f38 = d->f8;
         hx = (u8)Unit_GetBattleSlotProperty(e->f38, 0x2e);
         hy = (u8)Unit_GetBattleSlotProperty(e->f38, 0x2f);
-        func_02065db0(a3, func_020475bc((s8)((s8)hx - (s8)p4), (s8)((s8)hy - (s8)p5)));
+        func_02065db0(a3, Dir_FromDelta((s8)((s8)hx - (s8)p4), (s8)((s8)hy - (s8)p5)));
         p4 = hx;
         p5 = hy;
     }
-    e->f2e = func_0205ea6c(e->f38, 0);
+    e->f2e = Unit_GetNthWeapon(e->f38, 0);
     if (func_02045c74(a3, (u16)d->fc, e->f2e) != 0) e->f2c |= 0x20;
     e->f32 = func_020623ec(e->f38);
     if (p7 == 0 && !flg(e->f38, 0x10)) {
@@ -259,7 +259,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
     if (r5 == p4 && r6 == p5) {
         e->f34 = Unit_GetBattleSlotProperty(e->f38, 0x30);
     } else {
-        e->f34 = func_020475bc((s16)(r5 - p4), (s16)(r6 - p5));
+        e->f34 = Dir_FromDelta((s16)(r5 - p4), (s16)(r6 - p5));
     }
     if (p7 == 0) func_02065db0(e->f38, e->f34);
     sac = 0;
@@ -310,7 +310,7 @@ u32 func_02077520(u32 p0, u8 *g0, A *d0, u32 a3, u8 p4, u8 p5, u16 p6, s32 p7, v
         goto c77ca8;
     b77c50:
         {
-            u32 t = func_0205d774(((Pt *)sc8)[r5].x, ((Pt *)sc8)[r5].y);
+            u32 t = Unit_FindAtTile(((Pt *)sc8)[r5].x, ((Pt *)sc8)[r5].y);
             if (t != 0 && func_02071c1c(g, id, e->f38, t) != 0) {
                 *(Pt *)sc8 = ((Pt *)sc8)[r5];
                 goto d77cb4;
@@ -445,7 +445,7 @@ b780e8:
     s88 = func_02062e9c(r6, id);
     G8(0xc937) = 0;
     if (d->kind == 4 && d->b2 == 0) {
-        if (func_0205ea6c(e->f38, 1) != 0) G8(0xc937) = 1;
+        if (Unit_GetNthWeapon(e->f38, 1) != 0) G8(0xc937) = 1;
     }
     s38 = func_020621f8(r6);
     s34 = Unit_TestFlagSafe(r6, 2);
@@ -541,7 +541,7 @@ l78744:
         goto l7926c;
     }
     if (r6 != 0 && func_020635a4(r6) == 0) func_02067010(r6);
-    r->u.el[0].f6 = func_0205ea6c(e->f38, G8(0xc937));
+    r->u.el[0].f6 = Unit_GetNthWeapon(e->f38, G8(0xc937));
     func_020758d8(g, r->u.el, res, r7, s8c, s88, 0, 0, p13 ? 0 : e->f38, r6, r->u.el[0].f6, id, d->kind, p8, 1);
     func_02075690(p0, res, r7, e->f38, r6);
     sc0 = (R *)((u8 *)r + 0x98);
@@ -593,7 +593,7 @@ l78744:
         sb0 = 1;
         s98 = func_02077200(res + r7, p0, g, d, e, p4, p5, x7c, y78, p7, 0, p8);
     }
-    if (scc->b21 != 0 && func_0205ea6c(e->f38, 1) != 0) {
+    if (scc->b21 != 0 && Unit_GetNthWeapon(e->f38, 1) != 0) {
         s8 sy;
         s8 sx;
         if (r6 == 0) {
@@ -605,7 +605,7 @@ l78744:
         }
         G8(0xc937) = 1;
         if (d->kind == 4 && d->b2 != 0) G8(0xc937) = 0;
-        ((u16 *)sc0)[3] = func_0205ea6c(e->f38, G8(0xc937));
+        ((u16 *)sc0)[3] = Unit_GetNthWeapon(e->f38, G8(0xc937));
         if (r6 == 0) {
             r7 = 0;
             goto l78fc0;
@@ -707,7 +707,7 @@ l7926c:
             goto n79a14;
         case 0x339:
             func_02076080(r, 0x1f);
-            r->dir = func_020475bc((s8)(p4 - x7c), (s8)(p5 - y78));
+            r->dir = Dir_FromDelta((s8)(p4 - x7c), (s8)(p5 - y78));
             r->u.el[0].f8 |= 0x100;
             {
                 s32 k;
@@ -777,7 +777,7 @@ l7926c:
             d168.f3 = 0;
             d168.f4 = 0;
             r7 = func_02070acc(res, &d168);
-            r->dir = func_020475bc((s8)(p4 - x7c), (s8)(p5 - y78));
+            r->dir = Dir_FromDelta((s8)(p4 - x7c), (s8)(p5 - y78));
             r = func_0207b8dc(e, 0, 1);
             r->dir = e->f34;
             *(B44 *)((u8 *)r + 0x1c) = buf2c4;
@@ -788,7 +788,7 @@ l7926c:
             *(B16 *)((u8 *)r + 0x3c) = *(B16 *)&buf2c4;
             s8c = func_02062df8(e->f38, (u16)e->a.fc);
             s88 = func_02062e9c(e->f38, (u16)e->a.fc);
-            r->u.el[0].f6 = func_0205ea6c(e->f38, 0);
+            r->u.el[0].f6 = Unit_GetNthWeapon(e->f38, 0);
             func_020758d8(g, r->u.el, res, r7, s8c, s88, 0, 0, 0, e->f38, 0, 0, 0, p8, 1);
             s70 = 0;
             if (func_02076354(res, r7) != 0) s70 = 1;
@@ -797,7 +797,7 @@ l7926c:
                 Dir_GetDelta(e->f34, &q.q137, &q.q136);
                 q.q137 *= -1;
                 q.q136 *= -1;
-                s70 |= func_02076bb8(g, x7c, y78, 0x31f, r6, e->f38, r, p8, p7, func_020475bc(q.q137, q.q136), 0, 1, wk308);
+                s70 |= func_02076bb8(g, x7c, y78, 0x31f, r6, e->f38, r, p8, p7, Dir_FromDelta(q.q137, q.q136), 0, 1, wk308);
             }
             if (func_020621f8(e->f38) != 0 || Unit_TestFlagSafe(e->f38, 2) != 0) {
                 func_020766e8(e->f38, Unit_TestFlagSafe(e->f38, 2), 0, s70, s6c, 0, 0, p8);
@@ -854,7 +854,7 @@ c79aa0:
         sb8 = 0;
         goto c79d34;
     b79c00:
-        if (func_0205d774(sc4[0], sc4[1]) == 0) {
+        if (Unit_FindAtTile(sc4[0], sc4[1]) == 0) {
             s32 hv;
             u8 dirv;
             if (func_020984d8(-1) == 0) goto l79d44;
@@ -902,7 +902,7 @@ l79d44:
             sb8 = 0;
             goto c7a154;
         b79e4c:
-            if (func_0205d774(sc4[0], sc4[1]) != 0) goto n7a13c;
+            if (Unit_FindAtTile(sc4[0], sc4[1]) != 0) goto n7a13c;
             if (func_0205cc84(tl[k3], (s8)sc4[0], (s8)sc4[1]) == 0) goto n7a13c;
             s50 = (u8 *)Unit_GetProperty(tl[k3], 1);
             if (scc->b1 == 0 && p9 == 0 && e->f38 == tl[k3]) goto n7a164;
@@ -934,7 +934,7 @@ l79d44:
                 if (func_020763c4(res214, cnt) == 0) goto n7a13c;
                 r = func_0207b8dc(e, 0, 0);
                 r->f10 = tl[k3];
-                r->u.el[0].f6 = func_0205ea6c(e->f38, 0);
+                r->u.el[0].f6 = Unit_GetNthWeapon(e->f38, 0);
                 s50[8] = sc4[0];
                 s50[9] = sc4[1];
                 func_02065db0(tl[k3], Rand_NextU32(0) & 3);

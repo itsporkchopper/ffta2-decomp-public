@@ -17,7 +17,7 @@ typedef struct {
     Fs f98;
 } O;
 extern El *UiElement_FindById(void *p, u32 id);
-extern void func_020afb64(El *e, u32 v);
+extern void UiElement_SetVisibleWithChildren(El *e, u32 v);
 extern void func_020afc78(El *e, u32 a, u32 b);
 extern u32 Unit_GetProperty(void *o, u32 a);
 extern void func_020b020c(El *e, u32 a, u32 b);
@@ -48,12 +48,12 @@ void func_020fd948(O *o)
     } else {
         e = UiElement_FindById((u8 *)o + 0x24, 8);
     }
-    func_020afb64(e, 0);
+    UiElement_SetVisibleWithChildren(e, 0);
     r5 = (u16)Unit_GetProperty(o->f80, 9);
     func_020b020c(UiElement_FindById((u8 *)o + 0x24, 0x2a), r5, 0);
     func_020afc78(UiElement_FindById((u8 *)o + 0x24, 0x1a), 0, o->b87);
     if (o->f98.b1 != 0) {
-        func_020afb64(UiElement_FindById((u8 *)o + 0x24, 0x1d), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)o + 0x24, 0x1d), 0);
     } else {
         func_020afc78(UiElement_FindById((u8 *)o + 0x24, 0x36), 0, o->h88);
         e = UiElement_FindById((u8 *)o + 0x24, 0x1e);
@@ -78,5 +78,5 @@ void func_020fd948(O *o)
         *(u32 *)&o->f98 |= 4;
         return;
     }
-    func_020afb64(UiElement_FindById((u8 *)o + 0x24, 0x25), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)o + 0x24, 0x25), 0);
 }

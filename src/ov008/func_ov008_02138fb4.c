@@ -39,7 +39,7 @@ typedef struct {
 extern void func_020b491c(u32 a, u32 b, u32 c);
 extern X *UiElement_FindById(u32 a, u32 b);
 extern void func_020b02dc(void *p, u32 a, u32 b);
-extern void func_020afb64(void *p, u8 a);
+extern void UiElement_SetVisibleWithChildren(void *p, u8 a);
 extern u32 func_020b8978(u32 a);
 extern void func_020afc78(void *p, u32 a, u32 b);
 extern void func_020afcdc(void *p, u32 a);
@@ -65,12 +65,12 @@ u32 func_ov008_02138fb4(O *o, u32 a1, u32 a2, u32 n)
     func_020b491c(o->f7c, a2, n);
     func_020b02dc(UiElement_FindById(r8, 0xc), e->f0, 0);
     x = UiElement_FindById(r8, 0xd);
-    func_020afb64(x, r7);
+    UiElement_SetVisibleWithChildren(x, r7);
     if (r7 != 0) {
         func_020afc78(x, 0, func_020b8978(e->a));
     }
     x = UiElement_FindById(r8, 5);
-    func_020afb64(x, r7);
+    UiElement_SetVisibleWithChildren(x, r7);
     if (r7 != 0) {
         func_020afcdc(x, e->b);
     }

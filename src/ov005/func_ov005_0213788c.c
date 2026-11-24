@@ -10,16 +10,16 @@ extern void func_ov005_02137160(void);
 extern void func_ov005_021376b8(void);
 extern void func_ov005_021374c0(void);
 extern void func_020e0efc(s32, s32, s32);
-extern void func_020e0ac0(s32, s32, s32, s32);
+extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void UiObj_SetVisible(void *, s32);
 extern u32 Pad_GetPressed(void);
-extern s32 func_020e0cc0(s32);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void func_020ca4ac(void);
 extern void func_020a2ae8(s32);
 extern void func_020e0bfc(s32, s32);
 extern void Pad_ClearPressed(void);
-extern void func_020e0b90(s32);
+extern void UiTextPanel_HideById(s32);
 extern void UiObj_RequestDestroy(void *);
 extern s32 func_020b204c(void *);
 
@@ -33,9 +33,9 @@ void func_ov005_0213788c(C *c)
     b = UiObj_Create(0, 0x1c4, func_ov005_021376b8, 0);
     func_ov005_021374c0();
     func_020e0efc(0, 0, -0xac);
-    func_020e0ac0(0, 0x80, 0x3e98, 0);
+    UiTextPanel_Show(0, 0x80, 0x3e98, 0);
     func_020e0efc(2, 0, 0xad);
-    func_020e0ac0(1, 0x81, 0x23de, 0);
+    UiTextPanel_Show(1, 0x81, 0x23de, 0);
     UiObj_SetHitTestEnabled(b->p, 0);
     UiObj_SetVisible(b, 0);
     for (;;) {
@@ -43,7 +43,7 @@ void func_ov005_0213788c(C *c)
         if (s > 1) break;
         if (s == 1) {
             r = Pad_GetPressed();
-            if (func_020e0cc0(0x80) == 3) {
+            if (UiTextPanel_GetTouchStateById(0x80) == 3) {
                 r = 0x400;
                 func_020ca4ac();
                 c->cb(1);
@@ -79,8 +79,8 @@ void func_ov005_0213788c(C *c)
         }
         c->cb(1);
     }
-    func_020e0b90(0x80);
-    func_020e0b90(0x81);
+    UiTextPanel_HideById(0x80);
+    UiTextPanel_HideById(0x81);
     UiObj_RequestDestroy(a);
     UiObj_RequestDestroy(b);
 w1:

@@ -47,7 +47,7 @@ extern Slot data_02127f28[8];
 extern void func_02036c8c(u32);
 extern void func_020304b8(u32);
 extern void func_02036c9c(void);
-extern void func_020304c8(void);
+extern void Mem_ResetAllocMode(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
 extern Obj *func_020279c0(Req *);
@@ -68,7 +68,7 @@ bd:
     s = &data_02127f28[i];
     if (s->id == 0) {
         func_02036c9c();
-        func_020304c8();
+        Mem_ResetAllocMode();
         return 0;
     }
     if (s->id == d) goto found;
@@ -78,12 +78,12 @@ c:
 found:
     if (i == 8) {
         func_02036c9c();
-        func_020304c8();
+        Mem_ResetAllocMode();
         return 0;
     }
     if (s->f18 < 5) {
         func_02036c9c();
-        func_020304c8();
+        Mem_ResetAllocMode();
         return 0;
     }
     MI_CpuFill8(&req, 0, 0x22c);
@@ -115,10 +115,10 @@ found:
     o->f214 = 0;
     o->f218 = 0;
     func_02036c9c();
-    func_020304c8();
+    Mem_ResetAllocMode();
     return s->id;
     }
     func_02036c9c();
-    func_020304c8();
+    Mem_ResetAllocMode();
     return 0;
 }

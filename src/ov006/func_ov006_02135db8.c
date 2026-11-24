@@ -30,7 +30,7 @@ extern G *data_ov006_02136200;
 extern volatile s8 data_021318a6;
 extern u8 *func_020e89a0(void);
 extern u16 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca90c(s32, u8, u8);
 extern s32 func_020cad30(s32);
@@ -47,7 +47,7 @@ void func_ov006_02135db8(void)
     s32 j;
     S4 *q;
     u8 b[2];
-    if (func_020ca450() & 1) {
+    if (Touch_GetFlags() & 1) {
         if (Touch_GetPos(&b[1], &b[0]) != 0) {
             if (func_020ca90c(0, b[1], b[0]) == 0) {
                 s32 x = pp->x;

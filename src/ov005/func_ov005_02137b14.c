@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_ov005_021330dc(u32);
-extern u8 *func_ov005_02133088(s32, s32, s32, s32, s32);
+extern u8 *AuctionSub_QueueSprite(s32, s32, s32, s32, s32);
 extern void func_ov005_0213307c(u8 *);
 
 typedef struct { u32 a; u32 b; } S6;
@@ -13,7 +13,7 @@ void func_ov005_02137b14(S7 *obj)
     S6 *s;
     func_ov005_021330dc(0x8019);
     s = obj->p;
-    e = func_ov005_02133088(8, 0x80, (s->b << 5) + 0x60, 0, 2);
+    e = AuctionSub_QueueSprite(8, 0x80, (s->b << 5) + 0x60, 0, 2);
     do {
         obj->cb(2);
         (*(s16 *)(e + 6))++;

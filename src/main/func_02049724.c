@@ -11,7 +11,7 @@ extern void func_0206ddd4(s32 a, s32 b, u32 c);
 extern s32 func_0206dd80(void);
 extern void func_02049578(u32 a, O *o);
 extern u8 *Battle_GetContext(void);
-extern void func_020642b0(u8 *p, u32 a, u32 b);
+extern void UnitActor_QueueStateAnimationByUnit(u8 *p, u32 a, u32 b);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *p, u32 a);
 void func_02049724(N *n, O *o)
 {
@@ -73,7 +73,7 @@ body:
         func_02049578(n->f10, o);
         func_02091a9c(*(u16 *)((u8 *)n + 0x14));
         func_02049b38(0x90e6, 5, o);
-        func_020642b0(Battle_GetContext() + 0x9db8, n->f10, 0);
+        UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x9db8, n->f10, 0);
         i = 1;
         goto d8;
     m8: o->f(i);

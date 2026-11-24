@@ -40,9 +40,9 @@ extern u32 *Mem_AllocHeap5Tail(u32 n);
 extern void func_0206e814(u32 id, s32 a, s32 b, void *fn, void *arg);
 extern void func_0207db24();
 extern void func_0206ca10(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
-extern void func_0206e100(u32 id);
+extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
 extern void func_0207d55c(O *o, u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void func_0206e6ac(u32 id, u32 a, u32 b, u32 c, u32 d);
+extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern s32 func_0207da14(E *e);
 extern void func_0206e668(u32 id, s32 b);
 extern s32 func_0207da88(E *e);
@@ -178,7 +178,7 @@ kcond:
         if (it >= &e->it[e->b1a]) over = 1;
         if (e->f14 != 0) {
             if (over || e->b1b_6) {
-                func_0206e100(h);
+                UnitActor_QueueAnimationWaitByUnit(h);
                 func_0207d55c(o, o->f0c->f38, e->f14, h, 0, o->f0c->b34);
             }
         }
@@ -186,11 +186,11 @@ kcond:
     if (flag18 != 0) {
         switch (e->h18 < 0xff) {
         default:
-            func_0206e100(h);
-            func_0206e6ac(h, e->h18, 0xff, 2, 1);
+            UnitActor_QueueAnimationWaitByUnit(h);
+            UnitActor_QueueAnimationByUnit(h, e->h18, 0xff, 2, 1);
             break;
         case 0:
-            func_0206e100(h);
+            UnitActor_QueueAnimationWaitByUnit(h);
         }
     }
     o->b23 = o->b23 + 1;

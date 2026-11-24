@@ -15,13 +15,13 @@ extern SP data_02115774;
 extern SP data_02116774;
 extern s16 data_02117674[];
 extern s16 data_02114774[];
-extern V func_ov000_01fff130(A *a, s32 b);
+extern V Curve_EvaluateVector(A *a, s32 b);
 extern s32 Map_IsLoaded(void);
 extern void func_0208a5f0(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern s32 func_02092234(s16 *a, s16 *b, s16 *c, s32 d, u8 e);
 extern void func_02091fe4(s16 *a, s16 *b, s16 *c, s16 d, s16 e, s16 f);
 extern s32 func_020f97d8(void);
-extern s32 func_0208fac0(s16 *a, s16 *b);
+extern s32 Map_GetViewPosition(s16 *a, s16 *b);
 extern Mt *func_020f9acc(void);
 extern s32 func_02029d7c(s32 a);
 extern s32 func_02029dd8(s32 a);
@@ -30,7 +30,7 @@ extern u32 Battle_GetContext(void);
 extern double _dflt(s32 a);
 extern s32 _dfix(double d);
 extern u8 *UnitActor_FindByUnit(u8 *a, s32 b);
-extern s32 func_0206deac(s32 a);
+extern s32 Unit_GetDirection(s32 a);
 extern void func_0206deec(s32 a, s16 *v);
 extern void func_0206df28(s32 a, s16 *v);
 extern s32 Unit_GetDataProperty(s32 a, s32 b);
@@ -53,7 +53,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     Mt mc, m8, m4;
     s16 vv[4];
     s32 r7;
-    loc = func_ov000_01fff130(a, self->f0f0);
+    loc = Curve_EvaluateVector(a, self->f0f0);
     switch (a->type) {
     default:
         if (Map_IsLoaded()) {
@@ -69,7 +69,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
     L_6:
         if (func_020f97d8() == 0) {
             s16 sx, sy;
-            func_0208fac0(&sx, &sy);
+            Map_GetViewPosition(&sx, &sy);
             loc.x = (s32)((u32)loc.x + (u32)(((sx + 0x80) * 0x1000) / 100));
             loc.y = (s32)((u32)loc.y - (u32)(((sy + 0x60) * 0x1000) / 100));
             loc.z = 0x14000;
@@ -77,7 +77,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
         FIN;
     case 7: {
         s16 sx, sy;
-        func_0208fac0(&sx, &sy);
+        Map_GetViewPosition(&sx, &sy);
         if (func_020f97d8() == 0) goto L_6;
         loc.y = (s32)((u32)loc.y + (u32)(0x1eb8));
         FIN;
@@ -134,7 +134,7 @@ s32 func_0202ac50(A *a, S *self, Mt *m, Mt *out)
             u8 *h = UnitActor_FindByUnit((u8 *)(Battle_GetContext() + 0x1b8 + 0x9c00), r7);
             u8 p, q;
             s8 q1 = 0, q0 = 0;
-            s32 k = func_0206deac(r7);
+            s32 k = Unit_GetDirection(r7);
             if (h == 0) goto L_5;
             switch (a->sub) {
             case 0:

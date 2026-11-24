@@ -52,7 +52,7 @@ extern void func_020b3be0(void *, s32, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern void func_020b02dc(void *, u32, s32);
 extern u8 func_020b0b98(void *);
-extern void func_020b0b90(void *, u8);
+extern void UiImage_SetTextureRectIndex(void *, u8);
 extern void UiImage_SetPaletteIndex(void *, u8);
 extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
@@ -126,7 +126,7 @@ s32 func_ov011_02137a00(Self *self) {
         r5 = 1;
         break;
     }
-    func_020b0b90(o, v);
+    UiImage_SetTextureRectIndex(o, v);
     UiImage_SetPaletteIndex(o, r5);
     {
         u16 h22 = self->h22;

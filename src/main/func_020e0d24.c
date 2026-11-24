@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u8 pad[0x24]; u8 sub[0x5e]; u16 h82; } P;
-extern P *func_020df1ac(s32);
+extern P *UiTextPanel_FindById(s32);
 extern void *UiElement_FindById(void *, u32);
 extern void func_020b020c(void *, u32, u32);
 void func_020e0d24(s32 a, u32 b)
 {
-    P *p = func_020df1ac(a);
+    P *p = UiTextPanel_FindById(a);
     if (p == 0) return;
     p->h82 = b;
     func_020b020c(UiElement_FindById(p->sub, 2), b, 0);

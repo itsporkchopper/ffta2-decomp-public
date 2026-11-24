@@ -4,7 +4,7 @@ extern const u8 data_0211b708[];
 extern s16 data_02114774[];
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u8 *UiElement_FindById(void *a, s32 b);
-extern void func_020b0b90(void *a, u8 b);
+extern void UiImage_SetTextureRectIndex(void *a, u8 b);
 void func_020fe700(O *o)
 {
     u32 n;
@@ -32,5 +32,5 @@ void func_020fe700(O *o)
     if (++o->b85 < 0x10) return;
     o->b85 = 0;
     if (++o->b84 >= 4) o->b84 = 0;
-    func_020b0b90(UiElement_FindById((u8 *)o + 0x24, 0xe), o->b84 + 0x43);
+    UiImage_SetTextureRectIndex(UiElement_FindById((u8 *)o + 0x24, 0xe), o->b84 + 0x43);
 }

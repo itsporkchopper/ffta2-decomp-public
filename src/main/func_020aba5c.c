@@ -4,7 +4,7 @@ extern S data_02130174;
 extern void *data_0213050c;
 extern void func_02112114(void);
 extern void func_020a1b3c(s32);
-extern void *func_021143f0(s32, s32);
+extern void *ResourceHeap_Alloc(s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void Mem_FreeThunk(void *);
 #pragma opt_propagation off
@@ -18,7 +18,7 @@ void func_020aba5c(void) {
     func_020a1b3c(0);
     data_02130174.f14 = 11;
     data_02130174.f2c = 0;
-    q = func_021143f0(4, 0x579c);
+    q = ResourceHeap_Alloc(4, 0x579c);
     s = &data_02130174; pp = &data_0213050c; a = s->f50; *pp = q; MI_CpuCopy8(a, q, 0x579c);
     Mem_FreeThunk(data_02130174.f50);
     data_02130174.f50 = 0;

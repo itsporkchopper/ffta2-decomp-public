@@ -1,0 +1,13 @@
+#include "types.h"
+
+extern u8 *gClanPubWindow;
+extern u32 data_ov007_021428d8;
+extern u32 func_020e51f0(u32 a, void *b);
+
+u32 ClanPub_GetResource(void)
+{
+    if (gClanPubWindow == 0) {
+        return 0;
+    }
+    return func_020e51f0(*(u32 *)(gClanPubWindow + 0x2d4), &data_ov007_021428d8);
+}

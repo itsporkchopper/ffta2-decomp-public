@@ -19,7 +19,7 @@ typedef struct {
     u32 f6 : 1;
 } S;
 
-extern S data_0212903c[];
+extern S gSndPlayers[];
 
 typedef struct { u8 b[16]; } E;
 typedef struct { u16 a; u16 i; } H;

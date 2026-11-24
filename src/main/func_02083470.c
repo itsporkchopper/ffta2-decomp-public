@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x800]; s32 f800; } Buf;
 extern struct { u32 p; u32 f4; } data_0212e4a4;
 extern void func_01ff94dc(En *);
 extern s32 func_01ff92cc(Buf *);
-extern En *func_01ff9580(Buf *);
+extern En *GraphicsTransferQueue_GetWriteEntry(Buf *);
 extern void func_01ff9534(Buf *);
 extern void Mem_FreeAny(u32);
 BOOL func_02083470(Buf *buf, u32 id, u32 c, u32 d, u32 e, u32 f)
@@ -22,7 +22,7 @@ BOOL func_02083470(Buf *buf, u32 id, u32 c, u32 d, u32 e, u32 f)
     } else {
         En *t;
         if (func_01ff92cc(buf) == 0) {
-            t = func_01ff9580(buf);
+            t = GraphicsTransferQueue_GetWriteEntry(buf);
             t->id = (u8)id;
             t->a = d;
             t->b = c;

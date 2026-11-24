@@ -12,7 +12,7 @@ extern void func_02099e50(s32, s32);
 extern P *func_02094160(u8);
 extern s32 Unit_GetProperty(void *, s32);
 extern void func_020bc948(void);
-extern s32 func_0206deac(void *);
+extern s32 Unit_GetDirection(void *);
 extern s32 Unit_GetDataProperty(void *, s32);
 
 static inline BOOL zero6(void *t)
@@ -68,7 +68,7 @@ S *func_02099b98(A *a, u8 *b, s32 c)
         if ((b[5] >> 7) & 1) fl = (b[5] >> 6) & 1;
         if (t->f12 == 0xf) {
             if (zero6(p)) goto one;
-            switch (func_0206deac(p)) {
+            switch (Unit_GetDirection(p)) {
             case 0: t->f12 = 1; break;
             case 2: t->f12 = 0; break;
             case 3: t->f12 = 2; break;

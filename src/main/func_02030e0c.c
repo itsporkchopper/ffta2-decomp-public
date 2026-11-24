@@ -20,8 +20,8 @@ typedef struct O {
 } O;
 extern void func_02029174(u16 h, s32 z, O *o, s32 x, s32 a, s32 b);
 extern u8 *func_020290b4(void *h, u32 id);
-extern void func_ov000_01ffd224(void *a);
-extern void func_ov000_01ffd29c(V4 *a, V4 *b);
+extern void Mtx_SetCurrent(void *a);
+extern void Mtx_TransformPoint(V4 *a, V4 *b);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern s32 func_0202ec9c(S *s);
 extern void MTX_Identity44_(void *a);
@@ -63,8 +63,8 @@ s32 func_02030e0c(O *o, S *s, s32 t)
             o->f08 = func_020290b4(s->f10, o->f0c->h226);
         }
         if (o->f08 != 0) {
-            func_ov000_01ffd224(o->f08);
-            func_ov000_01ffd29c(&o->v40, &o->v50);
+            Mtx_SetCurrent(o->f08);
+            Mtx_TransformPoint(&o->v40, &o->v50);
         }
         break;
     case 6:
@@ -73,8 +73,8 @@ s32 func_02030e0c(O *o, S *s, s32 t)
         if (r != 0) {
             MI_CpuCopy8(r, o->b130, 0x80);
             o->f08 = o->b130;
-            func_ov000_01ffd224(o->f08);
-            func_ov000_01ffd29c(&o->v40, &o->v50);
+            Mtx_SetCurrent(o->f08);
+            Mtx_TransformPoint(&o->v40, &o->v50);
         }
         break;
     case 7:
@@ -83,8 +83,8 @@ s32 func_02030e0c(O *o, S *s, s32 t)
             r = func_020290b4(s->f10, o->h1e4);
             o->f08 = r;
             if (r != 0) {
-                func_ov000_01ffd224(r);
-                func_ov000_01ffd29c(&o->v40, &o->v50);
+                Mtx_SetCurrent(r);
+                Mtx_TransformPoint(&o->v40, &o->v50);
                 if (((R *)s->f104)->f0c->b223 == 9) {
                     MI_CpuCopy8(o->f08, o->b130, 0x80);
                     o->f08 = o->b130;

@@ -24,8 +24,8 @@ extern G6 data_02132634;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
-extern void func_02101bc0(void *p, u32 a, u32 b);
-extern BOOL func_02101c54(void *p);
+extern void MenuGraphics_BeginResourceLoad(void *p, u32 a, u32 b);
+extern BOOL MenuGraphics_FinishResourceLoad(void *p);
 extern BOOL func_02101f58(void *p);
 extern BOOL func_021022bc(void *p);
 extern BOOL func_021026a4(void *p);
@@ -36,7 +36,7 @@ extern void func_0210241c(void *p, u32 a);
 extern void func_0210289c(void *p);
 extern void func_021025a8(void *p, u32 a, u32 b);
 extern u32 G2S_GetBG2ScrPtr(void);
-extern u32 func_021143f0(u32 a, u32 b);
+extern u32 ResourceHeap_Alloc(u32 a, u32 b);
 extern void func_0210dd8c(void);
 extern void func_02102e30(void *o, u32 a, void *b);
 
@@ -51,12 +51,12 @@ void func_0210e4cc(u32 sel, O *o)
     MI_CpuFill8(&data_02132ba0, 0, 0x24);
     data_02132ba0.w[6] = -1;
     data_02132ba0.w[7] = 5;
-    func_02101bc0(&data_02132ba0, 0x25, 2);
+    MenuGraphics_BeginResourceLoad(&data_02132ba0, 0x25, 2);
 
     MI_CpuFill8(&data_02132b7c, 0, 0x24);
     data_02132b7c.w[7] = -1;
     data_02132b7c.w[8] |= 2;
-    func_02101bc0(&data_02132b7c, 0x26, 0);
+    MenuGraphics_BeginResourceLoad(&data_02132b7c, 0x26, 0);
 
     MI_CpuFill8(&data_02132b2c, 0, 0x28);
     data_02132b2c.w[7] = -1;
@@ -67,17 +67,17 @@ void func_0210e4cc(u32 sel, O *o)
     *(u32 *)((u8 *)&data_02132b2c + 0x48) = 5;
     switch (sel) {
     case 0:
-        func_02101bc0(&data_02132b2c, 0x27, 2);
-        func_02101bc0(&data_02132b54, 0x28, 2);
+        MenuGraphics_BeginResourceLoad(&data_02132b2c, 0x27, 2);
+        MenuGraphics_BeginResourceLoad(&data_02132b54, 0x28, 2);
         break;
     case 1:
-        func_02101bc0(&data_02132b2c, 0x27, 2);
-        func_02101bc0(&data_02132b54, 0x29, 2);
+        MenuGraphics_BeginResourceLoad(&data_02132b2c, 0x27, 2);
+        MenuGraphics_BeginResourceLoad(&data_02132b54, 0x29, 2);
         break;
     }
     for (;;) {
         o->fn(1);
-        if (func_02101c54(&data_02132ba0) == 0) continue;
+        if (MenuGraphics_FinishResourceLoad(&data_02132ba0) == 0) continue;
         if (func_02101f58(&data_02132b7c) == 0) continue;
         if (func_021022bc(&data_02132b2c) == 0) continue;
         if (func_021022bc(&data_02132b54) == 0) continue;
@@ -91,22 +91,22 @@ void func_0210e4cc(u32 sel, O *o)
     MI_CpuFill8(&data_02132ae0, 0, 0x28);
     data_02132ae0.w[7] = -1;
     data_02132ae0.w[8] = 5;
-    func_02101bc0(&data_02132ae0, 0x2b, 2);
+    MenuGraphics_BeginResourceLoad(&data_02132ae0, 0x2b, 2);
 
     MI_CpuFill8(&data_02132abc, 0, 0x24);
     data_02132abc.w[7] = -1;
     data_02132abc.w[8] |= 2;
-    func_02101bc0(&data_02132abc, 0x40, 0);
+    MenuGraphics_BeginResourceLoad(&data_02132abc, 0x40, 0);
 
     MI_CpuFill8(&data_02132b08, 0, 0x24);
     data_02132b08.w[6] = -1;
     data_02132b08.w[7] = 5;
-    func_02101bc0(&data_02132b08, 0x2a, 2);
+    MenuGraphics_BeginResourceLoad(&data_02132b08, 0x2a, 2);
 
     for (;;) {
         o->fn(1);
         if (func_021026a4(&data_02132ae0) == 0) continue;
-        if (func_02101c54(&data_02132b08) == 0) continue;
+        if (MenuGraphics_FinishResourceLoad(&data_02132b08) == 0) continue;
         if (func_02101f58(&data_02132abc) == 0) continue;
         break;
     }
@@ -126,7 +126,7 @@ b1:
         *(volatile u32 *)(data_021327b8 + off) = -1;
         *(volatile u32 *)(data_021327bc + off) = 5;
         *(volatile u32 *)(data_0213279c + off + 0x24) |= 2;
-        func_02101bc0(e, i + 0x2c, 0);
+        MenuGraphics_BeginResourceLoad(e, i + 0x2c, 0);
         i++;
 c1:
         if (i < 0x14) goto b1;
@@ -147,7 +147,7 @@ d2:
 b3:
         if (i == 0) base = G2S_GetBG2ScrPtr();
         else base = *(u32 *)(data_021327b4 + (i - 1) * 0x28);
-        data_02132674[i] = func_021143f0(4, 0x68);
+        data_02132674[i] = ResourceHeap_Alloc(4, 0x68);
         m = 0;
         goto c4;
 b4:

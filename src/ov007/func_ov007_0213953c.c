@@ -8,10 +8,10 @@ typedef struct A {
 } A;
 
 extern void *UiElement_FindById(void *a, u32 b);
-extern void func_020afb64(void *a, u8 b);
+extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 
 void func_ov007_0213953c(A *a, s32 b)
 {
     a->f80_5 = (b == 0);
-    func_020afb64(UiElement_FindById(a->o24, 0xb), b != 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById(a->o24, 0xb), b != 0);
 }

@@ -5,7 +5,7 @@ extern u32 func_020a51d4(void *buf, u32 a);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_020a21fc(u32 a, void *b, u32 c, u32 d, u32 e);
-extern void func_020835f8(u32 a, u32 b, void *c, u32 d);
+extern void TransferQueue_PushAndFree(u32 a, u32 b, void *c, u32 d);
 extern void func_ov008_02137748(u32 i);
 
 void func_ov008_02137778(u32 idx, u32 a1)
@@ -48,6 +48,6 @@ void func_ov008_02137778(u32 idx, u32 a1)
     h1[1] = h1[0] + 1;
     h2[0] = h1[0] + 2;
     h2[1] = h1[0] + 3;
-    func_020835f8(0x19, r6, h1, 4);
-    func_020835f8(0x19, r7, h2, 4);
+    TransferQueue_PushAndFree(0x19, r6, h1, 4);
+    TransferQueue_PushAndFree(0x19, r7, h2, 4);
 }

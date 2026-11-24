@@ -4,7 +4,7 @@
 typedef struct { u32 f0; u32 f4; } P;
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; } E;
 extern P data_02132ea0;
-extern E data_02132f3c[];
+extern E gResourceHeaps[];
 extern E data_02132f40[];
 extern u32 data_02132eb4[];
 extern char data_02132f8c[];
@@ -41,18 +41,18 @@ body1:
     i++;
 cond1:
     if (i < 5) goto body1;
-    data_02132f3c[0].f0 = func_02113fd4(0x18800);
-    data_02132f3c[0].f4 = 0x18800;
-    data_02132f3c[1].f0 = func_02113fd4(0xe800);
-    data_02132f3c[1].f4 = 0xe800;
+    gResourceHeaps[0].f0 = func_02113fd4(0x18800);
+    gResourceHeaps[0].f4 = 0x18800;
+    gResourceHeaps[1].f0 = func_02113fd4(0xe800);
+    gResourceHeaps[1].f4 = 0xe800;
     if (data_0211e8d0 != 0) {
         func_02086284(data_02132f8c, data_02132eb4);
-        data_02132f3c[4].f10 = 4;
-        data_02132f3c[4].f0 = func_020860b8(3, 0xb400);
-        data_02132f3c[4].f4 = 0xb400;
+        gResourceHeaps[4].f10 = 4;
+        gResourceHeaps[4].f0 = func_020860b8(3, 0xb400);
+        gResourceHeaps[4].f4 = 0xb400;
         e = Pool_AllocEntryThunk(data_02132eb4, 3, 0x14);
-        e->f8 = data_02132f3c[4].f0;
-        e->fc = data_02132f3c[4].f4;
+        e->f8 = gResourceHeaps[4].f0;
+        e->fc = gResourceHeaps[4].f4;
         DList_Append(e, data_02132f94);
         data_0211e8d0 = 0;
     }
@@ -63,9 +63,9 @@ body2:
         if (i != 3) {
             if (i != 4) {
                 e = Pool_AllocEntryThunk(data_02132eb4, 4, 0x14);
-                e->f8 = data_02132f3c[i].f0;
+                e->f8 = gResourceHeaps[i].f0;
                 e->fc = data_02132f40[i].f0;
-                DList_Append(e, &data_02132f3c[i].f8);
+                DList_Append(e, &gResourceHeaps[i].f8);
             }
         }
     }

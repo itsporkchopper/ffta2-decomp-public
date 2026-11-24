@@ -22,8 +22,8 @@ typedef struct R {
     u8 f13;
 } R;
 
-extern T *func_02064358(void *, void *);
-extern u8 func_02064d9c(void *);
+extern T *UnitActor_EnqueueCommand(void *, void *);
+extern u8 UnitActor_GetDirection(void *);
 extern R *Mem_AllocHeap5(u32);
 extern void func_0205b110(void);
 extern void func_0205b37c(void);
@@ -40,13 +40,13 @@ void func_0205b684(void *a, void *b, void *c, V *d, u8 e, u8 f, s32 g)
     }
     r->f13 = e;
     r->f12 = f;
-    t = func_02064358(a, c);
+    t = UnitActor_EnqueueCommand(a, c);
     t->f10 = 6;
     t->f12 = 1;
-    t->f11 = func_02064d9c(c);
+    t->f11 = UnitActor_GetDirection(c);
     t->f14 = g ? (void *)func_0205b110 : (void *)func_0205b37c;
     t->f18 = r;
-    t = func_02064358(a, c);
+    t = UnitActor_EnqueueCommand(a, c);
     t->f10 = 7;
     t->f12 = 1;
 }

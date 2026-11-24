@@ -20,10 +20,10 @@ struct S {
 };
 
 extern u32 data_ov007_02142940[];
-extern void func_020e0b90(u32 v);
+extern void UiTextPanel_HideById(u32 v);
 extern u32 func_020e51f0(u32 a, void *b);
 extern void func_020e0efc(u32 a, u32 b, s32 c);
-extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
+extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void func_ov007_02141d7c(void *s);
 extern void func_ov007_021401b4(void *o, u32 v);
 extern void *func_ov007_0213ef98(u32 a);
@@ -45,7 +45,7 @@ void func_ov007_02141e88(S *s, s32 flag)
     if (flag != 0) {
         if (s->g1) return;
         if (s->g2) return;
-        func_020e0b90(0x71);
+        UiTextPanel_HideById(0x71);
         if (s->c[0] != 0) func_ov007_02141d7c(s->c[0]);
         if (s->c[1] != 0) func_ov007_02141d7c(s->c[1]);
         if (s->c[2] != 0) func_ov007_02141d7c(s->c[2]);
@@ -60,7 +60,7 @@ void func_ov007_02141e88(S *s, s32 flag)
         r = func_020e51f0(s->p730, data_ov007_02142940);
         func_020e0efc(0, 0, -0x36);
         func_020e0efc(2, 0, 0xad);
-        func_020e0ac0(0, 0x71, 0x23de, 1);
+        UiTextPanel_Show(0, 0x71, 0x23de, 1);
         s->c[0] = func_ov007_0213ef98(r);
         s->c[1] = func_ov007_0213f7c8(s->h86, r);
         s->c[2] = func_ov007_0213f214(0x233b, s->h86 != 0xffff, r);

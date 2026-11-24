@@ -34,7 +34,7 @@ typedef struct {
     void *p218;
 } Self;
 
-extern s32 func_02085414(void *, s32);
+extern s32 Text_GetLineWidth(void *, s32);
 extern u8 *UiElement_FindById(void *, s32);
 extern s32 func_020afaa0(void);
 extern s32 func_020e0ea0(s32);
@@ -64,7 +64,7 @@ body:
         } else {
             v = ((E *)self->p218)[i].p88;
         }
-        r = func_02085414(v, k);
+        r = Text_GetLineWidth(v, k);
         if (i == 5 && flag == 0) {
             r = (s16)(r - 0x10);
         }

@@ -44,9 +44,9 @@ extern W *UiElement_FindById(void *a, u32 b);
 extern void func_020afbc0(void *a, u32 b);
 extern void func_020afd68(void *a);
 extern void func_020afd00(void *a, u32 b);
-extern void func_020afb64(void *a, u32 b);
-extern void func_020ca704(void *a);
-extern void func_020ca730(void *a, void *b, u32 c);
+extern void UiElement_SetVisibleWithChildren(void *a, u32 b);
+extern void HitRects_Init(void *a);
+extern void HitRects_Add(void *a, void *b, u32 c);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
 u32 func_ov010_021336d8(O *o, u32 *b)
@@ -66,7 +66,7 @@ u32 func_ov010_021336d8(O *o, u32 *b)
         ids[0] = data_ov010_02135728[5];
         ids[1] = data_ov010_02135728[6];
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
-        func_020ca704(o->w7c);
+        HitRects_Init(o->w7c);
         i = 0;
         goto cond;
     body: {
@@ -76,7 +76,7 @@ u32 func_ov010_021336d8(O *o, u32 *b)
             rect[1] = o->y + w->he;
             rect[2] = w->h10 + (o->x + w->hc);
             rect[3] = w->h12 + (o->y + w->he);
-            func_020ca730(o->w7c, rect, 1);
+            HitRects_Add(o->w7c, rect, 1);
         }
         i++;
     cond:
@@ -88,27 +88,27 @@ u32 func_ov010_021336d8(O *o, u32 *b)
         W *w;
         w = UiElement_FindById(o->sub, 1);
         if (gTitle->wf0 == 0) {
-            func_020afb64(w, 0);
+            UiElement_SetVisibleWithChildren(w, 0);
         } else {
-            func_020afb64(w, 1);
+            UiElement_SetVisibleWithChildren(w, 1);
         }
         w = UiElement_FindById(o->sub, 3);
         if (gTitle->wf0 == 0) {
-            func_020afb64(w, 1);
+            UiElement_SetVisibleWithChildren(w, 1);
         } else {
-            func_020afb64(w, 0);
+            UiElement_SetVisibleWithChildren(w, 0);
         }
         w = UiElement_FindById(o->sub, 8);
         if (gTitle->wf0 == 1) {
-            func_020afb64(w, 0);
+            UiElement_SetVisibleWithChildren(w, 0);
         } else {
-            func_020afb64(w, 1);
+            UiElement_SetVisibleWithChildren(w, 1);
         }
         w = UiElement_FindById(o->sub, 10);
         if (gTitle->wf0 == 1) {
-            func_020afb64(w, 1);
+            UiElement_SetVisibleWithChildren(w, 1);
         } else {
-            func_020afb64(w, 0);
+            UiElement_SetVisibleWithChildren(w, 0);
         }
         w = UiElement_FindById(o->sub, 0);
         func_020afbc0(w, gTitle->w108 & 0xff);

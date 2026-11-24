@@ -7,11 +7,11 @@ extern s8 data_ov013_0213d18e;
 extern void func_ov013_02134100(void);
 extern void func_0201ee98(s32 a);
 extern void func_0208a3f0(void);
-extern void func_ov013_021346fc(void *a);
+extern void Wireless_InitUi(void *a);
 extern void Rand_NextU32(s32 a);
 extern u32 Task_Create(s32 a, void *b, s32 c, s32 d);
 extern void Task_Kill(u32 a);
-extern void func_ov013_0213480c(void *a);
+extern void Wireless_DestroyUi(void *a);
 extern void func_0208a3ec(void);
 extern void func_0201ee78(s32 a);
 
@@ -24,7 +24,7 @@ s32 Wireless_Main(Self *self)
 
     func_0201ee98(1);
     func_0208a3f0();
-    func_ov013_021346fc(self);
+    Wireless_InitUi(self);
     p = &data_02129a6b;
     r = -1;
     for (;;) {
@@ -57,7 +57,7 @@ s32 Wireless_Main(Self *self)
         r = 2;
         break;
     }
-    func_ov013_0213480c(self);
+    Wireless_DestroyUi(self);
     func_0208a3ec();
     func_0201ee78(1);
     return r;

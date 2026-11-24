@@ -49,15 +49,15 @@ extern const Q data_0211b7f8;
 extern P *func_020b1084(void *, u32, u32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
 extern E *UiElement_FindById(void *, u32);
-extern void func_020ca704(void *);
+extern void HitRects_Init(void *);
 extern void func_020b2574(S *, Q *);
 extern void UiObj_ShowTree(S *);
-extern void func_020ca724(void *, u32);
+extern void HitRects_SetEnabled(void *, u32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void func_020b020c(E *, u32, u32);
 extern u16 func_020afaa0(E *);
-extern void func_020ca730(void *, s32 *, u32);
+extern void HitRects_Add(void *, s32 *, u32);
 extern s32 Stub_ReturnZero(S *, u32);
 
 s32 func_021071ac(S *self, M *msg)
@@ -92,7 +92,7 @@ s32 func_021071ac(S *self, M *msg)
         self->fc8 = UiElement_FindById(self->f24, 0x26);
         self->fcc = UiElement_FindById(self->f24, 8);
         self->fd0 = UiElement_FindById(self->f24, 9);
-        func_020ca704(self->fd4);
+        HitRects_Init(self->fd4);
         self->f218 = 1;
         q = data_0211b7f8;
         func_020b2574(self, &q);
@@ -101,7 +101,7 @@ s32 func_021071ac(S *self, M *msg)
         break;
     }
     case 5:
-        func_020ca724(self->fd4, 1);
+        HitRects_SetEnabled(self->fd4, 1);
         HitRects_Register(self->fd4);
         self->f84 |= 2;
         break;
@@ -154,7 +154,7 @@ s32 func_021071ac(S *self, M *msg)
                 buf[1] = self->f1e + e->fe;
                 buf[2] = buf[0] + e->f10;
                 buf[3] = buf[1] + e->f12;
-                func_020ca730(self->fd4, buf, 4);
+                HitRects_Add(self->fd4, buf, 4);
             }
         }
         i++;
@@ -171,7 +171,7 @@ s32 func_021071ac(S *self, M *msg)
         break;
     }
     case 4:
-        func_020ca724(self->fd4, 0);
+        HitRects_SetEnabled(self->fd4, 0);
         HitRects_Unregister(self->fd4);
         self->f84 &= ~2;
         self->f84 &= ~4;

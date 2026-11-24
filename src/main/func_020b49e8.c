@@ -31,7 +31,7 @@ typedef struct Rc {
 } Rc;
 
 extern s32 func_020b3968(W *w);
-extern void func_020ca730(void *dst, Rc *r, s32 n);
+extern void HitRects_Add(void *dst, Rc *r, s32 n);
 
 void func_020b49e8(W *w, void *dst)
 {
@@ -53,11 +53,11 @@ void func_020b49e8(W *w, void *dst)
     r.b = y + 0xa;
     y2 = y + y2 - 6;
     r.d = y2;
-    func_020ca730(dst, &r, 2);
+    HitRects_Add(dst, &r, 2);
     r.b = y;
     r.d = y + 0xa;
-    func_020ca730(dst, &r, 2);
+    HitRects_Add(dst, &r, 2);
     r.b = y2;
     r.d = y2 + 0xa;
-    func_020ca730(dst, &r, 2);
+    HitRects_Add(dst, &r, 2);
 }

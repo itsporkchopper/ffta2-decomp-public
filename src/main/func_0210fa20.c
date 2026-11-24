@@ -17,7 +17,7 @@ extern s8 data_0211e87c[];
 extern s16 data_02132c76[];
 extern s16 data_02132c8a[];
 
-extern void func_02102a44(s32 a, s32 b);
+extern void SubOam_ClearRange(s32 a, s32 b);
 extern s32 func_02102a88(s32 a, void *p, s32 x, s32 y, s32 e, s32 f, s32 g, s32 h);
 extern void func_02102c24(void *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern void func_02102d24(void);
@@ -41,7 +41,7 @@ void func_0210fa20(u32 a)
     s32 i;
     u32 k;
     u32 q;
-    if (a != 0) func_02102a44(data_02132634[0].b98, -1);
+    if (a != 0) SubOam_ClearRange(data_02132634[0].b98, -1);
     switch (data_02132bc4[0].f0) {
     case 0:
         break;

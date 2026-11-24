@@ -1,7 +1,7 @@
 #include "types.h"
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
-extern u8 data_027e1328[];
+extern u8 gCurrentTransformMatrix[];
 void func_ov000_01ffd284(void *a)
 {
-    MI_CpuCopy8(a, data_027e1328, 0x40);
+    MI_CpuCopy8(a, gCurrentTransformMatrix, 0x40);
 }

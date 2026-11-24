@@ -35,7 +35,7 @@ extern void func_ov011_02134638(Self *);
 extern u8 *UiElement_FindById(void *, s32);
 extern void *Msg_GetString(u16, s32, s32);
 extern void func_020b02dc(void *, void *, s32);
-extern void func_02112360(void);
+extern void ItemInfo_RequestRefresh(void);
 extern void func_020a2b54(s32);
 
 s32 func_ov011_0213b65c(Self *self, Msg *msg) {
@@ -50,7 +50,7 @@ s32 func_ov011_0213b65c(Self *self, Msg *msg) {
     PartyMenu_GetSelectedEntry(self)[0xf] = it->id;
     p = UiElement_FindById(self->x24, 0x10);
     func_020b02dc(p, Msg_GetString(it->id + 0x7d0, 0, 0), 0);
-    func_02112360();
+    ItemInfo_RequestRefresh();
     func_020a2b54(0);
     func_ov011_02134638(self);
     return 0;

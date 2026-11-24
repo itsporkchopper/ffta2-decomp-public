@@ -20,8 +20,8 @@ typedef struct {
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern u32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020b472c(void *, u32, u32, u32, u32);
 extern void func_020e0c78(s32, s32);
 extern void func_020a2ae8(s32);
@@ -36,15 +36,15 @@ void func_ov011_021383ac(Self *self) {
     a = Pad_GetPressed();
     b = Pad_GetRepeat();
     c = Pad_GetHeld();
-    d = func_020ca450();
+    d = Touch_GetFlags();
     if (d & 2) {
-        if (func_020e0cc0(0x49) == 3) {
+        if (UiTextPanel_GetTouchStateById(0x49) == 3) {
             a = 0x100;
-        } else if (func_020e0cc0(0x41) == 3) {
+        } else if (UiTextPanel_GetTouchStateById(0x41) == 3) {
             a = 2;
-        } else if (func_020e0cc0(0x20) == 3) {
+        } else if (UiTextPanel_GetTouchStateById(0x20) == 3) {
             a = 0x800;
-        } else if (func_020e0cc0(0x25) == 3) {
+        } else if (UiTextPanel_GetTouchStateById(0x25) == 3) {
             b = 0x100;
         }
     }

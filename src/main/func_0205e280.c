@@ -12,7 +12,7 @@ extern u32 Unit_GetBattleSlotProperty(u32 o, s32 k);
 extern s32 func_0205f014(void *s, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_02090ae8(void);
 extern s32 func_02065fcc(void *n);
-extern void func_0205d9f8(void *n, u8 *a, u8 *b);
+extern void UnitActor_GetTilePosition(void *n, u8 *a, u8 *b);
 extern s32 func_02065d80(void *t);
 extern void func_020662ac(u8 *s, u32 a, u32 b, u32 c, u32 d);
 extern void func_0206606c(void *n, u32 x);
@@ -147,7 +147,7 @@ body:
             if (func_02065fcc(n) != 0) {
                 if (!(n->da & 4)) {
                     n->da |= 4;
-                    func_0205d9f8(n, &a, &b);
+                    UnitActor_GetTilePosition(n, &a, &b);
                     func_020662ac(self + 0x228 + 0x2400, a, b, func_02065d80(UnitActor_GetUnit(n)) != 0, 1);
                     n->d2 = 0;
                     n->d4 = 0;
@@ -156,7 +156,7 @@ body:
                 }
             } else if (n->da & 4) {
                 n->da &= ~4;
-                func_0205d9f8(n, &c, &d);
+                UnitActor_GetTilePosition(n, &c, &d);
                 func_020662ac(self + 0x228 + 0x2400, c, d, func_02065d80(UnitActor_GetUnit(n)) != 0, 0);
                 n->d2 = 0;
                 n->d4 = 0;

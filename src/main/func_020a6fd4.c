@@ -36,12 +36,12 @@ extern s32 func_020e6d78(void *);
 extern s32 func_020e6e58(u32, u32);
 extern u8 func_020e6f28(u32);
 extern u32 func_020e6d14(void *);
-extern void func_0205361c(void *);
+extern void Obj_DestroyById(void *);
 extern s32 FX_ModS32(s32, s32);
 extern s32 FX_DivS32(s32, s32);
 extern s32 Msg_GetString(u32, void *, void *);
 extern s32 func_02085498(u32, u32);
-extern s32 func_02085414(void *, u32);
+extern s32 Text_GetLineWidth(void *, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 func_02056fb4(void *);
 extern u32 Unit_GetProperty(u32, u32);
@@ -102,7 +102,7 @@ body:
         r4 = func_020e6e58(e->f25, e->f0);
         if (i == 4) {
             if (e->f24 == 0) {
-                if (data_02130510.f6cc != -1) func_0205361c(data_02130bdc);
+                if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
                 goto L7398;
             }
             if ((e->f24 == 1 || r6 != 0) && r4 != -1) {
@@ -126,7 +126,7 @@ body:
             if (e->f24 == 1 || r6 != 0) {
                 if (data_02130510.f6d4 == e->f25 && data_02130510.f6cc != -1) goto L7398;
                 r4 = (u16)(e->f25 + 0x2ee0);
-                if (data_02130510.f6cc != -1) func_0205361c(data_02130bdc);
+                if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
                 MI_CpuFill8(&w.c, 0, 0x28);
                 w.c.f18 = 1;
                 w.c.f10 = 0;
@@ -137,7 +137,7 @@ body:
                 data_02130510.f6cc = func_02056fb4(&w.c);
                 data_02130510.f6d4 = e->f25;
             } else if (e->f24 != 1) {
-                if (data_02130510.f6cc != -1) func_0205361c(data_02130bdc);
+                if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
             }
         } else {
             if (r6 != 0 && r4 != -1) {
@@ -212,7 +212,7 @@ L7398:
             r9 = Msg_GetString(0x237b, 0, 0);
             func_0204ac60(data_02130f0c, r9, w.buf34);
             w.b.f8 = (u32)data_02130f0c;
-            w.b.h0 = 0xb8 - (func_02085414(data_02130f0c, 0) >> 1);
+            w.b.h0 = 0xb8 - (Text_GetLineWidth(data_02130f0c, 0) >> 1);
             data_02130510.f6d0 = func_02056fb4(&w.b);
         } else {
             w.b.f1c = r6;
@@ -321,7 +321,7 @@ cond:
 after:
     if (w.all != 0) {
         data_02130510.b9 = 1;
-        if (data_02130510.f6cc != -1) func_0205361c(data_02130bdc);
+        if (data_02130510.f6cc != -1) Obj_DestroyById(data_02130bdc);
         func_020a6b64(0);
     } else {
         data_02130510.b9 = 0;

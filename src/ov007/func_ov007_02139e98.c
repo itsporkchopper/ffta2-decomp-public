@@ -23,7 +23,7 @@ typedef struct {
 } W;
 extern u16 data_ov007_021426c2[];
 extern void *UiElement_FindById(void *a, u32 b);
-extern void func_020afb64(void *a, u8 b);
+extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern void func_020b38ec(void *a, u32 b);
 extern void func_020b37c4(void *a, s32 b, u32 c, u32 d);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
@@ -55,7 +55,7 @@ body:
             func_ov007_02139e80(a, 0);
             break;
         }
-        func_020afb64(UiElement_FindById((u8 *)a + 0x24, data_ov007_021426c2[i]), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, data_ov007_021426c2[i]), 0);
         if (a->p3e4[i] != 0) {
             ((W *)a->p3e4[i])->f98 = 0;
             func_020b38ec(a->p3e4[i], 0);
@@ -69,7 +69,7 @@ cond:
         {
             void *o = UiElement_FindById((u8 *)a + 0x24, data_ov007_021426c2[a->f87]);
             u8 q = a->f1 ? 1 : 0;
-            func_020afb64(o, q);
+            UiElement_SetVisibleWithChildren(o, q);
         }
         w = (W *)a->p3e4[a->f87];
         if (w != 0) {
@@ -93,11 +93,11 @@ cond:
             func_020b3be0(w, 0, 0, 0);
         }
     }
-    func_020afb64(UiElement_FindById((u8 *)a + 0x24, 0x36), 0);
-    func_020afb64(UiElement_FindById((u8 *)a + 0x24, 0x3c), 0);
-    func_020afb64(UiElement_FindById((u8 *)a + 0x24, 0x47), 0);
-    func_020afb64(UiElement_FindById((u8 *)a + 0x24, 0x4d), 0);
-    func_020afb64(UiElement_FindById((u8 *)a + 0x24, 0x53), 0);
-    func_020afb64(UiElement_FindById((u8 *)a + 0x24, 0x59), 0);
-    func_020afb64(UiElement_FindById((u8 *)a + 0x24, 0x5f), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, 0x36), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, 0x3c), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, 0x47), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, 0x4d), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, 0x53), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, 0x59), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, 0x5f), 0);
 }

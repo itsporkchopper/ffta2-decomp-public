@@ -42,7 +42,7 @@ extern u32 func_0210aa84(void);
 extern u8 *func_020bd270(void);
 extern void Msg_CopyRecord(u32, void *);
 extern s32 func_02054da8(void *, void *);
-extern void func_0205370c(s32);
+extern void Obj_RequestOpenById(s32);
 
 s32 func_ov011_0213f408(Self *self) {
     u32 buf[4];
@@ -123,6 +123,6 @@ s32 func_ov011_0213f408(Self *self) {
     s.f3 = 1;
     s.f0 = 1;
     self->wd0 = func_02054da8(&s, buf);
-    func_0205370c(self->wd0);
+    Obj_RequestOpenById(self->wd0);
     return 0x18;
 }

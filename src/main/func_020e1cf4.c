@@ -26,7 +26,7 @@ typedef struct {
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void Msg_GetString(u16 a, u32 *b, void *c);
 extern s32 func_02054ea4(void *a, void *b);
-extern void func_0205370c(void);
+extern void Obj_RequestOpenById(void);
 extern void UiObj_ShowTree(void *o);
 
 void func_020e1cf4(O *o)
@@ -45,7 +45,7 @@ cond:
         goto body;
     }
     o->ff4 = func_02054ea4(o->pac, &s);
-    func_0205370c();
+    Obj_RequestOpenById();
     o->fa3 = 1;
     o->fa4 = 0;
     o->fa8 &= ~0x40;

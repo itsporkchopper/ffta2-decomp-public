@@ -72,12 +72,12 @@ extern void func_021013f4(void);
 extern void func_020eaafc(void *o);
 extern s32 func_020d3a5c(void);
 extern s32 func_020fa2ac(s32 a, s32 b);
-extern void func_0204abc8(void *a, s32 b);
+extern void Text_Copy(void *a, s32 b);
 extern s32 Msg_GetString(s32 a, s32 b, s32 c);
 extern s32 func_02056fb4(void *q);
 extern s32 Scene_GetCurrentId(void);
 extern s32 SystemData_GetTable(s32 a);
-extern void func_02102a44(s32 a, s32 b);
+extern void SubOam_ClearRange(s32 a, s32 b);
 extern void func_02102a88(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_020ea9b0(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern s32 func_020bacb8(void);
@@ -86,7 +86,7 @@ extern s32 func_020e8900(s32 a);
 extern s32 func_020f6290(void);
 extern s32 func_020f61ec(void);
 extern s32 MsgGroup_GetLoadState(s32 a);
-extern void func_0205361c(void *p);
+extern void Obj_DestroyById(void *p);
 extern s32 func_020ef40c(void);
 extern s32 func_020ef450(void);
 extern s32 func_020ef41c(void);
@@ -154,9 +154,9 @@ c1:
     q.b = P[0x56 / 2];
     q.f8 = data_02131b0c;
     if ((u32)func_020d3a5c() >= 0x46) {
-        func_0204abc8(q.f8, func_020fa2ac(1, 0));
+        Text_Copy(q.f8, func_020fa2ac(1, 0));
     } else {
-        func_0204abc8(q.f8, Msg_GetString(0x23c2, 0, 0));
+        Text_Copy(q.f8, Msg_GetString(0x23c2, 0, 0));
     }
     data_0211e2d4[0] = func_02056fb4(&q);
     if (Scene_GetCurrentId() == 4) {
@@ -169,7 +169,7 @@ c1:
     data_021318ec.fc = 1;
     for (;;) {
         if (data_021318ec.f10 == 0) {
-            func_02102a44(0, -1);
+            SubOam_ClearRange(0, -1);
             w.sbuf[0] = SV()[0x5e4];
             w.sbuf[1] = SV()[0x5e5];
             w.sbuf[2] = SV()[0x5e6];
@@ -295,12 +295,12 @@ c1:
                 o->f0c(1);
             wc2:
                 if (MsgGroup_GetLoadState(7) != 2) goto wb2;
-                func_0204abc8(q.f8, Msg_GetString((u16)(n + 0x358 + 0x1800), 0, 0));
-                if (data_0211e2d4[3] != -1) func_0205361c(data_0211e2e0);
+                Text_Copy(q.f8, Msg_GetString((u16)(n + 0x358 + 0x1800), 0, 0));
+                if (data_0211e2d4[3] != -1) Obj_DestroyById(data_0211e2e0);
                 data_0211e2d4[3] = func_02056fb4(&q);
                 cnt = n;
             } else if (n == 0) {
-                if (data_0211e2d4[3] != -1) func_0205361c(data_0211e2e0);
+                if (data_0211e2d4[3] != -1) Obj_DestroyById(data_0211e2e0);
             }
             if (data_021318ec.b0 != func_020ef40c()) {
                 n = func_020ef450();
@@ -311,12 +311,12 @@ c1:
                 q.f10 = 0;
                 q.a = P[0x5c / 2];
                 q.b = P[0x5e / 2];
-                func_0204abc8(buf, Msg_GetString((u16)(w.x14 + 0x3e0 + 0x2000), 0, 0));
+                Text_Copy(buf, Msg_GetString((u16)(w.x14 + 0x3e0 + 0x2000), 0, 0));
                 func_0204ac60(buf, buf, Msg_GetString(0x2328, 0, 0));
                 func_0204ac60(buf, buf, Msg_GetString((u16)(n + 0x328 + 0x2000), 0, 0));
                 q.f1c = n + 0x328 + 0x2000;
                 q.f8 = buf;
-                if (data_0211e2d4[2] != -1) func_0205361c(data_0211e2dc);
+                if (data_0211e2d4[2] != -1) Obj_DestroyById(data_0211e2dc);
                 data_0211e2d4[2] = func_02056fb4(&q);
                 k = SaveData_GetByteVariable(0xc3);
                 if (k != 0) {
@@ -356,12 +356,12 @@ c1:
                         u8 *bp = buf;
                         s32 h = data_0211e2d4[1];
                         q.f8 = bp;
-                        if (h != -1) func_0205361c(data_0211e2d8);
+                        if (h != -1) Obj_DestroyById(data_0211e2d8);
                     }
                     data_0211e2d4[1] = func_02056fb4(&q);
                     func_020eaaa8(data_02131a30.f1c + G2S_GetBG0ScrPtr(), v);
                 } else {
-                    if (data_0211e2d4[1] != -1) func_0205361c(data_0211e2d8);
+                    if (data_0211e2d4[1] != -1) Obj_DestroyById(data_0211e2d8);
                 }
             }
             data_021318ec.f8 = (s32)((u32)data_021318ec.f8 + 0x424u);

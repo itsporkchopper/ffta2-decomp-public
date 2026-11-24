@@ -19,7 +19,7 @@ typedef struct { N rows[6]; N *list; } Sf;
 extern void MI_CpuFill8(void *, u32, u32);
 extern H *AbilityData_GetRecord(u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
-extern u32 func_0205d774(u32, u32);
+extern u32 Unit_FindAtTile(u32, u32);
 extern s32 Unit_TestFlag(u32, u32);
 extern s32 func_02070acc(void *, void *);
 extern u32 func_020709b0(void *, s32);
@@ -53,7 +53,7 @@ void func_02082f30(u32 self, Sf *out_, u32 r7_, u8 *r6_, s32 n, u16 h)
     i = 0;
     goto cond;
 body:
-    r4 = func_0205d774(r6[i * 2], (r6 + i * 2)[1]);
+    r4 = Unit_FindAtTile(r6[i * 2], (r6 + i * 2)[1]);
     if (r4 == 0) goto next;
     if (Unit_TestFlag(r4, 0x14) == 0) goto next;
     r10 = (r6 + i * 2)[1];

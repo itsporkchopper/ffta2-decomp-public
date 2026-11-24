@@ -2,7 +2,7 @@
 typedef struct Obj Obj;
 typedef struct { Obj *head; u16 n; } List;
 typedef struct { u32 f0; List *list; Obj *cur; } G;
-extern G data_021299e8;
+extern G gObjManager;
 
 struct Obj { u8 pad0[0xc]; s32 type; };
 extern void func_0204feb4(Obj *o, s32 a);

@@ -29,7 +29,7 @@ extern s8 data_021318a6;
 extern void func_020a2ae8(s32);
 extern void func_0204c884(s32);
 extern void func_0204d684(u32, void *);
-extern s32 func_02085414(u32, u32);
+extern s32 Text_GetLineWidth(u32, u32);
 extern s16 func_0204c7f0(void *);
 extern void *func_020e89a0(void);
 extern s32 func_020e88e8(s32);
@@ -59,7 +59,7 @@ void func_ov006_0213399c(s32 a)
             g = data_ov006_02136200;
             t = &g->tab[g->f24c];
             b.f154 = 1;
-            w = func_02085414(b.fc, b.f148);
+            w = Text_GetLineWidth(b.fc, b.f148);
             b.h0 = t->x + t->w / 2 - 8;
             if (b.h0 - w / 2 < 1) {
                 b.h0 = 1;

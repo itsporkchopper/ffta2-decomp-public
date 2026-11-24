@@ -17,9 +17,9 @@ typedef struct {
 } Self;
 
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020e0cc0(s32);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020ca90c(s32, s32, s32);
 extern void func_020a0708(s16 *, s16 *);
 extern void func_020a2ae8(s32);
@@ -40,7 +40,7 @@ static inline s32 hit(s32 x, s32 y, s32 l, s32 tp, s32 r, s32 bt)
 s32 func_ov011_02140ab4(Self *self) {
     P *r4 = self->p6c;
     u32 r5 = Pad_GetPressed();
-    u32 f = func_020ca450();
+    u32 f = Touch_GetFlags();
     P *q;
     s32 i;
     s32 k;
@@ -58,7 +58,7 @@ s32 func_ov011_02140ab4(Self *self) {
     }
     if (f & 2) {
         if (Touch_GetPos(&b[1], &b[0]) != 0) {
-            if (func_020e0cc0(0x26) == 3) {
+            if (UiTextPanel_GetTouchStateById(0x26) == 3) {
                 r5 = 2;
             } else if (func_020ca90c(0, b[1], b[0]) == 0) {
                 func_020a0708(&s4, &s2);

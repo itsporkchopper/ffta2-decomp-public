@@ -39,7 +39,7 @@ extern struct { u32 value; } data_02131cd8;
 
 extern u8 *func_020e89a0(void);
 extern s32 func_0209179c(s32);
-extern void func_02042534(s32, s32, s32);
+extern void SndPlayer_FadeVolume(s32, s32, s32);
 extern s32 func_02098f2c(s32);
 extern void func_02098edc(s32);
 extern s32 func_02098ea4(s32);
@@ -50,7 +50,7 @@ extern void func_020bd2fc(u32);
 extern void func_020f1358(u32, s32);
 extern s32 func_020bd290(s32);
 extern s32 func_ov004_021392c0(C *, u32);
-extern void func_02042460(s32, s32);
+extern void SndPlayer_Start(s32, s32);
 extern void func_0201e698(C *, u32, s32, s32, s32, s32, s32);
 extern void func_02042588(s32);
 extern void func_ov004_02139314(s32);
@@ -83,7 +83,7 @@ out1:
     if (found) {
         s32 r = func_0209179c(0);
         if (r != 0) {
-            func_02042534(r, 0x1e, 0);
+            SndPlayer_FadeVolume(r, 0x1e, 0);
             a->cb(0x1e);
 w1:
             if (func_02098f2c(0) == 0) {
@@ -177,12 +177,12 @@ b2:
             data_02131cc4.value = i + 0x1bd8;
             x = func_ov004_021392c0(a, spare);
             if (h != 0) {
-                func_02042534(h, 0, 0x64);
-                func_02042460(h, 0);
+                SndPlayer_FadeVolume(h, 0, 0x64);
+                SndPlayer_Start(h, 0);
             }
             func_0201e698(a, (u16)v, 0x40, 1, 0, 0, 0);
             if (h != 0) {
-                func_02042534(h, 8, 0);
+                SndPlayer_FadeVolume(h, 8, 0);
                 a->cb(8);
                 func_02042588(h);
                 a->cb(0x10);
@@ -198,7 +198,7 @@ c2:
     {
         s32 r = func_0209179c(0);
         if (r != 0) {
-            func_02042534(r, 0x1e, 0);
+            SndPlayer_FadeVolume(r, 0x1e, 0);
             a->cb(0x1e);
 w3:
             if (func_02098f2c(0) == 0) {
@@ -214,7 +214,7 @@ w4:
             a->cb(1);
             goto w4;
         }
-        func_02042534(h, 0, 0x64);
-        func_02042460(h, 0);
+        SndPlayer_FadeVolume(h, 0, 0x64);
+        SndPlayer_Start(h, 0);
     }
 }

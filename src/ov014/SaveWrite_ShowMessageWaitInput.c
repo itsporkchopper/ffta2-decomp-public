@@ -4,9 +4,9 @@ typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
 
 extern s32 SaveWrite_ShowMessageWindow(Self *self);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
-extern void func_0201e80c(Self *self, s32 *h, s32 v);
+extern void Obj_CloseAndDestroy(Self *self, s32 *h, s32 v);
 
 void SaveWrite_ShowMessageWaitInput(Self *self)
 {
@@ -17,11 +17,11 @@ void SaveWrite_ShowMessageWaitInput(Self *self)
     h = SaveWrite_ShowMessageWindow(self);
     for (;;) {
         k = Pad_GetPressed();
-        if (func_020ca450() & 2) {
+        if (Touch_GetFlags() & 2) {
             if (Touch_GetPos(&a, &b) != 0) k = 1;
         }
         if (k & 3) break;
         self->cb(1);
     }
-    func_0201e80c(self, &h, 0);
+    Obj_CloseAndDestroy(self, &h, 0);
 }

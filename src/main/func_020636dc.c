@@ -22,7 +22,7 @@ typedef struct {
     s8 y0, y1;
     u8 z0, z1;
 } Loc;
-extern u32 func_0205ea6c(u32, u32);
+extern u32 Unit_GetNthWeapon(u32, u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 BitArray_Test(u32, u32);
 extern u32 SaveData_GetByteVariable(u32);
@@ -47,7 +47,7 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
     *h = 0;
     if (a == b) return 0;
     if (b == 0) return 0;
-    v14 = func_0205ea6c(b, 0);
+    v14 = Unit_GetNthWeapon(b, 0);
     *h = Unit_GetProperty(b, 0x28);
     if (BitArray_Test(i, 0x3a) != 0) *h = 0x33d;
     if (*h == 0) {
@@ -106,14 +106,14 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
     case 0x33b:
         if (g != 0x31f) return 0;
         if (o->b0b != 7) return 0;
-        if (func_02048b24(func_0205ea6c(a, 0)) == 0) return 0;
+        if (func_02048b24(Unit_GetNthWeapon(a, 0)) == 0) return 0;
         break;
     case 0x345:
         if (g != 0x31f) return 0;
         if (o->b3 != 0) return 0;
         if (o->b0b != 7) return 0;
         {
-            u32 q = func_0205ea6c(a, 0);
+            u32 q = Unit_GetNthWeapon(a, 0);
             if (func_02048b88(q) == 0 && func_02048b6c(q) == 0) return 0;
         }
         break;
@@ -134,13 +134,13 @@ u32 func_020636dc(u32 a, u32 b, u32 c, u8 d, s8 e, s8 f, u16 g, u16 *h, u32 i)
     case 0x33e:
         if (func_020621f8(a) != 0) return 0;
         if (g != 0x31f) return 0;
-        if (func_02048c08(func_0205ea6c(a, 0), g) == 0) return 0;
+        if (func_02048c08(Unit_GetNthWeapon(a, 0), g) == 0) return 0;
         break;
     case 0x33a:
         if (g != 0x31f) return 0;
         if (o->b0b != 7) break;
         {
-            u32 q = func_0205ea6c(a, 0);
+            u32 q = Unit_GetNthWeapon(a, 0);
             if (func_02048b50(q) != 0) break;
             if (func_02048bb4(q) == 0) break;
             return 0;

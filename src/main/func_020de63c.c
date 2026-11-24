@@ -65,9 +65,9 @@ extern const u16 data_0211b078[];
 extern Rec *func_020a3ad8(void *g, u32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Msg_GetString(s32 a, s32 b, s32 c);
-extern void func_0204abc8(void *p, s32 a);
+extern void Text_Copy(void *p, s32 a);
 extern void func_0204acf4(void *p, void *q, s32 a);
-extern s32 func_02085414(void *p, s32 a);
+extern s32 Text_GetLineWidth(void *p, s32 a);
 
 void func_020de63c(Obj *o, u8 a1, P *p)
 {
@@ -105,16 +105,16 @@ void func_020de63c(Obj *o, u8 a1, P *p)
         body:
             {
                 MI_CpuFill8(buf, 0, 0x3e);
-                func_0204abc8(buf, Msg_GetString(0x4274, 0, 0));
+                Text_Copy(buf, Msg_GetString(0x4274, 0, 0));
                 func_0204acf4(buf, buf, Msg_GetString(arr.h[j], 0, 0));
-                w = func_02085414(buf, 0);
+                w = Text_GetLineWidth(buf, 0);
                 if (m < w) m = w;
                 j++;
             }
         cond:
             if (j < 6) goto body;
         } else {
-            m = func_02085414(p->f20, m);
+            m = Text_GetLineWidth(p->f20, m);
         }
         if (m < 0x54) m = 0x54;
         d = p->f10 - 0xc - m;

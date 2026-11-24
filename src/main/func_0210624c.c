@@ -30,7 +30,7 @@ extern s32 func_020f5268(u32);
 extern void func_02105460(S *, u32);
 extern u32 func_02105a00(void);
 extern void UiObj_Destroy(u32);
-extern void func_ov007_0213dedc(u32);
+extern void MenuWidget_Dismiss(u32);
 extern void ResourceLoad_RequestDestroy(u32);
 extern s32 Stub_ReturnZero(S *, u32);
 
@@ -84,11 +84,11 @@ s32 func_0210624c(S *self, M *msg)
             self->f94 = 0;
         }
         if (self->f98 != 0) {
-            func_ov007_0213dedc(self->f98);
+            MenuWidget_Dismiss(self->f98);
             self->f98 = 0;
         }
         if (self->f9c != 0) {
-            func_ov007_0213dedc(self->f9c);
+            MenuWidget_Dismiss(self->f9c);
             self->f9c = 0;
         }
         ResourceLoad_RequestDestroy(self->fa4);

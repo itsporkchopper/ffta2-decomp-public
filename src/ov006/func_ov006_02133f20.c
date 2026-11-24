@@ -7,7 +7,7 @@ typedef struct G {
 } G;
 
 extern G *data_ov006_02136200;
-extern void func_0205361c(void *);
+extern void Obj_DestroyById(void *);
 
 #pragma opt_strength_reduction off
 void func_ov006_02133f20(void)
@@ -16,7 +16,7 @@ void func_ov006_02133f20(void)
     G *g;
     goto cond;
 body:
-    func_0205361c(&g->f57c[i]);
+    Obj_DestroyById(&g->f57c[i]);
     i++;
 cond:
     g = data_ov006_02136200;

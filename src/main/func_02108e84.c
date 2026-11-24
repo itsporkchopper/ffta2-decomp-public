@@ -82,7 +82,7 @@ extern char abs_0000c361[];
 
 extern s32 SystemData_GetTable(s32);
 extern void SystemData_LoadTable(s32, s32);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void *UiObj_Create(void *, s32, void *, s32);
 extern void func_021071ac();
 extern void func_02107e68();
@@ -92,7 +92,7 @@ extern void UiObj_ShowTree(void *);
 extern s32 func_02108524(u16 *, s32);
 extern void func_02108730(void *, s32, s32);
 extern void func_0211213c(u32);
-extern void func_02101b20(s32, void *);
+extern void MenuTransition_Start(s32, void *);
 extern void func_ov008_02138d6c(void);
 extern void func_ov008_02138e04(void);
 extern s32 func_020e649c(void);
@@ -112,15 +112,15 @@ extern void func_020a2ae8(s32);
 extern s32 func_0210a3c0(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
-extern u32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern u32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, s32, s32, s32);
 extern s32 func_0210ab28(u32);
 extern s32 func_02107140(u32, s32, s32);
 extern s32 func_02106fdc(s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
-extern void func_0205361c(s32 *);
+extern void Obj_DestroyById(s32 *);
 extern s32 func_020f1534(u32);
 extern s32 func_02107174(u32, u32, u32);
 extern void *ItemData_GetRecord(u32);
@@ -149,7 +149,7 @@ extern void func_020a2b30(s32);
 extern s32 func_020b204c(void *);
 extern s32 func_ov008_02138edc(void);
 extern void func_ov008_02138db0(void);
-extern void func_020cae98(s32);
+extern void SystemData_FreeTable(s32);
 
 void func_02108e84(A *a)
 {
@@ -185,7 +185,7 @@ void func_02108e84(A *a)
         flag = 1;
         SystemData_LoadTable(0xc, -1);
         r4 = 1;
-        WAITC(r4, func_020cae38() == 0)
+        WAITC(r4, SystemData_PollLoads() == 0)
     }
     r6 = UiObj_Create(0, 0x21c, func_021071ac, 0);
     r7 = UiObj_Create(0, 0x210, func_02107e68, 0);
@@ -215,7 +215,7 @@ void func_02108e84(A *a)
         if (r4 >= 0) goto b_loop1;
         func_02108730(r7, (u8)r10, 1);
         func_0211213c(*data_02132410.f8->fa0c);
-        func_02101b20(5, a);
+        MenuTransition_Start(5, a);
         data_02132410.f0 = 0;
         func_ov008_02138d6c();
         func_ov008_02138e04();
@@ -368,15 +368,15 @@ L_9524:
     if (r7->f84.b1 == 0) goto L_a148;
     r5 = Pad_GetPressed();
     sp0c = Pad_GetRepeat();
-    inp = func_020ca450();
+    inp = Touch_GetFlags();
     r4 = inp;
     switch (data_02132410.f8->f0) {
     case 1:
         r10 = -1;
         if (r4 & 2) {
-            if (func_020e0cc0(0x4a) == 3) {
+            if (UiTextPanel_GetTouchStateById(0x4a) == 3) {
                 r5 = 2;
-            } else if (func_020e0cc0(0x49) == 3) {
+            } else if (UiTextPanel_GetTouchStateById(0x49) == 3) {
                 r5 = 0x100;
             }
         }
@@ -407,7 +407,7 @@ L_9524:
                 UiObj_SetHitTestEnabled(r7->f88, 0);
                 r4 = 1;
                 WAITC(r4, Obj_GetStateById(sp38) != 5)
-                func_0205361c(&sp38);
+                Obj_DestroyById(&sp38);
                 UiObj_SetHitTestEnabled(r7->f88, 1);
                 goto L_a148;
             } else if (data_02132410.f8->f4 == 1) {
@@ -425,7 +425,7 @@ L_9524:
                 UiObj_SetHitTestEnabled(r7->f88, 0);
                 r4 = 1;
                 WAITC(r4, Obj_GetStateById(sp38) != 5)
-                func_0205361c(&sp38);
+                Obj_DestroyById(&sp38);
                 UiObj_SetHitTestEnabled(r7->f88, 1);
                 goto L_a148;
             } else if (data_02132410.f8->f4 == 2) {
@@ -494,7 +494,7 @@ L_9524:
             if (data_02132410.f0 != 0) {
                 func_020a2ae8(0x10);
                 data_02132410.f0 = 0;
-                func_02101b20(8, a);
+                MenuTransition_Start(8, a);
                 func_0211213c(*data_02132410.f8->fa0c);
             } else {
                 func_020a2ae8(0x10);
@@ -527,7 +527,7 @@ L_9524:
                 if (data_02132410.f0 != 0) {
                     func_020a2ae8(0x10);
                     data_02132410.f0 = r5;
-                    func_02101b20(8, a);
+                    MenuTransition_Start(8, a);
                     func_0211213c(*data_02132410.f8->fa0c);
                 } else {
                     func_020a2ae8(0x10);
@@ -569,7 +569,7 @@ L_9524:
         sp24 = func_02106eec(r10);
         sp20 = 0;
         if (r4 & 2) {
-            if (func_020e0cc0(0x4a) == 3) {
+            if (UiTextPanel_GetTouchStateById(0x4a) == 3) {
                 r5 = 2;
             } else if (func_02108e2c() == 0) {
                 r5 = 1;
@@ -731,8 +731,8 @@ L_a15c:
         goto L_a15c;
     }
     if (data_02132410.f8->f4 != 2) {
-        if (data_02132410.f0 != 0) func_02101b20(9, a);
-        else func_02101b20(6, a);
+        if (data_02132410.f0 != 0) MenuTransition_Start(9, a);
+        else MenuTransition_Start(6, a);
         func_ov008_02138db0();
     } else {
         func_0210a3b0(6);
@@ -740,5 +740,5 @@ L_a15c:
         func_0210a3b0(0);
     }
     if (flag == 0) return;
-    func_020cae98(0xc);
+    SystemData_FreeTable(0xc);
 }

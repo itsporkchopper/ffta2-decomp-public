@@ -6,14 +6,14 @@ typedef struct { u8 pad[4]; u16 f4; } H;
 typedef struct { u8 pad[4]; u8 f4; } K;
 typedef struct { H *h; u8 pad[0x2c]; } S30;
 
-extern u8 *data_ov008_02139b40;
+extern u8 *gShop;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u16 *func_020cb648(u32 a);
+extern u16 *ItemRecipe_GetData(u32 a);
 extern K *func_020cb444(u32 a);
 extern void func_0210aca0(void *p, u32 n);
 extern void func_ov008_021349f8(u16 *o, u16 *i);
 
-#define G data_ov008_02139b40
+#define G gShop
 
 void func_ov008_02134b10(void)
 {
@@ -21,7 +21,7 @@ void func_ov008_02134b10(void)
     u16 *tp; s32 i; u32 n;
     MI_CpuFill8(G + 0x171a, 0, 0x198);
     G[0x18b3] = 0;
-    func_ov008_021349f8(t, func_020cb648(((S30 *)(G + 0x338))[G[0x1715]].h->f4));
+    func_ov008_021349f8(t, ItemRecipe_GetData(((S30 *)(G + 0x338))[G[0x1715]].h->f4));
     i = n = 0;
     G[0x18b6] = n;
     G[0x18b7] = n;

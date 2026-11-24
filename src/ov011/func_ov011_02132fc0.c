@@ -3,7 +3,7 @@
 extern u8 data_ov011_02143c40[];
 extern void *UiTexture_FindByName(void *);
 extern u8 *UiTexture_GetRect(void *, s32);
-extern void func_0208fac0(void *, void *);
+extern void Map_GetViewPosition(void *, void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern void UiObj_ShowTree(void *);
 extern s32 Unit_GetProperty(void *, s32);
@@ -29,13 +29,13 @@ s32 func_ov011_02132fc0(u8 *self, u32 *msg) {
             v = 0;
         }
         *(s16 *)(self + 0x88) = v >> 1;
-        func_0208fac0(self + 0x84, self + 0x86);
+        Map_GetViewPosition(self + 0x84, self + 0x86);
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(self);
         break;
     }
     case 8:
-        func_0208fac0(self + 0x84, self + 0x86);
+        Map_GetViewPosition(self + 0x84, self + 0x86);
         break;
     case 0xb: {
         u8 *obj = *(u8 **)(self + 0x7c);

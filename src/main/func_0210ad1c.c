@@ -25,7 +25,7 @@ extern u32 Msg_GetString(u32 a, u32 b, u32 *c);
 extern void func_020b02dc(Obj *o, u32 h, u32 sz);
 extern s32 func_0204aa60(u32 h);
 extern u32 func_0204b328(u32 h);
-extern void func_0204abc8(u8 *d, u32 s);
+extern void Text_Copy(u8 *d, u32 s);
 extern void func_0204ac60(u8 *d, u8 *s, u32 t);
 extern BOOL func_02048a78(u32 id);
 
@@ -77,7 +77,7 @@ initial_loop_test:
     d->f8 |= 0x400000;
     if (id != 0 && e != 0) {
         x = Msg_GetString((u16)(e->h0 + 0x4662), 0, &sz);
-        func_0204abc8(dst, x);
+        Text_Copy(dst, x);
         if (func_02048a78(id) != 0) {
             if (e->b24 == 1) {
                 x = Msg_GetString(0x4661, 0, &sz);

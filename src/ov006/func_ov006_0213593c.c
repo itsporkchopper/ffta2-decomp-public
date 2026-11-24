@@ -25,7 +25,7 @@ extern G *data_ov006_02136200;
 extern u16 data_ov006_02136100;
 extern s32 data_0212f280;
 extern void func_020e8964(CB *, s32);
-extern void func_020e0b90(s32);
+extern void UiTextPanel_HideById(s32);
 extern void func_02027e44(s32);
 extern void func_0204c884(s32);
 extern void UiObj_RequestDestroy(s32);
@@ -33,7 +33,7 @@ extern s32 func_020b204c(s32);
 extern void func_020e0f6c(void);
 extern void func_0201ddf8(CB *, s32);
 extern void Task_Kill(s32);
-extern void func_02102a44(s32, s32);
+extern void SubOam_ClearRange(s32, s32);
 extern void func_02102d24(void);
 extern void func_02102954(void *, s32);
 extern void func_ov006_02135840(s32);
@@ -55,7 +55,7 @@ void func_ov006_0213593c(CB *a)
     s32 i;
     s32 h;
     func_020e8964(a, 0x21);
-    func_020e0b90(0x80);
+    UiTextPanel_HideById(0x80);
     i = 0;
     goto cond;
 body:
@@ -93,7 +93,7 @@ cond:
     Task_Kill(data_ov006_02136200->f14);
     switch (data_ov006_02136100) {
     case 2:
-        func_02102a44(0, -1);
+        SubOam_ClearRange(0, -1);
         func_02102d24();
         func_02102954(data_ov006_02136200->f530, 1);
         func_ov006_02135840(0);

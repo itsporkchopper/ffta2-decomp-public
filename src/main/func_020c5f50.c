@@ -7,7 +7,7 @@ typedef struct { u16 arr[0x400]; u16 cnt; } W;
 extern W *func_020c0d74(S *s);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
-extern u16 func_0205ea6c(u32 a, u32 b);
+extern u16 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045f50(u8 *buf, u32 a, u16 b, u16 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 BattleSlot_GetProperty(u32 a, u32 b);
@@ -30,7 +30,7 @@ BOOL func_020c5f50(S *s, u16 a, u8 x, u8 y, u32 flag)
     s32 sx;
     w = func_020c0d74(s);
     q = UnitActor_FindByUnit(Battle_GetContext() + 0x9db8, s->f0);
-    id = func_0205ea6c(s->f0, 0);
+    id = Unit_GetNthWeapon(s->f0, 0);
     sy = (s8)y;
     sx = (s8)x;
     base = (u8 *)s + 0x10008;

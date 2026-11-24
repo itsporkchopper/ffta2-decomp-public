@@ -25,7 +25,7 @@ extern void func_020a4ed4(s32, s32);
 extern s32 func_020a5178(void);
 extern s32 func_021121b4(void);
 extern void func_ov011_0213fc90(G *);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void func_ov011_0213ca74(G *);
 extern void func_ov011_0213dc54(G *);
 extern void func_ov011_0213dad0(G *);
@@ -63,7 +63,7 @@ void func_ov011_0213ff40(Self *self) {
         self->st = 6;
         break;
     case 6:
-        if (func_020a3ef4() != 0) {
+        if (UiResource_AreLoadsComplete() != 0) {
             func_ov011_0213ca74(g);
             g->h5ee = 0x16;
             self->st = 9;

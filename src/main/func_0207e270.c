@@ -21,7 +21,7 @@ extern Ent *func_0207b9b0(Fc *f);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void func_0207db8c(O6 *o, u32 id, u32 a, u32 b);
-extern void func_0206e6ac(u32 id, u32 a, u32 b, u32 c, u32 d);
+extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern void func_02021c9c(u32 v);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
@@ -29,7 +29,7 @@ extern u32 func_0205913c(void *a, u32 b);
 extern s32 Array_ContainsS16(void *a, u32 b, u32 c);
 extern Vv *func_0207c150(u32 a, u8 *b);
 extern void func_020a2b0c(u32 v);
-extern void func_0206e100(u32 id);
+extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
 extern s32 func_020591ec(u32 a);
 
 static inline s32 fxr(float *p) {
@@ -107,7 +107,7 @@ cond:
                 *(u32 *)((u8 *)s + 0x10) = (u32)e2 + 0x1c;
                 func_0207db8c(s, 0, Unit_GetProperty(*(u32 *)((u8 *)e2 + 0x10), 2) & 0xff, 0);
             }
-            func_0206e6ac(*(u32 *)((u8 *)e + 0x10), e->h6a, e->b1b, 0, 0);
+            UnitActor_QueueAnimationByUnit(*(u32 *)((u8 *)e + 0x10), e->h6a, e->b1b, 0, 0);
             func_0206dc30();
             func_02021c9c(Unit_GetProperty(*(u32 *)((u8 *)e + 0x10), 2) & 0xff);
             do {
@@ -118,7 +118,7 @@ cond:
                     if (Array_ContainsS16(buf, func_0205913c(buf, r8h), 0) != 0) {
                         Vv *v = func_0207c150(s->f0c->h2e, s->f08 + 0xc);
                         if (s->f0c->h12_3 == 0 && v != 0) func_020a2b0c(v->h8);
-                        func_0206e100(*(u32 *)((u8 *)e + 0x10));
+                        UnitActor_QueueAnimationWaitByUnit(*(u32 *)((u8 *)e + 0x10));
                         break;
                     }
                     o->f0c(1);

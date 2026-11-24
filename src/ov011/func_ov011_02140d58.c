@@ -16,7 +16,7 @@ typedef struct {
     s8 cnt;
 } Self;
 
-extern void func_02112360(Self *);
+extern void ItemInfo_RequestRefresh(Self *);
 
 void func_ov011_02140d58(Self *self) {
     s32 i = 0;
@@ -29,5 +29,5 @@ b:
     }
 c:
     if (i < self->cnt) goto b;
-    func_02112360(self);
+    ItemInfo_RequestRefresh(self);
 }

@@ -45,7 +45,7 @@ typedef struct V {
 extern void Dir_GetDelta(u8, s8 *, s8 *);
 extern void func_02059694(O *, s32);
 extern s32 func_0205f014(void *, O *, s32, u8, s32, s32, s32);
-extern void func_0205d9f8(P *, u8 *, u8 *);
+extern void UnitActor_GetTilePosition(P *, u8 *, u8 *);
 extern void *UnitActor_GetUnit(O *);
 extern s16 func_0205f3d4(void *, u8, u8);
 extern void UnitActor_SetAlpha(O *, u8);
@@ -81,7 +81,7 @@ cond:
     a->f8->f30 = a->f4->f30 + d[1] * 8;
     a->f8->f34 = a->f4->f34 + d[0] * 8;
     v1 = *(V *)&a->f4->f30;
-    func_0205d9f8(a->f4, &e[1], &e[0]);
+    UnitActor_GetTilePosition(a->f4, &e[1], &e[0]);
     a->f8->f32 = func_0205f3d4(UnitActor_GetUnit(a->f8), e[1], e[0]);
     v2 = *(V *)&a->f8->f30;
     func_02059694(a->f8, 1);

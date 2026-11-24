@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 
 s32 func_02100f10(s32 a)
 {
     if (a != 2) {
         return a;
     }
-    switch (func_0201f568()) {
+    switch (Scene_GetSubmode()) {
     case 0: return 0xb;
     case 1: return 0xc;
     case 2: return 0xd;

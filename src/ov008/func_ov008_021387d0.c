@@ -14,7 +14,7 @@ extern s16 data_ov008_02139c6e[];
 
 extern s32 func_02085498(u32 id, u32 b);
 extern void func_02102d6c(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
-extern void func_0205361c(void *p);
+extern void Obj_DestroyById(void *p);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -36,7 +36,7 @@ c1:
     i = r;
     goto c2;
 b2:
-    func_0205361c(&data_ov008_02139b78[i]);
+    Obj_DestroyById(&data_ov008_02139b78[i]);
     data_ov008_02139b94[i] = 0;
     i++;
 c2:

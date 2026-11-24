@@ -57,14 +57,14 @@ extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
 extern u32 UnitActor_FindByUnit(u8 *a, u32 b);
 extern void func_0205e754(u32 a, u32 b, u32 c, u32 d);
-extern void func_0206e6ac(u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s32 func_02048b88(u32 a);
 extern s32 func_02048b24(u32 a);
 extern s32 func_02048b6c(u32 a);
 extern s32 func_02048a3c(u32 a);
 extern s32 func_02048c64(u32 a, u32 b);
 extern void func_020a2b0c(u32 a);
-extern void func_02059264(u32 a, u32 b);
+extern void UnitActor_SetAnimationPaused(u32 a, u32 b);
 extern u32 func_0207f220(W *w);
 extern void func_0202443c(E *e);
 extern u32 func_0205913c(u8 *buf, u32 a);
@@ -76,14 +76,14 @@ extern void func_02024750(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 func_0207d880(W *w);
 extern s32 func_0207c340(u32 *a);
 extern s32 func_0206ec5c(u32 a);
-extern void func_0206e018(u32 a, u8 *b, u8 *c);
+extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern s32 func_02065d80(u32 a);
 extern void func_020662ac(u8 *s, u32 a, u32 b, u32 c, u32 d);
 extern s32 func_020591ec(u32 a);
 extern s32 func_020591cc(u32 a);
 extern void func_02062d84(u32 a, u32 b, u32 c, u32 d);
 extern void func_02049674(u32 a, Vt *b);
-extern s32 func_020643e8(u8 *a);
+extern s32 UnitActor_AreAllQueuesEmpty(u8 *a);
 extern s32 func_02027cec(u32 a, u32 b);
 extern void func_02027e44(u32 a);
 extern void func_02059b28(u8 *a);
@@ -116,10 +116,10 @@ static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
         if (w->b35 != 7 && w->b35 != 8) { \
             if (w->v12 == 0 || w->v12 > 4) { \
                 WAITLOOP(w->f38, wa##N, wb##N); \
-                func_0206e6ac(w->f38, a->h4, w->b34, (u8)(((lq.f28.b1 && lq.h20 != 0) ? 0x40 : 0) | 2), 0); \
+                UnitActor_QueueAnimationByUnit(w->f38, a->h4, w->b34, (u8)(((lq.f28.b1 && lq.h20 != 0) ? 0x40 : 0) | 2), 0); \
                 if (w->v12 == 0 && lq.f28.b1 && func_02048b88(lq.h20) != 0 && rec68->h2 != 0xfffb) func_020a2b0c(0x4c); \
                 WAITLOOP(w->f38, wc##N, wd##N); \
-                func_02059264(r5, 0); \
+                UnitActor_SetAnimationPaused(r5, 0); \
             } \
         } \
         ly.b12.b6 = 1; \
@@ -300,9 +300,9 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         }
         if (fC == 0 && r4->b6 == 0xff && r4->b7 != 0) {
             fC = 1;
-            if (r5) func_02059264(r5, fC);
+            if (r5) UnitActor_SetAnimationPaused(r5, fC);
             YIELD(r4->b7);
-            if (r5) func_02059264(r5, 0);
+            if (r5) UnitActor_SetAnimationPaused(r5, 0);
         }
     }
     if (w->f38 == 0) goto done;
@@ -364,9 +364,9 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
             BLOCKX(4)
         }
         if (fC == 0 && r4->b6 == 0xff && r4->b7 != 0) {
-            if (r5) func_02059264(r5, 1);
+            if (r5) UnitActor_SetAnimationPaused(r5, 1);
             YIELD(r4->b7);
-            if (r5) func_02059264(r5, 0);
+            if (r5) UnitActor_SetAnimationPaused(r5, 0);
         }
     }
     if (fM == 0 && Array_ContainsS16(buf104, r6, 0xf) != 0) {
@@ -388,25 +388,25 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     if (fC == 0 && Array_ContainsS16(buf104, r6, r4->b6) != 0) {
         fC = 1;
         if (r4->b7 != 0) {
-            if (r5) func_02059264(r5, fC);
+            if (r5) UnitActor_SetAnimationPaused(r5, fC);
             YIELD(r4->b7);
-            if (r5) func_02059264(r5, 0);
+            if (r5) UnitActor_SetAnimationPaused(r5, 0);
         }
     }
     if (fD == 0 && Array_ContainsS16(buf104, r6, r4->b8) != 0) {
         fD = 1;
         if (r4->b9 != 0) {
-            if (r5) func_02059264(r5, fD);
+            if (r5) UnitActor_SetAnimationPaused(r5, fD);
             YIELD(r4->b9);
-            if (r5) func_02059264(r5, 0);
+            if (r5) UnitActor_SetAnimationPaused(r5, 0);
         }
     }
     if (fE == 0 && Array_ContainsS16(buf104, r6, r4->ba) != 0) {
         fE = 1;
         if (r4->bb != 0) {
-            if (r5) func_02059264(r5, fE);
+            if (r5) UnitActor_SetAnimationPaused(r5, fE);
             YIELD(r4->bb);
-            if (r5) func_02059264(r5, 0);
+            if (r5) UnitActor_SetAnimationPaused(r5, 0);
         }
     }
     if (fK == 0 && Array_ContainsS16(buf104, r6, 0x10) != 0) {
@@ -416,14 +416,14 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     if (fI == 0 && Array_ContainsS16(buf104, r6, 0xe) != 0) {
         fI = 1;
         if (func_0206ec5c(w->f38) != 0) {
-            func_0206e018(w->f38, &pr[3], &pr[2]);
+            Unit_GetTilePosition(w->f38, &pr[3], &pr[2]);
             func_020662ac((u8 *)ctx + 0x3e0 + 0xc000, pr[3], pr[2], func_02065d80(w->f38) != 0, 1);
         }
     }
     if (fJ == 0 && Array_ContainsS16(buf104, r6, 0xd) != 0) {
         fJ = 1;
         if (func_0206ec5c(w->f38) != 0) {
-            func_0206e018(w->f38, &pr[1], &pr[0]);
+            Unit_GetTilePosition(w->f38, &pr[1], &pr[0]);
             func_020662ac((u8 *)ctx + 0x3e0 + 0xc000, pr[1], pr[0], func_02065d80(w->f38) != 0, 0);
         }
     }
@@ -465,9 +465,9 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     if (fH == 0 && Array_ContainsS16(buf104, r6, 1) != 0) {
         fH = 1;
         if (r5 != 0) {
-            func_02059264(r5, fH);
+            UnitActor_SetAnimationPaused(r5, fH);
             w1: if (func_0207c340(&a->fc) == 0 || lq.f28.b2) { YIELD(1); goto w1; }
-            func_02059264(r5, 0);
+            UnitActor_SetAnimationPaused(r5, 0);
             if (w->b35 == 1) {
                 func_02062d84(r5, a->h4, lq.h20, *(u16 *)((u8 *)r11 + 0x9e));
                 lq.h20 = *(u16 *)((u8 *)r11 + 0x9e);
@@ -490,7 +490,7 @@ done:
     func_02049674(a->f0, ctx->vt);
     { u8 *o = (u8 *)ctx; goto other_test;
     other_body: YIELD(1);
-    other_test: if (func_020643e8(o + 0x1b8 + 0x9c00) == 0) goto other_body; }
+    other_test: if (UnitActor_AreAllQueuesEmpty(o + 0x1b8 + 0x9c00) == 0) goto other_body; }
     ly.b12.b5 = 1;
     if (sp14 != 0) {
         goto bit_test;
@@ -519,7 +519,7 @@ done:
         YIELD(1);
     investigator_cleanup_cond:
         if (Battle_GetContext() == 0) v = 1;
-        else v = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
+        else v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
         if (v == 0) goto investigator_cleanup_body;
     }
     func_0207d230(&lq);

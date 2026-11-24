@@ -39,8 +39,8 @@ extern void func_02112884(void);
 extern void func_021128b4(void);
 extern void func_021113b4(void);
 extern void func_02111394(void);
-extern void func_ov008_02138c64(void);
-extern s32 func_ov008_02138cb0(void);
+extern void Shop_OpenSelectedPreview(void);
+extern s32 Shop_IsPreviewReady(void);
 extern void func_ov008_02138cc0(void);
 
 void func_0210148c(Cb *p)
@@ -122,8 +122,8 @@ c3:
     case 10:
         func_02101304();
         func_020a1b3c(4);
-        func_ov008_02138c64();
-        WAIT_Z(func_ov008_02138cb0);
+        Shop_OpenSelectedPreview();
+        WAIT_Z(Shop_IsPreviewReady);
         break;
     case 11:
         func_ov008_02138cc0();
@@ -140,16 +140,16 @@ c3:
         func_02112114();
         WAIT_NZ(func_02112374);
         p->cb(1);
-        func_ov008_02138c64();
-        WAIT_Z(func_ov008_02138cb0);
+        Shop_OpenSelectedPreview();
+        WAIT_Z(Shop_IsPreviewReady);
         break;
     case 14:
         func_021128b4();
         WAIT_NZ(func_02112374);
         p->cb(1);
         func_020a1b3c(4);
-        func_ov008_02138c64();
-        WAIT_Z(func_ov008_02138cb0);
+        Shop_OpenSelectedPreview();
+        WAIT_Z(Shop_IsPreviewReady);
         break;
     case 15:
         func_021113b4();

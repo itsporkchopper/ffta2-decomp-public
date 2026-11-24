@@ -93,7 +93,7 @@ extern L data_021299d0;
 
 extern N *Mem_AllocSigned(s32 heap, s32 size);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_0204ab30(u8 *s);
+extern s32 Text_GetLineLength(u8 *s);
 extern s32 Text_IsControlCode(u32 c);
 extern u8 func_0204a9a0(u8 *p);
 extern s32 Text_GetControlCode(u32 c);
@@ -103,10 +103,10 @@ extern E8 *func_0204baac(N *n);
 extern s32 func_0204ba74(u32 w);
 extern s32 func_0204aec4(u8 *a, u8 *b);
 extern void Mem_FreeThunk(u8 *p);
-extern s32 func_0204ab94(u8 *s);
-extern void func_0204abc8(u8 *d, u8 *s);
+extern s32 Text_GetSizeWithTerminator(u8 *s);
+extern void Text_Copy(u8 *d, u8 *s);
 extern s32 func_0204af24(u8 *dst, P *p);
-extern u8 func_02085414(u8 *h, s32 unused);
+extern u8 Text_GetLineWidth(u8 *h, s32 unused);
 extern void DList_Append(N *n, L *l);
 
 N *func_0204c124(A *a)
@@ -150,7 +150,7 @@ N *func_0204c124(A *a)
     n->f148_6 = a->b15c_4;
     if (n->f148_5 == 0) {
         k = 0;
-        len = func_0204ab30(a->fc);
+        len = Text_GetLineLength(a->fc);
         goto lc;
 lb:
         if (Text_IsControlCode(a->fc[k]) != 0) {
@@ -159,7 +159,7 @@ lb:
             switch (t - 10) {
             case 0:
                 str = func_020fa2ac(v5, 0);
-                cap = func_0204ab30(str);
+                cap = Text_GetLineLength(str);
                 if (str != 0) {
                     v5 = 0;
                     goto l10c;
@@ -237,9 +237,9 @@ lc:
             if (n->f148_4 != 0) {
                 Mem_FreeThunk(n->f11c);
             }
-            n->f11c = (u8 *)Mem_AllocSigned(3, func_0204ab94(buf1));
+            n->f11c = (u8 *)Mem_AllocSigned(3, Text_GetSizeWithTerminator(buf1));
             n->f148_4 = 1;
-            func_0204abc8(n->f11c, buf1);
+            Text_Copy(n->f11c, buf1);
         }
     } else {
         MI_CpuFill8(&pp, 0, 0x18);
@@ -247,10 +247,10 @@ lc:
         h = n->f11c;
         pp.f8 = &h;
         func_0204af24(buf2, &pp);
-        len2 = func_0204ab30(buf2);
+        len2 = Text_GetLineLength(buf2);
         n->f11c = (u8 *)Mem_AllocSigned(3, len2 + 1);
         n->f148_4 = 1;
-        func_0204abc8(n->f11c, buf2);
+        Text_Copy(n->f11c, buf2);
         k = 0;
         goto ld;
 le:
@@ -269,7 +269,7 @@ ld:
     n->f120 = a->f14c;
     n->f126 = a->b150;
     n->f124 = a->h152;
-    n->f127 = func_02085414(n->f11c, 0);
+    n->f127 = Text_GetLineWidth(n->f11c, 0);
     n->f148_0 = a->f154;
     switch (n->f148_0) {
     case 0:

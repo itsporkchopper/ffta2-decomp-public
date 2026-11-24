@@ -54,8 +54,8 @@ typedef struct {
     u8 pad18b9;
     u16 pending18ba, previous18bc, pad18be;
 } D;
-extern D *data_ov008_02139b40;
-#define G ((u8 *)data_ov008_02139b40)
+extern D *gShop;
+#define G ((u8 *)gShop)
 #define ENT(i) ((Ent *)(G + 0x334))[i]
 
 extern s32 Msg_LoadGroup(u32 a, s32 b, u32 c);
@@ -63,12 +63,12 @@ extern u32 func_02084a08(void);
 extern u32 func_020a2aac(u32 a);
 extern void func_020a2a08(u32 a);
 extern u32 func_020a2a14(u32 a);
-extern u8 *func_021143f0(u32 a, u32 b);
+extern u8 *ResourceHeap_Alloc(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern W *UiObj_Create(u32 a, u32 b, void *fn, u32 d);
 extern void func_ov008_0213429c(W *w);
 extern u32 SaveData_GetFlag(u32 a);
-extern void func_02101b20(u32 a, Obj *o);
+extern void MenuTransition_Start(u32 a, Obj *o);
 extern void func_ov008_02137b08(u32 a);
 extern void func_02107098(Obj *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
@@ -95,7 +95,7 @@ extern void func_ov008_02137bdc(void *p, u32 a);
 extern u32 func_02106fdc(u32 a, u32 b, u32 c, u32 d);
 extern u32 func_ov008_02134c9c(Obj *o, u32 h);
 extern u32 Obj_GetStateById(u32 h);
-extern void func_0205361c(u32 *h);
+extern void Obj_DestroyById(u32 *h);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern void func_02101ba0(u32 a);
 extern void func_02101bb0(u32 a);
@@ -113,14 +113,14 @@ extern V2 *func_02108430(void);
 extern void UiObj_ShowTree(void *p);
 extern u32 func_02101b84(void);
 extern void func_0204bce8(u32 a);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020e0cc0(u32 a);
+extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern void func_020a2ae8(u32 a);
 extern void MsgGroup_Unload(u32 a);
 extern void func_020a2a64(u32 a);
 extern void func_ov008_02134ec0(Obj *o);
-extern void func_021144c8(u32 a, u8 *p);
+extern void ResourceHeap_Free(u32 a, u8 *p);
 extern void func_ov008_02133c58(void);
 extern void func_ov008_02133794(void);
 extern void func_ov008_021348f0(void);
@@ -166,14 +166,14 @@ b1:
 c1:
         if (func_020a2a14((u32)a) == 0) goto b1;
     }
-    data_ov008_02139b40 = (D *)func_021143f0(4, 0x18c0);
+    gShop = (D *)ResourceHeap_Alloc(4, 0x18c0);
     MI_CpuFill8(G, 0, 0x18c0);
 top:
     a = UiObj_Create(0, 0x244, func_ov008_02133c58, 0);
     b = UiObj_Create(0, 0x94, func_ov008_02133794, 0);
     ((W *)a)->w80 = (u32)b;
     func_ov008_0213429c((W *)a);
-    if (SaveData_GetFlag(0x30) == 0 && data_ov008_02139b40->flag18b2 == 0) {
+    if (SaveData_GetFlag(0x30) == 0 && gShop->flag18b2 == 0) {
         flag = 1;
         i = 0;
         goto c2;
@@ -192,17 +192,17 @@ d3:
         if (j < 10) goto e2;
         i++;
 c2:
-        if (i < ((volatile D *)data_ov008_02139b40)->n1714) goto b2;
+        if (i < ((volatile D *)gShop)->n1714) goto b2;
 e2:
         if (flag != 0) {
-            data_ov008_02139b40->flag18b2 = 1;
+            gShop->flag18b2 = 1;
         }
     }
     if (sp14 != 0) {
         sp14 = 0;
-        func_02101b20(10, o);
+        MenuTransition_Start(10, o);
     } else {
-        func_ov008_02137b08(ENT(data_ov008_02139b40->selected1715).id);
+        func_ov008_02137b08(ENT(gShop->selected1715).id);
     }
     if (SaveData_GetFlag(0x45) == 0) {
         o->cb(10);
@@ -213,13 +213,13 @@ e2:
 loopA:
     sp0c = 1;
     if (func_020b204c(a) != 0 && func_020b204c(b) != 0) goto done;
-    if (SaveData_GetFlag(0x30) != 0 || data_ov008_02139b40->flag18b2 != 0) {
-        if (data_ov008_02139b40->flag1717 != 0) {
+    if (SaveData_GetFlag(0x30) != 0 || gShop->flag18b2 != 0) {
+        if (gShop->flag1717 != 0) {
             UiObj_RequestDestroy(a);
             UiObj_RequestDestroy(b);
         }
     }
-    if (data_ov008_02139b40->state != 1) goto waitA;
+    if (gShop->state != 1) goto waitA;
     sp08 = 1;
     UiObj_RequestDestroy(a);
     UiObj_RequestDestroy(b);
@@ -232,8 +232,8 @@ c5:
         o->cb(1);
         goto c5;
     }
-    data_ov008_02139b40->selected18b4 = 0;
-    data_ov008_02139b40->group18b5 = 0;
+    gShop->selected18b4 = 0;
+    gShop->group18b5 = 0;
     func_ov008_02134b10();
     func_0210cc20(0);
     MI_CpuFill8(buf, 0, 0x88);
@@ -241,7 +241,7 @@ c5:
     goto c6;
 b6:
     t = i + 1;
-    if (data_ov008_02139b40->groups18b6[0] != t && data_ov008_02139b40->groups18b6[1] != t && data_ov008_02139b40->groups18b6[2] != t) {
+    if (gShop->groups18b6[0] != t && gShop->groups18b6[1] != t && gShop->groups18b6[2] != t) {
         func_0210ce64(buf, (u8)t);
     } else {
         func_0210ce48(buf, (u8)t);
@@ -249,7 +249,7 @@ b6:
     i++;
 c6:
     if (i < 8) goto b6;
-    *(u16 *)buf = data_ov008_02139b40->groups18b6[0];
+    *(u16 *)buf = gShop->groups18b6[0];
     *(u16 *)(buf + 2) = 0;
     a = func_0210ce04(func_02107120(), buf);
     func_ov008_02134cfc(a);
@@ -263,7 +263,7 @@ b7:
 c7:
     if (func_0210cc30(a) == 0) goto b7;
     func_0210cd6c(a, 0);
-    func_ov008_02137bbc(data_ov008_02139b40->group18b5);
+    func_ov008_02137bbc(gShop->group18b5);
     if (SaveData_GetFlag(0x45) == 0) {
         o->cb(10);
         func_02107098(o, 0, 0xc363, 1, 0, 0);
@@ -271,7 +271,7 @@ c7:
     }
     func_0210cd6c(a, 1);
 mainloop:
-    if (data_ov008_02139b40->state == 0) {
+    if (gShop->state == 0) {
         func_ov008_021349ac(&p40, o);
         goto restart;
     }
@@ -279,7 +279,7 @@ mainloop:
     if (func_0210cc4c(a, &ev) != 0) {
         switch (ev.type) {
         case 1:
-            func_ov008_02137bdc(a, *(u16 *)(G + 0x1700 + 0x1a + data_ov008_02139b40->selected18b4 * 2));
+            func_ov008_02137bdc(a, *(u16 *)(G + 0x1700 + 0x1a + gShop->selected18b4 * 2));
             if (sp08 != 0 && SaveData_GetFlag(0x45) == 0) {
                 sp08 = r10;
                 func_0210cd6c(a, r10);
@@ -292,45 +292,45 @@ mainloop:
             break;
         case 2:
             if (func_ov008_021376b4(r10) == 0 && func_ov008_021376b4(1) == 0 && func_ov008_021376b4(2) == 0) {
-                data_ov008_02139b40->state = r10;
+                gShop->state = r10;
                 func_0210cd6c(a, r10);
                 break;
             }
             func_0210cd6c(a, 0);
             h34 = func_02106fdc(0xc364, 1, 0, 0);
             if (func_ov008_02134c9c(o, h34) != 0) {
-                data_ov008_02139b40->state = 0;
+                gShop->state = 0;
             }
             goto c8;
 b8:
             o->cb(1);
 c8:
             if (Obj_GetStateById(h34) != 5) goto b8;
-            func_0205361c(&h34);
+            Obj_DestroyById(&h34);
             func_0210cd6c(a, 1);
             break;
         case 3:
-            if (ev.h2 == data_ov008_02139b40->groups18b6[0]) {
-                data_ov008_02139b40->group18b5 = r10;
-            } else if (ev.h2 == data_ov008_02139b40->groups18b6[1]) {
-                data_ov008_02139b40->group18b5 = 1;
-            } else if (ev.h2 == data_ov008_02139b40->groups18b6[2]) {
-                data_ov008_02139b40->group18b5 = 2;
+            if (ev.h2 == gShop->groups18b6[0]) {
+                gShop->group18b5 = r10;
+            } else if (ev.h2 == gShop->groups18b6[1]) {
+                gShop->group18b5 = 1;
+            } else if (ev.h2 == gShop->groups18b6[2]) {
+                gShop->group18b5 = 2;
             }
             func_ov008_02134b10();
-            func_ov008_02137bbc(data_ov008_02139b40->group18b5);
+            func_ov008_02137bbc(gShop->group18b5);
             func_ov008_02134cfc(a);
-            data_ov008_02139b40->selected18b4 = 0;
+            gShop->selected18b4 = 0;
             i = 0;
             goto c15;
 b15:
             if (ev.h4 == *(u16 *)(G + 0x1700 + 0x1a + i * 2)) {
-                data_ov008_02139b40->selected18b4 = i;
+                gShop->selected18b4 = i;
                 break;
             }
             i++;
 c15:
-            if (i < ((volatile D *)data_ov008_02139b40)->n18b3) goto b15;
+            if (i < ((volatile D *)gShop)->n18b3) goto b15;
             i = 0;
             break;
         case 4:
@@ -338,20 +338,20 @@ c15:
             goto c16;
 b16:
             if (ev.h4 == *(u16 *)(G + 0x1700 + 0x1a + i * 2)) {
-                data_ov008_02139b40->selected18b4 = i;
+                gShop->selected18b4 = i;
                 break;
             }
             i++;
 c16:
-            if (i < ((volatile D *)data_ov008_02139b40)->n18b3) goto b16;
+            if (i < ((volatile D *)gShop)->n18b3) goto b16;
             i = 0;
             break;
         }
     } else {
-        x = func_020ca450();
+        x = Touch_GetFlags();
         y = Pad_GetPressed();
         if (x & 2) {
-            if (func_020e0cc0(0x4b) == 3) {
+            if (UiTextPanel_GetTouchStateById(0x4b) == 3) {
                 y = 0x800;
             }
         }
@@ -360,12 +360,12 @@ c16:
         }
     }
     func_ov008_021348c4();
-    if (data_ov008_02139b40->pending18ba == 0) {
+    if (gShop->pending18ba == 0) {
         sp0c = 1;
         goto endloop;
     }
     i = 0;
-    t = *(u16 *)(G + 0x1700 + 0x1a + data_ov008_02139b40->selected18b4 * 2);
+    t = *(u16 *)(G + 0x1700 + 0x1a + gShop->selected18b4 * 2);
     if (sp0c == 0 && r10 != 0) {
         if (t == func_ov008_021376b4(i) || t == func_ov008_021376b4(1) || t == func_ov008_021376b4(2)) {
             sp0c = 1;
@@ -381,7 +381,7 @@ b9:
         o->cb(1);
 c9:
         if (Obj_GetStateById(h30) != 5) goto b9;
-        func_0205361c(&h30);
+        Obj_DestroyById(&h30);
         func_0210cd6c(a, 1);
         sp0c = 0;
     }
@@ -393,22 +393,22 @@ c9:
         a = (void *)func_ov008_02134f90(o, a);
         func_02101ba0(1);
         func_02101bb0(i);
-        func_0211213c(data_ov008_02139b40->pending18ba);
-        func_02101b20(0xc, (Obj *)i);
+        func_0211213c(gShop->pending18ba);
+        MenuTransition_Start(0xc, (Obj *)i);
         o->cb(0x3c);
         func_02101ba0(i);
-        func_020f2088(data_ov008_02139b40->pending18ba, 1);
-        func_0210a534(data_ov008_02139b40->pending18ba, 1);
+        func_020f2088(gShop->pending18ba, 1);
+        func_0210a534(gShop->pending18ba, 1);
         func_ov008_02138114();
-        if (data_ov008_02139b40->pending18ba == 0xe5 || data_ov008_02139b40->pending18ba == 0xe3) {
+        if (gShop->pending18ba == 0xe5 || gShop->pending18ba == 0xe3) {
             SaveData_SetFlag(0x2b, 1);
         }
         goto c10;
 b10:
         o->cb(1);
 c10:
-        if (func_0204bb00(data_ov008_02139b40->pending18ba, 0) == 0) goto b10;
-        func_02091a9c(data_ov008_02139b40->pending18ba);
+        if (func_0204bb00(gShop->pending18ba, 0) == 0) goto b10;
+        func_02091a9c(gShop->pending18ba);
         func_020a2b30(0);
         h2c = func_02106fdc(0xc35e, 0, -1, 0);
         func_020535b4(h2c, 0, -0x20);
@@ -420,7 +420,7 @@ c11:
         if (Obj_GetStateById(h2c) != 2) goto b11;
         b = func_02107ac4();
         ((V *)b)->f84_0 = 1;
-        ((V *)b)->hcc = data_ov008_02139b40->pending18ba;
+        ((V *)b)->hcc = gShop->pending18ba;
         v2 = func_02108430();
         *(u32 *)((u8 *)b + 0x80) = (u32)v2;
         v2->w7c = (u32)b;
@@ -434,7 +434,7 @@ c12:
         for (;;) {
             if (Obj_GetStateById(h2c) == 5) {
                 func_0204bce8(0);
-                func_0205361c(&h2c);
+                Obj_DestroyById(&h2c);
                 UiObj_RequestDestroy(b);
                 UiObj_RequestDestroy(v2);
                 goto c13;
@@ -445,10 +445,10 @@ c13:
                 b = 0;
                 break;
             }
-            x = func_020ca450();
+            x = Touch_GetFlags();
             y = Pad_GetPressed();
             if (x & 2) {
-                if (func_020e0cc0(0x49) == 3) {
+                if (UiTextPanel_GetTouchStateById(0x49) == 3) {
                     y = 0x100;
                 }
             }
@@ -456,23 +456,23 @@ c13:
                 func_020a2ae8(0x10);
                 if (i == 0) {
                     i = 1;
-                    func_02101b20(7, o);
+                    MenuTransition_Start(7, o);
                 } else {
                     i = 0;
-                    func_02101b20(8, o);
+                    MenuTransition_Start(8, o);
                 }
             }
             o->cb(1);
         }
         if (i == 0) {
-            func_02101b20(0xd, o);
+            MenuTransition_Start(0xd, o);
         } else {
-            func_02101b20(0xe, o);
+            MenuTransition_Start(0xe, o);
         }
-        data_ov008_02139b40->flag18b2 = 1;
-        data_ov008_02139b40->state = 0;
-        data_ov008_02139b40->previous18bc = ENT(data_ov008_02139b40->selected1715).id;
-        data_ov008_02139b40->pending18ba = 0;
+        gShop->flag18b2 = 1;
+        gShop->state = 0;
+        gShop->previous18bc = ENT(gShop->selected1715).id;
+        gShop->pending18ba = 0;
     }
 endloop:
     o->cb(1);
@@ -492,8 +492,8 @@ done:
     if (sp10 != 0) {
         func_020a2a64(8);
     }
-    func_02101b20(0xb, o);
+    MenuTransition_Start(0xb, o);
     func_ov008_02134ec0(o);
-    func_021144c8(4, G);
-    data_ov008_02139b40 = 0;
+    ResourceHeap_Free(4, G);
+    gShop = 0;
 }

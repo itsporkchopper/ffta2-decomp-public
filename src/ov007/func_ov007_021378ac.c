@@ -37,7 +37,7 @@ extern void UiObj_HideTree(O *o);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern void func_020b472c(void *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 UiObj_CallHandler(void *p);
 extern void HitRects_Unregister(void *p);
@@ -45,7 +45,7 @@ extern void UiObj_Destroy(O *o);
 extern u32 Stub_ReturnZero(O *o, u32 a);
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
-extern void *func_ov007_02135614(void);
+extern void *ClanPub_GetResource(void);
 extern u8 data_ov007_02142970[];
 extern H data_ov007_021425fe[];
 extern void func_ov007_0213751c(void);
@@ -72,7 +72,7 @@ u32 func_ov007_021378ac(O *o, u32 *m)
             v = func_0210649c();
             break;
         case 2:
-            v = func_ov007_02135614();
+            v = ClanPub_GetResource();
             break;
         default:
             v = 0;
@@ -127,7 +127,7 @@ u32 func_ov007_021378ac(O *o, u32 *m)
             u32 a = Pad_GetPressed();
             u32 b = Pad_GetRepeat();
             u32 c = Pad_GetHeld();
-            func_020b472c(t, a, b, c, func_020ca450());
+            func_020b472c(t, a, b, c, Touch_GetFlags());
         }
         break;
     case 13:

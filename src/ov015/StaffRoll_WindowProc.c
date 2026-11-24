@@ -23,14 +23,14 @@ extern s32 data_ov015_02133548[];
 extern u8 data_ov015_02133658[];
 
 extern void UiObj_SetRect(Self *self, s32 a, s32 b, s32 c, s32 d);
-extern void func_02042460(u32 a, s32 b);
+extern void SndPlayer_Start(u32 a, s32 b);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern void UiObj_ShowTree(Self *self);
 extern void OS_SPrintf(void *buf, void *fmt, s32 n);
 extern void func_020a2d04(u32 a);
 extern u32 UiTexture_GetOrLoad(s32 a, void *b, s32 c, s32 d);
 extern s32 func_020a3f2c(u32 a);
-extern void func_02042534(u32 a, s32 b, s32 c);
+extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern void UiObj_RequestDestroy(Self *self);
 extern void func_020a4698(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
 extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
@@ -44,7 +44,7 @@ s32 StaffRoll_WindowProc(Self *self, Msg *msg)
         self->f7c = msg->a;
         self->f80 = msg->b;
         UiObj_SetRect(self, 0, 0, 0x100, 0xc0);
-        func_02042460(gStaffRoll.a, 0);
+        SndPlayer_Start(gStaffRoll.a, 0);
         func_0208a55c(0x20, 0x3c, 0);
         self->f90 = 0;
         self->f91 = 0;
@@ -107,7 +107,7 @@ s32 StaffRoll_WindowProc(Self *self, Msg *msg)
         case 6:
             func_020a2d04(self->f80);
             self->f8c = 0x3c;
-            func_02042534(gStaffRoll.a, 0x3c, 0);
+            SndPlayer_FadeVolume(gStaffRoll.a, 0x3c, 0);
             func_0208a55c(0x21, 0x3c, 0);
             self->f91 = 7;
             break;

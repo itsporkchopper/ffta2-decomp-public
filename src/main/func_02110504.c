@@ -13,7 +13,7 @@ extern s16 data_02132c14[];
 extern s32 data_021326d4;
 extern s16 data_021326d8[];
 
-extern void func_02102a44(s32 a, s32 b);
+extern void SubOam_ClearRange(s32 a, s32 b);
 extern s32 func_02102a88(s32 a, void *p, s32 x, s32 y, s32 e, s32 f, s32 g, s32 h);
 extern void func_02102d24(void);
 extern void func_0210ea44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, s32 i, s32 j, s32 k);
@@ -50,7 +50,7 @@ void func_02110504(void)
     s32 w;
     u32 o;
     u32 h;
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     v = (s16)Unit_GetProperty(data_02132634.f14, 7);
     func_0210ea44(0, v, 2, C[0xe / 2], C[0x10 / 2], C[8 / 2], 1, 1, 4, 0, 0);
     v = func_0210f8ec(data_02132634.f14) + 0x1d;

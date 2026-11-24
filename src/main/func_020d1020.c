@@ -38,8 +38,8 @@ extern u32 UnitActor_FindByUnit(void *, u32);
 extern void func_0205e9ac(u32, u32, s32);
 extern u32 func_0205eb7c(void *, u32, void *);
 extern void *Mem_AllocByCategory(u32, u32);
-extern u32 func_0205ebfc(u32);
-extern void func_0205ec60(u32, u32);
+extern u32 UnitActor_GetPaletteAddress(u32);
+extern void UnitActor_SetPaletteUpdatesEnabled(u32, u32);
 extern void func_020d1e80(S *);
 
 static inline void add(S *s, O *o, u8 *g, u32 idx, u32 h)
@@ -51,8 +51,8 @@ static inline void add(S *s, O *o, u8 *g, u32 idx, u32 h)
         s->e[idx].fc = func_0205eb7c(g + 0x1b8 + 0x9c00, h, &tmp);
         s->e[idx].f8 = Mem_AllocByCategory(s->e[idx].fc, 0);
         MI_CpuFill8(s->e[idx].f8, 0, s->e[idx].fc);
-        s->e[idx].f10 = func_0205ebfc(h);
-        if (data_0211db74 != 0) func_0205ec60(h, 0);
+        s->e[idx].f10 = UnitActor_GetPaletteAddress(h);
+        if (data_0211db74 != 0) UnitActor_SetPaletteUpdatesEnabled(h, 0);
         s->e[idx].f4 = Mem_AllocByCategory(s->e[idx].fc, 0);
         MI_CpuCopy8(tmp, s->e[idx].f4, s->e[idx].fc);
     }

@@ -29,8 +29,8 @@ extern void Msg_GetString(u32, void *, void *);
 extern void *func_02055ab0(void *, void *);
 extern s32 func_ov005_02133f18(void);
 extern s32 SaveData_GetFlag(u32);
-extern void func_0205668c(void *, u32);
-extern void func_0205370c(void *);
+extern void Obj_DisableChoiceById(void *, u32);
+extern void Obj_RequestOpenById(void *);
 
 void *func_ov005_0213402c(u32 a)
 {
@@ -68,12 +68,12 @@ void *func_ov005_0213402c(u32 a)
     h = func_02055ab0(&s, z);
     r = func_ov005_02133f18();
     if (SaveData_GetFlag(0x4a) == 0) {
-        func_0205668c(h, 1);
-        func_0205668c(h, 2);
+        Obj_DisableChoiceById(h, 1);
+        Obj_DisableChoiceById(h, 2);
     }
     if (r != 0) {
-        func_0205668c(h, 0);
+        Obj_DisableChoiceById(h, 0);
     }
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     return h;
 }

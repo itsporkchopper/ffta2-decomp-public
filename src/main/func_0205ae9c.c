@@ -34,9 +34,9 @@ typedef struct G {
     s32 f3dd0;
 } G;
 
-extern void func_0205d9f8(void *, u8 *, u8 *);
+extern void UnitActor_GetTilePosition(void *, u8 *, u8 *);
 extern s32 func_02048f74(s32, s32, s32, s32);
-extern s32 func_020475bc(s8, s8);
+extern s32 Dir_FromDelta(s8, s8);
 extern s32 func_02062ab4(void *, void *, u16, s32, s32, s32, s32, void *);
 extern G *Battle_GetContext(void);
 extern void *List_Remove(void *, void *);
@@ -50,9 +50,9 @@ void func_0205ae9c(S *self)
     u8 buf[2];
     s32 r4, r6, r7;
     Q *q;
-    func_0205d9f8(a->f4, &buf[1], &buf[0]);
+    UnitActor_GetTilePosition(a->f4, &buf[1], &buf[0]);
     r4 = func_02048f74(buf[1], buf[0], a->fa, a->fb);
-    r7 = func_020475bc(a->fa - buf[1], a->fb - buf[0]);
+    r7 = Dir_FromDelta(a->fa - buf[1], a->fb - buf[0]);
     r6 = func_02062ab4(a->f0, a->f4, a->f8, 0, 0x31f, r4, 0, self);
     goto cond;
 body:

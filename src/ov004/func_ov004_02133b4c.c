@@ -1,12 +1,12 @@
 #include "types.h"
 extern u8 *gAuction;
-extern BOOL func_02101c54(u8 *p);
+extern BOOL MenuGraphics_FinishResourceLoad(u8 *p);
 extern BOOL func_02101f58(u8 *p);
 extern BOOL func_021022bc(u8 *p);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 void func_ov004_02133b4c(u8 *a) {
     for (;;) {
-        if (func_02101c54(gAuction) != 0
+        if (MenuGraphics_FinishResourceLoad(gAuction) != 0
             && func_02101f58(gAuction + 0x24) != 0
             && func_021022bc(gAuction + 0x48) != 0
             && func_021022bc(gAuction + 0x70) != 0) {

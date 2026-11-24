@@ -21,7 +21,7 @@ typedef struct {
 } Obj;
 
 extern void func_ov011_021346bc(void *, u32);
-extern void func_020ca704(void *);
+extern void HitRects_Init(void *);
 extern u32 *UiElement_FindById(void *, u32);
 extern void func_ov011_0213a9d4(void *, s32, u32);
 extern s32 func_ov011_02138e4c(void *);
@@ -35,7 +35,7 @@ s32 func_ov011_0213a7f4(Obj *o)
 
     func_ov011_021346bc(o, 0x184);
     st = o->st;
-    func_020ca704((u8 *)st + 0x40);
+    HitRects_Init((u8 *)st + 0x40);
     q = st->q;
     st->p[0] = UiElement_FindById(o->f24, 8);
     st->q[0] = UiElement_FindById(o->f24, 9);

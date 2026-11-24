@@ -12,8 +12,8 @@ extern u8 data_021318e0[];
 extern u8 *func_020e89a0(void);
 extern void func_ov005_02135004(s32, s32, s32);
 extern s32 func_ov005_021344ec(u8 *, s32, s32);
-extern void func_ov005_0213627c(O *);
-extern void func_ov005_02136334(O *);
+extern void AuctionSub_WaitWindowText(O *);
+extern void AuctionSub_WaitKeyOrTouch(O *);
 extern s32 func_ov005_021335f8(void);
 extern void func_020e8948(s32, u32);
 extern Task *Task_Create(s32, void *, s32, s32);
@@ -22,13 +22,13 @@ extern void func_ov005_02134a60(s32, s32);
 extern void func_ov005_02137b9c(s32);
 extern u8 *func_020cb7a8(s32);
 extern s32 func_0209179c(s32);
-extern void func_02042534(s32, s32, s32);
+extern void SndPlayer_FadeVolume(s32, s32, s32);
 extern s32 func_02098f2c(s32);
 extern void func_02098edc(s32);
 extern s32 func_02098ea4(s32);
 extern void func_0209178c(s32, s32);
 extern s32 func_02042268(s32);
-extern void func_02042460(s32, s32);
+extern void SndPlayer_Start(s32, s32);
 extern void AuctionSub_SetWindowText(s32, s32);
 extern void func_02091a9c(s32);
 extern void func_02091b20(s32);
@@ -64,8 +64,8 @@ s32 func_ov005_02137bdc(O *obj, s32 a1, u8 *p8, s32 k)
         func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 1, x10);
     }
     *(s32 *)(gAuctionSub + 0x34) = func_ov005_021344ec(gAuctionSub, 0xac24, 0);
-    func_ov005_0213627c(obj);
-    func_ov005_02136334(obj);
+    AuctionSub_WaitWindowText(obj);
+    AuctionSub_WaitKeyOrTouch(obj);
     p8 = func_020e89a0();
     r11 = 0;
     if (func_ov005_021335f8()) {
@@ -124,15 +124,15 @@ unit_cond:
     if (p[10] != 0) cnt++;
     if (p[11] != 0) cnt++;
     if (cnt == r11) {
-        func_02042534(func_0209179c(0), 0x1e, 0);
+        SndPlayer_FadeVolume(func_0209179c(0), 0x1e, 0);
         obj->cb(0x1e);
         w0: if (func_02098f2c(0) == 0) { obj->cb(1); goto w0; }
         func_02098edc(0);
         r4 = func_02098ea4(0x25);
         func_0209178c(0, r4);
         w1: if (func_02042268(r4) == 0) { obj->cb(1); goto w1; }
-        func_02042534(r4, 0, 0x64);
-        func_02042460(r4, 0);
+        SndPlayer_FadeVolume(r4, 0, 0x64);
+        SndPlayer_Start(r4, 0);
         obj->cb(0xf0);
         w2: if (func_02098f2c(0) == 0) { obj->cb(1); goto w2; }
         func_02098edc(0);
@@ -140,8 +140,8 @@ unit_cond:
         func_0209178c(0, r4);
         w3: if (func_02042268(r4) == 0) { obj->cb(1); goto w3; }
         obj->cb(0x1e);
-        func_02042534(r4, 0, 0x64);
-        func_02042460(r4, 0);
+        SndPlayer_FadeVolume(r4, 0, 0x64);
+        SndPlayer_Start(r4, 0);
     } else {
         obj->cb(0x3c);
     }
@@ -163,13 +163,13 @@ reward_count_cond:
         if (i < 4) goto reward_count_body;
         if (n == 0) {
             AuctionSub_SetWindowText(0xac26, 0);
-            func_ov005_0213627c(obj);
-            func_ov005_02136334(obj);
+            AuctionSub_WaitWindowText(obj);
+            AuctionSub_WaitKeyOrTouch(obj);
         } else {
             s32 h;
             AuctionSub_SetWindowText(0xac34, 0);
-            func_ov005_0213627c(obj);
-            func_ov005_02136334(obj);
+            AuctionSub_WaitWindowText(obj);
+            AuctionSub_WaitKeyOrTouch(obj);
             i = 0;
             goto reward_cond;
 reward_body:
@@ -221,38 +221,38 @@ bonus_wait_cond:
             }
         }
         AuctionSub_SetWindowText(id, 0);
-        func_ov005_0213627c(obj);
-        func_ov005_02136334(obj);
+        AuctionSub_WaitWindowText(obj);
+        AuctionSub_WaitKeyOrTouch(obj);
         if (((Bits *)(p8 + 0x9f))->b4 && r11 == cnt) {
             AuctionSub_SetWindowText(0xac2b, 0);
-            func_ov005_0213627c(obj);
-            func_ov005_02136334(obj);
+            AuctionSub_WaitWindowText(obj);
+            AuctionSub_WaitKeyOrTouch(obj);
             AuctionSub_SetWindowText(0xac2c, 0);
-            func_ov005_0213627c(obj);
-            func_ov005_02136334(obj);
+            AuctionSub_WaitWindowText(obj);
+            AuctionSub_WaitKeyOrTouch(obj);
             if (!((Bits *)(p8 + 0xa1))->b6) {
                 p8[0xa1] |= 0x40;
                 AuctionSub_SetWindowText(0xac4e, 0);
-                func_ov005_0213627c(obj);
-                func_ov005_02136334(obj);
+                AuctionSub_WaitWindowText(obj);
+                AuctionSub_WaitKeyOrTouch(obj);
                 AuctionSub_SetWindowText(0xac4f, 0);
-                func_ov005_0213627c(obj);
-                func_ov005_02136334(obj);
+                AuctionSub_WaitWindowText(obj);
+                AuctionSub_WaitKeyOrTouch(obj);
             }
         }
     }
     if (!((Bits *)(p8 + 0xa1))->b5) {
         p8[0xa1] |= 0x20;
         AuctionSub_SetWindowText(0xac4a, 0);
-        func_ov005_0213627c(obj);
-        func_ov005_02136334(obj);
+        AuctionSub_WaitWindowText(obj);
+        AuctionSub_WaitKeyOrTouch(obj);
         AuctionSub_SetWindowText(0xac4b, 0);
-        func_ov005_0213627c(obj);
-        func_ov005_02136334(obj);
+        AuctionSub_WaitWindowText(obj);
+        AuctionSub_WaitKeyOrTouch(obj);
     }
     AuctionSub_SetWindowText(0xac2d, 0);
-    func_ov005_0213627c(obj);
-    func_ov005_02136334(obj);
+    AuctionSub_WaitWindowText(obj);
+    AuctionSub_WaitKeyOrTouch(obj);
     r4 = SaveData_GetByteVariable(0x16);
     switch (r4) {
     case 2: p8[0x9c] |= 2; break;

@@ -4,7 +4,7 @@
     .extern OS_ResetRequestIrqMask
     .extern OS_SetIrqMask
     .extern OS_Terminate
-    .extern func_01ff81e4
+    .extern OSi_DoResetSystem
     .extern OS_GetLockID
     .extern func_02008c4c
     .extern func_0200f5d8
@@ -47,7 +47,7 @@ func_02008c78:
     ldr r1, .L_02008d30
     sub r0, r0, r1
     mov sp, r0
-    bl func_01ff81e4
+    bl OSi_DoResetSystem
     ldmfd sp!, {r4, pc}
 .L_02008d08:
     .word 0x027ffc40

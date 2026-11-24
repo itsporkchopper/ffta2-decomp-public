@@ -23,7 +23,7 @@ extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
 extern s32 func_02094e74(u8 *h, u32 a);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
-extern s32 func_0201ecf0(void *p);
+extern s32 LineStepper_IsDone(void *p);
 extern void func_0206e078(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
 extern void func_02094ddc(u8 *h, u32 a, u32 b);
@@ -129,8 +129,8 @@ void func_0209ac94(S *s)
         case 1: L.x = o->e0; break;
         }
         func_0206e0bc(h, L.x, L.y, L.z);
-        if (func_0201ecf0(&o->e1) == 0) return;
-        if (func_0201ecf0(&o->e0) != 0) o->fd = 9;
+        if (LineStepper_IsDone(&o->e1) == 0) return;
+        if (LineStepper_IsDone(&o->e0) != 0) o->fd = 9;
         break;
     }
     case 9: {

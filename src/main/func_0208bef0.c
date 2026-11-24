@@ -4,7 +4,7 @@
 #include "types.h"
 typedef struct { u8 w, h; u8 pad2[2]; u8 b4, b5, b6, b7; u8 b8, b9; u8 pada[2]; void *fc; } O;
 typedef struct { u8 pad[8]; u8 w, h; } I;
-extern s32 func_0208b00c(void);
+extern s32 Map_IsTileDataReady(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern BOOL func_0208b04c(u32, u32);
 extern BOOL func_0208b084(u32, u32);
@@ -25,7 +25,7 @@ void func_0208bef0(O *o, I *in)
     maxx = 0;
     miny = minx;
     maxy = maxx;
-    if (func_0208b00c() == 0) return;
+    if (Map_IsTileDataReady() == 0) return;
     MI_CpuFill8(o, 0, 0x10);
     o->w = in->w;
     o->h = in->h;

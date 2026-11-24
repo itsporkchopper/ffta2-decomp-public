@@ -1,18 +1,18 @@
 #include "types.h"
 
-extern s32 func_0201ecf0(u8 *p);
+extern s32 LineStepper_IsDone(u8 *p);
 extern void LineStepper_Step(u8 *p);
 extern void func_ov007_0213eb50(u8 *p);
 
 void func_ov007_0213eb7c(u8 *p)
 {
     BOOL c = 0;
-    if (func_0201ecf0(p + 0x8c) == 0) {
+    if (LineStepper_IsDone(p + 0x8c) == 0) {
         LineStepper_Step(p + 0x8c);
         c = 1;
         *(s16 *)(p + 0x84) = *(s16 *)(p + 0x8c);
     }
-    if (func_0201ecf0(p + 0xa2) == 0) {
+    if (LineStepper_IsDone(p + 0xa2) == 0) {
         LineStepper_Step(p + 0xa2);
         c = 1;
         *(s16 *)(p + 0x86) = *(s16 *)(p + 0xa2);

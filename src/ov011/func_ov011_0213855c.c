@@ -9,7 +9,7 @@ typedef struct {
 } Self;
 
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
-extern void func_02112360(void);
+extern void ItemInfo_RequestRefresh(void);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern u16 func_02111624(void);
 extern void func_0211173c(void *);
@@ -24,7 +24,7 @@ void func_ov011_0213855c(Self *self) {
     if (o == 0) {
         return;
     }
-    func_02112360();
+    ItemInfo_RequestRefresh();
     MI_CpuCopy8(o + 0x44, buf, 10);
     i = 0;
     goto cond;

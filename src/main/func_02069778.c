@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32 a); } V;
 extern const char data_0211c56c[];
 extern void func_01ff9218(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
-extern void func_0206d8f4(s32 a);
+extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 func_020a0788(void);
 extern void func_020a0798(s32 a);
 extern H *UnitActor_FindByUnit(u8 *a, s32 b);
@@ -35,7 +35,7 @@ s32 func_02069778(void *self)
     s32 t;
     func_01ff9218(self, data_0211c56c, &a);
     fl = *(u32 *)(Battle_GetContext() + 0xc000 + 0x930);
-    func_0206d8f4(0);
+    Battle_SetUnitSelectionEnabled(0);
     st = func_020a0788();
     func_020a0798(3);
     id = a;
@@ -76,6 +76,6 @@ w2:
     if (c != 0) Mem_Free(c);
     func_020a0798(st);
     *(u32 *)(Battle_GetContext() + 0xc000 + 0x930) = fl;
-    func_0206d8f4((*(u32 *)(Battle_GetContext() + 0xc000 + 0x930) & 1) != 0);
+    Battle_SetUnitSelectionEnabled((*(u32 *)(Battle_GetContext() + 0xc000 + 0x930) & 1) != 0);
     return 2;
 }

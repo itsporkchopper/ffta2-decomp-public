@@ -6,7 +6,7 @@ typedef struct { u16 a, b, c; } V3s;
 typedef struct { void *f0; u8 pad[0x10]; u8 *f14; } O;
 typedef struct { u8 pad[0x38]; u32 f38; } Z;
 
-extern void func_0206e018(u32 a, u8 *b, u8 *c);
+extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern E *func_0207b998(Z *z);
 extern E *func_0207b9a0(Z *z, E *e);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
@@ -15,9 +15,9 @@ extern Q *Mem_AllocHeap5Tail(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_0206df80(u32 a, void *b);
 extern void func_0206e078(u32 a, u16 *b, u16 *c, u16 *d);
-extern u8 func_0206deac(u32 a);
+extern u8 Unit_GetDirection(u32 a);
 extern void func_0206df54(u32 a, void *b);
-extern u32 func_020475bc(s32 a, s32 b);
+extern u32 Dir_FromDelta(s32 a, s32 b);
 extern void Dir_GetDelta(u32 a, s8 *b, s8 *c);
 extern void *List_Append(void *a, void *b);
 
@@ -29,7 +29,7 @@ void func_0207d2a4(O *o, Z *z) {
     u32 r;
     void *r2;
     if (z->f38 == 0) return;
-    func_0206e018(z->f38, &b[3], &b[2]);
+    Unit_GetTilePosition(z->f38, &b[3], &b[2]);
     e = func_0207b998(z);
     goto cond;
 body:
@@ -40,11 +40,11 @@ body:
         func_0206df80(e->f14, q->f10);
         *(V3s *)&q->h64 = *(V3s *)&q->h24;
         func_0206e078(e->f10, &q->h64, &q->h66, &q->h68);
-        q->b70 = func_0206deac(e->f10);
+        q->b70 = Unit_GetDirection(e->f10);
         q->f6c = e->f10;
         func_0206df54(e->f10, q->f10);
-        func_0206e018(e->f14, &b[1], &b[0]);
-        r = func_020475bc((s16)(b[3] - b[1]), (s16)(b[3] - b[0]));
+        Unit_GetTilePosition(e->f14, &b[1], &b[0]);
+        r = Dir_FromDelta((s16)(b[3] - b[1]), (s16)(b[3] - b[0]));
         Dir_GetDelta(r, &s[1], &s[0]);
         q->h24 += s[1] << 3;
         q->h28 += s[0] << 3;

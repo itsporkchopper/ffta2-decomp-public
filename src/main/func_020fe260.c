@@ -29,16 +29,16 @@ extern u32 func_020e501c(void *s, u32 n, void *o);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *o);
 extern void *func_020e5238(u32 a, u32 b);
-extern void func_02042460(void *a, u32 b);
+extern void SndPlayer_Start(void *a, u32 b);
 extern O *func_020fd914(u32 a);
 extern void func_020fdfdc(O *o);
 extern void func_020f5618(u32 a);
 extern O *func_020fc424(O *o);
 extern void UiObj_HideTree(void *o);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void func_02042534(void *a, u32 b, u32 c);
+extern void SndPlayer_FadeVolume(void *a, u32 b, u32 c);
 extern u32 func_020fd808(O *o);
 extern void func_020fdb9c(O *o, u32 a);
 extern void ResourceLoad_RequestDestroy(u32 a);
@@ -100,7 +100,7 @@ s32 func_020fe260(O *o, M *m)
         UiObj_ShowTree(o);
         break;
     case 3:
-        func_02042460(func_020e5238(o->fb0, o->b87), 0);
+        SndPlayer_Start(func_020e5238(o->fb0, o->b87), 0);
         o->f90 = func_020fd914(o->fac);
         func_020fdfdc(o);
         o->b7c = 3;
@@ -136,7 +136,7 @@ s32 func_020fe260(O *o, M *m)
             break;
         }
         b = Pad_GetPressed();
-        a = func_020ca450();
+        a = Touch_GetFlags();
         if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
             if (a & 2) b = 3;
         }
@@ -171,7 +171,7 @@ s32 func_020fe260(O *o, M *m)
             UiObj_HideTree(q);
         }
         *(u32 *)&o->f8c |= 2;
-        func_02042534(func_020e5238(o->fb0, o->b87), 0x1e, 0);
+        SndPlayer_FadeVolume(func_020e5238(o->fb0, o->b87), 0x1e, 0);
         o->h88 = 0x1e;
         o->b7c = 5;
         break;

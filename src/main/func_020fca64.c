@@ -3,7 +3,7 @@ typedef struct { u32 pad[2]; u32 f8; } E;
 typedef struct { u8 pad[0x80]; u8 b80; u8 pad2[0x33]; s32 fb4; } O;
 extern struct { u8 pad[0x42]; u16 h[6]; } data_0211b594;
 extern E *UiElement_FindById(void *p, u32 id);
-extern void func_020afb64(E *e, u32 v);
+extern void UiElement_SetVisibleWithChildren(E *e, u32 v);
 extern void func_020b0458(E *e, u8 v);
 extern void func_020b02dc(E *e, u32 a, u32 b);
 extern u32 func_0204b328(u32 a);
@@ -39,18 +39,18 @@ b:
     {
         u32 id = t[i];
         e = UiElement_FindById((u8 *)o + 0x24, id);
-        if (sel == id) func_020afb64(e, 1);
-        else func_020afb64(e, 0);
+        if (sel == id) UiElement_SetVisibleWithChildren(e, 1);
+        else UiElement_SetVisibleWithChildren(e, 0);
         i++;
     }
 c:
     if (i < 6) goto b;
     if (flag != 0) {
-        func_020afb64(ob2, 0);
-        func_020afb64(ob1, 1);
+        UiElement_SetVisibleWithChildren(ob2, 0);
+        UiElement_SetVisibleWithChildren(ob1, 1);
     } else {
-        func_020afb64(ob2, 1);
-        func_020afb64(ob1, 0);
+        UiElement_SetVisibleWithChildren(ob2, 1);
+        UiElement_SetVisibleWithChildren(ob1, 0);
     }
     o->fb4 = flag;
     if (a != 0) {

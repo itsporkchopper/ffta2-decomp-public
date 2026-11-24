@@ -24,12 +24,12 @@ struct M {
 extern struct { u8 a; u8 pad; u16 b; } data_021299e0;
 extern u32 Pad_GetPressed(void);
 extern void Pad_GetRepeat(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *x, u8 *y);
 extern s32 func_020ca90c(s32 a, u32 x, u32 y);
 extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);
 extern void func_020a2ae8(s32 n);
-extern void func_020538e0(s32 n);
+extern void Obj_SetCurrentById(s32 n);
 extern void HitRects_Register(s32 h);
 extern void HitRects_Unregister(s32 h);
 extern void func_0204ea78(O *o, s32 v);
@@ -58,7 +58,7 @@ s32 func_0204efb4(M *pp)
     ow = p->ow;
     k = Pad_GetPressed();
     Pad_GetRepeat();
-    t = func_020ca450();
+    t = Touch_GetFlags();
     if (p->state != 7 && p->b4 == 0 && (t & 4)) {
         if (Touch_GetPos(&xy[1], &xy[0]) != 0) {
             if (func_020ca90c(a, xy[1], xy[0]) == 0) k = 1;
@@ -122,7 +122,7 @@ s32 func_0204efb4(M *pp)
         if (p->n != 0) {
             p->state = 7;
             p->sel = p->pa;
-            func_020538e0(*(s32 *)((u8 *)ow + 8));
+            Obj_SetCurrentById(*(s32 *)((u8 *)ow + 8));
             if (ow->f19c != 0) HitRects_Register(ow->f19c);
             p->s4 = p->sel;
             p->s6 = p->sel;

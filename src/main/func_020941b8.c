@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *Battle_GetContext(void);
-extern s32 func_020643e8();
+extern s32 UnitActor_AreAllQueuesEmpty();
 BOOL func_020941b8(void)
 {
     s32 r = 0;
@@ -9,7 +9,7 @@ BOOL func_020941b8(void)
         if (Battle_GetContext() == 0) {
             t = 1;
         } else {
-            t = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
+            t = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
         }
         if (t != 0) r = 1;
     }

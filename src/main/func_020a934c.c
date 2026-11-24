@@ -15,7 +15,7 @@ extern S28 data_02130d78;
 extern struct { u32 pad[5]; s32 f14; } data_02130174;
 extern struct { u8 pad[0x76d]; u8 f76d; } data_02130510;
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_02101bc0(void *, s32, s32);
+extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern void func_020a91d8(void);
 void func_020a934c(void)
 {
@@ -56,29 +56,29 @@ void func_020a934c(void)
     data_02130d78.f20 = 5;
     data_02130d78.f24 |= 1;
     data_02130d78.f20 = 5;
-    func_02101bc0(&data_02130ed0, 0, 2);
-    func_02101bc0(&data_02130eac, 1, 2);
+    MenuGraphics_BeginResourceLoad(&data_02130ed0, 0, 2);
+    MenuGraphics_BeginResourceLoad(&data_02130eac, 1, 2);
     if (data_02130510.f76d == 0) {
-        func_02101bc0(&data_02130e84, 2, 2);
+        MenuGraphics_BeginResourceLoad(&data_02130e84, 2, 2);
     } else {
-        func_02101bc0(&data_02130e84, 9, 2);
+        MenuGraphics_BeginResourceLoad(&data_02130e84, 9, 2);
     }
-    func_02101bc0(&data_02130e5c, 3, 2);
+    MenuGraphics_BeginResourceLoad(&data_02130e5c, 3, 2);
     if (data_02130174.f14 != 0xc && data_02130174.f14 != 0xd) {
-        func_02101bc0(&data_02130e34, 6, 2);
+        MenuGraphics_BeginResourceLoad(&data_02130e34, 6, 2);
     }
-    func_02101bc0(&data_02130e10, 1, 2);
+    MenuGraphics_BeginResourceLoad(&data_02130e10, 1, 2);
     if (data_02130510.f76d == 0) {
-        func_02101bc0(&data_02130dec, 4, 2);
+        MenuGraphics_BeginResourceLoad(&data_02130dec, 4, 2);
     } else {
-        func_02101bc0(&data_02130dec, 0xa, 2);
+        MenuGraphics_BeginResourceLoad(&data_02130dec, 0xa, 2);
     }
     if (data_02130174.f14 != 0xd) {
-        func_02101bc0(&data_02130dc8, 7, 2);
+        MenuGraphics_BeginResourceLoad(&data_02130dc8, 7, 2);
     }
-    func_02101bc0(&data_02130da0, 5, 2);
+    MenuGraphics_BeginResourceLoad(&data_02130da0, 5, 2);
     if (data_02130174.f14 != 0xd) {
-        func_02101bc0(&data_02130d78, 8, 2);
+        MenuGraphics_BeginResourceLoad(&data_02130d78, 8, 2);
     }
     func_020a91d8();
 }

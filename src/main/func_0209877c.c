@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 Unit_GetProperty(s32, s32);
-extern void func_0206e018(s32, u8 *, u8 *);
+extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 func_020ba268(s32, s32);
 extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_020b5060(s32);
@@ -29,7 +29,7 @@ s32 func_0209877c(s32 a, s32 b)
     u8 y;
     s32 fl;
     if (zero6(a)) return 0;
-    func_0206e018(a, &p.x, &p.y);
+    Unit_GetTilePosition(a, &p.x, &p.y);
     x = p.x;
     y = p.y;
     switch (b) {

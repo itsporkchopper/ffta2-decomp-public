@@ -26,7 +26,7 @@ extern void func_0203f4bc(u32, I *, I *);
 extern void func_0203e0e0(u32, I *);
 extern BOOL func_0203eeb8(I *, u32);
 extern void func_02059544(W *, O *, u32);
-extern void func_0205ec60(O *, u32);
+extern void UnitActor_SetPaletteUpdatesEnabled(O *, u32);
 extern void func_0205eef0(W *, O *);
 extern void func_02065e5c(O *, N *, u32, u32);
 extern void func_02058248(O *, N *, u32);
@@ -84,7 +84,7 @@ lbody:
     func_0203f2f8(r6->p10, p8);
     if (p4 == 0 && r6 == o->f74) {
         func_02059544(w, o, 0);
-        func_0205ec60(o, p9);
+        UnitActor_SetPaletteUpdatesEnabled(o, p9);
         return 1;
     }
     r4 = 0;
@@ -119,7 +119,7 @@ l790:
         func_02065e5c(o, r6, p6, 0);
         o->f74 = r6;
         func_0205eef0(w, o);
-        func_0205ec60(o, p9);
+        UnitActor_SetPaletteUpdatesEnabled(o, p9);
         func_02059544(w, o, 0);
     }
 l8c4:
@@ -169,7 +169,7 @@ lcond:
             }
             o->f74 = r6;
             func_0205eef0(w, o);
-            func_0205ec60(o, p9);
+            UnitActor_SetPaletteUpdatesEnabled(o, p9);
         }
         r6->p10->f144 |= 1;
         r6->p10->f144 &= ~0x80;

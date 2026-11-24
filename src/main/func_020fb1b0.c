@@ -14,7 +14,7 @@ extern void func_020496cc(u32, DD *);
 extern void func_02024918(u32);
 extern s32 Unit_TestFlagSafe(u32, u32);
 extern s32 func_020621f8(u32);
-extern void func_0206e018(u32, u8 *, u8 *);
+extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern u32 Unit_GetProperty(u32, u32);
 extern s32 func_02063524(u32);
 extern void func_0208158c(u32, u32, u32, DD *);
@@ -58,7 +58,7 @@ body:
     if (Unit_TestFlagSafe(F0, 2) == 0) {
         if (func_020621f8(F0) == 0) goto next;
     }
-    func_0206e018(F0, &b15, &b14);
+    Unit_GetTilePosition(F0, &b15, &b14);
     if (flag == 0) {
         pf = (u8 *)ents + 0x15 + (long)i * 0x30;
         if (*pf == 0) goto next;

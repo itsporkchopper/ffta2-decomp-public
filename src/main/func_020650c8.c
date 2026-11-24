@@ -6,18 +6,18 @@ typedef struct { u8 pad[0x3c]; u16 f3c; u16 f3e; u16 f40; u8 pad2[0x32]; Q *f74;
 typedef struct { u8 pad[4]; s16 f4; s16 f6; s16 f8; u8 fb; u8 pad2[5]; } B;
 extern void MI_CpuFill8(void *, u32, u32);
 extern u8 *Battle_GetContext(void);
-extern u8 func_02064d9c(O *);
+extern u8 UnitActor_GetDirection(O *);
 extern u32 func_020a0788(void);
 extern void func_020a0798(u32);
 extern u32 UnitActor_GetUnit(O *);
 extern void func_020479fc(u32, u32);
 extern void func_02061540(u32, u32, u32, F *);
 extern BOOL func_020c37a8(u32);
-extern void func_020e0ac0(u32, u32, u32, u32);
+extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void func_020e0bfc(u32, u32);
 extern void func_02047dd8(B *, F *);
 extern void func_02049518(F *, u32, u32, u32, u32);
-extern void func_0205d9f8(O *, u8 *, u8 *);
+extern void UnitActor_GetTilePosition(O *, u8 *, u8 *);
 extern u8 func_02064f50(u32, u32, u32);
 extern u8 func_02064dcc(u32, u32, u32);
 extern void func_02082ac4(u8 *);
@@ -26,7 +26,7 @@ extern u32 func_02064c54(u32, O *, u8 *, u8 *);
 extern void *func_020a0c74(void);
 extern void func_020a2ae8(u32);
 extern void func_0206e8f8(u32, u32, u32);
-extern void func_020642b0(u8 *, u32, u32);
+extern void UnitActor_QueueStateAnimationByUnit(u8 *, u32, u32);
 extern BOOL UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern u8 *Unit_GetProperty(u32, u32);
 extern void func_020e0bc8(u32);
@@ -42,14 +42,14 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
     MI_CpuFill8(&l.b, 0, 0x10);
     G = Battle_GetContext();
     G[0xc93c] = (s8)G[0xc93c] + 1;
-    r6 = func_02064d9c(o);
+    r6 = UnitActor_GetDirection(o);
     if (o->f74 == 0) v10 = 1; else v10 = *(u16 *)(o->f74->p + 0x14a);
     v14 = func_020a0788();
     func_020a0798(0);
     if (e) func_020479fc(UnitActor_GetUnit(o), 1);
     func_02061540(a, UnitActor_GetUnit(o), c, f);
     if (!func_020c37a8(UnitActor_GetUnit(o))) {
-        func_020e0ac0(0, 3, 0x23de, 0);
+        UiTextPanel_Show(0, 3, 0x23de, 0);
         func_020e0bfc(3, d);
     }
     f->fn(1);
@@ -76,10 +76,10 @@ u32 func_020650c8(u32 a, O *o, u32 c, u32 d, u32 e, F *f)
             G = Battle_GetContext();
             l.b20 = *(u8 *)(*(u32 *)(G + 0xc92c) + 0x1a);
             if (l.b20 == 0xff) {
-                func_0205d9f8(o, &l.b1f, &l.b1e);
+                UnitActor_GetTilePosition(o, &l.b1f, &l.b1e);
                 l.b20 = func_02064f50(UnitActor_GetUnit(o), l.b1f, l.b1e);
             } else if (l.b20 == 0xfe) {
-                func_0205d9f8(o, &l.b1d, &l.b1c);
+                UnitActor_GetTilePosition(o, &l.b1d, &l.b1c);
                 l.b20 = func_02064dcc(UnitActor_GetUnit(o), l.b1d, l.b1c);
             }
             func_02082ac4(Battle_GetContext());
@@ -108,7 +108,7 @@ dpad:
             func_020a2ae8(6);
             func_0206e8f8(UnitActor_GetUnit(o), r4, 0);
             G = Battle_GetContext();
-            func_020642b0(G + 0x1b8 + 0x9c00, UnitActor_GetUnit(o), 0);
+            UnitActor_QueueStateAnimationByUnit(G + 0x1b8 + 0x9c00, UnitActor_GetUnit(o), 0);
             r4 = 1;
             for (;;) {
                 G = Battle_GetContext();

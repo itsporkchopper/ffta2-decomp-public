@@ -40,7 +40,7 @@ typedef struct {
     s32 f28;
 } A;
 
-extern void func_0208fac0(s16 *a, s16 *b);
+extern void Map_GetViewPosition(s16 *a, s16 *b);
 
 void func_020ea514(A *a, u32 b, C *c)
 {
@@ -48,7 +48,7 @@ void func_020ea514(A *a, u32 b, C *c)
     s16 y;
     B *w;
     if (((u32 *)b)[3] == 0 || c->f8 == 0) return;
-    func_0208fac0(&x, &y);
+    Map_GetViewPosition(&x, &y);
     w = c->f8;
     w->f1c->b2c = c->f14;
     w->f1c->h2e = c->h18;

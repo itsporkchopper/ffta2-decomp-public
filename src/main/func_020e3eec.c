@@ -3,7 +3,7 @@ extern void func_020a3924(u32);
 extern void ResourceLoad_RequestDestroy(u32);
 extern void func_020a2d04(u32);
 extern void MsgGroup_Unload(u32);
-extern void func_020cae98(u32);
+extern void SystemData_FreeTable(u32);
 extern void func_02099e94(void);
 extern void Mem_Free(u32);
 extern void func_020423a0(u32);
@@ -53,7 +53,7 @@ body:
             MsgGroup_Unload(e->f4);
             break;
         case 4:
-            func_020cae98(e->f4);
+            SystemData_FreeTable(e->f4);
             break;
         case 5:
             func_02099e94();

@@ -110,21 +110,21 @@ extern void UiObj_RequestDestroy(S *s);
 extern void func_020c0064(R *r);
 extern u32 BattleSlot_GetProperty(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_0205370c(s32 h);
+extern void Obj_RequestOpenById(s32 h);
 extern s32 MsgGroup_GetLoadState(u32 a);
 extern s32 func_0205395c(s32 h);
-extern void func_02053924(s32 h);
-extern void func_020538e0(s32 h);
+extern void Obj_ClearCurrentById(s32 h);
+extern void Obj_SetCurrentById(s32 h);
 extern s32 func_02053aa8(s32 h);
 extern s32 func_02053a58(s32 h);
 extern u32 func_02053d5c(s32 h, s32 a);
 extern void Obj_RequestCloseById(s32 h);
 extern s32 Obj_GetStateById(s32 h);
-extern void func_0205361c(s32 *h);
+extern void Obj_DestroyById(s32 *h);
 extern s32 func_020e1190(void);
 extern s32 func_020e115c(void);
 extern s32 func_020e0cf0(s32 a);
-extern s32 func_020e0cc0(s32 a);
+extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void func_020e0bfc(s32 a, s32 b);
 extern u32 Pad_GetPressed(void);
 extern void func_020a2ae8(s32 a);
@@ -186,7 +186,7 @@ s32 func_020bf890(S *s, u32 *msg)
         break;
     }
     case 7:
-        func_0205370c(s->f84);
+        Obj_RequestOpenById(s->f84);
         s->f7d4 = 0xff;
         s->f7d5 = 0xff;
         s->f7d6 = 0xff;
@@ -208,7 +208,7 @@ s32 func_020bf890(S *s, u32 *msg)
         s->w2.st = func_020bf5e8(s, msg[1] == 0x8000);
         if (s->w2.st != 0) {
             if (func_0205395c(s->f84) != 0) {
-                func_02053924(s->f84);
+                Obj_ClearCurrentById(s->f84);
             }
         }
         goto end;
@@ -225,13 +225,13 @@ s32 func_020bf890(S *s, u32 *msg)
             }
             if (s->w2.st == 0) {
                 if (func_0205395c(s->f84) == 0) {
-                    func_020538e0(s->f84);
+                    Obj_SetCurrentById(s->f84);
                 }
             }
             goto end;
         }
         if (s->w.x15 != 0) {
-            if ((Pad_GetPressed() & 0x800) || func_020e0cc0(0x10) == 3) {
+            if ((Pad_GetPressed() & 0x800) || UiTextPanel_GetTouchStateById(0x10) == 3) {
                 u32 st;
                 func_020a2ae8(8);
                 func_020bf788(s);
@@ -246,7 +246,7 @@ s32 func_020bf890(S *s, u32 *msg)
             }
         }
         if (s->w.x15 != 0) {
-            if ((Pad_GetPressed() & 0x400) || func_020e0cc0(0x20) == 3) {
+            if ((Pad_GetPressed() & 0x400) || UiTextPanel_GetTouchStateById(0x20) == 3) {
                 if ((s->f5ac & 1) != 0) {
                     if (func_020bf380(s) != 0) goto fe34;
                     goto next;
@@ -309,7 +309,7 @@ s32 func_020bf890(S *s, u32 *msg)
             s->w.x15 = 1;
             break;
         case 5:
-            func_0205361c(&s->f84);
+            Obj_DestroyById(&s->f84);
             break;
         case 6:
             if (s->w.fA != 0) {

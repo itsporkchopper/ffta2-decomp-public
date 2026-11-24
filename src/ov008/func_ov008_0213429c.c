@@ -18,13 +18,13 @@ typedef struct {
     X *x88;
 } S;
 
-extern u8 *data_ov008_02139b40;
+extern u8 *gShop;
 extern u32 func_020d3a5c(void);
 extern u32 func_020f1494(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern R *func_020cb60c(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
-extern Q *func_020cb648(u32 a);
+extern Q *ItemRecipe_GetData(u32 a);
 extern u32 func_020f2058(u32 a);
 extern void *Mem_AllocSigned(u32 a, u32 b);
 extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, void *buf);
@@ -35,7 +35,7 @@ extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_ov008_021336c0(u32 a);
 extern s32 func_ov008_02134284(void *a, void *b);
 
-#define G data_ov008_02139b40
+#define G gShop
 #define ENT(i) ((Ent *)(G + 0x334))[i]
 
 void func_ov008_0213429c(S *s)
@@ -83,7 +83,7 @@ b0:
     goto c1;
 b1:
     if (arr[j] == 0) goto n1;
-    q = func_020cb648(arr[j]);
+    q = ItemRecipe_GetData(arr[j]);
     if (q == 0) goto n1;
     x = q->a;
     y = q->b;
@@ -117,7 +117,7 @@ after:
 b2:
     ent = &ENT(G[0x1714] - 1);
     if (arr[j] == 0) goto n2;
-    q = func_020cb648(arr[j]);
+    q = ItemRecipe_GetData(arr[j]);
     if (q == 0) goto n2;
     ent->k[j] = 1;
     x = q->a;

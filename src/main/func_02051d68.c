@@ -40,7 +40,7 @@ typedef struct {
     u8 b907;
 } S;
 
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(u8 *, u32, u32, u32);
 extern s32 func_020ca90c(u8 *, u32, u32);
@@ -92,7 +92,7 @@ void func_02051d68(S *s0)
 top:
     if (s->b4 == 0) return;
     r5 = s->f824();
-    r9 = func_020ca450();
+    r9 = Touch_GetFlags();
     if (s->f19c != 0) {
         if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
             if (r9 & 5) {

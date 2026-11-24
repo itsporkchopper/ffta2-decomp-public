@@ -8,7 +8,7 @@ typedef struct St { u32 w0; u32 w4; u8 *w8; u32 rest[3]; } St;
 extern s32 Text_IsControlCode(s32 c);
 extern s32 Text_GetControlCode(s32 c);
 extern u8 *func_0204a9a0(u8 *p);
-extern u32 func_0204ab30(u8 *s);
+extern u32 Text_GetLineLength(u8 *s);
 extern s32 func_0204af24(u8 *out, St *st);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0204cdf4(O *o, u32 cnt, u8 *buf, s32 flag);
@@ -35,7 +35,7 @@ void func_0204d344(O *o)
     i = 0;
     pos = 0;
     cnt = 0;
-    len = func_0204ab30(o->s);
+    len = Text_GetLineLength(o->s);
     flag = 0;
     goto cond;
 body:

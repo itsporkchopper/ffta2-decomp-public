@@ -20,9 +20,9 @@ extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_ov005_02133120(s32);
 extern void func_020f655c(void);
-extern void func_02101bc0(void *, u32, u32);
+extern void MenuGraphics_BeginResourceLoad(void *, u32, u32);
 extern s32 func_021026a4(void *);
-extern s32 func_02101c54(void *);
+extern s32 MenuGraphics_FinishResourceLoad(void *);
 extern void func_0210285c(void *);
 extern void func_02101d1c(void *);
 extern s32 func_02102900(void *);
@@ -30,11 +30,11 @@ extern s32 func_02101e54(void *);
 extern H *FileEntry_OpenAndRead(void *, s32);
 extern s32 FileEntry_GetSize(void *);
 extern void func_ov005_02133388(void *);
-extern s32 func_020cae38(void);
-extern s32 func_02020014(void);
+extern s32 SystemData_PollLoads(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_Close(void *);
 extern s32 func_ov005_021355c8(void *, s32, u8 *, void *);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern s32 func_020e89b4(s32);
 extern u32 UiTexture_GetOrLoad(s32, void *, s32, s32);
@@ -70,14 +70,14 @@ void func_ov005_0213563c(C *c)
     MI_CpuFill8(d + 0x160, 0, 0x28);
     *(s32 *)(d + 0x17c) = -1;
     *(s32 *)(d + 0x180) = 5;
-    func_02101bc0(gAuctionSub + 0x160, 0x52, 2);
+    MenuGraphics_BeginResourceLoad(gAuctionSub + 0x160, 0x52, 2);
     d = gAuctionSub;
     MI_CpuFill8(d + 0x188, 0, 0x24);
     *(s32 *)(d + 0x1a0) = -1;
     *(s32 *)(d + 0x1a4) = 5;
-    func_02101bc0(gAuctionSub + 0x188, 0x51, 2);
+    MenuGraphics_BeginResourceLoad(gAuctionSub + 0x188, 0x51, 2);
     for (;;) {
-        if (func_021026a4(gAuctionSub + 0x160) && func_02101c54(gAuctionSub + 0x188)) break;
+        if (func_021026a4(gAuctionSub + 0x160) && MenuGraphics_FinishResourceLoad(gAuctionSub + 0x188)) break;
         c->cb(1);
     }
     func_0210285c(gAuctionSub + 0x160);
@@ -91,13 +91,13 @@ void func_ov005_0213563c(C *c)
     r8 = FileEntry_GetSize(h);
     func_ov005_02133388(c);
     for (;;) {
-        if (func_020cae38() && func_02020014()) break;
+        if (SystemData_PollLoads() && FileEntry_AreAllDone()) break;
         c->cb(1);
     }
     FileEntry_Close(h);
     *(s32 *)(gAuctionSub + 0x3e0) = func_ov005_021355c8(r4, r8, out, data_ov005_02138d6c);
     for (;;) {
-        if (func_020a3ef4()) break;
+        if (UiResource_AreLoadsComplete()) break;
         c->cb(1);
     }
     *(s32 *)(gAuctionSub + 0x34) = -1;
@@ -107,7 +107,7 @@ void func_ov005_0213563c(C *c)
     p = data_ov005_02138d94;
     UiTexture_GetOrLoad(0, p, 3, 0);
     for (;;) {
-        if (func_020a3ef4()) break;
+        if (UiResource_AreLoadsComplete()) break;
         c->cb(1);
     }
     func_020a4768(&s);
@@ -119,7 +119,7 @@ void func_ov005_0213563c(C *c)
     *(u32 *)(gAuctionSub + 0x38) = func_020a477c(&s);
     data_0212f280 = func_020a4850(data_ov005_02138dac, 2);
     for (;;) {
-        if (func_020a3ef4()) break;
+        if (UiResource_AreLoadsComplete()) break;
         c->cb(1);
     }
     func_020e89a0();

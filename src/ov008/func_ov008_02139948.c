@@ -15,7 +15,7 @@ extern G *data_ov008_02139d10;
 extern u32 UiObj_Create();
 extern void Msg_LoadGroup();
 extern s32 MsgGroup_GetLoadState();
-extern s32 func_020a3ef4();
+extern s32 UiResource_AreLoadsComplete();
 extern s32 func_0211196c();
 extern s32 func_0211195c();
 extern void UiObj_ShowTree();
@@ -37,7 +37,7 @@ void func_ov008_02139948(A *a)
         break;
     case 1:
         if (MsgGroup_GetLoadState(0x1f) != 2) return;
-        if (func_020a3ef4() == 0) return;
+        if (UiResource_AreLoadsComplete() == 0) return;
         if (func_0211196c() == 0) return;
         if (func_0211195c() == 0) return;
         UiObj_ShowTree(g->f10);

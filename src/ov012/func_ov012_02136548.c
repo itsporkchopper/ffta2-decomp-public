@@ -9,7 +9,7 @@ typedef struct {
 } O;
 
 extern void func_020a2ae8(u32);
-extern void func_ov012_02135bb4(void *);
+extern void NameEntry_DeleteCharacter(void *);
 extern void func_ov012_021364c0(O *);
 
 void func_ov012_02136548(O *o)
@@ -20,6 +20,6 @@ void func_ov012_02136548(O *o)
         return;
     }
     func_020a2ae8(4);
-    func_ov012_02135bb4(o->c);
+    NameEntry_DeleteCharacter(o->c);
     func_ov012_021364c0(o);
 }

@@ -16,7 +16,7 @@ typedef struct {
     u32 w0;
 } G;
 
-extern G *data_ov009_02134e6c;
+extern G *gSaveMenu;
 extern void *func_020b1084(void *p, u32 a, u32 b, void *o);
 extern W *UiElement_FindById(void *p, u32 i);
 extern void func_020b4c24(void *a, void *b, u32 c, u32 d);
@@ -26,10 +26,10 @@ extern void func_020b020c(void *w, u16 s, u32 z);
 extern void func_020b3790(void *p, void *f);
 extern void UiObj_ShowTree(void *p);
 extern void func_020e0efc(u32 a, u32 b, u32 c);
-extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
+extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void HitRects_Register(void *p);
 extern void HitRects_Unregister(void *p);
-extern void func_020e0b90(u32 v);
+extern void UiTextPanel_HideById(u32 v);
 extern void func_020b1834(void *p);
 extern void func_ov009_02132fc0(void);
 
@@ -41,7 +41,7 @@ u32 func_ov009_0213350c(A *a, u32 *b)
 
     switch (*b) {
     case 1:
-        v = data_ov009_02134e6c->w0;
+        v = gSaveMenu->w0;
         if (a != 0) {
             func_020b1084(a->o24, v, 0, a);
         }
@@ -63,14 +63,14 @@ u32 func_ov009_0213350c(A *a, u32 *b)
         func_020b3790(a->p7c, func_ov009_02132fc0);
         UiObj_ShowTree(a);
         func_020e0efc(2, 0, 0xad);
-        func_020e0ac0(0, 1, 0x23de, 0);
+        UiTextPanel_Show(0, 1, 0x23de, 0);
         break;
     case 5:
         HitRects_Register(a->o80);
         break;
     case 4:
         HitRects_Unregister(a->o80);
-        func_020e0b90(1);
+        UiTextPanel_HideById(1);
         break;
     case 8:
         if (a->p7c != 0 && a->p7c->p7c != 0) {

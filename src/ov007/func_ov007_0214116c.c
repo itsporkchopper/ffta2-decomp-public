@@ -45,7 +45,7 @@ extern u32 func_020e51f0(u32 a, void *b);
 extern u32 func_ov007_02140504(u32 a, Fl *b);
 extern u32 func_ov007_02140004(void *a, s32 b, u32 c, P *d, Fl *e);
 extern void func_020e0efc(s32 a, s32 b, s32 c);
-extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
+extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u32 func_ov007_0213f7c8(u32 a, u32 b);
 extern u32 func_ov007_0213f214(u32 a, u32 b, u32 c);
 extern u32 func_ov007_0213ef98(u32 a);
@@ -63,12 +63,12 @@ extern void func_ov007_02141a3c(P *p, u32 a);
 extern void func_ov007_02140e14(P *p);
 extern BOOL func_ov007_02141cdc(u32 o);
 extern void func_ov007_021401b4(u32 o, u32 v);
-extern void func_020e0b90(u32 a);
+extern void UiTextPanel_HideById(u32 a);
 extern void func_ov007_02141d7c(u32 o);
 extern BOOL func_ov007_02140b24(P *p);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
-extern u32 func_020e0cc0(u32 a);
+extern u32 Touch_GetFlags(void);
+extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern void func_ov007_02140fd0(P *p);
 extern void func_ov007_0213fb80(P *p);
 extern BOOL func_ov007_02140f18(P *p, u32 a, u32 b);
@@ -137,7 +137,7 @@ u32 func_ov007_0214116c(P *p, M *m)
         func_020e0efc(0, 0, -0x36);
         func_020e0efc(2, 0, 0xad);
         if (p->f72c.b4 == 0) {
-            func_020e0ac0(0, 0x71, 0x23de, 1);
+            UiTextPanel_Show(0, 0x71, 0x23de, 1);
             p->obj[1] = func_ov007_0213f7c8(p->f86, r4);
             p->obj[2] = func_ov007_0213f214(0x233b, p->f86 != 0xffff, r4);
             p->obj[0] = func_ov007_0213ef98(r4);
@@ -277,7 +277,7 @@ c1:
             func_ov007_02140e14(p);
         }
         if (p->f80.b1) {
-            func_020e0b90(0x71);
+            UiTextPanel_HideById(0x71);
             i = 0;
             goto c2;
 b2:
@@ -310,8 +310,8 @@ c3:
         if (func_ov007_02140b24(p) != 0) {
             if (p->f72c.b2 == 0 && p->f728 == 0) {
                 r4 = Pad_GetPressed();
-                if (func_020ca450() & 2) {
-                    if (func_020e0cc0(0x70) == 3) {
+                if (Touch_GetFlags() & 2) {
+                    if (UiTextPanel_GetTouchStateById(0x70) == 3) {
                         r4 = 0x800;
                     }
                 }

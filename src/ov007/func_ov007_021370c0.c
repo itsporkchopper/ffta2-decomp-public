@@ -4,7 +4,7 @@
 typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
 
 extern B *UiElement_FindById(void *p, u32 i);
-extern void func_020b0b90(B *b);
+extern void UiImage_SetTextureRectIndex(B *b);
 extern u8 data_ov007_0214235b[][4];
 extern u8 data_ov007_02142304[];
 
@@ -23,7 +23,7 @@ body: {
             b->f = 0;
             break;
         default:
-            func_020b0b90(b);
+            UiImage_SetTextureRectIndex(b);
             break;
         }
         i++;

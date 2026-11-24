@@ -13,13 +13,13 @@ typedef struct {
     void *w30;
 } G;
 
-extern G *data_ov009_02134e6c;
+extern G *gSaveMenu;
 extern u16 data_ov009_02134e62;
 extern void *data_ov009_02134e68;
 extern void *data_ov009_02134e64;
 extern u32 data_0212f280;
 
-extern void func_02042534(void *a, s32 b, s32 c);
+extern void SndPlayer_FadeVolume(void *a, s32 b, s32 c);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern s32 func_0208a5bc(void);
 extern void func_020423a0(void *a);
@@ -46,20 +46,20 @@ void func_ov009_021339fc(C *c)
     s32 one;
     void *p;
 
-    func_02042534(data_ov009_02134e6c->w30, 0x1e, 0);
+    SndPlayer_FadeVolume(gSaveMenu->w30, 0x1e, 0);
     func_0208a55c(1, 0x1e, 0);
     one = 1;
     for (;;) {
         if (func_0208a5bc()) break;
         c->cb(one);
     }
-    func_020423a0(data_ov009_02134e6c->w30);
+    func_020423a0(gSaveMenu->w30);
     OS_ReleaseLockID(data_ov009_02134e62);
     data_ov009_02134e62 = 0;
     func_0201f698(0);
-    UiObj_RequestDestroy(data_ov009_02134e6c->w4);
+    UiObj_RequestDestroy(gSaveMenu->w4);
     one = 1;
-    p = data_ov009_02134e6c->w4;
+    p = gSaveMenu->w4;
     for (;;) {
         if (func_020b204c(p)) break;
         c->cb(one);
@@ -74,12 +74,12 @@ void func_ov009_021339fc(C *c)
         if (func_020b204c(p)) break;
         c->cb(one);
     }
-    Task_Kill(data_ov009_02134e6c->w8);
-    Task_Kill(data_ov009_02134e6c->wc);
-    Task_Kill(data_ov009_02134e6c->w10);
-    Task_Kill(data_ov009_02134e6c->w14);
+    Task_Kill(gSaveMenu->w8);
+    Task_Kill(gSaveMenu->wc);
+    Task_Kill(gSaveMenu->w10);
+    Task_Kill(gSaveMenu->w14);
     func_02083d20();
-    func_020a3924(data_ov009_02134e6c->w0);
+    func_020a3924(gSaveMenu->w0);
     func_020a3924(data_0212f280);
     data_0212f280 = 0;
     func_020a2c4c();
@@ -87,7 +87,7 @@ void func_ov009_021339fc(C *c)
     func_020b1950();
     Mem_Free(data_ov009_02134e68);
     Mem_Free(data_ov009_02134e64);
-    Mem_Free(data_ov009_02134e6c);
+    Mem_Free(gSaveMenu);
     func_020a152c();
     if (func_0210cea4() == 2) {
         func_020cab94();

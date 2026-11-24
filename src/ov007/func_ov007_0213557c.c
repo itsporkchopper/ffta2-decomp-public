@@ -10,23 +10,23 @@ typedef struct {
     u8 pad1[0xcc - 0x84];
     E e[1];
 } S;
-extern S *data_ov007_02142960;
+extern S *gClanPubWindow;
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 #pragma opt_strength_reduction off
 u8 func_ov007_0213557c(u32 id, u8 *dst, s32 max)
 {
     s32 i = 0;
-    if (data_ov007_02142960 != 0 && data_ov007_02142960->h80 == id) {
+    if (gClanPubWindow != 0 && gClanPubWindow->h80 == id) {
         goto cond;
 body:
         if (i >= max) {
             goto done;
         }
-        MI_CpuCopy8(&data_ov007_02142960->e[i], dst + i * 0x20, 0x20);
+        MI_CpuCopy8(&gClanPubWindow->e[i], dst + i * 0x20, 0x20);
         i++;
 cond:
-        if (i < data_ov007_02142960->b82) goto body;
+        if (i < gClanPubWindow->b82) goto body;
     }
 done:
     return i;

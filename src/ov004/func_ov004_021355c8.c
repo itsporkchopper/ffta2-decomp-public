@@ -29,12 +29,12 @@ extern void Msg_CopyRecord(u16 a, U *u);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_02054da8(T *t, U *u);
 extern void func_02054f48(u32 h, s32 v);
-extern void func_0205370c(u32 h);
+extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern void func_0201e80c(void *self, u32 *h, s32 v);
+extern void Obj_CloseAndDestroy(void *self, u32 *h, s32 v);
 
 void func_ov004_021355c8(C *self, s32 id)
 {
@@ -60,7 +60,7 @@ void func_ov004_021355c8(C *self, s32 id)
     t.c = 1;
     h = func_02054da8(&t, &u);
     func_02054f48(h, 0);
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     {
         s32 k = 1;
         for (;;) {
@@ -74,12 +74,12 @@ void func_ov004_021355c8(C *self, s32 id)
         s32 z = y;
         for (;;) {
             r = Pad_GetPressed();
-            if (func_020ca450() & 2) {
+            if (Touch_GetFlags() & 2) {
                 if (Touch_GetPos(&bytes[1], &bytes[0])) r = y;
             }
             if (r & 3) break;
             self->cb(z);
         }
     }
-    func_0201e80c(self, &h, 0);
+    Obj_CloseAndDestroy(self, &h, 0);
 }

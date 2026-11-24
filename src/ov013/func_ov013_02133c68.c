@@ -4,7 +4,7 @@ typedef struct { u8 p[9]; u8 a : 3; u8 g : 2; u8 h : 3; u8 pad[22]; } T;
 typedef struct { u8 p[0xc]; s32 fc; } G;
 extern T data_ov013_0213d1a0[];
 extern s32 data_ov013_0213c20c[];
-extern u8 data_ov013_0213d1e0[];
+extern u8 gWirelessSendPacket[];
 extern G gWirelessSession;
 
 extern s32 WH_GetSystemState(void);
@@ -16,7 +16,7 @@ void func_ov013_02133c68(void)
 {
     u16 i;
     if (WH_GetSystemState() == 5) {
-        if (func_ov013_02135c50(data_ov013_0213d1e0) != 0) {
+        if (func_ov013_02135c50(gWirelessSendPacket) != 0) {
             i = 0;
             goto c1;
         b1:

@@ -29,8 +29,8 @@ extern void Msg_CopyRecord(u16 a, U *u);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_02054da8(T *t, U *u);
 extern void func_02054f48(u32 h, s32 v);
-extern void func_0205370c(u32 h);
-extern void func_0201e80c(void *self, u32 *h, s32 v);
+extern void Obj_RequestOpenById(u32 h);
+extern void Obj_CloseAndDestroy(void *self, u32 *h, s32 v);
 #pragma opt_propagation off
 
 void func_ov004_021356f0(void *self, s32 id, s32 c)
@@ -62,6 +62,6 @@ void func_ov004_021356f0(void *self, s32 id, s32 c)
     t.f5 = 1;
     h = func_02054da8(&t, &u);
     func_02054f48(h, 0);
-    func_0205370c(h);
-    func_0201e80c(self, &h, k);
+    Obj_RequestOpenById(h);
+    Obj_CloseAndDestroy(self, &h, k);
 }

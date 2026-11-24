@@ -6,7 +6,7 @@ extern G gAuction;
 typedef struct { s8 v; u8 b; s8 c; s8 d; s16 e; s16 f; } E;
 typedef struct { u8 pad[8]; } T;
 
-extern void func_02102a44(s32 a, s32 b);
+extern void SubOam_ClearRange(s32 a, s32 b);
 extern void func_02102a88(s32 a, void *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
 extern void func_02102d24(void);
 
@@ -15,7 +15,7 @@ void func_ov004_0213442c(void)
 {
     s32 i;
     if (gAuction.p == 0) return;
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     i = 0;
     goto cond;
 body:

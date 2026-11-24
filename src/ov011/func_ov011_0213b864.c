@@ -62,12 +62,12 @@ extern s32 func_ov011_0213471c(Self *);
 extern s32 Stub_ReturnZero(Self *, s32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
-extern void func_020e0b90(s32);
+extern void UiTextPanel_HideById(s32);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern u32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020b472c(Obj *, u32, u32, u32, u32);
 extern void func_020a2ae8(s32);
 extern void func_020b3630(Obj *, s32);
@@ -99,8 +99,8 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
         if (self->o != 0) {
             HitRects_Unregister(self->x88);
         }
-        func_020e0b90(0x24);
-        func_020e0b90(0x41);
+        UiTextPanel_HideById(0x24);
+        UiTextPanel_HideById(0x41);
         break;
     case 6:
         func_ov011_021349ec(self, msg);
@@ -109,13 +109,13 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
         u32 a = Pad_GetPressed();
         u32 b = Pad_GetRepeat();
         u32 c = Pad_GetHeld();
-        u32 d = func_020ca450();
+        u32 d = Touch_GetFlags();
         if (d & 2) {
-            if (func_020e0cc0(0x41) == 3) {
+            if (UiTextPanel_GetTouchStateById(0x41) == 3) {
                 a = 2;
-            } else if (func_020e0cc0(0x24) == 3) {
+            } else if (UiTextPanel_GetTouchStateById(0x24) == 3) {
                 a = 0x100;
-            } else if (func_020e0cc0(0x20) == 3) {
+            } else if (UiTextPanel_GetTouchStateById(0x20) == 3) {
                 a = 0x800;
             }
         }

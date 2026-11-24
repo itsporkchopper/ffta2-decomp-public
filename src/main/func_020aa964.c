@@ -18,10 +18,10 @@ extern struct {
     u8 f6c0; u8 pad1[0x15]; u8 f6d6; u8 pad2[0x76e - 0x6d7]; u8 f76e; u8 pad3[0x864 - 0x76f];
     u32 b0 : 1; u32 b1 : 2; u32 b3 : 1; u32 b4 : 1; u32 b5 : 2; u32 b7 : 1; u32 b8 : 1; u32 b9 : 1;
 } data_02130510;
-extern void func_02102a44(s32, s32);
+extern void SubOam_ClearRange(s32, s32);
 extern void func_02102d24(void);
 extern void MTX_Scale22_(s32 *, u32, u32);
-extern u8 *func_02102a10(void);
+extern u8 *SubOam_GetBuffer(void);
 extern void func_020a652c(u8 *, u32, u32, s32, u32, s32);
 extern void func_020a68ec(u8 *, u32, u32, s32, u32);
 extern void Bg_SetSubScroll(s32, s32, s32);
@@ -65,7 +65,7 @@ void func_020aa964(void)
     s32 d5, c5, b5, a5;
     vu16 *vc;
     E28 *e;
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     if (data_02130174.fc == 0) {
         func_02102d24();
         return;
@@ -123,13 +123,13 @@ void func_020aa964(void)
                         b = w.vc.q[1] >> 4;
                         c = w.vc.q[2] >> 4;
                         d = w.vc.q[3] >> 4;
-                        H(func_02102a10(), 0x86) = a;
-                        H(func_02102a10(), 0x8e) = b;
-                        H(func_02102a10(), 0x96) = c;
-                        H(func_02102a10(), 0x9e) = d;
+                        H(SubOam_GetBuffer(), 0x86) = a;
+                        H(SubOam_GetBuffer(), 0x8e) = b;
+                        H(SubOam_GetBuffer(), 0x96) = c;
+                        H(SubOam_GetBuffer(), 0x9e) = d;
                         func_020a652c(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
-                        DC_FlushRange(func_02102a10(), 0x400);
-                        GXS_LoadOAM(func_02102a10(), 0, 0x400);
+                        DC_FlushRange(SubOam_GetBuffer(), 0x400);
+                        GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
                         func_020aa18c();
                         func_020a8564();
                         func_020a8748();
@@ -192,13 +192,13 @@ void func_020aa964(void)
                         b5 = w.vb.q[1] >> 4;
                         c5 = w.vb.q[2] >> 4;
                         d5 = w.vb.q[3] >> 4;
-                        H(func_02102a10(), 0x86) = a5;
-                        H(func_02102a10(), 0x8e) = b5;
-                        H(func_02102a10(), 0x96) = c5;
-                        H(func_02102a10(), 0x9e) = d5;
+                        H(SubOam_GetBuffer(), 0x86) = a5;
+                        H(SubOam_GetBuffer(), 0x8e) = b5;
+                        H(SubOam_GetBuffer(), 0x96) = c5;
+                        H(SubOam_GetBuffer(), 0x9e) = d5;
                         func_020a652c(data_02130da0.fc + 0x68, 0xec, 0x40, -1, 1, -1);
-                        DC_FlushRange(func_02102a10(), 0x400);
-                        GXS_LoadOAM(func_02102a10(), 0, 0x400);
+                        DC_FlushRange(SubOam_GetBuffer(), 0x400);
+                        GXS_LoadOAM(SubOam_GetBuffer(), 0, 0x400);
                     }
                     func_020aa230();
                     func_020a8748();
@@ -263,7 +263,7 @@ void func_020aa964(void)
     default:
         break;
     }
-    p = func_02102a10();
+    p = SubOam_GetBuffer();
     H(p, 6) = -H(data_021301cc, 6);
     H(p, 0xe) = H(data_021301cc, 0xe);
     H(p, 0x16) = H(data_021301cc, 0x16);

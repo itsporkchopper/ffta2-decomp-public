@@ -23,7 +23,7 @@ extern u8 data_0212eb54[];
 extern u8 *Battle_GetContext(void);
 extern s32 func_02087b14(void);
 extern void Mem_FreeAny(u32 a);
-extern void func_0205ec60(L *l, s32 a);
+extern void UnitActor_SetPaletteUpdatesEnabled(L *l, s32 a);
 extern s32 func_020d6320(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
@@ -51,7 +51,7 @@ b1:
     if (e->fc) Mem_FreeAny(e->fc);
     if (e->f10) Mem_FreeAny(e->f10);
     if (l != 0) {
-        func_0205ec60(l, 1);
+        UnitActor_SetPaletteUpdatesEnabled(l, 1);
         l = l->next;
     }
     i++;

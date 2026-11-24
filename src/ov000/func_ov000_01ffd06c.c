@@ -4,7 +4,7 @@ extern V3 data_ov000_01fffd54;
 extern V3 data_ov000_01fffd60;
 extern s16 data_02114774[];
 extern BOOL Map_IsInitialized(void);
-extern void func_0208fac0(s16 *a, s16 *b);
+extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void G3i_LookAt_(V3 *a, V3 *b, V3 *c, u32 d, u32 e);
 void func_ov000_01ffd06c(s32 a, s32 b, s32 ang, u32 e)
 {
@@ -14,7 +14,7 @@ void func_ov000_01ffd06c(s32 a, s32 b, s32 ang, u32 e)
     s16 sx, sy;
     if (Map_IsInitialized()) {
         s32 x, y;
-        func_0208fac0(&sx, &sy);
+        Map_GetViewPosition(&sx, &sy);
         x = sx + 0x80 - a;
         y = sy + 0x60 - b;
         p.x = x;

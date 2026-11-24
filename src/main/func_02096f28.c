@@ -3,8 +3,8 @@
 extern s32 func_02094160(s32);
 extern void func_0206e078(s32, s16 *, s16 *, s16 *);
 extern s32 FX_Sqrt(s32);
-extern s32 func_0206deac(s32);
-extern void func_0206e6ac(s32, s32, s32, s32, s32);
+extern s32 Unit_GetDirection(s32);
+extern void UnitActor_QueueAnimationByUnit(s32, s32, s32, s32, s32);
 extern void func_0206e140(s32, s32, s32, s32, s32);
 
 s32 func_02096f28(s32 a, s32 f1, s32 f2, s32 n, s16 y0, s16 d, s32 last)
@@ -32,7 +32,7 @@ s32 func_02096f28(s32 a, s32 f1, s32 f2, s32 n, s16 y0, s16 d, s32 last)
         q = FX_Sqrt(q << 12);
         r = (q / 4096) / d;
     }
-    func_0206e6ac(h, 1, func_0206deac(h), 2, 0);
+    UnitActor_QueueAnimationByUnit(h, 1, Unit_GetDirection(h), 2, 0);
     func_0206e140(h, x, y, r, last);
     return h;
 }

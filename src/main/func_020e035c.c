@@ -25,7 +25,7 @@ typedef struct O {
 extern struct { s32 pad[8]; O *o; } data_02131644;
 extern E *UiElement_FindById(void *p, s32 n);
 extern void func_020afc78(E *e, s32 a, s32 b);
-extern void func_020b0b90(E *e, s32 a);
+extern void UiImage_SetTextureRectIndex(E *e, s32 a);
 extern void UiObj_ShowTree(O *o);
 extern u8 *UiTexture_GetRect(void *a, s32 b);
 
@@ -51,7 +51,7 @@ void func_020e035c(u8 v, s32 w)
         goto c0;
 b0:
         hs[i]->fl = 1;
-        func_020b0b90(hs[i], 0xd);
+        UiImage_SetTextureRectIndex(hs[i], 0xd);
         i++;
 c0:
         if (i < 3) goto b0;
@@ -79,7 +79,7 @@ c0:
         goto c1;
 b1:
         hs[i]->fl = 1;
-        func_020b0b90(hs[i], 0xd);
+        UiImage_SetTextureRectIndex(hs[i], 0xd);
         i++;
 c1:
         if (i < 3) goto b1;
@@ -88,7 +88,7 @@ c1:
         goto c2;
 b2:
         hs[i]->fl = 1;
-        func_020b0b90(hs[i], 0xe);
+        UiImage_SetTextureRectIndex(hs[i], 0xe);
         i++;
 c2:
         if (i < 3) goto b2;

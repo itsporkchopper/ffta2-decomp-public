@@ -17,15 +17,15 @@ extern u16 data_ov005_02138d40[];
 extern u16 data_ov005_02138ccc[];
 extern u32 data_02131cd8;
 extern u8 *func_020e89a0(void);
-extern void func_020538e0(void *);
+extern void Obj_SetCurrentById(void *);
 extern s32 Obj_GetStateById(void *);
 extern s32 SaveData_GetFlag(s32);
 extern void func_020a2ae8(s32);
 extern s32 func_02053a58(void *);
 extern void AuctionSub_SetWindowText(u32, s32);
-extern void func_02053924(void *);
+extern void Obj_ClearCurrentById(void *);
 extern void func_02053754(void *);
-extern void func_ov005_02136334(C *);
+extern void AuctionSub_WaitKeyOrTouch(C *);
 extern void func_ov005_021364a0(void);
 extern void func_ov005_02136458(C *, s32);
 extern void func_0205448c(void *, s32);
@@ -42,7 +42,7 @@ s32 func_ov005_021364c8(C *c, s32 d, void *h, ...)
     s32 s, prev, r4;
     void *p;
 again:
-    func_020538e0(h);
+    Obj_SetCurrentById(h);
     prev = d - 1;
     for (;;) {
         s = Obj_GetStateById(h);
@@ -64,7 +64,7 @@ again:
         }
         c->cb(1);
     }
-    func_02053924(h);
+    Obj_ClearCurrentById(h);
     func_02053754(&h);
     if (SaveData_GetFlag(0x4a) == 0) {
         AuctionSub_SetWindowText(0xac51, 1);
@@ -76,11 +76,11 @@ w1:
         c->cb(1);
         goto w1;
     }
-    func_ov005_02136334(c);
+    AuctionSub_WaitKeyOrTouch(c);
     if (SaveData_GetFlag(0x4a) == 0) {
         func_ov005_021364a0();
         AuctionSub_SetWindowText(0xac02, 1);
-        func_ov005_02136334(c);
+        AuctionSub_WaitKeyOrTouch(c);
         func_ov005_02136458(c, 6);
     } else if (d == 0) {
         func_0205448c(gAuctionSub->h, 1);
@@ -112,7 +112,7 @@ w1:
         } else {
             AuctionSub_SetWindowText(0xac04, 1);
         }
-        func_ov005_02136334(c);
+        AuctionSub_WaitKeyOrTouch(c);
         if (r4 == 1) {
             h = func_ov005_0213402c(d);
             goto again;

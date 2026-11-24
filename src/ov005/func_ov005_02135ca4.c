@@ -2,7 +2,7 @@
 
 extern s32 func_020cad30(s32);
 extern s32 func_020e88e8(s32);
-extern void func_ov005_02135c10(s32);
+extern void AuctionSub_TryAddBidder(s32);
 
 void func_ov005_02135ca4(s32 v)
 {
@@ -11,5 +11,5 @@ void func_ov005_02135ca4(s32 v)
     if (func_020cad30(v) == 0) return;
     r = func_020e88e8(v);
     if (r == 0x20) return;
-    func_ov005_02135c10(r);
+    AuctionSub_TryAddBidder(r);
 }

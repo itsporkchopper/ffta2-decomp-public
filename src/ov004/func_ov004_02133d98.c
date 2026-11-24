@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *gAuction;
-extern void func_0205361c(void *p);
+extern void Obj_DestroyById(void *p);
 extern void SaveData_GetByteVariable(u32 a);
 extern u8 *func_020e89b4(void);
 extern u8 *func_020e89a0(void);
@@ -13,7 +13,7 @@ void func_ov004_02133d98(s32 x) {
     u32 b;
     if (x == 0) return;
     if (*(s32 *)(gAuction + 0xb0) != -1) {
-        func_0205361c(gAuction + 0xb0);
+        Obj_DestroyById(gAuction + 0xb0);
     }
     SaveData_GetByteVariable(0x16);
     r5 = func_020e89b4();

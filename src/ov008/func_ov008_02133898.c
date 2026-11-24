@@ -33,13 +33,13 @@ typedef struct {
     R r[5];
 } S;
 
-extern u8 *data_ov008_02139b40;
+extern u8 *gShop;
 extern void func_020b020c(O *o, u32 a, u32 b);
-extern void func_020afb64(u32 a, u32 b);
+extern void UiElement_SetVisibleWithChildren(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_ov008_02133634(u32 p, u32 i);
 
-#define G data_ov008_02139b40
+#define G gShop
 
 #pragma opt_strength_reduction off
 u32 func_ov008_02133898(S *s, u32 a, u32 b, u32 idx)
@@ -69,11 +69,11 @@ u32 func_ov008_02133898(S *s, u32 a, u32 b, u32 idx)
     if (idx == v) {
         s->o94->f22 = 1;
         s->o98->f22 = 0;
-        func_020afb64(s->w8c, 1);
+        UiElement_SetVisibleWithChildren(s->w8c, 1);
     } else {
         s->o94->f22 = 0;
         s->o98->f22 = 1;
-        func_020afb64(s->w8c, 0);
+        UiElement_SetVisibleWithChildren(s->w8c, 0);
     }
     p = *(u32 *)(e + 4);
     MI_CpuFill8(arr, 1, 5);

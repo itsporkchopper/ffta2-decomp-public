@@ -50,20 +50,20 @@ extern void func_021122fc(u16);
 extern s32 func_0210a758(void);
 extern s32 func_0210ac14(void);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern u32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_021121e0(void);
 extern s32 func_020b2844(void *, s32, s32);
 extern s32 func_020efb70(void *, u8);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
-extern s32 func_ov011_0213f328(void *, void *, s32, u32);
+extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
 extern void func_020a2ae8(s32);
 extern s32 func_ov011_02133d18(Self *);
 extern void func_ov011_02133d98(Self *);
 extern void func_ov011_02133f08(Self *);
 extern void func_0210a6e4(s32);
 extern void func_02111788(void);
-extern void func_02112360(void);
+extern void ItemInfo_RequestRefresh(void);
 extern s32 func_021116a0(void *, s32);
 extern void func_021115c8(u16);
 extern s32 func_02101b84(void);
@@ -106,8 +106,8 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                 if (func_0210a5f8(0) == 3) {
                     if (func_0210ac14() == 0) {
                         u32 r4 = Pad_GetPressed();
-                        if (func_020ca450() & 2) {
-                            if (func_020e0cc0(0x49) == 3) {
+                        if (Touch_GetFlags() & 2) {
+                            if (UiTextPanel_GetTouchStateById(0x49) == 3) {
                                 r4 = 0x100;
                             }
                         }
@@ -157,7 +157,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                 func_0210a748(0);
                 func_0210a6e4(0);
                 func_02111788();
-                func_02112360();
+                ItemInfo_RequestRefresh();
                 if (self->f1) {
                     func_021116a0(self->ctx->p6c->o, 0);
                     self->f1 = 0;
@@ -176,7 +176,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                     UiObj_HideTree(self);
                 } else {
                     if (!self->f1) {
-                        func_02112360();
+                        ItemInfo_RequestRefresh();
                         func_ov011_02133f08(self);
                     }
                     func_0210a748(1);
@@ -185,13 +185,13 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
             }
             break;
         case 3:
-            if (func_ov011_0213f328(&self->h, &self->b98, 0, self->h84) != 0) {
+            if (PartyMenu_PollWindowInput(&self->h, &self->b98, 0, self->h84) != 0) {
                 func_0210a748(1);
                 self->st = 1;
             }
             break;
         case 4:
-            if (func_ov011_0213f328(&self->h, &self->b98, 0, self->h84) != 0) {
+            if (PartyMenu_PollWindowInput(&self->h, &self->b98, 0, self->h84) != 0) {
                 if (self->b98 == 0) {
                     func_ov011_02133d98(self);
                 } else {
@@ -207,7 +207,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                 } else {
                     func_0210a6e4(0);
                     func_02111788();
-                    func_02112360();
+                    ItemInfo_RequestRefresh();
                     self->st = 1;
                 }
             }

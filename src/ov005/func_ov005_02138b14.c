@@ -12,7 +12,7 @@ extern s32 func_020a5178(void);
 extern void func_02085c0c(u8 *, u8 *, s32, s32, s32, s32, s32);
 extern void func_020a512c(s32);
 extern u32 func_020a5278(const u8 *, s32, s32);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void func_020a5000(s32);
 extern void memcpy(u8 *, u8 *, s32);
 extern void Mem_Free(u8 *);
@@ -53,7 +53,7 @@ done:
     w2: if (func_020a5178() == 0) { obj->cb(1); goto w2; }
     *(u32 *)(gAuctionSub + 0x3fc) = func_020a5278(data_0211e1ec, 1, 3);
     *(s32 *)(gAuctionSub + 0x480) = r;
-    w3: if (func_020a3ef4() == 0) { obj->cb(1); goto w3; }
+    w3: if (UiResource_AreLoadsComplete() == 0) { obj->cb(1); goto w3; }
     func_020a5000(3);
     memcpy(*(u8 **)(gAuctionSub + 0xa8) + 0x6000, buf, 0x200);
     Mem_Free(buf);

@@ -8,7 +8,7 @@ extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern u32 UiElement_FindById(void *a, u32 b);
 extern void func_020afd68(u32 a);
-extern void func_020afb64(u32 a, u32 b);
+extern void UiElement_SetVisibleWithChildren(u32 a, u32 b);
 extern void func_020afbc0(u32 a, u32 b);
 extern void func_020b27c4(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
@@ -37,7 +37,7 @@ u32 func_ov003_02135eb8(O *a, u32 *b)
         if (*(u32 *)(gWorldMap + 0x8398) == 2) {
             if (*(u32 *)(gWorldMap + 0x839c) != 0) flag = 1;
         }
-        func_020afb64(h, flag & 0xff);
+        UiElement_SetVisibleWithChildren(h, flag & 0xff);
         if (*(X **)(gWorldMap + 0x887c) != 0) {
             func_020afbc0(h, (*(X **)(gWorldMap + 0x887c))->f4c & 0xff);
         }

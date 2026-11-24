@@ -87,7 +87,7 @@ extern s32 func_ov003_021388c0(void);
 extern u16 Pad_GetPressed(void);
 extern u16 Pad_GetHeld(void);
 extern u16 Pad_GetRepeat(void);
-extern u16 func_020ca450(void);
+extern u16 Touch_GetFlags(void);
 extern s32 func_ov003_0213d348(void);
 extern s32 func_ov003_02136568(void);
 extern void func_020ca4ac(void);
@@ -232,7 +232,7 @@ c2:
             fl = Pad_GetPressed();
             keys = Pad_GetHeld();
             keys2 = Pad_GetRepeat();
-            k = func_020ca450();
+            k = Touch_GetFlags();
         }
         if (keys == 0 && k != 0) {
             if (k & 4) {

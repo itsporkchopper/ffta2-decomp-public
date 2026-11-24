@@ -89,7 +89,7 @@ extern u8 data_ov003_0213ef20[], data_ov003_0213ef38[], data_ov003_0213ef4c[], d
 extern u8 data_ov003_0213ef78[], data_ov003_0213ef94[], data_ov003_0213efac[], data_ov003_0213efc0[];
 extern u8 data_ov003_0213efd8[], data_ov003_0213eff0[], data_ov003_0213f008[];
 
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern void func_020210b4(s32);
 extern void func_020a0e74(s32);
@@ -109,7 +109,7 @@ extern void func_0208f96c(void);
 extern void func_020912b8(s32);
 extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
 extern s32 func_020a4850(void *, s32);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern H *FileEntry_OpenAndRead(void *, s32);
 extern s32 func_020918b4(void);
@@ -123,7 +123,7 @@ extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_ShowTree(s32);
 extern void SystemData_LoadTable(s32, s32);
 extern void func_020f655c(void);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void func_020e0f28(void);
 extern void func_020f535c(void);
 extern s32 func_020cb1d4(s32);
@@ -140,7 +140,7 @@ extern s32 func_02042268(s32);
 extern void func_ov003_02137208(void);
 extern void func_ov003_02134bc0(s32, s32);
 extern void func_0201ddf8(void *, void *);
-extern void func_02042460(s32, s32);
+extern void SndPlayer_Start(s32, s32);
 extern void func_ov003_02136404(void);
 extern void func_ov003_02136850(void);
 extern void func_ov003_02136254(void);
@@ -167,7 +167,7 @@ void WorldMap_Init(Self *self)
     Obj *o;
     Loc l;
 
-    WAIT(func_02020014());
+    WAIT(FileEntry_AreAllDone());
     func_02020070(0x40000);
     func_020210b4(3);
     func_020a0e74(4);
@@ -212,7 +212,7 @@ void WorldMap_Init(Self *self)
     gWorldMap->f188 = UiTexture_GetOrLoad(0, data_ov003_0213eefc, 2, 0);
     gWorldMap->f18c = func_020a4850(data_ov003_0213ef0c, 1);
     data_0212f280 = func_020a4850(data_ov003_0213ef18, 2);
-    WAIT(func_020a3ef4());
+    WAIT(UiResource_AreLoadsComplete());
     gWorldMap->h100 = SaveData_GetByteVariable(0x16);
     gWorldMap->h102 = gWorldMap->h100;
     gWorldMap->f110 = 0x3f800000;
@@ -255,7 +255,7 @@ void WorldMap_Init(Self *self)
         gWorldMap->fe4 = h7->f10;
         r = (R *)h8->f10;
     }
-    WAIT(func_02020014());
+    WAIT(FileEntry_AreAllDone());
     FileEntry_Close(h0);
     FileEntry_Close(h1);
     FileEntry_Close(h2);
@@ -287,7 +287,7 @@ void WorldMap_Init(Self *self)
         q += r->w8;
         gWorldMap->fe8 = func_020a4120(&l, r->d, data_ov003_0213f008, 1);
         func_020a3828(gWorldMap->fe8, (s32)q, r->s6);
-        WAIT(func_020a3ef4());
+        WAIT(UiResource_AreLoadsComplete());
         {
             s32 i;
             Pt *pts;
@@ -310,7 +310,7 @@ void WorldMap_Init(Self *self)
     SystemData_LoadTable(0xb, -1);
     SystemData_LoadTable(0xa, -1);
     func_020f655c();
-    WAIT(func_020cae38());
+    WAIT(SystemData_PollLoads());
     func_020e0f28();
     func_020f535c();
     gWorldMap->f13c = func_020cb1d4(0);
@@ -380,8 +380,8 @@ void WorldMap_Init(Self *self)
     func_0201ddf8(self, func_ov003_021372b8);
     self->cb(2);
     if (gWorldMap->f8470 != 0) {
-        func_02042460(gWorldMap->f8470, 0);
+        SndPlayer_Start(gWorldMap->f8470, 0);
     }
-    WAIT(func_02020014());
+    WAIT(FileEntry_AreAllDone());
     func_02020070(0x800);
 }

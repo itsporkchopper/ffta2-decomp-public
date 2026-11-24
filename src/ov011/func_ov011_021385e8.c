@@ -68,7 +68,7 @@ extern void func_ov011_0213855c(Self *);
 extern s32 func_020e1190(void);
 extern s32 func_020e115c(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
-extern s32 func_ov011_0213f328(void *, void *, s32, s32);
+extern s32 PartyMenu_PollWindowInput(void *, void *, s32, s32);
 extern void func_020a0670(s32);
 extern s32 func_ov011_02134a6c(Self *, Msg *);
 extern void func_ov011_021378d8(Self *);
@@ -81,7 +81,7 @@ extern void func_020a2ae8(s32);
 extern void func_020e10c8(void);
 extern s32 func_ov011_0213f1fc(u32, void *, s32, s32, s32);
 extern void func_ov011_02134638(Self *);
-extern void func_020e0b90(s32);
+extern void UiTextPanel_HideById(s32);
 extern void HitRects_Unregister(void *);
 extern void func_ov011_0213471c(Self *);
 extern s32 Stub_ReturnZero(Self *, s32);
@@ -131,7 +131,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
             }
         } else if (self->f14) {
             UiObj_SetHitTestEnabled(self->map, 0);
-            if (func_ov011_0213f328((u8 *)self + 0x1f4, (u8 *)self + 0x211, 0, self->w1f8) != 0) {
+            if (PartyMenu_PollWindowInput((u8 *)self + 0x1f4, (u8 *)self + 0x211, 0, self->w1f8) != 0) {
                 r = 0;
                 if (self->f1f0 != 0) {
                     r = self->f1f0(self, self->b211);
@@ -210,10 +210,10 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
             self->rec->f12 = 0;
             self->rec->f11 = self->f12;
             func_ov011_02134638(self);
-            func_020e0b90(0x25);
+            UiTextPanel_HideById(0x25);
             if (self->w20c != -1) {
                 self->rec->f12 = 1;
-                func_020e0b90(0x20);
+                UiTextPanel_HideById(0x20);
                 if (func_020e1190() != 0) {
                     func_020e10c8();
                     self->b1fc = 6;
@@ -226,7 +226,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
         if (self->map != 0) {
             HitRects_Unregister((u8 *)self + 0x88);
         }
-        func_020e0b90(0x41);
+        UiTextPanel_HideById(0x41);
         break;
     case 2:
         if (self->f1dc != 0) {

@@ -31,7 +31,7 @@ extern s32 func_0208ac10(void);
 extern void *UiElement_FindById(void *, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern void func_020b02dc(void *, u32, s32);
-extern void func_02112360(void);
+extern void ItemInfo_RequestRefresh(void);
 extern void func_020a2b54(s32);
 extern void func_ov011_02134638(Self *);
 
@@ -57,7 +57,7 @@ void func_ov011_02137e28(Self *self, Arg *arg) {
         p = UiElement_FindById((u8 *)self + 0x24, 0x10);
     }
     func_020b02dc(p, Msg_GetString(v + 0xbb8, 0, 0), 0);
-    func_02112360();
+    ItemInfo_RequestRefresh();
     func_020a2b54(0);
     func_ov011_02134638(self);
 }

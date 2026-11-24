@@ -10,7 +10,7 @@ typedef struct Obj {
     u8 pad8c[4];
 } Obj;
 
-extern u32 func_020ca450(Obj *o);
+extern u32 Touch_GetFlags(Obj *o);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *p, s32 a, s32 b, s32 c);
 
@@ -20,7 +20,7 @@ s32 func_020deecc(Obj *o)
     s32 r;
     u8 x[2];
 
-    r5 = func_020ca450(o);
+    r5 = Touch_GetFlags(o);
     r = Touch_GetPos(&x[1], &x[0]);
     if (o == 0) return 0;
     if (o->f88_16 == 0) return 0;

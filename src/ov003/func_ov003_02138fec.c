@@ -105,7 +105,7 @@ extern void FileEntry_StartRead(s32 h, void *dst, s32 n);
 extern void func_0201ff84(s32 h, void *dst, s32 off, s32 n);
 extern void FileEntry_Close(s32 h);
 extern void Mem_Free(void *p);
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern s32 SaveData_GetByteVariable(u16 a);
 extern s32 SaveData_GetFlag(u16 a);
 extern void SaveData_SetFlag(u16 a, s32 b);
@@ -116,7 +116,7 @@ extern Obj *func_ov003_02137158(void);
 extern void func_ov003_02138ecc(void *obj, void *dst, u32 w, s32 start, s32 end, void *buf);
 extern void *func_020a4120(void *a, void *b, const char *c, s32 d);
 extern void func_020a3828(void *a, void *b, s32 c);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern s32 func_020d3a5c(void);
 extern s32 func_020b28f0(s32 a);
 
@@ -185,7 +185,7 @@ void func_ov003_02138fec(CB *cb)
     GP(void *, 0xe0) = alloc2(v);
     func_0201ff84(h3, GP(void *, 0xe0), start * 0x810, v);
     file_wait:
-    if (func_02020014() == 0) {
+    if (FileEntry_AreAllDone() == 0) {
         cb->cb(1);
         goto file_wait;
     }
@@ -204,7 +204,7 @@ void func_ov003_02138fec(CB *cb)
     res = func_020a4120(&loc, pixels, data_ov003_0213f07c, 1);
     func_020a3828(res, pixels + h2, img->w6);
     texture_wait:
-    if (func_020a3ef4() == 0) {
+    if (UiResource_AreLoadsComplete() == 0) {
         cb->cb(1);
         goto texture_wait;
     }

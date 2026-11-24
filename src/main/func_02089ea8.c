@@ -21,9 +21,9 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020e0ea0(s32);
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
 extern u32 func_02055ab0(B *b, A *a);
-extern void func_020538e0(u32 h);
-extern void func_0205370c(u32 h);
-extern void func_0205668c(u32 h, u32 f);
+extern void Obj_SetCurrentById(u32 h);
+extern void Obj_RequestOpenById(u32 h);
+extern void Obj_DisableChoiceById(u32 h, u32 f);
 extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
 extern s32 func_020f1aac(void);
@@ -33,7 +33,7 @@ extern u32 Obj_GetStateById(u32 h);
 extern void func_020e639c(void);
 extern void Obj_RequestCloseById(u32 h);
 extern s32 func_02053aa8(u32 h);
-extern void func_0205361c(u32 *h);
+extern void Obj_DestroyById(u32 *h);
 
 s32 func_02089ea8(T *t, u16 b)
 {
@@ -86,13 +86,13 @@ cond:
     if (i < a.b0) goto body;
 out:
     h = func_02055ab0(&bb, &a);
-    func_020538e0(h);
-    func_0205370c(h);
-    if (func_020bca7c()->f == 0) func_0205668c(h, 0);
-    if (func_0201d61c() != 0) func_0205668c(h, 1);
-    if (func_0201d62c() != 0) func_0205668c(h, 1);
-    if (func_0201d61c() != 0) func_0205668c(h, 2);
-    if (func_020f1aac() + func_020f1b68() == 0) func_0205668c(h, 4);
+    Obj_SetCurrentById(h);
+    Obj_RequestOpenById(h);
+    if (func_020bca7c()->f == 0) Obj_DisableChoiceById(h, 0);
+    if (func_0201d61c() != 0) Obj_DisableChoiceById(h, 1);
+    if (func_0201d62c() != 0) Obj_DisableChoiceById(h, 1);
+    if (func_0201d61c() != 0) Obj_DisableChoiceById(h, 2);
+    if (func_020f1aac() + func_020f1b68() == 0) Obj_DisableChoiceById(h, 4);
     MI_CpuFill8(&q, 0, 0x10);
     q.w[2] = 0;
     q.h10 = 0xfff;
@@ -111,7 +111,7 @@ out:
             Obj_RequestCloseById(h);
             break;
         case 5:
-            func_0205361c(&h);
+            Obj_DestroyById(&h);
             break;
         case 6:
             return r;

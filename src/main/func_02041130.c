@@ -64,7 +64,7 @@ extern s32 func_020f97d8(void);
 extern s32 func_020f97e8(void);
 extern void func_020f9b58(s32 a);
 extern s32 Map_IsLoaded(void);
-extern void func_0208fac0(s16 *a, s16 *b);
+extern void Map_GetViewPosition(s16 *a, s16 *b);
 extern void G2x_SetBlendAlpha_(u32 a, s32 b, s32 c, s32 d, s32 e);
 extern u32 func_02086658(u32 a, u32 b);
 extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
@@ -106,7 +106,7 @@ void func_02041130(S *o)
             tx = 0;
             ty = 0;
             if (Map_IsLoaded() != 0) {
-                func_0208fac0(&tx, &ty);
+                Map_GetViewPosition(&tx, &ty);
             }
             ax = (s16)-tx;
             ay = (s16)-ty;

@@ -5,7 +5,7 @@ extern void func_0209247c(void);
 extern void func_0206f4f4(void *m);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_0203b6cc(void *h);
-extern void func_0206d8f4(s32 a);
+extern void Battle_SetUnitSelectionEnabled(s32 a);
 extern s32 func_0201fa04(void);
 extern s32 FileEntry_Open(void *a);
 extern s32 FileEntry_GetSize(s32 a);
@@ -40,7 +40,7 @@ void func_0206fa3c(M *m)
         if (r == 3) {
             b = Battle_GetContext();
             *(u8 *)(b + 0xc93c) = *(s8 *)(b + 0xc93c) + 1;
-            func_0206d8f4(0);
+            Battle_SetUnitSelectionEnabled(0);
             for (;;) { if (func_0201fa04() > 0) break; m->cb(1); }
             r4 = HH->f2c4;
             r7 = FileEntry_Open(HH->f2d4);

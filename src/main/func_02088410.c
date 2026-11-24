@@ -14,7 +14,7 @@ extern const char data_0211cb08[];
 extern const char data_0211cb14[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void SystemData_LoadTable(s32 a, s32 b);
-extern s32 func_0201f568(void);
+extern s32 Scene_GetSubmode(void);
 extern void UiTexture_GetOrLoad(s32 a, const char *s, s32 b, s32 c);
 
 void func_02088410(s32 m)
@@ -28,7 +28,7 @@ void func_02088410(s32 m)
         SystemData_LoadTable(2, -1);
     }
     if (m == 2) {
-        if (func_0201f568() != 3) {
+        if (Scene_GetSubmode() != 3) {
             SystemData_LoadTable(0x15, -1);
         }
     }
@@ -53,7 +53,7 @@ void func_02088410(s32 m)
         UiTexture_GetOrLoad(0, data_0211cb08, 2, 0);
     }
     if (m == 2) {
-        if (func_0201f568() != 3) {
+        if (Scene_GetSubmode() != 3) {
             UiTexture_GetOrLoad(0, data_0211cb14, 2, 0);
         }
     }

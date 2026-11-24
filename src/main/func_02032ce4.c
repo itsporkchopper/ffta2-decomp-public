@@ -10,15 +10,15 @@ typedef struct {
 } Q;
 typedef struct { u8 pad0[8]; u8 *f8; u8 pad1[4]; Q *q; } O;
 typedef struct { s32 s4; V16 v8; V16 v18; V16 v28; M64 m38; } W;
-extern void func_ov000_01fff130(void *out, void *in, s32 s);
+extern void Curve_EvaluateVector(void *out, void *in, s32 s);
 extern void Vec3_AddTo(void *a, void *b);
 extern void func_ov000_01ffe9b4(void *a, void *b);
 extern s32 func_ov000_01ffed38(void *p, s32 n);
 extern s32 func_ov000_01fff668(void *p, s32 n);
 extern void func_ov000_01ffeb28(void *a, void *b, void *c);
-extern void func_ov000_01ffe028(void *a, void *b, s32 c);
-extern void func_ov000_01ffd224(void *a);
-extern void func_ov000_01ffd29c(void *a, void *b);
+extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
+extern void Mtx_SetCurrent(void *a);
+extern void Mtx_TransformPoint(void *a, void *b);
 extern void MTX_Concat44(void *a, void *b, void *c);
 extern void MTX_ScaleApply44(void *a, void *b, s32 c, s32 d, s32 e);
 extern void func_02031740(void *ret, void *o);
@@ -34,13 +34,13 @@ void func_02032ce4(O *o)
     Q *q = o->q;
     s32 r;
     s32 k;
-    func_ov000_01fff130(&w.v28, (u8 *)q + 0x94, S(0x28));
+    Curve_EvaluateVector(&w.v28, (u8 *)q + 0x94, S(0x28));
     F(V16, 0xf0) = w.v28;
     if (q->f49_c) Vec3_AddTo((u8 *)o + 0xf0, (u8 *)o + 0xc0);
-    func_ov000_01fff130(&w.v18, (u8 *)q + 0xc8, S(0x28));
+    Curve_EvaluateVector(&w.v18, (u8 *)q + 0xc8, S(0x28));
     F(V16, 0x100) = w.v18;
     if (o->q->f49_b) func_ov000_01ffe9b4((u8 *)o + 0x100, (u8 *)o + 0xe0);
-    func_ov000_01fff130(&w.v8, (u8 *)q + 0xfc, S(0x28));
+    Curve_EvaluateVector(&w.v8, (u8 *)q + 0xfc, S(0x28));
     F(V16, 0x1f8) = w.v8;
     S(0x24c) = func_ov000_01ffed38((u8 *)q + 0x140, S(0x28));
     r = func_ov000_01fff668((u8 *)q + 0x50, S(0x28));
@@ -51,13 +51,13 @@ void func_02032ce4(O *o)
     r = func_ov000_01ffed38((u8 *)q + 0x30, S(0x28));
     if (r != 100) F(u8, 0x20b) = F(u8, 0x20b) * r / 100;
     S(0x1d4) = S(0x208);
-    func_ov000_01ffe028((u8 *)o + 0xf0, (u8 *)o + 0x20c, q->f48);
+    Mtx_BuildFromRotation((u8 *)o + 0xf0, (u8 *)o + 0x20c, q->f48);
     Vec3_AddTo((u8 *)o + 0x1f8, (u8 *)o + 0x40);
     F(V16, 0x80) = F(V16, 0x70);
     F(V16, 0x70) = F(V16, 0x1f8);
     if (o->f8 != 0) {
-        func_ov000_01ffd224(o->f8);
-        func_ov000_01ffd29c((u8 *)o + 0x1f8, (u8 *)o + 0x1f8);
+        Mtx_SetCurrent(o->f8);
+        Mtx_TransformPoint((u8 *)o + 0x1f8, (u8 *)o + 0x1f8);
         if (q->f4a_m == 0) MTX_Concat44((u8 *)o + 0x20c, o->f8 + 0x40, (u8 *)o + 0x20c);
     }
     F(V16, 0x60) = F(V16, 0x50);

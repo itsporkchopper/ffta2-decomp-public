@@ -64,7 +64,7 @@ typedef struct {
 typedef struct {
     s16 a; s16 b; u32 c; u32 d; u32 e; u8 pad[0x140]; u8 f150; u8 p1; s16 f152; u8 p2[8]; u8 g : 1; u8 h : 1; u8 p3[3];
 } W;
-extern G data_021299e8;
+extern G gObjManager;
 extern const u8 data_0211c41c[], data_0211c428[];
 extern void *UiTexture_FindByName(const u8 *p);
 extern void *UiTexture_GetRect(void *t, s32 i);
@@ -166,7 +166,7 @@ cx:
     func_0204e430(o);
     {
         s32 c = func_0205575c(o, a);
-        o->f8 = data_021299e8.list->id;
+        o->f8 = gObjManager.list->id;
         o->fc = 2;
         func_02055088(o, a, b, c);
     }
@@ -343,7 +343,7 @@ cj:
         o->a[i] = 0;
         o->b[i] = 0;
     } LE(14, i, i++, i < 0x80)
-    DList_Append(o, data_021299e8.list);
+    DList_Append(o, gObjManager.list);
     o->b698 = 0;
     if (o->f67c == 2) {
         o->b699 = o->b16 - 0x17;
@@ -354,7 +354,7 @@ cj:
     } else {
         o->b699 = o->b16 - 0x11;
     }
-    data_021299e8.list->id++;
+    gObjManager.list->id++;
     func_02051794(o, b, a->f2c);
     if (o->f67c == 2 && a->f34 != 0) {
         W w;

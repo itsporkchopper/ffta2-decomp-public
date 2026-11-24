@@ -3,7 +3,7 @@ extern s32 func_020bb9e0(s32 a, s32 b, void *c, s32 d);
 extern u32 Unit_GetBattleSlotProperty(void *o, s32 k);
 extern void *func_0205c64c(void *arr, s32 n, s32 x, s32 y, void *o);
 extern s32 func_0205cc84(void *o, s32 x, s32 y);
-extern void *func_0205d774(u32 x, u32 y);
+extern void *Unit_FindAtTile(u32 x, u32 y);
 extern s32 abs(s32 x);
 extern const s8 data_02119ca8[];
 
@@ -37,7 +37,7 @@ bk:
     if (func_0205cc84(o, nx, ny) == 0) goto nk;
     if (func_0205c64c(tmp, cnt, (u8)nx, (u8)ny, o) != 0) goto nk;
     {
-        void *q = func_0205d774(px, py);
+        void *q = Unit_FindAtTile(px, py);
         if (q != 0 && q != o) goto nk;
     }
     d = abs(nx - px);

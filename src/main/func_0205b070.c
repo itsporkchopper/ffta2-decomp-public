@@ -19,18 +19,18 @@ typedef struct A {
     u32 f10;
 } A;
 
-extern T *func_02064358(void *, void *);
-extern u8 func_02064d9c(void *);
+extern T *UnitActor_EnqueueCommand(void *, void *);
+extern u8 UnitActor_GetDirection(void *);
 extern void *Mem_AllocHeap5(u32);
 extern void func_0205a7ac(void);
 
 void func_0205b070(void *a, void *b, u8 c, u8 d, s16 e, u32 f, u32 g)
 {
-    T *t = func_02064358(a, b);
+    T *t = UnitActor_EnqueueCommand(a, b);
     A *p;
     t->f10 = 6;
     t->f12 = 1;
-    t->f11 = func_02064d9c(b);
+    t->f11 = UnitActor_GetDirection(b);
     t->f14 = func_0205a7ac;
     p = t->f18 = Mem_AllocHeap5(0x14);
     p->f4 = b;
@@ -41,7 +41,7 @@ void func_0205b070(void *a, void *b, u8 c, u8 d, s16 e, u32 f, u32 g)
     p->fa = e;
     p->fc = f;
     p->f10 = g;
-    t = func_02064358(a, b);
+    t = UnitActor_EnqueueCommand(a, b);
     t->f10 = 7;
     t->f12 = 1;
 }

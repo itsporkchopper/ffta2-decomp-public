@@ -2,11 +2,11 @@
 
 #pragma opt_strength_reduction off
 extern void SystemData_LoadTable(s32 a, s32 b);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void func_0201e21c(s32 a);
 extern u8 *func_020cb688(s32 a);
 extern void func_020e8948(s32 i, u32 v);
-extern void func_020cae98(s32 a);
+extern void SystemData_FreeTable(s32 a);
 
 void func_020e887c(void)
 {
@@ -16,7 +16,7 @@ void func_020e887c(void)
     SystemData_LoadTable(0x1b, 0x1b - 0x1c);
     one = 1;
     for (;;) {
-        if (func_020cae38() != 0) break;
+        if (SystemData_PollLoads() != 0) break;
         func_0201e21c(one);
     }
     e = func_020cb688(0);
@@ -27,5 +27,5 @@ body:
     i++;
 cond:
     if (i < 0x15) goto body;
-    func_020cae98(0x1b);
+    SystemData_FreeTable(0x1b);
 }

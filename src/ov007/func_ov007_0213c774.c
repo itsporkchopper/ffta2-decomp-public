@@ -18,11 +18,11 @@ typedef struct {
 
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
-extern u32 func_020ca450(void);
-extern u32 func_020e0cc0(u32);
+extern u32 Touch_GetFlags(void);
+extern u32 UiTextPanel_GetTouchStateById(u32);
 extern u32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
-extern void func_020ca4bc(void);
+extern void Touch_SuppressRelease(void);
 extern void func_0210691c(u32);
 extern u32 func_ov007_0213c310(void *, u32);
 extern void func_ov007_0213c4f0(void *, u32);
@@ -43,7 +43,7 @@ void func_ov007_0213c774(O *o)
     u8 v[4];
     a = Pad_GetPressed();
     b = Pad_GetRepeat();
-    t = func_020ca450();
+    t = Touch_GetFlags();
     res = 0x13;
     changed = 0;
     if (!o->f80_0) {
@@ -54,7 +54,7 @@ void func_ov007_0213c774(O *o)
     }
     p = o->fec;
     if (p != 0 && (t & 2)) {
-        if (func_020e0cc0(p[0x1d5]) == 3) {
+        if (UiTextPanel_GetTouchStateById(p[0x1d5]) == 3) {
             a = 2;
         } else if (Touch_GetPos(&v[3], &v[2]) != 0) {
             if (HitRects_FindAt(p + 0x8c, v[3], v[2], 1) >= 0) {
@@ -72,7 +72,7 @@ void func_ov007_0213c774(O *o)
                 } else {
                     b = 0x10;
                 }
-                func_020ca4bc();
+                Touch_SuppressRelease();
             }
         }
     }

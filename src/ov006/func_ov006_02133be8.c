@@ -24,7 +24,7 @@ typedef struct G {
 
 extern G *data_ov006_02136200;
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_02101bc0(void *, s32, s32);
+extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 
 void func_ov006_02133be8(s32 a)
 {
@@ -61,10 +61,10 @@ void func_ov006_02133be8(s32 a)
     q->f20 = 5;
     data_ov006_02136200->a6.f24 = 1;
     data_ov006_02136200->a6.f20 = a;
-    func_02101bc0(&data_ov006_02136200->a1, 0x50, 2);
-    func_02101bc0(&data_ov006_02136200->a2, 0x4f, 2);
-    func_02101bc0(&data_ov006_02136200->a3, 0x54, 2);
-    func_02101bc0(&data_ov006_02136200->a4, 0x55, 2);
-    func_02101bc0(&data_ov006_02136200->a5, 0x56, 2);
-    func_02101bc0(&data_ov006_02136200->a6, 0x53, 2);
+    MenuGraphics_BeginResourceLoad(&data_ov006_02136200->a1, 0x50, 2);
+    MenuGraphics_BeginResourceLoad(&data_ov006_02136200->a2, 0x4f, 2);
+    MenuGraphics_BeginResourceLoad(&data_ov006_02136200->a3, 0x54, 2);
+    MenuGraphics_BeginResourceLoad(&data_ov006_02136200->a4, 0x55, 2);
+    MenuGraphics_BeginResourceLoad(&data_ov006_02136200->a5, 0x56, 2);
+    MenuGraphics_BeginResourceLoad(&data_ov006_02136200->a6, 0x53, 2);
 }

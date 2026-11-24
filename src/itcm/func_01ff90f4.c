@@ -20,8 +20,8 @@ typedef struct {
     s32 **loc;
 } Ctx;
 
-extern void func_01ff864c(Ins *, Ctx *);
-extern s32 func_01ff8e70(Ctx *, s32 *, Ins *);
+extern void ScriptVm_PopOperand(Ins *, Ctx *);
+extern s32 ScriptVm_DecodeOperand(Ctx *, s32 *, Ins *);
 extern s32 _fflt(s32);
 extern s32 _ffix(s32);
 
@@ -31,9 +31,9 @@ void func_01ff90f4(s32 unused, Ins *in, Ins *tmp, Ctx *c) {
     s32 *dst;
     s32 w;
     Ins *o;
-    func_01ff864c(tmp, c);
-    func_01ff864c(in, c);
-    m = func_01ff8e70(c, &v, tmp);
+    ScriptVm_PopOperand(tmp, c);
+    ScriptVm_PopOperand(in, c);
+    m = ScriptVm_DecodeOperand(c, &v, tmp);
     o = &c->stack[c->sp++];
     switch (in->kind) {
     case 2:

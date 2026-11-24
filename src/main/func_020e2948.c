@@ -27,7 +27,7 @@ typedef struct {
 extern void func_02084fe0(void *a, u32 b, void *c);
 extern void Msg_CopyRecord(u16 id, void *buf);
 extern s32 func_02054034(void *a, void *b);
-extern void func_0205370c(void);
+extern void Obj_RequestOpenById(void);
 
 void func_020e2948(O *o)
 {
@@ -38,7 +38,7 @@ void func_020e2948(O *o)
         Msg_CopyRecord(o->fb4, buf);
     }
     o->fdc = func_02054034(o->fc4, buf);
-    func_0205370c();
+    Obj_RequestOpenById();
     o->fa3 = 1;
     o->fa4 = 0;
     o->fa8_6 = 0;

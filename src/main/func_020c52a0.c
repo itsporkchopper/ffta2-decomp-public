@@ -8,7 +8,7 @@ extern s32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern u8 *Battle_GetContext(void);
 extern u8 *UnitActor_FindByUnit(u8 *p, u32 a);
 extern s32 func_0205d368(u8 *buf, u32 a, u32 b, u32 c);
-extern u32 func_0205ea6c(u32 a, u32 b);
+extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern s32 func_02045f50(u8 *buf, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h);
 extern s32 func_020c0300(u32 a, u32 b, u32 x, u32 y);
 extern s32 func_020c09ec(u8 *q, u32 x, u32 y, u32 n);
@@ -60,7 +60,7 @@ s32 func_020c52a0(S *s, u32 a, u32 c, s32 flag)
     if (o->f20 & 0x108) {
         return 0;
     }
-    id = func_0205ea6c(s->f0, 0);
+    id = Unit_GetNthWeapon(s->f0, 0);
     s->n = 0;
     if (flag >= 0) {
         lim = flag & 0xff;

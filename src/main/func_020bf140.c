@@ -59,11 +59,11 @@ typedef struct {
 extern u32 data_02131100;
 extern struct { u16 a; u16 b; u16 c; } data_02131130;
 extern u32 func_020566ec(u32 h);
-extern void func_02053924(u32 h);
+extern void Obj_ClearCurrentById(u32 h);
 extern void MsgGroup_Unload(s32 a);
 extern void func_020a2ae8(s32 a);
 extern void func_020e0834(void);
-extern void func_020e0b90(s32 a);
+extern void UiTextPanel_HideById(s32 a);
 extern void func_020e086c(u32 a);
 extern void func_020e10c8(void);
 extern void func_020e639c(void);
@@ -96,13 +96,13 @@ s32 func_020bf140(S *s)
             MsgGroup_Unload(0x1f);
             data_02131100 = 0;
         }
-        func_02053924(s->f84);
+        Obj_ClearCurrentById(s->f84);
         s->w.fA = 1;
         s->f5b8 = 0;
         s->f5b4 = (func_020566ec(s->f84) & 0x100) ? 0x10000002 : 0x10000001;
         func_020e639c();
-        func_020e0b90(0x10);
-        func_020e0b90(0x20);
+        UiTextPanel_HideById(0x10);
+        UiTextPanel_HideById(0x20);
         func_020e086c(data_02131100);
         func_020e10c8();
         return 1;
@@ -138,6 +138,6 @@ s32 func_020bf140(S *s)
     s->w.fC = 1;
     r->a400 = s->f80;
     r->a404 = s->f5ac;
-    func_02053924(s->f84);
+    Obj_ClearCurrentById(s->f84);
     return 1;
 }

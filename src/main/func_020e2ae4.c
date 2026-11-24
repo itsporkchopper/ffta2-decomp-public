@@ -64,7 +64,7 @@ extern void func_020e2a80(O *o);
 extern void func_020e2a14(O *o);
 extern void func_020e1cc0(s32 h);
 extern void Obj_RequestCloseById(s32 h);
-extern void func_0205361c(s32 *h);
+extern void Obj_DestroyById(s32 *h);
 extern s32 func_020e5490(O *o);
 extern u32 Pad_GetPressed(void);
 extern void func_020e552c(O *o);
@@ -166,7 +166,7 @@ s32 func_020e2ae4(O *o, M *m)
     case 2:
         if (o->fdc != -1) {
             Obj_RequestCloseById(o->fdc);
-            func_0205361c(&o->fdc);
+            Obj_DestroyById(&o->fdc);
             o->fdc = -1;
         }
         break;

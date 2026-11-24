@@ -24,12 +24,12 @@ extern void func_020248f8(u32 a, u32 b);
 extern void func_02094bec(u8 *h, u32 a, u32 b);
 extern void LineStepper_Init(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void LineStepper_Step(void *p);
-extern s32 func_0201ecf0(void *p);
+extern s32 LineStepper_IsDone(void *p);
 extern void func_02094ddc(u8 *h, u32 a, u32 b);
 extern void func_0206e078(u8 *h, s16 *a, s16 *b, s16 *c);
 extern void func_0206e0bc(u8 *h, s32 a, s32 b, s32 c);
 extern u32 func_0209179c(u32 a);
-extern void func_02042460(u32 a, u32 b);
+extern void SndPlayer_Start(u32 a, u32 b);
 extern u32 func_02094494(u8 *h, u32 a);
 extern void *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
@@ -124,7 +124,7 @@ void func_0209b344(S *s)
         func_02094bec(h, 1, 0);
         if (o->f4d != 0) {
             u32 v = func_0209179c(1);
-            if (v != 0) func_02042460(v, o->f4d & 0x7f);
+            if (v != 0) SndPlayer_Start(v, o->f4d & 0x7f);
         }
         o->fd = 9;
         break;
@@ -142,8 +142,8 @@ void func_0209b344(S *s)
         case 1: L.x = *(s16 *)((u8 *)o + 0x10); break;
         }
         func_0206e0bc(h, L.x, L.y, L.z);
-        if (func_0201ecf0((u8 *)o + 0x26) == 0) return;
-        if (func_0201ecf0((u8 *)o + 0x10) != 0) o->fd = 10;
+        if (LineStepper_IsDone((u8 *)o + 0x26) == 0) return;
+        if (LineStepper_IsDone((u8 *)o + 0x10) != 0) o->fd = 10;
         break;
     case 10:
         o->f3c = func_02094494(o->f8, 1);

@@ -20,8 +20,8 @@ typedef struct S { u8 pad0[0x24]; s32 f24; u8 pad1[0x50 - 0x28]; V4 v50; u8 p60[
 
 extern void func_ov000_01ffe980(V4 *a, u8 *b);
 extern s32 func_ov000_01ffe35c(s32 a);
-extern s32 func_ov000_01ffeff4(u8 *a, s32 b);
-extern void func_ov000_01fff130(V4 *o, u8 *a, s32 b);
+extern s32 Curve_EvaluateChannel(u8 *a, s32 b);
+extern void Curve_EvaluateVector(V4 *o, u8 *a, s32 b);
 extern void func_ov000_01ffe41c(V4 *a, s32 b);
 extern void Vec3_AddTo(V4 *a, V4 *b);
 extern s32 func_ov000_01fff668(u8 *a, s32 b);
@@ -70,27 +70,27 @@ void func_0202ed64(O *o, s32 t, S *s)
         if (o->n100 == 0) o->n100 = n;
     }
     q = t >> 12;
-    o->fe0 = func_ov000_01ffeff4(r6->p30, q);
-    o->fe4 = func_ov000_01ffeff4(r6->p40, q);
-    o->fe8 = func_ov000_01ffeff4(r6->p50, q);
-    func_ov000_01fff130(&a44, r6->pd8, q);
+    o->fe0 = Curve_EvaluateChannel(r6->p30, q);
+    o->fe4 = Curve_EvaluateChannel(r6->p40, q);
+    o->fe8 = Curve_EvaluateChannel(r6->p50, q);
+    Curve_EvaluateVector(&a44, r6->pd8, q);
     o->v8c = a44;
-    func_ov000_01fff130(&a34, r6->p10c, q);
+    Curve_EvaluateVector(&a34, r6->p10c, q);
     o->v9c = a34;
-    func_ov000_01fff130(&a24, r6->p140, q);
+    Curve_EvaluateVector(&a24, r6->p140, q);
     o->vac = a24;
     if (r6->f276) {
-        func_ov000_01fff130(&a54, r6->p174, q);
+        Curve_EvaluateVector(&a54, r6->p174, q);
         func_ov000_01ffe41c(&a54, o->cnt - 1);
         Vec3_AddTo(&o->vac, &a54);
         o->vbc.a = 0;
         o->vbc.b = 0;
         o->vbc.c = 0;
     } else {
-        func_ov000_01fff130(&a14, r6->p174, q);
+        Curve_EvaluateVector(&a14, r6->p174, q);
         o->vbc = a14;
     }
-    func_ov000_01fff130(&a04, r6->p1a8, q);
+    Curve_EvaluateVector(&a04, r6->p1a8, q);
     o->vcc = a04;
     rr = func_ov000_01fff668(r6->p1dc, q);
     a0 = rr;

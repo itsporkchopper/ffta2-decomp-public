@@ -83,22 +83,22 @@ extern s32 func_0204aa60(s32);
 extern F *func_020a0c74(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02055ab0(void *, void *);
-extern void func_0205370c(s32 id);
-extern void func_020538e0(s32);
+extern void Obj_RequestOpenById(s32 id);
+extern void Obj_SetCurrentById(s32);
 extern void Msg_CopyRecord(u32, void *);
 extern s32 func_02054da8(void *, void *);
-extern void func_020e0ac0(s32, s32, s32, s32);
+extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern s32 Obj_GetStateById(s32);
-extern u32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern u32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void func_020a2ae8(s32);
 extern void Obj_RequestCloseById(s32);
 extern s32 func_02053a58(s32);
 extern void func_02056700(s32, s32, s32, s32);
 extern void func_0205384c(s32);
 extern void func_02053788(s32, void *);
-extern void func_020e0b90(s32);
-extern void func_0205361c(s32 *);
+extern void UiTextPanel_HideById(s32);
+extern void Obj_DestroyById(s32 *);
 
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
@@ -195,8 +195,8 @@ body2:
 cond2:
     if (i < w.s1.n) goto body2;
     w.h1 = func_02055ab0(&w.s2, &w.s1);
-    func_0205370c(w.h1);
-    func_020538e0(w.h1);
+    Obj_RequestOpenById(w.h1);
+    Obj_SetCurrentById(w.h1);
     Msg_CopyRecord(w.ids[w.fl[0]], w.buf);
     MI_CpuFill8(&w.st, 0, 0x24);
     w.st.f1c = 1;
@@ -213,15 +213,15 @@ cond2:
     w.st.f10 = 2;
     w.st.f15 = 0x28;
     w.h2 = func_02054da8(&w.st, w.buf);
-    func_0205370c(w.h2);
+    Obj_RequestOpenById(w.h2);
     last = 0xfe;
-    func_020e0ac0(0, 1, 0x23df, 0);
+    UiTextPanel_Show(0, 1, 0x23df, 0);
     pf = w.fl;
     for (;;) {
         st = Obj_GetStateById(w.h1);
-        k = func_020ca450();
+        k = Touch_GetFlags();
         if (st == 3 && (k & 2) != 0) {
-            if (func_020e0cc0(1) == 3) {
+            if (UiTextPanel_GetTouchStateById(1) == 3) {
                 func_020a2ae8(4);
                 st = 9;
             }
@@ -247,21 +247,21 @@ cond2:
 skip:
         (*(void (**)(s32))(o + 0xc))(1);
     }
-    func_020e0b90(1);
+    UiTextPanel_HideById(1);
     func_020a0c74()->b0 = w.fl[0];
     func_020a0c74()->b1 = w.fl[1];
     func_020a0c74()->b2 = w.fl[2];
     func_020a0c74()->b4 = w.fl[3];
     for (;;) {
         if (Obj_GetStateById(w.h1) == 5) {
-            func_0205361c(&w.h1);
+            Obj_DestroyById(&w.h1);
             break;
         }
         (*(void (**)(s32))(o + 0xc))(1);
     }
     for (;;) {
         if (Obj_GetStateById(w.h2) == 5) {
-            func_0205361c(&w.h2);
+            Obj_DestroyById(&w.h2);
             break;
         }
         (*(void (**)(s32))(o + 0xc))(1);

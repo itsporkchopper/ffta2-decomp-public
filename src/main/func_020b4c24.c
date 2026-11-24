@@ -9,13 +9,13 @@ typedef struct W {
     u32 rest : 19;
 } W;
 
-extern void func_020ca704(void *p);
+extern void HitRects_Init(void *p);
 extern void func_020b4ad4(W *w, void *p, s32 a, s32 b);
 extern void func_020b49e8(W *w, void *p);
 
 void func_020b4c24(W *w, void *p, s32 a, u32 b)
 {
-    func_020ca704(p);
+    HitRects_Init(p);
     w->f8c = p;
     w->flag = b;
     if (b != 0) {

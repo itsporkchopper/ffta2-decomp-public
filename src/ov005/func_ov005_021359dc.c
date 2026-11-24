@@ -10,7 +10,7 @@ extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern void func_020e0f6c(void);
 extern void func_0201ddf8(void *, s32);
-extern void func_02102a44(s32, s32);
+extern void SubOam_ClearRange(s32, s32);
 extern void func_02102d24(void);
 extern void func_ov005_02134778(s32);
 extern void func_02102954(void *, s32);
@@ -65,7 +65,7 @@ void func_ov005_021359dc(C *c, s32 a, s32 b)
             goto w4;
         }
     func_0201ddf8(c, 0);
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     func_02102d24();
     if (a == 1) func_ov005_02134778(1);
     func_02102954(gAuctionSub + 0x160, 1);

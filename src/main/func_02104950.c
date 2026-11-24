@@ -14,7 +14,7 @@ extern s32 data_02132240;
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020978fc(void);
-extern void func_02101bc0(void *, s32, s32);
+extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern s32 func_021022bc(void *);
 extern void func_0210414c(void);
 extern void func_021023e4(void *, s32);
@@ -42,14 +42,14 @@ void func_02104950(W *w)
     data_021322cc[3].f1c = -1;
     data_021322cc[3].f20 = 5;
     if (func_020978fc() == 0) {
-        func_02101bc0(data_021322cc, 0x15, 2);
+        MenuGraphics_BeginResourceLoad(data_021322cc, 0x15, 2);
         ((volatile R *)0x4001000)->f = 1;
     } else {
-        func_02101bc0(data_021322cc, 0x16, 2);
+        MenuGraphics_BeginResourceLoad(data_021322cc, 0x16, 2);
         ((volatile R *)0x4001000)->f = 0x1f;
     }
-    func_02101bc0(data_0213231c, 0x21, 2);
-    func_02101bc0(data_02132344, 0x22, 2);
+    MenuGraphics_BeginResourceLoad(data_0213231c, 0x21, 2);
+    MenuGraphics_BeginResourceLoad(data_02132344, 0x22, 2);
 w1:
     if (func_021022bc(data_021322cc) == 0 || func_021022bc(data_0213231c) == 0 || func_021022bc(data_02132344) == 0) {
         w->cb(1);

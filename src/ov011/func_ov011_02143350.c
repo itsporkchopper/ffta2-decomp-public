@@ -27,7 +27,7 @@ extern s32 Map_IsLoaded(void);
 extern void func_02090234(s32, s32, s32);
 extern void func_0208fb68(s32, s32);
 extern void func_020a07cc(void);
-extern s32 func_021143f0(s32, s32);
+extern s32 ResourceHeap_Alloc(s32, s32);
 extern void func_020a2a08(s32);
 extern void func_020a512c(s32);
 extern void func_020a4f64(s32, s32);
@@ -50,17 +50,17 @@ extern s32 func_ov011_02143b74(void);
 extern s32 func_0208abf0(void);
 extern void *func_02098ea4(s32);
 extern s32 func_02042268(void *);
-extern void func_02042460(void *, s32);
+extern void SndPlayer_Start(void *, s32);
 extern void func_ov011_02143318(void);
 extern s32 func_0208abb8(void);
 extern void func_ov011_021432ac(void);
 extern void func_020a5000(s32);
-extern void func_021144c8(s32, s32);
+extern void ResourceHeap_Free(s32, s32);
 extern void func_0208f234(void);
 extern s32 func_0208f268(void);
-extern void func_02042534(void *, s32, s32);
+extern void SndPlayer_FadeVolume(void *, s32, s32);
 extern void func_020423a0(void *);
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_ov011_02143b4c(void);
 extern void func_020891c4(void);
 extern void func_020a065c(void);
@@ -102,7 +102,7 @@ s32 func_ov011_02143350(void) {
         data_ov011_02143ca8.h0 = 9;
         break;
     case 9:
-        g->w1c = func_021143f0(0, 0x18000);
+        g->w1c = ResourceHeap_Alloc(0, 0x18000);
         func_020a2a08(8);
         func_020a512c(7);
         func_020a4f64(0, g->w1c);
@@ -157,7 +157,7 @@ s32 func_ov011_02143350(void) {
         break;
     case 2:
         if (func_02042268(g->p20) == 0) break;
-        func_02042460(g->p20, 0);
+        SndPlayer_Start(g->p20, 0);
         data_ov011_02143ca8.h0 = 0x11;
         break;
     case 17:
@@ -175,7 +175,7 @@ s32 func_ov011_02143350(void) {
         func_020a5000(1);
         func_020a5000(2);
         if (g->w1c != 0) {
-            func_021144c8(0, g->w1c);
+            ResourceHeap_Free(0, g->w1c);
             g->w1c = 0;
         }
         func_020a0798(0);
@@ -190,7 +190,7 @@ s32 func_ov011_02143350(void) {
     case 7:
         if (func_0208f268() == 0) break;
         if (g->p20 != 0) {
-            func_02042534(g->p20, 0x10, 0);
+            SndPlayer_FadeVolume(g->p20, 0x10, 0);
             data_ov011_02143ca8.h0 = 3;
         } else {
             data_ov011_02143ca8.h0 = 8;
@@ -204,7 +204,7 @@ s32 func_ov011_02143350(void) {
         if (g->p20 == 0) data_ov011_02143ca8.h0 = 8;
         break;
     case 8:
-        if (func_02020014() == 0) break;
+        if (FileEntry_AreAllDone() == 0) break;
         func_ov011_02143b4c();
         func_020891c4();
         func_020a065c();

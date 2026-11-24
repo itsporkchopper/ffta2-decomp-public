@@ -4,24 +4,24 @@ extern void *data_0213050c;
 extern void func_020a9190(void);
 extern void func_020a6b64(s32);
 extern void func_020a6bd4(void);
-extern void func_02102a44(s32, s32);
+extern void SubOam_ClearRange(s32, s32);
 extern void func_02102d24(void);
 extern void func_020a968c(void);
 extern void func_020a6f78(void);
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern void func_021144c8(s32, void *);
+extern void ResourceHeap_Free(s32, void *);
 void func_020ab944(void) {
     data_02130174.f14 = 10;
     func_020a9190();
     func_020a6b64(0);
     func_020a6bd4();
-    func_02102a44(0, -1);
+    SubOam_ClearRange(0, -1);
     func_02102d24();
     func_020a968c();
     func_020a6f78();
     data_02130174.f50 = Mem_AllocSigned(5, 0x579c);
     MI_CpuCopy8(data_0213050c, data_02130174.f50, 0x579c);
-    func_021144c8(4, data_0213050c);
+    ResourceHeap_Free(4, data_0213050c);
     data_0213050c = 0;
 }

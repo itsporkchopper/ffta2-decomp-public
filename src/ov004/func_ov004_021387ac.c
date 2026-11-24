@@ -13,13 +13,13 @@ typedef struct { u8 pad[0xa1]; u8 lo : 4; u8 f4 : 1; } Q;
 
 extern const u16 data_ov004_0213dd88[2];
 extern int Pad_GetPressed(void);
-extern int func_020ca450(void);
+extern int Touch_GetFlags(void);
 extern int Touch_GetPos(u8 *, u8 *);
 extern Q *func_020e89a0(void);
 extern void Msg_CopyRecord(u16, void *);
 extern void MI_CpuFill8(void *, int, int);
 extern int func_02054da8(C *, void *);
-extern void func_0205370c(int);
+extern void Obj_RequestOpenById(int);
 extern int func_02053d0c(int);
 extern int func_02053a58(int);
 extern void func_02053e70(int, int, int);
@@ -27,7 +27,7 @@ extern int Obj_GetStateById(int);
 extern void Obj_RequestCloseById(int);
 extern void func_0205384c(int);
 extern void func_02053788(int, void *);
-extern void func_0205361c(int *);
+extern void Obj_DestroyById(int *);
 
 int func_ov004_021387ac(O *o, u32 id, int val)
 {
@@ -49,7 +49,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     do {
     for (;;) {
         r4 = Pad_GetPressed();
-        if (func_020ca450() & 2) {
+        if (Touch_GetFlags() & 2) {
             if (Touch_GetPos(&pa, &pb) != 0) r4 = 1;
         }
         if (r4 & 1) break;
@@ -72,7 +72,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     c.w0 = 1;
     c.w2 = 1;
     h1 = func_02054da8(&c, buf);
-    func_0205370c(h1);
+    Obj_RequestOpenById(h1);
     r8 = func_02053d0c(h1);
     r9 = func_02053a58(h1);
     if (!q->f4) {
@@ -96,7 +96,7 @@ int func_ov004_021387ac(O *o, u32 id, int val)
     c.b6 = 0xfc;
     c.b7 = 0x38;
     h2 = func_02054da8(&c, buf);
-    func_0205370c(h2);
+    Obj_RequestOpenById(h2);
     result = 1;
     for (;;) {
         if (Obj_GetStateById(h1) == 3 && Obj_GetStateById(h2) == 3) break;
@@ -126,8 +126,8 @@ int func_ov004_021387ac(O *o, u32 id, int val)
         if (Obj_GetStateById(h1) == 5 && Obj_GetStateById(h2) == 5) break;
         o->fn(1);
     }
-    func_0205361c(&h1);
-    func_0205361c(&h2);
+    Obj_DestroyById(&h1);
+    Obj_DestroyById(&h2);
     } while (retry != 0);
     return result;
 }

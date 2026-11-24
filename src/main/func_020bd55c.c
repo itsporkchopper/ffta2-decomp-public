@@ -3,7 +3,7 @@ extern s32 data_02131100;
 extern struct { u16 h; u16 p; } data_02131130[];
 extern struct { u8 b; u8 p[3]; } data_02131132[];
 extern u32 Msg_GetString(u32 a, s32 b, s32 c);
-extern void func_0206e018(u32 a, u8 *b, u8 *c);
+extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern s32 func_020bcd18(u32 a, u32 b);
 extern s32 func_020bcd68(s32 a);
 extern s32 func_020986d0(u32 a);
@@ -12,7 +12,7 @@ extern s32 Unit_TestFlagSafe(u32 a, s32 b);
 extern s32 SaveData_GetFlag(s32 a);
 extern s32 BitArray_Test(u8 *p, s32 i);
 extern void BitArray_Set(u8 *p, s32 i, s32 v);
-extern void func_020bd444(void *self, s32 i);
+extern void BattleMenu_DisableEntry(void *self, s32 i);
 typedef struct {
     u8 pad0[0x7c];
     u32 f7c;
@@ -53,7 +53,7 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
     if (self->f80 != 0) {
         s32 r;
         s32 v;
-        func_0206e018(self->f7c, &pr1, &pr0);
+        Unit_GetTilePosition(self->f7c, &pr1, &pr0);
         r4 = (func_020bcd18(pr1, pr0) >> 3) & 0xf;
         if (func_020986d0(self->f7c) != 0) {
             r4 = 0xd;
@@ -77,7 +77,7 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
             }
         }
         if (r6 != 0) {
-            if (Unit_TestFlagSafe(self->f7c, 0xb) != 0 || Unit_TestFlagSafe(self->f7c, 0x20) != 0 || Unit_TestFlagSafe(self->f7c, 0xe) != 0) func_020bd444(self, 0);
+            if (Unit_TestFlagSafe(self->f7c, 0xb) != 0 || Unit_TestFlagSafe(self->f7c, 0x20) != 0 || Unit_TestFlagSafe(self->f7c, 0xe) != 0) BattleMenu_DisableEntry(self, 0);
             if ((self->f5ac & 1) == 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, 0, 1);
             n++;
         }
@@ -86,12 +86,12 @@ s32 func_020bd55c(S *self, A *a, u8 *b)
     *(u16 *)(b + n * 2 + 0x408) = 2;
     if ((self->f5ac & 2) == 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n, 1);
     h = self->f7c;
-    if (either(h, 0x1f, 0x46) != 0) func_020bd444(self, n);
+    if (either(h, 0x1f, 0x46) != 0) BattleMenu_DisableEntry(self, n);
     *(u32 *)(b + (n + 1) * 4 + 4) = Msg_GetString(0x2336, 0, 0);
     *(u16 *)(b + (n + 1) * 2 + 0x408) = 3;
     if ((self->f5ac & 1) == 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 1, 1);
     if (SaveData_GetFlag(0x32) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 1, 1);
-    if (Unit_TestFlagSafe(self->f7c, 0xb) != 0 || Unit_TestFlagSafe(self->f7c, 0x20) != 0) func_020bd444(self, n + 1);
+    if (Unit_TestFlagSafe(self->f7c, 0xb) != 0 || Unit_TestFlagSafe(self->f7c, 0x20) != 0) BattleMenu_DisableEntry(self, n + 1);
     *(u32 *)(b + (n + 2) * 4 + 4) = Msg_GetString(0x2337, 0, 0);
     *(u16 *)(b + (n + 2) * 2 + 0x408) = 4;
     if (SaveData_GetFlag(0x33) != 0) BitArray_Set((u8 *)self + 0x3c4 + 0x400, n + 2, 1);

@@ -34,7 +34,7 @@ extern s32 SaveWrite_ShowMessageWindow(void *self, s32 a, s32 b);
 extern void func_0210d6f4(void *p, void *q);
 extern s32 func_0210d770(void *self, s32 a, void *b, s32 c);
 extern s32 func_0210d828(void *self, Q *q, s32 a, s32 b);
-extern void func_0201e80c(void *self, s32 *h, s32 v);
+extern void Obj_CloseAndDestroy(void *self, s32 *h, s32 v);
 extern void func_0210ceb4(s32 a);
 
 #pragma opt_propagation off
@@ -80,14 +80,14 @@ s32 SaveWrite_WriteSlot(void *self, u8 *p, s32 arg)
     *(D *)((u8 *)q + r11 + 0x34) = q->e[r5].d;
     func_0210d6f4(p + 0x1b8, r7);
     if (func_0210d770(self, n, p + 0x1b8, arg) == 1) {
-        func_0201e80c(self, &h, 0);
+        Obj_CloseAndDestroy(self, &h, 0);
         return 1;
     }
     if (func_0210d828(self, q, (idx + 1) & 1, arg) == 1) {
-        func_0201e80c(self, &h, 0);
+        Obj_CloseAndDestroy(self, &h, 0);
         return 1;
     }
-    func_0201e80c(self, &h, 0);
+    Obj_CloseAndDestroy(self, &h, 0);
     func_0210ceb4(0);
     return 0;
 }

@@ -8,11 +8,11 @@ typedef struct {
     u8 padb4[0x10];
 } S;
 
-extern S data_0212903c[];
+extern S gSndPlayers[];
 
 S *func_02042058(s32 i)
 {
-    S *s = &data_0212903c[i];
+    S *s = &gSndPlayers[i];
     s->aa8 = 0x7f000;
     s->ab0 = 0;
     s->aac = 0;

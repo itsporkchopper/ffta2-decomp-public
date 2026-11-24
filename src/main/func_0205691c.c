@@ -14,7 +14,7 @@ extern u32 Text_GetControlCode(u32 c);
 extern s32 func_02085318(u8 *p, s32 v);
 extern void func_020845a0(s32 v);
 extern u32 func_020a2148(s32 a, s32 b);
-extern void func_020835f8(s32 a, s32 b, void *c, s32 d);
+extern void TransferQueue_PushAndFree(s32 a, s32 b, void *c, s32 d);
 extern void TransferQueue_Push(s32 a, s32 b, void *c, s32 d);
 typedef struct { u8 n; u8 pad[3]; u32 a[1]; } G;
 typedef struct { u8 tmp[9]; u8 dst[0x80]; u8 src[0x80]; } B;
@@ -204,7 +204,7 @@ b10:
         r5++;
 c10:
         if (r5 < o[0x370]) goto b10;
-        func_020835f8(sp18, *(s32 *)(o + r4 * 4 + 0x374), h, o[0x370] << 1);
+        TransferQueue_PushAndFree(sp18, *(s32 *)(o + r4 * 4 + 0x374), h, o[0x370] << 1);
         r4++;
     }
 c9:
@@ -229,7 +229,7 @@ c11:
         *(u8 **)(o + 0x380) = (u8 *)((u32)p5 + (((o[0x371] - 1u) * o[0x370]) << 5));
         return;
     }
-    func_020835f8(sp14, *(u16 *)(o + 0x37c) << 5, buf, o[0x370] << 5);
+    TransferQueue_PushAndFree(sp14, *(u16 *)(o + 0x37c) << 5, buf, o[0x370] << 5);
     r4 = 1;
     goto c12;
 b12:

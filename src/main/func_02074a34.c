@@ -5,18 +5,18 @@
 extern u8 *AbilityData_GetRecord(u32 a);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
-extern u8 func_0206deac(u32 a);
+extern u8 Unit_GetDirection(u32 a);
 extern void func_02059280(u8 *a);
 extern u8 func_020a0788(void);
 extern void func_02047dd8(void *a, u32 b);
 extern u32 func_0206558c(u32 a);
 extern void func_020727a0(u32 a, u32 b, u32 c);
-extern u32 func_0205ea6c(u32 a, u32 b);
+extern u32 Unit_GetNthWeapon(u32 a, u32 b);
 extern u32 func_02072480(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, s32 g, s32 h, u32 i);
 extern u32 func_020c37a8(u32 a);
 extern void func_02049518(u32 a, u32 b, u32 c, u32 d, u32 e);
-extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
-extern u32 func_020475bc(s32 a, s32 b);
+extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
+extern u32 Dir_FromDelta(s32 a, s32 b);
 extern u32 Pad_GetPressed(void);
 extern u32 func_02064c54(u32 a, u8 *b, u8 *c, u8 *d);
 extern u32 *func_020a0c74(void);
@@ -75,7 +75,7 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     }
     MI_CpuFill8(&xx, 0, 0x10);
     p = (P *)UnitActor_FindByUnit(b + 0x1b8 + 0x9c00, c);
-    dir0 = func_0206deac(c);
+    dir0 = Unit_GetDirection(c);
     func_02059280((u8 *)p);
     tk = func_020a0788();
     func_02047dd8(&xx, *(u32 *)(b + 0xc000 + 0x90c));
@@ -92,19 +92,19 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     b39 = dir0;
     b38 = dir0;
     func_020727a0(t, (u16)*d, 0);
-    r2 = f8 ? 0 : func_0205ea6c(c, 0);
+    r2 = f8 ? 0 : Unit_GetNthWeapon(c, 0);
     if (func_02072480((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[dir0].x + PX), (s8)(tab.e[dir0].y + PY), 1) == 0) return 0;
     if (func_020c37a8(t) != 0) {
         func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
     } else {
-        func_020e0ac0(0, 3, 0x23de, 0);
+        UiTextPanel_Show(0, 3, 0x23de, 0);
         (*(Vt **)(b + 0xc000 + 0x90c))->f(1);
     }
     x2 = x;
     for (;;) {
         if (func_020c37a8(t) != 0) {
             r6 = 0;
-            rr = func_020475bc((s8)((*(Q **)(b + 0xc000 + 0x92c))->b18 - PX), (s8)((*(Q **)(b + 0xc000 + 0x92c))->b19 - PY));
+            rr = Dir_FromDelta((s8)((*(Q **)(b + 0xc000 + 0x92c))->b18 - PX), (s8)((*(Q **)(b + 0xc000 + 0x92c))->b19 - PY));
             if (rr != b39) b39 = rr;
             else r6 = 1;
         } else {
@@ -132,7 +132,7 @@ norm:
             xx.dir = b39;
             func_020a2ae8(6);
             func_0206e8f8(c, xx.dir, 0);
-            r2 = f8 ? 0 : func_0205ea6c(c, 0);
+            r2 = f8 ? 0 : Unit_GetNthWeapon(c, 0);
             func_02072480((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[xx.dir].x + PX), (s8)(tab.e[xx.dir].y + PY), 1);
             if (func_020c37a8(t) != 0) func_02049518(*(u32 *)(b + 0xc000 + 0x90c), 8, 1, 0xa9, 0);
         } else if (r6 & 2) {
@@ -142,7 +142,7 @@ norm:
             r6 = 0;
             goto out;
         } else if (r6 & 1) {
-            r2 = f8 ? 0 : func_0205ea6c(c, 0);
+            r2 = f8 ? 0 : Unit_GetNthWeapon(c, 0);
             r6 = func_02071d24((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (u8)(s8)(tab.e[xx.dir].x + PX), (u8)(s8)(tab.e[xx.dir].y + PY), 1, 0, f8, &v3c);
             if (func_020c37a8(t) != 0) r6 = 1;
             if (r6 == 0) {
@@ -154,9 +154,9 @@ norm:
                 r6 = func_02074614(a, b, c, (u8 *)p, d, x2, (u8)(s8)(tab.e[xx.dir].x + PX), (u8)(s8)(tab.e[xx.dir].y + PY), 1, f8, v3c, 0, t);
                 if (r6 != 0) goto out;
                 if (func_0206558c(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;
-                r2 = f8 ? 0 : func_0205ea6c(c, 0);
+                r2 = f8 ? 0 : Unit_GetNthWeapon(c, 0);
                 func_02072480((u32)b, c, r2, (u16)*d, (u8)PX, (u8)PY, (s8)(tab.e[xx.dir].x + PX), (s8)(tab.e[xx.dir].y + PY), 1);
-                if (func_020c37a8(t) == 0) func_020e0ac0(0, 3, 0x23de, 0);
+                if (func_020c37a8(t) == 0) UiTextPanel_Show(0, 3, 0x23de, 0);
             }
         }
         (*(Vt **)(b + 0xc000 + 0x90c))->f(1);

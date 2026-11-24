@@ -32,7 +32,7 @@ extern Flg *UiElement_FindById(s32, s32);
 extern void func_020b02dc(Flg *, u32, s32);
 extern void func_020b0460(Flg *, s32);
 extern s32 func_020a4e88(s32);
-extern void func_020afb64(Flg *, u8);
+extern void UiElement_SetVisibleWithChildren(Flg *, u8);
 extern void func_020afcdc(Flg *, u32);
 
 s32 func_ov011_0213c674(Self *self, s32 p, s32 a, s32 idx) {
@@ -53,7 +53,7 @@ s32 func_ov011_0213c674(Self *self, s32 p, s32 a, s32 idx) {
         f->f27 = !e->f9;
     }
     f = UiElement_FindById(p, 7);
-    func_020afb64(f, r6);
+    UiElement_SetVisibleWithChildren(f, r6);
     if (r6) {
         func_020afcdc(f, e->lo);
     }

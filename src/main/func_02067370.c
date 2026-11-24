@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
 extern G *Battle_GetContext(void);
 extern u32 UnitActor_FindByUnit(u8 *g, u32 a);
 extern void func_0205d83c(u32 t, u8 *a, u8 *b);
-extern s32 func_020475bc(s32 a, s32 b);
+extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void func_0206e8f8(u32 a, s32 b, s32 c);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *g, u32 a);
 extern void func_0206eb8c(u32 a);
@@ -32,7 +32,7 @@ u32 func_02067370(u8 *o, C *c, u32 r6, u32 r4)
     func_0205d83c(t, &d7, &d6);
     t = UnitActor_FindByUnit(o + 0x9db8, r4);
     func_0205d83c(t, &d5, &d4);
-    t = func_020475bc((s8)(d7 - d5), (s8)(d6 - d4));
+    t = Dir_FromDelta((s8)(d7 - d5), (s8)(d6 - d4));
     func_0206e8f8(r4, t, 4);
     goto c1;
 b1:
@@ -40,7 +40,7 @@ b1:
 c1:
     if (UnitActor_IsQueueEmptyByUnit((u8 *)Battle_GetContext() + 0x9db8, r4) == 0) goto b1;
     func_0206eb8c(r4);
-    t = func_020475bc((s8)(d5 - d7), (s8)(d4 - d6));
+    t = Dir_FromDelta((s8)(d5 - d7), (s8)(d4 - d6));
     r5 = func_02098554(r4, d7, d6, t);
     func_02059a0c((u8 *)Battle_GetContext() + 0x9db8, r5);
     func_0206e718(r5, 0);

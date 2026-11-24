@@ -11,7 +11,7 @@ extern s32 func_020c0b90(u32 *s, u32 a, u8 *p, u32 n);
 extern s32 func_02062228(u32 a, u32 b);
 extern s32 func_02063414(u32 a, u32 b);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
-extern s32 func_020475bc(s32 a, s32 b);
+extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void Dir_GetDelta(s32 t, s8 *x, s8 *y);
 extern s32 abs(s32 v);
 #pragma opt_strength_reduction off
@@ -62,7 +62,7 @@ body:
                 s32 tt;
                 dx = a[i * 2] - e;
                 dy = a[i * 2 + 1] - f;
-                tt = func_020475bc(dx, dy);
+                tt = Dir_FromDelta(dx, dy);
                 if (tt == m) {
                     k = 3;
                 } else {

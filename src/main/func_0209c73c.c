@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xd]; u8 st; u8 pad2[2]; s32 f10; } O;
 typedef struct { u8 pad[8]; O *o; } R;
 extern struct { u32 f0; R *f4; u32 f8, fc, f10, f14; } data_0212eff8;
 extern s32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern void func_0201b2b4(s32 a);
 extern void func_02003608(s32 a, s32 b);
 extern void func_020894f8(s32 a);
@@ -22,7 +22,7 @@ void func_0209c73c(R *r)
     switch (o->st) {
     case 0:
         v = Pad_GetPressed();
-        if (func_020ca450() & 2) v = 1;
+        if (Touch_GetFlags() & 2) v = 1;
         if (v & 3) o->st = 1;
         return;
     case 1:

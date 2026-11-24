@@ -6,7 +6,7 @@ extern T *func_020bcb88(void);
 extern u8 SaveData_GetByteVariable(u32 a);
 extern B *func_020bca7c(void);
 extern void func_020bcf10(void);
-extern W *func_02083348(void);
+extern W *SaveData_GetMetadata(void);
 extern void func_02089458(u16 a);
 extern void func_0208947c(u8 a, u8 b, u8 c, u8 d);
 extern void func_020894b8(s16 a);
@@ -39,7 +39,7 @@ s32 func_0209c930(void *self, u32 c0)
             lo = t->b3;
         }
         if (c == 0xff) {
-            c = func_02083348()->b42;
+            c = SaveData_GetMetadata()->b42;
             lo = 0;
             switch (c) {
             case 1: lo = 1; break;

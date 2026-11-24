@@ -79,7 +79,7 @@ extern u32 func_ov000_01ffcf68(void);
 extern void MI_Copy64B(u32, void *);
 extern u32 Scene_GetCurrentId(void);
 extern u32 func_020f97d8(void);
-extern void func_0208fac0(s16 *, s16 *);
+extern void Map_GetViewPosition(s16 *, s16 *);
 extern double func_02018038(u32);
 extern s32 _dneq(double, double);
 extern void G3_MultMtx44(void *);
@@ -111,7 +111,7 @@ void func_ov000_01ffc76c(Src *p, u32 a1, u16 *a2, u32 a3, u32 a5, u32 a6, u32 a9
     if (a9 == 0 && a10 == 0) {
         if (Scene_GetCurrentId() == 2 || Scene_GetCurrentId() == 3) {
             if (func_020f97d8() == 0) {
-                func_0208fac0(&x, &y);
+                Map_GetViewPosition(&x, &y);
                 r4->f44 -= ((x + 0x80) << 12) / 100;
                 r4->f48 += ((y + 0x60) << 12) / 100;
             } else {

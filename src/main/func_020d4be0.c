@@ -36,7 +36,7 @@ typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
 
 extern R *func_020d4b58(u32);
 extern Cr *func_020d4bb0(u32);
-extern void func_0208fac0(s16 *, s16 *);
+extern void Map_GetViewPosition(s16 *, s16 *);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
 extern u32 func_020a37dc(Pt *, s32);
 extern Sp *UiTexture_GetRect(Pt *, u32);
@@ -95,7 +95,7 @@ void func_020d4be0(S *s)
     if (r9->b6 <= 1) {
         return;
     }
-    func_0208fac0(&sx, &sy);
+    Map_GetViewPosition(&sx, &sy);
     func_ov000_01ffd06c(r9->h0, r9->h2, r9->h4, 0);
     W(0x4000440, 3);
     W(0x4000454, 0);

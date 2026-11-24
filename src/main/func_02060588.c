@@ -34,7 +34,7 @@ typedef struct R {
     E *f88;
 } R;
 
-extern void func_0205d9f8(T *t, u8 *x, u8 *y);
+extern void UnitActor_GetTilePosition(T *t, u8 *x, u8 *y);
 extern void func_02047b70(s32 a, s32 b, s32 c, s32 d, s8 *e, s8 *f);
 extern s32 abs(s32 v);
 
@@ -63,7 +63,7 @@ go:
 body:
     {
         if (t == (T *)r || t->f74 == 0) goto next;
-        func_0205d9f8(t, &xy[1], &xy[0]);
+        UnitActor_GetTilePosition(t, &xy[1], &xy[0]);
         if (cur->b2 == xy[1] && cur->b3 == xy[0]) {
             if (!(t->flags & 0x20)) {
                 func_02047b70(cur->b0, nxt->b0, prv->b2, prv->b3, &t->dx, &t->dy);

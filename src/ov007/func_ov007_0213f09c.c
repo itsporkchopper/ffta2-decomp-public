@@ -5,8 +5,8 @@ typedef struct Arg { u16 a; u16 pad; u32 b; } Arg;
 typedef struct Tbl { u16 v[8]; } Tbl;
 
 extern Tbl data_ov007_021427b8;
-extern void func_020e0ac0(u32 a, u32 b, u32 c, u32 d);
-extern void func_020e0b90(u32 a);
+extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
+extern void UiTextPanel_HideById(u32 a);
 extern void func_ov007_0213f03c(u8 *p, u32 v);
 extern void func_ov007_0213f050(u8 *p, u32 v);
 extern void func_020b2574(u8 *p, Tbl *t);
@@ -24,7 +24,7 @@ s32 func_ov007_0213f09c(u8 *p, u32 *m)
         Tbl t;
         p[0x7c] = 0x11;
         *(u32 *)(p + 0x80) = 0;
-        func_020e0ac0(0, 0x70, 0x233b, 0);
+        UiTextPanel_Show(0, 0x70, 0x233b, 0);
         func_ov007_0213f03c(p, a->a);
         func_ov007_0213f050(p, a->b);
         t = data_ov007_021427b8;
@@ -49,7 +49,7 @@ s32 func_ov007_0213f09c(u8 *p, u32 *m)
         }
         break;
     case 4:
-        func_020e0b90(0x70);
+        UiTextPanel_HideById(0x70);
         break;
     case 6:
         fl->f3 = 1;

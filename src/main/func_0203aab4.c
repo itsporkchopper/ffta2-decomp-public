@@ -24,8 +24,8 @@ extern void ScriptOp_BitAnd(void);
 extern void ScriptOp_BitXor(void);
 extern void ScriptOp_Shl(void);
 extern void ScriptOp_Shr(void);
-extern void func_01ff89f0(void);
-extern void func_01ff8aa0(void);
+extern void ScriptVm_ApplyPower(void);
+extern void ScriptVm_ApplyModulo(void);
 extern void ScriptOp_Eq(void);
 extern void ScriptOp_Ge(void);
 extern void ScriptOp_Gt(void);
@@ -34,19 +34,19 @@ extern void ScriptOp_Lt(void);
 extern void ScriptOp_Ne(void);
 extern void ScriptOp_LogicalAnd(void);
 extern void ScriptOp_LogicalOr(void);
-extern void func_01ff864c(void *, S *);
-extern void func_01ff8fbc(S *, void *, void *, void *);
-extern void func_01ff907c(u8 **, void *, S *);
+extern void ScriptVm_PopOperand(void *, S *);
+extern void ScriptVm_ApplyBinaryOp(S *, void *, void *, void *);
+extern void ScriptVm_ApplyLogicalNot(u8 **, void *, S *);
 extern void func_01ff90f4(u8 **, void *, void *, S *);
-extern s32 func_01ff8e70(S *, s32 *, void *);
+extern s32 ScriptVm_DecodeOperand(S *, s32 *, void *);
 extern s32 _ffix(s32);
 extern s32 _fflt(s32);
 extern void MI_CpuCopy8(void *, void *, u32);
 
 #define BIN(f) \
-    func_01ff864c(&A, o); \
-    func_01ff864c(&B, o); \
-    func_01ff8fbc(o, &B, &A, (void *)f); \
+    ScriptVm_PopOperand(&A, o); \
+    ScriptVm_PopOperand(&B, o); \
+    ScriptVm_ApplyBinaryOp(o, &B, &A, (void *)f); \
     break;
 
 #pragma opt_lifetimes off
@@ -91,9 +91,9 @@ top:
     case 14:
         BIN(ScriptOp_Shr)
     case 15:
-        BIN(func_01ff89f0)
+        BIN(ScriptVm_ApplyPower)
     case 16:
-        BIN(func_01ff8aa0)
+        BIN(ScriptVm_ApplyModulo)
     case 17:
         BIN(ScriptOp_Eq)
     case 18:
@@ -107,7 +107,7 @@ top:
     case 22:
         BIN(ScriptOp_Ne)
     case 23:
-        func_01ff907c(&p, &B, o);
+        ScriptVm_ApplyLogicalNot(&p, &B, o);
         break;
     case 24:
         BIN(ScriptOp_LogicalAnd)
@@ -129,15 +129,15 @@ top:
         o->sp = o->sp2;
         break;
     case 31:
-        func_01ff864c(&B, o);
-        func_01ff8e70(o, &v, &B);
+        ScriptVm_PopOperand(&B, o);
+        ScriptVm_DecodeOperand(o, &v, &B);
         o->dep = 0;
         if (v != 0) break;
         o->pc += ((I *)p)->h2;
         goto top;
     case 32:
-        func_01ff864c(&B, o);
-        func_01ff8e70(o, &v, &B);
+        ScriptVm_PopOperand(&B, o);
+        ScriptVm_DecodeOperand(o, &v, &B);
         o->dep = 0;
         if (v == 0) break;
         o->pc += ((I *)p)->h2;
@@ -147,8 +147,8 @@ top:
         o->pc += ((I *)p)->h2;
         goto top;
     case 34: {
-        func_01ff864c(&B, o);
-        func_01ff8e70(o, &v, &B);
+        ScriptVm_PopOperand(&B, o);
+        ScriptVm_DecodeOperand(o, &v, &B);
         {
             s32 key = v;
             u8 *q = p;
@@ -165,8 +165,8 @@ top:
         break;
     }
     case 35:
-        func_01ff864c(&B, o);
-        r = func_01ff8e70(o, &v, &B);
+        ScriptVm_PopOperand(&B, o);
+        r = ScriptVm_DecodeOperand(o, &v, &B);
         if (r == 1) {
             o->ra = v;
         } else {
@@ -207,8 +207,8 @@ top:
         break;
     }
     case 41:
-        func_01ff864c(&B, o);
-        r = func_01ff8e70(o, &v, &B);
+        ScriptVm_PopOperand(&B, o);
+        r = ScriptVm_DecodeOperand(o, &v, &B);
         if (r == 1) {
             o->rb = v;
         } else {
@@ -216,8 +216,8 @@ top:
         }
         break;
     case 42:
-        func_01ff864c(&B, o);
-        r = func_01ff8e70(o, &v, &B);
+        ScriptVm_PopOperand(&B, o);
+        r = ScriptVm_DecodeOperand(o, &v, &B);
         if (r != 1) {
             o->rc = v;
         } else {
@@ -244,8 +244,8 @@ top:
         break;
     }
     case 46:
-        func_01ff864c(&B, o);
-        r = func_01ff8e70(o, &v, &B);
+        ScriptVm_PopOperand(&B, o);
+        r = ScriptVm_DecodeOperand(o, &v, &B);
         e = &o->st[o->dep++];
         e->t = 0;
         if (r == 1) {
@@ -255,8 +255,8 @@ top:
         }
         break;
     case 47:
-        func_01ff864c(&B, o);
-        r = func_01ff8e70(o, &v, &B);
+        ScriptVm_PopOperand(&B, o);
+        r = ScriptVm_DecodeOperand(o, &v, &B);
         e = &o->st[o->dep++];
         e->t = 0;
         if (r == 2) {
@@ -287,8 +287,8 @@ top:
         return r;
     }
     case 50:
-        func_01ff864c(&B, o);
-        func_01ff8e70(o, &v, &B);
+        ScriptVm_PopOperand(&B, o);
+        ScriptVm_DecodeOperand(o, &v, &B);
         o->stk[o->sp + ((I *)p)->h2] = v;
         break;
     case 51:

@@ -3,7 +3,7 @@ typedef struct { u8 pad[0xc]; void (*f0c)(s32); } T;
 typedef struct { u8 pad[0xc000 + 0x90c]; T *f90c; } S;
 typedef struct { u8 pad[0x30]; u16 f30; u16 f32; u8 f34; u8 pad2[3]; void *f38; } A;
 extern void func_0206ee28(void *, s32);
-extern void func_0206e6ac(void *, s32, s32, s32, s32);
+extern void UnitActor_QueueAnimationByUnit(void *, s32, s32, s32, s32);
 extern s32 Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern void func_020a2b0c(s32);
@@ -35,7 +35,7 @@ void func_02080f38(S *s, A *a)
         return;
     case 0x344: case 0x346: case 0x34a: case 0x34c:
         if (a->f30 == 0x34a) {
-            func_0206e6ac(a->f38, 0x19, a->f34, 2, 0);
+            UnitActor_QueueAnimationByUnit(a->f38, 0x19, a->f34, 2, 0);
             do {
                 s->f90c->f0c(1);
             } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x9db8, a->f38) == 0);
@@ -47,21 +47,21 @@ void func_02080f38(S *s, A *a)
         switch (a->f30) {
         case 0x341:
             r4 = func_02024a94(0);
-            func_0206e6ac(a->f38, a->f32, a->f34, 2, 0);
+            UnitActor_QueueAnimationByUnit(a->f38, a->f32, a->f34, 2, 0);
             break;
         case 0x343:
             r4 = func_02024a94(1);
-            func_0206e6ac(a->f38, a->f32, a->f34, 2, 0);
+            UnitActor_QueueAnimationByUnit(a->f38, a->f32, a->f34, 2, 0);
             func_0206dcc8(a->f38);
             break;
         case 0x34b:
             r4 = func_02024a94(2);
-            func_0206e6ac(a->f38, a->f32, a->f34, 2, 0);
+            UnitActor_QueueAnimationByUnit(a->f38, a->f32, a->f34, 2, 0);
             func_0206dcc8(a->f38);
             break;
         case 0x344:
             r4 = func_020242f0(0x50, 1);
-            func_0206e6ac(a->f38, a->f32, a->f34, 2, 0);
+            UnitActor_QueueAnimationByUnit(a->f38, a->f32, a->f34, 2, 0);
             break;
         }
         func_020496cc(r4, s->f90c);

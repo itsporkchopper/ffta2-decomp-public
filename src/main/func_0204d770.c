@@ -25,7 +25,7 @@ extern s32 Text_ControlCodeEquals(s32 c, s32 k);
 extern s32 Text_GetControlCode(s32 c);
 extern u8 func_0204a9a0(u8 *p);
 extern u8 *func_020fa2ac(u32 v, s32 *out);
-extern u32 func_0204ab30(u8 *s);
+extern u32 Text_GetLineLength(u8 *s);
 extern s32 func_020ca6e0(s32 v);
 extern s32 FX_ModS32(s32 a, s32 b);
 extern u32 *func_020a0c74(void);
@@ -33,15 +33,15 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *src, void *dst, s32 n);
 extern void *Mem_AllocSigned(s32 heap, s32 size);
 extern void Mem_FreeThunk(void *p);
-extern s32 func_02085414(void *p, s32 v);
-extern void func_0204abc8(void *a, void *b);
+extern s32 Text_GetLineWidth(void *p, s32 v);
+extern void Text_Copy(void *a, void *b);
 extern s32 func_0204c7f0(void *p);
 extern s32 func_0204c840(void *p);
 extern void func_0204ccb4(s32 id, s32 v);
 extern void func_0204ca68(s32 id, s32 i, s32 d);
 extern void func_0204c9c8(void *ids, s32 n, s32 x, s32 y);
 extern void func_0204c918(void *ids, s32 n, s32 x, s32 y);
-extern void func_020ca730(void *handle, void *rect, u32 flag);
+extern void HitRects_Add(void *handle, void *rect, u32 flag);
 extern void func_0204d6dc(s32 id, s32 v);
 
 typedef struct D {
@@ -138,7 +138,7 @@ inner_body:
         t = func_020fa2ac(r7, &out40);
         if (t == 0) break;
         if (U32(x, 0x198) == 0) U32(x, 0x198) = out40;
-        cn = func_0204ab30(t);
+        cn = Text_GetLineLength(t);
         i = 0;
         goto c10_cond;
     c10_body: {
@@ -254,7 +254,7 @@ inner_exit:
         desc.max = 0x7fff;
         desc.text = Mem_AllocSigned(3, cnt + 1);
         desc.b1 = 1;
-        func_0204abc8(desc.text, buf92);
+        Text_Copy(desc.text, buf92);
         MI_CpuCopy8(values, desc.values, 0xf8);
         MI_CpuCopy8(buf54, desc.flags, 0x3e);
         desc.extra = U32(x, 0x198);
@@ -301,7 +301,7 @@ inner_exit:
             } else {
                 s32 width;
                 f10 = 0x10;
-                width = func_02085414(desc.text, 0);
+                width = Text_GetLineWidth(desc.text, 0);
                 desc.x = S16(x, 0x10) + ((s32)(U16(x, 0x14) - width) / 2);
             }
             if (S32(x, 0x1b0) == 0) {
@@ -373,7 +373,7 @@ inner_exit:
                 rect.y0 = desc.y;
                 rect.x1 = rect.x0 + U16(x, 0x14) - f10;
                 rect.y1 = rect.y0 + 16;
-                func_020ca730(PTR(x, 0x19c), &rect, 1);
+                HitRects_Add(PTR(x, 0x19c), &rect, 1);
             }
         }
     }

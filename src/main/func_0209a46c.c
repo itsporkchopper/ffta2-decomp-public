@@ -20,9 +20,9 @@ extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
 extern void Msg_CopyRecord(u32 a, void *b);
 extern u32 func_02054da8(void *a, void *b);
-extern void func_0205370c(s32);
+extern void Obj_RequestOpenById(s32);
 extern s32 Obj_GetStateById(u32 a);
-extern void func_0205361c(void *p);
+extern void Obj_DestroyById(void *p);
 extern void func_020991a8(S *s);
 void func_0209a46c(S *s)
 {
@@ -96,13 +96,13 @@ void func_0209a46c(S *s)
         w.b5 = 1;
         { u32 id = func_02054da8(&w, b);
         o->f8 = id;
-        func_0205370c(id); }
+        Obj_RequestOpenById(id); }
         o->fd = 2;
         break;
     }
     case 2:
         switch (Obj_GetStateById(o->f8)) {
-        case 5: func_0205361c(&o->f8); break;
+        case 5: Obj_DestroyById(&o->f8); break;
         case 6: o->fd = 4; break;
         }
         break;

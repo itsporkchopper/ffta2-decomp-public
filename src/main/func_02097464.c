@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern void func_0206e018(s32, u8 *, u8 *);
+extern void Unit_GetTilePosition(s32, u8 *, u8 *);
 extern s32 func_020455fc(s32, s32, s32, s32, s32, s32, s32);
 extern void func_02097344(s32, s32, s32, s32, s32, s32, s32);
 
 void func_02097464(s32 a, s32 b, s32 c, s32 d)
 {
     u8 pr[2];
-    func_0206e018(a, &pr[1], &pr[0]);
+    Unit_GetTilePosition(a, &pr[1], &pr[0]);
     {
         s32 m; s32 u;
         m = (u8)(pr[1] - 1);

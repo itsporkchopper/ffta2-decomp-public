@@ -26,7 +26,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020a2ae8(s32);
 extern void Msg_CopyRecord(u32, void *);
 extern u32 func_02054da8(void *, void *);
-extern void func_0205370c(void);
+extern void Obj_RequestOpenById(void);
 
 u32 func_02106fdc(u32 a, u32 b, s32 c, u32 d)
 {
@@ -54,6 +54,6 @@ u32 func_02106fdc(u32 a, u32 b, s32 c, u32 d)
     }
     Msg_CopyRecord((u16)a, &q);
     r = func_02054da8(&t, &q);
-    func_0205370c();
+    Obj_RequestOpenById();
     return r;
 }

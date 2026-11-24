@@ -12,7 +12,7 @@ src/ov005/func_ov005_0213307c.c:
     complete
     .text       start:0x0213307c end:0x02133088
 
-src/ov005/func_ov005_02133088.c:
+src/ov005/AuctionSub_QueueSprite.c:
     complete
     .text       start:0x02133088 end:0x021330c4
 
@@ -96,7 +96,7 @@ src/ov005/AuctionSub_SetWindowText.c:
     complete
     .text       start:0x02136210 end:0x0213627c
 
-src/ov005/func_ov005_0213627c.c:
+src/ov005/AuctionSub_WaitWindowText.c:
     complete
     .text       start:0x0213627c end:0x02136334
 
@@ -160,7 +160,7 @@ src/ov005/func_ov005_02137b9c.c:
     complete
     .text       start:0x02137b9c end:0x02137bdc
 
-src/ov005/func_ov005_02135c10.c:
+src/ov005/AuctionSub_TryAddBidder.c:
     complete
     .text       start:0x02135c10 end:0x02135ca4
 
@@ -204,7 +204,7 @@ src/ov005/func_ov005_02134954.c:
     complete
     .text       start:0x02134954 end:0x021349b4
 
-src/ov005/func_ov005_02136334.c:
+src/ov005/AuctionSub_WaitKeyOrTouch.c:
     complete
     .text       start:0x02136334 end:0x021363c8
 

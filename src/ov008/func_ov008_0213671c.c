@@ -48,7 +48,7 @@ typedef struct {
 } Q;
 typedef struct { u32 a; Q *p; } G;
 
-extern G data_ov008_02139b40;
+extern G gShop;
 extern T16 data_ov008_02139a9c;
 extern u8 data_0211e1ec[];
 
@@ -69,15 +69,15 @@ extern void func_020a2ae8(u32);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern void func_020b472c(void *, u32, u32, u32, u32);
 extern void func_ov008_02136230(u32);
 extern void func_020e0efc(u32, u32, u32);
-extern void func_020e0ac0(u32, u32, u32, u32);
+extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void func_020e0c78(u32, u32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
-extern void func_020e0b90(u32);
+extern void UiTextPanel_HideById(u32);
 extern void Mem_FreeAny(void *);
 extern void func_020a2d04(u32);
 extern s32 Stub_ReturnZero(void *, u32);
@@ -164,19 +164,19 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
     case 12: {
         u8 *s;
         u32 a, b, c;
-        data_ov008_02139b40.p->f1d2 = 0;
-        data_ov008_02139b40.p->f1d3 = 0;
+        gShop.p->f1d2 = 0;
+        gShop.p->f1d3 = 0;
         s = o->x88;
         a = Pad_GetPressed();
         b = Pad_GetRepeat();
         c = Pad_GetHeld();
-        func_020b472c(s, a, b, c, func_020ca450());
+        func_020b472c(s, a, b, c, Touch_GetFlags());
         break;
     }
     case 8: {
         X *x;
         s32 v;
-        Q *p = data_ov008_02139b40.p;
+        Q *p = gShop.p;
         p->f1a0[p->f19e] = p->f19d;
         x = (X *)o->x88;
         if (x == 0) {
@@ -184,7 +184,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         } else {
             v = x->s9e * x->sa6 + (x->sa8 + x->sa2);
         }
-        data_ov008_02139b40.p->f1a8[data_ov008_02139b40.p->f19e] = v;
+        gShop.p->f1a8[gShop.p->f19e] = v;
         break;
     }
     case 13:
@@ -197,22 +197,22 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
             } else {
                 v = x->s9e * (x->sa6 + x->sa4) + (x->sa8 + x->sa2);
             }
-            data_ov008_02139b40.p->f19d = v;
+            gShop.p->f19d = v;
             func_ov008_02136230(o->f80);
             func_020a2ae8(8);
             break;
         }
         case 0x8001:
-            data_ov008_02139b40.p->f1d3 = 1;
+            gShop.p->f1d3 = 1;
             break;
         case 0x8002:
-            data_ov008_02139b40.p->f1d2 = 1;
+            gShop.p->f1d2 = 1;
             break;
         }
         break;
     case 3:
         func_020e0efc(2, 0, 0xad);
-        func_020e0ac0(1, 0x4a, 0x23de, 0);
+        UiTextPanel_Show(1, 0x4a, 0x23de, 0);
         func_020e0c78(0x4a, 0);
         break;
     case 5:
@@ -220,7 +220,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         break;
     case 4:
         HitRects_Unregister(o->subd0);
-        func_020e0b90(0x4a);
+        UiTextPanel_HideById(0x4a);
         break;
     case 2: {
         i = 0;

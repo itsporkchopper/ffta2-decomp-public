@@ -4,7 +4,7 @@ typedef struct { s32 f0; s32 f4; u8 *f8; u8 pad[12]; } A;
 
 extern void MI_CpuFill8(void *, s32, u32);
 extern void func_0204af24(void *, void *);
-extern s32 func_02085414(void *, s32);
+extern s32 Text_GetLineWidth(void *, s32);
 
 s32 func_020855cc(s32 fmt, ...)
 {
@@ -14,5 +14,5 @@ s32 func_020855cc(s32 fmt, ...)
     a.f0 = 2;
     a.f8 = (u8 *)&fmt;
     func_0204af24(buf, &a);
-    return func_02085414(buf, 0);
+    return Text_GetLineWidth(buf, 0);
 }

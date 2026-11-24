@@ -14,7 +14,7 @@ extern void func_0206d6d8(void);
 extern void func_020478e4(s32, s32, s32, s32);
 extern s32 func_020e02d4(s32);
 extern s32 func_020e0934(void);
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern s32 func_020e032c(void);
 extern void func_02027f10(s32);
 extern s32 func_020a2840(s32);
@@ -22,7 +22,7 @@ extern void func_020a2824(void);
 extern void func_0206ed34(T *);
 extern void func_02063e84(s32);
 extern void func_02059a8c(s32, s32);
-extern s32 func_020643e8(s32);
+extern s32 UnitActor_AreAllQueuesEmpty(s32);
 void func_02082154(S *s, u8 flag, T *t)
 {
 /*D0*/
@@ -72,7 +72,7 @@ e2:
 b3:
     t->f0c(1);
 c3:
-    if (func_02020014() == 0) goto b3;
+    if (FileEntry_AreAllDone() == 0) goto b3;
     goto c4;
 b4:
     t->f0c(1);
@@ -96,7 +96,7 @@ w5:
         if (Battle_GetContext() == 0) {
             v = 1;
         } else {
-            v = func_020643e8(Battle_GetContext() + 0x9db8);
+            v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x9db8);
         }
         if (v != 0) return;
         t->f0c(1);

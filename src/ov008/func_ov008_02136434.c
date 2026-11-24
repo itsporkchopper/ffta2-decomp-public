@@ -24,8 +24,8 @@ typedef struct {
 } O;
 typedef struct { u8 pad[5]; u8 b5; } Q;
 
-extern G data_ov008_02139b40;
-extern void func_020afb64(u32 h, u32 v);
+extern G gShop;
+extern void UiElement_SetVisibleWithChildren(u32 h, u32 v);
 extern void func_020b020c(W *w, u32 a, u32 b);
 extern u32 func_02106e44(u32 a);
 extern u32 func_020a4e88(u32 a);
@@ -62,16 +62,16 @@ u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
     u32 u;
     u32 m;
 
-    v = *(u16 *)(data_ov008_02139b40.p + 4 + idx * 2);
+    v = *(u16 *)(gShop.p + 4 + idx * 2);
     d = idx - calc1(o->x88);
     if (idx == calc2(o->x88)) {
         o->w9c->f |= 0x400000;
         o->wa0->f &= ~0x400000;
-        func_020afb64(o->h98, 1);
+        UiElement_SetVisibleWithChildren(o->h98, 1);
     } else {
         o->w9c->f &= ~0x400000;
         o->wa0->f |= 0x400000;
-        func_020afb64(o->h98, 0);
+        UiElement_SetVisibleWithChildren(o->h98, 0);
     }
     func_020b020c(o->wac, (u16)(v + 0x2af8), 0);
     if (func_02106e44(v) != 0) {
@@ -83,9 +83,9 @@ u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
     }
     t = (u8)func_020f151c(v);
     u = func_02106eec(v);
-    func_020afb64(o->hc4, 0);
-    func_020afb64(o->ha8, 1);
-    func_020afb64(o->ha4, 1);
+    UiElement_SetVisibleWithChildren(o->hc4, 0);
+    UiElement_SetVisibleWithChildren(o->ha8, 1);
+    UiElement_SetVisibleWithChildren(o->ha4, 1);
     func_020afc78(o->ha8, 0, u);
     func_020afc78(o->ha4, 0, t);
     switch (func_020cb444(v)->b5) {

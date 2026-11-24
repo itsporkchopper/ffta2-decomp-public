@@ -68,13 +68,13 @@ extern G *func_ov011_0213f0b8(Task *);
 extern void func_ov011_0213eb70(void);
 extern void func_ov011_0213eaa8(G *);
 extern void func_ov011_0213fc90(G *);
-extern s32 func_020a3ef4(void);
-extern s32 func_02020014(void);
+extern s32 UiResource_AreLoadsComplete(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern void func_ov011_0213ca74(G *);
 extern void func_ov011_0213fd48(G *, s32);
 extern s32 func_020956f4(void);
-extern void func_020538e0(s32);
+extern void Obj_SetCurrentById(s32);
 extern void func_ov011_0213dec0(G *);
 extern void func_ov011_02134688(s32);
 extern void func_020a0670(s32);
@@ -100,8 +100,8 @@ extern s32 func_ov011_0213f77c(G *);
 extern s32 func_ov011_0213f408(G *);
 extern s32 func_ov011_0213f68c(G *);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
-extern s32 func_ov011_0213f328(void *, s32, s32, s32);
-extern void func_020e0b90(s32);
+extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
+extern void UiTextPanel_HideById(s32);
 extern void Obj_RequestCloseById(s32);
 extern s32 func_020e115c(void);
 extern void func_020a2ae8(s32);
@@ -109,7 +109,7 @@ extern void func_ov011_0213dcd8(G *, s32, s32, s32, s32);
 extern s32 func_020e1190(void);
 extern void func_ov011_0213e7fc(G *, void *);
 extern void func_020a06e4(s32, s32);
-extern void func_0205361c(void *);
+extern void Obj_DestroyById(void *);
 extern void func_020e10c8(void);
 extern s32 func_02101b84(void);
 extern s32 func_02112334(void);
@@ -124,13 +124,13 @@ extern void func_ov011_0213f154(G *);
 extern void func_ov011_0213f190(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 func_020a0788(void);
 extern s32 func_ov011_02141574(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 func_020ca90c(s32, s32, s32);
 extern void func_020a0708(s16 *, s16 *);
-extern s32 func_020e0cc0(s32);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_0210aa84(void);
 extern void func_020e639c(void);
 extern void func_0210aa58(void);
@@ -152,7 +152,7 @@ extern void func_ov011_02140fc4(void);
 extern void func_02024cf0(s32, s32, void *, G *);
 extern void func_020a2b54(s32);
 extern s32 func_02024d5c(void);
-extern void func_02112360(void);
+extern void ItemInfo_RequestRefresh(void);
 extern s32 func_020a2840(s32);
 extern void func_020a2824(void);
 extern void func_020e63cc(s32);
@@ -198,8 +198,8 @@ void func_ov011_0214158c(Task *task) {
         task->st = 6;
         return;
     case 6:
-        if (func_020a3ef4() == 0) return;
-        if (func_02020014() == 0) return;
+        if (UiResource_AreLoadsComplete() == 0) return;
+        if (FileEntry_AreAllDone() == 0) return;
         func_02020070(0x800);
         func_ov011_0213ca74(g);
         g->b604 = 2;
@@ -217,7 +217,7 @@ void func_ov011_0214158c(Task *task) {
         }
         g->fl.b7 = 0;
         if (g->fcc != -1) {
-            func_020538e0(g->fcc);
+            Obj_SetCurrentById(g->fcc);
             func_ov011_0213dec0(g);
         }
         if (g->fc8 != 0) {
@@ -278,7 +278,7 @@ void func_ov011_0214158c(Task *task) {
         return;
     case 30:
         if (func_0208a5bc() == 0) return;
-        if (func_0208a5d4() == 0 && g->fcc != -1) func_020538e0(g->fcc);
+        if (func_0208a5d4() == 0 && g->fcc != -1) Obj_SetCurrentById(g->fcc);
         task->st = g->b602;
         return;
     case 31:
@@ -304,11 +304,11 @@ void func_ov011_0214158c(Task *task) {
         task->st = 0x1a;
         return;
     case 26:
-        if (func_ov011_0213f328(&g->fd0, 0, g->b612, 0) != 0) task->st = g->b602;
+        if (PartyMenu_PollWindowInput(&g->fd0, 0, g->b612, 0) != 0) task->st = g->b602;
         return;
     case 27:
-        func_020e0b90(0x26);
-        func_020e0b90(0x23);
+        UiTextPanel_HideById(0x26);
+        UiTextPanel_HideById(0x23);
         func_020a0798(4);
         Obj_RequestCloseById(g->fcc);
         task->st = 0xb;
@@ -320,13 +320,13 @@ void func_ov011_0214158c(Task *task) {
         task->st = 0xd;
         return;
     case 13:
-        if (func_ov011_0213f328(&g->fd0, 0, 1, 0) == 0) return;
+        if (PartyMenu_PollWindowInput(&g->fd0, 0, 1, 0) == 0) return;
         func_ov011_0213dcd8(g, 1, 0, 1, 1);
         task->st = 0xe;
         return;
     case 14:
         if (func_020e1190() == 0) return;
-        if (g->fcc != -1) func_020538e0(g->fcc);
+        if (g->fcc != -1) Obj_SetCurrentById(g->fcc);
         task->st = 0xb;
         return;
     case 15:
@@ -346,7 +346,7 @@ void func_ov011_0214158c(Task *task) {
         case 0xc:
             func_ov011_0213e7fc(g, g->tab[0]);
             func_020a06e4(g->p6c->b6e, g->p6c->b6f);
-            func_0205361c(&g->fcc);
+            Obj_DestroyById(&g->fcc);
             task->st = 0x24;
             return;
         case 0x14:
@@ -438,7 +438,7 @@ void func_ov011_0214158c(Task *task) {
     case 57:
         if (func_ov011_0213d340(g) == 0) return;
         func_ov011_0213ead8(g);
-        func_0205361c(&g->fcc);
+        Obj_DestroyById(&g->fcc);
         func_ov011_0213f154(g);
         func_ov011_0213f190();
         func_020a07f0(0);
@@ -455,7 +455,7 @@ void func_ov011_0214158c(Task *task) {
     case 53:
         a = Pad_GetPressed();
         b = Pad_GetRepeat() & 0x300;
-        c = func_020ca450();
+        c = Touch_GetFlags();
         if (func_020a0788() != 5) {
             func_020a0798(5);
             func_020a0670(0);
@@ -479,9 +479,9 @@ void func_ov011_0214158c(Task *task) {
                         else in = 1;
                         if (in) a = 1;
                     }
-                } else if (func_020e0cc0(0x23) == 3) {
+                } else if (UiTextPanel_GetTouchStateById(0x23) == 3) {
                     a = 0x400;
-                } else if (func_020e0cc0(0x26) == 3) {
+                } else if (UiTextPanel_GetTouchStateById(0x26) == 3) {
                     a = 2;
                 }
             }
@@ -498,8 +498,8 @@ void func_ov011_0214158c(Task *task) {
                 g->f5f8 = -1;
                 g->f5fc = -1;
                 func_020e02b8(0);
-                func_020e0b90(0x23);
-                func_020e0b90(0x26);
+                UiTextPanel_HideById(0x23);
+                UiTextPanel_HideById(0x26);
                 func_020a0798(4);
                 func_020a0670(1);
                 task->st = 0xf;
@@ -518,7 +518,7 @@ void func_ov011_0214158c(Task *task) {
                     task->st = 0x17;
                     return;
                 }
-                func_020e0b90(0x26);
+                UiTextPanel_HideById(0x26);
                 func_020e639c();
                 func_0210aa58();
                 func_ov011_02140ee4(g);
@@ -575,7 +575,7 @@ void func_ov011_0214158c(Task *task) {
         g->b604 = 1;
         g->fl.b7 = 1;
         task->st = 0x38;
-        func_020e0b90(0x26);
+        UiTextPanel_HideById(0x26);
         return;
     case 56:
         if (func_020e0cf0(0x26) != 0) return;
@@ -592,7 +592,7 @@ void func_ov011_0214158c(Task *task) {
     case 38:
         if (func_020956f4() == 0) return;
         if (func_020e02d4(0) != 0) return;
-        func_0205361c(&g->fcc);
+        Obj_DestroyById(&g->fcc);
         func_ov011_0213d2fc(g);
         task->st = 0x27;
         return;
@@ -623,7 +623,7 @@ void func_ov011_0214158c(Task *task) {
         if (g->f61c == 0) task->st = 0x2b;
         return;
     case 43:
-        func_02112360();
+        ItemInfo_RequestRefresh();
         task->st = 0x2c;
         return;
     case 44:
@@ -632,7 +632,7 @@ void func_ov011_0214158c(Task *task) {
         task->st = 0x2d;
         return;
     case 45:
-        if (func_020a3ef4() == 0) return;
+        if (UiResource_AreLoadsComplete() == 0) return;
         func_ov011_0213eaa8(g);
         func_ov011_0213ca74(g);
         task->st = 0x2e;
@@ -661,7 +661,7 @@ void func_ov011_0214158c(Task *task) {
             g->b60e = g->b60e - 1;
             return;
         }
-        func_020e0b90(0x26);
+        UiTextPanel_HideById(0x26);
         func_020e639c();
         func_0210aa58();
         task->st = 0x1f;
@@ -669,7 +669,7 @@ void func_ov011_0214158c(Task *task) {
     }
     case 48:
         func_ov011_02140ee4(g);
-        func_020e0b90(0x26);
+        UiTextPanel_HideById(0x26);
         func_020e639c();
         func_0210aa58();
         task->st = 0x1f;

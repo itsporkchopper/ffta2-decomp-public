@@ -1,5 +1,5 @@
 #include "types.h"
-extern struct { u8 pad[0x28]; u32 f28; u32 f2c; u32 f3c; u32 f40; } data_02132f3c;
+extern struct { u8 pad[0x28]; u32 f28; u32 f2c; u32 f3c; u32 f40; } gResourceHeaps;
 extern u8 data_02132eb4[];
 extern u8 data_02132f6c[];
 extern u8 data_02132f70[];
@@ -11,10 +11,10 @@ extern void DList_Append(void *, void *);
 void func_02114510(u32 a)
 {
     Obj *o;
-    data_02132f3c.f28 = a;
-    data_02132f3c.f2c = 0x8000;
+    gResourceHeaps.f28 = a;
+    gResourceHeaps.f2c = 0x8000;
     o = Pool_AllocEntryThunk(data_02132eb4, 4, 0x14);
-    o->f8 = data_02132f3c.f28;
-    o->fc = data_02132f3c.f2c;
+    o->f8 = gResourceHeaps.f28;
+    o->fc = gResourceHeaps.f2c;
     DList_Append(o, data_02132f6c);
 }

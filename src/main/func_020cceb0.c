@@ -258,7 +258,7 @@ extern s32 func_0205d878();
 extern s32 func_0205d8b0();
 extern s32 func_0205d8d0();
 extern s32 func_0205d8f0();
-extern s32 func_0205ea6c();
+extern s32 Unit_GetNthWeapon();
 extern s32 func_02061ec0();
 extern s32 func_02062f24();
 extern s32 func_02063eac();
@@ -1032,7 +1032,7 @@ s32 func_020cceb0(S *s, u32 op)
     }
     case 0x6a2: {
         func_01ff9218(s, data_0211d9b4, &G.l_d8);
-        s->f208 = func_0205ea6c(G.l_d8, *(u8 *)((u8 *)(Battle_GetContext() + 0xc000) + 0x937));
+        s->f208 = Unit_GetNthWeapon(G.l_d8, *(u8 *)((u8 *)(Battle_GetContext() + 0xc000) + 0x937));
         return 2;
     }
     case 0x6a3: {

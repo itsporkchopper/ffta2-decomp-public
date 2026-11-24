@@ -20,10 +20,10 @@ extern R *AbilityData_GetRecord(u32 id);
 extern u32 func_020b791c(u32 u);
 extern u32 func_020c7c4c(O *o);
 extern s32 func_02046e88(u32 id);
-extern s32 func_0205ea6c(u32 u, s32 v);
+extern s32 Unit_GetNthWeapon(u32 u, s32 v);
 extern u8 *Unit_GetProperty(u32 u, s32 v);
 extern s32 Unit_GetBattleSlotProperty(u32 u, s32 v);
-extern s32 func_0205d774(u32 a, u32 b);
+extern s32 Unit_FindAtTile(u32 a, u32 b);
 extern s32 func_020c965c(O *o, s32 n);
 extern E *func_020c96a4(O *o, s32 k);
 extern s32 func_020c9648(O *o, s32 k, s32 n);
@@ -84,7 +84,7 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
         LN *n;
         E *e;
         pp = (u8 *)o + 8 + 0x10000;
-        r = func_0205ea6c(o->u, 0);
+        r = Unit_GetNthWeapon(o->u, 0);
         cnt = func_02045f50(pp, o->u, r, id, 1, x, y, (s8)x, (s8)y);
         fl = 1;
         q = Unit_GetProperty(o->u, 1);
@@ -103,7 +103,7 @@ s32 func_020c39e8(O *o, u32 id, u32 x, u32 y)
         i = 0;
         goto c1;
     b1:
-        nb = func_0205d774(pp[i * 2], pp[i * 2 + 1]);
+        nb = Unit_FindAtTile(pp[i * 2], pp[i * 2 + 1]);
         if (nb == 0) goto n1;
         k = func_020c965c(o, nb);
         goto c2;

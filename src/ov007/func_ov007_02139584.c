@@ -45,14 +45,14 @@ typedef struct R {
 
 extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
-extern u32 func_ov007_02135614(void);
+extern u32 ClanPub_GetResource(void);
 extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern O *UiElement_FindById(void *a, u32 b);
 extern void func_020b020c(O *o, u32 a, u32 b);
 extern void func_ov007_0213953c(A *a, u32 b);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
-extern void func_020ca704(void *a);
-extern void func_020ca730(void *a, R *r, u32 c);
+extern void HitRects_Init(void *a);
+extern void HitRects_Add(void *a, R *r, u32 c);
 extern void func_020b2574(A *a, B *b);
 extern void UiObj_ShowTree(A *a);
 extern void HitRects_Register(void *a);
@@ -81,7 +81,7 @@ u32 func_ov007_02139584(A *a, u32 *m)
             r1 = func_0210649c();
             break;
         case 2:
-            r1 = func_ov007_02135614();
+            r1 = ClanPub_GetResource();
             break;
         default:
             r1 = 0;
@@ -98,12 +98,12 @@ u32 func_ov007_02139584(A *a, u32 *m)
         func_020b020c(UiElement_FindById((u8 *)a + 0x24, 0xa), a->f1ca, 0);
         func_ov007_0213953c(a, *(u32 *)(d + 4));
         UiObj_SetRect(a, t->s4, (s16)(t->ua * a->f1c8 + t->s6), t->u8, t->ua);
-        func_020ca704((u8 *)a + 0x84);
+        HitRects_Init((u8 *)a + 0x84);
         rc.x = a->x1c;
         rc.y = a->y1e + 2;
         rc.r = rc.x + a->w20;
         rc.b = rc.y + a->h22 - 4;
-        func_020ca730((u8 *)a + 0x84, &rc, 8);
+        HitRects_Add((u8 *)a + 0x84, &rc, 8);
         buf = data_ov007_02142622;
         func_020b2574(a, &buf);
         UiObj_ShowTree(a);

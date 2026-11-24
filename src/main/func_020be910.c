@@ -1,12 +1,12 @@
 #include "types.h"
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 func_020e0cf0(s32 a);
-extern void func_020e0ac0(s32 a, s32 b, s32 c, s32 d);
+extern void UiTextPanel_Show(s32 a, s32 b, s32 c, s32 d);
 extern void func_020e0bfc(s32 a, s32 b);
 extern u32 func_02055ab0(void *p, u8 *q);
-extern void func_0205668c(u32 a, s32 b);
+extern void Obj_DisableChoiceById(u32 a, s32 b);
 extern void func_020566d4(u32 a, s32 b);
-extern void func_020538e0(u32 a);
+extern void Obj_SetCurrentById(u32 a);
 extern s32 BitArray_Test(u8 *p, s32 i);
 extern s32 (*const data_0211aa08[])(void *self, void *w, u8 *b);
 extern struct { u16 h; u16 p; } data_02131130[];
@@ -82,12 +82,12 @@ s32 func_020be910(u8 *self0, s32 flag)
     l.wc = 3;
     r = func_020e0cf0(0x10);
     if (r == 0 || r >= 5) {
-        func_020e0ac0(0, 0x10, 0x233b, 0);
+        UiTextPanel_Show(0, 0x10, 0x233b, 0);
     }
     if (((IdBits *)p)->id == 0) {
         r2 = func_020e0cf0(0x20);
         if (r2 == 0 || r2 >= 5) {
-            func_020e0ac0(0, 0x20, 0x23a4, 1);
+            UiTextPanel_Show(0, 0x20, 0x23a4, 1);
             func_020e0bfc(0x20, (*(u32 *)(p + 0x5ac) & 1) != 0);
             r6 = 0xa0;
         }
@@ -124,7 +124,7 @@ d1:
     i = 0;
     goto c2;
 b2:
-    if (BitArray_Test(p + 0x3c4 + 0x400, i) != 0) func_0205668c(*(u32 *)(p + 0x84), i & 0xff);
+    if (BitArray_Test(p + 0x3c4 + 0x400, i) != 0) Obj_DisableChoiceById(*(u32 *)(p + 0x84), i & 0xff);
     i++;
 c2:
     if (i < cnt) goto b2;
@@ -135,6 +135,6 @@ c2:
 other:
     func_020566d4(*(u32 *)(p + 0x84), 0x102);
 fin:
-    func_020538e0(*(u32 *)(p + 0x84));
+    Obj_SetCurrentById(*(u32 *)(p + 0x84));
     return 1;
 }

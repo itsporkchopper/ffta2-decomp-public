@@ -65,17 +65,17 @@ extern void func_ov011_02134d94(Self *);
 extern void func_ov011_0213471c(Self *);
 extern s32 func_ov011_0213ea98(In *, u16);
 extern s32 func_ov011_0213ff04(u8 *);
-extern s32 func_ov011_0213f328(s32 *, u8 *, u8, u32);
+extern s32 PartyMenu_PollWindowInput(s32 *, u8 *, u8, u32);
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_020e02d4(s32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
-extern void func_020e0b90(s32);
+extern void UiTextPanel_HideById(s32);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern u32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern u32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020e0cf0(s32);
 extern s32 func_020b472c(Rec *, u32, u32, u32, u32);
 extern void func_020a2ae8(s32);
@@ -109,7 +109,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
             HitRects_Unregister((u8 *)self + 0x88);
         }
         func_ov011_021349b0(self);
-        func_020e0b90(0x22);
+        UiTextPanel_HideById(0x22);
         break;
     case 6:
         func_ov011_021349ec(self);
@@ -118,11 +118,11 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
         u32 a = Pad_GetPressed();
         u32 b = Pad_GetRepeat();
         u32 c = Pad_GetHeld();
-        u32 d = func_020ca450();
+        u32 d = Touch_GetFlags();
         if (d & 2) {
-            if (func_020e0cc0(0x22) == 3) {
+            if (UiTextPanel_GetTouchStateById(0x22) == 3) {
                 a = 0x400;
-            } else if (func_020e0cc0(0x20) == 3) {
+            } else if (UiTextPanel_GetTouchStateById(0x20) == 3) {
                 a = 0x800;
             }
         }
@@ -160,7 +160,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
             }
         } else if (self->f14) {
             UiObj_SetHitTestEnabled(self->rec, 0);
-            if (func_ov011_0213f328(&self->w1f4, &self->b211, 0, self->w1f8) != 0) {
+            if (PartyMenu_PollWindowInput(&self->w1f4, &self->b211, 0, self->w1f8) != 0) {
                 s32 r = 0;
                 Msg m;
                 s32 idx;
@@ -186,7 +186,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
             }
         } else if (self->f15) {
             UiObj_SetHitTestEnabled(self->rec, 0);
-            if (func_ov011_0213f328(&self->w1f4, 0, self->lo, 0) != 0) {
+            if (PartyMenu_PollWindowInput(&self->w1f4, 0, self->lo, 0) != 0) {
                 func_020a0670(0);
                 self->f15 = 0;
                 func_ov011_02134638(self);

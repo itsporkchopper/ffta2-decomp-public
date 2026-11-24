@@ -8,7 +8,7 @@ extern R *func_020b1084(u8 *a, s32 b, s32 c, u8 *d);
 extern void UiObj_SetRect(u8 *a, s32 b, s32 c, s32 d, s32 e);
 extern void UiObj_ShowTree(u8 *a);
 extern s32 UiElement_FindById(u8 *a, s32 b);
-extern void func_020b0b90(s32 a, s32 b);
+extern void UiImage_SetTextureRectIndex(s32 a, s32 b);
 extern s32 Stub_ReturnZero(u8 *a, s32 b);
 
 s32 func_ov013_02134640(u8 *self, s32 *msg)
@@ -28,7 +28,7 @@ s32 func_ov013_02134640(u8 *self, s32 *msg)
         break;
     }
     case 8:
-        func_020b0b90(UiElement_FindById(self + 0x24, 0), (u8)data_ov013_0213d190->f8);
+        UiImage_SetTextureRectIndex(UiElement_FindById(self + 0x24, 0), (u8)data_ov013_0213d190->f8);
         break;
     default:
         return Stub_ReturnZero(self, 0);

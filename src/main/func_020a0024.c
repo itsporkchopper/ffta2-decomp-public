@@ -7,7 +7,7 @@ extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 func_020ca90c(s32 a, u32 b, u32 c);
 extern void func_020a0708(s16 *x, s16 *y);
 extern s32 func_0209ffd4(u32 x, u32 y);
-extern void func_020ca4bc(void);
+extern void Touch_SuppressRelease(void);
 extern void func_020a2ae8(s32 a);
 extern void func_020904ec(u32 a, u32 b);
 static inline s32 inrect(s32 px, s32 py, s32 ry, s32 rx, s32 rw, s32 rh) {
@@ -176,7 +176,7 @@ done_x:
     }
 done_y:
     if ((s8)sf[6] != ox || (s8)sf[8] != oy) {
-        if (f != 0) func_020ca4bc();
+        if (f != 0) Touch_SuppressRelease();
         func_020a2ae8(6);
     }
     sf[6] = ox;

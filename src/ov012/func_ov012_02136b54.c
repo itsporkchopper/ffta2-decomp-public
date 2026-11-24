@@ -29,11 +29,11 @@ typedef struct {
 } O;
 
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern s32 func_020ca90c(void *, u32, u32);
-extern void func_020ca4bc(void);
+extern void Touch_SuppressRelease(void);
 extern void func_020b2844(A *, u32, s32);
 extern void func_ov012_0213669c(O *, u32, u32);
 extern void func_ov012_021365d4(O *, u32);
@@ -53,7 +53,7 @@ void func_ov012_02136b54(O *o)
 
     if (o->f84 != 2) return;
     keys = Pad_GetPressed();
-    if (func_020ca450() & 4) {
+    if (Touch_GetFlags() & 4) {
         if (Touch_GetPos(&x, &y) != 0) {
             r4 = HitRects_FindAt(o->f98, x, y, 4);
             r0 = func_020ca90c(o->f98, x, y);
@@ -66,7 +66,7 @@ void func_ov012_02136b54(O *o)
                     return;
                 case 4:
                     func_ov012_021365d4(o, 0x10000000);
-                    func_020ca4bc();
+                    Touch_SuppressRelease();
                     return;
                 case 3:
                     func_ov012_021365d4(o, 0x0fffffff);

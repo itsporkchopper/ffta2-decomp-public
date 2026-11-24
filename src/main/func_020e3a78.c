@@ -1,15 +1,15 @@
 #include "types.h"
 extern void UiObj_RequestDestroy(void *);
 extern s32 Battle_GetContext(void);
-extern s32 func_020643e8(void *);
+extern s32 UnitActor_AreAllQueuesEmpty(void *);
 extern s32 MsgGroup_GetLoadState(u32);
 extern s32 UiTexture_FindByName(u32);
 extern s32 func_020a3f2c(u32);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern s32 func_020a2a14(u32);
 extern s32 func_020a5178(void);
 extern s32 func_020cba64(void);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern s32 FileEntry_IsDone(u32);
 extern void FileEntry_Close(u32);
 extern s32 func_02042268(u32);
@@ -46,7 +46,7 @@ void func_020e3a78(O *o) {
     if (o->f8c & 0x1000) {
         s32 t;
         if (Battle_GetContext() == 0) t = 1;
-        else t = func_020643e8((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00);
+        else t = UnitActor_AreAllQueuesEmpty((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00);
         if (t != 0) {
             o->f90 |= 0x1000;
             o->f8c &= ~0x1000;
@@ -75,7 +75,7 @@ body1:
                 }
                 break;
             case 4:
-                if (func_020cae38() != 0) e->state = 0;
+                if (SystemData_PollLoads() != 0) e->state = 0;
                 break;
             case 5:
                 e->state = 0;
@@ -102,10 +102,10 @@ body1:
                 if (MsgGroup_GetLoadState(e->f4) == 2) e->state = 3;
                 break;
             case 4:
-                if (func_020cae38() != 0) e->state = 3;
+                if (SystemData_PollLoads() != 0) e->state = 3;
                 break;
             case 5:
-                if (func_020a3ef4() != 0) e->state = 3;
+                if (UiResource_AreLoadsComplete() != 0) e->state = 3;
                 break;
             case 6:
                 if (FileEntry_IsDone(e->fc) != 0) {

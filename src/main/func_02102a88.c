@@ -4,7 +4,7 @@ typedef struct { u8 n; u8 pad[3]; R *p; } L;
 typedef struct { u32 w; u16 h4; u16 h6; } T;
 typedef struct { u32 f0, f4, f8, fc; s8 f10; } G;
 extern G data_02131cf0;
-extern T data_02131d04[];
+extern T gSubOamBuffer[];
 extern u32 func_02086658(u32 a, u32 b);
 extern u32 func_02086644(u32 a, u32 b, u32 c, u32 d);
 extern void func_02102a2c(void);
@@ -19,7 +19,7 @@ u32 func_02102a88(s8 a, L *l, u8 dx, u8 dy, u32 a5, u32 a6, s32 a7, u32 a8)
     if (a < 0) {
         a = data_02131cf0.f10;
     }
-    tab = &data_02131d04[a];
+    tab = &gSubOamBuffer[a];
     goto cond;
 body:
     r = &l->p[n];

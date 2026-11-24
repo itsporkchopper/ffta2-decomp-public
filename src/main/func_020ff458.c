@@ -31,7 +31,7 @@ extern void func_020afc78(void *a, u32 b, u32 c);
 extern void func_020bd290(u32 a);
 extern u32 func_020b8978(u32 a);
 extern u32 func_020bc078(u32 a, u32 b);
-extern void func_020afb64(void *a, u8 b);
+extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern u32 func_020fc330(u32 a, u32 b);
 extern void func_020e655c(void *a, u32 b);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
@@ -121,7 +121,7 @@ c1:
     if (!o->fd8_2) o->h9e = func_020fc084(o->h9e, 1);
     func_020afc78(x, 0, func_020b8978(o->h9e));
     o->fd8_0 = func_020bc078(o->h9e, 0);
-    func_020afb64(UiElement_FindById((u8 *)o + 0x24, 0x61), 0);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)o + 0x24, 0x61), 0);
     i2 = 0;
     goto c2;
 b2:
@@ -138,10 +138,10 @@ b2:
         if (func_020fc330(i2 & 0xff, hh) != 0) cc->b2 = 0;
     }
     x = UiElement_FindById((u8 *)o + 0x24, t->h0);
-    func_020afb64(x, flag);
+    UiElement_SetVisibleWithChildren(x, flag);
     if (flag != 0) func_020afc78(x, 0, o->hb2[i2]);
     func_020e655c(x, mode);
-    func_020afb64(UiElement_FindById((u8 *)o + 0x24, t->h2), flag);
+    UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)o + 0x24, t->h2), flag);
     if (o->hb2[i2] > 0) {
         xx = UiElement_FindById((u8 *)o + 0x24, t->h6);
         xx->f8 &= ~0x400000;

@@ -59,16 +59,16 @@ extern u8 SaveData_GetByteVariable(u32);
 extern u8 *func_020cb7a8(s32);
 extern s32 func_020cad30(u32);
 extern s32 func_02055ab0(W *, u8 *);
-extern void func_0205668c(s32, u32);
+extern void Obj_DisableChoiceById(s32, u32);
 extern s32 func_0201d61c(void);
 extern void func_02053dd4(s32, R8 *);
 extern void func_020535b4(s32, s32, s32);
-extern void func_0205370c(s32);
+extern void Obj_RequestOpenById(s32);
 extern s32 Obj_GetStateById(s32);
-extern void func_020538e0(s32);
-extern void func_02053924(s32);
+extern void Obj_SetCurrentById(s32);
+extern void Obj_ClearCurrentById(s32);
 extern u32 func_02053a58(s32);
-extern void func_0201e80c(Self *, s32 *, s32);
+extern void Obj_CloseAndDestroy(Self *, s32 *, s32);
 extern void func_020cab04(Self *, u32);
 extern void func_0201f578(u32, u32);
 extern s32 func_02093c6c(s32);
@@ -176,17 +176,17 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     w.b1b = 0;
     buf[0] = w.cnt;
     h = func_02055ab0(&w, buf);
-    if (func_020d3a5c() < 0x5a && k >= 0) func_0205668c(h, k & 0xff);
-    if (func_0201d61c() != 0 && k >= 0) func_0205668c(h, k & 0xff);
+    if (func_020d3a5c() < 0x5a && k >= 0) Obj_DisableChoiceById(h, k & 0xff);
+    if (func_0201d61c() != 0 && k >= 0) Obj_DisableChoiceById(h, k & 0xff);
     func_02053dd4(h, &rr);
     func_020535b4(h, 0, (s16)(u16)(0x58 - (rr.b6 / 2)));
-    func_0205370c(h);
+    Obj_RequestOpenById(h);
     i = 1;
     tl1: if (Obj_GetStateById(h) != 2) {
         self->fn(i);
         goto tl1;
     }
-    func_020538e0(h);
+    Obj_SetCurrentById(h);
     r5 = 0;
     i = 1;
     for (;;) {
@@ -197,9 +197,9 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
         if (Obj_GetStateById(h) == 9) break;
         self->fn(i);
     }
-    func_02053924(h);
+    Obj_ClearCurrentById(h);
     i = func_02053a58(h);
-    func_0201e80c(self, &h, 0);
+    Obj_CloseAndDestroy(self, &h, 0);
     if (r5 != 0) {
         if (a == i) {
             func_020cab04(self, 0x21);

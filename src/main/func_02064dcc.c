@@ -5,7 +5,7 @@ extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 func_02062228(u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
-extern void func_020475bc(s32, s32);
+extern void Dir_FromDelta(s32, s32);
 void func_02064dcc(u32 a, s32 b, s32 c)
 {
     u32 buf[12];
@@ -45,5 +45,5 @@ done:
     }
     dx = (s8)((s8)Unit_GetBattleSlotProperty(found, 0x2e) - (s8)b);
     dy = (s8)((s8)Unit_GetBattleSlotProperty(found, 0x2f) - (s8)c);
-    func_020475bc(dx, dy);
+    Dir_FromDelta(dx, dy);
 }

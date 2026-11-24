@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; } E;
-extern E data_02132f3c[];
+extern E gResourceHeaps[];
 extern E data_02132f40[];
 extern char data_02132eb4[];
 extern struct { u32 f0; u32 f4; } data_02132ea0;
@@ -14,10 +14,10 @@ void func_0211431c(void)
     goto cond;
 body:
     if (i != 4) {
-        E *e = &data_02132f3c[i];
+        E *e = &gResourceHeaps[i];
         DList_FreeAllToPool(&e->f8, data_02132eb4);
         DList_FreeAllToPool(&e->fc, data_02132eb4);
-        data_02132f3c[i].f0 = 0;
+        gResourceHeaps[i].f0 = 0;
         data_02132f40[i].f0 = 0;
     }
     i++;

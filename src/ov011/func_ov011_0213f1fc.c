@@ -23,7 +23,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void Msg_CopyRecord(s32, void *);
 extern s32 func_02085774(s32);
 extern s32 func_02054da8(void *, void *);
-extern void func_0205370c(s32);
+extern void Obj_RequestOpenById(s32);
 
 s32 func_ov011_0213f1fc(s32 a, s32 *out, u32 f, u32 flags, u32 e) {
     Req s;
@@ -61,6 +61,6 @@ s32 func_ov011_0213f1fc(s32 a, s32 *out, u32 f, u32 flags, u32 e) {
     }
     s.f6 = f;
     r = func_02054da8(&s, buf);
-    func_0205370c(r);
+    Obj_RequestOpenById(r);
     return r;
 }

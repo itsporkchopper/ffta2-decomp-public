@@ -22,17 +22,17 @@ typedef struct {
     W w;
 } S;
 
-extern void func_02053924(u32 a);
+extern void Obj_ClearCurrentById(u32 a);
 extern void MsgGroup_Unload(s32 a);
 extern void func_020a2ae8(s32 a);
-extern void func_020e0b90(s32 a);
+extern void UiTextPanel_HideById(s32 a);
 extern void func_020e10c8(void);
 
 s32 func_020bf380(S *s)
 {
     switch (s->w.state) {
     case 0:
-        func_02053924(s->f84);
+        Obj_ClearCurrentById(s->f84);
         MsgGroup_Unload(0x2f);
         MsgGroup_Unload(0x1e);
         MsgGroup_Unload(0x1f);
@@ -40,8 +40,8 @@ s32 func_020bf380(S *s)
         s->f5b8 = 0;
         s->f5b4 = 0x10000007;
         func_020a2ae8(1);
-        func_020e0b90(0x10);
-        func_020e0b90(0x20);
+        UiTextPanel_HideById(0x10);
+        UiTextPanel_HideById(0x20);
         func_020e10c8();
         return 1;
     default:

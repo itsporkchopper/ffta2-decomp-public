@@ -9,7 +9,7 @@ extern u16 data_ov012_021374d8[];
 extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
 extern u8 *UiElement_FindById(u8 *, u32);
 extern void func_020b020c(u8 *, u32, s32);
-extern void func_020afb64(u8 *, u8);
+extern void UiElement_SetVisibleWithChildren(u8 *, u8);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void func_020b2574(O *, T *);
 extern void UiObj_ShowTree(O *);
@@ -31,7 +31,7 @@ s32 func_ov012_02134368(O *self, u32 *msg) {
         i = 0;
         goto cond;
     body:
-        func_020afb64(UiElement_FindById((u8 *)self + 0x24, data_ov012_021374d8[i]), *((u8 *)self + 0x84) == i);
+        UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)self + 0x24, data_ov012_021374d8[i]), *((u8 *)self + 0x84) == i);
         i++;
     cond:
         if (i < 2) goto body;

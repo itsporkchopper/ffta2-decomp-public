@@ -42,7 +42,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 func_020fc46c(O *o);
 extern u32 func_020fd044(W *w, u32 b);
 extern void *func_020e5238(u32 a, u32 b);
-extern void func_02042460(void *a, u32 b);
+extern void SndPlayer_Start(void *a, u32 b);
 extern void func_020f5950(u32 a);
 void func_020fd074(O *o, u32 b)
 {
@@ -85,7 +85,7 @@ void func_020fd074(O *o, u32 b)
     o->h9a = 3;
     if (((s32)(o->f9c << 31) >> 31) == 0) return;
     if (o->b90 != 1) return;
-    func_02042460(func_020e5238(o->f124, 0x2e), 0);
+    SndPlayer_Start(func_020e5238(o->f124, 0x2e), 0);
     func_020f5950(o->h84);
     o->h98 = 0x3c;
 }

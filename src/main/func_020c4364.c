@@ -12,7 +12,7 @@ extern u32 UnitActor_FindByUnit(u8 *g, u32 u);
 extern s32 func_020c0e98(O *o, u32 a, u32 b);
 extern s32 Unit_GetBattleSlotProperty(u32 u, s32 v);
 extern s32 func_0205d368(u8 *buf, u32 a, u32 x, u32 y);
-extern u16 func_0205ea6c(u32 u, s32 v);
+extern u16 Unit_GetNthWeapon(u32 u, s32 v);
 extern R *AbilityData_GetRecord(u32 b);
 extern s32 func_020c0300(u32 u, u32 b, u32 x, u32 y);
 extern C *func_020c2910(O *o, u32 x, u32 y);
@@ -51,7 +51,7 @@ s32 func_020c4364(O *o, u32 a, u32 b)
     ax = Unit_GetBattleSlotProperty(a, 0x2e) & 0xff;
     ay = Unit_GetBattleSlotProperty(a, 0x2f) & 0xff;
     cnt1 = func_0205d368(buf, a, ax, ay);
-    r = func_0205ea6c(o->u, 0);
+    r = Unit_GetNthWeapon(o->u, 0);
     n = (s16)o->b8 * (s16)o->b9;
     i = 0;
     goto ci;

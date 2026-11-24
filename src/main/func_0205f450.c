@@ -12,7 +12,7 @@ typedef struct E { u8 b0, b1, b2, b3; } E;
 #define FL(o) (*(float *)(b + (o)))
 
 extern s32 func_0205f014(void *a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g);
-extern void func_02059264(u8 *b, s32 x);
+extern void UnitActor_SetAnimationPaused(u8 *b, s32 x);
 extern void func_020a2b0c();
 extern void func_02090384(void *buf, s32 x, s32 y);
 extern u8 *Unit_GetBattleSlotProperty(u8 *o, s32 k);
@@ -41,7 +41,7 @@ extern s32 Unit_GetProperty(void *p, s32 k);
 extern void func_020248b8(s32 a, void *b, s32 c);
 extern void func_020248f8(s32 a, s32 b);
 extern s32 func_02027cec(s32 a, s32 b);
-extern s32 func_02064d9c(u8 *b);
+extern s32 UnitActor_GetDirection(u8 *b);
 
 s32 func_0205f450(u8 *a, u8 *b)
 {
@@ -81,7 +81,7 @@ top:
     case 0x20:
         if (S16(0x84) == 0) {
             if (func_0205f014(a, b, 1, cmd->b0, 0, 0, 0) == 0) return 0;
-            func_02059264(b, 1);
+            UnitActor_SetAnimationPaused(b, 1);
             if (U16(0xda) & 4) func_020a2b0c(0x2f);
             S32(0x8c) = S16(0x30) << 8;
             S32(0x90) = S16(0x32) << 8;
@@ -223,7 +223,7 @@ top:
             }
             if (func_0205f014(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
             func_02059618(b, 1);
-            func_02059264(b, 0);
+            UnitActor_SetAnimationPaused(b, 0);
             U8(0x87) = 2;
             S32(0x8c) = S16(0x32) << 12;
             S32(0x90) = 0x3000;
@@ -291,7 +291,7 @@ top:
             if (S16(0x32) < i) {
                 U8(0x87) = 5;
                 if (func_0205f014(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
-                func_02059264(b, 0);
+                UnitActor_SetAnimationPaused(b, 0);
                 S16(0x84) = S16(0x84) + 1;
                 MI_CpuFill8(b + 0x8c, 0, 0x14);
                 S32(0x8c) = S16(0x32) << 12;
@@ -312,7 +312,7 @@ top:
         case 4:
             if (S32(0x98) == 0) {
                 if (func_0205f014(a, b, 5, cmd->b0, 0, 0, 0) == 0) return 0;
-                func_02059264(b, 1);
+                UnitActor_SetAnimationPaused(b, 1);
                 S32(0x9c) = S16(0x30) << 8;
                 S32(0xa0) = S16(0x32) << 8;
                 S32(0xa4) = S16(0x34) << 8;
@@ -347,7 +347,7 @@ top:
                     } else {
                         U8(0x87) = 6;
                         func_02059618(b, 1);
-                        func_02059264(b, 0);
+                        UnitActor_SetAnimationPaused(b, 0);
                         MI_CpuFill8(b + 0x8c, 0, 0x14);
                         func_020a2b0c(0x32);
                         S32(0x8c) = S16(0x32) << 12;
@@ -477,9 +477,9 @@ top:
         break;
     case 0xff:
         if (S16(0x84) == 0) {
-            v = func_02064d9c(b);
+            v = UnitActor_GetDirection(b);
             if (func_0205f014(a, b, 1, v, 0, 0, 0) == 0) return 0;
-            func_02059264(b, 1);
+            UnitActor_SetAnimationPaused(b, 1);
             S16(0x84) = S16(0x84) + 1;
         }
         return 1;

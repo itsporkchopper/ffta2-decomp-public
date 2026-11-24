@@ -25,9 +25,9 @@ typedef struct {
 } Obj;
 
 extern u32 func_ov000_01fff668(void *, u32);
-extern V16 func_ov000_01fff130(void *, u32);
+extern V16 Curve_EvaluateVector(void *, u32);
 extern u32 func_ov000_01ffed38(void *, u32);
-extern void func_ov000_01ffe028(void *, void *, u32);
+extern void Mtx_BuildFromRotation(void *, void *, u32);
 extern void MTX_ScaleApply44(void *, void *, u32, u32, u32);
 
 #pragma opt_strength_reduction off
@@ -71,12 +71,12 @@ c1:
     i = 0;
     goto c2;
 b2:
-    t = func_ov000_01fff130(o->f8 + i * 0x34, o->f28);
+    t = Curve_EvaluateVector(o->f8 + i * 0x34, o->f28);
     o->f30[i] = t;
-    t2 = func_ov000_01fff130(o->fc + i * 0x34, o->f28);
+    t2 = Curve_EvaluateVector(o->fc + i * 0x34, o->f28);
     o->f34[i] = t2;
     o->f38[i] = func_ov000_01ffed38(o->f10 + i * 16, o->f28);
-    func_ov000_01ffe028(o->f30 + i, o->f3c + i * 64, 4);
+    Mtx_BuildFromRotation(o->f30 + i, o->f3c + i * 64, 4);
     {
         V16 *p = o->f34 + i;
         MTX_ScaleApply44(o->f3c + i * 64, o->f3c + i * 64, p->a, p->b, p->c);

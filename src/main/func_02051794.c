@@ -5,7 +5,7 @@
 #pragma opt_strength_reduction off
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_02085414(s32 a, s32 b);
+extern s32 Text_GetLineWidth(s32 a, s32 b);
 extern s32 func_020855cc(s32 a);
 extern void *Heap_AllocById(s32 a, s32 b);
 extern s32 _s32_div_f(s32 a, s32 b);
@@ -130,7 +130,7 @@ void func_02051794(S *s, C *c, s32 mode, P pp)
     goto c1;
 b1:
     {
-        u32 w = func_02085414(c->p[i], z);
+        u32 w = Text_GetLineWidth(c->p[i], z);
         if (mw < w) mw = w;
     }
     i++;
@@ -195,7 +195,7 @@ b2:
             case 2: {
                 s32 v;
                 if (d.f15c.f2 == 1) v = func_020855cc(c->q[i]);
-                else v = func_02085414(c->q[i], 0);
+                else v = Text_GetLineWidth(c->q[i], 0);
                 if (s->f68d < c->f0) d.x = s->x + s->w - 0x12 - pb - v;
                 else d.x = s->x + s->w - 8 - pb - v;
                 break;

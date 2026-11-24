@@ -4,11 +4,11 @@
 typedef struct { u8 pad[4]; u16 f4; } H;
 typedef struct { u32 f0; u32 *f4; s32 k[10]; } S30;
 
-extern u8 *data_ov008_02139b40;
-extern u16 *func_020cb648(u32 a);
+extern u8 *gShop;
+extern u16 *ItemRecipe_GetData(u32 a);
 extern void func_0210cd8c(u32 a, u32 b, u32 c);
 
-#define G data_ov008_02139b40
+#define G gShop
 
 void func_ov008_02134cfc(u32 a)
 {
@@ -32,16 +32,16 @@ b2:
     if (v != 1 && v != 2) goto n2;
     {
         switch (j) {
-        case 0: t = func_020cb648(((u16 *)s->f4)[2]); break;
-        case 1: t = func_020cb648(((u16 *)s->f4)[4]); break;
-        case 2: t = func_020cb648(((u16 *)s->f4)[6]); break;
-        case 3: t = func_020cb648(((u16 *)s->f4)[8]); break;
-        case 4: t = func_020cb648(((u16 *)s->f4)[10]); break;
-        case 5: t = func_020cb648(((u16 *)s->f4)[12]); break;
-        case 6: t = func_020cb648(((u16 *)s->f4)[14]); break;
-        case 7: t = func_020cb648(((u16 *)s->f4)[16]); break;
-        case 8: t = func_020cb648(((u16 *)s->f4)[18]); break;
-        case 9: t = func_020cb648(((u16 *)s->f4)[20]); break;
+        case 0: t = ItemRecipe_GetData(((u16 *)s->f4)[2]); break;
+        case 1: t = ItemRecipe_GetData(((u16 *)s->f4)[4]); break;
+        case 2: t = ItemRecipe_GetData(((u16 *)s->f4)[6]); break;
+        case 3: t = ItemRecipe_GetData(((u16 *)s->f4)[8]); break;
+        case 4: t = ItemRecipe_GetData(((u16 *)s->f4)[10]); break;
+        case 5: t = ItemRecipe_GetData(((u16 *)s->f4)[12]); break;
+        case 6: t = ItemRecipe_GetData(((u16 *)s->f4)[14]); break;
+        case 7: t = ItemRecipe_GetData(((u16 *)s->f4)[16]); break;
+        case 8: t = ItemRecipe_GetData(((u16 *)s->f4)[18]); break;
+        case 9: t = ItemRecipe_GetData(((u16 *)s->f4)[20]); break;
         }
         func_0210cd8c(a, t[0], 1);
         func_0210cd8c(a, t[1], 1);

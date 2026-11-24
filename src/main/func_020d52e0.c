@@ -22,7 +22,7 @@ typedef struct { s16 s[8]; u16 c[4]; s32 w[8]; } Q;
 
 extern R *func_020d4b58(u32);
 extern Cr *func_020d4bb0(u32);
-extern void func_0208fac0(s16 *, s16 *);
+extern void Map_GetViewPosition(s16 *, s16 *);
 extern s32 func_0208fc5c(void);
 extern void func_0208fb04(s16 *);
 extern void func_ov000_01ffd06c(s32, s32, s32, s32);
@@ -127,7 +127,7 @@ void func_020d52e0(S *s)
     W(0x4000444, 0);
     W(0x40004a8, 0x20000000);
     W(0x40004a4, ((s->fl.f4 ? 0x8000 : 0) | ((r4->f8 * 16) | 0xc0)) | (alpha << 16));
-    func_0208fac0(&sx, &sy);
+    Map_GetViewPosition(&sx, &sy);
     xx = sx;
     xr = (s16)(xx + limx);
     wd = s->h16 - s->h12;

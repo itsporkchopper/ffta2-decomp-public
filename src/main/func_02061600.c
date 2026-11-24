@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s32 func_020ca450(void);
+extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *x, u8 *y);
 extern s32 func_020ca90c(s32 a, s32 x, s32 y);
 extern void func_020a0708(s16 *x, s16 *y);
-extern s32 func_020e0cc0(s32 a);
+extern s32 UiTextPanel_GetTouchStateById(s32 a);
 
 typedef struct W { u8 y, x; s16 cy, cx; } W;
 
@@ -25,13 +25,13 @@ s32 func_02061600(s32 r)
 {
     W w;
 
-    if (func_020ca450() & 2) {
+    if (Touch_GetFlags() & 2) {
         if (Touch_GetPos(&w.x, &w.y) != 0) {
             if (func_020ca90c(0, w.x, w.y) == 0) {
                 func_020a0708(&w.cx, &w.cy);
                 if (inb(w.cx, w.cy, &w) != 0) r = 1;
             } else {
-                if (func_020e0cc0(3) == 3) r = 2;
+                if (UiTextPanel_GetTouchStateById(3) == 3) r = 2;
             }
         }
     }

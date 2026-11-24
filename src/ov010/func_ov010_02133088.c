@@ -42,7 +42,7 @@ typedef struct {
 
 extern G *gTitle;
 extern u16 data_ov010_02135728[];
-#define SET(id, v) func_020afb64(UiElement_FindById(o->sub, id), v)
+#define SET(id, v) UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, id), v)
 extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
@@ -50,9 +50,9 @@ extern W *UiElement_FindById(void *a, u32 b);
 extern void func_020afbc0(void *a, u32 b);
 extern void func_020afd68(void *a);
 extern void func_020afd00(void *a, u32 b);
-extern void func_020afb64(void *a, u32 b);
-extern void func_020ca704(void *a);
-extern void func_020ca730(void *a, void *b, u32 c);
+extern void UiElement_SetVisibleWithChildren(void *a, u32 b);
+extern void HitRects_Init(void *a);
+extern void HitRects_Add(void *a, void *b, u32 c);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
 #pragma opt_lifetimes off
@@ -71,7 +71,7 @@ u32 func_ov010_02133088(O *o, u32 *b)
             r = func_020b1084(o->sub, v, 1, o);
         }
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
-        func_020ca704(o->w7c);
+        HitRects_Init(o->w7c);
         i = 0;
         goto cond1;
     body1: {
@@ -81,7 +81,7 @@ u32 func_ov010_02133088(O *o, u32 *b)
             rect[1] = o->y + w->he;
             rect[2] = w->h10 + (o->x + w->hc);
             rect[3] = w->h12 + (o->y + w->he);
-            func_020ca730(o->w7c, rect, 1);
+            HitRects_Add(o->w7c, rect, 1);
         }
         i++;
     cond1:

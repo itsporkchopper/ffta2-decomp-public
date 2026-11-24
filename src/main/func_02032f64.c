@@ -76,7 +76,7 @@ typedef struct {
 extern void func_02031bf8(void *o, void *x, u8 *out);
 extern void func_ov000_01ffeb28(void *a, void *b, void *c);
 extern s32 func_ov000_01fff668(void *p, s32 n);
-extern s32 func_ov000_01ffeff4(void *p, s32 n);
+extern s32 Curve_EvaluateChannel(void *p, s32 n);
 extern s32 func_ov000_01ffed38(void *p, s32 n);
 extern u8 *func_ov000_01fffb84(void *a, void *b, void *c, s32 d);
 extern s32 func_02035660(S *s, T *t, Q *q);
@@ -170,11 +170,11 @@ body:
         rr = func_ov000_01fff668(q->e[i].f34, F(s32, 0x28));
         t.a_100[j] = rr;
         dead = rr;
-        t.f48[j].a = func_ov000_01ffeff4(q->e[i].f0, F(s32, 0x28));
-        t.f48[j].b = func_ov000_01ffeff4(q->e[i].f10, F(s32, 0x28));
+        t.f48[j].a = Curve_EvaluateChannel(q->e[i].f0, F(s32, 0x28));
+        t.f48[j].b = Curve_EvaluateChannel(q->e[i].f10, F(s32, 0x28));
         t.f48[j].a = t.f48[j].a + ((OView *)o)->offsets[i].a;
         t.f48[j].b = t.f48[j].b + ((OView *)o)->offsets[i].b;
-        t.a_198[j] = func_ov000_01ffeff4(q->e[i].f78, F(s32, 0x28));
+        t.a_198[j] = Curve_EvaluateChannel(q->e[i].f78, F(s32, 0x28));
         t.cnt++;
         j++;
     }
@@ -185,7 +185,7 @@ cond:
     if (t.cnt == 0) return;
     if (q->f4d0_4 != 0) goto flagged;
     F(s32, 0x250) = 0;
-    n = func_ov000_01ffeff4(q->f130, F(s32, 0x28));
+    n = Curve_EvaluateChannel(q->f130, F(s32, 0x28));
     t.f1ac = n;
     if (n <= 0) goto nonpositive;
     F(s32, 0x250) = n;

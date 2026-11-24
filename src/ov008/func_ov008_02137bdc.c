@@ -31,13 +31,13 @@ extern u32 data_ov008_02139b78[];
 extern u16 data_ov008_02139b94[];
 extern s16 data_ov008_02139c6c[];
 extern s16 data_ov008_02139c7c[];
-extern u8 *data_ov008_02139b40;
+extern u8 *gShop;
 extern u8 data_ov008_02139b6d[];
 extern u8 data_ov008_02139b90[];
 extern u8 data_ov008_02139ba0[];
 
 extern R *func_020cb60c(u32 v);
-extern u16 *func_020cb648(s32 v);
+extern u16 *ItemRecipe_GetData(s32 v);
 extern void func_020a2b54(u32 v);
 extern void func_020a2ae8(u32 v);
 extern void func_020a2b30(u32 v);
@@ -53,7 +53,7 @@ extern u32 func_020f151c(u32 v);
 #define FILL(k) \
     if (r->e[k].id != 0) { \
         ids[k] = r->e[k].id; \
-        vals[k] = func_020cb648(ids[k]); \
+        vals[k] = ItemRecipe_GetData(ids[k]); \
         cnt[k] = r->e[k].n; \
     }
 
@@ -109,7 +109,7 @@ void func_ov008_02137bdc(u32 a0, u32 a1)
     FILL(9)
     ((volatile u8 *)data_ov008_02139b6d)[idx] = 0;
     ((volatile S *)&data_ov008_02139b60)->f8 = 0;
-    *(u16 *)(data_ov008_02139b40 + 0x18ba) = data_ov008_02139b60.f13 = 0;
+    *(u16 *)(gShop + 0x18ba) = data_ov008_02139b60.f13 = 0;
     data_ov008_02139b60.flag1 = 0;
     data_ov008_02139b60.f14 = 0;
     i = 0;
@@ -142,7 +142,7 @@ body:
             data_ov008_02139b60.f14 = 1 << (cnt[i] - 1);
             data_ov008_02139b60.f8 = ids[i];
             data_ov008_02139b60.f13 = cnt[i];
-            *(u16 *)(data_ov008_02139b40 + 0x18ba) = ids[i];
+            *(u16 *)(gShop + 0x18ba) = ids[i];
             func_020a2b30(0x1b);
         }
     }

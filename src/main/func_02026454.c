@@ -18,7 +18,7 @@ extern void func_ov000_01ffe318(u32);
 extern void func_02028040(void);
 extern void func_02026ea0(u32);
 extern void func_020d6c9c(u32);
-extern void func_020304c8(void);
+extern void Mem_ResetAllocMode(void);
 extern void func_02036c9c(void);
 
 void func_02026454(void)
@@ -42,6 +42,6 @@ void func_02026454(void)
     *d = (*d & ~0x3000) | 4;
     *(vu16 *)0x4000340 = 0;
     *d = (*d & ~0x3000) | 8;
-    func_020304c8();
+    Mem_ResetAllocMode();
     func_02036c9c();
 }

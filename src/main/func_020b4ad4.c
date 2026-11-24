@@ -44,7 +44,7 @@ typedef struct Rc {
 extern I *UiElement_FindById(void *p, u32 id);
 extern s32 func_020b3968(W *w);
 extern s32 func_020b397c(W *w);
-extern void func_020ca730(void *dst, Rc *r, s32 n);
+extern void HitRects_Add(void *dst, Rc *r, s32 n);
 
 #pragma opt_lifetimes off
 void func_020b4ad4(W *w, void *dst, u32 id, u8 flags)
@@ -93,7 +93,7 @@ ibody:
     r.b = y;
     r.d = yb;
     r.c = r.a + cw;
-    func_020ca730(dst, &r, flags);
+    HitRects_Add(dst, &r, flags);
     col++;
     n++;
 icond:

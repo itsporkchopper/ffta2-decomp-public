@@ -1,0 +1,30 @@
+#include "types.h"
+
+extern BOOL func_0205ec1c(void *o);
+extern void func_0203edc8(void *a, u32 b);
+
+typedef struct {
+    u8 pad[0x10];
+    void *f10;
+} Q;
+
+typedef struct {
+    u8 pad[0x74];
+    Q *f74;
+    u8 pad2[0xda - 0x78];
+    u16 da;
+} O;
+
+BOOL UnitActor_SetPaletteUpdatesEnabled(O *o, u32 v)
+{
+    BOOL old = func_0205ec1c(o);
+    if (v != 0) {
+        o->da &= ~8;
+    } else {
+        o->da |= 8;
+    }
+    if (o->f74 != 0) {
+        func_0203edc8(o->f74->f10, v);
+    }
+    return old;
+}

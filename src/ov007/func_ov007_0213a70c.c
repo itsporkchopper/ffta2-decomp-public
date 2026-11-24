@@ -67,17 +67,17 @@ typedef struct {
 extern u16 data_ov007_021426ca[];
 extern u8 data_ov007_02142970[];
 extern Ob *UiElement_FindById(void *a, u32 b);
-extern void func_020afb64(void *a, u8 b);
+extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern void func_020b020c(void *a, u32 b, u32 c);
 extern void func_020afc78(void *a, u32 b, u32 c);
 extern u32 func_020f5230(u32 a);
 extern Q *func_0206d78c(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, void *c);
-extern u32 func_0204ab94(u32 a);
+extern u32 Text_GetSizeWithTerminator(u32 a);
 extern void func_0204acf4(void *a, u32 b, u32 c);
 extern void func_020b02dc(void *a, u32 b, u32 c);
-extern void func_020b0b90(void *a, u32 b);
+extern void UiImage_SetTextureRectIndex(void *a, u32 b);
 
 u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     Ob *sp4;
@@ -110,7 +110,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     if (a->f6) {
         r7 = 0;
     }
-    func_020afb64(sp0, r7);
+    UiElement_SetVisibleWithChildren(sp0, r7);
     r7 = 0;
     r5 = UiElement_FindById(b, 0x13);
     sp0 = UiElement_FindById(b, 0x14);
@@ -138,7 +138,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     }
     r5->b22 = r7;
     if (r7 == 0) {
-        func_020afb64(sp0, r7);
+        UiElement_SetVisibleWithChildren(sp0, r7);
     }
     if (r4 != 0 && ((u32 *)((u8 *)a + 0x394))[d] != 0) {
         Q *q = func_0206d78c(((u32 *)((u8 *)a + 0x394))[d]);
@@ -170,8 +170,8 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
             t7 = Msg_GetString(0x42a4, 0, &sp8);
         }
         t11 = Msg_GetString((u16)(r4->f2 + 0xfa0), 0, 0);
-        r5 = (Ob *)func_0204ab94(t7);
-        n0 = func_0204ab94(t11);
+        r5 = (Ob *)Text_GetSizeWithTerminator(t7);
+        n0 = Text_GetSizeWithTerminator(t11);
         if ((u32)r5 + n0 > 0x3e) {
             func_020b02dc(r6, t7, sp8);
         } else {
@@ -189,7 +189,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     if (a->f6) {
         r7 = 0;
     }
-    func_020afb64(sp0, r7);
+    UiElement_SetVisibleWithChildren(sp0, r7);
     if (r4 != 0) {
         i = 0;
         goto cond;
@@ -197,7 +197,7 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
         r5 = UiElement_FindById(b, data_ov007_021426ca[i]);
         r7 = 0;
         if (i < r4->f3) {
-            func_020b0b90(r5, i < r4->f4 ? 0x44 : 0x45);
+            UiImage_SetTextureRectIndex(r5, i < r4->f4 ? 0x44 : 0x45);
             r7 = 1;
         }
         if (a->f6) {
@@ -228,6 +228,6 @@ u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
     if (a->f6) {
         r7 = 0;
     }
-    func_020afb64(sp0, r7);
+    UiElement_SetVisibleWithChildren(sp0, r7);
     return 1;
 }

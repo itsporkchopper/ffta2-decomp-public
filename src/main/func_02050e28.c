@@ -21,7 +21,7 @@ typedef struct O {
 } O;
 extern s32 func_020ca6e0(s32 v);
 extern void func_0204c98c(void *p, s32 a, s32 b, s32 c, s16 *out);
-extern void func_020ca730(s32 h, s32 *r, s32 n);
+extern void HitRects_Add(s32 h, s32 *r, s32 n);
 extern void HitRects_Register(s32 h);
 
 #pragma opt_lifetimes off
@@ -47,7 +47,7 @@ void func_02050e28(O *o)
         rc[2] = x0 + w;
         rc[1] = out[0];
         rc[3] = out[0] + 0x10;
-        func_020ca730(o->f19c, rc, 1);
+        HitRects_Add(o->f19c, rc, 1);
         i++;
     cond:
         if (i < o->b68d) goto body;
@@ -56,13 +56,13 @@ void func_02050e28(O *o)
             rc[1] = o->y + o->h904 + 9;
             rc[2] = rc[0] + 0xc;
             rc[3] = rc[1] + o->b699 - 0x12;
-            func_020ca730(o->f19c, rc, 2);
+            HitRects_Add(o->f19c, rc, 2);
             rc[1] = o->y + o->h904 - 2;
             rc[3] = rc[1] + 0xb;
-            func_020ca730(o->f19c, rc, 2);
+            HitRects_Add(o->f19c, rc, 2);
             rc[1] = o->y + o->h904 + o->b699 - 9;
             rc[3] = rc[1] + 0xb;
-            func_020ca730(o->f19c, rc, 2);
+            HitRects_Add(o->f19c, rc, 2);
         }
         HitRects_Register(o->f19c);
     }

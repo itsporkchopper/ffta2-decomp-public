@@ -3,22 +3,22 @@ typedef struct { s32 x, y, z; } V;
 extern void *UnitActor_GetUnit(void *o);
 extern u32 Unit_GetBattleSlotProperty(void *o, s32 n);
 extern u32 Unit_GetProperty(void *o, s32 n);
-extern void func_0205d9f8(void *o, u8 *a, u8 *b);
-extern s32 func_020475bc(s32 a, s32 b);
-extern s32 func_02064d9c(void *o);
+extern void UnitActor_GetTilePosition(void *o, u8 *a, u8 *b);
+extern s32 Dir_FromDelta(s32 a, s32 b);
+extern s32 UnitActor_GetDirection(void *o);
 extern s32 func_02064510(s32 a, s32 b);
 extern s32 func_02062464(void *o);
 extern s32 func_020623ec(void *o);
 extern void func_02059be4(void *a, void *n, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void func_02059b60(void *a, void *n, s32 f);
-extern void func_02059264(void *o, s32 v);
+extern void UnitActor_SetAnimationPaused(void *o, s32 v);
 extern void func_02059694(void *o, s32 v);
 extern s32 func_020429d8(s16 a, s16 b, s16 c, s16 d, void *t);
 extern s32 func_02042924(s32 x, s32 y, void *t);
 extern void VEC_Subtract(V *a, V *b, V *out);
 extern void VEC_MultAdd(s32 t, V *dir, V *base, V *out);
 extern s32 FX_Div(s32 a, s32 b);
-extern void func_0205e984(void *o, u32 v);
+extern void UnitActor_SetColor(void *o, u32 v);
 extern void UnitActor_SetAlpha(void *o, u32 v);
 extern BOOL func_0205a4c4(void *o);
 extern void func_020a2b0c(s32 n);
@@ -61,11 +61,11 @@ void func_0205a7ac(Ctx *c)
 
     s->obj->ff4 |= 0x80;
     t = Unit_GetBattleSlotProperty(UnitActor_GetUnit(s->obj), 0x45);
-    func_0205d9f8(s->obj, &b11, &b10);
-    r4 = func_020475bc((s8)(s->x - b11), (s8)(s->y - b10));
-    r7 = func_02064510(r4, func_02064d9c(s->obj));
+    UnitActor_GetTilePosition(s->obj, &b11, &b10);
+    r4 = Dir_FromDelta((s8)(s->x - b11), (s8)(s->y - b10));
+    r7 = func_02064510(r4, UnitActor_GetDirection(s->obj));
     r4 = func_02062464(UnitActor_GetUnit(s->obj));
-    func_02059be4(s->a, s->obj, r4, func_02064d9c(s->obj), (r7 | 0x82) & 0xff, 0, 1);
+    func_02059be4(s->a, s->obj, r4, UnitActor_GetDirection(s->obj), (r7 | 0x82) & 0xff, 0, 1);
     rx = (s16)(s->x * 32 + 16);
     ry = (s16)(s->y * 32 + 16);
     bx = (s16)(b11 * 32 + 16);
@@ -96,7 +96,7 @@ lc:
         r4 = 1;
         w1:
         if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w1; }
-        func_02059264(s->obj, 0);
+        UnitActor_SetAnimationPaused(s->obj, 0);
         func_02059b60(s->a, s->obj, 1);
         goto end;
     }
@@ -120,7 +120,7 @@ l1:
             v = (s32)(((s64)v * 0x1f000 + 0x800) >> 12);
             if (v < 0) v = 0;
             r4 = v >> 12;
-            func_0205e984(s->obj, (u16)(r4 | (r4 << 5) | (r4 << 10)));
+            UnitActor_SetColor(s->obj, (u16)(r4 | (r4 << 5) | (r4 << 10)));
             if (r4 < 8) r4 = 8;
             UnitActor_SetAlpha(s->obj, r4 & 0xff);
             c->yield(1);
@@ -143,19 +143,19 @@ l2:
     r4 = s->m;
     if (r4 == 0 && s->fn == 0) goto ac00;
     if (s->fn == 0) func_0206ee84(UnitActor_GetUnit(s->obj), r4, 0, 0);
-    func_02059264(s->obj, 0);
+    UnitActor_SetAnimationPaused(s->obj, 0);
     func_020a2b0c(0x12);
     r4 = func_020623ec(UnitActor_GetUnit(s->obj));
-    func_02059be4(s->a, s->obj, r4, func_02064d9c(s->obj), 2, 0, 1);
+    func_02059be4(s->a, s->obj, r4, UnitActor_GetDirection(s->obj), 2, 0, 1);
     func_02059b60(s->a, s->obj, 1);
     goto end;
 ac00:
     func_02059b60(s->a, s->obj, 1);
-    func_02059be4(s->a, s->obj, 3, func_02064d9c(s->obj), 0, 0, 1);
+    func_02059be4(s->a, s->obj, 3, UnitActor_GetDirection(s->obj), 0, 0, 1);
     goto end;
 special:
     r4 = ((r8 - (r6 << 12)) >> 1) + (r6 << 12);
-    func_02059be4(s->a, s->obj, 5, func_02064d9c(s->obj), 4, 0, 1);
+    func_02059be4(s->a, s->obj, 5, UnitActor_GetDirection(s->obj), 4, 0, 1);
     func_020a2b0c(0x30);
     r9 = 1;
 w2:
@@ -188,7 +188,7 @@ l4:
     }
     s->obj->z = r6;
     func_02059b60(s->a, s->obj, 1);
-    func_02059be4(s->a, s->obj, 3, func_02064d9c(s->obj), 0, 0, 1);
+    func_02059be4(s->a, s->obj, 3, UnitActor_GetDirection(s->obj), 0, 0, 1);
     r4 = 1;
 w3:
     if (func_0205a4c4(s->obj) == 0) { c->yield(r4); goto w3; }

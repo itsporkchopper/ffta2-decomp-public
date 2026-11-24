@@ -19,10 +19,10 @@ extern u32 func_02093c0c(void);
 extern u32 func_02093c1c(void);
 extern void func_02085078(u32 a, u32 b, u32 c, void *d);
 extern u32 func_02054da8(void *a, void *b);
-extern void func_0205370c();
+extern void Obj_RequestOpenById();
 extern s32 Obj_GetStateById(u32 a);
 extern void func_02053a58(u32 a);
-extern void func_0205361c(void *p);
+extern void Obj_DestroyById(void *p);
 extern void func_020991a8(S *s);
 void func_0209a114(S *s)
 {
@@ -67,7 +67,7 @@ void func_0209a114(S *s)
         t = func_02093c0c();
         func_02085078(t, func_02093c1c(), o->f10, b);
         o->f8 = func_02054da8(&w, b);
-        func_0205370c();
+        Obj_RequestOpenById();
         o->fd = 2;
         break;
     }
@@ -76,7 +76,7 @@ void func_0209a114(S *s)
         case 5:
             func_02053a58(o->f8);
             func_020916d0();
-            func_0205361c(&o->f8);
+            Obj_DestroyById(&o->f8);
             break;
         case 6: o->fd = 4; break;
         }

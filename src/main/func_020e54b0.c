@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern void func_020538e0(s32 v);
-extern void func_02053924(s32 v);
+extern void Obj_SetCurrentById(s32 v);
+extern void Obj_ClearCurrentById(s32 v);
 
 void func_020e54b0(u8 *o, s32 flag)
 {
@@ -22,6 +22,6 @@ void func_020e54b0(u8 *o, s32 flag)
         break;
     }
     if (v == -1) return;
-    if (flag) func_020538e0(v);
-    else func_02053924(v);
+    if (flag) Obj_SetCurrentById(v);
+    else Obj_ClearCurrentById(v);
 }

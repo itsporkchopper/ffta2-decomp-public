@@ -39,7 +39,7 @@ extern void func_0209475c(void);
 extern void func_020a0670(s32);
 extern void func_020a06a0(s16 *, s32, s16 *);
 extern void func_02091a04(u8, u8);
-extern void func_0208fac0(s16 *, s16 *);
+extern void Map_GetViewPosition(s16 *, s16 *);
 extern void func_02091a4c(s16, s16);
 extern void func_02096050(void);
 extern void func_0208580c(s32);
@@ -48,7 +48,7 @@ extern u8 *Battle_GetContext(void);
 extern F *func_020bca7c(void);
 extern void func_0206d94c(s32);
 extern void func_02094458(u32, u32);
-extern s32 func_020643e8(u8 *);
+extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *, u32);
 extern void func_0206eb8c(u32);
 extern s32 func_0206da64(u32);
@@ -56,19 +56,19 @@ extern void func_0206d9d4(u32);
 extern void Task_Kill(u32);
 extern s32 func_020894c8(void);
 extern s32 func_020907c0(u32);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern s32 func_02088a04(void);
 extern s32 func_02088a1c(void);
 extern void func_020887f8(void);
 extern s32 func_020888c0(void);
 extern u32 func_020a4850(const char *, s32);
-extern s32 func_020a3ef4(void);
+extern s32 UiResource_AreLoadsComplete(void);
 extern void func_020dfe44(s32);
 extern s32 func_02098e98(void);
 extern u32 func_02091750(void);
 extern s32 func_020575b8(void);
 extern void func_02091a7c(void);
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(u32);
 
 void func_020992b4(A *a)
@@ -178,7 +178,7 @@ void func_020992b4(A *a)
             s16 s6, s4, s2, s0;
             func_020a06a0(&s6, 0, &s4);
             func_02091a04(s6, s4);
-            func_0208fac0(&s2, &s0);
+            Map_GetViewPosition(&s2, &s0);
             func_02091a4c(s2, s0);
             func_02096050();
             func_0208580c(0);
@@ -212,7 +212,7 @@ void func_020992b4(A *a)
     case 28:
         if (((volatile T *)t)->f8 == 0) {
             if (Battle_GetContext() == 0) r = 1;
-            else r = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
+            else r = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
             if (r != 0) t->fd = 1;
         } else {
             if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, t->f8) == 0) return;
@@ -241,7 +241,7 @@ void func_020992b4(A *a)
         if (func_020907c0(t->fc) != 0) t->fd = 1;
         return;
     case 32:
-        if (func_020cae38() == 0) return;
+        if (SystemData_PollLoads() == 0) return;
         if (func_020a2a14(2) != 0) t->fd = 1;
         return;
     case 31:
@@ -261,7 +261,7 @@ void func_020992b4(A *a)
             t->fc = 3;
             return;
         case 3:
-            if (func_020a3ef4() == 0) return;
+            if (UiResource_AreLoadsComplete() == 0) return;
             func_020dfe44(0);
             t->fd = 1;
             return;
@@ -273,7 +273,7 @@ void func_020992b4(A *a)
             if (func_02098e98() != 0) t->fc = 1;
             return;
         case 1:
-            if (func_020cae38() == 0) return;
+            if (SystemData_PollLoads() == 0) return;
             if (func_020a2a14(2) == 0) return;
             func_020887f8();
             t->fc = 2;
@@ -285,7 +285,7 @@ void func_020992b4(A *a)
             t->fc = 3;
             return;
         case 3:
-            if (func_020a3ef4() == 0) return;
+            if (UiResource_AreLoadsComplete() == 0) return;
             func_020dfe44(0);
             t->fd = 1;
             return;
@@ -311,7 +311,7 @@ void func_020992b4(A *a)
         t->fd = 1;
         return;
     case 44:
-        if (func_02020014() == 0) return;
+        if (FileEntry_AreAllDone() == 0) return;
         func_02020070(t->f8);
         t->fd = 1;
         return;

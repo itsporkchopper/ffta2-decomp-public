@@ -3,8 +3,8 @@
 typedef struct { u8 pad[0xc]; void (*wait)(u32 n); } V;
 
 extern void func_0206e8f8(u32 a, u32 c, u32 n);
-extern void func_0206e6ac(u32 a, u32 b, u32 c, u32 z, u32 y);
-extern u32 func_0206deac(u32 a);
+extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 z, u32 y);
+extern u32 Unit_GetDirection(u32 a);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *p, u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 k);
@@ -16,9 +16,9 @@ void func_0207c49c(u32 a, u32 b, u32 c, V *v)
     u32 h;
     if (c != 0xff) {
         func_0206e8f8(a, c, 4);
-        func_0206e6ac(a, b, c, 0, 0);
+        UnitActor_QueueAnimationByUnit(a, b, c, 0, 0);
     } else {
-        func_0206e6ac(a, b, func_0206deac(a), 0, 0);
+        UnitActor_QueueAnimationByUnit(a, b, Unit_GetDirection(a), 0, 0);
     }
     do {
         v->wait(1);

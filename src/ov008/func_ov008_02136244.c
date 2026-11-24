@@ -16,7 +16,7 @@ typedef struct {
     u32 o8c;
     u32 o90;
 } O;
-extern G data_ov008_02139b40;
+extern G gShop;
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
 extern void func_020b02dc(u32 a, u32 b, u32 c);
 extern u32 func_0204b328(u32 a);
@@ -32,7 +32,7 @@ void func_ov008_02136244(O *o)
         return;
     }
     o->f = 0;
-    p = data_ov008_02139b40.p;
+    p = gShop.p;
     q = &p->v[p->f19d];
     fl = p->f19c;
     x = *q;

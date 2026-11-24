@@ -25,16 +25,16 @@ extern void func_020700dc(s32);
 extern s32 func_020701f8(s32);
 extern void func_02070174(s32);
 extern void func_020a2b0c(s32);
-extern s32 func_0206deac(s32);
-extern void func_0206e6ac(s32, s32, s32, s32, s32);
-extern void func_0206e100(s32);
+extern s32 Unit_GetDirection(s32);
+extern void UnitActor_QueueAnimationByUnit(s32, s32, s32, s32, s32);
+extern void UnitActor_QueueAnimationWaitByUnit(s32);
 extern s32 UnitActor_IsQueueEmptyByUnit(s32, s32);
 extern void Unit_SetFlag(s32, s32, s32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_020adbe4(void);
 extern void func_020ad788(void);
-extern void func_020642b0(s32, s32, s32);
-extern s32 func_0205ea6c(s32, s32);
+extern void UnitActor_QueueStateAnimationByUnit(s32, s32, s32);
+extern s32 Unit_GetNthWeapon(s32, s32);
 extern s32 func_020621f8(s32);
 extern s32 func_0205d8b0(s32);
 extern s32 Unit_TestFlag(s32, s32);
@@ -63,7 +63,7 @@ extern void func_0206cf80(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_020adb38(void);
 extern s32 func_020b82c8(s32, s32);
 extern void func_0206c760(s32, s32, s32, s32);
-extern s32 func_020643e8(s32);
+extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern void func_020660f4(s32, s32, s32);
 
 #define WAIT_ON(cond) \
@@ -109,9 +109,9 @@ B:
     L2: {
         func_02070174(Battle_GetContext() + 0x6c + 0xc400);
         func_020a2b0c(0x2a);
-        tmp = func_0206deac(a);
-        func_0206e6ac(a, 0x27, tmp, 0, 0);
-        func_0206e100(a);
+        tmp = Unit_GetDirection(a);
+        UnitActor_QueueAnimationByUnit(a, 0x27, tmp, 0, 0);
+        UnitActor_QueueAnimationWaitByUnit(a);
         goto c1;
     b1:
         (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
@@ -122,7 +122,7 @@ B:
         if (func_020adbe4() != 0) {
             func_020ad788();
         }
-        func_020642b0(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
+        UnitActor_QueueStateAnimationByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, a, 0);
         goto c2;
     b2:
         (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);
@@ -135,7 +135,7 @@ B:
         St st;
         s16 pos[4];
         if (a == 0) goto Lend;
-        if (func_0205ea6c(a, 0) == 0) goto Lend;
+        if (Unit_GetNthWeapon(a, 0) == 0) goto Lend;
         if (func_020621f8(a) != 0) goto Lend;
         if (func_0205d8b0(a) == 0) goto Lend;
         r5 = func_0205d8b0(a);
@@ -234,7 +234,7 @@ B:
             if (Battle_GetContext() == 0) {
                 r = 1;
             } else {
-                r = func_020643e8(Battle_GetContext() + 0x1b8 + 0x9c00);
+                r = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
             }
             if (r != 0) break;
             (*(T **)(Battle_GetContext() + 0xc90c))->f0c(1);

@@ -51,8 +51,8 @@ extern void HitRects_Unregister(void *);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
-extern s32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern s32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020b472c(void *, s32, s32, s32, s32);
 extern void func_020a2ae8(s32);
 extern void func_020b3630(void *, s32);
@@ -89,9 +89,9 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
         s32 a = Pad_GetPressed();
         s32 b = Pad_GetRepeat();
         s32 c = Pad_GetHeld();
-        s32 d = func_020ca450();
+        s32 d = Touch_GetFlags();
         if (d & 2) {
-            if (func_020e0cc0(0x20) == 3) {
+            if (UiTextPanel_GetTouchStateById(0x20) == 3) {
                 a = 0x800;
             }
         }

@@ -29,7 +29,7 @@ typedef struct {
 } Obj;
 
 extern void *UiElement_FindById(void *, s32);
-extern void func_020afb64(void *, u8);
+extern void UiElement_SetVisibleWithChildren(void *, u8);
 extern Flags *func_020e89a0(void);
 extern void func_020b020c(void *, u32, s32);
 
@@ -49,7 +49,7 @@ s32 func_ov004_0213b090(Obj *o, void *a, s32 unused, s32 c)
         sel = 0;
     }
     h = UiElement_FindById(a, 0);
-    func_020afb64(h, sel);
+    UiElement_SetVisibleWithChildren(h, sel);
     r = func_020e89a0();
     switch (c) {
     case 0: if (r->b4) v = 0x1be3; break;

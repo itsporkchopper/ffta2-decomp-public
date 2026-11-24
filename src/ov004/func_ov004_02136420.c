@@ -3,7 +3,7 @@ extern u8 *gAuction[];
 extern u8 *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void UiObj_SetRect(void *self, s32 a, s32 b, u32 c, u32 d);
 extern void *UiElement_FindById(void *a, s32 b);
-extern void func_020afb64(void *a, u8 b);
+extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
 extern void UiObj_ShowTree(void *self);
 extern void UiObj_SetVisible(void *self, s32 a);
 extern s32 Stub_ReturnZero(void *self, s32 a);
@@ -37,8 +37,8 @@ s32 func_ov004_02136420(T *self, s32 *msg)
         UiObj_SetRect(self, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 0xa));
         self->f7d = 0;
         self->f7c = 0;
-        func_020afb64(UiElement_FindById(self->sub, 0), 1);
-        func_020afb64(UiElement_FindById(self->sub, 7), 0);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(self->sub, 0), 1);
+        UiElement_SetVisibleWithChildren(UiElement_FindById(self->sub, 7), 0);
         if (self != 0) self->f70 = 0x29cc;
         if (self != 0) self->f6b = 1;
         UiObj_ShowTree(self);
@@ -53,8 +53,8 @@ s32 func_ov004_02136420(T *self, s32 *msg)
                 self->f7d = self->f7d ^ 1;
             }
             { s8 fl; void *o = UiElement_FindById(self->sub, 0); switch (self->f7d) { default: fl = 0; break; case 0: fl = 1; }
-            func_020afb64(o, fl); }
-            func_020afb64(UiElement_FindById(self->sub, 7), self->f7d != 0);
+            UiElement_SetVisibleWithChildren(o, fl); }
+            UiElement_SetVisibleWithChildren(UiElement_FindById(self->sub, 7), self->f7d != 0);
         }
         break;
     default:

@@ -17,10 +17,10 @@ typedef struct O {
     u32 f8;
 } O;
 
-extern void func_020afb64(void *p, u32 f);
+extern void UiElement_SetVisibleWithChildren(void *p, u32 f);
 extern O *func_020afe8c(void *p, s32 a);
 extern u32 func_020b0b98(O *o);
-extern void func_020b0b90(O *o, u32 v);
+extern void UiImage_SetTextureRectIndex(O *o, u32 v);
 
 static inline s32 pos(W *w)
 {
@@ -43,12 +43,12 @@ void func_020b491c(W *w, s32 unused, s32 k)
     }
     q = lr + 0x24;
     s = q != 0 ? **(void ***)(lr + 0x28) : 0;
-    func_020afb64(s, v);
+    UiElement_SetVisibleWithChildren(s, v);
     o = func_020afe8c(s, 3);
     v = func_020b0b98(o);
     if (k == pos(w)) {
         v = (u8)(v + 1);
     }
-    func_020b0b90(o, v);
+    UiImage_SetTextureRectIndex(o, v);
     o->f8 |= 0x400000;
 }

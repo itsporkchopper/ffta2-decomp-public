@@ -23,15 +23,15 @@ extern u8 data_ov007_02142970;
 extern Arr data_ov007_021426ec;
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
-extern void *func_ov007_02135614(void);
+extern void *ClanPub_GetResource(void);
 extern void *func_020b1084(void *a, void *b, u32 c, void *d);
-extern void func_020ca704(void *a);
+extern void HitRects_Init(void *a);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_020ca730(void *a, void *b, u32 c);
+extern void HitRects_Add(void *a, void *b, u32 c);
 extern void func_020b2574(void *o, void *a);
 extern void func_020b27c4(void *o, u32 a);
 extern void UiObj_ShowTree(void *o);
-extern void func_020ca724(void *a, u32 b);
+extern void HitRects_SetEnabled(void *a, u32 b);
 extern void HitRects_Register(void *a);
 extern void HitRects_Unregister(void *a);
 extern void UiObj_HideTree(void *o);
@@ -60,7 +60,7 @@ u32 func_ov007_0213be30(Obj *o, u32 *ev)
             v = func_0210649c();
             break;
         case 2:
-            v = func_ov007_02135614();
+            v = ClanPub_GetResource();
             break;
         default:
             v = 0;
@@ -75,12 +75,12 @@ u32 func_ov007_0213be30(Obj *o, u32 *ev)
         func_ov007_0213bda0(o, ((u8 *)o)[0x84]);
         func_ov007_0213bdf4(o, ((u8 *)o)[0x85]);
         UiObj_SetRect(o, c->f4, c->f6, c->f8, c->fa);
-        func_020ca704((u8 *)o + 0x88);
+        HitRects_Init((u8 *)o + 0x88);
         box[0] = o->f1c;
         box[1] = o->f1e;
         box[2] = o->f1c + o->f20;
         box[3] = o->f1e + o->f22;
-        func_020ca730((u8 *)o + 0x88, box, 8);
+        HitRects_Add((u8 *)o + 0x88, box, 8);
         arr = data_ov007_021426ec;
         func_020b2574(o, &arr);
         func_020b27c4(o, 0x62);
@@ -88,7 +88,7 @@ u32 func_ov007_0213be30(Obj *o, u32 *ev)
         break;
     }
     case 5:
-        func_020ca724((u8 *)o + 0x88, 1);
+        HitRects_SetEnabled((u8 *)o + 0x88, 1);
         HitRects_Register((u8 *)o + 0x88);
         o->f80_0 = 1;
         break;
@@ -99,7 +99,7 @@ u32 func_ov007_0213be30(Obj *o, u32 *ev)
         }
         break;
     case 4:
-        func_020ca724((u8 *)o + 0x88, 0);
+        HitRects_SetEnabled((u8 *)o + 0x88, 0);
         HitRects_Unregister((u8 *)o + 0x88);
         break;
     case 6:

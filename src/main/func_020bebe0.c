@@ -60,8 +60,8 @@ typedef struct {
 extern D data_02131104;
 extern u32 data_02131100;
 extern s32 func_02053aa8(u32 h);
-extern void func_02053924(u32 h);
-extern void func_020e0b90(s32 a);
+extern void Obj_ClearCurrentById(u32 h);
+extern void UiTextPanel_HideById(s32 a);
 extern void func_020e086c(u32 a);
 extern void func_020e10c8(void);
 extern void func_020e639c(void);
@@ -84,7 +84,7 @@ void func_020bebe0(S *s)
             r->a400 = s->f80;
             r->a404 = s->f5ac;
             r->a408 = 0;
-            func_020e0b90(0x20);
+            UiTextPanel_HideById(0x20);
         } else {
             s->w.fA = 1;
             s->f5b8 = 0;
@@ -103,8 +103,8 @@ void func_020bebe0(S *s)
             MsgGroup_Unload(0x2f);
             MsgGroup_Unload(0x1e);
             MsgGroup_Unload(0x1f);
-            func_020e0b90(0x10);
-            func_020e0b90(0x20);
+            UiTextPanel_HideById(0x10);
+            UiTextPanel_HideById(0x20);
             func_020e10c8();
         }
         break;
@@ -113,7 +113,7 @@ void func_020bebe0(S *s)
             s->w.fA = 1;
             s->f5b4 = 0x31f;
             s->f5b8 = 0;
-            func_020e0b90(0x10);
+            UiTextPanel_HideById(0x10);
             func_020e086c(data_02131100);
             func_020e10c8();
         } else {
@@ -156,7 +156,7 @@ void func_020bebe0(S *s)
             } else {
                 s->f5bc = 9;
             }
-            func_020e0b90(0x10);
+            UiTextPanel_HideById(0x10);
             func_020e086c(data_02131100);
             func_020e10c8();
         }
@@ -184,7 +184,7 @@ void func_020bebe0(S *s)
         s->f5b8 = data_02131104.b;
         *(u16 *)&s->f5c0 = *(u16 *)((u8 *)s + 0x5c4 + (a - 10) * 2);
         s->f5bc = 6;
-        func_020e0b90(0x10);
+        UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
         func_020e10c8();
         break;
@@ -194,7 +194,7 @@ void func_020bebe0(S *s)
         s->f5b8 = data_02131104.b;
         *(u8 *)&s->f5c0 = a - 10;
         s->f5bc = 3;
-        func_020e0b90(0x10);
+        UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
         func_020e10c8();
         break;
@@ -204,7 +204,7 @@ void func_020bebe0(S *s)
         s->f5b8 = data_02131104.b;
         s->f5c0 = *(u32 *)((u8 *)s + 0x5c4 + (a - 10) * 4);
         s->f5bc = 7;
-        func_020e0b90(0x10);
+        UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
         func_020e639c();
         func_020e10c8();
@@ -215,7 +215,7 @@ void func_020bebe0(S *s)
         s->f5b4 = e->a;
         s->f5b8 = data_02131104.b;
         s->f5bc = 2;
-        func_020e0b90(0x10);
+        UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
         func_020e10c8();
         break;
@@ -227,7 +227,7 @@ void func_020bebe0(S *s)
         s->f5b8 = data_02131104.b;
         s->f5c0 = v;
         s->f5bc = 1;
-        func_020e0b90(0x10);
+        UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
         func_020e10c8();
         break;
@@ -239,11 +239,11 @@ void func_020bebe0(S *s)
         s->f5b8 = e->b;
         s->f5c0 = s->f5b0;
         s->f5bc = 10;
-        func_020e0b90(0x10);
+        UiTextPanel_HideById(0x10);
         func_020e086c(data_02131100);
         func_020e10c8();
         break;
     }
     }
-    func_02053924(s->f84);
+    Obj_ClearCurrentById(s->f84);
 }

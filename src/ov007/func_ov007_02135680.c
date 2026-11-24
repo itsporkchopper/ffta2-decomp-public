@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern u8 *data_ov007_02142960;
+extern u8 *gClanPubWindow;
 extern void func_ov007_02134580(u8 *p, u32 v);
 
 void func_ov007_02135680(void)
 {
-    u8 *p = data_ov007_02142960;
+    u8 *p = gClanPubWindow;
     if (p == 0) {
         return;
     }

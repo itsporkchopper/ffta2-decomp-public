@@ -7,21 +7,21 @@ extern s32 Map_IsInitialized(void);
 extern void func_02088a54(void);
 extern s32 func_02088ac0(void);
 extern void func_02088b00(void);
-extern s32 func_02020014(void);
+extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern void func_02088b30(void);
 extern s32 func_0208f268(void);
 extern s32 func_020917ec(void);
 extern s32 SystemData_GetTable(s32);
 extern void SystemData_LoadTable(s32, s32);
-extern s32 func_020cae38(void);
+extern s32 SystemData_PollLoads(void);
 extern void func_020f5514(s32, s32);
 extern s32 func_020cb248(s32);
 extern s32 func_020cb288(s32);
 extern void func_02093a8c(s32, s32, s32);
 extern void func_0209180c(void);
 extern void func_020d3a80(void);
-extern void func_020cae98(s32);
+extern void SystemData_FreeTable(s32);
 extern s32 func_0206f084(void);
 extern void func_020891c4(void);
 extern void func_0206f810(void);
@@ -49,7 +49,7 @@ s32 func_02088b58(void)
         }
         break;
     case 3:
-        if (func_02020014() != 0) {
+        if (FileEntry_AreAllDone() != 0) {
             func_02020070(0x800);
             func_020894b8(0);
         }
@@ -79,7 +79,7 @@ s32 func_02088b58(void)
         }
         break;
     case 8:
-        if (func_020cae38() != 0) {
+        if (SystemData_PollLoads() != 0) {
             h = func_020917ec();
             func_020f5514(h, 1);
             a = func_020cb248(h);
@@ -88,18 +88,18 @@ s32 func_02088b58(void)
             func_0209180c();
             func_020d3a80();
             if (data_0212ee1e.fb != 0) {
-                func_020cae98(10);
+                SystemData_FreeTable(10);
                 data_0212ee1e.fb = 0;
             }
             if (data_0212ee1e.fa != 0) {
-                func_020cae98(11);
+                SystemData_FreeTable(11);
                 data_0212ee1e.fa = 0;
             }
             func_020894b8(6);
         }
         break;
     case 6:
-        if (func_02020014() != 0) {
+        if (FileEntry_AreAllDone() != 0) {
             if (func_0206f084() != 0) {
                 func_02020070(0x800);
                 func_020891c4();

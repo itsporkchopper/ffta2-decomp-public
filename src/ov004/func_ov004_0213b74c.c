@@ -53,8 +53,8 @@ extern void func_ov004_0213b554(void);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
-extern s32 func_020ca450(void);
-extern s32 func_020e0cc0(s32);
+extern s32 Touch_GetFlags(void);
+extern s32 UiTextPanel_GetTouchStateById(s32);
 extern void func_020b472c(void *, s32, s32, s32, s32);
 extern Tbl *func_020e89a0(void);
 extern void Auction_PlaySound(s32);
@@ -91,10 +91,10 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
     }
     case 12: {
         s32 a = Pad_GetPressed();
-        s32 b = func_020ca450();
+        s32 b = Touch_GetFlags();
         s32 c, d;
         if (o->f7c->b4 && o->f7c->b5 && (b & 2)) {
-            if (func_020e0cc0(0x81) == 3) a = 2;
+            if (UiTextPanel_GetTouchStateById(0x81) == 3) a = 2;
         }
         c = Pad_GetRepeat();
         d = Pad_GetHeld();

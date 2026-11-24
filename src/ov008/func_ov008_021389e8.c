@@ -19,7 +19,7 @@ typedef struct {
     u8 flag0 : 1;
 } S;
 
-extern G data_ov008_02139b40;
+extern G gShop;
 extern S data_ov008_02139b60;
 extern u32 data_ov008_02139c48[];
 extern u32 data_ov008_02139c24[];
@@ -30,8 +30,8 @@ extern u8 data_ov008_02139c6c[];
 
 extern void func_021013f4(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_02101bc0(void *p, u32 a, u32 b);
-extern u32 func_02101c54(void *p);
+extern void MenuGraphics_BeginResourceLoad(void *p, u32 a, u32 b);
+extern u32 MenuGraphics_FinishResourceLoad(void *p);
 extern u32 func_02101f58(void *p);
 extern u32 func_021022bc(void *p);
 extern u32 func_021026a4(void *p);
@@ -51,8 +51,8 @@ extern void func_ov008_021387d0(void);
 void func_ov008_021389e8(P *p)
 {
     u32 t;
-    data_ov008_02139b40.f8 = 0;
-    data_ov008_02139b40.fc = 0;
+    gShop.f8 = 0;
+    gShop.fc = 0;
     func_021013f4();
     MI_CpuFill8(data_ov008_02139c48, 0, 0x24);
     data_ov008_02139c48[6] = -1;
@@ -68,16 +68,16 @@ void func_ov008_021389e8(P *p)
     MI_CpuFill8(data_ov008_02139bb0, 0, 0x28);
     data_ov008_02139bb0[7] = -1;
     data_ov008_02139bb0[8] = 5;
-    func_02101bc0(data_ov008_02139c48, 0x45, 2);
-    func_02101bc0(data_ov008_02139c24, 0x46, 2);
-    func_02101bc0(data_ov008_02139bfc, 0x47, 2);
-    func_02101bc0(data_ov008_02139bd8, 0x48, 2);
-    func_02101bc0(data_ov008_02139bb0, 0x49, 2);
+    MenuGraphics_BeginResourceLoad(data_ov008_02139c48, 0x45, 2);
+    MenuGraphics_BeginResourceLoad(data_ov008_02139c24, 0x46, 2);
+    MenuGraphics_BeginResourceLoad(data_ov008_02139bfc, 0x47, 2);
+    MenuGraphics_BeginResourceLoad(data_ov008_02139bd8, 0x48, 2);
+    MenuGraphics_BeginResourceLoad(data_ov008_02139bb0, 0x49, 2);
     for (;;) {
-        if (func_02101c54(data_ov008_02139c48) != 0
+        if (MenuGraphics_FinishResourceLoad(data_ov008_02139c48) != 0
             && func_02101f58(data_ov008_02139c24) != 0
             && func_021022bc(data_ov008_02139bfc) != 0
-            && func_02101c54(data_ov008_02139bd8) != 0
+            && MenuGraphics_FinishResourceLoad(data_ov008_02139bd8) != 0
             && func_021026a4(data_ov008_02139bb0) != 0) {
             break;
         }
@@ -93,7 +93,7 @@ void func_ov008_021389e8(P *p)
     func_0210289c(data_ov008_02139bb0);
     func_ov008_021376d0();
     func_02102e30(p, 2, data_ov008_02139c6c);
-    data_ov008_02139b40.fc = 1;
+    gShop.fc = 1;
     goto cond;
 body:
     func_ov008_021388b0();
@@ -104,5 +104,5 @@ body:
     }
     p->cb(1);
 cond:
-    if (data_ov008_02139b40.f8 == 0) goto body;
+    if (gShop.f8 == 0) goto body;
 }

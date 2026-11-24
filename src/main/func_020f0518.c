@@ -57,11 +57,11 @@ extern Col func_ov000_01fff668(void *, s32);
 extern void func_ov000_01ffeb28(Col *, Col *, Col *);
 extern s32 Scene_GetCurrentId(void);
 extern s32 func_020f97d8(void);
-extern s32 func_0208fac0(s16 *, s16 *);
+extern s32 Map_GetViewPosition(s16 *, s16 *);
 extern u8 func_ov000_01ffcf68(void);
 extern void *func_ov000_01fffb84(E *, Q144 *, void *, s32);
-extern s32 func_ov000_01ffeff4(void *, s32);
-extern V4 func_ov000_01fff130(E *, s32);
+extern s32 Curve_EvaluateChannel(void *, s32);
+extern V4 Curve_EvaluateVector(E *, s32);
 extern void VEC_Fx16Normalize(V3s *, V3s *);
 extern void *func_ov000_01ffcf98(void);
 extern u8 *func_ov000_01ffd03c(void);
@@ -115,7 +115,7 @@ void func_020f0518(A *a)
     if (c68.c.a == 0) return;
     if (Scene_GetCurrentId() == 2) {
         if (func_020f97d8() == 0) {
-            func_0208fac0(&ox, &oy);
+            Map_GetViewPosition(&ox, &oy);
         } else {
             ox = -0x80;
             oy = -0x60;
@@ -203,13 +203,13 @@ bj:
         s.l = q144.b8;
         s.m = q144.w4;
         if (g->f2 == 1) {
-            v2c = FX_Mul((1 << (q144.b9 + 12)) / (g->n - 1), func_ov000_01ffeff4(e->tr78, a->f28));
+            v2c = FX_Mul((1 << (q144.b9 + 12)) / (g->n - 1), Curve_EvaluateChannel(e->tr78, a->f28));
         } else {
             v2c = (1 << (q144.b9 + 12)) / (g->n - 1);
         }
         f1 = 0.01f * (float)(1 << q144.b9);
         f2 = 0.01f * (float)(1 << q144.b10);
-        v8c = func_ov000_01fff130(e, a->f28);
+        v8c = Curve_EvaluateVector(e, a->f28);
         v8c.x = FX_Mul(v8c.x, FXC(f1));
         v8c.y = FX_Mul(v8c.y, FXC(f2));
         v8c.x += a->off[j].x;

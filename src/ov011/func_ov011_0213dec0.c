@@ -12,7 +12,7 @@ typedef struct {
 extern s32 func_0208ac10(void);
 extern void *func_02053ae0(void *, s32);
 extern u32 Unit_GetProperty(u32, s32);
-extern void func_0205668c(void *, void *);
+extern void Obj_DisableChoiceById(void *, void *);
 extern void func_020566b0(void *, void *);
 
 #pragma opt_lifetimes off
@@ -42,9 +42,9 @@ void func_ov011_0213dec0(Self *self) {
         b = func_02053ae0(self->wcc, 5);
         c4 = func_02053ae0(self->wcc, 6);
         if (chk(r7, 8, 0x200)) {
-            func_0205668c(self->wcc, c);
-            func_0205668c(self->wcc, b);
-            func_0205668c(self->wcc, c4);
+            Obj_DisableChoiceById(self->wcc, c);
+            Obj_DisableChoiceById(self->wcc, b);
+            Obj_DisableChoiceById(self->wcc, c4);
         } else {
             func_020566b0(self->wcc, c);
             func_020566b0(self->wcc, b);
@@ -52,7 +52,7 @@ void func_ov011_0213dec0(Self *self) {
         }
         a = func_02053ae0(self->wcc, 8);
         if (chk4(r7)) {
-            func_0205668c(self->wcc, a);
+            Obj_DisableChoiceById(self->wcc, a);
         } else {
             func_020566b0(self->wcc, a);
         }
@@ -62,9 +62,9 @@ void func_ov011_0213dec0(Self *self) {
         c2 = func_02053ae0(self->wcc, 5);
         a2 = func_02053ae0(self->wcc, 6);
         if (chk(r7, 8, 0x200)) {
-            func_0205668c(self->wcc, c3);
-            func_0205668c(self->wcc, c2);
-            func_0205668c(self->wcc, a2);
+            Obj_DisableChoiceById(self->wcc, c3);
+            Obj_DisableChoiceById(self->wcc, c2);
+            Obj_DisableChoiceById(self->wcc, a2);
         } else {
             func_020566b0(self->wcc, c3);
             func_020566b0(self->wcc, c2);
@@ -74,7 +74,7 @@ void func_ov011_0213dec0(Self *self) {
     case 1:
         c5 = func_02053ae0(self->wcc, 0xb);
         if (chk4(r7)) {
-            func_0205668c(self->wcc, c5);
+            Obj_DisableChoiceById(self->wcc, c5);
         } else {
             func_020566b0(self->wcc, c5);
         }
@@ -83,20 +83,20 @@ void func_ov011_0213dec0(Self *self) {
         c = func_02053ae0(self->wcc, 0xc);
         c2 = func_02053ae0(self->wcc, 0xb);
         if (self->w6c == self->w74) {
-            func_0205668c(self->wcc, c);
+            Obj_DisableChoiceById(self->wcc, c);
             if (chk4(r7)) {
-                func_0205668c(self->wcc, c2);
+                Obj_DisableChoiceById(self->wcc, c2);
             } else {
                 func_020566b0(self->wcc, c2);
             }
             return;
         }
         if (chk4(r7)) {
-            func_0205668c(self->wcc, c);
+            Obj_DisableChoiceById(self->wcc, c);
         } else {
             func_020566b0(self->wcc, c);
         }
-        func_0205668c(self->wcc, c2);
+        Obj_DisableChoiceById(self->wcc, c2);
         return;
     }
 }

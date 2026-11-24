@@ -2,7 +2,7 @@
 extern s32 Pad_GetHeld(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetPressed(void);
-extern s32 func_020ca450(void);
+extern s32 Touch_GetFlags(void);
 extern s32 Map_IsInitialized(void);
 extern void func_0209fda8(u8 *self, s32 a);
 extern void func_020a0024(u8 *self, s32 a, s32 b, s32 c);
@@ -11,7 +11,7 @@ void func_0209fcd8(u8 *self) {
     s32 a = Pad_GetHeld();
     s32 b = Pad_GetRepeat();
     s32 c = Pad_GetPressed();
-    s32 d = func_020ca450();
+    s32 d = Touch_GetFlags();
     if (self[4] == 0) return;
     if (self[3] != 0) return;
     if (Map_IsInitialized() == 0 || self[0] == 0) return;

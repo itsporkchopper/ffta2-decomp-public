@@ -17,8 +17,8 @@ extern u32 func_020e501c(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
 extern u32 func_020e5238(u32 a, s32 b);
 extern u32 func_020e524c(u32 a);
-extern void func_02042460(u32 a, s32 b);
-extern void func_02042534(u32 a, s32 b, s32 c);
+extern void SndPlayer_Start(u32 a, s32 b);
+extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern void func_020cad60(s32 a);
 extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern X *UiElement_FindById(void *a, s32 b);
@@ -35,7 +35,7 @@ extern u32 func_020ff330(u32 a);
 extern void func_020ff910(O *o);
 extern void UiObj_HideTree(O *o);
 extern u32 Pad_GetPressed(void);
-extern u32 func_020ca450(void);
+extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void func_020ebd3c(void);
 extern void func_020fc3fc(u32 a);
@@ -89,7 +89,7 @@ s32 func_020ffa54(O *o, M *m)
         UiObj_ShowTree(o);
         break;
     case 3:
-        func_02042460(func_020e5238(o->fe4, 0x2d), 0);
+        SndPlayer_Start(func_020e5238(o->fe4, 0x2d), 0);
         o->b7c = 3;
         break;
     case 5:
@@ -115,7 +115,7 @@ s32 func_020ffa54(O *o, M *m)
             break;
         }
         v = Pad_GetPressed();
-        k = func_020ca450();
+        k = Touch_GetFlags();
         if (Touch_GetPos(&pr[1], &pr[0]) != 0) {
             if (k & 2) v = 3;
         }
@@ -125,7 +125,7 @@ s32 func_020ffa54(O *o, M *m)
             o->b7c = 5;
             break;
         }
-        func_02042534(func_020e5238(o->fe4, 0x2d), 0x1e, 0);
+        SndPlayer_FadeVolume(func_020e5238(o->fe4, 0x2d), 0x1e, 0);
         o->h82 = 0x26;
         o->fd8_3 = 1;
         break;

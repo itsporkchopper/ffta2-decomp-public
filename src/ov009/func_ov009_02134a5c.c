@@ -27,7 +27,7 @@ typedef struct {
     u8 padend[0xdc - 0x2c - 4 * 0x2c];
 } E;
 
-extern G *data_ov009_02134e6c;
+extern G *gSaveMenu;
 extern u8 data_ov009_02134e62[];
 
 extern s32 func_0210d52c(C *c, void *buf, void *p);
@@ -49,19 +49,19 @@ void func_ov009_02134a5c(C *self, s32 *out)
     G *g;
     s32 local;
 
-    e = (E *)((u8 *)data_ov009_02134e6c + 0x34);
+    e = (E *)((u8 *)gSaveMenu + 0x34);
     i = 0;
     *out = i;
     zero = i;
     goto c1;
 b1:
-    data_ov009_02134e6c->ent[i].flag = zero;
+    gSaveMenu->ent[i].flag = zero;
     i++;
 c1:
     if (i < 3) goto b1;
     if (func_0210d52c(self, e, data_ov009_02134e62) == 1) {
-        data_ov009_02134e6c->w20 = 0;
-        data_ov009_02134e6c->w1c = 1;
+        gSaveMenu->w20 = 0;
+        gSaveMenu->w1c = 1;
         *out = 4;
         return;
     }
@@ -71,13 +71,13 @@ c1:
             *out = 3;
         }
         func_0210cef4(0);
-        data_ov009_02134e6c->w20 = 0;
-        data_ov009_02134e6c->w1c = 1;
+        gSaveMenu->w20 = 0;
+        gSaveMenu->w1c = 1;
         return;
     }
     a = func_0210d674(e, 0);
     b = func_0210d674(e, 1);
-    g = data_ov009_02134e6c;
+    g = gSaveMenu;
     if (a < 0) {
         g->ent[0].flag = 0;
         MI_CpuFill8(&g->ent[0].d, 0, 0x24);
@@ -86,7 +86,7 @@ c1:
         g->ent[0].d = e->s[a].d;
         ((u8 *)g)[0x201] = 0;
     }
-    g = data_ov009_02134e6c;
+    g = gSaveMenu;
     if (b < 0) {
         g->ent[1].flag = 0;
         MI_CpuFill8(&g->ent[1].d, 0, 0x24);
@@ -106,6 +106,6 @@ c1:
         }
         func_0210cef4(v);
     }
-    data_ov009_02134e6c->w1c = 1;
-    data_ov009_02134e6c->w20 = func_0210cee4();
+    gSaveMenu->w1c = 1;
+    gSaveMenu->w20 = func_0210cee4();
 }

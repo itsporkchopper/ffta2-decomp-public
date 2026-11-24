@@ -4,7 +4,7 @@ extern s32 func_02062228(void *, void *);
 extern void func_02090140(u8 *, u8 *);
 extern u32 Unit_GetBattleSlotProperty(void *, s32);
 extern u32 func_02090298(s32, s32);
-extern u32 func_0205d774(u32, u32);
+extern u32 Unit_FindAtTile(u32, u32);
 extern s32 func_0205cc84(void *, s32, s32);
 
 #pragma opt_loop_invariants off
@@ -45,7 +45,7 @@ bk:
     if (func_02090298((u8)col, r) & 4) {
         cnt++;
     }
-    if (func_0205d774((u8)col, r) == 0) {
+    if (Unit_FindAtTile((u8)col, r) == 0) {
         if (func_0205cc84(b, (s8)(u8)col, sr) != 0) {
             *c = col;
             *d = row;

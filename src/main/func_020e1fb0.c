@@ -44,8 +44,8 @@ extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void UiObj_CallHandler(u32 a, Req *r);
 extern void Msg_GetString(u16 a, u32 *b, void *c);
 extern s32 func_02055ab0(void *a, void *b);
-extern void func_0205370c(void);
-extern void func_0205668c(s32 h, s32 i);
+extern void Obj_RequestOpenById(void);
+extern void Obj_DisableChoiceById(s32 h, s32 i);
 extern void UiObj_ShowTree(void *o);
 
 void func_020e1fb0(O *o)
@@ -79,12 +79,12 @@ c1:
         goto b1;
     }
     o->f100 = func_02055ab0(o->pac, &s);
-    func_0205370c();
+    Obj_RequestOpenById();
     i = 0;
     goto c2;
 b2:
     if (mask[i / 8] & (1 << (i % 8))) {
-        func_0205668c(o->f100, i & 0xff);
+        Obj_DisableChoiceById(o->f100, i & 0xff);
     }
     i++;
 c2:
