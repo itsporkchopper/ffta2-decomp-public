@@ -1,0 +1,42 @@
+{
+  "status": "PROVED_NONCANONICAL_OLD_RESEARCH_LEAD_CLOSURE_NOT_DROP_RESOLUTION",
+  "old_lead": {
+    "file": "C_main_high_03_leads.tsv",
+    "line": 14,
+    "exact_row": "func_020b0c0c\tRender a number as a strip of digit images\tClamps/decimal-formats and sets texture rectangle indexes or hides padding positions.",
+    "row_sha256": "1a6a23fb919727c5db4bd65048d06b458c20164fef1c8a478ac8153a75e538b1",
+    "closure_pending_complete_number_format_rect_hide_contract": true,
+    "file_sha256": "c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6"
+  },
+  "new_name": "UiNumber_UpdateDigitImages",
+  "complete_contract": {
+    "input": "r0first runtime image,r1base rectangle index,r2signed width,r3flags,fifthentrySPsignedvalue",
+    "formats": {
+      "address": "0x0211a98c",
+      "first4bytes": "25386400",
+      "next5bytes": "2530386400",
+      "interpreted_templates": [
+        "%8d",
+        "%08d"
+      ],
+      "width_mutation": "first index1 or second index2 replaced by n+0x30;no multi-digit width handling or range validation added"
+    },
+    "returns": "n==0 or originalval<0 returns without changing records;power loop remains before value test",
+    "arithmetic": "existing signed power-of-ten cap followed by0x05f5e0ff upper cap;overflow may affect capped sign,unchanged",
+    "writes": "space clears bit22;eachother signed output byte computes base+character-0x30 narrowedu8 into image+0x1a and setsbit22",
+    "stride": "exact36bytes matches handledkind2 runtime size and ARMadd#36",
+    "caller": "UiNumber_SetValue tests descriptor+0x11==1, selects owner-array[descriptor+4+1], then forwards descriptor s16+0x12 rectanglebase and stored byte+0x1d width;all9 distinct callers and15direct references frozen",
+    "receiver": "UiImage_SetTextureRectIndex storesbyte+0x1a;UiImage_DrawQuad passes it toUiTexture_GetRect then constructs textureUVs",
+    "limits": "No safe-width,buffer bounds,complete visibility reset or digit-only output guarantee for invalid inputs"
+  },
+  "all_old_UI02_15_and_scope13_leads_unchanged": true,
+  "canonical_drop_resolution": false,
+  "full_primary_C_paths": [
+    "ui_extra_03_models/src/main/func_020b0c0c.c",
+    "ui_extra_03_models/src/main/UiNumber_SetValue.c",
+    "ui_extra_03_models/src/main/UiImage_SetTextureRectIndex.c",
+    "ui_extra_03_models/src/main/func_020b0734.c",
+    "ui_extra_03_models/src/main/func_020b103c.c"
+  ],
+  "original_ARM": "ui_extra_03_rom/func_020b0c0c.asm.txt"
+}

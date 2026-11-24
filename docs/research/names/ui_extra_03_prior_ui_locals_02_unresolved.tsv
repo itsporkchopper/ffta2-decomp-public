@@ -1,0 +1,14 @@
+function_symbol	scope	old_identifier	reason
+func_020b2148	field:O	b8	Retained raw flag:observed set/clear lacks complete consumer/policy proof;real initial proposal archived.
+func_020b2380	field:O	b8	Same raw transition-related flag retained;do not claim general active-state contract.
+func_020b1bc4	field:O	b3/b8	Aggregate bitfields cover multiple independent bits;no split,type,layout or policy names.
+func_020b1bc4	field:O	f6a/f6b/f6c/f70/f74	Raw attributes/group/bias/bookkeeping fields have no additional complete semantic classification in this scoped partition.
+func_020b2148	field:Slot	flag/f4/f6	Keep original one-bit policy flag and signed halfword components;no enum/unit/curve-label inference.
+func_020b24fc	field:Src	b/c/f6	Descriptor payload halfwords and flag byte remain opaque even though copied exactly.
+func_020b249c	field:O	b0..b8/unknown fields	Unused/unknown flag/header/layout declarations are not cosmetic naming targets.
+func_020b2910	field:anonymous	pad	Interleaved pool-pointer word is untouched by this save function;retain original view spelling,type and offsets.
+func_020b293c	field:anonymous	pad	Same untouched interleaved word;no padding/ownership expansion.
+func_020b1908	field:anonymous	pad	Partial anonymous access view preserves raw preceding word;new objectPool field name does not rename the global.
+func_020b1a94	global-access	data_02130fc8 tail	228-byte view leaves4 bytes of complete232 interval unexplained;no scoped/global widening.
+func_020b2910	global-access	data_02130f4c/data_02130f58	12-byte saved-word/pool owner and separate64-byte context remain distinct;whole-global naming belongs to independent UI02 review.
+func_020b18e4	support-only	opaque embedded header bit	Outside the24 scope owners;old held header/policy lead remains untouched.

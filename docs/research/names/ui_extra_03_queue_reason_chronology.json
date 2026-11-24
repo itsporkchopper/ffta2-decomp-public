@@ -1,0 +1,20 @@
+{
+  "status": "QUEUE_RECEIVER_REASON_PRECISION_ONLY_PAIRS_UNCHANGED",
+  "previous_table_sha256": "4ade158a5c328248a9c6ea01ebdf2ffe278a75f5a611541a1b7f2c39cc24c7ab",
+  "final_table_sha256": "c6747710d1a0a9ea0833a8189a3e3d8750b7c2b2efda0b396798b76d86517159",
+  "old_row": [
+    "function",
+    "func_020b0dd4",
+    "UiImage_QueueTextureUpload",
+    "keep",
+    "For a nonzero source queues the specified byte count to texture storage plus byte count times the supplied index, or owner index when the existing flag selects it; preserves transfer ownership behavior."
+  ],
+  "new_row": [
+    "function",
+    "func_020b0dd4",
+    "UiImage_QueueTextureUpload",
+    "keep",
+    "For a nonzero source invokes the transfer-queue wrapper for texture storage plus byte count times the supplied index, or owner index selected by the existing flag; uses the literal-zero wrapper branch and ignores its status, including queue-disabled zero returns."
+  ],
+  "complete_actual_wrappers": "Both Push and PushAndFree return0 when stateNULL;otherwise Submit operands differ only final0/1. Target invokes a1670 withfourth0,selectingPush;doesnot inspect status. No successful append/completion/free promise inferred from label."
+}

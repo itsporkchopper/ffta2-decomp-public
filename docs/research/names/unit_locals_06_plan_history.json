@@ -1,0 +1,7 @@
+{
+  "stage01_sha256": "c9d4f101d1753918938877456407fd2e2a16a47951dd31f15285a79047008e27",
+  "stage02_sha256": "12fe43ec703fbe8b796c5ee99aeebb83d531bf194f076d841d9ea51736144238",
+  "change": "Withdrew only proposed x->colorComponent before any selected-ID/proposed-source audit; complete tint receiver uses mode-specific controls with unproved common domain.",
+  "compiled_proposals": 0,
+  "production_mutations": 0
+}

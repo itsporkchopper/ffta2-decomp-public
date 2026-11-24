@@ -1,0 +1,466 @@
+{
+  "status": "PASS_SHARED_HISTORY_AND_CURRENT_MAP_SCREEN",
+  "shared_baseline": {
+    "path": "landing31_root_baseline.json",
+    "sha256": "4afbf80bdd7847cd9f7921243236acef5091edcb4b28d27682775164159fab45",
+    "source_archive": {
+      "path": "landing31_root_baseline_sources.zip",
+      "sha256": "34c2e04f55b3e74f44522a2beb3a64265c593e9ee45d18b4a552a425dc314c43",
+      "files": 7711
+    },
+    "docs_archive": {
+      "path": "landing31_root_baseline_docs.zip",
+      "sha256": "0cfcd84bebc52c4bd8ca68653eaf3d0182d4a1cd6b3036eb408941f7b278a092",
+      "files": 186
+    },
+    "other_docs_archive": {
+      "path": "landing31_root_baseline_other_docs.zip",
+      "sha256": "8066844280c1b0df35daaf067d3d87615c5800a5b0bdad064b9300ee55dd50d9",
+      "files": 56
+    }
+  },
+  "shared_history_advisory": {
+    "path": "landing31_unit06_history_advisory.json",
+    "sha256": "ad38456b043d988783e2526b2cafde431a83e4394b49cb039f50d7ceb90c351d"
+  },
+  "shared_history_manifest_sha256": "da14f0127730602bf6ddb2694ed96a9d0e4fc8337b11906ebb48dc333fcb7a55",
+  "prior_durable_maps": 36,
+  "prior_primary_identities": 5639,
+  "normalized_selected_owner_prior_rows": 0,
+  "all151_declarations_genuinely_new_by_no_prior_owner_rows": true,
+  "direct_exact_old_rows": [
+    {
+      "owner": "Battle_FindUnitCoveringTile",
+      "classification": "research_held_unresolved_or_other_direct_owner_row",
+      "exact_row": "func_0205d6ec\tFind a live unit occupying a tile\tIterates18 pointers and tests their battle-slot coordinates/footprint.",
+      "row_sha256": "363fc89dbce179b3a5eacdbf60054bc0f3f59117b89bb38532fd707daa5c00b9",
+      "source_start_line": 5,
+      "source_end_line": 5,
+      "file_sha256": "c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6",
+      "bytes": 3328,
+      "snapshot": "landing31_shared_history/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+      "source_origins": [
+        "build/research/names/naming-pass1/C_main_high_03_leads.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/C_main_high_03_leads.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv"
+      ],
+      "role": "exact noncanonical old research/draft history, not a prior accepted binding or canonical-drop resolution"
+    },
+    {
+      "owner": "UnitActor_QueueAnimationCacheCleanup",
+      "classification": "research_held_unresolved_or_other_direct_owner_row",
+      "exact_row": "func_02059af4\tConstructs animation kind2, whose resource-list follow-up role is not completely established.\tRead0205d21c,0205d178 and0205d0d4 ownership together with all insertion-order callers.",
+      "row_sha256": "739b4c5ff94cfd1fb54b3c73983f344e76095bd8b70bed5342bab7bbb16a3511",
+      "source_start_line": 3,
+      "source_end_line": 3,
+      "file_sha256": "dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f",
+      "bytes": 3340,
+      "snapshot": "landing31_shared_history/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+      "source_origins": [
+        "build/research/names/naming-pass1/script_extra_05_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/script_extra_05_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv"
+      ],
+      "role": "exact noncanonical old research/draft history, not a prior accepted binding or canonical-drop resolution"
+    },
+    {
+      "owner": "UnitActor_SetTileVertexColorUpdatesEnabled",
+      "classification": "superseded_or_unapplied_alternative_symbol_proposal",
+      "exact_row": "func\tfunc_02059a48\tUnitActor_SetTileGrayscaleUpdatesEnabled\tkeep\tInstalls or removes the actor-instance tile grayscale callback, clears grayscale on disable, and invalidates all three previous-position coordinates; callbackData remains the actor.",
+      "row_sha256": "2acea9725d7021056c77428b38a79f39c9255e66853ce5eb05e05dce8581dcfb",
+      "source_start_line": 22,
+      "source_end_line": 22,
+      "file_sha256": "c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa",
+      "bytes": 5551,
+      "snapshot": "landing31_shared_history/content/c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa.tsv",
+      "source_origins": [
+        "build/research/names/naming-pass1/unit_extra_05_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_inputs/unit_extra_05_out.tsv",
+        "build/research/names/naming-pass1/landing30_independent_source_inputs/current/unit_extra_05_out.tsv",
+        "build/research/names/naming-pass1/landing30_independent_source_inputs/prepare/unit_extra_05_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa.tsv"
+      ],
+      "role": "exact noncanonical old research/draft history, not a prior accepted binding or canonical-drop resolution"
+    },
+    {
+      "owner": "UnitActor_SetTileVertexColorUpdatesEnabled",
+      "classification": "superseded_or_unapplied_alternative_symbol_proposal",
+      "exact_row": "func\tfunc_02059a48\tUnitActor_SetTileGrayscaleUpdatesEnabled\tkeep\tInstalls or removes the actor-instance tile grayscale callback, clears grayscale on disable, and invalidates all three previous-position coordinates; callbackData remains the actor.",
+      "row_sha256": "2acea9725d7021056c77428b38a79f39c9255e66853ce5eb05e05dce8581dcfb",
+      "source_start_line": 22,
+      "source_end_line": 22,
+      "file_sha256": "66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e",
+      "bytes": 5550,
+      "snapshot": "landing31_shared_history/content/66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e.tsv",
+      "source_origins": [
+        "docs/research/names/unit_extra_05_provisional_25.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_provisional_25.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e.tsv"
+      ],
+      "role": "exact noncanonical old research/draft history, not a prior accepted binding or canonical-drop resolution"
+    },
+    {
+      "owner": "UnitActor_UpdateInstanceTileVertexColorMode",
+      "classification": "superseded_or_unapplied_alternative_symbol_proposal",
+      "exact_row": "func\tfunc_02059798\tUnitActor_UpdateInstanceTileGrayscale\tkeep\tPosition callback sets or clears the sprite-instance grayscale draw flag from the current tile bit; actual draw consumption writes equal RGB components, and callback data is unused.",
+      "row_sha256": "4d22b28a1911f56871eb9afb9036ca6d921e0b8c7488bf65a5ad7088efdc8966",
+      "source_start_line": 21,
+      "source_end_line": 21,
+      "file_sha256": "c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa",
+      "bytes": 5551,
+      "snapshot": "landing31_shared_history/content/c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa.tsv",
+      "source_origins": [
+        "build/research/names/naming-pass1/unit_extra_05_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_inputs/unit_extra_05_out.tsv",
+        "build/research/names/naming-pass1/landing30_independent_source_inputs/current/unit_extra_05_out.tsv",
+        "build/research/names/naming-pass1/landing30_independent_source_inputs/prepare/unit_extra_05_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/c2c4e3169049b1b36fe9ed518bad5113b3089da68556e9f6110aa67455efbeaa.tsv"
+      ],
+      "role": "exact noncanonical old research/draft history, not a prior accepted binding or canonical-drop resolution"
+    },
+    {
+      "owner": "UnitActor_UpdateInstanceTileVertexColorMode",
+      "classification": "superseded_or_unapplied_alternative_symbol_proposal",
+      "exact_row": "func\tfunc_02059798\tUnitActor_UpdateInstanceTileGrayscale\tkeep\tPosition callback sets or clears the sprite-instance grayscale draw flag from the current tile bit; actual draw consumption writes equal RGB components, and callback data is unused.",
+      "row_sha256": "4d22b28a1911f56871eb9afb9036ca6d921e0b8c7488bf65a5ad7088efdc8966",
+      "source_start_line": 21,
+      "source_end_line": 21,
+      "file_sha256": "66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e",
+      "bytes": 5550,
+      "snapshot": "landing31_shared_history/content/66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e.tsv",
+      "source_origins": [
+        "docs/research/names/unit_extra_05_provisional_25.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_provisional_25.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/66f938db7d1d15126bf788b2b6394594ffd87793e31f32866f2c96937dd7f94e.tsv"
+      ],
+      "role": "exact noncanonical old research/draft history, not a prior accepted binding or canonical-drop resolution"
+    }
+  ],
+  "current_semantic_controls": [
+    {
+      "path": "unit_extra_05_independent_reviewed.tsv",
+      "sha256": "cebcc14cf782b16295e14f1f886298b81a970e7a9f77e6c02e47e91029ca24e8",
+      "bytes": 5808
+    },
+    {
+      "path": "unit_extra_05_independent_report.md",
+      "sha256": "93e697d5b50f679b2f833f2e9b95fcd436dcb1883c49622587255bb957ca5158",
+      "bytes": 3132
+    },
+    {
+      "path": "unit_extra_05_independent_erratum.md",
+      "sha256": "a01aeb15e65ea538995e291a7198b5e183a53e9cf76fa5dcbe280013fa9f3ec6",
+      "bytes": 1763
+    },
+    {
+      "path": "unit_extra_05_independent_erratum.json",
+      "sha256": "335cc0019616204e3aad2e609ba5aeb44591c095fa1d092127b8232227717a0d",
+      "bytes": 4048
+    },
+    {
+      "path": "unit_extra_05_prior_leads_verbatim.json",
+      "sha256": "ae18c7597c3cf38e94aedad253fe501d8799b0618d6df541165fccb50a849976",
+      "bytes": 3461
+    },
+    {
+      "path": "unit_extra_05_mandatory_reason_clarifications.json",
+      "sha256": "81bbf3a978292d6afd7b7a0f466683f4e24f1b60720726f252f59914850c69a1",
+      "bytes": 2447
+    }
+  ],
+  "current_top_level_maps": [
+    {
+      "path": "actor_locals_01_map.tsv",
+      "sha256": "04650a16db88edea3ef8839071c7148d6bb56445adc0c977a267e03bc2198555",
+      "rows": 214,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "actor_locals_02_map.tsv",
+      "sha256": "f6bfe1111300bc44b0d59d8949bcba5c8ca7951d240286b5453a192089bfd90f",
+      "rows": 120,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "auction_locals_01_map.tsv",
+      "sha256": "6b477a0c203720b0b877af2ae6813cd990ad63bf2200df0a3d73cf3a903b97d5",
+      "rows": 119,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "auction_locals_02_map.tsv",
+      "sha256": "a5209ffdc535f7ef8f08e531de429dd254a69778fea3bbf0997014704e2692fd",
+      "rows": 145,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "efx_curve_locals_02_map.tsv",
+      "sha256": "03b5b93c5321c8b6130fa57bc5b695c9f586df26d13abe5c39d90b3b9e2a7647",
+      "rows": 92,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "efx_element_locals_01_map.tsv",
+      "sha256": "91b8ae0cf4a6aa915a1a6e64d51f6579b4c7ee63b0584f6521483d37f72a23c2",
+      "rows": 34,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "efx_locals_01_map.tsv",
+      "sha256": "0899ba05e3247ebbfba6e217110652391dc7d7cf0f4559979ee4ecf56e582b25",
+      "rows": 133,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "efx_locals_02_map.tsv",
+      "sha256": "5825c7ec2be5d88c4c8ba14a4ab07a9f73c4af4f380f3dd4b3282c3e121fd658",
+      "rows": 191,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "rows": 125,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "efx_node_locals_03_map.tsv",
+      "sha256": "31dd05ced10b4043c5cb9dd61b80b77ff83ec64a6ecfcc3dd83a3cf7d138718b",
+      "rows": 96,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "heap_locals_02_map.tsv",
+      "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+      "rows": 149,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "inventory_locals_01_map.tsv",
+      "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+      "rows": 61,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "item_locals_01_map.tsv",
+      "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+      "rows": 84,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "item_selector_locals_01_map.tsv",
+      "sha256": "99a18ebf6a80bc144e65610d74c518a19baefff868ee9306dc296aa59fc2c961",
+      "rows": 261,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "locals_heap_map.tsv",
+      "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+      "rows": 43,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "map_locals_01_map.tsv",
+      "sha256": "0056de91cb7154f273937cc68a2aadce0e3e8f3decd97604c7013ace0a674357",
+      "rows": 223,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "math_locals_01_map.tsv",
+      "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+      "rows": 264,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "menu_locals_01_map.tsv",
+      "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+      "rows": 217,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "overlay_locals_01_map.tsv",
+      "sha256": "b4538d4374924eec6ec636892f4aa724ff984e718a436fd094d5bc5fc28eeb38",
+      "rows": 115,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "render_locals_01_map.tsv",
+      "sha256": "ae726d4d012a828bcf1700cf41464cd8a068e3869bf8c77552524291a9cbcb50",
+      "rows": 230,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "render_locals_02_map.tsv",
+      "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+      "rows": 228,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "runtime_locals_01_map.tsv",
+      "sha256": "e055cf39010c9bc75a8379c4d01b7addfc3f803a4943b14d7b203d576e5cc3a5",
+      "rows": 1,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "script_locals_02_map.tsv",
+      "sha256": "e59b3aeb4b68c4819d2da873f5a9c280814d3b4a145fdd93a985a25a16ad0f27",
+      "rows": 149,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "sdk_locals_01_map.tsv",
+      "sha256": "fb5dc68bf1e912542b5ee231a8dd69d0365d85a32bda1cb8152397ad84927dd8",
+      "rows": 166,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "sdk_locals_02_map.tsv",
+      "sha256": "b3bf2167c3dd688770ca4cf697cc77ff84db4aa630e0d47f4814fcd5c4f8af10",
+      "rows": 181,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "sdk_locals_03_map.tsv",
+      "sha256": "bde714847bb559061c6f6371d951c86fab9e74efe3edb1ab3cab501d37319578",
+      "rows": 196,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "sound_locals_01_map.tsv",
+      "sha256": "c71399f5b307e1345b98b9fd234a66c8bf6a8ac4e3afe36db49570b1feb13598",
+      "rows": 263,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "sound_locals_02_map.tsv",
+      "sha256": "ea35cf47e94eeaa8f37e76dc590dffcca84b4ca8a1cbbb5f86a224c2449cda2f",
+      "rows": 153,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "transform_locals_01_map.tsv",
+      "sha256": "4ebb67d8ac4092b4f1971a4368eadb4886440d1257834a23109445dff8645977",
+      "rows": 168,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "ui_locals_01_map.tsv",
+      "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+      "rows": 310,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "ui_locals_02_map.tsv",
+      "sha256": "11cfd3c681942cc2908c097e3711203c10f44cc6488d1309ab8dd3498dcf265d",
+      "rows": 146,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "unit_locals_02_map.tsv",
+      "sha256": "41abb5e2a1655c70626b50c1f8f61399f62adb54d0739e590ea0e207462dccaa",
+      "rows": 154,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "unit_locals_03_map.tsv",
+      "sha256": "5111227a790ced1a7fa064b0404af7fd6b87224dc9575ebf9203c5b257d02e6c",
+      "rows": 67,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "unit_locals_04_map.tsv",
+      "sha256": "db0ced0bdd81cf4aabddc982f1868e3139171e16955aef65e64d7cd5c38a1f57",
+      "rows": 161,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "unit_locals_05_map.tsv",
+      "sha256": "e4a4194290d0c59ab1dbc691e554b389667455fcde8ae64e6df3ea4f4ccadce8",
+      "rows": 200,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    },
+    {
+      "path": "unit_locals_06_map.tsv",
+      "sha256": "5dc2e3c424bbb6d088631044acfd9faa8529c5e5794c2634d66cf67ecd4568b9",
+      "rows": 151,
+      "normalized_owner_overlap": 151,
+      "role": "own unapplied151 proposal"
+    },
+    {
+      "path": "vm_locals_01_map.tsv",
+      "sha256": "067ab5e7f7de3dc29414cc449b28ae7dd247ca75bf2fae7d269dd1cf4ed62502",
+      "rows": 180,
+      "normalized_owner_overlap": 0,
+      "role": "current top-level pending/history map observation;not automatically accepted"
+    }
+  ],
+  "withdrawn_colorComponent_history": {
+    "actual_plan01_path": "unit_locals_06_plan_draft01.json",
+    "actual_plan01_sha256": "c9d4f101d1753918938877456407fd2e2a16a47951dd31f15285a79047008e27",
+    "selected_or_proposed_or_compiled": false
+  },
+  "original151_plan_and_source_core_unchanged": true,
+  "source_stage": "gated276;no31 production application at freeze",
+  "production_mutations": 0
+}

@@ -1,0 +1,27 @@
+symbol	supported_operation_or_question	evidence
+func_020b8c0c	Insert a unit into the first free live battle-unit pointer slot	Matched source loops18 pointers from020bca88 and writes the first empty slot.
+func_020b8c48	Remove a unit from the live battle-unit table	Matched source finds an equal pointer and clears it.
+func_0205d618	Get a unit from the live battle-unit table by index	Directly returns020bca88()[i]; distinguish from battle-slot selector wrappers.
+func_0205d6ec	Find a live unit occupying a tile	Iterates18 pointers and tests their battle-slot coordinates/footprint.
+func_020b3684	Create the UI grid/list widget	Creates the0xcc outer object,0x7c cell container, item-draw callback and row/column state.
+func_020b3208	Draw visible UI list cells through the configured callback	Iterates grid rows/columns, clips, invokes callback and draws element content.
+func_020b38ec	Set visible list row count	Sets child+0x34 and list height=rowHeight*count, respecting minimum row setting.
+func_020b37c4	Set list item count and columns	Computes rows with ceil(count/columns), content dimensions and scrolling need.
+func_020de878	Set text panel normal/dim brightness	Sets each child element bit27 to(flag==0);draw loop halves brightness for that bit.
+func_020de914	Configure and show a text panel	Sets message text, palette,position and starts showing.
+func_020a35a0	Release cached texture allocations and pending job	Called by UiTexture_Release;releases texture/palette resources and resets fields.
+func_020a4818	Load a layout with optional callback data	Initializes a request and passes it to DSL loader020a477c.
+func_020b0c0c	Render a number as a strip of digit images	Clamps/decimal-formats and sets texture rectangle indexes or hides padding positions.
+func_0204aa60	Count rendered text characters including substitutions	Parses control codes and recursively counts substituted text.
+func_0204d4f8	Rasterize a string to glyph texture bytes	Renders64bytes per glyph and uploads or queues the result.
+func_020a28c8	Open common sound archive by name	Formats literal sound/common/%s.sdat and chooses ordinary or special archive loader.
+func_0210241c	Upload loaded menu tilemap to sub-screen BG	Calls GXS_LoadBG*Scr then frees payload according to allocation category.
+func_020e1494	Create the global message/item-help window	Builds Msg_CopyRecord or item description and calls02054da8.
+func_020e1708	Replace or update help-window contents	Updates same content type directly or launches asynchronous close/recreate task.
+func_020e168c	Yield through help-window close and reopen	Waits for missing state6,creates replacement,waits show-complete2 then marks idle.
+func_020d3afc	Get pending script queue count	Returns signed byte7 of saved event block;this is the real queue count.
+func_020d3aa4	Remove first pending event script	Shifts six-entry s16 queue and decrements count.
+func_020d3aec	Peek first pending event script	Returns entry0 of the saved script queue.
+func_020d3b0c	Clear pending event script queue	Clears count and twelve bytes of indexes.
+func_020d3a6c	Set saved progression field; domain unresolved	Writes firstu16 of saved event block; inspect bytecode opcode0209d954 and unlock consumers.
+func_020a88d8	Identify unidentified global state machine	Mutates data_02130510+0x1b0 among0..5; needed to resolve020adbe4.

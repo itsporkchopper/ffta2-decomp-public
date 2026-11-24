@@ -1,0 +1,605 @@
+{
+  "status": "PASS_ORIGINAL_ARM_AND_ACTUAL_C_ABI_NO_REPAIRS",
+  "new_critical_words": 53,
+  "contracts": [
+    {
+      "name": "literal_tail_and_void_result_forwarding",
+      "meaning": "The sole incoming non-BL reference is an actualLDRip/BXip tail target literal,not a callback registration.020afcdc selects image pointer into r0 and retains supplied r1;020b0d4c is declaredvoid inits ownTU,whilecallerdeclaresu32 and forwards physicalr0 unchanged. No prototype/return repair.",
+      "words": [
+        {
+          "address": "0x20afce8",
+          "word": "0xe59fc00c"
+        },
+        {
+          "address": "0x20afcf4",
+          "word": "0xe590000c"
+        },
+        {
+          "address": "0x20afcf8",
+          "word": "0xe12fff1c"
+        },
+        {
+          "address": "0x20afcfc",
+          "word": "0x20b0d4c"
+        },
+        {
+          "address": "0x20b0d90",
+          "word": "0xe12fff1e"
+        }
+      ]
+    },
+    {
+      "name": "draw_callback_six_operands",
+      "meaning": "Installed callback receives r0=userData(+0x14),r1=signed adjustedX,r2=signed adjustedY,r3=0;entrySP element pointer and entrySP+4 render context. Setter020afb54 stores userData+14/callback+18/flags+1c;actual020dd5b8 and020fcd88 receive6 and forward6.",
+      "words": [
+        {
+          "address": "0x20afaf8",
+          "word": "0xe1de30fc"
+        },
+        {
+          "address": "0x20afafc",
+          "word": "0xe1de20fe"
+        },
+        {
+          "address": "0x20afb30",
+          "word": "0xe58de000"
+        },
+        {
+          "address": "0x20afb34",
+          "word": "0xe58d1004"
+        },
+        {
+          "address": "0x20afb38",
+          "word": "0xe59e0014"
+        },
+        {
+          "address": "0x20afb3c",
+          "word": "0xe59ec018"
+        },
+        {
+          "address": "0x20afb40",
+          "word": "0xe1a01003"
+        },
+        {
+          "address": "0x20afb44",
+          "word": "0xe3a03000"
+        },
+        {
+          "address": "0x20afb48",
+          "word": "0xe12fff3c"
+        }
+      ]
+    },
+    {
+      "name": "number_packed_fifth_and_width_formats",
+      "meaning": "Fifth value is entrySP(currentSP+56 after28push+28locals),not an aligned-double convention. Formats%8d/%08d use raw width character replacement;space disablesbit22;others set rectangleindex andbit22;runtime stride36. No extra width/overflow checks added.",
+      "words": [
+        {
+          "address": "0x20b0c0c",
+          "word": "0xe92d41f8"
+        },
+        {
+          "address": "0x20b0c10",
+          "word": "0xe24dd01c"
+        },
+        {
+          "address": "0x20b0c4c",
+          "word": "0xe59d2038"
+        },
+        {
+          "address": "0x20b0c74",
+          "word": "0x28dd01c"
+        },
+        {
+          "address": "0x20b0c78",
+          "word": "0x8bd81f8"
+        },
+        {
+          "address": "0x20b0c9c",
+          "word": "0xe3520000"
+        },
+        {
+          "address": "0x20b0ca4",
+          "word": "0xb8bd81f8"
+        },
+        {
+          "address": "0x20b0cc0",
+          "word": "0xe3130001"
+        },
+        {
+          "address": "0x20b0cd4",
+          "word": "0xe5cd3002"
+        },
+        {
+          "address": "0x20b0ce4",
+          "word": "0xe5cd3006"
+        },
+        {
+          "address": "0x20b0cf8",
+          "word": "0xe19400d5"
+        },
+        {
+          "address": "0x20b0cfc",
+          "word": "0xe3500020"
+        },
+        {
+          "address": "0x20b0d04",
+          "word": "0x3c00501"
+        },
+        {
+          "address": "0x20b0d24",
+          "word": "0xe3800501"
+        },
+        {
+          "address": "0x20b0d2c",
+          "word": "0xe2888024"
+        },
+        {
+          "address": "0x20b0d44",
+          "word": "0x211a98c"
+        },
+        {
+          "address": "0x20b0d48",
+          "word": "0x5f5e0ff"
+        }
+      ]
+    },
+    {
+      "name": "root_only_visibility_and_selector_gates",
+      "meaning": "Only root path checks parentNULL/visible/selector. Descendant path checks nNULL then calls render;parent lookup dereferences n before that NULL check on changed-cursor branch. Original asymmetry retained;early name/reason corrected before final alias proof.",
+      "words": [
+        {
+          "address": "0x20b3048",
+          "word": "0xe5980004"
+        },
+        {
+          "address": "0x20b3050",
+          "word": "0x1a00005b"
+        },
+        {
+          "address": "0x20b3054",
+          "word": "0xe5980078"
+        },
+        {
+          "address": "0x20b3060",
+          "word": "0xa000057"
+        },
+        {
+          "address": "0x20b3064",
+          "word": "0xe5d8106b"
+        },
+        {
+          "address": "0x20b3070",
+          "word": "0x1a000053"
+        },
+        {
+          "address": "0x20b30e4",
+          "word": "0xebfffb29"
+        },
+        {
+          "address": "0x20b30ec",
+          "word": "0xa000034"
+        },
+        {
+          "address": "0x20b310c",
+          "word": "0xe5921004"
+        },
+        {
+          "address": "0x20b3140",
+          "word": "0xe59d0008"
+        },
+        {
+          "address": "0x20b3144",
+          "word": "0xe3500000"
+        },
+        {
+          "address": "0x20b3148",
+          "word": "0xaffffe3"
+        },
+        {
+          "address": "0x20b3158",
+          "word": "0xebffff18"
+        }
+      ]
+    },
+    {
+      "name": "texture_queue_index_and_no_free_branch",
+      "meaning": "For nonzero source computes texture+0x38+byteCount*chosenIndex and calls020a1670 with r3zero;wrapperselectsPush ratherthanPushAndFree. No transfer completion or resource allocation guarantee.",
+      "words": [
+        {
+          "address": "0x20b0dd8",
+          "word": "0xe3520000"
+        },
+        {
+          "address": "0x20b0de0",
+          "word": "0x8bd8008"
+        },
+        {
+          "address": "0x20b0df4",
+          "word": "0x15dc1012"
+        },
+        {
+          "address": "0x20b0df8",
+          "word": "0xe59ec038"
+        },
+        {
+          "address": "0x20b0dfc",
+          "word": "0xe1a00002"
+        },
+        {
+          "address": "0x20b0e00",
+          "word": "0xe021c193"
+        },
+        {
+          "address": "0x20b0e04",
+          "word": "0xe1a02003"
+        },
+        {
+          "address": "0x20b0e08",
+          "word": "0xe3a03000"
+        },
+        {
+          "address": "0x20b0e0c",
+          "word": "0xebffc217"
+        }
+      ]
+    }
+  ],
+  "reused_original_ABI_contracts": [
+    {
+      "contract": "preorder_cursor_output_separate",
+      "meaning": "Sharedindex+0x19 reset/advance,parent+4 ascension;visitedchildstoredthroughr1 whilecursorreturnedr0maybedifferent.",
+      "words": [
+        {
+          "address": "0x20b1db0",
+          "word": "0xe5c0c019",
+          "owner": "func_020b1d90",
+          "whole_envelope_sha256": "61468ed12bf95fb8d4eda142318a6066c503718133965c9c7c4c8faef3cf6ddc"
+        },
+        {
+          "address": "0x20b1db4",
+          "word": "0xe5900004",
+          "owner": "func_020b1d90",
+          "whole_envelope_sha256": "61468ed12bf95fb8d4eda142318a6066c503718133965c9c7c4c8faef3cf6ddc"
+        },
+        {
+          "address": "0x20b1de4",
+          "word": "0xe5922008",
+          "owner": "func_020b1d90",
+          "whole_envelope_sha256": "61468ed12bf95fb8d4eda142318a6066c503718133965c9c7c4c8faef3cf6ddc"
+        },
+        {
+          "address": "0x20b1de8",
+          "word": "0xe5812000",
+          "owner": "func_020b1d90",
+          "whole_envelope_sha256": "61468ed12bf95fb8d4eda142318a6066c503718133965c9c7c4c8faef3cf6ddc"
+        },
+        {
+          "address": "0x20b1df8",
+          "word": "0x11a00002",
+          "owner": "func_020b1d90",
+          "whole_envelope_sha256": "61468ed12bf95fb8d4eda142318a6066c503718133965c9c7c4c8faef3cf6ddc"
+        },
+        {
+          "address": "0x20b1e04",
+          "word": "0x5c01019",
+          "owner": "func_020b1d90",
+          "whole_envelope_sha256": "61468ed12bf95fb8d4eda142318a6066c503718133965c9c7c4c8faef3cf6ddc"
+        }
+      ]
+    },
+    {
+      "contract": "actual_XYscale_consumer",
+      "meaning": "Registerbase0x04000440+0x2c ismatrix-scaleport0x0400046c;writesX/YsamestoredfactorandZ4096. OfficiallibndsprimarypinsregisterandX/Y/Zwriteorder.",
+      "words": [
+        {
+          "address": "0x20b2e58",
+          "word": "0xe3a0ea01",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2ea4",
+          "word": "0xe5953064",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2ea8",
+          "word": "0xe581302c",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2eac",
+          "word": "0xe581302c",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2eb0",
+          "word": "0xe581e02c",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2fe4",
+          "word": "0x4000440",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        }
+      ]
+    },
+    {
+      "contract": "hidden_projection_pointer_forwarding",
+      "meaning": "Getterreturns02128f50inr0;immediatelyfollowingzero-C-operand G3_LoadMtx44usesr0;itsliteralLDRip/BXip tailretainsr0. All C omissions/types unchanged.",
+      "words": [
+        {
+          "address": "0x203c120",
+          "word": "0xe59f0008",
+          "owner": "func_0203c118",
+          "whole_envelope_sha256": "b01fbe5eeceacc9a1cc5f97a7e6f4dfc41ba0c8c5bfaaface28eebf80bc231d1"
+        },
+        {
+          "address": "0x203c124",
+          "word": "0xe5812000",
+          "owner": "func_0203c118",
+          "whole_envelope_sha256": "b01fbe5eeceacc9a1cc5f97a7e6f4dfc41ba0c8c5bfaaface28eebf80bc231d1"
+        },
+        {
+          "address": "0x203c128",
+          "word": "0xe12fff1e",
+          "owner": "func_0203c118",
+          "whole_envelope_sha256": "b01fbe5eeceacc9a1cc5f97a7e6f4dfc41ba0c8c5bfaaface28eebf80bc231d1"
+        },
+        {
+          "address": "0x203c130",
+          "word": "0x2128f50",
+          "owner": "func_0203c118",
+          "whole_envelope_sha256": "b01fbe5eeceacc9a1cc5f97a7e6f4dfc41ba0c8c5bfaaface28eebf80bc231d1"
+        },
+        {
+          "address": "0x20b2ef8",
+          "word": "0xebfe2486",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2efc",
+          "word": "0xebfd472a",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x2004bb4",
+          "word": "0xe59fc008",
+          "owner": "G3_LoadMtx44",
+          "whole_envelope_sha256": "d0578a8968f8725cd017670b20b0cd7050f460726eecd64f04e0424a96ccd8e3"
+        },
+        {
+          "address": "0x2004bbc",
+          "word": "0xe12fff1c",
+          "owner": "G3_LoadMtx44",
+          "whole_envelope_sha256": "d0578a8968f8725cd017670b20b0cd7050f460726eecd64f04e0424a96ccd8e3"
+        }
+      ]
+    },
+    {
+      "contract": "whole_context_physical_stride_and_live_tail",
+      "meaning": "Stackentrystride68includespointer4+context64;actualrendererstores/readscontext+62/+63,whichareliveattributes,not assumedpadding.",
+      "words": [
+        {
+          "address": "0x20b30d8",
+          "word": "0xe3a07044",
+          "owner": "func_020b2ff0",
+          "whole_envelope_sha256": "f11886251edc7a1f2a502459389b7bf5a7278df08418be43263c52996315819e"
+        },
+        {
+          "address": "0x20b314c",
+          "word": "0xe3a01044",
+          "owner": "func_020b2ff0",
+          "whole_envelope_sha256": "f11886251edc7a1f2a502459389b7bf5a7278df08418be43263c52996315819e"
+        },
+        {
+          "address": "0x20b3150",
+          "word": "0xe021a195",
+          "owner": "func_020b2ff0",
+          "whole_envelope_sha256": "f11886251edc7a1f2a502459389b7bf5a7278df08418be43263c52996315819e"
+        },
+        {
+          "address": "0x20b3154",
+          "word": "0xe2811004",
+          "owner": "func_020b2ff0",
+          "whole_envelope_sha256": "f11886251edc7a1f2a502459389b7bf5a7278df08418be43263c52996315819e"
+        },
+        {
+          "address": "0x20b14b0",
+          "word": "0xe5c8003e",
+          "owner": "func_020b13b4",
+          "whole_envelope_sha256": "e88edd183b047d93e08c659e93ea57d0e15c221d0f67edefbade2be911d5b40a"
+        },
+        {
+          "address": "0x20b14cc",
+          "word": "0xe5c8003f",
+          "owner": "func_020b13b4",
+          "whole_envelope_sha256": "e88edd183b047d93e08c659e93ea57d0e15c221d0f67edefbade2be911d5b40a"
+        },
+        {
+          "address": "0x20b14d0",
+          "word": "0xe5d8003e",
+          "owner": "func_020b13b4",
+          "whole_envelope_sha256": "e88edd183b047d93e08c659e93ea57d0e15c221d0f67edefbade2be911d5b40a"
+        },
+        {
+          "address": "0x20b14f0",
+          "word": "0x15c8003f",
+          "owner": "func_020b13b4",
+          "whole_envelope_sha256": "e88edd183b047d93e08c659e93ea57d0e15c221d0f67edefbade2be911d5b40a"
+        }
+      ]
+    },
+    {
+      "contract": "cross_owner_context_aliases",
+      "meaning": "Gviewbase02130f4cplus3c/3e/40/44/48/49aliasescontextbase02130f58plus30/32/34/38/3c/3d. No claimthat12-bytebaseownerowns76-bytecompositeview.",
+      "words": [
+        {
+          "address": "0x20b2e14",
+          "word": "0xe5c20048",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2e18",
+          "word": "0xe1c2c3bc",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2e1c",
+          "word": "0xe1c2c3be",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2e28",
+          "word": "0xe5821044",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2e3c",
+          "word": "0xe5820040",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2e4c",
+          "word": "0xe5c23049",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2fe0",
+          "word": "0x2130f4c",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        },
+        {
+          "address": "0x20b2fe8",
+          "word": "0x2130f58",
+          "owner": "func_020b2dc0",
+          "whole_envelope_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+        }
+      ]
+    },
+    {
+      "contract": "transition_completion_not_IsDone",
+      "meaning": "Completionmarksselectedslotinactiveandreturns1;inactivepathreturns0. MethodisPoll,not general IsDonepredicate.",
+      "words": [
+        {
+          "address": "0x20b2434",
+          "word": "0xe3a000ff",
+          "owner": "func_020b2380",
+          "whole_envelope_sha256": "ef1e6c14c06e12f66beae0e8a245eefadf9b8405e9bcb1a8db01bd3951737c00"
+        },
+        {
+          "address": "0x20b2438",
+          "word": "0xe5c50063",
+          "owner": "func_020b2380",
+          "whole_envelope_sha256": "ef1e6c14c06e12f66beae0e8a245eefadf9b8405e9bcb1a8db01bd3951737c00"
+        },
+        {
+          "address": "0x20b2448",
+          "word": "0xe3a00001",
+          "owner": "func_020b2380",
+          "whole_envelope_sha256": "ef1e6c14c06e12f66beae0e8a245eefadf9b8405e9bcb1a8db01bd3951737c00"
+        },
+        {
+          "address": "0x20b2488",
+          "word": "0xe3a00000",
+          "owner": "func_020b2380",
+          "whole_envelope_sha256": "ef1e6c14c06e12f66beae0e8a245eefadf9b8405e9bcb1a8db01bd3951737c00"
+        }
+      ]
+    }
+  ],
+  "reused_receipt": {
+    "path": "ui_extra_02_abi_proofs.json",
+    "sha256": "7bf432e3842538b42232108235fbe5e272477fd91d7f33e9a6b2f53a34744cc0"
+  },
+  "ARM_record_layout_facts": [
+    {
+      "name": "func_020afae8",
+      "path": "ui_extra_03_ast/func_020afae8_hyp.layout.txt",
+      "sha256": "ced033ad11d5e2f055c0faecc8e9811be0252c83c6a8f9494ffd1757febbfb87",
+      "proved_lines": [
+        "20 |   u32 f14",
+        "24 |   void (*)(u32, s32, s32, u32, struct O *, u32) f18",
+        "28 |   u8 f1c",
+        "[sizeof=32, align=4]"
+      ]
+    },
+    {
+      "name": "func_020b0c0c",
+      "path": "ui_extra_03_ast/func_020b0c0c_hyp.layout.txt",
+      "sha256": "b7cb7182488ca065714ea456e37c31a21e1a2bb699acfc1b3021cb96c5470358",
+      "proved_lines": [
+        "10:6-6 |   u32 f",
+        "[sizeof=36, align=4]"
+      ]
+    },
+    {
+      "name": "func_020b2dc0",
+      "path": "ui_extra_03_ast/func_020b2dc0_hyp.layout.txt",
+      "sha256": "1da01695c1985bbf8088fba0f00eba59934ca048bebe0ae64ee35d0ab7cf0bc3",
+      "proved_lines": [
+        "52 |   s32 f34",
+        "56 |   s32 f38",
+        "60 |   u8 f3c",
+        "61 |   u8 f3d",
+        "[sizeof=64, align=4]",
+        "[sizeof=76, align=4]"
+      ]
+    }
+  ],
+  "primary_hardware_receipt": {
+    "path": "ui_extra_02_primary_receipt.json",
+    "sha256": "82b5ea5d521a08ad40cb666b4b2b0db90ce6f4f61eeb89d0c234300d364de7ae",
+    "sources": [
+      {
+        "repository": "blocksds/libnds",
+        "commit": "9137f1fe4cb427b17cd369cefa4e5df015fe9c6e",
+        "url": "https://raw.githubusercontent.com/blocksds/libnds/9137f1fe4cb427b17cd369cefa4e5df015fe9c6e/include/nds/arm9/video.h",
+        "path": "ui_extra_02_primary/video.h",
+        "sha256": "40c7c12e491060e0a4eee1845568095ad73684839e70f410d6f6dbf54e5f7d68",
+        "bytes": 37727
+      },
+      {
+        "repository": "blocksds/libnds",
+        "commit": "9137f1fe4cb427b17cd369cefa4e5df015fe9c6e",
+        "url": "https://raw.githubusercontent.com/blocksds/libnds/9137f1fe4cb427b17cd369cefa4e5df015fe9c6e/include/nds/arm9/videoGL.h",
+        "path": "ui_extra_02_primary/videoGL.h",
+        "sha256": "ce6ed29494b46cac1aa5069aab72c36df7b425073c591d81f5e7e9d4c1422e73",
+        "bytes": 59307
+      },
+      {
+        "repository": "blocksds/libnds",
+        "commit": "9137f1fe4cb427b17cd369cefa4e5df015fe9c6e",
+        "url": "https://raw.githubusercontent.com/blocksds/libnds/9137f1fe4cb427b17cd369cefa4e5df015fe9c6e/include/nds/arm9/math.h",
+        "path": "ui_extra_02_primary/math.h",
+        "sha256": "e8263a5d32e271a3a3c16eba3873792505e4365f6fc70f69a155858fe06857e4",
+        "bytes": 12425
+      }
+    ],
+    "actual_header_confirmed": "GL_QUADS1,POLY_ALPHAshift16,POLY_IDshift24"
+  },
+  "unknown_flags_units_selectors_and_types_retained": true,
+  "zero_C_operand_G3_LoadMtx44_still_consumes_physical_r0": true,
+  "76_byte_C_access_view_not_a_claim_to_12byte_whole_global_ownership": true,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "production_mutations": 0
+}

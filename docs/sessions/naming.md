@@ -1,31 +1,34 @@
 # Naming campaign
 
 Goal active: meaningful function/global/parameter/local/field names. No push.
-Root integrates in its own worktree; other matching sessions stay paused.
-Last gated main/naming29:114f2c3d951d680d657fd9425b0fbd88f0131298.
-Round30 source/docs prepared;separate commits and full ROM gate pending.
-Original ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001.
-All7626functions/1508502code bytes matched in the last gate.
-Current3054 named/3025 registry;5003 anonymous functions/1364data/521BSS/3labels.
-Canonical2834rows/2747accepts/87historical drops/83open IDs;old4resolutions exact.
-Thirty-six durable maps hold5639primary bindings;linked tags count separately.
-Round30 adds49function names+onecomplete64-byte UI BSS context.
-UI146scope:24owners/694identifier edits plus11associated RecordDecl tags.
-All24 exact proposed owners nativeMATCH;applied bytes exactly equal proposals.
-Scope patch071de6ff/map11cfd3c6;peerb3eef4ef PASS,old148draft preserved.
-UI25global peer384798a5 PASS;reviewed4e44fd46;1a94reason-only correction.
-Parented entries appended before parentless-prefix sort;old reports immutable.
-UI context last2bytes LIVE;neighboring12/232-byte incomplete globals held.
-Unit25peerb4808b9b PASS;reviewedcebcc14c;two vertex-color name fixes.
-FourUnit reason fixes preserve gates/fallback/sentinel/enable-only callback data.
-Unit165models163C/2ASM;author10588artifact hashes PASS,originald0fadabe exact.
-Own20/25unapplied drafts and oldnoncanonical leads preserved separately.
-Exactcombined50table9765aae9,root applied via tools/rename.py.
-Apply40198 exit0:50valid/0refused,198rewrites49moves;asm_refguardcleared.
-Allroot jobs terminal;selftest97028 exit0,both actualPython3.9 ok lines.
-All281paths staged;source projection fbe525fb PASS;finalaudit pending.
-Persistent reports/maps/errata under docs/research/names/.
-Root checkpoints/receipts:build/research/names/naming-pass1/landing30_*.
-All source edits identifier-only;no type/layout/expression/ABI changes.
-Investigators read-only production;root applies peer-reviewed changes.
-Bounded-data support unimplemented;unknown tails remain opaque.
+Root integrates in its own worktree;other matching sessions stay paused.
+Lastgatedmain30:2761461a3f0474b66f966d3af1cba80cf08170d9.
+Round31 source/docs ready;separate commits/fullROMgate pending.
+OriginalROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001.
+Lastgateall7626functions/1508502bytes match;silentprebuildgrep~4min,link41s.
+Current3082named/3053registry;4975anonymous functions/1364data/521BSS/3labels.
+Canonical2862rows/2775accepts/87historicaldrops/83openIDs;fouroldresolutions.
+Thirty-seven durable maps hold5790primarybindings;associatedtagsseparate.
+Round31adds28UIfunctionnames+151scopedbindings/5tagsin25actorowners.
+Scope056d9135/map5dc2e3c4;finalpeerf1378abd PASS,unchanged151/5/665edits.
+Unit539artifacts/21corepins;130relevantfullfiles+header,165measuredavailable.
+No supportcohortcompiles;preselectioncolorComponentwithdrawalpreserved.
+Root25proposednativeMATCH42936;exactscopeapplied31795.
+UIfinal28table6f413927;peer4e6e1b00 PASS;4new/15oldglobal/13oldscopeholds.
+UI208models203C/5ASM;1594authorartifacts+919dependencyreceipts exact.
+Rootselector/descendantasymmetry,ignoredqueuestatus,uncheckedwidth preserved.
+Literal-tailr1/void-r0,sixoperandqueue/zero-Cmatrix ABI/prototypes unchanged.
+Early492→reconstructed4ade→capturedc674→final6f history retained.
+Scopezerooverlapall208UImodels;actualsourcebridgeexplicit.
+Rootpostscope28check63572 PASS;globalapply18696:152rewrites28moves.
+Sourceproof8f144563 PASS all7711/21tables9945fields/exactregistry/ledgerprefix.
+Checker-onlyledgerkindcorrection7c9fd042 retained;canonicalkindfunctionexact.
+19newdurables/18exactcopies/6fullreports/5leadtables ready.
+All229pathsstagedBEFOREfinalaudit;selftest75495exit0,both3.9ok;aggregatepending.
+All144rootbriefjobs/native/check/applyterminal;asm_refguardcleared.
+Shared31baseline4afbf80b:7711source/186namingdocs/56others.
+Corehistorymanifestda14f012/canonicalandmapindex/shared350TSVcontents sealed.
+Receipts:build/research/names/naming-pass1/landing31_*.
+All investigators readonlyproduction;root appliespeer-approvedchangesonly.
+Goalremainsallfunctions/variables;unknownflags/tailsstayopaque.
+Bounded-data supportunimplemented;incompleteglobalsheld.

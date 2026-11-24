@@ -1,0 +1,20 @@
+{
+  "status": "NUMBER_SIGNED_OVERFLOW_REASON_PRECISION_PAIRS_UNCHANGED",
+  "previous_sha256": "c6747710d1a0a9ea0833a8189a3e3d8750b7c2b2efda0b396798b76d86517159",
+  "final_sha256": "6f413927f6ea230f790efe88a46c4d29a3bb25c499762da68082b568a1381d97",
+  "old_row": [
+    "function",
+    "func_020b0c0c",
+    "UiNumber_UpdateDigitImages",
+    "keep",
+    "Formats the nonnegative capped value at the requested width, hides space positions and assigns digit texture-rectangle indices to contiguous image records; zero width and negative value return without changes and existing overflow/width quirks remain."
+  ],
+  "new_row": [
+    "function",
+    "func_020b0c0c",
+    "UiNumber_UpdateDigitImages",
+    "keep",
+    "For a nonnegative input and nonzero width applies the existing signed power-of-ten/cap arithmetic and decimal format, hides spaces and sets texture-rectangle indices from other output characters at 36-byte record steps; width, overflow and buffer quirks remain."
+  ],
+  "reason": "Nonnegative input doesnotguarantee nonnegative formatted result for unchecked widths because signed power multiplication/cap arithmetic is preserved. Nonspace output drives rectindex arithmetic unchanged."
+}

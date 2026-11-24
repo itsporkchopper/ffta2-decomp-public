@@ -1,0 +1,37 @@
+{
+  "status": "HONEST_SCRIPT_AND_TSV_STAGE_CHRONOLOGY",
+  "early_table": {
+    "path": "ui_extra_03_early_supported.tsv",
+    "sha256": "4929549d76afb6dd143048a0cd6005f6f40074b08db40dae267f4da941f3791d",
+    "capture": "originalwriteroutput"
+  },
+  "root_tree_table": {
+    "path": "ui_extra_03_drafts/02_root_tree_precision_before_queue_receiver_reason.tsv",
+    "sha256": "4ade158a5c328248a9c6ea01ebdf2ffe278a75f5a611541a1b7f2c39cc24c7ab",
+    "capture": "exact byte reconstruction after edit fromcapturedoldrowandunchangedremainingrows,fullhistoricalhashverified"
+  },
+  "queue_precision_table": {
+    "path": "ui_extra_03_drafts/03_queue_receiver_precision.tsv",
+    "sha256": "c6747710d1a0a9ea0833a8189a3e3d8750b7c2b2efda0b396798b76d86517159",
+    "capture": "exactoriginalbytescaptured beforefinalnumberreasonedit"
+  },
+  "final_table": {
+    "path": "ui_extra_03_out.tsv",
+    "sha256": "6f413927f6ea230f790efe88a46c4d29a3bb25c499762da68082b568a1381d97"
+  },
+  "initial201_AST_script": {
+    "path": "ui_extra_03_drafts/01_initial201_ast_generator_reconstructed.py",
+    "sha256": "90635edff3fca7daae74ae38efa53e7639c2831ba6571961194cc50c023680b5",
+    "capture": "explicitreconstruction byreversingonlyknownadditive2queue input/count/outputfilename substitutions;not claimedhistoricalfilecapture"
+  },
+  "current203_AST_generator": {
+    "path": "ui_extra_03_ast.py",
+    "sha256": "6c772d63936e0fea251a7863a5d2867b25e65276908a5e4fcd36e09c66fe3638",
+    "change": "adds2queue supportmodels;only2unchangedqueue parsescurrentsession wereperformedafter201cohortseal"
+  },
+  "core_component_receipt": {
+    "path": "ui_extra_03_frozen_components.json",
+    "sha256": "72310357e3266b62d37eee8f3eb5eecdb7a86265ee9b370763500ed338280764",
+    "unchanged": true
+  }
+}

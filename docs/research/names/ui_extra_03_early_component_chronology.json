@@ -1,0 +1,31 @@
+{
+  "status": "EARLY_PREVIEW_CORRECTION_BEFORE_FINAL_HYPOTHETICAL_ALIAS_PROOFS",
+  "original_component": {
+    "path": "ui_extra_03_early_supported.tsv",
+    "sha256": "4929549d76afb6dd143048a0cd6005f6f40074b08db40dae267f4da941f3791d"
+  },
+  "new_component": {
+    "path": "ui_extra_03_out.tsv",
+    "sha256": "4ade158a5c328248a9c6ea01ebdf2ffe278a75f5a611541a1b7f2c39cc24c7ab"
+  },
+  "only_changed_row": {
+    "original": [
+      "function",
+      "func_020b2ff0",
+      "UiObj_RenderMatchingObjects",
+      "keep",
+      "Renders visible roots with the matching stored selector and their visible matching descendants using bounded ancestor-context storage and the shared traversal cursor; selector policy and original null/order quirks remain unchanged."
+    ],
+    "corrected": [
+      "function",
+      "func_020b2ff0",
+      "UiObj_RenderMatchingRootTrees",
+      "keep",
+      "Selects visible parentless roots by the stored selector, then renders their visited nonNULL descendants without repeating visibility or selector tests, using the existing ancestor-context storage and shared cursor; original null/order quirks remain unchanged."
+    ]
+  },
+  "cause": "Complete C and original ARM at020b3048..3070 filter only roots;020b3140..3158 checks visited n only forNULL before render call. Shared cursor has no visibility/selector gate.",
+  "root_native_early28_observation_preserved": true,
+  "new_name_requires_final_root_native_check": true,
+  "no_source_or_type_change": true
+}
