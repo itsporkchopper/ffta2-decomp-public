@@ -1173,3 +1173,183 @@ data	data_0212f138	gGraphicsHeapUsedLists	keep	Exact config symbol alias gHeaps+
 data	data_0212f13c	gGraphicsHeapIds	keep	Exact interior alias gHeaps+10hex with14hex-byte stride;020a0e74 stores heap index via alias after configuring each descriptor; dedicated heap1 initializer020a1a1c sets .e=1.
 data	data_021315ec	gActiveFogEffectCount	keep	Standalone s32:020d6cec increments when beginning fog effect initialization and calls Fog_UpdateParameters;020d6f44 decrements when clearing fog hardware/layer flags. No assumption that it gates rendering.
 data	data_02131610	gClearedFogDensityTable	keep	Separate32-byte all-zero fog density upload buffer:020d6f44 overwrites8u32 words0 and uploads through G3X_SetFogTable when clearing an effect; distinct from animated density table021315f0. Next label02131634 leaves4 bytes gap, not additional established table entry.
+data	data_02127780	gAudioStreamImaDecoder0	keep	Whole8-byte predictorFx8/stepIndex record used by first stereo decoder call outputtingworkspace+0x2c80; reset and loop snapshot preserve bothwords.0 denotes call order, not hardware channel or pan.
+data	data_02127778	gAudioStreamImaDecoder1	keep	Whole8-byte predictorFx8/stepIndex record used by second stereo decoder call outputtingworkspace+0x2480;1 denotes call order and does not assert left/right.
+data	data_02127770	gAudioStreamLoopImaDecoder0	keep	Whole8-byte loop snapshot copied from decoder02127780 at loop-block entry and restored when loop end is reached in AudioStream_RefillBuffer.
+data	data_02127768	gAudioStreamLoopImaDecoder1	keep	Whole8-byte loop snapshot copied from decoder02127778 at loop-block entry and restored at loop end; independent config label, not interior word alias.
+data	data_02127788	gAudioStreamLoopBlockStartSample	keep	Standalone sample-position word captured with decoder/file snapshots at the block containing loop start and restored into decoded sample cursor at loop end.
+data	data_0212778c	gAudioStreamDecodedSamplePosition	keep	Standalone sample cursor reset0 on playback/restart; increments1024 after each decoded stereo block and restores saved loop-block start at loop end.
+data	data_02127794	gAudioStreamCarrySampleCount	keep	Standalone count of samples remaining in decoded temporary buffers; refill prepends this carry before decoding more and updates it from1024 minus consumed samples.
+data	data_0212779c	gAudioStreamCarrySampleOffset	keep	Standalone sample index into decoded temporary buffers for pending carry; refill reads both buffers from this offset and stores consumed sample index modulo1024.
+data	data_021277a0	gAudioStreamFadeStepCount	keep	Standalone total volume-fade update count set from positive duration; UpdateVolumeFade uses it as interpolation denominator.
+data	data_021277a8	gAudioStreamFadeStartVolume	keep	Standalone current-volume snapshot at fade start, in SDK volume units scaled10000; interpolation starts from this value.
+data	data_021277ac	gAudioStreamFadeStepsRemaining	keep	Standalone volume-fade countdown set by FadeVolumePercent and decremented by UpdateVolumeFade until target volume is copied.
+data	data_021277b0	gAudioStreamAppliedVolume	keep	Standalone cached volume word; UpdateVolumeFade sends stereo volume command only when it differs from current volume, then caches current value.
+data	data_021277b8	gAudioStreamLoopRemainingBytes	keep	Standalone snapshot of remaining compressed payload bytes at loop-block entry, restored with decoder states/file seek at loop end.
+data	data_021277bc	gAudioStreamRemainingBytes	keep	Standalone remaining compressed payload bytes derived from file/header sizes, decremented by actual FS_ReadFile bytes, restored on restart or loop rewind.
+data	data_021277c0	gAudioStreamFileHeader	keep	Whole16-byte RIFF/IMA file header read by AudioStream_ReadHeader; words are magic,size,IMA tag,rate; next symbol021277d0 is separate allocated marker-header pointer.
+data	data_021277d4	gAudioStreamCompressedChunkSize	keep	Standalone compressed-block read limit set0x400 when actual file tag is IMA-space; ReadDecodeChunk clamps its read size to this byte count.
+data	data_021277d8	gAudioStreamLoopEndSample	keep	Standalone loop end boundary derived from selected marker record; refill compares decoded sample cursor and truncates copy at boundary before rewind.
+data	data_021277dc	gAudioStreamLoopStartSample	keep	Standalone loop start boundary derived from selected marker; refill captures containing block state and resumes decoding from its low10-bit sample offset.
+data	data_021277e0	gAudioStreamLoopFileOffset	keep	Standalone loop-block relative file offset captured as FSFile.position-FSFile.top; used directly in FS_SeekFile on rewind and also as snapshot-valid sentinel.
+data	data_021277e8	gAudioStreamAlarmBufferIndex	keep	Standalone modulo2 ring-half index toggled by AudioStream_OnBufferAlarm, compared against worker-serviced index to request refill.
+data	data_021277ec	gAudioStreamRefillBufferIndex	keep	Standalone worker-serviced ring-half index: worker refills previous value when alarm changes then copies alarm index; ProcessPause waits for value0.
+func	func_0201f1d8	Sound_UpdateTask	keep	Task_Create installs this callback at priority0x403; callback delegates to SndPlayer_UpdateSystem, updating game fades and SDK command processing.
+func	func_020a2a08	Sound_RequestCommonBanks	keep	Public wrapper delegates bank mask to Sound_LoadCommonBanks; scene/task and packed-event consumers request shared menu/battle banks through it.
+func	func_020a2aac	Sound_HasCommonBank	keep	Scans four common-bank pointers and returns1 if any selected mask bit has a nonnull player; does not imply archive read completion.
+func	func_0209cfb4	EventScript_OpDrainStream	keep	Packed command returnscontinue if stream inactive; otherwise requests two silent refills and returns0x26, whose scheduler handler waits drain completion then stops/closes stream.
+func	func_0209f094	EventScript_OpLoadCommonSoundBank	keep	Packed byte selects mask1 menu_common or2 battle_common; skips existing bank, requests load, stores mask in task wait value and yields0x28 until Sound_FinishCommonBankLoads.
+func	func_0201f1bc	Mem_GetLargestAllocatableSize	keep	Resolves heap-ID entry and traverses free block list via0201af68 with alignment32, returning largest aligned allocatable payload; no total-free-byte claim.
+func	func_020426f0	Mem_GetHeap6LargestAllocatableSize	keep	Returns largest32-byte-aligned allocatable block size for exact heapID6 through0201f1bc; used before conditional heap6 allocation.
+func	func_02042700	Mem_TryAllocHeap6	keep	Checks largest aligned heap6 block against requested byte size and returns0 if insufficient; otherwise calls heap6 allocation02042798.
+func	func_02042724	Mem_AllocHeap6OrHeap5Tail	keep	Tries heap6 through02042700, then falls back to Mem_AllocHeap5Tail when result0; resource readers/VM creation use this allocator policy.
+func	func_02042798	Mem_AllocHeap6	keep	Takes absolute requested size and calls Mem_AllocFromHeap(6,size,4,0); same game heap backend as existing heap5 helpers.
+func	func_02042800	PackedResource_FindNode	keep	Traverses8-byte key/index/child records from supplied base using key comparisons and0xffff absent-child sentinel; SpriteResource_DecodeArchiveEntry uses returned node.
+func	func_0204284c	PackedResource_GetEntry	keep	Uses node halfword+2 as16-byte record index relative to supplied packed-resource base; SpriteResource_DecodeArchiveEntry consumes selected record decoded-size and LZ payload.
+func	func_02048fec	FileEntry_WaitForFreeSlot	keep	Waits until FileEntry_HasFreeSlot>0, calling supplied task yield callback+0xc with1 each iteration; file-open helper invokes this before allocating a read handle.
+func	func_02049018	File_OpenForRead	keep	Waits for free FileEntry slot, opens supplied path, writes whole-file size to output, closes/rejects empty files and returns valid FileEntry handle.
+func	func_0204905c	File_WaitForRead	keep	Polls FileEntry_IsDone for supplied handle and invokes task yield callback with1 until read completes; read-and-allocate helper calls it before closing.
+func	func_02049090	File_ReadWithAllocator	keep	Opens whole file and gets size, allocates through supplied size callback, starts read, yields until done, closes entry and returns allocated buffer; File_ReadAllocated supplies heap policy.
+func	func_02049108	FileLoadQueue_Init	keep	Initializes12-byte queue header:head0,caller-owned0x28-byte request array pointer,countu16,completion flag0; battle context loader provides eight requests.
+func	func_02049120	FileLoadQueue_ReadTask	keep	Task reads queued path with File_ReadAllocated, stores buffer/size into request, invokes optional completion callback with request/task, then clears request task pointer.
+func	func_02049168	FileLoadQueue_Enqueue	keep	Finds request with path0 in caller-owned array,stores path/callback/userdata,creates read task with stack/priority,binds task+8 to request and appends request to queue list.
+func	func_020491e4	FileLoadQueue_Wait	keep	Yields through caller task until all linked request task pointers are0; manages completion flag and does not free caller-owned queue/request storage.
+func	func_0204926c	RangePool_FindFreeEntry	keep	Scans0x18-byte inline metadata records after0x10-byte pool header for record sizeword0; returns record pointer for range allocation. Existing loop condition retained as-is.
+func	func_020492ac	RangePool_Create	keep	Allocates/zeros0x10+count*0x18 bytes through caller allocator and stores range start,end,record count; SpriteAnim_InitManager uses separate0..0x1000 texture/palette ranges.
+func	func_02049300	RangePool_AllocFromEnd	keep	Uses free metadata record and descending allocated-list gaps to reserve requested integer range from high end; returns start address/offset or-1, not CPU memory.
+func	func_02049404	RangePool_FindAllocation	keep	Walks active range records and returns node whose stored start equals requested address/offset; paired with range free.
+func	func_0204942c	RangePool_Free	keep	Finds allocation by range start,removes its metadata node from list and zeros the complete0x18-byte record to make it available; no memory-byte free implied.
+func	func_0203d9bc	SpriteAnim_AllocTextureRange	keep	Uses manager+0x5fac range pool identified by SpriteAnim_InitManager; layer update calls with texture byte count and stores result as texture address/offset.
+func	func_0203d9dc	SpriteAnim_FreeTextureRange	keep	Uses same manager+0x5fac range pool; SpriteAnimLayer_Update/ReleaseLayer pass layer texture address to paired range free. Implicit second argument preserved in ROM.
+func	func_0203d9f8	SpriteAnim_AllocPaletteRange	keep	Uses manager+0x5fb0 palette range pool; layer update allocates palette byte count and stores returned address/offset in palette allocation field.
+func	func_0203da18	SpriteAnim_FreePaletteRange	keep	Uses manager+0x5fb0 palette range pool; layer update/release pass stored palette allocation to paired range free; preserves original omitted C argument.
+func	func_0206f2c4	Battle_OnAtProcessLoaded	keep	Callback registered specifically with verified battle/atprocess.sbn path; copies loaded program into heap6 buffer,allocates/binds ScriptVm and prepares entry call,then releases file buffer.
+func	func_0206f360	Battle_OnAnimationTableLoaded	keep	Callback queued with char/NaUnitAnimTable.bin; decodes loaded table into battle resource cache via SpriteResource_DecodeAnimationTable then frees read buffer.
+func	func_0206f388	Battle_OnSplashLoaded	keep	Callback queued with verified char/NaSplash.bin; parses/uploads its sprite resources,binds them to battle actor manager then frees read buffer.
+func	func_0206f3f4	Battle_OnShadowLoaded	keep	Callback queued with verified char/NaShadow.bin; parses/uploads resources,waits dependent context pointer,binds to actor manager then frees input buffer.
+func	func_0206f474	Battle_OnXLShadowLoaded	keep	Callback queued only with verified char/NaXLShadow.bin; parses/uploads and binds corresponding actor-manager resource after dependency wait,then frees input.
+func	func_0206f4f4	Battle_CreateContext	keep	Allocates/zeros0xc950-byte battle context,initializes sprite cache/manager and queued atprocess/animation/splash/shadow resources,waits queue and prerequisites,then publishes pointer in gBattleControl.
+func	func_0204269c	Rect_Union	keep	Outputs minimum of both x/y lower bounds and maximum upper bounds;020ee6c8 builds8x8 rectangles around points and unions them before containment checks.
+func	func_02042e4c	Math_LerpVec3Fx8	keep	Computes each of three integer components as a+((weight*(b-a))>>8);effect animation caller supplies timed interpolation weight. Fx8 describes weight denominator256.
+func	func_02042e9c	Math_TransformVec4F32	keep	Multiplies four-component float vector by supplied column-major4x4 float matrix;0204304c uses it for cubic basis weights and control-point interpolation.
+func	func_0204263c	Rand_NextModulo	keep	Returns next15-bit LCG-derived random value from02013f88 modulo supplied bound; centered-random game helper02042658 calls it four times.
+func	func_020064d0	OS_IrqDummy	keep	Empty IRQ function occupies the primary SDK dummy slots in the real IRQ table.
+func	func_02007740	OS_IsRunOnEmulator	keep	Zero-argument constant false matches SDK_FINALROM emulator detection and the sound command probe caller.
+func	func_02007bd4	OSi_WaitVCount0	keep	ARM body saves IME, polls VCOUNT until zero and restores IME exactly as the SDK initializer helper.
+func	func_02008314	OS_InitException	keep	Validates debugger exception vector, installs fallback exception entry and clears the user handler.
+func	func_02008384	OSi_ExceptionHandler	keep	Exact primary ARM exception entry chains debugger handler and dispatches abort/undefined contexts.
+func	func_02008408	OSi_GetAndDisplayContext	keep	Exact no-argument ARM wrapper preserves r0/lr and calls context capture then display.
+func	func_0200841c	OSi_SetExContext	keep	Exact ARM exception capture stores saved registers, CPU mode, banked SP/LR and SPSR into SDK context.
+func	func_020084ac	OSi_DisplayExContext	keep	Final-ROM exception display switches processor mode and MPU state around the user context callback.
+func	func_02008528	OSi_SetTimerReserved	keep	One timer index sets its bit in the reservation bitmap used by alarm and tick initialization.
+func	func_02008544	OS_InitTick	keep	Idempotently reserves timer0, clears tick state and starts prescaler64 IRQ counting with the SDK callback.
+func	func_020085bc	OS_IsTickAvailable	keep	Zero-argument getter returns the tick initialization flag set by OS_InitTick.
+func	func_020085cc	OSi_CountUpTick	keep	Timer0 callback increments the 64-bit overflow count, handles deferred reset and rearms itself.
+func	func_020089e0	OSi_ArrangeTimer	keep	Timer1 dispatcher removes the due alarm, invokes its argument callback and reinserts periodic alarms.
+func	func_02008ad0	OS_InitVAlarm	keep	Idempotently initializes VCOUNT alarm queue and counters and disables the VCOUNT IRQ.
+func	func_02008bc4	OS_InitReset	keep	Initializes the OS-tag PXI reset receiver after waiting for the ARM7 callback.
+func	func_02008c18	OSi_CommonCallback	keep	OS-tag PXI callback decodes reset command16, sets reset-occurred flag or terminates on unknown commands.
+func	func_02008c4c	OSi_SendToPxi	keep	One reset command is shifted eight bits and retried through OS-tag PXI until successful.
+func	func_02008c78	OS_ResetSystem	keep	Primary ARM9 reset sequence locks ROM, stops DMA, writes reset parameter and changes stack before reset.
+func	func_02008d50	OS_GetOwnerInfo	keep	Copies NVRAM language, favorite color, birthday and bounded nickname/comment with output terminators.
+func	func_02008dd4	OsCountZeroBits	keep	Exact SDK VRAM bitmap helper consists of CLZ r0,r0 and BX lr and is used by VRAM unlock.
+func	func_02008ddc	OSi_InitVramExclusive	keep	Clears the VRAM lock bitmap and all nine per-bank lock IDs as in primary SDK.
+func	func_02008eb4	MI_SetWramBank	keep	One bank mode byte is written to WRAMCNT at 0x04000247; MI initializer passes ARM7-all mode3.
+func	func_0200f2c8	CARDi_SetTask	keep	Sets the task function and current worker thread, marks task pending and wakes that thread at configured priority.
+func	func_0200f304	CARDi_LockResource	keep	Two-argument owner/target lock waits on the CARD lock queue, checks recursive target reuse and increments references.
+func	func_0200f388	CARDi_UnlockResource	keep	Two-argument owner/target unlock checks ownership and releases the waiter queue on the final reference.
+func	func_0200f414	CARDi_InitCommon	keep	Initializes shared CARD command state, copies ROM header, creates the CARD worker and installs FS-tag PXI callback.
+func	func_0200f524	CARD_IsEnabled	keep	Zero-argument getter returns the CARD enable flag set by CARD_Enable and common initialization.
+func	func_0200f534	CARD_CheckEnabled	keep	Zero-argument guard terminates when CARD_IsEnabled returns false, matching final-ROM permission check.
+func	func_0200f54c	CARD_Enable	keep	One Boolean argument sets the same CARD enable flag read by CARD_IsEnabled.
+func	func_0200f55c	CARDi_WaitAsync	keep	Waits until the CARD busy flag clears then returns whether command result is success.
+func	func_0200f5a8	CARDi_TryWaitAsync	keep	Zero-argument nonblocking test returns whether the CARD busy flag is clear.
+func	func_0200f5c4	CARD_GetResultCode	keep	Returns the current CARD command result from the shared command record.
+func	func_0200f5d8	CARD_LockRom	keep	One lock ID acquires CARD target ROM then hardware card lock in primary SDK order.
+func	func_0200f5f4	CARD_UnlockRom	keep	One incoming lock ID is passed unchanged in r0 to OS_UnlockCard then releases CARD target ROM.
+func	func_0200f610	CARD_LockBackup	keep	One lock ID acquires CARD backup target without ARM9 hardware card locking.
+func	func_0200f620	CARD_UnlockBackup	keep	Waits for any outstanding backup transfer before releasing the backup target lock ID.
+func	func_0200f648	CARDi_IdentifyBackupCore	keep	One encoded backup type selects EEPROM/flash/FRAM geometry, timings and capabilities, rejecting unsupported types.
+func	func_0200fbd8	CARD_GetCurrentBackupType	keep	Returns the command type word written by CARDi_IdentifyBackupCore.
+func	func_0200fbec	CARD_GetBackupTotalSize	keep	Returns backup total_size from the beginning of the command specification record.
+func	func_0200fc00	CARD_GetBackupSectorSize	keep	Returns backup sect_size used to size sector erase requests.
+func	func_0200fc14	CARD_IdentifyBackup	keep	One backup type initializes its specification, requests identification and probes the first backup byte synchronously.
+func	func_0200fd4c	CARD_WaitBackupAsync	keep	Zero-argument backup wrapper directly returns CARDi_WaitAsync result.
+func	func_0200fd58	CARD_TryWaitBackupAsync	keep	Zero-argument backup wrapper directly returns CARDi_TryWaitAsync result.
+func	func_0200fd64	CARDi_ReadFromCache	keep	One ROM state pointer copies matching cached page bytes and advances CARD source/destination/remaining length.
+func	func_02010100	CARDi_ReadCard	keep	One ROM state pointer issues page-read commands, reads card data and uses page cache for partial or unaligned reads.
+func	func_020101f0	CARDi_ReadRomIDCore	keep	Zero-argument helper issues B8 card-ID command and returns ready data after masking latency1 bits.
+func	func_0201024c	CARDi_ReadRomSyncCore	keep	Synchronous task consumes cached ROM data, calls ROM accessor if needed and completes CARD task/callback.
+func	func_020102e4	CARDi_ReadRom	keep	Seven-argument ROM API stores DMA/source/destination/length/callback/argument/async flag and selects DMA or worker path.
+func	func_020103dc	CARD_Init	keep	Idempotently initializes CARD transfer state and ROM base, common worker, ROM accessor and pullout reception.
+func	func_02010440	CARD_WaitRomAsync	keep	Zero-argument void ROM wrapper calls CARDi_WaitAsync and discards its result.
+func	func_0201044c	CARDi_GetRomAccessor	keep	Zero-argument getter returns the CARDi_ReadCard function pointer installed in ROM state.
+func	func_02010458	CARDi_OnFifoRecv	keep	Three-argument FS-tag callback clears CARD request-pending state and wakes the current requester on acknowledgment.
+func	func_0201048c	CARDi_TaskThread	keep	Worker entry ignores its startup argument, sleeps until CARD task-pending and invokes task function with CARD common state.
+func	func_020104dc	CARDi_Request	keep	Three-argument CARD state/request/retry routine initializes ARM7 command channel, sends requests and retries timeouts.
+func	func_02010630	CARD_InitPulledOutCallback	keep	Initializes CARD-tag PXI receive callback and clears the user pullout callback.
+func	func_0201065c	CARDi_PulledOutCallback	keep	CARD-tag callback handles pulled-out command17 once and invokes user decision callback before termination.
+func	func_020106b0	CARD_IsPulledOut	keep	Zero-argument getter returns the pulled-out flag set by the CARD pullout callback.
+func	func_020106c0	CARD_TerminateForPulledOut	keep	Stops all DMA, attempts power-off when folded, otherwise sends CARD terminate command and terminates.
+func	func_0201074c	CARDi_CheckPulledOutCore	keep	One freshly read card ID is compared with boot ID and mismatch synthesizes pulled-out notification under IRQ lock.
+func	func_020107ac	CARDi_SendtoPxi	keep	Two arguments send CARD-tag data and retry with the supplied wait-loop count.
+func	func_020a0c84	GraphicsHeap_InitEntryPools	keep	Clears the0x88-byte17-pointer/17-count pool descriptor, sets mode-specific counts and allocates/clears0x14-byte bookkeeping entries; GraphicsHeap initialization020a0e74 calls it first.
+func	func_020a0e28	GraphicsHeap_FreeEntryPools	keep	Loops17 pool slots, frees each nonnull entry buffer and clears its pointer/count;020a152c calls after releasing every graphics/subBG region list.
+func	func_020a0e74	GraphicsHeap_Init	keep	Initializes15 graphics heap descriptors plus four subBG character heaps and optional auxiliary heaps, seeds free regions from mode-specific VRAM ranges and assigns heap IDs; uses actual five-word heap model.
+func	func_020a152c	GraphicsHeap_Shutdown	keep	Releases free/used bookkeeping lists for15 graphics and four subBG heaps, clears graphics descriptors, frees optional auxiliary descriptors and finally frees entry-pool buffers.
+func	func_020a16c8	GraphicsHeap_ResetById	keep	Resolves scene9 heapID1 to8 then resets selected descriptor via02086284; init loop and heap1 reconfiguration use it.
+func	func_020a1700	GraphicsHeap_GetFreeSizeById	keep	Resolves scene9 heapID1 to8 and calls sum of region sizes on free-list alias;020a39c0 consumes result as available bytes. Matching C omits explicit return; caller and ROM preserve result in r0 through pop-return.
+func	func_020a1734	GraphicsHeap_GetUsedSizeById	keep	Resolves scene9 heapID1 to8 and calls region-size sum on allocated-list alias;020f8edc and020a2824 test zero to wait until heap allocations are gone. C return omission retained.
+func	func_020a1810	GraphicsHeap_AllocTailById	keep	Rounds bytes16, resolves scene9 heap1 to8, selects bookkeeping pool by heap class and calls end-of-free-region allocator02086540; Heap_AllocById deliberately uses it for heap2.
+func	func_02086284	Heap_ResetDescriptor	keep	Zeros descriptor base/size and frees both free-region and allocated-region node lists back to supplied pool; used by graphics,subBG and resource-heap resets.
+func	func_020862b4	Heap_ResetFreeRegions	keep	Releases both region lists, then creates one free region with the existing descriptor base/size through supplied bookkeeping pool; graphics heap1 reconfiguration uses it.
+func	func_02086220	Heap_SumRegionSizes	keep	Traverses region next pointers and sums each size at+0xc; free/used graphics getters supply corresponding lists, establishing byte total without largest-block claim.
+func	func_0208645c	Heap_FindFreeRegion	keep	Walks descriptor free-list head+8 and returns first region whose size is at least requested bytes; both head and tail allocators use it.
+func	func_02086304	Heap_FindRegionByAddress	keep	Traverses supplied region list and compares stored start address exactly against key; free-address routine searches allocated list with it.
+func	func_020864ac	Heap_AllocHead	keep	Reserves requested bytes at selected free-region start, appends allocation node, advances/shrinks free region and releases exhausted free node; Heap_AllocById and ResourceHeap_Alloc use it.
+func	func_02086540	Heap_AllocTail	keep	Reserves selected free-region end minus byte count, appends allocation node and shrinks/reclaims free region; graphics/resource tail wrappers use it.
+func	func_020865d0	Heap_FreeAddress	keep	Finds allocated region by exact start address, creates corresponding free node, reinserts/coalesces via0208632c, removes allocation node and returns success; existing Heap_FreeById/ResourceHeap_Free call it.
+func	func_020861ac	Pool_FreeEntry	keep	Searches all17 entry buffers/counts for exact supplied entry pointer and clears its used bit; allocation counterpart Pool_AllocEntry marks same bit. Null pool/entry safely returns.
+func	func_02113fd4	ResourceHeap_AllocArenaTail	keep	Rejects request above remaining bytes, decrements remaining count and returns backing base plus new remainder; default/compact layouts allocate their regions and entry pool through it.
+func	func_02114000	ResourceHeap_InitEntryPool	keep	Clears17 pointer/count pairs except retained index3, sets index4 count and allocates aligned0x14-byte entries from resource arena; both resource layout initializers call it.
+func	func_02114074	ResourceHeap_ClearEntryPool	keep	Clears resource pool index4 pointer and its count at word0x15; shutdown frees backing arena separately, so this routine does not free independent storage.
+func	func_0211408c	ResourceHeap_InitDefaultLayout	keep	Allocates0x29ee0-byte backing arena and600 entry nodes, initializes normal resource regions0x18800/0xe800 plus optional heap4 and shared render scratch; main startup0201d990 selects this layout.
+func	func_0211426c	ResourceHeap_InitCompactLayout	keep	Allocates0x10a00-byte backing arena and128 entry nodes, initializes one0x10000-byte heap0 free region plus render scratch;02106b80 and020f8434 select this smaller alternative.
+func	func_0211431c	ResourceHeap_Shutdown	keep	Releases lists/clears region descriptors except separately managed heap4, clears arena-owned entry pool, frees backing arena and shuts down render scratch; paired with both layouts.
+func	func_021143b8	ResourceHeap_ResetById	keep	Computes20-byte descriptor stride, resets selected descriptor with common region-list helper and stores supplied heap ID in descriptor+0x10.
+func	func_0211445c	ResourceHeap_AllocTail	keep	Rejects zero bytes,rounds4,selects node pool3 for heap4 or4 otherwise,calls tail allocator02086540 and translates-1 failure to0; paired existing ResourceHeap_Alloc uses head allocator.
+func	func_0211465c	RenderScratch_Init	keep	Clears whole12-byte scratch record,allocates0x2000 bytes and installs base/current pointers+capacity; both resource layout constructors call it and geometry renderers request slices through021146c8.
+func	func_02114698	RenderScratch_Shutdown	keep	Frees scratch backing base when nonnull and clears all12 state bytes; ResourceHeap_Shutdown calls it.
+func	func_021146c8	RenderScratch_GetBuffer	keep	Checks requested size against scratch capacity and returns current buffer pointer without advancing it; geometry functions020351ec/02035388/02035660 partition result into temporary vector/vertex arrays.
+data	data_02132ea8	gRenderScratchBufferState	keep	Whole12-byte BSS record{backingBase,currentBuffer,capacity}; init sets both pointers to allocated0x2000 buffer,getter bounds request and returns current pointer,shutdown frees base and clears all12. No bump allocation or unnamed tail inferred.
+func	func_020a20fc	SubBgChar_ResetHeap	keep	Selects one of four subBG character heap descriptors and invokes common reset with graphics bookkeeping pool; mode initialization loops over allfour.
+func	func_020a2120	SubBgChar_AllocBytes	keep	Allocates requested byte count from indexed subBG character heap using region-head allocator and bookkeeping pool3; initialization reserves first tile through this byte API.
+func	func_020a2148	SubBgChar_AllocTiles	keep	Converts requested tiles to bytes with<<5,allocates from selected character heap and returns(base-relative allocation)/32 as tile index; paired free converts index back.
+func	func_020a21c8	SubBgChar_FreeTiles	keep	Converts supplied tile index to heap base plus(index<<5) and frees that region through common allocator with pool3; paired with020a2148.
+func	func_020a21fc	SubBgChar_QueueTransfer	keep	Routes background index0..3 to transfer classes0x14..0x17 and chooses normal or push-and-free queue using flag; class sink targets subBG character memory, independently confirmed by address helper020a22e8.
+func	func_020a22e8	SubBgChar_GetAddress	keep	Selects G2S_GetBG0..3CharPtr and adds indexed character-heap base plus supplied byte offset; returns CPU address for subBG character data.
+func	func_0201ed4c	SoftReset_Init	keep	Clears allfour reset-control bytes then sets inhibition bit0 via0201ee98; main startup calls initializer.
+func	func_0201ed70	SoftReset_IsKeyComboHeld	keep	Checks exact held PAD mask0x30c(Start,Select,L,R),counts consecutive samples and returns1 at>=10; otherwise clears count; reset update consumes boolean.
+func	func_0201edbc	SoftReset_Update	keep	Updates key-combo request and age,returns while inhibition mask/nonrequest,then disables display output and invokes reset primitive02008c78 with incremented reset parameter.
+func	func_0201ee78	SoftReset_ClearInhibit	keep	Clears selected bit in reset-control byte1; reset update returns while any bit remains and scene setup clears bit0 for applicable scene.
+func	func_0201ee98	SoftReset_SetInhibit	keep	Sets selected bit in reset-control byte1; initializer sets bit0 and reset update tests this byte before executing reset.
+func	func_0201f54c	Scene_GetPreviousState	keep	Returns address of saved pair written by Scene_RequestChange as current-scene u16 then submode u16; no scalar-only assumption.
+func	func_0201f3a8	Scene_InitTasks	keep	Registers11 scene callbacks and their task stack sizes,initializes scheduler helper and creates scene-controller,sound and other periodic tasks; does not claim particular scene labels from numbers.
+func	func_0201f1f4	Scene_UpdateTask	keep	Task callback selects registered callback/stack size for current scene,creates taskID0x80,waits high-bit scene request,kills previous task and advances scene state; registered by0201f3a8.
+func	func_0204bdac	TextObject_Destroy	keep	Releases owned graphics allocation unless borrowed,conditionally frees owned buffer,removes supplied text-object node from primary list and decrements count; DestroyById and destroy-all delegate here.
+func	func_0204be40	TextObject_DestroyAll	keep	Walks primary text-object list saving next pointer before calling destructor0204bdac for every node; list reset calls it before clearing secondary list.
+func	func_0204be6c	TextObject_ClearSecondaryList	keep	Walks second linked-list head at gTextObjectLists+4,removes/frees each node and decrements second count byte+9. Specific secondary-node purpose remains unclassified.
+func	func_0204beb0	TextObject_ResetLists	keep	Destroys primary text objects,clears secondary list then zeroes complete12-byte list-head/count record; no extra text-state ownership inferred.
+func	func_020a3bac	UiResource_GetFreeLoadRequest	keep	Scans20 inline0x18-byte requests for state byte0,zeros the selected record and returns it; returns0 on exhaustion. Does not itself mark request active.
+func	func_020a3bfc	UiResource_IsRequestFileDone	keep	Returns1 for null request or zeroFileEntry,otherwise calls FileEntry_IsDone on first word; load-request updater uses this guard before consuming results.
+func	func_020a3c1c	UiResource_CloseRequestFile	keep	Closes nonzero FileEntry stored in first request word then clears it; update and request release invoke this helper.
+func	func_020a3c40	UiResource_ReleaseLoadRequest	keep	Null-safe closes request file then clears state/type/data-owner/callback-related fields to make slot available; buffer freeing remains separate020a3c78.
+func	func_020a3c78	UiResource_FreeRequestBuffer	keep	Frees nonzero second request word with Mem_Free and clears it; updater invokes after transfer completion/cancellation cleanup.
+func	func_020a3c9c	UiResource_ClearLoadRequests	keep	Zeroes exactly0x1e0 bytes,all20 inline0x18-byte request slots; initialization/reset operation,does not walk/free active resources.
+func	func_020a3d54	UiResource_UpdateLoadRequests	keep	Loops20 requests,advances states1/2/3 through file completion/resource transfer completion,updates owner outstanding counts,invokes completion callbacks and releases request storage.
+func	func_0208ef60	Map_LoadControlFilesBlocking	keep	Synchronously reads control file plus data/texture/palette archive-index files through0208aca4(FileEntry_ReadBlocking) and marks both readiness words in whole map-control record.
+func	func_0208efdc	Map_InitContext	keep	When not initialized/blocked,allocates and zeros0x1e8-byte map context,installs pointer,resets loader state and marks context state2 if control data already ready.
+func	func_0208f074	Map_ReleaseContext	keep	If context absent returns;otherwise requests unload and marks deferred-release flag while busy,or frees idle context and clears control pointer. Updater calls it after unload completes.
+func	func_0208f0d4	Map_IsContextMissing	keep	Returns comparison of map-control first pointer against0; release uses it as absent-context guard,distinct from initialized/loaded queries.
+func	func_0208f100	Map_RequestLoad	keep	Requires initialized idle context,copies requested mapID/three optionbytes,finds matching0x14-byte control entry by ID and sets load state3; loader consumes this state.
+func	func_0208f234	Map_RequestUnload	keep	Requires initialized and loaded(state0x10) context then sets state0x11; updater state0x11 frees loaded map resources and returns state2.
