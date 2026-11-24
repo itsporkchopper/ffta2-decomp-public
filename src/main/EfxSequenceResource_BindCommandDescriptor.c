@@ -1,16 +1,16 @@
 #include "types.h"
 
-typedef struct { u32 f0; u8 *e[128]; } TT;
+typedef struct { u32 count; u8 *descriptors[128]; } TT;
 extern TT *data_02128f34;
 extern void MI_CpuFill8(void *, s32, s32);
 
-u8 *EfxSequenceResource_BindCommandDescriptor(u8 *p, s32 n)
+u8 *EfxSequenceResource_BindCommandDescriptor(u8 *source, s32 sourceBytes)
 {
-    u8 *q = p + 4;
-    s32 c;
-    *(u8 **)(data_02128f34->e[p[0]] + p[1] * 4 + 0x2c) = q;
-    c = q[3];
-    if (c == 0) c = 0x10;
-    MI_CpuFill8(q + 0x14, 0, c * 4);
-    return p + n;
+    u8 *commandResource = source + 4;
+    s32 entryCount;
+    *(u8 **)(data_02128f34->descriptors[source[0]] + source[1] * 4 + 0x2c) = commandResource;
+    entryCount = commandResource[3];
+    if (entryCount == 0) entryCount = 0x10;
+    MI_CpuFill8(commandResource + 0x14, 0, entryCount * 4);
+    return source + sourceBytes;
 }

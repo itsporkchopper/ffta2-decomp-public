@@ -19,7 +19,7 @@ extern struct {
     u32 b0 : 1; u32 b1 : 2; u32 b3 : 1; u32 b4 : 1; u32 b5 : 2; u32 b7 : 1; u32 b8 : 1; u32 b9 : 1;
 } data_02130510;
 extern void SubOam_ClearRange(s32, s32);
-extern void func_02102d24(void);
+extern void MenuGraphics_QueueSubOam(void);
 extern void MTX_Scale22_(s32 *, u32, u32);
 extern u8 *SubOam_GetBuffer(void);
 extern void func_020a652c(u8 *, u32, u32, s32, u32, s32);
@@ -67,7 +67,7 @@ void func_020aa964(void)
     E28 *e;
     SubOam_ClearRange(0, -1);
     if (data_02130174.fc == 0) {
-        func_02102d24();
+        MenuGraphics_QueueSubOam();
         return;
     }
     switch (data_02130174.f14) {
@@ -326,5 +326,5 @@ bl:
     i++;
 cl:
     if (i < 9) goto bl;
-    func_02102d24();
+    MenuGraphics_QueueSubOam();
 }

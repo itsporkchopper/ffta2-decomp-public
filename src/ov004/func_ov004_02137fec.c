@@ -1,8 +1,8 @@
 #include "types.h"
 
 extern int func_020e8b6c(void);
-extern int func_ov004_02134798(int);
-extern int func_ov004_021347d8(int);
+extern int Auction_FindBidderIndex(int);
+extern int Auction_FindLastActiveBidderSlot(int);
 extern void func_ov004_02137d58(void *, int, int);
 
 typedef struct { s8 id; u8 pad[3]; s32 val; } T;
@@ -78,8 +78,8 @@ b3:
 b3j:
     if (tab[i].val > tab[j].val) goto next;
     if (tab[i].val == tab[j].val) {
-        ka = func_ov004_021347d8(func_ov004_02134798(tab[i].id));
-        kb = func_ov004_021347d8(func_ov004_02134798(tab[j].id));
+        ka = Auction_FindLastActiveBidderSlot(Auction_FindBidderIndex(tab[i].id));
+        kb = Auction_FindLastActiveBidderSlot(Auction_FindBidderIndex(tab[j].id));
         if (ka == 4) ka = -1;
         if (kb == 4) kb = -1;
         if (ka < kb) func_ov004_02137d58(tab, i, j);

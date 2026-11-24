@@ -19,7 +19,7 @@ extern void func_ov004_02139fd8(void);
 extern int Auction_CreateSpriteContext(u16, u16);
 extern void func_ov004_0213398c(int, s16, s16, s16);
 extern void func_ov004_0213399c(int, int);
-extern void func_ov004_021338ec(int, int, int, int, int);
+extern void Auction_QueueSpriteAnimationCommand(int, int, int, int, int);
 extern int Auction_IsSpriteCommandQueueEmpty(int);
 
 #pragma opt_strength_reduction off
@@ -56,7 +56,7 @@ b1:
     *(s32 *)((u8 *)e + a + 8) = x;
     func_ov004_0213398c(x, (s16)(((u32)(i + 1) << 31 >> 28) + 10), (s16)(i * 0x1a + 0x22), (s16)(i * 200 + base));
     func_ov004_0213399c(x, i + 0x15);
-    func_ov004_021338ec(x, *(u16 *)((u8 *)e + a), 2, 0, 1);
+    Auction_QueueSpriteAnimationCommand(x, *(u16 *)((u8 *)e + a), 2, 0, 1);
     i++;
 c1:
     if (i < func_020e8b6c()) goto b1;

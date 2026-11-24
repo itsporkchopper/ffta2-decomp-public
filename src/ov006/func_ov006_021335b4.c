@@ -25,8 +25,8 @@ typedef struct G {
 
 extern G *data_ov006_02136200;
 extern void SubOam_ClearRange(s32, s32);
-extern void func_02102a88(s32, S8 *, s32, s32, u32, u32, s32, u32);
-extern void func_02102d24(void);
+extern void MenuGraphics_DrawSubSprites(s32, S8 *, s32, s32, u32, u32, s32, u32);
+extern void MenuGraphics_QueueSubOam(void);
 
 #pragma opt_strength_reduction off
 void func_ov006_021335b4(void)
@@ -42,12 +42,12 @@ body: {
         G *g = data_ov006_02136200;
         E *e = &g->e[i];
         if (e->used != 0) {
-            func_02102a88(-1, g->f53c + e->h6, e->h2, e->h4, e->b1, 0, -1, 0);
+            MenuGraphics_DrawSubSprites(-1, g->f53c + e->h6, e->h2, e->h4, e->b1, 0, -1, 0);
         }
     }
     i++;
 cond:
     if (i < 0x30) goto body;
-    func_02102d24();
+    MenuGraphics_QueueSubOam();
 }
 #pragma opt_strength_reduction reset

@@ -4,8 +4,8 @@ extern struct { u8 f0, f1; u8 pad_a[2]; u16 itemId; u8 pad_b[2]; u32 f8; u32 fc;
 extern struct { u8 pad[0x9c]; s16 h9c; s16 h9e; } data_02132c14;
 extern u8 data_0211e88c[];
 extern void ItemInfo_ClearItemName(void);
-extern void func_02102d6c(void *p, u32 v, s32 a, s32 b, s32 c, s32 d, s32 e);
-extern void func_0210de50(s32 a, s32 b, s32 c);
+extern void MenuText_UpdateCachedMessage(void *p, u32 v, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void ItemInfo_UpdateItemIcon(s32 a, s32 b, s32 c);
 
 void ItemInfo_UpdateItemName(void)
 {
@@ -13,6 +13,6 @@ void ItemInfo_UpdateItemName(void)
         ItemInfo_ClearItemName();
         return;
     }
-    func_02102d6c(data_0211e88c, (u16)(gItemInfoState.itemId + 0x2af8), data_02132c14.h9c, data_02132c14.h9e, 1, 0, 0);
-    func_0210de50(6, gItemInfoState.itemId, 1);
+    MenuText_UpdateCachedMessage(data_0211e88c, (u16)(gItemInfoState.itemId + 0x2af8), data_02132c14.h9c, data_02132c14.h9e, 1, 0, 0);
+    ItemInfo_UpdateItemIcon(6, gItemInfoState.itemId, 1);
 }

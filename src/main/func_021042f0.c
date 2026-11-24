@@ -10,30 +10,30 @@ extern u8 data_02132244[], data_02132262[];
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *d, void *s, s32 n);
 extern void func_020a1b3c(s32 a);
-extern void func_021013f4(void);
+extern void MenuGraphics_ResetSubDisplay(void);
 extern void MenuGraphics_BeginResourceLoad(void *o, s32 id, s32 n);
 extern s32 func_020978fc(void);
 extern s32 func_020f61ec(void);
 extern s32 MenuGraphics_FinishResourceLoad(void *o);
-extern s32 func_02101f58(void *o);
+extern s32 MenuGraphics_FinishCharacterLoad(void *o);
 extern s32 MenuGraphics_FinishTilemapLoad(void *o);
-extern s32 func_021026a4(void *o);
+extern s32 MenuGraphics_FinishSpriteLoad(void *o);
 extern void func_0210414c(void);
-extern void func_02101df8(void *o);
+extern void MenuGraphics_UploadSubBgPalette(void *o);
 extern void *Mem_AllocSigned(s32 a, s32 b);
-extern void func_02101f00(void *o, s32 a);
+extern void MenuGraphics_ReleaseSubBgPalette(void *o, s32 a);
 extern void DC_FlushRange(s32 a, s32 b);
 extern void GXS_LoadBG0Char(s32 a, s32 b, s32 c);
 extern void GXS_LoadBG2Char(s32 a, s32 b, s32 c);
 extern void Mem_FreeThunk(s32 a);
-extern void func_0210241c(void *o, s32 a);
-extern void func_02101d4c(void *o);
-extern void func_0210289c(void *o);
+extern void MenuGraphics_UploadSubBgTilemap(void *o, s32 a);
+extern void MenuGraphics_UploadSubObjPalette(void *o);
+extern void MenuGraphics_UploadSubObjTextures(void *o);
 extern void SubOam_ClearRange(s32 a, s32 b);
 extern void func_02103f00(void);
 extern void func_02103e7c(void);
-extern void func_02102a88(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
-extern void func_02102d24(void);
+extern void MenuGraphics_DrawSubSprites(s32 a, u8 *b, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h);
+extern void MenuGraphics_QueueSubOam(void);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
@@ -53,7 +53,7 @@ void func_021042f0(W *w)
     w->wait(2);
     data_02132208.f10 = 0;
     func_020a1b3c(1);
-    func_021013f4();
+    MenuGraphics_ResetSubDisplay();
     MI_CpuFill8(data_021323d8, 0, 0x24);
     I(data_021323d8, 0x18) = -1;
     I(data_021323d8, 0x1c) = 5;
@@ -105,24 +105,24 @@ c1:
 top:
     if (MenuGraphics_FinishResourceLoad(data_021323d8) == 0
         || MenuGraphics_FinishResourceLoad(data_021323b4) == 0
-        || func_02101f58(data_02132390) == 0
-        || func_02101f58(data_0213236c) == 0
+        || MenuGraphics_FinishCharacterLoad(data_02132390) == 0
+        || MenuGraphics_FinishCharacterLoad(data_0213236c) == 0
         || MenuGraphics_FinishTilemapLoad(data_021322cc) == 0
         || MenuGraphics_FinishTilemapLoad(data_021322f4) == 0
         || MenuGraphics_FinishTilemapLoad(data_0213231c) == 0
         || MenuGraphics_FinishTilemapLoad(data_02132344) == 0
         || MenuGraphics_FinishResourceLoad(data_021322a8) == 0
-        || func_021026a4(data_02132280) == 0) {
+        || MenuGraphics_FinishSpriteLoad(data_02132280) == 0) {
         w->wait(1);
         goto top;
     }
     func_0210414c();
     MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132244, 0x1e);
     MI_CpuCopy8(U(data_021323d8, 0x14) + 0x1a2, data_02132262, 0x1e);
-    func_02101df8(data_021323d8);
+    MenuGraphics_UploadSubBgPalette(data_021323d8);
     data_02132208.f4 = (u32)Mem_AllocSigned(3, I(data_021323b4, 0x10));
     MI_CpuCopy8(U(data_021323b4, 0x14), (void *)data_02132208.f4, I(data_021323b4, 0x10));
-    func_02101f00(data_021323b4, 0);
+    MenuGraphics_ReleaseSubBgPalette(data_021323b4, 0);
     DC_FlushRange(I(data_02132390, 0x18), I(data_02132390, 0x14));
     GXS_LoadBG0Char(I(data_02132390, 0x18), 0, I(data_02132390, 0x14));
     Mem_FreeThunk(I(data_02132390, 0x18));
@@ -131,12 +131,12 @@ top:
     GXS_LoadBG2Char(I(data_0213236c, 0x18), 0, I(data_0213236c, 0x14));
     Mem_FreeThunk(I(data_0213236c, 0x18));
     I(data_0213236c, 0x18) = 0;
-    func_0210241c(data_021322cc, 0);
-    if (r9 != 0) func_0210241c(data_021322f4, 1);
-    func_0210241c(data_0213231c, 2);
-    func_0210241c(data_02132344, 3);
-    func_02101d4c(data_021322a8);
-    func_0210289c(data_02132280);
+    MenuGraphics_UploadSubBgTilemap(data_021322cc, 0);
+    if (r9 != 0) MenuGraphics_UploadSubBgTilemap(data_021322f4, 1);
+    MenuGraphics_UploadSubBgTilemap(data_0213231c, 2);
+    MenuGraphics_UploadSubBgTilemap(data_02132344, 3);
+    MenuGraphics_UploadSubObjPalette(data_021322a8);
+    MenuGraphics_UploadSubObjTextures(data_02132280);
     data_02132208.f8 = 1;
     neg = -1;
     one = 1;
@@ -147,8 +147,8 @@ b2:
     func_02103e7c();
     n = (u8)(m / 50);
     if ((u32)n > 5) n = 5;
-    if (n != 0) func_02102a88(neg, U(data_02132280, 0xc) + (n - 1) * 8, 0x80, 0x60, 0, one, neg, 0);
-    func_02102d24();
+    if (n != 0) MenuGraphics_DrawSubSprites(neg, U(data_02132280, 0xc) + (n - 1) * 8, 0x80, 0x60, 0, one, neg, 0);
+    MenuGraphics_QueueSubOam();
     w->wait(1);
 c2:
     if (data_02132208.f10 == 0) goto b2;

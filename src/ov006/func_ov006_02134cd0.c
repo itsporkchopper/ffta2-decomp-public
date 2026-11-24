@@ -7,7 +7,7 @@ typedef struct CB {
 
 extern u8 *data_ov006_02136200;
 extern s32 MenuGraphics_FinishResourceLoad(void *);
-extern s32 func_02101f58(void *);
+extern s32 MenuGraphics_FinishCharacterLoad(void *);
 extern s32 MenuGraphics_FinishTilemapLoad(void *);
 
 void func_ov006_02134cd0(CB *a)
@@ -15,7 +15,7 @@ void func_ov006_02134cd0(CB *a)
     s32 one = 1;
     for (;;) {
         if (MenuGraphics_FinishResourceLoad(data_ov006_02136200 + 0x448) != 0
-            && func_02101f58(data_ov006_02136200 + 0x46c) != 0
+            && MenuGraphics_FinishCharacterLoad(data_ov006_02136200 + 0x46c) != 0
             && MenuGraphics_FinishTilemapLoad(data_ov006_02136200 + 0x490) != 0
             && MenuGraphics_FinishTilemapLoad(data_ov006_02136200 + 0x4b8) != 0
             && MenuGraphics_FinishTilemapLoad(data_ov006_02136200 + 0x4e0) != 0

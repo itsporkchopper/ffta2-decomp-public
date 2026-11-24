@@ -5,7 +5,7 @@ extern void SaveData_GetByteVariable(u32 a);
 extern u8 *func_020e89b4(void);
 extern u8 *func_020e89a0(void);
 extern BOOL func_020e8a70(u8 *p);
-extern u32 func_ov004_02133bd8(u32 a, u32 b, u32 c);
+extern u32 Auction_CreateTextObject(u32 a, u32 b, u32 c);
 void func_ov004_02133d98(s32 x) {
     u8 *r5;
     u8 *r4;
@@ -25,5 +25,5 @@ void func_ov004_02133d98(s32 x) {
         a = *(u16 *)(r4 + x * 2 + 0x2c) + 0x2f8 + 0x2800;
         b = 3;
     }
-    *(u32 *)(gAuction + 0xb0) = func_ov004_02133bd8(a, b, 3);
+    *(u32 *)(gAuction + 0xb0) = Auction_CreateTextObject(a, b, 3);
 }

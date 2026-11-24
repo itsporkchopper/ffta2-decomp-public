@@ -11,15 +11,15 @@ extern s32 func_ov005_021335f8(void);
 extern void func_020e0f6c(void);
 extern void Task_SetPostCallback(void *, s32);
 extern void SubOam_ClearRange(s32, s32);
-extern void func_02102d24(void);
+extern void MenuGraphics_QueueSubOam(void);
 extern void func_ov005_02134778(s32);
-extern void func_02102954(void *, s32);
+extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void func_ov005_0213343c(s32);
 extern void func_ov005_021334c4(s32);
 extern void func_ov005_021334a0(s32);
 extern void func_02099e94(void);
 extern void UiTexture_Release(void);
-extern void func_021013f4(void);
+extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_020ebd50(s32);
 extern void func_020a3924(void *);
 extern void Mem_Free(void *);
@@ -66,16 +66,16 @@ void func_ov005_021359dc(C *c, s32 a, s32 b)
         }
     Task_SetPostCallback(c, 0);
     SubOam_ClearRange(0, -1);
-    func_02102d24();
+    MenuGraphics_QueueSubOam();
     if (a == 1) func_ov005_02134778(1);
-    func_02102954(gAuctionSub + 0x160, 1);
+    MenuGraphics_ReleaseSprites(gAuctionSub + 0x160, 1);
     func_ov005_0213343c(a);
     func_ov005_021334c4(a);
     func_ov005_021334a0(a);
     func_02099e94();
     if (*(s32 *)(gAuctionSub + 0x3fc) != 0) UiTexture_Release();
     if (b == 0) {
-        func_021013f4();
+        MenuGraphics_ResetSubDisplay();
     } else if (b == 1) {
         func_020ebd50(1);
     }

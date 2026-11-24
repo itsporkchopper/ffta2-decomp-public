@@ -1,0 +1,54 @@
+#include "types.h"
+
+extern u32 data_021326e8[];
+extern void ItemInfo_ClearItemIcon(u32 idx, u32 a);
+extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf);
+extern void *Mem_AllocByCategory(u32 a, u32 b);
+extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
+extern void TransferQueue_PushAndFree(u32 a, u32 b, void *c, u32 d);
+
+void ItemInfo_UpdateItemIcon(u32 iconSlot, u32 itemId, u32 bgIndex)
+{
+    u8 iconTexture[0x80];
+    u32 paletteIndex;
+    void *tileData;
+    u32 tilemapTransferKind;
+    u32 topRowOffset;
+    u32 bottomRowOffset;
+    u16 *topRow;
+    u16 *bottomRow;
+
+    if (itemId == 0) {
+        ItemInfo_ClearItemIcon(iconSlot, bgIndex);
+        return;
+    }
+    paletteIndex = (u8)ItemIcon_CopyTextureAndGetPaletteIndex(iconTexture);
+    tileData = Mem_AllocByCategory(0x80, 0);
+    func_02085c0c(tileData, iconTexture, 0, 3, 0x10, 0x10, 0);
+    SubBgChar_QueueTransfer(bgIndex, tileData, data_021326e8[iconSlot], 0x80, 1);
+    switch (bgIndex) {
+    case 0: tilemapTransferKind = 0x18; break;
+    case 1: tilemapTransferKind = 0x19; break;
+    case 2: tilemapTransferKind = 0x1a; break;
+    case 3: tilemapTransferKind = 0x1b; break;
+    }
+    switch (iconSlot) {
+    case 0: topRowOffset = 0x1e2; bottomRowOffset = topRowOffset + 0x40; break;
+    case 1: topRowOffset = 0xa2; bottomRowOffset = 0xe2; break;
+    case 2: topRowOffset = 0x122; bottomRowOffset = topRowOffset + 0x40; break;
+    case 3: topRowOffset = 0x1a2; bottomRowOffset = topRowOffset + 0x40; break;
+    case 4: topRowOffset = 0x222; bottomRowOffset = topRowOffset + 0x40; break;
+    case 5: topRowOffset = 0x2a2; bottomRowOffset = topRowOffset + 0x40; break;
+    case 6: topRowOffset = 0x244; bottomRowOffset = 0x284; break;
+    default: topRowOffset = 0; bottomRowOffset = topRowOffset; break;
+    }
+    topRow = Mem_AllocByCategory(4, 0);
+    bottomRow = Mem_AllocByCategory(4, 0);
+    topRow[0] = (data_021326e8[iconSlot] >> 5) | ((paletteIndex + 0xd) << 12);
+    topRow[1] = topRow[0] + 1;
+    bottomRow[0] = topRow[0] + 2;
+    bottomRow[1] = topRow[0] + 3;
+    TransferQueue_PushAndFree(tilemapTransferKind, topRowOffset, topRow, 4);
+    TransferQueue_PushAndFree(tilemapTransferKind, bottomRowOffset, bottomRow, 4);
+}

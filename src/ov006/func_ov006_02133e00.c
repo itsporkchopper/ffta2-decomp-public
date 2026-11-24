@@ -14,24 +14,24 @@ typedef struct G {
 } G;
 
 extern G *data_ov006_02136200;
-extern void func_02101da8(void *);
-extern void func_0210206c(void *, s32);
-extern void func_021023e4(void *, s32);
-extern s32 func_02101e54(void *);
-extern s32 func_0210219c(void *);
-extern s32 func_02102514(void *);
+extern void MenuGraphics_QueueSubBgPalette(void *);
+extern void MenuGraphics_QueueSubBgCharacters(void *, s32);
+extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
+extern s32 MenuGraphics_PollPaletteTransfer(void *);
+extern s32 MenuGraphics_PollCharacterTransfer(void *);
+extern s32 MenuGraphics_PollTilemapTransfer(void *);
 
 void func_ov006_02133e00(C *c)
 {
-    func_02101da8(data_ov006_02136200->f448);
-    func_0210206c(data_ov006_02136200->f46c, 0);
-    func_021023e4(data_ov006_02136200->f490, 0);
-    func_021023e4(data_ov006_02136200->f4b8, 2);
+    MenuGraphics_QueueSubBgPalette(data_ov006_02136200->f448);
+    MenuGraphics_QueueSubBgCharacters(data_ov006_02136200->f46c, 0);
+    MenuGraphics_QueueSubBgTilemap(data_ov006_02136200->f490, 0);
+    MenuGraphics_QueueSubBgTilemap(data_ov006_02136200->f4b8, 2);
 w:
-    if (func_02101e54(data_ov006_02136200->f448) == 0
-        || func_0210219c(data_ov006_02136200->f46c) == 0
-        || func_02102514(data_ov006_02136200->f490) == 0
-        || func_02102514(data_ov006_02136200->f4b8) == 0) {
+    if (MenuGraphics_PollPaletteTransfer(data_ov006_02136200->f448) == 0
+        || MenuGraphics_PollCharacterTransfer(data_ov006_02136200->f46c) == 0
+        || MenuGraphics_PollTilemapTransfer(data_ov006_02136200->f490) == 0
+        || MenuGraphics_PollTilemapTransfer(data_ov006_02136200->f4b8) == 0) {
         c->cb(1);
         goto w;
     }

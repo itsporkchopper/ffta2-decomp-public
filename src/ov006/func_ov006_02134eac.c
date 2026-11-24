@@ -67,12 +67,12 @@ extern void func_020a0820(void);
 extern void func_0208f96c(void);
 extern void func_ov006_02133be8(s32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
-extern s32 func_021026a4(void *);
+extern s32 MenuGraphics_FinishSpriteLoad(void *);
 extern s32 MenuGraphics_FinishResourceLoad(void *);
-extern void func_0210285c(void *);
-extern void func_02101d1c(void *);
-extern s32 func_02102900(void *);
-extern s32 func_02101e54(void *);
+extern void MenuGraphics_QueueSubObjTextures(void *);
+extern void MenuGraphics_QueueSubObjPalette(void *);
+extern s32 MenuGraphics_PollSpriteTextureTransfer(void *);
+extern s32 MenuGraphics_PollPaletteTransfer(void *);
 extern void func_ov006_02134cd0(CB *);
 extern void func_020f655c(void);
 extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
@@ -168,16 +168,16 @@ w0:
             MenuGraphics_BeginResourceLoad((u8 *)data_ov006_02136200 + 0x558, 0x51, 2);
         }
     w1:
-        if (func_021026a4(data_ov006_02136200->f530) == 0
+        if (MenuGraphics_FinishSpriteLoad(data_ov006_02136200->f530) == 0
             || MenuGraphics_FinishResourceLoad((u8 *)data_ov006_02136200 + 0x558) == 0) {
             a->f(1);
             goto w1;
         }
-        func_0210285c(data_ov006_02136200->f530);
-        func_02101d1c((u8 *)data_ov006_02136200 + 0x558);
+        MenuGraphics_QueueSubObjTextures(data_ov006_02136200->f530);
+        MenuGraphics_QueueSubObjPalette((u8 *)data_ov006_02136200 + 0x558);
     w2:
-        if (func_02102900(data_ov006_02136200->f530) == 0
-            || func_02101e54((u8 *)data_ov006_02136200 + 0x558) == 0) {
+        if (MenuGraphics_PollSpriteTextureTransfer(data_ov006_02136200->f530) == 0
+            || MenuGraphics_PollPaletteTransfer((u8 *)data_ov006_02136200 + 0x558) == 0) {
             a->f(1);
             goto w2;
         }

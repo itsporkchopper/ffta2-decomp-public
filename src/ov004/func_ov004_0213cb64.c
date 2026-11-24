@@ -11,7 +11,7 @@ typedef struct { u8 *p; u32 b; D *d; } G;
 
 extern G gAuction;
 extern void Auction_UnregisterInputHitRects(void);
-extern void func_ov004_021339a4(s32);
+extern void Auction_SetSpriteUpdatesPaused(s32);
 extern void Task_Pause(s32);
 extern void Task_Resume(s32);
 extern void func_020e7e38(s32);
@@ -26,7 +26,7 @@ s32 func_ov004_0213cb64(C *a, u32 keys)
     s32 i;
     if (!(keys & 8)) return 0;
     Auction_UnregisterInputHitRects();
-    func_ov004_021339a4(1);
+    Auction_SetSpriteUpdatesPaused(1);
     gAuction.d->f9a0 = 1;
     Task_Pause(gAuction.d->d58);
     Task_Pause(gAuction.d->d5c);
@@ -44,7 +44,7 @@ c1:
     if (i < 32) goto b1;
     func_020e7e38(1);
     r = func_ov004_0213c99c(a, 0xabe5, 0x40);
-    func_ov004_021339a4(0);
+    Auction_SetSpriteUpdatesPaused(0);
     gAuction.d->f9a0 = 0;
     Task_Resume(gAuction.d->d58);
     Task_Resume(gAuction.d->d5c);

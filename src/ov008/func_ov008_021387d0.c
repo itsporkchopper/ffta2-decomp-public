@@ -13,7 +13,7 @@ extern s16 data_ov008_02139c6c[];
 extern s16 data_ov008_02139c6e[];
 
 extern s32 func_02085498(u32 id, u32 b);
-extern void func_02102d6c(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
+extern void MenuText_UpdateCachedMessage(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
 extern void Obj_DestroyById(void *p);
 
 #pragma opt_strength_reduction off
@@ -29,7 +29,7 @@ b1:
     id = (u16)(data_ov008_02139b6a[i] + 0x4687);
     r = func_02085498(id, 0);
     r = (s16)(data_ov008_02139c6c[0] - r);
-    func_02102d6c(&data_ov008_02139b78[i], id, r, data_ov008_02139c6e[i], 1, &data_ov008_02139b94[i], 0);
+    MenuText_UpdateCachedMessage(&data_ov008_02139b78[i], id, r, data_ov008_02139c6e[i], 1, &data_ov008_02139b94[i], 0);
     i++;
 c1:
     if (i < (r = data_ov008_02139b60.f11)) goto b1;

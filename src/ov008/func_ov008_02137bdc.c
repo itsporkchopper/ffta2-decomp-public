@@ -42,7 +42,7 @@ extern void Sound_PlayMenuHenseiEffect(u32 v);
 extern void Sound_PlayMenuEffect(u32 v);
 extern void Sound_PlayMenuExtEffect(u32 v);
 extern void func_0210cdcc(u32 a, u32 b, u32 c);
-extern void func_02102d6c(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
+extern void MenuText_UpdateCachedMessage(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
 extern void func_ov008_02137778(u32 a, u32 b);
 extern void func_ov008_021349f8(u16 *out, u16 *v);
 extern void func_ov008_021378d0(u32 v);
@@ -91,7 +91,7 @@ void func_ov008_02137bdc(u32 a0, u32 a1)
         func_0210cdcc(a0, a1, 1);
     }
     data_ov008_02139b60.flag0 = 1;
-    func_02102d6c(&data_ov008_02139b78[idx + 3], (u16)(a1 + 0x2af8), data_ov008_02139c6c[7], data_ov008_02139c7c[idx], 1, &data_ov008_02139b94[idx + 3], 0);
+    MenuText_UpdateCachedMessage(&data_ov008_02139b78[idx + 3], (u16)(a1 + 0x2af8), data_ov008_02139c6c[7], data_ov008_02139c7c[idx], 1, &data_ov008_02139b94[idx + 3], 0);
     func_ov008_02137778(idx, a1);
     data_ov008_02139b60.h[idx] = a1;
     MI_CpuFill8(vals, 0, 0x28);
@@ -157,7 +157,7 @@ cond:
     } else {
         v = (u16)(data_ov008_02139b60.f8 + 0x2af8);
     }
-    func_02102d6c(data_ov008_02139b90, v, data_ov008_02139c6c[0xb], data_ov008_02139c6c[0xc], 3, data_ov008_02139ba0, 0);
+    MenuText_UpdateCachedMessage(data_ov008_02139b90, v, data_ov008_02139c6c[0xb], data_ov008_02139c6c[0xc], 3, data_ov008_02139ba0, 0);
     func_ov008_021378d0(data_ov008_02139b60.f8);
 }
 #pragma opt_strength_reduction reset

@@ -39,9 +39,9 @@ extern u8 (data_ov008_02139b6d[]);
 
 
 extern void SubOam_ClearRange(s32 a, s32 b);
-extern void func_02102a88(s32 a, void *p, s32 b, s32 c, u32 d, u32 e, s32 f, u32 g);
-extern void func_02102c24(void *p, u8 a, s8 b, s32 c, s16 d, u32 e, u32 f, s8 g);
-extern void func_02102d24(void);
+extern void MenuGraphics_DrawSubSprites(s32 a, void *p, s32 b, s32 c, u32 d, u32 e, s32 f, u32 g);
+extern void MenuGraphics_DrawSubSpriteRange(void *p, u8 a, s8 b, s32 c, s16 d, u32 e, u32 f, s8 g);
+extern void MenuGraphics_QueueSubOam(void);
 extern u32 func_020cb60c(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_ov008_02133634(u32 a, u8 b);
@@ -72,18 +72,18 @@ void func_ov008_02138168(void)
     goto c1;
 b1:
     k = 0;
-    func_02102a88(-1, &TAB[data_ov008_02139b6a[i] + 0x20], C[4], (s16)(C[6] * i + C[5]), 3, 0, -1, 0);
+    MenuGraphics_DrawSubSprites(-1, &TAB[data_ov008_02139b6a[i] + 0x20], C[4], (s16)(C[6] * i + C[5]), 3, 0, -1, 0);
     if (i == B.f12) {
         k = 3;
     }
     idx = i + 7 + k;
-    func_02102c24(&TAB[idx], 0, 0, 0x80, 0x60, 3, 0, -1);
+    MenuGraphics_DrawSubSpriteRange(&TAB[idx], 0, 0, 0x80, 0x60, 3, 0, -1);
     if (B.flag1 == 1 && B.h[i] != 0) {
         v = 3;
     } else {
         v = 4;
     }
-    func_02102c24(&TAB[idx], 1, -1, 0x80, 0x60, 3, 0, v);
+    MenuGraphics_DrawSubSpriteRange(&TAB[idx], 1, -1, 0x80, 0x60, 3, 0, v);
     j = 0;
     goto c2;
 b2:
@@ -98,7 +98,7 @@ b2:
             m = -3;
         }
     }
-    func_02102c24(&TAB[i + 0xf], j, j, 0x80, m + 0x60, 1, 0, v);
+    MenuGraphics_DrawSubSpriteRange(&TAB[i + 0xf], j, j, 0x80, m + 0x60, 1, 0, v);
     j++;
 c2:
     if (j < 5) goto b2;
@@ -144,7 +144,7 @@ c1:
         goto c3;
 b3:
         if (B.f14 & (1 << i)) {
-            func_02102a88(-1, &TAB[j], (s16)((u8)(C[15] * (4 - i)) + 0x80), 0x60, 2, 0, -1, 0);
+            MenuGraphics_DrawSubSprites(-1, &TAB[j], (s16)((u8)(C[15] * (4 - i)) + 0x80), 0x60, 2, 0, -1, 0);
         }
         i++;
 c3:
@@ -214,19 +214,19 @@ b5:
                 t = 1;
             }
             j = -3;
-            func_02102c24(&TAB[14], i, i, 0x80, 0x5d, 1, 0, -1);
+            MenuGraphics_DrawSubSpriteRange(&TAB[14], i, i, 0x80, 0x5d, 1, 0, -1);
             break;
         }
-        func_02102a88(-1, &TAB[t], (s16)(C[13] - i * C[15]), (s16)(j + (C[14] + B.f48)), 1, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, &TAB[t], (s16)(C[13] - i * C[15]), (s16)(j + (C[14] + B.f48)), 1, 0, -1, 0);
         i++;
 c5:
         if (i < 5) goto b5;
         ((volatile u8 *)((u32 *)TAB)[13])[0x5d] = B.f4c;
-        func_02102a88(-1, &TAB[6], 0x80, (s16)(B.f48 + 0x60), 3, 0, -1, 0);
-        func_02102a88(-1, &TAB[14], 0x80, (s16)(B.f48 + 0x60), 2, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, &TAB[6], 0x80, (s16)(B.f48 + 0x60), 3, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, &TAB[14], 0x80, (s16)(B.f48 + 0x60), 2, 0, -1, 0);
     }
     if (B.f8 != 0) {
-        func_02102a88(-1, &TAB[B.f15 / 12 + 0x29], 0x80, 0x60, 3, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, &TAB[B.f15 / 12 + 0x29], 0x80, 0x60, 3, 0, -1, 0);
     }
-    func_02102d24();
+    MenuGraphics_QueueSubOam();
 }

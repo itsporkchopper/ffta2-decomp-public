@@ -1,9 +1,9 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 
-typedef struct H { u8 pad[0xa0]; u32 fa0; } H;
-typedef struct E { u8 cnt; u8 name[0x43]; H *h; } E;
-typedef struct O { u8 pad[0xc]; void (*fn)(u32); } O;
+typedef struct H { u8 pad[0xa0]; u32 loadFileEntry; } H;
+typedef struct E { u8 referenceCount; u8 archivePath[0x43]; H *player; } E;
+typedef struct O { u8 pad[0xc]; void (*wait)(u32); } O;
 extern E data_02128a3c[4];
 extern u32 gEfxAudioArchiveReleaseFinished;
 extern s32 FileEntry_IsDone(u32 a);
@@ -11,23 +11,23 @@ extern void SndPlayer_UnloadArchive(H *h);
 extern void EfxAudio_ClearArchiveRecord(E *e);
 
 #pragma opt_lifetimes off
-void EfxAudio_ReleaseAllArchivesTask(O *o)
+void EfxAudio_ReleaseAllArchivesTask(O *task)
 {
     s32 i;
-    E *e;
+    E *record;
     gEfxAudioArchiveReleaseFinished = 0;
 again:
-    o->fn(1);
+    task->wait(1);
     i = 0;
     goto t1;
 b1:
-    e = &data_02128a3c[i];
-    if (e->h == 0) goto n1;
-    if (e->h->fa0 != 0) {
-        if (FileEntry_IsDone(e->h->fa0) == 0) goto n1;
+    record = &data_02128a3c[i];
+    if (record->player == 0) goto n1;
+    if (record->player->loadFileEntry != 0) {
+        if (FileEntry_IsDone(record->player->loadFileEntry) == 0) goto n1;
     }
-    SndPlayer_UnloadArchive(e->h);
-    EfxAudio_ClearArchiveRecord(e);
+    SndPlayer_UnloadArchive(record->player);
+    EfxAudio_ClearArchiveRecord(record);
 n1:
     i++;
 t1:
@@ -35,7 +35,7 @@ t1:
     i = 0;
     goto t2;
 b2:
-    if (data_02128a3c[i].cnt != 0) goto n2;
+    if (data_02128a3c[i].referenceCount != 0) goto n2;
     i++;
 t2:
     if (i < 4) goto b2;

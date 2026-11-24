@@ -4,8 +4,8 @@ typedef struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 shared
 extern G gItemInfoState;
 extern u8 data_02132abc[];
 extern u8 data_02132b08[];
-extern void func_02101ea8(void *p);
-extern void func_0210221c(void *p, s32 a, s32 b);
+extern void MenuGraphics_ReleaseSubObjPalette(void *p);
+extern void MenuGraphics_ReleaseSubBgCharacters(void *p, s32 a, s32 b);
 extern void func_02086118(u32 a);
 
 void ItemInfo_ReleaseSharedGraphics(void)
@@ -13,8 +13,8 @@ void ItemInfo_ReleaseSharedGraphics(void)
     G *state = &gItemInfoState;
     if (state->sharedGraphicsActive == 0) return;
     state->sharedGraphicsActive = 0;
-    func_02101ea8(data_02132b08);
-    func_0210221c(data_02132abc, 0, 0);
+    MenuGraphics_ReleaseSubObjPalette(data_02132b08);
+    MenuGraphics_ReleaseSubBgCharacters(data_02132abc, 0, 0);
     func_02086118(gItemInfoState.sharedGraphicsData);
     gItemInfoState.sharedGraphicsData = 0;
 }

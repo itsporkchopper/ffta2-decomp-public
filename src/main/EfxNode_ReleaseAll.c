@@ -7,15 +7,15 @@ extern void EfxNode_Release(L *l);
 
 void EfxNode_ReleaseAll(void)
 {
-    L *l = data_02128b80->head;
-    L *nx;
+    L *node = data_02128b80->head;
+    L *nextNode;
     goto c;
 b:
-    nx = l->next;
-    EfxNode_Release(l);
-    l = nx;
+    nextNode = node->next;
+    EfxNode_Release(node);
+    node = nextNode;
 c:
-    if (l != 0) goto b;
+    if (node != 0) goto b;
     data_02128b80->head = 0;
     data_02128b80->tail = 0;
     data_02128b80->f0 = 0;

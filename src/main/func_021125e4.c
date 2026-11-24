@@ -35,15 +35,15 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern void ItemInfo_BeginSharedGraphicsLoad(void);
 extern s32 MenuGraphics_FinishResourceLoad(void *);
-extern s32 func_02101f58(void *);
+extern s32 MenuGraphics_FinishCharacterLoad(void *);
 extern s32 MenuGraphics_FinishTilemapLoad(void *);
 extern s32 ItemInfo_PollSharedGraphicsLoad(void);
-extern void func_02101da8(void *);
-extern void func_0210206c(void *, s32);
-extern void func_021023e4(void *, s32);
-extern s32 func_02101e54(void *);
-extern s32 func_0210219c(void *);
-extern s32 func_02102514(void *);
+extern void MenuGraphics_QueueSubBgPalette(void *);
+extern void MenuGraphics_QueueSubBgCharacters(void *, s32);
+extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
+extern s32 MenuGraphics_PollPaletteTransfer(void *);
+extern s32 MenuGraphics_PollCharacterTransfer(void *);
+extern s32 MenuGraphics_PollTilemapTransfer(void *);
 extern void func_02112384(void);
 
 void func_021125e4(u8 *o)
@@ -75,7 +75,7 @@ void func_021125e4(u8 *o)
     ItemInfo_BeginSharedGraphicsLoad();
     for (;;) {
         if (MenuGraphics_FinishResourceLoad(&data_02132778) != 0
-            && func_02101f58(&data_02132754) != 0
+            && MenuGraphics_FinishCharacterLoad(&data_02132754) != 0
             && MenuGraphics_FinishTilemapLoad(&data_02132704[0]) != 0
             && MenuGraphics_FinishTilemapLoad(&data_02132704[1]) != 0) break;
         (*(void (**)(s32))(o + 0xc))(1);
@@ -86,15 +86,15 @@ b1:
     (*(void (**)(s32))(o + 0xc))(s);
 c1:
     if (ItemInfo_PollSharedGraphicsLoad() == 0) goto b1;
-    func_02101da8(&data_02132778);
-    func_0210206c(&data_02132754, 0);
-    func_021023e4(&data_02132704[0], 0);
-    func_021023e4(&data_02132704[1], 2);
+    MenuGraphics_QueueSubBgPalette(&data_02132778);
+    MenuGraphics_QueueSubBgCharacters(&data_02132754, 0);
+    MenuGraphics_QueueSubBgTilemap(&data_02132704[0], 0);
+    MenuGraphics_QueueSubBgTilemap(&data_02132704[1], 2);
     for (;;) {
-        if (func_02101e54(&data_02132778) != 0
-            && func_0210219c(&data_02132754) != 0
-            && func_02102514(&data_02132704[0]) != 0
-            && func_02102514(&data_02132704[1]) != 0) break;
+        if (MenuGraphics_PollPaletteTransfer(&data_02132778) != 0
+            && MenuGraphics_PollCharacterTransfer(&data_02132754) != 0
+            && MenuGraphics_PollTilemapTransfer(&data_02132704[0]) != 0
+            && MenuGraphics_PollTilemapTransfer(&data_02132704[1]) != 0) break;
         (*(void (**)(s32))(o + 0xc))(1);
     }
     func_02112384();

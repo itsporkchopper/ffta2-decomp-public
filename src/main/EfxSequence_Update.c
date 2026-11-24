@@ -14,19 +14,19 @@ typedef struct {
     s16 f1a[6];
     s16 f26;
     u8 pad28[4];
-    void *p[16];
+    void *commandResources[16];
 } S;
 typedef struct {
-    void *a[0x18];
-    S *f60;
-    s32 f64;
-    s32 f68;
+    void *commands[0x18];
+    S *descriptor;
+    s32 previousPositionWhole;
+    s32 positionFx12;
     s8 b0 : 1;
     s8 b1 : 1;
     s8 b2 : 1;
     s8 pad6c : 5;
     s8 f6d;
-    s8 f6e;
+    s8 serialCounter;
     u8 pad6f;
     s32 f70;
     s32 f74;
@@ -43,10 +43,10 @@ typedef struct {
     Sub *t[1];
 } Tbl;
 typedef struct {
-    Tbl *f0;
-    s16 f4;
+    Tbl *descriptor;
+    s16 serial;
     u8 pad6[6];
-    s8 fc;
+    s8 contextIndex;
 } E;
 typedef struct {
     u8 pad0[0x10];
@@ -77,51 +77,51 @@ extern s32 func_02029e7c(s32);
 
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-s32 EfxSequence_Update(O *o, s32 dt)
+s32 EfxSequence_Update(O *sequence, s32 delta)
 {
     s32 k;
-    s32 n;
-    s32 c;
+    s32 entryCount;
+    s32 contextIndex;
     s32 i;
-    E *e;
-    s32 h;
+    E *command;
+    s32 serial;
     s32 ret = 0;
-    s32 sec;
-    data_02128f3c = o;
-    o->f68 = (o->f68 + dt) & 0x7fffffff;
-    sec = o->f68 >> 12;
+    s32 positionWhole;
+    data_02128f3c = sequence;
+    sequence->positionFx12 = (sequence->positionFx12 + delta) & 0x7fffffff;
+    positionWhole = sequence->positionFx12 >> 12;
     i = 0;
     goto c0;
 b0:
     {
-        e = o->a[i];
-        if (e != 0) {
-            h = e->f4;
-            c = e->fc;
-            if (func_0203a58c(e, dt, i) == 0) {
-                if (func_0202f804(h, (s8)c) == 0) {
-                    n = e->f0->f3;
+        command = sequence->commands[i];
+        if (command != 0) {
+            serial = command->serial;
+            contextIndex = command->contextIndex;
+            if (func_0203a58c(command, delta, i) == 0) {
+                if (func_0202f804(serial, (s8)contextIndex) == 0) {
+                    entryCount = command->descriptor->f3;
                     k = 1;
                     goto ck;
 bk:
                     {
-                        Sub *sb = e->f0->t[k];
+                        Sub *sb = command->descriptor->t[k];
                         if (sb != 0 && ((u8 *)sb)[1] == 1) {
                             if (sb->b0 == 1) {
-                                func_020290fc(e->f4 | (((u8 *)sb)[0] << 8), e->fc);
+                                func_020290fc(command->serial | (((u8 *)sb)[0] << 8), command->contextIndex);
                             } else {
-                                func_020290fc(h, c);
+                                func_020290fc(serial, contextIndex);
                             }
                         }
                     }
                     k++;
 ck:
-                    if (k < n) goto bk;
+                    if (k < entryCount) goto bk;
                 }
                 if (((void **)data_02128f3c)[i] != 0) {
-                    func_0203a24c(e);
-                    Mem_FreeAny(e);
-                    o->a[i] = 0;
+                    func_0203a24c(command);
+                    Mem_FreeAny(command);
+                    sequence->commands[i] = 0;
                 }
             } else {
                 ret |= 1;
@@ -133,12 +133,12 @@ c0:
     if (i < 0x18) goto b0;
     if (gEfxCurrentInstance->f1f2_10) goto finish;
     {
-        S *s = o->f60;
-        if (s->f1 != 0 && s->f18 > o->f64) {
-            if (s->f18 > sec) {
+        S *descriptor = sequence->descriptor;
+        if (descriptor->f1 != 0 && descriptor->f18 > sequence->previousPositionWhole) {
+            if (descriptor->f18 > positionWhole) {
                 ret |= 2;
             } else {
-                EfxSequence_StartUntaggedCommand(o, s->p[s->f1], -1);
+                EfxSequence_StartUntaggedCommand(sequence, descriptor->commandResources[descriptor->f1], -1);
                 ret |= 1;
             }
         }
@@ -147,13 +147,13 @@ c0:
     goto c1;
 b1:
     {
-        S *s = o->f60;
-        u8 *q2 = (u8 *)s + 2;
+        S *descriptor = sequence->descriptor;
+        u8 *q2 = (u8 *)descriptor + 2;
         u32 k = q2[i];
-        if (k != 0 && s->f1a[i] > o->f64) {
-            if (s->f1a[i] <= sec) {
-                EfxSequence_StartUntaggedCommand(o, s->p[k], -1);
-                if (i == 0) gEfxCurrentInstance->f1fc = o->f6e - 1;
+        if (k != 0 && descriptor->f1a[i] > sequence->previousPositionWhole) {
+            if (descriptor->f1a[i] <= positionWhole) {
+                EfxSequence_StartUntaggedCommand(sequence, descriptor->commandResources[k], -1);
+                if (i == 0) gEfxCurrentInstance->f1fc = sequence->serialCounter - 1;
                 ret |= 1;
             } else {
                 ret |= 2;
@@ -163,54 +163,54 @@ b1:
     i++;
 c1:
     if (i < 6) goto b1;
-    if (o->b1) {
+    if (sequence->b1) {
         i = 0;
         goto c2;
 b2:
-        if (o->a[i] != 0) goto finish;
+        if (sequence->commands[i] != 0) goto finish;
         i++;
 c2:
         if (i < 0x18) goto b2;
         return 0;
     }
-    if (ret != 0 || o->b0) {
-        if (ret > 1 || o->f60->f15 == 0 || o->f6d != gEfxCurrentInstance->f1ef) goto b4c;
+    if (ret != 0 || sequence->b0) {
+        if (ret > 1 || sequence->descriptor->f15 == 0 || sequence->f6d != gEfxCurrentInstance->f1ef) goto b4c;
     }
 L2:
     i = 0;
     goto c3;
 b3:
-    if (o->a[i] != 0) goto finish;
+    if (sequence->commands[i] != 0) goto finish;
     i++;
 c3:
     if (i < 0x18) goto b3;
     if (data_02128b80->f4 != 0) goto finish;
     {
-        S *s = o->f60;
-        if (s->f8 != 0) {
-            EfxSequence_StartUntaggedCommand(o, s->p[s->f8], -1);
-            o->b1 = 1;
+        S *descriptor = sequence->descriptor;
+        if (descriptor->f8 != 0) {
+            EfxSequence_StartUntaggedCommand(sequence, descriptor->commandResources[descriptor->f8], -1);
+            sequence->b1 = 1;
             goto finish;
         }
         return 0;
     }
 b4c:
-    if (o->f6d != 0) {
-        o->f74 += dt >> 12;
-        if (o->f74 < o->f70) goto finish;
-        o->f74 -= o->f70;
+    if (sequence->f6d != 0) {
+        sequence->f74 += delta >> 12;
+        if (sequence->f74 < sequence->f70) goto finish;
+        sequence->f74 -= sequence->f70;
     } else {
-        if (!o->b0) goto finish;
+        if (!sequence->b0) goto finish;
         {
-            S *s = o->f60;
-            if (s->f26 <= o->f64) goto finish;
-            if (s->f26 > sec) goto finish;
+            S *descriptor = sequence->descriptor;
+            if (descriptor->f26 <= sequence->previousPositionWhole) goto finish;
+            if (descriptor->f26 > positionWhole) goto finish;
         }
     }
-    if (o->f60->f9 == 0) goto finish;
+    if (sequence->descriptor->f9 == 0) goto finish;
     for (;;) {
-        if (func_02029e7c(o->f6d) != -1) {
-            s32 idx = o->f6d;
+        if (func_02029e7c(sequence->f6d) != -1) {
+            s32 idx = sequence->f6d;
             s32 nxt = idx + 1;
             G *g = gEfxCurrentInstance;
             u32 mask;
@@ -231,17 +231,17 @@ b4c:
                         fn(g->f208, fb, g->f10[nxt], idx);
                     }
                 }
-                o->f74 = o->f74 + (o->f70 - 0x28);
+                sequence->f74 = sequence->f74 + (sequence->f70 - 0x28);
             } else {
-                EfxSequence_StartUntaggedCommand(o, o->f60->p[o->f60->f9], idx);
+                EfxSequence_StartUntaggedCommand(sequence, sequence->descriptor->commandResources[sequence->descriptor->f9], idx);
             }
-            o->f6d++;
+            sequence->f6d++;
             goto finish;
         }
-        o->f6d++;
-        if (o->f6d == gEfxCurrentInstance->f1ef) goto L2;
+        sequence->f6d++;
+        if (sequence->f6d == gEfxCurrentInstance->f1ef) goto L2;
     }
 finish:
-    o->f64 = sec;
+    sequence->previousPositionWhole = positionWhole;
     return 1;
 }

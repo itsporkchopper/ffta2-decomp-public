@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x14]; s32 f14; u8 pad2[0x10]; s32 f28; u8 pad3[0xc]; s3
 extern s32 gItemInfoState[];
 extern s32 data_0211e87c[];
 extern B gItemInfoDetailPanel;
-extern void func_0210eed0(s32);
+extern void ItemInfo_RebuildDetailContent(s32);
 
 void ItemInfo_RequestDetailView(s32 detailView)
 {
@@ -30,7 +30,7 @@ void ItemInfo_RequestDetailView(s32 detailView)
         gItemInfoDetailPanel.fe = 0x60;
         gItemInfoDetailPanel.scrollTarget = 0x80;
         gItemInfoDetailPanel.scrollStep = 0x80 - 0xa0;
-        func_0210eed0(detailView);
+        ItemInfo_RebuildDetailContent(detailView);
         data_0211e87c[0] = detailView;
         gItemInfoState[14] = 1;
         return;

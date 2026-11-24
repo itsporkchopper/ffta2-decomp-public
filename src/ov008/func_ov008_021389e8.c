@@ -28,22 +28,22 @@ extern u32 data_ov008_02139bd8[];
 extern u32 data_ov008_02139bb0[];
 extern u8 data_ov008_02139c6c[];
 
-extern void func_021013f4(void);
+extern void MenuGraphics_ResetSubDisplay(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MenuGraphics_BeginResourceLoad(void *p, u32 a, u32 b);
 extern u32 MenuGraphics_FinishResourceLoad(void *p);
-extern u32 func_02101f58(void *p);
+extern u32 MenuGraphics_FinishCharacterLoad(void *p);
 extern u32 MenuGraphics_FinishTilemapLoad(void *p);
-extern u32 func_021026a4(void *p);
+extern u32 MenuGraphics_FinishSpriteLoad(void *p);
 extern u32 Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuCopy8(u32 dst, u32 src, u32 n);
-extern void func_02101df8(void *p);
-extern void func_021020b0(void *p, u32 a);
-extern void func_0210241c(void *p, u32 a);
-extern void func_02101d4c(void *p);
-extern void func_0210289c(void *p);
+extern void MenuGraphics_UploadSubBgPalette(void *p);
+extern void MenuGraphics_UploadSubBgCharacters(void *p, u32 a);
+extern void MenuGraphics_UploadSubBgTilemap(void *p, u32 a);
+extern void MenuGraphics_UploadSubObjPalette(void *p);
+extern void MenuGraphics_UploadSubObjTextures(void *p);
 extern void func_ov008_021376d0(void);
-extern void func_02102e30(P *p, u32 a, void *b);
+extern void MenuGraphics_LoadSubResourcePositions(P *p, u32 a, void *b);
 extern void func_ov008_021388b0(void);
 extern void func_ov008_02138168(void);
 extern void func_ov008_021387d0(void);
@@ -53,7 +53,7 @@ void func_ov008_021389e8(P *p)
     u32 t;
     gShop.f8 = 0;
     gShop.fc = 0;
-    func_021013f4();
+    MenuGraphics_ResetSubDisplay();
     MI_CpuFill8(data_ov008_02139c48, 0, 0x24);
     data_ov008_02139c48[6] = -1;
     data_ov008_02139c48[7] = 5;
@@ -75,10 +75,10 @@ void func_ov008_021389e8(P *p)
     MenuGraphics_BeginResourceLoad(data_ov008_02139bb0, 0x49, 2);
     for (;;) {
         if (MenuGraphics_FinishResourceLoad(data_ov008_02139c48) != 0
-            && func_02101f58(data_ov008_02139c24) != 0
+            && MenuGraphics_FinishCharacterLoad(data_ov008_02139c24) != 0
             && MenuGraphics_FinishTilemapLoad(data_ov008_02139bfc) != 0
             && MenuGraphics_FinishResourceLoad(data_ov008_02139bd8) != 0
-            && func_021026a4(data_ov008_02139bb0) != 0) {
+            && MenuGraphics_FinishSpriteLoad(data_ov008_02139bb0) != 0) {
             break;
         }
         p->cb(1);
@@ -86,13 +86,13 @@ void func_ov008_021389e8(P *p)
     t = Mem_AllocByCategory(0x80, 0);
     data_ov008_02139b60.f44 = t;
     MI_CpuCopy8(data_ov008_02139bb0[6] + 0x380, t, 0x80);
-    func_02101df8(data_ov008_02139c48);
-    func_021020b0(data_ov008_02139c24, 0);
-    func_0210241c(data_ov008_02139bfc, 0);
-    func_02101d4c(data_ov008_02139bd8);
-    func_0210289c(data_ov008_02139bb0);
+    MenuGraphics_UploadSubBgPalette(data_ov008_02139c48);
+    MenuGraphics_UploadSubBgCharacters(data_ov008_02139c24, 0);
+    MenuGraphics_UploadSubBgTilemap(data_ov008_02139bfc, 0);
+    MenuGraphics_UploadSubObjPalette(data_ov008_02139bd8);
+    MenuGraphics_UploadSubObjTextures(data_ov008_02139bb0);
     func_ov008_021376d0();
-    func_02102e30(p, 2, data_ov008_02139c6c);
+    MenuGraphics_LoadSubResourcePositions(p, 2, data_ov008_02139c6c);
     gShop.fc = 1;
     goto cond;
 body:

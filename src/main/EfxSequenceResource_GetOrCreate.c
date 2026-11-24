@@ -1,35 +1,35 @@
 #include "types.h"
 
-typedef struct { u32 f0; void *e[128]; } TT;
+typedef struct { u32 count; void *descriptors[128]; } TT;
 extern TT *data_02128f34;
 extern void *Mem_AllocByCategory(s32, s32);
 extern void EfxSequenceResource_InitDescriptor(void *);
 extern void EfxSequenceResource_ResetDescriptor(void *, s32);
 
-void *EfxSequenceResource_GetOrCreate(s32 i)
+void *EfxSequenceResource_GetOrCreate(s32 resourceIndex)
 {
-    void *p;
-    if (i != 0) {
-        p = data_02128f34->e[i];
-        if (p != 0) return p;
+    void *descriptor;
+    if (resourceIndex != 0) {
+        descriptor = data_02128f34->descriptors[resourceIndex];
+        if (descriptor != 0) return descriptor;
         goto alloc;
     } else {
-        i = 1;
+        resourceIndex = 1;
         goto cond;
 body:
-        if (data_02128f34->e[i] == 0) {
+        if (data_02128f34->descriptors[resourceIndex] == 0) {
 alloc:
-            p = Mem_AllocByCategory(0x6c, 0);
-            if (p == 0) return 0;
-            EfxSequenceResource_InitDescriptor(p);
-            EfxSequenceResource_ResetDescriptor(p, i);
-            data_02128f34->e[i] = p;
-            data_02128f34->f0++;
-            return p;
+            descriptor = Mem_AllocByCategory(0x6c, 0);
+            if (descriptor == 0) return 0;
+            EfxSequenceResource_InitDescriptor(descriptor);
+            EfxSequenceResource_ResetDescriptor(descriptor, resourceIndex);
+            data_02128f34->descriptors[resourceIndex] = descriptor;
+            data_02128f34->count++;
+            return descriptor;
         }
-        i++;
+        resourceIndex++;
 cond:
-        if (i < 0x80) goto body;
+        if (resourceIndex < 0x80) goto body;
     }
     return 0;
 }

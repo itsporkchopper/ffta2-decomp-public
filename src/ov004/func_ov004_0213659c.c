@@ -3,7 +3,7 @@ extern u8 *gAuction[];
 extern s32 ScriptVm_ResumeAfterDelay(u32 a);
 extern void ScriptVm_Destroy(u32 a);
 extern void Mem_Free(void);
-extern void func_ov004_0213442c(u32 a);
+extern void Auction_UpdateBlinkSprites(u32 a);
 void func_ov004_0213659c(u32 a)
 {
     u8 *p = gAuction[2];
@@ -14,5 +14,5 @@ void func_ov004_0213659c(u32 a)
             *(u32 *)(gAuction[2] + 0x5c) = 0;
         }
     }
-    func_ov004_0213442c(a);
+    Auction_UpdateBlinkSprites(a);
 }

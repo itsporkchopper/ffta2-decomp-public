@@ -20,7 +20,7 @@ extern void func_020880d8(s32, s32);
 extern void func_02088108(s32, s32);
 extern void func_020880bc(s32, s32);
 extern void func_020880f0(s32, s32);
-extern void func_021013f4(void);
+extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_02101304(void);
 extern void func_0210137c(void);
 extern void func_020a1b3c(s32);
@@ -62,7 +62,7 @@ b3:
     p->cb(1);
 c3:
     if (func_02086dfc(2) == 0) goto b3;
-    func_021013f4();
+    MenuGraphics_ResetSubDisplay();
     switch (mode) {
     case 0:
         func_020ab9d0();

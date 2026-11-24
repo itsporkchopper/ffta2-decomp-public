@@ -11,8 +11,8 @@ typedef struct Glob {
 
 extern Glob gAuction;
 extern u32 data_0212f280;
-extern void func_ov004_02133e24(void);
-extern void func_ov004_021342a0(void);
+extern void Auction_ReleaseMainGraphics(void);
+extern void Auction_ReleaseAuxGraphics(void);
 extern void func_020e0f6c(void);
 extern int func_020b204c(int);
 extern void Task_Kill(u32);
@@ -29,8 +29,8 @@ extern void GraphicsHeap_Shutdown(void);
 
 void func_ov004_021377fc(u32 *arg)
 {
-    func_ov004_02133e24();
-    func_ov004_021342a0();
+    Auction_ReleaseMainGraphics();
+    Auction_ReleaseAuxGraphics();
     func_020e0f6c();
     for (;;) {
         if (func_020b204c(0) != 0) break;

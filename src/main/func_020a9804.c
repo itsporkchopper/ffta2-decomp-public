@@ -6,7 +6,7 @@ extern void func_020880d8(s32, s32);
 extern s32 func_02086dfc(s32);
 extern void func_02101304(void);
 extern void func_020a1b3c(s32);
-extern void func_021013f4(void);
+extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_020a6ad0(void);
 extern u16 *ResourceHeap_Alloc(s32, s32);
 u8 func_020a9804(s32 a)
@@ -29,7 +29,7 @@ u8 func_020a9804(s32 a)
     data_02130174.h2 = 0;
     data_02130174.f10 = 0;
     func_020a1b3c(0);
-    func_021013f4();
+    MenuGraphics_ResetSubDisplay();
     func_020a6ad0();
     data_0211d2ac.fc = -1;
     data_0211d2ac.f8 = -1;

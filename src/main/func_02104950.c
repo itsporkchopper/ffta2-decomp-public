@@ -17,8 +17,8 @@ extern s32 func_020978fc(void);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 extern s32 MenuGraphics_FinishTilemapLoad(void *);
 extern void func_0210414c(void);
-extern void func_021023e4(void *, s32);
-extern s32 func_02102514(void *);
+extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
+extern s32 MenuGraphics_PollTilemapTransfer(void *);
 
 typedef struct {
     u32 pad : 8;
@@ -56,11 +56,11 @@ w1:
         goto w1;
     }
     func_0210414c();
-    func_021023e4(data_021322cc, 0);
-    func_021023e4(data_0213231c, 2);
-    func_021023e4(data_02132344, 3);
+    MenuGraphics_QueueSubBgTilemap(data_021322cc, 0);
+    MenuGraphics_QueueSubBgTilemap(data_0213231c, 2);
+    MenuGraphics_QueueSubBgTilemap(data_02132344, 3);
 w2:
-    if (func_02102514(data_021322cc) == 0 || func_02102514(data_0213231c) == 0 || func_02102514(data_02132344) == 0) {
+    if (MenuGraphics_PollTilemapTransfer(data_021322cc) == 0 || MenuGraphics_PollTilemapTransfer(data_0213231c) == 0 || MenuGraphics_PollTilemapTransfer(data_02132344) == 0) {
         w->cb(1);
         goto w2;
     }

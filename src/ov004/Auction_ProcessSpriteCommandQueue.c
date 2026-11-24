@@ -3,7 +3,7 @@ typedef struct Node Node;
 struct Node { Node *next; u32 pad4; u32 used; u32 kind; u8 *obj; };
 typedef struct { u8 pad[0x90]; Node *commands; Node *head94; Node *currentSpriteEntry; } Ctx;
 extern Node *List_Remove(Node *l, void *k);
-extern BOOL func_ov004_0213314c(u8 *a, Ctx *c, Node *n);
+extern BOOL Auction_ProcessSpriteAnimationCommand(u8 *a, Ctx *c, Node *n);
 extern BOOL SpriteAnim_IsLooping(u8 *o);
 extern BOOL SpriteAnim_IsFinished(u8 *o);
 void Auction_ProcessSpriteCommandQueue(u8 *spriteSystem, Ctx *context) {
@@ -14,7 +14,7 @@ body:
     nextCommand = command->next;
     switch (command->kind) {
     case 0:
-        if (func_ov004_0213314c(spriteSystem, context, command) == 0) return;
+        if (Auction_ProcessSpriteAnimationCommand(spriteSystem, context, command) == 0) return;
         break;
     case 1:
         if (context->currentSpriteEntry != 0) {

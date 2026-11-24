@@ -14,9 +14,9 @@ typedef struct {
     u8 pad2[3];
     s32 f1f0;
     s32 f1f4;
-    s32 f1f8;
+    s32 releaseSerial;
 } G;
-typedef struct { void *a[16]; s32 f40; s32 f44; } H;
+typedef struct { void *sequences[16]; s32 f40; s32 f44; } H;
 extern G *gEfxCurrentInstance;
 extern H *gEfxCurrentSequenceSlots;
 extern struct { u32 f0; u32 f4; } *data_02128b80;
@@ -31,22 +31,22 @@ extern void Mem_FreeAny(void *);
 #define GP (*(G **)g)
 #define GG ((G *)g)
 
-BOOL Efx_UpdateSequenceContexts(s32 dt0)
+BOOL Efx_UpdateSequenceContexts(s32 deltaInput)
 {
     void *g;
     s32 i;
-    s32 dt;
-    s32 r;
-    dt = dt0;
+    s32 delta;
+    s32 hasWork;
+    delta = deltaInput;
     g = &gEfxCurrentInstance;
-    r = 0;
+    hasWork = 0;
     if (GP->flag2) {
-        GP->f1de -= dt >> 12;
+        GP->f1de -= delta >> 12;
         if (GP->f1de == 0) {
-            i = r;
+            i = hasWork;
             goto c1;
 b1:
-            if (gEfxCurrentSequenceSlots->a[i]) EfxSequence_ReleaseCommandsExceptSerial(gEfxCurrentSequenceSlots->a[i], (s16)GP->f1f8);
+            if (gEfxCurrentSequenceSlots->sequences[i]) EfxSequence_ReleaseCommandsExceptSerial(gEfxCurrentSequenceSlots->sequences[i], (s16)GP->releaseSerial);
             i++;
 c1:
             if (i < 16) goto b1;
@@ -59,12 +59,12 @@ c1:
     }
     g = &gEfxCurrentInstance;
     if (GP->flag3) {
-        GP->f1de -= dt >> 12;
+        GP->f1de -= delta >> 12;
         if (GP->f1de == 0) {
             i = 0;
             goto c2;
 b2:
-            if (gEfxCurrentSequenceSlots->a[i]) EfxSequence_ReleaseCommandBySerial(gEfxCurrentSequenceSlots->a[i], (s16)GP->f1f8);
+            if (gEfxCurrentSequenceSlots->sequences[i]) EfxSequence_ReleaseCommandBySerial(gEfxCurrentSequenceSlots->sequences[i], (s16)GP->releaseSerial);
             i++;
 c2:
             if (i < 16) goto b2;
@@ -75,25 +75,25 @@ c2:
             GG->f1e0 = _s32_div_f(GG->f1e0, GG->f1dc);
         }
     }
-    EfxNode_UpdateAll(dt);
+    EfxNode_UpdateAll(delta);
     i = 0;
-    gEfxCurrentSequenceSlots->f44 = (s32)(((u32)gEfxCurrentSequenceSlots->f44 + (u32)dt) & 0x7fffffffu);
+    gEfxCurrentSequenceSlots->f44 = (s32)(((u32)gEfxCurrentSequenceSlots->f44 + (u32)delta) & 0x7fffffffu);
     goto c3;
 b3:
-    if (gEfxCurrentSequenceSlots->a[i] != 0) {
-        if (EfxSequence_Update(gEfxCurrentSequenceSlots->a[i], dt) == 0) {
-            EfxSequence_ClearCommands(gEfxCurrentSequenceSlots->a[i]);
-            Mem_FreeAny(gEfxCurrentSequenceSlots->a[i]);
-            gEfxCurrentSequenceSlots->a[i] = 0;
-            r = 1;
+    if (gEfxCurrentSequenceSlots->sequences[i] != 0) {
+        if (EfxSequence_Update(gEfxCurrentSequenceSlots->sequences[i], delta) == 0) {
+            EfxSequence_ClearCommands(gEfxCurrentSequenceSlots->sequences[i]);
+            Mem_FreeAny(gEfxCurrentSequenceSlots->sequences[i]);
+            gEfxCurrentSequenceSlots->sequences[i] = 0;
+            hasWork = 1;
         } else {
-            r = 1;
+            hasWork = 1;
         }
     }
     i++;
 c3:
     if (i < 16) goto b3;
     gEfxCurrentSequenceSlots->f40 = gEfxCurrentSequenceSlots->f44 >> 12;
-    if (data_02128b80->f4 != 0) r = 1;
-    return r != 0;
+    if (data_02128b80->f4 != 0) hasWork = 1;
+    return hasWork != 0;
 }

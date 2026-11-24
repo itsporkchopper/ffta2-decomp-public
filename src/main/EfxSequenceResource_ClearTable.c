@@ -6,26 +6,26 @@ extern void Mem_FreeAny(void *);
 extern void EfxSequenceResource_Release(s32);
 extern void EfxSequenceResource_InitTable(void);
 
-typedef struct { u8 pad[0x2c]; O *o[16]; } E;
-typedef struct { u32 f0; E *e[128]; } TT;
+typedef struct { u8 pad[0x2c]; O *commandResources[16]; } E;
+typedef struct { u32 count; E *descriptors[128]; } TT;
 extern TT *data_02128f34;
 
 void EfxSequenceResource_ClearTable(void)
 {
     s32 i = 0;
     s32 j;
-    E *e;
+    E *descriptor;
     if (gEfxCurrentResourceGroup->flag) {
         goto c1;
 b1:
-        e = data_02128f34->e[i];
-        if (e) {
+        descriptor = data_02128f34->descriptors[i];
+        if (descriptor) {
             j = 0;
             goto c2;
 b2:
             {
-                O *o = e->o[j];
-                if (o && o->f1 == 0) Mem_FreeAny(o);
+                O *commandResource = descriptor->commandResources[j];
+                if (commandResource && commandResource->f1 == 0) Mem_FreeAny(commandResource);
             }
             j++;
 c2:
@@ -41,7 +41,7 @@ c1:
     } else {
         goto c3;
 b3:
-        if (data_02128f34->e[i]) EfxSequenceResource_Release(i);
+        if (data_02128f34->descriptors[i]) EfxSequenceResource_Release(i);
         i++;
 c3:
         if (i < 0x80) goto b3;

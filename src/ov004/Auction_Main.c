@@ -54,7 +54,7 @@ extern s32 Auction_IsSpriteSystemReady(void);
 extern u8 *SaveData_GetMainBlock(void);
 extern u8 *Task_Create(s32, void *, s32, s32);
 extern void func_ov004_0213a2c4(void);
-extern void func_ov004_02133c7c(C *);
+extern void Auction_UploadMainGraphicsAndCreateText(C *);
 extern void func_ov004_02133d98(s32);
 extern void func_ov004_0213cfc4(void);
 extern void func_ov004_02139164(void);
@@ -65,7 +65,7 @@ extern void func_ov004_02135ca4(void);
 extern void func_ov004_02136420(void);
 extern void func_ov004_0213a02c(C *);
 extern void Task_Resume(void *);
-extern s32 func_ov004_02133bd8(s32, s32, s32);
+extern s32 Auction_CreateTextObject(s32, s32, s32);
 extern void func_ov004_02133fb8(s32);
 extern void func_020e8964(C *, s32);
 extern void func_ov004_02139de4(C *);
@@ -172,7 +172,7 @@ cs:
 fs:
     ((volatile G *)&gAuction)->d->k2 = i;
     h14 = Task_Create(6, func_ov004_0213a2c4, 0x1000, a->x);
-    func_ov004_02133c7c(a);
+    Auction_UploadMainGraphicsAndCreateText(a);
     func_ov004_02133d98(data_021318a6);
     func_ov004_0213cfc4();
     func_ov004_02139164();
@@ -187,7 +187,7 @@ top:
     func_ov004_0213a02c(a);
     Task_Resume(h14);
     {
-        s32 hh = func_ov004_02133bd8(0x3e97, 0x17, 0x16);
+        s32 hh = Auction_CreateTextObject(0x3e97, 0x17, 0x16);
         DD->stack[DD->sp++] = hh;
     }
     func_ov004_02133fb8(0);

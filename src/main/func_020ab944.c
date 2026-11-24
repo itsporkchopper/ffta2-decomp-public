@@ -5,7 +5,7 @@ extern void func_020a9190(void);
 extern void func_020a6b64(s32);
 extern void func_020a6bd4(void);
 extern void SubOam_ClearRange(s32, s32);
-extern void func_02102d24(void);
+extern void MenuGraphics_QueueSubOam(void);
 extern void func_020a968c(void);
 extern void func_020a6f78(void);
 extern void *Mem_AllocSigned(s32, s32);
@@ -17,7 +17,7 @@ void func_020ab944(void) {
     func_020a6b64(0);
     func_020a6bd4();
     SubOam_ClearRange(0, -1);
-    func_02102d24();
+    MenuGraphics_QueueSubOam();
     func_020a968c();
     func_020a6f78();
     data_02130174.f50 = Mem_AllocSigned(5, 0x579c);

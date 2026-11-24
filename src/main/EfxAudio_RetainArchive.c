@@ -1,7 +1,7 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 
-typedef struct E { u8 cnt; u8 name[0x43]; u32 h; } E;
+typedef struct E { u8 referenceCount; u8 archivePath[0x43]; u32 player; } E;
 extern E data_02128a3c[4];
 extern u8 data_0211bf84[];
 extern s32 strcmp(u8 *a, u8 *b);
@@ -9,18 +9,18 @@ extern void strcpy(u8 *a, u8 *b);
 extern u32 SndPlayer_LoadArchiveAuto(u8 *s);
 
 #pragma opt_lifetimes off
-void EfxAudio_RetainArchive(u32 *out, u8 *s, u32 flag)
+void EfxAudio_RetainArchive(u32 *playerOut, u8 *archivePath, u32 skipLoad)
 {
     u8 i = 0;
-    E *e;
-    E *e2;
-    u32 h;
+    E *record;
+    E *freeRecord;
+    u32 player;
     goto t1;
 b1:
-    e = &data_02128a3c[i];
-    if (strcmp(e->name, s) == 0) {
-        e->cnt = e->cnt + 1;
-        *out = e->h;
+    record = &data_02128a3c[i];
+    if (strcmp(record->archivePath, archivePath) == 0) {
+        record->referenceCount = record->referenceCount + 1;
+        *playerOut = record->player;
         return;
     }
     i = i + 1;
@@ -29,17 +29,17 @@ t1:
     i = 0;
     goto t2;
 b2:
-    e2 = &data_02128a3c[i];
-    if (strcmp(e2->name, data_0211bf84) == 0) {
-        e2->cnt = 1;
-        strcpy(e2->name, s);
-        if (flag != 0) {
-            h = 0;
+    freeRecord = &data_02128a3c[i];
+    if (strcmp(freeRecord->archivePath, data_0211bf84) == 0) {
+        freeRecord->referenceCount = 1;
+        strcpy(freeRecord->archivePath, archivePath);
+        if (skipLoad != 0) {
+            player = 0;
         } else {
-            h = SndPlayer_LoadArchiveAuto(s);
+            player = SndPlayer_LoadArchiveAuto(archivePath);
         }
-        e2->h = h;
-        *out = ((volatile E *)e2)->h;
+        freeRecord->player = player;
+        *playerOut = ((volatile E *)freeRecord)->player;
         return;
     }
     i = i + 1;

@@ -12,15 +12,15 @@ src/ov004/func_ov004_0213659c.c:
     complete
     .text       start:0x0213659c end:0x021365fc
 
-src/ov004/func_ov004_021342a0.c:
+src/ov004/Auction_ReleaseAuxGraphics.c:
     complete
     .text       start:0x021342a0 end:0x021342f0
 
-src/ov004/func_ov004_021343e8.c:
+src/ov004/Auction_DeactivateBlinkSprite.c:
     complete
     .text       start:0x021343e8 end:0x021343f4
 
-src/ov004/func_ov004_021343a8.c:
+src/ov004/Auction_FindFreeBlinkSprite.c:
     complete
     .text       start:0x021343a8 end:0x021343e8
 
@@ -40,11 +40,11 @@ src/ov004/func_ov004_02139198.c:
     complete
     .text       start:0x02139198 end:0x021392c0
 
-src/ov004/func_ov004_021342f0.c:
+src/ov004/Auction_FinishAuxGraphicsLoad.c:
     complete
     .text       start:0x021342f0 end:0x021343a8
 
-src/ov004/func_ov004_021343f4.c:
+src/ov004/Auction_StartBlinkSprite.c:
     complete
     .text       start:0x021343f4 end:0x0213442c
 
@@ -96,23 +96,23 @@ src/ov004/Auction_GetBidderSlotValue.c:
     complete
     .text       start:0x0213459c end:0x021345e0
 
-src/ov004/func_ov004_021345e0.c:
+src/ov004/Auction_FindNextActiveBidderSlot.c:
     complete
     .text       start:0x021345e0 end:0x0213461c
 
-src/ov004/func_ov004_0213461c.c:
+src/ov004/Auction_SelectActiveBidderSlotDescending.c:
     complete
     .text       start:0x0213461c end:0x02134698
 
-src/ov004/func_ov004_02134698.c:
+src/ov004/Auction_SelectActiveBidderSlotAscending.c:
     complete
     .text       start:0x02134698 end:0x02134714
 
-src/ov004/func_ov004_02134714.c:
+src/ov004/Auction_FindPreviousActiveBidderSlot.c:
     complete
     .text       start:0x02134714 end:0x02134750
 
-src/ov004/func_ov004_02133094.c:
+src/ov004/Auction_FindOrRecycleSpriteCacheEntry.c:
     complete
     .text       start:0x02133094 end:0x0213314c
 
@@ -144,7 +144,7 @@ src/ov004/func_ov004_02137b98.c:
     complete
     .text       start:0x02137b98 end:0x02137c34
 
-src/ov004/func_ov004_021347d8.c:
+src/ov004/Auction_FindLastActiveBidderSlot.c:
     complete
     .text       start:0x021347d8 end:0x02134814
 
@@ -160,7 +160,7 @@ src/ov004/func_ov004_02137d58.c:
     complete
     .text       start:0x02137d58 end:0x02137d90
 
-src/ov004/func_ov004_0213314c.c:
+src/ov004/Auction_ProcessSpriteAnimationCommand.c:
     complete
     .text       start:0x0213314c end:0x02133388
 
@@ -240,11 +240,11 @@ src/ov004/func_ov004_021381f0.c:
     complete
     .text       start:0x021381f0 end:0x02138288
 
-src/ov004/func_ov004_021338a4.c:
+src/ov004/Auction_FindFreeSpriteCommand.c:
     complete
     .text       start:0x021338a4 end:0x021338ec
 
-src/ov004/func_ov004_021338ec.c:
+src/ov004/Auction_QueueSpriteAnimationCommand.c:
     complete
     .text       start:0x021338ec end:0x02133978
 
@@ -260,7 +260,7 @@ src/ov004/func_ov004_0213399c.c:
     complete
     .text       start:0x0213399c end:0x021339a4
 
-src/ov004/func_ov004_021339a4.c:
+src/ov004/Auction_SetSpriteUpdatesPaused.c:
     complete
     .text       start:0x021339a4 end:0x021339e0
 
@@ -272,7 +272,7 @@ src/ov004/func_ov004_02139eac.c:
     complete
     .text       start:0x02139eac end:0x02139fd8
 
-src/ov004/func_ov004_02133b4c.c:
+src/ov004/Auction_FinishMainGraphicsLoads.c:
     complete
     .text       start:0x02133b4c end:0x02133bd8
 
@@ -280,7 +280,7 @@ src/ov004/func_ov004_0213a2c4.c:
     complete
     .text       start:0x0213a2c4 end:0x0213a350
 
-src/ov004/func_ov004_02133c7c.c:
+src/ov004/Auction_UploadMainGraphicsAndCreateText.c:
     complete
     .text       start:0x02133c7c end:0x02133d98
 
@@ -296,7 +296,7 @@ src/ov004/func_ov004_02133d98.c:
     complete
     .text       start:0x02133d98 end:0x02133e24
 
-src/ov004/func_ov004_02133e24.c:
+src/ov004/Auction_ReleaseMainGraphics.c:
     complete
     .text       start:0x02133e24 end:0x02133eec
 
@@ -320,7 +320,7 @@ src/ov004/func_ov004_02134178.c:
     complete
     .text       start:0x02134178 end:0x021341d8
 
-src/ov004/func_ov004_021341d8.c:
+src/ov004/Auction_BeginAuxGraphicsLoad.c:
     complete
     .text       start:0x021341d8 end:0x021342a0
 
@@ -336,7 +336,7 @@ src/ov004/func_ov004_0213acc4.c:
     complete
     .text       start:0x0213acc4 end:0x0213ad30
 
-src/ov004/func_ov004_0213442c.c:
+src/ov004/Auction_UpdateBlinkSprites.c:
     complete
     .text       start:0x0213442c end:0x02134510
 
@@ -348,27 +348,27 @@ src/ov004/func_ov004_0213af10.c:
     complete
     .text       start:0x0213af10 end:0x0213b090
 
-src/ov004/func_ov004_02132fc0.c:
+src/ov004/Auction_AllocateSpritePrimaryBuffer.c:
     complete
     .text       start:0x02132fc0 end:0x02132fe0
 
-src/ov004/func_ov004_02133008.c:
+src/ov004/Auction_AllocateSpriteReadBuffer.c:
     complete
     .text       start:0x02133008 end:0x02133028
 
-src/ov004/func_ov004_02133028.c:
+src/ov004/Auction_AllocateSpriteTexture.c:
     complete
     .text       start:0x02133028 end:0x0213303c
 
-src/ov004/func_ov004_0213303c.c:
+src/ov004/Auction_AllocateSpritePalette.c:
     complete
     .text       start:0x0213303c end:0x02133050
 
-src/ov004/func_ov004_02133050.c:
+src/ov004/Auction_FreeSpriteTexture.c:
     complete
     .text       start:0x02133050 end:0x02133070
 
-src/ov004/func_ov004_02133070.c:
+src/ov004/Auction_FreeSpritePalette.c:
     complete
     .text       start:0x02133070 end:0x02133090
 
@@ -396,7 +396,7 @@ src/ov004/func_ov004_021392c0.c:
     complete
     .text       start:0x021392c0 end:0x02139314
 
-src/ov004/func_ov004_02132fe0.c:
+src/ov004/Auction_AllocateSpriteWorkBuffer.c:
     complete
     .text       start:0x02132fe0 end:0x02133008
 
@@ -416,7 +416,7 @@ src/ov004/func_ov004_0213ad30.c:
     complete
     .text       start:0x0213ad30 end:0x0213ae9c
 
-src/ov004/func_ov004_02133f60.c:
+src/ov004/Auction_WriteDoubleHeightTileGlyph.c:
     complete
     .text       start:0x02133f60 end:0x02133f94
 
@@ -456,7 +456,7 @@ src/ov004/func_ov004_0213b380.c:
     complete
     .text       start:0x0213b380 end:0x0213b554
 
-src/ov004/func_ov004_02134798.c:
+src/ov004/Auction_FindBidderIndex.c:
     complete
     .text       start:0x02134798 end:0x021347d8
 
@@ -468,7 +468,7 @@ src/ov004/func_ov004_0213d0c0.c:
     complete
     .text       start:0x0213d0c0 end:0x0213d128
 
-src/ov004/func_ov004_02133f94.c:
+src/ov004/Auction_WriteTwoColumnTileBlock.c:
     complete
     .text       start:0x02133f94 end:0x02133fb8
 
@@ -480,7 +480,7 @@ src/ov004/func_ov004_02138288.c:
     complete
     .text       start:0x02138288 end:0x02138430
 
-src/ov004/func_ov004_02133eec.c:
+src/ov004/Auction_WriteTwoDigitTileNumber.c:
     complete
     .text       start:0x02133eec end:0x02133f60
 
@@ -500,7 +500,7 @@ src/ov004/func_ov004_0213c99c.c:
     complete
     .text       start:0x0213c99c end:0x0213cb64
 
-src/ov004/func_ov004_02133bd8.c:
+src/ov004/Auction_CreateTextObject.c:
     complete
     .text       start:0x02133bd8 end:0x02133c7c
 
@@ -520,7 +520,7 @@ src/ov004/func_ov004_02136a60.c:
     complete
     .text       start:0x02136a60 end:0x02136ad8
 
-src/ov004/func_ov004_021339e0.c:
+src/ov004/Auction_BeginMainGraphicsLoad.c:
     complete
     .text       start:0x021339e0 end:0x02133b4c
 

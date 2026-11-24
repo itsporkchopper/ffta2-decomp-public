@@ -13,7 +13,7 @@ typedef struct {
 } E;
 
 extern int func_020e8b6c(void);
-extern void func_ov004_021338ec(s32, int, int, int, int);
+extern void Auction_QueueSpriteAnimationCommand(s32, int, int, int, int);
 
 #pragma opt_strength_reduction off
 void func_ov004_0213a2c4(A *arg)
@@ -28,7 +28,7 @@ body:
             E *e = (E *)(gAuction.p + 0xa10) + i;
             if (e->e != 0 && e->b != e->a) {
                 e->a = e->b;
-                func_ov004_021338ec(e->e, e->a, 2, 0, 1);
+                Auction_QueueSpriteAnimationCommand(e->e, e->a, 2, 0, 1);
             }
         }
         i++;

@@ -7,18 +7,18 @@ extern L *gEfxCurrentNode;
 extern s32 func_0202e9a8(L *l, s32 t);
 extern void EfxNode_Release(L *l);
 
-void EfxNode_UpdateAll(s32 t)
+void EfxNode_UpdateAll(s32 delta)
 {
-    L *l;
-    L *nx;
-    data_02128b80->f0 += t >> 12;
-    l = data_02128b80->head;
+    L *node;
+    L *nextNode;
+    data_02128b80->f0 += delta >> 12;
+    node = data_02128b80->head;
     goto c;
 b:
-    nx = l->next;
-    gEfxCurrentNode = l;
-    if (func_0202e9a8(l, t) == 0) EfxNode_Release(l);
-    l = nx;
+    nextNode = node->next;
+    gEfxCurrentNode = node;
+    if (func_0202e9a8(node, delta) == 0) EfxNode_Release(node);
+    node = nextNode;
 c:
-    if (l != 0) goto b;
+    if (node != 0) goto b;
 }

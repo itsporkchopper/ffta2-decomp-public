@@ -1,5 +1,5 @@
 #include "types.h"
-extern void func_02102954(void *, s32);
+extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void Heap_FreeById(s32, void *);
 extern u32 Heap_AllocById(s32, u32);
 extern void DC_FlushRange(u32, u32);
@@ -13,7 +13,7 @@ extern struct { u32 pad[5]; u32 f14; u32 f18; u32 f1c; } data_02130da0;
 void func_020aa18c(void)
 {
     if (data_02130510.f6d6 == 0) {
-        func_02102954(data_02130d78, 0);
+        MenuGraphics_ReleaseSprites(data_02130d78, 0);
     } else {
         Heap_FreeById(10, data_02130d94);
     }

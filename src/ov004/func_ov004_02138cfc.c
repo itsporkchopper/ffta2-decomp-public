@@ -30,7 +30,7 @@ extern void func_ov004_0213cd34(int);
 extern void func_ov004_0213af10(O *, int);
 extern void func_ov004_02137d90(void);
 extern void Obj_CloseAndDestroy(O *, int *, int);
-extern void func_ov004_021338ec(u32, int, int, int, int);
+extern void Auction_QueueSpriteAnimationCommand(u32, int, int, int, int);
 extern int Auction_IsSpriteCommandQueueEmpty(u32);
 extern void func_ov004_02139840(O *, int, int);
 extern void func_020e8964(O *, int);
@@ -84,7 +84,7 @@ b1:
     {
         u8 *b = gAuction.p;
         int r = (*(s8 *)(b + 0x900 + 0x24) == *(s8 *)(b + i * 0x118 + 0x127)) ? 0x19 : 4;
-        func_ov004_021338ec(e[i].h, (u16)r, 2, 0, 1);
+        Auction_QueueSpriteAnimationCommand(e[i].h, (u16)r, 2, 0, 1);
     }
     i++;
 c1:

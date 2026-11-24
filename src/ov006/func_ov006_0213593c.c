@@ -34,8 +34,8 @@ extern void func_020e0f6c(void);
 extern void Task_SetPostCallback(CB *, s32);
 extern void Task_Kill(s32);
 extern void SubOam_ClearRange(s32, s32);
-extern void func_02102d24(void);
-extern void func_02102954(void *, s32);
+extern void MenuGraphics_QueueSubOam(void);
+extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void func_ov006_02135840(s32);
 extern void func_ov006_021358c4(s32);
 extern void func_ov006_0213589c(s32);
@@ -94,8 +94,8 @@ cond:
     switch (data_ov006_02136100) {
     case 2:
         SubOam_ClearRange(0, -1);
-        func_02102d24();
-        func_02102954(data_ov006_02136200->f530, 1);
+        MenuGraphics_QueueSubOam();
+        MenuGraphics_ReleaseSprites(data_ov006_02136200->f530, 1);
         func_ov006_02135840(0);
         func_ov006_021358c4(0);
         func_ov006_0213589c(0);

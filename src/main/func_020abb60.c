@@ -20,9 +20,9 @@ extern void func_020a8748(void);
 extern s32 func_020990c0(void);
 extern s32 func_020bb9e0(s32, s32, void *, s32);
 extern s32 func_020a5524(s32, void *, void *, s32);
-extern void func_02102954(void *, s32);
+extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void Mem_FreeThunk(void *);
-extern void func_02101ea8(void *, s32);
+extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
 extern void *Battle_GetUnitTable(void);
 extern void func_02061300(void *, s32, s32);
 extern s32 FX_DivS32(s32, s32);
@@ -128,12 +128,12 @@ c0:
         break;
     case 1:
         ofs = 0x80;
-        func_02102954(data_02130d78, 0);
+        MenuGraphics_ReleaseSprites(data_02130d78, 0);
         if (data_02130da0.f18 != 0) {
             Mem_FreeThunk(data_02130da0.f18);
             data_02130da0.f18 = 0;
         }
-        func_02101ea8(data_02130dc8, 0);
+        MenuGraphics_ReleaseSubObjPalette(data_02130dc8, 0);
         if (data_02130dec.f14 != 0) {
             Mem_FreeThunk(data_02130dec.f14);
             data_02130dec.f14 = 0;

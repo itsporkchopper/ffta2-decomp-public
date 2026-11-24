@@ -15,18 +15,18 @@ extern u8 data_ov005_02138dac[];
 extern u32 data_0212f280;
 
 extern u16 *Scene_GetPreviousState(void);
-extern void func_021013f4(void);
+extern void MenuGraphics_ResetSubDisplay(void);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_ov005_02133120(s32);
 extern void func_020f655c(void);
 extern void MenuGraphics_BeginResourceLoad(void *, u32, u32);
-extern s32 func_021026a4(void *);
+extern s32 MenuGraphics_FinishSpriteLoad(void *);
 extern s32 MenuGraphics_FinishResourceLoad(void *);
-extern void func_0210285c(void *);
-extern void func_02101d1c(void *);
-extern s32 func_02102900(void *);
-extern s32 func_02101e54(void *);
+extern void MenuGraphics_QueueSubObjTextures(void *);
+extern void MenuGraphics_QueueSubObjPalette(void *);
+extern s32 MenuGraphics_PollSpriteTextureTransfer(void *);
+extern s32 MenuGraphics_PollPaletteTransfer(void *);
 extern H *FileEntry_OpenAndRead(void *, s32);
 extern s32 FileEntry_GetSize(void *);
 extern void func_ov005_02133388(void *);
@@ -61,7 +61,7 @@ void func_ov005_0213563c(C *c)
     s32 i;
     u8 *p;
 
-    if (*Scene_GetPreviousState() != 6) func_021013f4();
+    if (*Scene_GetPreviousState() != 6) MenuGraphics_ResetSubDisplay();
     gAuctionSub = Mem_AllocFromHeap(6, 0x994, 3, 1);
     MI_CpuFill8(gAuctionSub, 0, 0x994);
     func_ov005_02133120(6);
@@ -77,13 +77,13 @@ void func_ov005_0213563c(C *c)
     *(s32 *)(d + 0x1a4) = 5;
     MenuGraphics_BeginResourceLoad(gAuctionSub + 0x188, 0x51, 2);
     for (;;) {
-        if (func_021026a4(gAuctionSub + 0x160) && MenuGraphics_FinishResourceLoad(gAuctionSub + 0x188)) break;
+        if (MenuGraphics_FinishSpriteLoad(gAuctionSub + 0x160) && MenuGraphics_FinishResourceLoad(gAuctionSub + 0x188)) break;
         c->cb(1);
     }
-    func_0210285c(gAuctionSub + 0x160);
-    func_02101d1c(gAuctionSub + 0x188);
+    MenuGraphics_QueueSubObjTextures(gAuctionSub + 0x160);
+    MenuGraphics_QueueSubObjPalette(gAuctionSub + 0x188);
     for (;;) {
-        if (func_02102900(gAuctionSub + 0x160) && func_02101e54(gAuctionSub + 0x188)) break;
+        if (MenuGraphics_PollSpriteTextureTransfer(gAuctionSub + 0x160) && MenuGraphics_PollPaletteTransfer(gAuctionSub + 0x188)) break;
         c->cb(1);
     }
     h = FileEntry_OpenAndRead(gAuctionSubBetTimingGaugeBarTexturePath, 6);

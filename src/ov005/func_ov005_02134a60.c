@@ -16,7 +16,7 @@ extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
 extern s32 func_020e88e8(s32);
 extern void func_ov005_02134864(void *, s32, s32);
-extern void func_021023e4(void *, s32);
+extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
 extern void func_02102670(void *, s32);
 
 void func_ov005_02134a60(s32 sel, s32 flag)
@@ -61,7 +61,7 @@ next:
 cond:
     if (i < 5) goto body;
     if (g->fc8 == 0) {
-        func_021023e4(g->fb4, 0);
+        MenuGraphics_QueueSubBgTilemap(g->fb4, 0);
         return;
     }
     func_02102670(g->fb4, 0);

@@ -10,8 +10,8 @@ typedef struct G {
 } G;
 extern G *gAuctionSub;
 extern void SubOam_ClearRange(s32, s32);
-extern void func_02102a88(s32, void *, s32, s32, s32, s32, s32, s32);
-extern void func_02102d24(void);
+extern void MenuGraphics_DrawSubSprites(s32, void *, s32, s32, s32, s32, s32, s32);
+extern void MenuGraphics_QueueSubOam(void);
 
 #pragma opt_strength_reduction off
 void func_ov005_02136b98(void)
@@ -26,13 +26,13 @@ void func_ov005_02136b98(void)
             G *g = gAuctionSub;
             E *e = &g->ents[i];
             if (e->a != 0) {
-                func_02102a88(-1, g->tbl + e->e * 8, e->c, e->d, e->b, 0, -1, 0);
+                MenuGraphics_DrawSubSprites(-1, g->tbl + e->e * 8, e->c, e->d, e->b, 0, -1, 0);
             }
             i++;
         }
     c:
         if (i < 0x30) goto b;
     }
-    func_02102d24();
+    MenuGraphics_QueueSubOam();
 }
 #pragma opt_strength_reduction reset

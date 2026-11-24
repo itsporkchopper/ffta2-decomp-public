@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern void func_02101f00(void *, s32);
-extern void func_0210221c(void *, s32, s32);
+extern void MenuGraphics_ReleaseSubBgPalette(void *, s32);
+extern void MenuGraphics_ReleaseSubBgCharacters(void *, s32, s32);
 
-extern void func_02101ea8(void *, s32);
-extern void func_02102954(void *, s32);
+extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
+extern void MenuGraphics_ReleaseSprites(void *, s32);
 extern void Mem_FreeThunk(void);
 
 extern u8 data_021323d8[];
@@ -30,23 +30,23 @@ typedef struct {
 typedef struct { u8 b[0x28]; } E;
 extern E data_021322cc[];
 
-extern void func_021025a8(void *, s32, s32);
+extern void MenuGraphics_ReleaseSubBgTilemap(void *, s32, s32);
 #pragma opt_strength_reduction off
 void func_0210486c(void)
 {
     s32 i;
-    func_02101f00(data_021323d8, 1);
-    func_0210221c(data_02132390, 0, 1);
-    func_0210221c(data_0213236c, 2, 1);
+    MenuGraphics_ReleaseSubBgPalette(data_021323d8, 1);
+    MenuGraphics_ReleaseSubBgCharacters(data_02132390, 0, 1);
+    MenuGraphics_ReleaseSubBgCharacters(data_0213236c, 2, 1);
     i = 0;
     goto cond;
 body:
-    func_021025a8(&data_021322cc[i], i, 1);
+    MenuGraphics_ReleaseSubBgTilemap(&data_021322cc[i], i, 1);
     i++;
 cond:
     if (i < 4) goto body;
-    func_02101ea8(data_021322a8, 1);
-    func_02102954(data_02132280, 1);
+    MenuGraphics_ReleaseSubObjPalette(data_021322a8, 1);
+    MenuGraphics_ReleaseSprites(data_02132280, 1);
     ((R *)0x4001000)->f = 0x1f;
     data_02132208.f10 = 1;
     data_02132208.fc = 0;

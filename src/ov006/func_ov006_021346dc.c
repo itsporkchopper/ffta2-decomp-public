@@ -42,7 +42,7 @@ extern s32 func_020e88e8(s32);
 extern void func_ov006_0213444c(u16 *map, s32 x, s32 y, s32 kind);
 extern void func_ov006_02134690(u16 *map, s32 x, s32 y, s32 n, u32 pal);
 extern u32 func_ov006_021344fc(u32 a, s32 x, s32 y, u32 f);
-extern void func_021023e4(BG *, s32);
+extern void MenuGraphics_QueueSubBgTilemap(BG *, s32);
 extern void func_02102670(BG *, s32);
 
 #pragma opt_strength_reduction off
@@ -238,12 +238,12 @@ c9:
         data_ov006_02136200->f5bc++;
     }
     if (bg->f14 == 0) {
-        func_021023e4(bg, 2);
+        MenuGraphics_QueueSubBgTilemap(bg, 2);
     } else {
         func_02102670(bg, 2);
     }
     if (data_ov006_02136200->bg[0].f14 == 0) {
-        func_021023e4(&data_ov006_02136200->bg[0], 0);
+        MenuGraphics_QueueSubBgTilemap(&data_ov006_02136200->bg[0], 0);
     } else {
         func_02102670(&data_ov006_02136200->bg[0], 0);
     }

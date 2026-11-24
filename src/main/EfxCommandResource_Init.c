@@ -1,18 +1,18 @@
 #include "types.h"
-typedef struct { u8 a, b, c, f3; u32 pad[4]; u32 e[16]; } S;
-void EfxCommandResource_Init(S *o) {
-    s32 i, n;
-    o->a = 0;
-    o->b = 0;
-    o->c = 0;
-    o->f3 = 0x10;
-    n = o->f3;
-    if (n == 0) n = 0x10;
+typedef struct { u8 commandIndex, b, c, entryCount; u32 pad[4]; u32 entries[16]; } S;
+void EfxCommandResource_Init(S *resource) {
+    s32 i, entryCount;
+    resource->commandIndex = 0;
+    resource->b = 0;
+    resource->c = 0;
+    resource->entryCount = 0x10;
+    entryCount = resource->entryCount;
+    if (entryCount == 0) entryCount = 0x10;
     i = 0;
     goto cond;
 body:
-    o->e[i] = 0;
+    resource->entries[i] = 0;
     i++;
 cond:
-    if (i < n) goto body;
+    if (i < entryCount) goto body;
 }

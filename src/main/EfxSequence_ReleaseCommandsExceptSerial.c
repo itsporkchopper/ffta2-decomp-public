@@ -1,21 +1,21 @@
 #include "types.h"
-typedef struct { u8 pad[4]; s16 id; } C;
+typedef struct { u8 pad[4]; s16 serial; } C;
 extern void func_0203a24c(C *);
 extern void Mem_FreeAny(C *);
 extern void EfxNode_ReleaseExceptSerial(s32);
-void EfxSequence_ReleaseCommandsExceptSerial(C **l, s32 v) {
+void EfxSequence_ReleaseCommandsExceptSerial(C **commands, s32 serial) {
     s32 i;
-    if (l == 0) return;
+    if (commands == 0) return;
     i = 0;
     goto cond;
 body:
-    if (l[i] != 0 && v != l[i]->id) {
-        func_0203a24c(l[i]);
-        Mem_FreeAny(l[i]);
-        l[i] = 0;
+    if (commands[i] != 0 && serial != commands[i]->serial) {
+        func_0203a24c(commands[i]);
+        Mem_FreeAny(commands[i]);
+        commands[i] = 0;
     }
     i++;
 cond:
     if (i < 0x18) goto body;
-    EfxNode_ReleaseExceptSerial(v);
+    EfxNode_ReleaseExceptSerial(serial);
 }

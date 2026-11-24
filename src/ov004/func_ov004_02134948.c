@@ -25,13 +25,13 @@ extern void func_ov004_02137d90(void);
 extern s32 func_ov004_02136940(void);
 extern s32 func_ov004_021368bc(s32 a);
 extern s32 Auction_FindCurrentBidderIndex(void);
-extern s32 func_ov004_021347d8(s32 a);
+extern s32 Auction_FindLastActiveBidderSlot(s32 a);
 extern s32 Auction_IsBidderSlotActive(s32 a, s32 b);
 extern s32 Auction_GetBidderSlotValue(s32 a, s32 b);
-extern s32 func_ov004_021345e0(s32 a, s32 b);
-extern s32 func_ov004_0213461c(s32 a, s32 b, s32 c);
-extern s32 func_ov004_02134698(s32 a, s32 b, s32 c);
-extern s32 func_ov004_02134714(s32 a, s32 b);
+extern s32 Auction_FindNextActiveBidderSlot(s32 a, s32 b);
+extern s32 Auction_SelectActiveBidderSlotDescending(s32 a, s32 b, s32 c);
+extern s32 Auction_SelectActiveBidderSlotAscending(s32 a, s32 b, s32 c);
+extern s32 Auction_FindPreviousActiveBidderSlot(s32 a, s32 b);
 
 #define Q (gAuction.q)
 #define SLOT(i) (*(s32 *)(Q + 0x68 + (i) * 4))
@@ -56,7 +56,7 @@ s32 func_ov004_02134948(u8 *self, s32 id)
             switch (a1) {
             case 0:
                 r4 = Auction_FindCurrentBidderIndex();
-                SLOT(r4) = func_ov004_021347d8(r4);
+                SLOT(r4) = Auction_FindLastActiveBidderSlot(r4);
                 break;
             case 1:
                 r4 = 4;
@@ -102,10 +102,10 @@ d01:
             }
             if (SLOT(r6) == 4) {
                 if (Rand_NextU32(0) % 100 < r4) {
-                    r4 = func_ov004_021345e0(r6, r5 + 1);
-                    if (r4 == 4) r4 = func_ov004_02134714(r6, r5 - 1);
+                    r4 = Auction_FindNextActiveBidderSlot(r6, r5 + 1);
+                    if (r4 == 4) r4 = Auction_FindPreviousActiveBidderSlot(r6, r5 - 1);
                 } else {
-                    r4 = func_ov004_02134714(r6, r5 - 1);
+                    r4 = Auction_FindPreviousActiveBidderSlot(r6, r5 - 1);
                 }
                 SLOT(r6) = r4;
             }
@@ -174,17 +174,17 @@ pat1_done:;
                         r5 = Auction_FindCurrentBidderIndex();
                         if (a1 >= 50) {
                             a1 = a1 - 50;
-                            r4 = func_ov004_0213461c(r5, r6, a1);
+                            r4 = Auction_SelectActiveBidderSlotDescending(r5, r6, a1);
                             if (r4 == 4) {
-                                r4 = func_ov004_02134698(r5, r6, a1);
-                                if (r4 == 4) r4 = func_ov004_021345e0(r5, r6);
+                                r4 = Auction_SelectActiveBidderSlotAscending(r5, r6, a1);
+                                if (r4 == 4) r4 = Auction_FindNextActiveBidderSlot(r5, r6);
                             }
                         } else {
                             a1 = 50 - a1;
-                            r4 = func_ov004_02134698(r5, r6, a1);
+                            r4 = Auction_SelectActiveBidderSlotAscending(r5, r6, a1);
                             if (r4 == 4) {
-                                r4 = func_ov004_0213461c(r5, r6, a1);
-                                if (r4 == 4) r4 = func_ov004_02134714(r5, r6);
+                                r4 = Auction_SelectActiveBidderSlotDescending(r5, r6, a1);
+                                if (r4 == 4) r4 = Auction_FindPreviousActiveBidderSlot(r5, r6);
                             }
                         }
                         SLOT(r5) = r4;
@@ -247,12 +247,12 @@ consume_cond:
                         if (r5 != 4) {
                             if (a1 >= 50) {
                                 a1 = a1 - 50;
-                                r4 = func_ov004_0213461c(r11, r5, a1);
-                                if (r4 == 4) r4 = func_ov004_02134698(r11, r5, a1);
+                                r4 = Auction_SelectActiveBidderSlotDescending(r11, r5, a1);
+                                if (r4 == 4) r4 = Auction_SelectActiveBidderSlotAscending(r11, r5, a1);
                             } else {
                                 a1 = 50 - a1;
-                                r4 = func_ov004_02134698(r11, r5, a1);
-                                if (r4 == 4) r4 = func_ov004_0213461c(r11, r5, a1);
+                                r4 = Auction_SelectActiveBidderSlotAscending(r11, r5, a1);
+                                if (r4 == 4) r4 = Auction_SelectActiveBidderSlotDescending(r11, r5, a1);
                             }
                             SLOT(r11) = r4;
                         }

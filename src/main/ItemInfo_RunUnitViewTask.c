@@ -6,43 +6,43 @@ extern u8 gItemInfoStatComparison[];
 extern u32 data_0211e87c;
 typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } S;
 
-extern void func_0210e494();
+extern void ItemInfo_PrepareView();
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_0210e4cc(s32 a, S *s);
+extern void ItemInfo_LoadViewGraphics(s32 a, S *s);
 extern void ItemInfo_RequestDetailView(u32 a);
-extern void func_0210ecf4(void);
-extern void func_0210f920(void);
-extern void func_0210eed0(u32 a);
+extern void ItemInfo_UpdateDetailTransition(void);
+extern void ItemInfo_UpdateUnitLabels(void);
+extern void ItemInfo_RebuildDetailContent(u32 a);
 extern void ItemInfo_DrawUnitStats(void);
-extern void func_0210fa20(s32 a);
+extern void ItemInfo_DrawSprites(s32 a);
 
 void ItemInfo_RunUnitViewTask(S *task)
 {
     gItemInfoState.viewKind = 1;
-    func_0210e494();
+    ItemInfo_PrepareView();
     MI_CpuFill8(gItemInfoStatComparison, 0, 0x14);
     gItemInfoState.taskActive = 1;
-    func_0210e4cc(0, task);
+    ItemInfo_LoadViewGraphics(0, task);
     if (gItemInfoState.selectedUnit != 0) {
         ItemInfo_RequestDetailView(data_0211e87c);
     }
     goto cond;
 body:
-    func_0210ecf4();
+    ItemInfo_UpdateDetailTransition();
     if (gItemInfoState.fullRefreshRequested != 0) {
         gItemInfoState.fullRefreshRequested = 0;
         gItemInfoState.pageIndex = 0;
         gItemInfoState.pageCount = 0;
-        func_0210f920();
-        func_0210eed0(gItemInfoDetailPanel.detailView);
+        ItemInfo_UpdateUnitLabels();
+        ItemInfo_RebuildDetailContent(gItemInfoDetailPanel.detailView);
         ItemInfo_DrawUnitStats();
     } else if (gItemInfoState.detailRedrawRequested != 0) {
         gItemInfoState.detailRedrawRequested = 0;
-        func_0210fa20(1);
+        ItemInfo_DrawSprites(1);
     } else if (gItemInfoState.textRedrawRequested != 0) {
         gItemInfoState.textRedrawRequested = 0;
-        func_0210eed0(gItemInfoDetailPanel.detailView);
-        func_0210fa20(1);
+        ItemInfo_RebuildDetailContent(gItemInfoDetailPanel.detailView);
+        ItemInfo_DrawSprites(1);
     }
     task->yieldCallback(1);
 cond:

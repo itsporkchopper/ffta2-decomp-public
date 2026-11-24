@@ -24,19 +24,19 @@ extern u8 data_02131aa0[];
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void MenuGraphics_BeginResourceLoad(void *p, s32 a, s32 b);
 extern s32 MenuGraphics_FinishResourceLoad(void *p);
-extern s32 func_02101f58(void *p);
+extern s32 MenuGraphics_FinishCharacterLoad(void *p);
 extern s32 MenuGraphics_FinishTilemapLoad(void *p);
-extern s32 func_021026a4(void *p);
+extern s32 MenuGraphics_FinishSpriteLoad(void *p);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern s32 SaveData_GetByteVariable(s32 a);
 extern u8 *SaveData_GetMainBlock(void);
 extern void func_020eaaa8(void *o, s32 f);
-extern void func_02101df8(void *p);
-extern void func_021020b0(void *p, s32 a);
-extern void func_0210241c(void *p, s32 a);
-extern void func_02101d4c(void *p);
-extern void func_0210289c(void *p);
-extern void func_02102e30(void *o, s32 a, void *b);
+extern void MenuGraphics_UploadSubBgPalette(void *p);
+extern void MenuGraphics_UploadSubBgCharacters(void *p, s32 a);
+extern void MenuGraphics_UploadSubBgTilemap(void *p, s32 a);
+extern void MenuGraphics_UploadSubObjPalette(void *p);
+extern void MenuGraphics_UploadSubObjTextures(void *p);
+extern void MenuGraphics_LoadSubResourcePositions(void *o, s32 a, void *b);
 
 void func_020eaafc(O *o)
 {
@@ -72,11 +72,11 @@ void func_020eaafc(O *o)
     for (;;) {
         o->f0c(1);
         if (MenuGraphics_FinishResourceLoad(data_02131a7c) == 0) continue;
-        if (func_02101f58(data_02131a58) == 0) continue;
+        if (MenuGraphics_FinishCharacterLoad(data_02131a58) == 0) continue;
         if (MenuGraphics_FinishTilemapLoad(&data_02131a30) == 0) continue;
         if (MenuGraphics_FinishTilemapLoad(data_02131a08) == 0) continue;
         if (MenuGraphics_FinishResourceLoad(data_021319e4) == 0) continue;
-        if (func_021026a4(data_021319bc) == 0) continue;
+        if (MenuGraphics_FinishSpriteLoad(data_021319bc) == 0) continue;
         break;
     }
 
@@ -108,11 +108,11 @@ void func_020eaafc(O *o)
         func_020eaaa8(data_02131a30.f18, f);
     }
 
-    func_02101df8(data_02131a7c);
-    func_021020b0(data_02131a58, 0);
-    func_0210241c(&data_02131a30, 0);
-    func_0210241c(data_02131a08, 2);
-    func_02101d4c(data_021319e4);
-    func_0210289c(data_021319bc);
-    func_02102e30(o, 0, data_02131aa0);
+    MenuGraphics_UploadSubBgPalette(data_02131a7c);
+    MenuGraphics_UploadSubBgCharacters(data_02131a58, 0);
+    MenuGraphics_UploadSubBgTilemap(&data_02131a30, 0);
+    MenuGraphics_UploadSubBgTilemap(data_02131a08, 2);
+    MenuGraphics_UploadSubObjPalette(data_021319e4);
+    MenuGraphics_UploadSubObjTextures(data_021319bc);
+    MenuGraphics_LoadSubResourcePositions(o, 0, data_02131aa0);
 }

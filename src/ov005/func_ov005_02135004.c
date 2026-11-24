@@ -20,7 +20,7 @@ extern s32 func_ov005_021335f8(void);
 extern void func_ov005_021349b4(s32);
 extern void func_ov005_02134bc0(void *, s32, s32, s32);
 extern void func_ov005_02134b74(void *, s32, s32, s32, s32);
-extern void func_021023e4(void *, s32);
+extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
 extern void func_02102670(void *, s32);
 
 #define PUSH(r) do { \
@@ -202,12 +202,12 @@ b6:
 c6:
     if (i < 4) goto b6;
     if (*(s32 *)(s0c + 0x14) == 0) {
-        func_021023e4(s0c, 2);
+        MenuGraphics_QueueSubBgTilemap(s0c, 2);
     } else {
         func_02102670(s0c, 2);
     }
     if (*(s32 *)(gAuctionSub + 0xc8) == 0) {
-        func_021023e4(gAuctionSub + 0xb4, 0);
+        MenuGraphics_QueueSubBgTilemap(gAuctionSub + 0xb4, 0);
     } else {
         func_02102670(gAuctionSub + 0xb4, 0);
     }

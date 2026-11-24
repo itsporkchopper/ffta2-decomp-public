@@ -19850,11 +19850,11 @@ src/main/MenuGraphics_FinishResourceLoad.c:
     complete
     .text       start:0x02101c54 end:0x02101d1c
 
-src/main/func_02101d1c.c:
+src/main/MenuGraphics_QueueSubObjPalette.c:
     complete
     .text       start:0x02101d1c end:0x02101d4c
 
-src/main/func_02101d4c.c:
+src/main/MenuGraphics_UploadSubObjPalette.c:
     complete
     .text       start:0x02101d4c end:0x02101da8
 
@@ -19862,7 +19862,7 @@ src/main/func_02100f10.c:
     complete
     .text       start:0x02100f10 end:0x02100fa0
 
-src/main/func_02101da8.c:
+src/main/MenuGraphics_QueueSubBgPalette.c:
     complete
     .text       start:0x02101da8 end:0x02101dd8
 
@@ -19882,23 +19882,23 @@ src/main/func_02100d28.c:
     complete
     .text       start:0x02100d28 end:0x02100d90
 
-src/main/func_02101df8.c:
+src/main/MenuGraphics_UploadSubBgPalette.c:
     complete
     .text       start:0x02101df8 end:0x02101e54
 
-src/main/func_02101e54.c:
+src/main/MenuGraphics_PollPaletteTransfer.c:
     complete
     .text       start:0x02101e54 end:0x02101ea8
 
-src/main/func_02101ea8.c:
+src/main/MenuGraphics_ReleaseSubObjPalette.c:
     complete
     .text       start:0x02101ea8 end:0x02101f00
 
-src/main/func_02101f00.c:
+src/main/MenuGraphics_ReleaseSubBgPalette.c:
     complete
     .text       start:0x02101f00 end:0x02101f58
 
-src/main/func_02101f58.c:
+src/main/MenuGraphics_FinishCharacterLoad.c:
     complete
     .text       start:0x02101f58 end:0x0210206c
 
@@ -19962,7 +19962,7 @@ src/main/func_020fbdc8.c:
     complete
     .text       start:0x020fbdc8 end:0x020fbe20
 
-src/main/func_0210206c.c:
+src/main/MenuGraphics_QueueSubBgCharacters.c:
     complete
     .text       start:0x0210206c end:0x021020b0
 
@@ -19970,7 +19970,7 @@ src/main/func_020fbe20.c:
     complete
     .text       start:0x020fbe20 end:0x020fbe50
 
-src/main/func_021020b0.c:
+src/main/MenuGraphics_UploadSubBgCharacters.c:
     complete
     .text       start:0x021020b0 end:0x0210219c
 
@@ -19978,7 +19978,7 @@ src/main/func_020fbf80.c:
     complete
     .text       start:0x020fbf80 end:0x020fbfc0
 
-src/main/func_0210219c.c:
+src/main/MenuGraphics_PollCharacterTransfer.c:
     complete
     .text       start:0x0210219c end:0x0210221c
 
@@ -20014,7 +20014,7 @@ src/main/ItemIconRenderer_AddInstance.c:
     complete
     .text       start:0x02103de0 end:0x02103df8
 
-src/main/func_021023e4.c:
+src/main/MenuGraphics_QueueSubBgTilemap.c:
     complete
     .text       start:0x021023e4 end:0x0210241c
 
@@ -20022,7 +20022,7 @@ src/main/ItemIconRenderer_RemoveInstance.c:
     complete
     .text       start:0x02103df8 end:0x02103e10
 
-src/main/func_0210241c.c:
+src/main/MenuGraphics_UploadSubBgTilemap.c:
     complete
     .text       start:0x0210241c end:0x02102514
 
@@ -20034,11 +20034,11 @@ src/main/func_020f7164.c:
     complete
     .text       start:0x020f7164 end:0x020f71e4
 
-src/main/func_02102514.c:
+src/main/MenuGraphics_PollTilemapTransfer.c:
     complete
     .text       start:0x02102514 end:0x021025a8
 
-src/main/func_021025a8.c:
+src/main/MenuGraphics_ReleaseSubBgTilemap.c:
     complete
     .text       start:0x021025a8 end:0x02102670
 
@@ -20110,7 +20110,7 @@ src/main/func_02101304.c:
     complete
     .text       start:0x02101304 end:0x0210137c
 
-src/main/func_021013f4.c:
+src/main/MenuGraphics_ResetSubDisplay.c:
     complete
     .text       start:0x021013f4 end:0x0210148c
 
@@ -20146,15 +20146,15 @@ src/main/func_020fee04.c:
     complete
     .text       start:0x020fee04 end:0x020ff11c
 
-src/main/func_021026a4.c:
+src/main/MenuGraphics_FinishSpriteLoad.c:
     complete
     .text       start:0x021026a4 end:0x0210285c
 
-src/main/func_0210285c.c:
+src/main/MenuGraphics_QueueSubObjTextures.c:
     complete
     .text       start:0x0210285c end:0x0210289c
 
-src/main/func_0210289c.c:
+src/main/MenuGraphics_UploadSubObjTextures.c:
     complete
     .text       start:0x0210289c end:0x02102900
 
@@ -20174,7 +20174,7 @@ src/main/func_020ff268.c:
     complete
     .text       start:0x020ff268 end:0x020ff330
 
-src/main/func_02102900.c:
+src/main/MenuGraphics_PollSpriteTextureTransfer.c:
     complete
     .text       start:0x02102900 end:0x02102954
 
@@ -20182,7 +20182,7 @@ src/main/func_02104950.c:
     complete
     .text       start:0x02104950 end:0x02104b20
 
-src/main/func_02102954.c:
+src/main/MenuGraphics_ReleaseSprites.c:
     complete
     .text       start:0x02102954 end:0x02102a10
 
@@ -20222,19 +20222,19 @@ src/main/func_02104b90.c:
     complete
     .text       start:0x02104b90 end:0x02104ba0
 
-src/main/func_02102d24.c:
+src/main/MenuGraphics_QueueSubOam.c:
     complete
     .text       start:0x02102d24 end:0x02102d44
 
-src/main/func_02102d44.c:
+src/main/MenuGraphics_UploadSubOam.c:
     complete
     .text       start:0x02102d44 end:0x02102d6c
 
-src/main/func_02102d6c.c:
+src/main/MenuText_UpdateCachedMessage.c:
     complete
     .text       start:0x02102d6c end:0x02102e30
 
-src/main/func_02102e30.c:
+src/main/MenuGraphics_LoadSubResourcePositions.c:
     complete
     .text       start:0x02102e30 end:0x02102f6c
 
@@ -20714,7 +20714,7 @@ src/main/func_0210bd98.c:
     complete
     .text       start:0x0210bd98 end:0x0210bdd0
 
-src/main/func_0210f920.c:
+src/main/ItemInfo_UpdateUnitLabels.c:
     complete
     .text       start:0x0210f920 end:0x0210f9ec
 
@@ -20726,11 +20726,11 @@ src/main/func_0210f8ec.c:
     complete
     .text       start:0x0210f8ec end:0x0210f920
 
-src/main/func_0210f9ec.c:
+src/main/ItemInfo_ClearUnitLabels.c:
     complete
     .text       start:0x0210f9ec end:0x0210fa20
 
-src/main/func_021104a8.c:
+src/main/ItemInfo_UploadStatTilemap.c:
     complete
     .text       start:0x021104a8 end:0x02110504
 
@@ -20966,19 +20966,19 @@ src/main/func_02111664.c:
     complete
     .text       start:0x02111664 end:0x021116a0
 
-src/main/func_0210dd8c.c:
+src/main/ItemInfo_AllocateItemIconTiles.c:
     complete
     .text       start:0x0210dd8c end:0x0210ddd4
 
-src/main/func_0210ddd4.c:
+src/main/ItemInfo_ReleaseItemIconTiles.c:
     complete
     .text       start:0x0210ddd4 end:0x0210de1c
 
-src/main/func_0210de1c.c:
+src/main/ItemInfo_ClearItemIcon.c:
     complete
     .text       start:0x0210de1c end:0x0210de50
 
-src/main/func_0210de50.c:
+src/main/ItemInfo_UpdateItemIcon.c:
     complete
     .text       start:0x0210de50 end:0x0210e034
 
@@ -21478,11 +21478,11 @@ src/main/func_02113ea0.c:
     complete
     .text       start:0x02113ea0 end:0x02113fac
 
-src/main/func_0210e940.c:
+src/main/ItemInfo_ReleaseViewGraphics.c:
     complete
     .text       start:0x0210e940 end:0x0210ea28
 
-src/main/func_0210ea28.c:
+src/main/MenuText_ClearCachedMessage.c:
     complete
     .text       start:0x0210ea28 end:0x0210ea44
 
@@ -21490,11 +21490,11 @@ src/main/func_021125e4.c:
     complete
     .text       start:0x021125e4 end:0x02112884
 
-src/main/func_0210e474.c:
+src/main/ItemInfo_ResetDetailPanel.c:
     complete
     .text       start:0x0210e474 end:0x0210e494
 
-src/main/func_0210e494.c:
+src/main/ItemInfo_PrepareView.c:
     complete
     .text       start:0x0210e494 end:0x0210e4cc
 
@@ -23142,7 +23142,7 @@ src/main/func_020a4600.c:
     complete
     .text       start:0x020a4600 end:0x020a4698
 
-src/main/func_0210e034.c:
+src/main/ItemInfo_UploadAbilityProgressBar.c:
     complete
     .text       start:0x0210e034 end:0x0210e294
 
@@ -23406,11 +23406,11 @@ src/main/func_02074a34.c:
     complete
     .text       start:0x02074a34 end:0x020751f8
 
-src/main/func_0210e378.c:
+src/main/ItemInfo_InitDetailPanel.c:
     complete
     .text       start:0x0210e378 end:0x0210e3e0
 
-src/main/func_0210e3e0.c:
+src/main/ItemInfo_ClearDetailContent.c:
     complete
     .text       start:0x0210e3e0 end:0x0210e474
 
@@ -23522,11 +23522,11 @@ src/main/func_0208e49c.c:
     complete
     .text       start:0x0208e49c end:0x0208e6cc
 
-src/main/func_02102a88.c:
+src/main/MenuGraphics_DrawSubSprites.c:
     complete
     .text       start:0x02102a88 end:0x02102c24
 
-src/main/func_02102c24.c:
+src/main/MenuGraphics_DrawSubSpriteRange.c:
     complete
     .text       start:0x02102c24 end:0x02102d24
 
@@ -23562,11 +23562,11 @@ src/main/func_020f7274.c:
     complete
     .text       start:0x020f7274 end:0x020f76e4
 
-src/main/func_0210221c.c:
+src/main/MenuGraphics_ReleaseSubBgCharacters.c:
     complete
     .text       start:0x0210221c end:0x021022bc
 
-src/main/func_0210e4cc.c:
+src/main/ItemInfo_LoadViewGraphics.c:
     complete
     .text       start:0x0210e4cc end:0x0210e940
 
@@ -23688,7 +23688,7 @@ src/main/func_020eae64.c:
     complete
     .text       start:0x020eae64 end:0x020ebc14
 
-src/main/func_0210ea44.c:
+src/main/ItemInfo_DrawNumber.c:
     complete
     .text       start:0x0210ea44 end:0x0210ecf4
 
@@ -23759,7 +23759,7 @@ src/main/func_0210c044.c:
     complete
     .text       start:0x0210c044 end:0x0210c2a0
 
-src/main/func_0210fa20.c:
+src/main/ItemInfo_DrawSprites.c:
     complete
     .text       start:0x0210fa20 end:0x021104a8
 src/main/func_020ba3b4.c:
@@ -23855,7 +23855,7 @@ src/main/func_0210c2d0.c:
     complete
     .text       start:0x0210c2d0 end:0x0210cb84
 
-src/main/func_0210ecf4.c:
+src/main/ItemInfo_UpdateDetailTransition.c:
     complete
     .text       start:0x0210ecf4 end:0x0210eed0
 
@@ -23909,7 +23909,7 @@ src/main/func_020db480.c:
     complete
     .text       start:0x020db480 end:0x020db730
 
-src/main/func_0210eed0.c:
+src/main/ItemInfo_RebuildDetailContent.c:
     complete
     .text       start:0x0210eed0 end:0x0210f888
 

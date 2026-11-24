@@ -38,7 +38,7 @@ extern L *Scene_GetPreviousState(void);
 extern void func_0210cec4(s32 a);
 extern void func_020210b4(s32 a);
 extern void GraphicsHeap_Init(s32 a);
-extern void func_021013f4(void);
+extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_020838e4(s32 a);
 extern u32 Task_Create(s32 a, void *f, s32 b, s32 c);
 extern void func_02083fd0(void);
@@ -88,7 +88,7 @@ u32 func_ov009_02133684(C *c)
     }
     func_020210b4(4);
     GraphicsHeap_Init(8);
-    func_021013f4();
+    MenuGraphics_ResetSubDisplay();
     func_020838e4(8);
     gSaveMenu->w8 = Task_Create(6, func_02083fd0, 0, 0xa9);
     gSaveMenu->wc = Task_Create(6, func_020840a0, 0, 0xad);

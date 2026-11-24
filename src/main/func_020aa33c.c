@@ -20,7 +20,7 @@ extern T510 data_02130510;
    func_020aa2b8 to land at the ROM's offsets. This file owns .bss
    0x02130174-0x021301bc and .data 0x0211d2ac-0x0211d2e8; other functions of
    the unit reach them through data_02130174 and data_0211d2ac. */
-extern void func_02101ea8(void *, s32);
+extern void MenuGraphics_ReleaseSubObjPalette(void *, s32);
 extern void DC_FlushRange(u32, u32);
 extern void GXS_LoadOBJPltt(u32, u32, u32);
 extern void Mem_FreeThunk(void *a);
@@ -30,7 +30,7 @@ extern char data_02130dc8[];
 void func_020aa2b8(void)
 {
     if (data_02130510.f6d6 == 0) {
-        func_02101ea8(data_02130dc8, 0);
+        MenuGraphics_ReleaseSubObjPalette(data_02130dc8, 0);
     }
     data_02130dec.f18 = 0;
     DC_FlushRange(data_02130dec.f14, data_02130dec.f10);

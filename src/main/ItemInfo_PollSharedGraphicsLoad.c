@@ -4,7 +4,7 @@ extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 sharedG
 extern struct { u8 pad[0x18]; u32 graphicsData; } data_02132abc;
 extern u8 data_02132b08[];
 extern s32 MenuGraphics_FinishResourceLoad(void *p);
-extern s32 func_02101f58(void *p);
+extern s32 MenuGraphics_FinishCharacterLoad(void *p);
 
 s32 ItemInfo_PollSharedGraphicsLoad(void)
 {
@@ -12,7 +12,7 @@ s32 ItemInfo_PollSharedGraphicsLoad(void)
         return 1;
     }
     if (MenuGraphics_FinishResourceLoad(data_02132b08) != 0) {
-        if (func_02101f58(&data_02132abc) != 0) {
+        if (MenuGraphics_FinishCharacterLoad(&data_02132abc) != 0) {
             gItemInfoState.sharedGraphicsData = data_02132abc.graphicsData;
             data_02132abc.graphicsData = 0;
             return 1;

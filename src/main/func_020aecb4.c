@@ -22,10 +22,10 @@ extern void MI_CpuCopy8(u32, u32, u32);
 extern void MenuGraphics_BeginResourceLoad(u32 *, u32, u32);
 extern s32 MenuGraphics_FinishTilemapLoad(u32 *);
 extern s32 MenuGraphics_FinishResourceLoad(u32 *);
-extern void func_021023e4(u32 *, u32);
-extern void func_02101d1c(u32 *);
-extern s32 func_02102514(u32 *);
-extern s32 func_02101e54(u32 *);
+extern void MenuGraphics_QueueSubBgTilemap(u32 *, u32);
+extern void MenuGraphics_QueueSubObjPalette(u32 *);
+extern s32 MenuGraphics_PollTilemapTransfer(u32 *);
+extern s32 MenuGraphics_PollPaletteTransfer(u32 *);
 extern u32 func_020ec9a0(void);
 extern void SndPlayer_Start(u32, u32);
 extern void func_020af750(void *);
@@ -33,11 +33,11 @@ extern void func_020af508(void *);
 extern void func_020af5f4(void *);
 extern u32 G2S_GetBG2ScrPtr(void);
 extern u32 G2S_GetBG0ScrPtr(void);
-extern void func_021025a8(u32 *, u32, u32);
+extern void MenuGraphics_ReleaseSubBgTilemap(u32 *, u32, u32);
 extern s32 func_020bb9e0(u32, u32, u32 *, u32);
 extern void func_020adfb0(u32, u32);
 extern void func_020aea28(Ctx *);
-extern void func_02101ea8(void *, u32);
+extern void MenuGraphics_ReleaseSubObjPalette(void *, u32);
 void func_020aecb4(Ctx *c)
 {
     u32 B[10];
@@ -98,15 +98,15 @@ body1:
 cond1:
     if (MenuGraphics_FinishTilemapLoad(B) == 0) goto body1;
     if (MenuGraphics_FinishResourceLoad(C) == 0) goto body1;
-    func_021023e4(B, 2);
+    MenuGraphics_QueueSubBgTilemap(B, 2);
     C[4] = 0xe0;
-    func_02101d1c(C);
+    MenuGraphics_QueueSubObjPalette(C);
     goto cond2;
 body2:
     c->f0c(1);
 cond2:
-    if (func_02102514(B) == 0) goto body2;
-    if (func_02101e54(C) == 0) goto body2;
+    if (MenuGraphics_PollTilemapTransfer(B) == 0) goto body2;
+    if (MenuGraphics_PollPaletteTransfer(C) == 0) goto body2;
     {
         vu16 *p = (vu16 *)0x400100c;
         *p = (*p & ~3) | 1;
@@ -163,7 +163,7 @@ after:
     c->f0c(1);
     r4 = G2S_GetBG2ScrPtr();
     MI_CpuCopy8(r4, G2S_GetBG0ScrPtr(), 0x800);
-    func_021025a8(B, 2, 1);
+    MenuGraphics_ReleaseSubBgTilemap(B, 2, 1);
     MI_CpuFill8((void *)G2S_GetBG2CharPtr(), 0, 0x8000);
     Bg_SetSubScroll(2, -4, 0);
     c->f0c(1);
@@ -189,8 +189,8 @@ c3:
     if (j < 6) goto b3;
     func_020aea28(c);
     func_020af750(&h);
-    func_02101ea8(&data_02130dc8, 0);
-    func_021025a8(B, 0, 0);
+    MenuGraphics_ReleaseSubObjPalette(&data_02130dc8, 0);
+    MenuGraphics_ReleaseSubBgTilemap(B, 0, 0);
     data_02130510.f8 = 0;
     for (;;) {
         c->f0c(1);

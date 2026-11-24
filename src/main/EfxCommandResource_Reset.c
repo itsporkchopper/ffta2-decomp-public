@@ -1,24 +1,24 @@
 #include "types.h"
-typedef struct { u8 a, b, c, f3; u32 pad[4]; u8 *e[16]; } S;
+typedef struct { u8 commandIndex, b, c, entryCount; u32 pad[4]; u8 *entries[16]; } S;
 extern void EfxCommandResource_ReleaseEntry(S *, s32);
-void EfxCommandResource_Reset(S *o, s32 v) {
+void EfxCommandResource_Reset(S *resource, s32 commandIndex) {
     s32 z;
-    s32 i, n;
-    o->f3 = 0x10;
-    n = o->f3;
-    if (n == 0) n = 0x10;
+    s32 i, entryCount;
+    resource->entryCount = 0x10;
+    entryCount = resource->entryCount;
+    if (entryCount == 0) entryCount = 0x10;
     i = 0;
     z = i;
     goto cond;
 body:
-    if (o->e[i] != 0) {
-        EfxCommandResource_ReleaseEntry(o, *o->e[i]);
-        o->e[i] = (u8 *)z;
+    if (resource->entries[i] != 0) {
+        EfxCommandResource_ReleaseEntry(resource, *resource->entries[i]);
+        resource->entries[i] = (u8 *)z;
     }
     i++;
 cond:
-    if (i < n) goto body;
-    o->a = v;
-    o->b = 0;
-    o->c = 0;
+    if (i < entryCount) goto body;
+    resource->commandIndex = commandIndex;
+    resource->b = 0;
+    resource->c = 0;
 }
