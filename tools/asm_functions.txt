@@ -57,7 +57,7 @@ MTX_RotZ43_
 MTX_Identity44_
 MTX_Copy44To43_
 MTX_Scale44_
-func_0200514c
+GXi_NopClearFifo128_
 GX_SendFifo48B
 GX_SendFifo64B
 OS_GetLockID
