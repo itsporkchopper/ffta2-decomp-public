@@ -16,7 +16,7 @@ extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
-extern void func_020b472c(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void UiList_HandleInput(void *p, s32 a, s32 b, s32 c, s32 d);
 
 void ItemSelect_ProcessListInput(O *listPanel)
 {
@@ -28,5 +28,5 @@ void ItemSelect_ProcessListInput(O *listPanel)
     pressedButtons = Pad_GetPressed();
     repeatedButtons = Pad_GetRepeat();
     heldButtons = Pad_GetHeld();
-    func_020b472c(listWidget, pressedButtons, repeatedButtons, heldButtons, Touch_GetFlags());
+    UiList_HandleInput(listWidget, pressedButtons, repeatedButtons, heldButtons, Touch_GetFlags());
 }

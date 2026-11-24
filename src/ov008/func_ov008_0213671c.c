@@ -62,7 +62,7 @@ extern void *Mem_AllocByCategory(u32, u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020a5278(void *, u32, u32);
 extern void func_020b0c04(u32, u32);
-extern void func_020b4c24(void *, void *, u32, u32);
+extern void UiList_InitHitRects(void *, void *, u32, u32);
 extern void func_020b2574(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern void Sound_PlayMenuEffect(u32);
@@ -70,7 +70,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
-extern void func_020b472c(void *, u32, u32, u32, u32);
+extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern void func_ov008_02136230(u32);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
@@ -151,7 +151,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         if (i < o->b8c) goto b1;
         o->p94 = func_020a5278(data_0211e1ec, o->b8c, 3);
         func_020b0c04(o->hb0, o->p94);
-        func_020b4c24(o->x88, o->subd0, 0xffff, 0);
+        UiList_InitHitRects(o->x88, o->subd0, 0xffff, 0);
         if (o->x88 != 0) {
             *(u8 *)(o->x88 + 0xbf) = 0x4a;
         }
@@ -170,7 +170,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         a = Pad_GetPressed();
         b = Pad_GetRepeat();
         c = Pad_GetHeld();
-        func_020b472c(s, a, b, c, Touch_GetFlags());
+        UiList_HandleInput(s, a, b, c, Touch_GetFlags());
         break;
     }
     case 8: {

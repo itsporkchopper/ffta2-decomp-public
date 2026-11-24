@@ -55,7 +55,7 @@ extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern void func_020b472c(void *, s32, s32, s32, s32);
+extern void UiList_HandleInput(void *, s32, s32, s32, s32);
 extern Tbl *func_020e89a0(void);
 extern void Auction_PlaySound(s32);
 
@@ -98,7 +98,7 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
         }
         c = Pad_GetRepeat();
         d = Pad_GetHeld();
-        func_020b472c(o->f7c, a, c, d, b);
+        UiList_HandleInput(o->f7c, a, c, d, b);
         break;
     }
     case 13:

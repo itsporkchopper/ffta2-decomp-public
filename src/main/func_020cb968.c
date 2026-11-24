@@ -5,7 +5,7 @@ extern u8 gEntryDataPakPath[];
 extern u32 data_02131448[];
 extern u32 data_02131450[];
 extern void func_020cba08(void);
-extern u32 func_020a3f8c(u8 *a, s32 b, s32 c);
+extern u32 UiResource_LoadFileByMode(u8 *a, s32 b, s32 c);
 extern u32 *func_020a4004(u32 h, u8 *name, u32 idx, u32 d, s32 e, s32 f);
 extern void Mem_Free(u32);
 
@@ -17,7 +17,7 @@ void func_020cb968(u32 a, u32 b)
     u8 *nm;
 
     func_020cba08();
-    h = func_020a3f8c(gEntryDataRomIndexPath, 7, 0);
+    h = UiResource_LoadFileByMode(gEntryDataRomIndexPath, 7, 0);
     i = 0;
     nm = gEntryDataPakPath;
     goto cond;

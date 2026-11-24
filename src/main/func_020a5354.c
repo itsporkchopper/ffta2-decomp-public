@@ -2,7 +2,7 @@
 typedef struct { u16 f0, f2, f4; u8 f6, f7; u8 pad[4]; u16 fc; u8 pad2[0xa]; void *f18; u8 pad3[0x24]; void *f40; } T;
 typedef struct { s32 f0; u8 *f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; s32 f10; T *f14; } E;
 extern T *UiTexture_FindByName(s32);
-extern T *func_020a2c7c(s32);
+extern T *UiTexture_ReserveCacheEntry(s32);
 extern E *UiResource_GetFreeLoadRequest(void);
 extern void func_020a3250(T *, s32, u32);
 extern void *func_0211196c(void);
@@ -28,7 +28,7 @@ T *func_020a5354(u8 c)
     void *s4;
     q = UiTexture_FindByName((s32)data_0211d2a0);
     if (q != 0) return q;
-    t = func_020a2c7c((s32)data_0211d2a0);
+    t = UiTexture_ReserveCacheEntry((s32)data_0211d2a0);
     e = UiResource_GetFreeLoadRequest();
     e->f8 = 2;
     e->fa = 3;

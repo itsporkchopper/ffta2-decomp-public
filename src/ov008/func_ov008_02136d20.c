@@ -20,7 +20,7 @@ typedef struct {
 extern G gShop;
 extern u32 func_ov008_02136c9c(void *out, s32 sel);
 extern void func_0210aca0(void *a, u32 b);
-extern void func_020b37c4(u8 *o, s32 a, u32 b, u32 c);
+extern void UiList_ConfigureGrid(u8 *o, s32 a, u32 b, u32 c);
 extern void func_020b3be0(u8 *o, u32 a, u32 b, u32 c);
 extern void func_ov008_02136230(u32 a);
 
@@ -36,7 +36,7 @@ void func_ov008_02136d20(O *o, s32 sel)
         gShop.p->f1a0[sel] = gShop.p->f19d;
     }
     v = gShop.p->f1a8[sel];
-    func_020b37c4(o->f88, *(s16 *)(o->f88 + 0x9e), gShop.p->f19c, 0);
+    UiList_ConfigureGrid(o->f88, *(s16 *)(o->f88 + 0x9e), gShop.p->f19c, 0);
     func_020b3be0(o->f88, v, gShop.p->f19d, 0);
     func_ov008_02136230(o->f80);
 }

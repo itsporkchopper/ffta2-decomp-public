@@ -35,7 +35,7 @@ extern Rec *func_020b1084(void *, void *, s32, void *);
 extern void UiObj_SetRect(Obj *, s32, s32, s32, s32);
 extern Item *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
-extern void func_020b4c24(void *, void *, s32, s32);
+extern void UiList_InitHitRects(void *, void *, s32, s32);
 extern void func_ov004_0213b1cc(Obj *);
 extern void func_ov004_0213b090(void);
 extern void UiObj_ShowTree(Obj *);
@@ -45,7 +45,7 @@ extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
-extern void func_020b472c(void *, s32, s32, s32, s32);
+extern void UiList_HandleInput(void *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(Obj *, s32);
 
 s32 func_ov004_0213b380(Obj *o, s32 *msg)
@@ -79,7 +79,7 @@ L1: {
         UiList_SetItemDrawCallback(o->f7c, func_ov004_0213b090);
         if (o->f7c != 0) *(s8 *)(o->f7c + 0xb9) = -1;
         if (o->f7c != 0) *(s8 *)(o->f7c + 0xb8) = -1;
-        func_020b4c24(o->f7c, o->f80, 0xffff, 0);
+        UiList_InitHitRects(o->f7c, o->f80, 0xffff, 0);
         if (o->f7c != 0) o->f7c[0xbf] = 0x81;
         func_ov004_0213b1cc(o);
         UiObj_ShowTree(o);
@@ -99,7 +99,7 @@ L12: {
         a = Pad_GetPressed();
         b = Pad_GetRepeat();
         cc = Pad_GetHeld();
-        func_020b472c(p, a, b, cc, Touch_GetFlags());
+        UiList_HandleInput(p, a, b, cc, Touch_GetFlags());
         goto Lend;
     }
 L13:

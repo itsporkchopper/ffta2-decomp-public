@@ -20,7 +20,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
-extern void func_020b472c(void *, u32, u32, u32, u32);
+extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, s32);
 extern s32 func_ov005_02136fd8(void *, void *, void *, u32);
 
@@ -80,7 +80,7 @@ L12:
             if (UiTextPanel_GetTouchStateById(0x81) == 3) r4 = 2;
         }
         r7 = Pad_GetRepeat();
-        func_020b472c(o->p, r4, r7, Pad_GetHeld(), r5);
+        UiList_HandleInput(o->p, r4, r7, Pad_GetHeld(), r5);
         goto Lend;
     }
 L13:

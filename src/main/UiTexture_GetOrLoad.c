@@ -3,11 +3,11 @@ typedef struct { u8 pad[0xc]; u16 fc; u8 pad2[0x2a]; s32 f38; } T;
 typedef struct { s32 f0; s32 f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; s32 f10; T *f14; } E;
 typedef struct { u8 pad[0x18]; void *f18; } T2;
 extern T *UiTexture_FindByName(s32);
-extern T *func_020a2c7c(s32);
+extern T *UiTexture_ReserveCacheEntry(s32);
 extern s32 func_020a287c(s32);
 extern s32 Language_GetResourceCode(void);
 extern void OS_SPrintf(void *, const char *, ...);
-extern E *func_020a3ce8(void *, s32);
+extern E *UiResource_BeginFileLoadRequest(void *, s32);
 extern s32 func_020a2d50(u32);
 extern s32 GraphicsHeap_AllocTailById(s32, s32);
 extern const char gUiTextureLoadLocalizedPathFmt[];
@@ -20,13 +20,13 @@ T *UiTexture_GetOrLoad(s32 a, s32 name, u32 c, s32 d) {
     if (t != 0) {
         return t;
     }
-    t = func_020a2c7c(name);
+    t = UiTexture_ReserveCacheEntry(name);
     if (func_020a287c(name) != 0) {
         OS_SPrintf(buf, gUiTextureLoadLocalizedPathFmt, Language_GetResourceCode(), name);
     } else {
         OS_SPrintf(buf, gUiTextureLoadSharedPathFmt, name);
     }
-    e = func_020a3ce8(buf, 5);
+    e = UiResource_BeginFileLoadRequest(buf, 5);
     if (e == 0) {
         return 0;
     }

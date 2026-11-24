@@ -38,8 +38,8 @@ extern s32 UiResource_AreLoadsComplete(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern s32 func_020e89b4(s32);
 extern u32 UiTexture_GetOrLoad(s32, void *, s32, s32);
-extern void func_020a4768(void *);
-extern u32 func_020a477c(void *);
+extern void UiDsl_InitLoadDescriptor(void *);
+extern u32 UiDsl_SubmitLoadDescriptor(void *);
 extern u32 UiLayout_Load(void *, s32);
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
@@ -110,13 +110,13 @@ void func_ov005_0213563c(C *c)
         if (UiResource_AreLoadsComplete()) break;
         c->cb(1);
     }
-    func_020a4768(&s);
+    UiDsl_InitLoadDescriptor(&s);
     s.p = data_ov005_02138da4;
     s.a = 1;
     s.b = 1;
     s.c = 3;
     s.d = 2;
-    *(u32 *)(gAuctionSub + 0x38) = func_020a477c(&s);
+    *(u32 *)(gAuctionSub + 0x38) = UiDsl_SubmitLoadDescriptor(&s);
     data_0212f280 = UiLayout_Load(data_ov005_02138dac, 2);
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;

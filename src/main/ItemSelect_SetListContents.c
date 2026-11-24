@@ -13,7 +13,7 @@ typedef struct {
     u16 selectedIndex;
 } M;
 
-extern void func_020b37c4(void *p, s32 a, s32 b, s32 c);
+extern void UiList_ConfigureGrid(void *p, s32 a, s32 b, s32 c);
 extern s32 UiList_GetVisibleRowCount(void *p);
 extern void MI_CpuCopy8(void *a, void *b, s32 n);
 extern void func_020b3be0(void *p, s32 a, s32 b, s32 c);
@@ -23,7 +23,7 @@ void ItemSelect_SetListContents(O *listPanel, M *contents)
     s32 visibleCount;
     u32 selectedIndex;
 
-    func_020b37c4(listPanel->listWidget, *(s16 *)(listPanel->listWidget + 0x9e), (s16)contents->itemCount, 0);
+    UiList_ConfigureGrid(listPanel->listWidget, *(s16 *)(listPanel->listWidget + 0x9e), (s16)contents->itemCount, 0);
     if (contents->itemCount != 0) {
         visibleCount = UiList_GetVisibleRowCount(listPanel->listWidget);
         if (contents->itemCount <= visibleCount) {

@@ -41,9 +41,9 @@ extern void func_ov006_021358c4(s32);
 extern void func_ov006_0213589c(s32);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
-extern void func_020a3924(s32);
+extern void UiResource_FreeLoadedData(s32);
 extern void func_020a2c4c(void);
-extern void func_020a3cb8(void);
+extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void func_020f65b8(void);
 extern void Mem_Free(s32);
@@ -105,12 +105,12 @@ cond:
     }
     func_02026e88();
     func_02083d20();
-    func_020a3924(data_0212f280);
+    UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;
-    func_020a3924(data_ov006_02136200->f18);
-    func_020a3924(data_ov006_02136200->f1c);
+    UiResource_FreeLoadedData(data_ov006_02136200->f18);
+    UiResource_FreeLoadedData(data_ov006_02136200->f1c);
     func_020a2c4c();
-    func_020a3cb8();
+    UiResource_ReleaseAllLoadRequests();
     func_020b1950();
     func_020f65b8();
     if (data_ov006_02136200->f5c0 != 0) Mem_Free(data_ov006_02136200->f5c0);

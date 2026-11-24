@@ -10,8 +10,8 @@ extern u32 data_0212f280;
 
 extern Q *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020a4768(void *a);
-extern s32 func_020a477c(void *a);
+extern void UiDsl_InitLoadDescriptor(void *a);
+extern s32 UiDsl_SubmitLoadDescriptor(void *a);
 extern u32 UiLayout_Load(void *a, s32 b);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_020e0f28(void);
@@ -25,12 +25,12 @@ void Wireless_InitUi(Self *self)
     data_ov013_0213d190 = Mem_AllocFromHeap(5, 0xc, 3, 1);
     MI_CpuFill8(data_ov013_0213d190, 0, 0xc);
     data_ov013_0213d18e = 0;
-    func_020a4768(&sp);
+    UiDsl_InitLoadDescriptor(&sp);
     sp.b = (u32)data_ov013_021381c8;
     sp.c = 2;
     sp.d = 3;
     sp.e = 2;
-    data_ov013_0213d190->f0 = func_020a477c(&sp);
+    data_ov013_0213d190->f0 = UiDsl_SubmitLoadDescriptor(&sp);
     if (data_0212f280 == 0) {
         data_0212f280 = UiLayout_Load(data_ov013_021381d4, 2);
     }

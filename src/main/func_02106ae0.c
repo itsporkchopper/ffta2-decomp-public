@@ -5,7 +5,7 @@ extern u32 data_0212f280;
 extern void func_020e0f6c(void);
 extern void func_02099e94(void);
 extern u32 func_02107120(void);
-extern void func_020a3924(u32);
+extern void UiResource_FreeLoadedData(u32);
 extern void ItemIcon_UnloadSlot(s32);
 extern void SystemData_FreeTable(s32);
 extern void ResourceHeap_Shutdown(void);
@@ -16,9 +16,9 @@ void func_02106ae0(S *a, s32 b)
     s32 i;
     if (b == 0) func_020e0f6c();
     func_02099e94();
-    func_020a3924(func_02107120());
+    UiResource_FreeLoadedData(func_02107120());
     if (b == 0) {
-        func_020a3924(data_0212f280);
+        UiResource_FreeLoadedData(data_0212f280);
         data_0212f280 = 0;
     }
     if (b == 0) {

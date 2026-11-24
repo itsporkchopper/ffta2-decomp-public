@@ -33,7 +33,7 @@ extern void MsgGroup_Unload(s32);
 extern void func_02026e88(void);
 extern void func_02083d20(void);
 extern void func_020a2c4c(void);
-extern void func_020a3cb8(void);
+extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void GraphicsHeap_Shutdown(void);
 
@@ -108,7 +108,7 @@ void func_ov012_02132fc0(u32 *self) {
         func_02026e88();
         func_02083d20();
         func_020a2c4c();
-        func_020a3cb8();
+        UiResource_ReleaseAllLoadRequests();
         func_020b1950();
         GraphicsHeap_Shutdown();
         self[2] = 1;

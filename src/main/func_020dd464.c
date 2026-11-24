@@ -38,7 +38,7 @@ extern G gUiWindows;
 
 extern void UiObj_SetRect(void *o, u16 a, u16 b, s32 c, u16 d);
 extern void UiObj_ShowTree(void *o);
-extern s32 func_020a3f2c(u32 h);
+extern s32 UiTexture_IsLoadRequestInactive(u32 h);
 extern void func_020a49c0(u32 h);
 extern void func_020dd2a0(E *e);
 extern u32 Stub_ReturnZero(void *o, s32 v);
@@ -77,7 +77,7 @@ u32 func_020dd464(S2 *o, Msg *m)
         e = &gUiWindows.f24->e[i];
         if (e->f0 != 0) {
             if (e->flag != 0) {
-                if (func_020a3f2c(e->f0) == 0) {
+                if (UiTexture_IsLoadRequestInactive(e->f0) == 0) {
                     e->flag = 0;
                 }
             }

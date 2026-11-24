@@ -32,7 +32,7 @@ extern u32 func_020a3828(void *, void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_020a362c(void *, void *);
 extern void func_020a36ac(void *, void *, s32, u32);
-extern s32 func_020a34f8(void *, s32);
+extern s32 UiTexture_PollTransfers(void *, s32);
 
 void func_ov003_02137538(s32 idx, Self *self)
 {
@@ -87,7 +87,7 @@ c1:
     one = 1;
     j = 0;
     for (;;) {
-        if (func_020a34f8(gWorldMap->f836c, j) != 0) break;
+        if (UiTexture_PollTransfers(gWorldMap->f836c, j) != 0) break;
         self->wait(one);
     }
 }

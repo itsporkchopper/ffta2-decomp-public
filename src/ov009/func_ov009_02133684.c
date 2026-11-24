@@ -46,8 +46,8 @@ extern void func_020840a0(void);
 extern void func_ov000_01ffb4f0(void);
 extern void func_0208f96c(void);
 extern u32 UiTexture_GetOrLoad(s32 a, void *p, s32 b, s32 c);
-extern void func_020a4768(void *p);
-extern u32 func_020a477c(void *p);
+extern void UiDsl_InitLoadDescriptor(void *p);
+extern u32 UiDsl_SubmitLoadDescriptor(void *p);
 extern u32 UiLayout_Load(void *p, s32 a);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void *EventAudio_LoadMidi(s32 a);
@@ -99,13 +99,13 @@ u32 func_ov009_02133684(C *c)
     UiTexture_GetOrLoad(0, data_ov009_02134e18, 2, 0);
     UiTexture_GetOrLoad(0, data_ov009_02134e24, 2, 0);
     UiTexture_GetOrLoad(0, data_ov009_02134e30, 2, 0);
-    func_020a4768(&s);
+    UiDsl_InitLoadDescriptor(&s);
     s.p = data_ov009_02134e3c;
     s.a = 1;
     s.b = 1;
     s.c = 3;
     s.d = 2;
-    gSaveMenu->w0 = func_020a477c(&s);
+    gSaveMenu->w0 = UiDsl_SubmitLoadDescriptor(&s);
     data_0212f280 = UiLayout_Load(data_ov009_02134e44, 2);
     one = 1;
     for (;;) {

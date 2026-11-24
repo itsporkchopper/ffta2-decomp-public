@@ -29,7 +29,7 @@ extern u32 func_020f2058(u32 a);
 extern void *Mem_AllocSigned(u32 a, u32 b);
 extern void MATH_QSort(void *base, u32 n, u32 size, void *cmp, void *buf);
 extern void Mem_FreeThunk(void *p);
-extern void func_020b37c4(void *a, s32 b, u32 c, u32 d);
+extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
 extern s32 UiList_GetVisibleRowCount(void *a);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_ov008_021336c0(u32 a);
@@ -175,7 +175,7 @@ c0:
     buf = Mem_AllocSigned(5, sz);
     MATH_QSort(G + 0x334, G[0x1714], 0x30, func_ov008_02134284, buf);
     Mem_FreeThunk(buf);
-    func_020b37c4(s->x88, s->x88->h9e, G[0x1714], 0);
+    UiList_ConfigureGrid(s->x88, s->x88->h9e, G[0x1714], 0);
     if (*(u16 *)(G + 0x1718) != 0) {
         i = 0;
         goto c4;

@@ -4,14 +4,14 @@ typedef struct { Pt p0, p1; } W;
 typedef struct { W w; u8 pad[4]; u16 fc; u8 pad2[0xa]; void *f18; } T;
 typedef struct { s32 f0; s32 f4; u8 f8; u8 f9; u8 fa; u8 fb; u8 fc; u8 pad[3]; s32 f10; T *f14; } E;
 extern T *UiTexture_FindByName(s32);
-extern T *func_020a2c7c(s32);
+extern T *UiTexture_ReserveCacheEntry(s32);
 extern E *UiResource_GetFreeLoadRequest(void);
 extern void func_020a3250(T *, s32, u32);
 T *func_020a4120(W *src, s32 a, s32 name, u8 c) {
     T *t = UiTexture_FindByName(name);
     E *e;
     if (t == 0) {
-        t = func_020a2c7c(name);
+        t = UiTexture_ReserveCacheEntry(name);
     } else if ((t->fc & 0x10) == 0) {
         return 0;
     }

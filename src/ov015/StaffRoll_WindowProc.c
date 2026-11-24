@@ -29,7 +29,7 @@ extern void UiObj_ShowTree(Self *self);
 extern void OS_SPrintf(void *buf, void *fmt, s32 n);
 extern void UiTexture_Release(u32 a);
 extern u32 UiTexture_GetOrLoad(s32 a, void *b, s32 c, s32 d);
-extern s32 func_020a3f2c(u32 a);
+extern s32 UiTexture_IsLoadRequestInactive(u32 a);
 extern void SndPlayer_FadeVolume(u32 a, s32 b, s32 c);
 extern void UiObj_RequestDestroy(Self *self);
 extern void func_020a4698(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
@@ -102,7 +102,7 @@ s32 StaffRoll_WindowProc(Self *self, Msg *msg)
         case 5:
             if (self->f8c > 0) self->f8c = self->f8c - 1;
             if (self->f8c > 0) break;
-            if (func_020a3f2c(self->f80) != 0) self->f91 = 0;
+            if (UiTexture_IsLoadRequestInactive(self->f80) != 0) self->f91 = 0;
             break;
         case 6:
             UiTexture_Release(self->f80);

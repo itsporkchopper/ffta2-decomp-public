@@ -40,7 +40,7 @@ extern u8 *func_020cb288(u32);
 extern void func_0210647c(void);
 extern void Mem_Free(void *);
 extern void func_020e0f6c(void);
-extern void func_020a3924(u32);
+extern void UiResource_FreeLoadedData(u32);
 extern void MsgGroup_Unload(u32);
 extern void Overlay_UnloadCurrent(void);
 extern void func_02088120(u32, u32);
@@ -118,7 +118,7 @@ void func_02106558(S *self)
                 data_02132400.f8 = 0;
             }
             func_020e0f6c();
-            func_020a3924(data_0212f280);
+            UiResource_FreeLoadedData(data_0212f280);
             data_0212f280 = 0;
             MsgGroup_Unload(0x11);
             Overlay_UnloadCurrent();
@@ -152,7 +152,7 @@ void func_02106558(S *self)
         if (data_02132400.f8->f434 == 2) {
             data_02132400.f8->f684 = (u8 *)data_02132400.f8 + 0x46c;
             func_020e0f6c();
-            func_020a3924(data_0212f280);
+            UiResource_FreeLoadedData(data_0212f280);
             data_0212f280 = 0;
             MsgGroup_Unload(0x11);
             Overlay_UnloadCurrent();

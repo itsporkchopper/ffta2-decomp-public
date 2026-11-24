@@ -26,7 +26,7 @@ extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
 extern X *UiElement_FindById(void *a, s32 b);
 extern void UiText_SetMessage(void *a, u32 b, s32 c);
 extern s32 func_02085498(u32 a, u32 b);
-extern void func_020b37c4(void *a, s32 b, u32 c, u32 d);
+extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
 extern void UiNumber_SetValue(void *a, u32 b, u32 c);
 extern void func_020bd290(u32 a);
 extern u32 AbilityProgress_GetDisplayValue(u32 a);
@@ -110,7 +110,7 @@ c1:
     u = xx->h10 - u;
     xx->hc = ((s32)u) / 2 + xx->hc;
     UiText_SetMessage(UiElement_FindById((u8 *)o + 0x24, 0x49), 0x42a5, 0);
-    func_020b37c4(o->fd4, ((s16 *)o->fd4)[0x9e / 2], o->b86, 0);
+    UiList_ConfigureGrid(o->fd4, ((s16 *)o->fd4)[0x9e / 2], o->b86, 0);
     UiText_SetMessage(UiElement_FindById((u8 *)o + 0x24, 0x41), 0x42a6, 0);
     x = UiElement_FindById((u8 *)o + 0x24, 0x2e);
     if (!o->fd8_2) o->ba0 = func_020fc084(o->ba0, 2);

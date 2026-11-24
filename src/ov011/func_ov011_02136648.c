@@ -19,7 +19,7 @@ extern u8 *PartyMenu_GetSelectedEntry(void *);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 Unit_TestFlagSafe(u8 *, s32);
 extern u32 Msg_GetString(u16, s32, s32);
-extern void func_020b37c4(void *, s32, s16, s32);
+extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern void func_ov011_02134c58(void *, s32, s32, s32);
 
@@ -41,7 +41,7 @@ body:
     i++;
 cond:
     if (i < self->cnt) goto body;
-    func_020b37c4(self->rec, *(s16 *)(self->rec + 0x9e), (u16)n, 0);
+    UiList_ConfigureGrid(self->rec, *(s16 *)(self->rec + 0x9e), (u16)n, 0);
     func_020b3be0(self->rec, 0, 0, 0);
     func_ov011_02134c58(self, n, 5, 1);
     return n;

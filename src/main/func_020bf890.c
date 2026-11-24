@@ -101,7 +101,7 @@ extern V4 data_0213110c;
 extern G data_0213111c;
 extern void func_020bd45c(void);
 extern void func_020be910(S *s, u32 a);
-extern void func_020b281c(S *s, s32 a, s32 b);
+extern void UiObj_SendReadyMessage(S *s, s32 a, s32 b);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_ShowTree(S *s);
 extern s32 Stub_ReturnZero(S *s, s32 a);
@@ -179,7 +179,7 @@ s32 func_020bf890(S *s, u32 *msg)
         data_0213110c = s->v5b4;
         func_020be910(s, q->b7);
         if (s->f7d4 == 0xff) {
-            func_020b281c(s, 0, 0);
+            UiObj_SendReadyMessage(s, 0, 0);
         }
         UiObj_SetRect(s, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(s);
@@ -217,7 +217,7 @@ s32 func_020bf890(S *s, u32 *msg)
         if (s->f7d5 != 0xff && MsgGroup_GetLoadState(s->f7d5) != 2) goto end;
         if (s->f7d6 != 0xff && MsgGroup_GetLoadState(s->f7d6) != 2) goto end;
         if (s->f7d4 != 0xff || s->f7d5 != 0xff || s->f7d6 != 0xff) {
-            func_020b281c(s, 0, 0);
+            UiObj_SendReadyMessage(s, 0, 0);
         }
         if (s->w2.st != 0) {
             if (HelpWindow_IsReady() != 0 || HelpWindow_IsClosed() != 0) {

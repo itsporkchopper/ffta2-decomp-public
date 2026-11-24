@@ -24,8 +24,8 @@ typedef struct {
 extern u16 data_ov007_021426c2[];
 extern void *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
-extern void func_020b38ec(void *a, u32 b);
-extern void func_020b37c4(void *a, s32 b, u32 c, u32 d);
+extern void UiList_SetVisibleRowCount(void *a, u32 b);
+extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_ov007_02139864(void *a, u32 b);
 extern void func_ov007_02139b10(void *a, u32 b);
@@ -58,7 +58,7 @@ body:
         UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, data_ov007_021426c2[i]), 0);
         if (a->p3e4[i] != 0) {
             ((W *)a->p3e4[i])->f98 = 0;
-            func_020b38ec(a->p3e4[i], 0);
+            UiList_SetVisibleRowCount(a->p3e4[i], 0);
         }
         }
     }
@@ -75,7 +75,7 @@ cond:
         if (w != 0) {
             u32 v = a->f1 ? a->f3f4[a->f87] : 0;
             w->f98 = v;
-            func_020b38ec(w, v);
+            UiList_SetVisibleRowCount(w, v);
             switch (a->f87) {
             case 0:
                 c = a->f1d6;
@@ -89,7 +89,7 @@ cond:
                 c = a->f309;
                 break;
             }
-            func_020b37c4(w, w->f9e, c, 0);
+            UiList_ConfigureGrid(w, w->f9e, c, 0);
             func_020b3be0(w, 0, 0, 0);
         }
     }

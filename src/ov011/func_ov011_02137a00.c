@@ -47,7 +47,7 @@ extern void func_ov011_021346bc(Self *, s32);
 extern void func_ov011_021376b0(Self *);
 extern u8 func_ov011_02137600(Self *);
 extern u32 func_ov011_02137258(Self *, u8, u16 *, u32 *);
-extern void func_020b37c4(void *, s32, s16, s32);
+extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern void UiText_SetString(void *, u32, s32);
@@ -56,7 +56,7 @@ extern void UiImage_SetTextureRectIndex(void *, u8);
 extern void UiImage_SetPaletteIndex(void *, u8);
 extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
-extern void func_020b4c84(void *, void *, s32, s32);
+extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 extern void func_ov011_02134c28(Self *);
 
 #pragma opt_lifetimes off
@@ -103,7 +103,7 @@ s32 func_ov011_02137a00(Self *self) {
     func_ov011_021376b0(self);
     self->w214 = 0;
     n = func_ov011_02137258(self, func_ov011_02137600(self), &out, &self->w214);
-    func_020b37c4(self->rec, *(s16 *)((u8 *)self->rec + 0x9e), (u16)n, 0);
+    UiList_ConfigureGrid(self->rec, *(s16 *)((u8 *)self->rec + 0x9e), (u16)n, 0);
     if (self->in->h5ec == 0x10) {
         func_020b3be0(self->rec, 0, self->w214, 0);
     }
@@ -133,7 +133,7 @@ s32 func_ov011_02137a00(Self *self) {
         s16 y = func_020e0ea0(0) - h22 - 1;
         UiObj_SetRect(self, self->h1c, y, self->h20, h22);
     }
-    func_020b4c84(self->rec, self->x88, 0xffff, 0);
+    UiList_RebuildHitRects(self->rec, self->x88, 0xffff, 0);
     func_ov011_02134c28(self);
     return 0;
 }

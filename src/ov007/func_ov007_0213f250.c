@@ -16,7 +16,7 @@ extern u32 func_ov007_0213e2a4(u32 a);
 extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
 extern void func_020f5ad4(u32 a, u8 *b, u32 c);
-extern void func_020b37c4(u32 a, s32 b, u32 c, u32 d);
+extern void UiList_ConfigureGrid(u32 a, s32 b, u32 c, u32 d);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -85,5 +85,5 @@ void func_ov007_0213f250(u8 *p, u32 id)
     cond:
         if (i < buf[5]) goto body;
     }
-    func_020b37c4(*(u32 *)(p + 0xac), *(s16 *)(*(u8 **)(p + 0xac) + 0x9e), p[0x86], 0);
+    UiList_ConfigureGrid(*(u32 *)(p + 0xac), *(s16 *)(*(u8 **)(p + 0xac) + 0x9e), p[0x86], 0);
 }

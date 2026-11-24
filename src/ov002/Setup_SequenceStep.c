@@ -17,7 +17,7 @@ extern void func_0208492c(void);
 extern void func_020e662c(void);
 extern void EventScript_InitResourceState(void);
 extern void func_02093e24(void);
-extern void func_020b4cec(void);
+extern void UiResourceBatch_InitPool(void);
 extern void UiResource_ClearLoadRequests(void);
 extern void func_020a2bc8(void);
 extern void func_020da8a0(void);
@@ -58,7 +58,7 @@ void Setup_SequenceStep(O *o) {
         func_020e662c();
         EventScript_InitResourceState();
         func_02093e24();
-        func_020b4cec();
+        UiResourceBatch_InitPool();
         UiResource_ClearLoadRequests();
         func_020a2bc8();
         func_020da8a0();

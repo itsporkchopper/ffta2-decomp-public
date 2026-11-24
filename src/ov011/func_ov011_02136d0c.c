@@ -80,14 +80,14 @@ extern s32 ItemAbility_BuildLearningRows(u8 *, u32, s32, u8 *);
 extern u32 _u32_div_f(u32, u32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void JobLabel_CopyTexture(void *, u32);
-extern void func_020b37c4(void *, s32, s16, s32);
+extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void func_020b0c04(void *, void *);
 extern void func_020b0dd4(void *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 extern void UiText_SetString(void *, u32, s32);
 extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
-extern void func_020b4c84(void *, void *, s32, s32);
+extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 
 s32 func_ov011_02136d0c(Self *self) {
     u8 *tab;
@@ -164,7 +164,7 @@ body: {
     }
 cond:
     if (i < n) goto body;
-    func_020b37c4(self->rec, self->rec->h9e, n, 0);
+    UiList_ConfigureGrid(self->rec, self->rec->h9e, n, 0);
     p = UiElement_FindById(self->x24, 0x13);
     func_020b0c04(p, self->in->w80);
     func_020b0dd4(p, 0, tab, 0x80);
@@ -172,7 +172,7 @@ cond:
     UiText_SetString(UiElement_FindById(self->x24, 0x14), *(u32 *)(tab + 0x6a0), 0);
     r4 = self->h22;
     UiObj_SetRect(self, self->h1c, func_020e0ea0(0) - r4 - 1, self->h20, r4);
-    func_020b4c84(self->rec, self->x88, 0xffff, 0);
+    UiList_RebuildHitRects(self->rec, self->x88, 0xffff, 0);
     return 0;
 }
 

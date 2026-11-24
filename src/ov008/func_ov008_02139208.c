@@ -83,7 +83,7 @@ extern u32 Msg_GetString();
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex();
 extern s32 ItemAbility_BuildLearningRows();
 extern void JobLabel_CopyTexture();
-extern void func_020b37c4();
+extern void UiList_ConfigureGrid();
 extern void func_020b18dc();
 extern void func_020b17d0();
 extern s32 UiTextPanel_GetStateById();
@@ -95,7 +95,7 @@ extern void UiImage_SetPaletteIndex();
 extern void UiText_SetString();
 extern s32 func_020e0ea0();
 extern void UiObj_SetRect();
-extern void func_020b4c24();
+extern void UiList_InitHitRects();
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -139,7 +139,7 @@ body:
     }
 cond:
     if (i < n) goto body;
-    func_020b37c4(o->f7c, o->f7c->f9e, (s16)n, 0);
+    UiList_ConfigureGrid(o->f7c, o->f7c->f9e, (s16)n, 0);
     n = (s32)(o->f7c ? o->f7c->f7c : 0);
     if (n != 0) func_020b18dc((u8 *)n + 0x24, 0x18);
     n = (s32)(o->f7c ? o->f7c->f7c : 0);
@@ -155,7 +155,7 @@ cond:
     UiText_SetString(d, a->t[0].f0, 0);
     i = o->f22;
     UiObj_SetRect(o, o->f1c, (s16)(func_020e0ea0(0) - i - 1), o->f20, i);
-    func_020b4c24(o->f7c, o->f8c, 0xffff, 0);
+    UiList_InitHitRects(o->f7c, o->f8c, 0xffff, 0);
     if (o->f7c != 0) o->f7c->flags |= 0x400;
     if (o->f7c != 0) o->f7c->flags &= ~0x20;
     o->f1d6 = 6;

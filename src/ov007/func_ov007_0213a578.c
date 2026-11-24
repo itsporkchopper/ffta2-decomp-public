@@ -43,7 +43,7 @@ typedef struct {
 extern u32 data_02131b8c;
 extern P *UiElement_FindById(void *a, u32 b);
 extern u32 UiList_GetVisibleRowCount(Q *q);
-extern void func_020b38ec(Q *q, s32 index);
+extern void UiList_SetVisibleRowCount(Q *q, s32 index);
 extern void func_020b18dc(void *a, u32 b);
 extern void UiList_SetItemDrawCallback(Q *q, void *cb);
 extern u32 func_020e524c(u32 a);
@@ -59,7 +59,7 @@ void func_ov007_0213a578(S *a) {
     if (a->f3f6 == 0) {
         a->f3f6 = UiList_GetVisibleRowCount(a->p3ec);
         *(u16 *)((u8 *)a->p3ec + 0x98) = 0;
-        func_020b38ec(a->p3ec, 0);
+        UiList_SetVisibleRowCount(a->p3ec, 0);
     }
     t = a->p3ec ? a->p3ec->p7c : 0;
     if (t != 0) {

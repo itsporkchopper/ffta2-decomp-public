@@ -45,7 +45,7 @@ extern void func_020b2844(void *a, u32 b, u32 c);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_ov007_0213af90(void *a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
-extern void func_020b472c(void *a, u32 b, u32 c, u32 d, u32 e);
+extern void UiList_HandleInput(void *a, u32 b, u32 c, u32 d, u32 e);
 
 void func_ov007_0213afc8(S *a) {
     u32 r4, r5, r6, r7;
@@ -150,5 +150,5 @@ void func_ov007_0213afc8(S *a) {
     r6 = Pad_GetPressed();
     r5 = Pad_GetRepeat();
     r4 = Pad_GetHeld();
-    func_020b472c((void *)r7, r6, r5, r4, Touch_GetFlags());
+    UiList_HandleInput((void *)r7, r6, r5, r4, Touch_GetFlags());
 }

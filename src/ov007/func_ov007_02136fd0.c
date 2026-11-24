@@ -20,8 +20,8 @@ typedef struct {
 
 extern u8 data_ov007_021428e4[];
 extern void func_020b3990(W *w, u32 v);
-extern void func_020b37c4(W *w, s32 a, s32 b, s32 c);
-extern void func_020b38ec(W *w, s32 v);
+extern void UiList_ConfigureGrid(W *w, s32 a, s32 b, s32 c);
+extern void UiList_SetVisibleRowCount(W *w, s32 v);
 extern void func_020b3be0(W *w, u32 a, u32 b, u32 c);
 
 void func_ov007_02136fd0(O *o, T *t, u32 flag)
@@ -33,13 +33,13 @@ void func_ov007_02136fd0(O *o, T *t, u32 flag)
         k = o->idx;
         func_020b3990(o->w, data_ov007_021428e4[k * 10]);
     }
-    func_020b37c4(o->w, o->w->h9e, (s16)t->n, 0);
+    UiList_ConfigureGrid(o->w, o->w->h9e, (s16)t->n, 0);
     k = o->idx;
     v = data_ov007_021428e4[k * 10];
     if (v > t->n) {
         v = (s16)t->n;
     }
-    func_020b38ec(o->w, v);
+    UiList_SetVisibleRowCount(o->w, v);
     if (t->n <= v) {
         t->a = 0;
     } else if (t->n - t->a < v) {

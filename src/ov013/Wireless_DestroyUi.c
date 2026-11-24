@@ -6,7 +6,7 @@ extern u32 data_0212f280;
 extern void UiObj_RequestDestroy(void);
 extern s32 func_020b204c(u32 a);
 extern void func_020e0f6c(void);
-extern void func_020a3924(u32 a);
+extern void UiResource_FreeLoadedData(u32 a);
 extern void Mem_Free(void *a);
 
 void Wireless_DestroyUi(u32 *a)
@@ -22,8 +22,8 @@ void Wireless_DestroyUi(u32 *a)
         data_ov013_0213d190->b = 0;
     }
     func_020e0f6c();
-    func_020a3924(data_ov013_0213d190->a);
-    func_020a3924(data_0212f280);
+    UiResource_FreeLoadedData(data_ov013_0213d190->a);
+    UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;
     Mem_Free(data_ov013_0213d190);
     data_ov013_0213d190 = 0;

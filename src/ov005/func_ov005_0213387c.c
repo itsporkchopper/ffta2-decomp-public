@@ -14,12 +14,12 @@ extern void func_020b18dc(void *, u32);
 extern P *func_020b1084(void *, u32, u32, void *);
 extern u32 *UiElement_FindById(void *, u32);
 extern void UiList_SetItemDrawCallback(void *, void *);
-extern void func_020b37c4(void *, s32, u32, u32);
+extern void UiList_ConfigureGrid(void *, s32, u32, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiText_SetMessage(void *, u32, u32);
 extern void func_020b3be0(void *, u32, u32, u32);
 extern void func_020b2574(void *, void *);
-extern void func_020b4c24(void *, void *, u32, u32);
+extern void UiList_InitHitRects(void *, void *, u32, u32);
 extern void UiObj_ShowTree(void *);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
@@ -30,7 +30,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
-extern void func_020b472c(void *, u32, u32, u32, u32);
+extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, u32);
 extern s32 func_ov005_02133614(void);
 
@@ -67,13 +67,13 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
         }
         o->f7c = (u8 *)UiElement_FindById(&o->pad[0x24], 0x18)[5];
         UiList_SetItemDrawCallback(o->f7c, func_ov005_02133614);
-        func_020b37c4(o->f7c, *(s16 *)(o->f7c + 0x9e), 6, 0);
+        UiList_ConfigureGrid(o->f7c, *(s16 *)(o->f7c + 0x9e), 6, 0);
         UiObj_SetRect(o, p->s4, p->s6, p->h8, p->ha);
         UiText_SetMessage(UiElement_FindById(&o->pad[0x24], 0x19), 0x3e89, 0);
         func_020b3be0(o->f7c, 0, 4, 1);
         t = data_ov005_02138cd6;
         func_020b2574(o, &t);
-        func_020b4c24(o->f7c, o->sub80, 0xffff, 0);
+        UiList_InitHitRects(o->f7c, o->sub80, 0xffff, 0);
         *(R16 *)ra = o->r0;
         ra[1] += 0x10;
         ra[3] += 0x10;
@@ -102,7 +102,7 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
         u32 a = Pad_GetPressed();
         u32 b = Pad_GetRepeat();
         u32 c = Pad_GetHeld();
-        func_020b472c(s, a, b, c, Touch_GetFlags());
+        UiList_HandleInput(s, a, b, c, Touch_GetFlags());
         goto L_ret;
     }
     L_d:

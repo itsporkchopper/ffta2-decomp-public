@@ -5,7 +5,7 @@
     .extern Mem_AllocSigned
     .extern Mem_FreeThunk
     .extern gShop
-    .extern func_020b37c4
+    .extern UiList_ConfigureGrid
     .extern UiList_GetVisibleRowCount
     .extern func_020b3be0
     .extern func_020cb60c
@@ -359,7 +359,7 @@ func_ov008_0213429c:
     ldrsh r1, [r0, #0x9e]
     ldrb r2, [r2, #0x714]
     mov r3, #0x0
-    bl func_020b37c4
+    bl UiList_ConfigureGrid
     ldr r1, .L_021348b4
     ldr r6, [r1]
     add r3, r6, #0x1700

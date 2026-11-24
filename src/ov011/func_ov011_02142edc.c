@@ -10,7 +10,7 @@ extern void func_02088618(void);
 extern void SystemData_FreeTable(s32);
 extern void MsgGroup_Unload(s32);
 extern void func_020a2c4c(void);
-extern void func_020a3cb8(void);
+extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void GraphicsHeap_Shutdown(void);
 
@@ -33,7 +33,7 @@ void func_ov011_02142edc(void) {
     }
     MsgGroup_Unload(0x34);
     func_020a2c4c();
-    func_020a3cb8();
+    UiResource_ReleaseAllLoadRequests();
     func_020b1950();
     GraphicsHeap_Shutdown();
 }

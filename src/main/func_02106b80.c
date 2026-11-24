@@ -7,8 +7,8 @@ extern u8 data_0211e844[];
 extern u32 data_0212f280;
 extern void ResourceHeap_Shutdown(void);
 extern void ResourceHeap_InitCompactLayout(void);
-extern void func_020a4768(void *);
-extern void func_020a477c(void *);
+extern void UiDsl_InitLoadDescriptor(void *);
+extern void UiDsl_SubmitLoadDescriptor(void *);
 extern void func_02107130(void);
 extern u32 UiLayout_Load(void *, u32);
 extern void ItemIcon_StartBankLoad(s32, s32);
@@ -27,11 +27,11 @@ void func_02106b80(S *a, s32 b)
         ResourceHeap_Shutdown();
         ResourceHeap_InitCompactLayout();
     }
-    func_020a4768(&l);
+    UiDsl_InitLoadDescriptor(&l);
     l.f4 = (u32)data_0211e838;
     l.f8 = 2;
     l.f9 = 3;
-    func_020a477c(&l);
+    UiDsl_SubmitLoadDescriptor(&l);
     func_02107130();
     if (b == 0) {
         data_0212f280 = UiLayout_Load(data_0211e844, 2);

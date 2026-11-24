@@ -87,7 +87,7 @@ extern u8 *UiElement_FindById(void *, u32);
 extern void UiList_SetItemDrawCallback(C *, void *);
 extern void func_020b3be0(C *, u32, u32, u32);
 extern u8 UiList_GetVisibleRowCount(C *);
-extern u8 func_020b397c(C *);
+extern u8 UiList_GetVisibleColumnCount(C *);
 extern void func_ov012_0213467c(O *, u32);
 extern void func_ov012_021346a4(O *, u32);
 extern void func_ov012_021346e8(O *, s32, s32);
@@ -136,7 +136,7 @@ s32 func_ov012_02134924(O *o, M *m)
         o->wac = o->wa4 + o->child->w;
         o->wb0 = o->wa8 + o->child->h;
         o->b87 = UiList_GetVisibleRowCount(o->child);
-        o->b88 = func_020b397c(o->child);
+        o->b88 = UiList_GetVisibleColumnCount(o->child);
         o->h8a = o->child ? o->child->ha0 : 0;
         func_ov012_0213467c(o, a->b1);
         func_ov012_021346a4(o, a->b2);

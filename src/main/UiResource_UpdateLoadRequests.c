@@ -9,7 +9,7 @@ extern void UiResource_FreeRequestBuffer(E *);
 extern void func_020a3250(s32, s32, u32);
 extern void func_020a391c(s32, S *);
 extern void func_020a39c0(s32, u8 *, E *);
-extern s32 func_020a34f8(s32, s32);
+extern s32 UiTexture_PollTransfers(s32, s32);
 void UiResource_UpdateLoadRequests(void) {
     E *e;
     s32 i;
@@ -46,7 +46,7 @@ body:
         break;
     case 2:
         if (e->fa != 1 && e->fa != 3) break;
-        if (func_020a34f8(e->f14, 0) == 0) break;
+        if (UiTexture_PollTransfers(e->f14, 0) == 0) break;
         s = e->f10;
         if (s != 0) {
             s->fa--;

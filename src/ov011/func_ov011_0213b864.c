@@ -68,7 +68,7 @@ extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern s32 func_020b472c(Obj *, u32, u32, u32, u32);
+extern s32 UiList_HandleInput(Obj *, u32, u32, u32, u32);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_020b3630(Obj *, s32);
 extern s32 ItemInfo_GetDetailTransitionState(void);
@@ -119,7 +119,7 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
                 a = 0x800;
             }
         }
-        if (func_020b472c(self->o, a, b, c, d) == 0) {
+        if (UiList_HandleInput(self->o, a, b, c, d) == 0) {
             if (a & 0x800) {
                 Sound_PlayMenuEffect(8);
                 func_020b3630(self->o, 0x8003);

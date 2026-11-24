@@ -16,7 +16,7 @@ typedef struct {
 } Q;
 extern struct { u32 f0; u32 f4_unused; Q *listState; } data_02132410;
 extern s32 ItemMenu_BuildItemList(u16 *out, s32 type);
-extern void func_020b37c4(W *w, s32 a, u32 b, u32 c);
+extern void UiList_ConfigureGrid(W *w, s32 a, u32 b, u32 c);
 extern u32 UiList_GetVisibleRowCount(W *w);
 extern void func_020b3be0(W *w, s32 a, u32 b, u32 c);
 extern void ItemInfo_SetItem(u32 a);
@@ -28,7 +28,7 @@ void ItemMenu_SetItemCategory(O *listPanel, s32 categoryIndex, s32 restoreSelect
     W *listWidget;
     data_02132410.listState->categoryIndex = categoryIndex;
     data_02132410.listState->itemCount = ItemMenu_BuildItemList(data_02132410.listState->itemStorage, categoryIndex);
-    func_020b37c4(listPanel->listWidget, listPanel->listWidget->f9e, data_02132410.listState->itemCount, 0);
+    UiList_ConfigureGrid(listPanel->listWidget, listPanel->listWidget->f9e, data_02132410.listState->itemCount, 0);
     if (restoreSelection != 0) {
         data_02132410.listState->selectedIndex = data_02132410.listState->savedSelection[categoryIndex];
         firstVisibleIndex = data_02132410.listState->savedScroll[categoryIndex];

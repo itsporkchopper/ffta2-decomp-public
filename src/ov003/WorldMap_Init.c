@@ -116,7 +116,7 @@ extern s32 func_020918b4(void);
 extern s32 FileEntry_GetSize(H *);
 extern void FileEntry_Close(H *);
 extern u8 func_020a3828(s32, s32, s32);
-extern s32 func_020a34f8(s32, s32);
+extern s32 UiTexture_PollTransfers(s32, s32);
 extern s32 func_020a4120(void *, void *, void *, s32);
 extern void Mem_Free(void *);
 extern s32 UiObj_Create(s32, s32, void *, s32);
@@ -272,7 +272,7 @@ void WorldMap_Init(Self *self)
     gWorldMap->bfe = func_020a3828(gWorldMap->f178, gWorldMap->fc8, z2);
     gWorldMap->bff = func_020a3828(gWorldMap->f184, gWorldMap->fcc, z3);
     for (;;) {
-        if (func_020a34f8(gWorldMap->f178, 0) != 0 && func_020a34f8(gWorldMap->f184, 0) != 0) break;
+        if (UiTexture_PollTransfers(gWorldMap->f178, 0) != 0 && UiTexture_PollTransfers(gWorldMap->f184, 0) != 0) break;
         self->cb(1);
     }
     if (h7 != 0) {

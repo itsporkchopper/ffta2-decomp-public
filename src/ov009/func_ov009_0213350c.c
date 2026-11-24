@@ -19,7 +19,7 @@ typedef struct {
 extern G *gSaveMenu;
 extern void *func_020b1084(void *p, u32 a, u32 b, void *o);
 extern W *UiElement_FindById(void *p, u32 i);
-extern void func_020b4c24(void *a, void *b, u32 c, u32 d);
+extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
 extern u32 func_0210ced4(void);
 extern void func_ov009_02133478(void *a);
 extern void UiText_SetMessage(void *w, u16 s, u32 z);
@@ -46,7 +46,7 @@ u32 func_ov009_0213350c(A *a, u32 *b)
             func_020b1084(a->o24, v, 0, a);
         }
         a->p7c = UiElement_FindById(a->o24, 0x10)->w14;
-        func_020b4c24(a->p7c, a->o80, 0x38, 0);
+        UiList_InitHitRects(a->p7c, a->o80, 0x38, 0);
         w = UiElement_FindById(a->o24, 0xe);
         switch (func_0210ced4()) {
         case 0:

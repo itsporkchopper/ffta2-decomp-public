@@ -5,7 +5,7 @@ extern struct { u32 pad[3]; void *f; } data_0212f27c;
 extern char gFaceTextureLoadNameFmt[], gFacePakPath[];
 extern void OS_SPrintf(void *buf, void *fmt, void *n);
 extern O *func_020a3d14(void *a, void *b, void *c, u32 d);
-extern T *func_020a2c7c(u8 *s);
+extern T *UiTexture_ReserveCacheEntry(u8 *s);
 T *func_020a48ec(void *p, s32 flag)
 {
     u8 buf[0x10];
@@ -15,7 +15,7 @@ T *func_020a48ec(void *p, s32 flag)
     OS_SPrintf(buf, gFaceTextureLoadNameFmt, p);
     o = func_020a3d14(data_0212f27c.f, gFacePakPath, p, 5);
     if (o == 0) return 0;
-    t = func_020a2c7c(buf);
+    t = UiTexture_ReserveCacheEntry(buf);
     o->fa = 1;
     o->f14 = t;
     o->fc = 3;

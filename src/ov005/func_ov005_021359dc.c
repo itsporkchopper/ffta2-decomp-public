@@ -21,7 +21,7 @@ extern void func_02099e94(void);
 extern void UiTexture_Release(void);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern void func_020ebd50(s32);
-extern void func_020a3924(void *);
+extern void UiResource_FreeLoadedData(void *);
 extern void Mem_Free(void *);
 
 void func_ov005_021359dc(C *c, s32 a, s32 b)
@@ -79,8 +79,8 @@ void func_ov005_021359dc(C *c, s32 a, s32 b)
     } else if (b == 1) {
         func_020ebd50(1);
     }
-    func_020a3924(*(void **)(gAuctionSub + 0x38));
-    func_020a3924(data_0212f280);
+    UiResource_FreeLoadedData(*(void **)(gAuctionSub + 0x38));
+    UiResource_FreeLoadedData(data_0212f280);
     {
         void *p = gAuctionSub;
         data_0212f280 = 0;

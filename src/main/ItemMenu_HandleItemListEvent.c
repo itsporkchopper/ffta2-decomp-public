@@ -57,7 +57,7 @@ extern T *func_020b1084(void *a, u32 b, s32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern E *UiElement_FindById(void *a, s32 id);
 extern void UiList_SetItemDrawCallback(void *w, void *fn);
-extern void func_020b4c24(void *w, void *a, s32 b, s32 c);
+extern void UiList_InitHitRects(void *w, void *a, s32 b, s32 c);
 extern u32 UiList_GetVisibleRowCount(void *w);
 extern void *Mem_AllocByCategory(u32 n, s32 z);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -72,7 +72,7 @@ extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
-extern void func_020b472c(void *w, s32 a, s32 b, s32 c, s32 d);
+extern void UiList_HandleInput(void *w, s32 a, s32 b, s32 c, s32 d);
 extern void ItemInfo_SetItem(u32 a);
 extern void Mem_FreeAny(void *p);
 extern void UiTexture_Release(void *p);
@@ -100,7 +100,7 @@ s32 ItemMenu_HandleItemListEvent(O *o, s32 *m)
             ((W0 *)w)->fc4 |= 0x40;
         }
         UiList_SetItemDrawCallback(o->f88, ItemMenu_DrawItemRow);
-        func_020b4c24(o->f88, ((u8 *)o + 0x90), 0xffff, 0);
+        UiList_InitHitRects(o->f88, ((u8 *)o + 0x90), 0xffff, 0);
         {
             void *b = o->f88 ? ((W0 *)o->f88)->f7c : 0;
             o->f1dc = UiElement_FindById((u8 *)b + 0x24, 0);
@@ -151,7 +151,7 @@ s32 ItemMenu_HandleItemListEvent(O *o, s32 *m)
         a = Pad_GetPressed();
         b = Pad_GetRepeat();
         c = Pad_GetHeld();
-        func_020b472c(w, a, b, c, Touch_GetFlags());
+        UiList_HandleInput(w, a, b, c, Touch_GetFlags());
         break;
     }
     case 8: {

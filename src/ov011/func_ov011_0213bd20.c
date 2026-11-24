@@ -71,7 +71,7 @@ extern s32 func_020ef63c(s32, s32, s32, s32, void *, s32, s32);
 extern s32 Unit_CalculateDerivedProperty(Obj *, s32, s32);
 extern s32 func_020b5110(Obj *);
 extern void func_ov011_0213bc34(Self *, s32);
-extern void func_020b37c4(Cur *, s16, s32, s32);
+extern void UiList_ConfigureGrid(Cur *, s16, s32, s32);
 extern void func_020b3be0(Cur *, s32, s32, s32);
 
 #pragma opt_lifetimes off
@@ -229,7 +229,7 @@ s32 func_ov011_0213bd20(Self *self) {
         }
     }
     func_ov011_0213bc34(self, cnt);
-    func_020b37c4(self->o, self->o->h9e, cnt, 0);
+    UiList_ConfigureGrid(self->o, self->o->h9e, cnt, 0);
     self->w214 = 0;
     c = (u8)Unit_GetProperty(obj, 6);
     it = self->p218;

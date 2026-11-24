@@ -117,7 +117,7 @@ extern s32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(u32);
 extern s32 func_ov011_0213ac3c(void *, u32);
-extern s32 func_020b472c(void *, s32, s32, s32, u32);
+extern s32 UiList_HandleInput(void *, s32, s32, s32, u32);
 extern void func_020b3630(void *, u32);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
@@ -235,7 +235,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                 }
             }
         }
-        if (func_020b472c(o->sub, a, b, c, d) != 0) {
+        if (UiList_HandleInput(o->sub, a, b, c, d) != 0) {
             break;
         }
         if ((st->n > 1 && (b & 0x30)) || (a & 0x30)) {

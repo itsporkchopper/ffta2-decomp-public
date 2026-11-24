@@ -9,13 +9,13 @@ typedef struct {
 } Self;
 
 extern void UiTexture_Release(void *);
-extern void func_020a3924(void *);
+extern void UiResource_FreeLoadedData(void *);
 
 void func_ov011_0213f154(Self *self) {
     UiTexture_Release(self->w80);
     UiTexture_Release(self->w84);
-    func_020a3924(self->w78);
+    UiResource_FreeLoadedData(self->w78);
     self->w78 = 0;
-    func_020a3924(self->w7c);
+    UiResource_FreeLoadedData(self->w7c);
     self->w7c = 0;
 }

@@ -3,8 +3,8 @@
 typedef struct { u8 pad[0xc]; u16 fc; } T;
 typedef struct { u8 pad[0xa]; u8 fa; } Q;
 typedef struct { u8 pad[0x10]; Q *f10; } E;
-extern s32 func_020a3b14(u8 *);
-extern s32 func_020a3b34(u8 *, s32);
+extern s32 UiResource_GetTextureNameCount(u8 *);
+extern s32 UiResource_GetTextureNameEntry(u8 *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern T *UiTexture_FindByName(s32);
 extern s32 func_020a3754(s32);
@@ -21,7 +21,7 @@ void func_020a39c0(u8 *o, u8 *list, E *e) {
     s32 n;
     s32 i;
     T *t;
-    n = func_020a3b14(o);
+    n = UiResource_GetTextureNameCount(o);
     q = e->f10;
     if (n == 0) {
         return;
@@ -30,7 +30,7 @@ void func_020a39c0(u8 *o, u8 *list, E *e) {
     i = 0;
     goto c1;
 b1:
-    buf[i] = func_020a3b34(o, i) + 1;
+    buf[i] = UiResource_GetTextureNameEntry(o, i) + 1;
     i++;
 c1:
     if (i < n) goto b1;

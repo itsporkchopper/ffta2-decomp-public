@@ -42,7 +42,7 @@ extern void *Msg_GetString(s32, s32, s32);
 extern s32 func_020bc1e8(void *);
 extern s32 func_0208ac10(void);
 extern s32 BattleSlot_GetProperty(void *, s32);
-extern void func_020b37c4(void *, s32, s16, s32);
+extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern void func_ov011_02134c58(Self *, s32, s32, s32);
 
@@ -89,7 +89,7 @@ u32 func_ov011_02135ba8(Self *self) {
     *(void **)((u8 *)e + 0x94 + 0x88) = Msg_GetString((u16)(e[1].h8c + 0xbb8), 0, 0);
     e[1].h8e = 0x64;
     n = ((u32)(e + 2) - (u32)self->e218) / 0x94;
-    func_020b37c4(self->o, self->o->h9e, (u16)n, 0);
+    UiList_ConfigureGrid(self->o, self->o->h9e, (u16)n, 0);
     if (self->o == 0) {
         t = 0;
     } else {

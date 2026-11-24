@@ -52,7 +52,7 @@ extern void func_020b18dc(void *, s32);
 extern u16 *func_020b1084(void *, u32, u16, void *);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern u8 *UiElement_FindById(void *, u16);
-extern void func_020b4c24(void *, void *, s32, s32);
+extern void UiList_InitHitRects(void *, void *, s32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, u32);
 extern void func_020b2574(void *, u32);
@@ -92,7 +92,7 @@ void func_ov011_02134744(Self *self, u32 *msg) {
                 o->hae = 4;
             }
         }
-        func_020b4c24(self->o7c, self->x88, 0xffff, 0);
+        UiList_InitHitRects(self->o7c, self->x88, 0xffff, 0);
         if (cfg->ba != 0 && self->o7c != 0) {
             self->o7c->fl |= 0x400;
         }

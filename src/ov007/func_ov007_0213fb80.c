@@ -10,7 +10,7 @@ extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern BOOL Touch_GetPos(u8 *a, u8 *b);
 extern BOOL func_020ca90c(u32 a, u32 b, u32 c);
 extern s32 _s32_div_f(s32 a, s32 b);
-extern void func_020b472c(u8 *a, u32 b, u32 c, u32 d, u32 e);
+extern void UiList_HandleInput(u8 *a, u32 b, u32 c, u32 d, u32 e);
 
 void func_ov007_0213fb80(u8 *p)
 {
@@ -107,5 +107,5 @@ void func_ov007_0213fb80(u8 *p)
             }
         }
     }
-    func_020b472c(*(u8 **)(q + 0x88), k4, k5, v, t);
+    UiList_HandleInput(*(u8 **)(q + 0x88), k4, k5, v, t);
 }

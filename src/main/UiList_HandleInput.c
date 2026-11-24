@@ -1,0 +1,71 @@
+#include "types.h"
+
+typedef struct UiListInputView {
+    u8 pad0[0x7c];
+    u8 *child;
+    u8 pad1[0x1e];
+    s16 columnCount;
+    s16 itemCount;
+    s16 fa2;
+    s16 fa4;
+    s16 fa6;
+    s16 fa8;
+    u8 pad2[0x0a];
+    u16 fb4;
+    u16 fb6;
+    u8 pad3[0x0c];
+    s32 b0 : 4;
+    s32 b4 : 1;
+    s32 b5 : 1;
+    s32 rest : 26;
+} UiListInputView;
+
+extern s32 UiList_UpdateNavigation(UiListInputView *w, u16 *k, s32 a, s32 b, u16 x);
+extern s32 UiList_UpdateScrollOffset(UiListInputView *w, s32 a, s32 b);
+extern void func_020b1834(void *p);
+extern s32 func_020b3630(UiListInputView *w, s32 a);
+extern void func_020b35bc(UiListInputView *w, s32 a);
+
+s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 a, s32 b, u16 x)
+{
+    s32 cur;
+    s32 lim;
+    u8 *child;
+
+    if (list == 0) {
+        return 1;
+    }
+    if (!list->b4 || !list->b5) {
+        return 1;
+    }
+    if (UiList_UpdateNavigation(list, &keyMask, a, b, x) != 0) {
+        s32 offsetChanged = UiList_UpdateScrollOffset(list, 0, 0);
+        if (offsetChanged != 0 && list != 0 && (child = list->child) != 0) {
+            func_020b1834(child + 0x24);
+        }
+        func_020b3630(list, 0x8000);
+        func_020b35bc(list, 3);
+        return 1;
+    }
+    if (keyMask & list->fb4) {
+        if (list == 0) {
+            cur = 0;
+        } else {
+            cur = list->columnCount * (list->fa6 + list->fa4) + (list->fa8 + list->fa2);
+        }
+        lim = list != 0 ? list->itemCount : 0;
+        if (cur < lim) {
+            if (func_020b3630(list, 0x8001) == 0) {
+                func_020b35bc(list, 0);
+            } else {
+                func_020b35bc(list, 2);
+            }
+            return 1;
+        }
+    } else if (keyMask & list->fb6) {
+        func_020b3630(list, 0x8002);
+        func_020b35bc(list, 1);
+        return 1;
+    }
+    return 0;
+}

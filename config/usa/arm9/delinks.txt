@@ -13452,7 +13452,7 @@ src/main/func_020a2c4c.c:
     complete
     .text       start:0x020a2c4c end:0x020a2c7c
 
-src/main/func_020a2c7c.c:
+src/main/UiTexture_ReserveCacheEntry.c:
     complete
     .text       start:0x020a2c7c end:0x020a2d04
 
@@ -13480,7 +13480,7 @@ src/main/func_020a2f38.c:
     complete
     .text       start:0x020a2f38 end:0x020a2f90
 
-src/main/func_020a4818.c:
+src/main/UiDsl_RequestLoad.c:
     complete
     .text       start:0x020a4818 end:0x020a4850
 
@@ -13582,7 +13582,7 @@ src/main/func_020a31e8.c:
     complete
     .text       start:0x020a31e8 end:0x020a3250
 
-src/main/func_020a34f8.c:
+src/main/UiTexture_PollTransfers.c:
     complete
     .text       start:0x020a34f8 end:0x020a35a0
 
@@ -13674,7 +13674,7 @@ src/main/func_020a391c.c:
     complete
     .text       start:0x020a391c end:0x020a3924
 
-src/main/func_020a3924.c:
+src/main/UiResource_FreeLoadedData.c:
     complete
     .text       start:0x020a3924 end:0x020a39c0
 
@@ -13698,7 +13698,7 @@ src/main/func_020a4c54.c:
     complete
     .text       start:0x020a4c54 end:0x020a4c64
 
-src/main/func_020a3b14.c:
+src/main/UiResource_GetTextureNameCount.c:
     complete
     .text       start:0x020a3b14 end:0x020a3b34
 
@@ -13734,11 +13734,11 @@ src/main/UiResource_ClearLoadRequests.c:
     complete
     .text       start:0x020a3c9c end:0x020a3cb8
 
-src/main/func_020a3cb8.c:
+src/main/UiResource_ReleaseAllLoadRequests.c:
     complete
     .text       start:0x020a3cb8 end:0x020a3ce8
 
-src/main/func_020a3ce8.c:
+src/main/UiResource_BeginFileLoadRequest.c:
     complete
     .text       start:0x020a3ce8 end:0x020a3d14
 
@@ -13754,7 +13754,7 @@ src/main/func_020a4e18.c:
     complete
     .text       start:0x020a4e18 end:0x020a4e88
 
-src/main/func_020a3b34.c:
+src/main/UiResource_GetTextureNameEntry.c:
     complete
     .text       start:0x020a3b34 end:0x020a3b8c
 
@@ -13814,7 +13814,7 @@ src/main/func_020ac120.c:
     complete
     .text       start:0x020ac120 end:0x020ac130
 
-src/main/func_020a3f2c.c:
+src/main/UiTexture_IsLoadRequestInactive.c:
     complete
     .text       start:0x020a3f2c end:0x020a3f8c
 
@@ -13870,11 +13870,11 @@ src/main/func_020a40c0.c:
     complete
     .text       start:0x020a40c0 end:0x020a4120
 
-src/main/func_020a4768.c:
+src/main/UiDsl_InitLoadDescriptor.c:
     complete
     .text       start:0x020a4768 end:0x020a477c
 
-src/main/func_020a477c.c:
+src/main/UiDsl_SubmitLoadDescriptor.c:
     complete
     .text       start:0x020a477c end:0x020a4818
 
@@ -14382,7 +14382,7 @@ src/main/UiObj_CallHandler.c:
     complete
     .text       start:0x020b2800 end:0x020b281c
 
-src/main/func_020b281c.c:
+src/main/UiObj_SendReadyMessage.c:
     complete
     .text       start:0x020b281c end:0x020b2844
 
@@ -14530,27 +14530,27 @@ src/main/UiObj_SetHitTestEnabled.c:
     complete
     .text       start:0x020b48f4 end:0x020b491c
 
-src/main/func_020b4cec.c:
+src/main/UiResourceBatch_InitPool.c:
     complete
     .text       start:0x020b4cec end:0x020b4d08
 
-src/main/func_020b4d08.c:
+src/main/UiResourceBatch_NotifyComplete.c:
     complete
     .text       start:0x020b4d08 end:0x020b4d38
 
-src/main/func_020b4d38.c:
+src/main/UiResourceBatch_Reserve.c:
     complete
     .text       start:0x020b4d38 end:0x020b4d90
 
-src/main/func_020b4d90.c:
+src/main/UiResourceBatch_EndSubmission.c:
     complete
     .text       start:0x020b4d90 end:0x020b4db4
 
-src/main/func_020b4db4.c:
+src/main/UiResourceBatch_RequestTexture.c:
     complete
     .text       start:0x020b4db4 end:0x020b4de8
 
-src/main/func_020b4de8.c:
+src/main/UiResourceBatch_RequestDsl.c:
     complete
     .text       start:0x020b4de8 end:0x020b4e18
 
@@ -14646,7 +14646,7 @@ src/main/UiList_SetItemDrawCallback.c:
     complete
     .text       start:0x020b3790 end:0x020b379c
 
-src/main/func_020b379c.c:
+src/main/UiList_GetRowsForHeight.c:
     complete
     .text       start:0x020b379c end:0x020b37c4
 
@@ -14654,7 +14654,7 @@ src/main/UiList_GetVisibleRowCount.c:
     complete
     .text       start:0x020b3968 end:0x020b397c
 
-src/main/func_020b397c.c:
+src/main/UiList_GetVisibleColumnCount.c:
     complete
     .text       start:0x020b397c end:0x020b3990
 
@@ -14666,7 +14666,7 @@ src/main/func_020ac718.c:
     complete
     .text       start:0x020ac718 end:0x020acea4
 
-src/main/func_020b472c.c:
+src/main/UiList_HandleInput.c:
     complete
     .text       start:0x020b472c end:0x020b48d4
 
@@ -14734,11 +14734,11 @@ src/main/UnitType_FindForAbility.c:
     complete
     .text       start:0x020b81f0 end:0x020b82a0
 
-src/main/func_020b37c4.c:
+src/main/UiList_ConfigureGrid.c:
     complete
     .text       start:0x020b37c4 end:0x020b38ec
 
-src/main/func_020b38ec.c:
+src/main/UiList_SetVisibleRowCount.c:
     complete
     .text       start:0x020b38ec end:0x020b3968
 
@@ -14758,7 +14758,7 @@ src/main/Unit_TestAbilityRowInclusion.c:
     complete
     .text       start:0x020b671c end:0x020b68b0
 
-src/main/func_020b39dc.c:
+src/main/UiList_UpdateScrollOffset.c:
     complete
     .text       start:0x020b39dc end:0x020b3a44
 
@@ -14870,11 +14870,11 @@ src/main/BattleSlot_UpdateDerivedProperties.c:
     complete
     .text       start:0x020b9e78 end:0x020ba044
 
-src/main/func_020b4c24.c:
+src/main/UiList_InitHitRects.c:
     complete
     .text       start:0x020b4c24 end:0x020b4c84
 
-src/main/func_020b4c84.c:
+src/main/UiList_RebuildHitRects.c:
     complete
     .text       start:0x020b4c84 end:0x020b4cec
 
@@ -16066,7 +16066,7 @@ src/main/func_020cb930.c:
     complete
     .text       start:0x020cb930 end:0x020cb968
 
-src/main/func_020ca97c.c:
+src/main/HitRects_IsRegistered.c:
     complete
     .text       start:0x020ca97c end:0x020ca9bc
 
@@ -17090,7 +17090,7 @@ src/main/func_020dfb08.c:
     complete
     .text       start:0x020dfb08 end:0x020dfb24
 
-src/main/func_020e19a0.c:
+src/main/UiResource_CopyTextureNamePointers.c:
     complete
     .text       start:0x020e19a0 end:0x020e1a00
 
@@ -17906,7 +17906,7 @@ src/main/func_020e60e4.c:
     complete
     .text       start:0x020e60e4 end:0x020e6130
 
-src/main/func_020e3eec.c:
+src/main/ResourceLoad_Cleanup.c:
     complete
     .text       start:0x020e3eec end:0x020e40bc
 
@@ -18110,7 +18110,7 @@ src/main/func_020e7ba0.c:
     complete
     .text       start:0x020e7ba0 end:0x020e7c30
 
-src/main/func_020e502c.c:
+src/main/ResourceLoad_StartReferencedTextures.c:
     complete
     .text       start:0x020e502c end:0x020e50b8
 
@@ -18278,7 +18278,7 @@ src/main/func_020e8ce8.c:
     complete
     .text       start:0x020e8ce8 end:0x020e8d14
 
-src/main/func_020e4b98.c:
+src/main/ResourceLoad_StartWithPayload.c:
     complete
     .text       start:0x020e4b98 end:0x020e4dd8
 
@@ -21914,7 +21914,7 @@ src/main/func_020a5278.c:
     complete
     .text       start:0x020a5278 end:0x020a5354
 
-src/main/func_020a3f8c.c:
+src/main/UiResource_LoadFileByMode.c:
     complete
     .text       start:0x020a3f8c end:0x020a4004
 
@@ -22014,7 +22014,7 @@ src/main/func_020c9488.c:
     complete
     .text       start:0x020c9488 end:0x020c95d4
 
-src/main/func_020b49e8.c:
+src/main/UiList_AddScrollbarHitRects.c:
     complete
     .text       start:0x020b49e8 end:0x020b4ad4
 
@@ -22182,7 +22182,7 @@ src/main/func_020fc1b4.c:
     complete
     .text       start:0x020fc1b4 end:0x020fc23c
 
-src/main/func_020b4ad4.c:
+src/main/UiList_AddGridHitRects.c:
     complete
     .text       start:0x020b4ad4 end:0x020b4c24
 
@@ -22194,7 +22194,7 @@ src/main/Unit_CalculateGrowthProperty.c:
     complete
     .text       start:0x020b8ee0 end:0x020b9054
 
-src/main/func_020b3490.c:
+src/main/UiList_RenderHandler.c:
     complete
     .text       start:0x020b3490 end:0x020b35bc
 
@@ -23126,7 +23126,7 @@ src/main/func_0209e7d8.c:
     complete
     .text       start:0x0209e7d8 end:0x0209e830
 
-src/main/func_020e3a78.c:
+src/main/ResourceLoad_Poll.c:
     complete
     .text       start:0x020e3a78 end:0x020e3eec
 
@@ -23658,7 +23658,7 @@ src/main/func_0207af50.c:
 src/main/func_020c670c.c:
     complete
     .text       start:0x020c670c end:0x020c7128
-src/main/func_020e40bc.c:
+src/main/ResourceLoad_HandleMessage.c:
     complete
     .text       start:0x020e40bc end:0x020e4b98
 
@@ -24077,7 +24077,7 @@ src/main/func_0205b37c.c:
     complete
     .text       start:0x0205b37c end:0x0205b654
 
-src/main/func_020b3208.c:
+src/main/UiList_DrawItems.c:
     complete
     .text       start:0x020b3208 end:0x020b3490
 
@@ -24295,7 +24295,7 @@ src/main/func_0207413c.c:
     complete
     .text       start:0x0207413c end:0x020743ac
 
-src/main/func_020b3cf8.c:
+src/main/UiList_UpdateNavigation.c:
     complete
     .text       start:0x020b3cf8 end:0x020b472c
 
@@ -24349,7 +24349,7 @@ src/main/func_02072ffc.c:
     complete
     .text       start:0x02072ffc end:0x020733c8
 
-src/main/func_020b3684.c:
+src/main/UiList_Create.c:
     complete
     .text       start:0x020b3684 end:0x020b3790
 

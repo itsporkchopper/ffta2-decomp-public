@@ -29,7 +29,7 @@ extern void UiList_SetItemDrawCallback(void *p, void *f);
 extern void func_ov007_021371d0(O *o, void *a, u32 b);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern void func_ov007_02137724(O *o);
-extern void func_020b4c24(void *a, void *b, u32 c, u32 d);
+extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
 extern void func_020b2574(O *o, void *p);
 extern void UiObj_ShowTree(O *o);
 extern void HitRects_Register(void *p);
@@ -38,7 +38,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
-extern void func_020b472c(void *a, u32 b, u32 c, u32 d, u32 e);
+extern void UiList_HandleInput(void *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 UiObj_CallHandler(void *p);
 extern void HitRects_Unregister(void *p);
 extern void UiObj_Destroy(O *o);
@@ -96,7 +96,7 @@ u32 func_ov007_021378ac(O *o, u32 *m)
         *(u32 *)((u8 *)o + 0x80) = 0;
         UiObj_SetRect(o, r->a4, r->a6, r->a8, r->aa);
         func_ov007_02137724(o);
-        func_020b4c24(o->f1d8, o->f94, 0xffff, 0);
+        UiList_InitHitRects(o->f1d8, o->f94, 0xffff, 0);
         {
             u32 i;
             H *d = tmp;
@@ -127,7 +127,7 @@ u32 func_ov007_021378ac(O *o, u32 *m)
             u32 a = Pad_GetPressed();
             u32 b = Pad_GetRepeat();
             u32 c = Pad_GetHeld();
-            func_020b472c(t, a, b, c, Touch_GetFlags());
+            UiList_HandleInput(t, a, b, c, Touch_GetFlags());
         }
         break;
     case 13:

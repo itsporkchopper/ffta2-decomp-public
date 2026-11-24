@@ -12,7 +12,7 @@ extern const char data_0211ce9c[], data_0211cea8[], data_0211ceb4[], data_0211ce
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern s32 UiTexture_FindByName(const char *s);
 extern void UiTexture_GetOrLoad(u32 a, const char *b, u32 c, u32 d);
-extern s32 func_020a3f2c();
+extern s32 UiTexture_IsLoadRequestInactive();
 extern void UiTexture_Release();
 extern void func_020916d0();
 extern u32 EventScript_GetMessageData(void);
@@ -40,7 +40,7 @@ void func_0209a114(S *s)
         break;
     case 3:
         UiTexture_FindByName(data_0211ceb4);
-        if (func_020a3f2c() != 0) o->fd = 1;
+        if (UiTexture_IsLoadRequestInactive() != 0) o->fd = 1;
         break;
     case 1: {
         W w;

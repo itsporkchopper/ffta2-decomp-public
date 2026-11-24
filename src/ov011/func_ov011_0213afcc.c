@@ -60,7 +60,7 @@ extern s32 Unit_SummarizeAbilityGroupLearning(void *, u8, u16 *);
 extern Ent *func_020cb02c(s32);
 extern void AbilityGroup_CopyUnitMask(void *, void *);
 extern s32 BitArray_Test(void *, s32);
-extern void func_020b37c4(Obj *, s16, s32, s32);
+extern void UiList_ConfigureGrid(Obj *, s16, s32, s32);
 extern void func_020b3be0(Obj *, s32, s32, s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 ItemInfo_GetDetailView(void);
@@ -70,7 +70,7 @@ extern u8 *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, void *, s32);
 extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
-extern void func_020b4c84(Obj *, void *, s32, s32);
+extern void UiList_RebuildHitRects(Obj *, void *, s32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
@@ -201,7 +201,7 @@ cond:
     if (i < 0x60) goto body;
 done:
     func_ov011_0213af98(self->p218 + start, cnt - start);
-    func_020b37c4(self->o, self->o->h9e, cnt, 0);
+    UiList_ConfigureGrid(self->o, self->o->h9e, cnt, 0);
     self->w214 = 0;
     it = self->p218;
     if ((u8)Unit_GetProperty(obj, 0xb) != 0) {
@@ -251,7 +251,7 @@ done2:
         s16 y = func_020e0ea0(0) - h22 - 1;
         UiObj_SetRect(self, self->h1c, y, self->h20, h22);
     }
-    func_020b4c84(self->o, self->x88, 0xffff, 0);
+    UiList_RebuildHitRects(self->o, self->x88, 0xffff, 0);
     self->w21c |= 0x200000;
     return 0;
 }

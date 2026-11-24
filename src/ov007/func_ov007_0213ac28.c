@@ -35,7 +35,7 @@ typedef struct {
 } S;
 extern P *UiElement_FindById(void *a, u32 b);
 extern u32 UiList_GetVisibleRowCount(Q *q);
-extern void func_020b38ec(Q *q);
+extern void UiList_SetVisibleRowCount(Q *q);
 extern void func_020b18dc(void *a, u32 b);
 extern void UiList_SetItemDrawCallback(Q *q, void *cb);
 extern void Map_GetViewPosition(void *a, void *b);
@@ -60,7 +60,7 @@ void func_ov007_0213ac28(S *a) {
     if (a->f3f7 == 0) {
         a->f3f7 = UiList_GetVisibleRowCount(a->p3f0);
         *(u16 *)((u8 *)a->p3f0 + 0x98) = 0;
-        func_020b38ec(a->p3f0);
+        UiList_SetVisibleRowCount(a->p3f0);
     }
     t = a->p3f0 ? a->p3f0->p7c : 0;
     if (t != 0) {

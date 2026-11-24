@@ -13,9 +13,9 @@ typedef struct O {
     u8 f85;
 } O;
 
-extern void func_020e3eec(O *o);
+extern void ResourceLoad_Cleanup(O *o);
 extern void UiObj_Destroy(O *o);
-extern O *func_020e4b98(P *p, u32 n, u32 b, u32 c);
+extern O *ResourceLoad_StartWithPayload(P *p, u32 n, u32 b, u32 c);
 
 O *func_020e50ec(O *o)
 {
@@ -49,10 +49,10 @@ body:
     i++;
 cond:
     if (i < o->f85) goto body;
-    func_020e3eec(o);
+    ResourceLoad_Cleanup(o);
     UiObj_Destroy(o);
     if (cnt == 0) return 0;
-    r = func_020e4b98(buf, cnt, key, 0);
+    r = ResourceLoad_StartWithPayload(buf, cnt, key, 0);
     if (r == 0) return 0;
     r->f80_1 = 1;
     return r;

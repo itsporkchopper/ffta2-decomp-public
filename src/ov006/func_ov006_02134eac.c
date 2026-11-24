@@ -84,7 +84,7 @@ extern s32 SystemData_PollLoads(void);
 extern void FileEntry_Close(H *);
 extern s32 func_020cb688(s32);
 extern s32 func_020a3828(s32, s32, s32);
-extern s32 func_020a34f8(s32, s32);
+extern s32 UiTexture_PollTransfers(s32, s32);
 extern void Mem_Free(s32);
 extern s32 SaveData_GetByteVariable(s32);
 extern u8 *func_020e89a0(void);
@@ -225,7 +225,7 @@ w4:
     data_ov006_02136200->f52 = func_020a3828(r5, data_ov006_02136200->f40, data_ov006_02136200->f44);
     data_ov006_02136200->f53 = func_020a3828(r5, data_ov006_02136200->f48, data_ov006_02136200->f4c);
 w5:
-    if (func_020a34f8(r5, 0) == 0) { a->f(1); goto w5; }
+    if (UiTexture_PollTransfers(r5, 0) == 0) { a->f(1); goto w5; }
     Mem_Free(data_ov006_02136200->f30);
     Mem_Free(data_ov006_02136200->f38);
     Mem_Free(data_ov006_02136200->f40);

@@ -8,7 +8,7 @@ extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiObj_CallHandler(u32, M *);
-extern void func_020b472c(u32, u32, u32, u32, u32);
+extern void UiList_HandleInput(u32, u32, u32, u32, u32);
 
 void func_ov012_02134760(O *o) {
     u32 a = Pad_GetPressed();
@@ -52,5 +52,5 @@ void func_ov012_02134760(O *o) {
     r1 = Pad_GetPressed();
     r2 = Pad_GetRepeat();
     r3 = Pad_GetHeld();
-    func_020b472c(p, r1, r2, r3, Touch_GetFlags());
+    UiList_HandleInput(p, r1, r2, r3, Touch_GetFlags());
 }

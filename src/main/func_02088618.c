@@ -5,7 +5,7 @@ extern void MsgGroup_Unload(s32 a);
 extern s32 Scene_GetSubmode(void);
 extern void func_0204bce8(s32 a);
 extern void func_020a2c4c(void);
-extern void func_020a3cb8(void);
+extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 
 void func_02088618(void)
@@ -22,6 +22,6 @@ void func_02088618(void)
         func_0204bce8(0);
     }
     func_020a2c4c();
-    func_020a3cb8();
+    UiResource_ReleaseAllLoadRequests();
     func_020b1950();
 }

@@ -20,7 +20,7 @@ extern const char data_0211dba4[];
 extern s32 func_0208f8b8(void);
 extern void OS_SPrintf(u8 *, const char *, u32);
 extern void *func_020a40c0(void *, u8 *, s32);
-extern s32 func_020a3f2c(void *);
+extern s32 UiTexture_IsLoadRequestInactive(void *);
 extern void Mem_Free(void *);
 extern u32 func_020d47a8(S *, u32, void *);
 
@@ -41,7 +41,7 @@ u32 func_020d4a44(S *s)
         }
     }
     if (s->fl.f1) {
-        if (func_020a3f2c(s->p70) == 0) {
+        if (UiTexture_IsLoadRequestInactive(s->p70) == 0) {
             return 0;
         }
         if (s->p6c != 0) {
