@@ -1473,3 +1473,123 @@ func	func_0209f528	EventScript_OpPlaySelectedSoundEffect	fix	Selects the primary
 func	func_0209f560	EventScript_OpStopSelectedSoundEffect	fix	Selects the primary or cloned event sound-effect player, stops it and waits one update when it existed.
 func	func_0209f59c	EventScript_OpFadeSelectedSoundEffectVolume	fix	Selects the primary or cloned event sound-effect player, applies the encoded duration and percentage fade and waits that duration.
 func	func_0209f88c	EventScript_OpDuckStreamVolume	fix	Fades an active stream between half and full volume over sixty updates, waiting thirty updates only on the half-volume path.
+data	data_021190e8	gSndVolumeTable	fix	Descriptive global: 724-byte primary VolumeTable equals ROM, bounded exactly by next symbol and consumed by clamped decibel-to-volume converter.
+data	data_02121160	gCardRomState	fix	Descriptive global: Complete544-byte CARDRomStat holds accessor/control/cache page and512-byte cache; next symbol bounds it exactly.
+data	data_021213c0	gCtrdgHeaderBuffer	fix	Descriptive global: Complete192-byte CTRDGHeader buffer matches DMA/header-copy ownership; data_021213c4 is its Nintendo-logo interior alias.
+data	data_02121480	gCtrdgTaskThreadWork	fix	Descriptive global: Complete232-byte CTRDGiTaskWork contains192-byte thread, task-list pointer and36-byte end-task record, ending at next symbol.
+func	func_0200c654	FSi_WriteDummyCallback	keep	Four-argument write callback ignores inputs and returns failure; actual ROM/empty archive registration selects this writer.
+func	func_0200c65c	FSi_RomArchiveProc	keep	File/command procedure locks CARD on activate9, unlocks on idle10 and rejects write1, matching primary command enum.
+func	func_0200c6c8	FSi_ReadDummyCallback	keep	Four-argument dummy read callback ignores inputs and fails; used specifically for empty archive reads.
+func	func_0200c6d0	FSi_EmptyArchiveProc	keep	Two-argument empty-archive procedure ignores inputs and returns unsupported for every command.
+func	func_0200c820	FSi_GetOverlayBinarySize	keep	One overlay-info pointer chooses compressed24-bit length when COMP flag set, otherwise RAM image size.
+func	func_0200c83c	FS_ClearOverlayImage	keep	One overlay-info pointer invalidates total image/BSS cache range and clears only the BSS tail.
+func	func_0200c878	FS_GetOverlayFileID	keep	Returns the two-word file ID composed of ROM archive and overlay header file_id; SDK structure-return ABI retained.
+func	func_0200c8a0	FSi_LoadOverlayInfoCore	keep	Eight arguments select processor overlay table, read32-byte overlay header and resolve its backing file offset/length.
+func	func_0200cb24	FSi_CompareDigest	keep	Three arguments compute20-byte HMAC digest with configured64-byte key and compare digest words exactly as SDK.
+func	func_0200ccac	FS_EndOverlay	keep	Repeatedly detaches matching static destructors from the global chain under IRQ lock and invokes them outside the lock.
+func	func_0200f918	CARDi_RequestStreamCommandCore	keep	One common-state pointer chunks cached backup send/receive/verify requests, handles cancel and completes task/callback.
+func	func_0200faf0	CARDi_RequestStreamCommand	keep	Nine arguments set backup source/destination/length/callback/argument/async/request/retry/mode and run or queue the stream worker.
+func	func_02010f9c	CTRDGi_TaskThread	keep	One work pointer drives cartridge worker: copies36-byte request, executes task/result/callback, clears busy and exits when stopped.
+func	func_0200d6cc	CP_SaveContext	keep	Registered assembly saves divider numerator/denominator, sqrt operand and masked mode bits into CPContext.
+func	func_0200d70c	CPi_RestoreContext	keep	Registered assembly restores CPContext operands and modes without the public wrapper divide-wait step.
+func	func_0200d748	TPi_TpCallback	keep	Three-argument touch PXI callback processes sampling data/ring index, command flags and result/error callbacks.
+func	func_0200d9c8	TP_Init	keep	Idempotent touch initialization clears state and installs touch-tag6 callback after ARM7 readiness.
+func	func_0200da40	TP_GetUserInfo	keep	One calibration output pointer converts NVRAM touch calibration pairs and clears invalid values, returning TRUE as primary API.
+func	func_0200dad4	TP_SetCalibrateParam	keep	One calibration pointer updates offsets/scales and hardware-divider inverses, or disables calibration for NULL.
+func	func_0200dbfc	TP_RequestSamplingAsync	keep	Zero-argument sampling request sends touch command0 and updates busy/error flags with PXI-busy callback handling.
+func	func_0200dc90	TP_WaitRawResult	keep	One touch-data output waits for sampling command, checks error bit and copies the raw point.
+func	func_0200dce0	TP_CalcCalibrateParam	keep	Output plus eight u16 calibration coordinates validate ranges and use two hardware divisions to derive offsets/scales.
+func	func_0200decc	TP_GetCalibratedPoint	keep	Display/raw touch-data pointers preserve touch/validity and convert/clamp coordinates using installed calibration.
+func	func_0200dff0	TP_WaitBusy	keep	One command-bit mask spins until all selected touch request bits clear.
+func	func_0200e008	PMi_Lock	keep	Zero-argument PM lock disables interrupts, refuses an active request and atomically marks the request lock.
+func	func_0200e08c	PMi_CallCallbackAndUnlock	keep	One result clears PM request lock, detaches callback and invokes it with stored callback argument.
+func	func_0200e0cc	PM_Init	keep	Idempotently initializes PM-tag8 receiver, five register reply slots, mutex and LCD-off VBlank counter.
+func	func_0200e170	PMi_CommonCallback	keep	Three-argument PM PXI callback decodes register/sync/sleep/blink replies and invokes result completion.
+func	func_0200e2cc	PM_SendUtilityCommandAsync	keep	Utility number/callback/argument acquire PM lock and emit the two-word utility request with command0x63.
+func	func_0200e32c	PMi_ReadRegisterAsync	keep	Register/buffer/callback/argument set PM register result destination and issue read command0x65.
+func	func_0200e398	PMi_ReadRegister	keep	Register/buffer synchronous wrapper supplies result callback, waits for PM lock clear and returns completion result.
+func	func_0200e3c0	PMi_SetLEDAsync	keep	LED mode/callback/argument map ON/high-blink/low-blink to utility commands1/2/3 and reject invalid modes.
+func	func_0200e414	PMi_SetLED	keep	One LED mode invokes async helper with stack result callback then waits and returns result.
+func	func_0200e43c	PM_SetBackLightAsync	keep	Target/switch/callback/argument select exact top/bottom/all backlight utility commands and issue PM request.
+func	func_0200e4b8	PM_SetBackLight	keep	Two-argument target/switch wrapper waits for asynchronous backlight completion and returns result.
+func	func_0200e58c	PM_ForceToPowerOff	keep	Zero-argument synchronous wrapper invokes power-off async callback, waits on success and returns completion result.
+func	func_0200e5b4	PM_GetBackLight	keep	Two optional output pointers receive top/bottom backlight bits after synchronous PM control-register read.
+func	func_0200e97c	PMi_PrependList	keep	Callback-list-head/node arguments link a PM sleep callback at the front.
+func	func_0200e990	PMi_AppendList	keep	Callback-list-head/node arguments append a PM sleep callback, handling the empty list.
+func	func_0200e9dc	PMi_DeleteList	keep	Callback-list-head/node arguments unlink exactly the matching PM sleep callback.
+func	func_0200ea24	PMi_ExecuteList	keep	One list head invokes every PM sleep callback with its stored argument.
+func	func_0200ea4c	PM_AppendPreSleepCallback	keep	One callback node appends to the established pre-sleep callback list.
+func	func_0200ea64	PM_PrependPreSleepCallback	keep	One callback node prepends to the established pre-sleep callback list.
+func	func_0200ea7c	PM_AppendPostSleepCallback	keep	One callback node appends to the established post-sleep callback list; physical return value is unused.
+func	func_0200ea94	PM_DeletePreSleepCallback	keep	One callback node is removed from the established pre-sleep callback list.
+func	func_0200eaac	PM_DeletePostSleepCallback	keep	One callback node is removed from the established post-sleep callback list.
+func	func_0200eac4	RTC_Init	keep	Idempotent ARM9 RTC initialization clears work and installs RTC-tag5 callback after ARM7 readiness.
+func	func_0200eb30	RTC_GetTimeAsync	keep	Time/callback/argument lock RTC work, select GET_TIME sequence and request raw time asynchronously.
+func	func_0200eba4	RTC_GetTime	keep	One time output pointer starts async time read with common-result callback then waits for completion.
+func	func_0200ebdc	RtcCommonCallback	keep	Three-argument RTC PXI callback handles decoded time/date/alarm replies, status write continuation and completion results.
+func	func_0200f19c	RtcGetResultCallback	keep	Result callback stores common RTC result; its unused second callback argument is absent in the draft.
+func	func_0200f1ac	RtcWaitBusy	keep	Registered assembly waits while RTC work lock equals ON, exactly matching primary no-argument wait helper.
+func	func_0200f1c4	RTCi_ReadRawTimeAsync	keep	Zero-argument helper sends primary READ_TIME command0x12 to the RTC command sender.
+func	func_0200f1d4	RTCi_WriteRawStatus2Async	keep	Zero-argument helper sends primary WRITE_STATUS2 command0x27 to the RTC command sender.
+func	func_0200f1e4	RtcSendPxiCommand	keep	One command shifts/masks into RTC-tag5 PXI word and returns whether the FIFO send succeeded.
+func	func_0200f20c	RTC_GetDayOfWeek	keep	One RTC date pointer computes the primary2000-based Gregorian weekday expression using month/year adjustment.
+func	func_0206de14	Direction_WrapCycleIndex	fix	Wraps a signed index into the four-entry direction cycle, preserving unwrapped-turn handling in the caller.
+func	func_0206de38	Direction_FindCycleIndex	fix	Walks the original four-entry direction permutation forward or backward and returns the unwrapped index matching a facing.
+data	data_0211a188	gDirectionCycle	fix	The original four bytes zero, two, three, one map turn-cycle indices to encoded actor facings in the verified turn queue.
+func	func_02064524	UnitActor_ProcessCommandQueue	fix	Processes actor command records, advancing animations, delays and task callbacks and removing completed records from the queue.
+func	func_02063ddc	UnitActor_FindFreeCommand	fix	Finds the first inactive command record in the manager pool of one hundred forty-four records without marking it active itself.
+func	func_02064388	UnitActor_PrependCommand	fix	Marks a free actor command active and prepends it to the same queue whose existing enqueue API appends records.
+func	func_02059abc	UnitActor_QueueAnimationCommand	fix	Obtains a command through the supplied append or prepend callback and initializes its animation ID, facing and flags.
+func	func_02059b60	UnitActor_QueueAnimationWait	fix	Queues the animation-wait command consumed by the actor command processor, choosing append or prepend from the caller flag.
+func	func_02059b28	UnitActor_QueueAllAnimationWaits	fix	Walks every actor in the manager list and appends the established animation-wait command to each queue.
+func	func_02059be4	UnitActor_QueueAnimation	fix	Queues the actor animation command and its required follow-up using the requested queue insertion mode.
+func	func_02059cdc	UnitActor_QueueSoundEffect	fix	Queues a battle sound-effect command with its supplied effect ID and delay count, verified against the command consumer.
+func	func_0206e248	UnitActor_QueueSoundEffectByUnit	fix	Finds the unit actor and queues the verified battle sound-effect command with the unchanged effect ID and delay.
+func	func_020591ac	UnitActor_IsAnimationLooping	fix	Returns SpriteAnim_IsLooping for the actor current animation, returning false when no animation is bound.
+func	func_020591cc	UnitActor_IsAnimationPaused	fix	Returns SpriteAnim_IsPaused for the actor current animation and treats a missing animation as paused.
+func	func_020591ec	UnitActor_IsAnimationFinished	fix	Returns SpriteAnim_IsFinished for the actor current animation and treats a missing animation as finished.
+func	func_02059280	UnitActor_GetAnimationId	fix	Reads the animation ID stored by SpriteAnim_Create at the current animation record, returning zero when absent.
+func	func_02059618	UnitActor_SetAnimationLooping	fix	Sets or clears the exact animation-loop bit read by SpriteAnim_IsLooping on the actor current animation.
+func	func_020595a8	UnitActorManager_SetAnimationGroupLooping	fix	Updates the manager actor animation and its five linked animation instances using the established looping bit.
+func	func_02059578	UnitActorManager_SetAnimationLooping	fix	Applies looping to the managed actor animation group or the requested individual actor, according to manager ownership.
+func	func_02059484	UnitActorManager_SetAnimationGroupPaused	fix	Applies the existing pause setters to the manager actor and each of its five linked animation instances.
+func	func_02059454	UnitActorManager_SetAnimationPaused	fix	Applies pausing to the managed actor animation group or the requested individual actor, according to manager ownership.
+func	func_0205e994	UnitActor_GetColor	fix	Reads the same RGB5 color written by UnitActor_SetColor, returning neutral white when color writes are locked out.
+func	func_0206d88c	UnitActor_GetColorByUnit	fix	Finds the unit actor and returns its established color value, falling back to neutral white when no actor exists.
+func	func_0206d8c0	UnitActor_SetColorByUnit	fix	Finds the unit actor and forwards the supplied color to UnitActor_SetColor.
+func	func_0206d7fc	UnitActor_GetAlphaByUnit	fix	Reads the same actor alpha byte written by UnitActor_SetAlpha, returning zero when the unit has no actor.
+func	func_0205e930	UnitActor_SetAlphaLocked	fix	Sets or clears the exact lock bit whose guard causes UnitActor_SetAlpha to ignore later alpha writes.
+func	func_0205ec1c	UnitActor_ArePaletteUpdatesEnabled	fix	Returns the palette-update predicate whose bit is set and cleared by UnitActor_SetPaletteUpdatesEnabled.
+func	func_0205b9cc	UnitActor_QueueFade	fix	Queues the fade task callback and its context, selecting the verified fade-in or fade-out worker and adding its wait marker.
+func	func_0205b74c	UnitActor_RunFadeOutTask	fix	Runs the actor fade-out task, reducing alpha, yielding through its countdown, hiding the actor and releasing its queue marker.
+func	func_0205b848	UnitActor_RunFadeInTask	fix	Runs the actor fade-in task, restoring alpha and visibility, resuming animation and releasing its queue marker.
+func	func_0205a66c	UnitActor_BlendPalette	fix	Transforms RGB5 palette channels through the selected color callback, blends by the supplied weight and binds the resulting palette.
+func	func_0206e8b4	UnitActor_BlendPaletteByUnit	fix	Finds the unit actor and forwards color, blend weight and mode to the established actor palette operation.
+func	func_0205eca8	UnitActor_BindPaletteOverride	fix	Installs the actor palette buffer as the animation palette override and invalidates cached layer palette uploads.
+func	func_0205ebac	UnitActor_GetSourcePalette	fix	Gets palette bytes and size from the current animation, falling back to the actor cached source palette when unavailable.
+func	func_0205ee10	UnitActor_PreparePaletteBuffer	fix	Prepares an actor palette buffer from the current source palette, allocates when needed and refreshes its override binding.
+func	func_0205eef0	UnitActor_PollPaletteReady	fix	Polls required palette preparation and treats disabled palette updates as already ready.
+func	func_02094a18	EventScript_QueueUnitAnimation	fix	Queues a unit animation with the decoded facing and flags, surrounding it with animation-wait records as requested.
+func	func_0209d8d8	EventScript_OpPlayUnitAnimation	fix	The registered command decodes unit, animation and facing, queues the animation and optionally waits for the actor queue.
+func	func_0209e108	EventScript_OpPlayUnitAnimationWithLayerPalettes	fix	The registered command forces the queue flag that selects per-layer palettes in the verified actor and sprite render chain.
+func	func_0209fa44	EventScript_OpQueueUnitAnimation	fix	The registered command queues a unit animation without adding the helper final animation-wait record, while retaining actor-queue wait.
+func	func_02094ddc	EventScript_SetUnitAppearance	fix	Sets one of the proven unit appearance controls: grayscale vertex color, alpha or white palette-blend amount.
+func	func_02094e74	EventScript_GetUnitAppearanceValue	fix	Reads the current grayscale-color channel or alpha for the matching unit appearance selector.
+func	func_0209aae8	EventScript_CreateUnitAppearanceTask	fix	Creates a child event task that interpolates the selected unit appearance control between its encoded endpoint values.
+func	func_0209ab40	EventScript_UpdateUnitAppearanceTask	fix	Advances a line stepper, applies its value through the shared unit appearance setter and finalizes the child task on completion.
+func	func_0209df3c	EventScript_OpSetUnitAppearance	fix	The registered command sets the unit appearance control immediately or creates its interpolation task and waits for child completion.
+func	func_0206dd28	UnitActor_SetAlphaFactorByUnit	fix	Writes the actor secondary alpha factor used by the renderer alone or multiplied with the primary alpha.
+func	func_02094bec	EventScript_SetUnitOpacityEnabled	fix	Sets primary or secondary actor alpha to fully opaque or transparent and mirrors that state into the unit companion record.
+func	func_02094ca0	EventScript_SetAllUnitOpacityEnabled	fix	Applies the same proven opacity enable operation to each eligible unit in eighteen battle slots.
+func	func_0209dee4	EventScript_OpSetUnitOpacityEnabled	fix	The registered command decodes unit-or-all, opacity enable and alpha-factor selection and invokes the proven opacity helpers.
+func	func_0204820c	Color_GetGrayLevel	fix	Computes a neutral gray level from the three RGB5 channels using the original fixed-point division, rounding expression and clamp.
+func	func_02048274	Color_BlendBgr555	fix	Interpolates and clamps three RGB5 color channels between two packed colors using the supplied thirty-one-based strength.
+func	func_0204856c	Color_BlendFx32Channels	fix	Interpolates three fixed-point color channels and clamps each result to the RGB5 channel range in fixed-point units.
+func	func_020486b0	Palette_AddTint	fix	Adds tint channels with saturation, blends toward that result and writes the resulting packed RGB5 palette entries.
+func	func_02048948	Color_Desaturate	fix	Blends a packed RGB5 color toward the neutral gray color produced by the verified gray-level helper.
+func	func_02048978	Palette_Desaturate	fix	Applies the established color desaturation operation to every entry in the supplied palette span.
+func	func_0205920c	UnitActor_ForceLayerPalettes	fix	Sets the actor animation flag that the sprite draw and palette update paths use to select each layer own palette.
+func	func_0203dc10	SpriteAnim_InvalidatePaletteUploads	fix	Invalidates all four cached layer palette indices so the palette upload path reevaluates them on its next eligible update.
+func	func_0205a4c4	UnitActor_IsWaitingForTask	fix	Tests whether the actor command head is the task-wait marker emitted after asynchronous task commands.
+func	func_0205e924	UnitActor_BindPaletteOverrideThunk	fix	The original twelve-byte entry is a literal-load and branch thunk to the palette-override binder with registers preserved.
+func	func_0205deb0	UnitActor_ResetPaletteBuffer	fix	Resets the working palette from its source, applying the verified full desaturation path for palette mode one.
