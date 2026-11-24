@@ -1917,3 +1917,114 @@ data	data_0212f290	gItemIconBankHeaders	fix	Three loaded BHD-header pointers; pr
 data	data_0212f2cc	gItemIconLoadSlots	fix	Five16byte asynchronous load records:three PAK banks,palette slot and single-texture read slot.
 data	data_0212f2fc	gItemIconPaletteLoadSlot	fix	Complete16byte palette load record aliasing index3 of the five-slot array.
 data	data_0212f30c	gItemIconTextureReadSlot	fix	Complete16byte single-texture read record aliasing index4 of the five-slot array.
+func	func_0200b388	FSi_FindPathCommand	keep	Primary one-file command handler matches case-insensitive path traversal, slash/dot/parent processing and file-versus-directory result slots.
+func	func_0200b56c	FSi_GetPathCommand	keep	Primary one-file command handler matches parent-directory discovery, cached total length and reverse construction of archive-qualified paths.
+func	func_02011d24	__mbtowc_noconv	keep	Complete primary CodeWarrior object and every relocation match; three-argument default conversion writes one byte into a 16-bit wide character and returns the exact null/length results.
+func	func_02011d5c	__wctomb_noconv	keep	Complete primary CodeWarrior object and every relocation match; default two-argument conversion writes the low byte of a wide character, matching primary locale callback ABI.
+func	func_02011d70	wctomb	keep	Complete primary CodeWarrior object and every relocation match; public buffer/wide-character API dispatches through the current locale conversion callback.
+func	func_02011d8c	wcstombs	keep	Complete primary CodeWarrior object and every relocation match; public destination/wide-source/limit API converts 16-bit characters and respects the byte-output limit.
+func	func_02011e24	memchr	keep	Complete primary CodeWarrior object and every relocation match; public pointer/value/length search returns the first matching byte or null.
+func	func_02011e50	MslPrintf_ParseFormat	fix	Complete primary CodeWarrior object and every relocation match; parses flags, width, precision and length into the sixteen-byte format record.
+func	func_020123e0	MslPrintf_FormatLong	fix	Complete primary CodeWarrior object and every relocation match; formats a signed or unsigned 32-bit integer backward using the supplied format record.
+func	func_02012928	MslPrintf_FormatHexFloat	fix	Complete primary CodeWarrior object and every relocation match; formats the double bit pattern as hexadecimal floating output with exponent and special-value strings.
+func	func_02012f28	MslPrintf_FormatDecimalFloat	fix	Complete primary CodeWarrior object and every relocation match; formats decimal floating output with e/f/g precision, rounding and special-value handling.
+func	func_0201368c	MslPrintf_FormatOutput	fix	Complete primary CodeWarrior object and every relocation match; four-word formatter dispatches conversions to a write callback and returns the complete output character count.
+func	func_02013eb0	MslPrintf_WriteString	fix	Complete primary CodeWarrior object and every relocation match; three-word output callback bounds copying to capacity and updates its buffer position.
+func	func_02013f88	rand	keep	Complete primary CodeWarrior object and every relocation match; no-argument C generator advances its32-bit state and returns bits 16..30, matching the primary int result.
+func	func_02014234	strchr	keep	Complete primary CodeWarrior object and every relocation match; public string/character search handles both matching characters and the terminating null.
+func	func_020142dc	__ieee754_acos	keep	Complete primary CodeWarrior object and every relocation match; one-double IEEE acos core matches rational branches, square-root calls and domain handling.
+func	func_02014ad4	__ieee754_atan2	keep	Complete primary CodeWarrior object and every relocation match; two-double IEEE atan2 core takes y then x and handles signed zeros, quadrants and infinities.
+func	func_02014eb0	__ieee754_fmod	keep	Complete primary CodeWarrior object and every relocation match; two-double IEEE remainder core preserves x sign using exact subtract/shift reduction.
+func	func_0201524c	__ieee754_pow	keep	Complete primary CodeWarrior object and every relocation match; two-double IEEE power core matches domain cases, logarithm/exponential reduction and errno storage.
+func	func_020163d4	atan	keep	Complete primary CodeWarrior object and every relocation match; one-double atan implementation matches interval reduction and high/low polynomial constants.
+func	func_02016930	ceil	keep	Complete primary CodeWarrior object and every relocation match; one-double ceiling operation rounds toward positive infinity while preserving signed-zero behavior.
+func	func_02016b34	floor	keep	Complete primary CodeWarrior object and every relocation match; one-double floor operation rounds toward negative infinity while preserving signed-zero behavior.
+func	func_02016cf4	frexp	keep	Complete primary CodeWarrior object and every relocation match; double/exponent-output API normalizes the fraction and stores the signed binary exponent.
+func	func_02016db0	ldexp	keep	Complete primary CodeWarrior object and every relocation match; double/signed-exponent API rescales the binary exponent with the exact normal/subnormal edge handling.
+func	func_0201702c	MslDecimal_GetRoundingDirection	fix	Complete primary CodeWarrior object and every relocation match; compares discarded digits against half and uses the retained digit parity for ties-to-even.
+func	func_020170e8	MslDecimal_RoundToDigits	fix	Complete primary CodeWarrior object and every relocation match; truncates numeric decimal digits and conditionally increments them using the proven rounding direction.
+func	func_02017128	MslDecimal_ConvertUnsigned64	fix	Complete primary CodeWarrior object and every relocation match; converts unsigned 64-bit input into numeric decimal digits and exponent.
+func	func_02017414	MslDecimal_ConvertPowerOfTwo	fix	Complete primary CodeWarrior object and every relocation match; builds a numeric decimal power of two using exact anchor strings and recursive significand multiplication.
+func	func_02017798	MslDecimal_ConvertDoubleDigits	fix	Complete primary CodeWarrior object and every relocation match; converts double input into signed numeric decimal digits, including zero, infinity and NaN cases.
+func	func_02017918	__num2dec	keep	Complete primary CodeWarrior object and every relocation match; primary decform/double/output API rounds numeric digits, pads requested precision and emits ASCII decimal digits.
+func	func_020179c0	__msl_generic_count_bits64	keep	Complete primary CodeWarrior object and every relocation match; primary unsigned 64-bit bit-count API matches every parallel population-count step.
+func	func_02017a54	__signbitd	keep	Complete primary CodeWarrior object and every relocation match; primary one-double sign query returns the high-word sign mask without normalizing its bit position.
+func	func_02017ad8	scalbn	keep	Complete primary CodeWarrior object and every relocation match; primary double/signed-scale API combines frexp and ldexp to apply the binary exponent increment.
+func	func_02016ffc	acos	keep	Complete primary CodeWarrior object and every relocation match; one-double tail wrapper preserves its input pair and delegates the exact IEEE acos target.
+func	func_02017008	atan2	keep	Complete primary CodeWarrior object and every relocation match; two-double tail wrapper preserves all four input registers despite a one-double caller draft declaration.
+func	func_02017014	fmod	keep	Complete primary CodeWarrior object and every relocation match; two-double tail wrapper preserves all four input registers into the exact IEEE remainder target.
+func	func_02017020	pow	keep	Complete primary CodeWarrior object and every relocation match; two-double tail wrapper preserves all four input registers into the exact IEEE power target.
+func	func_0201262c	MslPrintf_FormatLongLong	fix	Complete primary CodeWarrior object and every relocation match; formats a 64-bit integer backward using quotient/remainder helpers and the by-value format record.
+func	func_0201149c	StdFormat_FormatVaList	fix	Descriptive alias for exact primary STD_TVSNPrintf; existing source comment reserves that SDK spelling, while all four arguments and complete bounded integer/string formatting behavior match.
+func	func_02018038	_dfltu	keep	Unsigned 32-bit to double conversion matches the entire named fast-v5 object and its exact ARM result pair.
+func	func_020183d8	_dsqrt	keep	Double square-root helper matches the entire fast-v5 object, errno relocation and real acos/pow callers.
+func	func_020197cc	_fsqrt	keep	Single-precision square-root helper matches the complete fast-v5 object, errno target and script float-bits caller.
+func	func_02019b34	_ll_mod	keep	Signed 64-bit remainder entry and its shared division envelope match the complete named primary object.
+func	func_02019f50	_u32_div_not_0_f	keep	Named interior entry at unsigned-divide+8 matches the whole primary envelope and the actual unsigned 64 divide caller.
+data	data_02121990	gMslErrno	fix	Whole four-byte primary errno scalar is identified by exact pow/sqrt error stores and configured bounds; cartridge stack-top use is a one-past boundary alias.
+data	data_0211bd2c	gMslRandState	fix	Whole four-byte primary rand state initializer and LCG consumer match exactly, ending at the next configured symbol.
+data	data_02119474	gMslCharacterClasses	fix	Whole primary 128-element unsigned-short classification table matches all 256 bytes and actual bounded character-class consumers.
+data	data_02119574	gMslSignedZeros	fix	Whole primary two-double signed-zero array matches all 16 bytes and the remainder core indexes it by the sign bit.
+data	data_02121994	gMslDestructorChain	fix	Whole four-byte primary destructor-chain head matches SDK destructor model and overlay cleanup use with exact configured bounds.
+func	func_0201a68c	__call_static_initializers	keep	Entire primary44-byte no-argument Runtime initializer matches, including its null-terminated constructor-table relocation and actual Entry call.
+func	func_02000970	MIi_UncompressBackward	keep	Complete primary ARM9 assembly matches backward byte/copy decoding, cache flush and the actual Entry bottom-pointer call.
+func	func_02000a1c	Crt_LoadAutoloadSections	fix	Descriptive alias for complete primary autoload helper; copies three-word section descriptors, clears BSS, maintains caches and tail-calls the callback.
+func	func_02000ab0	Crt_InitArm9Memory	fix	Descriptive alias for complete primary CP15 setup; every cache/MPU/TCM register and hardware-derived literal matches ARM9 startup.
+func	func_02000b98	NitroStartUp	keep	Empty weak hook is independently identified by the complete matching primary ARM9 Entry callsite and its explicit no-argument definition.
+func	func_02000b9c	OSi_ReferSymbol	keep	Empty one-pointer helper is identified by primary SDK middleware macros and three actual CARD calls passing the exact BACKUP marker.
+func	func_0201a688	_fp_init	keep	Empty initializer is identified by its named four-byte primary Mathlib object and the complete matching primary ARM9 startup callsite.
+func	func_020a2398	TextureHeap_ResetDescriptor	fix	Clear texture descriptor and return both region lists to shared entry pool.
+func	func_020a23b8	TextureHeap_Alloc	fix	Take first sufficient texture free region, split its prefix and append allocation record; return byte offset or minus one.
+func	func_020a2458	TextureHeap_AllocExactFit	fix	Allocate only from a texture free region whose byte size exactly equals request.
+func	func_020a24f8	TextureHeap_Free	fix	Find allocation by exact start address, return region through merge helper and release allocation record.
+func	func_020a256c	TextureHeap_FreeAll	fix	Return both region lists to pool and rebuild one full-base/full-size texture free region.
+func	func_020a25c8	PaletteHeap_ResetDescriptor	fix	Clear palette descriptor and return both region lists to shared entry pool.
+func	func_020a25e8	PaletteHeap_Alloc	fix	Take first sufficient palette region, split prefix, record allocation and preserve palette tracking notification.
+func	func_020a2690	PaletteHeap_AllocExactFit	fix	Allocate only exact-size palette free region and preserve palette tracking notification.
+func	func_020a2738	PaletteHeap_Free	fix	Find palette allocation by exact start and reinsert/merge its region before releasing allocation record.
+func	func_020a27ac	PaletteHeap_FreeAll	fix	Release bookkeeping region lists and rebuild full-base/full-size palette free region.
+func	func_02086484	Heap_FindExactFreeRegion	fix	Return first node in heap free list with size exactly equal to request.
+func	func_0208632c	Heap_InsertFreeRegion	fix	Insert returned region into free list, merging exactly adjacent predecessor/successor nodes with original unsigned arithmetic.
+func	func_0203da34	TextureHeap_AllocPreferExactFit	fix	Try exact-size free region first, then ordinary texture allocation on minus one.
+func	func_0203da58	PaletteHeap_AllocPreferExactFit	fix	Try exact-size free region first, then ordinary palette allocation on minus one.
+func	func_020a2804	PaletteHeap_GetMappedAddress	fix	Map supplied palette offset through descriptor base and literal0x06894000 for real transfer/caching users.
+func	func_0201ff84	FileEntry_StartReadRange	fix	Set file destination/offset/size, mark queued read state and enqueue; actual icon/character/resource subread callers prove roles.
+func	func_020d75b0	BattleScript_CollectFilteredUnits	fix	Walk active unit actors, apply supplied mask to original unit property/flag predicates, optionally fill unit list and return count.
+func	func_020d76f0	BattleScript_GetUnitListMeanProjectedPosition	fix	Sum projected actor x/y over supplied unit list and divide each by count; preserve lack of zero-count guard.
+func	func_020d7770	BattleScript_GetUnitSortQuadrant	fix	Classify supplied projected point around shared sort center using exact x/y sign boundaries.
+func	func_020d77c0	BattleScript_CompareUnitsAroundCenter	fix	Compare actor projected positions by quadrant then original quadrant-dependent x/y order.
+func	func_020d9974	BattleScript_CompareUnitPresence	fix	Comparator partitions zero unit keys after nonzero keys while treating nonzero pairs as equivalent.
+func	func_020d98e4	BattleScriptNative_CreateFilteredUnitList	fix	Count filtered units, allocate/clear pointer array in script context and populate it with same filter; return count.
+func	func_020d994c	BattleScriptNative_DestroyUnitList	fix	Free and clear script-owned unit array without resetting its stored count.
+func	func_020d9b5c	BattleScriptNative_GetUnitFromList	fix	Return requested stored unit key through VM result, or zero when index>=stored count; preserve missing negative-index guard.
+func	func_020d9ba0	BattleScriptNative_MoveCameraToUnitList	fix	Average projected unit positions and start selected camera curve centered on that point.
+data	data_0213163c	gBattleScriptSortCenterY	fix	Complete signed halfword written from unit-list mean projected Y and read by sort quadrant classifier.
+data	data_0213163e		drop	Only two-byte sort-center X scalar is proved inside configured6byte interval ending at named gUiWindows; remaining4bytes unclassified; defer pending whole-interval or separately reviewed bounded-symbol evidence.
+func	func_0209fbb0	MapCursor_Init	fix	Clear cursor state, install speed/enabled defaults and call existing mode/suspension setters without changing hidden ABI.
+func	func_0209fbf0	MapCursor_Disable	fix	Clear cursor enabled byte, which guards both input update and rendering.
+func	func_0209fbfc	MapCursor_InitForMap	fix	Derive map/view bounds and choose first valid selectable cursor tile with original traversal.
+func	func_0209fcd8	MapCursor_Update	fix	Read pad/touch state; dispatch manual pan or tile navigation/autoscroll and advance bobbing counter.
+func	func_0209fda8	MapCursor_PanView	fix	Apply held directional keys and stored speed to clamped map view coordinates.
+func	func_0209fe7c	MapCursor_ScrollViewIntoRange	fix	Keep projected cursor within fixed viewport margins by eighth-distance view movement with minimum nonzero step.
+func	func_0209ffd4	MapCursor_IsTileSelectable	fix	Check existing tile-valid predicate and reject original tile flags4/8 without assigning flag categories.
+func	func_020a0024	MapCursor_HandleTileInput	fix	Interpret pad/touch directions, scan valid tiles with optional wrap/callback gate, play move sound and synchronize map cursor tile.
+func	func_020a0534	MapCursor_UpdateTask	fix	Initialize global cursor, wait for map load, initialize map bounds and update it each task invocation.
+func	func_020a05a0	MapCursor_Draw	fix	Guard disabled/suspended/mode state, project selected tile and apply bob offset before sword-cursor texture drawing.
+func	func_020a0648	MapCursor_DrawGlobal	fix	Call cursor draw operation on the actual global cursor state.
+func	func_020a065c	MapCursor_DisableGlobal	fix	Call disable operation on global cursor state.
+func	func_020a0670	MapCursor_SetSuspended	fix	Set suspension byte gating draw/input; when suspending retain existing map-flag clear side effect.
+func	func_020a06a0	MapCursor_GetTilePosition	fix	Return optional tile X/Y and existing tile-height query result through original output ordering.
+func	func_020a06e4	MapCursor_SetTilePosition	fix	Write global cursor tile X/Y bytes and synchronize map-control cursor tile.
+func	func_020a0708	MapCursor_GetScreenPosition	fix	Project selected tile and subtract current map view into optional screen X/Y outputs.
+func	func_020a0788	MapCursor_GetMode	fix	Return global cursor mode byte; individual numeric mode names remain unassigned.
+func	func_020a07cc	MapCursor_InitForCurrentMap	fix	Initialize global cursor map bounds and selected tile through common map initializer.
+func	func_020a07e0	MapCursor_SetWrapEnabled	fix	Store byte tested by directional input handling to enable wrap scans on newly pressed directions.
+func	func_020a07f0	MapCursor_SetMoveCallback	fix	Store callback that can reject new directional moves while wrap handling is enabled.
+func	func_020a0a68	MapCursor_DrawTexture	fix	Draw actual com_swordcursor texture as centered opaque white quad at supplied projected position.
+func	func_020d98a8	BattleScriptNative_SetMapCursorTilePosition	fix	Decode two values, truncate to bytes and forward to proven global cursor tile setter.
+func	func_020904ec	Map_SetCursorTile	fix	Store map-control cursor tile bytes synchronized by both global cursor setter and live input handler.
+func	func_0209050c	Map_GetCursorTile	fix	When tile data is ready return exact same map-control cursor tile pair.
+func	func_0208a5f0	Map_ProjectTileSurfacePosition	fix	Resolve tile world coordinates, project them with scalar map projector and apply existing optional depth adjustment.
+data	data_0212f014	gMapCursorCoreState	fix	Initialized28byte cursor-state core owns mode/bob/speed/enabled/tile/bounds/callback; next symbol32bytes later leaves final4bytes unclassified.
+data	data_0211a904	gMapCursorBobOffsets	fix	Whole24byte signed offset table; draw indexes by frame-counter divided by two and subtracts value from cursor screen Y.
+data	data_0211cf20	gSwordCursorTextureName	fix	Exact complete16byte NUL-terminated com_swordcursor texture lookup key used by actual cursor quad renderer.

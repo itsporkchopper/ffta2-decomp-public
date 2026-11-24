@@ -1,31 +1,33 @@
 # Naming campaign
 
 Goal: meaningful names for all functions, globals, parameters, locals and fields.
-No push authorized or performed. Branch: agent/naming.
-Main 9ddf5747 contains twelve successful naming landings.
+Goal active; no push authorized or performed. Branch: agent/naming.
+Main 04cceb27 contains thirteen successful naming landings.
 Original ROM SHA-1: 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-Landing 13 committed and ready for its full ROM gate:
-- SDK10 40 + Script08 57 =97 names (87 functions,ten BSS globals).
-- sdk_locals_03:196 bindings in30 changed registered C owners.
-- Every base/proposed hash and exact patch preflight verified.
-- All30 SDK owners MATCH; both Python3.9 selftests PASS.
-- Independent scoped,production,semantic and durable review13 PASS.
-- Frozen base9ddf5747; final landing13_verified.tsv and sources JSON.
-- Namespace records45c2b32f;source/configa3eae1b4.
+Landing 14 committed and ready for its full ROM gate:
+- 111 decisions: SDK11 56 accepted + Script09 54 accepted/one X drop.
+- 110 renames:100 functions,one Mathlib interior label,five data,four BSS.
+- math_locals_01:264 bindings/1350 edits in30 changed registered C owners.
+- Every exact base/proposed hash and patch preflight verified.
+- All30 math owners MATCH; both Python3.9 selftests PASS.
+- Independent scoped/layout/macro/production/semantic/durable review14 PASS.
+- Namespace records26298f71;source/config08e8e795.
+- Frozen base04cceb27; final landing14_verified.tsv and sources JSON.
 
-Current tree:1861 campaign symbol names and2044 scoped bindings.
-2168 named symbols; anonymous:5806 functions,1412 data,555 BSS,four labels.
-Durable ledger:1919 decisions,1861 accepted,58 unsupported with leads.
+Current tree:1971 campaign symbol names and2308 scoped bindings.
+2278 named symbols; anonymous:5706 functions,1407 data,551 BSS,three labels.
+Durable ledger:2030 decisions,1971 accepted,59 historical drops.
 
-Digest routines match primary objects,all relocations and pre-entry pool.
-Corrected splitter evidence uses expansion-header pointer consistently.
-Script08 snapshots unchanged after scoped SDK patch;original format/guard
-quirks retained. Missing EOF newline in FND init source preserved.
+X scalar data_0213163e is DEFERRED: configured6/proved2/unknown4. Earlier
+anonymous-only74/72 bound was corrected using named gUiWindows02131644.
+All globals now checked against complete named+anonymous symbol configs.
+SDK11 objects/headers prove MSL and startup identities; actual legacy
+__num2dec convention is r0 form,r1/r2 double,r3 output.
 
-Next research:SDK11 primary MSL archives show32 remaining full-text matches,
-relocations/ABI pending;Script09 texture/palette heaps,filtered lists and
-MapCursor services. Canonical drop020a0798 remains unproved/excluded.
-Artifacts:build/research/names/naming-pass1 has all manifests,hashes,reviews.
-Next:full original-ROM gate without push;clear asm_ref.
-Other sessions remain paused.
+Next:full SHA-1 gate without push,then clear stale asm_ref.
+SDK12 research active. Script10 final60 ready; exactly one prior-drop
+resolution02027e44->Efx_RequestHandleRelease. Preserve old drop row and add
+new accepted decision explicitly; relax all-old uniqueness only for this
+proved historical drop resolution. Separate record under script_extra_10_*.
+Other paused sessions remain paused.
