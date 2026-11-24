@@ -36,7 +36,7 @@ extern G *data_ov008_02139d10;
 extern u8 data_ov008_02139ad0[];
 
 extern void func_020b18dc(void *p, u32 a);
-extern W *func_020b1084(void *p, W *w, u32 a, void *o);
+extern W *UiElements_BuildFromLayout(void *p, W *w, u32 a, void *o);
 extern u32 *UiElement_FindById(void *p, u32 a);
 extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
 extern void UiList_SetItemDrawCallback(u32 a, void *f);
@@ -59,7 +59,7 @@ void func_ov008_02139128(O *o)
     if (o == 0) {
         w = 0;
     } else {
-        w = func_020b1084(o->base, w, 0x10, o);
+        w = UiElements_BuildFromLayout(o->base, w, 0x10, o);
     }
     o->f7c = UiElement_FindById(o->base, 0xb)[5];
     UiObj_SetHitTestEnabled(o->f7c, 0);

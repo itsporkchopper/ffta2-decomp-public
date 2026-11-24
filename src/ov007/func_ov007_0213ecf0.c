@@ -3,7 +3,7 @@
 typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; s32 f4 : 1; } Fl;
 typedef struct Cfg { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } Cfg;
 
-extern Cfg *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
+extern Cfg *UiElements_BuildFromLayout(u8 *p, u32 a, u32 b, u8 *c);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(u8 *p);
 extern void UiObj_Destroy(u8 *p);
@@ -24,7 +24,7 @@ s32 func_ov007_0213ecf0(u8 *p, u32 *m)
         if (p == 0) {
             c = 0;
         } else {
-            c = func_020b1084(p + 0x24, id, 9, p);
+            c = UiElements_BuildFromLayout(p + 0x24, id, 9, p);
         }
         *(u32 *)(p + 0x80) = 0;
         UiObj_SetRect(p, c->a, c->b, c->c, c->d);

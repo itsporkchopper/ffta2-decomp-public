@@ -6,7 +6,7 @@ typedef struct { s16 pad[6]; s16 hc; s16 he; } W;
 typedef struct { u16 a, b; } Pt;
 typedef struct { Pt p[4]; } T;
 extern T data_0211b62a;
-extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern R *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern W *UiElement_FindById(void *a, s32 b);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(void *o, void *t);
@@ -26,7 +26,7 @@ s32 func_020fe83c(O *o, M *m)
         if (o == 0) {
             r = 0;
         } else {
-            r = func_020b1084(o->b24, k, 5, o);
+            r = UiElements_BuildFromLayout(o->b24, k, 5, o);
         }
         o->b7c = 3;
         w = UiElement_FindById(o->b24, 0xd);

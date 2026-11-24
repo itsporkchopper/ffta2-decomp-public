@@ -32,10 +32,10 @@ extern G1 gUiWindows;
 extern Z *data_0212f28c;
 extern const L data_0211b054;
 
-extern Z *func_020b1084(void *a, Z *b, s32 c, void *d);
+extern Z *UiElements_BuildFromLayout(void *a, Z *b, s32 c, void *d);
 extern void *UiElement_FindById(void *p, s32 v);
 extern void func_020b0b84(void *p, s32 v);
-extern void func_020b0c0c(void *p, s32 a, s32 b, s32 c, s32 d);
+extern void UiNumber_UpdateDigitImages(void *p, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
 extern void UiObj_ConfigureTransitions(void *o, void *p);
 extern void UiObj_ShowTree(void *o);
@@ -55,7 +55,7 @@ u32 func_020dcfa0(O *o, Msg *m)
         if (o == 0) {
             z = 0;
         } else {
-            z = func_020b1084(o->f24, g, 0, o);
+            z = UiElements_BuildFromLayout(o->f24, g, 0, o);
         }
         gUiWindows.f28 = o;
         o->b7c = 0;
@@ -63,11 +63,11 @@ u32 func_020dcfa0(O *o, Msg *m)
         o->b7d = m->f8;
         p = UiElement_FindById(o->f24, 2);
         func_020b0b84(p, 0);
-        func_020b0c0c(p, 3, 1, 0, o->b7e);
+        UiNumber_UpdateDigitImages(p, 3, 1, 0, o->b7e);
         func_020b0b84(UiElement_FindById(o->f24, 4), 0);
         q = UiElement_FindById(o->f24, 3);
         func_020b0b84(q, 0);
-        func_020b0c0c(q, 3, 1, 0, o->b7d);
+        UiNumber_UpdateDigitImages(q, 3, 1, 0, o->b7d);
         func_020b0b84(UiElement_FindById(o->f24, 5), 0);
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
         l = data_0211b054;

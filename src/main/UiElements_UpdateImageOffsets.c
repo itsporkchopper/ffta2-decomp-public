@@ -38,7 +38,7 @@ extern s32 func_020afaa0(El *e);
 
 #pragma opt_strength_reduction off
 
-void func_020b15b0(O *o)
+void UiElements_UpdateImageOffsets(O *o)
 {
     S3 tab;
     El *e;

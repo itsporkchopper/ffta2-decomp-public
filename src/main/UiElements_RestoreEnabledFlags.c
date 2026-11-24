@@ -23,7 +23,7 @@ typedef struct {
     u32 hi : 20;
 } O;
 
-void func_020b1708(O *o)
+void UiElements_RestoreEnabledFlags(O *o)
 {
     s32 i;
     o->mid = 0;

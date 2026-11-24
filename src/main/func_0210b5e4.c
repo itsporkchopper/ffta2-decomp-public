@@ -42,7 +42,7 @@ extern const Tab data_0211b868;
 extern R *func_020cb444(u32 a);
 extern E *UiElement_FindById(void *p, u32 id);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *a, u32 b);
-extern void func_020b0dd4(void *p, s32 a, void *b, s32 c);
+extern void UiImage_QueueTextureUpload(void *p, s32 a, void *b, s32 c);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void UiText_SetMessage(void *p, u32 v, u32 z);
 extern s32 Inventory_GetOwnedCount(u32 id);
@@ -76,7 +76,7 @@ u32 func_0210b5e4(O *o, void *sub, s32 unused, u32 idx)
     addr = o->f1e4 + ((idx - i1) << 7);
     r = ItemIcon_CopyTextureAndGetPaletteIndex(addr, id) & 0xff;
     e = UiElement_FindById(sub, 0x10);
-    func_020b0dd4(e, 0, addr, 0x80);
+    UiImage_QueueTextureUpload(e, 0, addr, 0x80);
     UiImage_SetPaletteIndex(e, r);
     e = UiElement_FindById(sub, 4);
     UiText_SetMessage(e, (u16)(id + 0x2af8), 0);

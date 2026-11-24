@@ -5,81 +5,81 @@ typedef struct F10 {
     u16 h14a;
 } F10X;
 
-typedef struct Sl {
+typedef struct AnimationCacheEntryAccess {
     u8 p0[0x10];
     u8 *f10;
-} Sl;
+} AnimationCacheEntryAccess;
 
-typedef struct B {
+typedef struct ActorAnimationAccess {
     u8 pad[0x74];
-    Sl *f74;
-} B;
+    AnimationCacheEntryAccess *animationEntry;
+} ActorAnimationAccess;
 
-extern s32 UnitActor_GetDirection(B *b);
-extern s32 UnitActor_LoadAnimation(void *a, B *b, s32 c, s32 e, s32 f, s32 g);
-extern void UnitActorManager_SetAnimationPaused(void *a, B *b, s32 x);
+extern s32 UnitActor_GetDirection(ActorAnimationAccess *b);
+extern s32 UnitActor_LoadAnimation(void *a, ActorAnimationAccess *b, s32 c, s32 e, s32 f, s32 g);
+extern void UnitActorManager_SetAnimationPaused(void *a, ActorAnimationAccess *b, s32 x);
 extern s32 func_0203eeb8(void *p, s32 d);
-extern void UnitActor_ApplyAnimationDirection(B *b, Sl *s, s32 d, s32 x);
-extern s32 UnitActor_IsAnimationDirectionCompatible(B *b, Sl *s, s32 d);
+extern void UnitActor_ApplyAnimationDirection(ActorAnimationAccess *b, AnimationCacheEntryAccess *s, s32 d, s32 x);
+extern s32 UnitActor_IsAnimationDirectionCompatible(ActorAnimationAccess *b, AnimationCacheEntryAccess *s, s32 d);
 extern void SpriteAnim_SetFrame(void *p, s32 x);
 
 #define H4A(s) (*(u16 *)((s)->f10 + 0x14a))
 #define B142(s) ((s)->f10[0x142])
 
-s32 UnitActor_SwitchAnimation(void *a, B *b, s32 c, s32 d, s32 e, s32 f, s32 g)
+s32 UnitActor_SwitchAnimation(void *manager, ActorAnimationAccess *actor, s32 animationId, s32 direction, s32 e, s32 f, s32 g)
 {
-    s32 fl = 0;
-    if (d == 0xff) d = UnitActor_GetDirection(b);
-    if (b->f74 == 0) {
-        if (c == 0xff) return 1;
-        if (UnitActor_LoadAnimation(a, b, c, e, f, g) != 0) {
-            if (b->f74 == 0) return 1;
-            UnitActorManager_SetAnimationPaused(a, b, 0);
-            if (func_0203eeb8(b->f74->f10, d) == 0) d = 0;
-            UnitActor_ApplyAnimationDirection(b, b->f74, d, 1);
+    s32 animationChanged = 0;
+    if (direction == 0xff) direction = UnitActor_GetDirection(actor);
+    if (actor->animationEntry == 0) {
+        if (animationId == 0xff) return 1;
+        if (UnitActor_LoadAnimation(manager, actor, animationId, e, f, g) != 0) {
+            if (actor->animationEntry == 0) return 1;
+            UnitActorManager_SetAnimationPaused(manager, actor, 0);
+            if (func_0203eeb8(actor->animationEntry->f10, direction) == 0) direction = 0;
+            UnitActor_ApplyAnimationDirection(actor, actor->animationEntry, direction, 1);
             return 1;
         }
         return 0;
     }
-    if (H4A(b->f74) != c) {
-        if (UnitActor_LoadAnimation(a, b, c, e, f, g) == 0) {
-            UnitActorManager_SetAnimationPaused(a, b, 1);
+    if (H4A(actor->animationEntry) != animationId) {
+        if (UnitActor_LoadAnimation(manager, actor, animationId, e, f, g) == 0) {
+            UnitActorManager_SetAnimationPaused(manager, actor, 1);
             return 0;
         }
-        if (b->f74 == 0) return 1;
-        if (H4A(b->f74) != c) {
-            UnitActorManager_SetAnimationPaused(a, b, 1);
+        if (actor->animationEntry == 0) return 1;
+        if (H4A(actor->animationEntry) != animationId) {
+            UnitActorManager_SetAnimationPaused(manager, actor, 1);
             return 0;
         }
-        fl = 1;
+        animationChanged = 1;
     }
-    if (func_0203eeb8(b->f74->f10, d) == 0) d = 0;
-    if (b->f74 != 0 && UnitActor_IsAnimationDirectionCompatible(b, b->f74, d) == 0) {
-        UnitActor_ApplyAnimationDirection(b, b->f74, d, 0);
-        SpriteAnim_SetFrame(b->f74->f10, 0);
-        if (fl != 0 || UnitActor_LoadAnimation(a, b, c, e, f, g) != 0) {
-            if (b->f74 == 0) return 1;
-            UnitActorManager_SetAnimationPaused(a, b, 1);
+    if (func_0203eeb8(actor->animationEntry->f10, direction) == 0) direction = 0;
+    if (actor->animationEntry != 0 && UnitActor_IsAnimationDirectionCompatible(actor, actor->animationEntry, direction) == 0) {
+        UnitActor_ApplyAnimationDirection(actor, actor->animationEntry, direction, 0);
+        SpriteAnim_SetFrame(actor->animationEntry->f10, 0);
+        if (animationChanged != 0 || UnitActor_LoadAnimation(manager, actor, animationId, e, f, g) != 0) {
+            if (actor->animationEntry == 0) return 1;
+            UnitActorManager_SetAnimationPaused(manager, actor, 1);
             return 1;
         }
         return 0;
     }
-    if (UnitActor_IsAnimationDirectionCompatible(b, b->f74, B142(b->f74)) == 0) {
-        UnitActorManager_SetAnimationPaused(a, b, 1);
+    if (UnitActor_IsAnimationDirectionCompatible(actor, actor->animationEntry, B142(actor->animationEntry)) == 0) {
+        UnitActorManager_SetAnimationPaused(manager, actor, 1);
         return 0;
     }
-    if (fl != 0 || UnitActor_LoadAnimation(a, b, c, e, f, g) != 0) {
-        if (b->f74 == 0) return 1;
-        if (c == 0xff) {
-            b->f74 = 0;
+    if (animationChanged != 0 || UnitActor_LoadAnimation(manager, actor, animationId, e, f, g) != 0) {
+        if (actor->animationEntry == 0) return 1;
+        if (animationId == 0xff) {
+            actor->animationEntry = 0;
             return 1;
         }
-        UnitActorManager_SetAnimationPaused(a, b, 0);
-        if (UnitActor_IsAnimationDirectionCompatible(b, b->f74, B142(b->f74)) != 0) return 1;
-        UnitActor_ApplyAnimationDirection(b, b->f74, d, 1);
+        UnitActorManager_SetAnimationPaused(manager, actor, 0);
+        if (UnitActor_IsAnimationDirectionCompatible(actor, actor->animationEntry, B142(actor->animationEntry)) != 0) return 1;
+        UnitActor_ApplyAnimationDirection(actor, actor->animationEntry, direction, 1);
         return 1;
     }
-    if (b->f74 == 0) return 0;
-    UnitActorManager_SetAnimationPaused(a, b, 1);
+    if (actor->animationEntry == 0) return 0;
+    UnitActorManager_SetAnimationPaused(manager, actor, 1);
     return 0;
 }

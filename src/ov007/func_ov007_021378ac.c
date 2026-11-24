@@ -23,7 +23,7 @@ typedef struct { u8 pad[0x14]; u8 *f14; } P14;
 typedef struct { u8 pad[0xbf]; u8 fbf; } Q;
 
 extern void func_020b18dc(void *p, u32 i);
-extern R *func_020b1084(void *p, void *a, u32 b, void *c);
+extern R *UiElements_BuildFromLayout(void *p, void *a, u32 b, void *c);
 extern P14 *UiElement_FindById(void *p, u32 i);
 extern void UiList_SetItemDrawCallback(void *p, void *f);
 extern void func_ov007_021371d0(O *o, void *a, u32 b);
@@ -79,7 +79,7 @@ u32 func_ov007_021378ac(O *o, u32 *m)
             break;
         }
         if (o) {
-            r = func_020b1084((u8 *)o + 0x24, v, 0, o);
+            r = UiElements_BuildFromLayout((u8 *)o + 0x24, v, 0, o);
         } else {
             r = 0;
         }

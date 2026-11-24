@@ -6,7 +6,7 @@ typedef struct { u32 heads[4]; s8 active; u8 pad11; s8 count; u8 pad13[5]; N nod
 extern G (gAuction);
 extern s8 (data_ov004_0213dd80[]);
 extern s8 (data_021318a6[]);
-extern u8 *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern u8 *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern u8 *UiElement_FindById(void *a, s32 b);
 extern void UiObj_SetRect(void *self, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ShowTree(void *self);
@@ -49,7 +49,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
         if (self == 0) {
             r = 0;
         } else {
-            r = func_020b1084(self + 0x24, arg, 0, self);
+            r = UiElements_BuildFromLayout(self + 0x24, arg, 0, self);
         }
         t = UiElement_FindById(self + 0x24, 0x1e);
         *(s32 *)(Q + 0x9a4) = *(s16 *)(t + 0xc);

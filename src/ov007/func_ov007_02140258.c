@@ -11,7 +11,7 @@ typedef struct It { u32 pad0[2]; u32 pad : 19; u32 k : 3; u32 b : 1; } It;
 
 extern Tbl data_ov007_02142810;
 extern void func_ov007_02140250();
-extern Rc *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
+extern Rc *UiElements_BuildFromLayout(u8 *p, u32 a, u32 b, u8 *c);
 extern Ob *UiElement_FindById(u8 *p, u32 i);
 extern void UiList_SetItemDrawCallback(u32 a, void *b);
 extern void UiObj_SetRect(u8 *p, s32 a, s32 b, u32 c, u32 d);
@@ -42,7 +42,7 @@ s32 func_ov007_02140258(u8 *p, u32 *m)
         if (p == 0) {
             rc = 0;
         } else {
-            rc = func_020b1084(p + 0x24, id, 0, p);
+            rc = UiElements_BuildFromLayout(p + 0x24, id, 0, p);
         }
         o = UiElement_FindById(p + 0x24, 7);
         *(u32 *)(p + 0x84) = o->e;

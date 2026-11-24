@@ -75,7 +75,7 @@ extern void func_020b18dc(void *, u32);
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *ClanPub_GetResource(void);
-extern void *func_020b1084(void *a, void *b, u32 c, void *d);
+extern void *UiElements_BuildFromLayout(void *a, void *b, u32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
@@ -150,7 +150,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             break;
         }
         if (o == 0) c = 0;
-        else c = func_020b1084((u8 *)o + 0x24, v, 2, o);
+        else c = UiElements_BuildFromLayout((u8 *)o + 0x24, v, 2, o);
         UiObj_SetRect(o, c->f4, c->f6, c->f8, c->fa);
         UiElement_FindById((u8 *)o + 0x24, 0x15)[2] &= ~0x400000;
         i = 0;

@@ -24,7 +24,7 @@ extern Arr data_ov007_021426fc;
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *ClanPub_GetResource(void);
-extern void *func_020b1084(void *a, void *b, u32 c, void *d);
+extern void *UiElements_BuildFromLayout(void *a, void *b, u32 c, void *d);
 extern void HitRects_Init(void *a);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void HitRects_Add(void *a, void *b, u32 c);
@@ -62,7 +62,7 @@ u32 func_ov007_0213c0d4(Obj *o, u32 *ev)
             break;
         }
         if (o == 0) c = 0;
-        else c = func_020b1084((u8 *)o + 0x24, v, 0xd, o);
+        else c = UiElements_BuildFromLayout((u8 *)o + 0x24, v, 0xd, o);
         *(u32 *)((u8 *)o + 0x80) = 0;
         UiObj_SetRect(o, c->f4, c->f6, c->f8, c->fa);
         HitRects_Init((u8 *)o + 0x84);

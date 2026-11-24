@@ -41,7 +41,7 @@ extern H16 data_ov007_0214226c;
 extern u8 data_ov007_021428ac[];
 
 extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
-extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void *UiElement_FindById(void *a, u32 b);
 extern void UiNumber_SetValue(void *a, u32 b, u32 c);
 extern void UiText_SetMessage(void *a, u32 b, u32 c);
@@ -87,7 +87,7 @@ u32 func_ov007_02133c80(S *a, Msg *m)
         if (a == 0) {
             r = 0;
         } else {
-            r = func_020b1084(a->sub, v, 0x10, a);
+            r = UiElements_BuildFromLayout(a->sub, v, 0x10, a);
         }
         UiNumber_SetValue(UiElement_FindById(a->sub, 0xd), 0, a->f85 + 1);
         UiNumber_SetValue(UiElement_FindById(a->sub, 0xf), 0, a->f86);

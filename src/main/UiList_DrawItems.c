@@ -56,8 +56,8 @@ typedef struct UiListDrawView {
 } UiListDrawView;
 
 extern s32 func_020a4d00(R *a, R *b);
-extern void func_020b1708(void *p);
-extern void func_020b13b4(void *a, void *b, s32 x, s32 y, s32 z);
+extern void UiElements_RestoreEnabledFlags(void *p);
+extern void UiElements_Draw(void *a, void *b, s32 x, s32 y, s32 z);
 
 #define HW_PUSH ((vu32 *)0x4000444)
 
@@ -107,7 +107,7 @@ colbody:
     t14 = list->cellHeight * row;
     px = list->cellWidth * col;
     if (func_020a4d00(&viewportRect, &cellRect) == 0) goto step;
-    func_020b1708(elements);
+    UiElements_RestoreEnabledFlags(elements);
     if (cb(list->drawContext, elements, &cellContext, idx) == 0) {
         (*processedCellCount)++;
         goto next;
@@ -119,7 +119,7 @@ colbody:
     HW_PUSH[0xb] = px;
     HW_PUSH[0xb] = t14;
     HW_PUSH[0xb] = 0;
-    func_020b13b4(elements, &cellContext, (s16)px, (s16)t14, 0x1000);
+    UiElements_Draw(elements, &cellContext, (s16)px, (s16)t14, 0x1000);
     HW_PUSH[1] = 1;
     if (maxB < cellContext.f38) {
         maxB = cellContext.f38;

@@ -19,7 +19,7 @@ extern S4 data_0211a98c;
 extern void OS_SPrintf(char *out, char *fmt, s32 v);
 extern void UiImage_SetTextureRectIndex(O *o, u8 v);
 
-void func_020b0c0c(O *o, s32 base, s32 n, u32 flag, s32 val)
+void UiNumber_UpdateDigitImages(O *o, s32 base, s32 n, u32 flag, s32 val)
 {
     S4 y;
     S5 x;

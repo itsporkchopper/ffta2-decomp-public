@@ -40,7 +40,7 @@ extern G *data_ov006_02136200;
 extern u16 data_ov006_02136100;
 extern s8 data_021318a6;
 extern GP *func_020e89a0(void);
-extern R *func_020b1084(void *, u32, s32, Obj *);
+extern R *UiElements_BuildFromLayout(void *, u32, s32, Obj *);
 extern void UiObj_SetRect(Obj *, s32, s32, u32, u32);
 extern void UiObj_SetDrawPriority(Obj *, s32);
 extern void *UiElement_FindById(void *, s32);
@@ -70,7 +70,7 @@ s32 func_ov006_0213365c(Obj *self, u32 *ev)
         if (self == 0) {
             r = 0;
         } else {
-            r = func_020b1084((u8 *)self + 0x24, t, 1, self);
+            r = UiElements_BuildFromLayout((u8 *)self + 0x24, t, 1, self);
         }
         UiObj_SetRect(self, r->h4, r->h6, r->h8, r->ha);
         UiObj_SetDrawPriority(self, 0x64);

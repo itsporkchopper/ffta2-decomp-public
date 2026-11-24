@@ -24,7 +24,7 @@ typedef struct Tab {
 
 extern void func_020b03a8(Ent *e);
 
-void func_020b17d0(Tab *t)
+void UiElements_RebuildTextBuffers(Tab *t)
 {
     Ent *e;
     s32 i;

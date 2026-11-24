@@ -51,9 +51,9 @@ extern s32 G3X_GetClipMtx(void *buf);
 extern void MTX_Copy44To43_(void *src, void *dst);
 extern void func_0203c118(void);
 extern void G3_LoadMtx44(void);
-extern void func_020b2d28(O *o, Out *out);
+extern void UiObj_GetTransitionRenderParameters(O *o, Out *out);
 extern s32 UiObj_CallHandler(O *o, V3 *v);
-extern void func_020b13b4(void *a, B *b, s32 x, s32 y, s32 z);
+extern void UiElements_Draw(void *a, B *b, s32 x, s32 y, s32 z);
 
 static inline void trans(s32 x, s32 y, s32 z)
 {
@@ -69,7 +69,7 @@ static inline void scale(s32 x, s32 y, s32 z)
     *(vu32 *)0x400046c = z;
 }
 
-B *func_020b2dc0(O *o, B *p)
+B *UiObj_RenderWithContext(O *o, B *p)
 {
     V3 va = data_0211a9ec;
     V3 vb = data_0211a9f8;
@@ -79,7 +79,7 @@ B *func_020b2dc0(O *o, B *p)
     s32 sa;
     s32 sb;
 
-    func_020b2d28(o, &out);
+    UiObj_GetTransitionRenderParameters(o, &out);
     data_02130f4c.f48 = (out.z * p->f3c) >> 7;
     data_02130f4c.f3c = 0;
     data_02130f4c.f3e = 0;
@@ -113,7 +113,7 @@ B *func_020b2dc0(O *o, B *p)
     UiObj_CallHandler(o, &va);
     if (o->f40) {
         o->f36 = 0;
-        func_020b13b4(o->f24, o->f44, 0, 0, o->f64);
+        UiElements_Draw(o->f24, o->f44, 0, 0, o->f64);
     }
     o->f44->f38 += 1;
     o->f44->f34 -= 100;

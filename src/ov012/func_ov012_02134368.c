@@ -6,7 +6,7 @@ typedef struct { u16 a[8]; } T;
 extern T data_ov012_021374dc;
 extern u16 data_ov012_021374d4[];
 extern u16 data_ov012_021374d8[];
-extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
+extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
 extern u8 *UiElement_FindById(u8 *, u32);
 extern void UiText_SetMessage(u8 *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u8);
@@ -26,7 +26,7 @@ s32 func_ov012_02134368(O *self, u32 *msg) {
         s32 i;
         *((u8 *)self + 0x84) = msg[1];
         id = msg[2];
-        x = self ? func_020b1084((u8 *)self + 0x24, id, 9, (u8 *)self) : 0;
+        x = self ? UiElements_BuildFromLayout((u8 *)self + 0x24, id, 9, (u8 *)self) : 0;
         UiText_SetMessage(UiElement_FindById((u8 *)self + 0x24, 0), data_ov012_021374d4[*((u8 *)self + 0x84)], 0);
         i = 0;
         goto cond;

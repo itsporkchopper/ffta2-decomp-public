@@ -45,7 +45,7 @@ typedef struct {
 extern struct { u8 pad[8]; u8 *g; } gAuction;
 extern s32 Stub_ReturnZero(Obj *, s32);
 extern void UiObj_SetRect(Obj *, s32, s32, s32, s32);
-extern void *func_020b1084(void *, void *, s32, void *);
+extern void *UiElements_BuildFromLayout(void *, void *, s32, void *);
 extern void *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiObj_ShowTree(Obj *);
@@ -76,7 +76,7 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
         if (o == 0) {
             r = 0;
         } else {
-            r = func_020b1084((u8 *)o + 0x24, arg, 6, o);
+            r = UiElements_BuildFromLayout((u8 *)o + 0x24, arg, 6, o);
         }
         {
             s16 *q = r;

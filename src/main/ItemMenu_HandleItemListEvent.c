@@ -53,7 +53,7 @@ typedef struct {
 extern struct { u32 f0; u32 f4; Q *f8; } data_02132410;
 extern const Pt data_0211b818[4];
 extern u8 data_0211e1ec[];
-extern T *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern T *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern E *UiElement_FindById(void *a, s32 id);
 extern void UiList_SetItemDrawCallback(void *w, void *fn);
@@ -91,7 +91,7 @@ s32 ItemMenu_HandleItemListEvent(O *o, s32 *m)
         if (o == 0) {
             t = 0;
         } else {
-            t = func_020b1084((u8 *)o + 0x24, k, 3, o);
+            t = UiElements_BuildFromLayout((u8 *)o + 0x24, k, 3, o);
         }
         UiObj_SetRect(o, t->h4, t->h6, t->h8, t->ha);
         w = UiElement_FindById((u8 *)o + 0x24, 0x3f)->f14;

@@ -30,7 +30,7 @@ extern const S16 data_0211b104;
 
 extern s32 ResourceLoad_Start(const char *a, s32 b, void *c);
 extern s32 func_020e51f0(s32 a, const char *b);
-extern Q *func_020b1084(void *a, s32 b, s32 c, void *d);
+extern Q *UiElements_BuildFromLayout(void *a, s32 b, s32 c, void *d);
 extern u8 *UiElement_FindById(void *p, s32 n);
 extern void UiList_SetItemDrawCallback(void *a, void *b);
 extern void func_020df370(void);
@@ -79,7 +79,7 @@ s32 func_020df578(O *self, M *m)
     case 7:
         h = func_020e51f0(self->f8c, data_0211e0e0);
         if (self == 0) q = 0;
-        else q = func_020b1084((u8 *)self + 0x24, h, 0xa, self);
+        else q = UiElements_BuildFromLayout((u8 *)self + 0x24, h, 0xa, self);
         self->f88 = *(O **)(UiElement_FindById((u8 *)self + 0x24, 0x16) + 0x14);
         UiList_SetItemDrawCallback(self->f88, func_020df370);
         func_020df488(self);

@@ -2,7 +2,7 @@
 
 #pragma opt_propagation off
 
-u16 func_020b0654(u16 c1, u8 k, u16 c2)
+u16 UiColor_ModulateRgb15(u16 c1, u8 k, u16 c2)
 {
     u8 r1, g1, b1;
     u8 r, g, b;

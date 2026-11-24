@@ -20,7 +20,7 @@ typedef struct {
 } O;
 typedef struct { u16 h[8]; } Tab;
 extern const u8 data_0211b61a[];
-extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
 extern void func_020fd948(O *o);
 extern void func_020fdcf8(O *o);
@@ -51,7 +51,7 @@ s32 func_020fddb8(O *o, M *m)
         o->f98.b2 = 0;
         id = d->f10;
         if (o == 0) p = 0;
-        else p = func_020b1084((u8 *)o + 0x24, id, 4, o);
+        else p = UiElements_BuildFromLayout((u8 *)o + 0x24, id, 4, o);
         e = UiElement_FindById((u8 *)o + 0x24, 0x3e);
         e->f8 |= 0x40000000;
         func_020fd948(o);

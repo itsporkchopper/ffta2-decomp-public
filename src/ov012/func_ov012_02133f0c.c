@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0xc4]; s32 pp : 4; s32 f : 1; } P;
 
-extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
+extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
 extern u8 *UiElement_FindById(u8 *, u32);
 extern void UiList_SetItemDrawCallback(u8 *, u32);
 extern void UiObj_SetHitTestEnabled(u8 *, s32);
@@ -27,7 +27,7 @@ s32 func_ov012_02133f0c(u8 *self, u32 *msg) {
         u8 *o;
         *(u32 *)(self + 0x80) = s[5];
         k = s[0];
-        x = self ? func_020b1084(self + 0x24, id, k, self) : 0;
+        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;
         o = UiElement_FindById(self + 0x24, s[3]);
         *(u32 *)(self + 0x7c) = *(u32 *)(o + 0x14);
         if (s[4] != 0) UiList_SetItemDrawCallback(*(u8 **)(self + 0x7c), s[4]);

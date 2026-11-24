@@ -37,7 +37,7 @@ typedef struct {
 
 extern const L data_0211b8a8;
 
-extern Z *func_020b1084(void *a, void *b, s32 c, void *d);
+extern Z *UiElements_BuildFromLayout(void *a, void *b, s32 c, void *d);
 extern void ItemSelect_SetItemHelp(void *o, u32 v);
 extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
 extern void UiObj_ConfigureTransitions(void *o, void *p);
@@ -60,7 +60,7 @@ u32 ItemSelect_HandleHelpPanelEvent(O *o, Msg *m)
         if (o == 0) {
             z = 0;
         } else {
-            z = func_020b1084(o->f24, fp, 0x14, o);
+            z = UiElements_BuildFromLayout(o->f24, fp, 0x14, o);
         }
         *(u32 *)((u8 *)o + 0x80) = 0;
         ItemSelect_SetItemHelp(o, a->h0);

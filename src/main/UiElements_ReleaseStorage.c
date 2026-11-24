@@ -15,7 +15,7 @@ typedef struct {
 extern void func_020aff20(El *e);
 extern void Mem_Free(void *p);
 
-void func_020b133c(O *o)
+void UiElements_ReleaseStorage(O *o)
 {
     El **p;
     u32 i;

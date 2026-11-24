@@ -65,10 +65,10 @@ typedef struct {
 } W;
 
 extern X *UiTexture_GetRect(A *a, u32 b);
-extern u32 func_020b060c(O *o);
-extern u32 func_020b05dc(O *o);
+extern u32 UiImage_GetTextureAddress(O *o);
+extern u32 UiImage_GetPaletteAddress(O *o);
 extern u16 UiColor_Get(s32 a);
-extern u16 func_020b0654(u16 a, u8 b, u16 c);
+extern u16 UiColor_ModulateRgb15(u16 a, u8 b, u16 c);
 
 static inline void Tr(s32 x, s32 y, s32 z)
 {
@@ -77,7 +77,7 @@ static inline void Tr(s32 x, s32 y, s32 z)
     *(vu32 *)0x04000470 = z;
 }
 
-void func_020b0734(O *o, B *b, W *w)
+void UiImage_DrawQuad(O *o, B *b, W *w)
 {
     u8 b3f = b->b3f;
     D *d = o->d;
@@ -129,7 +129,7 @@ void func_020b0734(O *o, B *b, W *w)
             w->f28 = t1 - 0x800;
         }
         {
-            u32 tex = func_020b060c(o);
+            u32 tex = UiImage_GetTextureAddress(o);
             u32 fl;
             switch (o->f28) {
             default:
@@ -142,7 +142,7 @@ void func_020b0734(O *o, B *b, W *w)
         }
         {
             u32 t = a->b6;
-            *(vu32 *)0x040004ac = func_020b05dc(o) >> (4 - (t == 2));
+            *(vu32 *)0x040004ac = UiImage_GetPaletteAddress(o) >> (4 - (t == 2));
         }
     } else {
         w->f0 = 0;
@@ -163,7 +163,7 @@ void func_020b0734(O *o, B *b, W *w)
     *(vu32 *)0x0400046c = 0x1000;
     *(vu32 *)0x0400046c = 0x1000;
     h9 = o->h1e;
-    c1 = func_020b0654(UiColor_Get(((u8 *)o)[0x18]), b3f, h9);
+    c1 = UiColor_ModulateRgb15(UiColor_Get(((u8 *)o)[0x18]), b3f, h9);
     switch (((u8 *)o)[0x20]) {
     case 0:
     default:
@@ -173,12 +173,12 @@ void func_020b0734(O *o, B *b, W *w)
         break;
     case 1:
         c3 = c1;
-        c2 = col = func_020b0654(UiColor_Get(((u8 *)o)[0x19]), b3f, h9);
+        c2 = col = UiColor_ModulateRgb15(UiColor_Get(((u8 *)o)[0x19]), b3f, h9);
         break;
     case 2:
         c2 = c1;
         c3 = c1;
-        c1 = col = func_020b0654(UiColor_Get(((u8 *)o)[0x19]), b3f, h9);
+        c1 = col = UiColor_ModulateRgb15(UiColor_Get(((u8 *)o)[0x19]), b3f, h9);
         break;
     }
     *(vu32 *)0x04000500 = 1;

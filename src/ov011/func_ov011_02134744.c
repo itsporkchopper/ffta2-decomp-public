@@ -49,7 +49,7 @@ typedef struct {
 
 extern const u32 data_ov011_02143c4c[];
 extern void func_020b18dc(void *, s32);
-extern u16 *func_020b1084(void *, u32, u16, void *);
+extern u16 *UiElements_BuildFromLayout(void *, u32, u16, void *);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern u8 *UiElement_FindById(void *, u16);
 extern void UiList_InitHitRects(void *, void *, s32, s32);
@@ -61,7 +61,7 @@ static inline u16 *getr(Self *self, u32 wc, u16 h4) {
     if (self == 0) {
         return 0;
     }
-    return func_020b1084(self->x24, wc, h4, self);
+    return UiElements_BuildFromLayout(self->x24, wc, h4, self);
 }
 
 void func_ov011_02134744(Self *self, u32 *msg) {

@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x24]; u8 sub[0x5a]; s16 f7e; } P;
 typedef struct { u32 pad[6]; P *f18; } G;
 extern G gUiWindows;
 extern void *UiElement_FindById(void *, u32);
-extern void func_020b0c0c(void *, u32, u32, u32, s32);
+extern void UiNumber_UpdateDigitImages(void *, u32, u32, u32, s32);
 void func_020e0950(s32 a)
 {
     s32 r5;
@@ -14,7 +14,7 @@ void func_020e0950(s32 a)
     if (a < 0) a = 0;
     r5 = a / 16;
     if (r5 > 99) r5 = 99;
-    func_020b0c0c(UiElement_FindById(gUiWindows.f18->sub, 2), 3, 2, 0, r5);
+    UiNumber_UpdateDigitImages(UiElement_FindById(gUiWindows.f18->sub, 2), 3, 2, 0, r5);
     r5 = (a % 16 * 10) / 16;
-    func_020b0c0c(UiElement_FindById(gUiWindows.f18->sub, 5), 3, 1, 0, r5);
+    UiNumber_UpdateDigitImages(UiElement_FindById(gUiWindows.f18->sub, 5), 3, 1, 0, r5);
 }

@@ -8,7 +8,7 @@ extern s32 Text_GetLineWidth(u32, u32);
 extern s32 func_020aff7c(O *);
 extern void func_0204d344(Q *);
 #pragma opt_propagation off
-void func_020affac(O *o, P *p)
+void UiText_DrawElement(O *o, P *p)
 {
     Q q;
     s32 s;

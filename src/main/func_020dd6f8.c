@@ -55,7 +55,7 @@ extern P *UiElement_FindById(void *p, s32 v);
 extern void UiImage_SetPaletteIndex(P *p, s32 v);
 extern void UiImage_SetTextureRectIndex(P *p, s32 v);
 extern void func_020b0458(P *p, u8 v);
-extern void func_020b0c0c(P *p, s32 a, s32 b, s32 c, s32 d);
+extern void UiNumber_UpdateDigitImages(P *p, s32 a, s32 b, s32 c, s32 d);
 extern u32 BattleSlot_GetProperty(u32 h, s32 v);
 extern u16 *UiTexture_GetRect(u32 a, u8 b);
 
@@ -125,7 +125,7 @@ b2:
 c2:
     if (i < 2) goto b2;
     p = UiElement_FindById(o->f24, t->he);
-    func_020b0c0c(p, 0, 2, 0, Unit_GetProperty(o->f80, 0xe));
+    UiNumber_UpdateDigitImages(p, 0, 2, 0, Unit_GetProperty(o->f80, 0xe));
     n = Unit_GetProperty(o->f80, 0x1d);
     i = 0;
     goto c3;
@@ -141,7 +141,7 @@ c3:
     if (i < 3) goto b3;
     if (n <= 0x3e7) {
         p = UiElement_FindById(o->f24, t->h12[0]);
-        func_020b0c0c(p, 0, 3, 0, n);
+        UiNumber_UpdateDigitImages(p, 0, 3, 0, n);
     }
     UiImage_SetPaletteIndex(UiElement_FindById(o->f24, t->h18), v);
     n = Unit_GetProperty(o->f80, 0x1e);
@@ -159,7 +159,7 @@ c4:
     if (i < 3) goto b4;
     if (n <= 0x3e7) {
         p = UiElement_FindById(o->f24, t->h1a[0]);
-        func_020b0c0c(p, 0xc, 3, 0, n);
+        UiNumber_UpdateDigitImages(p, 0xc, 3, 0, n);
     }
     i = 0;
     goto c5;
@@ -169,7 +169,7 @@ b5:
 c5:
     if (i < 3) goto b5;
     p = UiElement_FindById(o->f24, t->h20[0]);
-    func_020b0c0c(p, 0, 3, 0, Unit_GetProperty(o->f80, 0x1f));
+    UiNumber_UpdateDigitImages(p, 0, 3, 0, Unit_GetProperty(o->f80, 0x1f));
     UiImage_SetPaletteIndex(UiElement_FindById(o->f24, t->h26), v);
     i = 0;
     goto c6;
@@ -179,7 +179,7 @@ b6:
 c6:
     if (i < 3) goto b6;
     p = UiElement_FindById(o->f24, t->h28[0]);
-    func_020b0c0c(p, 0xc, 3, 0, Unit_GetProperty(o->f80, 0x20));
+    UiNumber_UpdateDigitImages(p, 0xc, 3, 0, Unit_GetProperty(o->f80, 0x20));
     if (o->b85 == 1) {
         u32 k;
         if (o->a3 != 0) {

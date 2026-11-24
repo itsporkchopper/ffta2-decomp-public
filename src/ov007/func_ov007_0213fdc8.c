@@ -10,7 +10,7 @@ typedef struct Tg { u8 pad[0x7c]; u32 f7c; } Tg;
 
 extern Tbl data_ov007_02142800;
 extern void func_ov007_0213f8f0();
-extern Rc *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
+extern Rc *UiElements_BuildFromLayout(u8 *p, u32 a, u32 b, u8 *c);
 extern Ob *UiElement_FindById(u8 *p, u32 i);
 extern void UiList_SetItemDrawCallback(u32 a, void *b);
 extern void func_020b3be0(u32 a, u32 b, u32 c, u32 d);
@@ -40,7 +40,7 @@ s32 func_ov007_0213fdc8(u8 *p, s32 *m)
         if (p == 0) {
             rc = 0;
         } else {
-            rc = func_020b1084(p + 0x24, id, 2, p);
+            rc = UiElements_BuildFromLayout(p + 0x24, id, 2, p);
         }
         o = UiElement_FindById(p + 0x24, 0);
         *(u32 *)(p + 0x88) = o->e;

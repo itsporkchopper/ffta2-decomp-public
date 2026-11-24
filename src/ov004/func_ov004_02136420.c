@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *gAuction[];
-extern u8 *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern u8 *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern void UiObj_SetRect(void *self, s32 a, s32 b, u32 c, u32 d);
 extern void *UiElement_FindById(void *a, s32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
@@ -32,7 +32,7 @@ s32 func_ov004_02136420(T *self, s32 *msg)
         if (self == 0) {
             r = 0;
         } else {
-            r = func_020b1084(self->sub, arg, 1, self);
+            r = UiElements_BuildFromLayout(self->sub, arg, 1, self);
         }
         UiObj_SetRect(self, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 0xa));
         self->f7d = 0;

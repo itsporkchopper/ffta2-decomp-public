@@ -21,12 +21,12 @@ typedef struct {
 } R;
 
 extern G *gTitle;
-extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
 extern W *UiElement_FindById(void *a, u32 b);
 extern void func_020b0bb8(void *a, u32 b);
-extern void func_020b0e14(void *a);
+extern void UiImage_UpdatePolygonId(void *a);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
 u32 func_ov010_02133cb8(u8 *a, u32 *b)
@@ -38,7 +38,7 @@ u32 func_ov010_02133cb8(u8 *a, u32 *b)
         if (a == 0) {
             r = 0;
         } else {
-            r = func_020b1084(a + 0x24, v, 2, a);
+            r = UiElements_BuildFromLayout(a + 0x24, v, 2, a);
         }
         UiObj_SetRect(a, r->h4, r->h6, r->h8, r->ha);
         UiObj_ShowTree(a);
@@ -47,7 +47,7 @@ u32 func_ov010_02133cb8(u8 *a, u32 *b)
     case 8: {
         W *w = UiElement_FindById(a + 0x24, 0);
         func_020b0bb8(w, gTitle->w108 & 0xff);
-        func_020b0e14(w);
+        UiImage_UpdatePolygonId(w);
         w->w8 |= 0x400000;
         break;
     }

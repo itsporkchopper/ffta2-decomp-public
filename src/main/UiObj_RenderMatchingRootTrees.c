@@ -30,13 +30,13 @@ typedef struct { T *a[0x1c]; T *t[0x1c]; } Tab;
 extern Tab (data_02130fc8);
 extern void MTX_Identity43_(B *b);
 extern void MI_Copy48B(B *src, B *dst);
-extern B *func_020b2dc0(T *t, B *b);
+extern B *UiObj_RenderWithContext(T *t, B *b);
 extern T *UiObj_StepPreorderCursor(T *t, T **out);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void func_020b2ff0(u32 a)
+void UiObj_RenderMatchingRootTrees(u32 a)
 {
     E e[4];
     T *n;
@@ -65,7 +65,7 @@ ibody:
     if (o->f4 != 0) goto inext;
     if (o->g2 == 0) goto inext;
     if (o->f6b != a) goto inext;
-    u = func_020b2dc0(o, pb0);
+    u = UiObj_RenderWithContext(o, pb0);
     pb0->f38 = u->f38;
     if (o->f18 == 0) goto inext;
     pb = &e[1].b;
@@ -104,7 +104,7 @@ kdone:
             flag = 1;
         }
         if (n == 0) continue;
-        u2 = func_020b2dc0(n, &e[idx].b);
+        u2 = UiObj_RenderWithContext(n, &e[idx].b);
         *(s32 *)((u8 *)&e[0].b.f38 + cnt * 0x44) = u2->f38;
         e[0].b.f38 = u2->f38;
         if (flag == 0) continue;

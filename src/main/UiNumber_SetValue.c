@@ -4,7 +4,7 @@ typedef struct { u32 pad[2]; Fl fl; } Ch;
 typedef struct { u8 pad[4]; u8 f4; u8 pad2[0xc]; u8 f11; s16 f12; } D;
 typedef struct { u32 pad; Ch **arr; } X;
 typedef struct { D *d; X *x; Fl fl; u8 pad[0x11]; u8 f1d; } O;
-extern void func_020b0c0c(Ch *, s32, u32, u32, u32);
+extern void UiNumber_UpdateDigitImages(Ch *, s32, u32, u32, u32);
 void UiNumber_SetValue(O *o, u32 a, u32 b)
 {
     D *d = o->d;
@@ -20,5 +20,5 @@ void UiNumber_SetValue(O *o, u32 a, u32 b)
             a |= 1;
         }
     }
-    func_020b0c0c(x->arr[base], d->f12, o->f1d, a, b);
+    UiNumber_UpdateDigitImages(x->arr[base], d->f12, o->f1d, a, b);
 }

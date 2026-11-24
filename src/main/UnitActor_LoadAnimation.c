@@ -1,32 +1,32 @@
 #include "types.h"
 
-typedef struct { u8 pad[0x144]; u32 f144; } I;
-typedef struct { u8 pad[0x10]; I *p10; } N;
-typedef struct { u8 pad[0x74]; N *f74; u8 pad2[0x62]; u16 fda; } O;
+typedef struct { u8 pad[0x144]; u32 animationFlags; } AnimationFlagsAccess;
+typedef struct { u8 pad[0x10]; AnimationFlagsAccess *animation; } AnimationCacheEntryAccess;
+typedef struct { u8 pad[0x74]; AnimationCacheEntryAccess *animationEntry; u8 pad2[0x62]; u16 actorFlags; } ActorAnimationAccess;
 
-extern u32 UnitActor_ArePaletteUpdatesEnabled(O *);
-extern u32 UnitActor_GetDirection(O *);
-extern u32 func_02058bd8(void *, O *, u32, u32, u32, u32, u32, u32, u32);
-extern void UnitActor_SetPaletteUpdatesEnabled(O *, u32);
-extern void *UnitActor_GetUnit(O *);
+extern u32 UnitActor_ArePaletteUpdatesEnabled(ActorAnimationAccess *);
+extern u32 UnitActor_GetDirection(ActorAnimationAccess *);
+extern u32 func_02058bd8(void *, ActorAnimationAccess *, u32, u32, u32, u32, u32, u32, u32);
+extern void UnitActor_SetPaletteUpdatesEnabled(ActorAnimationAccess *, u32);
+extern void *UnitActor_GetUnit(ActorAnimationAccess *);
 extern u32 func_02065d80(void *);
 extern u32 func_02065d94(void *);
-extern void func_0206606c(O *, u32);
-extern void func_0205eb34(O *, u32);
+extern void func_0206606c(ActorAnimationAccess *, u32);
+extern void func_0205eb34(ActorAnimationAccess *, u32);
 
-u32 UnitActor_LoadAnimation(void *w, O *o, u32 a, u32 b, u32 c, u32 d)
+u32 UnitActor_LoadAnimation(void *manager, ActorAnimationAccess *actor, u32 animationId, u32 b, u32 c, u32 d)
 {
-    u32 t, r;
-    t = UnitActor_ArePaletteUpdatesEnabled(o);
-    r = func_02058bd8(w, o, a, b, 0, c, UnitActor_GetDirection(o), d, t);
-    if (r == 0) return r;
-    UnitActor_SetPaletteUpdatesEnabled(o, t);
-    if (func_02065d80(UnitActor_GetUnit(o)) == 2) {
-        if (func_02065d94(UnitActor_GetUnit(o)) == 0) {
-            o->f74->p10->f144 |= 0x80000;
+    u32 paletteUpdatesEnabled, loadResult;
+    paletteUpdatesEnabled = UnitActor_ArePaletteUpdatesEnabled(actor);
+    loadResult = func_02058bd8(manager, actor, animationId, b, 0, c, UnitActor_GetDirection(actor), d, paletteUpdatesEnabled);
+    if (loadResult == 0) return loadResult;
+    UnitActor_SetPaletteUpdatesEnabled(actor, paletteUpdatesEnabled);
+    if (func_02065d80(UnitActor_GetUnit(actor)) == 2) {
+        if (func_02065d94(UnitActor_GetUnit(actor)) == 0) {
+            actor->animationEntry->animation->animationFlags |= 0x80000;
         }
     }
-    func_0206606c(o, (o->fda & 4) != 0);
-    func_0205eb34(o, (o->fda & 0x10) != 0);
-    return r;
+    func_0206606c(actor, (actor->actorFlags & 4) != 0);
+    func_0205eb34(actor, (actor->actorFlags & 0x10) != 0);
+    return loadResult;
 }

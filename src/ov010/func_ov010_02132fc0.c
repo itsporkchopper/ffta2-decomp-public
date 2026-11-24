@@ -22,7 +22,7 @@ typedef struct {
 } R;
 
 extern G *gTitle;
-extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
 extern W *UiElement_FindById(void *a, u32 b);
@@ -39,7 +39,7 @@ u32 func_ov010_02132fc0(u8 *a, u32 *b)
         if (a == 0) {
             r = 0;
         } else {
-            r = func_020b1084(a + 0x24, v, 0, a);
+            r = UiElements_BuildFromLayout(a + 0x24, v, 0, a);
         }
         UiObj_SetRect(a, r->h4, r->h6, r->h8, r->ha);
         UiObj_ShowTree(a);

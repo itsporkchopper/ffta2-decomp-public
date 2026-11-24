@@ -6,7 +6,7 @@ typedef struct T { u8 p0[4]; s16 s4; s16 s6; u16 u8; u16 ua; } T;
 typedef struct O { u8 pad[0x7c]; Pc *p; u8 p80[1]; } O;
 typedef struct G { u8 pad0[0x38]; s32 v38; u8 pad1[0x3f3 - 0x3c]; u8 f3f3; } G;
 extern G *gAuctionSub;
-extern T *func_020b1084(void *, s32, s32, void *);
+extern T *UiElements_BuildFromLayout(void *, s32, s32, void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern u8 *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
@@ -47,7 +47,7 @@ L1:
         if (o == 0) {
             t = 0;
         } else {
-            t = func_020b1084((u8 *)o + 0x24, v, 8, o);
+            t = UiElements_BuildFromLayout((u8 *)o + 0x24, v, 8, o);
         }
         UiObj_SetRect(o, t->s4, t->s6, t->u8, t->ua);
         o->p = *(Pc **)(UiElement_FindById((u8 *)o + 0x24, 0x15) + 0x14);

@@ -28,7 +28,7 @@ extern Tab data_02130fc8;
 extern s32 UiObj_CallHandler(T *t, void *v);
 extern T *UiObj_StepPreorderCursor(T *t, T **out);
 extern void UiObj_ReleaseTreeRecords(T *t);
-extern void func_020b15b0(void *p);
+extern void UiElements_UpdateImageOffsets(void *p);
 
 #pragma opt_strength_reduction off
 void func_020b2968(u32 a)
@@ -50,7 +50,7 @@ body:
     if (o->g7 == 0 && o->f6b == a) {
         UiObj_CallHandler(o, &v);
         if (o->h0 != 0 && o->h2 != 0) {
-            func_020b15b0((u8 *)o + 0x24);
+            UiElements_UpdateImageOffsets((u8 *)o + 0x24);
         }
     }
     if (o->f18 == 0) goto next;
@@ -61,7 +61,7 @@ body:
         if (n->g7 == 0 && n->f6b == a) {
             UiObj_CallHandler(n, &v);
             if (n->h0 != 0 && n->h2 != 0) {
-                func_020b15b0((u8 *)n + 0x24);
+                UiElements_UpdateImageOffsets((u8 *)n + 0x24);
             }
         }
     }

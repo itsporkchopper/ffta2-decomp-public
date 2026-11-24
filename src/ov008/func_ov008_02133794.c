@@ -13,7 +13,7 @@ typedef struct { u16 h[8]; } T;
 
 extern const T data_ov008_02139a4c;
 extern u32 func_02107120(void);
-extern Q *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern Q *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(S *s, T *t);
 extern u32 UiElement_FindById(void *a, u32 b);
@@ -33,7 +33,7 @@ u32 func_ov008_02133794(S *s, u32 *m)
         if (s == 0) {
             q = 0;
         } else {
-            q = func_020b1084(s->x, r, 0xb, s);
+            q = UiElements_BuildFromLayout(s->x, r, 0xb, s);
         }
         UiObj_SetRect(s, q->h4, q->h6, q->h8, q->ha);
         t = data_ov008_02139a4c;

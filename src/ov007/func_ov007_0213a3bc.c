@@ -27,11 +27,11 @@ typedef struct {
     u8 v;
 } Ent;
 extern void *UiElement_FindById(void *a, u32 b);
-extern void func_020b0dd4(void *a, u32 b, u32 c, u32 d);
+extern void UiImage_QueueTextureUpload(void *a, u32 b, u32 c, u32 d);
 extern void UiImage_SetPaletteIndex(void *a, u32 b);
 extern void UiText_SetMessage(void *a, u32 b, u32 c);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
-extern void func_020b0c0c(void *a, u32 b, u32 c, u32 d, u32 e);
+extern void UiNumber_UpdateDigitImages(void *a, u32 b, u32 c, u32 d, u32 e);
 
 u32 func_ov007_0213a3bc(S *a, void *b, u32 c, u32 d) {
     Ent *t;
@@ -65,7 +65,7 @@ u32 func_ov007_0213a3bc(S *a, void *b, u32 c, u32 d) {
     o = UiElement_FindById(b, 3);
     o->f22 = e;
     if (e) {
-        func_020b0dd4(o, 0, p9, 0x80);
+        UiImage_QueueTextureUpload(o, 0, p9, 0x80);
         UiImage_SetPaletteIndex(o, p10);
     }
     o = UiElement_FindById(b, 4);
@@ -75,7 +75,7 @@ u32 func_ov007_0213a3bc(S *a, void *b, u32 c, u32 d) {
     }
     UiElement_SetVisibleWithChildren(UiElement_FindById(b, 5), e);
     if (e) {
-        func_020b0c0c(UiElement_FindById(b, 6), 0x18, 2, 0, t->v);
+        UiNumber_UpdateDigitImages(UiElement_FindById(b, 6), 0x18, 2, 0, t->v);
     }
     if (a->f6) {
         o = UiElement_FindById(b, 0);

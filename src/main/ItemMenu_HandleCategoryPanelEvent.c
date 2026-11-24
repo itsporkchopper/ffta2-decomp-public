@@ -46,7 +46,7 @@ typedef struct { u8 b0 : 1; } Fl;
 
 extern H data_02132410;
 extern const Q data_0211b7f8;
-extern P *func_020b1084(void *, u32, u32, void *);
+extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
 extern E *UiElement_FindById(void *, u32);
 extern void HitRects_Init(void *);
@@ -70,7 +70,7 @@ s32 ItemMenu_HandleCategoryPanelEvent(S *self, M *msg)
         if (self == 0) {
             p = 0;
         } else {
-            p = func_020b1084(self->f24, k, 2, self);
+            p = UiElements_BuildFromLayout(self->f24, k, 2, self);
         }
         UiObj_SetRect(self, p->f4, p->f6, p->f8, p->fa);
         self->e88[0] = UiElement_FindById(self->f24, 0xf);

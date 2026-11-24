@@ -4,7 +4,7 @@ typedef struct { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } T;
 typedef struct { u8 pad[0x6b]; u8 f6b; u8 pad2[4]; u32 f70; } O;
 typedef struct { u8 pad[0x4c]; u32 f4c; } X;
 extern u8 *gWorldMap;
-extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern u32 UiElement_FindById(void *a, u32 b);
 extern void func_020afd68(u32 a);
@@ -25,7 +25,7 @@ u32 func_ov003_02135eb8(O *a, u32 *b)
         if (a == 0) {
             t = 0;
         } else {
-            t = func_020b1084((u8 *)a + 0x24, f, 0xe, a);
+            t = UiElements_BuildFromLayout((u8 *)a + 0x24, f, 0xe, a);
         }
         UiObj_SetRect(a, t->a, t->b, t->c, t->d);
         if (a != 0) a->f70 = 0x20000;

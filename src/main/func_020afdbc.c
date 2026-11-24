@@ -4,7 +4,7 @@ typedef struct { u32 pad[2]; Fl fl; } Ch;
 typedef struct { u8 pad[4]; u8 f4; } D;
 typedef struct { u32 pad; Ch **arr; } X;
 typedef struct { D *d; X *x; Fl fl; u8 pad[0x12]; u16 f1e; } O;
-extern void func_020b0e40(Ch *);
+extern void UiImage_ClearPolygonId(Ch *);
 void func_020afdbc(O *o)
 {
     X *x = o->x;
@@ -17,7 +17,7 @@ b:
     {
         Ch *ch = x->arr[i];
         if (ch->fl.kind == 2) {
-            func_020b0e40(ch);
+            UiImage_ClearPolygonId(ch);
         }
     }
     i++;

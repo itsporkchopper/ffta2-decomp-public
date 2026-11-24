@@ -11,7 +11,7 @@ extern u8 *gAuctionSub;
 extern T16 data_ov005_02138cd6;
 
 extern void func_020b18dc(void *, u32);
-extern P *func_020b1084(void *, u32, u32, void *);
+extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern u32 *UiElement_FindById(void *, u32);
 extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiList_ConfigureGrid(void *, s32, u32, u32);
@@ -60,7 +60,7 @@ s32 func_ov005_0213387c(Obj *o, s32 *msg)
         {
             u32 x = *(u32 *)(gAuctionSub + 0x38);
             if (o != 0) {
-                p = func_020b1084(&o->pad[0x24], x, 0, o);
+                p = UiElements_BuildFromLayout(&o->pad[0x24], x, 0, o);
             } else {
                 p = 0;
             }

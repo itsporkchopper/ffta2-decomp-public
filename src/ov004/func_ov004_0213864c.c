@@ -3,7 +3,7 @@
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 typedef struct { u32 w[2]; u32 a : 22; u32 f : 1; } F;
-extern u8 *func_020b1084(u8 *, u32, int, u8 *);
+extern u8 *UiElements_BuildFromLayout(u8 *, u32, int, u8 *);
 extern void UiObj_SetRect(u8 *, int, int, int, int);
 extern void UiObj_SetDrawPriority(u8 *, int);
 extern void UiObj_ShowTree(u8 *);
@@ -20,7 +20,7 @@ int func_ov004_0213864c(u8 *obj, int *arg)
         if (obj == 0) {
             r = 0;
         } else {
-            r = func_020b1084(obj + 0x24, v, 4, obj);
+            r = UiElements_BuildFromLayout(obj + 0x24, v, 4, obj);
         }
         UiObj_SetRect(obj, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 10));
         UiObj_SetDrawPriority(obj, 0x64);

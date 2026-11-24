@@ -16,7 +16,7 @@ typedef struct {
     u16 h10;
 } O;
 
-void func_020b0d4c(O *o, u32 n)
+void UiImage_SetWidthPercent(O *o, u32 n)
 {
     u32 t = o->d->h0c;
     u16 v;

@@ -7,7 +7,7 @@ typedef struct { u8 pad[4]; s16 s4; s16 s6; u16 h8; u16 ha; } P;
 extern u8 *gAuctionSub;
 extern T16 data_ov005_02138d06;
 
-extern P *func_020b1084(void *, u32, u32, void *);
+extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void *UiElement_FindById(void *, u32);
 extern void UiNumber_SetValue(void *, u32, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
@@ -24,7 +24,7 @@ s32 func_ov005_021343f4(Obj *o, s32 *msg)
     case 1: {
         u32 x = *(u32 *)(gAuctionSub + 0x38);
         if (o != 0) {
-            p = func_020b1084(o->sub24, x, 2, o);
+            p = UiElements_BuildFromLayout(o->sub24, x, 2, o);
         } else {
             p = 0;
         }

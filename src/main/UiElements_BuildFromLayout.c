@@ -57,20 +57,20 @@ typedef struct {
 
 extern H *func_020a3ad8(u32 a, u32 b);
 extern Sr *func_020afa98();
-extern s32 func_020b103c(u32 t);
-extern s32 func_020b0ff4(u32 t);
+extern s32 UiElement_GetRuntimeSize(u32 t);
+extern s32 UiElement_GetDescriptorSize(u32 t);
 extern El **Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020afac4(El *e, u32 a);
 extern void func_020afea8(El *e, u32 a);
-extern void func_020b04a4(El *e, u32 a, s32 k);
-extern void func_020b0e4c(El *e, u32 a, u32 x);
+extern void UiImage_InitFromDescriptor(El *e, u32 a, s32 k);
+extern void UiElement_InitChildList(El *e, u32 a, u32 x);
 extern u16 func_020afe18(El *e);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
-H *func_020b1084(C *c_, u32 a_, u32 id, u32 arg)
+H *UiElements_BuildFromLayout(C *c_, u32 a_, u32 id, u32 arg)
 {
     El *e2;
     Sr *p;
@@ -95,8 +95,8 @@ H *func_020b1084(C *c_, u32 a_, u32 id, u32 arg)
     i = 0;
     goto c1;
 b1:
-    sz += func_020b103c(p->b5);
-    p = (Sr *)((u8 *)p + func_020b0ff4(p->b5));
+    sz += UiElement_GetRuntimeSize(p->b5);
+    p = (Sr *)((u8 *)p + UiElement_GetDescriptorSize(p->b5));
     i++;
 c1:
     if (i < n) goto b1;
@@ -145,15 +145,15 @@ b2:
             func_020afea8(e, a);
             break;
         case 2:
-            func_020b04a4(e, a, k);
+            UiImage_InitFromDescriptor(e, a, k);
             k++;
             break;
         case 4:
-            func_020b0e4c(e, a, arg);
+            UiElement_InitChildList(e, a, arg);
             break;
         }
-        e = (El *)((u8 *)e + func_020b103c(p->b5));
-        p = (Sr *)((u8 *)p + func_020b0ff4(p->b5));
+        e = (El *)((u8 *)e + UiElement_GetRuntimeSize(p->b5));
+        p = (Sr *)((u8 *)p + UiElement_GetDescriptorSize(p->b5));
         i++;
     }
 c2:

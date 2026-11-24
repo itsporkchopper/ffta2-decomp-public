@@ -19,12 +19,12 @@ typedef struct { T *a[0x1c]; T *t[0x1c]; } Tab;
 extern Tab data_02130fc8;
 extern void UiObj_SortChildrenByPriority(T *t);
 extern void UiObj_RebuildOrderedRegistry(u32 a);
-extern s32 func_020b2b94(T *t);
+extern s32 UiObj_CompleteHideTransition(T *t);
 extern T *UiObj_StepPreorderCursor(T *t, T **out);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void func_020b2be4(u32 a)
+void UiObj_UpdateOrderingAndVisibility(u32 a)
 {
     T *n;
     Tab *tb = &data_02130fc8;
@@ -59,7 +59,7 @@ b2:
     if (o->f4 != 0) return;
     if (o->g2 == 0) goto x2;
     if (o->f6b != a) goto x2;
-    if (func_020b2b94(o) != 0) goto x2;
+    if (UiObj_CompleteHideTransition(o) != 0) goto x2;
     if (o->f18 == 0) goto x2;
     for (;;) {
         o = UiObj_StepPreorderCursor(o, &n);
@@ -67,7 +67,7 @@ b2:
         if (n == 0) continue;
         if (n->g2 == 0) continue;
         if (n->f6b != a) continue;
-        func_020b2b94(n);
+        UiObj_CompleteHideTransition(n);
     }
 x2:
     i++;

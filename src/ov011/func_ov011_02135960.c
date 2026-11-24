@@ -55,7 +55,7 @@ extern void UiText_SetString(P *, void *, s32);
 extern s32 UiColor_Get(s32);
 extern void func_020b0460(P *, s32);
 extern void func_020b0c04(P *, void *);
-extern void func_020b0dd4(P *, s32, void *, s32);
+extern void UiImage_QueueTextureUpload(P *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(P *, u8);
 
 #pragma opt_lifetimes off
@@ -104,7 +104,7 @@ s32 func_ov011_02135960(Self *self, void *x, s32 a, s32 idx) {
     p->f22 = e->h8c != 0;
     if (e->f84) {
         func_020b0c04(p, self->q->p80);
-        func_020b0dd4(p, 0, e, 0x80);
+        UiImage_QueueTextureUpload(p, 0, e, 0x80);
         e->f84 = 0;
     }
     UiImage_SetPaletteIndex(p, e->b80);

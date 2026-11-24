@@ -46,7 +46,7 @@ typedef struct T {
 
 extern T data_ov012_0213750c;
 
-extern P *func_020b1084(void *, u32, u32, void *);
+extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(O *, s32, s32, u32, u32);
 extern void UiObj_ConfigureTransitions(O *, T *);
 extern void UiObj_ShowTree(O *);
@@ -59,7 +59,7 @@ extern void func_ov012_02134fb8(O *, s32);
 
 static inline P *func_sel(O *o, u32 x) {
     if (o == 0) return 0;
-    return func_020b1084(o->sub, x, 0xd, o);
+    return UiElements_BuildFromLayout(o->sub, x, 0xd, o);
 }
 
 s32 func_ov012_02135218(O *o, M *m)

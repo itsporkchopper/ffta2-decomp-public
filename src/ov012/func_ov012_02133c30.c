@@ -1,7 +1,7 @@
 #pragma opt_lifetimes off
 #include "types.h"
 
-extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
+extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
 extern u8 *UiElement_FindById(u8 *, u32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u8);
 extern void func_020afbc0(u8 *, u8);
@@ -19,7 +19,7 @@ s32 func_ov012_02133c30(u8 *self, u32 *msg) {
         u32 k;
         *(u32 *)(self + 0x7c) = s[5];
         k = s[0];
-        x = self ? func_020b1084(self + 0x24, id, k, self) : 0;
+        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;
         UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 0), 0);
         UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 2), 0);
         UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 4), 0);

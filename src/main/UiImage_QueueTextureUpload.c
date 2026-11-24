@@ -22,7 +22,7 @@ typedef struct {
 
 extern void func_020a1670(s32 a, s32 b, s32 c, s32 d);
 
-void func_020b0dd4(O *o, s32 b, s32 c, s32 d)
+void UiImage_QueueTextureUpload(O *o, s32 b, s32 c, s32 d)
 {
     A *a = o->a;
     if (c == 0) {

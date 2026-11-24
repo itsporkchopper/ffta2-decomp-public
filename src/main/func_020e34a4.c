@@ -4,7 +4,7 @@ extern void MI_CpuCopy8(void *, void *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void *ResourceLoad_Start(void *, s32, void *);
 extern void *func_020e51f0(void *, void *);
-extern void *func_020b1084(void *, void *, s32, void *);
+extern void *UiElements_BuildFromLayout(void *, void *, s32, void *);
 extern void *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void func_020e3468(void *);
@@ -59,7 +59,7 @@ s32 func_020e34a4(O *o, u32 *m) {
         B bb;
         r = func_020e51f0(o->fc8, data_0211e1e8);
         if (o == 0) p = 0;
-        else p = func_020b1084((u8 *)o + 0x24, r, 6, o);
+        else p = UiElements_BuildFromLayout((u8 *)o + 0x24, r, 6, o);
         switch (o->f7c) {
         case 1: k = 0; break;
         case 0: case 2: k = 1; break;

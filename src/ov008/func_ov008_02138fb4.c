@@ -44,7 +44,7 @@ extern u32 AbilityProgress_GetDisplayValue(u32 a);
 extern void UiNumber_SetValue(void *p, u32 a, u32 b);
 extern void func_020afcdc(void *p, u32 a);
 extern void func_020b0c04(void *p, u32 a);
-extern void func_020b0dd4(void *p, u32 a, void *b, u32 c);
+extern void UiImage_QueueTextureUpload(void *p, u32 a, void *b, u32 c);
 extern void UiImage_SetPaletteIndex(void *p, u32 a);
 
 u32 func_ov008_02138fb4(O *o, u32 a1, u32 a2, u32 n)
@@ -77,7 +77,7 @@ u32 func_ov008_02138fb4(O *o, u32 a1, u32 a2, u32 n)
     x = UiElement_FindById(r8, 0x11);
     if (s->f204 != 0) {
         func_020b0c04(x, o->f88);
-        func_020b0dd4(x, 0, s, 0x200);
+        UiImage_QueueTextureUpload(x, 0, s, 0x200);
         s->f204 = 0;
     }
     UiImage_SetPaletteIndex(x, s->f200);

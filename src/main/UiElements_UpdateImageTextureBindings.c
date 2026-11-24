@@ -24,7 +24,7 @@ typedef struct {
 
 extern void *func_020a3b8c(void *a, u32 b);
 
-void func_020b1754(O *o, s32 a)
+void UiElements_UpdateImageTextureBindings(O *o, s32 a)
 {
     El *e;
     s32 i;

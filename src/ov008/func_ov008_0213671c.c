@@ -53,7 +53,7 @@ extern T16 data_ov008_02139a9c;
 extern u8 data_0211e1ec[];
 
 extern u32 func_02107120(void);
-extern P *func_020b1084(void *, u32, u32, void *);
+extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern u8 *UiElement_FindById(void *, u32);
 extern void UiList_SetItemDrawCallback(void *, void *);
@@ -109,7 +109,7 @@ s32 func_ov008_0213671c(O *o, u32 *msg)
         if (o == 0) {
             t = 0;
         } else {
-            t = func_020b1084(o->sub24, q, 0xd, o);
+            t = UiElements_BuildFromLayout(o->sub24, q, 0xd, o);
         }
         UiObj_SetRect(o, t->s4, t->s6, t->h8, t->ha);
         r = UiElement_FindById(o->sub24, 0x2b);

@@ -46,7 +46,7 @@ extern s32 ItemMenu_GetBuyPrice(u32 id);
 extern s32 ItemMenu_GetSellPrice(u32 id);
 extern s32 ItemMenu_CheckPurchase(u32 id, s32 a, u32 b);
 extern s32 ItemMenu_CheckSale(u32 id, u32 a, u32 b);
-extern void func_020b0dd4(void *o, s32 a, s32 b, s32 c);
+extern void UiImage_QueueTextureUpload(void *o, s32 a, s32 b, s32 c);
 extern u32 UiList_GetVisibleRowCount(W *w);
 extern void *ItemIcon_CopyTextureAndGetPaletteIndex(s32 a, u32 id);
 extern void UiImage_SetPaletteIndex(void *o, void *p);
@@ -117,7 +117,7 @@ s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
     UiNumber_SetValue(listPanel->equippedQuantityElement, 0, equippedQuantity);
     UiNumber_SetValue(listPanel->ownedQuantityElement, 0, ownedQuantity);
     if (listPanel->f84 == 1) {
-        func_020b0dd4(listPanel->iconElement, 0, listPanel->iconTextures[visibleIndex], 0x80);
+        UiImage_QueueTextureUpload(listPanel->iconElement, 0, listPanel->iconTextures[visibleIndex], 0x80);
         if (visibleIndex == (s32)UiList_GetVisibleRowCount(listPanel->listWidget) - 1 || visibleIndex == data_02132410.listState->itemCount - 1) {
             listPanel->f84 = 0;
         }

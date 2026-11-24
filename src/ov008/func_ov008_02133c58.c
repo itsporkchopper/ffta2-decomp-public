@@ -36,7 +36,7 @@ extern void func_ov008_02133898(void);
 
 extern void func_020b18dc(void *a, u32 b);
 extern u32 func_02107120(void);
-extern Q *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern Q *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, u32 c, u32 d);
 extern u32 *UiElement_FindById(void *a, u32 b);
 extern void UiObj_SetHitTestEnabled(X *x, u32 a);
@@ -80,7 +80,7 @@ u32 func_ov008_02133c58(S *s, u32 *m)
         if (s == 0) {
             q = 0;
         } else {
-            q = func_020b1084(s->x, r, 9, s);
+            q = UiElements_BuildFromLayout(s->x, r, 9, s);
         }
         UiObj_SetRect(s, q->h4, q->h6, q->h8, q->ha);
         s->x88 = (X *)UiElement_FindById(s->x, 10)[5];

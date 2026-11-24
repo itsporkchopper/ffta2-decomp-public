@@ -13,7 +13,7 @@ extern s32 UiObj_PollVisibilityTransition(O *o);
 extern void UiObj_Destroy(O *o);
 extern void UiObj_SetVisibilityFlag(O *o, s32 x);
 
-s32 func_020b2b94(O *o)
+s32 UiObj_CompleteHideTransition(O *o)
 {
     if (UiObj_PollVisibilityTransition(o) != 0 && o->f62 == 1) {
         if (((*(u32 *)((u8 *)o + 0x78) << 26) >> 31) != 0) {

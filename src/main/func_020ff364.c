@@ -4,7 +4,7 @@ typedef struct { u32 pad : 22; u32 f : 1; u32 pad2 : 9; } F;
 typedef struct { u8 pad[0x88]; E e[1]; } O;
 typedef struct { u32 a, b; u32 f8; } X;
 extern X *UiElement_FindById(void *a, s32 b);
-extern void func_020b0dd4(void *a, u32 b, void *c, s32 d);
+extern void UiImage_QueueTextureUpload(void *a, u32 b, void *c, s32 d);
 extern void UiImage_SetPaletteIndex(void *a, u32 b);
 extern void UiText_SetMessage(void *a, u32 b, s32 c);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
@@ -32,7 +32,7 @@ s32 func_020ff364(O *o, void *p, s32 unused, s32 idx)
     x = UiElement_FindById(p, 3);
     x->f8 = (x->f8 & ~0x400000) | ((on & 1) << 22);
     if (on != 0) {
-        func_020b0dd4(x, 0, src, 0x80);
+        UiImage_QueueTextureUpload(x, 0, src, 0x80);
         UiImage_SetPaletteIndex(x, w);
     }
     UiText_SetMessage(UiElement_FindById(p, 4), e->h0, 0);

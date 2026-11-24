@@ -9,7 +9,7 @@ extern void G3i_LookAt_();
 extern void func_0208817c(void);
 extern s32 Scene_GetCurrentId(void);
 extern s32 Scene_GetSubmode(void);
-extern void func_020b2ff0();
+extern void UiObj_RenderMatchingRootTrees();
 extern void func_020532e8(void);
 extern void func_0204bf7c(void);
 extern void func_02087eb8();
@@ -33,19 +33,19 @@ void func_020840a0(void)
     func_0208817c();
     switch (Scene_GetCurrentId()) {
     default:
-        func_020b2ff0(0);
+        UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
         func_0204bf7c();
         break;
     case 3:
         func_02087eb8(d);
-        func_020b2ff0(0);
+        UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
         func_0204bf7c();
         break;
     case 2:
         func_02087eb8(d);
-        func_020b2ff0(0);
+        UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
         func_0204bf7c();
         switch (Scene_GetSubmode()) {
@@ -58,13 +58,13 @@ void func_020840a0(void)
         }
         break;
     case 4: case 5: case 6: case 7: case 8: case 10:
-        func_020b2ff0(0);
+        UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
         func_0204bf7c();
         break;
     case 9:
         func_02087eb8(d);
-        func_020b2ff0(0);
+        UiObj_RenderMatchingRootTrees(0);
         func_020532e8();
         func_0204bf7c();
         break;

@@ -31,7 +31,7 @@ typedef struct {
 } Obj;
 
 extern Glob gAuction;
-extern Rec *func_020b1084(void *, void *, s32, void *);
+extern Rec *UiElements_BuildFromLayout(void *, void *, s32, void *);
 extern void UiObj_SetRect(Obj *, s32, s32, s32, s32);
 extern Item *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
@@ -71,7 +71,7 @@ L1: {
         if (o == 0) {
             r = 0;
         } else {
-            r = func_020b1084(o->sub + 0, f2c, 8, o);
+            r = UiElements_BuildFromLayout(o->sub + 0, f2c, 8, o);
         }
         UiObj_SetRect(o, r->f4, r->f6, r->f8, r->fa);
         it = UiElement_FindById(o->sub + 0, 0x15);

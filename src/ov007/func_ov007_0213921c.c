@@ -31,7 +31,7 @@ typedef struct B {
 extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
 extern u32 ClanPub_GetResource(void);
-extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern O *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
 extern u32 func_ov000_01ffcf68(void);
@@ -83,7 +83,7 @@ u32 func_ov007_0213921c(A *a, u32 *m)
         if (a == 0) {
             t = 0;
         } else {
-            t = func_020b1084((u8 *)a + 0x24, r1, 10, a);
+            t = UiElements_BuildFromLayout((u8 *)a + 0x24, r1, 10, a);
         }
         i = 0;
         goto cnd;

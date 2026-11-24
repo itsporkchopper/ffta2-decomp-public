@@ -11,7 +11,7 @@ typedef struct {
 } O;
 extern L data_ov008_02139a8c;
 extern u32 func_02107120(void);
-extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(O *o, L *l);
 extern u32 UiElement_FindById(void *a, u32 b);
@@ -25,7 +25,7 @@ static inline R *getr(O *x, u32 t)
     if (x == 0) {
         return 0;
     }
-    return func_020b1084(x->f24, t, 0x14, x);
+    return UiElements_BuildFromLayout(x->f24, t, 0x14, x);
 }
 
 u32 func_ov008_02136318(O *o, u32 *msg)

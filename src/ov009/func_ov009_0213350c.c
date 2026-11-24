@@ -17,7 +17,7 @@ typedef struct {
 } G;
 
 extern G *gSaveMenu;
-extern void *func_020b1084(void *p, u32 a, u32 b, void *o);
+extern void *UiElements_BuildFromLayout(void *p, u32 a, u32 b, void *o);
 extern W *UiElement_FindById(void *p, u32 i);
 extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
 extern u32 func_0210ced4(void);
@@ -43,7 +43,7 @@ u32 func_ov009_0213350c(A *a, u32 *b)
     case 1:
         v = gSaveMenu->w0;
         if (a != 0) {
-            func_020b1084(a->o24, v, 0, a);
+            UiElements_BuildFromLayout(a->o24, v, 0, a);
         }
         a->p7c = UiElement_FindById(a->o24, 0x10)->w14;
         UiList_InitHitRects(a->p7c, a->o80, 0x38, 0);

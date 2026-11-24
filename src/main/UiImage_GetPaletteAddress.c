@@ -15,7 +15,7 @@ typedef struct {
 
 extern void *UiTexture_GetPaletteAddress(A *a, u32 b);
 
-void *func_020b05dc(O *o)
+void *UiImage_GetPaletteAddress(O *o)
 {
     A *a = o->a;
     void *r = UiTexture_GetPaletteAddress(a, o->b1d);

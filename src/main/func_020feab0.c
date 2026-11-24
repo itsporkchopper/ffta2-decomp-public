@@ -9,7 +9,7 @@ extern T data_0211b640;
 extern u32 ItemIcon_GetBankIndex(u32 a);
 extern u32 ResourceLoad_Start(void *a, s32 b, void *c);
 extern void ResourceLoad_RequestDestroy(u32 a);
-extern R *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern R *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern void func_020fe9d8(void *o, u32 a);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(void *o, void *t);
@@ -44,7 +44,7 @@ s32 func_020feab0(O *o, M *m)
         if (o == 0) {
             r = 0;
         } else {
-            r = func_020b1084(o->b24, k, 6, o);
+            r = UiElements_BuildFromLayout(o->b24, k, 6, o);
         }
         func_020fe9d8(o, o->f84);
         if (o->f8c != 0) {

@@ -21,7 +21,7 @@ extern u32 func_020f4f30(u32 a);
 extern u32 func_020f5054(u32 a);
 extern u32 func_020f4f40(u32 a, u32 b);
 extern u32 SaveData_GetFlag(u32 a);
-extern void func_020b0c0c(O *o, u32 a, u32 b, u32 c, u32 d);
+extern void UiNumber_UpdateDigitImages(O *o, u32 a, u32 b, u32 c, u32 d);
 extern void UiImage_SetTextureRectIndex(O *o, u32 a);
 extern u8 data_ov007_02142780[];
 extern u8 data_ov007_02142970[];
@@ -69,7 +69,7 @@ c1:
                     r4 = func_020f4f30(*(u16 *)(a + 0x86));
                 }
                 if (r4 != 0) {
-                    func_020b0c0c(G(0x39), 0x18, 3, 0, r4);
+                    UiNumber_UpdateDigitImages(G(0x39), 0x18, 3, 0, r4);
                 } else {
                     i = 0;
                     goto c2;

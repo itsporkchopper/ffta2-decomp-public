@@ -6,7 +6,7 @@ typedef struct Tbl { u16 v[8]; } Tbl;
 
 extern Tbl data_ov007_021427d0;
 extern u8 data_ov007_021427c8[];
-extern Cfg *func_020b1084(u8 *p, u32 a, u32 b, u8 *c);
+extern Cfg *UiElements_BuildFromLayout(u8 *p, u32 a, u32 b, u8 *c);
 extern u8 *UiElement_FindById(u8 *p, u32 n);
 extern void UiList_SetItemDrawCallback(u32 a, void *b);
 extern void UiText_SetMessage(u8 *e, u32 a, u32 b);
@@ -40,7 +40,7 @@ s32 func_ov007_0213f578(u8 *p, u32 *m)
         if (p == 0) {
             c = 0;
         } else {
-            c = func_020b1084(p + 0x24, id, 4, p);
+            c = UiElements_BuildFromLayout(p + 0x24, id, 4, p);
         }
         v = *(u32 *)(UiElement_FindById(p + 0x24, 8) + 0x14);
         *(u32 *)(p + 0xac) = v;

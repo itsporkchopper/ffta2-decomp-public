@@ -65,11 +65,11 @@ typedef struct {
 } L;
 
 extern void func_020573dc(R *r);
-extern void func_020afae8(El *e, B *b);
-extern void func_020affac(El *e, B *b);
-extern void func_020b0734(El *e, B *b, W *w);
+extern void UiElement_InvokeDrawCallback(El *e, B *b);
+extern void UiText_DrawElement(El *e, B *b);
+extern void UiImage_DrawQuad(El *e, B *b, W *w);
 
-void func_020b13b4(A *a, B *b, s32 dx, s32 dy, s32 mode)
+void UiElements_Draw(A *a, B *b, s32 dx, s32 dy, s32 mode)
 {
     L l;
     El *e;
@@ -121,14 +121,14 @@ draw:
             a->f18 = b->f34;
         }
         if (e->f18 != 0) {
-            func_020afae8(e, b);
+            UiElement_InvokeDrawCallback(e, b);
         }
         break;
     case 3:
-        func_020affac(e, b);
+        UiText_DrawElement(e, b);
         break;
     case 2:
-        func_020b0734(e, b, &l.w);
+        UiImage_DrawQuad(e, b, &l.w);
         break;
     case 4:
         break;

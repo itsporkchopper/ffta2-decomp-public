@@ -9,7 +9,7 @@ typedef struct O {
 extern O *UiElement_FindById(void *a, u32 b);
 extern void UiText_SetMessage(O *o, u32 a, u32 b);
 extern void UiText_Clear(O *o);
-extern void func_020b0dd4(O *o, u32 a, u32 b, u32 c);
+extern void UiImage_QueueTextureUpload(O *o, u32 a, u32 b, u32 c);
 extern void UiImage_SetPaletteIndex(O *o, u32 a);
 extern void UiImage_SetTextureRectIndex(O *o, u32 a);
 extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
@@ -54,7 +54,7 @@ body:
         switch (mode) {
         case 0:
             pal = (a + i)[0x2e4];
-            func_020b0dd4(o4, (u8)i, *(u32 *)(a + 0x2e8) + (i + 4) * 0x80, 0x80);
+            UiImage_QueueTextureUpload(o4, (u8)i, *(u32 *)(a + 0x2e8) + (i + 4) * 0x80, 0x80);
             UiImage_SetPaletteIndex(o4, pal);
             UiImage_SetTextureRectIndex(o4, (u8)i);
             text = (u16)(*(u16 *)(e + 4) + *(u16 *)(tbl + i * 4 + 2));

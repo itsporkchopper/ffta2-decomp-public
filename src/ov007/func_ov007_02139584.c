@@ -46,7 +46,7 @@ typedef struct R {
 extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
 extern u32 ClanPub_GetResource(void);
-extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern O *UiElement_FindById(void *a, u32 b);
 extern void UiText_SetMessage(O *o, u32 a, u32 b);
 extern void func_ov007_0213953c(A *a, u32 b);
@@ -90,7 +90,7 @@ u32 func_ov007_02139584(A *a, u32 *m)
         if (a == 0) {
             t = 0;
         } else {
-            t = func_020b1084((u8 *)a + 0x24, r1, 0x12, a);
+            t = UiElements_BuildFromLayout((u8 *)a + 0x24, r1, 0x12, a);
         }
         *(u32 *)((u8 *)a + 0x80) = 0;
         a->f1c8 = d[0];

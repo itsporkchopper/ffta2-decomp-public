@@ -17,7 +17,7 @@ typedef struct {
     u16 h1c2;
 } O;
 typedef struct { s32 a, b, c, d; } R;
-extern T *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern T *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern E *UiElement_FindById(void *a, s32 id);
 extern void UiText_SetMessage(void *a, u32 b, s32 c);
@@ -52,7 +52,7 @@ s32 ItemMenu_HandleQuantitySelectorEvent(O *o, s32 *m)
         if (o == 0) {
             t = 0;
         } else {
-            t = func_020b1084(o->f24, k, 0x19, o);
+            t = UiElements_BuildFromLayout(o->f24, k, 0x19, o);
         }
         o->h1c2 = m[1];
         o->b1c1 = 1;

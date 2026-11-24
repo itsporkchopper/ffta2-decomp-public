@@ -9,7 +9,7 @@ typedef struct O {
     void (*f18)(u32, s32, s32, u32, struct O *, u32);
     u8 f1c;
 } O;
-void func_020afae8(O *o, u32 a)
+void UiElement_InvokeDrawCallback(O *o, u32 a)
 {
     s32 x = o->fc;
     s32 y = o->fe;

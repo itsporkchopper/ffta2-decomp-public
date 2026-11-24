@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
+extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
 extern u8 *UiElement_FindById(u8 *, u32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u8);
 extern void func_020afbc0(u8 *, u8);
@@ -21,7 +21,7 @@ s32 func_ov012_02133b28(u8 *self, u32 *msg) {
         *(u32 *)(self + 0x80) = s[1];
         *(u32 *)(self + 0x84) = s[2];
         k = s[0];
-        x = self ? func_020b1084(self + 0x24, id, k, self) : 0;
+        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;
         o = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));
         UiElement_SetVisibleWithChildren(o, 0);
         UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));

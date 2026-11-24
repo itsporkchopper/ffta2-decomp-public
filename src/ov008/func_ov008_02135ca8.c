@@ -24,7 +24,7 @@ extern const u16 data_ov008_02139a7c[8];
 extern u8 *gShop[];
 
 extern u32 func_02107120(void);
-extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void *UiElement_FindById(void *a, u32 b);
 extern void HitRects_Init(void *a);
@@ -50,7 +50,7 @@ u32 func_ov008_02135ca8(M *m, u32 *p)
         if (m == 0) {
             r = 0;
         } else {
-            r = func_020b1084(SUB(m), q, 0xc, m);
+            r = UiElements_BuildFromLayout(SUB(m), q, 0xc, m);
         }
         UiObj_SetRect(m, r->f4, r->f6, r->f8, r->fa);
         m->a[0] = UiElement_FindById(SUB(m), 0xf);

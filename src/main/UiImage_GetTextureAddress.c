@@ -19,7 +19,7 @@ typedef struct {
     A *a;
 } O;
 
-u8 *func_020b060c(O *o)
+u8 *UiImage_GetTextureAddress(O *o)
 {
     u8 *p;
     u32 h;

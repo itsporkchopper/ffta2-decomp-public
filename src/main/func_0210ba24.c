@@ -69,7 +69,7 @@ typedef struct {
 extern const L data_0211b898;
 extern s32 func_0210b5e4();
 
-extern Z *func_020b1084(void *a, void *b, s32 c, void *d);
+extern Z *UiElements_BuildFromLayout(void *a, void *b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
 extern void UiList_SetItemDrawCallback(void *p, void *fn);
 extern s32 func_020e524c(u32 v);
@@ -106,7 +106,7 @@ u32 func_0210ba24(O *o, Msg *m)
         if (o == 0) {
             z = 0;
         } else {
-            z = func_020b1084(o->f24, fp, 0xd, o);
+            z = UiElements_BuildFromLayout(o->f24, fp, 0xd, o);
         }
         o->f1e8 = UiElement_FindById(o->f24, 0x2b)->f14;
         UiList_SetItemDrawCallback(o->f1e8, func_0210b5e4);

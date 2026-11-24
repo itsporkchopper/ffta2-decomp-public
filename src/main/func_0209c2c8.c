@@ -5,7 +5,7 @@ typedef struct { u16 h[7]; } Tab;
 typedef struct { s32 k; u8 *p; u32 f8; } M;
 extern const u8 data_0211a31c[];
 extern const u8 data_0211a32a[];
-extern P *func_020b1084(void *a, u32 b, s32 c, void *d);
+extern P *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 EventScript_GetMessageData(void);
 extern u32 func_02093c1c(void);
@@ -28,7 +28,7 @@ s32 func_0209c2c8(u8 *o, M *m)
     if (m->k == 1) {
         u32 x = *(u32 *)(m->p + 0x10);
         if (o == 0) p = 0;
-        else p = func_020b1084(o + 0x24, x, 0, o);
+        else p = UiElements_BuildFromLayout(o + 0x24, x, 0, o);
         tab = *(Tab *)data_0211a31c;
         MI_CpuFill8(buf, 0, 0x10);
         {

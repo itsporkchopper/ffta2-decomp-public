@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s
 typedef struct { u16 a[8]; } T;
 
 extern T data_ov012_021374c4;
-extern u8 *func_020b1084(u8 *, u32, u32, u8 *);
+extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
 extern void UiObj_SetRect(O *, s32, s32, s32, s32);
 extern void UiObj_ConfigureTransitions(O *, T *);
 extern void UiObj_ShowTree(O *);
@@ -20,7 +20,7 @@ s32 func_ov012_021341d8(O *self, u32 *msg) {
         u32 id;
         *((u8 *)self + 0x84) = msg[1];
         id = msg[2];
-        x = self ? func_020b1084((u8 *)self + 0x24, id, 0, (u8 *)self) : 0;
+        x = self ? UiElements_BuildFromLayout((u8 *)self + 0x24, id, 0, (u8 *)self) : 0;
         *(u32 *)((u8 *)self + 0x80) = 0;
         UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
         t = data_ov012_021374c4;

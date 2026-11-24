@@ -8,14 +8,14 @@ extern u8 *gAuctionSub;
 extern T16 data_ov005_02138ce6;
 
 extern u8 *func_020e89a0(void);
-extern P *func_020b1084(void *, u32, u32, void *);
+extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void *UiElement_FindById(void *, u32);
 extern void UiText_SetMessage(void *, u16, u32);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern void func_020b0c04(void *, u32);
-extern void func_020b0dd4(void *, u32, void *, u32);
+extern void UiImage_QueueTextureUpload(void *, u32, void *, u32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 extern s32 Stub_ReturnZero(void *, u32);
 
@@ -31,7 +31,7 @@ s32 func_ov005_021341ac(Obj *o, s32 *msg)
     if (msg[0] == 1) {
         u32 x = *(u32 *)(gAuctionSub + 0x38);
         if (o != 0) {
-            p = func_020b1084(o->sub24, x, 0xa, o);
+            p = UiElements_BuildFromLayout(o->sub24, x, 0xa, o);
         } else {
             p = 0;
         }
@@ -44,7 +44,7 @@ s32 func_ov005_021341ac(Obj *o, s32 *msg)
         UiObj_ShowTree(o);
         w = UiElement_FindById(o->sub24, 2);
         func_020b0c04(w, *(u32 *)(gAuctionSub + 0x3fc));
-        func_020b0dd4(w, 0, gAuctionSub + 0x400, 0x80);
+        UiImage_QueueTextureUpload(w, 0, gAuctionSub + 0x400, 0x80);
         UiImage_SetPaletteIndex(w, *(u32 *)(gAuctionSub + 0x480));
     } else {
         return Stub_ReturnZero(o, 0);

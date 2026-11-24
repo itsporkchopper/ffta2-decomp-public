@@ -43,7 +43,7 @@ typedef struct {
 extern G *gTitle;
 extern u16 data_ov010_02135728[];
 #define SET(id, v) UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, id), v)
-extern R *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
 extern W *UiElement_FindById(void *a, u32 b);
@@ -68,7 +68,7 @@ u32 func_ov010_02133088(O *o, u32 *b)
         if (o == 0) {
             r = 0;
         } else {
-            r = func_020b1084(o->sub, v, 1, o);
+            r = UiElements_BuildFromLayout(o->sub, v, 1, o);
         }
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         HitRects_Init(o->w7c);

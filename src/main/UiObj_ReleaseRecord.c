@@ -10,7 +10,7 @@ typedef struct {
     u32 rest : 13;
 } UiObjectReleaseAccess;
 
-extern void func_020b133c(void *p);
+extern void UiElements_ReleaseStorage(void *p);
 extern void UiObj_RemoveFromRegistry(void *p);
 extern void Mem_Free(void *p);
 
@@ -19,7 +19,7 @@ void UiObj_ReleaseRecord(UiObjectReleaseAccess *object)
     if (object == 0) {
         return;
     }
-    func_020b133c((u8 *)object + 0x24);
+    UiElements_ReleaseStorage((u8 *)object + 0x24);
     UiObj_RemoveFromRegistry(object);
     if (object->releaseStorage == 0) {
         return;

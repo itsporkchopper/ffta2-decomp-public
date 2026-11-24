@@ -82,7 +82,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern void JobLabel_CopyTexture(void *, u32);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void func_020b0c04(void *, void *);
-extern void func_020b0dd4(void *, s32, void *, s32);
+extern void UiImage_QueueTextureUpload(void *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 extern void UiText_SetString(void *, u32, s32);
 extern s32 func_020e0ea0(s32);
@@ -167,7 +167,7 @@ cond:
     UiList_ConfigureGrid(self->rec, self->rec->h9e, n, 0);
     p = UiElement_FindById(self->x24, 0x13);
     func_020b0c04(p, self->in->w80);
-    func_020b0dd4(p, 0, tab, 0x80);
+    UiImage_QueueTextureUpload(p, 0, tab, 0x80);
     UiImage_SetPaletteIndex(p, ((Tab *)tab)->b80);
     UiText_SetString(UiElement_FindById(self->x24, 0x14), *(u32 *)(tab + 0x6a0), 0);
     r4 = self->h22;

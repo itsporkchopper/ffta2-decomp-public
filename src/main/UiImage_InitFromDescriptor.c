@@ -49,7 +49,7 @@ extern P *func_020a3b8c(u32 a, u32 b);
 extern X *UiTexture_GetRect(P *p, u32 b);
 extern void func_020b0ba4(O *o, u32 a, u32 b, u32 c);
 
-void func_020b04a4(O *o, u32 a)
+void UiImage_InitFromDescriptor(O *o, u32 a)
 {
     D *d = o->d;
     u32 t = 0;

@@ -21,7 +21,7 @@ typedef struct {
 extern s32 func_0208ac10(void);
 extern void func_020b18e4(void *, s32);
 extern void func_020b18dc(void *, s32);
-extern void func_020b17d0(void *);
+extern void UiElements_RebuildTextBuffers(void *);
 extern void func_020b3be0(void *, s32, u32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
@@ -50,7 +50,7 @@ void func_ov011_021348c8(Self *self) {
         {
             O *p = self->o ? self->o->p7c : 0;
             if (p != 0) {
-                func_020b17d0(p->x24);
+                UiElements_RebuildTextBuffers(p->x24);
             }
         }
         func_020b3be0(self->o, 0, self->w214, 1);

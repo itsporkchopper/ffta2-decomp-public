@@ -14038,15 +14038,15 @@ src/main/func_020a9cec.c:
     complete
     .text       start:0x020a9cec end:0x020a9fd4
 
-src/main/func_020b05dc.c:
+src/main/UiImage_GetPaletteAddress.c:
     complete
     .text       start:0x020b05dc end:0x020b060c
 
-src/main/func_020b060c.c:
+src/main/UiImage_GetTextureAddress.c:
     complete
     .text       start:0x020b060c end:0x020b0654
 
-src/main/func_020b17d0.c:
+src/main/UiElements_RebuildTextBuffers.c:
     complete
     .text       start:0x020b17d0 end:0x020b1834
 
@@ -14162,7 +14162,7 @@ src/main/func_020ada80.c:
     complete
     .text       start:0x020ada80 end:0x020adb38
 
-src/main/func_020b04a4.c:
+src/main/UiImage_InitFromDescriptor.c:
     complete
     .text       start:0x020b04a4 end:0x020b05dc
 
@@ -14270,15 +14270,15 @@ src/main/func_020b0bd0.c:
     complete
     .text       start:0x020b0bd0 end:0x020b0bec
 
-src/main/func_020b0e40.c:
+src/main/UiImage_ClearPolygonId.c:
     complete
     .text       start:0x020b0e40 end:0x020b0e4c
 
-src/main/func_020b0e14.c:
+src/main/UiImage_UpdatePolygonId.c:
     complete
     .text       start:0x020b0e14 end:0x020b0e40
 
-src/main/func_020b0dd4.c:
+src/main/UiImage_QueueTextureUpload.c:
     complete
     .text       start:0x020b0dd4 end:0x020b0e14
 
@@ -14298,7 +14298,7 @@ src/main/UiObj_ReleaseRecord.c:
     complete
     .text       start:0x020b1e98 end:0x020b1ef4
 
-src/main/func_020b0d98.c:
+src/main/UiImage_NextPolygonId.c:
     complete
     .text       start:0x020b0d98 end:0x020b0dd4
 
@@ -14426,7 +14426,7 @@ src/main/func_020afc1c.c:
     complete
     .text       start:0x020afc1c end:0x020afc78
 
-src/main/func_020afae8.c:
+src/main/UiElement_InvokeDrawCallback.c:
     complete
     .text       start:0x020afae8 end:0x020afb54
 
@@ -14446,7 +14446,7 @@ src/main/UiObj_PollVisibilityTransition.c:
     complete
     .text       start:0x020b2380 end:0x020b249c
 
-src/main/func_020b0e4c.c:
+src/main/UiElement_InitChildList.c:
     complete
     .text       start:0x020b0e4c end:0x020b0ff4
 
@@ -14454,23 +14454,23 @@ src/main/func_020b01b0.c:
     complete
     .text       start:0x020b01b0 end:0x020b01dc
 
-src/main/func_020b0ff4.c:
+src/main/UiElement_GetDescriptorSize.c:
     complete
     .text       start:0x020b0ff4 end:0x020b103c
 
-src/main/func_020b103c.c:
+src/main/UiElement_GetRuntimeSize.c:
     complete
     .text       start:0x020b103c end:0x020b1084
 
-src/main/func_020b133c.c:
+src/main/UiElements_ReleaseStorage.c:
     complete
     .text       start:0x020b133c end:0x020b13b4
 
-src/main/func_020b1708.c:
+src/main/UiElements_RestoreEnabledFlags.c:
     complete
     .text       start:0x020b1708 end:0x020b1754
 
-src/main/func_020b1754.c:
+src/main/UiElements_UpdateImageTextureBindings.c:
     complete
     .text       start:0x020b1754 end:0x020b17d0
 
@@ -14498,11 +14498,11 @@ src/main/UiObj_RestoreRenderCounters.c:
     complete
     .text       start:0x020b293c end:0x020b2968
 
-src/main/func_020b13b4.c:
+src/main/UiElements_Draw.c:
     complete
     .text       start:0x020b13b4 end:0x020b15b0
 
-src/main/func_020b15b0.c:
+src/main/UiElements_UpdateImageOffsets.c:
     complete
     .text       start:0x020b15b0 end:0x020b1708
 
@@ -14514,11 +14514,11 @@ src/main/func_020b2968.c:
     complete
     .text       start:0x020b2968 end:0x020b2aac
 
-src/main/func_020b2be4.c:
+src/main/UiObj_UpdateOrderingAndVisibility.c:
     complete
     .text       start:0x020b2be4 end:0x020b2d28
 
-src/main/func_020b2d28.c:
+src/main/UiObj_GetTransitionRenderParameters.c:
     complete
     .text       start:0x020b2d28 end:0x020b2dc0
 
@@ -14670,7 +14670,7 @@ src/main/UiList_HandleInput.c:
     complete
     .text       start:0x020b472c end:0x020b48d4
 
-src/main/func_020b0d4c.c:
+src/main/UiImage_SetWidthPercent.c:
     complete
     .text       start:0x020b0d4c end:0x020b0d98
 
@@ -14898,7 +14898,7 @@ src/main/BattleSlot_FindFreeRecord.c:
     complete
     .text       start:0x020ba1f4 end:0x020ba24c
 
-src/main/func_020b2b94.c:
+src/main/UiObj_CompleteHideTransition.c:
     complete
     .text       start:0x020b2b94 end:0x020b2be4
 
@@ -21938,7 +21938,7 @@ src/main/MapView_UpdateMove.c:
     complete
     .text       start:0x0208c2cc end:0x0208c3e4
 
-src/main/func_020b1084.c:
+src/main/UiElements_BuildFromLayout.c:
     complete
     .text       start:0x020b1084 end:0x020b133c
 
@@ -23214,11 +23214,11 @@ src/main/func_0208c858.c:
     complete
     .text       start:0x0208c858 end:0x0208cafc
 
-src/main/func_020b0654.c:
+src/main/UiColor_ModulateRgb15.c:
     complete
     .text       start:0x020b0654 end:0x020b0734
 
-src/main/func_020b0734.c:
+src/main/UiImage_DrawQuad.c:
     complete
     .text       start:0x020b0734 end:0x020b0b68
 
@@ -23266,11 +23266,11 @@ src/main/func_020c629c.c:
     complete
     .text       start:0x020c629c end:0x020c6328
 
-src/main/func_020affac.c:
+src/main/UiText_DrawElement.c:
     complete
     .text       start:0x020affac end:0x020b01b0
 
-src/main/func_020b0c0c.c:
+src/main/UiNumber_UpdateDigitImages.c:
     complete
     .text       start:0x020b0c0c end:0x020b0d4c
 
@@ -23278,7 +23278,7 @@ src/main/UiObj_RebuildOrderedRegistry.c:
     complete
     .text       start:0x020b1a94 end:0x020b1bc4
 
-src/main/func_020b2dc0.c:
+src/main/UiObj_RenderWithContext.c:
     complete
     .text       start:0x020b2dc0 end:0x020b2ff0
 
@@ -24057,7 +24057,7 @@ src/main/func_020aa964.c:
     complete
     .text       start:0x020aa964 end:0x020ab68c
 
-src/main/func_020b2ff0.c:
+src/main/UiObj_RenderMatchingRootTrees.c:
     complete
     .text       start:0x020b2ff0 end:0x020b31e8
 

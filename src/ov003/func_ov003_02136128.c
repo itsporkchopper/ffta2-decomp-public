@@ -4,7 +4,7 @@ typedef struct { u8 pad[4]; s16 a; s16 b; u16 c; u16 d; } T;
 typedef struct { u8 pad[0x6b]; u8 f6b; u8 pad2[4]; u32 f70; } O;
 typedef struct { u32 pad[2]; u32 lo : 22; u32 flag : 1; u32 hi : 9; } B;
 extern u8 *gWorldMap;
-extern T *func_020b1084(void *a, u32 b, u32 c, void *d);
+extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern B *UiElement_FindById(void *a, u32 b);
 extern u32 SaveData_GetByteVariable(u32 a);
@@ -26,7 +26,7 @@ u32 func_ov003_02136128(O *a, u32 *b)
         if (a == 0) {
             t = 0;
         } else {
-            t = func_020b1084((u8 *)a + 0x24, f, 0x10, a);
+            t = UiElements_BuildFromLayout((u8 *)a + 0x24, f, 0x10, a);
         }
         UiObj_SetRect(a, t->a, t->b, t->c, t->d);
         n = SaveData_GetByteVariable(0x16);

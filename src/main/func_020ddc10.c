@@ -87,7 +87,7 @@ extern const u8 data_0211b064[];
 extern const u8 data_0211b118[];
 extern s32 data_0211dee8;
 
-extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
+extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
 extern void *UiElement_FindById(void *p, s32 n);
 extern void func_020b0b84(void *p, s32 v);
 extern Dim *UiTexture_GetRect(void *a, s32 b);
@@ -148,7 +148,7 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         h0 = *(u16 *)((u8 *)data_0211af78 + off);
         ent = (Ent *)((u8 *)data_0211af78 + off);
         rec = 0;
-        if (o != 0) rec = func_020b1084(o->f24, g, h0, o);
+        if (o != 0) rec = UiElements_BuildFromLayout(o->f24, g, h0, o);
         i = 0;
         goto lc;
     lb:

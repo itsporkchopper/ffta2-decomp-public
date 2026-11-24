@@ -35,7 +35,7 @@ extern u32 ItemMenu_GetSellPrice(u32 a);
 extern void UiNumber_SetValue(u32 h, u32 a, u32 b);
 extern Q *func_020cb444(u32 a);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(u32 a, u32 b);
-extern void func_020b0dd4(u32 h, u32 a, u32 b, u32 c);
+extern void UiImage_QueueTextureUpload(u32 h, u32 a, u32 b, u32 c);
 extern void UiImage_SetPaletteIndex(u32 h, u32 a);
 
 static inline s32 calc1(X *x)
@@ -114,7 +114,7 @@ u32 func_ov008_02136434(O *o, u32 r1, u32 r2, s32 idx)
         break;
     }
     m = ItemIcon_CopyTextureAndGetPaletteIndex(o->p90[d], v);
-    func_020b0dd4(o->hb0, 0, o->p90[d], 0x80);
+    UiImage_QueueTextureUpload(o->hb0, 0, o->p90[d], 0x80);
     UiImage_SetPaletteIndex(o->hb0, m);
     o->wc0->f &= ~0x400000;
     return 1;

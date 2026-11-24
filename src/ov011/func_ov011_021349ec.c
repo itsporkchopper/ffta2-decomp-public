@@ -24,7 +24,7 @@ struct Self {
 };
 
 extern void func_020b18dc(void *, s32);
-extern void func_020b17d0(void *);
+extern void UiElements_RebuildTextBuffers(void *);
 extern s32 func_ov011_0213471c(Self *);
 
 void func_ov011_021349ec(Self *self) {
@@ -35,7 +35,7 @@ void func_ov011_021349ec(Self *self) {
         }
         p = self->o ? self->o->p7c : 0;
         if (p != 0) {
-            func_020b17d0(p->x24);
+            UiElements_RebuildTextBuffers(p->x24);
         }
     }
     if (self->f1dc != 0) {

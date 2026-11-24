@@ -1,22 +1,22 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct ActorPaletteAccess {
     u8 pad[0xe4];
-    void *fe4;
+    void *paletteBuffer;
     u8 pade8[4];
-    u16 fec;
-} O;
+    u16 paletteByteCount;
+} ActorPaletteAccess;
 
-extern s32 UnitActor_ArePaletteUpdatesEnabled(O *);
-extern void UnitActor_BindPaletteOverride(O *);
-extern void *UnitActor_GetUnit(O *);
+extern s32 UnitActor_ArePaletteUpdatesEnabled(ActorPaletteAccess *);
+extern void UnitActor_BindPaletteOverride(ActorPaletteAccess *);
+extern void *UnitActor_GetUnit(ActorPaletteAccess *);
 extern void func_020d399c(void *, void *, u32);
 
-void UnitActor_UpdatePaletteOverride(O *o)
+void UnitActor_UpdatePaletteOverride(ActorPaletteAccess *actor)
 {
-    if (UnitActor_ArePaletteUpdatesEnabled(o) != 0) {
-        UnitActor_BindPaletteOverride(o);
+    if (UnitActor_ArePaletteUpdatesEnabled(actor) != 0) {
+        UnitActor_BindPaletteOverride(actor);
     } else {
-        func_020d399c(UnitActor_GetUnit(o), o->fe4, o->fec);
+        func_020d399c(UnitActor_GetUnit(actor), actor->paletteBuffer, actor->paletteByteCount);
     }
 }

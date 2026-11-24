@@ -2,7 +2,7 @@
 
 extern u8 data_0211d360;
 
-u8 func_020b0d98(void)
+u8 UiImage_NextPolygonId(void)
 {
     u8 r;
     if (data_0211d360 < 5) data_0211d360 = 5;

@@ -81,10 +81,10 @@ extern P *func_020a3ad8(u32 a, u32 b);
 extern X *UiList_Create(S *s);
 extern void UiObj_SetRect(X *x, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b18dc(void *q, s32 a);
-extern void func_020b1084(void *q, u32 a, u32 b, u32 c);
+extern void UiElements_BuildFromLayout(void *q, u32 a, u32 b, u32 c);
 extern void UiObj_AttachChild(void *a, X *x);
 
-s32 func_020b0e4c(O *o, u32 a, u8 *arg)
+s32 UiElement_InitChildList(O *o, u32 a, u8 *arg)
 {
     D *d = o->d;
     P *p = func_020a3ad8(a, d->b10);
@@ -120,7 +120,7 @@ s32 func_020b0e4c(O *o, u32 a, u8 *arg)
     ((u8 *)q)[0x34] = d->b11;
     ((u8 *)q)[0x35] = d->b12;
     func_020b18dc((u8 *)q + 0x24, (s8)arg[0x37]);
-    func_020b1084((u8 *)q + 0x24, a, d->b10, 0);
+    UiElements_BuildFromLayout((u8 *)q + 0x24, a, d->b10, 0);
     if ((u8 *)q + 0x24 != 0) {
         q->f40 &= ~1;
     }

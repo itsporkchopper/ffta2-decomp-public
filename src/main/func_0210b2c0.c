@@ -75,7 +75,7 @@ extern const u8 data_0211b828[];
 extern const u8 data_0211b82a[];
 extern const u8 data_0211b82c[];
 
-extern Z *func_020b1084(void *a, void *b, s32 c, void *d);
+extern Z *UiElements_BuildFromLayout(void *a, void *b, s32 c, void *d);
 extern E *UiElement_FindById(void *p, u32 id);
 extern void UiObj_SetRect(void *o, s16 a, s16 b, s32 c, u16 d);
 extern void UiElement_SetVisibleWithChildren(void *e, s32 v);
@@ -115,7 +115,7 @@ u32 func_0210b2c0(O *o, Msg *m)
         if (o == 0) {
             z = 0;
         } else {
-            z = func_020b1084(o->f24, fp, 0xc, o);
+            z = UiElements_BuildFromLayout(o->f24, fp, 0xc, o);
         }
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
         i = 0;

@@ -38,7 +38,7 @@ extern void *data_0212f280;
 extern const u8 data_0211b0b0[];
 extern const u8 data_0211b0c0[];
 
-extern Rec *func_020b1084(void *p, void *g, s32 n, Obj *o);
+extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
 extern void *UiElement_FindById(void *p, s32 n);
 extern void UiImage_SetPaletteIndex(void *p, s32 v);
 extern void UiObj_ConfigureTransitions(Obj *o, const void *t);
@@ -67,7 +67,7 @@ s32 func_020deb14(Obj *self, Msg *msg)
         if (self == 0) {
             r = 0;
         } else {
-            r = func_020b1084(self->f24, g, n, self);
+            r = UiElements_BuildFromLayout(self->f24, g, n, self);
         }
         self->f7c = 0;
         self->f80 = 0;

@@ -73,7 +73,7 @@ extern G *gWorldMap;
 extern const s8 data_ov003_0213ee2c[];
 extern const s8 data_ov003_0213ee44[];
 
-extern Cfg *func_020b1084(void *, s32, s32, void *);
+extern Cfg *UiElements_BuildFromLayout(void *, s32, s32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
 extern B *UiElement_FindById(void *, s32);
 extern void *func_020afe8c(void *, s32);
@@ -112,7 +112,7 @@ case1:
         if (self == 0) {
             q = 0;
         } else {
-            q = func_020b1084(&self->sub, x, 0, self);
+            q = UiElements_BuildFromLayout(&self->sub, x, 0, self);
         }
         if (self != 0) self->f70 = 0x40000;
         if (self != 0) self->b6b = 1;

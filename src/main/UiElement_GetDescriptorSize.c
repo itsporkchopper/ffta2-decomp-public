@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_020b0ff4(u32 v)
+s32 UiElement_GetDescriptorSize(u32 v)
 {
     switch (v) {
     case 1:

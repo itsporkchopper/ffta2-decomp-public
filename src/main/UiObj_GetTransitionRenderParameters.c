@@ -11,7 +11,7 @@ typedef struct {
     u8 f63;
 } Q;
 
-void func_020b2d28(u8 *o, Out *out)
+void UiObj_GetTransitionRenderParameters(u8 *o, Out *out)
 {
     E *e;
     s32 sc;

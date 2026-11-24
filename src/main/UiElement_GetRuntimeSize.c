@@ -1,6 +1,6 @@
 #include "types.h"
 
-s32 func_020b103c(u32 v)
+s32 UiElement_GetRuntimeSize(u32 v)
 {
     switch (v) {
     case 1:

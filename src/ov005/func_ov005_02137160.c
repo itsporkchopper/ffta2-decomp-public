@@ -9,7 +9,7 @@ typedef struct Pair { u16 a,b; } Pair;
 typedef struct H { Pair p[4]; } H;
 extern G *gAuctionSub;
 extern H data_ov005_02138d16;
-extern T *func_020b1084(void *, s32, s32, void *);
+extern T *UiElements_BuildFromLayout(void *, s32, s32, void *);
 extern void UiObj_SetRect(void *, s32, s32, s32, s32);
 extern u8 *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
@@ -49,7 +49,7 @@ L1:
         if (o == 0) {
             t = 0;
         } else {
-            t = func_020b1084((u8 *)o + 0x24, v, 6, o);
+            t = UiElements_BuildFromLayout((u8 *)o + 0x24, v, 6, o);
         }
         UiObj_SetRect(o, t->s4, t->s6, t->u8, t->ua);
         o->p = *(Pc **)(UiElement_FindById((u8 *)o + 0x24, 0x15) + 0x14);

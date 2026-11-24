@@ -12,7 +12,7 @@ typedef struct G {
     u8 pad1[0x8378 - 0x190]; u32 f8378;
 } G;
 extern G *gWorldMap;
-extern R *func_020b1084(void *, u32, s32, Obj *);
+extern R *UiElements_BuildFromLayout(void *, u32, s32, Obj *);
 extern void *UiElement_FindById(void *, s32);
 extern void func_020afd00(void *, s32);
 extern void UiObj_SetRect(Obj *, s32, s32, u32, u32);
@@ -34,7 +34,7 @@ u32 func_ov003_0213673c(Obj *o, u32 *ev)
         if (o == 0) {
             r = 0;
         } else {
-            r = func_020b1084(o->f24, v, 2, o);
+            r = UiElements_BuildFromLayout(o->f24, v, 2, o);
         }
         if (o != 0) o->f70 = 0x40000;
         if (o != 0) o->f6b = 1;
