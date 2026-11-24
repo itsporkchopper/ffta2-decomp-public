@@ -10,60 +10,108 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 
 ## Where things stand
 
-- Every C function matches: 98.1% of functions (7484/7626) and 98.7% of
-  code bytes (2026-11-23; `tools/status.py` for current figures).
-  `ninja` rebuilds a ROM with the original SHA-1
+- Every C function matches: 7485/7626 functions (98.2%), 98.7% of code
+  bytes (2026-11-23; `tools/status.py` for current figures). `ninja`
+  rebuilds a ROM with the original SHA-1
   `7ec7646c527be6af87e3c7ab0ed454f952842001`.
-- The 142 unmatched functions are hand-written assembly
-  (`tools/asm_functions.txt`: 124 routines and the 18 Thumb `svc` BIOS
-  stubs at 0x02000000, listed 2026-11-23). Reaching 100% needs
-  assembly sources in the build (not started). Triage of the 124
-  (`build/research/asm-triage-20261123.md`, local): 118 certain asm, 2
-  likely, 4 compiler-shaped but with instructions C cannot express
-  without inline asm (`clz` in func_ov008_0213429c and func_0210aca0;
-  `mov sp`/`msr` in func_02008c78 and func_020084ac).
+- The 141 unmatched functions are hand-written assembly
+  (`tools/asm_functions.txt`: 124 routines, one already built from an
+  assembly source, and the 18 Thumb `svc` BIOS stubs at 0x02000000).
+  Bringing them in as assembly sources is in progress: "Next steps", 1.
+- 247 symbols have descriptive names (2026-11-23), applied with
+  `tools/rename.py` and recorded in `tools/renames.txt`: NitroSDK/MSL
+  names as in the SDK (`MI_CpuFill8`, `OS_DisableInterrupts`), game code
+  as `Module_VerbNoun` (`Task_Create`, `Mem_Free`, `Pad_GetPressed`),
+  globals as `gCamelCase` (`gPad`, `gAuction`). Everything else is
+  still `func_ADDR` / `data_ADDR`. Docs keep the old names:
+  `python3 tools/rename.py which NAME` resolves either way.
 - One source holds two functions and defines data:
   `src/main/func_020aa33c.c` (with func_020aa2b8; .data
   0x0211d2ac-0x0211d2e8, .bss 0x02130174-0x021301bc). Its delinks entry
-  and the two bounding symbols were written by hand; `match.py add`
-  writes .text only, so do not `remove` and re-`add` it.
+  and two bounding symbols were written by hand; `match.py add` and
+  `remove` refuse to touch it. The user has seen this exception and has
+  not objected; reverting it means reverting `fa929110` and `67c94a65`.
 - Game code (main >= 0x0201d9d0 and the overlays) was built without loop
   rotation: write loops as for/while under `#pragma opt_rotateloops off`
   (`docs/research/game-build-flags.md`; the guide's "Loop shape").
 - Model: Claude batch agents at effort max; Opus by the written rule,
-  Fable when the user allows it (2026-11-23: Fable matched all 8 drafts
-  that several Opus passes had left; `docs/history.md`).
-- Compiler: mwccarm 2.0/sp1p5, except the functions in
-  `tools/compiler_overrides.txt` (six: five need sp1p6, the NitroSDK
-  printf func_0201149c sp1p2). Our wibo starts it at 53-bit x87 precision
-  as Windows does (`tools/wibo/x87-precision.patch`, 2026-10-26): with a
-  stock 64-bit wibo, func_0201368c's switch builds wrong. Precision-only
-  experiments: `WIBO_X87_PRECISION=64`; caches key on it.
+  Fable only when the user allows it in that session (2026-11-23: Fable
+  matched all 9 last drafts; `docs/history.md`).
+- Compiler: mwccarm 2.0/sp1p5, except the six functions in
+  `tools/compiler_overrides.txt` (five need sp1p6, the NitroSDK printf
+  sp1p2). Our wibo starts it at 53-bit x87 precision as Windows does
+  (`tools/wibo/x87-precision.patch`); `WIBO_X87_PRECISION=64` for
+  precision-only experiments.
 - Headless player works on the original and the rebuilt ROM (Playing,
   below). Native macOS target (spec Task 6) not started.
 
 ## Current round
 
-- Stopped at the user's 19:00 limit on 2026-11-23. Batches 1188-1195
-  matched all 8 drafts claude owned, and batch 1148 (taken over from
-  Codex with the user's word) matched func_ov003_0213a300 in minutes
-  from the new tools' spec (`renumber.py`: number the q->w48 load
-  before the indexed load; `blockmodel.py`: no order difference). No C
-  draft, agent or claim is open. Round notes: `docs/history.md`.
-- Tools written on 2026-11-23 from the agents' private scripts, each
-  validated against real compiles (docstrings say what is exact):
-  `sweep.py` (compiler versions and pragma changes for a draft),
-  `spill.py` (block loop weights, spill costs L/D/C, picks, cost
-  what-ifs), `blockmodel.py` (first-schedule picks, 100-pcode cuts,
-  post-allocation replay with the ROM's registers), `alias.py` (memory
-  aliases, overlap queries, section-base scan), `renumber.py` (is the
-  colour model exact; vreg renumberings that give the ROM's registers;
-  the ordering spec to write source against).
-- Naming: 707 proposed names for functions, globals and the overlays
-  (what each overlay is) in `docs/research/names/` (README there).
-  Proposals only, nothing applied to `config/` or `src/`.
-- Not done: a first-schedule what-if (reordered statements, moved cut)
-  in `blockmodel.py`; `match.py add` for a file with data sections.
+Paused by the user on 2026-11-23 (evening). Nothing is running, no claim
+is open, main is clean and pushed. Round notes: `docs/history.md`.
+
+### Next steps, in order
+
+1. Finish the assembly sources (the only way to 100%).
+   - Proven: an assembly source builds through the `mwasm` rule in
+     `tools/configure.py` and passes the gated build. The first one,
+     `src/main/DC_WaitWriteBufferEmpty.s` (the old func_02007ba0), is
+     on main; its delinks entry was written by hand.
+   - Unlanded work: branch `agent/asmsrc` (worktree
+     `../ffta2-decomp-asmsrc`, one commit `72aa5aa5`, cut BEFORE the
+     renames). It has `tools/asmsrc.py` (gen / check / add / show; its
+     docstring is the spec), edits to `tools/match.py` and
+     `tools/configure.py`, 130 generated `.s` files and their delinks
+     entries. `asmsrc.py check --all` printed MATCH for all 130 there;
+     the 12 without a source are Thumb `svc` stubs the agent had not
+     reached. Nothing of it has been through the link.
+   - Do NOT merge that branch: its sources, file names and delinks
+     entries use pre-rename names, and main's `match.py` changed since
+     (`build_asm_ref`, `registered_files`). Instead, in a fresh worktree
+     of main: copy `tools/asmsrc.py`; port its `match.py` and
+     `configure.py` hunks by hand (`git diff main...agent/asmsrc --
+     tools/`); run `asmsrc.py gen --all` (names come from the config by
+     address, so it regenerates with the new names), `check --all`,
+     `add --all`; `sh tools/selftest.sh` (read the exit status); land
+     with `tools/land.sh`. If the gated build fails, register the
+     families one at a time (CP15/cache, memory fill/copy, OS context,
+     matrix, soft float, crt0, itcm, `svc` stubs in the secure area,
+     then the two compiler-shaped ones) to find the one that breaks.
+   - Then finish the 12 `svc` stubs, add `asmsrc.py` to selftest and
+     AGENTS.md, and delete the `agent/asmsrc` branch and worktree.
+   - Triage of the routines: `build/research/asm-triage-20261123.md`
+     (local). Four are compiler-shaped but use `clz`, `mov sp` or `msr`,
+     which C cannot express without inline asm: they stay assembly.
+2. More names. `docs/research/names/` holds 707 proposals; the 258
+   "high" rows are done (247 applied, 2 dropped as not established,
+   the rest were overlay descriptions). Medium (265) and low (202) rows
+   are NOT verified. Procedure that worked: split rows into files of
+   about 60, one read-only agent per file with
+   `build/research/names/verify/PROMPT.txt` (keep / fix / drop per
+   row), then `rename.py apply OUT.tsv` in a worktree, selftest, land.
+   Most 3D drawing, sound and effect code has no proposal yet, and
+   func_020672ec / data_02129a74 (849 references; a battle-process
+   state block) still need a name.
+3. Native target and the rest of the plan (Tasks 5-6 of
+   `docs/superpowers/plans/2026-10-12-ffta2-decomp.md`): not started;
+   ask the user before starting.
+
+### Tools written on 2026-11-23
+
+Each has a docstring that says what is exact and what is approximate.
+`sweep.py` (compiler versions and pragma changes for a draft),
+`spill.py` (block loop weights, spill costs, picks, cost what-ifs),
+`blockmodel.py` (first-schedule picks, 100-pcode cuts, post-allocation
+replay with the ROM's registers; no what-if mode yet), `alias.py`
+(memory aliases, overlap queries, section-base scan), `renumber.py`
+(vreg renumberings that give the ROM's registers), `rename.py`.
+`match.py asm` rebuilds the full ROM disassembly (`build/asm_ref`) when
+it is missing; delete it after any rename.
+
+### Cautions
+
+- `sh tools/selftest.sh | tail` hides a failure: check `$?` of the
+  script itself before committing or landing tools.
 - Codex A, Codex B and mwccarm-rnd stay paused until the user resumes
   them (`docs/sessions/`).
 
