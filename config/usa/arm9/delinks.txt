@@ -3732,7 +3732,7 @@ src/main/func_02028b74.c:
     complete
     .text       start:0x02028b74 end:0x02028bbc
 
-src/main/func_020298c8.c:
+src/main/EfxTransformResource_RelocateFourPointPath.c:
     complete
     .text       start:0x020298c8 end:0x0202991c
 
@@ -3740,7 +3740,7 @@ src/main/func_02028bbc.c:
     complete
     .text       start:0x02028bbc end:0x02028c04
 
-src/main/func_0202991c.c:
+src/main/EfxTransform_InitFourPointPath.c:
     complete
     .text       start:0x0202991c end:0x02029990
 
@@ -3788,7 +3788,7 @@ src/main/func_02029d1c.c:
     complete
     .text       start:0x02029d1c end:0x02029d4c
 
-src/main/func_02029d4c.c:
+src/main/Curve_InitAttachedPositionState.c:
     complete
     .text       start:0x02029d4c end:0x02029d68
 
@@ -3800,7 +3800,7 @@ src/main/func_02025b00.c:
     complete
     .text       start:0x02025b00 end:0x02025b48
 
-src/main/func_02029d68.c:
+src/main/Curve_RelocateAttachedPosition.c:
     complete
     .text       start:0x02029d68 end:0x02029d7c
 
@@ -3820,11 +3820,11 @@ src/main/func_02029060.c:
     complete
     .text       start:0x02029060 end:0x0202906c
 
-src/main/func_02029040.c:
+src/main/EfxTransform_InitList.c:
     complete
     .text       start:0x02029040 end:0x02029060
 
-src/main/func_02028db8.c:
+src/main/EfxTransformResource_InitTable.c:
     complete
     .text       start:0x02028db8 end:0x02028df0
 
@@ -3832,19 +3832,19 @@ src/main/func_0202bc64.c:
     complete
     .text       start:0x0202bc64 end:0x0202bcc0
 
-src/main/func_02028c04.c:
+src/main/EfxTransformResource_RelocateLinearPath.c:
     complete
     .text       start:0x02028c04 end:0x02028c40
 
-src/main/func_02028c40.c:
+src/main/EfxTransform_InitLinearPath.c:
     complete
     .text       start:0x02028c40 end:0x02028c70
 
-src/main/func_02028e50.c:
+src/main/EfxTransformResource_ClearTable.c:
     complete
     .text       start:0x02028e50 end:0x02028eac
 
-src/main/func_02028df0.c:
+src/main/EfxTransformResource_ReleaseTable.c:
     complete
     .text       start:0x02028df0 end:0x02028e50
 
@@ -3900,7 +3900,7 @@ src/main/func_02025c80.c:
     complete
     .text       start:0x02025c80 end:0x02025cbc
 
-src/main/func_02030adc.c:
+src/main/Efx_ParseResourceChunk.c:
     complete
     .text       start:0x02030adc end:0x02030b1c
 
@@ -3980,23 +3980,23 @@ src/main/Efx_CreateInstance.c:
     complete
     .text       start:0x020279c0 end:0x02027a78
 
-src/main/func_02028eac.c:
+src/main/EfxTransformResource_Allocate.c:
     complete
     .text       start:0x02028eac end:0x02028f60
 
-src/main/func_02028f60.c:
+src/main/EfxTransformResource_Copy.c:
     complete
     .text       start:0x02028f60 end:0x02028fe8
 
-src/main/func_02028fe8.c:
+src/main/EfxTransformResource_Bind.c:
     complete
     .text       start:0x02028fe8 end:0x02029040
 
-src/main/func_0202906c.c:
+src/main/EfxTransform_ReleaseAll.c:
     complete
     .text       start:0x0202906c end:0x020290b4
 
-src/main/func_020290b4.c:
+src/main/EfxTransform_Find.c:
     complete
     .text       start:0x020290b4 end:0x020290fc
 
@@ -4012,7 +4012,7 @@ src/main/func_0202c04c.c:
     complete
     .text       start:0x0202c04c end:0x0202c0ac
 
-src/main/func_02030b1c.c:
+src/main/Efx_ParseResourceCommand.c:
     complete
     .text       start:0x02030b1c end:0x02030e0c
 
@@ -4044,15 +4044,15 @@ src/main/func_0202f69c.c:
     complete
     .text       start:0x0202f69c end:0x0202f6a8
 
-src/main/func_020292c8.c:
+src/main/EfxTransform_ResetList.c:
     complete
     .text       start:0x020292c8 end:0x02029310
 
-src/main/func_020290fc.c:
+src/main/EfxTransform_ReleaseByKeyAndContext.c:
     complete
     .text       start:0x020290fc end:0x02029174
 
-src/main/func_02029174.c:
+src/main/EfxTransform_Create.c:
     complete
     .text       start:0x02029174 end:0x020292c8
 
@@ -4108,7 +4108,7 @@ src/main/func_020263d8.c:
     complete
     .text       start:0x020263d8 end:0x02026454
 
-src/main/func_02029310.c:
+src/main/EfxTransform_UpdateAll.c:
     complete
     .text       start:0x02029310 end:0x02029384
 
@@ -4136,7 +4136,7 @@ src/main/func_0202f804.c:
     complete
     .text       start:0x0202f804 end:0x0202f8d8
 
-src/main/func_02029408.c:
+src/main/EfxTransform_ReplaceResourceReferences.c:
     complete
     .text       start:0x02029408 end:0x0202943c
 
@@ -4148,15 +4148,15 @@ src/main/func_0202f8d8.c:
     complete
     .text       start:0x0202f8d8 end:0x0202f8ec
 
-src/main/func_0202943c.c:
+src/main/EfxTransformResource_RelocateAttachedPath.c:
     complete
     .text       start:0x0202943c end:0x02029460
 
-src/main/func_02029460.c:
+src/main/EfxTransform_InitAttachedPath.c:
     complete
     .text       start:0x02029460 end:0x02029484
 
-src/main/func_02029484.c:
+src/main/EfxTransform_UpdateAttachedPath.c:
     complete
     .text       start:0x02029484 end:0x020294e4
 
@@ -4196,11 +4196,11 @@ src/main/func_0202985c.c:
     complete
     .text       start:0x0202985c end:0x02029880
 
-src/main/func_02029574.c:
+src/main/EfxTransformResource_RelocateThreePointPath.c:
     complete
     .text       start:0x02029574 end:0x020295bc
 
-src/main/func_020295bc.c:
+src/main/EfxTransform_InitThreePointPath.c:
     complete
     .text       start:0x020295bc end:0x02029610
 
@@ -4212,11 +4212,11 @@ src/main/func_02031964.c:
     complete
     .text       start:0x02031964 end:0x02031abc
 
-src/main/func_02029610.c:
+src/main/EfxTransform_UpdateThreePointPath.c:
     complete
     .text       start:0x02029610 end:0x02029838
 
-src/main/func_02028c70.c:
+src/main/EfxTransform_UpdateLinearPath.c:
     complete
     .text       start:0x02028c70 end:0x02028d28
 
@@ -4224,7 +4224,7 @@ src/main/func_0202fac0.c:
     complete
     .text       start:0x0202fac0 end:0x0202fc14
 
-src/main/func_02028874.c:
+src/main/EfxTransform_BuildMatrices.c:
     complete
     .text       start:0x02028874 end:0x02028ae4
 
@@ -4436,27 +4436,27 @@ src/main/EfxAudio_IsArchiveReleaseFinished.c:
     complete
     .text       start:0x0202835c end:0x0202836c
 
-src/main/func_02028370.c:
+src/main/EfxTransformResource_RelocateControlPointCurves.c:
     complete
     .text       start:0x02028370 end:0x020283a0
 
-src/main/func_020285c4.c:
+src/main/EfxTransformResource_RelocateVectorCurves.c:
     complete
     .text       start:0x020285c4 end:0x020285f4
 
-src/main/func_020285f4.c:
+src/main/EfxTransformResource_Relocate.c:
     complete
     .text       start:0x020285f4 end:0x02028638
 
-src/main/func_02028638.c:
+src/main/EfxTransform_Init.c:
     complete
     .text       start:0x02028638 end:0x02028660
 
-src/main/func_02028660.c:
+src/main/EfxTransform_InitPath.c:
     complete
     .text       start:0x02028660 end:0x020286b0
 
-src/main/func_02028824.c:
+src/main/EfxTransform_Update.c:
     complete
     .text       start:0x02028824 end:0x02028874
 
@@ -4476,7 +4476,7 @@ src/main/func_02032cc0.c:
     complete
     .text       start:0x02032cc0 end:0x02032ce4
 
-src/main/func_020286b0.c:
+src/main/EfxTransform_UpdateCurves.c:
     complete
     .text       start:0x020286b0 end:0x02028824
 
@@ -4608,7 +4608,7 @@ src/main/func_02036a84.c:
     complete
     .text       start:0x02036a84 end:0x02036aac
 
-src/main/func_02029990.c:
+src/main/EfxTransform_UpdateFourPointPath.c:
     complete
     .text       start:0x02029990 end:0x02029c68
 
@@ -23829,7 +23829,7 @@ src/main/func_0208ce30.c:
     complete
     .text       start:0x0208ce30 end:0x0208d128
 
-src/main/func_02029ef0.c:
+src/main/Curve_EvaluateAttachedPositionCore.c:
     complete
     .text       start:0x02029ef0 end:0x0202ac50
 

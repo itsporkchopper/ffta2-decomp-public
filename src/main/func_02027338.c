@@ -29,7 +29,7 @@ extern void *data_02128f34;
 extern void *data_02128b64;
 extern void *data_02128b84;
 extern void *data_02128b74;
-extern void *data_02128b60;
+extern void *gEfxCurrentTransformList;
 extern void *gEfxCurrentSequenceSlots;
 extern void *data_02128b80;
 extern void G3_MultMtx43(void *p);
@@ -65,7 +65,7 @@ body:
 glob:
     p = n->owner;
     data_02128f1c = p + 0x10;
-    data_02128b60 = (u8 *)n + 0x38;
+    gEfxCurrentTransformList = (u8 *)n + 0x38;
     gEfxCurrentResourceGroup = p;
     data_02128f34 = p + 0x1c;
     data_02128b64 = p + 0x220;

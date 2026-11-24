@@ -12,16 +12,16 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x1e8];
-    A *f1e8;
+    A *listWidget;
 } O;
 
-s32 ItemSelect_GetFirstVisibleIndex(O *o)
+s32 ItemSelect_GetFirstVisibleIndex(O *listPanel)
 {
-    A *a;
+    A *listWidget;
 
-    if (o == 0) return 0;
-    a = o->f1e8;
-    if (a == 0) return 0;
-    if (a == 0) return 0;
-    return a->h9e * a->ha6 + (a->ha8 + a->ha2);
+    if (listPanel == 0) return 0;
+    listWidget = listPanel->listWidget;
+    if (listWidget == 0) return 0;
+    if (listWidget == 0) return 0;
+    return listWidget->h9e * listWidget->ha6 + (listWidget->ha8 + listWidget->ha2);
 }

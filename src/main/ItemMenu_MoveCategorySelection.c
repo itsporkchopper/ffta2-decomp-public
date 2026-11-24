@@ -2,14 +2,14 @@
 
 typedef struct {
     u32 f0;
-    s32 f4;
+    s32 mode;
     u8 pad[0xa10 - 8];
-    s32 fa10;
+    s32 categoryIndex;
     u8 pad2[0x10];
-    u8 fa24[8];
+    u8 categoryDisabled[8];
 } G;
 
-typedef struct { u32 f0; u32 f4; G *f8; } H;
+typedef struct { u32 f0; u32 f4; G *listState; } H;
 
 extern H data_02132410;
 extern void func_0210a3b0(s32);
@@ -18,54 +18,54 @@ extern void Sound_PlayMenuEffect(s32);
 
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
-void ItemMenu_MoveCategorySelection(s32 a, s32 b)
+void ItemMenu_MoveCategorySelection(s32 movePrevious, s32 tabIndex)
 {
-    s32 arr[8];
-    s32 f;
-    s32 cur;
-    u8 n;
-    G *g;
+    s32 enabledCategories[8];
+    s32 selectionChanged;
+    s32 currentTabIndex;
+    u8 enabledCount;
+    G *listState;
     s32 i;
-    cur = 0;
-    n = 0;
-    f = 1;
-    if (data_02132410.f8->f4 == 2) func_0210a3b0(10);
+    currentTabIndex = 0;
+    enabledCount = 0;
+    selectionChanged = 1;
+    if (data_02132410.listState->mode == 2) func_0210a3b0(10);
     i = 0;
     goto cond;
 body:
-    g = data_02132410.f8;
-    if (g->fa24[i] == 0) {
-        arr[n] = i;
-        if (i == g->fa10) cur = n;
-        n++;
+    listState = data_02132410.listState;
+    if (listState->categoryDisabled[i] == 0) {
+        enabledCategories[enabledCount] = i;
+        if (i == listState->categoryIndex) currentTabIndex = enabledCount;
+        enabledCount++;
     }
     i++;
 cond:
     if (i < 8) goto body;
-    if (n <= 1) return;
-    if (b != -1) {
-        if (cur == b) {
-            f = 0;
+    if (enabledCount <= 1) return;
+    if (tabIndex != -1) {
+        if (currentTabIndex == tabIndex) {
+            selectionChanged = 0;
         } else {
-            data_02132410.f8->fa10 = arr[b];
+            data_02132410.listState->categoryIndex = enabledCategories[tabIndex];
         }
-    } else if (a != 0) {
-        if (cur != 0) {
-            data_02132410.f8->fa10 = arr[cur - 1];
+    } else if (movePrevious != 0) {
+        if (currentTabIndex != 0) {
+            data_02132410.listState->categoryIndex = enabledCategories[currentTabIndex - 1];
         } else if ((Pad_GetPressed() & 0x20) == 0) {
-            f = 0;
+            selectionChanged = 0;
         } else {
-            data_02132410.f8->fa10 = arr[n - 1];
+            data_02132410.listState->categoryIndex = enabledCategories[enabledCount - 1];
         }
     } else {
-        if (cur < n - 1) {
-            data_02132410.f8->fa10 = arr[cur + 1];
+        if (currentTabIndex < enabledCount - 1) {
+            data_02132410.listState->categoryIndex = enabledCategories[currentTabIndex + 1];
         } else if ((Pad_GetPressed() & 0x10) == 0) {
-            f = 0;
+            selectionChanged = 0;
         } else {
-            data_02132410.f8->fa10 = arr[0];
+            data_02132410.listState->categoryIndex = enabledCategories[0];
         }
     }
-    if (f == 0) return;
+    if (selectionChanged == 0) return;
     Sound_PlayMenuEffect(8);
 }

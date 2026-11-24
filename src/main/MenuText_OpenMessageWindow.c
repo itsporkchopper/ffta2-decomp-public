@@ -28,32 +28,32 @@ extern void Msg_CopyRecord(u32, void *);
 extern u32 Obj_CreateMessageWindow(void *, void *);
 extern void Obj_RequestOpenById(void);
 
-u32 MenuText_OpenMessageWindow(u32 a, u32 b, s32 c, u32 d)
+u32 MenuText_OpenMessageWindow(u32 messageId, u32 b, s32 c, u32 d)
 {
-    T t;
-    Q q;
-    u32 r;
-    MI_CpuFill8(&t, 0, 0x24);
-    t.f0 = 1;
-    t.f4 = 0;
-    t.fc = 0;
-    t.f1c = 1;
-    t.f10 = 0x7fff;
-    t.f12 = 0x7fff;
-    t.f0 = 1;
-    t.f8 = 1;
-    t.b3 = 1;
-    t.b3 = 0;
-    t.b5 = 1;
-    t.b6 = 0;
-    t.b8 = 1;
-    t.f18 = d;
+    T windowParams;
+    Q messageRecord;
+    u32 messageObjectId;
+    MI_CpuFill8(&windowParams, 0, 0x24);
+    windowParams.f0 = 1;
+    windowParams.f4 = 0;
+    windowParams.fc = 0;
+    windowParams.f1c = 1;
+    windowParams.f10 = 0x7fff;
+    windowParams.f12 = 0x7fff;
+    windowParams.f0 = 1;
+    windowParams.f8 = 1;
+    windowParams.b3 = 1;
+    windowParams.b3 = 0;
+    windowParams.b5 = 1;
+    windowParams.b6 = 0;
+    windowParams.b8 = 1;
+    windowParams.f18 = d;
     if (c != 0) {
-        t.b0 = 1;
+        windowParams.b0 = 1;
         if (c > 0) Sound_PlayMenuEffect(c);
     }
-    Msg_CopyRecord((u16)a, &q);
-    r = Obj_CreateMessageWindow(&t, &q);
+    Msg_CopyRecord((u16)messageId, &messageRecord);
+    messageObjectId = Obj_CreateMessageWindow(&windowParams, &messageRecord);
     Obj_RequestOpenById();
-    return r;
+    return messageObjectId;
 }

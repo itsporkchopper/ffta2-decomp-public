@@ -12,26 +12,26 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x8a];
-    u16 h8a;
+    u16 itemCount;
     u8 pad2[4];
-    u16 *f90;
+    u16 *itemIds;
     u8 pad3[0x1e8 - 0x94];
-    A *f1e8;
+    A *listWidget;
 } O;
 
-u32 ItemSelect_GetSelectedItem(O *o)
+u32 ItemSelect_GetSelectedItem(O *listPanel)
 {
-    A *a;
-    s32 idx;
+    A *listWidget;
+    s32 selectedIndex;
 
-    if (o == 0) return 0;
-    a = o->f1e8;
-    if (a == 0) return 0;
-    if (o->h8a == 0) return 0xffff;
-    if (a == 0) {
-        idx = 0;
+    if (listPanel == 0) return 0;
+    listWidget = listPanel->listWidget;
+    if (listWidget == 0) return 0;
+    if (listPanel->itemCount == 0) return 0xffff;
+    if (listWidget == 0) {
+        selectedIndex = 0;
     } else {
-        idx = a->h9e * (a->ha6 + a->ha4) + (a->ha8 + a->ha2);
+        selectedIndex = listWidget->h9e * (listWidget->ha6 + listWidget->ha4) + (listWidget->ha8 + listWidget->ha2);
     }
-    return o->f90[idx];
+    return listPanel->itemIds[selectedIndex];
 }

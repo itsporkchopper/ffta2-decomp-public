@@ -9,34 +9,34 @@ typedef struct {
     u8 pad0[0x84];
     u8 f84 : 1;
     u8 pad85[3];
-    W *f88;
+    W *listWidget;
     u8 pad8c[0x148];
-    s32 *f1d4;
+    s32 *iconTextures;
     u8 pad1d8[4];
-    void *f1dc;
+    void *selectionMarker;
     void *f1e0;
-    void *f1e4;
+    void *ownedQuantityElement;
     void *f1e8;
-    void *f1ec;
-    B *f1f0;
+    void *priceElement;
+    B *itemNameElement;
     u8 pad1f4[8];
     C *f1fc;
     void *f200;
     u8 pad204[8];
-    void *f20c;
+    void *iconElement;
 } O;
 typedef struct {
     u32 f0;
-    u32 f4;
-    u16 h8[0x500];
-    u8 ba08;
+    u32 mode;
+    u16 itemStorage[0x500];
+    u8 itemCount;
     u8 ba09;
     u8 pada[2];
     u16 *fa0c;
-    s32 fa10;
+    s32 categoryIndex;
 } Q;
 typedef struct { u8 pad[0x24]; u8 lo : 5; u8 f5 : 1; u8 rest : 2; } E;
-extern struct { u32 f0; u32 f4_unused; Q *f8; } data_02132410;
+extern struct { u32 f0; u32 f4_unused; Q *listState; } data_02132410;
 extern void UiElement_SetVisibleWithChildren(void *o, s32 f);
 extern void UiNumber_SetValue(void *o, s32 a, s32 b);
 extern void UiText_SetMessage(void *o, u32 a, s32 b);
@@ -53,89 +53,89 @@ extern void UiImage_SetPaletteIndex(void *o, void *p);
 extern E *ItemData_GetRecord(u32 id);
 extern s32 func_0210a4d8(u32 id);
 
-typedef struct { u8 b[256]; } Row;
+typedef struct { u8 itemFlags[256]; } Row;
 static inline s32 inr(u32 id) { if (id != 0 && id < 0x19c) return 1; return 0; }
-s32 ItemMenu_DrawItemRow(O *o, s32 x, s32 y, u32 idx)
+s32 ItemMenu_DrawItemRow(O *listPanel, s32 x, s32 y, u32 itemIndex)
 {
-    s32 r6;
-    s32 base;
+    s32 unitPrice;
+    s32 firstVisibleIndex;
     u32 r7;
-    u32 r8;
-    s32 cur;
-    s32 r9;
-    u32 id;
-    W *w;
+    u32 ownedQuantity;
+    s32 selectedIndex;
+    s32 visibleIndex;
+    u32 itemId;
+    W *listWidget;
 
-    w = o->f88;
-    if (w == 0) {
-        base = 0;
+    listWidget = listPanel->listWidget;
+    if (listWidget == 0) {
+        firstVisibleIndex = 0;
     } else {
-        base = w->fa8 + w->fa2 + w->f9e * w->fa6;
+        firstVisibleIndex = listWidget->fa8 + listWidget->fa2 + listWidget->f9e * listWidget->fa6;
     }
-    id = data_02132410.f8->h8[idx];
-    r9 = idx - base;
-    if (w == 0) {
-        cur = 0;
+    itemId = data_02132410.listState->itemStorage[itemIndex];
+    visibleIndex = itemIndex - firstVisibleIndex;
+    if (listWidget == 0) {
+        selectedIndex = 0;
     } else {
-        cur = w->fa8 + w->fa2 + w->f9e * (w->fa6 + w->fa4);
+        selectedIndex = listWidget->fa8 + listWidget->fa2 + listWidget->f9e * (listWidget->fa6 + listWidget->fa4);
     }
-    if (idx == cur) {
-        UiElement_SetVisibleWithChildren(o->f1dc, 1);
+    if (itemIndex == selectedIndex) {
+        UiElement_SetVisibleWithChildren(listPanel->selectionMarker, 1);
     } else {
-        UiElement_SetVisibleWithChildren(o->f1dc, 0);
+        UiElement_SetVisibleWithChildren(listPanel->selectionMarker, 0);
     }
-    UiText_SetMessage(o->f1f0, (u16)(data_02132410.f8->h8[idx] + 0x2af8), 0);
-    r7 = func_020f1534(id) & 0xff;
-    r8 = func_020f151c(id) & 0xff;
-    if (data_02132410.f8->f4 == 0) {
-        r6 = ItemMenu_GetBuyPrice(id);
-        if (ItemMenu_CheckPurchase(id, r6, r8) != 0) {
-            o->f1f0->f8.b27 = 1;
+    UiText_SetMessage(listPanel->itemNameElement, (u16)(data_02132410.listState->itemStorage[itemIndex] + 0x2af8), 0);
+    r7 = func_020f1534(itemId) & 0xff;
+    ownedQuantity = func_020f151c(itemId) & 0xff;
+    if (data_02132410.listState->mode == 0) {
+        unitPrice = ItemMenu_GetBuyPrice(itemId);
+        if (ItemMenu_CheckPurchase(itemId, unitPrice, ownedQuantity) != 0) {
+            listPanel->itemNameElement->f8.b27 = 1;
         } else {
-            o->f1f0->f8.b27 = 0;
+            listPanel->itemNameElement->f8.b27 = 0;
         }
-    } else if (data_02132410.f8->f4 == 1) {
-        r6 = ItemMenu_GetSellPrice(id);
-        if (ItemMenu_CheckSale(id, r7, r8) != 0) {
-            o->f1f0->f8.b27 = 1;
+    } else if (data_02132410.listState->mode == 1) {
+        unitPrice = ItemMenu_GetSellPrice(itemId);
+        if (ItemMenu_CheckSale(itemId, r7, ownedQuantity) != 0) {
+            listPanel->itemNameElement->f8.b27 = 1;
         } else {
-            o->f1f0->f8.b27 = 0;
+            listPanel->itemNameElement->f8.b27 = 0;
         }
-    } else if (data_02132410.f8->f4 == 2) {
-        r6 = ItemMenu_GetBuyPrice(id);
-        if (ItemMenu_CheckPurchase(id, r6, r8) == 2 || (((Row *)((u8 *)data_02132410.f8 + 0x208))[data_02132410.f8->fa10].b[idx] & 1)) {
-            o->f1f0->f8.b27 = 1;
+    } else if (data_02132410.listState->mode == 2) {
+        unitPrice = ItemMenu_GetBuyPrice(itemId);
+        if (ItemMenu_CheckPurchase(itemId, unitPrice, ownedQuantity) == 2 || (((Row *)((u8 *)data_02132410.listState + 0x208))[data_02132410.listState->categoryIndex].itemFlags[itemIndex] & 1)) {
+            listPanel->itemNameElement->f8.b27 = 1;
         } else {
-            o->f1f0->f8.b27 = 0;
+            listPanel->itemNameElement->f8.b27 = 0;
         }
     }
-    UiElement_SetVisibleWithChildren(o->f200, 0);
-    UiElement_SetVisibleWithChildren(o->f1ec, 1);
-    UiElement_SetVisibleWithChildren(o->f1e8, 1);
-    UiElement_SetVisibleWithChildren(o->f1e4, 1);
-    UiNumber_SetValue(o->f1ec, 0, r6);
-    UiNumber_SetValue(o->f1e8, 0, r7);
-    UiNumber_SetValue(o->f1e4, 0, r8);
-    if (o->f84 == 1) {
-        func_020b0dd4(o->f20c, 0, o->f1d4[r9], 0x80);
-        if (r9 == (s32)UiList_GetVisibleRowCount(o->f88) - 1 || r9 == data_02132410.f8->ba08 - 1) {
-            o->f84 = 0;
+    UiElement_SetVisibleWithChildren(listPanel->f200, 0);
+    UiElement_SetVisibleWithChildren(listPanel->priceElement, 1);
+    UiElement_SetVisibleWithChildren(listPanel->f1e8, 1);
+    UiElement_SetVisibleWithChildren(listPanel->ownedQuantityElement, 1);
+    UiNumber_SetValue(listPanel->priceElement, 0, unitPrice);
+    UiNumber_SetValue(listPanel->f1e8, 0, r7);
+    UiNumber_SetValue(listPanel->ownedQuantityElement, 0, ownedQuantity);
+    if (listPanel->f84 == 1) {
+        func_020b0dd4(listPanel->iconElement, 0, listPanel->iconTextures[visibleIndex], 0x80);
+        if (visibleIndex == (s32)UiList_GetVisibleRowCount(listPanel->listWidget) - 1 || visibleIndex == data_02132410.listState->itemCount - 1) {
+            listPanel->f84 = 0;
         }
     }
-    UiImage_SetPaletteIndex(o->f20c, ItemIcon_CopyTextureAndGetPaletteIndex(o->f1d4[r9], id));
-    if (inr(id) != 0) {
-        if (ItemData_GetRecord(id)->f5 == 1) {
-            UiElement_SetVisibleWithChildren(o->f1e0, 1);
+    UiImage_SetPaletteIndex(listPanel->iconElement, ItemIcon_CopyTextureAndGetPaletteIndex(listPanel->iconTextures[visibleIndex], itemId));
+    if (inr(itemId) != 0) {
+        if (ItemData_GetRecord(itemId)->f5 == 1) {
+            UiElement_SetVisibleWithChildren(listPanel->f1e0, 1);
         } else {
-            UiElement_SetVisibleWithChildren(o->f1e0, 0);
+            UiElement_SetVisibleWithChildren(listPanel->f1e0, 0);
         }
     } else {
-        UiElement_SetVisibleWithChildren(o->f1e0, 0);
+        UiElement_SetVisibleWithChildren(listPanel->f1e0, 0);
     }
-    if (data_02132410.f8->f4 != 1 && func_0210a4d8(id) != 0) {
-        o->f1fc->f8.b22 = 1;
+    if (data_02132410.listState->mode != 1 && func_0210a4d8(itemId) != 0) {
+        listPanel->f1fc->f8.b22 = 1;
     } else {
-        o->f1fc->f8.b22 = 0;
+        listPanel->f1fc->f8.b22 = 0;
     }
     return 1;
 }

@@ -2,10 +2,10 @@
 
 extern s32 ItemMenu_CanSellItem(u32);
 
-u32 ItemMenu_CheckSale(u32 a, u32 b, u32 c)
+u32 ItemMenu_CheckSale(u32 itemId, u32 b, u32 ownedQuantity)
 {
-    if (ItemMenu_CanSellItem(a) == 0) return 1;
-    if (c == 0) return 3;
-    if (b == c) return 2;
+    if (ItemMenu_CanSellItem(itemId) == 0) return 1;
+    if (ownedQuantity == 0) return 3;
+    if (b == ownedQuantity) return 2;
     return 0;
 }

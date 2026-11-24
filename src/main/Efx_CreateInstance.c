@@ -3,12 +3,12 @@
 typedef struct B { u8 type; u8 pad[0x1d3]; struct B *next; struct B *prev; u8 pad2[0x38]; u32 f214; } B;
 extern B *gEfxInstancesByType[4];
 extern void *gEfxCurrentInstance;
-extern void *data_02128b60;
+extern void *gEfxCurrentTransformList;
 extern void *gEfxCurrentSequenceSlots;
 extern void *data_02128b80;
 extern B *Mem_AllocTailByCategory(u32 size, u32 z);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
-extern void func_02029040(void);
+extern void EfxTransform_InitList(void);
 extern void Efx_InitSequenceContexts(void);
 extern void EfxNode_InitContext(void);
 
@@ -31,8 +31,8 @@ B *Efx_CreateInstance(B *prototype)
     instance->prev = 0;
     gEfxInstancesByType[typeIndex] = instance;
     gEfxCurrentInstance = instance;
-    data_02128b60 = (u8 *)instance + 0x38;
-    func_02029040();
+    gEfxCurrentTransformList = (u8 *)instance + 0x38;
+    EfxTransform_InitList();
     gEfxCurrentSequenceSlots = (u8 *)instance + 0x40;
     Efx_InitSequenceContexts();
     data_02128b80 = (u8 *)instance + 0x88;

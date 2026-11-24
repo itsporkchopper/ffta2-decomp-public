@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_0202906c(void);
+extern void EfxTransform_ReleaseAll(void);
 
 void func_02029060(void)
 {
-    func_0202906c();
+    EfxTransform_ReleaseAll();
 }

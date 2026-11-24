@@ -68,7 +68,7 @@ extern B *data_02128f44;
 extern u32 data_02128f3c;
 extern u32 gEfxCurrentResourceGroup;
 extern u32 data_02128f1c, data_02128f34, data_02128b64, data_02128b84, data_02128b74;
-extern u32 data_02128b60, gEfxCurrentSequenceSlots, data_02128b80;
+extern u32 gEfxCurrentTransformList, gEfxCurrentSequenceSlots, data_02128b80;
 extern struct { u32 a; u8 b; } data_02128f24;
 extern u8 data_02128308[];
 extern G76 data_0212876c;
@@ -131,7 +131,7 @@ static inline void setctx(A *a)
     data_02128b64 = p + 0x220;
     data_02128b84 = p + 0x224;
     data_02128b74 = p + 0x228;
-    data_02128b60 = (u32)a + 0x38;
+    gEfxCurrentTransformList = (u32)a + 0x38;
     gEfxCurrentSequenceSlots = (u32)a + 0x40;
     data_02128b80 = (u32)a + 0x88;
     Efx_CopyInstanceStateToContext(a);

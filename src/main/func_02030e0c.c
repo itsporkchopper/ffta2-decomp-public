@@ -18,8 +18,8 @@ typedef struct O {
     s32 f1b0[8]; u32 f1d0; u32 f1d4; u32 f1d8, f1dc, f1e0; u16 h1e4; u16 pad_e6; u32 f1e8;
     S *f1ec; u8 *f1f0; u16 h1f4, h1f6;
 } O;
-extern void func_02029174(u16 h, s32 z, O *o, s32 x, s32 a, s32 b);
-extern u8 *func_020290b4(void *h, u32 id);
+extern void EfxTransform_Create(u16 h, s32 z, O *o, s32 x, s32 a, s32 b);
+extern u8 *EfxTransform_Find(void *h, u32 id);
 extern void Mtx_SetCurrent(void *a);
 extern void Mtx_TransformPoint(V4 *a, V4 *b);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
@@ -57,10 +57,10 @@ s32 func_02030e0c(O *o, S *s, s32 t)
     switch (a->b223) {
     case 2:
         if (o->f10->b4b_3) {
-            func_02029174(o->f0c->h226, 0, o, data_02128f44->b0c, 0, 0);
-            o->f08 = func_020290b4((void *)(u16)(u32)o, o->f0c->h226);
+            EfxTransform_Create(o->f0c->h226, 0, o, data_02128f44->b0c, 0, 0);
+            o->f08 = EfxTransform_Find((void *)(u16)(u32)o, o->f0c->h226);
         } else {
-            o->f08 = func_020290b4(s->f10, o->f0c->h226);
+            o->f08 = EfxTransform_Find(s->f10, o->f0c->h226);
         }
         if (o->f08 != 0) {
             Mtx_SetCurrent(o->f08);
@@ -68,7 +68,7 @@ s32 func_02030e0c(O *o, S *s, s32 t)
         }
         break;
     case 6:
-        r = func_020290b4(s->f10, o->f0c->h226);
+        r = EfxTransform_Find(s->f10, o->f0c->h226);
         o->f08 = r;
         if (r != 0) {
             MI_CpuCopy8(r, o->b130, 0x80);
@@ -80,7 +80,7 @@ s32 func_02030e0c(O *o, S *s, s32 t)
     case 7:
         o->h1e4 = func_0202ec9c(s);
         if (o->h1e4 != 0) {
-            r = func_020290b4(s->f10, o->h1e4);
+            r = EfxTransform_Find(s->f10, o->h1e4);
             o->f08 = r;
             if (r != 0) {
                 Mtx_SetCurrent(r);
@@ -95,7 +95,7 @@ s32 func_02030e0c(O *o, S *s, s32 t)
         break;
     case 9:
         o->h1e4 = o->f0c->h226;
-        r = func_020290b4(s->f10, o->h1e4);
+        r = EfxTransform_Find(s->f10, o->h1e4);
         o->f08 = r;
         if (r != 0) {
             MI_CpuCopy8(r, o->b130, 0x80);

@@ -2,27 +2,27 @@
 
 typedef struct {
     u8 a;
-    u32 b;
-    u32 c;
+    u32 categoryTable;
+    u32 layoutHandle;
 } S;
 
 typedef struct {
     S s;
     u32 x;
-    S *p;
+    S *arguments;
     u32 y;
 } W;
 
 extern s32 func_0210b2c0();
 extern s32 UiObj_Create(s32 a, s32 b, void *fn, void *c);
 
-s32 ItemSelect_CreateCategoryPanel(u8 a, u32 b, u32 c)
+s32 ItemSelect_CreateCategoryPanel(u8 a, u32 categoryTable, u32 layoutHandle)
 {
-    W w;
+    W initArgs;
 
-    w.s.a = a;
-    w.s.b = b;
-    w.s.c = c;
-    w.p = &w.s;
-    return UiObj_Create(0, 0x1d4, func_0210b2c0, &w.x);
+    initArgs.s.a = a;
+    initArgs.s.categoryTable = categoryTable;
+    initArgs.s.layoutHandle = layoutHandle;
+    initArgs.arguments = &initArgs.s;
+    return UiObj_Create(0, 0x1d4, func_0210b2c0, &initArgs.x);
 }

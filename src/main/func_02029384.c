@@ -11,23 +11,23 @@ typedef struct Node {
 } Node;
 typedef struct { Node *first; Node *last; } G;
 typedef struct { u8 pad[0x1fc]; u32 v; } H;
-extern G *data_02128b60;
+extern G *gEfxCurrentTransformList;
 extern H *gEfxCurrentInstance;
 
 void func_02029384(u16 a)
 {
     u16 t = a;
     u8 b = *(u8 *)&t;
-    Node *n = data_02128b60->first;
+    Node *n = gEfxCurrentTransformList->first;
     Node *next;
     goto cond;
 body:
     next = n->next;
     if (n->h != gEfxCurrentInstance->v && n->h != b) {
         if (n->prev != 0) n->prev->next = next;
-        else data_02128b60->first = next;
+        else gEfxCurrentTransformList->first = next;
         if (next != 0) next->prev = n->prev;
-        else data_02128b60->last = n->prev;
+        else gEfxCurrentTransformList->last = n->prev;
         Mem_FreeAny(n);
     }
     n = next;

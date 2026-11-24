@@ -2,15 +2,15 @@
 
 typedef struct {
     u8 pad[0x1e8];
-    u8 *f1e8;
+    u8 *listWidget;
 } O;
 
 typedef struct {
     u8 b0;
-    u8 b1;
-    u16 h2;
-    u16 h4;
-    u16 h6;
+    u8 selectionOffset;
+    u16 itemCount;
+    u16 firstVisibleIndex;
+    u16 selectedIndex;
 } M;
 
 extern void func_020b37c4(void *p, s32 a, s32 b, s32 c);
@@ -18,32 +18,32 @@ extern s32 UiList_GetVisibleRowCount(void *p);
 extern void MI_CpuCopy8(void *a, void *b, s32 n);
 extern void func_020b3be0(void *p, s32 a, s32 b, s32 c);
 
-void ItemSelect_SetListContents(O *o, M *m)
+void ItemSelect_SetListContents(O *listPanel, M *contents)
 {
-    s32 n;
-    u32 v;
+    s32 visibleCount;
+    u32 selectedIndex;
 
-    func_020b37c4(o->f1e8, *(s16 *)(o->f1e8 + 0x9e), (s16)m->h2, 0);
-    if (m->h2 != 0) {
-        n = UiList_GetVisibleRowCount(o->f1e8);
-        if (m->h2 <= n) {
-            m->h4 = 0;
-        } else if (m->h2 - m->h4 < n) {
-            m->h4 = m->h2 - n;
+    func_020b37c4(listPanel->listWidget, *(s16 *)(listPanel->listWidget + 0x9e), (s16)contents->itemCount, 0);
+    if (contents->itemCount != 0) {
+        visibleCount = UiList_GetVisibleRowCount(listPanel->listWidget);
+        if (contents->itemCount <= visibleCount) {
+            contents->firstVisibleIndex = 0;
+        } else if (contents->itemCount - contents->firstVisibleIndex < visibleCount) {
+            contents->firstVisibleIndex = contents->itemCount - visibleCount;
         }
-        if (m->b1 == 0xff) {
-            v = m->h6;
+        if (contents->selectionOffset == 0xff) {
+            selectedIndex = contents->selectedIndex;
         } else {
-            v = (u16)(m->h4 + m->b1);
+            selectedIndex = (u16)(contents->firstVisibleIndex + contents->selectionOffset);
         }
-        if (v >= m->h2) {
-            v = (u16)(m->h2 - 1);
+        if (selectedIndex >= contents->itemCount) {
+            selectedIndex = (u16)(contents->itemCount - 1);
         }
-        m->h6 = v;
+        contents->selectedIndex = selectedIndex;
     } else {
-        m->h4 = 0;
-        m->h6 = 0;
+        contents->firstVisibleIndex = 0;
+        contents->selectedIndex = 0;
     }
-    MI_CpuCopy8(m, (u8 *)o + 0x88, 0x10);
-    func_020b3be0(o->f1e8, m->h4, m->h6, 0);
+    MI_CpuCopy8(contents, (u8 *)listPanel + 0x88, 0x10);
+    func_020b3be0(listPanel->listWidget, contents->firstVisibleIndex, contents->selectedIndex, 0);
 }

@@ -12,12 +12,12 @@ extern C *gEfxCurrentResourceGroup;
 extern u32 data_027e1368;
 extern s32 strcmp(const char *a, const char *b);
 extern u8 *Mem_AllocByCategory(s32 n, s32 i);
-extern void func_02030adc(u8 *p, s32 n);
+extern void Efx_ParseResourceChunk(u8 *p, s32 n);
 extern void MI_CpuCopy8(u8 *src, u8 *dst, s32 n);
 extern void MI_CpuFill8(u8 *dst, s32 v, s32 n);
 extern void func_0202f5fc(u8 *a, s32 n);
 extern void func_0202bdd4(u8 *a, s32 n);
-extern void func_02028fe8(u8 *a, s32 n);
+extern void EfxTransformResource_Bind(u8 *a, s32 n);
 extern void EfxSequenceResource_BindDescriptor(u8 *a);
 extern void EfxSequenceResource_BindCommandDescriptor(u8 *a, s32 n);
 extern void EfxSequenceResource_BindCommandEntry(u8 *a, s32 n);
@@ -147,7 +147,7 @@ body:
             len = (s32)(r6 + blockBytes);
             goto tt7;
         bb7:
-            func_02028fe8(r6 + 0xc, r8 - 0x10);
+            EfxTransformResource_Bind(r6 + 0xc, r8 - 0x10);
             r6 += r8;
             r8 = *(s32 *)r6;
             chunkHeader = r6 + 4;
@@ -240,11 +240,11 @@ body:
             len = sourceSpanBytes;
             goto adv;
         default:
-            func_02030adc(chunk + 4, len - 4);
+            Efx_ParseResourceChunk(chunk + 4, len - 4);
             break;
         }
     } else {
-        func_02030adc(chunk + 4, len - 4);
+        Efx_ParseResourceChunk(chunk + 4, len - 4);
     }
 adv:
     chunk += len;

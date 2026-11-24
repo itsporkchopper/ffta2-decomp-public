@@ -25,7 +25,7 @@ extern void *data_02128f34;
 extern void *data_02128b64;
 extern void *data_02128b84;
 extern void *data_02128b74;
-extern void *data_02128b60;
+extern void *gEfxCurrentTransformList;
 extern T **gEfxCurrentSequenceSlots;
 extern void *data_02128b80;
 extern u32 data_021289cc;
@@ -46,7 +46,7 @@ u32 Efx_StartInstanceSequence(O *instance, u32 selector)
     data_02128b84 = resourceGroup + 0x224;
     data_02128b74 = resourceGroup + 0x228;
     gEfxCurrentResourceGroup = resourceGroup;
-    data_02128b60 = (u8 *)instance + 0x38;
+    gEfxCurrentTransformList = (u8 *)instance + 0x38;
     gEfxCurrentSequenceSlots = (T **)((u8 *)instance + 0x40);
     data_02128b80 = (u8 *)instance + 0x88;
     gEfxCurrentInstance = instance;

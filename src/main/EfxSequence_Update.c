@@ -69,7 +69,7 @@ extern G *gEfxCurrentInstance;
 extern struct { u32 f0; u32 f4; } *data_02128b80;
 extern s32 func_0203a58c(void *, s32, s32);
 extern s32 func_0202f804(s32, s32);
-extern void func_020290fc(s32, s32);
+extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void func_0203a24c(void *);
 extern void Mem_FreeAny(void *);
 extern void EfxSequence_StartUntaggedCommand(O *, void *, s32);
@@ -108,9 +108,9 @@ bk:
                         Sub *sb = command->descriptor->t[k];
                         if (sb != 0 && ((u8 *)sb)[1] == 1) {
                             if (sb->b0 == 1) {
-                                func_020290fc(command->serial | (((u8 *)sb)[0] << 8), command->contextIndex);
+                                EfxTransform_ReleaseByKeyAndContext(command->serial | (((u8 *)sb)[0] << 8), command->contextIndex);
                             } else {
-                                func_020290fc(serial, contextIndex);
+                                EfxTransform_ReleaseByKeyAndContext(serial, contextIndex);
                             }
                         }
                     }

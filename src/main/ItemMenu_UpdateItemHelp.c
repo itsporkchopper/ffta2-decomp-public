@@ -2,37 +2,37 @@
 
 typedef struct {
     u8 pad0[0x24];
-    u8 f24[0x84 - 0x24];
+    u8 layoutData[0x84 - 0x24];
     u8 f84;
     u8 pad2[3];
-    u32 f88[8];
+    u32 annotationBuffer[8];
     u8 pad3[0xc8 - 0xa8];
-    u32 fc8;
-    u16 fcc;
+    u32 textStorage;
+    u16 fallbackItemId;
 } S;
 
-typedef struct { u8 b0 : 1; } Fl;
-typedef struct { u8 pad[0xa0c]; u16 **fa0c; } G;
-typedef struct { u32 f0; u32 f4; G *f8; } H;
+typedef struct { u8 refreshRequested : 1; } Fl;
+typedef struct { u8 pad[0xa0c]; u16 **selectedItem; } G;
+typedef struct { u32 f0; u32 f4; G *listState; } H;
 
 extern H data_02132410;
 extern u32 UiElement_FindById(void *, u32);
 extern void ItemMenu_FormatItemHelp(u32, u32 *, u32, void *, u32);
 
-void ItemMenu_UpdateItemHelp(S *self)
+void ItemMenu_UpdateItemHelp(S *helpPanel)
 {
-    u32 p[4];
-    u32 r2;
-    if (((Fl *)&self->f84)->b0 == 0) return;
-    self->f84 &= ~1;
-    p[0] = UiElement_FindById(self->f24, 0xa);
-    p[1] = UiElement_FindById(self->f24, 0xb);
-    p[2] = UiElement_FindById(self->f24, 0xc);
-    p[3] = UiElement_FindById(self->f24, 0xd);
-    if (data_02132410.f8 != 0) {
-        r2 = *(u16 *)data_02132410.f8->fa0c;
+    u32 textElements[4];
+    u32 itemId;
+    if (((Fl *)&helpPanel->f84)->refreshRequested == 0) return;
+    helpPanel->f84 &= ~1;
+    textElements[0] = UiElement_FindById(helpPanel->layoutData, 0xa);
+    textElements[1] = UiElement_FindById(helpPanel->layoutData, 0xb);
+    textElements[2] = UiElement_FindById(helpPanel->layoutData, 0xc);
+    textElements[3] = UiElement_FindById(helpPanel->layoutData, 0xd);
+    if (data_02132410.listState != 0) {
+        itemId = *(u16 *)data_02132410.listState->selectedItem;
     } else {
-        r2 = self->fcc;
+        itemId = helpPanel->fallbackItemId;
     }
-    ItemMenu_FormatItemHelp(self->fc8, p, r2, self->f88, 0x3e);
+    ItemMenu_FormatItemHelp(helpPanel->textStorage, textElements, itemId, helpPanel->annotationBuffer, 0x3e);
 }

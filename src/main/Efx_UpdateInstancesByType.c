@@ -52,11 +52,11 @@ extern u8 *data_02128f34;
 extern u8 *data_02128b64;
 extern u8 *data_02128b84;
 extern u8 *data_02128b74;
-extern u8 *data_02128b60;
+extern u8 *gEfxCurrentTransformList;
 extern u8 *gEfxCurrentSequenceSlots;
 extern u8 *data_02128b80;
 extern void Efx_CopyInstanceStateToContext(P *);
-extern void func_02029310(u32);
+extern void EfxTransform_UpdateAll(u32);
 extern void func_0202fe54(void);
 extern s32 Efx_UpdateSequenceContexts(u32);
 extern void Efx_ClearSequencesAndRequestHandleRelease(void);
@@ -100,7 +100,7 @@ body:
     data_02128b84 = q + 0x224;
     data_02128b74 = q + 0x228;
     gEfxCurrentResourceGroup = q;
-    data_02128b60 = (u8 *)p + 0x38;
+    gEfxCurrentTransformList = (u8 *)p + 0x38;
     gEfxCurrentSequenceSlots = (u8 *)p + 0x40;
     data_02128b80 = (u8 *)p + 0x88;
     gEfxCurrentInstance = p;
@@ -111,7 +111,7 @@ body:
         break;
     case 1:
         if (f != 0) {
-            func_02029310(0);
+            EfxTransform_UpdateAll(0);
             func_0202fe54();
             goto skip;
         }
@@ -131,7 +131,7 @@ body:
             }
             p->b1eb = 0;
         }
-        func_02029310(0x2000);
+        EfxTransform_UpdateAll(0x2000);
         if (Efx_UpdateSequenceContexts(0x2000) == 0) {
             Efx_ClearSequencesAndRequestHandleRelease();
             switch (p->f1ec) {
@@ -193,7 +193,7 @@ body:
         }
         break;
     case 6:
-        func_02029310(0x2000);
+        EfxTransform_UpdateAll(0x2000);
         if (Efx_UpdateSequenceContexts(0x2000) == 0) {
             Efx_ClearSequencesAndRequestHandleRelease();
             p->b1ed = 4;

@@ -19,8 +19,8 @@ extern C *data_02128f44;
 extern C **data_02128f3c;
 extern G *gEfxCurrentInstance;
 extern X ***data_02128b84;
-extern s32 func_020290b4(s32, s32);
-extern void func_02029174(s32, s32, s32, s32, s32, s32);
+extern s32 EfxTransform_Find(s32, s32);
+extern void EfxTransform_Create(s32, s32, s32, s32, s32, s32);
 extern void func_0203761c(E *, s32, s32, s32);
 extern void func_0203a4cc(C *, X *, s32);
 extern void func_0202fac0(s32, s32, s32, s32, s32, s32, s32);
@@ -49,8 +49,8 @@ s32 func_0203a254(C *c, s32 idx0) {
         x = (X *)i;
         goto c1;
     b1:
-        if (func_020290b4(n, s->d[i]) == 0) {
-            func_02029174(s->d[i], (s32)x, n, c->fc, c->fe, c->ff);
+        if (EfxTransform_Find(n, s->d[i]) == 0) {
+            EfxTransform_Create(s->d[i], (s32)x, n, c->fc, c->fe, c->ff);
         }
         i++;
     c1:

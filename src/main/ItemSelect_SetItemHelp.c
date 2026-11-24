@@ -3,8 +3,8 @@
 
 typedef struct {
     u8 pad[0x24];
-    u8 sub[0x60];
-    u16 h84;
+    u8 layoutData[0x60];
+    u16 itemId;
 } O;
 
 extern void *UiElement_FindById(void *p, u32 id);
@@ -12,25 +12,25 @@ extern void *Msg_GetString(u32 a, u32 b, s32 *out);
 extern void *Text_GetNextSegment(void *p);
 extern void UiText_SetString(void *p, void *q, s32 v);
 
-void ItemSelect_SetItemHelp(O *o, u32 v)
+void ItemSelect_SetItemHelp(O *helpPanel, u32 itemId)
 {
     s32 out;
-    u32 x = 0x9858;
-    void *p;
-    void *q;
+    u32 messageId = 0x9858;
+    void *textElement;
+    void *textSegment;
 
     out = 0;
-    o->h84 = v;
-    if (v != 0xffff) {
-        x = (u16)(x + v);
+    helpPanel->itemId = itemId;
+    if (itemId != 0xffff) {
+        messageId = (u16)(messageId + itemId);
     }
-    p = UiElement_FindById(o->sub, 10);
-    q = Msg_GetString(x, 0, &out);
-    UiText_SetString(p, q, out);
-    p = UiElement_FindById(o->sub, 11);
-    if (q != 0) q = Text_GetNextSegment(q);
-    UiText_SetString(p, q, out);
-    p = UiElement_FindById(o->sub, 12);
-    if (q != 0) q = Text_GetNextSegment(q);
-    UiText_SetString(p, q, out);
+    textElement = UiElement_FindById(helpPanel->layoutData, 10);
+    textSegment = Msg_GetString(messageId, 0, &out);
+    UiText_SetString(textElement, textSegment, out);
+    textElement = UiElement_FindById(helpPanel->layoutData, 11);
+    if (textSegment != 0) textSegment = Text_GetNextSegment(textSegment);
+    UiText_SetString(textElement, textSegment, out);
+    textElement = UiElement_FindById(helpPanel->layoutData, 12);
+    if (textSegment != 0) textSegment = Text_GetNextSegment(textSegment);
+    UiText_SetString(textElement, textSegment, out);
 }

@@ -20,7 +20,7 @@ extern void Vec3_AddTo(V4 *a, V4 *b);
 extern void func_ov000_01ffe444(V4 *a, s32 b);
 extern void func_ov000_01ffe49c(V4 *a, s32 b);
 extern void func_020316cc(void *o);
-extern u8 *func_020290b4(void *h, u32 i);
+extern u8 *EfxTransform_Find(void *h, u32 i);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern u8 *EfxNode_Find(void *a, s32 b, s32 c);
 extern s32 func_0202f388(void *a, void *b);
@@ -85,7 +85,7 @@ body:
 cond:
     if (r8 < n) goto body;
     if (o->f1) {
-        p = func_020290b4(x->p10, o->h1e4);
+        p = EfxTransform_Find(x->p10, o->h1e4);
         if (p != 0) {
             MI_CpuCopy8(p, o->b130, 0x30);
             MI_CpuCopy8(p + 0x40, o->m170, 0x40);

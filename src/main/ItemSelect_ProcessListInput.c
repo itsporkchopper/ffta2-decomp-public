@@ -7,9 +7,9 @@ typedef struct {
     u32 f80_2 : 1;
     u32 f80_3 : 1;
     u32 f80_4 : 1;
-    s32 f80_5 : 1;
+    s32 inputDisabled : 1;
     u8 pad2[0x1e8 - 0x84];
-    void *f1e8;
+    void *listWidget;
 } O;
 
 extern s32 Pad_GetPressed(void);
@@ -18,15 +18,15 @@ extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
 extern void func_020b472c(void *p, s32 a, s32 b, s32 c, s32 d);
 
-void ItemSelect_ProcessListInput(O *o)
+void ItemSelect_ProcessListInput(O *listPanel)
 {
-    void *p;
-    s32 a, b, c;
+    void *listWidget;
+    s32 pressedButtons, repeatedButtons, heldButtons;
 
-    if (o == 0 || (p = o->f1e8) == 0) return;
-    if (o->f80_5) return;
-    a = Pad_GetPressed();
-    b = Pad_GetRepeat();
-    c = Pad_GetHeld();
-    func_020b472c(p, a, b, c, Touch_GetFlags());
+    if (listPanel == 0 || (listWidget = listPanel->listWidget) == 0) return;
+    if (listPanel->inputDisabled) return;
+    pressedButtons = Pad_GetPressed();
+    repeatedButtons = Pad_GetRepeat();
+    heldButtons = Pad_GetHeld();
+    func_020b472c(listWidget, pressedButtons, repeatedButtons, heldButtons, Touch_GetFlags());
 }

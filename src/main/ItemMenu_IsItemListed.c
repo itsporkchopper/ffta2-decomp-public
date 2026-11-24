@@ -4,24 +4,24 @@ extern s32 func_0210a3d0(void);
 extern u32 func_020d3a5c(void);
 extern T *func_020cb400(u32 id);
 extern s32 func_020f2058(u32 id);
-s32 ItemMenu_IsItemListed(u16 id, s32 k)
+s32 ItemMenu_IsItemListed(u16 itemId, s32 categoryIndex)
 {
     u32 v;
     u32 w;
-    T *t;
-    if (k != func_0210a3d0()) {
+    T *itemRecord;
+    if (categoryIndex != func_0210a3d0()) {
         return 0;
     }
-    if (k == 7) {
+    if (categoryIndex == 7) {
         v = func_020d3a5c();
-        t = func_020cb400(id);
-        w = id; w += 0x55; w += 0xfe00; if (id == 0x19f || id == 0x1a0 || (u16)w <= 3) {
+        itemRecord = func_020cb400(itemId);
+        w = itemId; w += 0x55; w += 0xfe00; if (itemId == 0x19f || itemId == 0x1a0 || (u16)w <= 3) {
             return 0;
         }
-        if (t->d == 0 || v >= t->d) {
+        if (itemRecord->d == 0 || v >= itemRecord->d) {
             return 1;
         }
         return 0;
     }
-    return func_020f2058(id);
+    return func_020f2058(itemId);
 }

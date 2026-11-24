@@ -11,10 +11,10 @@ typedef struct {
 
 typedef struct {
     u8 pad[0x24];
-    u8 sub[0x1a5];
-    u8 b1c9;
-    u8 b1ca;
-    u8 b1cb[8];
+    u8 layoutData[0x1a5];
+    u8 selectedIndex;
+    u8 categoryCount;
+    u8 categoryIds[8];
 } O;
 
 extern E *UiElement_FindById(void *p, u32 id);
@@ -22,28 +22,28 @@ extern void UiText_SetMessage(void *p, u32 v, u32 z);
 extern const u8 data_0211b82a[];
 extern const u8 data_0211b82c[];
 
-void ItemSelect_SetCategorySelection(O *o, u32 sel)
+void ItemSelect_SetCategorySelection(O *categoryPanel, u32 selectedIndex)
 {
-    s32 n;
-    s32 i;
+    s32 hiddenTabCount;
+    s32 tabIndex;
 
-    if (o == 0) return;
-    if (sel >= o->b1ca) return;
-    o->b1c9 = sel;
-    UiText_SetMessage(UiElement_FindById(o->sub, 0x26), (u16)(o->b1cb[o->b1c9] + 0x46b4), 0);
-    i = 0;
-    n = 8 - o->b1ca;
+    if (categoryPanel == 0) return;
+    if (selectedIndex >= categoryPanel->categoryCount) return;
+    categoryPanel->selectedIndex = selectedIndex;
+    UiText_SetMessage(UiElement_FindById(categoryPanel->layoutData, 0x26), (u16)(categoryPanel->categoryIds[categoryPanel->selectedIndex] + 0x46b4), 0);
+    tabIndex = 0;
+    hiddenTabCount = 8 - categoryPanel->categoryCount;
     goto cond;
 body:
     {
-        s32 off = (i + n) * 6;
-        E *e;
-        e = UiElement_FindById(o->sub, *(const u16 *)(data_0211b82a + off));
-        e->f = i == sel;
-        e = UiElement_FindById(o->sub, *(const u16 *)(data_0211b82c + off));
-        e->f = i == sel ? 0 : (i = i, 1);
+        s32 tableOffset = (tabIndex + hiddenTabCount) * 6;
+        E *tabImage;
+        tabImage = UiElement_FindById(categoryPanel->layoutData, *(const u16 *)(data_0211b82a + tableOffset));
+        tabImage->f = tabIndex == selectedIndex;
+        tabImage = UiElement_FindById(categoryPanel->layoutData, *(const u16 *)(data_0211b82c + tableOffset));
+        tabImage->f = tabIndex == selectedIndex ? 0 : (tabIndex = tabIndex, 1);
     }
-    i++;
+    tabIndex++;
 cond:
-    if (i < o->b1ca) goto body;
+    if (tabIndex < categoryPanel->categoryCount) goto body;
 }

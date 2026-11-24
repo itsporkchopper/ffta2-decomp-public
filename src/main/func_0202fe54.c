@@ -8,7 +8,7 @@ typedef struct L { struct L *prev; struct L *next; u8 pad[8]; s32 id; u8 pad2[0x
 typedef struct G { s32 f0; L *head; L *tail; } G;
 extern G *data_02128b80;
 extern L *gEfxCurrentNode;
-extern Y *func_020290b4(s32 id, s32 h);
+extern Y *EfxTransform_Find(s32 id, s32 h);
 extern void func_0202e964(L *l);
 
 void func_0202fe54(void)
@@ -21,7 +21,7 @@ void func_0202fe54(void)
 b:
     nx = l->next;
     if (l->e->k == 2) {
-        y = func_020290b4(l->id, l->e->h);
+        y = EfxTransform_Find(l->id, l->e->h);
         if (y != 0) {
             x = y->x;
             if (x->b9e == 0 && (x->be8 == 0xb || x->be8 == 0x12) && l->z->b44 == 0x40) {

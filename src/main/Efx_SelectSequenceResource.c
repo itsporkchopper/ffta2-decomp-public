@@ -5,7 +5,7 @@ typedef struct { u32 f0; void *e[128]; } TT;
 extern TT *data_02128f34;
 extern H *gEfxCurrentSequenceSlots;
 extern void EfxNode_ReleaseAll(void);
-extern void func_020292c8(void);
+extern void EfxTransform_ResetList(void);
 extern void Efx_ClearSequenceContexts(void);
 extern void func_02036780(void);
 extern void Efx_AttachSequenceResource(s32);
@@ -14,7 +14,7 @@ extern void EfxSequence_Restart(void *);
 void Efx_SelectSequenceResource(s32 id)
 {
     EfxNode_ReleaseAll();
-    func_020292c8();
+    EfxTransform_ResetList();
     gEfxCurrentSequenceSlots->f40 = 0;
     gEfxCurrentSequenceSlots->f44 = 0;
     Efx_ClearSequenceContexts();

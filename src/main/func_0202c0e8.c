@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void *func_020290b4(void *h, u32 id);
+extern void *EfxTransform_Find(void *h, u32 id);
 extern void func_02028ae4(void *a, void *out);
 extern void func_02028b2c(void *a, void *out);
 extern void Vec3_AddTo(void *a, void *b);
@@ -23,30 +23,30 @@ void func_0202c0e8(O *o)
     if (q->f226 == 0) return;
     switch (q->f223) {
     case 3:
-        r = func_020290b4(o->h10, q->f226);
+        r = EfxTransform_Find(o->h10, q->f226);
         if (r == 0) return;
         func_02028ae4(r, buf);
         Vec3_AddTo(o->f6c, buf);
         break;
     case 4:
-        r = func_020290b4(o->h10, q->f226);
+        r = EfxTransform_Find(o->h10, q->f226);
         if (r == 0) return;
         func_02028b2c(r, buf);
         Vec3_AddTo(o->f6c, buf);
         break;
     case 5:
-        r = func_020290b4(o->h10, q->f226);
+        r = EfxTransform_Find(o->h10, q->f226);
         if (r == 0) return;
         Vec3_AddTo(o->f6c, (u8 *)r + 0x30);
         break;
     case 8:
-        r = func_020290b4(o->h10, q->f226);
+        r = EfxTransform_Find(o->h10, q->f226);
         if (r == 0) return;
         Mtx_SetCurrent(r);
         Mtx_TransformPoint(o->f6c, o->f6c);
         break;
     case 11:
-        r = func_020290b4(o->h10, q->f226);
+        r = EfxTransform_Find(o->h10, q->f226);
         if (r == 0) return;
         Mtx_SetCurrent(r);
         Mtx_TransformPoint(o->f6c, o->f6c);

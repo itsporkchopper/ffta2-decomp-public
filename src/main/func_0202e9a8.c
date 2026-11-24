@@ -55,7 +55,7 @@ typedef struct {
 extern void func_02031860(N *, void *, s32);
 extern V16 Curve_EvaluateVector(void *, s32);
 extern u32 func_0202ec9c(void *);
-extern void *func_020290b4(u32, u32);
+extern void *EfxTransform_Find(u32, u32);
 extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
 extern void func_ov000_01ffe980(void *, void *);
@@ -105,7 +105,7 @@ after:
             x = o->fec->f226;
         chk:
             if (x != 0) {
-                void *m = func_020290b4(o->f10, x);
+                void *m = EfxTransform_Find(o->f10, x);
                 if (m != 0) {
                     Mtx_SetCurrent(m);
                     Mtx_TransformPoint(&va, &va);

@@ -19,7 +19,7 @@ typedef struct {
 typedef struct { u8 pad[0xc]; s8 fc; } C;
 
 extern C *data_02128f44;
-extern void func_020290fc(s32, s32);
+extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void func_0204a83c();
 extern void func_020d29d4(Q *);
 extern void func_020d6b50(Q *);
@@ -31,7 +31,7 @@ extern void func_020fa1f8(Q *);
 void func_02031abc(Q *q, R *r)
 {
     if (q->info->f) {
-        func_020290fc((u16)(u32)q, data_02128f44->fc);
+        EfxTransform_ReleaseByKeyAndContext((u16)(u32)q, data_02128f44->fc);
     }
     switch (q->b0) {
     case 0xd2:

@@ -1,0 +1,62 @@
+#include "types.h"
+extern void MI_CpuCopy8(void *src, void *dst, u32 n);
+extern void func_02030184(void *p);
+extern void EfxSequenceResource_ClearTable(void *p);
+extern void EfxTransformResource_ClearTable(void *p);
+extern void func_0202f464(void *p);
+extern void func_0202bc64(void *p);
+extern void func_02036a20(void *p);
+extern void EfxSequenceResource_CopyHeader(void *p);
+extern void func_02038bd0(void *p);
+extern void EfxSequenceResource_CopyCommandHeader(void *p, s32 n);
+extern void func_02038c8c(void *p);
+extern void EfxSequenceResource_CopyCommandEntry(void *p, s32 n);
+extern void EfxTransformResource_Copy(void *p, s32 n);
+extern void func_0202f578(void *p, s32 n);
+extern void func_0202f8d8(void *p);
+extern void func_0202bd74(void *p, s32 n);
+extern void func_02036784(void *p);
+extern void func_0202836c(void *p);
+extern void func_02029cf8(s32 a, s32 b, s32 c);
+extern u8 data_0212896c[];
+typedef struct { u16 id; u16 commandId; u32 v; u8 payload[4]; } M;
+void Efx_ParseResourceCommand(M *chunk, s32 chunkBytes)
+{
+    u8 a;
+    u8 metadataBuffer[0x40];
+    u32 e, d, c;
+    u16 t[2];
+    switch (chunk->commandId) {
+    case 0x401:
+        MI_CpuCopy8(chunk->payload, metadataBuffer, 0x40);
+        func_02030184(metadataBuffer);
+        MI_CpuCopy8(metadataBuffer, data_0212896c, 0x40);
+        break;
+    case 0x500: EfxSequenceResource_ClearTable(chunk); break;
+    case 0x510: EfxTransformResource_ClearTable(chunk); break;
+    case 0x520: func_0202f464(chunk); break;
+    case 0x530: func_0202bc64(chunk); break;
+    case 0x540:
+        MI_CpuCopy8(chunk->payload, t, 4);
+        func_02036a20(t);
+        break;
+    case 0x600: EfxSequenceResource_CopyHeader(chunk->payload); break;
+    case 0x601: func_02038bd0(chunk->payload); break;
+    case 0x610: EfxSequenceResource_CopyCommandHeader(chunk->payload, chunkBytes - 0xc); break;
+    case 0x611: func_02038c8c(chunk->payload); break;
+    case 0x620: EfxSequenceResource_CopyCommandEntry(chunk->payload, chunkBytes - 8); break;
+    case 0x700: EfxTransformResource_Copy(chunk->payload, chunkBytes - 0xc); break;
+    case 0x800: func_0202f578(chunk->payload, chunkBytes - 0xc); break;
+    case 0x900: func_0202f8d8(chunk->payload); break;
+    case 0xa00: func_0202bd74(chunk->payload, chunkBytes - 0xc); break;
+    case 0xb00: func_02036784(chunk->payload); break;
+    case 0x1000: func_0202836c(chunk->payload); break;
+    case 0x5000:
+        MI_CpuCopy8(chunk->payload, &a, 1);
+        MI_CpuCopy8(chunk->payload + 1, &c, 4);
+        MI_CpuCopy8(chunk->payload + 5, &d, 4);
+        MI_CpuCopy8(chunk->payload + 9, &e, 4);
+        if (a == 0) func_02029cf8(0, (s8)c, (s8)d);
+        break;
+    }
+}

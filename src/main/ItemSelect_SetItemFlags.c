@@ -4,50 +4,50 @@
 
 typedef struct {
     u16 f0;
-    u16 n;
+    u16 itemCount;
     u32 pad;
-    u16 *ids;
-    u8 *flags;
+    u16 *itemIds;
+    u8 *itemFlags;
 } E;
 
 typedef struct {
-    u16 n;
+    u16 categoryCount;
     u16 pad;
-    E e[1];
+    E categories[1];
 } P;
 
-void ItemSelect_SetItemFlags(P *p, u32 id, u32 mask, u32 set)
+void ItemSelect_SetItemFlags(P *categoryTable, u32 itemId, u32 mask, u32 set)
 {
-    s32 j;
+    s32 itemIndex;
     s32 z;
-    u32 w;
-    E *b;
-    E *e;
-    s32 i;
+    u32 listedItemId;
+    E *categories;
+    E *category;
+    s32 categoryIndex;
 
-    if (p == 0) return;
-    b = p->e;
+    if (categoryTable == 0) return;
+    categories = categoryTable->categories;
     z = 0;
-    i = z;
+    categoryIndex = z;
     goto c1;
 b1:
-    j = z;
-    e = &b[i];
+    itemIndex = z;
+    category = &categories[categoryIndex];
     goto c2;
 b2:
-    w = e->ids[j];
-    if (w == id) {
+    listedItemId = category->itemIds[itemIndex];
+    if (listedItemId == itemId) {
         if (set != 0) {
-            e->flags[j] |= mask;
+            category->itemFlags[itemIndex] |= mask;
         } else {
-            e->flags[j] &= ~mask;
+            category->itemFlags[itemIndex] &= ~mask;
         }
         return;
     }
-    j++;
+    itemIndex++;
 c2:
-    if (j < ((volatile E *)e)->n) goto b2;
-    i++;
+    if (itemIndex < ((volatile E *)category)->itemCount) goto b2;
+    categoryIndex++;
 c1:
-    if (i < ((volatile P *)p)->n) goto b1;
+    if (categoryIndex < ((volatile P *)categoryTable)->categoryCount) goto b1;
 }
