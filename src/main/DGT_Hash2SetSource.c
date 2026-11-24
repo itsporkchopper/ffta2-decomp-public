@@ -8,7 +8,7 @@ typedef struct C {
     u8 buf[0x40];
 } C;
 
-extern void (*data_0211b9b0)(C *, u8 *, u32);
+extern void (*gDgtHash2ProcessorAndTestVectors)(C *, u8 *, u32);
 extern void MI_CpuCopy8(u8 *, u8 *, u32);
 
 void DGT_Hash2SetSource(C *c, u8 *data, u32 len)
@@ -33,7 +33,7 @@ void DGT_Hash2SetSource(C *c, u8 *data, u32 len)
             MI_CpuCopy8(data, buf + fill, k);
             len -= k;
             data += k;
-            data_0211b9b0(c, buf, 0x40);
+            gDgtHash2ProcessorAndTestVectors(c, buf, 0x40);
             c->fill = 0;
         } else {
             MI_CpuCopy8(data, buf + fill, len);
@@ -45,13 +45,13 @@ void DGT_Hash2SetSource(C *c, u8 *data, u32 len)
         u32 n = len & ~0x3f;
         len -= n;
         if (((u32)data & 3) == 0) {
-            data_0211b9b0(c, data, n);
+            gDgtHash2ProcessorAndTestVectors(c, data, n);
             data += n;
         } else {
             do {
                 MI_CpuCopy8(data, buf, 0x40);
                 data += 0x40;
-                data_0211b9b0(c, buf, 0x40);
+                gDgtHash2ProcessorAndTestVectors(c, buf, 0x40);
                 n -= 0x40;
             } while ((s32)n > 0);
         }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_020242f0(u32, u32);
+extern u32 Efx_RequestMagicResource(u32, u32);
 extern struct {
     u32 w0;
     u32 w4;
@@ -10,5 +10,5 @@ extern struct {
 
 void func_02024cac(void)
 {
-    data_02128014.w0 = func_020242f0(0x84, 1);
+    data_02128014.w0 = Efx_RequestMagicResource(0x84, 1);
 }

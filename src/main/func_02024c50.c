@@ -7,7 +7,7 @@ typedef struct {
 } Req;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern s32 func_0202443c(Req *);
+extern s32 EfxPool_CreateInstance(Req *);
 extern s32 EfxPool_StartSequence(u32, u32);
 
 s32 func_02024c50(u32 a)
@@ -16,7 +16,7 @@ s32 func_02024c50(u32 a)
 
     MI_CpuFill8(&q, 0, 0x30);
     q.w0c = a;
-    if (func_0202443c(&q) == 0) {
+    if (EfxPool_CreateInstance(&q) == 0) {
         return 0;
     }
     return EfxPool_StartSequence(a, 1);

@@ -27,7 +27,7 @@ extern struct {
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 Efx_FindResourceGroup(void *);
 extern R *Efx_CreateInstance(void *);
-extern O *func_02021824(u32);
+extern O *EfxCommon_AcquireHandleEntry(u32);
 extern void Efx_ReleaseInstance(void *);
 
 u32 func_020d0d24(u32 a, u32 b, u32 c)
@@ -50,7 +50,7 @@ u32 func_020d0d24(u32 a, u32 b, u32 c)
     }
     r = Efx_CreateInstance(&s2);
     if (r == 0) goto fail;
-    o = func_02021824(a);
+    o = EfxCommon_AcquireHandleEntry(a);
     if (o == 0) {
         Efx_ReleaseInstance(r);
         goto fail;

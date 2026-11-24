@@ -41,7 +41,7 @@ typedef struct {
 } R;
 
 extern G data_02128068;
-extern R *func_02021b74(u32);
+extern R *EfxCommon_FindHandleEntry(u32);
 
 static inline N *find(u32 w)
 {
@@ -64,7 +64,7 @@ u32 func_02025b48(s32 kind, u32 h, u32 lim)
 
     switch (kind) {
     case 0:
-        p = func_02021b74(h)->p;
+        p = EfxCommon_FindHandleEntry(h)->p;
         break;
     case 1:
     case 3:

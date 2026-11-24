@@ -11,7 +11,7 @@ typedef struct {
 } Slot;
 
 extern Slot data_02127f28[8];
-extern s32 func_020239fc(Slot *);
+extern s32 EfxMap_TryReleaseEntry(Slot *);
 
 #pragma opt_strength_reduction off
 s32 EfxMap_RequestRelease(u32 id)
@@ -32,7 +32,7 @@ c:
     if (i < 8) goto b;
 e:
     if (i == 8) return 0;
-    if (func_020239fc(s) == 1) {
+    if (EfxMap_TryReleaseEntry(s) == 1) {
         goto c2;
     b2:
         data_02127f28[i++] = data_02127f28[i];

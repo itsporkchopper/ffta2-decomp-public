@@ -8,7 +8,7 @@ typedef struct {
 extern struct { u32 p0; Obj2 *p4; } data_02127cfc;
 extern void func_02023188(void *);
 extern void Task_Create(u32, void (*)(void *), u32, u32);
-extern void func_020223c0(Obj2 *);
+extern void EfxAux_AllocPlaybackBuffers(Obj2 *);
 
 void func_02023200(s32 flag)
 {
@@ -19,5 +19,5 @@ void func_02023200(s32 flag)
     }
     data_02127cfc.p4->f40_0 = 0;
     if (data_02127cfc.p0 == 0) return;
-    func_020223c0(data_02127cfc.p4);
+    EfxAux_AllocPlaybackBuffers(data_02127cfc.p4);
 }

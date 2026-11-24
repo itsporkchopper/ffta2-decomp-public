@@ -7,7 +7,7 @@ extern struct {
     u8 b19;
 } data_02128014;
 extern u8 data_02128050[];
-extern s32 func_02027de8(u32);
+extern s32 Efx_GetHandleStatus(u32);
 extern void Efx_RequestHandleRelease(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020908a8(void);
@@ -17,7 +17,7 @@ u32 func_02026024(void)
     if (data_02128014.w14 == 0) {
         return 1;
     }
-    if (func_02027de8(data_02128014.w14) != 0) {
+    if (Efx_GetHandleStatus(data_02128014.w14) != 0) {
         Efx_RequestHandleRelease(data_02128014.w14);
     }
     data_02128014.w14 = 0;

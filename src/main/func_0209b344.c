@@ -17,7 +17,7 @@ extern void Map_ProjectTilePosition(s16 *a, s16 *b, s16 *c, u32 d, u32 e, u32 f)
 extern s32 EventScript_MoveMapView(s32 a, s32 b, u32 c, u32 d);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern u32 func_02024888();
-extern s32 func_02027de8(u32 a);
+extern s32 Efx_GetHandleStatus(u32 a);
 extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
 extern void func_020248b8(u32 a, void *b, u32 c);
 extern void EfxPool_StartSequenceThunk(u32 a, u32 b);
@@ -93,7 +93,7 @@ void func_0209b344(S *s)
         o->fd = 6;
         break;
     case 6:
-        if (func_02027de8(o->f40) != 2) return;
+        if (Efx_GetHandleStatus(o->f40) != 2) return;
         L.c = Unit_GetProperty(o->f8, 2);
         func_020248b8(o->f40, &L.c, 1);
         EfxPool_StartSequenceThunk(o->f40, 2);

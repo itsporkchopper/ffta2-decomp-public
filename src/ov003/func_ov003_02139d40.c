@@ -16,7 +16,7 @@ extern void SndPlayer_Start(void *a, u32 b);
 extern N *func_ov003_02137158(void);
 extern u32 func_020d0f00(u32 a, void *b, void *c);
 extern void func_020d0f0c(u32 a, u32 b);
-extern s32 func_02027de8(u32 a);
+extern s32 Efx_GetHandleStatus(u32 a);
 extern void func_ov003_021371ec(N *a);
 
 u32 func_ov003_02139d40(u32 *a)
@@ -44,7 +44,7 @@ u32 func_ov003_02139d40(u32 *a)
 body:
     ((void (*)(u32))a[3])(1);
 cond:
-    if (func_02027de8(n->w10) != 5) goto body;
+    if (Efx_GetHandleStatus(n->w10) != 5) goto body;
     func_ov003_021371ec(n);
     return 1;
     } else {

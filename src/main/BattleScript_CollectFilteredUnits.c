@@ -12,29 +12,29 @@ static inline BOOL fl(void *e, u32 m)
 }
 
 #pragma opt_loop_invariants off
-s32 BattleScript_CollectFilteredUnits(void **out, u32 m)
+s32 BattleScript_CollectFilteredUnits(void **unitListOut, u32 filterMask)
 {
-    void *e;
-    N *p;
-    s32 n;
-    n = 0;
-    p = *(N **)(Battle_GetContext() + 0xc358);
+    void *unit;
+    N *actor;
+    s32 count;
+    count = 0;
+    actor = *(N **)(Battle_GetContext() + 0xc358);
     goto c;
 b:
-    e = UnitActor_GetUnit(p);
-    if (fl(e, 0x20) && (m & 4) == 0) goto nx;
-    if (Unit_TestFlagSafe(e, 1) != 0 && (m & 8) == 0) goto nx;
-    if (Unit_TestFlagSafe(e, 2) != 0 && (m & 0x10) == 0) goto nx;
-    if (fl(e, 1) && (m & 1) == 0) goto nx;
-    if (!fl(e, 1) && (m & 2) == 0) goto nx;
-    if (Unit_TestFlag(e, 0xe) != 0 && (m & 0x20) == 0) goto nx;
-    if (out != 0) {
-        out[n] = e;
+    unit = UnitActor_GetUnit(actor);
+    if (fl(unit, 0x20) && (filterMask & 4) == 0) goto nx;
+    if (Unit_TestFlagSafe(unit, 1) != 0 && (filterMask & 8) == 0) goto nx;
+    if (Unit_TestFlagSafe(unit, 2) != 0 && (filterMask & 0x10) == 0) goto nx;
+    if (fl(unit, 1) && (filterMask & 1) == 0) goto nx;
+    if (!fl(unit, 1) && (filterMask & 2) == 0) goto nx;
+    if (Unit_TestFlag(unit, 0xe) != 0 && (filterMask & 0x20) == 0) goto nx;
+    if (unitListOut != 0) {
+        unitListOut[count] = unit;
     }
-    n++;
+    count++;
 nx:
-    p = p->next;
+    actor = actor->next;
 c:
-    if (p != 0) goto b;
-    return n;
+    if (actor != 0) goto b;
+    return count;
 }

@@ -7,7 +7,7 @@ typedef struct { u8 pad[0x10]; void *f10; u32 pad3; u16 f18; u8 pad2; u8 lo : 7;
 typedef struct { u8 pad[0xf4]; u8 f4; } Q;
 extern void DropItemRenderer_Init(void *);
 extern s32 func_02024904(void);
-extern void func_020496cc(s32, void *);
+extern void Efx_WaitForHandleReadyOrAbsent(s32, void *);
 extern void func_02024918(s32);
 extern N *func_0207b998(void *);
 extern N *func_0207b9a0(void *, N *);
@@ -39,7 +39,7 @@ void func_020817a0(S *s, void *list, void *unused, s32 flag)
     u32 f;
     DropItemRenderer_Init(w.obj);
     k = func_02024904();
-    func_020496cc(k, s->f90c);
+    Efx_WaitForHandleReadyOrAbsent(k, s->f90c);
     func_02024918(k);
     n = func_0207b998(list);
     goto next;

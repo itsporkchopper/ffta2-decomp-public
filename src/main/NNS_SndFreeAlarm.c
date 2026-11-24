@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 data_02123dc0[];
+extern u32 gNnsSoundResourceLocks[];
 
 void NNS_SndFreeAlarm(u32 n)
 {
-    data_02123dc0[1] &= ~(1 << n);
+    gNnsSoundResourceLocks[1] &= ~(1 << n);
 }

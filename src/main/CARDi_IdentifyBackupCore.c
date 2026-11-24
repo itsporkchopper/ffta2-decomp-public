@@ -1,10 +1,10 @@
 #include "types.h"
 typedef struct { u32 f0; u32 f4; u8 pad8[0x10]; u32 f18; u32 f1c; u32 f20; u32 f24; u32 f28; u32 f2c; u32 f30; u32 f34; u32 f38; u32 f3c; u32 f40; u32 f44; u8 f48; u8 pad49[3]; u32 f4c; } Q;
 typedef struct { Q *f0; } G;
-extern G data_02120b20;
+extern G gCardCommonAndThreadStack;
 extern void MI_CpuFill8(void *, u32, u32);
 void CARDi_IdentifyBackupCore(s32 a) {
-    Q *q = data_02120b20.f0;
+    Q *q = gCardCommonAndThreadStack.f0;
     u32 bit;
     u32 kind;
     MI_CpuFill8(&q->f18, 0, 0x48);
@@ -99,5 +99,5 @@ void CARDi_IdentifyBackupCore(s32 a) {
     }
 fail:
     q->f18 = q->f4 = 0;
-    data_02120b20.f0->f0 = 3;
+    gCardCommonAndThreadStack.f0->f0 = 3;
 }

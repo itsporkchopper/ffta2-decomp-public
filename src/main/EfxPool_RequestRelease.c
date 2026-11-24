@@ -27,7 +27,7 @@ typedef struct {
 } G;
 
 extern G data_02128068;
-extern s32 func_02025764(N *);
+extern s32 EfxPool_TryReleaseEntry(N *);
 
 static inline N *find(u32 w)
 {
@@ -55,7 +55,7 @@ u32 EfxPool_RequestRelease(u32 h)
     if (n == 0) {
         return 0;
     }
-    if (func_02025764(n) == 1) {
+    if (EfxPool_TryReleaseEntry(n) == 1) {
         if (n->prev != 0) {
             n->prev->next = n->next;
         } else {

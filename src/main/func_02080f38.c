@@ -9,16 +9,16 @@ extern s32 UnitActor_IsQueueEmptyByUnit(s32, void *);
 extern void Sound_PlayBattleEffect(s32);
 extern void func_02080edc(S *, A *);
 extern s32 func_02024a94(s32);
-extern s32 func_020242f0(s32, s32);
+extern s32 Efx_RequestMagicResource(s32, s32);
 extern void func_0206dcc8(void *);
 extern void func_0206dcf8(void *);
-extern void func_020496cc(s32, void *);
+extern void Efx_WaitForHandleReadyOrAbsent(s32, void *);
 extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024ad4(s32, s32);
 extern s32 UnitActor_FindByUnit(s32, void *);
 extern void func_0205967c(s32, s32);
 extern void Efx_RequestHandleRelease(s32);
-extern void func_02049674(s32, void *);
+extern void Efx_WaitForHandleFinishedOrAbsent(s32, void *);
 void func_02080f38(S *s, A *a)
 {
     s32 v;
@@ -60,11 +60,11 @@ void func_02080f38(S *s, A *a)
             func_0206dcc8(a->f38);
             break;
         case 0x344:
-            r4 = func_020242f0(0x50, 1);
+            r4 = Efx_RequestMagicResource(0x50, 1);
             UnitActor_QueueAnimationByUnit(a->f38, a->f32, a->f34, 2, 0);
             break;
         }
-        func_020496cc(r4, s->f90c);
+        Efx_WaitForHandleReadyOrAbsent(r4, s->f90c);
         func_02024ad4(r4, Unit_GetProperty(a->f38, 2) & 0xff);
         if (a->f30 == 0x34b) {
             s->f90c->f0c(0x82);
@@ -74,7 +74,7 @@ void func_02080f38(S *s, A *a)
             Efx_RequestHandleRelease(r4);
             func_0206dcf8(a->f38);
         } else {
-            func_02049674(r4, s->f90c);
+            Efx_WaitForHandleFinishedOrAbsent(r4, s->f90c);
         }
         do {
             s->f90c->f0c(1);

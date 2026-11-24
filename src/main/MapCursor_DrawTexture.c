@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_propagation off
-typedef struct { u16 a, b, c, d; } R;
-typedef struct { u8 p0[6]; u8 f6; u8 p7[9]; u8 f10; u8 f11; u8 p12[0x26]; u32 f38; } T;
+typedef struct { u16 textureX, textureY, width, height; } R;
+typedef struct { u8 p0[6]; u8 textureFormat; u8 p7[9]; u8 textureWidthCode; u8 textureHeightCode; u8 p12[0x26]; u32 textureAddress; } T;
 typedef struct { s32 x, y, z; } VecFx32;
 extern const u8 gSwordCursorTextureName[];
 extern T *UiTexture_FindByName(const void *p);
@@ -22,32 +22,32 @@ static inline void G3_Begin(u32 p) { REG(0x4000500) = p; }
 static inline void G3_End(void) { REG(0x4000504) = 0; }
 static inline void G3_TexCoord(s32 s, s32 t) { REG(0x4000488) = (u32)(u16)(s16)(s >> 8) | ((u32)(u16)(s16)(t >> 8) << 16); }
 static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | ((u32)(u16)y << 16); REG(0x400048c) = (u32)(u16)z; }
-void MapCursor_DrawTexture(VecFx32 *pt) {
-    T *t;
-    R *r;
-    u32 x, y, w, h;
-    t = UiTexture_FindByName(gSwordCursorTextureName);
-    r = UiTexture_GetRect(t, 0);
-    x = r ? r->a : 0;
-    y = r ? r->b : 0;
-    w = r ? r->c : 0;
-    h = r ? r->d : 0;
-    G3_TexImageParam(t->f6, 0, t->f10, t->f11, 0, 0, 1, t->f38);
-    G3_TexPlttBase(UiTexture_GetPaletteAddress(t, 0), t->f6);
+void MapCursor_DrawTexture(VecFx32 *position) {
+    T *texture;
+    R *rect;
+    u32 textureX, textureY, width, height;
+    texture = UiTexture_FindByName(gSwordCursorTextureName);
+    rect = UiTexture_GetRect(texture, 0);
+    textureX = rect ? rect->textureX : 0;
+    textureY = rect ? rect->textureY : 0;
+    width = rect ? rect->width : 0;
+    height = rect ? rect->height : 0;
+    G3_TexImageParam(texture->textureFormat, 0, texture->textureWidthCode, texture->textureHeightCode, 0, 0, 1, texture->textureAddress);
+    G3_TexPlttBase(UiTexture_GetPaletteAddress(texture, 0), texture->textureFormat);
     G3_PolygonAttr(0, 0, 3, 0, 31, 0);
     G3_Color(0x7fff);
     G3_MtxMode(1);
     G3_PushMtx();
-    G3_Translate(pt->x - (w >> 1), pt->y, 0x7b94c);
+    G3_Translate(position->x - (width >> 1), position->y, 0x7b94c);
     G3_Begin(1);
-    G3_TexCoord(x << 12, y << 12);
+    G3_TexCoord(textureX << 12, textureY << 12);
     G3_Vtx(0, 0, 0);
-    G3_TexCoord(x << 12, (y + h) << 12);
-    G3_Vtx(0, h, 0);
-    G3_TexCoord((x + w) << 12, (y + h) << 12);
-    G3_Vtx(w, h, 0);
-    G3_TexCoord((x + w) << 12, y << 12);
-    G3_Vtx(w, 0, 0);
+    G3_TexCoord(textureX << 12, (textureY + height) << 12);
+    G3_Vtx(0, height, 0);
+    G3_TexCoord((textureX + width) << 12, (textureY + height) << 12);
+    G3_Vtx(width, height, 0);
+    G3_TexCoord((textureX + width) << 12, textureY << 12);
+    G3_Vtx(width, 0, 0);
     G3_End();
     G3_PopMtx(1);
 }

@@ -15,7 +15,7 @@ extern s32 func_020adbe4(void);
 extern s32 func_020ac130(u32 a);
 extern void func_02082154(u8 *o, s32 a, C *c);
 extern u32 func_02082ea4(void);
-extern void func_020496cc(u32 a, C *c);
+extern void Efx_WaitForHandleReadyOrAbsent(u32 a, C *c);
 extern void func_02082eb0(u32 a);
 extern void func_02082ebc(u32 a, u32 b);
 extern s32 func_02082ee4(u32 a);
@@ -62,7 +62,7 @@ c4:
     if (func_020ac130(r5) == 0) goto b4;
     func_02082154(o, 0, c);
     r4 = func_02082ea4();
-    func_020496cc(r4, c);
+    Efx_WaitForHandleReadyOrAbsent(r4, c);
     func_02082eb0(r4);
     func_02082ebc(r4, r5);
     c->cb(8);

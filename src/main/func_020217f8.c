@@ -12,11 +12,11 @@ typedef struct {
     X *f8;
 } P;
 
-extern P *func_02021b74(u32);
+extern P *EfxCommon_FindHandleEntry(u32);
 
 void func_020217f8(u32 a, u8 b, u8 c)
 {
-    P *p = func_02021b74(a);
+    P *p = EfxCommon_FindHandleEntry(a);
 
     if (p != 0 && p->f8 != 0) {
         p->f8->b21c = b;

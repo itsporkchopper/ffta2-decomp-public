@@ -6,7 +6,7 @@ typedef struct {
     void *init, *upd, *fin;
 } S;
 
-extern S data_02119420;
+extern S gDgtHash2HmacDescriptorTemplates;
 extern void DGT_Hash2Reset(void);
 extern void DGT_Hash2SetSource(void);
 extern void DGT_Hash2GetDigest(void);
@@ -16,7 +16,7 @@ void DGT_Hash2CalcHmac(u32 a, u32 b, u32 c, u32 d, u32 e)
 {
     u8 ctx[0x68];
     u8 digest[0x14];
-    S s = data_02119420;
+    S s = gDgtHash2HmacDescriptorTemplates;
 
     s.p1 = ctx;
     s.p2 = digest;

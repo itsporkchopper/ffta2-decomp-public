@@ -8,7 +8,7 @@ typedef struct Node {
 
 extern struct { Node *p0; u32 p4; } data_02127cfc;
 extern u8 data_02127cf8[];
-extern void func_020223c0(u32);
+extern void EfxAux_AllocPlaybackBuffers(u32);
 extern Node *Mem_AllocByCategory(u32, u32);
 extern void DList_Append(Node *, void *);
 
@@ -19,7 +19,7 @@ Node *func_02022f40(u8 key)
 
     n = data_02127cfc.p0;
     if (n == 0) {
-        func_020223c0(data_02127cfc.p4);
+        EfxAux_AllocPlaybackBuffers(data_02127cfc.p4);
     } else {
         goto c;
     b:

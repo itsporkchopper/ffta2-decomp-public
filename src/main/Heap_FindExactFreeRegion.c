@@ -1,18 +1,18 @@
 #include "types.h"
 
-typedef struct N { u32 f0; struct N *next; u32 a; u32 sz; } N;
-typedef struct L { u32 f0; u32 f4; N *head; } L;
+typedef struct N { u32 f0; struct N *next; u32 startAddress; u32 sizeBytes; } N;
+typedef struct L { u32 f0; u32 f4; N *freeRegions; } L;
 
-N *Heap_FindExactFreeRegion(L *l, u32 s)
+N *Heap_FindExactFreeRegion(L *heap, u32 sizeBytes)
 {
-    N *n = l->head;
+    N *freeRegion = heap->freeRegions;
     goto cond;
 body:
-    if (s == n->sz) {
-        return n;
+    if (sizeBytes == freeRegion->sizeBytes) {
+        return freeRegion;
     }
-    n = n->next;
+    freeRegion = freeRegion->next;
 cond:
-    if (n != 0) goto body;
+    if (freeRegion != 0) goto body;
     return 0;
 }

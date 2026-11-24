@@ -12,7 +12,7 @@ extern u32 func_02024a34(void);
 extern u32 func_020249d4(void);
 extern void func_02024a48(u32, u32);
 extern void func_020249e8(u32, u32);
-extern void func_020496cc(u32, T *);
+extern void Efx_WaitForHandleReadyOrAbsent(u32, T *);
 extern void Unit_GetTilePosition(u32, u8 *, u8 *);
 extern s32 Dir_FromDelta(s32, s32);
 extern s32 Unit_GetDirection(u32);
@@ -28,7 +28,7 @@ extern void Task_Pause(T *);
 extern u32 Unit_GetProperty(u32, u32);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_AreAllQueuesEmpty(void *);
-extern void func_02049674(u32, T *);
+extern void Efx_WaitForHandleFinishedOrAbsent(u32, T *);
 extern u32 UnitActor_FindByUnit(void *, u32);
 extern void UnitActor_Release(void *, u32);
 extern void func_020611b8(void *, u32, u32, u32, u32 *, u32, u32);
@@ -63,7 +63,7 @@ void func_02082b24(u8 *self, T *r9, u32 r8, u32 d, u32 e)
     func_0205ece8(self + 0x1b8 + 0x9c00, 1);
     h = fa();
     w.f110 = h;
-    func_020496cc(h, r9);
+    Efx_WaitForHandleReadyOrAbsent(h, r9);
     Unit_GetTilePosition(r8, &bf, &be);
     if (d != 0) {
         Unit_GetTilePosition(d, &bd, &bc);
@@ -108,7 +108,7 @@ c2:
         if (v == 0) goto b2;
     }
     r9->f0c(1);
-    func_02049674(h, r9);
+    Efx_WaitForHandleFinishedOrAbsent(h, r9);
     goto c3;
 b3:
     r9->f0c(one);

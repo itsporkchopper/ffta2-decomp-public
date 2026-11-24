@@ -11,7 +11,7 @@ extern u32 data_02128014[];
 extern u8 data_0211bedc[];
 extern u8 data_0211bf59[];
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_0202443c(Req *);
+extern void EfxPool_CreateInstance(Req *);
 extern void func_020d6cac(u32);
 
 void func_02024e08(void)
@@ -25,6 +25,6 @@ void func_02024e08(void)
     q.w0c = data_02128014[2];
     data_0211bedc[0x7d] = 0x1f;
     q.w2c = (u32)data_0211bf59;
-    func_0202443c(&q);
+    EfxPool_CreateInstance(&q);
     func_020d6cac(0);
 }

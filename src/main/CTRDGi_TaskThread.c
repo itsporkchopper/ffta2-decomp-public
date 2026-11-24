@@ -19,7 +19,7 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 s);
 extern void OS_SleepThread(u32 n);
 extern void OS_ExitThread(void);
-extern struct { u32 a; u8 pad[0x22]; u8 b; } data_02121568;
+extern struct { u32 a; u8 pad[0x22]; u8 b; } gCtrdgTaskWorkPointer;
 
 void CTRDGi_TaskThread(Obj *self)
 {
@@ -41,11 +41,11 @@ void CTRDGi_TaskThread(Obj *self)
         }
         s = OS_DisableInterrupts();
         f1 = req.f1;
-        data_02121568.b = 0;
+        gCtrdgTaskWorkPointer.b = 0;
         if (f1 != 0) {
             f1(&req);
         }
-        if (data_02121568.a == 0) break;
+        if (gCtrdgTaskWorkPointer.a == 0) break;
         self->c0 = 0;
         OS_RestoreInterrupts(s);
     }

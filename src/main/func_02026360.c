@@ -10,7 +10,7 @@ typedef struct {
 } E;
 
 extern E data_02128030[4];
-extern s32 func_02027de8(u32);
+extern s32 Efx_GetHandleStatus(u32);
 extern s32 Efx_IsHandleSequenceActive(u32, u32);
 extern u32 func_020263d8(u32);
 
@@ -24,7 +24,7 @@ u32 func_02026360(u32 a)
 body:
     e = &data_02128030[i];
     if (e->b6 == a) {
-        if (func_02027de8(e->w0) == 5) {
+        if (Efx_GetHandleStatus(e->w0) == 5) {
             func_020263d8(a);
             return 1;
         }

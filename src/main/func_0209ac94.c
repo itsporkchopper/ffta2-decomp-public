@@ -12,7 +12,7 @@ typedef struct { u32 pad; u32 pad2; O *o; } S;
 extern u32 EventScript_QueueUnitAnimation(u8 *h, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern u32 EventScript_QueueUnitTurn(u8 *h, u32 a);
 extern u32 func_02024888();
-extern s32 func_02027de8(u32 a);
+extern s32 Efx_GetHandleStatus(u32 a);
 extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
 extern u32 Unit_GetProperty(u8 *h, u32 a);
 extern void func_020248b8(u32 a, void *b, u32 c);
@@ -69,7 +69,7 @@ void func_0209ac94(S *s)
         o->fd = 2;
         break;
     case 2: {
-        if (func_02027de8(o->f1c) != 2) return;
+        if (Efx_GetHandleStatus(o->f1c) != 2) return;
         L.c = Unit_GetProperty(o->f8, 2);
         func_020248b8(o->f1c, &L.c, 1);
         EfxPool_StartSequenceThunk(o->f1c, 3);

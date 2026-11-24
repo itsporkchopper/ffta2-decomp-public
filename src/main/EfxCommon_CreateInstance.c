@@ -49,7 +49,7 @@ extern void MI_CpuCopy8(void *, void *, u32);
 extern u32 Efx_FindResourceGroup(void *);
 extern X *Efx_CreateInstance(void *);
 extern void Efx_ReleaseInstance(void *);
-extern P *func_02021824(u32);
+extern P *EfxCommon_AcquireHandleEntry(u32);
 
 u32 EfxCommon_CreateInstance(u8 a, void *src, u32 size, u8 d)
 {
@@ -74,7 +74,7 @@ u32 EfxCommon_CreateInstance(u8 a, void *src, u32 size, u8 d)
     }
     x = Efx_CreateInstance(&x2);
     if (x == 0) goto fail;
-    p = func_02021824(d);
+    p = EfxCommon_AcquireHandleEntry(d);
     if (p == 0) {
         Efx_ReleaseInstance(x);
         goto fail;

@@ -3,7 +3,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211de7c[];
 extern s32 func_02024888(void);
 extern s32 func_020248a0(void);
-extern void func_020496cc(s32, s32);
+extern void Efx_WaitForHandleReadyOrAbsent(s32, s32);
 extern u32 Unit_GetProperty(s32, s32);
 extern void func_020248b8(s32, u8 *, s32);
 typedef struct S { u8 pad0[0x208]; s32 f208; u8 pad1[0xc4]; s32 *f2d0; } S;
@@ -14,7 +14,7 @@ s32 func_020da280(S *s)
     u8 v;
     ScriptVm_ReadArguments(s, data_0211de7c, &a, &b);
     if (a == 0) s->f208 = func_02024888(); else s->f208 = func_020248a0();
-    func_020496cc(s->f208, *t);
+    Efx_WaitForHandleReadyOrAbsent(s->f208, *t);
     v = Unit_GetProperty(b, 2);
     func_020248b8(s->f208, &v, 1);
     return 2;

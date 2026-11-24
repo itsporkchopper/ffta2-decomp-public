@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern u32 data_02123dc0[];
+extern u32 gNnsSoundResourceLocks[];
 
 void NNS_SndUnlockCapture(u32 m)
 {
-    data_02123dc0[0] &= ~m;
+    gNnsSoundResourceLocks[0] &= ~m;
 }

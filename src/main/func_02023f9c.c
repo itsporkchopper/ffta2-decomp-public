@@ -9,9 +9,9 @@ typedef struct {
     u32 e;
 } G;
 
-extern G data_02127f14;
+extern G gEfxMapController;
 
 u32 func_02023f9c(void)
 {
-    return data_02127f14.e;
+    return gEfxMapController.e;
 }

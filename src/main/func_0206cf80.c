@@ -21,7 +21,7 @@ extern s32 Unit_TestFlagSafe(s32, s32);
 extern s32 func_02063524(s32);
 extern void func_02082154(void *, s32, Vt *);
 extern void *func_02024904(void);
-extern void func_020496cc(void *, Vt *);
+extern void Efx_WaitForHandleReadyOrAbsent(void *, Vt *);
 extern void func_02024918(void *);
 extern u32 Unit_GetProperty(s32, s32);
 extern void func_0208158c(s32, void *, u32, Vt *);
@@ -85,7 +85,7 @@ s32 func_0206cf80(u8 *a0, Vt *vt, s32 p2, s32 p3, s32 p4, u16 p5, s32 p6, s32 p7
         if ((r7 & 0x7f) == 1) {
             void *h = func_02024904();
             r5 = (u32)h;
-            func_020496cc(h, Battle_GetContext()->vt);
+            Efx_WaitForHandleReadyOrAbsent(h, Battle_GetContext()->vt);
             func_02024918(h);
         }
         if (p9 != 0 || func_02063524(p2) != 0 || !c400(p2)) {

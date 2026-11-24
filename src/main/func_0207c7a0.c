@@ -93,8 +93,8 @@ extern void func_0207c684(void *v);
 extern void *func_020da5ec(Vt *v, u32 a);
 extern void ScriptVm_PushArguments(void *o, const void *f, u32 a, u32 b);
 extern s32 ScriptVm_CallFunction(void *o, u32 a, u32 b);
-extern u32 func_020242f0(u32 a, u32 b);
-extern void func_020496cc(u32 a, Vt *v);
+extern u32 Efx_RequestMagicResource(u32 a, u32 b);
+extern void Efx_WaitForHandleReadyOrAbsent(u32 a, Vt *v);
 extern void Task_Kill(void *p);
 
 #define WAIT_FREE() do { a0->vt->wait(1); } while (*(s32 *)(Battle_GetContext() + 0x3000 + 0xdd0) != 0)
@@ -250,11 +250,11 @@ cA: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f3
                 if (n > 0) r5 = (u8)n;
             }
         }
-        if (s->b35 == 5) o->f0 = func_020242f0(0x80, r5);
-        else if (s->b35 == 6) o->f0 = func_020242f0(0x146, r5);
-        else o->f0 = func_020242f0(r->h0, r5);
+        if (s->b35 == 5) o->f0 = Efx_RequestMagicResource(0x80, r5);
+        else if (s->b35 == 6) o->f0 = Efx_RequestMagicResource(0x146, r5);
+        else o->f0 = Efx_RequestMagicResource(r->h0, r5);
     }
-    if (o->f0 != 0) func_020496cc(o->f0, a0->vt);
+    if (o->f0 != 0) Efx_WaitForHandleReadyOrAbsent(o->f0, a0->vt);
     WAIT_FREE();
     if (s->f38 != 0) {
         do { a0->vt->wait(1); } while (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, s->f38) == 0);

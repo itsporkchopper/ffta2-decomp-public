@@ -9,9 +9,9 @@ typedef struct {
     u32 e;
 } G;
 
-extern G data_02127f14;
-extern s32 func_02023f40(void);
-extern s32 func_02023424(u32, u32, u32, u32);
+extern G gEfxMapController;
+extern s32 EfxMapController_GetStatus(void);
+extern s32 EfxMap_CreateInstance(u32, u32, u32, u32);
 extern void func_02090ed0(u32);
 extern s32 func_02090f08(void);
 extern s32 func_02090f60(void);
@@ -22,17 +22,17 @@ s32 func_02023db0(void)
 {
     s32 r = 0;
 
-    if (data_02127f14.b != 0) {
-        if (func_02023f40() == 3) {
+    if (gEfxMapController.b != 0) {
+        if (EfxMapController_GetStatus() == 3) {
             return r;
         }
-        data_02127f14.c = 0;
-        r = func_02023424(0, 0, 0, data_02127f14.b);
+        gEfxMapController.c = 0;
+        r = EfxMap_CreateInstance(0, 0, 0, gEfxMapController.b);
     }
     func_02090ed0(1);
     if (func_02090f08() != 0 && func_02090f60() != 0) {
-        data_02127f14.e = Mem_AllocSigned(3, func_02090f60() << 3);
-        MI_CpuFill8(data_02127f14.e, 0, func_02090f60() << 3);
+        gEfxMapController.e = Mem_AllocSigned(3, func_02090f60() << 3);
+        MI_CpuFill8(gEfxMapController.e, 0, func_02090f60() << 3);
     }
     return r;
 }

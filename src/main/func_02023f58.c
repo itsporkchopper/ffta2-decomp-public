@@ -9,20 +9,20 @@ typedef struct {
     u32 e;
 } G;
 
-extern G data_02127f14;
+extern G gEfxMapController;
 extern u32 func_02023ec8(u32);
 extern void func_020237f0(u32);
 
 void func_02023f58(u32 a, u32 b)
 {
-    data_02127f14.d = a;
+    gEfxMapController.d = a;
     if (a != 0) {
         if (b != 0) {
             func_02023ec8(10);
         } else {
-            func_020237f0(data_02127f14.b);
+            func_020237f0(gEfxMapController.b);
         }
     } else {
-        func_02023ec8(data_02127f14.c);
+        func_02023ec8(gEfxMapController.c);
     }
 }

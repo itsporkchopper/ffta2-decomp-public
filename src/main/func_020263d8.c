@@ -10,7 +10,7 @@ typedef struct {
 } E;
 
 extern E data_02128030[4];
-extern s32 func_02027de8(u32);
+extern s32 Efx_GetHandleStatus(u32);
 extern void Efx_RequestHandleRelease(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 
@@ -25,7 +25,7 @@ u32 func_020263d8(u32 a)
 body:
     e = &data_02128030[i];
     if (e->b6 == a) {
-        r = func_02027de8(e->w0);
+        r = Efx_GetHandleStatus(e->w0);
         if (r != 0 && r != 3 && r != 5) {
             return 0;
         }

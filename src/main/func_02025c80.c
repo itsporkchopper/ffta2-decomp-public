@@ -8,12 +8,12 @@ extern struct {
     u8 pad[0x14];
     u32 w14;
 } data_02128014;
-extern s32 func_02027de8(u32);
+extern s32 Efx_GetHandleStatus(u32);
 
 u32 func_02025c80(void)
 {
     if (data_0211bedc.w80 == 0) {
         return 1;
     }
-    return func_02027de8(data_02128014.w14) == 2;
+    return Efx_GetHandleStatus(data_02128014.w14) == 2;
 }

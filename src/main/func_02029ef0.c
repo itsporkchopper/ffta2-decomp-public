@@ -18,7 +18,7 @@ extern void func_02092234(s16 *a, s16 *b, s16 *c, u8 d, u8 e);
 extern void Map_ProjectWorldPosition(s16 *a, s16 *b, s16 *c, s32 d, s32 e, s32 f);
 extern s32 DualScreen3D_IsEnabled(void);
 extern void Map_GetViewPosition(s16 *a, s16 *b);
-extern M *func_020f9acc(void);
+extern M *DualScreen3D_GetRenderState(void);
 extern s32 func_02029d7c(s32 a);
 extern s32 func_02029dd8(s32 a);
 extern s32 Unit_GetByBattleSlot(s32 a);
@@ -78,7 +78,7 @@ s32 func_02029ef0(A *a, S *self, M *m, V *out)
     case 8:
         if (DualScreen3D_IsEnabled() == 0) goto L_6;
         {
-            M *src = func_020f9acc();
+            M *src = DualScreen3D_GetRenderState();
             s32 j;
             s32 i = 0;
             s32 z = 0;

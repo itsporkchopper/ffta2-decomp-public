@@ -1,31 +1,31 @@
 #include "types.h"
 extern void UnitActor_GetRenderPositionByUnit(u32 a, s16 *b);
 extern s32 BattleScript_GetUnitSortQuadrant(s16 *p);
-s32 BattleScript_CompareUnitsAroundCenter(u32 *a, u32 *b)
+s32 BattleScript_CompareUnitsAroundCenter(u32 *leftUnit, u32 *rightUnit)
 {
-    s16 pa[3];
-    s16 pb[3];
-    s32 qa, qb;
-    UnitActor_GetRenderPositionByUnit(*a, pa);
-    UnitActor_GetRenderPositionByUnit(*b, pb);
-    qa = BattleScript_GetUnitSortQuadrant(pa);
-    qb = BattleScript_GetUnitSortQuadrant(pb);
-    if (qa < qb) return -1;
-    if (qa > qb) return 1;
-    if (qa != 0 && qa != 1) goto other;
+    s16 leftPosition[3];
+    s16 rightPosition[3];
+    s32 leftQuadrant, rightQuadrant;
+    UnitActor_GetRenderPositionByUnit(*leftUnit, leftPosition);
+    UnitActor_GetRenderPositionByUnit(*rightUnit, rightPosition);
+    leftQuadrant = BattleScript_GetUnitSortQuadrant(leftPosition);
+    rightQuadrant = BattleScript_GetUnitSortQuadrant(rightPosition);
+    if (leftQuadrant < rightQuadrant) return -1;
+    if (leftQuadrant > rightQuadrant) return 1;
+    if (leftQuadrant != 0 && leftQuadrant != 1) goto other;
     {
-        if (pa[0] < pb[0]) return -1;
-        if (pa[0] > pb[0]) return 1;
-        if (pa[1] < pb[1]) return -1;
-        if (pa[1] > pb[1]) return 1;
+        if (leftPosition[0] < rightPosition[0]) return -1;
+        if (leftPosition[0] > rightPosition[0]) return 1;
+        if (leftPosition[1] < rightPosition[1]) return -1;
+        if (leftPosition[1] > rightPosition[1]) return 1;
     }
     goto end;
 other:
     {
-        if (pa[0] > pb[0]) return -1;
-        if (pa[0] < pb[0]) return 1;
-        if (pa[1] > pb[1]) return -1;
-        if (pa[1] < pb[1]) return 1;
+        if (leftPosition[0] > rightPosition[0]) return -1;
+        if (leftPosition[0] < rightPosition[0]) return 1;
+        if (leftPosition[1] > rightPosition[1]) return -1;
+        if (leftPosition[1] < rightPosition[1]) return 1;
     }
 end:
     return 0;

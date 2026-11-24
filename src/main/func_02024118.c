@@ -23,7 +23,7 @@ typedef struct {
 
 extern G data_02128068;
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_020276b8(u32);
+extern void Efx_ReleaseInstancesByType(u32);
 
 #pragma opt_strength_reduction off
 void func_02024118(void)
@@ -55,6 +55,6 @@ cond:
     data_02128068.first = 0;
     data_02128068.last = 0;
     data_02128068.free = &data_02128068.t[0];
-    func_020276b8(1);
+    Efx_ReleaseInstancesByType(1);
     data_02128068.b291 = 0;
 }

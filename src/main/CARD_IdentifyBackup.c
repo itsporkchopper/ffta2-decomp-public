@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 f0; u32 f4; u32 f8; u32 fc; u32 f10; u32 f14; } P;
 typedef struct { P *f0; u8 pad4[0x38 - 4]; void (*f38)(u32); u32 f3c; u32 f40; u32 o44[0x30]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; u8 pad118[8]; u32 f120; } G;
-extern G data_02120b20;
+extern G gCardCommonAndThreadStack;
 extern struct { u32 f0; u32 f4; } gOsThreadInfo;
 extern void OSi_ReferSymbol(u32);
 extern u32 OS_DisableInterrupts(void);
@@ -14,7 +14,7 @@ extern void CARD_CheckEnabled(void);
 extern void CARDi_IdentifyBackupCore(u32);
 extern s32 CARDi_Request(G *, u32, u32);
 BOOL CARD_IdentifyBackup(u32 a) {
-    G *g = (G *)(u32)&data_02120b20;
+    G *g = (G *)(u32)&gCardCommonAndThreadStack;
     u32 s;
     u32 s2;
     u32 arg;
@@ -33,7 +33,7 @@ BOOL CARD_IdentifyBackup(u32 a) {
     g->f3c = 0;
     OS_RestoreInterrupts(s);
     CARDi_IdentifyBackupCore(a);
-    data_02120b20.f104 = gOsThreadInfo.f4;
+    gCardCommonAndThreadStack.f104 = gOsThreadInfo.f4;
     CARDi_Request(g, 2, 1);
     g->f0->fc = 0;
     g->f0->f10 = (u32)&g->f120;

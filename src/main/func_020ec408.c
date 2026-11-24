@@ -34,7 +34,7 @@ extern void Task_Kill(void *);
 extern void Heap_FreeById(u32, void *);
 extern void Mem_Free(void *);
 extern void func_02024c9c(u32);
-extern void func_02049674(u32, T *);
+extern void Efx_WaitForHandleFinishedOrAbsent(u32, T *);
 extern void func_020af280(void);
 extern void func_020ec9b0(void);
 extern s32 func_020ec9dc(void);
@@ -116,7 +116,7 @@ c0:
     }
     if (r5 != 0) Mem_Free(r5);
     func_02024c9c(r11);
-    func_02049674(r11, self);
+    Efx_WaitForHandleFinishedOrAbsent(r11, self);
     if (r8 != 0) func_020af280();
     func_020ec9b0();
     goto c3;

@@ -1,9 +1,9 @@
 #include "types.h"
-s32 BattleScript_CompareUnitPresence(s32 *a, s32 *b)
+s32 BattleScript_CompareUnitPresence(s32 *leftEntry, s32 *rightEntry)
 {
-    s32 x = *a;
-    s32 y = *b;
-    if (x == y) return 0;
-    if (x == 0) return 1;
-    return -(y == 0);
+    s32 leftUnit = *leftEntry;
+    s32 rightUnit = *rightEntry;
+    if (leftUnit == rightUnit) return 0;
+    if (leftUnit == 0) return 1;
+    return -(rightUnit == 0);
 }

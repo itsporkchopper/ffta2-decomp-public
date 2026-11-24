@@ -19,7 +19,7 @@ typedef struct {
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
-extern u32 func_0202443c(Req *);
+extern u32 EfxPool_CreateInstance(Req *);
 
 u32 func_020246e4(u32 a, u32 b, u32 c, u8 d, u8 e, u32 f)
 {
@@ -34,7 +34,7 @@ u32 func_020246e4(u32 a, u32 b, u32 c, u8 d, u8 e, u32 f)
     r.e = e;
     r.f = f;
     Mem_SetAllocMode(5);
-    res = func_0202443c(&r);
+    res = EfxPool_CreateInstance(&r);
     Mem_ResetAllocMode();
     return res;
 }

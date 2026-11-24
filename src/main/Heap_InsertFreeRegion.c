@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct N { u32 f0; struct N *next; u32 a; u32 sz; } N;
+typedef struct N { u32 f0; struct N *next; u32 startAddress; u32 sizeBytes; } N;
 typedef struct L { N *head; } L;
 
 extern void Pool_FreeEntry(void *p, N *n);
@@ -8,58 +8,58 @@ extern void DList_Remove(N *n, L *l);
 extern void DList_Append(N *n, L *l);
 
 #pragma opt_lifetimes off
-void Heap_InsertFreeRegion(N *n, L *l, void *p)
+void Heap_InsertFreeRegion(N *region, L *freeList, void *entryPool)
 {
-    N *c;
-    N *m;
-    N *h;
+    N *neighbor;
+    N *successor;
+    N *freeHead;
 
-    h = l->head;
-    c = h;
+    freeHead = freeList->head;
+    neighbor = freeHead;
     goto c1;
 b1:
-    if (n->a == c->a + c->sz) {
+    if (region->startAddress == neighbor->startAddress + neighbor->sizeBytes) {
         goto f1;
     }
-    c = c->next;
+    neighbor = neighbor->next;
 c1:
-    if (c != 0) goto b1;
+    if (neighbor != 0) goto b1;
 f1:
-    if (c != 0) {
-        c->sz = c->sz + n->sz;
-        Pool_FreeEntry(p, n);
-        m = l->head;
+    if (neighbor != 0) {
+        neighbor->sizeBytes = neighbor->sizeBytes + region->sizeBytes;
+        Pool_FreeEntry(entryPool, region);
+        successor = freeList->head;
         goto c2;
 b2:
-        if (m->a == c->a + c->sz) {
+        if (successor->startAddress == neighbor->startAddress + neighbor->sizeBytes) {
             goto f2;
         }
-        m = m->next;
+        successor = successor->next;
 c2:
-        if (m != 0) goto b2;
+        if (successor != 0) goto b2;
 f2:
-        if (m == 0) return;
-        m->a = c->a;
-        m->sz = m->sz + c->sz;
-        DList_Remove(c, l);
-        Pool_FreeEntry(p, c);
+        if (successor == 0) return;
+        successor->startAddress = neighbor->startAddress;
+        successor->sizeBytes = successor->sizeBytes + neighbor->sizeBytes;
+        DList_Remove(neighbor, freeList);
+        Pool_FreeEntry(entryPool, neighbor);
         return;
     }
-    c = h;
+    neighbor = freeHead;
     goto c3;
 b3:
-    if (c->a == n->a + n->sz) {
+    if (neighbor->startAddress == region->startAddress + region->sizeBytes) {
         goto f3;
     }
-    c = c->next;
+    neighbor = neighbor->next;
 c3:
-    if (c != 0) goto b3;
+    if (neighbor != 0) goto b3;
 f3:
-    if (c != 0) {
-        c->a = n->a;
-        c->sz = c->sz + n->sz;
-        Pool_FreeEntry(p, n);
+    if (neighbor != 0) {
+        neighbor->startAddress = region->startAddress;
+        neighbor->sizeBytes = neighbor->sizeBytes + region->sizeBytes;
+        Pool_FreeEntry(entryPool, region);
         return;
     }
-    DList_Append(n, l);
+    DList_Append(region, freeList);
 }

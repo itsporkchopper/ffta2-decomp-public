@@ -79,7 +79,7 @@ extern void func_ov004_0213d064(void);
 extern void func_ov004_0213abc8(void);
 extern s32 func_020d0f6c(s32, s32, s32);
 extern void func_020d0f7c(s32, s32);
-extern s32 func_02027de8(s32);
+extern s32 Efx_GetHandleStatus(s32);
 extern void Task_Kill(void *);
 extern void Auction_PlaySound(s32);
 extern void func_ov004_0213acc4(void);
@@ -208,7 +208,7 @@ top:
     r10 = func_020d0f6c(6, 0, 0);
     func_020d0f7c(r10, 1);
 w3:
-    if (func_02027de8(r10) == 0) {
+    if (Efx_GetHandleStatus(r10) == 0) {
         r10 = 0;
     } else {
         a->cb(1);
@@ -278,7 +278,7 @@ w4:
             func_ov004_0213a7ac(a);
             func_ov004_0213a964(a);
 w5:
-            if (func_02027de8(DD->d84) != 0) {
+            if (Efx_GetHandleStatus(DD->d84) != 0) {
                 a->cb(1);
                 goto w5;
             }
@@ -346,7 +346,7 @@ c7:
         r10 = func_020d0f6c(7, 0, 0);
         func_020d0f7c(r10, 1);
 w8:
-        if (func_02027de8(r10) == 0) {
+        if (Efx_GetHandleStatus(r10) == 0) {
             r10 = 0;
         } else {
             a->cb(1);
@@ -372,7 +372,7 @@ w8:
     }
     if (r10 != 0) {
 w9:
-        if (func_02027de8(r10) != 0) {
+        if (Efx_GetHandleStatus(r10) != 0) {
             a->cb(1);
             goto w9;
         }

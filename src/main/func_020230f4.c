@@ -2,11 +2,11 @@
 
 extern struct { u32 p0; void *p4; } data_02127cfc;
 extern u8 data_02127cf8[];
-extern void func_02022494(void *);
-extern void func_02021458(u8 *);
+extern void EfxAux_FreePlaybackBuffers(void *);
+extern void DList_FreeAllNodes(u8 *);
 
 void func_020230f4(void)
 {
-    func_02022494(data_02127cfc.p4);
-    func_02021458(data_02127cf8 + 4);
+    EfxAux_FreePlaybackBuffers(data_02127cfc.p4);
+    DList_FreeAllNodes(data_02127cf8 + 4);
 }

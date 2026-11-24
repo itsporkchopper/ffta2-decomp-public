@@ -1,11 +1,11 @@
 #include "types.h"
 typedef struct { u8 pad0[8]; u32 f8; u8 pad[0x20 - 0xc]; } S;
 typedef struct { u8 pad0[0x1c]; u32 f1c; u32 f20; u32 f24; } G;
-extern G data_02120b20;
+extern G gCardCommonAndThreadStack;
 extern void CARDi_SetRomOp(u32, u32);
 extern BOOL CARDi_ReadFromCache(void *);
 void CARDi_ReadCard(S *a) {
-    G *g = &data_02120b20;
+    G *g = &gCardCommonAndThreadStack;
     u32 *buf;
     u32 v, m;
     u32 s, i, n;
@@ -32,9 +32,9 @@ void CARDi_ReadCard(S *a) {
             }
         } while (s & 0x80000000);
         if (buf == (u32 *)g->f20) {
-            data_02120b20.f1c += 0x200;
-            data_02120b20.f20 += 0x200;
-            if ((data_02120b20.f24 -= 0x200) != 0) continue;
+            gCardCommonAndThreadStack.f1c += 0x200;
+            gCardCommonAndThreadStack.f20 += 0x200;
+            if ((gCardCommonAndThreadStack.f24 -= 0x200) != 0) continue;
         } else {
             if (CARDi_ReadFromCache(a) != 0) continue;
         }

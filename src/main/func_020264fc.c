@@ -35,12 +35,12 @@ typedef struct { s32 v; u32 p[7]; } E32;
 
 extern void func_02036c8c(u32);
 extern void Mem_SetAllocMode(u32);
-extern void func_02023c1c(void);
+extern void EfxMap_UpdateLoads(void);
 extern void func_02036c9c(void);
 extern void Mem_ResetAllocMode(void);
-extern void func_02025924(void);
+extern void EfxPool_UpdateLoads(void);
 extern s32 func_02021c4c(void);
-extern void func_02026fa0(u32);
+extern void Efx_UpdateInstancesByType(u32);
 extern void func_020228ac(void);
 extern void func_0206dcc8(u32);
 extern void func_0206dcf8(u32);
@@ -81,23 +81,23 @@ void func_020264fc(void)
 
     func_02036c8c(2);
     Mem_SetAllocMode(4);
-    func_02023c1c();
+    EfxMap_UpdateLoads();
     func_02036c9c();
     Mem_ResetAllocMode();
-    func_02025924();
+    EfxPool_UpdateLoads();
     data_02128768 = 1;
     if (func_02021c4c() != 0) {
         func_02036c8c(0);
         Mem_SetAllocMode(6);
-        func_02026fa0(2);
+        Efx_UpdateInstancesByType(2);
         func_020228ac();
         func_02036c9c();
         Mem_ResetAllocMode();
     }
-    func_02026fa0(1);
+    Efx_UpdateInstancesByType(1);
     func_02036c8c(2);
     Mem_SetAllocMode(4);
-    func_02026fa0(3);
+    Efx_UpdateInstancesByType(3);
     func_02036c9c();
     Mem_ResetAllocMode();
 

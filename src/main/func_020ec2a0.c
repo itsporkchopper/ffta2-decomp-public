@@ -1,6 +1,6 @@
 #include "types.h"
-extern void func_020496cc();
+extern void Efx_WaitForHandleReadyOrAbsent();
 void func_020ec2a0(void)
 {
-    func_020496cc();
+    Efx_WaitForHandleReadyOrAbsent();
 }

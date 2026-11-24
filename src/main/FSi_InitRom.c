@@ -13,7 +13,7 @@ typedef struct {
 
 extern G gFsRomState;
 extern u8 gFsRomArchive[];
-extern u8 data_0211b9a0[];
+extern u8 gFsRomArchiveName[];
 extern u32 OS_GetLockID(void);
 extern void CARD_Init(void);
 extern void FS_InitArchive(void *);
@@ -38,7 +38,7 @@ void FSi_InitRom(u32 defaultDmaNo)
     gFsRomState.f14 = 0;
     CARD_Init();
     FS_InitArchive(gFsRomArchive);
-    FS_RegisterArchiveName(gFsRomArchive, data_0211b9a0, 3);
+    FS_RegisterArchiveName(gFsRomArchive, gFsRomArchiveName, 3);
     systemInfo = (H *)0x027ffc40;
     if (systemInfo->mode == 2) {
         gFsRomState.f8 = -1;

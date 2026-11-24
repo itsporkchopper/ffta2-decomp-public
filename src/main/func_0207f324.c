@@ -66,7 +66,7 @@ extern s32 func_02048c64(u32 a, u32 b);
 extern void Sound_PlayBattleEffect(u32 a);
 extern void UnitActor_SetAnimationPaused(u32 a, u32 b);
 extern u32 func_0207f220(W *w);
-extern void func_0202443c(E *e);
+extern void EfxPool_CreateInstance(E *e);
 extern u32 func_0205913c(u8 *buf, u32 a);
 extern s32 Array_ContainsS16(u8 *buf, u32 r6, u32 n);
 extern Nd *func_0207c150(u32 a, u32 *b);
@@ -82,7 +82,7 @@ extern void func_020662ac(u8 *s, u32 a, u32 b, u32 c, u32 d);
 extern s32 UnitActor_IsAnimationFinished(u32 a);
 extern s32 UnitActor_IsAnimationPaused(u32 a);
 extern void func_02062d84(u32 a, u32 b, u32 c, u32 d);
-extern void func_02049674(u32 a, Vt *b);
+extern void Efx_WaitForHandleFinishedOrAbsent(u32 a, Vt *b);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *a);
 extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
 extern void Efx_RequestHandleRelease(u32 a);
@@ -139,7 +139,7 @@ static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
     (ee).b11 = w->b11; \
     (ee).fl70 = fl70; \
     (ee).mask = func_0207f220(w); \
-    func_0202443c(&(ee)); \
+    EfxPool_CreateInstance(&(ee)); \
     ly.b12.b4 = 1
 
 void func_0207f324(Ctx *ctx, W *w, A *a)
@@ -487,7 +487,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         EBLOCK(le3);
     }
 done:
-    func_02049674(a->f0, ctx->vt);
+    Efx_WaitForHandleFinishedOrAbsent(a->f0, ctx->vt);
     { u8 *o = (u8 *)ctx; goto other_test;
     other_body: YIELD(1);
     other_test: if (UnitActor_AreAllQueuesEmpty(o + 0x1b8 + 0x9c00) == 0) goto other_body; }

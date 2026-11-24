@@ -52,9 +52,9 @@ extern struct {
 extern void func_0209083c(void);
 extern u32 EfxCommon_CreateInstance(u32, void *, u32, u32);
 extern void func_020217f8(u32, u8, u8);
-extern u32 func_02027de8(u32);
+extern u32 Efx_GetHandleStatus(u32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern u32 func_0202443c(Req *);
+extern u32 EfxPool_CreateInstance(Req *);
 
 u32 func_02025cbc(M *m)
 {
@@ -99,7 +99,7 @@ c0:
         return 0;
     }
     if (data_0211bedc.w80 != 0) {
-        if (func_02027de8(data_02128014[0].w14) != 2) {
+        if (Efx_GetHandleStatus(data_02128014[0].w14) != 2) {
             return 0;
         }
     }
@@ -123,7 +123,7 @@ c2:
             q2.w4 = (u32)buf;
             q2.w8 = m->b5;
             q2.h = data_02128014[0].w14;
-            func_0202443c(&q2);
+            EfxPool_CreateInstance(&q2);
             return 1;
         }
     } else if (m->b0 == 2) {
@@ -139,7 +139,7 @@ c2:
             q1.b20 = m->b5;
             q1.b21 = m->data[0];
             q1.h = data_02128014[0].w14;
-            func_0202443c(&q1);
+            EfxPool_CreateInstance(&q1);
             return 1;
         }
     }

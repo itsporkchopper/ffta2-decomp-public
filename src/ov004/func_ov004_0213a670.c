@@ -12,7 +12,7 @@ extern int func_0201de00(void *, void *, int, int, void *, int, int);
 extern void MTX_Identity43_(void *);
 extern void MTX_TransApply43(void *, void *, int, int, int);
 extern void MTX_ScaleApply43(void *, void *, int, int, int);
-extern int func_02027de8(int);
+extern int Efx_GetHandleStatus(int);
 
 void func_ov004_0213a670(A *arg)
 {
@@ -37,7 +37,7 @@ void func_ov004_0213a670(A *arg)
         MTX_Identity43_(m);
         MTX_TransApply43(m, m, x, y, k);
         MTX_ScaleApply43(m, m, 0x1000, 0x1000, 0x1000);
-        if (func_02027de8(h) == 0) break;
+        if (Efx_GetHandleStatus(h) == 0) break;
         arg->cb(one);
     }
     s->f8 = 0;

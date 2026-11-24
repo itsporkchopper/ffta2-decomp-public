@@ -25,7 +25,7 @@ typedef struct S {
 
 
 extern struct { u32 w0; u8 *p; } data_02124db0;
-extern u8 data_02125440[];
+extern u8 gNnsArchiveStreamThreadCommandList[];
 extern void NnsArcStream_ReleaseChannels(S *o);
 extern void NnsArcStream_RemovePlayerCommands(void *a, S *o);
 extern void NnsArcStream_ReleasePlayer(S *o);
@@ -38,7 +38,7 @@ void NnsArcStream_ShutdownPlayer(S *o)
     }
     NnsArcStream_ReleaseChannels(o);
     o->fn168(o);
-    NnsArcStream_RemovePlayerCommands(data_02125440, o);
+    NnsArcStream_RemovePlayerCommands(gNnsArchiveStreamThreadCommandList, o);
     g = data_02124db0.p;
     if (g != 0) {
         NnsArcStream_RemovePlayerCommands(g + 0x4e0, o);

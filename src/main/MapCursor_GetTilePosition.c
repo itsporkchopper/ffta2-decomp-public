@@ -1,11 +1,11 @@
 #include "types.h"
-typedef struct { u8 state, cnt, f2, f3, f4, f5; s8 x; u8 f7; s8 y; u8 pad[15]; s32 (*cb)(void); } D14;
+typedef struct { u8 mode, bobCounter, panSpeed, suspended, enabled, wrapEnabled; s8 tileX; u8 f7; s8 tileY; u8 pad[15]; s32 (*moveCallback)(void); } D14;
 extern D14 gMapCursorCoreState;
 extern s32 func_02090250(u32 a, u32 b);
-void MapCursor_GetTilePosition(s16 *px, s16 *pz, s16 *py) {
-    D14 *d = &gMapCursorCoreState;
-    if (px != 0) *px = d->x;
-    if (py != 0) *py = d->y;
-    if (pz == 0) return;
-    *pz = func_02090250((u8)d->x, (u8)d->y);
+void MapCursor_GetTilePosition(s16 *tileXOut, s16 *tileHeightOut, s16 *tileYOut) {
+    D14 *cursor = &gMapCursorCoreState;
+    if (tileXOut != 0) *tileXOut = cursor->tileX;
+    if (tileYOut != 0) *tileYOut = cursor->tileY;
+    if (tileHeightOut == 0) return;
+    *tileHeightOut = func_02090250((u8)cursor->tileX, (u8)cursor->tileY);
 }

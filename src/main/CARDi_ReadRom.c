@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad0[0x1c]; u32 f1c; u32 f20; u32 f24; u32 f28; u8 pad2c[0xc]; u32 f38; u32 f3c; u8 pad40[0x104 - 0x40]; void *f104; u8 pad108[0x10c - 0x108]; u8 o10c[8]; u32 f114; } G;
-extern G data_02120b20;
+extern G gCardCommonAndThreadStack;
 extern u8 gCardRomState[];
 extern struct { u32 f0; } data_02121140;
 extern u32 gOsThreadInfo[];
@@ -15,7 +15,7 @@ extern void CARDi_SetTask(void *);
 extern void CARDi_ReadRomSyncCore(void *);
 void CARDi_ReadRom(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
     u8 *r4 = gCardRomState;
-    G *p = &data_02120b20;
+    G *p = &gCardCommonAndThreadStack;
     u32 irq;
     CARD_CheckEnabled();
     irq = OS_DisableInterrupts();

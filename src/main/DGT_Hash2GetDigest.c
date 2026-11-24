@@ -8,7 +8,7 @@ typedef struct C {
     u32 w[16];
 } C;
 
-extern void (*data_0211b9b0)(C *, u32 *, u32);
+extern void (*gDgtHash2ProcessorAndTestVectors)(C *, u32 *, u32);
 extern void MIi_CpuClear32(u32, void *, u32);
 
 void DGT_Hash2GetDigest(C *c, u8 *out)
@@ -36,7 +36,7 @@ void DGT_Hash2GetDigest(C *c, u8 *out)
             w[i] = 0;
             i++;
         }
-        data_0211b9b0(c, w, 0x40);
+        gDgtHash2ProcessorAndTestVectors(c, w, 0x40);
         i = 0;
     }
     while (i < 14) {
@@ -53,7 +53,7 @@ void DGT_Hash2GetDigest(C *c, u8 *out)
     b[0x3a] = t >> 8;
     b[0x39] = t >> 16;
     b[0x38] = t >> 24;
-    data_0211b9b0(c, w, 0x40);
+    gDgtHash2ProcessorAndTestVectors(c, w, 0x40);
     t = c->h[0];
     out[0] = t >> 24;
     out[1] = t >> 16;

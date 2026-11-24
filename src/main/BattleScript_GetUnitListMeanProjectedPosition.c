@@ -2,9 +2,9 @@
 typedef struct { s16 x, y; } Pt;
 extern void UnitActor_GetRenderPositionByUnit(u32 a, Pt *out);
 extern s32 _s32_div_f(s32 a, s32 b);
-void BattleScript_GetUnitListMeanProjectedPosition(u32 *list, s32 n, s32 *ox, s32 *oy)
+void BattleScript_GetUnitListMeanProjectedPosition(u32 *units, s32 count, s32 *meanXOut, s32 *meanYOut)
 {
-    Pt p[2];
+    Pt projectedPosition[2];
     s32 rx, ry;
     s32 sx, sy, i;
     sy = 0;
@@ -12,14 +12,14 @@ void BattleScript_GetUnitListMeanProjectedPosition(u32 *list, s32 n, s32 *ox, s3
     i = sy;
     goto c;
 b:
-    UnitActor_GetRenderPositionByUnit(list[i], &p[0]);
+    UnitActor_GetRenderPositionByUnit(units[i], &projectedPosition[0]);
     i++;
-    sx += p[0].x;
-    sy += p[0].y;
+    sx += projectedPosition[0].x;
+    sy += projectedPosition[0].y;
 c:
-    if (i < n) goto b;
-sx = sx / n;
-    sy = sy / n;
-    *ox = sx;
-    *oy = sy;
+    if (i < count) goto b;
+sx = sx / count;
+    sy = sy / count;
+    *meanXOut = sx;
+    *meanYOut = sy;
 }

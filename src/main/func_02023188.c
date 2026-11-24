@@ -12,7 +12,7 @@ typedef struct {
 
 extern struct { u8 pad[5]; u8 n5; } data_0211be7c;
 extern struct { u32 p0; Obj2 *p4; } data_02127cfc;
-extern void func_02022494(Obj2 *);
+extern void EfxAux_FreePlaybackBuffers(Obj2 *);
 
 void func_02023188(Obj *o)
 {
@@ -23,7 +23,7 @@ b:
 c:
     data_0211be7c.n5--;
     if (data_0211be7c.n5 != 0) goto b;
-    func_02022494(data_02127cfc.p4);
+    EfxAux_FreePlaybackBuffers(data_02127cfc.p4);
     data_02127cfc.p4->f40_0 = 1;
     data_0211be7c.n5 = 0x10;
 }

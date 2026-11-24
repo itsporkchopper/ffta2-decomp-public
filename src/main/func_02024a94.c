@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_020242f0(u32, u32);
+extern void Efx_RequestMagicResource(u32, u32);
 
 void func_02024a94(u32 a, u32 b)
 {
@@ -18,5 +18,5 @@ void func_02024a94(u32 a, u32 b)
         b = 2;
         break;
     }
-    func_020242f0(a, b);
+    Efx_RequestMagicResource(a, b);
 }

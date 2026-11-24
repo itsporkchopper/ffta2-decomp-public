@@ -12,7 +12,7 @@ typedef struct {
 
 extern struct { u32 p0; u32 p4; Node *p8; u32 pc; } data_02127cfc;
 extern u8 data_02127d04[];
-extern void func_020223c0(u32);
+extern void EfxAux_AllocPlaybackBuffers(u32);
 extern Node *Mem_AllocByCategory(u32, u32);
 extern s32 Map_IsLoaded(void);
 extern void Map_ProjectTileSurfacePosition(s16 *, s16 *, s16 *, u32, u32);
@@ -25,7 +25,7 @@ s32 func_02022ca0(u32 a, u32 b, u32 c)
     Node *n;
     s16 x, y, z;
 
-    if (data_02127cfc.p8 == 0) func_020223c0(data_02127cfc.pc);
+    if (data_02127cfc.p8 == 0) EfxAux_AllocPlaybackBuffers(data_02127cfc.pc);
     n = Mem_AllocByCategory(0x1c, 2);
     n->f8 = a;
     n->fc = (c | (b << 8)) + 1;

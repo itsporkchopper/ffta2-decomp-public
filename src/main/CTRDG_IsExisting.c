@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u16 f0; u8 pad2[3]; u8 a : 1; u8 b : 1; u8 rest : 6; u16 f6; u32 f8; } Hdr;
 typedef struct { u32 f0; u32 f4; } S;
-extern struct { u8 pad[6]; u16 f6; } data_02121388;
+extern struct { u8 pad[6]; u16 f6; } gCtrdgAccessEnabled;
 extern void CTRDGi_LockByProcessor(u32, S *);
 extern void CTRDGi_ChangeLatestAccessCycle(S *);
 extern void CTRDGi_RestoreAccessCycle(S *);
@@ -15,7 +15,7 @@ BOOL CTRDG_IsExisting(void) {
     u32 c;
     if (h->f0 == 0xffff) return 0;
     if (h->b == 1) return 0;
-    CTRDGi_LockByProcessor(data_02121388.f6, &s2);
+    CTRDGi_LockByProcessor(gCtrdgAccessEnabled.f6, &s2);
     CTRDGi_ChangeLatestAccessCycle(&s1);
     rom = (u8 *)0x8000000;
     c = rom[0xb2];
@@ -31,6 +31,6 @@ fail:
         h->b = 1;
     }
     CTRDGi_RestoreAccessCycle(&s1);
-    CTRDGi_UnlockByProcessor(data_02121388.f6, &s2);
+    CTRDGi_UnlockByProcessor(gCtrdgAccessEnabled.f6, &s2);
     return r;
 }

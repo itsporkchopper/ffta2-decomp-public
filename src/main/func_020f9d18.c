@@ -13,9 +13,9 @@ extern u32 func_ov000_01fff668(void *, s32);
 extern void func_ov000_01ffeb28(void *, void *, void *);
 extern s32 func_ov000_01ffed38(void *, s32);
 extern void G3X_SetClearColor(u32, s32, s32, s32, s32);
-extern void func_020f999c(V12, V12, V12);
-extern void func_020f9ad8(s32);
-extern void func_020f9ae8(u32, u32, u32, u32);
+extern void DualScreen3D_SetTransform(V12, V12, V12);
+extern void DualScreen3D_SetSortDepthOffset(s32);
+extern void DualScreen3D_SetColorAndAlpha(u32, u32, u32, u32);
 extern void func_020f9b34(s32, s32);
 extern void func_0202fc14(s32, void *);
 
@@ -62,9 +62,9 @@ void func_020f9d18(u8 *s)
         v1.x = *(s32 *)(s + 0x1f8); v1.y = *(s32 *)(s + 0x1fc); v1.z = *(s32 *)(s + 0x200);
         v2.x = *(s32 *)(s + 0xf0); v2.y = *(s32 *)(s + 0xf4); v2.z = *(s32 *)(s + 0xf8);
         v3.x = *(s32 *)(s + 0x100); v3.y = *(s32 *)(s + 0x104); v3.z = *(s32 *)(s + 0x108);
-        func_020f999c(v1, v2, v3);
-        func_020f9ad8(*(s32 *)(s + 0x208));
-        func_020f9ae8(s[0x1d4], s[0x1d5], s[0x1d6], s[0x1d7]);
+        DualScreen3D_SetTransform(v1, v2, v3);
+        DualScreen3D_SetSortDepthOffset(*(s32 *)(s + 0x208));
+        DualScreen3D_SetColorAndAlpha(s[0x1d4], s[0x1d5], s[0x1d6], s[0x1d7]);
         func_020f9b34(*(s32 *)(s + 0x20c) & 0xff, *(s32 *)(s + 0x210) & 0xff);
     }
     func_0202fc14(2, s);

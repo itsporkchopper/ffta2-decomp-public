@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 *f0; u8 pad4[4]; volatile s32 f8; volatile s32 fc; u32 f10; u32 f14; s32 f18; u8 pad1c[0x44 - 0x1c]; u32 o44[0x30]; u32 f104; u32 f108; u32 f10c; u32 f110; u32 f114; s32 f118; s32 f11c; } G;
-extern G data_02120b20;
-extern u32 data_02120ac0[];
+extern G gCardCommonAndThreadStack;
+extern u32 gCardIpcArgumentBuffer[];
 extern u8 data_02121140[];
 extern void MIi_CpuClearFast(u32, u32 *, u32);
 extern void DC_FlushRange(u32 *, u32);
@@ -16,14 +16,14 @@ static inline BOOL isNormal(void) {
     return *(vu16 *)0x027ffc40 == 2;
 }
 void CARDi_InitCommon(void) {
-    G *g = (G *)(u32)&data_02120b20;
+    G *g = (G *)(u32)&gCardCommonAndThreadStack;
     u32 p;
     g->f8 = -3;
     g->fc = 0;
     g->f18 = 0;
-    g->f0 = data_02120ac0;
-    MIi_CpuClearFast(0, data_02120ac0, 0x60);
-    DC_FlushRange(data_02120ac0, 0x60);
+    g->f0 = gCardIpcArgumentBuffer;
+    MIi_CpuClearFast(0, gCardIpcArgumentBuffer, 0x60);
+    DC_FlushRange(gCardIpcArgumentBuffer, 0x60);
     g->f118 = -1;
     g->f11c = -1;
     if (!isNormal()) {

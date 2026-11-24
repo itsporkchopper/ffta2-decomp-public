@@ -36,7 +36,7 @@ extern void func_0208328c(s32 x);
 extern s32 func_0205f404(void *p);
 extern s32 func_020248a0(void);
 extern s32 func_02024888(void);
-extern s32 func_020496fc(s32 x);
+extern s32 Efx_IsHandleReadyOrAbsent(s32 x);
 extern s32 Unit_GetProperty(void *p, s32 k);
 extern void func_020248b8(s32 a, void *b, s32 c);
 extern void EfxPool_StartSequenceThunk(s32 a, s32 b);
@@ -416,7 +416,7 @@ top:
             U8(0x87) = U8(0x87) + 1;
         } else if (U8(0x87) == 1) {
             if (U8(0x90) != 0) break;
-            if (func_020496fc(S32(0x8c)) == 0) break;
+            if (Efx_IsHandleReadyOrAbsent(S32(0x8c)) == 0) break;
             U8(0x90) = 1;
             L.l10 = Unit_GetProperty(UnitActor_GetUnit(b), 2);
             U8(0x87) = U8(0x87) + 1;

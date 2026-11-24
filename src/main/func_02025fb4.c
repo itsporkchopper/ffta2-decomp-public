@@ -6,7 +6,7 @@ extern struct {
     u8 b18;
     u8 b19;
 } data_02128014;
-extern s32 func_02027de8(u32);
+extern s32 Efx_GetHandleStatus(u32);
 extern s32 Efx_IsHandleSequenceActive(u32);
 extern void func_02026024(void);
 
@@ -18,7 +18,7 @@ u32 func_02025fb4(void)
     if (data_02128014.b18 == 1) {
         return 1;
     }
-    if (func_02027de8(data_02128014.w14) == 5) {
+    if (Efx_GetHandleStatus(data_02128014.w14) == 5) {
         func_02026024();
         return 1;
     }

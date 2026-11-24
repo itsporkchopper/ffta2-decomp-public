@@ -17,7 +17,7 @@ typedef struct {
 extern u32 data_02128014;
 extern u32 data_02128018;
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_0202443c(Req *);
+extern void EfxPool_CreateInstance(Req *);
 
 void func_02024cf0(u8 a, u8 b, u32 c, u32 d)
 {
@@ -31,5 +31,5 @@ void func_02024cf0(u8 a, u8 b, u32 c, u32 d)
     q.w14 = d;
     q.w8 = 1;
     q.w4 = (u32)&data_02128018;
-    func_0202443c(&q);
+    EfxPool_CreateInstance(&q);
 }
