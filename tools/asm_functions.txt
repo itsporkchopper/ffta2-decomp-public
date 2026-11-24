@@ -42,9 +42,9 @@ func_01ff8218
 func_01ff82e4
 Entry
 INITi_CpuClear32
-func_02000970
-func_02000a1c
-func_02000ab0
+MIi_UncompressBackward
+Crt_LoadAutoloadSections
+Crt_InitArm9Memory
 MTX_Identity22_
 MTX_Scale22_
 MTX_Identity33_
@@ -82,9 +82,9 @@ _d2f
 _dfix
 _ll_ufrom_d
 _dflt
-func_02018038
+_dfltu
 _dmul
-func_020183d8
+_dsqrt
 _dsub
 _fadd
 _dgr
@@ -105,9 +105,9 @@ _fflt
 _ffltu
 _ddiv
 _fmul
-func_020197cc
+_fsqrt
 _fsub
-func_02019b34
+_ll_mod
 _ll_udiv
 _s32_div_f
 _u32_div_f
