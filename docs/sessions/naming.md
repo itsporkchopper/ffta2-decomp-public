@@ -1,40 +1,33 @@
 # Naming campaign
 
-Goal active: meaningful names for functions/globals/parameters/locals/fields.
-No push. Branch agent/naming;main stillb7c8ec67,24changes uncommitted.
-23 ROM gates PASS;latest87860 exit0,all7626functions match.
-ROM SHA-1:7ec7646c527be6af87e3c7ab0ed454f952842001.
-Through24applied:2497 campaign names,4345 scoped bindings;2804named.
-Anonymous:5251functions,1364data,523BSS,3labels. Registry2775.
-Ledger2584:2497unique accepts,87historical drops,83unresolved IDs.
+Goal active: meaningful function/global/parameter/local/field names. No push.
+Landed through24: main/naming base6b51c4c2, ROM SHA-1
+7ec7646c527be6af87e3c7ab0ed454f952842001; all7626 functions match.
+Prior2497 campaign names/4345 bindings,2804 named symbols/registry2775.
 
-24source:exact Auction27/145patch79502b3b +Inventory15/61b99b28a8
-then23Sound05 reviewed aliasesabf3bc8f;206bindings/42owners/877edits.
-All42MATCH (86032/9628 exit0),all65pre-edit briefs,allapprovedhashes PASS.
-Global23apply96914 exit0:29rewritten files/23moves;asm_ref guardcleared.
-Exact2561rawledger prefix+23 appended;all accepted-old/new IDs unique.
-Seven new durable files:four exact scope map/evidence copies,Sounderratum
-MD/JSON,andfull compositeevidence-2026-11-24-effect-auction-inventory.md.
-All3original+independent reports/all3leads tables/primary geometryreceipt
-preserved;no type/ABI/source correction. Current source is stable.
+Checkpoint25 applied: exact EFX22/96 patchd7b7f731 then Unit25/154
+patch7085178a;250 new bindings,47 owners,1140 edits. Both independent
+reviews approve originals unchanged. Owner loops30746/1404 exited0,
+22+25 MATCH. Then landing25_verified.tsv applied via rename.py:50 valid,
+0refused,127 files rewritten/50 moved;check29660/apply4723 exit0.
+All47 scoped proposed files compose exactly with simultaneous50 aliases;
+landing25_postalias_scope_checks.json proves bytes/paths. asm_ref cleared.
 
-SDK1 owns final aggregate24audit,using audited private composer;final
-source7711paths/counts/module-kind-address-size-order proof PASS.
-Docsready;selftests3929 exit0,both Python3.9 runs and finalaudit PASS.
-Review8 originalpartialcomposer/WIP preserved,not a final24verdict.
-Inventory approval uses decision=approve/empty singularfix/drop,notstatus;
-rootguard corrected before writes;all61newdecl/24oldidentities verified.
+Current2547 campaign names/4595 scoped bindings;2854 named symbols,
+registry2825;anonymous5201functions/1364data/523BSS/3labels.
+Ledger2634 rows:2547 unique accepts,87 old drops/83 unresolved IDs.
+Zero new canonical drop resolutions;old four remain exact.
+EFX researchdropf6a8 and Unit researchevidenceefde8 separately closed.
+Mandatory EFX history and Unit two-reason errata copied exactly;original
+reports/lead tables and all4 peer reviews preserved in checkpoint25 evidence.
+Ten new durable files;prior research preserved. Review8 final aggregate
+active:full-tree/history/durable proof;selftest/commit/ROM gate pending.
+No checkpoint25 success claim until final independent verdict and full gate.
 
-Next:EFX06 authorSDK1 FROZEN25functions/0globals,2held+5totalleads.
-Review8 independent review active;264artifacts/all7644raw+68inputs/77
-models and current42patch+23alias composition PASS;semantic replay pending.
-Next:UnitExtra01 authorGameb1 exact25candidate partition frozen;8335raw
-files/593decision inputs preserved. Root25briefs PASS67830.
-Search only(no allocation),reroll bounded42,and tile round-trip proved;
-efde8 older research lead preserved with separate closure,notcanonicaldrop.
-Source explicitly NAMING;investigators make no production edits.
-All allocator/helper/default-policy errata remain authoritative.
-Bounded-data plan/addendum read-only;unknown tails remain unclassified.
-Four resolved-drop IDs preserve exact old drop+one acceptance:
-02027e44,02027de8,020496cc,020290b4. Never overwrite history.
-Artifacts:build/research/names/naming-pass1. Other sessions stay paused.
+Next UnitExtra02 SDK1:20 candidate helpers,0globals;37 rootbriefs PASS.
+Rawcapture6b+EFX22 preserved, later Unit154/global50 additive stage notified.
+Candidate20 owners disjoint;UI/resource cluster and unknown predicates held.
+Other investigators idle; all work read-only, root applies reviewed changes.
+Bounded-data plan remains unimplemented;unknown tails opaque.
+Canonical resolved-drop IDs02027e44/02027de8/020496cc/020290b4.
+Artifacts:build/research/names/naming-pass1. Other sessions remain paused.

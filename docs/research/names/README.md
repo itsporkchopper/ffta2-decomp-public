@@ -50,3 +50,5 @@ output; independent semantic review establishes whether the names are right.
 ## Evidence corrections
 
 [Allocator contract erratum](allocator-contract-erratum-2026-11-24.md) corrects three Script12 alignment subclaims while preserving the historical reports, accepted names and ledger.
+
+[EFX tracker history correction](efx_extra_06_independent_history_erratum.md) records the earlier research drop and paired cleanup proof. [Unit reason corrections](unit_extra_01_independent_erratum.md) narrow the compact initialization and no-actor placement contracts. [Checkpoint 25 evidence](evidence-2026-11-24-efx-node-unit.md) preserves the original reports, independent reviews and remaining leads.

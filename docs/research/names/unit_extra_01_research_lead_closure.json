@@ -1,0 +1,35 @@
+{
+  "source": "unit_extra_01_independent_proofs.json",
+  "source_sha256": "06a55112afc63d85c95625065587b77b29e9401ad0053bc579fa366a72048d2e",
+  "research_lead_closure_only": true,
+  "canonical_drop_resolutions": 0,
+  "efde8": {
+    "distinct_callers": 8,
+    "BL_sites": 9,
+    "old_noncanonical_lead_rows": [
+      {
+        "path": "build/research/names/naming-pass1/game_extra_05_unresolved.tsv",
+        "file_sha256": "beecf3ea18cfe1f4690e814197ae1e6841055371e849cf7eb040d34ea7d3a0d3",
+        "line": 8,
+        "exact_row": "func_020efde8\tProduces three twelve-byte item ability learning rows using ItemData_GetRecord.\tShared producer is support evidence only; confirm all field meanings with consumers before unit/ability helper naming.",
+        "row_sha256": "2bb9fefdcd72f29da564c6ffbb25a816a0cc7aa0e8118f93be51c07ad46cda93"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-23-tables-overlays.md",
+        "file_sha256": "8e0e4d448609d5a9dab350010f4a9512ef83a5f8f8c9624dd7d9541a78630d0e",
+        "line": 14,
+        "exact_row": "- System table16: 40-byte entries, max index411. `func_020b99cc` reads it from each of five unit equipment slots at unit+0x44, adding bonuses to unit properties. `func_020efde8` reads three ability IDs at item+0x1e/+0x20/+0x22 and corresponding bytes+0x1b..0x1d. `func_0210ad1c` builds item help text using this record. This supports ItemData.",
+        "row_sha256": "c2f7cebc15babc723f6ef2e313167e721ab98f32049bc454a38db41351c39336"
+      },
+      {
+        "path": "docs/research/names/evidence-2026-11-24-efx-menu-auction.md",
+        "file_sha256": "2bc355e11717ca1b3147b2fa43fcc5a55884b0662323475eb8bf709d7abe036d",
+        "line": 546,
+        "exact_row": "func_020efde8\tProduces three twelve-byte item ability learning rows using ItemData_GetRecord.\tShared producer is support evidence only; confirm all field meanings with consumers before unit/ability helper naming.",
+        "row_sha256": "2bb9fefdcd72f29da564c6ffbb25a816a0cc7aa0e8118f93be51c07ad46cda93"
+      }
+    ],
+    "formal_drop_exception": false,
+    "progress_contract": "nv=(u8)(current+add) first; if nv>=limit use (u8)(limit|0x80);already-complete returns0;flag0 alone writes through optional pointer and row;no monotonic/wide-add guarantee"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "status": "CORRECTED_EVIDENCE_ONLY_NAMES_AND_TSV_REASONS_UNCHANGED",
+  "original_packet": {
+    "final.json": "02dd4d21a4eb74cd314744ec0aa49910b2020311088a63be8b4d8988975603b6",
+    "out.tsv": "83655cfb3ed17472ff8183bf4ea2d752038148a44a55c6a67ecc02bf71331a51",
+    "evidence.md": "dee84d939880750dd4d250c55d8c13082db92a7cd0e0201069caecd585205a9e",
+    "validation.json": "cfea52f29e9ed1cf0d11a7683aa84f08fb08395745f4efc8c6dba25d1f5d8dbe",
+    "fullinventory.tsv": "b5066417b54b8546b7d316599d8925f9efa7c6e98a3368629973ae869a2defee"
+  },
+  "incorrect_claims": [
+    "efx_extra_06_initial_exclusions.json:selected_old_history_including_research_drops_overlap=[]",
+    "efx_extra_06_evidence.md:claim of no selected research-drop overlap; final sentence claiming no earlier dropped role silently resolved requires this explicit closure record"
+  ],
+  "canonical_prior_drop_resolutions": 0,
+  "canonical_history_selected_old_or_new_overlap": [],
+  "research_lead": {
+    "path": "build/research/names/naming-pass1/sound_extra_03_unresolved.tsv",
+    "row_1based": 11,
+    "file_sha256": "e5af4f0091d299119312c93c06d2b70feae14e76081ce2d54cf58b8b374410ca",
+    "row_without_newline_sha256": "427d4c29a60bf88493fa00aa6776e5a6e68000d36283295e668f67e1e8495ec2",
+    "exact_row": "func\tfunc_0202f6a8\t\tdrop\t32entry node key/context reference tracker increment is understood, but exact compound-key and deferred-flag/compaction contract needs full paired2f728/2f804 audit before public retain/release names.",
+    "classification": "Historical unresolved research lead, not canonical ledger decision or accepted queue mapping."
+  },
+  "closure_requirement": "The old lead specifically required the complete paired 0202f728/0202f804 contract, including compound-key matching and deferred-flag/compaction behavior, before public retain/release names.",
+  "fresh_primary_contract": {
+    "layout": "32 eight-byte records at current instance+0x88+0x0c; full key+0, signed context+4, pending bit0 of byte+5, signed16 count+6.",
+    "add": "Full key and signed-context match increments count before the sentinel test; otherwise first key -1 initializes key/context/count1/pending0. An incoming -1 matching the sentinel context therefore follows the count increment branch. Full table silently returns. New successful node initialization adds a reference; finding an existing node does not.",
+    "remove": "Stop at first -1. Full key/signed-context match decrements signed16 count. Only zero count with pending bit compacts records and returns0. Other paths return1. No object is freed in this function.",
+    "request": "Stop at first -1. Compare (u8)stored key against full incoming serial, plus signed context. First match with count0 compacts and returns0; nonzero count marks pending and returns1; absent returns1. No object is freed in this function.",
+    "compaction": "Both paths copy key/context/count only, omit pending-byte copying, and write -1 to final key. This is original behavior, not repaired.",
+    "node_consumer": "EfxNode_Release unlinks node, releases elements and frees buffer, invokes Remove with full compound key and signed node context; only return0 invokes EfxTransform_ReleaseByKeyAndContext, then node is freed.",
+    "sequence_consumer": "EfxSequence_Update invokes Request on completion. Only return0 visits qualifying command descriptor entries and releases transforms by serial or serial|(subid<<8); command cleanup follows. First-record request and potentially multiple cleanup keys remain distinct.",
+    "actual_cleanup": "EfxTransform_ReleaseByKeyAndContext compares stored u16 key to full incoming key and signed context, unlinks and frees matching current-transform-list records.",
+    "limits": "Tracker reference/record operations plus conditional downstream transform cleanup are proved. No universal strong-reference, object lifetime, ownership subtype or lossless compaction guarantee. Signed count overflow/underflow, table-full silence, missing-record returns, low-byte/full-key asymmetry, initializer failure and flag omission remain unchanged."
+  },
+  "primary_chain": [
+    {
+      "path": "src/main/func_0202f6a8.c",
+      "source_sha256": "54114bfe8c05e083f9f8f36bb683eee9a109f6b1006c78b10773cb5fc300bca9",
+      "module": "main",
+      "start": 33748648,
+      "end": 33748776,
+      "original_rom_sha256": "ed7a2cbbb9b52a5f9a5bd93ad2ec550bd15e1498d84270cc4c177f47f937f021",
+      "frozen_rom_path": "efx_extra_06_model_rom/main/func_0202f6a8.bin",
+      "original_ARM_disassembly": {
+        "name": "func_0202f6a8",
+        "start": 33748648,
+        "end": 33748776,
+        "sha256": "ac39ab9ddee3e2cc8759e08bc72f618f23992af8b01a34d16a16a6bfe8dc45e5",
+        "rom_interval_sha256": "ed7a2cbbb9b52a5f9a5bd93ad2ec550bd15e1498d84270cc4c177f47f937f021"
+      }
+    },
+    {
+      "path": "src/main/func_0202f728.c",
+      "source_sha256": "87f4c3a7bdf96191a30615fd516f1f6e1504958988e61799f9bf9fc961dd6596",
+      "module": "main",
+      "start": 33748776,
+      "end": 33748996,
+      "original_rom_sha256": "7c9bf330974160511077f862febe7029b0d2dbef0179fcbe09a07342e4c232d8",
+      "frozen_rom_path": "efx_extra_06_model_rom/main/func_0202f728.bin",
+      "original_ARM_disassembly": {
+        "name": "func_0202f728",
+        "start": 33748776,
+        "end": 33748996,
+        "sha256": "44ba303c909e33b4c703bc2f74d5fe54f7138ca50d7996abd161607a152fe3be",
+        "rom_interval_sha256": "7c9bf330974160511077f862febe7029b0d2dbef0179fcbe09a07342e4c232d8"
+      }
+    },
+    {
+      "path": "src/main/func_0202f804.c",
+      "source_sha256": "5cbabf166974c967f2b36803f39b885d203e6da2738330fdd7183586020a2c4e",
+      "module": "main",
+      "start": 33748996,
+      "end": 33749208,
+      "original_rom_sha256": "59f5f28d34e057c8ccfa83056bc0713a5eedda350f604ab754f10eaf68113b4e",
+      "frozen_rom_path": "efx_extra_06_model_rom/main/func_0202f804.bin",
+      "original_ARM_disassembly": {
+        "name": "func_0202f804",
+        "start": 33748996,
+        "end": 33749208,
+        "sha256": "ed1ac53958f934d76383f5c0a2e5452dbdc44e0a39a3c152056ffd2789555373",
+        "rom_interval_sha256": "59f5f28d34e057c8ccfa83056bc0713a5eedda350f604ab754f10eaf68113b4e"
+      }
+    },
+    {
+      "path": "src/main/func_0202fac0.c",
+      "source_sha256": "37bc76d7a180c6976ad489198f9cb70de5cbddfda20367733e369bba0e068cff",
+      "module": "main",
+      "start": 33749696,
+      "end": 33750036,
+      "original_rom_sha256": "cbd8026cb37253d7fa22c082fa2c38a4c2f34508563070521f13afe34402e377",
+      "frozen_rom_path": "efx_extra_06_model_rom/main/func_0202fac0.bin",
+      "original_ARM_disassembly": {
+        "name": "func_0202fac0",
+        "start": 33749696,
+        "end": 33750036,
+        "sha256": "6330480e53018dd84b2f33603754c253a27c7b5b1d9b4fa0594a45de039e27e0",
+        "rom_interval_sha256": "cbd8026cb37253d7fa22c082fa2c38a4c2f34508563070521f13afe34402e377"
+      }
+    },
+    {
+      "path": "src/main/EfxNode_Release.c",
+      "source_sha256": "6d177d3c585f9c6ae04cde7c25eb684cc819bca14758f08514f48f96f3630b81",
+      "module": "main",
+      "start": 33749420,
+      "end": 33749560,
+      "original_rom_sha256": "65cb88dff2bf8093bc20e4fea08d1c6df9ab5dbb1104dc720c4aaada5fe88764",
+      "frozen_rom_path": "efx_extra_06_model_rom/main/EfxNode_Release.bin",
+      "original_ARM_disassembly": null
+    },
+    {
+      "path": "src/main/EfxSequence_Update.c",
+      "source_sha256": "58b43182372ac92112399269764aa31b33a5c3781eaa71510f45a7cdc1357937",
+      "module": "main",
+      "start": 33790008,
+      "end": 33791204,
+      "original_rom_sha256": "9eba955dabf9976570cfffd21ec66d2ab30b5a74648f7abc6d57152e0b2563c6",
+      "frozen_rom_path": "efx_extra_06_model_rom/main/EfxSequence_Update.bin",
+      "original_ARM_disassembly": null
+    },
+    {
+      "path": "src/main/EfxTransform_ReleaseByKeyAndContext.c",
+      "source_sha256": "f05f2256d2733bcb121ff4765928e6f04ab692634d7102c0c57f221f4402fc08",
+      "module": "main",
+      "start": 33722620,
+      "end": 33722740,
+      "original_rom_sha256": "425cbdb39a8fc070e711f4aaa6d8a02ef6156c6f9d9f63e33e09271378beb162",
+      "frozen_rom_path": "efx_extra_06_model_rom/main/EfxTransform_ReleaseByKeyAndContext.bin",
+      "original_ARM_disassembly": null
+    },
+    {
+      "path": "src/main/EfxNode_InitContext.c",
+      "source_sha256": "cda8fe51842384cefce7ae76493136a7112d4908832cd28ce82526bb2d393e72",
+      "module": "main",
+      "start": 33748564,
+      "end": 33748636,
+      "original_rom_sha256": "fa25bb437d1fc14190c3d8b396c77e64e5104eadf76fd6d813c9cf0efeeaa160",
+      "frozen_rom_path": "efx_extra_06_model_rom/main/EfxNode_InitContext.bin",
+      "original_ARM_disassembly": null
+    }
+  ],
+  "approved_names": [
+    "EfxNode_AddTransformKeyReference",
+    "EfxNode_RemoveTransformKeyReference",
+    "EfxNode_RequestTransformKeyRelease"
+  ],
+  "name_or_reason_changes": [],
+  "application_tsv": {
+    "path": "efx_extra_06_out.tsv",
+    "sha256": "83655cfb3ed17472ff8183bf4ea2d752038148a44a55c6a67ecc02bf71331a51"
+  },
+  "preservation": "All frozen author artifacts, exact older lead table and all five EFX06 unresolved leads remain byte-identical. Keep this erratum with author evidence; no canonical historical acceptance is appended by the reviewer."
+}

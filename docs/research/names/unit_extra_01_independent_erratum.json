@@ -1,0 +1,260 @@
+{
+  "original_TSV": {
+    "path": "unit_extra_01_out.tsv",
+    "sha256": "81e114ecd2c5ee5c8148f98430951cb94e85a8e0b530c3ff84b03b6f3b80c363"
+  },
+  "reviewed_TSV": {
+    "path": "unit_extra_01_reviewed.tsv",
+    "sha256": "b7a4cb012d799cc122fc302d7af2cb259668793c0e0710030ffc16b5d61c2825"
+  },
+  "original_evidence": {
+    "path": "unit_extra_01_evidence.md",
+    "sha256": "2926a46817f84b4bb61d6bfa61465f733f99be9442a4902ef7be3253c8f9e43e"
+  },
+  "changes": [
+    {
+      "row": 2,
+      "kind": "func",
+      "old": "func_020b9360",
+      "name": "Unit_InitRecord",
+      "action": "keep",
+      "original_reason": "Initializes caller-owned long or compact unit storage from configuration; preservation flag skips clearing, and template/type/name/equipment/derived fields are initialized.",
+      "reviewed_reason": "Initializes caller-owned long0x11c or compact0x14 unit storage from configuration; the preservation flag skips clearing. Compact records return before equipment setup; only the long-record path continues equipment and later derived-field initialization. Original partial configuration view and ABI remain unchanged."
+    },
+    {
+      "row": 19,
+      "kind": "func",
+      "old": "func_020ba9f8",
+      "name": "Unit_PlaceInBattle",
+      "action": "keep",
+      "original_reason": "Initializes or reuses the unit battle slot, writes tile x/y and direction, sets the existing flag and inserts the unit into the18-pointer battle table.",
+      "reviewed_reason": "Initializes or reuses the unit battle slot, writes tile x/y/direction to slot+8/+9/+0xa, sets the existing flag and calls first-free insertion into the18-pointer table. Getters round-trip these slot bytes when no actor is found; later caller-owned actor synchronization remains separate."
+    }
+  ],
+  "first_four_columns_actions_order_exact": true,
+  "original_package_preserved": true,
+  "source_behavior_changed": false,
+  "primary_sources": [
+    {
+      "path": "src/main/func_020b9360.c",
+      "sha256": "480264ef3dae3af5c573de2b7772efcde1f63514c7a2df7da7416b2b3f949fe5"
+    },
+    {
+      "path": "src/main/func_020b92c4.c",
+      "sha256": "7255aea2d5f4998c54293633fa1b7dd6d3ccb9ed113766dc27356b7a398b47b8"
+    },
+    {
+      "path": "src/main/func_020ba9f8.c",
+      "sha256": "2c572461ab5d8664ca5053cbb0094df1f9968c951a39cf9f84ba539d07ab64fb"
+    },
+    {
+      "path": "src/main/func_020b8c0c.c",
+      "sha256": "6d29680ec80984b4aef59cf0eef58738df4cd4ccad6e433134fbc795b34451df"
+    },
+    {
+      "path": "src/main/Unit_GetTilePosition.c",
+      "sha256": "cc73983ad60e3edc7dd66bb7170286b4c4300491821ff9a8a6673175bfc8e6ee"
+    },
+    {
+      "path": "src/main/Unit_GetDirection.c",
+      "sha256": "d05e297cb3d0d8e46725fe513e500d05fccd57cb9dbb72eb98a4cacebf8f7bd7"
+    },
+    {
+      "path": "src/main/Unit_GetBattleSlotProperty.c",
+      "sha256": "22d432ce0e4543df7d7e579efa5b76d9ddd5f7c6e4e636fe291c2ea75edc43ca"
+    },
+    {
+      "path": "src/main/BattleSlot_GetProperty.c",
+      "sha256": "f8d7e1a82a98210f0a5f6bdc8f08f1e27de07c93f587782d83ef6332e3c1feed"
+    }
+  ],
+  "primary_ROM_envelopes": [
+    {
+      "name": "func_020b9360",
+      "path": "src/main/func_020b9360.c",
+      "original_source_sha256": "480264ef3dae3af5c573de2b7772efcde1f63514c7a2df7da7416b2b3f949fe5",
+      "current_source_sha256": "480264ef3dae3af5c573de2b7772efcde1f63514c7a2df7da7416b2b3f949fe5",
+      "original_ROM_sha256": "696444df47a6db534a430721ff73ebe04d725e8f9acc4804e751d90e9ec4faa5",
+      "module": "main",
+      "start": "0x20b9360",
+      "end": "0x20b95c0",
+      "registered_complete": true
+    },
+    {
+      "name": "func_020ba9f8",
+      "path": "src/main/func_020ba9f8.c",
+      "original_source_sha256": "2c572461ab5d8664ca5053cbb0094df1f9968c951a39cf9f84ba539d07ab64fb",
+      "current_source_sha256": "2c572461ab5d8664ca5053cbb0094df1f9968c951a39cf9f84ba539d07ab64fb",
+      "original_ROM_sha256": "e9ee7d41469e12f4ac22aeb2aa058da36d08b71794b54126589baf141b275326",
+      "module": "main",
+      "start": "0x20ba9f8",
+      "end": "0x20baa44",
+      "registered_complete": true
+    }
+  ],
+  "independent_getter_ROM_envelopes": [
+    {
+      "name": "Unit_GetTilePosition",
+      "path": "src/main/Unit_GetTilePosition.c",
+      "source_sha256": "cc73983ad60e3edc7dd66bb7170286b4c4300491821ff9a8a6673175bfc8e6ee",
+      "original_ROM_start": "0x206e018",
+      "original_ROM_bytes": 96,
+      "original_ROM_sha256": "24499143a16bcdf4173263a73510f0a70fd4a094cb9658a99e33651fd02a2bbe"
+    },
+    {
+      "name": "Unit_GetDirection",
+      "path": "src/main/Unit_GetDirection.c",
+      "source_sha256": "d05e297cb3d0d8e46725fe513e500d05fccd57cb9dbb72eb98a4cacebf8f7bd7",
+      "original_ROM_start": "0x206deac",
+      "original_ROM_bytes": 64,
+      "original_ROM_sha256": "06c78d56651e1a5bd642dbdf5bcee5d922f87ef9e599df5354bccd76519b2c93"
+    },
+    {
+      "name": "Unit_GetBattleSlotProperty",
+      "path": "src/main/Unit_GetBattleSlotProperty.c",
+      "source_sha256": "22d432ce0e4543df7d7e579efa5b76d9ddd5f7c6e4e636fe291c2ea75edc43ca",
+      "original_ROM_start": "0x20b5424",
+      "original_ROM_bytes": 48,
+      "original_ROM_sha256": "e25d390c189ac0f1af93c187b22d97ef52d86996482e06a638bcdea5f4151cf2"
+    }
+  ],
+  "caller_contexts": [
+    {
+      "source_owner": "func_02066f08",
+      "path": "src/main/func_02066f08.c",
+      "target": "func_020ba9f8",
+      "line": 8,
+      "expression": "func_020ba9f8(p, 0xff, 0xff, 0)",
+      "argument_types": [
+        {
+          "desugaredQualType": "unsigned int",
+          "qualType": "u32",
+          "typeAliasDeclId": "0xc27005e00"
+        },
+        {
+          "qualType": "int"
+        },
+        {
+          "qualType": "int"
+        },
+        {
+          "qualType": "int"
+        }
+      ],
+      "context": "u32 func_02066f08(u32 a, u32 b, u32 c, u32 d, u32 e)\n{\n    u32 p = func_02066eb0(b);\n    func_020ba9f8(p, 0xff, 0xff, 0);\n    return UnitActor_GetOrCreate(a, p, c, d, e);\n}"
+    },
+    {
+      "source_owner": "func_02069cbc",
+      "path": "src/main/func_02069cbc.c",
+      "target": "func_020ba9f8",
+      "line": 42,
+      "expression": "func_020ba9f8(a, (u8)b, (u8)c, (u8)d)",
+      "argument_types": [
+        {
+          "desugaredQualType": "int",
+          "qualType": "s32",
+          "typeAliasDeclId": "0x753192000"
+        },
+        {
+          "desugaredQualType": "int",
+          "qualType": "s32",
+          "typeAliasDeclId": "0x753192000"
+        },
+        {
+          "desugaredQualType": "int",
+          "qualType": "s32",
+          "typeAliasDeclId": "0x753192000"
+        },
+        {
+          "desugaredQualType": "int",
+          "qualType": "s32",
+          "typeAliasDeclId": "0x753192000"
+        }
+      ],
+      "context": "            goto w1;\n        }\n    } else {\n        func_020ba9f8(a, (u8)b, (u8)c, (u8)d);\n        p = UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, a);\n        UnitActor_SetAlpha(p, 1);\n        t = 1;"
+    },
+    {
+      "source_owner": "func_0206b928",
+      "path": "src/main/func_0206b928.c",
+      "target": "func_020ba9f8",
+      "line": 68,
+      "expression": "func_020ba9f8(g[i], pr[1], pr[0], 0)",
+      "argument_types": [
+        {
+          "desugaredQualType": "int",
+          "qualType": "s32",
+          "typeAliasDeclId": "0xb2f19a000"
+        },
+        {
+          "desugaredQualType": "unsigned int",
+          "qualType": "u32",
+          "typeAliasDeclId": "0xb2f0c1e00"
+        },
+        {
+          "desugaredQualType": "unsigned int",
+          "qualType": "u32",
+          "typeAliasDeclId": "0xb2f0c1e00"
+        },
+        {
+          "qualType": "int"
+        }
+      ],
+      "context": "    goto c4;\nb4: if (g[i] != 0 && (fl[i] != 0 || g[i] != Battle_GetContext()->f940[i])) {\n        func_020441e0(i, &pr[1], &pr[0]);\n        func_020ba9f8(g[i], pr[1], pr[0], 0);\n        x4 = UnitActor_GetOrCreateDefault(Battle_GetContext()->f9db8, g[i]);\n        UnitActor_SetVisible(x4, 1);\n        UnitActor_SetAlpha(x4, 0);"
+    },
+    {
+      "source_owner": "func_02093ea4",
+      "path": "src/main/func_02093ea4.c",
+      "target": "func_020ba9f8",
+      "line": 96,
+      "expression": "func_020ba9f8(h, a->f1c, a->f1d, s4)",
+      "argument_types": [
+        {
+          "desugaredQualType": "unsigned int",
+          "qualType": "u32",
+          "typeAliasDeclId": "0x76d0e1e00"
+        },
+        {
+          "qualType": "int"
+        },
+        {
+          "qualType": "int"
+        },
+        {
+          "desugaredQualType": "unsigned int",
+          "qualType": "u32",
+          "typeAliasDeclId": "0x76d0e1e00"
+        }
+      ],
+      "context": "    }\nend:\n    *(u8 *)(h + 8) = a->f20;\n    func_020ba9f8(h, a->f1c, a->f1d, s4);\n    return h;\n}"
+    },
+    {
+      "source_owner": "func_02097a24",
+      "path": "src/main/func_02097a24.c",
+      "target": "func_020ba9f8",
+      "line": 84,
+      "expression": "func_020ba9f8(q, pr[1], pr[0], key)",
+      "argument_types": [
+        {
+          "qualType": "void *"
+        },
+        {
+          "desugaredQualType": "unsigned int",
+          "qualType": "u32",
+          "typeAliasDeclId": "0x9e34dde00"
+        },
+        {
+          "desugaredQualType": "unsigned int",
+          "qualType": "u32",
+          "typeAliasDeclId": "0x9e34dde00"
+        },
+        {
+          "desugaredQualType": "unsigned int",
+          "qualType": "u32",
+          "typeAliasDeclId": "0x9e34dde00"
+        }
+      ],
+      "context": "        if (a < (b >> 2)) {\n            BitArray_Set(Unit_GetProperty(q, 0x27), 3, 1);\n        }\n        func_020ba9f8(q, pr[1], pr[0], key);\n        UnitActor_GetOrCreateDefault(Battle_GetContext() + 0x1b8 + 0x9c00, q);\n        res = 1;\n    }"
+    }
+  ],
+  "erratum_scope": "Clarifies conditional paths in the two accepted reasons and supersedes any unconditional reading of the original reasons. The original evidence already records compact return and no-actor fallback; its bytes remain historical and immutable."
+}
