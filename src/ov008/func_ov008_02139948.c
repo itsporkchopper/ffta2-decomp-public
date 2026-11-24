@@ -17,7 +17,7 @@ extern void Msg_LoadGroup();
 extern s32 MsgGroup_GetLoadState();
 extern s32 UiResource_AreLoadsComplete();
 extern s32 func_0211196c();
-extern s32 func_0211195c();
+extern s32 ItemInfo_GetSharedGraphicsData();
 extern void UiObj_ShowTree();
 extern s32 func_020b204c();
 extern void MsgGroup_Unload();
@@ -39,7 +39,7 @@ void func_ov008_02139948(A *a)
         if (MsgGroup_GetLoadState(0x1f) != 2) return;
         if (UiResource_AreLoadsComplete() == 0) return;
         if (func_0211196c() == 0) return;
-        if (func_0211195c() == 0) return;
+        if (ItemInfo_GetSharedGraphicsData() == 0) return;
         UiObj_ShowTree(g->f10);
         a->state = 2;
         break;

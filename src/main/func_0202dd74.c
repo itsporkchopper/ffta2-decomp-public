@@ -43,7 +43,7 @@ typedef struct O {
 
 typedef struct { u8 pad[0xc]; s8 f0c; } Sc;
 
-extern O *data_02128b7c;
+extern O *gEfxCurrentNode;
 extern u32 gEfxCurrentInstance;
 extern Sc *data_02128f44;
 extern S6c *data_02128f3c;
@@ -126,7 +126,7 @@ u32 func_0202dd74(O *o, u8 *a1, Kd *a2, u32 a3, u32 a4, u32 a5, u32 a6, u8 *a7)
 {
     s32 i;
 
-    data_02128b7c = o;
+    gEfxCurrentNode = o;
     func_0202e8c8(o, o->f0d);
     o->f8 = gEfxCurrentInstance;
     o->f10 = a5;

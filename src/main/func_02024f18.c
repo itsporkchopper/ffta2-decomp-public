@@ -28,7 +28,7 @@ extern E data_02128584[];
 extern u8 data_02128340[];
 extern void func_020d6cac(u32);
 extern void func_0202532c(u32);
-extern void func_0202833c(void);
+extern void EfxAudio_RequestArchiveReleaseAll(void);
 extern void Mem_FreeAny(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 
@@ -51,7 +51,7 @@ void func_02024f18(void)
     if (data_02128068.p284 != 0) {
         func_0202532c(*data_02128068.p284);
     }
-    func_0202833c();
+    EfxAudio_RequestArchiveReleaseAll();
     MI_CpuFill8(data_02128308, 0, 0x38);
     i = 0;
     goto cond;

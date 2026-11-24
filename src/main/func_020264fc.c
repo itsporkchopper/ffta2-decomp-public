@@ -59,7 +59,7 @@ extern void func_0208ffa4(u32, u32);
 extern s32 func_0208ffd0(u32);
 extern void Mem_FreeAny(void *);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_0202833c(void);
+extern void EfxAudio_RequestArchiveReleaseAll(void);
 extern u32 PaletteHeap_GetMappedAddress(u32);
 extern s32 GraphicsTransferQueue_ContainsTransfer(u32, u32);
 extern s32 _s32_div_f(s32, s32);
@@ -197,7 +197,7 @@ void func_020264fc(void)
         dc:
             if (k < 0x12) goto db;
             data_02128340.f0 = 0;
-            func_0202833c();
+            EfxAudio_RequestArchiveReleaseAll();
         } else {
             oi = 0;
             active = *(u32 **)(Battle_GetContext() + 0xc358);

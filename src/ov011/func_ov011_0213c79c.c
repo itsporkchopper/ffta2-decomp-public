@@ -56,11 +56,11 @@ extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020b472c(void *, s32, s32, s32, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_020b3630(void *, s32);
-extern s32 func_02112334(void);
+extern s32 ItemInfo_IsDetailTransitioning(void);
 extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
-extern void func_02111788(void);
+extern void ItemInfo_ClearStatComparison(void);
 extern s32 Stub_ReturnZero(Self *, s32);
 
 s32 func_ov011_0213c79c(Self *self, u32 *msg) {
@@ -109,7 +109,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
     }
     case 8: {
         s32 v;
-        v = func_02112334() == 1 ? 0 : (v = 0, 1);
+        v = ItemInfo_IsDetailTransitioning() == 1 ? 0 : (v = 0, 1);
         if (self->o7c != 0) {
             self->o7c->f5 = v;
         }
@@ -135,7 +135,7 @@ s32 func_ov011_0213c79c(Self *self, u32 *msg) {
             }
             return self->f1e4(self, msg);
         case 2:
-            func_02111788();
+            ItemInfo_ClearStatComparison();
             func_ov011_02134638(self);
             break;
         case 4:

@@ -71,15 +71,15 @@ extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020b472c(Obj *, u32, u32, u32, u32);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_020b3630(Obj *, s32);
-extern s32 func_021121e0(void);
-extern s32 func_02112334(void);
+extern s32 ItemInfo_GetDetailTransitionState(void);
+extern s32 ItemInfo_IsDetailTransitioning(void);
 extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(Obj *, s32);
-extern s32 func_021121d0(void);
+extern s32 ItemInfo_GetDetailView(void);
 extern void func_020e0c78(s32, s32);
-extern void func_021114e8(u32);
-extern void func_021114bc(s32);
+extern void ItemInfo_ShowAbilityCategory(u32);
+extern void ItemInfo_ShowEquipment(s32);
 
 #pragma opt_propagation off
 s32 func_ov011_0213b864(Self *self, Msg *msg) {
@@ -132,7 +132,7 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
                     idx = o->h9e * (o->ha6 + o->ha4) + (o->ha8 + o->ha2);
                 }
                 if (self->p218[idx].id != 0) {
-                    if (func_021121e0() == 2) {
+                    if (ItemInfo_GetDetailTransitionState() == 2) {
                         func_020b3630(self->o, 0x8004);
                     }
                 }
@@ -143,7 +143,7 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
     case 8: {
         s32 v;
         Obj *o;
-        v = func_02112334() == 1 ? 0 : (v = 0, 1);
+        v = ItemInfo_IsDetailTransitioning() == 1 ? 0 : (v = 0, 1);
         o = self->o;
         if (o != 0) {
             o->f5 = v;
@@ -173,13 +173,13 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
             func_ov011_02134638(self);
             break;
         case 4: {
-            s32 r = func_021121d0();
+            s32 r = ItemInfo_GetDetailView();
             func_020e0c78(0x24, 1);
             if (r == 1) {
-                func_021114e8(self->p218[msg->w8].id);
+                ItemInfo_ShowAbilityCategory(self->p218[msg->w8].id);
                 Sound_PlayMenuEffect(8);
             } else if (r == 4) {
-                func_021114bc(-1);
+                ItemInfo_ShowEquipment(-1);
                 Sound_PlayMenuEffect(8);
                 self->p84->w5f4 = self->p218[msg->w8].id;
                 self->p84->w5f8 = 0x65;

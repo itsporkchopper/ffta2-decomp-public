@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_0202f8ec(void);
+extern void EfxNode_ReleaseAll(void);
 
 void func_0202f69c(void)
 {
-    func_0202f8ec();
+    EfxNode_ReleaseAll();
 }

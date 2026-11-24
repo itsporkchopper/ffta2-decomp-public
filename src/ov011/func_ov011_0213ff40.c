@@ -23,7 +23,7 @@ extern void func_ov011_0213eb10(void);
 extern void ItemIcon_StartPaletteLoad(s32);
 extern void ItemIcon_StartBankLoad(s32, s32);
 extern s32 ItemIcon_PollLoads(void);
-extern s32 func_021121b4(void);
+extern s32 ItemInfo_IsMenuTransitionIdle(void);
 extern void func_ov011_0213fc90(G *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_ov011_0213ca74(G *);
@@ -53,7 +53,7 @@ void func_ov011_0213ff40(Self *self) {
         break;
     case 4:
         if (ItemIcon_PollLoads() != 0) {
-            if (func_021121b4() != 0) {
+            if (ItemInfo_IsMenuTransitionIdle() != 0) {
                 self->st = 5;
             }
         }
@@ -99,7 +99,7 @@ void func_ov011_0213ff40(Self *self) {
         break;
     case 0x39:
         if (func_ov011_0213d340(g) != 0) {
-            if (func_021121b4() != 0) {
+            if (ItemInfo_IsMenuTransitionIdle() != 0) {
                 func_ov011_0213f154(g);
                 ItemIcon_UnloadSlot(3);
                 ItemIcon_UnloadSlot(0);

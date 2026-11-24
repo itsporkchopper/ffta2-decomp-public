@@ -42,17 +42,17 @@ typedef struct {
     s32 f2 : 1;
 } Self;
 
-extern s32 func_021121d0(void);
+extern s32 ItemInfo_GetDetailView(void);
 extern void func_0210a748(s32);
 extern void func_0210a690(void *, u8);
 extern s32 func_0210a5f8(void *);
-extern void func_021122fc(u16);
+extern void ItemInfo_ShowItemComparison(u16);
 extern s32 func_0210a758(void);
 extern s32 func_0210ac14(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern s32 func_021121e0(void);
+extern s32 ItemInfo_GetDetailTransitionState(void);
 extern s32 func_020b2844(void *, s32, s32);
 extern s32 func_020efb70(void *, u8);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
@@ -62,14 +62,14 @@ extern s32 func_ov011_02133d18(Self *);
 extern void func_ov011_02133d98(Self *);
 extern void func_ov011_02133f08(Self *);
 extern void func_0210a6e4(s32);
-extern void func_02111788(void);
+extern void ItemInfo_ClearStatComparison(void);
 extern void ItemInfo_RequestRefresh(void);
 extern s32 func_021116a0(void *, s32);
-extern void func_021115c8(u16);
+extern void ItemInfo_SetComparisonItem(u16);
 extern s32 func_02101b84(void);
 extern void UiObj_HideTree(void *);
 extern s32 func_0210aaf0(void);
-extern void func_021114bc(s32);
+extern void ItemInfo_ShowEquipment(s32);
 extern s32 func_02112928(u16, s32, s32);
 extern s32 Stub_ReturnZero(void *, s32);
 
@@ -82,7 +82,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
     case 3: {
         void *o;
         s32 r4;
-        r4 = func_021121d0();
+        r4 = ItemInfo_GetDetailView();
         o = self->ctx->p6c->o;
         self->ctx->h600 = 0x14;
         self->st = 1;
@@ -96,7 +96,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
         self->f1 = self->ctx->b11;
         func_0210a5f8(&self->w88);
         if (r4 != 2) {
-            func_021122fc(self->lo);
+            ItemInfo_ShowItemComparison(self->lo);
         }
         break;
     }
@@ -112,7 +112,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                             }
                         }
                         if ((r4 & 0x100) && self->lo != 0) {
-                            if (func_021121e0() == 2 || self->f1) {
+                            if (ItemInfo_GetDetailTransitionState() == 2 || self->f1) {
                                 func_020b2844(self, 0x8005, 0);
                             }
                         } else if (r4 & 0x200) {
@@ -156,7 +156,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
             case 9:
                 func_0210a748(0);
                 func_0210a6e4(0);
-                func_02111788();
+                ItemInfo_ClearStatComparison();
                 ItemInfo_RequestRefresh();
                 if (self->f1) {
                     func_021116a0(self->ctx->p6c->o, 0);
@@ -164,7 +164,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                 }
                 break;
             case 10:
-                func_021115c8(self->lo);
+                ItemInfo_SetComparisonItem(self->lo);
                 func_ov011_02133f08(self);
                 break;
             }
@@ -206,7 +206,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
                     self->b9a--;
                 } else {
                     func_0210a6e4(0);
-                    func_02111788();
+                    ItemInfo_ClearStatComparison();
                     ItemInfo_RequestRefresh();
                     self->st = 1;
                 }
@@ -217,7 +217,7 @@ s32 func_ov011_02133f78(Self *self, u32 *msg) {
     case 13:
         switch (msg[1]) {
         case 0x8005:
-            func_021114bc((s8)(u8)self->w90);
+            ItemInfo_ShowEquipment((s8)(u8)self->w90);
             Sound_PlayMenuEffect(8);
             self->ctx->w5f8 = self->lo;
             self->ctx->w5fc = self->ctx->h5ec;

@@ -33,7 +33,7 @@ typedef struct {
 
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern void func_0211173c(void *);
+extern void ItemInfo_PreviewEquipmentStats(void *);
 
 void func_ov011_02139310(Self *self, u16 v) {
     Tab *t = self->tab;
@@ -56,5 +56,5 @@ body:
     i++;
 cond:
     if (i < 5) goto body;
-    func_0211173c(buf);
+    ItemInfo_PreviewEquipmentStats(buf);
 }

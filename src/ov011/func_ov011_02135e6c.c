@@ -40,9 +40,9 @@ extern s32 func_ov011_02135ba8(Self *);
 extern s32 func_0208ac10(void);
 extern P *UiElement_FindById(void *, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
-extern s32 func_021121d0(void);
-extern void func_021114e8(u16);
-extern void func_02111634(u16);
+extern s32 ItemInfo_GetDetailView(void);
+extern void ItemInfo_ShowAbilityCategory(u16);
+extern void ItemInfo_SetAbilityCategory(u16);
 
 s32 func_ov011_02135e6c(Self *self) {
     s32 n;
@@ -77,7 +77,7 @@ s32 func_ov011_02135e6c(Self *self) {
 done:
     self->w214 = self->w204;
     func_020b3be0(self->o, 0, self->w214, 0);
-    r = func_021121d0();
+    r = ItemInfo_GetDetailView();
     if (self->o == 0) {
         t = 0;
     } else {
@@ -85,9 +85,9 @@ done:
     }
     h = self->e218[t].h8e;
     if (r != 4) {
-        func_021114e8(h);
+        ItemInfo_ShowAbilityCategory(h);
     } else if (r == 4) {
-        func_02111634(h);
+        ItemInfo_SetAbilityCategory(h);
     }
     return 0;
 }

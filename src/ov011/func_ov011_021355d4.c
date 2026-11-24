@@ -27,7 +27,7 @@ typedef struct {
 } Self;
 
 extern void *PartyMenu_GetSelectedEntry(Self *);
-extern void func_021115c8(u16);
+extern void ItemInfo_SetComparisonItem(u16);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 func_ov011_0213dcd8(void *, u16, s32, s32, s32);
@@ -38,7 +38,7 @@ s32 func_ov011_021355d4(Self *self, u32 *msg) {
     PartyMenu_GetSelectedEntry(self);
     e = &self->e218[msg[2]];
     flag = 1;
-    func_021115c8(e->h8c);
+    ItemInfo_SetComparisonItem(e->h8c);
     if (self->q->hec == 3 || self->q->hec == 0x14) {
         s32 b = 1;
         if (e->h8c == 0) {

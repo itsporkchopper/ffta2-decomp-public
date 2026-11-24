@@ -22,7 +22,7 @@ extern void func_ov000_01ffe49c(V4 *a, s32 b);
 extern void func_020316cc(void *o);
 extern u8 *func_020290b4(void *h, u32 i);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
-extern u8 *func_0202ff28(void *a, s32 b, s32 c);
+extern u8 *EfxNode_Find(void *a, s32 b, s32 c);
 extern s32 func_0202f388(void *a, void *b);
 
 s32 func_020313d0(Q *o, X *x, s32 dt)
@@ -92,7 +92,7 @@ cond:
         }
     }
     if (o->f2) {
-        u8 *r = func_0202ff28(o->f1f0, o->h1f6, o->h1f4);
+        u8 *r = EfxNode_Find(o->f1f0, o->h1f6, o->h1f4);
         if (r != 0) {
             if (func_0202f388(r, o->f1ec) == 1) {
                 o->v160 = *(V4 *)(o->f1ec + 0x50);

@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0xd]; u8 tag; } C;
-extern s32 func_0202ff78(s32);
+extern s32 EfxNode_HasSequenceTag(s32);
 s32 EfxSequence_IsTagActive(C **commands, s32 tag) {
     s32 i;
     if (commands == 0) return 0;
@@ -11,5 +11,5 @@ body:
     i++;
 cond:
     if (i < 0x18) goto body;
-    return func_0202ff78(tag);
+    return EfxNode_HasSequenceTag(tag);
 }

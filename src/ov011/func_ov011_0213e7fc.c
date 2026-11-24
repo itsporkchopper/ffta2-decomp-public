@@ -13,13 +13,13 @@ typedef struct {
     s8 cur;
 } Self;
 
-extern void func_02111490(u32);
+extern void ItemInfo_SetUnit(u32);
 
 void func_ov011_0213e7fc(Self *self, Item *p) {
     s32 i;
     if (p == 0) {
         self->w6c = 0;
-        func_02111490(0);
+        ItemInfo_SetUnit(0);
         return;
     }
     i = 0;
@@ -28,7 +28,7 @@ body:
     if (p == self->item[i]) {
         self->cur = i;
         self->w6c = self->item[self->cur];
-        func_02111490(self->w6c->w0);
+        ItemInfo_SetUnit(self->w6c->w0);
     }
     i++;
 cond:

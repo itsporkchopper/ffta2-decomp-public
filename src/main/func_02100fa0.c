@@ -16,8 +16,8 @@ extern void func_020eae64(void);
 extern void func_020ebc14(void);
 extern void func_021042f0(void);
 extern void func_0210486c(void);
-extern void func_02111274(void);
-extern void func_021113b4(void);
+extern void ItemInfo_RunUnitViewTask(void);
+extern void ItemInfo_StopUnitView(void);
 
 void func_02100fa0(void)
 {
@@ -35,8 +35,8 @@ void func_02100fa0(void)
     data_02132164[1].fc = 0x1000;
     data_02132164[1].f10 = 0xbc;
     data_02132164[7].f0 = 3;
-    data_02132164[7].f4 = func_02111274;
-    data_02132164[7].f8 = func_021113b4;
+    data_02132164[7].f4 = ItemInfo_RunUnitViewTask;
+    data_02132164[7].f8 = ItemInfo_StopUnitView;
     data_02132164[7].fc = 0x1000;
     data_02132164[7].f10 = 0xbc;
     z = i = 0;

@@ -78,12 +78,12 @@ extern Row8 data_02128344[], data_02128348[], data_0212834c[], data_02128350[];
 extern Row8 data_02128354[], data_02128358[], data_0212835c[], data_02128360[];
 extern u8 data_02128584[], data_02128588[], data_0212858c[], data_02128590[], data_02128594[];
 
-extern void func_0202fda8(s32);
+extern void EfxNode_ReleaseExceptSerial(s32);
 extern void func_02029384(s32);
 extern void Efx_CopyInstanceStateToContext(A *);
 extern u32 func_020b58a8(u32);
 extern void func_02091738(u32);
-extern void func_0203869c(u32, E *, s32, s32, s32);
+extern void EfxAudio_PlaySoundEvent(u32, E *, s32, s32, s32);
 extern void func_02039f58(u32, u32);
 extern void func_020908a8(void);
 extern void func_0209083c(void);
@@ -94,7 +94,7 @@ extern void func_02026ec0(s32);
 extern void func_0203a008(u32, u32, u32);
 extern void func_02088108(s32, s32);
 extern void func_020880d8(s32, s32);
-extern void func_02028198(void *, void *, s32);
+extern void EfxAudio_ReleaseArchive(void *, void *, s32);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SetColor(void *a, s32 b);
 extern void UnitActor_SetAlpha(void *a, u8 b);
@@ -177,7 +177,7 @@ body:
     }
     switch (e->b0) {
     case 0x2a:
-        func_0202fda8(-1);
+        EfxNode_ReleaseExceptSerial(-1);
         func_02029384(a1);
         break;
     case 3: {
@@ -248,7 +248,7 @@ body:
     }
     case 5:
     case 0x27:
-        func_0203869c(0, e, a1, a2, a3);
+        EfxAudio_PlaySoundEvent(0, e, a1, a2, a3);
         break;
     case 6: {
         s32 y, x, z, w;
@@ -275,7 +275,7 @@ b6d:
         {
             u8 *s = r + 0x14 + w * 0x34;
             if (s[0] == 5 && *(u32 *)(s + 0x2c) != 0 && s[0x2a] != 0) {
-                func_02028198(s + 0x2c, s + 0x12, 1);
+                EfxAudio_ReleaseArchive(s + 0x2c, s + 0x12, 1);
             }
         }
         w++;

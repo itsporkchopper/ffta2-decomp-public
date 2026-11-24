@@ -91,7 +91,7 @@ extern O *func_02108430(void);
 extern void UiObj_ShowTree(void *);
 extern s32 func_02108524(u16 *, s32);
 extern void func_02108730(void *, s32, s32);
-extern void func_0211213c(u32);
+extern void ItemInfo_SetItem(u32);
 extern void MenuTransition_Start(s32, void *);
 extern void func_ov008_02138d6c(void);
 extern void func_ov008_02138e04(void);
@@ -129,7 +129,7 @@ extern void func_02108d50(s32, s32);
 extern void func_02107634(s32, s32);
 extern s32 func_ov008_02138f5c(void);
 extern void func_ov008_02138f08(s32);
-extern void func_021121f0(s32);
+extern void ItemInfo_RequestDetailView(s32);
 extern void func_02112928(u32, s32, void *);
 extern void func_ov008_02138e8c(u32);
 extern s32 func_02108d98(void);
@@ -214,7 +214,7 @@ void func_02108e84(A *a)
     c_loop1:
         if (r4 >= 0) goto b_loop1;
         func_02108730(r7, (u8)r10, 1);
-        func_0211213c(*data_02132410.f8->fa0c);
+        ItemInfo_SetItem(*data_02132410.f8->fa0c);
         MenuTransition_Start(5, a);
         data_02132410.f0 = 0;
         func_ov008_02138d6c();
@@ -495,11 +495,11 @@ L_9524:
                 Sound_PlayMenuEffect(0x10);
                 data_02132410.f0 = 0;
                 MenuTransition_Start(8, a);
-                func_0211213c(*data_02132410.f8->fa0c);
+                ItemInfo_SetItem(*data_02132410.f8->fa0c);
             } else {
                 Sound_PlayMenuEffect(0x10);
                 data_02132410.f0 = 1;
-                func_021121f0(0);
+                ItemInfo_RequestDetailView(0);
                 func_02112928(*data_02132410.f8->fa0c, 1, a);
             }
             func_ov008_02138f08(1);
@@ -528,11 +528,11 @@ L_9524:
                     Sound_PlayMenuEffect(0x10);
                     data_02132410.f0 = r5;
                     MenuTransition_Start(8, a);
-                    func_0211213c(*data_02132410.f8->fa0c);
+                    ItemInfo_SetItem(*data_02132410.f8->fa0c);
                 } else {
                     Sound_PlayMenuEffect(0x10);
                     data_02132410.f0 = r10;
-                    func_021121f0(0);
+                    ItemInfo_RequestDetailView(0);
                     func_02112928(*data_02132410.f8->fa0c, 1, a);
                 }
                 func_ov008_02138f08(1);

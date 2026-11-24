@@ -26,7 +26,7 @@ typedef struct {
     Item *p218;
 } Self;
 
-extern void func_02111634(u32);
+extern void ItemInfo_SetAbilityCategory(u32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern void func_ov011_0213dcd8(Big *, s32, u32, s32, s32);
@@ -34,7 +34,7 @@ extern void func_ov011_0213dcd8(Big *, s32, u32, s32, s32);
 void func_ov011_0213b5b8(Self *self, Msg *msg) {
     u32 c = (u16)(u16)self->p218[msg->w8].id;
     s32 five = 1;
-    func_02111634(c);
+    ItemInfo_SetAbilityCategory(c);
     UiTextPanel_SetNormalBrightnessById(0x24, c != 0 ? five : 0);
     if (msg->w4 != 0x8003) {
         five = 0;

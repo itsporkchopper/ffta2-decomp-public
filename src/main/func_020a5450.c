@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 func_0210dd54(s32 a);
-extern s32 func_0211195c(void);
+extern s32 ItemInfo_GetSharedGraphicsData(void);
 extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 #pragma opt_strength_reduction off
 void func_020a5450(s32 dst0, s32 sel)
@@ -13,7 +13,7 @@ void func_020a5450(s32 dst0, s32 sel)
     s32 base;
     s32 i;
     x = func_0210dd54(sel);
-    base = func_0211195c() + ((s32)(((u32)x >> 2) << 12) >> 1);
+    base = ItemInfo_GetSharedGraphicsData() + ((s32)(((u32)x >> 2) << 12) >> 1);
     base += (((x % 4) << 9) >> 1);
     i = 0;
     goto ci;

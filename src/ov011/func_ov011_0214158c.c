@@ -62,7 +62,7 @@ typedef struct {
 extern G *gPartyMenu;
 
 extern s32 func_0211196c(void);
-extern s32 func_0211195c(void);
+extern s32 ItemInfo_GetSharedGraphicsData(void);
 extern void MapCursor_SetMoveCallback(void *);
 extern G *func_ov011_0213f0b8(Task *);
 extern void func_ov011_0213eb70(void);
@@ -112,7 +112,7 @@ extern void MapCursor_SetTilePosition(s32, s32);
 extern void Obj_DestroyById(void *);
 extern void HelpWindow_RequestClose(void);
 extern s32 func_02101b84(void);
-extern s32 func_02112334(void);
+extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void func_0208ac20(s32);
 extern s32 func_ov011_0213fe90(G *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
@@ -189,7 +189,7 @@ void func_ov011_0214158c(Task *task) {
     switch (task->st) {
     case 3:
         if (func_0211196c() == 0) return;
-        if (func_0211195c() == 0) return;
+        if (ItemInfo_GetSharedGraphicsData() == 0) return;
         MapCursor_SetMoveCallback(func_ov011_02141574);
         g = func_ov011_0213f0b8(task);
         func_ov011_0213eb70();
@@ -378,11 +378,11 @@ void func_ov011_0214158c(Task *task) {
         }
     case 50:
         if (func_02101b84() == 0) return;
-        if (func_02112334() == 0) task->st = g->b602;
+        if (ItemInfo_IsDetailTransitioning() == 0) task->st = g->b602;
         return;
     case 51:
         if (func_02101b84() == 0) return;
-        if (func_02112334() != 0) return;
+        if (ItemInfo_IsDetailTransitioning() != 0) return;
         if (HelpWindow_IsClosed() == 0) return;
         g->h5ee = 0;
         UiTextPanel_SetGroupOffset(0, 0, -32);
@@ -393,7 +393,7 @@ void func_ov011_0214158c(Task *task) {
         return;
     case 52:
         if (func_02101b84() == 0) return;
-        if (func_02112334() == 0) task->st = g->b602;
+        if (ItemInfo_IsDetailTransitioning() == 0) task->st = g->b602;
         return;
     case 33:
         g->b602 = 0x23;

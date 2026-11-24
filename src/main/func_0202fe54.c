@@ -7,7 +7,7 @@ typedef struct Z { u8 pad[0x44]; u8 b44; } Z;
 typedef struct L { struct L *prev; struct L *next; u8 pad[8]; s32 id; u8 pad2[0xec - 0x14]; E *e; Z *z; } L;
 typedef struct G { s32 f0; L *head; L *tail; } G;
 extern G *data_02128b80;
-extern L *data_02128b7c;
+extern L *gEfxCurrentNode;
 extern Y *func_020290b4(s32 id, s32 h);
 extern void func_0202e964(L *l);
 
@@ -25,7 +25,7 @@ b:
         if (y != 0) {
             x = y->x;
             if (x->b9e == 0 && (x->be8 == 0xb || x->be8 == 0x12) && l->z->b44 == 0x40) {
-                data_02128b7c = l;
+                gEfxCurrentNode = l;
                 func_0202e964(l);
             }
         }

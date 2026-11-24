@@ -76,9 +76,9 @@ extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_02138abc(Self *);
 extern void func_020b37c4(void *, s32, s16, s32);
 extern void func_ov011_02138ecc(Self *);
-extern s32 func_021121d0(void);
-extern void func_021115c8(u32);
-extern void func_021122fc(u32);
+extern s32 ItemInfo_GetDetailView(void);
+extern void ItemInfo_SetComparisonItem(u32);
+extern void ItemInfo_ShowItemComparison(u32);
 extern void func_021116f4(u32);
 extern void func_ov011_02134b48(Self *, s32);
 extern void func_ov011_02134bec(Self *);
@@ -138,10 +138,10 @@ s32 func_ov011_02139078(Self *self) {
     }
     h = self->rec->h5ec;
     if (h == 0xe) {
-        if (func_021121d0() == 2) {
-            func_021115c8(v);
+        if (ItemInfo_GetDetailView() == 2) {
+            ItemInfo_SetComparisonItem(v);
         } else {
-            func_021122fc(v);
+            ItemInfo_ShowItemComparison(v);
         }
     } else if (h != 0x16) {
         if (!self->rec->f12) {

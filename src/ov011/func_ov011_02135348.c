@@ -68,9 +68,9 @@ extern P *UiElement_FindById(void *, s32);
 extern void func_020b3990(void *, s32);
 extern s32 func_ov011_02134e98(Self *);
 extern void func_020b3be0(void *, s32, s32, s32);
-extern s32 func_021121d0(void);
-extern void func_021122fc(u16);
-extern void func_021115c8(u16);
+extern s32 ItemInfo_GetDetailView(void);
+extern void ItemInfo_ShowItemComparison(u16);
+extern void ItemInfo_SetComparisonItem(u16);
 
 #pragma opt_lifetimes off
 s32 func_ov011_02135348(Self *self) {
@@ -161,11 +161,11 @@ s32 func_ov011_02135348(Self *self) {
         }
     }
     e = &self->e218[t];
-    r = func_021121d0();
+    r = ItemInfo_GetDetailView();
     if (r != 2) {
-        func_021122fc(e->h8c);
+        ItemInfo_ShowItemComparison(e->h8c);
     } else if (r == 2) {
-        func_021115c8(e->h8c);
+        ItemInfo_SetComparisonItem(e->h8c);
     }
     return 0;
 }

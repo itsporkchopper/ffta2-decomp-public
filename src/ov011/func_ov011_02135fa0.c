@@ -32,7 +32,7 @@ typedef struct {
     u8 *e218;
 } Self;
 
-extern void func_02111634(u16);
+extern void ItemInfo_SetAbilityCategory(u16);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 func_ov011_0213dcd8(void *, u16, s32, s32, s32);
@@ -50,7 +50,7 @@ s32 func_ov011_02135fa0(Self *self, u32 *msg) {
     e = (E *)(self->e218 + t * 0x94);
     h = e->h8e;
     flag = 1;
-    func_02111634(h);
+    ItemInfo_SetAbilityCategory(h);
     if (self->q->hec == 5) {
         s32 b = flag;
         if (e->h8c == 0) {

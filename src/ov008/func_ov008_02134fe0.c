@@ -99,7 +99,7 @@ extern void Obj_DestroyById(u32 *h);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern void func_02101ba0(u32 a);
 extern void func_02101bb0(u32 a);
-extern void func_0211213c(u32 a);
+extern void ItemInfo_SetItem(u32 a);
 extern void func_020f2088(u32 a, u32 b);
 extern void func_0210a534(u32 a, u32 b);
 extern void func_ov008_02138114(void);
@@ -393,7 +393,7 @@ c9:
         a = (void *)func_ov008_02134f90(o, a);
         func_02101ba0(1);
         func_02101bb0(i);
-        func_0211213c(gShop->pending18ba);
+        ItemInfo_SetItem(gShop->pending18ba);
         MenuTransition_Start(0xc, (Obj *)i);
         o->cb(0x3c);
         func_02101ba0(i);

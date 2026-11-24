@@ -2,7 +2,7 @@
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 
-extern s32 data_02132bd8[];
+extern s32 gItemInfoDetailTextHandles[];
 
 extern void Obj_DestroyById(void *p);
 extern void func_0210de1c(u32 idx, u32 a);
@@ -13,9 +13,9 @@ void func_0210e3e0(void)
     i = 0;
     goto c;
 b:
-    if (data_02132bd8[i] != -1) Obj_DestroyById(&data_02132bd8[i]);
-    data_02132bd8[i] = -1;
-    ((u16 *)(data_02132bd8 + 10))[i] = -1;
+    if (gItemInfoDetailTextHandles[i] != -1) Obj_DestroyById(&gItemInfoDetailTextHandles[i]);
+    gItemInfoDetailTextHandles[i] = -1;
+    ((u16 *)(gItemInfoDetailTextHandles + 10))[i] = -1;
     i++;
 c:
     if (i < 10) goto b;

@@ -26,18 +26,18 @@ typedef struct {
     u32 b2 : 1;
 } E;
 
-extern G data_02132634;
+extern G gItemInfoState;
 extern A data_02132778;
 extern A data_02132754;
 extern E data_02132704[2];
 extern void func_020a1b3c(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
-extern void func_02111804(void);
+extern void ItemInfo_BeginSharedGraphicsLoad(void);
 extern s32 MenuGraphics_FinishResourceLoad(void *);
 extern s32 func_02101f58(void *);
 extern s32 MenuGraphics_FinishTilemapLoad(void *);
-extern s32 func_02111894(void);
+extern s32 ItemInfo_PollSharedGraphicsLoad(void);
 extern void func_02101da8(void *);
 extern void func_0210206c(void *, s32);
 extern void func_021023e4(void *, s32);
@@ -49,9 +49,9 @@ extern void func_02112384(void);
 void func_021125e4(u8 *o)
 {
     s32 s;
-    data_02132634.f20 = 1;
-    data_02132634.f3c = 0;
-    data_02132634.f2c = 0;
+    gItemInfoState.f20 = 1;
+    gItemInfoState.f3c = 0;
+    gItemInfoState.f2c = 0;
     func_020a1b3c(4);
     MI_CpuFill8(&data_02132778, 0, 0x24);
     data_02132778.f18 = -1;
@@ -72,7 +72,7 @@ void func_021125e4(u8 *o)
     MenuGraphics_BeginResourceLoad(&data_02132754, 0x42, 2);
     MenuGraphics_BeginResourceLoad(&data_02132704[0], 0x43, 2);
     MenuGraphics_BeginResourceLoad(&data_02132704[1], 0x44, 2);
-    func_02111804();
+    ItemInfo_BeginSharedGraphicsLoad();
     for (;;) {
         if (MenuGraphics_FinishResourceLoad(&data_02132778) != 0
             && func_02101f58(&data_02132754) != 0
@@ -85,7 +85,7 @@ void func_021125e4(u8 *o)
 b1:
     (*(void (**)(s32))(o + 0xc))(s);
 c1:
-    if (func_02111894() == 0) goto b1;
+    if (ItemInfo_PollSharedGraphicsLoad() == 0) goto b1;
     func_02101da8(&data_02132778);
     func_0210206c(&data_02132754, 0);
     func_021023e4(&data_02132704[0], 0);
@@ -98,16 +98,16 @@ c1:
         (*(void (**)(s32))(o + 0xc))(1);
     }
     func_02112384();
-    data_02132634.f3c = 1;
+    gItemInfoState.f3c = 1;
     goto c2;
 b2:
-    if (data_02132634.f38 != 0) {
-        data_02132634.f38 = 0;
+    if (gItemInfoState.f38 != 0) {
+        gItemInfoState.f38 = 0;
         func_02112384();
     }
     (*(void (**)(s32))(o + 0xc))(1);
 c2:
-    if (data_02132634.f2c == 0) goto b2;
-    data_02132634.f20 = 0;
-    data_02132634.f28 = 0;
+    if (gItemInfoState.f2c == 0) goto b2;
+    gItemInfoState.f20 = 0;
+    gItemInfoState.f28 = 0;
 }

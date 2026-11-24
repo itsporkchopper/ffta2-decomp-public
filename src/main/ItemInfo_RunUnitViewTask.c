@@ -1,0 +1,51 @@
+#include "types.h"
+
+extern struct { u8 pageIndex, pageCount; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 viewKind; u32 padc; u32 f10; u32 selectedUnit; u32 f18; u32 f1c; u32 taskActive; u32 f24; u32 pad28; u32 shutdownRequested; u32 textRedrawRequested; u32 detailRedrawRequested; u32 fullRefreshRequested; } gItemInfoState;
+extern struct { u32 detailView; u32 pad; u32 f8; } gItemInfoDetailPanel;
+extern u8 gItemInfoStatComparison[];
+extern u32 data_0211e87c;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } S;
+
+extern void func_0210e494();
+extern void MI_CpuFill8(void *p, u32 v, u32 n);
+extern void func_0210e4cc(s32 a, S *s);
+extern void ItemInfo_RequestDetailView(u32 a);
+extern void func_0210ecf4(void);
+extern void func_0210f920(void);
+extern void func_0210eed0(u32 a);
+extern void ItemInfo_DrawUnitStats(void);
+extern void func_0210fa20(s32 a);
+
+void ItemInfo_RunUnitViewTask(S *task)
+{
+    gItemInfoState.viewKind = 1;
+    func_0210e494();
+    MI_CpuFill8(gItemInfoStatComparison, 0, 0x14);
+    gItemInfoState.taskActive = 1;
+    func_0210e4cc(0, task);
+    if (gItemInfoState.selectedUnit != 0) {
+        ItemInfo_RequestDetailView(data_0211e87c);
+    }
+    goto cond;
+body:
+    func_0210ecf4();
+    if (gItemInfoState.fullRefreshRequested != 0) {
+        gItemInfoState.fullRefreshRequested = 0;
+        gItemInfoState.pageIndex = 0;
+        gItemInfoState.pageCount = 0;
+        func_0210f920();
+        func_0210eed0(gItemInfoDetailPanel.detailView);
+        ItemInfo_DrawUnitStats();
+    } else if (gItemInfoState.detailRedrawRequested != 0) {
+        gItemInfoState.detailRedrawRequested = 0;
+        func_0210fa20(1);
+    } else if (gItemInfoState.textRedrawRequested != 0) {
+        gItemInfoState.textRedrawRequested = 0;
+        func_0210eed0(gItemInfoDetailPanel.detailView);
+        func_0210fa20(1);
+    }
+    task->yieldCallback(1);
+cond:
+    if (gItemInfoState.shutdownRequested == 0) goto body;
+    gItemInfoState.taskActive = 0;
+}

@@ -73,7 +73,7 @@ extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
 extern s32 Touch_GetFlags(void);
 extern void func_020b472c(void *w, s32 a, s32 b, s32 c, s32 d);
-extern void func_0211213c(u32 a);
+extern void ItemInfo_SetItem(u32 a);
 extern void Mem_FreeAny(void *p);
 extern void UiTexture_Release(void *p);
 extern s32 Stub_ReturnZero(void *o, s32 a);
@@ -180,7 +180,7 @@ s32 func_02107e68(O *o, s32 *m)
             data_02132410.f8->ba09 = v;
             data_02132410.f8->fa0c = &data_02132410.f8->h8[data_02132410.f8->ba09];
             if (data_02132410.f8->f4 != 2) {
-                func_0211213c(*data_02132410.f8->fa0c);
+                ItemInfo_SetItem(*data_02132410.f8->fa0c);
             }
             Sound_PlayMenuEffect(8);
             ((S *)o)->f = 1;

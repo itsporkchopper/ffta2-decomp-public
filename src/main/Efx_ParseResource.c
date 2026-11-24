@@ -18,9 +18,9 @@ extern void MI_CpuFill8(u8 *dst, s32 v, s32 n);
 extern void func_0202f5fc(u8 *a, s32 n);
 extern void func_0202bdd4(u8 *a, s32 n);
 extern void func_02028fe8(u8 *a, s32 n);
-extern void func_02038b68(u8 *a);
-extern void func_02038c34(u8 *a, s32 n);
-extern void func_02038d18(u8 *a, s32 n);
+extern void EfxSequenceResource_BindDescriptor(u8 *a);
+extern void EfxSequenceResource_BindCommandDescriptor(u8 *a, s32 n);
+extern void EfxSequenceResource_BindCommandEntry(u8 *a, s32 n);
 
 #pragma opt_lifetimes off
 s32 Efx_ParseResource(u8 *resourceData, s32 sizeBytes)
@@ -218,15 +218,15 @@ body:
             goto c3;
         b3:
             if (t == 0x600) {
-                func_02038b68(r6 + 0xc);
+                EfxSequenceResource_BindDescriptor(r6 + 0xc);
                 r6 += 0x7c;
             } else if (t == 0x610) {
-                func_02038c34(r6 + 0xc, r8 - 0x10);
+                EfxSequenceResource_BindCommandDescriptor(r6 + 0xc, r8 - 0x10);
                 t = r6[0x13];
                 if (t == 0) t = 0x10;
                 r6 += 0x64 - (0x10 - t) * 4;
             } else {
-                func_02038d18(r6 + 0xc, r8 - 0x10);
+                EfxSequenceResource_BindCommandEntry(r6 + 0xc, r8 - 0x10);
                 r6 += r8;
             }
             chunkHeader = r6 + 4;

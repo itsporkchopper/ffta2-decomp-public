@@ -22,7 +22,7 @@ typedef struct {
 
 extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
-extern s32 func_02112334(void);
+extern s32 ItemInfo_IsDetailTransitioning(void);
 extern BOOL func_ov011_0213e868(Self *, s32);
 extern BOOL func_ov011_0213e8f8(Self *, s32);
 extern void func_ov011_0213e7fc(Self *, Item *);
@@ -42,7 +42,7 @@ s32 func_ov011_0213e984(Self *self, u32 keys, s32 flag) {
     if (!self->f6) {
         return 0xb;
     }
-    if (func_02112334() == 1) {
+    if (ItemInfo_IsDetailTransitioning() == 1) {
         return 0xb;
     }
     if (self->h5ec == 6 || self->h5ec == 5 || self->h5ec == 3 || self->h5ec == 0x14) {

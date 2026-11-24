@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 func_0211198c(void);
+extern s32 ItemInfo_AreTextTransfersComplete(void);
 
 s32 func_ov011_02141574(void) {
-    if (func_0211198c() != 0) return 1;
+    if (ItemInfo_AreTextTransfersComplete() != 0) return 1;
     return 0;
 }

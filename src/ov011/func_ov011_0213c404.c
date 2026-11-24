@@ -50,7 +50,7 @@ typedef struct {
 } Buf;
 
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_021117b8(void *);
+extern void ItemInfo_SetComparisonStats(void *);
 extern s32 HelpWindow_IsClosed(void);
 extern void func_ov011_0213dcd8(Big *, s32, void *, s32, s32);
 
@@ -71,7 +71,7 @@ void func_ov011_0213c404(Self *self, Msg *msg) {
     buf.h8 = it->b8;
     buf.ha = it->b9;
     buf.hc = it->ba;
-    func_021117b8(&buf);
+    ItemInfo_SetComparisonStats(&buf);
     if (msg->w4 != 0x8003) {
         five = 0;
     }

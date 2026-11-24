@@ -19,7 +19,7 @@ extern s32 func_02108524(u16 *out, s32 type);
 extern void func_020b37c4(W *w, s32 a, u32 b, u32 c);
 extern u32 UiList_GetVisibleRowCount(W *w);
 extern void func_020b3be0(W *w, s32 a, u32 b, u32 c);
-extern void func_0211213c(u32 a);
+extern void ItemInfo_SetItem(u32 a);
 
 void func_02108730(O *o, s32 row, s32 flag)
 {
@@ -52,7 +52,7 @@ void func_02108730(O *o, s32 row, s32 flag)
     func_020b3be0(o->f88, v, data_02132410.f8->ba09, 0);
     data_02132410.f8->fa0c = &data_02132410.f8->h8[data_02132410.f8->ba09];
     if (data_02132410.f8->f4 != 2) {
-        func_0211213c(*data_02132410.f8->fa0c);
+        ItemInfo_SetItem(*data_02132410.f8->fa0c);
     }
     ((S *)o)->f = 1;
     o->f7c->f = 1;

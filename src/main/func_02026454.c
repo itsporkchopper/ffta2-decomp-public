@@ -15,7 +15,7 @@ extern void func_02024118(void);
 extern void EfxCommon_InitForScene(void);
 extern void EfxMap_Init(void);
 extern void func_ov000_01ffe318(u32);
-extern void func_02028040(void);
+extern void EfxAudio_InitArchiveCache(void);
 extern void func_02026ea0(u32);
 extern void func_020d6c9c(u32);
 extern void Mem_ResetAllocMode(void);
@@ -33,7 +33,7 @@ void func_02026454(void)
     func_ov000_01ffe318(0x11b9);
     data_0212f044.b0 = 0;
     data_0212f044.b1 = 0;
-    func_02028040();
+    EfxAudio_InitArchiveCache();
     data_02128308.b34 = 0x1f;
     func_02026ea0(0);
     func_020d6c9c(0x1000);

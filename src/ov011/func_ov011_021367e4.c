@@ -80,7 +80,7 @@ extern s32 UiTextPanel_GetStateById(s32);
 extern s32 func_020b472c(Rec *, u32, u32, u32, u32);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_020b3630(Rec *, s32);
-extern s32 func_02112334(void);
+extern s32 ItemInfo_IsDetailTransitioning(void);
 extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(Rec *, s32);
@@ -142,7 +142,7 @@ s32 func_ov011_021367e4(Self *self, u32 *msg) {
         break;
     }
     case 8: {
-        u32 v = func_02112334() == 1 ? 0 : (v = 0, 1);
+        u32 v = ItemInfo_IsDetailTransitioning() == 1 ? 0 : (v = 0, 1);
         if (self->rec != 0) {
             self->rec->f5 = v;
         }

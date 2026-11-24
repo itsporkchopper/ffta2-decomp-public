@@ -63,9 +63,9 @@ extern s32 BitArray_Test(void *, s32);
 extern void func_020b37c4(Obj *, s16, s32, s32);
 extern void func_020b3be0(Obj *, s32, s32, s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
-extern s32 func_021121d0(void);
-extern void func_021114e8(u32);
-extern void func_02111634(u32);
+extern s32 ItemInfo_GetDetailView(void);
+extern void ItemInfo_ShowAbilityCategory(u32);
+extern void ItemInfo_SetAbilityCategory(u32);
 extern u8 *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, void *, s32);
 extern s32 func_020e0ea0(s32);
@@ -235,11 +235,11 @@ done2:
         c = (u16)(u16)it[idx].id;
     }
     {
-        s32 x = func_021121d0();
+        s32 x = ItemInfo_GetDetailView();
         if (x != 4) {
-            func_021114e8(c);
+            ItemInfo_ShowAbilityCategory(c);
         } else if (x == 4) {
-            func_02111634(c);
+            ItemInfo_SetAbilityCategory(c);
         }
     }
     {

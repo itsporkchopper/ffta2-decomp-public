@@ -107,7 +107,7 @@ extern void func_021116a0(void *, u32);
 extern void func_02111714(void *);
 extern void func_020e639c(void);
 extern void func_0211218c(void);
-extern void func_02111788(void);
+extern void ItemInfo_ClearStatComparison(void);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_HideById(u32);
 extern void func_ov011_021349ec(Obj *, void *);
@@ -119,7 +119,7 @@ extern s32 UiTextPanel_GetTouchStateById(u32);
 extern s32 func_ov011_0213ac3c(void *, u32);
 extern s32 func_020b472c(void *, s32, s32, s32, u32);
 extern void func_020b3630(void *, u32);
-extern s32 func_02112334(void);
+extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, u32, void *);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
@@ -142,7 +142,7 @@ extern s32 func_ov011_02139c00(Obj *);
 extern s32 func_ov011_02139d20(Obj *);
 extern s32 func_ov011_02139c18(Obj *, s32);
 extern void func_ov011_021392a8(Obj *);
-extern void func_021114bc(s32);
+extern void ItemInfo_ShowEquipment(s32);
 extern s32 func_02111664(void *);
 extern s32 func_02112928(u32, u32, u32);
 extern void func_ov011_0213471c(Obj *);
@@ -201,7 +201,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             }
         } else {
             if (!o->f12 && !o->f17) {
-                func_02111788();
+                ItemInfo_ClearStatComparison();
             }
         }
         o->f84->f11 = o->f12;
@@ -257,7 +257,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
         break;
     }
     case 8: {
-        s32 r = (func_02112334() == 1) ? z : 1;
+        s32 r = (ItemInfo_IsDetailTransitioning() == 1) ? z : 1;
         if (o->sub != 0) {
             o->sub->f5 = r;
         }
@@ -397,7 +397,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             Bank *bank;
             func_020e0c78(0x49, 1);
             if (st->b3 == 0) {
-                func_021114bc(st->b2);
+                ItemInfo_ShowEquipment(st->b2);
             }
             o->f17 = 1;
             bank = &o->st->banks[o->st->bank];

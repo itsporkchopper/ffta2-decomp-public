@@ -11,8 +11,8 @@ typedef struct {
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void ItemInfo_RequestRefresh(void);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern u16 func_02111624(void);
-extern void func_0211173c(void *);
+extern u16 ItemInfo_GetItem(void);
+extern void ItemInfo_PreviewEquipmentStats(void *);
 
 void func_ov011_0213855c(Self *self) {
     u8 *o = PartyMenu_GetSelectedEntry(self);
@@ -30,12 +30,12 @@ void func_ov011_0213855c(Self *self) {
     goto cond;
 body:
     if (i == self->w204) {
-        buf[i] = func_02111624();
+        buf[i] = ItemInfo_GetItem();
         goto done;
     }
     i++;
 cond:
     if (i < 5) goto body;
 done:
-    func_0211173c(buf);
+    ItemInfo_PreviewEquipmentStats(buf);
 }

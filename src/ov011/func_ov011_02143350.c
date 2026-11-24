@@ -37,7 +37,7 @@ extern void func_ov011_02143ae0(s32);
 extern s32 func_020888c0(void);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
-extern s32 func_02112374(void);
+extern s32 ItemInfo_IsTaskActive(void);
 extern void func_020dfe44(s32);
 extern void func_020cb968(s32, s32);
 extern s32 func_020cba64(void);
@@ -121,7 +121,7 @@ s32 func_ov011_02143350(void) {
         b = func_020888c0();
         c = ItemIcon_PollLoads();
         if (Sound_FinishCommonBankLoads(8) == 0 || b == 0) break;
-        if (func_02112374() == 0 || c == 0) break;
+        if (ItemInfo_IsTaskActive() == 0 || c == 0) break;
         func_020dfe44(0);
         if (func_0208ac10() == 1) a = 0xb;
         data_ov011_02143ca8.h0 = a;

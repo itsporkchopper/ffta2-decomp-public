@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0xc]; u32 fc; u8 pad2[0x2c]; u32 f3c; } G6;
 typedef struct { u32 w[10]; } W;
 
-extern G6 data_02132634;
+extern G6 gItemInfoState;
 extern W data_02132ba0;
 extern W data_02132b7c;
 extern W data_02132b2c;
@@ -27,7 +27,7 @@ void func_0210e940(void)
 {
     s32 i;
     u32 v;
-    G6 *g = &data_02132634;
+    G6 *g = &gItemInfoState;
     g->f3c = 0;
     func_02101f00(&data_02132ba0, 0);
     func_0210221c(&data_02132b7c, 0, 0);

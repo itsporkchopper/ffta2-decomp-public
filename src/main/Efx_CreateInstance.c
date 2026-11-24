@@ -10,7 +10,7 @@ extern B *Mem_AllocTailByCategory(u32 size, u32 z);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_02029040(void);
 extern void Efx_InitSequenceContexts(void);
-extern void func_0202f654(void);
+extern void EfxNode_InitContext(void);
 
 B *Efx_CreateInstance(B *prototype)
 {
@@ -36,7 +36,7 @@ B *Efx_CreateInstance(B *prototype)
     gEfxCurrentSequenceSlots = (u8 *)instance + 0x40;
     Efx_InitSequenceContexts();
     data_02128b80 = (u8 *)instance + 0x88;
-    func_0202f654();
+    EfxNode_InitContext();
     instance->f214 = 0;
     return instance;
 }

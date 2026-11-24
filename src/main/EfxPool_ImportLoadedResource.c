@@ -76,7 +76,7 @@ extern u32 Efx_GetLoadBuffer(u32);
 extern void Efx_ResetLoadRequest(u32);
 extern s32 strstr(u8 *, u8 *);
 extern void strcat(u8 *, u8 *);
-extern void func_020280a0(u32 *, u8 *, u32);
+extern void EfxAudio_RetainArchive(u32 *, u8 *, u32);
 
 void EfxPool_ImportLoadedResource(N *n)
 {
@@ -128,7 +128,7 @@ bk:
                     && strstr(e + 0x12, data_0211bf70) == 0
                     && strstr(e + 0x12, data_0211bf78) == 0) {
                     strcat(buf.b, e + 0x12);
-                    func_020280a0((u32 *)(e + 0x2c), buf.b, 0);
+                    EfxAudio_RetainArchive((u32 *)(e + 0x2c), buf.b, 0);
                 }
             }
             k++;

@@ -4036,7 +4036,7 @@ src/main/func_0202f5fc.c:
     complete
     .text       start:0x0202f5fc end:0x0202f654
 
-src/main/func_0202f654.c:
+src/main/EfxNode_InitContext.c:
     complete
     .text       start:0x0202f654 end:0x0202f69c
 
@@ -4164,11 +4164,11 @@ src/main/func_02031860.c:
     complete
     .text       start:0x02031860 end:0x02031964
 
-src/main/func_0202f8ec.c:
+src/main/EfxNode_ReleaseAll.c:
     complete
     .text       start:0x0202f8ec end:0x0202f93c
 
-src/main/func_0202f93c.c:
+src/main/EfxNode_Create.c:
     complete
     .text       start:0x0202f93c end:0x0202f9ac
 
@@ -4176,7 +4176,7 @@ src/main/func_0202952c.c:
     complete
     .text       start:0x0202952c end:0x02029550
 
-src/main/func_0202f9ac.c:
+src/main/EfxNode_Release.c:
     complete
     .text       start:0x0202f9ac end:0x0202fa38
 
@@ -4300,15 +4300,15 @@ src/main/Efx_IsHandleSequenceActive.c:
     complete
     .text       start:0x02027cec end:0x02027de8
 
-src/main/func_0202fd64.c:
+src/main/EfxNode_ReleaseBySerial.c:
     complete
     .text       start:0x0202fd64 end:0x0202fda8
 
-src/main/func_0202fda8.c:
+src/main/EfxNode_ReleaseExceptSerial.c:
     complete
     .text       start:0x0202fda8 end:0x0202fdec
 
-src/main/func_0202fdec.c:
+src/main/EfxNode_UpdateAll.c:
     complete
     .text       start:0x0202fdec end:0x0202fe54
 
@@ -4324,7 +4324,7 @@ src/main/func_0202feec.c:
     complete
     .text       start:0x0202feec end:0x0202ff28
 
-src/main/func_0202ff28.c:
+src/main/EfxNode_Find.c:
     complete
     .text       start:0x0202ff28 end:0x0202ff78
 
@@ -4332,11 +4332,11 @@ src/main/func_02027f10.c:
     complete
     .text       start:0x02027f10 end:0x02027fb8
 
-src/main/func_02028040.c:
+src/main/EfxAudio_InitArchiveCache.c:
     complete
     .text       start:0x02028040 end:0x02028070
 
-src/main/func_02028070.c:
+src/main/EfxAudio_ResetArchiveCache.c:
     complete
     .text       start:0x02028070 end:0x020280a0
 
@@ -4344,11 +4344,11 @@ src/main/func_02027fb8.c:
     complete
     .text       start:0x02027fb8 end:0x0202802c
 
-src/main/func_0202802c.c:
+src/main/EfxAudio_ClearArchiveRecord.c:
     complete
     .text       start:0x0202802c end:0x02028040
 
-src/main/func_0202ff78.c:
+src/main/EfxNode_HasSequenceTag.c:
     complete
     .text       start:0x0202ff78 end:0x0202ffb0
 
@@ -4392,7 +4392,7 @@ src/main/func_02031d30.c:
     complete
     .text       start:0x02031d30 end:0x02031d54
 
-src/main/func_020280a0.c:
+src/main/EfxAudio_RetainArchive.c:
     complete
     .text       start:0x020280a0 end:0x02028198
 
@@ -4400,7 +4400,7 @@ src/main/func_02033e2c.c:
     complete
     .text       start:0x02033e2c end:0x02033e38
 
-src/main/func_0202833c.c:
+src/main/EfxAudio_RequestArchiveReleaseAll.c:
     complete
     .text       start:0x0202833c end:0x0202835c
 
@@ -4416,7 +4416,7 @@ src/main/func_020337a0.c:
     complete
     .text       start:0x020337a0 end:0x020337e8
 
-src/main/func_02028278.c:
+src/main/EfxAudio_ReleaseAllArchivesTask.c:
     complete
     .text       start:0x02028278 end:0x0202833c
 
@@ -4432,7 +4432,7 @@ src/main/func_02034c9c.c:
     complete
     .text       start:0x02034c9c end:0x02034d08
 
-src/main/func_0202835c.c:
+src/main/EfxAudio_IsArchiveReleaseFinished.c:
     complete
     .text       start:0x0202835c end:0x0202836c
 
@@ -4536,7 +4536,7 @@ src/main/func_0203882c.c:
     complete
     .text       start:0x0203882c end:0x0203887c
 
-src/main/func_0203887c.c:
+src/main/EfxSequenceResource_InitTable.c:
     complete
     .text       start:0x0203887c end:0x020388bc
 
@@ -4560,7 +4560,7 @@ src/main/func_02036c9c.c:
     complete
     .text       start:0x02036c9c end:0x02036cb0
 
-src/main/func_0203869c.c:
+src/main/EfxAudio_PlaySoundEvent.c:
     complete
     .text       start:0x0203869c end:0x020387e8
 
@@ -4572,11 +4572,11 @@ src/main/func_02036af4.c:
     complete
     .text       start:0x02036af4 end:0x02036b48
 
-src/main/func_020389a8.c:
+src/main/EfxSequenceResource_GetOrCreate.c:
     complete
     .text       start:0x020389a8 end:0x02038a58
 
-src/main/func_02038ad8.c:
+src/main/EfxSequenceResource_ReleaseCommand.c:
     complete
     .text       start:0x02038ad8 end:0x02038b00
 
@@ -4588,7 +4588,7 @@ src/main/func_02036a20.c:
     complete
     .text       start:0x02036a20 end:0x02036a84
 
-src/main/func_020388bc.c:
+src/main/EfxSequenceResource_ClearTable.c:
     complete
     .text       start:0x020388bc end:0x020389a8
 
@@ -4616,11 +4616,11 @@ src/main/func_02036d10.c:
     complete
     .text       start:0x02036d10 end:0x02036df0
 
-src/main/func_02038b00.c:
+src/main/EfxSequenceResource_AllocateCommandEntry.c:
     complete
     .text       start:0x02038b00 end:0x02038b30
 
-src/main/func_02038b30.c:
+src/main/EfxSequenceResource_CopyHeader.c:
     complete
     .text       start:0x02038b30 end:0x02038b68
 
@@ -4628,11 +4628,11 @@ src/main/func_02038bd0.c:
     complete
     .text       start:0x02038bd0 end:0x02038be8
 
-src/main/func_02038be8.c:
+src/main/EfxSequenceResource_CopyCommandHeader.c:
     complete
     .text       start:0x02038be8 end:0x02038c34
 
-src/main/func_02038c34.c:
+src/main/EfxSequenceResource_BindCommandDescriptor.c:
     complete
     .text       start:0x02038c34 end:0x02038c8c
 
@@ -4640,11 +4640,11 @@ src/main/func_02038c8c.c:
     complete
     .text       start:0x02038c8c end:0x02038ca8
 
-src/main/func_02038ca8.c:
+src/main/EfxSequenceResource_CopyCommandEntry.c:
     complete
     .text       start:0x02038ca8 end:0x02038d18
 
-src/main/func_02038b68.c:
+src/main/EfxSequenceResource_BindDescriptor.c:
     complete
     .text       start:0x02038b68 end:0x02038bd0
 
@@ -4652,7 +4652,7 @@ src/main/func_02036df0.c:
     complete
     .text       start:0x02036df0 end:0x02036f48
 
-src/main/func_02038d18.c:
+src/main/EfxSequenceResource_BindCommandEntry.c:
     complete
     .text       start:0x02038d18 end:0x02038d80
 
@@ -4672,7 +4672,7 @@ src/main/Efx_ClearSequenceContexts.c:
     complete
     .text       start:0x02038e5c end:0x02038eac
 
-src/main/func_02038f6c.c:
+src/main/Efx_ClearSequencesAndRequestHandleRelease.c:
     complete
     .text       start:0x02038f6c end:0x02038fbc
 
@@ -4712,7 +4712,7 @@ src/main/EfxSequence_StartCommand.c:
     complete
     .text       start:0x02039dc8 end:0x02039eac
 
-src/main/func_02039ef8.c:
+src/main/EfxSequence_ReleaseCommandBySerial.c:
     complete
     .text       start:0x02039ef8 end:0x02039f58
 
@@ -4720,7 +4720,7 @@ src/main/func_02039f58.c:
     complete
     .text       start:0x02039f58 end:0x02039fb0
 
-src/main/func_02039fb0.c:
+src/main/EfxSequence_ReleaseCommandsExceptSerial.c:
     complete
     .text       start:0x02039fb0 end:0x0203a008
 
@@ -4764,27 +4764,27 @@ src/main/func_0203b92c.c:
     complete
     .text       start:0x0203b92c end:0x0203b968
 
-src/main/func_020392fc.c:
+src/main/EfxSequenceResource_InitDescriptor.c:
     complete
     .text       start:0x020392fc end:0x020393a8
 
-src/main/func_020393a8.c:
+src/main/EfxSequenceResource_ClearCommands.c:
     complete
     .text       start:0x020393a8 end:0x020393f4
 
-src/main/func_020393f4.c:
+src/main/EfxSequenceResource_ResetDescriptor.c:
     complete
     .text       start:0x020393f4 end:0x02039440
 
-src/main/func_02039440.c:
+src/main/EfxCommandResource_GetOrCreate.c:
     complete
     .text       start:0x02039440 end:0x020394d0
 
-src/main/func_020394d0.c:
+src/main/EfxCommandResource_Release.c:
     complete
     .text       start:0x020394d0 end:0x02039514
 
-src/main/func_02039514.c:
+src/main/EfxSequenceResource_UpdateLastSelector.c:
     complete
     .text       start:0x02039514 end:0x02039574
 
@@ -4864,15 +4864,15 @@ src/main/func_0203a008.c:
     complete
     .text       start:0x0203a008 end:0x0203a08c
 
-src/main/func_0203a0d0.c:
+src/main/EfxCommandResource_ClearEntries.c:
     complete
     .text       start:0x0203a0d0 end:0x0203a0e0
 
-src/main/func_0203a14c.c:
+src/main/EfxCommandResource_AllocateEntry.c:
     complete
     .text       start:0x0203a14c end:0x0203a1ec
 
-src/main/func_0203a1ec.c:
+src/main/EfxCommandResource_ReleaseEntry.c:
     complete
     .text       start:0x0203a1ec end:0x0203a21c
 
@@ -5688,7 +5688,7 @@ src/main/func_02041e44.c:
     complete
     .text       start:0x02041e44 end:0x02041e74
 
-src/main/func_0203a08c.c:
+src/main/EfxCommandResource_Init.c:
     complete
     .text       start:0x0203a08c end:0x0203a0d0
 
@@ -20914,11 +20914,11 @@ src/main/func_0210dd54.c:
     complete
     .text       start:0x0210dd54 end:0x0210dd8c
 
-src/main/func_02111274.c:
+src/main/ItemInfo_RunUnitViewTask.c:
     complete
     .text       start:0x02111274 end:0x02111394
 
-src/main/func_02111394.c:
+src/main/ItemInfo_StartUnitViewTask.c:
     complete
     .text       start:0x02111394 end:0x021113b4
 
@@ -20930,35 +20930,35 @@ src/main/func_0211147c.c:
     complete
     .text       start:0x0211147c end:0x02111490
 
-src/main/func_02111490.c:
+src/main/ItemInfo_SetUnit.c:
     complete
     .text       start:0x02111490 end:0x021114bc
 
-src/main/func_021114bc.c:
+src/main/ItemInfo_ShowEquipment.c:
     complete
     .text       start:0x021114bc end:0x021114e8
 
-src/main/func_021114e8.c:
+src/main/ItemInfo_ShowAbilityCategory.c:
     complete
     .text       start:0x021114e8 end:0x02111504
 
-src/main/func_02111504.c:
+src/main/ItemInfo_NextAbilityPage.c:
     complete
     .text       start:0x02111504 end:0x02111568
 
-src/main/func_02111568.c:
+src/main/ItemInfo_PreviousAbilityPage.c:
     complete
     .text       start:0x02111568 end:0x021115c8
 
-src/main/func_021115c8.c:
+src/main/ItemInfo_SetComparisonItem.c:
     complete
     .text       start:0x021115c8 end:0x02111624
 
-src/main/func_02111624.c:
+src/main/ItemInfo_GetItem.c:
     complete
     .text       start:0x02111624 end:0x02111634
 
-src/main/func_02111634.c:
+src/main/ItemInfo_SetAbilityCategory.c:
     complete
     .text       start:0x02111634 end:0x02111664
 
@@ -21002,23 +21002,23 @@ src/main/func_02111714.c:
     complete
     .text       start:0x02111714 end:0x0211173c
 
-src/main/func_0211173c.c:
+src/main/ItemInfo_PreviewEquipmentStats.c:
     complete
     .text       start:0x0211173c end:0x02111788
 
-src/main/func_02111788.c:
+src/main/ItemInfo_ClearStatComparison.c:
     complete
     .text       start:0x02111788 end:0x021117b8
 
-src/main/func_02111804.c:
+src/main/ItemInfo_BeginSharedGraphicsLoad.c:
     complete
     .text       start:0x02111804 end:0x02111894
 
-src/main/func_02111894.c:
+src/main/ItemInfo_PollSharedGraphicsLoad.c:
     complete
     .text       start:0x02111894 end:0x02111900
 
-src/main/func_0211195c.c:
+src/main/ItemInfo_GetSharedGraphicsData.c:
     complete
     .text       start:0x0211195c end:0x0211196c
 
@@ -21026,11 +21026,11 @@ src/main/func_0211196c.c:
     complete
     .text       start:0x0211196c end:0x0211198c
 
-src/main/func_02111a24.c:
+src/main/ItemInfo_ClearItemName.c:
     complete
     .text       start:0x02111a24 end:0x02111a50
 
-src/main/func_02111a50.c:
+src/main/ItemInfo_UpdateItemName.c:
     complete
     .text       start:0x02111a50 end:0x02111ad4
 
@@ -21042,15 +21042,15 @@ src/main/func_0210d3cc.c:
     complete
     .text       start:0x0210d3cc end:0x0210d460
 
-src/main/func_02111900.c:
+src/main/ItemInfo_ReleaseSharedGraphics.c:
     complete
     .text       start:0x02111900 end:0x0211195c
 
-src/main/func_0211198c.c:
+src/main/ItemInfo_AreTextTransfersComplete.c:
     complete
     .text       start:0x0211198c end:0x02111a24
 
-src/main/func_021117b8.c:
+src/main/ItemInfo_SetComparisonStats.c:
     complete
     .text       start:0x021117b8 end:0x02111804
 
@@ -21062,19 +21062,19 @@ src/main/func_02106558.c:
     complete
     .text       start:0x02106558 end:0x0210691c
 
-src/main/func_02112054.c:
+src/main/ItemInfo_RunItemViewTask.c:
     complete
     .text       start:0x02112054 end:0x021120f4
 
-src/main/func_021120f4.c:
+src/main/ItemInfo_StartItemViewTask.c:
     complete
     .text       start:0x021120f4 end:0x02112114
 
-src/main/func_02112114.c:
+src/main/ItemInfo_StopItemView.c:
     complete
     .text       start:0x02112114 end:0x0211213c
 
-src/main/func_0211213c.c:
+src/main/ItemInfo_SetItem.c:
     complete
     .text       start:0x0211213c end:0x02112168
 
@@ -21094,23 +21094,23 @@ src/main/func_021121a0.c:
     complete
     .text       start:0x021121a0 end:0x021121b4
 
-src/main/func_021121b4.c:
+src/main/ItemInfo_IsMenuTransitionIdle.c:
     complete
     .text       start:0x021121b4 end:0x021121c0
 
-src/main/func_021121c0.c:
+src/main/ItemInfo_IsReady.c:
     complete
     .text       start:0x021121c0 end:0x021121d0
 
-src/main/func_021121d0.c:
+src/main/ItemInfo_GetDetailView.c:
     complete
     .text       start:0x021121d0 end:0x021121e0
 
-src/main/func_021121e0.c:
+src/main/ItemInfo_GetDetailTransitionState.c:
     complete
     .text       start:0x021121e0 end:0x021121f0
 
-src/main/func_02112334.c:
+src/main/ItemInfo_IsDetailTransitioning.c:
     complete
     .text       start:0x02112334 end:0x02112360
 
@@ -21118,7 +21118,7 @@ src/main/ItemInfo_RequestRefresh.c:
     complete
     .text       start:0x02112360 end:0x02112374
 
-src/main/func_02112374.c:
+src/main/ItemInfo_IsTaskActive.c:
     complete
     .text       start:0x02112374 end:0x02112384
 
@@ -21458,7 +21458,7 @@ src/main/func_021137d4.c:
     complete
     .text       start:0x021137d4 end:0x021138ac
 
-src/main/func_02111ad4.c:
+src/main/ItemInfo_DrawItemStats.c:
     complete
     .text       start:0x02111ad4 end:0x02112054
 
@@ -21506,11 +21506,11 @@ src/main/MslDecimal_IncrementDigits.c:
     complete
     .text       start:0x02017098 end:0x020170e8
 
-src/main/func_02038a58.c:
+src/main/EfxSequenceResource_Release.c:
     complete
     .text       start:0x02038a58 end:0x02038ab4
 
-src/main/func_02038ab4.c:
+src/main/EfxSequenceResource_GetOrCreateCommand.c:
     complete
     .text       start:0x02038ab4 end:0x02038ad8
 
@@ -21546,7 +21546,7 @@ src/main/func_020e168c.c:
     complete
     .text       start:0x020e168c end:0x020e1708
 
-src/main/func_02110504.c:
+src/main/ItemInfo_DrawUnitStats.c:
     complete
     .text       start:0x02110504 end:0x02111274
 
@@ -21998,7 +21998,7 @@ src/main/func_0210cbe8.c:
     complete
     .text       start:0x0210cbe8 end:0x0210cc20
 
-src/main/func_021113b4.c:
+src/main/ItemInfo_StopUnitView.c:
     complete
     .text       start:0x021113b4 end:0x02111458
 
@@ -22350,7 +22350,7 @@ src/main/EfxSequence_Restart.c:
     complete
     .text       start:0x020396a4 end:0x02039838
 
-src/main/func_0203a0e0.c:
+src/main/EfxCommandResource_Reset.c:
     complete
     .text       start:0x0203a0e0 end:0x0203a14c
 
@@ -22754,7 +22754,7 @@ src/main/func_020365e8.c:
     complete
     .text       start:0x020365e8 end:0x02036640
 
-src/main/func_02028198.c:
+src/main/EfxAudio_ReleaseArchive.c:
     complete
     .text       start:0x02028198 end:0x02028278
 
@@ -23090,7 +23090,7 @@ src/main/func_0210b5e4.c:
     complete
     .text       start:0x0210b5e4 end:0x0210b8fc
 
-src/main/func_021122fc.c:
+src/main/ItemInfo_ShowItemComparison.c:
     complete
     .text       start:0x021122fc end:0x02112334
 
@@ -23102,7 +23102,7 @@ src/main/func_020fd948.c:
     complete
     .text       start:0x020fd948 end:0x020fdb9c
 
-src/main/func_021121f0.c:
+src/main/ItemInfo_RequestDetailView.c:
     complete
     .text       start:0x021121f0 end:0x021122fc
 
@@ -23782,7 +23782,7 @@ src/main/func_02032f64.c:
     complete
     .text       start:0x02032f64 end:0x020334f0
 
-src/main/func_02038fbc.c:
+src/main/Efx_UpdateSequenceContexts.c:
     complete
     .text       start:0x02038fbc end:0x020391f4
 
@@ -24235,7 +24235,7 @@ src/main/func_0202d250.c:
     complete
     .text       start:0x0202d250 end:0x0202d574
 
-src/main/func_02039838.c:
+src/main/EfxSequence_Update.c:
     complete
     .text       start:0x02039838 end:0x02039ce4
 

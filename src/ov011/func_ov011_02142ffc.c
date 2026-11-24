@@ -41,8 +41,8 @@ extern void func_0208a780(void *, void *, s32, s32, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void *func_ov011_02143b98(void);
 extern s32 func_0208ac10(void);
-extern void func_02111490(void *);
-extern void func_021114bc(s32);
+extern void ItemInfo_SetUnit(void *);
+extern void ItemInfo_ShowEquipment(s32);
 extern u32 Unit_GetProperty(void *, s32);
 
 #pragma opt_lifetimes off
@@ -105,8 +105,8 @@ c2:
         g->b144 = g->b145;
         g->b145 = g->b145 + 1;
     }
-    func_02111490(*(void **)((u8 *)g->e8 + g->b144 * 0x70));
-    func_021114bc(-1);
+    ItemInfo_SetUnit(*(void **)((u8 *)g->e8 + g->b144 * 0x70));
+    ItemInfo_ShowEquipment(-1);
     g->b146 = 0;
     if (arg > g->b145) arg = g->b145;
     g->b147 = arg;

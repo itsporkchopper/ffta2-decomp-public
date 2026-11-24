@@ -20,7 +20,7 @@ extern u8 data_021327b4[];
 extern u32 data_02132674[];
 extern u8 data_02132d50[];
 extern u8 data_02132c14[];
-extern G6 data_02132634;
+extern G6 gItemInfoState;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
@@ -113,7 +113,7 @@ void func_0210e4cc(u32 sel, O *o)
     MI_CpuCopy8((u8 *)data_02132ae0.w[6] + 0x2d00, data_02132d50, 0x100);
     func_02101d4c(&data_02132b08);
     func_0210289c(&data_02132ae0);
-    data_02132634.fc = data_02132abc.w[6];
+    gItemInfoState.fc = data_02132abc.w[6];
     data_02132abc.w[6] = 0;
 
     if (sel == 0) {
@@ -162,5 +162,5 @@ c3:
     }
     func_0210dd8c();
     func_02102e30(o, 1, data_02132c14);
-    data_02132634.f3c = 1;
+    gItemInfoState.f3c = 1;
 }

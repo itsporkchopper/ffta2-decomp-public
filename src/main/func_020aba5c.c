@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x14]; s32 f14; u8 pad2[0x14]; s32 f2c; u8 pad3[0x20]; void *f50; } S;
 extern S data_02130174;
 extern void *data_0213050c;
-extern void func_02112114(void);
+extern void ItemInfo_StopItemView(void);
 extern void func_020a1b3c(s32);
 extern void *ResourceHeap_Alloc(s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
@@ -14,7 +14,7 @@ void func_020aba5c(void) {
     void *a;
     S *s;
     void **pp;
-    func_02112114();
+    ItemInfo_StopItemView();
     func_020a1b3c(0);
     data_02130174.f14 = 11;
     data_02130174.f2c = 0;

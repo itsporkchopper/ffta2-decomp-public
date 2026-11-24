@@ -7,12 +7,12 @@ typedef struct {
     s32 f10 : 1;
 } Self;
 
-extern void func_021114bc(s32);
+extern void ItemInfo_ShowEquipment(s32);
 extern void UiTextPanel_HideById(s32);
 
 void func_ov011_021349b0(Self *self) {
     if (self->f9) {
-        func_021114bc(-1);
+        ItemInfo_ShowEquipment(-1);
     }
     if (self->f10) {
         UiTextPanel_HideById(0x20);

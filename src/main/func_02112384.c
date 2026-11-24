@@ -11,7 +11,7 @@ typedef struct {
     s32 f44;
 } G;
 
-extern struct { u8 pad[4]; u16 f4; } data_02132634;
+extern struct { u8 pad[4]; u16 f4; } gItemInfoState;
 extern struct {
     u8 pad0[0x14];
     s32 f14;
@@ -56,7 +56,7 @@ void func_02112384(void)
     u32 v;
     u32 j;
 
-    hd = *ItemData_GetRecord(data_02132634.f4);
+    hd = *ItemData_GetRecord(gItemInfoState.f4);
     pp[0] = Mem_AllocByCategory(data_02132704.f14, 0);
     MI_CpuCopy8(data_02132704.f18, pp[0], data_02132704.f14);
     B = Mem_AllocByCategory(data_02132704.f3c, 0);
@@ -99,7 +99,7 @@ done:;
         }
         if (ok != 0) {
             v = UnitData_GetProperty(0, ch, hd + 0x8f);
-            if (data_02132634.f4 == 0) v = 0;
+            if (gItemInfoState.f4 == 0) v = 0;
             j = 0;
             goto c1;
 b1:

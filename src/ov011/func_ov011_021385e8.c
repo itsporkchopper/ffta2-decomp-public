@@ -62,7 +62,7 @@ extern void func_ov011_021348c8(Self *);
 extern void HitRects_Register(void *);
 extern void func_ov011_021349ec(Self *);
 extern void func_ov011_021383ac(Self *);
-extern s32 func_02112334(void);
+extern s32 ItemInfo_IsDetailTransitioning(void);
 extern s32 func_02101b84(void);
 extern void func_ov011_0213855c(Self *);
 extern s32 HelpWindow_IsReady(void);
@@ -109,7 +109,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
         func_ov011_021383ac(self);
         break;
     case 8: {
-        s32 v = func_02112334() == 1 ? 0 : (v = 0, 1);
+        s32 v = ItemInfo_IsDetailTransitioning() == 1 ? 0 : (v = 0, 1);
         Msg st;
         s32 w;
         if (self->map != 0) {

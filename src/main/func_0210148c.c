@@ -31,14 +31,14 @@ extern void func_020aba5c(void);
 extern void func_020abad0(void);
 extern s32 func_020abb44(void);
 extern s32 func_020ebcf8(void);
-extern void func_021120f4(void);
-extern void func_02112114(void);
-extern s32 func_021121c0(void);
-extern s32 func_02112374(void);
+extern void ItemInfo_StartItemViewTask(void);
+extern void ItemInfo_StopItemView(void);
+extern s32 ItemInfo_IsReady(void);
+extern s32 ItemInfo_IsTaskActive(void);
 extern void func_02112884(void);
 extern void func_021128b4(void);
-extern void func_021113b4(void);
-extern void func_02111394(void);
+extern void ItemInfo_StopUnitView(void);
+extern void ItemInfo_StartUnitViewTask(void);
 extern void Shop_OpenSelectedPreview(void);
 extern s32 Shop_IsPreviewReady(void);
 extern void func_ov008_02138cc0(void);
@@ -66,7 +66,7 @@ c3:
     switch (mode) {
     case 0:
         func_020ab9d0();
-        WAIT_Z(func_021121c0);
+        WAIT_Z(ItemInfo_IsReady);
         break;
     case 1:
         func_020ab9e0();
@@ -74,7 +74,7 @@ c3:
         break;
     case 2:
         func_020aba4c();
-        WAIT_Z(func_021121c0);
+        WAIT_Z(ItemInfo_IsReady);
         break;
     case 3:
         func_020aba5c();
@@ -86,34 +86,34 @@ c3:
         break;
     case 5:
         func_02101304();
-        func_021120f4();
-        WAIT_Z(func_021121c0);
+        ItemInfo_StartItemViewTask();
+        WAIT_Z(ItemInfo_IsReady);
         break;
     case 6:
-        func_02112114();
+        ItemInfo_StopItemView();
         func_020a1b3c(2);
         func_0210137c();
         WAIT_Z(func_020ebcf8);
         break;
     case 7:
-        func_02112114();
-        WAIT_NZ(func_02112374);
+        ItemInfo_StopItemView();
+        WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         func_020a1b3c(4);
         func_02112884();
-        WAIT_Z(func_021121c0);
+        WAIT_Z(ItemInfo_IsReady);
         break;
     case 8:
         func_021128b4();
-        WAIT_NZ(func_02112374);
+        WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         func_020a1b3c(4);
-        func_021120f4();
-        WAIT_Z(func_021121c0);
+        ItemInfo_StartItemViewTask();
+        WAIT_Z(ItemInfo_IsReady);
         break;
     case 9:
         func_021128b4();
-        WAIT_NZ(func_02112374);
+        WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         func_020a1b3c(2);
         func_0210137c();
@@ -133,55 +133,55 @@ c3:
         break;
     case 12:
         func_ov008_02138cc0();
-        func_021120f4();
-        WAIT_Z(func_021121c0);
+        ItemInfo_StartItemViewTask();
+        WAIT_Z(ItemInfo_IsReady);
         break;
     case 13:
-        func_02112114();
-        WAIT_NZ(func_02112374);
+        ItemInfo_StopItemView();
+        WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         Shop_OpenSelectedPreview();
         WAIT_Z(Shop_IsPreviewReady);
         break;
     case 14:
         func_021128b4();
-        WAIT_NZ(func_02112374);
+        WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         func_020a1b3c(4);
         Shop_OpenSelectedPreview();
         WAIT_Z(Shop_IsPreviewReady);
         break;
     case 15:
-        func_021113b4();
-        WAIT_NZ(func_02112374);
+        ItemInfo_StopUnitView();
+        WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         func_020a1b3c(4);
         func_02112884();
-        WAIT_Z(func_021121c0);
+        WAIT_Z(ItemInfo_IsReady);
         break;
     case 16:
         func_021128b4();
-        WAIT_NZ(func_02112374);
+        WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         func_020a1b3c(4);
-        func_02111394();
-        WAIT_Z(func_021121c0);
+        ItemInfo_StartUnitViewTask();
+        WAIT_Z(ItemInfo_IsReady);
         break;
     case 17:
-        func_021113b4();
-        WAIT_NZ(func_02112374);
+        ItemInfo_StopUnitView();
+        WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         func_020a1b3c(4);
-        func_021120f4();
-        WAIT_Z(func_021121c0);
+        ItemInfo_StartItemViewTask();
+        WAIT_Z(ItemInfo_IsReady);
         break;
     case 18:
-        func_02112114();
-        WAIT_NZ(func_02112374);
+        ItemInfo_StopItemView();
+        WAIT_NZ(ItemInfo_IsTaskActive);
         p->cb(1);
         func_020a1b3c(4);
-        func_02111394();
-        WAIT_Z(func_021121c0);
+        ItemInfo_StartUnitViewTask();
+        WAIT_Z(ItemInfo_IsReady);
         break;
     }
     goto e1;

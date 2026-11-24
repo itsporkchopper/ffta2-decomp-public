@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0xc]; u8 *fc; } G1;
 typedef struct { u8 pad[0x1c]; u8 *f1c; } G2;
-extern G1 data_02132634;
+extern G1 gItemInfoState;
 extern G2 data_02132ae0;
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -25,7 +25,7 @@ void func_0210e294(u32 sel0, u32 v)
     default: return;
     }
     t = func_0210dd54(v);
-    g = data_02132634.fc + (((t >> 2) << 6) + (((u32)t << 30) >> 27)) * 0x20;
+    g = gItemInfoState.fc + (((t >> 2) << 6) + (((u32)t << 30) >> 27)) * 0x20;
     MI_CpuCopy8(g, buf, 0x80);
     MI_CpuCopy8(g + 0x400, buf + 0x80, 0x80);
     MI_CpuCopy8(g + 0x80, buf + 0x100, 0x80);

@@ -58,8 +58,8 @@ extern u8 *data_02128b80;
 extern void Efx_CopyInstanceStateToContext(P *);
 extern void func_02029310(u32);
 extern void func_0202fe54(void);
-extern s32 func_02038fbc(u32);
-extern void func_02038f6c(void);
+extern s32 Efx_UpdateSequenceContexts(u32);
+extern void Efx_ClearSequencesAndRequestHandleRelease(void);
 extern void Efx_SelectSequenceResource(u32);
 extern void EfxCommon_UnregisterInstance(P *);
 extern void Efx_ReleaseInstance(P *);
@@ -132,8 +132,8 @@ body:
             p->b1eb = 0;
         }
         func_02029310(0x2000);
-        if (func_02038fbc(0x2000) == 0) {
-            func_02038f6c();
+        if (Efx_UpdateSequenceContexts(0x2000) == 0) {
+            Efx_ClearSequencesAndRequestHandleRelease();
             switch (p->f1ec) {
             case 0:
                 p->b1f1 = 0;
@@ -194,8 +194,8 @@ body:
         break;
     case 6:
         func_02029310(0x2000);
-        if (func_02038fbc(0x2000) == 0) {
-            func_02038f6c();
+        if (Efx_UpdateSequenceContexts(0x2000) == 0) {
+            Efx_ClearSequencesAndRequestHandleRelease();
             p->b1ed = 4;
         }
         p->b1ed = 5;

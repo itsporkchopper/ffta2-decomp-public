@@ -32,7 +32,7 @@ extern struct { u8 pad[0xc]; s8 b0c; } *data_02128f44;
 extern struct { u8 pad[0x34]; u32 f34; } data_0212876c;
 extern u8 data_021287a0[];
 extern u32 *data_02128b80;
-extern struct { u8 pad[0x10]; u32 f10; } *data_02128b7c;
+extern struct { u8 pad[0x10]; u32 f10; } *gEfxCurrentNode;
 
 s32 func_02030e0c(O *o, S *s, s32 t)
 {
@@ -164,6 +164,6 @@ cond:
     o->f1e0 = o->f3c;
     o->f1dc = o->f38;
     if (o->f10->b44 == 0) func_0202fc14(1, o);
-    o->f1e8 = data_02128b7c->f10;
+    o->f1e8 = gEfxCurrentNode->f10;
     return 1;
 }

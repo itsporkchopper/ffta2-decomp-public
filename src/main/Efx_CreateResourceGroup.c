@@ -11,7 +11,7 @@ extern void *data_02128b74;
 extern A *Mem_AllocByCategory(u32 size, u32 z);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_02036744(void);
-extern void func_0203887c(void);
+extern void EfxSequenceResource_InitTable(void);
 extern void func_02028db8(void);
 extern void func_0202f3bc(void);
 extern void func_0202bbbc(void);
@@ -42,7 +42,7 @@ A *Efx_CreateResourceGroup(A *prototype)
     data_02128f1c = (u8 *)group + 0x10;
     func_02036744();
     data_02128f34 = (u8 *)group + 0x1c;
-    func_0203887c();
+    EfxSequenceResource_InitTable();
     data_02128b64 = (u8 *)group + 0x220;
     func_02028db8();
     data_02128b84 = (u8 *)group + 0x224;
