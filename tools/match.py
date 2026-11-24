@@ -386,12 +386,36 @@ def _check(func: str, src: Path | None, mwcc: str, quiet: bool = False, obj: Pat
     return False
 
 
+def build_asm_ref(ref: Path) -> None:
+    """Disassemble the whole ROM into `ref` with the current symbol names.
+    dsd dis skips code a delinks.txt file entry covers, so it runs on a copy
+    of the config whose delinks.txt files keep only their section headers."""
+    import shutil
+    # Same depth as config/usa/arm9: config.yaml's paths are relative.
+    tmp = ROOT / "extern" / f"asm_ref_config.{os.getpid()}" / "arm9"
+    shutil.rmtree(tmp.parent, ignore_errors=True)
+    tmp.parent.mkdir(parents=True)
+    shutil.copytree(CONFIG, tmp)
+    for d in tmp.rglob("delinks.txt"):
+        head = []
+        for line in d.read_text().splitlines():
+            if line and not line[0].isspace():
+                break
+            head.append(line)
+        d.write_text("\n".join(head).rstrip("\n") + "\n")
+    out = ref.with_name(ref.name + ".new")
+    shutil.rmtree(out, ignore_errors=True)
+    subprocess.run([str(TOOLS / "dsd"), "dis", "--config-path", str(tmp / "config.yaml"),
+                    "--asm-path", str(out), "--ual"], check=True, capture_output=True)
+    shutil.rmtree(tmp.parent, ignore_errors=True)
+    out.rename(ref)
+
+
 def asm_lines(func: str) -> list[str] | None:
     """The function's reference disassembly lines, or None if not found."""
     ref = ROOT / "build/asm_ref"
     if not ref.exists():
-        subprocess.run([str(TOOLS / "dsd"), "dis", "--config-path", str(CONFIG / "config.yaml"),
-                        "--asm-path", str(ref), "--ual"], check=True, capture_output=True)
+        build_asm_ref(ref)
     pat = re.compile(rf"^\s+(arm|thumb)_func_start {re.escape(func)}$")
     for f in sorted(ref.glob("*.s")):
         lines = f.read_text().splitlines()
