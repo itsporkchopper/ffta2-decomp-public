@@ -1,0 +1,43 @@
+{
+  "status": "PASS_FINAL_ENCLOSURE_WITH_EXACT_SCOPED_GO_UNCHANGED",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "author_metadata": {
+    "path": "bounded_bss_remaining_01_final_metadata.json",
+    "sha256": "654de478ef2b9c2b64b7c7af327bca1f3b54fef7fea73074fb61017697ad6188",
+    "bytes": 4995
+  },
+  "author_inventory": {
+    "path": "bounded_bss_remaining_01_inventory.tsv",
+    "sha256": "39a1a8ff982863eff38cf75eab1c4048f2081300534c564a59a890ff12a2fea0",
+    "bytes": 28765
+  },
+  "author_inventory_entries_verified": 207,
+  "author_core_pins_verified": 17,
+  "scoped_proofs": {
+    "path": "bounded_bss_remaining_01_independent_proofs.json",
+    "sha256": "e43507d8e11b81d21c20858763ecba729705f4ec922ee642a9606be5e6c9e6a4",
+    "bytes": 9111
+  },
+  "sort_X_old_drop_and_research_row_preserved_exact": true,
+  "historical_ledger_copy_exact_and_current_ClanPub10_bridge_exact": true,
+  "historical_rows": 3026,
+  "current_rows": 3036,
+  "historical_ledger_sha256": "0cf655196975309bf234c6acd9f2bfa040312ee9e21400031137b096f2bb5800",
+  "current_ledger_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd",
+  "bridge_exact_table": {
+    "path": "clan_pub_extra_02_out.tsv",
+    "sha256": "490c68d723ba1bf9616cb610361eec534476523dbd005b4d83a49592d3111f43",
+    "bytes": 3119
+  },
+  "reviewer_stage_guard": {
+    "chunk": "1de293",
+    "exit_code": 1,
+    "boundary": "After inventory/core verification, before any output: historical3026-row ledger copy is not later3036 current ledger. Exact current=historical+approvedClanPub10 closes bridge, no source/graph/compiler replay."
+  },
+  "sort_X_new_acceptance_matches_exact_table": true,
+  "source_compiler_native_graph_or_DSD_replays": 0
+}

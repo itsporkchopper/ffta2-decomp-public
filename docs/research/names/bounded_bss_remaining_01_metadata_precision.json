@@ -1,0 +1,30 @@
+{
+  "frozen_contract_sha256": "6ac623f39e8ae5a9de8a47cf84238f0978a1cd349ae6c1d353ec662eac61f86f",
+  "frozen_symbol_count": 9949,
+  "actual_complete_raw_allkind_rows": 9952,
+  "strict_parser_omissions": [
+    {
+      "path": "bounded_bss_remaining_01_namespace/config/usa/arm9/overlays/ov013/symbols.txt",
+      "line": 194,
+      "row": "data_ov013_0213ebdc kind:bss addr:0x0213ebdc ambiguous"
+    },
+    {
+      "path": "bounded_bss_remaining_01_namespace/config/usa/arm9/overlays/ov013/symbols.txt",
+      "line": 195,
+      "row": "data_ov013_0213ec1c kind:bss addr:0x0213ec1c ambiguous"
+    },
+    {
+      "path": "bounded_bss_remaining_01_namespace/config/usa/arm9/overlays/ov013/symbols.txt",
+      "line": 196,
+      "row": "data_ov013_0213ec3c kind:bss addr:0x0213ec3c ambiguous"
+    }
+  ],
+  "reason": "Full-line parser excludes3 ov013 ambiguous-suffixed BSS rows; this is neither same-address alias deduplication nor an absence claim. All21 raw symbol tables were preserved byteexact and guard every row.",
+  "targets_and_successors_in_main_or_ov004_unaffected": true,
+  "casefold_portable_names_checked_against_all9952_raw_names_and_all_source_header_ASM_tokens": true,
+  "correct_proved_bytes": 250,
+  "correct_unknown_bytes": 64,
+  "complete_helper_stdout_history": "Successful complete helper exit0 emitted a static 66unknownbytes footer; body contract boundaries total64. Footer is a reporting typo only; frozen primary and contract unchanged.",
+  "original_actual_stdout": "primary 2029a88f9a157b8e0854f64309bb40ec56fbaa4145e1731ea5e2b1953cb91e95 29models/24base_literals/5conditionalnames/66unknownbytes",
+  "compiler_native_production_changes": 0
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PASS_AUTHOR_FROZEN_FIVE_PROPOSALS_PENDING_INDEPENDENT_APPROVAL",
+  "function_aliases": 0,
+  "existing_BSS_names": 5,
+  "raw_tail_boundaries": 5,
+  "new_raw_anchors_not_descriptive_progress": true,
+  "source_reference_containers": 24,
+  "full_brief_covered_source_ROM_models": 29,
+  "all21_tables_and_images": true,
+  "actual_raw_symbols": 9952,
+  "strict_parsed_symbols": 9949,
+  "mandatory_metadata_precision": {
+    "path": "bounded_bss_remaining_01_metadata_precision.json",
+    "sha256": "50cb82f6e7a90bd542e003b912a37f3984992a936f8fb3ec57f39ef3172258c1",
+    "bytes": 1667
+  },
+  "qualified_base_literals": 24,
+  "real_tail_or_interior_refs": 0,
+  "source_identifier_edits": 59,
+  "source_moves": 0,
+  "proved_bytes": 250,
+  "unknown_bytes": 64,
+  "preserved_canonical_drops": 1,
+  "formal_drop_resolutions_proposed": 1,
+  "compiler_native_DSD_build_Git_or_production_commands_by_author": 0,
+  "Root_DSD_preview_only": true,
+  "current_application_or_gate_claim": false,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

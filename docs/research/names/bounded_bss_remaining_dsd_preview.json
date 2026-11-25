@@ -1,0 +1,91 @@
+{
+  "status": "INSTALLED_DSD_PREVIEW_ONLY_NO_PRODUCTION_CHANGES_OR_NAME_APPROVAL",
+  "dsd_sha256": "1bbb57fe66a37123a7e9a64459b174956ea69ea103ad3dfd2766f18ca63057c7",
+  "input_and_projected_tables": {
+    "config/usa/arm9/symbols.txt": [
+      "6d5c604361d4c9145e9b051068f400f02e42f35180519b66289addc927071f00",
+      "28ebba50a71c067998b7946fc6db98f57a851874b5a2e30e4d3f19d227da75bf"
+    ],
+    "config/usa/arm9/overlays/ov004/symbols.txt": [
+      "f0ef7ed5f412c3795e3f2504d4ad1122c3bd557978b8a77c5dd8c69395f31359",
+      "0dc26ebc47e1f129c18cbc78ab6306653865c26d1405be28545df3a28b53e141"
+    ]
+  },
+  "sections": [
+    {
+      "object": "_dsd_gap@main_28.o",
+      "index": 3,
+      "unchanged_geometry": [
+        8,
+        3,
+        0,
+        71828,
+        1
+      ]
+    },
+    {
+      "object": "_dsd_gap@main_29.o",
+      "index": 3,
+      "unchanged_geometry": [
+        8,
+        3,
+        0,
+        11780,
+        1
+      ]
+    },
+    {
+      "object": "_dsd_gap@ov004_2.o",
+      "index": 1,
+      "unchanged_geometry": [
+        8,
+        3,
+        0,
+        32,
+        1
+      ]
+    }
+  ],
+  "pointer_or_field_splits": [
+    {
+      "old": "data_0213163e",
+      "object": "_dsd_gap@main_29.o",
+      "old_extent": 6,
+      "proved_prefix_candidate_bytes": 2,
+      "anonymous_bytes": 4,
+      "anonymous_symbol": "data_02131640"
+    },
+    {
+      "old": "data_ov004_0213e0c0",
+      "object": "_dsd_gap@ov004_2.o",
+      "old_extent": 8,
+      "proved_prefix_candidate_bytes": 4,
+      "anonymous_bytes": 4,
+      "anonymous_symbol": "data_ov004_0213e0c4"
+    },
+    {
+      "old": "data_02130fc8",
+      "object": "_dsd_gap@main_29.o",
+      "old_extent": 232,
+      "proved_prefix_candidate_bytes": 228,
+      "anonymous_bytes": 4,
+      "anonymous_symbol": "data_021310ac"
+    },
+    {
+      "old": "data_02120aa0",
+      "object": "_dsd_gap@main_28.o",
+      "old_extent": 32,
+      "proved_prefix_candidate_bytes": 4,
+      "anonymous_bytes": 28,
+      "anonymous_symbol": "data_02120aa4"
+    },
+    {
+      "old": "data_0212199c",
+      "object": "_dsd_gap@main_28.o",
+      "old_extent": 36,
+      "proved_prefix_candidate_bytes": 12,
+      "anonymous_bytes": 24,
+      "anonymous_symbol": "data_021219a8"
+    }
+  ]
+}

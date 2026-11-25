@@ -1,0 +1,313 @@
+{
+  "status": "PASS_EXACT_FIVE_BOUNDED_BSS_ROLE_SCREEN",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "input_pins": [
+    {
+      "path": "bounded_bss_remaining_01_out.tsv",
+      "sha256": "9ab39ad8ba273c2b5ae80bff18b84301801813457a6a64945832c334caa7e035",
+      "bytes": 1807
+    },
+    {
+      "path": "bounded_bss_remaining_01_boundaries.tsv",
+      "sha256": "7978030095776e861a48a3a103cd85544e2d8b3ef0ef7616ce28cb7c87e32a2b",
+      "bytes": 708
+    },
+    {
+      "path": "bounded_bss_remaining_01_boundary_contract.json",
+      "sha256": "6ac623f39e8ae5a9de8a47cf84238f0978a1cd349ae6c1d353ec662eac61f86f",
+      "bytes": 2017051
+    }
+  ],
+  "brief_receipts_verified": 29,
+  "source_reference_containers": 24,
+  "hypothetical_identifier_edits": 59,
+  "no_source_moves": true,
+  "qualified_original_base_references": [
+    [
+      "data_02120aa0",
+      "main",
+      33617200,
+      "main",
+      34736800
+    ],
+    [
+      "data_02120aa0",
+      "main",
+      33617240,
+      "main",
+      34736800
+    ],
+    [
+      "data_0212199c",
+      "main",
+      33663260,
+      "main",
+      34740636
+    ],
+    [
+      "data_0212199c",
+      "main",
+      33663384,
+      "main",
+      34740636
+    ],
+    [
+      "data_0212199c",
+      "main",
+      33663432,
+      "main",
+      34740636
+    ],
+    [
+      "data_02130fc8",
+      "main",
+      34281800,
+      "main",
+      34803656
+    ],
+    [
+      "data_02130fc8",
+      "main",
+      34281880,
+      "main",
+      34803656
+    ],
+    [
+      "data_02130fc8",
+      "main",
+      34281984,
+      "main",
+      34803656
+    ],
+    [
+      "data_02130fc8",
+      "main",
+      34282428,
+      "main",
+      34803656
+    ],
+    [
+      "data_02130fc8",
+      "main",
+      34283692,
+      "main",
+      34803656
+    ],
+    [
+      "data_02130fc8",
+      "main",
+      34286248,
+      "main",
+      34803656
+    ],
+    [
+      "data_02130fc8",
+      "main",
+      34286480,
+      "main",
+      34803656
+    ],
+    [
+      "data_02130fc8",
+      "main",
+      34286884,
+      "main",
+      34803656
+    ],
+    [
+      "data_02130fc8",
+      "main",
+      34288100,
+      "main",
+      34803656
+    ],
+    [
+      "data_0213163e",
+      "main",
+      34437052,
+      "main",
+      34805310
+    ],
+    [
+      "data_0213163e",
+      "main",
+      34446160,
+      "main",
+      34805310
+    ],
+    [
+      "data_ov004_0213e0c0",
+      "ov004",
+      34813432,
+      "ov004",
+      34857152
+    ],
+    [
+      "data_ov004_0213e0c0",
+      "ov004",
+      34813504,
+      "ov004",
+      34857152
+    ],
+    [
+      "data_ov004_0213e0c0",
+      "ov004",
+      34813540,
+      "ov004",
+      34857152
+    ],
+    [
+      "data_ov004_0213e0c0",
+      "ov004",
+      34813696,
+      "ov004",
+      34857152
+    ],
+    [
+      "data_ov004_0213e0c0",
+      "ov004",
+      34813932,
+      "ov004",
+      34857152
+    ],
+    [
+      "data_ov004_0213e0c0",
+      "ov004",
+      34814112,
+      "ov004",
+      34857152
+    ],
+    [
+      "data_ov004_0213e0c0",
+      "ov004",
+      34814324,
+      "ov004",
+      34857152
+    ],
+    [
+      "data_ov004_0213e0c0",
+      "ov004",
+      34814428,
+      "ov004",
+      34857152
+    ]
+  ],
+  "aligned_numeric_image_matches": 24,
+  "images": 21,
+  "tail_or_interior_targets": 0,
+  "proved_bytes": 250,
+  "unknown_tail_bytes": 64,
+  "installed_DSD_objects_independently_checked": [
+    {
+      "object": "_dsd_gap@main_28.o",
+      "before_sha256": "53723276ddf38cb43d2a6d8e7d42bb678083bcc73b66e7c4b8445da961fba773",
+      "after_sha256": "7adffc826d1febabf39a61cde35d929beb995fd9f18ea595108e052f416669f2",
+      "all_other_symbols_and_relocations_exact": true,
+      "sections_geometry_and_PROGBITS_exact": true
+    },
+    {
+      "object": "_dsd_gap@main_29.o",
+      "before_sha256": "4bc4a352a669902caf77f6808ccd37ca42e363ce4140ea46c253bb1191ec51d1",
+      "after_sha256": "e9244f97835572bde84e1550427a2bdc7a46dcf7dc78dbeea2da42089bea65b4",
+      "all_other_symbols_and_relocations_exact": true,
+      "sections_geometry_and_PROGBITS_exact": true
+    },
+    {
+      "object": "_dsd_gap@ov004_2.o",
+      "before_sha256": "c673cacf62bbc9f31c670e67aae1ccc493ce9c431599a83214a88a01235e7838",
+      "after_sha256": "b78ff230867de4e8f5ec351677f3b3b80b4951f15c9bec26aee6134e79bcd91a",
+      "all_other_symbols_and_relocations_exact": true,
+      "sections_geometry_and_PROGBITS_exact": true
+    }
+  ],
+  "canonical_resolution": {
+    "old_row_number": 2002,
+    "old_row_exact_utf8": "data\tdata_0213163e\t\tdrop\tOnly two-byte sort-center X scalar is proved inside configured6byte interval ending at named gUiWindows; remaining4bytes unclassified; defer pending whole-interval or separately reviewed bounded-symbol evidence.\n",
+    "old_row_with_LF_sha256": "765b894a21cdd7af19b8e4ed3ea37838ca23db8180e02fc58f130e367b603f3c",
+    "old_row_without_LF_sha256": "9f9c410fed1a6f967dccfb877ea00c8af316e9fb4d0b4d66a0a9426fe61dd8a8",
+    "current_ledger_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd",
+    "current_rows": 3036,
+    "prospective_append_sha256": "6c60c6d99d403a22f0655451e4441ae77a0827e6d855bad7fe9066a2be3a47e3",
+    "old_row_preserved_exact": true,
+    "one_new_resolution": "data_0213163e",
+    "prior_unresolved_IDs": 83,
+    "future_unresolved_IDs": 82
+  },
+  "individual_roles": [
+    {
+      "old": "data_0213163e",
+      "proposed": "gBattleScriptSortCenterX",
+      "bytes": 2,
+      "decision": "SUPPORT_EXACT_BOUNDARY_CONDITIONAL_NAME",
+      "role": "X halfword paired with gBattleScriptSortCenterY: producer truncates mean projected X to u16 and quadrant consumer reads s16; original signedness/prototypes unchanged."
+    },
+    {
+      "old": "data_ov004_0213e0c0",
+      "proposed": "gAuctionSpriteSystem",
+      "bytes": 4,
+      "decision": "SUPPORT_EXACT_BOUNDARY_CONDITIONAL_NAME",
+      "role": "Pointer published after Auction sprite-resource cache/animation-manager/task initialization, used for contexts/commands and paused update task, cleared after destruction; pointee allocation 0xa4e4 is distinct from this four-byte BSS word."
+    },
+    {
+      "old": "data_02130fc8",
+      "proposed": "gUiObjectRegistry",
+      "bytes": 228,
+      "decision": "SUPPORT_EXACT_BOUNDARY_CONDITIONAL_NAME",
+      "role": "Whole registry: 28 registered-object pointers at +0, 28 ordered-object pointers at +0x70 and u32 count at +0xe0; initializer clears exactly0xe4 bytes."
+    },
+    {
+      "old": "data_02120aa0",
+      "proposed": "gCardEnabled",
+      "bytes": 4,
+      "decision": "SUPPORT_EXACT_BOUNDARY_CONDITIONAL_NAME",
+      "role": "Raw u32 written verbatim by CARD_Enable and returned verbatim by CARD_IsEnabled; not normalized to a Boolean."
+    },
+    {
+      "old": "data_0212199c",
+      "proposed": "gFndHeapRootList",
+      "bytes": 12,
+      "decision": "SUPPORT_EXACT_BOUNDARY_CONDITIONAL_NAME",
+      "role": "Foundation heap root list: head +0, tail +4, u16 count +8, u16 link offset +10; init and heap-parent/containment search establish full12-byte record, separate from child heap lists."
+    }
+  ],
+  "CARD_contract": "Raw u32 is stored and returned verbatim; no Boolean normalization, range, external state, hardware-enable or lifecycle guarantee inferred.",
+  "symbol_count_precision": {
+    "frozen_contract_scalar": 9949,
+    "independent_all_kind_raw_rows": 9952,
+    "actual_counts": {
+      "function": 7626,
+      "data": 1558,
+      "label": 6,
+      "bss": 762
+    },
+    "all_raw_same_address_alias_rows_retained": true,
+    "all_five_target_intervals_no_alias_or_interior_row": true,
+    "author_additive_count_clarification_pending": false
+  },
+  "scope": "Conditional names/boundaries and append-only historical-drop closure only. Explicit guarded writer/production/application/native/selftests/ROM gate remain Root responsibility. No compiler/native/DSD replay or production/Git/cache writes.",
+  "metadata_precision": {
+    "path": "bounded_bss_remaining_01_metadata_precision.json",
+    "sha256": "50cb82f6e7a90bd542e003b912a37f3984992a936f8fb3ec57f39ef3172258c1",
+    "bytes": 1667
+  },
+  "checked_writer": {
+    "path": "bounded_bss_remaining_writer.py",
+    "sha256": "616afa9dcd8478f020df87ea6988bce9e290644751fbb45f9a1a3fc4ec1075e4",
+    "bytes": 6489
+  },
+  "reviewer_guard_history": {
+    "original_helper": {
+      "path": "bounded_bss_remaining_01_independent_check_initial_ELF_guard.py",
+      "sha256": "f65048115affc014f682647da13958bf4d654042e609773355bd235dccef003f",
+      "bytes": 10848
+    },
+    "actual_session": 45209,
+    "actual_exit": 1,
+    "chunk": "b76e61",
+    "cause": "Overstrict equality incorrectly included symtab/string-table size despite five required new symbols. Corrected guard retains all PROGBITS/NOBITS geometry/data equality, exact expected symbol multiset and normalized relocation equality. No DSD/native/compiler replay."
+  }
+}

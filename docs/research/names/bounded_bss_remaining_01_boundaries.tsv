@@ -1,0 +1,6 @@
+module	old_symbol	proposed_name	start	end	proved_bytes	anonymous_boundary	exact_insert_row	unknown_tail_bytes
+main	data_0213163e	gBattleScriptSortCenterX	0x213163e	0x2131640	2	data_02131640	data_02131640 kind:bss addr:0x02131640	4
+ov004	data_ov004_0213e0c0	gAuctionSpriteSystem	0x213e0c0	0x213e0c4	4	data_ov004_0213e0c4	data_ov004_0213e0c4 kind:bss addr:0x0213e0c4	4
+main	data_02130fc8	gUiObjectRegistry	0x2130fc8	0x21310ac	228	data_021310ac	data_021310ac kind:bss addr:0x021310ac	4
+main	data_02120aa0	gCardEnabled	0x2120aa0	0x2120aa4	4	data_02120aa4	data_02120aa4 kind:bss addr:0x02120aa4	28
+main	data_0212199c	gFndHeapRootList	0x212199c	0x21219a8	12	data_021219a8	data_021219a8 kind:bss addr:0x021219a8	24

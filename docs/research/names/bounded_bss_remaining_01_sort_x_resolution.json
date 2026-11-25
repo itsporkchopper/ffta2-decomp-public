@@ -1,0 +1,53 @@
+{
+  "status": "EXPLICIT_NEW_RESOLUTION_PROPOSAL_REQUIRES_INDEPENDENT_APPROVAL",
+  "old_canonical_row": {
+    "line": 2002,
+    "row": "data\tdata_0213163e\t\tdrop\tOnly two-byte sort-center X scalar is proved inside configured6byte interval ending at named gUiWindows; remaining4bytes unclassified; defer pending whole-interval or separately reviewed bounded-symbol evidence.",
+    "row_sha256": "9f9c410fed1a6f967dccfb877ea00c8af316e9fb4d0b4d66a0a9426fe61dd8a8",
+    "file_sha256": "0cf655196975309bf234c6acd9f2bfa040312ee9e21400031137b096f2bb5800"
+  },
+  "old_full_current_ledger_copy": "bounded_bss_remaining_01_namespace/docs/research/names/verified-2026-11-23.tsv",
+  "old_exact_research_candidate": {
+    "old": "data_0213163e",
+    "module": "main",
+    "current_row": "data_0213163e kind:bss addr:0x0213163e",
+    "configured_slice_bytes": 6,
+    "prior_proved_prefix_bytes": 2,
+    "candidate_boundary": "0x02131640",
+    "excluded_bytes_until_existing_successor": 4,
+    "existing_successor": {
+      "module": "main",
+      "name": "gUiWindows",
+      "kind": "bss",
+      "address": 34805316,
+      "path": "config/usa/arm9/symbols.txt",
+      "line": "gUiWindows kind:bss addr:0x02131644"
+    },
+    "role_from_prior_evidence": "Two-byte sort-center X scalar",
+    "source_table": {
+      "path": "build/research/names/naming-pass1/script_extra_09_unresolved.tsv",
+      "sha256": "927fb8f046a4f6cd89359e96f0581a23d6908d40aa28bbc0c65225de1d2bf410",
+      "bytes": 3447
+    },
+    "exact_prior_rows": [
+      {
+        "line": 21,
+        "text": "data_0213163e\tReview14 drop:two-byte X-center scalar proved but configured6-byte interval ending at named gUiWindows leaves4bytes unclassified.\tRequire whole-interval ownership evidence or separately reviewed bounded-symbol solution; keep final name blank."
+      }
+    ],
+    "canonical_rows": [
+      {
+        "line": 2002,
+        "text": "data\tdata_0213163e\t\tdrop\tOnly two-byte sort-center X scalar is proved inside configured6byte interval ending at named gUiWindows; remaining4bytes unclassified; defer pending whole-interval or separately reviewed bounded-symbol evidence."
+      }
+    ],
+    "remaining_obligation": "HAS canonical historical drop;explicit separate resolution required",
+    "approved_name": null,
+    "adoption_approved": false
+  },
+  "new_exact_row": "data\tdata_0213163e\tgBattleScriptSortCenterX\tfix\tX halfword paired with gBattleScriptSortCenterY: producer truncates mean projected X to u16 and quadrant consumer reads s16; original signedness/prototypes unchanged. Rename conditional on distinct BSS data_02131640 boundary; following 4 bytes remain unclassified. Separately reviewed resolution of preserved canonical drop2002; old row stays unchanged.",
+  "original_blocker": "Old6-byte automatic symbol includes only2 proved X bytes plus4 unknown bytes.",
+  "addressed_by": "Insert distinct-address anonymous BSS data_02131640 at exact halfword end. Existing X symbol then has extent2, while4 unknown bytes remain independently anonymous before gUiWindows. Installed DSD preview exports exact2/4 split without NOBITS geometry change.",
+  "append_only_requirement": "Preserve original canonical drop line2002 byteexact and append separately approved acceptance/resolution evidence; do not overwrite or silently reinterpret old decision.",
+  "still_open": "No whole6-byte ownership claim and no meaning assigned to unknown4-byte tail; generalized exact-short-object/lookup tool support remains separate."
+}

@@ -88,3 +88,5 @@ output; independent semantic review establishes whether the names are right.
 [EFX sequence, command and resource pointers](evidence-2026-11-25-efx-current-pointers.md) records six four-byte globals and the six anonymous BSS boundaries that keep their tails outside the names.
 
 [Clan Pub state and shared menu widget operations](evidence-2026-11-25-clan-pub-menu-widgets.md) records ten accepted aliases and four open functions. [Review chronology](clan_pub_extra_02_reason_chronology.json) preserves the two reason corrections.
+
+[Five bounded BSS names](evidence-2026-11-25-bounded-bss-owners.md) records the proved sizes and anonymous tails. The [sort-center X resolution](bounded_bss_remaining_01_sort_x_resolution.json) retains the original drop and records its separately approved acceptance.
