@@ -22,8 +22,8 @@ extern u32 Touch_GetFlags(void);
 extern void WorldMap_PlaySound(s32 x);
 extern void func_020ef480(void);
 extern void WorldMap_BuildAreaJumpList(void);
-extern void func_ov003_0213b58c(Ctx *c);
-extern void func_ov003_02137208(void);
+extern void WorldMap_UpdateAuctionState(Ctx *c);
+extern void WorldMap_ResetMarkerToCurrentArea(void);
 
 #define G gWorldMap
 #define W(o) (*(s32 *)(G + (o)))
@@ -150,12 +150,12 @@ mc:
         func_ov003_02139e78(ctx, 0xb, 0);
         WorldMap_BuildAreaJumpList();
         if (done != 0) goto end;
-        func_ov003_0213b58c(ctx);
+        WorldMap_UpdateAuctionState(ctx);
         t++;
     }
 oc:
     if (t < W(0x7df0)) goto ob;
 end:
-    func_ov003_02137208();
+    WorldMap_ResetMarkerToCurrentArea();
     return done == 0;
 }

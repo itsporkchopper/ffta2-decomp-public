@@ -19,7 +19,7 @@ extern O *UiElement_FindById(u8 *a, u32 b);
 extern u32 Msg_GetString(u32 a, u32 b, u32 c);
 extern void UiText_SetString(O *o, u32 t, u32 c);
 extern u32 Text_GetNextSegment(u32 t);
-void func_ov003_0213cf94(u8 *p, u32 x)
+void WorldMap_UpdateNodeInfoPanel(u8 *p, u32 x)
 {
     s32 cur = gWorldMap->cur;
     s32 prev = gWorldMap->prev;

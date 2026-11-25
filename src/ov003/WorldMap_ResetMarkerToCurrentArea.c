@@ -8,7 +8,7 @@ extern G *gWorldMap;
 extern s8 gWorldMapAreaPointIndices[];
 extern s32 SaveData_GetByteVariable(s32 n);
 
-void func_ov003_02137208(void)
+void WorldMap_ResetMarkerToCurrentArea(void)
 {
     s32 i = gWorldMapAreaPointIndices[SaveData_GetByteVariable(0x16)];
     G *g = gWorldMap;

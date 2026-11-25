@@ -137,7 +137,7 @@ extern void WorldMap_SetMenuButtonVisible(s32);
 extern u32 func_02100c70(void);
 extern s32 EventAudio_LoadMidi(s32);
 extern s32 SndPlayer_FinishArchiveLoad(s32);
-extern void func_ov003_02137208(void);
+extern void WorldMap_ResetMarkerToCurrentArea(void);
 extern void WorldMap_ResetCursorToArea(s32, s32);
 extern void Task_SetPostCallback(void *, void *);
 extern void SndPlayer_Start(s32, s32);
@@ -372,7 +372,7 @@ void WorldMap_Init(Self *self)
         gWorldMap->f8470 = EventAudio_LoadMidi(0x26);
         WAIT(SndPlayer_FinishArchiveLoad(gWorldMap->f8470));
     }
-    func_ov003_02137208();
+    WorldMap_ResetMarkerToCurrentArea();
     {
         s32 a = SaveData_GetByteVariable(0x16);
         WorldMap_ResetCursorToArea(a, SaveData_GetByteVariable(0x16));

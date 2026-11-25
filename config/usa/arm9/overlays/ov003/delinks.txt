@@ -36,7 +36,7 @@ src/ov003/WorldMap_IsMenuButtonTouched.c:
     complete
     .text       start:0x02136568 end:0x021365d4
 
-src/ov003/func_ov003_02134a30.c:
+src/ov003/WorldMap_UpdateAreaEfxChoiceCache.c:
     complete
     .text       start:0x02134a30 end:0x02134b0c
 
@@ -48,7 +48,7 @@ src/ov003/WorldMap_FadeOutAndUnloadMusic.c:
     complete
     .text       start:0x02136d40 end:0x02136da8
 
-src/ov003/func_ov003_02137208.c:
+src/ov003/WorldMap_ResetMarkerToCurrentArea.c:
     complete
     .text       start:0x02137208 end:0x02137264
 
@@ -120,7 +120,7 @@ src/ov003/func_ov003_0213c4e0.c:
     complete
     .text       start:0x0213c4e0 end:0x0213c4f8
 
-src/ov003/func_ov003_0213bdb8.c:
+src/ov003/WorldMap_IsCursorCycleNodeKind.c:
     complete
     .text       start:0x0213bdb8 end:0x0213be28
 
@@ -168,7 +168,7 @@ src/ov003/WorldMap_IsAreaNotInJumpList.c:
     complete
     .text       start:0x0213dfd0 end:0x0213e018
 
-src/ov003/func_ov003_0213d2b0.c:
+src/ov003/WorldMap_PrepareLinkedAreaExit.c:
     complete
     .text       start:0x0213d2b0 end:0x0213d2dc
 
@@ -180,7 +180,7 @@ src/ov003/WorldMap_ReleaseNodeStateEffects.c:
     complete
     .text       start:0x02138ea8 end:0x02138ecc
 
-src/ov003/func_ov003_02138e10.c:
+src/ov003/WorldMap_UpdateNodeStateEffects.c:
     complete
     .text       start:0x02138e10 end:0x02138ea8
 
@@ -216,7 +216,7 @@ src/ov003/WorldMap_SetNodeInfoPanelVisible.c:
     complete
     .text       start:0x02133740 end:0x02133760
 
-src/ov003/func_ov003_0213e6a0.c:
+src/ov003/WorldMap_PrepareShipLineTravel.c:
     complete
     .text       start:0x0213e6a0 end:0x0213e764
 
@@ -244,7 +244,7 @@ src/ov003/WorldMap_EvalCubicSpline.c:
     complete
     .text       start:0x02139b78 end:0x02139c14
 
-src/ov003/func_ov003_0213b58c.c:
+src/ov003/WorldMap_UpdateAuctionState.c:
     complete
     .text       start:0x0213b58c end:0x0213b858
 
@@ -260,7 +260,7 @@ src/ov003/func_ov003_0213a920.c:
     complete
     .text       start:0x0213a920 end:0x0213a978
 
-src/ov003/func_ov003_0213896c.c:
+src/ov003/WorldMap_UpdateNodeStateEffect.c:
     complete
     .text       start:0x0213896c end:0x02138e10
 
@@ -320,7 +320,7 @@ src/ov003/func_ov003_0213a978.c:
     complete
     .text       start:0x0213a978 end:0x0213aa0c
 
-src/ov003/func_ov003_0213c418.c:
+src/ov003/WorldMap_TestReciprocalAreaLink.c:
     complete
     .text       start:0x0213c418 end:0x0213c4d0
 
@@ -356,7 +356,7 @@ src/ov003/WorldMap_RollAuctionReward.c:
     complete
     .text       start:0x02133c04 end:0x02133e80
 
-src/ov003/func_ov003_0213cf94.c:
+src/ov003/WorldMap_UpdateNodeInfoPanel.c:
     complete
     .text       start:0x0213cf94 end:0x0213d2b0
 
@@ -392,7 +392,7 @@ src/ov003/WorldMap_BlitNodeImages.c:
     complete
     .text       start:0x02138ecc end:0x02138fec
 
-src/ov003/func_ov003_02139924.c:
+src/ov003/WorldMap_ResetNodeEntryPositions.c:
     complete
     .text       start:0x02139924 end:0x021399a4
 

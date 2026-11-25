@@ -6,7 +6,7 @@ extern G *gWorldMap;
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void func_ov003_02139924(s32 sel)
+void WorldMap_ResetNodeEntryPositions(s32 sel)
 {
     s32 i;
     s32 n;

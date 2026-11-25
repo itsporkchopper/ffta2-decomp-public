@@ -55,7 +55,7 @@ extern Obj *WorldMap_AllocateEffectSlot(void);
 #define EN(i) (gWorldMap->e + (i))
 #define FLG8391 (*(s8 *)((u8 *)gWorldMap + 0x8391))
 
-void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
+void WorldMap_UpdateNodeStateEffect(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
 {
     s32 r;
     E *e = EN(i);

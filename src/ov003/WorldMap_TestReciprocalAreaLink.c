@@ -7,7 +7,7 @@ extern St *gWorldMap;
 extern u32 func_ov003_0213380c(u32 x);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-BOOL func_ov003_0213c418(s32 p0, s32 q0) {
+BOOL WorldMap_TestReciprocalAreaLink(s32 p0, s32 q0) {
     s32 q;
     s32 p;
     volatile A8 *pa;

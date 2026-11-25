@@ -21,7 +21,7 @@ extern void func_ov003_02139e78(u32 *a, u32 b, u32 c);
 extern void WorldMap_ComputeCubicSpline(void *a, s32 b, void *c, void *d);
 extern float WorldMap_EvalCubicSpline(float a, s32 b, void *c);
 extern s32 WorldMap_GetDirectionSequence(float a, float b, float c, float d);
-extern void func_ov003_02139924(s32 a);
+extern void WorldMap_ResetNodeEntryPositions(s32 a);
 extern void WorldMap_PlaySound(u32 a);
 extern void func_ov003_021337f4(u32 a, u32 b);
 extern u32 func_ov003_0213a170(u32 *a, s32 b, s32 c);
@@ -129,7 +129,7 @@ jcond:
         gWorldMap->p1c4->w48 = gWorldMap->ents[cur].w24;
         gWorldMap->s106 = cur;
         SaveData_SetByteVariable(0x15, c4 & 0xff);
-        func_ov003_02139924(gWorldMap->s106);
+        WorldMap_ResetNodeEntryPositions(gWorldMap->s106);
         v = gWorldMap->b244[cur];
         if (v == 0) v = gWorldMap->ents[cur].kind;
         if (v != 0xa && v != 0xb) func_ov003_021337f4(c4, 1);

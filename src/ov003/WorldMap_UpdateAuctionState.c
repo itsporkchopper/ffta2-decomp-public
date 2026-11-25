@@ -30,7 +30,7 @@ extern void func_ov003_0213b054(void);
 #define S gWorldMap
 #define OBJ50 (*(s32 *)(*(u8 **)(S + 0x1bc) + 0x50))
 
-void func_ov003_0213b58c(s32 a) {
+void WorldMap_UpdateAuctionState(s32 a) {
     Obj *o = func_020e89a0();
     s32 r;
     if (SaveData_GetByteVariable(0xc3) == 0) return;

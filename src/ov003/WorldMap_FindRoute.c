@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x7de8]; E *edges; s32 n; s32 res; s32 pad2; u8 idx; } S
 extern St *gWorldMap;
 extern u32 func_ov003_0213c4d0(s32 x);
 extern u32 func_ov003_0213c4e0(s32 x);
-extern BOOL func_ov003_0213c418(s32 a, s32 b);
+extern BOOL WorldMap_TestReciprocalAreaLink(s32 a, s32 b);
 extern void WorldMap_PlaySound(s32 x);
 extern void WorldMap_SearchShortestRoute(void);
 extern void func_0201de00(void *fn, void *p, s32 sz, s32 a, s32 b, s32 m, s32 off);
@@ -19,10 +19,10 @@ s32 WorldMap_FindRoute(H *h, s32 a, s32 b, s32 mode, s32 off) {
     b0:
         if (func_ov003_0213c4d0(e[i].a) != 0 && func_ov003_0213c4d0(e[i].b) != 0) {
             if (a == e[i].a && b == e[i].b) {
-                if (func_ov003_0213c418(a, b) != 0) goto done;
+                if (WorldMap_TestReciprocalAreaLink(a, b) != 0) goto done;
             }
             if (b == e[i].a && a == e[i].b) {
-                if (func_ov003_0213c418(a, b) != 0) goto done;
+                if (WorldMap_TestReciprocalAreaLink(a, b) != 0) goto done;
             }
         }
         i++;

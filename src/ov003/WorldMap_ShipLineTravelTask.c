@@ -24,7 +24,7 @@ extern void WorldMap_ClampScrollOffset(void);
 extern void func_020cab04(Self *, s32);
 extern void WorldMap_PlaySound(s32 x);
 extern void func_020cac64(s32 a);
-extern void func_ov003_0213b58c(Self *);
+extern void WorldMap_UpdateAuctionState(Self *);
 extern void func_0201f578(s32, s32);
 extern s32 func_02093c6c(s32);
 extern void func_020caa84(Self *, s32);
@@ -114,7 +114,7 @@ cond:
     if (k < n * 0x1e0) goto body;
     self->fn(0x78);
     func_020cac64(1);
-    func_ov003_0213b58c(self);
+    WorldMap_UpdateAuctionState(self);
     func_020cab04(self, 1);
     func_0201f578(4, 4);
     func_020caa84(self, func_02093c6c(5));

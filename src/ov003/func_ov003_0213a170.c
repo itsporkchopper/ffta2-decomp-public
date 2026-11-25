@@ -7,7 +7,7 @@ extern s32 func_02091f4c(u32 a);
 extern void WorldMap_PlaySound(u32 a);
 extern u32 func_ov003_02139e78(u32 *a, u32 b, s32 c);
 extern void WorldMap_SetMenuButtonVisible(u32 a);
-extern void func_ov003_02138e10(u32 a);
+extern void WorldMap_UpdateNodeStateEffects(u32 a);
 extern s32 func_ov003_02138920(void);
 
 u32 func_ov003_0213a170(u32 *a, s32 b, s32 c)
@@ -23,7 +23,7 @@ u32 func_ov003_0213a170(u32 *a, s32 b, s32 c)
             WorldMap_SetMenuButtonVisible(0);
             break;
         }
-        func_ov003_02138e10(0);
+        WorldMap_UpdateNodeStateEffects(0);
         if (func_ov003_02138920() == 0) {
             WorldMap_SetMenuButtonVisible(0);
             for (;;) {
@@ -37,7 +37,7 @@ u32 func_ov003_0213a170(u32 *a, s32 b, s32 c)
                     }
                     break;
                 }
-                func_ov003_02138e10(0);
+                WorldMap_UpdateNodeStateEffects(0);
                 ((void (*)(u32))a[3])(1);
             }
         }

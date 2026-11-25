@@ -10,7 +10,7 @@ typedef struct {
 extern S *gWorldMap;
 extern s8 gWorldMapAreaPointIndices[];
 extern s32 SaveData_GetByteVariable(u32 a);
-extern s32 func_ov003_0213c418(s32 a, s32 b);
+extern s32 WorldMap_TestReciprocalAreaLink(s32 a, s32 b);
 extern s32 func_ov003_0213c4d0(s32 a);
 extern s32 WorldMap_IsAreaNotInJumpList(s32 a);
 #pragma opt_strength_reduction off
@@ -47,7 +47,7 @@ b1:
     {
         id1 = gWorldMap->b[i].id;
         if (id1 != 0) {
-            if (func_ov003_0213c418(gWorldMapAreaPointIndices[sel], gWorldMapAreaPointIndices[id1]) == 1) {
+            if (WorldMap_TestReciprocalAreaLink(gWorldMapAreaPointIndices[sel], gWorldMapAreaPointIndices[id1]) == 1) {
                 if (func_ov003_0213c4d0(gWorldMapAreaPointIndices[id1]) != 0) {
                     gWorldMap->sel[gWorldMap->cnt] = id1;
                     gWorldMap->cnt++;
@@ -81,7 +81,7 @@ b3:
         {
             id2 = gWorldMap->b[k].id;
             if (id2 != 0) {
-                if (func_ov003_0213c418(gWorldMapAreaPointIndices[i], gWorldMapAreaPointIndices[id2]) == 1) {
+                if (WorldMap_TestReciprocalAreaLink(gWorldMapAreaPointIndices[i], gWorldMapAreaPointIndices[id2]) == 1) {
                     if (func_ov003_0213c4d0(gWorldMapAreaPointIndices[id2]) != 0) {
                         if (WorldMap_IsAreaNotInJumpList(id2) != 0) {
                             gWorldMap->sel[gWorldMap->cnt] = id2;

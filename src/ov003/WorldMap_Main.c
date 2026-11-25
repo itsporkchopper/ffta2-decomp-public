@@ -9,7 +9,7 @@ extern u32 SaveData_GetFlag();
 extern void func_020cac64();
 extern void SaveData_SetFlag();
 extern u32 func_020918b4();
-extern void func_ov003_0213e6a0();
+extern void WorldMap_PrepareShipLineTravel();
 extern void func_0201dd60();
 extern void WorldMap_ShipLineTravelTask();
 extern void WorldMap_ClampScrollOffsetToCursor();
@@ -35,7 +35,7 @@ extern void WorldMap_PlaySound();
 extern u32 WorldMap_FindRoute();
 extern u32 WorldMap_TravelWorldRoute();
 extern void WorldMap_FaceMarkerTowardCursor();
-extern void func_ov003_0213b58c();
+extern void WorldMap_UpdateAuctionState();
 extern void WorldMap_RunAreaMap();
 
 typedef struct {
@@ -70,7 +70,7 @@ void WorldMap_Main(Obj *obj)
         SaveData_SetFlag(0x7c2, 0);
     }
     if (func_020918b4()) {
-        func_ov003_0213e6a0();
+        WorldMap_PrepareShipLineTravel();
         func_0201dd60(obj, WorldMap_ShipLineTravelTask);
     }
     r7 = SaveData_GetByteVariable(0x14);
@@ -144,7 +144,7 @@ top:
                 }
             }
             WorldMap_FaceMarkerTowardCursor();
-            func_ov003_0213b58c(obj);
+            WorldMap_UpdateAuctionState(obj);
             obj->cb(1);
         }
     cond:

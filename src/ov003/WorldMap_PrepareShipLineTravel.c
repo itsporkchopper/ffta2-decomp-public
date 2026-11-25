@@ -11,7 +11,7 @@ extern const s8 gWorldMapAreaPointIndices[];
 extern s32 SaveData_GetByteVariable(u32 a);
 extern void WorldMap_ClampScrollOffsetToCursorX(void);
 extern void WorldMap_ClampScrollOffset(void);
-void func_ov003_0213e6a0(void)
+void WorldMap_PrepareShipLineTravel(void)
 {
     s32 k = (SaveData_GetByteVariable(0x16) == 9) ? 10 : 9;
     s32 v = gWorldMapAreaPointIndices[k];

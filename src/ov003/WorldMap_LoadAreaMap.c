@@ -97,7 +97,7 @@ extern const char data_ov003_0213f07c[];
 extern const s32 data_ov003_0213ec60[];
 
 extern void sprintf(void *buf, const char *fmt, ...);
-extern void func_ov003_02134a30(void);
+extern void WorldMap_UpdateAreaEfxChoiceCache(void);
 extern s32 FileEntry_Open(const char *name);
 extern s32 FileEntry_GetSize(s32 h);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
@@ -164,7 +164,7 @@ void WorldMap_LoadAreaMap(CB *cb)
     s32 n;
 
     sprintf(buf, gWorldMapTexturePathFmt, GP(s16, 0x100));
-    func_ov003_02134a30();
+    WorldMap_UpdateAreaEfxChoiceCache();
     h1 = FileEntry_Open((char *)buf);
     v = FileEntry_GetSize(h1);
     img = alloc(v);

@@ -70,8 +70,8 @@ extern void SaveData_SetByteVariable(s32, s32);
 extern void WorldMap_LoadAreaMap(Self *);
 extern s32 SaveData_GetByteVariable(s32);
 extern void func_ov003_021337f4(s32, s32);
-extern void func_ov003_02138e10(s32);
-extern void func_ov003_02139924(s32);
+extern void WorldMap_UpdateNodeStateEffects(s32);
+extern void WorldMap_ResetNodeEntryPositions(s32);
 extern void WorldMap_DestroyAreaLabel(void);
 extern void WorldMap_HideAreaInfoPanel(void);
 extern void WorldMap_EnterAreaView(Self *, s32, void *, s32);
@@ -82,7 +82,7 @@ extern void WorldMap_SetMenuButtonVisible(s32);
 extern u32 func_ov003_0213d2dc(void);
 extern void func_020cab04(Self *, s32);
 extern void func_ov003_02139e78(Self *, s32, s32);
-extern void func_ov003_0213b58c(Self *);
+extern void WorldMap_UpdateAuctionState(Self *);
 extern s32 func_ov003_021388c0(void);
 extern u16 Pad_GetPressed(void);
 extern u16 Pad_GetHeld(void);
@@ -96,8 +96,8 @@ extern void WorldMap_RunMenu(Self *);
 extern s32 WorldMap_UpdateAreaCursor(u32, u16, u16 *, s32, s32 *, s32);
 extern void WorldMap_PlaySound(s32);
 extern u32 func_ov003_0213a170(Self *, s32, s32);
-extern u32 func_ov003_0213d2b0(E18 *);
-extern void func_ov003_0213cf94(E8 *, Self *, s32);
+extern u32 WorldMap_PrepareLinkedAreaExit(E18 *);
+extern void WorldMap_UpdateNodeInfoPanel(E8 *, Self *, s32);
 extern void WorldMap_RunNodeMenu(Self *, s32, E18 *);
 extern s32 WorldMap_FindRoute(u8 *, s32, s32, s32, s32);
 extern u32 WorldMap_TravelAreaRoute(Self *, u8 *, u8 *, s32, s32, s32);
@@ -172,8 +172,8 @@ b1:
 c1:
     bb = (u8 *)t1 + 0x18;
     if (i < n1) goto b1;
-    func_ov003_02138e10(1);
-    func_ov003_02139924(idx);
+    WorldMap_UpdateNodeStateEffects(1);
+    WorldMap_ResetNodeEntryPositions(idx);
     hdr = gWorldMap->fdc;
     WorldMap_DestroyAreaLabel();
     WorldMap_HideAreaInfoPanel();
@@ -222,7 +222,7 @@ c2:
     prev = 1;
     gWorldMap->b8391 = prev;
     for (;;) {
-        func_ov003_0213b58c(self);
+        WorldMap_UpdateAuctionState(self);
         if (func_ov003_021388c0() != 0) {
             fl = 0;
             keys = 0;
@@ -266,11 +266,11 @@ c2:
             gWorldMap->f1bc->f50 = 1;
             keys = gWorldMap->f8360[idx].f14;
             if (keys == 9) {
-                if ((keys = func_ov003_0213d2b0(&base[idx])) != 0) goto done;
+                if ((keys = WorldMap_PrepareLinkedAreaExit(&base[idx])) != 0) goto done;
             } else {
                 switch (keys) {
                 case 5: case 6: case 8: case 17: case 18: case 19: case 20:
-                    func_ov003_0213cf94(e, self, 0);
+                    WorldMap_UpdateNodeInfoPanel(e, self, 0);
                     WorldMap_RunNodeMenu(self, keys, &base[idx]);
                     break;
                 case 10: case 11:
@@ -279,7 +279,7 @@ c2:
                 }
             }
         }
-        func_ov003_0213cf94(e, self, 1);
+        WorldMap_UpdateNodeInfoPanel(e, self, 1);
         if (res >= 0 && (h = gWorldMap->h106, h != idx) && (fl & 1)) {
             if (WorldMap_FindRoute(hdr, idx, h, 1, e->b1) == 1) {
                 WorldMap_PlaySound(1);
@@ -294,18 +294,18 @@ c2:
                 gWorldMap->f2dc = 0;
                 keys = gWorldMap->f8360[idx].f14;
                 if (keys == 9) {
-                    if ((keys = func_ov003_0213d2b0(&base[idx])) != 0) goto done;
+                    if ((keys = WorldMap_PrepareLinkedAreaExit(&base[idx])) != 0) goto done;
                 } else {
                     switch (keys) {
                     case 5: case 6: case 8: case 17: case 18: case 19: case 20:
-                        func_ov003_0213cf94(e, self, 2);
+                        WorldMap_UpdateNodeInfoPanel(e, self, 2);
                         WorldMap_RunNodeMenu(self, keys, &base[idx]);
                         break;
                     }
                 }
             }
         }
-        func_ov003_02138e10(1);
+        WorldMap_UpdateNodeStateEffects(1);
         self->cb(1);
     }
 done:

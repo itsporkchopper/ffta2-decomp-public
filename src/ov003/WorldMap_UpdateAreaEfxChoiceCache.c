@@ -6,7 +6,7 @@ extern u8 *SaveData_GetMetadata(void);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern u32 Rand_NextU32(u32 a);
 
-void func_ov003_02134a30(void)
+void WorldMap_UpdateAreaEfxChoiceCache(void)
 {
     E8 *e;
     u8 *p = SaveData_GetMetadata();

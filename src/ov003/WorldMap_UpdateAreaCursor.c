@@ -14,7 +14,7 @@ typedef struct {
 } St;
 extern St *gWorldMap;
 extern u32 func_ov003_0213c4e0(s32 x);
-extern BOOL func_ov003_0213bdb8(s32 x);
+extern BOOL WorldMap_IsCursorCycleNodeKind(s32 x);
 extern void WorldMap_ClampAreaCursor(s32 *o);
 
 #define G gWorldMap
@@ -63,7 +63,7 @@ lc:
                 idx++;
                 if (idx >= G->n) idx = 0;
                 if (G->cur == idx) break;
-                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
+                if (WorldMap_IsCursorCycleNodeKind(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
                     fl = 1;
                     break;
                 }
@@ -75,7 +75,7 @@ lc:
                 idx--;
                 if (idx < 0) idx = (s16)((u32)G->n - 1u);
                 if (G->cur == idx) break;
-                if (func_ov003_0213bdb8(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
+                if (WorldMap_IsCursorCycleNodeKind(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
                     fl = 1;
                     break;
                 }
