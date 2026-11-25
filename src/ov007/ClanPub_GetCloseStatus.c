@@ -8,7 +8,7 @@ typedef struct {
 } S;
 extern S *gClanPubWindow;
 
-u8 func_ov007_02135488(void)
+u8 ClanPub_GetCloseStatus(void)
 {
     S *p = gClanPubWindow;
     if (p == 0) {

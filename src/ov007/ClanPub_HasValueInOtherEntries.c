@@ -12,7 +12,7 @@ typedef struct {
 extern S *gClanPubWindow;
 
 #pragma opt_strength_reduction off
-u32 func_ov007_021358a0(u32 id)
+u32 ClanPub_HasValueInOtherEntries(u32 id)
 {
     E *q;
     s32 z;

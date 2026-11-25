@@ -4,7 +4,7 @@ extern u8 *gClanPubWindow;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
-void func_ov007_021354cc(u8 *out)
+void ClanPub_CopySnapshot(u8 *out)
 {
     if (gClanPubWindow == 0 || out == 0) {
         return;

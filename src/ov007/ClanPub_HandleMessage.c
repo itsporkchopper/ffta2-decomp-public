@@ -60,11 +60,11 @@ extern void func_ov007_02132ff4(void);
 extern void func_ov007_02133000(void);
 extern void func_ov007_02134a24(S *a);
 extern void func_ov007_02134580(S *a, u32 b);
-extern u32 func_ov007_02134b5c(S *a);
+extern u32 ClanPub_ProcessState(S *a);
 extern s32 func_020acea4(u32 a);
 extern void func_020cba08(void);
 
-u32 func_ov007_02135158(S *a, M *m)
+u32 ClanPub_HandleMessage(S *a, M *m)
 {
     switch (m->kind) {
     case 1: {
@@ -121,7 +121,7 @@ u32 func_ov007_02135158(S *a, M *m)
                 a->b3 = 0;
             }
         }
-        r = func_ov007_02134b5c(a);
+        r = ClanPub_ProcessState(a);
         if (r != 0) {
             func_ov007_02134580(a, r);
         }

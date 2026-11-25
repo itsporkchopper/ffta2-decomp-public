@@ -48,10 +48,10 @@ extern void func_02093d0c(u32);
 extern s32 func_020a9904(void);
 extern void func_020af770(u32);
 extern s32 func_020a9fd4(void);
-extern void func_ov007_02135440(u32, void *);
-extern u8 func_ov007_02135488(void);
-extern void func_ov007_021354cc(void *);
-extern void func_ov007_0213554c(void);
+extern void ClanPub_Create(u32, void *);
+extern u8 ClanPub_GetCloseStatus(void);
+extern void ClanPub_CopySnapshot(void *);
+extern void ClanPub_DestroyIfClosed(void);
 extern s32 func_020ab878(void);
 
 static inline void fr(void *p)
@@ -139,13 +139,13 @@ void func_02106558(S *self)
     case 7:
         if (func_020a9fd4() == 0) return;
         if (EventScript_IsQueueActive() != 0) return;
-        func_ov007_02135440(data_02132400.f8->f6, data_02132400.f8->f684);
+        ClanPub_Create(data_02132400.f8->f6, data_02132400.f8->f684);
         self->f8 = 8;
     case 8:
-        data_02132400.f8->f434 = func_ov007_02135488();
+        data_02132400.f8->f434 = ClanPub_GetCloseStatus();
         if (data_02132400.f8->f434 == 0) return;
-        func_ov007_021354cc((u8 *)data_02132400.f8 + 0x46c);
-        func_ov007_0213554c();
+        ClanPub_CopySnapshot((u8 *)data_02132400.f8 + 0x46c);
+        ClanPub_DestroyIfClosed();
         self->f8 = 9;
     case 9:
         if (func_020ab878() == 0) return;

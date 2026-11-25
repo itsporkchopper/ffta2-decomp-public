@@ -1,17 +1,17 @@
 #include "types.h"
 #pragma opt_strength_reduction off
 
-typedef struct { u32 a; u16 b; u16 c; u32 d; } E;
-typedef struct { s32 n; E e[1]; } L;
+typedef struct { u32 effectHandle; u16 itemId; u16 c; u32 d; } ItemEffectEntryAccess;
+typedef struct { s32 entryCount; ItemEffectEntryAccess entries[1]; } ItemEffectTableAccess;
 
-void *BattleVisual_FindItemEffectResourceEntry(u32 id, L *l)
+void *BattleVisual_FindItemEffectResourceEntry(u32 id, ItemEffectTableAccess *resourceTable)
 {
     s32 i = 0;
     goto cond;
 body:
-    if (id == l->e[i].b) return &l->e[i];
+    if (id == resourceTable->entries[i].itemId) return &resourceTable->entries[i];
     i++;
 cond:
-    if (i < ((volatile L *)l)->n) goto body;
+    if (i < ((volatile ItemEffectTableAccess *)resourceTable)->entryCount) goto body;
     return 0;
 }

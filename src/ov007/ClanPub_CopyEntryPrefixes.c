@@ -14,7 +14,7 @@ extern S *gClanPubWindow;
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
 #pragma opt_strength_reduction off
-u8 func_ov007_0213557c(u32 id, u8 *dst, s32 max)
+u8 ClanPub_CopyEntryPrefixes(u32 id, u8 *dst, s32 max)
 {
     s32 i = 0;
     if (gClanPubWindow != 0 && gClanPubWindow->h80 == id) {

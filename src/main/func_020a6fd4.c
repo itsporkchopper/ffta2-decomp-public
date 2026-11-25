@@ -27,7 +27,7 @@ extern u8 data_02130f0c[];
 extern u8 data_021306d0[];
 extern E28 data_02130c80[];
 extern P8 *func_020a630c(void *);
-extern u32 func_ov007_021358a0(u32);
+extern u32 ClanPub_HasValueInOtherEntries(u32);
 extern s32 func_020a6e60(u32);
 extern void func_020a66a4(void *, s32, s32, s32);
 extern void func_020a67a4(void *, s32, s32, s32);
@@ -272,7 +272,7 @@ L7754:
     if (i == 4 && e->hc == 0) {
         if (e->f2d == 1) e->f2c = 5; else e->f2c = 1;
         if (data_02130510.f6d6 == 2) {
-            if (func_ov007_021358a0(e->f0) != 0) func_020a66a4(FC + 0x258, e->h4, e->h6, 5);
+            if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a66a4(FC + 0x258, e->h4, e->h6, 5);
             if (func_020a6e60(e->f0) != 0) func_020a66a4(FC + 0x260, e->h4, e->h6, 5);
         } else if (data_02130510.f6d6 == 1) {
             if (func_020a6e60(e->f0) != 0) func_020a66a4(FC + 0x260, e->h4, e->h6, 5);
@@ -284,7 +284,7 @@ L7754:
         if (e->f2d == 1) e->f2c = 6; else e->f2c = 2;
         func_020a6e40(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
-            if (func_ov007_021358a0(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
+            if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
         } else if (data_02130510.f6d6 == 1) {
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
@@ -296,7 +296,7 @@ L7754:
         if (e->f2d == 1) e->f2c = 6; else e->f2c = 2;
         func_020a6e40(data_021306d0, data_02130510.f1c4, 0x1000);
         if (data_02130510.f6d6 == 2) {
-            if (func_ov007_021358a0(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
+            if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a67a4(FC + 0x258, e->h4, e->h6, 6);
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
         } else if (data_02130510.f6d6 == 1) {
             if (func_020a6e60(e->f0) != 0) func_020a67a4(FC + 0x260, e->h4, e->h6, 6);
@@ -308,7 +308,7 @@ L7754:
         if (e->f2d == 1) e->f2c = 4; else e->f2c = 0;
     }
     if (data_02130510.f6d6 == 2) {
-        if (func_ov007_021358a0(e->f0) != 0) func_020a652c(FC + 0x258, e->h4, e->h6, 4, 1, -1);
+        if (ClanPub_HasValueInOtherEntries(e->f0) != 0) func_020a652c(FC + 0x258, e->h4, e->h6, 4, 1, -1);
         if (func_020a6e60(e->f0) != 0) func_020a652c(FC + 0x260, e->h4, e->h6, 4, 1, -1);
     } else if (data_02130510.f6d6 == 1) {
         if (func_020a6e60(e->f0) != 0) func_020a652c(FC + 0x260, e->h4, e->h6, 4, 1, -1);

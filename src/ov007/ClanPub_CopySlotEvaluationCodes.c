@@ -9,7 +9,7 @@ extern u16 *func_ov007_02133f48(u8 *s);
 extern void func_ov007_02133708(u8 *t, u32 id, u32 a, u32 b);
 
 #pragma opt_strength_reduction off
-void func_ov007_02135800(u32 a, u8 *out, s32 n)
+void ClanPub_CopySlotEvaluationCodes(u32 a, u8 *out, s32 n)
 {
     u8 t[0x54];
     u8 *q;

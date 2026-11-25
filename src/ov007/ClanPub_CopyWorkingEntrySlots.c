@@ -16,7 +16,7 @@ extern u32 func_ov007_02134378(S *s, s32 a, u32 b, u32 c);
 extern void *func_ov007_02133f48(S *s);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
-u32 func_ov007_0213575c(u32 a, u32 b)
+u32 ClanPub_CopyWorkingEntrySlots(u32 a, u32 b)
 {
     u32 r = func_ov007_02134378(gClanPubWindow, -1, a, b);
     if (gClanPubWindow->b7) {

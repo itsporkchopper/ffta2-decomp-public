@@ -2,14 +2,14 @@
 typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0xc000 + 0x90c - 0x3dd4]; Vt *vt; u8 pad3[0x30]; u32 *f940; } G;
 extern G *Battle_GetContext(void);
-extern u32 func_ov007_0213575c(void *, u32);
+extern u32 ClanPub_CopyWorkingEntrySlots(void *, u32);
 extern void func_0206b928(void);
 s32 func_0206bfec(void)
 {
     u32 b[6];
     s32 i;
     s32 d = 0;
-    func_ov007_0213575c(b, 6);
+    ClanPub_CopyWorkingEntrySlots(b, 6);
     i = 0;
     goto cond;
 body:
@@ -24,7 +24,7 @@ wb:
         Battle_GetContext()->vt->f(1);
 wc:
         if (Battle_GetContext()->f3dd0 != 0) goto wb;
-        func_ov007_0213575c(Battle_GetContext()->f940 + 6, 6);
+        ClanPub_CopyWorkingEntrySlots(Battle_GetContext()->f940 + 6, 6);
         func_0206b928();
     }
     return 2;

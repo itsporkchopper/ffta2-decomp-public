@@ -1,24 +1,24 @@
 #include "types.h"
 
-typedef struct N { struct N *next; u8 pad[0x68]; u32 f6c; } N;
-typedef struct { N *f0; } L;
+typedef struct ActorRenderCopyNodeAccess { struct ActorRenderCopyNodeAccess *next; u8 pad[0x68]; u32 unit; } ActorRenderCopyNodeAccess;
+typedef struct { ActorRenderCopyNodeAccess *renderCopies; } ActorRenderCopyListAccess;
 
-extern N *List_Remove(N *head, N *n);
+extern ActorRenderCopyNodeAccess *List_Remove(ActorRenderCopyNodeAccess *head, ActorRenderCopyNodeAccess *n);
 extern void UnitActor_SetPositionSourceByUnit(u32 a, u32 b);
 extern void Mem_Free(void *p);
 
-void BattleVisual_ClearActorRenderCopies(L *l)
+void BattleVisual_ClearActorRenderCopies(ActorRenderCopyListAccess *visualState)
 {
-    N *n = l->f0;
-    N *nx;
-    u32 z = 0;
+    ActorRenderCopyNodeAccess *copyNode = visualState->renderCopies;
+    ActorRenderCopyNodeAccess *nextCopyNode;
+    u32 noPositionSource = 0;
     goto cond;
 body:
-    nx = n->next;
-    l->f0 = List_Remove(l->f0, n);
-    UnitActor_SetPositionSourceByUnit(n->f6c, z);
-    Mem_Free(n);
-    n = nx;
+    nextCopyNode = copyNode->next;
+    visualState->renderCopies = List_Remove(visualState->renderCopies, copyNode);
+    UnitActor_SetPositionSourceByUnit(copyNode->unit, noPositionSource);
+    Mem_Free(copyNode);
+    copyNode = nextCopyNode;
 cond:
-    if (n != 0) goto body;
+    if (copyNode != 0) goto body;
 }

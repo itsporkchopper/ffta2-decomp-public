@@ -3,7 +3,7 @@
 extern u8 *gClanPubWindow;
 extern void UiObj_Destroy(u8 *p);
 
-void func_ov007_0213554c(void)
+void ClanPub_DestroyIfClosed(void)
 {
     u8 *p = gClanPubWindow;
     if (p == 0) {

@@ -8,8 +8,8 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void func_ov007_02135680(void);
 extern s32 func_ov007_021356b0(void);
 extern s32 func_ov007_021356e8(void);
-extern s32 func_ov007_02135714(void);
-extern void func_ov007_0213575c(u8 *, s32);
+extern s32 ClanPub_GetSelectedEntryIndex(void);
+extern void ClanPub_CopyWorkingEntrySlots(u8 *, s32);
 s32 func_0206b758(S *s)
 {
     s32 a;
@@ -22,8 +22,8 @@ s32 func_0206b758(S *s)
     if (func_ov007_021356e8() == 0) {
         s->f208 = -1;
     } else {
-        s->f208 = func_ov007_02135714();
-        func_ov007_0213575c(Battle_GetContext()->f940 + 0x18, 6);
+        s->f208 = ClanPub_GetSelectedEntryIndex();
+        ClanPub_CopyWorkingEntrySlots(Battle_GetContext()->f940 + 0x18, 6);
     }
     return 2;
 }

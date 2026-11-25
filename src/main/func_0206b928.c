@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0
 extern G *Battle_GetContext(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern void func_ov007_02135800(s32 *, u8 *, s32);
+extern void ClanPub_CopySlotEvaluationCodes(s32 *, u8 *, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void UnitActor_QueueFadeByUnit(s32, s32, s32);
 extern void func_020adca4(s32, s32);
@@ -33,7 +33,7 @@ void func_0206b928(void)
     s32 x4;
     s32 r;
     MI_CpuFill8(fl, 0, 0x18);
-    func_ov007_02135800(Battle_GetContext()->f940 + 6, b2, 6);
+    ClanPub_CopySlotEvaluationCodes(Battle_GetContext()->f940 + 6, b2, 6);
     g = Battle_GetContext()->f940;
     i = 0;
     goto c1;

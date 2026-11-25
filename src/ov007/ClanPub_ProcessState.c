@@ -64,7 +64,7 @@ extern BOOL func_02089508(void);
 extern BOOL func_0208a5bc(void);
 extern void UiObj_HideTree(S *a);
 
-u32 func_ov007_02134b5c(S *a)
+u32 ClanPub_ProcessState(S *a)
 {
     B4 b;
     u32 next;

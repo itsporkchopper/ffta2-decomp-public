@@ -3,7 +3,7 @@
 extern u8 *gClanPubWindow;
 extern void func_ov007_021342a4(u8 *s, s32 a, u32 b, u32 c, u32 d);
 
-void func_ov007_021357cc(u32 a, u32 b)
+void ClanPub_SetWorkingEntrySlots(u32 a, u32 b)
 {
     if (gClanPubWindow == 0) {
         return;

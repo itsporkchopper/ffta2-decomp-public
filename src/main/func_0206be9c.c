@@ -4,9 +4,9 @@ typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0
 typedef struct { u8 pad[0x208]; s32 f208; } S;
 extern G *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern void func_ov007_021357cc(void *, s32);
+extern void ClanPub_SetWorkingEntrySlots(void *, s32);
 s32 func_0206be9c(void)
 {
-    func_ov007_021357cc(Battle_GetContext()->f940, 6);
+    ClanPub_SetWorkingEntrySlots(Battle_GetContext()->f940, 6);
     return 2;
 }

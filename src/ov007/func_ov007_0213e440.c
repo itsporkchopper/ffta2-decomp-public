@@ -18,7 +18,7 @@ typedef struct Sm {
 } Sm;
 
 extern u8 data_ov007_02142970[];
-extern s32 func_ov007_0213557c(u32 a, Ent *buf, u32 n);
+extern s32 ClanPub_CopyEntryPrefixes(u32 a, Ent *buf, u32 n);
 extern s32 func_020f5b00(u32 a, Sm *s);
 extern void func_ov007_0213e348(Ent *e, u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
@@ -43,7 +43,7 @@ s32 func_ov007_0213e440(u32 a, Ent *out)
 
     i = 0;
     if (*data_ov007_02142970 == 2) {
-        n = func_ov007_0213557c(a, buf, 4);
+        n = ClanPub_CopyEntryPrefixes(a, buf, 4);
         sb = buf;
         z = i;
         goto c1;

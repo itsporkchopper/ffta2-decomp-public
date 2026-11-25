@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; void (*f)(s32); } Vt;
 typedef struct { u8 pad[0x3dd0]; s32 f3dd0; u8 pad2[0x9db8 - 0x3dd4]; u8 f9db8[0xc000 + 0x90c - 0x9db8]; Vt *vt; u8 pad3[0x30]; s32 *f940; } G;
 extern G *Battle_GetContext(void);
-extern void func_ov007_02135800(s32 *, u8 *, s32);
+extern void ClanPub_CopySlotEvaluationCodes(s32 *, u8 *, s32);
 extern s32 UnitActor_AreAllQueuesEmpty(u8 *);
 extern void func_0206e654(s32, u32, s32);
 extern void func_0206e544(s32, u32, s32, s32);
@@ -14,10 +14,10 @@ void func_0206bcec(s32 a, s32 flag)
     s32 i;
     s32 r;
     if (flag != 0) {
-        func_ov007_02135800(Battle_GetContext()->f940 + 6, buf, 6);
+        ClanPub_CopySlotEvaluationCodes(Battle_GetContext()->f940 + 6, buf, 6);
         p = Battle_GetContext()->f940 + 6;
     } else {
-        func_ov007_02135800(Battle_GetContext()->f940, buf, 6);
+        ClanPub_CopySlotEvaluationCodes(Battle_GetContext()->f940, buf, 6);
         p = Battle_GetContext()->f940;
     }
     goto c1;

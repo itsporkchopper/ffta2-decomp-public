@@ -1,30 +1,30 @@
 #include "types.h"
 
-typedef struct N { struct N *next; u8 pad[0xc]; u32 f10; } N;
-typedef struct { void *f0; N *f4; } L;
+typedef struct TrackedUnitEffectNodeAccess { struct TrackedUnitEffectNodeAccess *next; u8 pad[0xc]; u32 effectHandle; } TrackedUnitEffectNodeAccess;
+typedef struct { void *f0; TrackedUnitEffectNodeAccess *trackedEffects; } TrackedUnitEffectsAccess;
 
 extern s32 func_0207d16c(u32 a);
-extern void func_0207d114(L *l, N *n);
-extern N *Mem_AllocHeap5Tail(u32 n);
+extern void func_0207d114(TrackedUnitEffectsAccess *l, TrackedUnitEffectNodeAccess *n);
+extern TrackedUnitEffectNodeAccess *Mem_AllocHeap5Tail(u32 n);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Unit_GetProperty(u32 a, u32 k);
 extern u32 func_02021cdc(u32 a);
-extern N *List_Append(N *head, N *n);
+extern TrackedUnitEffectNodeAccess *List_Append(TrackedUnitEffectNodeAccess *head, TrackedUnitEffectNodeAccess *n);
 
-void BattleVisual_CreateTrackedUnitEffect(L *l, u32 a)
+void BattleVisual_CreateTrackedUnitEffect(TrackedUnitEffectsAccess *visualState, u32 unit)
 {
-    N *n = l->f4;
-    N *nx;
-    N *m;
+    TrackedUnitEffectNodeAccess *effectNode = visualState->trackedEffects;
+    TrackedUnitEffectNodeAccess *nextEffectNode;
+    TrackedUnitEffectNodeAccess *newEffectNode;
     goto cond;
 body:
-    nx = n->next;
-    if (func_0207d16c(n->f10) != 0) func_0207d114(l, n);
-    n = nx;
+    nextEffectNode = effectNode->next;
+    if (func_0207d16c(effectNode->effectHandle) != 0) func_0207d114(visualState, effectNode);
+    effectNode = nextEffectNode;
 cond:
-    if (n != 0) goto body;
-    m = Mem_AllocHeap5Tail(0x14);
-    MI_CpuFill8(m, 0, 0x14);
-    m->f10 = func_02021cdc((u8)Unit_GetProperty(a, 2));
-    l->f4 = List_Append(l->f4, m);
+    if (effectNode != 0) goto body;
+    newEffectNode = Mem_AllocHeap5Tail(0x14);
+    MI_CpuFill8(newEffectNode, 0, 0x14);
+    newEffectNode->effectHandle = func_02021cdc((u8)Unit_GetProperty(unit, 2));
+    visualState->trackedEffects = List_Append(visualState->trackedEffects, newEffectNode);
 }

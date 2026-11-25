@@ -1,14 +1,14 @@
 #include "types.h"
 
-typedef struct N { struct N *next; u8 pad[0x68]; u32 f6c; } N;
+typedef struct ActorRenderCopyCursorAccess { struct ActorRenderCopyCursorAccess *next; u8 pad[0x68]; u32 unit; } ActorRenderCopyCursorAccess;
 
-N *BattleVisual_FindActorRenderCopyByUnit(N *n, u32 v) {
-    n = n->next;
+ActorRenderCopyCursorAccess *BattleVisual_FindActorRenderCopyByUnit(ActorRenderCopyCursorAccess *copyCursor, u32 unit) {
+    copyCursor = copyCursor->next;
     goto cond;
 body:
-    if (n->f6c == v) return n;
-    n = n->next;
+    if (copyCursor->unit == unit) return copyCursor;
+    copyCursor = copyCursor->next;
 cond:
-    if (n != 0) goto body;
+    if (copyCursor != 0) goto body;
     return 0;
 }

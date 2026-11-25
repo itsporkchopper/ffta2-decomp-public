@@ -1,18 +1,18 @@
 #include "types.h"
 
-typedef struct N { struct N *next; u8 pad[0xc]; u32 f10; } N;
-typedef struct { void *f0; N *f4; } L;
+typedef struct TrackedUnitEffectNodeAccess { struct TrackedUnitEffectNodeAccess *next; u8 pad[0xc]; u32 effectHandle; } TrackedUnitEffectNodeAccess;
+typedef struct { void *f0; TrackedUnitEffectNodeAccess *trackedEffects; } TrackedUnitEffectsAccess;
 
 extern s32 func_0207d16c(u32 a);
 
-s32 BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent(L *l)
+s32 BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent(TrackedUnitEffectsAccess *visualState)
 {
-    N *n = l->f4;
+    TrackedUnitEffectNodeAccess *effectNode = visualState->trackedEffects;
     goto cond;
 body:
-    if (func_0207d16c(n->f10) == 0) return 0;
-    n = n->next;
+    if (func_0207d16c(effectNode->effectHandle) == 0) return 0;
+    effectNode = effectNode->next;
 cond:
-    if (n != 0) goto body;
+    if (effectNode != 0) goto body;
     return 1;
 }

@@ -1,35 +1,35 @@
 #include "types.h"
 
-typedef struct { u32 pad[10]; u32 f28_0 : 1; u32 f28_1 : 1; } A;
-typedef struct { u8 pad[0x20]; u16 h20; } B;
-typedef struct { B *a; u8 *b; s32 n; u32 f; } T;
-typedef struct { u32 f0; u32 f4; T *t; void (*cb)(u32); } S;
-extern void BattleVisual_PresentUnitActionStep(B *a, u32 b, u32 c, u32 d);
+typedef struct { u32 pad[10]; u32 f28_0 : 1; u32 f28_1 : 1; } UnitStepDelayAccess;
+typedef struct { u8 pad[0x20]; u16 itemId; } UnitStepItemAccess;
+typedef struct { UnitStepItemAccess *unitStepState; u8 *unitSlots; s32 unitCount; u32 task; } UnitActionStepsAccess;
+typedef struct { u32 f0; u32 f4; UnitActionStepsAccess *steps; void (*cb)(u32); } UnitActionStepsTaskAccess;
+extern void BattleVisual_PresentUnitActionStep(UnitStepItemAccess *a, u32 b, u32 c, u32 d);
 extern s32 func_02048b88(u32 a);
 
-void BattleVisual_RunUnitActionStepsTask(S *s)
+void BattleVisual_RunUnitActionStepsTask(UnitActionStepsTaskAccess *task)
 {
     s32 i = 0;
-    T *t = s->t;
-    u32 z = 0;
+    UnitActionStepsAccess *steps = task->steps;
+    u32 noUnitSlot = 0;
     goto cond;
     body:
     {
         s32 j = i + 1;
-        u32 c;
-        if (j >= t->n) c = z; else c = t->b[j];
-        BattleVisual_PresentUnitActionStep(t->a, t->b[i], c, i);
+        u32 nextUnitSlot;
+        if (j >= steps->unitCount) nextUnitSlot = noUnitSlot; else nextUnitSlot = steps->unitSlots[j];
+        BattleVisual_PresentUnitActionStep(steps->unitStepState, steps->unitSlots[i], nextUnitSlot, i);
         j = i + 1;
-        if (j >= t->n) goto end;
-        if (func_02048b88(t->a->h20) != 0 && ((A *)t->a)->f28_1) {
-            s->cb(0x22);
+        if (j >= steps->unitCount) goto end;
+        if (func_02048b88(steps->unitStepState->itemId) != 0 && ((UnitStepDelayAccess *)steps->unitStepState)->f28_1) {
+            task->cb(0x22);
         } else {
-            s->cb(7);
+            task->cb(7);
         }
         i++;
     }
     cond:
-    if (i < t->n) goto body;
+    if (i < steps->unitCount) goto body;
     end:
-    t->f = 0;
+    steps->task = 0;
 }

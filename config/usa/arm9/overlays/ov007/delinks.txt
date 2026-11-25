@@ -56,15 +56,15 @@ src/ov007/func_ov007_021333f4.c:
     complete
     .text       start:0x021333f4 end:0x02133480
 
-src/ov007/func_ov007_02135440.c:
+src/ov007/ClanPub_Create.c:
     complete
     .text       start:0x02135440 end:0x02135488
 
-src/ov007/func_ov007_021354cc.c:
+src/ov007/ClanPub_CopySnapshot.c:
     complete
     .text       start:0x021354cc end:0x0213554c
 
-src/ov007/func_ov007_0213554c.c:
+src/ov007/ClanPub_DestroyIfClosed.c:
     complete
     .text       start:0x0213554c end:0x0213557c
 
@@ -88,7 +88,7 @@ src/ov007/func_ov007_021356e8.c:
     complete
     .text       start:0x021356e8 end:0x02135714
 
-src/ov007/func_ov007_02135714.c:
+src/ov007/ClanPub_GetSelectedEntryIndex.c:
     complete
     .text       start:0x02135714 end:0x02135730
 
@@ -108,7 +108,7 @@ src/ov007/func_ov007_0213af90.c:
     complete
     .text       start:0x0213af90 end:0x0213afc8
 
-src/ov007/func_ov007_02135488.c:
+src/ov007/ClanPub_GetCloseStatus.c:
     complete
     .text       start:0x02135488 end:0x021354cc
 
@@ -184,7 +184,7 @@ src/ov007/func_ov007_02135730.c:
     complete
     .text       start:0x02135730 end:0x0213575c
 
-src/ov007/func_ov007_0213557c.c:
+src/ov007/ClanPub_CopyEntryPrefixes.c:
     complete
     .text       start:0x0213557c end:0x021355f0
 
@@ -232,11 +232,11 @@ src/ov007/func_ov007_021336bc.c:
     complete
     .text       start:0x021336bc end:0x02133708
 
-src/ov007/func_ov007_0213575c.c:
+src/ov007/ClanPub_CopyWorkingEntrySlots.c:
     complete
     .text       start:0x0213575c end:0x021357cc
 
-src/ov007/func_ov007_021357cc.c:
+src/ov007/ClanPub_SetWorkingEntrySlots.c:
     complete
     .text       start:0x021357cc end:0x02135800
 
@@ -268,7 +268,7 @@ src/ov007/func_ov007_021339c4.c:
     complete
     .text       start:0x021339c4 end:0x02133a28
 
-src/ov007/func_ov007_02135800.c:
+src/ov007/ClanPub_CopySlotEvaluationCodes.c:
     complete
     .text       start:0x02135800 end:0x02135874
 
@@ -764,7 +764,7 @@ src/ov007/func_ov007_02138ba4.c:
     complete
     .text       start:0x02138ba4 end:0x02138c00
 
-src/ov007/func_ov007_02135158.c:
+src/ov007/ClanPub_HandleMessage.c:
     complete
     .text       start:0x02135158 end:0x02135440
 
@@ -816,7 +816,7 @@ src/ov007/func_ov007_02140258.c:
     complete
     .text       start:0x02140258 end:0x02140504
 
-src/ov007/func_ov007_02134b5c.c:
+src/ov007/ClanPub_ProcessState.c:
     complete
     .text       start:0x02134b5c end:0x02135158
 
@@ -1044,7 +1044,7 @@ src/ov007/func_ov007_0213f8f0.c:
     complete
     .text       start:0x0213f8f0 end:0x0213fb80
 
-src/ov007/func_ov007_021358a0.c:
+src/ov007/ClanPub_HasValueInOtherEntries.c:
     complete
     .text       start:0x021358a0 end:0x02135928
 
