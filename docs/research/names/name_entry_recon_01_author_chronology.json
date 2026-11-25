@@ -1,0 +1,32 @@
+{
+  "initial_early_table": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/early_supported.tsv",
+    "sha256": "e9d77ca6ea32f974ddd199c46172c2523ed3ed44ddb955ae09cef0dbd3cde261",
+    "bytes": 3212
+  },
+  "final_table": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/out.tsv",
+    "sha256": "7235d5c1e1364482c00058db0b777a18a290dc3684402cbeaf8c9af886a1b9f9",
+    "bytes": 3311
+  },
+  "changes": [
+    {
+      "scope": "kind column",
+      "old": "function",
+      "new": "func",
+      "reason": "Tool-ready kind required by names.py parser;pair/verdict unchanged."
+    },
+    {
+      "symbol": "func_ov012_02135a10",
+      "scope": "reason only",
+      "reason": "UiText_SetString sets pointer/builds glyph upload;remove string-copy ownership implication."
+    },
+    {
+      "symbol": "func_ov012_02135b84",
+      "scope": "reason only",
+      "reason": "Msg_GetString can return without initializing first output;unchecked behavior retained."
+    }
+  ],
+  "name_verdict_order_unchanged": true,
+  "new_compiler_native_cache_Git_production_writes": 0
+}

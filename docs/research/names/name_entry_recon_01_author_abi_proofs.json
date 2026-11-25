@@ -1,0 +1,37 @@
+{
+  "pending_poll": {
+    "source": "func_ov012_02136ddc",
+    "load_pointer": "ov012:02136df0 e59401f8",
+    "call": "ov012:02136dfc ebfeb9cf -> main:020e5540",
+    "actual_receiver": "BOOL func_020e5540(u8 *o): null returns1;otherwise byte+a3==0x80",
+    "caller_C": "extern s32 func_020e5540(void);call has zero C operands;physical r0 carries pending pointer",
+    "later_paths": "destroy pending pointer;clear+1f8;zero signed16+8a requests own close and state4;nonzero calls gate helper with physical r1=0 and state2"
+  },
+  "text_slot_factory": {
+    "source": "func_ov012_02136210",
+    "create_call": "ov012:0213623c ebfdeeae -> main:020b1cfc",
+    "factory_return": "02136240 stack restore;02136244 POP{r3,pc},preserves returned r0",
+    "consumer": "func_ov012_02136e48 declares factory void* and stores its physical result in seventh child slot",
+    "current_definition": "void with raw u8/u32/u32 formals;preserved"
+  },
+  "message_character": {
+    "source": "func_ov012_02135b84",
+    "words": "02135b9c BLMsg_GetString;02135ba0 LDRr1,[sp,#4];02135ba4 MOVr0,r4;02135ba8 BLNameEntry_WriteCharacter",
+    "limits": "s32 local carrier used as pointer;lookup return unchecked;receiver may leave output uninitialized on failure;no added guard"
+  },
+  "window_show": {
+    "source": "func_ov012_02136e48",
+    "C_call": "UiObj_ShowTree() with zero operands",
+    "ROM_call": "ov012:02136f48 ebfded9e ->main:020b25c8",
+    "limits": "No prototype/argument repair;existing physical entry/dispatch registers remain exact."
+  },
+  "preserved_limits": [
+    "Raw window mode0/1 maps metadata+2c/+18;no human semantic meaning assigned to mode.",
+    "Raw states0..4,active selectors0..3,gate bits and packed command values remain opaque.",
+    "Text slots are two-byte physical records;no new encoding/alphabet guarantee.",
+    "Delete/commit gate wrappers retain asymmetric null guard,side effects and sounds.",
+    "Touch coordinates only read inside valid-return gate;inclusive rectangle bounds and signed cell division/clamping unchanged.",
+    "Main callback leaves r4u undefined for unhandled raw control combinations;no fallback added.",
+    "No globals,types,fields,layout,ABI,expressions,control or callback contracts changed."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "CURRENT_TARGETS_HAVE_NO_PRIOR_CANONICAL_OR_REGISTRY_DECISIONS",
+  "targets": [
+    "func_ov012_021331e0",
+    "func_ov012_02133294",
+    "func_ov012_021332dc",
+    "func_ov012_0213342c",
+    "func_ov012_02133460",
+    "func_ov012_02133494",
+    "func_ov012_021334e4",
+    "func_ov012_02133610",
+    "func_ov012_02133638",
+    "func_ov012_02133b28",
+    "func_ov012_02133c30",
+    "func_ov012_02133e14",
+    "func_ov012_02133f0c"
+  ],
+  "accepted_anchor_rows": [
+    {
+      "line": 213,
+      "row": "func\tfunc_ov012_02133764\tCharaMake_StateStep\tkeep\tLifecycle state machine creates 021331e0 state backed by verified cha_make resource and advances its presentation/input steps."
+    }
+  ],
+  "canonical": {
+    "path": "charamake_history/canonical_before.tsv",
+    "sha256": "c019567e6a84bcfaa93771e86ad6e6a142dedb06c8eaaa8ddc3fff782a964392",
+    "bytes": 575451
+  },
+  "registry": {
+    "path": "charamake_history/registry_before.txt",
+    "sha256": "8f94fc68d7dbf200a3072be182b9b5ffa0d8d60e403dd3166ce061db0769be21",
+    "bytes": 134588
+  },
+  "initial_advisory": {
+    "path": "advisory.json",
+    "sha256": "3f03f3e3dacace7007037b3b91d072dc481ee0bdeb9b816f11dfcb8ba985e0c7",
+    "bytes": 175222
+  },
+  "prior_direct_history_payloads": 33,
+  "durable_maps_screened_at_selection": 46,
+  "selected_prior_binding_rows": 0,
+  "interpretation": "Complete inventories and own pending drafts are observations, not prior accepted or held target decisions. No canonical drop resolution is proposed."
+}

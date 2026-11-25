@@ -1,0 +1,396 @@
+{
+  "base_head": "3969a32349dab3ef7919af353637da526c736707",
+  "input_pins": {
+    "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv": {
+      "table": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+      "verdict": "603d47903d961a21faa8c828735ef95049f1577632828f2a3b26f3a245d7dc4d"
+    },
+    "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv": {
+      "table": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+      "verdict": "f03eef314a5fd30a2ea3cd48824c81671060811e7bf404050403c19c0962f576"
+    }
+  },
+  "accepted_sha256": "f3b340cf87fb61a3918eb02929a5a032b55f4a4186eb0adc0948bb587500441d",
+  "aliases": 24,
+  "moved": {
+    "src/ov012/func_ov012_021331e0.c": "src/ov012/CharaMake_GetOrCreateState.c",
+    "src/ov012/func_ov012_02133294.c": "src/ov012/CharaMake_ReleaseState.c",
+    "src/ov012/func_ov012_021332dc.c": "src/ov012/CharaMake_CreateWindows.c",
+    "src/ov012/func_ov012_0213342c.c": "src/ov012/CharaMake_RequestWindowDestruction.c",
+    "src/ov012/func_ov012_02133460.c": "src/ov012/CharaMake_DestroyWindows.c",
+    "src/ov012/func_ov012_02133494.c": "src/ov012/CharaMake_PollWindowDestruction.c",
+    "src/ov012/func_ov012_021334e4.c": "src/ov012/CharaMake_UpdateMessageText.c",
+    "src/ov012/func_ov012_02133610.c": "src/ov012/CharaMake_ResetChoiceListPosition.c",
+    "src/ov012/func_ov012_02133638.c": "src/ov012/CharaMake_ApplyChoiceResult.c",
+    "src/ov012/func_ov012_02133b28.c": "src/ov012/CharaMake_HandleSharedImageWindowMessage.c",
+    "src/ov012/func_ov012_02133c30.c": "src/ov012/CharaMake_HandleChoiceStepWindowMessage.c",
+    "src/ov012/func_ov012_02133e14.c": "src/ov012/CharaMake_UpdateChoiceRowImages.c",
+    "src/ov012/func_ov012_02133f0c.c": "src/ov012/CharaMake_HandleChoiceListWindowMessage.c",
+    "src/ov012/func_ov012_02135a10.c": "src/ov012/NameEntry_PrepareTextSlotRow.c",
+    "src/ov012/func_ov012_02135b84.c": "src/ov012/NameEntry_WriteMessageCharacter.c",
+    "src/ov012/func_ov012_02135db8.c": "src/ov012/NameEntry_UpdateTextSlotSelection.c",
+    "src/ov012/func_ov012_02135f6c.c": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+    "src/ov012/func_ov012_02136210.c": "src/ov012/NameEntry_CreateTextSlotsWindow.c",
+    "src/ov012/func_ov012_02136548.c": "src/ov012/NameEntry_TryDeleteCharacter.c",
+    "src/ov012/func_ov012_02136594.c": "src/ov012/NameEntry_TryCommitText.c",
+    "src/ov012/func_ov012_021365d4.c": "src/ov012/NameEntry_DispatchInputCommand.c",
+    "src/ov012/func_ov012_02136b54.c": "src/ov012/NameEntry_ProcessInput.c",
+    "src/ov012/func_ov012_02136ddc.c": "src/ov012/NameEntry_PollPendingWindow.c",
+    "src/ov012/func_ov012_02136e48.c": "src/ov012/NameEntry_HandleWindowMessage.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov012/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/delinks.txt",
+      "before": "7a439dbdb3d912fa386cd25a4a3259a360edf8fc2b683ef71f35cf28b33311cd",
+      "after": "a2b4e2c3ef5822255c4551fa4f444e6f71b35faf0718bf4eb37c0b32b552eb16",
+      "tokens": 24
+    },
+    "config/usa/arm9/overlays/ov012/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "before": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+      "after": "e0d608cdcb37d14c50c9e9433ea68bade1341bed42ccc2bb6f73e869548d7ee4",
+      "tokens": 24
+    },
+    "src/ov012/CharaMake_StateStep.c": {
+      "projected_path": "src/ov012/CharaMake_StateStep.c",
+      "before": "36e0a7d70b7200c9333a69ae30aad53366d1b53e42b61cc6efc54b3591486216",
+      "after": "3219cd9bffd097c250ace302fd2310719911c2d2fae5eeb7ddf311d7d66a04e4",
+      "tokens": 22
+    },
+    "src/ov012/NameEntry_Start.c": {
+      "projected_path": "src/ov012/NameEntry_Start.c",
+      "before": "f05422183c8178c5f7b9a772d1b7e967d8b8a23b7c1b5f69c8598bf03d19c1bb",
+      "after": "749f3570bbab14c0e87f9f180ad6eabcaf971ca2f89d41e5e722ffd643761550",
+      "tokens": 2
+    },
+    "src/ov012/func_ov012_021331e0.c": {
+      "projected_path": "src/ov012/CharaMake_GetOrCreateState.c",
+      "before": "64ce3ff94687d4fada337ff2a8a70272b74d0317707514006893aade15d03088",
+      "after": "9a2103f20ec82d9e347eb4ee99142050eb41510154e456d8dccc97b694158389",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02133294.c": {
+      "projected_path": "src/ov012/CharaMake_ReleaseState.c",
+      "before": "5ccd94db66fc7af17a03042467ba303a51ec5d43fa75ca5e584bd1e0a72d597b",
+      "after": "a033201ae19ca2546fcba71bfdfb45a45f031ac36eb0380de4cf461eada6e691",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_021332dc.c": {
+      "projected_path": "src/ov012/CharaMake_CreateWindows.c",
+      "before": "6d1caa118560eb1b929134d368b78bccf077dc4d4788dbd29db2de096bc4ebff",
+      "after": "9f733261e5bc8104aad8f3f069e716ac20723da71e5c693e37d7767f8d0f9778",
+      "tokens": 11
+    },
+    "src/ov012/func_ov012_0213342c.c": {
+      "projected_path": "src/ov012/CharaMake_RequestWindowDestruction.c",
+      "before": "d386d3fa26ae61908956558474f54988c9e5ad900b8fe33f7aaad86405dacc8e",
+      "after": "9e20e0847924ffbc4c38f3c5da05854266e37f8bdff4a57a8581cae70a2f1a11",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02133460.c": {
+      "projected_path": "src/ov012/CharaMake_DestroyWindows.c",
+      "before": "3a452856ecf701088ed5d64792327f347475dc6d5d49bb079864e91fc0bb11a1",
+      "after": "6e611be6514f84f922be93c0a711da6cbbb959678b2295bed376ac27471982bc",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02133494.c": {
+      "projected_path": "src/ov012/CharaMake_PollWindowDestruction.c",
+      "before": "f85eb029682c1bad9b1a6c7f2945206891bb7e2771bd83e98ff6de9fa0bb5f04",
+      "after": "3a26d61b3ad66c3f84adf8386efb24a58adad8df588fc08eca28341e17b61e8b",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_021334e4.c": {
+      "projected_path": "src/ov012/CharaMake_UpdateMessageText.c",
+      "before": "4b3ee0a22835412349dfdf3bd2522294887fe0c00bafe4be50e23fb8d3671ca0",
+      "after": "8cc2b5df51f010df7539cd3fd55c4196571b885a5486900a115dbf6903de8ffc",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02133610.c": {
+      "projected_path": "src/ov012/CharaMake_ResetChoiceListPosition.c",
+      "before": "7497b2075af6aa433cdb9ff999c1615710c7280fb9a5cb0e525232f5e6e9ec62",
+      "after": "ab22c8712b0b6b2669f70984d0754a8f94a03ef5d3403f82056059712373b4b2",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02133638.c": {
+      "projected_path": "src/ov012/CharaMake_ApplyChoiceResult.c",
+      "before": "a857ab6bdae9c54ec3866d52430279a7c8c0bff3bee9ea26cd1cfed2ffa79c7d",
+      "after": "25fd43c697984845f67c3029142a1011d56da60fee426a53307b5bc1bdb448d6",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02133b28.c": {
+      "projected_path": "src/ov012/CharaMake_HandleSharedImageWindowMessage.c",
+      "before": "804b9baf378507d899b1635a6ae71bb17ae2914a0dcdfbfdd81b0d541174cda1",
+      "after": "71a3dcbaf4ea169eedf7b68cac3c8d6b7f3c2a5f13e0b24b0c1d842bde9bdb4f",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02133c30.c": {
+      "projected_path": "src/ov012/CharaMake_HandleChoiceStepWindowMessage.c",
+      "before": "cf5503e2c374cdafead49fd94de53c797b7fa520e0f6306714982d359b658563",
+      "after": "644eb6ae8e97c819f2f0a693acef341779a9ddb568990d95fcbbb6005e70ff0c",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02133e14.c": {
+      "projected_path": "src/ov012/CharaMake_UpdateChoiceRowImages.c",
+      "before": "e5951014cea8b17147ba0b6fec94c8c6d53172b103a812b67da5c6ec566adaac",
+      "after": "78a38b2caaf12888f2ee633bd76f21d844d67d0a8e1bea84077fdf0a2c5db23e",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02133f0c.c": {
+      "projected_path": "src/ov012/CharaMake_HandleChoiceListWindowMessage.c",
+      "before": "2b627479e8e412a15347cb8321c38ed5a9ffcb04ba8c405b7839bb0a7aafd41d",
+      "after": "a046f3d6e9d47efb3e4aea61f8038b5043006a2dccdfb3923d382859c3cf0326",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135a10.c": {
+      "projected_path": "src/ov012/NameEntry_PrepareTextSlotRow.c",
+      "before": "3bbfa4b2ea8891352417bb21dbd1f77aa4088ead2aa4a7aa1100858a4fcb8fde",
+      "after": "fb2832c9f241cf69d8ae8ff35005d8443f025588e72fad01b694ed7b6ee46701",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135b84.c": {
+      "projected_path": "src/ov012/NameEntry_WriteMessageCharacter.c",
+      "before": "d69520c8aa40a1f3c8f7111c78c3fa6fbd7b5175adf86ad160173ca0409a71ea",
+      "after": "ec3a7dd0bbeec3a7714fe2a9b575391425dcf7001d57855cc39835747bccdf03",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135db8.c": {
+      "projected_path": "src/ov012/NameEntry_UpdateTextSlotSelection.c",
+      "before": "ec10658b3ef7841f0271d26fb54ad3edb3b7135f41deae8889d46dbd42a7959e",
+      "after": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135f6c.c": {
+      "projected_path": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+      "before": "c8301a7913183dd3e0761de5538a109d117412b6b8ce12c0cb61a64d3e080af7",
+      "after": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_02136210.c": {
+      "projected_path": "src/ov012/NameEntry_CreateTextSlotsWindow.c",
+      "before": "988e1c0073b27c91297f93198cf2e197ce77021549c8d8192d4c9e4a2380953a",
+      "after": "2b867a228e98bd520af50690aa1d8c1c1f8e7a0d68bfbaaccd0e7d02823eb852",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_02136548.c": {
+      "projected_path": "src/ov012/NameEntry_TryDeleteCharacter.c",
+      "before": "c614e46526f626346c7780f2ea51ba4123e8ee4848495493daed7c2c24e4349e",
+      "after": "c08ee424a753433b7ea06da818137f137a81c80d3f1fcac5dd4c9a78840f68d7",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02136594.c": {
+      "projected_path": "src/ov012/NameEntry_TryCommitText.c",
+      "before": "66a851b95fe2927d9b5e980d0c7c9782c3893d6c7f30e49cd15ca91890783dbb",
+      "after": "909576d05f4c274bd337019f067b241f183807f47bd2d9471d263c8b70b802be",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_021365d4.c": {
+      "projected_path": "src/ov012/NameEntry_DispatchInputCommand.c",
+      "before": "42d9f70abe6814668fc55e65f70c64211d841778de9cc4b371654033b0a557d0",
+      "after": "f2aacaeb6352e2dc621e7dbefc03c8dcbbfcc7352642f27db97bc0e41edd6eea",
+      "tokens": 7
+    },
+    "src/ov012/func_ov012_02136b54.c": {
+      "projected_path": "src/ov012/NameEntry_ProcessInput.c",
+      "before": "e695c139e653d0fd841da848ec9fefdea1c7772fd430f964647d6b84f2511361",
+      "after": "3792393eedd36172981e8225d83e1aafdf1934be4fa607b8bd0aa38bde730581",
+      "tokens": 11
+    },
+    "src/ov012/func_ov012_02136ddc.c": {
+      "projected_path": "src/ov012/NameEntry_PollPendingWindow.c",
+      "before": "2ace47c14eb6be54f39dc02cbdaa7f2f16706a6d043722f8b670454839acab6e",
+      "after": "b243394dca4963641a590f4d4a23eb0c50c9edc44b4329f260d6b7063fd1456f",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02136e48.c": {
+      "projected_path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "before": "c37c805264caedc006de40cfa36487caa9a1bc107a6e91c395cea7170b49c881",
+      "after": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+      "tokens": 9
+    }
+  },
+  "native": [
+    {
+      "owner": "CharaMake_StateStep",
+      "path": "src/ov012/CharaMake_StateStep.c",
+      "sha256": "3219cd9bffd097c250ace302fd2310719911c2d2fae5eeb7ddf311d7d66a04e4",
+      "log_sha256": "fffad9ea35851e17e6066795844bd6eda037b2148665c4d1864d7ac4de613ddf",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_Start",
+      "path": "src/ov012/NameEntry_Start.c",
+      "sha256": "749f3570bbab14c0e87f9f180ad6eabcaf971ca2f89d41e5e722ffd643761550",
+      "log_sha256": "11b0bfb58af0fce2f5eed2f58d730c73c88dd65c318f82a521625d3e04ec0846",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_GetOrCreateState",
+      "path": "src/ov012/CharaMake_GetOrCreateState.c",
+      "sha256": "9a2103f20ec82d9e347eb4ee99142050eb41510154e456d8dccc97b694158389",
+      "log_sha256": "22217a45e417f8d52e7938728183f4e72995abb0d2a02da221f320eb09dbe972",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_ReleaseState",
+      "path": "src/ov012/CharaMake_ReleaseState.c",
+      "sha256": "a033201ae19ca2546fcba71bfdfb45a45f031ac36eb0380de4cf461eada6e691",
+      "log_sha256": "e0f784dba641260a4b88d9dc3c2ff378c67a5ac6dda7b1cc269fe87be352c792",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_CreateWindows",
+      "path": "src/ov012/CharaMake_CreateWindows.c",
+      "sha256": "9f733261e5bc8104aad8f3f069e716ac20723da71e5c693e37d7767f8d0f9778",
+      "log_sha256": "2658e165ec297c1160a45ff0e9dbd151908821f4b4666946d9cac382caa4e034",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_RequestWindowDestruction",
+      "path": "src/ov012/CharaMake_RequestWindowDestruction.c",
+      "sha256": "9e20e0847924ffbc4c38f3c5da05854266e37f8bdff4a57a8581cae70a2f1a11",
+      "log_sha256": "1e7178143f35e05cfe77634429a318426fa5e26bb8e781fea7a8ffe86ce17c2e",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_DestroyWindows",
+      "path": "src/ov012/CharaMake_DestroyWindows.c",
+      "sha256": "6e611be6514f84f922be93c0a711da6cbbb959678b2295bed376ac27471982bc",
+      "log_sha256": "10ee8b4e3d1f6209c03b93a9ea248641b3ace59946526e91dba9fbe10b8beb02",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_PollWindowDestruction",
+      "path": "src/ov012/CharaMake_PollWindowDestruction.c",
+      "sha256": "3a26d61b3ad66c3f84adf8386efb24a58adad8df588fc08eca28341e17b61e8b",
+      "log_sha256": "697e65210f1f4a45284a843403359896a5d04584af7e2b85dec65937af8210c8",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_UpdateMessageText",
+      "path": "src/ov012/CharaMake_UpdateMessageText.c",
+      "sha256": "8cc2b5df51f010df7539cd3fd55c4196571b885a5486900a115dbf6903de8ffc",
+      "log_sha256": "3638ca56397f84a016c5808ea9386695aea5c0126c62e1738e882e0517964dc5",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_ResetChoiceListPosition",
+      "path": "src/ov012/CharaMake_ResetChoiceListPosition.c",
+      "sha256": "ab22c8712b0b6b2669f70984d0754a8f94a03ef5d3403f82056059712373b4b2",
+      "log_sha256": "6c81dba7d6bee3e2c088c3712669ffd94bd6bd8a02b0270a6509b26ae6416331",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_ApplyChoiceResult",
+      "path": "src/ov012/CharaMake_ApplyChoiceResult.c",
+      "sha256": "25fd43c697984845f67c3029142a1011d56da60fee426a53307b5bc1bdb448d6",
+      "log_sha256": "dbf4a52b570d1d8c6426742c75c4883f26665356fb59bd5a4562304279d83d4c",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_HandleSharedImageWindowMessage",
+      "path": "src/ov012/CharaMake_HandleSharedImageWindowMessage.c",
+      "sha256": "71a3dcbaf4ea169eedf7b68cac3c8d6b7f3c2a5f13e0b24b0c1d842bde9bdb4f",
+      "log_sha256": "49cd3d0104c28d8a70c9e22dd6853b10cdcab7be3e4a6edac0a5b8b4907035f5",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_HandleChoiceStepWindowMessage",
+      "path": "src/ov012/CharaMake_HandleChoiceStepWindowMessage.c",
+      "sha256": "644eb6ae8e97c819f2f0a693acef341779a9ddb568990d95fcbbb6005e70ff0c",
+      "log_sha256": "b37d6abed6e546bd8234b835128fa99bf085c0aab5e3e17eb42035e273efd967",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_UpdateChoiceRowImages",
+      "path": "src/ov012/CharaMake_UpdateChoiceRowImages.c",
+      "sha256": "78a38b2caaf12888f2ee633bd76f21d844d67d0a8e1bea84077fdf0a2c5db23e",
+      "log_sha256": "a05b3a29d3bbf0bc35f52e9552b519012472325ccaaed444a43373eab4252054",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_HandleChoiceListWindowMessage",
+      "path": "src/ov012/CharaMake_HandleChoiceListWindowMessage.c",
+      "sha256": "a046f3d6e9d47efb3e4aea61f8038b5043006a2dccdfb3923d382859c3cf0326",
+      "log_sha256": "57d8831e0e02e51ad63ab95473e617c069304efd6e4c0b6e3caa437b3de70120",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_PrepareTextSlotRow",
+      "path": "src/ov012/NameEntry_PrepareTextSlotRow.c",
+      "sha256": "fb2832c9f241cf69d8ae8ff35005d8443f025588e72fad01b694ed7b6ee46701",
+      "log_sha256": "24159157cc50ae35f2d05a29c38698988a582ce6d42660c47841ab58600f62d0",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_WriteMessageCharacter",
+      "path": "src/ov012/NameEntry_WriteMessageCharacter.c",
+      "sha256": "ec3a7dd0bbeec3a7714fe2a9b575391425dcf7001d57855cc39835747bccdf03",
+      "log_sha256": "66926b70220bbb99a2f34201e59cd5ecd0a469ab4e04cb54938f2d4c6ec36a1d",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_UpdateTextSlotSelection",
+      "path": "src/ov012/NameEntry_UpdateTextSlotSelection.c",
+      "sha256": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+      "log_sha256": "0d204b41bc58a7d732d89ad9f0a1a8d6c805d2ba1981c053a47413ea04cd2392",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleTextSlotsMessage",
+      "path": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+      "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+      "log_sha256": "297c3a79d3192a93f758f69eeb52de78098ccc2b1381cd928eaf548b3dd54604",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_CreateTextSlotsWindow",
+      "path": "src/ov012/NameEntry_CreateTextSlotsWindow.c",
+      "sha256": "2b867a228e98bd520af50690aa1d8c1c1f8e7a0d68bfbaaccd0e7d02823eb852",
+      "log_sha256": "20759bb203aedf019c34673a50e7446c9ff9fd94e1ba7fd3e93bc132dac4d126",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_TryDeleteCharacter",
+      "path": "src/ov012/NameEntry_TryDeleteCharacter.c",
+      "sha256": "c08ee424a753433b7ea06da818137f137a81c80d3f1fcac5dd4c9a78840f68d7",
+      "log_sha256": "9637e3f6b40b77888a0ece0ed48c77c022a1ec1fcba61120ed785be2f881dbb7",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_TryCommitText",
+      "path": "src/ov012/NameEntry_TryCommitText.c",
+      "sha256": "909576d05f4c274bd337019f067b241f183807f47bd2d9471d263c8b70b802be",
+      "log_sha256": "a10d93ab9c908afba700119d19a829e3f4fde35a0d070d65681d56f3af1ecc2a",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_DispatchInputCommand",
+      "path": "src/ov012/NameEntry_DispatchInputCommand.c",
+      "sha256": "f2aacaeb6352e2dc621e7dbefc03c8dcbbfcc7352642f27db97bc0e41edd6eea",
+      "log_sha256": "63707bcb6d4081363ec63a192f7e5a58971cf346e3e57dd9f70ecaebe09e2df0",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_ProcessInput",
+      "path": "src/ov012/NameEntry_ProcessInput.c",
+      "sha256": "3792393eedd36172981e8225d83e1aafdf1934be4fa607b8bd0aa38bde730581",
+      "log_sha256": "66d0bbee12de3db6f5504c722c5451209f9c366a40740b3642bb261a737e7a27",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_PollPendingWindow",
+      "path": "src/ov012/NameEntry_PollPendingWindow.c",
+      "sha256": "b243394dca4963641a590f4d4a23eb0c50c9edc44b4329f260d6b7063fd1456f",
+      "log_sha256": "50b93f23842a566658cc3e29444e9c86387b3b318aa18d9e259e90ef2385de11",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleWindowMessage",
+      "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "sha256": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+      "log_sha256": "ae03149c7b3451514055c03785e8253e61689280cf94fd1a83962a86857007d6",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "5f7ef07611487c78673dc0887299128b38e2d06917b69d5807bfb8dd2a243090"
+}

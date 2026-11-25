@@ -1,0 +1,64 @@
+{
+  "status": "PASS_REQUIRED_DURABLE_EVIDENCE",
+  "exact_reviewed_table": {
+    "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+    "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+    "bytes": 3759
+  },
+  "full_verbatim_sections": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_evidence.md",
+      "sha256": "160842ffa041e66f451f6d96d36a9e56c0415878a4ca32b73e55613edaa178f8",
+      "bytes": 8513
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_report.md",
+      "sha256": "8f832e27a95a034215a6566ea0b611b41442c48bbdd29accb9e62f6e365a5509",
+      "bytes": 3971
+    },
+    {
+      "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_report.md",
+      "sha256": "a5c3db6835fb874e3cd7113fbbedbabe235ad2159d26b454673a7463a48693c7",
+      "bytes": 3430
+    }
+  ],
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_contract_proofs.json",
+      "sha256": "d09de20de399176176088bc21e256ebecc8becccd862678fcb45513251bc280b",
+      "bytes": 120542
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_anchor_reuse.json",
+      "sha256": "677c3c250b61c42d401b83f6de45a11cf694bdd9b4b22112ee53f2ac03e3a3f0",
+      "bytes": 487
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_reused_receiver_sources.json",
+      "sha256": "031333729a9da6ef20f14ca635d645cd837b27eda3639377d56010a69b35c99d",
+      "bytes": 1941
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_history/current_decisions.json",
+      "sha256": "ed6575e6ee89cc19df0d798ef9dba523251395206ec543953aa73817a6470b7d",
+      "bytes": 1515
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_validation.json",
+      "sha256": "af14fbea4c41c923fc2c5a982a39ea98cf69de4fe28d81776a3eb0cf74408c9a",
+      "bytes": 1520
+    }
+  ],
+  "independent_proof": {
+    "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_proofs.json",
+    "sha256": "b38b0815e90b2a4c02af7f4fd805d9ca3e3d3d5901bcf45d8edca9e412cf1e98",
+    "bytes": 98607
+  },
+  "retained_limits": [
+    "First-five-slot cleanup versus staged slot6 promotion.",
+    "Four saved-byte additions/signed16 clamp rather than assignment or new gameplay labels.",
+    "Opaque five-bit image control versus separate polygon ID.",
+    "Existing callback/prototype/unused-pointer mismatch and all raw states/flags/units."
+  ],
+  "history": "Keep46 metadata-deferred rows and separate NameEntry packet unchanged;none becomes a new drop here."
+}

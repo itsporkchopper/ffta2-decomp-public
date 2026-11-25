@@ -110,3 +110,5 @@ output; independent semantic review establishes whether the names are right.
 The [combined Save Menu and UI template ROM gate](save_scope_ui_templates_gate.json) passed at `4a251572`. All fourteen source hashes and all seven linked UI export records match their proofs.
 
 [Remaining Save Menu functions](save_menu_recon_02_accepted_evidence.md) records the three approved aliases, the original hold, the status-byte closure, and [ten native matches](save_menu_recon_02_native_receipt.json).
+
+[CharaMake function names](charamake_recon_01_accepted_evidence.md) and [Name Entry function names](name_entry_recon_01_accepted_evidence.md) record 24 independently reviewed OV012 aliases. All 26 affected functions match in [the combined native check](ov012_charamake_nameentry_native_receipt.json).

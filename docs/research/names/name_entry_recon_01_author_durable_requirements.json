@@ -1,0 +1,24 @@
+{
+  "full_report": "evidence.md",
+  "exact_table": "out.tsv",
+  "exact_companions": [
+    "abi_proofs.json",
+    "chronology.json",
+    "early_supported.tsv",
+    "history_guard_precision.json"
+  ],
+  "retain_older_inputs": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/advisory.json",
+      "sha256": "3f03f3e3dacace7007037b3b91d072dc481ee0bdeb9b816f11dfcb8ba985e0c7",
+      "bytes": 175222
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/deferred_or_ambiguous.tsv",
+      "sha256": "5d44cdcb691f11de618625dc5e25979ca2e8b9c7e20b3b6aca270ec8264d1407",
+      "bytes": 3629
+    }
+  ],
+  "retain_full_leads": true,
+  "notes": "Retain 46 pre-existing metadata deferrals without new decisions;support models are not proposed names."
+}

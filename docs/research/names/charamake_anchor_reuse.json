@@ -1,0 +1,9 @@
+{
+  "status": "PASS_ACCEPTED_CHARAMAKE_ANCHOR_EXACT_CURRENT_REUSE",
+  "prior_copy": "ui_extra_02_original/src/ov012/CharaMake_StateStep.c",
+  "old_sha256": "36e0a7d70b7200c9333a69ae30aad53366d1b53e42b61cc6efc54b3591486216",
+  "current_source": "src/ov012/CharaMake_StateStep.c",
+  "current_sha256": "36e0a7d70b7200c9333a69ae30aad53366d1b53e42b61cc6efc54b3591486216",
+  "direct_bytes_exact": true,
+  "registry_sha256": "8f94fc68d7dbf200a3072be182b9b5ffa0d8d60e403dd3166ce061db0769be21"
+}

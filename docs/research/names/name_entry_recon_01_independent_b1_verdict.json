@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT11_PAIRS_WITH_REASON_ONLY_ERRATUM",
+  "functions": 11,
+  "globals": 0,
+  "holds": 0,
+  "name_fixes": [],
+  "blockers": [],
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+    "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+    "bytes": 3385
+  },
+  "original_author_metadata": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/final_metadata.json",
+    "sha256": "810f95b7758ff3ebcf9af9517033e649ce3dd1bfcd92ac1e1efb00c2cb06ef00",
+    "bytes": 3737
+  },
+  "original_author_inventory": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/inventory.tsv",
+    "sha256": "98d3f9901c58fb44dfab93eaa5df03a47c0b115710e9d4c20e9e820a1ae0f198",
+    "bytes": 23479
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_core.json",
+    "sha256": "a06db85268d3e43df25f198106dd1c84e492fc25bd210f45af52a3a3a545b501",
+    "bytes": 10251
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_report.md",
+    "sha256": "2bc12ecd986f1138ced0dee2be3fe95f0a20c25332b7d84c6b7911ba3e1b1164",
+    "bytes": 2330
+  },
+  "mandatory_erratum": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_erratum.json",
+    "sha256": "7f779378813685a6de095067506f53b773ddfc26d12d5945905e71c2d152e865",
+    "bytes": 2138
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_durable_requirements.json",
+    "sha256": "74a3af10de49bbbffaf27bab074feb46dd4d6371ac2685e3ef9237ec23131f4c",
+    "bytes": 3012
+  },
+  "production_apply_or_full_ROM_gate_performed_by_reviewer": false
+}

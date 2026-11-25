@@ -1,0 +1,688 @@
+{
+  "status": "BLIND_CONTRACTS_BEFORE_PROPOSER_NAMES",
+  "complete_models": 31,
+  "targets": 11,
+  "receipts": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs_receipt.json",
+      "sha256": "905ffa3fdc954c323e074afa8f6c0d1ddab9195ded3fe097accbe3cbb66ea94b",
+      "bytes": 11425
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/receipt.json",
+      "sha256": "fb6dd22df15a4c025d1760fee4b889d1713effb36956ffff5f5495a2717268ba",
+      "bytes": 7016
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_ui_support/receipt.json",
+      "sha256": "8fb82ac396bfabe8cd701811160d7e53216ee85a7805247b36ffaae39a11c450",
+      "bytes": 1755
+    }
+  ],
+  "models": [
+    {
+      "owner": "func_ov012_02135a10",
+      "source": {
+        "path": "src/ov012/func_ov012_02135a10.c",
+        "sha256": "3bbfa4b2ea8891352417bb21dbd1f77aa4088ead2aa4a7aa1100858a4fcb8fde",
+        "bytes": 966
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02135a10.c",
+        "sha256": "3bbfa4b2ea8891352417bb21dbd1f77aa4088ead2aa4a7aa1100858a4fcb8fde",
+        "bytes": 966
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02135a10.txt",
+        "sha256": "01af3c51ab3c87385a2e45e2f17972583fcd5cc2e69ba566c444f98c4e6d4945",
+        "bytes": 523
+      }
+    },
+    {
+      "owner": "func_ov012_02135b84",
+      "source": {
+        "path": "src/ov012/func_ov012_02135b84.c",
+        "sha256": "d69520c8aa40a1f3c8f7111c78c3fa6fbd7b5175adf86ad160173ca0409a71ea",
+        "bytes": 241
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02135b84.c",
+        "sha256": "d69520c8aa40a1f3c8f7111c78c3fa6fbd7b5175adf86ad160173ca0409a71ea",
+        "bytes": 241
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02135b84.txt",
+        "sha256": "2294fc25f3f8a28cbca434b0ae64ffbd75e2bbac6269f8c34ad4c4feb26e8a59",
+        "bytes": 523
+      }
+    },
+    {
+      "owner": "func_ov012_02135db8",
+      "source": {
+        "path": "src/ov012/func_ov012_02135db8.c",
+        "sha256": "ec10658b3ef7841f0271d26fb54ad3edb3b7135f41deae8889d46dbd42a7959e",
+        "bytes": 1755
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02135db8.c",
+        "sha256": "ec10658b3ef7841f0271d26fb54ad3edb3b7135f41deae8889d46dbd42a7959e",
+        "bytes": 1755
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02135db8.txt",
+        "sha256": "96f2a6009f81e51760298dc70a16a01ab77a87a46f753ded4b5bae501b799b9d",
+        "bytes": 519
+      }
+    },
+    {
+      "owner": "func_ov012_02135f6c",
+      "source": {
+        "path": "src/ov012/func_ov012_02135f6c.c",
+        "sha256": "c8301a7913183dd3e0761de5538a109d117412b6b8ce12c0cb61a64d3e080af7",
+        "bytes": 3504
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02135f6c.c",
+        "sha256": "c8301a7913183dd3e0761de5538a109d117412b6b8ce12c0cb61a64d3e080af7",
+        "bytes": 3504
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02135f6c.txt",
+        "sha256": "03b3582fa27029c7bda67408dce9b55f95cc74072f86e209e6bf6cdf67e15d18",
+        "bytes": 520
+      }
+    },
+    {
+      "owner": "func_ov012_02136210",
+      "source": {
+        "path": "src/ov012/func_ov012_02136210.c",
+        "sha256": "988e1c0073b27c91297f93198cf2e197ce77021549c8d8192d4c9e4a2380953a",
+        "bytes": 415
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02136210.c",
+        "sha256": "988e1c0073b27c91297f93198cf2e197ce77021549c8d8192d4c9e4a2380953a",
+        "bytes": 415
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02136210.txt",
+        "sha256": "3d585720f18f368459b1aee434ad1adb06dfeb859ede5d4177f40a1da4695e06",
+        "bytes": 492
+      }
+    },
+    {
+      "owner": "func_ov012_02136548",
+      "source": {
+        "path": "src/ov012/func_ov012_02136548.c",
+        "sha256": "c614e46526f626346c7780f2ea51ba4123e8ee4848495493daed7c2c24e4349e",
+        "bytes": 501
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02136548.c",
+        "sha256": "c614e46526f626346c7780f2ea51ba4123e8ee4848495493daed7c2c24e4349e",
+        "bytes": 501
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02136548.txt",
+        "sha256": "aa6d0e799aff90c6de803bbde8ebd37a6f7fdce4fc5c056f2719bcebd3e2b1b5",
+        "bytes": 514
+      }
+    },
+    {
+      "owner": "func_ov012_02136594",
+      "source": {
+        "path": "src/ov012/func_ov012_02136594.c",
+        "sha256": "66a851b95fe2927d9b5e980d0c7c9782c3893d6c7f30e49cd15ca91890783dbb",
+        "bytes": 464
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02136594.c",
+        "sha256": "66a851b95fe2927d9b5e980d0c7c9782c3893d6c7f30e49cd15ca91890783dbb",
+        "bytes": 464
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02136594.txt",
+        "sha256": "a9894774b0ebccc0a2c071d689cd1149c54175001a16c11ceae61353e1e7b813",
+        "bytes": 492
+      }
+    },
+    {
+      "owner": "func_ov012_021365d4",
+      "source": {
+        "path": "src/ov012/func_ov012_021365d4.c",
+        "sha256": "42d9f70abe6814668fc55e65f70c64211d841778de9cc4b371654033b0a557d0",
+        "bytes": 1096
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_021365d4.c",
+        "sha256": "42d9f70abe6814668fc55e65f70c64211d841778de9cc4b371654033b0a557d0",
+        "bytes": 1096
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_021365d4.txt",
+        "sha256": "c61bf95022c127275c52d267d90e742b1f9d22cf2bbe4ca0bb1b663d31ead65f",
+        "bytes": 505
+      }
+    },
+    {
+      "owner": "func_ov012_02136b54",
+      "source": {
+        "path": "src/ov012/func_ov012_02136b54.c",
+        "sha256": "e695c139e653d0fd841da848ec9fefdea1c7772fd430f964647d6b84f2511361",
+        "bytes": 3723
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02136b54.c",
+        "sha256": "e695c139e653d0fd841da848ec9fefdea1c7772fd430f964647d6b84f2511361",
+        "bytes": 3723
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02136b54.txt",
+        "sha256": "18b0069d2a450f50b5eaf29c070051c5e423ff0019739a6965e20aeb2f8269fb",
+        "bytes": 1094
+      }
+    },
+    {
+      "owner": "func_ov012_02136ddc",
+      "source": {
+        "path": "src/ov012/func_ov012_02136ddc.c",
+        "sha256": "2ace47c14eb6be54f39dc02cbdaa7f2f16706a6d043722f8b670454839acab6e",
+        "bytes": 620
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02136ddc.c",
+        "sha256": "2ace47c14eb6be54f39dc02cbdaa7f2f16706a6d043722f8b670454839acab6e",
+        "bytes": 620
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02136ddc.txt",
+        "sha256": "82290c3048e32aa826f2e15446f336d488c9eafe0d73f017401b60b403bad1df",
+        "bytes": 644
+      }
+    },
+    {
+      "owner": "func_ov012_02136e48",
+      "source": {
+        "path": "src/ov012/func_ov012_02136e48.c",
+        "sha256": "c37c805264caedc006de40cfa36487caa9a1bc107a6e91c395cea7170b49c881",
+        "bytes": 6796
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02136e48.c",
+        "sha256": "c37c805264caedc006de40cfa36487caa9a1bc107a6e91c395cea7170b49c881",
+        "bytes": 6796
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02136e48.txt",
+        "sha256": "ee2701d9a7d97219056051735c7c5dc6ef1e1aa0b1736aa376a616529279d09d",
+        "bytes": 634
+      }
+    },
+    {
+      "owner": "NameEntry_Start",
+      "source": {
+        "path": "src/ov012/NameEntry_Start.c",
+        "sha256": "f05422183c8178c5f7b9a772d1b7e967d8b8a23b7c1b5f69c8598bf03d19c1bb",
+        "bytes": 301
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/NameEntry_Start.c",
+        "sha256": "f05422183c8178c5f7b9a772d1b7e967d8b8a23b7c1b5f69c8598bf03d19c1bb",
+        "bytes": 301
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/NameEntry_Start.txt",
+        "sha256": "099602f73e68db48530dc1fffd303da1d404d66bb4b501b8886b99a3ebb16a40",
+        "bytes": 471
+      }
+    },
+    {
+      "owner": "NameEntry_WriteCharacter",
+      "source": {
+        "path": "src/ov012/NameEntry_WriteCharacter.c",
+        "sha256": "bad965604095201e2c2396e4aedb71dca72188e12f21569b38b703b0da667be3",
+        "bytes": 533
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/NameEntry_WriteCharacter.c",
+        "sha256": "bad965604095201e2c2396e4aedb71dca72188e12f21569b38b703b0da667be3",
+        "bytes": 533
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/NameEntry_WriteCharacter.txt",
+        "sha256": "c559c8915155858178d2377c646e37c2f123f09ae5392e681a4310823e5cd044",
+        "bytes": 535
+      }
+    },
+    {
+      "owner": "NameEntry_DeleteCharacter",
+      "source": {
+        "path": "src/ov012/NameEntry_DeleteCharacter.c",
+        "sha256": "b11e2cf55d316e0b250e624ff2b6ca8a305fe36f89aec6066fe92bc51da5551d",
+        "bytes": 952
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/NameEntry_DeleteCharacter.c",
+        "sha256": "b11e2cf55d316e0b250e624ff2b6ca8a305fe36f89aec6066fe92bc51da5551d",
+        "bytes": 952
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/NameEntry_DeleteCharacter.txt",
+        "sha256": "c09c3c81db9e7e0c6f4b7958ef9cc26a1670ff4739b685806289dc87cb0c77f7",
+        "bytes": 542
+      }
+    },
+    {
+      "owner": "NameEntry_CommitText",
+      "source": {
+        "path": "src/ov012/NameEntry_CommitText.c",
+        "sha256": "45a0cc367ab5545cf2e97391b6cca5c13e3ba79409078f33b10886346bca04bd",
+        "bytes": 852
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/NameEntry_CommitText.c",
+        "sha256": "45a0cc367ab5545cf2e97391b6cca5c13e3ba79409078f33b10886346bca04bd",
+        "bytes": 852
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/NameEntry_CommitText.txt",
+        "sha256": "a6ab066e58da2f64554b9b79ffbfc14054f3b547294fc7152620c9a54164ba6c",
+        "bytes": 564
+      }
+    },
+    {
+      "owner": "func_ov012_02134124",
+      "source": {
+        "path": "src/ov012/func_ov012_02134124.c",
+        "sha256": "65146380851b08f1b88687bde91ffa35879bb31a497808e948734f92195d3158",
+        "bytes": 323
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02134124.c",
+        "sha256": "65146380851b08f1b88687bde91ffa35879bb31a497808e948734f92195d3158",
+        "bytes": 323
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_02134124.txt",
+        "sha256": "92e7392b2cd5dac8da07d9618167defa46fdc7292188941e97fa8e6a5643c046",
+        "bytes": 492
+      }
+    },
+    {
+      "owner": "func_ov012_02134164",
+      "source": {
+        "path": "src/ov012/func_ov012_02134164.c",
+        "sha256": "fe4eec002b1b57f0393c8827d1dbc6f8c9e32d16aa3d52b78a741907b72b50cf",
+        "bytes": 559
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02134164.c",
+        "sha256": "fe4eec002b1b57f0393c8827d1dbc6f8c9e32d16aa3d52b78a741907b72b50cf",
+        "bytes": 559
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_02134164.txt",
+        "sha256": "0e9e09e262c902d55767d5a1d0681f872d3159cac13dfb0a3094b1eb17a677df",
+        "bytes": 520
+      }
+    },
+    {
+      "owner": "func_ov012_02134d34",
+      "source": {
+        "path": "src/ov012/func_ov012_02134d34.c",
+        "sha256": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+        "bytes": 324
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02134d34.c",
+        "sha256": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+        "bytes": 324
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_02134d34.txt",
+        "sha256": "cb0da19eb4f42c75425c10dcc52b018190639b44ec3bae2bd9ac148d23d8952d",
+        "bytes": 479
+      }
+    },
+    {
+      "owner": "func_ov012_0213624c",
+      "source": {
+        "path": "src/ov012/func_ov012_0213624c.c",
+        "sha256": "fbeacf46eb0dbb0fedd4275151c3fa56b53dd3955c5a50f47214aed5654fd652",
+        "bytes": 497
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_0213624c.c",
+        "sha256": "fbeacf46eb0dbb0fedd4275151c3fa56b53dd3955c5a50f47214aed5654fd652",
+        "bytes": 497
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_0213624c.txt",
+        "sha256": "88d4f149c32f9337fb20c2092ff2cae466ded1e93e2e7bda565224f02b14a98b",
+        "bytes": 479
+      }
+    },
+    {
+      "owner": "func_ov012_0213633c",
+      "source": {
+        "path": "src/ov012/func_ov012_0213633c.c",
+        "sha256": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+        "bytes": 1083
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_0213633c.c",
+        "sha256": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+        "bytes": 1083
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_0213633c.txt",
+        "sha256": "fe1de91c3f17720af6811932ca4504e7e2e85bddcee617b85838208aac73cd9f",
+        "bytes": 1093
+      }
+    },
+    {
+      "owner": "func_ov012_021363e0",
+      "source": {
+        "path": "src/ov012/func_ov012_021363e0.c",
+        "sha256": "674bd903654fc7a4df7e190c6147acc9fede63e5fbc11809140cc2f31136f97e",
+        "bytes": 1015
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_021363e0.c",
+        "sha256": "674bd903654fc7a4df7e190c6147acc9fede63e5fbc11809140cc2f31136f97e",
+        "bytes": 1015
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_021363e0.txt",
+        "sha256": "38cad6a6aed80137c4088a9091363b5282bfbcd3b4d4ad518d865f3aa6a17887",
+        "bytes": 644
+      }
+    },
+    {
+      "owner": "func_ov012_021364c0",
+      "source": {
+        "path": "src/ov012/func_ov012_021364c0.c",
+        "sha256": "aab7379fd2de258b063c7d9a9974d257d7d9e81582f5031d6a6b0452c80844bc",
+        "bytes": 585
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_021364c0.c",
+        "sha256": "aab7379fd2de258b063c7d9a9974d257d7d9e81582f5031d6a6b0452c80844bc",
+        "bytes": 585
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_021364c0.txt",
+        "sha256": "de4a145b4924e9d64c6f7eaa692cc343a63d3e854825d44ca341f061818f1454",
+        "bytes": 502
+      }
+    },
+    {
+      "owner": "func_ov012_0213669c",
+      "source": {
+        "path": "src/ov012/func_ov012_0213669c.c",
+        "sha256": "8c79d0a5f41acc4d8a17d9a4e9746383816bf69244a544ff873ab7f11aee879a",
+        "bytes": 267
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_0213669c.c",
+        "sha256": "8c79d0a5f41acc4d8a17d9a4e9746383816bf69244a544ff873ab7f11aee879a",
+        "bytes": 267
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_0213669c.txt",
+        "sha256": "b0f987e788e294733c71eceb07ccd26f6dbb76448479d5bdbac86f625c7eceff",
+        "bytes": 492
+      }
+    },
+    {
+      "owner": "func_ov012_021366c0",
+      "source": {
+        "path": "src/ov012/func_ov012_021366c0.c",
+        "sha256": "924e50333a1e0f5f045ee22b1d5fbd72574b3b859f1748f6199a8efa27e74f4e",
+        "bytes": 882
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_021366c0.c",
+        "sha256": "924e50333a1e0f5f045ee22b1d5fbd72574b3b859f1748f6199a8efa27e74f4e",
+        "bytes": 882
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_021366c0.txt",
+        "sha256": "f4f4900c26407e37df21575567a62a2ec572cbaaa7562095a75c1f64614da498",
+        "bytes": 479
+      }
+    },
+    {
+      "owner": "func_ov012_02136760",
+      "source": {
+        "path": "src/ov012/func_ov012_02136760.c",
+        "sha256": "8cc50969abea70b6b2f5f6525c54ad0179482a72199001398b5b618bf0c7703a",
+        "bytes": 4207
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/ov012/func_ov012_02136760.c",
+        "sha256": "8cc50969abea70b6b2f5f6525c54ad0179482a72199001398b5b618bf0c7703a",
+        "bytes": 4207
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_02136760.txt",
+        "sha256": "9b3118c826502d12a7320f1dbe33a476640678b47112d681cb61c5dd1130bddf",
+        "bytes": 517
+      }
+    },
+    {
+      "owner": "func_020e5540",
+      "source": {
+        "path": "src/main/func_020e5540.c",
+        "sha256": "a15f01fcda7caa8824c65e61198b5a984865a5511bcdd751aa301b9f77ee9c14",
+        "bytes": 104
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/main/func_020e5540.c",
+        "sha256": "a15f01fcda7caa8824c65e61198b5a984865a5511bcdd751aa301b9f77ee9c14",
+        "bytes": 104
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_020e5540.txt",
+        "sha256": "b2b7bc5381f99bbc29d0d8e33c41ef1fa724d9a229dfa453e54fff784db3deab",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "func_020e5560",
+      "source": {
+        "path": "src/main/func_020e5560.c",
+        "sha256": "40537e9bf1bb13e84eef6aa0136d98ec7d3473bfc7a971191a331683945f2702",
+        "bytes": 131
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/main/func_020e5560.c",
+        "sha256": "40537e9bf1bb13e84eef6aa0136d98ec7d3473bfc7a971191a331683945f2702",
+        "bytes": 131
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_020e5560.txt",
+        "sha256": "a7683b52e8915715d8405c7b1af0ab7a0aa01649575a0ea126be377f8cdee81b",
+        "bytes": 491
+      }
+    },
+    {
+      "owner": "UiObj_Create",
+      "source": {
+        "path": "src/main/UiObj_Create.c",
+        "sha256": "ea3c3ff3e0c04ca29c2d5fb6b412dfa4bd6799889786c0387273ff7bbf48e0d6",
+        "bytes": 815
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/main/UiObj_Create.c",
+        "sha256": "ea3c3ff3e0c04ca29c2d5fb6b412dfa4bd6799889786c0387273ff7bbf48e0d6",
+        "bytes": 815
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_ui_support/UiObj_Create.txt",
+        "sha256": "d4efb53c49f899777c4b1bd8b4eb470ef454bd80e241f274948807862a9a9193",
+        "bytes": 516
+      }
+    },
+    {
+      "owner": "UiList_SetItemDrawCallback",
+      "source": {
+        "path": "src/main/UiList_SetItemDrawCallback.c",
+        "sha256": "71941e8ef0f45eb285670c4ace86728ffbfd27fb60ae30f907af55ed280e0d84",
+        "bytes": 126
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/main/UiList_SetItemDrawCallback.c",
+        "sha256": "71941e8ef0f45eb285670c4ace86728ffbfd27fb60ae30f907af55ed280e0d84",
+        "bytes": 126
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_ui_support/UiList_SetItemDrawCallback.txt",
+        "sha256": "cbae5f4935df16590eec38c140dfab4f4d11c9fa0460e9330b5e53f2fbc0640b",
+        "bytes": 523
+      }
+    },
+    {
+      "owner": "Msg_GetString",
+      "source": {
+        "path": "src/main/Msg_GetString.c",
+        "sha256": "d34826a0b0e384b8932e88492688e5a217b03d88da906820b4659e2bc9f2bf5f",
+        "bytes": 1245
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/main/Msg_GetString.c",
+        "sha256": "d34826a0b0e384b8932e88492688e5a217b03d88da906820b4659e2bc9f2bf5f",
+        "bytes": 1245
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_ui_support/Msg_GetString.txt",
+        "sha256": "2e1894076a9da47eb8fea166dd2f50feab893feab35d29fb1073e87aec94b1d8",
+        "bytes": 595
+      }
+    },
+    {
+      "owner": "UiText_SetString",
+      "source": {
+        "path": "src/main/UiText_SetString.c",
+        "sha256": "d3e4e624ab6eedf88280a1a6d65945601a4915cca86d4059c69c45822458f20f",
+        "bytes": 1242
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_sources/src/main/UiText_SetString.c",
+        "sha256": "d3e4e624ab6eedf88280a1a6d65945601a4915cca86d4059c69c45822458f20f",
+        "bytes": 1242
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_ui_support/UiText_SetString.txt",
+        "sha256": "fd7da580fb693b985379ad6f8750856de9d668883fd75f56d06cf9c9344ee9b0",
+        "bytes": 493
+      }
+    }
+  ],
+  "contracts": {
+    "func_ov012_02135a10": {
+      "role": "List-row text/highlight callback for edit-buffer slots",
+      "mechanics": "Sets two elementbit22 states using editfocus/cursor; chooses pointer to h90[i] only for i<b85,elseNULL. During f1refresh calls UiText_SetString then clears f1 only at last b86slot; otherwise writes string pointer+20 and zero+1c directly. Returns1.",
+      "limits": [
+        "unused callback operand stays unused",
+        "No draw-success claim or universal refresh",
+        "u16h90[1] partial array/type preserved",
+        "bitflags and signed/unsigned comparisons unchanged"
+      ]
+    },
+    "func_ov012_02135b84": {
+      "role": "Append/write text from resolved message record through existing NameEntry_WriteCharacter",
+      "mechanics": "Msg_GetString(id,&a,&b), then WriteCharacter(o,a); ignores getter return/secondout.",
+      "limits": [
+        "Getter can fail before writing a; no new validity guard or guaranteed insertion",
+        "Receives message ID, not proved Unicode/ASCII character code",
+        "Differing scalar/pointer prototypes preserved"
+      ]
+    },
+    "func_ov012_02135db8": {
+      "role": "Edit-buffer cursor navigation/input handling",
+      "mechanics": "Returns if rawf0; explicitx!=-1 assignsu8cursor and sends messages. Otherwise handles repeat/pressed masks, sends focus transition messages on vertical controls or moves/wraps charactercursor, storesw88 and sends update events then sound8.",
+      "limits": [
+        "w88==-1 keyboard path inert",
+        "Wrap at boundary needs fresh pressedmask whereas interior movement usesrepeat",
+        "No keyboard event enum or new index check",
+        "Forcedindex truncatesu8"
+      ]
+    },
+    "func_ov012_02135f6c": {
+      "role": "Edit-buffer child-window message/lifecycle callback",
+      "mechanics": "Oncreate selectsb84 raw0/1 source metadata2c/18,sets9slot capacity,constructs list,blankfills two-byte slots then writes up-to9 initial sourcebytes through existing writer. Enables/show/transitions. Messages5/8/6 updateexistingflags/hide/destroy; defaultstub.",
+      "limits": [
+        "No gameplay owner/name labels for the two metadataarrays",
+        "Partialu16h90[9] and original9limit untouched",
+        "Unsupportedmode leaves src uninitialized",
+        "NULLhelperguard doesnot make later derefs safe"
+      ]
+    },
+    "func_ov012_02136210": {
+      "role": "Create edit-buffer child UiObj with fixed0xbc allocation and callback35f6c",
+      "mechanics": "Builds stackparameters byte/f4/f8 pluspointer toparameterbyte, passes&s.fc to UiObj_Create(0,bc,callback,..).",
+      "limits": [
+        "s.fc/f14 not initialized in source; preserve",
+        "Definition void but callers capture physicalr0; actualreturns must remain unchanged",
+        "Pool/heap path comes from UiObj_Create; no new allocation failure policy"
+      ]
+    },
+    "func_ov012_02136548": {
+      "role": "Attempt deletion via existing child edit-buffer helper and refresh action flags",
+      "mechanics": "NULLchild no-op; rawenablebit0 absent plays10; otherwise plays4,DeleteCharacter(child),then364c0.",
+      "limits": [
+        "No guaranteed character removed (blank/endrules are existing helper)",
+        "Rawflag predicate alone not whole flag-word meaning"
+      ]
+    },
+    "func_ov012_02136594": {
+      "role": "Attempt commit then initiate confirmation dialog",
+      "mechanics": "Rawenablebit1 absent plays10; otherwise sound1,CommitText(child),then363e0 createsconfirmation and locks controls/state3.",
+      "limits": [
+        "Commit occurs BEFORE confirmation; no transactional rollback or commit-only-after-acceptance claim",
+        "ChildNULL not guarded in wrapper; raw behavior preserved"
+      ]
+    },
+    "func_ov012_021365d4": {
+      "role": "Dispatch NameEntry action/control command",
+      "mechanics": "Special messages delete/commit/cycle raw0..2page; default decodes packedcoordinates via34d34 and resolves nonffff messageID intoeditbuffer thenrefreshesflags.",
+      "limits": [
+        "No literal keyboard character encoding or category labels",
+        "Pagewrapraw0..2 retainsu8",
+        "Invalidlookupreturns without sound/write"
+      ]
+    },
+    "func_ov012_02136b54": {
+      "role": "Poll NameEntry pad/touch and route controls/focus",
+      "mechanics": "Onlystate2; touchflag4 andvalidposition performs hit dispatch or gridcoordinates+twoevents; then priority keymasks confirm/delete/pagecycle; else selectedfocus0..3 delegates component handlers.",
+      "limits": [
+        "Keep rawflags/masks/eventnumbers,partialrectviews",
+        "No lower-index guards or division-zero repairs",
+        "Focus other than0..3 no delegatedhandler",
+        "Touchpositions consumed only insideexistingvalidreturnbranch"
+      ]
+    },
+    "func_ov012_02136ddc": {
+      "role": "Poll/finish outstanding confirmation dialog and choosecloseversusreturntoedit",
+      "mechanics": "Onlystate3+nonNULLdialog+020e5540 completion; destroysdialog,clears pointer; f8a0 requestsparentcloseandstate4,elseunlockscontrolsstate2.",
+      "limits": [
+        "020e5540 Ccall omits physicalobjectoperand; originalr0contract must be preserved",
+        "Zero/nonzero result roles keptbounded until actualdialogconsumerproof",
+        "Metadata commit already happened before dialog; no inferred rollback"
+      ]
+    },
+    "func_ov012_02136e48": {
+      "role": "Main NameEntry window message/lifecycle/controller callback",
+      "mechanics": "Create initializesstate andloadrequest; resource-ready creates7children; update waitsallreadythenregistershits/setsfocus/state2,handlessequentialchildcloseandconfirmation. Inputdelegation andrawmessages16..20 mutateexistingfocus/result/controlrouting. Destroyreleaseschildren/resource;finalcleanupfonthelperandglobalNULL.",
+      "limits": [
+        "UiObj_ShowTree declarednoargs but receives physicalr0; preserve",
+        "Case20unsupportedselectors can leave r4u undefined",
+        "Originalpartialrecord/array views and seven-child lifecycleflags untouched",
+        "No resourcecancel guarantees or stateenum repair"
+      ]
+    }
+  },
+  "scoped_or_global_proposer_aliases_seen": false,
+  "compiler_native_cache_Git_or_production_actions": 0
+}

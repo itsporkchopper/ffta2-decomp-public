@@ -1,0 +1,72 @@
+{
+  "status": "MANDATORY_EXACT_APPROVAL_RECORDS",
+  "exact_reviewed_table": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+    "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+    "bytes": 3385
+  },
+  "exact_author_original_table": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/out.tsv",
+    "sha256": "7235d5c1e1364482c00058db0b777a18a290dc3684402cbeaf8c9af886a1b9f9",
+    "bytes": 3311
+  },
+  "mandatory_reason_erratum": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_erratum.json",
+    "sha256": "7f779378813685a6de095067506f53b773ddfc26d12d5945905e71c2d152e865",
+    "bytes": 2138
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/durable_requirements.json",
+    "sha256": "8c8124659ebe8b06d9b0cbfd513f38723fbee640c3514b4c9601e109f1fd3498",
+    "bytes": 801
+  },
+  "additional_exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/abi_proofs.json",
+      "sha256": "cc6b866719b49e6f72f49d23600bfebb043b5da020d3809feeda09eb756c9745",
+      "bytes": 2245
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/chronology.json",
+      "sha256": "107e0738c0206015ddae6944cc05bd9fbcfc213411c6e7403d0eae2e157f0778",
+      "bytes": 1103
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/early_supported.tsv",
+      "sha256": "e9d77ca6ea32f974ddd199c46172c2523ed3ed44ddb955ae09cef0dbd3cde261",
+      "bytes": 3212
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/history_guard_precision.json",
+      "sha256": "9277b4a063e6ae99aad80543ec62e9cbdc1285b7f0509eb788de5deeb0114aaf",
+      "bytes": 618
+    }
+  ],
+  "full_composite_inputs": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/evidence.md",
+      "sha256": "92b63145c71eaced6cd3c792c6bc295f32243b4521559fad4210a99550336f07",
+      "bytes": 7895
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_report.md",
+      "sha256": "2bc12ecd986f1138ced0dee2be3fe95f0a20c25332b7d84c6b7911ba3e1b1164",
+      "bytes": 2330
+    }
+  ],
+  "retain_all46_metadata_deferrals": {
+    "path": "build/research/names/naming-pass1/ov012_recon_01_review8/deferred_or_ambiguous.tsv",
+    "sha256": "5d44cdcb691f11de618625dc5e25979ca2e8b9c7e20b3b6aca270ec8264d1407",
+    "bytes": 3629
+  },
+  "retain_proofs": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_core.json",
+    "sha256": "a06db85268d3e43df25f198106dd1c84e492fc25bd210f45af52a3a3a545b501",
+    "bytes": 10251
+  },
+  "independent_blind_contracts": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_blind_contracts.json",
+    "sha256": "b48d8e3f264e08d73ff426a6e84cb5e5699281c83e5d4dc92af9b4926543cd04",
+    "bytes": 30122
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "observation": "First ignored audit stopped at historical representative hash guard before history/source-effects output. Current canonical had already advanced before this task initial capture; immutable original metadata still points to its older canonical bytes.",
+  "original_script_sha256": "64674c554a9a620f30c98d8a1ef00ae9da66ce5f59869f6e2dfd81862da09103",
+  "replacement_source": "data_recon_01_review8/history/canonical_before.tsv",
+  "rule": "Use only SHA-identical historical payload; independently screen actual current canonical/registry. No old file rewritten.",
+  "compiler_or_source_failures": 0
+}

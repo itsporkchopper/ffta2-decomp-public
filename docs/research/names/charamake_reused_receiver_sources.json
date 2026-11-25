@@ -1,0 +1,43 @@
+{
+  "status": "MEASURED_CURRENT_RECEIVER_REUSE",
+  "records": [
+    {
+      "symbol": "UiImage_UpdatePolygonId",
+      "prior_copy": "ui_locals_03_proposed/src/main/UiImage_UpdatePolygonId.c",
+      "prior_sha256": "13dd32585d230cba254b345f303d60f54b53de5b30a47fc81a38e7f8c645a173",
+      "source_path": "src/main/UiImage_UpdatePolygonId.c",
+      "current_sha256": "ecd8cd60618f2a1b055a0b96f9eef01877521370a63503e30f37249941ee2ffb",
+      "direct_exact": false,
+      "alias_projection_exact": true
+    },
+    {
+      "symbol": "UiImage_ClearPolygonId",
+      "prior_copy": "ui_locals_03_proposed/src/main/UiImage_ClearPolygonId.c",
+      "prior_sha256": "50a1ae587ddc3f85a4dc4397e41f2b5175a38688836435284c00c3eac0292f72",
+      "source_path": "src/main/UiImage_ClearPolygonId.c",
+      "current_sha256": "50a1ae587ddc3f85a4dc4397e41f2b5175a38688836435284c00c3eac0292f72",
+      "direct_exact": true,
+      "alias_projection_exact": true
+    },
+    {
+      "symbol": "UiList_DrawItems",
+      "prior_copy": "ui_extra_04_ast/hypothetical/src/main/UiList_DrawItems.c",
+      "prior_sha256": "b85e9b4bf08604c7f88b3872ef11c5f50103c91d95825ac39c7aefee6002aa0e",
+      "source_path": "src/main/UiList_DrawItems.c",
+      "current_sha256": "b85e9b4bf08604c7f88b3872ef11c5f50103c91d95825ac39c7aefee6002aa0e",
+      "direct_exact": true,
+      "alias_projection_exact": true
+    },
+    {
+      "symbol": "UiList_SetItemDrawCallback",
+      "prior_copy": "ui_extra_02_original/src/main/UiList_SetItemDrawCallback.c",
+      "prior_sha256": "71941e8ef0f45eb285670c4ace86728ffbfd27fb60ae30f907af55ed280e0d84",
+      "source_path": "src/main/UiList_SetItemDrawCallback.c",
+      "current_sha256": "71941e8ef0f45eb285670c4ace86728ffbfd27fb60ae30f907af55ed280e0d84",
+      "direct_exact": true,
+      "alias_projection_exact": true
+    }
+  ],
+  "registry_sha256": "8f94fc68d7dbf200a3072be182b9b5ffa0d8d60e403dd3166ce061db0769be21",
+  "no_compiler": true
+}

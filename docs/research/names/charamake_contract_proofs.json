@@ -1,0 +1,3101 @@
+{
+  "status": "PASS_AUTHOR_CHARAMAKE13_CONTRACTS_PENDING_INDEPENDENT_PEER",
+  "proposal": {
+    "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_proposed.tsv",
+    "sha256": "d205b1f17cdf81a999232829a339cb9db91ab7d8ad159f61db1f31538ed7adb7",
+    "bytes": 3759
+  },
+  "selected13": [
+    "func_ov012_021331e0",
+    "func_ov012_02133294",
+    "func_ov012_021332dc",
+    "func_ov012_0213342c",
+    "func_ov012_02133460",
+    "func_ov012_02133494",
+    "func_ov012_021334e4",
+    "func_ov012_02133610",
+    "func_ov012_02133638",
+    "func_ov012_02133b28",
+    "func_ov012_02133c30",
+    "func_ov012_02133e14",
+    "func_ov012_02133f0c"
+  ],
+  "models": {
+    "func_ov012_021331e0": {
+      "source": {
+        "path": "src/ov012/func_ov012_021331e0.c",
+        "sha256": "64ce3ff94687d4fada337ff2a8a70272b74d0317707514006893aade15d03088",
+        "bytes": 916
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u32 x; void *p; u8 a; u8 b; u8 c; u8 d; } S;\n\nextern u8 *data_ov012_021375c0;\nextern u8 data_ov012_021375a0[];\nextern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);\nextern void MI_CpuFill8(void *, u32, u32);\nextern void UiDsl_InitLoadDescriptor(void *);\nextern u32 UiDsl_SubmitLoadDescriptor(void *);\n\nu8 *func_ov012_021331e0(void) {\n    S s;\n    u8 *p;\n    if (data_ov012_021375c0 == 0) {\n        p = Mem_AllocFromHeap(5, 0x38, 2, 1);\n        MI_CpuFill8(p, 0, 0x38);\n        UiDsl_InitLoadDescriptor(&s);\n        s.p = data_ov012_021375a0;\n        s.a = 2;\n        s.b = 1;\n        s.c = 3;\n        s.d = 2;\n        *(u32 *)p = UiDsl_SubmitLoadDescriptor(&s);\n        p[0x25] = 3;\n        p[0x26] = 0;\n        p[0x28] = 0;\n        p[0x27] = 0;\n        *(u32 *)(p + 0x30) = 0;\n        *(u32 *)(p + 0x34) = 0;\n        data_ov012_021375c0 = p;\n    }\n    return data_ov012_021375c0;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "29348b2aa3e9f2475a9274c06029bceccc905ed6c7f62824658be2414ad5c0dd"
+    },
+    "func_ov012_02133294": {
+      "source": {
+        "path": "src/ov012/func_ov012_02133294.c",
+        "sha256": "5ccd94db66fc7af17a03042467ba303a51ec5d43fa75ca5e584bd1e0a72d597b",
+        "bytes": 353
+      },
+      "source_text": "#include \"types.h\"\n\nextern u32 *data_ov012_021375c0;\nextern void UiResource_FreeLoadedData(u32);\nextern void Mem_Free(void *);\n\nvoid func_ov012_02133294(void) {\n    u32 *p = data_ov012_021375c0;\n    if (p == 0) return;\n    if (p[0] != 0) {\n        UiResource_FreeLoadedData(p[0]);\n        p[0] = 0;\n    }\n    Mem_Free(p);\n    data_ov012_021375c0 = 0;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "dd26b34a02f13e1b7a77bc0b9b4447e5fa4d1d1f3f1efbb3b8fa2efd35921c9e"
+    },
+    "func_ov012_021332dc": {
+      "source": {
+        "path": "src/ov012/func_ov012_021332dc.c",
+        "sha256": "6d1caa118560eb1b929134d368b78bccf077dc4d4788dbd29db2de096bc4ebff",
+        "bytes": 1246
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { s32 k; s32 f4; s32 f8; s32 fc; void *f10; void *f14; } A;\ntypedef struct { s32 z; u32 v; A *a; } B;\n\nextern void func_ov012_02133b28(void);\nextern void func_ov012_02133c30(void);\nextern void func_ov012_02133e14(void);\nextern void func_ov012_02133f0c(void);\nextern void MI_CpuFill8(void *, u32, u32);\nextern u32 UiObj_Create(s32, s32, void *, void *);\nextern void UiObj_ShowTree(u32);\n\nvoid func_ov012_021332dc(u32 *self) {\n    B b;\n    A a;\n    MI_CpuFill8(&a, 0, 0x18);\n    b.z = 0;\n    b.v = self[0];\n    b.a = &a;\n    a.f14 = self;\n    a.k = 1;\n    a.f4 = 0;\n    a.f8 = -1;\n    self[1] = UiObj_Create(0, 0x88, func_ov012_02133b28, &b);\n    a.k = 2;\n    a.f8 = -1;\n    self[2] = UiObj_Create(0, 0x88, func_ov012_02133c30, &b);\n    a.k = 3;\n    a.f4 = 0;\n    a.f8 = -1;\n    self[3] = UiObj_Create(0, 0x88, func_ov012_02133b28, &b);\n    a.k = 4;\n    a.fc = 0;\n    a.f10 = func_ov012_02133e14;\n    a.f4 = -1;\n    a.f8 = -1;\n    self[4] = UiObj_Create(0, 0x1c8, func_ov012_02133f0c, &b);\n    a.k = 6;\n    a.f4 = 0;\n    a.f8 = 0xc;\n    self[6] = UiObj_Create(0, 0x88, func_ov012_02133b28, &b);\n    UiObj_ShowTree(self[1]);\n    UiObj_ShowTree(self[2]);\n    UiObj_ShowTree(self[3]);\n    UiObj_ShowTree(self[4]);\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "b0e3ef0bb096e663a02902f0e16b0211273bbc981623097bcd4789d83d4ec550"
+    },
+    "func_ov012_0213342c": {
+      "source": {
+        "path": "src/ov012/func_ov012_0213342c.c",
+        "sha256": "d386d3fa26ae61908956558474f54988c9e5ad900b8fe33f7aaad86405dacc8e",
+        "bytes": 238
+      },
+      "source_text": "#include \"types.h\"\n\nextern void UiObj_RequestDestroy(u32);\n\nvoid func_ov012_0213342c(u32 *self) {\n    s32 i = 0;\n    goto cond;\nbody:\n    if (self[i + 1] != 0) UiObj_RequestDestroy(self[i + 1]);\n    i++;\ncond:\n    if (i < 5) goto body;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "bc1ba23fa00eb7bba18fecc0cb18acd1b7b606cdbf4b9f6216d98120cbcfcf9d"
+    },
+    "func_ov012_02133460": {
+      "source": {
+        "path": "src/ov012/func_ov012_02133460.c",
+        "sha256": "3a452856ecf701088ed5d64792327f347475dc6d5d49bb079864e91fc0bb11a1",
+        "bytes": 224
+      },
+      "source_text": "#include \"types.h\"\n\nextern void UiObj_Destroy(u32);\n\nvoid func_ov012_02133460(u32 *self) {\n    s32 i = 0;\n    goto cond;\nbody:\n    if (self[i + 1] != 0) UiObj_Destroy(self[i + 1]);\n    i++;\ncond:\n    if (i < 5) goto body;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "d10510ac14c442ae297cf76e41cfdfdee23ac8560bfcdb805c813de053bad40d"
+    },
+    "func_ov012_02133494": {
+      "source": {
+        "path": "src/ov012/func_ov012_02133494.c",
+        "sha256": "f85eb029682c1bad9b1a6c7f2945206891bb7e2771bd83e98ff6de9fa0bb5f04",
+        "bytes": 335
+      },
+      "source_text": "#include \"types.h\"\n\nextern s32 UiObj_TestRegistryAbsence(u32);\n\ns32 func_ov012_02133494(u32 *self) {\n    s32 i = 0;\n    u32 z = 0;\n    goto cond;\nbody:\n    if (self[i + 1] != 0) {\n        if (UiObj_TestRegistryAbsence(self[i + 1]) == 0) return 0;\n        self[i + 1] = z;\n    }\n    i++;\ncond:\n    if (i < 5) goto body;\n    return 1;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "d224a5e369ecb1db54e25f4f05295f6afa2eb70271ff0182e36642da96f73af8"
+    },
+    "func_ov012_021334e4": {
+      "source": {
+        "path": "src/ov012/func_ov012_021334e4.c",
+        "sha256": "4b3ee0a22835412349dfdf3bd2522294887fe0c00bafe4be50e23fb8d3671ca0",
+        "bytes": 1107
+      },
+      "source_text": "#include \"types.h\"\n\nextern u8 *UiElement_FindById(u8 *, s32);\nextern void func_020b0458(u8 *, s32);\nextern u32 Msg_GetString(u32, s32, s32);\nextern u32 Text_GetNextSegment(u32);\nextern void UiText_SetString(u8 *, u32, s32);\n\nvoid func_ov012_021334e4(u8 *self) {\n    u8 *p = *(u8 **)(self + 0x14);\n    u8 *a, *b, *c;\n    u32 x, y;\n    if (p == 0) return;\n    a = UiElement_FindById(p + 0x24, 0xc);\n    *(u32 *)(a + 8) &= ~0x400000;\n    b = UiElement_FindById(p + 0x24, 0xd);\n    *(u32 *)(b + 8) &= ~0x400000;\n    c = UiElement_FindById(p + 0x24, 0xe);\n    *(u32 *)(c + 8) &= ~0x400000;\n    func_020b0458(a, 8);\n    func_020b0458(b, 8);\n    func_020b0458(c, 8);\n    y = 0;\n    if (((u16 *)(self + 0x1c))[self[0x27]] == 0xffff) return;\n    x = Msg_GetString(((u16 *)(self + 0x1c))[self[0x27]], 0, 0);\n    if (x != 0) y = Text_GetNextSegment(x);\n    if (x != 0 && y != 0) {\n        UiText_SetString(b, x, 0);\n        UiText_SetString(c, y, 0);\n        *(u32 *)(b + 8) |= 0x400000;\n        *(u32 *)(c + 8) |= 0x400000;\n    } else {\n        UiText_SetString(a, x, 0);\n        *(u32 *)(a + 8) |= 0x400000;\n    }\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "396bca7f47693178a35e069c537c977a10f99d6c56f4e6da76469bf630f2c55e"
+    },
+    "func_ov012_02133610": {
+      "source": {
+        "path": "src/ov012/func_ov012_02133610.c",
+        "sha256": "7497b2075af6aa433cdb9ff999c1615710c7280fb9a5cb0e525232f5e6e9ec62",
+        "bytes": 214
+      },
+      "source_text": "#include \"types.h\"\n\nextern void func_020b3be0(u32, s32, s32, s32);\n\nvoid func_ov012_02133610(u8 *self) {\n    u8 *p = *(u8 **)(self + 0x10);\n    if (p == 0) return;\n    func_020b3be0(*(u32 *)(p + 0x7c), 0, 0, 0);\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "988fc3f21be9e396dcc59016607a712125b5843530d26cf7629d43210232651e"
+    },
+    "func_ov012_02133638": {
+      "source": {
+        "path": "src/ov012/func_ov012_02133638.c",
+        "sha256": "a857ab6bdae9c54ec3866d52430279a7c8c0bff3bee9ea26cd1cfed2ffa79c7d",
+        "bytes": 1508
+      },
+      "source_text": "#include \"types.h\"\n\nextern const u16 data_ov012_0213745c[];\nextern const u16 data_ov012_0213745e[];\nextern void UiObj_ShowTree(u32);\nextern u8 *func_020cb8f8(s32);\nextern void func_020bd3a0(u32);\nextern void func_020bd3c0(u32);\nextern void func_020bd3e0(u32);\nextern void func_020bd400(u32);\nextern void SaveData_SetFlag(u32, s32);\n\n#pragma opt_propagation off\nvoid func_ov012_02133638(u8 *self) {\n    s32 key;\n    s32 i;\n    s32 z;\n    u8 *e;\n    u16 ta, tb;\n    z = 0;\n    *(u32 *)(self + 0x14) = *(u32 *)(self + 0x18);\n    *(u32 *)(self + 0x18) = z;\n    UiObj_ShowTree(*(u32 *)(self + 0x14));\n    ta = data_ov012_0213745c[self[0x24] * 2];\n    tb = data_ov012_0213745e[self[0x24] * 2];\n    *(u16 *)(self + 0x1c) = ta;\n    *(u16 *)(self + 0x1e) = tb;\n    *(u16 *)(self + 0x20) = 0xffff;\n    key = z + self[0x22] * 100;\n    key += self[0x23] * 10;\n    key += self[0x24];\n    i = 0;\n    goto cond;\nbody:\n    e = func_020cb8f8(i);\n    if (e[0] == key) {\n        func_020bd3a0(e[3]);\n        func_020bd3c0(e[4]);\n        func_020bd3e0(e[1]);\n        func_020bd400(e[2]);\n        if (*(u16 *)(e + 6) != 0) SaveData_SetFlag(*(u16 *)(e + 6), 1);\n        if (*(u16 *)(e + 8) != 0) SaveData_SetFlag(*(u16 *)(e + 8), 1);\n        if (*(u16 *)(e + 0xa) != 0) SaveData_SetFlag(*(u16 *)(e + 0xa), 1);\n        if (*(u16 *)(e + 0xc) != 0) SaveData_SetFlag(*(u16 *)(e + 0xc), 1);\n        if (*(u16 *)(e + 0xe) != 0) SaveData_SetFlag(*(u16 *)(e + 0xe), 1);\n        return;\n    }\n    i++;\ncond:\n    if (i < 0x1b) goto body;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "cf640cfa94bc151e68e115c54376c058c87ff382855291df8ed68d749af40ddf"
+    },
+    "func_ov012_02133b28": {
+      "source": {
+        "path": "src/ov012/func_ov012_02133b28.c",
+        "sha256": "804b9baf378507d899b1635a6ae71bb17ae2914a0dcdfbfdd81b0d541174cda1",
+        "bytes": 1538
+      },
+      "source_text": "#include \"types.h\"\n\nextern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);\nextern u8 *UiElement_FindById(u8 *, u32);\nextern void UiElement_SetVisibleWithChildren(u8 *, u8);\nextern void func_020afbc0(u8 *, u8);\nextern void UiElement_UpdateImagePolygonIds(u8 *);\nextern void UiElement_ClearImagePolygonIds(u8 *);\nextern void UiObj_SetRect(u8 *, s32, s32, s32, s32);\nextern s32 Stub_ReturnZero(u8 *, s32);\n\ns32 func_ov012_02133b28(u8 *self, u32 *msg) {\n    u8 *x;\n    u8 *o;\n    switch (msg[0]) {\n    case 1: {\n        u32 *s = (u32 *)msg[2];\n        u32 id = msg[1];\n        u32 k;\n        *(u32 *)(self + 0x7c) = s[5];\n        *(u32 *)(self + 0x80) = s[1];\n        *(u32 *)(self + 0x84) = s[2];\n        k = s[0];\n        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;\n        o = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));\n        UiElement_SetVisibleWithChildren(o, 0);\n        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));\n        break;\n    }\n    case 8:\n        o = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));\n        UiElement_SetVisibleWithChildren(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0);\n        if (*(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0) {\n            func_020afbc0(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c));\n            UiElement_UpdateImagePolygonIds(o);\n        } else {\n            UiElement_ClearImagePolygonIds(o);\n        }\n        break;\n    default:\n        return Stub_ReturnZero(self, 0);\n    }\n    return 0;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "b23fb137917ff89b7d57e43b241921c4021afdeb504c009de27b3fc946cc8e8a"
+    },
+    "func_ov012_02133c30": {
+      "source": {
+        "path": "src/ov012/func_ov012_02133c30.c",
+        "sha256": "cf5503e2c374cdafead49fd94de53c797b7fa520e0f6306714982d359b658563",
+        "bytes": 2286
+      },
+      "source_text": "#pragma opt_lifetimes off\n#include \"types.h\"\n\nextern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);\nextern u8 *UiElement_FindById(u8 *, u32);\nextern void UiElement_SetVisibleWithChildren(u8 *, u8);\nextern void func_020afbc0(u8 *, u8);\nextern void UiElement_UpdateImagePolygonIds(u8 *);\nextern void UiElement_ClearImagePolygonIds(u8 *);\nextern void UiObj_SetRect(u8 *, s32, s32, s32, s32);\nextern s32 Stub_ReturnZero(u8 *, s32);\n\ns32 func_ov012_02133c30(u8 *self, u32 *msg) {\n    u8 *x;\n    switch (msg[0]) {\n    case 1: {\n        u32 *s = (u32 *)msg[2];\n        u32 id = msg[1];\n        u32 k;\n        *(u32 *)(self + 0x7c) = s[5];\n        k = s[0];\n        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;\n        UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 0), 0);\n        UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 2), 0);\n        UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 4), 0);\n        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));\n        break;\n    }\n    case 8:\n        x = UiElement_FindById(self + 0x24, 0);\n        UiElement_SetVisibleWithChildren(x, (*(u8 **)(self + 0x7c))[0x26] == 2);\n        if ((*(u8 **)(self + 0x7c))[0x26] == 2) {\n            func_020afbc0(x, (*(u8 **)(self + 0x7c))[0x28]);\n            UiElement_UpdateImagePolygonIds(x);\n        } else {\n            UiElement_ClearImagePolygonIds(x);\n        }\n        x = UiElement_FindById(self + 0x24, 2);\n        UiElement_SetVisibleWithChildren(x, (*(u8 **)(self + 0x7c))[0x26] == 1);\n        if ((*(u8 **)(self + 0x7c))[0x26] == 1) {\n            func_020afbc0(x, (*(u8 **)(self + 0x7c))[0x28]);\n            UiElement_UpdateImagePolygonIds(x);\n        } else {\n            UiElement_ClearImagePolygonIds(x);\n        }\n        x = UiElement_FindById(self + 0x24, 4);\n        UiElement_SetVisibleWithChildren(x, (*(u8 **)(self + 0x7c))[0x26] == 0);\n        if ((*(u8 **)(self + 0x7c))[0x26] == 0) {\n            func_020afbc0(x, (*(u8 **)(self + 0x7c))[0x28]);\n            UiElement_UpdateImagePolygonIds(x);\n        } else {\n            UiElement_ClearImagePolygonIds(x);\n        }\n        break;\n    default:\n        return Stub_ReturnZero(self, 0);\n    }\n    return 0;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "91602192c28b030037ad8590011d19c811f86b0c9b89c2a6779b8732aebdeb85"
+    },
+    "func_ov012_02133e14": {
+      "source": {
+        "path": "src/ov012/func_ov012_02133e14.c",
+        "sha256": "e5951014cea8b17147ba0b6fec94c8c6d53172b103a812b67da5c6ec566adaac",
+        "bytes": 1054
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[8]; u32 lo : 8; u32 mid : 14; u32 b : 1; } O;\ntypedef struct { u8 pad[0x28]; s8 f28; u8 pad2[7]; s32 f30; s32 f34; } D;\n\nextern O *UiElement_FindById(u8 *, s32);\nextern void UiImage_UpdatePolygonId(O *);\nextern void UiImage_ClearPolygonId(O *);\n\ns32 func_ov012_02133e14(u8 *self, u8 *obj, s32 unused, s32 val) {\n    u8 *p = *(u8 **)(self + 0x7c);\n    s32 flag = 0;\n    s32 v;\n    O *o;\n    if (p == 0) {\n        v = 0;\n    } else {\n        v = *(s16 *)(p + 0x9e) * (*(s16 *)(p + 0xa6) + *(s16 *)(p + 0xa4))\n            + (*(s16 *)(p + 0xa8) + *(s16 *)(p + 0xa2));\n    }\n    if (val == v) flag = 1;\n    o = UiElement_FindById(obj, 0);\n    o->b = flag && ((D *)*(u8 **)(self + 0x80))->f30 != 0;\n    o = UiElement_FindById(obj, 1);\n    o->b = flag && ((D *)*(u8 **)(self + 0x80))->f34 != 0;\n    if (flag && ((D *)*(u8 **)(self + 0x80))->f34 != 0) {\n        o->lo = ((D *)*(u8 **)(self + 0x80))->f28 & 0x1f;\n        UiImage_UpdatePolygonId(o);\n    } else {\n        UiImage_ClearPolygonId(o);\n    }\n    return 1;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "7c52a703e4438fcce08f89f7761e49fbb52651a8f30a0fa73e176387da24e54e"
+    },
+    "func_ov012_02133f0c": {
+      "source": {
+        "path": "src/ov012/func_ov012_02133f0c.c",
+        "sha256": "2b627479e8e412a15347cb8321c38ed5a9ffcb04ba8c405b7839bb0a7aafd41d",
+        "bytes": 2782
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0xc4]; s32 pp : 4; s32 f : 1; } P;\n\nextern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);\nextern u8 *UiElement_FindById(u8 *, u32);\nextern void UiList_SetItemDrawCallback(u8 *, u32);\nextern void UiObj_SetHitTestEnabled(u8 *, s32);\nextern void UiObj_SetRect(u8 *, s32, s32, s32, s32);\nextern void UiList_InitHitRects(u8 *, u8 *, s32, s32);\nextern s32 Pad_GetPressed(void);\nextern s32 Pad_GetRepeat(void);\nextern s32 Pad_GetHeld(void);\nextern s32 Touch_GetFlags(void);\nextern void UiList_HandleInput(u8 *, s32, s32, s32, s32);\nextern void HitRects_Register(u8 *);\nextern void HitRects_Unregister(u8 *);\nextern s32 Stub_ReturnZero(u8 *, s32);\n\ns32 func_ov012_02133f0c(u8 *self, u32 *msg) {\n    switch (msg[0]) {\n    case 1: {\n        u32 *s = (u32 *)msg[2];\n        u32 id = msg[1];\n        u32 k;\n        u8 *x;\n        u8 *o;\n        *(u32 *)(self + 0x80) = s[5];\n        k = s[0];\n        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;\n        o = UiElement_FindById(self + 0x24, s[3]);\n        *(u32 *)(self + 0x7c) = *(u32 *)(o + 0x14);\n        if (s[4] != 0) UiList_SetItemDrawCallback(*(u8 **)(self + 0x7c), s[4]);\n        UiObj_SetHitTestEnabled(*(u8 **)(self + 0x7c), 0);\n        if (*(u8 **)(self + 0x7c) != 0) *(s8 *)(*(u8 **)(self + 0x7c) + 0xb8) = -1;\n        if (*(u8 **)(self + 0x7c) != 0) *(s8 *)(*(u8 **)(self + 0x7c) + 0xba) = -1;\n        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));\n        UiList_InitHitRects(*(u8 **)(self + 0x7c), self + 0x84, 0, 0);\n        break;\n    }\n    case 12: {\n        u8 *p = *(u8 **)(self + 0x7c);\n        s32 a = Pad_GetPressed();\n        s32 b = Pad_GetRepeat();\n        s32 c = Pad_GetHeld();\n        UiList_HandleInput(p, a, b, c, Touch_GetFlags());\n        break;\n    }\n    case 5:\n        HitRects_Register(self + 0x84);\n        break;\n    case 4:\n        HitRects_Unregister(self + 0x84);\n        break;\n    case 8: {\n        u8 *p = *(u8 **)(self + 0x7c);\n        s32 fl;\n        s32 v;\n        if (p != 0) fl = ((P *)p)->f != 0;\n        else fl = 0;\n        v = *(s32 *)(*(u8 **)(self + 0x80) + 0x30);\n        if (v != fl) UiObj_SetHitTestEnabled(p, v);\n        break;\n    }\n    case 13:\n        switch (msg[1]) {\n        case 0x8000:\n            break;\n        case 0x8001: {\n            u8 *d = *(u8 **)(self + 0x80);\n            (d + d[0x26])[0x22] = msg[2];\n            UiObj_SetHitTestEnabled(*(u8 **)(self + 0x7c), 0);\n            *(s32 *)(*(u8 **)(self + 0x80) + 0x30) = 0;\n            *(s32 *)(*(u8 **)(self + 0x80) + 0x34) = 1;\n            break;\n        }\n        case 0x8002:\n            break;\n        }\n        break;\n    default:\n        return Stub_ReturnZero(self, 0);\n    }\n    return 0;\n}\n",
+      "authority": "current_briefs_receipt.json",
+      "brief_log_sha256": "597b3848ea67336a3cff1a5ae94dbe5e62a6abe888c42b79f2129789775371eb"
+    },
+    "func_020b0458": {
+      "source": {
+        "path": "src/main/func_020b0458.c",
+        "sha256": "749fe76b6016827e631f275a9780d57fdd4e1ffd49bb5f62133138bed4204fec",
+        "bytes": 124
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct {\n    u8 pad[0x26];\n    u8 b26;\n} O;\n\nvoid func_020b0458(O *o, u8 v)\n{\n    o->b26 = v;\n}\n",
+      "authority": "charamake_support/receipt.json",
+      "brief_log_sha256": "f16288cb23fba0c082eb698060ed1e91350cefc13f126e2014a9b05a9865a72f"
+    },
+    "func_020b3be0": {
+      "source": {
+        "path": "src/main/func_020b3be0.c",
+        "sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+        "bytes": 612
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct O {\n    u8 pad0[0x7c];\n    u8 *f7c;\n} O;\n\nextern void func_020b1834(void *p);\nextern s32 func_020b3a44(O *o, s32 a, s32 b);\nextern s32 UiList_UpdateScrollOffset(O *o, s32 a, s32 b);\nextern void UiList_SendIndexedControlEvent(O *o, s32 a);\n\nvoid func_020b3be0(O *o, s32 a, s32 b, s32 flag)\n{\n    if (o == 0) {\n        return;\n    }\n    if (o != 0 && o->f7c != 0) {\n        func_020b1834(o->f7c + 0x24);\n    }\n    if (func_020b3a44(o, a, b) != 0) {\n        UiList_UpdateScrollOffset(o, 0, 0);\n    }\n    if (flag != 0) {\n        UiList_SendIndexedControlEvent(o, 0x8000);\n    }\n}\n",
+      "authority": "charamake_support/receipt.json",
+      "brief_log_sha256": "717e7c3b46565635d7ebd3161af89003525a684e5397c84f712105601341024c"
+    },
+    "func_020cb8f8": {
+      "source": {
+        "path": "src/main/func_020cb8f8.c",
+        "sha256": "dbd714d32b49a300c69b90a27d5d3218af2340a1f76850224ff26f389bc4f02b",
+        "bytes": 285
+      },
+      "source_text": "#include \"types.h\"\n\nextern u8 *SystemData_GetTable(u32 id);\n\nu8 *func_020cb8f8(s32 idx)\n{\n    u8 *t = SystemData_GetTable(44);\n    if (t == 0) {\n        return 0;\n    }\n    if (idx < 0) {\n        idx = 0;\n    } else if (idx > 26) {\n        idx = 26;\n    }\n    return t + (idx) * 16;\n}\n",
+      "authority": "charamake_support/receipt.json",
+      "brief_log_sha256": "0b6d043b64bb628faec54d7046f93801c3fedb3545962bbd7c27d4e309a3b736"
+    },
+    "func_020bd3a0": {
+      "source": {
+        "path": "src/main/func_020bd3a0.c",
+        "sha256": "a5abdac160690cfc38c4e28d18afc588a0182b604d348b41d184e366ecbbb690",
+        "bytes": 183
+      },
+      "source_text": "#include \"types.h\"\nextern u8 *func_020bd270(void);\nextern s32 func_020bd358(u8 *p, s32 d);\ns32 func_020bd3a0(s32 d)\n{\n    return func_020bd358(func_020bd270() + 0x1e4 + 0x2400, d);\n}\n",
+      "authority": "charamake_support/receipt.json",
+      "brief_log_sha256": "d6c779f6a4b6c4fcdee7596737d193a6ed0bdc9be4d48d50f8bc6426cb02d518"
+    },
+    "func_020bd3c0": {
+      "source": {
+        "path": "src/main/func_020bd3c0.c",
+        "sha256": "05009d1fa0c05af53b449a7ea4f9275b262a25a0bdc014d2fbf7d99a372fed0a",
+        "bytes": 182
+      },
+      "source_text": "#include \"types.h\"\nextern u8 *func_020bd270(void);\nextern s32 func_020bd358(u8 *p, s32 d);\ns32 func_020bd3c0(s32 d)\n{\n    return func_020bd358(func_020bd270() + 0xe5 + 0x2500, d);\n}\n",
+      "authority": "charamake_support/receipt.json",
+      "brief_log_sha256": "bc5e8626d22ba9f1556b6e1345f5e94a542db0752baa835756600dd0741f9753"
+    },
+    "func_020bd3e0": {
+      "source": {
+        "path": "src/main/func_020bd3e0.c",
+        "sha256": "26a87fec5656e05ee95824553d612f29dd1a92ada9e66ff37be14dde9a75f57e",
+        "bytes": 182
+      },
+      "source_text": "#include \"types.h\"\nextern u8 *func_020bd270(void);\nextern s32 func_020bd358(u8 *p, s32 d);\ns32 func_020bd3e0(s32 d)\n{\n    return func_020bd358(func_020bd270() + 0xe6 + 0x2500, d);\n}\n",
+      "authority": "charamake_support/receipt.json",
+      "brief_log_sha256": "cfff9f778e81650303cb5f58a01d6d93f90f26aa883def8997bc88f5dbc4fd13"
+    },
+    "func_020bd400": {
+      "source": {
+        "path": "src/main/func_020bd400.c",
+        "sha256": "9e50ab46c6367b63ea0c3a2a06c3b5fd220faff9213e46a8eca327160cebe441",
+        "bytes": 182
+      },
+      "source_text": "#include \"types.h\"\nextern u8 *func_020bd270(void);\nextern s32 func_020bd358(u8 *p, s32 d);\ns32 func_020bd400(s32 d)\n{\n    return func_020bd358(func_020bd270() + 0xe7 + 0x2500, d);\n}\n",
+      "authority": "charamake_support/receipt.json",
+      "brief_log_sha256": "40a66757be06c68792d16655ca76fcb14bb326fb3929c1959283cec6c866fc38"
+    },
+    "func_020afbc0": {
+      "source": {
+        "path": "src/main/func_020afbc0.c",
+        "sha256": "6d3bac2d43e23d158c43fb79fd194b031c9804ec70f5509ad15a1c49b40b5f3b",
+        "bytes": 557
+      },
+      "source_text": "#include \"types.h\"\ntypedef struct { u32 id : 8; u32 p1 : 11; u32 kind : 3; u32 b22 : 1; u32 p2 : 4; u32 b27 : 1; } Fl;\ntypedef struct { u32 pad[2]; Fl fl; } Ch;\ntypedef struct { u8 pad[4]; u8 f4; } D;\ntypedef struct { u32 pad; Ch **arr; } X;\ntypedef struct { D *d; X *x; Fl fl; u8 pad[0x12]; u16 f1e; } O;\nvoid func_020afbc0(O *o, u32 v)\n{\n    u8 n = v & 0x1f;\n    X *x;\n    s32 i;\n    s32 base;\n    o->fl.id = n;\n    x = o->x;\n    base = o->d->f4 + 1;\n    i = base;\n    goto c;\nb:\n    x->arr[i]->fl.id = n;\n    i++;\nc:\n    if (i < base + o->f1e) goto b;\n}\n",
+      "authority": "charamake_support/receipt.json",
+      "brief_log_sha256": "a906a6c4371b256be31c5e93b51309b5cfc9d097a8219fca662bc32db7503fe9"
+    },
+    "func_020bd358": {
+      "source": {
+        "path": "src/main/func_020bd358.c",
+        "sha256": "c8e61d5a24b9fed94ee78a9916095c33782359246abe0772f3d74d50cbcdb05c",
+        "bytes": 249
+      },
+      "source_text": "#include \"types.h\"\ns32 func_020bd358(u8 *p, s32 d)\n{\n    s32 over = 0;\n    s16 v = *p + d;\n    if (v > 99) {\n        over = (s16)(v - 99);\n        v = 99;\n    } else if (v < 1) {\n        over = v;\n        v = 1;\n    }\n    *p = v;\n    return over;\n}\n",
+      "authority": "charamake_sink_support/receipt.json",
+      "brief_log_sha256": "fb2d22c00280e284ee9d827186418350b0c24d57db4b90861a6b29e796a78563"
+    },
+    "func_020bd270": {
+      "source": {
+        "path": "src/main/func_020bd270.c",
+        "sha256": "62c47491b710ec0b4ef50e7db4448700de043f960e605d7ae58f6bdef319f207",
+        "bytes": 130
+      },
+      "source_text": "#include \"types.h\"\nextern u8 *SaveData_GetMainBlock(void);\nu8 *func_020bd270(void)\n{\n    return SaveData_GetMainBlock() + 0x80;\n}\n",
+      "authority": "charamake_sink_support/receipt.json",
+      "brief_log_sha256": "1f38ef9e6911a7d780f45ac6b076ddc80e84c11ee407ed9d3fb94257e7200cce"
+    },
+    "func_020b3a44": {
+      "source": {
+        "path": "src/main/func_020b3a44.c",
+        "sha256": "badd5d18eed887eb6c162ae3914670a13913e0642ede1003e6dd03de31d32664",
+        "bytes": 1621
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct O {\n    u8 pad0[0x9c];\n    s16 f9c;\n    s16 f9e;\n    s16 fa0;\n    s16 fa2;\n    s16 fa4;\n    s16 fa6;\n    s16 fa8;\n} O;\n\nextern u32 UiList_GetVisibleRowCount(O *o);\nextern u32 UiList_GetVisibleColumnCount(O *o);\n\ns32 func_020b3a44(O *o, s32 a, s32 b)\n{\n    s32 v5 = (s16)UiList_GetVisibleRowCount(o);\n    s32 v6 = (s16)UiList_GetVisibleColumnCount(o);\n    s32 n = o->fa0;\n    s32 x;\n    s32 y;\n    s32 w;\n    s16 remY;\n    s16 quoY;\n    s32 xq;\n    s32 s;\n    if (n == 0) {\n        o->fa6 = 0;\n        o->fa4 = 0;\n        o->fa8 = 0;\n        o->fa2 = 0;\n        return 1;\n    }\n    if (b < a) {\n        b = a;\n    }\n    if (a < 0) {\n        x = 0;\n    } else {\n        x = n - 1;\n        if (a <= x) {\n            x = a;\n        }\n    }\n    if (b < 0) {\n        y = 0;\n    } else {\n        y = n - 1;\n        if (b <= y) {\n            y = b;\n        }\n    }\n    if (v5 > o->f9c) {\n        v5 = o->f9c;\n    }\n    if (v6 > o->f9e) {\n        v6 = o->f9e;\n    }\n    o->fa8 = x % o->f9e;\n    o->fa6 = x / o->f9e;\n    w = o->f9e;\n    remY = y % w;\n    quoY = y / w;\n    xq = o->fa6;\n    s = xq + v5;\n    if (s > o->f9c) {\n        o->fa6 = o->f9c - v5;\n        o->fa4 = v5 - 1;\n    } else if (quoY <= s - 1) {\n        o->fa4 = quoY - xq;\n    } else {\n        o->fa4 = v5 - 1;\n        o->fa6 = quoY - o->fa4;\n    }\n    xq = o->fa8;\n    s = xq + v6;\n    if (s > o->f9e) {\n        o->fa8 = o->f9e - v6;\n        o->fa2 = v6 - 1;\n        return 1;\n    }\n    if (remY > s - 1) {\n        o->fa2 = v6 - 1;\n        o->fa8 = quoY - o->fa2;\n        return 1;\n    }\n    o->fa2 = remY - xq;\n    return 1;\n}\n",
+      "authority": "charamake_list_support/receipt.json",
+      "brief_log_sha256": "14795346fe088c4f5c72f211eb4d88dc5eee2906d6bbd3ad047536196c3aaf89"
+    },
+    "CharaMake_StateStep": {
+      "source": {
+        "path": "src/ov012/CharaMake_StateStep.c",
+        "sha256": "36e0a7d70b7200c9333a69ae30aad53366d1b53e42b61cc6efc54b3591486216",
+        "bytes": 3770
+      },
+      "source_text": "#include \"types.h\"\n\nextern u8 *data_ov012_021375c0;\nextern void func_ov012_021331e0(void);\nextern void func_ov012_02133460(u8 *);\nextern s32 func_ov012_02133494(u8 *);\nextern void func_ov012_02133294(void);\nextern s32 UiResource_AreLoadsComplete(void);\nextern void func_ov012_021332dc(u8 *);\nextern void func_ov012_0213342c(u8 *);\nextern void func_ov012_02133638(u8 *);\nextern void func_ov012_02133610(u8 *);\nextern void func_ov012_021334e4(u8 *);\nextern s32 Pad_GetPressed(void);\nextern u32 Touch_GetFlags(void);\nextern s32 Touch_GetPos(u8 *, u8 *);\n\nvoid CharaMake_StateStep(u32 *self) {\n    u8 *p = data_ov012_021375c0;\n    u8 b1, b0;\n    s32 r;\n    switch (self[2]) {\n    case 3:\n        func_ov012_021331e0();\n        self[2] = 6;\n        break;\n    case 5:\n        func_ov012_02133460(p);\n        self[2] = 4;\n        break;\n    case 4:\n        if (func_ov012_02133494(p) == 0) return;\n        func_ov012_02133294();\n        self[2] = 1;\n        break;\n    case 6:\n        if (UiResource_AreLoadsComplete() == 0) return;\n        func_ov012_021332dc(p);\n        *(s8 *)(p + 0x28) = 0;\n        *(s8 *)(p + 0x2c) = 0;\n        self[2] = 7;\n        break;\n    case 7:\n        if (*(s8 *)(p + 0x2c) < 0x1f) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) + 1;\n        if (*(s8 *)(p + 0x2c) == 0x1f) self[2] = 0xa;\n        break;\n    case 8:\n        if (*(s8 *)(p + 0x2c) > 0) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) - 1;\n        if (*(s8 *)(p + 0x2c) > 0) return;\n        func_ov012_0213342c(p);\n        self[2] = 9;\n        break;\n    case 9:\n        if (func_ov012_02133494(p) == 0) return;\n        func_ov012_02133638(p);\n        self[2] = 0xe;\n        break;\n    case 10:\n        if (*(s8 *)(p + 0x28) < 0x1f) *(s8 *)(p + 0x28) = *(s8 *)(p + 0x28) + 2;\n        if (*(s8 *)(p + 0x28) < 0x1f) return;\n        *(s8 *)(p + 0x28) = 0x1f;\n        *(u32 *)(p + 0x30) = 1;\n        self[2] = 0xb;\n        break;\n    case 11:\n        if (*(u32 *)(p + 0x30) != 0) return;\n        *(s16 *)(p + 0x2a) = 0;\n        self[2] = 0xc;\n        break;\n    case 12:\n        if (*(s16 *)(p + 0x2a) < 0x20) *(s16 *)(p + 0x2a) = *(s16 *)(p + 0x2a) + 1;\n        if (*(s16 *)(p + 0x2a) != 0x1f) return;\n        *(s8 *)(p + 0x28) = 0x1f;\n        self[2] = 0xd;\n        break;\n    case 13:\n        if (*(s8 *)(p + 0x28) > 0) *(s8 *)(p + 0x28) = *(s8 *)(p + 0x28) - 1;\n        if (*(s8 *)(p + 0x28) == 0) {\n            func_ov012_02133610(p);\n            p[0x26] = p[0x26] + 1;\n            *(u32 *)(p + 0x34) = 0;\n            *(s8 *)(p + 0x28) = 0;\n            self[2] = 0xa;\n        }\n        if (p[0x26] >= p[0x25]) self[2] = 8;\n        break;\n    case 14:\n        if (*(s8 *)(p + 0x2c) < 0x1f) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) + 2;\n        if (*(s8 *)(p + 0x2c) < 0x1f) return;\n        *(s8 *)(p + 0x2c) = 0x1f;\n        self[2] = 0x11;\n        break;\n    case 15:\n        if (*(s8 *)(p + 0x2c) > 0) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) - 2;\n        if (*(s8 *)(p + 0x2c) > 0) return;\n        *(s8 *)(p + 0x2c) = 0;\n        func_ov012_0213342c(p);\n        self[2] = 0x10;\n        break;\n    case 16:\n        if (func_ov012_02133494(p) != 0) self[2] = 5;\n        break;\n    case 17:\n        func_ov012_021334e4(p);\n        *(s16 *)(p + 0x2a) = 0;\n        self[2] = 0x12;\n        break;\n    case 18:\n        if (*(s16 *)(p + 0x2a) < 0x20) *(s16 *)(p + 0x2a) = *(s16 *)(p + 0x2a) + 1;\n        if (*(s16 *)(p + 0x2a) == 0x20) {\n            r = Pad_GetPressed();\n            if (Touch_GetFlags() & 2) {\n                if (Touch_GetPos(&b1, &b0) != 0) r = 1;\n            }\n            if (r & 1) {\n                p[0x27] = p[0x27] + 1;\n                self[2] = 0x11;\n            }\n        }\n        if (p[0x27] != 2) return;\n        func_ov012_021334e4(p);\n        self[2] = 0xf;\n        break;\n    }\n}\n",
+      "authority": "charamake_anchor_reuse.json"
+    },
+    "UiImage_UpdatePolygonId": {
+      "source": {
+        "path": "src/main/UiImage_UpdatePolygonId.c",
+        "sha256": "ecd8cd60618f2a1b055a0b96f9eef01877521370a63503e30f37249941ee2ffb",
+        "bytes": 427
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct {\n    u8 pad[0x1b];\n    u8 polygonId;\n    u8 pad1c[5];\n    u8 b21;\n} UiImagePolygonAccess;\n\nextern u8 UiImage_NextPolygonId(void);\nextern u8 Graphics_AdvancePolygonId(void);\n\nvoid UiImage_UpdatePolygonId(UiImagePolygonAccess *image)\n{\n    if (image->b21 & 0x10) {\n        image->polygonId = UiImage_NextPolygonId();\n        return;\n    }\n    image->polygonId = Graphics_AdvancePolygonId();\n}\n",
+      "authority": "charamake_reused_receiver_sources.json"
+    },
+    "UiImage_ClearPolygonId": {
+      "source": {
+        "path": "src/main/UiImage_ClearPolygonId.c",
+        "sha256": "50a1ae587ddc3f85a4dc4397e41f2b5175a38688836435284c00c3eac0292f72",
+        "bytes": 185
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct {\n    u8 pad[0x1b];\n    u8 polygonId;\n} UiImagePolygonAccess;\n\nvoid UiImage_ClearPolygonId(UiImagePolygonAccess *image)\n{\n    image->polygonId = 0;\n}\n",
+      "authority": "charamake_reused_receiver_sources.json"
+    },
+    "UiList_DrawItems": {
+      "source": {
+        "path": "src/main/UiList_DrawItems.c",
+        "sha256": "b85e9b4bf08604c7f88b3872ef11c5f50103c91d95825ac39c7aefee6002aa0e",
+        "bytes": 3668
+      },
+      "source_text": "#pragma optimization_level 3\n#include \"types.h\"\n#pragma opt_propagation off\n\n\ntypedef struct R { s16 x, y; u16 w, h; } R;\ntypedef struct UiRenderContextView {\n    u8 pad0[0x32];\n    s16 f32;\n    s32 f34;\n    s32 f38;\n    u8 pad3c[4];\n} UiRenderContextView;\n\ntypedef s32 (*UiListDrawCallback)(void *a, void *b, void *c, s32 d);\n\ntypedef struct O {\n    u16 f1c;\n    u16 f1e;\n    u16 f20;\n    u16 f22;\n} O_;\n\ntypedef struct UiListRenderObjectView {\n    u8 pad0[0x1c];\n    s16 f1c;\n    s16 f1e;\n    u8 pad20[4];\n    u8 pad24[0x12];\n    u8 processedCellCount;\n    u8 pad37[5];\n    u32 f3c;\n    s32 f40_ : 4;\n    s32 f44 : 8;\n} UiListRenderObjectView;\n\ntypedef struct UiListDrawView {\n    u8 pad0[0x1c];\n    u16 x;\n    u16 y;\n    u16 width;\n    u16 height;\n    u8 pad24[0x60];\n    void *drawContext;\n    u8 pad88[0x0c];\n    s16 cellWidth;\n    s16 cellHeight;\n    u8 pad98[4];\n    s16 rowCount;\n    s16 columnCount;\n    s16 itemCount;\n    u8 pada2[0x0e];\n    s32 fb0;\n    u8 padb4[0x14];\n    UiListDrawCallback drawCallback;\n} UiListDrawView;\n\nextern s32 UiRect_TestOverlap(R *a, R *b);\nextern void UiElements_RestoreEnabledFlags(void *p);\nextern void UiElements_Draw(void *a, void *b, s32 x, s32 y, s32 z);\n\n#define HW_PUSH ((vu32 *)0x4000444)\n\nvoid UiList_DrawItems(UiListRenderObjectView *self, UiListDrawView *list, UiRenderContextView *renderContext)\n{\n    UiRenderContextView cellContext;\n    s32 t14;\n    u8 *processedCellCount;\n    s32 px;\n    s32 row;\n    s32 col;\n    u8 *elements;\n    s32 maxA;\n    s32 maxB;\n    UiListDrawCallback cb;\n    R cellRect;\n    s32 idx;\n    R viewportRect;\n    cb = list->drawCallback;\n    if (cb == 0 || list->itemCount == 0) {\n        return;\n    }\n    { u16 x = list->x; u16 y = list->y;\n      viewportRect.x = x; viewportRect.y = y;\n      { u16 w = list->width; u16 h = list->height;\n        viewportRect.w = w; viewportRect.h = h; }\n    }\n    cellRect.x = self->f1c + viewportRect.x;\n    cellRect.y = self->f1e + viewportRect.y;\n    cellRect.w = list->cellWidth;\n    cellRect.h = list->cellHeight;\n    cellContext = *renderContext;\n    idx = 0;\n    self->processedCellCount = 0;\n    self->f3c = 0xffff;\n    maxA = renderContext->f34;\n    maxB = renderContext->f38;\n    row = 0;\n    goto rowcond;\nrowbody:\n    elements = (u8 *)self + 0x24;\n    cellRect.x = self->f1c + viewportRect.x;\n    col = 0;\n    goto colcond;\ncolbody:\n    if (idx >= list->itemCount) goto next;\n    t14 = list->cellHeight * row;\n    px = list->cellWidth * col;\n    if (UiRect_TestOverlap(&viewportRect, &cellRect) == 0) goto step;\n    UiElements_RestoreEnabledFlags(elements);\n    if (cb(list->drawContext, elements, &cellContext, idx) == 0) {\n        (*processedCellCount)++;\n        goto next;\n    }\n    cellContext.f32 = self->f44;\n    cellContext.f34 = renderContext->f34;\n    cellContext.f38 = renderContext->f38;\n    HW_PUSH[0] = 0;\n    HW_PUSH[0xb] = px;\n    HW_PUSH[0xb] = t14;\n    HW_PUSH[0xb] = 0;\n    UiElements_Draw(elements, &cellContext, (s16)px, (s16)t14, 0x1000);\n    HW_PUSH[1] = 1;\n    if (maxB < cellContext.f38) {\n        maxB = cellContext.f38;\n    }\n    if (maxA > cellContext.f34) {\n        maxA = cellContext.f34;\n    }\n    (*processedCellCount)++;\n    if (self->f3c != 0xffff) {\n        list->fb0 = self->f3c;\n    }\nstep:\n    cellRect.x = cellRect.x + list->cellWidth;\nnext:\n    col++;\n    idx++;\ncolcond:\n    processedCellCount = elements + 0x12;\n    if (col < list->columnCount) goto colbody;\n    row++;\n    cellRect.y = cellRect.y + list->cellHeight;\nrowcond:\n    if (row < list->rowCount) goto rowbody;\n    renderContext->f34 = maxA;\n    renderContext->f38 = maxB;\n    if (self->f3c == 0xffff) {\n        list->fb0 = maxA;\n    }\n}\n",
+      "authority": "charamake_reused_receiver_sources.json"
+    },
+    "UiList_SetItemDrawCallback": {
+      "source": {
+        "path": "src/main/UiList_SetItemDrawCallback.c",
+        "sha256": "71941e8ef0f45eb285670c4ace86728ffbfd27fb60ae30f907af55ed280e0d84",
+        "bytes": 126
+      },
+      "source_text": "#include \"types.h\"\n\nvoid UiList_SetItemDrawCallback(u8 *o, u32 v)\n{\n    if (o != 0) {\n        *(u32 *)(o + 0xc8) = v;\n    }\n}\n",
+      "authority": "charamake_reused_receiver_sources.json"
+    }
+  },
+  "model_count": 29,
+  "receipt_pins": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs_receipt.json",
+      "sha256": "905ffa3fdc954c323e074afa8f6c0d1ddab9195ded3fe097accbe3cbb66ea94b",
+      "bytes": 11425
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_support/receipt.json",
+      "sha256": "2ea4810de54bad90a0a8e75c4b7cf3fd8e6ed77a762673f0b8763f053699a800",
+      "bytes": 3374
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_sink_support/receipt.json",
+      "sha256": "232c4389d25149e7933bc1dab33e32e5a0ab3b7d3390f3b54e68e3f67a1353a4",
+      "bytes": 870
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_list_support/receipt.json",
+      "sha256": "48b9b2c8d193e008419e4af5d8797dca31c2edd8f41c2a5a78ba29dd29150659",
+      "bytes": 446
+    }
+  ],
+  "reuse_receipts": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_anchor_reuse.json",
+      "sha256": "677c3c250b61c42d401b83f6de45a11cf694bdd9b4b22112ee53f2ac03e3a3f0",
+      "bytes": 487
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_reused_receiver_sources.json",
+      "sha256": "031333729a9da6ef20f14ca635d645cd837b27eda3639377d56010a69b35c99d",
+      "bytes": 1941
+    }
+  ],
+  "original_images": [
+    {
+      "module": "main",
+      "base": "0x2000000",
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    {
+      "module": "itcm",
+      "base": "0x1ff8000",
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    {
+      "module": "dtcm",
+      "base": "0x27e0000",
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    {
+      "module": "ov000",
+      "base": "0x1ffad20",
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    {
+      "module": "ov001",
+      "base": "0x2132fc0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    {
+      "module": "ov002",
+      "base": "0x2132fc0",
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    {
+      "module": "ov003",
+      "base": "0x2132fc0",
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    {
+      "module": "ov004",
+      "base": "0x2132fc0",
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    {
+      "module": "ov005",
+      "base": "0x2132fc0",
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    {
+      "module": "ov006",
+      "base": "0x2132fc0",
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    {
+      "module": "ov007",
+      "base": "0x2132fc0",
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    {
+      "module": "ov008",
+      "base": "0x2132fc0",
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    {
+      "module": "ov009",
+      "base": "0x2132fc0",
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    {
+      "module": "ov010",
+      "base": "0x2132fc0",
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    {
+      "module": "ov011",
+      "base": "0x2132fc0",
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    {
+      "module": "ov012",
+      "base": "0x2132fc0",
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    {
+      "module": "ov013",
+      "base": "0x2132fc0",
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    {
+      "module": "ov014",
+      "base": "0x2132fc0",
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    {
+      "module": "ov015",
+      "base": "0x2132fc0",
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    {
+      "module": "ov016",
+      "base": "0x2132fc0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    {
+      "module": "ov017",
+      "base": "0x213f0c0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  ],
+  "complete_envelopes": [
+    {
+      "owner": "func_ov012_021331e0",
+      "module": "ov012",
+      "start": "0x21331e0",
+      "bytes": 180,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_021331e0.bin",
+        "sha256": "ee47c52ccbe503562eedd5aafa01b6eb7569f737b1c2c34aa6a9a9c557b8d03e",
+        "bytes": 180
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_021331e0.asm.txt",
+        "sha256": "3e7705f6c0615a49f1bae7de9dcb3cb02012807b8cb5c22e247cac86220af041",
+        "bytes": 1929
+      }
+    },
+    {
+      "owner": "func_ov012_02133294",
+      "module": "ov012",
+      "start": "0x2133294",
+      "bytes": 72,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133294.bin",
+        "sha256": "a9b7832eaad726a1c285bdc72b5c34c1a2786aa84f00db8b38cc336daa602d7d",
+        "bytes": 72
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133294.asm.txt",
+        "sha256": "abb7da33ae802a481adef3b819a0a38313d197bfc489537b5dfb64027892e14c",
+        "bytes": 861
+      }
+    },
+    {
+      "owner": "func_ov012_021332dc",
+      "module": "ov012",
+      "start": "0x21332dc",
+      "bytes": 336,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_021332dc.bin",
+        "sha256": "b1c9811a15dc8afb256c098eefb70ed4ef83d21a03801815afd9688013e3c50f",
+        "bytes": 336
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_021332dc.asm.txt",
+        "sha256": "c130f439387db372ab0cef01025f1dbb208f8457d1de544e79fd88bd6272e3d6",
+        "bytes": 3357
+      }
+    },
+    {
+      "owner": "func_ov012_0213342c",
+      "module": "ov012",
+      "start": "0x213342c",
+      "bytes": 52,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_0213342c.bin",
+        "sha256": "d9c4cc084bcafd42f045f70bd2cf36beeceaf871999d034b9e2f20615945783e",
+        "bytes": 52
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_0213342c.asm.txt",
+        "sha256": "7ece5e5fd77a0e2eff9e058ea71b7574ebc8490958f25c059a4657e766226c86",
+        "bytes": 671
+      }
+    },
+    {
+      "owner": "func_ov012_02133460",
+      "module": "ov012",
+      "start": "0x2133460",
+      "bytes": 52,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133460.bin",
+        "sha256": "8194d16efbec75c143a93377c48559507f16b1ac8886644c7f50cc4b3023e690",
+        "bytes": 52
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133460.asm.txt",
+        "sha256": "5b3cc6b087497e455df02edf20fa183dafacebd01c5bc016e47c39d137d062f4",
+        "bytes": 671
+      }
+    },
+    {
+      "owner": "func_ov012_02133494",
+      "module": "ov012",
+      "start": "0x2133494",
+      "bytes": 80,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133494.bin",
+        "sha256": "ec81f72e19ae63da08902dcf472660c9c4c73e8412f0c2b09b91454c01c559b9",
+        "bytes": 80
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133494.asm.txt",
+        "sha256": "c83baad7c40e9aa165cd4f7a4965efd815ea22c2c587cf8b575752b3d11d972c",
+        "bytes": 920
+      }
+    },
+    {
+      "owner": "func_ov012_021334e4",
+      "module": "ov012",
+      "start": "0x21334e4",
+      "bytes": 300,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_021334e4.bin",
+        "sha256": "7921158c20518f628db649fbb5009673d78a40c2100b36ca139314ed24856ccd",
+        "bytes": 300
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_021334e4.asm.txt",
+        "sha256": "7c1d9b2da6e9abae00327b3e23b8a0c214b79fae189a6ebf4080f530c18541bb",
+        "bytes": 2994
+      }
+    },
+    {
+      "owner": "func_ov012_02133610",
+      "module": "ov012",
+      "start": "0x2133610",
+      "bytes": 40,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133610.bin",
+        "sha256": "d31ae1f784726242190df1096464ff14f524faf9d2b00aaa712fa46cdb549895",
+        "bytes": 40
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133610.asm.txt",
+        "sha256": "806f51a10a11a9e005bc5a7c076b16c04d87fc8ab71b303e383d0007ec21942e",
+        "bytes": 559
+      }
+    },
+    {
+      "owner": "func_ov012_02133638",
+      "module": "ov012",
+      "start": "0x2133638",
+      "bytes": 300,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133638.bin",
+        "sha256": "fb97fe39059b1ce293bb146a6e7228f709fadaaaca350c149bce3381e0e49662",
+        "bytes": 300
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133638.asm.txt",
+        "sha256": "3fd9f8df460fa858410a2fb5cc924ac19459ca74d9c2eabb6958782c0c38ddc0",
+        "bytes": 3000
+      }
+    },
+    {
+      "owner": "func_ov012_02133b28",
+      "module": "ov012",
+      "start": "0x2133b28",
+      "bytes": 264,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133b28.bin",
+        "sha256": "d946cdf56dd9fc75adb22fd2f85ec20c99fdf80c11bbe3e7874a53422383ffb5",
+        "bytes": 264
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133b28.asm.txt",
+        "sha256": "40effa97f0047ce81e68a30a5d1326dd884a8f42f23ddaee1f511c4bafe1efd0",
+        "bytes": 2602
+      }
+    },
+    {
+      "owner": "func_ov012_02133c30",
+      "module": "ov012",
+      "start": "0x2133c30",
+      "bytes": 484,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133c30.bin",
+        "sha256": "8a89ee3b386bf38d1ea98cbbef119f0946663ddba8d7894662e8a77e9d06dd6a",
+        "bytes": 484
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133c30.asm.txt",
+        "sha256": "1309654f3326915e37839893770c7dba644296a07b94c3bb1240d80bcd23eaf5",
+        "bytes": 4503
+      }
+    },
+    {
+      "owner": "func_ov012_02133e14",
+      "module": "ov012",
+      "start": "0x2133e14",
+      "bytes": 248,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133e14.bin",
+        "sha256": "b0b8a69f80c5e17d3eac000fc59fe3940a9ab41d3058385daff19422a5e01c0a",
+        "bytes": 248
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133e14.asm.txt",
+        "sha256": "21d05d2735f3fa812c686c2886a73f9761af084441fa27c353ce61bb9e828d1d",
+        "bytes": 2557
+      }
+    },
+    {
+      "owner": "func_ov012_02133f0c",
+      "module": "ov012",
+      "start": "0x2133f0c",
+      "bytes": 536,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133f0c.bin",
+        "sha256": "b268dad6c62c6cc9c7f3dc84d6c253ce1efd00c514903608e58542612d639b1d",
+        "bytes": 536
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_ov012_02133f0c.asm.txt",
+        "sha256": "dd5832fff8963d1925e83c1aba8b7db5afadbe7d345f574a710353b20f3476e7",
+        "bytes": 5068
+      }
+    },
+    {
+      "owner": "func_020b0458",
+      "module": "main",
+      "start": "0x20b0458",
+      "bytes": 8,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020b0458.bin",
+        "sha256": "f215a395e4ed26d392fc65754acc3adfd0499d2f3a737502507d94cd19d01af7",
+        "bytes": 8
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020b0458.asm.txt",
+        "sha256": "ac18d643b27918eff139d4d45c4b83e8a0808b49fb977c62cbba2c6a64e6f78f",
+        "bytes": 282
+      }
+    },
+    {
+      "owner": "func_020b3be0",
+      "module": "main",
+      "start": "0x20b3be0",
+      "bytes": 112,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020b3be0.bin",
+        "sha256": "c24d5b3e587e48437c74529041a682bc195cc8af72eaa84c991d8e459952596f",
+        "bytes": 112
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020b3be0.asm.txt",
+        "sha256": "887321e442ef11827dcf01fde7aee66bc8febf408420c0503dfd3289ac818aaa",
+        "bytes": 1214
+      }
+    },
+    {
+      "owner": "func_020cb8f8",
+      "module": "main",
+      "start": "0x20cb8f8",
+      "bytes": 56,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020cb8f8.bin",
+        "sha256": "266bfa72e96ac6491dba62ef4ecb54db6ea24c9994308e1d800e46df7368db5d",
+        "bytes": 56
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020cb8f8.asm.txt",
+        "sha256": "3831d0e120b75dbdeaf839987e94a11614846dc4c2c96c20d32cf123ac59a55b",
+        "bytes": 686
+      }
+    },
+    {
+      "owner": "func_020bd3a0",
+      "module": "main",
+      "start": "0x20bd3a0",
+      "bytes": 32,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd3a0.bin",
+        "sha256": "0ebd81bc746dc19d9c64a52e0d787cb2b4577c209370434c1c5e501dc8c14d7b",
+        "bytes": 32
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd3a0.asm.txt",
+        "sha256": "d1ee04d192bb9ad1cb66e7f13ce930388dc3482d36c4888caf72cfc8f680a304",
+        "bytes": 497
+      }
+    },
+    {
+      "owner": "func_020bd3c0",
+      "module": "main",
+      "start": "0x20bd3c0",
+      "bytes": 32,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd3c0.bin",
+        "sha256": "cfcf9f363efcd84348e3d854143f4438e4140d4beb96925a3f4b2eea00fc0dac",
+        "bytes": 32
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd3c0.asm.txt",
+        "sha256": "9ce90e2faa5fb05a8bd20cfa6b79e326cf45279e4964b874fd8526a8c59f60bf",
+        "bytes": 496
+      }
+    },
+    {
+      "owner": "func_020bd3e0",
+      "module": "main",
+      "start": "0x20bd3e0",
+      "bytes": 32,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd3e0.bin",
+        "sha256": "bf84843c792ae59214ff38887c6df16f7047db9cf298062f63de5a8713d3a1f2",
+        "bytes": 32
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd3e0.asm.txt",
+        "sha256": "1c9292510f14625fe97c34b59702d8618b33f205b3ca034d3c70798cb369abf7",
+        "bytes": 496
+      }
+    },
+    {
+      "owner": "func_020bd400",
+      "module": "main",
+      "start": "0x20bd400",
+      "bytes": 32,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd400.bin",
+        "sha256": "2cafea10e7a04404589e13ab445cd2000bbbda45a02671da5af136d24ab75d51",
+        "bytes": 32
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd400.asm.txt",
+        "sha256": "227bd5c4334dce981f94fda59f2db47cf9034142b680f5ac149691a87e4bd27a",
+        "bytes": 496
+      }
+    },
+    {
+      "owner": "func_020afbc0",
+      "module": "main",
+      "start": "0x20afbc0",
+      "bytes": 92,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020afbc0.bin",
+        "sha256": "c5ca3ca23989d8b7e9d01d4632f15f4e9e01ad26bb1b298275243e5d94d9757b",
+        "bytes": 92
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020afbc0.asm.txt",
+        "sha256": "72c817a361eb20d4361d87b22fc2d475b1f5e5c957fab6702456b3810258d23b",
+        "bytes": 1048
+      }
+    },
+    {
+      "owner": "func_020bd358",
+      "module": "main",
+      "start": "0x20bd358",
+      "bytes": 72,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd358.bin",
+        "sha256": "02e2171b2b29d2a95c45c60e3f8606e4012690cf15197f0c24b15f8561d4d1b3",
+        "bytes": 72
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd358.asm.txt",
+        "sha256": "9586c038c7cb33295f5a7efd92d7b900e0ebff187dc7c19799d7155ca17dfcc7",
+        "bytes": 829
+      }
+    },
+    {
+      "owner": "func_020bd270",
+      "module": "main",
+      "start": "0x20bd270",
+      "bytes": 16,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd270.bin",
+        "sha256": "55f0af21647aaf7cbfb451cbfd45e2ee4bc85a34959311c92900219b978e2c2f",
+        "bytes": 16
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020bd270.asm.txt",
+        "sha256": "247ec2ba564f5d4854326bd64446541d7b4705198bc6a6db4a4894bdd7ad0ab5",
+        "bytes": 354
+      }
+    },
+    {
+      "owner": "func_020b3a44",
+      "module": "main",
+      "start": "0x20b3a44",
+      "bytes": 412,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020b3a44.bin",
+        "sha256": "904e06aeca62a58799e5c1be502aa0ce86dd47e04daf8f4c204039eecfa5ccfd",
+        "bytes": 412
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/func_020b3a44.asm.txt",
+        "sha256": "86f58c879918e4c2654c982fa62bb334a52674f28e09a2a93d0f37c72872df2a",
+        "bytes": 4138
+      }
+    },
+    {
+      "owner": "CharaMake_StateStep",
+      "module": "ov012",
+      "start": "0x2133764",
+      "bytes": 964,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/CharaMake_StateStep.bin",
+        "sha256": "ef1a7989ad242ea436c47f54f59a39c501ceed8f6f4c317e140f5d615102d4d5",
+        "bytes": 964
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/CharaMake_StateStep.asm.txt",
+        "sha256": "73129f7e3bfebc20591d797570b0a4281fcbc86f819d5aad7a85e8095383260e",
+        "bytes": 9233
+      }
+    },
+    {
+      "owner": "UiImage_UpdatePolygonId",
+      "module": "main",
+      "start": "0x20b0e14",
+      "bytes": 44,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/UiImage_UpdatePolygonId.bin",
+        "sha256": "558f0f4a6a958d76e583b6e13bc319272ab63ea3775deacd67bc6ad9d804b5fa",
+        "bytes": 44
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/UiImage_UpdatePolygonId.asm.txt",
+        "sha256": "9fd094d671d439af7bb894d2208114226a2d64e137f8885a7a2544f50a30b6a0",
+        "bytes": 607
+      }
+    },
+    {
+      "owner": "UiImage_ClearPolygonId",
+      "module": "main",
+      "start": "0x20b0e40",
+      "bytes": 12,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/UiImage_ClearPolygonId.bin",
+        "sha256": "e1105e5fc7ac599256a93ec548fcc829fcee1e43348edf2cb2017cd3fbda5403",
+        "bytes": 12
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/UiImage_ClearPolygonId.asm.txt",
+        "sha256": "9e5651078ff01d555ed7427d0292b8378590579060d56b095fcda11aae777db5",
+        "bytes": 315
+      }
+    },
+    {
+      "owner": "UiList_DrawItems",
+      "module": "main",
+      "start": "0x20b3208",
+      "bytes": 648,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/UiList_DrawItems.bin",
+        "sha256": "9ba9bf42ac980f08455d7c62aa1c48ffb31081f0bf3d026a3c4b628048f23ea5",
+        "bytes": 648
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/UiList_DrawItems.asm.txt",
+        "sha256": "7f5b34a2af4166e9048f82792809e1132aeb98b7835a8f881a3e728f1927047d",
+        "bytes": 6730
+      }
+    },
+    {
+      "owner": "UiList_SetItemDrawCallback",
+      "module": "main",
+      "start": "0x20b3790",
+      "bytes": 12,
+      "binary": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/UiList_SetItemDrawCallback.bin",
+        "sha256": "59982ec547641751a9f093e335c3d2f25b21e29e04b84db7e480af44d100ef94",
+        "bytes": 12
+      },
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_ROM/UiList_SetItemDrawCallback.asm.txt",
+        "sha256": "89a1e923e279072595579044527a8b48ae2c0d1b23aa4c73ce54234d3539df8f",
+        "bytes": 328
+      }
+    }
+  ],
+  "qualified_physical_refs": [
+    {
+      "source": "func_ov012_021331e0",
+      "from_module": "ov012",
+      "site": "0x2133208",
+      "kind": "arm_call",
+      "word": "0xebfbafc9",
+      "target_symbol": "Mem_AllocFromHeap",
+      "to_module": "main",
+      "target": "0x201f134",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021331e0",
+      "from_module": "ov012",
+      "site": "0x2133218",
+      "kind": "arm_call",
+      "word": "0xebfb58dd",
+      "target_symbol": "MI_CpuFill8",
+      "to_module": "main",
+      "target": "0x2009594",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021331e0",
+      "from_module": "ov012",
+      "site": "0x2133220",
+      "kind": "arm_call",
+      "word": "0xebfdc550",
+      "target_symbol": "UiDsl_InitLoadDescriptor",
+      "to_module": "main",
+      "target": "0x20a4768",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021331e0",
+      "from_module": "ov012",
+      "site": "0x213324c",
+      "kind": "arm_call",
+      "word": "0xebfdc54a",
+      "target_symbol": "UiDsl_SubmitLoadDescriptor",
+      "to_module": "main",
+      "target": "0x20a477c",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021331e0",
+      "from_module": "ov012",
+      "site": "0x213328c",
+      "kind": "load",
+      "word": "0x21375c0",
+      "target_symbol": "data_ov012_021375c0",
+      "to_module": "ov012",
+      "target": "0x21375c0",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021331e0",
+      "from_module": "ov012",
+      "site": "0x2133290",
+      "kind": "load",
+      "word": "0x21375a0",
+      "target_symbol": "data_ov012_021375a0",
+      "to_module": "ov012",
+      "target": "0x21375a0",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x21337d4",
+      "kind": "arm_call",
+      "word": "0xebfffe81",
+      "target_symbol": "func_ov012_021331e0",
+      "to_module": "ov012",
+      "target": "0x21331e0",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133294",
+      "from_module": "ov012",
+      "site": "0x21332b4",
+      "kind": "arm_call",
+      "word": "0xebfdc19a",
+      "target_symbol": "UiResource_FreeLoadedData",
+      "to_module": "main",
+      "target": "0x20a3924",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133294",
+      "from_module": "ov012",
+      "site": "0x21332c4",
+      "kind": "arm_call",
+      "word": "0xebfbafaf",
+      "target_symbol": "Mem_Free",
+      "to_module": "main",
+      "target": "0x201f188",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133294",
+      "from_module": "ov012",
+      "site": "0x21332d8",
+      "kind": "load",
+      "word": "0x21375c0",
+      "target_symbol": "data_ov012_021375c0",
+      "to_module": "ov012",
+      "target": "0x21375c0",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133814",
+      "kind": "arm_call",
+      "word": "0xebfffe9e",
+      "target_symbol": "func_ov012_02133294",
+      "to_module": "ov012",
+      "target": "0x2133294",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x21332f4",
+      "kind": "arm_call",
+      "word": "0xebfb58a6",
+      "target_symbol": "MI_CpuFill8",
+      "to_module": "main",
+      "target": "0x2009594",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x2133334",
+      "kind": "arm_call",
+      "word": "0xebfdfa70",
+      "target_symbol": "UiObj_Create",
+      "to_module": "main",
+      "target": "0x20b1cfc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x213335c",
+      "kind": "arm_call",
+      "word": "0xebfdfa66",
+      "target_symbol": "UiObj_Create",
+      "to_module": "main",
+      "target": "0x20b1cfc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x2133388",
+      "kind": "arm_call",
+      "word": "0xebfdfa5b",
+      "target_symbol": "UiObj_Create",
+      "to_module": "main",
+      "target": "0x20b1cfc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x21333c0",
+      "kind": "arm_call",
+      "word": "0xebfdfa4d",
+      "target_symbol": "UiObj_Create",
+      "to_module": "main",
+      "target": "0x20b1cfc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x21333ec",
+      "kind": "arm_call",
+      "word": "0xebfdfa42",
+      "target_symbol": "UiObj_Create",
+      "to_module": "main",
+      "target": "0x20b1cfc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x21333f8",
+      "kind": "arm_call",
+      "word": "0xebfdfc72",
+      "target_symbol": "UiObj_ShowTree",
+      "to_module": "main",
+      "target": "0x20b25c8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x2133400",
+      "kind": "arm_call",
+      "word": "0xebfdfc70",
+      "target_symbol": "UiObj_ShowTree",
+      "to_module": "main",
+      "target": "0x20b25c8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x2133408",
+      "kind": "arm_call",
+      "word": "0xebfdfc6e",
+      "target_symbol": "UiObj_ShowTree",
+      "to_module": "main",
+      "target": "0x20b25c8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x2133410",
+      "kind": "arm_call",
+      "word": "0xebfdfc6c",
+      "target_symbol": "UiObj_ShowTree",
+      "to_module": "main",
+      "target": "0x20b25c8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x213341c",
+      "kind": "load",
+      "word": "0x2133b28",
+      "target_symbol": "func_ov012_02133b28",
+      "to_module": "ov012",
+      "target": "0x2133b28",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x2133420",
+      "kind": "load",
+      "word": "0x2133c30",
+      "target_symbol": "func_ov012_02133c30",
+      "to_module": "ov012",
+      "target": "0x2133c30",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x2133424",
+      "kind": "load",
+      "word": "0x2133e14",
+      "target_symbol": "func_ov012_02133e14",
+      "to_module": "ov012",
+      "target": "0x2133e14",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021332dc",
+      "from_module": "ov012",
+      "site": "0x2133428",
+      "kind": "load",
+      "word": "0x2133f0c",
+      "target_symbol": "func_ov012_02133f0c",
+      "to_module": "ov012",
+      "target": "0x2133f0c",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x213383c",
+      "kind": "arm_call",
+      "word": "0xebfffea6",
+      "target_symbol": "func_ov012_021332dc",
+      "to_module": "ov012",
+      "target": "0x21332dc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_0213342c",
+      "from_module": "ov012",
+      "site": "0x213344c",
+      "kind": "arm_call",
+      "word": "0xebfdfca1",
+      "target_symbol": "UiObj_RequestDestroy",
+      "to_module": "main",
+      "target": "0x20b26d8",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x21338a8",
+      "kind": "arm_call",
+      "word": "0xebfffedf",
+      "target_symbol": "func_ov012_0213342c",
+      "to_module": "ov012",
+      "target": "0x213342c",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133a4c",
+      "kind": "arm_call",
+      "word": "0xebfffe76",
+      "target_symbol": "func_ov012_0213342c",
+      "to_module": "ov012",
+      "target": "0x213342c",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133460",
+      "from_module": "ov012",
+      "site": "0x2133480",
+      "kind": "arm_call",
+      "word": "0xebfdfad5",
+      "target_symbol": "UiObj_Destroy",
+      "to_module": "main",
+      "target": "0x20b1fdc",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x21337ec",
+      "kind": "arm_call",
+      "word": "0xebffff1b",
+      "target_symbol": "func_ov012_02133460",
+      "to_module": "ov012",
+      "target": "0x2133460",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133494",
+      "from_module": "ov012",
+      "site": "0x21334b8",
+      "kind": "arm_call",
+      "word": "0xebfdfae3",
+      "target_symbol": "UiObj_TestRegistryAbsence",
+      "to_module": "main",
+      "target": "0x20b204c",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133804",
+      "kind": "arm_call",
+      "word": "0xebffff22",
+      "target_symbol": "func_ov012_02133494",
+      "to_module": "ov012",
+      "target": "0x2133494",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x21338c0",
+      "kind": "arm_call",
+      "word": "0xebfffef3",
+      "target_symbol": "func_ov012_02133494",
+      "to_module": "ov012",
+      "target": "0x2133494",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133a64",
+      "kind": "arm_call",
+      "word": "0xebfffe8a",
+      "target_symbol": "func_ov012_02133494",
+      "to_module": "ov012",
+      "target": "0x2133494",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x2133500",
+      "kind": "arm_call",
+      "word": "0xebfdf8e0",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x213351c",
+      "kind": "arm_call",
+      "word": "0xebfdf8d9",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x2133538",
+      "kind": "arm_call",
+      "word": "0xebfdf8d2",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x2133554",
+      "kind": "arm_call",
+      "word": "0xebfdf3bf",
+      "target_symbol": "func_020b0458",
+      "to_module": "main",
+      "target": "0x20b0458",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x2133560",
+      "kind": "arm_call",
+      "word": "0xebfdf3bc",
+      "target_symbol": "func_020b0458",
+      "to_module": "main",
+      "target": "0x20b0458",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x213356c",
+      "kind": "arm_call",
+      "word": "0xebfdf3b9",
+      "target_symbol": "func_020b0458",
+      "to_module": "main",
+      "target": "0x20b0458",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x2133594",
+      "kind": "arm_call",
+      "word": "0xebfd46d7",
+      "target_symbol": "Msg_GetString",
+      "to_module": "main",
+      "target": "0x20850f8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x21335a0",
+      "kind": "arm_call",
+      "word": "0xebfc5f60",
+      "target_symbol": "Text_GetNextSegment",
+      "to_module": "main",
+      "target": "0x204b328",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x21335c0",
+      "kind": "arm_call",
+      "word": "0xebfdf345",
+      "target_symbol": "UiText_SetString",
+      "to_module": "main",
+      "target": "0x20b02dc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x21335d0",
+      "kind": "arm_call",
+      "word": "0xebfdf341",
+      "target_symbol": "UiText_SetString",
+      "to_module": "main",
+      "target": "0x20b02dc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_021334e4",
+      "from_module": "ov012",
+      "site": "0x21335f8",
+      "kind": "arm_call",
+      "word": "0xebfdf337",
+      "target_symbol": "UiText_SetString",
+      "to_module": "main",
+      "target": "0x20b02dc",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133a80",
+      "kind": "arm_call",
+      "word": "0xebfffe97",
+      "target_symbol": "func_ov012_021334e4",
+      "to_module": "ov012",
+      "target": "0x21334e4",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133b10",
+      "kind": "arm_call",
+      "word": "0xebfffe73",
+      "target_symbol": "func_ov012_021334e4",
+      "to_module": "ov012",
+      "target": "0x21334e4",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133610",
+      "from_module": "ov012",
+      "site": "0x2133630",
+      "kind": "arm_call",
+      "word": "0xebfe016a",
+      "target_symbol": "func_020b3be0",
+      "to_module": "main",
+      "target": "0x20b3be0",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x21339a8",
+      "kind": "arm_call",
+      "word": "0xebffff18",
+      "target_symbol": "func_ov012_02133610",
+      "to_module": "ov012",
+      "target": "0x2133610",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x2133654",
+      "kind": "arm_call",
+      "word": "0xebfdfbdb",
+      "target_symbol": "UiObj_ShowTree",
+      "to_module": "main",
+      "target": "0x20b25c8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x21336ac",
+      "kind": "arm_call",
+      "word": "0xebfe6091",
+      "target_symbol": "func_020cb8f8",
+      "to_module": "main",
+      "target": "0x20cb8f8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x21336c4",
+      "kind": "arm_call",
+      "word": "0xebfe2735",
+      "target_symbol": "func_020bd3a0",
+      "to_module": "main",
+      "target": "0x20bd3a0",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x21336cc",
+      "kind": "arm_call",
+      "word": "0xebfe273b",
+      "target_symbol": "func_020bd3c0",
+      "to_module": "main",
+      "target": "0x20bd3c0",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x21336d4",
+      "kind": "arm_call",
+      "word": "0xebfe2741",
+      "target_symbol": "func_020bd3e0",
+      "to_module": "main",
+      "target": "0x20bd3e0",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x21336dc",
+      "kind": "arm_call",
+      "word": "0xebfe2747",
+      "target_symbol": "func_020bd400",
+      "to_module": "main",
+      "target": "0x20bd400",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x21336f0",
+      "kind": "arm_call",
+      "word": "0xebfe754a",
+      "target_symbol": "SaveData_SetFlag",
+      "to_module": "main",
+      "target": "0x20d0c20",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x2133704",
+      "kind": "arm_call",
+      "word": "0xebfe7545",
+      "target_symbol": "SaveData_SetFlag",
+      "to_module": "main",
+      "target": "0x20d0c20",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x2133718",
+      "kind": "arm_call",
+      "word": "0xebfe7540",
+      "target_symbol": "SaveData_SetFlag",
+      "to_module": "main",
+      "target": "0x20d0c20",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x213372c",
+      "kind": "arm_call",
+      "word": "0xebfe753b",
+      "target_symbol": "SaveData_SetFlag",
+      "to_module": "main",
+      "target": "0x20d0c20",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x2133740",
+      "kind": "arm_call",
+      "word": "0xebfe7536",
+      "target_symbol": "SaveData_SetFlag",
+      "to_module": "main",
+      "target": "0x20d0c20",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x2133758",
+      "kind": "load",
+      "word": "0x213745c",
+      "target_symbol": "data_ov012_0213745c",
+      "to_module": "ov012",
+      "target": "0x213745c",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133638",
+      "from_module": "ov012",
+      "site": "0x213375c",
+      "kind": "load",
+      "word": "0x213745e",
+      "target_symbol": "data_ov012_0213745e",
+      "to_module": "ov012",
+      "target": "0x213745e",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x21338d4",
+      "kind": "arm_call",
+      "word": "0xebffff57",
+      "target_symbol": "func_ov012_02133638",
+      "to_module": "ov012",
+      "target": "0x2133638",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133b80",
+      "kind": "arm_call",
+      "word": "0xebfdf53f",
+      "target_symbol": "UiElements_BuildFromLayout",
+      "to_module": "main",
+      "target": "0x20b1084",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133b90",
+      "kind": "arm_call",
+      "word": "0xebfdf73c",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133b98",
+      "kind": "arm_call",
+      "word": "0xebfdeff1",
+      "target_symbol": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target": "0x20afb64",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133bb4",
+      "kind": "arm_call",
+      "word": "0xebfdfaf4",
+      "target_symbol": "UiObj_SetRect",
+      "to_module": "main",
+      "target": "0x20b278c",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133bc4",
+      "kind": "arm_call",
+      "word": "0xebfdf72f",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133be8",
+      "kind": "arm_call",
+      "word": "0xebfdefdd",
+      "target_symbol": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target": "0x20afb64",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133c04",
+      "kind": "arm_call",
+      "word": "0xebfdefed",
+      "target_symbol": "func_020afbc0",
+      "to_module": "main",
+      "target": "0x20afbc0",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133c0c",
+      "kind": "arm_call",
+      "word": "0xebfdf055",
+      "target_symbol": "UiElement_UpdateImagePolygonIds",
+      "to_module": "main",
+      "target": "0x20afd68",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133c14",
+      "kind": "arm_call",
+      "word": "0xebfdf068",
+      "target_symbol": "UiElement_ClearImagePolygonIds",
+      "to_module": "main",
+      "target": "0x20afdbc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133b28",
+      "from_module": "ov012",
+      "site": "0x2133c20",
+      "kind": "arm_call",
+      "word": "0xebfdfaf4",
+      "target_symbol": "Stub_ReturnZero",
+      "to_module": "main",
+      "target": "0x20b27f8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133c78",
+      "kind": "arm_call",
+      "word": "0xebfdf501",
+      "target_symbol": "UiElements_BuildFromLayout",
+      "to_module": "main",
+      "target": "0x20b1084",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133c88",
+      "kind": "arm_call",
+      "word": "0xebfdf6fe",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133c90",
+      "kind": "arm_call",
+      "word": "0xebfdefb3",
+      "target_symbol": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target": "0x20afb64",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133c9c",
+      "kind": "arm_call",
+      "word": "0xebfdf6f9",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133ca4",
+      "kind": "arm_call",
+      "word": "0xebfdefae",
+      "target_symbol": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target": "0x20afb64",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133cb0",
+      "kind": "arm_call",
+      "word": "0xebfdf6f4",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133cb8",
+      "kind": "arm_call",
+      "word": "0xebfdefa9",
+      "target_symbol": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target": "0x20afb64",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133cd4",
+      "kind": "arm_call",
+      "word": "0xebfdfaac",
+      "target_symbol": "UiObj_SetRect",
+      "to_module": "main",
+      "target": "0x20b278c",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133ce4",
+      "kind": "arm_call",
+      "word": "0xebfdf6e7",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133d08",
+      "kind": "arm_call",
+      "word": "0xebfdef95",
+      "target_symbol": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target": "0x20afb64",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133d24",
+      "kind": "arm_call",
+      "word": "0xebfdefa5",
+      "target_symbol": "func_020afbc0",
+      "to_module": "main",
+      "target": "0x20afbc0",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133d2c",
+      "kind": "arm_call",
+      "word": "0xebfdf00d",
+      "target_symbol": "UiElement_UpdateImagePolygonIds",
+      "to_module": "main",
+      "target": "0x20afd68",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133d38",
+      "kind": "arm_call",
+      "word": "0xebfdf01f",
+      "target_symbol": "UiElement_ClearImagePolygonIds",
+      "to_module": "main",
+      "target": "0x20afdbc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133d44",
+      "kind": "arm_call",
+      "word": "0xebfdf6cf",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133d68",
+      "kind": "arm_call",
+      "word": "0xebfdef7d",
+      "target_symbol": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target": "0x20afb64",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133d84",
+      "kind": "arm_call",
+      "word": "0xebfdef8d",
+      "target_symbol": "func_020afbc0",
+      "to_module": "main",
+      "target": "0x20afbc0",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133d8c",
+      "kind": "arm_call",
+      "word": "0xebfdeff5",
+      "target_symbol": "UiElement_UpdateImagePolygonIds",
+      "to_module": "main",
+      "target": "0x20afd68",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133d98",
+      "kind": "arm_call",
+      "word": "0xebfdf007",
+      "target_symbol": "UiElement_ClearImagePolygonIds",
+      "to_module": "main",
+      "target": "0x20afdbc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133da4",
+      "kind": "arm_call",
+      "word": "0xebfdf6b7",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133dc8",
+      "kind": "arm_call",
+      "word": "0xebfdef65",
+      "target_symbol": "UiElement_SetVisibleWithChildren",
+      "to_module": "main",
+      "target": "0x20afb64",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133de4",
+      "kind": "arm_call",
+      "word": "0xebfdef75",
+      "target_symbol": "func_020afbc0",
+      "to_module": "main",
+      "target": "0x20afbc0",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133dec",
+      "kind": "arm_call",
+      "word": "0xebfdefdd",
+      "target_symbol": "UiElement_UpdateImagePolygonIds",
+      "to_module": "main",
+      "target": "0x20afd68",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133df8",
+      "kind": "arm_call",
+      "word": "0xebfdefef",
+      "target_symbol": "UiElement_ClearImagePolygonIds",
+      "to_module": "main",
+      "target": "0x20afdbc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133c30",
+      "from_module": "ov012",
+      "site": "0x2133e04",
+      "kind": "arm_call",
+      "word": "0xebfdfa7b",
+      "target_symbol": "Stub_ReturnZero",
+      "to_module": "main",
+      "target": "0x20b27f8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133e14",
+      "from_module": "ov012",
+      "site": "0x2133e64",
+      "kind": "arm_call",
+      "word": "0xebfdf687",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133e14",
+      "from_module": "ov012",
+      "site": "0x2133e9c",
+      "kind": "arm_call",
+      "word": "0xebfdf679",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133e14",
+      "from_module": "ov012",
+      "site": "0x2133ef8",
+      "kind": "arm_call",
+      "word": "0xebfdf3c5",
+      "target_symbol": "UiImage_UpdatePolygonId",
+      "to_module": "main",
+      "target": "0x20b0e14",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133e14",
+      "from_module": "ov012",
+      "site": "0x2133f00",
+      "kind": "arm_call",
+      "word": "0xebfdf3ce",
+      "target_symbol": "UiImage_ClearPolygonId",
+      "to_module": "main",
+      "target": "0x20b0e40",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2133f84",
+      "kind": "arm_call",
+      "word": "0xebfdf43e",
+      "target_symbol": "UiElements_BuildFromLayout",
+      "to_module": "main",
+      "target": "0x20b1084",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2133f94",
+      "kind": "arm_call",
+      "word": "0xebfdf63b",
+      "target_symbol": "UiElement_FindById",
+      "to_module": "main",
+      "target": "0x20b1888",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2133fb0",
+      "kind": "arm_call",
+      "word": "0xebfdfdf6",
+      "target_symbol": "UiList_SetItemDrawCallback",
+      "to_module": "main",
+      "target": "0x20b3790",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2133fbc",
+      "kind": "arm_call",
+      "word": "0xebfe024c",
+      "target_symbol": "UiObj_SetHitTestEnabled",
+      "to_module": "main",
+      "target": "0x20b48f4",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2133ff8",
+      "kind": "arm_call",
+      "word": "0xebfdf9e3",
+      "target_symbol": "UiObj_SetRect",
+      "to_module": "main",
+      "target": "0x20b278c",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x213400c",
+      "kind": "arm_call",
+      "word": "0xebfe0304",
+      "target_symbol": "UiList_InitHitRects",
+      "to_module": "main",
+      "target": "0x20b4c24",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2134018",
+      "kind": "arm_call",
+      "word": "0xebfbaaae",
+      "target_symbol": "Pad_GetPressed",
+      "to_module": "main",
+      "target": "0x201ead8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2134020",
+      "kind": "arm_call",
+      "word": "0xebfbaab0",
+      "target_symbol": "Pad_GetRepeat",
+      "to_module": "main",
+      "target": "0x201eae8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2134028",
+      "kind": "arm_call",
+      "word": "0xebfbaaa6",
+      "target_symbol": "Pad_GetHeld",
+      "to_module": "main",
+      "target": "0x201eac8",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2134030",
+      "kind": "arm_call",
+      "word": "0xebfe5906",
+      "target_symbol": "Touch_GetFlags",
+      "to_module": "main",
+      "target": "0x20ca450",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2134048",
+      "kind": "arm_call",
+      "word": "0xebfe01b7",
+      "target_symbol": "UiList_HandleInput",
+      "to_module": "main",
+      "target": "0x20b472c",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2134054",
+      "kind": "arm_call",
+      "word": "0xebfe5a58",
+      "target_symbol": "HitRects_Register",
+      "to_module": "main",
+      "target": "0x20ca9bc",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2134060",
+      "kind": "arm_call",
+      "word": "0xebfe5a6c",
+      "target_symbol": "HitRects_Unregister",
+      "to_module": "main",
+      "target": "0x20caa18",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x21340a0",
+      "kind": "arm_call",
+      "word": "0xebfe0213",
+      "target_symbol": "UiObj_SetHitTestEnabled",
+      "to_module": "main",
+      "target": "0x20b48f4",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x21340e8",
+      "kind": "arm_call",
+      "word": "0xebfe0201",
+      "target_symbol": "UiObj_SetHitTestEnabled",
+      "to_module": "main",
+      "target": "0x20b48f4",
+      "offset": 0
+    },
+    {
+      "source": "func_ov012_02133f0c",
+      "from_module": "ov012",
+      "site": "0x2134110",
+      "kind": "arm_call",
+      "word": "0xebfdf9b8",
+      "target_symbol": "Stub_ReturnZero",
+      "to_module": "main",
+      "target": "0x20b27f8",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3be0",
+      "from_module": "main",
+      "site": "0x20b3c0c",
+      "kind": "arm_call",
+      "word": "0xebfff708",
+      "target_symbol": "func_020b1834",
+      "to_module": "main",
+      "target": "0x20b1834",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3be0",
+      "from_module": "main",
+      "site": "0x20b3c1c",
+      "kind": "arm_call",
+      "word": "0xebffff88",
+      "target_symbol": "func_020b3a44",
+      "to_module": "main",
+      "target": "0x20b3a44",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3be0",
+      "from_module": "main",
+      "site": "0x20b3c34",
+      "kind": "arm_call",
+      "word": "0xebffff68",
+      "target_symbol": "UiList_UpdateScrollOffset",
+      "to_module": "main",
+      "target": "0x20b39dc",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3be0",
+      "from_module": "main",
+      "site": "0x20b3c48",
+      "kind": "arm_call",
+      "word": "0xebfffe78",
+      "target_symbol": "UiList_SendIndexedControlEvent",
+      "to_module": "main",
+      "target": "0x20b3630",
+      "offset": 0
+    },
+    {
+      "source": "func_020cb8f8",
+      "from_module": "main",
+      "site": "0x20cb904",
+      "kind": "arm_call",
+      "word": "0xebfffd71",
+      "target_symbol": "SystemData_GetTable",
+      "to_module": "main",
+      "target": "0x20caed0",
+      "offset": 0
+    },
+    {
+      "source": "func_020bd3a0",
+      "from_module": "main",
+      "site": "0x20bd3a8",
+      "kind": "arm_call",
+      "word": "0xebffffb0",
+      "target_symbol": "func_020bd270",
+      "to_module": "main",
+      "target": "0x20bd270",
+      "offset": 0
+    },
+    {
+      "source": "func_020bd3a0",
+      "from_module": "main",
+      "site": "0x20bd3b8",
+      "kind": "arm_call",
+      "word": "0xebffffe6",
+      "target_symbol": "func_020bd358",
+      "to_module": "main",
+      "target": "0x20bd358",
+      "offset": 0
+    },
+    {
+      "source": "func_020bd3c0",
+      "from_module": "main",
+      "site": "0x20bd3c8",
+      "kind": "arm_call",
+      "word": "0xebffffa8",
+      "target_symbol": "func_020bd270",
+      "to_module": "main",
+      "target": "0x20bd270",
+      "offset": 0
+    },
+    {
+      "source": "func_020bd3c0",
+      "from_module": "main",
+      "site": "0x20bd3d8",
+      "kind": "arm_call",
+      "word": "0xebffffde",
+      "target_symbol": "func_020bd358",
+      "to_module": "main",
+      "target": "0x20bd358",
+      "offset": 0
+    },
+    {
+      "source": "func_020bd3e0",
+      "from_module": "main",
+      "site": "0x20bd3e8",
+      "kind": "arm_call",
+      "word": "0xebffffa0",
+      "target_symbol": "func_020bd270",
+      "to_module": "main",
+      "target": "0x20bd270",
+      "offset": 0
+    },
+    {
+      "source": "func_020bd3e0",
+      "from_module": "main",
+      "site": "0x20bd3f8",
+      "kind": "arm_call",
+      "word": "0xebffffd6",
+      "target_symbol": "func_020bd358",
+      "to_module": "main",
+      "target": "0x20bd358",
+      "offset": 0
+    },
+    {
+      "source": "func_020bd400",
+      "from_module": "main",
+      "site": "0x20bd408",
+      "kind": "arm_call",
+      "word": "0xebffff98",
+      "target_symbol": "func_020bd270",
+      "to_module": "main",
+      "target": "0x20bd270",
+      "offset": 0
+    },
+    {
+      "source": "func_020bd400",
+      "from_module": "main",
+      "site": "0x20bd418",
+      "kind": "arm_call",
+      "word": "0xebffffce",
+      "target_symbol": "func_020bd358",
+      "to_module": "main",
+      "target": "0x20bd358",
+      "offset": 0
+    },
+    {
+      "source": "func_020bd270",
+      "from_module": "main",
+      "site": "0x20bd274",
+      "kind": "arm_call",
+      "word": "0xebff182d",
+      "target_symbol": "SaveData_GetMainBlock",
+      "to_module": "main",
+      "target": "0x2083330",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3a44",
+      "from_module": "main",
+      "site": "0x20b3a54",
+      "kind": "arm_call",
+      "word": "0xebffffc3",
+      "target_symbol": "UiList_GetVisibleRowCount",
+      "to_module": "main",
+      "target": "0x20b3968",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3a44",
+      "from_module": "main",
+      "site": "0x20b3a64",
+      "kind": "arm_call",
+      "word": "0xebffffc4",
+      "target_symbol": "UiList_GetVisibleColumnCount",
+      "to_module": "main",
+      "target": "0x20b397c",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3a44",
+      "from_module": "main",
+      "site": "0x20b3aec",
+      "kind": "arm_call",
+      "word": "0xebfd9892",
+      "target_symbol": "_s32_div_f",
+      "to_module": "main",
+      "target": "0x2019d3c",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3a44",
+      "from_module": "main",
+      "site": "0x20b3afc",
+      "kind": "arm_call",
+      "word": "0xebfd988e",
+      "target_symbol": "_s32_div_f",
+      "to_module": "main",
+      "target": "0x2019d3c",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3a44",
+      "from_module": "main",
+      "site": "0x20b3b10",
+      "kind": "arm_call",
+      "word": "0xebfd9889",
+      "target_symbol": "_s32_div_f",
+      "to_module": "main",
+      "target": "0x2019d3c",
+      "offset": 0
+    },
+    {
+      "source": "func_020b3a44",
+      "from_module": "main",
+      "site": "0x20b3b24",
+      "kind": "arm_call",
+      "word": "0xebfd9884",
+      "target_symbol": "_s32_div_f",
+      "to_module": "main",
+      "target": "0x2019d3c",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133828",
+      "kind": "arm_call",
+      "word": "0xebfdc1b1",
+      "target_symbol": "UiResource_AreLoadsComplete",
+      "to_module": "main",
+      "target": "0x20a3ef4",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133ab8",
+      "kind": "arm_call",
+      "word": "0xebfbac06",
+      "target_symbol": "Pad_GetPressed",
+      "to_module": "main",
+      "target": "0x201ead8",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133ac0",
+      "kind": "arm_call",
+      "word": "0xebfe5a62",
+      "target_symbol": "Touch_GetFlags",
+      "to_module": "main",
+      "target": "0x20ca450",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133ad4",
+      "kind": "arm_call",
+      "word": "0xebfe5a47",
+      "target_symbol": "Touch_GetPos",
+      "to_module": "main",
+      "target": "0x20ca3f8",
+      "offset": 0
+    },
+    {
+      "source": "CharaMake_StateStep",
+      "from_module": "ov012",
+      "site": "0x2133b24",
+      "kind": "load",
+      "word": "0x21375c0",
+      "target_symbol": "data_ov012_021375c0",
+      "to_module": "ov012",
+      "target": "0x21375c0",
+      "offset": 0
+    },
+    {
+      "source": "UiImage_UpdatePolygonId",
+      "from_module": "main",
+      "site": "0x20b0e28",
+      "kind": "arm_call",
+      "word": "0xebffffda",
+      "target_symbol": "UiImage_NextPolygonId",
+      "to_module": "main",
+      "target": "0x20b0d98",
+      "offset": 0
+    },
+    {
+      "source": "UiImage_UpdatePolygonId",
+      "from_module": "main",
+      "site": "0x20b0e34",
+      "kind": "arm_call",
+      "word": "0xebfd304b",
+      "target_symbol": "Graphics_AdvancePolygonId",
+      "to_module": "ov000",
+      "target": "0x1ffcf68",
+      "offset": 0
+    },
+    {
+      "source": "UiList_DrawItems",
+      "from_module": "main",
+      "site": "0x20b3324",
+      "kind": "arm_call",
+      "word": "0xebffc675",
+      "target_symbol": "UiRect_TestOverlap",
+      "to_module": "main",
+      "target": "0x20a4d00",
+      "offset": 0
+    },
+    {
+      "source": "UiList_DrawItems",
+      "from_module": "main",
+      "site": "0x20b3334",
+      "kind": "arm_call",
+      "word": "0xebfff8f3",
+      "target_symbol": "UiElements_RestoreEnabledFlags",
+      "to_module": "main",
+      "target": "0x20b1708",
+      "offset": 0
+    },
+    {
+      "source": "UiList_DrawItems",
+      "from_module": "main",
+      "site": "0x20b33c4",
+      "kind": "arm_call",
+      "word": "0xebfff7fa",
+      "target_symbol": "UiElements_Draw",
+      "to_module": "main",
+      "target": "0x20b13b4",
+      "offset": 0
+    }
+  ],
+  "physical_ref_count": 148,
+  "identifier_projection": [
+    {
+      "path": "src/ov012/CharaMake_StateStep.c",
+      "destination": "src/ov012/CharaMake_StateStep.c",
+      "base_sha256": "36e0a7d70b7200c9333a69ae30aad53366d1b53e42b61cc6efc54b3591486216",
+      "projected_sha256": "3219cd9bffd097c250ace302fd2310719911c2d2fae5eeb7ddf311d7d66a04e4",
+      "tokens": 22,
+      "edits": [
+        {
+          "byte": 64,
+          "old": "func_ov012_021331e0",
+          "new": "CharaMake_GetOrCreateState"
+        },
+        {
+          "byte": 103,
+          "old": "func_ov012_02133460",
+          "new": "CharaMake_DestroyWindows"
+        },
+        {
+          "byte": 141,
+          "old": "func_ov012_02133494",
+          "new": "CharaMake_PollWindowDestruction"
+        },
+        {
+          "byte": 180,
+          "old": "func_ov012_02133294",
+          "new": "CharaMake_ReleaseState"
+        },
+        {
+          "byte": 265,
+          "old": "func_ov012_021332dc",
+          "new": "CharaMake_CreateWindows"
+        },
+        {
+          "byte": 304,
+          "old": "func_ov012_0213342c",
+          "new": "CharaMake_RequestWindowDestruction"
+        },
+        {
+          "byte": 343,
+          "old": "func_ov012_02133638",
+          "new": "CharaMake_ApplyChoiceResult"
+        },
+        {
+          "byte": 382,
+          "old": "func_ov012_02133610",
+          "new": "CharaMake_ResetChoiceListPosition"
+        },
+        {
+          "byte": 421,
+          "old": "func_ov012_021334e4",
+          "new": "CharaMake_UpdateMessageText"
+        },
+        {
+          "byte": 692,
+          "old": "func_ov012_021331e0",
+          "new": "CharaMake_GetOrCreateState"
+        },
+        {
+          "byte": 771,
+          "old": "func_ov012_02133460",
+          "new": "CharaMake_DestroyWindows"
+        },
+        {
+          "byte": 855,
+          "old": "func_ov012_02133494",
+          "new": "CharaMake_PollWindowDestruction"
+        },
+        {
+          "byte": 900,
+          "old": "func_ov012_02133294",
+          "new": "CharaMake_ReleaseState"
+        },
+        {
+          "byte": 1035,
+          "old": "func_ov012_021332dc",
+          "new": "CharaMake_CreateWindows"
+        },
+        {
+          "byte": 1460,
+          "old": "func_ov012_0213342c",
+          "new": "CharaMake_RequestWindowDestruction"
+        },
+        {
+          "byte": 1544,
+          "old": "func_ov012_02133494",
+          "new": "CharaMake_PollWindowDestruction"
+        },
+        {
+          "byte": 1589,
+          "old": "func_ov012_02133638",
+          "new": "CharaMake_ApplyChoiceResult"
+        },
+        {
+          "byte": 2381,
+          "old": "func_ov012_02133610",
+          "new": "CharaMake_ResetChoiceListPosition"
+        },
+        {
+          "byte": 2994,
+          "old": "func_ov012_0213342c",
+          "new": "CharaMake_RequestWindowDestruction"
+        },
+        {
+          "byte": 3082,
+          "old": "func_ov012_02133494",
+          "new": "CharaMake_PollWindowDestruction"
+        },
+        {
+          "byte": 3160,
+          "old": "func_ov012_021334e4",
+          "new": "CharaMake_UpdateMessageText"
+        },
+        {
+          "byte": 3700,
+          "old": "func_ov012_021334e4",
+          "new": "CharaMake_UpdateMessageText"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_021331e0.c",
+      "destination": "src/ov012/CharaMake_GetOrCreateState.c",
+      "base_sha256": "64ce3ff94687d4fada337ff2a8a70272b74d0317707514006893aade15d03088",
+      "projected_sha256": "9a2103f20ec82d9e347eb4ee99142050eb41510154e456d8dccc97b694158389",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 339,
+          "old": "func_ov012_021331e0",
+          "new": "CharaMake_GetOrCreateState"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02133294.c",
+      "destination": "src/ov012/CharaMake_ReleaseState.c",
+      "base_sha256": "5ccd94db66fc7af17a03042467ba303a51ec5d43fa75ca5e584bd1e0a72d597b",
+      "projected_sha256": "a033201ae19ca2546fcba71bfdfb45a45f031ac36eb0380de4cf461eada6e691",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 133,
+          "old": "func_ov012_02133294",
+          "new": "CharaMake_ReleaseState"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_021332dc.c",
+      "destination": "src/ov012/CharaMake_CreateWindows.c",
+      "base_sha256": "6d1caa118560eb1b929134d368b78bccf077dc4d4788dbd29db2de096bc4ebff",
+      "projected_sha256": "9f733261e5bc8104aad8f3f069e716ac20723da71e5c693e37d7767f8d0f9778",
+      "tokens": 11,
+      "edits": [
+        {
+          "byte": 150,
+          "old": "func_ov012_02133b28",
+          "new": "CharaMake_HandleSharedImageWindowMessage"
+        },
+        {
+          "byte": 189,
+          "old": "func_ov012_02133c30",
+          "new": "CharaMake_HandleChoiceStepWindowMessage"
+        },
+        {
+          "byte": 228,
+          "old": "func_ov012_02133e14",
+          "new": "CharaMake_UpdateChoiceRowImages"
+        },
+        {
+          "byte": 267,
+          "old": "func_ov012_02133f0c",
+          "new": "CharaMake_HandleChoiceListWindowMessage"
+        },
+        {
+          "byte": 427,
+          "old": "func_ov012_021332dc",
+          "new": "CharaMake_CreateWindows"
+        },
+        {
+          "byte": 650,
+          "old": "func_ov012_02133b28",
+          "new": "CharaMake_HandleSharedImageWindowMessage"
+        },
+        {
+          "byte": 740,
+          "old": "func_ov012_02133c30",
+          "new": "CharaMake_HandleChoiceStepWindowMessage"
+        },
+        {
+          "byte": 844,
+          "old": "func_ov012_02133b28",
+          "new": "CharaMake_HandleSharedImageWindowMessage"
+        },
+        {
+          "byte": 909,
+          "old": "func_ov012_02133e14",
+          "new": "CharaMake_UpdateChoiceRowImages"
+        },
+        {
+          "byte": 997,
+          "old": "func_ov012_02133f0c",
+          "new": "CharaMake_HandleChoiceListWindowMessage"
+        },
+        {
+          "byte": 1102,
+          "old": "func_ov012_02133b28",
+          "new": "CharaMake_HandleSharedImageWindowMessage"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_0213342c.c",
+      "destination": "src/ov012/CharaMake_RequestWindowDestruction.c",
+      "base_sha256": "d386d3fa26ae61908956558474f54988c9e5ad900b8fe33f7aaad86405dacc8e",
+      "projected_sha256": "9e20e0847924ffbc4c38f3c5da05854266e37f8bdff4a57a8581cae70a2f1a11",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 65,
+          "old": "func_ov012_0213342c",
+          "new": "CharaMake_RequestWindowDestruction"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02133460.c",
+      "destination": "src/ov012/CharaMake_DestroyWindows.c",
+      "base_sha256": "3a452856ecf701088ed5d64792327f347475dc6d5d49bb079864e91fc0bb11a1",
+      "projected_sha256": "6e611be6514f84f922be93c0a711da6cbbb959678b2295bed376ac27471982bc",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 58,
+          "old": "func_ov012_02133460",
+          "new": "CharaMake_DestroyWindows"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02133494.c",
+      "destination": "src/ov012/CharaMake_PollWindowDestruction.c",
+      "base_sha256": "f85eb029682c1bad9b1a6c7f2945206891bb7e2771bd83e98ff6de9fa0bb5f04",
+      "projected_sha256": "3a26d61b3ad66c3f84adf8386efb24a58adad8df588fc08eca28341e17b61e8b",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 68,
+          "old": "func_ov012_02133494",
+          "new": "CharaMake_PollWindowDestruction"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_021334e4.c",
+      "destination": "src/ov012/CharaMake_UpdateMessageText.c",
+      "base_sha256": "4b3ee0a22835412349dfdf3bd2522294887fe0c00bafe4be50e23fb8d3671ca0",
+      "projected_sha256": "8cc2b5df51f010df7539cd3fd55c4196571b885a5486900a115dbf6903de8ffc",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 230,
+          "old": "func_ov012_021334e4",
+          "new": "CharaMake_UpdateMessageText"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02133610.c",
+      "destination": "src/ov012/CharaMake_ResetChoiceListPosition.c",
+      "base_sha256": "7497b2075af6aa433cdb9ff999c1615710c7280fb9a5cb0e525232f5e6e9ec62",
+      "projected_sha256": "ab22c8712b0b6b2669f70984d0754a8f94a03ef5d3403f82056059712373b4b2",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 73,
+          "old": "func_ov012_02133610",
+          "new": "CharaMake_ResetChoiceListPosition"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02133638.c",
+      "destination": "src/ov012/CharaMake_ApplyChoiceResult.c",
+      "base_sha256": "a857ab6bdae9c54ec3866d52430279a7c8c0bff3bee9ea26cd1cfed2ffa79c7d",
+      "projected_sha256": "25fd43c697984845f67c3029142a1011d56da60fee426a53307b5bc1bdb448d6",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 366,
+          "old": "func_ov012_02133638",
+          "new": "CharaMake_ApplyChoiceResult"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02133b28.c",
+      "destination": "src/ov012/CharaMake_HandleSharedImageWindowMessage.c",
+      "base_sha256": "804b9baf378507d899b1635a6ae71bb17ae2914a0dcdfbfdd81b0d541174cda1",
+      "projected_sha256": "71a3dcbaf4ea169eedf7b68cac3c8d6b7f3c2a5f13e0b24b0c1d842bde9bdb4f",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 414,
+          "old": "func_ov012_02133b28",
+          "new": "CharaMake_HandleSharedImageWindowMessage"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02133c30.c",
+      "destination": "src/ov012/CharaMake_HandleChoiceStepWindowMessage.c",
+      "base_sha256": "cf5503e2c374cdafead49fd94de53c797b7fa520e0f6306714982d359b658563",
+      "projected_sha256": "644eb6ae8e97c819f2f0a693acef341779a9ddb568990d95fcbbb6005e70ff0c",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 440,
+          "old": "func_ov012_02133c30",
+          "new": "CharaMake_HandleChoiceStepWindowMessage"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02133e14.c",
+      "destination": "src/ov012/CharaMake_UpdateChoiceRowImages.c",
+      "base_sha256": "e5951014cea8b17147ba0b6fec94c8c6d53172b103a812b67da5c6ec566adaac",
+      "projected_sha256": "78a38b2caaf12888f2ee633bd76f21d844d67d0a8e1bea84077fdf0a2c5db23e",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 294,
+          "old": "func_ov012_02133e14",
+          "new": "CharaMake_UpdateChoiceRowImages"
+        }
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02133f0c.c",
+      "destination": "src/ov012/CharaMake_HandleChoiceListWindowMessage.c",
+      "base_sha256": "2b627479e8e412a15347cb8321c38ed5a9ffcb04ba8c405b7839bb0a7aafd41d",
+      "projected_sha256": "a046f3d6e9d47efb3e4aea61f8038b5043006a2dccdfb3923d382859c3cf0326",
+      "tokens": 1,
+      "edits": [
+        {
+          "byte": 696,
+          "old": "func_ov012_02133f0c",
+          "new": "CharaMake_HandleChoiceListWindowMessage"
+        }
+      ]
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/delinks.txt",
+      "destination": "config/usa/arm9/overlays/ov012/delinks.txt",
+      "base_sha256": "7a439dbdb3d912fa386cd25a4a3259a360edf8fc2b683ef71f35cf28b33311cd",
+      "projected_sha256": "c98f39a22efbfa1abcae33c8d88caef129c979a3111505484199aa0275cf884f",
+      "tokens": 13,
+      "edits": [
+        {
+          "byte": 347,
+          "old": "func_ov012_02133294",
+          "new": "CharaMake_ReleaseState"
+        },
+        {
+          "byte": 442,
+          "old": "func_ov012_0213342c",
+          "new": "CharaMake_RequestWindowDestruction"
+        },
+        {
+          "byte": 537,
+          "old": "func_ov012_02133460",
+          "new": "CharaMake_DestroyWindows"
+        },
+        {
+          "byte": 632,
+          "old": "func_ov012_02133494",
+          "new": "CharaMake_PollWindowDestruction"
+        },
+        {
+          "byte": 727,
+          "old": "func_ov012_02133610",
+          "new": "CharaMake_ResetChoiceListPosition"
+        },
+        {
+          "byte": 917,
+          "old": "func_ov012_021332dc",
+          "new": "CharaMake_CreateWindows"
+        },
+        {
+          "byte": 1012,
+          "old": "func_ov012_021331e0",
+          "new": "CharaMake_GetOrCreateState"
+        },
+        {
+          "byte": 1107,
+          "old": "func_ov012_021334e4",
+          "new": "CharaMake_UpdateMessageText"
+        },
+        {
+          "byte": 1582,
+          "old": "func_ov012_02133b28",
+          "new": "CharaMake_HandleSharedImageWindowMessage"
+        },
+        {
+          "byte": 1677,
+          "old": "func_ov012_02133c30",
+          "new": "CharaMake_HandleChoiceStepWindowMessage"
+        },
+        {
+          "byte": 1772,
+          "old": "func_ov012_02133e14",
+          "new": "CharaMake_UpdateChoiceRowImages"
+        },
+        {
+          "byte": 6812,
+          "old": "func_ov012_02133f0c",
+          "new": "CharaMake_HandleChoiceListWindowMessage"
+        },
+        {
+          "byte": 7097,
+          "old": "func_ov012_02133638",
+          "new": "CharaMake_ApplyChoiceResult"
+        }
+      ]
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "destination": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "base_sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+      "projected_sha256": "8cc37d6568dff7abd0f1b41002b5461ffe0332654a218a3bf0133d1295df08f2",
+      "tokens": 13,
+      "edits": [
+        {
+          "byte": 66,
+          "old": "func_ov012_021331e0",
+          "new": "CharaMake_GetOrCreateState"
+        },
+        {
+          "byte": 131,
+          "old": "func_ov012_02133294",
+          "new": "CharaMake_ReleaseState"
+        },
+        {
+          "byte": 196,
+          "old": "func_ov012_021332dc",
+          "new": "CharaMake_CreateWindows"
+        },
+        {
+          "byte": 262,
+          "old": "func_ov012_0213342c",
+          "new": "CharaMake_RequestWindowDestruction"
+        },
+        {
+          "byte": 327,
+          "old": "func_ov012_02133460",
+          "new": "CharaMake_DestroyWindows"
+        },
+        {
+          "byte": 392,
+          "old": "func_ov012_02133494",
+          "new": "CharaMake_PollWindowDestruction"
+        },
+        {
+          "byte": 457,
+          "old": "func_ov012_021334e4",
+          "new": "CharaMake_UpdateMessageText"
+        },
+        {
+          "byte": 523,
+          "old": "func_ov012_02133610",
+          "new": "CharaMake_ResetChoiceListPosition"
+        },
+        {
+          "byte": 588,
+          "old": "func_ov012_02133638",
+          "new": "CharaMake_ApplyChoiceResult"
+        },
+        {
+          "byte": 720,
+          "old": "func_ov012_02133b28",
+          "new": "CharaMake_HandleSharedImageWindowMessage"
+        },
+        {
+          "byte": 786,
+          "old": "func_ov012_02133c30",
+          "new": "CharaMake_HandleChoiceStepWindowMessage"
+        },
+        {
+          "byte": 852,
+          "old": "func_ov012_02133e14",
+          "new": "CharaMake_UpdateChoiceRowImages"
+        },
+        {
+          "byte": 917,
+          "old": "func_ov012_02133f0c",
+          "new": "CharaMake_HandleChoiceListWindowMessage"
+        }
+      ]
+    }
+  ],
+  "source_file_moves": 13,
+  "C_files": 14,
+  "C_identifier_edits": 45,
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "c019567e6a84bcfaa93771e86ad6e6a142dedb06c8eaaa8ddc3fff782a964392",
+    "bytes": 575451
+  },
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "8f94fc68d7dbf200a3072be182b9b5ffa0d8d60e403dd3166ce061db0769be21",
+    "bytes": 134588
+  },
+  "current_direct_decisions_or_aliases": [],
+  "initial_metadata_history": {
+    "path": "build/research/names/naming-pass1/ov012_recon_01_review8/advisory.json",
+    "sha256": "3f03f3e3dacace7007037b3b91d072dc481ee0bdeb9b816f11dfcb8ba985e0c7",
+    "bytes": 175222
+  },
+  "ABI_limits": [
+    "331e0 returns a pointer while its StateStep caller declares void; unchanged.",
+    "33e14 third callback parameter is declared s32 although the actual list callback passes a context pointer; unused and unchanged.",
+    "bd3a0/c0/e0/400 are declared void/u32 in the caller but real receivers forward signed addition/clamp behavior and return overflow; no repairs.",
+    "Slot6 staged window is outside all first-five-slot teardown/poll loops until promoted to slot5.",
+    "Raw five-bit image control is not identified as opacity/alpha/polygon ID; polygon ID lives in distinct byte+0x1b.",
+    "Choice table bytes are increments with signed16 temporary/clamp1..99, not assignments or proved gameplay-stat names.",
+    "No exact raw state, choice category, timer unit, allocation safety or completion guarantee is introduced."
+  ],
+  "compiler_native_cache_Git_production_writes": 0,
+  "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+}

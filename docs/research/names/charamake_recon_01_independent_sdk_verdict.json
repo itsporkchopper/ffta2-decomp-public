@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "decision": "approve",
+  "approved": 13,
+  "fix": [],
+  "drop": [],
+  "blockers": [],
+  "per_row": [
+    {
+      "kind": "func",
+      "old": "func_ov012_021331e0",
+      "new": "CharaMake_GetOrCreateState",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_02133294",
+      "new": "CharaMake_ReleaseState",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_021332dc",
+      "new": "CharaMake_CreateWindows",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_0213342c",
+      "new": "CharaMake_RequestWindowDestruction",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_02133460",
+      "new": "CharaMake_DestroyWindows",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_02133494",
+      "new": "CharaMake_PollWindowDestruction",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_021334e4",
+      "new": "CharaMake_UpdateMessageText",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_02133610",
+      "new": "CharaMake_ResetChoiceListPosition",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_02133638",
+      "new": "CharaMake_ApplyChoiceResult",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_02133b28",
+      "new": "CharaMake_HandleSharedImageWindowMessage",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_02133c30",
+      "new": "CharaMake_HandleChoiceStepWindowMessage",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_02133e14",
+      "new": "CharaMake_UpdateChoiceRowImages",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov012_02133f0c",
+      "new": "CharaMake_HandleChoiceListWindowMessage",
+      "verdict": "keep",
+      "decision": "approve",
+      "name_reason_unchanged": true
+    }
+  ],
+  "author_confidence_to_verifier_action": "high \u2192 keep only;not a semantic/name correction",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_final_metadata.json",
+    "sha256": "e7ac165c567474f28195be9a63c124c04a9a77dcd5fac87b5ff85d876b0b9682",
+    "bytes": 3019
+  },
+  "exact_reviewed_table": {
+    "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+    "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+    "bytes": 3759
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_proofs.json",
+    "sha256": "b38b0815e90b2a4c02af7f4fd805d9ca3e3d3d5901bcf45d8edca9e412cf1e98",
+    "bytes": 98607
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_report.md",
+    "sha256": "a5c3db6835fb874e3cd7113fbbedbabe235ad2159d26b454673a7463a48693c7",
+    "bytes": 3430
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_durable_requirements.json",
+    "sha256": "48df52380de3f5851100d73cdd46dcf443f568c02828eadfaa1f67d3113ee10d",
+    "bytes": 2782
+  },
+  "no_compiler_native_cache_Git_or_production_writes": true
+}

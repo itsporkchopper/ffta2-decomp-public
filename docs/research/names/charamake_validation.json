@@ -1,0 +1,50 @@
+{
+  "status": "PASS_AUTHOR_CONTRACTS_PENDING_INDEPENDENT_PEER_AND_ROOT_CHECKS",
+  "table": {
+    "path": "charamake_proposed.tsv",
+    "sha256": "d205b1f17cdf81a999232829a339cb9db91ab7d8ad159f61db1f31538ed7adb7",
+    "bytes": 3759
+  },
+  "contract_proofs": {
+    "path": "charamake_contract_proofs.json",
+    "sha256": "d09de20de399176176088bc21e256ebecc8becccd862678fcb45513251bc280b",
+    "bytes": 120542
+  },
+  "history": {
+    "path": "charamake_history/current_decisions.json",
+    "sha256": "ed6575e6ee89cc19df0d798ef9dba523251395206ec543953aa73817a6470b7d",
+    "bytes": 1515
+  },
+  "lint": {
+    "path": "charamake_lint.log",
+    "sha256": "f6482908d58ba16e611b627ee50597994101331dcff6712bf4214501c4407292",
+    "bytes": 30
+  },
+  "counts": {
+    "functions": 13,
+    "globals": 0,
+    "selected_holds": 0,
+    "complete_sources": 29,
+    "fresh_selected_and_support": 24,
+    "exact_measured_reused": 5,
+    "images": 21,
+    "unique_physical_reference_words": 148,
+    "affected_C": 14,
+    "C_tokens": 45,
+    "source_moves": 13
+  },
+  "operational_history": [
+    {
+      "session_id": 32720,
+      "exit_code": 0,
+      "phase": "source pins,29original envelopes,physical refs and identifier inverse projection"
+    },
+    {
+      "session_id": 48064,
+      "exit_code": 0,
+      "phase": "metadata names.py lint13/0errors/0warnings"
+    }
+  ],
+  "new_C_AST_Clang_native_cache_asmref_Git_production_writes": 0,
+  "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+}

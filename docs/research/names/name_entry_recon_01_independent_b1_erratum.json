@@ -1,0 +1,41 @@
+{
+  "status": "MANDATORY_REASON_ONLY_PRECISION",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/out.tsv",
+    "sha256": "7235d5c1e1364482c00058db0b777a18a290dc3684402cbeaf8c9af886a1b9f9",
+    "bytes": 3311
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+    "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+    "bytes": 3385
+  },
+  "original_author_evidence": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/evidence.md",
+    "sha256": "92b63145c71eaced6cd3c792c6bc295f32243b4521559fad4210a99550336f07",
+    "bytes": 7895
+  },
+  "exact_row_changes": [
+    {
+      "before": [
+        "func",
+        "func_ov012_02135db8",
+        "NameEntry_UpdateTextSlotSelection",
+        "keep",
+        "Unless raw bit0 at+8c gates input, applies explicit index or raw pad repeat/pressed branches to byte+87 and remembered s32+88, invokes parent control messages and sound only on accepted changes; preserves boundary wrap and parent-handler early returns."
+      ],
+      "after": [
+        "func",
+        "func_ov012_02135db8",
+        "NameEntry_UpdateTextSlotSelection",
+        "keep",
+        "Unless raw bit0 at+8c gates input, handles explicit index or raw pad repeat/pressed branches; vertical parent-handler requests may return early. Non-sentinel selection requests update byte+87/remembered+88, emit parent updates and sound, including explicit same-index requests; original u8 truncation and boundary wrap remain."
+      ]
+    }
+  ],
+  "same_name_verdict_kind_order_first4": true,
+  "repeat_in_author_evidence": "The exact repeated35db8 row in frozen evidence.md inherits this correction; frozen original unchanged.",
+  "primary_basis": "Explicit x!=-1 branch always sets selection command and runs updates/sound even for same current index; vertical parentrequests can returnearly.",
+  "author_agreement": "SDK explicitly agreed in message, requested additive peer erratum rather than mutating frozen7235.",
+  "source_types_ABI_or_actual_logic_changes": 0
+}
