@@ -1,0 +1,51 @@
+{
+  "full_original_reports": [
+    "save_menu_recon_02_report.md",
+    "save_menu_recon_02_evidence.md"
+  ],
+  "full_independent_report": "save_menu_recon_02_independent_sdk_report.md",
+  "exact_combined_table": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_independent_sdk_reviewed.tsv",
+    "sha256": "1a860b15ba3f0dd9d4bc4c8d127c6f1eec0e5f941482ca5d545a0e66734d4360",
+    "bytes": 1086
+  },
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_02_out.tsv",
+      "sha256": "e6d01b4884a57b31b0a2ceb56e9b4fde532a930c98262c08c2b8731f4a64411b",
+      "bytes": 1053
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_02_unresolved.tsv",
+      "sha256": "cd391725e6853378e5237ed924833ce8391802bab495ee82943b0036f5932551",
+      "bytes": 460
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_02_ABI_window.json",
+      "sha256": "7230251b2d3862c73039098cb9362643106f3ccaf0ca709b5be0b135d8e42ec6",
+      "bytes": 897
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_out.tsv",
+      "sha256": "9f034b48d8bfdb52af41bd6b2b824b94c36055a3578c458da60eb770da5ecf6f",
+      "bytes": 419
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_proofs.json",
+      "sha256": "b86ac1759f2d6b03a413399a8903d1f40172fbe83b4728166a5128d989f7d6e8",
+      "bytes": 28057
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_evidence.md",
+      "sha256": "893ec4d3bb3ebe451ccccc7f4452caf78b21f74c94b1c82211534786ed4d6111",
+      "bytes": 2487
+    }
+  ],
+  "independent_proof": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_independent_sdk_proofs.json",
+    "sha256": "9bd7821590e5ed067fa66bbc2e055b5835760a79f589fa4158413c05c5b8771e",
+    "bytes": 45177
+  },
+  "history_rule": "Original two-keep/one-drop table and exact raw held row remain historical. Append only the independently approved three-keep combined rows as current decisions; no old noncanonical hold overwritten or reclassified as canonical-drop exception.",
+  "unknowns": "Code1 enum meaning;two additional setter-owner domains;raw header/kind/input/state/callback units remain opaque."
+}

@@ -1,0 +1,800 @@
+{
+  "status": "ADDITIVE_NEUTRAL_OPERATION_PROPOSAL_INDEPENDENT_REVIEW_PENDING",
+  "candidate": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_out.tsv",
+    "sha256": "9f034b48d8bfdb52af41bd6b2b824b94c36055a3578c458da60eb770da5ecf6f",
+    "bytes": 419
+  },
+  "frozen_original_table": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_out.tsv",
+    "sha256": "e6d01b4884a57b31b0a2ceb56e9b4fde532a930c98262c08c2b8731f4a64411b",
+    "bytes": 1053
+  },
+  "original_held_row": {
+    "line": 3,
+    "exact_text": "func\tfunc_ov009_02134c7c\t\tdrop\tAfter the blocking message helper, writes signed-byte1 via0210ceb4 to data_021325e4+2;0210cea4 reads that byte and Shutdown tests2. Exact storage/flow is established, but meaning of1 and the full external completion consumer remain unproved. Trace current callers of0210cea4 and the menu completion dispatcher before assigning an outcome/status category.",
+    "sha256_without_newline": "6f6a8e6b3f8ff7e8c3f683406e77a30e0c3e33987828385fac9e2690eacb82b4"
+  },
+  "original_metadata": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_final_metadata.json",
+    "sha256": "15bcb842f11a719e8274104cc72c46125f9984146b78f364dd31270e2ff540ba",
+    "bytes": 2279
+  },
+  "new_certified_receipt": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/receipt.json",
+    "sha256": "9068e586e93577349a93dfd05610da297314adfce281e03dc5513ddb43df9213",
+    "bytes": 5074
+  },
+  "current14complete_record_sources": [
+    {
+      "owner": "func_0210ce84",
+      "source": {
+        "path": "src/main/func_0210ce84.c",
+        "sha256": "2ca78aeb2634652b038e81c7e4ad49e55f0a0c55e7e2fc2054182178d962306d",
+        "bytes": 141
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210ce84.c",
+        "sha256": "2ca78aeb2634652b038e81c7e4ad49e55f0a0c55e7e2fc2054182178d962306d",
+        "bytes": 141
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210ce84.txt",
+        "sha256": "c1770bc98ac07efff7904fb974a5139f21d8397895f33cf07255b4d1bec875fe",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "func_0210ce94",
+      "source": {
+        "path": "src/main/func_0210ce94.c",
+        "sha256": "710dfc0cad6b9634b97bac7ed27bd08e908f644841a88cd02cc44f38b6fdbfcd",
+        "bytes": 140
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210ce94.c",
+        "sha256": "710dfc0cad6b9634b97bac7ed27bd08e908f644841a88cd02cc44f38b6fdbfcd",
+        "bytes": 140
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210ce94.txt",
+        "sha256": "48e5fede3aef2738ad10a9652275f7e61f697c2e28e0383f1cf29e90449886ab",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "func_0210cec4",
+      "source": {
+        "path": "src/main/func_0210cec4.c",
+        "sha256": "30b739c17429609ccd0372d70bbc573a0f08a1fc56ca14aaa9522908a27ab1f6",
+        "bytes": 140
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210cec4.c",
+        "sha256": "30b739c17429609ccd0372d70bbc573a0f08a1fc56ca14aaa9522908a27ab1f6",
+        "bytes": 140
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210cec4.txt",
+        "sha256": "1af9aa1d438551b0562d2f40dc29af31a559e0888ccb27deaa60b1f5733443d3",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "func_0210ced4",
+      "source": {
+        "path": "src/main/func_0210ced4.c",
+        "sha256": "e244ea532a363bfac70787f0845c8b31991d51c38d438c21cda822961ceb14f5",
+        "bytes": 141
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210ced4.c",
+        "sha256": "e244ea532a363bfac70787f0845c8b31991d51c38d438c21cda822961ceb14f5",
+        "bytes": 141
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210ced4.txt",
+        "sha256": "a966e587cdb5899614975e27dca30235874efd21616248712ffffbd295254019",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "func_0210cf04",
+      "source": {
+        "path": "src/main/func_0210cf04.c",
+        "sha256": "2541c72c511bec435851cb1f861d0d40b0854b49028d120be818c9f6f06835bb",
+        "bytes": 141
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210cf04.c",
+        "sha256": "2541c72c511bec435851cb1f861d0d40b0854b49028d120be818c9f6f06835bb",
+        "bytes": 141
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210cf04.txt",
+        "sha256": "792913a3c8e70ca3ed181a7d181c40ddb46ed839ca4a54a17b724495a91f3a01",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "func_0210cf14",
+      "source": {
+        "path": "src/main/func_0210cf14.c",
+        "sha256": "b1c346685fc45a765fc45efcc3291c1d7b7def07c6f6f4de5c6db4d075b8f3f1",
+        "bytes": 140
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210cf14.c",
+        "sha256": "b1c346685fc45a765fc45efcc3291c1d7b7def07c6f6f4de5c6db4d075b8f3f1",
+        "bytes": 140
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210cf14.txt",
+        "sha256": "e7a1520a75ee071c0f08da84810f9e6a739a964e6951de4eddaf79af71aba98b",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "func_0210cf6c",
+      "source": {
+        "path": "src/main/func_0210cf6c.c",
+        "sha256": "5abab7fcb8a2b5b885e5f2edc8f5e49ed7bf48c8f085aed7d588e2778aa50f53",
+        "bytes": 140
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210cf6c.c",
+        "sha256": "5abab7fcb8a2b5b885e5f2edc8f5e49ed7bf48c8f085aed7d588e2778aa50f53",
+        "bytes": 140
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210cf6c.txt",
+        "sha256": "eb25421a6e008454e790e59b58e24f060673eb1f95fdfadbc29ca5b3e547c0eb",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "func_0210cf7c",
+      "source": {
+        "path": "src/main/func_0210cf7c.c",
+        "sha256": "e67634f549ab670ad6d70adf6036c9e378db0c81b8c9fbf1d6cbfc2bb10c105f",
+        "bytes": 178
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210cf7c.c",
+        "sha256": "e67634f549ab670ad6d70adf6036c9e378db0c81b8c9fbf1d6cbfc2bb10c105f",
+        "bytes": 178
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210cf7c.txt",
+        "sha256": "c64a414a46101fd59f7bd3c8a3cae0e3666b85252cb89ebbf87ab2fad110fa8e",
+        "bytes": 495
+      }
+    },
+    {
+      "owner": "func_0210d9f0",
+      "source": {
+        "path": "src/main/func_0210d9f0.c",
+        "sha256": "1e5597a0cb8c0fcec416a3c025c6b4744eace26def726c671a3c63f25de8b3ac",
+        "bytes": 348
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210d9f0.c",
+        "sha256": "1e5597a0cb8c0fcec416a3c025c6b4744eace26def726c671a3c63f25de8b3ac",
+        "bytes": 348
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210d9f0.txt",
+        "sha256": "18d29c19d70e1feb77fd03ad187dae9aa6d0854a97bfcb931be2120ac2afa8a1",
+        "bytes": 524
+      }
+    },
+    {
+      "owner": "func_0210da34",
+      "source": {
+        "path": "src/main/func_0210da34.c",
+        "sha256": "a9c0b91053b6f059468c339ef55eeb99f8fc6754500a6da64b66e8936a1b1bab",
+        "bytes": 326
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210da34.c",
+        "sha256": "a9c0b91053b6f059468c339ef55eeb99f8fc6754500a6da64b66e8936a1b1bab",
+        "bytes": 326
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210da34.txt",
+        "sha256": "a2156f3a29f92b3a915dd20e2ca8b22781caf8201292fa88a1cfe52079840649",
+        "bytes": 557
+      }
+    },
+    {
+      "owner": "func_0210da74",
+      "source": {
+        "path": "src/main/func_0210da74.c",
+        "sha256": "125f4b6b4fd23b550a2d7ddbbd7598026745de0651e152b1c2055c1772e8f7d2",
+        "bytes": 143
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210da74.c",
+        "sha256": "125f4b6b4fd23b550a2d7ddbbd7598026745de0651e152b1c2055c1772e8f7d2",
+        "bytes": 143
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210da74.txt",
+        "sha256": "52eccaa03c809ec26a8cbaa976d2fcfb9f6560a49786cafde29bd76bb619231f",
+        "bytes": 504
+      }
+    },
+    {
+      "owner": "func_0210db3c",
+      "source": {
+        "path": "src/main/func_0210db3c.c",
+        "sha256": "f8a28e992a0cf67329932c67a0e665b0819e72f2408fd9f58aafee275a0738da",
+        "bytes": 1440
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210db3c.c",
+        "sha256": "f8a28e992a0cf67329932c67a0e665b0819e72f2408fd9f58aafee275a0738da",
+        "bytes": 1440
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/shared_record/func_0210db3c.txt",
+        "sha256": "b67bbeda5fa831116e5a5945d388527fcbf3b81c65dd3b81d61fcd6fb55305a4",
+        "bytes": 489
+      }
+    },
+    {
+      "owner": "func_0210ceb4",
+      "source": {
+        "path": "src/main/func_0210ceb4.c",
+        "sha256": "b6be92b224ddc80cce1028902082d2a23086fc8ced6789b9fae3e465edb2d814",
+        "bytes": 140
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210ceb4.c",
+        "sha256": "b6be92b224ddc80cce1028902082d2a23086fc8ced6789b9fae3e465edb2d814",
+        "bytes": 140
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/func_0210ceb4.txt",
+        "sha256": "eaf647bfb34d06a274b6d17d8591b85dc2e5f2bdc960fd7878f2b03cb3037006",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "func_0210cea4",
+      "source": {
+        "path": "src/main/func_0210cea4.c",
+        "sha256": "313db0b7f02757ead14e5a07289e21169cfce93ad86b842101cd69ba597d5df4",
+        "bytes": 141
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_hold_closure_sources/src/main/func_0210cea4.c",
+        "sha256": "313db0b7f02757ead14e5a07289e21169cfce93ad86b842101cd69ba597d5df4",
+        "bytes": 141
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/func_0210cea4.txt",
+        "sha256": "c23fed07074ba4137c09c6736f5e1ba5568f5343f435d36a60588e5f516fdf2b",
+        "bytes": 465
+      }
+    }
+  ],
+  "all21_symbol_tables": [
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "bytes": 1282
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "bytes": 3768
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "00b92d646cacdb56c72bfaee1208073fdc1f0838ccec72663d922a1d7d1f719d",
+      "bytes": 11397
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+      "bytes": 13890
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "bytes": 5629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "bytes": 3285
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "bytes": 23855
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "bytes": 6220
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "1be14d02942bbe299b2f160747fd33f36c7626f19fdd94f4ceadcb774d825334",
+      "bytes": 1825
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+      "bytes": 1259
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "b8b5915126537a3e697aee37418e8da6c8a6803848d6cbc20eee0b21cc46b716",
+      "bytes": 16502
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+      "bytes": 6226
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "bytes": 11894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "bytes": 629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+      "bytes": 479351
+    }
+  ],
+  "all_module_relocation_tables": [
+    {
+      "path": "config/usa/arm9/dtcm/relocs.txt",
+      "sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca",
+      "bytes": 1144
+    },
+    {
+      "path": "config/usa/arm9/itcm/relocs.txt",
+      "sha256": "74b89cf2a42a67eef20c725ee07fe06b31284087326068e97b764ff22d331e95",
+      "bytes": 10928
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/relocs.txt",
+      "sha256": "70a64f0e7b54e6609d52976112ea6d32b5b0d5b3d0a802ebab7e4130ed860606",
+      "bytes": 21754
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/relocs.txt",
+      "sha256": "dd6b4c1506d840201fa4beeb749f63efdbf15fc2f0700715093305827f19e510",
+      "bytes": 2296
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/relocs.txt",
+      "sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+      "bytes": 84894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/relocs.txt",
+      "sha256": "7b1b5d091bf3fc781cb2c8627dbbcb17faa471e81dc8dd197da817cb1efa4840",
+      "bytes": 76522
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/relocs.txt",
+      "sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+      "bytes": 47916
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/relocs.txt",
+      "sha256": "81f9413a656b9443c3e4cc16841be1c449fb27655c2e9be89513e16bce43035e",
+      "bytes": 23722
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/relocs.txt",
+      "sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+      "bytes": 99894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/relocs.txt",
+      "sha256": "b7ef90a981ab17b4a7ee3b4f0c6c640f8cac393c49bd1cdc976daa2c0881a380",
+      "bytes": 50132
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/relocs.txt",
+      "sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb",
+      "bytes": 20978
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/relocs.txt",
+      "sha256": "70cc5ce0f2443f7cdbb4163fab5831927785a993df14fbb0bb12bbc5597a21a6",
+      "bytes": 26574
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/relocs.txt",
+      "sha256": "998d20a5e38920300244046a98758543abe59ca782ba793214e0e804b7eb1513",
+      "bytes": 128086
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/relocs.txt",
+      "sha256": "a910231c1c8ec4525c255a7d045520bd796c26204a8e5877e10fef7e04518e0d",
+      "bytes": 27675
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/relocs.txt",
+      "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+      "bytes": 46650
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/relocs.txt",
+      "sha256": "ae96853b98afb0dd5c968301a98ecd3e5951e8f1a53754c069f0133edf53484b",
+      "bytes": 2436
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/relocs.txt",
+      "sha256": "4d3080be8ce99954a18fb0dc36e62c886a15cb0f0979132876d82c1a0595665a",
+      "bytes": 3078
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+      "bytes": 1805378
+    }
+  ],
+  "parent_automatic_interval": {
+    "start": "0x021325e4",
+    "next_symbol": "0x021325f0",
+    "bytes": 12,
+    "no_owner_or_data_name_proposed": true
+  },
+  "all14qualified_direct_record_references": [
+    {
+      "from_module": "main",
+      "owner": "func_0210ce84",
+      "site": "0x210ce90",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210ce90 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210ce94",
+      "site": "0x210cea0",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210cea0 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210cea4",
+      "site": "0x210ceb0",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210ceb0 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210ceb4",
+      "site": "0x210cec0",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210cec0 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210cec4",
+      "site": "0x210ced0",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210ced0 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210ced4",
+      "site": "0x210cee0",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210cee0 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210cf04",
+      "site": "0x210cf10",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210cf10 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210cf14",
+      "site": "0x210cf20",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210cf20 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210cf6c",
+      "site": "0x210cf78",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210cf78 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210cf7c",
+      "site": "0x210cf98",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210cf98 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210d9f0",
+      "site": "0x210da30",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210da30 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210da34",
+      "site": "0x210da70",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210da70 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210da74",
+      "site": "0x210da80",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210da80 kind:load to:0x021325e4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_0210db3c",
+      "site": "0x210dca0",
+      "kind": "load",
+      "target_module": "main",
+      "target": "0x21325e4",
+      "row": "from:0x0210dca0 kind:load to:0x021325e4 module:main"
+    }
+  ],
+  "field_partition_from_complete_sources": {
+    "func_0210ce84": {
+      "offset": 0,
+      "operation": "signed byte getter"
+    },
+    "func_0210ce94": {
+      "offset": 0,
+      "operation": "byte setter"
+    },
+    "func_0210cea4": {
+      "offset": 2,
+      "operation": "signed byte getter"
+    },
+    "func_0210ceb4": {
+      "offset": 2,
+      "operation": "byte setter"
+    },
+    "func_0210cec4": {
+      "offset": 3,
+      "operation": "byte setter"
+    },
+    "func_0210ced4": {
+      "offset": 3,
+      "operation": "signed byte getter"
+    },
+    "func_0210cf04": {
+      "offset": 4,
+      "operation": "signed byte getter"
+    },
+    "func_0210cf14": {
+      "offset": 4,
+      "operation": "byte setter"
+    },
+    "func_0210cf6c": {
+      "offset": 1,
+      "operation": "byte setter"
+    },
+    "func_0210cf7c": {
+      "offset": 1,
+      "operation": "byte multiply5+1 and return"
+    },
+    "func_0210d9f0": {
+      "offset": 8,
+      "operation": "allocate buffer and backup probe"
+    },
+    "func_0210da34": {
+      "offset": 8,
+      "operation": "free/clear buffer and release lock"
+    },
+    "func_0210da74": {
+      "offset": 8,
+      "operation": "buffer getter"
+    },
+    "func_0210db3c": {
+      "offset": 8,
+      "operation": "use buffer for directory/slot load and state copies"
+    }
+  },
+  "all_getter_qualified_callers": [
+    {
+      "from_module": "ov009",
+      "owner": "SaveMenu_Shutdown",
+      "site": "0x2133abc",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210cea4",
+      "row": "from:0x02133abc kind:arm_call to:0x0210cea4 module:main",
+      "original_words": [
+        "0xebff64f8",
+        "0xe3500002"
+      ]
+    },
+    {
+      "from_module": "ov009",
+      "owner": "SaveMenu_Shutdown",
+      "site": "0x2133b9c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210cea4",
+      "row": "from:0x02133b9c kind:arm_call to:0x0210cea4 module:main",
+      "original_words": [
+        "0xebff64c0",
+        "0xe3500002"
+      ]
+    }
+  ],
+  "all_setter_qualified_callers": [
+    {
+      "from_module": "ov009",
+      "owner": "SaveMenu_SelectSlot",
+      "site": "0x2133d80",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210ceb4",
+      "row": "from:0x02133d80 kind:arm_call to:0x0210ceb4 module:main"
+    },
+    {
+      "from_module": "ov009",
+      "owner": "SaveMenu_WriteSlot",
+      "site": "0x2134140",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210ceb4",
+      "row": "from:0x02134140 kind:arm_call to:0x0210ceb4 module:main"
+    },
+    {
+      "from_module": "ov009",
+      "owner": "SaveMenu_LoadSlot",
+      "site": "0x213453c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210ceb4",
+      "row": "from:0x0213453c kind:arm_call to:0x0210ceb4 module:main"
+    },
+    {
+      "from_module": "ov009",
+      "owner": "SaveMenu_RewriteSlotWithFlags",
+      "site": "0x213496c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210ceb4",
+      "row": "from:0x0213496c kind:arm_call to:0x0210ceb4 module:main"
+    },
+    {
+      "from_module": "ov009",
+      "owner": "func_ov009_02134c7c",
+      "site": "0x2134c88",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210ceb4",
+      "row": "from:0x02134c88 kind:arm_call to:0x0210ceb4 module:main"
+    },
+    {
+      "from_module": "ov009",
+      "owner": "SaveMenu_Main",
+      "site": "0x2134c9c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210ceb4",
+      "row": "from:0x02134c9c kind:arm_call to:0x0210ceb4 module:main"
+    },
+    {
+      "from_module": "ov014",
+      "owner": "SaveWrite_WriteSlot",
+      "site": "0x213333c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210ceb4",
+      "row": "from:0x0213333c kind:arm_call to:0x0210ceb4 module:main"
+    },
+    {
+      "from_module": "main",
+      "owner": "func_020898e8",
+      "site": "0x2089b38",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "0x210ceb4",
+      "row": "from:0x02089b38 kind:arm_call to:0x0210ceb4 module:main"
+    }
+  ],
+  "unread_other_writer_owners": [
+    "SaveWrite_WriteSlot",
+    "func_020898e8"
+  ],
+  "other_writers_not_needed_for_enum1_decoding": "They remain unexamined; this proposal names only the operation of setting the same opaque control code after the proved blocking message.",
+  "no_value1_dispatch_in_actual_getter_or_record_reference_set": true,
+  "remaining_unknown": "The external meaning of code1 remains unresolved; neutral status naming deliberately does not claim that semantic. No error/success/abort mapping or new enum is proposed.",
+  "why_original_hold_no_longer_blocks_neutral_name": "The old hold required a category for1. The complete record/reference proof now isolates a signed byte explicitly used for SaveMenu cleanup control, so the whole operation can be named message plus status assignment without decoding1. This is a separate acceptance candidate, not a rewrite or claim that the entire enum gap closed.",
+  "scope_boundary": "No additional alias for any getter/setter/shared record or buffer; no implementation/type/prototype repairs.",
+  "compiler_native_Git_cache_production_or_source_variant_actions": 0
+}

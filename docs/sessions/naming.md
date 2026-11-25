@@ -7,8 +7,8 @@ Latest landed checkpoint: main 4a251572. The full original ROM SHA-1 gate
 and a direct byte comparison passed. All 7626 functions and 1508502 code
 bytes remain matched. Gate receipt b8fb9e4b.
 
-Current totals: 3504 named symbols, 3479 registry entries, 3087 canonical
-rows with 2999 accepts and 88 historical drops, and 7910 primary bindings
+With pending Save Menu aliases: 3507 named symbols, 3482 registry entries,
+3090 canonical rows with 3002 accepts and 88 historical drops, and 7910 primary bindings
 across 46 scope maps.
 
 Save Menu's 66 scoped bindings landed with 403 exact identifier changes
@@ -20,9 +20,8 @@ World Map previously landed 153 scoped bindings at 67b05d6a. The
 prior checkpoint also landed 38 symbol names and 68 Clan Pub bindings.
 
 Next global cohort is independently reviewed before apply:
-- Save Menu's final three OV009 functions. Freeze e6d01b48 includes two
-  supported names and the original hold. Closure 04f33d3d supports an
-  operation name for the third without decoding raw status 1.
+- Save Menu's final three OV009 aliases are applied. All ten affected
+  sources match. Reviewed table 1a860b15. Full ROM gate pending.
 - OV012 CharaMake and NameEntry, with 24 exact target briefs at 905ffa3f.
   CharaMake has 13 proposed roles. NameEntry has 11 frozen at 7235d5c1.
 

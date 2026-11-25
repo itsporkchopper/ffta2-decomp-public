@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "decision": "approve",
+  "ordinary_two": {
+    "status": "PASS",
+    "approved": [
+      "func_ov009_02133478",
+      "func_ov009_02133db0"
+    ]
+  },
+  "separate_neutral_hold_closure": {
+    "status": "PASS",
+    "approved": "func_ov009_02134c7c",
+    "original_hold_preserved": true,
+    "enum1_meaning_still_unresolved": true,
+    "canonical_historical_drop_exception": false
+  },
+  "per_row": [
+    {
+      "kind": "func",
+      "old": "func_ov009_02133478",
+      "new": "SaveMenu_SetLeadingImageColorIndices",
+      "verdict": "keep",
+      "decision": "approve",
+      "reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_02133db0",
+      "new": "SaveMenu_ShowMessageAndWait",
+      "verdict": "keep",
+      "decision": "approve",
+      "reason_unchanged": true
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_02134c7c",
+      "new": "SaveMenu_ShowMessageAndSetStatus",
+      "verdict": "keep",
+      "decision": "approve",
+      "reason_unchanged": true
+    }
+  ],
+  "approved": 3,
+  "fix": [],
+  "drop": [],
+  "blockers": [],
+  "exact_reviewed_table": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_independent_sdk_reviewed.tsv",
+    "sha256": "1a860b15ba3f0dd9d4bc4c8d127c6f1eec0e5f941482ca5d545a0e66734d4360",
+    "bytes": 1086
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_independent_sdk_proofs.json",
+    "sha256": "9bd7821590e5ed067fa66bbc2e055b5835760a79f589fa4158413c05c5b8771e",
+    "bytes": 45177
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_independent_sdk_report.md",
+    "sha256": "77cfe7eb6a49c424af51cef60b886f1b833fe1b9f9942d9ff035ddcc260457f1",
+    "bytes": 2842
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_independent_sdk_durable_requirements.json",
+    "sha256": "445acd4642e74fb3ecde94db0fae9d02f2e6430586b352ab2736b75caaff7657",
+    "bytes": 2296
+  }
+}

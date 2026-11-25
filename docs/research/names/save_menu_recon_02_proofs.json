@@ -1,0 +1,811 @@
+{
+  "status": "FROZEN_AUTHOR_PROPOSAL_AWAITING_INDEPENDENT_REVIEW",
+  "target_initial_receipt": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs_receipt.json",
+    "sha256": "ef4c58e955bbb5ba22baddb4c3b7ad859b62745711f6b027a1d8c338c7d23480",
+    "bytes": 5139
+  },
+  "support_receipt": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_last_support/receipt.json",
+    "sha256": "cdafb7c6c4f4002094f0b419f0613ddbc8a4c94aa342fdb1f7288fd445eee401",
+    "bytes": 1273
+  },
+  "getter_receipt": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_last_support/getter_receipt.json",
+    "sha256": "bd1a40e6ae924f1c64838e3a08c00a09ecdd6fe9d1aee167c606c77452480fc8",
+    "bytes": 370
+  },
+  "models": [
+    {
+      "owner": "func_ov009_02133478",
+      "source": {
+        "path": "src/ov009/func_ov009_02133478.c",
+        "sha256": "c496bb0f02dde7f71008e7d72070fba1c2185bb5e5e8c5774f9dbc2008bf4697",
+        "bytes": 776
+      },
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_sources/src/ov009/func_ov009_02133478.c",
+        "sha256": "c496bb0f02dde7f71008e7d72070fba1c2185bb5e5e8c5774f9dbc2008bf4697",
+        "bytes": 776
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_ov009_02133478.txt",
+        "sha256": "8d85d17c9cc4fd9e341250208fe0f80e979efa8e563967bc60546c11df161fd6",
+        "bytes": 479
+      },
+      "registered_envelope": {
+        "address": 34813048,
+        "size": 148,
+        "kind": "function(arm,size=0x94)",
+        "row": "func_ov009_02133478 kind:function(arm,size=0x94) addr:0x02133478"
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_ROM/ov009/func_ov009_02133478.bin",
+        "sha256": "2bb4ba9a19878a43f760572d684b191f429f2c5fb8507153bf760303db30d587",
+        "bytes": 148
+      }
+    },
+    {
+      "owner": "func_ov009_02133db0",
+      "source": {
+        "path": "src/ov009/func_ov009_02133db0.c",
+        "sha256": "a06a876c6f8eae6ca7266b2a4926f768fcf0276d2b915ad884cf48242992d942",
+        "bytes": 183
+      },
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_sources/src/ov009/func_ov009_02133db0.c",
+        "sha256": "a06a876c6f8eae6ca7266b2a4926f768fcf0276d2b915ad884cf48242992d942",
+        "bytes": 183
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_ov009_02133db0.txt",
+        "sha256": "f02ade23e6b2dfa46349dd0ed82042e7268d1b00605e340ad97f9535b7e82ac0",
+        "bytes": 481
+      },
+      "registered_envelope": {
+        "address": 34815408,
+        "size": 44,
+        "kind": "function(arm,size=0x2c)",
+        "row": "func_ov009_02133db0 kind:function(arm,size=0x2c) addr:0x02133db0"
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_ROM/ov009/func_ov009_02133db0.bin",
+        "sha256": "d80695859a1d6683a36c8609b1e5389e199374ade19d998588f4f88b0439188b",
+        "bytes": 44
+      }
+    },
+    {
+      "owner": "func_ov009_02134c7c",
+      "source": {
+        "path": "src/ov009/func_ov009_02134c7c.c",
+        "sha256": "ef53d41140d8b4855a83586f2bc49915ac1c833a6ba21497780dfd1b5227a727",
+        "bytes": 217
+      },
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_sources/src/ov009/func_ov009_02134c7c.c",
+        "sha256": "ef53d41140d8b4855a83586f2bc49915ac1c833a6ba21497780dfd1b5227a727",
+        "bytes": 217
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_ov009_02134c7c.txt",
+        "sha256": "c19888c472ba0c1fa8121de1c30c9222d87a8ad9e47b83ba00ff4d9027311b71",
+        "bytes": 507
+      },
+      "registered_envelope": {
+        "address": 34819196,
+        "size": 20,
+        "kind": "function(arm,size=0x14)",
+        "row": "func_ov009_02134c7c kind:function(arm,size=0x14) addr:0x02134c7c"
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_ROM/ov009/func_ov009_02134c7c.bin",
+        "sha256": "1ab02460236987b1a4b6bdcfbd0097c0954bb02f79583a639836c0076378af87",
+        "bytes": 20
+      }
+    },
+    {
+      "owner": "UiImage_SetColorIndices",
+      "source": {
+        "path": "src/main/UiImage_SetColorIndices.c",
+        "sha256": "dac7abd7b603077231707e335fc0a108f0d5a2b29c9eaa6395f7a04c3961abe5",
+        "bytes": 434
+      },
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_sources/src/main/UiImage_SetColorIndices.c",
+        "sha256": "dac7abd7b603077231707e335fc0a108f0d5a2b29c9eaa6395f7a04c3961abe5",
+        "bytes": 434
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/UiImage_SetColorIndices.txt",
+        "sha256": "04c3b8f6f53b3ae07cd0eb051c2f3602883eff7dd677a779926feab613340a6e",
+        "bytes": 523
+      },
+      "registered_envelope": {
+        "address": 34278308,
+        "size": 20,
+        "kind": "function(arm,size=0x14)",
+        "row": "UiImage_SetColorIndices kind:function(arm,size=0x14) addr:0x020b0ba4"
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_ROM/main/UiImage_SetColorIndices.bin",
+        "sha256": "97d8e2670d99fd91869876e268bffb6c195a29d57b2ca339d78568b24ab6ffa6",
+        "bytes": 20
+      }
+    },
+    {
+      "owner": "func_0201e698",
+      "source": {
+        "path": "src/main/func_0201e698.c",
+        "sha256": "081dc9b60f7625dbb203bfc357b847a1e7dd4758a251614b9e923dd393017bd4",
+        "bytes": 1851
+      },
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_sources/src/main/func_0201e698.c",
+        "sha256": "081dc9b60f7625dbb203bfc357b847a1e7dd4758a251614b9e923dd393017bd4",
+        "bytes": 1851
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/func_0201e698.txt",
+        "sha256": "ffe72d60b13cf38a2273f30a7c20d93d4351eb28af79957405301c56c980b827",
+        "bytes": 640
+      },
+      "registered_envelope": {
+        "address": 33679000,
+        "size": 372,
+        "kind": "function(arm,size=0x174)",
+        "row": "func_0201e698 kind:function(arm,size=0x174) addr:0x0201e698"
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_ROM/main/func_0201e698.bin",
+        "sha256": "73c61129b73a719eb208792857ab8eb6d9ccec1d75e60b9d5b341a5d911a1775",
+        "bytes": 372
+      }
+    },
+    {
+      "owner": "func_0210ceb4",
+      "source": {
+        "path": "src/main/func_0210ceb4.c",
+        "sha256": "b6be92b224ddc80cce1028902082d2a23086fc8ced6789b9fae3e465edb2d814",
+        "bytes": 140
+      },
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_sources/src/main/func_0210ceb4.c",
+        "sha256": "b6be92b224ddc80cce1028902082d2a23086fc8ced6789b9fae3e465edb2d814",
+        "bytes": 140
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/func_0210ceb4.txt",
+        "sha256": "eaf647bfb34d06a274b6d17d8591b85dc2e5f2bdc960fd7878f2b03cb3037006",
+        "bytes": 465
+      },
+      "registered_envelope": {
+        "address": 34655924,
+        "size": 16,
+        "kind": "function(arm,size=0x10)",
+        "row": "func_0210ceb4 kind:function(arm,size=0x10) addr:0x0210ceb4"
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_ROM/main/func_0210ceb4.bin",
+        "sha256": "650a6385005bfaf7e907a4d450d43df256db4d5691d9bc95d308ef2af13d9530",
+        "bytes": 16
+      }
+    },
+    {
+      "owner": "func_0210cea4",
+      "source": {
+        "path": "src/main/func_0210cea4.c",
+        "sha256": "313db0b7f02757ead14e5a07289e21169cfce93ad86b842101cd69ba597d5df4",
+        "bytes": 141
+      },
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_sources/src/main/func_0210cea4.c",
+        "sha256": "313db0b7f02757ead14e5a07289e21169cfce93ad86b842101cd69ba597d5df4",
+        "bytes": 141
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_last_support/func_0210cea4.txt",
+        "sha256": "c23fed07074ba4137c09c6736f5e1ba5568f5343f435d36a60588e5f516fdf2b",
+        "bytes": 465
+      },
+      "registered_envelope": {
+        "address": 34655908,
+        "size": 16,
+        "kind": "function(arm,size=0x10)",
+        "row": "func_0210cea4 kind:function(arm,size=0x10) addr:0x0210cea4"
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_02_ROM/main/func_0210cea4.bin",
+        "sha256": "d4cdca4d3f88e919284006c22dd2023623857d7f230dd0a90afe71a8ab7d70f1",
+        "bytes": 16
+      }
+    }
+  ],
+  "model_count": 7,
+  "all21_original_images": [
+    {
+      "path": "extract/usa/arm9/arm9.bin",
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+      "bytes": 1173728
+    },
+    {
+      "path": "extract/usa/arm9/itcm.bin",
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe",
+      "bytes": 11552
+    },
+    {
+      "path": "extract/usa/arm9/dtcm.bin",
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce",
+      "bytes": 96
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov000.bin",
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a",
+      "bytes": 20608
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov001.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov002.bin",
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c",
+      "bytes": 416
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov003.bin",
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f",
+      "bytes": 49376
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov004.bin",
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8",
+      "bytes": 45312
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov005.bin",
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5",
+      "bytes": 24064
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov006.bin",
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc",
+      "bytes": 12864
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov007.bin",
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94",
+      "bytes": 63904
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov008.bin",
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61",
+      "bytes": 27520
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov009.bin",
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3",
+      "bytes": 7840
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov010.bin",
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0",
+      "bytes": 10208
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov011.bin",
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764",
+      "bytes": 68832
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov012.bin",
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478",
+      "bytes": 17920
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov013.bin",
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9",
+      "bytes": 21024
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov014.bin",
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34",
+      "bytes": 1120
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov015.bin",
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c",
+      "bytes": 1728
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov016.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32
+    },
+    {
+      "path": "extract/usa/arm9_overlays/ov017.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32
+    }
+  ],
+  "all21_symbol_tables": [
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "bytes": 1282
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "bytes": 3768
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "00b92d646cacdb56c72bfaee1208073fdc1f0838ccec72663d922a1d7d1f719d",
+      "bytes": 11397
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+      "bytes": 13890
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "bytes": 5629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "bytes": 3285
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "bytes": 23855
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "bytes": 6220
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "1be14d02942bbe299b2f160747fd33f36c7626f19fdd94f4ceadcb774d825334",
+      "bytes": 1825
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+      "bytes": 1259
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "b8b5915126537a3e697aee37418e8da6c8a6803848d6cbc20eee0b21cc46b716",
+      "bytes": 16502
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+      "bytes": 6226
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "bytes": 11894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "bytes": 629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "c0a19d514cd99e29f6ded8316044988a1cb949af79d64fad2948dba67dc87f0b",
+      "bytes": 479198
+    }
+  ],
+  "qualified_outgoing_words": [
+    {
+      "owner": "func_ov009_02133478",
+      "from_module": "ov009",
+      "site": "0x21334d4",
+      "word": "0xebfdf5b2",
+      "target": "0x20b0ba4",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_ov009_02133478",
+      "from_module": "ov009",
+      "site": "0x21334f0",
+      "word": "0xebfdf5ab",
+      "target": "0x20b0ba4",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_ov009_02133db0",
+      "from_module": "ov009",
+      "site": "0x2133dd0",
+      "word": "0xebfbaa30",
+      "target": "0x201e698",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_ov009_02134c7c",
+      "from_module": "ov009",
+      "site": "0x2134c80",
+      "word": "0xebfffc4a",
+      "target": "0x2133db0",
+      "target_module": "overlay(9)",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_ov009_02134c7c",
+      "from_module": "ov009",
+      "site": "0x2134c88",
+      "word": "0xebff6089",
+      "target": "0x210ceb4",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e6d0",
+      "word": "0xeb0199e7",
+      "target": "0x2084e74",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e6e0",
+      "word": "0xebffabab",
+      "target": "0x2009594",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e758",
+      "word": "0xeb00d992",
+      "target": "0x2054da8",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e760",
+      "word": "0xeb00d3e9",
+      "target": "0x205370c",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e774",
+      "word": "0xeb00d378",
+      "target": "0x205355c",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e7a0",
+      "word": "0xeb0000cc",
+      "target": "0x201ead8",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e7a8",
+      "word": "0xeb02af28",
+      "target": "0x20ca450",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e7b8",
+      "word": "0xeb02af0e",
+      "target": "0x20ca3f8",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e7d0",
+      "word": "0xeb02af35",
+      "target": "0x20ca4ac",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e7f0",
+      "word": "0xeb00d3d1",
+      "target": "0x205373c",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0201e698",
+      "from_module": "main",
+      "site": "0x201e800",
+      "word": "0xeb000001",
+      "target": "0x201e80c",
+      "target_module": "main",
+      "kind": "arm_call"
+    },
+    {
+      "owner": "func_0210ceb4",
+      "from_module": "main",
+      "site": "0x210cec0",
+      "word": "0x21325e4",
+      "target": "0x21325e4",
+      "target_module": "main",
+      "kind": "load"
+    },
+    {
+      "owner": "func_0210cea4",
+      "from_module": "main",
+      "site": "0x210ceb0",
+      "word": "0x21325e4",
+      "target": "0x21325e4",
+      "target_module": "main",
+      "kind": "load"
+    }
+  ],
+  "outgoing_word_count": 18,
+  "relocation_tables": [
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+      "bytes": 1805378
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/relocs.txt",
+      "sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb",
+      "bytes": 20978
+    }
+  ],
+  "table": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_02_out.tsv",
+    "sha256": "e6d01b4884a57b31b0a2ceb56e9b4fde532a930c98262c08c2b8731f4a64411b",
+    "bytes": 1053
+  },
+  "global_proposals": 2,
+  "held": 1,
+  "new_data_names": 0,
+  "namespace_canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "de6255e2291c3b84b403f5911ab1865b762ea375d556e3f3d56ca7cebd37bb47",
+    "bytes": 573553
+  },
+  "namespace_registry": {
+    "path": "tools/renames.txt",
+    "sha256": "1bf049ba95c836b757b039de1e189ca80324bf2afb5d80e9dbea4feb0909d881",
+    "bytes": 134239
+  },
+  "prior_support_deferral_rows": [
+    {
+      "file": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/report.md",
+        "sha256": "817bced1fbe043a9bdbfb0319a54eb49b93d89b631c3410eb70ff0a2d6e42b9e",
+        "bytes": 2222
+      },
+      "line": 3,
+      "exact_text": "All15 anonymous ov009 functions are registered with exact symbol/delinks bounds and source SHA256 pins. The three lighter-context helpers02133478/02133db0/02134c7c are kept as closure support, not dropped or semantically rejected. Source declarations/bodies have not been investigated. Existing three SaveMenu function aliases and gSaveMenu remain excluded from new proposals."
+    },
+    {
+      "file": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/report.md",
+        "sha256": "817bced1fbe043a9bdbfb0319a54eb49b93d89b631c3410eb70ff0a2d6e42b9e",
+        "bytes": 2222
+      },
+      "line": 5,
+      "exact_text": "No target has a canonical decision or existing registry alias. Direct prior target proposal/drop rows are absent across32 distinct historical TSV payloads discovered by the ov009 row screen; all44 durable binding maps have zero target-owner hits. Three ignored game_unresolved01 manifests mention these functions only as whole-discovery/module inventory. These are available metadata, not old held decisions. Exact old SaveMenu accepted rows and prior support mentions remain historical evidence, not proof of a new whole-operation label."
+    },
+    {
+      "file": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/report.md",
+        "sha256": "817bced1fbe043a9bdbfb0319a54eb49b93d89b631c3410eb70ff0a2d6e42b9e",
+        "bytes": 2222
+      },
+      "line": 9,
+      "exact_text": "Root should brief the12 owners before body/ROM/receiver investigation and include the3 support helpers as required. Names.py prefix/readiness scores are approximate. Namegraph edges are qualified configured relocations and miss dynamic/unrelocated references. Complete operation, physical arguments/returns, branch domains, buffer extents and old unknown fields need fresh primary proof after briefs; thin helper names must not be guessed from SaveMenu adjacency."
+    },
+    {
+      "file": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/proposal_report.md",
+        "sha256": "7be5df5a10e6851edad794328bb69334a870fdfad354e28a7eacb5c81c7cd99e",
+        "bytes": 3633
+      },
+      "line": 1,
+      "exact_text": "12 high-confidence proposals,0 new globals,0 held among the chosen12. Three metadata-deferred helpers remain support-only. Exact table and original source/ROM proof hashes are in final_metadata.json; independent semantic verdict and Root operational checks remain pending."
+    },
+    {
+      "file": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/evidence.md",
+        "sha256": "38c9cf695061610d4438edc92712f36a74dace122451b747df3d58dff5dd2b20",
+        "bytes": 7443
+      },
+      "line": 3,
+      "exact_text": "The initial15-owner metadata pack had no source bodies (--lines0). Root then certified all12 selected current briefs,11 requested support briefs and3 backend briefs. Three previously accepted Save Menu anchors are byte-exact to the retained ui_extra02 source copies. Actual complete union29=12selected+3accepted anchors+14support, covering all15 affected C files. No other bodies were read as new targets and no compiler/AST/native cohort was run by this author. The3 thinner ov009 helpers remain support-only, not named/dropped decisions."
+    },
+    {
+      "file": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/evidence.md",
+        "sha256": "38c9cf695061610d4438edc92712f36a74dace122451b747df3d58dff5dd2b20",
+        "bytes": 7443
+      },
+      "line": 13,
+      "exact_text": "34248 operates on two20-byte metadata arrays, replacing values at/above a u16 getter limit with2. The limit's broader domain and byte arrays' gameplay meanings remain opaque.32fc0 separately sanitizes its copied row text and terminates byte19 while preserving raw bit/visibility rules.349a4 requests message opening, waits for raw state2 and returns its handle; no unsupported meaning is given to its signed argument or state numbering."
+    }
+  ],
+  "prior_deferrals_not_canonical_drops": true,
+  "top_level_decision_contents_screened": 129,
+  "direct_old_queue_rows": [],
+  "caller_Save66_stage": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_rebind_check_receipt.json",
+    "sha256": "6420325bc5cd27507914eca368c89f0e2184e430ef73d1059db7c8bae15103a3",
+    "bytes": 2191
+  },
+  "caller_Save66_final_peer": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_final_verdict.json",
+    "sha256": "89d390498a3dd9d95387d4eb37da3879af18b66d7413b5c098ede726e99ee66b",
+    "bytes": 1391
+  },
+  "global_lexical_effects": [
+    {
+      "path": "src/ov009/SaveMenu_CloseAndHandleSlotReadError.c",
+      "base_sha256": "54e32ca03f5edc0d6dddbaa910e2b6650aa9279ae51594d7e3f53828a0c823da",
+      "projected_sha256": "53e71d9e38e0f59367cb520db0e0cded47f3ee8c9bb95faa607e73d278ffb5d0",
+      "identifier_offsets": [
+        343,
+        617
+      ],
+      "edits": 2
+    },
+    {
+      "path": "src/ov009/SaveMenu_HandleSlotReadError.c",
+      "base_sha256": "e0a3a3a5b41c6e40296d0227304afd581d1443dc6a4bb945118202f9b80df659",
+      "projected_sha256": "3b432a8870b632edda6b8e8fa050279e50f83ff4dc1cbfb78910df43b6c303b1",
+      "identifier_offsets": [
+        289,
+        521
+      ],
+      "edits": 2
+    },
+    {
+      "path": "src/ov009/SaveMenu_HandleWindowMessage.c",
+      "base_sha256": "f4ba75195ba21e81a46b1b6e65f712083ff9e6ee0ea218036a6f96385e2f53b7",
+      "projected_sha256": "37cfe8e00fd3a4c36491ccb3ddb098d8b4eb3465d7b933b02ba8d3ea8fcbfbe6",
+      "identifier_offsets": [
+        541,
+        1736
+      ],
+      "edits": 2
+    },
+    {
+      "path": "src/ov009/SaveMenu_LoadSlot.c",
+      "base_sha256": "754803019f629f354ec5c8126178da13b2e0699dede28268c63d0a9454a5fa6b",
+      "projected_sha256": "1e86235bb61b9d895091a26fc63b1b4f9dd21d5c369f6fb55c7f8d17617e000e",
+      "identifier_offsets": [
+        1305,
+        3349
+      ],
+      "edits": 2
+    },
+    {
+      "path": "src/ov009/SaveMenu_RewriteSlotWithFlags.c",
+      "base_sha256": "28d734bcd1a1155378ab52afc0397cd2f15f7f2fa956d6017578fd86ed55033d",
+      "projected_sha256": "c07ce392f78a47b96feae377fe52280b385ee0493e592e3b76aa2dcca4ef9e3b",
+      "identifier_offsets": [
+        1729,
+        4516
+      ],
+      "edits": 2
+    },
+    {
+      "path": "src/ov009/SaveMenu_WriteSlot.c",
+      "base_sha256": "b40866db19295972ca3d14a4fbeeb7c64ebee78e962cb10c4e5a6a7c41278312",
+      "projected_sha256": "39f4588422ac52f404d3f011b4eb2faed8d00fa9cd5d55b1bec520a07f636fff",
+      "identifier_offsets": [
+        1819,
+        4442
+      ],
+      "edits": 2
+    },
+    {
+      "path": "src/ov009/func_ov009_02133478.c",
+      "base_sha256": "c496bb0f02dde7f71008e7d72070fba1c2185bb5e5e8c5774f9dbc2008bf4697",
+      "projected_sha256": "e64c65fa3bd2d65b570c67a5289402ee1f2313b927a1583e9dc65b58be6b98e5",
+      "identifier_offsets": [
+        304
+      ],
+      "edits": 1
+    },
+    {
+      "path": "src/ov009/func_ov009_02133db0.c",
+      "base_sha256": "a06a876c6f8eae6ca7266b2a4926f768fcf0276d2b915ad884cf48242992d942",
+      "projected_sha256": "79832ddeb479014099df4729d3bcfb6c5b41f0502f020fdb49aed3a2755decf7",
+      "identifier_offsets": [
+        102
+      ],
+      "edits": 1
+    },
+    {
+      "path": "src/ov009/func_ov009_02134c7c.c",
+      "base_sha256": "ef53d41140d8b4855a83586f2bc49915ac1c833a6ba21497780dfd1b5227a727",
+      "projected_sha256": "af30d30f04ad137b2103eecf109acac230a1d8ec11b325fc2cf70f7c97d454d7",
+      "identifier_offsets": [
+        53,
+        166
+      ],
+      "edits": 2
+    }
+  ],
+  "source_identifier_edits": 16,
+  "source_moves": [
+    {
+      "old": "src/ov009/func_ov009_02133478.c",
+      "new": "src/ov009/SaveMenu_SetLeadingImageColorIndices.c"
+    },
+    {
+      "old": "src/ov009/func_ov009_02133db0.c",
+      "new": "src/ov009/SaveMenu_ShowMessageAndWait.c"
+    }
+  ],
+  "full_inverse_and_nonidentifier_bytes_exact": true,
+  "critical_ABI": "0201e698 keeps Obj_RequestOpenById(void) with original physical return-r0 forwarding; target33db0 retainsu32 arguments and differing C* caller declarations. Setter0210ceb4 truncatess32 to s8 and getter sign-extends. No prototypes repaired.",
+  "enum_flags_or_unknown_role_expansion": "None: rawkind2,corner mode1,input masks/message states,callback wait units and status byte1 stay bounded; wrapper34c7c held.",
+  "new_compiler_native_cache_DSD_Git_or_production_actions": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

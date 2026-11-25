@@ -108,3 +108,5 @@ output; independent semantic review establishes whether the names are right.
 [UI object message templates](ui_message_templates_01_evidence.md) records seven reviewed initialized-data aliases and six matching consumers.
 
 The [combined Save Menu and UI template ROM gate](save_scope_ui_templates_gate.json) passed at `4a251572`. All fourteen source hashes and all seven linked UI export records match their proofs.
+
+[Remaining Save Menu functions](save_menu_recon_02_accepted_evidence.md) records the three approved aliases, the original hold, the status-byte closure, and [ten native matches](save_menu_recon_02_native_receipt.json).

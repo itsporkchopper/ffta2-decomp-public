@@ -1,0 +1,22 @@
+{
+  "status": "PASS_PHYSICAL_R0_RETENTION",
+  "module": "main",
+  "start": "0x0201e758",
+  "end": "0x0201e764",
+  "bytes": "92d900eb04008de5e9d300eb",
+  "words": [
+    "0xeb00d992",
+    "0xe58d0004",
+    "0xeb00d3e9"
+  ],
+  "meaning": "Create returns handle inr0;STRr0,[sp,#4] saves it without changingr0;following BL opens same handle despite zero-operand C declaration.",
+  "prior_metadata_only_guard": {
+    "actual_exit_code": 1,
+    "expected_middle_instruction": "MOVr4,r0",
+    "actual_middle_word": "0xe58d0004",
+    "actual_stage": "Inline read-only strict word assertion failed before any output file; raw words printed. No compiler/source/proof replay.",
+    "correction": "Decode actualSTRr0,[sp,#4], not an assumedMOV; r0-preservation conclusion is unchanged."
+  },
+  "callee_source_sha256": "081dc9b60f7625dbb203bfc357b847a1e7dd4758a251614b9e923dd393017bd4",
+  "compiler_calls": 0
+}

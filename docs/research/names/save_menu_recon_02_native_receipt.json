@@ -1,0 +1,163 @@
+{
+  "base_head": "4b37568ddec5067be41340216dcb60e554597d19",
+  "input_pins": {
+    "build/research/names/naming-pass1/save_menu_recon_02_independent_sdk_reviewed.tsv": {
+      "table": "1a860b15ba3f0dd9d4bc4c8d127c6f1eec0e5f941482ca5d545a0e66734d4360",
+      "verdict": "097dc93f5d29efe20e76c4ab49e29e0f714d31ac88f0044ba75ddfc8b4ba9084"
+    }
+  },
+  "accepted_sha256": "1a860b15ba3f0dd9d4bc4c8d127c6f1eec0e5f941482ca5d545a0e66734d4360",
+  "aliases": 3,
+  "moved": {
+    "src/ov009/func_ov009_02133478.c": "src/ov009/SaveMenu_SetLeadingImageColorIndices.c",
+    "src/ov009/func_ov009_02133db0.c": "src/ov009/SaveMenu_ShowMessageAndWait.c",
+    "src/ov009/func_ov009_02134c7c.c": "src/ov009/SaveMenu_ShowMessageAndSetStatus.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov009/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov009/delinks.txt",
+      "before": "77ef8cc718140dce31f5e4781156591db55feb405c932dcba8bade1a0735fb31",
+      "after": "4415b7c6fd15b7327ea10267befc57ce47b7803a4093621cccdd75cab8a6ad68",
+      "tokens": 3
+    },
+    "config/usa/arm9/overlays/ov009/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "before": "1be14d02942bbe299b2f160747fd33f36c7626f19fdd94f4ceadcb774d825334",
+      "after": "bf0880ad0ce19d26ba9500e01c3c945cc59df0be481f697f4ddadf0956d8b32d",
+      "tokens": 3
+    },
+    "src/ov009/SaveMenu_CloseAndHandleSlotReadError.c": {
+      "projected_path": "src/ov009/SaveMenu_CloseAndHandleSlotReadError.c",
+      "before": "54e32ca03f5edc0d6dddbaa910e2b6650aa9279ae51594d7e3f53828a0c823da",
+      "after": "53e71d9e38e0f59367cb520db0e0cded47f3ee8c9bb95faa607e73d278ffb5d0",
+      "tokens": 2
+    },
+    "src/ov009/SaveMenu_HandleSlotReadError.c": {
+      "projected_path": "src/ov009/SaveMenu_HandleSlotReadError.c",
+      "before": "e0a3a3a5b41c6e40296d0227304afd581d1443dc6a4bb945118202f9b80df659",
+      "after": "3b432a8870b632edda6b8e8fa050279e50f83ff4dc1cbfb78910df43b6c303b1",
+      "tokens": 2
+    },
+    "src/ov009/SaveMenu_HandleWindowMessage.c": {
+      "projected_path": "src/ov009/SaveMenu_HandleWindowMessage.c",
+      "before": "f4ba75195ba21e81a46b1b6e65f712083ff9e6ee0ea218036a6f96385e2f53b7",
+      "after": "37cfe8e00fd3a4c36491ccb3ddb098d8b4eb3465d7b933b02ba8d3ea8fcbfbe6",
+      "tokens": 2
+    },
+    "src/ov009/SaveMenu_LoadSlot.c": {
+      "projected_path": "src/ov009/SaveMenu_LoadSlot.c",
+      "before": "754803019f629f354ec5c8126178da13b2e0699dede28268c63d0a9454a5fa6b",
+      "after": "1e86235bb61b9d895091a26fc63b1b4f9dd21d5c369f6fb55c7f8d17617e000e",
+      "tokens": 2
+    },
+    "src/ov009/SaveMenu_Main.c": {
+      "projected_path": "src/ov009/SaveMenu_Main.c",
+      "before": "b616ea5a84a1c34d83b32785e2c6be7366ceab5dd229c0b967d835894fc60295",
+      "after": "f277ab07e902f00e9491780b9c30bef8dbb23e18358cbf88f180793a67437b43",
+      "tokens": 2
+    },
+    "src/ov009/SaveMenu_RewriteSlotWithFlags.c": {
+      "projected_path": "src/ov009/SaveMenu_RewriteSlotWithFlags.c",
+      "before": "28d734bcd1a1155378ab52afc0397cd2f15f7f2fa956d6017578fd86ed55033d",
+      "after": "c07ce392f78a47b96feae377fe52280b385ee0493e592e3b76aa2dcca4ef9e3b",
+      "tokens": 2
+    },
+    "src/ov009/SaveMenu_WriteSlot.c": {
+      "projected_path": "src/ov009/SaveMenu_WriteSlot.c",
+      "before": "b40866db19295972ca3d14a4fbeeb7c64ebee78e962cb10c4e5a6a7c41278312",
+      "after": "39f4588422ac52f404d3f011b4eb2faed8d00fa9cd5d55b1bec520a07f636fff",
+      "tokens": 2
+    },
+    "src/ov009/func_ov009_02133478.c": {
+      "projected_path": "src/ov009/SaveMenu_SetLeadingImageColorIndices.c",
+      "before": "c496bb0f02dde7f71008e7d72070fba1c2185bb5e5e8c5774f9dbc2008bf4697",
+      "after": "e64c65fa3bd2d65b570c67a5289402ee1f2313b927a1583e9dc65b58be6b98e5",
+      "tokens": 1
+    },
+    "src/ov009/func_ov009_02133db0.c": {
+      "projected_path": "src/ov009/SaveMenu_ShowMessageAndWait.c",
+      "before": "a06a876c6f8eae6ca7266b2a4926f768fcf0276d2b915ad884cf48242992d942",
+      "after": "79832ddeb479014099df4729d3bcfb6c5b41f0502f020fdb49aed3a2755decf7",
+      "tokens": 1
+    },
+    "src/ov009/func_ov009_02134c7c.c": {
+      "projected_path": "src/ov009/SaveMenu_ShowMessageAndSetStatus.c",
+      "before": "ef53d41140d8b4855a83586f2bc49915ac1c833a6ba21497780dfd1b5227a727",
+      "after": "e2eb8ae462a82a4c22667e68a719f62d5f1bba93a5fde619c80454ddd0b99f8a",
+      "tokens": 3
+    }
+  },
+  "native": [
+    {
+      "owner": "SaveMenu_CloseAndHandleSlotReadError",
+      "path": "src/ov009/SaveMenu_CloseAndHandleSlotReadError.c",
+      "sha256": "53e71d9e38e0f59367cb520db0e0cded47f3ee8c9bb95faa607e73d278ffb5d0",
+      "log_sha256": "57e69f0701d7a352c1cfc3e255a234e321cfe117e3e2b4fc1b07b316339edfed",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_HandleSlotReadError",
+      "path": "src/ov009/SaveMenu_HandleSlotReadError.c",
+      "sha256": "3b432a8870b632edda6b8e8fa050279e50f83ff4dc1cbfb78910df43b6c303b1",
+      "log_sha256": "56b2cdca189e14d000dd40f9c12d28dd60b895314029e4ead9825bb016d05f40",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "path": "src/ov009/SaveMenu_HandleWindowMessage.c",
+      "sha256": "37cfe8e00fd3a4c36491ccb3ddb098d8b4eb3465d7b933b02ba8d3ea8fcbfbe6",
+      "log_sha256": "8cb67f1884735ddbd83ce8be9b1f06478a39858f0555a3bd41de89e558567629",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_LoadSlot",
+      "path": "src/ov009/SaveMenu_LoadSlot.c",
+      "sha256": "1e86235bb61b9d895091a26fc63b1b4f9dd21d5c369f6fb55c7f8d17617e000e",
+      "log_sha256": "9cc26912faa4d0fde854e277b0987252db6906ccd14d8398045bb3d581bcb805",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "path": "src/ov009/SaveMenu_Main.c",
+      "sha256": "f277ab07e902f00e9491780b9c30bef8dbb23e18358cbf88f180793a67437b43",
+      "log_sha256": "c1c318ce88a8e605b5ef5f710dba9e4fe0e8f71f1f3e184a115de1dfb8074f03",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_RewriteSlotWithFlags",
+      "path": "src/ov009/SaveMenu_RewriteSlotWithFlags.c",
+      "sha256": "c07ce392f78a47b96feae377fe52280b385ee0493e592e3b76aa2dcca4ef9e3b",
+      "log_sha256": "95f5dd5f71c8b1e73615e398d70688d2b522eb9f4cbadde3f2acaf5d929aba75",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_WriteSlot",
+      "path": "src/ov009/SaveMenu_WriteSlot.c",
+      "sha256": "39f4588422ac52f404d3f011b4eb2faed8d00fa9cd5d55b1bec520a07f636fff",
+      "log_sha256": "93b37acb2b7d741bc3766bad2cf3b2b0a2c1a936ca912b04c45dfaf76631cdd6",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_SetLeadingImageColorIndices",
+      "path": "src/ov009/SaveMenu_SetLeadingImageColorIndices.c",
+      "sha256": "e64c65fa3bd2d65b570c67a5289402ee1f2313b927a1583e9dc65b58be6b98e5",
+      "log_sha256": "88e0bd01cb34e6fd8344744035f3158de72eade670e191ed66354e8dd4dd56c1",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_ShowMessageAndWait",
+      "path": "src/ov009/SaveMenu_ShowMessageAndWait.c",
+      "sha256": "79832ddeb479014099df4729d3bcfb6c5b41f0502f020fdb49aed3a2755decf7",
+      "log_sha256": "2eb7cbf364955aafa211e48c7b9c6d8a6106526617198ee6eac03066c3a1582f",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_ShowMessageAndSetStatus",
+      "path": "src/ov009/SaveMenu_ShowMessageAndSetStatus.c",
+      "sha256": "e2eb8ae462a82a4c22667e68a719f62d5f1bba93a5fde619c80454ddd0b99f8a",
+      "log_sha256": "9e83084f9b727a97b4c05324a7624c6085e96e4e524322b835142a22eddf29dc",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "456105436d27f4bbdcc90f18d2f8ce72aedc6b50769ad1e670b5d23688f2934b"
+}
