@@ -18,8 +18,8 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 - The assembly routines in `tools/asm_functions.txt`, including all 18
   Thumb BIOS stubs, now have registered `.s` sources. The old
   `agent/asmsrc` branch/worktree was superseded and removed.
-- 3276 symbols now have names without address placeholders (2026-11-25),
-  including 3247 recorded renames through `tools/rename.py` /
+- 3344 symbols now have names without address placeholders (2026-11-25),
+  including 3315 recorded renames through `tools/rename.py` /
   `tools/renames.txt`: NitroSDK/MSL
   names as in the SDK (`MI_CpuFill8`, `OS_DisableInterrupts`), game code
   as `Module_VerbNoun` (`Task_Create`, `Mem_Free`, `Pad_GetPressed`),
@@ -53,10 +53,26 @@ Forty-four groups cover 2969 verified symbol renames plus 7623 primary parameter
 local, field and helper bindings in heap/list, SDK, script, sprite and sound code. Unsupported proposals
 retain concrete investigation leads. Changes are identifier-only; each
 group requires selftests, semantic/mechanical review and the full ROM gate.
+The separate World Map pass records 68 aliases in
+`docs/research/names/ov003_worldmap_2026-11-25.tsv`.
 Landing remains SHA-1 gated, without pushing. Current work and queued
 proposals: `docs/sessions/naming.md`; persistent evidence:
 `docs/research/names/verified-2026-11-23.tsv` and its companion evidence file.
 Assembly coverage remains 100%. Other paused sessions remain paused.
+
+### Naming tools (2026-11-25)
+
+Docstrings say what is exact. `names.py status` (named/anonymous by
+module), `next` (anonymous symbols, best-evidenced first), `brief SYM`
+(source, callers, callees with signatures, tables, same-code twins, ROM
+strings, earlier drops), `pack` (batches of adjacent symbols with briefs
+and the propose/verify prompts under `build/research/names/packs`),
+`lint FILE` (conventions plus `rename.py` rules). `rebind.py check|apply
+MAP` renames parameters, locals, fields and private types from a map and
+proves it: token equality, clang AST equality up to the renames, MATCH.
+It replaces the per-group generate/verify scripts; `rebind.py decls
+FUNC` lists a file's bindings in map spelling. `namegraph.py` is the
+reference graph both use.
 
 ### Assembly source workflow
 

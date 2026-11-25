@@ -47,7 +47,7 @@ extern void Obj_RequestOpenById(void *);
 extern s32 Obj_GetStateById(void *);
 extern s32 SaveData_GetByteVariable(s32);
 extern void WorldMap_ReleaseListedEffects(void);
-extern void func_ov003_021376d8(void);
+extern void WorldMap_CreateEffectList(void);
 extern void func_020cab04(void *, s32);
 extern void Obj_SetCurrentById(void *);
 extern void Obj_ClearCurrentById(void *);
@@ -106,7 +106,7 @@ s32 func_ov003_02132fe8(Self *self)
     if (data_0213143d != 0) {
         if (SaveData_GetByteVariable(0x14) == 0) {
             WorldMap_ReleaseListedEffects();
-            func_ov003_021376d8();
+            WorldMap_CreateEffectList();
         }
         func_020cab04(self, 0);
         data_0213143d = 0;

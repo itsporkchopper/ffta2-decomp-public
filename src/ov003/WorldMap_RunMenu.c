@@ -1,0 +1,66 @@
+#include "types.h"
+extern u8 *gWorldMap;
+extern s8 data_0213143c;
+extern s8 data_0213143d;
+extern s8 data_0213143e;
+extern s8 data_0213143f;
+extern void WorldMap_DestroyNodeLabel(s32 a);
+extern void WorldMap_DestroyAreaLabel(void);
+extern void WorldMap_SetMenuButtonVisible(u32 a);
+extern void WorldMap_SetAreaInfoPanelVisible(u32 a);
+extern void WorldMap_SetNodeInfoPanelVisible(u32 a);
+extern s32 WorldMap_RunMainMenu(u32 a);
+extern s32 func_ov003_02132fe8(u32 a);
+extern void func_02112d28(u32 a);
+extern void Pad_ClearPressed(void);
+
+void WorldMap_RunMenu(u32 a)
+{
+    WorldMap_DestroyNodeLabel(0);
+    WorldMap_DestroyAreaLabel();
+    *(u32 *)(*(u8 **)(gWorldMap + 0x1bc) + 0x50) = 0;
+    WorldMap_SetMenuButtonVisible(0);
+    if (*(s8 *)(gWorldMap + 0x8393) != 0) {
+        WorldMap_SetAreaInfoPanelVisible(0);
+    }
+    if (*(s8 *)(gWorldMap + 0x8390) != 0) {
+        WorldMap_SetNodeInfoPanelVisible(0);
+    }
+    while (1) {
+        s32 r;
+        if (data_0213143d <= 0) {
+            r = WorldMap_RunMainMenu(a);
+            if (r == 0) {
+                break;
+            }
+            if (r != 1) {
+                continue;
+            }
+        }
+        while (1) {
+            r = func_ov003_02132fe8(a);
+            if (r == 0) {
+                break;
+            }
+            if (r != 1) {
+                continue;
+            }
+            func_02112d28(a);
+        }
+    }
+    data_0213143c = 0;
+    data_0213143f = 0;
+    data_0213143e = 0;
+    data_0213143d = 0;
+    *(s16 *)(gWorldMap + 0x104) = -1;
+    *(s16 *)(gWorldMap + 0x10a) = -1;
+    WorldMap_SetMenuButtonVisible(1);
+    *(u32 *)(*(u8 **)(gWorldMap + 0x1bc) + 0x50) = 1;
+    if (*(s8 *)(gWorldMap + 0x8393) != 0) {
+        WorldMap_SetAreaInfoPanelVisible(1);
+    }
+    if (*(s8 *)(gWorldMap + 0x8390) != 0) {
+        WorldMap_SetNodeInfoPanelVisible(1);
+    }
+    Pad_ClearPressed();
+}

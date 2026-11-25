@@ -80,7 +80,7 @@ typedef struct G {
 
 extern G *gWorldMap;
 extern s32 data_0212f280;
-extern s8 data_ov003_0213ee2c[];
+extern s8 gWorldMapAreaPointIndices[];
 extern u8 data_ov003_0213ee6c[], data_ov003_0213ee78[], data_ov003_0213ee84[], data_ov003_0213ee90[];
 extern u8 data_ov003_0213ee9c[], data_ov003_0213eea8[], data_ov003_0213eeb4[], data_ov003_0213eec0[];
 extern u8 data_ov003_0213eecc[], data_ov003_0213eed8[], data_ov003_0213eee4[], gWorldMapWeatherWinTextureName[];
@@ -128,31 +128,31 @@ extern void func_020e0f28(void);
 extern void func_020f535c(void);
 extern s32 func_020cb1d4(s32);
 extern s32 func_020cb20c(s32);
-extern void func_ov003_02133740(s32);
-extern void func_ov003_0213366c(s32);
+extern void WorldMap_SetNodeInfoPanelVisible(s32);
+extern void WorldMap_SetAreaInfoPanelVisible(s32);
 extern Obj *WorldMap_AllocateEffectSlot(void);
 extern s32 func_020d0f00(s32, void *, void *);
 extern void func_020d0f0c(s32, s32);
-extern void func_ov003_02133630(s32);
+extern void WorldMap_SetMenuButtonVisible(s32);
 extern u32 func_02100c70(void);
 extern s32 EventAudio_LoadMidi(s32);
 extern s32 SndPlayer_FinishArchiveLoad(s32);
 extern void func_ov003_02137208(void);
-extern void func_ov003_02134bc0(s32, s32);
+extern void WorldMap_ResetCursorToArea(s32, s32);
 extern void Task_SetPostCallback(void *, void *);
 extern void SndPlayer_Start(s32, s32);
-extern void func_ov003_02136404(void);
-extern void func_ov003_02136850(void);
-extern void func_ov003_02136254(void);
+extern void WorldMap_HandleAirLineMessage(void);
+extern void WorldMap_HandleMapViewMessage(void);
+extern void WorldMap_HandleAreaTextureMessage(void);
 extern void func_ov003_0213673c(void);
 extern void func_ov003_02135b84(void);
 extern void func_ov003_02135c48(void);
 extern void func_ov003_02135d80(void);
 extern void func_ov003_02135eb8(void);
 extern void func_ov003_02135ff0(void);
-extern void func_ov003_0213599c(void);
-extern void func_ov003_02135888(void);
-extern void func_ov003_021365d4(void);
+extern void WorldMap_HandleNodeInfoPanelMessage(void);
+extern void WorldMap_HandleAreaInfoPanelMessage(void);
+extern void WorldMap_HandleMenuButtonMessage(void);
 extern void WorldMap_UpdateEffectTransformsAndTextPosition(void);
 
 #define WAIT(c) for (;;) { if (c) break; self->cb(1); }
@@ -293,7 +293,7 @@ void WorldMap_Init(Self *self)
             Pt *pts;
             s32 x;
             pts = gWorldMap->fd8->pts;
-            i = data_ov003_0213ee2c[9];
+            i = gWorldMapAreaPointIndices[9];
             x = pts[i].x;
             pts = &pts[i];
             gWorldMap->h8880 = x - 4;
@@ -302,7 +302,7 @@ void WorldMap_Init(Self *self)
         gWorldMap->h8884 = 0xc8;
         gWorldMap->h8886 = r->s2;
         Mem_Free(r);
-        gWorldMap->f170 = UiObj_Create(0, 0x7c, func_ov003_02136404, 0);
+        gWorldMap->f170 = UiObj_Create(0, 0x7c, WorldMap_HandleAirLineMessage, 0);
         UiObj_ShowTree(gWorldMap->f170);
     }
     SystemData_LoadTable(8, -1);
@@ -315,17 +315,17 @@ void WorldMap_Init(Self *self)
     func_020f535c();
     gWorldMap->f13c = func_020cb1d4(0);
     gWorldMap->f140 = func_020cb20c(0);
-    gWorldMap->f144 = UiObj_Create(0, 0x7c, func_ov003_02136850, 0);
-    gWorldMap->f148 = UiObj_Create(0, 0x7c, func_ov003_02136254, 0);
+    gWorldMap->f144 = UiObj_Create(0, 0x7c, WorldMap_HandleMapViewMessage, 0);
+    gWorldMap->f148 = UiObj_Create(0, 0x7c, WorldMap_HandleAreaTextureMessage, 0);
     gWorldMap->f16c = UiObj_Create(0, 0x7c, func_ov003_0213673c, 0);
     gWorldMap->f14c = UiObj_Create(0, 0x7c, func_ov003_02135b84, 0);
     gWorldMap->f150 = UiObj_Create(0, 0x7c, func_ov003_02135c48, 0);
     gWorldMap->f154 = UiObj_Create(0, 0x7c, func_ov003_02135d80, 0);
     gWorldMap->f158 = UiObj_Create(0, 0x7c, func_ov003_02135eb8, 0);
     gWorldMap->f15c = UiObj_Create(0, 0x7c, func_ov003_02135ff0, 0);
-    gWorldMap->f164 = UiObj_Create(0, 0x7c, func_ov003_0213599c, 0);
-    gWorldMap->f168 = UiObj_Create(0, 0x7c, func_ov003_02135888, 0);
-    gWorldMap->f174 = UiObj_Create(0, 0x1c0, func_ov003_021365d4, 0);
+    gWorldMap->f164 = UiObj_Create(0, 0x7c, WorldMap_HandleNodeInfoPanelMessage, 0);
+    gWorldMap->f168 = UiObj_Create(0, 0x7c, WorldMap_HandleAreaInfoPanelMessage, 0);
+    gWorldMap->f174 = UiObj_Create(0, 0x1c0, WorldMap_HandleMenuButtonMessage, 0);
     UiObj_ShowTree(gWorldMap->f144);
     UiObj_ShowTree(gWorldMap->f148);
     UiObj_ShowTree(gWorldMap->f14c);
@@ -337,8 +337,8 @@ void WorldMap_Init(Self *self)
     UiObj_ShowTree(gWorldMap->f168);
     UiObj_ShowTree(gWorldMap->f16c);
     UiObj_ShowTree(gWorldMap->f174);
-    func_ov003_02133740(0);
-    func_ov003_0213366c(0);
+    WorldMap_SetNodeInfoPanelVisible(0);
+    WorldMap_SetAreaInfoPanelVisible(0);
     o = WorldMap_AllocateEffectSlot();
     gWorldMap->f1bc = o;
     o->f44 = 0x1000;
@@ -359,7 +359,7 @@ void WorldMap_Init(Self *self)
         o->f10 = func_020d0f00(0x10, o->f14, o->f4c);
         func_020d0f0c(o->f10, 1);
         if (gWorldMap->h100 == 9) o->f54 = -1; else o->f54 = 1;
-        func_ov003_02133630(0);
+        WorldMap_SetMenuButtonVisible(0);
     } else {
         o->f48 = 0x3adf8;
         o->f10 = func_020d0f00(1, o->f14, o->f4c);
@@ -375,7 +375,7 @@ void WorldMap_Init(Self *self)
     func_ov003_02137208();
     {
         s32 a = SaveData_GetByteVariable(0x16);
-        func_ov003_02134bc0(a, SaveData_GetByteVariable(0x16));
+        WorldMap_ResetCursorToArea(a, SaveData_GetByteVariable(0x16));
     }
     Task_SetPostCallback(self, WorldMap_UpdateEffectTransformsAndTextPosition);
     self->cb(2);
