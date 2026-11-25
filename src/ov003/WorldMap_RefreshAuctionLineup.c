@@ -24,7 +24,7 @@ extern s32 func_020e89b4(u32);
 extern E *func_020cb7a8(s32);
 extern s32 func_020cad30(s32);
 
-void func_ov003_021340cc(u32 a0)
+void WorldMap_RefreshAuctionLineup(u32 a0)
 {
     u32 a = a0;
     s32 sel;

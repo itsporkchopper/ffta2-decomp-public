@@ -20,7 +20,7 @@ src/ov003/WorldMap_PlaySound.c:
     complete
     .text       start:0x02132fc0 end:0x02132fe8
 
-src/ov003/func_ov003_0213366c.c:
+src/ov003/WorldMap_SetAreaInfoPanelVisible.c:
     complete
     .text       start:0x0213366c end:0x0213368c
 
@@ -28,11 +28,11 @@ src/ov003/func_ov003_0213380c.c:
     complete
     .text       start:0x0213380c end:0x02133824
 
-src/ov003/func_ov003_02133630.c:
+src/ov003/WorldMap_SetMenuButtonVisible.c:
     complete
     .text       start:0x02133630 end:0x0213366c
 
-src/ov003/func_ov003_02136568.c:
+src/ov003/WorldMap_IsMenuButtonTouched.c:
     complete
     .text       start:0x02136568 end:0x021365d4
 
@@ -52,7 +52,7 @@ src/ov003/func_ov003_02137208.c:
     complete
     .text       start:0x02137208 end:0x02137264
 
-src/ov003/func_ov003_02133824.c:
+src/ov003/WorldMap_RunMenu.c:
     complete
     .text       start:0x02133824 end:0x02133990
 
@@ -60,11 +60,11 @@ src/ov003/WorldMap_LoadAndStartMusic.c:
     complete
     .text       start:0x02136da8 end:0x02136e2c
 
-src/ov003/func_ov003_02133990.c:
+src/ov003/WorldMap_RollAuctionAreaReward.c:
     complete
     .text       start:0x02133990 end:0x02133c04
 
-src/ov003/func_ov003_02136254.c:
+src/ov003/WorldMap_HandleAreaTextureMessage.c:
     complete
     .text       start:0x02136254 end:0x02136404
 
@@ -72,7 +72,7 @@ src/ov003/WorldMap_ClampScrollOffset.c:
     complete
     .text       start:0x02134d80 end:0x02134dfc
 
-src/ov003/func_ov003_021365d4.c:
+src/ov003/WorldMap_HandleMenuButtonMessage.c:
     complete
     .text       start:0x021365d4 end:0x0213673c
 
@@ -80,11 +80,11 @@ src/ov003/WorldMap_StepScrollOffset.c:
     complete
     .text       start:0x02134dfc end:0x02134eb0
 
-src/ov003/func_ov003_02135948.c:
+src/ov003/WorldMap_DrawNodeImage.c:
     complete
     .text       start:0x02135948 end:0x0213599c
 
-src/ov003/func_ov003_02135888.c:
+src/ov003/WorldMap_HandleAreaInfoPanelMessage.c:
     complete
     .text       start:0x02135888 end:0x02135948
 
@@ -112,7 +112,7 @@ src/ov003/func_ov003_02136128.c:
     complete
     .text       start:0x02136128 end:0x02136254
 
-src/ov003/func_ov003_0213599c.c:
+src/ov003/WorldMap_HandleNodeInfoPanelMessage.c:
     complete
     .text       start:0x0213599c end:0x02135b84
 
@@ -124,15 +124,15 @@ src/ov003/func_ov003_0213bdb8.c:
     complete
     .text       start:0x0213bdb8 end:0x0213be28
 
-src/ov003/func_ov003_021343bc.c:
+src/ov003/WorldMap_ShowMessageWaitInput.c:
     complete
     .text       start:0x021343bc end:0x021344f0
 
-src/ov003/func_ov003_0213bd30.c:
+src/ov003/WorldMap_ClampAreaCursor.c:
     complete
     .text       start:0x0213bd30 end:0x0213bdb8
 
-src/ov003/func_ov003_0213ec3c.c:
+src/ov003/WorldMap_SetAreaTextureVisible.c:
     complete
     .text       start:0x0213ec3c end:0x0213ec60
 
@@ -148,11 +148,11 @@ src/ov003/func_ov003_02139d40.c:
     complete
     .text       start:0x02139d40 end:0x02139e78
 
-src/ov003/func_ov003_0213ca2c.c:
+src/ov003/WorldMap_UpdateCursorArea.c:
     complete
     .text       start:0x0213ca2c end:0x0213ca88
 
-src/ov003/func_ov003_02138864.c:
+src/ov003/WorldMap_ReleaseNodeStateEffect.c:
     complete
     .text       start:0x02138864 end:0x021388c0
 
@@ -164,7 +164,7 @@ src/ov003/func_ov003_02138920.c:
     complete
     .text       start:0x02138920 end:0x0213896c
 
-src/ov003/func_ov003_0213dfd0.c:
+src/ov003/WorldMap_IsAreaNotInJumpList.c:
     complete
     .text       start:0x0213dfd0 end:0x0213e018
 
@@ -176,7 +176,7 @@ src/ov003/func_ov003_02139e78.c:
     complete
     .text       start:0x02139e78 end:0x0213a170
 
-src/ov003/func_ov003_02138ea8.c:
+src/ov003/WorldMap_ReleaseNodeStateEffects.c:
     complete
     .text       start:0x02138ea8 end:0x02138ecc
 
@@ -196,23 +196,23 @@ src/ov003/func_ov003_0213d2dc.c:
     complete
     .text       start:0x0213d2dc end:0x0213d348
 
-src/ov003/func_ov003_0213c4f8.c:
+src/ov003/WorldMap_IsRouteEdgePassable.c:
     complete
     .text       start:0x0213c4f8 end:0x0213c5d4
 
-src/ov003/func_ov003_0213d408.c:
+src/ov003/WorldMap_AddAreaMapTouchDirectionKeys.c:
     complete
     .text       start:0x0213d408 end:0x0213d528
 
-src/ov003/func_ov003_0213e764.c:
+src/ov003/WorldMap_AddTouchDirectionKeys.c:
     complete
     .text       start:0x0213e764 end:0x0213e87c
 
-src/ov003/func_ov003_0213368c.c:
+src/ov003/WorldMap_HideAreaInfoPanel.c:
     complete
     .text       start:0x0213368c end:0x02133740
 
-src/ov003/func_ov003_02133740.c:
+src/ov003/WorldMap_SetNodeInfoPanelVisible.c:
     complete
     .text       start:0x02133740 end:0x02133760
 
@@ -220,27 +220,27 @@ src/ov003/func_ov003_0213e6a0.c:
     complete
     .text       start:0x0213e6a0 end:0x0213e764
 
-src/ov003/func_ov003_021337b4.c:
+src/ov003/WorldMap_DestroyAreaLabel.c:
     complete
     .text       start:0x021337b4 end:0x021337f4
 
-src/ov003/func_ov003_02133e80.c:
+src/ov003/WorldMap_RollAuctionRewards.c:
     complete
     .text       start:0x02133e80 end:0x02133ecc
 
-src/ov003/func_ov003_02139cd8.c:
+src/ov003/WorldMap_FaceMarkerTowardCursor.c:
     complete
     .text       start:0x02139cd8 end:0x02139d40
 
-src/ov003/func_ov003_02139c14.c:
+src/ov003/WorldMap_GetDirectionSequence.c:
     complete
     .text       start:0x02139c14 end:0x02139cd8
 
-src/ov003/func_ov003_0213ddf4.c:
+src/ov003/WorldMap_HandleCursorInput.c:
     complete
     .text       start:0x0213ddf4 end:0x0213dfd0
 
-src/ov003/func_ov003_02139b78.c:
+src/ov003/WorldMap_EvalCubicSpline.c:
     complete
     .text       start:0x02139b78 end:0x02139c14
 
@@ -248,7 +248,7 @@ src/ov003/func_ov003_0213b58c.c:
     complete
     .text       start:0x0213b58c end:0x0213b858
 
-src/ov003/func_ov003_0213a858.c:
+src/ov003/WorldMap_TryAddBidder.c:
     complete
     .text       start:0x0213a858 end:0x0213a8f0
 
@@ -272,15 +272,15 @@ src/ov003/func_ov003_02132fe8.c:
     complete
     .text       start:0x02132fe8 end:0x021332ec
 
-src/ov003/func_ov003_021332ec.c:
+src/ov003/WorldMap_RunMainMenu.c:
     complete
     .text       start:0x021332ec end:0x02133630
 
-src/ov003/func_ov003_021340cc.c:
+src/ov003/WorldMap_RefreshAuctionLineup.c:
     complete
     .text       start:0x021340cc end:0x02134248
 
-src/ov003/func_ov003_02134248.c:
+src/ov003/WorldMap_UnloadArea.c:
     complete
     .text       start:0x02134248 end:0x021343bc
 
@@ -296,23 +296,23 @@ src/ov003/WorldMap_AllocateEffectSlot.c:
     complete
     .text       start:0x02137158 end:0x021371ec
 
-src/ov003/func_ov003_021376d8.c:
+src/ov003/WorldMap_CreateEffectList.c:
     complete
     .text       start:0x021376d8 end:0x021377d0
 
-src/ov003/func_ov003_02136850.c:
+src/ov003/WorldMap_HandleMapViewMessage.c:
     complete
     .text       start:0x02136850 end:0x02136d40
 
-src/ov003/func_ov003_02137264.c:
+src/ov003/WorldMap_MoveCursorToArea.c:
     complete
     .text       start:0x02137264 end:0x021372b8
 
-src/ov003/func_ov003_02133760.c:
+src/ov003/WorldMap_DestroyNodeLabel.c:
     complete
     .text       start:0x02133760 end:0x021337b4
 
-src/ov003/func_ov003_02134bc0.c:
+src/ov003/WorldMap_ResetCursorToArea.c:
     complete
     .text       start:0x02134bc0 end:0x02134c18
 
@@ -324,7 +324,7 @@ src/ov003/func_ov003_0213c418.c:
     complete
     .text       start:0x0213c418 end:0x0213c4d0
 
-src/ov003/func_ov003_0213dd74.c:
+src/ov003/WorldMap_ClampScrollOffsetToCursorX.c:
     complete
     .text       start:0x0213dd74 end:0x0213ddb0
 
@@ -332,7 +332,7 @@ src/ov003/func_ov003_0213ae04.c:
     complete
     .text       start:0x0213ae04 end:0x0213b054
 
-src/ov003/func_ov003_0213cd84.c:
+src/ov003/WorldMap_FindRoute.c:
     complete
     .text       start:0x0213cd84 end:0x0213cf94
 
@@ -340,19 +340,19 @@ src/ov003/WorldMap_IsMusicChangeComplete.c:
     complete
     .text       start:0x0213ec1c end:0x0213ec3c
 
-src/ov003/func_ov003_0213861c.c:
+src/ov003/WorldMap_UpdateCursorAreaInfo.c:
     complete
     .text       start:0x0213861c end:0x02138864
 
-src/ov003/func_ov003_0213ddb0.c:
+src/ov003/WorldMap_ClampScrollOffsetToCursor.c:
     complete
     .text       start:0x0213ddb0 end:0x0213ddf4
 
-src/ov003/func_ov003_02138524.c:
+src/ov003/WorldMap_CreateCursorAreaLabel.c:
     complete
     .text       start:0x02138524 end:0x0213861c
 
-src/ov003/func_ov003_02133c04.c:
+src/ov003/WorldMap_RollAuctionReward.c:
     complete
     .text       start:0x02133c04 end:0x02133e80
 
@@ -360,7 +360,7 @@ src/ov003/func_ov003_0213cf94.c:
     complete
     .text       start:0x0213cf94 end:0x0213d2b0
 
-src/ov003/func_ov003_0213c898.c:
+src/ov003/WorldMap_SelectShortestRoute.c:
     complete
     .text       start:0x0213c898 end:0x0213c98c
 
@@ -368,27 +368,27 @@ src/ov003/WorldMap_GetScrollBounds.c:
     complete
     .text       start:0x02134c18 end:0x02134d80
 
-src/ov003/func_ov003_0213c98c.c:
+src/ov003/WorldMap_GetAreaAt.c:
     complete
     .text       start:0x0213c98c end:0x0213ca2c
 
-src/ov003/func_ov003_0213c5d4.c:
+src/ov003/WorldMap_BuildRouteTree.c:
     complete
     .text       start:0x0213c5d4 end:0x0213c898
 
-src/ov003/func_ov003_02137538.c:
+src/ov003/WorldMap_LoadNodeGraTexture.c:
     complete
     .text       start:0x02137538 end:0x021376d8
 
-src/ov003/func_ov003_02136404.c:
+src/ov003/WorldMap_HandleAirLineMessage.c:
     complete
     .text       start:0x02136404 end:0x02136568
 
-src/ov003/func_ov003_02134eb0.c:
+src/ov003/WorldMap_ExitAreaView.c:
     complete
     .text       start:0x02134eb0 end:0x021352f4
 
-src/ov003/func_ov003_02138ecc.c:
+src/ov003/WorldMap_BlitNodeImages.c:
     complete
     .text       start:0x02138ecc end:0x02138fec
 
@@ -400,11 +400,11 @@ src/ov003/func_ov003_0213d348.c:
     complete
     .text       start:0x0213d348 end:0x0213d408
 
-src/ov003/func_ov003_021344f0.c:
+src/ov003/WorldMap_RunNodeMenu.c:
     complete
     .text       start:0x021344f0 end:0x02134a30
 
-src/ov003/func_ov003_02138fec.c:
+src/ov003/WorldMap_LoadAreaMap.c:
     complete
     .text       start:0x02138fec end:0x02139924
 
@@ -412,7 +412,7 @@ src/ov003/func_ov003_0213b054.c:
     complete
     .text       start:0x0213b054 end:0x0213b58c
 
-src/ov003/func_ov003_0213b858.c:
+src/ov003/WorldMap_TravelWorldRoute.c:
     complete
     .text       start:0x0213b858 end:0x0213bd30
 
@@ -420,11 +420,11 @@ src/ov003/func_ov003_0213aa0c.c:
     complete
     .text       start:0x0213aa0c end:0x0213add0
 
-src/ov003/func_ov003_021399a4.c:
+src/ov003/WorldMap_ComputeCubicSpline.c:
     complete
     .text       start:0x021399a4 end:0x02139b78
 
-src/ov003/func_ov003_0213e018.c:
+src/ov003/WorldMap_BuildAreaJumpList.c:
     complete
     .text       start:0x0213e018 end:0x0213e294
 
@@ -432,15 +432,15 @@ src/ov003/WorldMap_Init.c:
     complete
     .text       start:0x02137820 end:0x02138524
 
-src/ov003/func_ov003_02133ecc.c:
+src/ov003/WorldMap_ResetAuctions.c:
     complete
     .text       start:0x02133ecc end:0x021340cc
 
-src/ov003/func_ov003_0213e294.c:
+src/ov003/WorldMap_ShipLineTravelTask.c:
     complete
     .text       start:0x0213e294 end:0x0213e6a0
 
-src/ov003/func_ov003_0213ca88.c:
+src/ov003/WorldMap_SearchShortestRoute.c:
     complete
     .text       start:0x0213ca88 end:0x0213cd84
 
@@ -452,17 +452,17 @@ src/ov003/WorldMap_BlendPalette.c:
     complete
     .text       start:0x02134b0c end:0x02134bc0
 
-src/ov003/func_ov003_0213be28.c:
+src/ov003/WorldMap_UpdateAreaCursor.c:
     complete
     .text       start:0x0213be28 end:0x0213c418
 
-src/ov003/func_ov003_021352f4.c:
+src/ov003/WorldMap_EnterAreaView.c:
     complete
     .text       start:0x021352f4 end:0x02135888
-src/ov003/func_ov003_0213d528.c:
+src/ov003/WorldMap_RunAreaMap.c:
     complete
     .text       start:0x0213d528 end:0x0213dd74
 
-src/ov003/func_ov003_0213a300.c:
+src/ov003/WorldMap_TravelAreaRoute.c:
     complete
     .text       start:0x0213a300 end:0x0213a858

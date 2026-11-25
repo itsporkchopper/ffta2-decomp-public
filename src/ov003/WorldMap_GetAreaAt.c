@@ -2,7 +2,7 @@
 typedef struct { s16 w; s16 h; s16 th; s16 pad; u8 tabA[16]; u8 tabB[16]; u8 map[1]; } M;
 typedef struct { u8 pad[0xd4]; M *m; } St;
 extern St *gWorldMap;
-u32 func_ov003_0213c98c(s32 x, s32 y) {
+u32 WorldMap_GetAreaAt(s32 x, s32 y) {
     M *m = gWorldMap->m;
     u8 *tab;
     s32 v, hx, hy;

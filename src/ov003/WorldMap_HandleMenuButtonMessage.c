@@ -18,7 +18,7 @@ extern void HitRects_Unregister(void *a);
 extern void UiImage_UpdatePolygonId(void);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
-u32 func_ov003_021365d4(u8 *o, u32 *ev)
+u32 WorldMap_HandleMenuButtonMessage(u8 *o, u32 *ev)
 {
     switch (ev[0]) {
     case 1: {

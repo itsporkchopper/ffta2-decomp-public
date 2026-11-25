@@ -21,10 +21,10 @@ extern void UiObj_RequestDestroy(void *);
 extern void Mem_Free(void *);
 extern void UiTexture_Release(void *);
 extern void Efx_RequestHandleRelease(u32);
-extern void func_ov003_02133760(s32);
-extern void func_ov003_02138ea8(void);
+extern void WorldMap_DestroyNodeLabel(s32);
+extern void WorldMap_ReleaseNodeStateEffects(void);
 
-void func_ov003_02134248(void)
+void WorldMap_UnloadArea(void)
 {
     s32 i;
     s32 z;
@@ -41,7 +41,7 @@ void func_ov003_02134248(void)
         Mem_Free(gWorldMap->f8370);
         gWorldMap->f8370 = 0;
     }
-    func_ov003_02133760(0);
+    WorldMap_DestroyNodeLabel(0);
     if (gWorldMap->f8368 != 0) {
         UiTexture_Release(gWorldMap->f8368);
         gWorldMap->f8368 = 0;
@@ -62,7 +62,7 @@ body:
     i++;
 cond:
     if (i < 0x10) goto body;
-    func_ov003_02138ea8();
+    WorldMap_ReleaseNodeStateEffects();
     if (gWorldMap->f8360 != 0) {
         Mem_Free(gWorldMap->f8360);
         gWorldMap->f8360 = 0;

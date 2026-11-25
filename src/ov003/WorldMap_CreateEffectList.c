@@ -18,13 +18,13 @@ typedef struct G {
 typedef struct { s16 x, y; } P;
 
 extern G *gWorldMap;
-extern s8 data_ov003_0213ee2c[];
+extern s8 gWorldMapAreaPointIndices[];
 extern s32 SaveData_GetFlag(u32);
 extern Slot *WorldMap_AllocateEffectSlot(void);
 extern s32 func_020d0f00(s32, void *, void *);
 extern void func_020d0f0c(s32, s32);
 
-void func_ov003_021376d8(void)
+void WorldMap_CreateEffectList(void)
 {
     s32 id;
     s32 i;
@@ -40,7 +40,7 @@ void func_ov003_021376d8(void)
     goto cond;
 body:
     if (SaveData_GetFlag((u16)id) != 0) {
-        v = data_ov003_0213ee2c[i];
+        v = gWorldMapAreaPointIndices[i];
         if (v > -1) {
             off = v << 2;
             q = (P *)((u8 *)tab + off);

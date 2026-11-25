@@ -27,9 +27,9 @@ extern u8 func_020e88e8(s32);
 extern u32 func_020d3a5c(void);
 extern E *func_020cb7a8(s32);
 extern s32 func_020cad30(s32);
-extern void func_ov003_02133e80(E *, s32);
+extern void WorldMap_RollAuctionRewards(E *, s32);
 
-void func_ov003_02133ecc(void)
+void WorldMap_ResetAuctions(void)
 {
     s32 a;
     s32 c;
@@ -82,7 +82,7 @@ b4:
         }
     }
     if (a != 0) {
-        func_ov003_02133e80(e, i);
+        WorldMap_RollAuctionRewards(e, i);
         c = 0;
         if (e->b8 != 0) {
             if (func_020cad30(e->b8) != 0) {

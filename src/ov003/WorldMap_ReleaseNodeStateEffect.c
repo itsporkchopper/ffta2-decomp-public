@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x204]; O *p[16]; u8 st[16]; } G;
 extern G *gWorldMap;
 extern void Efx_RequestHandleRelease(u32 a);
 
-void func_ov003_02138864(u32 i)
+void WorldMap_ReleaseNodeStateEffect(u32 i)
 {
     O *o = gWorldMap->p[i];
     if (o != 0) {

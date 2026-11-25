@@ -6,7 +6,7 @@ extern G *gWorldMap;
 extern int Touch_GetPos(u8 *a, u8 *b);
 extern int HitRects_FindAt(void *p, u32 a, u32 b, u32 c);
 
-BOOL func_ov003_02136568(void)
+BOOL WorldMap_IsMenuButtonTouched(void)
 {
     u8 a, b;
     S174 *p = gWorldMap->p174;

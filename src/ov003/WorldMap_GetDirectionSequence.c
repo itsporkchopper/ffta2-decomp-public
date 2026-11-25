@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern const s32 data_ov003_0213ee0c[];
+extern const s32 gWorldMapDirectionSequences[];
 extern double atan2(double a, double b);
 
-s32 func_ov003_02139c14(float a, float b, float c, float d)
+s32 WorldMap_GetDirectionSequence(float a, float b, float c, float d)
 {
     float step;
     float ang;
@@ -28,5 +28,5 @@ body:
 test:
     if (i < 7) goto body;
 done:
-    return data_ov003_0213ee0c[i];
+    return gWorldMapDirectionSequences[i];
 }

@@ -67,24 +67,24 @@ typedef struct {
 } Self;
 
 extern G *gWorldMap;
-extern const s8 data_ov003_0213ee2c[];
+extern const s8 gWorldMapAreaPointIndices[];
 
 extern s32 SaveData_GetByteVariable(s32);
-extern void func_ov003_02134bc0(s32, s32);
-extern void func_ov003_0213ddb0(void);
+extern void WorldMap_ResetCursorToArea(s32, s32);
+extern void WorldMap_ClampScrollOffsetToCursor(void);
 extern void WorldMap_ClampScrollOffset(void);
 extern void WorldMap_ReleaseListedEffects(void);
-extern void func_ov003_021376d8(void);
+extern void WorldMap_CreateEffectList(void);
 extern void WorldMap_BlendPalette(u16 *, u16 *, u16 *, u32, int);
 extern void func_020a3884(void *, u32, void *, u32);
 extern u32 WorldMap_StepScrollOffset(s32, s32);
 extern void WorldMap_ReleaseEffectSlot(void *);
-extern void func_ov003_02134248(void);
+extern void WorldMap_UnloadArea(void);
 
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-void func_ov003_02134eb0(Self *self, s32 idx)
+void WorldMap_ExitAreaView(Self *self, s32 idx)
 {
     s32 mi = gWorldMap->mi;
     P *tp;
@@ -97,13 +97,13 @@ void func_ov003_02134eb0(Self *self, s32 idx)
 
     sx = (s32)(gWorldMap->d8 + 8);
     ex = gWorldMap->ec;
-    sel = data_ov003_0213ee2c[mi];
+    sel = gWorldMapAreaPointIndices[mi];
     i = gWorldMap->f0;
     tp = &((P *)sx)[sel];
     gWorldMap->f128 = ((P *)sx)[sel].x << 12;
     gWorldMap->f12c = tp->y << 12;
-    func_ov003_02134bc0(SaveData_GetByteVariable(0x16), idx);
-    func_ov003_0213ddb0();
+    WorldMap_ResetCursorToArea(SaveData_GetByteVariable(0x16), idx);
+    WorldMap_ClampScrollOffsetToCursor();
     WorldMap_ClampScrollOffset();
     sx = gWorldMap->ec;
     sy = gWorldMap->f0;
@@ -111,7 +111,7 @@ void func_ov003_02134eb0(Self *self, s32 idx)
     gWorldMap->f0 = i;
     gWorldMap->mi = idx;
     WorldMap_ReleaseListedEffects();
-    func_ov003_021376d8();
+    WorldMap_CreateEffectList();
     i = 0;
     goto cond;
 body:
@@ -184,5 +184,5 @@ wl:
     gWorldMap->mi2 = gWorldMap->mi;
     gWorldMap->f128 = 0;
     gWorldMap->f12c = 0;
-    func_ov003_02134248();
+    WorldMap_UnloadArea();
 }

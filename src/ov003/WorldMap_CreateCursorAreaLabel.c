@@ -1,14 +1,14 @@
 #include "types.h"
 
 extern u8 *gWorldMap;
-extern const s8 data_ov003_0213ee2c[];
+extern const s8 gWorldMapAreaPointIndices[];
 extern s32 func_020918b4(void);
 extern s32 func_020cad30(s32 a);
 extern void func_0204d684(u16 a, void *b);
 extern u16 func_0204c7f0(void *a);
 
 #pragma opt_propagation off
-void func_ov003_02138524(void)
+void WorldMap_CreateCursorAreaLabel(void)
 {
     u8 buf[0x160];
     u8 *g;
@@ -24,7 +24,7 @@ void func_ov003_02138524(void)
     g = gWorldMap;
     d = *(u8 **)(g + 0xd8);
     id = *(s16 *)(g + 0x100);
-    k = data_ov003_0213ee2c[id];
+    k = gWorldMapAreaPointIndices[id];
     a = d + 8;
     k4 = k * 4;
     e = (s16 *)(a + k * 4);

@@ -1,7 +1,7 @@
 #include "types.h"
 extern u8 *gWorldMap;
 #pragma opt_loop_invariants off
-u32 func_ov003_0213dfd0(s32 v)
+u32 WorldMap_IsAreaNotInJumpList(s32 v)
 {
     s32 i = 0;
     u8 *s = gWorldMap;

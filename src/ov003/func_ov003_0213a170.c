@@ -6,7 +6,7 @@ extern G *gWorldMap;
 extern s32 func_02091f4c(u32 a);
 extern void WorldMap_PlaySound(u32 a);
 extern u32 func_ov003_02139e78(u32 *a, u32 b, s32 c);
-extern void func_ov003_02133630(u32 a);
+extern void WorldMap_SetMenuButtonVisible(u32 a);
 extern void func_ov003_02138e10(u32 a);
 extern s32 func_ov003_02138920(void);
 
@@ -20,19 +20,19 @@ u32 func_ov003_0213a170(u32 *a, s32 b, s32 c)
     if ((r & 1) != 0) {
         switch (gWorldMap->p8360[b].kind) {
         case 5: case 6: case 8: case 0x11: case 0x12: case 0x13: case 0x14:
-            func_ov003_02133630(0);
+            WorldMap_SetMenuButtonVisible(0);
             break;
         }
         func_ov003_02138e10(0);
         if (func_ov003_02138920() == 0) {
-            func_ov003_02133630(0);
+            WorldMap_SetMenuButtonVisible(0);
             for (;;) {
                 if (func_ov003_02138920() != 0) {
                     switch (gWorldMap->p8360[b].kind) {
                     case 5: case 6: case 8: case 0x11: case 0x12: case 0x13: case 0x14:
                         break;
                     default:
-                        func_ov003_02133630(1);
+                        WorldMap_SetMenuButtonVisible(1);
                         break;
                     }
                     break;

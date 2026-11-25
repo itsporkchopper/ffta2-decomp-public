@@ -10,7 +10,7 @@ extern s32 SaveData_GetFlag(u32 a);
 extern s32 func_020e8b6c(void);
 
 #pragma opt_strength_reduction off
-void func_ov003_0213a858(u32 a)
+void WorldMap_TryAddBidder(u32 a)
 {
     s32 i;
     u32 h = func_020cb6c4()->h2a;

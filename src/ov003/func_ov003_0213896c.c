@@ -49,7 +49,7 @@ extern s32 func_020d0f00(u8 a, void *b, void *c);
 extern void func_020d0f0c(s32 a, s32 b);
 extern void Efx_RequestHandleRelease(s32 a);
 extern void WorldMap_PlaySound(s32 a);
-extern void func_ov003_02138864(s32 i);
+extern void WorldMap_ReleaseNodeStateEffect(s32 i);
 extern Obj *WorldMap_AllocateEffectSlot(void);
 
 #define EN(i) (gWorldMap->e + (i))
@@ -140,12 +140,12 @@ void func_ov003_0213896c(s32 a, s32 i, s32 c, s32 *f1, s32 *f2)
             }
             e->f1e = 0;
             e->s2 = 0;
-            func_ov003_02138864(i);
+            WorldMap_ReleaseNodeStateEffect(i);
             return;
         }
 
         if (c == 0) return;
-        func_ov003_02138864(i);
+        WorldMap_ReleaseNodeStateEffect(i);
         {
             Obj *o = WorldMap_AllocateEffectSlot();
             gWorldMap->p[i] = o;

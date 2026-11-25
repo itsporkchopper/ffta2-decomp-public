@@ -17,7 +17,7 @@ extern void UiObj_SetXYScaleF32(Obj *o, u32 a);
 extern u32 Stub_ReturnZero(Obj *o, u32 a);
 extern void func_020a4600(void *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, void *h);
 
-u32 func_ov003_02136254(Obj *o, u32 *ev)
+u32 WorldMap_HandleAreaTextureMessage(Obj *o, u32 *ev)
 {
     u32 code = ev[0];
     switch (code) {

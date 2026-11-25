@@ -9,7 +9,7 @@ extern u32 UiElement_FindById(void *a, u32 b);
 extern void func_020b0458(u32 a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
-u32 func_ov003_02135888(u8 *a, u32 *b)
+u32 WorldMap_HandleAreaInfoPanelMessage(u8 *a, u32 *b)
 {
     u32 f;
     T *t;

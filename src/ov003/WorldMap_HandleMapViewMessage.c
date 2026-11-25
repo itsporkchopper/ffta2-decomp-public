@@ -70,8 +70,8 @@ typedef struct {
 } G;
 
 extern G *gWorldMap;
-extern const s8 data_ov003_0213ee2c[];
-extern const s8 data_ov003_0213ee44[];
+extern const s8 gWorldMapAreaPointIndices[];
+extern const s8 gWorldMapAreaElementIds[];
 
 extern Cfg *UiElements_BuildFromLayout(void *, s32, s32, void *);
 extern void UiObj_SetRect(S *, s32, s32, u32, u32);
@@ -87,7 +87,7 @@ extern s32 func_020cad30(s32);
 extern void UiObj_SetXYScaleF32(S *, float);
 extern s32 Stub_ReturnZero(S *, s32);
 
-s32 func_ov003_02136850(S *self, s32 *msg)
+s32 WorldMap_HandleMapViewMessage(S *self, s32 *msg)
 {
     s32 i;
     s32 j;
@@ -122,7 +122,7 @@ case1:
         i = 1;
         goto c1;
     b1:
-        o = UiElement_FindById(&self->sub, data_ov003_0213ee44[i]);
+        o = UiElement_FindById(&self->sub, gWorldMapAreaElementIds[i]);
         gWorldMap->t83a0[i].x = o->h0c;
         gWorldMap->t83a0[i].y = o->h0e;
         gWorldMap->t83a0[i].z = o->h10;
@@ -150,7 +150,7 @@ case8:
     gWorldMap->f460 += 1;
     gWorldMap->f460 = gWorldMap->f460 % 2;
     {
-        s32 sel = data_ov003_0213ee2c[gWorldMap->mi2];
+        s32 sel = gWorldMapAreaPointIndices[gWorldMap->mi2];
         P *t = (P *)(gWorldMap->d8 + 8);
         s32 ty = t[sel].y;
         s32 tx = t[sel].x;
@@ -209,7 +209,7 @@ c4:
     i = 1;
     goto c7;
 b7:
-    o = UiElement_FindById(&self->sub, data_ov003_0213ee44[i]);
+    o = UiElement_FindById(&self->sub, gWorldMapAreaElementIds[i]);
     func_020b0b68(o, (i == r8) ? gWorldMap->bfc : gWorldMap->bfd);
     j = func_020cad30(i);
     o->fl = j;

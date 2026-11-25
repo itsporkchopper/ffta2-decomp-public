@@ -4,7 +4,7 @@ typedef struct { float f0, f4, f8, fc; } T;
 extern double floor(double a);
 extern s32 _dfix(double a);
 
-float func_ov003_02139b78(float a, s32 n, T *tbl)
+float WorldMap_EvalCubicSpline(float a, s32 n, T *tbl)
 {
     s32 m = n - 1;
     s32 idx = _dfix(floor(a));

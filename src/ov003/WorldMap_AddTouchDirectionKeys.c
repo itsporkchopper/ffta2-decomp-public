@@ -7,7 +7,7 @@ typedef struct {
 extern S *gWorldMap;
 extern s32 Touch_GetPos(u8 *x, u8 *y);
 extern s32 HitRects_HasOtherHitAt(u32 a, u32 x, u32 y);
-u16 func_ov003_0213e764(u16 flags)
+u16 WorldMap_AddTouchDirectionKeys(u16 flags)
 {
     u8 x;
     u8 y;

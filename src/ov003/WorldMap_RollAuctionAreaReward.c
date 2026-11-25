@@ -12,7 +12,7 @@ extern u64 _u32_div_f(u32 a, u32 b);
         buf[n++] = p[o];                         \
     }
 
-void func_ov003_02133990(u32 idx)
+void WorldMap_RollAuctionAreaReward(u32 idx)
 {
     u16 *base = (u16 *)(func_020e89a0() + 0x2c);
     u16 *p;

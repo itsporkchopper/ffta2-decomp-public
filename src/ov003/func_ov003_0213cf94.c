@@ -8,9 +8,9 @@ typedef struct {
     u8 pad4[0x846c - 0x8393]; s32 n;
 } S;
 extern S *gWorldMap;
-extern void func_ov003_02133760(u32 a);
-extern void func_ov003_02133740(s32 v);
-extern void func_ov003_02137538(s32 a, u32 b);
+extern void WorldMap_DestroyNodeLabel(u32 a);
+extern void WorldMap_SetNodeInfoPanelVisible(s32 v);
+extern void WorldMap_LoadNodeGraTexture(s32 a, u32 b);
 extern u32 func_020d3a5c(void);
 extern void func_0204d684(u32 a, Buf *b);
 extern s16 func_0204c7f0(Buf *b);
@@ -35,7 +35,7 @@ void func_ov003_0213cf94(u8 *p, u32 x)
         u32 r;
         Buf buf;
         q = cur + p[1];
-        func_ov003_02133760(0);
+        WorldMap_DestroyNodeLabel(0);
         gWorldMap->prev = gWorldMap->cur;
         id = q + 0x1388;
         if (q == 0x29) {
@@ -78,15 +78,15 @@ void func_ov003_0213cf94(u8 *p, u32 x)
         UiText_SetString(o4, t, 0);
         gWorldMap->f390 = 1;
         gWorldMap->f392 = 1;
-        func_ov003_02133740(1);
-        func_ov003_02137538(gWorldMap->cur, x);
+        WorldMap_SetNodeInfoPanelVisible(1);
+        WorldMap_LoadNodeGraTexture(gWorldMap->cur, x);
     }
     if (gWorldMap->cur < 0) {
-        func_ov003_02133760(0);
+        WorldMap_DestroyNodeLabel(0);
         if (gWorldMap->f390 != 0) {
             gWorldMap->f390 = 0;
             gWorldMap->f392 = 0;
-            func_ov003_02133740(0);
+            WorldMap_SetNodeInfoPanelVisible(0);
         }
         gWorldMap->prev = -1;
     }

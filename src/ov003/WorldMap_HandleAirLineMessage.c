@@ -22,7 +22,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020a42d0(void *, void *, void *, s32);
 
 #pragma opt_propagation off
-u32 func_ov003_02136404(Obj *o, u32 *ev)
+u32 WorldMap_HandleAirLineMessage(Obj *o, u32 *ev)
 {
     S s;
     s32 r4;

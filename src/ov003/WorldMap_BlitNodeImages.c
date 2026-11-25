@@ -18,7 +18,7 @@ extern void Mem_Free(void *p);
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
-void func_ov003_02138ecc(Obj *obj, s8 *dst, s32 w, s32 start, s32 end, void *buf)
+void WorldMap_BlitNodeImages(Obj *obj, s8 *dst, s32 w, s32 start, s32 end, void *buf)
 {
     goto test;
 body:

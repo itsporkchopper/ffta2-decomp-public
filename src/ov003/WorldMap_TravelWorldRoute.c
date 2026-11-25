@@ -9,26 +9,26 @@ typedef struct { u8 pad0; u8 first; u8 last; u8 pad3[5]; } A8;
 typedef struct { u8 pad[3]; u8 link; u8 pad2[20]; } B18;
 typedef struct { void *p0; void *p1; void *p2; void (*fn)(s32); } Ctx;
 extern u8 *gWorldMap;
-extern s8 data_ov003_0213ee2c[];
+extern s8 gWorldMapAreaPointIndices[];
 extern s32 SaveData_GetByteVariable(s32 x);
 extern void SaveData_SetByteVariable(s32 a, s32 b);
 extern void func_ov003_02139e78(Ctx *c, s32 a, s32 b);
-extern void func_ov003_021399a4(s16 *a, s32 n, void *scratch, void *table);
-extern float func_ov003_02139b78(float u, s32 n, s16 *arr);
-extern s32 func_ov003_02139c14(float x, float y, float px, float py);
+extern void WorldMap_ComputeCubicSpline(s16 *a, s32 n, void *scratch, void *table);
+extern float WorldMap_EvalCubicSpline(float u, s32 n, s16 *arr);
+extern s32 WorldMap_GetDirectionSequence(float x, float y, float px, float py);
 extern float _fsqrt(float x);
 extern s32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern void WorldMap_PlaySound(s32 x);
 extern void func_020ef480(void);
-extern void func_ov003_0213e018(void);
+extern void WorldMap_BuildAreaJumpList(void);
 extern void func_ov003_0213b58c(Ctx *c);
 extern void func_ov003_02137208(void);
 
 #define G gWorldMap
 #define W(o) (*(s32 *)(G + (o)))
 
-BOOL func_ov003_0213b858(Ctx *ctx) {
+BOOL WorldMap_TravelWorldRoute(Ctx *ctx) {
     s32 n;
     float y;
     float x;
@@ -54,7 +54,7 @@ BOOL func_ov003_0213b858(Ctx *ctx) {
     t = 0;
     base1 = (u8 *)(tbl + 2) + tbl[0] * 4;
     pts = (Pt *)(base1 + tbl[1] * 8);
-    cur = data_ov003_0213ee2c[cur];
+    cur = gWorldMapAreaPointIndices[cur];
     goto oc;
 ob:
     {
@@ -87,8 +87,8 @@ ob:
             cur = e->a;
             curOther = e->b;
         }
-        func_ov003_021399a4((s16 *)(G + 0x7e38), W(0x835c), G + 0x7eb8, G + 0x7f3c);
-        func_ov003_021399a4((s16 *)(G + 0x7e78), W(0x835c), G + 0x7eb8, G + 0x814c);
+        WorldMap_ComputeCubicSpline((s16 *)(G + 0x7e38), W(0x835c), G + 0x7eb8, G + 0x7f3c);
+        WorldMap_ComputeCubicSpline((s16 *)(G + 0x7e78), W(0x835c), G + 0x7eb8, G + 0x814c);
         acc = 0;
         last = acc;
         n = W(0x835c) - 1;
@@ -103,8 +103,8 @@ mb:
             float u;
             float dist;
             u = (float)k / 240.0f;
-            x = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x7f3c));
-            y = 4096.0f * func_ov003_02139b78(u, W(0x835c), (s16 *)(G + 0x814c));
+            x = 4096.0f * WorldMap_EvalCubicSpline(u, W(0x835c), (s16 *)(G + 0x7f3c));
+            y = 4096.0f * WorldMap_EvalCubicSpline(u, W(0x835c), (s16 *)(G + 0x814c));
             dist = _fsqrt((x - px) * (x - px) + (y - py) * (y - py));
             acc = acc + dist;
             px = x;
@@ -112,7 +112,7 @@ mb:
             if (!(acc - last < 4096.0f)) {
                 s32 r;
                 last = acc;
-                W(0x2d8) = func_ov003_02139c14(x, y, pcx, pcy);
+                W(0x2d8) = WorldMap_GetDirectionSequence(x, y, pcx, pcy);
                 pcx = x;
                 pcy = y;
                 *(s32 *)(*(u8 **)(G + 0x1c0) + 4) = (s32)x;
@@ -148,7 +148,7 @@ mc:
         }
         func_020ef480();
         func_ov003_02139e78(ctx, 0xb, 0);
-        func_ov003_0213e018();
+        WorldMap_BuildAreaJumpList();
         if (done != 0) goto end;
         func_ov003_0213b58c(ctx);
         t++;

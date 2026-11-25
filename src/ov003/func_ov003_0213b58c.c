@@ -16,15 +16,15 @@ extern void SaveData_SetByteVariable(s32 a, s32 b);
 extern s32 func_020918b4(void);
 extern void func_020f535c(void);
 extern void WorldMap_PlaySound(s32 x);
-extern void func_ov003_02133630(s32 x);
-extern void func_ov003_02133760(s32 x);
-extern void func_ov003_0213366c(s32 x);
-extern void func_ov003_02133740(s32 x);
-extern void func_ov003_021337b4(void);
+extern void WorldMap_SetMenuButtonVisible(s32 x);
+extern void WorldMap_DestroyNodeLabel(s32 x);
+extern void WorldMap_SetAreaInfoPanelVisible(s32 x);
+extern void WorldMap_SetNodeInfoPanelVisible(s32 x);
+extern void WorldMap_DestroyAreaLabel(void);
 extern void func_ov003_0213ae04(void);
-extern void func_ov003_02133ecc(void);
-extern void func_ov003_021343bc(s32 a, s32 b, s32 c);
-extern void func_ov003_02138524(void);
+extern void WorldMap_ResetAuctions(void);
+extern void WorldMap_ShowMessageWaitInput(s32 a, s32 b, s32 c);
+extern void WorldMap_CreateCursorAreaLabel(void);
 extern void func_ov003_0213b054(void);
 
 #define S gWorldMap
@@ -39,56 +39,56 @@ void func_ov003_0213b58c(s32 a) {
         if (r != func_020ef450()) return;
         WorldMap_PlaySound(0x8006);
         OBJ50 = 0;
-        func_ov003_02133630(0);
-        func_ov003_02133760(0);
-        if (*(s8 *)(S + 0x8393) != 0) func_ov003_0213366c(0);
+        WorldMap_SetMenuButtonVisible(0);
+        WorldMap_DestroyNodeLabel(0);
+        if (*(s8 *)(S + 0x8393) != 0) WorldMap_SetAreaInfoPanelVisible(0);
         if (*(s8 *)(S + 0x8390) != 0) {
             *(u8 *)(S + 0x8392) = 0;
-            func_ov003_02133740(0);
+            WorldMap_SetNodeInfoPanelVisible(0);
         }
-        func_ov003_021337b4();
+        WorldMap_DestroyAreaLabel();
         func_ov003_0213ae04();
-        func_ov003_02133ecc();
+        WorldMap_ResetAuctions();
         o->f0 = 1;
         o->g3 = 1;
-        func_ov003_021343bc(a, 0xabe1, 0x4a);
+        WorldMap_ShowMessageWaitInput(a, 0xabe1, 0x4a);
         if (func_020918b4() == 0) {
-            func_ov003_02133630(1);
+            WorldMap_SetMenuButtonVisible(1);
             OBJ50 = 1;
         }
         if (*(s8 *)(S + 0x8393) != 0) {
-            func_ov003_02138524();
-            func_ov003_0213366c(1);
+            WorldMap_CreateCursorAreaLabel();
+            WorldMap_SetAreaInfoPanelVisible(1);
         }
-        if (*(s8 *)(S + 0x8390) != 0) func_ov003_02133740(1);
+        if (*(s8 *)(S + 0x8390) != 0) WorldMap_SetNodeInfoPanelVisible(1);
         *(s16 *)(S + 0x10a) = -1;
     } else {
         r = SaveData_GetByteVariable(0xc3);
         if (r == func_020ef450()) return;
         WorldMap_PlaySound(0x8006);
         OBJ50 = 0;
-        func_ov003_02133630(0);
-        func_ov003_02133760(0);
-        if (*(s8 *)(S + 0x8393) != 0) func_ov003_0213366c(0);
+        WorldMap_SetMenuButtonVisible(0);
+        WorldMap_DestroyNodeLabel(0);
+        if (*(s8 *)(S + 0x8393) != 0) WorldMap_SetAreaInfoPanelVisible(0);
         if (*(s8 *)(S + 0x8390) != 0) {
             *(u8 *)(S + 0x8392) = 0;
-            func_ov003_02133740(0);
+            WorldMap_SetNodeInfoPanelVisible(0);
         }
-        func_ov003_021337b4();
+        WorldMap_DestroyAreaLabel();
         o->f0 = 0;
         o->g3 = 0;
         SaveData_SetByteVariable(0x1b3, 1);
         func_ov003_0213b054();
-        func_ov003_021343bc(a, 0xabe2, 0x4a);
+        WorldMap_ShowMessageWaitInput(a, 0xabe2, 0x4a);
         if (func_020918b4() == 0) {
             OBJ50 = 1;
-            func_ov003_02133630(1);
+            WorldMap_SetMenuButtonVisible(1);
         }
         if (*(s8 *)(S + 0x8393) != 0) {
-            func_ov003_02138524();
-            func_ov003_0213366c(1);
+            WorldMap_CreateCursorAreaLabel();
+            WorldMap_SetAreaInfoPanelVisible(1);
         }
-        if (*(s8 *)(S + 0x8390) != 0) func_ov003_02133740(1);
+        if (*(s8 *)(S + 0x8390) != 0) WorldMap_SetNodeInfoPanelVisible(1);
         *(s16 *)(S + 0x10a) = -1;
         func_020f535c();
     }

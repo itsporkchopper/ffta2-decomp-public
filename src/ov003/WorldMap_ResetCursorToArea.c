@@ -6,9 +6,9 @@ typedef struct { s16 x, y; } P;
 typedef struct { u16 a; s16 b; s32 x; s32 y; s32 z; } Q;
 typedef struct { u8 pad[0xd8]; u8 *p; u8 pad2[0x1bc - 0xdc]; Q *q; } G;
 extern G *gWorldMap;
-extern const s8 data_ov003_0213ee2c[];
+extern const s8 gWorldMapAreaPointIndices[];
 
-void func_ov003_02134bc0(u32 a, u32 idx)
+void WorldMap_ResetCursorToArea(u32 a, u32 idx)
 {
     P *t;
     G *g;
@@ -18,7 +18,7 @@ void func_ov003_02134bc0(u32 a, u32 idx)
     g = gWorldMap;
     zero = 0;
     t = (P *)(g->p + 8);
-    k = data_ov003_0213ee2c[idx];
+    k = gWorldMapAreaPointIndices[idx];
     q = g->q;
     q->b = zero;
     q->x = t[k].x << 12;

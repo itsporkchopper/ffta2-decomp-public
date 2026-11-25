@@ -91,7 +91,7 @@ typedef struct { u8 pad[0xc]; void (*cb)(s32); } CB;
 extern u8 *gWorldMap;
 extern const char gWorldMapTexturePathFmt[];
 extern const char gWorldMapAreaPathFmt[];
-extern const s32 data_ov003_0213edb8[];
+extern const s32 gWorldMapAreaFileNames[];
 extern const char gWorldMapNodeGraPath[];
 extern const char data_ov003_0213f07c[];
 extern const s32 data_ov003_0213ec60[];
@@ -113,7 +113,7 @@ extern void SaveData_SetByteVariable(u16 a, s32 b);
 extern s32 func_020d0f00(u8 a, void *b, void *c);
 extern void func_020d0f0c(s32 a, s32 b);
 extern Obj *WorldMap_AllocateEffectSlot(void);
-extern void func_ov003_02138ecc(void *obj, void *dst, u32 w, s32 start, s32 end, void *buf);
+extern void WorldMap_BlitNodeImages(void *obj, void *dst, u32 w, s32 start, s32 end, void *buf);
 extern void *func_020a4120(void *a, void *b, const char *c, s32 d);
 extern void func_020a3828(void *a, void *b, s32 c);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -141,7 +141,7 @@ static inline void *alloc2(s32 sz)
     return Mem_AllocFromHeap(6, a >= 0 ? a : -a, 3, ge);
 }
 
-void func_ov003_02138fec(CB *cb)
+void WorldMap_LoadAreaMap(CB *cb)
 {
     u8 buf[0x30];
     Loc loc;
@@ -170,7 +170,7 @@ void func_ov003_02138fec(CB *cb)
     img = alloc(v);
     FileEntry_StartRead(h1, img, v);
 
-    sprintf(buf, gWorldMapAreaPathFmt, GP(s16, 0x100), data_ov003_0213edb8[GP(s16, 0x100)]);
+    sprintf(buf, gWorldMapAreaPathFmt, GP(s16, 0x100), gWorldMapAreaFileNames[GP(s16, 0x100)]);
     h2 = FileEntry_Open((char *)buf);
     v = FileEntry_GetSize(h2);
     GP(void *, 0xdc) = alloc(v);
@@ -199,7 +199,7 @@ void func_ov003_02138fec(CB *cb)
     pixels = img->d;
     loc.d = img->b4;
     loc.e = 1;
-    func_ov003_02138ecc(cb, pixels, loc.b, start, end, buf);
+    WorldMap_BlitNodeImages(cb, pixels, loc.b, start, end, buf);
     h2 = img->sz8;
     res = func_020a4120(&loc, pixels, data_ov003_0213f07c, 1);
     func_020a3828(res, pixels + h2, img->w6);

@@ -7,11 +7,11 @@ typedef struct G {
     u8 pad1[0x1bc - 0xdc]; D *f1bc;
 } G;
 extern G *gWorldMap;
-extern s8 data_ov003_0213ee2c[];
+extern s8 gWorldMapAreaPointIndices[];
 
-void func_ov003_02137264(s32 a)
+void WorldMap_MoveCursorToArea(s32 a)
 {
-    s32 i = data_ov003_0213ee2c[a];
+    s32 i = gWorldMapAreaPointIndices[a];
     u8 *b = gWorldMap->fd8 + 8;
     D *d = gWorldMap->f1bc;
     P *p = (P *)b + i;

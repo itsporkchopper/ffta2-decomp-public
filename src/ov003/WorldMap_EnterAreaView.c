@@ -76,7 +76,7 @@ typedef struct {
 } Self;
 
 extern G *(gWorldMap);
-extern const s8 (data_ov003_0213ee2c[]);
+extern const s8 (gWorldMapAreaPointIndices[]);
 
 extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_ShowTree(s32);
@@ -85,7 +85,7 @@ extern void WorldMap_BlendPalette(u16 *, u16 *, u16 *, u32, int);
 extern void func_020a3884(void *, u32, void *, u32);
 extern void WorldMap_ReleaseListedEffects(void);
 
-void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
+void WorldMap_EnterAreaView(Self *self, s32 flag, P *tbl, s32 idx)
 {
     s32 mi;
     s32 sel;
@@ -112,7 +112,7 @@ void func_ov003_021352f4(Self *self, s32 flag, P *tbl, s32 idx)
     b = (T8 *)((u8 *)gWorldMap + 0x3a0);
     e = (T8 *)((u8 *)b + 0x8000) + mi;
     t = (P *)(gWorldMap->d8 + 8);
-    sel = data_ov003_0213ee2c[mi];
+    sel = gWorldMapAreaPointIndices[mi];
     tp = &t[sel];
     gWorldMap->f128 = (s32)((u32)t[sel].x << 12);
     gWorldMap->f12c = (s32)((u32)tp->y << 12);

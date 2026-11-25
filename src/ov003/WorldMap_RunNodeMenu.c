@@ -51,7 +51,7 @@ typedef struct {
 extern u8 *gWorldMap;
 
 extern u32 func_020e89a0(void);
-extern void func_ov003_02133630(u32);
+extern void WorldMap_SetMenuButtonVisible(u32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Msg_GetString(s32, void *, void *);
 extern u16 func_020d3a5c(void);
@@ -73,15 +73,15 @@ extern void func_020cab04(Self *, u32);
 extern void func_0201f578(u32, u32);
 extern s32 func_02093c6c(s32);
 extern void func_020caa84(Self *, s32);
-extern void func_ov003_02133ecc(void);
-extern void func_ov003_021340cc(u32);
+extern void WorldMap_ResetAuctions(void);
+extern void WorldMap_RefreshAuctionLineup(u32);
 extern void EventScript_PopQueuedScript(void);
 extern void EventScript_Enqueue(s16);
 extern s32 func_02093acc(s32);
 extern u32 func_ov003_02139e78(Self *, s32, s32);
 extern void func_ov003_0213b58c(Self *);
 
-void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
+void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
 {
     W w;
     s32 h;
@@ -108,7 +108,7 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
     c = a;
     d = a;
     e = a;
-    func_ov003_02133630(0);
+    WorldMap_SetMenuButtonVisible(0);
     MI_CpuFill8(&w, 0, 0x4c);
     w.f4 = 1;
     w.f10 = 1;
@@ -219,11 +219,11 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
         if (e == i) {
             func_020cab04(self, 1);
             if (z->b0 == 0 && func_020d3a5c() == 0x172) {
-                func_ov003_02133ecc();
+                WorldMap_ResetAuctions();
                 z->b0 = 1;
                 z->ba1 |= 8;
             }
-            func_ov003_021340cc(SaveData_GetByteVariable(0x16));
+            WorldMap_RefreshAuctionLineup(SaveData_GetByteVariable(0x16));
             func_0201f578(4, 3);
             func_020caa84(self, func_02093c6c(2));
         }
@@ -236,5 +236,5 @@ void func_ov003_021344f0(Self *self, u32 unused, Fl *p)
             func_ov003_0213b58c(self);
         }
     }
-    func_ov003_02133630(1);
+    WorldMap_SetMenuButtonVisible(1);
 }

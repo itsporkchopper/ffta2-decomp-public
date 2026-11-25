@@ -7,10 +7,10 @@ extern u32 func_ov003_0213c4d0(s32 x);
 extern u32 func_ov003_0213c4e0(s32 x);
 extern BOOL func_ov003_0213c418(s32 a, s32 b);
 extern void WorldMap_PlaySound(s32 x);
-extern void func_ov003_0213ca88(void);
+extern void WorldMap_SearchShortestRoute(void);
 extern void func_0201de00(void *fn, void *p, s32 sz, s32 a, s32 b, s32 m, s32 off);
 
-s32 func_ov003_0213cd84(H *h, s32 a, s32 b, s32 mode, s32 off) {
+s32 WorldMap_FindRoute(H *h, s32 a, s32 b, s32 mode, s32 off) {
     s32 o;
     E *e = (E *)((u8 *)h + 8 + h->off * 4);
     s32 i = 0;
@@ -47,7 +47,7 @@ done:
         gWorldMap->res = 0xffff;
         gWorldMap->edges = e;
         gWorldMap->n = h->n;
-        func_0201de00(func_ov003_0213ca88, (u8 *)gWorldMap + 0xde0, 0x2000, a, b, mode, *(volatile s32 *)&off);
+        func_0201de00(WorldMap_SearchShortestRoute, (u8 *)gWorldMap + 0xde0, 0x2000, a, b, mode, *(volatile s32 *)&off);
     } else {
         gWorldMap->res = 1;
         gWorldMap->idx = i;

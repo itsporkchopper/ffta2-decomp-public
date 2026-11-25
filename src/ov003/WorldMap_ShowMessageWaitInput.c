@@ -32,7 +32,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void Obj_CloseAndDestroy(Obj *a, u32 *b, u32 c);
 
-void func_ov003_021343bc(Obj *obj, u32 a, s16 b)
+void WorldMap_ShowMessageWaitInput(Obj *obj, u32 a, s16 b)
 {
     u8 x;
     u8 y;

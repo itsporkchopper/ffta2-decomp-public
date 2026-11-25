@@ -3,7 +3,7 @@
 extern u8 *gWorldMap;
 extern void TextObject_DestroyById(s32);
 
-void func_ov003_02133760(s32 a)
+void WorldMap_DestroyNodeLabel(s32 a)
 {
     if (*(s16 *)(gWorldMap + 0x8388) == -1) return;
     TextObject_DestroyById(*(s16 *)(gWorldMap + 0x8388));

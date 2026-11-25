@@ -34,7 +34,7 @@ extern void func_020a362c(void *, void *);
 extern void func_020a36ac(void *, void *, s32, u32);
 extern s32 UiTexture_PollTransfers(void *, s32);
 
-void func_ov003_02137538(s32 idx, Self *self)
+void WorldMap_LoadNodeGraTexture(s32 idx, Self *self)
 {
     Hd s;
     G *g;

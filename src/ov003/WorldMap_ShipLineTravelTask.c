@@ -16,10 +16,10 @@ typedef struct G {
 typedef struct { u8 pad[0xc]; void (*fn)(s32); } Self;
 
 extern G *gWorldMap;
-extern void func_ov003_021399a4(s16 *a, s32 n, void *c, void *d);
-extern float func_ov003_02139b78(float a, s32 n, void *c);
+extern void WorldMap_ComputeCubicSpline(s16 *a, s32 n, void *c, void *d);
+extern float WorldMap_EvalCubicSpline(float a, s32 n, void *c);
 extern float _fsqrt(float a);
-extern void func_ov003_0213dd74(void);
+extern void WorldMap_ClampScrollOffsetToCursorX(void);
 extern void WorldMap_ClampScrollOffset(void);
 extern void func_020cab04(Self *, s32);
 extern void WorldMap_PlaySound(s32 x);
@@ -29,7 +29,7 @@ extern void func_0201f578(s32, s32);
 extern s32 func_02093c6c(s32);
 extern void func_020caa84(Self *, s32);
 
-void func_ov003_0213e294(Self *self)
+void WorldMap_ShipLineTravelTask(Self *self)
 {
     s32 *t;
     Ed *e;
@@ -57,8 +57,8 @@ void func_ov003_0213e294(Self *self)
         k++;
         n++;
     }
-    func_ov003_021399a4(gWorldMap->sx, n + 1, gWorldMap->tmp, gWorldMap->tabA);
-    func_ov003_021399a4(gWorldMap->sy, n + 1, gWorldMap->tmp, gWorldMap->tabB);
+    WorldMap_ComputeCubicSpline(gWorldMap->sx, n + 1, gWorldMap->tmp, gWorldMap->tabA);
+    WorldMap_ComputeCubicSpline(gWorldMap->sy, n + 1, gWorldMap->tmp, gWorldMap->tabB);
     g = gWorldMap;
     acc = 0;
     last = 0;
@@ -83,8 +83,8 @@ body:
         } else {
             u = (float)k / 480.0f;
         }
-        x = 4096.0f * func_ov003_02139b78(u, n + 1, g->tabA);
-        y = 4096.0f * func_ov003_02139b78(u, n + 1, gWorldMap->tabB);
+        x = 4096.0f * WorldMap_EvalCubicSpline(u, n + 1, g->tabA);
+        y = 4096.0f * WorldMap_EvalCubicSpline(u, n + 1, gWorldMap->tabB);
         d = _fsqrt((x - px) * (x - px) + (y - py) * (y - py));
         acc = acc + d;
         px = x;
@@ -97,7 +97,7 @@ body:
             gWorldMap->p->y = gWorldMap->q->y;
             g = gWorldMap;
             g->s8888 = (g->s8884 * k) / (n * 0x1e0);
-            func_ov003_0213dd74();
+            WorldMap_ClampScrollOffsetToCursorX();
             WorldMap_ClampScrollOffset();
             self->fn(1);
             if (flag == 0) {

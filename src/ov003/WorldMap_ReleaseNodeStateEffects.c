@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern void func_ov003_02138864(u32 i);
+extern void WorldMap_ReleaseNodeStateEffect(u32 i);
 
-void func_ov003_02138ea8(void)
+void WorldMap_ReleaseNodeStateEffects(void)
 {
     s32 i = 0;
     goto test;
 body:
-    func_ov003_02138864(i);
+    WorldMap_ReleaseNodeStateEffect(i);
     i++;
 test:
     if (i < 16) goto body;

@@ -15,7 +15,7 @@ extern s32 func_020cad30(u32 a);
 extern s32 SaveData_GetByteVariable(u16 a);
 extern u8 *func_020cb738(u32 a);
 extern u32 Rand_NextU32(u32 a);
-extern void func_ov003_0213a858(u32 a);
+extern void WorldMap_TryAddBidder(u32 a);
 
 void func_ov003_0213aa0c(u32 a)
 {
@@ -91,7 +91,7 @@ rel2cond:
             if (pass == 5 && sc > 0) sc = 100;
             if (sc == 0) goto inext;
             if (Rand_NextU32(0) % 100 > (u32)sc) goto inext;
-            func_ov003_0213a858(idx);
+            WorldMap_TryAddBidder(idx);
             if (func_020e8b6c() == 6) return;
             if (((G *)gWorldMap)->w88b0 == func_020e8b6c()) return;
             if (func_020e8b6c() >= ((G *)gWorldMap)->w88ac) return;

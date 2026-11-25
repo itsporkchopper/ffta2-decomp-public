@@ -18,7 +18,7 @@ extern u32 _u32_div_f(u32, u32);
         n++; \
     }
 
-void func_ov003_02133c04(s32 idx)
+void WorldMap_RollAuctionReward(s32 idx)
 {
     u16 buf[8];
     u8 *g;

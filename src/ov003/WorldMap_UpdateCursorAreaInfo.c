@@ -15,16 +15,16 @@ typedef struct G {
 } G;
 
 extern G *gWorldMap;
-extern void func_ov003_021337b4(void);
-extern void func_ov003_02138524(void);
-extern void func_ov003_0213366c(s32);
+extern void WorldMap_DestroyAreaLabel(void);
+extern void WorldMap_CreateCursorAreaLabel(void);
+extern void WorldMap_SetAreaInfoPanelVisible(s32);
 extern s32 func_020cad30(s32);
 extern O *UiElement_FindById(void *, s32);
 extern void *Msg_GetString(u32, s32, void *);
 extern void UiText_SetString(O *, void *, s32);
 extern O *Text_GetNextSegment(void *);
 
-void func_ov003_0213861c(void)
+void WorldMap_UpdateCursorAreaInfo(void)
 {
     O *a;
     G *g;
@@ -42,9 +42,9 @@ void func_ov003_0213861c(void)
     }
     if (gWorldMap->h104 == gWorldMap->h100) return;
     gWorldMap->h104 = gWorldMap->h100;
-    func_ov003_021337b4();
+    WorldMap_DestroyAreaLabel();
     if (gWorldMap->h100 != 0) {
-        func_ov003_02138524();
+        WorldMap_CreateCursorAreaLabel();
     }
     g = gWorldMap;
     if (g->h100 != 0) {
@@ -79,10 +79,10 @@ void func_ov003_0213861c(void)
             c->b22 = 0;
         }
         gWorldMap->b8393 = 1;
-        func_ov003_0213366c(1);
+        WorldMap_SetAreaInfoPanelVisible(1);
         return;
     }
     if (g->b8393 == 0) return;
     gWorldMap->b8393 = 0;
-    func_ov003_0213366c(0);
+    WorldMap_SetAreaInfoPanelVisible(0);
 }

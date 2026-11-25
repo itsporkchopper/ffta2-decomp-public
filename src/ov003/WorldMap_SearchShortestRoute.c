@@ -8,11 +8,11 @@ typedef struct { N nodes[0x200]; N *root; s32 cnt; E *edges; s32 ecount; } Pl;
 extern u8 *gWorldMap;
 extern u32 func_ov003_0213c4d0(s32 x);
 extern u32 func_ov003_0213c4e0(s32 x);
-extern u32 func_ov003_0213c4f8(s32 a, s32 b, s32 c, s32 d);
-extern s32 func_ov003_0213c5d4(s32 t, s32 end, N *par, s32 mode, s32 off, s32 extra);
-extern void func_ov003_0213c898(N *n, s32 arg);
+extern u32 WorldMap_IsRouteEdgePassable(s32 a, s32 b, s32 c, s32 d);
+extern s32 WorldMap_BuildRouteTree(s32 t, s32 end, N *par, s32 mode, s32 off, s32 extra);
+extern void WorldMap_SelectShortestRoute(N *n, s32 arg);
 
-void func_ov003_0213ca88(s32 a0, s32 a1, s32 mode, s32 off) {
+void WorldMap_SearchShortestRoute(s32 a0, s32 a1, s32 mode, s32 off) {
     Pl *pool;
     E *e;
     K k;
@@ -50,7 +50,7 @@ mb:
         }
     }
     if (ok == 0) goto next;
-    if (func_ov003_0213c4f8(e[i].a, e[i].b, mode, -1) == 0) goto next;
+    if (WorldMap_IsRouteEdgePassable(e[i].a, e[i].b, mode, -1) == 0) goto next;
     if (a0 == e[i].a) {
         {
             p = &pool->nodes[pool->cnt];
@@ -112,7 +112,7 @@ empty_cond:
     goto f1;
 f0:
     if (pool->nodes[0].kid[k] != 0) {
-        func_ov003_0213c5d4(pool->nodes[0].kid[k]->b2, a1, pool->nodes[0].kid[k], mode, off, a1);
+        WorldMap_BuildRouteTree(pool->nodes[0].kid[k]->b2, a1, pool->nodes[0].kid[k], mode, off, a1);
     }
     k++;
 f1:
@@ -123,7 +123,7 @@ g0:
     if (pool->nodes[0].kid[k] != 0) {
         *(volatile s32 *)(gWorldMap + 0x7df4) = 1;
         gWorldMap[0x7e18] = pool->nodes[0].kid[k]->id;
-        func_ov003_0213c898(pool->nodes[0].kid[k], a1);
+        WorldMap_SelectShortestRoute(pool->nodes[0].kid[k], a1);
     }
     k++;
 g1:

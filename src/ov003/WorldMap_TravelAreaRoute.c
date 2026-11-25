@@ -18,9 +18,9 @@ typedef struct G {
 } G;
 extern G *gWorldMap;
 extern void func_ov003_02139e78(u32 *a, u32 b, u32 c);
-extern void func_ov003_021399a4(void *a, s32 b, void *c, void *d);
-extern float func_ov003_02139b78(float a, s32 b, void *c);
-extern s32 func_ov003_02139c14(float a, float b, float c, float d);
+extern void WorldMap_ComputeCubicSpline(void *a, s32 b, void *c, void *d);
+extern float WorldMap_EvalCubicSpline(float a, s32 b, void *c);
+extern s32 WorldMap_GetDirectionSequence(float a, float b, float c, float d);
 extern void func_ov003_02139924(s32 a);
 extern void WorldMap_PlaySound(u32 a);
 extern void func_ov003_021337f4(u32 a, u32 b);
@@ -32,7 +32,7 @@ extern s32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
 
-u32 func_ov003_0213a300(u32 *a, s32 *hdr, s32 *base, s32 cur, s32 unused, u32 add)
+u32 WorldMap_TravelAreaRoute(u32 *a, s32 *hdr, s32 *base, s32 cur, s32 unused, u32 add)
 {
     s32 i;
     Seg *segs;
@@ -80,8 +80,8 @@ ibody:
             gWorldMap->n = j + 1;
             cur = sg->h0;
         }
-        func_ov003_021399a4(gWorldMap->sx, gWorldMap->n, gWorldMap->tmp, gWorldMap->tabA);
-        func_ov003_021399a4(gWorldMap->sy, gWorldMap->n, gWorldMap->tmp, gWorldMap->tabB);
+        WorldMap_ComputeCubicSpline(gWorldMap->sx, gWorldMap->n, gWorldMap->tmp, gWorldMap->tabA);
+        WorldMap_ComputeCubicSpline(gWorldMap->sy, gWorldMap->n, gWorldMap->tmp, gWorldMap->tabB);
         g = gWorldMap;
         acc = 0;
         last = 0;
@@ -97,8 +97,8 @@ jbody:
         {
             float t, fx, fy, d;
             t = _fdiv((float)j, 240.0f);
-            fx = 4096.0f * func_ov003_02139b78(t, gWorldMap->n, gWorldMap->tabA);
-            fy = 4096.0f * func_ov003_02139b78(t, gWorldMap->n, gWorldMap->tabB);
+            fx = 4096.0f * WorldMap_EvalCubicSpline(t, gWorldMap->n, gWorldMap->tabA);
+            fy = 4096.0f * WorldMap_EvalCubicSpline(t, gWorldMap->n, gWorldMap->tabB);
             d = _fsqrt((fx - px) * (fx - px) + (fy - py) * (fy - py));
             acc = acc + d;
             px = fx;
@@ -107,7 +107,7 @@ jbody:
                 Q *q;
                 s32 r4;
                 last = acc;
-                gWorldMap->w2d8 = func_ov003_02139c14(fx, fy, lx, ly);
+                gWorldMap->w2d8 = WorldMap_GetDirectionSequence(fx, fy, lx, ly);
                 lx = fx;
                 ly = fy;
                 q = gWorldMap->p1c4;

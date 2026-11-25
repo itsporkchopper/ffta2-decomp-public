@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *gWorldMap;
-void func_ov003_0213bd30(s32 *p) {
+void WorldMap_ClampAreaCursor(s32 *p) {
     s32 a = *(s32 *)(gWorldMap + 0x118);
     s32 b = *(s32 *)(gWorldMap + 0x11c);
     s32 x = p[1] + a;

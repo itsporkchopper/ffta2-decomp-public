@@ -7,9 +7,9 @@ typedef struct {
     u8 pad3[0x8874 - 0x8874]; s32 cnt; s32 cur;
 } S;
 extern S *gWorldMap;
-extern void func_ov003_02137264(s32 a);
+extern void WorldMap_MoveCursorToArea(s32 a);
 extern void WorldMap_PlaySound(u32 a);
-void func_ov003_0213ddf4(u32 a, u32 b, u32 c)
+void WorldMap_HandleCursorInput(u32 a, u32 b, u32 c)
 {
     if (b & 0x300) {
         if (gWorldMap->cnt == 0) {
@@ -20,20 +20,20 @@ void func_ov003_0213ddf4(u32 a, u32 b, u32 c)
             if (gWorldMap->cur > gWorldMap->cnt - 1) {
                 gWorldMap->cur = 0;
             }
-            func_ov003_02137264(gWorldMap->sel[gWorldMap->cur]);
+            WorldMap_MoveCursorToArea(gWorldMap->sel[gWorldMap->cur]);
             WorldMap_PlaySound(6);
         } else if (b & 0x200) {
             gWorldMap->cur--;
             if (gWorldMap->cur < 0) {
                 gWorldMap->cur = gWorldMap->cnt - 1;
             }
-            func_ov003_02137264(gWorldMap->sel[gWorldMap->cur]);
+            WorldMap_MoveCursorToArea(gWorldMap->sel[gWorldMap->cur]);
             WorldMap_PlaySound(6);
         }
         return;
     }
     if (c & 2) {
-        func_ov003_02137264(gWorldMap->sel[0]);
+        WorldMap_MoveCursorToArea(gWorldMap->sel[0]);
         WorldMap_PlaySound(6);
         gWorldMap->cur = 0;
         return;

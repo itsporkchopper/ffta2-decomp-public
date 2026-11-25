@@ -6,7 +6,7 @@ typedef struct { float f0, f4, f8, fc; } T;
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-void func_ov003_021399a4(s16 *in, s32 n, float *z, T *a)
+void WorldMap_ComputeCubicSpline(s16 *in, s32 n, float *z, T *a)
 {
     s32 i;
     s32 m = n - 1;

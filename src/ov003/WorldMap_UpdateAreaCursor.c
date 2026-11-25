@@ -15,14 +15,14 @@ typedef struct {
 extern St *gWorldMap;
 extern u32 func_ov003_0213c4e0(s32 x);
 extern BOOL func_ov003_0213bdb8(s32 x);
-extern void func_ov003_0213bd30(s32 *o);
+extern void WorldMap_ClampAreaCursor(s32 *o);
 
 #define G gWorldMap
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_dead_assignments off
-s32 func_ov003_0213be28(u16 keys, u16 keys2, u16 *flag, s32 off, s32 *out, s32 val) {
+s32 WorldMap_UpdateAreaCursor(u16 keys, u16 keys2, u16 *flag, s32 off, s32 *out, s32 val) {
     s32 fl;
     s32 i;
     s32 idx;
@@ -174,7 +174,7 @@ lc:
                 if (bestDist < 400 && (keys & 0xf0) == 0) G->hov = -1;
             }
         }
-        func_ov003_0213bd30(o);
+        WorldMap_ClampAreaCursor(o);
         reached = 0;
         if (best != -1) {
             if (G->items[best].x == o[1] / 4096 && G->items[best].y == o[2] / 4096) reached = 1;

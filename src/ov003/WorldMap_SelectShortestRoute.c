@@ -5,7 +5,7 @@ extern u8 *gWorldMap;
 extern void *memcpy(void *a, void *b, u32 n);
 #define D (*(s32 *)(gWorldMap + 0x7df4))
 #define MX (*(s32 *)(gWorldMap + 0x7df0))
-void func_ov003_0213c898(Node *n, s32 arg) {
+void WorldMap_SelectShortestRoute(Node *n, s32 arg) {
     s32 i;
     s32 saved;
     s32 found;
@@ -18,7 +18,7 @@ body:
         if (n->kid[i] != 0) {
             gWorldMap[D + 0x7e18] = n->kid[i]->v;
             D++;
-            func_ov003_0213c898(n->kid[i], arg);
+            WorldMap_SelectShortestRoute(n->kid[i], arg);
             found = 1;
             D = saved;
         }
