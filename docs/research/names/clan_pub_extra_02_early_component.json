@@ -1,0 +1,20 @@
+{
+  "status": "EARLY_SUPPORTED10_HELD4_PENDING_INDEPENDENT_SEMANTIC_REVIEW_NO_COMPILER",
+  "boundary": 14,
+  "new_globals": 0,
+  "components": {
+    "clan_pub_extra_02_early_supported.tsv": "b27c91e027bc31788f53610a965fa28881f72afd2c0306c8e0cebf720d74517b",
+    "clan_pub_extra_02_early_held.tsv": "a5087663c17860088bdf9e656ac95571b61f8cd569cb1723a4ea390c436bd622"
+  },
+  "exact_current_complete_sources": 40,
+  "source_set": "clan_pub_extra_02_sources",
+  "metadata_only_earlier_partition": "Provisional10 likely/3held/1pending now10supported4held;3921c remainsheld. No candidate expansion.",
+  "initial_capture": "clan_pub_extra_02_initial_capture.json",
+  "original_refs": "clan_pub_extra_02_original_refs_initial.json",
+  "root_receipts": [
+    "clan_pub_extra_02_briefs.json",
+    "clan_pub_extra_02_support_briefs.json",
+    "clan_pub_extra_02_receiver_briefs.json"
+  ],
+  "compile_AST_native_commands": 0
+}

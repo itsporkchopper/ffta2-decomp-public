@@ -86,3 +86,5 @@ output; independent semantic review establishes whether the names are right.
 [Clan Pub window and entry operations](evidence-2026-11-25-clan-pub.md) records 12 accepted names, six open functions and the [evaluation count correction](clan_pub_extra_01_independent_erratum.json).
 
 [EFX sequence, command and resource pointers](evidence-2026-11-25-efx-current-pointers.md) records six four-byte globals and the six anonymous BSS boundaries that keep their tails outside the names.
+
+[Clan Pub state and shared menu widget operations](evidence-2026-11-25-clan-pub-menu-widgets.md) records ten accepted aliases and four open functions. [Review chronology](clan_pub_extra_02_reason_chronology.json) preserves the two reason corrections.

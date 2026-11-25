@@ -1,0 +1,33 @@
+{
+  "status": "PRE_FREEZE_REASON_ONLY_PRECISION_AFTER_INDEPENDENT_EARLY_SCREEN",
+  "initial_table": {
+    "path": "clan_pub_extra_02_early_supported.tsv",
+    "sha256": "b27c91e027bc31788f53610a965fa28881f72afd2c0306c8e0cebf720d74517b"
+  },
+  "revised_table": {
+    "path": "clan_pub_extra_02_out.tsv",
+    "sha256": "490c68d723ba1bf9616cb610361eec534476523dbd005b4d83a49592d3111f43"
+  },
+  "changed_rows": [
+    {
+      "row_1based": 2,
+      "symbol": "func_ov007_02134a24",
+      "old_exact_row": "func\tfunc_ov007_02134a24\tClanPub_UpdateEntries\tfix\tCopies the existing entry count byte,then either refreshes each0x7c-byte entry's derived records or initializes its32-byte prefix from the corresponding stored ID,according to the original signed bit4 test. Existing counts,bounds and stale-tail behavior are preserved.\n",
+      "new_exact_row": "func\tfunc_ov007_02134a24\tClanPub_UpdateEntries\tfix\tCopies the existing entry count byte,then dispatches each0x7c-byte entry to derived-record refresh or32-byte prefix initialization,according to the original signed bit4 test. Both branches skip zero entry IDs,leaving existing prefix/derived/tail bytes untouched as originally;counts and bounds are unchanged.\n",
+      "old_row_sha256": "3874e681b963645709763e8799e23890ff8606ef4cc3b2730ce095a8784165c6",
+      "new_row_sha256": "b14bf785ded193b17b5bcce9b1362fa8795997e3e342fced07f10220009c38b1"
+    },
+    {
+      "row_1based": 3,
+      "symbol": "func_ov007_02136af8",
+      "old_exact_row": "func\tfunc_ov007_02136af8\tMenuWidget_HandleTextChoiceMessage\tfix\tUiObj callback builds the shared resource's text-choice layout,sets its two-or-three text elements and hit rectangles,applies the selected index and transitions,and handles registration/hide/close messages. Resource source,choice policies and raw message/flag values remain unchanged.\n",
+      "new_exact_row": "func\tfunc_ov007_02136af8\tMenuWidget_HandleTextChoiceMessage\tfix\tUiObj callback builds the shared text-choice layout;only when the helper returns a supported count2 or3 does it set text elements and hit rectangles. Other counts yield0 and skip that block. It preserves selected-index checks,transitions,registration/hide/close behavior and unknown choice/flag policy.\n",
+      "old_row_sha256": "957ed3a3bcfa42b000a08f278d55350e733579c30243cc78e2d54f1adf0cb3ba",
+      "new_row_sha256": "8ece14962f48007fc1a6aab7bcc89b6d73ae60a56043c6dc3406b06dbdd2725f"
+    }
+  ],
+  "first_four_columns_and_order_unchanged": true,
+  "reason_fixes": 2,
+  "actual_source_or_prototype_or_behavior_changes": 0,
+  "prior_component_was_10supported4held_not_finalapproval": true
+}

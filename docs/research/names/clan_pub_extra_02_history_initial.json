@@ -1,0 +1,14 @@
+{
+  "status": "FROZEN_INITIAL_FULL_HISTORY_TARGET_SCAN",
+  "tsv_paths_observed": 9321,
+  "unique_contents": 435,
+  "direct_target_rows": [],
+  "canonical_rows": 3020,
+  "registry_rows": 3211,
+  "canonical_target_rows": [],
+  "registry_target_rows": {},
+  "canonical_all_decisions_drop_included": true,
+  "scoped_rows_are_observations_not_global_acceptance": true,
+  "ledger_sha256": "e513df7a76a0b16f9d204a9a18d64c7db13403222ea029022de853e605e829e6",
+  "registry_sha256": "3cdc1025d6bd00f730ebacbdddc34f67eb69e6c79e53a9c98100514fb153f9bc"
+}

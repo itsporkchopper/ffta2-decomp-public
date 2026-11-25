@@ -1,0 +1,58 @@
+{
+  "status": "PASS_EXACT_PRIOR_CONTRACT_SOURCE_REUSE_NO_COMPILER",
+  "models": [
+    {
+      "path": "src/ov007/ClanPub_HandleMessage.c",
+      "copy": "clan_pub_extra_02_sources/src/ov007/ClanPub_HandleMessage.c",
+      "sha256": "93e64c3bec4e712dc50ab98d7185ec42b66853317d41bbef930329d572f72e32",
+      "original_copy": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135158.c",
+      "original_sha256": "b86acfc74d5ea9d79672e14a27426d8fcc8ca19e7b2c5fbb016582e6bc32e290",
+      "measured_prior12_namespace_projection_exact": true
+    },
+    {
+      "path": "src/ov007/ClanPub_ProcessState.c",
+      "copy": "clan_pub_extra_02_sources/src/ov007/ClanPub_ProcessState.c",
+      "sha256": "c48207910cdcd7856dcf078b3e9c422c573bdebef91bc7fe120acdf7a6f0a900",
+      "original_copy": "clan_pub_extra_01_sources/src/ov007/func_ov007_02134b5c.c",
+      "original_sha256": "f036be87574b4a8ceeccf6bf0f8afe99233742ef7497d037d496468cccab3a90",
+      "measured_prior12_namespace_projection_exact": true
+    },
+    {
+      "path": "src/ov007/func_ov007_02135680.c",
+      "copy": "clan_pub_extra_02_sources/src/ov007/func_ov007_02135680.c",
+      "sha256": "ccdbfbd7ebaee77bab5c0eea5f5961cddcb40750116ce91a9fe452c671dc1ba6",
+      "original_copy": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135680.c",
+      "original_sha256": "ccdbfbd7ebaee77bab5c0eea5f5961cddcb40750116ce91a9fe452c671dc1ba6",
+      "measured_prior12_namespace_projection_exact": true
+    },
+    {
+      "path": "src/main/UiObj_Create.c",
+      "copy": "clan_pub_extra_02_sources/src/main/UiObj_Create.c",
+      "sha256": "ea3c3ff3e0c04ca29c2d5fb6b412dfa4bd6799889786c0387273ff7bbf48e0d6",
+      "original_copy": "clan_pub_extra_01_independent_sources/src/main/UiObj_Create.c",
+      "original_sha256": "ea3c3ff3e0c04ca29c2d5fb6b412dfa4bd6799889786c0387273ff7bbf48e0d6",
+      "prior_source_exact": true
+    },
+    {
+      "path": "src/main/UiObj_InitRecord.c",
+      "copy": "clan_pub_extra_02_sources/src/main/UiObj_InitRecord.c",
+      "sha256": "86906819a462075f2fe375a9ce02aa4e8b762b0a743cd61e95a947810017b134",
+      "original_copy": "clan_pub_extra_01_independent_sources/src/main/UiObj_InitRecord.c",
+      "original_sha256": "86906819a462075f2fe375a9ce02aa4e8b762b0a743cd61e95a947810017b134",
+      "prior_source_exact": true
+    },
+    {
+      "path": "src/main/UiObj_CallHandler.c",
+      "copy": "clan_pub_extra_02_sources/src/main/UiObj_CallHandler.c",
+      "sha256": "3d34c52b7b0979e796d5b54ea9b0ecaed8d9d9ed8ca5d15a3c855bad15df2a3e",
+      "original_copy": "clan_pub_extra_01_independent_sources/src/main/UiObj_CallHandler.c",
+      "original_sha256": "3d34c52b7b0979e796d5b54ea9b0ecaed8d9d9ed8ca5d15a3c855bad15df2a3e",
+      "prior_source_exact": true
+    }
+  ],
+  "fresh_briefed_sources": 40,
+  "measured_reused_sources": 6,
+  "complete_source_file_union": 46,
+  "prior_accepted12_applied_aliases_only_for_three_ov007_sources": true,
+  "prior_main_framework_three_sources_byte_exact": true
+}

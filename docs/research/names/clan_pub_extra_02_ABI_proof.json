@@ -1,0 +1,362 @@
+{
+  "status": "PASS_ORIGINAL_ARM_CRITICAL_ABI_AND_LAYOUT",
+  "original_ov007_image": {
+    "path": "extract/usa/arm9_overlays/ov007.bin",
+    "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94",
+    "bytes": 63904,
+    "base": "0x2132fc0"
+  },
+  "critical_windows": [
+    {
+      "role": "state_byte_and_success",
+      "module": "ov007",
+      "first": "0x21349b0",
+      "last_inclusive": "0x21349bc",
+      "words": [
+        {
+          "address": "0x21349b0",
+          "word": "0xe5c6507c"
+        },
+        {
+          "address": "0x21349b4",
+          "word": "0xe3a00001"
+        },
+        {
+          "address": "0x21349b8",
+          "word": "0xe28dd044"
+        },
+        {
+          "address": "0x21349bc",
+          "word": "0xe8bd81f8"
+        }
+      ]
+    },
+    {
+      "role": "entry_count_and_stride",
+      "module": "ov007",
+      "first": "0x2134a2c",
+      "last_inclusive": "0x2134a3c",
+      "words": [
+        {
+          "address": "0x2134a2c",
+          "word": "0xe5d50089"
+        },
+        {
+          "address": "0x2134a30",
+          "word": "0xe3a04000"
+        },
+        {
+          "address": "0x2134a34",
+          "word": "0xe28570cc"
+        },
+        {
+          "address": "0x2134a38",
+          "word": "0xe5c50082"
+        },
+        {
+          "address": "0x2134a3c",
+          "word": "0xe3a0607c"
+        }
+      ]
+    },
+    {
+      "role": "entry_bit_branch",
+      "module": "ov007",
+      "first": "0x2134a44",
+      "last_inclusive": "0x2134a70",
+      "words": [
+        {
+          "address": "0x2134a44",
+          "word": "0xe59500a8"
+        },
+        {
+          "address": "0x2134a48",
+          "word": "0xe1a00d80"
+        },
+        {
+          "address": "0x2134a4c",
+          "word": "0xe1b00fc0"
+        },
+        {
+          "address": "0x2134a50",
+          "word": "0x0a000003"
+        },
+        {
+          "address": "0x2134a54",
+          "word": "0xe1a00005"
+        },
+        {
+          "address": "0x2134a58",
+          "word": "0xe1a01004"
+        },
+        {
+          "address": "0x2134a5c",
+          "word": "0xebfffddc"
+        },
+        {
+          "address": "0x2134a60",
+          "word": "0xea000003"
+        },
+        {
+          "address": "0x2134a64",
+          "word": "0xe0207694"
+        },
+        {
+          "address": "0x2134a68",
+          "word": "0xe0851084"
+        },
+        {
+          "address": "0x2134a6c",
+          "word": "0xe1d118bc"
+        },
+        {
+          "address": "0x2134a70",
+          "word": "0xebffffd8"
+        }
+      ]
+    },
+    {
+      "role": "viewport_exact_halfwords",
+      "module": "ov007",
+      "first": "0x2137840",
+      "last_inclusive": "0x2137890",
+      "words": [
+        {
+          "address": "0x2137840",
+          "word": "0xe1d500ba"
+        },
+        {
+          "address": "0x2137844",
+          "word": "0xe1d611fe"
+        },
+        {
+          "address": "0x2137848",
+          "word": "0xe3a04000"
+        },
+        {
+          "address": "0x213784c",
+          "word": "0xe2400004"
+        },
+        {
+          "address": "0x2137850",
+          "word": "0xe0411000"
+        },
+        {
+          "address": "0x2137854",
+          "word": "0xe1c611be"
+        },
+        {
+          "address": "0x2137858",
+          "word": "0xe1d612b2"
+        },
+        {
+          "address": "0x213785c",
+          "word": "0xe28d3008"
+        },
+        {
+          "address": "0x2137860",
+          "word": "0xe0811000"
+        },
+        {
+          "address": "0x2137864",
+          "word": "0xe1c612b2"
+        },
+        {
+          "address": "0x2137868",
+          "word": "0xe28d6014"
+        },
+        {
+          "address": "0x213786c",
+          "word": "0xea000008"
+        },
+        {
+          "address": "0x2137870",
+          "word": "0xe7965104"
+        },
+        {
+          "address": "0x2137874",
+          "word": "0xe7932104"
+        },
+        {
+          "address": "0x2137878",
+          "word": "0xe1d511b2"
+        },
+        {
+          "address": "0x213787c",
+          "word": "0xe2844001"
+        },
+        {
+          "address": "0x2137880",
+          "word": "0xe0811000"
+        },
+        {
+          "address": "0x2137884",
+          "word": "0xe1c511b2"
+        },
+        {
+          "address": "0x2137888",
+          "word": "0xe1d210fe"
+        },
+        {
+          "address": "0x213788c",
+          "word": "0xe0811000"
+        },
+        {
+          "address": "0x2137890",
+          "word": "0xe1c210be"
+        }
+      ]
+    },
+    {
+      "role": "parent_underdeclared_dispatch",
+      "module": "ov007",
+      "first": "0x2137aec",
+      "last_inclusive": "0x2137afc",
+      "words": [
+        {
+          "address": "0x2137aec",
+          "word": "0xe59f0058"
+        },
+        {
+          "address": "0x2137af0",
+          "word": "0xe5900008"
+        },
+        {
+          "address": "0x2137af4",
+          "word": "0xebfdeb41"
+        },
+        {
+          "address": "0x2137af8",
+          "word": "0xe28dd014"
+        },
+        {
+          "address": "0x2137afc",
+          "word": "0xe8bd80f0"
+        }
+      ]
+    },
+    {
+      "role": "void_factory_keeps_r0",
+      "module": "ov007",
+      "first": "0x21397f8",
+      "last_inclusive": "0x2139800",
+      "words": [
+        {
+          "address": "0x21397f8",
+          "word": "0xebfde13f"
+        },
+        {
+          "address": "0x21397fc",
+          "word": "0xe28dd014"
+        },
+        {
+          "address": "0x2139800",
+          "word": "0xe8bd8000"
+        }
+      ]
+    },
+    {
+      "role": "resource_selector_store",
+      "module": "ov007",
+      "first": "0x213d78c",
+      "last_inclusive": "0x213d798",
+      "words": [
+        {
+          "address": "0x213d78c",
+          "word": "0xe59f1004"
+        },
+        {
+          "address": "0x213d790",
+          "word": "0xe5c10000"
+        },
+        {
+          "address": "0x213d794",
+          "word": "0xe12fff1e"
+        },
+        {
+          "address": "0x213d798",
+          "word": "0x02142970"
+        }
+      ]
+    },
+    {
+      "role": "variant_selector_store",
+      "module": "ov007",
+      "first": "0x213d79c",
+      "last_inclusive": "0x213d7a8",
+      "words": [
+        {
+          "address": "0x213d79c",
+          "word": "0xe59f1004"
+        },
+        {
+          "address": "0x213d7a0",
+          "word": "0xe5c10001"
+        },
+        {
+          "address": "0x213d7a4",
+          "word": "0xe12fff1e"
+        },
+        {
+          "address": "0x213d7a8",
+          "word": "0x02142970"
+        }
+      ]
+    },
+    {
+      "role": "held_tail_one",
+      "module": "ov007",
+      "first": "0x2132ff4",
+      "last_inclusive": "0x2132ffc",
+      "words": [
+        {
+          "address": "0x2132ff4",
+          "word": "0xe59fc000"
+        },
+        {
+          "address": "0x2132ff8",
+          "word": "0xe12fff1c"
+        },
+        {
+          "address": "0x2132ffc",
+          "word": "0x020aa33c"
+        }
+      ]
+    },
+    {
+      "role": "held_tail_two",
+      "module": "ov007",
+      "first": "0x2133000",
+      "last_inclusive": "0x2133008",
+      "words": [
+        {
+          "address": "0x2133000",
+          "word": "0xe59fc000"
+        },
+        {
+          "address": "0x2133004",
+          "word": "0xe12fff1c"
+        },
+        {
+          "address": "0x2133008",
+          "word": "0x020ab68c"
+        }
+      ]
+    }
+  ],
+  "word_records": 64,
+  "explicit_expected_word_assertions": 19,
+  "disassembly_inputs": [
+    "clan_pub_extra_02_ARM_inputs.json",
+    "clan_pub_extra_02_factory_ARM_inputs.json"
+  ],
+  "retained_contracts": [
+    "Entry bit4 signed extraction and u8 count reload/0x7c stride unchanged;both zero-ID helper returns preserve storage.",
+    "Viewport layout unsigned16 height minus4 produces signed delta;object y signed16/height unsigned16 and element+12 unsigned16/+e signed16 retain truncation.",
+    "Callback parent dispatch sets r0 only at the call site;omitted physical r1 is not newly synthesized or classified.",
+    "397cc is C-void but ARM unwind/return does not overwrite UiObj_Create r0;callers consuming it retain that behavior.",
+    "Factory stack message words remain unwritten where original source leaves them so;no missing-argument or initialization repairs.",
+    "Held wrappers are literal LDR ip/BX ip, forwarding original physical operands without an inferred semantic label."
+  ],
+  "new_code_or_type_or_layout_or_ABI_changes": 0
+}

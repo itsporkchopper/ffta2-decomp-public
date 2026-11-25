@@ -1,0 +1,106 @@
+{
+  "status": "AUTHOR_CHECKS_PASS_PENDING_INDEPENDENT_APPROVAL",
+  "supported_functions": 10,
+  "held_functions": 4,
+  "globals": 0,
+  "complete_source_models": 46,
+  "fresh_briefed_models": 40,
+  "measured_prior_source_contract_reuses": 6,
+  "Root_brief_receipts": [
+    {
+      "receipt": {
+        "path": "clan_pub_extra_02_briefs.json",
+        "sha256": "455f7c8d4ea0bc35a51d3a7e4236da5f6853a6e61f8ceb0e3d0e4f2300f29962",
+        "bytes": 5617
+      },
+      "owners": 14,
+      "actual_schema_match_key": "matched",
+      "coordinator_reported_parent_session": 48363,
+      "coordinator_reported_parent_exit": 0,
+      "all_workers_exit0_and_MATCH": true
+    },
+    {
+      "receipt": {
+        "path": "clan_pub_extra_02_support_briefs.json",
+        "sha256": "b1df887798678b231c50493dc99cb8388dd776af37a7f3dadee2e4752e16f76e",
+        "bytes": 3691
+      },
+      "owners": 16,
+      "actual_schema_match_key": "match",
+      "coordinator_reported_parent_session": 81088,
+      "coordinator_reported_parent_exit": 0,
+      "all_workers_exit0_and_MATCH": true
+    },
+    {
+      "receipt": {
+        "path": "clan_pub_extra_02_receiver_briefs.json",
+        "sha256": "302567318f8c6ce5af3b93ff57927fde5211ae6fc8c0720bc5815d94cd839af1",
+        "bytes": 2383
+      },
+      "owners": 10,
+      "actual_schema_match_key": "matched",
+      "coordinator_reported_parent_session": 94520,
+      "coordinator_reported_parent_exit": 0,
+      "all_workers_exit0_and_MATCH": true
+    }
+  ],
+  "all46_current_sources_equal_copies": true,
+  "original_module_images": 21,
+  "complete_original_envelopes": 46,
+  "qualified_reference_records": 566,
+  "incoming_selected_records": 18,
+  "initial14_reference_records_distinct": 259,
+  "critical_ARM_word_records": 64,
+  "all21_affected_sources_complete_in_model_union": true,
+  "affected_C_files": 21,
+  "identifier_edits": 44,
+  "source_moves": 10,
+  "lexical_projection_inverse_all_nonidentifier_bytes_exact": true,
+  "prototype_type_field_layout_control_call_operands_and_macro_definition_other_bytes_unchanged": true,
+  "Clang_AST_or_native_compilation_claimed": false,
+  "source_proposals_written": false,
+  "initial_all_kind_config_records": 9946,
+  "later_EFX_boundary_config_records": 9952,
+  "all21_tables_preserve_nonname_fields_for_proposed_aliases": true,
+  "initial_history_TSV_paths": 9321,
+  "initial_history_contents": 435,
+  "later_full_history_paths": 9325,
+  "later_full_history_contents": 438,
+  "direct_global_canonical_drop_or_binding_old_target_overlap": 0,
+  "unqualified_same_address_ambiguities": 0,
+  "first_four_tuple_changes_after_early_table": 0,
+  "fifth_column_precision_changes": 2,
+  "prior_accepted12_and_held6_excluded_as_targets": true,
+  "portable_casefold_source_header_object_directory_sidecar_collisions": 0,
+  "later_stage": {
+    "coordinator_reported_HEAD": "50756cee",
+    "gate": "reported in-flight,not labelled gated",
+    "registry": 3217,
+    "canonical": 3026,
+    "all46_models_still_exact": true,
+    "EFX_delta_target_and_name_overlap": 0
+  },
+  "guards_and_queries": [
+    {
+      "tool_chunk": "b599ca",
+      "exit": 1,
+      "condition": "Read-only receipt schema lacked source key;stopped before source-copy writes."
+    },
+    {
+      "tool_chunk": "0045dd",
+      "exit": 1,
+      "condition": "Read-only receipt schema uses matched instead of match;stopped before receiver-copy writes."
+    },
+    {
+      "tool_chunk": "ad29fd",
+      "exit": 1,
+      "condition": "Inline Python reference query SyntaxError before output;standalone capture_refs corrected and passed."
+    }
+  ],
+  "compiler_MWCC_native_AST_Git_build_cache_production_mutations": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

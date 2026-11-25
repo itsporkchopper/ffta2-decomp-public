@@ -1,0 +1,267 @@
+{
+  "status": "PASS_FINAL_LEXICAL_METADATA_HISTORY_AND_ENCLOSURE",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "author_metadata": {
+    "path": "clan_pub_extra_02_final_metadata.json",
+    "sha256": "be2114190ec85594a717dbd3d0f81956b7b604e6ec10af01763423ab081d91b9",
+    "bytes": 5663
+  },
+  "author_inventory": {
+    "path": "clan_pub_extra_02_inventory.tsv",
+    "sha256": "0e69072819e48be827ec5747caea9c37dc74a057d1fe7c60f7df2c20eb583b16",
+    "bytes": 30926
+  },
+  "inventory_entries_verified": 241,
+  "author_core_pins_verified": 19,
+  "semantic_ROM_proof": {
+    "path": "clan_pub_extra_02_independent_early_proofs.json",
+    "sha256": "30a107c41fe1b40eba15f6c2e35cba6ab4acf9829425aba20696d1746932d8ea",
+    "bytes": 4862
+  },
+  "lexical_projection": {
+    "source_header_paths": 7644,
+    "actual_affected_C": 21,
+    "identifier_edits": 44,
+    "moves": 10,
+    "all_inverse_bytes_exact": true,
+    "all_projected_paths_casefold_unique": true,
+    "all_affected_complete_sources": true,
+    "prototype_types_layouts_control_calls_and_macro_bytes_preserved_after_identifier_normalization": true,
+    "AST_or_compiler_claimed": false,
+    "affected": [
+      {
+        "path": "src/main/func_020f8434.c",
+        "projected_path": "src/main/func_020f8434.c",
+        "projected_sha256": "716ceefcdf07e32f33da0e19aca4e6b20de04fa9ad27b2fec95d9d5912fb674b",
+        "edits": 4
+      },
+      {
+        "path": "src/main/func_02105460.c",
+        "projected_path": "src/main/func_02105460.c",
+        "projected_sha256": "0382ea36f4b1b0434f2b0fd5ec873fb22357d95cd9bba7868b16c7f7736aa474",
+        "edits": 2
+      },
+      {
+        "path": "src/main/func_02105a00.c",
+        "projected_path": "src/main/func_02105a00.c",
+        "projected_sha256": "c56a4f099fa2af65aa653a8767ecf142b76381024317bb95f6175283d9acb7d4",
+        "edits": 3
+      },
+      {
+        "path": "src/main/func_0210624c.c",
+        "projected_path": "src/main/func_0210624c.c",
+        "projected_sha256": "1b64dd66577d1a0431a4904679f88ce37b7c16082e0774c1a9c1cb881107d930",
+        "edits": 2
+      },
+      {
+        "path": "src/ov007/ClanPub_HandleMessage.c",
+        "projected_path": "src/ov007/ClanPub_HandleMessage.c",
+        "projected_sha256": "542cba639756751b8ebd4009b2cfe0b8a516abb21172570badf6ab29cd8105cf",
+        "edits": 9
+      },
+      {
+        "path": "src/ov007/func_ov007_02134580.c",
+        "projected_path": "src/ov007/ClanPub_SetState.c",
+        "projected_sha256": "2adda2675948c17740ea925f739e123b3662790eb155a749c0394696832f99fc",
+        "edits": 1
+      },
+      {
+        "path": "src/ov007/func_ov007_02134a24.c",
+        "projected_path": "src/ov007/ClanPub_UpdateEntries.c",
+        "projected_sha256": "2c53b5ab159dc2156f193853893380073cf4dde68b7f14131eaa25517ad58630",
+        "edits": 1
+      },
+      {
+        "path": "src/ov007/func_ov007_02135680.c",
+        "projected_path": "src/ov007/func_ov007_02135680.c",
+        "projected_sha256": "d1443595dfef5064b24d8deae2ebde2b7b3787571a65857dba184b2b99eec2a1",
+        "edits": 2
+      },
+      {
+        "path": "src/ov007/func_ov007_02136af8.c",
+        "projected_path": "src/ov007/MenuWidget_HandleTextChoiceMessage.c",
+        "projected_sha256": "44ca483e65842cced4ae2b0aad1d8bffed1c7eef96c4f5db5429b715c0222762",
+        "edits": 1
+      },
+      {
+        "path": "src/ov007/func_ov007_02136dbc.c",
+        "projected_path": "src/ov007/func_ov007_02136dbc.c",
+        "projected_sha256": "3aea08e3f62aeac22ab942d352fb7f30b8addb0f509485be640aa3fd0e0342ff",
+        "edits": 2
+      },
+      {
+        "path": "src/ov007/func_ov007_02137724.c",
+        "projected_path": "src/ov007/MenuWidget_AdjustListViewport.c",
+        "projected_sha256": "2dd5b6abce1f24b6832d0922b064586ec50c28db3ebb2db2d619a0d058b11096",
+        "edits": 1
+      },
+      {
+        "path": "src/ov007/func_ov007_021378ac.c",
+        "projected_path": "src/ov007/MenuWidget_HandleListMessage.c",
+        "projected_sha256": "c493c31d9355b3613d80be946c540511858b41d8b2c4ce9b101b61b817a943ca",
+        "edits": 3
+      },
+      {
+        "path": "src/ov007/func_ov007_02137b5c.c",
+        "projected_path": "src/ov007/func_ov007_02137b5c.c",
+        "projected_sha256": "f4e5ae2bbfc57e4dabcb603b776ffb3c1a6d8e3590e9e4ffbc17e72b4983651f",
+        "edits": 2
+      },
+      {
+        "path": "src/ov007/func_ov007_02139584.c",
+        "projected_path": "src/ov007/MenuWidget_HandleTextRowMessage.c",
+        "projected_sha256": "16db27ccc66390257c6c0a368c9d2683a28a4f6fda14d39f0185298098580af0",
+        "edits": 1
+      },
+      {
+        "path": "src/ov007/func_ov007_021397cc.c",
+        "projected_path": "src/ov007/func_ov007_021397cc.c",
+        "projected_sha256": "5e877ff3cea624654b7d3f68413e3d91792e15dc54638ca8a4ff33737d9f579f",
+        "edits": 2
+      },
+      {
+        "path": "src/ov007/func_ov007_0213be30.c",
+        "projected_path": "src/ov007/MenuWidget_HandleNumberRowMessage.c",
+        "projected_sha256": "8afae105ca3565eb29a9d7df4ea15702894a451dd3e46f192676a372d1b04df0",
+        "edits": 1
+      },
+      {
+        "path": "src/ov007/func_ov007_0213c09c.c",
+        "projected_path": "src/ov007/func_ov007_0213c09c.c",
+        "projected_sha256": "f2e40f78d32c7a019481de1ebbc46ed904680fb1cc86b991c2d324231e0164ec",
+        "edits": 2
+      },
+      {
+        "path": "src/ov007/func_ov007_0213c0d4.c",
+        "projected_path": "src/ov007/MenuWidget_HandleHitRegionMessage.c",
+        "projected_sha256": "f642adba75189155576f5f86a62a0cd4841952312c8d714ec6b8f5e756e34bf1",
+        "edits": 1
+      },
+      {
+        "path": "src/ov007/func_ov007_0213c2f0.c",
+        "projected_path": "src/ov007/func_ov007_0213c2f0.c",
+        "projected_sha256": "91a382c381a71d89107cf5b4bdbcb132975348482377ae383241ca9e7e234125",
+        "edits": 2
+      },
+      {
+        "path": "src/ov007/func_ov007_0213d78c.c",
+        "projected_path": "src/ov007/MenuWidget_SetResourceSource.c",
+        "projected_sha256": "ec660b2999b4a64e1daa4be265f00aafc3d160188a8f5b43c48558ee6794240e",
+        "edits": 1
+      },
+      {
+        "path": "src/ov007/func_ov007_0213d79c.c",
+        "projected_path": "src/ov007/MenuWidget_SetVariantSelector.c",
+        "projected_sha256": "4cca7340329074c5a13632d59875f87795b35cd2b45bb2025d794185300a89ed",
+        "edits": 1
+      }
+    ]
+  },
+  "current_stage": {
+    "EFX_data_aliases_already_in_current_manifest": {
+      "data_02128f34": "gEfxCurrentSequenceResourceTable",
+      "data_02128f3c": "gEfxCurrentSequenceContext",
+      "data_02128f44": "gEfxCurrentCommandContext",
+      "data_02128b64": "gEfxCurrentTransformResourceTableSlot",
+      "data_02128b74": "gEfxCurrentElementResourceTableSlot",
+      "data_02128b84": "gEfxCurrentNodeResourceTableSlot"
+    },
+    "source_header_files_with_EFX_data_alias_deltas": 48,
+    "all46_sources_unchanged": true,
+    "registry": 3217,
+    "canonical": 3026,
+    "all_kind_symbol_records": 9952,
+    "tables": 21
+  },
+  "ARM_critical_words": 64,
+  "history": {
+    "paths_verified": 9325,
+    "unique_contents": 438,
+    "direct_target_hits": [],
+    "canonical_drops_screened": true,
+    "self_observations_excluded_only_own_prefix": true
+  },
+  "individual_decisions": [
+    {
+      "old": "func_ov007_02134580",
+      "proposed": "ClanPub_SetState",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "Complete state dispatch preserves null return, requested byte store and unchecked state-specific side effects."
+    },
+    {
+      "old": "func_ov007_02134a24",
+      "proposed": "ClanPub_UpdateEntries",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "Count-byte dispatch uses original signed bit4 test; both helpers skip zero ID and preserve existing bytes."
+    },
+    {
+      "old": "func_ov007_02136af8",
+      "proposed": "MenuWidget_HandleTextChoiceMessage",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "Text-choice callback, conditional two/three choice block; unsupported count returns zero and skips block."
+    },
+    {
+      "old": "func_ov007_02137724",
+      "proposed": "MenuWidget_AdjustListViewport",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "List caller and layout9 prove viewport role; original u16 height-minus4 signed delta and supported modes unchanged."
+    },
+    {
+      "old": "func_ov007_021378ac",
+      "proposed": "MenuWidget_HandleListMessage",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "Complete shared list callback/draw/input/parent dispatch; physical message r1 forwarded without C prototype repair."
+    },
+    {
+      "old": "func_ov007_02139584",
+      "proposed": "MenuWidget_HandleTextRowMessage",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "Text-row callback with message, optional marker and byte row placement; void-C factory preserves physical r0."
+    },
+    {
+      "old": "func_ov007_0213be30",
+      "proposed": "MenuWidget_HandleNumberRowMessage",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "Two byte input row creates digit images and indexed image; domains remain opaque."
+    },
+    {
+      "old": "func_ov007_0213c0d4",
+      "proposed": "MenuWidget_HandleHitRegionMessage",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "Full-object hit region callback; no domain/ownership inference."
+    },
+    {
+      "old": "func_ov007_0213d78c",
+      "proposed": "MenuWidget_SetResourceSource",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "Byte0 chooses two main-window resource getters or ClanPub resource; shared menu scope."
+    },
+    {
+      "old": "func_ov007_0213d79c",
+      "proposed": "MenuWidget_SetVariantSelector",
+      "decision": "SUPPORT_EARLY",
+      "evidence": "Byte1 compared to presentation tables in shared callbacks; no semantic enum or exclusive owner."
+    }
+  ],
+  "holds_preserved": 4,
+  "author_no_AST_or_compiler_claim": true,
+  "production_Git_cache_native_compiler_writes": 0,
+  "reviewer_guard_chronology": [
+    {
+      "chunk": "d776f4",
+      "exit_code": 1,
+      "boundary": "Before projection: extension-filtered path set omitted four real source sidecars; full source/include file inventory restored."
+    },
+    {
+      "chunk": "59ff3d",
+      "session": 83953,
+      "exit_code": 1,
+      "boundary": "Before projection outputs: incorrectly assumed current source manifest predated EFX data aliases; direct current hash establishes post-EFX current source manifest. Historical initial config remains separate."
+    }
+  ],
+  "source_inventory_includes_four_sidecars": true
+}
