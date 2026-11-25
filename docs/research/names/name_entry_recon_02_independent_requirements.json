@@ -1,0 +1,104 @@
+{
+  "status": "FROZEN_INDEPENDENT_ESSENTIAL_DURABLE_REQUIREMENTS",
+  "exact_reviewed_table": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/reviewed.tsv",
+    "sha256": "44180f021d7a87e6360fdf76cd28a2a31ec8aa6040075fad688c0d91f848dd54",
+    "bytes": 5887
+  },
+  "full_sections": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/evidence.md",
+      "sha256": "0e4344350ee5147f40c9efdcc6105af0d267f540b99c8c961a2305093adcfce1",
+      "bytes": 10336
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/report.md",
+      "sha256": "5819bdc003d20a64d211920491dd2503d1be60b0632f99498243af695dd63233",
+      "bytes": 444
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/report.md",
+      "sha256": "f8cb32ccc236a463dea51dfbaa3bd887f27b1278cdf86ec472bbee71f15d2dcb",
+      "bytes": 3566
+    }
+  ],
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/unresolved.json",
+      "sha256": "96a705813702ac970a52e28d2d10d267a1896c58ae632abc6b0414b3caa6ee02",
+      "bytes": 1653
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ABI_proofs.json",
+      "sha256": "b1c3dfc6ef19e082e178a720cd15f84f8db7e8c1da30cbc3908d55a624ad99fd",
+      "bytes": 1887
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/initial_capture_and_reuse.json",
+      "sha256": "8b59d4296f5c975b78d26f8d77e678de30a4ad84cec38b54291d583b1221743e",
+      "bytes": 34921
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/title14_stage_precision.json",
+      "sha256": "583d381b9116694936a274e1ff1973ade40cdc7281b84464ab1bf9c6de2ad2c8",
+      "bytes": 2200
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/proofs.json",
+      "sha256": "73c8f91d2e816b02ec749d20ef409a5016926841347f035bbbb1d41a8c2e9042",
+      "bytes": 2049
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/closure_precision.json",
+      "sha256": "ba2a6d23042952b5726802323bee1cd9c21ef008e6f1cfc73261362854ed6e04",
+      "bytes": 530
+    }
+  ],
+  "preserve_deferrals": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_recon_01_review8/deferred_or_ambiguous.tsv",
+      "sha256": "5d44cdcb691f11de618625dc5e25979ca2e8b9c7e20b3b6aca270ec8264d1407",
+      "bytes": 3629
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_holds.tsv",
+      "sha256": "fb78198d81b30233d959ab5687eca1514557073ef01647dc463ee635e3349148",
+      "bytes": 5644
+    }
+  ],
+  "preserve_initial_metadata_stages": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_metadata_selection.json",
+      "sha256": "501ddc66ad21ca2064f7543d70796b2f0803e0ab5ce7d4419bbe0eaf817bbd7c",
+      "bytes": 108602
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_stage_precision.json",
+      "sha256": "9c20dd3fcfc536063e7db7cf417027a25402e4c9090bce7324eb3de3e45d8320",
+      "bytes": 761
+    }
+  ],
+  "proof_context": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/final_metadata.json",
+      "sha256": "78a03fbca23c52331f4feb8b44b81ccb02142b9c7f13ac91231688a23d0ebc19",
+      "bytes": 3874
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/inventory.tsv",
+      "sha256": "d92a29b2d7002fa6242afd095cd009da6e1541774d24be4f9b5e461134a85222",
+      "bytes": 34703
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+      "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+      "bytes": 229687
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/namespace_and_effects.json",
+      "sha256": "1999c2a6519e6a1e505059401e56c11fe1817ee60ea1a37da84a2303a41c3ff4",
+      "bytes": 18490
+    }
+  ],
+  "no_need_for_all_generated_artifacts": true
+}

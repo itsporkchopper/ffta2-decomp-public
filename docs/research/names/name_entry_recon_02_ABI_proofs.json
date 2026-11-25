@@ -1,0 +1,44 @@
+{
+  "status": "PASS_ORIGINAL_HIDDEN_OPERANDS_RETAINED",
+  "variant_updater": {
+    "caller": "ov012:021362d0",
+    "receiver": "ov012:021346a4",
+    "original_window": [
+      "021362dc MOVr4,r1",
+      "021362e0 CMPr0,r4",
+      "021362e8 LDRr0,[r5,#1e4]",
+      "021362ec CMPr0,#0",
+      "021362f0 BEQ",
+      "021362f4 BL021346a4"
+    ],
+    "proof": "r1 is unchanged from the incoming selector across all instructions before the receiver call, although the C prototype declares one operand. Later action-child setter explicitly reloadsr1 fromr4.",
+    "no_C_prototype_repair": true
+  },
+  "commit_message_opener": {
+    "constructor": "ov012:02136488 BLmain020e6010",
+    "store": "ov012:0213648c STRr0,[r4,#1f8]",
+    "opener": "ov012:02136490 BLmain020e5354",
+    "proof": "Returned object stays inr0 after store; zero-operand C call preserves the actual pending object argument.",
+    "no_C_prototype_repair": true
+  },
+  "source_and_raw_windows": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012_func_ov012_021362d0.txt",
+      "sha256": "0b874d865125ad2164cf8a7c01b123f893de2fe1d2cf88064d1282f96b72794c",
+      "bytes": 1184
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012_func_ov012_021363e0.txt",
+      "sha256": "7361abac234c2a0ee397eddad94d153991d64ffdc2a2ede7e194b40ca4f32241",
+      "bytes": 2296
+    }
+  ],
+  "other_limits": [
+    "Bitfield assignment uses lowbit,not arbitrary-nonzero normalization.",
+    "Text slot count is not entered-text length.",
+    "Raw blank marker1,zero countednonblank;original bounds/encoding quirks retained.",
+    "Action alternate visuals do not gate action input.",
+    "Commit precedes pending message;no rollback or decoded-result claim.",
+    "All-negative/unhandled focus requests retain source behavior and missing NULL guards."
+  ]
+}

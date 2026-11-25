@@ -1,0 +1,2717 @@
+{
+  "status": "METADATA_ONLY_NEXT21_FRESH_BRIEFS_AND_FUTURE_SEMANTIC_SCREEN_REQUIRED",
+  "cohort": "Deferred NameEntry text-slot selection/focus/action-control/poll helper graph",
+  "targets": [
+    {
+      "symbol": "func_ov012_02134124",
+      "module": "ov012",
+      "address": "0x2134124",
+      "size": 64,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02134124.c",
+        "sha256": "65146380851b08f1b88687bde91ffa35879bb31a497808e948734f92195d3158",
+        "bytes": 323
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02134124 kind:function(arm,size=0x40) addr:0x02134124",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x213716c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134124",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213716c kind:arm_call to:0x02134124 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02134124",
+          "from_site": "0x2134158",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "UiObj_Destroy",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02134158 kind:arm_call to:0x020b1fdc module:main"
+        }
+      ],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x213716c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134124",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213716c kind:arm_call to:0x02134124 module:overlay(12)",
+          "projected_caller": "NameEntry_HandleWindowMessage",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_02134124",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02134124.c",
+            "sha256": "65146380851b08f1b88687bde91ffa35879bb31a497808e948734f92195d3158",
+            "bytes": 323
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_02134124.txt",
+            "sha256": "92e7392b2cd5dac8da07d9618167defa46fdc7292188941e97fa8e6a5643c046",
+            "bytes": 492
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_02134124.c",
+            "sha256": "65146380851b08f1b88687bde91ffa35879bb31a497808e948734f92195d3158",
+            "bytes": 323
+          },
+          "module": "ov012",
+          "address": "0x2134124",
+          "size": 64,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_02134124.hex",
+            "sha256": "c862554c59b7068493baaf33980b24ebcf73f8c5d74bc8df8c2833f4a103f1d4",
+            "bytes": 129
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "65146380851b08f1b88687bde91ffa35879bb31a497808e948734f92195d3158",
+        "current_sha256": "65146380851b08f1b88687bde91ffa35879bb31a497808e948734f92195d3158",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02134164",
+      "module": "ov012",
+      "address": "0x2134164",
+      "size": 116,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02134164.c",
+        "sha256": "fe4eec002b1b57f0393c8827d1dbc6f8c9e32d16aa3d52b78a741907b72b50cf",
+        "bytes": 559
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02134164 kind:function(arm,size=0x74) addr:0x02134164",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_PollPendingWindow",
+          "from_site": "0x2136e28",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134164",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136e28 kind:arm_call to:0x02134164 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02134164",
+          "from_site": "0x2134194",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "UiObj_Destroy",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02134194 kind:arm_call to:0x020b1fdc module:main"
+        }
+      ],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_PollPendingWindow",
+          "from_site": "0x2136e28",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134164",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136e28 kind:arm_call to:0x02134164 module:overlay(12)",
+          "projected_caller": "NameEntry_PollPendingWindow",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_02134164",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02134164.c",
+            "sha256": "fe4eec002b1b57f0393c8827d1dbc6f8c9e32d16aa3d52b78a741907b72b50cf",
+            "bytes": 559
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_02134164.txt",
+            "sha256": "0e9e09e262c902d55767d5a1d0681f872d3159cac13dfb0a3094b1eb17a677df",
+            "bytes": 520
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_02134164.c",
+            "sha256": "fe4eec002b1b57f0393c8827d1dbc6f8c9e32d16aa3d52b78a741907b72b50cf",
+            "bytes": 559
+          },
+          "module": "ov012",
+          "address": "0x2134164",
+          "size": 116,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_02134164.hex",
+            "sha256": "ada71ad99bc83146078389e73fffde673a7b89a50c5cff39e32507a6233a0855",
+            "bytes": 233
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "fe4eec002b1b57f0393c8827d1dbc6f8c9e32d16aa3d52b78a741907b72b50cf",
+        "current_sha256": "fe4eec002b1b57f0393c8827d1dbc6f8c9e32d16aa3d52b78a741907b72b50cf",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_021346e8",
+      "module": "ov012",
+      "address": "0x21346e8",
+      "size": 120,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_021346e8.c",
+        "sha256": "f5f56203e0940ecab3d238648474dc01effff9f991052df9acace48af05aa719",
+        "bytes": 550
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_021346e8 kind:function(arm,size=0x78) addr:0x021346e8",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02134924",
+          "from_site": "0x2134ae0",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021346e8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02134ae0 kind:arm_call to:0x021346e8 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02134924",
+          "from_site": "0x2134bdc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021346e8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02134bdc kind:arm_call to:0x021346e8 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021366c0",
+          "from_site": "0x2136730",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021346e8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136730 kind:arm_call to:0x021346e8 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021346e8",
+          "from_site": "0x2134758",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "func_020b3be0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02134758 kind:arm_call to:0x020b3be0 module:main"
+        }
+      ],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02134d18",
+      "module": "ov012",
+      "address": "0x2134d18",
+      "size": 28,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02134d18.c",
+        "sha256": "78b05c3eaf8d3041dc2c6c55b6c77c039248b10b871720a562ebde0372e65460",
+        "bytes": 132
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02134d18 kind:function(arm,size=0x1c) addr:0x02134d18",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02136760",
+          "from_site": "0x2136830",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134d18",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136830 kind:arm_call to:0x02134d18 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02134d34",
+      "module": "ov012",
+      "address": "0x2134d34",
+      "size": 112,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02134d34.c",
+        "sha256": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+        "bytes": 324
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02134d34 kind:function(arm,size=0x70) addr:0x02134d34",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_DispatchInputCommand",
+          "from_site": "0x2136664",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134d34",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136664 kind:arm_call to:0x02134d34 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_DispatchInputCommand",
+          "from_site": "0x2136664",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134d34",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136664 kind:arm_call to:0x02134d34 module:overlay(12)",
+          "projected_caller": "NameEntry_DispatchInputCommand",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_02134d34",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02134d34.c",
+            "sha256": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+            "bytes": 324
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_02134d34.txt",
+            "sha256": "cb0da19eb4f42c75425c10dcc52b018190639b44ec3bae2bd9ac148d23d8952d",
+            "bytes": 479
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_02134d34.c",
+            "sha256": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+            "bytes": 324
+          },
+          "module": "ov012",
+          "address": "0x2134d34",
+          "size": 112,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_02134d34.hex",
+            "sha256": "fcfa7c5040e8f1e1976ddc69f98d4e55346b073f8ce29bc978bc52f2e33539a4",
+            "bytes": 225
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+        "current_sha256": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02134fb8",
+      "module": "ov012",
+      "address": "0x2134fb8",
+      "size": 24,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02134fb8.c",
+        "sha256": "a1e674241d4b621885948c537ad77f976ebea8376b6901dcfcfbf924ee95f07f",
+        "bytes": 183
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02134fb8 kind:function(arm,size=0x18) addr:0x02134fb8",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02134fd0",
+          "from_site": "0x2135020",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134fb8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02135020 kind:arm_call to:0x02134fb8 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02135218",
+          "from_site": "0x21352ec",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134fb8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021352ec kind:arm_call to:0x02134fb8 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021366c0",
+          "from_site": "0x213673c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134fb8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213673c kind:arm_call to:0x02134fb8 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02134fb8",
+          "from_site": "0x2134fc8",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134f34",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02134fc8 kind:arm_call to:0x02134f34 module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02135514",
+      "module": "ov012",
+      "address": "0x2135514",
+      "size": 24,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02135514.c",
+        "sha256": "f6222c1f7c3d989437990d17501f006c33dfd7264aea02c7cd7ce07c159c6108",
+        "bytes": 183
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02135514 kind:function(arm,size=0x18) addr:0x02135514",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02135588",
+          "from_site": "0x2135750",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135514",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02135750 kind:arm_call to:0x02135514 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02135828",
+          "from_site": "0x21358e8",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135514",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021358e8 kind:arm_call to:0x02135514 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021366c0",
+          "from_site": "0x2136748",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135514",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136748 kind:arm_call to:0x02135514 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02135514",
+          "from_site": "0x2135524",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135420",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02135524 kind:arm_call to:0x02135420 module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_0213552c",
+      "module": "ov012",
+      "address": "0x213552c",
+      "size": 40,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_0213552c.c",
+        "sha256": "988651bd03232c89a41a4c39f81076f401e7a98534dcbe2680cfb9a01bd4dda9",
+        "bytes": 234
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_0213552c kind:function(arm,size=0x28) addr:0x0213552c",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02135828",
+          "from_site": "0x21358f4",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213552c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021358f4 kind:arm_call to:0x0213552c module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213624c",
+          "from_site": "0x21362a8",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213552c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021362a8 kind:arm_call to:0x0213552c module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213552c",
+          "from_site": "0x2135550",
+          "kind": "load",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135420",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02135550 kind:load to:0x02135420 module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02135554",
+      "module": "ov012",
+      "address": "0x2135554",
+      "size": 52,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02135554.c",
+        "sha256": "a3a1154a32f931f49492a79d4825cd675b865ce4ba2c0803ab7faf95a40637b5",
+        "bytes": 278
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02135554 kind:function(arm,size=0x34) addr:0x02135554",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021364c0",
+          "from_site": "0x2136504",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135554",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136504 kind:arm_call to:0x02135554 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021364c0",
+          "from_site": "0x2136540",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135554",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136540 kind:arm_call to:0x02135554 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02135554",
+          "from_site": "0x2135580",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135420",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02135580 kind:arm_call to:0x02135420 module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02135af8",
+      "module": "ov012",
+      "address": "0x2135af8",
+      "size": 28,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02135af8.c",
+        "sha256": "c25076666c6fccb003b63d4c38f2444711b6da57af55866646ded15641e95953",
+        "bytes": 150
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02135af8 kind:function(arm,size=0x1c) addr:0x02135af8",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021366c0",
+          "from_site": "0x2136754",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135af8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136754 kind:arm_call to:0x02135af8 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02135c98",
+      "module": "ov012",
+      "address": "0x2135c98",
+      "size": 8,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02135c98.c",
+        "sha256": "d88229e0e641dd7712a019b277cabc46ad1fed85d611ee0c70d86aaa5d34c75e",
+        "bytes": 75
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02135c98 kind:function(arm,size=0x8) addr:0x02135c98",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021364c0",
+          "from_site": "0x21364cc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135c98",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021364cc kind:arm_call to:0x02135c98 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02135ca0",
+      "module": "ov012",
+      "address": "0x2135ca0",
+      "size": 8,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02135ca0.c",
+        "sha256": "9bb2ce4a0479e88092e4ad2116f9ffd1961f9c9ea90e4e40496491e0caebc76b",
+        "bytes": 75
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02135ca0 kind:function(arm,size=0x8) addr:0x02135ca0",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02136760",
+          "from_site": "0x2136ae8",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135ca0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136ae8 kind:arm_call to:0x02135ca0 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02135ca8",
+      "module": "ov012",
+      "address": "0x2135ca8",
+      "size": 64,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02135ca8.c",
+        "sha256": "ed2457858ee2dd1e2b6f1ee2d168faf8ac9de13a2e1a0a32e76cf03fd16c54ac",
+        "bytes": 284
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02135ca8 kind:function(arm,size=0x40) addr:0x02135ca8",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021364c0",
+          "from_site": "0x213650c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135ca8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213650c kind:arm_call to:0x02135ca8 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02135ca8",
+          "from_site": "0x2135cc0",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "func_0204b47c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02135cc0 kind:arm_call to:0x0204b47c module:main"
+        }
+      ],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_0213624c",
+      "module": "ov012",
+      "address": "0x213624c",
+      "size": 132,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_0213624c.c",
+        "sha256": "fbeacf46eb0dbb0fedd4275151c3fa56b53dd3955c5a50f47214aed5654fd652",
+        "bytes": 497
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_0213624c kind:function(arm,size=0x84) addr:0x0213624c",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021363e0",
+          "from_site": "0x21364a4",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213624c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021364a4 kind:arm_call to:0x0213624c module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_PollPendingWindow",
+          "from_site": "0x2136e38",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213624c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136e38 kind:arm_call to:0x0213624c module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x21370b4",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213624c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021370b4 kind:arm_call to:0x0213624c module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213624c",
+          "from_site": "0x21362a8",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213552c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021362a8 kind:arm_call to:0x0213552c module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_PollPendingWindow",
+          "from_site": "0x2136e38",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213624c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136e38 kind:arm_call to:0x0213624c module:overlay(12)",
+          "projected_caller": "NameEntry_PollPendingWindow",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x21370b4",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213624c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021370b4 kind:arm_call to:0x0213624c module:overlay(12)",
+          "projected_caller": "NameEntry_HandleWindowMessage",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_0213624c",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_0213624c.c",
+            "sha256": "fbeacf46eb0dbb0fedd4275151c3fa56b53dd3955c5a50f47214aed5654fd652",
+            "bytes": 497
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_0213624c.txt",
+            "sha256": "88d4f149c32f9337fb20c2092ff2cae466ded1e93e2e7bda565224f02b14a98b",
+            "bytes": 479
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_0213624c.c",
+            "sha256": "fbeacf46eb0dbb0fedd4275151c3fa56b53dd3955c5a50f47214aed5654fd652",
+            "bytes": 497
+          },
+          "module": "ov012",
+          "address": "0x213624c",
+          "size": 132,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_0213624c.hex",
+            "sha256": "934d3a868afe8e1db5afb9a97e39fe3e0da9fa4c4eca7f8e7ccafc36349b5aa4",
+            "bytes": 265
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "fbeacf46eb0dbb0fedd4275151c3fa56b53dd3955c5a50f47214aed5654fd652",
+        "current_sha256": "fbeacf46eb0dbb0fedd4275151c3fa56b53dd3955c5a50f47214aed5654fd652",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_021362d0",
+      "module": "ov012",
+      "address": "0x21362d0",
+      "size": 108,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_021362d0.c",
+        "sha256": "6f0083b503ee9e3c2887a84955b846a69d0eb59c6bd8ba45fdfb0ab042284cd3",
+        "bytes": 734
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_021362d0 kind:function(arm,size=0x6c) addr:0x021362d0",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213633c",
+          "from_site": "0x21363d4",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021362d0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021363d4 kind:arm_call to:0x021362d0 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021362d0",
+          "from_site": "0x21362f4",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021346a4",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021362f4 kind:arm_call to:0x021346a4 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021362d0",
+          "from_site": "0x2136314",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "func_020b1834",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136314 kind:arm_call to:0x020b1834 module:main"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021362d0",
+          "from_site": "0x2136328",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021354f0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136328 kind:arm_call to:0x021354f0 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021362d0",
+          "from_site": "0x2136330",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "Sound_PlayMenuEffect",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136330 kind:arm_call to:0x020a2ae8 module:main"
+        }
+      ],
+      "applied_anchor_incoming": [],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": null,
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_0213633c",
+      "module": "ov012",
+      "address": "0x213633c",
+      "size": 164,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_0213633c.c",
+        "sha256": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+        "bytes": 1083
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_0213633c kind:function(arm,size=0xa4) addr:0x0213633c",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_DispatchInputCommand",
+          "from_site": "0x2136624",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213633c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136624 kind:arm_call to:0x0213633c module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_DispatchInputCommand",
+          "from_site": "0x2136644",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213633c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136644 kind:arm_call to:0x0213633c module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213669c",
+          "from_site": "0x21366b8",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213633c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021366b8 kind:arm_call to:0x0213633c module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213633c",
+          "from_site": "0x2136358",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "Sound_PlayMenuEffect",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136358 kind:arm_call to:0x020a2ae8 module:main"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213633c",
+          "from_site": "0x213636c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213467c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213636c kind:arm_call to:0x0213467c module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213633c",
+          "from_site": "0x213638c",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "func_020b1834",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213638c kind:arm_call to:0x020b1834 module:main"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213633c",
+          "from_site": "0x21363a0",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134fd0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021363a0 kind:arm_call to:0x02134fd0 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213633c",
+          "from_site": "0x21363d4",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021362d0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021363d4 kind:arm_call to:0x021362d0 module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_DispatchInputCommand",
+          "from_site": "0x2136624",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213633c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136624 kind:arm_call to:0x0213633c module:overlay(12)",
+          "projected_caller": "NameEntry_DispatchInputCommand",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_DispatchInputCommand",
+          "from_site": "0x2136644",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213633c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136644 kind:arm_call to:0x0213633c module:overlay(12)",
+          "projected_caller": "NameEntry_DispatchInputCommand",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_0213633c",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_0213633c.c",
+            "sha256": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+            "bytes": 1083
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_0213633c.txt",
+            "sha256": "fe1de91c3f17720af6811932ca4504e7e2e85bddcee617b85838208aac73cd9f",
+            "bytes": 1093
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_0213633c.c",
+            "sha256": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+            "bytes": 1083
+          },
+          "module": "ov012",
+          "address": "0x213633c",
+          "size": 164,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_0213633c.hex",
+            "sha256": "527ba49c5c67a8b9ab425c9abfeb0f5f486d3ddb5f6d25458b4a385854129fd0",
+            "bytes": 329
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+        "current_sha256": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_021363e0",
+      "module": "ov012",
+      "address": "0x21363e0",
+      "size": 224,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_021363e0.c",
+        "sha256": "674bd903654fc7a4df7e190c6147acc9fede63e5fbc11809140cc2f31136f97e",
+        "bytes": 1015
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_021363e0 kind:function(arm,size=0xe0) addr:0x021363e0",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_TryCommitText",
+          "from_site": "0x21365cc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021363e0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021365cc kind:arm_call to:0x021363e0 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021363e0",
+          "from_site": "0x21363f8",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "MI_CpuFill8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021363f8 kind:arm_call to:0x02009594 module:main"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021363e0",
+          "from_site": "0x2136440",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "MI_CpuFill8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136440 kind:arm_call to:0x02009594 module:main"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021363e0",
+          "from_site": "0x2136488",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "func_020e6010",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136488 kind:arm_call to:0x020e6010 module:main"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021363e0",
+          "from_site": "0x2136490",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "func_020e5354",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136490 kind:arm_call to:0x020e5354 module:main"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021363e0",
+          "from_site": "0x21364a4",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213624c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021364a4 kind:arm_call to:0x0213624c module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_TryCommitText",
+          "from_site": "0x21365cc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021363e0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021365cc kind:arm_call to:0x021363e0 module:overlay(12)",
+          "projected_caller": "NameEntry_TryCommitText",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_021363e0",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_021363e0.c",
+            "sha256": "674bd903654fc7a4df7e190c6147acc9fede63e5fbc11809140cc2f31136f97e",
+            "bytes": 1015
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_021363e0.txt",
+            "sha256": "38cad6a6aed80137c4088a9091363b5282bfbcd3b4d4ad518d865f3aa6a17887",
+            "bytes": 644
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_021363e0.c",
+            "sha256": "674bd903654fc7a4df7e190c6147acc9fede63e5fbc11809140cc2f31136f97e",
+            "bytes": 1015
+          },
+          "module": "ov012",
+          "address": "0x21363e0",
+          "size": 224,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_021363e0.hex",
+            "sha256": "55c69d3202250c1b3f5e13cfb95b35c988ecdc91b19cb48fc8d43abda6b56148",
+            "bytes": 449
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "674bd903654fc7a4df7e190c6147acc9fede63e5fbc11809140cc2f31136f97e",
+        "current_sha256": "674bd903654fc7a4df7e190c6147acc9fede63e5fbc11809140cc2f31136f97e",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_021364c0",
+      "module": "ov012",
+      "address": "0x21364c0",
+      "size": 136,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_021364c0.c",
+        "sha256": "aab7379fd2de258b063c7d9a9974d257d7d9e81582f5031d6a6b0452c80844bc",
+        "bytes": 585
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_021364c0 kind:function(arm,size=0x88) addr:0x021364c0",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_TryDeleteCharacter",
+          "from_site": "0x213658c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021364c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213658c kind:arm_call to:0x021364c0 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_DispatchInputCommand",
+          "from_site": "0x2136690",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021364c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136690 kind:arm_call to:0x021364c0 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x21370bc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021364c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021370bc kind:arm_call to:0x021364c0 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021364c0",
+          "from_site": "0x21364cc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135c98",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021364cc kind:arm_call to:0x02135c98 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021364c0",
+          "from_site": "0x2136504",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135554",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136504 kind:arm_call to:0x02135554 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021364c0",
+          "from_site": "0x213650c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135ca8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213650c kind:arm_call to:0x02135ca8 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021364c0",
+          "from_site": "0x2136540",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135554",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136540 kind:arm_call to:0x02135554 module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_TryDeleteCharacter",
+          "from_site": "0x213658c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021364c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213658c kind:arm_call to:0x021364c0 module:overlay(12)",
+          "projected_caller": "NameEntry_TryDeleteCharacter",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_DispatchInputCommand",
+          "from_site": "0x2136690",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021364c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136690 kind:arm_call to:0x021364c0 module:overlay(12)",
+          "projected_caller": "NameEntry_DispatchInputCommand",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x21370bc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021364c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021370bc kind:arm_call to:0x021364c0 module:overlay(12)",
+          "projected_caller": "NameEntry_HandleWindowMessage",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_021364c0",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_021364c0.c",
+            "sha256": "aab7379fd2de258b063c7d9a9974d257d7d9e81582f5031d6a6b0452c80844bc",
+            "bytes": 585
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_021364c0.txt",
+            "sha256": "de4a145b4924e9d64c6f7eaa692cc343a63d3e854825d44ca341f061818f1454",
+            "bytes": 502
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_021364c0.c",
+            "sha256": "aab7379fd2de258b063c7d9a9974d257d7d9e81582f5031d6a6b0452c80844bc",
+            "bytes": 585
+          },
+          "module": "ov012",
+          "address": "0x21364c0",
+          "size": 136,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_021364c0.hex",
+            "sha256": "6f07fb83e4f627eaf3dee5146a6e51af2af1567b2e1228a82b6bd2949da7b50c",
+            "bytes": 273
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "aab7379fd2de258b063c7d9a9974d257d7d9e81582f5031d6a6b0452c80844bc",
+        "current_sha256": "aab7379fd2de258b063c7d9a9974d257d7d9e81582f5031d6a6b0452c80844bc",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_0213669c",
+      "module": "ov012",
+      "address": "0x213669c",
+      "size": 36,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_0213669c.c",
+        "sha256": "8c79d0a5f41acc4d8a17d9a4e9746383816bf69244a544ff873ab7f11aee879a",
+        "bytes": 267
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_0213669c kind:function(arm,size=0x24) addr:0x0213669c",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_ProcessInput",
+          "from_site": "0x2136bfc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213669c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136bfc kind:arm_call to:0x0213669c module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_0213669c",
+          "from_site": "0x21366b8",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213633c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021366b8 kind:arm_call to:0x0213633c module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_ProcessInput",
+          "from_site": "0x2136bfc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_0213669c",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136bfc kind:arm_call to:0x0213669c module:overlay(12)",
+          "projected_caller": "NameEntry_ProcessInput",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_0213669c",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_0213669c.c",
+            "sha256": "8c79d0a5f41acc4d8a17d9a4e9746383816bf69244a544ff873ab7f11aee879a",
+            "bytes": 267
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_0213669c.txt",
+            "sha256": "b0f987e788e294733c71eceb07ccd26f6dbb76448479d5bdbac86f625c7eceff",
+            "bytes": 492
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_0213669c.c",
+            "sha256": "8c79d0a5f41acc4d8a17d9a4e9746383816bf69244a544ff873ab7f11aee879a",
+            "bytes": 267
+          },
+          "module": "ov012",
+          "address": "0x213669c",
+          "size": 36,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_0213669c.hex",
+            "sha256": "82e67f3e8a2e7c4e56117fb8bc8c387008ecdfd8426039de1bada2ce31399a3e",
+            "bytes": 73
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "8c79d0a5f41acc4d8a17d9a4e9746383816bf69244a544ff873ab7f11aee879a",
+        "current_sha256": "8c79d0a5f41acc4d8a17d9a4e9746383816bf69244a544ff873ab7f11aee879a",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_021366c0",
+      "module": "ov012",
+      "address": "0x21366c0",
+      "size": 160,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_021366c0.c",
+        "sha256": "924e50333a1e0f5f045ee22b1d5fbd72574b3b859f1748f6199a8efa27e74f4e",
+        "bytes": 882
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_021366c0 kind:function(arm,size=0xa0) addr:0x021366c0",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02136760",
+          "from_site": "0x2136b34",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021366c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136b34 kind:arm_call to:0x021366c0 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_ProcessInput",
+          "from_site": "0x2136d1c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021366c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136d1c kind:arm_call to:0x021366c0 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x21370cc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021366c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021370cc kind:arm_call to:0x021366c0 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021366c0",
+          "from_site": "0x2136730",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021346e8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136730 kind:arm_call to:0x021346e8 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021366c0",
+          "from_site": "0x213673c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134fb8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x0213673c kind:arm_call to:0x02134fb8 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021366c0",
+          "from_site": "0x2136748",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135514",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136748 kind:arm_call to:0x02135514 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_021366c0",
+          "from_site": "0x2136754",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135af8",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136754 kind:arm_call to:0x02135af8 module:overlay(12)"
+        }
+      ],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_ProcessInput",
+          "from_site": "0x2136d1c",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021366c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136d1c kind:arm_call to:0x021366c0 module:overlay(12)",
+          "projected_caller": "NameEntry_ProcessInput",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x21370cc",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021366c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x021370cc kind:arm_call to:0x021366c0 module:overlay(12)",
+          "projected_caller": "NameEntry_HandleWindowMessage",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_021366c0",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_021366c0.c",
+            "sha256": "924e50333a1e0f5f045ee22b1d5fbd72574b3b859f1748f6199a8efa27e74f4e",
+            "bytes": 882
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_021366c0.txt",
+            "sha256": "f4f4900c26407e37df21575567a62a2ec572cbaaa7562095a75c1f64614da498",
+            "bytes": 479
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_021366c0.c",
+            "sha256": "924e50333a1e0f5f045ee22b1d5fbd72574b3b859f1748f6199a8efa27e74f4e",
+            "bytes": 882
+          },
+          "module": "ov012",
+          "address": "0x21366c0",
+          "size": 160,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_021366c0.hex",
+            "sha256": "8fca276a0c28863ac879f2c611d8ccab6d9837ff4a8316d6a29d89ad1fa2e3e8",
+            "bytes": 321
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "924e50333a1e0f5f045ee22b1d5fbd72574b3b859f1748f6199a8efa27e74f4e",
+        "current_sha256": "924e50333a1e0f5f045ee22b1d5fbd72574b3b859f1748f6199a8efa27e74f4e",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    },
+    {
+      "symbol": "func_ov012_02136760",
+      "module": "ov012",
+      "address": "0x2136760",
+      "size": 1012,
+      "mode": "arm",
+      "source": {
+        "path": "src/ov012/func_ov012_02136760.c",
+        "sha256": "8cc50969abea70b6b2f5f6525c54ad0179482a72199001398b5b618bf0c7703a",
+        "bytes": 4207
+      },
+      "registered_C": true,
+      "exact_symbol_row": "func_ov012_02136760 kind:function(arm,size=0x3f4) addr:0x02136760",
+      "incoming_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x2137304",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02136760",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02137304 kind:arm_call to:0x02136760 module:overlay(12)"
+        }
+      ],
+      "outgoing_qualified_refs": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02136760",
+          "from_site": "0x2136830",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02134d18",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136830 kind:arm_call to:0x02134d18 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02136760",
+          "from_site": "0x2136ae8",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02135ca0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136ae8 kind:arm_call to:0x02135ca0 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02136760",
+          "from_site": "0x2136b34",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_021366c0",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136b34 kind:arm_call to:0x021366c0 module:overlay(12)"
+        },
+        {
+          "from_module": "ov012",
+          "from_symbol": "func_ov012_02136760",
+          "from_site": "0x2136b3c",
+          "kind": "arm_call",
+          "to_module": "main",
+          "to_symbol": "Sound_PlayMenuEffect",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02136b3c kind:arm_call to:0x020a2ae8 module:main"
+        }
+      ],
+      "applied_anchor_incoming": [
+        {
+          "from_module": "ov012",
+          "from_symbol": "NameEntry_HandleWindowMessage",
+          "from_site": "0x2137304",
+          "kind": "arm_call",
+          "to_module": "ov012",
+          "to_symbol": "func_ov012_02136760",
+          "target_offset": 0,
+          "ambiguous": false,
+          "exact_relocation": "from:0x02137304 kind:arm_call to:0x02136760 module:overlay(12)",
+          "projected_caller": "NameEntry_HandleWindowMessage",
+          "projection_stage": "independently_reviewed_and_applied_ROM_pending"
+        }
+      ],
+      "applied_anchor_outgoing": [],
+      "prior_complete_model_candidate": {
+        "prior_complete_model": {
+          "symbol": "func_ov012_02136760",
+          "source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02136760.c",
+            "sha256": "8cc50969abea70b6b2f5f6525c54ad0179482a72199001398b5b618bf0c7703a",
+            "bytes": 4207
+          },
+          "brief": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/nameentry_support/func_ov012_02136760.txt",
+            "sha256": "9b3118c826502d12a7320f1dbe33a476640678b47112d681cb61c5dd1130bddf",
+            "bytes": 517
+          },
+          "current_source": {
+            "path": "src/ov012/func_ov012_02136760.c",
+            "sha256": "8cc50969abea70b6b2f5f6525c54ad0179482a72199001398b5b618bf0c7703a",
+            "bytes": 4207
+          },
+          "module": "ov012",
+          "address": "0x2136760",
+          "size": 1012,
+          "rom_envelope": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_02136760.hex",
+            "sha256": "c00d170fa00ef5a090dd0674d5220e9dcd83fca6a7bdaad72843c690ec954659",
+            "bytes": 2025
+          }
+        },
+        "source_exact_current_after_applied24": true,
+        "original_sha256": "8cc50969abea70b6b2f5f6525c54ad0179482a72199001398b5b618bf0c7703a",
+        "current_sha256": "8cc50969abea70b6b2f5f6525c54ad0179482a72199001398b5b618bf0c7703a",
+        "actual_alias_identifier_edits": 0,
+        "applied_stage": {
+          "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+          "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+          "bytes": 19484
+        },
+        "meaning": "Candidate reuse only, future fresh current brief required before body/declaration work."
+      },
+      "new_operation_name_proposed": null,
+      "selection_rationale": "Part of the connected deferred NameEntry edit/focus/control helper graph reached from the reviewed main/input/selection/commit/window anchors; no role inferred from address adjacency.",
+      "fresh_brief_required": true
+    }
+  ],
+  "selected_count": 21,
+  "remaining_deferred_count": 25,
+  "excluded_first24": [
+    "func_ov012_02135a10",
+    "func_ov012_02135b84",
+    "func_ov012_02135db8",
+    "func_ov012_02135f6c",
+    "func_ov012_02136210",
+    "func_ov012_02136548",
+    "func_ov012_02136594",
+    "func_ov012_021365d4",
+    "func_ov012_02136b54",
+    "func_ov012_02136ddc",
+    "func_ov012_02136e48",
+    "func_ov012_021331e0",
+    "func_ov012_02133294",
+    "func_ov012_021332dc",
+    "func_ov012_0213342c",
+    "func_ov012_02133460",
+    "func_ov012_02133494",
+    "func_ov012_021334e4",
+    "func_ov012_02133610",
+    "func_ov012_02133638",
+    "func_ov012_02133b28",
+    "func_ov012_02133c30",
+    "func_ov012_02133e14",
+    "func_ov012_02133f0c"
+  ],
+  "applied_anchor_names": [
+    {
+      "original_id": "func_ov012_02135a10",
+      "current_symbol": "NameEntry_PrepareTextSlotRow",
+      "projected_symbol": "NameEntry_PrepareTextSlotRow",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_02135b84",
+      "current_symbol": "NameEntry_WriteMessageCharacter",
+      "projected_symbol": "NameEntry_WriteMessageCharacter",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_02135db8",
+      "current_symbol": "NameEntry_UpdateTextSlotSelection",
+      "projected_symbol": "NameEntry_UpdateTextSlotSelection",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_02135f6c",
+      "current_symbol": "NameEntry_HandleTextSlotsMessage",
+      "projected_symbol": "NameEntry_HandleTextSlotsMessage",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_02136210",
+      "current_symbol": "NameEntry_CreateTextSlotsWindow",
+      "projected_symbol": "NameEntry_CreateTextSlotsWindow",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_02136548",
+      "current_symbol": "NameEntry_TryDeleteCharacter",
+      "projected_symbol": "NameEntry_TryDeleteCharacter",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_02136594",
+      "current_symbol": "NameEntry_TryCommitText",
+      "projected_symbol": "NameEntry_TryCommitText",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_021365d4",
+      "current_symbol": "NameEntry_DispatchInputCommand",
+      "projected_symbol": "NameEntry_DispatchInputCommand",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_02136b54",
+      "current_symbol": "NameEntry_ProcessInput",
+      "projected_symbol": "NameEntry_ProcessInput",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_02136ddc",
+      "current_symbol": "NameEntry_PollPendingWindow",
+      "projected_symbol": "NameEntry_PollPendingWindow",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_02136e48",
+      "current_symbol": "NameEntry_HandleWindowMessage",
+      "projected_symbol": "NameEntry_HandleWindowMessage",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_01_independent_b1_reviewed.tsv",
+        "sha256": "d73a28f6f67645b931a379111fe5caa343aafa2e0e4c8dab08ddb940f6b58c3a",
+        "bytes": 3385
+      }
+    },
+    {
+      "original_id": "func_ov012_021331e0",
+      "current_symbol": "CharaMake_GetOrCreateState",
+      "projected_symbol": "CharaMake_GetOrCreateState",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_02133294",
+      "current_symbol": "CharaMake_ReleaseState",
+      "projected_symbol": "CharaMake_ReleaseState",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_021332dc",
+      "current_symbol": "CharaMake_CreateWindows",
+      "projected_symbol": "CharaMake_CreateWindows",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_0213342c",
+      "current_symbol": "CharaMake_RequestWindowDestruction",
+      "projected_symbol": "CharaMake_RequestWindowDestruction",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_02133460",
+      "current_symbol": "CharaMake_DestroyWindows",
+      "projected_symbol": "CharaMake_DestroyWindows",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_02133494",
+      "current_symbol": "CharaMake_PollWindowDestruction",
+      "projected_symbol": "CharaMake_PollWindowDestruction",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_021334e4",
+      "current_symbol": "CharaMake_UpdateMessageText",
+      "projected_symbol": "CharaMake_UpdateMessageText",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_02133610",
+      "current_symbol": "CharaMake_ResetChoiceListPosition",
+      "projected_symbol": "CharaMake_ResetChoiceListPosition",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_02133638",
+      "current_symbol": "CharaMake_ApplyChoiceResult",
+      "projected_symbol": "CharaMake_ApplyChoiceResult",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_02133b28",
+      "current_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "projected_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_02133c30",
+      "current_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "projected_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_02133e14",
+      "current_symbol": "CharaMake_UpdateChoiceRowImages",
+      "projected_symbol": "CharaMake_UpdateChoiceRowImages",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    },
+    {
+      "original_id": "func_ov012_02133f0c",
+      "current_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "projected_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "projection_stage": "independently_reviewed_and_applied_ROM_pending",
+      "source_table": {
+        "path": "build/research/names/naming-pass1/charamake_recon_01_independent_sdk_reviewed.tsv",
+        "sha256": "3d975ae636be9357850b24b155ea0d80e93f403492e28ee23b8984c56b36a475",
+        "bytes": 3759
+      }
+    }
+  ],
+  "projections_are_actual_current_aliases": true,
+  "applied24_receipt": {
+    "path": "build/research/names/naming-pass1/ov012_charamake_nameentry_root_apply/receipt.json",
+    "sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+    "bytes": 19484
+  },
+  "prior46_deferrals": {
+    "path": "build/research/names/naming-pass1/ov012_recon_01_review8/deferred_or_ambiguous.tsv",
+    "sha256": "5d44cdcb691f11de618625dc5e25979ca2e8b9c7e20b3b6aca270ec8264d1407",
+    "bytes": 3629
+  },
+  "exact_original_deferred_table_retained": true,
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "27daa9e93baaa9fd734cd080cbdac768264d00e3fabb3ac105e851cee3be25b2",
+    "bytes": 583681
+  },
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "5f7ef07611487c78673dc0887299128b38e2d06917b69d5807bfb8dd2a243090",
+    "bytes": 135960
+  },
+  "canonical_or_registry_selected_decisions": [],
+  "prior_durable_maps": [
+    {
+      "path": "docs/research/names/actor_locals_01_map.tsv",
+      "sha256": "04650a16db88edea3ef8839071c7148d6bb56445adc0c977a267e03bc2198555",
+      "bytes": 119153,
+      "rows": 214
+    },
+    {
+      "path": "docs/research/names/actor_locals_02_map.tsv",
+      "sha256": "f6bfe1111300bc44b0d59d8949bcba5c8ca7951d240286b5453a192089bfd90f",
+      "bytes": 61969,
+      "rows": 120
+    },
+    {
+      "path": "docs/research/names/auction_locals_01_map.tsv",
+      "sha256": "6b477a0c203720b0b877af2ae6813cd990ad63bf2200df0a3d73cf3a903b97d5",
+      "bytes": 71745,
+      "rows": 119
+    },
+    {
+      "path": "docs/research/names/auction_locals_02_map.tsv",
+      "sha256": "a5209ffdc535f7ef8f08e531de429dd254a69778fea3bbf0997014704e2692fd",
+      "bytes": 96118,
+      "rows": 145
+    },
+    {
+      "path": "docs/research/names/clan_pub_locals_01_map.tsv",
+      "sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+      "bytes": 14283,
+      "rows": 68
+    },
+    {
+      "path": "docs/research/names/efx_curve_locals_02_map.tsv",
+      "sha256": "03b5b93c5321c8b6130fa57bc5b695c9f586df26d13abe5c39d90b3b9e2a7647",
+      "bytes": 37711,
+      "rows": 92
+    },
+    {
+      "path": "docs/research/names/efx_element_locals_01_map.tsv",
+      "sha256": "91b8ae0cf4a6aa915a1a6e64d51f6579b4c7ee63b0584f6521483d37f72a23c2",
+      "bytes": 8660,
+      "rows": 34
+    },
+    {
+      "path": "docs/research/names/efx_locals_01_map.tsv",
+      "sha256": "0899ba05e3247ebbfba6e217110652391dc7d7cf0f4559979ee4ecf56e582b25",
+      "bytes": 72190,
+      "rows": 133
+    },
+    {
+      "path": "docs/research/names/efx_locals_02_map.tsv",
+      "sha256": "5825c7ec2be5d88c4c8ba14a4ab07a9f73c4af4f380f3dd4b3282c3e121fd658",
+      "bytes": 91295,
+      "rows": 191
+    },
+    {
+      "path": "docs/research/names/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "bytes": 43859,
+      "rows": 125
+    },
+    {
+      "path": "docs/research/names/efx_node_locals_03_map.tsv",
+      "sha256": "31dd05ced10b4043c5cb9dd61b80b77ff83ec64a6ecfcc3dd83a3cf7d138718b",
+      "bytes": 78805,
+      "rows": 96
+    },
+    {
+      "path": "docs/research/names/heap_locals_02_map.tsv",
+      "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+      "bytes": 68426,
+      "rows": 149
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+      "bytes": 21879,
+      "rows": 61
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+      "bytes": 61309,
+      "rows": 84
+    },
+    {
+      "path": "docs/research/names/item_selector_locals_01_map.tsv",
+      "sha256": "99a18ebf6a80bc144e65610d74c518a19baefff868ee9306dc296aa59fc2c961",
+      "bytes": 214806,
+      "rows": 261
+    },
+    {
+      "path": "docs/research/names/locals_heap_map.tsv",
+      "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+      "bytes": 8290,
+      "rows": 43
+    },
+    {
+      "path": "docs/research/names/map_locals_01_map.tsv",
+      "sha256": "0056de91cb7154f273937cc68a2aadce0e3e8f3decd97604c7013ace0a674357",
+      "bytes": 118475,
+      "rows": 223
+    },
+    {
+      "path": "docs/research/names/math_locals_01_map.tsv",
+      "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+      "bytes": 135622,
+      "rows": 264
+    },
+    {
+      "path": "docs/research/names/menu_locals_01_map.tsv",
+      "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+      "bytes": 150480,
+      "rows": 217
+    },
+    {
+      "path": "docs/research/names/overlay_locals_01_map.tsv",
+      "sha256": "b4538d4374924eec6ec636892f4aa724ff984e718a436fd094d5bc5fc28eeb38",
+      "bytes": 59452,
+      "rows": 115
+    },
+    {
+      "path": "docs/research/names/render_locals_01_map.tsv",
+      "sha256": "ae726d4d012a828bcf1700cf41464cd8a068e3869bf8c77552524291a9cbcb50",
+      "bytes": 75434,
+      "rows": 230
+    },
+    {
+      "path": "docs/research/names/render_locals_02_map.tsv",
+      "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+      "bytes": 140541,
+      "rows": 228
+    },
+    {
+      "path": "docs/research/names/runtime_locals_01_map.tsv",
+      "sha256": "e055cf39010c9bc75a8379c4d01b7addfc3f803a4943b14d7b203d576e5cc3a5",
+      "bytes": 375,
+      "rows": 1
+    },
+    {
+      "path": "docs/research/names/save_menu_locals_01_map.tsv",
+      "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+      "bytes": 10542,
+      "rows": 66
+    },
+    {
+      "path": "docs/research/names/script_locals_02_map.tsv",
+      "sha256": "e59b3aeb4b68c4819d2da873f5a9c280814d3b4a145fdd93a985a25a16ad0f27",
+      "bytes": 88491,
+      "rows": 149
+    },
+    {
+      "path": "docs/research/names/sdk_locals_01_map.tsv",
+      "sha256": "fb5dc68bf1e912542b5ee231a8dd69d0365d85a32bda1cb8152397ad84927dd8",
+      "bytes": 21404,
+      "rows": 166
+    },
+    {
+      "path": "docs/research/names/sdk_locals_02_map.tsv",
+      "sha256": "b3bf2167c3dd688770ca4cf697cc77ff84db4aa630e0d47f4814fcd5c4f8af10",
+      "bytes": 26132,
+      "rows": 181
+    },
+    {
+      "path": "docs/research/names/sdk_locals_03_map.tsv",
+      "sha256": "bde714847bb559061c6f6371d951c86fab9e74efe3edb1ab3cab501d37319578",
+      "bytes": 104295,
+      "rows": 196
+    },
+    {
+      "path": "docs/research/names/sound_locals_01_map.tsv",
+      "sha256": "c71399f5b307e1345b98b9fd234a66c8bf6a8ac4e3afe36db49570b1feb13598",
+      "bytes": 134846,
+      "rows": 263
+    },
+    {
+      "path": "docs/research/names/sound_locals_02_map.tsv",
+      "sha256": "ea35cf47e94eeaa8f37e76dc590dffcca84b4ca8a1cbbb5f86a224c2449cda2f",
+      "bytes": 71930,
+      "rows": 153
+    },
+    {
+      "path": "docs/research/names/transform_locals_01_map.tsv",
+      "sha256": "4ebb67d8ac4092b4f1971a4368eadb4886440d1257834a23109445dff8645977",
+      "bytes": 78752,
+      "rows": 168
+    },
+    {
+      "path": "docs/research/names/ui_locals_01_map.tsv",
+      "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+      "bytes": 166140,
+      "rows": 310
+    },
+    {
+      "path": "docs/research/names/ui_locals_02_map.tsv",
+      "sha256": "11cfd3c681942cc2908c097e3711203c10f44cc6488d1309ab8dd3498dcf265d",
+      "bytes": 24008,
+      "rows": 146
+    },
+    {
+      "path": "docs/research/names/ui_locals_03_map.tsv",
+      "sha256": "ee1db51ccb296d6096a28f9b6457f38c8a4af150ae566b6292f4104458e330fe",
+      "bytes": 84095,
+      "rows": 444
+    },
+    {
+      "path": "docs/research/names/ui_locals_04_map.tsv",
+      "sha256": "110b8eb19c951cc545ce19fcc06f2691091adbe95409c40994d08231e0204ec7",
+      "bytes": 59157,
+      "rows": 275
+    },
+    {
+      "path": "docs/research/names/ui_locals_05_map.tsv",
+      "sha256": "dbe901650e697a7c7a13d11ee6ebea6be8aa094db8fd03310724069fc3b45eb5",
+      "bytes": 29734,
+      "rows": 135
+    },
+    {
+      "path": "docs/research/names/unit_locals_02_map.tsv",
+      "sha256": "41abb5e2a1655c70626b50c1f8f61399f62adb54d0739e590ea0e207462dccaa",
+      "bytes": 41438,
+      "rows": 154
+    },
+    {
+      "path": "docs/research/names/unit_locals_03_map.tsv",
+      "sha256": "5111227a790ced1a7fa064b0404af7fd6b87224dc9575ebf9203c5b257d02e6c",
+      "bytes": 16978,
+      "rows": 67
+    },
+    {
+      "path": "docs/research/names/unit_locals_04_map.tsv",
+      "sha256": "db0ced0bdd81cf4aabddc982f1868e3139171e16955aef65e64d7cd5c38a1f57",
+      "bytes": 56400,
+      "rows": 161
+    },
+    {
+      "path": "docs/research/names/unit_locals_05_map.tsv",
+      "sha256": "e4a4194290d0c59ab1dbc691e554b389667455fcde8ae64e6df3ea4f4ccadce8",
+      "bytes": 72902,
+      "rows": 200
+    },
+    {
+      "path": "docs/research/names/unit_locals_06_map.tsv",
+      "sha256": "5dc2e3c424bbb6d088631044acfd9faa8529c5e5794c2634d66cf67ecd4568b9",
+      "bytes": 33773,
+      "rows": 151
+    },
+    {
+      "path": "docs/research/names/unit_locals_07_map.tsv",
+      "sha256": "3c9f7548c28874d3f78bb33078f9f78cc50405474aff2393d06813bc36de0df2",
+      "bytes": 61558,
+      "rows": 242
+    },
+    {
+      "path": "docs/research/names/unit_locals_08_map.tsv",
+      "sha256": "bf3207dee780d72e547a4d745b56c1a75bf85916e80277d9cb7c9314898ab71c",
+      "bytes": 87766,
+      "rows": 378
+    },
+    {
+      "path": "docs/research/names/unit_locals_09_map.tsv",
+      "sha256": "fea6597493c99cfd75da659b5f87e1b255736d2eaaefc4eac7aab37b8c1b2819",
+      "bytes": 139000,
+      "rows": 359
+    },
+    {
+      "path": "docs/research/names/vm_locals_01_map.tsv",
+      "sha256": "067ab5e7f7de3dc29414cc449b28ae7dd247ca75bf2fae7d269dd1cf4ed62502",
+      "bytes": 42554,
+      "rows": 180
+    },
+    {
+      "path": "docs/research/names/worldmap_locals_01_map.tsv",
+      "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+      "bytes": 24753,
+      "rows": 153
+    }
+  ],
+  "prior_durable_map_count": 46,
+  "prior_selected_binding_rows": [],
+  "historical_global_decision_payloads_screened": 217,
+  "historical_selected_rows": [],
+  "metadata_history_limit": "Current canonical(all rows including drops),registry,durablemaps and explicit current historical/proposal observations checked; broader shared-history advisory still required before naming.",
+  "all21_module_symbol_inputs": [
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "bytes": 1282
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "bytes": 3768
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "00b92d646cacdb56c72bfaee1208073fdc1f0838ccec72663d922a1d7d1f719d",
+      "bytes": 11397
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+      "bytes": 13890
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "bytes": 5629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "bytes": 3285
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "bytes": 23855
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "bytes": 6220
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "bf0880ad0ce19d26ba9500e01c3c945cc59df0be481f697f4ddadf0956d8b32d",
+      "bytes": 1863
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+      "bytes": 1259
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "b8b5915126537a3e697aee37418e8da6c8a6803848d6cbc20eee0b21cc46b716",
+      "bytes": 16502
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "e0d608cdcb37d14c50c9e9433ea68bade1341bed42ccc2bb6f73e869548d7ee4",
+      "bytes": 6480
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "bytes": 11894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "bytes": 629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+      "bytes": 479351
+    }
+  ],
+  "qualified_relocation_inputs": [
+    {
+      "path": "config/usa/arm9/dtcm/relocs.txt",
+      "sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca",
+      "bytes": 1144
+    },
+    {
+      "path": "config/usa/arm9/itcm/relocs.txt",
+      "sha256": "74b89cf2a42a67eef20c725ee07fe06b31284087326068e97b764ff22d331e95",
+      "bytes": 10928
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/relocs.txt",
+      "sha256": "70a64f0e7b54e6609d52976112ea6d32b5b0d5b3d0a802ebab7e4130ed860606",
+      "bytes": 21754
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/relocs.txt",
+      "sha256": "dd6b4c1506d840201fa4beeb749f63efdbf15fc2f0700715093305827f19e510",
+      "bytes": 2296
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/relocs.txt",
+      "sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+      "bytes": 84894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/relocs.txt",
+      "sha256": "7b1b5d091bf3fc781cb2c8627dbbcb17faa471e81dc8dd197da817cb1efa4840",
+      "bytes": 76522
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/relocs.txt",
+      "sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+      "bytes": 47916
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/relocs.txt",
+      "sha256": "81f9413a656b9443c3e4cc16841be1c449fb27655c2e9be89513e16bce43035e",
+      "bytes": 23722
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/relocs.txt",
+      "sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+      "bytes": 99894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/relocs.txt",
+      "sha256": "b7ef90a981ab17b4a7ee3b4f0c6c640f8cac393c49bd1cdc976daa2c0881a380",
+      "bytes": 50132
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/relocs.txt",
+      "sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb",
+      "bytes": 20978
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/relocs.txt",
+      "sha256": "70cc5ce0f2443f7cdbb4163fab5831927785a993df14fbb0bb12bbc5597a21a6",
+      "bytes": 26574
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/relocs.txt",
+      "sha256": "998d20a5e38920300244046a98758543abe59ca782ba793214e0e804b7eb1513",
+      "bytes": 128086
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/relocs.txt",
+      "sha256": "a910231c1c8ec4525c255a7d045520bd796c26204a8e5877e10fef7e04518e0d",
+      "bytes": 27675
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/relocs.txt",
+      "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+      "bytes": 46650
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/relocs.txt",
+      "sha256": "ae96853b98afb0dd5c968301a98ecd3e5951e8f1a53754c069f0133edf53484b",
+      "bytes": 2436
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/relocs.txt",
+      "sha256": "4d3080be8ce99954a18fb0dc36e62c886a15cb0f0979132876d82c1a0595665a",
+      "bytes": 3078
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+      "bytes": 1805378
+    }
+  ],
+  "registration_input": {
+    "path": "config/usa/arm9/overlays/ov012/delinks.txt",
+    "sha256": "a2b4e2c3ef5822255c4551fa4f444e6f71b35faf0718bf4eb37c0b32b552eb16",
+    "bytes": 7815
+  },
+  "prior31_model_input": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/models.json",
+    "sha256": "79424d9ec858c1b3c2551cf0976dce989542eef80952373244eaea9d961249bd",
+    "bytes": 39175
+  },
+  "prior_complete_selected_model_candidates": 10,
+  "fresh_current_brief_request": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_targets.txt",
+    "sha256": "2151fd3b400ffd3d929fcba1f63534af007932b72f08094c9e3723cfdeda5829",
+    "bytes": 420
+  },
+  "new_body_or_declaration_reads": 0,
+  "new_names_or_source_variants": 0,
+  "compiler_native_cache_Git_source_or_production_actions": 0,
+  "source_stage": "Current physical/config hashes plus exact Root24-applied receipt. Both cohorts are independently reviewed/applied/native-matched; full ROM gate remains pending. Prior pending-only metadata guard failed before output and is separately preserved."
+}

@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_FROZEN_NAMEENTRY21_FUNCTION_ALIASES",
+  "blockers": [],
+  "functions": 21,
+  "globals": 0,
+  "drop_or_fix": 0,
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/reviewed.tsv",
+    "sha256": "44180f021d7a87e6360fdf76cd28a2a31ec8aa6040075fad688c0d91f848dd54",
+    "bytes": 5887
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_author/final_metadata.json",
+    "sha256": "78a03fbca23c52331f4feb8b44b81ccb02142b9c7f13ac91231688a23d0ebc19",
+    "bytes": 3874
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/proofs.json",
+    "sha256": "73c8f91d2e816b02ec749d20ef409a5016926841347f035bbbb1d41a8c2e9042",
+    "bytes": 2049
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/report.md",
+    "sha256": "f8cb32ccc236a463dea51dfbaa3bd887f27b1278cdf86ec472bbee71f15d2dcb",
+    "bytes": 3566
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/requirements.json",
+    "sha256": "6e0314834238d459caa01c36a10ee3661262086d828701f152784e9b3d6f03ca",
+    "bytes": 4153
+  },
+  "individual_decisions": [
+    {
+      "old": "func_ov012_02134124",
+      "new": "NameEntry_PollChildDestruction",
+      "decision": "approve",
+      "reason": "ReturnsNULL forNULL; returns the same child while raw completion bit3 is clear, otherwise calls UiObj_Destroy and returnsNULL. Main stores the returned pointer during sequential child teardown; no Boolean return or all-child completion guarantee."
+    },
+    {
+      "old": "func_ov012_02134164",
+      "new": "NameEntry_RequestWindowDestruction",
+      "decision": "approve",
+      "reason": "Destroys immediately when raw completion bit3 is set; otherwise requests the existing close flags when needed and sets deferred-destroy bit4. NULL is a no-op; exact flag ordering and deferred path stay unchanged."
+    },
+    {
+      "old": "func_ov012_021346e8",
+      "new": "NameEntry_SetKeyboardFocus",
+      "decision": "approve",
+      "reason": "A -1 in either coordinate clears the three stored focus values; other valid signed row/column indices set both and their linear index and invoke the existing list-position helper. Preserves lower/upper guards and does not promise scroll/input completion."
+    },
+    {
+      "old": "func_ov012_02134d18",
+      "new": "NameEntry_GetKeyboardGridDimensions",
+      "decision": "approve",
+      "reason": "Copies raw byte+87 and+88 into optional u32 output pointers, as consumed as row/column counts by the actual grid input/focus paths; adds no dimension validation or signedness repair."
+    },
+    {
+      "old": "func_ov012_02134d34",
+      "new": "NameEntry_GetKeyboardMessageId",
+      "decision": "approve",
+      "reason": "Bounds-checks signed row/column against the two grid count bytes, then returns row*columnCount+column plus the message base selected by two raw layout indices; invalid coordinates return0xffff. Raw table indices/u16 wrapping remain."
+    },
+    {
+      "old": "func_ov012_02134fb8",
+      "new": "NameEntry_SetLayoutSelectorFocus",
+      "decision": "approve",
+      "reason": "Stores a signed focus index below3 and refreshes the three-choice layout selector visuals. Negative values are preserved rather than restricted to-1; current selected layout byte is not changed."
+    },
+    {
+      "old": "func_ov012_02135514",
+      "new": "NameEntry_SetActionFocus",
+      "decision": "approve",
+      "reason": "Stores a signed focus index below2 and refreshes the two-action visuals. Original negative values and missing lower/NULL guards remain; action execution remains controlled by parent handlers."
+    },
+    {
+      "old": "func_ov012_0213552c",
+      "new": "NameEntry_SetActionInputBlocked",
+      "decision": "approve",
+      "reason": "Assigns the low bit of the supplied value to the action input gate and refreshes action visuals; the complete action input handler returns when that bit is set. NULL guards only the store, not the following refresh."
+    },
+    {
+      "old": "func_ov012_02135554",
+      "new": "NameEntry_SetActionAlternateVisual",
+      "decision": "approve",
+      "reason": "Sets or clears indexed bit1<<i based on nonzero input and refreshes action images; the renderer uses that bit only to choose the alternate element-ID pair. This is not an action-input disable operation; unbounded shift and NULL behavior remain."
+    },
+    {
+      "old": "func_ov012_02135af8",
+      "new": "NameEntry_SetTextSlotFocus",
+      "decision": "approve",
+      "reason": "For a signed index below capacity, stores remembered focus and updates the byte cursor only when nonnegative. No lower bound is added; focus-1 remains the input-handler sentinel."
+    },
+    {
+      "old": "func_ov012_02135c98",
+      "new": "NameEntry_GetTextSlotCount",
+      "decision": "approve",
+      "reason": "Returns byte+85 used as the slot loop/display count. This is not entered-character length; initialization can set it to9 even when slots contain the raw blank marker."
+    },
+    {
+      "old": "func_ov012_02135ca0",
+      "new": "NameEntry_GetTextCursorIndex",
+      "decision": "approve",
+      "reason": "Returns byte+87 used by text write/delete/navigation as the current slot cursor; no validity or remembered-focus guarantee."
+    },
+    {
+      "old": "func_ov012_02135ca8",
+      "new": "NameEntry_HasNonBlankSlot",
+      "decision": "approve",
+      "reason": "Scans the first byte of each indexed two-byte slot and returns1 when it differs from raw blank marker1, otherwise0. The exact classifier is equality-to1; zero or other values count as nonblank, with no text validation."
+    },
+    {
+      "old": "func_ov012_0213624c",
+      "new": "NameEntry_SetInputBlocked",
+      "decision": "approve",
+      "reason": "Writes the supplied low bit into the four nonnull interactive child gates, using the action refresh setter for that child. All four actual handlers return when gated; this doesnot disable global hardware polling or infer wider flag policy."
+    },
+    {
+      "old": "func_ov012_021362d0",
+      "new": "NameEntry_SetKeyboardVariant",
+      "decision": "approve",
+      "reason": "On a changed raw secondary selector, forwards it to the keyboard variant updater through physical r1 despite the one-operand C declaration, refreshes existing child state/action visuals, plays sound1 and stores the byte. No language/case meaning or new bounds guarantee."
+    },
+    {
+      "old": "func_ov012_0213633c",
+      "new": "NameEntry_SetKeyboardLayout",
+      "decision": "approve",
+      "reason": "On changed raw primary selector, updates the keyboard and three-choice selector children, invalidates existing list state and stores the byte; applies the existing table limit to the secondary selector and may reset it. No alphabet/language interpretation."
+    },
+    {
+      "old": "func_ov012_021363e0",
+      "new": "NameEntry_BeginCommitMessage",
+      "decision": "approve",
+      "reason": "Builds the existing message config for raw mode0/1, creates and starts the pending message object, stores its pointer, clears the signed result, gates child input and enters raw state3. Preserves zero-C-operand physical-r0 opener and commit-before-message ordering."
+    },
+    {
+      "old": "func_ov012_021364c0",
+      "new": "NameEntry_RefreshActionAvailability",
+      "decision": "approve",
+      "reason": "Sets parent delete/commit gate bits from the actual slot-count/nonblank predicates and forwards their inverse to the two action visual flags. Doesnot validate persistent text or alter callback policy."
+    },
+    {
+      "old": "func_ov012_0213669c",
+      "new": "NameEntry_HandleLayoutSelectionRequest",
+      "decision": "approve",
+      "reason": "For exact command0x10000005 and a requested value unequal to stored primary selector, forwards its low byte to the layout setter; all other requests are ignored. Comparison-before-truncation remains unchanged."
+    },
+    {
+      "old": "func_ov012_021366c0",
+      "new": "NameEntry_SetInputFocus",
+      "decision": "approve",
+      "reason": "Routes one packed or scalar focus value to selected group0..3 and -1 to the others, then stores the raw group byte. Unsupported groups still clear every child focus and are stored without validation; mixed prototypes remain."
+    },
+    {
+      "old": "func_ov012_02136760",
+      "new": "NameEntry_NavigateInputFocus",
+      "decision": "approve",
+      "reason": "Routes a cross-group focus request through existing grid dimensions, static boundary tables and cached positions, applies the result and plays sound8 on its accepted path. Preserves raw direction/group values, truncation, unchecked tables and partially undefined unsupported branches."
+    }
+  ],
+  "production_application_or_ROM_gate_claimed": false
+}

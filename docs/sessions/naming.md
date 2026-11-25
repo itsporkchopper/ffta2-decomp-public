@@ -7,8 +7,8 @@ Latest main 9dec009f. Both original ROM gates passed direct byte comparison
 this turn. All 7626 functions and 1508502 code bytes remain matched.
 The original ROM SHA-1 is 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-With pending Title names: 3545 named symbols, 3520 registry entries, 3128
-canonical rows with 3040 accepts and 88 historical drops, and 7910 primary bindings
+With pending Title and Name Entry names: 3566 named symbols, 3541 registry
+entries, 3149 canonical rows with 3061 accepts and 88 historical drops, and 7910 bindings
 across 46 scope maps.
 
 Save Menu's 66 scoped bindings and seven UI message templates landed at
@@ -25,8 +25,8 @@ Next independent reviews and proposal work:
   declarations/native receipt bd7d7723. SDK reviews after the Title seal.
 - Title14 is reviewed and applied. Fifteen native matches, receipt
   34379cc2. Full ROM gate pending.
-- Name Entry follow-on21, native receipt ae5d5903 and fresh direct support
-  receipt ffced475. B1 is developing names and precise holds.
+- Name Entry follow-on21 is reviewed and applied. Thirty-two native matches,
+  receipt 8f3f404a. Full ROM gate pending.
 
 Root owns native checks, Git, config, caches, and docs. Investigators
 write ignored evidence. Keep types, layouts, control flow, and ABI exact.

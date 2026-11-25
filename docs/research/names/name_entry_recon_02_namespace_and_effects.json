@@ -1,0 +1,570 @@
+{
+  "status": "PASS_FUTURE21_STATIC_NAMESPACE_AND_SOURCE_INVERSE",
+  "table": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_author/out.tsv",
+    "sha256": "44180f021d7a87e6360fdf76cd28a2a31ec8aa6040075fad688c0d91f848dd54",
+    "bytes": 5887
+  },
+  "all_kind_symbol_tables": [
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "bytes": 1282
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "bytes": 3768
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "00b92d646cacdb56c72bfaee1208073fdc1f0838ccec72663d922a1d7d1f719d",
+      "bytes": 11397
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+      "bytes": 13890
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "bytes": 5629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "bytes": 3285
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "bytes": 23855
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "bytes": 6220
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "bf0880ad0ce19d26ba9500e01c3c945cc59df0be481f697f4ddadf0956d8b32d",
+      "bytes": 1863
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "95bb6770d77369c9b9de860b30ff6852b7f069a61623a676c0c61e9b69dc4a17",
+      "bytes": 1404
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "b8b5915126537a3e697aee37418e8da6c8a6803848d6cbc20eee0b21cc46b716",
+      "bytes": 16502
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "e0d608cdcb37d14c50c9e9433ea68bade1341bed42ccc2bb6f73e869548d7ee4",
+      "bytes": 6480
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "bytes": 11894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "bytes": 629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+      "bytes": 479351
+    }
+  ],
+  "all_kind_symbol_count": 9958,
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "28b69ca20ffffb0c0b8572c5bf7ed347927c18877f3a1c0e5b5cdde5f3abca2c",
+    "bytes": 587964
+  },
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "931182c5c276c5c5e0ed75150b3d853230c74b311bd269515f3de1a4fccebc2e",
+    "bytes": 136665
+  },
+  "canonical_target_decisions": 0,
+  "existing_name_path_or_casefold_collisions": [],
+  "all_affected_containers_in58": true,
+  "effects": [
+    {
+      "path": "src/ov012/NameEntry_DispatchInputCommand.c",
+      "source_sha256": "f2aacaeb6352e2dc621e7dbefc03c8dcbbfcc7352642f27db97bc0e41edd6eea",
+      "projected_sha256": "05595d7067805d1e7472a29aacc7c972c2d622fd13881f577c67c73da9a33ab2",
+      "identifier_edits": 7,
+      "identifier_offsets": [
+        244,
+        286,
+        434,
+        724,
+        829,
+        930,
+        1109
+      ]
+    },
+    {
+      "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "source_sha256": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+      "projected_sha256": "9e03cd3925a2b21500e8c37557b13a5ef02018b411f112f6e7ab7b6ac8d86a12",
+      "identifier_edits": 10,
+      "identifier_offsets": [
+        1432,
+        1475,
+        1513,
+        1600,
+        1811,
+        3866,
+        3905,
+        3941,
+        4588,
+        6081
+      ]
+    },
+    {
+      "path": "src/ov012/NameEntry_PollPendingWindow.c",
+      "source_sha256": "b243394dca4963641a590f4d4a23eb0c50c9edc44b4329f260d6b7063fd1456f",
+      "projected_sha256": "7eb985313fa2a9f8b0bf8cc110457f41baeaa5f59e63b45a36549015b45333b1",
+      "identifier_edits": 4,
+      "identifier_offsets": [
+        224,
+        262,
+        508,
+        573
+      ]
+    },
+    {
+      "path": "src/ov012/NameEntry_ProcessInput.c",
+      "source_sha256": "3792393eedd36172981e8225d83e1aafdf1934be4fa607b8bd0aa38bde730581",
+      "projected_sha256": "1131283cd3323a3bc1c761486655c1ad53c4bc813115be3f88898ed906789299",
+      "identifier_edits": 4,
+      "identifier_offsets": [
+        783,
+        945,
+        1612,
+        3002
+      ]
+    },
+    {
+      "path": "src/ov012/NameEntry_TryCommitText.c",
+      "source_sha256": "909576d05f4c274bd337019f067b241f183807f47bd2d9471d263c8b70b802be",
+      "projected_sha256": "e55d38922b7945763094a1f915bec36bc99d2c6c1cbb7c478a461d8d1d387f5e",
+      "identifier_edits": 2,
+      "identifier_offsets": [
+        232,
+        442
+      ]
+    },
+    {
+      "path": "src/ov012/NameEntry_TryDeleteCharacter.c",
+      "source_sha256": "c08ee424a753433b7ea06da818137f137a81c80d3f1fcac5dd4c9a78840f68d7",
+      "projected_sha256": "42a37b7a94e10a3b51108d1795dd04119d18741b778d3cd5d88750852862c630",
+      "identifier_edits": 2,
+      "identifier_offsets": [
+        237,
+        484
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02134124.c",
+      "source_sha256": "65146380851b08f1b88687bde91ffa35879bb31a497808e948734f92195d3158",
+      "projected_sha256": "cdc2204467f9bc3a49fd39028e758dd8a6dd35298e6fe6f9d92712f1ae56370a",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        204
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02134164.c",
+      "source_sha256": "fe4eec002b1b57f0393c8827d1dbc6f8c9e32d16aa3d52b78a741907b72b50cf",
+      "projected_sha256": "05a26a44db9c5417bc3536c6c65ff35c2e9bfaac9be819d0715ccdef2574cf34",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        214
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_021346e8.c",
+      "source_sha256": "f5f56203e0940ecab3d238648474dc01effff9f991052df9acace48af05aa719",
+      "projected_sha256": "b8ae2764a32c344ed4836433995dc34e6bbd9a0edad62ec62025adefcd427362",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        183
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02134924.c",
+      "source_sha256": "688ec8052de587453644cd80524099ef693e738a77d5aeaadd0d5547d2f67f96",
+      "projected_sha256": "aee27306bdeb2ac3c1f2fdc2443499ad630f12664ff9d341e7fc601ae8b3bcee",
+      "identifier_edits": 3,
+      "identifier_offsets": [
+        1565,
+        3121,
+        3722
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02134d18.c",
+      "source_sha256": "78b05c3eaf8d3041dc2c6c55b6c77c039248b10b871720a562ebde0372e65460",
+      "projected_sha256": "eb7a36e9bd5b60bce6194de9b1d54e035703621bf459d85972477caa14c7d6bc",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        25
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02134d34.c",
+      "source_sha256": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+      "projected_sha256": "5cd2d7482687118a34dad34e876590a312ba0258a4db51243a00e0f62b4e325d",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        89
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02134fb8.c",
+      "source_sha256": "a1e674241d4b621885948c537ad77f976ebea8376b6901dcfcfbf924ee95f07f",
+      "projected_sha256": "ec948dc765d76555b237ce1bec68b503324af1d829f39d6de8e4a2cab5874508",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        65
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02134fd0.c",
+      "source_sha256": "6cd1355c3b50d5d22ed74dd6b342f9361d4465d166ee175ceb061890481635a0",
+      "projected_sha256": "fa99952b37b07b62f9992707e18f64fb05b1f8fd2b8ced74f8819070f2349888",
+      "identifier_edits": 2,
+      "identifier_offsets": [
+        71,
+        347
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02135218.c",
+      "source_sha256": "6dbe93daacbb5428e2a4a568e21a35b4dd91e328b2e925e77501613617c034cf",
+      "projected_sha256": "12b3ff701b9b5a13ceef1f45c99cf946cafee46e811a901b975edc44fd1954ec",
+      "identifier_edits": 2,
+      "identifier_offsets": [
+        989,
+        1562
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02135514.c",
+      "source_sha256": "f6222c1f7c3d989437990d17501f006c33dfd7264aea02c7cd7ce07c159c6108",
+      "projected_sha256": "9078e7b4496cad7a694e955c8769bce7a697f7d6057ec6386792d47df2649cdc",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        65
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_0213552c.c",
+      "source_sha256": "988651bd03232c89a41a4c39f81076f401e7a98534dcbe2680cfb9a01bd4dda9",
+      "projected_sha256": "44ab641c341fc3a07654e8e3372f7272c0dad3bc98fa5a52e32149ff9b66d46d",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        142
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02135554.c",
+      "source_sha256": "a3a1154a32f931f49492a79d4825cd675b865ce4ba2c0803ab7faf95a40637b5",
+      "projected_sha256": "1559b90f9bda7fe33ae37ee793111f338698310e2cb5a16f74319be3640d384f",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        65
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02135588.c",
+      "source_sha256": "76448421c9f39a7a5f2306e30d151d5daa27ca7109ac00823dab03be5ff35aa5",
+      "projected_sha256": "78aac3ef98498a7395708fff0a7bc3683ed75781b94d090e4ffd1da4e7f32550",
+      "identifier_edits": 2,
+      "identifier_offsets": [
+        260,
+        1722
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02135828.c",
+      "source_sha256": "5f41ccb0432726b5300a83f84b0ec1d49c404cc0116f9590a286d6cd6aa1ec54",
+      "projected_sha256": "b9aa6abd2ce1556671aae6cf9ec07a93e7c1264be34308ba0d3a5524087450a1",
+      "identifier_edits": 4,
+      "identifier_offsets": [
+        964,
+        1007,
+        1579,
+        1618
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02135af8.c",
+      "source_sha256": "c25076666c6fccb003b63d4c38f2444711b6da57af55866646ded15641e95953",
+      "projected_sha256": "1cb832ec113ee02f2e33935b096962f10f0fdff74548021ae08622d909fc019f",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        25
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02135c98.c",
+      "source_sha256": "d88229e0e641dd7712a019b277cabc46ad1fed85d611ee0c70d86aaa5d34c75e",
+      "projected_sha256": "eda266da115409cccf17ba061c422f04969646cfa871a2de776f15baef52bbb3",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        24
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02135ca0.c",
+      "source_sha256": "9bb2ce4a0479e88092e4ad2116f9ffd1961f9c9ea90e4e40496491e0caebc76b",
+      "projected_sha256": "5c1197fb054573ab438cdfc27401e8d2e95ed80e47bca1af2ef61fc3c22b31a1",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        24
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02135ca8.c",
+      "source_sha256": "ed2457858ee2dd1e2b6f1ee2d168faf8ac9de13a2e1a0a32e76cf03fd16c54ac",
+      "projected_sha256": "097ae5f97ace72f7a4a9a33ded57bde0b27a7ef209d792bcbdbc57ac65e25268",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        91
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_0213624c.c",
+      "source_sha256": "fbeacf46eb0dbb0fedd4275151c3fa56b53dd3955c5a50f47214aed5654fd652",
+      "projected_sha256": "ed7cc7c8da2e3561c4ed44f456145eca255746a4a6054d0442a5b1bd87c3a1ab",
+      "identifier_edits": 3,
+      "identifier_offsets": [
+        205,
+        245,
+        409
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_021362d0.c",
+      "source_sha256": "6f0083b503ee9e3c2887a84955b846a69d0eb59c6bd8ba45fdfb0ab042284cd3",
+      "projected_sha256": "366af914623fe18a4a0329fefc9738dfe4e401c8b81b8dec6f198b63d68076f5",
+      "identifier_edits": 1,
+      "identifier_offsets": [
+        354
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_0213633c.c",
+      "source_sha256": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+      "projected_sha256": "45b2f37973922b56dd80ee137f35bb608a0953cd05f4a18dc84e970faff72606",
+      "identifier_edits": 3,
+      "identifier_offsets": [
+        432,
+        507,
+        1047
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_021363e0.c",
+      "source_sha256": "674bd903654fc7a4df7e190c6147acc9fede63e5fbc11809140cc2f31136f97e",
+      "projected_sha256": "35ba97d8640f55a9860700c5c89a2f14b82d80822397b36f083c03c4b3a44941",
+      "identifier_edits": 3,
+      "identifier_offsets": [
+        402,
+        442,
+        969
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_021364c0.c",
+      "source_sha256": "aab7379fd2de258b063c7d9a9974d257d7d9e81582f5031d6a6b0452c80844bc",
+      "projected_sha256": "7ca1d269e12196d2676453d41c7f56f3c1a193af61db7de18bc5043b256dc53d",
+      "identifier_edits": 8,
+      "identifier_offsets": [
+        193,
+        233,
+        274,
+        319,
+        355,
+        424,
+        473,
+        542
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_0213669c.c",
+      "source_sha256": "8c79d0a5f41acc4d8a17d9a4e9746383816bf69244a544ff873ab7f11aee879a",
+      "projected_sha256": "c39762fb0b13ae77c25725f1c7d4093f44e9ca431e254f3d0eb4c0e8ab628773",
+      "identifier_edits": 3,
+      "identifier_offsets": [
+        85,
+        122,
+        234
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_021366c0.c",
+      "source_sha256": "924e50333a1e0f5f045ee22b1d5fbd72574b3b859f1748f6199a8efa27e74f4e",
+      "projected_sha256": "83058c608126b0182f090272e51e8a86d719459acbd0b7a22eaad21a645eb2b5",
+      "identifier_edits": 9,
+      "identifier_offsets": [
+        178,
+        229,
+        275,
+        321,
+        361,
+        727,
+        764,
+        798,
+        832
+      ]
+    },
+    {
+      "path": "src/ov012/func_ov012_02136760.c",
+      "source_sha256": "8cc50969abea70b6b2f5f6525c54ad0179482a72199001398b5b618bf0c7703a",
+      "projected_sha256": "9af9779d8d8bbe899005846877ab9e73e106b4f34eada8ef94e6ff6825bae3b8",
+      "identifier_edits": 7,
+      "identifier_offsets": [
+        440,
+        494,
+        535,
+        650,
+        957,
+        3757,
+        4091
+      ]
+    }
+  ],
+  "affected_C_files": 32,
+  "identifier_edits": 92,
+  "source_moves": [
+    {
+      "old": "src/ov012/func_ov012_02134124.c",
+      "new": "src/ov012/NameEntry_PollChildDestruction.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02134164.c",
+      "new": "src/ov012/NameEntry_RequestWindowDestruction.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_021346e8.c",
+      "new": "src/ov012/NameEntry_SetKeyboardFocus.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02134d18.c",
+      "new": "src/ov012/NameEntry_GetKeyboardGridDimensions.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02134d34.c",
+      "new": "src/ov012/NameEntry_GetKeyboardMessageId.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02134fb8.c",
+      "new": "src/ov012/NameEntry_SetLayoutSelectorFocus.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02135514.c",
+      "new": "src/ov012/NameEntry_SetActionFocus.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_0213552c.c",
+      "new": "src/ov012/NameEntry_SetActionInputBlocked.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02135554.c",
+      "new": "src/ov012/NameEntry_SetActionAlternateVisual.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02135af8.c",
+      "new": "src/ov012/NameEntry_SetTextSlotFocus.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02135c98.c",
+      "new": "src/ov012/NameEntry_GetTextSlotCount.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02135ca0.c",
+      "new": "src/ov012/NameEntry_GetTextCursorIndex.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02135ca8.c",
+      "new": "src/ov012/NameEntry_HasNonBlankSlot.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_0213624c.c",
+      "new": "src/ov012/NameEntry_SetInputBlocked.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_021362d0.c",
+      "new": "src/ov012/NameEntry_SetKeyboardVariant.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_0213633c.c",
+      "new": "src/ov012/NameEntry_SetKeyboardLayout.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_021363e0.c",
+      "new": "src/ov012/NameEntry_BeginCommitMessage.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_021364c0.c",
+      "new": "src/ov012/NameEntry_RefreshActionAvailability.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_0213669c.c",
+      "new": "src/ov012/NameEntry_HandleLayoutSelectionRequest.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_021366c0.c",
+      "new": "src/ov012/NameEntry_SetInputFocus.c"
+    },
+    {
+      "old": "src/ov012/func_ov012_02136760.c",
+      "new": "src/ov012/NameEntry_NavigateInputFocus.c"
+    }
+  ],
+  "source_variants_written": 0,
+  "ordinary_global_identifier_projection_only": true,
+  "no_types_prototypes_layout_control_strings_or_other_tokens_changed": true
+}

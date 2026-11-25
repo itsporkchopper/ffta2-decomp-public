@@ -1,0 +1,13 @@
+{
+  "status": "ACTUAL_ADDITIVE_STAGE_UPDATE",
+  "initial_helper_sha256": "984912873d32ae9dd0b2df75e30d3e86ef6b62b4d76ed883eb686ec924e3f636",
+  "initial_actual_exit_code": 1,
+  "initial_guard": "Expected old24 symbols present while projections pending; actual applied24 namespace made assertion fail before any selection/target output.",
+  "root_notice": "Root then confirmed all24 aliases independently reviewed/applied/native-matched; full ROM gate pending.",
+  "applied_receipt_sha256": "14f74e4e73864f44a207207e3f91077385f4dcb21d46e5d5701da36b1162166f",
+  "new_current_anchor_tables": [
+    "name_entry_recon_01_independent_b1_reviewed.tsv",
+    "charamake_recon_01_independent_sdk_reviewed.tsv"
+  ],
+  "no_function_body_or_AST_analysis_or_variants": true
+}

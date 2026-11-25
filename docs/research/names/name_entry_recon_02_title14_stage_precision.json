@@ -1,0 +1,52 @@
+{
+  "status": "PASS_EXACT_NONOVERLAPPING_TITLE14_ADDITIVE_STAGE",
+  "initial_guard_actual_exit_code": 1,
+  "guard_stage": "First check of frozen namespace before any added3 caller source captures or final outputs.",
+  "failed_helper": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_author/close_and_validate_pre_title_guard.py",
+    "sha256": "6d389d1469c21eea53fb7fa1aa11902f03b7b5a13886e7ba8d7e67609e8b63cb",
+    "bytes": 7952
+  },
+  "root_notice": "Title14 applied after initial55 namespace capture; source models58 disjoint.",
+  "applied_title_receipt": {
+    "path": "build/research/names/naming-pass1/title_recon_01/root_apply/receipt.json",
+    "sha256": "34379cc2a70cdc7c3c03e95e8d2dbfcd379ab268d84a885a71cd187864eb2d77",
+    "bytes": 11587
+  },
+  "accepted14table": {
+    "path": "build/research/names/naming-pass1/title_recon_01/root_apply/accepted.tsv",
+    "sha256": "7368698699b85afcb3e8590648deac863877dd12c7082275b341482fd3649bfe",
+    "bytes": 4283
+  },
+  "changed_config_inputs": [
+    {
+      "old_frozen": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/namespace/config/usa/arm9/overlays/ov010/symbols.txt",
+        "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+        "bytes": 1259
+      },
+      "current": {
+        "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+        "sha256": "95bb6770d77369c9b9de860b30ff6852b7f069a61623a676c0c61e9b69dc4a17",
+        "bytes": 1404
+      },
+      "applied_identifier_edits": 14
+    },
+    {
+      "old_frozen": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/namespace/config/usa/arm9/overlays/ov010/delinks.txt",
+        "sha256": "629b07aea852e61043f36924e160531a6288ffc32bf015fbe39715590359bf4c",
+        "bytes": 1752
+      },
+      "current": {
+        "path": "config/usa/arm9/overlays/ov010/delinks.txt",
+        "sha256": "b0e423b33b9530c4ce5f51d52b223bca230f97ee1e655559e42bf980a3d77c51",
+        "bytes": 1897
+      },
+      "applied_identifier_edits": 14
+    }
+  ],
+  "all_other_initial_namespace_inputs_byteexact": 61,
+  "original55_inputs_unchanged": true,
+  "no_source_or_compiler_variant": true
+}

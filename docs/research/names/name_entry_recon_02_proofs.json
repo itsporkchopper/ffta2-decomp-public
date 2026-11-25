@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_author/final_metadata.json",
+    "sha256": "78a03fbca23c52331f4feb8b44b81ccb02142b9c7f13ac91231688a23d0ebc19",
+    "bytes": 3874
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_author/inventory.tsv",
+    "sha256": "d92a29b2d7002fa6242afd095cd009da6e1541774d24be4f9b5e461134a85222",
+    "bytes": 34703
+  },
+  "author_entries_verified": 203,
+  "nested_pin_checks": 53,
+  "independent_core": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/core_proofs.json",
+    "sha256": "71bc27d296b224cb1bc9c4d5db9b5c8cc732ae4caa37954e975fc4b6ac83770e",
+    "bytes": 172471
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/reviewed.tsv",
+    "sha256": "44180f021d7a87e6360fdf76cd28a2a31ec8aa6040075fad688c0d91f848dd54",
+    "bytes": 5887
+  },
+  "source_projection_exact_to_author": true,
+  "title14_stage_precision": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_author/title14_stage_precision.json",
+    "sha256": "583d381b9116694936a274e1ff1973ade40cdc7281b84464ab1bf9c6de2ad2c8",
+    "bytes": 2200
+  },
+  "independent_closure_precision": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/closure_precision.json",
+    "sha256": "ba2a6d23042952b5726802323bee1cd9c21ef008e6f1cfc73261362854ed6e04",
+    "bytes": 530
+  },
+  "actual_independent_processes": [
+    {
+      "session": 97574,
+      "exit_code": 1,
+      "phase": "strict55affected-fileguard;nooutput"
+    },
+    {
+      "session": 87955,
+      "exit_code": 0,
+      "phase": "adapted58sameexacttable/envelopes/physical/sourceprojection",
+      "completion_chunk": "1e065b"
+    }
+  ],
+  "functions": 21,
+  "remaining_findings": [],
+  "new_compiler_native_cache_Git_production_writes": 0,
+  "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+}

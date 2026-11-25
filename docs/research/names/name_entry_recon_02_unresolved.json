@@ -1,0 +1,37 @@
+{
+  "status": "RETAINED_UNKNOWN_DOMAINS_NOT_ADDITIONAL_FUNCTION_DECISIONS",
+  "unknowns": [
+    {
+      "scope": "layout/variant selectors",
+      "hold": "No alphabet,language,case,gameplay category or enumerated-value label; layout and variant name only the two operational keyboard table selectors."
+    },
+    {
+      "scope": "action alternate visuals",
+      "hold": "No claim that the alternate texture/image pair itself disables input. Actual parent gates and child input-block flag are separate."
+    },
+    {
+      "scope": "raw blank marker",
+      "hold": "Only first-byte equality-to1 is established; zero counts as nonblank by original logic. No encoding/valid-user-text promise."
+    },
+    {
+      "scope": "pending commit message",
+      "hold": "No acceptance/rollback semantics or decoded result enum; metadata commit occurs before pending message and original mode/flag codes remain."
+    },
+    {
+      "scope": "bounds/lifetimes",
+      "hold": "No lower-bound/NULL/division/shift repairs, partial slot arrays unchanged, no global resource owner/extent or capture-lifetime proposal."
+    }
+  ],
+  "old25_deferrals": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_holds.tsv",
+    "sha256": "fb78198d81b30233d959ab5687eca1514557073ef01647dc463ee635e3349148",
+    "bytes": 5644
+  },
+  "old46_table": {
+    "path": "build/research/names/naming-pass1/ov012_recon_01_review8/deferred_or_ambiguous.tsv",
+    "sha256": "5d44cdcb691f11de618625dc5e25979ca2e8b9c7e20b3b6aca270ec8264d1407",
+    "bytes": 3629
+  },
+  "support_only_deferred_read_after_fresh_briefs": 9,
+  "no_extra_support_function_names_proposed": true
+}

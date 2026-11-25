@@ -1,0 +1,467 @@
+{
+  "base_head": "931d3fdc8eea353dd4c698eb8c851b812b1a7b42",
+  "input_pins": {
+    "build/research/names/naming-pass1/name_entry_recon_02_independent_review8/reviewed.tsv": {
+      "table": "44180f021d7a87e6360fdf76cd28a2a31ec8aa6040075fad688c0d91f848dd54",
+      "verdict": "4681effcda8062acc2fbb0004f8eb7ff728f4d4fa7799f065966927453b2fced"
+    }
+  },
+  "accepted_sha256": "44180f021d7a87e6360fdf76cd28a2a31ec8aa6040075fad688c0d91f848dd54",
+  "aliases": 21,
+  "moved": {
+    "src/ov012/func_ov012_02134124.c": "src/ov012/NameEntry_PollChildDestruction.c",
+    "src/ov012/func_ov012_02134164.c": "src/ov012/NameEntry_RequestWindowDestruction.c",
+    "src/ov012/func_ov012_021346e8.c": "src/ov012/NameEntry_SetKeyboardFocus.c",
+    "src/ov012/func_ov012_02134d18.c": "src/ov012/NameEntry_GetKeyboardGridDimensions.c",
+    "src/ov012/func_ov012_02134d34.c": "src/ov012/NameEntry_GetKeyboardMessageId.c",
+    "src/ov012/func_ov012_02134fb8.c": "src/ov012/NameEntry_SetLayoutSelectorFocus.c",
+    "src/ov012/func_ov012_02135514.c": "src/ov012/NameEntry_SetActionFocus.c",
+    "src/ov012/func_ov012_0213552c.c": "src/ov012/NameEntry_SetActionInputBlocked.c",
+    "src/ov012/func_ov012_02135554.c": "src/ov012/NameEntry_SetActionAlternateVisual.c",
+    "src/ov012/func_ov012_02135af8.c": "src/ov012/NameEntry_SetTextSlotFocus.c",
+    "src/ov012/func_ov012_02135c98.c": "src/ov012/NameEntry_GetTextSlotCount.c",
+    "src/ov012/func_ov012_02135ca0.c": "src/ov012/NameEntry_GetTextCursorIndex.c",
+    "src/ov012/func_ov012_02135ca8.c": "src/ov012/NameEntry_HasNonBlankSlot.c",
+    "src/ov012/func_ov012_0213624c.c": "src/ov012/NameEntry_SetInputBlocked.c",
+    "src/ov012/func_ov012_021362d0.c": "src/ov012/NameEntry_SetKeyboardVariant.c",
+    "src/ov012/func_ov012_0213633c.c": "src/ov012/NameEntry_SetKeyboardLayout.c",
+    "src/ov012/func_ov012_021363e0.c": "src/ov012/NameEntry_BeginCommitMessage.c",
+    "src/ov012/func_ov012_021364c0.c": "src/ov012/NameEntry_RefreshActionAvailability.c",
+    "src/ov012/func_ov012_0213669c.c": "src/ov012/NameEntry_HandleLayoutSelectionRequest.c",
+    "src/ov012/func_ov012_021366c0.c": "src/ov012/NameEntry_SetInputFocus.c",
+    "src/ov012/func_ov012_02136760.c": "src/ov012/NameEntry_NavigateInputFocus.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov012/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/delinks.txt",
+      "before": "a2b4e2c3ef5822255c4551fa4f444e6f71b35faf0718bf4eb37c0b32b552eb16",
+      "after": "d5db69c70dca8b192244ca8d761867ac7428708cfac87b93259767d9953f3b3e",
+      "tokens": 21
+    },
+    "config/usa/arm9/overlays/ov012/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "before": "e0d608cdcb37d14c50c9e9433ea68bade1341bed42ccc2bb6f73e869548d7ee4",
+      "after": "ac6f626ca8f328522cf3bbe70e261f17cae0184127d25e39eab470806daca97d",
+      "tokens": 21
+    },
+    "src/ov012/NameEntry_DispatchInputCommand.c": {
+      "projected_path": "src/ov012/NameEntry_DispatchInputCommand.c",
+      "before": "f2aacaeb6352e2dc621e7dbefc03c8dcbbfcc7352642f27db97bc0e41edd6eea",
+      "after": "05595d7067805d1e7472a29aacc7c972c2d622fd13881f577c67c73da9a33ab2",
+      "tokens": 7
+    },
+    "src/ov012/NameEntry_HandleWindowMessage.c": {
+      "projected_path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "before": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+      "after": "9e03cd3925a2b21500e8c37557b13a5ef02018b411f112f6e7ab7b6ac8d86a12",
+      "tokens": 10
+    },
+    "src/ov012/NameEntry_PollPendingWindow.c": {
+      "projected_path": "src/ov012/NameEntry_PollPendingWindow.c",
+      "before": "b243394dca4963641a590f4d4a23eb0c50c9edc44b4329f260d6b7063fd1456f",
+      "after": "7eb985313fa2a9f8b0bf8cc110457f41baeaa5f59e63b45a36549015b45333b1",
+      "tokens": 4
+    },
+    "src/ov012/NameEntry_ProcessInput.c": {
+      "projected_path": "src/ov012/NameEntry_ProcessInput.c",
+      "before": "3792393eedd36172981e8225d83e1aafdf1934be4fa607b8bd0aa38bde730581",
+      "after": "1131283cd3323a3bc1c761486655c1ad53c4bc813115be3f88898ed906789299",
+      "tokens": 4
+    },
+    "src/ov012/NameEntry_TryCommitText.c": {
+      "projected_path": "src/ov012/NameEntry_TryCommitText.c",
+      "before": "909576d05f4c274bd337019f067b241f183807f47bd2d9471d263c8b70b802be",
+      "after": "e55d38922b7945763094a1f915bec36bc99d2c6c1cbb7c478a461d8d1d387f5e",
+      "tokens": 2
+    },
+    "src/ov012/NameEntry_TryDeleteCharacter.c": {
+      "projected_path": "src/ov012/NameEntry_TryDeleteCharacter.c",
+      "before": "c08ee424a753433b7ea06da818137f137a81c80d3f1fcac5dd4c9a78840f68d7",
+      "after": "42a37b7a94e10a3b51108d1795dd04119d18741b778d3cd5d88750852862c630",
+      "tokens": 2
+    },
+    "src/ov012/func_ov012_02134124.c": {
+      "projected_path": "src/ov012/NameEntry_PollChildDestruction.c",
+      "before": "65146380851b08f1b88687bde91ffa35879bb31a497808e948734f92195d3158",
+      "after": "cdc2204467f9bc3a49fd39028e758dd8a6dd35298e6fe6f9d92712f1ae56370a",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134164.c": {
+      "projected_path": "src/ov012/NameEntry_RequestWindowDestruction.c",
+      "before": "fe4eec002b1b57f0393c8827d1dbc6f8c9e32d16aa3d52b78a741907b72b50cf",
+      "after": "05a26a44db9c5417bc3536c6c65ff35c2e9bfaac9be819d0715ccdef2574cf34",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_021346e8.c": {
+      "projected_path": "src/ov012/NameEntry_SetKeyboardFocus.c",
+      "before": "f5f56203e0940ecab3d238648474dc01effff9f991052df9acace48af05aa719",
+      "after": "b8ae2764a32c344ed4836433995dc34e6bbd9a0edad62ec62025adefcd427362",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134924.c": {
+      "projected_path": "src/ov012/func_ov012_02134924.c",
+      "before": "688ec8052de587453644cd80524099ef693e738a77d5aeaadd0d5547d2f67f96",
+      "after": "aee27306bdeb2ac3c1f2fdc2443499ad630f12664ff9d341e7fc601ae8b3bcee",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_02134d18.c": {
+      "projected_path": "src/ov012/NameEntry_GetKeyboardGridDimensions.c",
+      "before": "78b05c3eaf8d3041dc2c6c55b6c77c039248b10b871720a562ebde0372e65460",
+      "after": "eb7a36e9bd5b60bce6194de9b1d54e035703621bf459d85972477caa14c7d6bc",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134d34.c": {
+      "projected_path": "src/ov012/NameEntry_GetKeyboardMessageId.c",
+      "before": "9959b69892ab73afc9cb8213e9eecdd3a53d600c38f72607b1524c140d5f784d",
+      "after": "5cd2d7482687118a34dad34e876590a312ba0258a4db51243a00e0f62b4e325d",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134fb8.c": {
+      "projected_path": "src/ov012/NameEntry_SetLayoutSelectorFocus.c",
+      "before": "a1e674241d4b621885948c537ad77f976ebea8376b6901dcfcfbf924ee95f07f",
+      "after": "ec948dc765d76555b237ce1bec68b503324af1d829f39d6de8e4a2cab5874508",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02134fd0.c": {
+      "projected_path": "src/ov012/func_ov012_02134fd0.c",
+      "before": "6cd1355c3b50d5d22ed74dd6b342f9361d4465d166ee175ceb061890481635a0",
+      "after": "fa99952b37b07b62f9992707e18f64fb05b1f8fd2b8ced74f8819070f2349888",
+      "tokens": 2
+    },
+    "src/ov012/func_ov012_02135218.c": {
+      "projected_path": "src/ov012/func_ov012_02135218.c",
+      "before": "6dbe93daacbb5428e2a4a568e21a35b4dd91e328b2e925e77501613617c034cf",
+      "after": "12b3ff701b9b5a13ceef1f45c99cf946cafee46e811a901b975edc44fd1954ec",
+      "tokens": 2
+    },
+    "src/ov012/func_ov012_02135514.c": {
+      "projected_path": "src/ov012/NameEntry_SetActionFocus.c",
+      "before": "f6222c1f7c3d989437990d17501f006c33dfd7264aea02c7cd7ce07c159c6108",
+      "after": "9078e7b4496cad7a694e955c8769bce7a697f7d6057ec6386792d47df2649cdc",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_0213552c.c": {
+      "projected_path": "src/ov012/NameEntry_SetActionInputBlocked.c",
+      "before": "988651bd03232c89a41a4c39f81076f401e7a98534dcbe2680cfb9a01bd4dda9",
+      "after": "44ab641c341fc3a07654e8e3372f7272c0dad3bc98fa5a52e32149ff9b66d46d",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135554.c": {
+      "projected_path": "src/ov012/NameEntry_SetActionAlternateVisual.c",
+      "before": "a3a1154a32f931f49492a79d4825cd675b865ce4ba2c0803ab7faf95a40637b5",
+      "after": "1559b90f9bda7fe33ae37ee793111f338698310e2cb5a16f74319be3640d384f",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135588.c": {
+      "projected_path": "src/ov012/func_ov012_02135588.c",
+      "before": "76448421c9f39a7a5f2306e30d151d5daa27ca7109ac00823dab03be5ff35aa5",
+      "after": "78aac3ef98498a7395708fff0a7bc3683ed75781b94d090e4ffd1da4e7f32550",
+      "tokens": 2
+    },
+    "src/ov012/func_ov012_02135828.c": {
+      "projected_path": "src/ov012/func_ov012_02135828.c",
+      "before": "5f41ccb0432726b5300a83f84b0ec1d49c404cc0116f9590a286d6cd6aa1ec54",
+      "after": "b9aa6abd2ce1556671aae6cf9ec07a93e7c1264be34308ba0d3a5524087450a1",
+      "tokens": 4
+    },
+    "src/ov012/func_ov012_02135af8.c": {
+      "projected_path": "src/ov012/NameEntry_SetTextSlotFocus.c",
+      "before": "c25076666c6fccb003b63d4c38f2444711b6da57af55866646ded15641e95953",
+      "after": "1cb832ec113ee02f2e33935b096962f10f0fdff74548021ae08622d909fc019f",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135c98.c": {
+      "projected_path": "src/ov012/NameEntry_GetTextSlotCount.c",
+      "before": "d88229e0e641dd7712a019b277cabc46ad1fed85d611ee0c70d86aaa5d34c75e",
+      "after": "eda266da115409cccf17ba061c422f04969646cfa871a2de776f15baef52bbb3",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135ca0.c": {
+      "projected_path": "src/ov012/NameEntry_GetTextCursorIndex.c",
+      "before": "9bb2ce4a0479e88092e4ad2116f9ffd1961f9c9ea90e4e40496491e0caebc76b",
+      "after": "5c1197fb054573ab438cdfc27401e8d2e95ed80e47bca1af2ef61fc3c22b31a1",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_02135ca8.c": {
+      "projected_path": "src/ov012/NameEntry_HasNonBlankSlot.c",
+      "before": "ed2457858ee2dd1e2b6f1ee2d168faf8ac9de13a2e1a0a32e76cf03fd16c54ac",
+      "after": "097ae5f97ace72f7a4a9a33ded57bde0b27a7ef209d792bcbdbc57ac65e25268",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_0213624c.c": {
+      "projected_path": "src/ov012/NameEntry_SetInputBlocked.c",
+      "before": "fbeacf46eb0dbb0fedd4275151c3fa56b53dd3955c5a50f47214aed5654fd652",
+      "after": "ed7cc7c8da2e3561c4ed44f456145eca255746a4a6054d0442a5b1bd87c3a1ab",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_021362d0.c": {
+      "projected_path": "src/ov012/NameEntry_SetKeyboardVariant.c",
+      "before": "6f0083b503ee9e3c2887a84955b846a69d0eb59c6bd8ba45fdfb0ab042284cd3",
+      "after": "366af914623fe18a4a0329fefc9738dfe4e401c8b81b8dec6f198b63d68076f5",
+      "tokens": 1
+    },
+    "src/ov012/func_ov012_0213633c.c": {
+      "projected_path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+      "before": "44b2ea10af8d8e2aafaa9a8b4d4773974e3d5b83491c3b2f40c8106fb4255a57",
+      "after": "45b2f37973922b56dd80ee137f35bb608a0953cd05f4a18dc84e970faff72606",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_021363e0.c": {
+      "projected_path": "src/ov012/NameEntry_BeginCommitMessage.c",
+      "before": "674bd903654fc7a4df7e190c6147acc9fede63e5fbc11809140cc2f31136f97e",
+      "after": "35ba97d8640f55a9860700c5c89a2f14b82d80822397b36f083c03c4b3a44941",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_021364c0.c": {
+      "projected_path": "src/ov012/NameEntry_RefreshActionAvailability.c",
+      "before": "aab7379fd2de258b063c7d9a9974d257d7d9e81582f5031d6a6b0452c80844bc",
+      "after": "7ca1d269e12196d2676453d41c7f56f3c1a193af61db7de18bc5043b256dc53d",
+      "tokens": 8
+    },
+    "src/ov012/func_ov012_0213669c.c": {
+      "projected_path": "src/ov012/NameEntry_HandleLayoutSelectionRequest.c",
+      "before": "8c79d0a5f41acc4d8a17d9a4e9746383816bf69244a544ff873ab7f11aee879a",
+      "after": "c39762fb0b13ae77c25725f1c7d4093f44e9ca431e254f3d0eb4c0e8ab628773",
+      "tokens": 3
+    },
+    "src/ov012/func_ov012_021366c0.c": {
+      "projected_path": "src/ov012/NameEntry_SetInputFocus.c",
+      "before": "924e50333a1e0f5f045ee22b1d5fbd72574b3b859f1748f6199a8efa27e74f4e",
+      "after": "83058c608126b0182f090272e51e8a86d719459acbd0b7a22eaad21a645eb2b5",
+      "tokens": 9
+    },
+    "src/ov012/func_ov012_02136760.c": {
+      "projected_path": "src/ov012/NameEntry_NavigateInputFocus.c",
+      "before": "8cc50969abea70b6b2f5f6525c54ad0179482a72199001398b5b618bf0c7703a",
+      "after": "9af9779d8d8bbe899005846877ab9e73e106b4f34eada8ef94e6ff6825bae3b8",
+      "tokens": 7
+    }
+  },
+  "native": [
+    {
+      "owner": "NameEntry_DispatchInputCommand",
+      "path": "src/ov012/NameEntry_DispatchInputCommand.c",
+      "sha256": "05595d7067805d1e7472a29aacc7c972c2d622fd13881f577c67c73da9a33ab2",
+      "log_sha256": "63707bcb6d4081363ec63a192f7e5a58971cf346e3e57dd9f70ecaebe09e2df0",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleWindowMessage",
+      "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "sha256": "9e03cd3925a2b21500e8c37557b13a5ef02018b411f112f6e7ab7b6ac8d86a12",
+      "log_sha256": "ae03149c7b3451514055c03785e8253e61689280cf94fd1a83962a86857007d6",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_PollPendingWindow",
+      "path": "src/ov012/NameEntry_PollPendingWindow.c",
+      "sha256": "7eb985313fa2a9f8b0bf8cc110457f41baeaa5f59e63b45a36549015b45333b1",
+      "log_sha256": "50b93f23842a566658cc3e29444e9c86387b3b318aa18d9e259e90ef2385de11",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_ProcessInput",
+      "path": "src/ov012/NameEntry_ProcessInput.c",
+      "sha256": "1131283cd3323a3bc1c761486655c1ad53c4bc813115be3f88898ed906789299",
+      "log_sha256": "66d0bbee12de3db6f5504c722c5451209f9c366a40740b3642bb261a737e7a27",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_TryCommitText",
+      "path": "src/ov012/NameEntry_TryCommitText.c",
+      "sha256": "e55d38922b7945763094a1f915bec36bc99d2c6c1cbb7c478a461d8d1d387f5e",
+      "log_sha256": "a10d93ab9c908afba700119d19a829e3f4fde35a0d070d65681d56f3af1ecc2a",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_TryDeleteCharacter",
+      "path": "src/ov012/NameEntry_TryDeleteCharacter.c",
+      "sha256": "42a37b7a94e10a3b51108d1795dd04119d18741b778d3cd5d88750852862c630",
+      "log_sha256": "9637e3f6b40b77888a0ece0ed48c77c022a1ec1fcba61120ed785be2f881dbb7",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_PollChildDestruction",
+      "path": "src/ov012/NameEntry_PollChildDestruction.c",
+      "sha256": "cdc2204467f9bc3a49fd39028e758dd8a6dd35298e6fe6f9d92712f1ae56370a",
+      "log_sha256": "8dba9dc3502c7dfab918902bcf024f8e44a5ab54a9064e39829d5d4e62ea8d9f",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_RequestWindowDestruction",
+      "path": "src/ov012/NameEntry_RequestWindowDestruction.c",
+      "sha256": "05a26a44db9c5417bc3536c6c65ff35c2e9bfaac9be819d0715ccdef2574cf34",
+      "log_sha256": "f72eea80e44a4c8313e5001c90a612bbf1d26a32f218722b0d3ffda96e1ac102",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "path": "src/ov012/NameEntry_SetKeyboardFocus.c",
+      "sha256": "b8ae2764a32c344ed4836433995dc34e6bbd9a0edad62ec62025adefcd427362",
+      "log_sha256": "565abac37bf331a94c9acbd43ee441033d4c6745f932502f837705c024d484b6",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov012_02134924",
+      "path": "src/ov012/func_ov012_02134924.c",
+      "sha256": "aee27306bdeb2ac3c1f2fdc2443499ad630f12664ff9d341e7fc601ae8b3bcee",
+      "log_sha256": "bb3e1487a67678e42a5aeb0dd85177685334bc9b69fd06692b1c07b416e2a946",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_GetKeyboardGridDimensions",
+      "path": "src/ov012/NameEntry_GetKeyboardGridDimensions.c",
+      "sha256": "eb7a36e9bd5b60bce6194de9b1d54e035703621bf459d85972477caa14c7d6bc",
+      "log_sha256": "82289168ec1d460099b31502591eb653299e22715982b66dc916651d1808ffcf",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_GetKeyboardMessageId",
+      "path": "src/ov012/NameEntry_GetKeyboardMessageId.c",
+      "sha256": "5cd2d7482687118a34dad34e876590a312ba0258a4db51243a00e0f62b4e325d",
+      "log_sha256": "76eb192781010aa929d7e38a8a601abf3488a91a68356bedfee70716e1706d0e",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetLayoutSelectorFocus",
+      "path": "src/ov012/NameEntry_SetLayoutSelectorFocus.c",
+      "sha256": "ec948dc765d76555b237ce1bec68b503324af1d829f39d6de8e4a2cab5874508",
+      "log_sha256": "61aadae50afc24e0fb80967a7af03e4ff641bea47612e74a9116e4f5dd5e800c",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov012_02134fd0",
+      "path": "src/ov012/func_ov012_02134fd0.c",
+      "sha256": "fa99952b37b07b62f9992707e18f64fb05b1f8fd2b8ced74f8819070f2349888",
+      "log_sha256": "f425a2ba79f9e5dc55d34cec28c385868a356e6c6b50bef6ba37a0d22ce7af44",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov012_02135218",
+      "path": "src/ov012/func_ov012_02135218.c",
+      "sha256": "12b3ff701b9b5a13ceef1f45c99cf946cafee46e811a901b975edc44fd1954ec",
+      "log_sha256": "17c56fe203c51197249cb22e940f54e9535637577a3eab731b53458393848bf5",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetActionFocus",
+      "path": "src/ov012/NameEntry_SetActionFocus.c",
+      "sha256": "9078e7b4496cad7a694e955c8769bce7a697f7d6057ec6386792d47df2649cdc",
+      "log_sha256": "62aa34144539841f06e0bd899e4f8c61c9357ac31b9a4c61839869ebc912441f",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetActionInputBlocked",
+      "path": "src/ov012/NameEntry_SetActionInputBlocked.c",
+      "sha256": "44ab641c341fc3a07654e8e3372f7272c0dad3bc98fa5a52e32149ff9b66d46d",
+      "log_sha256": "e50688e4d9c193cfc16ac8e5476c829f896872334aad98d065e4414b56b2acd3",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetActionAlternateVisual",
+      "path": "src/ov012/NameEntry_SetActionAlternateVisual.c",
+      "sha256": "1559b90f9bda7fe33ae37ee793111f338698310e2cb5a16f74319be3640d384f",
+      "log_sha256": "eff86079fb08f01ca53f550333d5ebab0dc6d21f6347c685ca42e9b78d2a425e",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov012_02135588",
+      "path": "src/ov012/func_ov012_02135588.c",
+      "sha256": "78aac3ef98498a7395708fff0a7bc3683ed75781b94d090e4ffd1da4e7f32550",
+      "log_sha256": "ad974866bcc6310c5c9d980424805b8198f43364a64337c165a2bc1976e3db4b",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov012_02135828",
+      "path": "src/ov012/func_ov012_02135828.c",
+      "sha256": "b9aa6abd2ce1556671aae6cf9ec07a93e7c1264be34308ba0d3a5524087450a1",
+      "log_sha256": "3c93dc7c8ece123f010b6d6717e7d2d0fb9feeeea4c6f7586fda8ada5c6c4d3f",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetTextSlotFocus",
+      "path": "src/ov012/NameEntry_SetTextSlotFocus.c",
+      "sha256": "1cb832ec113ee02f2e33935b096962f10f0fdff74548021ae08622d909fc019f",
+      "log_sha256": "6672df74bc62d25054b5c1fcb670a14de7c16b6a90625bbea42728a0f460153d",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_GetTextSlotCount",
+      "path": "src/ov012/NameEntry_GetTextSlotCount.c",
+      "sha256": "eda266da115409cccf17ba061c422f04969646cfa871a2de776f15baef52bbb3",
+      "log_sha256": "0a2819ce67840ad7f27d610b6dfa4fd91d7a75f3bb9787edba249e116585172f",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_GetTextCursorIndex",
+      "path": "src/ov012/NameEntry_GetTextCursorIndex.c",
+      "sha256": "5c1197fb054573ab438cdfc27401e8d2e95ed80e47bca1af2ef61fc3c22b31a1",
+      "log_sha256": "a112d69c646c93b28fb46c1b809ddf7570fdafca09c8c6b673ecc37bffc93344",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HasNonBlankSlot",
+      "path": "src/ov012/NameEntry_HasNonBlankSlot.c",
+      "sha256": "097ae5f97ace72f7a4a9a33ded57bde0b27a7ef209d792bcbdbc57ac65e25268",
+      "log_sha256": "a16e0057ec7d1454cbcb029f3586e3de35b32ca1e72cd35f2454bb8666b6bad7",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "path": "src/ov012/NameEntry_SetInputBlocked.c",
+      "sha256": "ed7cc7c8da2e3561c4ed44f456145eca255746a4a6054d0442a5b1bd87c3a1ab",
+      "log_sha256": "fe3be473f3adb3d9e2e087577eea339c07c82ac04e3e36983d730dae3df312ef",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "path": "src/ov012/NameEntry_SetKeyboardVariant.c",
+      "sha256": "366af914623fe18a4a0329fefc9738dfe4e401c8b81b8dec6f198b63d68076f5",
+      "log_sha256": "3f2b8ff8cdc8db9afdca45625a94c9df3ab5e3772424aabd90d51958f914ab10",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+      "sha256": "45b2f37973922b56dd80ee137f35bb608a0953cd05f4a18dc84e970faff72606",
+      "log_sha256": "c4a548cb53b89b6aee72e3ee2232b0c8d8e27ef281aa0fa92c3c0742fc7ad86f",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_BeginCommitMessage",
+      "path": "src/ov012/NameEntry_BeginCommitMessage.c",
+      "sha256": "35ba97d8640f55a9860700c5c89a2f14b82d80822397b36f083c03c4b3a44941",
+      "log_sha256": "f41f21ac822ff9747e7a9cc3a5e19710e028690ad78a1cb6d42c0d24895c924b",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "path": "src/ov012/NameEntry_RefreshActionAvailability.c",
+      "sha256": "7ca1d269e12196d2676453d41c7f56f3c1a193af61db7de18bc5043b256dc53d",
+      "log_sha256": "a78978be80c03d6af38dc6346ebe9cf7f09c4d0945fca65eb9bd0a3e756e3989",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_HandleLayoutSelectionRequest",
+      "path": "src/ov012/NameEntry_HandleLayoutSelectionRequest.c",
+      "sha256": "c39762fb0b13ae77c25725f1c7d4093f44e9ca431e254f3d0eb4c0e8ab628773",
+      "log_sha256": "628468083231385d636c3a7e58ea724d7931de7da7e0694e2ff0ad1b2ddc3ef0",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "path": "src/ov012/NameEntry_SetInputFocus.c",
+      "sha256": "83058c608126b0182f090272e51e8a86d719459acbd0b7a22eaad21a645eb2b5",
+      "log_sha256": "a59dc4f3afdfe8f670a0b12c59590388766311452ae4953204616d6ed1328fc0",
+      "exit_code": 0
+    },
+    {
+      "owner": "NameEntry_NavigateInputFocus",
+      "path": "src/ov012/NameEntry_NavigateInputFocus.c",
+      "sha256": "9af9779d8d8bbe899005846877ab9e73e106b4f34eada8ef94e6ff6825bae3b8",
+      "log_sha256": "5e7bbd9701d62fd76f29c90f19990782e544892fbe12eb4bcce640617df128ef",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "8167e0087a2bc599723922febd41bbca10c142f9ea0a71ff43a9316174d1cedf"
+}
