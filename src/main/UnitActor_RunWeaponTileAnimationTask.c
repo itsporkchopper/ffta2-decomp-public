@@ -44,7 +44,7 @@ extern void UnitActor_QueueAnimation(void *, void *, s32, s32, s32, s32, s32);
 extern void *List_Append(void *, void *);
 extern void Mem_Free(void *);
 
-void func_0205ae9c(S *self)
+void UnitActor_RunWeaponTileAnimationTask(S *self)
 {
     A *a = self->f8;
     u8 buf[2];

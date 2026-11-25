@@ -1,7 +1,7 @@
 #include "types.h"
-void UiElement_SetDrawCallback(u8 *o, u32 a, u32 b, u8 c)
+void UiElement_SetDrawCallback(u8 *element, u32 drawCallback, u32 callbackData, u8 callbackFlags)
 {
-    *(u32 *)(o + 0x14) = b;
-    *(u32 *)(o + 0x18) = a;
-    o[0x1c] = c;
+    *(u32 *)(element + 0x14) = callbackData;
+    *(u32 *)(element + 0x18) = drawCallback;
+    element[0x1c] = callbackFlags;
 }

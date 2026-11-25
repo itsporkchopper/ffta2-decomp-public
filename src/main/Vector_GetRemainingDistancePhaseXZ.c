@@ -2,7 +2,7 @@
 extern s32 VEC_Distance(void *a, void *b);
 extern s32 FX_Div(s32 a, s32 b);
 typedef struct { s32 x, y, z; } V;
-s32 func_02059dd0(s32 ang, V *a, V *b)
+s32 Vector_GetRemainingDistancePhaseXZ(s32 ang, V *a, V *b)
 {
     V v1, v2;
     v1 = *a;

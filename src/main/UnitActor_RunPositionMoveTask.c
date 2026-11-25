@@ -11,8 +11,8 @@ extern void VEC_Normalize(V *a, V *out);
 extern void VEC_MultAdd(s32 t, V *dir, V *base, V *out);
 extern s32 func_02042924(s32 x, s32 y, u32 t);
 extern s32 func_020429d8(s32 a, s32 b, s32 c, s32 d, u32 t);
-extern BOOL func_02059d78(V *a, V *b, V *c);
-extern s32 func_02059dd0(s32 ang, V *a, V *b);
+extern BOOL Vector_TestEndpointDiameterDiskXZ(V *a, V *b, V *c);
+extern s32 Vector_GetRemainingDistancePhaseXZ(s32 ang, V *a, V *b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void Curve_EvaluatePointF32(F4 *out, F4 *p, s32 n, float t);
 extern void Mem_Free(void *o);
@@ -34,7 +34,7 @@ typedef struct {
 } W;
 
 #pragma opt_common_subs off
-void func_02059e2c(Ctx *c)
+void UnitActor_RunPositionMoveTask(Ctx *c)
 {
     St *s = *(St **)((u8 *)c + 8);
     u32 t;
@@ -70,8 +70,8 @@ void func_02059e2c(Ctx *c)
         s->obj->y = w.va0.z >> 12;
         if (flag == 0) {
             VEC_MultAdd(0x10000, &w.v7c, &w.va0, &w.v64);
-            if (func_02059d78(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
-            q = func_02059dd0(ang0, &w.v94, &w.va0);
+            if (Vector_TestEndpointDiameterDiskXZ(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
+            q = Vector_GetRemainingDistancePhaseXZ(ang0, &w.v94, &w.va0);
             if (qprev != q) idx = (idx + 1) & 3;
             x18 = w.v64.x >> 12;
             y14 = w.v64.z >> 12;
@@ -82,7 +82,7 @@ void func_02059e2c(Ctx *c)
                 if (func_020429d8((s16)x18, (s16)y14, o->x, o->y, t) == 0) {
                     s32 xs;
                     VEC_MultAdd(0x20000, &w.v7c, &w.va0, &w.v64);
-                    if (func_02059d78(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
+                    if (Vector_TestEndpointDiameterDiskXZ(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
                     w.v4c = w.va0; w.v4c.y = 0;
                     w.v40 = w.v64; w.v40.y = 0;
                     dist = VEC_Distance(&w.v4c, &w.v40);
@@ -109,7 +109,7 @@ void func_02059e2c(Ctx *c)
                 if (func_020429d8((s16)x18, (s16)y14, o->x, o->y, t) == 0) {
                     s32 xs;
                     VEC_MultAdd(0x20000, &w.v7c, &w.va0, &w.v64);
-                    if (func_02059d78(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
+                    if (Vector_TestEndpointDiameterDiskXZ(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
                     w.v4c = w.va0; w.v4c.y = 0;
                     w.v40 = w.v64; w.v40.y = 0;
                     dist = VEC_Distance(&w.v4c, &w.v40);
@@ -135,7 +135,7 @@ void func_02059e2c(Ctx *c)
         }
         UnitActor_SetAnimationFrame(s->obj, (u16)(s16)idx);
         if (flag != 0) {
-            if (func_02059d78(&w.v4c, &w.v40, &w.va0) == 0) {
+            if (Vector_TestEndpointDiameterDiskXZ(&w.v4c, &w.v40, &w.va0) == 0) {
                 flag = 0;
                 idx++;
             } else {

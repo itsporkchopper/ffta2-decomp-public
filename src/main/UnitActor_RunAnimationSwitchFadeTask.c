@@ -26,7 +26,7 @@ typedef struct S {
     void (*fc)(s32);
 } S;
 
-void func_0205bb24(S *self)
+void UnitActor_RunAnimationSwitchFadeTask(S *self)
 {
     X *x = self->f8;
     s32 i;

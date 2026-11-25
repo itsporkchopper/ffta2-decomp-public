@@ -48,7 +48,7 @@ extern void Mem_Free(void *);
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-void func_0205b37c(S *self)
+void UnitActor_RunPairedFadeRelocationTask(S *self)
 {
     A *a;
     s32 i;

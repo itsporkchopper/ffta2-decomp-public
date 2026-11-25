@@ -38,46 +38,31 @@ typedef struct P {
 } P;
 
 extern Tk *Task_Create(s32, void *, s32, s32);
-extern void func_0205bc68(void);
-extern u16 Rand_NextU16(void);
-extern s32 abs(s32);
+extern void UnitActor_RunTintedAnimationSwitchTask(void);
+extern s32 Rand_NextU16(void);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
 
-void func_0205bedc(S *self)
+void UnitActor_RunStretchingAnimationSwitchTask(S *self)
 {
     X *x = self->f8;
     s32 v = 0x1000;
-    s32 i;
     s32 s;
-    if ((x->f4->fda & 0x100) == 0) {
+    if ((x->f4->fda & 0x100) != 0) {
         Tk *t;
         x->f4->ff4 |= 0x10;
-        t = Task_Create(5, func_0205bc68, v, 0xa9);
+        t = Task_Create(5, UnitActor_RunTintedAnimationSwitchTask, v, 0xa9);
         t->f8 = self->f8;
-        i = 0;
-        goto c1;
     b1:
-        v += (0x800 - v) / 32;
+        v += (0x1800 - v) / 6;
         x->f4->f4c = 0x1000;
         s = Rand_NextU16();
-        x->f4->f50 = v + s % abs(0x800 - v);
+        x->f4->f50 = v + s % 0x400;
         self->fc(1);
-        i++;
-    c1:
-        if (i < 0x10) goto b1;
-    b2:
-        v += (0x400 - v) / 32;
-        x->f4->f4c = 0x1000;
-        s = Rand_NextU16();
-        x->f4->f50 = v + s % abs(0x400 - v);
-        if (x->fc == 0) {
-            self->fc(1);
-            goto b2;
-        }
+        if (x->fc == 0) goto b1;
     b3:
         v += (0x1000 - v) / 6;
-        if (v < 0xf33) {
+        if (v > 0x1066) {
             x->f4->f4c = 0x1000;
             x->f4->f50 = v;
             self->fc(1);

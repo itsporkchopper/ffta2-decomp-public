@@ -11,20 +11,20 @@ typedef struct {
     u32 f1c_1 : 1;
     u32 f1c_2 : 1;
     u32 f1c_3 : 1;
-} E;
+} UiTextBufferOwnerAccess;
 
 typedef struct {
     u32 f0;
-    E *e;
+    UiTextBufferOwnerAccess *owner;
     u8 pad8[0xc];
-    u16 h14;
-} O;
+    u16 uploadMark;
+} UiTextBufferAccess;
 
-void UiText_MarkUpload(O *o)
+void UiText_MarkUpload(UiTextBufferAccess *textElement)
 {
-    E *e = o->e;
-    if (e->f1c_1 == 0) {
-        o->h14 = 1;
+    UiTextBufferOwnerAccess *owner = textElement->owner;
+    if (owner->f1c_1 == 0) {
+        textElement->uploadMark = 1;
     }
-    o->h14 = o->h14 | (1 << e->b12);
+    textElement->uploadMark = textElement->uploadMark | (1 << owner->b12);
 }

@@ -1,5 +1,5 @@
 #include "types.h"
-u8 *UiLayout_GetElementData(u8 *p)
+u8 *UiLayout_GetElementData(u8 *layout)
 {
-    return p + 0xc;
+    return layout + 0xc;
 }

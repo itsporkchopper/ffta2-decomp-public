@@ -35,13 +35,13 @@ extern void Sound_PlayBattleEffect(u32 v);
 extern void func_0206e334(u32 id);
 extern void func_0206e20c(u32 id);
 extern void UnitActor_QueueSoundEffectByUnit(u32 id, u32 a, u32 b);
-extern void func_0206e7a8(u32 id, s32 a, s32 b, s32 c);
+extern void UnitActor_QueueDisplacementByUnit(u32 id, s32 a, s32 b, s32 c);
 extern u32 *Mem_AllocHeap5Tail(u32 n);
-extern void func_0206e814(u32 id, s32 a, s32 b, void *fn, void *arg);
+extern void UnitActor_QueueDisplacementCallbackByUnit(u32 id, s32 a, s32 b, void *fn, void *arg);
 extern void func_0207db24();
 extern void func_0206ca10(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
-extern void func_0207d55c(O *o, u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void BattleVisual_QueueActorRenderCopyTransition(O *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern s32 func_0207da14(E *e);
 extern void func_0206e668(u32 id, s32 b);
@@ -154,13 +154,13 @@ kbody:
     case 1:
         if (it1c->h4 & 0x400) {
             if (*(s16 *)((u8 *)e + 0x100 + 0x4e) <= 0) {
-                func_0206e7a8(h, *(s8 *)((u8 *)e + 0x100 + 0x74), *(s8 *)((u8 *)e + 0x100 + 0x75), *(s16 *)((u8 *)e + 0x100 + 0x4e));
+                UnitActor_QueueDisplacementByUnit(h, *(s8 *)((u8 *)e + 0x100 + 0x74), *(s8 *)((u8 *)e + 0x100 + 0x75), *(s16 *)((u8 *)e + 0x100 + 0x4e));
             } else {
                 u32 *q = Mem_AllocHeap5Tail(0xc);
                 q[0] = (u32)o;
                 q[1] = (u32)((u8 *)e + 0x140);
                 q[2] = (u32)e;
-                func_0206e814(h, *(s8 *)((u8 *)e + 0x100 + 0x74), *(s8 *)((u8 *)e + 0x100 + 0x75), func_0207db24, q);
+                UnitActor_QueueDisplacementCallbackByUnit(h, *(s8 *)((u8 *)e + 0x100 + 0x74), *(s8 *)((u8 *)e + 0x100 + 0x75), func_0207db24, q);
                 flag18 = 0;
             }
         } else {
@@ -179,7 +179,7 @@ kcond:
         if (e->f14 != 0) {
             if (over || e->b1b_6) {
                 UnitActor_QueueAnimationWaitByUnit(h);
-                func_0207d55c(o, o->f0c->f38, e->f14, h, 0, o->f0c->b34);
+                BattleVisual_QueueActorRenderCopyTransition(o, o->f0c->f38, e->f14, h, 0, o->f0c->b34);
             }
         }
     }
@@ -207,7 +207,7 @@ tail:
         if ((o->f28 << 24) >> 31) {
             if (e2->f14 != 0) {
                 F *f = o->f0c;
-                func_0207d55c(o, f->f38, e2->f14, h2, 1, f->b34);
+                BattleVisual_QueueActorRenderCopyTransition(o, f->f38, e2->f14, h2, 1, f->b34);
             }
             if (func_0207da88(e2) != 0) func_02021c9c(Unit_GetProperty(e2->f10, 2) & 0xff);
             if (o->b22 == 0) {

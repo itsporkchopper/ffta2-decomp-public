@@ -2,7 +2,7 @@
 extern void VEC_Subtract(void *a, s32 b, void *out);
 extern s32 VEC_DotProduct(void *a, void *b);
 typedef struct { s32 x, y, z; } V;
-BOOL func_02059d78(void *a, void *b, s32 n)
+BOOL Vector_TestEndpointDiameterDiskXZ(void *a, void *b, s32 n)
 {
     V v1, v2;
     VEC_Subtract(a, n, &v1);

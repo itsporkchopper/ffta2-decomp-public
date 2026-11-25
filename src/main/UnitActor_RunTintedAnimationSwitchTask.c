@@ -31,7 +31,7 @@ typedef struct Tk {
 
 extern void UnitActor_SetPivot(O *, s32, s32);
 extern Tk *Task_Create(s32, void *, s32, s32);
-extern void func_0205bb24(void);
+extern void UnitActor_RunAnimationSwitchFadeTask(void);
 extern void UnitActor_ApplyPaletteWhiteTint(O *, s32);
 extern u8 UnitActor_GetDirection(O *);
 extern void func_02063fd0(O *, s32);
@@ -41,7 +41,7 @@ extern void UnitActor_PreparePaletteBuffer(void *, O *);
 extern s32 UnitActor_PreparePaletteSource(void *, O *, s32);
 
 #pragma opt_lifetimes off
-void func_0205bc68(S *self)
+void UnitActor_RunTintedAnimationSwitchTask(S *self)
 {
     X *x;
     s32 flag;
@@ -55,7 +55,7 @@ void func_0205bc68(S *self)
         x->f4->ff4 |= 0x20;
     }
     if (flag != 0) {
-        Tk *t = Task_Create(5, func_0205bb24, 0x1000, 0xa9);
+        Tk *t = Task_Create(5, UnitActor_RunAnimationSwitchFadeTask, 0x1000, 0xa9);
         t->f8 = self->f8;
     }
     i = 0;

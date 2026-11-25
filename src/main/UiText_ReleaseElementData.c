@@ -1,20 +1,20 @@
 #include "types.h"
-typedef struct { u8 pad[0x14]; u16 f14; u16 f16; s32 f18; u32 f1c; u32 f20; u8 pad2[3]; u8 f27; } O;
+typedef struct { u8 pad[0x14]; u16 uploadMark; u16 bufferHeapSelector; s32 bufferAddress; u32 f1c; u32 text; u8 pad2[3]; u8 f27; } UiTextReleaseAccess;
 extern void Heap_FreeById(u32, s32 *);
-void UiText_ReleaseElementData(O *o)
+void UiText_ReleaseElementData(UiTextReleaseAccess *textElement)
 {
-    if (o->f18 != -1) {
-        if (!(o->f27 & 1)) {
-            u32 k = 1;
-            if (o->f16 != 0) {
-                k = 8;
+    if (textElement->bufferAddress != -1) {
+        if (!(textElement->f27 & 1)) {
+            u32 heapId = 1;
+            if (textElement->bufferHeapSelector != 0) {
+                heapId = 8;
             }
-            Heap_FreeById(k, &o->f18);
+            Heap_FreeById(heapId, &textElement->bufferAddress);
         }
-        o->f18 = -1;
+        textElement->bufferAddress = -1;
     }
-    o->f16 = 0;
-    o->f14 = 0;
-    o->f20 = 0;
-    o->f1c = 0;
+    textElement->bufferHeapSelector = 0;
+    textElement->uploadMark = 0;
+    textElement->text = 0;
+    textElement->f1c = 0;
 }

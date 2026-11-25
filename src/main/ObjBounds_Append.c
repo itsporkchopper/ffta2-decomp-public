@@ -1,10 +1,10 @@
 #include "types.h"
-typedef struct { u16 a, b; } Pt;
-typedef struct { Pt x, y; } E;
+typedef struct { u16 x, y; } ObjBoundsPoint;
+typedef struct { ObjBoundsPoint firstPoint, secondPoint; } ObjBoundsRecord;
 extern u8 gObjManager;
-extern E data_021299f4[];
+extern ObjBoundsRecord data_021299f4[];
 
-void ObjBounds_Append(E *p)
+void ObjBounds_Append(ObjBoundsRecord *bounds)
 {
-u8 n = gObjManager; E *d; if (n >= 3) return; gObjManager = n + 1; data_021299f4[n].x = p->x; d = &data_021299f4[n]; d->y = p->y;
+u8 count = gObjManager; ObjBoundsRecord *storedBounds; if (count >= 3) return; gObjManager = count + 1; data_021299f4[count].firstPoint = bounds->firstPoint; storedBounds = &data_021299f4[count]; storedBounds->secondPoint = bounds->secondPoint;
 }

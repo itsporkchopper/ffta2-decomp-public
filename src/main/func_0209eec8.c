@@ -2,7 +2,7 @@
 typedef struct { u32 p0[2]; u32 f8; u32 pc[4]; void *f1c; } S;
 extern s32 Unit_ResolveSelector(u32 a);
 extern s32 Unit_GetProperty(s32 o, s32 m);
-extern void func_0206e414(s32 o, u32 b, u32 c);
+extern void UnitActor_QueueWeaponTileAnimationByUnit(s32 o, u32 b, u32 c);
 extern void UnitActor_QueueAnimationWaitByUnit(s32 o);
 extern s32 Unit_GetDirection(s32 o);
 extern void func_0206e460(s32 o, s32 b);
@@ -13,7 +13,7 @@ s32 func_0209eec8(S *s, u8 *a) {
     u32 m = a[3];
     if (z(o)) return 0x10;
     if ((m & 1) == 0) {
-        func_0206e414(o, a[4], a[5]);
+        UnitActor_QueueWeaponTileAnimationByUnit(o, a[4], a[5]);
         UnitActor_QueueAnimationWaitByUnit(o);
     } else {
         u32 r = a[4];

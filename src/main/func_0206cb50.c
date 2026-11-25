@@ -5,7 +5,7 @@ extern void func_02021c9c(u32);
 extern void func_0205b930(void *);
 extern void func_0207d508(s32, s32, s32);
 extern s32 BitArray_Test(s32, s32);
-extern void func_0206e37c(s32, s32, s32);
+extern void UnitActor_QueueScaledAnimationSwitchByUnit(s32, s32, s32);
 extern void *Battle_GetContext(void);
 extern void UnitActor_QueueStateAnimationByUnit(void *, s32, s32);
 extern void func_0206e2f0(s32, s32);
@@ -25,10 +25,10 @@ s32 func_0206cb50(u8 *g, s32 a1, s32 a2, s32 a3, s32 a4, u32 a5, u32 a6, s32 a7,
     if (!(a5 & 0x4000)) {
         func_0207d508(a3, a1, a2);
         if (BitArray_Test(a3, 0xb) != 0) {
-            func_0206e37c(a1, 1, a7);
+            UnitActor_QueueScaledAnimationSwitchByUnit(a1, 1, a7);
             o[0] = 1;
         }
-        if (BitArray_Test(a4, 0xb) != 0) func_0206e37c(a1, 0, a7);
+        if (BitArray_Test(a4, 0xb) != 0) UnitActor_QueueScaledAnimationSwitchByUnit(a1, 0, a7);
         if (BitArray_Test(a3, 9) != 0) {
             UnitActor_QueueStateAnimationByUnit((u8 *)Battle_GetContext() + 0x1b8 + 0x9c00, a1, 1);
             func_0206e2f0(a1, 1);

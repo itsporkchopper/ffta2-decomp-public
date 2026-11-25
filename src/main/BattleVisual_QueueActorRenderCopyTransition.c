@@ -11,10 +11,10 @@ extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void Dir_GetDelta(u32 a, s8 *b, s8 *c);
 extern N *func_0207d27c(O *o, u32 v);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
-extern void func_0205b684(void *a, u32 b, u32 c, void *d, u32 e, u32 f, u32 g);
+extern void UnitActor_QueuePairedFadeTransition(void *a, u32 b, u32 c, void *d, u32 e, u32 f, u32 g);
 
 #pragma opt_propagation off
-void func_0207d55c(O *o, u32 a, u32 b, u32 c, u32 flag, u8 dir) {
+void BattleVisual_QueueActorRenderCopyTransition(O *o, u32 a, u32 b, u32 c, u32 flag, u8 dir) {
     struct { u8 c4[4]; s8 d[2]; } w;
     s32 r;
     N *n;
@@ -45,5 +45,5 @@ go:
     n->f71 = ((volatile N *)n)->f71 + 1;
     x = UnitActor_FindByUnit(o->f14 + 0x1b8 + 0x9c00, b);
     y = UnitActor_FindByUnit(o->f14 + 0x1b8 + 0x9c00, c);
-    func_0205b684(o->f14 + 0x1b8 + 0x9c00, x, y, n->f64, n->f70, r, flag);
+    UnitActor_QueuePairedFadeTransition(o->f14 + 0x1b8 + 0x9c00, x, y, n->f64, n->f70, r, flag);
 }

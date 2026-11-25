@@ -11,46 +11,46 @@ typedef struct {
     u32 f1c_1 : 1;
     u32 f1c_2 : 1;
     u32 f1c_3 : 1;
-} E;
+} UiTextBufferOwnerAccess;
 
 typedef struct {
     u32 f0;
-    E *e;
+    UiTextBufferOwnerAccess *owner;
     u8 pad8[0xc];
     u16 h14;
-    u16 h16;
-    s32 f18;
-} O;
+    u16 bufferHeapSelector;
+    s32 bufferAddress;
+} UiTextBufferAccess;
 
 extern void Heap_FreeById(s32 a, s32 *b);
 extern s32 Heap_AllocById(s32 a, s32 b);
 
-void UiText_RebuildBuffer(O *o)
+void UiText_RebuildBuffer(UiTextBufferAccess *textElement)
 {
     s32 sz = 0;
-    s32 a = 1;
-    E *e;
+    s32 heapId = 1;
+    UiTextBufferOwnerAccess *owner;
 
-    if (o->f18 != -1) {
-        if (o->h16 != 0) {
-            a = 8;
+    if (textElement->bufferAddress != -1) {
+        if (textElement->bufferHeapSelector != 0) {
+            heapId = 8;
         }
-        Heap_FreeById(a, &o->f18);
-        o->f18 = -1;
+        Heap_FreeById(heapId, &textElement->bufferAddress);
+        textElement->bufferAddress = -1;
     }
-    e = o->e;
-    if (e != 0) {
-        if (e->f1c_1 != 0) {
-            sz = e->b11 * (e->b10 * (e->b13 << 6));
+    owner = textElement->owner;
+    if (owner != 0) {
+        if (owner->f1c_1 != 0) {
+            sz = owner->b11 * (owner->b10 * (owner->b13 << 6));
         }
-        if (e->f1c_3 != 0) {
-            o->h16 = 1;
-            a = 8;
+        if (owner->f1c_3 != 0) {
+            textElement->bufferHeapSelector = 1;
+            heapId = 8;
         }
     }
     if (sz == 0) {
-        o->f18 = -1;
+        textElement->bufferAddress = -1;
         return;
     }
-    o->f18 = Heap_AllocById(a, sz);
+    textElement->bufferAddress = Heap_AllocById(heapId, sz);
 }

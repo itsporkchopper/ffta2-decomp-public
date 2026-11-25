@@ -21,7 +21,7 @@ extern u32 Dir_FromDelta(s32 a, s32 b);
 extern void Dir_GetDelta(u32 a, s8 *b, s8 *c);
 extern void *List_Append(void *a, void *b);
 
-void func_0207d2a4(O *o, Z *z) {
+void BattleVisual_CreateActorRenderCopies(O *o, Z *z) {
     u8 b[4];
     s8 s[2];
     E *e;

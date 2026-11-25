@@ -7084,15 +7084,15 @@ src/main/UnitActor_SetVisible.c:
     complete
     .text       start:0x02059694 end:0x020596ac
 
-src/main/func_0205afd8.c:
+src/main/UnitActor_QueueWeaponTileAnimation.c:
     complete
     .text       start:0x0205afd8 end:0x0205b070
 
-src/main/func_0205b070.c:
+src/main/UnitActor_QueueDisplacement.c:
     complete
     .text       start:0x0205b070 end:0x0205b110
 
-src/main/func_0205ae9c.c:
+src/main/UnitActor_RunWeaponTileAnimationTask.c:
     complete
     .text       start:0x0205ae9c end:0x0205afd8
 
@@ -7252,7 +7252,7 @@ src/main/UnitActor_FindByUnit.c:
     complete
     .text       start:0x0205d828 end:0x0205d83c
 
-src/main/func_02059d78.c:
+src/main/Vector_TestEndpointDiameterDiskXZ.c:
     complete
     .text       start:0x02059d78 end:0x02059dd0
 
@@ -7260,7 +7260,7 @@ src/main/UnitActor_GetBattleSlotPosition.c:
     complete
     .text       start:0x0205d83c end:0x0205d870
 
-src/main/func_02059dd0.c:
+src/main/Vector_GetRemainingDistancePhaseXZ.c:
     complete
     .text       start:0x02059dd0 end:0x02059e2c
 
@@ -7364,7 +7364,7 @@ src/main/UnitActor_QueueFade.c:
     complete
     .text       start:0x0205b9cc end:0x0205ba54
 
-src/main/func_0205b684.c:
+src/main/UnitActor_QueuePairedFadeTransition.c:
     complete
     .text       start:0x0205b684 end:0x0205b74c
 
@@ -7484,7 +7484,7 @@ src/main/func_02060d38.c:
     complete
     .text       start:0x02060d38 end:0x02060dc4
 
-src/main/func_0205bc68.c:
+src/main/UnitActor_RunTintedAnimationSwitchTask.c:
     complete
     .text       start:0x0205bc68 end:0x0205bedc
 
@@ -7784,7 +7784,7 @@ src/main/UnitActorManager_SetPaletteUpdatesWithRefresh.c:
     complete
     .text       start:0x0205ece8 end:0x0205ed58
 
-src/main/func_0205bedc.c:
+src/main/UnitActor_RunShrinkingAnimationSwitchTask.c:
     complete
     .text       start:0x0205bedc end:0x0205c0bc
 
@@ -7796,7 +7796,7 @@ src/main/func_0205cb4c.c:
     complete
     .text       start:0x0205cb4c end:0x0205cc84
 
-src/main/func_0205c0bc.c:
+src/main/UnitActor_RunStretchingAnimationSwitchTask.c:
     complete
     .text       start:0x0205c0bc end:0x0205c228
 
@@ -7824,7 +7824,7 @@ src/main/func_02063058.c:
     complete
     .text       start:0x02063058 end:0x02063100
 
-src/main/func_0205c228.c:
+src/main/UnitActor_QueueScaledAnimationSwitch.c:
     complete
     .text       start:0x0205c228 end:0x0205c2d0
 
@@ -7840,7 +7840,7 @@ src/main/UnitActor_ReleasePaletteBuffer.c:
     complete
     .text       start:0x0205ef2c end:0x0205ef58
 
-src/main/func_0205c2f4.c:
+src/main/UnitActor_QueuePositionMove.c:
     complete
     .text       start:0x0205c2f4 end:0x0205c400
 
@@ -7936,7 +7936,7 @@ src/main/func_020624e4.c:
     complete
     .text       start:0x020624e4 end:0x020628dc
 
-src/main/func_02059e2c.c:
+src/main/UnitActor_RunPositionMoveTask.c:
     complete
     .text       start:0x02059e2c end:0x0205a4c4
 
@@ -8892,7 +8892,7 @@ src/main/UnitActor_IsVisibleByUnit.c:
     complete
     .text       start:0x0206d828 end:0x0206d858
 
-src/main/func_0206e140.c:
+src/main/UnitActor_QueuePositionMoveByUnit.c:
     complete
     .text       start:0x0206e140 end:0x0206e1b8
 
@@ -8932,7 +8932,7 @@ src/main/func_0206d9d4.c:
     complete
     .text       start:0x0206d9d4 end:0x0206da0c
 
-src/main/func_0206a480.c:
+src/main/BattleScriptNative_MoveUnitActorToTile.c:
     complete
     .text       start:0x0206a480 end:0x0206a5c4
 
@@ -8964,7 +8964,7 @@ src/main/func_0206b4a8.c:
     complete
     .text       start:0x0206b4a8 end:0x0206b57c
 
-src/main/func_0206e37c.c:
+src/main/UnitActor_QueueScaledAnimationSwitchByUnit.c:
     complete
     .text       start:0x0206e37c end:0x0206e3c8
 
@@ -8976,7 +8976,7 @@ src/main/func_0206e3c8.c:
     complete
     .text       start:0x0206e3c8 end:0x0206e414
 
-src/main/func_0206e414.c:
+src/main/UnitActor_QueueWeaponTileAnimationByUnit.c:
     complete
     .text       start:0x0206e414 end:0x0206e460
 
@@ -9060,11 +9060,11 @@ src/main/func_0206e74c.c:
     complete
     .text       start:0x0206e74c end:0x0206e7a8
 
-src/main/func_0206e7a8.c:
+src/main/UnitActor_QueueDisplacementByUnit.c:
     complete
     .text       start:0x0206e7a8 end:0x0206e814
 
-src/main/func_0206e814.c:
+src/main/UnitActor_QueueDisplacementCallbackByUnit.c:
     complete
     .text       start:0x0206e814 end:0x0206e880
 
@@ -9968,7 +9968,7 @@ src/main/func_0207ec14.c:
     complete
     .text       start:0x0207ec14 end:0x0207f1e0
 
-src/main/func_0207d2a4.c:
+src/main/BattleVisual_CreateActorRenderCopies.c:
     complete
     .text       start:0x0207d2a4 end:0x0207d428
 
@@ -22790,7 +22790,7 @@ src/main/func_0204cd38.c:
     complete
     .text       start:0x0204cd38 end:0x0204cd80
 
-src/main/func_0205bb24.c:
+src/main/UnitActor_RunAnimationSwitchFadeTask.c:
     complete
     .text       start:0x0205bb24 end:0x0205bc68
 
@@ -22838,7 +22838,7 @@ src/main/MapView_SetPosition.c:
     complete
     .text       start:0x0208b7ec end:0x0208b840
 
-src/main/func_0207d55c.c:
+src/main/BattleVisual_QueueActorRenderCopyTransition.c:
     complete
     .text       start:0x0207d55c end:0x0207d6ec
 
@@ -23178,7 +23178,7 @@ src/main/func_02054034.c:
     complete
     .text       start:0x02054034 end:0x0205448c
 
-src/main/func_0205b110.c:
+src/main/UnitActor_RunPairedFadeInTask.c:
     complete
     .text       start:0x0205b110 end:0x0205b37c
 
@@ -24073,7 +24073,7 @@ src/main/EventPath_BuildStraight.c:
     complete
     .text       start:0x02094eb4 end:0x02095064
 
-src/main/func_0205b37c.c:
+src/main/UnitActor_RunPairedFadeRelocationTask.c:
     complete
     .text       start:0x0205b37c end:0x0205b654
 
@@ -24288,7 +24288,7 @@ src/main/func_0207c7a0.c:
     complete
     .text       start:0x0207c7a0 end:0x0207d114
 
-src/main/func_0205a7ac.c:
+src/main/UnitActor_RunDisplacementTask.c:
     complete
     .text       start:0x0205a7ac end:0x0205ae9c
 src/main/func_0207413c.c:

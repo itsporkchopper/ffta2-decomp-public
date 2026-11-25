@@ -20,9 +20,9 @@ typedef struct A {
 extern T *UnitActor_EnqueueCommand(void *, void *);
 extern u8 UnitActor_GetDirection(void *);
 extern A *Mem_AllocHeap5(u32);
-extern void func_02059e2c(void);
+extern void UnitActor_RunPositionMoveTask(void);
 
-void func_0205c2f4(void *a, void *b, u16 c, u16 d, s32 e, u8 f)
+void UnitActor_QueuePositionMove(void *a, void *b, u16 c, u16 d, s32 e, u8 f)
 {
     T *t = UnitActor_EnqueueCommand(a, b);
     A *p;
@@ -30,7 +30,7 @@ void func_0205c2f4(void *a, void *b, u16 c, u16 d, s32 e, u8 f)
     t->f10 = 6;
     t->f12 = 1;
     t->f11 = UnitActor_GetDirection(b);
-    t->f14 = func_02059e2c;
+    t->f14 = UnitActor_RunPositionMoveTask;
     p = t->f18 = Mem_AllocHeap5(0x10);
     p->fc = b;
     p->f0 = c;

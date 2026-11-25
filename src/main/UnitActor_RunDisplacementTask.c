@@ -40,7 +40,7 @@ static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); 
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void func_0205a7ac(Ctx *c)
+void UnitActor_RunDisplacementTask(Ctx *c)
 {
     s32 r4;
     St *s = *(St **)((u8 *)c + 8);

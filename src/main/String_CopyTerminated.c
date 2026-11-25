@@ -5,14 +5,14 @@ extern void strncpy(char *d, char *s, u32 n);
 
 void String_CopyTerminated(char *dst, char *src, u32 size)
 {
-    u32 n;
+    u32 copyLength;
     if (src == 0) {
         return;
     }
-    n = strlen(src);
-    if (n > size - 1) {
-        n = size - 1;
+    copyLength = strlen(src);
+    if (copyLength > size - 1) {
+        copyLength = size - 1;
     }
-    strncpy(dst, src, n);
-    dst[n] = 0;
+    strncpy(dst, src, copyLength);
+    dst[copyLength] = 0;
 }

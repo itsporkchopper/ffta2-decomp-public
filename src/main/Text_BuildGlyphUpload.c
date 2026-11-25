@@ -15,62 +15,62 @@ extern void TransferQueue_Push(s32 a, void *b, void *c, s32 d);
 extern void Mem_FreeThunk(void *p);
 extern void GraphicsTransfer_QueueBuffer(void *a, void *b, s32 n, s32 f);
 
-u8 *Text_BuildGlyphUpload(void *x, u8 *p, s32 unused, s32 flag)
+u8 *Text_BuildGlyphUpload(void *destination, u8 *text, s32 unused, s32 immediateUpload)
 {
     u32 j;
-    s32 c;
+    s32 encodedByte;
     s32 i;
     s32 size;
-    u32 k;
+    u32 processedRecords;
     u8 *dst;
-    u8 *buf;
-    s32 h;
-    u8 *t;
-    u32 n;
-    u32 cnt;
-    n = Text_CountExpandedUnits(p);
-    size = n << 6;
-    buf = Mem_AllocSigned(5, size);
-    dst = buf;
-    k = 0;
+    u8 *glyphBuffer;
+    s32 glyphTable;
+    u8 *resolvedText;
+    u32 unitCount;
+    u32 resolvedByteLength;
+    unitCount = Text_CountExpandedUnits(text);
+    size = unitCount << 6;
+    glyphBuffer = Mem_AllocSigned(5, size);
+    dst = glyphBuffer;
+    processedRecords = 0;
     i = 0;
     goto cond;
 body:
-    c = p[i];
-    if (Text_IsControlCode(c) != 0) {
-        if (Text_ControlCodeEquals(c, 10) != 0) {
-            t = func_020fa2ac(Text_GetControlArgument(p + i), 0);
-            cnt = Text_GetLineLength();
-            h = func_020845c8();
+    encodedByte = text[i];
+    if (Text_IsControlCode(encodedByte) != 0) {
+        if (Text_ControlCodeEquals(encodedByte, 10) != 0) {
+            resolvedText = func_020fa2ac(Text_GetControlArgument(text + i), 0);
+            resolvedByteLength = Text_GetLineLength();
+            glyphTable = func_020845c8();
             j = 0;
             goto jc;
         jb:
-            func_020845e8(t[j], dst, 0x40, h);
+            func_020845e8(resolvedText[j], dst, 0x40, glyphTable);
             dst += 0x40;
-            k++;
+            processedRecords++;
             j++;
         jc:
-            if (j < cnt) goto jb;
-        } else if (Text_ControlCodeEquals(c, 11) != 0) {
+            if (j < resolvedByteLength) goto jb;
+        } else if (Text_ControlCodeEquals(encodedByte, 11) != 0) {
             MI_CpuFill8(dst, 0, 0x40);
-            k++;
+            processedRecords++;
         }
         i++;
     } else {
-        func_020845e8(c, dst, 0x40, func_020845c8());
-        k++;
+        func_020845e8(encodedByte, dst, 0x40, func_020845c8());
+        processedRecords++;
         dst += 0x40;
     }
     i++;
 cond:
-    if (k < n) goto body;
-    if (flag != 0) {
+    if (processedRecords < unitCount) goto body;
+    if (immediateUpload != 0) {
         func_02083460(1);
-        TransferQueue_Push(0, x, buf, size);
+        TransferQueue_Push(0, destination, glyphBuffer, size);
         func_02083460(0);
-        Mem_FreeThunk(buf);
+        Mem_FreeThunk(glyphBuffer);
     } else {
-        GraphicsTransfer_QueueBuffer(buf, x, size, 1);
+        GraphicsTransfer_QueueBuffer(glyphBuffer, destination, size, 1);
     }
-    return buf;
+    return glyphBuffer;
 }

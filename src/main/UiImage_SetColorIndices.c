@@ -2,15 +2,15 @@
 
 typedef struct {
     u8 pad[0x18];
-    u8 b18;
-    u8 b19;
+    u8 firstColorIndex;
+    u8 secondColorIndex;
     u8 pad1a[6];
-    u8 b20;
-} O;
+    u8 cornerColorMode;
+} UiImageColorAccess;
 
-void UiImage_SetColorIndices(O *o, u8 a, u8 b, u32 c)
+void UiImage_SetColorIndices(UiImageColorAccess *image, u8 firstColorIndex, u8 secondColorIndex, u32 cornerColorMode)
 {
-    o->b20 = c & 3;
-    o->b18 = a;
-    o->b19 = b;
+    image->cornerColorMode = cornerColorMode & 3;
+    image->firstColorIndex = firstColorIndex;
+    image->secondColorIndex = secondColorIndex;
 }

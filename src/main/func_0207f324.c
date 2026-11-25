@@ -41,7 +41,7 @@ extern u32 func_020cb190(u32 a);
 extern void func_020d6c9c(u32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern u32 func_0207c0b4(W *w);
-extern void func_0207d2a4(Q *q, W *w);
+extern void BattleVisual_CreateActorRenderCopies(Q *q, W *w);
 extern void func_02041584(u32 a);
 extern void func_020d3a2c(u32 a);
 extern void *Task_Create(u32 a, void *f, u32 b, u32 c);
@@ -201,7 +201,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     lq.ctx = ctx;
     sp64 = func_0207c0b4(w);
     if (w->h2c & 0x10) sp64 = w->h36;
-    func_0207d2a4(&lq, w);
+    BattleVisual_CreateActorRenderCopies(&lq, w);
     if (w->h2c & 0x20) {
         func_02041584(1);
         func_020d3a2c(1);

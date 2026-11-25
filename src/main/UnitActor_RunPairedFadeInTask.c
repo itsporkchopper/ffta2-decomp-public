@@ -53,7 +53,7 @@ extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
 
 #pragma opt_strength_reduction off
-void func_0205b110(S *self)
+void UnitActor_RunPairedFadeInTask(S *self)
 {
     s32 dx;
     V v2;
