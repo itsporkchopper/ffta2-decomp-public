@@ -21,7 +21,7 @@ typedef struct { u32 a, b, c; } V3;
 typedef struct { u8 pad[0x70]; T *t[0x1c]; } Tab;
 
 extern const V3 data_0211a9e0;
-extern Tab data_02130fc8;
+extern Tab gUiObjectRegistry;
 extern s32 UiObj_CallHandler(T *t, void *v);
 extern T *UiObj_StepPreorderCursor(T *t, T **out);
 
@@ -30,7 +30,7 @@ void func_020b2aac(u32 a)
 {
     T *n;
     V3 v = data_0211a9e0;
-    Tab *tb = &data_02130fc8;
+    Tab *tb = &gUiObjectRegistry;
     s32 i = 0;
     T *o;
     goto cond;

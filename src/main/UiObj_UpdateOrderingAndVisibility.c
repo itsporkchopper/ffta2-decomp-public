@@ -16,7 +16,7 @@ typedef struct UiObjectOrderAccess {
 
 typedef struct { UiObjectOrderAccess *registeredObjects[0x1c]; UiObjectOrderAccess *orderedObjects[0x1c]; } UiObjectRegistryAccess;
 
-extern UiObjectRegistryAccess data_02130fc8;
+extern UiObjectRegistryAccess gUiObjectRegistry;
 extern void UiObj_SortChildrenByPriority(UiObjectOrderAccess *t);
 extern void UiObj_RebuildOrderedRegistry(u32 a);
 extern s32 UiObj_CompleteHideTransition(UiObjectOrderAccess *t);
@@ -27,7 +27,7 @@ extern UiObjectOrderAccess *UiObj_StepPreorderCursor(UiObjectOrderAccess *t, UiO
 void UiObj_UpdateOrderingAndVisibility(u32 selector)
 {
     UiObjectOrderAccess *visitedObject;
-    UiObjectRegistryAccess *registry = &data_02130fc8;
+    UiObjectRegistryAccess *registry = &gUiObjectRegistry;
     s32 registryOrderDirty = 0;
     s32 i;
     UiObjectOrderAccess *object;

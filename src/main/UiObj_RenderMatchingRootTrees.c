@@ -27,7 +27,7 @@ typedef struct UiObjectRenderTreeAccess {
 
 typedef struct { UiObjectRenderTreeAccess *registeredObjects[0x1c]; UiObjectRenderTreeAccess *orderedObjects[0x1c]; } UiObjectRegistryAccess;
 
-extern UiObjectRegistryAccess (data_02130fc8);
+extern UiObjectRegistryAccess (gUiObjectRegistry);
 extern void MTX_Identity43_(UiRenderContextAccess *b);
 extern void MI_Copy48B(UiRenderContextAccess *src, UiRenderContextAccess *dst);
 extern UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderTreeAccess *t, UiRenderContextAccess *b);
@@ -60,7 +60,7 @@ void UiObj_RenderMatchingRootTrees(u32 selector)
     rootContext->renderCounter = i;
     goto icond;
 ibody:
-    object = data_02130fc8.orderedObjects[i];
+    object = gUiObjectRegistry.orderedObjects[i];
     if (object == 0) goto inext;
     if (object->parent != 0) goto inext;
     if (object->visible == 0) goto inext;

@@ -201,5 +201,6 @@ gAuctionSsRulePalettePath kind:data(any) addr:0x0213e074
 gAuctionSsRuleSelPalettePath kind:data(any) addr:0x0213e088
 gAuctionGaugePalettePath kind:data(any) addr:0x0213e0a0
 data_ov004_0213e0b8 kind:data(any) addr:0x0213e0b8
-data_ov004_0213e0c0 kind:bss addr:0x0213e0c0
+gAuctionSpriteSystem kind:bss addr:0x0213e0c0
+data_ov004_0213e0c4 kind:bss addr:0x0213e0c4
 gAuction kind:bss addr:0x0213e0c8

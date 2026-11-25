@@ -21,7 +21,7 @@ typedef struct {
     u32 n;
 } UiObjectRegistryAccess;
 
-extern UiObjectRegistryAccess data_02130fc8;
+extern UiObjectRegistryAccess gUiObjectRegistry;
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern s32 UiObj_ComparePriorityEntries();
 extern void Array_SortRecordsWithWorkspace(void *work, void *base, u32 size, u32 n, void *cmp);
@@ -35,7 +35,7 @@ void UiObj_RebuildOrderedRegistry(void)
     UiPrioritySortEntry sortEntries[28];
     UiObjectPriorityAccess *object;
     s32 entryCount;
-    registry = &data_02130fc8;
+    registry = &gUiObjectRegistry;
 
     MI_CpuFill8(sortEntries, 0, 0xe0);
     entryCount = 0;

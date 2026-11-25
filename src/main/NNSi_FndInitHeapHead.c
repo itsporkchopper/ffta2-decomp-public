@@ -23,7 +23,7 @@ typedef struct Node {
 } Node;
 
 extern u32 gFndRootListInitialized;
-extern List data_0212199c;
+extern List gFndHeapRootList;
 extern void NNS_FndInitList(List *l, u16 offset);
 extern List *FndHeap_FindParentList(Node *n);
 extern void NNS_FndAppendListObject(List *l, Node *n);
@@ -41,7 +41,7 @@ void NNSi_FndInitHeapHead(Node *heapHead, u32 signature, u32 heapStart, u32 heap
     setopt(heapHead, options);
     NNS_FndInitList(&heapHead->childList, 4);
     if (gFndRootListInitialized == 0) {
-        NNS_FndInitList(&data_0212199c, 4);
+        NNS_FndInitList(&gFndHeapRootList, 4);
         gFndRootListInitialized = 1;
     }
     NNS_FndAppendListObject(FndHeap_FindParentList(heapHead), heapHead);

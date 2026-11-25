@@ -7575,7 +7575,8 @@ gPowerRegisterResults kind:bss addr:0x02120a4c
 gPowerRegisterOutputBufferView kind:bss addr:0x02120a50
 data_02120a74 kind:bss addr:0x02120a74
 data_02120a78 kind:bss addr:0x02120a78
-data_02120aa0 kind:bss addr:0x02120aa0
+gCardEnabled kind:bss addr:0x02120aa0
+data_02120aa4 kind:bss addr:0x02120aa4
 gCardIpcArgumentBuffer kind:bss addr:0x02120ac0
 gCardCommonAndThreadStack kind:bss addr:0x02120b20
 data_02121140 kind:bss addr:0x02121140
@@ -7594,7 +7595,8 @@ data_02121678 kind:bss addr:0x02121678
 gMslErrno kind:bss addr:0x02121990
 gMslDestructorChain kind:bss addr:0x02121994
 gFndRootListInitialized kind:bss addr:0x02121998
-data_0212199c kind:bss addr:0x0212199c
+gFndHeapRootList kind:bss addr:0x0212199c
+data_021219a8 kind:bss addr:0x021219a8
 data_021219c0 kind:bss addr:0x021219c0
 gNnsSoundPreSleepCallback kind:bss addr:0x021219d0
 data_021219dc kind:bss addr:0x021219dc
@@ -7928,7 +7930,8 @@ data_02130f0c kind:bss addr:0x02130f0c
 data_02130f4c kind:bss addr:0x02130f4c
 gUiRenderScratchContext kind:bss addr:0x02130f58
 gUiResourceBatchPool kind:bss addr:0x02130f98
-data_02130fc8 kind:bss addr:0x02130fc8
+gUiObjectRegistry kind:bss addr:0x02130fc8
+data_021310ac kind:bss addr:0x021310ac
 data_021310b0 kind:bss addr:0x021310b0
 data_021310fc kind:bss addr:0x021310fc
 data_02131100 kind:bss addr:0x02131100
@@ -7958,7 +7961,8 @@ gFogDensityTable kind:bss addr:0x021315f0
 gClearedFogDensityTable kind:bss addr:0x02131610
 data_02131634 kind:bss addr:0x02131634
 gBattleScriptSortCenterY kind:bss addr:0x0213163c
-data_0213163e kind:bss addr:0x0213163e
+gBattleScriptSortCenterX kind:bss addr:0x0213163e
+data_02131640 kind:bss addr:0x02131640
 gUiWindows kind:bss addr:0x02131644
 data_02131688 kind:bss addr:0x02131688
 data_02131690 kind:bss addr:0x02131690

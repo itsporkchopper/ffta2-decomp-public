@@ -12,7 +12,7 @@ extern void Auction_DrawSpriteSystemTask(void *);
 extern void SpriteResource_InitCacheBlocking(u8 *a, void *b, void *c, void *d, void *e);
 extern void SpriteAnim_InitManager(u8 *a, u8 *b);
 extern u32 *Task_Create(u32 a, void *f, u32 b, u32 c);
-extern u8 *data_ov004_0213e0c0;
+extern u8 *gAuctionSpriteSystem;
 void Auction_InitSpriteSystemTask(u8 *task) {
     u8 *spriteSystem = *(u8 **)(task + 8);
     u32 *t;
@@ -28,5 +28,5 @@ void Auction_InitSpriteSystemTask(u8 *task) {
     *(u32 **)(spriteSystem + 0xa000 + 0x4e0) = Task_Create(6, Auction_DrawSpriteSystemTask, 0, 0xae);
     (*(u32 **)(spriteSystem + 0xa000 + 0x4dc))[2] = (u32)spriteSystem;
     (*(u32 **)(spriteSystem + 0xa000 + 0x4e0))[2] = (u32)spriteSystem;
-    data_ov004_0213e0c0 = spriteSystem;
+    gAuctionSpriteSystem = spriteSystem;
 }

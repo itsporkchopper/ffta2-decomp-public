@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 data_02120aa0;
+extern u32 gCardEnabled;
 void CARD_Enable(u32 a) {
-    data_02120aa0 = a;
+    gCardEnabled = a;
 }

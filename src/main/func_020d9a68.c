@@ -6,7 +6,7 @@ extern void BattleScript_GetUnitListMeanProjectedPosition(u32 *, s32, s32 *, s32
 extern void MATH_QSort(u32 *, s32, s32, void *, s32);
 extern s32 func_020d99a8(u32 *, s32);
 extern s32 BattleScript_CompareUnitsAroundCenter();
-extern u16 data_0213163e;
+extern u16 gBattleScriptSortCenterX;
 extern u16 gBattleScriptSortCenterY;
 typedef struct S { u8 pad0[0x208]; s32 f208; u8 pad1[0xc4]; u8 *f2d0; } S;
 typedef struct T { u8 pad[0x114]; u16 h114; u8 pad2[0xe]; u32 *f124; } T;
@@ -21,7 +21,7 @@ s32 func_020d9a68(S *s)
     switch (mode) {
     case 0:
         BattleScript_GetUnitListMeanProjectedPosition(t->f124, t->h114, &x, &y);
-        data_0213163e = x;
+        gBattleScriptSortCenterX = x;
         gBattleScriptSortCenterY = y;
         MATH_QSort(t->f124, t->h114, 4, BattleScript_CompareUnitsAroundCenter, 0);
         s->f208 = t->h114;

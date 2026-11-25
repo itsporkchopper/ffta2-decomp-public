@@ -1,5 +1,5 @@
 #include "types.h"
-extern u32 data_ov004_0213e0c0;
+extern u32 gAuctionSpriteSystem;
 BOOL Auction_IsSpriteSystemReady(void) {
-    return data_ov004_0213e0c0 != 0;
+    return gAuctionSpriteSystem != 0;
 }

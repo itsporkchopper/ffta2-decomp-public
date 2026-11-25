@@ -17,12 +17,12 @@ typedef struct Node {
     u32 flags;
 } Node;
 
-extern List data_0212199c;
+extern List gFndHeapRootList;
 extern Node *FndHeap_FindDeepestContainingHeap(List *l, u32 addr);
 
 List *FndHeap_FindParentList(u32 addr)
 {
-    List *l = &data_0212199c;
+    List *l = &gFndHeapRootList;
     Node *n = FndHeap_FindDeepestContainingHeap(l, addr);
 
     if (n != 0) {

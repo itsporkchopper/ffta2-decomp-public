@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern u32 data_02130fc8[];
+extern u32 gUiObjectRegistry[];
 
 s32 UiObj_TestRegistryAbsence(u32 targetAddress)
 {
-    u32 *registryWords = data_02130fc8;
+    u32 *registryWords = gUiObjectRegistry;
     s32 i = 0;
     u32 entryAddress;
 
