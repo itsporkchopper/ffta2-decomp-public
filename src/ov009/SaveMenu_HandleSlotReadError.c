@@ -15,7 +15,7 @@ typedef struct {
 extern G *gSaveMenu;
 extern void func_0210dd04(u32 a, u32 b);
 extern void Text_SetPrimaryArgument(u32 a);
-extern void func_ov009_02133db0(u32 a, u32 b);
+extern void SaveMenu_ShowMessageAndWait(u32 a, u32 b);
 
 void SaveMenu_HandleSlotReadError(u32 a, u32 b, s32 idx, u32 flag)
 {
@@ -24,6 +24,6 @@ void SaveMenu_HandleSlotReadError(u32 a, u32 b, s32 idx, u32 flag)
     }
     gSaveMenu->w2c = 0;
     Text_SetPrimaryArgument(idx + 1);
-    func_ov009_02133db0(a, 0xcb83);
+    SaveMenu_ShowMessageAndWait(a, 0xcb83);
     gSaveMenu->e[idx].w0 = 0;
 }

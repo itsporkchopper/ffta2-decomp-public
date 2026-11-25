@@ -20,7 +20,7 @@ typedef struct {
 
 extern void UiImage_SetColorIndices(Ent *e, u32 a, u32 b, u32 c);
 
-void func_ov009_02133478(A *a)
+void SaveMenu_SetLeadingImageColorIndices(A *a)
 {
     Tb *t;
     s32 i;

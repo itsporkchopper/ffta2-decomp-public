@@ -43,7 +43,7 @@ extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 extern void SaveMenu_SanitizeMetadataByteArrays(void);
 extern s32 func_02093c6c(s32 a);
 extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
-extern void func_ov009_02133db0(C *c, u32 a);
+extern void SaveMenu_ShowMessageAndWait(C *c, u32 a);
 extern void func_0210cef4(s8 a);
 extern void func_0210ceb4(s32 a);
 extern void func_020cabb4(void);
@@ -108,7 +108,7 @@ u32 SaveMenu_LoadSlot(C *c)
         Obj_CloseAndDestroy(c, &local, 0);
         gSaveMenu->w2c = 0;
         Text_SetPrimaryArgument(idx + 1);
-        func_ov009_02133db0(c, 0xcb8a);
+        SaveMenu_ShowMessageAndWait(c, 0xcb8a);
         func_0210cef4(idx);
         func_0210ceb4(2);
         func_020cabb4();

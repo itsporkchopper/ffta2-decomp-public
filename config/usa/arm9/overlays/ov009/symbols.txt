@@ -1,10 +1,10 @@
 SaveMenu_UpdateSlotRow kind:function(arm,size=0x4b8) addr:0x02132fc0
-func_ov009_02133478 kind:function(arm,size=0x94) addr:0x02133478
+SaveMenu_SetLeadingImageColorIndices kind:function(arm,size=0x94) addr:0x02133478
 SaveMenu_HandleWindowMessage kind:function(arm,size=0x178) addr:0x0213350c
 SaveMenu_Initialize kind:function(arm,size=0x378) addr:0x02133684
 SaveMenu_Shutdown kind:function(arm,size=0x1d0) addr:0x021339fc
 SaveMenu_SelectSlot kind:function(arm,size=0x1e4) addr:0x02133bcc
-func_ov009_02133db0 kind:function(arm,size=0x2c) addr:0x02133db0
+SaveMenu_ShowMessageAndWait kind:function(arm,size=0x2c) addr:0x02133db0
 SaveMenu_HandleWriteError kind:function(arm,size=0x38) addr:0x02133ddc
 SaveMenu_WriteSlot kind:function(arm,size=0x354) addr:0x02133e14
 SaveMenu_CloseAndHandleSlotReadError kind:function(arm,size=0x78) addr:0x02134168
@@ -14,7 +14,7 @@ SaveMenu_LoadSlot kind:function(arm,size=0x2b8) addr:0x021342b4
 SaveMenu_RewriteSlotWithFlags kind:function(arm,size=0x438) addr:0x0213456c
 SaveMenu_OpenMessageWindow kind:function(arm,size=0xb8) addr:0x021349a4
 SaveMenu_LoadSlotSummaries kind:function(arm,size=0x220) addr:0x02134a5c
-func_ov009_02134c7c kind:function(arm,size=0x14) addr:0x02134c7c
+SaveMenu_ShowMessageAndSetStatus kind:function(arm,size=0x14) addr:0x02134c7c
 SaveMenu_Main kind:function(arm,size=0x160) addr:0x02134c90
 data_ov009_02134e00 kind:data(any) addr:0x02134e00
 data_ov009_02134e0c kind:data(any) addr:0x02134e0c

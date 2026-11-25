@@ -21,7 +21,7 @@ extern void *UiElements_BuildFromLayout(void *p, u32 a, u32 b, void *o);
 extern ListElementAccess *UiElement_FindById(void *p, u32 i);
 extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
 extern u32 func_0210ced4(void);
-extern void func_ov009_02133478(void *a);
+extern void SaveMenu_SetLeadingImageColorIndices(void *a);
 extern void UiText_SetMessage(void *w, u16 s, u32 z);
 extern void UiList_SetItemDrawCallback(void *p, void *f);
 extern void UiObj_ShowTree(void *p);
@@ -52,7 +52,7 @@ u32 SaveMenu_HandleWindowMessage(A *windowObject, u32 *message)
         case 0:
         case 3:
             headerMessageId = 0xcb8d;
-            func_ov009_02133478(UiElement_FindById(windowObject->o24, 0));
+            SaveMenu_SetLeadingImageColorIndices(UiElement_FindById(windowObject->o24, 0));
             break;
         case 1:
         case 2:

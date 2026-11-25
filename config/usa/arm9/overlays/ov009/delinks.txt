@@ -3,7 +3,7 @@
     .data       start:0x02134e00 end:0x02134e60 kind:data align:32
     .bss        start:0x02134e60 end:0x02134e80 kind:bss align:32
 
-src/ov009/func_ov009_02133478.c:
+src/ov009/SaveMenu_SetLeadingImageColorIndices.c:
     complete
     .text       start:0x02133478 end:0x0213350c
 
@@ -15,7 +15,7 @@ src/ov009/SaveMenu_Shutdown.c:
     complete
     .text       start:0x021339fc end:0x02133bcc
 
-src/ov009/func_ov009_02133db0.c:
+src/ov009/SaveMenu_ShowMessageAndWait.c:
     complete
     .text       start:0x02133db0 end:0x02133ddc
 
@@ -27,7 +27,7 @@ src/ov009/SaveMenu_OpenMessageWindow.c:
     complete
     .text       start:0x021349a4 end:0x02134a5c
 
-src/ov009/func_ov009_02134c7c.c:
+src/ov009/SaveMenu_ShowMessageAndSetStatus.c:
     complete
     .text       start:0x02134c7c end:0x02134c90
 
