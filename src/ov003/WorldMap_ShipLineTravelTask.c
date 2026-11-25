@@ -2,20 +2,20 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 
-typedef struct Ed { s16 a, b, c, d; } Ed;
-typedef struct Pt { s16 x, y; } Pt;
-typedef struct Q { u32 w0; s32 x; s32 y; } Q;
-typedef struct G {
-    u8 p0[0xe4]; s32 *tbl;
+typedef struct WorldMapShipSegmentAccess { s16 a, b, firstPointIndex, lastPointIndex; } WorldMapShipSegmentAccess;
+typedef struct WorldMapPointAccess { s16 x, y; } WorldMapPointAccess;
+typedef struct WorldMapTravelSlotAccess { u32 w0; s32 x; s32 y; } WorldMapTravelSlotAccess;
+typedef struct WorldMapShipTravelAccess {
+    u8 p0[0xe4]; s32 *routeData;
     u8 p1[0x100 - 0xe8]; s16 s100;
-    u8 p2[0x1bc - 0x102]; Q *p; Q *q;
+    u8 p2[0x1bc - 0x102]; WorldMapTravelSlotAccess *cursorSlot; WorldMapTravelSlotAccess *markerSlot;
     u8 p3[0x7e38 - 0x1c4];
     s16 sx[32]; s16 sy[32]; u8 tmp[0x7f3c - 0x7eb8]; u8 tabA[0x814c - 0x7f3c];
     u8 tabB[0x8884 - 0x814c]; s16 s8884; u8 p4[2]; s16 s8888;
-} G;
+} WorldMapShipTravelAccess;
 typedef struct { u8 pad[0xc]; void (*fn)(s32); } Self;
 
-extern G *gWorldMap;
+extern WorldMapShipTravelAccess *gWorldMap;
 extern void WorldMap_ComputeCubicSpline(s16 *a, s32 n, void *c, void *d);
 extern float WorldMap_EvalCubicSpline(float a, s32 n, void *c);
 extern float _fsqrt(float a);
@@ -31,87 +31,87 @@ extern void func_020caa84(Self *, s32);
 
 void WorldMap_ShipLineTravelTask(Self *self)
 {
-    s32 *t;
-    Ed *e;
-    Pt *pts;
+    s32 *routeData;
+    WorldMapShipSegmentAccess *routeSegment;
+    WorldMapPointAccess *pts;
     s32 k;
-    s32 n;
-    float acc;
-    s32 flag;
-    float last;
+    s32 lastPointIndex;
+    float accumulatedDistance;
+    s32 firstUpdateHandled;
+    float lastUpdateDistance;
     float px;
     float py;
-    float fn;
-    s32 cnt;
-    G *g;
+    float splineSegmentCount;
+    s32 movementUpdateCount;
+    WorldMapShipTravelAccess *worldMap;
 
-    n = 0;
-    t = gWorldMap->tbl;
-    e = (Ed *)((u8 *)(t + 2) + t[0] * 4);
-    k = e->c;
-    pts = (Pt *)((u8 *)e + t[1] * 8);
+    lastPointIndex = 0;
+    routeData = gWorldMap->routeData;
+    routeSegment = (WorldMapShipSegmentAccess *)((u8 *)(routeData + 2) + routeData[0] * 4);
+    k = routeSegment->firstPointIndex;
+    pts = (WorldMapPointAccess *)((u8 *)routeSegment + routeData[1] * 8);
     for (;;) {
-        gWorldMap->sx[n] = pts[k].x;
-        gWorldMap->sy[n] = pts[k].y;
-        if (k == e->d) break;
+        gWorldMap->sx[lastPointIndex] = pts[k].x;
+        gWorldMap->sy[lastPointIndex] = pts[k].y;
+        if (k == routeSegment->lastPointIndex) break;
         k++;
-        n++;
+        lastPointIndex++;
     }
-    WorldMap_ComputeCubicSpline(gWorldMap->sx, n + 1, gWorldMap->tmp, gWorldMap->tabA);
-    WorldMap_ComputeCubicSpline(gWorldMap->sy, n + 1, gWorldMap->tmp, gWorldMap->tabB);
-    g = gWorldMap;
-    acc = 0;
-    last = 0;
-    if (g->s100 == 9) {
-        px = 4096.0f * (float)g->sx[n];
-        py = 4096.0f * (float)g->sy[n];
+    WorldMap_ComputeCubicSpline(gWorldMap->sx, lastPointIndex + 1, gWorldMap->tmp, gWorldMap->tabA);
+    WorldMap_ComputeCubicSpline(gWorldMap->sy, lastPointIndex + 1, gWorldMap->tmp, gWorldMap->tabB);
+    worldMap = gWorldMap;
+    accumulatedDistance = 0;
+    lastUpdateDistance = 0;
+    if (worldMap->s100 == 9) {
+        px = 4096.0f * (float)worldMap->sx[lastPointIndex];
+        py = 4096.0f * (float)worldMap->sy[lastPointIndex];
     } else {
-        px = 4096.0f * (float)g->sx[0];
-        py = 4096.0f * (float)g->sy[0];
+        px = 4096.0f * (float)worldMap->sx[0];
+        py = 4096.0f * (float)worldMap->sy[0];
     }
-    cnt = 0;
-    flag = 0;
-    fn = (float)n;
+    movementUpdateCount = 0;
+    firstUpdateHandled = 0;
+    splineSegmentCount = (float)lastPointIndex;
     k = 1;
     goto cond;
 body:
     {
         float u, x, y, d;
-        g = gWorldMap;
-        if (g->s100 == 9) {
-            u = fn - (float)k / 480.0f;
+        worldMap = gWorldMap;
+        if (worldMap->s100 == 9) {
+            u = splineSegmentCount - (float)k / 480.0f;
         } else {
             u = (float)k / 480.0f;
         }
-        x = 4096.0f * WorldMap_EvalCubicSpline(u, n + 1, g->tabA);
-        y = 4096.0f * WorldMap_EvalCubicSpline(u, n + 1, gWorldMap->tabB);
+        x = 4096.0f * WorldMap_EvalCubicSpline(u, lastPointIndex + 1, worldMap->tabA);
+        y = 4096.0f * WorldMap_EvalCubicSpline(u, lastPointIndex + 1, gWorldMap->tabB);
         d = _fsqrt((x - px) * (x - px) + (y - py) * (y - py));
-        acc = acc + d;
+        accumulatedDistance = accumulatedDistance + d;
         px = x;
         py = y;
-        if (!(acc - last < 4096.0f)) {
-            last = acc;
-            gWorldMap->q->x = (s32)x;
-            gWorldMap->p->x = gWorldMap->q->x;
-            gWorldMap->q->y = (s32)y;
-            gWorldMap->p->y = gWorldMap->q->y;
-            g = gWorldMap;
-            g->s8888 = (g->s8884 * k) / (n * 0x1e0);
+        if (!(accumulatedDistance - lastUpdateDistance < 4096.0f)) {
+            lastUpdateDistance = accumulatedDistance;
+            gWorldMap->markerSlot->x = (s32)x;
+            gWorldMap->cursorSlot->x = gWorldMap->markerSlot->x;
+            gWorldMap->markerSlot->y = (s32)y;
+            gWorldMap->cursorSlot->y = gWorldMap->markerSlot->y;
+            worldMap = gWorldMap;
+            worldMap->s8888 = (worldMap->s8884 * k) / (lastPointIndex * 0x1e0);
             WorldMap_ClampScrollOffsetToCursorX();
             WorldMap_ClampScrollOffset();
             self->fn(1);
-            if (flag == 0) {
-                flag = 1;
+            if (firstUpdateHandled == 0) {
+                firstUpdateHandled = 1;
                 func_020cab04(self, 0);
                 self->fn(0x78);
             }
-            if (cnt % 3 == 0) WorldMap_PlaySound(0x8005);
-            cnt++;
+            if (movementUpdateCount % 3 == 0) WorldMap_PlaySound(0x8005);
+            movementUpdateCount++;
         }
     }
     k++;
 cond:
-    if (k < n * 0x1e0) goto body;
+    if (k < lastPointIndex * 0x1e0) goto body;
     self->fn(0x78);
     func_020cac64(1);
     WorldMap_UpdateAuctionState(self);

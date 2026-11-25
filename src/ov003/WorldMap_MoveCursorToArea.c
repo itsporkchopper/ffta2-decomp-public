@@ -1,20 +1,20 @@
 #include "types.h"
 
-typedef struct { s16 x, y; } P;
-typedef struct { u8 pad[4]; s32 f4, f8; } D;
-typedef struct G {
-    u8 pad0[0xd8]; u8 *fd8;
-    u8 pad1[0x1bc - 0xdc]; D *f1bc;
-} G;
-extern G *gWorldMap;
+typedef struct { s16 x, y; } WorldMapPointAccess;
+typedef struct { u8 pad[4]; s32 x, y; } WorldMapCursorSlotAccess;
+typedef struct WorldMapCursorMoveAccess {
+    u8 pad0[0xd8]; u8 *pointData;
+    u8 pad1[0x1bc - 0xdc]; WorldMapCursorSlotAccess *cursorSlot;
+} WorldMapCursorMoveAccess;
+extern WorldMapCursorMoveAccess *gWorldMap;
 extern s8 gWorldMapAreaPointIndices[];
 
-void WorldMap_MoveCursorToArea(s32 a)
+void WorldMap_MoveCursorToArea(s32 areaIndex)
 {
-    s32 i = gWorldMapAreaPointIndices[a];
-    u8 *b = gWorldMap->fd8 + 8;
-    D *d = gWorldMap->f1bc;
-    P *p = (P *)b + i;
-    d->f4 = *(s16 *)(b + (i << 2)) << 12;
-    gWorldMap->f1bc->f8 = p->y << 12;
+    s32 pointIndex = gWorldMapAreaPointIndices[areaIndex];
+    u8 *pointBytes = gWorldMap->pointData + 8;
+    WorldMapCursorSlotAccess *cursorSlot = gWorldMap->cursorSlot;
+    WorldMapPointAccess *areaPoint = (WorldMapPointAccess *)pointBytes + pointIndex;
+    cursorSlot->x = *(s16 *)(pointBytes + (pointIndex << 2)) << 12;
+    gWorldMap->cursorSlot->y = areaPoint->y << 12;
 }
