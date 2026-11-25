@@ -42,14 +42,14 @@ typedef struct O {
 
 typedef struct { u32 a, b, c; } V3;
 
-extern const V3 data_0211a9bc;
+extern const V3 gUiObjectHideTreeMessageTemplate;
 extern void UiObj_BeginVisibilityTransition(O *o, s32 v);
 extern O *UiObj_StepPreorderCursor(O *o, O **out);
 extern void UiObj_CallHandler(O *o, V3 *v);
 
 void UiObj_HideTree(O *o)
 {
-    V3 v = data_0211a9bc;
+    V3 v = gUiObjectHideTreeMessageTemplate;
     O *out;
 
     UiObj_BeginVisibilityTransition(o, 0);

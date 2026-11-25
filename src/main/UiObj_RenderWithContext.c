@@ -42,8 +42,8 @@ typedef struct {
     u8 intensityFactor;
 } UiRenderScratchAccess;
 
-extern UiObjectMessageAccess data_0211a9ec;
-extern UiObjectMessageAccess data_0211a9f8;
+extern UiObjectMessageAccess gUiObjectBeforeRenderMessageTemplate;
+extern UiObjectMessageAccess gUiObjectAfterRenderMessageTemplate;
 extern UiRenderScratchAccess data_02130f4c;
 extern UiRenderContextAccess gUiRenderScratchContext;
 extern void G3_MultMtx43(void *m);
@@ -71,8 +71,8 @@ static inline void scale(s32 x, s32 y, s32 z)
 
 UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderAccess *object, UiRenderContextAccess *parentContext)
 {
-    UiObjectMessageAccess beforeRenderMessage = data_0211a9ec;
-    UiObjectMessageAccess afterRenderMessage = data_0211a9f8;
+    UiObjectMessageAccess beforeRenderMessage = gUiObjectBeforeRenderMessageTemplate;
+    UiObjectMessageAccess afterRenderMessage = gUiObjectAfterRenderMessageTemplate;
     u32 clipMatrix[16];
     UiTransitionRenderParameters out;
     s32 renderCounter;

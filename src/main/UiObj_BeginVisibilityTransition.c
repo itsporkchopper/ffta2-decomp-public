@@ -42,7 +42,7 @@ typedef struct UiObjectTransitionAccess {
 
 typedef struct { u32 messageId, b, c; } UiObjectMessageAccess;
 
-extern const UiObjectMessageAccess data_0211a9b0;
+extern const UiObjectMessageAccess gUiObjectVisibilityTransitionMessageTemplate;
 extern u32 gFrameCounter;
 extern const s16 data_02114774[];
 extern s32 UiObj_CallHandler(UiObjectTransitionAccess *o, UiObjectMessageAccess *v);
@@ -50,7 +50,7 @@ extern u32 _u32_div_f(u32 a, u32 b);
 
 void UiObj_BeginVisibilityTransition(UiObjectTransitionAccess *object, s32 show)
 {
-    UiObjectMessageAccess message = data_0211a9b0;
+    UiObjectMessageAccess message = gUiObjectVisibilityTransitionMessageTemplate;
     u32 duration;
     u32 rem;
     u32 q;

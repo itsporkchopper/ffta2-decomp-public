@@ -42,7 +42,7 @@ typedef struct O {
 
 typedef struct { u32 a, b, c; } V3;
 
-extern const V3 data_0211a9c8;
+extern const V3 gUiObjectRequestDestroyMessageTemplate;
 extern void UiObj_CallHandler(O *o, V3 *v);
 extern void UiObj_Destroy(O *o);
 extern void UiObj_HideTree(O *o);
@@ -56,7 +56,7 @@ void UiObj_RequestDestroy(O *o)
     }
     o->b5 = 1;
     if (o->b0 == 0 || o->b2 == 0) {
-        v = data_0211a9c8;
+        v = gUiObjectRequestDestroyMessageTemplate;
         UiObj_CallHandler(o, &v);
         UiObj_Destroy(o);
         return;

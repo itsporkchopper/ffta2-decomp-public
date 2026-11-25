@@ -32,7 +32,7 @@ typedef struct {
     u32 messageId, b, c;
 } UiObjectMessageAccess;
 
-extern const UiObjectMessageAccess data_0211a998;
+extern const UiObjectMessageAccess gUiObjectInitMessageTemplate;
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void func_020b18dc(void *p, u8 v);
 extern void UiObj_SetRect(UiObjectInitAccess *o, s32 a, s32 b, s32 c, s32 d);
@@ -41,7 +41,7 @@ extern void UiObj_CallHandler(UiObjectInitAccess *o, void *p);
 
 void UiObj_InitRecord(UiObjectInitAccess *object, u32 size, u32 handlerAddress, UiObjectMessageAccess *initMessage, u32 releaseStorage, u32 pooledRecord)
 {
-    UiObjectMessageAccess message = data_0211a998;
+    UiObjectMessageAccess message = gUiObjectInitMessageTemplate;
 
     MI_CpuFill8(object, 0, size);
     if (handlerAddress == 0) {
