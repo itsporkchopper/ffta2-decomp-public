@@ -3196,3 +3196,4 @@ func_0204ac18 Text_CopyEncodedWithoutTerminator
 func_0204ba74 Text_GetInlineGraphicWidth
 func_0208592c Math_PowU32
 data_02132674 gItemInfoStatTilemapPointers
+data_02128a3c gEfxAudioArchiveCache
