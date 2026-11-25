@@ -3,38 +3,38 @@
 
 typedef struct {
     u8 pad0[0xd4];
-    u32 w[6];
-} E;
+    u32 slotValues[6];
+} ClanPubIndexedEntrySlotAccess;
 typedef struct {
     u8 pad0[0x82];
-    volatile u8 b82; u8 b83;
-} S;
-extern S *gClanPubWindow;
+    volatile u8 entryCount; u8 selectedEntryIndex;
+} ClanPubEntrySelectionAccess;
+extern ClanPubEntrySelectionAccess *gClanPubWindow;
 
 #pragma opt_strength_reduction off
-u32 ClanPub_HasValueInOtherEntries(u32 id)
+u32 ClanPub_HasValueInOtherEntries(u32 slotValue)
 {
-    E *q;
+    ClanPubIndexedEntrySlotAccess *entryAccess;
     s32 z;
     s32 i;
     s32 j;
-    S *p;
-    if (id == 0) {
+    ClanPubEntrySelectionAccess *window;
+    if (slotValue == 0) {
         return 0;
     }
-    p = gClanPubWindow;
-    if (p == 0) {
+    window = gClanPubWindow;
+    if (window == 0) {
         return 0;
     }
     z = i = 0;
     goto ocond;
 obody:
-    if (i != p->b83) {
-        q = (E *)((u8 *)p + i * 0x7c);
+    if (i != window->selectedEntryIndex) {
+        entryAccess = (ClanPubIndexedEntrySlotAccess *)((u8 *)window + i * 0x7c);
         j = z;
         goto icond;
 ibody:
-        if (id == q->w[j]) {
+        if (slotValue == entryAccess->slotValues[j]) {
             return 1;
         }
         j++;
@@ -43,7 +43,7 @@ icond:
     }
     i++;
 ocond:
-    if (i < p->b82) goto obody;
+    if (i < window->entryCount) goto obody;
     return 0;
 }
 #pragma opt_strength_reduction reset
