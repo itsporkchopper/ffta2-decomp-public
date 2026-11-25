@@ -1,0 +1,19 @@
+Read-only verification of proposed symbol names for a matching decompilation of Final Fantasy Tactics A2 (Nintendo DS). Do NOT edit any file in the repo, no git, no builds. You write ONLY your output file (named below).
+
+Your input is NNN_high.tsv (made by `python3 tools/names.py high NNN_proposed.tsv`): proposed names another agent marked "high" confidence, columns kind (func|data), symbol, proposed_name, confidence, evidence. These names are about to be APPLIED to the whole source tree, so a wrong name is worse than no name. For EVERY row, independently reread the evidence: `python3 tools/names.py brief SYMBOL` (source, callers, callees, data, tables, same-code functions, ROM strings, earlier drops), the matched C source (src/<module>/<symbol>.c; module is main, itcm or ovNNN), or `python3 tools/match.py asm SYMBOL` when there is no source. Do not take the proposer's evidence sentence as fact. Then give a verdict:
+  keep  the name is right as proposed
+  fix   the meaning is right but the name should change (give the corrected name)
+  drop  the evidence does not establish it (wrong, a guess from position or from one call site, or you could not confirm it)
+Checks:
+- NitroSDK / MSL / NitroSystem names (OS_, MI_, GX_, G3_, FX_, MTX_, VEC_, FS_, CARD_, PXI_, SND_, PM_, RTC_, TP_, DC_, IC_, STD_, MATH_, CTRDG_, WM_, NNS_, libc names): keep only if the code's behaviour AND argument count match the real API function of that name (e.g. MI_CpuFill8(dest, data, size) fills bytes; MI_CpuCopy8(src, dest, size)). If the behaviour matches a different API function, fix. If it is clearly SDK code but you cannot tell which function, drop.
+- Game-code names (non-SDK): convention is Module_VerbNoun for functions (Task_Create, Mem_Free, Pad_GetPressed, Msg_GetString, Rand_Next, FileEntry_Close, WorldMap_Init) and gCamelCase for globals (gGameState, gRngState). If a proposed game-code function name is not in Module_VerbNoun form (e.g. MemFree, TaskCreate, GetGameState, PadGetPressed), verdict fix with the converted name (Mem_Free, Task_Create, GameState_Get, Pad_GetPressed). Names with an address in them (Data0212b0a0_GetFlag) are not descriptive: drop.
+- A name that claims more than the code shows (a gameplay category, a unit of time, an owner) is fix or drop: keep the part the code establishes.
+- Every final name must be a valid C identifier, must not already exist in config/usa/arm9/symbols.txt or any config/usa/arm9/**/symbols.txt (grep -w), must not be a C keyword or collide with include/types.h, and must be unique within your output.
+- Never copy the text of a ROM string into your reason: cite the data symbol that holds it.
+- libc names that the compiler or headers could treat specially (abs, memcpy, strlen...) are fine if the function really is that libc function.
+
+Output: NNN_out.tsv, one line per input row, tab-separated, same order as the input, no header:
+kind	symbol	final_name (empty when drop)	verdict (keep|fix|drop)	reason (one short sentence, what you saw in the code)
+Write the file as you go. When done, reply with ONLY: counts of keep/fix/drop and the dropped symbols with their reasons in one line each.
+
+The integrator then runs `python3 tools/names.py lint NNN_out.tsv` and `python3 tools/rename.py apply NNN_out.tsv` in a worktree.
