@@ -1,0 +1,102 @@
+{
+  "status": "PRESERVED_ALL6_OWN_AND_PER_TU_CALLER_ABI_EXACT",
+  "contracts": {
+    "func_01ff92cc": {
+      "primary": [
+        "GraphicsTransferQueue_Submit",
+        "func_01ff95cc",
+        "func_01ff9534"
+      ],
+      "numeric_fields": {
+        "queue+0x804": "capacity byte (modulus and full limit)",
+        "queue+0x807": "queued count (incremented on committed write; consumer loops on it)"
+      },
+      "limits": "Exact equality only;no >= or capacity normalization."
+    },
+    "func_01ff94dc": {
+      "primary": [
+        "GraphicsTransferQueue_Submit",
+        "func_01ff95cc",
+        "DC_FlushRange"
+      ],
+      "numeric_fields": {
+        "entry+0": "first forwarded word/flush start",
+        "entry+4": "second forwarded word",
+        "entry+8": "third forwarded word/flush byte count",
+        "entry+12 bits0..5": "callback table selector"
+      },
+      "physical_ABI": "Reloads all3 words into r0/r1/r2 after cache call; BLX indirect target; void-result ABI retained.",
+      "limits": "No callback enum/category or other flag-bit semantics inferred; immediate path is included."
+    },
+    "func_01ff9534": {
+      "primary": [
+        "GraphicsTransferQueue_Submit",
+        "GraphicsTransferQueue_GetWriteEntry",
+        "GraphicsTransferQueue_GetReadEntry",
+        "_s32_div_f"
+      ],
+      "numeric_fields": {
+        "queue+0x805": "read-entry index, read accessor uses base+(index<<4)",
+        "queue+0x806": "write-entry index, write accessor uses base+(index<<4)",
+        "queue+0x807": "queued count incremented here"
+      },
+      "physical_ABI": "Actual BL _s32_div_f at01ff9558 followed STRB r1 at01ff955c; remainder differs from quotient r0. Submit declares/discards a void result while definition returnsu32.",
+      "limits": "Commit only;payload fields were written by caller;no allocation or reservation operation."
+    },
+    "func_0204ac18": {
+      "primary": [
+        "Text_IsControlCode",
+        "Text_ExpandSubstitutions"
+      ],
+      "numeric_fields": {
+        "Text_IsControlCode": "(value&0xc0)==0xc0",
+        "copy result": "encoded byte count excluding boundary terminator"
+      },
+      "physical_ABI": "Own second formal u8*;caller extern second formal u32. Preserve exact declarations and physicalr1 pointer value.",
+      "limits": "No capacity/NULL checks;zero control arguments copied as before."
+    },
+    "func_0204ba74": {
+      "primary": [
+        "UiTexture_FindByName",
+        "UiTexture_GetRect",
+        "UiInlineGraphic_DrawQuad",
+        "EventMessage_GetTokenAdvance",
+        "func_0204c124"
+      ],
+      "numeric_fields": {
+        "rectangle stride": "GetRect returns f8+index*8",
+        "rectangle+0/+2": "u16 x/y origins in quad renderer",
+        "rectangle+4/+6": "u16 width/height used for geometry and texture-coordinate extents"
+      },
+      "physical_ABI": "LDRH at0204ba94 then AND#255 at0204ba9c;u8 definition vs s32 caller declarations remain. Pointer/int handle prototypes remain per TU.",
+      "limits": "Helper texture-name literal0211c388 differs from renderer0211c380;no identity or consistency repair inferred. Both use map0211c338; no unchecked index fixes."
+    },
+    "func_0208592c": {
+      "primary": [
+        "Text_GetDecimalFieldWidth",
+        "Text_ExtractDecimalFieldDigit"
+      ],
+      "numeric_fields": {
+        "base/exponent": "incomingu32r0/r1",
+        "result": "u32 low-product, initialized1"
+      },
+      "physical_ABI": "Unsigned loop branchBCC at02085954;MUL low32 at02085944.",
+      "limits": "Generic wrapping integer power;decimal callers original overflow/position0 behavior remains."
+    }
+  },
+  "dequeue_lifecycle": [
+    "Submit tests count==capacity;only if not equal obtains write entry base+(byte806<<4),stores entry fields,then calls commit.",
+    "Commit advances write index modulo byte804 and increments byte807;no payload access occurs inside commit.",
+    "Queued processor obtains the current read-entry pointer BEFORE calling func01ff958c.",
+    "Dequeue helper returns0 when count0;otherwise advances byte805 modulo byte804 and decrements byte807,returning1.",
+    "Queued processor executes the previously obtained entry AFTER the dequeue helper succeeded;the callback sees the original ordering,not an atomic/pop-after-execution repair."
+  ],
+  "complete_selected_envelope_words": 83,
+  "selected_calls": 12,
+  "source_identifier_edits": 28,
+  "source_alias_defs6_callers7": true,
+  "C_return_void_result_and_pointer_integer_mismatches_not_repaired": true,
+  "no_unit_type_layout_control_or_expression_changes": true,
+  "same3_forwarded_callback_operands_r0_r1_r2_after_conditional_cache_flush": true,
+  "fixed_texture_literal_helper_211c388_renderer_211c380_not_unified": true
+}

@@ -1,0 +1,129 @@
+{
+  "status": "PRESERVED_ACTUAL_METADATA_INPUT_AND_PROOF_CHRONOLOGY",
+  "stages": [
+    {
+      "stage": "Initial metadata-only before gate36",
+      "reference": {
+        "path": "ui_extra_06_metadata_recon.json",
+        "sha256": "dd259e2dacb280373288c5966ea47792ae706c034f371f955ff74819445c3352",
+        "bytes": 16043016
+      },
+      "gated_baseline_not_invented": true
+    },
+    {
+      "stage": "Actual gate36+shared37 then38 full-source capture",
+      "reference": {
+        "path": "ui_extra_06_current_models.json",
+        "sha256": "4bb4b77ad68b248b13415c912f316dfa8611ee4088d34e8b217e711883a07289",
+        "bytes": 52169
+      },
+      "initial_raw_candidates": 6,
+      "source_matches": 15
+    },
+    {
+      "stage": "4 exact UI135 proposal records add raw candidates to10 for same38",
+      "reference": {
+        "path": "ui_extra_06_reuse_support_precision.json",
+        "sha256": "ac288b39e17a2fb33a5a05811b6a614e050ed2089505f46b6988425e2969127d",
+        "bytes": 5651
+      },
+      "independent_addendum": {
+        "path": "landing37_ui06_raw_reuse_addendum.json",
+        "sha256": "286e85002e78ae415c1ee416063e3294748361f368338b3a3406f1f7c7ecce19",
+        "bytes": 20071
+      }
+    },
+    {
+      "stage": "Root current7+fresh29 because no certified prior witnesses",
+      "references": [
+        {
+          "path": "landing37_ui_briefs.json",
+          "sha256": "6f667a6809f98ba881929520927863d92633d9052f01f9b77aac4b7683d7b156",
+          "bytes": 1569
+        },
+        {
+          "path": "landing37_ui_support_briefs.json",
+          "sha256": "1c30a1dac03b2548377d4da0740fe8e5c9b03968e28fd9b220f372ee8bfcaac2",
+          "bytes": 6653
+        }
+      ]
+    },
+    {
+      "stage": "3 fresh receivers captured separately:41=39C2ASM",
+      "reference": {
+        "path": "ui_extra_06_additional_capture.json",
+        "sha256": "a6a42aa9253878516167bd82ec7b93164c714185c25412e4e540ba72c8945d7a",
+        "bytes": 2468
+      },
+      "Root": {
+        "path": "landing37_ui_extra_support_briefs.json",
+        "sha256": "4bccc27dcb2331a18ff624be9513a342ccbdd4f0cf6221f836d0e3fa8743559b",
+        "bytes": 955
+      }
+    },
+    {
+      "stage": "Historical Submit backend unrecorded;old6-cache plan retained,actual5cached8fresh plan",
+      "reference": {
+        "path": "ui_extra_06_base_reuse_precision.json",
+        "sha256": "40343b9e20df8a2ddb8b2036fb6abec9cc7bf2db22c118927cfee6611ce81bf7",
+        "bytes": 1282
+      }
+    },
+    {
+      "stage": "Fresh dequeue receiver42=40C2ASM,0newalias tokens",
+      "reference": {
+        "path": "ui_extra_06_dequeue_capture.json",
+        "sha256": "f7205677ebba7c2620b7424226721309950b482aaa00467a237e53d76ea13180",
+        "bytes": 1038
+      },
+      "closure": {
+        "path": "ui_extra_06_lifecycle_closure.json",
+        "sha256": "d52a8ebd1a37ad45a1746286d6d0f00408b2f1d5531b912bdd15a6a757b8bf33",
+        "bytes": 2311
+      }
+    },
+    {
+      "stage": "Exact6 names earlyGO then single13 affected cohort",
+      "GO": {
+        "path": "ui_extra_06_independent_early_semantics.json",
+        "sha256": "79aa54a7b4a13c9cd2c21ecd1906c3cb1ae16cef3d30381c986d02662e5d1862",
+        "bytes": 10248
+      },
+      "actual_pass": {
+        "path": "ui_extra_06_affected_pass_receipt.json",
+        "sha256": "aaeaf634c03facb2073fc2542786cf3e7a681e2cd2256ae5a80fa0c83cbfa352",
+        "bytes": 682
+      }
+    }
+  ],
+  "metadata_only_guards": [
+    {
+      "event": "Initial capture expected tools/configure.py in production-only baseline map;KeyError before compiler/AST;38 source copies already made and verified unchanged on completion. Current observed tool inputs are distinct from shared production baseline entries.",
+      "initial_helper": {
+        "path": "ui_extra_06_capture_initial_baseline_guard.py",
+        "sha256": "08fc0ee814539ad4d1755b0b9e461368f18e0567462bdb3e537535e2d7dca4d6",
+        "bytes": 5751
+      }
+    },
+    {
+      "event": "Initial read-only GO lookup used the absent early_screen filename;actual early_semantics file discovered and hash/status pinned before any proposal/compiler output.",
+      "compiled_variant_or_source_change": false
+    }
+  ],
+  "pre_freeze_pair_or_reason_changes": 0,
+  "full_initial_early_table_preserved": {
+    "path": "ui_extra_06_early_supported.tsv",
+    "sha256": "746349c4862fb5aba991058385e821badcab243ebe130be94947f1402db7f7fa",
+    "bytes": 1910
+  },
+  "actual_Clang_cohort": {
+    "session": 48637,
+    "exit_code": 0,
+    "base_reuses": 5,
+    "fresh_bases": 8,
+    "fresh_proposals": 13,
+    "actual_commands63_all0": true
+  },
+  "compiler_replays": 0,
+  "source_native_Git_build_mutations": 0
+}

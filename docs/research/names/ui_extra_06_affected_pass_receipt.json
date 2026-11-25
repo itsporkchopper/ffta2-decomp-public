@@ -1,0 +1,16 @@
+{
+  "status": "PASS_ACTUAL_SINGLE_NECESSARY13_C_CLANG_COHORT",
+  "process_session_id": 48637,
+  "initial_tool_chunk": "5eb5c5",
+  "completion_tool_chunk": "5444e7",
+  "exit_code": 0,
+  "fresh_current_baselines": 8,
+  "fresh_proposals": 13,
+  "reused_current_bases": 5,
+  "actual_Clang_commands": 63,
+  "stdout": "ASTPASS 13 REUSE 5 FRESHBASE 8 PROPOSALS 13 REFS 623 CALLS 65 MACRO 0 EDITS 28 SELECTEDCALLS 12 SHA 23670e9da6a6472b073bf2eb3ed4d6aef85cb3ee8d06678abec9595a8d7a0d40",
+  "ast_proof_sha256": "23670e9da6a6472b073bf2eb3ed4d6aef85cb3ee8d06678abec9595a8d7a0d40",
+  "unaffected_C_uncompiled": 27,
+  "registered_ASM_uncompiled": 2,
+  "no_AST_native_or_compiler_replay": true
+}

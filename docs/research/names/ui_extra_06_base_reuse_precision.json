@@ -1,0 +1,28 @@
+{
+  "status": "ADDITIVE_ROOT_APPROVED_INPUT_WITNESS_PLAN_BEFORE_ANY_COMPILER_PASS",
+  "old_planning_inputs_preserved": [
+    {
+      "path": "ui_extra_06_semantic_plan01.json",
+      "sha256": "af677edff0dac445d7594f7db7f9e19ff4aaa513f38a9a9d969f47ac55efcae4"
+    },
+    {
+      "path": "ui_extra_06_base_reuse_inputs.json",
+      "sha256": "c3a3643d7003cc2e8736d0ae8f4da2cdd75001eb1b84e14906fea590e71e1066"
+    }
+  ],
+  "affected_C_containers": 13,
+  "certified_cached_current_bases": 5,
+  "fresh_current_baselines_required": 8,
+  "fresh_current_hypotheticals_required": 13,
+  "changed_input_choice": {
+    "owner": "GraphicsTransferQueue_Submit",
+    "old_recorded_source_header_shim_version_flags_equal": true,
+    "historical_backend_sha256": "unrecorded",
+    "old_raw_triplet_will_be_reused": false,
+    "fresh_current_baseline_triplet_in_the_one_necessary_cohort": true,
+    "reason": "Coordinator requires actual backend witness;missing historical hash is not inferred equal. Old exact-source raw graph remains historical reference only."
+  },
+  "source_or_semantic_or_compiled_variant_change": false,
+  "new_compiler_calls": 0,
+  "permission_condition": "No proposal source or Clang before independent early semanticGO;derive actual final affected set if table changes."
+}

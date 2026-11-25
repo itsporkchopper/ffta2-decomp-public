@@ -1,0 +1,104 @@
+{
+  "status": "PASS_COMPLETE13_AFFECTED_SOURCES_LOGICAL_MACRO_DEFINITIONS_FIXED",
+  "models": [
+    {
+      "name": "func_01ff92cc",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "func_01ff94dc",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "func_01ff9534",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "func_01ff95cc",
+      "definition_blocks": 1,
+      "definition_sha256": [
+        "40994d5ca5c4a53a86387b0723762c082933bf9bec52b3ef92e402030669d8dc"
+      ],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "func_0204ac18",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "Text_ExpandSubstitutions",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "func_0204ba74",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "func_0204c124",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "GraphicsTransferQueue_Submit",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "EventMessage_GetTokenAdvance",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "func_0208592c",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "Text_GetDecimalFieldWidth",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    },
+    {
+      "name": "Text_ExtractDecimalFieldDigit",
+      "definition_blocks": 0,
+      "definition_sha256": [],
+      "all_logical_backslash_continuation_definitions_byte_exact": true,
+      "selected_function_free_definition_capture_count": 0
+    }
+  ],
+  "source_macro_definitions": 1,
+  "header_macro_definitions": 4,
+  "selected_global_definition_captures": 0,
+  "macro_formals_operators_constants_other_definition_bytes_unchanged": true,
+  "expanded_target_spelling_macro_refs": 0,
+  "new_compiler_calls": 0
+}

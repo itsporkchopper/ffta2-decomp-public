@@ -1,0 +1,405 @@
+{
+  "status": "PRESERVED13_OLD_EXCLUSIONS_AND_SUPPORT_ONLY_SECONDARY_BLOCK_ALIAS_NO_RESOLUTION",
+  "excluded13": [
+    {
+      "name": "func_0203c118",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+          "file_sha256": "e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd",
+          "row_index": 3,
+          "source_start_line": 3,
+          "source_end_line": 3,
+          "exact_row": "func_0203c118\tProjection-matrix scratch acquisition candidate\tSets the same valid flag and returns matrix-sized scratch. Trace0203c3dc and all external getters before naming ownership.",
+          "row_sha256": "b2228e59bb3365b71a2f7a97e5804947942bc141962f709bbb2efb5d597ff6dc",
+          "classification_for_exclusion_only": "old_named_owner_declaration_research_or_hold_observation"
+        },
+        {
+          "snapshot": "landing34_shared_history/content/775ac0ed4dbfe9fb5d2f4a835616282a88df0a880ada7f60c07a260a8d3c6094.tsv",
+          "file_sha256": "775ac0ed4dbfe9fb5d2f4a835616282a88df0a880ada7f60c07a260a8d3c6094",
+          "row_index": 1,
+          "source_start_line": 1,
+          "source_end_line": 1,
+          "exact_row": "func_0203c118\tProjection accessor old gap\tFlag1 plus64-byte projection payload is established; configured interval is68bytes with4 unknown trailing bytes. Complete all-getter/writer/ownership closure is still being separated from a forbidden whole-global label.",
+          "row_sha256": "8d28c41ce4797e635d5488b376d113cb2887bef29fbcb57241bf23242c336f5d",
+          "classification_for_exclusion_only": "old_direct_research_or_held_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_02091a8c",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing36_shared_history/content/b1bf152dddf264a2048978beecc3f5145540dfd8dc6fe58ac65d0f0a4cd88666.tsv",
+          "file_sha256": "b1bf152dddf264a2048978beecc3f5145540dfd8dc6fe58ac65d0f0a4cd88666",
+          "row_index": 1,
+          "source_start_line": 1,
+          "source_end_line": 1,
+          "exact_row": "function\tfunc_02091a8c\t-\thold\tReads one event-state word with mixed numeric/message consumers; the actual producer/lifecycle and singular semantic role are not established. No address-slot or invented argument-role name proposed.",
+          "row_sha256": "c40be168a16edb3c544f3917016a8a50b4a467107ba293faf2befde475e4ac2b",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_02091b10",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing36_shared_history/content/b1bf152dddf264a2048978beecc3f5145540dfd8dc6fe58ac65d0f0a4cd88666.tsv",
+          "file_sha256": "b1bf152dddf264a2048978beecc3f5145540dfd8dc6fe58ac65d0f0a4cd88666",
+          "row_index": 2,
+          "source_start_line": 2,
+          "source_end_line": 2,
+          "exact_row": "function\tfunc_02091b10\t-\thold\tReads one event-state word with mixed numeric/message consumers; the actual producer/lifecycle and singular semantic role are not established. No address-slot or invented argument-role name proposed.",
+          "row_sha256": "ab6b5fc07d737a59f4dedef398e9ccdc5e82f0e73db78d29012e4b8f37e16110",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_020a3250",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+          "file_sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+          "row_index": 9,
+          "source_start_line": 9,
+          "source_end_line": 9,
+          "exact_row": "func\tfunc_020a3250\tfunc_020a3250\tdrop\tTexture data setup/transfer preparation has unproved format/category/flag branches; no subtype label.",
+          "row_sha256": "4e5ab408bfcea8a8a91658889e7fe559685789eee37e1db17f8d44e25db51cf3",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        },
+        {
+          "snapshot": "landing31_shared_history/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+          "file_sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+          "row_index": 8,
+          "source_start_line": 8,
+          "source_end_line": 8,
+          "exact_row": "func\tfunc_020a3250\tfunc_020a3250\tdrop\tTexture data setup/transfer preparation has unproved format/category/flag branches; no subtype label.",
+          "row_sha256": "4e5ab408bfcea8a8a91658889e7fe559685789eee37e1db17f8d44e25db51cf3",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_020a391c",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+          "file_sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+          "row_index": 8,
+          "source_start_line": 8,
+          "source_end_line": 8,
+          "exact_row": "func\tfunc_020a391c\tfunc_020a391c\tdrop\tWrites raw file header byte3; pointer-valued context reaches its u8 operand, no proved header/enum meaning.",
+          "row_sha256": "5535cd42885e377ececb3910dfb45f5999ec67f4a58f5e5c2d85daa6223de504",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        },
+        {
+          "snapshot": "landing31_shared_history/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+          "file_sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+          "row_index": 7,
+          "source_start_line": 7,
+          "source_end_line": 7,
+          "exact_row": "func\tfunc_020a391c\tfunc_020a391c\tdrop\tWrites raw file header byte3; pointer-valued context reaches its u8 operand, no proved header/enum meaning.",
+          "row_sha256": "5535cd42885e377ececb3910dfb45f5999ec67f4a58f5e5c2d85daa6223de504",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_020b1834",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+          "file_sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+          "row_index": 7,
+          "source_start_line": 7,
+          "source_end_line": 7,
+          "exact_row": "func\tfunc_020b1834\tfunc_020b1834\tdrop\tResets field14 only in kind3 nodes; semantic meaning of field14 is not established.",
+          "row_sha256": "35cc34230c9809a485ac571bb37c98c60995bbf6dcf5ae8d22a2f91bdfc30849",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        },
+        {
+          "snapshot": "landing31_shared_history/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+          "file_sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+          "row_index": 6,
+          "source_start_line": 6,
+          "source_end_line": 6,
+          "exact_row": "func\tfunc_020b1834\tfunc_020b1834\tdrop\tResets field14 only in kind3 nodes; semantic meaning of field14 is not established.",
+          "row_sha256": "35cc34230c9809a485ac571bb37c98c60995bbf6dcf5ae8d22a2f91bdfc30849",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_020b18dc",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing32_shared_history/content/6ff85fb45b90719d45c3591cdea3d318d2d4495c46dda5f54031530e44504631.tsv",
+          "file_sha256": "6ff85fb45b90719d45c3591cdea3d318d2d4495c46dda5f54031530e44504631",
+          "row_index": 2,
+          "source_start_line": 2,
+          "source_end_line": 2,
+          "exact_row": "func_020b18dc\tStores byte+0x13, consumed with signed-byte and 64-byte scaling in text-buffer sizing/addressing; precise public role/units remain held.",
+          "row_sha256": "87d7615e393562246cc68792b9208fe2ba5f2b91a1e0a76033d7445b5c4b9058",
+          "classification_for_exclusion_only": "old_direct_research_or_held_owner"
+        },
+        {
+          "snapshot": "landing32_shared_history/content/b7942c516d8baae950f4ff759cfaf113ff860c3c87fd28c1cb7ec424b9a87ff0.tsv",
+          "file_sha256": "b7942c516d8baae950f4ff759cfaf113ff860c3c87fd28c1cb7ec424b9a87ff0",
+          "row_index": 2,
+          "source_start_line": 2,
+          "source_end_line": 2,
+          "exact_row": "func_020b18dc\tText-buffer byte+0x13 setter\tUsed as a signed byte with64-byte scaling in buffer sizing and addressing;public stride/limit policy and valid ranges remain unproved.",
+          "row_sha256": "582fc367f01024c0c1b5e87e73ee2bd67546c9fc1676246a97684d8b90a53cf1",
+          "classification_for_exclusion_only": "old_direct_research_or_held_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_020b31e8",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+          "file_sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+          "row_index": 1,
+          "source_start_line": 1,
+          "source_end_line": 1,
+          "exact_row": "func\tfunc_020b31e8\tfunc_020b31e8\tdrop\tController callback is a no-op/Stub_ReturnZero dispatcher; callback position alone does not establish a useful complete operation.",
+          "row_sha256": "3db84f1ea866b2541f9200943b6cb607f3eee1e78b2c1f3dfa8ed9fcca855e22",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        },
+        {
+          "snapshot": "landing31_shared_history/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+          "file_sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+          "row_index": 1,
+          "source_start_line": 1,
+          "source_end_line": 1,
+          "exact_row": "func\tfunc_020b31e8\tfunc_020b31e8\tdrop\tController callback is a no-op/Stub_ReturnZero dispatcher; callback position alone does not establish a useful complete operation.",
+          "row_sha256": "3db84f1ea866b2541f9200943b6cb607f3eee1e78b2c1f3dfa8ed9fcca855e22",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_020b3a44",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+          "file_sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+          "row_index": 4,
+          "source_start_line": 4,
+          "source_end_line": 4,
+          "exact_row": "func\tfunc_020b3a44\tfunc_020b3a44\tdrop\tSelection/window correction includes asymmetric quotient assignment; retain exact policy until full producer/consumer closure.",
+          "row_sha256": "ef2cd84ffd6ca08d8f45fe147ca6a411a5bc0a30a98de52ad39a6c0eca1dd079",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        },
+        {
+          "snapshot": "landing31_shared_history/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+          "file_sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+          "row_index": 3,
+          "source_start_line": 3,
+          "source_end_line": 3,
+          "exact_row": "func\tfunc_020b3a44\tfunc_020b3a44\tdrop\tSelection/window correction includes asymmetric quotient assignment; retain exact policy until full producer/consumer closure.",
+          "row_sha256": "ef2cd84ffd6ca08d8f45fe147ca6a411a5bc0a30a98de52ad39a6c0eca1dd079",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_020b3c50",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+          "file_sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+          "row_index": 5,
+          "source_start_line": 5,
+          "source_end_line": 5,
+          "exact_row": "func\tfunc_020b3c50\tfunc_020b3c50\tdrop\tSelection backtracking does not establish a universal clamp for invalid/empty ranges.",
+          "row_sha256": "5f269e019e15cc2b4fdf9a66584bba4161931d6eeb173cf17468d140f1c789c0",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        },
+        {
+          "snapshot": "landing31_shared_history/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+          "file_sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+          "row_index": 4,
+          "source_start_line": 4,
+          "source_end_line": 4,
+          "exact_row": "func\tfunc_020b3c50\tfunc_020b3c50\tdrop\tSelection backtracking does not establish a universal clamp for invalid/empty ranges.",
+          "row_sha256": "5f269e019e15cc2b4fdf9a66584bba4161931d6eeb173cf17468d140f1c789c0",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_020b3ce8",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+          "file_sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+          "row_index": 3,
+          "source_start_line": 3,
+          "source_end_line": 3,
+          "exact_row": "func\tfunc_020b3ce8\tfunc_020b3ce8\tdrop\tReturns totalColumns*verticalScroll only, omitting horizontal offset; a general viewport-base index name would overclaim.",
+          "row_sha256": "de75a6e26b8a8300db88bf6b9ce93021e35705beffd38dbd0992fc462116451a",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        },
+        {
+          "snapshot": "landing31_shared_history/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+          "file_sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+          "row_index": 2,
+          "source_start_line": 2,
+          "source_end_line": 2,
+          "exact_row": "func\tfunc_020b3ce8\tfunc_020b3ce8\tdrop\tReturns totalColumns*verticalScroll only, omitting horizontal offset; a general viewport-base index name would overclaim.",
+          "row_sha256": "de75a6e26b8a8300db88bf6b9ce93021e35705beffd38dbd0992fc462116451a",
+          "classification_for_exclusion_only": "old_symbol_proposal_decision_or_hold_owner"
+        }
+      ]
+    },
+    {
+      "name": "func_020de878",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+          "file_sha256": "c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6",
+          "row_index": 10,
+          "source_start_line": 10,
+          "source_end_line": 10,
+          "exact_row": "func_020de878\tSet text panel normal/dim brightness\tSets each child element bit27 to(flag==0);draw loop halves brightness for that bit.",
+          "row_sha256": "e0b3f1260d2d96cc456c2ffde77e5700e2ef934a59957346b167f537a5cc4882",
+          "classification_for_exclusion_only": "old_named_owner_declaration_research_or_hold_observation"
+        }
+      ]
+    },
+    {
+      "name": "func_020de914",
+      "reasons": [
+        "older direct research/decision/hold/scoped owner excluded without revival"
+      ],
+      "exact_old_obligations": [
+        {
+          "snapshot": "landing31_shared_history/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+          "file_sha256": "c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6",
+          "row_index": 11,
+          "source_start_line": 11,
+          "source_end_line": 11,
+          "exact_row": "func_020de914\tConfigure and show a text panel\tSets message text, palette,position and starts showing.",
+          "row_sha256": "b1ebe8f98c3f763617a5d539fbd518e366260cb0e3d6196a7d5329ca196acdfa",
+          "classification_for_exclusion_only": "old_named_owner_declaration_research_or_hold_observation"
+        }
+      ]
+    }
+  ],
+  "exact_old_full_table_count": 8,
+  "exact_old_full_tables": [
+    {
+      "path": "landing31_shared_history/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+      "sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+      "bytes": 1525,
+      "full_utf8": "func\tfunc_020b31e8\tfunc_020b31e8\tdrop\tController callback is a no-op/Stub_ReturnZero dispatcher; callback position alone does not establish a useful complete operation.\nfunc\tfunc_020b20d0\tfunc_020b20d0\tdrop\tShared hierarchy attachment has a four-child capacity branch followed by unconditional parent/flag updates; separate tree contract, no ownership guarantee.\nfunc\tfunc_020b3ce8\tfunc_020b3ce8\tdrop\tReturns totalColumns*verticalScroll only, omitting horizontal offset; a general viewport-base index name would overclaim.\nfunc\tfunc_020b3a44\tfunc_020b3a44\tdrop\tSelection/window correction includes asymmetric quotient assignment; retain exact policy until full producer/consumer closure.\nfunc\tfunc_020b3c50\tfunc_020b3c50\tdrop\tSelection backtracking does not establish a universal clamp for invalid/empty ranges.\nfunc\tfunc_020b3990\tfunc_020b3990\tdrop\tCombines style-dependent height/minimum rows with item-count forwarding; policy remains unresolved.\nfunc\tfunc_020b1834\tfunc_020b1834\tdrop\tResets field14 only in kind3 nodes; semantic meaning of field14 is not established.\nfunc\tfunc_020a391c\tfunc_020a391c\tdrop\tWrites raw file header byte3; pointer-valued context reaches its u8 operand, no proved header/enum meaning.\nfunc\tfunc_020a3250\tfunc_020a3250\tdrop\tTexture data setup/transfer preparation has unproved format/category/flag branches; no subtype label.\nfunc\tfunc_020a4d00\tfunc_020a4d00\tdrop\tCell intersection predicate is referenced by drawing; exact standalone geometry contract is outside the fixed briefed partition.\n"
+    },
+    {
+      "path": "landing31_shared_history/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+      "sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+      "bytes": 2338,
+      "full_utf8": "func\tfunc_020b31e8\tfunc_020b31e8\tdrop\tController callback is a no-op/Stub_ReturnZero dispatcher; callback position alone does not establish a useful complete operation.\nfunc\tfunc_020b3ce8\tfunc_020b3ce8\tdrop\tReturns totalColumns*verticalScroll only, omitting horizontal offset; a general viewport-base index name would overclaim.\nfunc\tfunc_020b3a44\tfunc_020b3a44\tdrop\tSelection/window correction includes asymmetric quotient assignment; retain exact policy until full producer/consumer closure.\nfunc\tfunc_020b3c50\tfunc_020b3c50\tdrop\tSelection backtracking does not establish a universal clamp for invalid/empty ranges.\nfunc\tfunc_020b3990\tfunc_020b3990\tdrop\tCombines style-dependent height/minimum rows with item-count forwarding; policy remains unresolved.\nfunc\tfunc_020b1834\tfunc_020b1834\tdrop\tResets field14 only in kind3 nodes; semantic meaning of field14 is not established.\nfunc\tfunc_020a391c\tfunc_020a391c\tdrop\tWrites raw file header byte3; pointer-valued context reaches its u8 operand, no proved header/enum meaning.\nfunc\tfunc_020a3250\tfunc_020a3250\tdrop\tTexture data setup/transfer preparation has unproved format/category/flag branches; no subtype label.\nfunc\tfunc_020a4d00\tfunc_020a4d00\tdrop\tCell intersection predicate is referenced by drawing; exact standalone geometry contract is outside the fixed briefed partition.\nfunc\tfunc_020b18e4\tfunc_020b18e4\tdrop\tEmbedded-header bit toggler depends on unknown func_0208ac10 return==3 policy;no proved meaningful operation label.\nfunc\tfunc_020b28c4\tfunc_020b28c4\tdrop\tReturns (elementCount+1)*100 minus object counter+0x70;Auction sprite consumer does not establish bias/unit policy.\nfunc\tfunc_020b28f0\tfunc_020b28f0\tdrop\tReturns object counter+0x74 minus1500;world-map effect consumer does not establish general bias/unit contract.\nbss\tdata_02130f4c\tdata_02130f4c\tdrop\tComplete12-byte interval mixes saved counter,pool pointer,saved counter. Composite C G view spans into separate64-byte scratch context;pointer-only or76-byte owner name unsupported.\nbss\tdata_02130fc8\tdata_02130fc8\tdrop\tConfigured232-byte interval has actual228-byte registry/order/count model and clear. Last4 bytes lack primary owner proof;do not infer padding.\nfunc\tfunc_020b1950\tfunc_020b1950\tdrop\tFour-byte registered body was metadata-only and unbriefed for operation identity;no adjacency/empty-stub label.\n"
+    },
+    {
+      "path": "landing31_shared_history/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+      "sha256": "c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6",
+      "bytes": 3328,
+      "full_utf8": "symbol\tsupported_operation_or_question\tevidence\nfunc_020b8c0c\tInsert a unit into the first free live battle-unit pointer slot\tMatched source loops18 pointers from020bca88 and writes the first empty slot.\nfunc_020b8c48\tRemove a unit from the live battle-unit table\tMatched source finds an equal pointer and clears it.\nfunc_0205d618\tGet a unit from the live battle-unit table by index\tDirectly returns020bca88()[i]; distinguish from battle-slot selector wrappers.\nfunc_0205d6ec\tFind a live unit occupying a tile\tIterates18 pointers and tests their battle-slot coordinates/footprint.\nfunc_020b3684\tCreate the UI grid/list widget\tCreates the0xcc outer object,0x7c cell container, item-draw callback and row/column state.\nfunc_020b3208\tDraw visible UI list cells through the configured callback\tIterates grid rows/columns, clips, invokes callback and draws element content.\nfunc_020b38ec\tSet visible list row count\tSets child+0x34 and list height=rowHeight*count, respecting minimum row setting.\nfunc_020b37c4\tSet list item count and columns\tComputes rows with ceil(count/columns), content dimensions and scrolling need.\nfunc_020de878\tSet text panel normal/dim brightness\tSets each child element bit27 to(flag==0);draw loop halves brightness for that bit.\nfunc_020de914\tConfigure and show a text panel\tSets message text, palette,position and starts showing.\nfunc_020a35a0\tRelease cached texture allocations and pending job\tCalled by UiTexture_Release;releases texture/palette resources and resets fields.\nfunc_020a4818\tLoad a layout with optional callback data\tInitializes a request and passes it to DSL loader020a477c.\nfunc_020b0c0c\tRender a number as a strip of digit images\tClamps/decimal-formats and sets texture rectangle indexes or hides padding positions.\nfunc_0204aa60\tCount rendered text characters including substitutions\tParses control codes and recursively counts substituted text.\nfunc_0204d4f8\tRasterize a string to glyph texture bytes\tRenders64bytes per glyph and uploads or queues the result.\nfunc_020a28c8\tOpen common sound archive by name\tFormats literal sound/common/%s.sdat and chooses ordinary or special archive loader.\nfunc_0210241c\tUpload loaded menu tilemap to sub-screen BG\tCalls GXS_LoadBG*Scr then frees payload according to allocation category.\nfunc_020e1494\tCreate the global message/item-help window\tBuilds Msg_CopyRecord or item description and calls02054da8.\nfunc_020e1708\tReplace or update help-window contents\tUpdates same content type directly or launches asynchronous close/recreate task.\nfunc_020e168c\tYield through help-window close and reopen\tWaits for missing state6,creates replacement,waits show-complete2 then marks idle.\nfunc_020d3afc\tGet pending script queue count\tReturns signed byte7 of saved event block;this is the real queue count.\nfunc_020d3aa4\tRemove first pending event script\tShifts six-entry s16 queue and decrements count.\nfunc_020d3aec\tPeek first pending event script\tReturns entry0 of the saved script queue.\nfunc_020d3b0c\tClear pending event script queue\tClears count and twelve bytes of indexes.\nfunc_020d3a6c\tSet saved progression field; domain unresolved\tWrites firstu16 of saved event block; inspect bytecode opcode0209d954 and unlock consumers.\nfunc_020a88d8\tIdentify unidentified global state machine\tMutates data_02130510+0x1b0 among0..5; needed to resolve020adbe4.\n"
+    },
+    {
+      "path": "landing31_shared_history/content/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+      "sha256": "e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd",
+      "bytes": 8444,
+      "full_utf8": "symbol\tlead\tremaining_evidence\nfunc_0203c0f8\tProjection-matrix getter candidate\tReads data_02128f4c and returns data_02128f50; 0203c3dc marks/loads buffer. Establish consumers and lifetime before naming global or SDK matrix convention.\nfunc_0203c118\tProjection-matrix scratch acquisition candidate\tSets the same valid flag and returns matrix-sized scratch. Trace0203c3dc and all external getters before naming ownership.\nfunc_0203c2c8\tSprite-frame draw convenience wrapper\tDefaults alpha31 and two optional depth arguments before0203c30c; underlying draw verified but wrapper-specific product name deferred at60-row cap.\nfunc_0203c30c\tSprite-frame draw convenience wrapper\tDefaults rotation0 and vertical offset8 before0203c364. Verify which callers use screen coordinates versus transformed coordinates before wrapper naming.\nfunc_0203c364\tSprite-frame draw convenience wrapper\tDefaults scale0x1000, white color and depth offset0 before0203c504; distinguish argument purpose from call sites before choosing wrapper suffix.\nfunc_0203c3dc\tSprite-frame transform helper\tVerified geometry translation/rotation/scale, optional projection capture and replacement. Separate matrix argument convention before choosing precise name.\nfunc_0203cba8\tAnimation table stride helper\tReturns table halfword+2 plus1, used as resource-row stride by0203cbb4. New name deferred at60-row cap.\nfunc_0203cf90\tFrame-table cache entry allocator\tSST entry0xff becomes animation resource+0x18;0203e4e0 reads8-byte records containing layout offset/texture byte count/CG source offset. Name after verifying full table contract.\nfunc_0203cac4\tPending graphics-read cleanup\tWalks load request child list closing file+0x14 and freeing nodes. Identify all list types before using generic versus graphics-specific module name.\nfunc_0203cafc\tPending resource-load cleanup\tCloses pending request file and delegates child cleanup to0203cac4; belongs to SpriteResource but deferred at60-row cap.\nfunc_0203d9bc\tManager texture pool allocation wrapper\tDelegates to02049300 on+0x5fac; verify fixed-block allocator record model and wrapper argument ABI before naming.\nfunc_0203d9dc\tManager texture pool release wrapper\tDelegates to0204942c on+0x5fac; matched C omits extra register arguments. Verify call ABI from asm before naming allocate/release parameters.\nfunc_0203d9f8\tManager palette pool allocation wrapper\tSame issue on+0x5fb0; 0203e4e0 uses it for palette destination.\nfunc_0203da18\tManager palette pool release wrapper\tSame issue on+0x5fb0; 0203e100 and0203e4e0 supply released address beyond declared argument.\nfunc_0203da34\tTexture allocator fallback wrapper\tCalls020a2458 then020a23b8. Trace allocator free-list direction and exact lookup semantics before naming.\nfunc_0203da58\tPalette allocator fallback wrapper\tCalls020a2690 then020a25e8. Verify same allocation distinction and addresses before naming.\nfunc_0203dc10\tInvalidate animation palette state\tSets all layer loaded-palette IDs0xff and clears flag0x2000. The palette invalidation is verified; full flag0x2000 meaning unproven.\nfunc_0203dc44\tManager invalidation orchestration\tUploads every animation texture then calls0203dc10. Identify lifecycle trigger rather than invent reset/visibility meaning.\nfunc_0203dde0\tReplace animation layer resource IDs\tChecks/releases both direction-bank resources, installs overrides, requests replacement. Verify flag0x20000000 owner model and layer selector before exact API name.\nfunc_0203ec30\tAnimation command8 lookahead\tCollects signed halfwords at command+8 from consecutive zero-duration opcode8 records near current command boundary. Actual opcode8 product meaning unproven.\nfunc_0203ed18\tLayer independent-palette selection flag\tSets layer flag0x20, which disables the separate palette branch in0203e4e0. Determine intended API polarity and sharing semantics before naming.\nfunc_0203ed50\tLayer palette destination setter\tReleases previous destination if source pointer exists and assigns new palette destination. Ownership nuances need checking before public naming.\nfunc_0203ed9c\tTexture color-zero mode flag\tAnimation0x40000 becomes low-level texture parameter bit29 via0203f708 and01ffb8bc. Establish intended enable/disable semantics against local SDK definitions before naming.\nfunc_0203ee80\tDirection resource-bank fallback helper\tUses direction parity but falls back to bank0 if all bank entries are -1. Could name after confirming direction terminology across callers.\nfunc_0203eeb8\tDirection resource-bank availability helper\tChecks any non--1 entry in selected parity bank. No reason to call it visibility/readiness.\nfunc_0203f2f8\tSeparate per-layer palette update flag\tSets animation0x10000, which affects allocation/upload branches and palette source selection for extra layers. Avoid generic palette-enabled name; semantics need full caller proof.\nfunc_0203f4bc\tTransfer render/resource state between animations\tMoves linked instance list and VRAM buffers from source animation to destination and resets counters; additional source-resource cleanup means simple Copy is wrong.\nfunc_0203fd2c\tSprite-instance position projection\tWorld/current/cached coordinates and camera projection/depth helpers verified; special resource IDs0x64/0x129 plus callback can preserve old depth. Trace helpers02092058/0209235c/0208fb5c before final name.\nfunc_0204000c\tUpdate linked instance positions\tWalks+0x150 list and calls0203fd2c; defer precise projection naming with callee.\nfunc_02040040\tAnimation-resource readiness predicate\tReads0x1000 set after animation pointers resolve. This does not certify current frame textures or palettes are uploaded; avoid general IsReady.\nfunc_0204007c\tManager-configurable position callback\tUses caller callback or0204000c, always returns1. Meaning of callback contract requires associated callers, not an IsVisible interpretation.\nfunc_0204037c\tDraw-order comparator\tCompares first instance screen depth, then world x+z sum; mutates depth as tie-break. Verified ordering but naming deferred at60-row cap.\nfunc_020406bc\tAlternative sprite instance initialization\tAlso initializes0x54 bytes but invalidates cached world position rather than screen position; distinguish lifecycle from0203f468 before choosing API suffix.\nfunc_02040670\tSprite instance scale setter\tWrites+0x30/+0x34 consumed as G3 scale by020400a0/0203f708. Verified; deferred at60-row cap.\nfunc_0204067c\tSprite instance alpha setter\tClamps to31 and writes+0x3e consumed as polygon alpha. Verified; deferred at60-row cap.\nfunc_0204068c\tSprite instance world-position setter\tWrites+0x14/+0x16/+0x18 consumed by0203fd2c before projection. Verify coordinate-axis naming in underlying camera helper for scoped pass.\nfunc_0204069c\tSprite instance color setter\tWrites RGB555+0x44 consumed as per-vertex color by020400a0/0203f708. Verified; deferred at60-row cap.\nfunc_020406a4\tSprite instance flag-mask setter\tImplements flags=(flags&~mask)|value. Flag meanings should be named individually only with concrete consumers.\nfunc_02040740\tSpecial resource-ID predicate\tTests0x8f and0x91..0x98, causing020400a0 to clear flip bits. Do not infer unit species/effect identity from numeric membership.\nfunc_02047600\tTexture width encoding\tMaps texture dimensions to hardware size field consumed by01ffb8bc; inspect surprising case0x201 in C/asm before presuming power-of-two logarithm helper.\nfunc_020476b4\tTexture height encoding\tSame table as02047600 with surprising0x201 case; primary format proof needed for exactSDK name.\nfunc_ov000_01ffb8bc\tTextured-quad geometry-command builder\tVerified packs polygon attributes, texture parameters and palette base, four XYZ/UV records and clip matrix, then submits0xa0-byte command. Queue ownership needs broader overlay consumer tracing before naming module.\nfunc_0208364c\tGraphics transfer queue secondary enqueue\tSubmits to gGraphicsTransferState+0x808 rather than main queue. Queue priority/lifetime purpose must be established before final API name.\nfunc_020837b8\tTransfer byte-budget predicate\tSums pending secondary-queue bytes and tests additional bytes against0xbc98. Verified capacity arithmetic, priority convention unresolved.\nfunc_0202dc34\tCurve relocation consumer\tParent-provided lead only; not investigated in this60-row pass. Read owner/callers before naming curve fields.\nfunc_0202dcf4\tCurve relocation consumer\tParent-provided lead only; not investigated in this60-row pass. Read owner/callers before naming curve fields.\n"
+    },
+    {
+      "path": "landing32_shared_history/content/6ff85fb45b90719d45c3591cdea3d318d2d4495c46dda5f54031530e44504631.tsv",
+      "sha256": "6ff85fb45b90719d45c3591cdea3d318d2d4495c46dda5f54031530e44504631",
+      "bytes": 557,
+      "full_utf8": "func_020b18c4\tWrites eight bits at header+0x1c bits4..11; callers alone do not establish the field policy.\nfunc_020b18dc\tStores byte+0x13, consumed with signed-byte and 64-byte scaling in text-buffer sizing/addressing; precise public role/units remain held.\nfunc_020b2968\tDispatches one literal-message phase and image-offset updates through root/descendant traversal; complete handler phase semantics remain held.\nfunc_020b2aac\tDispatches another literal-message phase gated by root state three; phase meaning and asymmetric descendant gating remain held.\n"
+    },
+    {
+      "path": "landing32_shared_history/content/b7942c516d8baae950f4ff759cfaf113ff860c3c87fd28c1cb7ec424b9a87ff0.tsv",
+      "sha256": "b7942c516d8baae950f4ff759cfaf113ff860c3c87fd28c1cb7ec424b9a87ff0",
+      "bytes": 679,
+      "full_utf8": "func_020b18c4\tHeader-field setter\tStores header+0x1c bits4..11;two callers supply0x10 or0/3,while restore clearsit;field policy is not established.\nfunc_020b18dc\tText-buffer byte+0x13 setter\tUsed as a signed byte with64-byte scaling in buffer sizing and addressing;public stride/limit policy and valid ranges remain unproved.\nfunc_020b2968\tLiteral-message phase8\tTraverses orderedroots/descendants anddispatches message8 plusenabled image-offset updates;different root/descendant gates remain andphase semantics are notnamed.\nfunc_020b2aac\tLiteral-message phase12\tRootstate3gates traversal,thenmessage12dispatches withoutthatstatecheck ondescendants;phase semantics remain held.\n"
+    },
+    {
+      "path": "landing34_shared_history/content/775ac0ed4dbfe9fb5d2f4a835616282a88df0a880ada7f60c07a260a8d3c6094.tsv",
+      "sha256": "775ac0ed4dbfe9fb5d2f4a835616282a88df0a880ada7f60c07a260a8d3c6094",
+      "bytes": 477,
+      "full_utf8": "func_0203c118\tProjection accessor old gap\tFlag1 plus64-byte projection payload is established; configured interval is68bytes with4 unknown trailing bytes. Complete all-getter/writer/ownership closure is still being separated from a forbidden whole-global label.\nfunc_020afcdc\tAssociated-width adapter\tPhysical target is the fourth following runtime slot; intended control/component category remains unproved. Preserve literal tail/void-result ABI; no gauge/bar category label.\n"
+    },
+    {
+      "path": "landing36_shared_history/content/b1bf152dddf264a2048978beecc3f5145540dfd8dc6fe58ac65d0f0a4cd88666.tsv",
+      "sha256": "b1bf152dddf264a2048978beecc3f5145540dfd8dc6fe58ac65d0f0a4cd88666",
+      "bytes": 460,
+      "full_utf8": "function\tfunc_02091a8c\t-\thold\tReads one event-state word with mixed numeric/message consumers; the actual producer/lifecycle and singular semantic role are not established. No address-slot or invented argument-role name proposed.\nfunction\tfunc_02091b10\t-\thold\tReads one event-state word with mixed numeric/message consumers; the actual producer/lifecycle and singular semantic role are not established. No address-slot or invented argument-role name proposed.\n"
+    }
+  ],
+  "support_only_bca7c_old_canonical_rows": [
+    {
+      "exact_row": "func\tfunc_020bca7c\t\tdrop\tThis aliases the secondary saved block but its complete role remains unproved; trace the battle-slot table at 020bca94 and the serializer 02089840.\n",
+      "sha256": "5279e6e2ca25c08646a7c07e6301ccf5c891b072ae1f64cd4d3332adff1d6ad2"
+    }
+  ],
+  "canonical_full3000_prefix_sha256": "bcf40938d8efd02fcaca1bb7700dc460012f4c4e1807a01188b0a6709b33e5a4",
+  "canonical_full_prefix_preserved_in_shared_baseline_docs_archive": true,
+  "new_supported6_prior_canonical_or_binding_or_direct_research_target_rows": 0,
+  "new_bcb88_held": {
+    "own_operation": "Return secondary pointer+0x138c",
+    "known_full20_byte_initializer": "func_020bcae0 copies heterogeneous caller-record bytes or clears20 bytes;no complete domain label proved",
+    "future_missing_producer_chain": [
+      "func_02093a8c",
+      "func_02093b84"
+    ],
+    "source_refs_are_metadata_only_not_new_body_analysis": true
+  },
+  "canonical_drop_resolutions": 0,
+  "old_held_revivals": 0,
+  "shared_advisory": {
+    "path": "landing37_ui06_history_advisory.json",
+    "sha256": "2e71699e4b59983a2201c04ebc4bcd5e4d2c1f3107433ae3c5feb6bc26d919ab",
+    "bytes": 3661
+  }
+}
