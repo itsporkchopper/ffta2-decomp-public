@@ -14,7 +14,7 @@ extern u32 Touch_GetFlags(Obj *o);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *p, s32 a, s32 b, s32 c);
 
-s32 func_020deecc(Obj *o)
+s32 UiTextPanel_PollTouchState(Obj *o)
 {
     u32 r5;
     s32 r;

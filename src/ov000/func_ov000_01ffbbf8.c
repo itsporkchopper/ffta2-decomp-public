@@ -80,7 +80,7 @@ extern L4 data_ov000_01fffd34;
 extern u8 data_027e10b4[];
 extern u8 data_027e1274[];
 extern u8 data_027e1244[];
-extern u32 func_ov000_01ffcf68(void);
+extern u32 Graphics_AdvancePolygonId(void);
 extern BOOL DualScreen3D_IsEnabled(void);
 extern BOOL func_020f97e8(void);
 extern void G3_LoadMtx44(void *);
@@ -101,7 +101,7 @@ void func_ov000_01ffbbf8(Src *p, u32 a1, Q *q, s32 v, s16 w0, u16 w1, s32 *a4, u
     data_027e1070->f8 = (u32)r4 + 0xa0;
     if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
     *(Blk *)r4 = *(&data_027e117c);
-    r4->f4 = (p->f0 << 4) | 0xc0 | (func_ov000_01ffcf68() << 24) | (p->b4 << 16);
+    r4->f4 = (p->f0 << 4) | 0xc0 | (Graphics_AdvancePolygonId() << 24) | (p->b4 << 16);
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
            | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
     r4->fc = p->f30 >> (4 - (p->f2c == 2));

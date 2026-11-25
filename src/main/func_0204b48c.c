@@ -24,7 +24,7 @@ typedef struct N {
     u8 f126;
 } N;
 
-extern u32 func_02084590(void);
+extern u32 Text_GetGlyphPaletteAddress(void);
 
 #pragma opt_strength_reduction off
 void func_0204b48c(N *o)
@@ -71,7 +71,7 @@ body:
             s16 x1;
             u32 v0;
             u32 v1;
-            r = func_02084590();
+            r = Text_GetGlyphPaletteAddress();
             *(vu32 *)0x40004ac = (r + (e->mid << 3)) >> 3;
             v0 = (u16)((idx << 8) >> 16) << 16;
             *p444 = z;

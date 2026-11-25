@@ -26,7 +26,7 @@ extern s32 Text_ControlCodeEquals(u32 c, s32 w);
 extern u32 Text_GetControlCode(u32 c);
 extern u32 Text_GetControlArgument(u8 *p);
 extern s32 Text_GetLineLength(u8 *s);
-extern u8 *func_020fa2ac(u32 a, s32 b);
+extern u8 *Text_ResolveSubstitution(u32 a, s32 b);
 extern u32 FX_ModS32(u32 a, u32 b);
 extern void func_02056830(u8 *o, s32 a, s32 b, u8 *c);
 extern void func_0205691c(u8 *o, s32 a, s32 b, u8 *c, u32 d);
@@ -80,7 +80,7 @@ ibody:
         r6 += 2;
         break;
     case 10:
-        r9 = func_020fa2ac(r4, 0);
+        r9 = Text_ResolveSubstitution(r4, 0);
         if (r9 == 0) {
             r6 += 2;
             break;

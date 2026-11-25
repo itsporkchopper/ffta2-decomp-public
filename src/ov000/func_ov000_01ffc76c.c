@@ -75,7 +75,7 @@ static inline u32 pk(s32 hi, s32 lo)
 extern Pool *data_027e1070;
 extern Blk data_027e117c;
 extern u32 data_027e1174[];
-extern u32 func_ov000_01ffcf68(void);
+extern u32 Graphics_AdvancePolygonId(void);
 extern void MI_Copy64B(u32, void *);
 extern u32 Scene_GetCurrentId(void);
 extern u32 DualScreen3D_IsEnabled(void);
@@ -103,7 +103,7 @@ void func_ov000_01ffc76c(Src *p, u32 a1, u16 *a2, u32 a3, u32 a5, u32 a6, u32 a9
     data_027e1070->f8 = (u32)r4 + 0x8c;
     if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
     *(Blk *)r4 = data_027e117c;
-    al = (a5 == 0x20) ? func_ov000_01ffcf68() : a5;
+    al = (a5 == 0x20) ? Graphics_AdvancePolygonId() : a5;
     if (p->b4 <= 1) return;
     if (p->b4 > 0x1f) p->b4 = 0x1f;
     r4->f4 = (al << 24) | 0xc0 | (p->b4 << 16);

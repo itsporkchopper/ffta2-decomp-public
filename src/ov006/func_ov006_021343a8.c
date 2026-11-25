@@ -18,7 +18,7 @@ typedef struct S {
 } S;
 
 extern void MI_CpuFill8(void *, u32, u32);
-extern u32 func_020fa2ac(u32, u32 *);
+extern u32 Text_ResolveSubstitution(u32, u32 *);
 extern void Msg_GetString(u16, u32 *, u32 *);
 extern void func_02056fb4(S *);
 
@@ -33,7 +33,7 @@ void func_ov006_021343a8(u32 a, s32 b, s32 c)
     s.h4 = 0;
     s.b6 = 0;
     if (a == 1) {
-        s.f8 = func_020fa2ac(a, 0);
+        s.f8 = Text_ResolveSubstitution(a, 0);
     } else {
         Msg_GetString(a, &s.f8, &s.f14);
         s.f1c = a;

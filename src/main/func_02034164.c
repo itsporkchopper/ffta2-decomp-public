@@ -26,7 +26,7 @@ typedef struct {
 extern const volatile s16 data_02114774[];
 
 extern E *func_0203407c(void *o, s32 idx, s32 mode);
-extern u8 func_ov000_01ffcf68(void);
+extern u8 Graphics_AdvancePolygonId(void);
 extern void func_ov000_01ffea18(void *o, void *a, void *b);
 extern void func_ov000_01ffeb28(void *o, void *a, void *b);
 extern void func_0203412c(void *o, void *e, void *r);
@@ -71,7 +71,7 @@ s32 func_02034164(void *obj, S *s, s32 mode)
     f24 = 0;
     e = func_0203407c(obj, s->f40, mode);
     if (e == 0) return 0;
-    s2c = func_ov000_01ffcf68();
+    s2c = Graphics_AdvancePolygonId();
     if (((u32)s->flags << 23) >> 31 == 1) {
         cnt = 0;
         for (;;) {

@@ -1,52 +1,52 @@
 #include "types.h"
 
-typedef struct T {
+typedef struct TaskCommandAccess {
     u8 pad[0x10];
-    u8 f10;
-    u8 f11;
-    u16 f12;
-    void *f14;
-    void *f18;
-} T;
+    u8 kind;
+    u8 facing;
+    u16 flags;
+    void *callback;
+    void *context;
+} TaskCommandAccess;
 
-typedef struct V {
+typedef struct ActorPositionTriple {
     u16 x, y, z;
-} V;
+} ActorPositionTriple;
 
-typedef struct R {
-    void *f0;
-    void *f4;
-    void *f8;
-    V v;
-    u8 f12;
-    u8 f13;
-} R;
+typedef struct PairedFadeContext {
+    void *manager;
+    void *referenceActor;
+    void *secondaryActor;
+    ActorPositionTriple savedSecondaryPosition;
+    u8 initialFacing;
+    u8 finalFacing;
+} PairedFadeContext;
 
-extern T *UnitActor_EnqueueCommand(void *, void *);
+extern TaskCommandAccess *UnitActor_EnqueueCommand(void *, void *);
 extern u8 UnitActor_GetDirection(void *);
-extern R *Mem_AllocHeap5(u32);
+extern PairedFadeContext *Mem_AllocHeap5(u32);
 extern void UnitActor_RunPairedFadeInTask(void);
 extern void UnitActor_RunPairedFadeRelocationTask(void);
 
-void UnitActor_QueuePairedFadeTransition(void *a, void *b, void *c, V *d, u8 e, u8 f, s32 g)
+void UnitActor_QueuePairedFadeTransition(void *manager, void *referenceActor, void *secondaryActor, ActorPositionTriple *savedSecondaryPosition, u8 finalFacing, u8 initialFacing, s32 fadeIn)
 {
-    R *r = Mem_AllocHeap5(0x14);
-    T *t;
-    r->f4 = b;
-    r->f8 = c;
-    r->f0 = a;
-    if (d != 0) {
-        r->v = *d;
+    PairedFadeContext *context = Mem_AllocHeap5(0x14);
+    TaskCommandAccess *command;
+    context->referenceActor = referenceActor;
+    context->secondaryActor = secondaryActor;
+    context->manager = manager;
+    if (savedSecondaryPosition != 0) {
+        context->savedSecondaryPosition = *savedSecondaryPosition;
     }
-    r->f13 = e;
-    r->f12 = f;
-    t = UnitActor_EnqueueCommand(a, c);
-    t->f10 = 6;
-    t->f12 = 1;
-    t->f11 = UnitActor_GetDirection(c);
-    t->f14 = g ? (void *)UnitActor_RunPairedFadeInTask : (void *)UnitActor_RunPairedFadeRelocationTask;
-    t->f18 = r;
-    t = UnitActor_EnqueueCommand(a, c);
-    t->f10 = 7;
-    t->f12 = 1;
+    context->finalFacing = finalFacing;
+    context->initialFacing = initialFacing;
+    command = UnitActor_EnqueueCommand(manager, secondaryActor);
+    command->kind = 6;
+    command->flags = 1;
+    command->facing = UnitActor_GetDirection(secondaryActor);
+    command->callback = fadeIn ? (void *)UnitActor_RunPairedFadeInTask : (void *)UnitActor_RunPairedFadeRelocationTask;
+    command->context = context;
+    command = UnitActor_EnqueueCommand(manager, secondaryActor);
+    command->kind = 7;
+    command->flags = 1;
 }

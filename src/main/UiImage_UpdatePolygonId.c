@@ -8,7 +8,7 @@ typedef struct {
 } UiImagePolygonAccess;
 
 extern u8 UiImage_NextPolygonId(void);
-extern u8 func_ov000_01ffcf68(void);
+extern u8 Graphics_AdvancePolygonId(void);
 
 void UiImage_UpdatePolygonId(UiImagePolygonAccess *image)
 {
@@ -16,5 +16,5 @@ void UiImage_UpdatePolygonId(UiImagePolygonAccess *image)
         image->polygonId = UiImage_NextPolygonId();
         return;
     }
-    image->polygonId = func_ov000_01ffcf68();
+    image->polygonId = Graphics_AdvancePolygonId();
 }

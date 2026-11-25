@@ -8,7 +8,7 @@ extern s32 FileEntry_GetSize(s32);
 extern void FileEntry_Close(s32);
 extern const char gUiTextureSizeLocalizedPathFmt[];
 extern const char gUiTextureSizeSharedPathFmt[];
-s32 func_020a3754(s32 k) {
+s32 UiTexture_GetFileSize(s32 k) {
     u8 buf[0x80];
     s32 a, b;
     MI_CpuFill8(buf, 0, 0x80);

@@ -3,10 +3,10 @@
 extern s32 Text_IsControlCode(u32 c);
 extern s32 Text_ControlCodeEquals(u32 c, s32 m);
 extern u32 Text_GetControlArgument(u8 *p);
-extern u32 func_020fa2ac(u32 a, s32 b);
+extern u32 Text_ResolveSubstitution(u32 a, s32 b);
 extern s32 func_0204ac18(u8 *dst, u32 v);
 
-s32 func_0204b3c0(u8 *dst, u8 *src)
+s32 Text_ExpandSubstitutions(u8 *dst, u8 *src)
 {
     s32 i = 0;
     s32 o = 0;
@@ -18,7 +18,7 @@ body:
         }
         dst[o++] = src[i];
     } else {
-        o += func_0204ac18(dst + o, func_020fa2ac(Text_GetControlArgument(src + i), 0));
+        o += func_0204ac18(dst + o, Text_ResolveSubstitution(Text_GetControlArgument(src + i), 0));
         i++;
     }
     i++;

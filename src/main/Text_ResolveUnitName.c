@@ -5,7 +5,7 @@ extern S *func_020bcb88(void);
 extern s32 UnitTemplate_GetNameString(s32);
 extern s32 UnitType_GetNameString(void);
 
-s32 func_02096ef0(void)
+s32 Text_ResolveUnitName(void)
 {
     S *s = func_020bcb88();
     if (s->b0 != 0) {

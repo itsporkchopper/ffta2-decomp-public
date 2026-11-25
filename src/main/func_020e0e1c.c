@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u32 pad[5]; u32 *f14; } G;
 extern G gUiWindows;
-extern s32 func_020dea24(u32);
+extern s32 UiTextPanel_IsInUse(u32);
 s32 func_020e0e1c(void)
 {
     s32 i;
@@ -9,7 +9,7 @@ s32 func_020e0e1c(void)
     i = 0;
     goto cond;
 body:
-    if (func_020dea24(gUiWindows.f14[0x23 + i]) != 0) return 0;
+    if (UiTextPanel_IsInUse(gUiWindows.f14[0x23 + i]) != 0) return 0;
     i++;
 cond:
     if (i < 6) goto body;

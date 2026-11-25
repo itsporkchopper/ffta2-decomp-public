@@ -6,7 +6,7 @@
 extern void *Mem_AllocByCategory(s32 n, s32 i);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_CpuCopy8(void *s, void *d, s32 n);
-extern s32 func_020845c8(void);
+extern s32 Text_GetGlyphTable(void);
 extern void func_020846c8(u32 c, u8 *buf, s32 a, u32 b);
 extern s32 Text_IsControlCode(u32 c);
 extern u32 Text_GetControlArgument(u8 *p);
@@ -49,7 +49,7 @@ void func_0205691c(u8 *o, u8 p1, u8 p2, u8 *p3, u8 *p5)
         MI_CpuFill8(buf, 0, *(s32 *)(o + 0x38c));
         r7 = (u8 *)((u32)buf + (u32)*(s32 *)(o + 0x38c));
         MI_CpuFill8(r7, 0, *(s32 *)(o + 0x38c));
-        sp20 = func_020845c8();
+        sp20 = Text_GetGlyphTable();
         r6 = *(s16 *)(o + 0x12) & 7;
         if (r6 < 4) v8 = r6 * w4;
         else v8 = (r6 - 8) * w4;

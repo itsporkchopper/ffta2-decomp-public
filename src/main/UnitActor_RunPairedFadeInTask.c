@@ -1,116 +1,116 @@
 #include "types.h"
 #pragma opt_common_subs off
 
-typedef struct Q {
+typedef struct CommandFlagsAccess {
     u8 pad[0x12];
-    u16 f12;
-} Q;
+    u16 flags;
+} CommandFlagsAccess;
 
-typedef struct O {
+typedef struct SecondaryActorPositionAccess {
     u8 pad[0x30];
-    s16 f30;
-    s16 f32;
-    s16 f34;
+    s16 worldX;
+    s16 worldHeight;
+    s16 worldZ;
     u8 pad2[0xc4 - 0x36];
-    Q *fc4;
-} O;
+    CommandFlagsAccess *commandHead;
+} SecondaryActorPositionAccess;
 
-typedef struct P {
+typedef struct ReferenceActorPositionAccess {
     u8 pad[0x30];
-    s16 f30;
-    s16 f32;
-    s16 f34;
-} P;
+    s16 worldX;
+    s16 worldHeight;
+    s16 worldZ;
+} ReferenceActorPositionAccess;
 
-typedef struct A {
-    void *f0;
-    P *f4;
-    O *f8;
+typedef struct PairedFadeContext {
+    void *manager;
+    ReferenceActorPositionAccess *referenceActor;
+    SecondaryActorPositionAccess *secondaryActor;
     u8 fc[6];
-    u8 f12;
-} A;
+    u8 facing;
+} PairedFadeContext;
 
-typedef struct S {
+typedef struct TaskYieldAccess {
     u8 pad[8];
-    A *f8;
-    void (*fc)(s32);
-} S;
+    PairedFadeContext *context;
+    void (*yield)(s32);
+} TaskYieldAccess;
 
-typedef struct V {
+typedef struct ActorPositionTriple {
     u16 x, y, z;
-} V;
+} ActorPositionTriple;
 
 
 
 extern void Dir_GetDelta(u8, s8 *, s8 *);
-extern void UnitActor_SetVisible(O *, s32);
-extern s32 UnitActor_SwitchAnimation(void *, O *, s32, u8, s32, s32, s32);
-extern void UnitActor_GetTilePosition(P *, u8 *, u8 *);
-extern void *UnitActor_GetUnit(O *);
+extern void UnitActor_SetVisible(SecondaryActorPositionAccess *, s32);
+extern s32 UnitActor_SwitchAnimation(void *, SecondaryActorPositionAccess *, s32, u8, s32, s32, s32);
+extern void UnitActor_GetTilePosition(ReferenceActorPositionAccess *, u8 *, u8 *);
+extern void *UnitActor_GetUnit(SecondaryActorPositionAccess *);
 extern s16 func_0205f3d4(void *, u8, u8);
-extern void UnitActor_SetAlpha(O *, u8);
+extern void UnitActor_SetAlpha(SecondaryActorPositionAccess *, u8);
 extern void *List_Remove(void *, void *);
 extern void Mem_Free(void *);
 
 #pragma opt_strength_reduction off
-void UnitActor_RunPairedFadeInTask(S *self)
+void UnitActor_RunPairedFadeInTask(TaskYieldAccess *self)
 {
     s32 dx;
-    V v2;
-    s8 d[2];
+    ActorPositionTriple secondaryPosition;
+    s8 directionDelta[2];
     s32 z1;
     s32 x1;
-    u8 e[2];
+    u8 referenceTile[2];
     s32 z2;
     s32 x2;
-    V v1;
-    A *a;
+    ActorPositionTriple referencePosition;
+    PairedFadeContext *context;
     s32 i;
     s32 dz;
 
-    a = self->f8;
-    Dir_GetDelta(a->f12, &d[1], &d[0]);
-    UnitActor_SetVisible(a->f8, 0);
+    context = self->context;
+    Dir_GetDelta(context->facing, &directionDelta[1], &directionDelta[0]);
+    UnitActor_SetVisible(context->secondaryActor, 0);
     goto cond;
 body:
-    self->fc(1);
+    self->yield(1);
 cond:
-    if (UnitActor_SwitchAnimation(a->f0, a->f8, 3, a->f12, 0, 0, 0) == 0) goto body;
-    a->f8->f32 += 0x30;
-    self->fc(1);
-    a->f8->f30 = a->f4->f30 + d[1] * 8;
-    a->f8->f34 = a->f4->f34 + d[0] * 8;
-    v1 = *(V *)&a->f4->f30;
-    UnitActor_GetTilePosition(a->f4, &e[1], &e[0]);
-    a->f8->f32 = func_0205f3d4(UnitActor_GetUnit(a->f8), e[1], e[0]);
-    v2 = *(V *)&a->f8->f30;
-    UnitActor_SetVisible(a->f8, 1);
-    UnitActor_SetAlpha(a->f8, 0);
+    if (UnitActor_SwitchAnimation(context->manager, context->secondaryActor, 3, context->facing, 0, 0, 0) == 0) goto body;
+    context->secondaryActor->worldHeight += 0x30;
+    self->yield(1);
+    context->secondaryActor->worldX = context->referenceActor->worldX + directionDelta[1] * 8;
+    context->secondaryActor->worldZ = context->referenceActor->worldZ + directionDelta[0] * 8;
+    referencePosition = *(ActorPositionTriple *)&context->referenceActor->worldX;
+    UnitActor_GetTilePosition(context->referenceActor, &referenceTile[1], &referenceTile[0]);
+    context->secondaryActor->worldHeight = func_0205f3d4(UnitActor_GetUnit(context->secondaryActor), referenceTile[1], referenceTile[0]);
+    secondaryPosition = *(ActorPositionTriple *)&context->secondaryActor->worldX;
+    UnitActor_SetVisible(context->secondaryActor, 1);
+    UnitActor_SetAlpha(context->secondaryActor, 0);
     i = 0;
-    x2 = (s16)v2.x;
-    z2 = (s16)v2.z;
-    x1 = (s16)v1.x;
-    z1 = (s16)v1.z;
+    x2 = (s16)secondaryPosition.x;
+    z2 = (s16)secondaryPosition.z;
+    x1 = (s16)referencePosition.x;
+    z1 = (s16)referencePosition.z;
     goto lc;
 lb:
     {
-        UnitActor_SetAlpha(a->f8, i * 31 / 6);
-        dx = d[0];
-        a->f8->f30 = x2 + (6 - i) * dx * 2;
-        dz = d[1];
-        a->f8->f34 = z2 + (6 - i) * dz * 2;
-        a->f4->f30 = x1 - (i * dz * 8) / 6;
-        a->f4->f34 = z1 - (i * dx * 8) / 6;
-        self->fc(1);
+        UnitActor_SetAlpha(context->secondaryActor, i * 31 / 6);
+        dx = directionDelta[0];
+        context->secondaryActor->worldX = x2 + (6 - i) * dx * 2;
+        dz = directionDelta[1];
+        context->secondaryActor->worldZ = z2 + (6 - i) * dz * 2;
+        context->referenceActor->worldX = x1 - (i * dz * 8) / 6;
+        context->referenceActor->worldZ = z1 - (i * dx * 8) / 6;
+        self->yield(1);
         i++;
     }
 lc:
     if (i < 6) goto lb;
-    UnitActor_SetAlpha(a->f8, 0x1f);
-    *(V *)&a->f8->f30 = v2;
-    a->f4->f30 = (s16)v1.x - d[1] * 8;
-    a->f4->f34 = (s16)v1.z - d[0] * 8;
-    a->f8->fc4->f12 = 0;
-    a->f8->fc4 = List_Remove(a->f8->fc4, a->f8->fc4);
-    Mem_Free(a);
+    UnitActor_SetAlpha(context->secondaryActor, 0x1f);
+    *(ActorPositionTriple *)&context->secondaryActor->worldX = secondaryPosition;
+    context->referenceActor->worldX = (s16)referencePosition.x - directionDelta[1] * 8;
+    context->referenceActor->worldZ = (s16)referencePosition.z - directionDelta[0] * 8;
+    context->secondaryActor->commandHead->flags = 0;
+    context->secondaryActor->commandHead = List_Remove(context->secondaryActor->commandHead, context->secondaryActor->commandHead);
+    Mem_Free(context);
 }

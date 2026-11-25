@@ -13,7 +13,7 @@ typedef struct M {
     u16 f1e;
 } M;
 
-extern u8 func_ov000_01ffcf68();
+extern u8 Graphics_AdvancePolygonId();
 extern void UiImage_SetPaletteIndex(M *m, u32 v);
 
 u32 func_020e4f10(M **arr, u32 n, u32 m, u32 v)
@@ -33,7 +33,7 @@ body:
             last = e;
             switch (m) {
             case 0:
-                last->f1b = func_ov000_01ffcf68(e);
+                last->f1b = Graphics_AdvancePolygonId(e);
                 break;
             case 1:
                 e->f1b = v;

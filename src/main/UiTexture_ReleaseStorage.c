@@ -1,8 +1,8 @@
 #include "types.h"
 typedef struct { u8 f0[8]; u8 f8; u8 f9; } UiTextureLoadRequestAccess;
 typedef struct { u8 pad[8]; void *fileBuffer; u16 fc; u16 storageSelector; u8 pad3[8]; UiTextureLoadRequestAccess *loadRequest; u8 f1c; u8 pad4[0x1f]; s32 e[16]; } UiTextureStorageAccess;
-extern void func_020a2e68(UiTextureStorageAccess *, u32);
-extern void func_020a2f04(s32 *, u32);
+extern void UiTexture_ReleasePixelAddress(UiTextureStorageAccess *, u32);
+extern void UiTexture_ReleasePaletteAddress(s32 *, u32);
 extern void Mem_Free(void *);
 void UiTexture_ReleaseStorage(UiTextureStorageAccess *texture) {
     s32 *paletteAddressSlot;
@@ -18,11 +18,11 @@ void UiTexture_ReleaseStorage(UiTextureStorageAccess *texture) {
         texture->loadRequest = 0;
     }
     paletteAddressSlot = texture->e;
-    func_020a2e68(texture, texture->storageSelector);
+    UiTexture_ReleasePixelAddress(texture, texture->storageSelector);
     i = 0;
     goto cond;
 body:
-    func_020a2f04(paletteAddressSlot, texture->storageSelector);
+    UiTexture_ReleasePaletteAddress(paletteAddressSlot, texture->storageSelector);
     i++;
     paletteAddressSlot += 2;
 cond:

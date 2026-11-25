@@ -4,7 +4,7 @@
 #pragma opt_propagation off
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MI_CpuCopy8(void *, void *, u32);
-void func_020845e8(u32 idx, u8 *dst, u32 n, u8 *tab)
+void Text_CopyEncodedGlyph(u32 idx, u8 *dst, u32 n, u8 *tab)
 {
     u32 b0;
     s32 v;

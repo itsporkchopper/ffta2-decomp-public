@@ -14,9 +14,9 @@ extern void func_0204adf8(u8 *, u8 *, u8 *);
 extern u32 Text_GetSizeWithTerminator(u8 *);
 extern u32 Text_GetLineLength(u8 *);
 extern u8 Text_MakeControlCode(u32);
-extern u8 func_0204aa58(u32, u32);
+extern u8 Text_MakeControlArgument(u32, u32);
 
-#define TAIL(s, n) do { u8 *q; u8 c; (s)[n] = Text_MakeControlCode(0); c = func_0204aa58(0, 0); q = (s) + (n); q[1] = c; q[2] = 0; } while (0)
+#define TAIL(s, n) do { u8 *q; u8 c; (s)[n] = Text_MakeControlCode(0); c = Text_MakeControlArgument(0, 0); q = (s) + (n); q[1] = c; q[2] = 0; } while (0)
 
 static inline BOOL rng1(u32 v)
 {

@@ -11,7 +11,7 @@ typedef struct Gl {
 } Gl;
 
 extern Gl gUiWindows;
-extern s32 func_020dea24(Obj *o);
+extern s32 UiTextPanel_IsInUse(Obj *o);
 
 Obj *UiTextPanel_FindById(s32 a)
 {
@@ -23,7 +23,7 @@ Obj *UiTextPanel_FindById(s32 a)
     goto cond;
 body:
     o = ((Obj **)(gUiWindows.f14 + 0x8c))[i];
-    if (func_020dea24(o) != 0) {
+    if (UiTextPanel_IsInUse(o) != 0) {
         if (o->f7c == a) return o;
     }
     i++;

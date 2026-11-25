@@ -7,7 +7,7 @@ extern s32 UiResource_GetTextureNameCount(u8 *);
 extern s32 UiResource_GetTextureNameEntry(u8 *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern UiPreloadTextureAccess *UiTexture_FindByName(s32);
-extern s32 func_020a3754(s32);
+extern s32 UiTexture_GetFileSize(s32);
 extern s32 UiTexture_GetPixelHeapId(u32);
 extern s32 GraphicsHeap_GetFreeSizeById(s32);
 extern UiPreloadTextureAccess *UiTexture_GetOrLoad(s32, s32, u32, s32);
@@ -46,7 +46,7 @@ b2:
 b3:
     textureName = textureNames[k];
     if (UiTexture_FindByName(textureName) != 0) goto next;
-    fileSize = func_020a3754(textureName);
+    fileSize = UiTexture_GetFileSize(textureName);
     if (GraphicsHeap_GetFreeSizeById(UiTexture_GetPixelHeapId(selector)) < fileSize) goto next;
     texture = UiTexture_GetOrLoad(0, textureName, selector, fileSize);
     texture->fc |= 0x80;

@@ -50,7 +50,7 @@ extern E *List_Remove(E *list, E *e);
 extern E *List_Prepend(E *list, E *e);
 extern s32 List_Count(E *list);
 extern E *UnitActorAfterimage_AcquireInstance(O *o);
-extern void *func_ov000_01ffcf68(void);
+extern void *Graphics_AdvancePolygonId(void);
 
 #pragma opt_lifetimes off
 #pragma opt_strength_reduction off
@@ -116,7 +116,7 @@ c0:
 b2:
     nextInstance = instance->next;
     if (instance == (E *)((u8 *)afterimages->actor + 0x1c)) goto n2;
-    instance->f48 = func_ov000_01ffcf68();
+    instance->f48 = Graphics_AdvancePolygonId();
     instance->h24 = afterimages->actor->h40 - 1;
     i = 0;
     goto c3;

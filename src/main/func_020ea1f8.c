@@ -75,7 +75,7 @@ typedef struct {
     u32 f14;
 } X;
 
-extern u32 func_ov000_01ffcf68(void);
+extern u32 Graphics_AdvancePolygonId(void);
 extern s32 Texture_GetWidthCode(s32);
 extern s32 Texture_GetHeightCode(s32 a);
 extern void func_ov000_01ffb8bc(T2 *a, T1 *b, s16 *c, s16 *d, V *e, u32 f);
@@ -150,7 +150,7 @@ void func_020ea1f8(T1 *a, X *ctx, M *c)
         p11 = (c->f0->h4 << 4) + ctx->f10;
     }
     acc = 0;
-    ret0 = func_ov000_01ffcf68();
+    ret0 = Graphics_AdvancePolygonId();
     i = z = acc;
     goto cond;
 body:

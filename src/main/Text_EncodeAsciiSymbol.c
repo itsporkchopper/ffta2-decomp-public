@@ -2,7 +2,7 @@
 typedef struct { s8 a; u8 b; } P;
 typedef struct { P p[10]; } T;
 extern const T data_02119c44;
-u8 func_0204a9c8(s32 v)
+u8 Text_EncodeAsciiSymbol(s32 v)
 {
     s32 i = 0;
     T t = data_02119c44;

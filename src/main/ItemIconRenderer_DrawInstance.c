@@ -36,7 +36,7 @@ typedef struct {
 extern void Sprite_ApplyDrawTransform(void *out, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern s32 Texture_GetWidthCode(s32 a);
 extern s32 Texture_GetHeightCode(s32 a);
-extern s32 func_ov000_01ffcf68(void);
+extern s32 Graphics_AdvancePolygonId(void);
 extern void func_ov000_01ffb8bc(void *a, void *b, void *c, void *d, void *e, s32 f);
 void ItemIconRenderer_DrawInstance(P *resource, E *instance)
 {
@@ -114,5 +114,5 @@ void ItemIconRenderer_DrawInstance(P *resource, E *instance)
     vertices[3].x = 8;
     vertices[3].y = -8;
     vertices[3].z = vertexZ;
-    func_ov000_01ffb8bc(&drawState.drawParams, drawState.transform, drawState.vertices, drawState.vertexColors, drawState.texCoords, func_ov000_01ffcf68());
+    func_ov000_01ffb8bc(&drawState.drawParams, drawState.transform, drawState.vertices, drawState.vertexColors, drawState.texCoords, Graphics_AdvancePolygonId());
 }

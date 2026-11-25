@@ -6184,11 +6184,11 @@ src/main/Text_GetControlArgument.c:
     complete
     .text       start:0x0204a9a0 end:0x0204a9a8
 
-src/main/func_0204a9a8.c:
+src/main/Text_EncodeDecimalDigit.c:
     complete
     .text       start:0x0204a9a8 end:0x0204a9b4
 
-src/main/func_0204a9b4.c:
+src/main/Text_EncodeAsciiLetter.c:
     complete
     .text       start:0x0204a9b4 end:0x0204a9c8
 
@@ -6200,7 +6200,7 @@ src/main/func_02049464.c:
     complete
     .text       start:0x02049464 end:0x02049518
 
-src/main/func_0204a9c8.c:
+src/main/Text_EncodeAsciiSymbol.c:
     complete
     .text       start:0x0204a9c8 end:0x0204aa4c
 
@@ -6208,7 +6208,7 @@ src/main/Text_MakeControlCode.c:
     complete
     .text       start:0x0204aa4c end:0x0204aa58
 
-src/main/func_0204aa58.c:
+src/main/Text_MakeControlArgument.c:
     complete
     .text       start:0x0204aa58 end:0x0204aa60
 
@@ -6280,7 +6280,7 @@ src/main/func_0204b738.c:
     complete
     .text       start:0x0204b738 end:0x0204b7b4
 
-src/main/func_0204b3c0.c:
+src/main/Text_ExpandSubstitutions.c:
     complete
     .text       start:0x0204b3c0 end:0x0204b47c
 
@@ -10116,7 +10116,7 @@ src/main/func_020833d4.c:
     complete
     .text       start:0x020833d4 end:0x020833e0
 
-src/main/func_02083460.c:
+src/main/GraphicsTransfer_SetImmediateMode.c:
     complete
     .text       start:0x02083460 end:0x02083470
 
@@ -10160,7 +10160,7 @@ src/main/func_020843fc.c:
     complete
     .text       start:0x020843fc end:0x02084408
 
-src/main/func_02084590.c:
+src/main/Text_GetGlyphPaletteAddress.c:
     complete
     .text       start:0x02084590 end:0x020845a0
 
@@ -10220,7 +10220,7 @@ src/main/func_020845a0.c:
     complete
     .text       start:0x020845a0 end:0x020845c8
 
-src/main/func_020845c8.c:
+src/main/Text_GetGlyphTable.c:
     complete
     .text       start:0x020845c8 end:0x020845d8
 
@@ -10308,11 +10308,11 @@ src/main/func_0208592c.c:
     complete
     .text       start:0x0208592c end:0x02085960
 
-src/main/func_02085960.c:
+src/main/Text_GetDecimalFieldWidth.c:
     complete
     .text       start:0x02085960 end:0x020859ac
 
-src/main/func_020859ac.c:
+src/main/Text_ExtractDecimalFieldDigit.c:
     complete
     .text       start:0x020859ac end:0x020859f0
 
@@ -12044,7 +12044,7 @@ src/main/func_02096e94.c:
     complete
     .text       start:0x02096e94 end:0x02096ef0
 
-src/main/func_02096ef0.c:
+src/main/Text_ResolveUnitName.c:
     complete
     .text       start:0x02096ef0 end:0x02096f28
 
@@ -12440,7 +12440,7 @@ src/main/func_02097a0c.c:
     complete
     .text       start:0x02097a0c end:0x02097a24
 
-src/main/func_020978ac.c:
+src/main/Text_FormatValueToScratch.c:
     complete
     .text       start:0x020978ac end:0x020978fc
 
@@ -13464,15 +13464,15 @@ src/main/UiTexture_GetPixelHeapId.c:
     complete
     .text       start:0x020a2d50 end:0x020a2d98
 
-src/main/func_020a2d98.c:
+src/main/UiTexture_GetPaletteHeapId.c:
     complete
     .text       start:0x020a2d98 end:0x020a2dc0
 
-src/main/func_020a2e68.c:
+src/main/UiTexture_ReleasePixelAddress.c:
     complete
     .text       start:0x020a2e68 end:0x020a2eb4
 
-src/main/func_020a2f04.c:
+src/main/UiTexture_ReleasePaletteAddress.c:
     complete
     .text       start:0x020a2f04 end:0x020a2f38
 
@@ -13646,7 +13646,7 @@ src/main/func_020a362c.c:
     complete
     .text       start:0x020a362c end:0x020a36ac
 
-src/main/func_020a3754.c:
+src/main/UiTexture_GetFileSize.c:
     complete
     .text       start:0x020a3754 end:0x020a37dc
 
@@ -17110,11 +17110,11 @@ src/main/func_020de37c.c:
     complete
     .text       start:0x020de37c end:0x020de3a4
 
-src/main/func_020de61c.c:
+src/main/UiTextPanel_ClearText.c:
     complete
     .text       start:0x020de61c end:0x020de63c
 
-src/main/func_020dea24.c:
+src/main/UiTextPanel_IsInUse.c:
     complete
     .text       start:0x020dea24 end:0x020dea48
 
@@ -17622,11 +17622,11 @@ src/main/func_020dced4.c:
     complete
     .text       start:0x020dced4 end:0x020dcfa0
 
-src/main/func_020dea48.c:
+src/main/UiTextPanel_Hide.c:
     complete
     .text       start:0x020dea48 end:0x020deaac
 
-src/main/func_020deaac.c:
+src/main/UiTextPanel_GetStateCode.c:
     complete
     .text       start:0x020deaac end:0x020deb14
 
@@ -17742,7 +17742,7 @@ src/main/func_020dd648.c:
     complete
     .text       start:0x020dd648 end:0x020dd6b4
 
-src/main/func_020df128.c:
+src/main/UiTextPanel_FindInUseBySelectors.c:
     complete
     .text       start:0x020df128 end:0x020df1ac
 
@@ -18374,7 +18374,7 @@ src/main/func_020ea930.c:
     complete
     .text       start:0x020ea930 end:0x020ea968
 
-src/main/func_020deecc.c:
+src/main/UiTextPanel_PollTouchState.c:
     complete
     .text       start:0x020deecc end:0x020def9c
 
@@ -19638,7 +19638,7 @@ src/main/func_020fa1f8.c:
     complete
     .text       start:0x020fa1f8 end:0x020fa234
 
-src/main/func_020fa74c.c:
+src/main/Text_FormatValueToBuffer.c:
     complete
     .text       start:0x020fa74c end:0x020fa794
 
@@ -21682,7 +21682,7 @@ src/main/func_02036784.c:
     complete
     .text       start:0x02036784 end:0x020369b0
 
-src/main/func_020fa2ac.c:
+src/main/Text_ResolveSubstitution.c:
     complete
     .text       start:0x020fa2ac end:0x020fa74c
 
@@ -21958,7 +21958,7 @@ src/main/Mem_AllocSigned.c:
     complete
     .text       start:0x02086094 end:0x020860b8
 
-src/main/func_020845e8.c:
+src/main/Text_CopyEncodedGlyph.c:
     complete
     .text       start:0x020845e8 end:0x020846c8
 
@@ -22202,7 +22202,7 @@ src/main/func_020c7ea8.c:
     complete
     .text       start:0x020c7ea8 end:0x020c7f58
 
-src/main/func_020df214.c:
+src/main/UiTextPanel_FindUnusedSlot.c:
     complete
     .text       start:0x020df214 end:0x020df2a0
 
@@ -22918,7 +22918,7 @@ src/main/func_02097464.c:
     complete
     .text       start:0x02097464 end:0x02097628
 
-src/main/func_020a4be0.c:
+src/main/UiTexture_ClearTrackedAddress.c:
     complete
     .text       start:0x020a4be0 end:0x020a4c2c
 
@@ -23198,7 +23198,7 @@ src/main/func_020760e8.c:
     complete
     .text       start:0x020760e8 end:0x0207620c
 
-src/main/func_0204cdf4.c:
+src/main/Text_DrawEncodedRun.c:
     complete
     .text       start:0x0204cdf4 end:0x0204d344
 
@@ -23971,7 +23971,7 @@ src/main/func_0205c6bc.c:
     complete
     .text       start:0x0205c6bc end:0x0205c904
 
-src/main/func_0204b7cc.c:
+src/main/UiInlineGraphic_DrawQuad.c:
     complete
     .text       start:0x0204b7cc end:0x0204ba74
 
@@ -24280,7 +24280,7 @@ src/main/func_020455fc.c:
     complete
     .text       start:0x020455fc end:0x020456c8
 
-src/main/func_0204af24.c:
+src/main/Text_FormatEncodedValue.c:
     complete
     .text       start:0x0204af24 end:0x0204b328
 

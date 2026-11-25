@@ -8,7 +8,7 @@ typedef struct Obj {
     s32 f88_17 : 1;
 } Obj;
 
-s32 func_020deaac(Obj *o)
+s32 UiTextPanel_GetStateCode(Obj *o)
 {
     if (o == 0) return 0;
     if (o->f88_17 != 0) return 6;

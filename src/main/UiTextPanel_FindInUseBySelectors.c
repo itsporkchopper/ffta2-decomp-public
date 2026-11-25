@@ -1,7 +1,11 @@
 #include "types.h"
 
 typedef struct Obj {
-    u8 pad0[0x86];
+    u8 pad0[0x7c];
+    s32 f7c;
+    u8 pad80;
+    u8 f81;
+    u8 pad82[4];
     s8 f86;
 } Obj;
 
@@ -11,25 +15,24 @@ typedef struct Gl {
 } Gl;
 
 extern Gl gUiWindows;
-extern s32 func_020dea24(Obj *o);
+extern s32 UiTextPanel_IsInUse(Obj *o);
 
-Obj *func_020df214(s32 a, u32 b)
+Obj *UiTextPanel_FindInUseBySelectors(s32 a, u32 b)
 {
-    Obj *o;
     s32 i;
+    Obj *o;
 
     if (gUiWindows.f14 == 0) return 0;
+    if (b >= 3) return 0;
     i = 0;
     goto cond;
 body:
     o = ((Obj **)(gUiWindows.f14 + 0x8c))[i];
-    if ((u16)(b + 0x22 + 0xdc00) <= 1) {
-        if (i != 2) goto next;
-    } else {
-        if (o->f86 != a) goto next;
+    if (o->f86 == a) {
+        if (UiTextPanel_IsInUse(o) != 0) {
+            if (o->f81 == b) return o;
+        }
     }
-    if (func_020dea24(o) == 0) return o;
-next:
     i++;
 cond:
     if (i < 6) goto body;

@@ -2,7 +2,7 @@
 #pragma opt_loop_invariants off
 extern struct { s32 f0; s32 f4; s32 f8; s32 fc; } data_0212f31c;
 extern s32 data_0212f320[];
-void func_020a4be0(s32 a)
+void UiTexture_ClearTrackedAddress(s32 a)
 {
     s32 i;
     if (a == -1) return;

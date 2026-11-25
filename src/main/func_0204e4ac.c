@@ -20,7 +20,7 @@ static inline void G3_Vtx(s16 x, s16 y, s16 z) { REG(0x400048c) = (u32)(u16)x | 
 
 extern void MI_CpuFill8(void *p, int v, int n);
 extern void func_02085df8(void *p);
-extern u8 func_ov000_01ffcf68(void);
+extern u8 Graphics_AdvancePolygonId(void);
 
 typedef struct { u32 b0 : 1; u32 b1 : 1; u32 b2 : 1; u32 b3 : 1; u32 b4 : 1; u32 b5 : 1; u32 b6 : 1; u32 b7 : 1; u32 b8 : 1; } Fl;
 
@@ -68,7 +68,7 @@ void func_0204e4ac(O *o, s32 a)
         *(s16 *)(buf + 0x1a) = 0;
         *(s32 *)(buf + 0x10) = 0xc0000;
         buf[0x1c] = o->f197;
-        buf[0x1d] = func_ov000_01ffcf68();
+        buf[0x1d] = Graphics_AdvancePolygonId();
         func_02085df8(buf);
     }
     sc = o->f1a8;

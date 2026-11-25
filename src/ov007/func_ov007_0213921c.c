@@ -34,7 +34,7 @@ extern u32 ClanPub_GetResource(void);
 extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern O *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
-extern u32 func_ov000_01ffcf68(void);
+extern u32 Graphics_AdvancePolygonId(void);
 extern void func_020e6550(O *o, u32 a, u32 b);
 extern void func_ov007_0213916c(A *a, u32 b, u32 c);
 extern void func_ov007_021391fc(A *a);
@@ -97,7 +97,7 @@ bdy:
             }
             UiElement_SetVisibleWithChildren(o, fl);
             if (fl != 0 && data_ov007_02142970[0] != 2) {
-                func_020e6550(o, 2, func_ov000_01ffcf68());
+                func_020e6550(o, 2, Graphics_AdvancePolygonId());
             }
         }
         i++;

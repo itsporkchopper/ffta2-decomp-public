@@ -9,9 +9,9 @@ extern s32 Text_IsControlCode(s32 c);
 extern s32 Text_GetControlCode(s32 c);
 extern u8 *Text_GetControlArgument(u8 *p);
 extern u32 Text_GetLineLength(u8 *s);
-extern s32 func_0204af24(u8 *out, TextSubstitutionArguments *st);
+extern s32 Text_FormatEncodedValue(u8 *out, TextSubstitutionArguments *st);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_0204cdf4(TextLineDrawParameters *o, u32 cnt, u8 *buf, s32 flag);
+extern void Text_DrawEncodedRun(TextLineDrawParameters *o, u32 cnt, u8 *buf, s32 flag);
 
 static inline void gx3(vu32 *P, s16 a, s16 b, u32 c){ P[0x30/4]=a; P[0x30/4]=b; P[0x30/4]=c; }
 static inline void gx3b(vu32 *P, u32 a, u32 b, u32 c){ P[0x2c/4]=a; P[0x2c/4]=b; P[0x2c/4]=c; }
@@ -45,7 +45,7 @@ body:
             MI_CpuFill8(&substitutionArguments, 0, 0x18);
             substitutionArguments.formatKind = 8;
             substitutionArguments.substitutionArgument = Text_GetControlArgument(drawParameters->text + i);
-            substitutionByteLength = func_0204af24(expandedText + outputOffset, &substitutionArguments) - 1;
+            substitutionByteLength = Text_FormatEncodedValue(expandedText + outputOffset, &substitutionArguments) - 1;
             outputOffset += substitutionByteLength;
             cnt += substitutionByteLength;
             i += 2;
@@ -83,6 +83,6 @@ cond:
     matrixPorts[0x2c / 4] = xyScale;
     matrixPorts[0x2c / 4] = xyScale;
     matrixPorts[0x2c / 4] = 0x1000;
-    func_0204cdf4(drawParameters, cnt, expandedText, flag);
+    Text_DrawEncodedRun(drawParameters, cnt, expandedText, flag);
     *(vu32 *)0x4000448 = 1;
 }

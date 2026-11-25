@@ -82,7 +82,7 @@ typedef struct { u32 w[4]; } L4;
 extern L4 data_ov000_01fffd44;
 extern u8 data_027e1074[];
 extern u8 data_027e1244[];
-extern u32 func_ov000_01ffcf68(void);
+extern u32 Graphics_AdvancePolygonId(void);
 extern void G3_LoadMtx44(void *);
 extern void G3_LoadMtx43(void *);
 extern void G3_MultTransMtx33(u32, Qd *);
@@ -161,7 +161,7 @@ wb:
         data_027e1070->f8 = (u32)r6 + 0xa0;
         if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
         *(Blk *)r6 = *(&data_027e117c);
-        r6->f4 = (p->f0 << 4) | 0xc0 | (func_ov000_01ffcf68() << 24) | (p->b4 << 16);
+        r6->f4 = (p->f0 << 4) | 0xc0 | (Graphics_AdvancePolygonId() << 24) | (p->b4 << 16);
         r6->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
                | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
         r6->fc = p->f30 >> (4 - (p->f2c == 2));

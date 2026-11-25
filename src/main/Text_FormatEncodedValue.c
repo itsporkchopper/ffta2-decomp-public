@@ -12,20 +12,20 @@ typedef struct {
 extern s32 Text_GetLineLength(u8 *s);
 extern s32 Text_Concat(u8 *d, u8 *s, u8 *t);
 extern s32 Text_Copy(u8 *d, u8 *s);
-extern u8 func_0204a9a8(s32 v);
-extern u8 func_0204a9b4(s32 v);
-extern u8 func_0204a9c8(s32 v);
+extern u8 Text_EncodeDecimalDigit(s32 v);
+extern u8 Text_EncodeAsciiLetter(s32 v);
+extern u8 Text_EncodeAsciiSymbol(s32 v);
 extern u8 Text_MakeControlCode(s32 v);
-extern u8 func_0204aa58(s32 a, s32 b);
-extern s32 func_020859ac(s32 h, s32 i);
-extern s32 func_02085960(s32 h);
+extern u8 Text_MakeControlArgument(s32 a, s32 b);
+extern s32 Text_ExtractDecimalFieldDigit(s32 h, s32 i);
+extern s32 Text_GetDecimalFieldWidth(s32 h);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u8 *func_020fa2ac(void *p, s32 n);
+extern u8 *Text_ResolveSubstitution(void *p, s32 n);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
-s32 func_0204af24(u8 *dst, P *p)
+s32 Text_FormatEncodedValue(u8 *dst, P *p)
 {
     u8 buf[0x100];
     P sub;
@@ -63,18 +63,18 @@ s32 func_0204af24(u8 *dst, P *p)
         goto c01;
 b01:
         {
-            s32 r = func_020859ac(h, i + 1);
+            s32 r = Text_ExtractDecimalFieldDigit(h, i + 1);
             if (r != 0) flag = 0;
             if (flag == 0) {
-                out[j] = func_0204a9a8(r);
+                out[j] = Text_EncodeDecimalDigit(r);
                 j++;
             } else if (h == 0 && i == 0) {
-                out[j] = func_0204a9a8(r);
+                out[j] = Text_EncodeDecimalDigit(r);
                 j++;
             } else {
                 MI_CpuFill8(&sub, 0, 0x18);
                 sub.type = 6;
-                j += func_0204af24(out + j, &sub) - 1;
+                j += Text_FormatEncodedValue(out + j, &sub) - 1;
             }
             i--;
         }
@@ -85,12 +85,12 @@ c01:
         return j + 1 + base;
     case 2:
         h = *(s32 *)p->f8;
-        n = func_02085960(h);
+        n = Text_GetDecimalFieldWidth(h);
         i = n - 1;
         flag = i;
         goto c2;
 b2:
-        out[flag - i] = func_0204a9a8(func_020859ac(h, i + 1));
+        out[flag - i] = Text_EncodeDecimalDigit(Text_ExtractDecimalFieldDigit(h, i + 1));
         i--;
 c2:
         if (i >= 0) goto b2;
@@ -103,12 +103,12 @@ c2:
         switch (t) {
         case 5:
             out[0] = Text_MakeControlCode(0xd);
-            out[1] = func_0204aa58(0xd, (s32)p->f8);
+            out[1] = Text_MakeControlArgument(0xd, (s32)p->f8);
             n += 2;
             break;
         case 6:
             out[0] = Text_MakeControlCode(0xd);
-            out[1] = func_0204aa58(0xd, 6);
+            out[1] = Text_MakeControlArgument(0xd, 6);
             n += 2;
             break;
         case 7:
@@ -123,7 +123,7 @@ c2:
         i = (s32)p->f8;
         goto c3;
 b3:
-        out[n] = func_0204a9b4(c);
+        out[n] = Text_EncodeAsciiLetter(c);
         n++;
 c3:
         if ((c = ((s8 *)i)[n]) != 0) goto b3;
@@ -136,11 +136,11 @@ c3:
 b4:
         {
             if (c >= 0x30 && c <= 0x39) {
-                out[n] = func_0204a9a8(c - 0x30);
+                out[n] = Text_EncodeDecimalDigit(c - 0x30);
             } else if ((c >= 0x61 && c <= 0x7a) || (c >= 0x41 && c <= 0x5a)) {
-                out[n] = func_0204a9b4(c);
+                out[n] = Text_EncodeAsciiLetter(c);
             } else {
-                out[n] = func_0204a9c8(c);
+                out[n] = Text_EncodeAsciiSymbol(c);
             }
             n++;
         }
@@ -150,12 +150,12 @@ c4:
         if (p->mode == 1) Text_Concat(dst, dst, out);
         return n + 1 + base;
     case 8:
-        Text_Copy(out, func_020fa2ac(p->f8, 0));
+        Text_Copy(out, Text_ResolveSubstitution(p->f8, 0));
         if (p->mode == 1) Text_Concat(dst, dst, out);
         return Text_GetLineLength(dst) + 1;
     case 9:
         out[0] = Text_MakeControlCode(0xb);
-        out[1] = func_0204aa58(0xb, (s32)p->f8);
+        out[1] = Text_MakeControlArgument(0xb, (s32)p->f8);
         out[2] = 0;
         if (p->mode == 1) Text_Concat(dst, dst, out);
         return Text_GetLineLength(dst) + 1;

@@ -1,79 +1,79 @@
 #include "types.h"
 #pragma opt_lifetimes off
 
-typedef struct O {
+typedef struct ActorSwitchFadeAccess {
     u8 pad[0x56];
     s8 f56;
     s8 f57;
     u8 pad2[2];
-    u8 f5a;
+    u8 alpha;
     u8 pad3[0xf4 - 0x5b];
     u8 ff4;
-} O;
+} ActorSwitchFadeAccess;
 
-typedef struct X {
+typedef struct AnimationSwitchContext {
     u8 pad[4];
-    O *f4;
+    ActorSwitchFadeAccess *actor;
     u8 pad2[0xc];
     s32 f14;
-    s32 f18;
-    s32 f1c;
-} X;
+    s32 fadeOutReady;
+    s32 fadeInComplete;
+} AnimationSwitchContext;
 
-typedef struct S {
+typedef struct TaskYieldAccess {
     u8 pad[8];
-    X *f8;
-    void (*fc)(s32);
-} S;
+    AnimationSwitchContext *context;
+    void (*yield)(s32);
+} TaskYieldAccess;
 
-void UnitActor_RunAnimationSwitchFadeTask(S *self)
+void UnitActor_RunAnimationSwitchFadeTask(TaskYieldAccess *self)
 {
-    X *x = self->f8;
+    AnimationSwitchContext *context = self->context;
     s32 i;
     s8 a, b;
-    x->f4->ff4 |= 4;
-    a = x->f4->f56;
-    b = x->f4->f57;
-    if (x->f14 == 0) {
+    context->actor->ff4 |= 4;
+    a = context->actor->f56;
+    b = context->actor->f57;
+    if (context->f14 == 0) {
         i = 0;
         goto c1;
     b1:
-        x->f4->f57 = b - i;
-        self->fc(1);
+        context->actor->f57 = b - i;
+        self->yield(1);
         i++;
     c1:
         if (i < 8) goto b1;
-        self->fc(4);
+        self->yield(4);
     } else {
-        self->fc(0xc);
+        self->yield(0xc);
     }
     i = 0x1f;
     goto c2;
 b2:
-    x->f4->f5a = i;
-    self->fc(1);
+    context->actor->alpha = i;
+    self->yield(1);
     i -= 2;
 c2:
     if (i >= 0) goto b2;
-    x->f4->f5a = 0;
-    x->f4->f56 = a;
-    x->f4->f57 = b;
+    context->actor->alpha = 0;
+    context->actor->f56 = a;
+    context->actor->f57 = b;
     i = 1;
-    x->f18 = 1;
+    context->fadeOutReady = 1;
     goto c3;
 b3:
-    self->fc(i);
+    self->yield(i);
 c3:
-    if (x->f18 != 0) goto b3;
+    if (context->fadeOutReady != 0) goto b3;
     i = 0;
     goto c4;
 b4:
-    x->f4->f5a = i;
-    self->fc(1);
+    context->actor->alpha = i;
+    self->yield(1);
     i += 2;
 c4:
     if (i < 0x1f) goto b4;
-    x->f4->f5a = 0x1f;
-    x->f4->ff4 &= ~4;
-    x->f1c = 1;
+    context->actor->alpha = 0x1f;
+    context->actor->ff4 &= ~4;
+    context->fadeInComplete = 1;
 }

@@ -97,7 +97,7 @@ extern s32 Text_GetLineLength(u8 *s);
 extern s32 Text_IsControlCode(u32 c);
 extern u8 Text_GetControlArgument(u8 *p);
 extern s32 Text_GetControlCode(u32 c);
-extern u8 *func_020fa2ac(s32 v, s32 z);
+extern u8 *Text_ResolveSubstitution(s32 v, s32 z);
 extern s32 EventMessage_GetTokenAdvance(u8 *p, s32 z);
 extern E8 *func_0204baac(N *n);
 extern s32 func_0204ba74(u32 w);
@@ -105,7 +105,7 @@ extern s32 func_0204aec4(u8 *a, u8 *b);
 extern void Mem_FreeThunk(u8 *p);
 extern s32 Text_GetSizeWithTerminator(u8 *s);
 extern void Text_Copy(u8 *d, u8 *s);
-extern s32 func_0204af24(u8 *dst, P *p);
+extern s32 Text_FormatEncodedValue(u8 *dst, P *p);
 extern u8 Text_GetLineWidth(u8 *h, s32 unused);
 extern void DList_Append(N *n, L *l);
 
@@ -158,7 +158,7 @@ lb:
             t = Text_GetControlCode(a->fc[k]);
             switch (t - 10) {
             case 0:
-                str = func_020fa2ac(v5, 0);
+                str = Text_ResolveSubstitution(v5, 0);
                 cap = Text_GetLineLength(str);
                 if (str != 0) {
                     v5 = 0;
@@ -246,7 +246,7 @@ lc:
         pp.type = 2;
         h = n->f11c;
         pp.f8 = &h;
-        func_0204af24(buf2, &pp);
+        Text_FormatEncodedValue(buf2, &pp);
         len2 = Text_GetLineLength(buf2);
         n->f11c = (u8 *)Mem_AllocSigned(3, len2 + 1);
         n->f148_4 = 1;

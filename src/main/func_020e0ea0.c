@@ -1,6 +1,6 @@
 #include "types.h"
 typedef struct { u8 pad[0x1e]; s16 h1e; u8 pad2[0x88 - 0x20]; s32 pad3 : 19; s32 f : 1; } P;
-extern P *func_020df128(u32, u32);
+extern P *UiTextPanel_FindInUseBySelectors(u32, u32);
 u32 func_020e0ea0(u32 a)
 {
     u8 i;
@@ -10,7 +10,7 @@ u32 func_020e0ea0(u32 a)
     goto cond;
 body:
     {
-        P *p = func_020df128(a, i);
+        P *p = UiTextPanel_FindInUseBySelectors(a, i);
         if (p != 0 && p->f == 0) {
             if (p->h1e < m) m = p->h1e;
         }

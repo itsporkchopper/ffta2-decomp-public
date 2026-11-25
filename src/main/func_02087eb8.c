@@ -14,7 +14,7 @@ typedef struct {
 
 extern G data_0212eb3c;
 extern void MTX_Identity44_(void *m);
-extern s32 func_ov000_01ffcf68(void);
+extern s32 Graphics_AdvancePolygonId(void);
 extern s32 func_0203c118(void);
 extern void func_ov000_01ffc76c(P *p, void *m, s16 *v, s32 c, s32 a, s32 b, s32 d, s32 e, s32 f);
 
@@ -58,5 +58,5 @@ void func_02087eb8(s32 arg)
     if (data_0212eb3c.f0 >= 0) {
         c = 0x7fff;
     }
-    func_ov000_01ffc76c(&p, m, v, c, func_ov000_01ffcf68(), 0, func_0203c118(), arg, 1);
+    func_ov000_01ffc76c(&p, m, v, c, Graphics_AdvancePolygonId(), 0, func_0203c118(), arg, 1);
 }

@@ -45,7 +45,7 @@ extern void UiObj_ConfigureTransitions(Obj *o, const void *t);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
 extern void UiObj_SetDrawPriority(Obj *o, s32 a);
 extern s32 Stub_ReturnZero(Obj *o, s32 a);
-extern void func_020de61c(Obj *o);
+extern void UiTextPanel_ClearText(Obj *o);
 extern void func_020dedb8(Obj *o, void *buf);
 extern void HitRects_Init(void *p);
 extern void HitRects_Add(void *p, void *q, s32 n);
@@ -80,7 +80,7 @@ s32 func_020deb14(Obj *self, Msg *msg)
         self->f88_21 = 1;
         if (self->f84 == 0xb) self->f88_19 = 1;
         self->f88_17 = 1;
-        func_020de61c(self);
+        UiTextPanel_ClearText(self);
         UiObj_SetDrawPriority(self, 0x5a);
         UiObj_SetRect(self, r->f4, r->f6, r->f8, r->fa);
         break;
@@ -130,7 +130,7 @@ s32 func_020deb14(Obj *self, Msg *msg)
         self->f80 = 3;
         break;
     case 6:
-        func_020de61c(self);
+        UiTextPanel_ClearText(self);
         self->f88_17 = 1;
         self->f88_18 = 0;
         break;

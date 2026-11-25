@@ -5,67 +5,67 @@ typedef struct W {
     u16 pad2;
 } W;
 
-typedef struct P {
+typedef struct ActorCommandAccess {
     u8 pad[0xc4];
-    struct Q *fc4;
-} P;
+    struct CommandFlagsAccess *commandHead;
+} ActorCommandAccess;
 
-typedef struct Q {
+typedef struct CommandFlagsAccess {
     u8 pad[0x12];
-    u16 f12;
-} Q;
+    u16 flags;
+} CommandFlagsAccess;
 
-typedef struct A {
-    void *f0;
-    P *f4;
-    u16 f8;
-    u8 fa;
-    u8 fb;
-} A;
+typedef struct WeaponTileAnimationContext {
+    void *manager;
+    ActorCommandAccess *actor;
+    u16 weaponId;
+    u8 targetTileX;
+    u8 targetTileY;
+} WeaponTileAnimationContext;
 
-typedef struct S {
+typedef struct TaskYieldAccess {
     u8 pad[8];
-    A *f8;
-    void (*fc)(s32);
-} S;
+    WeaponTileAnimationContext *context;
+    void (*yield)(s32);
+} TaskYieldAccess;
 
-typedef struct G {
+typedef struct BattleGateAccess {
     u8 pad[0x3dd0];
     s32 f3dd0;
-} G;
+} BattleGateAccess;
 
 extern void UnitActor_GetTilePosition(void *, u8 *, u8 *);
 extern s32 func_02048f74(s32, s32, s32, s32);
 extern s32 Dir_FromDelta(s8, s8);
 extern s32 func_02062ab4(void *, void *, u16, s32, s32, s32, s32, void *);
-extern G *Battle_GetContext(void);
+extern BattleGateAccess *Battle_GetContext(void);
 extern void *List_Remove(void *, void *);
 extern void UnitActor_QueueAnimation(void *, void *, s32, s32, s32, s32, s32);
 extern void *List_Append(void *, void *);
 extern void Mem_Free(void *);
 
-void UnitActor_RunWeaponTileAnimationTask(S *self)
+void UnitActor_RunWeaponTileAnimationTask(TaskYieldAccess *self)
 {
-    A *a = self->f8;
-    u8 buf[2];
-    s32 r4, r6, r7;
-    Q *q;
-    UnitActor_GetTilePosition(a->f4, &buf[1], &buf[0]);
-    r4 = func_02048f74(buf[1], buf[0], a->fa, a->fb);
-    r7 = Dir_FromDelta(a->fa - buf[1], a->fb - buf[0]);
-    r6 = func_02062ab4(a->f0, a->f4, a->f8, 0, 0x31f, r4, 0, self);
+    WeaponTileAnimationContext *context = self->context;
+    u8 sourceTile[2];
+    s32 heightRelation, animationId, facing;
+    CommandFlagsAccess *remainingCommands;
+    UnitActor_GetTilePosition(context->actor, &sourceTile[1], &sourceTile[0]);
+    heightRelation = func_02048f74(sourceTile[1], sourceTile[0], context->targetTileX, context->targetTileY);
+    facing = Dir_FromDelta(context->targetTileX - sourceTile[1], context->targetTileY - sourceTile[0]);
+    animationId = func_02062ab4(context->manager, context->actor, context->weaponId, 0, 0x31f, heightRelation, 0, self);
     goto cond;
 body:
-    self->fc(1);
+    self->yield(1);
 cond:
     if (Battle_GetContext()->f3dd0 != 0) goto body;
-    a->f4->fc4->f12 = 0;
-    a->f4->fc4 = List_Remove(a->f4->fc4, a->f4->fc4);
-    q = a->f4->fc4;
-    a->f4->fc4 = 0;
-    UnitActor_QueueAnimation(a->f0, a->f4, r6, r7, 0, 0, 0);
-    if (q != 0) {
-        a->f4->fc4 = List_Append(a->f4->fc4, q);
+    context->actor->commandHead->flags = 0;
+    context->actor->commandHead = List_Remove(context->actor->commandHead, context->actor->commandHead);
+    remainingCommands = context->actor->commandHead;
+    context->actor->commandHead = 0;
+    UnitActor_QueueAnimation(context->manager, context->actor, animationId, facing, 0, 0, 0);
+    if (remainingCommands != 0) {
+        context->actor->commandHead = List_Append(context->actor->commandHead, remainingCommands);
     }
-    Mem_Free(a);
+    Mem_Free(context);
 }

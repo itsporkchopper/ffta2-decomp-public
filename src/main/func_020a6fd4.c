@@ -47,7 +47,7 @@ extern s32 func_02056fb4(void *);
 extern u32 Unit_GetProperty(u32, u32);
 extern u32 Unit_GetBattleSlotProperty(u32, u32);
 extern void func_02061300(void *, u32, u32);
-extern void func_0204af24(void *, void *);
+extern void Text_FormatEncodedValue(void *, void *);
 extern void Text_Concat(void *, s32, void *);
 extern void func_020a6b64(u32);
 extern void func_020a6e40(void *, s32, s32);
@@ -208,7 +208,7 @@ L7398:
             MI_CpuFill8(&w.a, 0, 0x18);
             w.a.a = 2;
             w.a.e = (u8 *)&w.w18;
-            func_0204af24(w.buf34, &w.a);
+            Text_FormatEncodedValue(w.buf34, &w.a);
             r9 = Msg_GetString(0x237b, 0, 0);
             Text_Concat(data_02130f0c, r9, w.buf34);
             w.b.f8 = (u32)data_02130f0c;

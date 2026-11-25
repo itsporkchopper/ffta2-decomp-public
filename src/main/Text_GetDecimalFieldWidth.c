@@ -3,7 +3,7 @@
 extern u32 func_0208592c(u32, u32);
 extern u32 _u32_div_f(u32, u32);
 
-u32 func_02085960(u32 v)
+u32 Text_GetDecimalFieldWidth(u32 v)
 {
     u32 i = 10;
     u32 ten = 10;

@@ -54,7 +54,7 @@ extern G data_02128b8c;
 extern u8 *RenderScratch_GetBuffer(u32);
 extern s32 func_02035388(O *, I *);
 extern s32 func_020351ec(O *, I *);
-extern u8 func_ov000_01ffcf68(void);
+extern u8 Graphics_AdvancePolygonId(void);
 extern void func_020363b0(void *, void *, void *, s32);
 extern void func_02036564(void *, void *, s32);
 extern void func_02036590(void *, void *, void *, s32);
@@ -109,7 +109,7 @@ s32 func_02035660(O *o, I *in, P *p3) {
     goto cond;
 body:
     s24 = 0x20;
-    if (in->f1b8_0) s24 = func_ov000_01ffcf68();
+    if (in->f1b8_0) s24 = Graphics_AdvancePolygonId();
     e = &in->e[i];
     pr = in->pr[i];
     setg(in->d[i], in->g[i][1], in->g[i][0]);

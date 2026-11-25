@@ -10,16 +10,16 @@ typedef struct Obj {
 
 extern void UiObj_SetVisible(Obj *o, s32 a);
 extern void UiObj_HideTree(Obj *o);
-extern void func_020de61c(Obj *o);
+extern void UiTextPanel_ClearText(Obj *o);
 
-void func_020dea48(Obj *o, s32 flag)
+void UiTextPanel_Hide(Obj *o, s32 flag)
 {
     if (o == 0) return;
     if (o->f88_17 != 0) return;
     if (flag != 0) {
         UiObj_SetVisible(o, 0);
         UiObj_HideTree(o);
-        func_020de61c(o);
+        UiTextPanel_ClearText(o);
         o->f88_17 = 1;
         o->f88_18 = 0;
     } else {

@@ -1,9 +1,9 @@
 #include "types.h"
-extern s32 func_020a2d98(u32);
+extern s32 UiTexture_GetPaletteHeapId(u32);
 extern s32 Heap_AllocById(s32, u32);
 extern void func_020a169c(s32, s32, u32, u32);
 void func_020a2eb4(s32 *o, u32 k, u32 n) {
-    s32 r = func_020a2d98(k);
+    s32 r = UiTexture_GetPaletteHeapId(k);
     s32 a;
     if (n == 0) {
         return;

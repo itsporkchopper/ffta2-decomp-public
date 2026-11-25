@@ -10,14 +10,14 @@ typedef struct Pk { u32 a; u32 acc; u32 z0; u32 z1; u8 b; u8 pad; u16 h; } Pk;
 extern s32 Text_IsControlCode(s32 c);
 extern s32 Text_ControlCodeEquals(s32 c, s32 k);
 extern u32 Text_GetControlArgument(u8 *p);
-extern void func_0204b7cc(Pk *p);
+extern void UiInlineGraphic_DrawQuad(Pk *p);
 extern s32 EventMessage_GetTokenAdvance(u8 *p, s32 v);
-extern u32 func_02084590(void);
+extern u32 Text_GetGlyphPaletteAddress(void);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
 #define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16) << 16)
 
-void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
+void Text_DrawEncodedRun(O *o, u32 count, u8 *str, s32 flag)
 {
     u32 k;
     s32 sh;
@@ -53,14 +53,14 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
                 pk.z0 = 0;
                 pk.z1 = 0;
                 pk.h = o->f1e;
-                func_0204b7cc(&pk);
+                UiInlineGraphic_DrawQuad(&pk);
             }
             acc = acc + EventMessage_GetTokenAdvance(str + i, 0);
             i++;
         } else {
             W(0x40004a8, 0x2b900000 | (o->f00 >> 3));
             W(0x40004a4, 0x1f0000c0 | (o->f1c << 16));
-            W(0x40004ac, (func_02084590() + (o->f10 << 3)) >> 3);
+            W(0x40004ac, (Text_GetGlyphPaletteAddress() + (o->f10 << 3)) >> 3);
             W(0x4000480, o->f1e);
             W(0x4000500, 1);
             W(0x4000444, 0);
@@ -109,7 +109,7 @@ void func_0204cdf4(O *o, u32 count, u8 *str, s32 flag)
     } else {
         W(0x40004a8, 0x2b900000 | (o->f00 >> 3));
         W(0x40004a4, 0x1f0000c0 | (o->f1c << 16));
-        W(0x40004ac, (func_02084590() + (o->f10 << 3)) >> 3);
+        W(0x40004ac, (Text_GetGlyphPaletteAddress() + (o->f10 << 3)) >> 3);
         W(0x4000480, o->f1e);
         W(0x4000500, 1);
         j2 = k;

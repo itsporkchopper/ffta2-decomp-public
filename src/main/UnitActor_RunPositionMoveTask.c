@@ -1,129 +1,129 @@
 #include "types.h"
-typedef struct { s32 x, y, z; } V;
-typedef struct { float a, b, c, d; } F4;
+typedef struct { s32 x, y, z; } FxVector3;
+typedef struct { float a, height, c, d; } CurvePointAccess;
 extern void *UnitActor_GetUnit(void *o);
 extern u32 Unit_GetBattleSlotProperty(void *o, s32 n);
 extern void UnitActor_SetAnimationPaused(void *o, s32 v);
 extern void UnitActor_SetAnimationFrame(void *o, u32 v);
-extern s32 VEC_Distance(V *a, V *b);
-extern void VEC_Subtract(V *a, V *b, V *out);
-extern void VEC_Normalize(V *a, V *out);
-extern void VEC_MultAdd(s32 t, V *dir, V *base, V *out);
+extern s32 VEC_Distance(FxVector3 *a, FxVector3 *b);
+extern void VEC_Subtract(FxVector3 *a, FxVector3 *b, FxVector3 *out);
+extern void VEC_Normalize(FxVector3 *a, FxVector3 *out);
+extern void VEC_MultAdd(s32 t, FxVector3 *dir, FxVector3 *base, FxVector3 *out);
 extern s32 func_02042924(s32 x, s32 y, u32 t);
 extern s32 func_020429d8(s32 a, s32 b, s32 c, s32 d, u32 t);
-extern BOOL Vector_TestEndpointDiameterDiskXZ(V *a, V *b, V *c);
-extern s32 Vector_GetRemainingDistancePhaseXZ(s32 ang, V *a, V *b);
+extern BOOL Vector_TestEndpointDiameterDiskXZ(FxVector3 *a, FxVector3 *b, FxVector3 *c);
+extern s32 Vector_GetRemainingDistancePhaseXZ(s32 ang, FxVector3 *a, FxVector3 *b);
 extern s32 FX_Div(s32 a, s32 b);
-extern void Curve_EvaluatePointF32(F4 *out, F4 *p, s32 n, float t);
+extern void Curve_EvaluatePointF32(CurvePointAccess *out, CurvePointAccess *p, s32 n, float t);
 extern void Mem_Free(void *o);
 extern BOOL UnitActor_IsWaitingForTask(void *o);
 extern void *List_Remove(void *a, void *b);
 
 typedef struct {
-    u8 p0[0x30]; s16 x; s16 z; s16 y; u8 p1[0xc4 - 0x36]; struct { u8 p[0x12]; u16 f12; } *fc4;
-} Obj;
-typedef struct { s16 x, y; s32 step; s32 mode; Obj *obj; } St;
-typedef struct { u8 p[0xc]; void (*yield)(s32); } Ctx;
+    u8 p0[0x30]; s16 x; s16 z; s16 y; u8 p1[0xc4 - 0x36]; struct { u8 p[0x12]; u16 flags; } *commandHead;
+} ActorMoveAccess;
+typedef struct { s16 x, y; s32 step; s32 mode; ActorMoveAccess *actor; } PositionMoveContext;
+typedef struct { u8 p[0xc]; void (*yield)(s32); } TaskYieldAccess;
 
 static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); }
 
 typedef struct {
-    F4 out;
-    V v40, v4c, v58, v64, v70, v7c, v88, v94, va0;
+    CurvePointAccess curvePoint;
+    FxVector3 curveEndXZ, curveStartXZ, curveSampleXZ, lookAheadPosition, displacement, unitDirection, destination, startPosition, currentPosition;
     float p[12];
-} W;
+} PositionMoveWork;
 
 #pragma opt_common_subs off
-void UnitActor_RunPositionMoveTask(Ctx *c)
+void UnitActor_RunPositionMoveTask(TaskYieldAccess *task)
 {
-    St *s = *(St **)((u8 *)c + 8);
+    PositionMoveContext *context = *(PositionMoveContext **)((u8 *)task + 8);
     u32 t;
-    W w;
-    s32 dist, mul, ang0, n, flag;
-    s32 x18, y14;
-    s32 q;
-    s32 qprev;
-    s32 idx, tt;
-    Obj *o;
+    PositionMoveWork work;
+    s32 curveSegmentDistance, curveParameterScale, totalDistance, controlPointCount, heightCurveActive;
+    s32 sampleX, sampleZ;
+    s32 distancePhase;
+    s32 previousDistancePhase;
+    s32 idx, progress;
+    ActorMoveAccess *actor;
 
-    t = Unit_GetBattleSlotProperty(UnitActor_GetUnit(s->obj), 0x45);
-    UnitActor_SetAnimationPaused(s->obj, 1);
-    UnitActor_SetAnimationFrame(s->obj, 0);
-    w.v94.x = s->obj->x << 12;
-    w.v94.z = s->obj->y << 12;
-    w.v88.x = s->x << 12;
-    w.v88.z = s->y << 12;
-    w.v88.y = 0;
-    w.v94.y = 0;
-    ang0 = VEC_Distance(&w.v94, &w.v88);
-    VEC_Subtract(&w.v88, &w.v94, &w.v70);
-    VEC_Normalize(&w.v70, &w.v7c);
+    t = Unit_GetBattleSlotProperty(UnitActor_GetUnit(context->actor), 0x45);
+    UnitActor_SetAnimationPaused(context->actor, 1);
+    UnitActor_SetAnimationFrame(context->actor, 0);
+    work.startPosition.x = context->actor->x << 12;
+    work.startPosition.z = context->actor->y << 12;
+    work.destination.x = context->x << 12;
+    work.destination.z = context->y << 12;
+    work.destination.y = 0;
+    work.startPosition.y = 0;
+    totalDistance = VEC_Distance(&work.startPosition, &work.destination);
+    VEC_Subtract(&work.destination, &work.startPosition, &work.displacement);
+    VEC_Normalize(&work.displacement, &work.unitDirection);
     idx = 0;
-    qprev = -1;
-    flag = 0;
-    tt = 0;
+    previousDistancePhase = -1;
+    heightCurveActive = 0;
+    progress = 0;
     for (;;) {
-        if (tt > 0x1000) tt = 0x1000;
-        VEC_MultAdd(tt, &w.v70, &w.v94, &w.va0);
-        s->obj->x = w.va0.x >> 12;
-        s->obj->z = func_02042924(s->obj->x, s->obj->y, t);
-        s->obj->y = w.va0.z >> 12;
-        if (flag == 0) {
-            VEC_MultAdd(0x10000, &w.v7c, &w.va0, &w.v64);
-            if (Vector_TestEndpointDiameterDiskXZ(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
-            q = Vector_GetRemainingDistancePhaseXZ(ang0, &w.v94, &w.va0);
-            if (qprev != q) idx = (idx + 1) & 3;
-            x18 = w.v64.x >> 12;
-            y14 = w.v64.z >> 12;
-            func_02042924((s16)x18, (s16)y14, t);
-            switch (s->mode) {
+        if (progress > 0x1000) progress = 0x1000;
+        VEC_MultAdd(progress, &work.displacement, &work.startPosition, &work.currentPosition);
+        context->actor->x = work.currentPosition.x >> 12;
+        context->actor->z = func_02042924(context->actor->x, context->actor->y, t);
+        context->actor->y = work.currentPosition.z >> 12;
+        if (heightCurveActive == 0) {
+            VEC_MultAdd(0x10000, &work.unitDirection, &work.currentPosition, &work.lookAheadPosition);
+            if (Vector_TestEndpointDiameterDiskXZ(&work.startPosition, &work.destination, &work.lookAheadPosition) == 0) work.lookAheadPosition = work.destination;
+            distancePhase = Vector_GetRemainingDistancePhaseXZ(totalDistance, &work.startPosition, &work.currentPosition);
+            if (previousDistancePhase != distancePhase) idx = (idx + 1) & 3;
+            sampleX = work.lookAheadPosition.x >> 12;
+            sampleZ = work.lookAheadPosition.z >> 12;
+            func_02042924((s16)sampleX, (s16)sampleZ, t);
+            switch (context->mode) {
             case 1:
-                o = s->obj;
-                if (func_020429d8((s16)x18, (s16)y14, o->x, o->y, t) == 0) {
+                actor = context->actor;
+                if (func_020429d8((s16)sampleX, (s16)sampleZ, actor->x, actor->y, t) == 0) {
                     s32 xs;
-                    VEC_MultAdd(0x20000, &w.v7c, &w.va0, &w.v64);
-                    if (Vector_TestEndpointDiameterDiskXZ(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
-                    w.v4c = w.va0; w.v4c.y = 0;
-                    w.v40 = w.v64; w.v40.y = 0;
-                    dist = VEC_Distance(&w.v4c, &w.v40);
-                    flag = 1;
-                    n = 3;
-                    mul = 0x2000;
-                    w.p[0] = (float)s->obj->x / 100.0f;
-                    w.p[1] = (float)s->obj->z / 100.0f;
-                    w.p[2] = (float)s->obj->z / 100.0f;
-                    xs = w.v64.x;
-                    w.p[8] = (float)xs / 4096.0f / 100.0f;
-                    w.p[9] = (float)func_02042924((xs << 4) >> 16, (w.v64.z << 4) >> 16, t) / 100.0f;
-                    w.p[10] = (float)w.v64.z / 4096.0f / 100.0f;
-                    w.p[4] = (w.p[8] - w.p[0]) / 2.0f;
-                    w.p[6] = (w.p[10] - w.p[2]) / 2.0f;
-                    if (w.p[9] > w.p[1]) w.p[5] = 0.16f + w.p[9]; else w.p[5] = 0.16f + w.p[1];
-                    if (qprev == q) idx++;
+                    VEC_MultAdd(0x20000, &work.unitDirection, &work.currentPosition, &work.lookAheadPosition);
+                    if (Vector_TestEndpointDiameterDiskXZ(&work.startPosition, &work.destination, &work.lookAheadPosition) == 0) work.lookAheadPosition = work.destination;
+                    work.curveStartXZ = work.currentPosition; work.curveStartXZ.y = 0;
+                    work.curveEndXZ = work.lookAheadPosition; work.curveEndXZ.y = 0;
+                    curveSegmentDistance = VEC_Distance(&work.curveStartXZ, &work.curveEndXZ);
+                    heightCurveActive = 1;
+                    controlPointCount = 3;
+                    curveParameterScale = 0x2000;
+                    work.p[0] = (float)context->actor->x / 100.0f;
+                    work.p[1] = (float)context->actor->z / 100.0f;
+                    work.p[2] = (float)context->actor->z / 100.0f;
+                    xs = work.lookAheadPosition.x;
+                    work.p[8] = (float)xs / 4096.0f / 100.0f;
+                    work.p[9] = (float)func_02042924((xs << 4) >> 16, (work.lookAheadPosition.z << 4) >> 16, t) / 100.0f;
+                    work.p[10] = (float)work.lookAheadPosition.z / 4096.0f / 100.0f;
+                    work.p[4] = (work.p[8] - work.p[0]) / 2.0f;
+                    work.p[6] = (work.p[10] - work.p[2]) / 2.0f;
+                    if (work.p[9] > work.p[1]) work.p[5] = 0.16f + work.p[9]; else work.p[5] = 0.16f + work.p[1];
+                    if (previousDistancePhase == distancePhase) idx++;
                     if ((idx & 1) == 0) idx++;
                     idx &= 3;
                 }
                 break;
             case 2:
-                o = s->obj;
-                if (func_020429d8((s16)x18, (s16)y14, o->x, o->y, t) == 0) {
+                actor = context->actor;
+                if (func_020429d8((s16)sampleX, (s16)sampleZ, actor->x, actor->y, t) == 0) {
                     s32 xs;
-                    VEC_MultAdd(0x20000, &w.v7c, &w.va0, &w.v64);
-                    if (Vector_TestEndpointDiameterDiskXZ(&w.v94, &w.v88, &w.v64) == 0) w.v64 = w.v88;
-                    w.v4c = w.va0; w.v4c.y = 0;
-                    w.v40 = w.v64; w.v40.y = 0;
-                    dist = VEC_Distance(&w.v4c, &w.v40);
-                    flag = 1;
-                    n = 2;
-                    mul = 0x1000;
-                    w.p[0] = (float)s->obj->x / 100.0f;
-                    w.p[1] = (float)s->obj->z / 100.0f;
-                    w.p[2] = (float)s->obj->z / 100.0f;
-                    xs = w.v64.x;
-                    w.p[4] = (float)xs / 4096.0f / 100.0f;
-                    w.p[5] = (float)func_02042924((xs << 4) >> 16, (w.v64.z << 4) >> 16, t) / 100.0f;
-                    w.p[6] = (float)w.v64.z / 4096.0f / 100.0f;
-                    if (qprev == q) idx++;
+                    VEC_MultAdd(0x20000, &work.unitDirection, &work.currentPosition, &work.lookAheadPosition);
+                    if (Vector_TestEndpointDiameterDiskXZ(&work.startPosition, &work.destination, &work.lookAheadPosition) == 0) work.lookAheadPosition = work.destination;
+                    work.curveStartXZ = work.currentPosition; work.curveStartXZ.y = 0;
+                    work.curveEndXZ = work.lookAheadPosition; work.curveEndXZ.y = 0;
+                    curveSegmentDistance = VEC_Distance(&work.curveStartXZ, &work.curveEndXZ);
+                    heightCurveActive = 1;
+                    controlPointCount = 2;
+                    curveParameterScale = 0x1000;
+                    work.p[0] = (float)context->actor->x / 100.0f;
+                    work.p[1] = (float)context->actor->z / 100.0f;
+                    work.p[2] = (float)context->actor->z / 100.0f;
+                    xs = work.lookAheadPosition.x;
+                    work.p[4] = (float)xs / 4096.0f / 100.0f;
+                    work.p[5] = (float)func_02042924((xs << 4) >> 16, (work.lookAheadPosition.z << 4) >> 16, t) / 100.0f;
+                    work.p[6] = (float)work.lookAheadPosition.z / 4096.0f / 100.0f;
+                    if (previousDistancePhase == distancePhase) idx++;
                     if ((idx & 1) == 0) idx++;
                     idx &= 3;
                 }
@@ -131,33 +131,33 @@ void UnitActor_RunPositionMoveTask(Ctx *c)
             default:
                 break;
             }
-            qprev = q;
+            previousDistancePhase = distancePhase;
         }
-        UnitActor_SetAnimationFrame(s->obj, (u16)(s16)idx);
-        if (flag != 0) {
-            if (Vector_TestEndpointDiameterDiskXZ(&w.v4c, &w.v40, &w.va0) == 0) {
-                flag = 0;
+        UnitActor_SetAnimationFrame(context->actor, (u16)(s16)idx);
+        if (heightCurveActive != 0) {
+            if (Vector_TestEndpointDiameterDiskXZ(&work.curveStartXZ, &work.curveEndXZ, &work.currentPosition) == 0) {
+                heightCurveActive = 0;
                 idx++;
             } else {
-                s32 d;
-                w.v58 = w.va0; w.v58.y = 0;
-                d = VEC_Distance(&w.v58, &w.v4c);
-                d = FX_Div(d, dist);
-                Curve_EvaluatePointF32(&w.out, (F4 *)w.p, n, (float)fxm(d, mul) / 4096.0f);
-                s->obj->z = (s16)(s32)(100.0f * w.out.b);
+                s32 curveProgress;
+                work.curveSampleXZ = work.currentPosition; work.curveSampleXZ.y = 0;
+                curveProgress = VEC_Distance(&work.curveSampleXZ, &work.curveStartXZ);
+                curveProgress = FX_Div(curveProgress, curveSegmentDistance);
+                Curve_EvaluatePointF32(&work.curvePoint, (CurvePointAccess *)work.p, controlPointCount, (float)fxm(curveProgress, curveParameterScale) / 4096.0f);
+                context->actor->z = (s16)(s32)(100.0f * work.curvePoint.height);
             }
         }
-        c->yield(1);
-        if (tt < 0x1000) { tt += s->step; continue; }
+        task->yield(1);
+        if (progress < 0x1000) { progress += context->step; continue; }
         break;
     }
-    UnitActor_SetAnimationFrame(s->obj, 0);
-    o = s->obj;
-    Mem_Free(s);
+    UnitActor_SetAnimationFrame(context->actor, 0);
+    actor = context->actor;
+    Mem_Free(context);
     for (;;) {
-        if (UnitActor_IsWaitingForTask(o) != 0) break;
-        c->yield(1);
+        if (UnitActor_IsWaitingForTask(actor) != 0) break;
+        task->yield(1);
     }
-    o->fc4->f12 = 0;
-    o->fc4 = List_Remove(o->fc4, o->fc4);
+    actor->commandHead->flags = 0;
+    actor->commandHead = List_Remove(actor->commandHead, actor->commandHead);
 }

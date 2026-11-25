@@ -81,7 +81,7 @@ extern Pool *data_027e1070;
 extern Blk data_027e117c;
 extern u32 data_027e1174[];
 extern u32 data_027e1068;
-extern u32 func_ov000_01ffcf68(void);
+extern u32 Graphics_AdvancePolygonId(void);
 extern void G3_MultMtx43(u32);
 extern u32 G3X_GetPositionTestResult(void *, void *);
 extern u32 G3X_GetClipMtx(void *);
@@ -103,7 +103,7 @@ void func_ov000_01ffb8bc(Src *p, u32 a1, u16 *a2, u16 *a3, s32 *a4, u32 a5)
     al = a5;
     fl = 0;
     if (data_027e1068 == 0 && p->f8 == 0) {} else fl = 0x8000;
-    if (al == 0x20) al = func_ov000_01ffcf68();
+    if (al == 0x20) al = Graphics_AdvancePolygonId();
     r4->f4 = (p->f0 << 4) | 0xc0 | fl | (al << 24) | (p->b4 << 16);
     r4->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
            | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);

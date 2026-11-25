@@ -4,7 +4,7 @@
 typedef struct { u8 pad[0x10]; u8 *f10; u8 pad2[0x0c]; } E;
 extern E gMsgGroups[];
 
-extern s32 func_020fa2ac(s32, s32);
+extern s32 Text_ResolveSubstitution(s32, s32);
 extern s32 Text_GetLineLength(void);
 extern s32 MsgGroup_GetNumber(void);
 extern s32 MsgGroup_GetLoadState(void);
@@ -20,11 +20,11 @@ s32 func_02085258(s32 id)
     u32 v;
     s32 n;
     if (id == 1) {
-        func_020fa2ac(0, 0);
+        Text_ResolveSubstitution(0, 0);
         return Text_GetLineLength();
     }
     if (id == 0x32e8) {
-        func_020fa2ac(1, 0);
+        Text_ResolveSubstitution(1, 0);
         return Text_GetLineLength();
     }
     n = MsgGroup_FindIndex(id);

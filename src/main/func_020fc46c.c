@@ -17,7 +17,7 @@ extern u32 Text_GetSizeWithTerminator(void *);
 extern void Text_Concat(void *, void *, void *);
 extern s32 Text_GetLineLength(void *);
 extern u32 Text_MakeControlCode(u32);
-extern u32 func_0204aa58(u32, u32);
+extern u32 Text_MakeControlArgument(u32, u32);
 extern s32 func_0204acf4(void *, void *, void *);
 #define APP(bp, h, idv) \
     { \
@@ -29,7 +29,7 @@ extern s32 func_0204acf4(void *, void *, void *);
         Text_Concat(bp, x, (void *)v); \
         v = Text_GetLineLength(bp); \
         (bp)[v] = Text_MakeControlCode(0); \
-        ((bp) + 1)[v] = func_0204aa58(0, 0); \
+        ((bp) + 1)[v] = Text_MakeControlArgument(0, 0); \
         ((bp) + 2)[v] = 0; \
     }
 #pragma opt_lifetimes off
@@ -112,9 +112,9 @@ s32 func_020fc46c(A *a)
         Text_Concat(w.a, x, (void *)v);
         v = Text_GetLineLength(w.a);
         (w.a)[v] = Text_MakeControlCode(9);
-        ((w.a) + 1)[v] = func_0204aa58(9, 0);
+        ((w.a) + 1)[v] = Text_MakeControlArgument(9, 0);
         ((w.a) + 2)[v] = Text_MakeControlCode(1);
-        ((w.a) + 3)[v] = func_0204aa58(1, 0);
+        ((w.a) + 3)[v] = Text_MakeControlArgument(1, 0);
         ((w.a) + 4)[v] = 0;
     }
     bp = w.a;

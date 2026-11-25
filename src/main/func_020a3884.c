@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { s32 a; s32 b; } E;
 typedef struct { u8 pad[0xc]; u16 fc; u16 fe; u8 pad2[0x2c]; E e[8]; } O;
-extern void func_020a2f04(E *, u32);
+extern void UiTexture_ReleasePaletteAddress(E *, u32);
 extern void func_020a2eb4(E *, u32, s32);
 void func_020a3884(O *o, s32 i, s32 v, s32 n) {
     E *e;
@@ -18,6 +18,6 @@ void func_020a3884(O *o, s32 i, s32 v, s32 n) {
     }
     e = &o->e[i];
     e->b = v;
-    func_020a2f04(e, o->fe);
+    UiTexture_ReleasePaletteAddress(e, o->fe);
     func_020a2eb4(e, o->fe, n);
 }

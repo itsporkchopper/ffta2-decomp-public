@@ -28,7 +28,7 @@ extern void MI_CpuCopy8(u32, u32, s32);
 extern void GX_SetBankForTex(s32);
 extern void func_020a1a1c(void);
 extern void func_020f8ba0(void *);
-extern void func_02083460(s32);
+extern void GraphicsTransfer_SetImmediateMode(s32);
 extern void func_020f8dc8(void);
 extern s32 func_020f8df0(void);
 extern s32 SndPlayer_FinishArchiveLoad(void);
@@ -146,11 +146,11 @@ void func_020f8edc(S *self)
     func_020f8ba0(buf);
     WAIT(1);
     gDualScreen3D.f4 = 1;
-    func_02083460(1);
+    GraphicsTransfer_SetImmediateMode(1);
     func_020f8dc8();
     for (;;) {
         if (func_020f8df0() != 0 && gDualScreen3D.fc != 0 && SndPlayer_FinishArchiveLoad() != 0) {
-            func_02083460(0);
+            GraphicsTransfer_SetImmediateMode(0);
             func_020f8e20();
             break;
         }
@@ -196,7 +196,7 @@ void func_020f8edc(S *self)
     GX_SetBankForTex(0xb);
     GX_SetBankForSubOBJ(0x100);
     func_020a1ac0();
-    func_02083460(1);
+    GraphicsTransfer_SetImmediateMode(1);
     func_02089308(2);
     func_0206f724();
     func_02089308(3);
@@ -216,7 +216,7 @@ lb2:
 lc2:
     if (p != 0) goto lb2;
     func_0208ffa4(1, 0x1f);
-    func_02083460(0);
+    GraphicsTransfer_SetImmediateMode(0);
     func_020880f0(3, 0x3c);
     UNTIL(func_02086dfc(3));
     WHILE(func_020f8d00());

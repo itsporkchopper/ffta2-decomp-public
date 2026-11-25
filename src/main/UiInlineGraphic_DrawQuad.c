@@ -57,7 +57,7 @@ static inline void G3_End(void) { REG(0x4000504) = 0; }
 #define G3_Vtx(x, y, z) (REG(0x400048c) = (u32)(u16)(s16)(x) | ((u32)(u16)(s16)(y) << 16), REG(0x400048c) = (u32)(u16)(s16)(z))
 
 #pragma opt_propagation off
-void func_0204b7cc(S *s0)
+void UiInlineGraphic_DrawQuad(S *s0)
 {
     u32 fmt;
     S *s = s0;

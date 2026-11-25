@@ -6,7 +6,7 @@ extern G data_0212e4b0;
 extern s32 Text_IsControlCode(s32);
 extern s32 Text_GetControlArgument(u8 *);
 extern s32 Text_GetControlCode(s32);
-extern s32 func_020fa2ac(s32, s32);
+extern s32 Text_ResolveSubstitution(s32, s32);
 extern s32 Text_GetLineWidth(s32, s32);
 extern s32 func_0204ba74(s32);
 extern void MI_CpuCopy8(u8 *, void *, u32);
@@ -23,7 +23,7 @@ s32 EventMessage_GetTokenAdvance(u8 *p)
         r4 = Text_GetControlArgument(p);
         switch (Text_GetControlCode(*p) - 10) {
         case 0:
-            return Text_GetLineWidth(func_020fa2ac(r4, 0), 0);
+            return Text_GetLineWidth(Text_ResolveSubstitution(r4, 0), 0);
         case 2:
             return -r4;
         case 3:

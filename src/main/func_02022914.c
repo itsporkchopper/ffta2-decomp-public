@@ -45,7 +45,7 @@ typedef struct {
 
 extern u8 data_0211be7c[];
 extern u8 *func_0203407c(u32, u32);
-extern u32 func_ov000_01ffcf68(void);
+extern u32 Graphics_AdvancePolygonId(void);
 extern void func_ov000_01ffeb28(void *, void *, void *);
 extern void func_0203412c(u32, void *, void *);
 extern void func_ov000_01ffcab4(void *, u32, void *, u16, void *, u32, u32, u32, u32, u32, u32, u32);
@@ -64,7 +64,7 @@ void func_02022914(u32 a, S *s, u32 unused, u32 flag)
 
     p = func_0203407c(a, s->f40);
     if (p == 0) return;
-    r5 = func_ov000_01ffcf68();
+    r5 = Graphics_AdvancePolygonId();
     func_ov000_01ffeb28(&col, p + 0x60, (u8 *)s + 0x3c);
     if (col.a <= 1) return;
     func_0203412c(a, p, &info);

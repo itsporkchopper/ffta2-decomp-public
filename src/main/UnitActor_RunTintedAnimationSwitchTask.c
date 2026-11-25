@@ -1,118 +1,118 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct ActorAnimationSwitchAccess {
     u8 pad[0xda];
-    u16 fda;
+    u16 actorFlags;
     u8 pad3[0xf4 - 0xdc];
     u8 ff4;
-} O;
+} ActorAnimationSwitchAccess;
 
-typedef struct X {
-    void *f0;
-    O *f4;
+typedef struct AnimationSwitchContext {
+    void *manager;
+    ActorAnimationSwitchAccess *actor;
     u8 pad[4];
-    s32 fc;
-    s32 f10;
+    s32 scaleRestoreReady;
+    s32 switchTaskComplete;
     s32 f14;
-    s32 f18;
-    s32 f1c;
-} X;
+    s32 fadeOutReady;
+    s32 fadeInComplete;
+} AnimationSwitchContext;
 
-typedef struct S {
+typedef struct TaskYieldAccess {
     u8 pad[8];
-    X *f8;
-    void (*fc)(s32);
-} S;
+    AnimationSwitchContext *context;
+    void (*yield)(s32);
+} TaskYieldAccess;
 
-typedef struct Tk {
+typedef struct TaskDataAccess {
     u8 pad[8];
-    X *f8;
-} Tk;
+    AnimationSwitchContext *context;
+} TaskDataAccess;
 
-extern void UnitActor_SetPivot(O *, s32, s32);
-extern Tk *Task_Create(s32, void *, s32, s32);
+extern void UnitActor_SetPivot(ActorAnimationSwitchAccess *, s32, s32);
+extern TaskDataAccess *Task_Create(s32, void *, s32, s32);
 extern void UnitActor_RunAnimationSwitchFadeTask(void);
-extern void UnitActor_ApplyPaletteWhiteTint(O *, s32);
-extern u8 UnitActor_GetDirection(O *);
-extern void func_02063fd0(O *, s32);
-extern s32 UnitActor_SwitchAnimation(void *, O *, s32, u8, s32, s32, s32);
-extern void UnitActor_ApplyAnimationControlFlags(void *, O *, s32);
-extern void UnitActor_PreparePaletteBuffer(void *, O *);
-extern s32 UnitActor_PreparePaletteSource(void *, O *, s32);
+extern void UnitActor_ApplyPaletteWhiteTint(ActorAnimationSwitchAccess *, s32);
+extern u8 UnitActor_GetDirection(ActorAnimationSwitchAccess *);
+extern void func_02063fd0(ActorAnimationSwitchAccess *, s32);
+extern s32 UnitActor_SwitchAnimation(void *, ActorAnimationSwitchAccess *, s32, u8, s32, s32, s32);
+extern void UnitActor_ApplyAnimationControlFlags(void *, ActorAnimationSwitchAccess *, s32);
+extern void UnitActor_PreparePaletteBuffer(void *, ActorAnimationSwitchAccess *);
+extern s32 UnitActor_PreparePaletteSource(void *, ActorAnimationSwitchAccess *, s32);
 
 #pragma opt_lifetimes off
-void UnitActor_RunTintedAnimationSwitchTask(S *self)
+void UnitActor_RunTintedAnimationSwitchTask(TaskYieldAccess *self)
 {
-    X *x;
-    s32 flag;
+    AnimationSwitchContext *context;
+    s32 hasFadeCompanion;
     s32 i;
-    u8 id;
-    x = self->f8;
-    flag = 0;
-    if (x->f4->fda & 4) {
-        UnitActor_SetPivot(x->f4, 0, -16);
-        flag = 1;
-        x->f4->ff4 |= 0x20;
+    u8 facing;
+    context = self->context;
+    hasFadeCompanion = 0;
+    if (context->actor->actorFlags & 4) {
+        UnitActor_SetPivot(context->actor, 0, -16);
+        hasFadeCompanion = 1;
+        context->actor->ff4 |= 0x20;
     }
-    if (flag != 0) {
-        Tk *t = Task_Create(5, UnitActor_RunAnimationSwitchFadeTask, 0x1000, 0xa9);
-        t->f8 = self->f8;
+    if (hasFadeCompanion != 0) {
+        TaskDataAccess *fadeTask = Task_Create(5, UnitActor_RunAnimationSwitchFadeTask, 0x1000, 0xa9);
+        fadeTask->context = self->context;
     }
     i = 0;
     do {
-        UnitActor_ApplyPaletteWhiteTint(x->f4, i);
-        self->fc(1);
+        UnitActor_ApplyPaletteWhiteTint(context->actor, i);
+        self->yield(1);
         i++;
     } while (i <= 0x1f);
-    if (flag != 0) {
+    if (hasFadeCompanion != 0) {
         goto c1;
     b1:
-        self->fc(1);
+        self->yield(1);
     c1:
-        if (x->f18 == 0) goto b1;
+        if (context->fadeOutReady == 0) goto b1;
     }
-    x->f4->ff4 &= ~0x40;
-    x->f4->fda &= ~0x100;
-    if (x->f14 != 0) {
-        x->f4->fda |= 0x100;
+    context->actor->ff4 &= ~0x40;
+    context->actor->actorFlags &= ~0x100;
+    if (context->f14 != 0) {
+        context->actor->actorFlags |= 0x100;
     }
-    id = UnitActor_GetDirection(x->f4);
-    func_02063fd0(x->f4, 0);
-    x->f4->fda &= ~0x400;
+    facing = UnitActor_GetDirection(context->actor);
+    func_02063fd0(context->actor, 0);
+    context->actor->actorFlags &= ~0x400;
 w1:
-    if (UnitActor_SwitchAnimation(x->f0, x->f4, 1, id, 0, 1, 0) == 0) {
-        self->fc(1);
+    if (UnitActor_SwitchAnimation(context->manager, context->actor, 1, facing, 0, 1, 0) == 0) {
+        self->yield(1);
         goto w1;
     }
-    UnitActor_ApplyAnimationControlFlags(x->f0, x->f4, 2);
+    UnitActor_ApplyAnimationControlFlags(context->manager, context->actor, 2);
 w2:
-    UnitActor_PreparePaletteBuffer(x->f0, x->f4);
-    if ((x->f4->ff4 & 0x40) == 0) {
-        self->fc(1);
+    UnitActor_PreparePaletteBuffer(context->manager, context->actor);
+    if ((context->actor->ff4 & 0x40) == 0) {
+        self->yield(1);
         goto w2;
     }
     goto c3;
 b3:
-    self->fc(1);
+    self->yield(1);
 c3:
-    if (UnitActor_PreparePaletteSource(x->f0, x->f4, 1) == 0) goto b3;
-    x->f18 = 0;
-    x->fc = 1;
+    if (UnitActor_PreparePaletteSource(context->manager, context->actor, 1) == 0) goto b3;
+    context->fadeOutReady = 0;
+    context->scaleRestoreReady = 1;
     i = 0x1f;
     do {
-        UnitActor_ApplyPaletteWhiteTint(x->f4, i);
-        self->fc(1);
+        UnitActor_ApplyPaletteWhiteTint(context->actor, i);
+        self->yield(1);
     } while (--i >= 0);
-    if (flag != 0) {
+    if (hasFadeCompanion != 0) {
         goto c4;
     b4:
-        self->fc(1);
+        self->yield(1);
     c4:
-        if (x->f1c == 0) goto b4;
+        if (context->fadeInComplete == 0) goto b4;
     }
-    x->f4->ff4 &= ~0x40;
-    x->f4->ff4 &= ~0x20;
-    x->f4->ff4 &= ~8;
-    UnitActor_SetPivot(x->f4, 0, 0);
-    x->f10 = 1;
+    context->actor->ff4 &= ~0x40;
+    context->actor->ff4 &= ~0x20;
+    context->actor->ff4 &= ~8;
+    UnitActor_SetPivot(context->actor, 0, 0);
+    context->switchTaskComplete = 1;
 }
