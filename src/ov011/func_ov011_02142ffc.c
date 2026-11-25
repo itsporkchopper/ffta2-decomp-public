@@ -37,7 +37,7 @@ extern G data_ov011_02143ca8;
 extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_ov011_02140778(s32);
-extern void func_0208a780(void *, void *, s32, s32, s32);
+extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void *func_ov011_02143b98(void);
 extern s32 func_0208ac10(void);
@@ -66,7 +66,7 @@ b1:
     i++;
 c1:
     if (i < g->b145) goto b1;
-    func_0208a780(buf, dst, 4, g->b145, func_ov011_02140778(1));
+    Array_SortRecordsWithWorkspace(buf, dst, 4, g->b145, func_ov011_02140778(1));
     m = (g->b145 + 2) * 0x70;
     size = m; sg = m < 0 ? 0 : (size = m, 1);
     g->e8 = Mem_AllocFromHeap(7, size >= 0 ? size : -size, 2, sg);

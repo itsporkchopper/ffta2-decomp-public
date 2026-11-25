@@ -23,7 +23,7 @@ typedef struct {
 extern Ent *ItemData_GetRecord(u32 a);
 extern u32 Msg_GetString(u32 a, u32 b, u32 *c);
 extern void UiText_SetString(Obj *o, u32 h, u32 sz);
-extern s32 func_0204aa60(u32 h);
+extern s32 Text_CountExpandedUnits(u32 h);
 extern u32 Text_GetNextSegment(u32 h);
 extern void Text_Copy(u8 *d, u32 s);
 extern void Text_Concat(u8 *d, u8 *s, u32 t);
@@ -65,12 +65,12 @@ initial_loop_test:
     p->textStorage = textStorage;
     UiText_SetString(p, h, sz);
     p->f8 |= 0x400000;
-    if (h != 0) textStorage += (u32)func_0204aa60(h) << 6;
+    if (h != 0) textStorage += (u32)Text_CountExpandedUnits(h) << 6;
     if (h != 0) h = Text_GetNextSegment(h);
     b->textStorage = textStorage;
     UiText_SetString(b, h, 0);
     b->f8 |= 0x400000;
-    if (h != 0) textStorage += (u32)func_0204aa60(h) << 6;
+    if (h != 0) textStorage += (u32)Text_CountExpandedUnits(h) << 6;
     if (h != 0) h = Text_GetNextSegment(h);
     d->textStorage = textStorage;
     UiText_SetString(d, h, 0);
@@ -97,13 +97,13 @@ initial_loop_test:
             h = Msg_GetString((u16)(itemRecord->b12 + 0x46c4), 0, &sz);
             UiText_SetString(d, h, sz);
         }
-        if (h != 0) textStorage += (u32)func_0204aa60(h) << 6;
+        if (h != 0) textStorage += (u32)Text_CountExpandedUnits(h) << 6;
         c->textStorage = textStorage;
         UiText_SetString(c, annotationBuffer, sz);
     } else {
         if (itemId >= 0x19c && itemId < 0x1af) ok = 1; else ok = 0;
         if (ok != 0) {
-            if (h != 0) textStorage += (u32)func_0204aa60(h) << 6;
+            if (h != 0) textStorage += (u32)Text_CountExpandedUnits(h) << 6;
             c->textStorage = textStorage;
             UiText_SetString(c, Msg_GetString(0x4686, 0, &sz), sz);
         } else {

@@ -34,7 +34,7 @@ typedef struct { s8 limits[3]; } UiImagePhaseLimits;
 
 extern const u8 data_0211a98c[];
 extern const s16 data_02114774[];
-extern s32 func_020afaa0(UiImageOffsetAccess *e);
+extern s32 UiElement_GetLayoutRelativeX(UiImageOffsetAccess *e);
 
 #pragma opt_strength_reduction off
 
@@ -74,7 +74,7 @@ body:
     if (v == 1) {
         xOffset = -xOffset;
     }
-    image->x = xOffset + func_020afaa0(image);
+    image->x = xOffset + UiElement_GetLayoutRelativeX(image);
     image->phaseStep = image->phaseStep + 1;
     if (image->phaseStep >= phaseLimit) {
         image->phaseStep = 0;

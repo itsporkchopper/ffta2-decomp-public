@@ -26,7 +26,7 @@ extern u32 Pad_GetPressed(void);
 extern void Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *x, u8 *y);
-extern s32 func_020ca90c(s32 a, u32 x, u32 y);
+extern s32 HitRects_HasOtherHitAt(s32 a, u32 x, u32 y);
 extern s32 HitRects_FindAt(s32 h, u32 x, u32 y, s32 z);
 extern void Sound_PlayMenuEffect(s32 n);
 extern void Obj_SetCurrentById(s32 n);
@@ -61,7 +61,7 @@ s32 func_0204efb4(M *pp)
     t = Touch_GetFlags();
     if (p->state != 7 && p->b4 == 0 && (t & 4)) {
         if (Touch_GetPos(&xy[1], &xy[0]) != 0) {
-            if (func_020ca90c(a, xy[1], xy[0]) == 0) k = 1;
+            if (HitRects_HasOtherHitAt(a, xy[1], xy[0]) == 0) k = 1;
         }
     }
     if ((k & 1) || (p->b3 == 1 && (k & 2))) a = 1;

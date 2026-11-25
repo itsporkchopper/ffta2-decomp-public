@@ -43,7 +43,7 @@ extern void UiObj_ConfigureTransitions(A *a, B *b);
 extern void UiObj_SetDrawPriority(A *a, u32 b);
 extern void UiObj_ShowTree(A *a);
 extern void UiObj_HideTree(A *a);
-extern void func_020afd68(O *o);
+extern void UiElement_UpdateImagePolygonIds(O *o);
 extern void UiObj_SaveRenderCounters(A *a);
 extern void UiObj_RestoreRenderCounters(A *a);
 extern void UiObj_Destroy(A *a);
@@ -129,7 +129,7 @@ cnd:
         break;
     case 10:
         if (data_ov007_02142970[0] == 2) {
-            func_020afd68(G(0x40));
+            UiElement_UpdateImagePolygonIds(G(0x40));
         } else {
             UiObj_SaveRenderCounters(a);
         }

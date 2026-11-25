@@ -4,8 +4,8 @@ extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
 extern u8 *UiElement_FindById(u8 *, u32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u8);
 extern void func_020afbc0(u8 *, u8);
-extern void func_020afd68(u8 *);
-extern void func_020afdbc(u8 *);
+extern void UiElement_UpdateImagePolygonIds(u8 *);
+extern void UiElement_ClearImagePolygonIds(u8 *);
 extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(u8 *, s32);
 
@@ -32,9 +32,9 @@ s32 func_ov012_02133b28(u8 *self, u32 *msg) {
         UiElement_SetVisibleWithChildren(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0);
         if (*(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0) {
             func_020afbc0(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c));
-            func_020afd68(o);
+            UiElement_UpdateImagePolygonIds(o);
         } else {
-            func_020afdbc(o);
+            UiElement_ClearImagePolygonIds(o);
         }
         break;
     default:

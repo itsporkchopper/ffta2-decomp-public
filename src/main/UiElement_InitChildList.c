@@ -77,7 +77,7 @@ typedef struct {
     u32 drawCallback;
 } UiChildListCreateInfo;
 
-extern UiListLayoutAccess *func_020a3ad8(u32 a, u32 b);
+extern UiListLayoutAccess *UiResource_FindLayoutById(u32 a, u32 b);
 extern UiChildListAccess *UiList_Create(UiChildListCreateInfo *s);
 extern void UiObj_SetRect(UiChildListAccess *x, s32 a, s32 b, u32 c, u32 d);
 extern void func_020b18dc(void *q, s32 a);
@@ -87,7 +87,7 @@ extern void UiObj_AttachChild(void *a, UiChildListAccess *x);
 s32 UiElement_InitChildList(UiChildListElementAccess *element, u32 resource, u8 *parentObject)
 {
     UiChildListDescriptorAccess *descriptor = element->descriptor;
-    UiListLayoutAccess *layout = func_020a3ad8(resource, descriptor->layoutId);
+    UiListLayoutAccess *layout = UiResource_FindLayoutById(resource, descriptor->layoutId);
     UiElementOwnerAccess *owner = element->owner;
     UiChildListAccess *childList;
     UiListRenderObjectAccess *renderObject;

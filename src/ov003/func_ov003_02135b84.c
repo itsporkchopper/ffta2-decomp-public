@@ -7,7 +7,7 @@ extern G *gWorldMap;
 extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern u32 UiElement_FindById(void *a, u32 b);
-extern void func_020afd68(u32 a);
+extern void UiElement_UpdateImagePolygonIds(u32 a);
 extern void UiObj_SetDrawPriority(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
@@ -28,7 +28,7 @@ u32 func_ov003_02135b84(O *a, u32 *b)
         UiObj_SetDrawPriority(a, 0x63);
         if (a != 0) a->f6b = 1;
     case 8:
-        func_020afd68(UiElement_FindById((u8 *)a + 0x24, 0));
+        UiElement_UpdateImagePolygonIds(UiElement_FindById((u8 *)a + 0x24, 0));
         break;
     default:
         return Stub_ReturnZero(a, 0);

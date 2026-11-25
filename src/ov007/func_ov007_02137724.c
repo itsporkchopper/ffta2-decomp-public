@@ -9,7 +9,7 @@ extern void *UiElement_FindById(void *p, u32 i);
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *ClanPub_GetResource(void);
-extern u8 *func_020a3ad8(void *p, u32 v);
+extern u8 *UiResource_FindLayoutById(void *p, u32 v);
 extern u8 data_ov007_0214230c[];
 extern u8 data_ov007_02142970[];
 
@@ -44,7 +44,7 @@ void func_ov007_02137724(u8 *p)
             r = ClanPub_GetResource();
             break;
         }
-        r = func_020a3ad8(r, 9);
+        r = UiResource_FindLayoutById(r, 9);
         break;
     case 1:
     case 2:

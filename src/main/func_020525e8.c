@@ -7,8 +7,8 @@ extern u32 *func_02053b38(void);
 extern u8 *UiTexture_FindByName(const void *p);
 extern u32 UiTexture_GetPaletteAddress(u8 *t, s32 z);
 extern void func_0204e4ac(void *o, s32 a);
-extern void func_02050890(void *a, void *o);
-extern void func_020508f0(void *a);
+extern void UiScrollbar_InitDrawInfo(void *a, void *o);
+extern void UiScrollbar_Draw(void *a);
 extern s32 func_02053f8c();
 extern const u8 data_0211c3a8[];
 extern const u8 data_0211c3b4[];
@@ -221,7 +221,7 @@ cj:
 out:
     R(0x4000504) = 0;
     if (o[0x698] != 0) {
-        func_02050890(&a, o);
+        UiScrollbar_InitDrawInfo(&a, o);
         a.h4 = ((O *)o)->f14 - 0xb;
         a.h6 = *(s16 *)(o + 0x904);
         a.w0 = 0;
@@ -232,7 +232,7 @@ out:
             a.be = 0x2e;
             a.bf = 0x2f;
         }
-        func_020508f0(&a);
+        UiScrollbar_Draw(&a);
     }
     R(0x4000448) = 1;
 }

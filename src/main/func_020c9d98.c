@@ -3,7 +3,7 @@
 typedef struct { u8 pad[8]; s32 f8; u8 pad2[0x10]; } E;
 
 extern s32 Rand_NextU16(void);
-extern void func_0208a780(void *, void *, s32, s32, void *);
+extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, void *);
 extern s32 func_020c9d50();
 
 #pragma opt_strength_reduction off
@@ -19,6 +19,6 @@ body:
     i++;
 cond:
     if (i < n) goto body;
-    func_0208a780(buf, base, 0x1c, n, func_020c9d50);
+    Array_SortRecordsWithWorkspace(buf, base, 0x1c, n, func_020c9d50);
     return m;
 }

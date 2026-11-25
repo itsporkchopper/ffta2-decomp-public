@@ -29,7 +29,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
-extern s32 func_020ca90c(void *a, u32 b, u32 c);
+extern s32 HitRects_HasOtherHitAt(void *a, u32 b, u32 c);
 extern void Sound_PlayMenuEffect(s32 a);
 extern s32 UiTextPanel_GetTouchStateById(s32 a);
 extern void func_0210ceb4(s32 a);
@@ -55,7 +55,7 @@ s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
         if (t != 0 && Touch_GetPos(&bx[1], &bx[0])) {
             if (t & 1) {
                 r = HitRects_FindAt(o->o80, bx[1], bx[0], 1);
-                q = func_020ca90c(o->o80, bx[1], bx[0]);
+                q = HitRects_HasOtherHitAt(o->o80, bx[1], bx[0]);
                 if (r != -1 && q == 0) {
                     sel = r;
                 }

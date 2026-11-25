@@ -2,10 +2,10 @@
 
 typedef struct {
     u8 pad[0xda];
-    u16 da;
-} O;
+    u16 actorFlags;
+} ActorFlagsAccess;
 
-BOOL UnitActor_IsFogEnabled(O *o)
+BOOL UnitActor_IsFogEnabled(ActorFlagsAccess *actor)
 {
-    return (o->da & 0x10) != 0;
+    return (actor->actorFlags & 0x10) != 0;
 }

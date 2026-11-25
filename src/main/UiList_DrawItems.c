@@ -55,7 +55,7 @@ typedef struct UiListDrawView {
     UiListDrawCallback drawCallback;
 } UiListDrawView;
 
-extern s32 func_020a4d00(R *a, R *b);
+extern s32 UiRect_TestOverlap(R *a, R *b);
 extern void UiElements_RestoreEnabledFlags(void *p);
 extern void UiElements_Draw(void *a, void *b, s32 x, s32 y, s32 z);
 
@@ -106,7 +106,7 @@ colbody:
     if (idx >= list->itemCount) goto next;
     t14 = list->cellHeight * row;
     px = list->cellWidth * col;
-    if (func_020a4d00(&viewportRect, &cellRect) == 0) goto step;
+    if (UiRect_TestOverlap(&viewportRect, &cellRect) == 0) goto step;
     UiElements_RestoreEnabledFlags(elements);
     if (cb(list->drawContext, elements, &cellContext, idx) == 0) {
         (*processedCellCount)++;

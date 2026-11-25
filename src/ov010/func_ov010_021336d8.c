@@ -42,7 +42,7 @@ extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
 extern W *UiElement_FindById(void *a, u32 b);
 extern void func_020afbc0(void *a, u32 b);
-extern void func_020afd68(void *a);
+extern void UiElement_UpdateImagePolygonIds(void *a);
 extern void func_020afd00(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u32 b);
 extern void HitRects_Init(void *a);
@@ -112,10 +112,10 @@ u32 func_ov010_021336d8(O *o, u32 *b)
         }
         w = UiElement_FindById(o->sub, 0);
         func_020afbc0(w, gTitle->w108 & 0xff);
-        func_020afd68(w);
+        UiElement_UpdateImagePolygonIds(w);
         w = UiElement_FindById(o->sub, 7);
         func_020afbc0(w, gTitle->w108 & 0xff);
-        func_020afd68(w);
+        UiElement_UpdateImagePolygonIds(w);
         break;
     }
     default:

@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char data_0211c5fc[];
 extern s32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca90c(s32, s32, s32);
+extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern s32 UiTextPanel_GetTouchStateById(void);
 s32 func_0206a74c(S *s)
@@ -19,7 +19,7 @@ s32 func_0206a74c(S *s)
         {
             u8 x, y;
             if (Touch_GetPos(&x, &y) != 0) {
-                if (func_020ca90c(0, x, y) == 0) {
+                if (HitRects_HasOtherHitAt(0, x, y) == 0) {
                     s16 px, py;
                     s32 lx, ly, hx, hy;
                     s32 in;

@@ -6,14 +6,14 @@ typedef struct {
 } S;
 extern S *gWorldMap;
 extern s32 Touch_GetPos(u8 *x, u8 *y);
-extern s32 func_020ca90c(u32 a, u32 x, u32 y);
+extern s32 HitRects_HasOtherHitAt(u32 a, u32 x, u32 y);
 u16 func_ov003_0213d408(u16 flags)
 {
     u8 x;
     u8 y;
     P *p = gWorldMap->p;
     if (Touch_GetPos(&x, &y) != 0) {
-        if (func_020ca90c(0, x, y) == 0) {
+        if (HitRects_HasOtherHitAt(0, x, y) == 0) {
             s32 ax = p->x + gWorldMap->px;
             s32 ay = p->y + gWorldMap->py;
             s32 cx = ax / 4096;

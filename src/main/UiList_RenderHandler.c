@@ -49,8 +49,8 @@ typedef struct UiListRenderObjectView {
 } UiListRenderObjectView;
 
 extern void UiList_DrawItems(UiListRenderObjectView *s, UiListScrollbarView *t, void *p);
-extern void func_02050890(UiScrollbarDrawInfo *w, s32 x);
-extern void func_020508f0(UiScrollbarDrawInfo *w);
+extern void UiScrollbar_InitDrawInfo(UiScrollbarDrawInfo *w, s32 x);
+extern void UiScrollbar_Draw(UiScrollbarDrawInfo *w);
 extern u32 UiList_GetVisibleRowCount(UiListScrollbarView *t);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern s32 Stub_ReturnZero(UiListRenderObjectView *s, s32 x);
@@ -70,7 +70,7 @@ s32 UiList_RenderHandler(UiListRenderObjectView *renderObject, s32 *msg)
         u32 v;
         s32 n;
         s32 nx;
-        func_02050890(&scrollbar, x);
+        UiScrollbar_InitDrawInfo(&scrollbar, x);
         scrollbar.fe = list->fac;
         scrollbar.ff = list->fad;
         scrollbar.f0 = -list->fb0;
@@ -92,7 +92,7 @@ s32 UiList_RenderHandler(UiListRenderObjectView *renderObject, s32 *msg)
             n = list->columnCount * list->fa6 + (list->fa8 + list->fa2);
         }
         scrollbar.fc = _s32_div_f(n, list->columnCount);
-        func_020508f0(&scrollbar);
+        UiScrollbar_Draw(&scrollbar);
     }
         } else {
             return Stub_ReturnZero(renderObject, 0);

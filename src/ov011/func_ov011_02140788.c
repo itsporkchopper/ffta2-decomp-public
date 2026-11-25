@@ -29,7 +29,7 @@ typedef struct {
 
 extern s32 func_ov011_02140778(s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern void func_0208a780(void *, void *, s32, s32, s32);
+extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, s32);
 extern void func_ov011_02142af8(P *);
 extern void MapCursor_SetTilePosition(s32, s32);
 extern void func_ov011_0213fd48(Self *, s32);
@@ -56,7 +56,7 @@ b1:
     r7++;
 c1:
     if (r8 < self->cnt) goto b1;
-    func_0208a780(s1, buf, 4, r5, func_ov011_02140778(idx));
+    Array_SortRecordsWithWorkspace(s1, buf, 4, r5, func_ov011_02140778(idx));
     MI_CpuFill8(&self->arr[0], 0, 0x64);
     r9 = 0;
     r8 = r9;

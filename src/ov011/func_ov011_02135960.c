@@ -49,7 +49,7 @@ typedef struct {
 
 extern P *UiElement_FindById(void *, s32);
 extern void func_020b491c(void *, s32, s32);
-extern s32 func_020afaa0(P *);
+extern s32 UiElement_GetLayoutRelativeX(P *);
 extern void func_020b18c4(void *, s8);
 extern void UiText_SetString(P *, void *, s32);
 extern s32 UiColor_Get(s32);
@@ -69,28 +69,28 @@ s32 func_ov011_02135960(Self *self, void *x, s32 a, s32 idx) {
     func_020b491c(self->o, a, idx);
     p = UiElement_FindById(x, 2);
     if (idx != 5) {
-        p->hc = func_020afaa0(p);
+        p->hc = UiElement_GetLayoutRelativeX(p);
     } else {
-        p->hc = func_020afaa0(p) - h8;
+        p->hc = UiElement_GetLayoutRelativeX(p) - h8;
     }
     p = UiElement_FindById(x, 3);
     if (idx != 5) {
-        p->hc = func_020afaa0(p);
+        p->hc = UiElement_GetLayoutRelativeX(p);
     } else {
-        p->hc = func_020afaa0(p) - h8;
+        p->hc = UiElement_GetLayoutRelativeX(p) - h8;
     }
     p = UiElement_FindById(x, 4);
     if (idx != 5) {
-        p->hc = func_020afaa0(p);
+        p->hc = UiElement_GetLayoutRelativeX(p);
     } else {
-        p->hc = func_020afaa0(p) - h8;
+        p->hc = UiElement_GetLayoutRelativeX(p) - h8;
     }
     func_020b18c4(x, idx != 5 ? 0 : 3);
     p = UiElement_FindById(x, 5);
     UiText_SetString(p, e->p88, 0);
     p->f27 = e->f90;
     if (idx != 5) {
-        p->hc = func_020afaa0(p);
+        p->hc = UiElement_GetLayoutRelativeX(p);
         if (self->q->p6c->h66 & (1 << idx)) {
             func_020b0460(p, UiColor_Get(0x2a));
         } else {
@@ -98,7 +98,7 @@ s32 func_ov011_02135960(Self *self, void *x, s32 a, s32 idx) {
         }
     } else {
         func_020b0460(p, UiColor_Get(0));
-        p->hc = func_020afaa0(p) - h8;
+        p->hc = UiElement_GetLayoutRelativeX(p) - h8;
     }
     p = UiElement_FindById(x, 7);
     p->f22 = e->h8c != 0;

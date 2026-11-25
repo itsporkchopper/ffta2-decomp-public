@@ -118,7 +118,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(u32);
 extern s32 func_ov011_0213ac3c(void *, u32);
 extern s32 UiList_HandleInput(void *, s32, s32, s32, u32);
-extern void func_020b3630(void *, u32);
+extern void UiList_SendIndexedControlEvent(void *, u32);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, u32, void *);
@@ -244,14 +244,14 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
             if (!st->fl.f16) {
                 st->h6 = e;
             }
-            func_020b3630(o->sub, 0x8004);
+            UiList_SendIndexedControlEvent(o->sub, 0x8004);
         } else if (a & 0x100) {
-            func_020b3630(o->sub, 0x8007);
+            UiList_SendIndexedControlEvent(o->sub, 0x8007);
         } else if (a & 0x200) {
-            func_020b3630(o->sub, 0x8006);
+            UiList_SendIndexedControlEvent(o->sub, 0x8006);
         } else if (a & 0x800) {
             if (st->b3 == 1 && !st->fl.f16) {
-                func_020b3630(o->sub, 0x8003);
+                UiList_SendIndexedControlEvent(o->sub, 0x8003);
             }
         }
         break;

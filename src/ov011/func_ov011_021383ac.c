@@ -25,7 +25,7 @@ extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 UiList_HandleInput(void *, u32, u32, u32, u32);
 extern void func_020e0c78(s32, s32);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_020b3630(void *, u32);
+extern void UiList_SendIndexedControlEvent(void *, u32);
 
 void func_ov011_021383ac(Self *self) {
     u32 b;
@@ -54,7 +54,7 @@ void func_ov011_021383ac(Self *self) {
     if (a & 0x800) {
         func_020e0c78(0x20, 1);
         Sound_PlayMenuEffect(8);
-        func_020b3630(self->map, 0x8003);
+        UiList_SendIndexedControlEvent(self->map, 0x8003);
         return;
     }
     h = self->rec->h5ec;
@@ -67,7 +67,7 @@ void func_ov011_021383ac(Self *self) {
                 return;
             }
             self->h200 = b;
-            func_020b3630(self->map, 0x8004);
+            UiList_SendIndexedControlEvent(self->map, 0x8004);
             return;
         }
     } else {
@@ -80,7 +80,7 @@ void func_ov011_021383ac(Self *self) {
     }
     if (a & 0x100) {
         Sound_PlayMenuEffect(8);
-        func_020b3630(self->map, 0x8002);
+        UiList_SendIndexedControlEvent(self->map, 0x8002);
         return;
     }
     if (h != 0xd) {
@@ -89,5 +89,5 @@ void func_ov011_021383ac(Self *self) {
     if (!(a & 0x200)) {
         return;
     }
-    func_020b3630(self->map, 0x8005);
+    UiList_SendIndexedControlEvent(self->map, 0x8005);
 }

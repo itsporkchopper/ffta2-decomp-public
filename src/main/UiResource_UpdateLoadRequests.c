@@ -8,7 +8,7 @@ extern void UiResource_ReleaseLoadRequest(E *);
 extern void UiResource_FreeRequestBuffer(E *);
 extern void func_020a3250(s32, s32, u32);
 extern void func_020a391c(s32, S *);
-extern void func_020a39c0(s32, u8 *, E *);
+extern void UiResource_QueueTexturePreloads(s32, u8 *, E *);
 extern s32 UiTexture_PollTransfers(s32, s32);
 void UiResource_UpdateLoadRequests(void) {
     E *e;
@@ -31,7 +31,7 @@ body:
         case 4:
             func_020a391c(e->f4, e->f10);
             if (e->fa == 4) {
-                func_020a39c0(e->f4, &e->fc, e);
+                UiResource_QueueTexturePreloads(e->f4, &e->fc, e);
             }
             s = e->f10;
             if (s != 0) {

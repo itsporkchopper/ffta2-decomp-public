@@ -11,7 +11,7 @@ extern u8 *Mem_AllocSigned(s32 a, s32 b);
 extern u32 ItemIcon_StartTextureRead(s32 a, u32 b);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 Heap_AllocById(s32 a, s32 b);
-extern void func_020a1670(u8 *a, s32 b, s32 c, s32 d);
+extern void GraphicsTransfer_QueueBuffer(u8 *a, s32 b, s32 c, s32 d);
 extern void func_020a169c(u8 *a, s32 b, s32 c, s32 d);
 extern void MI_CpuCopy8(s32 a, u8 *b, s32 c);
 extern s32 GraphicsTransferQueue_ContainsTransfer(s32 a, s32 b);
@@ -37,7 +37,7 @@ s32 func_0204bb00(u32 a, s32 i)
         break;
     case 2:
         data_021299c4[i] = Heap_AllocById(1, 0x80);
-        func_020a1670(data_021299b4[i], data_021299c4[i], 0x80, 0);
+        GraphicsTransfer_QueueBuffer(data_021299b4[i], data_021299c4[i], 0x80, 0);
         data_021299ac[i] = Mem_AllocSigned(3, 0x20);
         {
             s32 base = ItemIcon_GetPaletteData();

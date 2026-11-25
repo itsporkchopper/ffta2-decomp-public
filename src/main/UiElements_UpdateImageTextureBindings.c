@@ -22,7 +22,7 @@ typedef struct {
     void *resource;
 } UiElementResourceAccess;
 
-extern void *func_020a3b8c(void *a, u32 b);
+extern void *UiResource_ResolveTexture(void *a, u32 b);
 
 void UiElements_UpdateImageTextureBindings(UiElementResourceAccess *storage, s32 enabled)
 {
@@ -43,7 +43,7 @@ body:
             if (enabled == 0) {
                 image->texture = (void *)z;
             } else {
-                image->texture = func_020a3b8c(storage->resource, image->descriptor->textureId);
+                image->texture = UiResource_ResolveTexture(storage->resource, image->descriptor->textureId);
             }
         }
         i--;

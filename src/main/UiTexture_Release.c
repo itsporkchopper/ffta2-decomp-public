@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct { u8 pad[0x84]; } T;
 extern struct { T e[0x18]; s32 n; } gUiTextureCache;
-extern void func_020a35a0(T *);
+extern void UiTexture_ReleaseStorage(T *);
 void UiTexture_Release(T *t) {
     s32 i;
     T *p = gUiTextureCache.e;
@@ -17,6 +17,6 @@ body:
 cond:
     if (i < 0x18) goto body;
 done:
-    func_020a35a0(t);
+    UiTexture_ReleaseStorage(t);
     gUiTextureCache.n--;
 }

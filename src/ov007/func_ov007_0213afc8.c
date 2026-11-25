@@ -40,7 +40,7 @@ extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
-extern u32 func_020ca90c(void *a, u32 b, u32 c);
+extern u32 HitRects_HasOtherHitAt(void *a, u32 b, u32 c);
 extern void UiObj_SendControlEvent(void *a, u32 b, u32 c);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_ov007_0213af90(void *a, u32 b);
@@ -78,7 +78,7 @@ void func_ov007_0213afc8(S *a) {
                         goto L164;
                     }
                 } else if (r6 & 2) {
-                    if (func_020ca90c(r8 + 0x84, x5, x4) == 0) {
+                    if (HitRects_HasOtherHitAt(r8 + 0x84, x5, x4) == 0) {
                         if (HitRects_FindAt(r8 + 0x84, x5, x4, 8) != -1) {
                             if (!a->f5) {
                                 r4 = 1;

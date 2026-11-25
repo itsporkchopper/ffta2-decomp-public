@@ -9,7 +9,7 @@ extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern B *UiElement_FindById(void *a, u32 b);
 extern void func_020b0458(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u32 b);
-extern void func_020afb54(void *a, void *fn, void *c, u32 d);
+extern void UiElement_SetDrawCallback(void *a, void *fn, void *c, u32 d);
 extern void func_ov003_02135948(void);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
@@ -33,7 +33,7 @@ u32 func_ov003_0213599c(u8 *a, u32 *b)
         func_020b0458(UiElement_FindById(a + 0x24, 0xf), 0xa);
         func_020b0458(UiElement_FindById(a + 0x24, 0x10), 0xa);
         *(s32 *)(gWorldMap + 0x846c) = ((V *)UiElement_FindById(a + 0x24, 0xd))->v;
-        func_020afb54(UiElement_FindById(a + 0x24, 6), (void *)func_ov003_02135948, a, 0);
+        UiElement_SetDrawCallback(UiElement_FindById(a + 0x24, 6), (void *)func_ov003_02135948, a, 0);
         break;
     case 8:
         g = gWorldMap;

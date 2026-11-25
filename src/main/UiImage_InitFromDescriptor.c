@@ -45,9 +45,9 @@ typedef struct {
     u8 b21;
 } UiImageInitAccess;
 
-extern UiTextureFormatAccess *func_020a3b8c(u32 a, u32 b);
+extern UiTextureFormatAccess *UiResource_ResolveTexture(u32 a, u32 b);
 extern UiTextureRectSizeAccess *UiTexture_GetRect(UiTextureFormatAccess *p, u32 b);
-extern void func_020b0ba4(UiImageInitAccess *o, u32 a, u32 b, u32 c);
+extern void UiImage_SetColorIndices(UiImageInitAccess *o, u32 a, u32 b, u32 c);
 
 void UiImage_InitFromDescriptor(UiImageInitAccess *image, u32 resource)
 {
@@ -55,7 +55,7 @@ void UiImage_InitFromDescriptor(UiImageInitAccess *image, u32 resource)
     u32 textureFormat = 0;
     UiTextureRectSizeAccess *textureRect;
 
-    image->texture = func_020a3b8c(resource, descriptor->textureId);
+    image->texture = UiResource_ResolveTexture(resource, descriptor->textureId);
     image->rectIndex = descriptor->rectIndex;
     image->opacityWeight = descriptor->opacityWeight;
     {
@@ -71,7 +71,7 @@ void UiImage_InitFromDescriptor(UiImageInitAccess *image, u32 resource)
     image->polygonId = 0;
     image->b21 = (descriptor->b13 >> 4) & 3;
     image->tintColor = 0x7fff;
-    func_020b0ba4(image, descriptor->firstColorIndex, descriptor->secondColorIndex, (u8)(descriptor->b13 >> 2));
+    UiImage_SetColorIndices(image, descriptor->firstColorIndex, descriptor->secondColorIndex, (u8)(descriptor->b13 >> 2));
     if (image->b21 & 3) {
         image->owner->f1c |= 4;
     }

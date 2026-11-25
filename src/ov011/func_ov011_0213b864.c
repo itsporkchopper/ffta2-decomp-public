@@ -70,7 +70,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 UiList_HandleInput(Obj *, u32, u32, u32, u32);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_020b3630(Obj *, s32);
+extern void UiList_SendIndexedControlEvent(Obj *, s32);
 extern s32 ItemInfo_GetDetailTransitionState(void);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern s32 HelpWindow_IsReady(void);
@@ -122,7 +122,7 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
         if (UiList_HandleInput(self->o, a, b, c, d) == 0) {
             if (a & 0x800) {
                 Sound_PlayMenuEffect(8);
-                func_020b3630(self->o, 0x8003);
+                UiList_SendIndexedControlEvent(self->o, 0x8003);
             } else if (a & 0x100) {
                 Obj *o = self->o;
                 s32 idx;
@@ -133,7 +133,7 @@ s32 func_ov011_0213b864(Self *self, Msg *msg) {
                 }
                 if (self->p218[idx].id != 0) {
                     if (ItemInfo_GetDetailTransitionState() == 2) {
-                        func_020b3630(self->o, 0x8004);
+                        UiList_SendIndexedControlEvent(self->o, 0x8004);
                     }
                 }
             }

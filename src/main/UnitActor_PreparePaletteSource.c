@@ -3,13 +3,13 @@
 extern s32 UnitActor_PreparePaletteBuffer(void *, void *);
 extern s32 UnitActor_GetSourcePalette(void *, void *, void *);
 
-BOOL UnitActor_PreparePaletteSource(void *a, void *b)
+BOOL UnitActor_PreparePaletteSource(void *manager, void *actor)
 {
-    u32 v;
-    BOOL fl;
-    if (UnitActor_PreparePaletteBuffer(a, b) == 0) {
+    u32 sourcePalette;
+    BOOL hasSourceBytes;
+    if (UnitActor_PreparePaletteBuffer(manager, actor) == 0) {
         return 0;
     }
-    fl = UnitActor_GetSourcePalette(a, b, &v) == 0 ? 0 : (fl = 0, 1);
-    return fl;
+    hasSourceBytes = UnitActor_GetSourcePalette(manager, actor, &sourcePalette) == 0 ? 0 : (hasSourceBytes = 0, 1);
+    return hasSourceBytes;
 }

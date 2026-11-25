@@ -10,7 +10,7 @@ extern void Pad_ClearPressed(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca90c(s32, u8, u8);
+extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
 extern void func_020ca4ac(void);
 extern void *func_ov005_0213402c(s32);
 extern s32 func_ov005_021364c8(C *, s32, void *);
@@ -32,7 +32,7 @@ w1:
         r = Pad_GetPressed();
         if (Touch_GetFlags() & 2) {
             if (Touch_GetPos(&x, &y) != 0) {
-                if (func_020ca90c(0, x, y) == 0) {
+                if (HitRects_HasOtherHitAt(0, x, y) == 0) {
                     r = 1;
                     func_020ca4ac();
                 }

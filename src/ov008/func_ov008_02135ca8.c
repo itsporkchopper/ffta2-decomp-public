@@ -31,7 +31,7 @@ extern void HitRects_Init(void *a);
 extern void UiObj_ConfigureTransitions(void *a, void *b);
 extern void UiObj_ShowTree(void *a);
 extern void UiText_SetMessage(void *a, u32 b, u32 c);
-extern u16 func_020afaa0(void *a);
+extern u16 UiElement_GetLayoutRelativeX(void *a);
 extern void HitRects_Add(void *a, void *b, u32 c);
 extern void HitRects_SetEnabled(void *a, u32 b);
 extern void HitRects_Register(void *a);
@@ -104,8 +104,8 @@ b1:
                     b->fl = 1;
                 }
                 k = 7 - n;
-                a->c = func_020afaa0(m->a[k]);
-                b->c = func_020afaa0(m->b[k]);
+                a->c = UiElement_GetLayoutRelativeX(m->a[k]);
+                b->c = UiElement_GetLayoutRelativeX(m->b[k]);
                 n = (u8)(n + 1);
             }
         }

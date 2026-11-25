@@ -24,7 +24,7 @@ typedef struct {
 extern UiObjectRegistryAccess data_02130fc8;
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern s32 UiObj_ComparePriorityEntries();
-extern void func_0208a780(void *work, void *base, u32 size, u32 n, void *cmp);
+extern void Array_SortRecordsWithWorkspace(void *work, void *base, u32 size, u32 n, void *cmp);
 
 void UiObj_RebuildOrderedRegistry(void)
 {
@@ -67,7 +67,7 @@ b2:
 c2:
     if (i < 0x1c) goto b2;
     if (parentlessCount > 0) {
-        func_0208a780(work, sortEntries, 8, parentlessCount, UiObj_ComparePriorityEntries);
+        Array_SortRecordsWithWorkspace(work, sortEntries, 8, parentlessCount, UiObj_ComparePriorityEntries);
     }
     MI_CpuFill8(registry->orderedObjects, 0, 0x70);
     entryCount = 0;

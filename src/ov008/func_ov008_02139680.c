@@ -41,7 +41,7 @@ extern s32 Touch_GetFlags();
 extern s32 UiTextPanel_GetTouchStateById();
 extern s32 UiList_HandleInput();
 extern void Sound_PlayMenuEffect();
-extern void func_020b3630();
+extern void UiList_SendIndexedControlEvent();
 extern void UiObj_RequestDestroy();
 extern u32 Stub_ReturnZero();
 
@@ -93,11 +93,11 @@ u32 func_ov008_02139680(O *o, M *m)
         if (UiList_HandleInput(o->f7c, a, b, c, d) == 0) {
             if (a & 0x800) {
                 Sound_PlayMenuEffect(8);
-                func_020b3630(o->f7c, 0x8003);
+                UiList_SendIndexedControlEvent(o->f7c, 0x8003);
                 if (o->f7c != 0) o->f7c->flags &= ~0x20;
             } else if (a & 0x100) {
                 Sound_PlayMenuEffect(8);
-                func_020b3630(o->f7c, 0x8002);
+                UiList_SendIndexedControlEvent(o->f7c, 0x8002);
             }
         }
         break;

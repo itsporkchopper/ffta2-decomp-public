@@ -2,17 +2,17 @@
 
 extern void UnitActor_SetPaletteUpdatesEnabled(void *n, u32 x);
 
-typedef struct N {
-    struct N *next;
-} N;
+typedef struct ActorListNodeAccess {
+    struct ActorListNodeAccess *next;
+} ActorListNodeAccess;
 
-void UnitActorManager_SetPaletteUpdatesEnabled(u8 *o, u32 x)
+void UnitActorManager_SetPaletteUpdatesEnabled(u8 *manager, u32 enabled)
 {
-    N *n = *(N **)(o + 0x25a0);
+    ActorListNodeAccess *actor = *(ActorListNodeAccess **)(manager + 0x25a0);
     goto cond;
 body:
-    UnitActor_SetPaletteUpdatesEnabled(n, x);
-    n = n->next;
+    UnitActor_SetPaletteUpdatesEnabled(actor, enabled);
+    actor = actor->next;
 cond:
-    if (n != 0) goto body;
+    if (actor != 0) goto body;
 }

@@ -56,7 +56,7 @@ extern void HitRects_SetEnabled(void *, u32);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void UiText_SetMessage(E *, u32, u32);
-extern u16 func_020afaa0(E *);
+extern u16 UiElement_GetLayoutRelativeX(E *);
 extern void HitRects_Add(void *, s32 *, u32);
 extern s32 Stub_ReturnZero(S *, u32);
 
@@ -134,8 +134,8 @@ s32 ItemMenu_HandleCategoryPanelEvent(S *self, M *msg)
                 a->f8 &= ~0x400000;
                 b->f8 |= 0x400000;
             }
-            a->fc = func_020afaa0(self->e88[7 - cnt]);
-            b->fc = func_020afaa0(self->ea8[7 - cnt]);
+            a->fc = UiElement_GetLayoutRelativeX(self->e88[7 - cnt]);
+            b->fc = UiElement_GetLayoutRelativeX(self->ea8[7 - cnt]);
             cnt++;
         }
     next1:

@@ -18,7 +18,7 @@ extern void func_020afd00(void *, s32);
 extern void UiObj_SetRect(Obj *, s32, s32, u32, u32);
 extern void func_020afbc0(void *, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
-extern void func_020afd68(void *);
+extern void UiElement_UpdateImagePolygonIds(void *);
 extern u32 Stub_ReturnZero(Obj *, u32);
 
 u32 func_ov003_0213673c(Obj *o, u32 *ev)
@@ -48,7 +48,7 @@ u32 func_ov003_0213673c(Obj *o, u32 *ev)
         h = UiElement_FindById(o->f24, 0);
         func_020afbc0(h, m);
         UiElement_SetVisibleWithChildren(h, fl & 0xff);
-        if (fl != 0) func_020afd68(h);
+        if (fl != 0) UiElement_UpdateImagePolygonIds(h);
         break;
     default:
         return Stub_ReturnZero(o, 0);

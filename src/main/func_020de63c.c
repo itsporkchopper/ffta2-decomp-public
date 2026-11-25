@@ -62,7 +62,7 @@ extern Gl gUiWindows;
 extern void *data_0212f280;
 extern const u16 data_0211b078[];
 
-extern Rec *func_020a3ad8(void *g, u32 n);
+extern Rec *UiResource_FindLayoutById(void *g, u32 n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 Msg_GetString(s32 a, s32 b, s32 c);
 extern void Text_Copy(void *p, s32 a);
@@ -80,7 +80,7 @@ void func_020de63c(Obj *o, u8 a1, P *p)
     s32 w;
     s32 t;
 
-    rec = func_020a3ad8(data_0212f280, o->f84);
+    rec = UiResource_FindLayoutById(data_0212f280, o->f84);
     if (o == 0) return;
     if (o->f88_19 == 0) {
         t = rec->f4;

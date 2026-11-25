@@ -8,7 +8,7 @@ typedef struct O {
 extern void func_020b1834(void *p);
 extern s32 func_020b3a44(O *o, s32 a, s32 b);
 extern s32 UiList_UpdateScrollOffset(O *o, s32 a, s32 b);
-extern void func_020b3630(O *o, s32 a);
+extern void UiList_SendIndexedControlEvent(O *o, s32 a);
 
 void func_020b3be0(O *o, s32 a, s32 b, s32 flag)
 {
@@ -22,6 +22,6 @@ void func_020b3be0(O *o, s32 a, s32 b, s32 flag)
         UiList_UpdateScrollOffset(o, 0, 0);
     }
     if (flag != 0) {
-        func_020b3630(o, 0x8000);
+        UiList_SendIndexedControlEvent(o, 0x8000);
     }
 }

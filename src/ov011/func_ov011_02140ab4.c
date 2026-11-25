@@ -20,7 +20,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 UiTextPanel_GetTouchStateById(s32);
-extern s32 func_020ca90c(s32, s32, s32);
+extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_ov011_02142b48(P *, s32);
@@ -60,7 +60,7 @@ s32 func_ov011_02140ab4(Self *self) {
         if (Touch_GetPos(&b[1], &b[0]) != 0) {
             if (UiTextPanel_GetTouchStateById(0x26) == 3) {
                 r5 = 2;
-            } else if (func_020ca90c(0, b[1], b[0]) == 0) {
+            } else if (HitRects_HasOtherHitAt(0, b[1], b[0]) == 0) {
                 MapCursor_GetScreenPosition(&s4, &s2);
                 left = s4 - 0x10;
                 top = s2 - 8;

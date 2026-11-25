@@ -44,7 +44,7 @@ typedef struct {
 } Obj;
 
 extern void *UiElement_FindById(void *, u32);
-extern s32 func_020afaa0(void *);
+extern s32 UiElement_GetLayoutRelativeX(void *);
 extern void HitRects_Add(void *, void *, u32);
 extern void UiText_SetMessage(void *, u32, u32);
 
@@ -75,17 +75,17 @@ body1:
     bank = &st2->banks[i];
     {
         E *e = st->p[i];
-        e->hc = x + func_020afaa0(e);
+        e->hc = x + UiElement_GetLayoutRelativeX(e);
     }
     if (bank->h990 == 0 && i > 0) {
-        x += func_020afaa0(st->p[i]) - func_020afaa0(st->p[i - 1]);
+        x += UiElement_GetLayoutRelativeX(st->p[i]) - UiElement_GetLayoutRelativeX(st->p[i - 1]);
     }
     {
         E *e = q[i];
-        e->hc = y + func_020afaa0(e);
+        e->hc = y + UiElement_GetLayoutRelativeX(e);
     }
     if (bank->h990 == 0 && i > 0) {
-        y += func_020afaa0(q[i]) - func_020afaa0(q[i - 1]);
+        y += UiElement_GetLayoutRelativeX(q[i]) - UiElement_GetLayoutRelativeX(q[i - 1]);
     }
     i--;
 cond1:

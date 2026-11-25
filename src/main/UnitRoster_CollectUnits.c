@@ -4,7 +4,7 @@ extern u32 Unit_GetProperty(u8 *o, u32 m);
 extern u32 Unit_TestFlagSafe(u8 *o, u32 k);
 extern s32 Unit_CompareAssignedNumbers(u32 *a, u32 *b);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_0208a780(void *buf, void *base, s32 size, s32 n, s32 (*cmp)(u32 *, u32 *));
+extern void Array_SortRecordsWithWorkspace(void *buf, void *base, s32 size, s32 n, s32 (*cmp)(u32 *, u32 *));
 static inline BOOL z(u8 *unit) {
     return Unit_GetProperty(unit, 6) == 0;
 }
@@ -69,7 +69,7 @@ b1:
             i++;
 c1:
             if (i < n) goto b1;
-            func_0208a780(sortScratch, sortableUnits, 4, n, Unit_CompareAssignedNumbers);
+            Array_SortRecordsWithWorkspace(sortScratch, sortableUnits, 4, n, Unit_CompareAssignedNumbers);
             i = 0;
             goto c2;
 b2:

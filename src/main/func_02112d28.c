@@ -79,7 +79,7 @@ typedef struct {
 extern const Ents data_0211b8c0;
 extern s32 func_02085498(u32, s32);
 extern s32 Msg_GetString(u32, s32, s32);
-extern s32 func_0204aa60(s32);
+extern s32 Text_CountExpandedUnits(s32);
 extern F *func_020a0c74(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_02055ab0(void *, void *);
@@ -139,9 +139,9 @@ body1:
     cc = *(u16 *)((u8 *)&w.ents.e[0].h[2] + i * 8);
     v = func_02085498(cc, 0);
     if (v > mB) mB = v;
-    v = func_0204aa60(Msg_GetString(bb, 0, 0));
+    v = Text_CountExpandedUnits(Msg_GetString(bb, 0, 0));
     if (v > mC) mC = v;
-    v = func_0204aa60(Msg_GetString(cc, 0, 0));
+    v = Text_CountExpandedUnits(Msg_GetString(cc, 0, 0));
     if (v > mC) mC = v;
     i = i + 1;
 cond1:

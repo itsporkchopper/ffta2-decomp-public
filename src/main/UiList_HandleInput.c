@@ -23,8 +23,8 @@ typedef struct UiListInputView {
 extern s32 UiList_UpdateNavigation(UiListInputView *w, u16 *k, s32 a, s32 b, u16 x);
 extern s32 UiList_UpdateScrollOffset(UiListInputView *w, s32 a, s32 b);
 extern void func_020b1834(void *p);
-extern s32 func_020b3630(UiListInputView *w, s32 a);
-extern void func_020b35bc(UiListInputView *w, s32 a);
+extern s32 UiList_SendIndexedControlEvent(UiListInputView *w, s32 a);
+extern void UiList_PlayActionSound(UiListInputView *w, s32 a);
 
 s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 a, s32 b, u16 x)
 {
@@ -43,8 +43,8 @@ s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 a, s32 b, u16 x)
         if (offsetChanged != 0 && list != 0 && (child = list->child) != 0) {
             func_020b1834(child + 0x24);
         }
-        func_020b3630(list, 0x8000);
-        func_020b35bc(list, 3);
+        UiList_SendIndexedControlEvent(list, 0x8000);
+        UiList_PlayActionSound(list, 3);
         return 1;
     }
     if (keyMask & list->fb4) {
@@ -55,16 +55,16 @@ s32 UiList_HandleInput(UiListInputView *list, u16 keyMask, s32 a, s32 b, u16 x)
         }
         lim = list != 0 ? list->itemCount : 0;
         if (cur < lim) {
-            if (func_020b3630(list, 0x8001) == 0) {
-                func_020b35bc(list, 0);
+            if (UiList_SendIndexedControlEvent(list, 0x8001) == 0) {
+                UiList_PlayActionSound(list, 0);
             } else {
-                func_020b35bc(list, 2);
+                UiList_PlayActionSound(list, 2);
             }
             return 1;
         }
     } else if (keyMask & list->fb6) {
-        func_020b3630(list, 0x8002);
-        func_020b35bc(list, 1);
+        UiList_SendIndexedControlEvent(list, 0x8002);
+        UiList_PlayActionSound(list, 1);
         return 1;
     }
     return 0;

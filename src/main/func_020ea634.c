@@ -40,9 +40,9 @@ extern E *func_020ea5ec(T *t);
 extern u32 List_Prepend(u32 a, E *e);
 extern void Heap_FreeById(s32 a, void *b);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
-extern u16 func_0204aa60(u32 a);
+extern u16 Text_CountExpandedUnits(u32 a);
 extern u32 Heap_AllocById(s32 a, s32 b);
-extern void func_0204d4f8(u32 a, u32 b, u32 c, s32 d);
+extern void Text_BuildGlyphUpload(u32 a, u32 b, u32 c, s32 d);
 extern void func_020ea514(void);
 
 void func_020ea634(A *a, B *b, u32 c, u32 d, u32 e, u16 f)
@@ -68,7 +68,7 @@ void func_020ea634(A *a, B *b, u32 c, u32 d, u32 e, u16 f)
     b->f1c->f1c = c;
     b->f1c->f24 = d;
     {
-        u16 r = func_0204aa60(b->f1c->f1c);
+        u16 r = Text_CountExpandedUnits(b->f1c->f1c);
         b->f1c->h34 = r;
     }
     b->f1c->h36 = f;
@@ -77,7 +77,7 @@ void func_020ea634(A *a, B *b, u32 c, u32 d, u32 e, u16 f)
         b->f1c->f10 = h;
     }
     b->f1c->f20 = e;
-    func_0204d4f8(b->f1c->f10, b->f1c->f1c, b->f1c->f24, 0);
+    Text_BuildGlyphUpload(b->f1c->f10, b->f1c->f1c, b->f1c->f24, 0);
     b->f14 = func_020ea514;
     b->f1c->f28 = 0x1000;
 }

@@ -18,7 +18,7 @@ typedef struct {
     u16 h1e;
 } A;
 
-extern void func_020b0ba4(Ent *e, u32 a, u32 b, u32 c);
+extern void UiImage_SetColorIndices(Ent *e, u32 a, u32 b, u32 c);
 
 void func_ov009_02133478(A *a)
 {
@@ -36,9 +36,9 @@ body:
         Ent *e = t->tbl[i];
         if (e->f == 2) {
             if (i == base) {
-                func_020b0ba4(e, 0x33, 0x34, 1);
+                UiImage_SetColorIndices(e, 0x33, 0x34, 1);
             } else if (i == base + 1) {
-                func_020b0ba4(e, 0x34, 0x35, 1);
+                UiImage_SetColorIndices(e, 0x34, 0x35, 1);
             }
         }
     }

@@ -13,7 +13,7 @@ extern u32 data_0211bfb8;
 extern s32 FX_ModS32(s32, s32);
 extern s32 Heap_AllocById(s32, s32);
 extern void func_020a169c(u32, s32, s32, s32);
-extern void func_020a1670(u32, u32, s32, s32);
+extern void GraphicsTransfer_QueueBuffer(u32, u32, s32, s32);
 extern u8 func_020301b4(u16);
 
 #pragma opt_strength_reduction off
@@ -41,13 +41,13 @@ s32 func_02036df0(N *n) {
             i = 1;
             goto cond;
         body:
-            func_020a1670(n->b0 + (i << 12), n->b8 + (i << 12), 0x1000, 0);
+            GraphicsTransfer_QueueBuffer(n->b0 + (i << 12), n->b8 + (i << 12), 0x1000, 0);
             i++;
         cond:
             if (i < (s32)(sz >> 12)) goto body;
-            func_020a1670(n->b0, n->b8, 0x1000, 1);
+            GraphicsTransfer_QueueBuffer(n->b0, n->b8, 0x1000, 1);
         } else {
-            func_020a1670(n->b0, r, sz, 1);
+            GraphicsTransfer_QueueBuffer(n->b0, r, sz, 1);
         }
         n->b0 = 0;
     }

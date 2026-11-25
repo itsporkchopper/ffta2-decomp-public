@@ -3,17 +3,17 @@
 extern void UnitActor_RefreshPaletteEffectMode(void *n);
 extern void UnitActor_RebuildPaletteBuffer(void *self, void *n);
 
-typedef struct N { struct N *next; } N;
+typedef struct ActorListNodeAccess { struct ActorListNodeAccess *next; } ActorListNodeAccess;
 
 void UnitActorManager_RebuildPaletteEffects(u8 *self)
 {
-    N *n;
-    n = *(N **)(self + 0x25a0);
+    ActorListNodeAccess *actor;
+    actor = *(ActorListNodeAccess **)(self + 0x25a0);
     goto cond;
 body:
-    UnitActor_RefreshPaletteEffectMode(n);
-    UnitActor_RebuildPaletteBuffer(self, n);
-    n = n->next;
+    UnitActor_RefreshPaletteEffectMode(actor);
+    UnitActor_RebuildPaletteBuffer(self, actor);
+    actor = actor->next;
 cond:
-    if (n != 0) goto body;
+    if (actor != 0) goto body;
 }

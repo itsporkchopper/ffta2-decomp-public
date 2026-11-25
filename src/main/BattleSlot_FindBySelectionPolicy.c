@@ -5,7 +5,7 @@ extern u32 BattleSlot_GetProperty(void *r, s32 id);
 extern u32 Unit_GetProperty(void *w, s32 id);
 extern u32 Unit_TestFlagSafe(void *w, s32 id);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_0208a780(void *buf, void *base, s32 sz, s32 n, void *cmp);
+extern void Array_SortRecordsWithWorkspace(void *buf, void *base, s32 sz, s32 n, void *cmp);
 extern s32 Unit_CompareBattleSlotIndices(void *a, void *b);
 
 static inline BOOL isz(void *unit)
@@ -120,7 +120,7 @@ cond:
     if (n == 0) {
         return 0;
     }
-    func_0208a780(sortScratch, candidateUnits, 4, n, Unit_CompareBattleSlotIndices);
+    Array_SortRecordsWithWorkspace(sortScratch, candidateUnits, 4, n, Unit_CompareBattleSlotIndices);
     unit = 0;
     if (id == 0xfa || id == 0xfd) {
         i = 0;

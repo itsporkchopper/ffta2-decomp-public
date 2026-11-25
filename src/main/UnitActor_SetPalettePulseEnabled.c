@@ -6,28 +6,28 @@ extern void UnitActor_UpdatePaletteEffects(void *o, u32 a);
 
 typedef struct {
     u8 pad[0xd8];
-    u16 d8;
-    u16 da;
+    u16 paletteEffectMode;
+    u16 actorFlags;
     u8 pad2[0xe4 - 0xdc];
-    u32 e4;
-    u32 e8;
-    u16 ec;
-} O;
+    u32 paletteBuffer;
+    u32 sourcePalette;
+    u16 paletteByteCount;
+} ActorPaletteAccess;
 
-void UnitActor_SetPalettePulseEnabled(O *o, u32 x)
+void UnitActor_SetPalettePulseEnabled(ActorPaletteAccess *actor, u32 enabled)
 {
-    u32 a, b;
-    if (x != 0) {
-        o->da |= 0x80;
+    u32 paletteBuffer, sourcePalette;
+    if (enabled != 0) {
+        actor->actorFlags |= 0x80;
         return;
     }
-    o->da &= ~0x80;
-    a = o->e4;
-    if (a == 0 || (b = o->e8) == 0) return;
-    if (o->d8 != 1) {
-        MI_CpuCopy8(b, a, o->ec);
-        UnitActor_BindPaletteOverride(o);
+    actor->actorFlags &= ~0x80;
+    paletteBuffer = actor->paletteBuffer;
+    if (paletteBuffer == 0 || (sourcePalette = actor->sourcePalette) == 0) return;
+    if (actor->paletteEffectMode != 1) {
+        MI_CpuCopy8(sourcePalette, paletteBuffer, actor->paletteByteCount);
+        UnitActor_BindPaletteOverride(actor);
         return;
     }
-    UnitActor_UpdatePaletteEffects(o, 0x1f);
+    UnitActor_UpdatePaletteEffects(actor, 0x1f);
 }

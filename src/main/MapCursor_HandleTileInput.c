@@ -4,7 +4,7 @@
 typedef struct { u32 b0 : 1; } BF;
 extern BF *func_020a0c74(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
-extern s32 func_020ca90c(s32 a, u32 b, u32 c);
+extern s32 HitRects_HasOtherHitAt(s32 a, u32 b, u32 c);
 extern void MapCursor_GetScreenPosition(s16 *x, s16 *y);
 extern s32 MapCursor_IsTileSelectable(u32 x, u32 y);
 extern void Touch_SuppressRelease(void);
@@ -57,7 +57,7 @@ void MapCursor_HandleTileInput(u8 *cursor, u16 repeatKeys, u16 pressedKeys, s32 
         positiveXKey = 0x80; positiveYKey = 0x20; negativeXKey = 0x40; negativeYKey = 0x10;
         break;
     }
-    if ((touchFlags & 0xc) && Touch_GetPos(&touchPosition[1], &touchPosition[0]) != 0 && func_020ca90c(0, touchPosition[1], touchPosition[0]) == 0) {
+    if ((touchFlags & 0xc) && Touch_GetPos(&touchPosition[1], &touchPosition[0]) != 0 && HitRects_HasOtherHitAt(0, touchPosition[1], touchPosition[0]) == 0) {
         s32 inside;
         MapCursor_GetScreenPosition(&cursorScreenX, &cursorScreenY);
         inside = inrect(touchPosition[1], touchPosition[0], cursorScreenY - 8, cursorScreenX - 0x10, 0x20, 0x10);

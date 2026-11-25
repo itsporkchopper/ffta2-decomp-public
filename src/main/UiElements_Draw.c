@@ -64,7 +64,7 @@ typedef struct {
     UiQuadPositionAccess vertices;
 } UiElementDrawScratch;
 
-extern void func_020573dc(UiElementBounds *r);
+extern void ObjBounds_Append(UiElementBounds *r);
 extern void UiElement_InvokeDrawCallback(UiElementDrawAccess *e, UiElementRenderContextAccess *b);
 extern void UiText_DrawElement(UiElementDrawAccess *e, UiElementRenderContextAccess *b);
 extern void UiImage_DrawQuad(UiElementDrawAccess *e, UiElementRenderContextAccess *b, UiQuadPositionAccess *w);
@@ -115,7 +115,7 @@ draw:
         break;
     case 1:
         if (element->f30) {
-            func_020573dc(&scratch.bounds);
+            ObjBounds_Append(&scratch.bounds);
         }
         if (element->f31) {
             storage->f18 = renderContext->f34;

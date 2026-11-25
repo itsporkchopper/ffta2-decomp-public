@@ -19,7 +19,7 @@ extern s32 abs(s32 v);
 extern s32 func_020c72a0(u32 *a, s32 n);
 extern Ent *List_Remove(Ent *h, Ent *e);
 extern Ent *List_Prepend(Ent *h, Ent *e);
-extern void func_0208a780(void *buf, void *base, u32 sz, u32 n, void *cmp);
+extern void Array_SortRecordsWithWorkspace(void *buf, void *base, u32 sz, u32 n, void *cmp);
 extern void func_020c08e4(void);
 #pragma opt_loop_invariants off
 static inline BOOL fl4(Ent *e) { return (Unit_GetProperty(e->f10, 8) & 4) != 0; }
@@ -207,7 +207,7 @@ body:
     }
 cond:
     if (e != 0) goto body;
-    func_0208a780(buf, list, 4, cnt, func_020c08e4);
+    Array_SortRecordsWithWorkspace(buf, list, 4, cnt, func_020c08e4);
     if (cnt == 0) return;
     {
         s32 j;

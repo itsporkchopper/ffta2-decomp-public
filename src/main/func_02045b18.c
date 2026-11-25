@@ -1,6 +1,6 @@
 #include "types.h"
 extern s32 func_02045ac4(s8 *a, s8 *b);
-extern void func_0208a780(void *buf, void *base, s32 size, s32 n, s32 (*cmp)(s8 *, s8 *));
+extern void Array_SortRecordsWithWorkspace(void *buf, void *base, s32 size, s32 n, s32 (*cmp)(s8 *, s8 *));
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
@@ -14,7 +14,7 @@ b1:
     i++;
 c1:
     if (i < n) goto b1;
-    func_0208a780(buf, arr, 2, n, func_02045ac4);
+    Array_SortRecordsWithWorkspace(buf, arr, 2, n, func_02045ac4);
     i = 0;
     goto c2;
 b2:

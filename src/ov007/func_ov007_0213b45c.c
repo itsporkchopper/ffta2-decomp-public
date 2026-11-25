@@ -95,7 +95,7 @@ extern void func_ov007_0213af90(void *, u32);
 extern void HitRects_Register(void *);
 extern void func_ov007_02139808(void *, u32);
 extern void UiObj_HideTree(void *);
-extern void func_020afd68(void *);
+extern void UiElement_UpdateImagePolygonIds(void *);
 extern void func_ov007_0213afc8(void *);
 extern void func_020b3be0(void *, u32, u32, u32);
 extern void HitRects_Unregister(void *);
@@ -266,7 +266,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
     case 10:
         if (data_ov007_02142970[0] != 2 && o->f3f0 != 0) {
             Q *q = (Q *)o->f3f0;
-            func_020afd68(UiElement_FindById((q ? q->f7c : 0) + 0x24, 0));
+            UiElement_UpdateImagePolygonIds(UiElement_FindById((q ? q->f7c : 0) + 0x24, 0));
         }
         break;
     case 12:

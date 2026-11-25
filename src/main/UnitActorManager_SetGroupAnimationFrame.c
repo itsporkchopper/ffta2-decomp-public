@@ -1,27 +1,27 @@
 #include "types.h"
 
-typedef struct { u8 pad[0x144]; u32 f144; } I;
-typedef struct { u8 pad[0x10]; I *p10; } N;
-typedef struct O { u8 pad[0x74]; N *f74; } O;
-typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
+typedef struct { u8 pad[0x144]; u32 f144; } SpriteAnimationAccess;
+typedef struct { u8 pad[0x10]; SpriteAnimationAccess *animation; } AnimationCacheEntryAccess;
+typedef struct ActorAccess { u8 pad[0x74]; AnimationCacheEntryAccess *f74; } ActorAccess;
+typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; ActorAccess *projectionActor; u8 pad3[4]; AnimationCacheEntryAccess **projectionAnimationEntries; } ActorProjectionManagerAccess;
 
-extern void UnitActor_SetAnimationFrame(O *, u32);
-extern void SpriteAnim_SetFrame(I *, u32);
+extern void UnitActor_SetAnimationFrame(ActorAccess *, u32);
+extern void SpriteAnim_SetFrame(SpriteAnimationAccess *, u32);
 
 #pragma opt_common_subs off
-void UnitActorManager_SetGroupAnimationFrame(W *w, u32 v)
+void UnitActorManager_SetGroupAnimationFrame(ActorProjectionManagerAccess *manager, u32 frame)
 {
-    u32 t;
+    u32 frame16;
     s32 i;
-    if (w->f5a8 == 0) return;
-    UnitActor_SetAnimationFrame(w->f5a8, (u16)v);
-    t = v << 16;
+    if (manager->projectionActor == 0) return;
+    UnitActor_SetAnimationFrame(manager->projectionActor, (u16)frame);
+    frame16 = frame << 16;
     i = 0;
-    t >>= 16;
+    frame16 >>= 16;
     goto cond;
 body:
-    if (w->f5b0[i] != 0) {
-        SpriteAnim_SetFrame(w->f5b0[i]->p10, t);
+    if (manager->projectionAnimationEntries[i] != 0) {
+        SpriteAnim_SetFrame(manager->projectionAnimationEntries[i]->animation, frame16);
     }
     i++;
 cond:

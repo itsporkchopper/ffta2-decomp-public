@@ -12,7 +12,7 @@ typedef struct {
     u32 elementCount;
 } UiElementStorageAccess;
 
-extern void func_020aff20(UiElementKindAccess *e);
+extern void UiText_ReleaseElementData(UiElementKindAccess *e);
 extern void Mem_Free(void *p);
 
 void UiElements_ReleaseStorage(UiElementStorageAccess *storage)
@@ -28,7 +28,7 @@ void UiElements_ReleaseStorage(UiElementStorageAccess *storage)
 body:
     switch (elementCursor[0]->kind) {
     case 3:
-        func_020aff20(elementCursor[0]);
+        UiText_ReleaseElementData(elementCursor[0]);
         break;
     case 0:
     case 1:

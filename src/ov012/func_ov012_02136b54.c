@@ -32,7 +32,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, u32, u32, u32);
-extern s32 func_020ca90c(void *, u32, u32);
+extern s32 HitRects_HasOtherHitAt(void *, u32, u32);
 extern void Touch_SuppressRelease(void);
 extern void UiObj_SendControlEvent(A *, u32, s32);
 extern void func_ov012_0213669c(O *, u32, u32);
@@ -56,7 +56,7 @@ void func_ov012_02136b54(O *o)
     if (Touch_GetFlags() & 4) {
         if (Touch_GetPos(&x, &y) != 0) {
             r4 = HitRects_FindAt(o->f98, x, y, 4);
-            r0 = func_020ca90c(o->f98, x, y);
+            r0 = HitRects_HasOtherHitAt(o->f98, x, y);
             if (r4 != -1 && r0 == 0) {
                 switch (r4) {
                 case 0:

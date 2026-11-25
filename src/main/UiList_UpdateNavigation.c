@@ -36,8 +36,8 @@ extern u32 UiList_GetVisibleRowCount(UiListNavigationView *o);
 extern u32 UiList_GetVisibleColumnCount(UiListNavigationView *o);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(u8 *p, s32 x, s32 y, s32 k);
-extern s32 func_020ca85c(u8 *p, s32 x, s32 y, s32 k);
-extern s32 func_020ca90c(u8 *p, s32 x, s32 y);
+extern s32 HitRects_FindFilteredIndexAt(u8 *p, s32 x, s32 y, s32 k);
+extern s32 HitRects_HasOtherHitAt(u8 *p, s32 x, s32 y);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_020b3ce8(UiListNavigationView *o);
 extern s32 func_020b3a44(UiListNavigationView *o, s32 a, s32 b);
@@ -104,7 +104,7 @@ s32 UiList_UpdateNavigation(UiListNavigationView *list, u16 *keyMask, u16 k8, s3
     if ((k5 & 4) != 0) {
         list->b8 = 0;
         list->c2 = 0;
-        if (r6 != -1 || s10 != -1 || func_020ca90c(list->hitRects, touchPosition[1], touchPosition[0]) != 0) {
+        if (r6 != -1 || s10 != -1 || HitRects_HasOtherHitAt(list->hitRects, touchPosition[1], touchPosition[0]) != 0) {
             list->b11 = 0;
         } else {
             list->b11 = 1;
@@ -153,7 +153,7 @@ L3fc4:
     if (list->b7 == 0 || list->faa == 0) goto L41c0;
     if ((k5 & 0xc) == 0) goto L41c0;
     if (Touch_GetPos(&touchPosition[1], &touchPosition[0]) == 0) goto L41c0;
-    r6 = func_020ca85c(list->hitRects, touchPosition[1], touchPosition[0], 2);
+    r6 = HitRects_FindFilteredIndexAt(list->hitRects, touchPosition[1], touchPosition[0], 2);
     s10 = HitRects_FindAt(list->hitRects, touchPosition[1], touchPosition[0], 2);
     if (r6 != -1) {
         list->b11 = 0;

@@ -32,7 +32,7 @@ extern u8 *func_020e89a0(void);
 extern u16 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca90c(s32, u8, u8);
+extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
 extern s32 func_020cad30(s32);
 extern s32 func_ov006_02135c48(s32, s32);
 
@@ -49,7 +49,7 @@ void func_ov006_02135db8(void)
     u8 b[2];
     if (Touch_GetFlags() & 1) {
         if (Touch_GetPos(&b[1], &b[0]) != 0) {
-            if (func_020ca90c(0, b[1], b[0]) == 0) {
+            if (HitRects_HasOtherHitAt(0, b[1], b[0]) == 0) {
                 s32 x = pp->x;
                 s32 y = pp->y;
                 s32 tx = b[1];

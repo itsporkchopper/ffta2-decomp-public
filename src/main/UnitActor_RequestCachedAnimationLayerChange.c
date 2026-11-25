@@ -6,37 +6,37 @@ extern u32 func_0203dde0(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 
 typedef struct {
     u8 pad[0x144];
-    u32 f144;
-} R;
+    u32 animationFlags;
+} SpriteAnimationFlagsAccess;
 
 typedef struct {
     u8 pad[0x10];
-    R *rec;
-} Q;
+    SpriteAnimationFlagsAccess *animation;
+} AnimationCacheEntryAccess;
 
 typedef struct {
     u8 pad[0x78];
     void *f78;
     void *f7c;
     u8 pad2[0xda - 0x80];
-    u16 da;
-} O;
+    u16 actorFlags;
+} ActorAnimationCacheAccess;
 
-u32 UnitActor_RequestCachedAnimationLayerChange(u8 *self, O *o, u32 c, u32 d, u16 a5, u16 a6, u32 a7, u32 a8, u32 a9)
+u32 UnitActor_RequestCachedAnimationLayerChange(u8 *self, ActorAnimationCacheAccess *actor, u32 layerIndex, u32 cachedAnimationId, u16 replacementResourceId, u16 replacementAnimationId, u32 a7, u32 a8, u32 a9)
 {
     u32 key;
-    Q *q;
-    u32 t = UnitActor_ResolveAnimationResource(o, d, (o->da & 4) != 0);
-    key = d | (t << 16);
-    q = List_FindByKey(o->f78, key);
-    if (q == 0) {
-        q = List_FindByKey(o->f7c, key);
+    AnimationCacheEntryAccess *entry;
+    u32 resourceId = UnitActor_ResolveAnimationResource(actor, cachedAnimationId, (actor->actorFlags & 4) != 0);
+    key = cachedAnimationId | (resourceId << 16);
+    entry = List_FindByKey(actor->f78, key);
+    if (entry == 0) {
+        entry = List_FindByKey(actor->f7c, key);
     }
-    if (q == 0) return 0;
+    if (entry == 0) return 0;
     if (a9 != 0) {
-        q->rec->f144 |= 0x20000000;
+        entry->animation->animationFlags |= 0x20000000;
     } else {
-        q->rec->f144 &= ~0x20000000;
+        entry->animation->animationFlags &= ~0x20000000;
     }
-    return func_0203dde0(*(void **)(self + 0x25a4), q->rec, c, a5, a6, a7 == 0, a8);
+    return func_0203dde0(*(void **)(self + 0x25a4), entry->animation, layerIndex, replacementResourceId, replacementAnimationId, a7 == 0, a8);
 }

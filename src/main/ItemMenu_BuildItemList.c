@@ -10,7 +10,7 @@ extern void func_020efae0(u32 a, void *b, u32 c, void *d);
 extern u32 func_020f1a04(void);
 extern R *func_020f1a50(u32 i);
 extern s32 func_0210a3d0(u16 id);
-extern void func_0208a780(void *a, void *b, s32 c, s32 d, void *e);
+extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, void *e);
 extern s32 func_021084e8(u16 *a, u16 *b);
 
 s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
@@ -77,7 +77,7 @@ s32 ItemMenu_BuildItemList(u16 *itemIds, u32 categoryIndex)
         if (i < inventoryCount) goto b4;
     }
     if (categoryIndex < 7 && (data_02132410.listState == 0 || data_02132410.listState->mode != 1)) {
-        func_0208a780(sortWorkspace, itemIds, 2, itemCount, func_021084e8);
+        Array_SortRecordsWithWorkspace(sortWorkspace, itemIds, 2, itemCount, func_021084e8);
     }
     return itemCount;
 }

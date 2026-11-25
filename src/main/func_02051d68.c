@@ -43,8 +43,8 @@ typedef struct {
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(u8 *, u32, u32, u32);
-extern s32 func_020ca90c(u8 *, u32, u32);
-extern s32 func_020ca85c(u8 *, u32, u32, u32);
+extern s32 HitRects_HasOtherHitAt(u8 *, u32, u32);
+extern s32 HitRects_FindFilteredIndexAt(u8 *, u32, u32, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void func_02051d2c(S *, s32);
 extern void func_02051684(S *);
@@ -103,7 +103,7 @@ top:
                     s->b906 = 0;
                 }
                 if (r9 & 4) {
-                    if (r4 != -1 || c != -1 || func_020ca90c(s->f19c, pr[1], pr[0]) != 0) {
+                    if (r4 != -1 || c != -1 || HitRects_HasOtherHitAt(s->f19c, pr[1], pr[0]) != 0) {
                         s->b906 = 0;
                     } else {
                         s->b906 = 1;
@@ -162,7 +162,7 @@ top:
         r11 = s->f820();
         if (s->b698 != 0 && (r9 & 0xc) && Touch_GetPos(&pr[1], &pr[0]) != 0) {
             h = s->f19c;
-            r4 = func_020ca85c(h, pr[1], pr[0], 2);
+            r4 = HitRects_FindFilteredIndexAt(h, pr[1], pr[0], 2);
             c = HitRects_FindAt(h, pr[1], pr[0], 6);
             if (r4 != -1) s->b906 = 0;
             if (s->b698 != 0 && r4 == 0) {

@@ -5,8 +5,8 @@ extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
 extern u8 *UiElement_FindById(u8 *, u32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u8);
 extern void func_020afbc0(u8 *, u8);
-extern void func_020afd68(u8 *);
-extern void func_020afdbc(u8 *);
+extern void UiElement_UpdateImagePolygonIds(u8 *);
+extern void UiElement_ClearImagePolygonIds(u8 *);
 extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(u8 *, s32);
 
@@ -31,25 +31,25 @@ s32 func_ov012_02133c30(u8 *self, u32 *msg) {
         UiElement_SetVisibleWithChildren(x, (*(u8 **)(self + 0x7c))[0x26] == 2);
         if ((*(u8 **)(self + 0x7c))[0x26] == 2) {
             func_020afbc0(x, (*(u8 **)(self + 0x7c))[0x28]);
-            func_020afd68(x);
+            UiElement_UpdateImagePolygonIds(x);
         } else {
-            func_020afdbc(x);
+            UiElement_ClearImagePolygonIds(x);
         }
         x = UiElement_FindById(self + 0x24, 2);
         UiElement_SetVisibleWithChildren(x, (*(u8 **)(self + 0x7c))[0x26] == 1);
         if ((*(u8 **)(self + 0x7c))[0x26] == 1) {
             func_020afbc0(x, (*(u8 **)(self + 0x7c))[0x28]);
-            func_020afd68(x);
+            UiElement_UpdateImagePolygonIds(x);
         } else {
-            func_020afdbc(x);
+            UiElement_ClearImagePolygonIds(x);
         }
         x = UiElement_FindById(self + 0x24, 4);
         UiElement_SetVisibleWithChildren(x, (*(u8 **)(self + 0x7c))[0x26] == 0);
         if ((*(u8 **)(self + 0x7c))[0x26] == 0) {
             func_020afbc0(x, (*(u8 **)(self + 0x7c))[0x28]);
-            func_020afd68(x);
+            UiElement_UpdateImagePolygonIds(x);
         } else {
-            func_020afdbc(x);
+            UiElement_ClearImagePolygonIds(x);
         }
         break;
     default:

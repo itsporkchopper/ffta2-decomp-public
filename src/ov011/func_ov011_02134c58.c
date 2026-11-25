@@ -36,7 +36,7 @@ typedef struct {
 
 extern s32 Text_GetLineWidth(void *, s32);
 extern u8 *UiElement_FindById(void *, s32);
-extern s32 func_020afaa0(void);
+extern s32 UiElement_GetLayoutRelativeX(void);
 extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void UiList_RebuildHitRects(void *, void *, s32, s32);
@@ -89,7 +89,7 @@ cond:
         q = *(s32 **)(UiElement_FindById(p->x24, idx) + 4);
     }
     {
-        s32 t = func_020afaa0();
+        s32 t = UiElement_GetLayoutRelativeX();
         s32 a = *(s16 *)(*(u8 **)q + 4);
         s32 b = self->p24[2];
         h22 = self->h22;

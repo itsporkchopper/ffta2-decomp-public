@@ -22,7 +22,7 @@ typedef struct UiElementResourceAccess {
     u32 resource;
 } UiElementResourceAccess;
 
-extern void func_020b03a8(UiTextElementAccess *e);
+extern void UiText_RebuildBuffer(UiTextElementAccess *e);
 
 void UiElements_RebuildTextBuffers(UiElementResourceAccess *storage)
 {
@@ -37,7 +37,7 @@ void UiElements_RebuildTextBuffers(UiElementResourceAccess *storage)
 body:
     textElement = storage->list[i];
     if (textElement->kind == 3) {
-        func_020b03a8(textElement);
+        UiText_RebuildBuffer(textElement);
         textElement->f14 = 0;
     }
     i--;

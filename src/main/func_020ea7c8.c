@@ -16,7 +16,7 @@ typedef struct {
     L *l;
 } O;
 
-extern void func_0204d344(void *p);
+extern void Text_DrawLine(void *p);
 
 void func_020ea7c8(O *o)
 {
@@ -24,7 +24,7 @@ void func_020ea7c8(O *o)
     goto cond;
 body:
     if (n->f2c > 1) {
-        func_0204d344(n->f10);
+        Text_DrawLine(n->f10);
     }
     n = n->next;
 cond:

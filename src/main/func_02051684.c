@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_0204d4f8(s32 a, s32 b, s32 c, s32 d);
+extern s32 Text_BuildGlyphUpload(s32 a, s32 b, s32 c, s32 d);
 
 typedef struct {
     u8 pad0[0x14];
@@ -48,12 +48,12 @@ body:
             s32 w = s->f81c[k + j];
             if (u != -1 && p != 0) {
                 p->f14 = u;
-                p->f18 = func_0204d4f8(u, p->f11c, s->f198, 0);
+                p->f18 = Text_BuildGlyphUpload(u, p->f11c, s->f198, 0);
                 p->f148 |= 0x80;
             }
             if (w != -1 && q != 0) {
                 q->f14 = w;
-                q->f18 = func_0204d4f8(w, q->f11c, s->f198, 0);
+                q->f18 = Text_BuildGlyphUpload(w, q->f11c, s->f198, 0);
                 q->f148 |= 0x80;
             }
         }

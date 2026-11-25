@@ -5,8 +5,8 @@ typedef struct { u8 pad[0x32]; s16 yOffset; s32 f34; s32 renderCounter; u8 pad2[
 typedef struct { u32 pad0; u32 pad1; UiTextElementBits fl; s16 x; s16 y; u16 width; u8 pad[6]; s32 bufferAddress; u32 f1c; u32 text; u16 color; u8 paletteIndex; } UiTextElementAccess;
 extern void MI_CpuFill8(void *, u32, u32);
 extern s32 Text_GetLineWidth(u32, u32);
-extern s32 func_020aff7c(UiTextElementAccess *);
-extern void func_0204d344(UiTextDrawParameters *);
+extern s32 UiText_GetBufferAddress(UiTextElementAccess *);
+extern void Text_DrawLine(UiTextDrawParameters *);
 #pragma opt_propagation off
 void UiText_DrawElement(UiTextElementAccess *textElement, UiTextRenderContextAccess *renderContext)
 {
@@ -49,7 +49,7 @@ void UiText_DrawElement(UiTextElementAccess *textElement, UiTextRenderContextAcc
     drawParameters.scale = 0x1000;
     drawParameters.text = textElement->text;
     drawParameters.f14 = textElement->f1c;
-    drawParameters.bufferAddress = func_020aff7c(textElement);
+    drawParameters.bufferAddress = UiText_GetBufferAddress(textElement);
     drawParameters.opacity = renderContext->opacity;
     drawParameters.paletteIndex = textElement->paletteIndex;
     drawParameters.color = packed;
@@ -57,5 +57,5 @@ void UiText_DrawElement(UiTextElementAccess *textElement, UiTextRenderContextAcc
         renderContext->renderCounter += 1;
         renderContext->f34 -= 100;
     }
-    func_0204d344(&drawParameters);
+    Text_DrawLine(&drawParameters);
 }

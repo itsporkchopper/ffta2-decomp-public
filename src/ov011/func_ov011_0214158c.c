@@ -128,7 +128,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 MapCursor_GetMode(void);
 extern s32 func_ov011_02141574(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca90c(s32, s32, s32);
+extern s32 HitRects_HasOtherHitAt(s32, s32, s32);
 extern void MapCursor_GetScreenPosition(s16 *, s16 *);
 extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_0210aa84(void);
@@ -463,7 +463,7 @@ void func_ov011_0214158c(Task *task) {
         if (func_ov011_02141574() == 0) return;
         if (c & 2) {
             if (Touch_GetPos(&x5, &x4) != 0) {
-                if (func_020ca90c(0, x5, x4) == 0) {
+                if (HitRects_HasOtherHitAt(0, x5, x4) == 0) {
                     MapCursor_GetScreenPosition(&s8_, &s6);
                     {
                         s32 px, py, l, t, r, bb;

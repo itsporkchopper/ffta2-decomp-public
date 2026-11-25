@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0xc]; u16 fc; u8 pad2[0xe]; u8 name[0x18]; u8 pad3[0x84 - 0x34]; } UiTextureCacheEntryView;
 extern struct { UiTextureCacheEntryView e[0x18]; s32 n; } gUiTextureCache;
 extern s32 strcmp(void *, u8 *);
-extern void func_0201ed04(void *, u8 *, u32);
+extern void String_CopyTerminated(void *, u8 *, u32);
 UiTextureCacheEntryView *UiTexture_ReserveCacheEntry(u8 *name) {
     s32 i;
     UiTextureCacheEntryView *cacheEntry;
@@ -23,7 +23,7 @@ found:
         return 0;
     }
     cacheEntry->fc = 1;
-    func_0201ed04(cacheEntry->name, name, 0x18);
+    String_CopyTerminated(cacheEntry->name, name, 0x18);
     gUiTextureCache.n++;
     return cacheEntry;
 }

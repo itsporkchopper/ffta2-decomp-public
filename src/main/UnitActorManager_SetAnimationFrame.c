@@ -2,17 +2,17 @@
 
 typedef struct { u8 pad[0x144]; u32 f144; } I;
 typedef struct { u8 pad[0x10]; I *p10; } N;
-typedef struct O { u8 pad[0x74]; N *f74; } O;
-typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; O *f5a8; u8 pad3[4]; N **f5b0; } W;
+typedef struct ActorAccess { u8 pad[0x74]; N *f74; } ActorAccess;
+typedef struct { u8 pad[0x2000]; u8 pad2[0x5a8]; ActorAccess *projectionActor; u8 pad3[4]; N **f5b0; } ActorProjectionManagerAccess;
 
-extern void UnitActorManager_SetGroupAnimationFrame(W *, u32);
-extern void UnitActor_SetAnimationFrame(O *, u32);
+extern void UnitActorManager_SetGroupAnimationFrame(ActorProjectionManagerAccess *, u32);
+extern void UnitActor_SetAnimationFrame(ActorAccess *, u32);
 
-void UnitActorManager_SetAnimationFrame(W *w, O *o, u32 v)
+void UnitActorManager_SetAnimationFrame(ActorProjectionManagerAccess *manager, ActorAccess *actor, u32 frame)
 {
-    if (w->f5a8 == o) {
-        UnitActorManager_SetGroupAnimationFrame(w, v);
+    if (manager->projectionActor == actor) {
+        UnitActorManager_SetGroupAnimationFrame(manager, frame);
     } else {
-        UnitActor_SetAnimationFrame(o, (u16)v);
+        UnitActor_SetAnimationFrame(actor, (u16)frame);
     }
 }

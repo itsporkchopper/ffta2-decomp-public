@@ -1,7 +1,7 @@
 #include "types.h"
 extern u16 *func_020c0d74(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_0208a780(void *a, void *b, s32 c, s32 d, u32 e);
+extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, u32 e);
 extern u32 data_0211aa50[];
 u32 func_020c4200(u8 *o, u32 k, u32 nn)
 {
@@ -27,6 +27,6 @@ u32 func_020c4200(u8 *o, u32 k, u32 nn)
     o[0x24] = o[4];
     o[0x25] = o[5];
 sk:
-    func_0208a780(tmp, t, 2, n, data_0211aa50[k]);
+    Array_SortRecordsWithWorkspace(tmp, t, 2, n, data_0211aa50[k]);
     return n;
 }

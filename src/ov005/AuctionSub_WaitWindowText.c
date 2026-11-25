@@ -8,7 +8,7 @@ extern u32 Pad_GetPressed(void);
 extern s32 func_02053574(void *);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
-extern s32 func_020ca90c(s32, u8, u8);
+extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
 extern void func_020ca4ac(void);
 extern void Obj_FindById(void *);
 extern void func_0204ff50(void);
@@ -26,7 +26,7 @@ void AuctionSub_WaitWindowText(C *c)
         r = Pad_GetPressed();
         if (Touch_GetFlags() & 2) {
             if (Touch_GetPos(&x, &y) != 0) {
-                if (func_020ca90c(0, x, y) == 0) {
+                if (HitRects_HasOtherHitAt(0, x, y) == 0) {
                     func_020ca4ac();
                     r = 1;
                 }

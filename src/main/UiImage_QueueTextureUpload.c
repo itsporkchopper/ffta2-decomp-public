@@ -20,7 +20,7 @@ typedef struct {
     UiTextureUploadAccess *texture;
 } UiImageUploadAccess;
 
-extern void func_020a1670(s32 a, s32 b, s32 c, s32 d);
+extern void GraphicsTransfer_QueueBuffer(s32 a, s32 b, s32 c, s32 d);
 
 void UiImage_QueueTextureUpload(UiImageUploadAccess *image, s32 uploadIndex, s32 sourceAddress, s32 byteCount)
 {
@@ -31,5 +31,5 @@ void UiImage_QueueTextureUpload(UiImageUploadAccess *image, s32 uploadIndex, s32
     if (image->owner->f1c_1 != 0) {
         uploadIndex = image->owner->b12;
     }
-    func_020a1670(sourceAddress, byteCount * uploadIndex + texture->textureAddress, byteCount, 0);
+    GraphicsTransfer_QueueBuffer(sourceAddress, byteCount * uploadIndex + texture->textureAddress, byteCount, 0);
 }

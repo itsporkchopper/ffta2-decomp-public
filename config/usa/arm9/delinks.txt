@@ -2760,7 +2760,7 @@ src/main/NNS_SndHeapDestroy.c:
     complete
     .text       start:0x0201c508 end:0x0201c520
 
-src/main/func_0201ed04.c:
+src/main/String_CopyTerminated.c:
     complete
     .text       start:0x0201ed04 end:0x0201ed4c
 
@@ -6224,7 +6224,7 @@ src/main/func_02049578.c:
     complete
     .text       start:0x02049578 end:0x02049674
 
-src/main/func_0204aa60.c:
+src/main/Text_CountExpandedUnits.c:
     complete
     .text       start:0x0204aa60 end:0x0204ab30
 
@@ -6724,7 +6724,7 @@ src/main/func_02053788.c:
     complete
     .text       start:0x02053788 end:0x0205384c
 
-src/main/func_0204d344.c:
+src/main/Text_DrawLine.c:
     complete
     .text       start:0x0204d344 end:0x0204d4f8
 
@@ -6732,7 +6732,7 @@ src/main/func_020507e4.c:
     complete
     .text       start:0x020507e4 end:0x02050890
 
-src/main/func_02050890.c:
+src/main/UiScrollbar_InitDrawInfo.c:
     complete
     .text       start:0x02050890 end:0x020508f0
 
@@ -7020,7 +7020,7 @@ src/main/func_02057ca8.c:
     complete
     .text       start:0x02057ca8 end:0x02057d30
 
-src/main/func_020573dc.c:
+src/main/ObjBounds_Append.c:
     complete
     .text       start:0x020573dc end:0x02057430
 
@@ -10888,7 +10888,7 @@ src/main/func_0208ac30.c:
     complete
     .text       start:0x0208ac30 end:0x0208aca4
 
-src/main/func_0208a780.c:
+src/main/Array_SortRecordsWithWorkspace.c:
     complete
     .text       start:0x0208a780 end:0x0208a94c
 
@@ -13136,7 +13136,7 @@ src/main/func_0209ded0.c:
     complete
     .text       start:0x0209ded0 end:0x0209dee4
 
-src/main/func_020a1670.c:
+src/main/GraphicsTransfer_QueueBuffer.c:
     complete
     .text       start:0x020a1670 end:0x020a169c
 
@@ -13380,7 +13380,7 @@ src/main/func_020a2840.c:
     complete
     .text       start:0x020a2840 end:0x020a287c
 
-src/main/func_020a287c.c:
+src/main/UiTexture_UsesLocalizedPath.c:
     complete
     .text       start:0x020a287c end:0x020a28c8
 
@@ -13460,7 +13460,7 @@ src/main/UiTexture_Release.c:
     complete
     .text       start:0x020a2d04 end:0x020a2d50
 
-src/main/func_020a2d50.c:
+src/main/UiTexture_GetPixelHeapId.c:
     complete
     .text       start:0x020a2d50 end:0x020a2d98
 
@@ -13496,7 +13496,7 @@ src/main/func_020a48b0.c:
     complete
     .text       start:0x020a48b0 end:0x020a48ec
 
-src/main/func_020a35a0.c:
+src/main/UiTexture_ReleaseStorage.c:
     complete
     .text       start:0x020a35a0 end:0x020a362c
 
@@ -13682,7 +13682,7 @@ src/main/func_020a8748.c:
     complete
     .text       start:0x020a8748 end:0x020a87e8
 
-src/main/func_020a3ad8.c:
+src/main/UiResource_FindLayoutById.c:
     complete
     .text       start:0x020a3ad8 end:0x020a3b14
 
@@ -13706,7 +13706,7 @@ src/main/func_020a87e8.c:
     complete
     .text       start:0x020a87e8 end:0x020a88d8
 
-src/main/func_020a3b8c.c:
+src/main/UiResource_ResolveTexture.c:
     complete
     .text       start:0x020a3b8c end:0x020a3bac
 
@@ -13970,7 +13970,7 @@ src/main/func_020a6ce8.c:
     complete
     .text       start:0x020a6ce8 end:0x020a6e40
 
-src/main/func_020b01dc.c:
+src/main/UiText_MarkUpload.c:
     complete
     .text       start:0x020b01dc end:0x020b020c
 
@@ -14002,7 +14002,7 @@ src/main/func_020af750.c:
     complete
     .text       start:0x020af750 end:0x020af770
 
-src/main/func_020afa98.c:
+src/main/UiLayout_GetElementData.c:
     complete
     .text       start:0x020afa98 end:0x020afaa0
 
@@ -14010,11 +14010,11 @@ src/main/func_020afe10.c:
     complete
     .text       start:0x020afe10 end:0x020afe18
 
-src/main/func_020b03a8.c:
+src/main/UiText_RebuildBuffer.c:
     complete
     .text       start:0x020b03a8 end:0x020b0458
 
-src/main/func_020afb54.c:
+src/main/UiElement_SetDrawCallback.c:
     complete
     .text       start:0x020afb54 end:0x020afb64
 
@@ -14070,11 +14070,11 @@ src/main/func_020b18e4.c:
     complete
     .text       start:0x020b18e4 end:0x020b1908
 
-src/main/func_020afaa0.c:
+src/main/UiElement_GetLayoutRelativeX.c:
     complete
     .text       start:0x020afaa0 end:0x020afac4
 
-src/main/func_020afac4.c:
+src/main/UiElement_InitCallbackData.c:
     complete
     .text       start:0x020afac4 end:0x020afae8
 
@@ -14250,7 +14250,7 @@ src/main/func_020b0b98.c:
     complete
     .text       start:0x020b0b98 end:0x020b0ba4
 
-src/main/func_020b0ba4.c:
+src/main/UiImage_SetColorIndices.c:
     complete
     .text       start:0x020b0ba4 end:0x020b0bb8
 
@@ -14398,7 +14398,7 @@ src/main/func_020b28c4.c:
     complete
     .text       start:0x020b28c4 end:0x020b28f0
 
-src/main/func_020afe18.c:
+src/main/UiElement_GetAssociatedRecordSpan.c:
     complete
     .text       start:0x020afe18 end:0x020afe8c
 
@@ -14410,11 +14410,11 @@ src/main/func_020afd00.c:
     complete
     .text       start:0x020afd00 end:0x020afd68
 
-src/main/func_020afd68.c:
+src/main/UiElement_UpdateImagePolygonIds.c:
     complete
     .text       start:0x020afd68 end:0x020afdbc
 
-src/main/func_020afdbc.c:
+src/main/UiElement_ClearImagePolygonIds.c:
     complete
     .text       start:0x020afdbc end:0x020afe10
 
@@ -14430,11 +14430,11 @@ src/main/UiElement_InvokeDrawCallback.c:
     complete
     .text       start:0x020afae8 end:0x020afb54
 
-src/main/func_020afea8.c:
+src/main/UiText_InitElementData.c:
     complete
     .text       start:0x020afea8 end:0x020aff20
 
-src/main/func_020aff7c.c:
+src/main/UiText_GetBufferAddress.c:
     complete
     .text       start:0x020aff7c end:0x020affac
 
@@ -14450,7 +14450,7 @@ src/main/UiElement_InitChildList.c:
     complete
     .text       start:0x020b0e4c end:0x020b0ff4
 
-src/main/func_020b01b0.c:
+src/main/UiText_TestUploadMark.c:
     complete
     .text       start:0x020b01b0 end:0x020b01dc
 
@@ -14474,7 +14474,7 @@ src/main/UiElements_UpdateImageTextureBindings.c:
     complete
     .text       start:0x020b1754 end:0x020b17d0
 
-src/main/func_020aff20.c:
+src/main/UiText_ReleaseElementData.c:
     complete
     .text       start:0x020aff20 end:0x020aff7c
 
@@ -14634,11 +14634,11 @@ src/main/func_020b31e8.c:
     complete
     .text       start:0x020b31e8 end:0x020b3208
 
-src/main/func_020b35bc.c:
+src/main/UiList_PlayActionSound.c:
     complete
     .text       start:0x020b35bc end:0x020b3630
 
-src/main/func_020b3630.c:
+src/main/UiList_SendIndexedControlEvent.c:
     complete
     .text       start:0x020b3630 end:0x020b3684
 
@@ -14810,7 +14810,7 @@ src/main/Unit_CountAbilityRows.c:
     complete
     .text       start:0x020b6f4c end:0x020b6f68
 
-src/main/func_020a39c0.c:
+src/main/UiResource_QueueTexturePreloads.c:
     complete
     .text       start:0x020a39c0 end:0x020a3ad8
 
@@ -15962,7 +15962,7 @@ src/main/func_020cb50c.c:
     complete
     .text       start:0x020cb50c end:0x020cb560
 
-src/main/func_020ca85c.c:
+src/main/HitRects_FindFilteredIndexAt.c:
     complete
     .text       start:0x020ca85c end:0x020ca90c
 
@@ -15982,7 +15982,7 @@ src/main/func_020cb444.c:
     complete
     .text       start:0x020cb444 end:0x020cb494
 
-src/main/func_020ca90c.c:
+src/main/HitRects_HasOtherHitAt.c:
     complete
     .text       start:0x020ca90c end:0x020ca97c
 
@@ -21950,7 +21950,7 @@ src/main/Mem_AllocTailByCategory.c:
     complete
     .text       start:0x02030338 end:0x02030454
 
-src/main/func_020a4d00.c:
+src/main/UiRect_TestOverlap.c:
     complete
     .text       start:0x020a4d00 end:0x020a4d78
 
@@ -23442,7 +23442,7 @@ src/main/func_02045f50.c:
     complete
     .text       start:0x02045f50 end:0x02046a84
 
-src/main/func_0204d4f8.c:
+src/main/Text_BuildGlyphUpload.c:
     complete
     .text       start:0x0204d4f8 end:0x0204d684
 
@@ -24370,7 +24370,7 @@ src/main/Efx_UpdateInstancesByType.c:
     complete
     .text       start:0x02026fa0 end:0x02027338
 
-src/main/func_020508f0.c:
+src/main/UiScrollbar_Draw.c:
     complete
     .text       start:0x020508f0 end:0x02050d24
 

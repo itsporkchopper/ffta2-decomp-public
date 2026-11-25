@@ -1,8 +1,8 @@
 #include "types.h"
 extern void UnitActor_RebuildPaletteBuffer();
-typedef struct { u8 p[0xd8]; u16 fd8; } N;
-void UnitActor_SetPaletteDesaturationEnabled(void *a, N *n, s32 f)
+typedef struct { u8 p[0xd8]; u16 paletteEffectMode; } ActorPaletteModeAccess;
+void UnitActor_SetPaletteDesaturationEnabled(void *manager, ActorPaletteModeAccess *actor, s32 enabled)
 {
-    n->fd8 = (f != 0);
-    UnitActor_RebuildPaletteBuffer(a, n);
+    actor->paletteEffectMode = (enabled != 0);
+    UnitActor_RebuildPaletteBuffer(manager, actor);
 }

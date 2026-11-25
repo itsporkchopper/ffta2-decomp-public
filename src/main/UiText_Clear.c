@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_020aff20();
+extern void UiText_ReleaseElementData();
 
 void UiText_Clear(void *o)
 {
-    func_020aff20(o);
+    UiText_ReleaseElementData(o);
 }

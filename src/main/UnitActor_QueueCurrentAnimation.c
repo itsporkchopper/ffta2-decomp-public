@@ -7,21 +7,21 @@ extern u32 UnitActor_GetAnimationId(u32 a);
 extern u32 UnitActor_GetDirection(u32 a);
 extern void UnitActor_QueueAnimation(void *o, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 
-void UnitActor_QueueCurrentAnimation(void *o, u32 a)
+void UnitActor_QueueCurrentAnimation(void *manager, u32 actor)
 {
-    u32 f1, f2, r6;
-    UnitActor_QueueBattleTaskPause(o, a, 1);
-    if (UnitActor_IsAnimationLooping(a) != 0) {
-        f1 = 4;
+    u32 loopFlag, pauseFlag, animationId;
+    UnitActor_QueueBattleTaskPause(manager, actor, 1);
+    if (UnitActor_IsAnimationLooping(actor) != 0) {
+        loopFlag = 4;
     } else {
-        f1 = 0;
+        loopFlag = 0;
     }
-    if (UnitActor_IsAnimationPaused(a) != 0) {
-        f2 = 2;
+    if (UnitActor_IsAnimationPaused(actor) != 0) {
+        pauseFlag = 2;
     } else {
-        f2 = 0;
+        pauseFlag = 0;
     }
-    r6 = UnitActor_GetAnimationId(a);
-    UnitActor_QueueAnimation(o, a, r6, UnitActor_GetDirection(a), (u8)(f2 | f1), 0, 0);
-    UnitActor_QueueBattleTaskPause(o, a, 0);
+    animationId = UnitActor_GetAnimationId(actor);
+    UnitActor_QueueAnimation(manager, actor, animationId, UnitActor_GetDirection(actor), (u8)(pauseFlag | loopFlag), 0, 0);
+    UnitActor_QueueBattleTaskPause(manager, actor, 0);
 }

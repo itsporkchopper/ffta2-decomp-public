@@ -2,7 +2,7 @@
 typedef struct { u32 head; } H;
 extern H *func_020c9ef4(u32 o);
 extern void func_020c9f28(H *h, u32 n);
-extern void func_0208a780(void *a, void *b, s32 c, s32 d, u32 e);
+extern void Array_SortRecordsWithWorkspace(void *a, void *b, s32 c, s32 d, u32 e);
 extern u32 List_Prepend(u32 a, u32 b);
 extern u32 data_0211aa7c[];
 void func_020c4110(u32 o, s32 k)
@@ -20,7 +20,7 @@ b1:
 c1:
     if (h->head != 0) goto b1;
     cmp = data_0211aa7c[k];
-    func_0208a780(tmp, buf, 4, n, cmp);
+    Array_SortRecordsWithWorkspace(tmp, buf, 4, n, cmp);
     n--;
     goto c2;
 b2:

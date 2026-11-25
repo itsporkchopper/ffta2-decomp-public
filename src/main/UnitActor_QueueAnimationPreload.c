@@ -1,14 +1,14 @@
 #include "types.h"
 extern void *UnitActor_EnqueueCommand(void *a, void *n);
-typedef struct { u8 p[0x10]; u8 f10; u8 f11; u16 f12; u16 f14; } O;
-void UnitActor_QueueAnimationPreload(void *a, void *n, u16 c)
+typedef struct { u8 p[0x10]; u8 kind; u8 f11; u16 f12; u16 animationId; } AnimationPreloadCommandAccess;
+void UnitActor_QueueAnimationPreload(void *manager, void *actor, u16 animationId)
 {
-    O *o;
-    o = UnitActor_EnqueueCommand(a, n);
-    o->f10 = 0xd;
-    o = UnitActor_EnqueueCommand(a, n);
-    o->f10 = 3;
-    o->f14 = c;
-    o = UnitActor_EnqueueCommand(a, n);
-    o->f10 = 0xd;
+    AnimationPreloadCommandAccess *command;
+    command = UnitActor_EnqueueCommand(manager, actor);
+    command->kind = 0xd;
+    command = UnitActor_EnqueueCommand(manager, actor);
+    command->kind = 3;
+    command->animationId = animationId;
+    command = UnitActor_EnqueueCommand(manager, actor);
+    command->kind = 0xd;
 }

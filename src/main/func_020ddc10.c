@@ -91,7 +91,7 @@ extern Rec *UiElements_BuildFromLayout(void *p, void *g, s32 n, Obj *o);
 extern void *UiElement_FindById(void *p, s32 n);
 extern void func_020b0b84(void *p, s32 v);
 extern Dim *UiTexture_GetRect(void *a, s32 b);
-extern void func_020afb54(void *p, void *f, Obj *o, s32 c);
+extern void UiElement_SetDrawCallback(void *p, void *f, Obj *o, s32 c);
 extern void UiElement_SetVisibleWithChildren(void *p, s32 v);
 extern void UiText_Clear(void *p);
 extern void UiObj_SetRect(Obj *o, s32 a, s32 b, s32 c, s32 d);
@@ -163,7 +163,7 @@ s32 func_020ddc10(Obj *o, s32 *msg)
         o->f94 = dm->f2;
         o->f96 = dm->f6;
         p2 = UiElement_FindById(o->f24, ent->h2);
-        func_020afb54(p2, func_020dd5b8, o, (o->f85 == 0 ? 2 : 3) & 0xff);
+        UiElement_SetDrawCallback(p2, func_020dd5b8, o, (o->f85 == 0 ? 2 : 3) & 0xff);
         UiElement_SetVisibleWithChildren(UiElement_FindById(o->f24, ent->h4), 0);
         p2 = UiElement_FindById(o->f24, ent->h6);
         p2->f8 |= 0x40000000;

@@ -13,68 +13,68 @@ extern void MI_CpuCopy8(u32 a, u32 b, u32 c);
 
 typedef struct {
     u8 pad[0xd8];
-    u16 d8;
-    u16 da;
+    u16 paletteEffectMode;
+    u16 actorFlags;
     u8 pad2[0xe4 - 0xdc];
-    u32 e4;
-    u32 e8;
-    u16 ec;
-} O;
+    u32 paletteBuffer;
+    u32 sourcePalette;
+    u16 paletteByteCount;
+} ActorPaletteAccess;
 
-void UnitActor_UpdatePaletteEffects(O *o, u32 x)
+void UnitActor_UpdatePaletteEffects(ActorPaletteAccess *actor, u32 tintStrength)
 {
-    u32 a;
+    u32 paletteBuffer;
     u32 b;
-    u32 t;
-    u32 e;
-    u32 d;
-    a = o->e4;
-    b = x;
-    if (a == 0 || (b = o->e8) == 0) return;
-    if (o->da & 0x80) {
-        t = (u16)((s32)o->ec >> 1);
-        if (t != 0) {
-            Palette_PulseTint(a, b, t, 0x7fff);
-            UnitActor_BindPaletteOverride(o);
-            o->da &= ~0x200;
+    u32 colorCount;
+    u32 paletteByteCount;
+    u32 paletteEffectMode;
+    paletteBuffer = actor->paletteBuffer;
+    b = tintStrength;
+    if (paletteBuffer == 0 || (b = actor->sourcePalette) == 0) return;
+    if (actor->actorFlags & 0x80) {
+        colorCount = (u16)((s32)actor->paletteByteCount >> 1);
+        if (colorCount != 0) {
+            Palette_PulseTint(paletteBuffer, b, colorCount, 0x7fff);
+            UnitActor_BindPaletteOverride(actor);
+            actor->actorFlags &= ~0x200;
         }
-    } else if (!(o->da & 0x200)) {
-        e = o->ec;
-        d = o->d8;
-        t = (e << 15) >> 16;
-        switch (d) {
+    } else if (!(actor->actorFlags & 0x200)) {
+        paletteByteCount = actor->paletteByteCount;
+        paletteEffectMode = actor->paletteEffectMode;
+        colorCount = (paletteByteCount << 15) >> 16;
+        switch (paletteEffectMode) {
         case 1:
-            if (t == 0) break;
-            UnitActor_ResetPaletteBuffer(o, b, x);
-            UnitActor_UpdatePaletteOverride(o);
-            o->da |= 0x200;
+            if (colorCount == 0) break;
+            UnitActor_ResetPaletteBuffer(actor, b, tintStrength);
+            UnitActor_UpdatePaletteOverride(actor);
+            actor->actorFlags |= 0x200;
             break;
         case 2:
-            if (t == 0) break;
-            func_020489bc(a, b, x, t);
-            UnitActor_UpdatePaletteOverride(o);
+            if (colorCount == 0) break;
+            func_020489bc(paletteBuffer, b, tintStrength, colorCount);
+            UnitActor_UpdatePaletteOverride(actor);
             break;
         case 3:
-            if (t == 0) break;
-            func_020489dc(a, b, x, t);
-            UnitActor_UpdatePaletteOverride(o);
+            if (colorCount == 0) break;
+            func_020489dc(paletteBuffer, b, tintStrength, colorCount);
+            UnitActor_UpdatePaletteOverride(actor);
             break;
         case 4:
-            if (t == 0) break;
-            func_020489fc(a, b, x, t);
-            UnitActor_UpdatePaletteOverride(o);
+            if (colorCount == 0) break;
+            func_020489fc(paletteBuffer, b, tintStrength, colorCount);
+            UnitActor_UpdatePaletteOverride(actor);
             break;
         case 5:
-            if (t == 0) break;
-            func_02048a1c(a, b, x, t);
-            UnitActor_UpdatePaletteOverride(o);
+            if (colorCount == 0) break;
+            func_02048a1c(paletteBuffer, b, tintStrength, colorCount);
+            UnitActor_UpdatePaletteOverride(actor);
             break;
         default:
-            MI_CpuCopy8(b, a, e);
-            UnitActor_UpdatePaletteOverride(o);
-            o->da |= 0x200;
+            MI_CpuCopy8(b, paletteBuffer, paletteByteCount);
+            UnitActor_UpdatePaletteOverride(actor);
+            actor->actorFlags |= 0x200;
             break;
         }
     }
-    o->da &= ~0x2000;
+    actor->actorFlags &= ~0x2000;
 }

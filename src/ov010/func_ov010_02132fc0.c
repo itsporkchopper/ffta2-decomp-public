@@ -27,7 +27,7 @@ extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
 extern W *UiElement_FindById(void *a, u32 b);
 extern void func_020afbc0(void *a, u32 b);
-extern void func_020afd68(void *a);
+extern void UiElement_UpdateImagePolygonIds(void *a);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
 u32 func_ov010_02132fc0(u8 *a, u32 *b)
@@ -48,7 +48,7 @@ u32 func_ov010_02132fc0(u8 *a, u32 *b)
     case 8: {
         W *w = UiElement_FindById(a + 0x24, 0);
         func_020afbc0(w, gTitle->w104 & 0xff);
-        func_020afd68(w);
+        UiElement_UpdateImagePolygonIds(w);
         break;
     }
     default:

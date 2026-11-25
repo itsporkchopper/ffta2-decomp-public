@@ -55,17 +55,17 @@ typedef struct {
     u32 f1c_2 : 1;
 } UiElementStorageAccess;
 
-extern UiLayoutHeaderAccess *func_020a3ad8(u32 a, u32 b);
-extern UiElementDescriptorAccess *func_020afa98();
+extern UiLayoutHeaderAccess *UiResource_FindLayoutById(u32 a, u32 b);
+extern UiElementDescriptorAccess *UiLayout_GetElementData();
 extern s32 UiElement_GetRuntimeSize(u32 t);
 extern s32 UiElement_GetDescriptorSize(u32 t);
 extern UiElementAccess **Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern void func_020afac4(UiElementAccess *e, u32 a);
-extern void func_020afea8(UiElementAccess *e, u32 a);
+extern void UiElement_InitCallbackData(UiElementAccess *e, u32 a);
+extern void UiText_InitElementData(UiElementAccess *e, u32 a);
 extern void UiImage_InitFromDescriptor(UiElementAccess *e, u32 a, s32 k);
 extern void UiElement_InitChildList(UiElementAccess *e, u32 a, u32 x);
-extern u16 func_020afe18(UiElementAccess *e);
+extern u16 UiElement_GetAssociatedRecordSpan(UiElementAccess *e);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
@@ -84,14 +84,14 @@ UiLayoutHeaderAccess *UiElements_BuildFromLayout(UiElementStorageAccess *storage
     s32 signedStorageSize;
     s32 elementCount;
 
-    layout = func_020a3ad8(resource, id);
+    layout = UiResource_FindLayoutById(resource, id);
     imageIndex = 0;
     if (layout == 0) {
         return 0;
     }
     elementCount = layout->elementCount;
     storageSize = elementCount * 4;
-    descriptor = func_020afa98(layout);
+    descriptor = UiLayout_GetElementData(layout);
     i = 0;
     goto c1;
 b1:
@@ -113,7 +113,7 @@ c1:
     storage->f14 = layout->b1 << 15;
     storage->resource = resource;
     storage->f1c_2 = 0;
-    descriptor = func_020afa98(layout);
+    descriptor = UiLayout_GetElementData(layout);
     element = (UiElementAccess *)((u8 *)storage->elements + elementCount * 4);
     i = 0;
     goto c2;
@@ -139,10 +139,10 @@ b2:
         ((volatile UiElementAccess *)element)->f29 = 0;
         switch (descriptor->kind) {
         case 1:
-            func_020afac4(element, resource);
+            UiElement_InitCallbackData(element, resource);
             break;
         case 3:
-            func_020afea8(element, resource);
+            UiText_InitElementData(element, resource);
             break;
         case 2:
             UiImage_InitFromDescriptor(element, resource, imageIndex);
@@ -163,7 +163,7 @@ c2:
 b3:
     currentElement = storage->elements[i];
     if (currentElement->kind == 1) {
-        currentElement->h1e = func_020afe18(currentElement);
+        currentElement->h1e = UiElement_GetAssociatedRecordSpan(currentElement);
     }
     i++;
 c3:
