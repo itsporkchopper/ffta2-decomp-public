@@ -1,0 +1,121 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+  "source_records": [
+    {
+      "owner": "ClanPub_ProcessState",
+      "source_path": "src/ov007/ClanPub_ProcessState.c",
+      "sha256": "c48207910cdcd7856dcf078b3e9c422c573bdebef91bc7fe120acdf7a6f0a900",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_HandleMessage",
+      "source_path": "src/ov007/ClanPub_HandleMessage.c",
+      "sha256": "542cba639756751b8ebd4009b2cfe0b8a516abb21172570badf6ab29cd8105cf",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_Create",
+      "source_path": "src/ov007/ClanPub_Create.c",
+      "sha256": "636a65bc6e3fc24d45a06c72d011f85395e33e120ebae445300acf6b04c46e63",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_GetCloseStatus",
+      "source_path": "src/ov007/ClanPub_GetCloseStatus.c",
+      "sha256": "5153f57726d626d22411e17e35e08b3eb6442c55b8a69245174010b98e72e2de",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_CopySnapshot",
+      "source_path": "src/ov007/ClanPub_CopySnapshot.c",
+      "sha256": "7b8e3c386d6273f3fb38b7f522d291f524e58fbad1301eb3a007bae9fe6887ec",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_DestroyIfClosed",
+      "source_path": "src/ov007/ClanPub_DestroyIfClosed.c",
+      "sha256": "ba7271f89d83b896d0d1c35e66cdf444e995aad67d9d3e79e829df6fdc2c6a75",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_CopyEntryPrefixes",
+      "source_path": "src/ov007/ClanPub_CopyEntryPrefixes.c",
+      "sha256": "a30b6f97449543b16a9ce886df3406d0b632461adb85fa600e7e376e772280e6",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_GetSelectedEntryIndex",
+      "source_path": "src/ov007/ClanPub_GetSelectedEntryIndex.c",
+      "sha256": "f5ffd48cfd073fe5c791eed0be7c02614f3c47dfb2ffc7f65ebdcd259a479cab",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_CopyWorkingEntrySlots",
+      "source_path": "src/ov007/ClanPub_CopyWorkingEntrySlots.c",
+      "sha256": "4399dd3edfba7a01df5600529be4546a4e04e6056c03e13cbb80fd8556806793",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_SetWorkingEntrySlots",
+      "source_path": "src/ov007/ClanPub_SetWorkingEntrySlots.c",
+      "sha256": "c21e853948f0cfa976c1755e1da7eb70c53c6fe22158a04967e9d31e54a53d22",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_CopySlotEvaluationCodes",
+      "source_path": "src/ov007/ClanPub_CopySlotEvaluationCodes.c",
+      "sha256": "ce74686cb28191c82c02d6c3fc3151d42f17765cca361e8b5848b15eab37e2d0",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_HasValueInOtherEntries",
+      "source_path": "src/ov007/ClanPub_HasValueInOtherEntries.c",
+      "sha256": "3d49725e1bea2365eff4fb7d30549a00fd5250985007eae1c37205fd75eab4d1",
+      "unchanged": true
+    }
+  ],
+  "proposed": [
+    {
+      "path": "ov007/ClanPub_CopyEntryPrefixes.c",
+      "sha256": "0f199be439309f3d81b6de94b5ea2db325fa2358bead4ed995823e0f95f40d51"
+    },
+    {
+      "path": "ov007/ClanPub_CopySlotEvaluationCodes.c",
+      "sha256": "122a298915bddb3098c11f52592f071e153e97ef413c8e4d7152999caaba097a"
+    },
+    {
+      "path": "ov007/ClanPub_CopyWorkingEntrySlots.c",
+      "sha256": "4285e681127393ea87edfd74e0245e7d63db47556ed52feb3b15fb2a2350272c"
+    },
+    {
+      "path": "ov007/ClanPub_Create.c",
+      "sha256": "d892d5d08fad8831eee1fd78a0ca710190c224d1b9b85e5ca27d856ce264c621"
+    },
+    {
+      "path": "ov007/ClanPub_DestroyIfClosed.c",
+      "sha256": "d70fd7b27c3517d32bd25ff615c63aab694cc27c7a0c1f3c9f81260ca84e04dd"
+    },
+    {
+      "path": "ov007/ClanPub_GetCloseStatus.c",
+      "sha256": "afef0af6c0e4feabf2dc12d65a9d88cd52dbc99d9a80001ed2b3f74c89cfdc92"
+    },
+    {
+      "path": "ov007/ClanPub_HandleMessage.c",
+      "sha256": "4e35ed4c20cf3d9ecdb7d6c4f0bd6a4a44743f10adae7e46f00f1681fdc0266b"
+    },
+    {
+      "path": "ov007/ClanPub_HasValueInOtherEntries.c",
+      "sha256": "874261ac5bc576239ef0a973d7a22024d3be9677bd1465b2740c1f9547ed2b5d"
+    },
+    {
+      "path": "ov007/ClanPub_ProcessState.c",
+      "sha256": "f887c16983a98c4c6a3d5b8a571336a36f4e65297d64b9955f0cfc33a50b9860"
+    },
+    {
+      "path": "ov007/ClanPub_SetWorkingEntrySlots.c",
+      "sha256": "9987dd600b9ad3edfc6635f22a82dbe03cdd76b30f9a43283ff47c1209a76fee"
+    }
+  ],
+  "native_output_sha256": "a6a961d63d394c2d002f69e7b6fc6ece55d36c670ef6a3806878d258a669273b"
+}

@@ -94,3 +94,5 @@ output; independent semantic review establishes whether the names are right.
 [Sound player array and Auction input rectangles](evidence-2026-11-25-nns-players-auction-input.md) records the 1,152-byte NNS owner with retained member views and the 96-byte rectangle table.
 
 [Party Menu operations](evidence-2026-11-25-party-menu.md) records 13 names, three open functions and six preserved historical holds.
+
+[Clan Pub operation bindings](evidence-2026-11-25-clan-pub-bindings.md) records 68 primary bindings, two associated tags and the exact reviewed [scope map](clan_pub_locals_01_map.tsv).
