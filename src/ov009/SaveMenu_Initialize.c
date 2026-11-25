@@ -57,9 +57,9 @@ extern void *UiObj_Create(s32 a, s32 b, void *f, s32 c);
 extern void func_0201f698(s32 a);
 extern s32 func_0210cf9c(void *p);
 extern u32 CARD_GetBackupTotalSize(void);
-extern void func_ov009_0213350c(void);
+extern void SaveMenu_HandleWindowMessage(void);
 
-u32 func_ov009_02133684(C *c)
+u32 SaveMenu_Initialize(C *c)
 {
     L l;
     S s;
@@ -119,7 +119,7 @@ u32 func_ov009_02133684(C *c)
         c->cb(one);
     }
     func_020e0f28();
-    gSaveMenu->w4 = (u32)UiObj_Create(0, 0x1c4, func_ov009_0213350c, 0);
+    gSaveMenu->w4 = (u32)UiObj_Create(0, 0x1c4, SaveMenu_HandleWindowMessage, 0);
     one = 1;
     for (;;) {
         if (FileEntry_AreAllDone()) break;

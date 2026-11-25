@@ -31,9 +31,9 @@ extern void HitRects_Register(void *p);
 extern void HitRects_Unregister(void *p);
 extern void UiTextPanel_HideById(u32 v);
 extern void func_020b1834(void *p);
-extern void func_ov009_02132fc0(void);
+extern void SaveMenu_UpdateSlotRow(void);
 
-u32 func_ov009_0213350c(A *a, u32 *b)
+u32 SaveMenu_HandleWindowMessage(A *a, u32 *b)
 {
     u32 v;
     W *w;
@@ -60,7 +60,7 @@ u32 func_ov009_0213350c(A *a, u32 *b)
             break;
         }
         UiText_SetMessage(w, s, 0);
-        UiList_SetItemDrawCallback(a->p7c, func_ov009_02132fc0);
+        UiList_SetItemDrawCallback(a->p7c, SaveMenu_UpdateSlotRow);
         UiObj_ShowTree(a);
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, 1, 0x23de, 0);

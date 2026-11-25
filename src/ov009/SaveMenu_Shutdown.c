@@ -41,7 +41,7 @@ extern void GraphicsHeap_Shutdown(void);
 extern void func_020cab94(void);
 extern void SoftReset_ClearInhibit(s32 a);
 
-void func_ov009_021339fc(C *c)
+void SaveMenu_Shutdown(C *c)
 {
     s32 one;
     void *p;

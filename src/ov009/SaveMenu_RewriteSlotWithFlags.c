@@ -50,29 +50,29 @@ extern u8 data_ov009_02134e62[];
 extern void func_0201e698(C *, u32, u32, u32, u32, u32, u32);
 extern s32 func_0210cee4(void);
 extern s32 func_0210ced4(void);
-extern s32 func_ov009_02133bcc(C *c, s32 a, s32 b);
+extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern void func_0210dd04(C *c, u32 a);
 extern s32 func_0210d550(void *buf);
 extern s32 func_0210d59c(void *e, void *p);
-extern void func_ov009_021341e0(C *c, u32 *p, s32 idx, u32 flag);
+extern void SaveMenu_HandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 func_0210d674(void *e, s32 a);
 extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
 extern void BitArray_Set(void *p, u32 a, u32 b);
 extern s32 func_0210d6c4(void *b);
-extern u32 func_ov009_021349a4(C *c, u32 a, u32 b);
+extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
 extern void func_0210d6f4(void *a, void *b);
 extern s32 func_0210d770(C *c, s32 k, void *p, void *q);
-extern void func_ov009_02133ddc(C *c, u32 *p, s32 k);
+extern void SaveMenu_HandleWriteError(C *c, u32 *p, s32 k);
 extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
 extern void func_ov009_02133db0(C *c, u32 a);
 extern void func_0210cef4(s8 a);
 extern void func_0210ceb4(s32 a);
 
-u32 func_ov009_0213456c(C *c)
+u32 SaveMenu_RewriteSlotWithFlags(C *c)
 {
     s32 k;
     s32 idx;
@@ -88,7 +88,7 @@ u32 func_ov009_0213456c(C *c)
     func_0201e698(c, 0xcb94, 0x40, 1, 0, 0, 0);
     idx = func_0210cee4();
     for (;;) {
-        idx = func_ov009_02133bcc(c, func_0210ced4(), idx);
+        idx = SaveMenu_SelectSlot(c, func_0210ced4(), idx);
         if (idx < 0) {
             if (func_0201e554(c, 0xcb95, 0x40, 0, 0, 0) == 0) {
                 c->cb(8);
@@ -105,7 +105,7 @@ u32 func_ov009_0213456c(C *c)
         n = func_0210d550(b);
         b = &b[n];
         if (func_0210d59c(b, &local14) == 0) {
-            func_ov009_021341e0(c, &local10, idx, 0);
+            SaveMenu_HandleSlotReadError(c, &local10, idx, 0);
             return 3;
         }
         x = func_0210d674(b, idx);
@@ -125,7 +125,7 @@ u32 func_ov009_0213456c(C *c)
                     return 4;
                 }
             }
-            func_ov009_021341e0(c, &local10, idx, y == 1);
+            SaveMenu_HandleSlotReadError(c, &local10, idx, y == 1);
             continue;
         }
         saved = data_ov009_02134e64;
@@ -143,16 +143,16 @@ u32 func_ov009_0213456c(C *c)
         b->hA = idx;
         gSaveMenu->w2c = 1;
         Text_SetPrimaryArgument(idx + 1);
-        local10 = func_ov009_021349a4(c, 0x90a5, 0x40);
+        local10 = SaveMenu_OpenMessageWindow(c, 0x90a5, 0x40);
         b->rec[k].d = b->rec[x].d;
         b->rec[k].d.h1c |= 0x8000;
         func_0210d6f4(data_ov009_02134e68, saved + 8);
         if (func_0210d770(c, k, data_ov009_02134e68, data_ov009_02134e62) == 1) {
-            func_ov009_02133ddc(c, &local10, k);
+            SaveMenu_HandleWriteError(c, &local10, k);
             return 4;
         }
         if (func_0210d828(c, b, (n + 1) & 1, data_ov009_02134e62) == 1) {
-            func_ov009_02133ddc(c, &local10, k);
+            SaveMenu_HandleWriteError(c, &local10, k);
             return 4;
         }
         gSaveMenu->e[idx].d = b->rec[k].d;

@@ -13,12 +13,14 @@ typedef struct {
 } G;
 
 extern G *gSaveMenu;
+extern void Obj_CloseAndDestroy(u32 a, u32 b, u32 c);
 extern void func_0210dd04(u32 a, u32 b);
 extern void Text_SetPrimaryArgument(u32 a);
 extern void func_ov009_02133db0(u32 a, u32 b);
 
-void func_ov009_021341e0(u32 a, u32 b, s32 idx, u32 flag)
+void SaveMenu_CloseAndHandleSlotReadError(u32 a, u32 b, s32 idx, u32 flag)
 {
+    Obj_CloseAndDestroy(a, b, 0);
     if (flag != 0) {
         func_0210dd04(a, 0x90ab);
     }

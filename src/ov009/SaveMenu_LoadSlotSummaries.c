@@ -39,7 +39,7 @@ extern s32 func_0210cee4(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 
 #pragma opt_strength_reduction off
-void func_ov009_02134a5c(C *self, s32 *out)
+void SaveMenu_LoadSlotSummaries(C *self, s32 *out)
 {
     s32 a;
     s32 b;

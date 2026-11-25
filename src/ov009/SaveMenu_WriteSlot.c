@@ -49,7 +49,7 @@ extern u8 data_ov009_02134e62[];
 
 extern s32 func_0210cee4(void);
 extern s32 func_0210ced4(void);
-extern s32 func_ov009_02133bcc(C *c, s32 a, s32 b);
+extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern void func_0210dd04(C *c, u32 a);
@@ -60,16 +60,16 @@ extern void func_0210d798(void *p, u32 a);
 extern void *SaveData_GetMainBlock(void);
 extern void func_02113fac(void);
 extern void func_02113fc0(void);
-extern void func_ov009_021341e0(C *c, u32 *p, s32 idx, u32 flag);
+extern void SaveMenu_HandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 func_0210d674(void *e, s32 a);
 extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0210d93c(C *c, s32 x, void *p, void *q);
 extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
 extern s32 func_0210d6c4(void *b);
-extern u32 func_ov009_021349a4(C *c, u32 a, u32 b);
+extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
 extern void func_0210d6f4(void *a, void *b);
 extern s32 func_0210d770(C *c, s32 k, void *p, void *q);
-extern void func_ov009_02133ddc(C *c, u32 *p, s32 k);
+extern void SaveMenu_HandleWriteError(C *c, u32 *p, s32 k);
 extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
 extern void func_ov009_02133db0(C *c, u32 a);
 extern void func_0210cef4(s8 a);
@@ -91,7 +91,7 @@ u32 SaveMenu_WriteSlot(C *c)
 
     idx = func_0210cee4();
     for (;;) {
-        idx = func_ov009_02133bcc(c, func_0210ced4(), idx);
+        idx = SaveMenu_SelectSlot(c, func_0210ced4(), idx);
         if (idx < 0) {
             return 0;
         }
@@ -140,23 +140,23 @@ u32 SaveMenu_WriteSlot(C *c)
             v = 0x90a5;
         }
         Text_SetPrimaryArgument(idx + 1);
-        local8 = func_ov009_021349a4(c, v, 0x40);
+        local8 = SaveMenu_OpenMessageWindow(c, v, 0x40);
         d = &b->rec[k].d;
         func_0210d798(d, 4);
         func_0210d6f4(data_ov009_02134e68, SaveData_GetMainBlock());
         func_02113fac();
         if (func_0210d770(c, k, data_ov009_02134e68, data_ov009_02134e62) == 1) {
-            func_ov009_02133ddc(c, &local8, k);
+            SaveMenu_HandleWriteError(c, &local8, k);
             return 4;
         }
         if (func_0210d828(c, b, (n + 1) & 1, data_ov009_02134e62) == 1) {
-            func_ov009_02133ddc(c, &local8, k);
+            SaveMenu_HandleWriteError(c, &local8, k);
             return 4;
         }
         if (flag != 0) {
             b->count = 0;
             if (func_0210d828(c, b, n, data_ov009_02134e62) == 1) {
-                func_ov009_02133ddc(c, &local8, k);
+                SaveMenu_HandleWriteError(c, &local8, k);
                 return 4;
             }
         }

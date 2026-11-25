@@ -7,11 +7,11 @@ src/ov009/func_ov009_02133478.c:
     complete
     .text       start:0x02133478 end:0x0213350c
 
-src/ov009/func_ov009_02133684.c:
+src/ov009/SaveMenu_Initialize.c:
     complete
     .text       start:0x02133684 end:0x021339fc
 
-src/ov009/func_ov009_021339fc.c:
+src/ov009/SaveMenu_Shutdown.c:
     complete
     .text       start:0x021339fc end:0x02133bcc
 
@@ -19,11 +19,11 @@ src/ov009/func_ov009_02133db0.c:
     complete
     .text       start:0x02133db0 end:0x02133ddc
 
-src/ov009/func_ov009_02133ddc.c:
+src/ov009/SaveMenu_HandleWriteError.c:
     complete
     .text       start:0x02133ddc end:0x02133e14
 
-src/ov009/func_ov009_021349a4.c:
+src/ov009/SaveMenu_OpenMessageWindow.c:
     complete
     .text       start:0x021349a4 end:0x02134a5c
 
@@ -35,11 +35,11 @@ src/ov009/SaveMenu_LoadSlot.c:
     complete
     .text       start:0x021342b4 end:0x0213456c
 
-src/ov009/func_ov009_02134168.c:
+src/ov009/SaveMenu_CloseAndHandleSlotReadError.c:
     complete
     .text       start:0x02134168 end:0x021341e0
 
-src/ov009/func_ov009_021341e0.c:
+src/ov009/SaveMenu_HandleSlotReadError.c:
     complete
     .text       start:0x021341e0 end:0x02134248
 
@@ -51,26 +51,26 @@ src/ov009/SaveMenu_Main.c:
     complete
     .text       start:0x02134c90 end:0x02134df0
 
-src/ov009/func_ov009_0213350c.c:
+src/ov009/SaveMenu_HandleWindowMessage.c:
     complete
     .text       start:0x0213350c end:0x02133684
 
-src/ov009/func_ov009_02134a5c.c:
+src/ov009/SaveMenu_LoadSlotSummaries.c:
     complete
     .text       start:0x02134a5c end:0x02134c7c
 
-src/ov009/func_ov009_02134248.c:
+src/ov009/SaveMenu_SanitizeMetadataByteArrays.c:
     complete
     .text       start:0x02134248 end:0x021342b4
 
-src/ov009/func_ov009_02133bcc.c:
+src/ov009/SaveMenu_SelectSlot.c:
     complete
     .text       start:0x02133bcc end:0x02133db0
 
-src/ov009/func_ov009_02132fc0.c:
+src/ov009/SaveMenu_UpdateSlotRow.c:
     complete
     .text       start:0x02132fc0 end:0x02133478
 
-src/ov009/func_ov009_0213456c.c:
+src/ov009/SaveMenu_RewriteSlotWithFlags.c:
     complete
     .text       start:0x0213456c end:0x021349a4

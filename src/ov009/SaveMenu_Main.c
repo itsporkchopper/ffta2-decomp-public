@@ -11,8 +11,8 @@ extern G *gSaveMenu;
 extern s8 data_ov009_02134e60;
 
 extern void func_0210ceb4(s32 a);
-extern void func_ov009_02133684(C *c);
-extern void func_ov009_02134a5c(C *c, s32 *out);
+extern void SaveMenu_Initialize(C *c);
+extern void SaveMenu_LoadSlotSummaries(C *c, s32 *out);
 extern void SndPlayer_FadeVolume(s32 a, s32 b, s32 c);
 extern void SndPlayer_Start(s32 a, s32 b);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
@@ -20,11 +20,11 @@ extern s32 func_0208a5bc(void);
 extern s32 func_0210ced4(void);
 extern u32 SaveMenu_LoadSlot(C *c);
 extern u32 SaveMenu_WriteSlot(C *c);
-extern u32 func_ov009_0213456c(C *c);
+extern u32 SaveMenu_RewriteSlotWithFlags(C *c);
 extern void func_0210dd04(C *c, u32 a);
 extern void func_ov009_02134c7c(C *c, u32 a);
 extern s32 func_0210d460(void);
-extern void func_ov009_021339fc(C *c);
+extern void SaveMenu_Shutdown(C *c);
 
 s8 SaveMenu_Main(C *c)
 {
@@ -32,8 +32,8 @@ s8 SaveMenu_Main(C *c)
     s32 r;
 
     func_0210ceb4(0);
-    func_ov009_02133684(c);
-    func_ov009_02134a5c(c, &local);
+    SaveMenu_Initialize(c);
+    SaveMenu_LoadSlotSummaries(c, &local);
     SndPlayer_FadeVolume(gSaveMenu->w30, 1, 0x64);
     SndPlayer_Start(gSaveMenu->w30, 0);
     func_0208a55c(0x20, 0x1e, 0);
@@ -52,7 +52,7 @@ s8 SaveMenu_Main(C *c)
             SaveMenu_WriteSlot(c);
             break;
         case 2:
-            func_ov009_0213456c(c);
+            SaveMenu_RewriteSlotWithFlags(c);
             break;
         }
         break;
@@ -70,6 +70,6 @@ s8 SaveMenu_Main(C *c)
         }
         break;
     }
-    func_ov009_021339fc(c);
+    SaveMenu_Shutdown(c);
     return data_ov009_02134e60;
 }
