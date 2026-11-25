@@ -1,0 +1,129 @@
+{
+  "before_head": "fa4b1f2a9a6466f12d12272bb014e1df0346d6ba",
+  "table_sha256": "a81b0183a4d468aca38f102d423e1d50eb525a7d2d5ecc5b2651cc3bc24e1192",
+  "independent_verdict_sha256": "0c1b2f238f6854eae80f98601ff502347b7bc016d50c13c60dc7b06c5608a68c",
+  "exact_projected_paths": 7710,
+  "source_tokens": 54,
+  "native": [
+    {
+      "owner": "SaveMenu_LoadSlot",
+      "path": "src/ov009/SaveMenu_LoadSlot.c",
+      "source_sha256": "754803019f629f354ec5c8126178da13b2e0699dede28268c63d0a9454a5fa6b",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "9cc26912faa4d0fde854e277b0987252db6906ccd14d8398045bb3d581bcb805"
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "path": "src/ov009/SaveMenu_Main.c",
+      "source_sha256": "e9029283d4c5a1dfabbb2589e2dac3b50c9b3594b744cfe5e121b14ee2299c69",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "c1c318ce88a8e605b5ef5f710dba9e4fe0e8f71f1f3e184a115de1dfb8074f03"
+    },
+    {
+      "owner": "SaveMenu_WriteSlot",
+      "path": "src/ov009/SaveMenu_WriteSlot.c",
+      "source_sha256": "b40866db19295972ca3d14a4fbeeb7c64ebee78e962cb10c4e5a6a7c41278312",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "93b37acb2b7d741bc3766bad2cf3b2b0a2c1a936ca912b04c45dfaf76631cdd6"
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "path": "src/ov009/SaveMenu_UpdateSlotRow.c",
+      "source_sha256": "c88b9780c8c5850d1f743572b5f7ba2f7308c72443c1dbf9ba0b99d24f5249aa",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "70f56d5a39b8002ee70cf60dbc31747244b6c91fe350abd693fd561b1bad43b5"
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "path": "src/ov009/SaveMenu_HandleWindowMessage.c",
+      "source_sha256": "ebeb6974fe097d6977343aabd2ac318870ce86074adce24b55e7b7f3290d97ec",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "8cb67f1884735ddbd83ce8be9b1f06478a39858f0555a3bd41de89e558567629"
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "path": "src/ov009/SaveMenu_Initialize.c",
+      "source_sha256": "b467938f54bae74e270838c158dc552df52e2e13e9cdd976de979955d6c305e2",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "140d48f63fc8d500a78a41776f86c34cfc7115d81010c9bbb17cdc00dbe16e10"
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "path": "src/ov009/SaveMenu_Shutdown.c",
+      "source_sha256": "cb65a7086af03a36dc55e5b6d5636c334ca11097c9b99aad8e48ba4967e82390",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "78b39c0a8f1f792475e76f88cc1edc2d45856e8c50cdb76c715efe98b20c0f1f"
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "path": "src/ov009/SaveMenu_SelectSlot.c",
+      "source_sha256": "808619507edd2677cc39425a627f797486c6459d5215748557a3d2fb37bcff43",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "32f3d8dd1fae7fb18227cb733da507e4e1532a7e39ec8894009492c3c80700b3"
+    },
+    {
+      "owner": "SaveMenu_HandleWriteError",
+      "path": "src/ov009/SaveMenu_HandleWriteError.c",
+      "source_sha256": "c602ec01b41124732ee2f3b75c71f782d173f5a0499060f520cd50d88b06cdd9",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "2cb20289f348cb64a7bdd7719a05cc0ac54ebc16a4092507ae5b745819925ce2"
+    },
+    {
+      "owner": "SaveMenu_CloseAndHandleSlotReadError",
+      "path": "src/ov009/SaveMenu_CloseAndHandleSlotReadError.c",
+      "source_sha256": "54e32ca03f5edc0d6dddbaa910e2b6650aa9279ae51594d7e3f53828a0c823da",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "57e69f0701d7a352c1cfc3e255a234e321cfe117e3e2b4fc1b07b316339edfed"
+    },
+    {
+      "owner": "SaveMenu_HandleSlotReadError",
+      "path": "src/ov009/SaveMenu_HandleSlotReadError.c",
+      "source_sha256": "e0a3a3a5b41c6e40296d0227304afd581d1443dc6a4bb945118202f9b80df659",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "56b2cdca189e14d000dd40f9c12d28dd60b895314029e4ead9825bb016d05f40"
+    },
+    {
+      "owner": "SaveMenu_SanitizeMetadataByteArrays",
+      "path": "src/ov009/SaveMenu_SanitizeMetadataByteArrays.c",
+      "source_sha256": "9085f7f0317498b322e3359143574279dc7225bfd593a11d2b19bf79d97f1067",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "f6c6aa478c39bf0ea29331aaa2162d58063925ca7b8d8ca7d58550b6683cb261"
+    },
+    {
+      "owner": "SaveMenu_RewriteSlotWithFlags",
+      "path": "src/ov009/SaveMenu_RewriteSlotWithFlags.c",
+      "source_sha256": "28d734bcd1a1155378ab52afc0397cd2f15f7f2fa956d6017578fd86ed55033d",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "95f5dd5f71c8b1e73615e398d70688d2b522eb9f4cbadde3f2acaf5d929aba75"
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "path": "src/ov009/SaveMenu_OpenMessageWindow.c",
+      "source_sha256": "1846cfb1d9af5631bc9aadd437d69867fbea703feed90cf2ef6f2c22fc640566",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "5e71ef8024c8e80958792db14eb76d26b57103de83f505cd0dca0773645abead"
+    },
+    {
+      "owner": "SaveMenu_LoadSlotSummaries",
+      "path": "src/ov009/SaveMenu_LoadSlotSummaries.c",
+      "source_sha256": "3ca57766534c53262817e33de5b43c27575cbce0d554b2f374184031cfa8da15",
+      "exit_code": 0,
+      "match": true,
+      "log_sha256": "0b6e6aeac0776ac8ce5aefa239f387b9fae6687e89e34c161af296170d9a1f96"
+    }
+  ]
+}

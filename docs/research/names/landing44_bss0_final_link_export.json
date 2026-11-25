@@ -1,0 +1,53 @@
+{
+  "baseline_export_sha256": "eba834aec5412a4e97f70fd9544c6b26125e75fd6cd218044bdb67c1102f1592",
+  "linked_elf_sha256": "122e7cb9286edd8cdcc4265e7c968644aaad13db2145ec0c0d9a33511cd378c2",
+  "linked_export_sha256": "1761651d36bc1a92e3cfafe19837b5d6c2c4873c75570920c36010ebc1d60761",
+  "other_exact_exports": 676,
+  "verified_exports": [
+    [
+      "gNnsPlayers",
+      34751012,
+      1152,
+      "OBJECT",
+      "GLOBAL",
+      "DEFAULT",
+      "4"
+    ],
+    [
+      "gNnsPlayerPlayableSequenceCountView",
+      34751036,
+      0,
+      "OBJECT",
+      "GLOBAL",
+      "DEFAULT",
+      "4"
+    ],
+    [
+      "gNnsPlayerAllocatableChannelMaskView",
+      34751040,
+      0,
+      "OBJECT",
+      "GLOBAL",
+      "DEFAULT",
+      "4"
+    ],
+    [
+      "data_021246a4",
+      34752164,
+      4,
+      "OBJECT",
+      "GLOBAL",
+      "DEFAULT",
+      "4"
+    ],
+    [
+      "gAuctionInputHitRects",
+      34856332,
+      96,
+      "OBJECT",
+      "GLOBAL",
+      "DEFAULT",
+      "17"
+    ]
+  ]
+}

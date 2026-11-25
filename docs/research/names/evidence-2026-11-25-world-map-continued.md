@@ -9,6 +9,8 @@ The [reviewed table](ov003_recon_02_independent_b1_reviewed.tsv) records the
 comparison. The [sidecar projection](ov003_recon_02_sidecar_phase_projection.json)
 keeps the byte-identical file move separate from the later identifier substitution
 performed by the ROM build.
+The [full ROM gate](landing45_worldmap_gate.json) passed at `fcaecd80`, including a direct
+byte comparison and the expected single sidecar edit.
 
 ## ov003_recon_02_evidence.md
 
