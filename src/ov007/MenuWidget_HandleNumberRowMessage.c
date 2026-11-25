@@ -20,7 +20,7 @@ typedef struct Obj {
 typedef struct Arr { u16 h[8]; } Arr;
 
 extern u8 data_ov007_02142970;
-extern Arr data_ov007_021426fc;
+extern Arr data_ov007_021426ec;
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *ClanPub_GetResource(void);
@@ -36,17 +36,22 @@ extern void HitRects_Register(void *a);
 extern void HitRects_Unregister(void *a);
 extern void UiObj_HideTree(void *o);
 extern void UiObj_Destroy(void *o);
+extern void *UiElement_FindById(void *a, u32 b);
+extern void UiNumber_UpdateDigitImages(void *, u32, u32, u32, u32);
+extern void func_ov007_0213bda0(void *, u32);
+extern void func_ov007_0213bdf4(void *, u32);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
-u32 func_ov007_0213c0d4(Obj *o, u32 *ev)
+u32 MenuWidget_HandleNumberRowMessage(Obj *o, u32 *ev)
 {
     switch (ev[0]) {
     case 1: {
         Cfg *c;
+        u8 *d = (u8 *)ev[1];
         void *v;
         s32 box[4];
         Arr arr;
-        o->f7c = 8;
+        o->f7c = 7;
         switch (data_ov007_02142970) {
         case 0:
             v = func_020f86fc();
@@ -62,24 +67,29 @@ u32 func_ov007_0213c0d4(Obj *o, u32 *ev)
             break;
         }
         if (o == 0) c = 0;
-        else c = UiElements_BuildFromLayout((u8 *)o + 0x24, v, 0xd, o);
+        else c = UiElements_BuildFromLayout((u8 *)o + 0x24, v, 5, o);
         *(u32 *)((u8 *)o + 0x80) = 0;
+        ((u8 *)o)[0x85] = d[1];
+        ((u8 *)o)[0x84] = d[0];
+        UiNumber_UpdateDigitImages(UiElement_FindById((u8 *)o + 0x24, 6), 0xc, 1, 0, ((u8 *)o)[0x84]);
+        func_ov007_0213bda0(o, ((u8 *)o)[0x84]);
+        func_ov007_0213bdf4(o, ((u8 *)o)[0x85]);
         UiObj_SetRect(o, c->f4, c->f6, c->f8, c->fa);
-        HitRects_Init((u8 *)o + 0x84);
+        HitRects_Init((u8 *)o + 0x88);
         box[0] = o->f1c;
         box[1] = o->f1e;
         box[2] = o->f1c + o->f20;
         box[3] = o->f1e + o->f22;
-        HitRects_Add((u8 *)o + 0x84, box, 2);
-        arr = data_ov007_021426fc;
+        HitRects_Add((u8 *)o + 0x88, box, 8);
+        arr = data_ov007_021426ec;
         UiObj_ConfigureTransitions(o, &arr);
-        UiObj_SetDrawPriority(o, 0x61);
+        UiObj_SetDrawPriority(o, 0x62);
         UiObj_ShowTree(o);
         break;
     }
     case 5:
-        HitRects_SetEnabled((u8 *)o + 0x84, 1);
-        HitRects_Register((u8 *)o + 0x84);
+        HitRects_SetEnabled((u8 *)o + 0x88, 1);
+        HitRects_Register((u8 *)o + 0x88);
         o->f80_0 = 1;
         break;
     case 8:
@@ -89,8 +99,8 @@ u32 func_ov007_0213c0d4(Obj *o, u32 *ev)
         }
         break;
     case 4:
-        HitRects_SetEnabled((u8 *)o + 0x84, 0);
-        HitRects_Unregister((u8 *)o + 0x84);
+        HitRects_SetEnabled((u8 *)o + 0x88, 0);
+        HitRects_Unregister((u8 *)o + 0x88);
         break;
     case 6:
         o->f80_3 = 1;

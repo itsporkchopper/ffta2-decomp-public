@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern u8 *gClanPubWindow;
-extern void func_ov007_02134580(u8 *p, u32 v);
+extern void ClanPub_SetState(u8 *p, u32 v);
 
 void func_ov007_02135680(void)
 {
@@ -12,5 +12,5 @@ void func_ov007_02135680(void)
     if (p[0x7c] != 3) {
         return;
     }
-    func_ov007_02134580(p, 0xb);
+    ClanPub_SetState(p, 0xb);
 }

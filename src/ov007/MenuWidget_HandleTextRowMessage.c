@@ -63,7 +63,7 @@ extern u32 Stub_ReturnZero(A *a, u32 b);
 extern u8 data_ov007_02142970[];
 extern B data_ov007_02142622;
 
-u32 func_ov007_02139584(A *a, u32 *m)
+u32 MenuWidget_HandleTextRowMessage(A *a, u32 *m)
 {
     switch (m[0]) {
     case 1: {

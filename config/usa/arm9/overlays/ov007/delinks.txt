@@ -40,7 +40,7 @@ src/ov007/func_ov007_021349d8.c:
     complete
     .text       start:0x021349d8 end:0x02134a24
 
-src/ov007/func_ov007_02134a24.c:
+src/ov007/ClanPub_UpdateEntries.c:
     complete
     .text       start:0x02134a24 end:0x02134a88
 
@@ -408,11 +408,11 @@ src/ov007/func_ov007_0213f214.c:
     complete
     .text       start:0x0213f214 end:0x0213f250
 
-src/ov007/func_ov007_0213c0d4.c:
+src/ov007/MenuWidget_HandleHitRegionMessage.c:
     complete
     .text       start:0x0213c0d4 end:0x0213c2f0
 
-src/ov007/func_ov007_0213be30.c:
+src/ov007/MenuWidget_HandleNumberRowMessage.c:
     complete
     .text       start:0x0213be30 end:0x0213c09c
 
@@ -440,11 +440,11 @@ src/ov007/func_ov007_0213921c.c:
     complete
     .text       start:0x0213921c end:0x02139504
 
-src/ov007/func_ov007_0213d78c.c:
+src/ov007/MenuWidget_SetResourceSource.c:
     complete
     .text       start:0x0213d78c end:0x0213d79c
 
-src/ov007/func_ov007_0213d79c.c:
+src/ov007/MenuWidget_SetVariantSelector.c:
     complete
     .text       start:0x0213d79c end:0x0213d7ac
 
@@ -460,7 +460,7 @@ src/ov007/func_ov007_0213d8f8.c:
     complete
     .text       start:0x0213d8f8 end:0x0213d91c
 
-src/ov007/func_ov007_02139584.c:
+src/ov007/MenuWidget_HandleTextRowMessage.c:
     complete
     .text       start:0x02139584 end:0x021397cc
 
@@ -948,7 +948,7 @@ src/ov007/func_ov007_0213d9bc.c:
     complete
     .text       start:0x0213d9bc end:0x0213da58
 
-src/ov007/func_ov007_021378ac.c:
+src/ov007/MenuWidget_HandleListMessage.c:
     complete
     .text       start:0x021378ac end:0x02137b5c
 
@@ -980,7 +980,7 @@ src/ov007/func_ov007_02136fd0.c:
     complete
     .text       start:0x02136fd0 end:0x021370c0
 
-src/ov007/func_ov007_02136af8.c:
+src/ov007/MenuWidget_HandleTextChoiceMessage.c:
     complete
     .text       start:0x02136af8 end:0x02136dbc
 
@@ -1012,7 +1012,7 @@ src/ov007/func_ov007_0213dd40.c:
     complete
     .text       start:0x0213dd40 end:0x0213dd6c
 
-src/ov007/func_ov007_02137724.c:
+src/ov007/MenuWidget_AdjustListViewport.c:
     complete
     .text       start:0x02137724 end:0x021378ac
 
@@ -1076,7 +1076,7 @@ src/ov007/func_ov007_02135a68.c:
     complete
     .text       start:0x02135a68 end:0x02135ba8
 
-src/ov007/func_ov007_02134580.c:
+src/ov007/ClanPub_SetState.c:
     complete
     .text       start:0x02134580 end:0x021349d8
 

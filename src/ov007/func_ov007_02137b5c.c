@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov007_021378ac();
+extern void MenuWidget_HandleListMessage();
 extern u32 UiObj_Create(u32 a, u32 b, void *c, void *d);
 
 typedef struct { u8 a; u8 b; u32 c; } A;
@@ -14,5 +14,5 @@ u32 func_ov007_02137b5c(u8 a, u8 b, u32 c)
     s.b = a;
     s.c = c;
     t.p = &s;
-    return UiObj_Create(0, 0x1dc, func_ov007_021378ac, &t);
+    return UiObj_Create(0, 0x1dc, MenuWidget_HandleListMessage, &t);
 }

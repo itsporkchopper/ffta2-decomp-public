@@ -50,16 +50,16 @@ extern void UiObj_SetRect(S *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Stub_ReturnZero(S *a, u32 b);
 extern void UiObj_ShowTree(S *a);
 extern void func_020f5b00(u32 a, void *b);
-extern void func_ov007_0213d78c(u32 a);
-extern void func_ov007_0213d79c(u32 a);
+extern void MenuWidget_SetResourceSource(u32 a);
+extern void MenuWidget_SetVariantSelector(u32 a);
 extern void func_02089360(void);
 extern void func_020893c0(void);
 extern u32 Task_Create(u32 a, void *b, u32 c, u32 d);
 extern void Task_Kill(u32 a);
 extern void func_ov007_02132ff4(void);
 extern void func_ov007_02133000(void);
-extern void func_ov007_02134a24(S *a);
-extern void func_ov007_02134580(S *a, u32 b);
+extern void ClanPub_UpdateEntries(S *a);
+extern void ClanPub_SetState(S *a, u32 b);
 extern u32 ClanPub_ProcessState(S *a);
 extern s32 func_020acea4(u32 a);
 extern void func_020cba08(void);
@@ -95,8 +95,8 @@ u32 ClanPub_HandleMessage(S *a, M *m)
         a->f2d4 = ResourceLoad_Start(data_ov007_02142284, 0xc, a);
         a->b7c = 1;
         UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
-        func_ov007_0213d78c(2);
-        func_ov007_0213d79c(0);
+        MenuWidget_SetResourceSource(2);
+        MenuWidget_SetVariantSelector(0);
         func_02089360();
         a->f2d8 = Task_Create(3, func_ov007_02132ff4, 0, 0xa4);
         a->f2dc = Task_Create(3, func_ov007_02133000, 0, 0xa4);
@@ -111,8 +111,8 @@ u32 ClanPub_HandleMessage(S *a, M *m)
         UiObj_ShowTree(a);
         break;
     case 5:
-        func_ov007_02134a24(a);
-        func_ov007_02134580(a, 2);
+        ClanPub_UpdateEntries(a);
+        ClanPub_SetState(a, 2);
         break;
     case 8: {
         u32 r;
@@ -123,7 +123,7 @@ u32 ClanPub_HandleMessage(S *a, M *m)
         }
         r = ClanPub_ProcessState(a);
         if (r != 0) {
-            func_ov007_02134580(a, r);
+            ClanPub_SetState(a, r);
         }
         break;
     }

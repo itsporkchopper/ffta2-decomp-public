@@ -86,7 +86,7 @@ extern void func_ov007_0213450c(void);
 extern void func_ov007_0213dd40(u32 a, u32 b);
 extern void func_0208a49c(u32 a, u32 b, u32 c, u32 d);
 
-u32 func_ov007_02134580(S *a, u32 state)
+u32 ClanPub_SetState(S *a, u32 state)
 {
     Q q;
     F fl;

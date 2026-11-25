@@ -28,7 +28,7 @@ extern P14 *UiElement_FindById(void *p, u32 i);
 extern void UiList_SetItemDrawCallback(void *p, void *f);
 extern void func_ov007_021371d0(O *o, void *a, u32 b);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
-extern void func_ov007_02137724(O *o);
+extern void MenuWidget_AdjustListViewport(O *o);
 extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
 extern void UiObj_ConfigureTransitions(O *o, void *p);
 extern void UiObj_ShowTree(O *o);
@@ -50,7 +50,7 @@ extern u8 data_ov007_02142970[];
 extern H data_ov007_021425fe[];
 extern void func_ov007_0213751c(void);
 
-u32 func_ov007_021378ac(O *o, u32 *m)
+u32 MenuWidget_HandleListMessage(O *o, u32 *m)
 {
     switch (m[0]) {
     case 1: {
@@ -95,7 +95,7 @@ u32 func_ov007_021378ac(O *o, u32 *m)
         func_ov007_021371d0(o, *(void **)(a + 4), 1);
         *(u32 *)((u8 *)o + 0x80) = 0;
         UiObj_SetRect(o, r->a4, r->a6, r->a8, r->aa);
-        func_ov007_02137724(o);
+        MenuWidget_AdjustListViewport(o);
         UiList_InitHitRects(o->f1d8, o->f94, 0xffff, 0);
         {
             u32 i;

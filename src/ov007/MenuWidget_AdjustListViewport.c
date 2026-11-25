@@ -13,7 +13,7 @@ extern u8 *UiResource_FindLayoutById(void *p, u32 v);
 extern u8 data_ov007_0214230c[];
 extern u8 data_ov007_02142970[];
 
-void func_ov007_02137724(u8 *p)
+void MenuWidget_AdjustListViewport(u8 *p)
 {
     B1 *o1[3];
     B2 *o2[3];

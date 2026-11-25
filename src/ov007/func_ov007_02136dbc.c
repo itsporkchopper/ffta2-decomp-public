@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov007_02136af8();
+extern void MenuWidget_HandleTextChoiceMessage();
 extern u32 UiObj_Create(u32 a, u32 b, void *c, void *d);
 
 typedef struct { u8 a; u8 b; } A;
@@ -13,5 +13,5 @@ u32 func_ov007_02136dbc(u8 a, u8 b)
     s.a = a;
     s.b = b;
     t.p = &s;
-    return UiObj_Create(0, 0x1cc, func_ov007_02136af8, &t);
+    return UiObj_Create(0, 0x1cc, MenuWidget_HandleTextChoiceMessage, &t);
 }

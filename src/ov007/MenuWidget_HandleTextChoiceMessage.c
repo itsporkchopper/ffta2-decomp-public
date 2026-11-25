@@ -71,7 +71,7 @@ extern void HitRects_Unregister(void *p);
 extern void UiObj_Destroy(O *o);
 extern u32 Stub_ReturnZero(O *o, u32 a);
 
-u32 func_ov007_02136af8(O *o, M *m)
+u32 MenuWidget_HandleTextChoiceMessage(O *o, M *m)
 {
     u8 *arg;
     B *arr[3];

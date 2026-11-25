@@ -79,7 +79,7 @@ extern H data_02132400;
 extern u8 data_0211b7f0[];
 
 extern s32 func_0210509c(s32, void *);
-extern void func_ov007_0213d79c(s32);
+extern void MenuWidget_SetVariantSelector(s32);
 extern s32 func_02104d74(s32);
 extern s32 func_ov007_0213dca8(s32, void *);
 extern void func_ov007_0213d7f8(s32, void *);
@@ -135,9 +135,9 @@ s32 func_02105a00(S *s)
                 s->b0 = 1;
                 return 0x15;
             } else if (data_02132400.f8->f0 == 1) {
-                func_ov007_0213d79c(1);
+                MenuWidget_SetVariantSelector(1);
             } else {
-                func_ov007_0213d79c(0);
+                MenuWidget_SetVariantSelector(0);
             }
             return 5;
         case 2:

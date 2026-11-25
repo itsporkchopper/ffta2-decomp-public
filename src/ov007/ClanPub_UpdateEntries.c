@@ -4,7 +4,7 @@ extern void func_ov007_021341d4(u8 *a, s32 i);
 extern void func_ov007_021349d8(u8 *out, u32 id);
 
 #pragma opt_strength_reduction off
-void func_ov007_02134a24(u8 *a)
+void ClanPub_UpdateEntries(u8 *a)
 {
     s32 i = 0;
     a[0x82] = a[0x89];
