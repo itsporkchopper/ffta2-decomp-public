@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov010_02133fc8(u32 a)
+extern void Title_ApplyLanguageChoice(u32 a)
 {
     switch (a) {
     case 1:

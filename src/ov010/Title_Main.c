@@ -30,7 +30,7 @@ typedef struct {
 extern G *gTitle;
 
 
-extern void func_ov010_0213400c(A *a);
+extern void Title_Initialize(A *a);
 extern void NNS_SndSetMasterVolume(u32);
 extern void GXx_SetMasterBrightness_(u32, u32);
 extern void func_0201ddf0(A *a, void *f);
@@ -40,7 +40,7 @@ extern s32 func_0208a5bc(void);
 extern s32 func_0201e4f8(void);
 extern void func_0210dd04(A *a, u32 b);
 extern s32 func_02112988(void);
-extern s32 func_ov010_02134954(A *a, u32 b, u32 c, s32 d);
+extern s32 Title_StartEffectSequenceAndWait(A *a, u32 b, u32 c, s32 d);
 extern void Efx_RequestHandleRelease(s32);
 extern void SndPlayer_FadeVolume(void *, u32, u32);
 extern void SndPlayer_Start(void *, u32);
@@ -54,9 +54,9 @@ extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void Sound_PlayMenuExtEffect(u32);
 extern void Pad_ClearPressed(void);
-extern s32 func_ov010_02133f7c(void);
+extern s32 Title_GetLanguageChoiceIndex(void);
 extern void SndPlayer_Stop(void *);
-extern void func_ov010_02133fc8(u32);
+extern void Title_ApplyLanguageChoice(u32);
 extern void func_0201f698(u32);
 extern void func_02113fac(void);
 extern void func_02113fc0(void);
@@ -67,11 +67,11 @@ extern void OS_ReleaseLockID(u32);
 extern void func_021129b8(s32);
 extern void func_0201e698(A *a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern s32 func_0201e554(A *a, u32 b, u32 c, u32 d, u32 e, u32 f);
-extern s32 func_ov010_02133e1c(A *a, u16 *b);
+extern s32 Title_CheckLinkedSavePayloads(A *a, u16 *b);
 extern void func_0210da34(u16 *);
 extern void func_02112c40(A *a, u32 b);
-extern void func_ov010_02134704(A *a);
-extern void func_ov010_02134a18(void);
+extern void Title_Shutdown(A *a);
+extern void Title_AdvanceTimeoutCounter(void);
 
 s32 Title_Main(A *a)
 {
@@ -95,10 +95,10 @@ s32 Title_Main(A *a)
     s32 flag;
     s32 r;
 
-    func_ov010_0213400c(a);
+    Title_Initialize(a);
     NNS_SndSetMasterVolume(0x7f);
     GXx_SetMasterBrightness_(0x400006c, 0);
-    func_0201ddf0(a, func_ov010_02134a18);
+    func_0201ddf0(a, Title_AdvanceTimeoutCounter);
     sel = gTitle->wec;
     r6 = gTitle->wf0;
     r7 = gTitle->wf4;
@@ -121,16 +121,16 @@ s32 Title_Main(A *a)
             func_0210dd04(a, r == 0x400 ? 0x90a7 : 0x90ab);
         }
         if (func_02112988() != 0) {
-            Efx_RequestHandleRelease(func_ov010_02134954(a, 2, 1, 0));
+            Efx_RequestHandleRelease(Title_StartEffectSequenceAndWait(a, 2, 1, 0));
             a->cb(8);
-            Efx_RequestHandleRelease(func_ov010_02134954(a, 4, 1, 0));
+            Efx_RequestHandleRelease(Title_StartEffectSequenceAndWait(a, 4, 1, 0));
             a->cb(8);
             func_021129a4();
         }
         gTitle->w140 = 0;
         SndPlayer_FadeVolume(gTitle->w10c, 1, 0x64);
         SndPlayer_Start(gTitle->w10c, 0);
-        Efx_RequestHandleRelease(func_ov010_02134954(a, 3, 1, 0));
+        Efx_RequestHandleRelease(Title_StartEffectSequenceAndWait(a, 3, 1, 0));
         gTitle->w104 = 0;
         gTitle->w108 = 0;
         UiObj_SetVisible(gTitle->w1c, 1);
@@ -144,7 +144,7 @@ l1b:
         i++;
 l1c:
         if (i <= 0x1f) goto l1b;
-        handle = func_ov010_02134954(a, 1, 1, 0x63);
+        handle = Title_StartEffectSequenceAndWait(a, 1, 1, 0x63);
         UiObj_SetVisible(gTitle->w20, 1);
         UiObj_SetVisible(gTitle->w24, 1);
         i = 0;
@@ -371,7 +371,7 @@ ep2:
                             gTitle->wf4 = r7;
                             if (keys & 2) {
                                 HitRects_Unregister(0);
-                                r7 = func_ov010_02133f7c();
+                                r7 = Title_GetLanguageChoiceIndex();
                                 p2 = r7;
                                 Sound_PlayMenuEffect(4);
                                 UiObj_SetVisible(gTitle->w2c, 0);
@@ -434,7 +434,7 @@ fin:
         }
         if (done != 0) {
             if (sel == 4) {
-                func_ov010_02133fc8(gTitle->wf4);
+                Title_ApplyLanguageChoice(gTitle->wf4);
                 func_0201f698(1);
                 func_02113fac();
                 r = func_0210cf9c(&w.buf36);
@@ -495,7 +495,7 @@ fin:
                 if (func_0201e554(a, 0xcb90, 0x20, 0, 0, 1) != 0) {
                     done = 0;
                 }
-                if (func_ov010_02133e1c(a, &w.buf38) != 0) {
+                if (Title_CheckLinkedSavePayloads(a, &w.buf38) != 0) {
                     func_0210dd04(a, 0x90ab);
                 }
                 func_0210da34(&w.buf38);
@@ -512,6 +512,6 @@ fin:
     if (sel == 0) {
         func_02112c40(a, 0x1e);
     }
-    func_ov010_02134704(a);
+    Title_Shutdown(a);
     return sel;
 }

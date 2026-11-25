@@ -23,7 +23,7 @@ extern s32 func_0210d674(void *a, u32 b);
 extern s32 func_0210d93c(void *a, void *b, void *c, void *d);
 extern s32 func_0210da84(void *a, void *b, void *c, void *d);
 
-u32 func_ov010_02133e1c(void *a, void *b)
+u32 Title_CheckLinkedSavePayloads(void *a, void *b)
 {
     u8 *p;
     E *e;

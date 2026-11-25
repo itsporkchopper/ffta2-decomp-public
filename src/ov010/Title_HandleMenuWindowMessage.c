@@ -56,7 +56,7 @@ extern void HitRects_Add(void *a, void *b, u32 c);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
 #pragma opt_lifetimes off
-u32 func_ov010_02133088(O *o, u32 *b)
+u32 Title_HandleMenuWindowMessage(O *o, u32 *b)
 {
     s32 i;
     W *w;

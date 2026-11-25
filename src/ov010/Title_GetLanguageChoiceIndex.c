@@ -2,7 +2,7 @@
 
 extern s32 Language_GetResourceIndex(void);
 
-u32 func_ov010_02133f7c(void)
+u32 Title_GetLanguageChoiceIndex(void)
 {
     switch (Language_GetResourceIndex()) {
     case 0:

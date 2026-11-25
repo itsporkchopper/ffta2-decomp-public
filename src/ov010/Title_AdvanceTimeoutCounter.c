@@ -7,7 +7,7 @@ typedef struct {
 
 extern G *gTitle;
 
-void func_ov010_02134a18(void)
+void Title_AdvanceTimeoutCounter(void)
 {
     gTitle->w140++;
     if (gTitle->w140 >= 0x1824) {

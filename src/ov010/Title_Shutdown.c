@@ -28,7 +28,7 @@ extern void GraphicsHeap_Shutdown(void);
 #define W32(o) (*(s32 *)(Q + (o)))
 #define WAITH(o) { u32 h = W32(o); for (;;) { if (UiObj_TestRegistryAbsence(h)) break; ((Self *)self)->cb(1); } }
 
-void func_ov010_02134704(u8 *self)
+void Title_Shutdown(u8 *self)
 {
     s32 i;
 

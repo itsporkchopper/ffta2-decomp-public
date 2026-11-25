@@ -16,10 +16,10 @@ extern void func_02020070(u32 a);
 extern u8 *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
-extern void func_ov010_02133f08(void *self, s32 *a, s32 *b);
+extern void Title_ProbeSaveAvailability(void *self, s32 *a, s32 *b);
 extern s32 func_0201d61c(void);
 extern s32 func_0201d62c(void);
-extern s32 func_ov010_02133f7c(void);
+extern s32 Title_GetLanguageChoiceIndex(void);
 extern void func_020210b4(s32 a);
 extern void Bg_ConfigureSubLayout(s32 a);
 extern void GraphicsHeap_Init(s32 a);
@@ -51,17 +51,17 @@ extern u32 EventAudio_LoadMidi(s32 a);
 extern s32 SndPlayer_FinishArchiveLoad(u32 a);
 extern u32 UiObj_Create(s32 a, s32 b, void *c, s32 d);
 extern void UiObj_SetVisible(u32 a, s32 b);
-extern void func_ov010_02132fc0(void);
-extern void func_ov010_02133088(void);
-extern void func_ov010_02133cb8(void);
-extern void func_ov010_021336d8(void);
-extern void func_ov010_0213395c(void);
+extern void Title_HandleImageGroupWindowMessage(void);
+extern void Title_HandleMenuWindowMessage(void);
+extern void Title_HandleImageControlWindowMessage(void);
+extern void Title_HandleBinaryChoiceWindowMessage(void);
+extern void Title_HandleLanguageChoiceWindowMessage(void);
 
 #define Q (gTitle)
 #define W32(o) (*(s32 *)(Q + (o)))
 #define WAIT(c) for (;;) { if (c) break; ((Self *)self)->cb(1); }
 
-void func_ov010_0213400c(u8 *self)
+void Title_Initialize(u8 *self)
 {
     struct { u32 a; u8 *p; u8 c, d, e, f; } sp;
     s32 s4, s0;
@@ -72,7 +72,7 @@ void func_ov010_0213400c(u8 *self)
     Q = Mem_AllocFromHeap(6, 0x144, 3, 1);
     MI_CpuFill8(Q, 0, 0x144);
     func_0208a55c(1, 0, 0);
-    func_ov010_02133f08(self, &s4, &s0);
+    Title_ProbeSaveAvailability(self, &s4, &s0);
     W32(0xf8) = s4;
     W32(0xfc) = s0;
     W32(0x100) = s0;
@@ -91,7 +91,7 @@ void func_ov010_0213400c(u8 *self)
         W32(0xec) = 2;
     }
     W32(0xf0) = 0;
-    W32(0xf4) = func_ov010_02133f7c();
+    W32(0xf4) = Title_GetLanguageChoiceIndex();
     func_020210b4(5);
     Bg_ConfigureSubLayout(5);
     GraphicsHeap_Init(9);
@@ -147,11 +147,11 @@ void func_ov010_0213400c(u8 *self)
     WAIT(MenuGraphics_PollPaletteTransfer(Q + 0x30) && MenuGraphics_PollCharacterTransfer(Q + 0x54) && MenuGraphics_PollCharacterTransfer(Q + 0x78) && MenuGraphics_PollTilemapTransfer(Q + 0x9c) && MenuGraphics_PollTilemapTransfer(Q + 0xc4));
     W32(0x10c) = EventAudio_LoadMidi(1);
     WAIT(SndPlayer_FinishArchiveLoad(W32(0x10c)));
-    W32(0x1c) = UiObj_Create(0, 0x7c, func_ov010_02132fc0, 0);
-    W32(0x20) = UiObj_Create(0, 0x1c0, func_ov010_02133088, 0);
-    W32(0x24) = UiObj_Create(0, 0x7c, func_ov010_02133cb8, 0);
-    W32(0x28) = UiObj_Create(0, 0x1c0, func_ov010_021336d8, 0);
-    W32(0x2c) = UiObj_Create(0, 0x1c0, func_ov010_0213395c, 0);
+    W32(0x1c) = UiObj_Create(0, 0x7c, Title_HandleImageGroupWindowMessage, 0);
+    W32(0x20) = UiObj_Create(0, 0x1c0, Title_HandleMenuWindowMessage, 0);
+    W32(0x24) = UiObj_Create(0, 0x7c, Title_HandleImageControlWindowMessage, 0);
+    W32(0x28) = UiObj_Create(0, 0x1c0, Title_HandleBinaryChoiceWindowMessage, 0);
+    W32(0x2c) = UiObj_Create(0, 0x1c0, Title_HandleLanguageChoiceWindowMessage, 0);
     UiObj_SetVisible(W32(0x1c), 0);
     UiObj_SetVisible(W32(0x20), 0);
     UiObj_SetVisible(W32(0x24), 0);

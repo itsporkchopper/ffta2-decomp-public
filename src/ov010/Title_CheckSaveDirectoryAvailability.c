@@ -9,7 +9,7 @@ extern s32 func_0210d550(void *a);
 extern s32 func_0210d59c(void *a, u32 b);
 extern s32 func_0210d674(void *a, u32 b);
 
-u32 func_ov010_02133d8c(void *a, void *b)
+u32 Title_CheckSaveDirectoryAvailability(void *a, void *b)
 {
     E buf[2];
     E *e;

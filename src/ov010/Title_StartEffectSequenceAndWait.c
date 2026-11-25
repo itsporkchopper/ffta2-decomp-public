@@ -18,7 +18,7 @@ extern void MTX_TransApply43(void *, void *, s32, s32, s32);
 extern void MTX_ScaleApply43(void *, void *, s32, s32, s32);
 extern s32 Efx_IsHandleSequenceActive(s32 a, u32 b);
 
-s32 func_ov010_02134954(A *a, u32 b, u32 c, s32 d)
+s32 Title_StartEffectSequenceAndWait(A *a, u32 b, u32 c, s32 d)
 {
     s32 h = func_020d0f98(b, gTitle->mat, 0);
     func_020d0f7c(h, c);

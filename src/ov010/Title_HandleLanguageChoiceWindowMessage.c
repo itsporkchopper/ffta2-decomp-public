@@ -3,9 +3,9 @@
 typedef struct {
     u8 pad0[0x18];
     u32 w18;
-    u8 pad1c[0xf0 - 0x1c];
-    u32 wf0;
-    u8 padf4[0x108 - 0xf4];
+    u8 pad1c[0xf4 - 0x1c];
+    u32 wf4;
+    u8 padf8[0x108 - 0xf8];
     u32 w108;
 } G;
 
@@ -37,6 +37,8 @@ typedef struct {
 
 extern G *gTitle;
 extern u16 data_ov010_02135728[];
+#define SET(id, v) UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, id), v)
+#define BR(id) w = UiElement_FindById(o->sub, id); func_020afbc0(w, gTitle->w108 & 0xff); UiElement_UpdateImagePolygonIds(w)
 extern R *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(void *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(void *a);
@@ -49,27 +51,30 @@ extern void HitRects_Init(void *a);
 extern void HitRects_Add(void *a, void *b, u32 c);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
-u32 func_ov010_021336d8(O *o, u32 *b)
+u32 Title_HandleLanguageChoiceWindowMessage(O *o, u32 *b)
 {
     switch (*b) {
     case 1: {
         R *r;
-        u16 ids[2];
+        u16 ids[3];
         s32 rect[4];
         s32 i;
         u32 v = gTitle->w18;
         if (o == 0) {
             r = 0;
         } else {
-            r = UiElements_BuildFromLayout(o->sub, v, 3, o);
+            r = UiElements_BuildFromLayout(o->sub, v, 4, o);
         }
-        ids[0] = data_ov010_02135728[5];
-        ids[1] = data_ov010_02135728[6];
+        ids[0] = data_ov010_02135728[7];
+        ids[1] = data_ov010_02135728[8];
+        ids[2] = data_ov010_02135728[9];
+        SET(0xe, 0);
+        SET(0x10, 0);
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         HitRects_Init(o->w7c);
         i = 0;
-        goto cond;
-    body: {
+        goto cond1;
+    body1: {
             W *w = UiElement_FindById(o->sub, ids[i]);
             func_020afd00(w, 1);
             rect[0] = o->x + w->hc;
@@ -79,43 +84,38 @@ u32 func_ov010_021336d8(O *o, u32 *b)
             HitRects_Add(o->w7c, rect, 1);
         }
         i++;
-    cond:
-        if (i < 2) goto body;
+    cond1:
+        if (i < 3) goto body1;
         UiObj_ShowTree(o);
         break;
     }
     case 8: {
         W *w;
-        w = UiElement_FindById(o->sub, 1);
-        if (gTitle->wf0 == 0) {
-            UiElement_SetVisibleWithChildren(w, 0);
+        if (gTitle->wf4 == 0) {
+            SET(1, 0);
+            SET(3, 1);
         } else {
-            UiElement_SetVisibleWithChildren(w, 1);
+            SET(1, 1);
+            SET(3, 0);
         }
-        w = UiElement_FindById(o->sub, 3);
-        if (gTitle->wf0 == 0) {
-            UiElement_SetVisibleWithChildren(w, 1);
+        if (gTitle->wf4 == 1) {
+            SET(0x1b, 0);
+            SET(0x1d, 1);
         } else {
-            UiElement_SetVisibleWithChildren(w, 0);
+            SET(0x1b, 1);
+            SET(0x1d, 0);
         }
-        w = UiElement_FindById(o->sub, 8);
-        if (gTitle->wf0 == 1) {
-            UiElement_SetVisibleWithChildren(w, 0);
+        if (gTitle->wf4 == 2) {
+            SET(0x28, 0);
+            SET(0x2a, 1);
         } else {
-            UiElement_SetVisibleWithChildren(w, 1);
+            SET(0x28, 1);
+            SET(0x2a, 0);
         }
-        w = UiElement_FindById(o->sub, 10);
-        if (gTitle->wf0 == 1) {
-            UiElement_SetVisibleWithChildren(w, 1);
-        } else {
-            UiElement_SetVisibleWithChildren(w, 0);
-        }
-        w = UiElement_FindById(o->sub, 0);
-        func_020afbc0(w, gTitle->w108 & 0xff);
-        UiElement_UpdateImagePolygonIds(w);
-        w = UiElement_FindById(o->sub, 7);
-        func_020afbc0(w, gTitle->w108 & 0xff);
-        UiElement_UpdateImagePolygonIds(w);
+        BR(0);
+        BR(0xd);
+        BR(0x1a);
+        BR(0x27);
         break;
     }
     default:
