@@ -1,0 +1,85 @@
+{
+  "status": "MANDATORY_EXACT_APPROVAL_RECORDS",
+  "exact_copy_inputs": [
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_reviewed.tsv",
+      "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+      "bytes": 10542
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_map_proposed.tsv",
+      "sha256": "ce42ced57ba401b2f042f247c833635c1af7ef812a30a6251cf40e21cedc58a2",
+      "bytes": 10499
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_semantic_plan.json",
+      "sha256": "0480d2beb4ce25bd274befc219b278280b5c2b99160ca0a4383855ccac3692e9",
+      "bytes": 90757
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_touch_evidence_precision.json",
+      "sha256": "35e7b82c0e11fea89a730d6415689dcbf13442c64e9840836da1be4342a4fd8d",
+      "bytes": 1004
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_evidence_precision.json",
+      "sha256": "94f223d29e11dcea20d7ab83755ace93b8b9efb8fd0e05c601060619d981d15b",
+      "bytes": 1128
+    }
+  ],
+  "full_composite_inputs": [
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_evidence.md",
+      "sha256": "31656f0166444825f6513d36cf6ce31acadbf1d6cad46aeecaf21a7db9840109",
+      "bytes": 4506
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_holds.json",
+      "sha256": "786dce82d1b7c9b3ad4c55134f79ecf2efa2cae14867f4f45e5e387e66f429d9",
+      "bytes": 49788
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_early_report.md",
+      "sha256": "a557ee3ba79d30f1fd81d765f0e546b74b88c3f856e4f365f76a9bbb52b4a8fa",
+      "bytes": 1846
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_final_report.md",
+      "sha256": "858df157632b634ec1494e661e150410fff643f9eb09af77a61a1b1b726ed7e5",
+      "bytes": 1395
+    }
+  ],
+  "proofs": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_final_proofs.json",
+    "sha256": "1041a02e8ea479271f7eb570e4f4e5ac643e28c17c6b1f60ec585a0648962459",
+    "bytes": 31074
+  },
+  "prior_semantic_support": [
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_blind_contracts.json",
+      "sha256": "8e14e13777f10dd37e1cf80a9de9d60325242828b7bb44ba5fa2705e6ed318b1",
+      "bytes": 16665
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_prior_source_bridge.json",
+      "sha256": "e2c38f1b3779bfb3b2ec4b0a1595a7d2cd3a5b6e340349f253d912c060954799",
+      "bytes": 29024
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_prior_scope_screen.json",
+      "sha256": "80861c0267204acce1ed92f858c02458df93c14f544557bc96e453cfec0f9ff7",
+      "bytes": 9542
+    }
+  ],
+  "root_check": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_rebind_check_receipt.json",
+    "sha256": "6420325bc5cd27507914eca368c89f0e2184e430ef73d1059db7c8bae15103a3",
+    "bytes": 2191
+  },
+  "root_log": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_rebind_check.log",
+    "sha256": "6aea7d62cbb9bdfeccbd49f8ddb14779b861cc1db61190c443de6ea2254bb9f5",
+    "bytes": 76
+  },
+  "no_full_compiler_replay_required": true
+}

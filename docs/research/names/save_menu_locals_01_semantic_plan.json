@@ -1,0 +1,2603 @@
+{
+  "status": "FROZEN_SCOPED_SEMANTIC_PLAN_WAITING_INDEPENDENT_REVIEW_NO_SOURCE_VARIANTS",
+  "prefix": "save_menu_locals_01",
+  "root": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming",
+  "coordinator_gated_commit": "8b605801",
+  "fresh_receipt_recorded_head": "3a00b9d59ae42e4470d4658843190dc5341d07f2",
+  "stage_precision": "Root gated/fast-forward notice8b605801 is later than recorded3a00 receipt; every selected current source hash matches the immutable fresh receipt. Old receipts untouched.",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_current_briefs_decl_receipt.json",
+    "sha256": "39b4cbfa2044b478fb93aa7ed2af2b727d69240fc3abed8ff4b859c60f7ea419",
+    "bytes": 5648
+  },
+  "live_decl_rows": 287,
+  "owners": 8,
+  "selected_primary_bindings": 66,
+  "counts": {
+    "param": 7,
+    "local": 23,
+    "field": 16,
+    "type": 20
+  },
+  "related_explicit_tag_renames": 0,
+  "proposals": [
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "type",
+      "old": "C",
+      "type": "struct C",
+      "new": "TaskContextAccess",
+      "evidence": "Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "type",
+      "old": "C",
+      "type": "struct C",
+      "new": "TaskContextAccess",
+      "evidence": "Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "type",
+      "old": "C",
+      "type": "struct C",
+      "new": "TaskContextAccess",
+      "evidence": "Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "type",
+      "old": "C",
+      "type": "struct C",
+      "new": "TaskContextAccess",
+      "evidence": "Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "type",
+      "old": "C",
+      "type": "struct C",
+      "new": "TaskContextAccess",
+      "evidence": "Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "new": "SaveMenuAudioAccess",
+      "evidence": "Private partial menu view used only for the audio handle at+0x30; padding stays opaque."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "field:G.w30",
+      "old": "w30",
+      "type": "s32",
+      "new": "audioHandle",
+      "evidence": "Loaded in Initialize, used by Start/FadeVolume and released by Shutdown; preserve this TU s32 representation.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x30",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SaveMenu_Main",
+      "old": "c",
+      "type": "C *",
+      "new": "taskContext",
+      "evidence": "Context forwarded to menu procedures and its cb invoked during waits; preserves C* type."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "local:SaveMenu_Main:line31",
+      "old": "local",
+      "type": "s32",
+      "new": "summaryResult",
+      "evidence": "LoadSlotSummaries writes the exact raw0/3/4 switch result; doesnot promise success/validity or define enum meanings."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "type",
+      "old": "S",
+      "type": "struct S",
+      "new": "UiLoadDescriptor",
+      "evidence": "Stack record passed to UiDsl_InitLoadDescriptor/SubmitLoadDescriptor; every raw descriptor field remains unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "type",
+      "old": "L",
+      "type": "struct L",
+      "new": "PreviousSceneState",
+      "evidence": "Value copied from Scene_GetPreviousState; both raw u16 selector members remain unnamed."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "new": "SaveMenuLifecycleAccess",
+      "evidence": "Partial lifecycle view; raw task fields and opaque gaps remain."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:G.w0",
+      "old": "w0",
+      "type": "u32",
+      "new": "layoutHandle",
+      "evidence": "Result of UiDsl_SubmitLoadDescriptor, consumed by window layout construction and UiResource_FreeLoadedData.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x0",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:G.w4",
+      "old": "w4",
+      "type": "u32",
+      "new": "windowObject",
+      "evidence": "Result of UiObj_Create using the local message callback; queried/destroyed in the matching Shutdown/SelectSlot views.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x4",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:G.w30",
+      "old": "w30",
+      "type": "void *",
+      "new": "audioHandle",
+      "evidence": "Result of EventAudio_LoadMidi, waited by FinishArchiveLoad and used/released in Main/Shutdown.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x30",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:SaveMenu_Initialize",
+      "old": "c",
+      "type": "C *",
+      "new": "taskContext",
+      "evidence": "Task callback context used by all initialization waits; no scheduler-unit claim."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "local:SaveMenu_Initialize:line64",
+      "old": "l",
+      "type": "L",
+      "new": "previousSceneState",
+      "evidence": "Full four-byte result copied from Scene_GetPreviousState; unknown raw field codes kept."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "local:SaveMenu_Initialize:line65",
+      "old": "s",
+      "type": "S",
+      "new": "loadDescriptor",
+      "evidence": "Stack descriptor initialized/submitted by the UI load API; flags/bytes not interpreted."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "local:SaveMenu_Initialize:line67",
+      "old": "r",
+      "type": "s32",
+      "new": "backupProbeResult",
+      "evidence": "Result of the certified backup identification/size probe0210cf9c, checked only fornegative; no new error enum."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "new": "SaveMenuLifecycleAccess",
+      "evidence": "Partial lifecycle view; original pointer/u32 differences from Initialize stay exact."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:G.w0",
+      "old": "w0",
+      "type": "u32",
+      "new": "layoutHandle",
+      "evidence": "Freed by UiResource_FreeLoadedData; paired producer is Initialize descriptor submission.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x0",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:G.w4",
+      "old": "w4",
+      "type": "void *",
+      "new": "windowObject",
+      "evidence": "Requested for destruction and polled by registry-absence lookup; paired producer is UiObj_Create.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x4",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:G.w30",
+      "old": "w30",
+      "type": "void *",
+      "new": "audioHandle",
+      "evidence": "Faded and unloaded by sound-player APIs; paired producer is LoadMidi.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x30",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:SaveMenu_Shutdown",
+      "old": "c",
+      "type": "C *",
+      "new": "taskContext",
+      "evidence": "Forwarded to conditional existing helpers and invoked through cb during waits."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "local:SaveMenu_Shutdown:line47",
+      "old": "p",
+      "type": "void *",
+      "new": "registryTarget",
+      "evidence": "Pointer queried by UiObj_TestRegistryAbsence, first the window object thenNULL for the original aggregate query; no new null guard."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "type",
+      "old": "W",
+      "type": "struct W",
+      "new": "ListElementAccess",
+      "evidence": "Partial element view for the controller pointer returned by FindById(0x10); unused local w retained."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "new": "SaveMenuLayoutAccess",
+      "evidence": "Partial context view of the loaded layout handle only."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "field:W.w14",
+      "old": "w14",
+      "type": "A *",
+      "new": "listController",
+      "evidence": "Whole pointer read from element0x10 and passed to InitHitRects/SetItemDrawCallback; separate mixed-base A.p7c is deliberately held.",
+      "field_proof": {
+        "record": "W",
+        "offset": "0x14",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "field:G.w0",
+      "old": "w0",
+      "type": "u32",
+      "new": "layoutHandle",
+      "evidence": "Initialization descriptor result passed to UiElements_BuildFromLayout.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x0",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:SaveMenu_HandleWindowMessage",
+      "old": "a",
+      "type": "A *",
+      "new": "windowObject",
+      "evidence": "Actual menu-object callback receiver created in Initialize; nested mixed-base A fields remain raw."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:SaveMenu_HandleWindowMessage",
+      "old": "b",
+      "type": "u32 *",
+      "new": "message",
+      "evidence": "Pointer whose first u32 selects existing object-message cases; no message enum repair."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "local:SaveMenu_HandleWindowMessage:line38",
+      "old": "v",
+      "type": "u32",
+      "new": "layoutHandle",
+      "evidence": "Exact fullword copy of menu layout resource handle used for element construction."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "local:SaveMenu_HandleWindowMessage:line40",
+      "old": "s",
+      "type": "u32",
+      "new": "headerMessageId",
+      "evidence": "Raw mode selects this existing message ID passed to UiText_SetMessage for element0xe; original undefined default path preserved."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "type",
+      "old": "E",
+      "type": "struct E",
+      "new": "SaveSlotSummaryAccess",
+      "evidence": "40-byte cached summary view; unknown numeric units and mixed h20 flags stay raw."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "new": "SaveMenuRowAccess",
+      "evidence": "Partial menu context view; E e[1] remains raw as an indexed partial array view."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "type",
+      "old": "W",
+      "type": "struct W",
+      "new": "UiElementAccess",
+      "evidence": "Partial returned UI element view; raw fullword w8 flags remain unnamed."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.w0",
+      "old": "w0",
+      "type": "u32",
+      "new": "summaryPresent",
+      "evidence": "Whole cached presence word controls empty/populated visuals; directory summary loader sets it and error paths clear it, not a payload-validity claim.",
+      "field_proof": {
+        "record": "E",
+        "offset": "0x0",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.arr",
+      "old": "arr",
+      "type": "u8[20]",
+      "new": "textBytes",
+      "evidence": "All20 bytes normalized in-place and passed to UiText_SetString; byte19 forced0. No gameplay owner or encoding/limit-domain claim.",
+      "field_proof": {
+        "record": "E",
+        "offset": "0xc",
+        "width_bytes": 20,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:G.w1c",
+      "old": "w1c",
+      "type": "u32",
+      "new": "rowDisplayEnabled",
+      "evidence": "Wholeword zero/nonzero gate for summary-row update after the unconditional child5c hide. LoadSlotSummaries sets1 even on failures, so this is not data-valid/initialized/loaded.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x1c",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:G.w20",
+      "old": "w20",
+      "type": "u32",
+      "new": "selectedSlotIndex",
+      "evidence": "Current stored row index written by SelectSlot and loaded by summary setup; unsigned TU type and unvalidated values preserved.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x20",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:SaveMenu_UpdateSlotRow",
+      "old": "p",
+      "type": "void *",
+      "new": "rowElements",
+      "evidence": "Context passed to every UiElement_FindById call for the selected row; no object lifetime/array-extent claim."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "local:SaveMenu_UpdateSlotRow:line39",
+      "old": "g",
+      "type": "G *",
+      "new": "menu",
+      "evidence": "Local copy of gSaveMenu; no ownership/lifetime promise."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "local:SaveMenu_UpdateSlotRow:line40",
+      "old": "w",
+      "type": "W *",
+      "new": "element",
+      "evidence": "Temporary element result used for visibility/numeric/flag operations."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "local:SaveMenu_UpdateSlotRow:line41",
+      "old": "s",
+      "type": "u8 *",
+      "new": "textBytes",
+      "evidence": "Pointer to all20 cached row text bytes, not a different encoded-string type."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "local:SaveMenu_UpdateSlotRow:line42",
+      "old": "w2",
+      "type": "W *",
+      "new": "textElement",
+      "evidence": "Element0x5a receiving the normalized text array."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "local:SaveMenu_UpdateSlotRow:line43",
+      "old": "e",
+      "type": "E *",
+      "new": "summary",
+      "evidence": "Pointer to the indexed cached summary; unrelated partial field G.e stays raw."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "type",
+      "old": "E",
+      "type": "struct E",
+      "new": "SaveSlotPresenceAccess",
+      "evidence": "40-byte partial summary view used only for cached presence; opaque36-byte remainder stays raw."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "new": "SaveMenuWindowAccess",
+      "evidence": "Partial menu window object view; opaque four-byte o80 span stays raw."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "new": "SaveMenuSelectionAccess",
+      "evidence": "Partial selection/context view; indexed E e[1] remains raw."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:E.w0",
+      "old": "w0",
+      "type": "u32",
+      "new": "summaryPresent",
+      "evidence": "Only cached row presence gate for modes otherthan1; doesnot validate physical payload.",
+      "field_proof": {
+        "record": "E",
+        "offset": "0x0",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:G.w4",
+      "old": "w4",
+      "type": "O *",
+      "new": "windowObject",
+      "evidence": "Actual menu object created in Initialize, used here only to access the original hit-rectangle argument span.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x4",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:G.w20",
+      "old": "w20",
+      "type": "s32",
+      "new": "selectedSlotIndex",
+      "evidence": "Whole stored selection; original keyboard wrap/touch assignment and cancel ordering remain.",
+      "field_proof": {
+        "record": "G",
+        "offset": "0x20",
+        "width_bytes": 4,
+        "whole_field": true,
+        "unknown_neighbor_spans_held": true
+      }
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:SaveMenu_SelectSlot",
+      "old": "c",
+      "type": "C *",
+      "new": "taskContext",
+      "evidence": "Invoked through cb between input polls; raw mode and useful sel parameter retained."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "local:SaveMenu_SelectSlot:line41",
+      "old": "prev",
+      "type": "s32",
+      "new": "touchConfirmSlot",
+      "evidence": "Initialized to selected index; changed to-1 when dragging alters selection; a release confirms only when its hit matches this remembered index. No timing/double-click guarantee."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "local:SaveMenu_SelectSlot:line42",
+      "old": "o",
+      "type": "O *",
+      "new": "windowObject",
+      "evidence": "Local copy of the created menu object used as hit-context source."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "local:SaveMenu_SelectSlot:line44",
+      "old": "t",
+      "type": "u32",
+      "new": "touchFlags",
+      "evidence": "Exact raw Touch_GetFlags result; numeric bits and policy unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "local:SaveMenu_SelectSlot:line45",
+      "old": "r",
+      "type": "s32",
+      "new": "hitIndex",
+      "evidence": "Raw hit-index result assigned directly to selection, with no new0/1 bound promise."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "local:SaveMenu_SelectSlot:line46",
+      "old": "q",
+      "type": "s32",
+      "new": "otherHit",
+      "evidence": "Raw HasOtherHitAt result used only inzero comparison, not a new enum."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "local:SaveMenu_SelectSlot:line47",
+      "old": "bx",
+      "type": "u8[2]",
+      "new": "touchPosition",
+      "evidence": "Both byte operands written by Touch_GetPos only on its valid-return path; all reads are gated by that existing return check, and original [1]/[0] ordering remains."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "type",
+      "old": "T",
+      "type": "struct T",
+      "new": "MessageWindowConfig",
+      "evidence": "36-byte configuration initialized/passed to Obj_CreateMessageWindow; all raw fields and flag bits remain."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "type",
+      "old": "U",
+      "type": "struct U",
+      "new": "MessageRecordAccess",
+      "evidence": "16-byte record copied by Msg_CopyRecord and passed whole to window creation; opaque w[4] remains raw."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "local:SaveMenu_OpenMessageWindow:line31",
+      "old": "u",
+      "type": "U",
+      "new": "messageRecord",
+      "evidence": "Stack record filled by Msg_CopyRecord and consumed by the message-window constructor."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "local:SaveMenu_OpenMessageWindow:line32",
+      "old": "t",
+      "type": "T",
+      "new": "windowConfig",
+      "evidence": "Stack object zero-filled0x24 and supplied as configuration, without field-meaning claims."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "local:SaveMenu_OpenMessageWindow:line33",
+      "old": "h",
+      "type": "u32",
+      "new": "windowId",
+      "evidence": "Integer object ID returned by Obj_CreateMessageWindow and passed to ById operations; no pointer/type conversion."
+    },
+    {
+      "owner": "SaveMenu_SanitizeMetadataByteArrays",
+      "scope": "local:SaveMenu_SanitizeMetadataByteArrays:line11",
+      "old": "p",
+      "type": "u8 *",
+      "new": "metadataBytes",
+      "evidence": "Pointer alternates between the two20-byte metadata ranges; their game owner names remain opaque."
+    },
+    {
+      "owner": "SaveMenu_SanitizeMetadataByteArrays",
+      "scope": "local:SaveMenu_SanitizeMetadataByteArrays:line12",
+      "old": "v",
+      "type": "s32",
+      "new": "byteLimit",
+      "evidence": "Promoted rawu16 getter value used as threshold for each u8; preserve s32 type, replacement2 and absent terminator."
+    }
+  ],
+  "retained_rows": [
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "field:C.pad",
+      "old": "pad",
+      "type": "u8[12]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "field:C.cb",
+      "old": "cb",
+      "type": "void (*)(s32)",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "field:G.pad",
+      "old": "pad",
+      "type": "u8[48]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:func_0210ceb4",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SaveMenu_Initialize",
+      "old": "c",
+      "type": "C *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SaveMenu_LoadSlotSummaries",
+      "old": "c",
+      "type": "C *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SaveMenu_LoadSlotSummaries",
+      "old": "out",
+      "type": "s32 *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SndPlayer_FadeVolume",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SndPlayer_FadeVolume",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SndPlayer_FadeVolume",
+      "old": "c",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SndPlayer_Start",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SndPlayer_Start",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:func_0208a55c",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:func_0208a55c",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:func_0208a55c",
+      "old": "c",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SaveMenu_LoadSlot",
+      "old": "c",
+      "type": "C *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SaveMenu_WriteSlot",
+      "old": "c",
+      "type": "C *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SaveMenu_RewriteSlotWithFlags",
+      "old": "c",
+      "type": "C *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:func_0210dd04",
+      "old": "c",
+      "type": "C *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:func_0210dd04",
+      "old": "a",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:func_ov009_02134c7c",
+      "old": "c",
+      "type": "C *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:func_ov009_02134c7c",
+      "old": "a",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "param:SaveMenu_Shutdown",
+      "old": "c",
+      "type": "C *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "scope": "local:SaveMenu_Main:line32",
+      "old": "r",
+      "type": "s32",
+      "reason": "Unused or unproved role (including unknown result/config argument); retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:C.pad",
+      "old": "pad",
+      "type": "u8[12]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:C.cb",
+      "old": "cb",
+      "type": "void (*)(s32)",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:S.x",
+      "old": "x",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:S.p",
+      "old": "p",
+      "type": "void *",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:S.a",
+      "old": "a",
+      "type": "u8",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:S.b",
+      "old": "b",
+      "type": "u8",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:S.c",
+      "old": "c",
+      "type": "u8",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:S.d",
+      "old": "d",
+      "type": "u8",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:L.a",
+      "old": "a",
+      "type": "u16",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:L.b",
+      "old": "b",
+      "type": "u16",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:G.w8",
+      "old": "w8",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:G.wc",
+      "old": "wc",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:G.w10",
+      "old": "w10",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:G.w14",
+      "old": "w14",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "field:G.pad18",
+      "old": "pad18",
+      "type": "u8[24]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:SoftReset_SetInhibit",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:func_02020070",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:Mem_AllocFromHeap",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:Mem_AllocFromHeap",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:Mem_AllocFromHeap",
+      "old": "c",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:Mem_AllocFromHeap",
+      "old": "d",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:MI_CpuFill8",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:MI_CpuFill8",
+      "old": "v",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:MI_CpuFill8",
+      "old": "n",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:func_0210cec4",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:func_020210b4",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:GraphicsHeap_Init",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:func_020838e4",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:Task_Create",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:Task_Create",
+      "old": "f",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:Task_Create",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:Task_Create",
+      "old": "c",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiTexture_GetOrLoad",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiTexture_GetOrLoad",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiTexture_GetOrLoad",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiTexture_GetOrLoad",
+      "old": "c",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiDsl_InitLoadDescriptor",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiDsl_SubmitLoadDescriptor",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiLayout_Load",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiLayout_Load",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:EventAudio_LoadMidi",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:SndPlayer_FinishArchiveLoad",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiObj_Create",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiObj_Create",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiObj_Create",
+      "old": "f",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:UiObj_Create",
+      "old": "c",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:func_0201f698",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "param:func_0210cf9c",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "scope": "local:SaveMenu_Initialize:line66",
+      "old": "one",
+      "type": "s32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:C.pad",
+      "old": "pad",
+      "type": "u8[12]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:C.cb",
+      "old": "cb",
+      "type": "void (*)(s32)",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:G.w8",
+      "old": "w8",
+      "type": "void *",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:G.wc",
+      "old": "wc",
+      "type": "void *",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:G.w10",
+      "old": "w10",
+      "type": "void *",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:G.w14",
+      "old": "w14",
+      "type": "void *",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "field:G.pad18",
+      "old": "pad18",
+      "type": "u8[24]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:SndPlayer_FadeVolume",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:SndPlayer_FadeVolume",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:SndPlayer_FadeVolume",
+      "old": "c",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:func_0208a55c",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:func_0208a55c",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:func_0208a55c",
+      "old": "c",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:SndPlayer_UnloadArchive",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:OS_ReleaseLockID",
+      "old": "a",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:func_0201f698",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:UiObj_RequestDestroy",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:UiObj_TestRegistryAbsence",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:func_02112c40",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:func_02112c40",
+      "old": "b",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:Task_Kill",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:UiResource_FreeLoadedData",
+      "old": "a",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:Mem_Free",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "param:SoftReset_ClearInhibit",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "scope": "local:SaveMenu_Shutdown:line46",
+      "old": "one",
+      "type": "s32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "type",
+      "old": "A",
+      "type": "",
+      "reason": "Same A record is used at different window/list/linked bases; its opaque spans and p7c roles are not uniform. Retain raw."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "field:A.pad",
+      "old": "pad",
+      "type": "u8[36]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "field:A.o24",
+      "old": "o24",
+      "type": "u8[88]",
+      "reason": "Same A record is used at different window/list/linked bases; its opaque spans and p7c roles are not uniform. Retain raw."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "field:A.p7c",
+      "old": "p7c",
+      "type": "struct A *",
+      "reason": "Same A record is used at different window/list/linked bases; its opaque spans and p7c roles are not uniform. Retain raw."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "field:A.o80",
+      "old": "o80",
+      "type": "u8[4]",
+      "reason": "Same A record is used at different window/list/linked bases; its opaque spans and p7c roles are not uniform. Retain raw."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "type",
+      "old": "A",
+      "type": "struct A",
+      "reason": "Same A record is used at different window/list/linked bases; its opaque spans and p7c roles are not uniform. Retain raw."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "field:W.pad",
+      "old": "pad",
+      "type": "u32[5]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiElements_BuildFromLayout",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiElements_BuildFromLayout",
+      "old": "a",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiElements_BuildFromLayout",
+      "old": "b",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiElements_BuildFromLayout",
+      "old": "o",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiElement_FindById",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiElement_FindById",
+      "old": "i",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiList_InitHitRects",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiList_InitHitRects",
+      "old": "b",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiList_InitHitRects",
+      "old": "c",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiList_InitHitRects",
+      "old": "d",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:func_ov009_02133478",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiText_SetMessage",
+      "old": "w",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiText_SetMessage",
+      "old": "s",
+      "type": "u16",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiText_SetMessage",
+      "old": "z",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiList_SetItemDrawCallback",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiList_SetItemDrawCallback",
+      "old": "f",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiObj_ShowTree",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiTextPanel_SetGroupOffset",
+      "old": "a",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiTextPanel_SetGroupOffset",
+      "old": "b",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiTextPanel_SetGroupOffset",
+      "old": "c",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiTextPanel_Show",
+      "old": "a",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiTextPanel_Show",
+      "old": "b",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiTextPanel_Show",
+      "old": "c",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiTextPanel_Show",
+      "old": "d",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:HitRects_Register",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:HitRects_Unregister",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:UiTextPanel_HideById",
+      "old": "v",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "param:func_020b1834",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "scope": "local:SaveMenu_HandleWindowMessage:line39",
+      "old": "w",
+      "type": "W *",
+      "reason": "Unused or unproved role (including unknown result/config argument); retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.w4",
+      "old": "w4",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.w8",
+      "old": "w8",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.h20",
+      "old": "h20",
+      "type": "u16",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.pad22",
+      "old": "pad22",
+      "type": "u8",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.b23",
+      "old": "b23",
+      "type": "u8",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.h24",
+      "old": "h24",
+      "type": "u16",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.b26",
+      "old": "b26",
+      "type": "u8",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:E.b27",
+      "old": "b27",
+      "type": "u8",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[28]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:G.pad24",
+      "old": "pad24",
+      "type": "u8[456]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:G.e",
+      "old": "e",
+      "type": "E[1]",
+      "reason": "Opaque/partial array or span; no whole-field ownership/semantic claim."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:W.pad",
+      "old": "pad",
+      "type": "u32[2]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "field:W.w8",
+      "old": "w8",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiElement_FindById",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiElement_FindById",
+      "old": "b",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiElement_SetVisibleWithChildren",
+      "old": "w",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiElement_SetVisibleWithChildren",
+      "old": "v",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiNumber_SetValue",
+      "old": "w",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiNumber_SetValue",
+      "old": "a",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiNumber_SetValue",
+      "old": "v",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiText_SetMessage",
+      "old": "w",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiText_SetMessage",
+      "old": "s",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiText_SetMessage",
+      "old": "z",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiText_SetString",
+      "old": "w",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiText_SetString",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:UiText_SetString",
+      "old": "z",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:SaveMenu_UpdateSlotRow",
+      "old": "a",
+      "type": "u32",
+      "reason": "Unused or unproved role (including unknown result/config argument); retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:SaveMenu_UpdateSlotRow",
+      "old": "c",
+      "type": "u32",
+      "reason": "Unused or unproved role (including unknown result/config argument); retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "param:SaveMenu_UpdateSlotRow",
+      "old": "idx",
+      "type": "u32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "scope": "local:SaveMenu_UpdateSlotRow:line44",
+      "old": "i",
+      "type": "s32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:C.pad",
+      "old": "pad",
+      "type": "u8[12]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:C.cb",
+      "old": "cb",
+      "type": "void (*)(s32)",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:E.pad4",
+      "old": "pad4",
+      "type": "u8[36]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:O.pad0",
+      "old": "pad0",
+      "type": "u8[128]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:O.o80",
+      "old": "o80",
+      "type": "u8[4]",
+      "reason": "Opaque/partial array or span; no whole-field ownership/semantic claim."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[4]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:G.pad8",
+      "old": "pad8",
+      "type": "u8[24]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:G.pad24",
+      "old": "pad24",
+      "type": "u8[456]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "field:G.e",
+      "old": "e",
+      "type": "E[1]",
+      "reason": "Opaque/partial array or span; no whole-field ownership/semantic claim."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:HitRects_Register",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:Touch_GetPos",
+      "old": "a",
+      "type": "u8 *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:Touch_GetPos",
+      "old": "b",
+      "type": "u8 *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:HitRects_FindAt",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:HitRects_FindAt",
+      "old": "b",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:HitRects_FindAt",
+      "old": "c",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:HitRects_FindAt",
+      "old": "d",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:HitRects_HasOtherHitAt",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:HitRects_HasOtherHitAt",
+      "old": "b",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:HitRects_HasOtherHitAt",
+      "old": "c",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:Sound_PlayMenuEffect",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:UiTextPanel_GetTouchStateById",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:func_0210ceb4",
+      "old": "a",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:HitRects_Unregister",
+      "old": "a",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:SaveMenu_SelectSlot",
+      "old": "mode",
+      "type": "s32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "param:SaveMenu_SelectSlot",
+      "old": "sel",
+      "type": "s32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "scope": "local:SaveMenu_SelectSlot:line43",
+      "old": "keys",
+      "type": "u32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:C.pad",
+      "old": "pad",
+      "type": "u8[12]",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:C.cb",
+      "old": "cb",
+      "type": "void (*)(s32)",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.a",
+      "old": "a",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.b",
+      "old": "b",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.c",
+      "old": "c",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.d",
+      "old": "d",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.e",
+      "old": "e",
+      "type": "u16",
+      "reason": "Opaque/partial array or span; no whole-field ownership/semantic claim."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.f",
+      "old": "f",
+      "type": "u16",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.pad",
+      "old": "pad",
+      "type": "u32",
+      "reason": "Padding/opaque gap: retain exact spelling and physical extent."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.g",
+      "old": "g",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.h",
+      "old": "h",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.f0",
+      "old": "f0",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.f1",
+      "old": "f1",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.f2",
+      "old": "f2",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:T.f3",
+      "old": "f3",
+      "type": "u32",
+      "reason": "Unknown raw mode/flag/numeric/descriptor/task-callback role; retain whole field, not a narrow bit interpretation."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "field:U.w",
+      "old": "w",
+      "type": "u32[4]",
+      "reason": "Opaque/partial array or span; no whole-field ownership/semantic claim."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:Msg_CopyRecord",
+      "old": "a",
+      "type": "u16",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:Msg_CopyRecord",
+      "old": "u",
+      "type": "U *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:MI_CpuFill8",
+      "old": "p",
+      "type": "void *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:MI_CpuFill8",
+      "old": "v",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:MI_CpuFill8",
+      "old": "n",
+      "type": "s32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:Obj_CreateMessageWindow",
+      "old": "t",
+      "type": "T *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:Obj_CreateMessageWindow",
+      "old": "u",
+      "type": "U *",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:Obj_RequestOpenById",
+      "old": "h",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:Obj_GetStateById",
+      "old": "h",
+      "type": "u32",
+      "reason": "Foreign prototype parameter spelling is outside this scoped owner; retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:SaveMenu_OpenMessageWindow",
+      "old": "self",
+      "type": "C *",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:SaveMenu_OpenMessageWindow",
+      "old": "id",
+      "type": "u32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "param:SaveMenu_OpenMessageWindow",
+      "old": "c",
+      "type": "s16",
+      "reason": "Unused or unproved role (including unknown result/config argument); retain unchanged."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "local:SaveMenu_OpenMessageWindow:line34",
+      "old": "one",
+      "type": "s32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "scope": "local:SaveMenu_OpenMessageWindow:line35",
+      "old": "zero",
+      "type": "s32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    },
+    {
+      "owner": "SaveMenu_SanitizeMetadataByteArrays",
+      "scope": "local:SaveMenu_SanitizeMetadataByteArrays:line13",
+      "old": "i",
+      "type": "s32",
+      "reason": "Already useful conventional spelling or unused constant; no cosmetic expansion."
+    }
+  ],
+  "scope_maps": {
+    "count": 45,
+    "pins": [
+      {
+        "path": "docs/research/names/actor_locals_01_map.tsv",
+        "sha256": "04650a16db88edea3ef8839071c7148d6bb56445adc0c977a267e03bc2198555",
+        "bytes": 119153
+      },
+      {
+        "path": "docs/research/names/actor_locals_02_map.tsv",
+        "sha256": "f6bfe1111300bc44b0d59d8949bcba5c8ca7951d240286b5453a192089bfd90f",
+        "bytes": 61969
+      },
+      {
+        "path": "docs/research/names/auction_locals_01_map.tsv",
+        "sha256": "6b477a0c203720b0b877af2ae6813cd990ad63bf2200df0a3d73cf3a903b97d5",
+        "bytes": 71745
+      },
+      {
+        "path": "docs/research/names/auction_locals_02_map.tsv",
+        "sha256": "a5209ffdc535f7ef8f08e531de429dd254a69778fea3bbf0997014704e2692fd",
+        "bytes": 96118
+      },
+      {
+        "path": "docs/research/names/clan_pub_locals_01_map.tsv",
+        "sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+        "bytes": 14283
+      },
+      {
+        "path": "docs/research/names/efx_curve_locals_02_map.tsv",
+        "sha256": "03b5b93c5321c8b6130fa57bc5b695c9f586df26d13abe5c39d90b3b9e2a7647",
+        "bytes": 37711
+      },
+      {
+        "path": "docs/research/names/efx_element_locals_01_map.tsv",
+        "sha256": "91b8ae0cf4a6aa915a1a6e64d51f6579b4c7ee63b0584f6521483d37f72a23c2",
+        "bytes": 8660
+      },
+      {
+        "path": "docs/research/names/efx_locals_01_map.tsv",
+        "sha256": "0899ba05e3247ebbfba6e217110652391dc7d7cf0f4559979ee4ecf56e582b25",
+        "bytes": 72190
+      },
+      {
+        "path": "docs/research/names/efx_locals_02_map.tsv",
+        "sha256": "5825c7ec2be5d88c4c8ba14a4ab07a9f73c4af4f380f3dd4b3282c3e121fd658",
+        "bytes": 91295
+      },
+      {
+        "path": "docs/research/names/efx_locals_03_map.tsv",
+        "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+        "bytes": 43859
+      },
+      {
+        "path": "docs/research/names/efx_node_locals_03_map.tsv",
+        "sha256": "31dd05ced10b4043c5cb9dd61b80b77ff83ec64a6ecfcc3dd83a3cf7d138718b",
+        "bytes": 78805
+      },
+      {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      {
+        "path": "docs/research/names/item_selector_locals_01_map.tsv",
+        "sha256": "99a18ebf6a80bc144e65610d74c518a19baefff868ee9306dc296aa59fc2c961",
+        "bytes": 214806
+      },
+      {
+        "path": "docs/research/names/locals_heap_map.tsv",
+        "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+        "bytes": 8290
+      },
+      {
+        "path": "docs/research/names/map_locals_01_map.tsv",
+        "sha256": "0056de91cb7154f273937cc68a2aadce0e3e8f3decd97604c7013ace0a674357",
+        "bytes": 118475
+      },
+      {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      {
+        "path": "docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "bytes": 150480
+      },
+      {
+        "path": "docs/research/names/overlay_locals_01_map.tsv",
+        "sha256": "b4538d4374924eec6ec636892f4aa724ff984e718a436fd094d5bc5fc28eeb38",
+        "bytes": 59452
+      },
+      {
+        "path": "docs/research/names/render_locals_01_map.tsv",
+        "sha256": "ae726d4d012a828bcf1700cf41464cd8a068e3869bf8c77552524291a9cbcb50",
+        "bytes": 75434
+      },
+      {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      {
+        "path": "docs/research/names/runtime_locals_01_map.tsv",
+        "sha256": "e055cf39010c9bc75a8379c4d01b7addfc3f803a4943b14d7b203d576e5cc3a5",
+        "bytes": 375
+      },
+      {
+        "path": "docs/research/names/script_locals_02_map.tsv",
+        "sha256": "e59b3aeb4b68c4819d2da873f5a9c280814d3b4a145fdd93a985a25a16ad0f27",
+        "bytes": 88491
+      },
+      {
+        "path": "docs/research/names/sdk_locals_01_map.tsv",
+        "sha256": "fb5dc68bf1e912542b5ee231a8dd69d0365d85a32bda1cb8152397ad84927dd8",
+        "bytes": 21404
+      },
+      {
+        "path": "docs/research/names/sdk_locals_02_map.tsv",
+        "sha256": "b3bf2167c3dd688770ca4cf697cc77ff84db4aa630e0d47f4814fcd5c4f8af10",
+        "bytes": 26132
+      },
+      {
+        "path": "docs/research/names/sdk_locals_03_map.tsv",
+        "sha256": "bde714847bb559061c6f6371d951c86fab9e74efe3edb1ab3cab501d37319578",
+        "bytes": 104295
+      },
+      {
+        "path": "docs/research/names/sound_locals_01_map.tsv",
+        "sha256": "c71399f5b307e1345b98b9fd234a66c8bf6a8ac4e3afe36db49570b1feb13598",
+        "bytes": 134846
+      },
+      {
+        "path": "docs/research/names/sound_locals_02_map.tsv",
+        "sha256": "ea35cf47e94eeaa8f37e76dc590dffcca84b4ca8a1cbbb5f86a224c2449cda2f",
+        "bytes": 71930
+      },
+      {
+        "path": "docs/research/names/transform_locals_01_map.tsv",
+        "sha256": "4ebb67d8ac4092b4f1971a4368eadb4886440d1257834a23109445dff8645977",
+        "bytes": 78752
+      },
+      {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      {
+        "path": "docs/research/names/ui_locals_02_map.tsv",
+        "sha256": "11cfd3c681942cc2908c097e3711203c10f44cc6488d1309ab8dd3498dcf265d",
+        "bytes": 24008
+      },
+      {
+        "path": "docs/research/names/ui_locals_03_map.tsv",
+        "sha256": "ee1db51ccb296d6096a28f9b6457f38c8a4af150ae566b6292f4104458e330fe",
+        "bytes": 84095
+      },
+      {
+        "path": "docs/research/names/ui_locals_04_map.tsv",
+        "sha256": "110b8eb19c951cc545ce19fcc06f2691091adbe95409c40994d08231e0204ec7",
+        "bytes": 59157
+      },
+      {
+        "path": "docs/research/names/ui_locals_05_map.tsv",
+        "sha256": "dbe901650e697a7c7a13d11ee6ebea6be8aa094db8fd03310724069fc3b45eb5",
+        "bytes": 29734
+      },
+      {
+        "path": "docs/research/names/unit_locals_02_map.tsv",
+        "sha256": "41abb5e2a1655c70626b50c1f8f61399f62adb54d0739e590ea0e207462dccaa",
+        "bytes": 41438
+      },
+      {
+        "path": "docs/research/names/unit_locals_03_map.tsv",
+        "sha256": "5111227a790ced1a7fa064b0404af7fd6b87224dc9575ebf9203c5b257d02e6c",
+        "bytes": 16978
+      },
+      {
+        "path": "docs/research/names/unit_locals_04_map.tsv",
+        "sha256": "db0ced0bdd81cf4aabddc982f1868e3139171e16955aef65e64d7cd5c38a1f57",
+        "bytes": 56400
+      },
+      {
+        "path": "docs/research/names/unit_locals_05_map.tsv",
+        "sha256": "e4a4194290d0c59ab1dbc691e554b389667455fcde8ae64e6df3ea4f4ccadce8",
+        "bytes": 72902
+      },
+      {
+        "path": "docs/research/names/unit_locals_06_map.tsv",
+        "sha256": "5dc2e3c424bbb6d088631044acfd9faa8529c5e5794c2634d66cf67ecd4568b9",
+        "bytes": 33773
+      },
+      {
+        "path": "docs/research/names/unit_locals_07_map.tsv",
+        "sha256": "3c9f7548c28874d3f78bb33078f9f78cc50405474aff2393d06813bc36de0df2",
+        "bytes": 61558
+      },
+      {
+        "path": "docs/research/names/unit_locals_08_map.tsv",
+        "sha256": "bf3207dee780d72e547a4d745b56c1a75bf85916e80277d9cb7c9314898ab71c",
+        "bytes": 87766
+      },
+      {
+        "path": "docs/research/names/unit_locals_09_map.tsv",
+        "sha256": "fea6597493c99cfd75da659b5f87e1b255736d2eaaefc4eac7aab37b8c1b2819",
+        "bytes": 139000
+      },
+      {
+        "path": "docs/research/names/vm_locals_01_map.tsv",
+        "sha256": "067ab5e7f7de3dc29414cc449b28ae7dd247ca75bf2fae7d269dd1cf4ed62502",
+        "bytes": 42554
+      },
+      {
+        "path": "docs/research/names/worldmap_locals_01_map.tsv",
+        "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+        "bytes": 24753
+      }
+    ],
+    "registry": {
+      "path": "tools/renames.txt",
+      "sha256": "1bf049ba95c836b757b039de1e189ca80324bf2afb5d80e9dbea4feb0909d881",
+      "bytes": 134239
+    },
+    "selected_owner_hits": [],
+    "precision": "Owner-level exclusion passes; exact actual CLI source/scope/old/type keys select individual bindings. No previously meaningful spelling is recounted."
+  },
+  "inputs": [
+    {
+      "owner": "SaveMenu_Main",
+      "source": {
+        "path": "src/ov009/SaveMenu_Main.c",
+        "sha256": "e9029283d4c5a1dfabbb2589e2dac3b50c9b3594b744cfe5e121b14ee2299c69",
+        "bytes": 1881
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Main.decls.tsv",
+        "sha256": "33c7205057ee44ff71c19835940376811f7962fb6f3e0d7c9dae7691e79c2b94",
+        "bytes": 1313
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Main.brief.txt",
+        "sha256": "c3e65a75582c8851df6bfd1e56bc4d084b05df26fc8c2f4918b076755428eb34",
+        "bytes": 469
+      }
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "source": {
+        "path": "src/ov009/SaveMenu_Initialize.c",
+        "sha256": "b467938f54bae74e270838c158dc552df52e2e13e9cdd976de979955d6c305e2",
+        "bytes": 4121
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Initialize.decls.tsv",
+        "sha256": "b37888dbf9100a797c9b7ed70bc5af31e5aec43a0102f14b94541772b11747fa",
+        "bytes": 2821
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Initialize.brief.txt",
+        "sha256": "e51f66478dce6b7d73468cd03a1418d87b83f8585196bb899045d3bcbf900c73",
+        "bytes": 512
+      }
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "source": {
+        "path": "src/ov009/SaveMenu_Shutdown.c",
+        "sha256": "cb65a7086af03a36dc55e5b6d5636c334ca11097c9b99aad8e48ba4967e82390",
+        "bytes": 2500
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Shutdown.decls.tsv",
+        "sha256": "7b53b5d327e37eec51f9d81bdbd458328aa5fb3683d004f2362218dde42d278b",
+        "bytes": 1540
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Shutdown.brief.txt",
+        "sha256": "cba1eaf00528d11f9a9d5847329f4c471efc57fa169603ebd71b8dac69d14f1d",
+        "bytes": 504
+      }
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "source": {
+        "path": "src/ov009/SaveMenu_HandleWindowMessage.c",
+        "sha256": "ebeb6974fe097d6977343aabd2ac318870ce86074adce24b55e7b7f3290d97ec",
+        "bytes": 2139
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_HandleWindowMessage.decls.tsv",
+        "sha256": "d318bdfeb037ab09a0d273c1f73a19cc6b41272f2fceee311467349a64edfaad",
+        "bytes": 2760
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_HandleWindowMessage.brief.txt",
+        "sha256": "2131fe06a7c64a0e9ab3a35a3ce73ffd32a4ca28d1bfb7eaaf4b88c64c596828",
+        "bytes": 538
+      }
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "source": {
+        "path": "src/ov009/SaveMenu_UpdateSlotRow.c",
+        "sha256": "c88b9780c8c5850d1f743572b5f7ba2f7308c72443c1dbf9ba0b99d24f5249aa",
+        "bytes": 5411
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_UpdateSlotRow.decls.tsv",
+        "sha256": "d76e83f5fab7649aa7ecb4d96e987c3796b79c08fa4dff0ed1b3cc4022795937",
+        "bytes": 2293
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_UpdateSlotRow.brief.txt",
+        "sha256": "1c543808d1bc7187c9a67e81207efb9ac4a27910aaa62fb01ce825853068cf19",
+        "bytes": 513
+      }
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "source": {
+        "path": "src/ov009/SaveMenu_SelectSlot.c",
+        "sha256": "808619507edd2677cc39425a627f797486c6459d5215748557a3d2fb37bcff43",
+        "bytes": 2804
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_SelectSlot.decls.tsv",
+        "sha256": "794a60e2fbd201bdd5001f138abdcb2eec98e9fa54868fb5a73dab18d6dd59ef",
+        "bytes": 2034
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_SelectSlot.brief.txt",
+        "sha256": "d35e5e34171ec640dcfb40c84b0a22eb096d5e3258dc419a665a49bb62202805",
+        "bytes": 532
+      }
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "source": {
+        "path": "src/ov009/SaveMenu_OpenMessageWindow.c",
+        "sha256": "1846cfb1d9af5631bc9aadd437d69867fbea703feed90cf2ef6f2c22fc640566",
+        "bytes": 1056
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_OpenMessageWindow.decls.tsv",
+        "sha256": "142872d2998e877e317ea76a0443f313960b8c735992b5281379fe3884a0300b",
+        "bytes": 2000
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_OpenMessageWindow.brief.txt",
+        "sha256": "cdb475c9b4a37e0068aa9e81db952a9b3f7438c95971033c68e0fbc93ee788c5",
+        "bytes": 549
+      }
+    },
+    {
+      "owner": "SaveMenu_SanitizeMetadataByteArrays",
+      "source": {
+        "path": "src/ov009/SaveMenu_SanitizeMetadataByteArrays.c",
+        "sha256": "9085f7f0317498b322e3359143574279dc7225bfd593a11d2b19bf79d97f1067",
+        "bytes": 657
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_SanitizeMetadataByteArrays.decls.tsv",
+        "sha256": "7f3fc1974c91feccfca211c649da939e7542af8643c3b76657b06d245150be15",
+        "bytes": 359
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_SanitizeMetadataByteArrays.brief.txt",
+        "sha256": "bf7d60efdbf787c8e79c69ec7c7cb1558fa7adb0c4cb49950bd7a5a09c9efbd3",
+        "bytes": 526
+      }
+    }
+  ],
+  "macro_and_variant_policy": "No source variants,Clang/native/compiler/cache/Git writes. No macro definitions or foreign parameter names selected. Future source/types/layout/AST/ref proofs required after actual independent GO.",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

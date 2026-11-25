@@ -1,0 +1,14 @@
+{
+  "status": "EVIDENCE_ONLY_OVERRIDE",
+  "frozen_plan_sha256": "0480d2beb4ce25bd274befc219b278280b5c2b99160ca0a4383855ccac3692e9",
+  "frozen_map_sha256": "ce42ced57ba401b2f042f247c833635c1af7ef812a30a6251cf40e21cedc58a2",
+  "owner": "SaveMenu_SelectSlot",
+  "scope": "local:SaveMenu_SelectSlot:line41",
+  "old": "prev",
+  "new": "touchConfirmSlot",
+  "original_evidence": "Initialized to selected index; changed to-1 when dragging alters selection; a release confirms only when its hit matches this remembered index. No timing/double-click guarantee.",
+  "effective_evidence": "Initialized to selected index; reset to-1 when the raw touchFlags&1 branch changes the stored selection; the touchFlags&2 branch confirms only a matching remembered hit. No drag/release gesture or timing guarantee is assigned.",
+  "names_ids_types_order_unchanged": true,
+  "basis": "Independent GameB1 actual-source precision; raw bits prove branches, not physical gesture terminology.",
+  "source_or_compiler_changes": 0
+}

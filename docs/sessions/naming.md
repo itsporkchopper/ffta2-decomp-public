@@ -23,13 +23,13 @@ The ROM gate verified its one expected c418 sidecar identifier edit, then byte c
 Table beef516f, verdict 9d84e4ce, native proof 64952cd3, full gate 8ad2785d.
 
 Combined 3497 named and 3472 registry entries. Canonical 3080 rows,
-2992 accepts, 88 historical drops. Forty-five scope maps have 7844 primary bindings.
+2992 accepts, 88 historical drops. Forty-six scope maps have 7910 primary bindings.
 The separate World Map ledger retains its 68 accepted aliases.
 
 Save Menu landed 12 aliases at 8b605801, with 15 native matches and a direct ROM
 byte comparison. Slot rewrite uses 2.0/sp1p6. Full gate receipt afdc47fc.
-Eight Save Menu scoped owners have 287 declaration rows. Map ce42ced5 proposes
-66 bindings and is under independent review.
+Save Menu scoped map 9673f1a8 applies 66 bindings across eight files. All eight
+native checks and 403 exact identifier edits passed. Full ROM gate pending.
 World Map adds 153 approved scoped bindings and 15 associated tags across ten
 files. Verified 608 exact edits with rebind check/apply and independent review.
 Landed at 67b05d6a. Direct ROM and ten source hashes pass. Gate 51503dfe.

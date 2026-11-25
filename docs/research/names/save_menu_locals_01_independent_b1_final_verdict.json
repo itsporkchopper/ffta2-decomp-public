@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_66_BINDINGS_8_ROOT_SCRATCH_FILES",
+  "bindings": 66,
+  "identifier_edits": 403,
+  "tags": 0,
+  "fixes": [],
+  "drops": [],
+  "blockers": [],
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_reviewed.tsv",
+    "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+    "bytes": 10542
+  },
+  "root_receipt": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_rebind_check_receipt.json",
+    "sha256": "6420325bc5cd27507914eca368c89f0e2184e430ef73d1059db7c8bae15103a3",
+    "bytes": 2191
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_final_proofs.json",
+    "sha256": "1041a02e8ea479271f7eb570e4f4e5ac643e28c17c6b1f60ec585a0648962459",
+    "bytes": 31074
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_final_report.md",
+    "sha256": "858df157632b634ec1494e661e150410fff643f9eb09af77a61a1b1b726ed7e5",
+    "bytes": 1395
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_durable_requirements.json",
+    "sha256": "dfc0c230a1596f1db7e08ab62ef5537a20447c0d0c6f19d323ff671dbf08a620",
+    "bytes": 3431
+  },
+  "production_apply_and_full_ROM_gate_not_executed_by_reviewer": true
+}

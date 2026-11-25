@@ -1,0 +1,27 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+  "early_verdict_sha256": "ce106b63fac28d7d37d3d738960fd5b2facd2b1062915949dfade051905899e7",
+  "originals": {
+    "src/ov009/SaveMenu_Main.c": "e9029283d4c5a1dfabbb2589e2dac3b50c9b3594b744cfe5e121b14ee2299c69",
+    "src/ov009/SaveMenu_Initialize.c": "b467938f54bae74e270838c158dc552df52e2e13e9cdd976de979955d6c305e2",
+    "src/ov009/SaveMenu_Shutdown.c": "cb65a7086af03a36dc55e5b6d5636c334ca11097c9b99aad8e48ba4967e82390",
+    "src/ov009/SaveMenu_HandleWindowMessage.c": "ebeb6974fe097d6977343aabd2ac318870ce86074adce24b55e7b7f3290d97ec",
+    "src/ov009/SaveMenu_UpdateSlotRow.c": "c88b9780c8c5850d1f743572b5f7ba2f7308c72443c1dbf9ba0b99d24f5249aa",
+    "src/ov009/SaveMenu_SelectSlot.c": "808619507edd2677cc39425a627f797486c6459d5215748557a3d2fb37bcff43",
+    "src/ov009/SaveMenu_OpenMessageWindow.c": "1846cfb1d9af5631bc9aadd437d69867fbea703feed90cf2ef6f2c22fc640566",
+    "src/ov009/SaveMenu_SanitizeMetadataByteArrays.c": "9085f7f0317498b322e3359143574279dc7225bfd593a11d2b19bf79d97f1067"
+  },
+  "scratch": {
+    "ov009/SaveMenu_HandleWindowMessage.c": "f4ba75195ba21e81a46b1b6e65f712083ff9e6ee0ea218036a6f96385e2f53b7",
+    "ov009/SaveMenu_Initialize.c": "c789658c9d247ab59e089b1691ff9ec1b68c2d9b9e6dc01f38bedb2048e92497",
+    "ov009/SaveMenu_Main.c": "b616ea5a84a1c34d83b32785e2c6be7366ceab5dd229c0b967d835894fc60295",
+    "ov009/SaveMenu_OpenMessageWindow.c": "108bb7a82733c56a9d6377d1f0abe06f6f2e00950622515d7e2785656394d754",
+    "ov009/SaveMenu_SanitizeMetadataByteArrays.c": "29ae4b9dff8a958c815b7771dc8156a5f35784ec46ea625684d6b2edb37785f0",
+    "ov009/SaveMenu_SelectSlot.c": "891abfcc36324a8cf66704f79dec7bffce74b53808a78ad2720231f947c86c55",
+    "ov009/SaveMenu_Shutdown.c": "3f2067764f9c847e36a3c63fc8eb47e8ae090504e7ade1b6e23654272458ae92",
+    "ov009/SaveMenu_UpdateSlotRow.c": "f3fa58b86882dbcb009fc880aba64855a104599377a0967605aef289e6bcbc6f"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/save_menu_locals_01_rebind_check",
+  "log_sha256": "6aea7d62cbb9bdfeccbd49f8ddb14779b861cc1db61190c443de6ea2254bb9f5"
+}

@@ -1,0 +1,327 @@
+{
+  "status": "BLIND_COMPLETE_BODY_CONTRACTS_BEFORE_SCOPED_PLAN",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_current_briefs_decl_receipt.json",
+    "sha256": "39b4cbfa2044b478fb93aa7ed2af2b727d69240fc3abed8ff4b859c60f7ea419",
+    "bytes": 5648
+  },
+  "records": [
+    {
+      "owner": "SaveMenu_Main",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_Main.c",
+        "sha256": "e9029283d4c5a1dfabbb2589e2dac3b50c9b3594b744cfe5e121b14ee2299c69",
+        "bytes": 1881
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_sources/src/ov009/SaveMenu_Main.c",
+        "sha256": "e9029283d4c5a1dfabbb2589e2dac3b50c9b3594b744cfe5e121b14ee2299c69",
+        "bytes": 1881
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Main.brief.txt",
+        "sha256": "c3e65a75582c8851df6bfd1e56bc4d084b05df26fc8c2f4918b076755428eb34",
+        "bytes": 469
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Main.decls.tsv",
+        "sha256": "33c7205057ee44ff71c19835940376811f7962fb6f3e0d7c9dae7691e79c2b94",
+        "bytes": 1313
+      }
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_Initialize.c",
+        "sha256": "b467938f54bae74e270838c158dc552df52e2e13e9cdd976de979955d6c305e2",
+        "bytes": 4121
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_sources/src/ov009/SaveMenu_Initialize.c",
+        "sha256": "b467938f54bae74e270838c158dc552df52e2e13e9cdd976de979955d6c305e2",
+        "bytes": 4121
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Initialize.brief.txt",
+        "sha256": "e51f66478dce6b7d73468cd03a1418d87b83f8585196bb899045d3bcbf900c73",
+        "bytes": 512
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Initialize.decls.tsv",
+        "sha256": "b37888dbf9100a797c9b7ed70bc5af31e5aec43a0102f14b94541772b11747fa",
+        "bytes": 2821
+      }
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_Shutdown.c",
+        "sha256": "cb65a7086af03a36dc55e5b6d5636c334ca11097c9b99aad8e48ba4967e82390",
+        "bytes": 2500
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_sources/src/ov009/SaveMenu_Shutdown.c",
+        "sha256": "cb65a7086af03a36dc55e5b6d5636c334ca11097c9b99aad8e48ba4967e82390",
+        "bytes": 2500
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Shutdown.brief.txt",
+        "sha256": "cba1eaf00528d11f9a9d5847329f4c471efc57fa169603ebd71b8dac69d14f1d",
+        "bytes": 504
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_Shutdown.decls.tsv",
+        "sha256": "7b53b5d327e37eec51f9d81bdbd458328aa5fb3683d004f2362218dde42d278b",
+        "bytes": 1540
+      }
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_HandleWindowMessage.c",
+        "sha256": "ebeb6974fe097d6977343aabd2ac318870ce86074adce24b55e7b7f3290d97ec",
+        "bytes": 2139
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_sources/src/ov009/SaveMenu_HandleWindowMessage.c",
+        "sha256": "ebeb6974fe097d6977343aabd2ac318870ce86074adce24b55e7b7f3290d97ec",
+        "bytes": 2139
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_HandleWindowMessage.brief.txt",
+        "sha256": "2131fe06a7c64a0e9ab3a35a3ce73ffd32a4ca28d1bfb7eaaf4b88c64c596828",
+        "bytes": 538
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_HandleWindowMessage.decls.tsv",
+        "sha256": "d318bdfeb037ab09a0d273c1f73a19cc6b41272f2fceee311467349a64edfaad",
+        "bytes": 2760
+      }
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_UpdateSlotRow.c",
+        "sha256": "c88b9780c8c5850d1f743572b5f7ba2f7308c72443c1dbf9ba0b99d24f5249aa",
+        "bytes": 5411
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_sources/src/ov009/SaveMenu_UpdateSlotRow.c",
+        "sha256": "c88b9780c8c5850d1f743572b5f7ba2f7308c72443c1dbf9ba0b99d24f5249aa",
+        "bytes": 5411
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_UpdateSlotRow.brief.txt",
+        "sha256": "1c543808d1bc7187c9a67e81207efb9ac4a27910aaa62fb01ce825853068cf19",
+        "bytes": 513
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_UpdateSlotRow.decls.tsv",
+        "sha256": "d76e83f5fab7649aa7ecb4d96e987c3796b79c08fa4dff0ed1b3cc4022795937",
+        "bytes": 2293
+      }
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_SelectSlot.c",
+        "sha256": "808619507edd2677cc39425a627f797486c6459d5215748557a3d2fb37bcff43",
+        "bytes": 2804
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_sources/src/ov009/SaveMenu_SelectSlot.c",
+        "sha256": "808619507edd2677cc39425a627f797486c6459d5215748557a3d2fb37bcff43",
+        "bytes": 2804
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_SelectSlot.brief.txt",
+        "sha256": "d35e5e34171ec640dcfb40c84b0a22eb096d5e3258dc419a665a49bb62202805",
+        "bytes": 532
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_SelectSlot.decls.tsv",
+        "sha256": "794a60e2fbd201bdd5001f138abdcb2eec98e9fa54868fb5a73dab18d6dd59ef",
+        "bytes": 2034
+      }
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_OpenMessageWindow.c",
+        "sha256": "1846cfb1d9af5631bc9aadd437d69867fbea703feed90cf2ef6f2c22fc640566",
+        "bytes": 1056
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_sources/src/ov009/SaveMenu_OpenMessageWindow.c",
+        "sha256": "1846cfb1d9af5631bc9aadd437d69867fbea703feed90cf2ef6f2c22fc640566",
+        "bytes": 1056
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_OpenMessageWindow.brief.txt",
+        "sha256": "cdb475c9b4a37e0068aa9e81db952a9b3f7438c95971033c68e0fbc93ee788c5",
+        "bytes": 549
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_OpenMessageWindow.decls.tsv",
+        "sha256": "142872d2998e877e317ea76a0443f313960b8c735992b5281379fe3884a0300b",
+        "bytes": 2000
+      }
+    },
+    {
+      "owner": "SaveMenu_SanitizeMetadataByteArrays",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_SanitizeMetadataByteArrays.c",
+        "sha256": "9085f7f0317498b322e3359143574279dc7225bfd593a11d2b19bf79d97f1067",
+        "bytes": 657
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_sources/src/ov009/SaveMenu_SanitizeMetadataByteArrays.c",
+        "sha256": "9085f7f0317498b322e3359143574279dc7225bfd593a11d2b19bf79d97f1067",
+        "bytes": 657
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_SanitizeMetadataByteArrays.brief.txt",
+        "sha256": "bf7d60efdbf787c8e79c69ec7c7cb1558fa7adb0c4cb49950bd7a5a09c9efbd3",
+        "bytes": 526
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_current/SaveMenu_SanitizeMetadataByteArrays.decls.tsv",
+        "sha256": "7f3fc1974c91feccfca211c649da939e7542af8643c3b76657b06d245150be15",
+        "bytes": 359
+      }
+    }
+  ],
+  "owners": 8,
+  "decl_rows": 287,
+  "contracts": {
+    "SaveMenu_Main": {
+      "mechanics": "Sets raw selection/status0, initializes, obtains summary status through out local, fades/starts singleton+30 audio, waits using context callback. Dispatches summary status0 by raw selector0/3 load,1write,2rewrite; status4 shows message; status3 calls check then conditionally message and write. Shuts down and returns global signed8 outcome.",
+      "safe_roles": [
+        "context callback access type",
+        "summary-load status output local",
+        "singleton+30 audio player/archive access"
+      ],
+      "limits": [
+        "Main declares Initialize void although actual owner returnsu32.",
+        "Result/status values remain raw unless existing complete receivers prove each meaning.",
+        "Callback+s32 operand role remains bounded; loops wait on actual predicates.",
+        "Global return initialized9/4 elsewhere must not become Boolean."
+      ]
+    },
+    "SaveMenu_Initialize": {
+      "mechanics": "Inhibits reset; waits for file operations; allocates two0x3408 buffers and0x264 singleton zeroed; reads previous scene4-byte state; creates four tasks at+8/c/10/14, loads five textures and a DSL descriptor, layout, MIDI/archive, then creates message-handler window at+4. Waits multiple predicates. Obtains backend result and returns0 on negative, otherwise backup capacity>=0xfe28.",
+      "safe_roles": [
+        "singleton/window/task handle members paired with shutdown",
+        "previous scene access local",
+        "load descriptor variable as descriptor only",
+        "audio archive/player pointer+30"
+      ],
+      "limits": [
+        "Allocator third3/fourth1 semantics cannot be inferred as alignment/heap from literals.",
+        "Two0x3408 allocations not proof of full save object/metadata0x3408; existing metadata logical bound0x3403 must remain.",
+        "S DSL raw fields need exact receiver proof individually.",
+        "L.a previous-state discriminant, L.b unknown.",
+        "Initialize u32 return versus Main void declaration unchanged.",
+        "Create HandleWindowMessage no-arg declaration retains actual two operands."
+      ]
+    },
+    "SaveMenu_Shutdown": {
+      "mechanics": "Fades audio, waits, unloads; releases lock from halfword; destroys singleton+4 window, waits registry absence then potentially extra owner cleanup, also waits absence ofNULL. Kills four tasks, frees loaded DSL/layout/resource requests and two buffers/singleton; shuts graphics, conditional final cleanup, clears reset inhibit.",
+      "safe_roles": [
+        "matching singleton task handles+8/c/10/14",
+        "window pointer+4",
+        "audio handle+30",
+        "destroy-wait cached pointer"
+      ],
+      "limits": [
+        "Do not rewrite NULL registry-absence wait or fatal UI behavior.",
+        "Freed globals are not nulled; lifetime naming must not imply clearing.",
+        "No assumed balanced load-request ownership from cleanup alone."
+      ]
+    },
+    "SaveMenu_HandleWindowMessage": {
+      "mechanics": "Dispatches raw message word. Case1 uses layout+0 to build elements into window+24, looks up list id10 payload+14 into window+7c, initializes hitrect storage+80, chooses heading, installs UpdateSlotRow and shows tree/text panel. Case5 registers hitrects;4 unregisters/hides panel;8 updates nested list child+24 when pointers nonzero. Returns0.",
+      "safe_roles": [
+        "window parameter",
+        "message words parameter",
+        "element-list storage+24 only if full56? actual88bytes preserve owner extent",
+        "list pointer+7c",
+        "hitrect descriptor storage+80 exactly4"
+      ],
+      "limits": [
+        "Same A record is used for window and nested list; p7c role differs by base, so generic child/list pointer name needs full domain check.",
+        "A.o24 window element storage is also nested child+24 receiver; do not overstate full unknown bytes.",
+        "a!=NULL guard protects only initial builder; immediate later a deref remains.",
+        "W.w14 lookup result points to list/controller; no manager handle guess.",
+        "Header message local s can be uninitialized for unsupported raw mode; preserve."
+      ]
+    },
+    "SaveMenu_UpdateSlotRow": {
+      "mechanics": "Finds widgets in callback row; hides id5c then early returns1 if singleton+1c zero. Gets40-byte summary at singleton+1ec+idx*40 through declaredE[1]. Zero w0 chooses empty-row widget group; nonzero draws scalar values and sanitizes full20-byte string buffer before terminator19. Tests bit8000 and lowbyte of summary h20; changes widget flags mask400000. Always final slot numberidx+1 except earlyreturn.",
+      "safe_roles": [
+        "row-element container p",
+        "slot summary pointer",
+        "text byte pointer",
+        "widget pointers",
+        "index idx meaningful retain"
+      ],
+      "limits": [
+        "Unused callback operands a/c remain raw.",
+        "w0 nonzero rendering gate is not automatically valid/checksum flag.",
+        "h20 combinesbit8000 and lowbyte values0/1; wholefield category unproved.",
+        "Other numeric fields need actual summary producer/schema proof, not elementID guesses.",
+        "E.arr is20bytes consumed as mutable message string; no encoding inferred from formatter.",
+        "e[1] remains partial, no total slot extent repair; signedness and no index guard preserved.",
+        "W.w8 flag word400000 is not wholefield visibility taxonomy."
+      ]
+    },
+    "SaveMenu_SelectSlot": {
+      "mechanics": "Publishes selected index at singleton+20; clears pad, registers hitrects of window+80. Polls keys/touch flags; valid Touch_GetPos writes bx[1]X,bx[0]Y; touch down selects and mayclear keys/prev, touch release handles panel state or repeated-hit confirmation. Up/down wrap0..1, mode1 accepts regardless summary.w0 otherwise nonzero required; cancel returns-1 and status3. Unregisters before return.",
+      "safe_roles": [
+        "current/previous selection indices",
+        "window pointer",
+        "pressed key mask",
+        "touch flags",
+        "hit index",
+        "two-byte coordinate buffer under valid-return guard"
+      ],
+      "limits": [
+        "mode remains policy raw; no save/load enum inferred.",
+        "Other-hit result q is predicate value, do not invent tracker/paneldomain.",
+        "Touch_GetPos invalid path does not write buffer; retain guard.",
+        "summary pointer partial E[1] and no hit-boundcheck beyond underlying receiver remain.",
+        "Callback field operand1 bounded, no ABI edits."
+      ]
+    },
+    "SaveMenu_OpenMessageWindow": {
+      "mechanics": "Copies message record using id truncatedu16 into16-byte opaque U, zeroes36-byte descriptor T, fills literal fields/bitfields incl repeated assignments and signed16 c, creates object ID, requests open and waits state2 through callback; returns ID.",
+      "safe_roles": [
+        "message record access view",
+        "message window descriptor access view",
+        "returned object identifier local",
+        "message ID argument retains truncation"
+      ],
+      "limits": [
+        "Descriptor fields/bitflags need exact actual Obj_Create receiver, not value-based guesses.",
+        "c signed16 retained, no inferred selected-menu/policy semantics.",
+        "Dead one/zero locals remain if no semantic value.",
+        "No object-pointer reinterpretation of returned u32 identifier."
+      ]
+    },
+    "SaveMenu_SanitizeMetadataByteArrays": {
+      "mechanics": "Calls MainBlock getter (result unused), then metadata+18 and+2c; each loop touches20bytes, replaces byte>=threshold with2. Threshold obtained once. No terminator write here.",
+      "safe_roles": [
+        "metadata-byte pointer used for both20-byte arrays",
+        "byte-value threshold local"
+      ],
+      "limits": [
+        "Two arrays logical spans[18,2c) and[2c,40); no complete metadata ownerextent claim.",
+        "No charset/party/member/name labels from this loop alone.",
+        "Unused MainBlock getter and any physical return-register contract remain.",
+        "Do not infer threshold positive or add terminators/bounds."
+      ]
+    }
+  },
+  "source_proposals_compiler_cache_native_or_production_actions": 0,
+  "proposed_scoped_names_seen": false
+}

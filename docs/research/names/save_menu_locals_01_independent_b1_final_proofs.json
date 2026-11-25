@@ -1,0 +1,1174 @@
+{
+  "status": "PASS_FINAL_EXACT_ROOT_SCRATCH",
+  "bindings": 66,
+  "files": [
+    {
+      "owner": "SaveMenu_Main",
+      "base": {
+        "path": "src/ov009/SaveMenu_Main.c",
+        "sha256": "e9029283d4c5a1dfabbb2589e2dac3b50c9b3594b744cfe5e121b14ee2299c69",
+        "bytes": 1881
+      },
+      "root_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/save_menu_locals_01_rebind_check/ov009/SaveMenu_Main.c",
+        "sha256": "b616ea5a84a1c34d83b32785e2c6be7366ceab5dd229c0b967d835894fc60295"
+      },
+      "retained_root_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_root_scratch/ov009/SaveMenu_Main.c",
+        "sha256": "b616ea5a84a1c34d83b32785e2c6be7366ceab5dd229c0b967d835894fc60295",
+        "bytes": 2245
+      },
+      "selected_bindings": 5,
+      "identifier_edits": 30,
+      "targets": [
+        {
+          "scope": "type",
+          "old": "C",
+          "new": "TaskContextAccess",
+          "source_spelling_offsets": [
+            69,
+            246,
+            292,
+            548,
+            585,
+            633,
+            666,
+            712,
+            788,
+            813
+          ],
+          "identifier_edits": 10
+        },
+        {
+          "scope": "type",
+          "old": "G",
+          "new": "SaveMenuAudioAccess",
+          "source_spelling_offsets": [
+            123,
+            134
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w30",
+          "old": "w30",
+          "new": "audioHandle",
+          "source_spelling_offsets": [
+            116,
+            977,
+            1023
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "param:SaveMenu_Main",
+          "old": "c",
+          "new": "taskContext",
+          "source_spelling_offsets": [
+            816,
+            894,
+            929,
+            1130,
+            1276,
+            1346,
+            1427,
+            1509,
+            1576,
+            1675,
+            1786,
+            1843
+          ],
+          "identifier_edits": 12
+        },
+        {
+          "scope": "local:SaveMenu_Main:line31",
+          "old": "local",
+          "new": "summaryResult",
+          "source_spelling_offsets": [
+            829,
+            933,
+            1158
+          ],
+          "identifier_edits": 3
+        }
+      ],
+      "scope_closed_projection_exact": true,
+      "inverse_exact": true,
+      "all_nonselected_token_bytes_exact": true
+    },
+    {
+      "owner": "SaveMenu_Initialize",
+      "base": {
+        "path": "src/ov009/SaveMenu_Initialize.c",
+        "sha256": "b467938f54bae74e270838c158dc552df52e2e13e9cdd976de979955d6c305e2",
+        "bytes": 4121
+      },
+      "root_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/save_menu_locals_01_rebind_check/ov009/SaveMenu_Initialize.c",
+        "sha256": "c789658c9d247ab59e089b1691ff9ec1b68c2d9b9e6dc01f38bedb2048e92497"
+      },
+      "retained_root_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_root_scratch/ov009/SaveMenu_Initialize.c",
+        "sha256": "c789658c9d247ab59e089b1691ff9ec1b68c2d9b9e6dc01f38bedb2048e92497",
+        "bytes": 4629
+      },
+      "selected_bindings": 11,
+      "identifier_edits": 37,
+      "targets": [
+        {
+          "scope": "type",
+          "old": "C",
+          "new": "TaskContextAccess",
+          "source_spelling_offsets": [
+            69,
+            1972
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "type",
+          "old": "S",
+          "new": "UiLoadDescriptor",
+          "source_spelling_offsets": [
+            131,
+            1993
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "type",
+          "old": "L",
+          "new": "PreviousSceneState",
+          "source_spelling_offsets": [
+            167,
+            950,
+            1984
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "type",
+          "old": "G",
+          "new": "SaveMenuLifecycleAccess",
+          "source_spelling_offsets": [
+            306,
+            317
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w0",
+          "old": "w0",
+          "new": "layoutHandle",
+          "source_spelling_offsets": [
+            196,
+            3372
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w4",
+          "old": "w4",
+          "new": "windowObject",
+          "source_spelling_offsets": [
+            208,
+            3774
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w30",
+          "old": "w30",
+          "new": "audioHandle",
+          "source_spelling_offsets": [
+            299,
+            3587,
+            3699
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "param:SaveMenu_Initialize",
+          "old": "c",
+          "new": "taskContext",
+          "source_spelling_offsets": [
+            1975,
+            2131,
+            3554,
+            3720,
+            3920
+          ],
+          "identifier_edits": 5
+        },
+        {
+          "scope": "local:SaveMenu_Initialize:line64",
+          "old": "l",
+          "new": "previousSceneState",
+          "source_spelling_offsets": [
+            1986,
+            2423,
+            2462,
+            2474,
+            2560
+          ],
+          "identifier_edits": 5
+        },
+        {
+          "scope": "local:SaveMenu_Initialize:line65",
+          "old": "s",
+          "new": "loadDescriptor",
+          "source_spelling_offsets": [
+            1995,
+            3270,
+            3278,
+            3309,
+            3322,
+            3335,
+            3348,
+            3405
+          ],
+          "identifier_edits": 8
+        },
+        {
+          "scope": "local:SaveMenu_Initialize:line67",
+          "old": "r",
+          "new": "backupProbeResult",
+          "source_spelling_offsets": [
+            2019,
+            3990,
+            4038
+          ],
+          "identifier_edits": 3
+        }
+      ],
+      "scope_closed_projection_exact": true,
+      "inverse_exact": true,
+      "all_nonselected_token_bytes_exact": true
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "base": {
+        "path": "src/ov009/SaveMenu_Shutdown.c",
+        "sha256": "cb65a7086af03a36dc55e5b6d5636c334ca11097c9b99aad8e48ba4967e82390",
+        "bytes": 2500
+      },
+      "root_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/save_menu_locals_01_rebind_check/ov009/SaveMenu_Shutdown.c",
+        "sha256": "3f2067764f9c847e36a3c63fc8eb47e8ae090504e7ade1b6e23654272458ae92"
+      },
+      "retained_root_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_root_scratch/ov009/SaveMenu_Shutdown.c",
+        "sha256": "3f2067764f9c847e36a3c63fc8eb47e8ae090504e7ade1b6e23654272458ae92",
+        "bytes": 2765
+      },
+      "selected_bindings": 7,
+      "identifier_edits": 22,
+      "targets": [
+        {
+          "scope": "type",
+          "old": "C",
+          "new": "TaskContextAccess",
+          "source_spelling_offsets": [
+            69,
+            1224
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "type",
+          "old": "G",
+          "new": "SaveMenuLifecycleAccess",
+          "source_spelling_offsets": [
+            218,
+            229
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w0",
+          "old": "w0",
+          "new": "layoutHandle",
+          "source_spelling_offsets": [
+            98,
+            2123
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w4",
+          "old": "w4",
+          "new": "windowObject",
+          "source_spelling_offsets": [
+            112,
+            1606,
+            1643
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "field:G.w30",
+          "old": "w30",
+          "new": "audioHandle",
+          "source_spelling_offsets": [
+            211,
+            1295,
+            1470
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "param:SaveMenu_Shutdown",
+          "old": "c",
+          "new": "taskContext",
+          "source_spelling_offsets": [
+            1227,
+            1413,
+            1719,
+            1812,
+            1921
+          ],
+          "identifier_edits": 5
+        },
+        {
+          "scope": "local:SaveMenu_Shutdown:line47",
+          "old": "p",
+          "new": "registryTarget",
+          "source_spelling_offsets": [
+            1255,
+            1628,
+            1700,
+            1842,
+            1902
+          ],
+          "identifier_edits": 5
+        }
+      ],
+      "scope_closed_projection_exact": true,
+      "inverse_exact": true,
+      "all_nonselected_token_bytes_exact": true
+    },
+    {
+      "owner": "SaveMenu_HandleWindowMessage",
+      "base": {
+        "path": "src/ov009/SaveMenu_HandleWindowMessage.c",
+        "sha256": "ebeb6974fe097d6977343aabd2ac318870ce86074adce24b55e7b7f3290d97ec",
+        "bytes": 2139
+      },
+      "root_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/save_menu_locals_01_rebind_check/ov009/SaveMenu_HandleWindowMessage.c",
+        "sha256": "f4ba75195ba21e81a46b1b6e65f712083ff9e6ee0ea218036a6f96385e2f53b7"
+      },
+      "retained_root_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_root_scratch/ov009/SaveMenu_HandleWindowMessage.c",
+        "sha256": "f4ba75195ba21e81a46b1b6e65f712083ff9e6ee0ea218036a6f96385e2f53b7",
+        "bytes": 2555
+      },
+      "selected_bindings": 8,
+      "identifier_edits": 35,
+      "targets": [
+        {
+          "scope": "type",
+          "old": "W",
+          "new": "ListElementAccess",
+          "source_spelling_offsets": [
+            162,
+            302,
+            1014
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "type",
+          "old": "G",
+          "new": "SaveMenuLayoutAccess",
+          "source_spelling_offsets": [
+            197,
+            208
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:W.w14",
+          "old": "w14",
+          "new": "listController",
+          "source_spelling_offsets": [
+            155,
+            1229
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w0",
+          "old": "w0",
+          "new": "layoutHandle",
+          "source_spelling_offsets": [
+            191,
+            1085
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "param:SaveMenu_HandleWindowMessage",
+          "old": "a",
+          "new": "windowObject",
+          "source_spelling_offsets": [
+            986,
+            1101,
+            1150,
+            1164,
+            1186,
+            1214,
+            1262,
+            1270,
+            1319,
+            1475,
+            1663,
+            1719,
+            1867,
+            1931,
+            2012,
+            2027,
+            2073
+          ],
+          "identifier_edits": 17
+        },
+        {
+          "scope": "param:SaveMenu_HandleWindowMessage",
+          "old": "b",
+          "new": "message",
+          "source_spelling_offsets": [
+            994,
+            1045
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "local:SaveMenu_HandleWindowMessage:line38",
+          "old": "v",
+          "new": "layoutHandle",
+          "source_spelling_offsets": [
+            1007,
+            1070,
+            1158
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "local:SaveMenu_HandleWindowMessage:line40",
+          "old": "s",
+          "new": "headerMessageId",
+          "source_spelling_offsets": [
+            1028,
+            1412,
+            1551,
+            1621
+          ],
+          "identifier_edits": 4
+        }
+      ],
+      "scope_closed_projection_exact": true,
+      "inverse_exact": true,
+      "all_nonselected_token_bytes_exact": true
+    },
+    {
+      "owner": "SaveMenu_UpdateSlotRow",
+      "base": {
+        "path": "src/ov009/SaveMenu_UpdateSlotRow.c",
+        "sha256": "c88b9780c8c5850d1f743572b5f7ba2f7308c72443c1dbf9ba0b99d24f5249aa",
+        "bytes": 5411
+      },
+      "root_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/save_menu_locals_01_rebind_check/ov009/SaveMenu_UpdateSlotRow.c",
+        "sha256": "f3fa58b86882dbcb009fc880aba64855a104599377a0967605aef289e6bcbc6f"
+      },
+      "retained_root_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_root_scratch/ov009/SaveMenu_UpdateSlotRow.c",
+        "sha256": "f3fa58b86882dbcb009fc880aba64855a104599377a0967605aef289e6bcbc6f",
+        "bytes": 6816
+      },
+      "selected_bindings": 13,
+      "identifier_edits": 177,
+      "targets": [
+        {
+          "scope": "type",
+          "old": "E",
+          "new": "SaveSlotSummaryAccess",
+          "source_spelling_offsets": [
+            167,
+            265,
+            762
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "type",
+          "old": "G",
+          "new": "SaveMenuRowAccess",
+          "source_spelling_offsets": [
+            275,
+            337,
+            720
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "type",
+          "old": "W",
+          "new": "UiElementAccess",
+          "source_spelling_offsets": [
+            326,
+            358,
+            730,
+            751
+          ],
+          "identifier_edits": 4
+        },
+        {
+          "scope": "field:E.w0",
+          "old": "w0",
+          "new": "summaryPresent",
+          "source_spelling_offsets": [
+            45,
+            959
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:E.arr",
+          "old": "arr",
+          "new": "textBytes",
+          "source_spelling_offsets": [
+            80,
+            4631,
+            4801,
+            4846
+          ],
+          "identifier_edits": 4
+        },
+        {
+          "scope": "field:G.w1c",
+          "old": "w1c",
+          "new": "rowDisplayEnabled",
+          "source_spelling_offsets": [
+            215,
+            892
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w20",
+          "old": "w20",
+          "new": "selectedSlotIndex",
+          "source_spelling_offsets": [
+            228,
+            985,
+            2731
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "param:SaveMenu_UpdateSlotRow",
+          "old": "p",
+          "new": "rowElements",
+          "source_spelling_offsets": [
+            695,
+            807,
+            1034,
+            1131,
+            1245,
+            1342,
+            1445,
+            1531,
+            1617,
+            1706,
+            1795,
+            1884,
+            1973,
+            2062,
+            2151,
+            2240,
+            2329,
+            2418,
+            2487,
+            2596,
+            2665,
+            2780,
+            2874,
+            2988,
+            3082,
+            3185,
+            3274,
+            3363,
+            3452,
+            3541,
+            3630,
+            3719,
+            3808,
+            3897,
+            3986,
+            4189,
+            4271,
+            4338,
+            4405,
+            4472,
+            4538,
+            4591,
+            4900,
+            4953,
+            5022,
+            5189,
+            5372
+          ],
+          "identifier_edits": 47
+        },
+        {
+          "scope": "local:SaveMenu_UpdateSlotRow:line39",
+          "old": "g",
+          "new": "menu",
+          "source_spelling_offsets": [
+            723,
+            866,
+            889,
+            937,
+            982,
+            2728
+          ],
+          "identifier_edits": 6
+        },
+        {
+          "scope": "local:SaveMenu_UpdateSlotRow:line40",
+          "old": "w",
+          "new": "element",
+          "source_spelling_offsets": [
+            733,
+            784,
+            855,
+            1011,
+            1089,
+            1108,
+            1186,
+            1222,
+            1300,
+            1319,
+            1397,
+            1422,
+            1493,
+            1508,
+            1579,
+            1594,
+            1668,
+            1683,
+            1757,
+            1772,
+            1846,
+            1861,
+            1935,
+            1950,
+            2024,
+            2039,
+            2113,
+            2128,
+            2202,
+            2217,
+            2291,
+            2306,
+            2380,
+            2395,
+            2436,
+            2464,
+            2523,
+            2546,
+            2573,
+            2614,
+            2642,
+            2683,
+            2757,
+            2832,
+            2851,
+            2929,
+            2965,
+            3040,
+            3059,
+            3137,
+            3162,
+            3236,
+            3251,
+            3325,
+            3340,
+            3414,
+            3429,
+            3503,
+            3518,
+            3592,
+            3607,
+            3681,
+            3696,
+            3770,
+            3785,
+            3859,
+            3874,
+            3948,
+            3963,
+            4072,
+            4141,
+            4166,
+            4207,
+            4930,
+            4971,
+            4999,
+            5080,
+            5128,
+            5166,
+            5247,
+            5295
+          ],
+          "identifier_edits": 81
+        },
+        {
+          "scope": "local:SaveMenu_UpdateSlotRow:line41",
+          "old": "s",
+          "new": "textBytes",
+          "source_spelling_offsets": [
+            744,
+            4624,
+            4677,
+            4716
+          ],
+          "identifier_edits": 4
+        },
+        {
+          "scope": "local:SaveMenu_UpdateSlotRow:line42",
+          "old": "w2",
+          "new": "textElement",
+          "source_spelling_offsets": [
+            754,
+            4567,
+            4839
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "local:SaveMenu_UpdateSlotRow:line43",
+          "old": "e",
+          "new": "summary",
+          "source_spelling_offsets": [
+            765,
+            932,
+            956,
+            4008,
+            4284,
+            4351,
+            4418,
+            4485,
+            4551,
+            4628,
+            4798,
+            4843,
+            4913,
+            5045,
+            5212
+          ],
+          "identifier_edits": 15
+        }
+      ],
+      "scope_closed_projection_exact": true,
+      "inverse_exact": true,
+      "all_nonselected_token_bytes_exact": true
+    },
+    {
+      "owner": "SaveMenu_SelectSlot",
+      "base": {
+        "path": "src/ov009/SaveMenu_SelectSlot.c",
+        "sha256": "808619507edd2677cc39425a627f797486c6459d5215748557a3d2fb37bcff43",
+        "bytes": 2804
+      },
+      "root_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/save_menu_locals_01_rebind_check/ov009/SaveMenu_SelectSlot.c",
+        "sha256": "891abfcc36324a8cf66704f79dec7bffce74b53808a78ad2720231f947c86c55"
+      },
+      "retained_root_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_root_scratch/ov009/SaveMenu_SelectSlot.c",
+        "sha256": "891abfcc36324a8cf66704f79dec7bffce74b53808a78ad2720231f947c86c55",
+        "bytes": 3460
+      },
+      "selected_bindings": 14,
+      "identifier_edits": 57,
+      "targets": [
+        {
+          "scope": "type",
+          "old": "C",
+          "new": "TaskContextAccess",
+          "source_spelling_offsets": [
+            69,
+            848
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "type",
+          "old": "E",
+          "new": "SaveSlotPresenceAccess",
+          "source_spelling_offsets": [
+            123,
+            296
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "type",
+          "old": "O",
+          "new": "SaveMenuWindowAccess",
+          "source_spelling_offsets": [
+            180,
+            221,
+            899
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "type",
+          "old": "G",
+          "new": "SaveMenuSelectionAccess",
+          "source_spelling_offsets": [
+            306,
+            317
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:E.w0",
+          "old": "w0",
+          "new": "summaryPresent",
+          "source_spelling_offsets": [
+            98,
+            2418
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w4",
+          "old": "w4",
+          "new": "windowObject",
+          "source_spelling_offsets": [
+            224,
+            917
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "field:G.w20",
+          "old": "w20",
+          "new": "selectedSlotIndex",
+          "source_spelling_offsets": [
+            259,
+            998,
+            1469,
+            2315
+          ],
+          "identifier_edits": 4
+        },
+        {
+          "scope": "param:SaveMenu_SelectSlot",
+          "old": "c",
+          "new": "taskContext",
+          "source_spelling_offsets": [
+            851,
+            2706
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "local:SaveMenu_SelectSlot:line41",
+          "old": "prev",
+          "new": "touchConfirmSlot",
+          "source_spelling_offsets": [
+            883,
+            1004,
+            1503,
+            1835,
+            1892
+          ],
+          "identifier_edits": 5
+        },
+        {
+          "scope": "local:SaveMenu_SelectSlot:line42",
+          "old": "o",
+          "new": "windowObject",
+          "source_spelling_offsets": [
+            902,
+            1056,
+            1258,
+            1327,
+            1675,
+            2746
+          ],
+          "identifier_edits": 6
+        },
+        {
+          "scope": "local:SaveMenu_SelectSlot:line44",
+          "old": "t",
+          "new": "touchFlags",
+          "source_spelling_offsets": [
+            943,
+            1121,
+            1155,
+            1213,
+            1630
+          ],
+          "identifier_edits": 5
+        },
+        {
+          "scope": "local:SaveMenu_SelectSlot:line45",
+          "old": "r",
+          "new": "hitIndex",
+          "source_spelling_offsets": [
+            954,
+            1238,
+            1370,
+            1417,
+            1655,
+            1819,
+            1830,
+            1869,
+            1899,
+            1959
+          ],
+          "identifier_edits": 10
+        },
+        {
+          "scope": "local:SaveMenu_SelectSlot:line46",
+          "old": "q",
+          "new": "otherHit",
+          "source_spelling_offsets": [
+            965,
+            1300,
+            1381
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "local:SaveMenu_SelectSlot:line47",
+          "old": "bx",
+          "new": "touchPosition",
+          "source_spelling_offsets": [
+            975,
+            1179,
+            1187,
+            1266,
+            1273,
+            1335,
+            1342,
+            1683,
+            1690
+          ],
+          "identifier_edits": 9
+        }
+      ],
+      "scope_closed_projection_exact": true,
+      "inverse_exact": true,
+      "all_nonselected_token_bytes_exact": true
+    },
+    {
+      "owner": "SaveMenu_OpenMessageWindow",
+      "base": {
+        "path": "src/ov009/SaveMenu_OpenMessageWindow.c",
+        "sha256": "1846cfb1d9af5631bc9aadd437d69867fbea703feed90cf2ef6f2c22fc640566",
+        "bytes": 1056
+      },
+      "root_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/save_menu_locals_01_rebind_check/ov009/SaveMenu_OpenMessageWindow.c",
+        "sha256": "108bb7a82733c56a9d6377d1f0abe06f6f2e00950622515d7e2785656394d754"
+      },
+      "retained_root_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_root_scratch/ov009/SaveMenu_OpenMessageWindow.c",
+        "sha256": "108bb7a82733c56a9d6377d1f0abe06f6f2e00950622515d7e2785656394d754",
+        "bytes": 1472
+      },
+      "selected_bindings": 6,
+      "identifier_edits": 34,
+      "targets": [
+        {
+          "scope": "type",
+          "old": "C",
+          "new": "TaskContextAccess",
+          "source_spelling_offsets": [
+            69,
+            539
+          ],
+          "identifier_edits": 2
+        },
+        {
+          "scope": "type",
+          "old": "T",
+          "new": "MessageWindowConfig",
+          "source_spelling_offsets": [
+            257,
+            418,
+            578
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "type",
+          "old": "U",
+          "new": "MessageRecordAccess",
+          "source_spelling_offsets": [
+            290,
+            328,
+            424,
+            569
+          ],
+          "identifier_edits": 4
+        },
+        {
+          "scope": "local:SaveMenu_OpenMessageWindow:line31",
+          "old": "u",
+          "new": "messageRecord",
+          "source_spelling_offsets": [
+            571,
+            659,
+            921
+          ],
+          "identifier_edits": 3
+        },
+        {
+          "scope": "local:SaveMenu_OpenMessageWindow:line32",
+          "old": "t",
+          "new": "windowConfig",
+          "source_spelling_offsets": [
+            580,
+            680,
+            697,
+            710,
+            723,
+            737,
+            755,
+            768,
+            782,
+            796,
+            810,
+            823,
+            836,
+            849,
+            862,
+            875,
+            917
+          ],
+          "identifier_edits": 17
+        },
+        {
+          "scope": "local:SaveMenu_OpenMessageWindow:line33",
+          "old": "h",
+          "new": "windowId",
+          "source_spelling_offsets": [
+            591,
+            888,
+            949,
+            997,
+            1051
+          ],
+          "identifier_edits": 5
+        }
+      ],
+      "scope_closed_projection_exact": true,
+      "inverse_exact": true,
+      "all_nonselected_token_bytes_exact": true
+    },
+    {
+      "owner": "SaveMenu_SanitizeMetadataByteArrays",
+      "base": {
+        "path": "src/ov009/SaveMenu_SanitizeMetadataByteArrays.c",
+        "sha256": "9085f7f0317498b322e3359143574279dc7225bfd593a11d2b19bf79d97f1067",
+        "bytes": 657
+      },
+      "root_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/save_menu_locals_01_rebind_check/ov009/SaveMenu_SanitizeMetadataByteArrays.c",
+        "sha256": "29ae4b9dff8a958c815b7771dc8156a5f35784ec46ea625684d6b2edb37785f0"
+      },
+      "retained_root_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_root_scratch/ov009/SaveMenu_SanitizeMetadataByteArrays.c",
+        "sha256": "29ae4b9dff8a958c815b7771dc8156a5f35784ec46ea625684d6b2edb37785f0",
+        "bytes": 773
+      },
+      "selected_bindings": 2,
+      "identifier_edits": 11,
+      "targets": [
+        {
+          "scope": "local:SaveMenu_SanitizeMetadataByteArrays:line11",
+          "old": "p",
+          "new": "metadataBytes",
+          "source_spelling_offsets": [
+            243,
+            302,
+            398,
+            409,
+            463,
+            534,
+            545
+          ],
+          "identifier_edits": 7
+        },
+        {
+          "scope": "local:SaveMenu_SanitizeMetadataByteArrays:line12",
+          "old": "v",
+          "new": "byteLimit",
+          "source_spelling_offsets": [
+            254,
+            341,
+            406,
+            542
+          ],
+          "identifier_edits": 4
+        }
+      ],
+      "scope_closed_projection_exact": true,
+      "inverse_exact": true,
+      "all_nonselected_token_bytes_exact": true
+    }
+  ],
+  "identifier_edits": 403,
+  "separate_tags": 0,
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_reviewed.tsv",
+    "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+    "bytes": 10542
+  },
+  "early_verdict": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_early_verdict.json",
+    "sha256": "ce106b63fac28d7d37d3d738960fd5b2facd2b1062915949dfade051905899e7",
+    "bytes": 1333
+  },
+  "early_proofs": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_early_proofs.json",
+    "sha256": "980cc1dc60182b05edc4ba3a92559ace710a706763c9dfc19f43c9c919283f58",
+    "bytes": 40076
+  },
+  "root_rebind_receipt": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_rebind_check_receipt.json",
+    "sha256": "6420325bc5cd27507914eca368c89f0e2184e430ef73d1059db7c8bae15103a3",
+    "bytes": 2191
+  },
+  "root_rebind_log": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_rebind_check.log",
+    "sha256": "6aea7d62cbb9bdfeccbd49f8ddb14779b861cc1db61190c443de6ea2254bb9f5",
+    "bytes": 76
+  },
+  "author_touch_precision": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_touch_evidence_precision.json",
+    "sha256": "35e7b82c0e11fea89a730d6415689dcbf13442c64e9840836da1be4342a4fd8d",
+    "bytes": 1004
+  },
+  "independent_touch_precision": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_evidence_precision.json",
+    "sha256": "94f223d29e11dcea20d7ab83755ace93b8b9efb8fd0e05c601060619d981d15b",
+    "bytes": 1128
+  },
+  "independent_model": "Own lexical scope/unique-record/declaration-line anchored selection, not imported Root/author planning code. Full exact reconstruction and inverse cover all403 changes.",
+  "preserved": "All221 unselected CLI rows, mixed A and partial summary arrays, callbacks/raw mode/flags, G original pointer-versus-u32 representations, all headers/prototypes/control/macros/string bytes unchanged.",
+  "root_compiler_checks": "Previously executed Root log certifies tokens/AST/MWCC MATCH8; no replay by reviewer.",
+  "reviewer_compiler_native_cache_Git_prod_commands": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "MANDATORY_REASON_ONLY_NARROWING",
+  "author_map": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_map_proposed.tsv",
+    "sha256": "ce42ced57ba401b2f042f247c833635c1af7ef812a30a6251cf40e21cedc58a2",
+    "bytes": 10499
+  },
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/save_menu_locals_01_independent_b1_reviewed.tsv",
+    "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+    "bytes": 10542
+  },
+  "first_four_columns_and_order_unchanged": true,
+  "precision": {
+    "owner": "SaveMenu_SelectSlot",
+    "scope": "local:SaveMenu_SelectSlot:line41",
+    "old": "prev",
+    "new": "touchConfirmSlot",
+    "kind": "evidence_only",
+    "original_phrase": "changed to-1 when dragging alters selection",
+    "required_precision": "Reset to-1 when the touchFlags&1 branch changes the stored selection; the touchFlags&2 branch confirms only a matching remembered hit. No drag gesture or touch-bit enum semantics inferred.",
+    "all_names_and_IDs_unchanged": true
+  },
+  "original_author_inputs_immutable": true,
+  "no_source_or_name_changes": true
+}

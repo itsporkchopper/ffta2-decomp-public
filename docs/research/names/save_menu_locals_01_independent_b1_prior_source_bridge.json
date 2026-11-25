@@ -1,0 +1,684 @@
+{
+  "status": "PASS_PRIOR32_COMPLETE_SOURCES_CURRENT_ALIAS_COMPOSITION",
+  "prior_core": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/proofs_core.json",
+    "sha256": "d1b15d7f402c24438fc54398070269afa912a96b81d58f44255a23c4bad4c54f",
+    "bytes": 268985
+  },
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "1bf049ba95c836b757b039de1e189ca80324bf2afb5d80e9dbea4feb0909d881",
+    "bytes": 134239
+  },
+  "models": [
+    {
+      "original_owner": "func_ov009_02132fc0",
+      "current_owner": "SaveMenu_UpdateSlotRow",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_UpdateSlotRow.c",
+        "sha256": "c88b9780c8c5850d1f743572b5f7ba2f7308c72443c1dbf9ba0b99d24f5249aa",
+        "bytes": 5411
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02132fc0.c",
+        "sha256": "c116344d2634a753bf5fac5ddbe47eca877ccb57a997ba9bb42202a2baa52b5c",
+        "bytes": 5408
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02132fc0.txt",
+        "sha256": "4767b8a5bd23366a77b25ef7a309e9ce7168e79445e15a64ef09b044cdce4fb8",
+        "bytes": 1082
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 1
+    },
+    {
+      "original_owner": "func_ov009_0213350c",
+      "current_owner": "SaveMenu_HandleWindowMessage",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_HandleWindowMessage.c",
+        "sha256": "ebeb6974fe097d6977343aabd2ac318870ce86074adce24b55e7b7f3290d97ec",
+        "bytes": 2139
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_0213350c.c",
+        "sha256": "4d7eb999afd7cb7deaf745f53a65e28f46e06f7e829f57a7b99a1f4a498e4d54",
+        "bytes": 2124
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_0213350c.txt",
+        "sha256": "88f5495eae3441fe2ae775ecb773c6654cc79017fc1d8752b35c5a3cdb6b27cc",
+        "bytes": 520
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 3
+    },
+    {
+      "original_owner": "func_ov009_02133684",
+      "current_owner": "SaveMenu_Initialize",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_Initialize.c",
+        "sha256": "b467938f54bae74e270838c158dc552df52e2e13e9cdd976de979955d6c305e2",
+        "bytes": 4121
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133684.c",
+        "sha256": "f30f679dbb2363af11538f7f0087b94c9c4084ff019c1d3bd9f336ccd2ce311e",
+        "bytes": 4103
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02133684.txt",
+        "sha256": "010f834d1e1c0d8662dc4b490dc52da4ad152334f498fbfa6a82eeb3a5431ae6",
+        "bytes": 512
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 3
+    },
+    {
+      "original_owner": "func_ov009_021339fc",
+      "current_owner": "SaveMenu_Shutdown",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_Shutdown.c",
+        "sha256": "cb65a7086af03a36dc55e5b6d5636c334ca11097c9b99aad8e48ba4967e82390",
+        "bytes": 2500
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_021339fc.c",
+        "sha256": "75cd6bcdb619711f475e2878b7b5a80929234508dcc0de4b8f27911c3bc747f2",
+        "bytes": 2502
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_021339fc.txt",
+        "sha256": "52f6ede6139627b9e985742e9f4d23cafe664e4a535f0d3fd659780281ebb00b",
+        "bytes": 508
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 1
+    },
+    {
+      "original_owner": "func_ov009_02133bcc",
+      "current_owner": "SaveMenu_SelectSlot",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_SelectSlot.c",
+        "sha256": "808619507edd2677cc39425a627f797486c6459d5215748557a3d2fb37bcff43",
+        "bytes": 2804
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133bcc.c",
+        "sha256": "39000a611dc241e3129debf0430bcbbe9fd9cd89d9d875443adcfe699abf10c7",
+        "bytes": 2804
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02133bcc.txt",
+        "sha256": "e97da00acbfed576f53490de2da02fc1f1152b36b4156f872ad61d91483283ca",
+        "bytes": 532
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 1
+    },
+    {
+      "original_owner": "func_ov009_02133ddc",
+      "current_owner": "SaveMenu_HandleWriteError",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_HandleWriteError.c",
+        "sha256": "c602ec01b41124732ee2f3b75c71f782d173f5a0499060f520cd50d88b06cdd9",
+        "bytes": 328
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133ddc.c",
+        "sha256": "a24b47f780d52dc1febc91b0b1bc4af089268316d4d6bfeaef6068a28d543038",
+        "bytes": 322
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02133ddc.txt",
+        "sha256": "334d2226b77b7aa33c5cddce71d9ff9bc25854ecfc8396e20f35afefba72773f",
+        "bytes": 505
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 1
+    },
+    {
+      "original_owner": "func_ov009_02134168",
+      "current_owner": "SaveMenu_CloseAndHandleSlotReadError",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_CloseAndHandleSlotReadError.c",
+        "sha256": "54e32ca03f5edc0d6dddbaa910e2b6650aa9279ae51594d7e3f53828a0c823da",
+        "bytes": 681
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02134168.c",
+        "sha256": "129a0926c0c9494f788fd53ee9a9e7eb8b81220f0cee58d2d86299eab42b08cf",
+        "bytes": 664
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02134168.txt",
+        "sha256": "f05368897cc7d0a926c97b9bfd84c8f86735f53c1a950fe1bbdc6caa8416e234",
+        "bytes": 505
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 1
+    },
+    {
+      "original_owner": "func_ov009_021341e0",
+      "current_owner": "SaveMenu_HandleSlotReadError",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_HandleSlotReadError.c",
+        "sha256": "e0a3a3a5b41c6e40296d0227304afd581d1443dc6a4bb945118202f9b80df659",
+        "bytes": 585
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_021341e0.c",
+        "sha256": "c2f624a79d70eab975c131c28274d68f4b79cf89087c900b871b24b672ce4436",
+        "bytes": 576
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_021341e0.txt",
+        "sha256": "fa62c930b333e719f60de6090d5cadda6f5ea1deea79554b098a5b7ca471f98c",
+        "bytes": 549
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 1
+    },
+    {
+      "original_owner": "func_ov009_02134248",
+      "current_owner": "SaveMenu_SanitizeMetadataByteArrays",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_SanitizeMetadataByteArrays.c",
+        "sha256": "9085f7f0317498b322e3359143574279dc7225bfd593a11d2b19bf79d97f1067",
+        "bytes": 657
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02134248.c",
+        "sha256": "eb5c7eeb9dd562178422ab2e70abe9bca54f57ca36783f84ad821c74cef11e75",
+        "bytes": 641
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02134248.txt",
+        "sha256": "a85987af6ba51a52018282376b8524597880c8eb8499bcab24e965aa0492360b",
+        "bytes": 494
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 1
+    },
+    {
+      "original_owner": "func_ov009_0213456c",
+      "current_owner": "SaveMenu_RewriteSlotWithFlags",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_RewriteSlotWithFlags.c",
+        "sha256": "28d734bcd1a1155378ab52afc0397cd2f15f7f2fa956d6017578fd86ed55033d",
+        "bytes": 4628
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_0213456c.c",
+        "sha256": "4fb9b0356eb53da65e0b78d5e9d4fdc89e868e21e9e5c1775b9d3b14c490a623",
+        "bytes": 4559
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_0213456c.txt",
+        "sha256": "1487b345ee6c6c4c90d4b71a42b47cd01f37aa6f4ee66d0a63276bad0cf75a36",
+        "bytes": 1340
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 11
+    },
+    {
+      "original_owner": "func_ov009_021349a4",
+      "current_owner": "SaveMenu_OpenMessageWindow",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_OpenMessageWindow.c",
+        "sha256": "1846cfb1d9af5631bc9aadd437d69867fbea703feed90cf2ef6f2c22fc640566",
+        "bytes": 1056
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_021349a4.c",
+        "sha256": "1514ff926d3cdccfc9aa9a8ed8e17ee3ce54d44c6c1c2d40a1b13d86742065b3",
+        "bytes": 1049
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_021349a4.txt",
+        "sha256": "b1d84b4a3ddf22b9d55381f829aebf15a93dec23d74b804a1be05043abfbad42",
+        "bytes": 521
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 1
+    },
+    {
+      "original_owner": "func_ov009_02134a5c",
+      "current_owner": "SaveMenu_LoadSlotSummaries",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_LoadSlotSummaries.c",
+        "sha256": "3ca57766534c53262817e33de5b43c27575cbce0d554b2f374184031cfa8da15",
+        "bytes": 2290
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02134a5c.c",
+        "sha256": "fdd7edf29766e955de3cce7675f02dd8d38eb1c40cc3f69c435b7ccc7355807a",
+        "bytes": 2283
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02134a5c.txt",
+        "sha256": "4bfd35730fe054d2f6c4c0358610622034e416eba3d671167d6572055831c2c9",
+        "bytes": 516
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 1
+    },
+    {
+      "original_owner": "func_ov009_02133478",
+      "current_owner": "func_ov009_02133478",
+      "current_source": {
+        "path": "src/ov009/func_ov009_02133478.c",
+        "sha256": "c496bb0f02dde7f71008e7d72070fba1c2185bb5e5e8c5774f9dbc2008bf4697",
+        "bytes": 776
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133478.c",
+        "sha256": "c496bb0f02dde7f71008e7d72070fba1c2185bb5e5e8c5774f9dbc2008bf4697",
+        "bytes": 776
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_ov009_02133478.txt",
+        "sha256": "8d85d17c9cc4fd9e341250208fe0f80e979efa8e563967bc60546c11df161fd6",
+        "bytes": 479
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_ov009_02133db0",
+      "current_owner": "func_ov009_02133db0",
+      "current_source": {
+        "path": "src/ov009/func_ov009_02133db0.c",
+        "sha256": "a06a876c6f8eae6ca7266b2a4926f768fcf0276d2b915ad884cf48242992d942",
+        "bytes": 183
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133db0.c",
+        "sha256": "a06a876c6f8eae6ca7266b2a4926f768fcf0276d2b915ad884cf48242992d942",
+        "bytes": 183
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_ov009_02133db0.txt",
+        "sha256": "f02ade23e6b2dfa46349dd0ed82042e7268d1b00605e340ad97f9535b7e82ac0",
+        "bytes": 481
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_ov009_02134c7c",
+      "current_owner": "func_ov009_02134c7c",
+      "current_source": {
+        "path": "src/ov009/func_ov009_02134c7c.c",
+        "sha256": "ef53d41140d8b4855a83586f2bc49915ac1c833a6ba21497780dfd1b5227a727",
+        "bytes": 217
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02134c7c.c",
+        "sha256": "ef53d41140d8b4855a83586f2bc49915ac1c833a6ba21497780dfd1b5227a727",
+        "bytes": 217
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_ov009_02134c7c.txt",
+        "sha256": "c19888c472ba0c1fa8121de1c30c9222d87a8ad9e47b83ba00ff4d9027311b71",
+        "bytes": 507
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210dd04",
+      "current_owner": "func_0210dd04",
+      "current_source": {
+        "path": "src/main/func_0210dd04.c",
+        "sha256": "28fe114d55782ce2c7a770b0c322eec6a88c04cbbe5ee03bae5aab70768e728c",
+        "bytes": 380
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210dd04.c",
+        "sha256": "28fe114d55782ce2c7a770b0c322eec6a88c04cbbe5ee03bae5aab70768e728c",
+        "bytes": 380
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210dd04.txt",
+        "sha256": "bdca0276ee2cba7be9d9d3c0486cd96cb74692ce2667d9d4a46ad209c0103035",
+        "bytes": 536
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d52c",
+      "current_owner": "func_0210d52c",
+      "current_source": {
+        "path": "src/main/func_0210d52c.c",
+        "sha256": "917363500c8ad5c78920f84455c74e277893afa31efc536e1467b4b0579d7205",
+        "bytes": 178
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d52c.c",
+        "sha256": "917363500c8ad5c78920f84455c74e277893afa31efc536e1467b4b0579d7205",
+        "bytes": 178
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d52c.txt",
+        "sha256": "fde3168bf5a21b7e0867417d3b82119671ca0866ca8891e4bab054a40b88b9f3",
+        "bytes": 465
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d59c",
+      "current_owner": "func_0210d59c",
+      "current_source": {
+        "path": "src/main/func_0210d59c.c",
+        "sha256": "2b838a09f71a15c5226ee70df87ebb10a1af9e95bd78dc08e70ab9f6f7123b8a",
+        "bytes": 803
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d59c.c",
+        "sha256": "2b838a09f71a15c5226ee70df87ebb10a1af9e95bd78dc08e70ab9f6f7123b8a",
+        "bytes": 803
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d59c.txt",
+        "sha256": "473b34cc19f55d31e16ed2a50372470dd85665184fe0bd958fdd04df90151bed",
+        "bytes": 465
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d674",
+      "current_owner": "func_0210d674",
+      "current_source": {
+        "path": "src/main/func_0210d674.c",
+        "sha256": "994a3ee96153cac8cee6578a6a98745a81372e38f979c53d3672b35f16aaa279",
+        "bytes": 360
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d674.c",
+        "sha256": "994a3ee96153cac8cee6578a6a98745a81372e38f979c53d3672b35f16aaa279",
+        "bytes": 360
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d674.txt",
+        "sha256": "58f55cdba4bfe668f267cef8f236d3b4059d503f3c529c7afca2d03ecf6eee24",
+        "bytes": 481
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_020845d8",
+      "current_owner": "func_020845d8",
+      "current_source": {
+        "path": "src/main/func_020845d8.c",
+        "sha256": "0db2d0289d22624aeeed4d817cc1e245f616b072d24b73ba0c1cace7b5fc8057",
+        "bytes": 125
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_020845d8.c",
+        "sha256": "0db2d0289d22624aeeed4d817cc1e245f616b072d24b73ba0c1cace7b5fc8057",
+        "bytes": 125
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_020845d8.txt",
+        "sha256": "90cb33fb0d7b293ecb1f55aae6a744c216cc8f6d3a42ceb199d9694433928184",
+        "bytes": 478
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d6f4",
+      "current_owner": "func_0210d6f4",
+      "current_source": {
+        "path": "src/main/func_0210d6f4.c",
+        "sha256": "32cd02553e2a16e725b1376e6bb42f45714ff3a0cb26471fca24375b5b9f2ac0",
+        "bytes": 673
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d6f4.c",
+        "sha256": "32cd02553e2a16e725b1376e6bb42f45714ff3a0cb26471fca24375b5b9f2ac0",
+        "bytes": 673
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d6f4.txt",
+        "sha256": "186309d19b5383f8d9794085ed8a0cb2abfc8268b66771583c4c61ef8b4b739e",
+        "bytes": 465
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d770",
+      "current_owner": "func_0210d770",
+      "current_source": {
+        "path": "src/main/func_0210d770.c",
+        "sha256": "7270811fd657997b8e68100b6fece36706050e64745b47664a7b422a1ef75d1a",
+        "bytes": 194
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d770.c",
+        "sha256": "7270811fd657997b8e68100b6fece36706050e64745b47664a7b422a1ef75d1a",
+        "bytes": 194
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d770.txt",
+        "sha256": "5996c00ed6badb43abf33e21468547efc700f73fdcb3120dec0eeb93c0510a6a",
+        "bytes": 521
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d828",
+      "current_owner": "func_0210d828",
+      "current_source": {
+        "path": "src/main/func_0210d828.c",
+        "sha256": "3f6fd76b02805f2d0ec7eb43aa7a3818c768562041e62699db7c309c458a8e03",
+        "bytes": 268
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d828.c",
+        "sha256": "3f6fd76b02805f2d0ec7eb43aa7a3818c768562041e62699db7c309c458a8e03",
+        "bytes": 268
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d828.txt",
+        "sha256": "653368e1c6575188a0787888e35723cf255b634d7b72a84eb1dcb928cd91aa91",
+        "bytes": 465
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d03c",
+      "current_owner": "func_0210d03c",
+      "current_source": {
+        "path": "src/main/func_0210d03c.c",
+        "sha256": "9c2108247bb14c32b0204f0abf80c7608bb38e110de11f0ff1a1cec822e605d3",
+        "bytes": 1197
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d03c.c",
+        "sha256": "9c2108247bb14c32b0204f0abf80c7608bb38e110de11f0ff1a1cec822e605d3",
+        "bytes": 1197
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/backend_support_briefs/func_0210d03c.txt",
+        "sha256": "7fa7a43f584a80dbd4dd1815f9d9a3423c65822e42281dd233a2ec604ea3aa46",
+        "bytes": 524
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d16c",
+      "current_owner": "func_0210d16c",
+      "current_source": {
+        "path": "src/main/func_0210d16c.c",
+        "sha256": "31f3238d88a04a6c50be329e9c1a42ca49965b2134fe4e18e0bb2bdba20d6478",
+        "bytes": 836
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d16c.c",
+        "sha256": "31f3238d88a04a6c50be329e9c1a42ca49965b2134fe4e18e0bb2bdba20d6478",
+        "bytes": 836
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/backend_support_briefs/func_0210d16c.txt",
+        "sha256": "25195f645217b438c084c0bce731511122b248efb3f4997dc39b42e9f06ba16c",
+        "bytes": 465
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d93c",
+      "current_owner": "func_0210d93c",
+      "current_source": {
+        "path": "src/main/func_0210d93c.c",
+        "sha256": "997b61d0c49a0e608ecf3bdf997cb2d3eaec703bc0d53ee992c31e3ae37ca486",
+        "bytes": 762
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d93c.c",
+        "sha256": "997b61d0c49a0e608ecf3bdf997cb2d3eaec703bc0d53ee992c31e3ae37ca486",
+        "bytes": 762
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/backend_support_briefs/func_0210d93c.txt",
+        "sha256": "0b8d9aa4bc56a909376f451fac925f84ec9a9aca3b67fc5858d85a1ede1d75cf",
+        "bytes": 465
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d550",
+      "current_owner": "func_0210d550",
+      "current_source": {
+        "path": "src/main/func_0210d550.c",
+        "sha256": "9424bf7cdbb8a5a095d37b1a38a176f0403becb7e87396700626bcd0657f2369",
+        "bytes": 163
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d550.c",
+        "sha256": "9424bf7cdbb8a5a095d37b1a38a176f0403becb7e87396700626bcd0657f2369",
+        "bytes": 163
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/independent_extra_support_briefs/func_0210d550.txt",
+        "sha256": "9dc8d0ace51772c2cd18147dd58bfcf73fe414d111e1d9f4f127d51b59632a7b",
+        "bytes": 491
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210d6c4",
+      "current_owner": "func_0210d6c4",
+      "current_source": {
+        "path": "src/main/func_0210d6c4.c",
+        "sha256": "61fa9662a7e1b9cb8641673aa3a5a7ac3fc78bd2d9a6510516be163e2807dc57",
+        "bytes": 225
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d6c4.c",
+        "sha256": "61fa9662a7e1b9cb8641673aa3a5a7ac3fc78bd2d9a6510516be163e2807dc57",
+        "bytes": 225
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/independent_extra_support_briefs/func_0210d6c4.txt",
+        "sha256": "0db2f0b9cf2a6e0a0895c421b25843974de88ea7336708d6893841bfd8f5d08c",
+        "bytes": 505
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "func_0210cf9c",
+      "current_owner": "func_0210cf9c",
+      "current_source": {
+        "path": "src/main/func_0210cf9c.c",
+        "sha256": "08ae0409437571c8a012dcaf108720991d9f792dd87b73612fa6e856110195a5",
+        "bytes": 744
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210cf9c.c",
+        "sha256": "08ae0409437571c8a012dcaf108720991d9f792dd87b73612fa6e856110195a5",
+        "bytes": 744
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/independent_extra_support_briefs/func_0210cf9c.txt",
+        "sha256": "468d377a7ed2fbd738baef090dde28b0260960531b25f48e23321b0178b4abd9",
+        "bytes": 486
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 0
+    },
+    {
+      "original_owner": "SaveMenu_Main",
+      "current_owner": "SaveMenu_Main",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_Main.c",
+        "sha256": "e9029283d4c5a1dfabbb2589e2dac3b50c9b3594b744cfe5e121b14ee2299c69",
+        "bytes": 1881
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/SaveMenu_Main.c",
+        "sha256": "c5031c2c087a697b8769fb3aaa52a66e1f9b6a7237cbdde66d4359e6ee7be2dd",
+        "bytes": 1851
+      },
+      "prior_brief": {
+        "accepted_anchor_prior_proof": true
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 8
+    },
+    {
+      "original_owner": "SaveMenu_LoadSlot",
+      "current_owner": "SaveMenu_LoadSlot",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_LoadSlot.c",
+        "sha256": "754803019f629f354ec5c8126178da13b2e0699dede28268c63d0a9454a5fa6b",
+        "bytes": 3486
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/SaveMenu_LoadSlot.c",
+        "sha256": "29b056c97d42cf4db8adad1c3f5ae371c52e8cbea133c0c5300749e5add3d28b",
+        "bytes": 3355
+      },
+      "prior_brief": {
+        "accepted_anchor_prior_proof": true
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 11
+    },
+    {
+      "original_owner": "SaveMenu_WriteSlot",
+      "current_owner": "SaveMenu_WriteSlot",
+      "current_source": {
+        "path": "src/ov009/SaveMenu_WriteSlot.c",
+        "sha256": "b40866db19295972ca3d14a4fbeeb7c64ebee78e962cb10c4e5a6a7c41278312",
+        "bytes": 4536
+      },
+      "prior_complete_copy": {
+        "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/SaveMenu_WriteSlot.c",
+        "sha256": "47a8850450cd6457e965932ad68664a41a502ec54c944d21e6d8d9c765064cc6",
+        "bytes": 4489
+      },
+      "prior_brief": {
+        "accepted_anchor_prior_proof": true
+      },
+      "exact_alias_projection": true,
+      "changed_identifier_count": 9
+    }
+  ],
+  "current_owner_sources": 32,
+  "new_body_permission": "Only prior brief-certified/accepted-anchor bodies are reusable; this bridge creates no permission for new bodies.",
+  "compiler_native_proposed_sources_or_prod_actions": 0
+}

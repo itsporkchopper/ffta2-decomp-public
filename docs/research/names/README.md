@@ -102,3 +102,5 @@ output; independent semantic review establishes whether the names are right.
 [Save Menu slots and save-record operations](evidence-2026-11-25-save-menu.md) records 12 names, three support-only helpers and the retained slot-rewrite compiler override.
 
 [World Map cursor and route bindings](evidence-2026-11-25-world-map-bindings.md) records 153 bindings, 15 associated tags and the exact reviewed [scope map](worldmap_locals_01_map.tsv).
+
+[Save Menu scoped naming](save_menu_locals_01_evidence.md) records 66 bindings in eight functions with [the exact reviewed map](save_menu_locals_01_map.tsv), [the touch flag clarification](save_menu_locals_01_independent_b1_evidence_precision.json), and [the applied source checks](save_menu_locals_01_rebind_apply_receipt.json).

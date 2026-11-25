@@ -1,0 +1,67 @@
+function_symbol	scope	old	new	evidence
+SaveMenu_Main	type	C	TaskContextAccess	Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim.
+SaveMenu_Initialize	type	C	TaskContextAccess	Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim.
+SaveMenu_Shutdown	type	C	TaskContextAccess	Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim.
+SaveMenu_SelectSlot	type	C	TaskContextAccess	Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim.
+SaveMenu_OpenMessageWindow	type	C	TaskContextAccess	Private callback-context access view; pad bytes and already meaningful cb field stay raw; no full task-object/layout ownership claim.
+SaveMenu_Main	type	G	SaveMenuAudioAccess	Private partial menu view used only for the audio handle at+0x30; padding stays opaque.
+SaveMenu_Main	field:G.w30	w30	audioHandle	Loaded in Initialize, used by Start/FadeVolume and released by Shutdown; preserve this TU s32 representation.
+SaveMenu_Main	param:SaveMenu_Main	c	taskContext	Context forwarded to menu procedures and its cb invoked during waits; preserves C* type.
+SaveMenu_Main	local:SaveMenu_Main:line31	local	summaryResult	LoadSlotSummaries writes the exact raw0/3/4 switch result; doesnot promise success/validity or define enum meanings.
+SaveMenu_Initialize	type	S	UiLoadDescriptor	Stack record passed to UiDsl_InitLoadDescriptor/SubmitLoadDescriptor; every raw descriptor field remains unchanged.
+SaveMenu_Initialize	type	L	PreviousSceneState	Value copied from Scene_GetPreviousState; both raw u16 selector members remain unnamed.
+SaveMenu_Initialize	type	G	SaveMenuLifecycleAccess	Partial lifecycle view; raw task fields and opaque gaps remain.
+SaveMenu_Initialize	field:G.w0	w0	layoutHandle	Result of UiDsl_SubmitLoadDescriptor, consumed by window layout construction and UiResource_FreeLoadedData.
+SaveMenu_Initialize	field:G.w4	w4	windowObject	Result of UiObj_Create using the local message callback; queried/destroyed in the matching Shutdown/SelectSlot views.
+SaveMenu_Initialize	field:G.w30	w30	audioHandle	Result of EventAudio_LoadMidi, waited by FinishArchiveLoad and used/released in Main/Shutdown.
+SaveMenu_Initialize	param:SaveMenu_Initialize	c	taskContext	Task callback context used by all initialization waits; no scheduler-unit claim.
+SaveMenu_Initialize	local:SaveMenu_Initialize:line64	l	previousSceneState	Full four-byte result copied from Scene_GetPreviousState; unknown raw field codes kept.
+SaveMenu_Initialize	local:SaveMenu_Initialize:line65	s	loadDescriptor	Stack descriptor initialized/submitted by the UI load API; flags/bytes not interpreted.
+SaveMenu_Initialize	local:SaveMenu_Initialize:line67	r	backupProbeResult	Result of the certified backup identification/size probe0210cf9c, checked only fornegative; no new error enum.
+SaveMenu_Shutdown	type	G	SaveMenuLifecycleAccess	Partial lifecycle view; original pointer/u32 differences from Initialize stay exact.
+SaveMenu_Shutdown	field:G.w0	w0	layoutHandle	Freed by UiResource_FreeLoadedData; paired producer is Initialize descriptor submission.
+SaveMenu_Shutdown	field:G.w4	w4	windowObject	Requested for destruction and polled by registry-absence lookup; paired producer is UiObj_Create.
+SaveMenu_Shutdown	field:G.w30	w30	audioHandle	Faded and unloaded by sound-player APIs; paired producer is LoadMidi.
+SaveMenu_Shutdown	param:SaveMenu_Shutdown	c	taskContext	Forwarded to conditional existing helpers and invoked through cb during waits.
+SaveMenu_Shutdown	local:SaveMenu_Shutdown:line47	p	registryTarget	Pointer queried by UiObj_TestRegistryAbsence, first the window object thenNULL for the original aggregate query; no new null guard.
+SaveMenu_HandleWindowMessage	type	W	ListElementAccess	Partial element view for the controller pointer returned by FindById(0x10); unused local w retained.
+SaveMenu_HandleWindowMessage	type	G	SaveMenuLayoutAccess	Partial context view of the loaded layout handle only.
+SaveMenu_HandleWindowMessage	field:W.w14	w14	listController	Whole pointer read from element0x10 and passed to InitHitRects/SetItemDrawCallback; separate mixed-base A.p7c is deliberately held.
+SaveMenu_HandleWindowMessage	field:G.w0	w0	layoutHandle	Initialization descriptor result passed to UiElements_BuildFromLayout.
+SaveMenu_HandleWindowMessage	param:SaveMenu_HandleWindowMessage	a	windowObject	Actual menu-object callback receiver created in Initialize; nested mixed-base A fields remain raw.
+SaveMenu_HandleWindowMessage	param:SaveMenu_HandleWindowMessage	b	message	Pointer whose first u32 selects existing object-message cases; no message enum repair.
+SaveMenu_HandleWindowMessage	local:SaveMenu_HandleWindowMessage:line38	v	layoutHandle	Exact fullword copy of menu layout resource handle used for element construction.
+SaveMenu_HandleWindowMessage	local:SaveMenu_HandleWindowMessage:line40	s	headerMessageId	Raw mode selects this existing message ID passed to UiText_SetMessage for element0xe; original undefined default path preserved.
+SaveMenu_UpdateSlotRow	type	E	SaveSlotSummaryAccess	40-byte cached summary view; unknown numeric units and mixed h20 flags stay raw.
+SaveMenu_UpdateSlotRow	type	G	SaveMenuRowAccess	Partial menu context view; E e[1] remains raw as an indexed partial array view.
+SaveMenu_UpdateSlotRow	type	W	UiElementAccess	Partial returned UI element view; raw fullword w8 flags remain unnamed.
+SaveMenu_UpdateSlotRow	field:E.w0	w0	summaryPresent	Whole cached presence word controls empty/populated visuals; directory summary loader sets it and error paths clear it, not a payload-validity claim.
+SaveMenu_UpdateSlotRow	field:E.arr	arr	textBytes	All20 bytes normalized in-place and passed to UiText_SetString; byte19 forced0. No gameplay owner or encoding/limit-domain claim.
+SaveMenu_UpdateSlotRow	field:G.w1c	w1c	rowDisplayEnabled	Wholeword zero/nonzero gate for summary-row update after the unconditional child5c hide. LoadSlotSummaries sets1 even on failures, so this is not data-valid/initialized/loaded.
+SaveMenu_UpdateSlotRow	field:G.w20	w20	selectedSlotIndex	Current stored row index written by SelectSlot and loaded by summary setup; unsigned TU type and unvalidated values preserved.
+SaveMenu_UpdateSlotRow	param:SaveMenu_UpdateSlotRow	p	rowElements	Context passed to every UiElement_FindById call for the selected row; no object lifetime/array-extent claim.
+SaveMenu_UpdateSlotRow	local:SaveMenu_UpdateSlotRow:line39	g	menu	Local copy of gSaveMenu; no ownership/lifetime promise.
+SaveMenu_UpdateSlotRow	local:SaveMenu_UpdateSlotRow:line40	w	element	Temporary element result used for visibility/numeric/flag operations.
+SaveMenu_UpdateSlotRow	local:SaveMenu_UpdateSlotRow:line41	s	textBytes	Pointer to all20 cached row text bytes, not a different encoded-string type.
+SaveMenu_UpdateSlotRow	local:SaveMenu_UpdateSlotRow:line42	w2	textElement	Element0x5a receiving the normalized text array.
+SaveMenu_UpdateSlotRow	local:SaveMenu_UpdateSlotRow:line43	e	summary	Pointer to the indexed cached summary; unrelated partial field G.e stays raw.
+SaveMenu_SelectSlot	type	E	SaveSlotPresenceAccess	40-byte partial summary view used only for cached presence; opaque36-byte remainder stays raw.
+SaveMenu_SelectSlot	type	O	SaveMenuWindowAccess	Partial menu window object view; opaque four-byte o80 span stays raw.
+SaveMenu_SelectSlot	type	G	SaveMenuSelectionAccess	Partial selection/context view; indexed E e[1] remains raw.
+SaveMenu_SelectSlot	field:E.w0	w0	summaryPresent	Only cached row presence gate for modes otherthan1; doesnot validate physical payload.
+SaveMenu_SelectSlot	field:G.w4	w4	windowObject	Actual menu object created in Initialize, used here only to access the original hit-rectangle argument span.
+SaveMenu_SelectSlot	field:G.w20	w20	selectedSlotIndex	Whole stored selection; original keyboard wrap/touch assignment and cancel ordering remain.
+SaveMenu_SelectSlot	param:SaveMenu_SelectSlot	c	taskContext	Invoked through cb between input polls; raw mode and useful sel parameter retained.
+SaveMenu_SelectSlot	local:SaveMenu_SelectSlot:line41	prev	touchConfirmSlot	Initialized to selected index; changed to-1 when dragging alters selection; a release confirms only when its hit matches this remembered index. No timing/double-click guarantee.
+SaveMenu_SelectSlot	local:SaveMenu_SelectSlot:line42	o	windowObject	Local copy of the created menu object used as hit-context source.
+SaveMenu_SelectSlot	local:SaveMenu_SelectSlot:line44	t	touchFlags	Exact raw Touch_GetFlags result; numeric bits and policy unchanged.
+SaveMenu_SelectSlot	local:SaveMenu_SelectSlot:line45	r	hitIndex	Raw hit-index result assigned directly to selection, with no new0/1 bound promise.
+SaveMenu_SelectSlot	local:SaveMenu_SelectSlot:line46	q	otherHit	Raw HasOtherHitAt result used only inzero comparison, not a new enum.
+SaveMenu_SelectSlot	local:SaveMenu_SelectSlot:line47	bx	touchPosition	Both byte operands written by Touch_GetPos only on its valid-return path; all reads are gated by that existing return check, and original [1]/[0] ordering remains.
+SaveMenu_OpenMessageWindow	type	T	MessageWindowConfig	36-byte configuration initialized/passed to Obj_CreateMessageWindow; all raw fields and flag bits remain.
+SaveMenu_OpenMessageWindow	type	U	MessageRecordAccess	16-byte record copied by Msg_CopyRecord and passed whole to window creation; opaque w[4] remains raw.
+SaveMenu_OpenMessageWindow	local:SaveMenu_OpenMessageWindow:line31	u	messageRecord	Stack record filled by Msg_CopyRecord and consumed by the message-window constructor.
+SaveMenu_OpenMessageWindow	local:SaveMenu_OpenMessageWindow:line32	t	windowConfig	Stack object zero-filled0x24 and supplied as configuration, without field-meaning claims.
+SaveMenu_OpenMessageWindow	local:SaveMenu_OpenMessageWindow:line33	h	windowId	Integer object ID returned by Obj_CreateMessageWindow and passed to ById operations; no pointer/type conversion.
+SaveMenu_SanitizeMetadataByteArrays	local:SaveMenu_SanitizeMetadataByteArrays:line11	p	metadataBytes	Pointer alternates between the two20-byte metadata ranges; their game owner names remain opaque.
+SaveMenu_SanitizeMetadataByteArrays	local:SaveMenu_SanitizeMetadataByteArrays:line12	v	byteLimit	Promoted rawu16 getter value used as threshold for each u8; preserve s32 type, replacement2 and absent terminator.
