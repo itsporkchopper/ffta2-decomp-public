@@ -1,0 +1,3729 @@
+{
+  "status": "PASS_ALL90_FIELDS_ACTUAL_ARM_OFFSET_WIDTH_BASE_AND_COMPLETE_ROLE",
+  "semantic_plan_sha256": "79bb45b1d4f62d07e020d525bd5a64ef1bf22c98160e6934592ccde7562dde21",
+  "fields": [
+    {
+      "owner": "Text_DrawLine",
+      "declaration_id": "0xc8d0f6710",
+      "record": "O",
+      "new_record": "TextLineDrawParameters",
+      "old": "f04",
+      "new": "x",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         4 |   s16 f04",
+      "layout_sha256": "f70aad73551a9bce3b1b51f39c02d92af5bcdbd5344017367a6ac275b21fa015",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual UiText_DrawElement producer writes coordinates/text/scale at4/6/8/c/18; complete own matrix ports and glyph receiver consume these full fields."
+    },
+    {
+      "owner": "Text_DrawLine",
+      "declaration_id": "0xc8d0f6770",
+      "record": "O",
+      "new_record": "TextLineDrawParameters",
+      "old": "f06",
+      "new": "y",
+      "ARM_bit_offset": 48,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         6 |   s16 f06",
+      "layout_sha256": "f70aad73551a9bce3b1b51f39c02d92af5bcdbd5344017367a6ac275b21fa015",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual UiText_DrawElement producer writes coordinates/text/scale at4/6/8/c/18; complete own matrix ports and glyph receiver consume these full fields."
+    },
+    {
+      "owner": "Text_DrawLine",
+      "declaration_id": "0xc8d0f67d0",
+      "record": "O",
+      "new_record": "TextLineDrawParameters",
+      "old": "f08",
+      "new": "z",
+      "ARM_bit_offset": 64,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         8 |   u32 f08",
+      "layout_sha256": "f70aad73551a9bce3b1b51f39c02d92af5bcdbd5344017367a6ac275b21fa015",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual UiText_DrawElement producer writes coordinates/text/scale at4/6/8/c/18; complete own matrix ports and glyph receiver consume these full fields."
+    },
+    {
+      "owner": "Text_DrawLine",
+      "declaration_id": "0xc8d0f6898",
+      "record": "O",
+      "new_record": "TextLineDrawParameters",
+      "old": "s",
+      "new": "text",
+      "ARM_bit_offset": 96,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        12 |   u8 * s",
+      "layout_sha256": "f70aad73551a9bce3b1b51f39c02d92af5bcdbd5344017367a6ac275b21fa015",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual UiText_DrawElement producer writes coordinates/text/scale at4/6/8/c/18; complete own matrix ports and glyph receiver consume these full fields."
+    },
+    {
+      "owner": "Text_DrawLine",
+      "declaration_id": "0xc8d0f6a10",
+      "record": "O",
+      "new_record": "TextLineDrawParameters",
+      "old": "f18",
+      "new": "xyScale",
+      "ARM_bit_offset": 192,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        24 |   u32 f18",
+      "layout_sha256": "f70aad73551a9bce3b1b51f39c02d92af5bcdbd5344017367a6ac275b21fa015",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual UiText_DrawElement producer writes coordinates/text/scale at4/6/8/c/18; complete own matrix ports and glyph receiver consume these full fields."
+    },
+    {
+      "owner": "Text_DrawLine",
+      "declaration_id": "0xc8d0f6be0",
+      "record": "St",
+      "new_record": "TextSubstitutionArguments",
+      "old": "w0",
+      "new": "formatKind",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   u32 w0",
+      "layout_sha256": "f70aad73551a9bce3b1b51f39c02d92af5bcdbd5344017367a6ac275b21fa015",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Own sets formatKind8; complete0204af24 switch case8 resolves w8 and copies returned text. w4/rest unused or mixed, and pointer-typed byte result remain raw."
+    },
+    {
+      "owner": "Text_DrawLine",
+      "declaration_id": "0xc8d0f6ca8",
+      "record": "St",
+      "new_record": "TextSubstitutionArguments",
+      "old": "w8",
+      "new": "substitutionArgument",
+      "ARM_bit_offset": 64,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         8 |   u8 * w8",
+      "layout_sha256": "f70aad73551a9bce3b1b51f39c02d92af5bcdbd5344017367a6ac275b21fa015",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Own sets formatKind8; complete0204af24 switch case8 resolves w8 and copies returned text. w4/rest unused or mixed, and pointer-typed byte result remain raw."
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "declaration_id": "0x90d19a600",
+      "record": "D",
+      "new_record": "UiScrollbarInitAccess",
+      "old": "w0",
+      "new": "z",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   s32 w0",
+      "layout_sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete16-byte renderer and list/text-window producers prove scalar roles at0/8/9/a/c. D.pad4 stays raw because it spans separately used X/Y; signed init vs unsigned draw views stay exact."
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "declaration_id": "0x90d19a770",
+      "record": "D",
+      "new_record": "UiScrollbarInitAccess",
+      "old": "b8",
+      "new": "height",
+      "ARM_bit_offset": 64,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "         8 |   u8 b8",
+      "layout_sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete16-byte renderer and list/text-window producers prove scalar roles at0/8/9/a/c. D.pad4 stays raw because it spans separately used X/Y; signed init vs unsigned draw views stay exact."
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "declaration_id": "0x90d19a7d0",
+      "record": "D",
+      "new_record": "UiScrollbarInitAccess",
+      "old": "b9",
+      "new": "visibleCount",
+      "ARM_bit_offset": 72,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "         9 |   u8 b9",
+      "layout_sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete16-byte renderer and list/text-window producers prove scalar roles at0/8/9/a/c. D.pad4 stays raw because it spans separately used X/Y; signed init vs unsigned draw views stay exact."
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "declaration_id": "0x90d19a830",
+      "record": "D",
+      "new_record": "UiScrollbarInitAccess",
+      "old": "ha",
+      "new": "totalCount",
+      "ARM_bit_offset": 80,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        10 |   s16 ha",
+      "layout_sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete16-byte renderer and list/text-window producers prove scalar roles at0/8/9/a/c. D.pad4 stays raw because it spans separately used X/Y; signed init vs unsigned draw views stay exact."
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "declaration_id": "0x90d19a890",
+      "record": "D",
+      "new_record": "UiScrollbarInitAccess",
+      "old": "hc",
+      "new": "position",
+      "ARM_bit_offset": 96,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        12 |   s16 hc",
+      "layout_sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete16-byte renderer and list/text-window producers prove scalar roles at0/8/9/a/c. D.pad4 stays raw because it spans separately used X/Y; signed init vs unsigned draw views stay exact."
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "declaration_id": "0x90d19ab70",
+      "record": "Sr",
+      "new_record": "UiScrollbarSourceAccess",
+      "old": "b68c",
+      "new": "totalCount",
+      "ARM_bit_offset": 13408,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "      1676 |   u8 b68c",
+      "layout_sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Full optional source bytes copied to proven render count/height fields; raw68e/68f subtraction operands have no stronger source-role label."
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "declaration_id": "0x90d19abd0",
+      "record": "Sr",
+      "new_record": "UiScrollbarSourceAccess",
+      "old": "b68d",
+      "new": "visibleCount",
+      "ARM_bit_offset": 13416,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "      1677 |   u8 b68d",
+      "layout_sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Full optional source bytes copied to proven render count/height fields; raw68e/68f subtraction operands have no stronger source-role label."
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "declaration_id": "0x90d19ae00",
+      "record": "Sr",
+      "new_record": "UiScrollbarSourceAccess",
+      "old": "b699",
+      "new": "height",
+      "ARM_bit_offset": 13512,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "      1689 |   u8 b699",
+      "layout_sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Full optional source bytes copied to proven render count/height fields; raw68e/68f subtraction operands have no stronger source-role label."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6600",
+      "record": "A",
+      "new_record": "UiScrollbarDrawInfo",
+      "old": "w0",
+      "new": "z",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   s32 w0",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/list/text-window producers and own translation/proportional track/thumb math plus UiColor_Get calls prove every renamed full scalar; divisions/narrowing and missing texture behavior remain."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6660",
+      "record": "A",
+      "new_record": "UiScrollbarDrawInfo",
+      "old": "h4",
+      "new": "x",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         4 |   s16 h4",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/list/text-window producers and own translation/proportional track/thumb math plus UiColor_Get calls prove every renamed full scalar; divisions/narrowing and missing texture behavior remain."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b66c0",
+      "record": "A",
+      "new_record": "UiScrollbarDrawInfo",
+      "old": "h6",
+      "new": "y",
+      "ARM_bit_offset": 48,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         6 |   s16 h6",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/list/text-window producers and own translation/proportional track/thumb math plus UiColor_Get calls prove every renamed full scalar; divisions/narrowing and missing texture behavior remain."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6720",
+      "record": "A",
+      "new_record": "UiScrollbarDrawInfo",
+      "old": "b8",
+      "new": "height",
+      "ARM_bit_offset": 64,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "         8 |   u8 b8",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/list/text-window producers and own translation/proportional track/thumb math plus UiColor_Get calls prove every renamed full scalar; divisions/narrowing and missing texture behavior remain."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6780",
+      "record": "A",
+      "new_record": "UiScrollbarDrawInfo",
+      "old": "b9",
+      "new": "visibleCount",
+      "ARM_bit_offset": 72,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "         9 |   u8 b9",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/list/text-window producers and own translation/proportional track/thumb math plus UiColor_Get calls prove every renamed full scalar; divisions/narrowing and missing texture behavior remain."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b67e0",
+      "record": "A",
+      "new_record": "UiScrollbarDrawInfo",
+      "old": "ha",
+      "new": "totalCount",
+      "ARM_bit_offset": 80,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        10 |   u16 ha",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/list/text-window producers and own translation/proportional track/thumb math plus UiColor_Get calls prove every renamed full scalar; divisions/narrowing and missing texture behavior remain."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6840",
+      "record": "A",
+      "new_record": "UiScrollbarDrawInfo",
+      "old": "hc",
+      "new": "position",
+      "ARM_bit_offset": 96,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        12 |   u16 hc",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/list/text-window producers and own translation/proportional track/thumb math plus UiColor_Get calls prove every renamed full scalar; divisions/narrowing and missing texture behavior remain."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b68a0",
+      "record": "A",
+      "new_record": "UiScrollbarDrawInfo",
+      "old": "be",
+      "new": "trackColorIndex",
+      "ARM_bit_offset": 112,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        14 |   u8 be",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/list/text-window producers and own translation/proportional track/thumb math plus UiColor_Get calls prove every renamed full scalar; divisions/narrowing and missing texture behavior remain."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6900",
+      "record": "A",
+      "new_record": "UiScrollbarDrawInfo",
+      "old": "bf",
+      "new": "thumbColorIndex",
+      "ARM_bit_offset": 120,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        15 |   u8 bf",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/list/text-window producers and own translation/proportional track/thumb math plus UiColor_Get calls prove every renamed full scalar; divisions/narrowing and missing texture behavior remain."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6be0",
+      "record": "T",
+      "new_record": "UiScrollbarTextureAccess",
+      "old": "b6",
+      "new": "textureFormat",
+      "ARM_bit_offset": 48,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "         6 |   u8 b6",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual inline G3_TexImageParam shifts complete bytes into hardware format/size codes and address>>3; no pixel-dimension reinterpretation."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6d50",
+      "record": "T",
+      "new_record": "UiScrollbarTextureAccess",
+      "old": "b10",
+      "new": "textureWidthCode",
+      "ARM_bit_offset": 128,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        16 |   u8 b10",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual inline G3_TexImageParam shifts complete bytes into hardware format/size codes and address>>3; no pixel-dimension reinterpretation."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6db0",
+      "record": "T",
+      "new_record": "UiScrollbarTextureAccess",
+      "old": "b11",
+      "new": "textureHeightCode",
+      "ARM_bit_offset": 136,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        17 |   u8 b11",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual inline G3_TexImageParam shifts complete bytes into hardware format/size codes and address>>3; no pixel-dimension reinterpretation."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b6f60",
+      "record": "T",
+      "new_record": "UiScrollbarTextureAccess",
+      "old": "w38",
+      "new": "textureAddress",
+      "ARM_bit_offset": 448,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        56 |   u32 w38",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual inline G3_TexImageParam shifts complete bytes into hardware format/size codes and address>>3; no pixel-dimension reinterpretation."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b7140",
+      "record": "R",
+      "new_record": "UiScrollbarTextureRect",
+      "old": "h0",
+      "new": "x",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         0 |   u16 h0",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete8-byte texture rectangle from UiTexture_GetRect maps to quad UV origin and dimensions."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b71a0",
+      "record": "R",
+      "new_record": "UiScrollbarTextureRect",
+      "old": "h2",
+      "new": "y",
+      "ARM_bit_offset": 16,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         2 |   u16 h2",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete8-byte texture rectangle from UiTexture_GetRect maps to quad UV origin and dimensions."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b7200",
+      "record": "R",
+      "new_record": "UiScrollbarTextureRect",
+      "old": "h4",
+      "new": "width",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         4 |   u16 h4",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete8-byte texture rectangle from UiTexture_GetRect maps to quad UV origin and dimensions."
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "declaration_id": "0x95b5b7260",
+      "record": "R",
+      "new_record": "UiScrollbarTextureRect",
+      "old": "h6",
+      "new": "height",
+      "ARM_bit_offset": 48,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         6 |   u16 h6",
+      "layout_sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete8-byte texture rectangle from UiTexture_GetRect maps to quad UV origin and dimensions."
+    },
+    {
+      "owner": "ObjBounds_Append",
+      "declaration_id": "0x8770ce600",
+      "record": "Pt",
+      "new_record": "ObjBoundsPoint",
+      "old": "a",
+      "new": "x",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         0 |   u16 a",
+      "layout_sha256": "d161d84645ebf2a077763be5b179b78fdae87d96fb53161a1e16ce566f75542e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete object update and UI callback bounds producers store signed endpoint bits in four halfwords; no type repair."
+    },
+    {
+      "owner": "ObjBounds_Append",
+      "declaration_id": "0x8770ce660",
+      "record": "Pt",
+      "new_record": "ObjBoundsPoint",
+      "old": "b",
+      "new": "y",
+      "ARM_bit_offset": 16,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         2 |   u16 b",
+      "layout_sha256": "d161d84645ebf2a077763be5b179b78fdae87d96fb53161a1e16ce566f75542e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete object update and UI callback bounds producers store signed endpoint bits in four halfwords; no type repair."
+    },
+    {
+      "owner": "ObjBounds_Append",
+      "declaration_id": "0x8770ce890",
+      "record": "E",
+      "new_record": "ObjBoundsRecord",
+      "old": "x",
+      "new": "firstPoint",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   Pt x",
+      "layout_sha256": "d161d84645ebf2a077763be5b179b78fdae87d96fb53161a1e16ce566f75542e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Both full two-halfword point records are copied in order; original manager count cap3 and actual array24B are preserved without global rename."
+    },
+    {
+      "owner": "ObjBounds_Append",
+      "declaration_id": "0x8770ce8f0",
+      "record": "E",
+      "new_record": "ObjBoundsRecord",
+      "old": "y",
+      "new": "secondPoint",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   Pt y",
+      "layout_sha256": "d161d84645ebf2a077763be5b179b78fdae87d96fb53161a1e16ce566f75542e",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Both full two-halfword point records are copied in order; original manager count cap3 and actual array24B are preserved without global rename."
+    },
+    {
+      "owner": "UiTexture_ReleaseStorage",
+      "declaration_id": "0x8250de9f8",
+      "record": "O",
+      "new_record": "UiTextureStorageAccess",
+      "old": "f8",
+      "new": "fileBuffer",
+      "ARM_bit_offset": 64,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         8 |   void * f8",
+      "layout_sha256": "9bd29bbf73330dadd08431c98f2b1a449c9081ffaf1848e7072e914315edadcb",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete load request/link and pixel/palette cleanup receivers prove these full pointer/u16 fields. Raw request state8/9, flags/counters and arraye[16] stay unchanged: cleanup only proves even address words, not all odd words."
+    },
+    {
+      "owner": "UiTexture_ReleaseStorage",
+      "declaration_id": "0x8250deab8",
+      "record": "O",
+      "new_record": "UiTextureStorageAccess",
+      "old": "fe",
+      "new": "storageSelector",
+      "ARM_bit_offset": 112,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        14 |   u16 fe",
+      "layout_sha256": "9bd29bbf73330dadd08431c98f2b1a449c9081ffaf1848e7072e914315edadcb",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete load request/link and pixel/palette cleanup receivers prove these full pointer/u16 fields. Raw request state8/9, flags/counters and arraye[16] stay unchanged: cleanup only proves even address words, not all odd words."
+    },
+    {
+      "owner": "UiTexture_ReleaseStorage",
+      "declaration_id": "0x8250dec98",
+      "record": "O",
+      "new_record": "UiTextureStorageAccess",
+      "old": "f18",
+      "new": "loadRequest",
+      "ARM_bit_offset": 192,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        24 |   P * f18",
+      "layout_sha256": "9bd29bbf73330dadd08431c98f2b1a449c9081ffaf1848e7072e914315edadcb",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete load request/link and pixel/palette cleanup receivers prove these full pointer/u16 fields. Raw request state8/9, flags/counters and arraye[16] stay unchanged: cleanup only proves even address words, not all odd words."
+    },
+    {
+      "owner": "UiResource_QueueTexturePreloads",
+      "declaration_id": "0xc2f19ad98",
+      "record": "E",
+      "new_record": "UiPreloadContextAccess",
+      "old": "f10",
+      "new": "loadCounter",
+      "ARM_bit_offset": 128,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        16 |   Q * f10",
+      "layout_sha256": "f1001887662c006769e1a5c9900188da2b7b2643a039e03fbd3cfc9251a96213",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Full pointer at10 is followed solely to an optional counter byte incremented for started requests; counter purpose beyond observed starts remains opaque."
+    },
+    {
+      "owner": "UiResource_FindLayoutById",
+      "declaration_id": "0xbcd1ae600",
+      "record": "P",
+      "new_record": "UiLayoutLookupEntry",
+      "old": "a",
+      "new": "offset",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         0 |   u16 a",
+      "layout_sha256": "04eca711a8fc73636ae23c0c1301a79d64f1618e7c1608e792dcf3e1ea5de66a",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete4-byte serialized entries contain u16 base-relative offset then compared ID, as consumed by all four full layout users."
+    },
+    {
+      "owner": "UiResource_FindLayoutById",
+      "declaration_id": "0xbcd1ae660",
+      "record": "P",
+      "new_record": "UiLayoutLookupEntry",
+      "old": "b",
+      "new": "layoutId",
+      "ARM_bit_offset": 16,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         2 |   u16 b",
+      "layout_sha256": "04eca711a8fc73636ae23c0c1301a79d64f1618e7c1608e792dcf3e1ea5de66a",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete4-byte serialized entries contain u16 base-relative offset then compared ID, as consumed by all four full layout users."
+    },
+    {
+      "owner": "UiResource_FindLayoutById",
+      "declaration_id": "0xbcd1ae940",
+      "record": "O",
+      "new_record": "UiResourceLayoutLookupAccess",
+      "old": "n",
+      "new": "layoutCount",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         4 |   u16 n",
+      "layout_sha256": "04eca711a8fc73636ae23c0c1301a79d64f1618e7c1608e792dcf3e1ea5de66a",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actualu16 count at+4 controls iteration. p[1] is only a variable-length first-entry view and remains raw, not a whole-array claim."
+    },
+    {
+      "owner": "UiElement_GetLayoutRelativeX",
+      "declaration_id": "0x827cdeb18",
+      "record": "B",
+      "new_record": "UiElementLayoutOwnerAccess",
+      "old": "a",
+      "new": "layout",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   A * a",
+      "layout_sha256": "ef79843ee668a803f279b543cdc8ff7e9279d893b1bd2c6e5d74a7c04fae647b",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete BuildFromLayout stores layout pointer atowner0. Shared rawA view is used with two distinct bases, so A.f4/f8 stay raw."
+    },
+    {
+      "owner": "UiElement_GetLayoutRelativeX",
+      "declaration_id": "0x827cdecf8",
+      "record": "C",
+      "new_record": "UiElementRelativePositionAccess",
+      "old": "a",
+      "new": "descriptor",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   A * a",
+      "layout_sha256": "ef79843ee668a803f279b543cdc8ff7e9279d893b1bd2c6e5d74a7c04fae647b",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete builder stores descriptor and storage owner at0/4; own signed subtraction preserves mixed rawA coordinate access."
+    },
+    {
+      "owner": "UiElement_GetLayoutRelativeX",
+      "declaration_id": "0x827cdee28",
+      "record": "C",
+      "new_record": "UiElementRelativePositionAccess",
+      "old": "b",
+      "new": "owner",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   B * b",
+      "layout_sha256": "ef79843ee668a803f279b543cdc8ff7e9279d893b1bd2c6e5d74a7c04fae647b",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete builder stores descriptor and storage owner at0/4; own signed subtraction preserves mixed rawA coordinate access."
+    },
+    {
+      "owner": "UiElement_InitCallbackData",
+      "declaration_id": "0x8cd59aae0",
+      "record": "A",
+      "new_record": "UiCallbackCountDescriptorAccess",
+      "old": "f10",
+      "new": "associatedMatchCount",
+      "ARM_bit_offset": 128,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        16 |   u8 f10",
+      "layout_sha256": "857ae15c54d796eddfafb046a2446de02981e71e3c17bdc8edfb42d1970b76ad",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Whole byte16 is copied to runtime+1d; complete span scanner uses it as required matching-parent count, not count of every covered array entry."
+    },
+    {
+      "owner": "UiElement_InitCallbackData",
+      "declaration_id": "0x8cd59ad78",
+      "record": "C",
+      "new_record": "UiCallbackInitAccess",
+      "old": "a",
+      "new": "descriptor",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   A * a",
+      "layout_sha256": "857ae15c54d796eddfafb046a2446de02981e71e3c17bdc8edfb42d1970b76ad",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Builder and GetAssociatedRecordSpan close the full descriptor pointer/count scalar roles; common construction and raw callback flag policy remain separate."
+    },
+    {
+      "owner": "UiElement_InitCallbackData",
+      "declaration_id": "0x8cd59aef0",
+      "record": "C",
+      "new_record": "UiCallbackInitAccess",
+      "old": "f1d",
+      "new": "associatedMatchCount",
+      "ARM_bit_offset": 232,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        29 |   u8 f1d",
+      "layout_sha256": "857ae15c54d796eddfafb046a2446de02981e71e3c17bdc8edfb42d1970b76ad",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Builder and GetAssociatedRecordSpan close the full descriptor pointer/count scalar roles; common construction and raw callback flag policy remain separate."
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "declaration_id": "0xbd185af80",
+      "record": "D",
+      "new_record": "UiElementIndexDescriptorAccess",
+      "old": "f4",
+      "new": "elementIndex",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "         4 |   u8 f4",
+      "layout_sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete descriptor and builder/index-span consumers identify full byte used to start following records."
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "declaration_id": "0xbd185b308",
+      "record": "X",
+      "new_record": "UiElementArrayAccess",
+      "old": "arr",
+      "new": "elements",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   Ch ** arr",
+      "layout_sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete storage builder initializes full pointer array at+4; only pointer itself is renamed."
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "declaration_id": "0xbd185b5a8",
+      "record": "O",
+      "new_record": "UiPolygonSpanAccess",
+      "old": "d",
+      "new": "descriptor",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   D * d",
+      "layout_sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Builder stores descriptor/owner and complete associated scanner returns covered interval stored asu16; raw bitfields and parent-membership/capacity quirks remain."
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "declaration_id": "0xbd185b6d8",
+      "record": "O",
+      "new_record": "UiPolygonSpanAccess",
+      "old": "x",
+      "new": "owner",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   X * x",
+      "layout_sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Builder stores descriptor/owner and complete associated scanner returns covered interval stored asu16; raw bitfields and parent-membership/capacity quirks remain."
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "declaration_id": "0xbd185b8b0",
+      "record": "O",
+      "new_record": "UiPolygonSpanAccess",
+      "old": "f1e",
+      "new": "recordSpan",
+      "ARM_bit_offset": 240,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        30 |   u16 f1e",
+      "layout_sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Builder stores descriptor/owner and complete associated scanner returns covered interval stored asu16; raw bitfields and parent-membership/capacity quirks remain."
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "declaration_id": "0xc4383ef80",
+      "record": "D",
+      "new_record": "UiElementIndexDescriptorAccess",
+      "old": "f4",
+      "new": "elementIndex",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "         4 |   u8 f4",
+      "layout_sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete descriptor and builder/index-span consumers identify full byte used to start following records."
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "declaration_id": "0xc4383f308",
+      "record": "X",
+      "new_record": "UiElementArrayAccess",
+      "old": "arr",
+      "new": "elements",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   Ch ** arr",
+      "layout_sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete storage builder initializes full pointer array at+4; only pointer itself is renamed."
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "declaration_id": "0xc4383f5a8",
+      "record": "O",
+      "new_record": "UiPolygonSpanAccess",
+      "old": "d",
+      "new": "descriptor",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   D * d",
+      "layout_sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Builder stores descriptor/owner and complete associated scanner returns covered interval stored asu16; raw bitfields and parent-membership/capacity quirks remain."
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "declaration_id": "0xc4383f6d8",
+      "record": "O",
+      "new_record": "UiPolygonSpanAccess",
+      "old": "x",
+      "new": "owner",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   X * x",
+      "layout_sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Builder stores descriptor/owner and complete associated scanner returns covered interval stored asu16; raw bitfields and parent-membership/capacity quirks remain."
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "declaration_id": "0xc4383f8b0",
+      "record": "O",
+      "new_record": "UiPolygonSpanAccess",
+      "old": "f1e",
+      "new": "recordSpan",
+      "ARM_bit_offset": 240,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        30 |   u16 f1e",
+      "layout_sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Builder stores descriptor/owner and complete associated scanner returns covered interval stored asu16; raw bitfields and parent-membership/capacity quirks remain."
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "declaration_id": "0x7f91deb30",
+      "record": "D",
+      "new_record": "UiAssociatedDescriptorAccess",
+      "old": "f0",
+      "new": "elementId",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         0 |   u16 f0",
+      "layout_sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete serialized descriptor/build and matching-parent scanner use full0/2 halfwords and4byte; matching records are counted separately from full returned array span."
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "declaration_id": "0x7f91deb90",
+      "record": "D",
+      "new_record": "UiAssociatedDescriptorAccess",
+      "old": "f2",
+      "new": "parentId",
+      "ARM_bit_offset": 16,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "         2 |   u16 f2",
+      "layout_sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete serialized descriptor/build and matching-parent scanner use full0/2 halfwords and4byte; matching records are counted separately from full returned array span."
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "declaration_id": "0x7f91debf0",
+      "record": "D",
+      "new_record": "UiAssociatedDescriptorAccess",
+      "old": "f4",
+      "new": "elementIndex",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "         4 |   u8 f4",
+      "layout_sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete serialized descriptor/build and matching-parent scanner use full0/2 halfwords and4byte; matching records are counted separately from full returned array span."
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "declaration_id": "0x7f91dee88",
+      "record": "Ch",
+      "new_record": "UiAssociatedElementAccess",
+      "old": "d",
+      "new": "descriptor",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   D * d",
+      "layout_sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual taggedstructC typedefCh carries descriptor pointer. Associated tag named separately by ownedTagDecl/RecordType proof; no foreign same-spelling type edit."
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "declaration_id": "0x7f91df308",
+      "record": "X",
+      "new_record": "UiElementArrayAccess",
+      "old": "arr",
+      "new": "elements",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   Ch ** arr",
+      "layout_sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete builder pointer atowner+4."
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "declaration_id": "0x7f91df4e8",
+      "record": "O",
+      "new_record": "UiAssociatedSpanAccess",
+      "old": "d",
+      "new": "descriptor",
+      "ARM_bit_offset": 0,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         0 |   D * d",
+      "layout_sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Copy from descriptor16 and matching loop prove required count byte; raw packed fields/partial tail unchanged."
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "declaration_id": "0x7f91df618",
+      "record": "O",
+      "new_record": "UiAssociatedSpanAccess",
+      "old": "x",
+      "new": "owner",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   X * x",
+      "layout_sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Copy from descriptor16 and matching loop prove required count byte; raw packed fields/partial tail unchanged."
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "declaration_id": "0x7f91df7f0",
+      "record": "O",
+      "new_record": "UiAssociatedSpanAccess",
+      "old": "f1d",
+      "new": "associatedMatchCount",
+      "ARM_bit_offset": 232,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        29 |   u8 f1d",
+      "layout_sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Copy from descriptor16 and matching loop prove required count byte; raw packed fields/partial tail unchanged."
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "declaration_id": "0x99119b328",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "x",
+      "new": "owner",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   Cx * x",
+      "layout_sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete builder writes same owner storage pointer+4. Owner raw10/11/12/13 and packedflags stay raw; signed factor and runtime-index ambiguity are not converted to units/policy."
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "declaration_id": "0x99119b4a0",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "f14",
+      "new": "uploadMark",
+      "ARM_bit_offset": 160,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        20 |   u16 f14",
+      "layout_sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete setters/upload-mark/getter/release and Text_DrawElement producers/receivers prove complete fields at14/16/18/20/24/26. Unused Dd and text-mode f1c remain raw; allocation sentinel and signed multiplication unchanged."
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "declaration_id": "0x99119b500",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "f16",
+      "new": "bufferHeapSelector",
+      "ARM_bit_offset": 176,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        22 |   u16 f16",
+      "layout_sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete setters/upload-mark/getter/release and Text_DrawElement producers/receivers prove complete fields at14/16/18/20/24/26. Unused Dd and text-mode f1c remain raw; allocation sentinel and signed multiplication unchanged."
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "declaration_id": "0x99119b560",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "f18",
+      "new": "bufferAddress",
+      "ARM_bit_offset": 192,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        24 |   s32 f18",
+      "layout_sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete setters/upload-mark/getter/release and Text_DrawElement producers/receivers prove complete fields at14/16/18/20/24/26. Unused Dd and text-mode f1c remain raw; allocation sentinel and signed multiplication unchanged."
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "declaration_id": "0x99119b620",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "f20",
+      "new": "text",
+      "ARM_bit_offset": 256,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        32 |   u32 f20",
+      "layout_sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete setters/upload-mark/getter/release and Text_DrawElement producers/receivers prove complete fields at14/16/18/20/24/26. Unused Dd and text-mode f1c remain raw; allocation sentinel and signed multiplication unchanged."
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "declaration_id": "0x99119b680",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "f24",
+      "new": "color",
+      "ARM_bit_offset": 288,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        36 |   u16 f24",
+      "layout_sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete setters/upload-mark/getter/release and Text_DrawElement producers/receivers prove complete fields at14/16/18/20/24/26. Unused Dd and text-mode f1c remain raw; allocation sentinel and signed multiplication unchanged."
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "declaration_id": "0x99119b6e0",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "f26",
+      "new": "paletteIndex",
+      "ARM_bit_offset": 304,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        38 |   u8 f26",
+      "layout_sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete setters/upload-mark/getter/release and Text_DrawElement producers/receivers prove complete fields at14/16/18/20/24/26. Unused Dd and text-mode f1c remain raw; allocation sentinel and signed multiplication unchanged."
+    },
+    {
+      "owner": "UiText_ReleaseElementData",
+      "declaration_id": "0x9275d2710",
+      "record": "O",
+      "new_record": "UiTextReleaseAccess",
+      "old": "f14",
+      "new": "uploadMark",
+      "ARM_bit_offset": 160,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        20 |   u16 f14",
+      "layout_sha256": "52f55c2eaca10f572744b1d29befa069a88ba9ac443258cbd04ba78e26349bd4",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/setters/draw/rebuild prove fields. Borrowed bit0 is only part of full f27byte, so f27 remains raw. Text-mode f1c stays opaque."
+    },
+    {
+      "owner": "UiText_ReleaseElementData",
+      "declaration_id": "0x9275d2770",
+      "record": "O",
+      "new_record": "UiTextReleaseAccess",
+      "old": "f16",
+      "new": "bufferHeapSelector",
+      "ARM_bit_offset": 176,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        22 |   u16 f16",
+      "layout_sha256": "52f55c2eaca10f572744b1d29befa069a88ba9ac443258cbd04ba78e26349bd4",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/setters/draw/rebuild prove fields. Borrowed bit0 is only part of full f27byte, so f27 remains raw. Text-mode f1c stays opaque."
+    },
+    {
+      "owner": "UiText_ReleaseElementData",
+      "declaration_id": "0x9275d27d0",
+      "record": "O",
+      "new_record": "UiTextReleaseAccess",
+      "old": "f18",
+      "new": "bufferAddress",
+      "ARM_bit_offset": 192,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        24 |   s32 f18",
+      "layout_sha256": "52f55c2eaca10f572744b1d29befa069a88ba9ac443258cbd04ba78e26349bd4",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/setters/draw/rebuild prove fields. Borrowed bit0 is only part of full f27byte, so f27 remains raw. Text-mode f1c stays opaque."
+    },
+    {
+      "owner": "UiText_ReleaseElementData",
+      "declaration_id": "0x9275d2890",
+      "record": "O",
+      "new_record": "UiTextReleaseAccess",
+      "old": "f20",
+      "new": "text",
+      "ARM_bit_offset": 256,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        32 |   u32 f20",
+      "layout_sha256": "52f55c2eaca10f572744b1d29befa069a88ba9ac443258cbd04ba78e26349bd4",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete init/setters/draw/rebuild prove fields. Borrowed bit0 is only part of full f27byte, so f27 remains raw. Text-mode f1c stays opaque."
+    },
+    {
+      "owner": "UiText_GetBufferAddress",
+      "declaration_id": "0xb61196dd8",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "x",
+      "new": "owner",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   Cx * x",
+      "layout_sha256": "ecf7bda65c8f017d36144f0f73644da9c9c6e7a9cf9e6dda4d4a9c9d1d1e4136",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete builder writes same owner storage pointer+4. Owner raw10/11/12/13 and packedflags stay raw; signed factor and runtime-index ambiguity are not converted to units/policy."
+    },
+    {
+      "owner": "UiText_GetBufferAddress",
+      "declaration_id": "0xb61196ee8",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "f18",
+      "new": "bufferAddress",
+      "ARM_bit_offset": 192,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        24 |   s32 f18",
+      "layout_sha256": "ecf7bda65c8f017d36144f0f73644da9c9c6e7a9cf9e6dda4d4a9c9d1d1e4136",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Init/rebuild write full s32 address/sentinel; own optional raw signed-factor/index offset stays exact."
+    },
+    {
+      "owner": "UiText_TestUploadMark",
+      "declaration_id": "0x943d02dd8",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "x",
+      "new": "owner",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   Cx * x",
+      "layout_sha256": "5d7ad39342d5feb5d8908cb190f1a8c13b34df14b4f2946d02bc91e30189e182",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete builder writes same owner storage pointer+4. Owner raw10/11/12/13 and packedflags stay raw; signed factor and runtime-index ambiguity are not converted to units/policy."
+    },
+    {
+      "owner": "UiText_TestUploadMark",
+      "declaration_id": "0x943d02f50",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "f14",
+      "new": "uploadMark",
+      "ARM_bit_offset": 160,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        20 |   u16 f14",
+      "layout_sha256": "5d7ad39342d5feb5d8908cb190f1a8c13b34df14b4f2946d02bc91e30189e182",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete setters/MarkUpload prove scalar mark word; fullword vs indexed bit branch and no transfer success/completion promise."
+    },
+    {
+      "owner": "UiText_MarkUpload",
+      "declaration_id": "0xa9f196eb8",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "e",
+      "new": "owner",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   E * e",
+      "layout_sha256": "47670fd32506cfdb44c32c0c890192832fbad077c15a27b76d503a8f66c75d7f",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual complete builder stores owner pointer at4. Owner fields/bitflags remain raw; indexing/arithmetic/signedness preserved."
+    },
+    {
+      "owner": "UiText_MarkUpload",
+      "declaration_id": "0xa9f197060",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "h14",
+      "new": "uploadMark",
+      "ARM_bit_offset": 160,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        20 |   u16 h14",
+      "layout_sha256": "47670fd32506cfdb44c32c0c890192832fbad077c15a27b76d503a8f66c75d7f",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual setters test word/bit to suppress repeat attempts; own plain branch sets1 then always ORs owner-index bit. Not GPU completion."
+    },
+    {
+      "owner": "UiText_RebuildBuffer",
+      "declaration_id": "0xbcd1aef18",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "e",
+      "new": "owner",
+      "ARM_bit_offset": 32,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "         4 |   E * e",
+      "layout_sha256": "c82f6b81bd3dee5301e468a38e33293a5161bbffde4fc42c5094c0ba471c533d",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual complete builder stores owner pointer at4. Owner fields/bitflags remain raw; indexing/arithmetic/signedness preserved."
+    },
+    {
+      "owner": "UiText_RebuildBuffer",
+      "declaration_id": "0xbcd1af110",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "h16",
+      "new": "bufferHeapSelector",
+      "ARM_bit_offset": 176,
+      "ARM_bit_width": 16,
+      "actual_layout_line": "        22 |   u16 h16",
+      "layout_sha256": "c82f6b81bd3dee5301e468a38e33293a5161bbffde4fc42c5094c0ba471c533d",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual free chooses heap1/8 from stored selector; replacement can set selector1 and preserve stale other flags; h14unused in this body remains raw."
+    },
+    {
+      "owner": "UiText_RebuildBuffer",
+      "declaration_id": "0xbcd1af170",
+      "record": "O",
+      "new_record": "UiTextBufferAccess",
+      "old": "f18",
+      "new": "bufferAddress",
+      "ARM_bit_offset": 192,
+      "ARM_bit_width": 32,
+      "actual_layout_line": "        24 |   s32 f18",
+      "layout_sha256": "c82f6b81bd3dee5301e468a38e33293a5161bbffde4fc42c5094c0ba471c533d",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Actual free chooses heap1/8 from stored selector; replacement can set selector1 and preserve stale other flags; h14unused in this body remains raw."
+    },
+    {
+      "owner": "UiImage_SetColorIndices",
+      "declaration_id": "0x73f1da710",
+      "record": "O",
+      "new_record": "UiImageColorAccess",
+      "old": "b18",
+      "new": "firstColorIndex",
+      "ARM_bit_offset": 192,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        24 |   u8 b18",
+      "layout_sha256": "3214eca2a2844e52f3ef00fb1eb198e2d698e15a6e060ca8e3c2ffe476990b1a",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete UiImage_InitFromDescriptor producer and full DrawQuad UiColor_Get/four-vertex receiver prove these whole bytes. Low2 mode encoding kept opaque; no RGB values guessed."
+    },
+    {
+      "owner": "UiImage_SetColorIndices",
+      "declaration_id": "0x73f1da770",
+      "record": "O",
+      "new_record": "UiImageColorAccess",
+      "old": "b19",
+      "new": "secondColorIndex",
+      "ARM_bit_offset": 200,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        25 |   u8 b19",
+      "layout_sha256": "3214eca2a2844e52f3ef00fb1eb198e2d698e15a6e060ca8e3c2ffe476990b1a",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete UiImage_InitFromDescriptor producer and full DrawQuad UiColor_Get/four-vertex receiver prove these whole bytes. Low2 mode encoding kept opaque; no RGB values guessed."
+    },
+    {
+      "owner": "UiImage_SetColorIndices",
+      "declaration_id": "0x73f1da8e0",
+      "record": "O",
+      "new_record": "UiImageColorAccess",
+      "old": "b20",
+      "new": "cornerColorMode",
+      "ARM_bit_offset": 256,
+      "ARM_bit_width": 8,
+      "actual_layout_line": "        32 |   u8 b20",
+      "layout_sha256": "3214eca2a2844e52f3ef00fb1eb198e2d698e15a6e060ca8e3c2ffe476990b1a",
+      "physical_role_expectation_matches": true,
+      "producer_receiver_contract": "Complete UiImage_InitFromDescriptor producer and full DrawQuad UiColor_Get/four-vertex receiver prove these whole bytes. Low2 mode encoding kept opaque; no RGB values guessed."
+    }
+  ],
+  "selected_record_layouts": [
+    {
+      "owner": "Text_DrawLine",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_0204d344_hyp.layout.txt",
+        "sha256": "f70aad73551a9bce3b1b51f39c02d92af5bcdbd5344017367a6ac275b21fa015",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 28,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[4] pad0"
+        },
+        {
+          "name": "f04",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   s16 f04"
+        },
+        {
+          "name": "f06",
+          "byte": 6,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         6 |   s16 f06"
+        },
+        {
+          "name": "f08",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u32 f08"
+        },
+        {
+          "name": "s",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   u8 * s"
+        },
+        {
+          "name": "pad1",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8[8] pad1"
+        },
+        {
+          "name": "f18",
+          "byte": 24,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        24 |   u32 f18"
+        }
+      ]
+    },
+    {
+      "owner": "Text_DrawLine",
+      "record": "St",
+      "layout": {
+        "path": "ui_extra_04_ast/func_0204d344_hyp.layout.txt",
+        "sha256": "f70aad73551a9bce3b1b51f39c02d92af5bcdbd5344017367a6ac275b21fa015",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 24,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "w0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32 w0"
+        },
+        {
+          "name": "w4",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u32 w4"
+        },
+        {
+          "name": "w8",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u8 * w8"
+        },
+        {
+          "name": "rest",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   u32[3] rest"
+        }
+      ]
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "record": "D",
+      "layout": {
+        "path": "ui_extra_04_ast/func_02050890_hyp.layout.txt",
+        "sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 16,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "w0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   s32 w0"
+        },
+        {
+          "name": "pad4",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u8[4] pad4"
+        },
+        {
+          "name": "b8",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u8 b8"
+        },
+        {
+          "name": "b9",
+          "byte": 9,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         9 |   u8 b9"
+        },
+        {
+          "name": "ha",
+          "byte": 10,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        10 |   s16 ha"
+        },
+        {
+          "name": "hc",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   s16 hc"
+        }
+      ]
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "record": "Sr",
+      "layout": {
+        "path": "ui_extra_04_ast/func_02050890_hyp.layout.txt",
+        "sha256": "db4dc4d93d2f9670a5a22440d3b775e1a6a5e705128121fcd6db3db412f0a414",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 1690,
+      "ARM_align": 1,
+      "fields": [
+        {
+          "name": "pad0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[1676] pad0"
+        },
+        {
+          "name": "b68c",
+          "byte": 1676,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "      1676 |   u8 b68c"
+        },
+        {
+          "name": "b68d",
+          "byte": 1677,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "      1677 |   u8 b68d"
+        },
+        {
+          "name": "b68e",
+          "byte": 1678,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "      1678 |   u8 b68e"
+        },
+        {
+          "name": "b68f",
+          "byte": 1679,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "      1679 |   u8 b68f"
+        },
+        {
+          "name": "pad690",
+          "byte": 1680,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "      1680 |   u8[9] pad690"
+        },
+        {
+          "name": "b699",
+          "byte": 1689,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "      1689 |   u8 b699"
+        }
+      ]
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "record": "A",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020508f0_hyp.layout.txt",
+        "sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 16,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "w0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   s32 w0"
+        },
+        {
+          "name": "h4",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   s16 h4"
+        },
+        {
+          "name": "h6",
+          "byte": 6,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         6 |   s16 h6"
+        },
+        {
+          "name": "b8",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u8 b8"
+        },
+        {
+          "name": "b9",
+          "byte": 9,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         9 |   u8 b9"
+        },
+        {
+          "name": "ha",
+          "byte": 10,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        10 |   u16 ha"
+        },
+        {
+          "name": "hc",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   u16 hc"
+        },
+        {
+          "name": "be",
+          "byte": 14,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        14 |   u8 be"
+        },
+        {
+          "name": "bf",
+          "byte": 15,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        15 |   u8 bf"
+        }
+      ]
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "record": "T",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020508f0_hyp.layout.txt",
+        "sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 60,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[6] pad0"
+        },
+        {
+          "name": "b6",
+          "byte": 6,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         6 |   u8 b6"
+        },
+        {
+          "name": "pad7",
+          "byte": 7,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         7 |   u8[9] pad7"
+        },
+        {
+          "name": "b10",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8 b10"
+        },
+        {
+          "name": "b11",
+          "byte": 17,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        17 |   u8 b11"
+        },
+        {
+          "name": "pad12",
+          "byte": 18,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        18 |   u8[38] pad12"
+        },
+        {
+          "name": "w38",
+          "byte": 56,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        56 |   u32 w38"
+        }
+      ]
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "record": "R",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020508f0_hyp.layout.txt",
+        "sha256": "5b47c1c54699f5805208288206e6803322b16de9bfe2f3220f66403bf0baf88e",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 8,
+      "ARM_align": 2,
+      "fields": [
+        {
+          "name": "h0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u16 h0"
+        },
+        {
+          "name": "h2",
+          "byte": 2,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         2 |   u16 h2"
+        },
+        {
+          "name": "h4",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u16 h4"
+        },
+        {
+          "name": "h6",
+          "byte": 6,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         6 |   u16 h6"
+        }
+      ]
+    },
+    {
+      "owner": "ObjBounds_Append",
+      "record": "Pt",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020573dc_hyp.layout.txt",
+        "sha256": "d161d84645ebf2a077763be5b179b78fdae87d96fb53161a1e16ce566f75542e",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 4,
+      "ARM_align": 2,
+      "fields": [
+        {
+          "name": "a",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u16 a"
+        },
+        {
+          "name": "b",
+          "byte": 2,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         2 |   u16 b"
+        }
+      ]
+    },
+    {
+      "owner": "ObjBounds_Append",
+      "record": "E",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020573dc_hyp.layout.txt",
+        "sha256": "d161d84645ebf2a077763be5b179b78fdae87d96fb53161a1e16ce566f75542e",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 8,
+      "ARM_align": 2,
+      "fields": [
+        {
+          "name": "x",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   Pt x"
+        },
+        {
+          "name": "y",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   Pt y"
+        }
+      ]
+    },
+    {
+      "owner": "UiTexture_ReleaseStorage",
+      "record": "P",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020a35a0_hyp.layout.txt",
+        "sha256": "9bd29bbf73330dadd08431c98f2b1a449c9081ffaf1848e7072e914315edadcb",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 10,
+      "ARM_align": 1,
+      "fields": [
+        {
+          "name": "f0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[8] f0"
+        },
+        {
+          "name": "f8",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u8 f8"
+        },
+        {
+          "name": "f9",
+          "byte": 9,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         9 |   u8 f9"
+        }
+      ]
+    },
+    {
+      "owner": "UiTexture_ReleaseStorage",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020a35a0_hyp.layout.txt",
+        "sha256": "9bd29bbf73330dadd08431c98f2b1a449c9081ffaf1848e7072e914315edadcb",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 124,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[8] pad"
+        },
+        {
+          "name": "f8",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   void * f8"
+        },
+        {
+          "name": "fc",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   u16 fc"
+        },
+        {
+          "name": "fe",
+          "byte": 14,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        14 |   u16 fe"
+        },
+        {
+          "name": "pad3",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8[8] pad3"
+        },
+        {
+          "name": "f18",
+          "byte": 24,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        24 |   P * f18"
+        },
+        {
+          "name": "f1c",
+          "byte": 28,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        28 |   u8 f1c"
+        },
+        {
+          "name": "pad4",
+          "byte": 29,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        29 |   u8[31] pad4"
+        },
+        {
+          "name": "e",
+          "byte": 60,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        60 |   s32[16] e"
+        }
+      ]
+    },
+    {
+      "owner": "UiResource_QueueTexturePreloads",
+      "record": "T",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020a39c0_hyp.layout.txt",
+        "sha256": "f1001887662c006769e1a5c9900188da2b7b2643a039e03fbd3cfc9251a96213",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 14,
+      "ARM_align": 2,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[12] pad"
+        },
+        {
+          "name": "fc",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   u16 fc"
+        }
+      ]
+    },
+    {
+      "owner": "UiResource_QueueTexturePreloads",
+      "record": "Q",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020a39c0_hyp.layout.txt",
+        "sha256": "f1001887662c006769e1a5c9900188da2b7b2643a039e03fbd3cfc9251a96213",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 11,
+      "ARM_align": 1,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[10] pad"
+        },
+        {
+          "name": "fa",
+          "byte": 10,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        10 |   u8 fa"
+        }
+      ]
+    },
+    {
+      "owner": "UiResource_QueueTexturePreloads",
+      "record": "E",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020a39c0_hyp.layout.txt",
+        "sha256": "f1001887662c006769e1a5c9900188da2b7b2643a039e03fbd3cfc9251a96213",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 20,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[16] pad"
+        },
+        {
+          "name": "f10",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   Q * f10"
+        }
+      ]
+    },
+    {
+      "owner": "UiResource_FindLayoutById",
+      "record": "P",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020a3ad8_hyp.layout.txt",
+        "sha256": "04eca711a8fc73636ae23c0c1301a79d64f1618e7c1608e792dcf3e1ea5de66a",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 4,
+      "ARM_align": 2,
+      "fields": [
+        {
+          "name": "a",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u16 a"
+        },
+        {
+          "name": "b",
+          "byte": 2,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         2 |   u16 b"
+        }
+      ]
+    },
+    {
+      "owner": "UiResource_FindLayoutById",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020a3ad8_hyp.layout.txt",
+        "sha256": "04eca711a8fc73636ae23c0c1301a79d64f1618e7c1608e792dcf3e1ea5de66a",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 10,
+      "ARM_align": 2,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[4] pad"
+        },
+        {
+          "name": "n",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u16 n"
+        },
+        {
+          "name": "p",
+          "byte": 6,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         6 |   P[1] p"
+        }
+      ]
+    },
+    {
+      "owner": "UiRect_TestOverlap",
+      "record": "R",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020a4d00_hyp.layout.txt",
+        "sha256": "00f65901f9886515ff4604870aa284a2331071e50ddb4710ae082d554d700b48",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 8,
+      "ARM_align": 2,
+      "fields": [
+        {
+          "name": "x",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   s16 x"
+        },
+        {
+          "name": "y",
+          "byte": 2,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         2 |   s16 y"
+        },
+        {
+          "name": "w",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u16 w"
+        },
+        {
+          "name": "h",
+          "byte": 6,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         6 |   u16 h"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_GetLayoutRelativeX",
+      "record": "A",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afaa0_hyp.layout.txt",
+        "sha256": "ef79843ee668a803f279b543cdc8ff7e9279d893b1bd2c6e5d74a7c04fae647b",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 10,
+      "ARM_align": 2,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[4] pad"
+        },
+        {
+          "name": "f4",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   s16 f4"
+        },
+        {
+          "name": "pad2",
+          "byte": 6,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         6 |   u8[2] pad2"
+        },
+        {
+          "name": "f8",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   s16 f8"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_GetLayoutRelativeX",
+      "record": "B",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afaa0_hyp.layout.txt",
+        "sha256": "ef79843ee668a803f279b543cdc8ff7e9279d893b1bd2c6e5d74a7c04fae647b",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 4,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "a",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   A * a"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_GetLayoutRelativeX",
+      "record": "C",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afaa0_hyp.layout.txt",
+        "sha256": "ef79843ee668a803f279b543cdc8ff7e9279d893b1bd2c6e5d74a7c04fae647b",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 8,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "a",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   A * a"
+        },
+        {
+          "name": "b",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   B * b"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_InitCallbackData",
+      "record": "A",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afac4_hyp.layout.txt",
+        "sha256": "857ae15c54d796eddfafb046a2446de02981e71e3c17bdc8edfb42d1970b76ad",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 17,
+      "ARM_align": 1,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[16] pad"
+        },
+        {
+          "name": "f10",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8 f10"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_InitCallbackData",
+      "record": "C",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afac4_hyp.layout.txt",
+        "sha256": "857ae15c54d796eddfafb046a2446de02981e71e3c17bdc8edfb42d1970b76ad",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 32,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "a",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   A * a"
+        },
+        {
+          "name": "pad",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u8[25] pad"
+        },
+        {
+          "name": "f1d",
+          "byte": 29,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        29 |   u8 f1d"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "record": "Fl",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afd68_hyp.layout.txt",
+        "sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 4,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "id",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": 8,
+          "raw": "     0:0-7 |   u32 id"
+        },
+        {
+          "name": "p1",
+          "byte": 1,
+          "bit": 0,
+          "bit_width": 11,
+          "raw": "    1:0-10 |   u32 p1"
+        },
+        {
+          "name": "kind",
+          "byte": 2,
+          "bit": 3,
+          "bit_width": 3,
+          "raw": "     2:3-5 |   u32 kind"
+        },
+        {
+          "name": "b22",
+          "byte": 2,
+          "bit": 6,
+          "bit_width": 1,
+          "raw": "     2:6-6 |   u32 b22"
+        },
+        {
+          "name": "p2",
+          "byte": 2,
+          "bit": 7,
+          "bit_width": 4,
+          "raw": "    2:7-10 |   u32 p2"
+        },
+        {
+          "name": "b27",
+          "byte": 3,
+          "bit": 3,
+          "bit_width": 1,
+          "raw": "     3:3-3 |   u32 b27"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "record": "Ch",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afd68_hyp.layout.txt",
+        "sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 12,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32[2] pad"
+        },
+        {
+          "name": "fl",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   Fl fl"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "record": "D",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afd68_hyp.layout.txt",
+        "sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 5,
+      "ARM_align": 1,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[4] pad"
+        },
+        {
+          "name": "f4",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u8 f4"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "record": "X",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afd68_hyp.layout.txt",
+        "sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 8,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32 pad"
+        },
+        {
+          "name": "arr",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   Ch ** arr"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afd68_hyp.layout.txt",
+        "sha256": "321bb691a7fee9c14ad33e10bcfe8b1c37ca9553dccd81d8e235f5811268fe53",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 32,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "d",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   D * d"
+        },
+        {
+          "name": "x",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   X * x"
+        },
+        {
+          "name": "fl",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   Fl fl"
+        },
+        {
+          "name": "pad",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   u8[18] pad"
+        },
+        {
+          "name": "f1e",
+          "byte": 30,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        30 |   u16 f1e"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "record": "Fl",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afdbc_hyp.layout.txt",
+        "sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 4,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "id",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": 8,
+          "raw": "     0:0-7 |   u32 id"
+        },
+        {
+          "name": "p1",
+          "byte": 1,
+          "bit": 0,
+          "bit_width": 11,
+          "raw": "    1:0-10 |   u32 p1"
+        },
+        {
+          "name": "kind",
+          "byte": 2,
+          "bit": 3,
+          "bit_width": 3,
+          "raw": "     2:3-5 |   u32 kind"
+        },
+        {
+          "name": "b22",
+          "byte": 2,
+          "bit": 6,
+          "bit_width": 1,
+          "raw": "     2:6-6 |   u32 b22"
+        },
+        {
+          "name": "p2",
+          "byte": 2,
+          "bit": 7,
+          "bit_width": 4,
+          "raw": "    2:7-10 |   u32 p2"
+        },
+        {
+          "name": "b27",
+          "byte": 3,
+          "bit": 3,
+          "bit_width": 1,
+          "raw": "     3:3-3 |   u32 b27"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "record": "Ch",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afdbc_hyp.layout.txt",
+        "sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 12,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32[2] pad"
+        },
+        {
+          "name": "fl",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   Fl fl"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "record": "D",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afdbc_hyp.layout.txt",
+        "sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 5,
+      "ARM_align": 1,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[4] pad"
+        },
+        {
+          "name": "f4",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u8 f4"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "record": "X",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afdbc_hyp.layout.txt",
+        "sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 8,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32 pad"
+        },
+        {
+          "name": "arr",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   Ch ** arr"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afdbc_hyp.layout.txt",
+        "sha256": "d73830603e102c65c627e1dd809b5479274926f29e39880d244a1bc05a0582b4",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 32,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "d",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   D * d"
+        },
+        {
+          "name": "x",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   X * x"
+        },
+        {
+          "name": "fl",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   Fl fl"
+        },
+        {
+          "name": "pad",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   u8[18] pad"
+        },
+        {
+          "name": "f1e",
+          "byte": 30,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        30 |   u16 f1e"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "record": "Fl",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afe18_hyp.layout.txt",
+        "sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 4,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "id",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": 8,
+          "raw": "     0:0-7 |   u32 id"
+        },
+        {
+          "name": "p1",
+          "byte": 1,
+          "bit": 0,
+          "bit_width": 11,
+          "raw": "    1:0-10 |   u32 p1"
+        },
+        {
+          "name": "kind",
+          "byte": 2,
+          "bit": 3,
+          "bit_width": 3,
+          "raw": "     2:3-5 |   u32 kind"
+        },
+        {
+          "name": "b22",
+          "byte": 2,
+          "bit": 6,
+          "bit_width": 1,
+          "raw": "     2:6-6 |   u32 b22"
+        },
+        {
+          "name": "p2",
+          "byte": 2,
+          "bit": 7,
+          "bit_width": 4,
+          "raw": "    2:7-10 |   u32 p2"
+        },
+        {
+          "name": "b27",
+          "byte": 3,
+          "bit": 3,
+          "bit_width": 1,
+          "raw": "     3:3-3 |   u32 b27"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "record": "D",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afe18_hyp.layout.txt",
+        "sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 6,
+      "ARM_align": 2,
+      "fields": [
+        {
+          "name": "f0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u16 f0"
+        },
+        {
+          "name": "f2",
+          "byte": 2,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         2 |   u16 f2"
+        },
+        {
+          "name": "f4",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u8 f4"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "record": "Ch",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afe18_hyp.layout.txt",
+        "sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 12,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "d",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   D * d"
+        },
+        {
+          "name": "pad",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   u32 pad"
+        },
+        {
+          "name": "fl",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   Fl fl"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "record": "X",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afe18_hyp.layout.txt",
+        "sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 8,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32 pad"
+        },
+        {
+          "name": "arr",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   Ch ** arr"
+        }
+      ]
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afe18_hyp.layout.txt",
+        "sha256": "670968313ff07bb17ae2a56af21a1f8c735deb09082f32b6e02d52032f460827",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 32,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "d",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   D * d"
+        },
+        {
+          "name": "x",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   X * x"
+        },
+        {
+          "name": "fl",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   Fl fl"
+        },
+        {
+          "name": "pad",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   u8[17] pad"
+        },
+        {
+          "name": "f1d",
+          "byte": 29,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        29 |   u8 f1d"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "record": "Dd",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afea8_hyp.layout.txt",
+        "sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 36,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[16] pad"
+        },
+        {
+          "name": "f10",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8 f10"
+        },
+        {
+          "name": "f11",
+          "byte": 17,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        17 |   u8 f11"
+        },
+        {
+          "name": "f12",
+          "byte": 18,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        18 |   u8 f12"
+        },
+        {
+          "name": "f13",
+          "byte": 19,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        19 |   s8 f13"
+        },
+        {
+          "name": "pad2",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u8[8] pad2"
+        },
+        {
+          "name": "f1c",
+          "byte": 28,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        28 |   u32 f1c"
+        },
+        {
+          "name": "f1c_b",
+          "byte": 32,
+          "bit": 0,
+          "bit_width": 32,
+          "raw": "   32:0-31 |   u32 f1c_b"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "record": "Cx",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afea8_hyp.layout.txt",
+        "sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 32,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[16] pad"
+        },
+        {
+          "name": "f10",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8 f10"
+        },
+        {
+          "name": "f11",
+          "byte": 17,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        17 |   u8 f11"
+        },
+        {
+          "name": "f12",
+          "byte": 18,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        18 |   u8 f12"
+        },
+        {
+          "name": "f13",
+          "byte": 19,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        19 |   s8 f13"
+        },
+        {
+          "name": "pad2",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u8[8] pad2"
+        },
+        {
+          "name": "f1c_0",
+          "byte": 28,
+          "bit": 0,
+          "bit_width": 1,
+          "raw": "    28:0-0 |   u32 f1c_0"
+        },
+        {
+          "name": "f1c_1",
+          "byte": 28,
+          "bit": 1,
+          "bit_width": 1,
+          "raw": "    28:1-1 |   u32 f1c_1"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020afea8_hyp.layout.txt",
+        "sha256": "e7f8e1f3e3894b931a71a580b8b5a85837cb89b346b059e21bb898b443c24a94",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 40,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32 pad0"
+        },
+        {
+          "name": "x",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   Cx * x"
+        },
+        {
+          "name": "pad",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u8[12] pad"
+        },
+        {
+          "name": "f14",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u16 f14"
+        },
+        {
+          "name": "f16",
+          "byte": 22,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        22 |   u16 f16"
+        },
+        {
+          "name": "f18",
+          "byte": 24,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        24 |   s32 f18"
+        },
+        {
+          "name": "f1c",
+          "byte": 28,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        28 |   u32 f1c"
+        },
+        {
+          "name": "f20",
+          "byte": 32,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        32 |   u32 f20"
+        },
+        {
+          "name": "f24",
+          "byte": 36,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        36 |   u16 f24"
+        },
+        {
+          "name": "f26",
+          "byte": 38,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        38 |   u8 f26"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_ReleaseElementData",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020aff20_hyp.layout.txt",
+        "sha256": "52f55c2eaca10f572744b1d29befa069a88ba9ac443258cbd04ba78e26349bd4",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 40,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[20] pad"
+        },
+        {
+          "name": "f14",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u16 f14"
+        },
+        {
+          "name": "f16",
+          "byte": 22,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        22 |   u16 f16"
+        },
+        {
+          "name": "f18",
+          "byte": 24,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        24 |   s32 f18"
+        },
+        {
+          "name": "f1c",
+          "byte": 28,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        28 |   u32 f1c"
+        },
+        {
+          "name": "f20",
+          "byte": 32,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        32 |   u32 f20"
+        },
+        {
+          "name": "pad2",
+          "byte": 36,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        36 |   u8[3] pad2"
+        },
+        {
+          "name": "f27",
+          "byte": 39,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        39 |   u8 f27"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_GetBufferAddress",
+      "record": "Cx",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020aff7c_hyp.layout.txt",
+        "sha256": "ecf7bda65c8f017d36144f0f73644da9c9c6e7a9cf9e6dda4d4a9c9d1d1e4136",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 32,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[16] pad"
+        },
+        {
+          "name": "f10",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8 f10"
+        },
+        {
+          "name": "f11",
+          "byte": 17,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        17 |   u8 f11"
+        },
+        {
+          "name": "f12",
+          "byte": 18,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        18 |   u8 f12"
+        },
+        {
+          "name": "f13",
+          "byte": 19,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        19 |   s8 f13"
+        },
+        {
+          "name": "pad2",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u8[8] pad2"
+        },
+        {
+          "name": "f1c_0",
+          "byte": 28,
+          "bit": 0,
+          "bit_width": 1,
+          "raw": "    28:0-0 |   u32 f1c_0"
+        },
+        {
+          "name": "f1c_1",
+          "byte": 28,
+          "bit": 1,
+          "bit_width": 1,
+          "raw": "    28:1-1 |   u32 f1c_1"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_GetBufferAddress",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020aff7c_hyp.layout.txt",
+        "sha256": "ecf7bda65c8f017d36144f0f73644da9c9c6e7a9cf9e6dda4d4a9c9d1d1e4136",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 28,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32 pad0"
+        },
+        {
+          "name": "x",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   Cx * x"
+        },
+        {
+          "name": "pad",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u8[16] pad"
+        },
+        {
+          "name": "f18",
+          "byte": 24,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        24 |   s32 f18"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_TestUploadMark",
+      "record": "Cx",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020b01b0_hyp.layout.txt",
+        "sha256": "5d7ad39342d5feb5d8908cb190f1a8c13b34df14b4f2946d02bc91e30189e182",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 32,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[16] pad"
+        },
+        {
+          "name": "f10",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8 f10"
+        },
+        {
+          "name": "f11",
+          "byte": 17,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        17 |   u8 f11"
+        },
+        {
+          "name": "f12",
+          "byte": 18,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        18 |   u8 f12"
+        },
+        {
+          "name": "f13",
+          "byte": 19,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        19 |   s8 f13"
+        },
+        {
+          "name": "pad2",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u8[8] pad2"
+        },
+        {
+          "name": "f1c_0",
+          "byte": 28,
+          "bit": 0,
+          "bit_width": 1,
+          "raw": "    28:0-0 |   u32 f1c_0"
+        },
+        {
+          "name": "f1c_1",
+          "byte": 28,
+          "bit": 1,
+          "bit_width": 1,
+          "raw": "    28:1-1 |   u32 f1c_1"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_TestUploadMark",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020b01b0_hyp.layout.txt",
+        "sha256": "5d7ad39342d5feb5d8908cb190f1a8c13b34df14b4f2946d02bc91e30189e182",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 24,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32 pad0"
+        },
+        {
+          "name": "x",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   Cx * x"
+        },
+        {
+          "name": "pad",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u8[12] pad"
+        },
+        {
+          "name": "f14",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u16 f14"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_MarkUpload",
+      "record": "E",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020b01dc_hyp.layout.txt",
+        "sha256": "47670fd32506cfdb44c32c0c890192832fbad077c15a27b76d503a8f66c75d7f",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 32,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[16] pad0"
+        },
+        {
+          "name": "b10",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8 b10"
+        },
+        {
+          "name": "b11",
+          "byte": 17,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        17 |   u8 b11"
+        },
+        {
+          "name": "b12",
+          "byte": 18,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        18 |   u8 b12"
+        },
+        {
+          "name": "b13",
+          "byte": 19,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        19 |   u8 b13"
+        },
+        {
+          "name": "pad14",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u8[8] pad14"
+        },
+        {
+          "name": "f1c_0",
+          "byte": 28,
+          "bit": 0,
+          "bit_width": 1,
+          "raw": "    28:0-0 |   u32 f1c_0"
+        },
+        {
+          "name": "f1c_1",
+          "byte": 28,
+          "bit": 1,
+          "bit_width": 1,
+          "raw": "    28:1-1 |   u32 f1c_1"
+        },
+        {
+          "name": "f1c_2",
+          "byte": 28,
+          "bit": 2,
+          "bit_width": 1,
+          "raw": "    28:2-2 |   u32 f1c_2"
+        },
+        {
+          "name": "f1c_3",
+          "byte": 28,
+          "bit": 3,
+          "bit_width": 1,
+          "raw": "    28:3-3 |   u32 f1c_3"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_MarkUpload",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020b01dc_hyp.layout.txt",
+        "sha256": "47670fd32506cfdb44c32c0c890192832fbad077c15a27b76d503a8f66c75d7f",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 24,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "f0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32 f0"
+        },
+        {
+          "name": "e",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   E * e"
+        },
+        {
+          "name": "pad8",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u8[12] pad8"
+        },
+        {
+          "name": "h14",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u16 h14"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_RebuildBuffer",
+      "record": "E",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020b03a8_hyp.layout.txt",
+        "sha256": "c82f6b81bd3dee5301e468a38e33293a5161bbffde4fc42c5094c0ba471c533d",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 32,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "pad0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[16] pad0"
+        },
+        {
+          "name": "b10",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   u8 b10"
+        },
+        {
+          "name": "b11",
+          "byte": 17,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        17 |   u8 b11"
+        },
+        {
+          "name": "b12",
+          "byte": 18,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        18 |   u8 b12"
+        },
+        {
+          "name": "b13",
+          "byte": 19,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        19 |   s8 b13"
+        },
+        {
+          "name": "pad14",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u8[8] pad14"
+        },
+        {
+          "name": "f1c_0",
+          "byte": 28,
+          "bit": 0,
+          "bit_width": 1,
+          "raw": "    28:0-0 |   u32 f1c_0"
+        },
+        {
+          "name": "f1c_1",
+          "byte": 28,
+          "bit": 1,
+          "bit_width": 1,
+          "raw": "    28:1-1 |   u32 f1c_1"
+        },
+        {
+          "name": "f1c_2",
+          "byte": 28,
+          "bit": 2,
+          "bit_width": 1,
+          "raw": "    28:2-2 |   u32 f1c_2"
+        },
+        {
+          "name": "f1c_3",
+          "byte": 28,
+          "bit": 3,
+          "bit_width": 1,
+          "raw": "    28:3-3 |   u32 f1c_3"
+        }
+      ]
+    },
+    {
+      "owner": "UiText_RebuildBuffer",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020b03a8_hyp.layout.txt",
+        "sha256": "c82f6b81bd3dee5301e468a38e33293a5161bbffde4fc42c5094c0ba471c533d",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 28,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "f0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u32 f0"
+        },
+        {
+          "name": "e",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   E * e"
+        },
+        {
+          "name": "pad8",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   u8[12] pad8"
+        },
+        {
+          "name": "h14",
+          "byte": 20,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        20 |   u16 h14"
+        },
+        {
+          "name": "h16",
+          "byte": 22,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        22 |   u16 h16"
+        },
+        {
+          "name": "f18",
+          "byte": 24,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        24 |   s32 f18"
+        }
+      ]
+    },
+    {
+      "owner": "UiImage_SetColorIndices",
+      "record": "O",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020b0ba4_hyp.layout.txt",
+        "sha256": "3214eca2a2844e52f3ef00fb1eb198e2d698e15a6e060ca8e3c2ffe476990b1a",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 33,
+      "ARM_align": 1,
+      "fields": [
+        {
+          "name": "pad",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[24] pad"
+        },
+        {
+          "name": "b18",
+          "byte": 24,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        24 |   u8 b18"
+        },
+        {
+          "name": "b19",
+          "byte": 25,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        25 |   u8 b19"
+        },
+        {
+          "name": "pad1a",
+          "byte": 26,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        26 |   u8[6] pad1a"
+        },
+        {
+          "name": "b20",
+          "byte": 32,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        32 |   u8 b20"
+        }
+      ]
+    },
+    {
+      "owner": "HitRects_FindFilteredIndexAt",
+      "record": "R",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020ca85c_hyp.layout.txt",
+        "sha256": "eafe6da621588346712e3f0aead0d2e5eef945fcc416bcddc0d19f1fbbf8d30b",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 20,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "x0",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   s32 x0"
+        },
+        {
+          "name": "y0",
+          "byte": 4,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         4 |   s32 y0"
+        },
+        {
+          "name": "x1",
+          "byte": 8,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         8 |   s32 x1"
+        },
+        {
+          "name": "y1",
+          "byte": 12,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        12 |   s32 y1"
+        },
+        {
+          "name": "fl",
+          "byte": 16,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "        16 |   s32 fl"
+        }
+      ]
+    },
+    {
+      "owner": "HitRects_FindFilteredIndexAt",
+      "record": "W",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020ca85c_hyp.layout.txt",
+        "sha256": "eafe6da621588346712e3f0aead0d2e5eef945fcc416bcddc0d19f1fbbf8d30b",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 324,
+      "ARM_align": 4,
+      "fields": [
+        {
+          "name": "r",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   R[16] r"
+        },
+        {
+          "name": "n",
+          "byte": 320,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "       320 |   s16 n"
+        },
+        {
+          "name": "on",
+          "byte": 322,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "       322 |   u8 on"
+        }
+      ]
+    },
+    {
+      "owner": "HitRects_HasOtherHitAt",
+      "record": "W",
+      "layout": {
+        "path": "ui_extra_04_ast/func_020ca90c_hyp.layout.txt",
+        "sha256": "18c5b831c9aad3b6c654eaab6b4ca842573ea427137eaf704189649d592745ff",
+        "reused": false,
+        "reused_exact_current_UI04": true
+      },
+      "ARM_bytes": 323,
+      "ARM_align": 1,
+      "fields": [
+        {
+          "name": "p",
+          "byte": 0,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "         0 |   u8[322] p"
+        },
+        {
+          "name": "on",
+          "byte": 322,
+          "bit": 0,
+          "bit_width": null,
+          "raw": "       322 |   u8 on"
+        }
+      ]
+    }
+  ],
+  "no_private_array_or_global_ownership_widened": true,
+  "partial_arrays_and_mixed_base_fields_withheld": [
+    "ReleaseStorage.e[16]: only eight even address words consumed; odd words unknown, keep entire array raw",
+    "FindLayoutById.p[1] variable-length first-entry view remains raw",
+    "GetLayoutRelativeX.A dual descriptor/layout-base view fieldsf4/f8 remain raw",
+    "all owner10/11/12/13 fields and packed policy flags raw",
+    "InitText unused Dd and other unused locals/fields raw",
+    "Scrollbar Src68e/68f subtraction operands raw; pad4 spans two fields raw",
+    "Get/Release/Rebuild pointer/numeric signedness, -1 and borrowed/stale flags unchanged",
+    "all padding/tails/global extents excluded",
+    "useful short loop indices, x/y/UV/components/size/src/dst/id/cnt/lo/hi/top retained where already meaningful"
+  ],
+  "runtime": {
+    "invoked": "/usr/bin/python3",
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "EXPLICIT_UNNAMED_LIMITS_NO_EXTRA_CANDIDATE_QUOTA",
+  "held_candidate": [
+    {
+      "owner": "func_0205b930",
+      "gap": "Queues fade-in for actors satisfying raw actor bit4000 and not unit flag0xe, clearing4000 first; the bit lifecycle is not yet proved to mean pending fade or hidden state.",
+      "lead": "Trace all5967c setters/59668 consumers in02063f04,0206ec8c,0206ece0,0207c7a0,02080f38,020d97c0 before assigning a whole manager-operation label."
+    }
+  ],
+  "unknown_domains": [
+    "actor4000 lifecycle",
+    "raw100 appearance-policy meaning",
+    "mode1/2 curve policy names",
+    "signed displacementmode gameplay meaning",
+    "rawcache/preload/selectors andrecord tails",
+    "linkedrendercopy nodecounter phase semantics",
+    "no wholedata/BSSobject name proposed"
+  ],
+  "ABI_and_quirks": {
+    "endpoint_disk_math": "Endpoint deltas have Y zeroed;rounded fx12 dot<=0. Off-axis examples distinguish diameter disk from collinearity/projection. Fixed-point rounding/overflow semantics remain;no ideal-real arithmetic guarantee.",
+    "distance_phase_math": "Y is zeroed in copied endpoints;subtract actual horizontal VEC_Distance from incoming total,divide by0x10000 throughFX_Div,arithmetic shift12,mask3. Movement consumer tests phase changes,not direct direction.",
+    "missing_pointer_formals": "FindByUnit retains one sourceformal while actual caller unit key arrives inr1 and is forwarded toList_FindByKey. IsQueueEmptyByUnit retains its missing unit operand. No prototype repair.",
+    "missing_frame_formal": "UnitActor_SetAnimationFrame retains its one-formal C definition and forwarded physicalr1 frame operand;all movement calls unchanged.",
+    "hidden_tile_operands": "0205f3d4 and02045548 retain underdeclared operands forwarded to tile/property/AbilityData receivers inr0/r1/r2. No definition or caller cast/prototype repair.",
+    "integer_pointer_task_operands": "e814 sourceformals remain signedintegers although actual callers supply callback andcontext pointers,stored byb070 and invoked bya7ac;Task_Create callbacks andtask+8 usercontext preserve exact originalABI.",
+    "weapon_presentation_closure": "afd8 stores first weapon plus targettile;ae9c passes weaponinr2,literal031f in firststackslot,heightrelation in nextslot,flag0,taskcontext,into62ab4. Actual table5/Item16/Ability4 getters,624e4 category resolution and628dc palettebyte update establish cached layer/animation presentation,not combat effect application.",
+    "paired_transition_positions": "b110 snapshots secondary v2 after reposition;reference finishes at saved v1 minusdirection*8. Swapped axis usage preserved. b684 optional position pointer can leave v bytesuninitialized for its other worker;no initialization added.",
+    "render_copy_extent": "CopyRenderInstance copies21words=84bytes fromactor+1c,then resets copied next/prev/key/self. d2a4 embeds this atnode+10 withinzeroed0x74 node;metadata begins+64,position sourcepoints atcopy. No Unit creation or deep animation/resource ownership claim.",
+    "tracked_transition_gate": "d55c overwrites initial actor tileoutputs withproperty2e/2f beforefacing;other branch inverts caller direction. Original bytecounter increments andmaywrap;no balance/uniqueness assumption.",
+    "scaled_switch_policy": "Commonworker toggles opaque actorbit100 andcalls SwitchAnimation1;no reload/allocation guarantee. Nominal shrink/stretch paths include jitter,arithmetic truncation andmodulo hazards;not monotonic or type repaired.",
+    "position_curve_quirks": "59e2c preserves repeated z-to-controlpoint initialization,actorX/height/Y writeorder,raw modes anduninitialized curvefourth components. c2f4 preserves reciprocal zero/negative duration behavior.",
+    "displacement_quirks": "a7ac preserves signed/negative mode,rawgroundpolicy,nonmonotonic vertical/color/alpha paths,optional callback,conditional visibility andeffect,wait/blocker ownership;no knockback/damage/status label.",
+    "palette_handshake_limits": "Tinted switch has same palette-source bypass/dirty-gate behavior asactual previouslyproved helpers. Source truth doesnot guarantee ownedbuffer or pixelrestore."
+  },
+  "prior_Script05_gameplay_classification_gap": "No attack-versus-weapon-effect-versus-service gameplay label is established;neutral cached weapon-layer animation presentation is the complete operation named."
+}

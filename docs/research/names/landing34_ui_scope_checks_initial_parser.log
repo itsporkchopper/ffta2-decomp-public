@@ -1,0 +1,5 @@
+FAIL 34
+Traceback (most recent call last):
+  File "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/landing34_ui_scope_checks.py", line 10, in <module>
+    r={'status':'PASS_ALL34_MATCH' if all(x['MATCH'] for x in rs) else 'FAIL','stage':'exact_frozen_proposals_preapplication','receipts':rs,'manifest_sha256':hashlib.sha256((p/'ui_locals_04_manifest.json').read_bytes()).hexdigest(),'max_workers':2};(p/'landing34_ui_scope_checks.json').write_text(json.dumps(r,indent=2)+'\n');print(r['status'],len(rs),flush=True);assert all(x['MATCH'] for x in rs)
+AssertionError

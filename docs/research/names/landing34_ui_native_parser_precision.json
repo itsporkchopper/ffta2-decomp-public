@@ -1,0 +1,18 @@
+{
+  "status": "PASS_CORRECTED_RESULT_PARSER_ALL34_NATIVE_MATCH",
+  "original_helper_session": 56143,
+  "original_helper_exit_code": 1,
+  "original_native_worker_exit_codes_all_zero": true,
+  "original_helper_error": "Compared complete success line to bare MATCH; actual tool prints MATCH OWNER (0xSIZE bytes).",
+  "original_receipt": {
+    "path": "landing34_ui_scope_checks_initial_parser.json",
+    "sha256": "2fd80c70cc22a0fc8b488f5ca45a8ba80705ca930a8c5a5aada82c6ea58a49c7"
+  },
+  "original_log": {
+    "path": "landing34_ui_scope_checks_initial_parser.log",
+    "sha256": "863a1df841f6565c97ff9ad548a41a4cd18829f5bc5e7cf02eb4659bfe2341b3"
+  },
+  "native_checks_reexecuted": false,
+  "native_checks_total": 34,
+  "proposed_sources_changed": false
+}

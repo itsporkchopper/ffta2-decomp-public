@@ -1,0 +1,8 @@
+{
+  "status": "EXACT_SELECTED_FIELD_PARENT_COUNTS_DISTINCT_FROM_ALL_LAYOUTS",
+  "selected_fields": 90,
+  "actual_RecordDecl_parents_containing_selected_fields": 34,
+  "all_private_record_layout_models": 53,
+  "fields_full_scalar_or_complete_subrecord_only": true,
+  "renamed_arrays": 0
+}

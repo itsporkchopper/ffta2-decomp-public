@@ -1,0 +1,33 @@
+{
+  "status": "NO_SELECTED_TYPEDEF_FREE_TOKEN_CAPTURE_IN_ANY_OWN_MACRO_DEFINITION",
+  "semantic_plan_sha256": "79bb45b1d4f62d07e020d525bd5a64ef1bf22c98160e6934592ccde7562dde21",
+  "macro_definitions": [
+    {
+      "owner": "UiScrollbar_Draw",
+      "definition_offset": 623,
+      "definition": "\n#define REG(a) (*(vu32 *)(a))",
+      "sha256": "e0ccde054f27da04a40c5cac2b04480244013b0ed530d6e457f5bc5be772e831",
+      "selected_typedef_token_hits": []
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "definition_offset": 1905,
+      "definition": "\n#define W(a, v) (*(vu32 *)(a) = (v))",
+      "sha256": "4096c86df2767e9398f65e4d564215e032b2c0091bf141f9680ca9f99f711e9a",
+      "selected_typedef_token_hits": []
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "definition_offset": 1943,
+      "definition": "#define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16))",
+      "sha256": "4b0e1bc66eead810618cf3d51b62aec4990c638929a8a8e0562a7eb5c618538d",
+      "selected_typedef_token_hits": []
+    }
+  ],
+  "selected_typedef_capture_hits": [],
+  "existing_SS_exception_not_used_or_generalized": true,
+  "macro_formals_are_distinct_from_same_spelled_function_parameters": true,
+  "Scrollbar_macro_argument_spelling_location_edits_require_separate_exact_binding_proof": true,
+  "selected_macro_reference_edges": 7,
+  "proof": "All7 expanded reference edges retained;5 selected argument-reference spellings resolved by isMacroArgExpansion+spellingLoc to exact original declaration. Definitions/formals/operators/free captures byte-exact."
+}

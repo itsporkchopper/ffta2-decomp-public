@@ -1,0 +1,228 @@
+{
+  "status": "ACTUAL_ADDITIVE_HISTORY_NO_FICTITIOUS_SOURCE_OR_COMPILER_VARIANTS",
+  "initial_target_recon": {
+    "path": "unit_extra_07_target_recon.json",
+    "sha256": "33f380691dac1fa3a2c2c948c806f019d29d93110f84f2e1e62cc5602619c870"
+  },
+  "initial_raw_baseline": "gated9a978762 shared34a3d89692;initial110 models then additive6+5=121",
+  "root_brief_sets": [
+    "landing34_unit_briefs.json",
+    "landing34_unit_support_briefs.json",
+    "landing34_unit_extra5_briefs.json"
+  ],
+  "extra5_context_precision": {
+    "path": "landing34_unit_extra5_context_precision.json",
+    "sha256": "b0f6cfb17ba1749ec4f6f59842b137b7b88cff4be54052506c599be143f58a28"
+  },
+  "actual_plan01": {
+    "path": "unit_extra_07_early_supported.tsv",
+    "sha256": "ef63dc8f600cbaf02350127215f127e5e329ba69581ff592e2198d58f9734cbd",
+    "pending_final5_status_was_historical": true
+  },
+  "actual_plan02": {
+    "status": "EARLY_PLAN02_PEER_PRECISION_CORRECTIONS_NO_HYPOTHETICAL_COMPILERS",
+    "prior": {
+      "path": "unit_extra_07_early_supported.tsv",
+      "sha256": "ef63dc8f600cbaf02350127215f127e5e329ba69581ff592e2198d58f9734cbd"
+    },
+    "current": {
+      "path": "unit_extra_07_early_supported02.tsv",
+      "sha256": "94bbe8b7a78c13e06f0966bd9d999166ad1c15afce99b6d0c954b4a09e1c7cb5"
+    },
+    "changes": [
+      {
+        "owner": "func_0205b110",
+        "before": [
+          "function",
+          "func_0205b110",
+          "UnitActor_RunPairedFadeInTask",
+          "keep",
+          "Switches the secondary actor animation, places it beside the reference actor, fades it in while adjusting both positions, restores the saved placement and removes/frees its task context. Direction-axis ordering is retained."
+        ],
+        "after": [
+          "function",
+          "func_0205b110",
+          "UnitActor_RunPairedFadeInTask",
+          "keep",
+          "Switches the secondary actor animation, places it beside the reference actor and snapshots that repositioned location, fades it in while moving both actors, restores the secondary to that post-reposition snapshot and ends the reference at saved v1 minus direction*8; then removes/frees context. Original direction-axis ordering remains."
+        ]
+      },
+      {
+        "owner": "func_0205bb24",
+        "before": [
+          "function",
+          "func_0205bb24",
+          "UnitActor_RunAnimationReloadFadeTask",
+          "keep",
+          "Companion to the tinted animation reload: saves actor offsets, conditionally shifts vertical offset, fades alpha to zero, waits on the shared handshake, fades back in and restores offsets/override flag. No gameplay state label is inferred."
+        ],
+        "after": [
+          "function",
+          "func_0205bb24",
+          "UnitActor_RunAnimationSwitchFadeTask",
+          "keep",
+          "Companion to the tinted animation switch: saves actor offsets, conditionally shifts vertical offset, fades alpha to zero, waits on the shared handshake, fades back in and restores offsets/override flag. No gameplay state label is inferred."
+        ]
+      },
+      {
+        "owner": "func_0205bc68",
+        "before": [
+          "function",
+          "func_0205bc68",
+          "UnitActor_RunTintedAnimationReloadTask",
+          "keep",
+          "Applies white palette tint, optionally coordinates the fade companion, changes the raw animation-mode bit, reloads animation1, waits for palette preparation gates, removes the tint and restores pivot/override flags. Unknown mode meaning and readiness quirks remain opaque."
+        ],
+        "after": [
+          "function",
+          "func_0205bc68",
+          "UnitActor_RunTintedAnimationSwitchTask",
+          "keep",
+          "Applies white palette tint, optionally coordinates the fade companion, changes the raw animation-mode bit, attempts animation1 through SwitchAnimation, waits for palette preparation gates, removes the tint and restores pivot/override flags. Unknown mode meaning and readiness quirks remain opaque."
+        ]
+      },
+      {
+        "owner": "func_0205bedc",
+        "before": [
+          "function",
+          "func_0205bedc",
+          "UnitActor_RunShrinkingAnimationReloadTask",
+          "keep",
+          "When the raw mode bit is clear, starts the common tinted animation reload and jitters vertical scale toward smaller values until its handshake, then restores unit scale and waits for completion. Always removes its blocker and frees context; bypass and modulo hazards remain exact."
+        ],
+        "after": [
+          "function",
+          "func_0205bedc",
+          "UnitActor_RunShrinkingAnimationSwitchTask",
+          "keep",
+          "When the raw mode bit is clear, starts the common tinted animation switch and jitters vertical scale toward smaller values until its handshake, then restores unit scale and waits for completion. Always removes its blocker and frees context; bypass and modulo hazards remain exact."
+        ]
+      },
+      {
+        "owner": "func_0205c0bc",
+        "before": [
+          "function",
+          "func_0205c0bc",
+          "UnitActor_RunStretchingAnimationReloadTask",
+          "keep",
+          "When the raw mode bit is set, starts the common tinted animation reload and jitters vertical scale above unit scale until its handshake, then restores scale and waits for completion. Always removes its blocker and frees context."
+        ],
+        "after": [
+          "function",
+          "func_0205c0bc",
+          "UnitActor_RunStretchingAnimationSwitchTask",
+          "keep",
+          "When the raw mode bit is set, starts the common tinted animation switch and jitters vertical scale above unit scale until its handshake, then restores scale and waits for completion. Always removes its blocker and frees context."
+        ]
+      },
+      {
+        "owner": "func_0205c228",
+        "before": [
+          "function",
+          "func_0205c228",
+          "UnitActor_QueueScaledAnimationReload",
+          "keep",
+          "Queues the shrinking or stretching reload worker according to caller input, allocates and zeroes the original32-byte context, stores actor/manager and raw policy values, and queues a blocker. No form/status meaning is assigned."
+        ],
+        "after": [
+          "function",
+          "func_0205c228",
+          "UnitActor_QueueScaledAnimationSwitch",
+          "keep",
+          "Queues the shrinking or stretching switch worker according to caller input, allocates and zeroes the original32-byte context, stores actor/manager and raw policy values, and queues a blocker. No form/status meaning is assigned."
+        ]
+      },
+      {
+        "owner": "func_0206e37c",
+        "before": [
+          "function",
+          "func_0206e37c",
+          "UnitActor_QueueScaledAnimationReloadByUnit",
+          "keep",
+          "Finds the battle actor for a unit and forwards both caller values to the scaled-animation-reload queue; absent actors return without queueing. The raw selector is not assigned a gameplay category."
+        ],
+        "after": [
+          "function",
+          "func_0206e37c",
+          "UnitActor_QueueScaledAnimationSwitchByUnit",
+          "keep",
+          "Finds the battle actor for a unit and forwards both caller values to the scaled-animation-switch queue; absent actors return without queueing. The raw selector is not assigned a gameplay category."
+        ]
+      },
+      {
+        "owner": "func_0207d55c",
+        "before": [
+          "function",
+          "func_0207d55c",
+          "BattleVisual_QueueActorRenderCopyTransition",
+          "keep",
+          "Finds the tracked render-copy node by unit, computes facing from actual unit tiles or inverted supplied direction, gates and increments its existing byte counter, resolves both actors and queues their paired fade transition using the saved position/facing. Counter wrap and raw eligibility selectors are preserved."
+        ],
+        "after": [
+          "function",
+          "func_0207d55c",
+          "BattleVisual_QueueActorRenderCopyTransition",
+          "keep",
+          "Finds the tracked render-copy node by unit, computes facing from property2e/2f-derived coordinates versus the other unit tile or from inverted supplied direction, gates and increments the existing byte counter, resolves both actors and queues their paired fade transition with saved position/facing. The first Unit_GetTilePosition(a) outputs are overwritten;counter wrap and raw selectors remain."
+        ]
+      }
+    ],
+    "six_names_Reload_to_Switch": true,
+    "b110_postreposition_snapshot_and_reference_offset_exact": true,
+    "d55c_overwritten_tile_outputs_and_property_coordinates_explicit": true,
+    "supported": 24,
+    "held": 1,
+    "all25owners_unchanged": true,
+    "no_production_or_compiler_work": true
+  },
+  "selected_only_estimate": {
+    "definitions": 24,
+    "reused_bases": 3,
+    "fresh_bases": 21,
+    "proposals": 24,
+    "pre_generation_only": true,
+    "never_compiled_or_claimed_affected_callers_complete": true,
+    "raw_earlier_generator_or_reuse_receipt_bytes_not_frozen": true
+  },
+  "actual_full_affected_partition": {
+    "path": "unit_extra_07_affected_model_partition.json",
+    "sha256": "ecfb4c52c1388cb44978a7b2a32ef2a89f74be9dee78bd09d2d69c68ae044e35",
+    "definitions": 24,
+    "callers": 6,
+    "affected_C": 30,
+    "reused_bases": 3,
+    "fresh_bases": 27,
+    "proposals": 30
+  },
+  "early_SDK_GO": {
+    "path": "unit_extra_07_independent_early_sdk.json",
+    "sha256": "503dd6aebdd65a51d5361752602d580611019e1a895026a5edf2b4cecef898cb"
+  },
+  "single_actual_pass": {
+    "proof": "unit_extra_07_nameonly_proofs.json",
+    "sha256": "26f6a6d337edd57ac403436c3f0baf30631c126d86ffb8d76ad12acbfea4f5fc",
+    "completed_PASS_artifact_and_no_running_process_observed": true,
+    "unified_exec_process_handle_was_not_printed": true,
+    "no_unobserved_wrapper_exitcode_claimed": true,
+    "all_actual_Clang_invocation_receipts_exit0": true
+  },
+  "prewrite_script_syntax_failure": {
+    "actual_failure": "SyntaxError:EOL while scanning string literal before any output writes",
+    "original_script_sha256": "d5cfe4ee16092fe968212b489a2c39a0b0b9ece919e1955c1f1de1f0f8d26826",
+    "correction": "escaped newline literal in csv lineterminator only",
+    "corrected_script_sha256": "177f1babbbc2437393292a32f453fe3f5adc14cff5e02cff4a1e9da90dbc31ad",
+    "production_changes": 0,
+    "compiler_commands": 0
+  },
+  "ROM_format_metadata_precision": {
+    "field": "script_native_format.bytes_with_terminator",
+    "before_literal": 5,
+    "actual_measured": 9,
+    "original_executed_script": "unit_extra_07_diagnostics/ROM_ABI_executed_format_count5.py",
+    "original_proof_sha256": "b0946c320147271d88eb71ac2810b06c96dfa820cc54187f1015f7b69700549e",
+    "no_ROM_or_source_or_ABI_change": true,
+    "no_compiler_replay": true
+  },
+  "production_mutations": 0,
+  "compiler_replays_after_success": 0
+}

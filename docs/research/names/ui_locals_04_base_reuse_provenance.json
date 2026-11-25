@@ -1,0 +1,39 @@
+{
+  "status": "EXACT_REUSED_BASE_INPUT_PROVENANCE_NO_NEW_BASE_COMPILER_RUN",
+  "selected_current_bases": 34,
+  "raw_selected_base_AST_layout_tokens": "exact UIExtra04 hypothetical outputs selected by initial_capture.json",
+  "actual_prior_compiler_and_flags": {
+    "path": "/usr/bin/clang",
+    "resolved": "/usr/bin/clang",
+    "sha256": "179301dcb41ea78accc3fa0048a7e6f6710d891945a751a34addd622020c1818",
+    "version": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "flags": [
+      "-x",
+      "c",
+      "-std=gnu89",
+      "-target",
+      "armv5te-none-eabi",
+      "-fno-builtin",
+      "-Wno-everything",
+      "-I/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ui_extra_04_models/include"
+    ]
+  },
+  "ui_locals04_base_AST_summary_flags_label": "Its clang.flags list describes intended scoped-proposal parsing with the new identical-content include directory, not an extra historical base compiler invocation. Actual reused base flags are the prior compiler_and_flags pinned here.",
+  "intended_proposed_flags": [
+    "-x",
+    "c",
+    "-std=gnu89",
+    "-target",
+    "armv5te-none-eabi",
+    "-fno-builtin",
+    "-Wno-everything",
+    "-I/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ui_locals_04_base/include"
+  ],
+  "sole_flag_difference_is_include_directory_path": true,
+  "both_include_header_sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+  "prior_header_sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+  "same_header_content": true,
+  "compiler_binary_and_version_exact": true,
+  "compiler_override_input_sha256": "12482a31e09aff36aaae5c7e210bd7528822d5374c32e2439dda7ce19db69f64",
+  "no_provenance_mechanism_inferred": true
+}

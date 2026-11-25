@@ -1,0 +1,314 @@
+{
+  "status": "FAIL",
+  "stage": "exact_frozen_proposals_preapplication",
+  "receipts": [
+    {
+      "owner": "String_CopyTerminated",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/String_CopyTerminated.log",
+      "sha256": "159c5a68eb393fd81d69ce34f4f4206c290b6dd398b152aa34334720b26eeb1a",
+      "proposed_path": "ui_locals_04_proposed/src/main/String_CopyTerminated.c",
+      "proposed_sha256": "74828910a7dd495312a5473e5d5daf822da2aa8e98875767dcb528b89d608dca"
+    },
+    {
+      "owner": "Text_CountExpandedUnits",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/Text_CountExpandedUnits.log",
+      "sha256": "99c73f93ce7263be834edafd451e1179a677c2448f147bbb07a509ebc04c70e8",
+      "proposed_path": "ui_locals_04_proposed/src/main/Text_CountExpandedUnits.c",
+      "proposed_sha256": "2f4dd4ca8587aca7ebd21d62a7b454f4a2569dafb7704367f0e6dbeb736422f9"
+    },
+    {
+      "owner": "Text_DrawLine",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/Text_DrawLine.log",
+      "sha256": "e1bd75fbeaa906fb10fae52b6bc71bc0c79b6e5ebded08d6f4cc5b96bf8b1b2c",
+      "proposed_path": "ui_locals_04_proposed/src/main/Text_DrawLine.c",
+      "proposed_sha256": "a55df2934d2d7148048ba724290a7e2c652d65f6cc77bebdfa49ccd9b6786b45"
+    },
+    {
+      "owner": "Text_BuildGlyphUpload",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/Text_BuildGlyphUpload.log",
+      "sha256": "1e6835994a82242c385b72d59077c41a58a9b27af94ed514c2de1bbd29ef3a13",
+      "proposed_path": "ui_locals_04_proposed/src/main/Text_BuildGlyphUpload.c",
+      "proposed_sha256": "bc076052fbecfdf8d3d74c3668a100f2321c25c2c7f79acf4957cf23d2735dff"
+    },
+    {
+      "owner": "UiScrollbar_InitDrawInfo",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiScrollbar_InitDrawInfo.log",
+      "sha256": "e66f11ccc611e9934c6d2ab9d24f608ce0c0b80f18d170c6f7f6c5af6af2463c",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiScrollbar_InitDrawInfo.c",
+      "proposed_sha256": "be27842c85954a7fc838729cd474d27d10d745045d82f816b2517ee916f49706"
+    },
+    {
+      "owner": "UiScrollbar_Draw",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiScrollbar_Draw.log",
+      "sha256": "dd77a81a2a45181bac86136ec5459ae77e3ec8427f83f24db3ffe0fc51767c34",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiScrollbar_Draw.c",
+      "proposed_sha256": "2056ab690407e263ed759749431adf6a79dae33d9b5b9571f27d7b0b79b8038a"
+    },
+    {
+      "owner": "ObjBounds_Append",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/ObjBounds_Append.log",
+      "sha256": "2bab2319a027f7fceccbb6ef8141d450139d83792d1e0cff85ac22879ad26f84",
+      "proposed_path": "ui_locals_04_proposed/src/main/ObjBounds_Append.c",
+      "proposed_sha256": "66cd47e40de56316ff7181f0e4a433552cd809497f2b60a64c8ec86838d4927b"
+    },
+    {
+      "owner": "Array_SortRecordsWithWorkspace",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/Array_SortRecordsWithWorkspace.log",
+      "sha256": "c3d6fb1725a35bee05b367d7c4942a22eb6949159b2142c90c744c4fe099636d",
+      "proposed_path": "ui_locals_04_proposed/src/main/Array_SortRecordsWithWorkspace.c",
+      "proposed_sha256": "374e6aae92958f696f959278478f5ed1e2234356fd6dadbbf3f4146c40f2ba3b"
+    },
+    {
+      "owner": "GraphicsTransfer_QueueBuffer",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/GraphicsTransfer_QueueBuffer.log",
+      "sha256": "acba774bfc17080dcf4627961eb38809fe8b7b2db939d8b5acdcc884b3057e3b",
+      "proposed_path": "ui_locals_04_proposed/src/main/GraphicsTransfer_QueueBuffer.c",
+      "proposed_sha256": "89f7e9337c2e1e29ca2963c7544b07dae684688a6acd8321a0349b02267928b2"
+    },
+    {
+      "owner": "UiTexture_UsesLocalizedPath",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiTexture_UsesLocalizedPath.log",
+      "sha256": "6836655769490e791a9f9609324de97d10faa07b431d3b72399420541cbbda00",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiTexture_UsesLocalizedPath.c",
+      "proposed_sha256": "ccd23a175194cc353c715e1dfc00473cc3f58f1bb0d725cb25bd00c11b7b8dba"
+    },
+    {
+      "owner": "UiTexture_GetPixelHeapId",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiTexture_GetPixelHeapId.log",
+      "sha256": "abfe6c0a2d530a885ea46550e6e126b6c7cab56f10de998167a0378d87e1044c",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiTexture_GetPixelHeapId.c",
+      "proposed_sha256": "bd5a35db5c573a64ae54d2e220bdb41bb5b7e64ac1d49e8c7d37b654fb4c4c6e"
+    },
+    {
+      "owner": "UiTexture_ReleaseStorage",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiTexture_ReleaseStorage.log",
+      "sha256": "6c48d5a75b2a5dab586eff4835a5cc483052201f1c8e118f0772103b2a1644f3",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiTexture_ReleaseStorage.c",
+      "proposed_sha256": "2150f12f75f528b15181fec91b51be8b1b082ed0e760115aede918d8a95089f0"
+    },
+    {
+      "owner": "UiResource_QueueTexturePreloads",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiResource_QueueTexturePreloads.log",
+      "sha256": "2d44d7ba6b8a1a0052f5d329698443ab219d88b1ae6eaee4404d9f932528f880",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiResource_QueueTexturePreloads.c",
+      "proposed_sha256": "90d47e6b57e0922a328157a35029c14b6fc5c9f4450fdec390e3d73f880fde91"
+    },
+    {
+      "owner": "UiResource_FindLayoutById",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiResource_FindLayoutById.log",
+      "sha256": "da18943307d0f250f5548d6ef9cbb7bf826dd99dae8f1279a1fe6b60a8435384",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiResource_FindLayoutById.c",
+      "proposed_sha256": "0ad8755750a4ad94819b6aeb56e895bc81d5683fd89e1514c736a0c7e50dfbe8"
+    },
+    {
+      "owner": "UiResource_ResolveTexture",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiResource_ResolveTexture.log",
+      "sha256": "390ded782497b60acf493f54f48f84412acc4fe378c0e8c313120ed464200a64",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiResource_ResolveTexture.c",
+      "proposed_sha256": "3a92ea63cf15f9a6e865af5d81950d4046491a73b15246304e5007beca299d8f"
+    },
+    {
+      "owner": "UiRect_TestOverlap",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiRect_TestOverlap.log",
+      "sha256": "bd018c8152ef2c63e29ef17420e398b687b8759cf8a3b634f1ed14547d32377b",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiRect_TestOverlap.c",
+      "proposed_sha256": "b7594ff0c39d41d58b8009a7ce8b00dc474992456a1630c57b35dd3b5841e845"
+    },
+    {
+      "owner": "UiLayout_GetElementData",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiLayout_GetElementData.log",
+      "sha256": "c2b313c9d53d91848e52da01c7218d55cd1ea0e3249b41ba50e6f630676d986e",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiLayout_GetElementData.c",
+      "proposed_sha256": "de6ea53aede6bcd3cc92265ad701b104a0ef43c5c3a7d67b6620cb4aad8d9c3a"
+    },
+    {
+      "owner": "UiElement_GetLayoutRelativeX",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiElement_GetLayoutRelativeX.log",
+      "sha256": "8696fa758716f273a326d1f4a66b0117dcecc08cee57fb8ce1c73b157c2d7ee8",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiElement_GetLayoutRelativeX.c",
+      "proposed_sha256": "69554d3d9c5cf2837b2234e169aee0bb7d9a50191dc32d9708f0c983ea1bc66b"
+    },
+    {
+      "owner": "UiElement_InitCallbackData",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiElement_InitCallbackData.log",
+      "sha256": "4c5d868abc7658ad84399cb119ccdae6df4ff125657cb7b646ba7fa49d62366e",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiElement_InitCallbackData.c",
+      "proposed_sha256": "cd81a9301c93053c024b13a95043839d14e3b9dcd54e9e35683552f843a6441e"
+    },
+    {
+      "owner": "UiElement_SetDrawCallback",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiElement_SetDrawCallback.log",
+      "sha256": "e2a55ac61e84fdb0619e51764d67de8fe16535dc93a183dfe8fc065d24e26ca2",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiElement_SetDrawCallback.c",
+      "proposed_sha256": "010c65851f9b5171ee889ac6e4faa80d9557b53f751d706d569644a3d2d17a17"
+    },
+    {
+      "owner": "UiElement_UpdateImagePolygonIds",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiElement_UpdateImagePolygonIds.log",
+      "sha256": "4a7ea5e18b97574c164320635b1db6e9a29f810dc5112764f1800fbe08cd9813",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiElement_UpdateImagePolygonIds.c",
+      "proposed_sha256": "04914d0d84219c483c56424a65a52e5cfa6de32296036cb21dd2ccd38b799eed"
+    },
+    {
+      "owner": "UiElement_ClearImagePolygonIds",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiElement_ClearImagePolygonIds.log",
+      "sha256": "c92f42561f9d0937091a108b06330b102025445e2fa98ab21b02d74747a06790",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiElement_ClearImagePolygonIds.c",
+      "proposed_sha256": "90746f82c955b1202ca7e40c0bd47ec32f4dbb6d90b1eed7784b6d99b71f98c3"
+    },
+    {
+      "owner": "UiElement_GetAssociatedRecordSpan",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiElement_GetAssociatedRecordSpan.log",
+      "sha256": "ac1959718747e09f12a7d9587be3be653df4528f1d6d02f5a4357f6175565a0a",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiElement_GetAssociatedRecordSpan.c",
+      "proposed_sha256": "df4a87e701f53f4d6d70a99764a6349c58573ca4c0fca2bf534c98a6779a1c3c"
+    },
+    {
+      "owner": "UiText_InitElementData",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiText_InitElementData.log",
+      "sha256": "cc62519fc0969faa935dae848105242a4fdb140595e7f25948071a2ae1f3df95",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiText_InitElementData.c",
+      "proposed_sha256": "14351eed6bf172edb9c9a8ba0afedd8ca512c44e1eeeef8a303e53ad5b27b3cd"
+    },
+    {
+      "owner": "UiText_ReleaseElementData",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiText_ReleaseElementData.log",
+      "sha256": "ad34c83b5ac0d41e3f1091c08ffc08badf187bd99f6702d7127d9ac0c1c85a0a",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiText_ReleaseElementData.c",
+      "proposed_sha256": "2222984f1fe52468da2c7e3df6705dc44031809bc3270b3c42833ded4777c94f"
+    },
+    {
+      "owner": "UiText_GetBufferAddress",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiText_GetBufferAddress.log",
+      "sha256": "b570957ebd82473c90025bf1264b63ecfcf208da778f1ce80a0c2ff59ea11f82",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiText_GetBufferAddress.c",
+      "proposed_sha256": "21c68d6fc69fc8a0945ee35d9e7790fcdb6e6aac74430b46ee6f402583ad2c05"
+    },
+    {
+      "owner": "UiText_TestUploadMark",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiText_TestUploadMark.log",
+      "sha256": "3e06e91cfa7e3eb7253403f7788b40d7dcb00507473ff3be524fe868a3338640",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiText_TestUploadMark.c",
+      "proposed_sha256": "4bac12e8ca44219bd61770f5e246ba09c802a175f8e781e475ae679105c6e80b"
+    },
+    {
+      "owner": "UiText_MarkUpload",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiText_MarkUpload.log",
+      "sha256": "9c7455a84199aac294ee3e18c2675a57635073473e4e0ba2e00ae06bb107810a",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiText_MarkUpload.c",
+      "proposed_sha256": "2a6e7114c4f8135253d1c70a18cafbd54a9c99388d0633e3c6564cc5918c24e1"
+    },
+    {
+      "owner": "UiText_RebuildBuffer",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiText_RebuildBuffer.log",
+      "sha256": "a02950bd6857ca3703a1216e17a263ae27fe38eb3181a2b5de78b87e74ffa2a9",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiText_RebuildBuffer.c",
+      "proposed_sha256": "28bbca7def16ff7f0304f0dc1fabd51be0ee59e7a0fb71607e4d67d48923d5b2"
+    },
+    {
+      "owner": "UiImage_SetColorIndices",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiImage_SetColorIndices.log",
+      "sha256": "57ef8ca5bd07f3aa0c1eb3f9352e75480500772275be908a56af58cabe77f2e4",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiImage_SetColorIndices.c",
+      "proposed_sha256": "dac7abd7b603077231707e335fc0a108f0d5a2b29c9eaa6395f7a04c3961abe5"
+    },
+    {
+      "owner": "UiList_PlayActionSound",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiList_PlayActionSound.log",
+      "sha256": "96984007ebf1a9c892c59b99464ea549bec8eb2af75119ad5d16629b6afd3709",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiList_PlayActionSound.c",
+      "proposed_sha256": "80a664821f63562c1027062bde2b7662cae03ba643d0a616cca6dbd5c1391217"
+    },
+    {
+      "owner": "UiList_SendIndexedControlEvent",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/UiList_SendIndexedControlEvent.log",
+      "sha256": "b2dacd0510560852b4fb3cef7f34113c046590adf050caf736d21dc1b1f801cf",
+      "proposed_path": "ui_locals_04_proposed/src/main/UiList_SendIndexedControlEvent.c",
+      "proposed_sha256": "aa8c7e594dff4b3c183307a087b65cd52d4643301c2ef98c1f64b3a6a153f60a"
+    },
+    {
+      "owner": "HitRects_FindFilteredIndexAt",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/HitRects_FindFilteredIndexAt.log",
+      "sha256": "951f385c7828c51b59d295bd094458e3f1dec3d5507f7e7411df4a5f72dd2e2e",
+      "proposed_path": "ui_locals_04_proposed/src/main/HitRects_FindFilteredIndexAt.c",
+      "proposed_sha256": "4bdf2ef79bbaa988b2349b8f7c4304bd1007181b0aa6afb45853ecc07f8bfc83"
+    },
+    {
+      "owner": "HitRects_HasOtherHitAt",
+      "exit_code": 0,
+      "MATCH": false,
+      "path": "landing34_ui_scope_checks/HitRects_HasOtherHitAt.log",
+      "sha256": "57da697a3d408cdb8a601bdff026a2e0e58983f73e21bf700731abe5bcfb41f0",
+      "proposed_path": "ui_locals_04_proposed/src/main/HitRects_HasOtherHitAt.c",
+      "proposed_sha256": "4068359fa4fcfa5411ba9751612fef1c65f1f6947d5333edefe7d15a53bfd9a9"
+    }
+  ],
+  "manifest_sha256": "e57002939cb65bf1e03fc889c89d60ec885d4f3c9718f9b460e477dd41cfe8b4",
+  "max_workers": 2
+}

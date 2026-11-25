@@ -1,0 +1,53 @@
+{
+  "status": "PREFINAL_PLAN_PRECISION_BEFORE_ANY_PROPOSED_C_OR_AST",
+  "initial_plan_and_proof_drafts": [
+    {
+      "path": "ui_locals_04_drafts/01_before_encoded_count_precision/ui_locals_04_semantic_plan.json",
+      "sha256": "9744c5817c17e8a030fde708e9ae1ede6f509c4d01afb6603dbcd2cf9afab2bc"
+    },
+    {
+      "path": "ui_locals_04_drafts/01_before_encoded_count_precision/ui_locals_04_semantic_plan.tsv",
+      "sha256": "0a80a2cdcbc09ce1c83f6ff92ffe7d05e021be5344004976c22dafed84365efe"
+    },
+    {
+      "path": "ui_locals_04_drafts/01_before_encoded_count_precision/ui_locals_04_plan.py",
+      "sha256": "01184971f964b85cebc8b5da66245b04431413094a49efcd74f2374a45a27b74"
+    },
+    {
+      "path": "ui_locals_04_drafts/01_before_encoded_count_precision/ui_locals_04_field_audit.json",
+      "sha256": "48532f223275004fd0d92308c8dd75c637fb5434636d0bb6cba97d69a85702d5"
+    },
+    {
+      "path": "ui_locals_04_drafts/01_before_encoded_count_precision/ui_locals_04_macro_capture_audit.json",
+      "sha256": "65fa072333d3d93c442a3ddef4e635278c150286ba0404f295f51611f65dd5f7"
+    }
+  ],
+  "initial_primary_bindings": 276,
+  "withdrawals": [
+    {
+      "owner": "Text_DrawLine",
+      "old": "cnt",
+      "withdrawn_new": "unitCount",
+      "retained": "cnt",
+      "reason": "Substitution contributes encoded byte length while other paths increment once per ordinary byte/direct control pair; useful mixed render count retained."
+    }
+  ],
+  "name_precision": [
+    {
+      "owner": "Text_DrawLine",
+      "old": "r",
+      "initial": "substitutionUnits",
+      "revised": "substitutionByteLength",
+      "reason": "Complete formatter case8 returns Text_GetLineLength(dst)+1; own subtracts1. Getter counts encoded byte positions including control pairs."
+    },
+    {
+      "owner": "Text_BuildGlyphUpload",
+      "old": "k",
+      "initial": "copiedUnits",
+      "revised": "processedRecords",
+      "reason": "Counter increments per performed encoded-glyph/blank-fill operation; control11 does not advance destination, so no unique output-slot or uniform logical-character claim."
+    }
+  ],
+  "proposed_source_or_AST_existed_before_this_revision": false,
+  "initial_semantic_plan_sha256": "9744c5817c17e8a030fde708e9ae1ede6f509c4d01afb6603dbcd2cf9afab2bc"
+}
