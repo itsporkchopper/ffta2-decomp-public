@@ -1,0 +1,178 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_WORLD_MAP153_SCOPED_IDENTIFIER_OUTPUTS",
+  "blockers": [],
+  "reviewed_map": {
+    "path": "worldmap_locals_01_semantic_plan02.tsv",
+    "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+    "bytes": 24753
+  },
+  "plan": {
+    "path": "worldmap_locals_01_semantic_plan02.json",
+    "sha256": "227eb43be99ff4f040a27b6ea080af1e31f5314291330d181653986936667c6f",
+    "bytes": 125237
+  },
+  "primary_bindings": 153,
+  "categories": {
+    "parameters": 11,
+    "locals": 66,
+    "private_typedefs": 36,
+    "whole_fields": 40
+  },
+  "associated_named_record_tags_separate": 15,
+  "productive_owners": 10,
+  "identifier_edits": 608,
+  "individual_decisions": "Approve all153 revised bindings;only prior endpoint-name narrowing, no remaining fixes/drops.",
+  "early_verdict": {
+    "path": "worldmap_locals_01_independent_early_verdict.json",
+    "sha256": "563a0aa15c0f953920cfd31b95fe5bca9bf010da8d624d8df2c6531030bb1d00",
+    "bytes": 1687
+  },
+  "proofs": {
+    "path": "worldmap_locals_01_independent_proofs.json",
+    "sha256": "922676ab66e2278a65dffe557c0a6838ac7b477322ab7d9ef323012e3833fd2a",
+    "bytes": 116860
+  },
+  "report": {
+    "path": "worldmap_locals_01_independent_report.md",
+    "sha256": "c8ab06fccd1f65a7bf78e2defbe6b4be29fd8eddce4cad711d1808a9dde1e503",
+    "bytes": 2871
+  },
+  "requirements": {
+    "path": "worldmap_locals_01_independent_durable_requirements.json",
+    "sha256": "dc3dc634db76db2d5433bf95db696752fb257a8e83ff83ae7ada0d295ca5b211",
+    "bytes": 2496
+  },
+  "Root_operational_receipt": {
+    "path": "worldmap_locals_01_rebind_check_receipt.json",
+    "sha256": "5984cdf05aefcfdbade3b74193f7493fa5a07a8aceaaefea188890a7050c75de",
+    "bytes": 3975
+  },
+  "reviewed_outputs": [
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_ResetCursorToArea.c",
+      "sha256": "2b8fe291686d32e73ca07406183f96d8a16527cf8da61ff1fb2a47789f504291",
+      "bytes": 1006
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_ResetMarkerToCurrentArea.c",
+      "sha256": "2cff98bd0546f718c7dd7b4aa79b0af4252e7e8b4d5e4985cb3285f802e0a0cc",
+      "bytes": 1077
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_MoveCursorToArea.c",
+      "sha256": "d180c598a34321c913075151d56c01f5b182ccb62e4e1a40fba9b10520a7c876",
+      "bytes": 815
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_ResetNodeEntryPositions.c",
+      "sha256": "3b694ae50670b32e361c2e227b5269c84a4618657634970fbe6260d7077374de",
+      "bytes": 1147
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_TravelAreaRoute.c",
+      "sha256": "8c3c643be4db39d162110865cca8ce494b262d53a13fea3e402681f6814c25cb",
+      "bytes": 6802
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_TravelWorldRoute.c",
+      "sha256": "d60138b7941c16a628b4c2274516bbcd3982159f702beaf6c42a760172ccf239",
+      "bytes": 6467
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_TestReciprocalAreaLink.c",
+      "sha256": "a3023d77c66f3720ca29293e1426e2606a7f2cb110c5a048b1b3e2dcecc198c6",
+      "bytes": 1775
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_FindRoute.c",
+      "sha256": "dbe63a338e9fc5fcd69ef743b715e88f0d3d3f5c491860faf45e7a7965af9e35",
+      "bytes": 2573
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_PrepareShipLineTravel.c",
+      "sha256": "89d1bf186d9a7ede2ca3f0084bc363d455d3f0df6faa156f8efc50103aeeba68",
+      "bytes": 1373
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_ShipLineTravelTask.c",
+      "sha256": "25ee36a4f4fd14df2609080a1a4a6209637b43dfaeab45c22e12bfcba553557b",
+      "bytes": 4618
+    }
+  ],
+  "originals": [
+    {
+      "path": "src/ov003/WorldMap_ResetCursorToArea.c",
+      "sha256": "0be9e1093bf6adec3f25eecfb381a3329384156aa4afa099841391ad39308b8e",
+      "bytes": 611
+    },
+    {
+      "path": "src/ov003/WorldMap_ResetMarkerToCurrentArea.c",
+      "sha256": "17cc2dfb9281283a358f2f9df8f71ed05ee5031de43d2416966c3cdef91b5886",
+      "bytes": 605
+    },
+    {
+      "path": "src/ov003/WorldMap_MoveCursorToArea.c",
+      "sha256": "41d43a76299d63fa175ce201af95408cfb3c7df6c14145cf28c785d429ccb8d8",
+      "bytes": 493
+    },
+    {
+      "path": "src/ov003/WorldMap_ResetNodeEntryPositions.c",
+      "sha256": "d646917f49dece071312814396e6beb3a02f3f58eb94b9f4903eb89c3ca09d33",
+      "bytes": 800
+    },
+    {
+      "path": "src/ov003/WorldMap_TravelAreaRoute.c",
+      "sha256": "dcac63bbf25113243a05d358885e0869cea03d1b8b2c9bc22310e11520cfd1f2",
+      "bytes": 5101
+    },
+    {
+      "path": "src/ov003/WorldMap_TravelWorldRoute.c",
+      "sha256": "e8f1f8a57fa6a3fed3df706575e6a13a74ac6ca669e95ba5efa561c1b11e8066",
+      "bytes": 4955
+    },
+    {
+      "path": "src/ov003/WorldMap_TestReciprocalAreaLink.c",
+      "sha256": "de376b235e816047ed7284fb27f0d748c74f462755715bbf06088478ef1252b7",
+      "bytes": 1204
+    },
+    {
+      "path": "src/ov003/WorldMap_FindRoute.c",
+      "sha256": "a2bb7118346a9481ce508c442bdea95f593d630828672cae89f9162972f06971",
+      "bytes": 1875
+    },
+    {
+      "path": "src/ov003/WorldMap_PrepareShipLineTravel.c",
+      "sha256": "a0cdacc44b18e1bb11c7e11233707d9b4c0ff277d3abb13afd18693d0701070f",
+      "bytes": 983
+    },
+    {
+      "path": "src/ov003/WorldMap_ShipLineTravelTask.c",
+      "sha256": "e41e53083f1ab999b41a2114c1c541010b426b86dbc4a178f9023d0cb75f85fb",
+      "bytes": 3448
+    }
+  ],
+  "actual_independent_process": {
+    "chunk": "8896a1",
+    "exit_code": 0,
+    "script": {
+      "path": "worldmap_locals_01_independent_final_check.py",
+      "sha256": "1bf3fcd2767bd3c72a96adff34ac0853d783a39355cb3135b5e05174c0bc2974",
+      "bytes": 8241
+    },
+    "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+    "compiler_native_graph_replays": 0
+  },
+  "production_applied_by_reviewer": false,
+  "full_ROM_gate_claimed": false
+}

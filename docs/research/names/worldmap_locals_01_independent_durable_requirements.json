@@ -1,0 +1,61 @@
+{
+  "status": "ESSENTIAL_FINAL_SCOPED_NAMING_EVIDENCE",
+  "exact_companions": [
+    {
+      "path": "worldmap_locals_01_semantic_plan02.tsv",
+      "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+      "bytes": 24753
+    },
+    {
+      "path": "worldmap_locals_01_semantic_plan02.json",
+      "sha256": "227eb43be99ff4f040a27b6ea080af1e31f5314291330d181653986936667c6f",
+      "bytes": 125237
+    },
+    {
+      "path": "worldmap_locals_01_plan02_history.json",
+      "sha256": "515ddff35eb72d7bec3ce1f1fabac992ef42078e327365e782fb6bbfa011c37a",
+      "bytes": 2881
+    },
+    {
+      "path": "worldmap_locals_01_endpoint_scroll_clarification.json",
+      "sha256": "0f900dba11a0c30ec261fd0637f3ff8d892858f08d23741eb02e003cfdd7e9e3",
+      "bytes": 2948
+    },
+    {
+      "path": "worldmap_locals_01_scroll_support_briefs.json",
+      "sha256": "0397747e229be3f0c357954d51def3f397fae76225e70bb83cf752326b40a1e5",
+      "bytes": 991
+    },
+    {
+      "path": "worldmap_locals_01_rebind_check_receipt.json",
+      "sha256": "5984cdf05aefcfdbade3b74193f7493fa5a07a8aceaaefea188890a7050c75de",
+      "bytes": 3975
+    },
+    {
+      "path": "worldmap_locals_01_rebind_check.log",
+      "sha256": "350ea3ed9a294adc9ee1451faf827f147f6c2557b0c67838fd1225018395c663",
+      "bytes": 79
+    },
+    {
+      "path": "worldmap_locals_01_independent_proofs.json",
+      "sha256": "922676ab66e2278a65dffe557c0a6838ac7b477322ab7d9ef323012e3833fd2a",
+      "bytes": 116860
+    }
+  ],
+  "full_report": {
+    "path": "worldmap_locals_01_independent_report.md",
+    "sha256": "c8ab06fccd1f65a7bf78e2defbe6b4be29fd8eddce4cad711d1808a9dde1e503",
+    "bytes": 2871
+  },
+  "history": [
+    "Preserve original3c18/e4f9 plan and one-row narrowing;no invented proposed/compiler variant.",
+    "Retain actual initial private-asm lookup issue and metadata field-collision guard independently from successful Root certified/check evidence.",
+    "Keep author uncited general-clamp observation and actual two fresh consumer identities;no implicit certification."
+  ],
+  "application_obligations": [
+    "Use exact reviewed map72e50e86 in current isolated naming worktree;guard original10 hashes.",
+    "Applied10 source SHA256 values must match exact proposed hashes in final proof/verdict.",
+    "No new fields/types/ABI repair/extent change or changed callback meaning is approved.",
+    "Root owns registration/integration/selftests/full ROM gate and any durable campaign accounting."
+  ]
+}

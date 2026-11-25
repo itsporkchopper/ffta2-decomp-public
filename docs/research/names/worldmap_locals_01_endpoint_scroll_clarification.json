@@ -1,0 +1,73 @@
+{
+  "status": "ADDITIVE_SEMANTIC_CLARIFICATION_ORIGINAL_PLAN_UNCHANGED",
+  "original_plan": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_semantic_plan.json",
+    "sha256": "e4f9d5206191bc254cd4d9cd8009bd824ff61bd060076d3ec67df11925b4a833",
+    "bytes": 124713
+  },
+  "original_map": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_semantic_plan.tsv",
+    "sha256": "3c18d241ec9ad23c144cb94860c32e6764099c2b20d8abfbac9c80d1a5197725",
+    "bytes": 24697
+  },
+  "proposed_narrowing": {
+    "owner": "WorldMap_PrepareShipLineTravel",
+    "scope": "local:WorldMap_PrepareShipLineTravel:line16",
+    "old": "k",
+    "original_new": "destinationAreaId",
+    "recommended_new": "selectedAreaId",
+    "reason": "Selects area10 when saved area9, otherwise9, solely to position both slots and initialize scroll; does not update saved area or prove arrival destination.",
+    "awaiting_independent_agreement": true
+  },
+  "certified_support_receipt": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_scroll_support_briefs.json",
+    "sha256": "0397747e229be3f0c357954d51def3f397fae76225e70bb83cf752326b40a1e5",
+    "bytes": 991
+  },
+  "complete_certified_copies": [
+    {
+      "path": "build/research/names/naming-pass1/worldmap_locals_01_semantic_support/src/ov003/WorldMap_ClampScrollOffsetToCursorX.c",
+      "sha256": "fcdfb0621bef65b39e24a37c3fb92bdc5a459d939a017897427999304b23046b",
+      "bytes": 365
+    },
+    {
+      "path": "build/research/names/naming-pass1/worldmap_locals_01_semantic_support/src/ov003/WorldMap_ClampScrollOffsetToCursor.c",
+      "sha256": "e5fbe160546e3a74b03ef6cbed4ac7b55edd8524aefbb0532a8ac22919fbae20",
+      "bytes": 458
+    }
+  ],
+  "same_base_consumers": [
+    {
+      "owner": "WorldMap_ClampScrollOffsetToCursorX",
+      "global_pointer": "gWorldMap",
+      "singleton_member_offset": 236,
+      "width": 4,
+      "reads_cursor_member": 4,
+      "difference_interval": [
+        262144,
+        786432
+      ]
+    },
+    {
+      "owner": "WorldMap_ClampScrollOffsetToCursor",
+      "global_pointer": "gWorldMap",
+      "singleton_member_offset": 240,
+      "width": 4,
+      "reads_cursor_member": 8,
+      "difference_interval": [
+        196608,
+        409600
+      ]
+    }
+  ],
+  "receipt_identity_precision": "Second certified owner is ClampScrollOffsetToCursor, not general ClampScrollOffset. Exact two certified bodies close scrollX/Y roles without a new additional brief.",
+  "unqualified_read_observation": {
+    "body": "src/ov003/WorldMap_ClampScrollOffset.c",
+    "sha256": "1961eaa3ad4735792f6bd76a9cf7f6310c1efedca44f1bdbf0913d132ca57d92",
+    "how": "First cat command used presumed second filename before receipt identity check.",
+    "not_used_as_certified_selected_semantic_support": true,
+    "no_proposals_or_validation_from_this_body": true,
+    "root_notified": true
+  },
+  "production_compiler_cache_or_source_variant_actions": 0
+}

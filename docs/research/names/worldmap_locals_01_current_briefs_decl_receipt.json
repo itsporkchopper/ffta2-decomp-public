@@ -1,0 +1,128 @@
+{
+  "worktree_head": "01f73397c020514fbed4332ad1cbce3257a0d855",
+  "private_ov003_asm_sha256": "2ca72ff72f685abe3560dc8ce777c796fe72a58864c7d64acc4222b4b87dab94",
+  "initial_partial_lookup_failure_log": "build/research/names/naming-pass1/worldmap_locals_01_current/WorldMap_ResetMarkerToCurrentArea.brief.txt",
+  "both_asm_consumers_directed_to_private_cache": true,
+  "records": [
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "source_path": "src/ov003/WorldMap_ResetCursorToArea.c",
+      "source_sha256": "0be9e1093bf6adec3f25eecfb381a3329384156aa4afa099841391ad39308b8e",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_ResetCursorToArea.brief.txt",
+      "brief_sha256": "385bef440d6da84553d400d44e3b795b093e715d79ca432e43815a1308f68ce4",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_ResetCursorToArea.decls.tsv",
+      "decls_sha256": "536feafe6dbcf1a114b4e047310cff483b6dce1fd50b2c9163ace1d10e02b159",
+      "decls_rows": 21
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "source_path": "src/ov003/WorldMap_ResetMarkerToCurrentArea.c",
+      "source_sha256": "17cc2dfb9281283a358f2f9df8f71ed05ee5031de43d2416966c3cdef91b5886",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_ResetMarkerToCurrentArea.brief.txt",
+      "brief_sha256": "67306374d0f0c02484aca92fcbf0526d3ca4be4afc8528735fb6225abcbedab0",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_ResetMarkerToCurrentArea.decls.tsv",
+      "decls_sha256": "34cb2c849594c01664f7d39556b33006f5b10ca22f16800516e6b63d595010f6",
+      "decls_rows": 25
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "source_path": "src/ov003/WorldMap_MoveCursorToArea.c",
+      "source_sha256": "41d43a76299d63fa175ce201af95408cfb3c7df6c14145cf28c785d429ccb8d8",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_MoveCursorToArea.brief.txt",
+      "brief_sha256": "9b5103b8617c4827adefedd57b4d4a9c77233fec88fa9ac5f86c92bff9f2c9cf",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_MoveCursorToArea.decls.tsv",
+      "decls_sha256": "32e4cf2a037481829da0fd96e44e5dc303e3c21a569507b3fa16d71f49ddf486",
+      "decls_rows": 18
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "source_path": "src/ov003/WorldMap_ResetNodeEntryPositions.c",
+      "source_sha256": "d646917f49dece071312814396e6beb3a02f3f58eb94b9f4903eb89c3ca09d33",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_ResetNodeEntryPositions.brief.txt",
+      "brief_sha256": "a84385f2cf37e8cb75b30e43a2f0f344bd4bf5a259c1cd1eb1c272e6443b6e84",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_ResetNodeEntryPositions.decls.tsv",
+      "decls_sha256": "f874cc7ba3614c447e605eb5b1c87d580b39172e78d95c3096bd541acce97a24",
+      "decls_rows": 15
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "source_path": "src/ov003/WorldMap_TravelAreaRoute.c",
+      "source_sha256": "dcac63bbf25113243a05d358885e0869cea03d1b8b2c9bc22310e11520cfd1f2",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_TravelAreaRoute.brief.txt",
+      "brief_sha256": "b5e02f070703aeff11c093531e832f640619489df0702db5ff44389e5659f287",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_TravelAreaRoute.decls.tsv",
+      "decls_sha256": "59a324dfe4d6a09d0ef2b2cb3639756fa8de72099c8981ba828e67acfd1f4f95",
+      "decls_rows": 110
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "source_path": "src/ov003/WorldMap_TravelWorldRoute.c",
+      "source_sha256": "e8f1f8a57fa6a3fed3df706575e6a13a74ac6ca669e95ba5efa561c1b11e8066",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_TravelWorldRoute.brief.txt",
+      "brief_sha256": "69934dfa35cda466099694a338fddfec50cf11777eb3941803408496fa3af15b",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_TravelWorldRoute.decls.tsv",
+      "decls_sha256": "69f13b0f6cdf5973e2181f751c6d4fd2799059ee3add9fae1025c01914de68fb",
+      "decls_rows": 72
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "source_path": "src/ov003/WorldMap_TestReciprocalAreaLink.c",
+      "source_sha256": "de376b235e816047ed7284fb27f0d748c74f462755715bbf06088478ef1252b7",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_TestReciprocalAreaLink.brief.txt",
+      "brief_sha256": "1615b443ebdc374893a81191f36728093faa35d578be36e6066126b048f1a952",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_TestReciprocalAreaLink.decls.tsv",
+      "decls_sha256": "b67a1d6b679760d52a9eeaa7b85411dde2fd6ca6c54352788e9e207c8ea6b134",
+      "decls_rows": 25
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "source_path": "src/ov003/WorldMap_FindRoute.c",
+      "source_sha256": "a2bb7118346a9481ce508c442bdea95f593d630828672cae89f9162972f06971",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_FindRoute.brief.txt",
+      "brief_sha256": "f98c34814ddf1f3f6fb2c6651ff92abaa04dfce99bdae73e71732d29771a222c",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_FindRoute.decls.tsv",
+      "decls_sha256": "a7164b85c99c55e4d81e6b5cda38e3d8c20af08cefebe85cc6cf9f67ed064ec2",
+      "decls_rows": 34
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "source_path": "src/ov003/WorldMap_PrepareShipLineTravel.c",
+      "source_sha256": "a0cdacc44b18e1bb11c7e11233707d9b4c0ff277d3abb13afd18693d0701070f",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_PrepareShipLineTravel.brief.txt",
+      "brief_sha256": "5bb831b98242cf6021d49407b9bbf18f56fe206d803d56c0561e56067e633ad8",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_PrepareShipLineTravel.decls.tsv",
+      "decls_sha256": "e536f322f3d5d01d5eddd8243883d7cda23e7a6d92be753238a34dc71660a709",
+      "decls_rows": 22
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "source_path": "src/ov003/WorldMap_ShipLineTravelTask.c",
+      "source_sha256": "e41e53083f1ab999b41a2114c1c541010b426b86dbc4a178f9023d0cb75f85fb",
+      "exit_code": 0,
+      "matched": true,
+      "brief": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_ShipLineTravelTask.brief.txt",
+      "brief_sha256": "8472ed8abe2a3e6b5d4c0dd7ab4a37134f75a4f225d8bcd9b351a3384e7e51ad",
+      "decls": "build/research/names/naming-pass1/worldmap_locals_01_current_certified/WorldMap_ShipLineTravelTask.decls.tsv",
+      "decls_sha256": "f61baa450f62141b69e700db04524f1d15abefb0c196db9b6b42aff79079d4ba",
+      "decls_rows": 64
+    }
+  ]
+}

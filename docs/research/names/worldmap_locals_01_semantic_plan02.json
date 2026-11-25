@@ -1,0 +1,4547 @@
+{
+  "status": "REVISED_EARLY_SEMANTIC_PLAN_NO_PROPOSALS",
+  "owners": 10,
+  "productive_owners": 10,
+  "primary_bindings": 153,
+  "categories": {
+    "types": 36,
+    "parameters": 11,
+    "fields": 40,
+    "locals": 66
+  },
+  "separate_tag_CLI_declarations": 15,
+  "selected_CLI_rows": 168,
+  "source_declaration_rows": 406,
+  "selected": [
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "type",
+      "old": "P",
+      "new": "WorldMapPointAccess",
+      "evidence": "Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "type",
+          "old": "P",
+          "type": "struct P"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "type",
+      "old": "Q",
+      "new": "WorldMapCursorSlotAccess",
+      "evidence": "Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "type",
+          "old": "Q",
+          "type": "struct Q"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapCursorResetAccess",
+      "evidence": "Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "type",
+          "old": "G",
+          "type": "struct G"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "param:WorldMap_ResetCursorToArea",
+      "old": "idx",
+      "new": "areaIndex",
+      "evidence": "Index into the actual gWorldMapAreaPointIndices table; unused a remains raw.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "param:WorldMap_ResetCursorToArea",
+          "old": "idx",
+          "type": "u32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:G.p",
+      "old": "p",
+      "new": "pointData",
+      "evidence": "Same WorldMap_Init-produced resource pointer; point array starts at resource+8, with existing raw header kept.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "field:G.p",
+          "old": "p",
+          "type": "u8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 216,
+        "width": 4,
+        "interval": [
+          216,
+          220
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:G.q",
+      "old": "q",
+      "new": "cursorSlot",
+      "evidence": "Exact cursor slot at singleton+1bc; distinct from marker+1c0.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "field:G.q",
+          "old": "q",
+          "type": "Q *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 444,
+        "width": 4,
+        "interval": [
+          444,
+          448
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "local:WorldMap_ResetCursorToArea:line13",
+      "old": "t",
+      "new": "areaPoints",
+      "evidence": "Pointer at pointData+8 interpreted through the exact signed16 pair view.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "local:WorldMap_ResetCursorToArea:line13",
+          "old": "t",
+          "type": "P *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "local:WorldMap_ResetCursorToArea:line14",
+      "old": "g",
+      "new": "worldMap",
+      "evidence": "Local alias of gWorldMap; no owned-allocation claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "local:WorldMap_ResetCursorToArea:line14",
+          "old": "g",
+          "type": "G *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "local:WorldMap_ResetCursorToArea:line15",
+      "old": "k",
+      "new": "pointIndex",
+      "evidence": "Actual signed8 area-to-point mapping result used to index the signed point pairs.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "local:WorldMap_ResetCursorToArea:line15",
+          "old": "k",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "local:WorldMap_ResetCursorToArea:line16",
+      "old": "q",
+      "new": "cursorSlot",
+      "evidence": "Alias of singleton cursor slot+1bc; x/y written and existing b/z reset without new meaning for those fields.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetCursorToArea",
+          "scope": "local:WorldMap_ResetCursorToArea:line16",
+          "old": "q",
+          "type": "Q *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "type",
+      "old": "Pt",
+      "new": "WorldMapPointAccess",
+      "evidence": "Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "type",
+          "old": "Pt",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "type",
+          "old": "Pt",
+          "type": "struct Pt"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "type",
+      "old": "V",
+      "new": "WorldMapMarkerSlotAccess",
+      "evidence": "Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "type",
+          "old": "V",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "type",
+          "old": "V",
+          "type": "struct V"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "type",
+      "old": "D",
+      "new": "WorldMapPointDataAccess",
+      "evidence": "Resource-prefix view with existing8 raw bytes and declared one point; pts[1] remains partial, not an inferred total array extent.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "type",
+          "old": "D",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "type",
+          "old": "D",
+          "type": "struct D"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapMarkerResetAccess",
+      "evidence": "Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "type",
+          "old": "G",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "type",
+          "old": "G",
+          "type": "struct G"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:G.d",
+      "old": "d",
+      "new": "pointData",
+      "evidence": "Same singleton point-data pointer; exact declared pointer only.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "field:G.d",
+          "old": "d",
+          "type": "D *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 216,
+        "width": 4,
+        "interval": [
+          216,
+          220
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:G.v",
+      "old": "v",
+      "new": "markerSlot",
+      "evidence": "Exact marker slot at singleton+1c0, moved along world route and reset after travel; not cursor+1bc.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "field:G.v",
+          "old": "v",
+          "type": "V *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 448,
+        "width": 4,
+        "interval": [
+          448,
+          452
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "local:WorldMap_ResetMarkerToCurrentArea:line13",
+      "old": "i",
+      "new": "pointIndex",
+      "evidence": "Mapping of saved area byte0x16 through gWorldMapAreaPointIndices.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "local:WorldMap_ResetMarkerToCurrentArea:line13",
+          "old": "i",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "local:WorldMap_ResetMarkerToCurrentArea:line14",
+      "old": "g",
+      "new": "worldMap",
+      "evidence": "Alias of gWorldMap.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "local:WorldMap_ResetMarkerToCurrentArea:line14",
+          "old": "g",
+          "type": "G *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "local:WorldMap_ResetMarkerToCurrentArea:line15",
+      "old": "v",
+      "new": "markerSlot",
+      "evidence": "Alias of singleton+1c0; only exact x/y span named.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "local:WorldMap_ResetMarkerToCurrentArea:line15",
+          "old": "v",
+          "type": "V *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "local:WorldMap_ResetMarkerToCurrentArea:line17",
+      "old": "q",
+      "new": "areaPoint",
+      "evidence": "Address of the selected point; existing pts and component x/y stay useful.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetMarkerToCurrentArea",
+          "scope": "local:WorldMap_ResetMarkerToCurrentArea:line17",
+          "old": "q",
+          "type": "Pt *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "type",
+      "old": "P",
+      "new": "WorldMapPointAccess",
+      "evidence": "Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "type",
+          "old": "P",
+          "type": "struct P"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "type",
+      "old": "D",
+      "new": "WorldMapCursorSlotAccess",
+      "evidence": "Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "type",
+          "old": "D",
+          "type": "struct D"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapCursorMoveAccess",
+      "evidence": "Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "type",
+          "old": "G",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "type",
+          "old": "G",
+          "type": "struct G"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "param:WorldMap_MoveCursorToArea",
+      "old": "a",
+      "new": "areaIndex",
+      "evidence": "Actual index into gWorldMapAreaPointIndices; no additional validation or truncation introduced.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "param:WorldMap_MoveCursorToArea",
+          "old": "a",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "field:D.f4",
+      "old": "f4",
+      "new": "x",
+      "evidence": "Whole signed32 cursor X written from selected signed16 point X shifted12.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "field:D.f4",
+          "old": "f4",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "D",
+        "offset": 4,
+        "width": 4,
+        "interval": [
+          4,
+          8
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "field:D.f8",
+      "old": "f8",
+      "new": "y",
+      "evidence": "Whole signed32 cursor Y written from selected signed16 point Y shifted12.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "field:D.f8",
+          "old": "f8",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "D",
+        "offset": 8,
+        "width": 4,
+        "interval": [
+          8,
+          12
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "field:G.fd8",
+      "old": "fd8",
+      "new": "pointData",
+      "evidence": "Pointer used only as base of point table at+8; raw prefix retained.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "field:G.fd8",
+          "old": "fd8",
+          "type": "u8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 216,
+        "width": 4,
+        "interval": [
+          216,
+          220
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "field:G.f1bc",
+      "old": "f1bc",
+      "new": "cursorSlot",
+      "evidence": "Exact cursor pointer distinct from marker at+1c0.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "field:G.f1bc",
+          "old": "f1bc",
+          "type": "D *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 444,
+        "width": 4,
+        "interval": [
+          444,
+          448
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "local:WorldMap_MoveCursorToArea:line14",
+      "old": "i",
+      "new": "pointIndex",
+      "evidence": "Actual area-index mapping result.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "local:WorldMap_MoveCursorToArea:line14",
+          "old": "i",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "local:WorldMap_MoveCursorToArea:line15",
+      "old": "b",
+      "new": "pointBytes",
+      "evidence": "Raw byte address pointData+8; mixed cast/index expressions remain exact.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "local:WorldMap_MoveCursorToArea:line15",
+          "old": "b",
+          "type": "u8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "local:WorldMap_MoveCursorToArea:line16",
+      "old": "d",
+      "new": "cursorSlot",
+      "evidence": "Local pointer loaded from singleton+1bc.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "local:WorldMap_MoveCursorToArea:line16",
+          "old": "d",
+          "type": "D *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "local:WorldMap_MoveCursorToArea:line17",
+      "old": "p",
+      "new": "areaPoint",
+      "evidence": "Selected signed16 pair from exact pointBytes base.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_MoveCursorToArea",
+          "scope": "local:WorldMap_MoveCursorToArea:line17",
+          "old": "p",
+          "type": "P *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "type",
+      "old": "O",
+      "new": "WorldMapCursorSlotAccess",
+      "evidence": "Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetNodeEntryPositions",
+          "scope": "type",
+          "old": "O",
+          "type": "struct O"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapNodePositionAccess",
+      "evidence": "Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetNodeEntryPositions",
+          "scope": "type",
+          "old": "G",
+          "type": "struct G"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "param:WorldMap_ResetNodeEntryPositions",
+      "old": "sel",
+      "new": "selectedNodeIndex",
+      "evidence": "Only the matching loaded entry index snaps the cursor; all entries restore their coordinates.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetNodeEntryPositions",
+          "scope": "param:WorldMap_ResetNodeEntryPositions",
+          "old": "sel",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "field:G.o",
+      "old": "o",
+      "new": "cursorSlot",
+      "evidence": "Exact cursor slot pointer; marker unaffected.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetNodeEntryPositions",
+          "scope": "field:G.o",
+          "old": "o",
+          "type": "O *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 444,
+        "width": 4,
+        "interval": [
+          444,
+          448
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "field:G.e",
+      "old": "e",
+      "new": "nodeEntries",
+      "evidence": "WorldMap_LoadAreaMap produces0x30-byte loaded node records; byte pointer type and all original arithmetic preserved.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetNodeEntryPositions",
+          "scope": "field:G.e",
+          "old": "e",
+          "type": "u8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 33632,
+        "width": 4,
+        "interval": [
+          33632,
+          33636
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "field:G.n",
+      "old": "n",
+      "new": "nodeEntryCount",
+      "evidence": "Signed32 count paired with the loaded node entry pointer and used as loop bound.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetNodeEntryPositions",
+          "scope": "field:G.n",
+          "old": "n",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 33636,
+        "width": 4,
+        "interval": [
+          33636,
+          33640
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "local:WorldMap_ResetNodeEntryPositions:line13",
+      "old": "e",
+      "new": "nodeEntries",
+      "evidence": "Byte pointer to loaded0x30-byte node records; writes current X/Y from base X/Y.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetNodeEntryPositions",
+          "scope": "local:WorldMap_ResetNodeEntryPositions:line13",
+          "old": "e",
+          "type": "u8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "local:WorldMap_ResetNodeEntryPositions:line14",
+      "old": "o",
+      "new": "cursorSlot",
+      "evidence": "Actual+1bc slot receives selected entry coordinates shifted12.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ResetNodeEntryPositions",
+          "scope": "local:WorldMap_ResetNodeEntryPositions:line14",
+          "old": "o",
+          "type": "O *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "type",
+      "old": "A8",
+      "new": "WorldMapAreaNodeRangeAccess",
+      "evidence": "Partial8-byte area row; existing first/last bytes provide inclusive node range; other bytes opaque.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "type",
+          "old": "A8",
+          "type": "struct A8"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "type",
+      "old": "B18",
+      "new": "WorldMapNodeLinkAccess",
+      "evidence": "Partial24-byte node row, only byte+3 used as area link; other23 bytes opaque.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "type",
+          "old": "B18",
+          "type": "struct B18"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "type",
+      "old": "St",
+      "new": "WorldMapAreaLinkAccess",
+      "evidence": "Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "type",
+          "old": "St",
+          "type": "struct St"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "param:WorldMap_TestReciprocalAreaLink",
+      "old": "p0",
+      "new": "firstAreaIndex",
+      "evidence": "First zero-based endpoint; original+1 maps it to the area row/link identifier.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "param:WorldMap_TestReciprocalAreaLink",
+          "old": "p0",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "param:WorldMap_TestReciprocalAreaLink",
+      "old": "q0",
+      "new": "secondAreaIndex",
+      "evidence": "Second zero-based endpoint; original+1 maps it to the area row/link identifier.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "param:WorldMap_TestReciprocalAreaLink",
+          "old": "q0",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:St.a",
+      "old": "a",
+      "new": "areaNodeRanges",
+      "evidence": "Actual area-table pointer; each8-byte row supplies first/last node indices, no broader row meanings.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "field:St.a",
+          "old": "a",
+          "type": "A8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "St",
+        "offset": 316,
+        "width": 4,
+        "interval": [
+          316,
+          320
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:St.b",
+      "old": "b",
+      "new": "nodeLinks",
+      "evidence": "Actual24-byte node-table pointer whose byte+3 is compared as an area link.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "field:St.b",
+          "old": "b",
+          "type": "B18 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "St",
+        "offset": 320,
+        "width": 4,
+        "interval": [
+          320,
+          324
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "local:WorldMap_TestReciprocalAreaLink:line12",
+      "old": "p",
+      "new": "firstAreaId",
+      "evidence": "Original firstAreaIndex+1 value used for the return link comparison.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "local:WorldMap_TestReciprocalAreaLink:line12",
+          "old": "p",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "local:WorldMap_TestReciprocalAreaLink:line11",
+      "old": "q",
+      "new": "secondAreaId",
+      "evidence": "Original secondAreaIndex+1 value used for outgoing link comparison.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "local:WorldMap_TestReciprocalAreaLink:line11",
+          "old": "q",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "local:WorldMap_TestReciprocalAreaLink:line13",
+      "old": "pa",
+      "new": "firstAreaRange",
+      "evidence": "Volatile pointer to first area row; first/last and volatile type stay exact.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "local:WorldMap_TestReciprocalAreaLink:line13",
+          "old": "pa",
+          "type": "volatile A8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "local:WorldMap_TestReciprocalAreaLink:line23",
+      "old": "b",
+      "new": "nodeLinks",
+      "evidence": "Actual node table alias used at both outgoing and return node indices.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "local:WorldMap_TestReciprocalAreaLink:line23",
+          "old": "b",
+          "type": "B18 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "local:WorldMap_TestReciprocalAreaLink:line24",
+      "old": "l",
+      "new": "outgoingAreaId",
+      "evidence": "Nonzero node link byte compared with secondAreaId; forward save-flag gate remains asymmetric.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "local:WorldMap_TestReciprocalAreaLink:line24",
+          "old": "l",
+          "type": "u32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "local:WorldMap_TestReciprocalAreaLink:line26",
+      "old": "pb",
+      "new": "returnAreaRange",
+      "evidence": "Volatile area row reached through outgoingAreaId; no symmetric flag test inferred.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "local:WorldMap_TestReciprocalAreaLink:line26",
+          "old": "pb",
+          "type": "volatile A8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "local:WorldMap_TestReciprocalAreaLink:line32",
+      "old": "r",
+      "new": "returnAreaId",
+      "evidence": "Whole copied link byte tested against firstAreaId; retains original u32 local type.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TestReciprocalAreaLink",
+          "scope": "local:WorldMap_TestReciprocalAreaLink:line32",
+          "old": "r",
+          "type": "u32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "type",
+      "old": "E",
+      "new": "WorldMapRouteEdgeAccess",
+      "evidence": "Partial8-byte route edge view with two signed16 endpoints and raw trailing4bytes.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "type",
+          "old": "E",
+          "type": "struct E"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "type",
+      "old": "H",
+      "new": "WorldMapRouteHeaderAccess",
+      "evidence": "Two signed32 header members: word-offset calculation and edge loop count; no complete resource-owner assertion.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "type",
+          "old": "H",
+          "type": "struct H"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "type",
+      "old": "St",
+      "new": "WorldMapRouteSearchAccess",
+      "evidence": "Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "type",
+          "old": "St",
+          "type": "struct St"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:E.a",
+      "old": "a",
+      "new": "endpointA",
+      "evidence": "First signed16 route endpoint compared with either requested endpoint; modes determine domain.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "field:E.a",
+          "old": "a",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "E",
+        "offset": 0,
+        "width": 2,
+        "interval": [
+          0,
+          2
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:E.b",
+      "old": "b",
+      "new": "endpointB",
+      "evidence": "Second signed16 route endpoint; no universal area/node-domain label across modes.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "field:E.b",
+          "old": "b",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "E",
+        "offset": 2,
+        "width": 2,
+        "interval": [
+          2,
+          4
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:H.off",
+      "old": "off",
+      "new": "edgeOffsetWords",
+      "evidence": "Used literally in (u8*)header+8+off*4; no arithmetic or validation change.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "field:H.off",
+          "old": "off",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "H",
+        "offset": 0,
+        "width": 4,
+        "interval": [
+          0,
+          4
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:H.n",
+      "old": "n",
+      "new": "edgeCount",
+      "evidence": "Exact signed32 number of8-byte edges searched by both raw modes.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "field:H.n",
+          "old": "n",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "H",
+        "offset": 4,
+        "width": 4,
+        "interval": [
+          4,
+          8
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:St.n",
+      "old": "n",
+      "new": "edgeCount",
+      "evidence": "Count assigned header.edgeCount alongside edge pointer at+7de8 before search worker call.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "field:St.n",
+          "old": "n",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "St",
+        "offset": 32236,
+        "width": 4,
+        "interval": [
+          32236,
+          32240
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:WorldMap_FindRoute",
+      "old": "h",
+      "new": "routeHeader",
+      "evidence": "Header whose exact offset/count fields locate and bound edge table.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "param:WorldMap_FindRoute",
+          "old": "h",
+          "type": "H *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:WorldMap_FindRoute",
+      "old": "a",
+      "new": "endpointA",
+      "evidence": "Requested first route endpoint across both modes; no single area/node category assumed.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "param:WorldMap_FindRoute",
+          "old": "a",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:WorldMap_FindRoute",
+      "old": "b",
+      "new": "endpointB",
+      "evidence": "Requested second route endpoint across both modes; raw mode/off preserved.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "param:WorldMap_FindRoute",
+          "old": "b",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "local:WorldMap_FindRoute:line15",
+      "old": "e",
+      "new": "routeEdges",
+      "evidence": "Pointer computed from header+8+wordOffset*4; same8-byte edge view.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_FindRoute",
+          "scope": "local:WorldMap_FindRoute:line15",
+          "old": "e",
+          "type": "E *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "type",
+      "old": "T",
+      "new": "WorldMapPointAccess",
+      "evidence": "Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "type",
+          "old": "T",
+          "type": "struct T"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "type",
+      "old": "P",
+      "new": "WorldMapTravelSlotAccess",
+      "evidence": "Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "type",
+          "old": "P",
+          "type": "struct P"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "type",
+      "old": "S",
+      "new": "WorldMapShipPreparationAccess",
+      "evidence": "Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "type",
+          "old": "S",
+          "type": "struct S"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:S.tbl",
+      "old": "tbl",
+      "new": "pointData",
+      "evidence": "Actual resource pointer; point pairs start+8. Header bytes remain raw.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "field:S.tbl",
+          "old": "tbl",
+          "type": "u8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "S",
+        "offset": 216,
+        "width": 4,
+        "interval": [
+          216,
+          220
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:S.ox",
+      "old": "ox",
+      "new": "scrollX",
+      "evidence": "Existing signed32 scroll X, set from point X+0x80 shifted12 before actual scroll clamps.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "field:S.ox",
+          "old": "ox",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "S",
+        "offset": 236,
+        "width": 4,
+        "interval": [
+          236,
+          240
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:S.oy",
+      "old": "oy",
+      "new": "scrollY",
+      "evidence": "Existing signed32 scroll Y cleared before actual scroll clamps.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "field:S.oy",
+          "old": "oy",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "S",
+        "offset": 240,
+        "width": 4,
+        "interval": [
+          240,
+          244
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:S.p",
+      "old": "p",
+      "new": "cursorSlot",
+      "evidence": "Exact+1bc cursor slot; field z at+50 remains opaque despite zero store.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "field:S.p",
+          "old": "p",
+          "type": "P *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "S",
+        "offset": 444,
+        "width": 4,
+        "interval": [
+          444,
+          448
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:S.q",
+      "old": "q",
+      "new": "markerSlot",
+      "evidence": "Exact+1c0 marker slot copied into cursor coordinates; saved area not changed.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "field:S.q",
+          "old": "q",
+          "type": "P *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "S",
+        "offset": 448,
+        "width": 4,
+        "interval": [
+          448,
+          452
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "local:WorldMap_PrepareShipLineTravel:line16",
+      "old": "k",
+      "new": "selectedAreaId",
+      "evidence": "Selects area10 when saved area9, otherwise9, solely to position both slots and initialize scroll; does not update saved area or prove arrival destination.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "local:WorldMap_PrepareShipLineTravel:line16",
+          "old": "k",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "local:WorldMap_PrepareShipLineTravel:line17",
+      "old": "v",
+      "new": "pointIndex",
+      "evidence": "Actual gWorldMapAreaPointIndices mapping result for selected9/10 destination.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "local:WorldMap_PrepareShipLineTravel:line17",
+          "old": "v",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "local:WorldMap_PrepareShipLineTravel:line18",
+      "old": "t",
+      "new": "areaPoints",
+      "evidence": "Signed16 pair array at pointData+8.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_PrepareShipLineTravel",
+          "scope": "local:WorldMap_PrepareShipLineTravel:line18",
+          "old": "t",
+          "type": "T *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "type",
+      "old": "Seg",
+      "new": "WorldMapRouteSegmentAccess",
+      "evidence": "Four signed16 fields consumed as two endpoint indices and inclusive point-index bounds.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "Seg",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "Seg",
+          "type": "struct Seg"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "type",
+      "old": "Pt",
+      "new": "WorldMapPointAccess",
+      "evidence": "Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "Pt",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "Pt",
+          "type": "struct Pt"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "type",
+      "old": "E",
+      "new": "WorldMapAreaNodeTravelAccess",
+      "evidence": "Partial0x30 loaded node record: kind and raw+24 word; no full record taxonomy.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "E",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "E",
+          "type": "struct E"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "type",
+      "old": "E2",
+      "new": "WorldMapNodeWordAccess",
+      "evidence": "Stride0x30 view starting at loaded node+24; word semantics remain opaque.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "E2",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "E2",
+          "type": "struct E2"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "type",
+      "old": "Q",
+      "new": "WorldMapAreaTravelSlotAccess",
+      "evidence": "Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "Q",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "Q",
+          "type": "struct Q"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapAreaTravelAccess",
+      "evidence": "Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "G",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "type",
+          "old": "G",
+          "type": "struct G"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Seg.h0",
+      "old": "h0",
+      "new": "endpointA",
+      "evidence": "Actual signed16 segment member; endpoint match chooses forward/reverse traversal of inclusive point-index bounds.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "field:Seg.h0",
+          "old": "h0",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Seg",
+        "offset": 0,
+        "width": 2,
+        "interval": [
+          0,
+          2
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Seg.h2",
+      "old": "h2",
+      "new": "endpointB",
+      "evidence": "Actual signed16 segment member; endpoint match chooses forward/reverse traversal of inclusive point-index bounds.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "field:Seg.h2",
+          "old": "h2",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Seg",
+        "offset": 2,
+        "width": 2,
+        "interval": [
+          2,
+          4
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Seg.h4",
+      "old": "h4",
+      "new": "firstPointIndex",
+      "evidence": "Actual signed16 segment member; endpoint match chooses forward/reverse traversal of inclusive point-index bounds.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "field:Seg.h4",
+          "old": "h4",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Seg",
+        "offset": 4,
+        "width": 2,
+        "interval": [
+          4,
+          6
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Seg.h6",
+      "old": "h6",
+      "new": "lastPointIndex",
+      "evidence": "Actual signed16 segment member; endpoint match chooses forward/reverse traversal of inclusive point-index bounds.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "field:Seg.h6",
+          "old": "h6",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Seg",
+        "offset": 6,
+        "width": 2,
+        "interval": [
+          6,
+          8
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Q.w4",
+      "old": "w4",
+      "new": "x",
+      "evidence": "Signed32 slot X receives current spline evaluation scaled4096.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "field:Q.w4",
+          "old": "w4",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Q",
+        "offset": 4,
+        "width": 4,
+        "interval": [
+          4,
+          8
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Q.w8",
+      "old": "w8",
+      "new": "y",
+      "evidence": "Signed32 slot Y receives current spline evaluation scaled4096.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "field:Q.w8",
+          "old": "w8",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Q",
+        "offset": 8,
+        "width": 4,
+        "interval": [
+          8,
+          12
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.p1c4",
+      "old": "p1c4",
+      "new": "areaTravelSlot",
+      "evidence": "Exact allocated travel effect slot used for area movement; distinct from+1bc cursor and+1c0 world marker.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "field:G.p1c4",
+          "old": "p1c4",
+          "type": "Q *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 452,
+        "width": 4,
+        "interval": [
+          452,
+          456
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.ents",
+      "old": "ents",
+      "new": "nodeEntries",
+      "evidence": "Loaded0x30-byte node table from LoadAreaMap; existing E partial view and raw+24 remain.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "field:G.ents",
+          "old": "ents",
+          "type": "E *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 33632,
+        "width": 4,
+        "interval": [
+          33632,
+          33636
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_TravelAreaRoute",
+      "old": "a",
+      "new": "context",
+      "evidence": "Raw u32* context whose fourth word is cast to void(*)(u32) and called; no prototype/ABI or wait-kind repair.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "param:WorldMap_TravelAreaRoute",
+          "old": "a",
+          "type": "u32 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_TravelAreaRoute",
+      "old": "cur",
+      "new": "currentNodeIndex",
+      "evidence": "Loaded-node index used to select the segment endpoint, then updated to its other endpoint.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "param:WorldMap_TravelAreaRoute",
+          "old": "cur",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_TravelAreaRoute",
+      "old": "add",
+      "new": "nodeIndexOffset",
+      "evidence": "Added exactly to local currentNodeIndex for saved node byte/flag-bank forwarding; no policy category inferred.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "param:WorldMap_TravelAreaRoute",
+          "old": "add",
+          "type": "u32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line38",
+      "old": "segs",
+      "new": "routeSegments",
+      "evidence": "8-byte segment table at original base+hdr[0]; header/base argument spellings preserved.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line38",
+          "old": "segs",
+          "type": "Seg *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line39",
+      "old": "last",
+      "new": "lastUpdateDistance",
+      "evidence": "Cumulative distance snapshot updated only when accumulatedDistance-last reaches4096.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line39",
+          "old": "last",
+          "type": "float"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line40",
+      "old": "flag",
+      "new": "stopRequested",
+      "evidence": "Set on tested input bit2 and checked only after arrival/event processing; not an immediate stop guarantee.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line40",
+          "old": "flag",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line49",
+      "old": "cm",
+      "new": "splineSegmentCount",
+      "evidence": "Current copied point count minus1 bounds the240-samples-per-segment loop.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line49",
+          "old": "cm",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line51",
+      "old": "sg",
+      "new": "routeSegment",
+      "evidence": "Selected8-byte segment through existing raw route sequence.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line51",
+          "old": "sg",
+          "type": "Seg *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line52",
+      "old": "g",
+      "new": "worldMap",
+      "evidence": "Alias of singleton; partial type/view unchanged.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line52",
+          "old": "g",
+          "type": "G *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line53",
+      "old": "acc",
+      "new": "accumulatedDistance",
+      "evidence": "Sum of Euclidean distances between successive sampled scaled spline points.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line53",
+          "old": "acc",
+          "type": "float"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line54",
+      "old": "v",
+      "new": "nodeEffectKind",
+      "evidence": "Taken from existing cached byte, falling back to loaded node.kind; numeric10/11 meanings remain opaque.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line54",
+          "old": "v",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line55",
+      "old": "c4",
+      "new": "globalNodeIndex",
+      "evidence": "Exact currentNodeIndex+nodeIndexOffset result forwarded to byte0x15 and existing flag helper; truncation preserved.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line55",
+          "old": "c4",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line93",
+      "old": "q",
+      "new": "areaTravelSlot",
+      "evidence": "Actual+1c4 slot alias; raw w48 meaning remains unclassified.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line93",
+          "old": "q",
+          "type": "Q *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line93",
+      "old": "e2",
+      "new": "nodeWord",
+      "evidence": "Stride0x30 view of node+24; only the copied word role is named, not its numeric meaning.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line93",
+          "old": "e2",
+          "type": "E2 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line93",
+      "old": "old",
+      "new": "previousSlotValue",
+      "evidence": "Original raw slot+48 signed32 value used for max comparison; no height/priority meaning asserted.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line93",
+          "old": "old",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line93",
+      "old": "w",
+      "new": "nodeValue",
+      "evidence": "Original node+24 signed32 value used for comparison; numeric policy remains opaque.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line93",
+          "old": "w",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line107",
+      "old": "q",
+      "new": "areaTravelSlot",
+      "evidence": "Actual+1c4 slot alias receiving scaled spline X/Y.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line107",
+          "old": "q",
+          "type": "Q *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line108",
+      "old": "r4",
+      "new": "pressedButtons",
+      "evidence": "Actual Pad_GetPressed result, with existing touch-bit2 overwrite; no button identity inferred.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelAreaRoute",
+          "scope": "local:WorldMap_TravelAreaRoute:line108",
+          "old": "r4",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "type",
+      "old": "Ed",
+      "new": "WorldMapRouteSegmentAccess",
+      "evidence": "Exact8-byte segment view; endpoints and inclusive point indices from actual route traversal.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "type",
+          "old": "Ed",
+          "type": "struct Ed"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "type",
+      "old": "Pt",
+      "new": "WorldMapPointAccess",
+      "evidence": "Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "type",
+          "old": "Pt",
+          "type": "struct Pt"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "type",
+      "old": "A8",
+      "new": "WorldMapAreaNodeRangeAccess",
+      "evidence": "Partial8-byte area row with inclusive first/last node range; opaque bytes retained.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "type",
+          "old": "A8",
+          "type": "struct A8"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "type",
+      "old": "B18",
+      "new": "WorldMapNodeLinkAccess",
+      "evidence": "Partial24-byte node row with link byte+3; opaque bytes retained.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "type",
+          "old": "B18",
+          "type": "struct B18"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "type",
+      "old": "Ctx",
+      "new": "WorldMapTravelContextAccess",
+      "evidence": "Partial context view; existing three unknown pointers and void(s32) callback remain exact; no callback operand meanings assigned.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "type",
+          "old": "Ctx",
+          "type": "struct Ctx"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Ed.a",
+      "old": "a",
+      "new": "endpointA",
+      "evidence": "Whole signed16 member: endpoint comparison chooses inclusive forward/reverse point-index traversal.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "field:Ed.a",
+          "old": "a",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Ed",
+        "offset": 0,
+        "width": 2,
+        "interval": [
+          0,
+          2
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Ed.b",
+      "old": "b",
+      "new": "endpointB",
+      "evidence": "Whole signed16 member: endpoint comparison chooses inclusive forward/reverse point-index traversal.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "field:Ed.b",
+          "old": "b",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Ed",
+        "offset": 2,
+        "width": 2,
+        "interval": [
+          2,
+          4
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Ed.c",
+      "old": "c",
+      "new": "firstPointIndex",
+      "evidence": "Whole signed16 member: endpoint comparison chooses inclusive forward/reverse point-index traversal.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "field:Ed.c",
+          "old": "c",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Ed",
+        "offset": 4,
+        "width": 2,
+        "interval": [
+          4,
+          6
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Ed.d",
+      "old": "d",
+      "new": "lastPointIndex",
+      "evidence": "Whole signed16 member: endpoint comparison chooses inclusive forward/reverse point-index traversal.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "field:Ed.d",
+          "old": "d",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Ed",
+        "offset": 6,
+        "width": 2,
+        "interval": [
+          6,
+          8
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line32",
+      "old": "n",
+      "new": "splineSegmentCount",
+      "evidence": "Copied point count minus1, used only for sample loop bound.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line32",
+          "old": "n",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line39",
+      "old": "acc",
+      "new": "accumulatedDistance",
+      "evidence": "Sum of Euclidean distances between successive scaled spline samples.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line39",
+          "old": "acc",
+          "type": "float"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line40",
+      "old": "curOther",
+      "new": "previousPointIndex",
+      "evidence": "Segment endpoint being left, used+1 to find the reciprocal node link after arrival.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line40",
+          "old": "curOther",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line41",
+      "old": "cur",
+      "new": "currentPointIndex",
+      "evidence": "Starts as saved area then mapped through areaPointIndices before endpoint comparisons; updated to reached endpoint. Initial mixed initialization remains exact.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line41",
+          "old": "cur",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line42",
+      "old": "t",
+      "new": "routeStepIndex",
+      "evidence": "Original signed-long index of selected route edge sequence; signedness preserved.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line42",
+          "old": "t",
+          "type": "long"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line43",
+      "old": "base1",
+      "new": "routeSegmentBytes",
+      "evidence": "Raw address after resource header plus word offset; exact original byte arithmetic retained.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line43",
+          "old": "base1",
+          "type": "u8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line46",
+      "old": "last",
+      "new": "lastUpdateDistance",
+      "evidence": "Accumulated distance snapshot at most recent emitted marker/callback update.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line46",
+          "old": "last",
+          "type": "float"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line47",
+      "old": "done",
+      "new": "stopRequested",
+      "evidence": "Set on tested input bit2; finishes current segment before exiting route and returns done==0.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line47",
+          "old": "done",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line48",
+      "old": "tbl",
+      "new": "routeData",
+      "evidence": "Raw resource header pointer at singleton+d8; no inferred total resource extent.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line48",
+          "old": "tbl",
+          "type": "u32 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line49",
+      "old": "r1",
+      "new": "pointIndex",
+      "evidence": "Point-pair index advancing or retreating between inclusive segment bounds.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line49",
+          "old": "r1",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line50",
+      "old": "e",
+      "new": "routeSegment",
+      "evidence": "Selected8-byte route segment.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line50",
+          "old": "e",
+          "type": "Ed *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line113",
+      "old": "r",
+      "new": "pressedButtons",
+      "evidence": "Pad_GetPressed result plus existing touch overwrite; original button mask retained.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line113",
+          "old": "r",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line133",
+      "old": "t1",
+      "new": "reachedAreaId",
+      "evidence": "currentPointIndex+1, truncated to saved byte0x16 before range lookup; original mapping assumptions unchanged.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line133",
+          "old": "t1",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line134",
+      "old": "b18",
+      "new": "nodeLinks",
+      "evidence": "Actual24-byte node table used to match link back to previous endpoint.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line134",
+          "old": "b18",
+          "type": "B18 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line135",
+      "old": "q",
+      "new": "nodeIndex",
+      "evidence": "Index through reached area inclusive node range; save byte0x15 receives its original u8 truncation.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line135",
+          "old": "q",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line136",
+      "old": "a8",
+      "new": "areaNodeRange",
+      "evidence": "Reached area8-byte row supplying inclusive first/last node range.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line136",
+          "old": "a8",
+          "type": "A8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line137",
+      "old": "S",
+      "new": "worldMap",
+      "evidence": "Local singleton byte pointer; no macro definition/free capture refers to this S spelling.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_TravelWorldRoute",
+          "scope": "local:WorldMap_TravelWorldRoute:line137",
+          "old": "S",
+          "type": "u8 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "type",
+      "old": "Ed",
+      "new": "WorldMapShipSegmentAccess",
+      "evidence": "8-byte ship segment view; first two endpoint fields unused and remain raw, last two signed16 fields bound the copied points.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "type",
+          "old": "Ed",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "type",
+          "old": "Ed",
+          "type": "struct Ed"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "type",
+      "old": "Pt",
+      "new": "WorldMapPointAccess",
+      "evidence": "Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "type",
+          "old": "Pt",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "type",
+          "old": "Pt",
+          "type": "struct Pt"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "type",
+      "old": "Q",
+      "new": "WorldMapTravelSlotAccess",
+      "evidence": "Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "type",
+          "old": "Q",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "type",
+          "old": "Q",
+          "type": "struct Q"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapShipTravelAccess",
+      "evidence": "Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "type",
+          "old": "G",
+          "type": ""
+        },
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "type",
+          "old": "G",
+          "type": "struct G"
+        }
+      ],
+      "physical_associated_tags": 1,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Ed.c",
+      "old": "c",
+      "new": "firstPointIndex",
+      "evidence": "Signed16 first inclusive point index used to copy ship spline control points.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "field:Ed.c",
+          "old": "c",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Ed",
+        "offset": 4,
+        "width": 2,
+        "interval": [
+          4,
+          6
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Ed.d",
+      "old": "d",
+      "new": "lastPointIndex",
+      "evidence": "Signed16 last inclusive point index used to terminate control-point copy.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "field:Ed.d",
+          "old": "d",
+          "type": "s16"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "Ed",
+        "offset": 6,
+        "width": 2,
+        "interval": [
+          6,
+          8
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.tbl",
+      "old": "tbl",
+      "new": "routeData",
+      "evidence": "Actual ship route resource pointer; existing header indexing and total resource extent unchanged.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "field:G.tbl",
+          "old": "tbl",
+          "type": "s32 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 228,
+        "width": 4,
+        "interval": [
+          228,
+          232
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.p",
+      "old": "p",
+      "new": "cursorSlot",
+      "evidence": "Cursor slot receives same scaled spline coordinates as marker.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "field:G.p",
+          "old": "p",
+          "type": "Q *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 444,
+        "width": 4,
+        "interval": [
+          444,
+          448
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.q",
+      "old": "q",
+      "new": "markerSlot",
+      "evidence": "Marker slot receives scaled spline coordinates then copied into cursor; callback ABI unchanged.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "field:G.q",
+          "old": "q",
+          "type": "Q *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": {
+        "record": "G",
+        "offset": 448,
+        "width": 4,
+        "interval": [
+          448,
+          452
+        ],
+        "whole_declared_field": true
+      }
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line34",
+      "old": "t",
+      "new": "routeData",
+      "evidence": "Local header pointer from singleton+e4; exact signed32 pointer type retained.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "local:WorldMap_ShipLineTravelTask:line34",
+          "old": "t",
+          "type": "s32 *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line35",
+      "old": "e",
+      "new": "routeSegment",
+      "evidence": "First ship8-byte segment at exact header offset.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "local:WorldMap_ShipLineTravelTask:line35",
+          "old": "e",
+          "type": "Ed *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line38",
+      "old": "n",
+      "new": "lastPointIndex",
+      "evidence": "Zero-based final copied point index; n+1 is point count, n controls spline interval count. No off-by-one repair.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "local:WorldMap_ShipLineTravelTask:line38",
+          "old": "n",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line39",
+      "old": "acc",
+      "new": "accumulatedDistance",
+      "evidence": "Sum of Euclidean distances between successive scaled spline samples.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "local:WorldMap_ShipLineTravelTask:line39",
+          "old": "acc",
+          "type": "float"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line40",
+      "old": "flag",
+      "new": "firstUpdateHandled",
+      "evidence": "Initially0; set1 when first emitted movement update runs the existing callback/UI sequence. No hidden callee policy inferred.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "local:WorldMap_ShipLineTravelTask:line40",
+          "old": "flag",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line41",
+      "old": "last",
+      "new": "lastUpdateDistance",
+      "evidence": "Distance snapshot when a movement update is emitted.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "local:WorldMap_ShipLineTravelTask:line41",
+          "old": "last",
+          "type": "float"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line44",
+      "old": "fn",
+      "new": "splineSegmentCount",
+      "evidence": "Float conversion of lastPointIndex used in reverse spline parameter calculation; original float type unchanged.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "local:WorldMap_ShipLineTravelTask:line44",
+          "old": "fn",
+          "type": "float"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line45",
+      "old": "cnt",
+      "new": "movementUpdateCount",
+      "evidence": "Counts emitted movement updates and controls original modulo3 sound, not frame/time units.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "local:WorldMap_ShipLineTravelTask:line45",
+          "old": "cnt",
+          "type": "s32"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line46",
+      "old": "g",
+      "new": "worldMap",
+      "evidence": "Local singleton alias; existing partial view and opaque spans unchanged.",
+      "CLI_declarations": [
+        {
+          "owner": "WorldMap_ShipLineTravelTask",
+          "scope": "local:WorldMap_ShipLineTravelTask:line46",
+          "old": "g",
+          "type": "G *"
+        }
+      ],
+      "physical_associated_tags": 0,
+      "field_span": null
+    }
+  ],
+  "unselected_CLI_rows": [
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:P.x",
+      "old": "x",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:P.y",
+      "old": "y",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:Q.a",
+      "old": "a",
+      "type": "u16"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:Q.b",
+      "old": "b",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:Q.x",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:Q.y",
+      "old": "y",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:Q.z",
+      "old": "z",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:G.pad",
+      "old": "pad",
+      "type": "u8[216]"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "field:G.pad2",
+      "old": "pad2",
+      "type": "u8[224]"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "param:WorldMap_ResetCursorToArea",
+      "old": "a",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "scope": "local:WorldMap_ResetCursorToArea:line17",
+      "old": "zero",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:Pt.x",
+      "old": "x",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:Pt.y",
+      "old": "y",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:V.pad",
+      "old": "pad",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:V.x",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:V.y",
+      "old": "y",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:D.pad",
+      "old": "pad",
+      "type": "u8[8]"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:D.pts",
+      "old": "pts",
+      "type": "Pt[1]"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[216]"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "field:G.pad1",
+      "old": "pad1",
+      "type": "u8[228]"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "param:SaveData_GetByteVariable",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "scope": "local:WorldMap_ResetMarkerToCurrentArea:line16",
+      "old": "pts",
+      "type": "Pt *"
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "field:P.x",
+      "old": "x",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "field:P.y",
+      "old": "y",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "field:D.pad",
+      "old": "pad",
+      "type": "u8[4]"
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[216]"
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "scope": "field:G.pad1",
+      "old": "pad1",
+      "type": "u8[224]"
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "field:O.p0",
+      "old": "p0",
+      "type": "u8[4]"
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "field:O.x",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "field:O.y",
+      "old": "y",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "field:G.pad",
+      "old": "pad",
+      "type": "u8[444]"
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "field:G.pad2",
+      "old": "pad2",
+      "type": "u8[33184]"
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "local:WorldMap_ResetNodeEntryPositions:line11",
+      "old": "i",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "scope": "local:WorldMap_ResetNodeEntryPositions:line12",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Pt.x",
+      "old": "x",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Pt.y",
+      "old": "y",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:E.pad",
+      "old": "pad",
+      "type": "u8[20]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:E.kind",
+      "old": "kind",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:E.pad2",
+      "old": "pad2",
+      "type": "u8[12]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:E.w24",
+      "old": "w24",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:E.pad3",
+      "old": "pad3",
+      "type": "u8[8]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:E2.w",
+      "old": "w",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:E2.pad",
+      "old": "pad",
+      "type": "u8[44]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Q.w0",
+      "old": "w0",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Q.pad",
+      "old": "pad",
+      "type": "u8[60]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:Q.w48",
+      "old": "w48",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.p0",
+      "old": "p0",
+      "type": "u8[262]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.s106",
+      "old": "s106",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.s108",
+      "old": "s108",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.s10a",
+      "old": "s10a",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.s10c",
+      "old": "s10c",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.p1",
+      "old": "p1",
+      "type": "u8[182]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.p2",
+      "old": "p2",
+      "type": "u8[124]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.b244",
+      "old": "b244",
+      "type": "s8[148]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.w2d8",
+      "old": "w2d8",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.p3",
+      "old": "p3",
+      "type": "u8[31508]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.cnt",
+      "old": "cnt",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.p4",
+      "old": "p4",
+      "type": "u8[4]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.seq",
+      "old": "seq",
+      "type": "u8[64]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.sx",
+      "old": "sx",
+      "type": "s16[32]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.sy",
+      "old": "sy",
+      "type": "s16[32]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.tmp",
+      "old": "tmp",
+      "type": "u8[132]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.tabA",
+      "old": "tabA",
+      "type": "u8[528]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.tabB",
+      "old": "tabB",
+      "type": "u8[528]"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "field:G.n",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:func_ov003_02139e78",
+      "old": "a",
+      "type": "u32 *"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:func_ov003_02139e78",
+      "old": "b",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:func_ov003_02139e78",
+      "old": "c",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "a",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "c",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "d",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_EvalCubicSpline",
+      "old": "a",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_EvalCubicSpline",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_EvalCubicSpline",
+      "old": "c",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "a",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "b",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "c",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "d",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_ResetNodeEntryPositions",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_PlaySound",
+      "old": "a",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:func_ov003_021337f4",
+      "old": "a",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:func_ov003_021337f4",
+      "old": "b",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:func_ov003_0213a170",
+      "old": "a",
+      "type": "u32 *"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:func_ov003_0213a170",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:func_ov003_0213a170",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:_fsqrt",
+      "old": "a",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:_fdiv",
+      "old": "a",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:_fdiv",
+      "old": "b",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:SaveData_SetByteVariable",
+      "old": "a",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:SaveData_SetByteVariable",
+      "old": "b",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_TravelAreaRoute",
+      "old": "hdr",
+      "type": "s32 *"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_TravelAreaRoute",
+      "old": "base",
+      "type": "s32 *"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "param:WorldMap_TravelAreaRoute",
+      "old": "unused",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line37",
+      "old": "i",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line39",
+      "old": "lx",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line39",
+      "old": "ly",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line41",
+      "old": "j",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line42",
+      "old": "pts",
+      "type": "Pt *"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line50",
+      "old": "k",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line53",
+      "old": "px",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line53",
+      "old": "py",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line98",
+      "old": "t",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line98",
+      "old": "fx",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line98",
+      "old": "fy",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "scope": "local:WorldMap_TravelAreaRoute:line98",
+      "old": "d",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Pt.x",
+      "old": "x",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Pt.y",
+      "old": "y",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:A8.pad0",
+      "old": "pad0",
+      "type": "u8"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:A8.first",
+      "old": "first",
+      "type": "u8"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:A8.last",
+      "old": "last",
+      "type": "u8"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:A8.pad3",
+      "old": "pad3",
+      "type": "u8[5]"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:B18.pad",
+      "old": "pad",
+      "type": "u8[3]"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:B18.link",
+      "old": "link",
+      "type": "u8"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:B18.pad2",
+      "old": "pad2",
+      "type": "u8[20]"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Ctx.p0",
+      "old": "p0",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Ctx.p1",
+      "old": "p1",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Ctx.p2",
+      "old": "p2",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "field:Ctx.fn",
+      "old": "fn",
+      "type": "void (*)(s32)"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:SaveData_GetByteVariable",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:SaveData_SetByteVariable",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:SaveData_SetByteVariable",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:func_ov003_02139e78",
+      "old": "c",
+      "type": "Ctx *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:func_ov003_02139e78",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:func_ov003_02139e78",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "a",
+      "type": "s16 *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "scratch",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "table",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_EvalCubicSpline",
+      "old": "u",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_EvalCubicSpline",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_EvalCubicSpline",
+      "old": "arr",
+      "type": "s16 *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "x",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "y",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "px",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "py",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:_fsqrt",
+      "old": "x",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_PlaySound",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_UpdateAuctionState",
+      "old": "c",
+      "type": "Ctx *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "param:WorldMap_TravelWorldRoute",
+      "old": "ctx",
+      "type": "Ctx *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line33",
+      "old": "y",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line34",
+      "old": "x",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line35",
+      "old": "k",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line36",
+      "old": "pts",
+      "type": "Pt *"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line37",
+      "old": "px",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line38",
+      "old": "py",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line44",
+      "old": "pcx",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line45",
+      "old": "pcy",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line103",
+      "old": "u",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "local:WorldMap_TravelWorldRoute:line104",
+      "old": "dist",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "macro",
+      "old": "G",
+      "type": ""
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "scope": "macro",
+      "old": "W",
+      "type": ""
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:A8.pad0",
+      "old": "pad0",
+      "type": "u8"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:A8.first",
+      "old": "first",
+      "type": "u8"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:A8.last",
+      "old": "last",
+      "type": "u8"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:A8.pad3",
+      "old": "pad3",
+      "type": "u8[5]"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:B18.pad",
+      "old": "pad",
+      "type": "u8[3]"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:B18.link",
+      "old": "link",
+      "type": "u8"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:B18.pad2",
+      "old": "pad2",
+      "type": "u8[20]"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "field:St.pad",
+      "old": "pad",
+      "type": "u8[316]"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "param:func_ov003_0213380c",
+      "old": "x",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "local:WorldMap_TestReciprocalAreaLink:line14",
+      "old": "i",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "scope": "local:WorldMap_TestReciprocalAreaLink:line27",
+      "old": "j",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:E.pad",
+      "old": "pad",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:St.pad",
+      "old": "pad",
+      "type": "u8[32232]"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:St.edges",
+      "old": "edges",
+      "type": "E *"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:St.res",
+      "old": "res",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:St.pad2",
+      "old": "pad2",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "field:St.idx",
+      "old": "idx",
+      "type": "u8"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:func_ov003_0213c4d0",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:func_ov003_0213c4e0",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:WorldMap_TestReciprocalAreaLink",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:WorldMap_TestReciprocalAreaLink",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:WorldMap_PlaySound",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:func_0201de00",
+      "old": "fn",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:func_0201de00",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:func_0201de00",
+      "old": "sz",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:func_0201de00",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:func_0201de00",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:func_0201de00",
+      "old": "m",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:func_0201de00",
+      "old": "off",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:WorldMap_FindRoute",
+      "old": "mode",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "param:WorldMap_FindRoute",
+      "old": "off",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "local:WorldMap_FindRoute:line14",
+      "old": "o",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "scope": "local:WorldMap_FindRoute:line16",
+      "old": "i",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:T.x",
+      "old": "x",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:T.y",
+      "old": "y",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:P.pad0",
+      "old": "pad0",
+      "type": "u8[4]"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:P.x",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:P.y",
+      "old": "y",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:P.pad1",
+      "old": "pad1",
+      "type": "u8[68]"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:P.z",
+      "old": "z",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:S.pad0",
+      "old": "pad0",
+      "type": "u8[216]"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:S.pad1",
+      "old": "pad1",
+      "type": "u8[16]"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "field:S.pad2",
+      "old": "pad2",
+      "type": "u8[200]"
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "scope": "param:SaveData_GetByteVariable",
+      "old": "a",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Ed.a",
+      "old": "a",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Ed.b",
+      "old": "b",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Pt.x",
+      "old": "x",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Pt.y",
+      "old": "y",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Q.w0",
+      "old": "w0",
+      "type": "u32"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Q.x",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Q.y",
+      "old": "y",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.p0",
+      "old": "p0",
+      "type": "u8[228]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.p1",
+      "old": "p1",
+      "type": "u8[24]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.s100",
+      "old": "s100",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.p2",
+      "old": "p2",
+      "type": "u8[186]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.p3",
+      "old": "p3",
+      "type": "u8[31860]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.sx",
+      "old": "sx",
+      "type": "s16[32]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.sy",
+      "old": "sy",
+      "type": "s16[32]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.tmp",
+      "old": "tmp",
+      "type": "u8[132]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.tabA",
+      "old": "tabA",
+      "type": "u8[528]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.tabB",
+      "old": "tabB",
+      "type": "u8[1848]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.s8884",
+      "old": "s8884",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.p4",
+      "old": "p4",
+      "type": "u8[2]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:G.s8888",
+      "old": "s8888",
+      "type": "s16"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Self.pad",
+      "old": "pad",
+      "type": "u8[12]"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "field:Self.fn",
+      "old": "fn",
+      "type": "void (*)(s32)"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "type",
+      "old": "Self",
+      "type": "struct Self"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "a",
+      "type": "s16 *"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "c",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:WorldMap_ComputeCubicSpline",
+      "old": "d",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:WorldMap_EvalCubicSpline",
+      "old": "a",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:WorldMap_EvalCubicSpline",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:WorldMap_EvalCubicSpline",
+      "old": "c",
+      "type": "void *"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:_fsqrt",
+      "old": "a",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:WorldMap_PlaySound",
+      "old": "x",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:func_020cac64",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "param:WorldMap_ShipLineTravelTask",
+      "old": "self",
+      "type": "Self *"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line36",
+      "old": "pts",
+      "type": "Pt *"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line37",
+      "old": "k",
+      "type": "s32"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line42",
+      "old": "px",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line43",
+      "old": "py",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line79",
+      "old": "u",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line79",
+      "old": "x",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line79",
+      "old": "y",
+      "type": "float"
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "scope": "local:WorldMap_ShipLineTravelTask:line79",
+      "old": "d",
+      "type": "float"
+    }
+  ],
+  "source_macro_definitions": [
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "line": 28,
+      "text": "#define G gWorldMap"
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "line": 29,
+      "text": "#define W(o) (*(s32 *)(G + (o)))"
+    }
+  ],
+  "macro_capture_contract": "Both G and W definitions remain byte-exact; G expands global gWorldMap, W(o) uses only that global macro and formal o. No selected type/local/field occurs as a free definition token. No bounded macro exception requested.",
+  "retained_limits": [
+    "Unused ResetCursor.a and raw slot b/z remain.",
+    "Slot+0x50 and+0x48 numeric roles remain raw; raw node+24 values named only as values.",
+    "Callback fields fn and arguments, Self/self/ctx useful spellings, and prototypes unchanged.",
+    "FindRoute mode/off and local o remain policy-opaque; routes endpoints are neutral across modes.",
+    "All pad/raw resource headers, route caches/arrays, state flags and unknown counts outside proven field roles remain.",
+    "Signed indices, original bounds, path loops, no-NULL-guard and callback ordering preserved."
+  ],
+  "certified_receipt": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_current_briefs_decl_receipt.json",
+    "sha256": "c3f3d486a0b53fe2f71ef673b9ecdd30775216a378ab9a59724967dc9eaf1980",
+    "bytes": 7552
+  },
+  "metadata_screen": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_target_screen.json",
+    "sha256": "e7ac090e80e8f4c06d05243c31de75aa186b713176186c3958f97ae0dc1dc4f7",
+    "bytes": 24013
+  },
+  "reviewed_global_proof": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_proofs.json",
+    "sha256": "ac571ab0f2f67a70c3711021b9cd4c08a4f9b7dfa2a362fdf7c86cf49b570fab",
+    "bytes": 7447
+  },
+  "namespace_stage": "Current certified10 files at receipt01f73397; no production changes by author.",
+  "whole_field_layout_claim": "Manually derived ARM32 declaration positions from exact existing pointer/signed16/signed32 members/padding; fresh compiler/layout/rebind check remains Root-owned after semantic approval.",
+  "no_proposed_source_or_compiler_actions": true,
+  "original_plan": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_semantic_plan.json",
+    "sha256": "e4f9d5206191bc254cd4d9cd8009bd824ff61bd060076d3ec67df11925b4a833",
+    "bytes": 124713
+  },
+  "endpoint_scroll_clarification": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_endpoint_scroll_clarification.json",
+    "sha256": "0f900dba11a0c30ec261fd0637f3ff8d892858f08d23741eb02e003cfdd7e9e3",
+    "bytes": 2948
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "reviewed_map_sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+  "final_verdict_sha256": "2737da12b477953f3fbe416d730521f86e1a09479f1ad6f30f53fa8774f17134",
+  "check_receipt_sha256": "5984cdf05aefcfdbade3b74193f7493fa5a07a8aceaaefea188890a7050c75de",
+  "native_apply_log_sha256": "20dc3ddcbb0b721d8dcadd2ff207b97b5566fa945c87534ad290b6cf9ee148fb",
+  "native_exit_code": 0,
+  "records": [
+    {
+      "path": "src/ov003/WorldMap_ResetCursorToArea.c",
+      "before_sha256": "0be9e1093bf6adec3f25eecfb381a3329384156aa4afa099841391ad39308b8e",
+      "after_sha256": "2b8fe291686d32e73ca07406183f96d8a16527cf8da61ff1fb2a47789f504291"
+    },
+    {
+      "path": "src/ov003/WorldMap_ResetMarkerToCurrentArea.c",
+      "before_sha256": "17cc2dfb9281283a358f2f9df8f71ed05ee5031de43d2416966c3cdef91b5886",
+      "after_sha256": "2cff98bd0546f718c7dd7b4aa79b0af4252e7e8b4d5e4985cb3285f802e0a0cc"
+    },
+    {
+      "path": "src/ov003/WorldMap_MoveCursorToArea.c",
+      "before_sha256": "41d43a76299d63fa175ce201af95408cfb3c7df6c14145cf28c785d429ccb8d8",
+      "after_sha256": "d180c598a34321c913075151d56c01f5b182ccb62e4e1a40fba9b10520a7c876"
+    },
+    {
+      "path": "src/ov003/WorldMap_ResetNodeEntryPositions.c",
+      "before_sha256": "d646917f49dece071312814396e6beb3a02f3f58eb94b9f4903eb89c3ca09d33",
+      "after_sha256": "3b694ae50670b32e361c2e227b5269c84a4618657634970fbe6260d7077374de"
+    },
+    {
+      "path": "src/ov003/WorldMap_TravelAreaRoute.c",
+      "before_sha256": "dcac63bbf25113243a05d358885e0869cea03d1b8b2c9bc22310e11520cfd1f2",
+      "after_sha256": "8c3c643be4db39d162110865cca8ce494b262d53a13fea3e402681f6814c25cb"
+    },
+    {
+      "path": "src/ov003/WorldMap_TravelWorldRoute.c",
+      "before_sha256": "e8f1f8a57fa6a3fed3df706575e6a13a74ac6ca669e95ba5efa561c1b11e8066",
+      "after_sha256": "d60138b7941c16a628b4c2274516bbcd3982159f702beaf6c42a760172ccf239"
+    },
+    {
+      "path": "src/ov003/WorldMap_TestReciprocalAreaLink.c",
+      "before_sha256": "de376b235e816047ed7284fb27f0d748c74f462755715bbf06088478ef1252b7",
+      "after_sha256": "a3023d77c66f3720ca29293e1426e2606a7f2cb110c5a048b1b3e2dcecc198c6"
+    },
+    {
+      "path": "src/ov003/WorldMap_FindRoute.c",
+      "before_sha256": "a2bb7118346a9481ce508c442bdea95f593d630828672cae89f9162972f06971",
+      "after_sha256": "dbe63a338e9fc5fcd69ef743b715e88f0d3d3f5c491860faf45e7a7965af9e35"
+    },
+    {
+      "path": "src/ov003/WorldMap_PrepareShipLineTravel.c",
+      "before_sha256": "a0cdacc44b18e1bb11c7e11233707d9b4c0ff277d3abb13afd18693d0701070f",
+      "after_sha256": "89d1bf186d9a7ede2ca3f0084bc363d455d3f0df6faa156f8efc50103aeeba68"
+    },
+    {
+      "path": "src/ov003/WorldMap_ShipLineTravelTask.c",
+      "before_sha256": "e41e53083f1ab999b41a2114c1c541010b426b86dbc4a178f9023d0cb75f85fb",
+      "after_sha256": "25ee36a4f4fd14df2609080a1a4a6209637b43dfaeab45c22e12bfcba553557b"
+    }
+  ]
+}

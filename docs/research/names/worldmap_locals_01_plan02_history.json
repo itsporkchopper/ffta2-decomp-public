@@ -1,0 +1,73 @@
+{
+  "status": "ONE_BINDING_NARROWING_AGREED_INDEPENDENTLY",
+  "original_plan": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_semantic_plan.json",
+    "sha256": "e4f9d5206191bc254cd4d9cd8009bd824ff61bd060076d3ec67df11925b4a833",
+    "bytes": 124713
+  },
+  "original_map": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_semantic_plan.tsv",
+    "sha256": "3c18d241ec9ad23c144cb94860c32e6764099c2b20d8abfbac9c80d1a5197725",
+    "bytes": 24697
+  },
+  "revised_plan": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_semantic_plan02.json",
+    "sha256": "227eb43be99ff4f040a27b6ea080af1e31f5314291330d181653986936667c6f",
+    "bytes": 125237
+  },
+  "revised_map": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_semantic_plan02.tsv",
+    "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+    "bytes": 24753
+  },
+  "before": {
+    "owner": "WorldMap_PrepareShipLineTravel",
+    "scope": "local:WorldMap_PrepareShipLineTravel:line16",
+    "old": "k",
+    "new": "destinationAreaId",
+    "evidence": "Actual9/10 selection (saved area9 chooses10, every other chooses9); does not update saved area.",
+    "CLI_declarations": [
+      {
+        "owner": "WorldMap_PrepareShipLineTravel",
+        "scope": "local:WorldMap_PrepareShipLineTravel:line16",
+        "old": "k",
+        "type": "s32"
+      }
+    ],
+    "physical_associated_tags": 0,
+    "field_span": null
+  },
+  "after": {
+    "owner": "WorldMap_PrepareShipLineTravel",
+    "scope": "local:WorldMap_PrepareShipLineTravel:line16",
+    "old": "k",
+    "new": "selectedAreaId",
+    "evidence": "Selects area10 when saved area9, otherwise9, solely to position both slots and initialize scroll; does not update saved area or prove arrival destination.",
+    "CLI_declarations": [
+      {
+        "owner": "WorldMap_PrepareShipLineTravel",
+        "scope": "local:WorldMap_PrepareShipLineTravel:line16",
+        "old": "k",
+        "type": "s32"
+      }
+    ],
+    "physical_associated_tags": 0,
+    "field_span": null
+  },
+  "all_other_152_rows_exact": true,
+  "primary_count_unchanged": 153,
+  "associated_tag_rows_unchanged": 15,
+  "same_exact_current_files_and_scopes": true,
+  "scroll_support": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_scroll_support_briefs.json",
+    "sha256": "0397747e229be3f0c357954d51def3f397fae76225e70bb83cf752326b40a1e5",
+    "bytes": 991
+  },
+  "clarification": {
+    "path": "build/research/names/naming-pass1/worldmap_locals_01_endpoint_scroll_clarification.json",
+    "sha256": "0f900dba11a0c30ec261fd0637f3ff8d892858f08d23741eb02e003cfdd7e9e3",
+    "bytes": 2948
+  },
+  "reviewer_agreement": "Review8 explicitly agreed selectedAreaId with this exact bounded reason; final early GO awaits these revised pins.",
+  "source_variants_compiler_or_production_actions": 0
+}

@@ -1,0 +1,154 @@
+function_symbol	scope	old	new	evidence
+WorldMap_ResetCursorToArea	type	P	WorldMapPointAccess	Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.
+WorldMap_ResetCursorToArea	type	Q	WorldMapCursorSlotAccess	Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.
+WorldMap_ResetCursorToArea	type	G	WorldMapCursorResetAccess	Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.
+WorldMap_ResetCursorToArea	param:WorldMap_ResetCursorToArea	idx	areaIndex	Index into the actual gWorldMapAreaPointIndices table; unused a remains raw.
+WorldMap_ResetCursorToArea	field:G.p	p	pointData	Same WorldMap_Init-produced resource pointer; point array starts at resource+8, with existing raw header kept.
+WorldMap_ResetCursorToArea	field:G.q	q	cursorSlot	Exact cursor slot at singleton+1bc; distinct from marker+1c0.
+WorldMap_ResetCursorToArea	local:WorldMap_ResetCursorToArea:line13	t	areaPoints	Pointer at pointData+8 interpreted through the exact signed16 pair view.
+WorldMap_ResetCursorToArea	local:WorldMap_ResetCursorToArea:line14	g	worldMap	Local alias of gWorldMap; no owned-allocation claim.
+WorldMap_ResetCursorToArea	local:WorldMap_ResetCursorToArea:line15	k	pointIndex	Actual signed8 area-to-point mapping result used to index the signed point pairs.
+WorldMap_ResetCursorToArea	local:WorldMap_ResetCursorToArea:line16	q	cursorSlot	Alias of singleton cursor slot+1bc; x/y written and existing b/z reset without new meaning for those fields.
+WorldMap_ResetMarkerToCurrentArea	type	Pt	WorldMapPointAccess	Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.
+WorldMap_ResetMarkerToCurrentArea	type	V	WorldMapMarkerSlotAccess	Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.
+WorldMap_ResetMarkerToCurrentArea	type	D	WorldMapPointDataAccess	Resource-prefix view with existing8 raw bytes and declared one point; pts[1] remains partial, not an inferred total array extent.
+WorldMap_ResetMarkerToCurrentArea	type	G	WorldMapMarkerResetAccess	Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.
+WorldMap_ResetMarkerToCurrentArea	field:G.d	d	pointData	Same singleton point-data pointer; exact declared pointer only.
+WorldMap_ResetMarkerToCurrentArea	field:G.v	v	markerSlot	Exact marker slot at singleton+1c0, moved along world route and reset after travel; not cursor+1bc.
+WorldMap_ResetMarkerToCurrentArea	local:WorldMap_ResetMarkerToCurrentArea:line13	i	pointIndex	Mapping of saved area byte0x16 through gWorldMapAreaPointIndices.
+WorldMap_ResetMarkerToCurrentArea	local:WorldMap_ResetMarkerToCurrentArea:line14	g	worldMap	Alias of gWorldMap.
+WorldMap_ResetMarkerToCurrentArea	local:WorldMap_ResetMarkerToCurrentArea:line15	v	markerSlot	Alias of singleton+1c0; only exact x/y span named.
+WorldMap_ResetMarkerToCurrentArea	local:WorldMap_ResetMarkerToCurrentArea:line17	q	areaPoint	Address of the selected point; existing pts and component x/y stay useful.
+WorldMap_MoveCursorToArea	type	P	WorldMapPointAccess	Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.
+WorldMap_MoveCursorToArea	type	D	WorldMapCursorSlotAccess	Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.
+WorldMap_MoveCursorToArea	type	G	WorldMapCursorMoveAccess	Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.
+WorldMap_MoveCursorToArea	param:WorldMap_MoveCursorToArea	a	areaIndex	Actual index into gWorldMapAreaPointIndices; no additional validation or truncation introduced.
+WorldMap_MoveCursorToArea	field:D.f4	f4	x	Whole signed32 cursor X written from selected signed16 point X shifted12.
+WorldMap_MoveCursorToArea	field:D.f8	f8	y	Whole signed32 cursor Y written from selected signed16 point Y shifted12.
+WorldMap_MoveCursorToArea	field:G.fd8	fd8	pointData	Pointer used only as base of point table at+8; raw prefix retained.
+WorldMap_MoveCursorToArea	field:G.f1bc	f1bc	cursorSlot	Exact cursor pointer distinct from marker at+1c0.
+WorldMap_MoveCursorToArea	local:WorldMap_MoveCursorToArea:line14	i	pointIndex	Actual area-index mapping result.
+WorldMap_MoveCursorToArea	local:WorldMap_MoveCursorToArea:line15	b	pointBytes	Raw byte address pointData+8; mixed cast/index expressions remain exact.
+WorldMap_MoveCursorToArea	local:WorldMap_MoveCursorToArea:line16	d	cursorSlot	Local pointer loaded from singleton+1bc.
+WorldMap_MoveCursorToArea	local:WorldMap_MoveCursorToArea:line17	p	areaPoint	Selected signed16 pair from exact pointBytes base.
+WorldMap_ResetNodeEntryPositions	type	O	WorldMapCursorSlotAccess	Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.
+WorldMap_ResetNodeEntryPositions	type	G	WorldMapNodePositionAccess	Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.
+WorldMap_ResetNodeEntryPositions	param:WorldMap_ResetNodeEntryPositions	sel	selectedNodeIndex	Only the matching loaded entry index snaps the cursor; all entries restore their coordinates.
+WorldMap_ResetNodeEntryPositions	field:G.o	o	cursorSlot	Exact cursor slot pointer; marker unaffected.
+WorldMap_ResetNodeEntryPositions	field:G.e	e	nodeEntries	WorldMap_LoadAreaMap produces0x30-byte loaded node records; byte pointer type and all original arithmetic preserved.
+WorldMap_ResetNodeEntryPositions	field:G.n	n	nodeEntryCount	Signed32 count paired with the loaded node entry pointer and used as loop bound.
+WorldMap_ResetNodeEntryPositions	local:WorldMap_ResetNodeEntryPositions:line13	e	nodeEntries	Byte pointer to loaded0x30-byte node records; writes current X/Y from base X/Y.
+WorldMap_ResetNodeEntryPositions	local:WorldMap_ResetNodeEntryPositions:line14	o	cursorSlot	Actual+1bc slot receives selected entry coordinates shifted12.
+WorldMap_TestReciprocalAreaLink	type	A8	WorldMapAreaNodeRangeAccess	Partial8-byte area row; existing first/last bytes provide inclusive node range; other bytes opaque.
+WorldMap_TestReciprocalAreaLink	type	B18	WorldMapNodeLinkAccess	Partial24-byte node row, only byte+3 used as area link; other23 bytes opaque.
+WorldMap_TestReciprocalAreaLink	type	St	WorldMapAreaLinkAccess	Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.
+WorldMap_TestReciprocalAreaLink	param:WorldMap_TestReciprocalAreaLink	p0	firstAreaIndex	First zero-based endpoint; original+1 maps it to the area row/link identifier.
+WorldMap_TestReciprocalAreaLink	param:WorldMap_TestReciprocalAreaLink	q0	secondAreaIndex	Second zero-based endpoint; original+1 maps it to the area row/link identifier.
+WorldMap_TestReciprocalAreaLink	field:St.a	a	areaNodeRanges	Actual area-table pointer; each8-byte row supplies first/last node indices, no broader row meanings.
+WorldMap_TestReciprocalAreaLink	field:St.b	b	nodeLinks	Actual24-byte node-table pointer whose byte+3 is compared as an area link.
+WorldMap_TestReciprocalAreaLink	local:WorldMap_TestReciprocalAreaLink:line12	p	firstAreaId	Original firstAreaIndex+1 value used for the return link comparison.
+WorldMap_TestReciprocalAreaLink	local:WorldMap_TestReciprocalAreaLink:line11	q	secondAreaId	Original secondAreaIndex+1 value used for outgoing link comparison.
+WorldMap_TestReciprocalAreaLink	local:WorldMap_TestReciprocalAreaLink:line13	pa	firstAreaRange	Volatile pointer to first area row; first/last and volatile type stay exact.
+WorldMap_TestReciprocalAreaLink	local:WorldMap_TestReciprocalAreaLink:line23	b	nodeLinks	Actual node table alias used at both outgoing and return node indices.
+WorldMap_TestReciprocalAreaLink	local:WorldMap_TestReciprocalAreaLink:line24	l	outgoingAreaId	Nonzero node link byte compared with secondAreaId; forward save-flag gate remains asymmetric.
+WorldMap_TestReciprocalAreaLink	local:WorldMap_TestReciprocalAreaLink:line26	pb	returnAreaRange	Volatile area row reached through outgoingAreaId; no symmetric flag test inferred.
+WorldMap_TestReciprocalAreaLink	local:WorldMap_TestReciprocalAreaLink:line32	r	returnAreaId	Whole copied link byte tested against firstAreaId; retains original u32 local type.
+WorldMap_FindRoute	type	E	WorldMapRouteEdgeAccess	Partial8-byte route edge view with two signed16 endpoints and raw trailing4bytes.
+WorldMap_FindRoute	type	H	WorldMapRouteHeaderAccess	Two signed32 header members: word-offset calculation and edge loop count; no complete resource-owner assertion.
+WorldMap_FindRoute	type	St	WorldMapRouteSearchAccess	Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.
+WorldMap_FindRoute	field:E.a	a	endpointA	First signed16 route endpoint compared with either requested endpoint; modes determine domain.
+WorldMap_FindRoute	field:E.b	b	endpointB	Second signed16 route endpoint; no universal area/node-domain label across modes.
+WorldMap_FindRoute	field:H.off	off	edgeOffsetWords	Used literally in (u8*)header+8+off*4; no arithmetic or validation change.
+WorldMap_FindRoute	field:H.n	n	edgeCount	Exact signed32 number of8-byte edges searched by both raw modes.
+WorldMap_FindRoute	field:St.n	n	edgeCount	Count assigned header.edgeCount alongside edge pointer at+7de8 before search worker call.
+WorldMap_FindRoute	param:WorldMap_FindRoute	h	routeHeader	Header whose exact offset/count fields locate and bound edge table.
+WorldMap_FindRoute	param:WorldMap_FindRoute	a	endpointA	Requested first route endpoint across both modes; no single area/node category assumed.
+WorldMap_FindRoute	param:WorldMap_FindRoute	b	endpointB	Requested second route endpoint across both modes; raw mode/off preserved.
+WorldMap_FindRoute	local:WorldMap_FindRoute:line15	e	routeEdges	Pointer computed from header+8+wordOffset*4; same8-byte edge view.
+WorldMap_PrepareShipLineTravel	type	T	WorldMapPointAccess	Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.
+WorldMap_PrepareShipLineTravel	type	P	WorldMapTravelSlotAccess	Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.
+WorldMap_PrepareShipLineTravel	type	S	WorldMapShipPreparationAccess	Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.
+WorldMap_PrepareShipLineTravel	field:S.tbl	tbl	pointData	Actual resource pointer; point pairs start+8. Header bytes remain raw.
+WorldMap_PrepareShipLineTravel	field:S.ox	ox	scrollX	Existing signed32 scroll X, set from point X+0x80 shifted12 before actual scroll clamps.
+WorldMap_PrepareShipLineTravel	field:S.oy	oy	scrollY	Existing signed32 scroll Y cleared before actual scroll clamps.
+WorldMap_PrepareShipLineTravel	field:S.p	p	cursorSlot	Exact+1bc cursor slot; field z at+50 remains opaque despite zero store.
+WorldMap_PrepareShipLineTravel	field:S.q	q	markerSlot	Exact+1c0 marker slot copied into cursor coordinates; saved area not changed.
+WorldMap_PrepareShipLineTravel	local:WorldMap_PrepareShipLineTravel:line16	k	selectedAreaId	Selects area10 when saved area9, otherwise9, solely to position both slots and initialize scroll; does not update saved area or prove arrival destination.
+WorldMap_PrepareShipLineTravel	local:WorldMap_PrepareShipLineTravel:line17	v	pointIndex	Actual gWorldMapAreaPointIndices mapping result for selected9/10 destination.
+WorldMap_PrepareShipLineTravel	local:WorldMap_PrepareShipLineTravel:line18	t	areaPoints	Signed16 pair array at pointData+8.
+WorldMap_TravelAreaRoute	type	Seg	WorldMapRouteSegmentAccess	Four signed16 fields consumed as two endpoint indices and inclusive point-index bounds.
+WorldMap_TravelAreaRoute	type	Pt	WorldMapPointAccess	Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.
+WorldMap_TravelAreaRoute	type	E	WorldMapAreaNodeTravelAccess	Partial0x30 loaded node record: kind and raw+24 word; no full record taxonomy.
+WorldMap_TravelAreaRoute	type	E2	WorldMapNodeWordAccess	Stride0x30 view starting at loaded node+24; word semantics remain opaque.
+WorldMap_TravelAreaRoute	type	Q	WorldMapAreaTravelSlotAccess	Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.
+WorldMap_TravelAreaRoute	type	G	WorldMapAreaTravelAccess	Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.
+WorldMap_TravelAreaRoute	field:Seg.h0	h0	endpointA	Actual signed16 segment member; endpoint match chooses forward/reverse traversal of inclusive point-index bounds.
+WorldMap_TravelAreaRoute	field:Seg.h2	h2	endpointB	Actual signed16 segment member; endpoint match chooses forward/reverse traversal of inclusive point-index bounds.
+WorldMap_TravelAreaRoute	field:Seg.h4	h4	firstPointIndex	Actual signed16 segment member; endpoint match chooses forward/reverse traversal of inclusive point-index bounds.
+WorldMap_TravelAreaRoute	field:Seg.h6	h6	lastPointIndex	Actual signed16 segment member; endpoint match chooses forward/reverse traversal of inclusive point-index bounds.
+WorldMap_TravelAreaRoute	field:Q.w4	w4	x	Signed32 slot X receives current spline evaluation scaled4096.
+WorldMap_TravelAreaRoute	field:Q.w8	w8	y	Signed32 slot Y receives current spline evaluation scaled4096.
+WorldMap_TravelAreaRoute	field:G.p1c4	p1c4	areaTravelSlot	Exact allocated travel effect slot used for area movement; distinct from+1bc cursor and+1c0 world marker.
+WorldMap_TravelAreaRoute	field:G.ents	ents	nodeEntries	Loaded0x30-byte node table from LoadAreaMap; existing E partial view and raw+24 remain.
+WorldMap_TravelAreaRoute	param:WorldMap_TravelAreaRoute	a	context	Raw u32* context whose fourth word is cast to void(*)(u32) and called; no prototype/ABI or wait-kind repair.
+WorldMap_TravelAreaRoute	param:WorldMap_TravelAreaRoute	cur	currentNodeIndex	Loaded-node index used to select the segment endpoint, then updated to its other endpoint.
+WorldMap_TravelAreaRoute	param:WorldMap_TravelAreaRoute	add	nodeIndexOffset	Added exactly to local currentNodeIndex for saved node byte/flag-bank forwarding; no policy category inferred.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line38	segs	routeSegments	8-byte segment table at original base+hdr[0]; header/base argument spellings preserved.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line39	last	lastUpdateDistance	Cumulative distance snapshot updated only when accumulatedDistance-last reaches4096.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line40	flag	stopRequested	Set on tested input bit2 and checked only after arrival/event processing; not an immediate stop guarantee.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line49	cm	splineSegmentCount	Current copied point count minus1 bounds the240-samples-per-segment loop.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line51	sg	routeSegment	Selected8-byte segment through existing raw route sequence.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line52	g	worldMap	Alias of singleton; partial type/view unchanged.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line53	acc	accumulatedDistance	Sum of Euclidean distances between successive sampled scaled spline points.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line54	v	nodeEffectKind	Taken from existing cached byte, falling back to loaded node.kind; numeric10/11 meanings remain opaque.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line55	c4	globalNodeIndex	Exact currentNodeIndex+nodeIndexOffset result forwarded to byte0x15 and existing flag helper; truncation preserved.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line93	q	areaTravelSlot	Actual+1c4 slot alias; raw w48 meaning remains unclassified.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line93	e2	nodeWord	Stride0x30 view of node+24; only the copied word role is named, not its numeric meaning.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line93	old	previousSlotValue	Original raw slot+48 signed32 value used for max comparison; no height/priority meaning asserted.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line93	w	nodeValue	Original node+24 signed32 value used for comparison; numeric policy remains opaque.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line107	q	areaTravelSlot	Actual+1c4 slot alias receiving scaled spline X/Y.
+WorldMap_TravelAreaRoute	local:WorldMap_TravelAreaRoute:line108	r4	pressedButtons	Actual Pad_GetPressed result, with existing touch-bit2 overwrite; no button identity inferred.
+WorldMap_TravelWorldRoute	type	Ed	WorldMapRouteSegmentAccess	Exact8-byte segment view; endpoints and inclusive point indices from actual route traversal.
+WorldMap_TravelWorldRoute	type	Pt	WorldMapPointAccess	Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.
+WorldMap_TravelWorldRoute	type	A8	WorldMapAreaNodeRangeAccess	Partial8-byte area row with inclusive first/last node range; opaque bytes retained.
+WorldMap_TravelWorldRoute	type	B18	WorldMapNodeLinkAccess	Partial24-byte node row with link byte+3; opaque bytes retained.
+WorldMap_TravelWorldRoute	type	Ctx	WorldMapTravelContextAccess	Partial context view; existing three unknown pointers and void(s32) callback remain exact; no callback operand meanings assigned.
+WorldMap_TravelWorldRoute	field:Ed.a	a	endpointA	Whole signed16 member: endpoint comparison chooses inclusive forward/reverse point-index traversal.
+WorldMap_TravelWorldRoute	field:Ed.b	b	endpointB	Whole signed16 member: endpoint comparison chooses inclusive forward/reverse point-index traversal.
+WorldMap_TravelWorldRoute	field:Ed.c	c	firstPointIndex	Whole signed16 member: endpoint comparison chooses inclusive forward/reverse point-index traversal.
+WorldMap_TravelWorldRoute	field:Ed.d	d	lastPointIndex	Whole signed16 member: endpoint comparison chooses inclusive forward/reverse point-index traversal.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line32	n	splineSegmentCount	Copied point count minus1, used only for sample loop bound.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line39	acc	accumulatedDistance	Sum of Euclidean distances between successive scaled spline samples.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line40	curOther	previousPointIndex	Segment endpoint being left, used+1 to find the reciprocal node link after arrival.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line41	cur	currentPointIndex	Starts as saved area then mapped through areaPointIndices before endpoint comparisons; updated to reached endpoint. Initial mixed initialization remains exact.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line42	t	routeStepIndex	Original signed-long index of selected route edge sequence; signedness preserved.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line43	base1	routeSegmentBytes	Raw address after resource header plus word offset; exact original byte arithmetic retained.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line46	last	lastUpdateDistance	Accumulated distance snapshot at most recent emitted marker/callback update.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line47	done	stopRequested	Set on tested input bit2; finishes current segment before exiting route and returns done==0.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line48	tbl	routeData	Raw resource header pointer at singleton+d8; no inferred total resource extent.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line49	r1	pointIndex	Point-pair index advancing or retreating between inclusive segment bounds.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line50	e	routeSegment	Selected8-byte route segment.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line113	r	pressedButtons	Pad_GetPressed result plus existing touch overwrite; original button mask retained.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line133	t1	reachedAreaId	currentPointIndex+1, truncated to saved byte0x16 before range lookup; original mapping assumptions unchanged.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line134	b18	nodeLinks	Actual24-byte node table used to match link back to previous endpoint.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line135	q	nodeIndex	Index through reached area inclusive node range; save byte0x15 receives its original u8 truncation.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line136	a8	areaNodeRange	Reached area8-byte row supplying inclusive first/last node range.
+WorldMap_TravelWorldRoute	local:WorldMap_TravelWorldRoute:line137	S	worldMap	Local singleton byte pointer; no macro definition/free capture refers to this S spelling.
+WorldMap_ShipLineTravelTask	type	Ed	WorldMapShipSegmentAccess	8-byte ship segment view; first two endpoint fields unused and remain raw, last two signed16 fields bound the copied points.
+WorldMap_ShipLineTravelTask	type	Pt	WorldMapPointAccess	Exact two signed16 point components consumed as X/Y and shifted12 into the cursor/marker fields; no coordinate-unit reinterpretation.
+WorldMap_ShipLineTravelTask	type	Q	WorldMapTravelSlotAccess	Private partial view of the allocated effect slot whose+4/+8 signed32 components are written by the certified movement/reset consumers; no fullslot extent claim.
+WorldMap_ShipLineTravelTask	type	G	WorldMapShipTravelAccess	Private partial access view of the actual gWorldMap singleton; padding and unproved members stay unchanged, no complete-owner type claim.
+WorldMap_ShipLineTravelTask	field:Ed.c	c	firstPointIndex	Signed16 first inclusive point index used to copy ship spline control points.
+WorldMap_ShipLineTravelTask	field:Ed.d	d	lastPointIndex	Signed16 last inclusive point index used to terminate control-point copy.
+WorldMap_ShipLineTravelTask	field:G.tbl	tbl	routeData	Actual ship route resource pointer; existing header indexing and total resource extent unchanged.
+WorldMap_ShipLineTravelTask	field:G.p	p	cursorSlot	Cursor slot receives same scaled spline coordinates as marker.
+WorldMap_ShipLineTravelTask	field:G.q	q	markerSlot	Marker slot receives scaled spline coordinates then copied into cursor; callback ABI unchanged.
+WorldMap_ShipLineTravelTask	local:WorldMap_ShipLineTravelTask:line34	t	routeData	Local header pointer from singleton+e4; exact signed32 pointer type retained.
+WorldMap_ShipLineTravelTask	local:WorldMap_ShipLineTravelTask:line35	e	routeSegment	First ship8-byte segment at exact header offset.
+WorldMap_ShipLineTravelTask	local:WorldMap_ShipLineTravelTask:line38	n	lastPointIndex	Zero-based final copied point index; n+1 is point count, n controls spline interval count. No off-by-one repair.
+WorldMap_ShipLineTravelTask	local:WorldMap_ShipLineTravelTask:line39	acc	accumulatedDistance	Sum of Euclidean distances between successive scaled spline samples.
+WorldMap_ShipLineTravelTask	local:WorldMap_ShipLineTravelTask:line40	flag	firstUpdateHandled	Initially0; set1 when first emitted movement update runs the existing callback/UI sequence. No hidden callee policy inferred.
+WorldMap_ShipLineTravelTask	local:WorldMap_ShipLineTravelTask:line41	last	lastUpdateDistance	Distance snapshot when a movement update is emitted.
+WorldMap_ShipLineTravelTask	local:WorldMap_ShipLineTravelTask:line44	fn	splineSegmentCount	Float conversion of lastPointIndex used in reverse spline parameter calculation; original float type unchanged.
+WorldMap_ShipLineTravelTask	local:WorldMap_ShipLineTravelTask:line45	cnt	movementUpdateCount	Counts emitted movement updates and controls original modulo3 sound, not frame/time units.
+WorldMap_ShipLineTravelTask	local:WorldMap_ShipLineTravelTask:line46	g	worldMap	Local singleton alias; existing partial view and opaque spans unchanged.

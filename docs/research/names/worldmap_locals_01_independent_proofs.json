@@ -1,0 +1,3898 @@
+{
+  "status": "PASS_EXACT_WORLD_MAP153_SCOPE_CLOSED_IDENTIFIER_PROJECTION",
+  "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+  "script": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/worldmap_locals_01_independent_final_check.py",
+    "sha256": "1bf3fcd2767bd3c72a96adff34ac0853d783a39355cb3135b5e05174c0bc2974",
+    "bytes": 8241
+  },
+  "inputs": [
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/worldmap_locals_01_semantic_plan02.tsv",
+      "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+      "bytes": 24753
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/worldmap_locals_01_semantic_plan02.json",
+      "sha256": "227eb43be99ff4f040a27b6ea080af1e31f5314291330d181653986936667c6f",
+      "bytes": 125237
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/worldmap_locals_01_independent_early_verdict.json",
+      "sha256": "563a0aa15c0f953920cfd31b95fe5bca9bf010da8d624d8df2c6531030bb1d00",
+      "bytes": 1687
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/worldmap_locals_01_independent_early_proofs.json",
+      "sha256": "ca7a3d89ac8bd6fd3cf0df3ae39cec976c9c68011727387ff1cef43b0bd7c277",
+      "bytes": 38522
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/worldmap_locals_01_rebind_check_receipt.json",
+      "sha256": "5984cdf05aefcfdbade3b74193f7493fa5a07a8aceaaefea188890a7050c75de",
+      "bytes": 3975
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/worldmap_locals_01_rebind_check.log",
+      "sha256": "350ea3ed9a294adc9ee1451faf827f147f6c2557b0c67838fd1225018395c663",
+      "bytes": 79
+    }
+  ],
+  "files": [
+    {
+      "owner": "WorldMap_ResetCursorToArea",
+      "original": {
+        "path": "src/ov003/WorldMap_ResetCursorToArea.c",
+        "sha256": "0be9e1093bf6adec3f25eecfb381a3329384156aa4afa099841391ad39308b8e",
+        "bytes": 611
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_ResetCursorToArea.c",
+        "sha256": "2b8fe291686d32e73ca07406183f96d8a16527cf8da61ff1fb2a47789f504291",
+        "bytes": 1006
+      },
+      "identifier_edits": 33,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [],
+      "held_CLI_rows": 11,
+      "changes": [
+        {
+          "offset": 109,
+          "old": "P",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 166,
+          "old": "Q",
+          "new": "WorldMapCursorSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 204,
+          "old": "p",
+          "new": "pointData",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 230,
+          "old": "Q",
+          "new": "WorldMapCursorSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 233,
+          "old": "q",
+          "new": "cursorSlot",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 238,
+          "old": "G",
+          "new": "WorldMapCursorResetAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 248,
+          "old": "G",
+          "new": "WorldMapCursorResetAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 351,
+          "old": "idx",
+          "new": "areaIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 362,
+          "old": "P",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 365,
+          "old": "t",
+          "new": "areaPoints",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 372,
+          "old": "G",
+          "new": "WorldMapCursorResetAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 375,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 386,
+          "old": "k",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 393,
+          "old": "Q",
+          "new": "WorldMapCursorSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 396,
+          "old": "q",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 417,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 450,
+          "old": "t",
+          "new": "areaPoints",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 455,
+          "old": "P",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 460,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 463,
+          "old": "p",
+          "new": "pointData",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 475,
+          "old": "k",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 505,
+          "old": "idx",
+          "new": "areaIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 515,
+          "old": "q",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 519,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 522,
+          "old": "q",
+          "new": "cursorSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 529,
+          "old": "q",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 546,
+          "old": "q",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 553,
+          "old": "t",
+          "new": "areaPoints",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 555,
+          "old": "k",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 571,
+          "old": "q",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 578,
+          "old": "t",
+          "new": "areaPoints",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 580,
+          "old": "k",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 596,
+          "old": "q",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_ResetMarkerToCurrentArea",
+      "original": {
+        "path": "src/ov003/WorldMap_ResetMarkerToCurrentArea.c",
+        "sha256": "17cc2dfb9281283a358f2f9df8f71ed05ee5031de43d2416966c3cdef91b5886",
+        "bytes": 605
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_ResetMarkerToCurrentArea.c",
+        "sha256": "2cff98bd0546f718c7dd7b4aa79b0af4252e7e8b4d5e4985cb3285f802e0a0cc",
+        "bytes": 1077
+      },
+      "identifier_edits": 32,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [],
+      "held_CLI_rows": 11,
+      "changes": [
+        {
+          "offset": 35,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 56,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 75,
+          "old": "V",
+          "new": "WorldMapMarkerSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 104,
+          "old": "V",
+          "new": "WorldMapMarkerSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 122,
+          "old": "D",
+          "new": "WorldMapPointDataAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 137,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 150,
+          "old": "D",
+          "new": "WorldMapPointDataAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 168,
+          "old": "G",
+          "new": "WorldMapMarkerResetAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 187,
+          "old": "D",
+          "new": "WorldMapPointDataAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 190,
+          "old": "d",
+          "new": "pointData",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 216,
+          "old": "V",
+          "new": "WorldMapMarkerSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 219,
+          "old": "v",
+          "new": "markerSlot",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 224,
+          "old": "G",
+          "new": "WorldMapMarkerResetAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 234,
+          "old": "G",
+          "new": "WorldMapMarkerResetAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 387,
+          "old": "i",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 454,
+          "old": "G",
+          "new": "WorldMapMarkerResetAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 457,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 476,
+          "old": "V",
+          "new": "WorldMapMarkerSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 479,
+          "old": "v",
+          "new": "markerSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 483,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 486,
+          "old": "v",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 493,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 503,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 506,
+          "old": "d",
+          "new": "pointData",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 518,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 522,
+          "old": "q",
+          "new": "areaPoint",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 529,
+          "old": "v",
+          "new": "markerSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 540,
+          "old": "i",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 556,
+          "old": "q",
+          "new": "areaPoint",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 565,
+          "old": "i",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 584,
+          "old": "v",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 591,
+          "old": "q",
+          "new": "areaPoint",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_MoveCursorToArea",
+      "original": {
+        "path": "src/ov003/WorldMap_MoveCursorToArea.c",
+        "sha256": "41d43a76299d63fa175ce201af95408cfb3c7df6c14145cf28c785d429ccb8d8",
+        "bytes": 493
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_MoveCursorToArea.c",
+        "sha256": "d180c598a34321c913075151d56c01f5b182ccb62e4e1a40fba9b10520a7c876",
+        "bytes": 815
+      },
+      "identifier_edits": 30,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [],
+      "held_CLI_rows": 5,
+      "changes": [
+        {
+          "offset": 49,
+          "old": "P",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 84,
+          "old": "f4",
+          "new": "x",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 88,
+          "old": "f8",
+          "new": "y",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 94,
+          "old": "D",
+          "new": "WorldMapCursorSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 112,
+          "old": "G",
+          "new": "WorldMapCursorMoveAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 139,
+          "old": "fd8",
+          "new": "pointData",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 171,
+          "old": "D",
+          "new": "WorldMapCursorSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 174,
+          "old": "f1bc",
+          "new": "cursorSlot",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 182,
+          "old": "G",
+          "new": "WorldMapCursorMoveAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 192,
+          "old": "G",
+          "new": "WorldMapCursorMoveAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 281,
+          "old": "a",
+          "new": "areaIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 294,
+          "old": "i",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 324,
+          "old": "a",
+          "new": "areaIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 336,
+          "old": "b",
+          "new": "pointBytes",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 351,
+          "old": "fd8",
+          "new": "pointData",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 364,
+          "old": "D",
+          "new": "WorldMapCursorSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 367,
+          "old": "d",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 382,
+          "old": "f1bc",
+          "new": "cursorSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 392,
+          "old": "P",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 395,
+          "old": "p",
+          "new": "areaPoint",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 400,
+          "old": "P",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 404,
+          "old": "b",
+          "new": "pointBytes",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 408,
+          "old": "i",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 415,
+          "old": "d",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 418,
+          "old": "f4",
+          "new": "x",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 432,
+          "old": "b",
+          "new": "pointBytes",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 437,
+          "old": "i",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 468,
+          "old": "f1bc",
+          "new": "cursorSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 474,
+          "old": "f8",
+          "new": "y",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 479,
+          "old": "p",
+          "new": "areaPoint",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_ResetNodeEntryPositions",
+      "original": {
+        "path": "src/ov003/WorldMap_ResetNodeEntryPositions.c",
+        "sha256": "d646917f49dece071312814396e6beb3a02f3f58eb94b9f4903eb89c3ca09d33",
+        "bytes": 800
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_ResetNodeEntryPositions.c",
+        "sha256": "3b694ae50670b32e361c2e227b5269c84a4618657634970fbe6260d7077374de",
+        "bytes": 1147
+      },
+      "identifier_edits": 27,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [],
+      "held_CLI_rows": 7,
+      "changes": [
+        {
+          "offset": 63,
+          "old": "O",
+          "new": "WorldMapCursorSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 98,
+          "old": "O",
+          "new": "WorldMapCursorSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 101,
+          "old": "o",
+          "new": "cursorSlot",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 133,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 140,
+          "old": "n",
+          "new": "nodeEntryCount",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 145,
+          "old": "G",
+          "new": "WorldMapNodePositionAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 155,
+          "old": "G",
+          "new": "WorldMapNodePositionAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 273,
+          "old": "sel",
+          "new": "selectedNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 310,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 317,
+          "old": "O",
+          "new": "WorldMapCursorSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 320,
+          "old": "o",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 327,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 342,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 349,
+          "old": "o",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 364,
+          "old": "o",
+          "new": "cursorSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 386,
+          "old": "n",
+          "new": "nodeEntryCount",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 434,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 463,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 492,
+          "old": "sel",
+          "new": "selectedNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 521,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 550,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 602,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 631,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 661,
+          "old": "o",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 677,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 710,
+          "old": "o",
+          "new": "cursorSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 726,
+          "old": "e",
+          "new": "nodeEntries",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_TravelAreaRoute",
+      "original": {
+        "path": "src/ov003/WorldMap_TravelAreaRoute.c",
+        "sha256": "dcac63bbf25113243a05d358885e0869cea03d1b8b2c9bc22310e11520cfd1f2",
+        "bytes": 5101
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_TravelAreaRoute.c",
+        "sha256": "8c3c643be4db39d162110865cca8ce494b262d53a13fea3e402681f6814c25cb",
+        "bytes": 6802
+      },
+      "identifier_edits": 132,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [],
+      "held_CLI_rows": 72,
+      "changes": [
+        {
+          "offset": 121,
+          "old": "Seg",
+          "new": "WorldMapRouteSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 131,
+          "old": "h0",
+          "new": "endpointA",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 135,
+          "old": "h2",
+          "new": "endpointB",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 139,
+          "old": "h4",
+          "new": "firstPointIndex",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 143,
+          "old": "h6",
+          "new": "lastPointIndex",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 149,
+          "old": "Seg",
+          "new": "WorldMapRouteSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 169,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 186,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 205,
+          "old": "E",
+          "new": "WorldMapAreaNodeTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 288,
+          "old": "E",
+          "new": "WorldMapAreaNodeTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 306,
+          "old": "E2",
+          "new": "WorldMapNodeWordAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 334,
+          "old": "E2",
+          "new": "WorldMapNodeWordAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 353,
+          "old": "Q",
+          "new": "WorldMapAreaTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 369,
+          "old": "w4",
+          "new": "x",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 377,
+          "old": "w8",
+          "new": "y",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 412,
+          "old": "Q",
+          "new": "WorldMapAreaTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 430,
+          "old": "G",
+          "new": "WorldMapAreaTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 518,
+          "old": "Q",
+          "new": "WorldMapAreaTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 521,
+          "old": "p1c4",
+          "new": "areaTravelSlot",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 774,
+          "old": "E",
+          "new": "WorldMapAreaNodeTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 777,
+          "old": "ents",
+          "new": "nodeEntries",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 785,
+          "old": "G",
+          "new": "WorldMapAreaTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 795,
+          "old": "G",
+          "new": "WorldMapAreaTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1533,
+          "old": "a",
+          "new": "context",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1561,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1582,
+          "old": "add",
+          "new": "nodeIndexOffset",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1604,
+          "old": "Seg",
+          "new": "WorldMapRouteSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1609,
+          "old": "segs",
+          "new": "routeSegments",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1633,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1647,
+          "old": "flag",
+          "new": "stopRequested",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1672,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1685,
+          "old": "segs",
+          "new": "routeSegments",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1693,
+          "old": "Seg",
+          "new": "WorldMapRouteSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1727,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1733,
+          "old": "segs",
+          "new": "routeSegments",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1801,
+          "old": "cm",
+          "new": "splineSegmentCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1828,
+          "old": "Seg",
+          "new": "WorldMapRouteSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1833,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1845,
+          "old": "G",
+          "new": "WorldMapAreaTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1848,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1873,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1890,
+          "old": "v",
+          "new": "nodeEffectKind",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1905,
+          "old": "c4",
+          "new": "globalNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1937,
+          "old": "a",
+          "new": "context",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1955,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1961,
+          "old": "segs",
+          "new": "routeSegments",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2039,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2043,
+          "old": "h0",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2049,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2072,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2076,
+          "old": "h4",
+          "new": "firstPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2218,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2222,
+          "old": "h6",
+          "new": "lastPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2335,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2341,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2345,
+          "old": "h2",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2368,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2372,
+          "old": "h2",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2378,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2401,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2405,
+          "old": "h6",
+          "new": "lastPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2547,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2551,
+          "old": "h4",
+          "new": "firstPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2664,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2670,
+          "old": "sg",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2674,
+          "old": "h0",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2894,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2917,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2934,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2952,
+          "old": "cm",
+          "new": "splineSegmentCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2957,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2997,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3054,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3091,
+          "old": "Q",
+          "new": "WorldMapAreaTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 3094,
+          "old": "q",
+          "new": "areaTravelSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3098,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3101,
+          "old": "p1c4",
+          "new": "areaTravelSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 3107,
+          "old": "E2",
+          "new": "WorldMapNodeWordAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 3111,
+          "old": "e2",
+          "new": "nodeWord",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3119,
+          "old": "E2",
+          "new": "WorldMapNodeWordAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 3130,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3133,
+          "old": "ents",
+          "new": "nodeEntries",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 3147,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3157,
+          "old": "old",
+          "new": "previousSlotValue",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3163,
+          "old": "q",
+          "new": "areaTravelSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3175,
+          "old": "w",
+          "new": "nodeValue",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3179,
+          "old": "e2",
+          "new": "nodeWord",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3190,
+          "old": "old",
+          "new": "previousSlotValue",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3196,
+          "old": "w",
+          "new": "nodeValue",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3199,
+          "old": "q",
+          "new": "areaTravelSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3208,
+          "old": "w",
+          "new": "nodeValue",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3595,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3601,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3670,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3676,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3711,
+          "old": "Q",
+          "new": "WorldMapAreaTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 3714,
+          "old": "q",
+          "new": "areaTravelSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3737,
+          "old": "r4",
+          "new": "pressedButtons",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3757,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3764,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3916,
+          "old": "q",
+          "new": "areaTravelSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3931,
+          "old": "p1c4",
+          "new": "areaTravelSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 3953,
+          "old": "q",
+          "new": "areaTravelSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3956,
+          "old": "w4",
+          "new": "x",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 3986,
+          "old": "q",
+          "new": "areaTravelSlot",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3989,
+          "old": "w8",
+          "new": "y",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 4019,
+          "old": "r4",
+          "new": "pressedButtons",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4091,
+          "old": "r4",
+          "new": "pressedButtons",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4120,
+          "old": "r4",
+          "new": "pressedButtons",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4199,
+          "old": "flag",
+          "new": "stopRequested",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4259,
+          "old": "a",
+          "new": "context",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4333,
+          "old": "cm",
+          "new": "splineSegmentCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4364,
+          "old": "c4",
+          "new": "globalNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4369,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4375,
+          "old": "add",
+          "new": "nodeIndexOffset",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4399,
+          "old": "p1c4",
+          "new": "areaTravelSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 4422,
+          "old": "ents",
+          "new": "nodeEntries",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 4427,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4463,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4507,
+          "old": "c4",
+          "new": "globalNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4586,
+          "old": "v",
+          "new": "nodeEffectKind",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4606,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4624,
+          "old": "v",
+          "new": "nodeEffectKind",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4632,
+          "old": "v",
+          "new": "nodeEffectKind",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4647,
+          "old": "ents",
+          "new": "nodeEntries",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 4652,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4675,
+          "old": "v",
+          "new": "nodeEffectKind",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4687,
+          "old": "v",
+          "new": "nodeEffectKind",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4717,
+          "old": "c4",
+          "new": "globalNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4758,
+          "old": "a",
+          "new": "context",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4761,
+          "old": "cur",
+          "new": "currentNodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4846,
+          "old": "flag",
+          "new": "stopRequested",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_TravelWorldRoute",
+      "original": {
+        "path": "src/ov003/WorldMap_TravelWorldRoute.c",
+        "sha256": "e8f1f8a57fa6a3fed3df706575e6a13a74ac6ca669e95ba5efa561c1b11e8066",
+        "bytes": 4955
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_TravelWorldRoute.c",
+        "sha256": "d60138b7941c16a628b4c2274516bbcd3982159f702beaf6c42a760172ccf239",
+        "bytes": 6467
+      },
+      "identifier_edits": 123,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [
+        "#define G gWorldMap",
+        "#define W(o) (*(s32 *)(G + (o)))"
+      ],
+      "held_CLI_rows": 46,
+      "changes": [
+        {
+          "offset": 161,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 168,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 175,
+          "old": "c",
+          "new": "firstPointIndex",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 182,
+          "old": "d",
+          "new": "lastPointIndex",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 187,
+          "old": "Ed",
+          "new": "WorldMapRouteSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 224,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 287,
+          "old": "A8",
+          "new": "WorldMapAreaNodeRangeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 343,
+          "old": "B18",
+          "new": "WorldMapNodeLinkAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 414,
+          "old": "Ctx",
+          "new": "WorldMapTravelContextAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 608,
+          "old": "Ctx",
+          "new": "WorldMapTravelContextAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1114,
+          "old": "Ctx",
+          "new": "WorldMapTravelContextAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1262,
+          "old": "Ctx",
+          "new": "WorldMapTravelContextAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1282,
+          "old": "n",
+          "new": "splineSegmentCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1326,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1373,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1386,
+          "old": "curOther",
+          "new": "previousPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1404,
+          "old": "cur",
+          "new": "currentPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1425,
+          "old": "t",
+          "new": "routeStepIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1436,
+          "old": "base1",
+          "new": "routeSegmentBytes",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1483,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1497,
+          "old": "done",
+          "new": "stopRequested",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1512,
+          "old": "tbl",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1525,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1533,
+          "old": "Ed",
+          "new": "WorldMapRouteSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1537,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1544,
+          "old": "cur",
+          "new": "currentPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1586,
+          "old": "tbl",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1617,
+          "old": "done",
+          "new": "stopRequested",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1631,
+          "old": "t",
+          "new": "routeStepIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1642,
+          "old": "base1",
+          "new": "routeSegmentBytes",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1657,
+          "old": "tbl",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1668,
+          "old": "tbl",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1691,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1697,
+          "old": "base1",
+          "new": "routeSegmentBytes",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1705,
+          "old": "tbl",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1722,
+          "old": "cur",
+          "new": "currentPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1754,
+          "old": "cur",
+          "new": "currentPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1847,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1852,
+          "old": "Ed",
+          "new": "WorldMapRouteSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1857,
+          "old": "base1",
+          "new": "routeSegmentBytes",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1876,
+          "old": "t",
+          "new": "routeStepIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1915,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1918,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1923,
+          "old": "cur",
+          "new": "currentPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1942,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1947,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1950,
+          "old": "c",
+          "new": "firstPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2027,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2085,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2112,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2118,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2121,
+          "old": "d",
+          "new": "lastPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2168,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2231,
+          "old": "cur",
+          "new": "currentPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2237,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2240,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2255,
+          "old": "curOther",
+          "new": "previousPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2266,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2269,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2291,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2294,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2299,
+          "old": "cur",
+          "new": "currentPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2318,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2323,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2326,
+          "old": "d",
+          "new": "lastPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2403,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2461,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2488,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2494,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2497,
+          "old": "c",
+          "new": "firstPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2544,
+          "old": "r1",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2607,
+          "old": "cur",
+          "new": "currentPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2613,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2616,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2631,
+          "old": "curOther",
+          "new": "previousPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2642,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2645,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2852,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2869,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2876,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2889,
+          "old": "n",
+          "new": "splineSegmentCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3430,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3436,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3506,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3512,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3551,
+          "old": "r",
+          "new": "pressedButtons",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3570,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3577,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3842,
+          "old": "r",
+          "new": "pressedButtons",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3906,
+          "old": "r",
+          "new": "pressedButtons",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3933,
+          "old": "r",
+          "new": "pressedButtons",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4005,
+          "old": "done",
+          "new": "stopRequested",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4118,
+          "old": "n",
+          "new": "splineSegmentCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4163,
+          "old": "t1",
+          "new": "reachedAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4168,
+          "old": "cur",
+          "new": "currentPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4189,
+          "old": "B18",
+          "new": "WorldMapNodeLinkAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 4194,
+          "old": "b18",
+          "new": "nodeLinks",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4215,
+          "old": "q",
+          "new": "nodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4230,
+          "old": "A8",
+          "new": "WorldMapAreaNodeRangeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 4234,
+          "old": "a8",
+          "new": "areaNodeRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4254,
+          "old": "S",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4304,
+          "old": "t1",
+          "new": "reachedAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4321,
+          "old": "S",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4340,
+          "old": "a8",
+          "new": "areaNodeRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4346,
+          "old": "A8",
+          "new": "WorldMapAreaNodeRangeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 4361,
+          "old": "S",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4375,
+          "old": "t1",
+          "new": "reachedAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4391,
+          "old": "q",
+          "new": "nodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4395,
+          "old": "a8",
+          "new": "areaNodeRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4445,
+          "old": "b18",
+          "new": "nodeLinks",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4452,
+          "old": "B18",
+          "new": "WorldMapNodeLinkAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 4468,
+          "old": "S",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4501,
+          "old": "curOther",
+          "new": "previousPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4517,
+          "old": "b18",
+          "new": "nodeLinks",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4521,
+          "old": "q",
+          "new": "nodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4532,
+          "old": "q",
+          "new": "nodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4537,
+          "old": "a8",
+          "new": "areaNodeRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4570,
+          "old": "q",
+          "new": "nodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4636,
+          "old": "q",
+          "new": "nodeIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4767,
+          "old": "done",
+          "new": "stopRequested",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4838,
+          "old": "t",
+          "new": "routeStepIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4861,
+          "old": "t",
+          "new": "routeStepIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 4942,
+          "old": "done",
+          "new": "stopRequested",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_TestReciprocalAreaLink",
+      "original": {
+        "path": "src/ov003/WorldMap_TestReciprocalAreaLink.c",
+        "sha256": "de376b235e816047ed7284fb27f0d748c74f462755715bbf06088478ef1252b7",
+        "bytes": 1204
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_TestReciprocalAreaLink.c",
+        "sha256": "a3023d77c66f3720ca29293e1426e2606a7f2cb110c5a048b1b3e2dcecc198c6",
+        "bytes": 1775
+      },
+      "identifier_edits": 42,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [],
+      "held_CLI_rows": 11,
+      "changes": [
+        {
+          "offset": 110,
+          "old": "A8",
+          "new": "WorldMapAreaNodeRangeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 166,
+          "old": "B18",
+          "new": "WorldMapNodeLinkAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 203,
+          "old": "A8",
+          "new": "WorldMapAreaNodeRangeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 207,
+          "old": "a",
+          "new": "areaNodeRanges",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 210,
+          "old": "B18",
+          "new": "WorldMapNodeLinkAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 215,
+          "old": "b",
+          "new": "nodeLinks",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 220,
+          "old": "St",
+          "new": "WorldMapAreaLinkAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 231,
+          "old": "St",
+          "new": "WorldMapAreaLinkAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 387,
+          "old": "p0",
+          "new": "firstAreaIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 395,
+          "old": "q0",
+          "new": "secondAreaIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 409,
+          "old": "q",
+          "new": "secondAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 420,
+          "old": "p",
+          "new": "firstAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 436,
+          "old": "A8",
+          "new": "WorldMapAreaNodeRangeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 440,
+          "old": "pa",
+          "new": "firstAreaRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 459,
+          "old": "p",
+          "new": "firstAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 463,
+          "old": "p0",
+          "new": "firstAreaIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 475,
+          "old": "q",
+          "new": "secondAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 479,
+          "old": "q0",
+          "new": "secondAreaIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 491,
+          "old": "pa",
+          "new": "firstAreaRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 508,
+          "old": "a",
+          "new": "areaNodeRanges",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 510,
+          "old": "p",
+          "new": "firstAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 522,
+          "old": "pa",
+          "new": "firstAreaRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 615,
+          "old": "B18",
+          "new": "WorldMapNodeLinkAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 620,
+          "old": "b",
+          "new": "nodeLinks",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 635,
+          "old": "b",
+          "new": "nodeLinks",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 654,
+          "old": "l",
+          "new": "outgoingAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 658,
+          "old": "b",
+          "new": "nodeLinks",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 685,
+          "old": "l",
+          "new": "outgoingAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 695,
+          "old": "l",
+          "new": "outgoingAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 700,
+          "old": "q",
+          "new": "secondAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 730,
+          "old": "A8",
+          "new": "WorldMapAreaNodeRangeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 734,
+          "old": "pb",
+          "new": "returnAreaRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 751,
+          "old": "a",
+          "new": "areaNodeRanges",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 753,
+          "old": "l",
+          "new": "outgoingAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 800,
+          "old": "pb",
+          "new": "returnAreaRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 900,
+          "old": "r",
+          "new": "returnAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 904,
+          "old": "b",
+          "new": "nodeLinks",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 939,
+          "old": "r",
+          "new": "returnAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 949,
+          "old": "p",
+          "new": "firstAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 954,
+          "old": "r",
+          "new": "returnAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1050,
+          "old": "pb",
+          "new": "returnAreaRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1130,
+          "old": "pa",
+          "new": "firstAreaRange",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "original": {
+        "path": "src/ov003/WorldMap_FindRoute.c",
+        "sha256": "a2bb7118346a9481ce508c442bdea95f593d630828672cae89f9162972f06971",
+        "bytes": 1875
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_FindRoute.c",
+        "sha256": "dbe63a338e9fc5fcd69ef743b715e88f0d3d3f5c491860faf45e7a7965af9e35",
+        "bytes": 2573
+      },
+      "identifier_edits": 68,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [],
+      "held_CLI_rows": 22,
+      "changes": [
+        {
+          "offset": 40,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 47,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 61,
+          "old": "E",
+          "new": "WorldMapRouteEdgeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 85,
+          "old": "off",
+          "new": "edgeOffsetWords",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 94,
+          "old": "n",
+          "new": "edgeCount",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 99,
+          "old": "H",
+          "new": "WorldMapRouteHeaderAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 135,
+          "old": "E",
+          "new": "WorldMapRouteEdgeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 149,
+          "old": "n",
+          "new": "edgeCount",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 181,
+          "old": "St",
+          "new": "WorldMapRouteSearchAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 192,
+          "old": "St",
+          "new": "WorldMapRouteSearchAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 539,
+          "old": "H",
+          "new": "WorldMapRouteHeaderAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 542,
+          "old": "h",
+          "new": "routeHeader",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 549,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 556,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 595,
+          "old": "E",
+          "new": "WorldMapRouteEdgeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 598,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 603,
+          "old": "E",
+          "new": "WorldMapRouteEdgeAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 614,
+          "old": "h",
+          "new": "routeHeader",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 622,
+          "old": "h",
+          "new": "routeHeader",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 625,
+          "old": "off",
+          "new": "edgeOffsetWords",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 728,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 733,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 764,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 769,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 796,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 801,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 806,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 811,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 816,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 821,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 878,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 881,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 931,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 936,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 941,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 946,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 951,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 956,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1013,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1016,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1097,
+          "old": "h",
+          "new": "routeHeader",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1100,
+          "old": "n",
+          "new": "edgeCount",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1237,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1242,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1277,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1282,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1309,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1314,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1319,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1324,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1329,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1334,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1364,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1369,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1374,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1379,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1384,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1389,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1450,
+          "old": "h",
+          "new": "routeHeader",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1453,
+          "old": "n",
+          "new": "edgeCount",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1490,
+          "old": "h",
+          "new": "routeHeader",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1493,
+          "old": "n",
+          "new": "edgeCount",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1558,
+          "old": "e",
+          "new": "routeEdges",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1580,
+          "old": "n",
+          "new": "edgeCount",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1584,
+          "old": "h",
+          "new": "routeHeader",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1587,
+          "old": "n",
+          "new": "edgeCount",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1675,
+          "old": "a",
+          "new": "endpointA",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1678,
+          "old": "b",
+          "new": "endpointB",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_PrepareShipLineTravel",
+      "original": {
+        "path": "src/ov003/WorldMap_PrepareShipLineTravel.c",
+        "sha256": "a0cdacc44b18e1bb11c7e11233707d9b4c0ff277d3abb13afd18693d0701070f",
+        "bytes": 983
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_PrepareShipLineTravel.c",
+        "sha256": "89d1bf186d9a7ede2ca3f0084bc363d455d3f0df6faa156f8efc50103aeeba68",
+        "bytes": 1373
+      },
+      "identifier_edits": 33,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [],
+      "held_CLI_rows": 11,
+      "changes": [
+        {
+          "offset": 52,
+          "old": "T",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 128,
+          "old": "P",
+          "new": "WorldMapTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 177,
+          "old": "tbl",
+          "new": "pointData",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 212,
+          "old": "ox",
+          "new": "scrollX",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 220,
+          "old": "oy",
+          "new": "scrollY",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 251,
+          "old": "P",
+          "new": "WorldMapTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 254,
+          "old": "p",
+          "new": "cursorSlot",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 257,
+          "old": "P",
+          "new": "WorldMapTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 260,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 265,
+          "old": "S",
+          "new": "WorldMapShipPreparationAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 275,
+          "old": "S",
+          "new": "WorldMapShipPreparationAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 531,
+          "old": "k",
+          "new": "selectedAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 591,
+          "old": "v",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 621,
+          "old": "k",
+          "new": "selectedAreaId",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 629,
+          "old": "T",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 632,
+          "old": "t",
+          "new": "areaPoints",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 637,
+          "old": "T",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 653,
+          "old": "tbl",
+          "new": "pointData",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 678,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 685,
+          "old": "t",
+          "new": "areaPoints",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 687,
+          "old": "v",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 714,
+          "old": "p",
+          "new": "cursorSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 732,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 753,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 760,
+          "old": "t",
+          "new": "areaPoints",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 762,
+          "old": "v",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 789,
+          "old": "p",
+          "new": "cursorSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 807,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 828,
+          "old": "p",
+          "new": "cursorSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 853,
+          "old": "ox",
+          "new": "scrollX",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 859,
+          "old": "t",
+          "new": "areaPoints",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 861,
+          "old": "v",
+          "new": "pointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 896,
+          "old": "oy",
+          "new": "scrollY",
+          "anchor": "closed-member-spelling-use"
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_ShipLineTravelTask",
+      "original": {
+        "path": "src/ov003/WorldMap_ShipLineTravelTask.c",
+        "sha256": "e41e53083f1ab999b41a2114c1c541010b426b86dbc4a178f9023d0cb75f85fb",
+        "bytes": 3448
+      },
+      "proposal": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/worldmap_locals_01_rebind_check/ov003/WorldMap_ShipLineTravelTask.c",
+        "sha256": "25ee36a4f4fd14df2609080a1a4a6209637b43dfaeab45c22e12bfcba553557b",
+        "bytes": 4618
+      },
+      "identifier_edits": 88,
+      "exact_forward_inverse": true,
+      "source_macro_definitions_unchanged": [],
+      "held_CLI_rows": 42,
+      "changes": [
+        {
+          "offset": 93,
+          "old": "Ed",
+          "new": "WorldMapShipSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 108,
+          "old": "c",
+          "new": "firstPointIndex",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 111,
+          "old": "d",
+          "new": "lastPointIndex",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 116,
+          "old": "Ed",
+          "new": "WorldMapShipSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 135,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 152,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 171,
+          "old": "Q",
+          "new": "WorldMapTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 199,
+          "old": "Q",
+          "new": "WorldMapTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 217,
+          "old": "G",
+          "new": "WorldMapShipTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 243,
+          "old": "tbl",
+          "new": "routeData",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 309,
+          "old": "Q",
+          "new": "WorldMapTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 312,
+          "old": "p",
+          "new": "cursorSlot",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 315,
+          "old": "Q",
+          "new": "WorldMapTravelSlotAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 318,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "selected-record-field-declaration"
+        },
+        {
+          "offset": 491,
+          "old": "G",
+          "new": "WorldMapShipTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 557,
+          "old": "G",
+          "new": "WorldMapShipTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1167,
+          "old": "t",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1174,
+          "old": "Ed",
+          "new": "WorldMapShipSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1178,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1185,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1213,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1226,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1239,
+          "old": "flag",
+          "new": "firstUpdateHandled",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1255,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1299,
+          "old": "fn",
+          "new": "splineSegmentCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1311,
+          "old": "cnt",
+          "new": "movementUpdateCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1320,
+          "old": "G",
+          "new": "WorldMapShipTravelAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1323,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1331,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1342,
+          "old": "t",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1357,
+          "old": "tbl",
+          "new": "routeData",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1366,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1371,
+          "old": "Ed",
+          "new": "WorldMapShipSegmentAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1384,
+          "old": "t",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1393,
+          "old": "t",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1412,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1415,
+          "old": "c",
+          "new": "firstPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1429,
+          "old": "Pt",
+          "new": "WorldMapPointAccess",
+          "anchor": "closed-private-type-spelling-including-explicit-associated-tags"
+        },
+        {
+          "offset": 1441,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1445,
+          "old": "t",
+          "new": "routeData",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1493,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1530,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1562,
+          "old": "e",
+          "new": "routeSegment",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1565,
+          "old": "d",
+          "new": "lastPointIndex",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 1596,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1654,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1742,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1787,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1806,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1819,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1837,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1883,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1889,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1923,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1929,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 1976,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2016,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2036,
+          "old": "cnt",
+          "new": "movementUpdateCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2049,
+          "old": "flag",
+          "new": "firstUpdateHandled",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2063,
+          "old": "fn",
+          "new": "splineSegmentCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2075,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2150,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2177,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2209,
+          "old": "fn",
+          "new": "splineSegmentCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2345,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2352,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2412,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2508,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2514,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2569,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2575,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2606,
+          "old": "last",
+          "new": "lastUpdateDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2613,
+          "old": "acc",
+          "new": "accumulatedDistance",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2641,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2679,
+          "old": "p",
+          "new": "cursorSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2697,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2726,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2764,
+          "old": "p",
+          "new": "cursorSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2782,
+          "old": "q",
+          "new": "markerSlot",
+          "anchor": "closed-member-spelling-use"
+        },
+        {
+          "offset": 2800,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2827,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2839,
+          "old": "g",
+          "new": "worldMap",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 2856,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3002,
+          "old": "flag",
+          "new": "firstUpdateHandled",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3031,
+          "old": "flag",
+          "new": "firstUpdateHandled",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3143,
+          "old": "cnt",
+          "new": "movementUpdateCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3197,
+          "old": "cnt",
+          "new": "movementUpdateCount",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        },
+        {
+          "offset": 3247,
+          "old": "n",
+          "new": "lastPointIndex",
+          "anchor": "closed-owner-variable-spelling-declaration-or-use"
+        }
+      ]
+    }
+  ],
+  "primary_bindings": 153,
+  "physical_tags_separate": 15,
+  "source_identifier_edits": 608,
+  "unselected_CLI_rows": 238,
+  "method": "Independent C lexical projection with original record-definition ranges,closed member spellings and closed owner-variable spellings;prototypes outside body excluded,member names excluded from variable substitution. Original Root Clang/native proof supplies retained AST/type/layout/capture verification;no independent graph replay.",
+  "ABI_sensitive_preservation": [
+    "ShipLine local float fn changes while Self.fn member/callback uses remain exact.",
+    "FindRoute header.off changes while owner parameter off and volatile address expression remain exact.",
+    "NodePosition G.n changes while useful local n remains exact.",
+    "TravelArea local w changes while nodeWord->w raw member remains exact.",
+    "G/W macro definitions and all raw fields/padding/modes/callback operands preserve original bytes."
+  ],
+  "all_other_source_bytes_unchanged": true,
+  "no_new_Clang_native_cache_Git_or_production_writes": true
+}

@@ -100,3 +100,5 @@ output; independent semantic review establishes whether the names are right.
 [World Map cursor, effects, routes and Auction operations](evidence-2026-11-25-world-map-continued.md) records 11 names, one menu hold and the separate rename and build phases for the tracked sidecar.
 
 [Save Menu slots and save-record operations](evidence-2026-11-25-save-menu.md) records 12 names, three support-only helpers and the retained slot-rewrite compiler override.
+
+[World Map cursor and route bindings](evidence-2026-11-25-world-map-bindings.md) records 153 bindings, 15 associated tags and the exact reviewed [scope map](worldmap_locals_01_map.tsv).

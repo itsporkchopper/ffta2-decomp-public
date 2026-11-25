@@ -1,0 +1,22 @@
+{
+  "records": [
+    {
+      "owner": "WorldMap_ClampScrollOffsetToCursorX",
+      "source_path": "src/ov003/WorldMap_ClampScrollOffsetToCursorX.c",
+      "source_sha256": "fcdfb0621bef65b39e24a37c3fb92bdc5a459d939a017897427999304b23046b",
+      "exit_code": 0,
+      "matched": true,
+      "log": "build/research/names/naming-pass1/worldmap_locals_01_scroll_support/WorldMap_ClampScrollOffsetToCursorX.txt",
+      "log_sha256": "aeebad7da8a3148c71d6f1c84b36b0d6898130b902ebd3ed67b36bd2d33faf6a"
+    },
+    {
+      "owner": "WorldMap_ClampScrollOffsetToCursor",
+      "source_path": "src/ov003/WorldMap_ClampScrollOffsetToCursor.c",
+      "source_sha256": "e5fbe160546e3a74b03ef6cbed4ac7b55edd8524aefbb0532a8ac22919fbae20",
+      "exit_code": 0,
+      "matched": true,
+      "log": "build/research/names/naming-pass1/worldmap_locals_01_scroll_support/WorldMap_ClampScrollOffsetToCursor.txt",
+      "log_sha256": "59696db447f82b8bc2da21f0c3df288206de8b826cdfdf41204584c7c5868f45"
+    }
+  ]
+}

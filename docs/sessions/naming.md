@@ -23,14 +23,15 @@ The ROM gate verified its one expected c418 sidecar identifier edit, then byte c
 Table beef516f, verdict 9d84e4ce, native proof 64952cd3, full gate 8ad2785d.
 
 Combined 3497 named and 3472 registry entries. Canonical 3080 rows,
-2992 accepts, 88 historical drops. Forty-four scope maps have 7691 primary bindings.
+2992 accepts, 88 historical drops. Forty-five scope maps have 7844 primary bindings.
 The separate World Map ledger retains its 68 accepted aliases.
 
-Save Menu has 12 reviewed aliases and 15 native matches, with three support-only
-helpers remaining unnamed. Slot rewrite keeps compiler 2.0/sp1p6. Save Menu still
-needs a full ROM gate. Table a81b0183, verdict 0c1b2f23, native proof 1fa2cf54.
-Ten World Map scoped owners have fresh exact briefs and 406 declaration rows.
-The 153-name proposal is under independent review, with one name clarified.
+Save Menu landed 12 aliases at 8b605801, with 15 native matches and a direct ROM
+byte comparison. Slot rewrite uses 2.0/sp1p6. Full gate receipt afdc47fc.
+Eight Save Menu scoped owners have fresh exact briefs and 287 declaration rows.
+World Map adds 153 approved scoped bindings and 15 associated tags across ten
+files. Verified 608 exact edits with rebind check/apply and independent review.
+Map 72e50e86, verdict 2737da12, native proof aaac5b05. The ROM gate is pending.
 
 Root owns native checks, cache, Git, config and docs. Investigators write ignored
 evidence. Keep types, layouts, expressions, control flow and ABI exact.

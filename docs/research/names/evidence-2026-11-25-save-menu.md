@@ -9,6 +9,8 @@ the existing `2.0/sp1p6` compiler override under
 `SaveMenu_RewriteSlotWithFlags`. The [reviewed table](save_menu_recon_01_independent_sdk_reviewed.tsv)
 and [native receipt](save_menu_recon_01_native_receipt.json) record the exact inputs
 and applied results.
+The [full ROM gate](save_menu_recon_01_gate.json) passed at `8b605801` and
+a direct byte comparison succeeded.
 
 ## evidence.md
 
