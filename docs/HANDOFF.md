@@ -58,6 +58,20 @@ proposals: `docs/sessions/naming.md`; persistent evidence:
 `docs/research/names/verified-2026-11-23.tsv` and its companion evidence file.
 Assembly coverage remains 100%. Other paused sessions remain paused.
 
+### Naming tools (2026-11-25)
+
+Docstrings say what is exact. `names.py status` (named/anonymous by
+module), `next` (anonymous symbols, best-evidenced first), `brief SYM`
+(source, callers, callees with signatures, tables, same-code twins, ROM
+strings, earlier drops), `pack` (batches of adjacent symbols with briefs
+and the propose/verify prompts under `build/research/names/packs`),
+`lint FILE` (conventions plus `rename.py` rules). `rebind.py check|apply
+MAP` renames parameters, locals, fields and private types from a map and
+proves it: token equality, clang AST equality up to the renames, MATCH.
+It replaces the per-group generate/verify scripts; `rebind.py decls
+FUNC` lists a file's bindings in map spelling. `namegraph.py` is the
+reference graph both use.
+
 ### Assembly source workflow
 
 `python3 tools/asmsrc.py gen --all`, `check --all`, and `add --all` generate,
