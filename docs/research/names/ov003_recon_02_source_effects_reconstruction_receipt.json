@@ -1,0 +1,9 @@
+{
+  "status": "EXACT_PRIOR_HASH_RECONSTRUCTED",
+  "prior_observed_sha256": "721b9c6c8b932d32baef1f00c0cebd9a9203f8f54d03779b6d5f32c96c207137",
+  "recovered_original_head": "1529fe263d43992d41db5b280918bfbb8b7ddc20",
+  "basis": "Preserved old script/17e9 table and byte-identical effect sources reconstruct the previously observed721b hash. The original head was recovered by testing actual recent Git revision strings against that exact hash, not by assuming the current or initial head.",
+  "pre_output_guard_precision": "Initial reconstruction assumption a36dc failed the exact721b guard and was never published as a valid proof. The exact recovered bytes are labeled reconstructed, not a surviving historical snapshot.",
+  "compiler_invocations": 0,
+  "production_writes": 0
+}

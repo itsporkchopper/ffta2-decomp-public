@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_final_metadata.json",
+    "sha256": "c1e9b9f647ee4f9eca48a3a0dce452e48a11e5d3253fe1ca45b11e0a5b17bf81",
+    "bytes": 2746
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_final_inventory.tsv",
+    "sha256": "d2ba276cb497390f3ae045fc8511488d417be5752e6eb7e9660597bf1301a478",
+    "bytes": 37401
+  },
+  "verified_author_artifacts": 238,
+  "current_complete_bodies_independently_read_and_hash_checked": 51,
+  "original49_qualified_records": 875,
+  "original49_unique_physical_sites": 874,
+  "extra_receiver_qualified_records": 13,
+  "total_qualified_records": 888,
+  "total_unique_physical_sites": 887,
+  "all21_current_symbol_tables": [
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "bytes": 1282
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "bytes": 3768
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "559b5505c8a482a4dc9a2a0bee51a7cfd70cc85482943e20620e9855b5b9c373",
+      "bytes": 11271
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+      "bytes": 13890
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "bytes": 5629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "bytes": 3285
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "bytes": 23855
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "bytes": 6220
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "37cd796717fae36282f02ec46d5f6fca26eae6c844f9da163fe005a7bdeb160d",
+      "bytes": 1743
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+      "bytes": 1259
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "b8b5915126537a3e697aee37418e8da6c8a6803848d6cbc20eee0b21cc46b716",
+      "bytes": 16502
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+      "bytes": 6226
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "0f274dbb04e3ce783fd242e74398dcc447dd6972e5607e82874ff314eceeaf2d",
+      "bytes": 12000
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "bytes": 629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "c0a19d514cd99e29f6ded8316044988a1cb949af79d64fad2948dba67dc87f0b",
+      "bytes": 479198
+    }
+  ],
+  "raw_original_envelopes": 51,
+  "extra_physical_ABI_windows": 4,
+  "own_core": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_core.json",
+    "sha256": "529afbafc4545765c1de263de76ef158620844ddf286bf711da56af07b13564d",
+    "bytes": 13941
+  },
+  "pre_name_semantics": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_contracts01.json",
+    "sha256": "1bd98b0a0861efd36985efe3410c4cd68567f7b04c4a44976d77bf40fc3f3b4f",
+    "bytes": 15121
+  },
+  "early_semantic_screen": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_early_review.json",
+    "sha256": "c492490a340797f0ae3ea16497d7ec530061e50afed95de32139709242683152",
+    "bytes": 45617
+  },
+  "source_and_move_inverse": {
+    "C_files": 23,
+    "identifier_edits": 57,
+    "C_moves": 11,
+    "sidecar_path_moves": 1,
+    "sidecar_rename_body_changes": 0,
+    "sidecar_later_integrate_identifiers": 1
+  },
+  "scope_and_history": "11 supported functions,1 held menu;zero globals;current target canonical and registry overlaps zero;old support-only canonical drops and earlier suggestions remain unchanged",
+  "retained_quirks": [
+    "shared metadata42 cached across area changes",
+    "conditional auction UI restoration",
+    "conditional negative panel hide",
+    "five-physical-operand node updater",
+    "three-caller/two-formal info updater",
+    "getter r0 through void/zero-operand declarations",
+    "no symmetric flag test or new route guards",
+    "no saved-area update in ship preparer"
+  ],
+  "author_required_companions": [
+    "ov003_recon_02_early_supported.tsv",
+    "ov003_recon_02_out.tsv",
+    "ov003_recon_02_out02.tsv",
+    "ov003_recon_02_reason_precision.json",
+    "ov003_recon_02_lint_spelling_precision.json",
+    "ov003_recon_02_history_receipt.json",
+    "ov003_recon_02_contract_proofs.json",
+    "ov003_recon_02_auction_contract_addendum.json",
+    "ov003_recon_02_sidecar_phase_projection.json",
+    "ov003_recon_02_source_effects_count_precision.json",
+    "ov003_recon_02_source_effects_reconstruction_receipt.json",
+    "ov003_recon_02_seal_precision.json"
+  ],
+  "metadata_guard_history": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_core_move_order_precision.json",
+      "sha256": "e7a88a19a0810303d518d38bb075d52dfc495fefb35a45f68ce3644cec2b7be4",
+      "bytes": 598
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_enclosure_observation_precision.json",
+      "sha256": "dddba2e174bdf51f15c8d54c0a6139ee331a787e85f1c32797aedbb84f9d617f",
+      "bytes": 1226
+    }
+  ],
+  "actual_runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "compiler_native_DSD_Git_production_or_author_validator_calls": 0,
+  "production_application_and_full_ROM_gate_not_performed_by_reviewer": true
+}

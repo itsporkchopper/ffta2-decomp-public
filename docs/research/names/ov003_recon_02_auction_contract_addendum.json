@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "original49_proof": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_contract_proofs.json",
+    "sha256": "c821f215d64190331d2bbdf2765228a14b4f71a8b59d75720a4889a813cffdc0",
+    "bytes": 328657
+  },
+  "new_receipt": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_auction_support_briefs.json",
+    "sha256": "2f360e4b439633f65843044b7702a846edeff5fe04a995402803f83492d157c9",
+    "bytes": 946
+  },
+  "additional_models": [
+    {
+      "owner": "WorldMap_ResetAuctions",
+      "source_path": "src/ov003/WorldMap_ResetAuctions.c",
+      "sha256": "fd895cf42d6cf727e3eae3b967bb7da76224768646ac5e9147e698ea55dde777",
+      "exit_code": 0,
+      "matched": true,
+      "source_unchanged": true,
+      "log": "build/research/names/naming-pass1/ov003_recon_02_auction_support_briefs/WorldMap_ResetAuctions.txt",
+      "log_sha256": "2035e47a2479361609b1e1ed125651d52e3ca20feb6cc3a2f41a1e060d6748c9",
+      "module": "ov003",
+      "address": "0x2133ecc",
+      "bytes": 512,
+      "copy": "build/research/names/naming-pass1/ov003_recon_02_semantic_sources/src/ov003/WorldMap_ResetAuctions.c",
+      "original_binary": "build/research/names/naming-pass1/ov003_recon_02_original_arm/WorldMap_ResetAuctions.bin",
+      "original_disassembly": "build/research/names/naming-pass1/ov003_recon_02_original_arm/WorldMap_ResetAuctions.txt",
+      "original_sha256": "326ecbde883532fb6d89d347537f1e4ab2aa8579b71b846b26da4a37f258f935",
+      "original_refs": [
+        {
+          "site": "0x2133ed0",
+          "word": "0xebfed2b2",
+          "kind": "arm_call",
+          "target_module": "main",
+          "target": "func_020e89a0",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x2133f28",
+          "word": "0xebfed26e",
+          "kind": "arm_call",
+          "target_module": "main",
+          "target": "func_020e88e8",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x2133f80",
+          "word": "0xebfe7eb5",
+          "kind": "arm_call",
+          "target_module": "main",
+          "target": "func_020d3a5c",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x2133fa4",
+          "word": "0xebfe5dff",
+          "kind": "arm_call",
+          "target_module": "main",
+          "target": "func_020cb7a8",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x2133fd8",
+          "word": "0xebfe5b54",
+          "kind": "arm_call",
+          "target_module": "main",
+          "target": "func_020cad30",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x2133ff4",
+          "word": "0xebffffa1",
+          "kind": "arm_call",
+          "target_module": "ov003",
+          "target": "WorldMap_RollAuctionRewards",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x2134008",
+          "word": "0xebfe5b48",
+          "kind": "arm_call",
+          "target_module": "main",
+          "target": "func_020cad30",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x2134034",
+          "word": "0xebfe5b3d",
+          "kind": "arm_call",
+          "target_module": "main",
+          "target": "func_020cad30",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x2134064",
+          "word": "0xebfe5b31",
+          "kind": "arm_call",
+          "target_module": "main",
+          "target": "func_020cad30",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x2134094",
+          "word": "0xebfe5b25",
+          "kind": "arm_call",
+          "target_module": "main",
+          "target": "func_020cad30",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x21340c4",
+          "word": "0x21318a5",
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_021318a5",
+          "offset": 0,
+          "original_identity_verified": true
+        },
+        {
+          "site": "0x21340c8",
+          "word": "0x21318a4",
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_021318a4",
+          "offset": 0,
+          "original_identity_verified": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020e8948",
+      "source_path": "src/main/func_020e8948.c",
+      "sha256": "262ea57b530389b011b424637f31bdc005a1dae2ac0a4c3363ea54a93cf6616b",
+      "exit_code": 0,
+      "matched": true,
+      "source_unchanged": true,
+      "log": "build/research/names/naming-pass1/ov003_recon_02_auction_support_briefs/func_020e8948.txt",
+      "log_sha256": "b9d3151233c02576d9ee99380111ed6b1416af0efc4800edaccad43a7ecd2085",
+      "module": "main",
+      "address": "0x20e8948",
+      "bytes": 28,
+      "copy": "build/research/names/naming-pass1/ov003_recon_02_semantic_sources/src/main/func_020e8948.c",
+      "original_binary": "build/research/names/naming-pass1/ov003_recon_02_original_arm/func_020e8948.bin",
+      "original_disassembly": "build/research/names/naming-pass1/ov003_recon_02_original_arm/func_020e8948.txt",
+      "original_sha256": "751e17f5ef5427c587387c552b23aabd4f4afd08aeecf58259fb6ac7c614680d",
+      "original_refs": [
+        {
+          "site": "0x20e8960",
+          "word": "0x20d0c78",
+          "kind": "load",
+          "target_module": "main",
+          "target": "SaveData_SetByteVariable",
+          "offset": 0,
+          "original_identity_verified": true
+        }
+      ]
+    }
+  ],
+  "actual_union": 51,
+  "original49_qualified_words": 875,
+  "additional_qualified_words": 13,
+  "total_qualified_words": 888,
+  "physical_abi_windows": [
+    {
+      "module": "ov003",
+      "start": "0x213e888",
+      "end": "0x213e894",
+      "bytes_hex": "1600a0e3ef48feeb1f31feeb",
+      "words": [
+        "0xe3a00016",
+        "0xebfe48ef",
+        "0xebfe311f"
+      ],
+      "meaning": "Main preserves byte-variable getter r0 into the following zero-C-operand area-flag call"
+    },
+    {
+      "module": "main",
+      "start": "0x20d0c0c",
+      "end": "0x20d0c1c",
+      "bytes_hex": "f4ffffeb0410a0e196e6feeb1080bde8",
+      "words": [
+        "0xebfffff4",
+        "0xe1a01004",
+        "0xebfee696",
+        "0xe8bd8010"
+      ],
+      "meaning": "Flag getter preserves the tested physical r0 through its pop despite void C definition"
+    },
+    {
+      "module": "ov003",
+      "start": "0x213899c",
+      "end": "0x21389a8",
+      "bytes_hex": "02a0a0e10390a0e120809de5",
+      "words": [
+        "0xe1a0a002",
+        "0xe1a09003",
+        "0xe59d8020"
+      ],
+      "meaning": "Node effect updater retains r2/r3 and loads fifth pointer from entry stack after32-byte push"
+    },
+    {
+      "module": "ov003",
+      "start": "0x213d214",
+      "end": "0x213d22c",
+      "bytes_hex": "84009fe50410a0e1000090e5010c80e2f800d0e1c2e8ffeb",
+      "words": [
+        "0xe59f0084",
+        "0xe1a01004",
+        "0xe5900000",
+        "0xe2800c01",
+        "0xe1d000f8",
+        "0xebffe8c2"
+      ],
+      "meaning": "Info updater forwards saved incomingr1 to LoadNodeGraTexture; no thirdmode read"
+    }
+  ],
+  "compiler_invocations": 0,
+  "original49_proof_unchanged": true,
+  "closure": "ResetAuctions clears/rebuilds the same8x5 record table in the shared save block;020e8948 forwards the selected record/id byte into save-byte bank0xa9. This closes b58c reset/resolution mechanics without assigning calendar units."
+}

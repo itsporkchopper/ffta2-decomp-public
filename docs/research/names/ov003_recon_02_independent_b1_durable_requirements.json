@@ -1,0 +1,34 @@
+{
+  "status": "MANDATORY_FOR_EXACT_APPROVAL",
+  "author_companions": [
+    "ov003_recon_02_early_supported.tsv",
+    "ov003_recon_02_out.tsv",
+    "ov003_recon_02_out02.tsv",
+    "ov003_recon_02_reason_precision.json",
+    "ov003_recon_02_lint_spelling_precision.json",
+    "ov003_recon_02_history_receipt.json",
+    "ov003_recon_02_contract_proofs.json",
+    "ov003_recon_02_auction_contract_addendum.json",
+    "ov003_recon_02_sidecar_phase_projection.json",
+    "ov003_recon_02_source_effects_count_precision.json",
+    "ov003_recon_02_source_effects_reconstruction_receipt.json",
+    "ov003_recon_02_seal_precision.json"
+  ],
+  "composite_full_inputs": [
+    "ov003_recon_02_evidence.md",
+    "ov003_recon_02_report.md",
+    "ov003_recon_02_unresolved.tsv",
+    "ov003_recon_02_independent_b1_report.md"
+  ],
+  "independent_proofs": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_proofs.json",
+    "sha256": "ac571ab0f2f67a70c3711021b9cd4c08a4f9b7dfa2a362fdf7c86cf49b570fab",
+    "bytes": 7447
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_reviewed.tsv",
+    "sha256": "beef516f78bf10d7eaab49695d1c07b986fd3aef789c7ea3fd8515acb4ef5bf9",
+    "bytes": 3516
+  },
+  "two_phase_sidecar_projection_must_remain_explicit": true
+}

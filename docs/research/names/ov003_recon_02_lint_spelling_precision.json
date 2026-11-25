@@ -1,0 +1,21 @@
+{
+  "old_table": "ov003_recon_02_out.tsv",
+  "old_sha256": "17e9b58988a1711b5da08ead6b325b7736ef9c9d24b090dd6cd56e30fc2ffff3",
+  "new_table": "ov003_recon_02_out02.tsv",
+  "new_sha256": "beef516f78bf10d7eaab49695d1c07b986fd3aef789c7ea3fd8515acb4ef5bf9",
+  "symbol": "func_ov003_02134a30",
+  "old_name": "WorldMap_UpdateCachedAreaEffectChoice",
+  "new_name": "WorldMap_UpdateAreaEfxChoiceCache",
+  "reason": "Root live names.py lint rejects a hex-looking substring within AreaEffect. Spelling-only correction; selected cached value feeds Efx creation type selection in the matched LoadAreaMap definition. No type/behavior/data-ownership change.",
+  "coordinator_authorization": "Root explicitly requested a semantically exact lint-safe spelling.",
+  "first_four_tuple_changes": 1,
+  "other_rows_reasons_order_unchanged": true,
+  "actual_false_positive_hex_substring": "eaEffec",
+  "actual_false_positive_length": 7,
+  "official_lint_observation": {
+    "command": "python3 -B tools/names.py lint build/research/names/naming-pass1/ov003_recon_02_out02.tsv",
+    "exit_code": 0,
+    "stdout": "11 rows: 0 errors, 0 warnings\n",
+    "meaning": "Actual previously executed read-only command; no duplicate lint/native/compiler execution during finalization."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PRE_OUTPUT_GUARD_CORRECTED",
+  "initial_script": "ov003_recon_02_source_effects_initial_count_guard.py",
+  "initial_script_sha256": "e030545de7cd80e08e484190e31aa63aca9167f799450f68531b0a0df2d5945d",
+  "initial_error": "AssertionError: assert len(moves)==11 at line30",
+  "observed_moves": 12,
+  "registered_C_moves": 11,
+  "additional_tracked_sidecar": "src/ov003/func_ov003_0213c418.c.b",
+  "sidecar_sha256": "1fff20aa00eadba199696b505e9137943b11ce2f06fbfc29ff35c4e44e1a2c67",
+  "source_effects_json_existed_before_failure": false,
+  "production_writes": 0,
+  "compiler_invocations": 0
+}

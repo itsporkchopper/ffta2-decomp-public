@@ -1,0 +1,25 @@
+{
+  "early_input": "ov003_recon_02_early_supported.tsv",
+  "early_sha256": "746f656e9a2ab0db53a60b370dcf3353b851feed6b755d2ff76960ed521c3955",
+  "final_output": "ov003_recon_02_out.tsv",
+  "final_sha256": "17e9b58988a1711b5da08ead6b325b7736ef9c9d24b090dd6cd56e30fc2ffff3",
+  "first_four_columns_and_order_unchanged": true,
+  "corrections": [
+    {
+      "symbol": "func_ov003_0213b58c",
+      "before": "Transitions the auction state when nonzero save byte 0xc3 matches or stops matching the metadata-derived 20-step quotient; resets or resolves auction records and restores map UI after messages without assigning a calendar unit or unknown flag policy.",
+      "after": "Transitions the auction state when nonzero save byte 0xc3 matches or stops matching the metadata-derived 20-step quotient; resets or resolves auction records and conditionally restores map UI after messages, without assigning a calendar unit or unknown flag policy."
+    },
+    {
+      "symbol": "func_ov003_02134a30",
+      "before": "Caches a choice from the current area record across unchanged metadata byte 0x40: nonzero threshold passes when Rand_NextU32(0)%101 <= threshold, otherwise choice zero; LoadAreaMap maps choices 0..3 to effect types 0x15..0x18, without proving weather/calendar labels.",
+      "after": "When metadata byte 0x40 changes, rolls a choice from the current area record using nonzero threshold and Rand_NextU32(0)%101 <= threshold; otherwise reuses metadata byte 0x42 even across area changes; LoadAreaMap maps 0..3 to effect types 0x15..0x18, with no weather/calendar claim."
+    },
+    {
+      "symbol": "func_ov003_0213cf94",
+      "before": "When the signed selected node changes to nonnegative, refreshes its label, segmented panel text and node texture; negative selection destroys/hides the panel state and resets the previous index, while unchanged nonnegative selection skips rebuilding.",
+      "after": "On a changed nonnegative signed node selection, refreshes the label, segmented panel text and node texture; a negative selection destroys the label, hides the panel only if +0x8390 was set and resets the previous index; unchanged nonnegative selection skips rebuilding."
+    }
+  ],
+  "basis": "Two independent GameB1 reason precisions plus author cache reuse precision; no name/type/code changes."
+}

@@ -1,0 +1,1260 @@
+{
+  "status": "PASS",
+  "metadata_history_screen": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_refresh.json",
+    "sha256": "6901d3f849f7abd46431f2f5f66f3ed7d9525382cec40be4094ed9ff8f024924",
+    "bytes": 466358
+  },
+  "measured_history_unique_contents": 508,
+  "current_canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "ddc1b2610890b136ae0262d2869b9791e9d483e17b84b8b20f74c84aee9896fe",
+    "bytes": 566880
+  },
+  "current_registry": {
+    "path": "tools/renames.txt",
+    "sha256": "9cdea2c162c553cae714fd35b71e189441498cbc3ce29f6760b82fb0ae76c4aa",
+    "bytes": 127781
+  },
+  "selected_canonical_rows": 0,
+  "selected_registry_acceptances": 0,
+  "direct_old_rows": {
+    "func_ov003_02137208": [
+      {
+        "content_sha256": "7a9ffe7d463d605975f6ec3f32997588666f7fe46dfe5f374887865141d238a2",
+        "line": 40,
+        "row": "func\tfunc_ov003_02137208\tov003\t0x02137208\t0x5c\t3/5\tWorldMap (11/12)",
+        "columns": [
+          "func",
+          "func_ov003_02137208",
+          "ov003",
+          "0x02137208",
+          "0x5c",
+          "3/5",
+          "WorldMap (11/12)"
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "71d74798b31f04f139fb3940d4bac77c130dba3f8d601416c8d0675e27325195",
+        "line": 39,
+        "row": "func\tfunc_ov003_02137208\tWorldMap_PlacePartyMarkerAtCurrentArea\tmedium\tSets x/y of effect slot gWorldMap+0x1c0 to the world point of the current area (var 0x16 through data_ov003_0213ee2c); func_ov003_0213b858 moves the same slot along the route while travelling and calls this at the end, and func_ov003_0213d528 swaps the slot for the area-view walker, so 'party marker' is the judgement.",
+        "columns": [
+          "func",
+          "func_ov003_02137208",
+          "WorldMap_PlacePartyMarkerAtCurrentArea",
+          "medium",
+          "Sets x/y of effect slot gWorldMap+0x1c0 to the world point of the current area (var 0x16 through data_ov003_0213ee2c); func_ov003_0213b858 moves the same slot along the route while travelling and calls this at the end, and func_ov003_0213d528 swaps the slot for the area-view walker, so 'party marker' is the judgement."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_0213896c": [
+      {
+        "content_sha256": "07e80f14f5106fb87f138594a318e55b8ec6e2d839ea0ab3dfd84ea70288c79f",
+        "line": 9,
+        "row": "func\tfunc_ov003_0213896c\tov003\t0x0213896c\t0x4a4\t8/12\tSaveData (4/7)",
+        "columns": [
+          "func",
+          "func_ov003_0213896c",
+          "ov003",
+          "0x0213896c",
+          "0x4a4",
+          "8/12",
+          "SaveData (4/7)"
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "13b29df338ea9df5f945cd8ed1fd5129a7175377cf0249c4cb301d6899622cc7",
+        "line": 8,
+        "row": "func\tfunc_ov003_0213896c\tWorldMap_UpdateNodeStateEffect\tmedium\tFor area node entry i (global node a) reads byte var 0xe4+a and syncs the node's effects to it: creates an effect of that type at the node when it differs from +0x244[i], plays sequence 2 then releases it when it becomes 0, and for values 10/11 swaps the base effect to type 9 and stores 9, using flag 0x58d+a and frame timers; sounds play once per pass through *f1/*f2. Medium because it also drives the base effect's kind change, not only the +0x204 effect.",
+        "columns": [
+          "func",
+          "func_ov003_0213896c",
+          "WorldMap_UpdateNodeStateEffect",
+          "medium",
+          "For area node entry i (global node a) reads byte var 0xe4+a and syncs the node's effects to it: creates an effect of that type at the node when it differs from +0x244[i], plays sequence 2 then releases it when it becomes 0, and for values 10/11 swaps the base effect to type 9 and stores 9, using flag 0x58d+a and frame timers; sounds play once per pass through *f1/*f2. Medium because it also drives the base effect's kind change, not only the +0x204 effect."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_0213b58c": [
+      {
+        "content_sha256": "07e80f14f5106fb87f138594a318e55b8ec6e2d839ea0ab3dfd84ea70288c79f",
+        "line": 31,
+        "row": "func\tfunc_ov003_0213b58c\tov003\t0x0213b58c\t0x2cc\t5/23\tWorldMap (3/5)",
+        "columns": [
+          "func",
+          "func_ov003_0213b58c",
+          "ov003",
+          "0x0213b58c",
+          "0x2cc",
+          "5/23",
+          "WorldMap (3/5)"
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "13b29df338ea9df5f945cd8ed1fd5129a7175377cf0249c4cb301d6899622cc7",
+        "line": 30,
+        "row": "func\tfunc_ov003_0213b58c\tWorldMap_UpdateAuctionPeriod\tmedium\tCompares byte var 0xc3 with func_020ef450 ((metadata+0x40 - 1)/20 + 1, the byte func_020ef480 increments per travel step): on entering it sets save-block bit +0x9c.0, runs func_ov003_0213ae04 and shows message 0xabe1 (func_ov003_021343bc); on leaving it clears the bit, sets byte var 0x1b3, assigns holders (func_ov003_0213b054) and shows 0xabe2. 'Auction' rests on the shared bidder list, not on this code alone.",
+        "columns": [
+          "func",
+          "func_ov003_0213b58c",
+          "WorldMap_UpdateAuctionPeriod",
+          "medium",
+          "Compares byte var 0xc3 with func_020ef450 ((metadata+0x40 - 1)/20 + 1, the byte func_020ef480 increments per travel step): on entering it sets save-block bit +0x9c.0, runs func_ov003_0213ae04 and shows message 0xabe1 (func_ov003_021343bc); on leaving it clears the bit, sets byte var 0x1b3, assigns holders (func_ov003_0213b054) and shows 0xabe2. 'Auction' rests on the shared bidder list, not on this code alone."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_0213e6a0": [
+      {
+        "content_sha256": "d20e5597a97d09561d0cacad00ef7d7594a32eaf17ce5cc8bf7d5a7f009d5118",
+        "line": 18,
+        "row": "func\tfunc_ov003_0213e6a0\tov003\t0x0213e6a0\t0xc4\t4/6\tWorldMap (6/7)",
+        "columns": [
+          "func",
+          "func_ov003_0213e6a0",
+          "ov003",
+          "0x0213e6a0",
+          "0xc4",
+          "4/6",
+          "WorldMap (6/7)"
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "0fec89a064d2be88d4178575b5a81a34d98a54d22adcba63d1949c7287b00113",
+        "line": 17,
+        "row": "func\tfunc_ov003_0213e6a0\tWorldMap_SetupShipLineTravel\tmedium\tCalled just before WorldMap_Main switches to func_ov003_0213e294: puts the cursor and marker on the node of area 10 when byte variable 0x16 is 9, else of area 9 (the pair func_ov003_0213e294 and WorldMap_Init test), clears cursor +0x50, sets the scroll offset from that node and clamps it; its tie to the gWorldMapShipLinePath buffer comes only from that caller context.",
+        "columns": [
+          "func",
+          "func_ov003_0213e6a0",
+          "WorldMap_SetupShipLineTravel",
+          "medium",
+          "Called just before WorldMap_Main switches to func_ov003_0213e294: puts the cursor and marker on the node of area 10 when byte variable 0x16 is 9, else of area 9 (the pair func_ov003_0213e294 and WorldMap_Init test), clears cursor +0x50, sets the scroll offset from that node and clamps it; its tie to the gWorldMapShipLinePath buffer comes only from that caller context."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_02132fe8": [
+      {
+        "content_sha256": "7a9ffe7d463d605975f6ec3f32997588666f7fe46dfe5f374887865141d238a2",
+        "line": 2,
+        "row": "func\tfunc_ov003_02132fe8\tov003\t0x02132fe8\t0x304\t13/23\tObj (8/14)",
+        "columns": [
+          "func",
+          "func_ov003_02132fe8",
+          "ov003",
+          "0x02132fe8",
+          "0x304",
+          "13/23",
+          "Obj (8/14)"
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "71d74798b31f04f139fb3940d4bac77c130dba3f8d601416c8d0675e27325195",
+        "line": 1,
+        "row": "func\tfunc_ov003_02132fe8\tWorldMap_RunSystemMenu\tmedium\tSecond-level choice window (func_02055ab0, items 0x2345/0x2346/0x2348, cursor kept in data_0213143f): items 0 and 1 call func_0210cec4(1/0) then func_020caa84(self, 8), and scene 8 is SaveMenu_RunScene whose SaveMenu_Main runs SaveMenu_WriteSlot for mode 1 and SaveMenu_LoadSlot for mode 0; item 2 returns 1 so func_ov003_02133824 runs func_02112d28 (a 4-row two-option settings window), and calling a save/load/settings menu 'system' is the judgement.",
+        "columns": [
+          "func",
+          "func_ov003_02132fe8",
+          "WorldMap_RunSystemMenu",
+          "medium",
+          "Second-level choice window (func_02055ab0, items 0x2345/0x2346/0x2348, cursor kept in data_0213143f): items 0 and 1 call func_0210cec4(1/0) then func_020caa84(self, 8), and scene 8 is SaveMenu_RunScene whose SaveMenu_Main runs SaveMenu_WriteSlot for mode 1 and SaveMenu_LoadSlot for mode 0; item 2 returns 1 so func_ov003_02133824 runs func_02112d28 (a 4-row two-option settings window), and calling a save/load/settings menu 'system' is the judgement."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_02134a30": [
+      {
+        "content_sha256": "7a9ffe7d463d605975f6ec3f32997588666f7fe46dfe5f374887865141d238a2",
+        "line": 21,
+        "row": "func\tfunc_ov003_02134a30\tov003\t0x02134a30\t0xdc\t4/5\tWorldMap (3/6)",
+        "columns": [
+          "func",
+          "func_ov003_02134a30",
+          "ov003",
+          "0x02134a30",
+          "0xdc",
+          "4/5",
+          "WorldMap (3/6)"
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "71d74798b31f04f139fb3940d4bac77c130dba3f8d601416c8d0675e27325195",
+        "line": 20,
+        "row": "func\tfunc_ov003_02134a30\tWorldMap_RollAreaWeather\tmedium\tWhen the metadata day counter +0x40 (advanced by func_020ef480) differs from +0x41, sets gWorldMap+0x8398 to byte 4 of the area's SystemData table 8 record with byte 3 as percent chance (else 0) and caches it at metadata +0x42, otherwise restores it from there; the value selects effect 0x15-0x18 in func_ov003_02138fec, one of four icon widgets, and the default that event opcode func_0209c930 stores for Unit_CheckAbilityCondition codes 6-9, while 'weather' rests only on the textures gWorldMapWeatherWinTextureName and data_ov003_0213eefc loaded by WorldMap_Init.",
+        "columns": [
+          "func",
+          "func_ov003_02134a30",
+          "WorldMap_RollAreaWeather",
+          "medium",
+          "When the metadata day counter +0x40 (advanced by func_020ef480) differs from +0x41, sets gWorldMap+0x8398 to byte 4 of the area's SystemData table 8 record with byte 3 as percent chance (else 0) and caches it at metadata +0x42, otherwise restores it from there; the value selects effect 0x15-0x18 in func_ov003_02138fec, one of four icon widgets, and the default that event opcode func_0209c930 stores for Unit_CheckAbilityCondition codes 6-9, while 'weather' rests only on the textures gWorldMapWeatherWinTextureName and data_ov003_0213eefc loaded by WorldMap_Init."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_02138e10": [
+      {
+        "content_sha256": "07e80f14f5106fb87f138594a318e55b8ec6e2d839ea0ab3dfd84ea70288c79f",
+        "line": 10,
+        "row": "func\tfunc_ov003_02138e10\tov003\t0x02138e10\t0x98\t1/4\t",
+        "columns": [
+          "func",
+          "func_ov003_02138e10",
+          "ov003",
+          "0x02138e10",
+          "0x98",
+          "1/4",
+          ""
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "13b29df338ea9df5f945cd8ed1fd5129a7175377cf0249c4cb301d6899622cc7",
+        "line": 9,
+        "row": "func\tfunc_ov003_02138e10\tWorldMap_UpdateNodeStateEffects\tmedium\tCalls func_ov003_0213896c for every area node entry (+0x8360, count +0x8364) with shared play-once flags, then sets each existing +0x204[i] effect's +0x44 to 0x1000 and +0x4c to +0x8378. Name follows func_ov003_0213896c.",
+        "columns": [
+          "func",
+          "func_ov003_02138e10",
+          "WorldMap_UpdateNodeStateEffects",
+          "medium",
+          "Calls func_ov003_0213896c for every area node entry (+0x8360, count +0x8364) with shared play-once flags, then sets each existing +0x204[i] effect's +0x44 to 0x1000 and +0x4c to +0x8378. Name follows func_ov003_0213896c."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_02139924": [
+      {
+        "content_sha256": "07e80f14f5106fb87f138594a318e55b8ec6e2d839ea0ab3dfd84ea70288c79f",
+        "line": 14,
+        "row": "func\tfunc_ov003_02139924\tov003\t0x02139924\t0x80\t1/3\t",
+        "columns": [
+          "func",
+          "func_ov003_02139924",
+          "ov003",
+          "0x02139924",
+          "0x80",
+          "1/3",
+          ""
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "13b29df338ea9df5f945cd8ed1fd5129a7175377cf0249c4cb301d6899622cc7",
+        "line": 13,
+        "row": "func\tfunc_ov003_02139924\tWorldMap_PlaceCursorOnAreaNode\tmedium\tCopies every area node entry's base position (+0xc/+0x10) into its +4/+8 position (read by func_ov003_0213be28 and func_ov003_0213d348, written nowhere else) and moves the cursor effect +0x1bc onto node sel. Called when the area map opens and on each arrival in func_ov003_0213a300.",
+        "columns": [
+          "func",
+          "func_ov003_02139924",
+          "WorldMap_PlaceCursorOnAreaNode",
+          "medium",
+          "Copies every area node entry's base position (+0xc/+0x10) into its +4/+8 position (read by func_ov003_0213be28 and func_ov003_0213d348, written nowhere else) and moves the cursor effect +0x1bc onto node sel. Called when the area map opens and on each arrival in func_ov003_0213a300."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_0213bdb8": [
+      {
+        "content_sha256": "07e80f14f5106fb87f138594a318e55b8ec6e2d839ea0ab3dfd84ea70288c79f",
+        "line": 34,
+        "row": "func\tfunc_ov003_0213bdb8\tov003\t0x0213bdb8\t0x70\t0/1\t",
+        "columns": [
+          "func",
+          "func_ov003_0213bdb8",
+          "ov003",
+          "0x0213bdb8",
+          "0x70",
+          "0/1",
+          ""
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "13b29df338ea9df5f945cd8ed1fd5129a7175377cf0249c4cb301d6899622cc7",
+        "line": 33,
+        "row": "func\tfunc_ov003_0213bdb8\tWorldMap_IsSelectableNodeKind\tmedium\tReturns TRUE for node kinds 5-11, 14 and 17-20. Only use: func_ov003_0213be28's L/R cycling skips nodes whose kind fails this or whose func_ov003_0213c4e0 flag is clear; why these kinds is not established.",
+        "columns": [
+          "func",
+          "func_ov003_0213bdb8",
+          "WorldMap_IsSelectableNodeKind",
+          "medium",
+          "Returns TRUE for node kinds 5-11, 14 and 17-20. Only use: func_ov003_0213be28's L/R cycling skips nodes whose kind fails this or whose func_ov003_0213c4e0 flag is clear; why these kinds is not established."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_0213c418": [
+      {
+        "content_sha256": "07e80f14f5106fb87f138594a318e55b8ec6e2d839ea0ab3dfd84ea70288c79f",
+        "line": 36,
+        "row": "func\tfunc_ov003_0213c418\tov003\t0x0213c418\t0xb8\t1/4\t",
+        "columns": [
+          "func",
+          "func_ov003_0213c418",
+          "ov003",
+          "0x0213c418",
+          "0xb8",
+          "1/4",
+          ""
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "13b29df338ea9df5f945cd8ed1fd5129a7175377cf0249c4cb301d6899622cc7",
+        "line": 35,
+        "row": "func\tfunc_ov003_0213c418\tWorldMap_CanTravelBetweenAreas\tmedium\tFor world points p0/q0 (areas p0+1/q0+1) returns TRUE if area p has a node with flag 0x4e0+i (func_ov003_0213380c; func_ov003_021337f4 sets it on arrival) whose link byte (+3 of the +0x140 table) is q, and area q has a node linking back to p. Used for direct hops by func_ov003_0213cd84 and for the L/R area list by func_ov003_0213e018.",
+        "columns": [
+          "func",
+          "func_ov003_0213c418",
+          "WorldMap_CanTravelBetweenAreas",
+          "medium",
+          "For world points p0/q0 (areas p0+1/q0+1) returns TRUE if area p has a node with flag 0x4e0+i (func_ov003_0213380c; func_ov003_021337f4 sets it on arrival) whose link byte (+3 of the +0x140 table) is q, and area q has a node linking back to p. Used for direct hops by func_ov003_0213cd84 and for the L/R area list by func_ov003_0213e018."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_0213cf94": [
+      {
+        "content_sha256": "d20e5597a97d09561d0cacad00ef7d7594a32eaf17ce5cc8bf7d5a7f009d5118",
+        "line": 6,
+        "row": "func\tfunc_ov003_0213cf94\tov003\t0x0213cf94\t0x31c\t5/13\tUiElement (1/4)",
+        "columns": [
+          "func",
+          "func_ov003_0213cf94",
+          "ov003",
+          "0x0213cf94",
+          "0x31c",
+          "5/13",
+          "UiElement (1/4)"
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "0fec89a064d2be88d4178575b5a81a34d98a54d22adcba63d1949c7287b00113",
+        "line": 5,
+        "row": "func\tfunc_ov003_0213cf94\tWorldMap_UpdateLocationInfo\tmedium\tWhen the selected location index gWorldMap+0x108 differs from the shown one (+0x10a) and is valid, replaces the text object +0x8388 with one built from message 0x1388+location, fills text elements 0xb/0xe/0xf/0x10 of the +0x164 panel from successive segments of a location-dependent message, shows the panel (func_ov003_02133740(1)) and loads that location's picture (func_ov003_02137538); a negative index destroys the text object and hides the panel. Medium because the noun Location is a gloss for this index (the game data calls the same points nodes).",
+        "columns": [
+          "func",
+          "func_ov003_0213cf94",
+          "WorldMap_UpdateLocationInfo",
+          "medium",
+          "When the selected location index gWorldMap+0x108 differs from the shown one (+0x10a) and is valid, replaces the text object +0x8388 with one built from message 0x1388+location, fills text elements 0xb/0xe/0xf/0x10 of the +0x164 panel from successive segments of a location-dependent message, shows the panel (func_ov003_02133740(1)) and loads that location's picture (func_ov003_02137538); a negative index destroys the text object and hides the panel. Medium because the noun Location is a gloss for this index (the game data calls the same points nodes)."
+        ],
+        "scope_binding_observation": false
+      }
+    ],
+    "func_ov003_0213d2b0": [
+      {
+        "content_sha256": "d20e5597a97d09561d0cacad00ef7d7594a32eaf17ce5cc8bf7d5a7f009d5118",
+        "line": 7,
+        "row": "func\tfunc_ov003_0213d2b0\tov003\t0x0213d2b0\t0x2c\t0/3\t",
+        "columns": [
+          "func",
+          "func_ov003_0213d2b0",
+          "ov003",
+          "0x0213d2b0",
+          "0x2c",
+          "0/3",
+          ""
+        ],
+        "scope_binding_observation": false
+      },
+      {
+        "content_sha256": "0fec89a064d2be88d4178575b5a81a34d98a54d22adcba63d1949c7287b00113",
+        "line": 6,
+        "row": "func\tfunc_ov003_0213d2b0\tWorldMap_OpenLinkedArea\tmedium\tTakes a location record and returns its byte +3, the linked area id that func_ov003_0213c418/0213c4f8/0213b858 compare with area ids; when nonzero it sets save flag 0x50+area through func_020cad14 (the flag func_020cad30 tests before WorldMap_Main acts on A) and calls func_ov003_021340cc, and func_ov003_0213d528 leaves the area map with the result for type-9 nodes. The verb rests on the meaning of that flag, which is not proved.",
+        "columns": [
+          "func",
+          "func_ov003_0213d2b0",
+          "WorldMap_OpenLinkedArea",
+          "medium",
+          "Takes a location record and returns its byte +3, the linked area id that func_ov003_0213c418/0213c4f8/0213b858 compare with area ids; when nonzero it sets save flag 0x50+area through func_020cad14 (the flag func_020cad30 tests before WorldMap_Main acts on A) and calls func_ov003_021340cc, and func_ov003_0213d528 leaves the area map with the result for type-9 nodes. The verb rests on the meaning of that flag, which is not proved."
+        ],
+        "scope_binding_observation": false
+      }
+    ]
+  },
+  "selected_held_menu": "func_ov003_02132fe8",
+  "prior_exclusions_preserved": [
+    {
+      "old": "func_ov003_02139d40",
+      "canonical": [],
+      "registry": null,
+      "held_or_low_rows": [
+        {
+          "content_sha256": "13b29df338ea9df5f945cd8ed1fd5129a7175377cf0249c4cb301d6899622cc7",
+          "line": 18,
+          "row": "func\tfunc_ov003_02139d40\tWorldMap_PlayFlaggedMarkerEffect\tlow\tIf flag 0x2c is set: fades out music, loads and starts MIDI 0x30, clears the flag, spawns a type-0xf effect at the +0x1c4 marker position, waits until Efx_GetHandleStatus returns 5, releases it and returns 1. What flag 0x2c stands for is not traced (func_ov003_02139e78 clears it).",
+          "columns": [
+            "func",
+            "func_ov003_02139d40",
+            "WorldMap_PlayFlaggedMarkerEffect",
+            "low",
+            "If flag 0x2c is set: fades out music, loads and starts MIDI 0x30, clears the flag, spawns a type-0xf effect at the +0x1c4 marker position, waits until Efx_GetHandleStatus returns 5, releases it and returns 1. What flag 0x2c stands for is not traced (func_ov003_02139e78 clears it)."
+          ],
+          "scope_binding_observation": false
+        }
+      ]
+    },
+    {
+      "old": "func_ov003_02139e78",
+      "canonical": [],
+      "registry": null,
+      "held_or_low_rows": [
+        {
+          "content_sha256": "13b29df338ea9df5f945cd8ed1fd5129a7175377cf0249c4cb301d6899622cc7",
+          "line": 19,
+          "row": "func\tfunc_ov003_02139e78\tWorldMap_RunTriggeredEvents\tlow\tIf func_02100c70 reports, hides the map UI and runs func_02100d28 (with music fade); when b != 12 clears flag 0x2c and takes c = func_02091f4c(b); if c > 0 runs the EventScript queue according to event state func_020d3b40 (3/4/9), may call func_ov003_02139d40 and func_020caa84, then restores the UI. Trigger values (7, 10, 11, 12) and func_02091f4c are unidentified.",
+          "columns": [
+            "func",
+            "func_ov003_02139e78",
+            "WorldMap_RunTriggeredEvents",
+            "low",
+            "If func_02100c70 reports, hides the map UI and runs func_02100d28 (with music fade); when b != 12 clears flag 0x2c and takes c = func_02091f4c(b); if c > 0 runs the EventScript queue according to event state func_020d3b40 (3/4/9), may call func_ov003_02139d40 and func_020caa84, then restores the UI. Trigger values (7, 10, 11, 12) and func_02091f4c are unidentified."
+          ],
+          "scope_binding_observation": false
+        }
+      ]
+    },
+    {
+      "old": "func_ov003_021337f4",
+      "canonical": [],
+      "registry": null,
+      "held_or_low_rows": [
+        {
+          "content_sha256": "7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a",
+          "line": 6,
+          "row": "func\tfunc_ov003_021337f4\t\tdrop\tAdds0x4e0 then sets save flag; no proved flag category.",
+          "columns": [
+            "func",
+            "func_ov003_021337f4",
+            "",
+            "drop",
+            "Adds0x4e0 then sets save flag; no proved flag category."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa",
+          "line": 6,
+          "row": "func\tfunc_ov003_021337f4\t\tdrop\tAdds0x4e0 then sets save flag; no proved flag category.",
+          "columns": [
+            "func",
+            "func_ov003_021337f4",
+            "",
+            "drop",
+            "Adds0x4e0 then sets save flag; no proved flag category."
+          ],
+          "scope_binding_observation": false
+        }
+      ]
+    },
+    {
+      "old": "func_ov003_0213380c",
+      "canonical": [],
+      "registry": null,
+      "held_or_low_rows": [
+        {
+          "content_sha256": "7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a",
+          "line": 7,
+          "row": "func\tfunc_ov003_0213380c\t\tdrop\tAdds0x4e0 then reads save flag; no proved flag category.",
+          "columns": [
+            "func",
+            "func_ov003_0213380c",
+            "",
+            "drop",
+            "Adds0x4e0 then reads save flag; no proved flag category."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa",
+          "line": 7,
+          "row": "func\tfunc_ov003_0213380c\t\tdrop\tAdds0x4e0 then reads save flag; no proved flag category.",
+          "columns": [
+            "func",
+            "func_ov003_0213380c",
+            "",
+            "drop",
+            "Adds0x4e0 then reads save flag; no proved flag category."
+          ],
+          "scope_binding_observation": false
+        }
+      ]
+    },
+    {
+      "old": "func_ov003_0213a170",
+      "canonical": [],
+      "registry": null,
+      "held_or_low_rows": [
+        {
+          "content_sha256": "13b29df338ea9df5f945cd8ed1fd5129a7175377cf0249c4cb301d6899622cc7",
+          "line": 20,
+          "row": "func\tfunc_ov003_0213a170\tWorldMap_RunAreaNodeEvents\tlow\tTakes t = func_02091f4c(8) (sound 1 when set and c != 0), runs func_ov003_02139e78(task, 12, t); if bit 0 comes back, hides panel +0x174 for node kinds 5,6,8,17-20 of entry b and updates node effects until func_ov003_02138920 is TRUE. Called on arrival at an area node; the event meaning is not established.",
+          "columns": [
+            "func",
+            "func_ov003_0213a170",
+            "WorldMap_RunAreaNodeEvents",
+            "low",
+            "Takes t = func_02091f4c(8) (sound 1 when set and c != 0), runs func_ov003_02139e78(task, 12, t); if bit 0 comes back, hides panel +0x174 for node kinds 5,6,8,17-20 of entry b and updates node effects until func_ov003_02138920 is TRUE. Called on arrival at an area node; the event meaning is not established."
+          ],
+          "scope_binding_observation": false
+        }
+      ]
+    },
+    {
+      "old": "func_ov003_0213c4d0",
+      "canonical": [
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+        }
+      ],
+      "registry": null,
+      "held_or_low_rows": [
+        {
+          "content_sha256": "6c60c6d99d403a22f0655451e4441ae77a0827e6d855bad7fe9066a2be3a47e3",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92",
+          "line": 17,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee",
+          "line": 67,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "bcf40938d8efd02fcaca1bb7700dc460012f4c4e1807a01188b0a6709b33e5a4",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "35e15e7945040e747eb1d3061d49b9988f4eba7c5dad2cfef0b2fe01fbaa0fb0",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "d67ed513f07e39aceb60b4a9ed0d59ea40241364981c6152b63ac0d744a0c0fe",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "13fab9a6e49643dd8d6146262b9791720fce4f1aef723cc5525519e1be51853b",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "b722f27b83dd88e95241934a109260f4c2d1ae382a9c95f12e8d46256d2fcd71",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "4a24f549ca84f9fa2c22fce3d3c65db8b4d989625618388cd60bf91e6e587132",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0f64aee557d45e9a558cfb15ed0106f4eb861960b3a2b9e96d34f5db43bfae26",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "1528e061a5b52913d0b416b5e5dc806295bdb8926ae5a18caf0245513e5c6889",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0cf655196975309bf234c6acd9f2bfa040312ee9e21400031137b096f2bb5800",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "e513df7a76a0b16f9d204a9a18d64c7db13403222ea029022de853e605e829e6",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "cb863c8981c98e3ad39c2168d426c517f6f8a0ee6f8f13d25fa100d673ac4341",
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4d0",
+            "",
+            "drop",
+            "Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning."
+          ],
+          "scope_binding_observation": false
+        }
+      ]
+    },
+    {
+      "old": "func_ov003_0213c4e0",
+      "canonical": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+        }
+      ],
+      "registry": null,
+      "held_or_low_rows": [
+        {
+          "content_sha256": "6c60c6d99d403a22f0655451e4441ae77a0827e6d855bad7fe9066a2be3a47e3",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92",
+          "line": 16,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee",
+          "line": 66,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "bcf40938d8efd02fcaca1bb7700dc460012f4c4e1807a01188b0a6709b33e5a4",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "35e15e7945040e747eb1d3061d49b9988f4eba7c5dad2cfef0b2fe01fbaa0fb0",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "d67ed513f07e39aceb60b4a9ed0d59ea40241364981c6152b63ac0d744a0c0fe",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "13fab9a6e49643dd8d6146262b9791720fce4f1aef723cc5525519e1be51853b",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "b722f27b83dd88e95241934a109260f4c2d1ae382a9c95f12e8d46256d2fcd71",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "4a24f549ca84f9fa2c22fce3d3c65db8b4d989625618388cd60bf91e6e587132",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0f64aee557d45e9a558cfb15ed0106f4eb861960b3a2b9e96d34f5db43bfae26",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "1528e061a5b52913d0b416b5e5dc806295bdb8926ae5a18caf0245513e5c6889",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "0cf655196975309bf234c6acd9f2bfa040312ee9e21400031137b096f2bb5800",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "e513df7a76a0b16f9d204a9a18d64c7db13403222ea029022de853e605e829e6",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        },
+        {
+          "content_sha256": "cb863c8981c98e3ad39c2168d426c517f6f8a0ee6f8f13d25fa100d673ac4341",
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213c4e0",
+            "",
+            "drop",
+            "Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning."
+          ],
+          "scope_binding_observation": false
+        }
+      ]
+    },
+    {
+      "old": "func_ov003_0213d2dc",
+      "canonical": [],
+      "registry": null,
+      "held_or_low_rows": [
+        {
+          "content_sha256": "0fec89a064d2be88d4178575b5a81a34d98a54d22adcba63d1949c7287b00113",
+          "line": 7,
+          "row": "func\tfunc_ov003_0213d2dc\t\tlow\tReturns 1 and hides the gWorldMap+0x174 widget (func_ov003_02133630(0)) when save byte variable 0xc3 equals func_020ef450() while bit 0 at +0x9c of the func_020e89a0 block is clear, or differs from it while the bit is set; func_ov003_0213b58c acts on the same mismatch, but neither the variable nor the derived value has an established meaning.",
+          "columns": [
+            "func",
+            "func_ov003_0213d2dc",
+            "",
+            "low",
+            "Returns 1 and hides the gWorldMap+0x174 widget (func_ov003_02133630(0)) when save byte variable 0xc3 equals func_020ef450() while bit 0 at +0x9c of the func_020e89a0 block is clear, or differs from it while the bit is set; func_ov003_0213b58c acts on the same mismatch, but neither the variable nor the derived value has an established meaning."
+          ],
+          "scope_binding_observation": false
+        }
+      ]
+    }
+  ],
+  "old_landed_drop_reconciliation": "All 68 separate ov003 acceptances are current registry pairs, but five old IDs still have canonical drop rows and no later canonical acceptance in this checkout. This is recorded as an already-landed history integration gap, not approval to resolve or rename them again.",
+  "obligation_precision": "Old medium rows are research hypotheses rather than accepted identities; state/record/caller evidence above is the fresh proof. Canonical3380c/c4d0/c4e0 roles remain unnamed. No old drop is reopened by these11 aliases."
+}

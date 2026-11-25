@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_reviewed_11_functions_preserve_1_hold",
+  "supported": 11,
+  "held": 1,
+  "new_globals": 0,
+  "fixes": [],
+  "blockers": [],
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_reviewed.tsv",
+    "sha256": "beef516f78bf10d7eaab49695d1c07b986fd3aef789c7ea3fd8515acb4ef5bf9",
+    "bytes": 3516
+  },
+  "original_frozen_author_table": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_out02.tsv",
+    "sha256": "beef516f78bf10d7eaab49695d1c07b986fd3aef789c7ea3fd8515acb4ef5bf9",
+    "bytes": 3516
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_final_metadata.json",
+    "sha256": "c1e9b9f647ee4f9eca48a3a0dce452e48a11e5d3253fe1ca45b11e0a5b17bf81",
+    "bytes": 2746
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_final_inventory.tsv",
+    "sha256": "d2ba276cb497390f3ae045fc8511488d417be5752e6eb7e9660597bf1301a478",
+    "bytes": 37401
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_proofs.json",
+    "sha256": "ac571ab0f2f67a70c3711021b9cd4c08a4f9b7dfa2a362fdf7c86cf49b570fab",
+    "bytes": 7447
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_report.md",
+    "sha256": "1b6ad1f483f78f615e747a063918c87beade42d8950658399577adff489109da",
+    "bytes": 2098
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov003_recon_02_independent_b1_durable_requirements.json",
+    "sha256": "a208dae567597891d34878067979319bb4b38eed493e4f837b0b85cf361448ce",
+    "bytes": 1316
+  },
+  "scope": "semantic,source/ROM contracts,namespace,lexical inverse,all238 artifact hashes;not an independent full ROM rebuild"
+}

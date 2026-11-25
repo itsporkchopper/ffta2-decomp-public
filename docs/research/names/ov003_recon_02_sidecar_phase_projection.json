@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_old_path": "src/ov003/func_ov003_0213c418.c.b",
+  "rename_phase_new_path": "src/ov003/WorldMap_TestReciprocalAreaLink.c.b",
+  "baseline_sha256": "1fff20aa00eadba199696b505e9137943b11ce2f06fbfc29ff35c4e44e1a2c67",
+  "rename_py_phase_sha256": "1fff20aa00eadba199696b505e9137943b11ce2f06fbfc29ff35c4e44e1a2c67",
+  "integrate_gate_phase_sha256": "a1b6c59f395e03cee9f2e26fee4ec5d9ddc49bc056c7610b69b3e1e69baf93fd",
+  "integration_identifier_changes": 1,
+  "baseline_copy": "build/research/names/naming-pass1/ov003_recon_02_sidecar/before.c.b",
+  "integrate_copy": "build/research/names/naming-pass1/ov003_recon_02_sidecar/after_integrate.c.b",
+  "authority": {
+    "path": "tools/integrate.sh",
+    "sha256": "d935da891b3761bbb2b782f96b4c519c57c359972b777cea7345f08356d9ba2c",
+    "lines": "9-12; grep src/config and ordered Perl substitutions"
+  },
+  "precision": "Tracked unregistered sidecar moves byte-exact in rename.py; integrate.sh changes its one definition identifier in the ROM gate. This is separate from the23 registered-C lexical effects.",
+  "baseline_full_text": "#include \"types.h\"\ntypedef struct { u8 pad0; u8 first; u8 last; u8 pad3[5]; } A8;\ntypedef struct { u8 pad[3]; u8 link; u8 pad2[20]; } B18;\ntypedef struct { u8 pad[0x13c]; A8 *a; B18 *b; } St;\nextern St *gWorldMap;\nextern u32 func_ov003_0213380c(u32 x);\n#pragma opt_strength_reduction off\nBOOL func_ov003_0213c418(s32 p, s32 q) {\n    s32 i;\n    A8 *pa;\n    p = p + 1;\n    q = q + 1;\n    pa = &gWorldMap->a[p];\n    i = pa->first;\n    goto cond;\nbody:\n    {\n        if (func_ov003_0213380c(i) != 0) {\n            B18 *b = gWorldMap->b;\n            u32 l = b[i].link;\n            if (l != 0 && l == q) {\n                volatile A8 *pb = &gWorldMap->a[l];\n                s32 j;\n                j = pb->first;\n                goto cond2;\n            body2:\n                {\n                    u32 r = b[j].link;\n                    if (r != 0 && p == r) return 1;\n                }\n                j++;\n            cond2:\n                if (j <= pb->last) goto body2;\n            }\n        }\n    }\n    i++;\ncond:\n    if (i <= pa->last) goto body;\n    return 0;\n}\n#pragma opt_strength_reduction reset\n",
+  "integrate_full_text": "#include \"types.h\"\ntypedef struct { u8 pad0; u8 first; u8 last; u8 pad3[5]; } A8;\ntypedef struct { u8 pad[3]; u8 link; u8 pad2[20]; } B18;\ntypedef struct { u8 pad[0x13c]; A8 *a; B18 *b; } St;\nextern St *gWorldMap;\nextern u32 func_ov003_0213380c(u32 x);\n#pragma opt_strength_reduction off\nBOOL WorldMap_TestReciprocalAreaLink(s32 p, s32 q) {\n    s32 i;\n    A8 *pa;\n    p = p + 1;\n    q = q + 1;\n    pa = &gWorldMap->a[p];\n    i = pa->first;\n    goto cond;\nbody:\n    {\n        if (func_ov003_0213380c(i) != 0) {\n            B18 *b = gWorldMap->b;\n            u32 l = b[i].link;\n            if (l != 0 && l == q) {\n                volatile A8 *pb = &gWorldMap->a[l];\n                s32 j;\n                j = pb->first;\n                goto cond2;\n            body2:\n                {\n                    u32 r = b[j].link;\n                    if (r != 0 && p == r) return 1;\n                }\n                j++;\n            cond2:\n                if (j <= pb->last) goto body2;\n            }\n        }\n    }\n    i++;\ncond:\n    if (i <= pa->last) goto body;\n    return 0;\n}\n#pragma opt_strength_reduction reset\n"
+}

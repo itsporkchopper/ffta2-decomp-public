@@ -1,0 +1,8 @@
+{
+  "status": "PRESEAL_METADATA_GUARD_CORRECTED",
+  "initial_writer": "ov003_recon_02_finalize.py",
+  "error": "TypeError: PosixPath object is not subscriptable at metadata composition; validation JSON path was used as a dictionary",
+  "stage": "All complete contract/source/ROM/lexical results already written; final metadata had not been created or published.",
+  "correction": "Read actual validation JSON schema for actual_current_head. A second preseal path guard caught shared build symlink resolution outside logical NAMING root; retain the logical artifact path instead. No compiler/native/proof/source replay.",
+  "prior_inventory_sha256": "3c4d01d9a3a3b0a3bb2d6f99813d1c1a101686a09823cf6d721e31288acf00e1"
+}

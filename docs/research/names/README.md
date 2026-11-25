@@ -96,3 +96,5 @@ output; independent semantic review establishes whether the names are right.
 [Party Menu operations](evidence-2026-11-25-party-menu.md) records 13 names, three open functions and six preserved historical holds.
 
 [Clan Pub operation bindings](evidence-2026-11-25-clan-pub-bindings.md) records 68 primary bindings, two associated tags and the exact reviewed [scope map](clan_pub_locals_01_map.tsv).
+
+[World Map cursor, effects, routes and Auction operations](evidence-2026-11-25-world-map-continued.md) records 11 names, one menu hold and the separate rename and build phases for the tracked sidecar.
