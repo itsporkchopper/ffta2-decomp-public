@@ -1,0 +1,23 @@
+{
+  "status": "NARROW_FROZEN_MANIFEST_COUNT_ERRATUM",
+  "manifest": {
+    "path": "unit_locals_07_manifest.json",
+    "sha256": "ffe22d8b6240e6bfe2430ae96505ca27f3aebd0df3bd247b0a780019916f4264"
+  },
+  "json_pointer": "/renamed_bindings",
+  "observed_frozen_literal": 241,
+  "authoritative_measured_value": 242,
+  "reason": "Stale literal from actual temporary241 macro exclusion remained in generator manifest metadata after restoring supportedS. Every file binding/count, categories, final selected identities, map rows and selected AST proof contain242.",
+  "measured_checks": {
+    "categories_sum": 242,
+    "per_file_renamed_bindings_sum": 242,
+    "per_file_bindings_length_sum": 242,
+    "map_data_rows": 242,
+    "selected_AST_primary_bindings": 242
+  },
+  "frozen_manifest_patch_map_and_proposed_bytes_preserved": true,
+  "no_new_variant_or_compiler_run": true,
+  "scope_source_stage": "gatedffbac871 baseline33; unapplied scope",
+  "required_durable_companion": true,
+  "allowed_correction_only_this_count": true
+}

@@ -1,0 +1,135 @@
+{
+  "status": "EXACT_PREGENERATION_HISTORY_AND_BOUNDED_MACRO_ALLOWANCE",
+  "stages": [
+    {
+      "selection": {
+        "path": "unit_locals_07_drafts/02_242_before_macro_omission/unit_locals_07_selected_identities.json",
+        "sha256": "b7315f6e8b352b90e61a32151f85a87929cbe679639b62390c2660900a7e7076",
+        "bytes": 694314
+      },
+      "count": 242,
+      "new_scope_proposals_or_compiler_runs": 0
+    },
+    {
+      "selection": {
+        "path": "unit_locals_07_drafts/03_241_macro_exclusion/unit_locals_07_selected_identities.json",
+        "sha256": "870c23918219a6bd75177672b45fe3a408afd930ed9ea71a25674935d3434766",
+        "bytes": 694691
+      },
+      "count": 241,
+      "new_scope_proposals_or_compiler_runs": 0
+    },
+    {
+      "selection": {
+        "path": "unit_locals_07_selected_identities.json",
+        "sha256": "380d8dd744592dfccd596e896545c02bbc45bbaeaa016d93681e0412d923addd",
+        "bytes": 694989
+      },
+      "count": 242,
+      "actual_final28_proposed_triplets": 28
+    }
+  ],
+  "only_temporarily_omitted_and_restored_identity": [
+    "UnitActorManager_UpdateActorVisualStates",
+    "TypedefDecl",
+    1172,
+    "S",
+    "ActorManagerVisualStateAccess"
+  ],
+  "same_242_declaration_sets": true,
+  "SS_feasibility": {
+    "pin": {
+      "path": "unit_locals_07_independent_SS_feasibility.json",
+      "sha256": "0d9f1e178227e97579f70d1584a1bf6db659b593f85f6c134041f69357a87a54",
+      "bytes": 3566
+    },
+    "source_only_edits": 3,
+    "expanded_edits": 17,
+    "SS_expansions": 15,
+    "author_single_owner_feasibility_compile": false,
+    "separate_from_final28_selected_pair_pass": true
+  },
+  "final_scope_source_edits": 1243,
+  "final_expanded_edits": 1257,
+  "macro_definition_identifier_edits": 1,
+  "other_macro_formals_operators_constants_unchanged": true,
+  "actual_prewrite_failure": {
+    "pin": {
+      "path": "unit_locals_07_diagnostics/generator_prewrite_failure.json",
+      "sha256": "692746c0c8184ac98997dea86121de116a2eac8943a0712a2d4dd1b85b5ed2ed",
+      "bytes": 335
+    },
+    "exact_receipt": {
+      "exit_code": 1,
+      "reason": "numeric count substitution accidentally changed hashlib.sha256 and hash-key spelling to sha286",
+      "failed_script_sha256": "b6c4ba14e30789faae2b185597e1596db63eb6588330ff9adc64a0de33cf583d",
+      "failed_before_any_proposal_write": true,
+      "new_Clang_or_native_compiles": 0,
+      "production_mutations": 0
+    },
+    "failed_generator": {
+      "path": "unit_locals_07_diagnostics/generator_before_prewrite_typo_correction.py",
+      "sha256": "b6c4ba14e30789faae2b185597e1596db63eb6588330ff9adc64a0de33cf583d",
+      "bytes": 6961
+    }
+  },
+  "actual_preproof_metadata_correction": {
+    "original": {
+      "path": "unit_locals_07_diagnostics/preproof_manifest_before_shared_pin_correction.json",
+      "sha256": "e280815c50037bce9eb3bc0c97bd4d76488084e7a5e91fba4bb85018fa6010e8",
+      "bytes": 928387
+    },
+    "current_frozen_manifest": {
+      "path": "unit_locals_07_manifest.json",
+      "sha256": "ffe22d8b6240e6bfe2430ae96505ca27f3aebd0df3bd247b0a780019916f4264",
+      "bytes": 928387
+    },
+    "all_changed_JSON_paths_and_values": [
+      [
+        "/shared_baseline_sha256",
+        "4afbf80bdd7847cd9f7921243236acef5091edcb4b28d27682775164159fab45",
+        "9b1ca66bf30182a6ac1f361c48fb54ced596c1be47d61a8e49647ec3644b135b"
+      ],
+      [
+        "/script_sha256",
+        "1208f528b2d0581ca57d59306751b8be75c19bf75bb2c2ab58fc6de47099bcb4",
+        "11fdaef7fbd0f84af1ded7e1917a037e9a7bffd83427e8ef9115baba3a317ca0"
+      ]
+    ],
+    "no_source_or_proposal_or_compiler_input_delta": true
+  },
+  "permanent_frozen_manifest_count_erratum": {
+    "pin": {
+      "path": "unit_locals_07_manifest_count_erratum.json",
+      "sha256": "fefba3d00025e29a4d639e8ae7e7815d6bd36fb0a812df447d2497943482c019",
+      "bytes": 1026
+    },
+    "exact_receipt": {
+      "status": "NARROW_FROZEN_MANIFEST_COUNT_ERRATUM",
+      "manifest": {
+        "path": "unit_locals_07_manifest.json",
+        "sha256": "ffe22d8b6240e6bfe2430ae96505ca27f3aebd0df3bd247b0a780019916f4264"
+      },
+      "json_pointer": "/renamed_bindings",
+      "observed_frozen_literal": 241,
+      "authoritative_measured_value": 242,
+      "reason": "Stale literal from actual temporary241 macro exclusion remained in generator manifest metadata after restoring supportedS. Every file binding/count, categories, final selected identities, map rows and selected AST proof contain242.",
+      "measured_checks": {
+        "categories_sum": 242,
+        "per_file_renamed_bindings_sum": 242,
+        "per_file_bindings_length_sum": 242,
+        "map_data_rows": 242,
+        "selected_AST_primary_bindings": 242
+      },
+      "frozen_manifest_patch_map_and_proposed_bytes_preserved": true,
+      "no_new_variant_or_compiler_run": true,
+      "scope_source_stage": "gatedffbac871 baseline33; unapplied scope",
+      "required_durable_companion": true,
+      "allowed_correction_only_this_count": true
+    }
+  },
+  "old_colorComponent_withdrawal": "Prior parameter-only draft stays withdrawn; final tintStrength is stronger branch-specific scalar consumer proof and not a prior accepted binding. Existing durable UnitExtra06 history stays unchanged.",
+  "history_prose_precision": "Author history source_stage shorthand gatedffbac33 is not a commit ID; authoritative baseline is ffbac871703a15b3236b484e1b6846b84f7b6b8c in final metadata/current hash proof.",
+  "reviewer_initial_declaration_lookup_guard": "Early screen first lookup selected a duplicate referencedDecl stub; restricted lookup to real declarations with loc before successful replay; input bytes unchanged.",
+  "no_global_names_or_new_canonical_drop_resolution": true
+}

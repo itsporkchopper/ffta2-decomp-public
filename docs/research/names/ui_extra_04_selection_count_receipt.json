@@ -1,0 +1,19 @@
+{
+  "status": "ADDITIVE_ARITHMETIC_WORDING_PRECISION_INITIAL_TARGETS_PRESERVED",
+  "initial_targets_sha256": "7ab591f006aca98d9f48f9f3c808ad984a5ef98c40652e325f9692fdd69d6659",
+  "pre_exclusion_direct_UI_callees": 40,
+  "excluded_old_hold_ids": [
+    "func_020a3250",
+    "func_020a391c",
+    "func_020b1834",
+    "func_020b18dc",
+    "func_020b31e8",
+    "func_020b3a44",
+    "func_020b3c50",
+    "func_020b3ce8"
+  ],
+  "post_exclusion_direct_UI_callees": 32,
+  "additional_metadata_linked_helpers": 4,
+  "actual_target_total": 36,
+  "note": "Initial no_adjacency text said32 minus8 plus4;32wasalreadyPOST-exclusion. Exact36targetlist and identities remain unchanged."
+}

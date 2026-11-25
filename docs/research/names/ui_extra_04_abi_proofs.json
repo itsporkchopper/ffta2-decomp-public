@@ -1,0 +1,525 @@
+{
+  "status": "PASS_ORIGINAL_C_ABI_AND_RAW_ARM_CONTRACTS_PRESERVED",
+  "critical_words": [
+    {
+      "module": "main",
+      "address": "0x20a4d04",
+      "word": "e1d030f0",
+      "disassembly": "20a4d04:\te1d030f0 \tldrsh\tr3, [r0]",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d08",
+      "word": "e1d120f0",
+      "disassembly": "20a4d08:\te1d120f0 \tldrsh\tr2, [r1]",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d24",
+      "word": "e1d330b4",
+      "disassembly": "20a4d24:\te1d330b4 \tldrh\tr3, [r3, #4]",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d2c",
+      "word": "e08c3003",
+      "disassembly": "20a4d2c:\te08c3003 \tadd\tr3, ip, r3",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d34",
+      "word": "d3a00000",
+      "disassembly": "20a4d34:\td3a00000 \tmovle\tr0, #0",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d3c",
+      "word": "e1d030f2",
+      "disassembly": "20a4d3c:\te1d030f2 \tldrsh\tr3, [r0, #2]",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d40",
+      "word": "e1d120f2",
+      "disassembly": "20a4d40:\te1d120f2 \tldrsh\tr2, [r1, #2]",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d5c",
+      "word": "e1d310b6",
+      "disassembly": "20a4d5c:\te1d310b6 \tldrh\tr1, [r3, #6]",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d64",
+      "word": "e0821001",
+      "disassembly": "20a4d64:\te0821001 \tadd\tr1, r2, r1",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d6c",
+      "word": "d3a00000",
+      "disassembly": "20a4d6c:\td3a00000 \tmovle\tr0, #0",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x20a4d70",
+      "word": "c3a00001",
+      "disassembly": "20a4d70:\tc3a00001 \tmovgt\tr0, #1",
+      "role": "rectangle signed starts/u16 extents/<= rejection",
+      "whole_envelope": "ui_extra_04_rom/func_020a4d00.bin",
+      "whole_sha256": "7703ea8d87e0749681f4de24f64ade1ccab48e9d82e965bae86610873082ed65"
+    },
+    {
+      "module": "main",
+      "address": "0x204d574",
+      "word": "ebfff509",
+      "disassembly": "204d574:\tebfff509 \tbl\t0x204a9a0",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d578",
+      "word": "e3a01000",
+      "disassembly": "204d578:\te3a01000 \tmov\tr1, #0",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d57c",
+      "word": "eb02b34a",
+      "disassembly": "204d57c:\teb02b34a \tbl\t0x20fa2ac",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d580",
+      "word": "e1a09000",
+      "disassembly": "204d580:\te1a09000 \tmov\tr9, r0",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d584",
+      "word": "ebfff569",
+      "disassembly": "204d584:\tebfff569 \tbl\t0x204ab30",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d5dc",
+      "word": "e1a00007",
+      "disassembly": "204d5dc:\te1a00007 \tmov\tr0, r7",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d5e4",
+      "word": "e3a02040",
+      "disassembly": "204d5e4:\te3a02040 \tmov\tr2, #64\t@ 0x40",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d5e8",
+      "word": "ebfeefe9",
+      "disassembly": "204d5e8:\tebfeefe9 \tbl\t0x2009594",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d5ec",
+      "word": "e2866001",
+      "disassembly": "204d5ec:\te2866001 \tadd\tr6, r6, #1",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d648",
+      "word": "e3a00000",
+      "disassembly": "204d648:\te3a00000 \tmov\tr0, #0",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d64c",
+      "word": "eb00d7d4",
+      "disassembly": "204d64c:\teb00d7d4 \tbl\t0x20835a4",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d65c",
+      "word": "eb00e2aa",
+      "disassembly": "204d65c:\teb00e2aa \tbl\t0x208610c",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d670",
+      "word": "e3a03001",
+      "disassembly": "204d670:\te3a03001 \tmov\tr3, #1",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d674",
+      "word": "eb014ffd",
+      "disassembly": "204d674:\teb014ffd \tbl\t0x20a1670",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x204d678",
+      "word": "e59d0010",
+      "disassembly": "204d678:\te59d0010 \tldr\tr0, [sp, #16]",
+      "role": "glyph r0 pass-through and returned buffer lifetime",
+      "whole_envelope": "ui_extra_04_rom/func_0204d4f8.bin",
+      "whole_sha256": "2b72ae852cfaaa03eae5acd342fc044ab81b78d5bbd5871406763469260bc9c4"
+    },
+    {
+      "module": "main",
+      "address": "0x208a780",
+      "word": "e92d4ff0",
+      "disassembly": "208a780:\te92d4ff0 \tpush\t{r4, r5, r6, r7, r8, r9, sl, fp, lr}",
+      "role": "sort fifth comparator entry-stack operand",
+      "whole_envelope": "ui_extra_04_rom/func_0208a780.bin",
+      "whole_sha256": "01baf453c7b19d7dae35cec06612c64567ab5a78a8bdadc16c5002bcc88ccfd3"
+    },
+    {
+      "module": "main",
+      "address": "0x208a784",
+      "word": "e24dd01c",
+      "disassembly": "208a784:\te24dd01c \tsub\tsp, sp, #28",
+      "role": "sort fifth comparator entry-stack operand",
+      "whole_envelope": "ui_extra_04_rom/func_0208a780.bin",
+      "whole_sha256": "01baf453c7b19d7dae35cec06612c64567ab5a78a8bdadc16c5002bcc88ccfd3"
+    },
+    {
+      "module": "main",
+      "address": "0x208a820",
+      "word": "e59d4040",
+      "disassembly": "208a820:\te59d4040 \tldr\tr4, [sp, #64]\t@ 0x40",
+      "role": "sort fifth comparator entry-stack operand",
+      "whole_envelope": "ui_extra_04_rom/func_0208a780.bin",
+      "whole_sha256": "01baf453c7b19d7dae35cec06612c64567ab5a78a8bdadc16c5002bcc88ccfd3"
+    },
+    {
+      "module": "main",
+      "address": "0x208a838",
+      "word": "e12fff34",
+      "disassembly": "208a838:\te12fff34 \tblx\tr4",
+      "role": "sort fifth comparator entry-stack operand",
+      "whole_envelope": "ui_extra_04_rom/func_0208a780.bin",
+      "whole_sha256": "01baf453c7b19d7dae35cec06612c64567ab5a78a8bdadc16c5002bcc88ccfd3"
+    },
+    {
+      "module": "main",
+      "address": "0x20afb54",
+      "word": "e5802014",
+      "disassembly": "20afb54:\te5802014 \tstr\tr2, [r0, #20]",
+      "role": "callback storage ABI",
+      "whole_envelope": "ui_extra_04_rom/func_020afb54.bin",
+      "whole_sha256": "e7b4bc882a44fc68c9bc91e39333a793dd98be53c5e0837db5ada4c692e177bf"
+    },
+    {
+      "module": "main",
+      "address": "0x20afb58",
+      "word": "e5801018",
+      "disassembly": "20afb58:\te5801018 \tstr\tr1, [r0, #24]",
+      "role": "callback storage ABI",
+      "whole_envelope": "ui_extra_04_rom/func_020afb54.bin",
+      "whole_sha256": "e7b4bc882a44fc68c9bc91e39333a793dd98be53c5e0837db5ada4c692e177bf"
+    },
+    {
+      "module": "main",
+      "address": "0x20afb5c",
+      "word": "e5c0301c",
+      "disassembly": "20afb5c:\te5c0301c \tstrb\tr3, [r0, #28]",
+      "role": "callback storage ABI",
+      "whole_envelope": "ui_extra_04_rom/func_020afb54.bin",
+      "whole_sha256": "e7b4bc882a44fc68c9bc91e39333a793dd98be53c5e0837db5ada4c692e177bf"
+    },
+    {
+      "module": "main",
+      "address": "0x20afb60",
+      "word": "e12fff1e",
+      "disassembly": "20afb60:\te12fff1e \tbx\tlr",
+      "role": "callback storage ABI",
+      "whole_envelope": "ui_extra_04_rom/func_020afb54.bin",
+      "whole_sha256": "e7b4bc882a44fc68c9bc91e39333a793dd98be53c5e0837db5ada4c692e177bf"
+    },
+    {
+      "module": "main",
+      "address": "0x204a9a0",
+      "word": "e5d00001",
+      "disassembly": "204a9a0:\te5d00001 \tldrb\tr0, [r0, #1]",
+      "role": "u8 control argument despite pointer-typed caller declarations",
+      "whole_envelope": "ui_extra_04_rom/Text_GetControlArgument.bin",
+      "whole_sha256": "5c68f8c8daceb394483c6d8f1626c54c6640da61d37094434de253db85706501"
+    },
+    {
+      "module": "main",
+      "address": "0x204a9a4",
+      "word": "e12fff1e",
+      "disassembly": "204a9a4:\te12fff1e \tbx\tlr",
+      "role": "u8 control argument despite pointer-typed caller declarations",
+      "whole_envelope": "ui_extra_04_rom/Text_GetControlArgument.bin",
+      "whole_sha256": "5c68f8c8daceb394483c6d8f1626c54c6640da61d37094434de253db85706501"
+    },
+    {
+      "module": "main",
+      "address": "0x20afce0",
+      "word": "e5d20004",
+      "disassembly": "20afce0:\te5d20004 \tldrb\tr0, [r2, #4]",
+      "role": "held width adapter r1/void/literal tail",
+      "whole_envelope": "ui_extra_04_rom/func_020afcdc.bin",
+      "whole_sha256": "d7ee5c41253ffb421249bcc93104e7d65b34e98c8f8f0f1e9d51173fa22843bb"
+    },
+    {
+      "module": "main",
+      "address": "0x20afce8",
+      "word": "e59fc00c",
+      "disassembly": "20afce8:\te59fc00c \tldr\tip, [pc, #12]\t@ 0x20afcfc",
+      "role": "held width adapter r1/void/literal tail",
+      "whole_envelope": "ui_extra_04_rom/func_020afcdc.bin",
+      "whole_sha256": "d7ee5c41253ffb421249bcc93104e7d65b34e98c8f8f0f1e9d51173fa22843bb"
+    },
+    {
+      "module": "main",
+      "address": "0x20afcf0",
+      "word": "e0820100",
+      "disassembly": "20afcf0:\te0820100 \tadd\tr0, r2, r0, lsl #2",
+      "role": "held width adapter r1/void/literal tail",
+      "whole_envelope": "ui_extra_04_rom/func_020afcdc.bin",
+      "whole_sha256": "d7ee5c41253ffb421249bcc93104e7d65b34e98c8f8f0f1e9d51173fa22843bb"
+    },
+    {
+      "module": "main",
+      "address": "0x20afcf4",
+      "word": "e590000c",
+      "disassembly": "20afcf4:\te590000c \tldr\tr0, [r0, #12]",
+      "role": "held width adapter r1/void/literal tail",
+      "whole_envelope": "ui_extra_04_rom/func_020afcdc.bin",
+      "whole_sha256": "d7ee5c41253ffb421249bcc93104e7d65b34e98c8f8f0f1e9d51173fa22843bb"
+    },
+    {
+      "module": "main",
+      "address": "0x20afcf8",
+      "word": "e12fff1c",
+      "disassembly": "20afcf8:\te12fff1c \tbx\tip",
+      "role": "held width adapter r1/void/literal tail",
+      "whole_envelope": "ui_extra_04_rom/func_020afcdc.bin",
+      "whole_sha256": "d7ee5c41253ffb421249bcc93104e7d65b34e98c8f8f0f1e9d51173fa22843bb"
+    },
+    {
+      "module": "main",
+      "address": "0x20afcfc",
+      "word": "020b0d4c",
+      "disassembly": "20afcfc:\t020b0d4c \tandeq\tr0, fp, #76, 26\t@ 0x1300",
+      "role": "held width adapter r1/void/literal tail",
+      "whole_envelope": "ui_extra_04_rom/func_020afcdc.bin",
+      "whole_sha256": "d7ee5c41253ffb421249bcc93104e7d65b34e98c8f8f0f1e9d51173fa22843bb"
+    },
+    {
+      "module": "main",
+      "address": "0x20573e4",
+      "word": "e5d13000",
+      "disassembly": "20573e4:\te5d13000 \tldrb\tr3, [r1]",
+      "role": "three8-byte bounds records",
+      "whole_envelope": "ui_extra_04_rom/func_020573dc.bin",
+      "whole_sha256": "c4773b20ee767091f557a99e11a9ce88252fb1d709d70d2fad367cfa84e35cdb"
+    },
+    {
+      "module": "main",
+      "address": "0x20573e8",
+      "word": "e3530003",
+      "disassembly": "20573e8:\te3530003 \tcmp\tr3, #3",
+      "role": "three8-byte bounds records",
+      "whole_envelope": "ui_extra_04_rom/func_020573dc.bin",
+      "whole_sha256": "c4773b20ee767091f557a99e11a9ce88252fb1d709d70d2fad367cfa84e35cdb"
+    },
+    {
+      "module": "main",
+      "address": "0x20573f4",
+      "word": "e5c12000",
+      "disassembly": "20573f4:\te5c12000 \tstrb\tr2, [r1]",
+      "role": "three8-byte bounds records",
+      "whole_envelope": "ui_extra_04_rom/func_020573dc.bin",
+      "whole_sha256": "c4773b20ee767091f557a99e11a9ce88252fb1d709d70d2fad367cfa84e35cdb"
+    },
+    {
+      "module": "main",
+      "address": "0x2057404",
+      "word": "e1a0e183",
+      "disassembly": "2057404:\te1a0e183 \tlsl\tlr, r3, #3",
+      "role": "three8-byte bounds records",
+      "whole_envelope": "ui_extra_04_rom/func_020573dc.bin",
+      "whole_sha256": "c4773b20ee767091f557a99e11a9ce88252fb1d709d70d2fad367cfa84e35cdb"
+    },
+    {
+      "module": "main",
+      "address": "0x2057420",
+      "word": "e1c300b6",
+      "disassembly": "2057420:\te1c300b6 \tstrh\tr0, [r3, #6]",
+      "role": "three8-byte bounds records",
+      "whole_envelope": "ui_extra_04_rom/func_020573dc.bin",
+      "whole_sha256": "c4773b20ee767091f557a99e11a9ce88252fb1d709d70d2fad367cfa84e35cdb"
+    },
+    {
+      "module": "main",
+      "address": "0x20ca898",
+      "word": "e11a0003",
+      "disassembly": "20ca898:\te11a0003 \ttst\tsl, r3",
+      "role": "mask-filtered ordinal differs from physical index",
+      "whole_envelope": "ui_extra_04_rom/func_020ca85c.bin",
+      "whole_sha256": "0d8736155f69ce4ee5cbdc2d4b25fe53a5ebc202cd0a98d4c3b7b03b32f93d68"
+    },
+    {
+      "module": "main",
+      "address": "0x20ca89c",
+      "word": "0a000014",
+      "disassembly": "20ca89c:\t0a000014 \tbeq\t0x20ca8f4",
+      "role": "mask-filtered ordinal differs from physical index",
+      "whole_envelope": "ui_extra_04_rom/func_020ca85c.bin",
+      "whole_sha256": "0d8736155f69ce4ee5cbdc2d4b25fe53a5ebc202cd0a98d4c3b7b03b32f93d68"
+    },
+    {
+      "module": "main",
+      "address": "0x20ca8e8",
+      "word": "11a00005",
+      "disassembly": "20ca8e8:\t11a00005 \tmovne\tr0, r5",
+      "role": "mask-filtered ordinal differs from physical index",
+      "whole_envelope": "ui_extra_04_rom/func_020ca85c.bin",
+      "whole_sha256": "0d8736155f69ce4ee5cbdc2d4b25fe53a5ebc202cd0a98d4c3b7b03b32f93d68"
+    },
+    {
+      "module": "main",
+      "address": "0x20ca8f0",
+      "word": "e2855001",
+      "disassembly": "20ca8f0:\te2855001 \tadd\tr5, r5, #1",
+      "role": "mask-filtered ordinal differs from physical index",
+      "whole_envelope": "ui_extra_04_rom/func_020ca85c.bin",
+      "whole_sha256": "0d8736155f69ce4ee5cbdc2d4b25fe53a5ebc202cd0a98d4c3b7b03b32f93d68"
+    },
+    {
+      "module": "main",
+      "address": "0x20ca8f4",
+      "word": "e2844001",
+      "disassembly": "20ca8f4:\te2844001 \tadd\tr4, r4, #1",
+      "role": "mask-filtered ordinal differs from physical index",
+      "whole_envelope": "ui_extra_04_rom/func_020ca85c.bin",
+      "whole_sha256": "0d8736155f69ce4ee5cbdc2d4b25fe53a5ebc202cd0a98d4c3b7b03b32f93d68"
+    }
+  ],
+  "critical_word_count": 52,
+  "notes": [
+    "0204d4f8 has unused declared third operand; Text_GetControlArgument returns byte in r0 though this caller declares pointer. fa2ac result remains r0 across MOV r9,r0 into zero-C-operand Text_GetLineLength call. No prototype repair.",
+    "Glyph control11 fills64 zero bytes and increments counted units without advancing destination. Immediate branch frees source, queued branch transfers ownership including full-queue free; returned buf bits are retained irrespective lifetime.",
+    "0208a780 pushes36 bytes and reserves28: comparator is loaded from current sp+64, original entry sp. Original fifth C formal and callback types unchanged.",
+    "Callback setter stores data r2+0x14, callback r1+0x18, low-byte flags r3+0x1c. Exact prior complete invocation supplies six actual operands; foreign prototypes remain untouched.",
+    "Unaccepted020afcdc selects fourth following array slot and preserves r1 through LDR ip/BX ip tail to UiImage_SetWidthPercent at020b0d4c. No void-return repair, component policy or alias accepted.",
+    "All void/pointer/signed-byte/halfword mismatches, narrowings, unchecked divisions/counts/buffers, and descriptor-span assumptions remain literal source."
+  ],
+  "callback_complete_primary_reuse": {
+    "path": "ui_extra_03_abi_proofs.json",
+    "sha256": "19b116a0a65315edf9dcd2eb4a794e912645dffed913b73fbfe0ff5e7671520d",
+    "current_complete208_source_bridge": "landing33_shared_primary_reuse_bridges.json",
+    "bridge_sha256": "9746edc3d200934c529fbaf04b871acd50143c50a9379abe9d39891c60fb029b",
+    "new_support_compilation_for_reused_invocation": false
+  },
+  "configured_data_extents_without_any_global_alias": [
+    {
+      "name": "data_02128f4c",
+      "module": "main",
+      "kind": "bss",
+      "start": 34770764,
+      "end": null
+    },
+    {
+      "name": "data_02128f50",
+      "module": "main",
+      "kind": "bss",
+      "start": 34770768,
+      "end": null
+    },
+    {
+      "name": "gObjManager",
+      "module": "main",
+      "kind": "bss",
+      "start": 34773480,
+      "end": null
+    },
+    {
+      "name": "data_021299f4",
+      "module": "main",
+      "kind": "bss",
+      "start": 34773492,
+      "end": null
+    }
+  ],
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+    "sha256": "0bd93edaf7552f46edeb6bda6ad5388982d9b45e85c2b5c84e730a5eaadac76d"
+  }
+}

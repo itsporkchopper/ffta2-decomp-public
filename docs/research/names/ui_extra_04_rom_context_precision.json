@@ -1,0 +1,50 @@
+{
+  "status": "ADDITIVE_ROM_CONTEXT_BOUND_PRECISION_ORIGINAL_CORE_PRESERVED",
+  "frozen_ROM_proof_sha256": "3c206b057710dfe2f92a368f88157f9c6cd3066549a78518909d866434e89ec3",
+  "receipts": [
+    {
+      "address": "0x211d10c",
+      "requested_context_bytes": 28,
+      "actual_captured_ROM_bytes": 28,
+      "role": "localized texture path format",
+      "interpretation": "Original initialized image bytes independently hashed in frozen core."
+    },
+    {
+      "address": "0x211d128",
+      "requested_context_bytes": 24,
+      "actual_captured_ROM_bytes": 24,
+      "role": "shared texture path format",
+      "interpretation": "Original initialized image bytes independently hashed in frozen core."
+    },
+    {
+      "address": "0x211c39c",
+      "requested_context_bytes": 12,
+      "actual_captured_ROM_bytes": 12,
+      "role": "scrollbar atlas name",
+      "interpretation": "Original initialized image bytes independently hashed in frozen core."
+    },
+    {
+      "address": "0x211d03c",
+      "requested_context_bytes": 80,
+      "actual_captured_ROM_bytes": 80,
+      "role": "20 localized-name pointers, no global alias",
+      "interpretation": "Original initialized image bytes independently hashed in frozen core."
+    },
+    {
+      "address": "0x2128f50",
+      "requested_context_bytes": 68,
+      "actual_captured_ROM_bytes": 0,
+      "role": "held projection64 payload plus4 unknown trailing bytes",
+      "interpretation": "Configured BSS bounds and C access context only; empty hex is NOT initialized ROM bytes."
+    },
+    {
+      "address": "0x21299f4",
+      "requested_context_bytes": 24,
+      "actual_captured_ROM_bytes": 0,
+      "role": "three complete8byte bounds records, no global alias",
+      "interpretation": "Configured BSS bounds and C access context only; empty hex is NOT initialized ROM bytes."
+    }
+  ],
+  "no_global_data_alias": true,
+  "original_ROM_core_not_rewritten": true
+}

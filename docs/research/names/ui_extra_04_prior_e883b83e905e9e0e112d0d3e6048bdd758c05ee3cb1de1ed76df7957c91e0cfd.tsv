@@ -1,0 +1,47 @@
+symbol	lead	remaining_evidence
+func_0203c0f8	Projection-matrix getter candidate	Reads data_02128f4c and returns data_02128f50; 0203c3dc marks/loads buffer. Establish consumers and lifetime before naming global or SDK matrix convention.
+func_0203c118	Projection-matrix scratch acquisition candidate	Sets the same valid flag and returns matrix-sized scratch. Trace0203c3dc and all external getters before naming ownership.
+func_0203c2c8	Sprite-frame draw convenience wrapper	Defaults alpha31 and two optional depth arguments before0203c30c; underlying draw verified but wrapper-specific product name deferred at60-row cap.
+func_0203c30c	Sprite-frame draw convenience wrapper	Defaults rotation0 and vertical offset8 before0203c364. Verify which callers use screen coordinates versus transformed coordinates before wrapper naming.
+func_0203c364	Sprite-frame draw convenience wrapper	Defaults scale0x1000, white color and depth offset0 before0203c504; distinguish argument purpose from call sites before choosing wrapper suffix.
+func_0203c3dc	Sprite-frame transform helper	Verified geometry translation/rotation/scale, optional projection capture and replacement. Separate matrix argument convention before choosing precise name.
+func_0203cba8	Animation table stride helper	Returns table halfword+2 plus1, used as resource-row stride by0203cbb4. New name deferred at60-row cap.
+func_0203cf90	Frame-table cache entry allocator	SST entry0xff becomes animation resource+0x18;0203e4e0 reads8-byte records containing layout offset/texture byte count/CG source offset. Name after verifying full table contract.
+func_0203cac4	Pending graphics-read cleanup	Walks load request child list closing file+0x14 and freeing nodes. Identify all list types before using generic versus graphics-specific module name.
+func_0203cafc	Pending resource-load cleanup	Closes pending request file and delegates child cleanup to0203cac4; belongs to SpriteResource but deferred at60-row cap.
+func_0203d9bc	Manager texture pool allocation wrapper	Delegates to02049300 on+0x5fac; verify fixed-block allocator record model and wrapper argument ABI before naming.
+func_0203d9dc	Manager texture pool release wrapper	Delegates to0204942c on+0x5fac; matched C omits extra register arguments. Verify call ABI from asm before naming allocate/release parameters.
+func_0203d9f8	Manager palette pool allocation wrapper	Same issue on+0x5fb0; 0203e4e0 uses it for palette destination.
+func_0203da18	Manager palette pool release wrapper	Same issue on+0x5fb0; 0203e100 and0203e4e0 supply released address beyond declared argument.
+func_0203da34	Texture allocator fallback wrapper	Calls020a2458 then020a23b8. Trace allocator free-list direction and exact lookup semantics before naming.
+func_0203da58	Palette allocator fallback wrapper	Calls020a2690 then020a25e8. Verify same allocation distinction and addresses before naming.
+func_0203dc10	Invalidate animation palette state	Sets all layer loaded-palette IDs0xff and clears flag0x2000. The palette invalidation is verified; full flag0x2000 meaning unproven.
+func_0203dc44	Manager invalidation orchestration	Uploads every animation texture then calls0203dc10. Identify lifecycle trigger rather than invent reset/visibility meaning.
+func_0203dde0	Replace animation layer resource IDs	Checks/releases both direction-bank resources, installs overrides, requests replacement. Verify flag0x20000000 owner model and layer selector before exact API name.
+func_0203ec30	Animation command8 lookahead	Collects signed halfwords at command+8 from consecutive zero-duration opcode8 records near current command boundary. Actual opcode8 product meaning unproven.
+func_0203ed18	Layer independent-palette selection flag	Sets layer flag0x20, which disables the separate palette branch in0203e4e0. Determine intended API polarity and sharing semantics before naming.
+func_0203ed50	Layer palette destination setter	Releases previous destination if source pointer exists and assigns new palette destination. Ownership nuances need checking before public naming.
+func_0203ed9c	Texture color-zero mode flag	Animation0x40000 becomes low-level texture parameter bit29 via0203f708 and01ffb8bc. Establish intended enable/disable semantics against local SDK definitions before naming.
+func_0203ee80	Direction resource-bank fallback helper	Uses direction parity but falls back to bank0 if all bank entries are -1. Could name after confirming direction terminology across callers.
+func_0203eeb8	Direction resource-bank availability helper	Checks any non--1 entry in selected parity bank. No reason to call it visibility/readiness.
+func_0203f2f8	Separate per-layer palette update flag	Sets animation0x10000, which affects allocation/upload branches and palette source selection for extra layers. Avoid generic palette-enabled name; semantics need full caller proof.
+func_0203f4bc	Transfer render/resource state between animations	Moves linked instance list and VRAM buffers from source animation to destination and resets counters; additional source-resource cleanup means simple Copy is wrong.
+func_0203fd2c	Sprite-instance position projection	World/current/cached coordinates and camera projection/depth helpers verified; special resource IDs0x64/0x129 plus callback can preserve old depth. Trace helpers02092058/0209235c/0208fb5c before final name.
+func_0204000c	Update linked instance positions	Walks+0x150 list and calls0203fd2c; defer precise projection naming with callee.
+func_02040040	Animation-resource readiness predicate	Reads0x1000 set after animation pointers resolve. This does not certify current frame textures or palettes are uploaded; avoid general IsReady.
+func_0204007c	Manager-configurable position callback	Uses caller callback or0204000c, always returns1. Meaning of callback contract requires associated callers, not an IsVisible interpretation.
+func_0204037c	Draw-order comparator	Compares first instance screen depth, then world x+z sum; mutates depth as tie-break. Verified ordering but naming deferred at60-row cap.
+func_020406bc	Alternative sprite instance initialization	Also initializes0x54 bytes but invalidates cached world position rather than screen position; distinguish lifecycle from0203f468 before choosing API suffix.
+func_02040670	Sprite instance scale setter	Writes+0x30/+0x34 consumed as G3 scale by020400a0/0203f708. Verified; deferred at60-row cap.
+func_0204067c	Sprite instance alpha setter	Clamps to31 and writes+0x3e consumed as polygon alpha. Verified; deferred at60-row cap.
+func_0204068c	Sprite instance world-position setter	Writes+0x14/+0x16/+0x18 consumed by0203fd2c before projection. Verify coordinate-axis naming in underlying camera helper for scoped pass.
+func_0204069c	Sprite instance color setter	Writes RGB555+0x44 consumed as per-vertex color by020400a0/0203f708. Verified; deferred at60-row cap.
+func_020406a4	Sprite instance flag-mask setter	Implements flags=(flags&~mask)|value. Flag meanings should be named individually only with concrete consumers.
+func_02040740	Special resource-ID predicate	Tests0x8f and0x91..0x98, causing020400a0 to clear flip bits. Do not infer unit species/effect identity from numeric membership.
+func_02047600	Texture width encoding	Maps texture dimensions to hardware size field consumed by01ffb8bc; inspect surprising case0x201 in C/asm before presuming power-of-two logarithm helper.
+func_020476b4	Texture height encoding	Same table as02047600 with surprising0x201 case; primary format proof needed for exactSDK name.
+func_ov000_01ffb8bc	Textured-quad geometry-command builder	Verified packs polygon attributes, texture parameters and palette base, four XYZ/UV records and clip matrix, then submits0xa0-byte command. Queue ownership needs broader overlay consumer tracing before naming module.
+func_0208364c	Graphics transfer queue secondary enqueue	Submits to gGraphicsTransferState+0x808 rather than main queue. Queue priority/lifetime purpose must be established before final API name.
+func_020837b8	Transfer byte-budget predicate	Sums pending secondary-queue bytes and tests additional bytes against0xbc98. Verified capacity arithmetic, priority convention unresolved.
+func_0202dc34	Curve relocation consumer	Parent-provided lead only; not investigated in this60-row pass. Read owner/callers before naming curve fields.
+func_0202dcf4	Curve relocation consumer	Parent-provided lead only; not investigated in this60-row pass. Read owner/callers before naming curve fields.

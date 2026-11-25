@@ -1,0 +1,293 @@
+{
+  "status": "EXACT_SIX_NONCANONICAL_ROWS_FIVE_OWNERS_PRESERVED_WITH_FRESH_CLOSURES",
+  "rows": [
+    {
+      "row_index": 3,
+      "source_start_line": 3,
+      "source_end_line": 3,
+      "exact_row": "func_0203c118\tProjection-matrix scratch acquisition candidate\tSets the same valid flag and returns matrix-sized scratch. Trace0203c3dc and all external getters before naming ownership.",
+      "row_sha256": "b2228e59bb3365b71a2f7a97e5804947942bc141962f709bbb2efb5d597ff6dc",
+      "parsed_columns": [
+        "func_0203c118",
+        "Projection-matrix scratch acquisition candidate",
+        "Sets the same valid flag and returns matrix-sized scratch. Trace0203c3dc and all external getters before naming ownership."
+      ],
+      "matched_normalized_owners": [
+        "func_0203c118"
+      ],
+      "direct_target_owner": "func_0203c118",
+      "classification": "research_held_unresolved_or_other_direct_owner_row",
+      "decision": null,
+      "binding": null,
+      "file_sha256": "e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd",
+      "file_bytes": 8444,
+      "snapshot": "landing31_shared_history/content/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+      "origins": [
+        "build/research/names/naming-pass1/render_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/render_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv"
+      ],
+      "current_owner": "func_0203c118",
+      "preserved_full_file": "ui_extra_04_history/e883b83e905e9e0e112d0d3e6048bdd758c05ee3cb1de1ed76df7957c91e0cfd.tsv",
+      "stronger_primary_closure": "Retained hold: flag writer/accessors and projection64-byte uses are traced, but configured68-byte matrix interval has unknown4-byte tail; no ownership or global alias asserted.",
+      "canonical_historical_drop_resolution": false
+    },
+    {
+      "row_index": 15,
+      "source_start_line": 15,
+      "source_end_line": 15,
+      "exact_row": "func_0204aa60\tCount rendered text characters including substitutions\tParses control codes and recursively counts substituted text.",
+      "row_sha256": "3681f8a5e9d48e1d66f9bcfcfc8689c98a7c9ae569caf758f535b8bbfe1f2592",
+      "parsed_columns": [
+        "func_0204aa60",
+        "Count rendered text characters including substitutions",
+        "Parses control codes and recursively counts substituted text."
+      ],
+      "matched_normalized_owners": [
+        "func_0204aa60"
+      ],
+      "direct_target_owner": "func_0204aa60",
+      "classification": "research_held_unresolved_or_other_direct_owner_row",
+      "decision": null,
+      "binding": null,
+      "file_sha256": "c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6",
+      "file_bytes": 3328,
+      "snapshot": "landing31_shared_history/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+      "origins": [
+        "build/research/names/naming-pass1/C_main_high_03_leads.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/C_main_high_03_leads.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_extra_03_history/C_main_high_03_leads.tsv",
+        "docs/research/names/ui_extra_03_prior_C_main_high_03_leads.tsv"
+      ],
+      "current_owner": "func_0204aa60",
+      "preserved_full_file": "ui_extra_04_history/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+      "stronger_primary_closure": "Fresh complete control parser, substitution resolver, recursive own call and original envelope prove expanded units, not pixel width or uniformly rendered characters.",
+      "canonical_historical_drop_resolution": false
+    },
+    {
+      "row_index": 16,
+      "source_start_line": 16,
+      "source_end_line": 16,
+      "exact_row": "func_0204d4f8\tRasterize a string to glyph texture bytes\tRenders64bytes per glyph and uploads or queues the result.",
+      "row_sha256": "9b8516177692247e8e824861df8d64a6f0d951dfb4e41688b8a9c7a069dc9ad4",
+      "parsed_columns": [
+        "func_0204d4f8",
+        "Rasterize a string to glyph texture bytes",
+        "Renders64bytes per glyph and uploads or queues the result."
+      ],
+      "matched_normalized_owners": [
+        "func_0204d4f8"
+      ],
+      "direct_target_owner": "func_0204d4f8",
+      "classification": "research_held_unresolved_or_other_direct_owner_row",
+      "decision": null,
+      "binding": null,
+      "file_sha256": "c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6",
+      "file_bytes": 3328,
+      "snapshot": "landing31_shared_history/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+      "origins": [
+        "build/research/names/naming-pass1/C_main_high_03_leads.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/C_main_high_03_leads.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_extra_03_history/C_main_high_03_leads.tsv",
+        "docs/research/names/ui_extra_03_prior_C_main_high_03_leads.tsv"
+      ],
+      "current_owner": "func_0204d4f8",
+      "preserved_full_file": "ui_extra_04_history/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+      "stronger_primary_closure": "Fresh complete glyph-byte copier020845e8 and source tables establish copies of already-encoded records, not rasterization. Original ARM proves zero-C-operand r0 forwarding, unchanged control11 destination quirk and potentially freed/queued return.",
+      "canonical_historical_drop_resolution": false
+    },
+    {
+      "row_index": 12,
+      "source_start_line": 12,
+      "source_end_line": 12,
+      "exact_row": "func_020a35a0\tRelease cached texture allocations and pending job\tCalled by UiTexture_Release;releases texture/palette resources and resets fields.",
+      "row_sha256": "38fa08039c062906419f2aa4b41c3e2776cc503d0c7ec9b2589a1326c0e8839d",
+      "parsed_columns": [
+        "func_020a35a0",
+        "Release cached texture allocations and pending job",
+        "Called by UiTexture_Release;releases texture/palette resources and resets fields."
+      ],
+      "matched_normalized_owners": [
+        "func_020a35a0"
+      ],
+      "direct_target_owner": "func_020a35a0",
+      "classification": "research_held_unresolved_or_other_direct_owner_row",
+      "decision": null,
+      "binding": null,
+      "file_sha256": "c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6",
+      "file_bytes": 3328,
+      "snapshot": "landing31_shared_history/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+      "origins": [
+        "build/research/names/naming-pass1/C_main_high_03_leads.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/C_main_high_03_leads.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+        "build/research/names/naming-pass1/ui_extra_03_history/C_main_high_03_leads.tsv",
+        "docs/research/names/ui_extra_03_prior_C_main_high_03_leads.tsv"
+      ],
+      "current_owner": "func_020a35a0",
+      "preserved_full_file": "ui_extra_04_history/c5d2675bd2ce75cfd196dff9414a9bcaa166ceed9471f06e2fe99514766c32f6.tsv",
+      "stronger_primary_closure": "Fresh complete storage release and linked request/texture/palette/CPU-buffer cleanup defs establish storage-only operation; cache object/name itself is retained and raw request state3 is not assigned an invented lifecycle enum.",
+      "canonical_historical_drop_resolution": false
+    },
+    {
+      "row_index": 10,
+      "source_start_line": 10,
+      "source_end_line": 10,
+      "exact_row": "func\tfunc_020a4d00\tfunc_020a4d00\tdrop\tCell intersection predicate is referenced by drawing; exact standalone geometry contract is outside the fixed briefed partition.",
+      "row_sha256": "8ced20cc4a90614ae64d7db8ccdd7171360d574ff2a4115666db9bf3a794686b",
+      "parsed_columns": [
+        "func",
+        "func_020a4d00",
+        "func_020a4d00",
+        "drop",
+        "Cell intersection predicate is referenced by drawing; exact standalone geometry contract is outside the fixed briefed partition."
+      ],
+      "matched_normalized_owners": [
+        "func_020a4d00"
+      ],
+      "direct_target_owner": "func_020a4d00",
+      "classification": "noncanonical_research_drop_or_held_target",
+      "decision": {
+        "kind": "func",
+        "old": "func_020a4d00",
+        "new": "func_020a4d00",
+        "action": "drop"
+      },
+      "binding": null,
+      "file_sha256": "30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362",
+      "file_bytes": 1525,
+      "snapshot": "landing31_shared_history/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+      "origins": [
+        "build/research/names/naming-pass1/ui_extra_01_independent_inputs/ui_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/ui_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_drafts/01_render_extrema_wording/ui_extra_02_prior_holds_verbatim.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_independent_retained_ui01_holds.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/ui_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/prior_leads/build/research/names/naming-pass1/ui_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/ui_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_prior_holds_verbatim.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/ui_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/ui_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/ui_extra_02_prior_holds_verbatim.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/ui_extra_01_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/ui_extra_02_prior_holds_verbatim.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+        "docs/research/names/ui_extra_02_independent_retained_ui01_holds.tsv"
+      ],
+      "current_owner": "func_020a4d00",
+      "preserved_full_file": "ui_extra_04_history/30179e58383ab1b14f449559e01972afe8242c798acd631d47bd6d7d264fc362.tsv",
+      "stronger_primary_closure": "Fresh complete standalone original ARM signed-start/unsigned-extent axis comparisons plus actual8-byte rectangle layouts close caller-only gap. Touching edges fail; zero-extent/tie quirks remain. This is noncanonical research closure, not a historical canonical-drop exception.",
+      "canonical_historical_drop_resolution": false
+    },
+    {
+      "row_index": 9,
+      "source_start_line": 9,
+      "source_end_line": 9,
+      "exact_row": "func\tfunc_020a4d00\tfunc_020a4d00\tdrop\tCell intersection predicate is referenced by drawing; exact standalone geometry contract is outside the fixed briefed partition.",
+      "row_sha256": "8ced20cc4a90614ae64d7db8ccdd7171360d574ff2a4115666db9bf3a794686b",
+      "parsed_columns": [
+        "func",
+        "func_020a4d00",
+        "func_020a4d00",
+        "drop",
+        "Cell intersection predicate is referenced by drawing; exact standalone geometry contract is outside the fixed briefed partition."
+      ],
+      "matched_normalized_owners": [
+        "func_020a4d00"
+      ],
+      "direct_target_owner": "func_020a4d00",
+      "classification": "noncanonical_research_drop_or_held_target",
+      "decision": {
+        "kind": "func",
+        "old": "func_020a4d00",
+        "new": "func_020a4d00",
+        "action": "drop"
+      },
+      "binding": null,
+      "file_sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+      "file_bytes": 2338,
+      "snapshot": "landing31_shared_history/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+      "origins": [
+        "build/research/names/naming-pass1/ui_extra_02_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/ui_extra_02_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+        "build/research/names/naming-pass1/ui_extra_03_history/ui_extra_02_unresolved.tsv",
+        "docs/research/names/ui_extra_03_prior_ui_extra_02_unresolved.tsv"
+      ],
+      "current_owner": "func_020a4d00",
+      "preserved_full_file": "ui_extra_04_history/341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1.tsv",
+      "stronger_primary_closure": "Fresh complete standalone original ARM signed-start/unsigned-extent axis comparisons plus actual8-byte rectangle layouts close caller-only gap. Touching edges fail; zero-extent/tie quirks remain. This is noncanonical research closure, not a historical canonical-drop exception.",
+      "canonical_historical_drop_resolution": false
+    }
+  ],
+  "old8_selection_holds_remain_excluded": [
+    "func_020a3250",
+    "func_020a391c",
+    "func_020b1834",
+    "func_020b18dc",
+    "func_020b31e8",
+    "func_020b3a44",
+    "func_020b3c50",
+    "func_020b3ce8"
+  ],
+  "two_current_holds": "ui_extra_04_unresolved.tsv",
+  "old_originals_never_rewritten": true,
+  "earliest_and_final_table_sha256": "f6aabb24046d106d5b65f96348a5e98cc3b9c6f9b442a14916d96f841673ff84",
+  "pair_or_reason_revisions_after_early_screen": 0,
+  "selection_arithmetic_addendum": "ui_extra_04_selection_count_receipt.json"
+}

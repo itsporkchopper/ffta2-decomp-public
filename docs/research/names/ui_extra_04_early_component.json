@@ -1,0 +1,11 @@
+{
+  "status": "STABLE_EARLY34_SEMANTIC_COMPONENT_BEFORE_HYPOTHETICAL_ALIAS_AST_NOT_FINAL_APPROVAL",
+  "functions": 34,
+  "globals": 0,
+  "held": 2,
+  "table_sha256": "f6aabb24046d106d5b65f96348a5e98cc3b9c6f9b442a14916d96f841673ff84",
+  "hypothetical_AST_not_run": true,
+  "all36_actual_own_bodies_read_after_Root_success": true,
+  "all_target_inputs_current_ffbac": true,
+  "old_research_rows_preserved_separately_not_semantic_authority": true
+}
