@@ -5,9 +5,9 @@ extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void DC_StoreRange(void *p, u32 n);
 extern s32 PXI_SendWordByFifo(s32 a, void *b, s32 c);
 extern void OS_SendMessage(void *a, void *b, s32 c);
-extern u8 data_ov013_0213f5c8[];
+extern u8 bufMsgQ[];
 
-s32 func_ov013_0213614c(void *src, u32 n)
+s32 WMi_SendCommandDirect(void *src, u32 n)
 {
     u16 *p;
     s32 r;
@@ -16,7 +16,7 @@ s32 func_ov013_0213614c(void *src, u32 n)
     MI_CpuCopy8(src, p, n);
     DC_StoreRange(p, n);
     r = PXI_SendWordByFifo(10, p, 0);
-    OS_SendMessage(data_ov013_0213f5c8, p, 1);
+    OS_SendMessage(bufMsgQ, p, 1);
     if (r < 0) return 8;
     return 2;
 }

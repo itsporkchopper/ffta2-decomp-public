@@ -8,7 +8,7 @@ typedef struct {
 
 extern G gWirelessDriverState;
 
-void *WirelessDriver_GetWork(void)
+void *WMi_GetSystemWork(void)
 {
     return gWirelessDriverState.p;
 }

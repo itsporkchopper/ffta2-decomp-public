@@ -3,22 +3,22 @@
 
 typedef struct { u32 a; u16 b; u8 pad[0x5a]; } S;
 
-extern s32 func_ov013_02135a60(void);
-extern S data_ov013_0213e580;
-extern u32 data_ov013_0213e560;
-extern u32 data_ov013_0213e564;
-extern u16 data_ov013_0213e57a;
+extern s32 WH_StateInInitialize(void);
+extern S gWhParentParam;
+extern u32 gWhRecvBufferSize;
+extern u32 gWhSendBufferSize;
+extern u16 gWhMyAid;
 extern u32 sErrCode;
-extern u16 data_ov013_0213e578;
+extern u16 gWhConnectBitmap;
 
-s32 func_ov013_021359d4(void)
+s32 WH_Initialize(void)
 {
-    data_ov013_0213e560 = 0;
-    data_ov013_0213e564 = 0;
-    data_ov013_0213e57a = 0;
-    data_ov013_0213e578 = 1;
+    gWhRecvBufferSize = 0;
+    gWhSendBufferSize = 0;
+    gWhMyAid = 0;
+    gWhConnectBitmap = 1;
     sErrCode = 0;
-    data_ov013_0213e580.a = 0;
-    data_ov013_0213e580.b = 0;
-    { s32 fl; fl = func_ov013_02135a60() == 0 ? 0 : (fl = 0, 1); return fl; }
+    gWhParentParam.a = 0;
+    gWhParentParam.b = 0;
+    { s32 fl; fl = WH_StateInInitialize() == 0 ? 0 : (fl = 0, 1); return fl; }
 }

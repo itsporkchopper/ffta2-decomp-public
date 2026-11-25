@@ -16,19 +16,19 @@ typedef struct {
     u16 f1c;
 } B;
 
-extern s32 WirelessDriver_CheckAllowedStates(s32 a, s32 b, s32 c);
-extern s32 func_ov013_0213668c(void);
+extern s32 WMi_CheckStateEx(s32 a, s32 b, s32 c);
+extern s32 WM_GetAID(void);
 extern s32 func_ov013_021366ec(void);
 extern void MIi_CpuClearFast(s32 v, void *dst, u32 n);
 extern u32 MATH_CountPopulation(u16 a);
-extern void func_ov013_02136778(u32 a, void *cb, void *p);
-extern s32 func_ov013_0213732c(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
+extern void WM_SetPortCallback(u32 a, void *cb, void *p);
+extern s32 WM_SetMPDataToPortEx(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
 extern void func_ov013_02137abc(void);
 extern void func_ov013_02137b94(void);
 extern void func_ov013_02137cc0(void);
 
 #pragma opt_strength_reduction off
-s32 func_ov013_021374d8(B *p, u32 b, u32 c, u32 d, s32 e)
+s32 WM_StartDataSharing(B *p, u32 b, u32 c, u32 d, s32 e)
 {
     s32 r;
     s32 slot;
@@ -39,7 +39,7 @@ s32 func_ov013_021374d8(B *p, u32 b, u32 c, u32 d, s32 e)
     s32 ok;
 
     ok = 1;
-    r = WirelessDriver_CheckAllowedStates(2, 9, 10);
+    r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
         return r;
     }
@@ -52,7 +52,7 @@ s32 func_ov013_021374d8(B *p, u32 b, u32 c, u32 d, s32 e)
     if (c == 0) {
         return 6;
     }
-    slot = func_ov013_0213668c();
+    slot = WM_GetAID();
     if (slot == 0) {
         ok = func_ov013_021366ec();
     }
@@ -79,12 +79,12 @@ s32 func_ov013_021374d8(B *p, u32 b, u32 c, u32 d, s32 e)
         for (i = 0; i < 4; i++) {
             *(u16 *)((u8 *)p + i * 0x200) = p->fe & slot;
         }
-        func_ov013_02136778(b, func_ov013_02137b94, p);
+        WM_SetPortCallback(b, func_ov013_02137b94, p);
         q = (u8 *)p;
         s = p;
         for (i = 0; i < (s->f18 == 1 ? 2 : 1); i++) {
             s->f8 = (s->f8 + 1) & 3;
-            r = func_ov013_0213732c(func_ov013_02137abc, p, q, s->f14, (u16)(s->fe & ok), s->f16, 1);
+            r = WM_SetMPDataToPortEx(func_ov013_02137abc, p, q, s->f14, (u16)(s->fe & ok), s->f16, 1);
             if (r == 7) {
                 *(u16 *)((u8 *)p + i * 2 + 0x800) = 0xffff;
                 s->fa = (s->fa + 1) & 3;
@@ -96,7 +96,7 @@ s32 func_ov013_021374d8(B *p, u32 b, u32 c, u32 d, s32 e)
         }
     } else {
         p->fa = 3;
-        func_ov013_02136778(b, func_ov013_02137cc0, p);
+        WM_SetPortCallback(b, func_ov013_02137cc0, p);
     }
     return 0;
 }

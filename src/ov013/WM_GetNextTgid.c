@@ -4,7 +4,7 @@ extern u32 data_ov013_021381dc;
 extern void RTC_Init(void);
 extern s32 RTC_GetTime(u32 *p);
 
-u16 func_ov013_02136b54(void)
+u16 WM_GetNextTgid(void)
 {
     u32 t[3];
 

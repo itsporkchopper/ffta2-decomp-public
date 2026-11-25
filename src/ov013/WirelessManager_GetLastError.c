@@ -2,7 +2,7 @@
 
 extern u32 sErrCode;
 
-u32 func_ov013_02135678(void)
+u32 WirelessManager_GetLastError(void)
 {
     return sErrCode;
 }

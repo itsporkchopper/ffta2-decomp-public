@@ -10,7 +10,7 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
 extern G gWirelessDriverState;
 
-u16 func_ov013_0213668c(void)
+u16 WM_GetAID(void)
 {
     u32 s = OS_DisableInterrupts();
     u16 r;

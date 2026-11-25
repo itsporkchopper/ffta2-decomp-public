@@ -16,17 +16,17 @@ typedef struct {
     u16 f1c;
 } B;
 
-extern s32 WirelessDriver_CheckAllowedStates(s32 a, s32 b, s32 c);
-extern s32 func_ov013_0213668c(void);
+extern s32 WMi_CheckStateEx(s32 a, s32 b, s32 c);
+extern s32 WM_GetAID(void);
 extern s32 func_ov013_021366ec(void);
-extern s32 func_ov013_0213732c(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
+extern s32 WM_SetMPDataToPortEx(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
 extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
 extern void func_ov013_02137e80(B *p, s32 v);
 extern void func_ov013_02137db4(B *p, s32 v, void *q);
 extern void func_ov013_02137abc(void);
 
 #pragma opt_lifetimes off
-s32 func_ov013_02137774(B *p, void *a, void *b)
+s32 WM_StepDataSharing(B *p, void *a, void *b)
 {
     u32 ok;
     s32 st;
@@ -38,7 +38,7 @@ s32 func_ov013_02137774(B *p, void *a, void *b)
     u8 *q;
     s32 ret;
 
-    r = WirelessDriver_CheckAllowedStates(2, 9, 10);
+    r = WMi_CheckStateEx(2, 9, 10);
     if (r != 0) {
         return r;
     }
@@ -51,7 +51,7 @@ s32 func_ov013_02137774(B *p, void *a, void *b)
     if (b == 0) {
         return 6;
     }
-    slot = func_ov013_0213668c();
+    slot = WM_GetAID();
     if (slot == 0) {
         ok = func_ov013_021366ec();
     }
@@ -68,7 +68,7 @@ s32 func_ov013_02137774(B *p, void *a, void *b)
         if (st == 4) {
             p->f1c = 1;
             idx = (p->f8 + 3) & 3;
-            r = func_ov013_0213732c(func_ov013_02137abc, p, (u8 *)p + (idx << 9), p->f14, (u16)(p->fe & ok), p->f16, 1);
+            r = WM_SetMPDataToPortEx(func_ov013_02137abc, p, (u8 *)p + (idx << 9), p->f14, (u16)(p->fe & ok), p->f16, 1);
             if (r == 7) {
                 *(u16 *)((u8 *)p + idx * 2 + 0x800) = 0xffff;
                 p->fa = (p->fa + 1) & 3;
@@ -119,7 +119,7 @@ s32 func_ov013_02137774(B *p, void *a, void *b)
         if (t != 0) {
             q = (u8 *)p + (p->fa << 9);
             MIi_CpuCopy16(a, q + 0x20, p->f10);
-            r = func_ov013_0213732c(func_ov013_02137abc, p, q + 0x20, p->f10, p->fe, p->f16, 1);
+            r = WM_SetMPDataToPortEx(func_ov013_02137abc, p, q + 0x20, p->f10, p->fe, p->f16, 1);
             p->fa = (p->fa + 1) & 3;
             if (r != 2 && r != 0) {
                 p->f1c = 5;

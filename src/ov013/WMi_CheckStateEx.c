@@ -15,16 +15,16 @@ typedef struct {
     P *p;
 } G;
 
-extern s32 func_ov013_021361cc(void);
+extern s32 WMi_CheckInitialized(void);
 extern void DC_InvalidateRange(void *p, u32 n);
 extern G gWirelessDriverState;
 
-s32 WirelessDriver_CheckAllowedStates(u32 n, ...)
+s32 WMi_CheckStateEx(u32 n, ...)
 {
     s32 r;
     u16 h;
     va_list ap;
-    r = func_ov013_021361cc();
+    r = WMi_CheckInitialized();
     if (r != 0) return r;
     DC_InvalidateRange(gWirelessDriverState.p->f4, 2);
     h = *gWirelessDriverState.p->f4;

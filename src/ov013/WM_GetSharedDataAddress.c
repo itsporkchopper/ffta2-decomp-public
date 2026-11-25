@@ -3,7 +3,7 @@
 extern u32 func_ov013_02138028(void *a, u32 v, u32 base, u32 n);
 
 #pragma opt_propagation off
-u32 func_ov013_02137fd4(void *a, u16 *p, u32 n)
+u32 WM_GetSharedDataAddress(void *a, u16 *p, u32 n)
 {
     u32 v0 = p[0];
     u32 v1 = p[1];

@@ -2,14 +2,14 @@
 
 typedef struct { u8 p0[2]; u16 f2; u8 p4[4]; u16 f8; u8 pa[0x2c]; u16 f36; u16 f38; u8 p3a[2]; u32 f3c; u8 p40[3]; u8 f43; } A;
 extern u32 sSysState;
-extern u8 data_ov013_0213e4a0[];
-extern u32 data_ov013_0213e580[];
-extern void (*data_ov013_0213e464)(void *);
-extern u16 data_ov013_0213e460;
+extern u8 gWhBssDesc[];
+extern u32 gWhParentParam[];
+extern void (*gWhScanCallback)(void *);
+extern u16 gWhAutoConnectFlag;
 extern void WH_ChangeSysState(s32 a);
 extern void WH_SetError(s32 a);
-extern s32 func_ov013_02134f04(void);
-extern s32 func_ov013_02135124(void);
+extern s32 WH_StateInStartScan(void);
+extern s32 WH_StateInEndScan(void);
 extern void DC_InvalidateRange(void *p, s32 n);
 
 static inline s32 chk(A *a)
@@ -20,7 +20,7 @@ static inline s32 chk(A *a)
     return 0;
 }
 
-void func_ov013_02134fd0(A *a)
+void WH_StateOutStartScan(A *a)
 {
     if (a->f2 != 0) {
         WH_SetError(a->f2);
@@ -28,7 +28,7 @@ void func_ov013_02134fd0(A *a)
         return;
     }
     if (sSysState != 2) {
-        if (func_ov013_02135124() != 0) return;
+        if (WH_StateInEndScan() != 0) return;
         WH_ChangeSysState(9);
         return;
     }
@@ -39,14 +39,14 @@ void func_ov013_02134fd0(A *a)
         break;
     case 5: {
         s32 ok;
-        DC_InvalidateRange(data_ov013_0213e4a0, 0xc0);
+        DC_InvalidateRange(gWhBssDesc, 0xc0);
         ok = 0; if (a->f36 >= 0x10) { ok = (a->f38 == 1); }
         if (ok) {
-            if (a->f3c == data_ov013_0213e580[2]) {
+            if (a->f3c == gWhParentParam[2]) {
                 switch (a->f43 & 3) { case 1: {
-                    if (data_ov013_0213e464 != 0) data_ov013_0213e464(data_ov013_0213e4a0);
-                    if (data_ov013_0213e460 != 0) {
-                        if (func_ov013_02135124() != 0) return;
+                    if (gWhScanCallback != 0) gWhScanCallback(gWhBssDesc);
+                    if (gWhAutoConnectFlag != 0) {
+                        if (WH_StateInEndScan() != 0) return;
                         WH_ChangeSysState(9);
                         return;
                     }
@@ -56,6 +56,6 @@ void func_ov013_02134fd0(A *a)
         break;
     }
     }
-    if (func_ov013_02134f04() != 0) return;
+    if (WH_StateInStartScan() != 0) return;
     WH_ChangeSysState(9);
 }

@@ -1,11 +1,11 @@
 #include "types.h"
 
-extern u16 data_ov013_0213e460;
+extern u16 gWhAutoConnectFlag;
 extern void WH_ChangeSysState(s32 a);
 extern void WH_SetError(s32 a);
-extern s32 func_ov013_02135198(void);
+extern s32 WH_StateInStartChild(void);
 
-void func_ov013_0213514c(u8 *a)
+void WH_StateOutEndScan(u8 *a)
 {
     u16 v = *(u16 *)(a + 2);
     if (v != 0) {
@@ -13,7 +13,7 @@ void func_ov013_0213514c(u8 *a)
         return;
     }
     WH_ChangeSysState(1);
-    if (data_ov013_0213e460 == 0) return;
-    if (func_ov013_02135198() != 0) return;
+    if (gWhAutoConnectFlag == 0) return;
+    if (WH_StateInStartChild() != 0) return;
     WH_ChangeSysState(9);
 }

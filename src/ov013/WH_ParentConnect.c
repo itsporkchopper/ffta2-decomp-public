@@ -10,34 +10,34 @@ typedef struct {
 } S;
 
 extern void WH_ChangeSysState(s32 a);
-extern s32 func_ov013_02134a38(void);
-extern u16 func_ov013_02136a30(void);
-extern u32 data_ov013_0213e560;
-extern u32 data_ov013_0213e564;
+extern s32 WH_StateInSetParentParam(void);
+extern u16 WM_GetDispersionBeaconPeriod(void);
+extern u32 gWhRecvBufferSize;
+extern u32 gWhSendBufferSize;
 extern u32 gWirelessConnectMode;
-extern S data_ov013_0213e580;
+extern S gWhParentParam;
 
-s32 func_ov013_02135af4(u32 a, u16 b, u16 c)
+s32 WH_ParentConnect(u32 a, u16 b, u16 c)
 {
-    data_ov013_0213e560 = 0x80;
-    data_ov013_0213e564 = 0x20;
+    gWhRecvBufferSize = 0x80;
+    gWhSendBufferSize = 0x20;
     gWirelessConnectMode = a;
     WH_ChangeSysState(3);
-    data_ov013_0213e580.fc = b;
-    data_ov013_0213e580.f32 = c;
-    data_ov013_0213e580.f18 = func_ov013_02136a30();
-    data_ov013_0213e580.f34 = 0x1c;
-    data_ov013_0213e580.f36 = 0xc;
-    data_ov013_0213e580.f10 = 1;
-    data_ov013_0213e580.f16 = 0;
-    data_ov013_0213e580.f12 = 0;
-    data_ov013_0213e580.fe = 1;
-    data_ov013_0213e580.f14 = (a == 2) ? 1 : 0;
+    gWhParentParam.fc = b;
+    gWhParentParam.f32 = c;
+    gWhParentParam.f18 = WM_GetDispersionBeaconPeriod();
+    gWhParentParam.f34 = 0x1c;
+    gWhParentParam.f36 = 0xc;
+    gWhParentParam.f10 = 1;
+    gWhParentParam.f16 = 0;
+    gWhParentParam.f12 = 0;
+    gWhParentParam.fe = 1;
+    gWhParentParam.f14 = (a == 2) ? 1 : 0;
     switch (a) {
     case 0:
     case 2:
     case 4:
-        return func_ov013_02134a38();
+        return WH_StateInSetParentParam();
     }
     return 0;
 }

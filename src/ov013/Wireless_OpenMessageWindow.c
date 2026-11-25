@@ -20,7 +20,7 @@ extern void func_02054f48(s32 a, s32 b);
 extern void Obj_RequestOpenById(s32 a);
 extern s32 Obj_GetStateById(s32 a);
 
-s32 func_ov013_02134024(Self *self, u32 id)
+s32 Wireless_OpenMessageWindow(Self *self, u32 id)
 {
     u8 buf[0x10];
     S s;

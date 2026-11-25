@@ -7,18 +7,18 @@ typedef struct {
 
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
-extern s32 func_ov013_021361cc(void);
-extern P *WirelessDriver_GetWork(void);
+extern s32 WMi_CheckInitialized(void);
+extern P *WMi_GetSystemWork(void);
 
-s32 func_ov013_02136734(void *f)
+s32 WM_SetIndCallback(void *f)
 {
     u32 s = OS_DisableInterrupts();
-    s32 r = func_ov013_021361cc();
+    s32 r = WMi_CheckInitialized();
     if (r != 0) {
         OS_RestoreInterrupts(s);
         return r;
     }
-    WirelessDriver_GetWork()->fc8 = f;
+    WMi_GetSystemWork()->fc8 = f;
     OS_RestoreInterrupts(s);
     return 0;
 }

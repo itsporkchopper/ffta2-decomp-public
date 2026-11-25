@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void func_ov013_02133330(s32 i);
+extern void Wireless_GetSharedData(s32 i);
 
-void func_ov013_02133574(void)
+void Wireless_GetParentSharedData(void)
 {
-    func_ov013_02133330(0);
+    Wireless_GetSharedData(0);
 }

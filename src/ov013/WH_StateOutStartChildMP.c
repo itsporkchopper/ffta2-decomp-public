@@ -2,16 +2,16 @@
 
 extern u32 gWirelessConnectMode;
 extern u32 sSysState;
-extern u8 data_ov013_0213dc40[];
+extern u8 gWhDataSharingInfo[];
 extern void WH_ChangeSysState(s32 a);
 extern void WH_SetError(s32 a);
 extern void WirelessManager_Reset(void);
 extern void WirelessManager_Finalize(void);
 extern s32 func_ov013_02135440(void);
-extern s32 func_ov013_021374d8(void *a, s32 b, s32 c, s32 d, s32 e);
+extern s32 WM_StartDataSharing(void *a, s32 b, s32 c, s32 d, s32 e);
 
 #pragma opt_propagation off
-void func_ov013_02135354(u8 *a)
+void WH_StateOutStartChildMP(u8 *a)
 {
     u16 v = *(u16 *)(a + 2);
     s32 r;
@@ -32,7 +32,7 @@ void func_ov013_02135354(u8 *a)
             }
             goto def;
         } else if (gWirelessConnectMode == 5) {
-            { s32 a3=3; r = func_ov013_021374d8(data_ov013_0213dc40, 0xd, a3, 0xc, 1);}
+            { s32 a3=3; r = WM_StartDataSharing(gWhDataSharingInfo, 0xd, a3, 0xc, 1);}
             if (r != 0) {
                 WH_SetError(r);
                 WirelessManager_Finalize();

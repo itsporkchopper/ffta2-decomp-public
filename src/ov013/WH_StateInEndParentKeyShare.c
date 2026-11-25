@@ -1,19 +1,19 @@
 #include "types.h"
 
-extern u8 data_ov013_0213d220[];
+extern u8 gWhKeySetBuf[];
 extern void WH_SetError(s32 a);
-extern s32 func_ov013_02138074(void *a);
-extern s32 func_ov013_02134dd4(void);
+extern s32 WM_EndKeySharing(void *a);
+extern s32 WH_StateInEndParentMP(void);
 extern void WirelessManager_Reset(void);
 
-s32 func_ov013_02134d94(void)
+s32 WH_StateInEndParentKeyShare(void)
 {
-    s32 r = func_ov013_02138074(data_ov013_0213d220);
+    s32 r = WM_EndKeySharing(gWhKeySetBuf);
     if (r != 0) {
         WH_SetError(r);
         return 0;
     }
-    if (func_ov013_02134dd4() != 0) return 1;
+    if (WH_StateInEndParentMP() != 0) return 1;
     WirelessManager_Reset();
     return 0;
 }

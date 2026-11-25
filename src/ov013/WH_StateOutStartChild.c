@@ -1,13 +1,13 @@
 #include "types.h"
 
-extern u16 data_ov013_0213e57a;
+extern u16 gWhMyAid;
 extern void WH_ChangeSysState(s32 a);
 extern void WH_SetError(s32 a);
-extern s32 func_ov013_021352e0(void);
+extern s32 WH_StateInStartChildMP(void);
 
 typedef struct { u8 p0[2]; u16 f2; u8 p4[4]; u16 f8; u16 fa; } A;
 
-void func_ov013_021351fc(A *a)
+void WH_StateOutStartChild(A *a)
 {
     if (a->f2 != 0) {
         WH_SetError(a->f2);
@@ -25,11 +25,11 @@ void func_ov013_021351fc(A *a)
     if (a->f8 == 8) return;
     if (a->f8 == 7) {
         WH_ChangeSysState(4);
-        if (func_ov013_021352e0() == 0) {
+        if (WH_StateInStartChildMP() == 0) {
             WH_ChangeSysState(3);
             return;
         }
-        data_ov013_0213e57a = a->fa;
+        gWhMyAid = a->fa;
         return;
     }
     if (a->f8 == 6) return;

@@ -37,15 +37,15 @@ extern void DC_StoreRange(void *p, u32 n);
 extern void OS_SendMessage(void *a, void *b, s32 c);
 extern void PXI_SetFifoRecvCallback(s32 a, void *f);
 extern void func_ov013_02136670(void);
-extern void func_ov013_021362c4(void);
+extern void WmReceiveFifo(void);
 extern G gWirelessDriverState;
-extern u8 data_ov013_0213f5c8[];
-extern u8 data_ov013_0213f5e8[];
-extern E data_ov013_0213f660[];
+extern u8 bufMsgQ[];
+extern u8 bufMsg[];
+extern E fifoBuf[];
 
 #pragma opt_strength_reduction off
 
-s32 func_ov013_02135ddc(u32 *a, u32 b, u32 c)
+s32 WmInitCore(u32 *a, u32 b, u32 c)
 {
     u32 s = OS_DisableInterrupts();
     s32 i;
@@ -89,17 +89,17 @@ b1:
     i++;
 c1:
     if (i < 16) goto b1;
-    OS_InitMessageQueue(data_ov013_0213f5c8, data_ov013_0213f5e8, 10);
+    OS_InitMessageQueue(bufMsgQ, bufMsg, 10);
     i = 0;
     goto c2;
 b2:
-    data_ov013_0213f660[i].f0 = 0x8000;
-    DC_StoreRange(&data_ov013_0213f660[i], 2);
-    OS_SendMessage(data_ov013_0213f5c8, &data_ov013_0213f660[i], 1);
+    fifoBuf[i].f0 = 0x8000;
+    DC_StoreRange(&fifoBuf[i], 2);
+    OS_SendMessage(bufMsgQ, &fifoBuf[i], 1);
     i++;
 c2:
     if (i < 10) goto b2;
-    PXI_SetFifoRecvCallback(10, func_ov013_021362c4);
+    PXI_SetFifoRecvCallback(10, WmReceiveFifo);
     gWirelessDriverState.flag = 1;
     OS_RestoreInterrupts(s);
     return 0;

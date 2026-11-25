@@ -27,12 +27,12 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void OS_GetMacAddress(void *p);
-extern s32 func_ov013_021361cc(void);
-extern P *WirelessDriver_GetWork(void);
-extern u16 func_ov013_021366bc(void);
-extern u16 func_ov013_0213668c(void);
+extern s32 WMi_CheckInitialized(void);
+extern P *WMi_GetSystemWork(void);
+extern u16 WM_GetConnectedAIDs(void);
+extern u16 WM_GetAID(void);
 
-s32 func_ov013_02136778(u32 a, void (*f)(M *), u32 c)
+s32 WM_SetPortCallback(u32 a, void (*f)(M *), u32 c)
 {
     M m;
     u32 s;
@@ -53,17 +53,17 @@ s32 func_ov013_02136778(u32 a, void (*f)(M *), u32 c)
         OS_GetMacAddress(&m.pad14);
     }
     s = OS_DisableInterrupts();
-    r = func_ov013_021361cc();
+    r = WMi_CheckInitialized();
     if (r != 0) {
         OS_RestoreInterrupts(s);
         return r;
     }
-    p = WirelessDriver_GetWork();
+    p = WMi_GetSystemWork();
     p->fcc[a] = f;
     p->f10c[a] = c;
     if (f != 0) {
-        m.f22 = func_ov013_021366bc();
-        m.f20 = func_ov013_0213668c();
+        m.f22 = WM_GetConnectedAIDs();
+        m.f20 = WM_GetAID();
         f(&m);
     }
     OS_RestoreInterrupts(s);

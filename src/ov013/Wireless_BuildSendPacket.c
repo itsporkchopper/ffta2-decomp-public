@@ -7,7 +7,7 @@ typedef struct { s32 f0; u8 p4[4]; u16 f8; u8 pa[2]; u8 fc; } H;
 typedef struct { u8 p[8]; s32 f8; } Q;
 extern G gWirelessSession;
 extern H data_ov013_0213d170;
-extern Q *data_ov013_0213d190;
+extern Q *gWirelessUi;
 extern s8 data_ov013_021381c0[];
 
 extern T *Wireless_GetSendPacket(void);
@@ -25,7 +25,7 @@ void Wireless_BuildSendPacket(void)
     t->g = func_ov013_0213564c();
     t->h = 0;
     t->f6 = gWirelessSession.f8;
-    data_ov013_0213d190->f8 = func_ov013_0213564c();
+    gWirelessUi->f8 = func_ov013_0213564c();
     switch (gWirelessSession.f1c) {
     case 5:
     case 6:

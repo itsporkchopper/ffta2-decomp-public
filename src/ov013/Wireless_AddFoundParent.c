@@ -2,19 +2,19 @@
 
 typedef struct { u32 w[48]; } E;
 typedef struct { u8 p[4]; u8 k0, k1, k2, k3, k4, k5; } A;
-extern E data_ov013_0213c24c[];
+extern E gWirelessFoundParents[];
 extern u8 data_ov013_0213c250[];
 extern u8 data_ov013_0213c251[];
 extern u8 data_ov013_0213c252[];
 extern u8 data_ov013_0213c253[];
 extern u8 data_ov013_0213c254[];
 extern u8 data_ov013_0213c255[];
-extern s32 data_ov013_0213d14c;
+extern s32 gWirelessFoundParentCount;
 extern s32 data_ov013_0213d16c;
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-void func_ov013_02133088(A *a)
+void Wireless_AddFoundParent(A *a)
 {
     signed long i;
     s32 m4;
@@ -35,10 +35,10 @@ body:
     if (m4) goto done;
     i++;
 cond:
-    if (i < data_ov013_0213d14c) goto body;
+    if (i < gWirelessFoundParentCount) goto body;
 done:
-    if (i < data_ov013_0213d14c) return;
+    if (i < gWirelessFoundParentCount) return;
     data_ov013_0213d16c = 0;
-    data_ov013_0213c24c[data_ov013_0213d14c] = *(E *)a;
-    data_ov013_0213d14c++;
+    gWirelessFoundParents[gWirelessFoundParentCount] = *(E *)a;
+    gWirelessFoundParentCount++;
 }

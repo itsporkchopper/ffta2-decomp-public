@@ -4,7 +4,7 @@
     .data       start:0x021381c0 end:0x021381e0 kind:data align:32
     .bss        start:0x021381e0 end:0x021400e0 kind:bss align:32
 
-src/ov013/func_ov013_02132fc0.c:
+src/ov013/Wireless_HandleIndication.c:
     complete
     .text       start:0x02132fc0 end:0x02132fdc
 
@@ -12,7 +12,7 @@ src/ov013/Wireless_SetPhase.c:
     complete
     .text       start:0x02132fdc end:0x02133008
 
-src/ov013/func_ov013_0213300c.c:
+src/ov013/Wireless_UpdateGameInfo.c:
     complete
     .text       start:0x0213300c end:0x02133088
 
@@ -32,47 +32,47 @@ src/ov013/WH_SetError.c:
     complete
     .text       start:0x02134a14 end:0x02134a38
 
-src/ov013/func_ov013_02134a38.c:
+src/ov013/WH_StateInSetParentParam.c:
     complete
     .text       start:0x02134a38 end:0x02134a78
 
-src/ov013/func_ov013_02134a78.c:
+src/ov013/WH_StateOutSetParentParam.c:
     complete
     .text       start:0x02134a78 end:0x02134ab0
 
-src/ov013/func_ov013_02134ab0.c:
+src/ov013/WH_StateInStartParent.c:
     complete
     .text       start:0x02134ab0 end:0x02134b14
 
-src/ov013/func_ov013_02134bd4.c:
+src/ov013/WH_StateInStartParentMP.c:
     complete
     .text       start:0x02134bd4 end:0x02134c74
 
-src/ov013/func_ov013_02134b14.c:
+src/ov013/WH_StateOutStartParent.c:
     complete
     .text       start:0x02134b14 end:0x02134bd4
 
-src/ov013/func_ov013_02134d60.c:
+src/ov013/WH_StateInStartParentKeyShare.c:
     complete
     .text       start:0x02134d60 end:0x02134d94
 
-src/ov013/func_ov013_02134d94.c:
+src/ov013/WH_StateInEndParentKeyShare.c:
     complete
     .text       start:0x02134d94 end:0x02134dd4
 
-src/ov013/func_ov013_02134dd4.c:
+src/ov013/WH_StateInEndParentMP.c:
     complete
     .text       start:0x02134dd4 end:0x02134e04
 
-src/ov013/func_ov013_02134e04.c:
+src/ov013/WH_StateOutEndParentMP.c:
     complete
     .text       start:0x02134e04 end:0x02134e34
 
-src/ov013/func_ov013_02134e34.c:
+src/ov013/WH_StateInEndParent.c:
     complete
     .text       start:0x02134e34 end:0x02134e5c
 
-src/ov013/func_ov013_02134e5c.c:
+src/ov013/WH_StateOutEndParent.c:
     complete
     .text       start:0x02134e5c end:0x02134e80
 
@@ -80,7 +80,7 @@ src/ov013/Wireless_GetSendPacket.c:
     complete
     .text       start:0x02133324 end:0x02133330
 
-src/ov013/func_ov013_02133330.c:
+src/ov013/Wireless_GetSharedData.c:
     complete
     .text       start:0x02133330 end:0x02133340
 
@@ -88,7 +88,7 @@ src/ov013/func_ov013_02133340.c:
     complete
     .text       start:0x02133340 end:0x021333c4
 
-src/ov013/func_ov013_021331d0.c:
+src/ov013/Wireless_OnParentFound.c:
     complete
     .text       start:0x021331d0 end:0x0213320c
 
@@ -96,47 +96,47 @@ src/ov013/func_ov013_021333c4.c:
     complete
     .text       start:0x021333c4 end:0x021333f0
 
-src/ov013/func_ov013_021334c4.c:
+src/ov013/Wireless_HandleError.c:
     complete
     .text       start:0x021334c4 end:0x02133538
 
-src/ov013/func_ov013_02133538.c:
+src/ov013/Wireless_FindChildSharedData.c:
     complete
     .text       start:0x02133538 end:0x02133574
 
-src/ov013/func_ov013_02133574.c:
+src/ov013/Wireless_GetParentSharedData.c:
     complete
     .text       start:0x02133574 end:0x02133584
 
-src/ov013/func_ov013_02134e80.c:
+src/ov013/WH_StartScan.c:
     complete
     .text       start:0x02134e80 end:0x02134f04
 
-src/ov013/func_ov013_021350f8.c:
+src/ov013/WH_EndScan.c:
     complete
     .text       start:0x021350f8 end:0x02135124
 
-src/ov013/func_ov013_02135124.c:
+src/ov013/WH_StateInEndScan.c:
     complete
     .text       start:0x02135124 end:0x0213514c
 
-src/ov013/func_ov013_0213514c.c:
+src/ov013/WH_StateOutEndScan.c:
     complete
     .text       start:0x0213514c end:0x02135198
 
-src/ov013/func_ov013_02133c68.c:
+src/ov013/Wireless_StepDataSharing.c:
     complete
     .text       start:0x02133c68 end:0x02133dc8
 
-src/ov013/func_ov013_02135198.c:
+src/ov013/WH_StateInStartChild.c:
     complete
     .text       start:0x02135198 end:0x021351fc
 
-src/ov013/func_ov013_021351fc.c:
+src/ov013/WH_StateOutStartChild.c:
     complete
     .text       start:0x021351fc end:0x021352e0
 
-src/ov013/func_ov013_021352e0.c:
+src/ov013/WH_StateInStartChildMP.c:
     complete
     .text       start:0x021352e0 end:0x02135354
 
@@ -144,31 +144,31 @@ src/ov013/func_ov013_02135440.c:
     complete
     .text       start:0x02135440 end:0x02135498
 
-src/ov013/func_ov013_021354f0.c:
+src/ov013/WH_StateInEndChildMP.c:
     complete
     .text       start:0x021354f0 end:0x02135520
 
-src/ov013/func_ov013_02135520.c:
+src/ov013/WH_StateOutEndChildMP.c:
     complete
     .text       start:0x02135520 end:0x02135554
 
-src/ov013/func_ov013_02135554.c:
+src/ov013/WH_StateInEndChild.c:
     complete
     .text       start:0x02135554 end:0x0213558c
 
-src/ov013/func_ov013_0213558c.c:
+src/ov013/WH_StateOutEndChild.c:
     complete
     .text       start:0x0213558c end:0x021355b0
 
-src/ov013/func_ov013_021355b0.c:
+src/ov013/WH_StateInReset.c:
     complete
     .text       start:0x021355b0 end:0x021355e0
 
-src/ov013/func_ov013_021355e0.c:
+src/ov013/WH_StateOutReset.c:
     complete
     .text       start:0x021355e0 end:0x02135614
 
-src/ov013/func_ov013_02135614.c:
+src/ov013/WH_StateOutEnd.c:
     complete
     .text       start:0x02135614 end:0x0213563c
 
@@ -180,7 +180,7 @@ src/ov013/func_ov013_0213564c.c:
     complete
     .text       start:0x0213564c end:0x02135658
 
-src/ov013/func_ov013_02135658.c:
+src/ov013/WH_GetBitmap.c:
     complete
     .text       start:0x02135658 end:0x02135668
 
@@ -188,27 +188,27 @@ src/ov013/WH_GetSystemState.c:
     complete
     .text       start:0x02135668 end:0x02135678
 
-src/ov013/func_ov013_02135678.c:
+src/ov013/WirelessManager_GetLastError.c:
     complete
     .text       start:0x02135678 end:0x02135688
 
-src/ov013/func_ov013_02136ac0.c:
+src/ov013/WM_GetDispersionScanPeriod.c:
     complete
     .text       start:0x02136ac0 end:0x02136b54
 
-src/ov013/func_ov013_02136b54.c:
+src/ov013/WM_GetNextTgid.c:
     complete
     .text       start:0x02136b54 end:0x02136bc8
 
-src/ov013/func_ov013_02136bc8.c:
+src/ov013/WM_Initialize.c:
     complete
     .text       start:0x02136bc8 end:0x02136c24
 
-src/ov013/func_ov013_02136c24.c:
+src/ov013/WM_Reset.c:
     complete
     .text       start:0x02136c24 end:0x02136c5c
 
-src/ov013/func_ov013_02136c5c.c:
+src/ov013/WM_End.c:
     complete
     .text       start:0x02136c5c end:0x02136c9c
 
@@ -216,7 +216,7 @@ src/ov013/Wireless_InitUi.c:
     complete
     .text       start:0x021346fc end:0x0213480c
 
-src/ov013/func_ov013_02134640.c:
+src/ov013/Wireless_HandleUiMessage.c:
     complete
     .text       start:0x02134640 end:0x021346fc
 
@@ -228,7 +228,7 @@ src/ov013/func_ov013_02136d78.c:
     complete
     .text       start:0x02136d78 end:0x02136dc8
 
-src/ov013/func_ov013_02136c9c.c:
+src/ov013/WM_SetParentParameter.c:
     complete
     .text       start:0x02136c9c end:0x02136d78
 
@@ -236,35 +236,35 @@ src/ov013/func_ov013_02136dc8.c:
     complete
     .text       start:0x02136dc8 end:0x02136e24
 
-src/ov013/func_ov013_02136e24.c:
+src/ov013/WM_StartParent.c:
     complete
     .text       start:0x02136e24 end:0x02136e34
 
-src/ov013/func_ov013_02136e34.c:
+src/ov013/WM_EndParent.c:
     complete
     .text       start:0x02136e34 end:0x02136e74
 
-src/ov013/func_ov013_02135758.c:
+src/ov013/WH_StateInMeasureChannel.c:
     complete
     .text       start:0x02135758 end:0x021357ec
 
-src/ov013/func_ov013_021357ec.c:
+src/ov013/WH_StateOutMeasureChannel.c:
     complete
     .text       start:0x021357ec end:0x021358a0
 
-src/ov013/func_ov013_02136e74.c:
+src/ov013/WM_StartScan.c:
     complete
     .text       start:0x02136e74 end:0x02136f60
 
-src/ov013/func_ov013_02136f60.c:
+src/ov013/WM_EndScan.c:
     complete
     .text       start:0x02136f60 end:0x02136fa0
 
-src/ov013/func_ov013_02136fa0.c:
+src/ov013/WM_StartConnectEx.c:
     complete
     .text       start:0x02136fa0 end:0x0213706c
 
-src/ov013/func_ov013_0213706c.c:
+src/ov013/WM_Disconnect.c:
     complete
     .text       start:0x0213706c end:0x02137154
 
@@ -272,31 +272,31 @@ src/ov013/func_ov013_02137154.c:
     complete
     .text       start:0x02137154 end:0x021372c4
 
-src/ov013/func_ov013_021372c4.c:
+src/ov013/WM_StartMP.c:
     complete
     .text       start:0x021372c4 end:0x0213732c
 
-src/ov013/func_ov013_02137468.c:
+src/ov013/WM_EndMP.c:
     complete
     .text       start:0x02137468 end:0x021374d8
 
-src/ov013/func_ov013_0213732c.c:
+src/ov013/WM_SetMPDataToPortEx.c:
     complete
     .text       start:0x0213732c end:0x02137468
 
-src/ov013/func_ov013_02134024.c:
+src/ov013/Wireless_OpenMessageWindow.c:
     complete
     .text       start:0x02134024 end:0x02134100
 
-src/ov013/func_ov013_021374d8.c:
+src/ov013/WM_StartDataSharing.c:
     complete
     .text       start:0x021374d8 end:0x0213772c
 
-src/ov013/func_ov013_0213772c.c:
+src/ov013/WM_EndDataSharing.c:
     complete
     .text       start:0x0213772c end:0x02137774
 
-src/ov013/func_ov013_02137774.c:
+src/ov013/WM_StepDataSharing.c:
     complete
     .text       start:0x02137774 end:0x02137abc
 
@@ -316,39 +316,39 @@ src/ov013/func_ov013_02138028.c:
     complete
     .text       start:0x02138028 end:0x02138058
 
-src/ov013/func_ov013_02138058.c:
+src/ov013/WM_StartKeySharing.c:
     complete
     .text       start:0x02138058 end:0x02138074
 
-src/ov013/func_ov013_02138074.c:
+src/ov013/WM_EndKeySharing.c:
     complete
     .text       start:0x02138074 end:0x02138080
 
-src/ov013/func_ov013_02138138.c:
+src/ov013/WM_MeasureChannel.c:
     complete
     .text       start:0x02138138 end:0x021381b0
 
-src/ov013/func_ov013_02137fd4.c:
+src/ov013/WM_GetSharedDataAddress.c:
     complete
     .text       start:0x02137fd4 end:0x02138028
 
-src/ov013/func_ov013_02135af4.c:
+src/ov013/WH_ParentConnect.c:
     complete
     .text       start:0x02135af4 end:0x02135bac
 
-src/ov013/func_ov013_02135bac.c:
+src/ov013/WH_ChildConnect.c:
     complete
     .text       start:0x02135bac end:0x02135c30
 
-src/ov013/func_ov013_02135a60.c:
+src/ov013/WH_StateInInitialize.c:
     complete
     .text       start:0x02135a60 end:0x02135aa4
 
-src/ov013/func_ov013_02135aa4.c:
+src/ov013/WH_StateOutInitialize.c:
     complete
     .text       start:0x02135aa4 end:0x02135af4
 
-src/ov013/func_ov013_02135c30.c:
+src/ov013/WH_GetSharedDataAdr.c:
     complete
     .text       start:0x02135c30 end:0x02135c50
 
@@ -356,11 +356,11 @@ src/ov013/func_ov013_021358a0.c:
     complete
     .text       start:0x021358a0 end:0x021358c0
 
-src/ov013/func_ov013_021358c0.c:
+src/ov013/WH_GetMeasureChannel.c:
     complete
     .text       start:0x021358c0 end:0x021358f0
 
-src/ov013/func_ov013_02135a40.c:
+src/ov013/WH_IndicateHandler.c:
     complete
     .text       start:0x02135a40 end:0x02135a60
 
@@ -368,11 +368,11 @@ src/ov013/func_ov013_02137db4.c:
     complete
     .text       start:0x02137db4 end:0x02137e80
 
-src/ov013/func_ov013_02138080.c:
+src/ov013/WM_SetGameInfo.c:
     complete
     .text       start:0x02138080 end:0x02138138
 
-src/ov013/func_ov013_02135c50.c:
+src/ov013/WirelessManager_StepDataSharing.c:
     complete
     .text       start:0x02135c50 end:0x02135ca4
 
@@ -384,11 +384,11 @@ src/ov013/WirelessManager_Finalize.c:
     complete
     .text       start:0x02135cc0 end:0x02135d7c
 
-src/ov013/func_ov013_02135d7c.c:
+src/ov013/WH_End.c:
     complete
     .text       start:0x02135d7c end:0x02135db0
 
-src/ov013/func_ov013_02135db0.c:
+src/ov013/WM_Init.c:
     complete
     .text       start:0x02135db0 end:0x02135ddc
 
@@ -396,15 +396,15 @@ src/ov013/func_ov013_02137e80.c:
     complete
     .text       start:0x02137e80 end:0x02137fd4
 
-src/ov013/func_ov013_02135ddc.c:
+src/ov013/WmInitCore.c:
     complete
     .text       start:0x02135ddc end:0x02135fc0
 
-src/ov013/func_ov013_02135fc0.c:
+src/ov013/WM_Finish.c:
     complete
     .text       start:0x02135fc0 end:0x02136030
 
-src/ov013/WirelessDriver_SetCommandCallback.c:
+src/ov013/WMi_SetCallbackTable.c:
     complete
     .text       start:0x02136030 end:0x02136048
 
@@ -412,23 +412,23 @@ src/ov013/func_ov013_02136048.c:
     complete
     .text       start:0x02136048 end:0x021360a0
 
-src/ov013/func_ov013_0213614c.c:
+src/ov013/WMi_SendCommandDirect.c:
     complete
     .text       start:0x0213614c end:0x021361bc
 
-src/ov013/WirelessDriver_GetWork.c:
+src/ov013/WMi_GetSystemWork.c:
     complete
     .text       start:0x021361bc end:0x021361cc
 
-src/ov013/func_ov013_021361cc.c:
+src/ov013/WMi_CheckInitialized.c:
     complete
     .text       start:0x021361cc end:0x021361e8
 
-src/ov013/WirelessDriver_CheckAllowedStates.c:
+src/ov013/WMi_CheckStateEx.c:
     complete
     .text       start:0x02136230 end:0x021362c4
 
-src/ov013/WirelessDriver_SendCommand.c:
+src/ov013/WMi_SendCommand.c:
     complete
     .text       start:0x021360a0 end:0x0213614c
 
@@ -440,11 +440,11 @@ src/ov013/func_ov013_02136670.c:
     complete
     .text       start:0x02136670 end:0x0213668c
 
-src/ov013/func_ov013_0213668c.c:
+src/ov013/WM_GetAID.c:
     complete
     .text       start:0x0213668c end:0x021366bc
 
-src/ov013/func_ov013_021366bc.c:
+src/ov013/WM_GetConnectedAIDs.c:
     complete
     .text       start:0x021366bc end:0x021366ec
 
@@ -452,51 +452,51 @@ src/ov013/func_ov013_021366ec.c:
     complete
     .text       start:0x021366ec end:0x02136734
 
-src/ov013/func_ov013_02136734.c:
+src/ov013/WM_SetIndCallback.c:
     complete
     .text       start:0x02136734 end:0x02136778
 
-src/ov013/func_ov013_02136778.c:
+src/ov013/WM_SetPortCallback.c:
     complete
     .text       start:0x02136778 end:0x02136850
 
-src/ov013/func_ov013_021368bc.c:
+src/ov013/WM_GetMPReceiveBufferSize.c:
     complete
     .text       start:0x021368bc end:0x02136980
 
-src/ov013/func_ov013_02136850.c:
+src/ov013/WM_GetMPSendBufferSize.c:
     complete
     .text       start:0x02136850 end:0x021368bc
 
-src/ov013/func_ov013_02136980.c:
+src/ov013/WM_GetAllowedChannel.c:
     complete
     .text       start:0x02136980 end:0x021369a0
 
-src/ov013/func_ov013_021369a0.c:
+src/ov013/WM_GetLinkLevel.c:
     complete
     .text       start:0x021369a0 end:0x02136a30
 
-src/ov013/func_ov013_02136a30.c:
+src/ov013/WM_GetDispersionBeaconPeriod.c:
     complete
     .text       start:0x02136a30 end:0x02136ac0
 
-src/ov013/func_ov013_02135688.c:
+src/ov013/WH_StartMeasureChannel.c:
     complete
     .text       start:0x02135688 end:0x02135758
 
-src/ov013/func_ov013_021358f0.c:
+src/ov013/WirelessManager_SelectChannelFromMask.c:
     complete
     .text       start:0x021358f0 end:0x021359d4
 
-src/ov013/func_ov013_02134c74.c:
+src/ov013/WH_StateOutStartParentMP.c:
     complete
     .text       start:0x02134c74 end:0x02134d60
 
-src/ov013/func_ov013_02134f04.c:
+src/ov013/WH_StateInStartScan.c:
     complete
     .text       start:0x02134f04 end:0x02134fd0
 
-src/ov013/func_ov013_02135354.c:
+src/ov013/WH_StateOutStartChildMP.c:
     complete
     .text       start:0x02135354 end:0x02135440
 
@@ -504,7 +504,7 @@ src/ov013/func_ov013_021333f0.c:
     complete
     .text       start:0x021333f0 end:0x021334c4
 
-src/ov013/func_ov013_02134fd0.c:
+src/ov013/WH_StateOutStartScan.c:
     complete
     .text       start:0x02134fd0 end:0x021350f8
 
@@ -524,11 +524,11 @@ src/ov013/func_ov013_0213320c.c:
     complete
     .text       start:0x0213320c end:0x02133324
 
-src/ov013/func_ov013_021362c4.c:
+src/ov013/WmReceiveFifo.c:
     complete
     .text       start:0x021362c4 end:0x02136670
 
-src/ov013/func_ov013_021359d4.c:
+src/ov013/WH_Initialize.c:
     complete
     .text       start:0x021359d4 end:0x02135a40
 
@@ -540,11 +540,11 @@ src/ov013/func_ov013_021338fc.c:
     complete
     .text       start:0x021338fc end:0x02133c68
 
-src/ov013/func_ov013_02133088.c:
+src/ov013/Wireless_AddFoundParent.c:
     complete
     .text       start:0x02133088 end:0x021331d0
 
-src/ov013/func_ov013_02134100.c:
+src/ov013/Wireless_RunSessionTask.c:
     complete
     .text       start:0x02134100 end:0x02134640
 

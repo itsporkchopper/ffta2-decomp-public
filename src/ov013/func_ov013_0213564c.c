@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 func_ov013_021369a0(void);
+extern s32 WM_GetLinkLevel(void);
 
 s32 func_ov013_0213564c(void)
 {
-    return func_ov013_021369a0();
+    return WM_GetLinkLevel();
 }

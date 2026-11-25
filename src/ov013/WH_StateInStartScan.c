@@ -1,18 +1,18 @@
 #include "types.h"
 
 typedef struct { u32 f0; u16 f4; u16 f6; } S;
-extern u16 data_ov013_0213e462;
-extern volatile S data_ov013_0213e480;
-extern u8 data_ov013_0213e4a0[];
-extern void func_ov013_02134fd0(void);
+extern u16 gWhRequestedScanChannel;
+extern volatile S gWhScanParam;
+extern u8 gWhBssDesc[];
+extern void WH_StateOutStartScan(void);
 extern void WH_SetError(s32 a);
-extern u32 func_ov013_02136980(void);
-extern u16 func_ov013_02136ac0(void);
-extern s32 func_ov013_02136e74(void *f);
+extern u32 WM_GetAllowedChannel(void);
+extern u16 WM_GetDispersionScanPeriod(void);
+extern s32 WM_StartScan(void *f);
 
-s32 func_ov013_02134f04(void)
+s32 WH_StateInStartScan(void)
 {
-    u32 r = func_ov013_02136980();
+    u32 r = WM_GetAllowedChannel();
     s32 q;
     if (r == 0x8000) {
         WH_SetError(3);
@@ -22,20 +22,20 @@ s32 func_ov013_02134f04(void)
         WH_SetError(0x16);
         return 0;
     }
-    if (data_ov013_0213e462 == 0) {
+    if (gWhRequestedScanChannel == 0) {
         while (1) {
-            data_ov013_0213e480.f4++;
-            if (data_ov013_0213e480.f4 > 0x10) data_ov013_0213e480.f4 = 1;
-            if (r & (1 << (data_ov013_0213e480.f4 - 1))) { goto dn; }
+            gWhScanParam.f4++;
+            if (gWhScanParam.f4 > 0x10) gWhScanParam.f4 = 1;
+            if (r & (1 << (gWhScanParam.f4 - 1))) { goto dn; }
             else { r = r; }
         }
         dn: ;
     } else {
-        data_ov013_0213e480.f4 = data_ov013_0213e462;
+        gWhScanParam.f4 = gWhRequestedScanChannel;
     }
-    data_ov013_0213e480.f6 = func_ov013_02136ac0();
-    data_ov013_0213e480.f0 = (u32)data_ov013_0213e4a0;
-    q = func_ov013_02136e74(func_ov013_02134fd0);
+    gWhScanParam.f6 = WM_GetDispersionScanPeriod();
+    gWhScanParam.f0 = (u32)gWhBssDesc;
+    q = WM_StartScan(WH_StateOutStartScan);
     if (q == 2) return 1;
     WH_SetError(q);
     return 0;

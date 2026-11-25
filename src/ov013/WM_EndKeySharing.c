@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 func_ov013_0213772c(s32 a);
+extern s32 WM_EndDataSharing(s32 a);
 
-s32 func_ov013_02138074(s32 a)
+s32 WM_EndKeySharing(s32 a)
 {
-    return func_ov013_0213772c(a);
+    return WM_EndDataSharing(a);
 }

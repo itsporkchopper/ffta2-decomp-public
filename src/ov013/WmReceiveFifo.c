@@ -60,14 +60,14 @@ extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void MIi_CpuCopy16(void *a, void *b, s32 n);
 extern void MIi_CpuClear16(void *a, void *b, s32 n);
-extern void func_ov013_02135fc0(void);
+extern void WM_Finish(void);
 extern void func_ov013_02136670(void);
 extern G gWirelessDriverState;
 extern u8 data_ov013_0213f610[];
 extern u8 data_ov013_0213f624[];
 extern u8 data_ov013_0213f634[];
 
-void func_ov013_021362c4(void *unused, u8 *m, s32 err)
+void WmReceiveFifo(void *unused, u8 *m, s32 err)
 {
     P *p = gWirelessDriverState.p;
     u32 t;
@@ -107,7 +107,7 @@ void func_ov013_021362c4(void *unused, u8 *m, s32 err)
         t = *(u16 *)m;
         if (t == 2 && *(u16 *)(m + 2) == 0) {
             Fn h = p->f18[t];
-            func_ov013_02135fc0();
+            WM_Finish();
             if (h == 0) return;
             h((M *)m);
             return;

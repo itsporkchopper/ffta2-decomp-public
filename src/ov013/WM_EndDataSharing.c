@@ -9,9 +9,9 @@ typedef struct {
     u16 f1c;
 } B;
 
-extern void func_ov013_02136778(u32 a, s32 b, s32 c);
+extern void WM_SetPortCallback(u32 a, s32 b, s32 c);
 
-s32 func_ov013_0213772c(B *p)
+s32 WM_EndDataSharing(B *p)
 {
     if (p == 0) {
         return 6;
@@ -19,7 +19,7 @@ s32 func_ov013_0213772c(B *p)
     if (p->fe == 0) {
         return 3;
     }
-    func_ov013_02136778(p->f16, 0, 0);
+    WM_SetPortCallback(p->f16, 0, 0);
     p->fe = 0;
     p->f1c = 0;
     return 0;

@@ -2,10 +2,10 @@
 
 extern void WH_ChangeSysState(s32 a);
 extern void WH_SetError(s32 a);
-extern s32 func_ov013_02136734(void *f);
-extern void func_ov013_02135a40(void);
+extern s32 WM_SetIndCallback(void *f);
+extern void WH_IndicateHandler(void);
 
-void func_ov013_02135aa4(u8 *a)
+void WH_StateOutInitialize(u8 *a)
 {
     s32 r;
     r = *(u16 *)(a + 2);
@@ -14,7 +14,7 @@ void func_ov013_02135aa4(u8 *a)
         WH_ChangeSysState(10);
         return;
     }
-    r = func_ov013_02136734(func_ov013_02135a40);
+    r = WM_SetIndCallback(WH_IndicateHandler);
     if (r != 0) {
         WH_SetError(r);
         WH_ChangeSysState(10);

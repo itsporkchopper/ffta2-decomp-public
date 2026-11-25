@@ -1,10 +1,10 @@
 #include "types.h"
 
-extern s32 func_ov013_02137fd4(void *a, void *b, u32 c);
-extern u8 data_ov013_0213dc40[];
-extern u8 data_ov013_0213da40[];
+extern s32 WM_GetSharedDataAddress(void *a, void *b, u32 c);
+extern u8 gWhDataSharingInfo[];
+extern u8 gWirelessSharedDataSet[];
 
-s32 func_ov013_02135c30(u32 a)
+s32 WH_GetSharedDataAdr(u32 a)
 {
-    return func_ov013_02137fd4(data_ov013_0213dc40, data_ov013_0213da40, a);
+    return WM_GetSharedDataAddress(gWhDataSharingInfo, gWirelessSharedDataSet, a);
 }

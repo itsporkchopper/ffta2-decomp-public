@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern u32 data_ov013_0213e570;
+extern u32 gWirelessRngState;
 
 #pragma opt_lifetimes off
-s16 func_ov013_021358f0(u16 m)
+s16 WirelessManager_SelectChannelFromMask(u16 m)
 {
     s16 i;
     u16 cnt;
@@ -21,9 +21,9 @@ b1:
 c1:
     if (i < 16) goto b1;
     if (cnt <= 1) return last;
-    r = data_ov013_0213e570 * 0x10dcd + 0x3039;
+    r = gWirelessRngState * 0x10dcd + 0x3039;
     k = ((cnt * (r & 0xff)) << 8) >> 16;
-    data_ov013_0213e570 = r;
+    gWirelessRngState = r;
     i = 0;
     goto c2;
 b2:

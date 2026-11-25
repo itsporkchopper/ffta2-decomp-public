@@ -3,7 +3,7 @@
 extern u32 sSysState;
 extern void WH_ChangeSysState(s32 a);
 
-s32 func_ov013_021350f8(void)
+s32 WH_EndScan(void)
 {
     if (sSysState != 2) return 0;
     WH_ChangeSysState(3);

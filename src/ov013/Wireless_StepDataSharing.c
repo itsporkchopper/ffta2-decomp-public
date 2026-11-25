@@ -2,32 +2,32 @@
 
 typedef struct { u8 p[9]; u8 a : 3; u8 g : 2; u8 h : 3; u8 pad[22]; } T;
 typedef struct { u8 p[0xc]; s32 fc; } G;
-extern T data_ov013_0213d1a0[];
-extern s32 data_ov013_0213c20c[];
+extern T gWirelessSharedData[];
+extern s32 gWirelessSharedDataValid[];
 extern u8 gWirelessSendPacket[];
 extern G gWirelessSession;
 
 extern s32 WH_GetSystemState(void);
-extern s32 func_ov013_02135c50(void *a);
-extern void *func_ov013_02135c30(s32 i);
+extern s32 WirelessManager_StepDataSharing(void *a);
+extern void *WH_GetSharedDataAdr(s32 i);
 extern void MI_CpuCopy8(void *a, void *b, s32 n);
 
-void func_ov013_02133c68(void)
+void Wireless_StepDataSharing(void)
 {
     u16 i;
     if (WH_GetSystemState() == 5) {
-        if (func_ov013_02135c50(gWirelessSendPacket) != 0) {
+        if (WirelessManager_StepDataSharing(gWirelessSendPacket) != 0) {
             i = 0;
             goto c1;
         b1:
             {
-                void *r = func_ov013_02135c30(i);
-                T *t = &data_ov013_0213d1a0[i];
+                void *r = WH_GetSharedDataAdr(i);
+                T *t = &gWirelessSharedData[i];
                 if (r != 0) {
                     MI_CpuCopy8(r, t, 0x10);
-                    data_ov013_0213c20c[i] = 1;
+                    gWirelessSharedDataValid[i] = 1;
                 } else {
-                    data_ov013_0213c20c[i] = 0;
+                    gWirelessSharedDataValid[i] = 0;
                     t->g = 0;
                     t->h = 0;
                 }
@@ -38,10 +38,10 @@ void func_ov013_02133c68(void)
             goto c2;
         b2:
             {
-                T *t = &data_ov013_0213d1a0[i];
+                T *t = &gWirelessSharedData[i];
                 t->g = 0;
                 t->h = 0;
-                data_ov013_0213c20c[i] = 0;
+                gWirelessSharedDataValid[i] = 0;
             }
             i++;
         c2:
@@ -51,7 +51,7 @@ void func_ov013_02133c68(void)
             i = 0;
             goto c3;
         b3:
-            data_ov013_0213c20c[i] = 0;
+            gWirelessSharedDataValid[i] = 0;
             i++;
         c3:
             if (i < 0x10) goto b3;
@@ -61,7 +61,7 @@ void func_ov013_02133c68(void)
         i = 0;
         goto c4;
     b4:
-        data_ov013_0213c20c[i] = 0;
+        gWirelessSharedDataValid[i] = 0;
         i++;
     c4:
         if (i < 0x10) goto b4;

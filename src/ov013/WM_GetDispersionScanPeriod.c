@@ -2,7 +2,7 @@
 
 extern void OS_GetMacAddress(u8 *p);
 
-u16 func_ov013_02136ac0(void)
+u16 WM_GetDispersionScanPeriod(void)
 {
     u8 buf[6];
     u16 sum;
