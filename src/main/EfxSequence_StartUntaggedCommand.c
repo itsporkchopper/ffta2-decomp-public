@@ -12,7 +12,7 @@ typedef struct {
     s8 f6d;
     s8 f6e;
 } O;
-extern O *data_02128f3c;
+extern O *gEfxCurrentSequenceContext;
 extern void *Mem_AllocTailByCategory(s32, s32);
 extern void EfxCommand_Init(void *, void *, s32, s32);
 extern s32 func_0203a254(void *, s32);
@@ -22,7 +22,7 @@ extern void Mem_FreeAny(void *);
 void EfxSequence_StartUntaggedCommand(O *o, void *p, s32 r)
 {
     s32 i;
-    data_02128f3c = o;
+    gEfxCurrentSequenceContext = o;
     if (p == 0) return;
     i = 0;
     goto cond;

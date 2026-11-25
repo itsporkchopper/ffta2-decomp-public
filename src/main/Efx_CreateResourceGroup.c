@@ -4,10 +4,10 @@ typedef struct A { u8 type; u8 pad1[7]; struct A *next; struct A *prev; u8 pad2[
 extern A *gEfxResourceGroupsByType[4];
 extern void *gEfxCurrentResourceGroup;
 extern void *data_02128f1c;
-extern void *data_02128f34;
-extern void *data_02128b64;
-extern void *data_02128b84;
-extern void *data_02128b74;
+extern void *gEfxCurrentSequenceResourceTable;
+extern void *gEfxCurrentTransformResourceTableSlot;
+extern void *gEfxCurrentNodeResourceTableSlot;
+extern void *gEfxCurrentElementResourceTableSlot;
 extern A *Mem_AllocByCategory(u32 size, u32 z);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void func_02036744(void);
@@ -41,13 +41,13 @@ A *Efx_CreateResourceGroup(A *prototype)
     gEfxCurrentResourceGroup = group;
     data_02128f1c = (u8 *)group + 0x10;
     func_02036744();
-    data_02128f34 = (u8 *)group + 0x1c;
+    gEfxCurrentSequenceResourceTable = (u8 *)group + 0x1c;
     EfxSequenceResource_InitTable();
-    data_02128b64 = (u8 *)group + 0x220;
+    gEfxCurrentTransformResourceTableSlot = (u8 *)group + 0x220;
     EfxTransformResource_InitTable();
-    data_02128b84 = (u8 *)group + 0x224;
+    gEfxCurrentNodeResourceTableSlot = (u8 *)group + 0x224;
     EfxNodeResource_InitTable();
-    data_02128b74 = (u8 *)group + 0x228;
+    gEfxCurrentElementResourceTableSlot = (u8 *)group + 0x228;
     EfxElementResource_InitTable();
     return group;
 }

@@ -5,7 +5,7 @@ extern s32 data_027e1368;
 
 typedef struct { u8 pad[0x42]; u16 id; u8 kind; } O;
 typedef struct { O **tab; } G;
-extern G *data_02128b74;
+extern G *gEfxCurrentElementResourceTableSlot;
 typedef struct { u16 id; s8 kind; } H;
 
 void *EfxElementResource_Bind(u8 *packedRecord, s32 payloadBytes)
@@ -15,7 +15,7 @@ void *EfxElementResource_Bind(u8 *packedRecord, s32 payloadBytes)
     O *resource = (O *)(packedRecord + 4);
     resource->kind = kindValue;
     resource->id = id;
-    data_02128b74->tab[id] = resource;
+    gEfxCurrentElementResourceTableSlot->tab[id] = resource;
     func_0202bac0(resource, (u8 *)resource + data_027e1368);
     return packedRecord + 4 + payloadBytes;
 }

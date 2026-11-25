@@ -10,7 +10,7 @@ typedef struct Ob {
     u8 pad0[4]; Ob4 *f4; u8 pad1[0xc - 8]; Q *f0c; u8 pad2[0x20 - 0x10]; s32 f20; s32 f24;
     u8 pad3[0x1b0 - 0x28]; s32 g[8];
 } Ob;
-extern T *data_02128b84;
+extern T *gEfxCurrentNodeResourceTableSlot;
 extern s32 func_ov000_01ffed38(u8 *p, s32 n);
 extern u32 EfxNode_ActivateFromResources(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 
@@ -34,7 +34,7 @@ b:
     case 2:
         if (mode != 2) goto next;
         if (o->g[i] != -1) {
-            s32 v = func_ov000_01ffed38(data_02128b84->p[nodeResource->nodeResourceIds[i]] + 0x10, r6);
+            s32 v = func_ov000_01ffed38(gEfxCurrentNodeResourceTableSlot->p[nodeResource->nodeResourceIds[i]] + 0x10, r6);
             if ((u32)((r5 >> 12) - o->g[i]) < (u32)v) goto next;
         } else {
             if ((u32)nodeResource->h40[i] > r6) goto next;

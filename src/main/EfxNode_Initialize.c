@@ -45,8 +45,8 @@ typedef struct { u8 pad[0xc]; s8 contextIndex; } Sc;
 
 extern O *gEfxCurrentNode;
 extern u32 gEfxCurrentInstance;
-extern Sc *data_02128f44;
-extern S6c *data_02128f3c;
+extern Sc *gEfxCurrentCommandContext;
+extern S6c *gEfxCurrentSequenceContext;
 
 extern void EfxNode_ResetState(O *, u32);
 extern void *Mem_AllocTailByCategory(u32, u32);
@@ -143,8 +143,8 @@ u32 EfxNode_Initialize(O *o, u8 *nodeResource, Kd *elementResource, u32 a3, u32 
     if (sourceElement != 0) {
         o->contextIndex = *(s8 *)(*(u8 **)(o->sourceElement + 4) + 0x10b);
     } else {
-        o->contextIndex = data_02128f44->contextIndex;
-        o->b2 = data_02128f3c->b0;
+        o->contextIndex = gEfxCurrentCommandContext->contextIndex;
+        o->b2 = gEfxCurrentSequenceContext->b0;
     }
     switch (elementResource->k) {
     case 0: POOL(0x1f8, 0);

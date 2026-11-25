@@ -15,10 +15,10 @@ typedef struct { u8 pad0; u8 f1, f2, f3; u8 d[16]; E *e[16]; } S;
 typedef struct { S *s; s16 id; u16 f6; u32 f8; s8 fc; u8 fd, fe, ff; } C;
 typedef struct { u8 pad[0xc]; u32 f0c; } G;
 typedef struct { u8 pad[0x223]; } X;
-extern C *data_02128f44;
-extern C **data_02128f3c;
+extern C *gEfxCurrentCommandContext;
+extern C **gEfxCurrentSequenceContext;
 extern G *gEfxCurrentInstance;
-extern X ***data_02128b84;
+extern X ***gEfxCurrentNodeResourceTableSlot;
 extern s32 EfxTransform_Find(s32, s32);
 extern void EfxTransform_Create(s32, s32, s32, s32, s32, s32);
 extern void func_0203761c(E *, s32, s32, s32);
@@ -38,7 +38,7 @@ s32 func_0203a254(C *c, s32 idx0) {
     s32 z;
     s32 v;
 
-    data_02128f44 = c;
+    gEfxCurrentCommandContext = c;
     idx = idx0;
     i = 0;
     c->f6 = i;
@@ -59,7 +59,7 @@ s32 func_0203a254(C *c, s32 idx0) {
     n = c->s->f3;
     i = 1;
     if (n == 0) n = 0x10;
-    x = (X *)&data_02128f3c;
+    x = (X *)&gEfxCurrentSequenceContext;
     goto c2;
 b2:
     e = s->e[i];
@@ -83,7 +83,7 @@ b3:
     }
     if (e->f1 != 1) goto next;
     if (e->f10 == 0) goto next;
-    x = (*data_02128b84)[e->f10];
+    x = (*gEfxCurrentNodeResourceTableSlot)[e->f10];
     if (x == 0) goto next;
     if (s->f1 == 0 && !e->b14) func_0203a4cc(c, x, 0);
     if (e->f8 != 0) goto next;

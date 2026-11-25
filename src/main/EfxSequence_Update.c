@@ -64,7 +64,7 @@ typedef struct {
     u8 pad20c[0x18];
     u32 f224;
 } G;
-extern O *data_02128f3c;
+extern O *gEfxCurrentSequenceContext;
 extern G *gEfxCurrentInstance;
 extern struct { u32 f0; u32 f4; } *data_02128b80;
 extern s32 func_0203a58c(void *, s32, s32);
@@ -87,7 +87,7 @@ s32 EfxSequence_Update(O *sequence, s32 delta)
     s32 serial;
     s32 ret = 0;
     s32 positionWhole;
-    data_02128f3c = sequence;
+    gEfxCurrentSequenceContext = sequence;
     sequence->positionFx12 = (sequence->positionFx12 + delta) & 0x7fffffff;
     positionWhole = sequence->positionFx12 >> 12;
     i = 0;
@@ -118,7 +118,7 @@ bk:
 ck:
                     if (k < entryCount) goto bk;
                 }
-                if (((void **)data_02128f3c)[i] != 0) {
+                if (((void **)gEfxCurrentSequenceContext)[i] != 0) {
                     func_0203a24c(command);
                     Mem_FreeAny(command);
                     sequence->commands[i] = 0;

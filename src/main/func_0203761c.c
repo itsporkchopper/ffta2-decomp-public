@@ -64,10 +64,10 @@ typedef struct { u32 x, y, z; } V3;
 typedef struct Nd { struct Nd *next; u8 pad[0x56]; u8 b5a; } Nd;
 
 extern A *gEfxCurrentInstance;
-extern B *data_02128f44;
-extern u32 data_02128f3c;
+extern B *gEfxCurrentCommandContext;
+extern u32 gEfxCurrentSequenceContext;
 extern u32 gEfxCurrentResourceGroup;
-extern u32 data_02128f1c, data_02128f34, data_02128b64, data_02128b84, data_02128b74;
+extern u32 data_02128f1c, gEfxCurrentSequenceResourceTable, gEfxCurrentTransformResourceTableSlot, gEfxCurrentNodeResourceTableSlot, gEfxCurrentElementResourceTableSlot;
 extern u32 gEfxCurrentTransformList, gEfxCurrentSequenceSlots, data_02128b80;
 extern struct { u32 a; u8 b; } data_02128f24;
 extern u8 data_02128308[];
@@ -127,10 +127,10 @@ static inline void setctx(A *a)
     gEfxCurrentResourceGroup = p;
     gEfxCurrentInstance = a;
     data_02128f1c = p + 0x10;
-    data_02128f34 = p + 0x1c;
-    data_02128b64 = p + 0x220;
-    data_02128b84 = p + 0x224;
-    data_02128b74 = p + 0x228;
+    gEfxCurrentSequenceResourceTable = p + 0x1c;
+    gEfxCurrentTransformResourceTableSlot = p + 0x220;
+    gEfxCurrentNodeResourceTableSlot = p + 0x224;
+    gEfxCurrentElementResourceTableSlot = p + 0x228;
     gEfxCurrentTransformList = (u32)a + 0x38;
     gEfxCurrentSequenceSlots = (u32)a + 0x40;
     data_02128b80 = (u32)a + 0x88;
@@ -173,7 +173,7 @@ body:
     if (e->w2 > fx) goto end;
     if (e->w2 < fx - 1) goto next;
     if (e->b30 == 1) {
-        if (data_02128f44->cur != gEfxCurrentInstance->b1ef - 1) goto next;
+        if (gEfxCurrentCommandContext->cur != gEfxCurrentInstance->b1ef - 1) goto next;
     }
     switch (e->b0) {
     case 0x2a:
@@ -182,7 +182,7 @@ body:
         break;
     case 3: {
         s32 n;
-        b = data_02128f44;
+        b = gEfxCurrentCommandContext;
         k = b->cur;
         if (k == -1) k = 0;
         a = gEfxCurrentInstance;
@@ -191,7 +191,7 @@ body:
         if (a->bit8 == 1) break;
         if (a->bit9 == 0) {
             x = a->b10[k];
-            sc = data_02128f3c;
+            sc = gEfxCurrentSequenceContext;
             sd = gEfxCurrentResourceGroup;
             f = a->fn204;
             if (f != 0) {
@@ -212,8 +212,8 @@ body:
             gEfxCurrentInstance = a;
             gEfxCurrentResourceGroup = sd;
             setctx(a);
-            data_02128f44 = b;
-            data_02128f3c = sc;
+            gEfxCurrentCommandContext = b;
+            gEfxCurrentSequenceContext = sc;
             gEfxCurrentInstance->b1f1++;
             func_02091738(Battle_GetUnitBySlotIndex(x));
         } else {
@@ -223,21 +223,21 @@ body:
         break;
     }
     case 4: {
-        b = data_02128f44;
+        b = gEfxCurrentCommandContext;
         k = b->cur;
         if (k == -1) k = 0;
         a = gEfxCurrentInstance;
         if (a->bit9 == 0) {
             x = a->b8;
-            sc = data_02128f3c;
+            sc = gEfxCurrentSequenceContext;
             sd = gEfxCurrentResourceGroup;
             f = a->fn20c;
             if (f != 0) f(a->p210, x, 0, 0);
             gEfxCurrentInstance = a;
             gEfxCurrentResourceGroup = sd;
             setctx(a);
-            data_02128f44 = b;
-            data_02128f3c = sc;
+            gEfxCurrentCommandContext = b;
+            gEfxCurrentSequenceContext = sc;
             gEfxCurrentInstance->b1f1++;
             func_02091738(Battle_GetUnitBySlotIndex(x));
         } else {
@@ -256,7 +256,7 @@ body:
         x = 0;
         goto c6a;
 b6a:
-        p = (((u8 **)data_02128f34) + x)[1];
+        p = (((u8 **)gEfxCurrentSequenceResourceTable) + x)[1];
         if (p == 0) goto n6a;
         y = 0;
         goto c6b;
@@ -296,7 +296,7 @@ c6a:
         break;
     }
     case 8:
-        func_02039f58(data_02128f3c, (u32)data_02128f44);
+        func_02039f58(gEfxCurrentSequenceContext, (u32)gEfxCurrentCommandContext);
         func_02029384(a1);
         gEfxCurrentInstance->b1ec &= ~4;
         break;
@@ -441,7 +441,7 @@ c21b:
         }
         break;
     case 0x29:
-        func_0203a008(data_02128f3c, (u32)data_02128f44, e->f4);
+        func_0203a008(gEfxCurrentSequenceContext, (u32)gEfxCurrentCommandContext, e->f4);
         break;
     case 0x2b: {
         u8 *g = Battle_GetContext();
@@ -449,14 +449,14 @@ c21b:
         if (v == 0) v = 1;
         switch (*(u8 *)&e->f8) {
         case 1: {
-            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(data_02128f44->cur)));
+            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029d7c(gEfxCurrentCommandContext->cur)));
             if (h == 0) break;
             UnitActor_GetEffectiveTilePosition(h, (u8 *)&s4e, (u8 *)&s4c);
             Map_ProjectTileSurfacePosition(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         }
         case 2: {
-            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(data_02128f44->cur)));
+            u8 *h = UnitActor_FindByUnit(g + 0x1b8 + 0x9c00, Unit_GetByBattleSlot(func_02029dd8(gEfxCurrentCommandContext->cur)));
             if (h == 0) break;
             UnitActor_GetEffectiveTilePosition(h, (u8 *)&s4e, (u8 *)&s4c);
             Map_ProjectTileSurfacePosition(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
@@ -510,7 +510,7 @@ c2b:
             Map_ProjectTileSurfacePosition(&s4a, &s48, &s46, (u8)s4e, (u8)s4c);
             goto show;
         case 6:
-            func_0206deec(Unit_GetByBattleSlot(func_02029d7c(data_02128f44->cur)), (s16 *)&s50);
+            func_0206deec(Unit_GetByBattleSlot(func_02029d7c(gEfxCurrentCommandContext->cur)), (s16 *)&s50);
             s4a = s50.x;
             s48 = s50.y + 0xc;
         case 3:
@@ -521,7 +521,7 @@ c2b:
         break;
     }
     case 26: {
-        C3 *p = (C3 *)data_02128f3c;
+        C3 *p = (C3 *)gEfxCurrentSequenceContext;
         s32 m = p->f70;
         u32 base = (gEfxCurrentInstance->b1ef - 1) * (u32)m;
         s32 h = p->f60->h26;
@@ -529,7 +529,7 @@ c2b:
         if (h > 0 && m > 0) {
             if (sum <= e->f4) {
                 p->f60->h26 = e->f4 - base;
-                p = (C3 *)data_02128f3c;
+                p = (C3 *)gEfxCurrentSequenceContext;
                 p->f60->h2a = (u32)p->f60->h26 + (u32)p->f70;
             }
         }

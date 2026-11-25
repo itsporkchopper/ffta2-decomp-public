@@ -18,7 +18,7 @@ typedef struct {
 } R;
 typedef struct { u8 pad[0xc]; s8 contextIndex; } C;
 
-extern C *data_02128f44;
+extern C *gEfxCurrentCommandContext;
 extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void func_0204a83c();
 extern void func_020d29d4(Q *);
@@ -31,7 +31,7 @@ extern void func_020fa1f8(Q *);
 void EfxElement_Release(Q *element, R *node)
 {
     if (element->info->releaseTransformKey) {
-        EfxTransform_ReleaseByKeyAndContext((u16)(u32)element, data_02128f44->contextIndex);
+        EfxTransform_ReleaseByKeyAndContext((u16)(u32)element, gEfxCurrentCommandContext->contextIndex);
     }
     switch (element->kind) {
     case 0xd2:

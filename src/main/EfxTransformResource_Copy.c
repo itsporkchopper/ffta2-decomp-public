@@ -6,7 +6,7 @@ extern void EfxTransformResource_Relocate(void *a, void *b);
 extern void EfxTransform_ReplaceResourceReferences(void *a, void *b);
 
 typedef struct { u8 **resources; } G;
-extern G *data_02128b64;
+extern G *gEfxCurrentTransformResourceTableSlot;
 extern s32 data_027e1368;
 
 u8 *EfxTransformResource_Copy(u8 *source, s32 sizeBytes)
@@ -15,7 +15,7 @@ u8 *EfxTransformResource_Copy(u8 *source, s32 sizeBytes)
     u8 *resource;
     u32 resourceIndex;
     u8 *payload;
-    G *tableState = data_02128b64;
+    G *tableState = gEfxCurrentTransformResourceTableSlot;
     resourceIndex = *(u16 *)source;
     previousResource = tableState->resources[resourceIndex & 0xff];
     resource = EfxTransformResource_Allocate(resourceIndex & 0xff, source[2], sizeBytes);

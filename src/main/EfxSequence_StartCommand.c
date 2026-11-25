@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad0[4]; s16 serial; u8 pad6[7]; u8 tag, f0e, f0f; } C;
 typedef struct { C *commands[0x18]; u8 pad[0xe]; s8 serial; } L;
-extern L *data_02128f3c;
+extern L *gEfxCurrentSequenceContext;
 extern C *Mem_AllocTailByCategory(s32, s32);
 extern void EfxCommand_Init(C *, s32, s32, s32);
 extern s32 func_0203a254(C *, s32);
@@ -11,7 +11,7 @@ extern void Mem_FreeAny(C *);
 
 s32 EfxSequence_StartCommand(L *sequence, s32 descriptor, u8 tag, u8 c, u8 d) {
     s32 i;
-    data_02128f3c = sequence;
+    gEfxCurrentSequenceContext = sequence;
     if (descriptor == 0) return 0;
     i = 0;
     goto cond;

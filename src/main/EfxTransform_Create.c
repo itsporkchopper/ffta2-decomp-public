@@ -16,14 +16,14 @@ typedef struct Node {
 } Node;
 typedef struct { Node *head; Node *tail; } G;
 typedef struct { u8 **resources; } T;
-extern T *data_02128b64;
+extern T *gEfxCurrentTransformResourceTableSlot;
 extern G *gEfxCurrentTransformList;
 
 BOOL EfxTransform_Create(s32 resourceIndex, s32 unused, u16 key, s8 contextIndex, u8 s0, u8 s1)
 {
     u8 *resource;
     Node *transform = 0;
-    resource = data_02128b64->resources[resourceIndex];
+    resource = gEfxCurrentTransformResourceTableSlot->resources[resourceIndex];
     if (resource == 0) return 0;
     switch (resource[0x9e]) {
     case 0:

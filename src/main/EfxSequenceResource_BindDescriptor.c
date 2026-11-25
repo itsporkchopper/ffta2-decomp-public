@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { u32 count; u8 *descriptors[128]; } TT;
-extern TT *data_02128f34;
+extern TT *gEfxCurrentSequenceResourceTable;
 extern void EfxSequenceResource_UpdateLastSelector(void *, s32);
 
 u8 *EfxSequenceResource_BindDescriptor(u8 *source)
@@ -16,8 +16,8 @@ body:
     i++;
 cond:
     if (i < 0x10) goto body;
-    data_02128f34->descriptors[resourceIndex] = descriptor;
-    data_02128f34->count++;
+    gEfxCurrentSequenceResourceTable->descriptors[resourceIndex] = descriptor;
+    gEfxCurrentSequenceResourceTable->count++;
     EfxSequenceResource_UpdateLastSelector(descriptor, 0);
     return source + 0x70;
 }

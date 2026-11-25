@@ -4,21 +4,21 @@ extern void Mem_FreeAny(void *p);
 extern u8 *Mem_AllocByCategory(s32 a, s32 b);
 
 typedef struct { u8 **resources; } G;
-extern G *data_02128b64;
+extern G *gEfxCurrentTransformResourceTableSlot;
 
 u8 *EfxTransformResource_Allocate(s32 resourceIndex, u8 kind, s32 sizeBytes)
 {
     u8 *resource;
     G *tableState;
     if (resourceIndex != 0) {
-        if (data_02128b64->resources[resourceIndex] != 0) {
-            Mem_FreeAny(data_02128b64->resources[resourceIndex]);
-            data_02128b64->resources[resourceIndex] = 0;
+        if (gEfxCurrentTransformResourceTableSlot->resources[resourceIndex] != 0) {
+            Mem_FreeAny(gEfxCurrentTransformResourceTableSlot->resources[resourceIndex]);
+            gEfxCurrentTransformResourceTableSlot->resources[resourceIndex] = 0;
         }
         goto alloc;
     } else {
         resourceIndex = 1;
-        tableState = data_02128b64;
+        tableState = gEfxCurrentTransformResourceTableSlot;
         goto cond;
     body:
         if (tableState->resources[resourceIndex] != 0) goto inc;
@@ -27,7 +27,7 @@ u8 *EfxTransformResource_Allocate(s32 resourceIndex, u8 kind, s32 sizeBytes)
         if (resource == 0) return 0;
         resource[0x9e] = kind;
         *(u16 *)(resource + 0x9c) = resourceIndex;
-        data_02128b64->resources[resourceIndex] = resource;
+        gEfxCurrentTransformResourceTableSlot->resources[resourceIndex] = resource;
         return resource;
     inc:
         resourceIndex++;

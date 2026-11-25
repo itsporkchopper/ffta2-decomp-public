@@ -25,7 +25,7 @@ typedef struct {
     s8 f6d;
     s8 f6e;
 } O;
-extern O *data_02128f3c;
+extern O *gEfxCurrentSequenceContext;
 extern struct { u8 pad[0x1ef]; u8 f1ef; u8 pad2[0xc]; s32 f1fc; } *gEfxCurrentInstance;
 extern void func_0203a24c(void *);
 extern void Mem_FreeAny(void *);
@@ -38,7 +38,7 @@ void EfxSequence_Restart(O *o)
 {
     s32 i;
     s32 z;
-    data_02128f3c = o;
+    gEfxCurrentSequenceContext = o;
     o->f64 = 0;
     o->f68 = 0;
     o->f6d = 0;

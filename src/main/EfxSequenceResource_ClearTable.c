@@ -8,7 +8,7 @@ extern void EfxSequenceResource_InitTable(void);
 
 typedef struct { u8 pad[0x2c]; O *commandResources[16]; } E;
 typedef struct { u32 count; E *descriptors[128]; } TT;
-extern TT *data_02128f34;
+extern TT *gEfxCurrentSequenceResourceTable;
 
 void EfxSequenceResource_ClearTable(void)
 {
@@ -18,7 +18,7 @@ void EfxSequenceResource_ClearTable(void)
     if (gEfxCurrentResourceGroup->flag) {
         goto c1;
 b1:
-        descriptor = data_02128f34->descriptors[i];
+        descriptor = gEfxCurrentSequenceResourceTable->descriptors[i];
         if (descriptor) {
             j = 0;
             goto c2;
@@ -41,7 +41,7 @@ c1:
     } else {
         goto c3;
 b3:
-        if (data_02128f34->descriptors[i]) EfxSequenceResource_Release(i);
+        if (gEfxCurrentSequenceResourceTable->descriptors[i]) EfxSequenceResource_Release(i);
         i++;
 c3:
         if (i < 0x80) goto b3;

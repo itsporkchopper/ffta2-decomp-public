@@ -12,8 +12,8 @@ typedef struct {
 typedef struct { u8 pad0; u8 f1, f2, f3; u8 d[16]; E *e[16]; } S;
 typedef struct { S *s; s16 id; u16 f6; s32 f8; s8 fc; u8 fd, fe, ff; } C;
 typedef struct { u8 pad[0xc]; u32 f0c; } G;
-extern C *data_02128f44;
-extern C **data_02128f3c;
+extern C *gEfxCurrentCommandContext;
+extern C **gEfxCurrentSequenceContext;
 extern G *gEfxCurrentInstance;
 extern s32 func_0203882c(E *, C *);
 
@@ -29,7 +29,7 @@ s32 func_0203a58c(C *c0, s32 d, s32 idx0) {
     C *c;
     c = c0;
     idx = idx0;
-    data_02128f44 = c;
+    gEfxCurrentCommandContext = c;
     c->f8 += d;
     n = c->s->f3;
     mv = 0;
@@ -46,7 +46,7 @@ b1:
     if (e->f8 > (c->f8 >> 12)) { mv = 1; goto n1; }
     if (func_0203882c(e, c) == 0) fl = 1;
     mv = 1;
-    if (data_02128f3c[idx] == 0) return 0;
+    if (gEfxCurrentSequenceContext[idx] == 0) return 0;
 n1:
     i++;
 c1:

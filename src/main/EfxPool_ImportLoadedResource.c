@@ -62,7 +62,7 @@ typedef struct N {
 } N;
 
 typedef struct { u32 f0; u32 *e[128]; } TT;
-extern TT *data_02128f34;
+extern TT *gEfxCurrentSequenceResourceTable;
 extern u8 data_02119800[];
 extern u8 data_0211bf60[];
 extern u8 data_0211bf70[];
@@ -108,7 +108,7 @@ void EfxPool_ImportLoadedResource(N *n)
     Efx_ResetLoadRequest(n->wc);
     i = 0;
     n->b16 = 8;
-    u = data_02128f34->e[n->b20];
+    u = gEfxCurrentSequenceResourceTable->e[n->b20];
     goto ci;
 bi:
     t = (u32 *)u[i + 0xb];

@@ -3,7 +3,7 @@
 typedef struct H { void *resourceTable; } H;
 typedef struct S { u8 pad0[2]; u8 b2 : 1; u8 b2b : 1; u8 b2c : 1; u8 pad3 : 5; u8 c3 : 1; u8 pad[0x23c - 4]; s32 f23c; } S;
 extern S *gEfxCurrentResourceGroup;
-extern H *data_02128b84;
+extern H *gEfxCurrentNodeResourceTableSlot;
 extern void Mem_FreeAny(void *p);
 extern void EfxNodeResource_ClearTable(void);
 
@@ -16,5 +16,5 @@ void EfxNodeResource_ReleaseTable(void)
     } else {
         EfxNodeResource_ClearTable();
     }
-    Mem_FreeAny(data_02128b84->resourceTable);
+    Mem_FreeAny(gEfxCurrentNodeResourceTableSlot->resourceTable);
 }

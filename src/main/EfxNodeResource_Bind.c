@@ -3,7 +3,7 @@
 typedef struct G { u8 **resourceTable; } G;
 typedef struct R { u8 pad[0x220]; u16 id; s8 kindSelector; } R;
 typedef struct Sr { u16 resourceId; s8 kindSelector; u8 pad; R payload; } Sr;
-extern G *data_02128b84;
+extern G *gEfxCurrentNodeResourceTableSlot;
 extern u8 *data_027e1368;
 extern void EfxNodeResource_RelocateByKind(u8 *a, u8 *b);
 
@@ -13,7 +13,7 @@ u8 *EfxNodeResource_Bind(Sr *packedRecord, s32 payloadBytes)
     R *resource = &packedRecord->payload;
     resource->kindSelector = packedRecord->kindSelector;
     resource->id = resourceId;
-    data_02128b84->resourceTable[resourceId] = (u8 *)resource;
+    gEfxCurrentNodeResourceTableSlot->resourceTable[resourceId] = (u8 *)resource;
     EfxNodeResource_RelocateByKind((u8 *)resource, (u8 *)resource + (u32)data_027e1368);
     return (u8 *)&packedRecord->payload + payloadBytes;
 }

@@ -6,7 +6,7 @@ extern void EfxElementResource_ClearTable(void);
 typedef struct { u8 pad0[2]; u8 f2_0 : 1; u8 f2_1 : 1; u8 f2_2 : 1; u8 pad2 : 5; u8 flag : 1; u8 pad1[0x23c]; void *h240; } A;
 typedef struct { void *tab; } G;
 extern A *gEfxCurrentResourceGroup;
-extern G *data_02128b74;
+extern G *gEfxCurrentElementResourceTableSlot;
 
 void EfxElementResource_ReleaseTable(void)
 {
@@ -20,5 +20,5 @@ void EfxElementResource_ReleaseTable(void)
     } else {
         EfxElementResource_ClearTable();
     }
-    Mem_FreeAny(data_02128b74->tab);
+    Mem_FreeAny(gEfxCurrentElementResourceTableSlot->tab);
 }

@@ -28,7 +28,7 @@ extern void MTX_Identity44_(void *a);
 extern s32 func_ov000_01ffed38(void *a, s32 t);
 extern void func_020363b0(void *a, void *b, void *c, s32 d);
 extern void EfxNode_ProcessActivationSlots(s32 a, void *o);
-extern struct { u8 pad[0xc]; s8 b0c; } *data_02128f44;
+extern struct { u8 pad[0xc]; s8 b0c; } *gEfxCurrentCommandContext;
 extern struct { u8 pad[0x34]; u32 f34; } data_0212876c;
 extern u8 data_021287a0[];
 extern u32 *data_02128b80;
@@ -57,7 +57,7 @@ s32 EfxElement_InitializeCommonState(O *element, S *node, s32 t)
     switch (nodeResource->b223) {
     case 2:
         if (element->elementResource->b4b_3) {
-            EfxTransform_Create(element->nodeResource->h226, 0, element, data_02128f44->b0c, 0, 0);
+            EfxTransform_Create(element->nodeResource->h226, 0, element, gEfxCurrentCommandContext->b0c, 0, 0);
             element->transformMatrix = EfxTransform_Find((void *)(u16)(u32)element, element->nodeResource->h226);
         } else {
             element->transformMatrix = EfxTransform_Find(node->compoundKey, element->nodeResource->h226);

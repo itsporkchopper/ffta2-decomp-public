@@ -6,9 +6,9 @@ typedef struct L {
     u8 pad0[0xd]; u8 b0d; u8 pad1[0x104 - 0xe]; s32 f104; u8 pad2[0x10a - 0x108]; u8 f10a; s8 contextIndex;
 } L;
 typedef struct K { u8 pad[0xd]; u8 b; } K;
-extern T *data_02128b84;
-extern T *data_02128b74;
-extern K *data_02128f44;
+extern T *gEfxCurrentNodeResourceTableSlot;
+extern T *gEfxCurrentElementResourceTableSlot;
+extern K *gEfxCurrentCommandContext;
 extern L *EfxNode_Find(s32 a, s32 b, s32 c);
 extern L *EfxNode_Create(void);
 extern s32 EfxNode_Initialize(L *l, P5 *p, u8 *q, s32 a, s32 b, s32 c, s32 d, s32 e);
@@ -23,11 +23,11 @@ u32 EfxNode_ActivateFromResources(s32 idx, s32 elementResourceId, s32 r2, s32 r3
     u8 *elementResource;
     s32 i;
     s32 activationCount;
-    nodeResource = (P5 *)data_02128b84->p[idx];
+    nodeResource = (P5 *)gEfxCurrentNodeResourceTableSlot->p[idx];
     if (nodeResource == 0) return 0;
     if (nodeResource->elementCount == 0) return 0;
     if (elementResourceId == 0) return 0;
-    elementResource = data_02128b74->p[elementResourceId];
+    elementResource = gEfxCurrentElementResourceTableSlot->p[elementResourceId];
     if (elementResource == 0) return 0;
     node = EfxNode_Find(compoundKey, s1, idx);
     if (node == 0) {
@@ -37,7 +37,7 @@ u32 EfxNode_ActivateFromResources(s32 idx, s32 elementResourceId, s32 r2, s32 r3
         EfxNode_AddTransformKeyReference(compoundKey, node->contextIndex);
     }
     node->f104 = sourceObject;
-    node->f10a = data_02128f44->b;
+    node->f10a = gEfxCurrentCommandContext->b;
     activationCount = func_ov000_01ffed38(nodeResource, r3 >> 12);
     i = 0;
     goto c;

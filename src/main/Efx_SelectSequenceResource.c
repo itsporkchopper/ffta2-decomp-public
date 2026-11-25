@@ -2,7 +2,7 @@
 
 typedef struct { void *a[16]; u32 f40; u32 f44; } H;
 typedef struct { u32 f0; void *e[128]; } TT;
-extern TT *data_02128f34;
+extern TT *gEfxCurrentSequenceResourceTable;
 extern H *gEfxCurrentSequenceSlots;
 extern void EfxNode_ReleaseAll(void);
 extern void EfxTransform_ResetList(void);
@@ -20,7 +20,7 @@ void Efx_SelectSequenceResource(s32 id)
     Efx_ClearSequenceContexts();
     func_02036780();
     {
-        TT *t = data_02128f34;
+        TT *t = gEfxCurrentSequenceResourceTable;
         if (t->e[id] == 0) {
             if (id == 1) {
                 goto c1;
