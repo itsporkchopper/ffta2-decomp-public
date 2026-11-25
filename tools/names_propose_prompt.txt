@@ -1,0 +1,22 @@
+Read-only naming of symbols in a matching decompilation of Final Fantasy Tactics A2 (Nintendo DS). Do NOT edit any file in the repo, no git, no builds. You write ONLY your output file (named below).
+
+Your input is one pack written by `python3 tools/names.py pack`: NNN_in.tsv lists the symbols (kind, symbol, module, address, size, named_refs, prefix_hint) and NNN_brief.md holds the evidence for each: its source, callers, callees with their signatures, data it uses, tables that hold its address, functions with the same code, ROM strings, earlier proposals and drops. The symbols of a pack are adjacent in the ROM and usually belong to one or two subsystems: read the whole brief before naming anything, then name the subsystem's entry points first.
+
+For more evidence use only read-only commands:
+  python3 tools/names.py brief SYMBOL      the same evidence for any other symbol (a caller, a callee, a table)
+  python3 tools/match.py asm SYMBOL        ROM disassembly, when there is no C source
+  cat src/<module>/<symbol>.c              the matched source (module is main, itcm or ovNNN)
+  python3 tools/rename.py which NAME       old name <-> current name
+
+Rules:
+- A name states what the code does, established from the code: what it reads, writes, calls and returns, and how its callers use the result. Name only what you can support. A wrong name is worse than none: leave proposed_name empty and say in evidence what you found and what is still missing.
+- Not evidence on their own: the address, the position between named neighbours, one call site, the prefix_hint column (an approximate vote, a starting point for reading).
+- Game functions: Module_VerbNoun (Task_Create, Mem_Free, Pad_GetPressed, UnitActor_QueueFade). Reuse the Module prefix the surrounding named code already uses; introduce a new prefix only when the code is a distinct subsystem, and say why. Game globals: gCamelCase (gPad, gAuction). No addresses or placeholder words (Unk, Sub, Func) in a name.
+- NitroSDK / MSL / NitroSystem code keeps the real API name, and only when behaviour and argument count match that API function.
+- A function with the same code as a named one does the same thing on other data or in another overlay: name it after its twin and what differs, never with the twin's own name.
+- Every name must be a valid C identifier, not a C keyword, not an existing symbol (`grep -w NAME config/usa/arm9/symbols.txt config/usa/arm9/*/symbols.txt config/usa/arm9/overlays/*/symbols.txt`), not a word already used in src/ (`grep -rlw NAME src include | head -1`), and unique within your output.
+- confidence: high = the code alone establishes the name; medium = the role is clear and the exact noun is a judgement; low = a lead. Only high rows go on to verification.
+
+Output: NNN_proposed.tsv next to the input, one line per input row, same order, tab-separated, no header:
+kind	symbol	proposed_name (may be empty)	confidence (high|medium|low)	evidence (one or two sentences: what you saw, with file names or addresses)
+Write the file as you go. When done, reply with ONLY: counts of high/medium/low/empty, and any new Module prefix you introduced with one line of reason.

@@ -1,0 +1,512 @@
+#!/usr/bin/env python3
+"""Rename parameters, locals, fields, private types and macros inside
+source files, and prove that nothing but the names changed.
+
+    rebind.py decls FUNC            the bindings of FUNC's file, one per line,
+                                    in the scope spelling a map uses
+    rebind.py check MAP [options]   plan and verify every row, write nothing
+                                    in src/ (proposed files: build/rebind/)
+    rebind.py apply MAP [options]   check, then rewrite the files; refuses when
+                                    any file fails (--skip-bad: apply the rest)
+    options: --no-compile  skip the match.py check (apply refuses with it)
+             --allow-reuse let NEW be a word the file already uses
+             --root DIR    the checkout to read and write (default: this one)
+
+Symbols (functions, globals) are renamed with rename.py, not here.
+
+MAP is tab-separated: function_symbol, scope, old, new, then anything
+(evidence). A header row and `#` comments are skipped. The file edited is
+the function's own source. Scopes:
+    param[:OWNER]            a parameter of OWNER (default: the row's function)
+    local[:OWNER][:lineN]    a local variable; every local of that name in
+                             OWNER unless lineN gives its declaration line
+    field:TYPE.OLD           a field of struct/union TYPE (tag or typedef
+                             name; nested unnamed records belong to TYPE)
+    field                    every field named OLD in the file
+    enum                     an enumeration constant
+    type                     a typedef, struct, union or enum tag of the file
+    macro                    an object or function macro defined in the file
+`parameter` and `typedef` are accepted for param and type, as the earlier
+maps wrote them. Anything else is reported as unsupported.
+
+How a file is checked, in order; all of it is exact:
+1. clang parses the file; param, local, field and enum rows are resolved
+   to declarations, and each use is found through the declaration it
+   refers to, so a same-named binding elsewhere is left alone. A use that
+   is spelled inside a macro body outside the file, or a token-pasted one,
+   fails the row. type and macro rows rename every such word in the file
+   and are refused when a variable, field or constant has that name.
+2. Tokens: the old and new files have the same tokens, comments and
+   spacing except identifiers changed OLD -> NEW by a row of this file.
+3. NEW is not a keyword, a types.h name, a symbol, or (without
+   --allow-reuse) a word the file already uses.
+4. The two clang ASTs are equal up to the renames: same shape, and every
+   use refers to the declaration at the same position. A rename that
+   captured or shadowed another binding changes this.
+5. `match.py check` on the proposed file prints MATCH.
+
+Not covered: assembly sources, macro parameters, a file clang cannot
+parse (reported; fix the map or edit by hand and use match.py check), and
+names in other files: the structs here are private per-file copies, so a
+field renamed in one file keeps its old name in the others.
+"""
+from __future__ import annotations
+import contextlib
+import io
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import match  # noqa: E402
+
+CLANG = "/usr/bin/clang"
+TOKEN = re.compile(r"""/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|"""
+                   r"""[A-Za-z_][A-Za-z0-9_]*|\.?[0-9](?:[eEpP][+-]|[A-Za-z0-9_.])*|\s+|.""", re.S)
+IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+WORD = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+HEXID = re.compile(r"^0x[0-9a-f]+$")
+KEYWORDS = set("""auto break case char const continue default do double else enum
+extern float for goto if inline int long register return short signed sizeof
+static struct switch typedef union unsigned void volatile while asm
+u8 u16 u32 u64 s8 s16 s32 s64 vu8 vu16 vu32 BOOL fx32 fx16 TRUE FALSE NULL""".split())
+ID_KEYS = {"id", "referencedMemberDecl", "previousDecl", "parentDeclContextId"}
+VAR_KINDS = {"ParmVarDecl", "VarDecl", "FieldDecl", "EnumConstantDecl"}
+TYPE_KINDS = {"TypedefDecl", "RecordDecl", "EnumDecl"}
+
+
+class Problem(Exception):
+    pass
+
+
+class Row:
+    def __init__(self, func, scope, old, new, lineno):
+        self.func, self.scope, self.old, self.new, self.lineno = func, scope, old, new, lineno
+        self.kind, self.owner, self.line, self.record = parse_scope(scope, func, old)
+
+    def __str__(self):
+        return f"{self.func} {self.scope} {self.old} -> {self.new}"
+
+
+def parse_scope(scope: str, func: str, old: str):
+    """(kind, owner function, declaration line, record) or kind None."""
+    parts = scope.split(":")
+    kind = {"parameter": "param", "typedef": "type"}.get(parts[0], parts[0])
+    rest = parts[1:]
+    if kind in ("param", "local"):
+        owner, line = func, None
+        for p in rest:
+            m = re.match(r"^line(\d+)$", p)
+            if m:
+                line = int(m.group(1))
+            elif IDENT.match(p):
+                owner = p
+            else:
+                return None, None, None, None
+        return kind, owner, line, None
+    if kind == "field":
+        if not rest:
+            return kind, None, None, None
+        m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)$", rest[0])
+        if len(rest) == 1 and m and m.group(2) == old:
+            return kind, None, None, m.group(1)
+        return None, None, None, None
+    if kind in ("enum", "type", "macro") and (kind == "type" or not rest):
+        return kind, None, None, None
+    return None, None, None, None
+
+
+def read_map(path: Path) -> list[Row]:
+    rows = []
+    for n, line in enumerate(path.read_text().splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        cols = [c.strip() for c in line.split("\t")]
+        if cols[0] == "function_symbol":
+            continue
+        if len(cols) < 4:
+            raise Problem(f"{path}:{n}: need function_symbol, scope, old, new")
+        rows.append(Row(cols[0], cols[1], cols[2], cols[3], n))
+    return rows
+
+
+# ------------------------------------------------------------------ clang
+
+def clang_ast(path: Path, root: Path):
+    cmd = [CLANG, "-x", "c", "-target", "armv5te-none-eabi", "-fno-builtin", "-Wno-everything",
+           "-ferror-limit=5", "-I" + str(root / "include"), "-Xclang", "-ast-dump=json",
+           "-fsyntax-only", str(path)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        first = next((ln for ln in r.stderr.splitlines() if "error" in ln), r.stderr.strip()[:200])
+        raise Problem(f"clang cannot parse {path.name}: {first}")
+    tree = json.loads(r.stdout)
+    _stamp_files(tree, [None])
+    return tree
+
+
+def _stamp_files(node, cur):
+    """clang prints a location's file only when it differs from the one
+    printed before; walk in print order and put it on every location."""
+    if isinstance(node, dict):
+        if "offset" in node:
+            if "file" in node:
+                cur[0] = node["file"]
+            node["_file"] = cur[0]
+        for v in node.values():
+            if isinstance(v, (dict, list)):
+                _stamp_files(v, cur)
+    elif isinstance(node, list):
+        for v in node:
+            _stamp_files(v, cur)
+
+
+class FileModel:
+    """Declarations and uses of one source file."""
+
+    def __init__(self, path: Path, text: str, root: Path):
+        self.path, self.text = path, text
+        self.tree = clang_ast(path, root)
+        self.decls = []          # dicts: id kind name offset line function records type
+        self.uses = {}           # declaration id -> [location dict]
+        self.typedef_of = {}     # record id -> typedef name
+        self.macros = set(re.findall(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_][A-Za-z0-9_]*)", text, re.M))
+        self._collect_typedefs(self.tree)
+        self._walk(self.tree, None, [])
+
+    def _collect_typedefs(self, node):
+        for n in _nodes(node):
+            if n.get("kind") == "TypedefDecl" and n.get("name"):
+                for sub in _nodes(n):
+                    d = sub.get("decl") or sub.get("ownedTagDecl")
+                    if isinstance(d, dict) and d.get("kind") in ("RecordDecl", "EnumDecl"):
+                        self.typedef_of.setdefault(d["id"], n["name"])
+
+    def own_offset(self, loc, word):
+        """Offset of `word` in this file for a clang location, or None."""
+        cands = [loc.get("spellingLoc"), loc.get("expansionLoc")] if "spellingLoc" in loc else [loc]
+        for c in cands:
+            if not c or "offset" not in c or c.get("_file") != str(self.path):
+                continue
+            o = c["offset"]
+            if self.text.startswith(word, o) and not _wordchar(self.text, o - 1) \
+                    and not _wordchar(self.text, o + len(word)):
+                return o
+        return None
+
+    def _walk(self, n, function, records):
+        kind = n.get("kind")
+        if kind == "FunctionDecl":
+            function = n.get("name")
+        if kind == "RecordDecl":
+            records = records + [n]
+        if kind in VAR_KINDS | TYPE_KINDS and n.get("name"):
+            off = self.own_offset(n.get("loc", {}), n["name"])
+            if off is not None:
+                names = []
+                for r in records[:-1] if kind == "RecordDecl" else records:
+                    names += [x for x in (r.get("name"), self.typedef_of.get(r["id"])) if x]
+                self.decls.append(dict(id=n["id"], kind=kind, name=n["name"], offset=off,
+                                       line=self.text.count("\n", 0, off) + 1, function=function,
+                                       records=names, type=(n.get("type") or {}).get("qualType", "")))
+        ref = n.get("referencedDecl")
+        if isinstance(ref, dict) and "id" in ref:
+            self.uses.setdefault(ref["id"], []).append((n.get("range", {}).get("begin", {}), n))
+        if "referencedMemberDecl" in n:
+            self.uses.setdefault(n["referencedMemberDecl"], []).append((n.get("range", {}).get("end", {}), n))
+        for c in n.get("inner", []):
+            self._walk(c, function, records)
+
+    def named(self, name):
+        return [d for d in self.decls if d["name"] == name]
+
+    def scope_of(self, d) -> str:
+        if d["kind"] == "ParmVarDecl":
+            return f"param:{d['function']}"
+        if d["kind"] == "VarDecl":
+            return f"local:{d['function']}:line{d['line']}" if d["function"] else "global"
+        if d["kind"] == "FieldDecl":
+            return f"field:{d['records'][0]}.{d['name']}" if d["records"] else "field"
+        if d["kind"] == "EnumConstantDecl":
+            return "enum"
+        return "type"
+
+
+def _nodes(node):
+    stack = [node]
+    while stack:
+        n = stack.pop()
+        if isinstance(n, dict):
+            yield n
+            stack.extend(n.values())
+        elif isinstance(n, list):
+            stack.extend(n)
+
+
+def _wordchar(text: str, i: int) -> bool:
+    return 0 <= i < len(text) and (text[i].isalnum() or text[i] == "_")
+
+
+# ------------------------------------------------------------------ planning
+
+def plan_file(model: FileModel, rows: list[Row]) -> tuple[dict[int, tuple[str, str]], list[str]]:
+    """offset -> (old, new) for every token to change, and row errors."""
+    edits, errors = {}, []
+
+    def put(off, row):
+        prev = edits.get(off)
+        if prev and prev != (row.old, row.new):
+            errors.append(f"{row}: the token at offset {off} is also renamed to {prev[1]}")
+        edits[off] = (row.old, row.new)
+
+    for row in rows:
+        if row.kind is None:
+            errors.append(f"{row}: unsupported scope")
+            continue
+        if not IDENT.match(row.new) or row.old == row.new:
+            errors.append(f"{row}: NEW is not a usable name")
+            continue
+        named = model.named(row.old)
+        if row.kind in ("type", "macro"):
+            other = [d for d in named if d["kind"] in VAR_KINDS]
+            is_type = any(d["kind"] in TYPE_KINDS for d in named)
+            if row.kind == "type" and not is_type or row.kind == "macro" and row.old not in model.macros:
+                errors.append(f"{row}: no {row.kind} of that name is declared in the file")
+            elif other or (row.kind == "macro" and is_type) or (row.kind == "type" and row.old in model.macros):
+                errors.append(f"{row}: the file also declares {row.old} as something else; "
+                              "rename that first or edit by hand")
+            else:
+                for m in WORD.finditer(_blank_noncode(model.text)):
+                    if m.group() == row.old:
+                        put(m.start(), row)
+            continue
+        want = {"param": "ParmVarDecl", "local": "VarDecl", "field": "FieldDecl",
+                "enum": "EnumConstantDecl"}[row.kind]
+        targets = [d for d in named if d["kind"] == want]
+        if row.kind in ("param", "local"):
+            targets = [d for d in targets if d["function"] == row.owner]
+            if row.line is not None:
+                targets = [d for d in targets if d["line"] == row.line]
+        if row.kind == "field" and row.record:
+            targets = [d for d in targets if row.record in d["records"]]
+        if not targets:
+            have = ", ".join(sorted({model.scope_of(d) for d in named})) or "nothing"
+            errors.append(f"{row}: no such binding (the file declares {row.old} as: {have})")
+            continue
+        for d in targets:
+            put(d["offset"], row)
+            for loc, node in model.uses.get(d["id"], []):
+                off = model.own_offset(loc, row.old)
+                if off is None:
+                    errors.append(f"{row}: a use is not spelled in this file (macro body or pasted token)")
+                    break
+                put(off, row)
+    return edits, errors
+
+
+def _blank_noncode(text: str) -> str:
+    """text with comments and string/char literals replaced by spaces."""
+    out = []
+    for m in TOKEN.finditer(text):
+        t = m.group()
+        out.append(" " * len(t) if t[0] in "\"'" or t.startswith(("/*", "//")) else t)
+    return "".join(out)
+
+
+def rewrite(text: str, edits: dict[int, tuple[str, str]]) -> str:
+    for off in sorted(edits, reverse=True):
+        old, new = edits[off]
+        assert text.startswith(old, off)
+        text = text[:off] + new + text[off + len(old):]
+    return text
+
+
+# ------------------------------------------------------------------ proofs
+
+def token_check(base: str, proposed: str, pairs: set) -> str:
+    a, b = TOKEN.findall(base), TOKEN.findall(proposed)
+    if len(a) != len(b):
+        return "token count changed"
+    for x, y in zip(a, b):
+        if x != y and not (IDENT.match(x) and IDENT.match(y) and (x, y) in pairs):
+            return f"token {x!r} became {y!r}"
+    return ""
+
+
+def canonical(tree) -> list:
+    """The AST as a flat list with locations dropped and node ids replaced
+    by their order of first appearance."""
+    ids, out = {}, []
+
+    def walk(n):
+        if isinstance(n, dict):
+            for k, v in n.items():
+                if k in ("loc", "range", "_file", "mangledName"):
+                    continue
+                if isinstance(v, (dict, list)):
+                    out.append(("{", k))
+                    walk(v)
+                    out.append(("}", k))
+                elif isinstance(v, str) and (k in ID_KEYS or HEXID.match(v)):
+                    out.append((k, "#%d" % ids.setdefault(v, len(ids))))
+                elif isinstance(v, str):
+                    out.append((k, re.sub(r" at [^)]*\)", " at)", v)))
+                else:
+                    out.append((k, v))
+        elif isinstance(n, list):
+            for v in n:
+                walk(v)
+    walk(tree)
+    return out
+
+
+def ast_check(base_tree, new_tree, pairs: set) -> str:
+    a, b = canonical(base_tree), canonical(new_tree)
+    if len(a) != len(b):
+        return "the AST has a different shape"
+    for (ka, va), (kb, vb) in zip(a, b):
+        if ka != kb:
+            return "the AST has a different shape"
+        if va == vb:
+            continue
+        if isinstance(va, str) and isinstance(vb, str) and not va.startswith("#"):
+            pa, pb = re.split(r"([A-Za-z_][A-Za-z0-9_]*)", va), re.split(r"([A-Za-z_][A-Za-z0-9_]*)", vb)
+            if len(pa) == len(pb) and all(x == y or (x, y) in pairs for x, y in zip(pa, pb)):
+                continue
+        return f"the AST differs at {ka}: {va!r} became {vb!r}"
+    return ""
+
+
+def name_problems(rows: list[Row], base: str, symbols: set, allow_reuse: bool) -> list[str]:
+    used = set(WORD.findall(_blank_noncode(base)))
+    out = []
+    for row in rows:
+        if row.new in KEYWORDS:
+            out.append(f"{row}: NEW is a keyword or a types.h name")
+        elif row.new in symbols:
+            out.append(f"{row}: NEW is a symbol")
+        elif row.new in used and not allow_reuse:
+            out.append(f"{row}: the file already uses the word {row.new} (--allow-reuse to rely on the AST check)")
+    return out
+
+
+def compile_matches(func: str, src: Path) -> tuple[bool, str]:
+    buf = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            ok = match.check(func, src, match.compiler_for(func), quiet=True)
+    except SystemExit as e:
+        return False, str(e)
+    return bool(ok), buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else ""
+
+
+def source_for(func: str, root: Path):
+    syms = match.load_symbols()
+    if func not in syms:
+        raise Problem(f"{func} is not a symbol")
+    p = match.source_path(syms[func])
+    p = root / p.relative_to(match.ROOT)
+    if not p.exists() or p.suffix != ".c":
+        raise Problem(f"{func}: no C source ({p.name})")
+    return p
+
+
+def process(rows: list[Row], root: Path, compile_: bool, allow_reuse: bool):
+    """-> [(path, proposed text, errors, edits count)] per source file."""
+    symbols = set(match.load_symbols())
+    by_file, results = {}, []
+    for row in rows:
+        try:
+            by_file.setdefault(source_for(row.func, root), []).append(row)
+        except Problem as e:
+            results.append((None, None, [f"{row}: {e}"], 0))
+    out_dir = match.ROOT / "build" / "rebind"
+    for path, frows in by_file.items():
+        base = path.read_text()
+        errors, proposed, edits = [], None, {}
+        try:
+            model = FileModel(path, base, root)
+            edits, errors = plan_file(model, frows)
+            errors += name_problems(frows, base, symbols, allow_reuse)
+            if not errors:
+                proposed = rewrite(base, edits)
+                pairs = {(r.old, r.new) for r in frows}
+                why = token_check(base, proposed, pairs)
+                if why:
+                    errors.append(f"{path.name}: {why}")
+            if not errors:
+                tmp = out_dir / path.parent.name / path.name
+                tmp.parent.mkdir(parents=True, exist_ok=True)
+                tmp.write_text(proposed)
+                why = ast_check(model.tree, clang_ast(tmp, root), pairs)
+                if why:
+                    errors.append(f"{path.name}: {why}")
+                elif compile_:
+                    func = frows[0].func
+                    ok, last = compile_matches(func, tmp)
+                    if not ok:
+                        errors.append(f"{path.name}: match.py check does not print MATCH ({last})")
+        except Problem as e:
+            errors.append(str(e))
+        results.append((path, proposed, errors, len(edits)))
+    return results
+
+
+# ------------------------------------------------------------------ commands
+
+def cmd_decls(func: str, root: Path) -> int:
+    path = source_for(func, root)
+    model = FileModel(path, path.read_text(), root)
+    print(f"# {path.relative_to(root)}: function_symbol, scope, old, type")
+    for d in sorted(model.decls, key=lambda d: d["offset"]):
+        if d["kind"] == "VarDecl" and not d["function"]:
+            continue
+        print(f"{func}\t{model.scope_of(d)}\t{d['name']}\t{d['type']}")
+    for m in sorted(model.macros):
+        print(f"{func}\tmacro\t{m}\t")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    args = [a for a in argv if not a.startswith("--")]
+    root = match.ROOT
+    if "--root" in argv:
+        root = Path(argv[argv.index("--root") + 1]).resolve()
+        args.remove(argv[argv.index("--root") + 1])
+    try:
+        if len(args) == 2 and args[0] == "decls":
+            return cmd_decls(args[1], root)
+        if len(args) != 2 or args[0] not in ("check", "apply"):
+            print(__doc__, file=sys.stderr)
+            return 2
+        compile_ = "--no-compile" not in argv
+        if args[0] == "apply" and not compile_:
+            raise Problem("apply needs the compile check")
+        rows = read_map(Path(args[1]))
+        results = process(rows, root, compile_, "--allow-reuse" in argv)
+    except Problem as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    bad = [r for r in results if r[2]]
+    good = [r for r in results if not r[2]]
+    for _, _, errors, _ in bad:
+        for e in errors:
+            print("error: " + e)
+    tokens = sum(r[3] for r in good)
+    proof = "tokens, AST" + (", MATCH" if compile_ else "; NOT compiled")
+    print(f"{len(rows)} rows, {len(good) + len(bad)} files: {len(good)} pass ({proof}; "
+          f"{tokens} tokens to change), {len(bad)} fail")
+    if args[0] == "apply":
+        if bad and "--skip-bad" not in argv:
+            print("nothing written (--skip-bad applies the files that pass)")
+            return 1
+        for path, proposed, _, _ in good:
+            path.write_text(proposed)
+        print(f"rewrote {len(good)} files under {root}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
