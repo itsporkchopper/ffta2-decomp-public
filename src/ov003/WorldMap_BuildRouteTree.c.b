@@ -5,8 +5,8 @@ typedef struct { N nodes[0x200]; s32 x0; s32 cnt; E *edges; s32 ecount; } Pl;
 extern u8 *gWorldMap;
 extern u32 func_ov003_0213c4d0(s32 x);
 extern u32 func_ov003_0213c4e0(s32 x);
-extern u32 func_ov003_0213c4f8(s32 a, s32 b, s32 c, s32 d);
-extern s32 func_ov003_0213c5d4(s32 t, s32 end, N *par, s32 mode, s32 off, s32 extra);
+extern u32 WorldMap_IsRouteEdgePassable(s32 a, s32 b, s32 c, s32 d);
+extern s32 WorldMap_BuildRouteTree(s32 t, s32 end, N *par, s32 mode, s32 off, s32 extra);
 
 #define NEWNODE(NODE, IDX, OTHER, L1, L2, L3, L4) \
     { \
@@ -35,10 +35,10 @@ extern s32 func_ov003_0213c5d4(s32 t, s32 end, N *par, s32 mode, s32 off, s32 ex
             NODE->flag = 1; \
             return 1; \
         } \
-        func_ov003_0213c5d4(OTHER, end, NODE, mode, off, extra); \
+        WorldMap_BuildRouteTree(OTHER, end, NODE, mode, off, extra); \
     }
 
-s32 func_ov003_0213c5d4(s32 t, s32 end, N *par, s32 mode, s32 off, s32 extra) {
+s32 WorldMap_BuildRouteTree(s32 t, s32 end, N *par, s32 mode, s32 off, s32 extra) {
     Pl *pool = (Pl *)(gWorldMap + 0x2de0);
     E *e = pool->edges;
     s32 n = pool->ecount;
@@ -69,9 +69,9 @@ body:
             }
         }
         if (ok == 0) goto next;
-        if (t == e[i].a && func_ov003_0213c4f8(t, e[i].b, mode, extra) != 0) {
+        if (t == e[i].a && WorldMap_IsRouteEdgePassable(t, e[i].b, mode, extra) != 0) {
             NEWNODE(p, i, e[i].b, a1, a2, a3, a4)
-        } else if (t == e[i].b && func_ov003_0213c4f8(t, e[i].a, mode, extra) != 0) {
+        } else if (t == e[i].b && WorldMap_IsRouteEdgePassable(t, e[i].a, mode, extra) != 0) {
             NEWNODE(p, i, e[i].a, b1, b2, b3, b4)
         }
     }
