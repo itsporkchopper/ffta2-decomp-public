@@ -106,3 +106,5 @@ output; independent semantic review establishes whether the names are right.
 [Save Menu scoped naming](save_menu_locals_01_evidence.md) records 66 bindings in eight functions with [the exact reviewed map](save_menu_locals_01_map.tsv), [the touch flag clarification](save_menu_locals_01_independent_b1_evidence_precision.json), and [the applied source checks](save_menu_locals_01_rebind_apply_receipt.json).
 
 [UI object message templates](ui_message_templates_01_evidence.md) records seven reviewed initialized-data aliases and six matching consumers.
+
+The [combined Save Menu and UI template ROM gate](save_scope_ui_templates_gate.json) passed at `4a251572`. All fourteen source hashes and all seven linked UI export records match their proofs.
