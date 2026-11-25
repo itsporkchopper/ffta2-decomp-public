@@ -22,7 +22,8 @@ the function's own source. Scopes:
                              OWNER unless lineN gives its declaration line
     field:TYPE.OLD           a field of struct/union TYPE (tag or typedef
                              name; nested unnamed records belong to TYPE);
-                             field:TYPE means the same
+                             field:TYPE means the same, and TYPE
+                             `anonymous` is a record with no name at all
     field:global:VAR.OLD     a field of the record type of global VAR, for
                              a global declared with an unnamed struct
     field                    every field named OLD in the file
@@ -312,10 +313,15 @@ def plan_file(model: FileModel, rows: list[Row]) -> tuple[dict[int, tuple[str, s
             targets = [d for d in targets if d["function"] in (row.owner, current_name(row.owner))]
             if row.line is not None:
                 targets = [d for d in targets if d["line"] == row.line]
+        owner = row.owner
         if row.kind == "field" and row.record:
-            targets = [d for d in targets if row.record in d["records"]]
-        if row.kind == "field" and row.owner:
-            words, unnamed = model.globals.get(row.owner) or model.globals.get(current_name(row.owner)) \
+            fields = targets
+            targets = [d for d in fields if row.record in d["records"]
+                       or row.record == "anonymous" and not d["records"]]
+            if not targets and (row.record in model.globals or current_name(row.record) in model.globals):
+                targets, owner = fields, row.record      # field:VAR.OLD, VAR a global
+        if row.kind == "field" and owner:
+            words, unnamed = model.globals.get(owner) or model.globals.get(current_name(owner)) \
                 or (set(), None)
             targets = [d for d in targets if words & set(d["records"]) or unnamed in d["record_ids"]]
         if not targets:

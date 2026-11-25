@@ -12,14 +12,26 @@ func_ADDR / data_ADDR.
                                       as another function
     names.py pack [--size N] [--module M] [--out DIR] [--limit K]
                                       write naming batches for agents
+    names.py high FILE...             NNN_proposed.tsv -> NNN_high.tsv: the rows
+                                      marked high, the verifier's input
     names.py lint FILE                check a proposal table against the
                                       naming conventions and rename.py's rules
+    names.py backtest                 how often the prefix vote is right for
+                                      the game functions that have names
 
 The flow these serve: `pack` writes NNN_in.tsv, NNN_brief.md and the two
 prompts; one read-only agent per pack proposes names (NNN_proposed.tsv),
-a second one verifies them (NNN_out.tsv, the five-column table), `lint`
-and `rename.py check` gate the table, and `rename.py apply` renames in a
-worktree. Parameters, locals and fields are renamed with rebind.py.
+`high` keeps the high rows (NNN_high.tsv), a second agent verifies them
+(NNN_out.tsv, the five-column table), `lint` gates the table (it runs
+rename.py's checks too), and `rename.py apply` renames in a worktree.
+Parameters, locals and fields are renamed with rebind.py.
+
+A pack is a run of address-adjacent anonymous functions of one module
+plus the anonymous data they are the first to use; data used only by
+named functions comes in packs of its own, which sort first because
+every reference is named. Packs are ordered by their share of named
+references, so numbers change from one `pack` run to the next: finish
+or discard a pack directory before packing again. A brief is 30-90 KB.
 
 Exact: the reference edges (namegraph.py), the twins (two functions are
 twins when their bytes are equal after zeroing every relocated word, so
@@ -27,9 +39,10 @@ the same code calling different targets still pairs up; functions under
 0x18 bytes are left out), string previews (bytes of the original ROM).
 Approximate, and marked so in the output:
 - `prefix` is a vote among the Module_ prefixes of named callers (weight
-  2), callees (1), table siblings (2) and the two address neighbours on
-  each side (3). Backtest on the named game functions, 2026-11-25: right
-  for 83% of those with any vote. A hint for the namer, never a name.
+  2), game callees (1), table siblings (2) and the two address neighbours
+  on each side (3). `names.py backtest` scores it on the game functions
+  that already have names: 2026-11-25, right for 1539 of the 1842 with
+  any vote (84%). A hint for the namer, never a name.
 - The `next` order is a heuristic: share of named references, then count.
 - `--bindings` is lexical: an identifier that is not a symbol, keyword or
   types.h name counts as weak when it is one or two characters long
@@ -502,6 +515,35 @@ def cmd_pack(ev: Evidence, args: list[str]) -> int:
     return 0
 
 
+def cmd_high(ev: Evidence, args: list[str]) -> int:
+    if not args:
+        sys.exit("usage: names.py high NNN_proposed.tsv...")
+    for arg in args:
+        src = Path(arg)
+        rows = [ln for ln in src.read_text().splitlines()
+                if len(ln.split("\t")) >= 4 and ln.split("\t")[3].strip() == "high" and ln.split("\t")[2].strip()]
+        name = src.name.replace("_proposed", "_high") if "_proposed" in src.name else src.stem + "_high.tsv"
+        dst = src.with_name(name)
+        dst.write_text("".join(r + "\n" for r in rows))
+        print(f"{dst}: {len(rows)} high rows")
+    return 0
+
+
+def cmd_backtest(ev: Evidence, args: list[str]) -> int:
+    total = voted = right = 0
+    for s in ev.g.syms:
+        if not s.is_func or s.anon or is_sdk(s) or s.module == "itcm" or not prefix_of(s.name):
+            continue
+        total += 1
+        votes = ev.prefix_votes(s)
+        if votes:
+            voted += 1
+            right += votes.most_common(1)[0][0] == prefix_of(s.name)
+    print(f"named game functions {total}: {voted} get a vote, top vote right for {right} "
+          f"({100.0 * right / max(voted, 1):.0f}% of voted)")
+    return 0
+
+
 def read_rows(path: Path) -> list[tuple[str, str, str]]:
     """(kind, old, new) from a two-column or naming-agent table; rows
     with verdict drop or no name are skipped."""
@@ -572,7 +614,7 @@ def cmd_lint(ev: Evidence, args: list[str]) -> int:
 
 
 COMMANDS = {"status": cmd_status, "next": cmd_next, "brief": cmd_brief, "twins": cmd_twins,
-            "pack": cmd_pack, "lint": cmd_lint}
+            "pack": cmd_pack, "high": cmd_high, "lint": cmd_lint, "backtest": cmd_backtest}
 
 
 def main(argv: list[str]) -> int:

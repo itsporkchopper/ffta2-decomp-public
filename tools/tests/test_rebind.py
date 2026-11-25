@@ -90,6 +90,8 @@ class RebindTest(unittest.TestCase):
         self.assertEqual(errors, [])
         text = rebind.rewrite(src, edits)
         self.assertIn("extern struct { u16 count; u16 n; } gThing;", text)
+        short = rebind.Row("Sample_Get", "field:gThing.f4", "f4", "count", 0)
+        self.assertEqual(rebind.rewrite(src, rebind.plan_file(model, [short])[0]), text)
         self.assertIn("return gThing.count + t->f4;", text)
 
     def test_field_used_through_a_macro_body_is_renamed_there(self):
