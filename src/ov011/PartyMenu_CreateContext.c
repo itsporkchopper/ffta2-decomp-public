@@ -20,7 +20,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_020f1aac(void);
 extern s32 func_020f1b68(void);
 
-G *func_ov011_0213f0b8(u32 a) {
+G *PartyMenu_CreateContext(u32 a) {
     G *g = Mem_AllocFromHeap(5, 0x624, 2, 1);
     MI_CpuFill8(g, 0, 0x624);
     g->wcc = -1;

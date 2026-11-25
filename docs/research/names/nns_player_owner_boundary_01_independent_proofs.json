@@ -1,0 +1,124 @@
+{
+  "status": "PASS_EXACT_TWO_NAMES_WITH_EXPLICIT_NNS_PARENT_AND_RETAINED_VIEWS",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "author_metadata": {
+    "path": "nns_player_owner_boundary_01_final_metadata.json",
+    "sha256": "d5d1a4cbe61236f6fb696f6729035c4fdf88666d24bc9c12dd87372ed705525e",
+    "bytes": 4013
+  },
+  "author_inventory": {
+    "path": "nns_player_owner_boundary_01_inventory.tsv",
+    "sha256": "8d441f445de01c910dd8ac7a98cd698c134533c8b35a03c35ffb83071802fe95",
+    "bytes": 22482
+  },
+  "author_inventory_entries_verified": 157,
+  "core_pins_verified": 14,
+  "independent_semantic_ROM_DSD_ELF_early_proofs": {
+    "path": "nns_auction_owner_independent_early_proofs.json",
+    "sha256": "87c1e6bcef3f8399f665775b997062f29f4237529f2b0af8ba73c0598a4e95a7",
+    "bytes": 8712
+  },
+  "reviewed_table": {
+    "path": "nns_player_owner_boundary_01_independent_reviewed.tsv",
+    "sha256": "7e5ffe2d61dce2d028d9b5d341dab5e92dd0dc4466179bfc7a856d699d8ef090",
+    "bytes": 696
+  },
+  "mandatory_erratum": {
+    "path": "nns_player_owner_boundary_01_independent_erratum.json",
+    "sha256": "f52e27c8bf8f6a31a745e37b6ec23e7fab29b49a0d69d52d3457c07ea6cf2016",
+    "bytes": 1532
+  },
+  "metadata_projection": {
+    "before_sha256": "99d849a71d259985aa6690792ff0baa6724945b105018ad3060184abd23d9ec8",
+    "after_explicit_size_and_tail_sha256": "9c61f694e79c504cd6d116db03f7edb3effc566ddf084f1dacab1c8cb8dd092e",
+    "installed_preview_exact": true,
+    "parent_bytes": 1152,
+    "parent_records": 32,
+    "stride": 36,
+    "retained_named_views": 2,
+    "retained_strided_field_spans": 64,
+    "anonymous_tail_bytes": 4,
+    "no_new_allocation_or_initialized_bytes": true
+  },
+  "ordinary_source_projection": {
+    "affected_C_files": 7,
+    "identifier_edits": 14,
+    "moves": 0,
+    "strict_inverse_all_other_bytes_exact": true,
+    "affected": [
+      {
+        "path": "src/main/NNSi_SndPlayerAllocSeqPlayer.c",
+        "before_sha256": "8e100bf876ed6530e54e2f67860cc785ea24352e4f771b77238d52804c922a5d",
+        "projected_sha256": "2d330a804ddb36dc92584a2bf984bfe99316f7efb9be3e0c62bae70cf85d0285",
+        "edits": 2
+      },
+      {
+        "path": "src/main/NNS_SndPlayerCreateHeap.c",
+        "before_sha256": "1227fbcc8f59114b261c7d7e513a386ff20165a63c2b982bfcc26a81111f0569",
+        "projected_sha256": "b53046c05b7f120729d43959346018e0a2cb32ff72a7dd2a96679f06f9bcf6bf",
+        "edits": 2
+      },
+      {
+        "path": "src/main/NNSi_SndPlayerAllocHeap.c",
+        "before_sha256": "f570183992c06d85d4c6f5555fb8cec096af00c6e06721b958b19d4b70dea5a8",
+        "projected_sha256": "70ae86a312ce8eaf90b2ce76e09b70780a08491a4f035b7e6d9039362e90ee2d",
+        "edits": 2
+      },
+      {
+        "path": "src/main/NNS_SndPlayerStopSeqByPlayerNo.c",
+        "before_sha256": "0ff3e3de6dfbd76ceee0b482f6ad5816487d65bc70e993c13e72159653d16970",
+        "projected_sha256": "4fef162d45ab2f687ee5878014be36eeb6b594ac0fe3ad8c3fc51644d3162555",
+        "edits": 2
+      },
+      {
+        "path": "src/main/NnsSeqPlayer_DisposeHeap.c",
+        "before_sha256": "52ab93f814dd2c464f44e64f4261c0994428c1875616e02056878dc30fb5ccd8",
+        "projected_sha256": "2cf0fc5ac58a42d271f9a29456451ed867b8c0a660f99dc6fa5e2883e9dedaac",
+        "edits": 2
+      },
+      {
+        "path": "src/main/NNSi_SndPlayerInit.c",
+        "before_sha256": "82473733e1899868e32333096112b7ac2e8a45b6bfff42f1e97825d758af108a",
+        "projected_sha256": "370a97572a7987d6b9728a741ba9078518f61bc81d06728a9a9adb0cdd313123",
+        "edits": 2
+      },
+      {
+        "path": "src/ov004/Auction_RegisterInputHitRects.c",
+        "before_sha256": "3a9145edb270ac19c28ce039993ad5ba4f481e7301c0ce561de0b0ce6279b7fa",
+        "projected_sha256": "fc1444b41b00c7135f5db51029fe8603c79bf914fdc490205d94e0941513f2f6",
+        "edits": 2
+      }
+    ]
+  },
+  "canonical": {
+    "sha256": "6c60c6d99d403a22f0655451e4441ae77a0827e6d855bad7fe9066a2be3a47e3",
+    "rows": 3041,
+    "no_prior_target_decisions": true,
+    "two_old_member_acceptances_preserved_exact": true,
+    "new_drop_resolutions": 0
+  },
+  "prior_direct_research_rows_verified": 6,
+  "historical_path_observations_verified": 9285,
+  "writer": {
+    "path": "nns_owner_size_writer.py",
+    "sha256": "89ba1d70ab759c07666f48ec7b10fe55b74c33eee04ac998df7fe7fca8f0aea8",
+    "bytes": 3613
+  },
+  "AST_compiler_native_DSD_replay_or_production_Git_cache_writes": 0,
+  "author_postfreeze_semantic_addenda": [
+    {
+      "path": "nns_player_owner_boundary_01_byte32_precision.json",
+      "sha256": "57d2dc4e7878828ce3882506af0fe11d6924153b57504c57556a2a086c14fd8f",
+      "bytes": 1604
+    },
+    {
+      "path": "nns_player_owner_boundary_01_record_tail_precision.json",
+      "sha256": "eadfed85289b8254a210ebc6e978c0fdbc93a8d690237fd222c3ccd044d9cd7b",
+      "bytes": 2039
+    }
+  ],
+  "original157_artifact_boundary_unchanged": true
+}

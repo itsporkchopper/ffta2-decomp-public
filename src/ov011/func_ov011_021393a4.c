@@ -51,7 +51,7 @@ extern void *PartyMenu_GetSelectedEntry(Self *);
 extern void func_020b1834(void *);
 extern void func_ov011_0213adf8(void *, u32);
 extern void ItemInfo_SetComparisonItem(u32);
-extern void func_ov011_02139310(Self *, u32);
+extern void PartyMenu_PreviewEquipmentSelection(Self *, u32);
 extern void func_ov011_02138ecc(Self *);
 
 #pragma opt_lifetimes off
@@ -93,7 +93,7 @@ cond:
     }
     func_ov011_0213adf8(self->w1cc, v);
     ItemInfo_SetComparisonItem(v);
-    func_ov011_02139310(self, v);
+    PartyMenu_PreviewEquipmentSelection(self, v);
     func_ov011_02138ecc(self);
     return 0;
 }

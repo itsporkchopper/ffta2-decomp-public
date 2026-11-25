@@ -35,7 +35,7 @@ extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void ItemInfo_PreviewEquipmentStats(void *);
 
-void func_ov011_02139310(Self *self, u16 v) {
+void PartyMenu_PreviewEquipmentSelection(Self *self, u16 v) {
     Tab *t = self->tab;
     u8 *o = PartyMenu_GetSelectedEntry(self);
     Ent *e = &self->tab->e[self->tab->cur];

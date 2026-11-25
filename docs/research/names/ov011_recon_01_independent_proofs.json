@@ -1,0 +1,239 @@
+{
+  "status": "PASS_FINAL_PARTY13_ENCLOSURE_LEXICAL_NAMESPACE_HISTORY_AND_CURRENT_BRIDGE",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "author_metadata": {
+    "path": "ov011_recon_01_final_metadata.json",
+    "sha256": "a132e91ca16a33c9317e0fa95bb7101543e8db6e6ad88e69394e1b86a6c38ff8",
+    "bytes": 6353
+  },
+  "author_inventory": {
+    "path": "ov011_recon_01_inventory.tsv",
+    "sha256": "575c8606027fd51c90be680ff068328dcc555b8c60cd14aeacb934e91b0bd57c",
+    "bytes": 39973
+  },
+  "inventory_entries_verified": 308,
+  "immutable_core_pins_verified": 20,
+  "semantic_ROM_proof_reused": {
+    "path": "ov011_recon_01_independent_early_proofs.json",
+    "sha256": "dffb178f9c83f54b1c5e2ee887a539731eb5665beabbe2b3bfd13127ab37eec9",
+    "bytes": 5508
+  },
+  "904_original_words_or_graphs_replayed": false,
+  "additional_critical_ABI_words_verified": 110,
+  "exact_table": {
+    "path": "ov011_recon_01_out.tsv",
+    "sha256": "3924e44ff11129286fd6da9c256775aa97443d06fcd5d8bb433fdfb416e61131",
+    "bytes": 4411
+  },
+  "source_projection": {
+    "all_source_header_sidecar_paths": 7644,
+    "affected_C_files": 21,
+    "identifier_edits": 61,
+    "moves": 13,
+    "strict_inverse_all_other_bytes_exact": true,
+    "portable_casefold_destinations_unique": true,
+    "all43_model_sources_current_exact": true,
+    "affected": [
+      {
+        "path": "src/ov011/func_ov011_02133f78.c",
+        "projected_path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+        "before_sha256": "36f1d72e234d620475caab497a509c22376c8086574934906cf71b90fd91b0ed",
+        "projected_sha256": "7c30faf457f4bf2a26ec2eda9a54204e844a5984639ed0f9f904fff54cac6a69",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_021367e4.c",
+        "projected_path": "src/ov011/PartyMenu_HandleListMessage.c",
+        "before_sha256": "140017ef53b7477ca3f77811627d3c9cd6dfb0066bc1f2c24641e5534101f727",
+        "projected_sha256": "f934809fc6357972be6891ed396ce03bd684d610a405f561f1232a0ed911fc0c",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_02137258.c",
+        "projected_path": "src/ov011/PartyMenu_BuildAbilityRows.c",
+        "before_sha256": "48e7310909520114fc74f8eac237e7c1657a45ad3f780d53ee8d470f8e6956ee",
+        "projected_sha256": "d602c288d8f93b6eb638ca3710de7d445855e861d970e59072f11850ea7691f6",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_02137600.c",
+        "projected_path": "src/ov011/PartyMenu_GetAbilityGroupSelector.c",
+        "before_sha256": "a55efd0280fbad103d02c30f2c65f2f2eb1b499dee81af59ca60ac9c5773b2cc",
+        "projected_sha256": "2c337f99f8a4175ce226c45617fdbf30de27e11ce0c6af04bc90dc9c021b8743",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_021376b0.c",
+        "projected_path": "src/ov011/func_ov011_021376b0.c",
+        "before_sha256": "38a4e08d478d373befa42f5c45fdf0de519a04f80823f80623d72d231ea83d38",
+        "projected_sha256": "5e4c56705c3376e2c4c236f8dd21e8287fe4aa2d762ac75568286a6aed35ec11",
+        "edits": 2
+      },
+      {
+        "path": "src/ov011/func_ov011_021378d8.c",
+        "projected_path": "src/ov011/func_ov011_021378d8.c",
+        "before_sha256": "954af3911fae4b7e225f6ae1e058b6cac3ff6d226f2d1ab8529d57b216c023ef",
+        "projected_sha256": "0af2ff3f1bfa22e03d03936d23d7fb23ff823b25ed3ff26b1a58f4e4d55fc73f",
+        "edits": 2
+      },
+      {
+        "path": "src/ov011/func_ov011_02137a00.c",
+        "projected_path": "src/ov011/func_ov011_02137a00.c",
+        "before_sha256": "ec55a948e62beea1b631eed4e616d6483b76a2ac666eb6e0780311a0a76c4ab0",
+        "projected_sha256": "fb9d03ac30f2880a932e824448d2469feec56e00b4036270db5c2c48046f0398",
+        "edits": 4
+      },
+      {
+        "path": "src/ov011/func_ov011_0213855c.c",
+        "projected_path": "src/ov011/PartyMenu_PreviewEquipmentItem.c",
+        "before_sha256": "e6bc2b2c54ca369b706505291fbf01414bf58532d25368a4f20773722bf2698b",
+        "projected_sha256": "27a9272b5e3a745c364dbff058a1cd8f69b57e58bffa41fab6a60eabcc184d0b",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_021385e8.c",
+        "projected_path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+        "before_sha256": "13bcccfe49c6c2e6e5ded504691ebf0dd04894b925a7cab1837b4773098a8c13",
+        "projected_sha256": "591e69589d5e0bea55e793aec16db52f73849a40570e709bb5858ffcf8b0d709",
+        "edits": 3
+      },
+      {
+        "path": "src/ov011/func_ov011_02139310.c",
+        "projected_path": "src/ov011/PartyMenu_PreviewEquipmentSelection.c",
+        "before_sha256": "f2202cf6ae4451a0d265b2f28481b2a82fec43aec8c59d43a8fdba9bb799ca56",
+        "projected_sha256": "563acc8950af7bdbd6ccaca2b08b0f6f2d3ebd2a3b020c4da3efbc1d83209672",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_021393a4.c",
+        "projected_path": "src/ov011/func_ov011_021393a4.c",
+        "before_sha256": "8f4d91af8848f5e0b31c58041a1d98c181c4067ca622cdfafd84f8c9ff8101df",
+        "projected_sha256": "43e2cec8482762af00e4567fef997b8112f4e62ab63ac9e77c9de1ad4c111f13",
+        "edits": 2
+      },
+      {
+        "path": "src/ov011/func_ov011_02139d68.c",
+        "projected_path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+        "before_sha256": "c421cb17ec4258b012074a1a7aa2246cc2d7cb0cce98f2c6ef4b7f072686a182",
+        "projected_sha256": "d6ebaf773670e4378bfc3d6d15ec9c4933df46f2fce7527c31c53ea9c6ddf6f9",
+        "edits": 3
+      },
+      {
+        "path": "src/ov011/func_ov011_0213b65c.c",
+        "projected_path": "src/ov011/PartyMenu_ApplyAbilityGroupSelection.c",
+        "before_sha256": "70ff3e0bba4ef0d4b94c8e833042102755b80db2a144cc4c8cd12f021ce65c1e",
+        "projected_sha256": "c44ee08c8816d2a877561ba94e8593aa745826ff73728ec432bda123b02e7331",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_0213ca74.c",
+        "projected_path": "src/ov011/func_ov011_0213ca74.c",
+        "before_sha256": "27225e784813c44aa525d71650ed855e4a94d76e471858a97f4ab352f0528506",
+        "projected_sha256": "45d08c185e8acdf2810e36e392f88df188a41d58c4d5422884c7ccddd29a9627",
+        "edits": 14
+      },
+      {
+        "path": "src/ov011/func_ov011_0213e4cc.c",
+        "projected_path": "src/ov011/PartyMenu_ProcessViewRequest.c",
+        "before_sha256": "fe1ab8f818a76aee05c381db0f6af355ffaf52b167063a2acde6b5b0fd1fa857",
+        "projected_sha256": "8572d81ab0e87e84735440f1dc37581d9abdfc247b3e54e359a5960ecd97f9f8",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_0213f0b8.c",
+        "projected_path": "src/ov011/PartyMenu_CreateContext.c",
+        "before_sha256": "3fb532a77a3f913709e8eef6d8d12b5a930e6116a95fefb173bcd5b269145e81",
+        "projected_sha256": "53d37715722a82a0238acd600e2e6128fccfdbb1cbcfbeeaf7b10254cce123f1",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_0213f190.c",
+        "projected_path": "src/ov011/PartyMenu_FreeContext.c",
+        "before_sha256": "f1c52e73392fc3b238eebaea7949400ba767113df2221fde056b2fd4731553ef",
+        "projected_sha256": "26b634c51e586d93219f706be74b7d11e872af916bc1b9343fce058b0de2e3ab",
+        "edits": 1
+      },
+      {
+        "path": "src/ov011/func_ov011_0213ff40.c",
+        "projected_path": "src/ov011/func_ov011_0213ff40.c",
+        "before_sha256": "659c7b3259f6d17984040cdb8d51e9382337edda59fc6775d1d25b825263fa53",
+        "projected_sha256": "f2da88cbd2454e8b36f585bc6b30bcd04ab4deea733fbcb2e95d783650013d89",
+        "edits": 6
+      },
+      {
+        "path": "src/ov011/func_ov011_02140174.c",
+        "projected_path": "src/ov011/func_ov011_02140174.c",
+        "before_sha256": "2da946c7ae6118793fb92608f093bdd77e6d0964611dbb2276f88cd9dea1f432",
+        "projected_sha256": "8e6962de0d2c46bf7987142e51848aac16144f9959e3bfb21bb093f10ae92048",
+        "edits": 6
+      },
+      {
+        "path": "src/ov011/func_ov011_0214158c.c",
+        "projected_path": "src/ov011/PartyMenu_ProcessTask.c",
+        "before_sha256": "bc81371cb446d8669f94dda01179193f1a684f03707e5b57bb28e29f3ce7fb6d",
+        "projected_sha256": "c37202f60dd1e49c304ab59559d8de20d37e033818987af3780202fe43e8a525",
+        "edits": 7
+      },
+      {
+        "path": "src/ov011/func_ov011_0214278c.c",
+        "projected_path": "src/ov011/func_ov011_0214278c.c",
+        "before_sha256": "7aab6bd09928c60df05b87d548d90125030d084cab9569f4334bb4c5f1fa4b95",
+        "projected_sha256": "30e5a2b6c1e174ca0bfe007c8c4f8260f0ffb1d36234a0edcfdcf4261bc5fdd3",
+        "edits": 2
+      }
+    ]
+  },
+  "NNS_Auction_current_bridge": {
+    "exact_aliases": {
+      "data_02124224": "gNnsPlayers",
+      "data_ov004_0213dd8c": "gAuctionInputHitRects"
+    },
+    "source_files_changed_since_author_basis": [
+      "src/main/NNS_SndPlayerCreateHeap.c",
+      "src/main/NNS_SndPlayerStopSeqByPlayerNo.c",
+      "src/main/NNSi_SndPlayerAllocHeap.c",
+      "src/main/NNSi_SndPlayerAllocSeqPlayer.c",
+      "src/main/NNSi_SndPlayerInit.c",
+      "src/main/NnsSeqPlayer_DisposeHeap.c",
+      "src/ov004/Auction_RegisterInputHitRects.c"
+    ],
+    "Party_intersection": 0,
+    "config_changes": [
+      {
+        "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+        "author_basis_sha256": "5fc390a8f3da48883ec48b9cc53becc90d03c49acbe161334eaf00d9faff74df",
+        "current_sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74"
+      },
+      {
+        "path": "config/usa/arm9/symbols.txt",
+        "author_basis_sha256": "99d849a71d259985aa6690792ff0baa6724945b105018ad3060184abd23d9ec8",
+        "current_sha256": "e8ae30660f0b35f6a4cb092d90c79f976e1e15caff38836f2c1f6b92960c8379"
+      }
+    ],
+    "explicit_parent_bytes": 1152,
+    "anonymous_tail_bytes": 4,
+    "two_view_rows_retained": true,
+    "registry_rows": 3234,
+    "canonical_rows": 3041,
+    "two_new_registry_lines_applied_but_not_canonical_appended": true
+  },
+  "history": {
+    "paths_verified": 9373,
+    "unique_contents": 452,
+    "target_decision_rows": 0,
+    "prior_canonical_held_supports_preserved": 6,
+    "new_holds_preserved": 3,
+    "new_drop_resolutions": 0
+  },
+  "actual_compiler_AST_native_Git_cache_production_writes": 0,
+  "postfreeze_author_current_stage_addendum": {
+    "path": "ov011_recon_01_postfreeze_stage_precision.json",
+    "sha256": "bbcc549c4bacf2ef7d754e8263c66b340f5601051d7ad57218db048f1af67139",
+    "bytes": 12233
+  },
+  "current_all_kind_raw_symbol_rows": 9958
+}

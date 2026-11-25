@@ -125,7 +125,7 @@ extern s32 PartyMenu_PollWindowInput(void *, void *, u32, void *);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 func_02101b84(void);
 extern void ItemInfo_RequestRefresh(void);
-extern void func_ov011_02139310(Obj *, s32);
+extern void PartyMenu_PreviewEquipmentSelection(Obj *, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern void func_020e0c38(u32, u32);
 extern void func_020e0c78(u32, u32);
@@ -149,7 +149,7 @@ extern void func_ov011_0213471c(Obj *);
 extern s32 Stub_ReturnZero(Obj *, u32);
 
 #pragma opt_propagation off
-s32 func_ov011_02139d68(Obj *o, Msg *m)
+s32 PartyMenu_HandleBankedListMessage(Obj *o, Msg *m)
 {
     St *st = o->st;
     s32 z = 0;
@@ -296,7 +296,7 @@ s32 func_ov011_02139d68(Obj *o, Msg *m)
                     z = *p;
                 }
                 ItemInfo_RequestRefresh();
-                func_ov011_02139310(o, z);
+                PartyMenu_PreviewEquipmentSelection(o, z);
             }
             o->f13 = 0;
         }

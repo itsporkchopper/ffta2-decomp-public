@@ -12,7 +12,7 @@ typedef struct {
     u8 list[0x18];
 } E;
 
-extern E data_02124224[];
+extern E gNnsPlayers[];
 extern Blk *NNS_SndHeapAlloc(u32 a, u32 size, void *fn, u32 z, u32 y);
 extern u32 NNS_SndHeapCreate(void *p, u32 size);
 extern void NNS_FndAppendListObject(void *list, void *node);
@@ -34,6 +34,6 @@ u32 NNS_SndPlayerCreateHeap(u32 idx, u32 heap, u32 size)
         return 0;
     }
     b->f8 = r;
-    NNS_FndAppendListObject(data_02124224[idx].list, b);
+    NNS_FndAppendListObject(gNnsPlayers[idx].list, b);
     return 1;
 }

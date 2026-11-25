@@ -73,7 +73,7 @@ extern void ItemInfo_ShowEquipment(s32);
 extern s32 func_02112928(u16, s32, s32);
 extern s32 Stub_ReturnZero(void *, s32);
 
-s32 func_ov011_02133f78(Self *self, u32 *msg) {
+s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
     switch (msg[0]) {
     case 1:
         self->ctx = **(Ctx ***)(msg + 1);

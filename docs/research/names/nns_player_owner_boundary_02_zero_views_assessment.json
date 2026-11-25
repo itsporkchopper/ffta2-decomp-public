@@ -1,0 +1,85 @@
+{
+  "status": "READ_ONLY_SUPPORTED_SCHEMA_RECOMMENDATION_PENDING_ROOT_INSTALLED_FIXTURE_AND_ACTUAL_LINK",
+  "observed_failure": "Root reports actual MWLD checkpoint44 failure: sum of all symbol sizes exceeds BSS section for _dsd_gap@main_28.o. Original full-owner overlap preview proved object/section bytes,not this linker constraint.",
+  "recommended_rows": [
+    "gNnsPlayers kind:bss(size=0x480) addr:0x02124224",
+    "gNnsPlayerPlayableSequenceCountView kind:bss(size=0x0) addr:0x0212423c",
+    "gNnsPlayerAllocatableChannelMaskView kind:bss(size=0x0) addr:0x02124240",
+    "data_021246a4 kind:bss addr:0x021246a4"
+  ],
+  "representation": "One1152-byte storage owner plus two zero-sized GLOBAL STT_OBJECT member-view exports and separate anonymous4-byte tail. Names/addresses/64strided spans/relocation targets/types stay exact; member row size metadata intentionally changes under new review.",
+  "evidence": [
+    "SymBss stores Option<u32>;parse accepts explicit size0 with no positive-size validation.",
+    "SymbolKind::size returns bss.size.unwrap_or(max_size),so Some(0) remains0.",
+    "Delinker emits every non-skipped symbol in containing section;BSS0 uses STT_OBJECT/STB_GLOBAL and reserves no additional bytes beyond whole section append_bss.",
+    "BSS exports are external and do not add $a/$t instruction mapping symbols.",
+    "From failed overlap state:removing member inferred sizes4+1124 removes1128 excess;parent1152 and rawtail4 stay."
+  ],
+  "label_alternative": {
+    "exact_syntax": "kind:label(arm),not bare label",
+    "supported": "Parser requires arm or thumb and sets external=true;global default,STT_NOTYPE,size0 emitted independently of BSS-containing section.",
+    "drawbacks": [
+      "Delinker emits an extra $a code mapping symbol for every arm label even in BSS.",
+      "Thumb labels additionally OR address bit1 into relocation symbol lookup;wrong for these data addresses.",
+      "asmsrc exact label lookup works,but inexact lookup skips labels,so it would use parent rather than existing member spelling for last-member addresses.",
+      "DSD check symbols intentionally skips label-kind target symbols,weakening its normal BSS export check."
+    ]
+  },
+  "tool_limits": [
+    "match Sym.size0 cannot distinguish explicit zero view from automatic unknown BSS extent;documentation/explicit row parsing required.",
+    "asmsrc still treats inexact data/BSS nearest base as containing subsequent addresses;keep anonymous a4 boundary for unknown tail.",
+    "Do not promote member ELF size0 into a claim of zero semantic payload;each view still selects32four-byte fields at stride36."
+  ],
+  "fallback": "If actual MWLD rejects zero-sized OBJECT exports,consider label(arm) only with explicit mapping/lookup/relocation/linked-symbol checks. A disjoint automatic parent prefix or view-only rename must not be reported as a1152-byte owner;retain complete owner hold unless separately reviewed truthful bounded-view semantics are adopted.",
+  "implementation_refs": [
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/lib/src/config/symbol.rs",
+      "sha256": "1c8db1a2c3f8322126ae81cd7692cff51a989b08ea2234a73a4973b7b4ed22f4",
+      "relevant_lines": [
+        1071,
+        1188,
+        1383,
+        1398,
+        1424,
+        1568,
+        1586
+      ]
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/cli/src/config/symbol.rs",
+      "sha256": "23286a1426d8d1e10debabf31fa36054a88a71166813a8d890e84d503ca84117",
+      "relevant_lines": [
+        125,
+        141,
+        150
+      ]
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/cli/src/cmd/delink.rs",
+      "sha256": "1171d866d527e1c6d827272a3cffe5090e2e084383d595260d3368ef93959219",
+      "relevant_lines": [
+        311,
+        337,
+        347,
+        355,
+        363
+      ]
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/cli/src/cmd/check/symbols.rs",
+      "sha256": "3e0732e721cb6973c7a7b87de9ceff20bf771b535ab7bddafa52caac09b98485",
+      "relevant_lines": [
+        117
+      ]
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/cli/src/cmd/apply.rs",
+      "sha256": "99efa75663950037c0c5f3311547c2cc33ebd65f6c696f77a933b39acf99a3d2",
+      "relevant_lines": [
+        1
+      ]
+    }
+  ],
+  "author_fixtures_compilers_Git_cache_or_production_commands": 0,
+  "world_map_pre_name_contract_sha256": "1bd98b0a0861efd36985efe3410c4cd68567f7b04c4a44976d77bf40fc3f3b4f"
+}

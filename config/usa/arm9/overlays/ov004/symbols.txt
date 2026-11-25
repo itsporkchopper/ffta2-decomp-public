@@ -157,7 +157,7 @@ Auction_Main kind:function(arm,size=0x9e0) addr:0x0213d284
 Auction_LoadItemIconTileGraphics kind:function(arm,size=0x11c) addr:0x0213dc64
 data_ov004_0213dd80 kind:data(any) addr:0x0213dd80
 gAuctionChoiceDescriptionMessageIds kind:data(any) addr:0x0213dd88
-data_ov004_0213dd8c kind:data(any) addr:0x0213dd8c
+gAuctionInputHitRects kind:data(any) addr:0x0213dd8c
 data_ov004_0213de00 kind:data(any) addr:0x0213de00
 data_ov004_0213de0c kind:data(any) addr:0x0213de0c
 gAuctionTipTextureFileName kind:data(any) addr:0x0213de18

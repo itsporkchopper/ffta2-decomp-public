@@ -64,7 +64,7 @@ extern G *gPartyMenu;
 extern s32 func_0211196c(void);
 extern s32 ItemInfo_GetSharedGraphicsData(void);
 extern void MapCursor_SetMoveCallback(void *);
-extern G *func_ov011_0213f0b8(Task *);
+extern G *PartyMenu_CreateContext(Task *);
 extern void func_ov011_0213eb70(void);
 extern void func_ov011_0213eaa8(G *);
 extern void func_ov011_0213fc90(G *);
@@ -84,7 +84,7 @@ extern s32 func_ov011_0214281c(void);
 extern void func_ov011_0213dc54(G *);
 extern void func_ov011_0213dad0(G *);
 extern s32 func_ov011_0213dc90(G *);
-extern s32 func_ov011_0213e4cc(G *);
+extern s32 PartyMenu_ProcessViewRequest(G *);
 extern s32 func_ov011_0213ff04(void *);
 extern void func_ov011_0213d3ec(G *);
 extern void func_ov011_0213d3b8(G *, s32);
@@ -121,7 +121,7 @@ extern void func_ov011_0213d2fc(G *);
 extern s32 func_ov011_0213d340(G *);
 extern void func_ov011_0213ead8(G *);
 extern void func_ov011_0213f154(G *);
-extern void func_ov011_0213f190(void);
+extern void PartyMenu_FreeContext(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern u32 Touch_GetFlags(void);
@@ -176,7 +176,7 @@ static inline s32 flag_set(s32 v, s32 m) {
     }
 }
 
-void func_ov011_0214158c(Task *task) {
+void PartyMenu_ProcessTask(Task *task) {
     G *g = gPartyMenu;
     u16 b;
     u32 a;
@@ -191,7 +191,7 @@ void func_ov011_0214158c(Task *task) {
         if (func_0211196c() == 0) return;
         if (ItemInfo_GetSharedGraphicsData() == 0) return;
         MapCursor_SetMoveCallback(func_ov011_02141574);
-        g = func_ov011_0213f0b8(task);
+        g = PartyMenu_CreateContext(task);
         func_ov011_0213eb70();
         func_ov011_0213eaa8(g);
         func_ov011_0213fc90(g);
@@ -253,7 +253,7 @@ void func_ov011_0214158c(Task *task) {
         return;
     case 10:
         if (func_ov011_0213dc90(g) == 0) return;
-        task->st = func_ov011_0213e4cc(g);
+        task->st = PartyMenu_ProcessViewRequest(g);
         return;
     case 28:
         if (func_ov011_0213ff04(g->p6c->o) == 0) return;
@@ -440,7 +440,7 @@ void func_ov011_0214158c(Task *task) {
         func_ov011_0213ead8(g);
         Obj_DestroyById(&g->fcc);
         func_ov011_0213f154(g);
-        func_ov011_0213f190();
+        PartyMenu_FreeContext();
         MapCursor_SetMoveCallback(0);
         task->st = 2;
         return;

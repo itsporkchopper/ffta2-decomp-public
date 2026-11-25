@@ -38,7 +38,7 @@ extern s32 BitArray_Test(L8 *, u32);
 extern s32 Unit_SummarizeAbilityGroupLearning(u8 *, u32, u32 *);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, void *);
 extern s32 func_ov011_02137674(s32 *, s32 *);
-extern u8 func_ov011_02137600(Self *);
+extern u8 PartyMenu_GetAbilityGroupSelector(Self *);
 extern s32 UiTextPanel_SetNormalBrightnessById(s32, s32);
 
 s32 func_ov011_021376b0(Self *self0) {
@@ -103,7 +103,7 @@ go:
     }
 done:
     Array_SortRecordsWithWorkspace(buf, tab->w, 4, tab->h2, func_ov011_02137674);
-    a10 = func_ov011_02137600(self0);
+    a10 = PartyMenu_GetAbilityGroupSelector(self0);
     k = z;
     goto c2;
 b2:

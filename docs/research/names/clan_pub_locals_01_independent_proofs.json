@@ -1,0 +1,2660 @@
+{
+  "status": "PASS_EXACT_FROZEN68_BINDING_PROJECTION_AND_INVERSE",
+  "python": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+  "script": {
+    "path": "clan_pub_locals_01_independent_final_check.py",
+    "sha256": "b18edd8b5cf5a93583a56f7394a91de80cdfced28b3a01484cae67fb7e83e5d5",
+    "bytes": 6619
+  },
+  "inputs": [
+    {
+      "path": "clan_pub_locals_01_semantic_plan.json",
+      "sha256": "55dce4f600b2a12162f10774e7a0fbb0908aac7b3c5b2b815f53fe57a4852ada",
+      "bytes": 312363
+    },
+    {
+      "path": "clan_pub_locals_01_semantic_plan.tsv",
+      "sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+      "bytes": 14283
+    },
+    {
+      "path": "clan_pub_locals_01_window_key_precision.json",
+      "sha256": "d16b75f6f85b1de3c791ebcb7956dded791d3cbcb08eeb19e0d2f2afbf85cff6",
+      "bytes": 1484
+    },
+    {
+      "path": "clan_pub_locals_01_independent_early_verdict.json",
+      "sha256": "c65847694718740b47f201f8788d7ab83a6abdc7305f688b844f897cd309962e",
+      "bytes": 2441
+    },
+    {
+      "path": "clan_pub_locals_01_independent_early_proofs.json",
+      "sha256": "b1273a42f1bb708bf07e79c20caf1b1a799fb997a2ba9540eb0bbf6a888bd09c",
+      "bytes": 39736
+    },
+    {
+      "path": "clan_pub_locals_01_rebind_check_receipt.json",
+      "sha256": "44dc2f95fc337a6f2a4028a98c601b3d8c4baa29a7014b8f36ebe8b586b82340",
+      "bytes": 4425
+    },
+    {
+      "path": "clan_pub_locals_01_rebind_check.log",
+      "sha256": "a6a961d63d394c2d002f69e7b6fc6ece55d36c670ef6a3806878d258a669273b",
+      "bytes": 78
+    }
+  ],
+  "source_records": [
+    {
+      "owner": "ClanPub_ProcessState",
+      "source_path": "src/ov007/ClanPub_ProcessState.c",
+      "sha256": "c48207910cdcd7856dcf078b3e9c422c573bdebef91bc7fe120acdf7a6f0a900",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_HandleMessage",
+      "source_path": "src/ov007/ClanPub_HandleMessage.c",
+      "sha256": "542cba639756751b8ebd4009b2cfe0b8a516abb21172570badf6ab29cd8105cf",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_Create",
+      "source_path": "src/ov007/ClanPub_Create.c",
+      "sha256": "636a65bc6e3fc24d45a06c72d011f85395e33e120ebae445300acf6b04c46e63",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_GetCloseStatus",
+      "source_path": "src/ov007/ClanPub_GetCloseStatus.c",
+      "sha256": "5153f57726d626d22411e17e35e08b3eb6442c55b8a69245174010b98e72e2de",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_CopySnapshot",
+      "source_path": "src/ov007/ClanPub_CopySnapshot.c",
+      "sha256": "7b8e3c386d6273f3fb38b7f522d291f524e58fbad1301eb3a007bae9fe6887ec",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_DestroyIfClosed",
+      "source_path": "src/ov007/ClanPub_DestroyIfClosed.c",
+      "sha256": "ba7271f89d83b896d0d1c35e66cdf444e995aad67d9d3e79e829df6fdc2c6a75",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_CopyEntryPrefixes",
+      "source_path": "src/ov007/ClanPub_CopyEntryPrefixes.c",
+      "sha256": "a30b6f97449543b16a9ce886df3406d0b632461adb85fa600e7e376e772280e6",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_GetSelectedEntryIndex",
+      "source_path": "src/ov007/ClanPub_GetSelectedEntryIndex.c",
+      "sha256": "f5ffd48cfd073fe5c791eed0be7c02614f3c47dfb2ffc7f65ebdcd259a479cab",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_CopyWorkingEntrySlots",
+      "source_path": "src/ov007/ClanPub_CopyWorkingEntrySlots.c",
+      "sha256": "4399dd3edfba7a01df5600529be4546a4e04e6056c03e13cbb80fd8556806793",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_SetWorkingEntrySlots",
+      "source_path": "src/ov007/ClanPub_SetWorkingEntrySlots.c",
+      "sha256": "c21e853948f0cfa976c1755e1da7eb70c53c6fe22158a04967e9d31e54a53d22",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_CopySlotEvaluationCodes",
+      "source_path": "src/ov007/ClanPub_CopySlotEvaluationCodes.c",
+      "sha256": "ce74686cb28191c82c02d6c3fc3151d42f17765cca361e8b5848b15eab37e2d0",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_HasValueInOtherEntries",
+      "source_path": "src/ov007/ClanPub_HasValueInOtherEntries.c",
+      "sha256": "3d49725e1bea2365eff4fb7d30549a00fd5250985007eae1c37205fd75eab4d1",
+      "unchanged": true
+    }
+  ],
+  "files": [
+    {
+      "owner": "ClanPub_ProcessState",
+      "source_path": "src/ov007/ClanPub_ProcessState.c",
+      "base_sha256": "c48207910cdcd7856dcf078b3e9c422c573bdebef91bc7fe120acdf7a6f0a900",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_ProcessState.c",
+        "sha256": "f887c16983a98c4c6a3d5b8a571336a36f4e65297d64b9955f0cfc33a50b9860",
+        "bytes": 8355
+      },
+      "identifier_edits": 147,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 35,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 504,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 561,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 719,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 758,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 885,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 924,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 1017,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 1103,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 1142,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 1214,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 1328,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 1626,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 1659,
+          "declaration_id": "0x9b51af7e8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubStateAccess"
+        },
+        {
+          "offset": 523,
+          "declaration_id": "0x9b51afa78",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "B4",
+          "new": "ClanPubWidgetEventAccess"
+        },
+        {
+          "offset": 549,
+          "declaration_id": "0x9b51afa78",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "B4",
+          "new": "ClanPubWidgetEventAccess"
+        },
+        {
+          "offset": 977,
+          "declaration_id": "0x9b51afa78",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "B4",
+          "new": "ClanPubWidgetEventAccess"
+        },
+        {
+          "offset": 1671,
+          "declaration_id": "0x9b51afa78",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "B4",
+          "new": "ClanPubWidgetEventAccess"
+        },
+        {
+          "offset": 1662,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "selected-declaration",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1726,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1779,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1837,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1908,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2033,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2097,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2167,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2269,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2419,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2442,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2589,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2663,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2702,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2755,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2813,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2910,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2935,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2996,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3042,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3078,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3129,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3195,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3220,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3261,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3268,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3352,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3355,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3494,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3565,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3633,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3651,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3680,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3722,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3772,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3854,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3885,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3920,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3951,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4078,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4129,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4270,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4325,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4352,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4384,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4399,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4430,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4529,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4566,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4588,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4677,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4765,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 4897,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5027,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5116,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5153,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5175,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5210,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5309,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5351,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5385,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5465,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5688,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5719,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5846,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 5877,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6035,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6087,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6126,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6233,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6270,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6292,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6324,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6376,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6423,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6489,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6630,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6773,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6875,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6912,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6930,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6967,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 6985,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 7022,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 7109,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 7125,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 7141,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 7184,
+          "declaration_id": "0x9b51b3a48",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1674,
+          "declaration_id": "0x9b51b3c10",
+          "kind": "selected-declaration",
+          "old": "b",
+          "new": "event"
+        },
+        {
+          "offset": 2712,
+          "declaration_id": "0x9b51b3c10",
+          "kind": "DeclRefExpr",
+          "old": "b",
+          "new": "event"
+        },
+        {
+          "offset": 2800,
+          "declaration_id": "0x9b51b3c10",
+          "kind": "DeclRefExpr",
+          "old": "b",
+          "new": "event"
+        },
+        {
+          "offset": 3005,
+          "declaration_id": "0x9b51b3c10",
+          "kind": "DeclRefExpr",
+          "old": "b",
+          "new": "event"
+        },
+        {
+          "offset": 3138,
+          "declaration_id": "0x9b51b3c10",
+          "kind": "DeclRefExpr",
+          "old": "b",
+          "new": "event"
+        },
+        {
+          "offset": 1699,
+          "declaration_id": "0x9b51b3d30",
+          "kind": "selected-declaration",
+          "old": "r4",
+          "new": "entryChecksPassed"
+        },
+        {
+          "offset": 3155,
+          "declaration_id": "0x9b51b3d30",
+          "kind": "DeclRefExpr",
+          "old": "r4",
+          "new": "entryChecksPassed"
+        },
+        {
+          "offset": 3301,
+          "declaration_id": "0x9b51b3d30",
+          "kind": "DeclRefExpr",
+          "old": "r4",
+          "new": "entryChecksPassed"
+        },
+        {
+          "offset": 3387,
+          "declaration_id": "0x9b51b3d30",
+          "kind": "DeclRefExpr",
+          "old": "r4",
+          "new": "entryChecksPassed"
+        },
+        {
+          "offset": 3428,
+          "declaration_id": "0x9b51b3d30",
+          "kind": "DeclRefExpr",
+          "old": "r4",
+          "new": "entryChecksPassed"
+        },
+        {
+          "offset": 1711,
+          "declaration_id": "0x9b51b3dc0",
+          "kind": "selected-declaration",
+          "old": "t",
+          "new": "eventKind"
+        },
+        {
+          "offset": 2796,
+          "declaration_id": "0x9b51b3dc0",
+          "kind": "DeclRefExpr",
+          "old": "t",
+          "new": "eventKind"
+        },
+        {
+          "offset": 2822,
+          "declaration_id": "0x9b51b3dc0",
+          "kind": "DeclRefExpr",
+          "old": "t",
+          "new": "eventKind"
+        },
+        {
+          "offset": 2841,
+          "declaration_id": "0x9b51b3dc0",
+          "kind": "DeclRefExpr",
+          "old": "t",
+          "new": "eventKind"
+        },
+        {
+          "offset": 65,
+          "declaration_id": "0x9b51ae710",
+          "kind": "selected-declaration",
+          "old": "f7c",
+          "new": "state"
+        },
+        {
+          "offset": 1729,
+          "declaration_id": "0x9b51ae710",
+          "kind": "MemberExpr",
+          "old": "f7c",
+          "new": "state"
+        },
+        {
+          "offset": 89,
+          "declaration_id": "0x9b51ae7d0",
+          "kind": "selected-declaration",
+          "old": "f7e",
+          "new": "eventKind"
+        },
+        {
+          "offset": 2816,
+          "declaration_id": "0x9b51ae7d0",
+          "kind": "MemberExpr",
+          "old": "f7e",
+          "new": "eventKind"
+        },
+        {
+          "offset": 3683,
+          "declaration_id": "0x9b51ae7d0",
+          "kind": "MemberExpr",
+          "old": "f7e",
+          "new": "eventKind"
+        },
+        {
+          "offset": 4402,
+          "declaration_id": "0x9b51ae7d0",
+          "kind": "MemberExpr",
+          "old": "f7e",
+          "new": "eventKind"
+        },
+        {
+          "offset": 101,
+          "declaration_id": "0x9b51ae830",
+          "kind": "selected-declaration",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 3954,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 4328,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 4355,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 4387,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 5388,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 5468,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 5691,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 5722,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 5849,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 5880,
+          "declaration_id": "0x9b51ae830",
+          "kind": "MemberExpr",
+          "old": "f7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 531,
+          "declaration_id": "0x9b51af910",
+          "kind": "selected-declaration",
+          "old": "t",
+          "new": "kind"
+        },
+        {
+          "offset": 2802,
+          "declaration_id": "0x9b51af910",
+          "kind": "MemberExpr",
+          "old": "t",
+          "new": "kind"
+        },
+        {
+          "offset": 544,
+          "declaration_id": "0x9b51af9d0",
+          "kind": "selected-declaration",
+          "old": "v",
+          "new": "value"
+        },
+        {
+          "offset": 3007,
+          "declaration_id": "0x9b51af9d0",
+          "kind": "MemberExpr",
+          "old": "v",
+          "new": "value"
+        },
+        {
+          "offset": 3140,
+          "declaration_id": "0x9b51af9d0",
+          "kind": "MemberExpr",
+          "old": "v",
+          "new": "value"
+        },
+        {
+          "offset": 264,
+          "declaration_id": "0x9b51aef00",
+          "kind": "selected-declaration",
+          "old": "b1",
+          "new": "alternateCloseResult"
+        },
+        {
+          "offset": 2061,
+          "declaration_id": "0x9b51aef00",
+          "kind": "MemberExpr",
+          "old": "b1",
+          "new": "alternateCloseResult"
+        },
+        {
+          "offset": 5213,
+          "declaration_id": "0x9b51aef00",
+          "kind": "MemberExpr",
+          "old": "b1",
+          "new": "alternateCloseResult"
+        },
+        {
+          "offset": 280,
+          "declaration_id": "0x9b51aefa0",
+          "kind": "selected-declaration",
+          "old": "b2",
+          "new": "closed"
+        },
+        {
+          "offset": 360,
+          "declaration_id": "0x9b51af2d0",
+          "kind": "selected-declaration",
+          "old": "b7",
+          "new": "refreshWorkingEntryPending"
+        }
+      ]
+    },
+    {
+      "owner": "ClanPub_HandleMessage",
+      "source_path": "src/ov007/ClanPub_HandleMessage.c",
+      "base_sha256": "542cba639756751b8ebd4009b2cfe0b8a516abb21172570badf6ab29cd8105cf",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_HandleMessage.c",
+        "sha256": "4e35ed4c20cf3d9ecdb7d6c4f0bd6a4a44743f10adae7e46f00f1681fdc0266b",
+        "bytes": 4860
+      },
+      "identifier_edits": 109,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 509,
+          "declaration_id": "0xcb31b3a58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWindowAccess"
+        },
+        {
+          "offset": 711,
+          "declaration_id": "0xcb31b3a58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWindowAccess"
+        },
+        {
+          "offset": 962,
+          "declaration_id": "0xcb31b3a58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWindowAccess"
+        },
+        {
+          "offset": 1024,
+          "declaration_id": "0xcb31b3a58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWindowAccess"
+        },
+        {
+          "offset": 1065,
+          "declaration_id": "0xcb31b3a58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWindowAccess"
+        },
+        {
+          "offset": 1476,
+          "declaration_id": "0xcb31b3a58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWindowAccess"
+        },
+        {
+          "offset": 1512,
+          "declaration_id": "0xcb31b3a58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWindowAccess"
+        },
+        {
+          "offset": 1558,
+          "declaration_id": "0xcb31b3a58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWindowAccess"
+        },
+        {
+          "offset": 1658,
+          "declaration_id": "0xcb31b3a58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWindowAccess"
+        },
+        {
+          "offset": 570,
+          "declaration_id": "0xcb31b3ce8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "M",
+          "new": "ClanPubMessageAccess"
+        },
+        {
+          "offset": 1664,
+          "declaration_id": "0xcb31b3ce8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "M",
+          "new": "ClanPubMessageAccess"
+        },
+        {
+          "offset": 667,
+          "declaration_id": "0xcb31b5258",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "R",
+          "new": "ClanPubSnapshotAccess"
+        },
+        {
+          "offset": 1717,
+          "declaration_id": "0xcb31b5258",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "R",
+          "new": "ClanPubSnapshotAccess"
+        },
+        {
+          "offset": 1725,
+          "declaration_id": "0xcb31b5258",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "R",
+          "new": "ClanPubSnapshotAccess"
+        },
+        {
+          "offset": 1661,
+          "declaration_id": "0xcb31b8158",
+          "kind": "selected-declaration",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1759,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1782,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1806,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1826,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1846,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1866,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1886,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1907,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1928,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1949,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1970,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1991,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2030,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2076,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2131,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2184,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2239,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2269,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2300,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2325,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2368,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2423,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2435,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2469,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2608,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2672,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2753,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2811,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2820,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2841,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2865,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2910,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 2971,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3000,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3063,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3102,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3135,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3203,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3258,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3317,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3374,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3422,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3472,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3522,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3579,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3626,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3664,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3686,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3721,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3759,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3781,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 3891,
+          "declaration_id": "0xcb31b8158",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "window"
+        },
+        {
+          "offset": 1667,
+          "declaration_id": "0xcb31b8298",
+          "kind": "selected-declaration",
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "offset": 1684,
+          "declaration_id": "0xcb31b8298",
+          "kind": "DeclRefExpr",
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "offset": 1729,
+          "declaration_id": "0xcb31b8298",
+          "kind": "DeclRefExpr",
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "offset": 1791,
+          "declaration_id": "0xcb31b8298",
+          "kind": "DeclRefExpr",
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "offset": 3331,
+          "declaration_id": "0xcb31b8298",
+          "kind": "DeclRefExpr",
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "offset": 1720,
+          "declaration_id": "0xcb31b8668",
+          "kind": "selected-declaration",
+          "old": "r",
+          "new": "snapshot"
+        },
+        {
+          "offset": 2109,
+          "declaration_id": "0xcb31b8668",
+          "kind": "DeclRefExpr",
+          "old": "r",
+          "new": "snapshot"
+        },
+        {
+          "offset": 2140,
+          "declaration_id": "0xcb31b8668",
+          "kind": "DeclRefExpr",
+          "old": "r",
+          "new": "snapshot"
+        },
+        {
+          "offset": 2171,
+          "declaration_id": "0xcb31b8668",
+          "kind": "DeclRefExpr",
+          "old": "r",
+          "new": "snapshot"
+        },
+        {
+          "offset": 2225,
+          "declaration_id": "0xcb31b8668",
+          "kind": "DeclRefExpr",
+          "old": "r",
+          "new": "snapshot"
+        },
+        {
+          "offset": 2277,
+          "declaration_id": "0xcb31b8668",
+          "kind": "DeclRefExpr",
+          "old": "r",
+          "new": "snapshot"
+        },
+        {
+          "offset": 3048,
+          "declaration_id": "0xcb31bc5f0",
+          "kind": "selected-declaration",
+          "old": "r",
+          "new": "nextState"
+        },
+        {
+          "offset": 3178,
+          "declaration_id": "0xcb31bc5f0",
+          "kind": "DeclRefExpr",
+          "old": "r",
+          "new": "nextState"
+        },
+        {
+          "offset": 3219,
+          "declaration_id": "0xcb31bc5f0",
+          "kind": "DeclRefExpr",
+          "old": "r",
+          "new": "nextState"
+        },
+        {
+          "offset": 3261,
+          "declaration_id": "0xcb31bc5f0",
+          "kind": "DeclRefExpr",
+          "old": "r",
+          "new": "nextState"
+        },
+        {
+          "offset": 63,
+          "declaration_id": "0xcb31b2710",
+          "kind": "selected-declaration",
+          "old": "b7c",
+          "new": "state"
+        },
+        {
+          "offset": 2438,
+          "declaration_id": "0xcb31b2710",
+          "kind": "MemberExpr",
+          "old": "b7c",
+          "new": "state"
+        },
+        {
+          "offset": 73,
+          "declaration_id": "0xcb31b27d0",
+          "kind": "selected-declaration",
+          "old": "b7e",
+          "new": "eventKind"
+        },
+        {
+          "offset": 1829,
+          "declaration_id": "0xcb31b27d0",
+          "kind": "MemberExpr",
+          "old": "b7e",
+          "new": "eventKind"
+        },
+        {
+          "offset": 78,
+          "declaration_id": "0xcb31b2830",
+          "kind": "selected-declaration",
+          "old": "b7f",
+          "new": "delayCounter"
+        },
+        {
+          "offset": 91,
+          "declaration_id": "0xcb31b2890",
+          "kind": "selected-declaration",
+          "old": "h80",
+          "new": "windowId"
+        },
+        {
+          "offset": 1785,
+          "declaration_id": "0xcb31b2890",
+          "kind": "MemberExpr",
+          "old": "h80",
+          "new": "windowId"
+        },
+        {
+          "offset": 2814,
+          "declaration_id": "0xcb31b2890",
+          "kind": "MemberExpr",
+          "old": "h80",
+          "new": "windowId"
+        },
+        {
+          "offset": 103,
+          "declaration_id": "0xcb31b28f0",
+          "kind": "selected-declaration",
+          "old": "b82",
+          "new": "entryCount"
+        },
+        {
+          "offset": 1849,
+          "declaration_id": "0xcb31b28f0",
+          "kind": "MemberExpr",
+          "old": "b82",
+          "new": "entryCount"
+        },
+        {
+          "offset": 108,
+          "declaration_id": "0xcb31b2950",
+          "kind": "selected-declaration",
+          "old": "b83",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "offset": 1869,
+          "declaration_id": "0xcb31b2950",
+          "kind": "MemberExpr",
+          "old": "b83",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "offset": 2134,
+          "declaration_id": "0xcb31b2950",
+          "kind": "MemberExpr",
+          "old": "b83",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "offset": 489,
+          "declaration_id": "0xcb31b38f0",
+          "kind": "selected-declaration",
+          "old": "f2d4",
+          "new": "resourceLoadHandle"
+        },
+        {
+          "offset": 2371,
+          "declaration_id": "0xcb31b38f0",
+          "kind": "MemberExpr",
+          "old": "f2d4",
+          "new": "resourceLoadHandle"
+        },
+        {
+          "offset": 3582,
+          "declaration_id": "0xcb31b38f0",
+          "kind": "MemberExpr",
+          "old": "f2d4",
+          "new": "resourceLoadHandle"
+        },
+        {
+          "offset": 598,
+          "declaration_id": "0xcb31b3e10",
+          "kind": "selected-declaration",
+          "old": "b0",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "offset": 2143,
+          "declaration_id": "0xcb31b3e10",
+          "kind": "MemberExpr",
+          "old": "b0",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "offset": 636,
+          "declaration_id": "0xcb31b50a0",
+          "kind": "selected-declaration",
+          "old": "f8",
+          "new": "workingEntryStorage"
+        },
+        {
+          "offset": 2174,
+          "declaration_id": "0xcb31b50a0",
+          "kind": "MemberExpr",
+          "old": "f8",
+          "new": "workingEntryStorage"
+        },
+        {
+          "offset": 653,
+          "declaration_id": "0xcb31b51b0",
+          "kind": "selected-declaration",
+          "old": "f28",
+          "new": "entryRecordStorage"
+        },
+        {
+          "offset": 2228,
+          "declaration_id": "0xcb31b51b0",
+          "kind": "MemberExpr",
+          "old": "f28",
+          "new": "entryRecordStorage"
+        },
+        {
+          "offset": 294,
+          "declaration_id": "0xcb31b30a0",
+          "kind": "selected-declaration",
+          "old": "b1",
+          "new": "alternateCloseResult"
+        },
+        {
+          "offset": 310,
+          "declaration_id": "0xcb31b3140",
+          "kind": "selected-declaration",
+          "old": "b2",
+          "new": "closed"
+        },
+        {
+          "offset": 3425,
+          "declaration_id": "0xcb31b3140",
+          "kind": "MemberExpr",
+          "old": "b2",
+          "new": "closed"
+        },
+        {
+          "offset": 390,
+          "declaration_id": "0xcb31b3460",
+          "kind": "selected-declaration",
+          "old": "b7",
+          "new": "refreshWorkingEntryPending"
+        },
+        {
+          "offset": 2328,
+          "declaration_id": "0xcb31b3460",
+          "kind": "MemberExpr",
+          "old": "b7",
+          "new": "refreshWorkingEntryPending"
+        }
+      ]
+    },
+    {
+      "owner": "ClanPub_Create",
+      "source_path": "src/ov007/ClanPub_Create.c",
+      "base_sha256": "636a65bc6e3fc24d45a06c72d011f85395e33e120ebae445300acf6b04c46e63",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_Create.c",
+        "sha256": "d892d5d08fad8831eee1fd78a0ca710190c224d1b9b85e5ca27d856ce264c621",
+        "bytes": 392
+      },
+      "identifier_edits": 4,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 175,
+          "declaration_id": "0x76f192b98",
+          "kind": "selected-declaration",
+          "old": "a",
+          "new": "windowId"
+        },
+        {
+          "offset": 271,
+          "declaration_id": "0x76f192b98",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "windowId"
+        },
+        {
+          "offset": 182,
+          "declaration_id": "0x76f192c10",
+          "kind": "selected-declaration",
+          "old": "b",
+          "new": "snapshotAddress"
+        },
+        {
+          "offset": 288,
+          "declaration_id": "0x76f192c10",
+          "kind": "DeclRefExpr",
+          "old": "b",
+          "new": "snapshotAddress"
+        }
+      ]
+    },
+    {
+      "owner": "ClanPub_GetCloseStatus",
+      "source_path": "src/ov007/ClanPub_GetCloseStatus.c",
+      "base_sha256": "5153f57726d626d22411e17e35e08b3eb6442c55b8a69245174010b98e72e2de",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_GetCloseStatus.c",
+        "sha256": "afef0af6c0e4feabf2dc12d65a9d88cd52dbc99d9a80001ed2b3f74c89cfdc92",
+        "bytes": 445
+      },
+      "identifier_edits": 11,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 105,
+          "declaration_id": "0x9bd17a938",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubCloseStatusAccess"
+        },
+        {
+          "offset": 115,
+          "declaration_id": "0x9bd17a938",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubCloseStatusAccess"
+        },
+        {
+          "offset": 173,
+          "declaration_id": "0x9bd17a938",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubCloseStatusAccess"
+        },
+        {
+          "offset": 176,
+          "declaration_id": "0x9bd17acf0",
+          "kind": "selected-declaration",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 204,
+          "declaration_id": "0x9bd17acf0",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 246,
+          "declaration_id": "0x9bd17acf0",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 295,
+          "declaration_id": "0x9bd17acf0",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 79,
+          "declaration_id": "0x9bd17a7f0",
+          "kind": "selected-declaration",
+          "old": "b1",
+          "new": "alternateCloseResult"
+        },
+        {
+          "offset": 298,
+          "declaration_id": "0x9bd17a7f0",
+          "kind": "MemberExpr",
+          "old": "b1",
+          "new": "alternateCloseResult"
+        },
+        {
+          "offset": 95,
+          "declaration_id": "0x9bd17a890",
+          "kind": "selected-declaration",
+          "old": "b2",
+          "new": "closed"
+        },
+        {
+          "offset": 249,
+          "declaration_id": "0x9bd17a890",
+          "kind": "MemberExpr",
+          "old": "b2",
+          "new": "closed"
+        }
+      ]
+    },
+    {
+      "owner": "ClanPub_DestroyIfClosed",
+      "source_path": "src/ov007/ClanPub_DestroyIfClosed.c",
+      "base_sha256": "ba7271f89d83b896d0d1c35e66cdf444e995aad67d9d3e79e829df6fdc2c6a75",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_DestroyIfClosed.c",
+        "sha256": "d70fd7b27c3517d32bd25ff615c63aab694cc27c7a0c1f3c9f81260ca84e04dd",
+        "bytes": 309
+      },
+      "identifier_edits": 4,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 127,
+          "declaration_id": "0x9538ea9e0",
+          "kind": "selected-declaration",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 155,
+          "declaration_id": "0x9538ea9e0",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 211,
+          "declaration_id": "0x9538ea9e0",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 283,
+          "declaration_id": "0x9538ea9e0",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        }
+      ]
+    },
+    {
+      "owner": "ClanPub_CopyEntryPrefixes",
+      "source_path": "src/ov007/ClanPub_CopyEntryPrefixes.c",
+      "base_sha256": "a30b6f97449543b16a9ce886df3406d0b632461adb85fa600e7e376e772280e6",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_CopyEntryPrefixes.c",
+        "sha256": "0f199be439309f3d81b6de94b5ea2db325fa2358bead4ed995823e0f95f40d51",
+        "bytes": 848
+      },
+      "identifier_edits": 11,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 57,
+          "declaration_id": "0xb6b8e2758",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "E",
+          "new": "ClanPubEntryStrideStorage"
+        },
+        {
+          "offset": 156,
+          "declaration_id": "0xb6b8e2758",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "E",
+          "new": "ClanPubEntryStrideStorage"
+        },
+        {
+          "offset": 166,
+          "declaration_id": "0xb6b8e2e18",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubEntryListAccess"
+        },
+        {
+          "offset": 176,
+          "declaration_id": "0xb6b8e2e18",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubEntryListAccess"
+        },
+        {
+          "offset": 104,
+          "declaration_id": "0xb6b8e2990",
+          "kind": "selected-declaration",
+          "old": "h80",
+          "new": "windowId"
+        },
+        {
+          "offset": 404,
+          "declaration_id": "0xb6b8e2990",
+          "kind": "MemberExpr",
+          "old": "h80",
+          "new": "windowId"
+        },
+        {
+          "offset": 116,
+          "declaration_id": "0xb6b8e29f0",
+          "kind": "selected-declaration",
+          "old": "b82",
+          "new": "entryCount"
+        },
+        {
+          "offset": 616,
+          "declaration_id": "0xb6b8e29f0",
+          "kind": "MemberExpr",
+          "old": "b82",
+          "new": "entryCount"
+        },
+        {
+          "offset": 121,
+          "declaration_id": "0xb6b8e2a50",
+          "kind": "selected-declaration",
+          "old": "b83",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "offset": 158,
+          "declaration_id": "0xb6b8e2d70",
+          "kind": "selected-declaration",
+          "old": "e",
+          "new": "entryRecords"
+        },
+        {
+          "offset": 536,
+          "declaration_id": "0xb6b8e2d70",
+          "kind": "MemberExpr",
+          "old": "e",
+          "new": "entryRecords"
+        }
+      ]
+    },
+    {
+      "owner": "ClanPub_CopyWorkingEntrySlots",
+      "source_path": "src/ov007/ClanPub_CopyWorkingEntrySlots.c",
+      "base_sha256": "4399dd3edfba7a01df5600529be4546a4e04e6056c03e13cbb80fd8556806793",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_CopyWorkingEntrySlots.c",
+        "sha256": "4285e681127393ea87edfd74e0245e7d63db47556ed52feb3b15fb2a2350272c",
+        "bytes": 981
+      },
+      "identifier_edits": 17,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 185,
+          "declaration_id": "0xbd919ac58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWorkingEntryRefreshAccess"
+        },
+        {
+          "offset": 195,
+          "declaration_id": "0xbd919ac58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWorkingEntryRefreshAccess"
+        },
+        {
+          "offset": 245,
+          "declaration_id": "0xbd919ac58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWorkingEntryRefreshAccess"
+        },
+        {
+          "offset": 306,
+          "declaration_id": "0xbd919ac58",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubWorkingEntryRefreshAccess"
+        },
+        {
+          "offset": 406,
+          "declaration_id": "0xbd919b710",
+          "kind": "selected-declaration",
+          "old": "a",
+          "new": "destinationAddress"
+        },
+        {
+          "offset": 470,
+          "declaration_id": "0xbd919b710",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "destinationAddress"
+        },
+        {
+          "offset": 413,
+          "declaration_id": "0xbd919b788",
+          "kind": "selected-declaration",
+          "old": "b",
+          "new": "maxSlots"
+        },
+        {
+          "offset": 473,
+          "declaration_id": "0xbd919b788",
+          "kind": "DeclRefExpr",
+          "old": "b",
+          "new": "maxSlots"
+        },
+        {
+          "offset": 426,
+          "declaration_id": "0xbd919b968",
+          "kind": "selected-declaration",
+          "old": "r",
+          "new": "slotCount"
+        },
+        {
+          "offset": 670,
+          "declaration_id": "0xbd919b968",
+          "kind": "DeclRefExpr",
+          "old": "r",
+          "new": "slotCount"
+        },
+        {
+          "offset": 521,
+          "declaration_id": "0xbd919bce0",
+          "kind": "selected-declaration",
+          "old": "q",
+          "new": "selectedEntry"
+        },
+        {
+          "offset": 582,
+          "declaration_id": "0xbd919bce0",
+          "kind": "DeclRefExpr",
+          "old": "q",
+          "new": "selectedEntry"
+        },
+        {
+          "offset": 79,
+          "declaration_id": "0xbd919a7f0",
+          "kind": "selected-declaration",
+          "old": "b1",
+          "new": "alternateCloseResult"
+        },
+        {
+          "offset": 95,
+          "declaration_id": "0xbd919a890",
+          "kind": "selected-declaration",
+          "old": "b2",
+          "new": "closed"
+        },
+        {
+          "offset": 175,
+          "declaration_id": "0xbd919abb0",
+          "kind": "selected-declaration",
+          "old": "b7",
+          "new": "refreshWorkingEntryPending"
+        },
+        {
+          "offset": 501,
+          "declaration_id": "0xbd919abb0",
+          "kind": "MemberExpr",
+          "old": "b7",
+          "new": "refreshWorkingEntryPending"
+        },
+        {
+          "offset": 645,
+          "declaration_id": "0xbd919abb0",
+          "kind": "MemberExpr",
+          "old": "b7",
+          "new": "refreshWorkingEntryPending"
+        }
+      ]
+    },
+    {
+      "owner": "ClanPub_SetWorkingEntrySlots",
+      "source_path": "src/ov007/ClanPub_SetWorkingEntrySlots.c",
+      "base_sha256": "c21e853948f0cfa976c1755e1da7eb70c53c6fe22158a04967e9d31e54a53d22",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_SetWorkingEntrySlots.c",
+        "sha256": "9987dd600b9ad3edfc6635f22a82dbe03cdd76b30f9a43283ff47c1209a76fee",
+        "bytes": 315
+      },
+      "identifier_edits": 4,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 154,
+          "declaration_id": "0xc5f1b2ac0",
+          "kind": "selected-declaration",
+          "old": "a",
+          "new": "sourceAddress"
+        },
+        {
+          "offset": 263,
+          "declaration_id": "0xc5f1b2ac0",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "sourceAddress"
+        },
+        {
+          "offset": 161,
+          "declaration_id": "0xc5f1b2b38",
+          "kind": "selected-declaration",
+          "old": "b",
+          "new": "slotCount"
+        },
+        {
+          "offset": 266,
+          "declaration_id": "0xc5f1b2b38",
+          "kind": "DeclRefExpr",
+          "old": "b",
+          "new": "slotCount"
+        }
+      ]
+    },
+    {
+      "owner": "ClanPub_CopySlotEvaluationCodes",
+      "source_path": "src/ov007/ClanPub_CopySlotEvaluationCodes.c",
+      "base_sha256": "ce74686cb28191c82c02d6c3fc3151d42f17765cca361e8b5848b15eab37e2d0",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_CopySlotEvaluationCodes.c",
+        "sha256": "122a298915bddb3098c11f52592f071e153e97ef413c8e4d7152999caaba097a",
+        "bytes": 741
+      },
+      "identifier_edits": 8,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 274,
+          "declaration_id": "0x83b19af38",
+          "kind": "selected-declaration",
+          "old": "a",
+          "new": "slotValuesAddress"
+        },
+        {
+          "offset": 451,
+          "declaration_id": "0x83b19af38",
+          "kind": "DeclRefExpr",
+          "old": "a",
+          "new": "slotValuesAddress"
+        },
+        {
+          "offset": 302,
+          "declaration_id": "0x83b19b330",
+          "kind": "selected-declaration",
+          "old": "t",
+          "new": "evaluationScratch"
+        },
+        {
+          "offset": 410,
+          "declaration_id": "0x83b19b330",
+          "kind": "DeclRefExpr",
+          "old": "t",
+          "new": "evaluationScratch"
+        },
+        {
+          "offset": 477,
+          "declaration_id": "0x83b19b330",
+          "kind": "DeclRefExpr",
+          "old": "t",
+          "new": "evaluationScratch"
+        },
+        {
+          "offset": 319,
+          "declaration_id": "0x83b19b3c8",
+          "kind": "selected-declaration",
+          "old": "q",
+          "new": "evaluationCodeBase"
+        },
+        {
+          "offset": 473,
+          "declaration_id": "0x83b19b3c8",
+          "kind": "DeclRefExpr",
+          "old": "q",
+          "new": "evaluationCodeBase"
+        },
+        {
+          "offset": 519,
+          "declaration_id": "0x83b19b3c8",
+          "kind": "DeclRefExpr",
+          "old": "q",
+          "new": "evaluationCodeBase"
+        }
+      ]
+    },
+    {
+      "owner": "ClanPub_HasValueInOtherEntries",
+      "source_path": "src/ov007/ClanPub_HasValueInOtherEntries.c",
+      "base_sha256": "3d49725e1bea2365eff4fb7d30549a00fd5250985007eae1c37205fd75eab4d1",
+      "proposed": {
+        "path": "clan_pub_locals_01_rebind_check/ov007/ClanPub_HasValueInOtherEntries.c",
+        "sha256": "874261ac5bc576239ef0a973d7a22024d3be9677bd1465b2740c1f9547ed2b5d",
+        "bytes": 1139
+      },
+      "identifier_edits": 24,
+      "exact_forward_and_inverse_bytes": true,
+      "anchors": [
+        {
+          "offset": 100,
+          "declaration_id": "0x89f196868",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "E",
+          "new": "ClanPubIndexedEntrySlotAccess"
+        },
+        {
+          "offset": 284,
+          "declaration_id": "0x89f196868",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "E",
+          "new": "ClanPubIndexedEntrySlotAccess"
+        },
+        {
+          "offset": 516,
+          "declaration_id": "0x89f196868",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "E",
+          "new": "ClanPubIndexedEntrySlotAccess"
+        },
+        {
+          "offset": 170,
+          "declaration_id": "0x89f196ba8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubEntrySelectionAccess"
+        },
+        {
+          "offset": 180,
+          "declaration_id": "0x89f196ba8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubEntrySelectionAccess"
+        },
+        {
+          "offset": 327,
+          "declaration_id": "0x89f196ba8",
+          "kind": "private-type-spelling-closed-by-early-declaration-and-tag-audit",
+          "old": "S",
+          "new": "ClanPubEntrySelectionAccess"
+        },
+        {
+          "offset": 274,
+          "declaration_id": "0x89f196db8",
+          "kind": "selected-declaration",
+          "old": "id",
+          "new": "slotValue"
+        },
+        {
+          "offset": 341,
+          "declaration_id": "0x89f196db8",
+          "kind": "DeclRefExpr",
+          "old": "id",
+          "new": "slotValue"
+        },
+        {
+          "offset": 596,
+          "declaration_id": "0x89f196db8",
+          "kind": "DeclRefExpr",
+          "old": "id",
+          "new": "slotValue"
+        },
+        {
+          "offset": 287,
+          "declaration_id": "0x89f197048",
+          "kind": "selected-declaration",
+          "old": "q",
+          "new": "entryAccess"
+        },
+        {
+          "offset": 511,
+          "declaration_id": "0x89f197048",
+          "kind": "DeclRefExpr",
+          "old": "q",
+          "new": "entryAccess"
+        },
+        {
+          "offset": 602,
+          "declaration_id": "0x89f197048",
+          "kind": "DeclRefExpr",
+          "old": "q",
+          "new": "entryAccess"
+        },
+        {
+          "offset": 330,
+          "declaration_id": "0x89f197290",
+          "kind": "selected-declaration",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 380,
+          "declaration_id": "0x89f197290",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 408,
+          "declaration_id": "0x89f197290",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 493,
+          "declaration_id": "0x89f197290",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 527,
+          "declaration_id": "0x89f197290",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 730,
+          "declaration_id": "0x89f197290",
+          "kind": "DeclRefExpr",
+          "old": "p",
+          "new": "window"
+        },
+        {
+          "offset": 92,
+          "declaration_id": "0x89f1967c0",
+          "kind": "selected-declaration",
+          "old": "w",
+          "new": "slotValues"
+        },
+        {
+          "offset": 605,
+          "declaration_id": "0x89f1967c0",
+          "kind": "MemberExpr",
+          "old": "w",
+          "new": "slotValues"
+        },
+        {
+          "offset": 155,
+          "declaration_id": "0x89f196aa0",
+          "kind": "selected-declaration",
+          "old": "b82",
+          "new": "entryCount"
+        },
+        {
+          "offset": 733,
+          "declaration_id": "0x89f196aa0",
+          "kind": "MemberExpr",
+          "old": "b82",
+          "new": "entryCount"
+        },
+        {
+          "offset": 163,
+          "declaration_id": "0x89f196b00",
+          "kind": "selected-declaration",
+          "old": "b83",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "offset": 496,
+          "declaration_id": "0x89f196b00",
+          "kind": "MemberExpr",
+          "old": "b83",
+          "new": "selectedEntryIndex"
+        }
+      ]
+    }
+  ],
+  "primary_bindings": 68,
+  "productive_files": 10,
+  "physical_tags_separate": 2,
+  "identifier_edits": 339,
+  "retained_declarations_exact": 83,
+  "noops": [
+    {
+      "owner": "ClanPub_CopySnapshot",
+      "source_sha256": "7b8e3c386d6273f3fb38b7f522d291f524e58fbad1301eb3a007bae9fe6887ec",
+      "unchanged": true
+    },
+    {
+      "owner": "ClanPub_GetSelectedEntryIndex",
+      "source_sha256": "f5ffd48cfd073fe5c791eed0be7c02614f3c47dfb2ffc7f65ebdcd259a479cab",
+      "unchanged": true
+    }
+  ],
+  "new_independent_Clang_native_or_production_runs": 0,
+  "native_authority": "Root actual merged same-worktree rebind check receipt reports10pass/0fail, tokens/AST/MATCH; no independent compiler rerun.",
+  "invariants": [
+    "Only approved declaration/DeclRefExpr/MemberExpr anchors and closed private-type spelling identifiers differ.",
+    "Exact whole-source forward and inverse projection preserve every other byte: operators/constants/types except approved aliases, member order, extents, signedness, prototypes, arguments/control flow/bugs, comments and whitespace.",
+    "Original opaque lookup-key qualification remains mandatory; no manager-handle or uniqueness claim.",
+    "All83 explicitly retained declaration names and both useful noops unchanged;0source macros."
+  ]
+}

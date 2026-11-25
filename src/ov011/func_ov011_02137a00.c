@@ -45,8 +45,8 @@ extern s32 func_0208ac10(void);
 extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_021346bc(Self *, s32);
 extern void func_ov011_021376b0(Self *);
-extern u8 func_ov011_02137600(Self *);
-extern u32 func_ov011_02137258(Self *, u8, u16 *, u32 *);
+extern u8 PartyMenu_GetAbilityGroupSelector(Self *);
+extern u32 PartyMenu_BuildAbilityRows(Self *, u8, u16 *, u32 *);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern u32 Msg_GetString(u16, s32, s32);
@@ -102,7 +102,7 @@ s32 func_ov011_02137a00(Self *self) {
     func_ov011_021346bc(self, 0x384);
     func_ov011_021376b0(self);
     self->w214 = 0;
-    n = func_ov011_02137258(self, func_ov011_02137600(self), &out, &self->w214);
+    n = PartyMenu_BuildAbilityRows(self, PartyMenu_GetAbilityGroupSelector(self), &out, &self->w214);
     UiList_ConfigureGrid(self->rec, *(s16 *)((u8 *)self->rec + 0x9e), (u16)n, 0);
     if (self->in->h5ec == 0x10) {
         func_020b3be0(self->rec, 0, self->w214, 0);

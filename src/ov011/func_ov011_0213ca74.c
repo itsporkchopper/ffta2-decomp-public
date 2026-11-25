@@ -3,7 +3,7 @@
 extern void func_ov011_02132fc0(void);
 extern void func_ov011_02133140(void);
 extern void func_ov011_02133aa8(void);
-extern void func_ov011_02133f78(void);
+extern void PartyMenu_HandleEquipmentMessage(void);
 extern void func_ov011_02134e98(void);
 extern void func_ov011_0213518c(void);
 extern void func_ov011_021352b4(void);
@@ -21,7 +21,7 @@ extern void func_ov011_02136528(void);
 extern void func_ov011_02136648(void);
 extern void func_ov011_02136738(void);
 extern void func_ov011_021367a4(void);
-extern void func_ov011_021367e4(void);
+extern void PartyMenu_HandleListMessage(void);
 extern void func_ov011_02136d0c(void);
 extern void func_ov011_02137098(void);
 extern void func_ov011_021370e0(void);
@@ -32,13 +32,13 @@ extern void func_ov011_02137f44(void);
 extern void func_ov011_02137fb0(void);
 extern void func_ov011_021380fc(void);
 extern void func_ov011_02138254(void);
-extern void func_ov011_021385e8(void);
+extern void PartyMenu_HandlePreviewListMessage(void);
 extern void func_ov011_02139078(void);
 extern void func_ov011_021393a4(void);
 extern void func_ov011_021395ac(void);
 extern void func_ov011_02139740(void);
 extern void func_ov011_021399fc(void);
-extern void func_ov011_02139d68(void);
+extern void PartyMenu_HandleBankedListMessage(void);
 extern void func_ov011_0213a7f4(void);
 extern void func_ov011_0213ac9c(void);
 extern void func_ov011_0213ad00(void);
@@ -46,7 +46,7 @@ extern void func_ov011_0213ae54(void);
 extern void func_ov011_0213afcc(void);
 extern void func_ov011_0213b58c(void);
 extern void func_ov011_0213b5b8(void);
-extern void func_ov011_0213b65c(void);
+extern void PartyMenu_ApplyAbilityGroupSelection(void);
 extern void func_ov011_0213b710(void);
 extern void func_ov011_0213b864(void);
 extern void func_ov011_0213bd20(void);
@@ -142,7 +142,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w20 = func_ov011_02134e98;
         cfg.w24 = func_ov011_021352b4;
         cfg.w28 = func_ov011_0213518c;
-        self->w88 = UiObj_Create(0, 0x220, func_ov011_021367e4, &hdr);
+        self->w88 = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);
     }
     MI_CpuFill8(&cfg, 0, 0x30);
     cfg.w0 = (u32)self;
@@ -155,7 +155,7 @@ void func_ov011_0213ca74(Self *self) {
     cfg.w14 = func_ov011_0213d2e0;
     cfg.w18 = func_ov011_02137098;
     cfg.w2c = func_ov011_021370e0;
-    self->wa0 = UiObj_Create(0, 0x220, func_ov011_021385e8, &hdr);
+    self->wa0 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
     if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 7) {
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
@@ -168,7 +168,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w2c = func_ov011_021399fc;
         cfg.w1c = func_ov011_02139740;
         cfg.w28 = func_ov011_021395ac;
-        self->wa4 = UiObj_Create(0, 0x220, func_ov011_02139d68, &hdr);
+        self->wa4 = UiObj_Create(0, 0x220, PartyMenu_HandleBankedListMessage, &hdr);
         a = self->wa4;
         MI_CpuFill8(&cfg, 0, 0x30);
         cfg.w0 = (u32)self;
@@ -211,7 +211,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w20 = func_ov011_02135ba8;
         cfg.w24 = func_ov011_02136454;
         cfg.w28 = func_ov011_021363e8;
-        self->w8c = UiObj_Create(0, 0x220, func_ov011_021367e4, &hdr);
+        self->w8c = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);
     }
     if (func_0208ac10() != 5 && func_0208ac10() != 7) {
         MI_CpuFill8(&cfg, 0, 0x30);
@@ -226,7 +226,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w2c = func_ov011_021380fc;
         cfg.w1c = func_ov011_02137fb0;
         cfg.w28 = 0;
-        self->wb4 = UiObj_Create(0, 0x220, func_ov011_021385e8, &hdr);
+        self->wb4 = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
         MI_CpuFill8(&cfg, 0, 0x30);
@@ -241,7 +241,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w2c = func_ov011_02138254;
         cfg.w1c = func_ov011_02137fb0;
         cfg.w28 = func_ov011_02137f44;
-        self->wbc = UiObj_Create(0, 0x220, func_ov011_021385e8, &hdr);
+        self->wbc = UiObj_Create(0, 0x220, PartyMenu_HandlePreviewListMessage, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
         MI_CpuFill8(&cfg, 0, 0x30);
@@ -254,7 +254,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w14 = func_ov011_0213b58c;
         cfg.w18 = func_ov011_0213b5b8;
         cfg.w2c = func_ov011_0213b710;
-        cfg.w1c = func_ov011_0213b65c;
+        cfg.w1c = PartyMenu_ApplyAbilityGroupSelection;
         self->wb8 = UiObj_Create(0, 0x220, func_ov011_0213b864, &hdr);
     }
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
@@ -269,7 +269,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w18 = func_ov011_02136738;
         cfg.w2c = func_ov011_021367a4;
         cfg.w20 = func_ov011_02136648;
-        self->w90 = UiObj_Create(0, 0x220, func_ov011_021367e4, &hdr);
+        self->w90 = UiObj_Create(0, 0x220, PartyMenu_HandleListMessage, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
         MI_CpuFill8(&cfg, 0, 0x30);
@@ -293,7 +293,7 @@ void func_ov011_0213ca74(Self *self) {
         self->w98 = UiObj_Create(0, 0x5a4, func_ov011_02133aa8, &hdr);
     }
     if (func_0208ac10() == 5) {
-        self->wc0 = UiObj_Create(0, 0xa0, func_ov011_02133f78, &hdr);
+        self->wc0 = UiObj_Create(0, 0xa0, PartyMenu_HandleEquipmentMessage, &hdr);
     }
     if (func_0208ac10() == 3 || func_0208ac10() == 6 || func_0208ac10() == 7) {
         return;

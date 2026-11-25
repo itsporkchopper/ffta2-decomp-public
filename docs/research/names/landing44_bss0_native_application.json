@@ -1,0 +1,51 @@
+{
+  "configuration_sha256": "c0a19d514cd99e29f6ded8316044988a1cb949af79d64fad2948dba67dc87f0b",
+  "review_verdict_sha256": "28bf759badeb9205b04c5e8ce4e12bfeef8f9be071998bbb2de6e2ebecee40c3",
+  "changed_paths": [
+    "config/usa/arm9/symbols.txt"
+  ],
+  "native_checks": [
+    {
+      "name": "NNS_SndPlayerCreateHeap",
+      "exit_code": 0,
+      "output_sha256": "4ccbbb2029732b443b176f0c24724866bb3f2acdf5d442658545f34f52b6b8ab",
+      "match": true
+    },
+    {
+      "name": "NNS_SndPlayerStopSeqByPlayerNo",
+      "exit_code": 0,
+      "output_sha256": "9fbe280b7e622eae900fdd710606ba1cbed95f15c66bf45bbedcd777c0a9cf5c",
+      "match": true
+    },
+    {
+      "name": "NNSi_SndPlayerAllocHeap",
+      "exit_code": 0,
+      "output_sha256": "00b9e2143ee8f0e65ad76666c746e46090df3b034bddc0e93f1a1e2d52854e59",
+      "match": true
+    },
+    {
+      "name": "NNSi_SndPlayerAllocSeqPlayer",
+      "exit_code": 0,
+      "output_sha256": "0ab561edf99b0d7d299f38f859e97e14d5dcafd312d56d8e72452dbdda9b38b1",
+      "match": true
+    },
+    {
+      "name": "NNSi_SndPlayerInit",
+      "exit_code": 0,
+      "output_sha256": "6c007b5dcb090d3dbea9161c6c3ffcb6b5d9869aad80a8acf2fde3e3e4767533",
+      "match": true
+    },
+    {
+      "name": "NnsSeqPlayer_DisposeHeap",
+      "exit_code": 0,
+      "output_sha256": "f3b2dd86c09522c1e7235d0c9199ad36924f65e49a7a458b618b820ad0f402f2",
+      "match": true
+    },
+    {
+      "name": "Auction_RegisterInputHitRects",
+      "exit_code": 0,
+      "output_sha256": "6c811051dc96affd8f397b60b74c5c7abc0448e577e1267eef21f3343e9e098b",
+      "match": true
+    }
+  ]
+}

@@ -19,7 +19,7 @@ typedef struct {
 extern u8 gNnsSequencePriorityList[];
 extern u8 gNnsSequenceFreeList[];
 extern Ch gNnsSequencePlayers[];
-extern E data_02124224[];
+extern E gNnsPlayers[];
 extern void NNS_FndInitList(void *p, u32 n);
 extern void NNS_FndAppendListObject(void *list, void *node);
 
@@ -36,7 +36,7 @@ void NNSi_SndPlayerInit(void)
         c->f3c = i;
         NNS_FndAppendListObject(gNnsSequenceFreeList, c);
     }
-    e = data_02124224;
+    e = gNnsPlayers;
     for (i = 0; i < 32; i++, e++) {
         NNS_FndInitList(e, 0xc);
         NNS_FndInitList((u8 *)e + 0xc, 0);

@@ -1,0 +1,10 @@
+{
+  "exit_code": 1,
+  "base_input_sha256": {
+    "/Users/jocole/misc-repos/ffta2-decomp-landing/build/usa/objects.txt": "255b8b2670579c2bdd2ee08896c69a03a75126b0287783b29c261e5ebe8304a0",
+    "/Users/jocole/misc-repos/ffta2-decomp-landing/build/usa/arm9.lcf": "4bde5d93dd28bbb5592fd64b8edc4ecc794f797da1aebd2a39bb373304d0fe86"
+  },
+  "fixed_object_sha256": "401fdcae1b397447fc1d5dc08835b68adc94d1da4c93792dfaf8e4afa73bdadc",
+  "log_sha256": "f477dc33db110827d5e30a9f7b2a63964c43d1530a85726b583a6a86079f4531",
+  "elf_sha256": null
+}

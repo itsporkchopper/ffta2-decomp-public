@@ -15,7 +15,7 @@ typedef struct {
     u8 pad1c[8];
 } E;
 
-extern E data_02124224[];
+extern E gNnsPlayers[];
 extern void NNS_SndHandleReleaseSeq(void *p);
 extern Ch *NNS_FndGetNextListObject(void *list, void *prev);
 extern void NnsSeqPlayer_ForceStopSequence(Ch *c);
@@ -24,7 +24,7 @@ extern void NnsSeqPlayer_InsertPlayerList(void *list, Ch *c);
 
 Ch *NNSi_SndPlayerAllocSeqPlayer(Ch **p, u32 idx, s32 prio)
 {
-    E *e = &data_02124224[idx];
+    E *e = &gNnsPlayers[idx];
     Ch *c;
     if (*p != 0) {
         NNS_SndHandleReleaseSeq(p);

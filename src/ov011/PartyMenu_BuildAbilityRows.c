@@ -56,7 +56,7 @@ extern u32 Msg_GetString(u16, s32, s32);
 extern u8 *Unit_GetAbilityProgressPointer(u8 *, u16, u16, u8, s32 *, s32, s32);
 extern void Mem_Free(void *);
 
-u16 func_ov011_02137258(Self *self, u8 a, u16 *out1, s32 *out2) {
+u16 PartyMenu_BuildAbilityRows(Self *self, u8 a, u16 *out1, s32 *out2) {
     M m;
     s32 loc;
     void *p;

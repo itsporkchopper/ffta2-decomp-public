@@ -1,0 +1,51 @@
+{
+  "status": "ESSENTIAL_FINAL_EXACT_SCOPE_EVIDENCE",
+  "exact_inputs": [
+    {
+      "path": "clan_pub_locals_01_semantic_plan.tsv",
+      "sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+      "bytes": 14283
+    },
+    {
+      "path": "clan_pub_locals_01_semantic_plan.json",
+      "sha256": "55dce4f600b2a12162f10774e7a0fbb0908aac7b3c5b2b815f53fe57a4852ada",
+      "bytes": 312363
+    },
+    {
+      "path": "clan_pub_locals_01_window_key_precision.json",
+      "sha256": "d16b75f6f85b1de3c791ebcb7956dded791d3cbcb08eeb19e0d2f2afbf85cff6",
+      "bytes": 1484
+    },
+    {
+      "path": "clan_pub_locals_01_rebind_check_receipt.json",
+      "sha256": "44dc2f95fc337a6f2a4028a98c601b3d8c4baa29a7014b8f36ebe8b586b82340",
+      "bytes": 4425
+    },
+    {
+      "path": "clan_pub_locals_01_rebind_check.log",
+      "sha256": "a6a961d63d394c2d002f69e7b6fc6ece55d36c670ef6a3806878d258a669273b",
+      "bytes": 78
+    },
+    {
+      "path": "clan_pub_locals_01_independent_proofs.json",
+      "sha256": "fb30a86f858b66448ae4f38e4431102d79239274a31e86fe971e1d21145ef4cb",
+      "bytes": 73544
+    }
+  ],
+  "verbatim_report": {
+    "path": "clan_pub_locals_01_independent_report.md",
+    "sha256": "1c22d90676edef12676b1eb05f64839553c7e08f46852b195d302173ef27b508",
+    "bytes": 2037
+  },
+  "preserve_prior_history": [
+    "Both noops;83 explicit held declarations;zero prior43-map owner overlap from independent baseline.",
+    "Initial HandleMessage brief parent19393 failure and serial recovery remain distinct.",
+    "Early metadata-only width/parser/interface guards remain historical and do not imply proposal/compiler variants."
+  ],
+  "application_obligations": [
+    "Use current NAMING worktree own tool/root; verify original12 source pins before application.",
+    "After application compare each productive source to exact reviewed proposed SHA256 from independent proof.",
+    "No new aliases/fields/type/extents/prototype fixes are approved; noops remain exact.",
+    "Root owns all integration/ROM verification and canonical/scoped durable accounting."
+  ]
+}

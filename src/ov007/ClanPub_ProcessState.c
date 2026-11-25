@@ -1,11 +1,11 @@
 #include "types.h"
 
-typedef struct S {
+typedef struct ClanPubStateAccess {
     u8 pad0[0x7c];
-    u8 f7c;
+    u8 state;
     u8 f7d;
-    u8 f7e;
-    u8 f7f;
+    u8 eventKind;
+    u8 delayCounter;
     u16 id;
     u8 count;
     u8 idx;
@@ -15,13 +15,13 @@ typedef struct S {
     u8 pada0[0xa4 - 0xa0];
     u32 fa4;
     s32 b0 : 1;
-    s32 b1 : 1;
-    s32 b2 : 1;
+    s32 alternateCloseResult : 1;
+    s32 closed : 1;
     s32 b3 : 1;
     s32 b4 : 1;
     s32 b5 : 1;
     s32 b6 : 1;
-    s32 b7 : 1;
+    s32 refreshWorkingEntryPending : 1;
     s32 b8 : 1;
     s32 padaa : 23;
     u8 padac[0x2c0 - 0xac];
@@ -30,31 +30,31 @@ typedef struct S {
     u32 f2c8;
     u32 f2cc;
     u32 f2d0;
-} S;
+} ClanPubStateAccess;
 
-typedef struct B4 { u8 t; u8 p; u16 v; } B4;
+typedef struct ClanPubWidgetEventAccess { u8 kind; u8 p; u16 value; } ClanPubWidgetEventAccess;
 
-extern S *gClanPubWindow;
+extern ClanPubStateAccess *gClanPubWindow;
 
 extern BOOL MenuWidget_IsReady(u32 a);
 extern void func_020894f8(u32 a);
 extern BOOL func_0208a3c8(void);
-extern void func_ov007_0213450c(S *a);
-extern void func_ov007_02134468(S *a, u32 b);
+extern void func_ov007_0213450c(ClanPubStateAccess *a);
+extern void func_ov007_02134468(ClanPubStateAccess *a, u32 b);
 extern BOOL SaveData_GetFlag(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
-extern BOOL func_ov007_02133fdc(S *a);
-extern void func_ov007_0213413c(S *a, u32 b);
-extern BOOL func_ov007_0213dca8(u32 a, B4 *b);
-extern void func_ov007_0213416c(S *a);
+extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
+extern void func_ov007_0213413c(ClanPubStateAccess *a, u32 b);
+extern BOOL func_ov007_0213dca8(u32 a, ClanPubWidgetEventAccess *b);
+extern void func_ov007_0213416c(ClanPubStateAccess *a);
 extern void func_ov007_0213dd40(u32 a, u32 b);
-extern void func_ov007_02134040(S *a);
-extern void func_ov007_021340a4(S *a);
+extern void func_ov007_02134040(ClanPubStateAccess *a);
+extern void func_ov007_021340a4(ClanPubStateAccess *a);
 extern BOOL func_020f5230(u32 a);
-extern u32 func_ov007_02133f74(S *a, s32 i);
+extern u32 func_ov007_02133f74(ClanPubStateAccess *a, s32 i);
 extern BOOL func_020e5540(u32 a);
 extern void func_020e5560(u32 a);
-extern void func_ov007_02134a88(S *a);
+extern void func_ov007_02134a88(ClanPubStateAccess *a);
 extern u32 MenuWidget_DestroyIfClosed(u32 a);
 extern BOOL func_020cba64(void);
 extern BOOL func_02047768(void);
@@ -62,166 +62,166 @@ extern void func_ov007_0213dd8c(u32 a, u32 b);
 extern u32 func_ov007_0213dc44(u32 a);
 extern BOOL func_02089508(void);
 extern BOOL func_0208a5bc(void);
-extern void UiObj_HideTree(S *a);
+extern void UiObj_HideTree(ClanPubStateAccess *a);
 
-u32 ClanPub_ProcessState(S *a)
+u32 ClanPub_ProcessState(ClanPubStateAccess *window)
 {
-    B4 b;
+    ClanPubWidgetEventAccess event;
     u32 next;
-    u32 r4;
-    u32 t;
-    switch (a->f7c) {
+    u32 entryChecksPassed;
+    u32 eventKind;
+    switch (window->state) {
     case 2:
-        if (MenuWidget_IsReady(a->f2c4) == 0) {
+        if (MenuWidget_IsReady(window->f2c4) == 0) {
             break;
         }
-        if (a->b5 == 0) {
+        if (window->b5 == 0) {
             func_020894f8(0xc);
         }
-        return a->b4 != 0 ? 9 : 4;
+        return window->b4 != 0 ? 9 : 4;
     case 3:
         if (func_0208a3c8() == 0) {
             break;
         }
-        func_ov007_0213450c(a);
-        gClanPubWindow->b1 = 1;
-        func_ov007_02134468(a, 0);
+        func_ov007_0213450c(window);
+        gClanPubWindow->alternateCloseResult = 1;
+        func_ov007_02134468(window, 0);
         return 0xf;
     case 4:
-        if (MenuWidget_IsReady(a->f2c8) == 0) {
+        if (MenuWidget_IsReady(window->f2c8) == 0) {
             break;
         }
         if (SaveData_GetFlag(0x7a1) == 0) {
-            a->f7d = 1;
+            window->f7d = 1;
             SaveData_SetFlag(0x7a1, 1);
             return 0xc;
         }
-        if (SaveData_GetFlag(0x7a3) == 0 && func_ov007_02133fdc(a) != 0) {
-            a->f7d = 3;
+        if (SaveData_GetFlag(0x7a3) == 0 && func_ov007_02133fdc(window) != 0) {
+            window->f7d = 3;
             SaveData_SetFlag(0x7a3, 1);
             return 0xc;
         }
         return 5;
     case 5:
-        if (MenuWidget_IsReady(a->f2c8) == 0) {
+        if (MenuWidget_IsReady(window->f2c8) == 0) {
             break;
         }
-        func_ov007_0213413c(a, 1);
-        if (func_ov007_0213dca8(a->f2c8, &b) == 0) {
-            func_ov007_0213416c(a);
+        func_ov007_0213413c(window, 1);
+        if (func_ov007_0213dca8(window->f2c8, &event) == 0) {
+            func_ov007_0213416c(window);
             break;
         }
-        t = b.t;
-        a->f7e = t;
-        switch (t) {
+        eventKind = event.kind;
+        window->eventKind = eventKind;
+        switch (eventKind) {
         case 1:
         case 2:
-            func_ov007_0213dd40(a->f2c8, 0);
-            a->b3 = 0;
+            func_ov007_0213dd40(window->f2c8, 0);
+            window->b3 = 0;
             return 6;
         case 6:
-            a->idx = b.v;
-            func_ov007_02134040(a);
-            func_ov007_021340a4(a);
+            window->idx = event.value;
+            func_ov007_02134040(window);
+            func_ov007_021340a4(window);
             break;
         case 7:
-            a->idx = b.v;
-            r4 = 1;
-            func_ov007_0213dd40(a->f2c8, 0);
-            a->b3 = 0;
-            if (func_020f5230(a->ids[a->idx]) != 0) {
-                r4 = 0;
-            } else if (func_ov007_02133f74(a, a->idx) == 0) {
-                r4 = 0;
+            window->idx = event.value;
+            entryChecksPassed = 1;
+            func_ov007_0213dd40(window->f2c8, 0);
+            window->b3 = 0;
+            if (func_020f5230(window->ids[window->idx]) != 0) {
+                entryChecksPassed = 0;
+            } else if (func_ov007_02133f74(window, window->idx) == 0) {
+                entryChecksPassed = 0;
             }
-            return r4 != 0 ? 8 : 6;
+            return entryChecksPassed != 0 ? 8 : 6;
         }
         break;
     case 6:
-        if (a->f2d0 == 0) {
+        if (window->f2d0 == 0) {
             break;
         }
-        if (func_020e5540(a->f2d0) == 0) {
+        if (func_020e5540(window->f2d0) == 0) {
             break;
         }
-        func_020e5560(a->f2d0);
-        a->f2d0 = 0;
-        switch (a->f7e) {
+        func_020e5560(window->f2d0);
+        window->f2d0 = 0;
+        switch (window->eventKind) {
         case 1:
-            if (a->b6 != 0) {
-                func_ov007_02134a88(a);
+            if (window->b6 != 0) {
+                func_ov007_02134a88(window);
                 return 0xe;
             }
-            if (func_ov007_02133fdc(a) != 0) {
-                if (a->fa4 == 0) {
-                    a->b6 = 1;
-                    a->f7f = 0xa;
+            if (func_ov007_02133fdc(window) != 0) {
+                if (window->fa4 == 0) {
+                    window->b6 = 1;
+                    window->delayCounter = 0xa;
                     return 7;
                 }
             }
             break;
         case 2:
-            if (a->fa4 == 0) {
-                func_ov007_02134468(a, 1);
+            if (window->fa4 == 0) {
+                func_ov007_02134468(window, 1);
                 return 0xe;
             }
             break;
         case 7:
             break;
         }
-        func_ov007_0213dd40(a->f2c8, 1);
+        func_ov007_0213dd40(window->f2c8, 1);
         return 5;
     case 7:
-        if (a->f7f != 0) {
-            a->f7f--;
+        if (window->delayCounter != 0) {
+            window->delayCounter--;
         }
-        if (a->f7f == 0 && a->f7e == 1) {
-            if (a->b6 != 0) {
+        if (window->delayCounter == 0 && window->eventKind == 1) {
+            if (window->b6 != 0) {
                 return 6;
             }
         }
         break;
     case 8:
-        a->f2c8 = MenuWidget_DestroyIfClosed(a->f2c8);
-        if (a->f2c8 == 0) {
+        window->f2c8 = MenuWidget_DestroyIfClosed(window->f2c8);
+        if (window->f2c8 == 0) {
             return 0xa;
         }
         break;
     case 9:
-        if (a->b8 != 0) {
+        if (window->b8 != 0) {
             return 0xa;
         }
         break;
     case 10:
-        if (a->b0 != 0) {
+        if (window->b0 != 0) {
             if (func_020cba64() == 0) {
                 break;
             }
         }
-        if (MenuWidget_IsReady(a->f2c0) == 0) {
+        if (MenuWidget_IsReady(window->f2c0) == 0) {
             break;
         }
         if (SaveData_GetFlag(0x7a2) != 0) {
             return 3;
         }
-        a->f7d = 2;
+        window->f7d = 2;
         SaveData_SetFlag(0x7a2, 1);
         return 0xc;
     case 11:
-        a->f2c0 = MenuWidget_DestroyIfClosed(a->f2c0);
-        if (a->f2c0 == 0) {
-            return a->b1 != 0 ? 0xf : 4;
+        window->f2c0 = MenuWidget_DestroyIfClosed(window->f2c0);
+        if (window->f2c0 == 0) {
+            return window->alternateCloseResult != 0 ? 0xf : 4;
         }
         break;
     case 12:
         next = 0xffff;
-        switch (a->f7d) {
+        switch (window->f7d) {
         case 1:
-            if (a->b5 != 0) {
-                if (a->f7f == 0) {
+            if (window->b5 != 0) {
+                if (window->delayCounter == 0) {
                     goto set7;
                 }
-                a->f7f--;
+                window->delayCounter--;
                 goto end12;
             }
             if (func_02047768() == 0) {
@@ -231,15 +231,15 @@ set7:
             next = 0xb007;
             goto end12;
         case 2:
-            if (a->f7f != 0) {
-                a->f7f--;
+            if (window->delayCounter != 0) {
+                window->delayCounter--;
             } else {
                 next = 0xb008;
             }
             break;
         case 3:
-            if (a->f7f != 0) {
-                a->f7f--;
+            if (window->delayCounter != 0) {
+                window->delayCounter--;
             } else {
                 next = 0xb009;
             }
@@ -247,47 +247,47 @@ set7:
         }
 end12:
         if (next != 0xffff) {
-            if (a->f2c8 != 0) {
-                func_ov007_0213dd8c(a->f2c8, 0);
+            if (window->f2c8 != 0) {
+                func_ov007_0213dd8c(window->f2c8, 0);
             }
-            a->f2cc = func_ov007_0213dc44(next);
+            window->f2cc = func_ov007_0213dc44(next);
             return 0xd;
         }
         break;
     case 13:
-        a->f2cc = MenuWidget_DestroyIfClosed(a->f2cc);
-        if (a->f2cc == 0) {
-            if (a->f2c8 != 0) {
-                func_ov007_0213dd8c(a->f2c8, 1);
+        window->f2cc = MenuWidget_DestroyIfClosed(window->f2cc);
+        if (window->f2cc == 0) {
+            if (window->f2c8 != 0) {
+                func_ov007_0213dd8c(window->f2c8, 1);
             }
-            switch (a->f7d) {
+            switch (window->f7d) {
             case 1:
-                func_ov007_0213dd40(a->f2c8, 1);
+                func_ov007_0213dd40(window->f2c8, 1);
                 return 5;
             case 2:
                 return 3;
             case 3:
-                func_ov007_0213dd40(a->f2c8, 1);
+                func_ov007_0213dd40(window->f2c8, 1);
                 return 5;
             }
         }
         break;
     case 14:
         if (func_02089508() != 0) {
-            if (a->b5 == 0) {
+            if (window->b5 == 0) {
                 break;
             }
         }
         return 0xf;
     case 15:
-        a->f2c0 = MenuWidget_DestroyIfClosed(a->f2c0);
-        a->f2c8 = MenuWidget_DestroyIfClosed(a->f2c8);
-        a->f2c4 = MenuWidget_DestroyIfClosed(a->f2c4);
+        window->f2c0 = MenuWidget_DestroyIfClosed(window->f2c0);
+        window->f2c8 = MenuWidget_DestroyIfClosed(window->f2c8);
+        window->f2c4 = MenuWidget_DestroyIfClosed(window->f2c4);
         if (func_0208a5bc() == 0) {
             break;
         }
-        if (a->f2c0 == 0 && a->f2c8 == 0 && a->f2c4 == 0) {
-            UiObj_HideTree(a);
+        if (window->f2c0 == 0 && window->f2c8 == 0 && window->f2c4 == 0) {
+            UiObj_HideTree(window);
         }
         break;
     }

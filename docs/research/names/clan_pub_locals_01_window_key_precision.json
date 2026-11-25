@@ -1,0 +1,40 @@
+{
+  "status": "BOUNDED_EVIDENCE_PRECISION_ORIGINAL68_PLAN_UNCHANGED",
+  "semantic_plan_sha256": "55dce4f600b2a12162f10774e7a0fbb0908aac7b3c5b2b815f53fe57a4852ada",
+  "selected_declarations": [
+    {
+      "owner": "ClanPub_HandleMessage",
+      "declaration_id": "0xcb31b2890",
+      "kind": "FieldDecl",
+      "offset": 91,
+      "old": "h80",
+      "new": "windowId"
+    },
+    {
+      "owner": "ClanPub_Create",
+      "declaration_id": "0x76f192b98",
+      "kind": "ParmVarDecl",
+      "offset": 175,
+      "old": "a",
+      "new": "windowId"
+    },
+    {
+      "owner": "ClanPub_CopyEntryPrefixes",
+      "declaration_id": "0xb6b8e2990",
+      "kind": "FieldDecl",
+      "offset": 104,
+      "old": "h80",
+      "new": "windowId"
+    }
+  ],
+  "meaning": "windowId means the Clan Pub window's opaque caller-supplied lookup key only.",
+  "proved_flow": "Create.a -> args[1] -> UiObj_InitRecord default initialization message+4 -> u16 field at window+0x80; prefix copy compares that stored key with existing id argument; HandleMessage forwards key into020f5b00.",
+  "excluded_claims": [
+    "No UiObj manager handle or pooled-object ID.",
+    "No uniqueness or complete u32 retention guarantee;existing truncation to u16 remains exact.",
+    "No proved clan/pub/gameplay/category meaning or enumeration.",
+    "No new numeric bound,policy or prototype interpretation."
+  ],
+  "names_IDs_types_prototypes_layout_or_sources_changed": false,
+  "no_proposed_sources_or_compiler": true
+}

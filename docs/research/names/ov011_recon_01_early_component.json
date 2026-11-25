@@ -1,0 +1,32 @@
+{
+  "status": "EARLY_13_SUPPORTED3_HELD_PENDING_COMPLETE_ADDITIONAL_CALLERS_AND_INDEPENDENT_SEMANTIC_REVIEW",
+  "supported_table": {
+    "path": "ov011_recon_01_early_supported.tsv",
+    "sha256": "06c5c670fca7ed244ad9b2f21f2fd5d7aaac3159b003260a232516c48360e56d"
+  },
+  "held_table": {
+    "path": "ov011_recon_01_early_held.tsv",
+    "sha256": "22207e2d366e165a80d9d7abffd3d514d6ef8db97c299a7d002b17cb1e0ced17"
+  },
+  "new_globals": 0,
+  "candidate_boundary": 16,
+  "current_fresh_root_briefed_copies": 41,
+  "complete_sources_directory": "ov011_recon_01_sources",
+  "two_missing_affected_callers_requested_support_only": [
+    "func_ov011_0213ff40",
+    "func_ov011_02140174"
+  ],
+  "six_old_canonical_drops_remain_excluded_targets": true,
+  "no_Clang_or_compiler_or_native_or_proposed_sources": true,
+  "actual_extra3_decisive_receivers": [
+    "func_ov011_021345f4",
+    "func_ov011_0213afcc",
+    "Unit_CalculateEquipmentStats"
+  ],
+  "whole_domain_limits": [
+    "Preview-list callback385e8 shared by equipment AND ability-group factory rows.",
+    "Ability-group application writes existing property11 byte only when rawrowbit25 allows;not an inferred job/race enum.",
+    "Contextfree does not promise complete resource/window destruction.",
+    "Task41014 remains held due separate canonical-held context."
+  ]
+}

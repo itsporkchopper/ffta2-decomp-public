@@ -38,7 +38,7 @@ extern void UiText_SetString(void *, void *, s32);
 extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
 
-s32 func_ov011_0213b65c(Self *self, Msg *msg) {
+s32 PartyMenu_ApplyAbilityGroupSelection(Self *self, Msg *msg) {
     Item *it = &self->p218[msg->w8];
     u8 *p;
     if (self->o != 0) {

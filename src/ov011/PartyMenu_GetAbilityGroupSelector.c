@@ -9,7 +9,7 @@ typedef struct {
 extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern u32 Unit_GetProperty(u8 *, s32);
 
-u8 func_ov011_02137600(Self *self) {
+u8 PartyMenu_GetAbilityGroupSelector(Self *self) {
     u8 *o = PartyMenu_GetSelectedEntry(self);
     u8 r = 0;
     switch (self->w208 - 0x60) {

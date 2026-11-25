@@ -41,7 +41,7 @@ extern void UiObj_ShowTree(void *);
 extern void func_ov011_02133d0c(void *, u32, u32);
 extern void func_ov011_021345f4(Obj *);
 
-s32 func_ov011_0213e4cc(Self *self) {
+s32 PartyMenu_ProcessViewRequest(Self *self) {
     Obj *p;
     void *q;
     p = 0;

@@ -1,0 +1,12 @@
+{
+  "all_objects": 6269,
+  "byte_exact_objects": 6268,
+  "changed_metadata_only": [
+    {
+      "path": "_dsd_gap@main_28.o",
+      "initialized_sections_byte_exact": true,
+      "normalized_relocations_unchanged": 710
+    }
+  ],
+  "dsd_preview_sha256": "ca289c411d9b2eea711f8f4fd308880cc490a17f0e17aaae5896b61211dcc503"
+}

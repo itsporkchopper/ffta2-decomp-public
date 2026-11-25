@@ -64,7 +64,7 @@ extern void func_ov011_021349ec(Self *);
 extern void func_ov011_021383ac(Self *);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern s32 func_02101b84(void);
-extern void func_ov011_0213855c(Self *);
+extern void PartyMenu_PreviewEquipmentItem(Self *);
 extern s32 HelpWindow_IsReady(void);
 extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
@@ -87,7 +87,7 @@ extern void func_ov011_0213471c(Self *);
 extern s32 Stub_ReturnZero(Self *, s32);
 
 #pragma opt_propagation off
-s32 func_ov011_021385e8(Self *self, Msg *m) {
+s32 PartyMenu_HandlePreviewListMessage(Self *self, Msg *m) {
     s32 r;
     switch (m->w0) {
     case 1:
@@ -119,7 +119,7 @@ s32 func_ov011_021385e8(Self *self, Msg *m) {
             if (func_02101b84() == 0) {
                 break;
             }
-            func_ov011_0213855c(self);
+            PartyMenu_PreviewEquipmentItem(self);
             self->f13 = 0;
         }
         if (self->b1fc != 0) {

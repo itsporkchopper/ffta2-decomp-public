@@ -1,0 +1,116 @@
+{
+  "status": "FROZEN16_CURRENT_ROOT_MATCHED_OWNER_COPIES_BEFORE_SEMANTIC_PROPOSALS",
+  "coordinator_reported_source_stage": "c6dc267c overlay42;Root reports overlay7 gate running",
+  "brief_receipt": {
+    "path": "ov011_recon_01_target_briefs.json",
+    "sha256": "2307095beb4bf0b3347c098292a66c9b14867422d358a870827b6fa85cc80799",
+    "Root_parent_session": 2718,
+    "Root_reported_actual_exit": 0
+  },
+  "sources": [
+    {
+      "source": "src/ov011/func_ov011_02133140.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_02133140.c",
+      "sha256": "428548cfbe724dc2918e34edf0b1434a1fd42a6d5faffe863caa4d206cb5bcde",
+      "bytes": 7173
+    },
+    {
+      "source": "src/ov011/func_ov011_02133aa8.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_02133aa8.c",
+      "sha256": "d2436c47e839f057af8c12602411e66bbfcbc2d800841d6d48d7badd394dacfd",
+      "bytes": 3114
+    },
+    {
+      "source": "src/ov011/func_ov011_02133f78.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_02133f78.c",
+      "sha256": "36f1d72e234d620475caab497a509c22376c8086574934906cf71b90fd91b0ed",
+      "bytes": 7658
+    },
+    {
+      "source": "src/ov011/func_ov011_021367e4.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_021367e4.c",
+      "sha256": "140017ef53b7477ca3f77811627d3c9cd6dfb0066bc1f2c24641e5534101f727",
+      "bytes": 7253
+    },
+    {
+      "source": "src/ov011/func_ov011_02137258.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_02137258.c",
+      "sha256": "48e7310909520114fc74f8eac237e7c1657a45ad3f780d53ee8d470f8e6956ee",
+      "bytes": 3504
+    },
+    {
+      "source": "src/ov011/func_ov011_02137600.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_02137600.c",
+      "sha256": "a55efd0280fbad103d02c30f2c65f2f2eb1b499dee81af59ca60ac9c5773b2cc",
+      "bytes": 560
+    },
+    {
+      "source": "src/ov011/func_ov011_0213855c.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_0213855c.c",
+      "sha256": "e6bc2b2c54ca369b706505291fbf01414bf58532d25368a4f20773722bf2698b",
+      "bytes": 841
+    },
+    {
+      "source": "src/ov011/func_ov011_021385e8.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_021385e8.c",
+      "sha256": "13bcccfe49c6c2e6e5ded504691ebf0dd04894b925a7cab1837b4773098a8c13",
+      "bytes": 6747
+    },
+    {
+      "source": "src/ov011/func_ov011_02139310.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_02139310.c",
+      "sha256": "f2202cf6ae4451a0d265b2f28481b2a82fec43aec8c59d43a8fdba9bb799ca56",
+      "bytes": 997
+    },
+    {
+      "source": "src/ov011/func_ov011_02139d68.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_02139d68.c",
+      "sha256": "c421cb17ec4258b012074a1a7aa2246cc2d7cb0cce98f2c6ef4b7f072686a182",
+      "bytes": 12827
+    },
+    {
+      "source": "src/ov011/func_ov011_0213b65c.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_0213b65c.c",
+      "sha256": "70ff3e0bba4ef0d4b94c8e833042102755b80db2a144cc4c8cd12f021ce65c1e",
+      "bytes": 1196
+    },
+    {
+      "source": "src/ov011/func_ov011_0213e4cc.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_0213e4cc.c",
+      "sha256": "fe1ab8f818a76aee05c381db0f6af355ffaf52b167063a2acde6b5b0fd1fa857",
+      "bytes": 3780
+    },
+    {
+      "source": "src/ov011/func_ov011_0213f0b8.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_0213f0b8.c",
+      "sha256": "3fb532a77a3f913709e8eef6d8d12b5a930e6116a95fefb173bcd5b269145e81",
+      "bytes": 872
+    },
+    {
+      "source": "src/ov011/func_ov011_0213f190.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_0213f190.c",
+      "sha256": "f1c52e73392fc3b238eebaea7949400ba767113df2221fde056b2fd4731553ef",
+      "bytes": 396
+    },
+    {
+      "source": "src/ov011/func_ov011_02141014.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_02141014.c",
+      "sha256": "e1dbf900843f9aa1db3f8e4258ce0190da3ac5fff9b187243cf3d2c0e58faf66",
+      "bytes": 355
+    },
+    {
+      "source": "src/ov011/func_ov011_0214158c.c",
+      "copy": "ov011_recon_01_sources/src/ov011/func_ov011_0214158c.c",
+      "sha256": "bc81371cb446d8669f94dda01179193f1a684f03707e5b57bb28e29f3ce7fb6d",
+      "bytes": 19633
+    }
+  ],
+  "source_models": 16,
+  "body_or_name_claim_before_briefs": false,
+  "new_compiler_AST_native_Git_cache_commands": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

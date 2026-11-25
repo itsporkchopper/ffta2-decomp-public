@@ -1,0 +1,15 @@
+{
+  "status": "MANDATORY_ADDITIVE_SEMANTIC_PRECISION_SEALED_ORIGINALS_UNCHANGED",
+  "original_final_metadata_sha256": "d5d1a4cbe61236f6fb696f6729035c4fdf88666d24bc9c12dd87372ed705525e",
+  "original_table_sha256": "3826dbbdbf9cddb2afb1c4fcd6248d91254b965094c14a7ee76036172e8e9e87",
+  "original_contract_sha256": "7621b0879832a2413beed4fc4e141e65a04f6fa6e027890c4753df7bf76b46bf",
+  "scope": "All mentions of matched record+32 as volume in contract/assessment/report/evidence/metadata snapshots",
+  "actual_matched_contract": "32-byte offset is a record-owned initialized byte: NNSi_SndPlayerInit writes0x7f. No actual current reader/forwarding consumer for this byte was inspected in the supplied owner cohort.",
+  "pinned_primary_counterpart": "The verified primary NNSSndPlayer header calls its matching +32 member volume; primary player.c assigns127 in initialization. This is counterpart identity evidence, not a separately demonstrated semantic consumer in the current ROM cohort.",
+  "mandatory_wording": "Use initialized +32 byte for the actual matched field, with three following record-owned bytes retained. No whole-array clear, padding values or actual volume-consumer proof is claimed.",
+  "names_or_first_four_TSV_columns_changed": false,
+  "typed36_record_stride_and1152_extent_unchanged": true,
+  "source_metadata_or_ROM_changes": 0,
+  "compiler_or_new_body_analysis": 0,
+  "reason_for_no_expansion": "The two proposed names and row reasons do not depend on a volume claim; exact full parent extent comes from32 iterations\u00d736-byte stride and two lists/count/mask/indexed consumers."
+}

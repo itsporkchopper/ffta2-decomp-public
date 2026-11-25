@@ -1,0 +1,61 @@
+{
+  "status": "PASS_SCOPED_METADATA_CORRECTION",
+  "decision": "GO_EXACT_TWO_ZERO_SIZE_BSS_OBJECT_MEMBER_VIEWS",
+  "blockers_for_scoped_config_correction": [],
+  "candidate_main_symbols": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/efx_archive_cache_boundary_01_fixture/nns-owner-bss-zero-views/config/symbols.txt",
+    "sha256": "c0a19d514cd99e29f6ded8316044988a1cb949af79d64fad2948dba67dc87f0b",
+    "bytes": 479198
+  },
+  "baseline_main_symbols": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/config/usa/arm9/symbols.txt",
+    "sha256": "e8ae30660f0b35f6a4cb092d90c79f976e1e15caff38836f2c1f6b92960c8379",
+    "bytes": 479178
+  },
+  "approved_exact_rows": {
+    "gNnsPlayers": "kind:bss(size=0x480) addr:0x02124224 (unchanged)",
+    "gNnsPlayerPlayableSequenceCountView": "kind:bss(size=0x0) addr:0x0212423c",
+    "gNnsPlayerAllocatableChannelMaskView": "kind:bss(size=0x0) addr:0x02124240",
+    "data_021246a4": "kind:bss addr:0x021246a4 (unchanged4byte tail)"
+  },
+  "proofs": {
+    "path": "nns_player_owner_boundary_02_independent_proofs.json",
+    "sha256": "9d5f496567d5265ad718543ea43646147f982917734d7ec08850b24a0dee32bc",
+    "bytes": 5237
+  },
+  "report": {
+    "path": "nns_player_owner_boundary_02_independent_report.md",
+    "sha256": "7945b5ebed3e433588067f54f0d317f887fe019d07e7a14ec2b0a95c4e840353",
+    "bytes": 2790
+  },
+  "requirements": {
+    "path": "nns_player_owner_boundary_02_independent_requirements.json",
+    "sha256": "c2c7e2dae2927aefd8937d1dbd876e92ad8f8c49b9aef2e63da3a3dd3603d277",
+    "bytes": 1637
+  },
+  "prior_semantic_verdict": {
+    "path": "nns_player_owner_boundary_01_independent_verdict.json",
+    "sha256": "ed474b2946517f190313640482b6b3266f261327606d1abd8f14e313840a3595",
+    "bytes": 1713
+  },
+  "implementation_assessment": {
+    "path": "nns_player_owner_boundary_02_zero_views_assessment.json",
+    "sha256": "83f6a8f250fe5015b196514abae53408cfde471ad3b3b09775ca130dac6dc79f",
+    "bytes": 4618
+  },
+  "actual_independent_checker": {
+    "chunk": "55a9a3",
+    "exit_code": 0,
+    "script": {
+      "path": "nns_player_owner_boundary_02_independent_check.py",
+      "sha256": "0c67001c933c268088769464d5c08c17231f5f1811a95a7a42cb873672ad429d",
+      "bytes": 5786
+    }
+  },
+  "production_config_changed_by_reviewer": false,
+  "successful_link_or_ROM_gate_claimed": false,
+  "root_remaining_link_obligations": [
+    "Preserve actual first ROM gate symbol-size failure and the isolated output-write failure separately.",
+    "Successful isolated/production MWLD exports must retain parent1152, both GLOBAL OBJECT views0 and rawtail4 at exact addresses."
+  ]
+}

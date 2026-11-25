@@ -9,20 +9,20 @@ extern u16 *func_ov007_02133f48(u8 *s);
 extern void func_ov007_02133708(u8 *t, u32 id, u32 a, u32 b);
 
 #pragma opt_strength_reduction off
-void ClanPub_CopySlotEvaluationCodes(u32 a, u8 *out, s32 n)
+void ClanPub_CopySlotEvaluationCodes(u32 slotValuesAddress, u8 *out, s32 n)
 {
-    u8 t[0x54];
-    u8 *q;
+    u8 evaluationScratch[0x54];
+    u8 *evaluationCodeBase;
     s32 i;
     if (gClanPubWindow == 0) {
         return;
     }
-    func_ov007_02133708(t, *func_ov007_02133f48(gClanPubWindow), a, n);
+    func_ov007_02133708(evaluationScratch, *func_ov007_02133f48(gClanPubWindow), slotValuesAddress, n);
     i = 0;
-    q = t + 11;
+    evaluationCodeBase = evaluationScratch + 11;
     goto cond;
 body:
-    out[i] = q[i * 12];
+    out[i] = evaluationCodeBase[i * 12];
     i++;
 cond:
     if (i < n) goto body;
