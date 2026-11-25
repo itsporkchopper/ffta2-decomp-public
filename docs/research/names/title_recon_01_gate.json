@@ -1,0 +1,105 @@
+{
+  "main": "931d3fdc8eea353dd4c698eb8c851b812b1a7b42",
+  "baseline": "9dec009f",
+  "land_session": 19985,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 42,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "source_pins": {
+    "src/ov010/Title_Main.c": "1b771ae2333c4af1ceb360594d03b586b90ca16c61a36b29c98fbedb3478fed3",
+    "src/ov010/Title_HandleImageGroupWindowMessage.c": "1c4e733ae7d7352804e056daf02022f2800261b1c691325f9380b1fd43fa8ad3",
+    "src/ov010/Title_HandleMenuWindowMessage.c": "aaec481babaf0c2eba88b809fa26415a4a8617f8ec2ba6f8fb93e738bc1b221b",
+    "src/ov010/Title_HandleBinaryChoiceWindowMessage.c": "7023ce01cb73bb1c64927def7a1a33608b4191c898fa536580b150bb4e40c5c5",
+    "src/ov010/Title_HandleLanguageChoiceWindowMessage.c": "6973b0d331a67038e3825133759f90119d0bdde4f7e48f4fbd0fbbec55934ae9",
+    "src/ov010/Title_HandleImageControlWindowMessage.c": "73cb2ff0aac8e18fda414118d97ad570f297c0addd6202c0a7759b3691b73dbd",
+    "src/ov010/Title_CheckSaveDirectoryAvailability.c": "927c18ff641aa484557fa0b72903e6105e89717118573c51dca50dec2774dbab",
+    "src/ov010/Title_CheckLinkedSavePayloads.c": "7e61c277bda10beb091c58c1c381396cd3b30d8efc6741a9b8795ba7ce805cc7",
+    "src/ov010/Title_ProbeSaveAvailability.c": "3f02d69e3e3aba05fe00b5ffdf3fb92cb8049487e4bfe93d073da8a9e24211a8",
+    "src/ov010/Title_GetLanguageChoiceIndex.c": "4ce5a41aa9827a87a8c2f1962fc00b8953840e15eea5b57ae67bf160ad5bfeb0",
+    "src/ov010/Title_ApplyLanguageChoice.c": "76eb878780377ff1c1e861975a8be6484044fb99e7199712b06752d4847f38dc",
+    "src/ov010/Title_Initialize.c": "9653d5e779f2c7e9f3abee3f88b26bb2fd61488400b978f61468d491495efc3c",
+    "src/ov010/Title_Shutdown.c": "827cfd5d3d17398b8189d1e2eab2ff267cbce5cc6f189722046daad2d3e283f9",
+    "src/ov010/Title_StartEffectSequenceAndWait.c": "fcbd0a311e6e97934bcb4115ea4728a12ff4510f3dca4f8f83fadc291b6da53a",
+    "src/ov010/Title_AdvanceTimeoutCounter.c": "8fe3fbcf7111a1c2579c9ed8ad076636b1d8446f84490f5b4b791f3fde132fb5"
+  },
+  "function_exports": {
+    "Title_AdvanceTimeoutCounter": [
+      "02134a18",
+      "00000034",
+      "N"
+    ],
+    "Title_ApplyLanguageChoice": [
+      "02133fc8",
+      "00000044",
+      "N"
+    ],
+    "Title_CheckLinkedSavePayloads": [
+      "02133e1c",
+      "000000ec",
+      "N"
+    ],
+    "Title_CheckSaveDirectoryAvailability": [
+      "02133d8c",
+      "00000090",
+      "N"
+    ],
+    "Title_GetLanguageChoiceIndex": [
+      "02133f7c",
+      "0000004c",
+      "N"
+    ],
+    "Title_HandleBinaryChoiceWindowMessage": [
+      "021336d8",
+      "00000284",
+      "N"
+    ],
+    "Title_HandleImageControlWindowMessage": [
+      "02133cb8",
+      "000000d4",
+      "N"
+    ],
+    "Title_HandleImageGroupWindowMessage": [
+      "02132fc0",
+      "000000c8",
+      "N"
+    ],
+    "Title_HandleLanguageChoiceWindowMessage": [
+      "0213395c",
+      "0000035c",
+      "N"
+    ],
+    "Title_HandleMenuWindowMessage": [
+      "02133088",
+      "00000650",
+      "N"
+    ],
+    "Title_Initialize": [
+      "0213400c",
+      "000006f8",
+      "N"
+    ],
+    "Title_ProbeSaveAvailability": [
+      "02133f08",
+      "00000074",
+      "N"
+    ],
+    "Title_Shutdown": [
+      "02134704",
+      "00000250",
+      "N"
+    ],
+    "Title_StartEffectSequenceAndWait": [
+      "02134954",
+      "000000c4",
+      "N"
+    ]
+  },
+  "input_pins": {
+    "build/research/names/naming-pass1/title_recon_01/root_apply/receipt.json": "34379cc2a70cdc7c3c03e95e8d2dbfcd379ab268d84a885a71cd187864eb2d77"
+  },
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-183928.log",
+  "log_sha256": "9b77c31382e3ea9d2a6f5008333c533f0251d696012935d19df608b4dad1907e"
+}

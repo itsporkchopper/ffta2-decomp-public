@@ -118,3 +118,7 @@ The [combined Save Menu, CharaMake, and Name Entry ROM gate](ov009_ov012_combine
 [Title function names](title_recon_01_accepted_evidence.md) records the final fourteen OV010 names and [all fifteen affected native matches](title_recon_01_native_receipt.json).
 
 [Name Entry helper names](name_entry_recon_02_accepted_evidence.md) records 21 independently reviewed aliases and [32 native matches](name_entry_recon_02_native_receipt.json).
+
+The [Title ROM gate](title_recon_01_gate.json) passed at `931d3fdc`. All fourteen linked function bounds and fifteen source hashes match their proofs.
+
+[CharaMake scoped naming](charamake_locals_01_evidence.md) records 56 bindings across ten owners, with [the exact reviewed map](charamake_locals_01_map.tsv), [independent reconstruction](charamake_locals_01_independent_sdk_final_verdict.json), and [the applied source checks](charamake_locals_01_rebind_apply_receipt.json).

@@ -1,0 +1,59 @@
+{
+  "status": "PASS_EXACT_DURABLE_REQUIREMENTS",
+  "original_map": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_review8/semantic_plan.tsv",
+    "sha256": "01c8e184ee52b0e7e7684133a5d898e8a1df144bf0cf005be8eff139ec641c95",
+    "bytes": 12441
+  },
+  "original_plan": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_review8/semantic_plan.json",
+    "sha256": "59584c9361207010f6178d9041c6c9e0454b4cfdbb6f8bb682900f46c52bdfc3",
+    "bytes": 74382
+  },
+  "field_spans": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_review8/field_spans.json",
+    "sha256": "a32b3767f3bbd1f136901c154d1b471a036c4969c2a1f3a1f4b0f29385a24cd1",
+    "bytes": 3707
+  },
+  "held_rows": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_review8/holds.json",
+    "sha256": "efbad6bc1a50fcd824f0eb82341a3f89489a14eec1927dd88314d528c937594b",
+    "bytes": 11204
+  },
+  "mandatory_precision": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_independent_sdk_early_evidence_precision.json",
+    "sha256": "1be5c454d4ac5d876213c87581f5311fdc1e10de1271d7505fee3d1d75069c63",
+    "bytes": 1176
+  },
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/charamake_locals_01_independent_sdk_early_report.md",
+      "sha256": "3ac37ee99dd5decc38effff97bbc00fb92eb84917f9ad463ff0f32bccad86da2",
+      "bytes": 2893
+    },
+    {
+      "path": "build/research/names/naming-pass1/charamake_locals_01_independent_sdk_final_report.md",
+      "sha256": "f6d79c5485575445ff5e3aba01c9b789412ac0153f55c6f339bb8b48461591be",
+      "bytes": 2460
+    }
+  ],
+  "independent_proof": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_independent_sdk_final_proofs.json",
+    "sha256": "0e1d2a82596d64c152abc6e3c7aa57c8fdb6b0be1513a7bd296ee97e46fb6adc",
+    "bytes": 121753
+  },
+  "root_validation_receipt": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/receipt.json",
+    "sha256": "461ff7d8074faab3dfe4f6826f77ca91edbfa537740e252900bd003f907149c1",
+    "bytes": 4086
+  },
+  "root_validation_log": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/rebind.log",
+    "sha256": "03b991ddc81a06faa4c4a0860beccebd266f0c65b37ff13ca86d63117e648827",
+    "bytes": 78
+  },
+  "apply_only_exact_root_scratch": true,
+  "primary_bindings": 56,
+  "associated_tags": 0,
+  "raw_held_CLI": 39
+}

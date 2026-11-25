@@ -3,30 +3,26 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 9dec009f. Both original ROM gates passed direct byte comparison
-this turn. All 7626 functions and 1508502 code bytes remain matched.
-The original ROM SHA-1 is 7ec7646c527be6af87e3c7ab0ed454f952842001.
+Latest main 931d3fdc. Title14 landed with fifteen native matches and
+fourteen exact linked address and size pairs. Full gate 2c45bdf5 passed
+direct ROM comparison. OV010 has zero anonymous functions.
 
-With pending Title and Name Entry names: 3566 named symbols, 3541 registry
-entries, 3149 canonical rows with 3061 accepts and 88 historical drops, and 7910 bindings
-across 46 scope maps.
+With Name Entry and CharaMake queued for landing: 3566 named symbols,
+3541 registry entries, 3149 canonical rows with 3061 accepts and 88
+historical drops, and 7966 bindings across 47 scope maps.
 
-Save Menu's 66 scoped bindings and seven UI message templates landed at
-4a251572, gate b8fb9e4b. Eight scoped sources and six data consumers matched.
-All seven linked UI exports kept their original addresses, sizes and types.
+Name Entry follow-on21 is independently reviewed and applied. Thirty-two
+native matches, receipt 8f3f404a. CharaMake scope56 is independently
+reviewed and applied across ten owners. All 322 identifier edits reproduce
+exactly, with ten native matches, receipt 61bd3337. Both are pending the
+combined full ROM gate.
 
-The last three OV009 function names and 24 OV012 CharaMake and Name Entry
-aliases landed at 9dec009f, gate 1220ff69. All 36 affected sources and 27
-linked function addresses and sizes are exact. OV009 has zero anonymous
-functions. The meaning of status code 1 remains open.
+Latest successful ROM gate kept all 7626 functions and 1508502 code
+bytes matched. Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-Next independent reviews and proposal work:
-- CharaMake scope56 across ten owners. Exact early map 01c8e184; live
-  declarations/native receipt bd7d7723. SDK reviews after the Title seal.
-- Title14 is reviewed and applied. Fifteen native matches, receipt
-  34379cc2. Full ROM gate pending.
-- Name Entry follow-on21 is reviewed and applied. Thirty-two native matches,
-  receipt 8f3f404a. Full ROM gate pending.
+Next reviews cover the five anonymous OV010 data symbols and the remaining
+OV012 anonymous functions and data. Keep unresolved bounds and data
+ownership documented.
 
 Root owns native checks, Git, config, caches, and docs. Investigators
-write ignored evidence. Keep types, layouts, control flow, and ABI exact.
+write ignored evidence.

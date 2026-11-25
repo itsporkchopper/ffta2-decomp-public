@@ -1,0 +1,1468 @@
+{
+  "status": "EARLY_AUTHOR_SEMANTIC_PLAN_PENDING_INDEPENDENT_REVIEW_NO_PROPOSED_SOURCE",
+  "selected": [
+    {
+      "function_symbol": "CharaMake_StateStep",
+      "scope": "local:CharaMake_StateStep:line19",
+      "old": "p",
+      "new": "state",
+      "original_type": "u8 *",
+      "evidence": "Current singleton0x38-byte state used throughout this accepted lifecycle;window handles and raw state/timing bytes remain unchanged."
+    },
+    {
+      "function_symbol": "CharaMake_StateStep",
+      "scope": "local:CharaMake_StateStep:line21",
+      "old": "r",
+      "new": "advanceInputBits",
+      "original_type": "s32",
+      "evidence": "Starts as Pad_GetPressed bits,can become1 only after valid Touch_GetPos;bit0 advances message page. Not a pure pad-only mask and no new input-validation guarantee."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "type",
+      "old": "S",
+      "new": "CharaMakeLoadDescriptorAccess",
+      "original_type": "struct S",
+      "evidence": "Private12-byte access record passed to UiDsl_InitLoadDescriptor/Submit;numeric descriptor fields and path pointer remain raw,not a new full resource structure."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "local:CharaMake_GetOrCreateState:line13",
+      "old": "s",
+      "new": "loadDescriptor",
+      "original_type": "S",
+      "evidence": "The same local passed by address to descriptor initialization and submission;all six declared fields retain original spellings/types."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "local:CharaMake_GetOrCreateState:line14",
+      "old": "p",
+      "new": "state",
+      "original_type": "u8 *",
+      "evidence": "Exact0x38-byte allocation/clear stored in the singleton;no null-safety or lifetime guarantee added."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "type",
+      "old": "A",
+      "new": "CharaMakeWindowConfigAccess",
+      "original_type": "struct A",
+      "evidence": "Private24-byte six-word configuration shared by the three current handlers;raw field+8 and every signed/sentinel value stay exact."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "type",
+      "old": "B",
+      "new": "CharaMakeWindowCreateArgs",
+      "original_type": "struct B",
+      "evidence": "Private12-byte argument record supplied to UiObj_Create;firstword zero remains opaque and original fields/types/order are retained."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:A.k",
+      "old": "k",
+      "new": "layoutSelector",
+      "original_type": "s32",
+      "evidence": "Whole s32 at+0 supplied as s[0] to UiElements_BuildFromLayout by all three handlers;raw numeric selectors1/2/3/4/6 unchanged."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:A.f4",
+      "old": "f4",
+      "new": "elementId",
+      "original_type": "s32",
+      "evidence": "Whole s32 at+4 consumed as s[1] by shared-image handler and UiElement_FindById;unused by other current handlers. No selection/category or validity promise."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:A.fc",
+      "old": "fc",
+      "new": "listElementId",
+      "original_type": "s32",
+      "evidence": "Whole s32 at+12 consumed as s[3] by list-window handler to find element whose+0x14 payload is the list;other current handlers ignore it."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:A.f10",
+      "old": "f10",
+      "new": "itemCallback",
+      "original_type": "void *",
+      "evidence": "Whole void* at+16 holds CharaMake_UpdateChoiceRowImages and is forwarded from s[4] to UiList_SetItemDrawCallback;original underdeclared function and callback types remain."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:A.f14",
+      "old": "f14",
+      "new": "state",
+      "original_type": "void *",
+      "evidence": "Whole void* at+20 holds the same0x38-byte CharaMake state;each handler copies s[5] into its existing private context slot."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:B.v",
+      "old": "v",
+      "new": "resourceHandle",
+      "original_type": "u32",
+      "evidence": "Whole u32 at+4 copies state[0],the UiDsl_SubmitLoadDescriptor result released by CharaMake_ReleaseState;no normalization or resource-ownership expansion."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:B.a",
+      "old": "a",
+      "new": "windowConfig",
+      "original_type": "A *",
+      "evidence": "Whole pointer at+8 points to localA shared window configuration;the pointed record remains a private partial-purpose configuration with exact24-byte layout."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "local:CharaMake_CreateWindows:line15",
+      "old": "b",
+      "new": "createArgs",
+      "original_type": "B",
+      "evidence": "Actual localB passed by address to all five UiObj_Create calls;the staged slot6 is not included in first-five-slot cleanup loops."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "local:CharaMake_CreateWindows:line16",
+      "old": "a",
+      "new": "windowConfig",
+      "original_type": "A",
+      "evidence": "Actual localA populated for each layout and passed via B.a;only slots1..4 are shown initially and raw sentinel fields remain."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateMessageText",
+      "scope": "local:CharaMake_UpdateMessageText:line10",
+      "old": "p",
+      "new": "messageWindow",
+      "original_type": "u8 *",
+      "evidence": "Existing context+0x14 handle used as the message window;NULL returns before element access. This slot can be filled by staged-window promotion."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateMessageText",
+      "scope": "local:CharaMake_UpdateMessageText:line11",
+      "old": "a",
+      "new": "singleTextElement",
+      "original_type": "u8 *",
+      "evidence": "UiElement_FindById returns element12 used by the single-or-null-string fallback;no line-count,layout-ownership or nonNULL guarantee."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateMessageText",
+      "scope": "local:CharaMake_UpdateMessageText:line11",
+      "old": "b",
+      "new": "firstSegmentElement",
+      "original_type": "u8 *",
+      "evidence": "UiElement_FindById returns element13 used when both encoded segments exist;no line-count,layout-ownership or nonNULL guarantee."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateMessageText",
+      "scope": "local:CharaMake_UpdateMessageText:line11",
+      "old": "c",
+      "new": "secondSegmentElement",
+      "original_type": "u8 *",
+      "evidence": "UiElement_FindById returns element14 used for the second segment;no line-count,layout-ownership or nonNULL guarantee."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateMessageText",
+      "scope": "local:CharaMake_UpdateMessageText:line12",
+      "old": "x",
+      "new": "messageText",
+      "original_type": "u32",
+      "evidence": "Msg_GetString result for the current u16 message ID;may be0 and then still passed to existing single-element fallback."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateMessageText",
+      "scope": "local:CharaMake_UpdateMessageText:line12",
+      "old": "y",
+      "new": "secondSegment",
+      "original_type": "u32",
+      "evidence": "Text_GetNextSegment result only when messageText nonzero;no count/termination or allocation claim."
+    },
+    {
+      "function_symbol": "CharaMake_ResetChoiceListPosition",
+      "scope": "local:CharaMake_ResetChoiceListPosition:line6",
+      "old": "p",
+      "new": "choiceWindow",
+      "original_type": "u8 *",
+      "evidence": "Context+0x10 window whose+0x7c holds the list;existing NULL guard and position-helper(0,0,0) call unchanged."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "local:CharaMake_ApplyChoiceResult:line18",
+      "old": "e",
+      "new": "resultRecord",
+      "original_type": "u8 *",
+      "evidence": "Exact SystemData table44 record pointer returned for indices0..26;first-byte comparison against choice key precedes four signed16-clamped additions and up to5flag writes. Unknown categories stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "local:CharaMake_ApplyChoiceResult:line19",
+      "old": "ta",
+      "new": "firstMessageId",
+      "original_type": "u16",
+      "evidence": "u16 loaded from0213745c with existing choice-dependent4-byte stride and stored to state+0x1c;UpdateMessageText reads it as message ID."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "local:CharaMake_ApplyChoiceResult:line19",
+      "old": "tb",
+      "new": "secondMessageId",
+      "original_type": "u16",
+      "evidence": "u16 loaded from0213745e with identical stride and stored to state+0x1e;0xffff sentinel and unchecked choice indexing unchanged."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "local:CharaMake_HandleSharedImageWindowMessage:line13",
+      "old": "x",
+      "new": "layoutHeader",
+      "original_type": "u8 *",
+      "evidence": "UiElements_BuildFromLayout result read only for rectangle fields at+4/+6/+8/+0xa;does not assert ownership beyond that existing view."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "local:CharaMake_HandleSharedImageWindowMessage:line14",
+      "old": "o",
+      "new": "imageElement",
+      "original_type": "u8 *",
+      "evidence": "UiElement_FindById result whose visibility/raw low-five-bit control and image polygon IDs are updated;no alpha or subtype policy added."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "local:CharaMake_HandleSharedImageWindowMessage:line17",
+      "old": "s",
+      "new": "windowConfig",
+      "original_type": "u32 *",
+      "evidence": "Message[2] supplies the exact six-word creation configuration;state pointer,layout selector and optional fields retain existing unchecked access/callback behavior."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceStepWindowMessage:line17",
+      "old": "s",
+      "new": "windowConfig",
+      "original_type": "u32 *",
+      "evidence": "Message[2] supplies the exact six-word creation configuration;state pointer,layout selector and optional fields retain existing unchecked access/callback behavior."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line23",
+      "old": "s",
+      "new": "windowConfig",
+      "original_type": "u32 *",
+      "evidence": "Message[2] supplies the exact six-word creation configuration;state pointer,layout selector and optional fields retain existing unchecked access/callback behavior."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "local:CharaMake_HandleSharedImageWindowMessage:line19",
+      "old": "k",
+      "new": "layoutSelector",
+      "original_type": "u32",
+      "evidence": "Copies windowConfig[0] into UiElements_BuildFromLayout;raw numeric layout selector,not an enum or gameplay category."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceStepWindowMessage:line19",
+      "old": "k",
+      "new": "layoutSelector",
+      "original_type": "u32",
+      "evidence": "Copies windowConfig[0] into UiElements_BuildFromLayout;raw numeric layout selector,not an enum or gameplay category."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line25",
+      "old": "k",
+      "new": "layoutSelector",
+      "original_type": "u32",
+      "evidence": "Copies windowConfig[0] into UiElements_BuildFromLayout;raw numeric layout selector,not an enum or gameplay category."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "type",
+      "old": "O",
+      "new": "ChoiceRowImageAccess",
+      "original_type": "struct O",
+      "evidence": "Private partial image record:raw8-byteprefix,opaque low8+middle14-bit spans,and separately proved visible bit22. No complete image extent is introduced."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "type",
+      "old": "D",
+      "new": "CharaMakeChoiceStateAccess",
+      "original_type": "struct D",
+      "evidence": "Private view of the same state:raw0x28 prefix,signed control byte,raw7bytes and two full signed32 event-flow flags. All partial spans/types/layout remain unchanged."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:O.b",
+      "old": "b",
+      "new": "visible",
+      "original_type": "u32",
+      "evidence": "Whole one-bit field at word+8 bit22 (absolute bit86),the same0x400000 bit explicitly cleared/set by current text/image visibility code;0/1 representation/type unchanged."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:D.f30",
+      "old": "f30",
+      "new": "choicePending",
+      "original_type": "s32",
+      "evidence": "Whole s32 at+0x30:initialized0,set1 before state11 waits,cleared0 by indexed choice event0x8001,and gates the first current-row image. No raw list flag/domain meanings are assigned."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:D.f34",
+      "old": "f34",
+      "new": "choiceSelected",
+      "original_type": "s32",
+      "evidence": "Whole s32 at+0x34:initialized0,set1 by event0x8001,cleared0 after advancing choice step,and gates second current-row image. No callback completion/lifetime guarantee."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "param:CharaMake_UpdateChoiceRowImages",
+      "old": "obj",
+      "new": "elements",
+      "original_type": "u8 *",
+      "evidence": "Second callback argument is the row element storage passed by UiList_DrawItems and consumed by UiElement_FindById;original u8* type stays."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "param:CharaMake_UpdateChoiceRowImages",
+      "old": "val",
+      "new": "itemIndex",
+      "original_type": "s32",
+      "evidence": "Fourth callback argument is the existing linear item index from UiList_DrawItems;compared with computed current index. Third unused s32 stays unchanged despite actual pointer operand."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "local:CharaMake_UpdateChoiceRowImages:line11",
+      "old": "p",
+      "new": "list",
+      "original_type": "u8 *",
+      "evidence": "Reads the same list payload at window+0x7c established by the list-window initializer;NULL branch still computes index0."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "local:CharaMake_UpdateChoiceRowImages:line12",
+      "old": "flag",
+      "new": "isCurrentItem",
+      "original_type": "s32",
+      "evidence": "Exactly the comparison itemIndex==computed current index;existing short-circuit guards and boolean-to-bit writes remain exact."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "local:CharaMake_UpdateChoiceRowImages:line13",
+      "old": "v",
+      "new": "currentItemIndex",
+      "original_type": "s32",
+      "evidence": "Computes signed16field0x9e*(0xa6+0xa4)+(0xa8+0xa2),or0 when list isNULL;no repair of dimensions/overflow/invalid index."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "local:CharaMake_UpdateChoiceRowImages:line14",
+      "old": "o",
+      "new": "image",
+      "original_type": "O *",
+      "evidence": "One variable receives row element0 then1 and is passed to image polygon-ID helpers;low-byte control and opaque middle flags remain raw."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "type",
+      "old": "P",
+      "new": "ChoiceListFlagAccess",
+      "original_type": "struct P",
+      "evidence": "Partial list status-word access view at+0xc4;raw signed4-bit and signed1-bit fields are intentionally not renamed or retyped."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line26",
+      "old": "x",
+      "new": "layoutHeader",
+      "original_type": "u8 *",
+      "evidence": "BuildFromLayout result used only for existing rectangle fields;NULL/header pointer behavior unchanged."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line27",
+      "old": "o",
+      "new": "listElement",
+      "original_type": "u8 *",
+      "evidence": "Element found by windowConfig[3];its+0x14 payload is stored as list. No new element subtype enum/ownership claim."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line42",
+      "old": "p",
+      "new": "list",
+      "original_type": "u8 *",
+      "evidence": "Distinct block-local declaration reading the same window+0x7c list pointer;exact line scope prevents conflating declarations."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line56",
+      "old": "p",
+      "new": "list",
+      "original_type": "u8 *",
+      "evidence": "Distinct block-local declaration reading the same window+0x7c list pointer;exact line scope prevents conflating declarations."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line43",
+      "old": "a",
+      "new": "padPressed",
+      "original_type": "s32",
+      "evidence": "Exact Pad_GetPressed result forwarded in its existing argument slot to UiList_HandleInput;no normalization or key-policy change."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line44",
+      "old": "b",
+      "new": "padRepeat",
+      "original_type": "s32",
+      "evidence": "Exact Pad_GetRepeat result forwarded in its existing argument slot to UiList_HandleInput;no normalization or key-policy change."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line45",
+      "old": "c",
+      "new": "padHeld",
+      "original_type": "s32",
+      "evidence": "Exact Pad_GetHeld result forwarded in its existing argument slot to UiList_HandleInput;no normalization or key-policy change."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line57",
+      "old": "fl",
+      "new": "currentListFlag",
+      "original_type": "s32",
+      "evidence": "Boolean test of raw signed1-bit P.f at+0xc4 bit4,or0 forNULL. Field itself stays opaque;not declared an input-state enum."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line58",
+      "old": "v",
+      "new": "choicePending",
+      "original_type": "s32",
+      "evidence": "Existing state+0x30 value compared with currentListFlag and passed unchanged to UiObj_SetHitTestEnabled;preserves full s32/raw-list-flag behavior."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line70",
+      "old": "d",
+      "new": "state",
+      "original_type": "u8 *",
+      "evidence": "Same state pointer stored at window+0x80;event0x8001 stores the selected byte at+0x22+step and flips+0x30/+0x34. Unchecked step and truncation remain."
+    }
+  ],
+  "selected_primary": 56,
+  "categories": {
+    "local": 38,
+    "type": 6,
+    "field": 10,
+    "param": 2
+  },
+  "productive_owners": 10,
+  "owner_counts": {
+    "CharaMake_StateStep": 2,
+    "CharaMake_GetOrCreateState": 3,
+    "CharaMake_CreateWindows": 11,
+    "CharaMake_UpdateMessageText": 6,
+    "CharaMake_ResetChoiceListPosition": 1,
+    "CharaMake_ApplyChoiceResult": 3,
+    "CharaMake_HandleSharedImageWindowMessage": 4,
+    "CharaMake_HandleChoiceStepWindowMessage": 2,
+    "CharaMake_HandleChoiceListWindowMessage": 13,
+    "CharaMake_UpdateChoiceRowImages": 11
+  },
+  "noops": [],
+  "held": [
+    {
+      "function_symbol": "CharaMake_StateStep",
+      "scope": "param:CharaMake_StateStep",
+      "old": "self",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_StateStep",
+      "scope": "local:CharaMake_StateStep:line20",
+      "old": "b1",
+      "type": "u8",
+      "reason": "Touch output bytes have no consumed coordinate role here;retain raw b0/b1 rather than invent selected-axis meaning."
+    },
+    {
+      "function_symbol": "CharaMake_StateStep",
+      "scope": "local:CharaMake_StateStep:line20",
+      "old": "b0",
+      "type": "u8",
+      "reason": "Touch output bytes have no consumed coordinate role here;retain raw b0/b1 rather than invent selected-axis meaning."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.x",
+      "old": "x",
+      "type": "u32",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.p",
+      "old": "p",
+      "type": "void *",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.a",
+      "old": "a",
+      "type": "u8",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.b",
+      "old": "b",
+      "type": "u8",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.c",
+      "old": "c",
+      "type": "u8",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.d",
+      "old": "d",
+      "type": "u8",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:A.f8",
+      "old": "f8",
+      "type": "s32",
+      "reason": "A.f8 is copied into a raw private field without decisive current role;B.z remains the raw zero first-word. No field-value enum is introduced."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:B.z",
+      "old": "z",
+      "type": "s32",
+      "reason": "A.f8 is copied into a raw private field without decisive current role;B.z remains the raw zero first-word. No field-value enum is introduced."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "param:CharaMake_CreateWindows",
+      "old": "self",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateMessageText",
+      "scope": "param:CharaMake_UpdateMessageText",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ResetChoiceListPosition",
+      "scope": "param:CharaMake_ResetChoiceListPosition",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "param:CharaMake_ApplyChoiceResult",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "local:CharaMake_ApplyChoiceResult:line15",
+      "old": "key",
+      "type": "s32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "local:CharaMake_ApplyChoiceResult:line16",
+      "old": "i",
+      "type": "s32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "local:CharaMake_ApplyChoiceResult:line17",
+      "old": "z",
+      "type": "s32",
+      "reason": "Existing useful/raw expression role retained;no meaningful expansion is forced."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "param:CharaMake_HandleSharedImageWindowMessage",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "param:CharaMake_HandleSharedImageWindowMessage",
+      "old": "msg",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "local:CharaMake_HandleSharedImageWindowMessage:line18",
+      "old": "id",
+      "type": "u32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "param:CharaMake_HandleChoiceStepWindowMessage",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "param:CharaMake_HandleChoiceStepWindowMessage",
+      "old": "msg",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceStepWindowMessage:line14",
+      "old": "x",
+      "type": "u8 *",
+      "reason": "x has mixed layout-header and image-element roles;do not assign one narrower role."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceStepWindowMessage:line18",
+      "old": "id",
+      "type": "u32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[8]",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:O.lo",
+      "old": "lo",
+      "type": "u32",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:O.mid",
+      "old": "mid",
+      "type": "u32",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:D.pad",
+      "old": "pad",
+      "type": "u8[40]",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:D.f28",
+      "old": "f28",
+      "type": "s8",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:D.pad2",
+      "old": "pad2",
+      "type": "u8[7]",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "param:CharaMake_UpdateChoiceRowImages",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "param:CharaMake_UpdateChoiceRowImages",
+      "old": "unused",
+      "type": "s32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "field:P.pad",
+      "old": "pad",
+      "type": "u8[196]",
+      "reason": "P.pad/P.pp/P.f remain a partial raw flag-word view;no whole-span or signed-bit interpretation."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "field:P.pp",
+      "old": "pp",
+      "type": "s32",
+      "reason": "P.pad/P.pp/P.f remain a partial raw flag-word view;no whole-span or signed-bit interpretation."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "field:P.f",
+      "old": "f",
+      "type": "s32",
+      "reason": "P.pad/P.pp/P.f remain a partial raw flag-word view;no whole-span or signed-bit interpretation."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "param:CharaMake_HandleChoiceListWindowMessage",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "param:CharaMake_HandleChoiceListWindowMessage",
+      "old": "msg",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line24",
+      "old": "id",
+      "type": "u32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    }
+  ],
+  "held_CLI_rows": 39,
+  "CLI_total": 95,
+  "associated_physical_tags_separate": 0,
+  "physical_tag_basis": "All6selectedtypes are anonymous typedefstruct declarations;no separately spelled record tag token in these6definitions. Root declaration CLI emits exactly1type row for each.",
+  "field_spans": [
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "record": "A",
+      "old": "k",
+      "new": "layoutSelector",
+      "type": "s32",
+      "original_record_declaration": "typedef struct { s32 k; s32 f4; s32 f8; s32 fc; void *f10; void *f14; } A;",
+      "whole_field_selected": true,
+      "byte_offset": 0,
+      "bytes": 4
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "record": "A",
+      "old": "f4",
+      "new": "elementId",
+      "type": "s32",
+      "original_record_declaration": "typedef struct { s32 k; s32 f4; s32 f8; s32 fc; void *f10; void *f14; } A;",
+      "whole_field_selected": true,
+      "byte_offset": 4,
+      "bytes": 4
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "record": "A",
+      "old": "fc",
+      "new": "listElementId",
+      "type": "s32",
+      "original_record_declaration": "typedef struct { s32 k; s32 f4; s32 f8; s32 fc; void *f10; void *f14; } A;",
+      "whole_field_selected": true,
+      "byte_offset": 12,
+      "bytes": 4
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "record": "A",
+      "old": "f10",
+      "new": "itemCallback",
+      "type": "void *",
+      "original_record_declaration": "typedef struct { s32 k; s32 f4; s32 f8; s32 fc; void *f10; void *f14; } A;",
+      "whole_field_selected": true,
+      "byte_offset": 16,
+      "bytes": 4
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "record": "A",
+      "old": "f14",
+      "new": "state",
+      "type": "void *",
+      "original_record_declaration": "typedef struct { s32 k; s32 f4; s32 f8; s32 fc; void *f10; void *f14; } A;",
+      "whole_field_selected": true,
+      "byte_offset": 20,
+      "bytes": 4
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "record": "B",
+      "old": "v",
+      "new": "resourceHandle",
+      "type": "u32",
+      "original_record_declaration": "typedef struct { s32 z; u32 v; A *a; } B;",
+      "whole_field_selected": true,
+      "byte_offset": 4,
+      "bytes": 4
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "record": "B",
+      "old": "a",
+      "new": "windowConfig",
+      "type": "A *",
+      "original_record_declaration": "typedef struct { s32 z; u32 v; A *a; } B;",
+      "whole_field_selected": true,
+      "byte_offset": 8,
+      "bytes": 4
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "record": "O",
+      "old": "b",
+      "new": "visible",
+      "type": "u32",
+      "original_record_declaration": "typedef struct { u8 pad[8]; u32 lo : 8; u32 mid : 14; u32 b : 1; } O;",
+      "whole_field_selected": true,
+      "storage_byte_offset": 8,
+      "storage_bytes": 4,
+      "bit_offset_in_word": 22,
+      "bit_width": 1,
+      "mask": "0x400000"
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "record": "D",
+      "old": "f30",
+      "new": "choicePending",
+      "type": "s32",
+      "original_record_declaration": "typedef struct { u8 pad[0x28]; s8 f28; u8 pad2[7]; s32 f30; s32 f34; } D;",
+      "whole_field_selected": true,
+      "byte_offset": 48,
+      "bytes": 4
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "record": "D",
+      "old": "f34",
+      "new": "choiceSelected",
+      "type": "s32",
+      "original_record_declaration": "typedef struct { u8 pad[0x28]; s8 f28; u8 pad2[7]; s32 f30; s32 f34; } D;",
+      "whole_field_selected": true,
+      "byte_offset": 52,
+      "bytes": 4
+    }
+  ],
+  "source_macro_definitions": 0,
+  "header_macro_definitions": [
+    "#define FFTA2_TYPES_H",
+    "\n#define TRUE 1",
+    "#define FALSE 0",
+    "#define NULL ((void *)0)"
+  ],
+  "private_type_capture_tokens_in_header_macros": 0,
+  "root_current_receipt": {
+    "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/receipt.json",
+    "sha256": "bd7d77239cf9ec924a709bba59e9738e1d8e8ed75df94a5e5627fb1d6728bd06",
+    "bytes": 7553
+  },
+  "source_models": {
+    "CharaMake_StateStep": {
+      "file": {
+        "path": "src/ov012/CharaMake_StateStep.c",
+        "sha256": "3219cd9bffd097c250ace302fd2310719911c2d2fae5eeb7ddf311d7d66a04e4",
+        "bytes": 3969
+      },
+      "source_text": "#include \"types.h\"\n\nextern u8 *data_ov012_021375c0;\nextern void CharaMake_GetOrCreateState(void);\nextern void CharaMake_DestroyWindows(u8 *);\nextern s32 CharaMake_PollWindowDestruction(u8 *);\nextern void CharaMake_ReleaseState(void);\nextern s32 UiResource_AreLoadsComplete(void);\nextern void CharaMake_CreateWindows(u8 *);\nextern void CharaMake_RequestWindowDestruction(u8 *);\nextern void CharaMake_ApplyChoiceResult(u8 *);\nextern void CharaMake_ResetChoiceListPosition(u8 *);\nextern void CharaMake_UpdateMessageText(u8 *);\nextern s32 Pad_GetPressed(void);\nextern u32 Touch_GetFlags(void);\nextern s32 Touch_GetPos(u8 *, u8 *);\n\nvoid CharaMake_StateStep(u32 *self) {\n    u8 *p = data_ov012_021375c0;\n    u8 b1, b0;\n    s32 r;\n    switch (self[2]) {\n    case 3:\n        CharaMake_GetOrCreateState();\n        self[2] = 6;\n        break;\n    case 5:\n        CharaMake_DestroyWindows(p);\n        self[2] = 4;\n        break;\n    case 4:\n        if (CharaMake_PollWindowDestruction(p) == 0) return;\n        CharaMake_ReleaseState();\n        self[2] = 1;\n        break;\n    case 6:\n        if (UiResource_AreLoadsComplete() == 0) return;\n        CharaMake_CreateWindows(p);\n        *(s8 *)(p + 0x28) = 0;\n        *(s8 *)(p + 0x2c) = 0;\n        self[2] = 7;\n        break;\n    case 7:\n        if (*(s8 *)(p + 0x2c) < 0x1f) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) + 1;\n        if (*(s8 *)(p + 0x2c) == 0x1f) self[2] = 0xa;\n        break;\n    case 8:\n        if (*(s8 *)(p + 0x2c) > 0) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) - 1;\n        if (*(s8 *)(p + 0x2c) > 0) return;\n        CharaMake_RequestWindowDestruction(p);\n        self[2] = 9;\n        break;\n    case 9:\n        if (CharaMake_PollWindowDestruction(p) == 0) return;\n        CharaMake_ApplyChoiceResult(p);\n        self[2] = 0xe;\n        break;\n    case 10:\n        if (*(s8 *)(p + 0x28) < 0x1f) *(s8 *)(p + 0x28) = *(s8 *)(p + 0x28) + 2;\n        if (*(s8 *)(p + 0x28) < 0x1f) return;\n        *(s8 *)(p + 0x28) = 0x1f;\n        *(u32 *)(p + 0x30) = 1;\n        self[2] = 0xb;\n        break;\n    case 11:\n        if (*(u32 *)(p + 0x30) != 0) return;\n        *(s16 *)(p + 0x2a) = 0;\n        self[2] = 0xc;\n        break;\n    case 12:\n        if (*(s16 *)(p + 0x2a) < 0x20) *(s16 *)(p + 0x2a) = *(s16 *)(p + 0x2a) + 1;\n        if (*(s16 *)(p + 0x2a) != 0x1f) return;\n        *(s8 *)(p + 0x28) = 0x1f;\n        self[2] = 0xd;\n        break;\n    case 13:\n        if (*(s8 *)(p + 0x28) > 0) *(s8 *)(p + 0x28) = *(s8 *)(p + 0x28) - 1;\n        if (*(s8 *)(p + 0x28) == 0) {\n            CharaMake_ResetChoiceListPosition(p);\n            p[0x26] = p[0x26] + 1;\n            *(u32 *)(p + 0x34) = 0;\n            *(s8 *)(p + 0x28) = 0;\n            self[2] = 0xa;\n        }\n        if (p[0x26] >= p[0x25]) self[2] = 8;\n        break;\n    case 14:\n        if (*(s8 *)(p + 0x2c) < 0x1f) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) + 2;\n        if (*(s8 *)(p + 0x2c) < 0x1f) return;\n        *(s8 *)(p + 0x2c) = 0x1f;\n        self[2] = 0x11;\n        break;\n    case 15:\n        if (*(s8 *)(p + 0x2c) > 0) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) - 2;\n        if (*(s8 *)(p + 0x2c) > 0) return;\n        *(s8 *)(p + 0x2c) = 0;\n        CharaMake_RequestWindowDestruction(p);\n        self[2] = 0x10;\n        break;\n    case 16:\n        if (CharaMake_PollWindowDestruction(p) != 0) self[2] = 5;\n        break;\n    case 17:\n        CharaMake_UpdateMessageText(p);\n        *(s16 *)(p + 0x2a) = 0;\n        self[2] = 0x12;\n        break;\n    case 18:\n        if (*(s16 *)(p + 0x2a) < 0x20) *(s16 *)(p + 0x2a) = *(s16 *)(p + 0x2a) + 1;\n        if (*(s16 *)(p + 0x2a) == 0x20) {\n            r = Pad_GetPressed();\n            if (Touch_GetFlags() & 2) {\n                if (Touch_GetPos(&b1, &b0) != 0) r = 1;\n            }\n            if (r & 1) {\n                p[0x27] = p[0x27] + 1;\n                self[2] = 0x11;\n            }\n        }\n        if (p[0x27] != 2) return;\n        CharaMake_UpdateMessageText(p);\n        self[2] = 0xf;\n        break;\n    }\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_StateStep.brief.txt",
+        "sha256": "cadc22f6b81ba7e4afc7a385d7a7147188e49248447a4454d213e3d73d0c9c0f",
+        "bytes": 494
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_StateStep.decls.tsv",
+        "sha256": "01816b525f54d4cd25e777147c2d02d9ced1dde302b04850022c3e5f21ba6607",
+        "bytes": 363
+      }
+    },
+    "CharaMake_GetOrCreateState": {
+      "file": {
+        "path": "src/ov012/CharaMake_GetOrCreateState.c",
+        "sha256": "9a2103f20ec82d9e347eb4ee99142050eb41510154e456d8dccc97b694158389",
+        "bytes": 923
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u32 x; void *p; u8 a; u8 b; u8 c; u8 d; } S;\n\nextern u8 *data_ov012_021375c0;\nextern u8 data_ov012_021375a0[];\nextern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);\nextern void MI_CpuFill8(void *, u32, u32);\nextern void UiDsl_InitLoadDescriptor(void *);\nextern u32 UiDsl_SubmitLoadDescriptor(void *);\n\nu8 *CharaMake_GetOrCreateState(void) {\n    S s;\n    u8 *p;\n    if (data_ov012_021375c0 == 0) {\n        p = Mem_AllocFromHeap(5, 0x38, 2, 1);\n        MI_CpuFill8(p, 0, 0x38);\n        UiDsl_InitLoadDescriptor(&s);\n        s.p = data_ov012_021375a0;\n        s.a = 2;\n        s.b = 1;\n        s.c = 3;\n        s.d = 2;\n        *(u32 *)p = UiDsl_SubmitLoadDescriptor(&s);\n        p[0x25] = 3;\n        p[0x26] = 0;\n        p[0x28] = 0;\n        p[0x27] = 0;\n        *(u32 *)(p + 0x30) = 0;\n        *(u32 *)(p + 0x34) = 0;\n        data_ov012_021375c0 = p;\n    }\n    return data_ov012_021375c0;\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_GetOrCreateState.brief.txt",
+        "sha256": "63318cb4f065016b8da03d4683bc6e247619876f2ca2f15f1d564dc27ca64943",
+        "bytes": 519
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_GetOrCreateState.decls.tsv",
+        "sha256": "27c8e92c270565037826dc8fc80548d40126d8fc316eddbd1bd593e6fecb1a72",
+        "bytes": 521
+      }
+    },
+    "CharaMake_CreateWindows": {
+      "file": {
+        "path": "src/ov012/CharaMake_CreateWindows.c",
+        "sha256": "9f733261e5bc8104aad8f3f069e716ac20723da71e5c693e37d7767f8d0f9778",
+        "bytes": 1438
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { s32 k; s32 f4; s32 f8; s32 fc; void *f10; void *f14; } A;\ntypedef struct { s32 z; u32 v; A *a; } B;\n\nextern void CharaMake_HandleSharedImageWindowMessage(void);\nextern void CharaMake_HandleChoiceStepWindowMessage(void);\nextern void CharaMake_UpdateChoiceRowImages(void);\nextern void CharaMake_HandleChoiceListWindowMessage(void);\nextern void MI_CpuFill8(void *, u32, u32);\nextern u32 UiObj_Create(s32, s32, void *, void *);\nextern void UiObj_ShowTree(u32);\n\nvoid CharaMake_CreateWindows(u32 *self) {\n    B b;\n    A a;\n    MI_CpuFill8(&a, 0, 0x18);\n    b.z = 0;\n    b.v = self[0];\n    b.a = &a;\n    a.f14 = self;\n    a.k = 1;\n    a.f4 = 0;\n    a.f8 = -1;\n    self[1] = UiObj_Create(0, 0x88, CharaMake_HandleSharedImageWindowMessage, &b);\n    a.k = 2;\n    a.f8 = -1;\n    self[2] = UiObj_Create(0, 0x88, CharaMake_HandleChoiceStepWindowMessage, &b);\n    a.k = 3;\n    a.f4 = 0;\n    a.f8 = -1;\n    self[3] = UiObj_Create(0, 0x88, CharaMake_HandleSharedImageWindowMessage, &b);\n    a.k = 4;\n    a.fc = 0;\n    a.f10 = CharaMake_UpdateChoiceRowImages;\n    a.f4 = -1;\n    a.f8 = -1;\n    self[4] = UiObj_Create(0, 0x1c8, CharaMake_HandleChoiceListWindowMessage, &b);\n    a.k = 6;\n    a.f4 = 0;\n    a.f8 = 0xc;\n    self[6] = UiObj_Create(0, 0x88, CharaMake_HandleSharedImageWindowMessage, &b);\n    UiObj_ShowTree(self[1]);\n    UiObj_ShowTree(self[2]);\n    UiObj_ShowTree(self[3]);\n    UiObj_ShowTree(self[4]);\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_CreateWindows.brief.txt",
+        "sha256": "2567c7a70b15e1a71c33223b0ebdc1e29f194f4c802cd58afd92888790a45a5d",
+        "bytes": 528
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_CreateWindows.decls.tsv",
+        "sha256": "387cff1c411b7d6f6cbfc795dee1e517829c352b93a435b51579f9f22a828b7c",
+        "bytes": 728
+      }
+    },
+    "CharaMake_UpdateMessageText": {
+      "file": {
+        "path": "src/ov012/CharaMake_UpdateMessageText.c",
+        "sha256": "8cc2b5df51f010df7539cd3fd55c4196571b885a5486900a115dbf6903de8ffc",
+        "bytes": 1115
+      },
+      "source_text": "#include \"types.h\"\n\nextern u8 *UiElement_FindById(u8 *, s32);\nextern void func_020b0458(u8 *, s32);\nextern u32 Msg_GetString(u32, s32, s32);\nextern u32 Text_GetNextSegment(u32);\nextern void UiText_SetString(u8 *, u32, s32);\n\nvoid CharaMake_UpdateMessageText(u8 *self) {\n    u8 *p = *(u8 **)(self + 0x14);\n    u8 *a, *b, *c;\n    u32 x, y;\n    if (p == 0) return;\n    a = UiElement_FindById(p + 0x24, 0xc);\n    *(u32 *)(a + 8) &= ~0x400000;\n    b = UiElement_FindById(p + 0x24, 0xd);\n    *(u32 *)(b + 8) &= ~0x400000;\n    c = UiElement_FindById(p + 0x24, 0xe);\n    *(u32 *)(c + 8) &= ~0x400000;\n    func_020b0458(a, 8);\n    func_020b0458(b, 8);\n    func_020b0458(c, 8);\n    y = 0;\n    if (((u16 *)(self + 0x1c))[self[0x27]] == 0xffff) return;\n    x = Msg_GetString(((u16 *)(self + 0x1c))[self[0x27]], 0, 0);\n    if (x != 0) y = Text_GetNextSegment(x);\n    if (x != 0 && y != 0) {\n        UiText_SetString(b, x, 0);\n        UiText_SetString(c, y, 0);\n        *(u32 *)(b + 8) |= 0x400000;\n        *(u32 *)(c + 8) |= 0x400000;\n    } else {\n        UiText_SetString(a, x, 0);\n        *(u32 *)(a + 8) |= 0x400000;\n    }\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_UpdateMessageText.brief.txt",
+        "sha256": "c986813f9e9c515b62d8f3957bb0180b735ad466381b43338a921fa52658b840",
+        "bytes": 541
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_UpdateMessageText.decls.tsv",
+        "sha256": "c4f2a936de62cab91519b0f7d910dbfbb83f99fcce0ac40732f2eec5e8c560e9",
+        "bytes": 603
+      }
+    },
+    "CharaMake_ResetChoiceListPosition": {
+      "file": {
+        "path": "src/ov012/CharaMake_ResetChoiceListPosition.c",
+        "sha256": "ab22c8712b0b6b2669f70984d0754a8f94a03ef5d3403f82056059712373b4b2",
+        "bytes": 228
+      },
+      "source_text": "#include \"types.h\"\n\nextern void func_020b3be0(u32, s32, s32, s32);\n\nvoid CharaMake_ResetChoiceListPosition(u8 *self) {\n    u8 *p = *(u8 **)(self + 0x10);\n    if (p == 0) return;\n    func_020b3be0(*(u32 *)(p + 0x7c), 0, 0, 0);\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_ResetChoiceListPosition.brief.txt",
+        "sha256": "ad701ff9170eabc1602d5bf298ffe063826692cac7b34747f168f91de7d52017",
+        "bytes": 528
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_ResetChoiceListPosition.decls.tsv",
+        "sha256": "724b12c19c755c2463afc97f550fc9b5a9bb040b5d9928368160cefd288b256b",
+        "bytes": 254
+      }
+    },
+    "CharaMake_ApplyChoiceResult": {
+      "file": {
+        "path": "src/ov012/CharaMake_ApplyChoiceResult.c",
+        "sha256": "25fd43c697984845f67c3029142a1011d56da60fee426a53307b5bc1bdb448d6",
+        "bytes": 1516
+      },
+      "source_text": "#include \"types.h\"\n\nextern const u16 data_ov012_0213745c[];\nextern const u16 data_ov012_0213745e[];\nextern void UiObj_ShowTree(u32);\nextern u8 *func_020cb8f8(s32);\nextern void func_020bd3a0(u32);\nextern void func_020bd3c0(u32);\nextern void func_020bd3e0(u32);\nextern void func_020bd400(u32);\nextern void SaveData_SetFlag(u32, s32);\n\n#pragma opt_propagation off\nvoid CharaMake_ApplyChoiceResult(u8 *self) {\n    s32 key;\n    s32 i;\n    s32 z;\n    u8 *e;\n    u16 ta, tb;\n    z = 0;\n    *(u32 *)(self + 0x14) = *(u32 *)(self + 0x18);\n    *(u32 *)(self + 0x18) = z;\n    UiObj_ShowTree(*(u32 *)(self + 0x14));\n    ta = data_ov012_0213745c[self[0x24] * 2];\n    tb = data_ov012_0213745e[self[0x24] * 2];\n    *(u16 *)(self + 0x1c) = ta;\n    *(u16 *)(self + 0x1e) = tb;\n    *(u16 *)(self + 0x20) = 0xffff;\n    key = z + self[0x22] * 100;\n    key += self[0x23] * 10;\n    key += self[0x24];\n    i = 0;\n    goto cond;\nbody:\n    e = func_020cb8f8(i);\n    if (e[0] == key) {\n        func_020bd3a0(e[3]);\n        func_020bd3c0(e[4]);\n        func_020bd3e0(e[1]);\n        func_020bd400(e[2]);\n        if (*(u16 *)(e + 6) != 0) SaveData_SetFlag(*(u16 *)(e + 6), 1);\n        if (*(u16 *)(e + 8) != 0) SaveData_SetFlag(*(u16 *)(e + 8), 1);\n        if (*(u16 *)(e + 0xa) != 0) SaveData_SetFlag(*(u16 *)(e + 0xa), 1);\n        if (*(u16 *)(e + 0xc) != 0) SaveData_SetFlag(*(u16 *)(e + 0xc), 1);\n        if (*(u16 *)(e + 0xe) != 0) SaveData_SetFlag(*(u16 *)(e + 0xe), 1);\n        return;\n    }\n    i++;\ncond:\n    if (i < 0x1b) goto body;\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_ApplyChoiceResult.brief.txt",
+        "sha256": "2405600cd80a98e302e8f43b457326cc6c21f9a0517d1c2c36a4e4544a767246",
+        "bytes": 497
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_ApplyChoiceResult.decls.tsv",
+        "sha256": "7b010a0dcda4884d242ade483d1901743e34b522d1947815022a9e17e50991b1",
+        "bytes": 604
+      }
+    },
+    "CharaMake_HandleSharedImageWindowMessage": {
+      "file": {
+        "path": "src/ov012/CharaMake_HandleSharedImageWindowMessage.c",
+        "sha256": "71a3dcbaf4ea169eedf7b68cac3c8d6b7f3c2a5f13e0b24b0c1d842bde9bdb4f",
+        "bytes": 1559
+      },
+      "source_text": "#include \"types.h\"\n\nextern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);\nextern u8 *UiElement_FindById(u8 *, u32);\nextern void UiElement_SetVisibleWithChildren(u8 *, u8);\nextern void func_020afbc0(u8 *, u8);\nextern void UiElement_UpdateImagePolygonIds(u8 *);\nextern void UiElement_ClearImagePolygonIds(u8 *);\nextern void UiObj_SetRect(u8 *, s32, s32, s32, s32);\nextern s32 Stub_ReturnZero(u8 *, s32);\n\ns32 CharaMake_HandleSharedImageWindowMessage(u8 *self, u32 *msg) {\n    u8 *x;\n    u8 *o;\n    switch (msg[0]) {\n    case 1: {\n        u32 *s = (u32 *)msg[2];\n        u32 id = msg[1];\n        u32 k;\n        *(u32 *)(self + 0x7c) = s[5];\n        *(u32 *)(self + 0x80) = s[1];\n        *(u32 *)(self + 0x84) = s[2];\n        k = s[0];\n        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;\n        o = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));\n        UiElement_SetVisibleWithChildren(o, 0);\n        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));\n        break;\n    }\n    case 8:\n        o = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));\n        UiElement_SetVisibleWithChildren(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0);\n        if (*(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0) {\n            func_020afbc0(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c));\n            UiElement_UpdateImagePolygonIds(o);\n        } else {\n            UiElement_ClearImagePolygonIds(o);\n        }\n        break;\n    default:\n        return Stub_ReturnZero(self, 0);\n    }\n    return 0;\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_HandleSharedImageWindowMessage.brief.txt",
+        "sha256": "d03f980f50e38386ab1a023b75b3ef838ef7c452539aeccd39e9e7e4ce2f80d4",
+        "bytes": 602
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_HandleSharedImageWindowMessage.decls.tsv",
+        "sha256": "96126090c5de878d79f1493f41f349e400099baf1ba461a83a688be5cbe036ee",
+        "bytes": 796
+      }
+    },
+    "CharaMake_HandleChoiceStepWindowMessage": {
+      "file": {
+        "path": "src/ov012/CharaMake_HandleChoiceStepWindowMessage.c",
+        "sha256": "644eb6ae8e97c819f2f0a693acef341779a9ddb568990d95fcbbb6005e70ff0c",
+        "bytes": 2306
+      },
+      "source_text": "#pragma opt_lifetimes off\n#include \"types.h\"\n\nextern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);\nextern u8 *UiElement_FindById(u8 *, u32);\nextern void UiElement_SetVisibleWithChildren(u8 *, u8);\nextern void func_020afbc0(u8 *, u8);\nextern void UiElement_UpdateImagePolygonIds(u8 *);\nextern void UiElement_ClearImagePolygonIds(u8 *);\nextern void UiObj_SetRect(u8 *, s32, s32, s32, s32);\nextern s32 Stub_ReturnZero(u8 *, s32);\n\ns32 CharaMake_HandleChoiceStepWindowMessage(u8 *self, u32 *msg) {\n    u8 *x;\n    switch (msg[0]) {\n    case 1: {\n        u32 *s = (u32 *)msg[2];\n        u32 id = msg[1];\n        u32 k;\n        *(u32 *)(self + 0x7c) = s[5];\n        k = s[0];\n        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;\n        UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 0), 0);\n        UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 2), 0);\n        UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 4), 0);\n        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));\n        break;\n    }\n    case 8:\n        x = UiElement_FindById(self + 0x24, 0);\n        UiElement_SetVisibleWithChildren(x, (*(u8 **)(self + 0x7c))[0x26] == 2);\n        if ((*(u8 **)(self + 0x7c))[0x26] == 2) {\n            func_020afbc0(x, (*(u8 **)(self + 0x7c))[0x28]);\n            UiElement_UpdateImagePolygonIds(x);\n        } else {\n            UiElement_ClearImagePolygonIds(x);\n        }\n        x = UiElement_FindById(self + 0x24, 2);\n        UiElement_SetVisibleWithChildren(x, (*(u8 **)(self + 0x7c))[0x26] == 1);\n        if ((*(u8 **)(self + 0x7c))[0x26] == 1) {\n            func_020afbc0(x, (*(u8 **)(self + 0x7c))[0x28]);\n            UiElement_UpdateImagePolygonIds(x);\n        } else {\n            UiElement_ClearImagePolygonIds(x);\n        }\n        x = UiElement_FindById(self + 0x24, 4);\n        UiElement_SetVisibleWithChildren(x, (*(u8 **)(self + 0x7c))[0x26] == 0);\n        if ((*(u8 **)(self + 0x7c))[0x26] == 0) {\n            func_020afbc0(x, (*(u8 **)(self + 0x7c))[0x28]);\n            UiElement_UpdateImagePolygonIds(x);\n        } else {\n            UiElement_ClearImagePolygonIds(x);\n        }\n        break;\n    default:\n        return Stub_ReturnZero(self, 0);\n    }\n    return 0;\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_HandleChoiceStepWindowMessage.brief.txt",
+        "sha256": "e1190f2f3d02b6e2cd0295b97b7a2188f8a4ef922bc741b337063c9654d8c740",
+        "bytes": 602
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_HandleChoiceStepWindowMessage.decls.tsv",
+        "sha256": "94ec15f10c6cb8fae33dd6d6eafbfdd13d7d833736687d7b9af86daa17327569",
+        "bytes": 681
+      }
+    },
+    "CharaMake_UpdateChoiceRowImages": {
+      "file": {
+        "path": "src/ov012/CharaMake_UpdateChoiceRowImages.c",
+        "sha256": "78a38b2caaf12888f2ee633bd76f21d844d67d0a8e1bea84077fdf0a2c5db23e",
+        "bytes": 1066
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[8]; u32 lo : 8; u32 mid : 14; u32 b : 1; } O;\ntypedef struct { u8 pad[0x28]; s8 f28; u8 pad2[7]; s32 f30; s32 f34; } D;\n\nextern O *UiElement_FindById(u8 *, s32);\nextern void UiImage_UpdatePolygonId(O *);\nextern void UiImage_ClearPolygonId(O *);\n\ns32 CharaMake_UpdateChoiceRowImages(u8 *self, u8 *obj, s32 unused, s32 val) {\n    u8 *p = *(u8 **)(self + 0x7c);\n    s32 flag = 0;\n    s32 v;\n    O *o;\n    if (p == 0) {\n        v = 0;\n    } else {\n        v = *(s16 *)(p + 0x9e) * (*(s16 *)(p + 0xa6) + *(s16 *)(p + 0xa4))\n            + (*(s16 *)(p + 0xa8) + *(s16 *)(p + 0xa2));\n    }\n    if (val == v) flag = 1;\n    o = UiElement_FindById(obj, 0);\n    o->b = flag && ((D *)*(u8 **)(self + 0x80))->f30 != 0;\n    o = UiElement_FindById(obj, 1);\n    o->b = flag && ((D *)*(u8 **)(self + 0x80))->f34 != 0;\n    if (flag && ((D *)*(u8 **)(self + 0x80))->f34 != 0) {\n        o->lo = ((D *)*(u8 **)(self + 0x80))->f28 & 0x1f;\n        UiImage_UpdatePolygonId(o);\n    } else {\n        UiImage_ClearPolygonId(o);\n    }\n    return 1;\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_UpdateChoiceRowImages.brief.txt",
+        "sha256": "6cdec60d60e16fdb5bf3099636ddacd4defa1b52b23cdbbad0ed580a997e50fa",
+        "bytes": 560
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_UpdateChoiceRowImages.decls.tsv",
+        "sha256": "298321810982662209cd416e3d1ffe86ea32c2a8d8a141589948c94f27445566",
+        "bytes": 1301
+      }
+    },
+    "CharaMake_HandleChoiceListWindowMessage": {
+      "file": {
+        "path": "src/ov012/CharaMake_HandleChoiceListWindowMessage.c",
+        "sha256": "a046f3d6e9d47efb3e4aea61f8038b5043006a2dccdfb3923d382859c3cf0326",
+        "bytes": 2802
+      },
+      "source_text": "#include \"types.h\"\n\ntypedef struct { u8 pad[0xc4]; s32 pp : 4; s32 f : 1; } P;\n\nextern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);\nextern u8 *UiElement_FindById(u8 *, u32);\nextern void UiList_SetItemDrawCallback(u8 *, u32);\nextern void UiObj_SetHitTestEnabled(u8 *, s32);\nextern void UiObj_SetRect(u8 *, s32, s32, s32, s32);\nextern void UiList_InitHitRects(u8 *, u8 *, s32, s32);\nextern s32 Pad_GetPressed(void);\nextern s32 Pad_GetRepeat(void);\nextern s32 Pad_GetHeld(void);\nextern s32 Touch_GetFlags(void);\nextern void UiList_HandleInput(u8 *, s32, s32, s32, s32);\nextern void HitRects_Register(u8 *);\nextern void HitRects_Unregister(u8 *);\nextern s32 Stub_ReturnZero(u8 *, s32);\n\ns32 CharaMake_HandleChoiceListWindowMessage(u8 *self, u32 *msg) {\n    switch (msg[0]) {\n    case 1: {\n        u32 *s = (u32 *)msg[2];\n        u32 id = msg[1];\n        u32 k;\n        u8 *x;\n        u8 *o;\n        *(u32 *)(self + 0x80) = s[5];\n        k = s[0];\n        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;\n        o = UiElement_FindById(self + 0x24, s[3]);\n        *(u32 *)(self + 0x7c) = *(u32 *)(o + 0x14);\n        if (s[4] != 0) UiList_SetItemDrawCallback(*(u8 **)(self + 0x7c), s[4]);\n        UiObj_SetHitTestEnabled(*(u8 **)(self + 0x7c), 0);\n        if (*(u8 **)(self + 0x7c) != 0) *(s8 *)(*(u8 **)(self + 0x7c) + 0xb8) = -1;\n        if (*(u8 **)(self + 0x7c) != 0) *(s8 *)(*(u8 **)(self + 0x7c) + 0xba) = -1;\n        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));\n        UiList_InitHitRects(*(u8 **)(self + 0x7c), self + 0x84, 0, 0);\n        break;\n    }\n    case 12: {\n        u8 *p = *(u8 **)(self + 0x7c);\n        s32 a = Pad_GetPressed();\n        s32 b = Pad_GetRepeat();\n        s32 c = Pad_GetHeld();\n        UiList_HandleInput(p, a, b, c, Touch_GetFlags());\n        break;\n    }\n    case 5:\n        HitRects_Register(self + 0x84);\n        break;\n    case 4:\n        HitRects_Unregister(self + 0x84);\n        break;\n    case 8: {\n        u8 *p = *(u8 **)(self + 0x7c);\n        s32 fl;\n        s32 v;\n        if (p != 0) fl = ((P *)p)->f != 0;\n        else fl = 0;\n        v = *(s32 *)(*(u8 **)(self + 0x80) + 0x30);\n        if (v != fl) UiObj_SetHitTestEnabled(p, v);\n        break;\n    }\n    case 13:\n        switch (msg[1]) {\n        case 0x8000:\n            break;\n        case 0x8001: {\n            u8 *d = *(u8 **)(self + 0x80);\n            (d + d[0x26])[0x22] = msg[2];\n            UiObj_SetHitTestEnabled(*(u8 **)(self + 0x7c), 0);\n            *(s32 *)(*(u8 **)(self + 0x80) + 0x30) = 0;\n            *(s32 *)(*(u8 **)(self + 0x80) + 0x34) = 1;\n            break;\n        }\n        case 0x8002:\n            break;\n        }\n        break;\n    default:\n        return Stub_ReturnZero(self, 0);\n    }\n    return 0;\n}\n",
+      "brief": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_HandleChoiceListWindowMessage.brief.txt",
+        "sha256": "63345412b112c3a15a342206f10e0e868a3b4ba58980c25d9a7f3b23d97414d2",
+        "bytes": 560
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/current/CharaMake_HandleChoiceListWindowMessage.decls.tsv",
+        "sha256": "3052eb21891408f22761393a4013ced5b022ee716983878b6f260257e8e1621c",
+        "bytes": 1811
+      }
+    }
+  },
+  "prior_global_contracts": {
+    "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_contract_proofs.json",
+    "sha256": "d09de20de399176176088bc21e256ebecc8becccd862678fcb45513251bc280b",
+    "bytes": 120542
+  },
+  "prior_global_metadata": {
+    "path": "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_final_metadata.json",
+    "sha256": "e7ac165c567474f28195be9a63c124c04a9a77dcd5fac87b5ff85d876b0b9682",
+    "bytes": 3019
+  },
+  "shortlist_stage": {
+    "path": "build/research/names/naming-pass1/charamake_scope_shortlist_review8/final_completion.json",
+    "sha256": "1e13a2761a5c8c8e42a83f77c345202a6983935abda9906a44af35d1470af4e9",
+    "bytes": 1424
+  },
+  "current_registry": {
+    "path": "tools/renames.txt",
+    "sha256": "5f7ef07611487c78673dc0887299128b38e2d06917b69d5807bfb8dd2a243090",
+    "bytes": 135960
+  },
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "27daa9e93baaa9fd734cd080cbdac768264d00e3fabb3ac105e851cee3be25b2",
+    "bytes": 583681
+  },
+  "canonical_map_screen": [
+    {
+      "file": {
+        "path": "docs/research/names/actor_locals_01_map.tsv",
+        "sha256": "04650a16db88edea3ef8839071c7148d6bb56445adc0c977a267e03bc2198555",
+        "bytes": 119153
+      },
+      "rows": 214
+    },
+    {
+      "file": {
+        "path": "docs/research/names/actor_locals_02_map.tsv",
+        "sha256": "f6bfe1111300bc44b0d59d8949bcba5c8ca7951d240286b5453a192089bfd90f",
+        "bytes": 61969
+      },
+      "rows": 120
+    },
+    {
+      "file": {
+        "path": "docs/research/names/auction_locals_01_map.tsv",
+        "sha256": "6b477a0c203720b0b877af2ae6813cd990ad63bf2200df0a3d73cf3a903b97d5",
+        "bytes": 71745
+      },
+      "rows": 119
+    },
+    {
+      "file": {
+        "path": "docs/research/names/auction_locals_02_map.tsv",
+        "sha256": "a5209ffdc535f7ef8f08e531de429dd254a69778fea3bbf0997014704e2692fd",
+        "bytes": 96118
+      },
+      "rows": 145
+    },
+    {
+      "file": {
+        "path": "docs/research/names/clan_pub_locals_01_map.tsv",
+        "sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+        "bytes": 14283
+      },
+      "rows": 68
+    },
+    {
+      "file": {
+        "path": "docs/research/names/efx_curve_locals_02_map.tsv",
+        "sha256": "03b5b93c5321c8b6130fa57bc5b695c9f586df26d13abe5c39d90b3b9e2a7647",
+        "bytes": 37711
+      },
+      "rows": 92
+    },
+    {
+      "file": {
+        "path": "docs/research/names/efx_element_locals_01_map.tsv",
+        "sha256": "91b8ae0cf4a6aa915a1a6e64d51f6579b4c7ee63b0584f6521483d37f72a23c2",
+        "bytes": 8660
+      },
+      "rows": 34
+    },
+    {
+      "file": {
+        "path": "docs/research/names/efx_locals_01_map.tsv",
+        "sha256": "0899ba05e3247ebbfba6e217110652391dc7d7cf0f4559979ee4ecf56e582b25",
+        "bytes": 72190
+      },
+      "rows": 133
+    },
+    {
+      "file": {
+        "path": "docs/research/names/efx_locals_02_map.tsv",
+        "sha256": "5825c7ec2be5d88c4c8ba14a4ab07a9f73c4af4f380f3dd4b3282c3e121fd658",
+        "bytes": 91295
+      },
+      "rows": 191
+    },
+    {
+      "file": {
+        "path": "docs/research/names/efx_locals_03_map.tsv",
+        "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+        "bytes": 43859
+      },
+      "rows": 125
+    },
+    {
+      "file": {
+        "path": "docs/research/names/efx_node_locals_03_map.tsv",
+        "sha256": "31dd05ced10b4043c5cb9dd61b80b77ff83ec64a6ecfcc3dd83a3cf7d138718b",
+        "bytes": 78805
+      },
+      "rows": 96
+    },
+    {
+      "file": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "rows": 149
+    },
+    {
+      "file": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "rows": 61
+    },
+    {
+      "file": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "rows": 84
+    },
+    {
+      "file": {
+        "path": "docs/research/names/item_selector_locals_01_map.tsv",
+        "sha256": "99a18ebf6a80bc144e65610d74c518a19baefff868ee9306dc296aa59fc2c961",
+        "bytes": 214806
+      },
+      "rows": 261
+    },
+    {
+      "file": {
+        "path": "docs/research/names/locals_heap_map.tsv",
+        "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+        "bytes": 8290
+      },
+      "rows": 43
+    },
+    {
+      "file": {
+        "path": "docs/research/names/map_locals_01_map.tsv",
+        "sha256": "0056de91cb7154f273937cc68a2aadce0e3e8f3decd97604c7013ace0a674357",
+        "bytes": 118475
+      },
+      "rows": 223
+    },
+    {
+      "file": {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "bytes": 135622
+      },
+      "rows": 264
+    },
+    {
+      "file": {
+        "path": "docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "bytes": 150480
+      },
+      "rows": 217
+    },
+    {
+      "file": {
+        "path": "docs/research/names/overlay_locals_01_map.tsv",
+        "sha256": "b4538d4374924eec6ec636892f4aa724ff984e718a436fd094d5bc5fc28eeb38",
+        "bytes": 59452
+      },
+      "rows": 115
+    },
+    {
+      "file": {
+        "path": "docs/research/names/render_locals_01_map.tsv",
+        "sha256": "ae726d4d012a828bcf1700cf41464cd8a068e3869bf8c77552524291a9cbcb50",
+        "bytes": 75434
+      },
+      "rows": 230
+    },
+    {
+      "file": {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "bytes": 140541
+      },
+      "rows": 228
+    },
+    {
+      "file": {
+        "path": "docs/research/names/runtime_locals_01_map.tsv",
+        "sha256": "e055cf39010c9bc75a8379c4d01b7addfc3f803a4943b14d7b203d576e5cc3a5",
+        "bytes": 375
+      },
+      "rows": 1
+    },
+    {
+      "file": {
+        "path": "docs/research/names/save_menu_locals_01_map.tsv",
+        "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+        "bytes": 10542
+      },
+      "rows": 66
+    },
+    {
+      "file": {
+        "path": "docs/research/names/script_locals_02_map.tsv",
+        "sha256": "e59b3aeb4b68c4819d2da873f5a9c280814d3b4a145fdd93a985a25a16ad0f27",
+        "bytes": 88491
+      },
+      "rows": 149
+    },
+    {
+      "file": {
+        "path": "docs/research/names/sdk_locals_01_map.tsv",
+        "sha256": "fb5dc68bf1e912542b5ee231a8dd69d0365d85a32bda1cb8152397ad84927dd8",
+        "bytes": 21404
+      },
+      "rows": 166
+    },
+    {
+      "file": {
+        "path": "docs/research/names/sdk_locals_02_map.tsv",
+        "sha256": "b3bf2167c3dd688770ca4cf697cc77ff84db4aa630e0d47f4814fcd5c4f8af10",
+        "bytes": 26132
+      },
+      "rows": 181
+    },
+    {
+      "file": {
+        "path": "docs/research/names/sdk_locals_03_map.tsv",
+        "sha256": "bde714847bb559061c6f6371d951c86fab9e74efe3edb1ab3cab501d37319578",
+        "bytes": 104295
+      },
+      "rows": 196
+    },
+    {
+      "file": {
+        "path": "docs/research/names/sound_locals_01_map.tsv",
+        "sha256": "c71399f5b307e1345b98b9fd234a66c8bf6a8ac4e3afe36db49570b1feb13598",
+        "bytes": 134846
+      },
+      "rows": 263
+    },
+    {
+      "file": {
+        "path": "docs/research/names/sound_locals_02_map.tsv",
+        "sha256": "ea35cf47e94eeaa8f37e76dc590dffcca84b4ca8a1cbbb5f86a224c2449cda2f",
+        "bytes": 71930
+      },
+      "rows": 153
+    },
+    {
+      "file": {
+        "path": "docs/research/names/transform_locals_01_map.tsv",
+        "sha256": "4ebb67d8ac4092b4f1971a4368eadb4886440d1257834a23109445dff8645977",
+        "bytes": 78752
+      },
+      "rows": 168
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "rows": 310
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ui_locals_02_map.tsv",
+        "sha256": "11cfd3c681942cc2908c097e3711203c10f44cc6488d1309ab8dd3498dcf265d",
+        "bytes": 24008
+      },
+      "rows": 146
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ui_locals_03_map.tsv",
+        "sha256": "ee1db51ccb296d6096a28f9b6457f38c8a4af150ae566b6292f4104458e330fe",
+        "bytes": 84095
+      },
+      "rows": 444
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ui_locals_04_map.tsv",
+        "sha256": "110b8eb19c951cc545ce19fcc06f2691091adbe95409c40994d08231e0204ec7",
+        "bytes": 59157
+      },
+      "rows": 275
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ui_locals_05_map.tsv",
+        "sha256": "dbe901650e697a7c7a13d11ee6ebea6be8aa094db8fd03310724069fc3b45eb5",
+        "bytes": 29734
+      },
+      "rows": 135
+    },
+    {
+      "file": {
+        "path": "docs/research/names/unit_locals_02_map.tsv",
+        "sha256": "41abb5e2a1655c70626b50c1f8f61399f62adb54d0739e590ea0e207462dccaa",
+        "bytes": 41438
+      },
+      "rows": 154
+    },
+    {
+      "file": {
+        "path": "docs/research/names/unit_locals_03_map.tsv",
+        "sha256": "5111227a790ced1a7fa064b0404af7fd6b87224dc9575ebf9203c5b257d02e6c",
+        "bytes": 16978
+      },
+      "rows": 67
+    },
+    {
+      "file": {
+        "path": "docs/research/names/unit_locals_04_map.tsv",
+        "sha256": "db0ced0bdd81cf4aabddc982f1868e3139171e16955aef65e64d7cd5c38a1f57",
+        "bytes": 56400
+      },
+      "rows": 161
+    },
+    {
+      "file": {
+        "path": "docs/research/names/unit_locals_05_map.tsv",
+        "sha256": "e4a4194290d0c59ab1dbc691e554b389667455fcde8ae64e6df3ea4f4ccadce8",
+        "bytes": 72902
+      },
+      "rows": 200
+    },
+    {
+      "file": {
+        "path": "docs/research/names/unit_locals_06_map.tsv",
+        "sha256": "5dc2e3c424bbb6d088631044acfd9faa8529c5e5794c2634d66cf67ecd4568b9",
+        "bytes": 33773
+      },
+      "rows": 151
+    },
+    {
+      "file": {
+        "path": "docs/research/names/unit_locals_07_map.tsv",
+        "sha256": "3c9f7548c28874d3f78bb33078f9f78cc50405474aff2393d06813bc36de0df2",
+        "bytes": 61558
+      },
+      "rows": 242
+    },
+    {
+      "file": {
+        "path": "docs/research/names/unit_locals_08_map.tsv",
+        "sha256": "bf3207dee780d72e547a4d745b56c1a75bf85916e80277d9cb7c9314898ab71c",
+        "bytes": 87766
+      },
+      "rows": 378
+    },
+    {
+      "file": {
+        "path": "docs/research/names/unit_locals_09_map.tsv",
+        "sha256": "fea6597493c99cfd75da659b5f87e1b255736d2eaaefc4eac7aab37b8c1b2819",
+        "bytes": 139000
+      },
+      "rows": 359
+    },
+    {
+      "file": {
+        "path": "docs/research/names/vm_locals_01_map.tsv",
+        "sha256": "067ab5e7f7de3dc29414cc449b28ae7dd247ca75bf2fae7d269dd1cf4ed62502",
+        "bytes": 42554
+      },
+      "rows": 180
+    },
+    {
+      "file": {
+        "path": "docs/research/names/worldmap_locals_01_map.tsv",
+        "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+        "bytes": 24753
+      },
+      "rows": 153
+    }
+  ],
+  "canonical_map_count": 46,
+  "canonical_primary_rows": 7910,
+  "selected_owner_prior_rows": [],
+  "identifier_only_boundaries": [
+    "No new record/global/alias/type repair;only existing declarations and their target-bound spellings would change after approval.",
+    "No source file/proposed variant/AST/native/compiler/cache/Git writer executed by author.",
+    "First5handle slots vs staged6,rawstates/timerunits,savedbyteadditions,unknownlow5control,partialpads/flags and unused ABI operands retained.",
+    "Root must independently resolve actual member/declaration/type targets,spelling captures,inverse and canonical ABI/layout on exact approved map before production."
+  ],
+  "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+}

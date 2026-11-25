@@ -1,0 +1,280 @@
+{
+  "retained": [
+    {
+      "function_symbol": "CharaMake_StateStep",
+      "scope": "param:CharaMake_StateStep",
+      "old": "self",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_StateStep",
+      "scope": "local:CharaMake_StateStep:line20",
+      "old": "b1",
+      "type": "u8",
+      "reason": "Touch output bytes have no consumed coordinate role here;retain raw b0/b1 rather than invent selected-axis meaning."
+    },
+    {
+      "function_symbol": "CharaMake_StateStep",
+      "scope": "local:CharaMake_StateStep:line20",
+      "old": "b0",
+      "type": "u8",
+      "reason": "Touch output bytes have no consumed coordinate role here;retain raw b0/b1 rather than invent selected-axis meaning."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.x",
+      "old": "x",
+      "type": "u32",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.p",
+      "old": "p",
+      "type": "void *",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.a",
+      "old": "a",
+      "type": "u8",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.b",
+      "old": "b",
+      "type": "u8",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.c",
+      "old": "c",
+      "type": "u8",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_GetOrCreateState",
+      "scope": "field:S.d",
+      "old": "d",
+      "type": "u8",
+      "reason": "Descriptor field numeric/type/path role not fully closed in this scope evidence;all six fields stay raw."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:A.f8",
+      "old": "f8",
+      "type": "s32",
+      "reason": "A.f8 is copied into a raw private field without decisive current role;B.z remains the raw zero first-word. No field-value enum is introduced."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "field:B.z",
+      "old": "z",
+      "type": "s32",
+      "reason": "A.f8 is copied into a raw private field without decisive current role;B.z remains the raw zero first-word. No field-value enum is introduced."
+    },
+    {
+      "function_symbol": "CharaMake_CreateWindows",
+      "scope": "param:CharaMake_CreateWindows",
+      "old": "self",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateMessageText",
+      "scope": "param:CharaMake_UpdateMessageText",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ResetChoiceListPosition",
+      "scope": "param:CharaMake_ResetChoiceListPosition",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "param:CharaMake_ApplyChoiceResult",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "local:CharaMake_ApplyChoiceResult:line15",
+      "old": "key",
+      "type": "s32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "local:CharaMake_ApplyChoiceResult:line16",
+      "old": "i",
+      "type": "s32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_ApplyChoiceResult",
+      "scope": "local:CharaMake_ApplyChoiceResult:line17",
+      "old": "z",
+      "type": "s32",
+      "reason": "Existing useful/raw expression role retained;no meaningful expansion is forced."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "param:CharaMake_HandleSharedImageWindowMessage",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "param:CharaMake_HandleSharedImageWindowMessage",
+      "old": "msg",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleSharedImageWindowMessage",
+      "scope": "local:CharaMake_HandleSharedImageWindowMessage:line18",
+      "old": "id",
+      "type": "u32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "param:CharaMake_HandleChoiceStepWindowMessage",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "param:CharaMake_HandleChoiceStepWindowMessage",
+      "old": "msg",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceStepWindowMessage:line14",
+      "old": "x",
+      "type": "u8 *",
+      "reason": "x has mixed layout-header and image-element roles;do not assign one narrower role."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceStepWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceStepWindowMessage:line18",
+      "old": "id",
+      "type": "u32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[8]",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:O.lo",
+      "old": "lo",
+      "type": "u32",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:O.mid",
+      "old": "mid",
+      "type": "u32",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:D.pad",
+      "old": "pad",
+      "type": "u8[40]",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:D.f28",
+      "old": "f28",
+      "type": "s8",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "field:D.pad2",
+      "old": "pad2",
+      "type": "u8[7]",
+      "reason": "Padding/partial spans and raw low8+middle14-bit control words or signed control byte have no whole-role proof."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "param:CharaMake_UpdateChoiceRowImages",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_UpdateChoiceRowImages",
+      "scope": "param:CharaMake_UpdateChoiceRowImages",
+      "old": "unused",
+      "type": "s32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "field:P.pad",
+      "old": "pad",
+      "type": "u8[196]",
+      "reason": "P.pad/P.pp/P.f remain a partial raw flag-word view;no whole-span or signed-bit interpretation."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "field:P.pp",
+      "old": "pp",
+      "type": "s32",
+      "reason": "P.pad/P.pp/P.f remain a partial raw flag-word view;no whole-span or signed-bit interpretation."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "field:P.f",
+      "old": "f",
+      "type": "s32",
+      "reason": "P.pad/P.pp/P.f remain a partial raw flag-word view;no whole-span or signed-bit interpretation."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "param:CharaMake_HandleChoiceListWindowMessage",
+      "old": "self",
+      "type": "u8 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "param:CharaMake_HandleChoiceListWindowMessage",
+      "old": "msg",
+      "type": "u32 *",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    },
+    {
+      "function_symbol": "CharaMake_HandleChoiceListWindowMessage",
+      "scope": "local:CharaMake_HandleChoiceListWindowMessage:line24",
+      "old": "id",
+      "type": "u32",
+      "reason": "Already useful identity/index/message spelling or deliberately unused ABI operand;no cosmetic expansion."
+    }
+  ],
+  "noops": [],
+  "selected_primary": 56,
+  "productive_owners": 10
+}

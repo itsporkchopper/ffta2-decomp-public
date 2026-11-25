@@ -1,0 +1,44 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "01c8e184ee52b0e7e7684133a5d898e8a1df144bf0cf005be8eff139ec641c95",
+  "verdict_sha256": "6a5611db7c7f641054719b2d5ca2b9d6c82f5c0be9b7a2048eb50d3158b9b1e1",
+  "preceding_receipt_sha256": "461ff7d8074faab3dfe4f6826f77ca91edbfa537740e252900bd003f907149c1",
+  "originals": {
+    "src/ov012/CharaMake_StateStep.c": "3219cd9bffd097c250ace302fd2310719911c2d2fae5eeb7ddf311d7d66a04e4",
+    "src/ov012/CharaMake_GetOrCreateState.c": "9a2103f20ec82d9e347eb4ee99142050eb41510154e456d8dccc97b694158389",
+    "src/ov012/CharaMake_CreateWindows.c": "9f733261e5bc8104aad8f3f069e716ac20723da71e5c693e37d7767f8d0f9778",
+    "src/ov012/CharaMake_UpdateMessageText.c": "8cc2b5df51f010df7539cd3fd55c4196571b885a5486900a115dbf6903de8ffc",
+    "src/ov012/CharaMake_ResetChoiceListPosition.c": "ab22c8712b0b6b2669f70984d0754a8f94a03ef5d3403f82056059712373b4b2",
+    "src/ov012/CharaMake_ApplyChoiceResult.c": "25fd43c697984845f67c3029142a1011d56da60fee426a53307b5bc1bdb448d6",
+    "src/ov012/CharaMake_HandleSharedImageWindowMessage.c": "71a3dcbaf4ea169eedf7b68cac3c8d6b7f3c2a5f13e0b24b0c1d842bde9bdb4f",
+    "src/ov012/CharaMake_HandleChoiceStepWindowMessage.c": "644eb6ae8e97c819f2f0a693acef341779a9ddb568990d95fcbbb6005e70ff0c",
+    "src/ov012/CharaMake_UpdateChoiceRowImages.c": "78a38b2caaf12888f2ee633bd76f21d844d67d0a8e1bea84077fdf0a2c5db23e",
+    "src/ov012/CharaMake_HandleChoiceListWindowMessage.c": "a046f3d6e9d47efb3e4aea61f8038b5043006a2dccdfb3923d382859c3cf0326"
+  },
+  "scratch": {
+    "ov012/CharaMake_ApplyChoiceResult.c": "125c9b84a9a9743c32e958e906f90637edb3e2b2221bbe9f0aeacb69136b295d",
+    "ov012/CharaMake_CreateWindows.c": "8b710f43b75e44736bfe95dadbba06bf882babe26056f1dc402e2325d6b7f1ef",
+    "ov012/CharaMake_GetOrCreateState.c": "42922adda2dc8ed89b7c966632e96091df8cd11db14ce525a91318159eaa8ebd",
+    "ov012/CharaMake_HandleChoiceListWindowMessage.c": "49a7c8ec0506b2b17d38a5558d7831cbac68973500abcebaf9f81698259e86cc",
+    "ov012/CharaMake_HandleChoiceStepWindowMessage.c": "5f30ae9617a9e6194eece49579935e05709b6c43eed7d0c2a693cc7054dabc62",
+    "ov012/CharaMake_HandleSharedImageWindowMessage.c": "2d2cfc9cad605acd76e0d15bf4939885cc28a8e9b7e60474ab04e4f665046e8f",
+    "ov012/CharaMake_ResetChoiceListPosition.c": "6c66468a147dcf60f589b9320e5ad9dc2a53dee98ac7b65ce7c43aed21979764",
+    "ov012/CharaMake_StateStep.c": "3f4c589a51f68edc7edcf81b509c423ab53325411cf09b4e67a4806d0b748326",
+    "ov012/CharaMake_UpdateChoiceRowImages.c": "244e63f473000f882df353b61a94bc6bcf137a1de459c060a7455c2da89438dc",
+    "ov012/CharaMake_UpdateMessageText.c": "3d2621f26419e4a97c67dcd45ce0a1455cf5914c239113e29559ffe2890f4fbf"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/charamake_locals_01_root_apply/scratch",
+  "sources": {
+    "src/ov012/CharaMake_ApplyChoiceResult.c": "125c9b84a9a9743c32e958e906f90637edb3e2b2221bbe9f0aeacb69136b295d",
+    "src/ov012/CharaMake_CreateWindows.c": "8b710f43b75e44736bfe95dadbba06bf882babe26056f1dc402e2325d6b7f1ef",
+    "src/ov012/CharaMake_GetOrCreateState.c": "42922adda2dc8ed89b7c966632e96091df8cd11db14ce525a91318159eaa8ebd",
+    "src/ov012/CharaMake_HandleChoiceListWindowMessage.c": "49a7c8ec0506b2b17d38a5558d7831cbac68973500abcebaf9f81698259e86cc",
+    "src/ov012/CharaMake_HandleChoiceStepWindowMessage.c": "5f30ae9617a9e6194eece49579935e05709b6c43eed7d0c2a693cc7054dabc62",
+    "src/ov012/CharaMake_HandleSharedImageWindowMessage.c": "2d2cfc9cad605acd76e0d15bf4939885cc28a8e9b7e60474ab04e4f665046e8f",
+    "src/ov012/CharaMake_ResetChoiceListPosition.c": "6c66468a147dcf60f589b9320e5ad9dc2a53dee98ac7b65ce7c43aed21979764",
+    "src/ov012/CharaMake_StateStep.c": "3f4c589a51f68edc7edcf81b509c423ab53325411cf09b4e67a4806d0b748326",
+    "src/ov012/CharaMake_UpdateChoiceRowImages.c": "244e63f473000f882df353b61a94bc6bcf137a1de459c060a7455c2da89438dc",
+    "src/ov012/CharaMake_UpdateMessageText.c": "3d2621f26419e4a97c67dcd45ce0a1455cf5914c239113e29559ffe2890f4fbf"
+  },
+  "log_sha256": "77fb6d3d7598b3cb0c1fff831e94e2c8bd64c468949914794b6de93be410b157"
+}

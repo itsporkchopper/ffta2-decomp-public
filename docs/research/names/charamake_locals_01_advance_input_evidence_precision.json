@@ -1,0 +1,14 @@
+{
+  "status": "ADDITIVE_EVIDENCE_PRECISION_NO_BINDING_MAP_OR_SOURCE_CHANGE",
+  "original_map_sha256": "01c8e184ee52b0e7e7684133a5d898e8a1df144bf0cf005be8eff139ec641c95",
+  "identity": {
+    "owner": "CharaMake_StateStep",
+    "scope": "local:CharaMake_StateStep:line21",
+    "old": "r",
+    "new": "advanceInputBits"
+  },
+  "original_evidence": "Starts as Pad_GetPressed bits,can become1 only after valid Touch_GetPos;bit0 advances message page. Not a pure pad-only mask and no new input-validation guarantee.",
+  "precise_evidence": "Starts with all Pad_GetPressed bits,so it can already equal1. Only the explicit literal overwrite r=1 is gated by (Touch_GetFlags()&2) and successful Touch_GetPos. The existing r&1 check advances message page. Not a pure pad-only mask;no normalization or new input-validation guarantee.",
+  "all56_names_scopes_types_and_source_bytes_unchanged": true,
+  "new_compiler_native_cache_Git_production_writes": 0
+}

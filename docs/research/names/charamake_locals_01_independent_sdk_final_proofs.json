@@ -1,0 +1,4148 @@
+{
+  "status": "PASS_INDEPENDENT_EXACT_SCRATCH_PROJECTION",
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/receipt.json",
+    "sha256": "461ff7d8074faab3dfe4f6826f77ca91edbfa537740e252900bd003f907149c1",
+    "bytes": 4086
+  },
+  "root_log": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/rebind.log",
+    "sha256": "03b991ddc81a06faa4c4a0860beccebd266f0c65b37ff13ca86d63117e648827",
+    "bytes": 78
+  },
+  "root_tool_source_read_only_audited": {
+    "path": "tools/rebind.py",
+    "sha256": "fb2ccef99b3d828a7b2b9cdabe0f304802cc1b4abd3a094f362025e36c239d63",
+    "bytes": 24831
+  },
+  "exact_map": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_review8/semantic_plan.tsv",
+    "sha256": "01c8e184ee52b0e7e7684133a5d898e8a1df144bf0cf005be8eff139ec641c95",
+    "bytes": 12441
+  },
+  "early_verdict": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_independent_sdk_early_verdict.json",
+    "sha256": "68b10a473d51e705ed541bc5e28fe891449a97777684d238d00273538da4b7b4",
+    "bytes": 1758
+  },
+  "mandatory_input_bit_precision": {
+    "path": "build/research/names/naming-pass1/charamake_locals_01_independent_sdk_early_evidence_precision.json",
+    "sha256": "1be5c454d4ac5d876213c87581f5311fdc1e10de1271d7505fee3d1d75069c63",
+    "bytes": 1176
+  },
+  "files": [
+    {
+      "function": "CharaMake_StateStep",
+      "original": {
+        "path": "src/ov012/CharaMake_StateStep.c",
+        "sha256": "3219cd9bffd097c250ace302fd2310719911c2d2fae5eeb7ddf311d7d66a04e4",
+        "bytes": 3969
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_StateStep.c",
+        "sha256": "3f4c589a51f68edc7edcf81b509c423ab53325411cf09b4e67a4806d0b748326",
+        "bytes": 4281
+      },
+      "identifier_edits": 67,
+      "per_token": [
+        {
+          "original_offset": 674,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 722,
+          "old": "r",
+          "new": "advanceInputBits",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line21",
+            "r"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 722
+        },
+        {
+          "original_offset": 879,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 975,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1162,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1182,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1213,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1296,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1322,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1342,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1377,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1458,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1481,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1501,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1536,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1602,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1698,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1751,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1826,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1852,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1872,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1907,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1949,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 1984,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2071,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2112,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2199,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2226,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2247,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2283,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2326,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2415,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2438,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2458,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2493,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2557,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2573,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2583,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2617,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2652,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2716,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2727,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2797,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2823,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2843,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2878,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 2920,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3010,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3033,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3053,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3088,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3127,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3185,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3285,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3371,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3392,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3480,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3507,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3528,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3564,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3597,
+          "old": "r",
+          "new": "advanceInputBits",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line21",
+            "r"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 722
+        },
+        {
+          "original_offset": 3708,
+          "old": "r",
+          "new": "advanceInputBits",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line21",
+            "r"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 722
+        },
+        {
+          "original_offset": 3745,
+          "old": "r",
+          "new": "advanceInputBits",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line21",
+            "r"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 722
+        },
+        {
+          "original_offset": 3770,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3780,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3861,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        },
+        {
+          "original_offset": 3919,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_StateStep",
+            "local:CharaMake_StateStep:line19",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 674
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    },
+    {
+      "function": "CharaMake_GetOrCreateState",
+      "original": {
+        "path": "src/ov012/CharaMake_GetOrCreateState.c",
+        "sha256": "9a2103f20ec82d9e347eb4ee99142050eb41510154e456d8dccc97b694158389",
+        "bytes": 923
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_GetOrCreateState.c",
+        "sha256": "42922adda2dc8ed89b7c966632e96091df8cd11db14ce525a91318159eaa8ebd",
+        "bytes": 1127
+      },
+      "identifier_edits": 21,
+      "per_token": [
+        {
+          "original_offset": 79,
+          "old": "S",
+          "new": "CharaMakeLoadDescriptorAccess",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "type",
+            "S"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 79
+        },
+        {
+          "original_offset": 378,
+          "old": "S",
+          "new": "CharaMakeLoadDescriptorAccess",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "type",
+            "S"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 79
+        },
+        {
+          "original_offset": 380,
+          "old": "s",
+          "new": "loadDescriptor",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line13",
+            "s"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 380
+        },
+        {
+          "original_offset": 391,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 438,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 496,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 543,
+          "old": "s",
+          "new": "loadDescriptor",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line13",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 380
+        },
+        {
+          "original_offset": 555,
+          "old": "s",
+          "new": "loadDescriptor",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line13",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 380
+        },
+        {
+          "original_offset": 590,
+          "old": "s",
+          "new": "loadDescriptor",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line13",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 380
+        },
+        {
+          "original_offset": 607,
+          "old": "s",
+          "new": "loadDescriptor",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line13",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 380
+        },
+        {
+          "original_offset": 624,
+          "old": "s",
+          "new": "loadDescriptor",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line13",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 380
+        },
+        {
+          "original_offset": 641,
+          "old": "s",
+          "new": "loadDescriptor",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line13",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 380
+        },
+        {
+          "original_offset": 666,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 698,
+          "old": "s",
+          "new": "loadDescriptor",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line13",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 380
+        },
+        {
+          "original_offset": 710,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 731,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 752,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 773,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 803,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 835,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        },
+        {
+          "original_offset": 880,
+          "old": "p",
+          "new": "state",
+          "row": [
+            "CharaMake_GetOrCreateState",
+            "local:CharaMake_GetOrCreateState:line14",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 391
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    },
+    {
+      "function": "CharaMake_CreateWindows",
+      "original": {
+        "path": "src/ov012/CharaMake_CreateWindows.c",
+        "sha256": "9f733261e5bc8104aad8f3f069e716ac20723da71e5c693e37d7767f8d0f9778",
+        "bytes": 1438
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_CreateWindows.c",
+        "sha256": "8b710f43b75e44736bfe95dadbba06bf882babe26056f1dc402e2325d6b7f1ef",
+        "bytes": 2070
+      },
+      "identifier_edits": 55,
+      "per_token": [
+        {
+          "original_offset": 41,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.k",
+            "k"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 41
+        },
+        {
+          "original_offset": 48,
+          "old": "f4",
+          "new": "elementId",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.f4",
+            "f4"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 48
+        },
+        {
+          "original_offset": 64,
+          "old": "fc",
+          "new": "listElementId",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.fc",
+            "fc"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 64
+        },
+        {
+          "original_offset": 74,
+          "old": "f10",
+          "new": "itemCallback",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.f10",
+            "f10"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 74
+        },
+        {
+          "original_offset": 85,
+          "old": "f14",
+          "new": "state",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.f14",
+            "f14"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 85
+        },
+        {
+          "original_offset": 92,
+          "old": "A",
+          "new": "CharaMakeWindowConfigAccess",
+          "row": [
+            "CharaMake_CreateWindows",
+            "type",
+            "A"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 92
+        },
+        {
+          "original_offset": 123,
+          "old": "v",
+          "new": "resourceHandle",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:B.v",
+            "v"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 123
+        },
+        {
+          "original_offset": 126,
+          "old": "A",
+          "new": "CharaMakeWindowConfigAccess",
+          "row": [
+            "CharaMake_CreateWindows",
+            "type",
+            "A"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 92
+        },
+        {
+          "original_offset": 129,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:B.a",
+            "a"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 129
+        },
+        {
+          "original_offset": 134,
+          "old": "B",
+          "new": "CharaMakeWindowCreateArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "type",
+            "B"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 134
+        },
+        {
+          "original_offset": 541,
+          "old": "B",
+          "new": "CharaMakeWindowCreateArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "type",
+            "B"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 134
+        },
+        {
+          "original_offset": 543,
+          "old": "b",
+          "new": "createArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line15",
+            "b"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 543
+        },
+        {
+          "original_offset": 550,
+          "old": "A",
+          "new": "CharaMakeWindowConfigAccess",
+          "row": [
+            "CharaMake_CreateWindows",
+            "type",
+            "A"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 92
+        },
+        {
+          "original_offset": 552,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 572,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 589,
+          "old": "b",
+          "new": "createArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line15",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 543
+        },
+        {
+          "original_offset": 602,
+          "old": "b",
+          "new": "createArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line15",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 543
+        },
+        {
+          "original_offset": 604,
+          "old": "v",
+          "new": "resourceHandle",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:B.v",
+            "v"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 123
+        },
+        {
+          "original_offset": 621,
+          "old": "b",
+          "new": "createArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line15",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 543
+        },
+        {
+          "original_offset": 623,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:B.a",
+            "a"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 129
+        },
+        {
+          "original_offset": 628,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 635,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 637,
+          "old": "f14",
+          "new": "state",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.f14",
+            "f14"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 85
+        },
+        {
+          "original_offset": 653,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 655,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.k",
+            "k"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 41
+        },
+        {
+          "original_offset": 666,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 668,
+          "old": "f4",
+          "new": "elementId",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.f4",
+            "f4"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 48
+        },
+        {
+          "original_offset": 680,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 770,
+          "old": "b",
+          "new": "createArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line15",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 543
+        },
+        {
+          "original_offset": 778,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 780,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.k",
+            "k"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 41
+        },
+        {
+          "original_offset": 791,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 880,
+          "old": "b",
+          "new": "createArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line15",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 543
+        },
+        {
+          "original_offset": 888,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 890,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.k",
+            "k"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 41
+        },
+        {
+          "original_offset": 901,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 903,
+          "old": "f4",
+          "new": "elementId",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.f4",
+            "f4"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 48
+        },
+        {
+          "original_offset": 915,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 1005,
+          "old": "b",
+          "new": "createArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line15",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 543
+        },
+        {
+          "original_offset": 1013,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 1015,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.k",
+            "k"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 41
+        },
+        {
+          "original_offset": 1026,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 1028,
+          "old": "fc",
+          "new": "listElementId",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.fc",
+            "fc"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 64
+        },
+        {
+          "original_offset": 1040,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 1042,
+          "old": "f10",
+          "new": "itemCallback",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.f10",
+            "f10"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 74
+        },
+        {
+          "original_offset": 1085,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 1087,
+          "old": "f4",
+          "new": "elementId",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.f4",
+            "f4"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 48
+        },
+        {
+          "original_offset": 1100,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 1190,
+          "old": "b",
+          "new": "createArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line15",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 543
+        },
+        {
+          "original_offset": 1198,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 1200,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.k",
+            "k"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 41
+        },
+        {
+          "original_offset": 1211,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 1213,
+          "old": "f4",
+          "new": "elementId",
+          "row": [
+            "CharaMake_CreateWindows",
+            "field:A.f4",
+            "f4"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 48
+        },
+        {
+          "original_offset": 1225,
+          "old": "a",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line16",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 552
+        },
+        {
+          "original_offset": 1316,
+          "old": "b",
+          "new": "createArgs",
+          "row": [
+            "CharaMake_CreateWindows",
+            "local:CharaMake_CreateWindows:line15",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 543
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    },
+    {
+      "function": "CharaMake_UpdateMessageText",
+      "original": {
+        "path": "src/ov012/CharaMake_UpdateMessageText.c",
+        "sha256": "8cc2b5df51f010df7539cd3fd55c4196571b885a5486900a115dbf6903de8ffc",
+        "bytes": 1115
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_UpdateMessageText.c",
+        "sha256": "3d2621f26419e4a97c67dcd45ce0a1455cf5914c239113e29559ffe2890f4fbf",
+        "bytes": 1623
+      },
+      "identifier_edits": 35,
+      "per_token": [
+        {
+          "original_offset": 278,
+          "old": "p",
+          "new": "messageWindow",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line10",
+            "p"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 278
+        },
+        {
+          "original_offset": 313,
+          "old": "a",
+          "new": "singleTextElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "a"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 313
+        },
+        {
+          "original_offset": 317,
+          "old": "b",
+          "new": "firstSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "b"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 317
+        },
+        {
+          "original_offset": 321,
+          "old": "c",
+          "new": "secondSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "c"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 321
+        },
+        {
+          "original_offset": 332,
+          "old": "x",
+          "new": "messageText",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "x"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 332
+        },
+        {
+          "original_offset": 335,
+          "old": "y",
+          "new": "secondSegment",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "y"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 335
+        },
+        {
+          "original_offset": 346,
+          "old": "p",
+          "new": "messageWindow",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line10",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 278
+        },
+        {
+          "original_offset": 366,
+          "old": "a",
+          "new": "singleTextElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 313
+        },
+        {
+          "original_offset": 389,
+          "old": "p",
+          "new": "messageWindow",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line10",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 278
+        },
+        {
+          "original_offset": 418,
+          "old": "a",
+          "new": "singleTextElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 313
+        },
+        {
+          "original_offset": 443,
+          "old": "b",
+          "new": "firstSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 317
+        },
+        {
+          "original_offset": 466,
+          "old": "p",
+          "new": "messageWindow",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line10",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 278
+        },
+        {
+          "original_offset": 495,
+          "old": "b",
+          "new": "firstSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 317
+        },
+        {
+          "original_offset": 520,
+          "old": "c",
+          "new": "secondSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "c"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 321
+        },
+        {
+          "original_offset": 543,
+          "old": "p",
+          "new": "messageWindow",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line10",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 278
+        },
+        {
+          "original_offset": 572,
+          "old": "c",
+          "new": "secondSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "c"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 321
+        },
+        {
+          "original_offset": 611,
+          "old": "a",
+          "new": "singleTextElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 313
+        },
+        {
+          "original_offset": 636,
+          "old": "b",
+          "new": "firstSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 317
+        },
+        {
+          "original_offset": 661,
+          "old": "c",
+          "new": "secondSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "c"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 321
+        },
+        {
+          "original_offset": 672,
+          "old": "y",
+          "new": "secondSegment",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "y"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 335
+        },
+        {
+          "original_offset": 745,
+          "old": "x",
+          "new": "messageText",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 332
+        },
+        {
+          "original_offset": 814,
+          "old": "x",
+          "new": "messageText",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 332
+        },
+        {
+          "original_offset": 822,
+          "old": "y",
+          "new": "secondSegment",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "y"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 335
+        },
+        {
+          "original_offset": 846,
+          "old": "x",
+          "new": "messageText",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 332
+        },
+        {
+          "original_offset": 858,
+          "old": "x",
+          "new": "messageText",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 332
+        },
+        {
+          "original_offset": 868,
+          "old": "y",
+          "new": "secondSegment",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "y"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 335
+        },
+        {
+          "original_offset": 903,
+          "old": "b",
+          "new": "firstSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 317
+        },
+        {
+          "original_offset": 906,
+          "old": "x",
+          "new": "messageText",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 332
+        },
+        {
+          "original_offset": 938,
+          "old": "c",
+          "new": "secondSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "c"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 321
+        },
+        {
+          "original_offset": 941,
+          "old": "y",
+          "new": "secondSegment",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "y"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 335
+        },
+        {
+          "original_offset": 965,
+          "old": "b",
+          "new": "firstSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 317
+        },
+        {
+          "original_offset": 1002,
+          "old": "c",
+          "new": "secondSegmentElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "c"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 321
+        },
+        {
+          "original_offset": 1060,
+          "old": "a",
+          "new": "singleTextElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 313
+        },
+        {
+          "original_offset": 1063,
+          "old": "x",
+          "new": "messageText",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line12",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 332
+        },
+        {
+          "original_offset": 1087,
+          "old": "a",
+          "new": "singleTextElement",
+          "row": [
+            "CharaMake_UpdateMessageText",
+            "local:CharaMake_UpdateMessageText:line11",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 313
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    },
+    {
+      "function": "CharaMake_ResetChoiceListPosition",
+      "original": {
+        "path": "src/ov012/CharaMake_ResetChoiceListPosition.c",
+        "sha256": "ab22c8712b0b6b2669f70984d0754a8f94a03ef5d3403f82056059712373b4b2",
+        "bytes": 228
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_ResetChoiceListPosition.c",
+        "sha256": "6c66468a147dcf60f589b9320e5ad9dc2a53dee98ac7b65ce7c43aed21979764",
+        "bytes": 261
+      },
+      "identifier_edits": 3,
+      "per_token": [
+        {
+          "original_offset": 127,
+          "old": "p",
+          "new": "choiceWindow",
+          "row": [
+            "CharaMake_ResetChoiceListPosition",
+            "local:CharaMake_ResetChoiceListPosition:line6",
+            "p"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 127
+        },
+        {
+          "original_offset": 162,
+          "old": "p",
+          "new": "choiceWindow",
+          "row": [
+            "CharaMake_ResetChoiceListPosition",
+            "local:CharaMake_ResetChoiceListPosition:line6",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 127
+        },
+        {
+          "original_offset": 205,
+          "old": "p",
+          "new": "choiceWindow",
+          "row": [
+            "CharaMake_ResetChoiceListPosition",
+            "local:CharaMake_ResetChoiceListPosition:line6",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 127
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    },
+    {
+      "function": "CharaMake_ApplyChoiceResult",
+      "original": {
+        "path": "src/ov012/CharaMake_ApplyChoiceResult.c",
+        "sha256": "25fd43c697984845f67c3029142a1011d56da60fee426a53307b5bc1bdb448d6",
+        "bytes": 1516
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_ApplyChoiceResult.c",
+        "sha256": "125c9b84a9a9743c32e958e906f90637edb3e2b2221bbe9f0aeacb69136b295d",
+        "bytes": 1778
+      },
+      "identifier_edits": 23,
+      "per_token": [
+        {
+          "original_offset": 449,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 460,
+          "old": "ta",
+          "new": "firstMessageId",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line19",
+            "ta"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 460
+        },
+        {
+          "original_offset": 464,
+          "old": "tb",
+          "new": "secondMessageId",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line19",
+            "tb"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 464
+        },
+        {
+          "original_offset": 608,
+          "old": "ta",
+          "new": "firstMessageId",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line19",
+            "ta"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 460
+        },
+        {
+          "original_offset": 654,
+          "old": "tb",
+          "new": "secondMessageId",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line19",
+            "tb"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 464
+        },
+        {
+          "original_offset": 724,
+          "old": "ta",
+          "new": "firstMessageId",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line19",
+            "ta"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 460
+        },
+        {
+          "original_offset": 756,
+          "old": "tb",
+          "new": "secondMessageId",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line19",
+            "tb"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 464
+        },
+        {
+          "original_offset": 915,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 945,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 982,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1011,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1040,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1069,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1097,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1136,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1169,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1208,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1241,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1282,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1317,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1358,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1393,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        },
+        {
+          "original_offset": 1434,
+          "old": "e",
+          "new": "resultRecord",
+          "row": [
+            "CharaMake_ApplyChoiceResult",
+            "local:CharaMake_ApplyChoiceResult:line18",
+            "e"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 449
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    },
+    {
+      "function": "CharaMake_HandleSharedImageWindowMessage",
+      "original": {
+        "path": "src/ov012/CharaMake_HandleSharedImageWindowMessage.c",
+        "sha256": "71a3dcbaf4ea169eedf7b68cac3c8d6b7f3c2a5f13e0b24b0c1d842bde9bdb4f",
+        "bytes": 1559
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_HandleSharedImageWindowMessage.c",
+        "sha256": "2d2cfc9cad605acd76e0d15bf4939885cc28a8e9b7e60474ab04e4f665046e8f",
+        "bytes": 1807
+      },
+      "identifier_edits": 22,
+      "per_token": [
+        {
+          "original_offset": 485,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line13",
+            "x"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 485
+        },
+        {
+          "original_offset": 496,
+          "old": "o",
+          "new": "imageElement",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line14",
+            "o"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 496
+        },
+        {
+          "original_offset": 548,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line17",
+            "s"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 548
+        },
+        {
+          "original_offset": 604,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line19",
+            "k"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 604
+        },
+        {
+          "original_offset": 639,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line17",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 548
+        },
+        {
+          "original_offset": 677,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line17",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 548
+        },
+        {
+          "original_offset": 715,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line17",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 548
+        },
+        {
+          "original_offset": 729,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line19",
+            "k"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 604
+        },
+        {
+          "original_offset": 733,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line17",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 548
+        },
+        {
+          "original_offset": 747,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line13",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 485
+        },
+        {
+          "original_offset": 802,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line19",
+            "k"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 604
+        },
+        {
+          "original_offset": 824,
+          "old": "o",
+          "new": "imageElement",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 496
+        },
+        {
+          "original_offset": 925,
+          "old": "o",
+          "new": "imageElement",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 496
+        },
+        {
+          "original_offset": 969,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line13",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 485
+        },
+        {
+          "original_offset": 986,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line13",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 485
+        },
+        {
+          "original_offset": 1003,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line13",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 485
+        },
+        {
+          "original_offset": 1020,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line13",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 485
+        },
+        {
+          "original_offset": 1072,
+          "old": "o",
+          "new": "imageElement",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 496
+        },
+        {
+          "original_offset": 1173,
+          "old": "o",
+          "new": "imageElement",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 496
+        },
+        {
+          "original_offset": 1303,
+          "old": "o",
+          "new": "imageElement",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 496
+        },
+        {
+          "original_offset": 1390,
+          "old": "o",
+          "new": "imageElement",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 496
+        },
+        {
+          "original_offset": 1454,
+          "old": "o",
+          "new": "imageElement",
+          "row": [
+            "CharaMake_HandleSharedImageWindowMessage",
+            "local:CharaMake_HandleSharedImageWindowMessage:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 496
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    },
+    {
+      "function": "CharaMake_HandleChoiceStepWindowMessage",
+      "original": {
+        "path": "src/ov012/CharaMake_HandleChoiceStepWindowMessage.c",
+        "sha256": "644eb6ae8e97c819f2f0a693acef341779a9ddb568990d95fcbbb6005e70ff0c",
+        "bytes": 2306
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_HandleChoiceStepWindowMessage.c",
+        "sha256": "5f30ae9617a9e6194eece49579935e05709b6c43eed7d0c2a693cc7054dabc62",
+        "bytes": 2378
+      },
+      "identifier_edits": 6,
+      "per_token": [
+        {
+          "original_offset": 562,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleChoiceStepWindowMessage",
+            "local:CharaMake_HandleChoiceStepWindowMessage:line17",
+            "s"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 562
+        },
+        {
+          "original_offset": 618,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_HandleChoiceStepWindowMessage",
+            "local:CharaMake_HandleChoiceStepWindowMessage:line19",
+            "k"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 618
+        },
+        {
+          "original_offset": 653,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleChoiceStepWindowMessage",
+            "local:CharaMake_HandleChoiceStepWindowMessage:line17",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 562
+        },
+        {
+          "original_offset": 667,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_HandleChoiceStepWindowMessage",
+            "local:CharaMake_HandleChoiceStepWindowMessage:line19",
+            "k"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 618
+        },
+        {
+          "original_offset": 671,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleChoiceStepWindowMessage",
+            "local:CharaMake_HandleChoiceStepWindowMessage:line17",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 562
+        },
+        {
+          "original_offset": 740,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_HandleChoiceStepWindowMessage",
+            "local:CharaMake_HandleChoiceStepWindowMessage:line19",
+            "k"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 618
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    },
+    {
+      "function": "CharaMake_HandleChoiceListWindowMessage",
+      "original": {
+        "path": "src/ov012/CharaMake_HandleChoiceListWindowMessage.c",
+        "sha256": "a046f3d6e9d47efb3e4aea61f8038b5043006a2dccdfb3923d382859c3cf0326",
+        "bytes": 2802
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_HandleChoiceListWindowMessage.c",
+        "sha256": "49a7c8ec0506b2b17d38a5558d7831cbac68973500abcebaf9f81698259e86cc",
+        "bytes": 3217
+      },
+      "identifier_edits": 43,
+      "per_token": [
+        {
+          "original_offset": 76,
+          "old": "P",
+          "new": "ChoiceListFlagAccess",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "type",
+            "P"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 76
+        },
+        {
+          "original_offset": 807,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line23",
+            "s"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 807
+        },
+        {
+          "original_offset": 863,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line25",
+            "k"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 863
+        },
+        {
+          "original_offset": 878,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line26",
+            "x"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 878
+        },
+        {
+          "original_offset": 893,
+          "old": "o",
+          "new": "listElement",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line27",
+            "o"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 893
+        },
+        {
+          "original_offset": 928,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line23",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 807
+        },
+        {
+          "original_offset": 942,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line25",
+            "k"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 863
+        },
+        {
+          "original_offset": 946,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line23",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 807
+        },
+        {
+          "original_offset": 960,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line26",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 878
+        },
+        {
+          "original_offset": 1015,
+          "old": "k",
+          "new": "layoutSelector",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line25",
+            "k"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 863
+        },
+        {
+          "original_offset": 1037,
+          "old": "o",
+          "new": "listElement",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line27",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 893
+        },
+        {
+          "original_offset": 1073,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line23",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 807
+        },
+        {
+          "original_offset": 1121,
+          "old": "o",
+          "new": "listElement",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line27",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 893
+        },
+        {
+          "original_offset": 1144,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line23",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 807
+        },
+        {
+          "original_offset": 1205,
+          "old": "s",
+          "new": "windowConfig",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line23",
+            "s"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 807
+        },
+        {
+          "original_offset": 1476,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line26",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 878
+        },
+        {
+          "original_offset": 1493,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line26",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 878
+        },
+        {
+          "original_offset": 1510,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line26",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 878
+        },
+        {
+          "original_offset": 1527,
+          "old": "x",
+          "new": "layoutHeader",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line26",
+            "x"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 878
+        },
+        {
+          "original_offset": 1657,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line42",
+            "p"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 1657
+        },
+        {
+          "original_offset": 1696,
+          "old": "a",
+          "new": "padPressed",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line43",
+            "a"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 1696
+        },
+        {
+          "original_offset": 1730,
+          "old": "b",
+          "new": "padRepeat",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line44",
+            "b"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 1730
+        },
+        {
+          "original_offset": 1763,
+          "old": "c",
+          "new": "padHeld",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line45",
+            "c"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 1763
+        },
+        {
+          "original_offset": 1809,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line42",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 1657
+        },
+        {
+          "original_offset": 1812,
+          "old": "a",
+          "new": "padPressed",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line43",
+            "a"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 1696
+        },
+        {
+          "original_offset": 1815,
+          "old": "b",
+          "new": "padRepeat",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line44",
+            "b"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 1730
+        },
+        {
+          "original_offset": 1818,
+          "old": "c",
+          "new": "padHeld",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line45",
+            "c"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 1763
+        },
+        {
+          "original_offset": 2023,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line56",
+            "p"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 2023
+        },
+        {
+          "original_offset": 2062,
+          "old": "fl",
+          "new": "currentListFlag",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line57",
+            "fl"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 2062
+        },
+        {
+          "original_offset": 2078,
+          "old": "v",
+          "new": "choicePending",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line58",
+            "v"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 2078
+        },
+        {
+          "original_offset": 2093,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line56",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2023
+        },
+        {
+          "original_offset": 2101,
+          "old": "fl",
+          "new": "currentListFlag",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line57",
+            "fl"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2062
+        },
+        {
+          "original_offset": 2108,
+          "old": "P",
+          "new": "ChoiceListFlagAccess",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "type",
+            "P"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 76
+        },
+        {
+          "original_offset": 2112,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line56",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2023
+        },
+        {
+          "original_offset": 2137,
+          "old": "fl",
+          "new": "currentListFlag",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line57",
+            "fl"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2062
+        },
+        {
+          "original_offset": 2153,
+          "old": "v",
+          "new": "choicePending",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line58",
+            "v"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2078
+        },
+        {
+          "original_offset": 2209,
+          "old": "v",
+          "new": "choicePending",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line58",
+            "v"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2078
+        },
+        {
+          "original_offset": 2214,
+          "old": "fl",
+          "new": "currentListFlag",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line57",
+            "fl"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2062
+        },
+        {
+          "original_offset": 2242,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line56",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2023
+        },
+        {
+          "original_offset": 2245,
+          "old": "v",
+          "new": "choicePending",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line58",
+            "v"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2078
+        },
+        {
+          "original_offset": 2388,
+          "old": "d",
+          "new": "state",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line70",
+            "d"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 2388
+        },
+        {
+          "original_offset": 2428,
+          "old": "d",
+          "new": "state",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line70",
+            "d"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2388
+        },
+        {
+          "original_offset": 2432,
+          "old": "d",
+          "new": "state",
+          "row": [
+            "CharaMake_HandleChoiceListWindowMessage",
+            "local:CharaMake_HandleChoiceListWindowMessage:line70",
+            "d"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 2388
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    },
+    {
+      "function": "CharaMake_UpdateChoiceRowImages",
+      "original": {
+        "path": "src/ov012/CharaMake_UpdateChoiceRowImages.c",
+        "sha256": "78a38b2caaf12888f2ee633bd76f21d844d67d0a8e1bea84077fdf0a2c5db23e",
+        "bytes": 1066
+      },
+      "scratch": {
+        "path": "build/research/names/naming-pass1/charamake_locals_01_root_check/scratch/ov012/CharaMake_UpdateChoiceRowImages.c",
+        "sha256": "244e63f473000f882df353b61a94bc6bcf137a1de459c060a7455c2da89438dc",
+        "bytes": 1542
+      },
+      "identifier_edits": 47,
+      "per_token": [
+        {
+          "original_offset": 78,
+          "old": "b",
+          "new": "visible",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "field:O.b",
+            "b"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 78
+        },
+        {
+          "original_offset": 87,
+          "old": "O",
+          "new": "ChoiceRowImageAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "O"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 87
+        },
+        {
+          "original_offset": 145,
+          "old": "f30",
+          "new": "choicePending",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "field:D.f30",
+            "f30"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 145
+        },
+        {
+          "original_offset": 154,
+          "old": "f34",
+          "new": "choiceSelected",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "field:D.f34",
+            "f34"
+          ],
+          "role": "field declaration",
+          "target_declaration_offset": 154
+        },
+        {
+          "original_offset": 161,
+          "old": "D",
+          "new": "CharaMakeChoiceStateAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "D"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 161
+        },
+        {
+          "original_offset": 172,
+          "old": "O",
+          "new": "ChoiceRowImageAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "O"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 87
+        },
+        {
+          "original_offset": 242,
+          "old": "O",
+          "new": "ChoiceRowImageAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "O"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 87
+        },
+        {
+          "original_offset": 283,
+          "old": "O",
+          "new": "ChoiceRowImageAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "O"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 87
+        },
+        {
+          "original_offset": 340,
+          "old": "obj",
+          "new": "elements",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "param:CharaMake_UpdateChoiceRowImages",
+            "obj"
+          ],
+          "role": "parameter declaration",
+          "target_declaration_offset": 340
+        },
+        {
+          "original_offset": 361,
+          "old": "val",
+          "new": "itemIndex",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "param:CharaMake_UpdateChoiceRowImages",
+            "val"
+          ],
+          "role": "parameter declaration",
+          "target_declaration_offset": 361
+        },
+        {
+          "original_offset": 376,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line11",
+            "p"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 376
+        },
+        {
+          "original_offset": 411,
+          "old": "flag",
+          "new": "isCurrentItem",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line12",
+            "flag"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 411
+        },
+        {
+          "original_offset": 429,
+          "old": "v",
+          "new": "currentItemIndex",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line13",
+            "v"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 429
+        },
+        {
+          "original_offset": 436,
+          "old": "O",
+          "new": "ChoiceRowImageAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "O"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 87
+        },
+        {
+          "original_offset": 439,
+          "old": "o",
+          "new": "image",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line14",
+            "o"
+          ],
+          "role": "ordinary declaration",
+          "target_declaration_offset": 439
+        },
+        {
+          "original_offset": 450,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line11",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 376
+        },
+        {
+          "original_offset": 468,
+          "old": "v",
+          "new": "currentItemIndex",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line13",
+            "v"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 429
+        },
+        {
+          "original_offset": 496,
+          "old": "v",
+          "new": "currentItemIndex",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line13",
+            "v"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 429
+        },
+        {
+          "original_offset": 509,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line11",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 376
+        },
+        {
+          "original_offset": 531,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line11",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 376
+        },
+        {
+          "original_offset": 552,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line11",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 376
+        },
+        {
+          "original_offset": 587,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line11",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 376
+        },
+        {
+          "original_offset": 608,
+          "old": "p",
+          "new": "list",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line11",
+            "p"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 376
+        },
+        {
+          "original_offset": 634,
+          "old": "val",
+          "new": "itemIndex",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "param:CharaMake_UpdateChoiceRowImages",
+            "val"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 361
+        },
+        {
+          "original_offset": 641,
+          "old": "v",
+          "new": "currentItemIndex",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line13",
+            "v"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 429
+        },
+        {
+          "original_offset": 644,
+          "old": "flag",
+          "new": "isCurrentItem",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line12",
+            "flag"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 411
+        },
+        {
+          "original_offset": 658,
+          "old": "o",
+          "new": "image",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 439
+        },
+        {
+          "original_offset": 681,
+          "old": "obj",
+          "new": "elements",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "param:CharaMake_UpdateChoiceRowImages",
+            "obj"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 340
+        },
+        {
+          "original_offset": 694,
+          "old": "o",
+          "new": "image",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 439
+        },
+        {
+          "original_offset": 697,
+          "old": "b",
+          "new": "visible",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "field:O.b",
+            "b"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 78
+        },
+        {
+          "original_offset": 701,
+          "old": "flag",
+          "new": "isCurrentItem",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line12",
+            "flag"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 411
+        },
+        {
+          "original_offset": 711,
+          "old": "D",
+          "new": "CharaMakeChoiceStateAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "D"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 161
+        },
+        {
+          "original_offset": 739,
+          "old": "f30",
+          "new": "choicePending",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "field:D.f30",
+            "f30"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 145
+        },
+        {
+          "original_offset": 753,
+          "old": "o",
+          "new": "image",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 439
+        },
+        {
+          "original_offset": 776,
+          "old": "obj",
+          "new": "elements",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "param:CharaMake_UpdateChoiceRowImages",
+            "obj"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 340
+        },
+        {
+          "original_offset": 789,
+          "old": "o",
+          "new": "image",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 439
+        },
+        {
+          "original_offset": 792,
+          "old": "b",
+          "new": "visible",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "field:O.b",
+            "b"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 78
+        },
+        {
+          "original_offset": 796,
+          "old": "flag",
+          "new": "isCurrentItem",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line12",
+            "flag"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 411
+        },
+        {
+          "original_offset": 806,
+          "old": "D",
+          "new": "CharaMakeChoiceStateAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "D"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 161
+        },
+        {
+          "original_offset": 834,
+          "old": "f34",
+          "new": "choiceSelected",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "field:D.f34",
+            "f34"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 154
+        },
+        {
+          "original_offset": 852,
+          "old": "flag",
+          "new": "isCurrentItem",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line12",
+            "flag"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 411
+        },
+        {
+          "original_offset": 862,
+          "old": "D",
+          "new": "CharaMakeChoiceStateAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "D"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 161
+        },
+        {
+          "original_offset": 890,
+          "old": "f34",
+          "new": "choiceSelected",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "field:D.f34",
+            "f34"
+          ],
+          "role": "member reference",
+          "target_declaration_offset": 154
+        },
+        {
+          "original_offset": 910,
+          "old": "o",
+          "new": "image",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 439
+        },
+        {
+          "original_offset": 920,
+          "old": "D",
+          "new": "CharaMakeChoiceStateAccess",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "type",
+            "D"
+          ],
+          "role": "private typedef",
+          "target_declaration_offset": 161
+        },
+        {
+          "original_offset": 992,
+          "old": "o",
+          "new": "image",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 439
+        },
+        {
+          "original_offset": 1040,
+          "old": "o",
+          "new": "image",
+          "row": [
+            "CharaMake_UpdateChoiceRowImages",
+            "local:CharaMake_UpdateChoiceRowImages:line14",
+            "o"
+          ],
+          "role": "ordinary reference",
+          "target_declaration_offset": 439
+        }
+      ],
+      "all_other_bytes_and_tokens_unchanged": true,
+      "exact_inverse": true
+    }
+  ],
+  "primary_bindings": 56,
+  "identifier_edits": 322,
+  "separate_tags": 0,
+  "retained_unselected_CLI_rows": 39,
+  "row_token_counts": {
+    "CharaMake_StateStep|local:CharaMake_StateStep:line19|p": 63,
+    "CharaMake_StateStep|local:CharaMake_StateStep:line21|r": 4,
+    "CharaMake_GetOrCreateState|type|S": 2,
+    "CharaMake_GetOrCreateState|local:CharaMake_GetOrCreateState:line13|s": 8,
+    "CharaMake_GetOrCreateState|local:CharaMake_GetOrCreateState:line14|p": 11,
+    "CharaMake_CreateWindows|type|A": 3,
+    "CharaMake_CreateWindows|type|B": 2,
+    "CharaMake_CreateWindows|field:A.k|k": 6,
+    "CharaMake_CreateWindows|field:A.f4|f4": 5,
+    "CharaMake_CreateWindows|field:A.fc|fc": 2,
+    "CharaMake_CreateWindows|field:A.f10|f10": 2,
+    "CharaMake_CreateWindows|field:A.f14|f14": 2,
+    "CharaMake_CreateWindows|field:B.v|v": 2,
+    "CharaMake_CreateWindows|field:B.a|a": 2,
+    "CharaMake_CreateWindows|local:CharaMake_CreateWindows:line15|b": 9,
+    "CharaMake_CreateWindows|local:CharaMake_CreateWindows:line16|a": 20,
+    "CharaMake_UpdateMessageText|local:CharaMake_UpdateMessageText:line10|p": 5,
+    "CharaMake_UpdateMessageText|local:CharaMake_UpdateMessageText:line11|a": 6,
+    "CharaMake_UpdateMessageText|local:CharaMake_UpdateMessageText:line11|b": 6,
+    "CharaMake_UpdateMessageText|local:CharaMake_UpdateMessageText:line11|c": 6,
+    "CharaMake_UpdateMessageText|local:CharaMake_UpdateMessageText:line12|x": 7,
+    "CharaMake_UpdateMessageText|local:CharaMake_UpdateMessageText:line12|y": 5,
+    "CharaMake_ResetChoiceListPosition|local:CharaMake_ResetChoiceListPosition:line6|p": 3,
+    "CharaMake_ApplyChoiceResult|local:CharaMake_ApplyChoiceResult:line18|e": 17,
+    "CharaMake_ApplyChoiceResult|local:CharaMake_ApplyChoiceResult:line19|ta": 3,
+    "CharaMake_ApplyChoiceResult|local:CharaMake_ApplyChoiceResult:line19|tb": 3,
+    "CharaMake_HandleSharedImageWindowMessage|local:CharaMake_HandleSharedImageWindowMessage:line13|x": 6,
+    "CharaMake_HandleSharedImageWindowMessage|local:CharaMake_HandleSharedImageWindowMessage:line14|o": 8,
+    "CharaMake_HandleSharedImageWindowMessage|local:CharaMake_HandleSharedImageWindowMessage:line17|s": 5,
+    "CharaMake_HandleSharedImageWindowMessage|local:CharaMake_HandleSharedImageWindowMessage:line19|k": 3,
+    "CharaMake_HandleChoiceStepWindowMessage|local:CharaMake_HandleChoiceStepWindowMessage:line17|s": 3,
+    "CharaMake_HandleChoiceStepWindowMessage|local:CharaMake_HandleChoiceStepWindowMessage:line19|k": 3,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line23|s": 6,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line25|k": 3,
+    "CharaMake_HandleChoiceListWindowMessage|type|P": 2,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line26|x": 6,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line27|o": 3,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line42|p": 2,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line56|p": 4,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line43|a": 2,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line44|b": 2,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line45|c": 2,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line57|fl": 4,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line58|v": 4,
+    "CharaMake_HandleChoiceListWindowMessage|local:CharaMake_HandleChoiceListWindowMessage:line70|d": 3,
+    "CharaMake_UpdateChoiceRowImages|type|O": 5,
+    "CharaMake_UpdateChoiceRowImages|type|D": 5,
+    "CharaMake_UpdateChoiceRowImages|field:O.b|b": 3,
+    "CharaMake_UpdateChoiceRowImages|field:D.f30|f30": 2,
+    "CharaMake_UpdateChoiceRowImages|field:D.f34|f34": 3,
+    "CharaMake_UpdateChoiceRowImages|param:CharaMake_UpdateChoiceRowImages|obj": 3,
+    "CharaMake_UpdateChoiceRowImages|param:CharaMake_UpdateChoiceRowImages|val": 2,
+    "CharaMake_UpdateChoiceRowImages|local:CharaMake_UpdateChoiceRowImages:line11|p": 7,
+    "CharaMake_UpdateChoiceRowImages|local:CharaMake_UpdateChoiceRowImages:line12|flag": 5,
+    "CharaMake_UpdateChoiceRowImages|local:CharaMake_UpdateChoiceRowImages:line13|v": 4,
+    "CharaMake_UpdateChoiceRowImages|local:CharaMake_UpdateChoiceRowImages:line14|o": 8
+  },
+  "mechanical_proof_attribution": "Independent scope/member/type lexical reconstruction and inverse above;Root retained rebind check proves expanded AST target/shape/type equality and nativeMATCH for all10 exact scratch files. No new AST/compiler/native replay.",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved_executable": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "production_cache_Git_compiler_or_native_mutations": 0
+}
