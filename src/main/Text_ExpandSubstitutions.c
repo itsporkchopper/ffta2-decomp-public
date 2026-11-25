@@ -9,21 +9,21 @@ extern s32 func_0204ac18(u8 *dst, u32 v);
 s32 Text_ExpandSubstitutions(u8 *dst, u8 *src)
 {
     s32 i = 0;
-    s32 o = 0;
+    s32 outputOffset = 0;
     goto cond;
 body:
     if (Text_ControlCodeEquals(src[i], 10) == 0) {
         if (Text_IsControlCode(src[i]) != 0) {
-            dst[o++] = src[i++];
+            dst[outputOffset++] = src[i++];
         }
-        dst[o++] = src[i];
+        dst[outputOffset++] = src[i];
     } else {
-        o += func_0204ac18(dst + o, Text_ResolveSubstitution(Text_GetControlArgument(src + i), 0));
+        outputOffset += func_0204ac18(dst + outputOffset, Text_ResolveSubstitution(Text_GetControlArgument(src + i), 0));
         i++;
     }
     i++;
 cond:
     if (src[i] != 0 && Text_ControlCodeEquals(src[i], 1) == 0) goto body;
-    dst[o] = 0;
-    return o + 1;
+    dst[outputOffset] = 0;
+    return outputOffset + 1;
 }

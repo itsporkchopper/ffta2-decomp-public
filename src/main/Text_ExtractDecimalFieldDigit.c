@@ -2,9 +2,9 @@
 
 extern u32 func_0208592c(u32, u32);
 
-u32 Text_ExtractDecimalFieldDigit(u32 v, u32 n)
+u32 Text_ExtractDecimalFieldDigit(u32 value, u32 position)
 {
-    u32 a = func_0208592c(10, n);
-    u32 b = func_0208592c(10, n - 1);
-    return v % a / b;
+    u32 modulus = func_0208592c(10, position);
+    u32 divisor = func_0208592c(10, position - 1);
+    return value % modulus / divisor;
 }

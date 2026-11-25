@@ -1,18 +1,18 @@
 #include "types.h"
 
-typedef struct Obj {
+typedef struct UiTextPanelStateAccess {
     u8 pad0[0x80];
-    u8 f80;
+    u8 state;
     u8 pad81[7];
     s32 f88_0 : 17;
-    s32 f88_17 : 1;
-} Obj;
+    s32 inactive : 1;
+} UiTextPanelStateAccess;
 
-s32 UiTextPanel_GetStateCode(Obj *o)
+s32 UiTextPanel_GetStateCode(UiTextPanelStateAccess *panel)
 {
-    if (o == 0) return 0;
-    if (o->f88_17 != 0) return 6;
-    switch (o->f80) {
+    if (panel == 0) return 0;
+    if (panel->inactive != 0) return 6;
+    switch (panel->state) {
     case 0: return 2;
     case 1: return 3;
     case 2: return 4;

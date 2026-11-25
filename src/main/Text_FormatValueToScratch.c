@@ -1,19 +1,19 @@
 #include "types.h"
 
-typedef struct { s32 w[6]; } B;
+typedef struct { s32 w[6]; } TextNumericFormatStorage;
 extern u8 data_0212efb8[];
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Text_FormatEncodedValue(void *, void *);
 
-u8 *Text_FormatValueToScratch(s32 a)
+u8 *Text_FormatValueToScratch(s32 value)
 {
-    s32 v;
-    B b;
-    v = a;
-    MI_CpuFill8(&b, 0, 0x18);
-    b.w[0] = 2;
-    b.w[2] = (s32)&v;
-    b.w[3] = 0;
-    Text_FormatEncodedValue(data_0212efb8, &b);
+    s32 valueWord;
+    TextNumericFormatStorage formatStorage;
+    valueWord = value;
+    MI_CpuFill8(&formatStorage, 0, 0x18);
+    formatStorage.w[0] = 2;
+    formatStorage.w[2] = (s32)&valueWord;
+    formatStorage.w[3] = 0;
+    Text_FormatEncodedValue(data_0212efb8, &formatStorage);
     return data_0212efb8;
 }

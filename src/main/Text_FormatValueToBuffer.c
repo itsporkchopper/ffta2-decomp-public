@@ -1,13 +1,13 @@
 #include "types.h"
-typedef struct { u32 a; u8 b; u32 c; u32 d[3]; } S;
+typedef struct { u32 formatKind; u8 mode; u32 valueAddress; u32 d[3]; } TextNumericFormatArguments;
 extern void MI_CpuFill8(void *, u32, u32);
-extern void Text_FormatEncodedValue(u32, S *);
-void Text_FormatValueToBuffer(u32 a, u32 b)
+extern void Text_FormatEncodedValue(u32, TextNumericFormatArguments *);
+void Text_FormatValueToBuffer(u32 valueAddress, u32 destinationAddress)
 {
-    S s;
-    MI_CpuFill8(&s, 0, 0x18);
-    s.a = 2;
-    s.b = 0;
-    s.c = a;
-    Text_FormatEncodedValue(b, &s);
+    TextNumericFormatArguments formatArguments;
+    MI_CpuFill8(&formatArguments, 0, 0x18);
+    formatArguments.formatKind = 2;
+    formatArguments.mode = 0;
+    formatArguments.valueAddress = valueAddress;
+    Text_FormatEncodedValue(destinationAddress, &formatArguments);
 }

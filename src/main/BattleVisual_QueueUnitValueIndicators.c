@@ -9,7 +9,7 @@ extern void func_0206ee84(void *a, s32 b, u32 c, s32 d);
 
 static inline s32 is16(void) { return func_02089508() == 0x10; }
 
-void func_0207d910(void *a, H *h, void *c) {
+void BattleVisual_QueueUnitValueIndicators(void *a, H *h, void *c) {
     s32 i;
     s32 n;
     if (is16() != 0) return;

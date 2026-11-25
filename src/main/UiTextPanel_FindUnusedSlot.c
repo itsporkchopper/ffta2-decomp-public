@@ -1,34 +1,34 @@
 #include "types.h"
 
-typedef struct Obj {
+typedef struct UiTextPanelSelectorAccess {
     u8 pad0[0x86];
     s8 f86;
-} Obj;
+} UiTextPanelSelectorAccess;
 
-typedef struct Gl {
+typedef struct UiPanelGlobalAccess {
     u8 pad[0x14];
-    u8 *f14;
-} Gl;
+    u8 *panelContext;
+} UiPanelGlobalAccess;
 
-extern Gl gUiWindows;
-extern s32 UiTextPanel_IsInUse(Obj *o);
+extern UiPanelGlobalAccess gUiWindows;
+extern s32 UiTextPanel_IsInUse(UiTextPanelSelectorAccess *o);
 
-Obj *UiTextPanel_FindUnusedSlot(s32 a, u32 b)
+UiTextPanelSelectorAccess *UiTextPanel_FindUnusedSlot(s32 a, u32 b)
 {
-    Obj *o;
+    UiTextPanelSelectorAccess *panel;
     s32 i;
 
-    if (gUiWindows.f14 == 0) return 0;
+    if (gUiWindows.panelContext == 0) return 0;
     i = 0;
     goto cond;
 body:
-    o = ((Obj **)(gUiWindows.f14 + 0x8c))[i];
+    panel = ((UiTextPanelSelectorAccess **)(gUiWindows.panelContext + 0x8c))[i];
     if ((u16)(b + 0x22 + 0xdc00) <= 1) {
         if (i != 2) goto next;
     } else {
-        if (o->f86 != a) goto next;
+        if (panel->f86 != a) goto next;
     }
-    if (UiTextPanel_IsInUse(o) == 0) return o;
+    if (UiTextPanel_IsInUse(panel) == 0) return panel;
 next:
     i++;
 cond:

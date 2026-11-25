@@ -6,7 +6,7 @@ extern u32 func_0207b998(void *a);
 extern u32 func_0207b9a0(void *a, void *b);
 extern u32 func_0207b9b0(void *a);
 
-N *func_0207d428(void *a, u32 id, s32 skip) {
+N *BattleVisual_FindUnitLink(void *a, u32 id, s32 skip) {
     s32 i = 0;
     N *p = (N *)func_0207b998(a);
     goto cond;
@@ -19,7 +19,7 @@ body:
 cond:
     if (p != 0) goto body;
     if (skip != 0) {
-        return func_0207d428(a, id, 0);
+        return BattleVisual_FindUnitLink(a, id, 0);
     }
     p = (N *)func_0207b9b0(a);
     if (p != 0) {

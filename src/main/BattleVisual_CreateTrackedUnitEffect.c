@@ -11,7 +11,7 @@ extern u32 Unit_GetProperty(u32 a, u32 k);
 extern u32 func_02021cdc(u32 a);
 extern N *List_Append(N *head, N *n);
 
-void func_0207d1ac(L *l, u32 a)
+void BattleVisual_CreateTrackedUnitEffect(L *l, u32 a)
 {
     N *n = l->f4;
     N *nx;

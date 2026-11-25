@@ -40,7 +40,7 @@ typedef struct { u8 b0; u8 p[3]; u8 *buf; s32 ecnt; u32 f0; void *fnA; Q *qa; vo
 extern u32 func_020cb190(u32 a);
 extern void func_020d6c9c(u32 a);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u32 func_0207c0b4(W *w);
+extern u32 BattleVisual_GetEffectiveAbilityId(W *w);
 extern void BattleVisual_CreateActorRenderCopies(Q *q, W *w);
 extern void func_02041584(u32 a);
 extern void func_020d3a2c(u32 a);
@@ -52,7 +52,7 @@ extern void func_020250a8(u32 *out, u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern Nd *func_0207b998(W *w);
 extern Nd *func_0207b9a0(W *w, Nd *n);
-extern void func_0207db8c(Q *q, u32 b, u32 c, u32 d);
+extern void BattleVisual_PresentUnitActionStep(Q *q, u32 b, u32 c, u32 d);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
 extern u32 UnitActor_FindByUnit(u8 *a, u32 b);
@@ -69,12 +69,12 @@ extern u32 func_0207f220(W *w);
 extern void EfxPool_CreateInstance(E *e);
 extern u32 func_0205913c(u8 *buf, u32 a);
 extern s32 Array_ContainsS16(u8 *buf, u32 r6, u32 n);
-extern Nd *func_0207c150(u32 a, u32 *b);
+extern Nd *BattleVisual_FindItemEffectResourceEntry(u32 a, u32 *b);
 extern u32 ItemData_GetRecord(u32 a);
 extern u32 func_0207c314(u32 a);
 extern void func_02024750(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern s32 func_0207d880(W *w);
-extern s32 func_0207c340(u32 *a);
+extern s32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 *a);
 extern s32 func_0206ec5c(u32 a);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern s32 func_02065d80(u32 a);
@@ -87,14 +87,14 @@ extern s32 UnitActor_AreAllQueuesEmpty(u8 *a);
 extern s32 Efx_IsHandleSequenceActive(u32 a, u32 b);
 extern void Efx_RequestHandleRelease(u32 a);
 extern void UnitActor_QueueAllAnimationWaits(u8 *a);
-extern void func_0207d230(Q *q);
-extern s32 func_0207d178(Q *q);
-extern void func_0207d144(Q *q);
-extern void func_0207ec14(void);
-extern void func_0207f1e0(void);
-extern void func_0207e270(void);
-extern void func_0207ea24(void);
-extern void func_0207f270(void);
+extern void BattleVisual_ClearActorRenderCopies(Q *q);
+extern s32 BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent(Q *q);
+extern void BattleVisual_ClearTrackedUnitEffects(Q *q);
+extern void BattleScript_DispatchActionVisualNative(void);
+extern void BattleVisual_RunActionScriptTask(void);
+extern void BattleVisual_RunArrowCurveTask(void);
+extern void BattleVisual_RunUnitArrowCurveTask(void);
+extern void BattleVisual_RunUnitActionStepsTask(void);
 extern struct { u8 b0, b1; u8 b2 : 1; } data_02128340;
 
 static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
@@ -131,9 +131,9 @@ static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
     (ee).b0 = sp5c; \
     (ee).ecnt = cnt; \
     (ee).f0 = a->f0; \
-    (ee).fnA = func_0207db8c; \
+    (ee).fnA = BattleVisual_PresentUnitActionStep; \
     (ee).qa = &lq; \
-    (ee).fnB = func_0207db8c; \
+    (ee).fnB = BattleVisual_PresentUnitActionStep; \
     (ee).qb = &lq; \
     (ee).b10 = w->b10; \
     (ee).b11 = w->b11; \
@@ -142,7 +142,7 @@ static inline s32 ltff(A *a) { return (s32)(a->h4 < 0xff); }
     EfxPool_CreateInstance(&(ee)); \
     ly.b12.b4 = 1
 
-void func_0207f324(Ctx *ctx, W *w, A *a)
+void BattleVisual_RunActionAnimationEffects(Ctx *ctx, W *w, A *a)
 {
     R68 *rec68;
     u32 sp64;
@@ -199,7 +199,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     lq.a = a;
     lq.w = w;
     lq.ctx = ctx;
-    sp64 = func_0207c0b4(w);
+    sp64 = BattleVisual_GetEffectiveAbilityId(w);
     if (w->h2c & 0x10) sp64 = w->h36;
     BattleVisual_CreateActorRenderCopies(&lq, w);
     if (w->h2c & 0x20) {
@@ -215,8 +215,8 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         ly.w2 = w;
         ly.f21c = (u32)a;
         ly.f0 = (u32)w;
-        *(void **)((u8 *)a->f8 + 0x21c) = (void *)func_0207ec14;
-        tk = Task_Create(5, func_0207f1e0, 0x1400, 0xa9);
+        *(void **)((u8 *)a->f8 + 0x21c) = (void *)BattleScript_DispatchActionVisualNative;
+        tk = Task_Create(5, BattleVisual_RunActionScriptTask, 0x1400, 0xa9);
         tk->f8 = (u32)&ly;
         ly.f4 = (u32)tk;
         Task_Pause((Vt *)ly.vt);
@@ -246,14 +246,14 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     c1:
     if (n != 0) goto b1;
     lt.tcnt = cnt;
-    if ((cnt) != 0) func_0207db8c(&lq, 0, buf124[0], 0);
+    if ((cnt) != 0) BattleVisual_PresentUnitActionStep(&lq, 0, buf124[0], 0);
     lq.f28.b1 = 0;
     if (r4->h4 == 0xffff || r4->h4 == 0xfffd) lq.f28.b1 = 1;
     if (a->f0 != 0) {
         r10 = 0;
         goto c2;
         b2:
-        func_0207db8c(&lq, 0, buf124[r10], 0);
+        BattleVisual_PresentUnitActionStep(&lq, 0, buf124[r10], 0);
         r10++;
         c2:
         if ((s32)r10 < cnt && (s32)r10 < 5) goto b2;
@@ -266,7 +266,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     sp20 = 0;
     lq.f28.b7 = 1;
     if (cnt != 0) {
-        func_0207db8c(&lq, sp1c, buf124[0], sp1c);
+        BattleVisual_PresentUnitActionStep(&lq, sp1c, buf124[0], sp1c);
         r11 = func_0207b998(w);
         if (r11 != 0 && r11->f14 != 0) {
             WAITLOOP(r11->f10, wl1, wl2);
@@ -326,7 +326,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
     if (fL == 0 && Array_ContainsS16(buf104, r6, 2) != 0) { r10 = 1; fL = 1; }
     if (r10 != 0) {
         sp0c = 0;
-        rr = func_0207c150(lq.h20, &a->fc);
+        rr = BattleVisual_FindItemEffectResourceEntry(lq.h20, &a->fc);
         if (lq.f28.b1) {
             if (func_02048b24(lq.h20) != 0) {
                 Sound_PlayBattleEffect(0x4b);
@@ -446,18 +446,18 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
             lq.f28.b2 = 1;
             lq.f10 = (u32)r11 + 0x1c;
             lq.f28.b0 = 1;
-            tk = Task_Create(5, func_0207e270, 0x1000, 0xa9);
+            tk = Task_Create(5, BattleVisual_RunArrowCurveTask, 0x1000, 0xa9);
             sp14 = (u32)tk;
             tk->f8 = (u32)&lq;
         } else if (func_02048c64(lq.h20, sp64) != 0) {
             Tk *tk;
             lq.f28.b2 = 1;
             lq.f10 = (u32)r11 + 0x1c;
-            tk = Task_Create(5, func_0207ea24, 0x1000, 0xa9);
+            tk = Task_Create(5, BattleVisual_RunUnitArrowCurveTask, 0x1000, 0xa9);
             sp14 = (u32)tk;
             tk->f8 = (u32)&lq;
         } else if (a->f0 == 0) {
-            Tk *tk = Task_Create(5, func_0207f270, 0x1000, 0xa9);
+            Tk *tk = Task_Create(5, BattleVisual_RunUnitActionStepsTask, 0x1000, 0xa9);
             lt.f_c = (u32)tk;
             tk->f8 = (u32)&lt;
         }
@@ -466,7 +466,7 @@ void func_0207f324(Ctx *ctx, W *w, A *a)
         fH = 1;
         if (r5 != 0) {
             UnitActor_SetAnimationPaused(r5, fH);
-            w1: if (func_0207c340(&a->fc) == 0 || lq.f28.b2) { YIELD(1); goto w1; }
+            w1: if (BattleVisual_IsItemEffectSequenceWaitComplete(&a->fc) == 0 || lq.f28.b2) { YIELD(1); goto w1; }
             UnitActor_SetAnimationPaused(r5, 0);
             if (w->b35 == 1) {
                 func_02062d84(r5, a->h4, lq.h20, *(u16 *)((u8 *)r11 + 0x9e));
@@ -507,7 +507,7 @@ done:
     }
     do { YIELD(1); } while (ly.f224 != 0);
     w2: if (lt.f_c != 0) { YIELD(1); goto w2; }
-    do { YIELD(1); } while (func_0207c340(&a->fc) == 0);
+    do { YIELD(1); } while (BattleVisual_IsItemEffectSequenceWaitComplete(&a->fc) == 0);
     func_020d3a2c(0);
     func_02041584(0);
     do { YIELD(1); } while (data_02128340.b2);
@@ -522,9 +522,9 @@ done:
         else v = UnitActor_AreAllQueuesEmpty(Battle_GetContext() + 0x1b8 + 0x9c00);
         if (v == 0) goto investigator_cleanup_body;
     }
-    func_0207d230(&lq);
+    BattleVisual_ClearActorRenderCopies(&lq);
     goto q_test;
     q_body: YIELD(1);
-    q_test: if (func_0207d178(&lq) == 0) goto q_body;
-    func_0207d144(&lq);
+    q_test: if (BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent(&lq) == 0) goto q_body;
+    BattleVisual_ClearTrackedUnitEffects(&lq);
 }

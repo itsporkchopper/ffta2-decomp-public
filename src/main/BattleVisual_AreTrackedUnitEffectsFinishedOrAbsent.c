@@ -5,7 +5,7 @@ typedef struct { void *f0; N *f4; } L;
 
 extern s32 func_0207d16c(u32 a);
 
-s32 func_0207d178(L *l)
+s32 BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent(L *l)
 {
     N *n = l->f4;
     goto cond;

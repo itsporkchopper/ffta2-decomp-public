@@ -1,36 +1,36 @@
 #include "types.h"
 
-typedef struct Obj {
+typedef struct UiTextPanelSelectorAccess {
     u8 pad0[0x7c];
     s32 f7c;
     u8 pad80;
     u8 f81;
     u8 pad82[4];
     s8 f86;
-} Obj;
+} UiTextPanelSelectorAccess;
 
-typedef struct Gl {
+typedef struct UiPanelGlobalAccess {
     u8 pad[0x14];
-    u8 *f14;
-} Gl;
+    u8 *panelContext;
+} UiPanelGlobalAccess;
 
-extern Gl gUiWindows;
-extern s32 UiTextPanel_IsInUse(Obj *o);
+extern UiPanelGlobalAccess gUiWindows;
+extern s32 UiTextPanel_IsInUse(UiTextPanelSelectorAccess *o);
 
-Obj *UiTextPanel_FindInUseBySelectors(s32 a, u32 b)
+UiTextPanelSelectorAccess *UiTextPanel_FindInUseBySelectors(s32 a, u32 b)
 {
     s32 i;
-    Obj *o;
+    UiTextPanelSelectorAccess *panel;
 
-    if (gUiWindows.f14 == 0) return 0;
+    if (gUiWindows.panelContext == 0) return 0;
     if (b >= 3) return 0;
     i = 0;
     goto cond;
 body:
-    o = ((Obj **)(gUiWindows.f14 + 0x8c))[i];
-    if (o->f86 == a) {
-        if (UiTextPanel_IsInUse(o) != 0) {
-            if (o->f81 == b) return o;
+    panel = ((UiTextPanelSelectorAccess **)(gUiWindows.panelContext + 0x8c))[i];
+    if (panel->f86 == a) {
+        if (UiTextPanel_IsInUse(panel) != 0) {
+            if (panel->f81 == b) return panel;
         }
     }
     i++;

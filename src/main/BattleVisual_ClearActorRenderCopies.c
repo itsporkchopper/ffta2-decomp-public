@@ -7,7 +7,7 @@ extern N *List_Remove(N *head, N *n);
 extern void UnitActor_SetPositionSourceByUnit(u32 a, u32 b);
 extern void Mem_Free(void *p);
 
-void func_0207d230(L *l)
+void BattleVisual_ClearActorRenderCopies(L *l)
 {
     N *n = l->f0;
     N *nx;

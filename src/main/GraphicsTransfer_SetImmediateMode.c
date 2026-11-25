@@ -1,7 +1,7 @@
 #include "types.h"
-typedef struct { u32 a, b; } G;
-extern G gGraphicsTransferState;
-void GraphicsTransfer_SetImmediateMode(u32 v)
+typedef struct { u32 a, immediateMode; } GraphicsTransferModeAccess;
+extern GraphicsTransferModeAccess gGraphicsTransferState;
+void GraphicsTransfer_SetImmediateMode(u32 mode)
 {
-    gGraphicsTransferState.b = v;
+    gGraphicsTransferState.immediateMode = mode;
 }

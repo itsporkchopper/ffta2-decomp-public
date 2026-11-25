@@ -17,20 +17,20 @@ typedef struct { u8 pad[8]; u16 h8; u16 ha; } V;
 
 extern u32 Battle_GetUnitBySlotIndex(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern E *func_0207d428(F *f, u32 id, s32 n);
+extern E *BattleVisual_FindUnitLink(F *f, u32 id, s32 n);
 extern E *func_0207b9a8(F *f);
-extern u32 func_0207c0b4(F *f);
+extern u32 BattleVisual_GetEffectiveAbilityId(F *f);
 extern R *func_020cb14c(u32 v);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern void func_0207d1ac(O *o, u32 id);
+extern void BattleVisual_CreateTrackedUnitEffect(O *o, u32 id);
 extern s32 func_0207dac8(void *it, s32 n);
-extern void func_0207d910(u32 a, void *b, u32 c);
-extern s32 func_0207d8b0(u32 a, u32 b, u32 c, void *d, u32 e, void *f, u32 g, u32 h);
+extern void BattleVisual_QueueUnitValueIndicators(u32 a, void *b, u32 c);
+extern s32 BattleVisual_ApplyUnitVisualStateRecord(u32 a, u32 b, u32 c, void *d, u32 e, void *f, u32 g, u32 h);
 extern s32 func_02046fd8(u32 v);
 extern void UnitActor_QueueFadeByUnit(u32 a, u32 b, u32 c);
 extern void func_0206ee28(u32 a, u32 b);
-extern void func_0207d6ec(O *o, u32 a, u32 b, void *it);
-extern V *func_0207c150(u32 a, u8 *b);
+extern void BattleVisual_StartItemEffectSequence(O *o, u32 a, u32 b, void *it);
+extern V *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
 extern void Sound_PlayBattleEffect(u32 v);
 extern void func_0206e334(u32 id);
 extern void func_0206e20c(u32 id);
@@ -38,7 +38,7 @@ extern void UnitActor_QueueSoundEffectByUnit(u32 id, u32 a, u32 b);
 extern void UnitActor_QueueDisplacementByUnit(u32 id, s32 a, s32 b, s32 c);
 extern u32 *Mem_AllocHeap5Tail(u32 n);
 extern void UnitActor_QueueDisplacementCallbackByUnit(u32 id, s32 a, s32 b, void *fn, void *arg);
-extern void func_0207db24();
+extern void BattleVisual_ApplyDisplacementStepVisuals();
 extern void func_0206ca10(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
 extern void BattleVisual_QueueActorRenderCopyTransition(O *o, u32 a, u32 b, u32 c, u32 d, u32 e);
@@ -55,7 +55,7 @@ static inline s32 tst400(u32 h) { return (Unit_GetProperty(h, 8) & 0x400) != 0; 
 
 #pragma opt_loop_invariants off
 #pragma opt_propagation off
-s32 func_0207db8c(O *o, u32 id, u32 a, u32 b) {
+s32 BattleVisual_PresentUnitActionStep(O *o, u32 id, u32 a, u32 b) {
     s32 arr[2];
     struct { u32 p0; u32 p1; } buf;
     s16 xy[4];
@@ -79,14 +79,14 @@ s32 func_0207db8c(O *o, u32 id, u32 a, u32 b) {
     h = Battle_GetUnitBySlotIndex(id);
     MI_CpuFill8(&buf, 0, 8);
     o->h24 = o->h24 + 1;
-    e = func_0207d428(o->f0c, h, b);
+    e = BattleVisual_FindUnitLink(o->f0c, h, b);
     r7 = 0;
     if (e == 0) {
         if (!(o->f0c->h2c & 8)) return -1;
         e = func_0207b9a8(o->f0c);
         r7 = 1;
     }
-    r11 = func_0207c0b4(o->f0c);
+    r11 = BattleVisual_GetEffectiveAbilityId(o->f0c);
     if (o->f0c->f38 == e->f10) o->f28 |= 0x10;
     if (!(e->b1a > o->b22)) goto after;
     s2c = func_020cb14c(r11);
@@ -98,7 +98,7 @@ s32 func_0207db8c(O *o, u32 id, u32 a, u32 b) {
     it1c = it;
     switch (r9 < 0xff) { case 0: flag18 = 0; }
     if (e->b1b_6) {
-        func_0207d1ac(o, h);
+        BattleVisual_CreateTrackedUnitEffect(o, h);
         s30 = 1;
         arr[0] = 1;
         k = 0;
@@ -123,8 +123,8 @@ kbody:
         r5 = 0;
         goto c0;
     b0:
-        if (!((o->f28 << 23) >> 31)) func_0207d910(h, it, o->f0c->f38);
-        if (func_0207d8b0(o->f14, h, o->f0c->f38, it, 0, &buf, o->f18, r9) != 0) r9 = 0xff;
+        if (!((o->f28 << 23) >> 31)) BattleVisual_QueueUnitValueIndicators(h, it, o->f0c->f38);
+        if (BattleVisual_ApplyUnitVisualStateRecord(o->f14, h, o->f0c->f38, it, 0, &buf, o->f18, r9) != 0) r9 = 0xff;
         if (it->h4 & 0x4000) {
             if (r7 == 0 || func_02046fd8(r11) != 0) {
                 if (!((o->f28 << 22) >> 31)) {
@@ -134,10 +134,10 @@ kbody:
         }
         if (it->h4 & 0x2000) func_0206ee28(h, 3);
         if (it->h4 & 0x4002) {
-            if (r7 == 0) func_0207d6ec(o, s28, s24, it);
+            if (r7 == 0) BattleVisual_StartItemEffectSequence(o, s28, s24, it);
             ret = 0x12;
         } else if (it->h4 & 0x80) {
-            V *v = func_0207c150(o->h20, o->f08 + 0xc);
+            V *v = BattleVisual_FindItemEffectResourceEntry(o->h20, o->f08 + 0xc);
             if (v != 0 && s2c->f16_4) Sound_PlayBattleEffect(v->ha);
             ret = 0x20;
         } else if (it->h4 & 4) {
@@ -160,7 +160,7 @@ kbody:
                 q[0] = (u32)o;
                 q[1] = (u32)((u8 *)e + 0x140);
                 q[2] = (u32)e;
-                UnitActor_QueueDisplacementCallbackByUnit(h, *(s8 *)((u8 *)e + 0x100 + 0x74), *(s8 *)((u8 *)e + 0x100 + 0x75), func_0207db24, q);
+                UnitActor_QueueDisplacementCallbackByUnit(h, *(s8 *)((u8 *)e + 0x100 + 0x74), *(s8 *)((u8 *)e + 0x100 + 0x75), BattleVisual_ApplyDisplacementStepVisuals, q);
                 flag18 = 0;
             }
         } else {
@@ -199,7 +199,7 @@ after:
 tail:
     if (a != 0) {
         u32 h2 = Battle_GetUnitBySlotIndex(a);
-        E *e2 = func_0207d428(o->f0c, h2, b + 1);
+        E *e2 = BattleVisual_FindUnitLink(o->f0c, h2, b + 1);
         if (e2 == 0) return -1;
         if (func_0207da14(e2) == 0) {
             switch (e2->it[0].h0a < 0xff) { default: func_0206e668(h2, e2->it[0].h0a); case 0: break; }

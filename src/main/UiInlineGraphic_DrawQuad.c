@@ -1,29 +1,29 @@
 #include "types.h"
 
 typedef struct {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fc;
-    u8 f10;
+    s32 graphicId;
+    s32 x;
+    s32 y;
+    s32 z;
+    u8 alpha;
     u8 pad11;
-    u16 f12;
-} S;
+    u16 color;
+} UiInlineGraphicDrawParameters;
 
 typedef struct {
     u8 pad0[6];
-    u8 b6;
+    u8 textureFormat;
     u8 pad7[9];
-    u8 b10;
-    u8 b11;
+    u8 textureWidthCode;
+    u8 textureHeightCode;
     u16 h12;
     u8 pad14[0x38 - 0x14];
-    u32 w38;
-} T;
+    u32 textureAddress;
+} UiInlineTextureAccess;
 
 typedef struct {
-    u16 h0, h2, h4, h6;
-} R;
+    u16 x, y, width, height;
+} UiInlineTextureRect;
 
 typedef struct {
     u32 pad0;
@@ -36,9 +36,9 @@ extern const u8 (data_0211c380[]);
 extern const u8 (data_0211c338[]);
 extern const u8 (data_0211c354[]);
 extern struct { u32 pad0; u8 b4; } data_02129998;
-extern T *UiTexture_FindByName(const void *p);
-extern R *UiTexture_GetRect(T *t, s32 i);
-extern s32 UiTexture_GetPaletteAddress(T *t, s32 z);
+extern UiInlineTextureAccess *UiTexture_FindByName(const void *p);
+extern UiInlineTextureRect *UiTexture_GetRect(UiInlineTextureAccess *t, s32 i);
+extern s32 UiTexture_GetPaletteAddress(UiInlineTextureAccess *t, s32 z);
 
 #define REG(a) (*(vu32 *)(a))
 static inline void G3_TexImageParam(u32 fmt, u32 gen, u32 s, u32 t, u32 rep, u32 flip, u32 pl0, u32 addr)
@@ -57,70 +57,70 @@ static inline void G3_End(void) { REG(0x4000504) = 0; }
 #define G3_Vtx(x, y, z) (REG(0x400048c) = (u32)(u16)(s16)(x) | ((u32)(u16)(s16)(y) << 16), REG(0x400048c) = (u32)(u16)(s16)(z))
 
 #pragma opt_propagation off
-void UiInlineGraphic_DrawQuad(S *s0)
+void UiInlineGraphic_DrawQuad(UiInlineGraphicDrawParameters *parameters)
 {
     u32 fmt;
-    S *s = s0;
+    UiInlineGraphicDrawParameters *drawParameters = parameters;
     u8 pw;
-    u32 a11;
+    u32 textureWidthCode;
     s32 idx;
     s32 py;
-    u32 a9;
-    u32 tex;
-    T *t;
+    u32 textureHeightCode;
+    u32 textureAddress;
+    UiInlineTextureAccess *texture;
     s32 id;
-    u32 sz;
-    R *r;
+    u32 paletteAddress;
+    UiInlineTextureRect *textureRect;
     u8 ph;
     u32 sza;
     u32 szb;
     s32 px;
 
-    switch (s->f0) {
+    switch (drawParameters->graphicId) {
     case 10:
     case 11:
-        idx = *(volatile s32 *)&s->f0 - 10u;
-        tex = data_021299c4[idx];
-        sz = data_021299bc[idx];
-        a11 = 1;
+        idx = *(volatile s32 *)&drawParameters->graphicId - 10u;
+        textureAddress = data_021299c4[idx];
+        paletteAddress = data_021299bc[idx];
+        textureWidthCode = 1;
         py = 0;
         ph = 0x10;
-        a9 = 1;
+        textureHeightCode = 1;
         px = 0;
         pw = 0x10;
         fmt = 3;
         break;
     default:
-        t = UiTexture_FindByName(data_0211c380);
-        id = s->f0;
+        texture = UiTexture_FindByName(data_0211c380);
+        id = drawParameters->graphicId;
         if (id >= 0x19 && id <= 0x1b) {
             data_02129998.b4++;
             if (data_02129998.b4 == 0xf0) {
                 data_02129998.b4 = 0;
             }
-            r = UiTexture_GetRect(t, data_0211c338[(u8)((u32)s->f0 + ((s32)((u32)data_02129998.b4 >> 3) % 3))]);
+            textureRect = UiTexture_GetRect(texture, data_0211c338[(u8)((u32)drawParameters->graphicId + ((s32)((u32)data_02129998.b4 >> 3) % 3))]);
         } else {
-            r = UiTexture_GetRect(t, data_0211c338[id]);
+            textureRect = UiTexture_GetRect(texture, data_0211c338[id]);
         }
-        szb = t->h12;
-        sza = data_0211c354[s->f0];
-        fmt = t->b6;
-        a11 = t->b10;
-        a9 = t->b11;
-        tex = t->w38;
-        sz = sza * szb + UiTexture_GetPaletteAddress(t, 0);
-        px = r ? r->h0 : 0;
-        py = r ? r->h2 : 0;
-        pw = (r ? r->h4 : 0) & 0xff;
-        ph = (r ? r->h6 : 0) & 0xff;
+        szb = texture->h12;
+        sza = data_0211c354[drawParameters->graphicId];
+        fmt = texture->textureFormat;
+        textureWidthCode = texture->textureWidthCode;
+        textureHeightCode = texture->textureHeightCode;
+        textureAddress = texture->textureAddress;
+        paletteAddress = sza * szb + UiTexture_GetPaletteAddress(texture, 0);
+        px = textureRect ? textureRect->x : 0;
+        py = textureRect ? textureRect->y : 0;
+        pw = (textureRect ? textureRect->width : 0) & 0xff;
+        ph = (textureRect ? textureRect->height : 0) & 0xff;
         break;
     }
-    G3_TexImageParam(fmt, 1, a11, a9, 0, 0, 1, tex);
-    G3_TexPlttBase(sz, fmt);
-    G3_PolygonAttr(0, 0, 3, 0x1f, s->f10, 0);
+    G3_TexImageParam(fmt, 1, textureWidthCode, textureHeightCode, 0, 0, 1, textureAddress);
+    G3_TexPlttBase(paletteAddress, fmt);
+    G3_PolygonAttr(0, 0, 3, 0x1f, drawParameters->alpha, 0);
     G3_PushMtx();
-    G3_Translate(s->f4, s->f8, s->fc);
-    G3_Color(s->f12);
+    G3_Translate(drawParameters->x, drawParameters->y, drawParameters->z);
+    G3_Color(drawParameters->color);
     G3_Begin(1);
     G3_TexCoord(px << 12, py << 12);
     G3_Vtx(0, 0, 0);

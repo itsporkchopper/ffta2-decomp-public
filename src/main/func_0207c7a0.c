@@ -45,7 +45,7 @@ typedef struct {
 typedef struct { u8 pad[0x1c]; float f1c; u8 pad2[4]; float f24; u8 pad3[0x3c - 0x28]; float f3c; u8 pad4[4]; float f44; u8 pad5[0x9e - 0x48]; u16 h9e; } Q;
 typedef struct { u8 *a; u16 b; } T;
 
-extern u16 func_0207c0b4(S *s);
+extern u16 BattleVisual_GetEffectiveAbilityId(S *s);
 extern u16 func_0207c0d0(S *s);
 extern R *func_020cb14c(u32 id);
 extern void func_020cb190(u32 id);
@@ -109,7 +109,7 @@ u32 func_0207c7a0(G *a0, S *s, O *o)
     u32 id;
 
     l.flag = 0;
-    id = func_0207c0b4(s);
+    id = BattleVisual_GetEffectiveAbilityId(s);
     if (s->h2c & 0x10) id = s->h36;
     r = func_020cb14c(id);
     MI_CpuFill8(o, 0, 0xa0);

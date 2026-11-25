@@ -6,7 +6,7 @@ typedef struct { s32 n; E e[1]; } L;
 
 extern s32 Efx_IsHandleSequenceActive(void *p, u32 k);
 
-s32 func_0207c340(L *l)
+s32 BattleVisual_IsItemEffectSequenceWaitComplete(L *l)
 {
     s32 i;
     i = 0;

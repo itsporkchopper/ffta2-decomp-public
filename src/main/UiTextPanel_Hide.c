@@ -1,29 +1,29 @@
 #include "types.h"
 
-typedef struct Obj {
+typedef struct UiTextPanelHideAccess {
     u8 pad0[0x88];
     s32 f88_0 : 16;
-    s32 f88_16 : 1;
-    s32 f88_17 : 1;
+    s32 touchEnabled : 1;
+    s32 inactive : 1;
     s32 f88_18 : 1;
-} Obj;
+} UiTextPanelHideAccess;
 
-extern void UiObj_SetVisible(Obj *o, s32 a);
-extern void UiObj_HideTree(Obj *o);
-extern void UiTextPanel_ClearText(Obj *o);
+extern void UiObj_SetVisible(UiTextPanelHideAccess *o, s32 a);
+extern void UiObj_HideTree(UiTextPanelHideAccess *o);
+extern void UiTextPanel_ClearText(UiTextPanelHideAccess *o);
 
-void UiTextPanel_Hide(Obj *o, s32 flag)
+void UiTextPanel_Hide(UiTextPanelHideAccess *panel, s32 deactivate)
 {
-    if (o == 0) return;
-    if (o->f88_17 != 0) return;
-    if (flag != 0) {
-        UiObj_SetVisible(o, 0);
-        UiObj_HideTree(o);
-        UiTextPanel_ClearText(o);
-        o->f88_17 = 1;
-        o->f88_18 = 0;
+    if (panel == 0) return;
+    if (panel->inactive != 0) return;
+    if (deactivate != 0) {
+        UiObj_SetVisible(panel, 0);
+        UiObj_HideTree(panel);
+        UiTextPanel_ClearText(panel);
+        panel->inactive = 1;
+        panel->f88_18 = 0;
     } else {
-        UiObj_HideTree(o);
+        UiObj_HideTree(panel);
     }
-    o->f88_16 = 0;
+    panel->touchEnabled = 0;
 }

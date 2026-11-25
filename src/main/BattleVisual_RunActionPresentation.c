@@ -14,7 +14,7 @@ extern void func_0207c7a0(S *, A *, void *);
 extern s32 func_0207c5c4(A *);
 extern void func_02080f38(S *, A *);
 extern s32 func_0207c448(A *);
-extern void func_0207f324(S *, A *, void *);
+extern void BattleVisual_RunActionAnimationEffects(S *, A *, void *);
 extern s32 UnitActor_AreAllQueuesEmpty(s32);
 extern void func_0207c410(void *);
 extern void func_02080e44(S *, A *);
@@ -26,7 +26,7 @@ extern void func_020832e8(void);
 extern s32 func_02083314(void);
 extern void func_02042788(void);
 extern void func_0206ed34(void *);
-void func_020812dc(S *s, A *a)
+void BattleVisual_RunActionPresentation(S *s, A *a)
 {
     W w;
     R *r;
@@ -48,7 +48,7 @@ void func_020812dc(S *s, A *a)
     if (func_0207c5c4(a) != 0) {
         func_02080f38(s, a);
     } else if (func_0207c448(a) != 0) {
-        func_0207f324(s, a, &w.b);
+        BattleVisual_RunActionAnimationEffects(s, a, &w.b);
     }
     do {
         do {

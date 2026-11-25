@@ -4,7 +4,7 @@
 typedef struct { u32 a; u16 b; u16 c; u32 d; } E;
 typedef struct { s32 n; E e[1]; } L;
 
-void *func_0207c150(u32 id, L *l)
+void *BattleVisual_FindItemEffectResourceEntry(u32 id, L *l)
 {
     s32 i = 0;
     goto cond;

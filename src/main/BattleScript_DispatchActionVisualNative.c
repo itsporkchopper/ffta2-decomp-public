@@ -36,13 +36,13 @@ typedef struct { u8 pad[8]; u8 pad2[0x200]; u32 f208; u8 pad3[0xc4]; P *f2d0; } 
 extern const char data_0211c940[], data_0211c948[], data_0211c94c[], data_0211c954[], data_0211c958[], data_0211c960[], data_0211c964[];
 extern s32 ScriptVm_ReadArguments();
 extern u8 *Battle_GetContext(void);
-extern void func_0207db8c(Z_ *a, u32 b, u32 c, u32 d);
+extern void BattleVisual_PresentUnitActionStep(Z_ *a, u32 b, u32 c, u32 d);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 func_0207eb6c(S *s, W *w);
-extern u32 func_0207c340(u32 a);
+extern u32 BattleVisual_IsItemEffectSequenceWaitComplete(u32 a);
 extern u32 func_0207b998(W *w);
 extern El *func_0207b9f0(H8 *a, u32 b);
-extern u32 *func_0207c150(u32 a, u32 b);
+extern u32 *BattleVisual_FindItemEffectResourceEntry(u32 a, u32 b);
 extern s32 func_02048b6c(u32 a);
 extern s32 func_02048b24(u32 a);
 extern s32 func_02048b88(u32 a);
@@ -53,7 +53,7 @@ extern void UnitActor_QueueAnimationByUnit(u32 a, u32 b, u32 c, u32 d, u32 e);
 extern s32 UnitActor_IsQueueEmptyByUnit(u8 *a, u32 b);
 extern s32 BattleScript_DispatchNative(S *s, u32 m);
 
-s32 func_0207ec14(S *self, u32 msg)
+s32 BattleScript_DispatchActionVisualNative(S *self, u32 msg)
 {
     Y *y;
     P *p;
@@ -86,7 +86,7 @@ s32 func_0207ec14(S *self, u32 msg)
         ScriptVm_ReadArguments(self, data_0211c940, &b, &a, &c);
         if (a == 0) x = 0; else x = Unit_GetProperty(a, 2);
         if (b == 0) z = 0; else z = Unit_GetProperty(b, 2);
-        func_0207db8c(y->f220, z, x, c);
+        BattleVisual_PresentUnitActionStep(y->f220, z, x, c);
         return 2;
     }
     L771:;
@@ -94,7 +94,7 @@ s32 func_0207ec14(S *self, u32 msg)
         return 2;
     L76f:;
         if (p->f110 == 0) {
-            self->f208 = func_0207c340(y->f11c);
+            self->f208 = BattleVisual_IsItemEffectSequenceWaitComplete(y->f11c);
             return 2;
         }
         goto Ldef;
@@ -130,7 +130,7 @@ s32 func_0207ec14(S *self, u32 msg)
         u32 *r;
         s32 b, a, c;
         if (p->f110 != 0) goto Ldef;
-        r = func_0207c150(y->f220->h20, y->f11c);
+        r = BattleVisual_FindItemEffectResourceEntry(y->f220->h20, y->f11c);
         if (r != 0) {
             ScriptVm_ReadArguments(self, data_0211c94c, &b, &a, &c);
             if ((u32)(c - 1) <= 2) {

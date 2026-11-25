@@ -9736,7 +9736,7 @@ src/main/func_0207ba74.c:
     complete
     .text       start:0x0207ba74 end:0x0207bac4
 
-src/main/func_0207c0b4.c:
+src/main/BattleVisual_GetEffectiveAbilityId.c:
     complete
     .text       start:0x0207c0b4 end:0x0207c0d0
 
@@ -9788,7 +9788,7 @@ src/main/func_02075690.c:
     complete
     .text       start:0x02075690 end:0x020758a4
 
-src/main/func_0207c150.c:
+src/main/BattleVisual_FindItemEffectResourceEntry.c:
     complete
     .text       start:0x0207c150 end:0x0207c194
 
@@ -9804,11 +9804,11 @@ src/main/func_0207a558.c:
     complete
     .text       start:0x0207a558 end:0x0207a624
 
-src/main/func_0207d27c.c:
+src/main/BattleVisual_FindActorRenderCopyByUnit.c:
     complete
     .text       start:0x0207d27c end:0x0207d2a4
 
-src/main/func_0207d428.c:
+src/main/BattleVisual_FindUnitLink.c:
     complete
     .text       start:0x0207d428 end:0x0207d4b4
 
@@ -9824,7 +9824,7 @@ src/main/func_0207d508.c:
     complete
     .text       start:0x0207d508 end:0x0207d55c
 
-src/main/func_0207d8b0.c:
+src/main/BattleVisual_ApplyUnitVisualStateRecord.c:
     complete
     .text       start:0x0207d8b0 end:0x0207d910
 
@@ -9836,7 +9836,7 @@ src/main/func_0207a644.c:
     complete
     .text       start:0x0207a644 end:0x0207a804
 
-src/main/func_0207d910.c:
+src/main/BattleVisual_QueueUnitValueIndicators.c:
     complete
     .text       start:0x0207d910 end:0x0207da14
 
@@ -9856,7 +9856,7 @@ src/main/func_0207da88.c:
     complete
     .text       start:0x0207da88 end:0x0207dac8
 
-src/main/func_0207db24.c:
+src/main/BattleVisual_ApplyDisplacementStepVisuals.c:
     complete
     .text       start:0x0207db24 end:0x0207db8c
 
@@ -9896,7 +9896,7 @@ src/main/Array_ContainsS16.c:
     complete
     .text       start:0x0207c654 end:0x0207c684
 
-src/main/func_0207d6ec.c:
+src/main/BattleVisual_StartItemEffectSequence.c:
     complete
     .text       start:0x0207d6ec end:0x0207d880
 
@@ -9912,7 +9912,7 @@ src/main/func_0207f220.c:
     complete
     .text       start:0x0207f220 end:0x0207f270
 
-src/main/func_0207f1e0.c:
+src/main/BattleVisual_RunActionScriptTask.c:
     complete
     .text       start:0x0207f1e0 end:0x0207f220
 
@@ -9924,7 +9924,7 @@ src/main/func_0207a444.c:
     complete
     .text       start:0x0207a444 end:0x0207a558
 
-src/main/func_0207f270.c:
+src/main/BattleVisual_RunUnitActionStepsTask.c:
     complete
     .text       start:0x0207f270 end:0x0207f324
 
@@ -9932,7 +9932,7 @@ src/main/func_02076560.c:
     complete
     .text       start:0x02076560 end:0x02076638
 
-src/main/func_0207ea24.c:
+src/main/BattleVisual_RunUnitArrowCurveTask.c:
     complete
     .text       start:0x0207ea24 end:0x0207eb6c
 
@@ -9944,7 +9944,7 @@ src/main/func_0207d114.c:
     complete
     .text       start:0x0207d114 end:0x0207d144
 
-src/main/func_0207d144.c:
+src/main/BattleVisual_ClearTrackedUnitEffects.c:
     complete
     .text       start:0x0207d144 end:0x0207d16c
 
@@ -9952,19 +9952,19 @@ src/main/func_0207d16c.c:
     complete
     .text       start:0x0207d16c end:0x0207d178
 
-src/main/func_0207d178.c:
+src/main/BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent.c:
     complete
     .text       start:0x0207d178 end:0x0207d1ac
 
-src/main/func_0207d1ac.c:
+src/main/BattleVisual_CreateTrackedUnitEffect.c:
     complete
     .text       start:0x0207d1ac end:0x0207d230
 
-src/main/func_0207d230.c:
+src/main/BattleVisual_ClearActorRenderCopies.c:
     complete
     .text       start:0x0207d230 end:0x0207d27c
 
-src/main/func_0207ec14.c:
+src/main/BattleScript_DispatchActionVisualNative.c:
     complete
     .text       start:0x0207ec14 end:0x0207f1e0
 
@@ -9996,7 +9996,7 @@ src/main/func_02080f38.c:
     complete
     .text       start:0x02080f38 end:0x020812dc
 
-src/main/func_020812dc.c:
+src/main/BattleVisual_RunActionPresentation.c:
     complete
     .text       start:0x020812dc end:0x0208158c
 
@@ -10560,7 +10560,7 @@ src/main/func_020837b8.c:
     complete
     .text       start:0x020837b8 end:0x02083834
 
-src/main/func_0207e270.c:
+src/main/BattleVisual_RunArrowCurveTask.c:
     complete
     .text       start:0x0207e270 end:0x0207ea24
 
@@ -21882,7 +21882,7 @@ src/main/func_0206a74c.c:
     complete
     .text       start:0x0206a74c end:0x0206a8b4
 
-src/main/func_0207c340.c:
+src/main/BattleVisual_IsItemEffectSequenceWaitComplete.c:
     complete
     .text       start:0x0207c340 end:0x0207c410
 
@@ -23474,7 +23474,7 @@ src/main/UnitActor_UpdatePaletteEffects.c:
     complete
     .text       start:0x0205def4 end:0x0205e060
 
-src/main/func_0207db8c.c:
+src/main/BattleVisual_PresentUnitActionStep.c:
     complete
     .text       start:0x0207db8c end:0x0207e270
 
@@ -23878,7 +23878,7 @@ src/main/func_0203761c.c:
     complete
     .text       start:0x0203761c end:0x0203869c
 
-src/main/func_0207f324.c:
+src/main/BattleVisual_RunActionAnimationEffects.c:
     complete
     .text       start:0x0207f324 end:0x02080e44
 

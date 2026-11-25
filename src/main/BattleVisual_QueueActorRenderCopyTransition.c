@@ -9,7 +9,7 @@ extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
 extern u32 Unit_GetBattleSlotProperty(u32 a, u32 b);
 extern s32 Dir_FromDelta(s32 a, s32 b);
 extern void Dir_GetDelta(u32 a, s8 *b, s8 *c);
-extern RenderCopyTransitionAccess *func_0207d27c(BattleVisualTransitionAccess *o, u32 v);
+extern RenderCopyTransitionAccess *BattleVisual_FindActorRenderCopyByUnit(BattleVisualTransitionAccess *o, u32 v);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern void UnitActor_QueuePairedFadeTransition(void *a, u32 b, u32 c, void *d, u32 e, u32 f, u32 g);
 
@@ -34,7 +34,7 @@ void BattleVisual_QueueActorRenderCopyTransition(BattleVisualTransitionAccess *v
         w.directionDelta[0] *= -1;
         facing = Dir_FromDelta(w.directionDelta[1], w.directionDelta[0]);
     }
-    copyNode = func_0207d27c(visualContext, copiedActorUnit);
+    copyNode = BattleVisual_FindActorRenderCopyByUnit(visualContext, copiedActorUnit);
     if (copyNode == 0) return;
     if (flag != 0) {
         if (copyNode->transitionCounter == 0) goto go;

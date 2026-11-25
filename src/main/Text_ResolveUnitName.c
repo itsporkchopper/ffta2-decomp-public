@@ -1,17 +1,17 @@
 #include "types.h"
 
-typedef struct { u8 pad[0xc]; u8 b0; u8 b1; } S;
-extern S *func_020bcb88(void);
+typedef struct { u8 pad[0xc]; u8 templateIndex; u8 unitTypeIndex; } UnitNameSelectorAccess;
+extern UnitNameSelectorAccess *func_020bcb88(void);
 extern s32 UnitTemplate_GetNameString(s32);
 extern s32 UnitType_GetNameString(void);
 
 s32 Text_ResolveUnitName(void)
 {
-    S *s = func_020bcb88();
-    if (s->b0 != 0) {
-        return UnitTemplate_GetNameString(s->b0);
+    UnitNameSelectorAccess *nameRecord = func_020bcb88();
+    if (nameRecord->templateIndex != 0) {
+        return UnitTemplate_GetNameString(nameRecord->templateIndex);
     }
-    if (s->b1 == 0) {
+    if (nameRecord->unitTypeIndex == 0) {
         return 0;
     }
     return UnitType_GetNameString();

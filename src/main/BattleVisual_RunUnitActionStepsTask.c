@@ -4,10 +4,10 @@ typedef struct { u32 pad[10]; u32 f28_0 : 1; u32 f28_1 : 1; } A;
 typedef struct { u8 pad[0x20]; u16 h20; } B;
 typedef struct { B *a; u8 *b; s32 n; u32 f; } T;
 typedef struct { u32 f0; u32 f4; T *t; void (*cb)(u32); } S;
-extern void func_0207db8c(B *a, u32 b, u32 c, u32 d);
+extern void BattleVisual_PresentUnitActionStep(B *a, u32 b, u32 c, u32 d);
 extern s32 func_02048b88(u32 a);
 
-void func_0207f270(S *s)
+void BattleVisual_RunUnitActionStepsTask(S *s)
 {
     s32 i = 0;
     T *t = s->t;
@@ -18,7 +18,7 @@ void func_0207f270(S *s)
         s32 j = i + 1;
         u32 c;
         if (j >= t->n) c = z; else c = t->b[j];
-        func_0207db8c(t->a, t->b[i], c, i);
+        BattleVisual_PresentUnitActionStep(t->a, t->b[i], c, i);
         j = i + 1;
         if (j >= t->n) goto end;
         if (func_02048b88(t->a->h20) != 0 && ((A *)t->a)->f28_1) {

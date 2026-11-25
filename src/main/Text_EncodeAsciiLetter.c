@@ -1,6 +1,6 @@
 #include "types.h"
-u8 Text_EncodeAsciiLetter(s32 v)
+u8 Text_EncodeAsciiLetter(s32 asciiCode)
 {
-    if (v >= 0x61) return v - 0x45;
-    return v - 0x3f;
+    if (asciiCode >= 0x61) return asciiCode - 0x45;
+    return asciiCode - 0x3f;
 }

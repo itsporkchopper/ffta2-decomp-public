@@ -15,9 +15,9 @@ extern V3 Curve_EvaluatePointF32(void *buf, u32 a, float t);
 extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
 extern void func_0206dc98(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern s32 func_0207db8c(P *p, u32 id, u32 b, u32 c);
+extern s32 BattleVisual_PresentUnitActionStep(P *p, u32 id, u32 b, u32 c);
 
-void func_0207ea24(S *s) {
+void BattleVisual_RunUnitArrowCurveTask(S *s) {
     P *p = s->f08;
     X *x;
     u16 cnt;
@@ -47,7 +47,7 @@ body:
 cond:
     if (t < w.buf.lim) goto body;
     id = Unit_GetProperty(x->f10, 2) & 0xff;
-    func_0207db8c(p, id, 0, 0);
+    BattleVisual_PresentUnitActionStep(p, id, 0, 0);
     Battle_ClearArrowCardInstances();
     p->f28 &= ~4;
 }

@@ -20,14 +20,14 @@ extern Ent *func_0207b998(Fc *f);
 extern Ent *func_0207b9b0(Fc *f);
 extern u32 UnitActor_FindByUnit(void *a, u32 b);
 extern u32 Unit_GetProperty(u32 a, u32 b);
-extern void func_0207db8c(O6 *o, u32 id, u32 a, u32 b);
+extern void BattleVisual_PresentUnitActionStep(O6 *o, u32 id, u32 a, u32 b);
 extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern void func_02021c9c(u32 v);
 extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_IsQueueEmptyByUnit(void *a, u32 b);
 extern u32 func_0205913c(void *a, u32 b);
 extern s32 Array_ContainsS16(void *a, u32 b, u32 c);
-extern Vv *func_0207c150(u32 a, u8 *b);
+extern Vv *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
 extern void Sound_PlayBattleEffect(u32 v);
 extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
 extern s32 UnitActor_IsAnimationFinished(u32 a);
@@ -49,7 +49,7 @@ static inline void conv3(I3 *d, V4 *v) {
 }
 
 #pragma opt_propagation off
-void func_0207e270(O *o) {
+void BattleVisual_RunArrowCurveTask(O *o) {
     V4 vb, va;
     I3 ia, ib;
     V4 sb, sa;
@@ -105,7 +105,7 @@ cond:
                 Ent *e2 = func_0207b9b0(s->f0c);
                 s->b3 = 1;
                 *(u32 *)((u8 *)s + 0x10) = (u32)e2 + 0x1c;
-                func_0207db8c(s, 0, Unit_GetProperty(*(u32 *)((u8 *)e2 + 0x10), 2) & 0xff, 0);
+                BattleVisual_PresentUnitActionStep(s, 0, Unit_GetProperty(*(u32 *)((u8 *)e2 + 0x10), 2) & 0xff, 0);
             }
             UnitActor_QueueAnimationByUnit(*(u32 *)((u8 *)e + 0x10), e->h6a, e->b1b, 0, 0);
             Battle_ClearArrowCardInstances();
@@ -116,7 +116,7 @@ cond:
             {
                 for (;;) {
                     if (Array_ContainsS16(buf, func_0205913c(buf, r8h), 0) != 0) {
-                        Vv *v = func_0207c150(s->f0c->h2e, s->f08 + 0xc);
+                        Vv *v = BattleVisual_FindItemEffectResourceEntry(s->f0c->h2e, s->f08 + 0xc);
                         if (s->f0c->h12_3 == 0 && v != 0) Sound_PlayBattleEffect(v->h8);
                         UnitActor_QueueAnimationWaitByUnit(*(u32 *)((u8 *)e + 0x10));
                         break;
@@ -126,14 +126,14 @@ cond:
                 }
             }
             s->b0 = 0;
-            func_0207e270(o);
+            BattleVisual_RunArrowCurveTask(o);
             return;
         }
         e = func_0207b9b0(s->f0c);
     }
     if (*(u32 *)((u8 *)e + 0x10) != 0) {
         id = Unit_GetProperty(*(u32 *)((u8 *)e + 0x10), 2) & 0xff;
-        func_0207db8c(s, id, 0, 0);
+        BattleVisual_PresentUnitActionStep(s, id, 0, 0);
         Battle_ClearArrowCardInstances();
     } else {
         r11 = (r8 - sp8 >= 0) ? -1 : 1;

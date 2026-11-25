@@ -7,7 +7,7 @@ extern N *func_0207b980(void *);
 extern N *func_0207b990(void *, N *);
 extern void func_02081f24(S *, N *, T *);
 extern void func_02081af8(S *, N *, u32);
-extern void func_020812dc(S *, N *);
+extern void BattleVisual_RunActionPresentation(S *, N *);
 extern u32 func_020fae00(void *, u32, u32);
 extern u32 func_020face4(void *, u32);
 extern void func_020ba308(u32);
@@ -42,7 +42,7 @@ L2:
         r->fl = (bit(n->f38) == 0);
         r->hi = (n->f36 & 0xff00) >> 8;
     }
-    func_020812dc(self, n);
+    BattleVisual_RunActionPresentation(self, n);
 tail:
     func_02064028((u8 *)self + 0x1b8 + 0x9c00);
     n = func_0207b990(list, n);

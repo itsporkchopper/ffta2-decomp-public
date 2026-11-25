@@ -1,5 +1,5 @@
 #include "types.h"
-u8 Text_MakeControlArgument(u32 a, u32 b)
+u8 Text_MakeControlArgument(u32 unusedControlCode, u32 argument)
 {
-    return b;
+    return argument;
 }

@@ -7,10 +7,10 @@ typedef struct { u8 pad[4]; u16 f4; } T;
 typedef struct { void *f0; u8 pad[4]; u16 f8; } V;
 
 extern u32 Battle_GetUnitBySlotIndex(u32 v);
-extern void func_0207c0b4(Q *q);
+extern void BattleVisual_GetEffectiveAbilityId(Q *q);
 extern R *func_020cb14c(void);
 extern void Unit_GetTilePosition(u32 a, u8 *b, u8 *c);
-extern V *func_0207c150(u32 a, u8 *b);
+extern V *BattleVisual_FindItemEffectResourceEntry(u32 a, u8 *b);
 extern void func_020d6c9c(u32 v);
 extern s32 func_02048b6c(u32 v);
 extern void func_02024750(void *a, s32 b, u32 c, void *d, u32 e, u32 f);
@@ -19,18 +19,18 @@ extern void Sound_PlayBattleEffect(u32 v);
 extern s32 func_02048b24(u32 v);
 extern s32 func_02048b50(u32 v);
 
-void func_0207d6ec(O *o, u32 b, u8 c, T *t) {
+void BattleVisual_StartItemEffectSequence(O *o, u32 b, u8 c, T *t) {
     u8 x9, x8;
     u32 r5;
     R *r4;
     V *v;
     r5 = Battle_GetUnitBySlotIndex(c);
-    func_0207c0b4(o->f0c);
+    BattleVisual_GetEffectiveAbilityId(o->f0c);
     r4 = func_020cb14c();
     x9 = o->f0c->f10;
     x8 = o->f0c->f11;
     Unit_GetTilePosition(r5, &x9, &x8);
-    v = func_0207c150(o->f20, o->f08 + 0xc);
+    v = BattleVisual_FindItemEffectResourceEntry(o->f20, o->f08 + 0xc);
     if (v == 0) return;
     if (r4->f16_4 == 0) return;
     if (t->f4 & 0x2000) func_020d6c9c(0x4000);
