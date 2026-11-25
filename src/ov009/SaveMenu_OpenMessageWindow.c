@@ -1,6 +1,6 @@
 #include "types.h"
 
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } TaskContextAccess;
 
 typedef struct {
     u32 a;
@@ -16,45 +16,45 @@ typedef struct {
     u32 f1 : 1;
     u32 f2 : 1;
     u32 f3 : 1;
-} T;
+} MessageWindowConfig;
 
-typedef struct { u32 w[4]; } U;
+typedef struct { u32 w[4]; } MessageRecordAccess;
 
-extern void Msg_CopyRecord(u16 a, U *u);
+extern void Msg_CopyRecord(u16 a, MessageRecordAccess *u);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u32 Obj_CreateMessageWindow(T *t, U *u);
+extern u32 Obj_CreateMessageWindow(MessageWindowConfig *t, MessageRecordAccess *u);
 extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
 
-u32 SaveMenu_OpenMessageWindow(C *self, u32 id, s16 c)
+u32 SaveMenu_OpenMessageWindow(TaskContextAccess *self, u32 id, s16 c)
 {
-    U u;
-    T t;
-    u32 h;
+    MessageRecordAccess messageRecord;
+    MessageWindowConfig windowConfig;
+    u32 windowId;
     s32 one = 1;
     s32 zero = 0;
 
-    Msg_CopyRecord((u16)id, &u);
-    MI_CpuFill8(&t, 0, 0x24);
-    t.a = 1;
-    t.g = 0;
-    t.f3 = 1;
-    t.e = 0x7fff;
-    t.f = c;
-    t.f0 = 0;
-    t.f1 = 0;
-    t.f3 = 1;
-    t.d = 0;
-    t.h = 1;
-    t.b = 0;
-    t.a = 1;
-    t.g = 0;
-    t.c = 1;
-    h = Obj_CreateMessageWindow(&t, &u);
-    Obj_RequestOpenById(h);
+    Msg_CopyRecord((u16)id, &messageRecord);
+    MI_CpuFill8(&windowConfig, 0, 0x24);
+    windowConfig.a = 1;
+    windowConfig.g = 0;
+    windowConfig.f3 = 1;
+    windowConfig.e = 0x7fff;
+    windowConfig.f = c;
+    windowConfig.f0 = 0;
+    windowConfig.f1 = 0;
+    windowConfig.f3 = 1;
+    windowConfig.d = 0;
+    windowConfig.h = 1;
+    windowConfig.b = 0;
+    windowConfig.a = 1;
+    windowConfig.g = 0;
+    windowConfig.c = 1;
+    windowId = Obj_CreateMessageWindow(&windowConfig, &messageRecord);
+    Obj_RequestOpenById(windowId);
     for (;;) {
-        if (Obj_GetStateById(h) == 2) break;
+        if (Obj_GetStateById(windowId) == 2) break;
         self->cb(1);
     }
-    return h;
+    return windowId;
 }

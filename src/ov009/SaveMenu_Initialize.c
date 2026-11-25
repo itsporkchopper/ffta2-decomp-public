@@ -1,21 +1,21 @@
 #include "types.h"
 
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
-typedef struct { u32 x; void *p; u8 a; u8 b; u8 c; u8 d; } S;
-typedef struct { u16 a; u16 b; } L;
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } TaskContextAccess;
+typedef struct { u32 x; void *p; u8 a; u8 b; u8 c; u8 d; } UiLoadDescriptor;
+typedef struct { u16 a; u16 b; } PreviousSceneState;
 
 typedef struct {
-    u32 w0;
-    u32 w4;
+    u32 layoutHandle;
+    u32 windowObject;
     u32 w8;
     u32 wc;
     u32 w10;
     u32 w14;
     u8 pad18[0x30 - 0x18];
-    void *w30;
-} G;
+    void *audioHandle;
+} SaveMenuLifecycleAccess;
 
-extern G *gSaveMenu;
+extern SaveMenuLifecycleAccess *gSaveMenu;
 extern void *data_ov009_02134e68;
 extern void *data_ov009_02134e64;
 extern u8 data_ov009_02134e60;
@@ -34,7 +34,7 @@ extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32 a);
 extern void *Mem_AllocFromHeap(s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern L *Scene_GetPreviousState(void);
+extern PreviousSceneState *Scene_GetPreviousState(void);
 extern void func_0210cec4(s32 a);
 extern void func_020210b4(s32 a);
 extern void GraphicsHeap_Init(s32 a);
@@ -59,18 +59,18 @@ extern s32 func_0210cf9c(void *p);
 extern u32 CARD_GetBackupTotalSize(void);
 extern void SaveMenu_HandleWindowMessage(void);
 
-u32 SaveMenu_Initialize(C *c)
+u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
 {
-    L l;
-    S s;
+    PreviousSceneState previousSceneState;
+    UiLoadDescriptor loadDescriptor;
     s32 one;
-    s32 r;
+    s32 backupProbeResult;
 
     SoftReset_SetInhibit(1);
     one = 1;
     for (;;) {
         if (FileEntry_AreAllDone()) break;
-        c->cb(one);
+        taskContext->cb(one);
     }
     func_02020070(0x40000);
     data_ov009_02134e68 = Mem_AllocFromHeap(6, 0x3408, 3, 1);
@@ -78,12 +78,12 @@ u32 SaveMenu_Initialize(C *c)
     gSaveMenu = Mem_AllocFromHeap(6, 0x264, 3, 1);
     MI_CpuFill8(gSaveMenu, 0, 0x264);
     data_ov009_02134e60 = 9;
-    l = *Scene_GetPreviousState();
-    if (l.a == 2 || l.a == 10) {
+    previousSceneState = *Scene_GetPreviousState();
+    if (previousSceneState.a == 2 || previousSceneState.a == 10) {
         func_0210cec4(2);
         data_ov009_02134e60 = 9;
     }
-    if (l.a == 4) {
+    if (previousSceneState.a == 4) {
         data_ov009_02134e60 = 4;
     }
     func_020210b4(4);
@@ -99,36 +99,36 @@ u32 SaveMenu_Initialize(C *c)
     UiTexture_GetOrLoad(0, data_ov009_02134e18, 2, 0);
     UiTexture_GetOrLoad(0, data_ov009_02134e24, 2, 0);
     UiTexture_GetOrLoad(0, data_ov009_02134e30, 2, 0);
-    UiDsl_InitLoadDescriptor(&s);
-    s.p = data_ov009_02134e3c;
-    s.a = 1;
-    s.b = 1;
-    s.c = 3;
-    s.d = 2;
-    gSaveMenu->w0 = UiDsl_SubmitLoadDescriptor(&s);
+    UiDsl_InitLoadDescriptor(&loadDescriptor);
+    loadDescriptor.p = data_ov009_02134e3c;
+    loadDescriptor.a = 1;
+    loadDescriptor.b = 1;
+    loadDescriptor.c = 3;
+    loadDescriptor.d = 2;
+    gSaveMenu->layoutHandle = UiDsl_SubmitLoadDescriptor(&loadDescriptor);
     data_0212f280 = UiLayout_Load(data_ov009_02134e44, 2);
     one = 1;
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;
-        c->cb(one);
+        taskContext->cb(one);
     }
-    gSaveMenu->w30 = EventAudio_LoadMidi(0x2c);
+    gSaveMenu->audioHandle = EventAudio_LoadMidi(0x2c);
     one = 1;
     for (;;) {
-        if (SndPlayer_FinishArchiveLoad(gSaveMenu->w30)) break;
-        c->cb(one);
+        if (SndPlayer_FinishArchiveLoad(gSaveMenu->audioHandle)) break;
+        taskContext->cb(one);
     }
     func_020e0f28();
-    gSaveMenu->w4 = (u32)UiObj_Create(0, 0x1c4, SaveMenu_HandleWindowMessage, 0);
+    gSaveMenu->windowObject = (u32)UiObj_Create(0, 0x1c4, SaveMenu_HandleWindowMessage, 0);
     one = 1;
     for (;;) {
         if (FileEntry_AreAllDone()) break;
-        c->cb(one);
+        taskContext->cb(one);
     }
     func_02020070(0x800);
     func_0201f698(1);
-    r = func_0210cf9c(data_ov009_02134e62);
-    if (r < 0) {
+    backupProbeResult = func_0210cf9c(data_ov009_02134e62);
+    if (backupProbeResult < 0) {
         return 0;
     }
     return CARD_GetBackupTotalSize() >= 0xfe28;

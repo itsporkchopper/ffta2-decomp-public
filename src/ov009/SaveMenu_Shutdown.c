@@ -1,19 +1,19 @@
 #include "types.h"
 
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } TaskContextAccess;
 
 typedef struct {
-    u32 w0;
-    void *w4;
+    u32 layoutHandle;
+    void *windowObject;
     void *w8;
     void *wc;
     void *w10;
     void *w14;
     u8 pad18[0x30 - 0x18];
-    void *w30;
-} G;
+    void *audioHandle;
+} SaveMenuLifecycleAccess;
 
-extern G *gSaveMenu;
+extern SaveMenuLifecycleAccess *gSaveMenu;
 extern u16 data_ov009_02134e62;
 extern void *data_ov009_02134e68;
 extern void *data_ov009_02134e64;
@@ -41,45 +41,45 @@ extern void GraphicsHeap_Shutdown(void);
 extern void func_020cab94(void);
 extern void SoftReset_ClearInhibit(s32 a);
 
-void SaveMenu_Shutdown(C *c)
+void SaveMenu_Shutdown(TaskContextAccess *taskContext)
 {
     s32 one;
-    void *p;
+    void *registryTarget;
 
-    SndPlayer_FadeVolume(gSaveMenu->w30, 0x1e, 0);
+    SndPlayer_FadeVolume(gSaveMenu->audioHandle, 0x1e, 0);
     func_0208a55c(1, 0x1e, 0);
     one = 1;
     for (;;) {
         if (func_0208a5bc()) break;
-        c->cb(one);
+        taskContext->cb(one);
     }
-    SndPlayer_UnloadArchive(gSaveMenu->w30);
+    SndPlayer_UnloadArchive(gSaveMenu->audioHandle);
     OS_ReleaseLockID(data_ov009_02134e62);
     data_ov009_02134e62 = 0;
     func_0201f698(0);
-    UiObj_RequestDestroy(gSaveMenu->w4);
+    UiObj_RequestDestroy(gSaveMenu->windowObject);
     one = 1;
-    p = gSaveMenu->w4;
+    registryTarget = gSaveMenu->windowObject;
     for (;;) {
-        if (UiObj_TestRegistryAbsence(p)) break;
-        c->cb(one);
+        if (UiObj_TestRegistryAbsence(registryTarget)) break;
+        taskContext->cb(one);
     }
     func_020e0f6c();
     if (func_0210cea4() == 2) {
-        func_02112c40(c, 1);
+        func_02112c40(taskContext, 1);
     }
     one = 1;
-    p = 0;
+    registryTarget = 0;
     for (;;) {
-        if (UiObj_TestRegistryAbsence(p)) break;
-        c->cb(one);
+        if (UiObj_TestRegistryAbsence(registryTarget)) break;
+        taskContext->cb(one);
     }
     Task_Kill(gSaveMenu->w8);
     Task_Kill(gSaveMenu->wc);
     Task_Kill(gSaveMenu->w10);
     Task_Kill(gSaveMenu->w14);
     func_02083d20();
-    UiResource_FreeLoadedData(gSaveMenu->w0);
+    UiResource_FreeLoadedData(gSaveMenu->layoutHandle);
     UiResource_FreeLoadedData(data_0212f280);
     data_0212f280 = 0;
     func_020a2c4c();

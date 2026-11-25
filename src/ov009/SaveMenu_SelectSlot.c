@@ -1,27 +1,27 @@
 #include "types.h"
 
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } TaskContextAccess;
 
 typedef struct {
-    u32 w0;
+    u32 summaryPresent;
     u8 pad4[0x24];
-} E;
+} SaveSlotPresenceAccess;
 
 typedef struct {
     u8 pad0[0x80];
     u8 o80[4];
-} O;
+} SaveMenuWindowAccess;
 
 typedef struct {
     u8 pad0[4];
-    O *w4;
+    SaveMenuWindowAccess *windowObject;
     u8 pad8[0x20 - 8];
-    s32 w20;
+    s32 selectedSlotIndex;
     u8 pad24[0x1ec - 0x24];
-    E e[1];
-} G;
+    SaveSlotPresenceAccess e[1];
+} SaveMenuSelectionAccess;
 
-extern G *gSaveMenu;
+extern SaveMenuSelectionAccess *gSaveMenu;
 
 extern void Pad_ClearPressed(void);
 extern void HitRects_Register(void *a);
@@ -36,43 +36,43 @@ extern void func_0210ceb4(s32 a);
 extern void HitRects_Unregister(void *a);
 
 #pragma opt_propagation off
-s32 SaveMenu_SelectSlot(C *c, s32 mode, s32 sel)
+s32 SaveMenu_SelectSlot(TaskContextAccess *taskContext, s32 mode, s32 sel)
 {
-    s32 prev = sel;
-    O *o = gSaveMenu->w4;
+    s32 touchConfirmSlot = sel;
+    SaveMenuWindowAccess *windowObject = gSaveMenu->windowObject;
     u32 keys;
-    u32 t;
-    s32 r;
-    s32 q;
-    u8 bx[2];
+    u32 touchFlags;
+    s32 hitIndex;
+    s32 otherHit;
+    u8 touchPosition[2];
 
-    gSaveMenu->w20 = prev;
+    gSaveMenu->selectedSlotIndex = touchConfirmSlot;
     Pad_ClearPressed();
-    HitRects_Register(o->o80);
+    HitRects_Register(windowObject->o80);
     for (;;) {
         keys = Pad_GetPressed();
-        t = Touch_GetFlags();
-        if (t != 0 && Touch_GetPos(&bx[1], &bx[0])) {
-            if (t & 1) {
-                r = HitRects_FindAt(o->o80, bx[1], bx[0], 1);
-                q = HitRects_HasOtherHitAt(o->o80, bx[1], bx[0]);
-                if (r != -1 && q == 0) {
-                    sel = r;
+        touchFlags = Touch_GetFlags();
+        if (touchFlags != 0 && Touch_GetPos(&touchPosition[1], &touchPosition[0])) {
+            if (touchFlags & 1) {
+                hitIndex = HitRects_FindAt(windowObject->o80, touchPosition[1], touchPosition[0], 1);
+                otherHit = HitRects_HasOtherHitAt(windowObject->o80, touchPosition[1], touchPosition[0]);
+                if (hitIndex != -1 && otherHit == 0) {
+                    sel = hitIndex;
                 }
-                if (gSaveMenu->w20 != sel) {
-                    prev = -1;
+                if (gSaveMenu->selectedSlotIndex != sel) {
+                    touchConfirmSlot = -1;
                     keys = 0;
                     Sound_PlayMenuEffect(8);
                 }
-            } else if (t & 2) {
-                r = HitRects_FindAt(o->o80, bx[1], bx[0], 1);
+            } else if (touchFlags & 2) {
+                hitIndex = HitRects_FindAt(windowObject->o80, touchPosition[1], touchPosition[0], 1);
                 if (UiTextPanel_GetTouchStateById(1) == 3) {
                     keys = 2;
-                } else if (r != -1 && r != prev) {
-                    sel = r;
-                    prev = r;
+                } else if (hitIndex != -1 && hitIndex != touchConfirmSlot) {
+                    sel = hitIndex;
+                    touchConfirmSlot = hitIndex;
                     keys = 0;
-                } else if (r != -1) {
+                } else if (hitIndex != -1) {
                     keys = 1;
                 }
             }
@@ -87,10 +87,10 @@ s32 SaveMenu_SelectSlot(C *c, s32 mode, s32 sel)
             if (sel > 1) sel = 0;
             Sound_PlayMenuEffect(8);
         }
-        gSaveMenu->w20 = sel;
+        gSaveMenu->selectedSlotIndex = sel;
         if (keys & 1) {
             if (mode == 1) break;
-            if (gSaveMenu->e[sel].w0 != 0) {
+            if (gSaveMenu->e[sel].summaryPresent != 0) {
                 Sound_PlayMenuEffect(1);
                 break;
             }
@@ -102,9 +102,9 @@ s32 SaveMenu_SelectSlot(C *c, s32 mode, s32 sel)
             func_0210ceb4(3);
             break;
         }
-        c->cb(1);
+        taskContext->cb(1);
     }
-    HitRects_Unregister(o->o80);
+    HitRects_Unregister(windowObject->o80);
     return sel;
 }
 

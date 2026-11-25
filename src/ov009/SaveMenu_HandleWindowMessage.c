@@ -9,16 +9,16 @@ typedef struct A {
 
 typedef struct {
     u32 pad[5];
-    A *w14;
-} W;
+    A *listController;
+} ListElementAccess;
 
 typedef struct {
-    u32 w0;
-} G;
+    u32 layoutHandle;
+} SaveMenuLayoutAccess;
 
-extern G *gSaveMenu;
+extern SaveMenuLayoutAccess *gSaveMenu;
 extern void *UiElements_BuildFromLayout(void *p, u32 a, u32 b, void *o);
-extern W *UiElement_FindById(void *p, u32 i);
+extern ListElementAccess *UiElement_FindById(void *p, u32 i);
 extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
 extern u32 func_0210ced4(void);
 extern void func_ov009_02133478(void *a);
@@ -33,48 +33,48 @@ extern void UiTextPanel_HideById(u32 v);
 extern void func_020b1834(void *p);
 extern void SaveMenu_UpdateSlotRow(void);
 
-u32 SaveMenu_HandleWindowMessage(A *a, u32 *b)
+u32 SaveMenu_HandleWindowMessage(A *windowObject, u32 *message)
 {
-    u32 v;
-    W *w;
-    u32 s;
+    u32 layoutHandle;
+    ListElementAccess *w;
+    u32 headerMessageId;
 
-    switch (*b) {
+    switch (*message) {
     case 1:
-        v = gSaveMenu->w0;
-        if (a != 0) {
-            UiElements_BuildFromLayout(a->o24, v, 0, a);
+        layoutHandle = gSaveMenu->layoutHandle;
+        if (windowObject != 0) {
+            UiElements_BuildFromLayout(windowObject->o24, layoutHandle, 0, windowObject);
         }
-        a->p7c = UiElement_FindById(a->o24, 0x10)->w14;
-        UiList_InitHitRects(a->p7c, a->o80, 0x38, 0);
-        w = UiElement_FindById(a->o24, 0xe);
+        windowObject->p7c = UiElement_FindById(windowObject->o24, 0x10)->listController;
+        UiList_InitHitRects(windowObject->p7c, windowObject->o80, 0x38, 0);
+        w = UiElement_FindById(windowObject->o24, 0xe);
         switch (func_0210ced4()) {
         case 0:
         case 3:
-            s = 0xcb8d;
-            func_ov009_02133478(UiElement_FindById(a->o24, 0));
+            headerMessageId = 0xcb8d;
+            func_ov009_02133478(UiElement_FindById(windowObject->o24, 0));
             break;
         case 1:
         case 2:
-            s = 0xcb8e;
+            headerMessageId = 0xcb8e;
             break;
         }
-        UiText_SetMessage(w, s, 0);
-        UiList_SetItemDrawCallback(a->p7c, SaveMenu_UpdateSlotRow);
-        UiObj_ShowTree(a);
+        UiText_SetMessage(w, headerMessageId, 0);
+        UiList_SetItemDrawCallback(windowObject->p7c, SaveMenu_UpdateSlotRow);
+        UiObj_ShowTree(windowObject);
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, 1, 0x23de, 0);
         break;
     case 5:
-        HitRects_Register(a->o80);
+        HitRects_Register(windowObject->o80);
         break;
     case 4:
-        HitRects_Unregister(a->o80);
+        HitRects_Unregister(windowObject->o80);
         UiTextPanel_HideById(1);
         break;
     case 8:
-        if (a->p7c != 0 && a->p7c->p7c != 0) {
-            func_020b1834(a->p7c->p7c->o24);
+        if (windowObject->p7c != 0 && windowObject->p7c->p7c != 0) {
+            func_020b1834(windowObject->p7c->p7c->o24);
         }
         break;
     }

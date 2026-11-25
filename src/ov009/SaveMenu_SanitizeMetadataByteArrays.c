@@ -8,25 +8,25 @@ extern s32 func_020845d8(void);
 #pragma opt_propagation off
 void SaveMenu_SanitizeMetadataByteArrays(void)
 {
-    u8 *p;
-    s32 v;
+    u8 *metadataBytes;
+    s32 byteLimit;
     s32 i;
 
     SaveData_GetMainBlock();
-    p = SaveData_GetMetadata() + 0x18;
-    v = func_020845d8();
+    metadataBytes = SaveData_GetMetadata() + 0x18;
+    byteLimit = func_020845d8();
     i = 0;
     goto c1;
 b1:
-    if (p[i] >= v) p[i] = 2;
+    if (metadataBytes[i] >= byteLimit) metadataBytes[i] = 2;
     i++;
 c1:
     if (i < 0x14) goto b1;
-    p = SaveData_GetMetadata() + 0x2c;
+    metadataBytes = SaveData_GetMetadata() + 0x2c;
     i = 0;
     goto c2;
 b2:
-    if (p[i] >= v) p[i] = 2;
+    if (metadataBytes[i] >= byteLimit) metadataBytes[i] = 2;
     i++;
 c2:
     if (i < 0x14) goto b2;

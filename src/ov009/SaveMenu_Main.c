@@ -1,75 +1,75 @@
 #include "types.h"
 
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
+typedef struct { u8 pad[0xc]; void (*cb)(s32); } TaskContextAccess;
 
 typedef struct {
     u8 pad[0x30];
-    s32 w30;
-} G;
+    s32 audioHandle;
+} SaveMenuAudioAccess;
 
-extern G *gSaveMenu;
+extern SaveMenuAudioAccess *gSaveMenu;
 extern s8 data_ov009_02134e60;
 
 extern void func_0210ceb4(s32 a);
-extern void SaveMenu_Initialize(C *c);
-extern void SaveMenu_LoadSlotSummaries(C *c, s32 *out);
+extern void SaveMenu_Initialize(TaskContextAccess *c);
+extern void SaveMenu_LoadSlotSummaries(TaskContextAccess *c, s32 *out);
 extern void SndPlayer_FadeVolume(s32 a, s32 b, s32 c);
 extern void SndPlayer_Start(s32 a, s32 b);
 extern void func_0208a55c(s32 a, s32 b, s32 c);
 extern s32 func_0208a5bc(void);
 extern s32 func_0210ced4(void);
-extern u32 SaveMenu_LoadSlot(C *c);
-extern u32 SaveMenu_WriteSlot(C *c);
-extern u32 SaveMenu_RewriteSlotWithFlags(C *c);
-extern void func_0210dd04(C *c, u32 a);
-extern void func_ov009_02134c7c(C *c, u32 a);
+extern u32 SaveMenu_LoadSlot(TaskContextAccess *c);
+extern u32 SaveMenu_WriteSlot(TaskContextAccess *c);
+extern u32 SaveMenu_RewriteSlotWithFlags(TaskContextAccess *c);
+extern void func_0210dd04(TaskContextAccess *c, u32 a);
+extern void func_ov009_02134c7c(TaskContextAccess *c, u32 a);
 extern s32 func_0210d460(void);
-extern void SaveMenu_Shutdown(C *c);
+extern void SaveMenu_Shutdown(TaskContextAccess *c);
 
-s8 SaveMenu_Main(C *c)
+s8 SaveMenu_Main(TaskContextAccess *taskContext)
 {
-    s32 local;
+    s32 summaryResult;
     s32 r;
 
     func_0210ceb4(0);
-    SaveMenu_Initialize(c);
-    SaveMenu_LoadSlotSummaries(c, &local);
-    SndPlayer_FadeVolume(gSaveMenu->w30, 1, 0x64);
-    SndPlayer_Start(gSaveMenu->w30, 0);
+    SaveMenu_Initialize(taskContext);
+    SaveMenu_LoadSlotSummaries(taskContext, &summaryResult);
+    SndPlayer_FadeVolume(gSaveMenu->audioHandle, 1, 0x64);
+    SndPlayer_Start(gSaveMenu->audioHandle, 0);
     func_0208a55c(0x20, 0x1e, 0);
     for (;;) {
         if (func_0208a5bc() != 0) break;
-        c->cb(1);
+        taskContext->cb(1);
     }
-    switch (local) {
+    switch (summaryResult) {
     case 0:
         switch (func_0210ced4()) {
         case 0:
         case 3:
-            SaveMenu_LoadSlot(c);
+            SaveMenu_LoadSlot(taskContext);
             break;
         case 1:
-            SaveMenu_WriteSlot(c);
+            SaveMenu_WriteSlot(taskContext);
             break;
         case 2:
-            SaveMenu_RewriteSlotWithFlags(c);
+            SaveMenu_RewriteSlotWithFlags(taskContext);
             break;
         }
         break;
     case 4:
-        func_0210dd04(c, 0x90ab);
+        func_0210dd04(taskContext, 0x90ab);
         break;
     case 3:
-        func_ov009_02134c7c(c, 0xcb8f);
+        func_ov009_02134c7c(taskContext, 0xcb8f);
         r = func_0210d460();
         if (r != 0 && r != 2) {
-            func_0210dd04(c, r == 0x400 ? 0x90a7 : 0x90ab);
+            func_0210dd04(taskContext, r == 0x400 ? 0x90a7 : 0x90ab);
         }
         if (func_0210ced4() == 1) {
-            SaveMenu_WriteSlot(c);
+            SaveMenu_WriteSlot(taskContext);
         }
         break;
     }
-    SaveMenu_Shutdown(c);
+    SaveMenu_Shutdown(taskContext);
     return data_ov009_02134e60;
 }
