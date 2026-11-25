@@ -1,0 +1,15 @@
+{
+  "main": "67b05d6ae7425c6d0e95c44d35633d8150cf25cd",
+  "land_session": 95830,
+  "land_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "byte_cmp_exit": 0,
+  "link_seconds": 42,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "exact_applied_source_hashes": 10,
+  "primary_bindings": 153,
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-174943.log",
+  "log_sha256": "9b77c31382e3ea9d2a6f5008333c533f0251d696012935d19df608b4dad1907e",
+  "native_receipt_sha256": "aaac5b05c1d1b8768f3a61f516481f2bc804f5f0134312acf6f050c09f7074ff"
+}

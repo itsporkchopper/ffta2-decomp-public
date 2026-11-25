@@ -13,6 +13,8 @@ records the exact two scroll consumers and the one-row refinement.
 All ten files passed token, AST and native matching checks during both
 preview and application. The [application receipt](worldmap_locals_01_rebind_apply_receipt.json)
 pins all 608 identifier edits to the independently reviewed outputs.
+The [full ROM gate](worldmap_locals_01_gate.json) passed at `67b05d6a`,
+with a direct comparison to the original ROM and all ten source hashes verified.
 
 ## Independent final review
 

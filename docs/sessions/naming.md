@@ -1,6 +1,6 @@
 # Naming campaign
 
-Goal active. No push. Root uses agent/naming for production changes.
+Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
 Checkpoint 43 landed five bounded BSS names at de8df96f. Main then gained
@@ -28,10 +28,13 @@ The separate World Map ledger retains its 68 accepted aliases.
 
 Save Menu landed 12 aliases at 8b605801, with 15 native matches and a direct ROM
 byte comparison. Slot rewrite uses 2.0/sp1p6. Full gate receipt afdc47fc.
-Eight Save Menu scoped owners have fresh exact briefs and 287 declaration rows.
+Eight Save Menu scoped owners have 287 declaration rows. Map ce42ced5 proposes
+66 bindings and is under independent review.
 World Map adds 153 approved scoped bindings and 15 associated tags across ten
 files. Verified 608 exact edits with rebind check/apply and independent review.
-Map 72e50e86, verdict 2737da12, native proof aaac5b05. The ROM gate is pending.
+Landed at 67b05d6a. Direct ROM and ten source hashes pass. Gate 51503dfe.
+
+Seven UI record candidates and eight exact briefs are in data_recon_01_review8.
 
 Root owns native checks, cache, Git, config and docs. Investigators write ignored
 evidence. Keep types, layouts, expressions, control flow and ABI exact.
