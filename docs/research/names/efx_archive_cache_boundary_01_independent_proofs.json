@@ -1,0 +1,1259 @@
+{
+  "status": "PASS_READ_ONLY_BOUNDARY_FEASIBILITY_NOT_ADOPTION",
+  "python": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+  "current_symbols": [
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "bytes": 1282
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "bytes": 3768
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "e191afe38c900f87a22e0cc0f191c442a094d20444dd16a9757ff63d2ab29607",
+      "bytes": 10765
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "f0ef7ed5f412c3795e3f2504d4ad1122c3bd557978b8a77c5dd8c69395f31359",
+      "bytes": 13842
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "bytes": 5629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "bytes": 3285
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "f0807bbfca60d90aed2e2e9b8680c1cb76242772ec1a2c0daf22660f5a7d2a3e",
+      "bytes": 23699
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "bytes": 6220
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "37cd796717fae36282f02ec46d5f6fca26eae6c844f9da163fe005a7bdeb160d",
+      "bytes": 1743
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+      "bytes": 1259
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "fc007f7b04c14b3956b5c8ca82dcc6863e3f247ea8c350221cda01c6b60c0ac8",
+      "bytes": 16370
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+      "bytes": 6226
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "0f274dbb04e3ce783fd242e74398dcc447dd6972e5607e82874ff314eceeaf2d",
+      "bytes": 12000
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "bytes": 629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "32c2c092ac96adf5e1f9c533d71a8812423be3b04c58a2bfcfd60b88898f5b1e",
+      "bytes": 478566
+    }
+  ],
+  "main_old_predecessor_successor": [
+    {
+      "name": "data_02128a00",
+      "kind": "bss",
+      "opts": null,
+      "addr": 34769408,
+      "module": "main",
+      "line": "data_02128a00 kind:bss addr:0x02128a00"
+    },
+    {
+      "name": "data_02128a3c",
+      "kind": "bss",
+      "opts": null,
+      "addr": 34769468,
+      "module": "main",
+      "line": "data_02128a3c kind:bss addr:0x02128a3c"
+    },
+    {
+      "name": "gEfxCurrentTransformList",
+      "kind": "bss",
+      "opts": null,
+      "addr": 34769760,
+      "module": "main",
+      "line": "gEfxCurrentTransformList kind:bss addr:0x02128b60"
+    }
+  ],
+  "physical_module_BSS": {
+    "file": null,
+    "section": ".bss",
+    "start": 34728160,
+    "end": 34811840
+  },
+  "registered_file_BSS_sections": [
+    {
+      "file": "src/main/func_020aa33c.c",
+      "section": ".bss",
+      "start": 34799988,
+      "end": 34800060
+    }
+  ],
+  "actual_uncut_segment": [
+    34728160,
+    34799988
+  ],
+  "delinks": {
+    "path": "config/usa/arm9/delinks.txt",
+    "sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+    "bytes": 575461
+  },
+  "configured_incoming_relocations": [
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "from": 33718380,
+      "kind": "load",
+      "to": 34769468,
+      "module": "main",
+      "line": "from:0x0202806c kind:load to:0x02128a3c module:main"
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "from": 33718428,
+      "kind": "load",
+      "to": 34769468,
+      "module": "main",
+      "line": "from:0x0202809c kind:load to:0x02128a3c module:main"
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "from": 33718672,
+      "kind": "load",
+      "to": 34769468,
+      "module": "main",
+      "line": "from:0x02028190 kind:load to:0x02128a3c module:main"
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "from": 33718900,
+      "kind": "load",
+      "to": 34769468,
+      "module": "main",
+      "line": "from:0x02028274 kind:load to:0x02128a3c module:main"
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "from": 33719096,
+      "kind": "load",
+      "to": 34769468,
+      "module": "main",
+      "line": "from:0x02028338 kind:load to:0x02128a3c module:main"
+    }
+  ],
+  "relocation_tables": [
+    {
+      "path": "config/usa/arm9/dtcm/relocs.txt",
+      "sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca",
+      "bytes": 1144
+    },
+    {
+      "path": "config/usa/arm9/itcm/relocs.txt",
+      "sha256": "74b89cf2a42a67eef20c725ee07fe06b31284087326068e97b764ff22d331e95",
+      "bytes": 10928
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/relocs.txt",
+      "sha256": "70a64f0e7b54e6609d52976112ea6d32b5b0d5b3d0a802ebab7e4130ed860606",
+      "bytes": 21754
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/relocs.txt",
+      "sha256": "dd6b4c1506d840201fa4beeb749f63efdbf15fc2f0700715093305827f19e510",
+      "bytes": 2296
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/relocs.txt",
+      "sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+      "bytes": 84894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/relocs.txt",
+      "sha256": "7b1b5d091bf3fc781cb2c8627dbbcb17faa471e81dc8dd197da817cb1efa4840",
+      "bytes": 76522
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/relocs.txt",
+      "sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+      "bytes": 47916
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/relocs.txt",
+      "sha256": "81f9413a656b9443c3e4cc16841be1c449fb27655c2e9be89513e16bce43035e",
+      "bytes": 23722
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/relocs.txt",
+      "sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+      "bytes": 99894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/relocs.txt",
+      "sha256": "b7ef90a981ab17b4a7ee3b4f0c6c640f8cac393c49bd1cdc976daa2c0881a380",
+      "bytes": 50132
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/relocs.txt",
+      "sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb",
+      "bytes": 20978
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/relocs.txt",
+      "sha256": "70cc5ce0f2443f7cdbb4163fab5831927785a993df14fbb0bb12bbc5597a21a6",
+      "bytes": 26574
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/relocs.txt",
+      "sha256": "998d20a5e38920300244046a98758543abe59ca782ba793214e0e804b7eb1513",
+      "bytes": 128086
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/relocs.txt",
+      "sha256": "a910231c1c8ec4525c255a7d045520bd796c26204a8e5877e10fef7e04518e0d",
+      "bytes": 27675
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/relocs.txt",
+      "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+      "bytes": 46650
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/relocs.txt",
+      "sha256": "ae96853b98afb0dd5c968301a98ecd3e5951e8f1a53754c069f0133edf53484b",
+      "bytes": 2436
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/relocs.txt",
+      "sha256": "4d3080be8ce99954a18fb0dc36e62c886a15cb0f0979132876d82c1a0595665a",
+      "bytes": 3078
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+      "bytes": 1805378
+    }
+  ],
+  "direct_tail_targets": 0,
+  "cache_reference_containers": [
+    "src/main/EfxAudio_ReleaseArchive.c",
+    "src/main/EfxAudio_ReleaseAllArchivesTask.c",
+    "src/main/EfxAudio_ResetArchiveCache.c",
+    "src/main/EfxAudio_RetainArchive.c",
+    "src/main/EfxAudio_InitArchiveCache.c"
+  ],
+  "literal_tail_source_hits": [],
+  "old_producer_receiver_sources": [
+    {
+      "path": "build/research/names/naming-pass1/sound_extra_03_sources/src/main/func_0202802c.c",
+      "sha256": "0246d6dfd4999229057ed1b5de9a22610634000a97f23fcbc76ba2565c01d426",
+      "bytes": 130
+    },
+    {
+      "path": "build/research/names/naming-pass1/sound_extra_03_sources/src/main/func_02028040.c",
+      "sha256": "c6abd244639eb4a11d23af83f2b5eaf8e77f91da0f06ff714dccc66d9ec33c08",
+      "bytes": 298
+    },
+    {
+      "path": "build/research/names/naming-pass1/sound_extra_03_sources/src/main/func_02028070.c",
+      "sha256": "c3bfd3fa1e5725e803d3417627fc5faca1ad4d3d1d8e43229e3200239b4c31e3",
+      "bytes": 298
+    },
+    {
+      "path": "build/research/names/naming-pass1/sound_extra_03_sources/src/main/func_020280a0.c",
+      "sha256": "70fedb38fc739e04bdd121451d7eb751285daff714c9dc07c553d84d5950f4de",
+      "bytes": 1056
+    },
+    {
+      "path": "build/research/names/naming-pass1/sound_extra_03_sources/src/main/func_02028198.c",
+      "sha256": "16c9c17929d791341582455116b4f30a1da2147290aee119618aa7aa892d1c72",
+      "bytes": 870
+    },
+    {
+      "path": "build/research/names/naming-pass1/sound_extra_03_sources/src/main/func_02028278.c",
+      "sha256": "75fe20121484b2bca6725897f1c6358caff932a2b57c529663f06427368f3af6",
+      "bytes": 927
+    }
+  ],
+  "current_sources": [
+    {
+      "path": "src/main/EfxAudio_ClearArchiveRecord.c",
+      "sha256": "fce1809a6457c1f449127727d4fb507a4829b321b8b2940a6ce9ffd8629c7180",
+      "bytes": 154
+    },
+    {
+      "path": "src/main/EfxAudio_InitArchiveCache.c",
+      "sha256": "233036780c939c6834bd748276edc98ce909e72ca981a2282d943b11b191891b",
+      "bytes": 338
+    },
+    {
+      "path": "src/main/EfxAudio_ResetArchiveCache.c",
+      "sha256": "f463c82c10985cd7c7ff50875e1ece44c888909afc1b020e9286adcd31016927",
+      "bytes": 339
+    },
+    {
+      "path": "src/main/EfxAudio_RetainArchive.c",
+      "sha256": "4071d12cb2c3db9ae33bd14d26b65d215e9009248dded1e3e59cb876381bb05d",
+      "bytes": 1329
+    },
+    {
+      "path": "src/main/EfxAudio_ReleaseArchive.c",
+      "sha256": "d58a2b1f2fb679e342d704afb2feb3164277f6273c3cce7a5da904b1fc489702",
+      "bytes": 1132
+    },
+    {
+      "path": "src/main/EfxAudio_ReleaseAllArchivesTask.c",
+      "sha256": "b5b7f34a98c72839a304a85ae49a37a835a6e86e7020c4bdacf45a11ebe2be3d",
+      "bytes": 1156
+    }
+  ],
+  "source_bridge": "four exact EFX02 proposed copies; two unchanged globally renamed initial wrappers",
+  "original_ROM_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "original_main_sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+  "original_cache_related_disassembly_words": [
+    {
+      "address": "0x202802c",
+      "word": "0xe59fc008"
+    },
+    {
+      "address": "0x2028030",
+      "word": "0xe3a01000"
+    },
+    {
+      "address": "0x2028034",
+      "word": "0xe3a02048"
+    },
+    {
+      "address": "0x2028038",
+      "word": "0xe12fff1c"
+    },
+    {
+      "address": "0x202803c",
+      "word": "0x2009594"
+    },
+    {
+      "address": "0x2028040",
+      "word": "0xe92d4070"
+    },
+    {
+      "address": "0x2028044",
+      "word": "0xe3a06000"
+    },
+    {
+      "address": "0x2028048",
+      "word": "0xe59f501c"
+    },
+    {
+      "address": "0x202804c",
+      "word": "0xe3a04048"
+    },
+    {
+      "address": "0x2028050",
+      "word": "0xea000002"
+    },
+    {
+      "address": "0x2028054",
+      "word": "0xe0205496"
+    },
+    {
+      "address": "0x2028058",
+      "word": "0xebfffff3"
+    },
+    {
+      "address": "0x202805c",
+      "word": "0xe2866001"
+    },
+    {
+      "address": "0x2028060",
+      "word": "0xe3560004"
+    },
+    {
+      "address": "0x2028064",
+      "word": "0xbafffffa"
+    },
+    {
+      "address": "0x2028068",
+      "word": "0xe8bd8070"
+    },
+    {
+      "address": "0x202806c",
+      "word": "0x2128a3c"
+    },
+    {
+      "address": "0x2028070",
+      "word": "0xe92d4070"
+    },
+    {
+      "address": "0x2028074",
+      "word": "0xe3a06000"
+    },
+    {
+      "address": "0x2028078",
+      "word": "0xe59f501c"
+    },
+    {
+      "address": "0x202807c",
+      "word": "0xe3a04048"
+    },
+    {
+      "address": "0x2028080",
+      "word": "0xea000002"
+    },
+    {
+      "address": "0x2028084",
+      "word": "0xe0205496"
+    },
+    {
+      "address": "0x2028088",
+      "word": "0xebffffe7"
+    },
+    {
+      "address": "0x202808c",
+      "word": "0xe2866001"
+    },
+    {
+      "address": "0x2028090",
+      "word": "0xe3560004"
+    },
+    {
+      "address": "0x2028094",
+      "word": "0xbafffffa"
+    },
+    {
+      "address": "0x2028098",
+      "word": "0xe8bd8070"
+    },
+    {
+      "address": "0x202809c",
+      "word": "0x2128a3c"
+    },
+    {
+      "address": "0x20280a0",
+      "word": "0xe92d4ff8"
+    },
+    {
+      "address": "0x20280a4",
+      "word": "0xe1a0a000"
+    },
+    {
+      "address": "0x20280a8",
+      "word": "0xe1a09001"
+    },
+    {
+      "address": "0x20280ac",
+      "word": "0xe1a0b002"
+    },
+    {
+      "address": "0x20280b0",
+      "word": "0xe3a07000"
+    },
+    {
+      "address": "0x20280b4",
+      "word": "0xe59f40d4"
+    },
+    {
+      "address": "0x20280b8",
+      "word": "0xe3a06048"
+    },
+    {
+      "address": "0x20280bc",
+      "word": "0xea00000d"
+    },
+    {
+      "address": "0x20280c0",
+      "word": "0xe0254697"
+    },
+    {
+      "address": "0x20280c4",
+      "word": "0xe1a01009"
+    },
+    {
+      "address": "0x20280c8",
+      "word": "0xe2850001"
+    },
+    {
+      "address": "0x20280cc",
+      "word": "0xebffb013"
+    },
+    {
+      "address": "0x20280d0",
+      "word": "0xe3500000"
+    },
+    {
+      "address": "0x20280d4",
+      "word": "0x1a000005"
+    },
+    {
+      "address": "0x20280d8",
+      "word": "0xe5d50000"
+    },
+    {
+      "address": "0x20280dc",
+      "word": "0xe2800001"
+    },
+    {
+      "address": "0x20280e0",
+      "word": "0xe5c50000"
+    },
+    {
+      "address": "0x20280e4",
+      "word": "0xe5950044"
+    },
+    {
+      "address": "0x20280e8",
+      "word": "0xe58a0000"
+    },
+    {
+      "address": "0x20280ec",
+      "word": "0xe8bd8ff8"
+    },
+    {
+      "address": "0x20280f0",
+      "word": "0xe2870001"
+    },
+    {
+      "address": "0x20280f4",
+      "word": "0xe20070ff"
+    },
+    {
+      "address": "0x20280f8",
+      "word": "0xe3570004"
+    },
+    {
+      "address": "0x20280fc",
+      "word": "0x3affffef"
+    },
+    {
+      "address": "0x2028100",
+      "word": "0xe3a07000"
+    },
+    {
+      "address": "0x2028104",
+      "word": "0xe59f6084"
+    },
+    {
+      "address": "0x2028108",
+      "word": "0xe59f5084"
+    },
+    {
+      "address": "0x202810c",
+      "word": "0xe3a04048"
+    },
+    {
+      "address": "0x2028110",
+      "word": "0xea000015"
+    },
+    {
+      "address": "0x2028114",
+      "word": "0xe0286497"
+    },
+    {
+      "address": "0x2028118",
+      "word": "0xe1a01005"
+    },
+    {
+      "address": "0x202811c",
+      "word": "0xe2880001"
+    },
+    {
+      "address": "0x2028120",
+      "word": "0xebffaffe"
+    },
+    {
+      "address": "0x2028124",
+      "word": "0xe3500000"
+    },
+    {
+      "address": "0x2028128",
+      "word": "0x1a00000d"
+    },
+    {
+      "address": "0x202812c",
+      "word": "0xe3a02001"
+    },
+    {
+      "address": "0x2028130",
+      "word": "0xe1a01009"
+    },
+    {
+      "address": "0x2028134",
+      "word": "0xe2880001"
+    },
+    {
+      "address": "0x2028138",
+      "word": "0xe5c82000"
+    },
+    {
+      "address": "0x202813c",
+      "word": "0xebffafa5"
+    },
+    {
+      "address": "0x2028140",
+      "word": "0xe35b0000"
+    },
+    {
+      "address": "0x2028144",
+      "word": "0x13a00000"
+    },
+    {
+      "address": "0x2028148",
+      "word": "0x1a000001"
+    },
+    {
+      "address": "0x202814c",
+      "word": "0xe1a00009"
+    },
+    {
+      "address": "0x2028150",
+      "word": "0xeb0068e5"
+    },
+    {
+      "address": "0x2028154",
+      "word": "0xe5880044"
+    },
+    {
+      "address": "0x2028158",
+      "word": "0xe5980044"
+    },
+    {
+      "address": "0x202815c",
+      "word": "0xe58a0000"
+    },
+    {
+      "address": "0x2028160",
+      "word": "0xe8bd8ff8"
+    },
+    {
+      "address": "0x2028164",
+      "word": "0xe2870001"
+    },
+    {
+      "address": "0x2028168",
+      "word": "0xe20070ff"
+    },
+    {
+      "address": "0x202816c",
+      "word": "0xe3570004"
+    },
+    {
+      "address": "0x2028170",
+      "word": "0x3affffe7"
+    },
+    {
+      "address": "0x2028174",
+      "word": "0xe3a07000"
+    },
+    {
+      "address": "0x2028178",
+      "word": "0xea000001"
+    },
+    {
+      "address": "0x202817c",
+      "word": "0xe2870001"
+    },
+    {
+      "address": "0x2028180",
+      "word": "0xe20070ff"
+    },
+    {
+      "address": "0x2028184",
+      "word": "0xe3570004"
+    },
+    {
+      "address": "0x2028188",
+      "word": "0x3afffffb"
+    },
+    {
+      "address": "0x202818c",
+      "word": "0xe8bd8ff8"
+    },
+    {
+      "address": "0x2028190",
+      "word": "0x2128a3c"
+    },
+    {
+      "address": "0x2028194",
+      "word": "0x211bf84"
+    },
+    {
+      "address": "0x2028198",
+      "word": "0xe92d47f0"
+    },
+    {
+      "address": "0x202819c",
+      "word": "0xe24dd040"
+    },
+    {
+      "address": "0x20281a0",
+      "word": "0xe59f70c8"
+    },
+    {
+      "address": "0x20281a4",
+      "word": "0xe28d4000"
+    },
+    {
+      "address": "0x20281a8",
+      "word": "0xe1a06000"
+    },
+    {
+      "address": "0x20281ac",
+      "word": "0xe1a05002"
+    },
+    {
+      "address": "0x20281b0",
+      "word": "0xe3a03020"
+    },
+    {
+      "address": "0x20281b4",
+      "word": "0xe5d72000"
+    },
+    {
+      "address": "0x20281b8",
+      "word": "0xe5d70001"
+    },
+    {
+      "address": "0x20281bc",
+      "word": "0xe2877002"
+    },
+    {
+      "address": "0x20281c0",
+      "word": "0xe5c42000"
+    },
+    {
+      "address": "0x20281c4",
+      "word": "0xe5c40001"
+    },
+    {
+      "address": "0x20281c8",
+      "word": "0xe2844002"
+    },
+    {
+      "address": "0x20281cc",
+      "word": "0xe2533001"
+    },
+    {
+      "address": "0x20281d0",
+      "word": "0x1afffff7"
+    },
+    {
+      "address": "0x20281d4",
+      "word": "0xe28d0000"
+    },
+    {
+      "address": "0x20281d8",
+      "word": "0xebffafc4"
+    },
+    {
+      "address": "0x20281dc",
+      "word": "0xe3a0a000"
+    },
+    {
+      "address": "0x20281e0",
+      "word": "0xe59f908c"
+    },
+    {
+      "address": "0x20281e4",
+      "word": "0xe28d8000"
+    },
+    {
+      "address": "0x20281e8",
+      "word": "0xe3a07048"
+    },
+    {
+      "address": "0x20281ec",
+      "word": "0xea000018"
+    },
+    {
+      "address": "0x20281f0",
+      "word": "0xe024979a"
+    },
+    {
+      "address": "0x20281f4",
+      "word": "0xe1a01008"
+    },
+    {
+      "address": "0x20281f8",
+      "word": "0xe2840001"
+    },
+    {
+      "address": "0x20281fc",
+      "word": "0xebffafc7"
+    },
+    {
+      "address": "0x2028200",
+      "word": "0xe3500000"
+    },
+    {
+      "address": "0x2028204",
+      "word": "0x1a000010"
+    },
+    {
+      "address": "0x2028208",
+      "word": "0xe5d40000"
+    },
+    {
+      "address": "0x202820c",
+      "word": "0xe3550000"
+    },
+    {
+      "address": "0x2028210",
+      "word": "0xe2400001"
+    },
+    {
+      "address": "0x2028214",
+      "word": "0xe5c40000"
+    },
+    {
+      "address": "0x2028218",
+      "word": "0x1a000003"
+    },
+    {
+      "address": "0x202821c",
+      "word": "0xe5d40000"
+    },
+    {
+      "address": "0x2028220",
+      "word": "0xe3500000"
+    },
+    {
+      "address": "0x2028224",
+      "word": "0x128dd040"
+    },
+    {
+      "address": "0x2028228",
+      "word": "0x18bd87f0"
+    },
+    {
+      "address": "0x202822c",
+      "word": "0xe5940044"
+    },
+    {
+      "address": "0x2028230",
+      "word": "0xeb00685a"
+    },
+    {
+      "address": "0x2028234",
+      "word": "0xe1a00004"
+    },
+    {
+      "address": "0x2028238",
+      "word": "0xebffff7b"
+    },
+    {
+      "address": "0x202823c",
+      "word": "0xe3a00000"
+    },
+    {
+      "address": "0x2028240",
+      "word": "0xe28dd040"
+    },
+    {
+      "address": "0x2028244",
+      "word": "0xe5860000"
+    },
+    {
+      "address": "0x2028248",
+      "word": "0xe8bd87f0"
+    },
+    {
+      "address": "0x202824c",
+      "word": "0xe28a0001"
+    },
+    {
+      "address": "0x2028250",
+      "word": "0xe200a0ff"
+    },
+    {
+      "address": "0x2028254",
+      "word": "0xe35a0004"
+    },
+    {
+      "address": "0x2028258",
+      "word": "0x3affffe4"
+    },
+    {
+      "address": "0x202825c",
+      "word": "0xe3550000"
+    },
+    {
+      "address": "0x2028260",
+      "word": "0x13a00000"
+    },
+    {
+      "address": "0x2028264",
+      "word": "0x15860000"
+    },
+    {
+      "address": "0x2028268",
+      "word": "0xe28dd040"
+    },
+    {
+      "address": "0x202826c",
+      "word": "0xe8bd87f0"
+    },
+    {
+      "address": "0x2028270",
+      "word": "0x2119900"
+    },
+    {
+      "address": "0x2028274",
+      "word": "0x2128a3c"
+    },
+    {
+      "address": "0x2028278",
+      "word": "0xe92d4ff8"
+    },
+    {
+      "address": "0x202827c",
+      "word": "0xe59f10b0"
+    },
+    {
+      "address": "0x2028280",
+      "word": "0xe3a02000"
+    },
+    {
+      "address": "0x2028284",
+      "word": "0xe3a05048"
+    },
+    {
+      "address": "0x2028288",
+      "word": "0xe59f60a8"
+    },
+    {
+      "address": "0x202828c",
+      "word": "0xe1a0a000"
+    },
+    {
+      "address": "0x2028290",
+      "word": "0xe5812000"
+    },
+    {
+      "address": "0x2028294",
+      "word": "0xe3a07001"
+    },
+    {
+      "address": "0x2028298",
+      "word": "0xe1a0b002"
+    },
+    {
+      "address": "0x202829c",
+      "word": "0xe1a04005"
+    },
+    {
+      "address": "0x20282a0",
+      "word": "0xe59a100c"
+    },
+    {
+      "address": "0x20282a4",
+      "word": "0xe1a00007"
+    },
+    {
+      "address": "0x20282a8",
+      "word": "0xe12fff31"
+    },
+    {
+      "address": "0x20282ac",
+      "word": "0xe1a0800b"
+    },
+    {
+      "address": "0x20282b0",
+      "word": "0xea00000e"
+    },
+    {
+      "address": "0x20282b4",
+      "word": "0xe0296598"
+    },
+    {
+      "address": "0x20282b8",
+      "word": "0xe5990044"
+    },
+    {
+      "address": "0x20282bc",
+      "word": "0xe3500000"
+    },
+    {
+      "address": "0x20282c0",
+      "word": "0xa000009"
+    },
+    {
+      "address": "0x20282c4",
+      "word": "0xe59000a0"
+    },
+    {
+      "address": "0x20282c8",
+      "word": "0xe3500000"
+    },
+    {
+      "address": "0x20282cc",
+      "word": "0xa000002"
+    },
+    {
+      "address": "0x20282d0",
+      "word": "0xebffdf4a"
+    },
+    {
+      "address": "0x20282d4",
+      "word": "0xe3500000"
+    },
+    {
+      "address": "0x20282d8",
+      "word": "0xa000003"
+    },
+    {
+      "address": "0x20282dc",
+      "word": "0xe5990044"
+    },
+    {
+      "address": "0x20282e0",
+      "word": "0xeb00682e"
+    },
+    {
+      "address": "0x20282e4",
+      "word": "0xe1a00009"
+    },
+    {
+      "address": "0x20282e8",
+      "word": "0xebffff4f"
+    },
+    {
+      "address": "0x20282ec",
+      "word": "0xe2888001"
+    },
+    {
+      "address": "0x20282f0",
+      "word": "0xe3580004"
+    },
+    {
+      "address": "0x20282f4",
+      "word": "0xbaffffee"
+    },
+    {
+      "address": "0x20282f8",
+      "word": "0xe3a08000"
+    },
+    {
+      "address": "0x20282fc",
+      "word": "0xea000004"
+    },
+    {
+      "address": "0x2028300",
+      "word": "0xe0000498"
+    },
+    {
+      "address": "0x2028304",
+      "word": "0xe7d60000"
+    },
+    {
+      "address": "0x2028308",
+      "word": "0xe3500000"
+    },
+    {
+      "address": "0x202830c",
+      "word": "0x1a000002"
+    },
+    {
+      "address": "0x2028310",
+      "word": "0xe2888001"
+    },
+    {
+      "address": "0x2028314",
+      "word": "0xe3580004"
+    },
+    {
+      "address": "0x2028318",
+      "word": "0xbafffff8"
+    },
+    {
+      "address": "0x202831c",
+      "word": "0xe3580004"
+    },
+    {
+      "address": "0x2028320",
+      "word": "0x1affffde"
+    },
+    {
+      "address": "0x2028324",
+      "word": "0xe59f0008"
+    },
+    {
+      "address": "0x2028328",
+      "word": "0xe3a01001"
+    },
+    {
+      "address": "0x202832c",
+      "word": "0xe5801000"
+    },
+    {
+      "address": "0x2028330",
+      "word": "0xe8bd8ff8"
+    },
+    {
+      "address": "0x2028334",
+      "word": "0x211bf88"
+    },
+    {
+      "address": "0x2028338",
+      "word": "0x2128a3c"
+    },
+    {
+      "address": "0x202833c",
+      "word": "0xe59fc010"
+    },
+    {
+      "address": "0x2028340",
+      "word": "0xe59f1010"
+    }
+  ],
+  "prior_document": {
+    "path": "docs/research/names/evidence-2026-11-24-efx-item-info.md",
+    "sha256": "c67f8fd10f8ae74d6c91068d0a256162934e2968ab277e03005fbc3b5f7a36b7",
+    "bytes": 59700
+  },
+  "prior_unresolved_table": {
+    "path": "build/research/names/naming-pass1/sound_extra_03_unresolved.tsv",
+    "sha256": "e5af4f0091d299119312c93c06d2b70feae14e76081ce2d54cf58b8b374410ca",
+    "bytes": 2841
+  },
+  "prior_validation": {
+    "path": "build/research/names/naming-pass1/sound_extra_03_validation.json",
+    "sha256": "d6bccf464223a468d2db82c0861d951881a2d449bb6ebb4b1a9e71b8a9001d16",
+    "bytes": 62455
+  },
+  "pinned_primary_proof": {
+    "path": "build/research/names/naming-pass1/bounded_data_support_01_independent_primary.json",
+    "sha256": "9ab86be05edaa22641d7a1253dd846f2f80929566b61319e60d99365a6e60648",
+    "bytes": 5130
+  },
+  "primary_files_rehashed": 14,
+  "tools": [
+    {
+      "path": "tools/asmsrc.py",
+      "sha256": "e1db9f43659ae201b8f7ff1eab2073cf92b5600a6d76fcb7648c638cfec0c22a",
+      "bytes": 36057
+    },
+    {
+      "path": "tools/match.py",
+      "sha256": "44473844b0e881864ba5c8cb5b617d8c9c1e71d43358d755c45a1e9d1325bebf",
+      "bytes": 36347
+    },
+    {
+      "path": "tools/configure.py",
+      "sha256": "97748b97149d7d53a51e9d91790b88043f715485cd59e9ad743d2d370acdbb60",
+      "bytes": 10198
+    },
+    {
+      "path": "tools/rename.py",
+      "sha256": "d0a58b903c17876cf633434698ff7e85fd83f8003fba93a77fd66bfa7c53c71c",
+      "bytes": 9643
+    }
+  ],
+  "actual_lookup_function_isolated_results": {
+    "before": {
+      "0x2128a3c": "data_02128a3c",
+      "0x2128b5b": "data_02128a3c + 0x11f",
+      "0x2128b5c": "data_02128a3c + 0x120",
+      "0x2128b5d": "data_02128a3c + 0x121",
+      "0x2128b5f": "data_02128a3c + 0x123",
+      "0x2128b60": "gEfxCurrentTransformList"
+    },
+    "label_insufficient": {
+      "0x2128a3c": "data_02128a3c",
+      "0x2128b5b": "data_02128a3c + 0x11f",
+      "0x2128b5c": "data_02128b5c",
+      "0x2128b5d": "data_02128a3c + 0x121",
+      "0x2128b5f": "data_02128a3c + 0x123",
+      "0x2128b60": "gEfxCurrentTransformList"
+    },
+    "raw_BSS_boundary": {
+      "0x2128a3c": "data_02128a3c",
+      "0x2128b5b": "data_02128a3c + 0x11f",
+      "0x2128b5c": "data_02128b5c",
+      "0x2128b5d": "data_02128b5c + 0x1",
+      "0x2128b5f": "data_02128b5c + 0x3",
+      "0x2128b60": "gEfxCurrentTransformList"
+    }
+  },
+  "hypothetical_insertion": {
+    "line": "data_02128b5c kind:bss addr:0x02128b5c",
+    "old_symbols_sha256": "32c2c092ac96adf5e1f9c533d71a8812423be3b04c58a2bfcfd60b88898f5b1e",
+    "in_memory_inserted_symbols_sha256": "61bc6e0558edf75dc3da6386ff68b11e2ed05d4c3b225ae44be6a93ad06c1dec",
+    "old_auto_bytes": 292,
+    "cache_auto_bytes_after": 288,
+    "unknown_tail_auto_bytes_after": 4,
+    "physical_reservation_change": 0
+  },
+  "no_canonical_drop_overlap": true,
+  "compiler_native_dsd_build_Git_cache_or_production_writes": 0
+}

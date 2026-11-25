@@ -1,0 +1,15 @@
+{
+  "exact_writer_after_sha256": "61bc6e0558edf75dc3da6386ff68b11e2ed05d4c3b225ae44be6a93ad06c1dec",
+  "guard_rejections_completed_before_initial_synthetic_type_error": [
+    "stale table byte",
+    "duplicate boundary",
+    "new tail relocation",
+    "changed file cut",
+    "repeat insertion"
+  ],
+  "initial_synthetic_class_lookup_chunk": "60233a",
+  "initial_synthetic_class_lookup_exit": 1,
+  "correction": "Use the actual asmsrc.Func class. The exact writer fixture was not replayed.",
+  "synthetic_tail_relocation": ".word data_02128b5c + 0x1",
+  "synthetic_unrelocated_word": ".word 0x02128b5d"
+}

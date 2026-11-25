@@ -1,0 +1,8 @@
+{
+  "initial_writer": "27bf5e6c0a746b0c15edb645c7e15bff8db10544c1d13507bb54d0683c156a5f",
+  "explicit_writer_sha256": "1189d79fbb8212126d61ec2bee3905c10e8d82c8ca8f5ca4dfa1ebb18271c5eb",
+  "naming_root": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming",
+  "main_root_refusal": "Pass the exact isolated naming worktree as --root",
+  "naming_projection_exact": true,
+  "dsd_or_compiler_replay": false
+}

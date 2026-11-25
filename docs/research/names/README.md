@@ -78,3 +78,5 @@ output; independent semantic review establishes whether the names are right.
 [Graphics transfer, encoded text and integer power names](evidence-2026-11-25-graphics-transfer-text-power.md) records six accepted aliases and the remaining accessor hold. [ABI evidence](ui_extra_06_abi_proofs.json) preserves the queue remainder and callback operands. [Historical decisions](ui_extra_06_retained_history.json) preserves the prior exclusions.
 
 [Item Info stat tilemap pointers](evidence-2026-11-25-item-info-stat-tilemap-pointers.md) records the 84 byte member view, the automatic 96 byte interval, and the three original relocations.
+
+[EFX audio archive cache boundary](evidence-2026-11-25-efx-audio-archive-cache.md) records the 288 byte cache and its four unnamed trailing bytes, with [dsd export evidence](efx_archive_cache_boundary_01_dsd_fixture.json).

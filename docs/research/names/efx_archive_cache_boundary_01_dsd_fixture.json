@@ -1,0 +1,64 @@
+{
+  "tool": "ds-decomp-cli 0.12.1",
+  "dsd_sha256": "1bbb57fe66a37123a7e9a64459b174956ea69ea103ad3dfd2766f18ca63057c7",
+  "object": "_dsd_gap@main_28.o",
+  "bss_type_flags_address_size_alignment": [
+    8,
+    3,
+    0,
+    71828,
+    1
+  ],
+  "original_cache": {
+    "name": "data_02128a3c",
+    "value": 41308,
+    "size": 292,
+    "bind": 1,
+    "type": 1,
+    "shndx": 3
+  },
+  "bounded_cache": {
+    "name": "data_02128a3c",
+    "value": 41308,
+    "size": 288,
+    "bind": 1,
+    "type": 1,
+    "shndx": 3
+  },
+  "anonymous_tail": {
+    "name": "data_02128b5c",
+    "value": 41596,
+    "size": 4,
+    "bind": 1,
+    "type": 1,
+    "shndx": 3
+  },
+  "unchanged_successor": {
+    "name": "gEfxCurrentTransformList",
+    "value": 41600,
+    "size": 4,
+    "bind": 1,
+    "type": 1,
+    "shndx": 3
+  },
+  "unchanged_other_BSS_symbols": 368,
+  "original_lookup": {
+    "0x2128a3c": "data_02128a3c",
+    "0x2128b5b": "data_02128a3c + 0x11f",
+    "0x2128b5c": "data_02128a3c + 0x120",
+    "0x2128b5d": "data_02128a3c + 0x121",
+    "0x2128b5e": "data_02128a3c + 0x122",
+    "0x2128b5f": "data_02128a3c + 0x123",
+    "0x2128b60": "gEfxCurrentTransformList"
+  },
+  "bounded_lookup": {
+    "0x2128a3c": "data_02128a3c",
+    "0x2128b5b": "data_02128a3c + 0x11f",
+    "0x2128b5c": "data_02128b5c",
+    "0x2128b5d": "data_02128b5c + 0x1",
+    "0x2128b5e": "data_02128b5c + 0x2",
+    "0x2128b5f": "data_02128b5c + 0x3",
+    "0x2128b60": "gEfxCurrentTransformList"
+  },
+  "production_mutation": false
+}

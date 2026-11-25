@@ -1,0 +1,108 @@
+{
+  "status": "PASS_INDEPENDENT_RAW_FIXTURE_AND_GUARDED_SPLIT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/efx_archive_cache_boundary_01_out.tsv",
+    "sha256": "2bf68c14501abd39f92985f4cff62dcb2023f7bc7040b3d0a95b6862ddaa13d4",
+    "bytes": 304
+  },
+  "writer": {
+    "path": "build/research/names/naming-pass1/efx_archive_cache_boundary_01_writer.py",
+    "sha256": "27bf5e6c0a746b0c15edb645c7e15bff8db10544c1d13507bb54d0683c156a5f",
+    "bytes": 3093
+  },
+  "root_fixture": {
+    "path": "build/research/names/naming-pass1/efx_archive_cache_boundary_01_dsd_fixture.json",
+    "sha256": "50e10dcc0fed8f48b5a02143081d28ab808612f2a192af67357fb9c86c64f318",
+    "bytes": 1493
+  },
+  "actual_objects": [
+    {
+      "path": "build/research/names/naming-pass1/efx_archive_cache_boundary_01_fixture/before/delinks/_dsd_gap@main_28.o",
+      "sha256": "1552ee9e8f3bbed1489f88e1fb29c7125fdb144057773885f5ed10701f4720b4",
+      "bytes": 100240
+    },
+    {
+      "path": "build/research/names/naming-pass1/efx_archive_cache_boundary_01_fixture/after/delinks/_dsd_gap@main_28.o",
+      "sha256": "df7815435621fbeb49fada101339a643df2c34535ac32ad5d29ff8ae08a8f743",
+      "bytes": 100272
+    }
+  ],
+  "actual_fixture_configs_symbols": [
+    {
+      "path": "build/research/names/naming-pass1/efx_archive_cache_boundary_01_fixture/before/config/symbols.txt",
+      "sha256": "32c2c092ac96adf5e1f9c533d71a8812423be3b04c58a2bfcfd60b88898f5b1e",
+      "bytes": 478566
+    },
+    {
+      "path": "build/research/names/naming-pass1/efx_archive_cache_boundary_01_fixture/after/config/symbols.txt",
+      "sha256": "61bc6e0558edf75dc3da6386ff68b11e2ed05d4c3b225ae44be6a93ad06c1dec",
+      "bytes": 478605
+    }
+  ],
+  "NOBITS_tuple": [
+    8,
+    3,
+    0,
+    71828,
+    1
+  ],
+  "cache_before_bytes": 292,
+  "cache_after_bytes": 288,
+  "anonymous_remainder_bytes": 4,
+  "other_object_named_symbols_unchanged": 1657,
+  "normalized_relocations_unchanged": 710,
+  "all_PROGBITS_bytes_and_nonmetadata_section_properties_identical": true,
+  "current_guarded_evidence_inputs_rehashed": true,
+  "fresh_root_briefs": [
+    {
+      "owner": "EfxAudio_InitArchiveCache",
+      "exit_code": 0,
+      "matched": true,
+      "log": "efx_archive_cache_boundary_01_briefs/EfxAudio_InitArchiveCache.log",
+      "sha256": "6a99ccf517ef26f086dafaef04b39cabd49c5c24301dd8f3857cd29393953e2f"
+    },
+    {
+      "owner": "EfxAudio_ResetArchiveCache",
+      "exit_code": 0,
+      "matched": true,
+      "log": "efx_archive_cache_boundary_01_briefs/EfxAudio_ResetArchiveCache.log",
+      "sha256": "41046853da0459ffa69d0d9391d19b20e19bdb0ce3e927f411dcaaf59a48f1d0"
+    },
+    {
+      "owner": "EfxAudio_RetainArchive",
+      "exit_code": 0,
+      "matched": true,
+      "log": "efx_archive_cache_boundary_01_briefs/EfxAudio_RetainArchive.log",
+      "sha256": "d847db69cc8f6487c68afa4e6a33c5d883fa645089b9ee96f6f3673aacda4fb0"
+    },
+    {
+      "owner": "EfxAudio_ReleaseArchive",
+      "exit_code": 0,
+      "matched": true,
+      "log": "efx_archive_cache_boundary_01_briefs/EfxAudio_ReleaseArchive.log",
+      "sha256": "16320a041a9070d756fedf46fbbf82221e985c6c8a8ce2926631325124917b72"
+    },
+    {
+      "owner": "EfxAudio_ReleaseAllArchivesTask",
+      "exit_code": 0,
+      "matched": true,
+      "log": "efx_archive_cache_boundary_01_briefs/EfxAudio_ReleaseAllArchivesTask.log",
+      "sha256": "fbdadd10bb856108978bbb769588a08ff431bd8df96be0d1a51393b9985702a5"
+    }
+  ],
+  "static_writer_guards_reviewed": true,
+  "writer_or_dsd_executed_by_reviewer": false,
+  "root_actual_dsd_process": {
+    "session": 67225,
+    "exit_code": 0,
+    "reported_by_root": true
+  },
+  "prior_independent_semantic_proofs": {
+    "path": "build/research/names/naming-pass1/efx_archive_cache_boundary_01_independent_proofs.json",
+    "sha256": "806b61435fa13008e3398a8086d7ad41e2c8c19b1e8a1af96cefb190c3fd0d24",
+    "bytes": 29637
+  },
+  "approval_scope": "Exact guarded one-row anonymous BSS split plus exact existing-symbol rename;Root must retain frozen source/namespace while applying,then prove exact production projection/native/selftests/final link and original-ROM gate.",
+  "production_adoption_or_gate_claim": false,
+  "python": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+}
