@@ -1,0 +1,38 @@
+{
+  "status": "INSTALLED_DSD_OVERLAPPING_OWNER_PREVIEW_ONLY_NO_PRODUCTION_CHANGES",
+  "dsd_sha256": "1bbb57fe66a37123a7e9a64459b174956ea69ea103ad3dfd2766f18ca63057c7",
+  "input_and_projected_main_table_sha256": [
+    "99d849a71d259985aa6690792ff0baa6724945b105018ad3060184abd23d9ec8",
+    "9c61f694e79c504cd6d116db03f7edb3effc566ddf084f1dacab1c8cb8dd092e"
+  ],
+  "bss_object": "_dsd_gap@main_28.o",
+  "unchanged_NOBITS_geometry": [
+    8,
+    3,
+    0,
+    71828,
+    1
+  ],
+  "old_sizes": {
+    "data_02124224": 24,
+    "gNnsPlayerPlayableSequenceCountView": 4,
+    "gNnsPlayerAllocatableChannelMaskView": 1128
+  },
+  "new_sizes": {
+    "data_02124224": 1152,
+    "gNnsPlayerPlayableSequenceCountView": 4,
+    "gNnsPlayerAllocatableChannelMaskView": 1124,
+    "data_021246a4": 4
+  },
+  "unchanged_other_BSS_symbols": 376,
+  "assembly_lookup_preserves_exact_views_and_bounds_tail": {
+    "0x2124224": "data_02124224",
+    "0x212423c": "gNnsPlayerPlayableSequenceCountView",
+    "0x2124240": "gNnsPlayerAllocatableChannelMaskView",
+    "0x212469c": "gNnsPlayerAllocatableChannelMaskView + 0x45c",
+    "0x21246a4": "data_021246a4",
+    "0x21246a7": "data_021246a4 + 0x3",
+    "0x21246a8": "data_021246a8"
+  },
+  "production_mutations": 0
+}

@@ -1,0 +1,41 @@
+{
+  "status": "MANDATORY_REASON_AND_CONTRACT_SEMANTIC_PRECISION",
+  "original_table": {
+    "path": "nns_player_owner_boundary_01_out.tsv",
+    "sha256": "3826dbbdbf9cddb2afb1c4fcd6248d91254b965094c14a7ee76036172e8e9e87",
+    "bytes": 694
+  },
+  "reviewed_table": {
+    "path": "nns_player_owner_boundary_01_independent_reviewed.tsv",
+    "sha256": "7e5ffe2d61dce2d028d9b5d341dab5e92dd0dc4466179bfc7a856d699d8ef090",
+    "bytes": 696
+  },
+  "frozen_contract": {
+    "path": "nns_player_owner_boundary_01_proposal_contract.json",
+    "sha256": "7621b0879832a2413beed4fc4e141e65a04f6fa6e027890c4753df7bf76b46bf",
+    "bytes": 1932166
+  },
+  "name_kind_action_order_changes": 0,
+  "changed_reason_rows": 1,
+  "corrections": [
+    {
+      "location": "row1 reason",
+      "old": "initializer does not clear record padding",
+      "new": "initializer does not clear all record bytes"
+    },
+    {
+      "location": "NNS.whole_parent_semantics",
+      "old": "volume byte",
+      "new": "actual matched record+32 byte initialized to0x7f; corresponding external primary header role is not independently proved by current receiver cohort"
+    },
+    {
+      "location": "NNS.whole_parent_semantics",
+      "old": "three record-owned padding bytes",
+      "new": "three unclassified bytes at+33..35 inside each existing36-byte record,without semantic padding inference"
+    }
+  ],
+  "extent_effect": 0,
+  "source_type_layout_ABI_logic_effect": 0,
+  "record_count_stride_and_two_member_views_unchanged": true,
+  "originals_preserved": true
+}

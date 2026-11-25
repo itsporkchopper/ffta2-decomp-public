@@ -2,29 +2,28 @@
 
 Goal active: meaningful names for functions, variables and symbols. No push.
 Root works in the naming worktree. Other matching sessions remain paused.
-Current evidence is under build/research/names/naming-pass1/.
+Evidence is under build/research/names/naming-pass1/.
 
-Checkpoint 41 landed six EFX pointer names and six anonymous boundaries at 50756cee.
-Native, original-ROM and linked BSS verification passed. See landing41_gate.
-Checkpoint 42 landed ten overlay7 names at c6dc267c. All 21 native checks and
-original-ROM gate passed. Receipt landing42_gate. Four candidates remain held.
+Checkpoint 42 landed ten overlay7 names at c6dc267c, with four candidates held.
+Checkpoint 43 landed five bounded BSS names in main and ov004 at de8df96f.
+Native, linked-export and original-ROM checks passed. Sort-center X resolves the
+older drop through a new row. The old row and complete prior prefix were preserved.
 
-Checkpoint 43 applies five BSS names and five anonymous tails in main and ov004.
-Exact table 9ab39ad8 and independent verdict 39255141. Sizes 2/4/228/4/12.
-Installed dsd preview 9d49a4fe preserves section geometry and 64 anonymous bytes.
-All 24 direct-reference functions matched. Full ROM gate follows commits.
-Sort-center X resolves the original canonical drop at row 2002 through an exact
-two-byte boundary and a new acceptance row. The full 3036-row prefix is unchanged.
-Current 3261 named and 3232 registry entries. Anonymous: 4809 functions, 1364 data,
-520 BSS and three labels. Canonical: 3041 rows, 2954 accepts, 87 historical drops,
+Checkpoint 44 applies two NNS/Auction data names and 13 Party Menu functions.
+Reviewed name tables 7e5ffe2d and 3924e44f. Verdicts ed474b29 and 3feb7917.
+The explicit 1152-byte gNnsPlayers extent retains both member views and one raw
+four-byte tail. Auction exports an existing 96-byte rectangle table.
+Party Menu keeps three new and six historical holds. The preview list is shared.
+All 28 affected functions matched. Full production projection is exact; gate follows.
+Current 3276 named and 3247 registry entries. Anonymous: 4796 functions, 1363 data,
+520 BSS and three labels. Canonical: 3056 rows, 2969 accepts, 87 historical drops,
 82 unresolved historical IDs. Forty-three maps contain 7623 primary bindings.
 
-Overlay011 Party Menu tranche has 16 current matching owner briefs.
-Verified metadata shortlist 17c9fd12 excludes prior drops; semantic review active.
-NNS player array 02124224 needs an owner extent with two retained interior views.
-Prior direct role evidence and the installed dsd representation are being reviewed.
-Agent/names-tools is an external branch. Its committed graph was used from an
-explicit current root. Its write commands have not been used for the batches.
+Clan Pub scoped naming has 12 matching owners, ten baseline declaration/layout/
+token triplets and two noops. Baseline receipt799fd156. Exact binding plan in progress.
+Initial 12-brief cache race retained. Serial recovery certified the one missing brief.
+World Map metadata shortlist is being prepared from a pinned read-only graph.
+External agent/names-tools write commands are outside these naming batches.
 
 Root owns production, native checks, cache, Git, config and docs. Investigators
 work from ignored copies. Keep types, layouts, expressions, control and ABI.

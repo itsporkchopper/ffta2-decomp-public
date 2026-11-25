@@ -1,0 +1,19 @@
+{
+  "status": "ADDITIVE_EARLY_REASON_WIDTH_PRECISION_ONLY",
+  "original_table": {
+    "path": "ov011_recon_01_early_supported.tsv",
+    "sha256": "06c5c670fca7ed244ad9b2f21f2fd5d7aaac3159b003260a232516c48360e56d"
+  },
+  "revised_table": {
+    "path": "ov011_recon_01_early_supported02.tsv",
+    "sha256": "3924e44ff11129286fd6da9c256775aa97443d06fcd5d8bb433fdfb416e61131"
+  },
+  "old_exact_row": "func\tfunc_ov011_02137258\tPartyMenu_BuildAbilityRows\tfix\tBuilds the menu's12-byte ability rows through Unit_BuildAbilityRows,adds the original optional leading row,formats messages and progress fields,and returns the original u16 count/title/selection outputs. Raw query bits,signed group narrowing,unguarded percentage arithmetic and conditional outputs are preserved.\n",
+  "new_exact_row": "func\tfunc_ov011_02137258\tPartyMenu_BuildAbilityRows\tfix\tBuilds the menu's12-byte ability rows through Unit_BuildAbilityRows,adds the original optional leading row,formats messages and progress fields,and returns the original u16 count. It conditionally writes a u16 title and s32 selection;raw query bits,signed group narrowing,unguarded percentage arithmetic and conditional-output behavior are preserved.\n",
+  "first_four_columns_and_order_unchanged": true,
+  "reason_changes": 1,
+  "u16_returned_count": true,
+  "conditional_title_pointee": "u16",
+  "conditional_selection_pointee": "s32",
+  "names_or_code_changes": 0
+}

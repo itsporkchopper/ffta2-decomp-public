@@ -1,0 +1,19 @@
+{
+  "status": "SECOND_MANDATORY_ADDITIVE_SEMANTIC_PRECISION_ORIGINALS_IMMUTABLE",
+  "prior_byte32_precision_sha256": "57d2dc4e7878828ce3882506af0fe11d6924153b57504c57556a2a086c14fd8f",
+  "original_table_sha256": "3826dbbdbf9cddb2afb1c4fcd6248d91254b965094c14a7ee76036172e8e9e87",
+  "original_metadata_sha256": "d5d1a4cbe61236f6fb696f6729035c4fdf88666d24bc9c12dd87372ed705525e",
+  "actual_record_end": "Actual32x36 record extent is established, but bytes+33,+34,+35 are unclassified within that record. Source pad21[3] naming and primary pad_ names do not independently establish padding semantics for the matched ROM.",
+  "mandatory_replacements": [
+    "actual volume byte at+32 -> initialized +32 byte",
+    "three record-owned padding bytes+33..35 -> three unclassified bytes inside the existing36-byte record",
+    "initializer does not clear record padding -> initializer does not clear all record bytes"
+  ],
+  "original_row": "data\tdata_02124224\tgNnsPlayers\tfix\tWhole32 NNS sound-player records with stride36 (1152 bytes), distinct from16 NNS sequence-player records. Conditional on exact bss(size=0x480) parent plus anonymous data_021246a4 tail; retain both named stride36 member views and their64 field spans. Four trailing bytes stay unclassified; initializer does not clear record padding.",
+  "supported_reason_only_row": "data\tdata_02124224\tgNnsPlayers\tfix\tWhole32 NNS sound-player records with stride36 (1152 bytes), distinct from16 NNS sequence-player records. Conditional on exact bss(size=0x480) parent plus anonymous data_021246a4 tail; retain both named stride36 member views and their64 field spans. Four trailing bytes stay unclassified; initializer does not clear all record bytes.",
+  "unchanged_first_four_columns": true,
+  "other_row_byte_exact": true,
+  "unchanged_names_extents_sources_ABI_and_Root_preview": true,
+  "independent_reviewed_table": "Review8 will supply authoritative reviewed table and exact erratum; this companion does not replace sealed author TSV.",
+  "new_compiler_or_body_runs": 0
+}

@@ -1,0 +1,95 @@
+{
+  "status": "AUTHOR_CHECKS_PASS_PENDING_FINAL_INDEPENDENT_REVIEW",
+  "candidate_functions": 16,
+  "supported_functions": 13,
+  "held_functions": 3,
+  "globals": 0,
+  "complete_C_models": 43,
+  "types_header_files": 1,
+  "root_brief_groups": [
+    {
+      "receipt": {
+        "path": "ov011_recon_01_target_briefs.json",
+        "sha256": "2307095beb4bf0b3347c098292a66c9b14867422d358a870827b6fa85cc80799",
+        "bytes": 6563
+      },
+      "count": 16,
+      "Root_parent_session": 2718,
+      "Root_reported_parent_exit": 0
+    },
+    {
+      "receipt": {
+        "path": "ov011_recon_01_support_briefs.json",
+        "sha256": "1b5913d9eb09b1ac85fa7219e379def7fa88262ddfbd0bc545dd833f04caf7c5",
+        "bytes": 5305
+      },
+      "count": 22,
+      "Root_parent_session": 6080,
+      "Root_reported_parent_exit": 0
+    },
+    {
+      "receipt": {
+        "path": "ov011_recon_01_receiver_briefs.json",
+        "sha256": "7a82f1d5d6f91887f75752edca084d3a71270f90ffa3626a6289a92a037882c0",
+        "bytes": 738
+      },
+      "count": 3,
+      "Root_parent_session": 64840,
+      "Root_reported_parent_exit": 0
+    },
+    {
+      "receipt": {
+        "path": "ov011_recon_01_affected_caller_briefs.json",
+        "sha256": "b2e1404db3e19831965f253d17e2ce7ff1d164c1d8820a795723f1c528b535f6",
+        "bytes": 495
+      },
+      "count": 2,
+      "Root_parent_session": 65238,
+      "Root_reported_parent_exit": 0
+    }
+  ],
+  "Root_all43_worker_exit0_MATCH": true,
+  "original_module_images": 21,
+  "complete_original_envelopes": 43,
+  "qualified_original_reference_records": 904,
+  "supported_incoming_records": 22,
+  "initial16_reference_records_separate": 570,
+  "critical_ARM_word_records": 110,
+  "expected_word_assertions": 15,
+  "source_header_metadata_scan": 7644,
+  "complete_affected_sources": 21,
+  "identifier_token_edits": 61,
+  "source_moves": 13,
+  "lexical_inverse_nonidentifier_type_prototype_layout_expression_control_call_macro_bytes_exact": true,
+  "portable_casefold_source_directory_sidecar_header_object_collisions": 0,
+  "old_new_canonical_registry_conflicts": 0,
+  "ownselfobservations_excluded_history_prefix": "ov011_recon_01",
+  "history_TSV_paths": 9373,
+  "history_unique_contents": 452,
+  "prior_canonical_drops_preserved": 6,
+  "prior_drop_resolution_proposed": false,
+  "early_pair_changes": 0,
+  "early_reason_precision_rows": 1,
+  "early_GO": "006c53a9e8f2775093c5830577a5e31b15eb4d45b26efaf54595f0e7fe434e92",
+  "final_enclosing_peer_verdict_required": true,
+  "actual_scope_AST_or_Clang_or_MWCC_native_jobs": 0,
+  "code_or_data_or_prototype_repairs": 0,
+  "latest_Root_stage_notice": {
+    "path": "ov011_recon_01_later_root_stage_notice.json",
+    "sha256": "35937433693907b0b0835ce52d704f96ca21d81e183ee314c9f833db81c13c0e",
+    "bytes": 1724
+  },
+  "latest_Root_projection_actual7711_and_all43_models_disjoint": true,
+  "author_initial_and_later_stages_preserved_separately": {
+    "path": "ov011_recon_01_stage_precision.json",
+    "sha256": "0af728893c7a64ef54c4ccc05822896b0972871990e7d895913adea1d6e57b15",
+    "bytes": 22931
+  },
+  "Git_commands_during_semantics": 0,
+  "production_docs_config_tools_sharedcache_mutations": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

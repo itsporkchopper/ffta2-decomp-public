@@ -1,0 +1,45 @@
+{
+  "status": "ADDITIVE_COORDINATOR_STAGE_NOTICE_NO_ORIGINAL_OR_FULL_PROJECTION_REPLAY",
+  "author_frozen_proof_basis": "de8df96f namespace_final/source_scope_proof andall43models unchanged",
+  "later_stage": "Root reports de8df96f+NNS/Auction2aliases+oneexplicit-size/raw-tail record;notyetgated",
+  "Root_proof": {
+    "path": "landing44_nns_auction_production_proof.json",
+    "sha256": "55d85ab2c104fa9f563a6be214b45f9b7df73f15b665690762c2c9a00f4ca023",
+    "actual_top_level_keys": [
+      "stage",
+      "baseline",
+      "production_paths_exact",
+      "projected_rewrites",
+      "projected_moves",
+      "projected_affected_c_matches_frozen",
+      "table_sha256",
+      "stage_registry_sha256",
+      "clan_rewrite_paths",
+      "clan_moves",
+      "efx_pointer_rewrites",
+      "overlay42_rewrites",
+      "overlay42_moves",
+      "bounded_bss_rewrites",
+      "nns_auction_rewrites",
+      "party_rewrites",
+      "party_moves"
+    ],
+    "actual_scalar_fields": {
+      "stage": "efx-unit",
+      "baseline": "b4828a4a48fce1262732b4d65faea0ef94016fbd",
+      "production_paths_exact": 7711,
+      "projected_rewrites": 17,
+      "projected_moves": 6,
+      "projected_affected_c_matches_frozen": 13,
+      "table_sha256": "746349c4862fb5aba991058385e821badcab243ebe130be94947f1402db7f7fa",
+      "stage_registry_sha256": "c4ba80a0a9278f570004c227ff803a5afa53fc45d49dc5f3ae61e80ed103b6db"
+    }
+  },
+  "Root_native_session": 60124,
+  "Root_reported_native_checks": 7,
+  "Root_reported_all_native_pass": true,
+  "Root_reported_all7711_projection_pass": true,
+  "Root_reported_all43models_and21affected_files_disjoint": true,
+  "source_or_ROM_or_full_projection_replay": 0,
+  "new_party_alias_or_role_change": 0
+}

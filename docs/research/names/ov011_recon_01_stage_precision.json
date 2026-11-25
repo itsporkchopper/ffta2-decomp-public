@@ -1,0 +1,573 @@
+{
+  "status": "PASS_ADDITIVE_PER_COMPONENT_STAGE_PRECISION_NO_REPLAY",
+  "first_metadata_shortlist": {
+    "coordinator_stage": "c6dc267c overlay42",
+    "symbols": 9952,
+    "registry": 3227,
+    "canonical": 3036,
+    "path": "ov011_recon_01_shortlist.json"
+  },
+  "first_namespace_copy_observation": {
+    "directory": "ov011_recon_01_namespace_initial",
+    "actual_registry": 3232,
+    "actual_canonical": 3036,
+    "actual_symbols": 9957,
+    "meaning": "TheBSScode/config and registry were alreadyapplied when copied;five canonical rows were not appendedyet. Initial is the packet firstnamespacecopy,not anexact c6dc namespace snapshot."
+  },
+  "primary_model_capture": {
+    "path": "ov011_recon_01_primary_model_ROM_proof.json",
+    "actual_symbols": 9957,
+    "stage_string_c6dc_superseded_by_this_precision": true,
+    "all43sources_original_envelopes_and_refs_unchanged": true
+  },
+  "later_coordinator_stage": {
+    "HEAD": "de8df96f",
+    "gate": "checkpoint43ROM in-flight;not labelled gated",
+    "symbols": 9957,
+    "registry": 3232,
+    "canonical": 3041
+  },
+  "Root_projection": {
+    "path": "ov011_recon_01_root_landing43_projection.json",
+    "sha256": "b8097086672fd2170f3a3955ebbddc1d5c7d9684e558890a601a59624ca59984",
+    "actual_stage_field": "efx-unit",
+    "actual_production_paths_exact": 7711,
+    "actual_status_field_present": false,
+    "bounded_BSS_reference_files": 26,
+    "all43models_disjoint": true
+  },
+  "all43sources_still_exact": [
+    {
+      "path": "src/main/ItemInfo_GetItem.c",
+      "sha256": "2683e8f3a583fd1b41d59296e4fe3684c26ec61e3e376463369c2eeed1660036"
+    },
+    {
+      "path": "src/main/ItemInfo_PreviewEquipmentStats.c",
+      "sha256": "086a4404eb325eaf292a396b087bae8b57f1303d76a041284058f3ba5b71995b"
+    },
+    {
+      "path": "src/main/ItemInfo_RequestRefresh.c",
+      "sha256": "b5bf1989ccdaf63c177a53465de3ba0c2bca6e67b4b05955674e3edcb6471e93"
+    },
+    {
+      "path": "src/main/Unit_BuildAbilityRows.c",
+      "sha256": "5b93fccc14e96b2cfb7dbac79141ee79dafdb2202332cd04c4695708e98dbe6a"
+    },
+    {
+      "path": "src/main/Unit_CalculateEquipmentStats.c",
+      "sha256": "2a0cc8455e3f1a46bac6f2effd406320d1ff88604823d60e7977914dbfaf94d8"
+    },
+    {
+      "path": "src/main/Unit_GetAbilityProgressPointer.c",
+      "sha256": "ba13a4edf73a8b2abe5ba9698013f9de73c0a88a433b4a17911737192595b638"
+    },
+    {
+      "path": "src/main/Unit_GetProperty.c",
+      "sha256": "42bfabd929469eb3ab115dee94891b4831d1a3b1337eb0033507184298fe55c5"
+    },
+    {
+      "path": "src/main/func_0208ac10.c",
+      "sha256": "e025202d1e4c6f65d195803e63145f7139b4f191c725a9caa842bde2b5888674"
+    },
+    {
+      "path": "src/ov011/PartyMenu_GetSelectedEntry.c",
+      "sha256": "4f085b33fbaf4a32a8631b0e03a73857bea1a3b2603abeea2287c3a9450aa17f"
+    },
+    {
+      "path": "src/ov011/PartyMenu_GetSlotObject.c",
+      "sha256": "2e768f1f12b34aadadca6b254c3de9f64df561dcdf073ff121541d6d3fde6ef5"
+    },
+    {
+      "path": "src/ov011/PartyMenu_PollWindowInput.c",
+      "sha256": "459095ff8924d0635f83a74aad0ebafad247afce30f280c3dd98905425b9691b"
+    },
+    {
+      "path": "src/ov011/func_ov011_02133140.c",
+      "sha256": "428548cfbe724dc2918e34edf0b1434a1fd42a6d5faffe863caa4d206cb5bcde"
+    },
+    {
+      "path": "src/ov011/func_ov011_02133aa8.c",
+      "sha256": "d2436c47e839f057af8c12602411e66bbfcbc2d800841d6d48d7badd394dacfd"
+    },
+    {
+      "path": "src/ov011/func_ov011_02133f78.c",
+      "sha256": "36f1d72e234d620475caab497a509c22376c8086574934906cf71b90fd91b0ed"
+    },
+    {
+      "path": "src/ov011/func_ov011_021345f4.c",
+      "sha256": "e60a4ef730146a56481e1fb9d7a2541913dd03dbd6535f5836df829ac5237d91"
+    },
+    {
+      "path": "src/ov011/func_ov011_0213471c.c",
+      "sha256": "4cf6f53894d29722f94721f20bc79beea2426ddf7aa058848f11adaab3fa1911"
+    },
+    {
+      "path": "src/ov011/func_ov011_02134744.c",
+      "sha256": "3808fa9bccf1b8646527a3d07ea089a9d39412fc1be4edf8a92b2b505dc1780c"
+    },
+    {
+      "path": "src/ov011/func_ov011_021348c8.c",
+      "sha256": "226591224f102642e141c42545677c46eabc34a90e8de1cc59f7be0b3e6ecb7d"
+    },
+    {
+      "path": "src/ov011/func_ov011_021349ec.c",
+      "sha256": "18111b93adace4471da04cd8f1e5486dc032783054aafb907e2a4c57fd650b38"
+    },
+    {
+      "path": "src/ov011/func_ov011_02134a6c.c",
+      "sha256": "d5f05c2a0505398ba4ba516cdd7dacafd1453f2ec0d0120fd5ab83f1e2f5d7f4"
+    },
+    {
+      "path": "src/ov011/func_ov011_021367e4.c",
+      "sha256": "140017ef53b7477ca3f77811627d3c9cd6dfb0066bc1f2c24641e5534101f727"
+    },
+    {
+      "path": "src/ov011/func_ov011_02137258.c",
+      "sha256": "48e7310909520114fc74f8eac237e7c1657a45ad3f780d53ee8d470f8e6956ee"
+    },
+    {
+      "path": "src/ov011/func_ov011_02137600.c",
+      "sha256": "a55efd0280fbad103d02c30f2c65f2f2eb1b499dee81af59ca60ac9c5773b2cc"
+    },
+    {
+      "path": "src/ov011/func_ov011_021376b0.c",
+      "sha256": "38a4e08d478d373befa42f5c45fdf0de519a04f80823f80623d72d231ea83d38"
+    },
+    {
+      "path": "src/ov011/func_ov011_021378d8.c",
+      "sha256": "954af3911fae4b7e225f6ae1e058b6cac3ff6d226f2d1ab8529d57b216c023ef"
+    },
+    {
+      "path": "src/ov011/func_ov011_02137a00.c",
+      "sha256": "ec55a948e62beea1b631eed4e616d6483b76a2ac666eb6e0780311a0a76c4ab0"
+    },
+    {
+      "path": "src/ov011/func_ov011_0213855c.c",
+      "sha256": "e6bc2b2c54ca369b706505291fbf01414bf58532d25368a4f20773722bf2698b"
+    },
+    {
+      "path": "src/ov011/func_ov011_021385e8.c",
+      "sha256": "13bcccfe49c6c2e6e5ded504691ebf0dd04894b925a7cab1837b4773098a8c13"
+    },
+    {
+      "path": "src/ov011/func_ov011_02139310.c",
+      "sha256": "f2202cf6ae4451a0d265b2f28481b2a82fec43aec8c59d43a8fdba9bb799ca56"
+    },
+    {
+      "path": "src/ov011/func_ov011_021393a4.c",
+      "sha256": "8f4d91af8848f5e0b31c58041a1d98c181c4067ca622cdfafd84f8c9ff8101df"
+    },
+    {
+      "path": "src/ov011/func_ov011_02139d68.c",
+      "sha256": "c421cb17ec4258b012074a1a7aa2246cc2d7cb0cce98f2c6ef4b7f072686a182"
+    },
+    {
+      "path": "src/ov011/func_ov011_0213afcc.c",
+      "sha256": "cf99f3020d1ea483e6d4370bb8f072079154b071fbe405d9e74eb1402726ed95"
+    },
+    {
+      "path": "src/ov011/func_ov011_0213b65c.c",
+      "sha256": "70ff3e0bba4ef0d4b94c8e833042102755b80db2a144cc4c8cd12f021ce65c1e"
+    },
+    {
+      "path": "src/ov011/func_ov011_0213ca74.c",
+      "sha256": "27225e784813c44aa525d71650ed855e4a94d76e471858a97f4ab352f0528506"
+    },
+    {
+      "path": "src/ov011/func_ov011_0213e4cc.c",
+      "sha256": "fe1ab8f818a76aee05c381db0f6af355ffaf52b167063a2acde6b5b0fd1fa857"
+    },
+    {
+      "path": "src/ov011/func_ov011_0213f0b8.c",
+      "sha256": "3fb532a77a3f913709e8eef6d8d12b5a930e6116a95fefb173bcd5b269145e81"
+    },
+    {
+      "path": "src/ov011/func_ov011_0213f190.c",
+      "sha256": "f1c52e73392fc3b238eebaea7949400ba767113df2221fde056b2fd4731553ef"
+    },
+    {
+      "path": "src/ov011/func_ov011_0213ff40.c",
+      "sha256": "659c7b3259f6d17984040cdb8d51e9382337edda59fc6775d1d25b825263fa53"
+    },
+    {
+      "path": "src/ov011/func_ov011_02140174.c",
+      "sha256": "2da946c7ae6118793fb92608f093bdd77e6d0964611dbb2276f88cd9dea1f432"
+    },
+    {
+      "path": "src/ov011/func_ov011_02141014.c",
+      "sha256": "e1dbf900843f9aa1db3f8e4258ce0190da3ac5fff9b187243cf3d2c0e58faf66"
+    },
+    {
+      "path": "src/ov011/func_ov011_0214158c.c",
+      "sha256": "bc81371cb446d8669f94dda01179193f1a684f03707e5b57bb28e29f3ce7fb6d"
+    },
+    {
+      "path": "src/ov011/func_ov011_0214278c.c",
+      "sha256": "7aab6bd09928c60df05b87d548d90125030d084cab9569f4334bb4c5f1fa4b95"
+    },
+    {
+      "path": "src/ov011/func_ov011_02142d54.c",
+      "sha256": "db5d7ac02b6554b70231085fad2819dbd5281dbae754ce6be54b44c5d63bd906"
+    }
+  ],
+  "shortlist_to_later_symbol_hash_changes": [
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "shortlist_sha256": "f0ef7ed5f412c3795e3f2504d4ad1122c3bd557978b8a77c5dd8c69395f31359",
+      "later_sha256": "5fc390a8f3da48883ec48b9cc53becc90d03c49acbe161334eaf00d9faff74df"
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "shortlist_sha256": "6d5c604361d4c9145e9b051068f400f02e42f35180519b66289addc927071f00",
+      "later_sha256": "99d849a71d259985aa6690792ff0baa6724945b105018ad3060184abd23d9ec8"
+    }
+  ],
+  "first_namespace_to_final_canonical_append_exact": [
+    "data\tdata_0213163e\tgBattleScriptSortCenterX\tfix\tX halfword paired with gBattleScriptSortCenterY: producer truncates mean projected X to u16 and quadrant consumer reads s16; original signedness/prototypes unchanged. Rename conditional on distinct BSS data_02131640 boundary; following 4 bytes remain unclassified. Separately reviewed resolution of preserved canonical drop2002; old row stays unchanged.",
+    "data\tdata_ov004_0213e0c0\tgAuctionSpriteSystem\tfix\tPointer published after Auction sprite-resource cache/animation-manager/task initialization, used for contexts/commands and paused update task, cleared after destruction; pointee allocation 0xa4e4 is distinct from this four-byte BSS word. Rename conditional on distinct BSS data_ov004_0213e0c4 boundary; following 4 bytes remain unclassified. No whole old interval ownership claim.",
+    "data\tdata_02130fc8\tgUiObjectRegistry\tfix\tWhole registry: 28 registered-object pointers at +0, 28 ordered-object pointers at +0x70 and u32 count at +0xe0; initializer clears exactly0xe4 bytes. Rename conditional on distinct BSS data_021310ac boundary; following 4 bytes remain unclassified. No whole old interval ownership claim.",
+    "data\tdata_02120aa0\tgCardEnabled\tfix\tRaw u32 written verbatim by CARD_Enable and returned verbatim by CARD_IsEnabled; not normalized to a Boolean. Rename conditional on distinct BSS data_02120aa4 boundary; following 28 bytes remain unclassified. No whole old interval ownership claim.",
+    "data\tdata_0212199c\tgFndHeapRootList\tfix\tFoundation heap root list: head +0, tail +4, u16 count +8, u16 link offset +10; init and heap-parent/containment search establish full12-byte record, separate from child heap lists. Rename conditional on distinct BSS data_021219a8 boundary; following 24 bytes remain unclassified. No whole old interval ownership claim."
+  ],
+  "first_namespace_to_final_registry_identical": true,
+  "final_namespace_copy": {
+    "directory": "ov011_recon_01_namespace_final",
+    "files": [
+      {
+        "path": "config/usa/arm9/config.yaml",
+        "sha256": "bcc4352195a5f7638b2b3e5c9b3e9180545d20ce6ffd42a82f09e462d6173f39",
+        "bytes": 4809
+      },
+      {
+        "path": "config/usa/arm9/delinks.txt",
+        "sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+        "bytes": 575461
+      },
+      {
+        "path": "config/usa/arm9/dtcm/delinks.txt",
+        "sha256": "a62c1503db0b03f50d0316584dd99fdceb36fe0e58c6793dc8703dd39a68b9a5",
+        "bytes": 133
+      },
+      {
+        "path": "config/usa/arm9/dtcm/relocs.txt",
+        "sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca",
+        "bytes": 1144
+      },
+      {
+        "path": "config/usa/arm9/dtcm/symbols.txt",
+        "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+        "bytes": 1282
+      },
+      {
+        "path": "config/usa/arm9/itcm/delinks.txt",
+        "sha256": "35e5b47ed47e49ec4114d0ae6b3eefe06e1c869625d332e1853c5914431f7d8b",
+        "bytes": 5636
+      },
+      {
+        "path": "config/usa/arm9/itcm/relocs.txt",
+        "sha256": "74b89cf2a42a67eef20c725ee07fe06b31284087326068e97b764ff22d331e95",
+        "bytes": 10928
+      },
+      {
+        "path": "config/usa/arm9/itcm/symbols.txt",
+        "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+        "bytes": 3768
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov000/delinks.txt",
+        "sha256": "9b31f6874b51e6fc403c8e944d8438ea3c0350b80b648705478050f26ce272c0",
+        "bytes": 7953
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov000/relocs.txt",
+        "sha256": "70a64f0e7b54e6609d52976112ea6d32b5b0d5b3d0a802ebab7e4130ed860606",
+        "bytes": 21754
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+        "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+        "bytes": 5779
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov001/delinks.txt",
+        "sha256": "6472fae5bfbb3e06320f8996c053ee1c91e2141671ccbf664f78433df53ab9e8",
+        "bytes": 134
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov001/relocs.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov002/delinks.txt",
+        "sha256": "4b7eead3fd54678e2a5830e0bb9c1fa5fb7fd182666dfa9bb0a4405bfb6b2fdb",
+        "bytes": 295
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov002/relocs.txt",
+        "sha256": "dd6b4c1506d840201fa4beeb749f63efdbf15fc2f0700715093305827f19e510",
+        "bytes": 2296
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+        "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+        "bytes": 65
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov003/delinks.txt",
+        "sha256": "a3239de1bea7b8031a5d7da360c3352ba5cfaa936868bab31ae62a0abcb6caf4",
+        "bytes": 11448
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov003/relocs.txt",
+        "sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+        "bytes": 84894
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+        "sha256": "e191afe38c900f87a22e0cc0f191c442a094d20444dd16a9757ff63d2ab29607",
+        "bytes": 10765
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov004/delinks.txt",
+        "sha256": "776d818ff2c9b9e1c7497087005501673d8dcaaf3eb87fd12444a2d317035cab",
+        "bytes": 16188
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov004/relocs.txt",
+        "sha256": "7b1b5d091bf3fc781cb2c8627dbbcb17faa471e81dc8dd197da817cb1efa4840",
+        "bytes": 76522
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+        "sha256": "5fc390a8f3da48883ec48b9cc53becc90d03c49acbe161334eaf00d9faff74df",
+        "bytes": 13888
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "920309988189f23cae1b6fb9884b8f8f6398bc641991b676ea4c73bd0e9453d7",
+        "bytes": 7386
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov005/relocs.txt",
+        "sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+        "bytes": 47916
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+        "bytes": 5629
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov006/delinks.txt",
+        "sha256": "b03cbcfb42994f6e7be967330377eeb2e171eba0897d8dbbd30a1166bc27f83a",
+        "bytes": 3851
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov006/relocs.txt",
+        "sha256": "81f9413a656b9443c3e4cc16841be1c449fb27655c2e9be89513e16bce43035e",
+        "bytes": 23722
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+        "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+        "bytes": 3285
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov007/delinks.txt",
+        "sha256": "e0e76ce31ad1a4307846c8e408a496a9677bb5f2c32de420ea4526b33b22ca55",
+        "bytes": 28522
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov007/relocs.txt",
+        "sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+        "bytes": 99894
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+        "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+        "bytes": 23855
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov008/delinks.txt",
+        "sha256": "32d819e03363e4ab4dcc970f0f16263d62b9b3e3272ab7c42dba92cad167bb63",
+        "bytes": 6991
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov008/relocs.txt",
+        "sha256": "b7ef90a981ab17b4a7ee3b4f0c6c640f8cac393c49bd1cdc976daa2c0881a380",
+        "bytes": 50132
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+        "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+        "bytes": 6220
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov009/delinks.txt",
+        "sha256": "3db3b2296dd72b5bb9efeac28e7aacbb3ae5fb19fd2c3d3f2eaf95718bda4fc1",
+        "bytes": 1969
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov009/relocs.txt",
+        "sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb",
+        "bytes": 20978
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+        "sha256": "37cd796717fae36282f02ec46d5f6fca26eae6c844f9da163fe005a7bdeb160d",
+        "bytes": 1743
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov010/delinks.txt",
+        "sha256": "629b07aea852e61043f36924e160531a6288ffc32bf015fbe39715590359bf4c",
+        "bytes": 1752
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov010/relocs.txt",
+        "sha256": "70cc5ce0f2443f7cdbb4163fab5831927785a993df14fbb0bb12bbc5597a21a6",
+        "bytes": 26574
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+        "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+        "bytes": 1259
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov011/delinks.txt",
+        "sha256": "03549a09a3b4ffc46ee7783e44275f3b0932f41d6ad1894d7d28a2c8e378c392",
+        "bytes": 22868
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov011/relocs.txt",
+        "sha256": "998d20a5e38920300244046a98758543abe59ca782ba793214e0e804b7eb1513",
+        "bytes": 128086
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+        "sha256": "fc007f7b04c14b3956b5c8ca82dcc6863e3f247ea8c350221cda01c6b60c0ac8",
+        "bytes": 16370
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov012/delinks.txt",
+        "sha256": "7a439dbdb3d912fa386cd25a4a3259a360edf8fc2b683ef71f35cf28b33311cd",
+        "bytes": 7561
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov012/relocs.txt",
+        "sha256": "a910231c1c8ec4525c255a7d045520bd796c26204a8e5877e10fef7e04518e0d",
+        "bytes": 27675
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+        "sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+        "bytes": 6226
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov013/delinks.txt",
+        "sha256": "211ddeb408bfb4bad286b0dbbeeee59d77b4429ea1d4e15161f944b666499076",
+        "bytes": 13379
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov013/relocs.txt",
+        "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+        "bytes": 46650
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+        "sha256": "0f274dbb04e3ce783fd242e74398dcc447dd6972e5607e82874ff314eceeaf2d",
+        "bytes": 12000
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov014/delinks.txt",
+        "sha256": "4878974166fc7b047b1f9a30678492a08c2282f0e676825e87fb92d05ef51981",
+        "bytes": 595
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov014/relocs.txt",
+        "sha256": "ae96853b98afb0dd5c968301a98ecd3e5951e8f1a53754c069f0133edf53484b",
+        "bytes": 2436
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+        "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+        "bytes": 275
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov015/delinks.txt",
+        "sha256": "1a5622f60b26cd717707ab9ae992ccb549389000ee515dbe6043f4f730f21a31",
+        "bytes": 822
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov015/relocs.txt",
+        "sha256": "4d3080be8ce99954a18fb0dc36e62c886a15cb0f0979132876d82c1a0595665a",
+        "bytes": 3078
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+        "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+        "bytes": 629
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov016/delinks.txt",
+        "sha256": "6472fae5bfbb3e06320f8996c053ee1c91e2141671ccbf664f78433df53ab9e8",
+        "bytes": 134
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov016/relocs.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov017/delinks.txt",
+        "sha256": "f8991715b11e82b0b048cc668586faf5208e5e26f85e48157fd2dbf7bcb83b9b",
+        "bytes": 134
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov017/relocs.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "config/usa/arm9/relocs.txt",
+        "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+        "bytes": 1805378
+      },
+      {
+        "path": "config/usa/arm9/symbols.txt",
+        "sha256": "99d849a71d259985aa6690792ff0baa6724945b105018ad3060184abd23d9ec8",
+        "bytes": 479129
+      },
+      {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "6c60c6d99d403a22f0655451e4441ae77a0827e6d855bad7fe9066a2be3a47e3",
+        "bytes": 561773
+      },
+      {
+        "path": "tools/renames.txt",
+        "sha256": "436262c714a708a8b8dbdd98402d53ae3ce4c23c21199e3f4fa56b9d9367c7d0",
+        "bytes": 123835
+      }
+    ]
+  },
+  "pre_output_guard_history": [
+    "Firstprecisionquery wronglyexpected5registryappendrows after the firstnamespacecopy;actualcopyalreadyhad3232registrywith3036canonical.",
+    "Secondprecisionquery wronglyexpectedonlymainsymbolchanges;theBSSbatchalsochangesov004. Bothstoppedbeforeprecisionoutput;existingrawcopiesretained."
+  ],
+  "source_compiler_native_replay": 0
+}

@@ -1,0 +1,51 @@
+{
+  "status": "VERBATIM_SIX_PRIOR_CANONICAL_DROPS_EXCLUDED_NO_RESOLUTION",
+  "rows": [
+    {
+      "symbol": "func_ov011_02143858",
+      "raw_row": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.\n",
+      "row_sha256": "9b1fcb297dd287bbf682da31564dc42ee6b937a37b5d9c437676b7a0b8736724",
+      "whole_frozen_canonical_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd"
+    },
+    {
+      "symbol": "func_ov011_0213ff40",
+      "raw_row": "func\tfunc_ov011_0213ff40\t\tdrop\tScreenA is an unidentified placeholder; trace 0208ab28 dispatch mode and 0213eb10 selection source to establish purpose.\n",
+      "row_sha256": "d4b3cf51d6399d3fddb883fbdc10d20e2b4fd6c5c872933b0f3dd9233fb71dc3",
+      "whole_frozen_canonical_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd"
+    },
+    {
+      "symbol": "func_ov011_02140174",
+      "raw_row": "func\tfunc_ov011_02140174\t\tdrop\tScreenB is an unidentified placeholder; trace 0208ab30 dispatch and 0213ec38 list construction for screen purpose.\n",
+      "row_sha256": "6db8d3263aef0c13d48afbc3eee5793d739509b5b17c43062005e0a4e7b4104a",
+      "whole_frozen_canonical_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd"
+    },
+    {
+      "symbol": "func_ov011_02134638",
+      "raw_row": "func\tfunc_ov011_02134638\t\tdrop\tCallee 020b2658 starts node mode-0 transition and notifies descendants; inspect message-4 handlers before deciding Hide versus Close.\n",
+      "row_sha256": "336949964c7434139a057460afb5bacdd2e66907a4be31929cf9ce7a4d5d479a",
+      "whole_frozen_canonical_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd"
+    },
+    {
+      "symbol": "func_ov011_0213d448",
+      "raw_row": "func\tfunc_ov011_0213d448\t\tdrop\tComparator sorts on record byte +9 via field 7 but meaning is unproved; trace record writers before replacing numeric Field7.\n",
+      "row_sha256": "157aa43f8bf5ae1bac3a5a0238aa5db7162819f941d1e14723c2164a872ffc48",
+      "whole_frozen_canonical_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd"
+    },
+    {
+      "symbol": "func_ov011_0213ff04",
+      "raw_row": "func\tfunc_ov011_0213ff04\t\tdrop\tOption byte 2 selects an unknown display mode in 020e007c; follow 020dd648 and model/status presentation before naming Request2.\n",
+      "row_sha256": "9f3f152c56efdadeb63c0091b0719f4664ab6edd511bd495752d5acc8a36e696",
+      "whole_frozen_canonical_sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd"
+    }
+  ],
+  "support_only_canonical_dropped_bodies_captured": [
+    "func_ov011_0213ff40",
+    "func_ov011_02140174"
+  ],
+  "no_accepted_old_overlap": true,
+  "old_research_low_medium_proposal_observations_retained_in": {
+    "path": "ov011_recon_01_component_history.json",
+    "sha256": "e73a005af7f21522cc97e889392b5ebd7641eb6b4e5aacc6b9dde158f7907110"
+  },
+  "current_three_holds": "ov011_recon_01_early_held.tsv"
+}
