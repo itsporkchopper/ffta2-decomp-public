@@ -1,0 +1,390 @@
+{
+  "status": "PASS",
+  "scope": "one exact existing main BSS member-view alias; no ownership or bound writer",
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "input_table_sha256": "9f84ef7e8f2a39518a92d6a2ee190bbe09c4f9b1c11230db3a90f24a2db097fa",
+  "contract_sha256": "0b6731a442e64391cd55a57b7f7ae10486ceaeeccb7fcd18654fbc0c79332ce9",
+  "author_inventory_files_verified": 7,
+  "baseline_sha256": "9aa865954a50c6810146cae87a437fe1aa9bc1ea43f6a83d02db89e8c1c6c526",
+  "baseline_head": "b4828a4a48fce1262732b4d65faea0ef94016fbd",
+  "current_stage": "baseline + exact six independently approved UI6 function aliases; ItemInfo sources unchanged",
+  "sources": [
+    {
+      "path": "src/main/ItemInfo_LoadViewGraphics.c",
+      "sha256": "340a5ffd7fb2facc398966d2487165a0648c5c17efb429c0e6293fc10cccf278",
+      "tokens": 3,
+      "hypothetical_sha256": "016e2e6ad7c33cd8320de1a1edb819add179f0c0928690935c31ae94b0457c71",
+      "brief_sha256": "476c86fd5f44cc38854a6462e6a164b22db32bd203b5a84c5b32db9c6dc86caf"
+    },
+    {
+      "path": "src/main/ItemInfo_ReleaseViewGraphics.c",
+      "sha256": "36daf920f47bcc8d4974e9db736b1c01794e7aae0feb5d705acae7b6584f77c5",
+      "tokens": 3,
+      "hypothetical_sha256": "5d99b44d61c02436ab855f258bdeee00a58c7f1cba355d38eb58e5f7f3116c83",
+      "brief_sha256": "12ce4efe3fbeb423879f597fbe3cbb406dc9122812543a4f6d535e682a86cfe5"
+    },
+    {
+      "path": "src/main/ItemInfo_UploadStatTilemap.c",
+      "sha256": "2028f1d12f62e61a7535f9c67e37474ccbd3257c61e1dd5c4d2e168434f567c2",
+      "tokens": 3,
+      "hypothetical_sha256": "91563aa8aad35ce33c41e0903fc5fe7da7022a83ac0c5c6422461aabb0f18270",
+      "brief_sha256": "481ba7b2e4e9df778f23eeb7388fe1f25a3c52e1b4c4e8788000de884a6a308e"
+    }
+  ],
+  "current_reference_containers": [
+    "src/main/ItemInfo_UploadStatTilemap.c",
+    "src/main/ItemInfo_ReleaseViewGraphics.c",
+    "src/main/ItemInfo_LoadViewGraphics.c"
+  ],
+  "symbol_tables": [
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "baseline_sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "current_sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "baseline_sha256": "81b704f53e38fd4532fe2a005d3e50d70b398254a40adbc42777e62d1550a5bc",
+      "current_sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "only_UI6_overlay": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "baseline_sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "current_sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "baseline_sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "current_sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "baseline_sha256": "e191afe38c900f87a22e0cc0f191c442a094d20444dd16a9757ff63d2ab29607",
+      "current_sha256": "e191afe38c900f87a22e0cc0f191c442a094d20444dd16a9757ff63d2ab29607",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "baseline_sha256": "f0ef7ed5f412c3795e3f2504d4ad1122c3bd557978b8a77c5dd8c69395f31359",
+      "current_sha256": "f0ef7ed5f412c3795e3f2504d4ad1122c3bd557978b8a77c5dd8c69395f31359",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "baseline_sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "current_sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "baseline_sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "current_sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "baseline_sha256": "f0807bbfca60d90aed2e2e9b8680c1cb76242772ec1a2c0daf22660f5a7d2a3e",
+      "current_sha256": "f0807bbfca60d90aed2e2e9b8680c1cb76242772ec1a2c0daf22660f5a7d2a3e",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "baseline_sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "current_sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "baseline_sha256": "37cd796717fae36282f02ec46d5f6fca26eae6c844f9da163fe005a7bdeb160d",
+      "current_sha256": "37cd796717fae36282f02ec46d5f6fca26eae6c844f9da163fe005a7bdeb160d",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "baseline_sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+      "current_sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "baseline_sha256": "fc007f7b04c14b3956b5c8ca82dcc6863e3f247ea8c350221cda01c6b60c0ac8",
+      "current_sha256": "fc007f7b04c14b3956b5c8ca82dcc6863e3f247ea8c350221cda01c6b60c0ac8",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "baseline_sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+      "current_sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "baseline_sha256": "0f274dbb04e3ce783fd242e74398dcc447dd6972e5607e82874ff314eceeaf2d",
+      "current_sha256": "0f274dbb04e3ce783fd242e74398dcc447dd6972e5607e82874ff314eceeaf2d",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "baseline_sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "current_sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "baseline_sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "current_sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "only_UI6_overlay": false
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "baseline_sha256": "e381e8ea0e7d2b805d9f7a3265ba6de45d3bb6a227e2f7d734d57bda3962ada1",
+      "current_sha256": "c1a449f4d47d6ca20c62620ccf58ea3365d5848e2d7eb6cdee8ed2c411dd5f94",
+      "only_UI6_overlay": true
+    }
+  ],
+  "configured_symbol_count": 9945,
+  "main_parent_member_successor_rows": [
+    [
+      "gItemInfoState",
+      "bss",
+      "0x2132634"
+    ],
+    [
+      "data_02132674",
+      "bss",
+      "0x2132674"
+    ],
+    [
+      "gItemInfoStatComparison",
+      "bss",
+      "0x21326d4"
+    ]
+  ],
+  "module_qualified_relocations": [
+    {
+      "table": "config/usa/arm9/relocs.txt",
+      "from": 34662708,
+      "kind": "load",
+      "to": 34809460,
+      "module": "main"
+    },
+    {
+      "table": "config/usa/arm9/relocs.txt",
+      "from": 34662948,
+      "kind": "load",
+      "to": 34809460,
+      "module": "main"
+    },
+    {
+      "table": "config/usa/arm9/relocs.txt",
+      "from": 34669824,
+      "kind": "load",
+      "to": 34809460,
+      "module": "main"
+    }
+  ],
+  "relocation_tables": [
+    {
+      "path": "config/usa/arm9/dtcm/relocs.txt",
+      "sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca"
+    },
+    {
+      "path": "config/usa/arm9/itcm/relocs.txt",
+      "sha256": "74b89cf2a42a67eef20c725ee07fe06b31284087326068e97b764ff22d331e95"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/relocs.txt",
+      "sha256": "70a64f0e7b54e6609d52976112ea6d32b5b0d5b3d0a802ebab7e4130ed860606"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/relocs.txt",
+      "sha256": "dd6b4c1506d840201fa4beeb749f63efdbf15fc2f0700715093305827f19e510"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/relocs.txt",
+      "sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/relocs.txt",
+      "sha256": "7b1b5d091bf3fc781cb2c8627dbbcb17faa471e81dc8dd197da817cb1efa4840"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/relocs.txt",
+      "sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/relocs.txt",
+      "sha256": "81f9413a656b9443c3e4cc16841be1c449fb27655c2e9be89513e16bce43035e"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/relocs.txt",
+      "sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/relocs.txt",
+      "sha256": "b7ef90a981ab17b4a7ee3b4f0c6c640f8cac393c49bd1cdc976daa2c0881a380"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/relocs.txt",
+      "sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/relocs.txt",
+      "sha256": "70cc5ce0f2443f7cdbb4163fab5831927785a993df14fbb0bb12bbc5597a21a6"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/relocs.txt",
+      "sha256": "998d20a5e38920300244046a98758543abe59ca782ba793214e0e804b7eb1513"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/relocs.txt",
+      "sha256": "a910231c1c8ec4525c255a7d045520bd796c26204a8e5877e10fef7e04518e0d"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/relocs.txt",
+      "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/relocs.txt",
+      "sha256": "ae96853b98afb0dd5c968301a98ecd3e5951e8f1a53754c069f0133edf53484b"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/relocs.txt",
+      "sha256": "4d3080be8ce99954a18fb0dc36e62c886a15cb0f0979132876d82c1a0595665a"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/relocs.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2"
+    }
+  ],
+  "original_ROM_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "original_main_sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+  "original_words": [
+    {
+      "address": "0x210e880",
+      "word": "0xe7850107"
+    },
+    {
+      "address": "0x210e8d8",
+      "word": "0xe3570015"
+    },
+    {
+      "address": "0x210e934",
+      "word": "0x2132674"
+    },
+    {
+      "address": "0x210e9d8",
+      "word": "0xe7961107"
+    },
+    {
+      "address": "0x210e9f4",
+      "word": "0xe3570015"
+    },
+    {
+      "address": "0x210ea24",
+      "word": "0x2132674"
+    },
+    {
+      "address": "0x2110500",
+      "word": "0x2132674"
+    }
+  ],
+  "member": {
+    "start": "0x02132674",
+    "end": "0x021326c8",
+    "count": 21,
+    "stride": 4,
+    "bytes": 84,
+    "parent": "gItemInfoState",
+    "parent_start": "0x02132634",
+    "parent_end": "0x021326d4",
+    "parent_bytes": 160
+  },
+  "excluded_tail": {
+    "start": "0x021326c8",
+    "end": "0x021326d4",
+    "bytes": 12,
+    "roles": [
+      "two cached u16 text values at parent+0x94/+0x96; +0x96 also feeds mixed completion predicate",
+      "s8 OAM cursor at parent+0x98; remaining +0x99..+0x9b unclassified",
+      "u32 shared-graphics ownership flag at parent+0x9c"
+    ]
+  },
+  "tail_sources": [
+    {
+      "path": "src/main/ItemInfo_ClearUnitLabels.c",
+      "sha256": "b7f02544c7f8e907ae1169a199b46adb01229af0c022fa75faf81a06679ba8cb"
+    },
+    {
+      "path": "src/main/ItemInfo_UpdateUnitLabels.c",
+      "sha256": "58c91b0bc8a85d38faecb759d91e857c943f981ea0900c46184ad30012af5cd0"
+    },
+    {
+      "path": "src/main/ItemInfo_DrawSprites.c",
+      "sha256": "6b25ddae8f9a9821c09f7052ec86bd93a0ffd9ff3fb820d397578669e6aedd37"
+    },
+    {
+      "path": "src/main/ItemInfo_BeginSharedGraphicsLoad.c",
+      "sha256": "06198095fbadff9100316c2847dad13d6d72031a37cbe4f3b3f2d77ee865a3d9"
+    },
+    {
+      "path": "src/main/ItemInfo_ReleaseSharedGraphics.c",
+      "sha256": "c612122dcac35ac561241da7ad744f0bf3b7b6492e95260df27abfad82b926b2"
+    },
+    {
+      "path": "src/main/ItemInfo_AreTextTransfersComplete.c",
+      "sha256": "a3c70de2849b49f0aa6d81def41fe1ca8010f4ab87e70af06060f19c89c035eb"
+    }
+  ],
+  "automatic_symbol_interval_bytes": 96,
+  "encoded_size_options": null,
+  "C_externs_unsized_unchanged": true,
+  "index_unchecked_unchanged": true,
+  "all_three_literals_exact_base": true,
+  "direct_tail_relocations": 0,
+  "old_parent_proof_sha256": "f93436229d140e381c983140c37b10f29273ad6926e008cce1c8d8c338c5a010",
+  "old_durable_lead_file_sha256": "c67f8fd10f8ae74d6c91068d0a256162934e2968ab277e03005fbc3b5f7a36b7",
+  "old_durable_lead_exact": "A future name for existing interior02132674 can truthfully describe a **21-entry stat tilemap pointer view**, backed by the producer/teardown/upload chain above. It must remain a view within gItemInfoState and account for the following 12 owner bytes rather than label the whole current 96-byte alias interval as a pointer array. No additional name is accepted in this 39-row batch, and no bounded-data helper implementation is part of this review.",
+  "no_canonical_history_overlap_or_resolution": true,
+  "canonical_current_exact_old_plus_UI6": true,
+  "registry_current_exact_old_plus_UI6": true,
+  "macro_compile_native_build_Git_or_production_writes": 0,
+  "evidence_precision": "Contract tail range [0x98,0x9c) must not be read as a four-byte cursor; current complete consumer proves s8 at +0x98 only. All four bytes remain excluded; no effect on proposed row."
+}
