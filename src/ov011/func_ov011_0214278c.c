@@ -7,7 +7,7 @@ typedef struct {
 
 extern void Task_Kill(S *);
 extern void func_02089438(s32);
-extern void func_ov011_0214158c(S *);
+extern void PartyMenu_ProcessTask(S *);
 
 void func_ov011_0214278c(S *s) {
     switch (s->st) {
@@ -20,7 +20,7 @@ void func_ov011_0214278c(S *s) {
         func_02089438(0);
         break;
     default:
-        func_ov011_0214158c(s);
+        PartyMenu_ProcessTask(s);
         break;
     }
 }

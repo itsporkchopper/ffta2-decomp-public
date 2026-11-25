@@ -11,14 +11,14 @@ typedef struct {
     u8 list[0x18];
 } E;
 
-extern E data_02124224[];
+extern E gNnsPlayers[];
 extern N *NNS_FndGetNextListObject(void *list, void *prev);
 extern void NNS_FndRemoveListObject(void *list, void *n);
 extern void NNS_SndHeapClear(void *p);
 
 void *NNSi_SndPlayerAllocHeap(u32 idx, N *dst)
 {
-    E *e = &data_02124224[idx];
+    E *e = &gNnsPlayers[idx];
     N *n = NNS_FndGetNextListObject(e->list, 0);
     if (n == 0) {
         return 0;

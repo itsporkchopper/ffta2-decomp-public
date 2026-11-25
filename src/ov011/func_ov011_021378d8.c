@@ -22,7 +22,7 @@ typedef struct {
 } Self;
 
 extern void Sound_PlayMenuEffect(s32);
-extern u32 func_ov011_02137258(Self *, u8, u16 *, s32 *);
+extern u32 PartyMenu_BuildAbilityRows(Self *, u8, u16 *, s32 *);
 extern void *UiElement_FindById(void *, s32);
 extern u32 Msg_GetString(u16, s32, s32);
 extern void UiText_SetString(void *, u32, s32);
@@ -49,7 +49,7 @@ void func_ov011_021378d8(Self *self) {
             tab->h0 = tab->h2 - 1;
         }
     }
-    n = func_ov011_02137258(self, tab->w[tab->h0], &out, 0);
+    n = PartyMenu_BuildAbilityRows(self, tab->w[tab->h0], &out, 0);
     o = UiElement_FindById(self->x24, 0x15);
     UiText_SetString(o, Msg_GetString(out, 0, 0), 0);
     UiList_ConfigureGrid(self->rec, self->rec->h9e, (u16)n, 0);

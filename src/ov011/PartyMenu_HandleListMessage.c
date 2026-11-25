@@ -88,7 +88,7 @@ extern void MapCursor_SetSuspended(s32);
 extern void func_020e02b8(s32);
 extern s32 Stub_ReturnZero(Self *, s32);
 
-s32 func_ov011_021367e4(Self *self, u32 *msg) {
+s32 PartyMenu_HandleListMessage(Self *self, u32 *msg) {
     switch (msg[0]) {
     case 1:
         func_ov011_02134744(self, msg);

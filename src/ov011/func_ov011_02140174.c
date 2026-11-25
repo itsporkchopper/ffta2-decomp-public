@@ -36,7 +36,7 @@ extern G *gPartyMenu;
 
 extern s32 func_02047b10(void);
 extern s32 func_020e0e1c(void);
-extern G *func_ov011_0213f0b8(Self *);
+extern G *PartyMenu_CreateContext(Self *);
 extern void func_ov011_0213eaa8(void);
 extern void func_ov011_0213ec38(G *);
 extern void func_02111458(u32);
@@ -55,7 +55,7 @@ extern void func_ov011_02134688(s32);
 extern void func_ov011_0213dc54(G *);
 extern void func_ov011_0213dad0(G *);
 extern s32 func_ov011_0213dc90(G *);
-extern s32 func_ov011_0213e4cc(G *);
+extern s32 PartyMenu_ProcessViewRequest(G *);
 extern s32 func_ov011_0213f77c(G *);
 extern s32 func_ov011_0213fe90(G *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
@@ -68,7 +68,7 @@ extern void func_ov011_0213f154(G *);
 extern void ItemIcon_UnloadSlot(s32);
 extern void func_0211147c(void);
 extern void MapCursor_SetTilePosition(s32, s32);
-extern void func_ov011_0213f190(void);
+extern void PartyMenu_FreeContext(void);
 
 void func_ov011_02140174(Self *self) {
     G *g = gPartyMenu;
@@ -77,7 +77,7 @@ void func_ov011_02140174(Self *self) {
     case 3:
         if (func_02047b10() != 0) {
             if (func_020e0e1c() != 0) {
-                g = func_ov011_0213f0b8(self);
+                g = PartyMenu_CreateContext(self);
                 func_ov011_0213eaa8();
                 func_ov011_0213ec38(g);
                 func_02111458(g->p6c->w0);
@@ -135,7 +135,7 @@ void func_ov011_02140174(Self *self) {
         break;
     case 10:
         if (func_ov011_0213dc90(g) != 0) {
-            self->st = func_ov011_0213e4cc(g);
+            self->st = PartyMenu_ProcessViewRequest(g);
         }
         break;
     case 11:
@@ -201,7 +201,7 @@ void func_ov011_02140174(Self *self) {
         break;
     case 0x39:
         if (ItemInfo_IsMenuTransitionIdle() != 0) {
-            func_ov011_0213f190();
+            PartyMenu_FreeContext();
             self->st = 2;
         }
         break;

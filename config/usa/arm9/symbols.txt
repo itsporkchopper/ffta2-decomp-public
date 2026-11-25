@@ -7604,9 +7604,10 @@ gNnsSoundResourceLocks kind:bss addr:0x02123dc0
 gNnsSequenceFreeList kind:bss addr:0x02123dcc
 gNnsSequencePriorityList kind:bss addr:0x02123dd8
 gNnsSequencePlayers kind:bss addr:0x02123de4
-data_02124224 kind:bss addr:0x02124224
+gNnsPlayers kind:bss(size=0x480) addr:0x02124224
 gNnsPlayerPlayableSequenceCountView kind:bss addr:0x0212423c
 gNnsPlayerAllocatableChannelMaskView kind:bss addr:0x02124240
+data_021246a4 kind:bss addr:0x021246a4
 data_021246a8 kind:bss addr:0x021246a8
 gNnsStreamChannels kind:bss addr:0x021246f4
 data_02124774 kind:bss addr:0x02124774

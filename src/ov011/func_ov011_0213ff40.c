@@ -18,7 +18,7 @@ typedef struct {
 
 extern G *gPartyMenu;
 
-extern void func_ov011_0213f0b8(void *);
+extern void PartyMenu_CreateContext(void *);
 extern void func_ov011_0213eb10(void);
 extern void ItemIcon_StartPaletteLoad(s32);
 extern void ItemIcon_StartBankLoad(s32, s32);
@@ -31,19 +31,19 @@ extern void func_ov011_0213dc54(G *);
 extern void func_ov011_0213dad0(G *);
 extern s32 func_ov011_0213dc90(G *);
 extern s32 func_02084a08(void);
-extern s32 func_ov011_0213e4cc(G *);
+extern s32 PartyMenu_ProcessViewRequest(G *);
 extern void MsgGroup_Unload(s32);
 extern void func_ov011_0213d2fc(G *);
 extern s32 func_ov011_0213d340(G *);
 extern void func_ov011_0213f154(G *);
 extern void ItemIcon_UnloadSlot(s32);
-extern void func_ov011_0213f190(void);
+extern void PartyMenu_FreeContext(void);
 
 void func_ov011_0213ff40(Self *self) {
     G *g = gPartyMenu;
     switch (self->st) {
     case 3:
-        func_ov011_0213f0b8(self);
+        PartyMenu_CreateContext(self);
         func_ov011_0213eb10();
         ItemIcon_StartPaletteLoad(5);
         ItemIcon_StartBankLoad(0, 5);
@@ -80,7 +80,7 @@ void func_ov011_0213ff40(Self *self) {
     case 10:
         if (func_ov011_0213dc90(g) != 0) {
             if (func_02084a08() != 0) {
-                self->st = func_ov011_0213e4cc(g);
+                self->st = PartyMenu_ProcessViewRequest(g);
             }
         }
         break;
@@ -105,7 +105,7 @@ void func_ov011_0213ff40(Self *self) {
                 ItemIcon_UnloadSlot(0);
                 ItemIcon_UnloadSlot(1);
                 ItemIcon_UnloadSlot(2);
-                func_ov011_0213f190();
+                PartyMenu_FreeContext();
                 self->st = 2;
             }
         }

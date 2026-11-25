@@ -14,7 +14,7 @@ extern void MI_CpuCopy8(void *, void *, s32);
 extern u16 ItemInfo_GetItem(void);
 extern void ItemInfo_PreviewEquipmentStats(void *);
 
-void func_ov011_0213855c(Self *self) {
+void PartyMenu_PreviewEquipmentItem(Self *self) {
     u8 *o = PartyMenu_GetSelectedEntry(self);
     u16 buf[5];
     s32 i;

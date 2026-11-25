@@ -9,7 +9,7 @@ extern G *gPartyMenu;
 extern s32 func_0208ac10(void);
 extern void Mem_Free(void *);
 
-void func_ov011_0213f190(void) {
+void PartyMenu_FreeContext(void) {
     if (gPartyMenu == 0) return;
     if (func_0208ac10() == 3 || func_0208ac10() == 6) {
         Mem_Free(gPartyMenu->w4);
