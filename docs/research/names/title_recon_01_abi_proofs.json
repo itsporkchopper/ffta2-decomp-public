@@ -1,0 +1,583 @@
+{
+  "critical_original_ranges": [
+    {
+      "module": "ov010",
+      "start": "0x2133f08",
+      "end": "0x2133f7c",
+      "words": [
+        {
+          "at": "0x2133f08",
+          "word": "0xe92d4078",
+          "decoded": "stmfd sp!, {r3-r6, lr}"
+        },
+        {
+          "at": "0x2133f0c",
+          "word": "0xe24dd004",
+          "decoded": "sub sp, sp, #0x4"
+        },
+        {
+          "at": "0x2133f10",
+          "word": "0xe1a06000",
+          "decoded": "mov r6, r0"
+        },
+        {
+          "at": "0x2133f14",
+          "word": "0xe1a05001",
+          "decoded": "mov r5, r1"
+        },
+        {
+          "at": "0x2133f18",
+          "word": "0xe1a04002",
+          "decoded": "mov r4, r2"
+        },
+        {
+          "at": "0x2133f1c",
+          "word": "0xebff8022",
+          "decoded": "bl 0x2113fac"
+        },
+        {
+          "at": "0x2133f20",
+          "word": "0xe3a00000",
+          "decoded": "mov r0, #0x0"
+        },
+        {
+          "at": "0x2133f24",
+          "word": "0xe5850000",
+          "decoded": "str r0, [r5]"
+        },
+        {
+          "at": "0x2133f28",
+          "word": "0xe5840000",
+          "decoded": "str r0, [r4]"
+        },
+        {
+          "at": "0x2133f2c",
+          "word": "0xebff63f8",
+          "decoded": "bl 0x210cf14"
+        },
+        {
+          "at": "0x2133f30",
+          "word": "0xe28d1000",
+          "decoded": "add r1, sp, #0x0"
+        },
+        {
+          "at": "0x2133f34",
+          "word": "0xe1a00006",
+          "decoded": "mov r0, r6"
+        },
+        {
+          "at": "0x2133f38",
+          "word": "0xebffffb7",
+          "decoded": "bl 0x2133e1c"
+        },
+        {
+          "at": "0x2133f3c",
+          "word": "0xe3500000",
+          "decoded": "cmp r0, #0x0"
+        },
+        {
+          "at": "0x2133f40",
+          "word": "0x1a000002",
+          "decoded": "bne 0x2133f50"
+        },
+        {
+          "at": "0x2133f44",
+          "word": "0xe3a00001",
+          "decoded": "mov r0, #0x1"
+        },
+        {
+          "at": "0x2133f48",
+          "word": "0xe5850000",
+          "decoded": "str r0, [r5]"
+        },
+        {
+          "at": "0x2133f4c",
+          "word": "0xebff63f0",
+          "decoded": "bl 0x210cf14"
+        },
+        {
+          "at": "0x2133f50",
+          "word": "0xe28d1000",
+          "decoded": "add r1, sp, #0x0"
+        },
+        {
+          "at": "0x2133f54",
+          "word": "0xe1a00006",
+          "decoded": "mov r0, r6"
+        },
+        {
+          "at": "0x2133f58",
+          "word": "0xebffff8b",
+          "decoded": "bl 0x2133d8c"
+        },
+        {
+          "at": "0x2133f5c",
+          "word": "0xe3500000",
+          "decoded": "cmp r0, #0x0"
+        },
+        {
+          "at": "0x2133f60",
+          "word": "0x3a00001",
+          "decoded": "moveq r0, #0x1"
+        },
+        {
+          "at": "0x2133f64",
+          "word": "0x5840000",
+          "decoded": "streq r0, [r4]"
+        },
+        {
+          "at": "0x2133f68",
+          "word": "0xe28d0000",
+          "decoded": "add r0, sp, #0x0"
+        },
+        {
+          "at": "0x2133f6c",
+          "word": "0xebff66b0",
+          "decoded": "bl 0x210da34"
+        },
+        {
+          "at": "0x2133f70",
+          "word": "0xebff8012",
+          "decoded": "bl 0x2113fc0"
+        },
+        {
+          "at": "0x2133f74",
+          "word": "0xe28dd004",
+          "decoded": "add sp, sp, #0x4"
+        },
+        {
+          "at": "0x2133f78",
+          "word": "0xe8bd8078",
+          "decoded": "ldmfd sp!, {r3-r6, pc}"
+        }
+      ]
+    },
+    {
+      "module": "ov010",
+      "start": "0x2133fc8",
+      "end": "0x213400c",
+      "words": [
+        {
+          "at": "0x2133fc8",
+          "word": "0xe92d4008",
+          "decoded": "stmfd sp!, {r3, lr}"
+        },
+        {
+          "at": "0x2133fcc",
+          "word": "0xe3500000",
+          "decoded": "cmp r0, #0x0"
+        },
+        {
+          "at": "0x2133fd0",
+          "word": "0xa00000a",
+          "decoded": "beq 0x2134000"
+        },
+        {
+          "at": "0x2133fd4",
+          "word": "0xe3500001",
+          "decoded": "cmp r0, #0x1"
+        },
+        {
+          "at": "0x2133fd8",
+          "word": "0xa000002",
+          "decoded": "beq 0x2133fe8"
+        },
+        {
+          "at": "0x2133fdc",
+          "word": "0xe3500002",
+          "decoded": "cmp r0, #0x2"
+        },
+        {
+          "at": "0x2133fe0",
+          "word": "0xa000003",
+          "decoded": "beq 0x2133ff4"
+        },
+        {
+          "at": "0x2133fe4",
+          "word": "0xe8bd8008",
+          "decoded": "ldmfd sp!, {r3, pc}"
+        },
+        {
+          "at": "0x2133fe8",
+          "word": "0xe3a00002",
+          "decoded": "mov r0, #0x2"
+        },
+        {
+          "at": "0x2133fec",
+          "word": "0xebfba596",
+          "decoded": "bl 0x201d64c"
+        },
+        {
+          "at": "0x2133ff0",
+          "word": "0xe8bd8008",
+          "decoded": "ldmfd sp!, {r3, pc}"
+        },
+        {
+          "at": "0x2133ff4",
+          "word": "0xe3a00003",
+          "decoded": "mov r0, #0x3"
+        },
+        {
+          "at": "0x2133ff8",
+          "word": "0xebfba593",
+          "decoded": "bl 0x201d64c"
+        },
+        {
+          "at": "0x2133ffc",
+          "word": "0xe8bd8008",
+          "decoded": "ldmfd sp!, {r3, pc}"
+        },
+        {
+          "at": "0x2134000",
+          "word": "0xe3a00000",
+          "decoded": "mov r0, #0x0"
+        },
+        {
+          "at": "0x2134004",
+          "word": "0xebfba590",
+          "decoded": "bl 0x201d64c"
+        },
+        {
+          "at": "0x2134008",
+          "word": "0xe8bd8008",
+          "decoded": "ldmfd sp!, {r3, pc}"
+        }
+      ]
+    },
+    {
+      "module": "ov010",
+      "start": "0x2134954",
+      "end": "0x2134a18",
+      "words": [
+        {
+          "at": "0x2134954",
+          "word": "0xe92d4ff8",
+          "decoded": "stmfd sp!, {r3-r11, lr}"
+        },
+        {
+          "at": "0x2134958",
+          "word": "0xe59f40b4",
+          "decoded": "ldr r4, 0x2134a14"
+        },
+        {
+          "at": "0x213495c",
+          "word": "0xe1a0a000",
+          "decoded": "mov r10, r0"
+        },
+        {
+          "at": "0x2134960",
+          "word": "0xe5944000",
+          "decoded": "ldr r4, [r4]"
+        },
+        {
+          "at": "0x2134964",
+          "word": "0xe1a09002",
+          "decoded": "mov r9, r2"
+        },
+        {
+          "at": "0x2134968",
+          "word": "0xe20100ff",
+          "decoded": "and r0, r1, #0xff"
+        },
+        {
+          "at": "0x213496c",
+          "word": "0xe2841e11",
+          "decoded": "add r1, r4, #0x110"
+        },
+        {
+          "at": "0x2134970",
+          "word": "0xe3a02000",
+          "decoded": "mov r2, #0x0"
+        },
+        {
+          "at": "0x2134974",
+          "word": "0xe1a08003",
+          "decoded": "mov r8, r3"
+        },
+        {
+          "at": "0x2134978",
+          "word": "0xebfe7186",
+          "decoded": "bl 0x20d0f98"
+        },
+        {
+          "at": "0x213497c",
+          "word": "0xe20910ff",
+          "decoded": "and r1, r9, #0xff"
+        },
+        {
+          "at": "0x2134980",
+          "word": "0xe1a07000",
+          "decoded": "mov r7, r0"
+        },
+        {
+          "at": "0x2134984",
+          "word": "0xebfe717c",
+          "decoded": "bl 0x20d0f7c"
+        },
+        {
+          "at": "0x2134988",
+          "word": "0xe59f4084",
+          "decoded": "ldr r4, 0x2134a14"
+        },
+        {
+          "at": "0x213498c",
+          "word": "0xe3e06063",
+          "decoded": "mvn r6, #0x63"
+        },
+        {
+          "at": "0x2134990",
+          "word": "0xe3a05000",
+          "decoded": "mov r5, #0x0"
+        },
+        {
+          "at": "0x2134994",
+          "word": "0xe3a0ba01",
+          "decoded": "mov r11, #0x1000"
+        },
+        {
+          "at": "0x2134998",
+          "word": "0xe5940000",
+          "decoded": "ldr r0, [r4]"
+        },
+        {
+          "at": "0x213499c",
+          "word": "0xe2800e11",
+          "decoded": "add r0, r0, #0x110"
+        },
+        {
+          "at": "0x21349a0",
+          "word": "0xebfb32f5",
+          "decoded": "bl 0x200157c"
+        },
+        {
+          "at": "0x21349a4",
+          "word": "0xe5941000",
+          "decoded": "ldr r1, [r4]"
+        },
+        {
+          "at": "0x21349a8",
+          "word": "0xe1a02005",
+          "decoded": "mov r2, r5"
+        },
+        {
+          "at": "0x21349ac",
+          "word": "0xe58d6000",
+          "decoded": "str r6, [sp]"
+        },
+        {
+          "at": "0x21349b0",
+          "word": "0xe2810e11",
+          "decoded": "add r0, r1, #0x110"
+        },
+        {
+          "at": "0x21349b4",
+          "word": "0xe2811e11",
+          "decoded": "add r1, r1, #0x110"
+        },
+        {
+          "at": "0x21349b8",
+          "word": "0xe1a03005",
+          "decoded": "mov r3, r5"
+        },
+        {
+          "at": "0x21349bc",
+          "word": "0xebfb32f8",
+          "decoded": "bl 0x20015a4"
+        },
+        {
+          "at": "0x21349c0",
+          "word": "0xe5941000",
+          "decoded": "ldr r1, [r4]"
+        },
+        {
+          "at": "0x21349c4",
+          "word": "0xe1a0200b",
+          "decoded": "mov r2, r11"
+        },
+        {
+          "at": "0x21349c8",
+          "word": "0xe58db000",
+          "decoded": "str r11, [sp]"
+        },
+        {
+          "at": "0x21349cc",
+          "word": "0xe2810e11",
+          "decoded": "add r0, r1, #0x110"
+        },
+        {
+          "at": "0x21349d0",
+          "word": "0xe2811e11",
+          "decoded": "add r1, r1, #0x110"
+        },
+        {
+          "at": "0x21349d4",
+          "word": "0xe1a0300b",
+          "decoded": "mov r3, r11"
+        },
+        {
+          "at": "0x21349d8",
+          "word": "0xebfb3322",
+          "decoded": "bl 0x2001668"
+        },
+        {
+          "at": "0x21349dc",
+          "word": "0xe1a00007",
+          "decoded": "mov r0, r7"
+        },
+        {
+          "at": "0x21349e0",
+          "word": "0xe1a01009",
+          "decoded": "mov r1, r9"
+        },
+        {
+          "at": "0x21349e4",
+          "word": "0xebfbccc0",
+          "decoded": "bl 0x2027cec"
+        },
+        {
+          "at": "0x21349e8",
+          "word": "0xe3500000",
+          "decoded": "cmp r0, #0x0"
+        },
+        {
+          "at": "0x21349ec",
+          "word": "0xa000006",
+          "decoded": "beq 0x2134a0c"
+        },
+        {
+          "at": "0x21349f0",
+          "word": "0xe59a100c",
+          "decoded": "ldr r1, [r10, #0xc]"
+        },
+        {
+          "at": "0x21349f4",
+          "word": "0xe3a00001",
+          "decoded": "mov r0, #0x1"
+        },
+        {
+          "at": "0x21349f8",
+          "word": "0xe12fff31",
+          "decoded": "blx r1"
+        },
+        {
+          "at": "0x21349fc",
+          "word": "0xe3580000",
+          "decoded": "cmp r8, #0x0"
+        },
+        {
+          "at": "0x2134a00",
+          "word": "0xaffffe4",
+          "decoded": "beq 0x2134998"
+        },
+        {
+          "at": "0x2134a04",
+          "word": "0xe2588001",
+          "decoded": "subs r8, r8, #0x1"
+        },
+        {
+          "at": "0x2134a08",
+          "word": "0x1affffe2",
+          "decoded": "bne 0x2134998"
+        },
+        {
+          "at": "0x2134a0c",
+          "word": "0xe1a00007",
+          "decoded": "mov r0, r7"
+        },
+        {
+          "at": "0x2134a10",
+          "word": "0xe8bd8ff8",
+          "decoded": "ldmfd sp!, {r3-r11, pc}"
+        },
+        {
+          "at": "0x2134a14",
+          "word": "0x21357a0",
+          "decoded": "andeqs r5, r3, #0x2800000"
+        }
+      ]
+    },
+    {
+      "module": "ov010",
+      "start": "0x2134a18",
+      "end": "0x2134a4c",
+      "words": [
+        {
+          "at": "0x2134a18",
+          "word": "0xe59f0024",
+          "decoded": "ldr r0, 0x2134a44"
+        },
+        {
+          "at": "0x2134a1c",
+          "word": "0xe59f1024",
+          "decoded": "ldr r1, 0x2134a48"
+        },
+        {
+          "at": "0x2134a20",
+          "word": "0xe5903000",
+          "decoded": "ldr r3, [r0]"
+        },
+        {
+          "at": "0x2134a24",
+          "word": "0xe5932140",
+          "decoded": "ldr r2, [r3, #0x140]"
+        },
+        {
+          "at": "0x2134a28",
+          "word": "0xe2822001",
+          "decoded": "add r2, r2, #0x1"
+        },
+        {
+          "at": "0x2134a2c",
+          "word": "0xe5832140",
+          "decoded": "str r2, [r3, #0x140]"
+        },
+        {
+          "at": "0x2134a30",
+          "word": "0xe5902000",
+          "decoded": "ldr r2, [r0]"
+        },
+        {
+          "at": "0x2134a34",
+          "word": "0xe5920140",
+          "decoded": "ldr r0, [r2, #0x140]"
+        },
+        {
+          "at": "0x2134a38",
+          "word": "0xe1500001",
+          "decoded": "cmp r0, r1"
+        },
+        {
+          "at": "0x2134a3c",
+          "word": "0xa5821140",
+          "decoded": "strge r1, [r2, #0x140]"
+        },
+        {
+          "at": "0x2134a40",
+          "word": "0xe12fff1e",
+          "decoded": "bx lr"
+        },
+        {
+          "at": "0x2134a44",
+          "word": "0x21357a0",
+          "decoded": "andeqs r5, r3, #0x2800000"
+        },
+        {
+          "at": "0x2134a48",
+          "word": "0x1824",
+          "decoded": "andeq r1, r0, r4, lsr #16"
+        }
+      ]
+    }
+  ],
+  "facts": [
+    "Save probe02133f08 has zero-C-operand calls0210cf14 at2133f2c/3f4c;MOVr0=0 before first andMOVr0=1 before second forward exact byte4 values.",
+    "Language choice setter02133fc8 keeps its implicit foreign prototype;only0/1/2 switch cases call s8 Language_SetResourceIndex with0/2/3.",
+    "Title effect wrapper declares first forwarding receiver u8 operand although the receiver definition usesu32;all source-specific declarations remain exact.",
+    "Effect helper initial loop refreshes matrix before checking active state;callback1 then nonzero signed countdown predecrement;negative/zero behavior unchanged.",
+    "Five creation callbacks retain void declaration versus actual u32 two-operand body signatures.",
+    "Counter callback has no C operands;Main passes its literal to original hook registration and clears hook before shutdown.",
+    "Low-five-bit word+8 image property is distinct from polygon ID byte+1b;no alpha/fade interpretation.",
+    "No save-directory valid-copy fallback;selected directory checksum mutates the temporary buffer,not live game RAM."
+  ],
+  "repairs": 0
+}

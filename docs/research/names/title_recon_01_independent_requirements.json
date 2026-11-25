@@ -1,0 +1,80 @@
+{
+  "status": "FROZEN_INDEPENDENT_ESSENTIAL_DURABLE_REQUIREMENTS",
+  "exact_reviewed_table": {
+    "path": "build/research/names/naming-pass1/title_recon_01/independent_review8/reviewed.tsv",
+    "sha256": "7368698699b85afcb3e8590648deac863877dd12c7082275b341482fd3649bfe",
+    "bytes": 4283
+  },
+  "full_verbatim_sections": [
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/evidence.md",
+      "sha256": "f8f7e5a3d683b238de8ebdc114628135a78ea63b9d3c007fccb46de3ba622def",
+      "bytes": 9566
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/report.md",
+      "sha256": "91364acf4d83cf219b034c3e331d5e61698a0de97fea69ef501fba61ccaddd58",
+      "bytes": 542
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/independent_review8/report.md",
+      "sha256": "39a87f8be05d30b8b1639e90be4bb4c0d8dfeee0816b58b69c4b4ad23c0d7de9",
+      "bytes": 3071
+    }
+  ],
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/abi_proofs.json",
+      "sha256": "aa720f165d854f3f53461c1751759b53262811aeaf2ad7490d0d815695816c53",
+      "bytes": 14572
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/reason_chronology.json",
+      "sha256": "569001a30939f67a6a712fd8568375229910e2873c10bec95b48580329fb5db0",
+      "bytes": 2769
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/early_supported.tsv",
+      "sha256": "46b7fdfc1a7874c9f13a95913f2f86ab5306d2038ceee440944a21897290c2ea",
+      "bytes": 4179
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/pre_visibility_reason.tsv",
+      "sha256": "02c8978a77178b4f2715ab6bd037ba579f42548e2a2b48f638ad5573f59c53cd",
+      "bytes": 4237
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/namespace_history.json",
+      "sha256": "b0c1829f97a2325280da0269777cf24fd64850978b089f26041bf05e19cdbe1c",
+      "bytes": 16430
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/independent_review8/proofs.json",
+      "sha256": "b825e5edad3e71d948bc4d150bc6c0330617aeb7a78f1c6be436d2e24d8d6629",
+      "bytes": 3526
+    }
+  ],
+  "context_metadata": [
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/final_metadata.json",
+      "sha256": "293489590794eddab9f00591090420b7c0e55234edf0718fe69311dbb52f8f49",
+      "bytes": 5344
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/inventory.tsv",
+      "sha256": "a72dead5eaf863b78f7376ed5a605216bbc8c3b813b117c840a8bf2c9b52e6f6",
+      "bytes": 34107
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/history_screen.json",
+      "sha256": "9fe1294401c6a226eb9a0e2166a5312f764ec4c4ca4deed77458d04deb74c908",
+      "bytes": 28189
+    }
+  ],
+  "critical_retained_limits": [
+    "Both ambiguous external32fc0edges.",
+    "Physicalr0setter/u8creation+start vsfullquery/foreignprototype+callbackquirks.",
+    "No completion/initially-hidden/save-copy-fallback/idle-time guarantee.",
+    "Allhistoricalholds anddeferredowners unchanged;0canonicaldropresolutions."
+  ]
+}

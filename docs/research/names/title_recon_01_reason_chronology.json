@@ -1,0 +1,52 @@
+{
+  "initial_early_table": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/early_supported.tsv",
+    "sha256": "46b7fdfc1a7874c9f13a95913f2f86ab5306d2038ceee440944a21897290c2ea"
+  },
+  "final_table": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/out.tsv",
+    "sha256": "7368698699b85afcb3e8590648deac863877dd12c7082275b341482fd3649bfe"
+  },
+  "changes": [
+    {
+      "old_row": [
+        "func",
+        "func_ov010_02134954",
+        "Title_StartEffectSequenceAndWait",
+        "keep",
+        "Creates effect handle bound to context matrix, attempts sequence start, resets matrix identity/translation z=-100/scale0x1000 per poll and yields while active until completion or nonzero countdown reaches0; returns handle without releasing it. Raw units/failure/negative countdown behavior preserved."
+      ],
+      "new_row": [
+        "func",
+        "func_ov010_02134954",
+        "Title_StartEffectSequenceAndWait",
+        "keep",
+        "Creates effect handle bound to context matrix, attempts sequence start, resets identity/translation z=-100/scale0x1000 per poll and yields while the active query is nonzero until query-false or a nonzero countdown reaches0; returns handle without release. Query-false includes invalid/failed handle/start; raw units and negative countdown behavior preserved."
+      ],
+      "reason": "Independent review precision: active predicate false need not establish successful sequence completion."
+    },
+    {
+      "old_row": [
+        "func",
+        "func_ov010_0213400c",
+        "Title_Initialize",
+        "keep",
+        "Waits outstanding loads, allocates/zeroes0x144 singleton, probes save availability, initializes raw choices, six tasks, UI/background/audio resources and five initially hidden windows, then waits file completion. All callback/prototype/null/failure behavior unchanged."
+      ],
+      "new_row": [
+        "func",
+        "func_ov010_0213400c",
+        "Title_Initialize",
+        "keep",
+        "Waits outstanding loads, allocates/zeroes0x144 singleton, probes save availability and initializes raw choices, six tasks, UI/background/audio resources; creates five windows and then hides them, then waits file completion. Handler init shows remain earlier; all callback/prototype/null/failure behavior unchanged."
+      ],
+      "reason": "Independent order precision:handlers show each window during init;owner then hides all five."
+    }
+  ],
+  "same_kind_old_new_verdict_order": true,
+  "source_graph_ROM_or_compiler_changes": 0,
+  "query_only_intermediate_table": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/pre_visibility_reason.tsv",
+    "sha256": "02c8978a77178b4f2715ab6bd037ba579f42548e2a2b48f638ad5573f59c53cd"
+  }
+}

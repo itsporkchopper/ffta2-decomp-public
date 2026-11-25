@@ -1,0 +1,132 @@
+{
+  "status": "FROZEN_AUTHOR_TITLE14_READY_FOR_INDEPENDENT_REVIEW",
+  "root": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming",
+  "table": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/out.tsv",
+    "sha256": "7368698699b85afcb3e8590648deac863877dd12c7082275b341482fd3649bfe",
+    "bytes": 4283
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/evidence.md",
+    "sha256": "f8f7e5a3d683b238de8ebdc114628135a78ea63b9d3c007fccb46de3ba622def",
+    "bytes": 9566
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/report.md",
+    "sha256": "91364acf4d83cf219b034c3e331d5e61698a0de97fea69ef501fba61ccaddd58",
+    "bytes": 542
+  },
+  "validation": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/validation.json",
+    "sha256": "15b153f291c019d963dea89f648010e5f75b9670178db9e509f6bc5389bb8e31",
+    "bytes": 973
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/requirements.json",
+    "sha256": "93d400c39bec0711f4f83aef2005b4ee89b8030d114a308a401fb67e173a2d49",
+    "bytes": 2610
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/inventory.tsv",
+    "sha256": "a72dead5eaf863b78f7376ed5a605216bbc8c3b813b117c840a8bf2c9b52e6f6",
+    "bytes": 34107
+  },
+  "inventory_count": 195,
+  "core": [
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/models.json",
+      "sha256": "ffe0ca7690536821b79b33e97f6063b121e18d66bccbae6a35e5d1e7d9768996",
+      "bytes": 77481
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/rom_proofs.json",
+      "sha256": "10ca0e12c3d11febe8b2294f51d17fbc0081599eb9f441af4563caa3da0b068e",
+      "bytes": 165161
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/abi_proofs.json",
+      "sha256": "aa720f165d854f3f53461c1751759b53262811aeaf2ad7490d0d815695816c53",
+      "bytes": 14572
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/namespace_history.json",
+      "sha256": "b0c1829f97a2325280da0269777cf24fd64850978b089f26041bf05e19cdbe1c",
+      "bytes": 16430
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/source_effects.json",
+      "sha256": "a61fc5e82b5c7f461a55aa8f172b25aacf048ad2e9fb75726f66ae22e2418260",
+      "bytes": 11140
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/reason_chronology.json",
+      "sha256": "569001a30939f67a6a712fd8568375229910e2873c10bec95b48580329fb5db0",
+      "bytes": 2769
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/initial_inputs.json",
+      "sha256": "82cb656ea7bbfa200673f5252ba1290b6accb4ab069336700409e528766fda1c",
+      "bytes": 8227
+    }
+  ],
+  "external_dependencies": [
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/current/receipt.json",
+      "sha256": "d69b027692b4f4e94f06506f74e256a35c81144d229befebcfb8d737a39184ca",
+      "bytes": 6282
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/support_exact_reuse.json",
+      "sha256": "fdc126566f250bacaf417f7bce37670b77d7162102655bb3c12363b0699b4465",
+      "bytes": 6944
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/extra_support/receipt.json",
+      "sha256": "e643bc3b79d7dea9fbf90ba6e6340092fed3fdced6ebe8691b9e6fbbfa9cd212",
+      "bytes": 4468
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/effect_support/receipt.json",
+      "sha256": "2e8fb7a1d5986cfb05f4f0f9afc0f9f1ff55336eef2d34bfb78ea2a84f40b570",
+      "bytes": 1014
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/backend_support_briefs_receipt.json",
+      "sha256": "317255ee73018669bf8e20a8eb5c8ee3441d1db542580201833fa78c9cade8f8",
+      "bytes": 1402
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/final_metadata.json",
+      "sha256": "9850346bd58e9fa0af98bf492113922fe77ab927d499729b5ef10dda3f367b1d",
+      "bytes": 1795
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/history_screen.json",
+      "sha256": "9fe1294401c6a226eb9a0e2166a5312f764ec4c4ca4deed77458d04deb74c908",
+      "bytes": 28189
+    }
+  ],
+  "counts": {
+    "supported_functions": 14,
+    "globals": 0,
+    "held": 0,
+    "models": 37,
+    "images": 21,
+    "qualified_physical_refs": 523,
+    "C_files": 15,
+    "C_identifier_tokens": 49,
+    "source_moves": 14
+  },
+  "stage": "Initial metadata pendingOV012gate preserved;current native receipt pins9dec009f,Root later confirmed main9dec009f landed;allTitle37sources remain exact. No Title application/gate claimed.",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved_executable": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "immutable_old_tables": [
+    "early_supported.tsv",
+    "pre_visibility_reason.tsv"
+  ],
+  "paired_identifiers_actions_order_unchanged": true,
+  "new_ast_compiler_native_cache_Git_production_actions": 0
+}

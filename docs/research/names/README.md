@@ -114,3 +114,5 @@ The [combined Save Menu and UI template ROM gate](save_scope_ui_templates_gate.j
 [CharaMake function names](charamake_recon_01_accepted_evidence.md) and [Name Entry function names](name_entry_recon_01_accepted_evidence.md) record 24 independently reviewed OV012 aliases. All 26 affected functions match in [the combined native check](ov012_charamake_nameentry_native_receipt.json).
 
 The [combined Save Menu, CharaMake, and Name Entry ROM gate](ov009_ov012_combined_gate.json) passed at `9dec009f`. All 36 affected sources and the 27 linked function addresses and sizes match their proofs.
+
+[Title function names](title_recon_01_accepted_evidence.md) records the final fourteen OV010 names and [all fifteen affected native matches](title_recon_01_native_receipt.json).

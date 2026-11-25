@@ -1,0 +1,64 @@
+{
+  "status": "AUTHOR_ESSENTIAL_DURABLE_REQUIREMENTS_PENDING_PEER",
+  "exact_table": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/out.tsv",
+    "sha256": "7368698699b85afcb3e8590648deac863877dd12c7082275b341482fd3649bfe",
+    "bytes": 4283
+  },
+  "full_report": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/report.md",
+    "sha256": "91364acf4d83cf219b034c3e331d5e61698a0de97fea69ef501fba61ccaddd58",
+    "bytes": 542
+  },
+  "full_evidence": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/evidence.md",
+    "sha256": "f8f7e5a3d683b238de8ebdc114628135a78ea63b9d3c007fccb46de3ba622def",
+    "bytes": 9566
+  },
+  "companions": [
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/abi_proofs.json",
+      "sha256": "aa720f165d854f3f53461c1751759b53262811aeaf2ad7490d0d815695816c53",
+      "bytes": 14572
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/reason_chronology.json",
+      "sha256": "569001a30939f67a6a712fd8568375229910e2873c10bec95b48580329fb5db0",
+      "bytes": 2769
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/early_supported.tsv",
+      "sha256": "46b7fdfc1a7874c9f13a95913f2f86ab5306d2038ceee440944a21897290c2ea",
+      "bytes": 4179
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/pre_visibility_reason.tsv",
+      "sha256": "02c8978a77178b4f2715ab6bd037ba579f42548e2a2b48f638ad5573f59c53cd",
+      "bytes": 4237
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/author/namespace_history.json",
+      "sha256": "b0c1829f97a2325280da0269777cf24fd64850978b089f26041bf05e19cdbe1c",
+      "bytes": 16430
+    }
+  ],
+  "contextual_metadata": [
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/metadata_selection.json",
+      "sha256": "4c01522297949a4ef243c8955617dcec3e9371c0e1850881e9caea7e9f9e545f",
+      "bytes": 175547
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_recon_01/history_screen.json",
+      "sha256": "9fe1294401c6a226eb9a0e2166a5312f764ec4c4ca4deed77458d04deb74c908",
+      "bytes": 28189
+    }
+  ],
+  "retained_limits": [
+    "Two main incoming edges to02132fc0 remain ambiguous.",
+    "Opaque menu selectors,save record modes,shared flags,raw image bits and time/translation units.",
+    "Zero-C-operand setter values and callback/prototype omissions.",
+    "Query-false is not successful sequence completion;handler show occurs before Initialize hides."
+  ],
+  "globals_or_old_holds_revived": 0
+}

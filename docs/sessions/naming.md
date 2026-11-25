@@ -7,8 +7,8 @@ Latest main 9dec009f. Both original ROM gates passed direct byte comparison
 this turn. All 7626 functions and 1508502 code bytes remain matched.
 The original ROM SHA-1 is 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-Current totals: 3531 named symbols, 3506 registry entries, 3114 canonical
-rows with 3026 accepts and 88 historical drops, and 7910 primary bindings
+With pending Title names: 3545 named symbols, 3520 registry entries, 3128
+canonical rows with 3040 accepts and 88 historical drops, and 7910 primary bindings
 across 46 scope maps.
 
 Save Menu's 66 scoped bindings and seven UI message templates landed at
@@ -23,8 +23,8 @@ functions. The meaning of status code 1 remains open.
 Next independent reviews and proposal work:
 - CharaMake scope56 across ten owners. Exact early map 01c8e184; live
   declarations/native receipt bd7d7723. SDK reviews after the Title seal.
-- Title14, native receipt d69b0276. Early alias table 46b7fdfc is frozen.
-  Review8 is checking it independently against the author enclosure.
+- Title14 is reviewed and applied. Fifteen native matches, receipt
+  34379cc2. Full ROM gate pending.
 - Name Entry follow-on21, native receipt ae5d5903 and fresh direct support
   receipt ffced475. B1 is developing names and precise holds.
 

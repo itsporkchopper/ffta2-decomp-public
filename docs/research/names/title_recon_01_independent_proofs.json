@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "scope": "EXACT_FINAL_TITLE14_FUNCTION_ALIASES",
+  "core_proofs": {
+    "path": "build/research/names/naming-pass1/title_recon_01/independent_review8/core_proofs.json",
+    "sha256": "bef8cd575a10f7386f574810d4b837fd60e8a2f842524e732aacbbe14cbc9efc",
+    "bytes": 195593
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/final_metadata.json",
+    "sha256": "293489590794eddab9f00591090420b7c0e55234edf0718fe69311dbb52f8f49",
+    "bytes": 5344
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/inventory.tsv",
+    "sha256": "a72dead5eaf863b78f7376ed5a605216bbc8c3b813b117c840a8bf2c9b52e6f6",
+    "bytes": 34107
+  },
+  "author_inventory_entries_verified": 195,
+  "metadata_nested_pins_verified": 104,
+  "namespace_history": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/namespace_history.json",
+    "sha256": "b0c1829f97a2325280da0269777cf24fd64850978b089f26041bf05e19cdbe1c",
+    "bytes": 16430
+  },
+  "historical_table_payloads": 18,
+  "final_table": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/out.tsv",
+    "sha256": "7368698699b85afcb3e8590648deac863877dd12c7082275b341482fd3649bfe",
+    "bytes": 4283
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/title_recon_01/independent_review8/reviewed.tsv",
+    "sha256": "7368698699b85afcb3e8590648deac863877dd12c7082275b341482fd3649bfe",
+    "bytes": 4283
+  },
+  "reason_only_delta": [
+    {
+      "old": "func_ov010_0213400c",
+      "before": "Waits outstanding loads, allocates/zeroes0x144 singleton, probes save availability, initializes raw choices, six tasks, UI/background/audio resources and five initially hidden windows, then waits file completion. All callback/prototype/null/failure behavior unchanged.",
+      "after": "Waits outstanding loads, allocates/zeroes0x144 singleton, probes save availability and initializes raw choices, six tasks, UI/background/audio resources; creates five windows and then hides them, then waits file completion. Handler init shows remain earlier; all callback/prototype/null/failure behavior unchanged."
+    },
+    {
+      "old": "func_ov010_02134954",
+      "before": "Creates effect handle bound to context matrix, attempts sequence start, resets matrix identity/translation z=-100/scale0x1000 per poll and yields while active until completion or nonzero countdown reaches0; returns handle without releasing it. Raw units/failure/negative countdown behavior preserved.",
+      "after": "Creates effect handle bound to context matrix, attempts sequence start, resets identity/translation z=-100/scale0x1000 per poll and yields while the active query is nonzero until query-false or a nonzero countdown reaches0; returns handle without release. Query-false includes invalid/failed handle/start; raw units and negative countdown behavior preserved."
+    }
+  ],
+  "all_first4_tuples_and_order_exact": true,
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/title_recon_01/author/requirements.json",
+    "sha256": "93d400c39bec0711f4f83aef2005b4ee89b8030d114a308a401fb67e173a2d49",
+    "bytes": 2610
+  },
+  "all37_current_sources_unchanged_since_core": true,
+  "actual_core_process": {
+    "session_id": 48485,
+    "exit_code": 0,
+    "result_chunk": "0729cf"
+  },
+  "new_compiler_native_cache_Git_production_writes": 0,
+  "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+}
