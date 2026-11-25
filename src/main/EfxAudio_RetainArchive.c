@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef struct E { u8 referenceCount; u8 archivePath[0x43]; u32 player; } E;
-extern E data_02128a3c[4];
+extern E gEfxAudioArchiveCache[4];
 extern u8 data_0211bf84[];
 extern s32 strcmp(u8 *a, u8 *b);
 extern void strcpy(u8 *a, u8 *b);
@@ -17,7 +17,7 @@ void EfxAudio_RetainArchive(u32 *playerOut, u8 *archivePath, u32 skipLoad)
     u32 player;
     goto t1;
 b1:
-    record = &data_02128a3c[i];
+    record = &gEfxAudioArchiveCache[i];
     if (strcmp(record->archivePath, archivePath) == 0) {
         record->referenceCount = record->referenceCount + 1;
         *playerOut = record->player;
@@ -29,7 +29,7 @@ t1:
     i = 0;
     goto t2;
 b2:
-    freeRecord = &data_02128a3c[i];
+    freeRecord = &gEfxAudioArchiveCache[i];
     if (strcmp(freeRecord->archivePath, data_0211bf84) == 0) {
         freeRecord->referenceCount = 1;
         strcpy(freeRecord->archivePath, archivePath);

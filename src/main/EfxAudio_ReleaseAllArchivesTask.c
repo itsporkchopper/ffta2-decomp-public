@@ -4,7 +4,7 @@
 typedef struct H { u8 pad[0xa0]; u32 loadFileEntry; } H;
 typedef struct E { u8 referenceCount; u8 archivePath[0x43]; H *player; } E;
 typedef struct O { u8 pad[0xc]; void (*wait)(u32); } O;
-extern E data_02128a3c[4];
+extern E gEfxAudioArchiveCache[4];
 extern u32 gEfxAudioArchiveReleaseFinished;
 extern s32 FileEntry_IsDone(u32 a);
 extern void SndPlayer_UnloadArchive(H *h);
@@ -21,7 +21,7 @@ again:
     i = 0;
     goto t1;
 b1:
-    record = &data_02128a3c[i];
+    record = &gEfxAudioArchiveCache[i];
     if (record->player == 0) goto n1;
     if (record->player->loadFileEntry != 0) {
         if (FileEntry_IsDone(record->player->loadFileEntry) == 0) goto n1;
@@ -35,7 +35,7 @@ t1:
     i = 0;
     goto t2;
 b2:
-    if (data_02128a3c[i].referenceCount != 0) goto n2;
+    if (gEfxAudioArchiveCache[i].referenceCount != 0) goto n2;
     i++;
 t2:
     if (i < 4) goto b2;

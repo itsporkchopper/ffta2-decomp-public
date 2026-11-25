@@ -2,7 +2,7 @@
 #include "types.h"
 
 typedef struct E { u8 pad[0x48]; } E;
-extern E data_02128a3c[4];
+extern E gEfxAudioArchiveCache[4];
 extern void EfxAudio_ClearArchiveRecord(E *e);
 
 void EfxAudio_ResetArchiveCache(void)
@@ -10,7 +10,7 @@ void EfxAudio_ResetArchiveCache(void)
     s32 i = 0;
     goto test;
 body:
-    EfxAudio_ClearArchiveRecord(&data_02128a3c[i]);
+    EfxAudio_ClearArchiveRecord(&gEfxAudioArchiveCache[i]);
     i++;
 test:
     if (i < 4) goto body;

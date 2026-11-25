@@ -3,7 +3,7 @@
 
 typedef struct E { u8 referenceCount; u8 archivePath[0x43]; u32 player; } E;
 typedef struct Buf { u8 path[0x40]; } Buf;
-extern E data_02128a3c[4];
+extern E gEfxAudioArchiveCache[4];
 extern Buf gEfxAudioArchivePathTemplate;
 extern void strcat(u8 *b, u8 *s);
 extern s32 strcmp(u8 *a, u8 *b);
@@ -19,7 +19,7 @@ void EfxAudio_ReleaseArchive(u32 *playerOut, u8 *archiveName, u32 forceRelease)
     i = 0;
     goto test;
 body:
-    record = &data_02128a3c[i];
+    record = &gEfxAudioArchiveCache[i];
     if (strcmp(record->archivePath, pathBuffer.path) == 0) {
         record->referenceCount = record->referenceCount - 1;
         if (forceRelease == 0) {
