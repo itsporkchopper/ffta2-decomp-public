@@ -1,0 +1,65 @@
+{
+  "status": "EXACT_ORIGINAL_GUARD_RECEIPTS_COLLECTED_NO_SOURCE_OR_COMPILER_VARIANT",
+  "original_receipts": [
+    {
+      "pin": {
+        "path": "unit_locals_09_diagnostics/enclose_empty_namespace_guard.json",
+        "sha256": "b173177d0c90edb506cc02a30ecb700083f83f483b512e6f799b506d1ba00271",
+        "bytes": 603
+      },
+      "exact_original_JSON": {
+        "status": "METADATA_ONLY_EMPTY_SYMBOL_NAMESPACE_ENUMERATION_GUARD",
+        "actual_exit_code": 1,
+        "failed_script_sha256": "154a5ed2204a1505166f67563d6440503c32448f332008a8f7b6d986feff0ce9",
+        "line": 75,
+        "reason": "Module set derived from populated symbol rows omitted empty dtcm namespace;use all21 configured symbol tables instead.",
+        "completed_current39_source_reuse_checks": true,
+        "completed_native21_receipt_checks": true,
+        "completed_prior42maps_namespace_checks": true,
+        "ROM_proofs_or_validation_written": false,
+        "Clang_native_or_graph_replay": 0,
+        "source_or_proposal_changes": 0
+      }
+    },
+    {
+      "pin": {
+        "path": "unit_locals_09_diagnostics/audit_python_parse_guard.json",
+        "sha256": "d4baef2c3b66412cbcba40d4dc55aae8603335dd0f8ffc95752234881fff3e9c",
+        "bytes": 336
+      },
+      "exact_original_JSON": {
+        "status": "PYTHON_PARSE_GUARD_BEFORE_SELECTED_SCRIPT_EXECUTION",
+        "failed_script_sha256": "a213c67185ec257120c3cfc05391d1258bd694442bb1496267a1c3933d4f0ff1",
+        "line": 170,
+        "error": "SyntaxError at or1",
+        "compiler_invocations": 0,
+        "baseline_compiles": 0,
+        "proposed_compiles": 0,
+        "proposed_source_bytes_unchanged": true
+      }
+    },
+    {
+      "pin": {
+        "path": "unit_locals_09_diagnostics/draft_local_offset_guard.json",
+        "sha256": "2cbc47d02e02e79f0e13ff36559f0e0a45515e53994f3303526d16c545b7e53c",
+        "bytes": 583
+      },
+      "exact_original_JSON": {
+        "status": "ACTUAL_DRAFT_SELECTION_GUARD_BEFORE_ANY_PLAN_OUTPUT_OR_SOURCE_PROPOSAL",
+        "chunk": "5b6c07",
+        "exit_code": 1,
+        "failed_script_sha256": "c7484aaf702f52a3401994edceea4d006ff1cbcd86ff27e0bc9c279208e22c3b",
+        "cause": "One manually transcribed local offset did not exist in the measured inventory;guard rejected it before selection output.",
+        "actual_verified_offsets": [
+          1362,
+          2741
+        ],
+        "correction": "Use the two exact actual p declaration offsets from the frozen declaration inventory.",
+        "compiler_or_source_proposals": 0,
+        "production_mutations": 0
+      }
+    }
+  ],
+  "interpretation": "All three are pre-execution or metadata-only guards. The only actual selected proposed cohort is99066/exit0/63calls;no361or362compiledvariant is invented.",
+  "author_core_and_peer_proofs_unchanged": true
+}

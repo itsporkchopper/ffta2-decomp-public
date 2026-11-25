@@ -1,0 +1,21 @@
+{
+  "status": "APPROVE_EXACT_UNIT09_PLAN02_IGNORED_PROPOSAL_AND_BOUNDED_MACRO_CAPTURES",
+  "inputs_sha256": {
+    "unit_locals_09_semantic_plan02.json": "f19fe16a4a2823f49f7faee671e93cb000ee67460b5a6fba81ca2616ce0600aa",
+    "unit_locals_09_early_component02.json": "9797cf76ebad46eb86e1b89c5cc6f8bdd4334f08a3fc7a5001d377f13645fdde",
+    "unit_locals_09_bounded_macro_request02.json": "dd0161d4f6982871d60efca9b8e2758138542128fa2f17549a3c9f58266aefa9",
+    "unit_locals_09_independent_early_sdk_proofs.json": "c6c971b464753fae19d7d91a81c862034bdd17db1798f0d3cd1277f627c86be9",
+    "unit_locals_09_independent_early_sdk_macro_argument_precision.json": "e52e2e2309b3b8ca4dcfbf851ec4e875460f31f9a6871cab9f87672fd1d3d6c1",
+    "unit_locals_09_independent_early_sdk_primary.json": "461cf766aefb62b8b066a482842f7b3dda4c2ac166eba9131046c9b2278869fa",
+    "unit_locals_09_macro_argument_precision02.json": "3e912363ce0f468e0a01f82b52a9780eb5dfa9dbdf2cca19f379a6befd63d830"
+  },
+  "owners": 21,
+  "primary_bindings": 359,
+  "associated_tags": 6,
+  "approved_private_definition_tokens": 56,
+  "expanded_definition_reference_records": 277,
+  "invocation_operand_records_with_isMacroArgExpansion_true": 76,
+  "scope": "Exact requested offsets, original declaration identities, and all reviewed expansions only; preserve every other macro token, all header macros, layouts, and code behavior.",
+  "final_proof_required": "One focused proposed Clang cohort from certified retained baselines. Exact lexical inverse and typed declaration, field, control, call, preprocessor and macro identity proofs for final independent review.",
+  "production_application_approved": false
+}

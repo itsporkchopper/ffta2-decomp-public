@@ -1,0 +1,2657 @@
+{
+  "status": "PASS_INDEPENDENT_CLANPUB12_NAMES_SEMANTICS_ABI_STATIC_AND_FROZEN_HISTORY",
+  "author_inventory_entries_verified": 71,
+  "frozen_original_core_sha256": {
+    "_out.tsv": "304f89617fa4eb34a6ec3a78fa7c3d75427391fbe18d25ab334c8bf5932ad22c",
+    "_unresolved.tsv": "f5c15ee83fab848b81a88b9c6b2a3ba0fc8d5011c9855aff72aa6e490ca7c0e1",
+    "_proofs.json": "61f70048c3f44f872ecbcaed3cbc9da2bcec3830c0cc2c3f8074cd6c03752f41"
+  },
+  "author_metadata_sha256": "f16366f7185152656cf8f047cc2856943d83740d7651db758bdfb88ccaa1554e",
+  "all31_frozen_sources_and_original_envelopes": [
+    {
+      "name": "ClanPub_GetResource",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/ClanPub_GetResource.c",
+      "sha256": "3e030f2f46055ea6c0e61975455b69698f9d81443d244b9a866d2cc4b3dd2a94",
+      "original_envelope_sha256": "b8dfed8b7a35abd04fe29651ae4e78570a2763660bf14b0f99873768b9d85933",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02134b5c",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02134b5c.c",
+      "sha256": "f036be87574b4a8ceeccf6bf0f8afe99233742ef7497d037d496468cccab3a90",
+      "original_envelope_sha256": "e28c2c3dc32474646bd32e4546b4e8d8b74163c97ca54929031aae76cb0f98b2",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02135158",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135158.c",
+      "sha256": "b86acfc74d5ea9d79672e14a27426d8fcc8ca19e7b2c5fbb016582e6bc32e290",
+      "original_envelope_sha256": "98d58f178ac9d141c83e70f2da6a171aa133b53bb3cfab7bc2f651d87e836233",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02135440",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135440.c",
+      "sha256": "cd18674a410623d9d4ce35d388af39846282e352f79f08a5405ab6ac502c25ab",
+      "original_envelope_sha256": "b581125c1ba8ee2011d5c541a791149551814026c7cea17d3f9b72244363ef94",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02135488",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135488.c",
+      "sha256": "bedb1ef10d76cba5db2336ac931cc465c11a6d33b8d7f7ae4ba4a697dc9392d7",
+      "original_envelope_sha256": "77763a634404c661224dee119bc2451c573bd4fbaf4aa526805a3737c8d1e051",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_021354cc",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_021354cc.c",
+      "sha256": "0d9d06a0b738980519b96739400649e279925e3684d3d7d26e7a2d357cc66c5d",
+      "original_envelope_sha256": "0e6a9156da48e9ec6111551bceeadc41b261919d3a9a860d9880e5190e17621d",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_0213554c",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_0213554c.c",
+      "sha256": "8fcb56c4eaf1d8b827d90cdb499798a6b9e84cbc5acf5eed49a21d510ba321f8",
+      "original_envelope_sha256": "60a93f2c03e803fc0266578e4e7d80cea3d5dfb1b59b8b020211b7f955d6ccf3",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_0213557c",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_0213557c.c",
+      "sha256": "12918a49c4771e609bcd30e669c3ee3de5a1049bcf84301396ea8cf9b10f8106",
+      "original_envelope_sha256": "c7caa03b737c7c8a4b60ca50c1b4e2315be06f3461ff2b91ce06212d576eb072",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_021355f0",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_021355f0.c",
+      "sha256": "850792c6e71e0656b455a390f4188931d8f09011b66b86ce855a233d61da9056",
+      "original_envelope_sha256": "f30ae371eff336899947099344eccadc05f0d21dd531355a59f7cc8d3b532df7",
+      "selected": false,
+      "held": true
+    },
+    {
+      "name": "func_ov007_02135648",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135648.c",
+      "sha256": "9680134b65c68ac858003639c905cb8328dba98dd8b272c4a33f88b76988afbe",
+      "original_envelope_sha256": "74dc1e6e1dfa9fd81cff640dec7fb0b5fd4a0455e20d0cee05ab91ad44aca2e7",
+      "selected": false,
+      "held": true
+    },
+    {
+      "name": "func_ov007_02135680",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135680.c",
+      "sha256": "ccdbfbd7ebaee77bab5c0eea5f5961cddcb40750116ce91a9fe452c671dc1ba6",
+      "original_envelope_sha256": "9a93f388667f2cc91c337d845098e2fc247b2cc97ae05af968dc5cdd2660ab9f",
+      "selected": false,
+      "held": true
+    },
+    {
+      "name": "func_ov007_021356b0",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_021356b0.c",
+      "sha256": "2fe7cfb6bc17f0ac755f140be44245209b08431653da074490122be2832cdf8c",
+      "original_envelope_sha256": "cc87eb1ab5268fb129d4fbb6032d99ef8262766c1d2e5335392e2e13fb725c97",
+      "selected": false,
+      "held": true
+    },
+    {
+      "name": "func_ov007_021356e8",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_021356e8.c",
+      "sha256": "dca02c0ce12fdf9d62fb4ffdb60b27a7fd472b361d711aa9d288d956c43eba39",
+      "original_envelope_sha256": "07854a55322258aad53cb2d18e9bc573932814b0c4320f638c7cc16c7d4392d5",
+      "selected": false,
+      "held": true
+    },
+    {
+      "name": "func_ov007_02135714",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135714.c",
+      "sha256": "94684e78bd656c261e58fd64c37d68998d33ebf6f7f7ab71d9c880c86d3d5901",
+      "original_envelope_sha256": "32448853e3a4c6de3755011c8c9646ae39afc3be09c21aaf83b1d66188a8ad61",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02135730",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135730.c",
+      "sha256": "9f2e3a4d6f1317f3535aaed89cae0dbc0cc1599e19b820f9644214635644304c",
+      "original_envelope_sha256": "5e630ae96c9f3f82b9f2caf76714048aeb6f7daab1e9cc339e5e31b2412b2ff9",
+      "selected": false,
+      "held": true
+    },
+    {
+      "name": "func_ov007_0213575c",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_0213575c.c",
+      "sha256": "aa236eeb3fb7bb153232a46484306e2d37c09d0cb6d8376896f83090b3e8b567",
+      "original_envelope_sha256": "13e2e35d1d071e6127f14ee7228bc70b0c350cd32a01fb8382b2d85694809ae1",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_021357cc",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_021357cc.c",
+      "sha256": "a1806f05f3d05a99052c04ae203d3ad9c80bdf2e47049d1240c0e70c9bb97430",
+      "original_envelope_sha256": "1d005e9ed943d167273f7e6a7f766b4b922f8d00b7d7173e2a66e4c2b5c08c62",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02135800",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02135800.c",
+      "sha256": "1310f5fcf01d7b5133da0ca4705945ca00792e5329c705da2dae8dbcfd9f4cea",
+      "original_envelope_sha256": "4521af634b24351396bc9fbbe18fa9e385757d579451a3760f9f0088f6d7cef7",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_021358a0",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_021358a0.c",
+      "sha256": "0aa381a6a8ddf3c6d747f0f0fe4d6b9dee76ae499e2e0a6fef73af5efa72cb38",
+      "original_envelope_sha256": "6b3b7bd703e6344ad4879ead832e808c2448043b07e75aba2447c14fca977d20",
+      "selected": true,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02134580",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02134580.c",
+      "sha256": "266ddaf3c29d7c0d32cc8042fc3acdaa891473dbe2a317caece1025b71208bf4",
+      "original_envelope_sha256": "3ef2874952902a007520ba5773ca2c825c776a6bfc6482b657a0f181c53d91c1",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02134a24",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02134a24.c",
+      "sha256": "78245894de7621920d8dcb8ddc32fa9af1e707683b9114351ee63563d80369d2",
+      "original_envelope_sha256": "9c3f69f1451d8e232f34ce6ed1701e277a1fe921081e7d7790dee668a4bf4f39",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02134408",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02134408.c",
+      "sha256": "a7355ccfe9e69c849d23f4ca4dec97c5ff3c45b4442bbf9e42c64e9282f4d639",
+      "original_envelope_sha256": "8ef2b8c5b9dbcfd32ebf4b65044a28059b78b86ae0afc8cf98c889ab1ddde59f",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02133fdc",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02133fdc.c",
+      "sha256": "c29336f0df244bbff2b9a010a2bc164556cc6186442325dbe1356097b59e2b3f",
+      "original_envelope_sha256": "f00045f7439af020d86fc84354f1cf5595b5f4e9eea2dbd9d2f987da69537b99",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02134378",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02134378.c",
+      "sha256": "e01eee565483ab16cbd9fe2b7b2367dfb6e97c3270755972bd836e11d6635575",
+      "original_envelope_sha256": "c30283cc05d5c333e441d228b166767d88943ce5f677da24e099e88bd118efba",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02133f48",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02133f48.c",
+      "sha256": "8384abc211ea6cb71f765b82a313a3eeea1df6277f0291adaa4c974e2af43878",
+      "original_envelope_sha256": "41f6ef6d65b5806004018ac753f15f287c796ca80baa52983a9b61e22f61392b",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_ov007_021342a4",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_021342a4.c",
+      "sha256": "160d174da03f4f352c33660f676204ddee89f3b28223797ee9857adc20962ff8",
+      "original_envelope_sha256": "a4af97a7e13e7a2df013d9510cba459614e7ecd3ec2474f5a71198cb2fcce010",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_ov007_02133708",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/func_ov007_02133708.c",
+      "sha256": "95c2edba0a79cbb6d2b66156a77da53e4cd85705a63861ddbe2c59d1a97c1829",
+      "original_envelope_sha256": "50dd7a3b6289c078961bf0c046c94b7ff82bb092fcc148bff89349234bba2dfc",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "MenuWidget_DestroyIfClosed",
+      "module": "ov007",
+      "source": "clan_pub_extra_01_sources/src/ov007/MenuWidget_DestroyIfClosed.c",
+      "sha256": "0a8fc355cc08b4f1713dc8d6e40b0d77a3154157d79a389ea6536cd8b70198d9",
+      "original_envelope_sha256": "de6a941b400917cf111cf97281936dfb06b81be16ab8cf84cf2931e051ed4511",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "UiObj_HideTree",
+      "module": "main",
+      "source": "clan_pub_extra_01_sources/src/main/UiObj_HideTree.c",
+      "sha256": "b4b33928af77842e4e844854562d9a4c4b1c8773ce71ad050abbf26c6cdc872d",
+      "original_envelope_sha256": "f5ebb2da459e7b59566c87fb7612b28f3c1df1892818b00498fae641ffcf31c8",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_020f560c",
+      "module": "main",
+      "source": "clan_pub_extra_01_sources/src/main/func_020f560c.c",
+      "sha256": "101de5f023257666e83c844cb0e501f041725fe3f710c109475973f5c9e7094f",
+      "original_envelope_sha256": "cf9abbab3ff0f9fb7bb17dffe211cc1bc1a00990395a9c6c8d67ef05b9158ac6",
+      "selected": false,
+      "held": false
+    },
+    {
+      "name": "func_020f5230",
+      "module": "main",
+      "source": "clan_pub_extra_01_sources/src/main/func_020f5230.c",
+      "sha256": "585591ab7a249ed6e6b190035d07dc82e17a9b03c695d1866032164c5749f290",
+      "original_envelope_sha256": "444b37960ae9a565c14dafdcaec91a4909b535356b7ea005c54bdcfb4b057455",
+      "selected": false,
+      "held": false
+    }
+  ],
+  "original21_images_hashes_verified": true,
+  "qualified_original_refs": [
+    {
+      "source_module": "ov007",
+      "source_address": 34813732,
+      "kind": "arm_call",
+      "target": 34386568,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe5ed7"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34813776,
+      "kind": "arm_call",
+      "target": 33592724,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb578f"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34813788,
+      "kind": "arm_call",
+      "target": 34812056,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffe4d"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34813816,
+      "kind": "arm_call",
+      "target": 34813232,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff6c"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34813832,
+      "kind": "arm_call",
+      "target": 34813308,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff7b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34813844,
+      "kind": "arm_call",
+      "target": 34813416,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff93"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34813860,
+      "kind": "arm_call",
+      "target": 34813432,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff93"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34813876,
+      "kind": "arm_call",
+      "target": 34813476,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff9a"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34813928,
+      "kind": "arm_call",
+      "target": 33658276,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb976d"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34813944,
+      "kind": "arm_call",
+      "target": 33658348,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb977b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814008,
+      "kind": "arm_call",
+      "target": 34813612,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff9b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814024,
+      "kind": "arm_call",
+      "target": 34813628,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff9b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814072,
+      "kind": "arm_call",
+      "target": 34295320,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe0566"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814144,
+      "kind": "arm_call",
+      "target": 34811916,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffdd1"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814184,
+      "kind": "arm_call",
+      "target": 34813160,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffefe"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814256,
+      "kind": "arm_call",
+      "target": 33658276,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb971b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814272,
+      "kind": "arm_call",
+      "target": 33658348,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb9729"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814284,
+      "kind": "arm_call",
+      "target": 33655104,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb93fb"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814356,
+      "kind": "arm_call",
+      "target": 33658276,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb9702"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814368,
+      "kind": "arm_call",
+      "target": 33657004,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb95c1"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814372,
+      "kind": "arm_call",
+      "target": 33658140,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb96dc"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814388,
+      "kind": "load",
+      "target": 34873924,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142244"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34814400,
+      "kind": "load",
+      "target": 34873912,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142238"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34815992,
+      "kind": "arm_call",
+      "target": 34558512,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebff048c"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34816752,
+      "kind": "arm_call",
+      "target": 33592724,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb54a7"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34816848,
+      "kind": "arm_call",
+      "target": 34559500,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebff04ad"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34816880,
+      "kind": "arm_call",
+      "target": 34816468,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff97"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34816944,
+      "kind": "arm_call",
+      "target": 33592724,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb5477"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34816968,
+      "kind": "arm_call",
+      "target": 34815816,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffede"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817088,
+      "kind": "arm_call",
+      "target": 34559500,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebff0471"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817120,
+      "kind": "arm_call",
+      "target": 34816064,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffef6"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817576,
+      "kind": "arm_call",
+      "target": 33592724,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb53d9"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817596,
+      "kind": "arm_call",
+      "target": 34857636,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002718"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817620,
+      "kind": "arm_call",
+      "target": 34855196,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0024b0"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817636,
+      "kind": "arm_call",
+      "target": 34815860,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffe42"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817680,
+      "kind": "arm_call",
+      "target": 34856604,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002601"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817708,
+      "kind": "arm_call",
+      "target": 34816676,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffefc"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817716,
+      "kind": "arm_call",
+      "target": 34817308,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff98"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817744,
+      "kind": "arm_call",
+      "target": 34816164,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffe73"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817756,
+      "kind": "arm_call",
+      "target": 34855992,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002555"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817780,
+      "kind": "arm_call",
+      "target": 34220776,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdb8fb"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817804,
+      "kind": "arm_call",
+      "target": 33592724,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb53a0"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817820,
+      "kind": "arm_call",
+      "target": 33592724,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb539c"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817952,
+      "kind": "arm_call",
+      "target": 34558036,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebff022b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34817972,
+      "kind": "arm_call",
+      "target": 34815964,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffe08"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818060,
+      "kind": "arm_call",
+      "target": 34558512,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebff0287"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818112,
+      "kind": "arm_call",
+      "target": 34496528,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfec5f2"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818120,
+      "kind": "arm_call",
+      "target": 34493268,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfec2c1"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818136,
+      "kind": "arm_call",
+      "target": 34220776,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdb8a2"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818148,
+      "kind": "arm_call",
+      "target": 34856356,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00254e"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818160,
+      "kind": "arm_call",
+      "target": 34816316,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffe31"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818168,
+      "kind": "arm_call",
+      "target": 34817196,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff0b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818172,
+      "kind": "arm_call",
+      "target": 34821652,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb000364"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818184,
+      "kind": "arm_call",
+      "target": 34815816,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffdae"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818216,
+      "kind": "arm_call",
+      "target": 33592912,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb5368"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818236,
+      "kind": "arm_call",
+      "target": 34815752,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffd91"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818260,
+      "kind": "arm_call",
+      "target": 34220776,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdb883"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818268,
+      "kind": "arm_call",
+      "target": 34817292,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff0a"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818284,
+      "kind": "arm_call",
+      "target": 34856356,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00252c"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818292,
+      "kind": "arm_call",
+      "target": 34220776,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdb87b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818340,
+      "kind": "arm_call",
+      "target": 34856256,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002505"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818376,
+      "kind": "arm_call",
+      "target": 34856256,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0024fc"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818404,
+      "kind": "arm_call",
+      "target": 34856356,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00250e"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818420,
+      "kind": "arm_call",
+      "target": 34856356,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00250a"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818432,
+      "kind": "arm_call",
+      "target": 34816316,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffded"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818448,
+      "kind": "arm_call",
+      "target": 34856356,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002503"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818456,
+      "kind": "arm_call",
+      "target": 34220776,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdb852"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818476,
+      "kind": "arm_call",
+      "target": 34120860,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfd56ba"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818496,
+      "kind": "load",
+      "target": 34873800,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x21421c8"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818500,
+      "kind": "load",
+      "target": 34806664,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0x2131b88"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818652,
+      "kind": "arm_call",
+      "target": 34816468,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffddc"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34818672,
+      "kind": "arm_call",
+      "target": 34818520,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffffd8"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819000,
+      "kind": "arm_call",
+      "target": 34856076,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002433"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819032,
+      "kind": "arm_call",
+      "target": 34116856,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfd5246"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819060,
+      "kind": "arm_call",
+      "target": 34120648,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfd55f3"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819076,
+      "kind": "arm_call",
+      "target": 34817292,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffe40"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819108,
+      "kind": "arm_call",
+      "target": 34817128,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffe0f"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819124,
+      "kind": "arm_call",
+      "target": 34856076,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002414"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819140,
+      "kind": "arm_call",
+      "target": 34409464,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe6feb"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819164,
+      "kind": "arm_call",
+      "target": 34409504,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe6fef"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819180,
+      "kind": "arm_call",
+      "target": 34409464,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe6fe1"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819196,
+      "kind": "arm_call",
+      "target": 34815964,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffcd6"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819224,
+      "kind": "arm_call",
+      "target": 34409504,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe6fe0"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819248,
+      "kind": "arm_call",
+      "target": 34856076,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0023f5"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819268,
+      "kind": "arm_call",
+      "target": 34816316,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffd1c"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819280,
+      "kind": "arm_call",
+      "target": 34856104,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0023f4"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819296,
+      "kind": "arm_call",
+      "target": 34816364,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffd21"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819364,
+      "kind": "arm_call",
+      "target": 34856256,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002405"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819400,
+      "kind": "arm_call",
+      "target": 34816064,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffcbc"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819408,
+      "kind": "arm_call",
+      "target": 34816164,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffcd3"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819436,
+      "kind": "arm_call",
+      "target": 34856256,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0023f3"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819464,
+      "kind": "arm_call",
+      "target": 34558512,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebff0128"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819488,
+      "kind": "arm_call",
+      "target": 34815860,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffc73"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819528,
+      "kind": "arm_call",
+      "target": 34493760,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfec1dc"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819544,
+      "kind": "arm_call",
+      "target": 34493792,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfec1e0"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819604,
+      "kind": "arm_call",
+      "target": 34818696,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffff1b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819616,
+      "kind": "arm_call",
+      "target": 34815964,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffc6d"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819688,
+      "kind": "arm_call",
+      "target": 34817128,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffd7e"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819708,
+      "kind": "arm_call",
+      "target": 34856256,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0023af"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819784,
+      "kind": "arm_call",
+      "target": 34856624,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0023f8"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819848,
+      "kind": "arm_call",
+      "target": 34388580,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe5ad5"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819864,
+      "kind": "arm_call",
+      "target": 34856076,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00235b"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819880,
+      "kind": "arm_call",
+      "target": 34409464,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe6f32"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819912,
+      "kind": "arm_call",
+      "target": 34409504,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe6f34"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34819928,
+      "kind": "arm_call",
+      "target": 34856624,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0023d4"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820044,
+      "kind": "arm_call",
+      "target": 33847144,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfc49e5"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820136,
+      "kind": "arm_call",
+      "target": 34856332,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002357"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820144,
+      "kind": "arm_call",
+      "target": 34856004,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002303"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820164,
+      "kind": "arm_call",
+      "target": 34856624,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002399"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820196,
+      "kind": "arm_call",
+      "target": 34856332,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002348"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820240,
+      "kind": "arm_call",
+      "target": 34856256,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00232a"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820268,
+      "kind": "arm_call",
+      "target": 34856256,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002323"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820280,
+      "kind": "arm_call",
+      "target": 34116872,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfd5112"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820320,
+      "kind": "arm_call",
+      "target": 34856624,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002372"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820332,
+      "kind": "arm_call",
+      "target": 34856624,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00236f"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820344,
+      "kind": "arm_call",
+      "target": 34856624,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00236c"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820352,
+      "kind": "arm_call",
+      "target": 34121148,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfd552d"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820396,
+      "kind": "arm_call",
+      "target": 34285144,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdf549"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820408,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820608,
+      "kind": "arm_call",
+      "target": 33592724,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb50e3"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820624,
+      "kind": "arm_call",
+      "target": 33592724,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb50df"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820656,
+      "kind": "arm_call",
+      "target": 33592912,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb5106"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820672,
+      "kind": "arm_call",
+      "target": 33592912,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb5102"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820732,
+      "kind": "arm_call",
+      "target": 34492444,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfebf66"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820772,
+      "kind": "arm_call",
+      "target": 34285452,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdf538"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820780,
+      "kind": "arm_call",
+      "target": 34854796,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002136"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820788,
+      "kind": "arm_call",
+      "target": 34854812,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb002138"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820792,
+      "kind": "arm_call",
+      "target": 34116448,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfd5028"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820812,
+      "kind": "arm_call",
+      "target": 33676080,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfba217"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820836,
+      "kind": "arm_call",
+      "target": 33676080,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfba211"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820864,
+      "kind": "arm_call",
+      "target": 34560768,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebff01fe"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820892,
+      "kind": "arm_call",
+      "target": 34285000,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdf4a9"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820900,
+      "kind": "arm_call",
+      "target": 34818596,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffdbe"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820912,
+      "kind": "arm_call",
+      "target": 34817408,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffc92"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820940,
+      "kind": "arm_call",
+      "target": 34262692,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdded4"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820964,
+      "kind": "arm_call",
+      "target": 34818908,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffdfc"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34820980,
+      "kind": "arm_call",
+      "target": 34817408,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffc81"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821052,
+      "kind": "arm_call",
+      "target": 34388488,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfe5991"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821072,
+      "kind": "arm_call",
+      "target": 34492600,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfebf38"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821076,
+      "kind": "arm_call",
+      "target": 34116544,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfd4ff9"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821092,
+      "kind": "arm_call",
+      "target": 33676472,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfba233"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821116,
+      "kind": "arm_call",
+      "target": 33676472,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfba22d"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821152,
+      "kind": "arm_call",
+      "target": 34285560,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdf4f4"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821168,
+      "kind": "load",
+      "target": 34873988,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142284"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821172,
+      "kind": "load",
+      "target": 34811892,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2132ff4"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821176,
+      "kind": "load",
+      "target": 34811904,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2133000"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821180,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821236,
+      "kind": "arm_call",
+      "target": 34282748,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdf220"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821248,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821252,
+      "kind": "load",
+      "target": 34820440,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2135158"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821320,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821360,
+      "kind": "arm_call",
+      "target": 33592724,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb5027"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821416,
+      "kind": "arm_call",
+      "target": 33592912,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb5048"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821440,
+      "kind": "arm_call",
+      "target": 33592912,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb5042"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821448,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821488,
+      "kind": "arm_call",
+      "target": 34283484,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfdf299"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821496,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821580,
+      "kind": "arm_call",
+      "target": 33592912,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb501f"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821612,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821640,
+      "kind": "arm_call",
+      "target": 34815964,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffa73"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821648,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821684,
+      "kind": "arm_call",
+      "target": 34492912,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfebeed"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821692,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821696,
+      "kind": "load",
+      "target": 34875608,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x21428d8"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821728,
+      "kind": "arm_call",
+      "target": 34817032,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffb68"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821756,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821796,
+      "kind": "arm_call",
+      "target": 34817408,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffbb5"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821804,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821860,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821904,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821932,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34821976,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822004,
+      "kind": "arm_call",
+      "target": 34816888,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffaff"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822036,
+      "kind": "arm_call",
+      "target": 34815816,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfff9eb"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822056,
+      "kind": "arm_call",
+      "target": 33592912,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfb4fa8"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822088,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822132,
+      "kind": "arm_call",
+      "target": 34816676,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffaaa"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822140,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822184,
+      "kind": "arm_call",
+      "target": 34815816,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfff9c6"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822204,
+      "kind": "arm_call",
+      "target": 34813704,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfff7b1"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822256,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34822436,
+      "kind": "load",
+      "target": 34875744,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0x2142960"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34856640,
+      "kind": "arm_call",
+      "target": 34856576,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffffee"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34856656,
+      "kind": "arm_call",
+      "target": 34856604,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebfffff1"
+    },
+    {
+      "source_module": "ov007",
+      "source_address": 34858088,
+      "kind": "arm_call",
+      "target": 34821500,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xebffdc43"
+    },
+    {
+      "source_module": "main",
+      "source_address": 33994680,
+      "kind": "arm_call",
+      "target": 34821908,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0327d5"
+    },
+    {
+      "source_module": "main",
+      "source_address": 33994708,
+      "kind": "arm_call",
+      "target": 34821980,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0327e0"
+    },
+    {
+      "source_module": "main",
+      "source_address": 33995096,
+      "kind": "arm_call",
+      "target": 34822144,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0327a8"
+    },
+    {
+      "source_module": "main",
+      "source_address": 33996056,
+      "kind": "arm_call",
+      "target": 34822144,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0326b8"
+    },
+    {
+      "source_module": "main",
+      "source_address": 33996100,
+      "kind": "arm_call",
+      "target": 34822144,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0326ad"
+    },
+    {
+      "source_module": "main",
+      "source_address": 33996464,
+      "kind": "arm_call",
+      "target": 34822092,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb032645"
+    },
+    {
+      "source_module": "main",
+      "source_address": 33996716,
+      "kind": "arm_call",
+      "target": 34821980,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0325ea"
+    },
+    {
+      "source_module": "main",
+      "source_address": 33996800,
+      "kind": "arm_call",
+      "target": 34821980,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0325d5"
+    },
+    {
+      "source_module": "main",
+      "source_address": 33996940,
+      "kind": "arm_call",
+      "target": 34821980,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb0325b2"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34285180,
+      "kind": "arm_call",
+      "target": 34283848,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfffeb1"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34285220,
+      "kind": "arm_call",
+      "target": 34282896,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfffdb9"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34285252,
+      "kind": "arm_call",
+      "target": 34285568,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xeb00004d"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34285268,
+      "kind": "load",
+      "target": 34711996,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0x211a9bc"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34558528,
+      "kind": "arm_call",
+      "target": 34546104,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfff3dc"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34558532,
+      "kind": "arm_call",
+      "target": 34546352,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0xebfff419"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34559508,
+      "kind": "load",
+      "target": 34554148,
+      "target_modules": [
+        "main"
+      ],
+      "word": "0x20f4124"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34573004,
+      "kind": "arm_call",
+      "target": 34821256,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00f26d"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34573040,
+      "kind": "arm_call",
+      "target": 34821324,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00f275"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34573044,
+      "kind": "arm_call",
+      "target": 34821452,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00f294"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34629712,
+      "kind": "arm_call",
+      "target": 34821256,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00bb0c"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34629752,
+      "kind": "arm_call",
+      "target": 34821324,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00bb13"
+    },
+    {
+      "source_module": "main",
+      "source_address": 34629756,
+      "kind": "arm_call",
+      "target": 34821452,
+      "target_modules": [
+        "ov007"
+      ],
+      "word": "0xeb00bb32"
+    }
+  ],
+  "qualified_ref_count": 207,
+  "complete_additional_callers": [
+    {
+      "path": "src/main/func_0206b758.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/func_0206b758.c",
+      "sha256": "9f68418a5b10d508fdad90b51bbdf5e7adcc949da4f98c0b5b96508996942bd2",
+      "bytes": 954
+    },
+    {
+      "path": "src/main/func_0206b928.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/func_0206b928.c",
+      "sha256": "feb07865dcf5f48f57930bf4b65c913e1703d965c7e46bdde92cb9e9c5fe6ad8",
+      "bytes": 3058
+    },
+    {
+      "path": "src/main/func_0206bcec.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/func_0206bcec.c",
+      "sha256": "9ba2eb0350540766a2f888e28e5ec62f8b234078f1c4ac243a0e81f1db140110",
+      "bytes": 1445
+    },
+    {
+      "path": "src/main/func_0206be9c.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/func_0206be9c.c",
+      "sha256": "942f545506ac4c753cb5baae9124d67606cfa5e997e92f7447e533f8d0ac92cc",
+      "bytes": 503
+    },
+    {
+      "path": "src/main/func_0206bf88.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/func_0206bf88.c",
+      "sha256": "ebf8d377b1b944d9990621b8be849bc448100223f971b2f80dce751de9af5611",
+      "bytes": 406
+    },
+    {
+      "path": "src/main/func_0206bfec.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/func_0206bfec.c",
+      "sha256": "d4fea076bc2ed6a448f4d982d9d5f1ef03a3d7c646dd8f4105092cecf8681f96",
+      "bytes": 789
+    },
+    {
+      "path": "src/main/func_020a6fd4.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/func_020a6fd4.c",
+      "sha256": "f798b22383be1ca4dee617827826bdd648f9a8544511c2888fee6e7fbebe901d",
+      "bytes": 18234
+    },
+    {
+      "path": "src/main/func_020f87d0.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/func_020f87d0.c",
+      "sha256": "983f20ae207543e81db16a5b02a93557dddd4fe33eb4fec1f59aba11b3e26cd5",
+      "bytes": 5061
+    },
+    {
+      "path": "src/main/func_02106558.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/func_02106558.c",
+      "sha256": "f72d02b33957963b24824e6bfeae8971b01e97af337ffa19b11cb7895490e900",
+      "bytes": 5010
+    },
+    {
+      "path": "src/ov007/func_ov007_0213e440.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/ov007/func_ov007_0213e440.c",
+      "sha256": "7b5e7caf2fd8d49c4a659ca95c5c4adb85b677f641d33d1b6b1353a2e73efcca",
+      "bytes": 1535
+    }
+  ],
+  "complete_framework_init_bridge": [
+    {
+      "path": "src/main/UiObj_Create.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/UiObj_Create.c",
+      "sha256": "ea3c3ff3e0c04ca29c2d5fb6b412dfa4bd6799889786c0387273ff7bbf48e0d6"
+    },
+    {
+      "path": "src/main/UiObj_InitRecord.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/UiObj_InitRecord.c",
+      "sha256": "86906819a462075f2fe375a9ce02aa4e8b762b0a743cd61e95a947810017b134"
+    },
+    {
+      "path": "src/main/UiObj_CallHandler.c",
+      "copy": "clan_pub_extra_01_independent_sources/src/main/UiObj_CallHandler.c",
+      "sha256": "3d34c52b7b0979e796d5b54ea9b0ecaed8d9d9ed8ca5d15a3c855bad15df2a3e"
+    }
+  ],
+  "snapshot_bytes": 536,
+  "working_prefix_bytes": 32,
+  "entry_stride": 124,
+  "entry_records_in_snapshot": 4,
+  "source_identifier_aliases": [
+    {
+      "path": "src/main/func_0206b758.c",
+      "sha256": "9f68418a5b10d508fdad90b51bbdf5e7adcc949da4f98c0b5b96508996942bd2",
+      "projected_sha256": "6b8f71dfede0437c0f9fdf726ee37a1d292db0495836e1af80625a697b1ed83f",
+      "identifier_edits": 4,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/main/func_0206b928.c",
+      "sha256": "feb07865dcf5f48f57930bf4b65c913e1703d965c7e46bdde92cb9e9c5fe6ad8",
+      "projected_sha256": "a6f8cc85d7ec249405bc442122e6f1222b638ed448e41f7753ea6c21ca72414d",
+      "identifier_edits": 2,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/main/func_0206bcec.c",
+      "sha256": "9ba2eb0350540766a2f888e28e5ec62f8b234078f1c4ac243a0e81f1db140110",
+      "projected_sha256": "c06c04dd1a0853967a95a4ae9534be139c8923f4d19bc026f34f50e0a02824d3",
+      "identifier_edits": 3,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/main/func_0206be9c.c",
+      "sha256": "942f545506ac4c753cb5baae9124d67606cfa5e997e92f7447e533f8d0ac92cc",
+      "projected_sha256": "a5b548a80ba7a59da3d4457ff6aa743a7fc349699e152df28775ddcd997354a2",
+      "identifier_edits": 2,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/main/func_0206bf88.c",
+      "sha256": "ebf8d377b1b944d9990621b8be849bc448100223f971b2f80dce751de9af5611",
+      "projected_sha256": "55bc5956d0f26241bf80112e15914490c3ae677e7761d0552043e84477537ae0",
+      "identifier_edits": 2,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/main/func_0206bfec.c",
+      "sha256": "d4fea076bc2ed6a448f4d982d9d5f1ef03a3d7c646dd8f4105092cecf8681f96",
+      "projected_sha256": "0ec83d5341fe05a1797a6de9a296e5da04132724d7f77af2ac49844546238147",
+      "identifier_edits": 3,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/main/func_020a6fd4.c",
+      "sha256": "f798b22383be1ca4dee617827826bdd648f9a8544511c2888fee6e7fbebe901d",
+      "projected_sha256": "1e9424bbe95a319a0875b90e3f2a9e6898f3606c073a427b36593ce841af9c27",
+      "identifier_edits": 5,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/main/func_020f87d0.c",
+      "sha256": "983f20ae207543e81db16a5b02a93557dddd4fe33eb4fec1f59aba11b3e26cd5",
+      "projected_sha256": "9ddab9dd5a1139ce455aeaa79b68792523dc236555818860cfc2a76175c3e4c3",
+      "identifier_edits": 8,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/main/func_02106558.c",
+      "sha256": "f72d02b33957963b24824e6bfeae8971b01e97af337ffa19b11cb7895490e900",
+      "projected_sha256": "f1d694d1645aff5a5812f277f71f3e38402e371bc24073cd59de5bd01ee7bf15",
+      "identifier_edits": 8,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_02134b5c.c",
+      "sha256": "f036be87574b4a8ceeccf6bf0f8afe99233742ef7497d037d496468cccab3a90",
+      "projected_sha256": "c48207910cdcd7856dcf078b3e9c422c573bdebef91bc7fe120acdf7a6f0a900",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_02135158.c",
+      "sha256": "b86acfc74d5ea9d79672e14a27426d8fcc8ca19e7b2c5fbb016582e6bc32e290",
+      "projected_sha256": "93e64c3bec4e712dc50ab98d7185ec42b66853317d41bbef930329d572f72e32",
+      "identifier_edits": 3,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_02135440.c",
+      "sha256": "cd18674a410623d9d4ce35d388af39846282e352f79f08a5405ab6ac502c25ab",
+      "projected_sha256": "636a65bc6e3fc24d45a06c72d011f85395e33e120ebae445300acf6b04c46e63",
+      "identifier_edits": 3,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_02135488.c",
+      "sha256": "bedb1ef10d76cba5db2336ac931cc465c11a6d33b8d7f7ae4ba4a697dc9392d7",
+      "projected_sha256": "5153f57726d626d22411e17e35e08b3eb6442c55b8a69245174010b98e72e2de",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_021354cc.c",
+      "sha256": "0d9d06a0b738980519b96739400649e279925e3684d3d7d26e7a2d357cc66c5d",
+      "projected_sha256": "7b8e3c386d6273f3fb38b7f522d291f524e58fbad1301eb3a007bae9fe6887ec",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_0213554c.c",
+      "sha256": "8fcb56c4eaf1d8b827d90cdb499798a6b9e84cbc5acf5eed49a21d510ba321f8",
+      "projected_sha256": "ba7271f89d83b896d0d1c35e66cdf444e995aad67d9d3e79e829df6fdc2c6a75",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_0213557c.c",
+      "sha256": "12918a49c4771e609bcd30e669c3ee3de5a1049bcf84301396ea8cf9b10f8106",
+      "projected_sha256": "a30b6f97449543b16a9ce886df3406d0b632461adb85fa600e7e376e772280e6",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_02135714.c",
+      "sha256": "94684e78bd656c261e58fd64c37d68998d33ebf6f7f7ab71d9c880c86d3d5901",
+      "projected_sha256": "f5ffd48cfd073fe5c791eed0be7c02614f3c47dfb2ffc7f65ebdcd259a479cab",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_0213575c.c",
+      "sha256": "aa236eeb3fb7bb153232a46484306e2d37c09d0cb6d8376896f83090b3e8b567",
+      "projected_sha256": "4399dd3edfba7a01df5600529be4546a4e04e6056c03e13cbb80fd8556806793",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_021357cc.c",
+      "sha256": "a1806f05f3d05a99052c04ae203d3ad9c80bdf2e47049d1240c0e70c9bb97430",
+      "projected_sha256": "c21e853948f0cfa976c1755e1da7eb70c53c6fe22158a04967e9d31e54a53d22",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_02135800.c",
+      "sha256": "1310f5fcf01d7b5133da0ca4705945ca00792e5329c705da2dae8dbcfd9f4cea",
+      "projected_sha256": "ce74686cb28191c82c02d6c3fc3151d42f17765cca361e8b5848b15eab37e2d0",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_021358a0.c",
+      "sha256": "0aa381a6a8ddf3c6d747f0f0fe4d6b9dee76ae499e2e0a6fef73af5efa72cb38",
+      "projected_sha256": "3d49725e1bea2365eff4fb7d30549a00fd5250985007eae1c37205fd75eab4d1",
+      "identifier_edits": 1,
+      "no_other_byte_changes": true
+    },
+    {
+      "path": "src/ov007/func_ov007_0213e440.c",
+      "sha256": "7b5e7caf2fd8d49c4a659ca95c5c4adb85b677f641d33d1b6b1353a2e73efcca",
+      "projected_sha256": "301fe6f69cbc019f1dbb8f17784ec6773f4db5375796ff559355609d2cc7bfca",
+      "identifier_edits": 2,
+      "no_other_byte_changes": true
+    }
+  ],
+  "affected_C": 22,
+  "source_identifier_edits": 55,
+  "moves": 12,
+  "strict_inverse_and_nonidentifier_bytes_exact": true,
+  "frozen_history_content_objects_verified": 414,
+  "prior_direct_decision_hold_or_scope_owner_rows": [],
+  "unqualified_same_address_ambiguities": [],
+  "canonical_rows_at_frozen_acf0": 3007,
+  "registry_rows_at_frozen_acf0": 3198,
+  "all_canonical_drop_rows_included": true,
+  "later_Root_reported_HEAD": "95ce5a8e",
+  "later_gate_pending_not_labelled_gated": true,
+  "later_nonfunction_symbol_delta": [
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "before_sha256": "32c2c092ac96adf5e1f9c533d71a8812423be3b04c58a2bfcfd60b88898f5b1e",
+      "current_sha256": "9906a51cf55e8e76dd6e38e386dc6225efd630d9bb095dca1c00a5a2d6c5e1ae",
+      "nonfunction_changes": [
+        {
+          "old": [
+            "data_02128a3c kind:bss addr:0x02128a3c"
+          ],
+          "new": [
+            "gEfxAudioArchiveCache kind:bss addr:0x02128a3c",
+            "data_02128b5c kind:bss addr:0x02128b5c"
+          ]
+        }
+      ]
+    }
+  ],
+  "later_registry_rows": 3199,
+  "later_canonical_rows": 3008,
+  "later_registry_append": [
+    "data_02128a3c gEfxAudioArchiveCache"
+  ],
+  "all_ClanPub_sources_and10callers_stable_by_Root_full7711_delta_audit_no_replay": true,
+  "current_casefold_source_sidecar_directory_object_collisions": 0,
+  "fixes": [
+    {
+      "kind": "reason_only",
+      "symbol": "func_ov007_02135800",
+      "note": "Raw scratch stride/count wording;fixedsix helper and zero-count no initialization,not guaranteed result beyondsix."
+    }
+  ],
+  "name_or_action_fixes": [],
+  "holds_preserved": 6,
+  "new_globals": 0,
+  "new_Clang_native_build_source_proposal_Git_cache_mutations": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

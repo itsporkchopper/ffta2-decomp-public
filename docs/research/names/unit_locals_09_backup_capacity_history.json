@@ -1,0 +1,15 @@
+{
+  "status": "ADDITIVE_PREPROPOSAL_361_TO362_BY_ONE_PROVED_FULL_CAPACITY_BACKUP_STORAGE_ROLE",
+  "earlier_draft": {
+    "path": "unit_locals_09_drafts/01_twelve_byte_backup_held/unit_locals_09_plan_draft01.json",
+    "sha256": "85e8f086597f561f7617a1e3e9bfb7e51ddaa314326ee32a3434ba584352e40f",
+    "bindings": 361
+  },
+  "new_binding": "RunActionPresentation W.a u8[12] -> equipmentBackupStorage",
+  "primary_proof": {
+    "path": "unit_locals_09_backup_capacity_proof.json",
+    "sha256": "001c79e3ce40a50e58897e2b7e37a6cfe9f5874ad824f5a841fb526fa5e83307"
+  },
+  "producer_consumer_scope": "Two synchronous copies of10 bytes;all local workspace refs member-only;last2capacity bytes provablyunused,notunclassifiedpayload.",
+  "proposals_or_Clang_variants": 0
+}

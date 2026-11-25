@@ -80,3 +80,7 @@ output; independent semantic review establishes whether the names are right.
 [Item Info stat tilemap pointers](evidence-2026-11-25-item-info-stat-tilemap-pointers.md) records the 84 byte member view, the automatic 96 byte interval, and the three original relocations.
 
 [EFX audio archive cache boundary](evidence-2026-11-25-efx-audio-archive-cache.md) records the 288 byte cache and its four unnamed trailing bytes, with [dsd export evidence](efx_archive_cache_boundary_01_dsd_fixture.json).
+
+[Battle action and visual bindings](evidence-2026-11-25-battle-action-visual-bindings.md) records 359 primary names and six linked tags. The [declaration map](unit_locals_09_map.tsv) gives each exact scope.
+
+[Clan Pub window and entry operations](evidence-2026-11-25-clan-pub.md) records 12 accepted names, six open functions and the [evaluation count correction](clan_pub_extra_01_independent_erratum.json).

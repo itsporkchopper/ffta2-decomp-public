@@ -1,0 +1,225 @@
+{
+  "status": "PASS",
+  "decision": "approve",
+  "approved_functions": 12,
+  "globals": 0,
+  "holds_preserved": 6,
+  "blockers": [],
+  "approved_exact_input": {
+    "path": "clan_pub_extra_01_independent_reviewed.tsv",
+    "sha256": "63d2c92db0c5ffe1152610fa694015076fb85a65922acaa5ff1e33aa79f8ef83",
+    "bytes": 2955
+  },
+  "original_frozen_input": {
+    "path": "clan_pub_extra_01_out.tsv",
+    "sha256": "304f89617fa4eb34a6ec3a78fa7c3d75427391fbe18d25ab334c8bf5932ad22c",
+    "bytes": 2843
+  },
+  "name_kind_action_order_changes": 0,
+  "reason_only_fixes": 1,
+  "rows": [
+    {
+      "kind": "func",
+      "old": "func_ov007_02134b5c",
+      "new": "ClanPub_ProcessState",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Own full state machine and callback34580 establish requested-state return versus installed state; no state-code policy assigned."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_02135158",
+      "new": "ClanPub_HandleMessage",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Messages1/7/5/8/6/2 close initialization/restoration, showing, state processing, closed flag and resource/task/singleton cleanup."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_02135440",
+      "new": "ClanPub_Create",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Verified factory and actual framework receiver allocate/init0x2e0 with callback; unwritten args0 and callback declaration mismatch retained."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_02135488",
+      "new": "ClanPub_GetCloseStatus",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Closed flag/result bit and absent path establish exact0/1/2 status without accept/cancel labels."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_021354cc",
+      "new": "ClanPub_CopySnapshot",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Creation restore and external saved buffers establish complete0x218 snapshot contract, not whole-object persistence."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_0213554c",
+      "new": "ClanPub_DestroyIfClosed",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Only present singleton plus closed bit reaches destruction; other paths unchanged."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_0213557c",
+      "new": "ClanPub_CopyEntryPrefixes",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Matching owner, existing entry count, signed maximum,32-byte source/destination prefixes and124 stride establish operation."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_02135714",
+      "new": "ClanPub_GetSelectedEntryIndex",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Raw selection byte is the byte used by checked selected-entry accessor; absent return0 retained."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_0213575c",
+      "new": "ClanPub_CopyWorkingEntrySlots",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Separate32-byte working record has six slot words; returned count saved before optional refresh."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_021357cc",
+      "new": "ClanPub_SetWorkingEntrySlots",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Idx=-1 setter targets working record; zero-ID no-op and signed-count quirks retained."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_02135800",
+      "new": "ClanPub_CopySlotEvaluationCodes",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": true,
+      "independent_contract": "Fixed-six evaluator and raw signed scratch-copy loop establish generic evaluation codes; exact reason corrected."
+    },
+    {
+      "kind": "func",
+      "old": "func_ov007_021358a0",
+      "new": "ClanPub_HasValueInOtherEntries",
+      "action": "fix",
+      "decision": "approve",
+      "reason_fix": false,
+      "independent_contract": "Nonzero queried value is tested across six words of each nonselected124-byte entry; no slot reservation or value classification."
+    }
+  ],
+  "fix": [
+    {
+      "symbol": "func_ov007_02135800",
+      "scope": "fifth-column evidence text only",
+      "erratum": {
+        "path": "clan_pub_extra_01_independent_erratum.json",
+        "sha256": "d0ea312ab508f6b5f282091eceebc7ae122891309fd03dd3914b0027a8aeefc9",
+        "bytes": 2575
+      }
+    }
+  ],
+  "drop": [],
+  "evidence": {
+    "out.tsv": {
+      "path": "clan_pub_extra_01_out.tsv",
+      "sha256": "304f89617fa4eb34a6ec3a78fa7c3d75427391fbe18d25ab334c8bf5932ad22c",
+      "bytes": 2843
+    },
+    "independent_reviewed.tsv": {
+      "path": "clan_pub_extra_01_independent_reviewed.tsv",
+      "sha256": "63d2c92db0c5ffe1152610fa694015076fb85a65922acaa5ff1e33aa79f8ef83",
+      "bytes": 2955
+    },
+    "unresolved.tsv": {
+      "path": "clan_pub_extra_01_unresolved.tsv",
+      "sha256": "f5c15ee83fab848b81a88b9c6b2a3ba0fc8d5011c9855aff72aa6e490ca7c0e1",
+      "bytes": 1384
+    },
+    "final_metadata.json": {
+      "path": "clan_pub_extra_01_final_metadata.json",
+      "sha256": "f16366f7185152656cf8f047cc2856943d83740d7651db758bdfb88ccaa1554e",
+      "bytes": 1800
+    },
+    "inventory.tsv": {
+      "path": "clan_pub_extra_01_inventory.tsv",
+      "sha256": "399c160f593b64234bfae02637285ab05be8c47a0a31fe21d41c83c058b02256",
+      "bytes": 8692
+    },
+    "evidence.md": {
+      "path": "clan_pub_extra_01_evidence.md",
+      "sha256": "cbe73d17e55c0c619689e29c764b180abf4288fb38baf53d30a731ef94763114",
+      "bytes": 9095
+    },
+    "proofs.json": {
+      "path": "clan_pub_extra_01_proofs.json",
+      "sha256": "61f70048c3f44f872ecbcaed3cbc9da2bcec3830c0cc2c3f8074cd6c03752f41",
+      "bytes": 2116835
+    },
+    "independent_proofs.json": {
+      "path": "clan_pub_extra_01_independent_proofs.json",
+      "sha256": "a96e19a1e82c44b325cd83819a700d9d269c718372fce28d3536be940ca301fb",
+      "bytes": 67521
+    },
+    "independent_ABI_inputs.json": {
+      "path": "clan_pub_extra_01_independent_ABI_inputs.json",
+      "sha256": "81025fb607703645fdedae31092a8feb228d22bc21154821e1f66d2d697c8c3d",
+      "bytes": 4360
+    },
+    "independent_ABI_closure.json": {
+      "path": "clan_pub_extra_01_independent_ABI_closure.json",
+      "sha256": "c475ce3a7306801882a2046da927708ada4a8e92599ae067ab86617122472fc7",
+      "bytes": 2442
+    },
+    "independent_stage_acf0ccc7.json": {
+      "path": "clan_pub_extra_01_independent_stage_acf0ccc7.json",
+      "sha256": "97bd2edaf4a83739bc55cde9bd9f2a22a215e91f3c0f9b8b16e3ef2eb8897861",
+      "bytes": 1265830
+    },
+    "independent_erratum.json": {
+      "path": "clan_pub_extra_01_independent_erratum.json",
+      "sha256": "d0ea312ab508f6b5f282091eceebc7ae122891309fd03dd3914b0027a8aeefc9",
+      "bytes": 2575
+    },
+    "independent_erratum.md": {
+      "path": "clan_pub_extra_01_independent_erratum.md",
+      "sha256": "a4b86940301e33aaaeac67a8ca69fc5f8747827ccc6d3e4af0622dd83db12c5d",
+      "bytes": 895
+    },
+    "additional_root_briefs.json": {
+      "path": "clan_pub_extra_01_additional_root_briefs.json",
+      "sha256": "dc694dbaeb1dbdad1e4577d62a6078e532bf78ff244a2c05480b9734babc729f",
+      "bytes": 2576
+    }
+  },
+  "scope_limit": "Component naming approval only. Root applies exact reviewed aliases and retains all source/prototype/type/ABI/logic/quirks; checkpoint full ROM gate remains separate.",
+  "stage_truth": "Full-tree/config/history frozen at coordinator-reported acf0ccc7. Later95ce5a8e EFX-only delta separately checked, ClanPub31+10callers unchanged. Later Unit09 scope reported applied by Root; candidate/support source disjointness remains Root integration responsibility, not a relabelled historical source capture.",
+  "review_execution_history": [
+    "Initial independent checker stopped before proof output on padded-hex string comparison; corrected integer comparison passed (no source/compiler variant).",
+    "Original ABI disassembly and additional11 Root matched receipts now close remaining framework/caller concern. No additional compiler or source-cohort replay."
+  ],
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

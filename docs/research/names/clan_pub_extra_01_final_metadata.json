@@ -1,0 +1,47 @@
+{
+  "status": "FROZEN_AUTHOR12_PROPOSED6_HELD_PENDING_INDEPENDENT_REVIEW",
+  "initial_candidates": 18,
+  "proposed_functions": 12,
+  "held_functions": 6,
+  "new_globals": 0,
+  "current_complete_C_models": 31,
+  "current_models_exact_shared37": true,
+  "original_images": 21,
+  "qualified_original_branch_and_literal_words": 207,
+  "affected_source_containers": 22,
+  "identifier_edits": 55,
+  "source_moves": 12,
+  "current_registry": 3198,
+  "current_canonical": 3007,
+  "actual_namespace_stage": "Shared37 source for31 models remains exact;namespace observed with UI6 six and ItemInfo member-view one aliases applied.",
+  "core": {
+    "clan_pub_extra_01_evidence.md": {
+      "path": "clan_pub_extra_01_evidence.md",
+      "sha256": "cbe73d17e55c0c619689e29c764b180abf4288fb38baf53d30a731ef94763114"
+    },
+    "clan_pub_extra_01_out.tsv": {
+      "path": "clan_pub_extra_01_out.tsv",
+      "sha256": "304f89617fa4eb34a6ec3a78fa7c3d75427391fbe18d25ab334c8bf5932ad22c"
+    },
+    "clan_pub_extra_01_prepare.py": {
+      "path": "clan_pub_extra_01_prepare.py",
+      "sha256": "e1dff99e21cd5a43f4e77905f314c3a77da5950c59aeb880b5e5091c70931a15"
+    },
+    "clan_pub_extra_01_proofs.json": {
+      "path": "clan_pub_extra_01_proofs.json",
+      "sha256": "61f70048c3f44f872ecbcaed3cbc9da2bcec3830c0cc2c3f8074cd6c03752f41"
+    },
+    "clan_pub_extra_01_unresolved.tsv": {
+      "path": "clan_pub_extra_01_unresolved.tsv",
+      "sha256": "f5c15ee83fab848b81a88b9c6b2a3ba0fc8d5011c9855aff72aa6e490ca7c0e1"
+    }
+  },
+  "inventory": {
+    "path": "clan_pub_extra_01_inventory.tsv",
+    "sha256": "399c160f593b64234bfae02637285ab05be8c47a0a31fe21d41c83c058b02256",
+    "artifacts": 71
+  },
+  "compiler_invocations": 0,
+  "production_mutations": 0,
+  "no_final_independent_or_application_approval": true
+}

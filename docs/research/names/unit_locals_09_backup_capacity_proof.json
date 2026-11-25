@@ -1,0 +1,224 @@
+{
+  "status": "BOUNDED_FULL12_BYTE_BACKUP_CAPACITY_ROLE_SUPPORTED_WITH10_BYTE_PAYLOAD_AND2_PROVABLY_UNUSED_BYTES",
+  "owner": "BattleVisual_RunActionPresentation",
+  "source_sha256": "5a5a3e5fe218af6d1ed81fe584f6f92e40e2c8c5f1630574920a12d22bd9a0ed",
+  "raw_AST": {
+    "path": "unit_extra_08_analysis/func_020812dc_proposed.json",
+    "sha256": "3003a1dbf94bf71cb99e1410374154b6787daf18ba9b2a8b17c3e5e40687c15a",
+    "invocation": "unit_extra_08_analysis/func_020812dc_proposed_ast_invocation.json",
+    "invocation_sha256": "dec22194450099d603141f8a1e208b58a1d474b72fd1681b73064add0e5c1c2f",
+    "source_path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_08_hypothetical/src/main/BattleVisual_RunActionPresentation.c",
+    "actual_protocol_script_sha256": "3fbd2da16d21ce1c0b007dc6f3ea2f2722440f48c049dcac42f0fb3a6a04884f",
+    "current_source_header_compiler_backend_flags_exact": true
+  },
+  "field": {
+    "owner": "BattleVisual_RunActionPresentation",
+    "path": "src/main/BattleVisual_RunActionPresentation.c",
+    "declaration_id": "0x7f319fa20",
+    "kind": "FieldDecl",
+    "old": "a",
+    "offset": 325,
+    "line": 6,
+    "type": {
+      "qualType": "u8[12]"
+    },
+    "function": null,
+    "record_id": "0x7f319f918",
+    "record": "W",
+    "isBitfield": false,
+    "ownedTagDecl_ids": []
+  },
+  "workspace_declaration": {
+    "owner": "BattleVisual_RunActionPresentation",
+    "path": "src/main/BattleVisual_RunActionPresentation.c",
+    "declaration_id": "0x7f31a3960",
+    "kind": "VarDecl",
+    "old": "w",
+    "offset": 1235,
+    "line": 31,
+    "type": {
+      "qualType": "W",
+      "typeAliasDeclId": "0x7f319fbd8"
+    },
+    "function": "BattleVisual_RunActionPresentation",
+    "record_id": null,
+    "record": null,
+    "isBitfield": false,
+    "ownedTagDecl_ids": []
+  },
+  "field_declared_capacity_bytes": 12,
+  "actual_payload_bytes": 10,
+  "unconsumed_capacity_byte_offsets": [
+    10,
+    11
+  ],
+  "all_direct_field_references": [
+    {
+      "range": {
+        "begin": {
+          "offset": 1513,
+          "col": 37,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 1515,
+          "col": 39,
+          "tokLen": 1
+        }
+      },
+      "argument_index": 1,
+      "callee": "MI_CpuCopy8",
+      "copy_length": 10,
+      "whole_call_range": {
+        "begin": {
+          "offset": 1485,
+          "line": 41,
+          "col": 9,
+          "tokLen": 11
+        },
+        "end": {
+          "offset": 1520,
+          "col": 44,
+          "tokLen": 1
+        }
+      }
+    },
+    {
+      "range": {
+        "begin": {
+          "offset": 2675,
+          "col": 22,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 2677,
+          "col": 24,
+          "tokLen": 1
+        }
+      },
+      "argument_index": 0,
+      "callee": "MI_CpuCopy8",
+      "copy_length": 10,
+      "whole_call_range": {
+        "begin": {
+          "offset": 2662,
+          "line": 82,
+          "col": 9,
+          "tokLen": 11
+        },
+        "end": {
+          "offset": 2697,
+          "col": 44,
+          "tokLen": 1
+        }
+      }
+    }
+  ],
+  "all_workspace_references": [
+    {
+      "range": {
+        "begin": {
+          "offset": 1513,
+          "col": 37,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 1513,
+          "col": 37,
+          "tokLen": 1
+        }
+      },
+      "member": "a",
+      "parent_member_id": "0x7f319fa20"
+    },
+    {
+      "range": {
+        "begin": {
+          "offset": 1620,
+          "col": 18,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 1620,
+          "col": 18,
+          "tokLen": 1
+        }
+      },
+      "member": "b",
+      "parent_member_id": "0x7f319fb30"
+    },
+    {
+      "range": {
+        "begin": {
+          "offset": 1660,
+          "col": 26,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 1660,
+          "col": 26,
+          "tokLen": 1
+        }
+      },
+      "member": "b",
+      "parent_member_id": "0x7f319fb30"
+    },
+    {
+      "range": {
+        "begin": {
+          "offset": 1822,
+          "col": 55,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 1822,
+          "col": 55,
+          "tokLen": 1
+        }
+      },
+      "member": "b",
+      "parent_member_id": "0x7f319fb30"
+    },
+    {
+      "range": {
+        "begin": {
+          "offset": 2150,
+          "col": 20,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 2150,
+          "col": 20,
+          "tokLen": 1
+        }
+      },
+      "member": "b",
+      "parent_member_id": "0x7f319fb30"
+    },
+    {
+      "range": {
+        "begin": {
+          "offset": 2675,
+          "col": 22,
+          "tokLen": 1
+        },
+        "end": {
+          "offset": 2675,
+          "col": 22,
+          "tokLen": 1
+        }
+      },
+      "member": "a",
+      "parent_member_id": "0x7f319fa20"
+    }
+  ],
+  "no_whole_workspace_address_escape": true,
+  "no_backup_field_escape_beyond_synchronous_MI_CpuCopy8": true,
+  "exact_asm_MI_CpuCopy8_model_receipt": "unit_extra_08_current_models.json:MI_CpuCopy8 registered assembly and exact original148 envelopes;length10 is honored without retainingpointer.",
+  "other_workspace_member_b_starts_at12_and_receives_complete160_byte_prepared_resource_object": true,
+  "proposed_narrow_name": "equipmentBackupStorage",
+  "scope": "All12 bytes are declared storage capacity for the saved10-byte five-u16 unit equipment payload;name makes no12-byte equipment/payload claim. Unused2bytes remain uninitialized and uncopied.",
+  "no_source_type_size_expression_or_initialization_changes": true,
+  "no_proposal_or_Clang_run": true,
+  "script_sha256": "145c33051ba1982fa8a45b98eb70d04b15d93e75286aa906019caadcad33901b"
+}

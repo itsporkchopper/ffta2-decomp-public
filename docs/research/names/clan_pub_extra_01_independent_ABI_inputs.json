@@ -1,0 +1,96 @@
+{
+  "status": "PINNED_ORIGINAL_MODULE_QUALIFIED_CRITICAL_ABI_DISASSEMBLIES_NO_COMPILER",
+  "records": [
+    {
+      "name": "func_ov007_02135440",
+      "module": "ov007",
+      "start": 34821184,
+      "end": 34821256,
+      "ROM_sha256": "b581125c1ba8ee2011d5c541a791149551814026c7cea17d3f9b72244363ef94",
+      "binary": "clan_pub_extra_01_independent_ABI/func_ov007_02135440.bin",
+      "disassembly": "clan_pub_extra_01_independent_ABI/func_ov007_02135440.asm.txt",
+      "disassembly_sha256": "6bb5d5fcf0dd0546e32bde9eaf00a27920cbbf2e44ac8f4224180b58d30c60b6"
+    },
+    {
+      "name": "func_ov007_02135488",
+      "module": "ov007",
+      "start": 34821256,
+      "end": 34821324,
+      "ROM_sha256": "77763a634404c661224dee119bc2451c573bd4fbaf4aa526805a3737c8d1e051",
+      "binary": "clan_pub_extra_01_independent_ABI/func_ov007_02135488.bin",
+      "disassembly": "clan_pub_extra_01_independent_ABI/func_ov007_02135488.asm.txt",
+      "disassembly_sha256": "13b23727247c957decf800694233f36d1c7403b2e74528f89eb85c00b3d8df9b"
+    },
+    {
+      "name": "func_ov007_021354cc",
+      "module": "ov007",
+      "start": 34821324,
+      "end": 34821452,
+      "ROM_sha256": "0e6a9156da48e9ec6111551bceeadc41b261919d3a9a860d9880e5190e17621d",
+      "binary": "clan_pub_extra_01_independent_ABI/func_ov007_021354cc.bin",
+      "disassembly": "clan_pub_extra_01_independent_ABI/func_ov007_021354cc.asm.txt",
+      "disassembly_sha256": "df7f328080f3f289c304d1829d0c7aabdc3cc54f07438c861fb6823e1316b30b"
+    },
+    {
+      "name": "func_ov007_0213554c",
+      "module": "ov007",
+      "start": 34821452,
+      "end": 34821500,
+      "ROM_sha256": "60a93f2c03e803fc0266578e4e7d80cea3d5dfb1b59b8b020211b7f955d6ccf3",
+      "binary": "clan_pub_extra_01_independent_ABI/func_ov007_0213554c.bin",
+      "disassembly": "clan_pub_extra_01_independent_ABI/func_ov007_0213554c.asm.txt",
+      "disassembly_sha256": "66e15bd599318019dafd19b94cca1280ad56163a23a52198d461bbda1c993e5c"
+    },
+    {
+      "name": "func_ov007_0213557c",
+      "module": "ov007",
+      "start": 34821500,
+      "end": 34821616,
+      "ROM_sha256": "c7caa03b737c7c8a4b60ca50c1b4e2315be06f3461ff2b91ce06212d576eb072",
+      "binary": "clan_pub_extra_01_independent_ABI/func_ov007_0213557c.bin",
+      "disassembly": "clan_pub_extra_01_independent_ABI/func_ov007_0213557c.asm.txt",
+      "disassembly_sha256": "d8e5d93655ff90d192709f59d6e69486d9c0eedc752079375f87b477f3c15aa2"
+    },
+    {
+      "name": "func_ov007_0213575c",
+      "module": "ov007",
+      "start": 34821980,
+      "end": 34822092,
+      "ROM_sha256": "13e2e35d1d071e6127f14ee7228bc70b0c350cd32a01fb8382b2d85694809ae1",
+      "binary": "clan_pub_extra_01_independent_ABI/func_ov007_0213575c.bin",
+      "disassembly": "clan_pub_extra_01_independent_ABI/func_ov007_0213575c.asm.txt",
+      "disassembly_sha256": "e1c012259be5eacb05393b1c4716bfe22fd68038856ebfae59e8e7bc11868926"
+    },
+    {
+      "name": "func_ov007_021357cc",
+      "module": "ov007",
+      "start": 34822092,
+      "end": 34822144,
+      "ROM_sha256": "1d005e9ed943d167273f7e6a7f766b4b922f8d00b7d7173e2a66e4c2b5c08c62",
+      "binary": "clan_pub_extra_01_independent_ABI/func_ov007_021357cc.bin",
+      "disassembly": "clan_pub_extra_01_independent_ABI/func_ov007_021357cc.asm.txt",
+      "disassembly_sha256": "02ec492768b8080358c337853c45a8c4c645aff080b75915c105d344a9ae9237"
+    },
+    {
+      "name": "func_ov007_02135800",
+      "module": "ov007",
+      "start": 34822144,
+      "end": 34822260,
+      "ROM_sha256": "4521af634b24351396bc9fbbe18fa9e385757d579451a3760f9f0088f6d7cef7",
+      "binary": "clan_pub_extra_01_independent_ABI/func_ov007_02135800.bin",
+      "disassembly": "clan_pub_extra_01_independent_ABI/func_ov007_02135800.asm.txt",
+      "disassembly_sha256": "aee546dd055d71aa6a59548053e24fa494ae0743db8ae22ffb4abc3727596eac"
+    },
+    {
+      "name": "func_020f560c",
+      "module": "main",
+      "start": 34559500,
+      "end": 34559512,
+      "ROM_sha256": "cf9abbab3ff0f9fb7bb17dffe211cc1bc1a00990395a9c6c8d67ef05b9158ac6",
+      "binary": "clan_pub_extra_01_independent_ABI/func_020f560c.bin",
+      "disassembly": "clan_pub_extra_01_independent_ABI/func_020f560c.asm.txt",
+      "disassembly_sha256": "9e7499e42e2fd547cc936e02da4779a444120e279890eb2c895b1a4f0949a86a"
+    }
+  ],
+  "new_Clang_MWCC_native_Git_build_commands": 0
+}

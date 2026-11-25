@@ -1,0 +1,1085 @@
+{
+  "status": "ADDITIVE_METADATA_PRECISION_NO_NAME_SOURCE_OR_COMPILER_CHANGE",
+  "frozen_inputs": {
+    "unit_locals_09_semantic_plan02.json": "f19fe16a4a2823f49f7faee671e93cb000ee67460b5a6fba81ca2616ce0600aa",
+    "unit_locals_09_macro_capture_plan02.json": "7a1cedc3d57cfd112e02632bd9e86bb43e76c6edb95a00ccb17dae3f21f99d1e",
+    "unit_locals_09_early_component02.json": "9797cf76ebad46eb86e1b89c5cc6f8bdd4334f08a3fc7a5001d377f13645fdde",
+    "unit_locals_09_bounded_macro_request02.json": "dd0161d4f6982871d60efca9b8e2758138542128fa2f17549a3c9f58266aefa9"
+  },
+  "legacy_flag": "macro_argument:false is an incomplete author convenience flag and MUST NOT be interpreted as the actual nested Clang isMacroArgExpansion value.",
+  "actual_Clang_field": "For all76 invocation/operand records, range.begin.expansionLoc.isMacroArgExpansion and range.end.expansionLoc.isMacroArgExpansion are both true.",
+  "correct_semantic_classification": "The existing selected_invocation_operand_records classification is correct: these76 are invocation operands,not56 physical private macro-definition capture token edits.",
+  "corrected_record_count": 76,
+  "records": [
+    {
+      "record_index": 0,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 1,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 2,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 3,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 4,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 5,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 6,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 7,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 8,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 9,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 10,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 11,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 9253,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 12,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a31bdf40",
+      "spelling_offset": 9536,
+      "old": "f10",
+      "new": "unit",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 13,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c960",
+      "spelling_offset": 9531,
+      "old": "r11",
+      "new": "firstLink",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 14,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c848",
+      "spelling_offset": 9936,
+      "old": "r4",
+      "new": "visualDefinition",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 15,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 16,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 17,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 18,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 19,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 20,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 21,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 22,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 23,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 24,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 25,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 26,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 27,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 28,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c520",
+      "spelling_offset": 10051,
+      "old": "le1",
+      "new": "initialEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 29,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c848",
+      "spelling_offset": 10161,
+      "old": "r4",
+      "new": "visualDefinition",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 30,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c848",
+      "spelling_offset": 10354,
+      "old": "r4",
+      "new": "visualDefinition",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 31,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 32,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 33,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 34,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 35,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 36,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 37,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 38,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 39,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 40,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 41,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 42,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c090",
+      "spelling_offset": 10616,
+      "old": "ly",
+      "new": "scriptState",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 43,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 44,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 45,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 46,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 47,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 48,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 49,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 50,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 51,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 52,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 53,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 54,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 55,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 56,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c5b0",
+      "spelling_offset": 12436,
+      "old": "le2",
+      "new": "cueEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 57,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c848",
+      "spelling_offset": 12546,
+      "old": "r4",
+      "new": "visualDefinition",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 58,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c848",
+      "spelling_offset": 12718,
+      "old": "r4",
+      "new": "visualDefinition",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 59,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c848",
+      "spelling_offset": 13515,
+      "old": "r4",
+      "new": "visualDefinition",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 60,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c848",
+      "spelling_offset": 13781,
+      "old": "r4",
+      "new": "visualDefinition",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 61,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c848",
+      "spelling_offset": 14047,
+      "old": "r4",
+      "new": "visualDefinition",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 62,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 63,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 64,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 65,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 66,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 67,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 68,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 69,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 70,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 71,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 72,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 73,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 74,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    },
+    {
+      "record_index": 75,
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "declaration_id": "0x9a382c640",
+      "spelling_offset": 17048,
+      "old": "le3",
+      "new": "finalEffectRequest",
+      "recorded_legacy_macro_argument": false,
+      "actual_nested_isMacroArgExpansion": {
+        "begin": true,
+        "end": true
+      },
+      "corrected_Clang_macro_argument": true
+    }
+  ],
+  "private_definition_counts_unchanged": {
+    "tokens": 56,
+    "expanded_reference_records": 277
+  },
+  "originals_immutable": true,
+  "no_names_source_proposals_or_compiler_changes": true
+}

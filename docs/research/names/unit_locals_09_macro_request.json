@@ -1,0 +1,1314 @@
+{
+  "status": "BOUNDED_PRIVATE_IDENTIFIER_TOKEN_PERMISSION_REQUEST_NO_PERMISSION_OR_PROPOSAL_IMPLIED",
+  "semantic_plan02_sha256": "f19fe16a4a2823f49f7faee671e93cb000ee67460b5a6fba81ca2616ce0600aa",
+  "capture_plan02_sha256": "7a1cedc3d57cfd112e02632bd9e86bb43e76c6edb95a00ccb17dae3f21f99d1e",
+  "source_macro_count": 6,
+  "source_macros": [
+    {
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "macro": "YIELD",
+      "definition_start": 4777,
+      "definition_end": 4811,
+      "definition_sha256": "842aeda7d4e4dc72164ba573c6b6b8197fcb98bfefbe6e049b5a658803e38a8a",
+      "definition": "#define YIELD(n) (ctx->vt->fc(n))\n",
+      "formals": [
+        "n"
+      ],
+      "only_requested_token_edits": [
+        {
+          "source_offset": 4804,
+          "declaration_id": "0x9a31ba8d8",
+          "old": "fc",
+          "new": "yield",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31ba548",
+          "type": {
+            "qualType": "void (*)(u32)"
+          },
+          "actual_expansions": 28,
+          "expanded_reference_records": 28,
+          "distinct_outer_expansion_locations": [
+            9522,
+            9747,
+            9930,
+            9957,
+            10155,
+            10182,
+            10348,
+            10811,
+            12540,
+            12567,
+            12712,
+            13509,
+            13775,
+            14041,
+            16316,
+            17179,
+            17363,
+            17524,
+            17698,
+            17759,
+            17789,
+            17922,
+            18105,
+            18408
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 4800,
+          "declaration_id": "0x9a31bac88",
+          "old": "vt",
+          "new": "task",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31ba9f8",
+          "type": {
+            "qualType": "Vt *"
+          },
+          "actual_expansions": 28,
+          "expanded_reference_records": 28,
+          "distinct_outer_expansion_locations": [
+            9522,
+            9747,
+            9930,
+            9957,
+            10155,
+            10182,
+            10348,
+            10811,
+            12540,
+            12567,
+            12712,
+            13509,
+            13775,
+            14041,
+            16316,
+            17179,
+            17363,
+            17524,
+            17698,
+            17759,
+            17789,
+            17922,
+            18105,
+            18408
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 4795,
+          "declaration_id": "0x9a31cee00",
+          "old": "ctx",
+          "new": "battleContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Ctx *"
+          },
+          "actual_expansions": 28,
+          "expanded_reference_records": 28,
+          "distinct_outer_expansion_locations": [
+            9522,
+            9747,
+            9930,
+            9957,
+            10155,
+            10182,
+            10348,
+            10811,
+            12540,
+            12567,
+            12712,
+            13509,
+            13775,
+            14041,
+            16316,
+            17179,
+            17363,
+            17524,
+            17698,
+            17759,
+            17789,
+            17922,
+            18105,
+            18408
+          ],
+          "all_current_targets_and_types_verified": true
+        }
+      ],
+      "definition_token_count": 3,
+      "expanded_reference_records": 84
+    },
+    {
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "macro": "OTHER",
+      "definition_start": 4811,
+      "definition_end": 4854,
+      "definition_sha256": "1363e85de453958402a55833ec670b55d93e52eab10617dfbac0ae991cbf71c7",
+      "definition": "#define OTHER ((u8 *)ctx + 0x1b8 + 0x9c00)\n",
+      "formals": [],
+      "only_requested_token_edits": [
+        {
+          "source_offset": 4832,
+          "declaration_id": "0x9a31cee00",
+          "old": "ctx",
+          "new": "battleContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Ctx *"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            9632,
+            10498,
+            17997
+          ],
+          "all_current_targets_and_types_verified": true
+        }
+      ],
+      "definition_token_count": 1,
+      "expanded_reference_records": 3
+    },
+    {
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "macro": "WAITLOOP",
+      "definition_start": 4854,
+      "definition_end": 4999,
+      "definition_sha256": "81817c3bef22a69de45b780764a45b1b8a69a23ede7d5cfe1509328b3ed528de",
+      "definition": "#define WAITLOOP(x, LB, LC) goto LC; LB: YIELD(1); LC: if (UnitActor_IsQueueEmptyByUnit(Battle_GetContext() + 0x1b8 + 0x9c00, (x)) == 0) goto LB\n",
+      "formals": [
+        "x",
+        "LB",
+        "LC"
+      ],
+      "only_requested_token_edits": [],
+      "definition_token_count": 0,
+      "expanded_reference_records": 0
+    },
+    {
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "macro": "UNPACK",
+      "definition_start": 5000,
+      "definition_end": 5314,
+      "definition_sha256": "ec500a11cbb026be95bf5980a8152f61e89bb383c7cced452a559396bf1f4882",
+      "definition": "#define UNPACK(yy) \\\n    fA = (u8)(yy).f11a.b7; fB = (u8)(yy).f11a.b0; fC = (u8)(yy).f11a.b1; fD = (u8)(yy).f11a.b2; \\\n    fE = (u8)(yy).f11a.b3; fF = (u8)(yy).f11a.b4; fG = (u8)(yy).f11a.b5; fH = (u8)(yy).f11a.b6; \\\n    fI = (u8)(yy).f11a.b9; fJ = (u8)(yy).f11a.b10; fK = (u8)(yy).f11a.b11; fL = (u8)(yy).f11a.b8\n",
+      "formals": [
+        "yy"
+      ],
+      "only_requested_token_edits": [],
+      "definition_token_count": 0,
+      "expanded_reference_records": 0
+    },
+    {
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "macro": "BLOCKX",
+      "definition_start": 5315,
+      "definition_end": 6109,
+      "definition_sha256": "a79f590d84eefaa71d1bdd56876cd9d04d481bae93161ab9e155587d2d2afe20",
+      "definition": "#define BLOCKX(N) \\\n    if (w->f38 != 0 && ltff(a)) { \\\n        if (w->b35 == 1) { \\\n            UnitActor_SetAnimationLayerVisible(r5, a->h4, 1, 1); \\\n            UnitActor_SetAnimationLayerVisible(r5, a->h4, 2, 0); \\\n        } \\\n        if (w->b35 != 7 && w->b35 != 8) { \\\n            if (w->v12 == 0 || w->v12 > 4) { \\\n                WAITLOOP(w->f38, wa##N, wb##N); \\\n                UnitActor_QueueAnimationByUnit(w->f38, a->h4, w->b34, (u8)(((lq.f28.b1 && lq.h20 != 0) ? 0x40 : 0) | 2), 0); \\\n                if (w->v12 == 0 && lq.f28.b1 && func_02048b88(lq.h20) != 0 && rec68->h2 != 0xfffb) Sound_PlayBattleEffect(0x4c); \\\n                WAITLOOP(w->f38, wc##N, wd##N); \\\n                UnitActor_SetAnimationPaused(r5, 0); \\\n            } \\\n        } \\\n        ly.b12.b6 = 1; \\\n    }\n",
+      "formals": [
+        "N"
+      ],
+      "only_requested_token_edits": [
+        {
+          "source_offset": 5346,
+          "declaration_id": "0x9a31bb7b0",
+          "old": "f38",
+          "new": "unit",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bada8",
+          "type": {
+            "desugaredQualType": "unsigned int",
+            "qualType": "u32",
+            "typeAliasDeclId": "0x9a30bde00"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5343,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5363,
+          "declaration_id": "0x9a31cef00",
+          "old": "a",
+          "new": "resources",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "A *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5383,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5447,
+          "declaration_id": "0x9a382ca08",
+          "old": "r5",
+          "new": "actor",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "desugaredQualType": "unsigned int",
+            "qualType": "u32",
+            "typeAliasDeclId": "0x9a30bde00"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5454,
+          "declaration_id": "0x9a31bd850",
+          "old": "h4",
+          "new": "animationId",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bd738",
+          "type": {
+            "desugaredQualType": "unsigned short",
+            "qualType": "u16",
+            "typeAliasDeclId": "0x9a30bdd90"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5451,
+          "declaration_id": "0x9a31cef00",
+          "old": "a",
+          "new": "resources",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "A *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5514,
+          "declaration_id": "0x9a382ca08",
+          "old": "r5",
+          "new": "actor",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "desugaredQualType": "unsigned int",
+            "qualType": "u32",
+            "typeAliasDeclId": "0x9a30bde00"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5521,
+          "declaration_id": "0x9a31bd850",
+          "old": "h4",
+          "new": "animationId",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bd738",
+          "type": {
+            "desugaredQualType": "unsigned short",
+            "qualType": "u16",
+            "typeAliasDeclId": "0x9a30bdd90"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5518,
+          "declaration_id": "0x9a31cef00",
+          "old": "a",
+          "new": "resources",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "A *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5558,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5573,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5606,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5621,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5665,
+          "declaration_id": "0x9a31bb7b0",
+          "old": "f38",
+          "new": "unit",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bada8",
+          "type": {
+            "desugaredQualType": "unsigned int",
+            "qualType": "u32",
+            "typeAliasDeclId": "0x9a30bde00"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5662,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5737,
+          "declaration_id": "0x9a31bb7b0",
+          "old": "f38",
+          "new": "unit",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bada8",
+          "type": {
+            "desugaredQualType": "unsigned int",
+            "qualType": "u32",
+            "typeAliasDeclId": "0x9a30bde00"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5734,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5745,
+          "declaration_id": "0x9a31bd850",
+          "old": "h4",
+          "new": "animationId",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bd738",
+          "type": {
+            "desugaredQualType": "unsigned short",
+            "qualType": "u16",
+            "typeAliasDeclId": "0x9a30bdd90"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5742,
+          "declaration_id": "0x9a31cef00",
+          "old": "a",
+          "new": "resources",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "A *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5749,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5764,
+          "declaration_id": "0x9a382c120",
+          "old": "lq",
+          "new": "unitStepState",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Q",
+            "typeAliasDeclId": "0x9a31bf778"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5780,
+          "declaration_id": "0x9a31bf328",
+          "old": "h20",
+          "new": "itemId",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bece8",
+          "type": {
+            "desugaredQualType": "unsigned short",
+            "qualType": "u16",
+            "typeAliasDeclId": "0x9a30bdd90"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5777,
+          "declaration_id": "0x9a382c120",
+          "old": "lq",
+          "new": "unitStepState",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Q",
+            "typeAliasDeclId": "0x9a31bf778"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5834,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5849,
+          "declaration_id": "0x9a382c120",
+          "old": "lq",
+          "new": "unitStepState",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Q",
+            "typeAliasDeclId": "0x9a31bf778"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5879,
+          "declaration_id": "0x9a31bf328",
+          "old": "h20",
+          "new": "itemId",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bece8",
+          "type": {
+            "desugaredQualType": "unsigned short",
+            "qualType": "u16",
+            "typeAliasDeclId": "0x9a30bdd90"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5876,
+          "declaration_id": "0x9a382c120",
+          "old": "lq",
+          "new": "unitStepState",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Q",
+            "typeAliasDeclId": "0x9a31bf778"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5892,
+          "declaration_id": "0x9a3803218",
+          "old": "rec68",
+          "new": "soundGateRecord",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "R68 *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5973,
+          "declaration_id": "0x9a31bb7b0",
+          "old": "f38",
+          "new": "unit",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bada8",
+          "type": {
+            "desugaredQualType": "unsigned int",
+            "qualType": "u32",
+            "typeAliasDeclId": "0x9a30bde00"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 5970,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6040,
+          "declaration_id": "0x9a382ca08",
+          "old": "r5",
+          "new": "actor",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "desugaredQualType": "unsigned int",
+            "qualType": "u32",
+            "typeAliasDeclId": "0x9a30bde00"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6093,
+          "declaration_id": "0x9a31c0d50",
+          "old": "b6",
+          "new": "actionAnimationHandled",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31c0898",
+          "type": {
+            "desugaredQualType": "unsigned char",
+            "qualType": "u8",
+            "typeAliasDeclId": "0x9a30bdd20"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6086,
+          "declaration_id": "0x9a382c090",
+          "old": "ly",
+          "new": "scriptState",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Y",
+            "typeAliasDeclId": "0x9a31c14c8"
+          },
+          "actual_expansions": 4,
+          "expanded_reference_records": 4,
+          "distinct_outer_expansion_locations": [
+            9747,
+            9957,
+            10182,
+            12567
+          ],
+          "all_current_targets_and_types_verified": true
+        }
+      ],
+      "definition_token_count": 34,
+      "expanded_reference_records": 136
+    },
+    {
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "macro": "EBLOCK",
+      "definition_start": 6110,
+      "definition_end": 6572,
+      "definition_sha256": "50083ccc85a815ab2fd137921899cff73522d5b5e3f8c80f3da1abf06d08658b",
+      "definition": "#define EBLOCK(ee) \\\n    MI_CpuFill8(&(ee), 0, 0x30); \\\n    (ee).buf = buf124; \\\n    (ee).b0 = sp5c; \\\n    (ee).ecnt = cnt; \\\n    (ee).f0 = a->f0; \\\n    (ee).fnA = BattleVisual_PresentUnitActionStep; \\\n    (ee).qa = &lq; \\\n    (ee).fnB = BattleVisual_PresentUnitActionStep; \\\n    (ee).qb = &lq; \\\n    (ee).b10 = w->b10; \\\n    (ee).b11 = w->b11; \\\n    (ee).fl70 = fl70; \\\n    (ee).mask = func_0207f220(w); \\\n    EfxPool_CreateInstance(&(ee)); \\\n    ly.b12.b4 = 1\n",
+      "formals": [
+        "ee"
+      ],
+      "only_requested_token_edits": [
+        {
+          "source_offset": 6175,
+          "declaration_id": "0x9a31c1708",
+          "old": "buf",
+          "new": "unitSlots",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31c1538",
+          "type": {
+            "qualType": "u8 *"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6181,
+          "declaration_id": "0x9a382c350",
+          "old": "buf124",
+          "new": "unitSlots",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "u8[20]"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6200,
+          "declaration_id": "0x9a31c15f0",
+          "old": "b0",
+          "new": "unitSlot",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31c1538",
+          "type": {
+            "desugaredQualType": "unsigned char",
+            "qualType": "u8",
+            "typeAliasDeclId": "0x9a30bdd20"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6205,
+          "declaration_id": "0x9a38033c8",
+          "old": "sp5c",
+          "new": "effectUnitSlot",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "desugaredQualType": "unsigned char",
+            "qualType": "u8",
+            "typeAliasDeclId": "0x9a30bdd20"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6222,
+          "declaration_id": "0x9a31c1768",
+          "old": "ecnt",
+          "new": "unitCount",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31c1538",
+          "type": {
+            "desugaredQualType": "int",
+            "qualType": "s32",
+            "typeAliasDeclId": "0x9a31ba000"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6229,
+          "declaration_id": "0x9a3803458",
+          "old": "cnt",
+          "new": "unitCount",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "desugaredQualType": "int",
+            "qualType": "s32",
+            "typeAliasDeclId": "0x9a31ba000"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6245,
+          "declaration_id": "0x9a31c17c8",
+          "old": "f0",
+          "new": "effectHandle",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31c1538",
+          "type": {
+            "desugaredQualType": "unsigned int",
+            "qualType": "u32",
+            "typeAliasDeclId": "0x9a30bde00"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6253,
+          "declaration_id": "0x9a31bd7f0",
+          "old": "f0",
+          "new": "effectHandle",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31bd738",
+          "type": {
+            "desugaredQualType": "unsigned int",
+            "qualType": "u32",
+            "typeAliasDeclId": "0x9a30bde00"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6250,
+          "declaration_id": "0x9a31cef00",
+          "old": "a",
+          "new": "resources",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "A *"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6321,
+          "declaration_id": "0x9a31c1898",
+          "old": "qa",
+          "new": "callbackContextA",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31c1538",
+          "type": {
+            "qualType": "Q *"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6327,
+          "declaration_id": "0x9a382c120",
+          "old": "lq",
+          "new": "unitStepState",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Q",
+            "typeAliasDeclId": "0x9a31bf778"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6395,
+          "declaration_id": "0x9a31c1968",
+          "old": "qb",
+          "new": "callbackContextB",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31c1538",
+          "type": {
+            "qualType": "Q *"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6401,
+          "declaration_id": "0x9a382c120",
+          "old": "lq",
+          "new": "unitStepState",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Q",
+            "typeAliasDeclId": "0x9a31bf778"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6422,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6447,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6511,
+          "declaration_id": "0x9a31cee80",
+          "old": "w",
+          "new": "actionContext",
+          "kind": "ParmVarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "W *"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6565,
+          "declaration_id": "0x9a31c0c10",
+          "old": "b4",
+          "new": "effectRequestSubmitted",
+          "kind": "FieldDecl",
+          "record_id": "0x9a31c0898",
+          "type": {
+            "desugaredQualType": "unsigned char",
+            "qualType": "u8",
+            "typeAliasDeclId": "0x9a30bdd20"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        },
+        {
+          "source_offset": 6558,
+          "declaration_id": "0x9a382c090",
+          "old": "ly",
+          "new": "scriptState",
+          "kind": "VarDecl",
+          "record_id": null,
+          "type": {
+            "qualType": "Y",
+            "typeAliasDeclId": "0x9a31c14c8"
+          },
+          "actual_expansions": 3,
+          "expanded_reference_records": 3,
+          "distinct_outer_expansion_locations": [
+            10044,
+            12429,
+            17041
+          ],
+          "all_current_targets_and_types_verified": true
+        }
+      ],
+      "definition_token_count": 18,
+      "expanded_reference_records": 54
+    }
+  ],
+  "requested_definition_token_edits": 56,
+  "expanded_reference_records": 277,
+  "selected_private_type_free_captures": 0,
+  "all_other_bytes_names_formals_operators_constants_labels_captures_unchanged": true,
+  "header_definitions_unchanged": 4,
+  "old_global_EBLOCK_and_SS_receipts_do_not_grant_this_permission": true,
+  "requested_final_proof": "One selected proposed pass must prove exact same declaration,base RecordDecl,canonical type and control/call/capture graph for every token occurrence; strict lexical inverse must restore all bytes. Reference records include repeated/nested expansion nodes and are not a count of unique invocation sites.",
+  "compiler_invocations": 0,
+  "source_proposals": 0
+}

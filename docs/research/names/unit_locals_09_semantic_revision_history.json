@@ -1,0 +1,251 @@
+{
+  "status": "ADDITIVE_PRE_PROPOSAL_SEMANTIC_NARROWING_362_TO_359",
+  "preserved_early362_inputs": [
+    {
+      "path": "unit_locals_09_semantic_plan.json",
+      "sha256": "b5b85fb9e58cd5c9292d6b44936c53e9aa49bbba0718194d8e8d57e67c5e2817"
+    },
+    {
+      "path": "unit_locals_09_semantic_plan.tsv",
+      "sha256": "bd4194e5cbe0fbf01ceecf8ce35ce89a76b7999d3f7136eb6131b13edb9bfe75"
+    },
+    {
+      "path": "unit_locals_09_field_capture_draft01.json",
+      "sha256": "0c3409aa3ac42d10a80a8b5d262773062554f9a4e7211c894f4f20e50f5687a9"
+    },
+    {
+      "path": "unit_locals_09_macro_capture_plan.json",
+      "sha256": "3758406d7b3ede170503b869098a896f74706b6ec539872aaab57b0d477d7895"
+    },
+    {
+      "path": "unit_locals_09_early_component.json",
+      "sha256": "c929665bca35a8a6419e6f54ffaa35b563a59ac3e52d61c4d317974202c25018"
+    }
+  ],
+  "old_primary": 362,
+  "new_primary": 359,
+  "removed_primary": [
+    {
+      "owner": "BattleVisual_StartItemEffectSequence",
+      "path": "src/main/BattleVisual_StartItemEffectSequence.c",
+      "declaration_id": "0xb91903200",
+      "kind": "FieldDecl",
+      "old": "f16_4",
+      "offset": 225,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0xb91801d20"
+      },
+      "function": null,
+      "record_id": "0xb91902f58",
+      "record": "R",
+      "isBitfield": true,
+      "ownedTagDecl_ids": [],
+      "semantic_evidence": "Actual item table,table5 enable bit and mapped selector4/6 effect start+sound;unit slots round-trip through Battle_GetUnitBySlotIndex/property2. Dead initial position bytes/raw flags remain unchanged.",
+      "whole_declared_span_status": "Full exact declared ARM span established;no narrowed type/layout or larger object extent claim.",
+      "scope": "field:R",
+      "current_source_references": [
+        {
+          "owner": "BattleVisual_StartItemEffectSequence",
+          "target_declaration_id": "0xb91903200",
+          "kind": "MemberExpr",
+          "offset": 1290,
+          "range": {
+            "begin": {
+              "offset": 1286,
+              "col": 9,
+              "tokLen": 2
+            },
+            "end": {
+              "offset": 1290,
+              "col": 13,
+              "tokLen": 5
+            }
+          },
+          "type": {
+            "desugaredQualType": "unsigned char",
+            "qualType": "u8",
+            "typeAliasDeclId": "0xb91801d20"
+          },
+          "macro_expansion": false,
+          "macro_argument": false
+        }
+      ],
+      "whole_declared_span": {
+        "owner": "BattleVisual_StartItemEffectSequence",
+        "declaration_id": "0xb91903200",
+        "record_id": "0xb91902f58",
+        "record": "R",
+        "old": "f16_4",
+        "new": "itemEffectsEnabled",
+        "declaration_offset": 225,
+        "whole_field_type": {
+          "desugaredQualType": "unsigned char",
+          "qualType": "u8",
+          "typeAliasDeclId": "0xb91801d20"
+        },
+        "isBitfield": true,
+        "ARM_bit_offset": 180,
+        "ARM_bit_width": 1,
+        "record_bytes": 23,
+        "record_align": 1,
+        "actual_layout_header": "struct (unnamed at /Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_08_hypothetical/src/main/BattleVisual_StartItemEffectSequence.c:5:9)",
+        "actual_layout_field_line": "u8 f16_4",
+        "whole_field_context_evidence": "Actual item table,table5 enable bit and mapped selector4/6 effect start+sound;unit slots round-trip through Battle_GetUnitBySlotIndex/property2. Dead initial position bytes/raw flags remain unchanged.",
+        "unknown_padding_tail_and_mixed_members_not_widened": true
+      },
+      "withdrawn_provisional_new": "itemEffectsEnabled",
+      "hold_reason": "Only a particular table5 bit4-gated loading/sequence/sound path is established; other item-effect paths are outside that gate. A universal itemEffectsEnabled meaning is not established. Original bitfield identifier, width, type and all expressions stay raw."
+    },
+    {
+      "owner": "BattleVisual_PresentUnitActionStep",
+      "path": "src/main/BattleVisual_PresentUnitActionStep.c",
+      "declaration_id": "0xa3f530710",
+      "kind": "FieldDecl",
+      "old": "f16_4",
+      "offset": 579,
+      "line": 15,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0xa3f025d20"
+      },
+      "function": null,
+      "record_id": "0xa3f530468",
+      "record": "R",
+      "isBitfield": true,
+      "ownedTagDecl_ids": [],
+      "semantic_evidence": "Complete current per-unit step,typed56-byte stride and exact current/next units. Counterattempt increments before lookup;processed counter increments only after branch;post-step animation has no completion guarantee. Signedindex/array/uninitialized-order and callbackquirks preserved.",
+      "whole_declared_span_status": "Full exact declared ARM span established;no narrowed type/layout or larger object extent claim.",
+      "scope": "field:R",
+      "current_source_references": [
+        {
+          "owner": "BattleVisual_PresentUnitActionStep",
+          "target_declaration_id": "0xa3f530710",
+          "kind": "MemberExpr",
+          "offset": 5087,
+          "range": {
+            "begin": {
+              "offset": 5082,
+              "col": 27,
+              "tokLen": 3
+            },
+            "end": {
+              "offset": 5087,
+              "col": 32,
+              "tokLen": 5
+            }
+          },
+          "type": {
+            "desugaredQualType": "unsigned char",
+            "qualType": "u8",
+            "typeAliasDeclId": "0xa3f025d20"
+          },
+          "macro_expansion": false,
+          "macro_argument": false
+        }
+      ],
+      "whole_declared_span": {
+        "owner": "BattleVisual_PresentUnitActionStep",
+        "declaration_id": "0xa3f530710",
+        "record_id": "0xa3f530468",
+        "record": "R",
+        "old": "f16_4",
+        "new": "itemEffectsEnabled",
+        "declaration_offset": 579,
+        "whole_field_type": {
+          "desugaredQualType": "unsigned char",
+          "qualType": "u8",
+          "typeAliasDeclId": "0xa3f025d20"
+        },
+        "isBitfield": true,
+        "ARM_bit_offset": 180,
+        "ARM_bit_width": 1,
+        "record_bytes": 23,
+        "record_align": 1,
+        "actual_layout_header": "struct (unnamed at /Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_08_hypothetical/src/main/BattleVisual_PresentUnitActionStep.c:15:9)",
+        "actual_layout_field_line": "u8 f16_4",
+        "whole_field_context_evidence": "Complete current per-unit step,typed56-byte stride and exact current/next units. Counterattempt increments before lookup;processed counter increments only after branch;post-step animation has no completion guarantee. Signedindex/array/uninitialized-order and callbackquirks preserved.",
+        "unknown_padding_tail_and_mixed_members_not_widened": true
+      },
+      "withdrawn_provisional_new": "itemEffectsEnabled",
+      "hold_reason": "Only a particular table5 bit4-gated loading/sequence/sound path is established; other item-effect paths are outside that gate. A universal itemEffectsEnabled meaning is not established. Original bitfield identifier, width, type and all expressions stay raw."
+    },
+    {
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "path": "src/main/BattleVisual_RunActionAnimationEffects.c",
+      "declaration_id": "0x9a31bd160",
+      "kind": "FieldDecl",
+      "old": "p16_4",
+      "offset": 530,
+      "line": 10,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0x9a30bdd20"
+      },
+      "function": null,
+      "record_id": "0x9a31bb8c8",
+      "record": "R4",
+      "isBitfield": true,
+      "ownedTagDecl_ids": [],
+      "semantic_evidence": "Actualpreparation/Task/payload/resource/callback andunit-link chains. E requests share one exactRecordDecl across3EBLOCKexpansions. Markermeansrequestsubmitted/stagehandled,notsuccessful creation/queue. Nd remains opaque mixed link/resource type;f0 combinedmeaning and allunprovedflags,tails,erasedf18assignment remain raw. Private macro capture permission pending bounded proof.",
+      "whole_declared_span_status": "Full exact declared ARM span established;no narrowed type/layout or larger object extent claim.",
+      "scope": "field:R4",
+      "current_source_references": [],
+      "whole_declared_span": {
+        "owner": "BattleVisual_RunActionAnimationEffects",
+        "declaration_id": "0x9a31bd160",
+        "record_id": "0x9a31bb8c8",
+        "record": "R4",
+        "old": "p16_4",
+        "new": "itemEffectsEnabled",
+        "declaration_offset": 530,
+        "whole_field_type": {
+          "desugaredQualType": "unsigned char",
+          "qualType": "u8",
+          "typeAliasDeclId": "0x9a30bdd20"
+        },
+        "isBitfield": true,
+        "ARM_bit_offset": 180,
+        "ARM_bit_width": 1,
+        "record_bytes": 24,
+        "record_align": 2,
+        "actual_layout_header": "struct (unnamed at /Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_08_hypothetical/src/main/BattleVisual_RunActionAnimationEffects.c:8:9)",
+        "actual_layout_field_line": "u8 p16_4",
+        "whole_field_context_evidence": "Actualpreparation/Task/payload/resource/callback andunit-link chains. E requests share one exactRecordDecl across3EBLOCKexpansions. Markermeansrequestsubmitted/stagehandled,notsuccessful creation/queue. Nd remains opaque mixed link/resource type;f0 combinedmeaning and allunprovedflags,tails,erasedf18assignment remain raw. Private macro capture permission pending bounded proof.",
+        "unknown_padding_tail_and_mixed_members_not_widened": true
+      },
+      "withdrawn_provisional_new": "itemEffectsEnabled",
+      "hold_reason": "Only a particular table5 bit4-gated loading/sequence/sound path is established; other item-effect paths are outside that gate. A universal itemEffectsEnabled meaning is not established. Original bitfield identifier, width, type and all expressions stay raw."
+    }
+  ],
+  "type_spelling_changes": [
+    {
+      "owner": "BattleVisual_StartItemEffectSequence",
+      "declaration_id": "0xb919032a8",
+      "old_provisional": "ItemEffectDefinitionAccess",
+      "new": "ItemEffectGateAccess"
+    },
+    {
+      "owner": "BattleVisual_PresentUnitActionStep",
+      "declaration_id": "0xa3f5307b8",
+      "old_provisional": "ItemEffectDefinitionAccess",
+      "new": "ItemEffectGateAccess"
+    }
+  ],
+  "primary_field_span_count": 142,
+  "selected_parent_count": 67,
+  "macro_capture_unchanged": {
+    "physical_tokens": 56,
+    "expansion_reference_records": 277,
+    "invocation_operand_records": 76
+  },
+  "reason": "Only a particular table5 bit4-gated loading/sequence/sound path is established; other item-effect paths are outside that gate. A universal itemEffectsEnabled meaning is not established. Original bitfield identifier, width, type and all expressions stay raw.",
+  "no_new_body_or_support_request": true,
+  "compiler_invocations": 0,
+  "source_proposals": 0,
+  "earlier361_to362_capacity_decision_unchanged": true
+}

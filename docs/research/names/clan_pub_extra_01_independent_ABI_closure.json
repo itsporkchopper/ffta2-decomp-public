@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "path": "clan_pub_extra_01_independent_ABI_inputs.json",
+    "sha256": "81025fb607703645fdedae31092a8feb228d22bc21154821e1f66d2d697c8c3d",
+    "bytes": 4360
+  },
+  "default_message": {
+    "module": "main",
+    "address": "0x211a998",
+    "words": [
+      1,
+      0,
+      0
+    ],
+    "image": {
+      "path": "extract/usa/arm9/arm9.bin",
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+      "bytes": 1173728,
+      "base": "0x2000000"
+    }
+  },
+  "factory_contract": "Original ARM passes r0=0,r1=0x2e0,r2=02135158,r3=sp, writes only stack argument words1 and2. UiObj_InitRecord copies only those two words into default message1; unwritten argument0 is not repaired or read as message id.",
+  "snapshot_contract": "0x218 output; bit4 mode sign-extended to 0/-1; working32 then four124-byte records. Callers save exactly this extent across overlay unload.",
+  "working_contract": "CopyWorkingEntrySlots saves helper count in r4 before optional bit7 working-entry refresh, then returns saved count. Setter zero entry ID remains a no-op; signed count truncation/limits remain original.",
+  "evaluation_contract": "Evaluator zero count returns without initialization; any nonzero helper count processes fixed6. Wrapper original signed loop reads scratch[11+12*i] without new limit. Reason-only correction is mandatory.",
+  "held_tail_adapter": {
+    "module": "main",
+    "address": "0x020f560c",
+    "words": [
+      "0xe59fc000",
+      "0xe12fff1c",
+      "0x020f4124"
+    ],
+    "contract": "LDR ip literal; BX ip; r0-r3 and caller stack forwarded unchanged. Held destination/persistence semantics remain unproved."
+  },
+  "additional_root_briefs": {
+    "path": "clan_pub_extra_01_additional_root_briefs.json",
+    "sha256": "dc694dbaeb1dbdad1e4577d62a6078e532bf78ff244a2c05480b9734babc729f",
+    "bytes": 2576
+  },
+  "additional_brief_count": 11,
+  "additional_brief_workers_all_exit0_MATCH": true,
+  "coordinator_reported_parent_session": 46336,
+  "coordinator_reported_parent_exit_code": 0,
+  "new_compiler_native_Git_cache_production_mutations": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

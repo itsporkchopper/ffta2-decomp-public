@@ -1,0 +1,41 @@
+{
+  "status": "ADDITIVE_INDEPENDENT_REASON_PRECISION_ALL12_KIND_OLD_NAME_ACTION_TUPLES_UNCHANGED",
+  "original_table": {
+    "path": "clan_pub_extra_01_out.tsv",
+    "sha256": "304f89617fa4eb34a6ec3a78fa7c3d75427391fbe18d25ab334c8bf5932ad22c"
+  },
+  "reviewed_table": {
+    "path": "clan_pub_extra_01_independent_reviewed.tsv",
+    "sha256": "63d2c92db0c5ffe1152610fa694015076fb85a65922acaa5ff1e33aa79f8ef83"
+  },
+  "original_proofs": {
+    "path": "clan_pub_extra_01_proofs.json",
+    "sha256": "61f70048c3f44f872ecbcaed3cbc9da2bcec3830c0cc2c3f8074cd6c03752f41"
+  },
+  "original_evidence": {
+    "path": "clan_pub_extra_01_evidence.md",
+    "sha256": "cbe73d17e55c0c619689e29c764b180abf4288fb38baf53d30a731ef94763114"
+  },
+  "changed_rows": [
+    {
+      "row_1based": 11,
+      "old_symbol": "func_ov007_02135800",
+      "old_exact_row": "func\tfunc_ov007_02135800\tClanPub_CopySlotEvaluationCodes\tfix\tBuilds the existing0x54-byte slot evaluation scratch record and copies byte11 from each12-byte result to output;numeric code meanings and the original unchecked count/scratch behavior remain opaque.\n",
+      "new_exact_row": "func\tfunc_ov007_02135800\tClanPub_CopySlotEvaluationCodes\tfix\tCalls the evaluator using the selected entry ID and input words,then copies scratch bytes11+12*i for the original signed count. A zero helper count returns without initialization;any nonzero helper count processes six slots. Original unchecked count/scratch behavior and numeric code meanings remain unchanged.\n",
+      "old_row_sha256": "bc195601bea17a34d945ec5ed1a3da8b20554140d39d97b27ef186857bc415c2",
+      "new_row_sha256": "0ecbc7e575dcf866d6303bf9c46e339f2669f1542520732ab985a6fc5dc63f4a",
+      "reason": "The helper returns before initialization when count0;for any nonzero count it evaluates the fixedsix slots regardless of caller count. The caller output loop uses signed n without a six/stack bound,so not every copied stride beyondsix is a defined evaluation result."
+    }
+  ],
+  "original_evidence_phrasing_superseded": [
+    "Supported whole operations table row02135800: copies byte11 of each12-byte result."
+  ],
+  "already_precise_original_evidence_retained": "Original ABI paragraph already states fixedsix-slot processing and unchecked output count.",
+  "primary_sources": [
+    "clan_pub_extra_01_sources/src/ov007/func_ov007_02133708.c",
+    "clan_pub_extra_01_sources/src/ov007/func_ov007_02135800.c"
+  ],
+  "source_code_type_prototype_ABI_layout_or_behavior_changes": 0,
+  "first_four_column_changes": 0,
+  "original_author_files_modified": false
+}
