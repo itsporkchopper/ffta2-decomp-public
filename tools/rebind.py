@@ -5,11 +5,11 @@ source files, and prove that nothing but the names changed.
     rebind.py decls FUNC            the bindings of FUNC's file, one per line,
                                     in the scope spelling a map uses
     rebind.py check MAP [options]   plan and verify every row, write nothing
-                                    in src/ (proposed files: build/rebind/)
+                                    in src/ (proposed files: build/rebind/,
+                                    or $REBIND_TMP for parallel runs)
     rebind.py apply MAP [options]   check, then rewrite the files; refuses when
                                     any file fails (--skip-bad: apply the rest)
     options: --no-compile  skip the match.py check (apply refuses with it)
-             --allow-reuse let NEW be a word the file already uses
              --root DIR    the checkout to read and write (default: this one)
 
 Symbols (functions, globals) are renamed with rename.py, not here.
@@ -21,13 +21,18 @@ the function's own source. Scopes:
     local[:OWNER][:lineN]    a local variable; every local of that name in
                              OWNER unless lineN gives its declaration line
     field:TYPE.OLD           a field of struct/union TYPE (tag or typedef
-                             name; nested unnamed records belong to TYPE)
+                             name; nested unnamed records belong to TYPE);
+                             field:TYPE means the same
+    field:global:VAR.OLD     a field of the record type of global VAR, for
+                             a global declared with an unnamed struct
     field                    every field named OLD in the file
     enum                     an enumeration constant
     type                     a typedef, struct, union or enum tag of the file
     macro                    an object or function macro defined in the file
-`parameter` and `typedef` are accepted for param and type, as the earlier
-maps wrote them. Anything else is reported as unsupported.
+`parameter` and `typedef` are accepted for param and type, and a bare
+TYPE.OLD for a field, as the earlier maps wrote them; a function_symbol
+that has since been renamed is followed through tools/renames.txt.
+Anything else is reported as unsupported.
 
 How a file is checked, in order; all of it is exact:
 1. clang parses the file; param, local, field and enum rows are resolved
@@ -38,8 +43,10 @@ How a file is checked, in order; all of it is exact:
    and are refused when a variable, field or constant has that name.
 2. Tokens: the old and new files have the same tokens, comments and
    spacing except identifiers changed OLD -> NEW by a row of this file.
-3. NEW is not a keyword, a types.h name, a symbol, or (without
-   --allow-reuse) a word the file already uses.
+3. NEW is not a keyword, a types.h name, a symbol or a macro of the file.
+   It may repeat another word of the file (two structs with a field x):
+   check 4, which sees macros expanded, decides whether that captured
+   anything.
 4. The two clang ASTs are equal up to the renames: same shape, and every
    use refers to the declaration at the same position. A rename that
    captured or shadowed another binding changes this.
@@ -54,6 +61,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -93,6 +101,8 @@ class Row:
 def parse_scope(scope: str, func: str, old: str):
     """(kind, owner function, declaration line, record) or kind None."""
     parts = scope.split(":")
+    if len(parts) == 1 and "." in scope:       # the earliest maps wrote T.f
+        parts = ["field", scope]
     kind = {"parameter": "param", "typedef": "type"}.get(parts[0], parts[0])
     rest = parts[1:]
     if kind in ("param", "local"):
@@ -109,8 +119,13 @@ def parse_scope(scope: str, func: str, old: str):
     if kind == "field":
         if not rest:
             return kind, None, None, None
-        m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)$", rest[0])
-        if len(rest) == 1 and m and m.group(2) == old:
+        if rest[0] == "global" and len(rest) == 2:      # the record type of a global
+            m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)$", rest[1])
+            if m and m.group(2) == old:
+                return kind, m.group(1), None, None
+            return None, None, None, None
+        m = re.match(r"^([A-Za-z_][A-Za-z0-9_]*)(?:\.([A-Za-z_][A-Za-z0-9_]*))?$", rest[0])
+        if len(rest) == 1 and m and m.group(2) in (None, old):
             return kind, None, None, m.group(1)
         return None, None, None, None
     if kind in ("enum", "type", "macro") and (kind == "type" or not rest):
@@ -172,6 +187,7 @@ class FileModel:
         self.decls = []          # dicts: id kind name offset line function records type
         self.uses = {}           # declaration id -> [location dict]
         self.typedef_of = {}     # record id -> typedef name
+        self.globals = {}        # global variable -> (type words, unnamed record id)
         self.macros = set(re.findall(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_][A-Za-z0-9_]*)", text, re.M))
         self._collect_typedefs(self.tree)
         self._walk(self.tree, None, [])
@@ -210,14 +226,21 @@ class FileModel:
                     names += [x for x in (r.get("name"), self.typedef_of.get(r["id"])) if x]
                 self.decls.append(dict(id=n["id"], kind=kind, name=n["name"], offset=off,
                                        line=self.text.count("\n", 0, off) + 1, function=function,
-                                       records=names, type=(n.get("type") or {}).get("qualType", "")))
+                                       records=names, record_ids=[r["id"] for r in records],
+                                       type=(n.get("type") or {}).get("qualType", "")))
         ref = n.get("referencedDecl")
         if isinstance(ref, dict) and "id" in ref:
             self.uses.setdefault(ref["id"], []).append((n.get("range", {}).get("begin", {}), n))
         if "referencedMemberDecl" in n:
             self.uses.setdefault(n["referencedMemberDecl"], []).append((n.get("range", {}).get("end", {}), n))
+        prev = None
         for c in n.get("inner", []):
+            if kind == "TranslationUnitDecl" and c.get("kind") == "VarDecl" and c.get("name"):
+                qual = (c.get("type") or {}).get("qualType", "")
+                unnamed = prev["id"] if "unnamed" in qual and prev and prev.get("kind") == "RecordDecl" else None
+                self.globals[c["name"]] = (set(WORD.findall(re.sub(r"\(unnamed[^)]*\)", "", qual))), unnamed)
             self._walk(c, function, records)
+            prev = c
 
     def named(self, name):
         return [d for d in self.decls if d["name"] == name]
@@ -286,11 +309,15 @@ def plan_file(model: FileModel, rows: list[Row]) -> tuple[dict[int, tuple[str, s
                 "enum": "EnumConstantDecl"}[row.kind]
         targets = [d for d in named if d["kind"] == want]
         if row.kind in ("param", "local"):
-            targets = [d for d in targets if d["function"] == row.owner]
+            targets = [d for d in targets if d["function"] in (row.owner, current_name(row.owner))]
             if row.line is not None:
                 targets = [d for d in targets if d["line"] == row.line]
         if row.kind == "field" and row.record:
             targets = [d for d in targets if row.record in d["records"]]
+        if row.kind == "field" and row.owner:
+            words, unnamed = model.globals.get(row.owner) or model.globals.get(current_name(row.owner)) \
+                or (set(), None)
+            targets = [d for d in targets if words & set(d["records"]) or unnamed in d["record_ids"]]
         if not targets:
             have = ", ".join(sorted({model.scope_of(d) for d in named})) or "nothing"
             errors.append(f"{row}: no such binding (the file declares {row.old} as: {have})")
@@ -379,16 +406,19 @@ def ast_check(base_tree, new_tree, pairs: set) -> str:
     return ""
 
 
-def name_problems(rows: list[Row], base: str, symbols: set, allow_reuse: bool) -> list[str]:
-    used = set(WORD.findall(_blank_noncode(base)))
+def name_problems(rows: list[Row], base: str, symbols: set) -> list[str]:
+    """NEW may repeat a word of the file (two structs with a field x, a
+    macro parameter): the AST check, which sees macros expanded, decides
+    whether that captured anything. A macro name of the file is refused."""
+    macro_words = set(re.findall(r"^[ \t]*#[ \t]*define[ \t]+([A-Za-z_][A-Za-z0-9_]*)", base, re.M))
     out = []
     for row in rows:
         if row.new in KEYWORDS:
             out.append(f"{row}: NEW is a keyword or a types.h name")
         elif row.new in symbols:
             out.append(f"{row}: NEW is a symbol")
-        elif row.new in used and not allow_reuse:
-            out.append(f"{row}: the file already uses the word {row.new} (--allow-reuse to rely on the AST check)")
+        elif row.new in macro_words and row.kind != "macro":
+            out.append(f"{row}: NEW is a macro of the file")
     return out
 
 
@@ -402,8 +432,26 @@ def compile_matches(func: str, src: Path) -> tuple[bool, str]:
     return bool(ok), buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else ""
 
 
+_RENAMES = None
+
+
+def current_name(func: str) -> str:
+    """A function's present name, following tools/renames.txt."""
+    global _RENAMES
+    if _RENAMES is None:
+        renames = match.ROOT / "tools" / "renames.txt"
+        _RENAMES = dict(ln.split() for ln in renames.read_text().splitlines() if len(ln.split()) == 2) \
+            if renames.exists() else {}
+    fwd, hops = _RENAMES, 0
+    while func in fwd and hops < 20:
+        func, hops = fwd[func], hops + 1
+    return func
+
+
 def source_for(func: str, root: Path):
     syms = match.load_symbols()
+    if func not in syms:
+        func = current_name(func)
     if func not in syms:
         raise Problem(f"{func} is not a symbol")
     p = match.source_path(syms[func])
@@ -413,7 +461,7 @@ def source_for(func: str, root: Path):
     return p
 
 
-def process(rows: list[Row], root: Path, compile_: bool, allow_reuse: bool):
+def process(rows: list[Row], root: Path, compile_: bool):
     """-> [(path, proposed text, errors, edits count)] per source file."""
     symbols = set(match.load_symbols())
     by_file, results = {}, []
@@ -422,14 +470,14 @@ def process(rows: list[Row], root: Path, compile_: bool, allow_reuse: bool):
             by_file.setdefault(source_for(row.func, root), []).append(row)
         except Problem as e:
             results.append((None, None, [f"{row}: {e}"], 0))
-    out_dir = match.ROOT / "build" / "rebind"
+    out_dir = Path(os.environ.get("REBIND_TMP") or match.ROOT / "build" / "rebind")
     for path, frows in by_file.items():
         base = path.read_text()
         errors, proposed, edits = [], None, {}
         try:
             model = FileModel(path, base, root)
             edits, errors = plan_file(model, frows)
-            errors += name_problems(frows, base, symbols, allow_reuse)
+            errors += name_problems(frows, base, symbols)
             if not errors:
                 proposed = rewrite(base, edits)
                 pairs = {(r.old, r.new) for r in frows}
@@ -444,7 +492,7 @@ def process(rows: list[Row], root: Path, compile_: bool, allow_reuse: bool):
                 if why:
                     errors.append(f"{path.name}: {why}")
                 elif compile_:
-                    func = frows[0].func
+                    func = current_name(frows[0].func)
                     ok, last = compile_matches(func, tmp)
                     if not ok:
                         errors.append(f"{path.name}: match.py check does not print MATCH ({last})")
@@ -485,7 +533,7 @@ def main(argv: list[str]) -> int:
         if args[0] == "apply" and not compile_:
             raise Problem("apply needs the compile check")
         rows = read_map(Path(args[1]))
-        results = process(rows, root, compile_, "--allow-reuse" in argv)
+        results = process(rows, root, compile_)
     except Problem as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

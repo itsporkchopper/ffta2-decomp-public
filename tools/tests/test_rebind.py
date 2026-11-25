@@ -74,6 +74,24 @@ class RebindTest(unittest.TestCase):
         self.assertIn("u32 t = a->f4;", text)
         self.assertIn("typedef struct { u8 pad[4]; u16 f4; } T;", text)
 
+    def test_field_scope_spellings(self):
+        want = self.proposed(("field:Q.f4", "f4", "count"))
+        self.assertEqual(self.proposed(("field:Q", "f4", "count")), want)
+        self.assertEqual(self.proposed(("Q.f4", "f4", "count")), want)
+
+    def test_field_of_a_globals_unnamed_struct(self):
+        src = ('#include "types.h"\nextern struct { u16 f4; u16 n; } gThing;\n'
+               'typedef struct { u16 f4; } T;\nu32 Sample_Get(T *t) { return gThing.f4 + t->f4; }\n')
+        path = self.root / "Sample_Get.c"
+        path.write_text(src)
+        model = rebind.FileModel(path, src, self.root)
+        row = rebind.Row("Sample_Get", "field:global:gThing.f4", "f4", "count", 0)
+        edits, errors = rebind.plan_file(model, [row])
+        self.assertEqual(errors, [])
+        text = rebind.rewrite(src, edits)
+        self.assertIn("extern struct { u16 count; u16 n; } gThing;", text)
+        self.assertIn("return gThing.count + t->f4;", text)
+
     def test_field_used_through_a_macro_body_is_renamed_there(self):
         text = self.proposed(("field:T.f4", "f4", "flags"))
         self.assertIn("#define HEAD(p) ((p)->flags)", text)
@@ -104,7 +122,7 @@ class RebindTest(unittest.TestCase):
         self.assertIn("unsupported scope", errors[1])
 
     def test_capture_is_caught_by_the_ast_check(self):
-        # Renaming v to r compiles as text but changes what `r` refers to.
+        # Renaming t to r still parses, but `r += r` no longer reads the field value.
         rows, edits, errors = self.run_rows(("local", "t", "r"))
         self.assertEqual(errors, [])
         text = rebind.rewrite(SOURCE, edits)
@@ -114,10 +132,15 @@ class RebindTest(unittest.TestCase):
         self.assertIn("differs", why)
 
     def test_name_problems(self):
-        rows = [rebind.Row("Sample_Run", "param", "a", n, 0) for n in ("u32", "Other_Call", "q", "actor")]
-        probs = rebind.name_problems(rows, SOURCE, {"Other_Call"}, False)
-        self.assertEqual(len(probs), 3)
-        self.assertEqual(len(rebind.name_problems(rows, SOURCE, {"Other_Call"}, True)), 2)
+        rows = [rebind.Row("Sample_Run", "param", "a", n, 0) for n in ("u32", "Other_Call", "HEAD", "p", "q")]
+        probs = rebind.name_problems(rows, SOURCE, {"Other_Call"})
+        self.assertEqual(len(probs), 3)          # p and q repeat words: left to the AST check
+        self.assertIn("NEW is a macro of the file", probs[2])
+
+    def test_reusing_a_field_name_in_another_struct_is_fine(self):
+        text = self.proposed(("field:T.f4", "f4", "n"))
+        self.assertIn("typedef struct { u8 pad[4]; u16 n; } T;", text)
+        self.assertIn("return r + Other_Call(v) + q->n;", text)
 
     def test_token_check_rejects_unlisted_changes(self):
         self.assertIn("became", rebind.token_check("a = b + 1;", "a = c + 1;", {("a", "x")}))

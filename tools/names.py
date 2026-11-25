@@ -213,7 +213,8 @@ class Evidence:
                         continue
                     for line in f.read_text(errors="replace").splitlines():
                         cols = line.split("\t")
-                        if len(cols) >= 3 and cols[0] in ("func", "data"):
+                        if len(cols) >= 3 and cols[0] in ("func", "data") \
+                                and (f.name, cols[2:]) not in self._proposals[cols[1]]:
                             self._proposals[cols[1]].append((f.name, cols[2:]))
         return self._proposals.get(name, [])
 
