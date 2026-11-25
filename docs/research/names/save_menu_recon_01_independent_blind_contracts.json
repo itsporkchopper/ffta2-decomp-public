@@ -1,0 +1,369 @@
+{
+  "status": "BLIND_CONTRACTS_FROZEN_BEFORE_ANY_PROPOSAL_TABLE_READ",
+  "actual_root": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming",
+  "actual_head": "36410f5a6679e99124a16d5c5eded5b58f8baefd",
+  "target_count": 12,
+  "complete_C_models": 29,
+  "receipt_inputs": [
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs_receipt.json",
+      "sha256": "796eb305596565f04caec9e8e9cc538477b477fb4ed0eb89a69aa8f431f82848"
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs_receipt.json",
+      "sha256": "ef4c58e955bbb5ba22baddb4c3b7ad859b62745711f6b027a1d8c338c7d23480"
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/backend_support_briefs_receipt.json",
+      "sha256": "317255ee73018669bf8e20a8eb5c8ee3441d1db542580201833fa78c9cade8f8"
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/independent_extra_support_briefs_receipt.json",
+      "sha256": "e889663e50e6bb3e18465f8df4911f8997e41a08d288129c8da9cb7d97931011"
+    }
+  ],
+  "models": [
+    {
+      "owner": "func_ov009_02132fc0",
+      "path": "src/ov009/func_ov009_02132fc0.c",
+      "sha256": "c116344d2634a753bf5fac5ddbe47eca877ccb57a997ba9bb42202a2baa52b5c",
+      "bytes": 5408,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02132fc0.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02132fc0.txt",
+      "log_sha256": "4767b8a5bd23366a77b25ef7a309e9ce7168e79445e15a64ef09b044cdce4fb8"
+    },
+    {
+      "owner": "func_ov009_0213350c",
+      "path": "src/ov009/func_ov009_0213350c.c",
+      "sha256": "4d7eb999afd7cb7deaf745f53a65e28f46e06f7e829f57a7b99a1f4a498e4d54",
+      "bytes": 2124,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_0213350c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_0213350c.txt",
+      "log_sha256": "88f5495eae3441fe2ae775ecb773c6654cc79017fc1d8752b35c5a3cdb6b27cc"
+    },
+    {
+      "owner": "func_ov009_02133684",
+      "path": "src/ov009/func_ov009_02133684.c",
+      "sha256": "f30f679dbb2363af11538f7f0087b94c9c4084ff019c1d3bd9f336ccd2ce311e",
+      "bytes": 4103,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133684.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02133684.txt",
+      "log_sha256": "010f834d1e1c0d8662dc4b490dc52da4ad152334f498fbfa6a82eeb3a5431ae6"
+    },
+    {
+      "owner": "func_ov009_021339fc",
+      "path": "src/ov009/func_ov009_021339fc.c",
+      "sha256": "75cd6bcdb619711f475e2878b7b5a80929234508dcc0de4b8f27911c3bc747f2",
+      "bytes": 2502,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_021339fc.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_021339fc.txt",
+      "log_sha256": "52f6ede6139627b9e985742e9f4d23cafe664e4a535f0d3fd659780281ebb00b"
+    },
+    {
+      "owner": "func_ov009_02133bcc",
+      "path": "src/ov009/func_ov009_02133bcc.c",
+      "sha256": "39000a611dc241e3129debf0430bcbbe9fd9cd89d9d875443adcfe699abf10c7",
+      "bytes": 2804,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133bcc.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02133bcc.txt",
+      "log_sha256": "e97da00acbfed576f53490de2da02fc1f1152b36b4156f872ad61d91483283ca"
+    },
+    {
+      "owner": "func_ov009_02133ddc",
+      "path": "src/ov009/func_ov009_02133ddc.c",
+      "sha256": "a24b47f780d52dc1febc91b0b1bc4af089268316d4d6bfeaef6068a28d543038",
+      "bytes": 322,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133ddc.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02133ddc.txt",
+      "log_sha256": "334d2226b77b7aa33c5cddce71d9ff9bc25854ecfc8396e20f35afefba72773f"
+    },
+    {
+      "owner": "func_ov009_02134168",
+      "path": "src/ov009/func_ov009_02134168.c",
+      "sha256": "129a0926c0c9494f788fd53ee9a9e7eb8b81220f0cee58d2d86299eab42b08cf",
+      "bytes": 664,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02134168.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02134168.txt",
+      "log_sha256": "f05368897cc7d0a926c97b9bfd84c8f86735f53c1a950fe1bbdc6caa8416e234"
+    },
+    {
+      "owner": "func_ov009_021341e0",
+      "path": "src/ov009/func_ov009_021341e0.c",
+      "sha256": "c2f624a79d70eab975c131c28274d68f4b79cf89087c900b871b24b672ce4436",
+      "bytes": 576,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_021341e0.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_021341e0.txt",
+      "log_sha256": "fa62c930b333e719f60de6090d5cadda6f5ea1deea79554b098a5b7ca471f98c"
+    },
+    {
+      "owner": "func_ov009_02134248",
+      "path": "src/ov009/func_ov009_02134248.c",
+      "sha256": "eb5c7eeb9dd562178422ab2e70abe9bca54f57ca36783f84ad821c74cef11e75",
+      "bytes": 641,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02134248.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02134248.txt",
+      "log_sha256": "a85987af6ba51a52018282376b8524597880c8eb8499bcab24e965aa0492360b"
+    },
+    {
+      "owner": "func_ov009_0213456c",
+      "path": "src/ov009/func_ov009_0213456c.c",
+      "sha256": "4fb9b0356eb53da65e0b78d5e9d4fdc89e868e21e9e5c1775b9d3b14c490a623",
+      "bytes": 4559,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_0213456c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_0213456c.txt",
+      "log_sha256": "1487b345ee6c6c4c90d4b71a42b47cd01f37aa6f4ee66d0a63276bad0cf75a36"
+    },
+    {
+      "owner": "func_ov009_021349a4",
+      "path": "src/ov009/func_ov009_021349a4.c",
+      "sha256": "1514ff926d3cdccfc9aa9a8ed8e17ee3ce54d44c6c1c2d40a1b13d86742065b3",
+      "bytes": 1049,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_021349a4.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_021349a4.txt",
+      "log_sha256": "b1d84b4a3ddf22b9d55381f829aebf15a93dec23d74b804a1be05043abfbad42"
+    },
+    {
+      "owner": "func_ov009_02134a5c",
+      "path": "src/ov009/func_ov009_02134a5c.c",
+      "sha256": "fdd7edf29766e955de3cce7675f02dd8d38eb1c40cc3f69c435b7ccc7355807a",
+      "bytes": 2283,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02134a5c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/current_briefs/func_ov009_02134a5c.txt",
+      "log_sha256": "4bfd35730fe054d2f6c4c0358610622034e416eba3d671167d6572055831c2c9"
+    },
+    {
+      "owner": "func_ov009_02133478",
+      "path": "src/ov009/func_ov009_02133478.c",
+      "sha256": "c496bb0f02dde7f71008e7d72070fba1c2185bb5e5e8c5774f9dbc2008bf4697",
+      "bytes": 776,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133478.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_ov009_02133478.txt",
+      "log_sha256": "8d85d17c9cc4fd9e341250208fe0f80e979efa8e563967bc60546c11df161fd6"
+    },
+    {
+      "owner": "func_ov009_02133db0",
+      "path": "src/ov009/func_ov009_02133db0.c",
+      "sha256": "a06a876c6f8eae6ca7266b2a4926f768fcf0276d2b915ad884cf48242992d942",
+      "bytes": 183,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02133db0.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_ov009_02133db0.txt",
+      "log_sha256": "f02ade23e6b2dfa46349dd0ed82042e7268d1b00605e340ad97f9535b7e82ac0"
+    },
+    {
+      "owner": "func_ov009_02134c7c",
+      "path": "src/ov009/func_ov009_02134c7c.c",
+      "sha256": "ef53d41140d8b4855a83586f2bc49915ac1c833a6ba21497780dfd1b5227a727",
+      "bytes": 217,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/ov009/func_ov009_02134c7c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_ov009_02134c7c.txt",
+      "log_sha256": "c19888c472ba0c1fa8121de1c30c9222d87a8ad9e47b83ba00ff4d9027311b71"
+    },
+    {
+      "owner": "func_0210dd04",
+      "path": "src/main/func_0210dd04.c",
+      "sha256": "28fe114d55782ce2c7a770b0c322eec6a88c04cbbe5ee03bae5aab70768e728c",
+      "bytes": 380,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210dd04.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210dd04.txt",
+      "log_sha256": "bdca0276ee2cba7be9d9d3c0486cd96cb74692ce2667d9d4a46ad209c0103035"
+    },
+    {
+      "owner": "func_0210d52c",
+      "path": "src/main/func_0210d52c.c",
+      "sha256": "917363500c8ad5c78920f84455c74e277893afa31efc536e1467b4b0579d7205",
+      "bytes": 178,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d52c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d52c.txt",
+      "log_sha256": "fde3168bf5a21b7e0867417d3b82119671ca0866ca8891e4bab054a40b88b9f3"
+    },
+    {
+      "owner": "func_0210d59c",
+      "path": "src/main/func_0210d59c.c",
+      "sha256": "2b838a09f71a15c5226ee70df87ebb10a1af9e95bd78dc08e70ab9f6f7123b8a",
+      "bytes": 803,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d59c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d59c.txt",
+      "log_sha256": "473b34cc19f55d31e16ed2a50372470dd85665184fe0bd958fdd04df90151bed"
+    },
+    {
+      "owner": "func_0210d674",
+      "path": "src/main/func_0210d674.c",
+      "sha256": "994a3ee96153cac8cee6578a6a98745a81372e38f979c53d3672b35f16aaa279",
+      "bytes": 360,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d674.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d674.txt",
+      "log_sha256": "58f55cdba4bfe668f267cef8f236d3b4059d503f3c529c7afca2d03ecf6eee24"
+    },
+    {
+      "owner": "func_020845d8",
+      "path": "src/main/func_020845d8.c",
+      "sha256": "0db2d0289d22624aeeed4d817cc1e245f616b072d24b73ba0c1cace7b5fc8057",
+      "bytes": 125,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_020845d8.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_020845d8.txt",
+      "log_sha256": "90cb33fb0d7b293ecb1f55aae6a744c216cc8f6d3a42ceb199d9694433928184"
+    },
+    {
+      "owner": "func_0210d6f4",
+      "path": "src/main/func_0210d6f4.c",
+      "sha256": "32cd02553e2a16e725b1376e6bb42f45714ff3a0cb26471fca24375b5b9f2ac0",
+      "bytes": 673,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d6f4.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d6f4.txt",
+      "log_sha256": "186309d19b5383f8d9794085ed8a0cb2abfc8268b66771583c4c61ef8b4b739e"
+    },
+    {
+      "owner": "func_0210d770",
+      "path": "src/main/func_0210d770.c",
+      "sha256": "7270811fd657997b8e68100b6fece36706050e64745b47664a7b422a1ef75d1a",
+      "bytes": 194,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d770.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d770.txt",
+      "log_sha256": "5996c00ed6badb43abf33e21468547efc700f73fdcb3120dec0eeb93c0510a6a"
+    },
+    {
+      "owner": "func_0210d828",
+      "path": "src/main/func_0210d828.c",
+      "sha256": "3f6fd76b02805f2d0ec7eb43aa7a3818c768562041e62699db7c309c458a8e03",
+      "bytes": 268,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d828.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/initial_support_briefs/func_0210d828.txt",
+      "log_sha256": "653368e1c6575188a0787888e35723cf255b634d7b72a84eb1dcb928cd91aa91"
+    },
+    {
+      "owner": "func_0210d03c",
+      "path": "src/main/func_0210d03c.c",
+      "sha256": "9c2108247bb14c32b0204f0abf80c7608bb38e110de11f0ff1a1cec822e605d3",
+      "bytes": 1197,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d03c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/backend_support_briefs/func_0210d03c.txt",
+      "log_sha256": "7fa7a43f584a80dbd4dd1815f9d9a3423c65822e42281dd233a2ec604ea3aa46"
+    },
+    {
+      "owner": "func_0210d16c",
+      "path": "src/main/func_0210d16c.c",
+      "sha256": "31f3238d88a04a6c50be329e9c1a42ca49965b2134fe4e18e0bb2bdba20d6478",
+      "bytes": 836,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d16c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/backend_support_briefs/func_0210d16c.txt",
+      "log_sha256": "25195f645217b438c084c0bce731511122b248efb3f4997dc39b42e9f06ba16c"
+    },
+    {
+      "owner": "func_0210d93c",
+      "path": "src/main/func_0210d93c.c",
+      "sha256": "997b61d0c49a0e608ecf3bdf997cb2d3eaec703bc0d53ee992c31e3ae37ca486",
+      "bytes": 762,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d93c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/backend_support_briefs/func_0210d93c.txt",
+      "log_sha256": "0b8d9aa4bc56a909376f451fac925f84ec9a9aca3b67fc5858d85a1ede1d75cf"
+    },
+    {
+      "owner": "func_0210d550",
+      "path": "src/main/func_0210d550.c",
+      "sha256": "9424bf7cdbb8a5a095d37b1a38a176f0403becb7e87396700626bcd0657f2369",
+      "bytes": 163,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d550.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/independent_extra_support_briefs/func_0210d550.txt",
+      "log_sha256": "9dc8d0ace51772c2cd18147dd58bfcf73fe414d111e1d9f4f127d51b59632a7b"
+    },
+    {
+      "owner": "func_0210d6c4",
+      "path": "src/main/func_0210d6c4.c",
+      "sha256": "61fa9662a7e1b9cb8641673aa3a5a7ac3fc78bd2d9a6510516be163e2807dc57",
+      "bytes": 225,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210d6c4.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/independent_extra_support_briefs/func_0210d6c4.txt",
+      "log_sha256": "0db2f0b9cf2a6e0a0895c421b25843974de88ea7336708d6893841bfd8f5d08c"
+    },
+    {
+      "owner": "func_0210cf9c",
+      "path": "src/main/func_0210cf9c.c",
+      "sha256": "08ae0409437571c8a012dcaf108720991d9f792dd87b73612fa6e856110195a5",
+      "bytes": 744,
+      "copy": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/sources/src/main/func_0210cf9c.c",
+      "log": "build/research/names/naming-pass1/save_menu_recon_01_review8/independent_extra_support_briefs/func_0210cf9c.txt",
+      "log_sha256": "468d377a7ed2fbd738baef090dde28b0260960531b25f48e23321b0178b4abd9"
+    }
+  ],
+  "contracts": [
+    {
+      "owner": "func_ov009_02132fc0",
+      "actual_complete_contract": "Row-population callback hides child5c first; not-ready returns1 without normalizing other state. A zero presence word chooses empty-row visuals; nonzero chooses populated visuals and publishes raw numeric fields. It normalizes20 text bytes in the cached row against the global glyph threshold, forces byte19zero, toggles raw high/low metadata flags, prints idx+1, alwaysreturns1.",
+      "limits": "Do not invent stat units, save-type meanings of metadata bits or a successful-drawing guarantee; preserve unused a/c operands and mutable cache side effects."
+    },
+    {
+      "owner": "func_ov009_0213350c",
+      "actual_complete_contract": "Object-message dispatcher: message1 builds elements, installs slot-row callback, initializes hit rectangles, chooses title by raw global mode, shows tree and text panel; messages5/4 register/unregister touch rectangles and hide textpanel;8 calls linkedchild cleanup conditionally. Returns0.",
+      "limits": "Unknown raw mode remains opaque. Message1 null check protects only layout builder; later accesses still dereference a. No null-safety repair."
+    },
+    {
+      "owner": "func_ov009_02133684",
+      "actual_complete_contract": "Initialization inhibits soft reset, waitsIO, allocates two0x3408 buffers and0x264 menu state, configures graphics/tasks/resources/audio and local menu object, sets raw prior-scene defaults, probes CARD backup via lockID acquisition/identification and returnsfalse onnegative probe or capacitybelow0xfe28.",
+      "limits": "This is more than backup probing or UI construction; no format/create/erase claim. Keep exact capacity literal and all partial initialization onfalse return."
+    },
+    {
+      "owner": "func_ov009_021339fc",
+      "actual_complete_contract": "Teardown fades/unloads audio, releases lockID, requests/waits object destruction and registry absence, runs mode2-only actions, kills four tasks, releases UI/graphics resources, frees both buffers and menu heap object, clears reset inhibition.",
+      "limits": "No nulling of freed menu/buffer pointers occurs here; do not claim storage writes or safe repeated destruction."
+    },
+    {
+      "owner": "func_ov009_02133bcc",
+      "actual_complete_contract": "Selection loop sets current row, registers touchrects, handlesdrag/tap/panelcancel and up/down wrapover0/1; confirm accepts anyrow only inrawmode1, otherwise requires row presenceword. Cancel stores rawresult3 through setter and returns-1; accepts return selectedindex.",
+      "limits": "Raw mode/result values are not independently named enum classes. This operation selects UI rows; it does not read/write backup storage."
+    },
+    {
+      "owner": "func_ov009_02133ddc",
+      "actual_complete_contract": "Closes/destroys passed window, clears menuword2c, invokes message90a7 helper. That helper disablespad/touch and loopsforever after dispatching message.",
+      "limits": "Do not imply return/retry/ordinary acknowledgement. This common path is used by both payload-write and directory-write status1 failures."
+    },
+    {
+      "owner": "func_ov009_02134168",
+      "actual_complete_contract": "Closes window first. If flag!=0, calls the nonreturning90ab message helper. Only the remainingpath clears word2c, sets textargument idx+1, dispatches cb83 notification and clears the in-memory row presenceword.",
+      "limits": "Not a physical save-file delete. Do not claim clear/notification happens after flag!=0 or infer finer fatalerror codes."
+    },
+    {
+      "owner": "func_ov009_021341e0",
+      "actual_complete_contract": "Same nonreturning flag branch and surviving notification/row-presence clear as34168, but does notclose/destroy its unused secondargument.",
+      "limits": "Keep this difference and unused operand. Only in-memory cache is cleared on the continuingpath."
+    },
+    {
+      "owner": "func_ov009_02134248",
+      "actual_complete_contract": "Normalizes both20-byte ranges metadata+18 and+2c: eachbyte>=global glyph limit is replacedby2. Calls mainblockgetter but usesmetadatagetter for writes.",
+      "limits": "No stop-at-NUL or explicit terminator write. Actual string owner roles/encoding/substitution glyph remain opaque."
+    },
+    {
+      "owner": "func_ov009_0213456c",
+      "actual_complete_contract": "Interactive rewrite workflow selectsrow, reads both0xdc directory copies, chooses by rawcounter comparison, validates selecteddirectory, obtains selectedrecord, confirms whenpresent, reads0x3408 existingpayload, decodes/checks it, sets payloadbit0xe, stages replacement record andmetadata, formats0x3408 output, writes physicalrecord thenopposite0xdc directorycopy, updatesUI metadata/selection/result. Errorpaths differ and some neverreturn.",
+      "limits": "This routine is not established as saving current RAM: it reads and rewrites existingstoredpayload. Preserve physicalr0 through void writewrappers, unguarded source recordx expression, rawreturn0/3/4 and type/prototype quirks. No atomic/recovery/full-filesystem promise."
+    },
+    {
+      "owner": "func_ov009_021349a4",
+      "actual_complete_contract": "Creates messagewindow from truncu16 ID and signed16 argument, requestsopen, waitsuntil objectstate2 withtaskcallback1 andreturnshandle; doesnotclose it orwaitfor acknowledgement.",
+      "limits": "Do not classify messagecategory from its ID alone or promise eventual wait termination."
+    },
+    {
+      "owner": "func_ov009_02134a5c",
+      "actual_complete_contract": "Clears three cachedpresencewords, reads0x1b8 directorypair andselects bycount0<=count1 comparison, validates onlychosen copy, copies two slot metadata summaries orzeroes them, initializes storedselection ifnegative, setsreadyword1c andcurrentselection. IO failure setsout4; onlyvalidator subcode3 setsout3; otherinvalidcases leaveout0.",
+      "limits": "No fallback to othervalid directorycopy or guarantee latestvalid copy. This reads backup plus mutates in-memory summaries; doesnotphysicallyinvalidate/delete slots."
+    }
+  ],
+  "backend_facts": [
+    "0210d59c mutates directorychecksumword to0 before hashing0xdc; reports1on32-byte signature mismatch,3onchecksum mismatch,2whenno recordbyte5isnonzero.",
+    "0210d6c4 returns firstrecord withsignedbyte5nonzero or4; it doesnotreserve orallocate. Its valid-directory caller previously requires at leastone suchrecord.",
+    "0210d550 chooses0/1 bycomparing directorycounterwordsat4/e0, withties selecting1; novalidation occurs in selector.",
+    "0210d770 and0210d828 havevoid C definitions butforward physicalr0 from0210d16c, consumed asstatus1 by3456c. Sizes/offsets are0x3408 at record*0x3408+0x1b8 and0xdc at copy*0xdc.",
+    "0210d6f4 copies0x3400 inputbytes tooutput+8 andconstructs/checksums/transforms thewhole0x3408 image. No unproven cryptographic/encryption label.",
+    "0210d16c maps anynonzero CARD result to1, zero to0 afterlocked async request; no detailed errorclass survives.",
+    "0210d93c clears0x3408 scratch, reads selectedrecord image, reversesbyte transform, zeroeschecksumword, checks0x3408 checksum andu16 type==2; returns1IO/nonzero engine result,2check/type failure,0match.",
+    "0210dd04 calls messagehelper thenfor(;;) taskcallback1 afterdisablingpad/touch. Caller codeafterit is not ordinary continuing behavior."
+  ],
+  "process": {
+    "proposal_tables_read": 0,
+    "compiler_invocations": 0,
+    "native_or_cache_invocations": 0,
+    "production_writes": 0,
+    "runtime_executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "runtime_resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "runtime_version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

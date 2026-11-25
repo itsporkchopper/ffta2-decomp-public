@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "blockers": [],
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/final_metadata.json",
+    "sha256": "ad82ed7107416474fb6a729d99a806308779376a3a182a000228181be6e1cf8e",
+    "bytes": 2083
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/inventory.tsv",
+    "sha256": "f845d0de78f356928b0193c7d27c7c91f6c34a657c076faca12624de788e3983",
+    "bytes": 16007
+  },
+  "core": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/proofs_core.json",
+    "sha256": "d1b15d7f402c24438fc54398070269afa912a96b81d58f44255a23c4bad4c54f",
+    "bytes": 268985
+  },
+  "blind": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/blind_contracts.json",
+    "sha256": "58edc73e07ede6a510b350aada3b2352a2e7856b5cd02142d50d5342efb1f424",
+    "bytes": 24246
+  },
+  "precision": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/precision.json",
+    "sha256": "1714669170a9ba4f81bc97b3ffb2a75e9e5d86c999a26c4e3591af75f0f35740",
+    "bytes": 1868
+  },
+  "verified_table": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk_reviewed.tsv",
+    "sha256": "a81b0183a4d468aca38f102d423e1d50eb525a7d2d5ecc5b2651cc3bc24e1192",
+    "bytes": 3157
+  },
+  "counts": {
+    "approved": 12,
+    "fix": 0,
+    "drop": 0,
+    "new_globals": 0,
+    "author_artifacts": 160,
+    "author_model_set": 29,
+    "independent_blind_model_set": 29,
+    "independent_total_models": 32,
+    "selected_physical_refs": 299,
+    "independent32_outgoing_physical_refs": 419,
+    "author29_outgoing_physical_refs": 411,
+    "original_images": 21,
+    "affected_C": 15,
+    "identifier_edits": 54,
+    "moves": 12,
+    "old_history_contents": 508
+  },
+  "approval_limits": [
+    "This approves exact operation names and ordinary identifier-only source effects,not a production application or a postrenameROM gate.",
+    "Support-onlyhelpers33478/33db0/34c7c remain anonymous; no old holds/drops are reopened.",
+    "Per-TU return/prototype differences, nonreturn ordering, rawout0/3/4, two-slot keyboard logic andunvalidated touch indices remain unchanged."
+  ],
+  "new_compiler_native_or_cache_invocations": 0
+}

@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "decision": "approve",
+  "blockers": [],
+  "approve": [
+    {
+      "kind": "func",
+      "old": "func_ov009_02132fc0",
+      "new": "SaveMenu_UpdateSlotRow",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_0213350c",
+      "new": "SaveMenu_HandleWindowMessage",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_02133684",
+      "new": "SaveMenu_Initialize",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_021339fc",
+      "new": "SaveMenu_Shutdown",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_02133bcc",
+      "new": "SaveMenu_SelectSlot",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_02133ddc",
+      "new": "SaveMenu_HandleWriteError",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_02134168",
+      "new": "SaveMenu_CloseAndHandleSlotReadError",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_021341e0",
+      "new": "SaveMenu_HandleSlotReadError",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_02134248",
+      "new": "SaveMenu_SanitizeMetadataByteArrays",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_0213456c",
+      "new": "SaveMenu_RewriteSlotWithFlags",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_021349a4",
+      "new": "SaveMenu_OpenMessageWindow",
+      "verdict": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov009_02134a5c",
+      "new": "SaveMenu_LoadSlotSummaries",
+      "verdict": "keep"
+    }
+  ],
+  "fix": [],
+  "drop": [],
+  "table": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk_reviewed.tsv",
+    "sha256": "a81b0183a4d468aca38f102d423e1d50eb525a7d2d5ecc5b2651cc3bc24e1192",
+    "bytes": 3157
+  },
+  "author_table": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/save_menu_01_proposed.tsv",
+    "sha256": "2c736a0cf9c6306f84c3f827f932d54857e8703237cf9bbe8e10ac15fafa68d0",
+    "bytes": 3347
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/final_metadata.json",
+    "sha256": "ad82ed7107416474fb6a729d99a806308779376a3a182a000228181be6e1cf8e",
+    "bytes": 2083
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk_proofs.json",
+    "sha256": "a19166bb92115e540d46f56d3ed040ef7789a525d3583414357ccfcfecb1dbb5",
+    "bytes": 2310
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk_report.md",
+    "sha256": "eb3b4addc680a99e7dc98254b939d2a492a7a8936129c6818efada8efc13f327",
+    "bytes": 2532
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk_durable_requirements.json",
+    "sha256": "8977a41a8e76a44f6144657504b3b7e0bcaa00d0cf6537fe2766ecf88a76feac",
+    "bytes": 2357
+  },
+  "limits": "Semantic/ABI/identifier-only approval; no production application/build claim."
+}

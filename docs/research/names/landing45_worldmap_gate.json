@@ -1,0 +1,14 @@
+{
+  "main": "fcaecd80455109a0c6a162b495ba2099b824166d",
+  "land_session": 92614,
+  "land_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "byte_cmp_exit": 0,
+  "link_seconds": 45,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "exact_gate_delta": "src/ov003/WorldMap_TestReciprocalAreaLink.c.b",
+  "sidecar_sha256": "a1b6c59f395e03cee9f2e26fee4ec5d9ddc49bc056c7610b69b3e1e69baf93fd",
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-173233.log",
+  "log_sha256": "b0a96178b1b4e375ec2e1b1b9b7b5e1dec2892a50d9784c111755bdb505be9ab"
+}

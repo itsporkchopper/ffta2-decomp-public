@@ -17,19 +17,20 @@ The approved rebind map and all 339 edits matched Clang, MWCC and all original p
 Checkpoint 44 and Clan Pub landed at 36410f5a. ROM bytes and linked exports pass.
 Main then gained the separately reviewed 134 wireless aliases at b7fee19a.
 
-The current branch also stages 11 independently reviewed World Map aliases.
+Eleven independently reviewed World Map aliases landed at fcaecd80.
 The three-choice menu stays held. All 23 affected registered functions matched.
-The c418 sidecar moves byte-exact; the next ROM gate rewrites its definition name.
-Reviewed table beef516f, verdict 9d84e4ce, native proof 64952cd3.
+The ROM gate verified its one expected c418 sidecar identifier edit, then byte comparison.
+Table beef516f, verdict 9d84e4ce, native proof 64952cd3, full gate 8ad2785d.
 
-Combined 3485 named and 3460 registry entries. Canonical 3068 rows,
-2980 accepts, 88 historical drops. Forty-four scope maps have 7691 primary bindings.
+Combined 3497 named and 3472 registry entries. Canonical 3080 rows,
+2992 accepts, 88 historical drops. Forty-four scope maps have 7691 primary bindings.
 The separate World Map ledger retains its 68 accepted aliases.
 
-Save Menu has 12 exact target briefs; 17 distinct support owners are certified.
-Two investigators are working from the same current registrations. Raw modes,
-nonreturning fatal UI paths and physical return-register uses stay intact.
+Save Menu has 12 reviewed aliases and 15 native matches, with three support-only
+helpers remaining unnamed. Slot rewrite keeps compiler 2.0/sp1p6. Save Menu still
+needs a full ROM gate. Table a81b0183, verdict 0c1b2f23, native proof 1fa2cf54.
 Ten World Map scoped owners have fresh exact briefs and 406 declaration rows.
+The 153-name proposal is under independent review, with one name clarified.
 
 Root owns native checks, cache, Git, config and docs. Investigators write ignored
 evidence. Keep types, layouts, expressions, control flow and ABI exact.

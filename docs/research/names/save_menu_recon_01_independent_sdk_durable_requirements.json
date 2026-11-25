@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "exact_input_table": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk_reviewed.tsv",
+    "sha256": "a81b0183a4d468aca38f102d423e1d50eb525a7d2d5ecc5b2651cc3bc24e1192",
+    "bytes": 3157
+  },
+  "preserve_author_originals": {
+    "metadata": {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/final_metadata.json",
+      "sha256": "ad82ed7107416474fb6a729d99a806308779376a3a182a000228181be6e1cf8e",
+      "bytes": 2083
+    },
+    "table": {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/save_menu_01_proposed.tsv",
+      "sha256": "2c736a0cf9c6306f84c3f827f932d54857e8703237cf9bbe8e10ac15fafa68d0",
+      "bytes": 3347
+    },
+    "requirements": {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/requirements.json",
+      "sha256": "7f0e4735d294d9d2a570951d2d0e9bd11054ee1deecc2d8beb58e86f4835f59d",
+      "bytes": 2026
+    }
+  },
+  "verbatim_sections": [
+    "Full author evidence.md andproposal_report.md",
+    "Full independent report andall12 verified decisions"
+  ],
+  "peer_exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk_proofs.json",
+      "sha256": "a19166bb92115e540d46f56d3ed040ef7789a525d3583414357ccfcfecb1dbb5",
+      "bytes": 2310
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/blind_contracts.json",
+      "sha256": "58edc73e07ede6a510b350aada3b2352a2e7856b5cd02142d50d5342efb1f424",
+      "bytes": 24246
+    },
+    {
+      "path": "build/research/names/naming-pass1/save_menu_recon_01_independent_sdk/precision.json",
+      "sha256": "1714669170a9ba4f81bc97b3ffb2a75e9e5d86c999a26c4e3591af75f0f35740",
+      "bytes": 1868
+    }
+  ],
+  "primary_author_companions": [
+    "closure_proofs.json",
+    "primary_capture.json",
+    "accepted_anchor_reuse.json",
+    "history/current_decisions.json"
+  ],
+  "preserve_process_history": "Original sealer guards andBL-not-tail-B observation remain inauthor originals; peer schema precision remains inignored evidence. No file or code variant was compiled.",
+  "integration_requirement": "Retain compiler override2.0/sp1p6 fornew SaveMenu_RewriteSlotWithFlags,apply ordinary identifier substitution,then Root native/selftests/full originalROM gate."
+}

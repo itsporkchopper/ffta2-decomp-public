@@ -1,0 +1,70 @@
+{
+  "status": "AUTHOR_SEMANTIC_PROPOSAL_FROZEN_PENDING_INDEPENDENT_VERDICT_NO_APPLICATION",
+  "table": {
+    "path": "save_menu_01_proposed.tsv",
+    "sha256": "2c736a0cf9c6306f84c3f827f932d54857e8703237cf9bbe8e10ac15fafa68d0",
+    "bytes": 3347
+  },
+  "high_table": {
+    "path": "save_menu_01_high.tsv",
+    "sha256": "2c736a0cf9c6306f84c3f827f932d54857e8703237cf9bbe8e10ac15fafa68d0",
+    "bytes": 3347
+  },
+  "evidence": {
+    "path": "evidence.md",
+    "sha256": "38c9cf695061610d4438edc92712f36a74dace122451b747df3d58dff5dd2b20",
+    "bytes": 7443
+  },
+  "report": {
+    "path": "proposal_report.md",
+    "sha256": "7be5df5a10e6851edad794328bb69334a870fdfad354e28a7eacb5c81c7cd99e",
+    "bytes": 3633
+  },
+  "validation": {
+    "path": "validation.json",
+    "sha256": "45b72384bcfaeaa2ed282c1070d85af2abf1653059caca32fcfce372f33cf5d6",
+    "bytes": 2902
+  },
+  "requirements": {
+    "path": "requirements.json",
+    "sha256": "7f0e4735d294d9d2a570951d2d0e9bd11054ee1deecc2d8beb58e86f4835f59d",
+    "bytes": 2026
+  },
+  "inventory": {
+    "path": "inventory.tsv",
+    "sha256": "f845d0de78f356928b0193c7d27c7c91f6c34a657c076faca12624de788e3983",
+    "bytes": 16007
+  },
+  "inventory_artifacts": 160,
+  "inventory_exclusions": [
+    "inventory.tsv itself",
+    "final_metadata.json itself"
+  ],
+  "models": 29,
+  "functions_proposed": 12,
+  "new_globals": 0,
+  "source_compiler_AST_native_proposals_or_production_commands": 0,
+  "disassembly_only": true,
+  "exact_existing_anchor_reuse": {
+    "path": "accepted_anchor_reuse.json",
+    "sha256": "e8576e6763efaeee407037d16ffa85fd3fb8540e812b7ca93c5db3bd8ab3019c",
+    "bytes": 1505
+  },
+  "process_history": [
+    {
+      "chunk": "85a9b4",
+      "exit_code": 0,
+      "phase": "selected source/ROM envelopes+qualified references"
+    },
+    {
+      "chunk": "d05eff",
+      "exit_code": 1,
+      "phase": "postcapture metadata guard incorrectly expected tail-B;preserved helper"
+    },
+    {
+      "chunk": "182111",
+      "exit_code": 0,
+      "phase": "correct actual BL+POP r0 preservation/29closures/namespace"
+    }
+  ]
+}

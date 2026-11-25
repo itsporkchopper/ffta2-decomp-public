@@ -36,7 +36,7 @@ extern void func_0210ceb4(s32 a);
 extern void HitRects_Unregister(void *a);
 
 #pragma opt_propagation off
-s32 func_ov009_02133bcc(C *c, s32 mode, s32 sel)
+s32 SaveMenu_SelectSlot(C *c, s32 mode, s32 sel)
 {
     s32 prev = sel;
     O *o = gSaveMenu->w4;

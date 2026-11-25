@@ -1,0 +1,26 @@
+{
+  "canonical_sha256": "a9b75d48ca8278ab15c556d40fc7e617de60f310e4b451cdda4e0dc81d773c67",
+  "registry_sha256": "2c008d3813ecca12bb35ad5b8d56e4a901d88d8dbff9260b3e1c16bd6cd53b6e",
+  "target_rows": [],
+  "accepted_anchor_rows": [
+    [
+      217,
+      "func\tfunc_ov009_02134c90\tSaveMenu_Main\tfix\tRoutes menu choice to 021342b4 loading game-state bytes or 02133e14 writing save-slot payload/directory."
+    ],
+    [
+      353,
+      "func\tfunc_ov009_021342b4\tSaveMenu_LoadSlot\tfix\tPrompts for selected slot, reads payload using directory metadata, copies payload+8 into game state and records loaded slot/result."
+    ],
+    [
+      354,
+      "func\tfunc_ov009_02133e14\tSaveMenu_WriteSlot\tfix\tPrompts for destination, serializes game state, writes payload and checksummed directory, then updates displayed slot metadata."
+    ],
+    [
+      355,
+      "data\tdata_ov009_02134e6c\tgSaveMenu\tfix\tAllocated in 02133684 and used by 02134c90/load/write routes for window, sound and save-directory/slot state."
+    ]
+  ],
+  "old_direct_row_screen": "advisory.json:32distincthistoricalTSVcontents,no target decision;own drafts excluded",
+  "current_durable_maps": 44,
+  "current_durable_target_owner_rows": 0
+}

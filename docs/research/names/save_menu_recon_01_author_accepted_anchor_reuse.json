@@ -1,0 +1,33 @@
+{
+  "status": "PASS_EXISTING3_ACCEPTED_ANCHOR_CURRENT_ALIAS_PROJECTION",
+  "records": [
+    {
+      "name": "SaveMenu_Main",
+      "old_copy": "ui_extra_02_original/src/ov009/SaveMenu_Main.c",
+      "old_sha256": "c5031c2c087a697b8769fb3aaa52a66e1f9b6a7237cbdde66d4359e6ee7be2dd",
+      "current_source": "src/ov009/SaveMenu_Main.c",
+      "current_sha256": "c5031c2c087a697b8769fb3aaa52a66e1f9b6a7237cbdde66d4359e6ee7be2dd",
+      "direct_bytes_exact": true,
+      "exact_registered_identifier_projection": true
+    },
+    {
+      "name": "SaveMenu_LoadSlot",
+      "old_copy": "ui_extra_02_original/src/ov009/SaveMenu_LoadSlot.c",
+      "old_sha256": "29b056c97d42cf4db8adad1c3f5ae371c52e8cbea133c0c5300749e5add3d28b",
+      "current_source": "src/ov009/SaveMenu_LoadSlot.c",
+      "current_sha256": "29b056c97d42cf4db8adad1c3f5ae371c52e8cbea133c0c5300749e5add3d28b",
+      "direct_bytes_exact": true,
+      "exact_registered_identifier_projection": true
+    },
+    {
+      "name": "SaveMenu_WriteSlot",
+      "old_copy": "ui_extra_02_original/src/ov009/SaveMenu_WriteSlot.c",
+      "old_sha256": "47a8850450cd6457e965932ad68664a41a502ec54c944d21e6d8d9c765064cc6",
+      "current_source": "src/ov009/SaveMenu_WriteSlot.c",
+      "current_sha256": "47a8850450cd6457e965932ad68664a41a502ec54c944d21e6d8d9c765064cc6",
+      "direct_bytes_exact": true,
+      "exact_registered_identifier_projection": true
+    }
+  ],
+  "registry_sha256": "9cdea2c162c553cae714fd35b71e189441498cbc3ce29f6760b82fb0ae76c4aa"
+}

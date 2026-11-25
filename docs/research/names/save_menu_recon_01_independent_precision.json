@@ -1,0 +1,33 @@
+{
+  "status": "PASS_ADDITIVE_PRECISION",
+  "author_original_table": {
+    "path": "build/research/names/naming-pass1/save_menu_recon_01_review8/save_menu_01_proposed.tsv",
+    "sha256": "2c736a0cf9c6306f84c3f827f932d54857e8703237cf9bbe8e10ac15fafa68d0",
+    "bytes": 3347
+  },
+  "names_actions": "12keep;no proposed name changed or dropped",
+  "wording": [
+    "Shutdown releases a lock ID; do not infer it directly unlocks a still-held CARD lock.",
+    "Rewrite bitmap address isbuffer+0x269c, bit14;0x8000 is the separate summary halfword mask.",
+    "The frozen blind shorthand glyphthreshold is narrowed to the proven rawu16 getter limit; no limit-domain/glyph-encoding claim is used for approval."
+  ],
+  "history": {
+    "status": "PASS",
+    "earlier_core_507_count_preserved": true,
+    "additional_historical_content_sha256": "6c60c6d99d403a22f0655451e4441ae77a0827e6d855bad7fe9066a2be3a47e3",
+    "representative": "build/research/names/naming-pass1/ov011_recon_01_namespace_final/docs/research/names/verified-2026-11-23.tsv",
+    "bytes": 561773,
+    "reason": "Original history representative was live canonical ledger and advanced. Use an existing exact snapshot; no historical payload invented or overwritten.",
+    "direct_selected_rows": [],
+    "actual_unique_history_contents_verified_union": 508
+  },
+  "compiler_override": {
+    "path": "tools/compiler_overrides.txt",
+    "sha256": "12482a31e09aff36aaae5c7e210bd7528822d5374c32e2439dda7ce19db69f64",
+    "old_line": "func_ov009_0213456c 2.0/sp1p6",
+    "required_post_alias_line": "SaveMenu_RewriteSlotWithFlags 2.0/sp1p6",
+    "mechanism": "Ordinary rename.py EXTRA token substitution; version unchanged."
+  },
+  "source_phase": "15affected C files54identifier occurrences12moves; no sidecars or globals inthis group.",
+  "source_stage_current_head": "fa4b1f2a9a6466f12d12272bb014e1df0346d6ba"
+}

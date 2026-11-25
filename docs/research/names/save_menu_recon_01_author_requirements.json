@@ -1,0 +1,56 @@
+{
+  "status": "AUTHOR_ESSENTIAL_EVIDENCE_FOR_INDEPENDENT_REVIEW",
+  "exact_table": {
+    "path": "save_menu_01_proposed.tsv",
+    "sha256": "2c736a0cf9c6306f84c3f827f932d54857e8703237cf9bbe8e10ac15fafa68d0",
+    "bytes": 3347
+  },
+  "verbatim_sections": [
+    {
+      "path": "evidence.md",
+      "sha256": "38c9cf695061610d4438edc92712f36a74dace122451b747df3d58dff5dd2b20",
+      "bytes": 7443
+    },
+    {
+      "path": "proposal_report.md",
+      "sha256": "7be5df5a10e6851edad794328bb69334a870fdfad354e28a7eacb5c81c7cd99e",
+      "bytes": 3633
+    }
+  ],
+  "essential_json": [
+    {
+      "path": "primary_capture.json",
+      "sha256": "b3dae01273efa7529edbff736d48015b878ea1b08535e2c469ba93b846307f75",
+      "bytes": 104333
+    },
+    {
+      "path": "closure_proofs.json",
+      "sha256": "8a217b8f6ff7ecc699c984995bf506eb4ac6b48f79c5a69b73bacb3fa18e923b",
+      "bytes": 135966
+    },
+    {
+      "path": "accepted_anchor_reuse.json",
+      "sha256": "e8576e6763efaeee407037d16ffa85fd3fb8540e812b7ca93c5db3bd8ab3019c",
+      "bytes": 1505
+    },
+    {
+      "path": "history/current_decisions.json",
+      "sha256": "bb4546ee4ba50c653ad4c9900db03428e8240e225bc553a34d9a6fe96ee17065",
+      "bytes": 1218
+    },
+    {
+      "path": "validation.json",
+      "sha256": "45b72384bcfaeaa2ed282c1070d85af2abf1653059caca32fcfce372f33cf5d6",
+      "bytes": 2902
+    }
+  ],
+  "retained_holds": "Three support-onlyov009 helper IDs33478/33db0/34c7c not new proposals;raw menu states/opcodes/bit meanings,invalid/unbounded paths remain unchanged.",
+  "history": [
+    "Original metadata-only completion retained separately from body-analysis authorization.",
+    "Initial dc12da22 table reason used unsupported placement noun; exact second table changes only that noun, names/actions/order unchanged.",
+    "Initial closure guard tail-B assumption failed; corrected BL+POP physical r0 proof, no compiler/source variant."
+  ],
+  "pending": [
+    "SDK independent semantic naming review,thenRoot rename/native/fullROM gate."
+  ]
+}

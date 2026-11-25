@@ -6,7 +6,7 @@ extern s32 func_020845d8(void);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void func_ov009_02134248(void)
+void SaveMenu_SanitizeMetadataByteArrays(void)
 {
     u8 *p;
     s32 v;

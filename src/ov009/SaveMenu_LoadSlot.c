@@ -26,12 +26,12 @@ extern s8 data_ov009_02134e60;
 
 extern s32 func_0210cee4(void);
 extern s32 func_0210ced4(void);
-extern s32 func_ov009_02133bcc(C *c, s32 a, s32 b);
+extern s32 SaveMenu_SelectSlot(C *c, s32 a, s32 b);
 extern void Text_SetPrimaryArgument(s32 a);
 extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
-extern u32 func_ov009_021349a4(C *c, u32 a, u32 b);
+extern u32 SaveMenu_OpenMessageWindow(C *c, u32 a, u32 b);
 extern s32 func_0210d52c(C *c, void *buf, void *p);
-extern void func_ov009_02134168(C *c, u32 *p, s32 idx, u32 flag);
+extern void SaveMenu_CloseAndHandleSlotReadError(C *c, u32 *p, s32 idx, u32 flag);
 extern s32 func_0210d550(void *buf);
 extern s32 func_0210d59c(void *e, u32 a);
 extern s32 func_0210d674(void *e, s32 a);
@@ -40,7 +40,7 @@ extern s32 func_0210d828(C *c, void *e, s32 n, void *p);
 extern void func_0210dd04(C *c, u32 a);
 extern void *SaveData_GetMainBlock(void);
 extern void MI_CpuCopy8(void *dst, void *src, u32 n);
-extern void func_ov009_02134248(void);
+extern void SaveMenu_SanitizeMetadataByteArrays(void);
 extern s32 func_02093c6c(s32 a);
 extern void Obj_CloseAndDestroy(C *c, void *p, u32 a);
 extern void func_ov009_02133db0(C *c, u32 a);
@@ -60,7 +60,7 @@ u32 SaveMenu_LoadSlot(C *c)
 
     idx = func_0210cee4();
     for (;;) {
-        idx = func_ov009_02133bcc(c, func_0210ced4(), idx);
+        idx = SaveMenu_SelectSlot(c, func_0210ced4(), idx);
         if (idx < 0) {
             return 0;
         }
@@ -70,20 +70,20 @@ u32 SaveMenu_LoadSlot(C *c)
         }
         c->cb(8);
         gSaveMenu->w2c = 1;
-        local = func_ov009_021349a4(c, 0xcb89, 0x40);
+        local = SaveMenu_OpenMessageWindow(c, 0xcb89, 0x40);
         if (func_0210d52c(c, &buf, data_ov009_02134e62) == 1) {
-            func_ov009_02134168(c, &local, idx, 1);
+            SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, 1);
             return 0;
         }
         n = func_0210d550(&buf);
         e = &buf.e[n];
         if (func_0210d59c(e, 0) == 0) {
-            func_ov009_02134168(c, &local, idx, 0);
+            SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, 0);
             return 0;
         }
         x = func_0210d674(e, idx);
         if (x < 0) {
-            func_ov009_02134168(c, &local, idx, 0);
+            SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, 0);
             continue;
         }
         y = func_0210d93c(c, x, data_ov009_02134e68, data_ov009_02134e62);
@@ -95,11 +95,11 @@ u32 SaveMenu_LoadSlot(C *c)
                     return 4;
                 }
             }
-            func_ov009_02134168(c, &local, idx, y == 1);
+            SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, y == 1);
             continue;
         }
         MI_CpuCopy8((u8 *)data_ov009_02134e68 + 8, SaveData_GetMainBlock(), 0x3400);
-        func_ov009_02134248();
+        SaveMenu_SanitizeMetadataByteArrays();
         c->cb(0x1e);
         data_ov009_02134e60 = e->s[x].b[0x52];
         if (func_0210ced4() == 3) {

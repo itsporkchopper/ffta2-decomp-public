@@ -26,7 +26,7 @@ extern u32 Obj_CreateMessageWindow(T *t, U *u);
 extern void Obj_RequestOpenById(u32 h);
 extern s32 Obj_GetStateById(u32 h);
 
-u32 func_ov009_021349a4(C *self, u32 id, s16 c)
+u32 SaveMenu_OpenMessageWindow(C *self, u32 id, s16 c)
 {
     U u;
     T t;

@@ -34,7 +34,7 @@ extern void UiText_SetMessage(void *w, u32 s, u32 z);
 extern void UiText_SetString(void *w, void *p, u32 z);
 extern s32 func_020845d8(void);
 
-u32 func_ov009_02132fc0(u32 a, void *p, u32 c, u32 idx)
+u32 SaveMenu_UpdateSlotRow(u32 a, void *p, u32 c, u32 idx)
 {
     G *g;
     W *w;

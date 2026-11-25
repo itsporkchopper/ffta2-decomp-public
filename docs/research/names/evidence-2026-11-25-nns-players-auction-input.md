@@ -21,6 +21,8 @@ member addresses, the 1,152-byte owner, four-byte anonymous tail, the
 96-byte Auction table and 676 other unchanged exports. The
 [native receipt](landing44_bss0_native_application.json) records seven matches
 against the corrected configuration.
+The [full ROM gate](landing44_gate.json) passed at `36410f5a` with a direct
+byte comparison, and its [linked export check](landing44_bss0_final_link_export.json) passed.
 
 ## nns_player_owner_boundary_01_evidence.md
 
