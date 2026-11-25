@@ -1,0 +1,187 @@
+{
+  "main": "9dec009fe3ca4fe609bebdab02fabdd6659b9ace",
+  "land_session": 22481,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 42,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "source_pins": {
+    "src/ov009/SaveMenu_CloseAndHandleSlotReadError.c": "53e71d9e38e0f59367cb520db0e0cded47f3ee8c9bb95faa607e73d278ffb5d0",
+    "src/ov009/SaveMenu_HandleSlotReadError.c": "3b432a8870b632edda6b8e8fa050279e50f83ff4dc1cbfb78910df43b6c303b1",
+    "src/ov009/SaveMenu_HandleWindowMessage.c": "37cfe8e00fd3a4c36491ccb3ddb098d8b4eb3465d7b933b02ba8d3ea8fcbfbe6",
+    "src/ov009/SaveMenu_LoadSlot.c": "1e86235bb61b9d895091a26fc63b1b4f9dd21d5c369f6fb55c7f8d17617e000e",
+    "src/ov009/SaveMenu_Main.c": "f277ab07e902f00e9491780b9c30bef8dbb23e18358cbf88f180793a67437b43",
+    "src/ov009/SaveMenu_RewriteSlotWithFlags.c": "c07ce392f78a47b96feae377fe52280b385ee0493e592e3b76aa2dcca4ef9e3b",
+    "src/ov009/SaveMenu_WriteSlot.c": "39f4588422ac52f404d3f011b4eb2faed8d00fa9cd5d55b1bec520a07f636fff",
+    "src/ov009/SaveMenu_SetLeadingImageColorIndices.c": "e64c65fa3bd2d65b570c67a5289402ee1f2313b927a1583e9dc65b58be6b98e5",
+    "src/ov009/SaveMenu_ShowMessageAndWait.c": "79832ddeb479014099df4729d3bcfb6c5b41f0502f020fdb49aed3a2755decf7",
+    "src/ov009/SaveMenu_ShowMessageAndSetStatus.c": "e2eb8ae462a82a4c22667e68a719f62d5f1bba93a5fde619c80454ddd0b99f8a",
+    "src/ov012/CharaMake_StateStep.c": "3219cd9bffd097c250ace302fd2310719911c2d2fae5eeb7ddf311d7d66a04e4",
+    "src/ov012/NameEntry_Start.c": "749f3570bbab14c0e87f9f180ad6eabcaf971ca2f89d41e5e722ffd643761550",
+    "src/ov012/CharaMake_GetOrCreateState.c": "9a2103f20ec82d9e347eb4ee99142050eb41510154e456d8dccc97b694158389",
+    "src/ov012/CharaMake_ReleaseState.c": "a033201ae19ca2546fcba71bfdfb45a45f031ac36eb0380de4cf461eada6e691",
+    "src/ov012/CharaMake_CreateWindows.c": "9f733261e5bc8104aad8f3f069e716ac20723da71e5c693e37d7767f8d0f9778",
+    "src/ov012/CharaMake_RequestWindowDestruction.c": "9e20e0847924ffbc4c38f3c5da05854266e37f8bdff4a57a8581cae70a2f1a11",
+    "src/ov012/CharaMake_DestroyWindows.c": "6e611be6514f84f922be93c0a711da6cbbb959678b2295bed376ac27471982bc",
+    "src/ov012/CharaMake_PollWindowDestruction.c": "3a26d61b3ad66c3f84adf8386efb24a58adad8df588fc08eca28341e17b61e8b",
+    "src/ov012/CharaMake_UpdateMessageText.c": "8cc2b5df51f010df7539cd3fd55c4196571b885a5486900a115dbf6903de8ffc",
+    "src/ov012/CharaMake_ResetChoiceListPosition.c": "ab22c8712b0b6b2669f70984d0754a8f94a03ef5d3403f82056059712373b4b2",
+    "src/ov012/CharaMake_ApplyChoiceResult.c": "25fd43c697984845f67c3029142a1011d56da60fee426a53307b5bc1bdb448d6",
+    "src/ov012/CharaMake_HandleSharedImageWindowMessage.c": "71a3dcbaf4ea169eedf7b68cac3c8d6b7f3c2a5f13e0b24b0c1d842bde9bdb4f",
+    "src/ov012/CharaMake_HandleChoiceStepWindowMessage.c": "644eb6ae8e97c819f2f0a693acef341779a9ddb568990d95fcbbb6005e70ff0c",
+    "src/ov012/CharaMake_UpdateChoiceRowImages.c": "78a38b2caaf12888f2ee633bd76f21d844d67d0a8e1bea84077fdf0a2c5db23e",
+    "src/ov012/CharaMake_HandleChoiceListWindowMessage.c": "a046f3d6e9d47efb3e4aea61f8038b5043006a2dccdfb3923d382859c3cf0326",
+    "src/ov012/NameEntry_PrepareTextSlotRow.c": "fb2832c9f241cf69d8ae8ff35005d8443f025588e72fad01b694ed7b6ee46701",
+    "src/ov012/NameEntry_WriteMessageCharacter.c": "ec3a7dd0bbeec3a7714fe2a9b575391425dcf7001d57855cc39835747bccdf03",
+    "src/ov012/NameEntry_UpdateTextSlotSelection.c": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+    "src/ov012/NameEntry_HandleTextSlotsMessage.c": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+    "src/ov012/NameEntry_CreateTextSlotsWindow.c": "2b867a228e98bd520af50690aa1d8c1c1f8e7a0d68bfbaaccd0e7d02823eb852",
+    "src/ov012/NameEntry_TryDeleteCharacter.c": "c08ee424a753433b7ea06da818137f137a81c80d3f1fcac5dd4c9a78840f68d7",
+    "src/ov012/NameEntry_TryCommitText.c": "909576d05f4c274bd337019f067b241f183807f47bd2d9471d263c8b70b802be",
+    "src/ov012/NameEntry_DispatchInputCommand.c": "f2aacaeb6352e2dc621e7dbefc03c8dcbbfcc7352642f27db97bc0e41edd6eea",
+    "src/ov012/NameEntry_ProcessInput.c": "3792393eedd36172981e8225d83e1aafdf1934be4fa607b8bd0aa38bde730581",
+    "src/ov012/NameEntry_PollPendingWindow.c": "b243394dca4963641a590f4d4a23eb0c50c9edc44b4329f260d6b7063fd1456f",
+    "src/ov012/NameEntry_HandleWindowMessage.c": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3"
+  },
+  "function_exports": {
+    "CharaMake_ApplyChoiceResult": [
+      "02133638",
+      "0000012c",
+      "N"
+    ],
+    "CharaMake_CreateWindows": [
+      "021332dc",
+      "00000150",
+      "N"
+    ],
+    "CharaMake_DestroyWindows": [
+      "02133460",
+      "00000034",
+      "N"
+    ],
+    "CharaMake_GetOrCreateState": [
+      "021331e0",
+      "000000b4",
+      "N"
+    ],
+    "CharaMake_HandleChoiceListWindowMessage": [
+      "02133f0c",
+      "00000218",
+      "N"
+    ],
+    "CharaMake_HandleChoiceStepWindowMessage": [
+      "02133c30",
+      "000001e4",
+      "N"
+    ],
+    "CharaMake_HandleSharedImageWindowMessage": [
+      "02133b28",
+      "00000108",
+      "N"
+    ],
+    "CharaMake_PollWindowDestruction": [
+      "02133494",
+      "00000050",
+      "N"
+    ],
+    "CharaMake_ReleaseState": [
+      "02133294",
+      "00000048",
+      "N"
+    ],
+    "CharaMake_RequestWindowDestruction": [
+      "0213342c",
+      "00000034",
+      "N"
+    ],
+    "CharaMake_ResetChoiceListPosition": [
+      "02133610",
+      "00000028",
+      "N"
+    ],
+    "CharaMake_UpdateChoiceRowImages": [
+      "02133e14",
+      "000000f8",
+      "N"
+    ],
+    "CharaMake_UpdateMessageText": [
+      "021334e4",
+      "0000012c",
+      "N"
+    ],
+    "NameEntry_CreateTextSlotsWindow": [
+      "02136210",
+      "0000003c",
+      "N"
+    ],
+    "NameEntry_DispatchInputCommand": [
+      "021365d4",
+      "000000c8",
+      "N"
+    ],
+    "NameEntry_HandleTextSlotsMessage": [
+      "02135f6c",
+      "000002a4",
+      "N"
+    ],
+    "NameEntry_HandleWindowMessage": [
+      "02136e48",
+      "000005b4",
+      "N"
+    ],
+    "NameEntry_PollPendingWindow": [
+      "02136ddc",
+      "0000006c",
+      "N"
+    ],
+    "NameEntry_PrepareTextSlotRow": [
+      "02135a10",
+      "000000e8",
+      "N"
+    ],
+    "NameEntry_ProcessInput": [
+      "02136b54",
+      "00000288",
+      "N"
+    ],
+    "NameEntry_TryCommitText": [
+      "02136594",
+      "00000040",
+      "N"
+    ],
+    "NameEntry_TryDeleteCharacter": [
+      "02136548",
+      "0000004c",
+      "N"
+    ],
+    "NameEntry_UpdateTextSlotSelection": [
+      "02135db8",
+      "000001b4",
+      "N"
+    ],
+    "NameEntry_WriteMessageCharacter": [
+      "02135b84",
+      "00000030",
+      "N"
+    ],
+    "SaveMenu_SetLeadingImageColorIndices": [
+      "02133478",
+      "00000094",
+      "N"
+    ],
+    "SaveMenu_ShowMessageAndSetStatus": [
+      "02134c7c",
+      "00000014",
+      "N"
+    ],
+    "SaveMenu_ShowMessageAndWait": [
+      "02133db0",
+      "0000002c",
+      "N"
+    ]
+  },
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-182355.log",
+  "log_sha256": "24e1b869a7a54d412cbcd1bfab540cbc798b7249cf0e75be81764bcb89b78af0"
+}

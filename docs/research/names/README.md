@@ -112,3 +112,5 @@ The [combined Save Menu and UI template ROM gate](save_scope_ui_templates_gate.j
 [Remaining Save Menu functions](save_menu_recon_02_accepted_evidence.md) records the three approved aliases, the original hold, the status-byte closure, and [ten native matches](save_menu_recon_02_native_receipt.json).
 
 [CharaMake function names](charamake_recon_01_accepted_evidence.md) and [Name Entry function names](name_entry_recon_01_accepted_evidence.md) record 24 independently reviewed OV012 aliases. All 26 affected functions match in [the combined native check](ov012_charamake_nameentry_native_receipt.json).
+
+The [combined Save Menu, CharaMake, and Name Entry ROM gate](ov009_ov012_combined_gate.json) passed at `9dec009f`. All 36 affected sources and the 27 linked function addresses and sizes match their proofs.
