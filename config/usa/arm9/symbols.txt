@@ -8061,7 +8061,7 @@ data_021325dc kind:bss addr:0x021325dc
 data_021325e4 kind:bss addr:0x021325e4
 data_021325f0 kind:bss addr:0x021325f0
 gItemInfoState kind:bss addr:0x02132634
-data_02132674 kind:bss addr:0x02132674
+gItemInfoStatTilemapPointers kind:bss addr:0x02132674
 gItemInfoStatComparison kind:bss addr:0x021326d4
 data_021326d8 kind:bss addr:0x021326d8
 data_021326e8 kind:bss addr:0x021326e8

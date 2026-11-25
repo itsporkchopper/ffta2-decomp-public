@@ -17,7 +17,7 @@ extern u8 data_0213279c[];
 extern u8 data_021327b8[];
 extern u8 data_021327bc[];
 extern u8 data_021327b4[];
-extern u32 data_02132674[];
+extern u32 gItemInfoStatTilemapPointers[];
 extern u8 data_02132d50[];
 extern u8 data_02132c14[];
 extern G6 gItemInfoState;
@@ -147,11 +147,11 @@ d2:
 b3:
         if (i == 0) base = G2S_GetBG2ScrPtr();
         else base = *(u32 *)(data_021327b4 + (i - 1) * 0x28);
-        data_02132674[i] = ResourceHeap_Alloc(4, 0x68);
+        gItemInfoStatTilemapPointers[i] = ResourceHeap_Alloc(4, 0x68);
         m = 0;
         goto c4;
 b4:
-        MI_CpuCopy8((u8 *)base + ((m + 9) * 0x20 + 0xc) * 2, (u8 *)data_02132674[i] + m * 8, 8);
+        MI_CpuCopy8((u8 *)base + ((m + 9) * 0x20 + 0xc) * 2, (u8 *)gItemInfoStatTilemapPointers[i] + m * 8, 8);
         m++;
 c4:
         if (m < 0xd) goto b4;

@@ -11,7 +11,7 @@ extern W data_02132b54;
 extern W data_02132ae0;
 extern W data_02132abc;
 extern W data_02132b08;
-extern u32 data_02132674[];
+extern u32 gItemInfoStatTilemapPointers[];
 
 extern void MenuGraphics_ReleaseSubBgPalette(void *p, u32 a);
 extern void MenuGraphics_ReleaseSubBgCharacters(void *p, u32 a, u32 b);
@@ -41,10 +41,10 @@ void ItemInfo_ReleaseViewGraphics(void)
     i = 0;
     goto c;
 b:
-    v = data_02132674[i];
+    v = gItemInfoStatTilemapPointers[i];
     if (v != 0) {
         ResourceHeap_Free(4, v);
-        data_02132674[i] = 0;
+        gItemInfoStatTilemapPointers[i] = 0;
     }
     i++;
 c:
