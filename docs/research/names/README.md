@@ -84,3 +84,5 @@ output; independent semantic review establishes whether the names are right.
 [Battle action and visual bindings](evidence-2026-11-25-battle-action-visual-bindings.md) records 359 primary names and six linked tags. The [declaration map](unit_locals_09_map.tsv) gives each exact scope.
 
 [Clan Pub window and entry operations](evidence-2026-11-25-clan-pub.md) records 12 accepted names, six open functions and the [evaluation count correction](clan_pub_extra_01_independent_erratum.json).
+
+[EFX sequence, command and resource pointers](evidence-2026-11-25-efx-current-pointers.md) records six four-byte globals and the six anonymous BSS boundaries that keep their tails outside the names.

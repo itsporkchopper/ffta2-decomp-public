@@ -1,0 +1,40 @@
+{
+  "status": "ADDITIVE_REASON_ONLY_DESCRIPTOR_POINTER_PRECISION",
+  "frozen_author_table": {
+    "path": "efx_pointer_boundary_02_out.tsv",
+    "sha256": "ca285983fb357e9c75352be628e7eacf6e71b26689bc28ef460395ebf492657f",
+    "bytes": 2317
+  },
+  "reviewed_table": {
+    "path": "efx_pointer_boundary_02_independent_reviewed.tsv",
+    "sha256": "a49a99bfdcd67cbb10edf7c395de5819b1241efe9440533e7d10e2bec2c71d10",
+    "bytes": 2329
+  },
+  "frozen_contract": {
+    "path": "efx_pointer_boundary_02_boundary_contract.json",
+    "sha256": "0f8414b182b8fecf4512f0981ae800a4052d58004c95e281acb9b2e3f9621938",
+    "bytes": 2080451
+  },
+  "unchanged_pairs_kinds_actions_order": true,
+  "changes": [
+    {
+      "row": 1,
+      "old_symbol": "data_02128f34",
+      "exact_old_row": "data\tdata_02128f34\tgEfxCurrentSequenceResourceTable\tfix\tCurrent pointer to the inline count+128 sequence-resource descriptors at resource-group+0x1c;distinct from runtime sequence contexts. CompleteBSSword4 only after mandatory anonymous data_02128f38 split;following4 bytes stay unclassified,not padding. Existing stale-selection/ABI behavior is unchanged.",
+      "exact_reviewed_row": "data\tdata_02128f34\tgEfxCurrentSequenceResourceTable\tfix\tCurrent pointer to the inline count plus128 sequence-resource descriptor pointers at resource-group+0x1c;distinct from runtime sequence contexts. CompleteBSSword4 only after mandatory anonymous data_02128f38 split;following4 bytes stay unclassified,not padding. Existing stale-selection/ABI behavior is unchanged.",
+      "contract_descriptive_field": "/boundaries/0/role",
+      "original_contract_role": "Current pointer to the inline count+128 sequence-resource descriptors at resource-group+0x1c;distinct from runtime sequence contexts.",
+      "authoritative_precision": "The inline resource-group member is u32 count plus128 descriptor-pointer slots,0x204 bytes at group+0x1c,ending at group+0x220. Descriptors themselves are separate allocations or bound archive payloads. The BSS global is only the four-byte pointer to that table.",
+      "primary_sources": [
+        "src/main/EfxSequenceResource_InitTable.c",
+        "src/main/EfxSequenceResource_GetOrCreate.c",
+        "src/main/EfxSequenceResource_BindDescriptor.c",
+        "src/main/Efx_CreateResourceGroup.c"
+      ]
+    }
+  ],
+  "boundary_rows_bytes_unchanged": true,
+  "root_writer_bytes_unchanged": true,
+  "installed_DSD_preview_projected_bytes_unchanged": true,
+  "new_Clang_native_DSD_or_production_writes": 0
+}

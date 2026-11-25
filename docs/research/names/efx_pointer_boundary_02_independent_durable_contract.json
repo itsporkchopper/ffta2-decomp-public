@@ -1,0 +1,2165 @@
+{
+  "status": "BOUNDED_EXACT_EXTRACTION_PLUS_INDEPENDENT_PRECISION",
+  "frozen_contract_pin": {
+    "path": "efx_pointer_boundary_02_boundary_contract.json",
+    "sha256": "0f8414b182b8fecf4512f0981ae800a4052d58004c95e281acb9b2e3f9621938",
+    "bytes": 2080451
+  },
+  "exact_original_objects": {
+    "boundaries": [
+      {
+        "module": "main",
+        "old_symbol": "data_02128f34",
+        "proposed_name": "gEfxCurrentSequenceResourceTable",
+        "pointer_start": "0x2128f34",
+        "pointer_end": "0x2128f38",
+        "pointer_bytes": 4,
+        "old_automatic_size": 8,
+        "anonymous_boundary": "data_02128f38",
+        "exact_insert_row": "data_02128f38 kind:bss addr:0x02128f38",
+        "expected_old_row": "data_02128f34 kind:bss addr:0x02128f34",
+        "existing_successor": {
+          "name": "data_02128f3c",
+          "module": "main",
+          "kind": "bss",
+          "address": 34770748,
+          "row": "data_02128f3c kind:bss addr:0x02128f3c"
+        },
+        "unknown_tail_start": "0x2128f38",
+        "unknown_tail_end": "0x2128f3c",
+        "unknown_tail_bytes": 4,
+        "requires_checked_split_before_rename": true,
+        "role": "Current pointer to the inline count+128 sequence-resource descriptors at resource-group+0x1c;distinct from runtime sequence contexts.",
+        "exact_base_literal_references": [
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2025750",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x202731c",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2027534",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2027658",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x20279b0",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2027ccc",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2027dcc",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x203863c",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x20388b8",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x20389a4",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2038a54",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2038ab0",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2038afc",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2038bcc",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2038c88",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2038e54",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          },
+          {
+            "old": "data_02128f34",
+            "origin_module": "main",
+            "site": "0x2038f68",
+            "target": "0x2128f34",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f34"
+          }
+        ],
+        "real_tail_references": []
+      },
+      {
+        "module": "main",
+        "old_symbol": "data_02128f3c",
+        "proposed_name": "gEfxCurrentSequenceContext",
+        "pointer_start": "0x2128f3c",
+        "pointer_end": "0x2128f40",
+        "pointer_bytes": 4,
+        "old_automatic_size": 8,
+        "anonymous_boundary": "data_02128f40",
+        "exact_insert_row": "data_02128f40 kind:bss addr:0x02128f40",
+        "expected_old_row": "data_02128f3c kind:bss addr:0x02128f3c",
+        "existing_successor": {
+          "name": "data_02128f44",
+          "module": "main",
+          "kind": "bss",
+          "address": 34770756,
+          "row": "data_02128f44 kind:bss addr:0x02128f44"
+        },
+        "unknown_tail_start": "0x2128f40",
+        "unknown_tail_end": "0x2128f44",
+        "unknown_tail_bytes": 4,
+        "requires_checked_split_before_rename": true,
+        "role": "Current runtime sequence context selected by restart/start/update,with24 command pointers and resource descriptor;not the serialized sequence-resource table.",
+        "exact_base_literal_references": [
+          {
+            "old": "data_02128f3c",
+            "origin_module": "main",
+            "site": "0x202e8c0",
+            "target": "0x2128f3c",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f3c"
+          },
+          {
+            "old": "data_02128f3c",
+            "origin_module": "main",
+            "site": "0x203862c",
+            "target": "0x2128f3c",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f3c"
+          },
+          {
+            "old": "data_02128f3c",
+            "origin_module": "main",
+            "site": "0x2039830",
+            "target": "0x2128f3c",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f3c"
+          },
+          {
+            "old": "data_02128f3c",
+            "origin_module": "main",
+            "site": "0x2039cd8",
+            "target": "0x2128f3c",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f3c"
+          },
+          {
+            "old": "data_02128f3c",
+            "origin_module": "main",
+            "site": "0x2039dc4",
+            "target": "0x2128f3c",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f3c"
+          },
+          {
+            "old": "data_02128f3c",
+            "origin_module": "main",
+            "site": "0x2039ea8",
+            "target": "0x2128f3c",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f3c"
+          },
+          {
+            "old": "data_02128f3c",
+            "origin_module": "main",
+            "site": "0x203a4c0",
+            "target": "0x2128f3c",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f3c"
+          },
+          {
+            "old": "data_02128f3c",
+            "origin_module": "main",
+            "site": "0x203a748",
+            "target": "0x2128f3c",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f3c"
+          }
+        ],
+        "real_tail_references": []
+      },
+      {
+        "module": "main",
+        "old_symbol": "data_02128f44",
+        "proposed_name": "gEfxCurrentCommandContext",
+        "pointer_start": "0x2128f44",
+        "pointer_end": "0x2128f48",
+        "pointer_bytes": 4,
+        "old_automatic_size": 8,
+        "anonymous_boundary": "data_02128f48",
+        "exact_insert_row": "data_02128f48 kind:bss addr:0x02128f48",
+        "expected_old_row": "data_02128f44 kind:bss addr:0x02128f44",
+        "existing_successor": {
+          "name": "data_02128f4c",
+          "module": "main",
+          "kind": "bss",
+          "address": 34770764,
+          "row": "data_02128f4c kind:bss addr:0x02128f4c"
+        },
+        "unknown_tail_start": "0x2128f48",
+        "unknown_tail_end": "0x2128f4c",
+        "unknown_tail_bytes": 4,
+        "requires_checked_split_before_rename": true,
+        "role": "Current allocated0x10-byte runtime command selected by command initialization/update and consumed for context/tag fields;not a command-resource descriptor.",
+        "exact_base_literal_references": [
+          {
+            "old": "data_02128f44",
+            "origin_module": "main",
+            "site": "0x202e8bc",
+            "target": "0x2128f44",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f44"
+          },
+          {
+            "old": "data_02128f44",
+            "origin_module": "main",
+            "site": "0x202fc10",
+            "target": "0x2128f44",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f44"
+          },
+          {
+            "old": "data_02128f44",
+            "origin_module": "main",
+            "site": "0x20312b4",
+            "target": "0x2128f44",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f44"
+          },
+          {
+            "old": "data_02128f44",
+            "origin_module": "main",
+            "site": "0x2031bf4",
+            "target": "0x2128f44",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f44"
+          },
+          {
+            "old": "data_02128f44",
+            "origin_module": "main",
+            "site": "0x2038628",
+            "target": "0x2128f44",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f44"
+          },
+          {
+            "old": "data_02128f44",
+            "origin_module": "main",
+            "site": "0x203a4bc",
+            "target": "0x2128f44",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f44"
+          },
+          {
+            "old": "data_02128f44",
+            "origin_module": "main",
+            "site": "0x203a744",
+            "target": "0x2128f44",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128f44"
+          }
+        ],
+        "real_tail_references": []
+      },
+      {
+        "module": "main",
+        "old_symbol": "data_02128b64",
+        "proposed_name": "gEfxCurrentTransformResourceTableSlot",
+        "pointer_start": "0x2128b64",
+        "pointer_end": "0x2128b68",
+        "pointer_bytes": 4,
+        "old_automatic_size": 8,
+        "anonymous_boundary": "data_02128b68",
+        "exact_insert_row": "data_02128b68 kind:bss addr:0x02128b68",
+        "expected_old_row": "data_02128b64 kind:bss addr:0x02128b64",
+        "existing_successor": {
+          "name": "data_02128b6c",
+          "module": "main",
+          "kind": "bss",
+          "address": 34769772,
+          "row": "data_02128b6c kind:bss addr:0x02128b6c"
+        },
+        "unknown_tail_start": "0x2128b68",
+        "unknown_tail_end": "0x2128b6c",
+        "unknown_tail_bytes": 4,
+        "requires_checked_split_before_rename": true,
+        "role": "Current address of resource-group+0x220 pointer slot;its pointee is the allocated32-entry transform-resource table. The global stores the slot address,not the direct table allocation.",
+        "exact_base_literal_references": [
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2027320",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2027538",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x202765c",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x20279b4",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2027cd0",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2027dd0",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2028dec",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2028e4c",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2028ea8",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2028f5c",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2028fe0",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2029038",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x20292c0",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          },
+          {
+            "old": "data_02128b64",
+            "origin_module": "main",
+            "site": "0x2038640",
+            "target": "0x2128b64",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b64"
+          }
+        ],
+        "real_tail_references": []
+      },
+      {
+        "module": "main",
+        "old_symbol": "data_02128b74",
+        "proposed_name": "gEfxCurrentElementResourceTableSlot",
+        "pointer_start": "0x2128b74",
+        "pointer_end": "0x2128b78",
+        "pointer_bytes": 4,
+        "old_automatic_size": 8,
+        "anonymous_boundary": "data_02128b78",
+        "exact_insert_row": "data_02128b78 kind:bss addr:0x02128b78",
+        "expected_old_row": "data_02128b74 kind:bss addr:0x02128b74",
+        "existing_successor": {
+          "name": "gEfxCurrentNode",
+          "module": "main",
+          "kind": "bss",
+          "address": 34769788,
+          "row": "gEfxCurrentNode kind:bss addr:0x02128b7c"
+        },
+        "unknown_tail_start": "0x2128b78",
+        "unknown_tail_end": "0x2128b7c",
+        "unknown_tail_bytes": 4,
+        "requires_checked_split_before_rename": true,
+        "role": "Current address of resource-group+0x228 pointer slot;its pointee is the allocated128-entry element-resource table. Unknown numeric element kinds remain unclassified.",
+        "exact_base_literal_references": [
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x2027328",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x2027540",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x2027664",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x20279bc",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x2027cd8",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x2027dd8",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x202bbf0",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x202bc60",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x202bcbc",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x202bd70",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x202be20",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x202fc0c",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          },
+          {
+            "old": "data_02128b74",
+            "origin_module": "main",
+            "site": "0x2038648",
+            "target": "0x2128b74",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b74"
+          }
+        ],
+        "real_tail_references": []
+      },
+      {
+        "module": "main",
+        "old_symbol": "data_02128b84",
+        "proposed_name": "gEfxCurrentNodeResourceTableSlot",
+        "pointer_start": "0x2128b84",
+        "pointer_end": "0x2128b88",
+        "pointer_bytes": 4,
+        "old_automatic_size": 8,
+        "anonymous_boundary": "data_02128b88",
+        "exact_insert_row": "data_02128b88 kind:bss addr:0x02128b88",
+        "expected_old_row": "data_02128b84 kind:bss addr:0x02128b84",
+        "existing_successor": {
+          "name": "data_02128b8c",
+          "module": "main",
+          "kind": "bss",
+          "address": 34769804,
+          "row": "data_02128b8c kind:bss addr:0x02128b8c"
+        },
+        "unknown_tail_start": "0x2128b88",
+        "unknown_tail_end": "0x2128b8c",
+        "unknown_tail_bytes": 4,
+        "requires_checked_split_before_rename": true,
+        "role": "Current address of resource-group+0x224 pointer slot;its pointee is the allocated128-entry node-resource table used by node activation. No further subtype/particle classification.",
+        "exact_base_literal_references": [
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x2027324",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x202753c",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x2027660",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x20279b8",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x2027cd4",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x2027dd4",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x202f3f0",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x202f460",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x202f4bc",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x202f574",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x202f5f4",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x202f64c",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x202fc08",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x202fd60",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x2038644",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x20392f8",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x203a4c8",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          },
+          {
+            "old": "data_02128b84",
+            "origin_module": "main",
+            "site": "0x203a588",
+            "target": "0x2128b84",
+            "target_module": "main",
+            "kind": "load",
+            "original_word": "0x2128b84"
+          }
+        ],
+        "real_tail_references": []
+      }
+    ],
+    "physical_uncut_BSS_segment": [
+      "0x211e8e0",
+      "0x2130174"
+    ],
+    "all_registered_BSS_file_cuts": [
+      {
+        "owner": "src/main/func_020aa33c.c",
+        "start": 34799988,
+        "end": 34800060
+      }
+    ],
+    "all_qualified_base_literals": [
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2025750",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x202731c",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2027320",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x2027324",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x2027328",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2027534",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2027538",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x202753c",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x2027540",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2027658",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x202765c",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x2027660",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x2027664",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x20279b0",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x20279b4",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x20279b8",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x20279bc",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2027ccc",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2027cd0",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x2027cd4",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x2027cd8",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2027dcc",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2027dd0",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x2027dd4",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x2027dd8",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2028dec",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2028e4c",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2028ea8",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2028f5c",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2028fe0",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2029038",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x20292c0",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x202bbf0",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x202bc60",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x202bcbc",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x202bd70",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x202be20",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128f44",
+        "origin_module": "main",
+        "site": "0x202e8bc",
+        "target": "0x2128f44",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f44"
+      },
+      {
+        "old": "data_02128f3c",
+        "origin_module": "main",
+        "site": "0x202e8c0",
+        "target": "0x2128f3c",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f3c"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x202f3f0",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x202f460",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x202f4bc",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x202f574",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x202f5f4",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x202f64c",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x202fc08",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x202fc0c",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128f44",
+        "origin_module": "main",
+        "site": "0x202fc10",
+        "target": "0x2128f44",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f44"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x202fd60",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128f44",
+        "origin_module": "main",
+        "site": "0x20312b4",
+        "target": "0x2128f44",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f44"
+      },
+      {
+        "old": "data_02128f44",
+        "origin_module": "main",
+        "site": "0x2031bf4",
+        "target": "0x2128f44",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f44"
+      },
+      {
+        "old": "data_02128f44",
+        "origin_module": "main",
+        "site": "0x2038628",
+        "target": "0x2128f44",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f44"
+      },
+      {
+        "old": "data_02128f3c",
+        "origin_module": "main",
+        "site": "0x203862c",
+        "target": "0x2128f3c",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f3c"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x203863c",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128b64",
+        "origin_module": "main",
+        "site": "0x2038640",
+        "target": "0x2128b64",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b64"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x2038644",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b74",
+        "origin_module": "main",
+        "site": "0x2038648",
+        "target": "0x2128b74",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b74"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x20388b8",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x20389a4",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2038a54",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2038ab0",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2038afc",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2038bcc",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2038c88",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2038e54",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128f34",
+        "origin_module": "main",
+        "site": "0x2038f68",
+        "target": "0x2128f34",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f34"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x20392f8",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128f3c",
+        "origin_module": "main",
+        "site": "0x2039830",
+        "target": "0x2128f3c",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f3c"
+      },
+      {
+        "old": "data_02128f3c",
+        "origin_module": "main",
+        "site": "0x2039cd8",
+        "target": "0x2128f3c",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f3c"
+      },
+      {
+        "old": "data_02128f3c",
+        "origin_module": "main",
+        "site": "0x2039dc4",
+        "target": "0x2128f3c",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f3c"
+      },
+      {
+        "old": "data_02128f3c",
+        "origin_module": "main",
+        "site": "0x2039ea8",
+        "target": "0x2128f3c",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f3c"
+      },
+      {
+        "old": "data_02128f44",
+        "origin_module": "main",
+        "site": "0x203a4bc",
+        "target": "0x2128f44",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f44"
+      },
+      {
+        "old": "data_02128f3c",
+        "origin_module": "main",
+        "site": "0x203a4c0",
+        "target": "0x2128f3c",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f3c"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x203a4c8",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128b84",
+        "origin_module": "main",
+        "site": "0x203a588",
+        "target": "0x2128b84",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128b84"
+      },
+      {
+        "old": "data_02128f44",
+        "origin_module": "main",
+        "site": "0x203a744",
+        "target": "0x2128f44",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f44"
+      },
+      {
+        "old": "data_02128f3c",
+        "origin_module": "main",
+        "site": "0x203a748",
+        "target": "0x2128f3c",
+        "target_module": "main",
+        "kind": "load",
+        "original_word": "0x2128f3c"
+      }
+    ],
+    "main_symbols": {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "9906a51cf55e8e76dd6e38e386dc6225efd630d9bb095dca1c00a5a2d6c5e1ae",
+      "bytes": 478613
+    },
+    "main_delinks": {
+      "path": "config/usa/arm9/delinks.txt",
+      "sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+      "bytes": 575461
+    },
+    "all21_symbols": [
+      {
+        "path": "config/usa/arm9/dtcm/symbols.txt",
+        "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+        "bytes": 1282
+      },
+      {
+        "path": "config/usa/arm9/itcm/symbols.txt",
+        "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+        "bytes": 3768
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+        "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+        "bytes": 5779
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+        "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+        "bytes": 65
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+        "sha256": "e191afe38c900f87a22e0cc0f191c442a094d20444dd16a9757ff63d2ab29607",
+        "bytes": 10765
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+        "sha256": "f0ef7ed5f412c3795e3f2504d4ad1122c3bd557978b8a77c5dd8c69395f31359",
+        "bytes": 13842
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+        "bytes": 5629
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+        "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+        "bytes": 3285
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+        "sha256": "4c3a14aedcbd7fc243d152841ca58c8107accb809312f5c6c3deb99cd0e184b8",
+        "bytes": 23763
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+        "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+        "bytes": 6220
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+        "sha256": "37cd796717fae36282f02ec46d5f6fca26eae6c844f9da163fe005a7bdeb160d",
+        "bytes": 1743
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+        "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+        "bytes": 1259
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+        "sha256": "fc007f7b04c14b3956b5c8ca82dcc6863e3f247ea8c350221cda01c6b60c0ac8",
+        "bytes": 16370
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+        "sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+        "bytes": 6226
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+        "sha256": "0f274dbb04e3ce783fd242e74398dcc447dd6972e5607e82874ff314eceeaf2d",
+        "bytes": 12000
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+        "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+        "bytes": 275
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+        "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+        "bytes": 629
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "config/usa/arm9/symbols.txt",
+        "sha256": "9906a51cf55e8e76dd6e38e386dc6225efd630d9bb095dca1c00a5a2d6c5e1ae",
+        "bytes": 478613
+      }
+    ],
+    "canonical": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "e513df7a76a0b16f9d204a9a18d64c7db13403222ea029022de853e605e829e6",
+      "bytes": 554518
+    },
+    "registry": {
+      "path": "tools/renames.txt",
+      "sha256": "3cdc1025d6bd00f730ebacbdddc34f67eb69e6c79e53a9c98100514fb153f9bc",
+      "bytes": 122896
+    },
+    "exact_old_research_rows": [
+      {
+        "path": "landing31_shared_history/content/e5af4f0091d299119312c93c06d2b70feae14e76081ce2d54cf58b8b374410ca.tsv",
+        "sha256": "e5af4f0091d299119312c93c06d2b70feae14e76081ce2d54cf58b8b374410ca",
+        "line": 2,
+        "row": "data\tdata_02128f34\t\tdrop\tCurrent sequence-resource-table pointer is proved in first4bytes, but configured main interval is8bytes. Remaining4bytes unclassified; no whole-interval pointer name."
+      },
+      {
+        "path": "landing31_shared_history/content/e5af4f0091d299119312c93c06d2b70feae14e76081ce2d54cf58b8b374410ca.tsv",
+        "sha256": "e5af4f0091d299119312c93c06d2b70feae14e76081ce2d54cf58b8b374410ca",
+        "line": 3,
+        "row": "data\tdata_02128f3c\t\tdrop\tCurrent runtime sequence pointer is proved in first4bytes of8byte main interval; preserve unknown trailing4bytes and shifted views."
+      },
+      {
+        "path": "landing31_shared_history/content/e5af4f0091d299119312c93c06d2b70feae14e76081ce2d54cf58b8b374410ca.tsv",
+        "sha256": "e5af4f0091d299119312c93c06d2b70feae14e76081ce2d54cf58b8b374410ca",
+        "line": 4,
+        "row": "data\tdata_02128f44\t\tdrop\tCurrent runtime command pointer is proved in first4bytes of8byte main interval; do not silently claim full8byte object."
+      },
+      {
+        "path": "landing31_shared_history/content/ececc6379f60ca8cd6f5c9ce59095d3c02aedd98b67d7e26ab141b29913b4993.tsv",
+        "sha256": "ececc6379f60ca8cd6f5c9ce59095d3c02aedd98b67d7e26ab141b29913b4993",
+        "line": 1,
+        "row": "data\tdata_02128b64\t\tdrop\tConfigured main extent8; current resource-group+220 table pointer proves first4 only. Next word at+4 is unclassified; do not name whole state interval."
+      },
+      {
+        "path": "landing31_shared_history/content/ececc6379f60ca8cd6f5c9ce59095d3c02aedd98b67d7e26ab141b29913b4993.tsv",
+        "sha256": "ececc6379f60ca8cd6f5c9ce59095d3c02aedd98b67d7e26ab141b29913b4993",
+        "line": 2,
+        "row": "data\tdata_02128b74\t\tdrop\tResource-group+228 points to128-slot resource table; configured interval8 has unproved second word. Subtype render/resource roles require additional direct consumers."
+      },
+      {
+        "path": "landing31_shared_history/content/ececc6379f60ca8cd6f5c9ce59095d3c02aedd98b67d7e26ab141b29913b4993.tsv",
+        "sha256": "ececc6379f60ca8cd6f5c9ce59095d3c02aedd98b67d7e26ab141b29913b4993",
+        "line": 3,
+        "row": "data\tdata_02128b84\t\tdrop\tResource-group+224 points to128-slot node descriptors; configured interval8 has unproved second word. Do not claim a complete global from pointer prefix."
+      }
+    ],
+    "stale_selection_values": [
+      "Resource-group release binds inline/slot pointers and frees group without clearing these selected globals.",
+      "Command start can initialize current command,then free that command on failure without clearing current command selection.",
+      "Table release frees table allocations without clearing the containing pointer slots;no valid/live/owned pointer guarantee is introduced."
+    ],
+    "global_address_taking_precision": "func_0203a254 takes &data_02128f3c only to load its first pointer word,then indexes the loaded sequence command array;it does not index the BSS global/tail.",
+    "exact_hidden_operations_preserved": "All original u32/pointer/pointer-to-pointer declarations,callback save/restore,missing or surplus operands,packed flags,indices and release timing remain unchanged."
+  },
+  "complete_source_pins": [
+    {
+      "name": "EfxElementResource_Allocate",
+      "source_path": "src/main/EfxElementResource_Allocate.c",
+      "source_sha256": "64911023babaac5a8f1ed263e5a7ef33087917aa52849b534fc7deb045e8d9a9",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxElementResource_Allocate.log",
+      "log_sha256": "268ef0212df1048cd390b68d28007792acbe1b0b5b28c0c8b0a775e9bd4e72f6"
+    },
+    {
+      "name": "EfxElementResource_Bind",
+      "source_path": "src/main/EfxElementResource_Bind.c",
+      "source_sha256": "82e1e52653504fb3719666b4376c5fb9229477aaae91990a1ba6b003088933de",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxElementResource_Bind.log",
+      "log_sha256": "77b75c474d0759caf4c55db1e05e2e39cae09e2477f9ffc7b86cd45e3e437ec7"
+    },
+    {
+      "name": "EfxElementResource_ClearTable",
+      "source_path": "src/main/EfxElementResource_ClearTable.c",
+      "source_sha256": "13a32904d3e1bfc043f58735a6694386c34442b7dca20c1f866bf48f5535a6fc",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxElementResource_ClearTable.log",
+      "log_sha256": "b70d743e70cb723829c3e87285f1f307b5bacce8d3361264ad83ced4152303cb"
+    },
+    {
+      "name": "EfxElementResource_InitTable",
+      "source_path": "src/main/EfxElementResource_InitTable.c",
+      "source_sha256": "0936a021d8273b24a92193178d1fd4e5e769f26b85fd9f69bbc0ea17030f2be8",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxElementResource_InitTable.log",
+      "log_sha256": "74105f5191de64418cca8df4e795d74f71f8e64bd460bddb2309a60a1b4d0172"
+    },
+    {
+      "name": "EfxElementResource_ReleaseTable",
+      "source_path": "src/main/EfxElementResource_ReleaseTable.c",
+      "source_sha256": "ea2c50475ad7ab5b96fc616ac56aef6494d976f97b65654ab7e491f332b911ea",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxElementResource_ReleaseTable.log",
+      "log_sha256": "4e2f1c7ddfbfeaa6a01c1a1c01178454a49a9fab901538d89ff6330ff18b5c15"
+    },
+    {
+      "name": "EfxElement_InitializeCommonState",
+      "source_path": "src/main/EfxElement_InitializeCommonState.c",
+      "source_sha256": "06cc0ee665b51078c797e01842ee52f258595db36ebd47c848997f577ba04698",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxElement_InitializeCommonState.log",
+      "log_sha256": "ea3bc097977b100f0dd9b3bb096db5462f36afd4b30959018426b1eec7295e70"
+    },
+    {
+      "name": "EfxElement_Release",
+      "source_path": "src/main/EfxElement_Release.c",
+      "source_sha256": "05e346c2a10a3019d2bbf9e8ad2c414c09e27d157a7f2a9a2e5f13133ca1d87d",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxElement_Release.log",
+      "log_sha256": "9a4a21c56e5d24b8342de0a940d5bcdd7cb3bb418c44b52bd9c413884d00d998"
+    },
+    {
+      "name": "EfxNodeResource_Allocate",
+      "source_path": "src/main/EfxNodeResource_Allocate.c",
+      "source_sha256": "5323ed57ad2e0f11412df25783c64b89984a272e28fe149c1dbcb0bd45fc59c1",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxNodeResource_Allocate.log",
+      "log_sha256": "528432db3eb358aa81749c810d902ac424a24ea93531288f656c006526340681"
+    },
+    {
+      "name": "EfxNodeResource_Bind",
+      "source_path": "src/main/EfxNodeResource_Bind.c",
+      "source_sha256": "0b94dc9d6fada5bc8749ceaa1cec54448939d3ec8b2aae5f34a712c506c05fe1",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxNodeResource_Bind.log",
+      "log_sha256": "7538427cb1cb6f5fd1746787839aa269b46feef751e5bc1064c122a534930ece"
+    },
+    {
+      "name": "EfxNodeResource_ClearTable",
+      "source_path": "src/main/EfxNodeResource_ClearTable.c",
+      "source_sha256": "d5fa7ff16115170a491b30475bfa0363ce151dda1c549f4efcddc81b0fa3fc37",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxNodeResource_ClearTable.log",
+      "log_sha256": "2908a10eec4811baa6609923f524e4081416149283c4c5f491e49d5ddd609146"
+    },
+    {
+      "name": "EfxNodeResource_Copy",
+      "source_path": "src/main/EfxNodeResource_Copy.c",
+      "source_sha256": "2c2ff42ebbc0ffc364daaa2d47f3c046400658518e1fd41e54c41c43ca027fe7",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxNodeResource_Copy.log",
+      "log_sha256": "7f8f980c744a37273f0d64e74bd5ce5447051ad88dda737818fa331892f9ee84"
+    },
+    {
+      "name": "EfxNodeResource_InitTable",
+      "source_path": "src/main/EfxNodeResource_InitTable.c",
+      "source_sha256": "8b8b4ab6b19a9a4bf4a73b07279467409f908e91a192abf43313e211e6302467",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxNodeResource_InitTable.log",
+      "log_sha256": "3c07d1a6cf212ca0f6f36bcc346a03dd3fa7332d8016625ed85b3ea4f5225bbd"
+    },
+    {
+      "name": "EfxNodeResource_ReleaseTable",
+      "source_path": "src/main/EfxNodeResource_ReleaseTable.c",
+      "source_sha256": "6a122a91989da474a882766a44f07f28eb660c922e2b6b8835cff87a9025747d",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxNodeResource_ReleaseTable.log",
+      "log_sha256": "94bdb9799503a58af4ee2384251a93f748f552236120f86b0331ea8c2966492c"
+    },
+    {
+      "name": "EfxNode_ActivateFromResources",
+      "source_path": "src/main/EfxNode_ActivateFromResources.c",
+      "source_sha256": "210e7c34c6565ed67d31995dc611fc8f144f8aabae12ac0f73d36bfb632ac3c6",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxNode_ActivateFromResources.log",
+      "log_sha256": "0ea0ad44fa99e12f8bd5fc08b4d6319ebd47fcce08b140d7210b515928272d76"
+    },
+    {
+      "name": "EfxNode_Initialize",
+      "source_path": "src/main/EfxNode_Initialize.c",
+      "source_sha256": "57fcd3b3668c51887a490f1486be6bac20f6aabe737cb70c66476f375bc21657",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxNode_Initialize.log",
+      "log_sha256": "2a7b14727c7f5614ad57e69f90b6068d32a92cab07f5a5c28e019674c1db941d"
+    },
+    {
+      "name": "EfxNode_ProcessActivationSlots",
+      "source_path": "src/main/EfxNode_ProcessActivationSlots.c",
+      "source_sha256": "bdc9b3093ac76ff7b9f60f1a15d58db3b47fa4681c2ff8bc94908e2472c1e1ce",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxNode_ProcessActivationSlots.log",
+      "log_sha256": "ef21ad55adf2d658385400a4dffc0e06a67b0293b8b0984815d276e743cec013"
+    },
+    {
+      "name": "EfxPool_ImportLoadedResource",
+      "source_path": "src/main/EfxPool_ImportLoadedResource.c",
+      "source_sha256": "c2ad976f9f2ac5ef15ba8dbcb71153349f07b10d80b58ec09e1999ae32204d35",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxPool_ImportLoadedResource.log",
+      "log_sha256": "29c31b46ee06bcd7e4d1fc36f2ece56615b1d8c4c2475a5d2e38671248be06a2"
+    },
+    {
+      "name": "EfxSequenceResource_BindCommandDescriptor",
+      "source_path": "src/main/EfxSequenceResource_BindCommandDescriptor.c",
+      "source_sha256": "ad06db34234de34ff95887ae408620f95d1891fa2a70ad4ab1c8636123eb783c",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequenceResource_BindCommandDescriptor.log",
+      "log_sha256": "57132a00e54e1ce87e5473e778567be4c9731cddc0b755229c17f9b13bd3e689"
+    },
+    {
+      "name": "EfxSequenceResource_BindDescriptor",
+      "source_path": "src/main/EfxSequenceResource_BindDescriptor.c",
+      "source_sha256": "cf5b74c3267c3d99b3b61c0434ca2e17ef4ef385d48443c1aedff39c852682ae",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequenceResource_BindDescriptor.log",
+      "log_sha256": "a0a09b71c6bedec0cd0d27a96491151a1c77db506b1c5eec03ab846d8735d5ae"
+    },
+    {
+      "name": "EfxSequenceResource_ClearTable",
+      "source_path": "src/main/EfxSequenceResource_ClearTable.c",
+      "source_sha256": "8e1fdded4a0699d4fbdfe6f92c8d2fa2e45e250d9d56a521b617d2f115c156c4",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequenceResource_ClearTable.log",
+      "log_sha256": "e12d57062857956ba68982910212aac6ee97de91218a2056e5a4209206cc554c"
+    },
+    {
+      "name": "EfxSequenceResource_GetOrCreate",
+      "source_path": "src/main/EfxSequenceResource_GetOrCreate.c",
+      "source_sha256": "7f3d59a52fdfb3c1095d00e2fd964510f5ca5d1b6c787a5b8bf99695c5e1c912",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequenceResource_GetOrCreate.log",
+      "log_sha256": "06d951916e21cf262209495c5da750f576bdb41ee20c5b3922b87e7162684d81"
+    },
+    {
+      "name": "EfxSequenceResource_InitTable",
+      "source_path": "src/main/EfxSequenceResource_InitTable.c",
+      "source_sha256": "e9674b9fecf49d6e3989bc90b2602f935193c09e52fa441345ad26ebf09208fd",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequenceResource_InitTable.log",
+      "log_sha256": "5afbcef4ab768772016bb3dfe50f950ca19dccd144fd42b7e0e496d40a07b04f"
+    },
+    {
+      "name": "EfxSequenceResource_Release",
+      "source_path": "src/main/EfxSequenceResource_Release.c",
+      "source_sha256": "588334d6c7a381c30fdeb349691e1ce4968b9501c815b7d4f29f21373fd1ffab",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequenceResource_Release.log",
+      "log_sha256": "e0b851dab818f7b5ee9c6dfeacafc3b443b0dc703983acf674af6e4aee266488"
+    },
+    {
+      "name": "EfxSequenceResource_ReleaseCommand",
+      "source_path": "src/main/EfxSequenceResource_ReleaseCommand.c",
+      "source_sha256": "6ce6d1b70ef2349ebc152360263350f8347b5b72cd8566d392765796a42b4e64",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequenceResource_ReleaseCommand.log",
+      "log_sha256": "e70fd83231270b86b14a7a7cf97f0603ca23326c0b23418e69e386a1256147c2"
+    },
+    {
+      "name": "EfxSequence_Restart",
+      "source_path": "src/main/EfxSequence_Restart.c",
+      "source_sha256": "39695ea496b0503dd08e3fa79326c95e8d784e2d36abd34c4aa1fc8956eae09b",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequence_Restart.log",
+      "log_sha256": "4d88b9016af0ebbb263da2d736cf63c6a5caffda7528ed4e56abb581558a831d"
+    },
+    {
+      "name": "EfxSequence_StartCommand",
+      "source_path": "src/main/EfxSequence_StartCommand.c",
+      "source_sha256": "46ef6c9465da047c2ccb18529acfa8bd8d90c0da5d3e384bd8ecfe7e9abfe0ad",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequence_StartCommand.log",
+      "log_sha256": "6d279eb0306a866f35d80d038debc545d0d28e9806609c29be6aeb7fbf66970f"
+    },
+    {
+      "name": "EfxSequence_StartUntaggedCommand",
+      "source_path": "src/main/EfxSequence_StartUntaggedCommand.c",
+      "source_sha256": "84f1d288d46b02f8505cb92b8879e65eb4db308d4b584035842661d5100c6c31",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequence_StartUntaggedCommand.log",
+      "log_sha256": "aa33a3cb73a59aaacee16f81ecca90e2dfdde3996b795d085c70650a86b28fab"
+    },
+    {
+      "name": "EfxSequence_Update",
+      "source_path": "src/main/EfxSequence_Update.c",
+      "source_sha256": "e79d7ca0126fc64baf8ba900128dc499ffb15f4c52529bb33dc0dffeb07f2776",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxSequence_Update.log",
+      "log_sha256": "7ea384afaedde33895e60676616a497caac8317f9004481e662b875b586fc2be"
+    },
+    {
+      "name": "EfxTransformResource_Allocate",
+      "source_path": "src/main/EfxTransformResource_Allocate.c",
+      "source_sha256": "e9bc0b517c68699518f5da9ce27f5775f67ff09fe7407f5edfc19c62f5fa0bc0",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxTransformResource_Allocate.log",
+      "log_sha256": "1c759168019e38f431054dd515bb4cb60598b9152538e90bbf56544001d450da"
+    },
+    {
+      "name": "EfxTransformResource_Bind",
+      "source_path": "src/main/EfxTransformResource_Bind.c",
+      "source_sha256": "a8b94ade27853abe1f0c5ab37fbbcab42e8271c7bbba92edc3ffaee5de9d38be",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxTransformResource_Bind.log",
+      "log_sha256": "c96575103514278733360fae91523167141762c4d110e05d0300e331764013dc"
+    },
+    {
+      "name": "EfxTransformResource_ClearTable",
+      "source_path": "src/main/EfxTransformResource_ClearTable.c",
+      "source_sha256": "bdf7eff4ebb661996dafae2f1cbadffe9e9b4673f32d4c81d7200b7fc657dbea",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxTransformResource_ClearTable.log",
+      "log_sha256": "70b0dd446170aa6f1b14c1afb17acc3b8079b6fe69410122740e4a17bfcdfef0"
+    },
+    {
+      "name": "EfxTransformResource_Copy",
+      "source_path": "src/main/EfxTransformResource_Copy.c",
+      "source_sha256": "a5615e1a52775deed5aa6a9daeb937d13f9fb850e5482d3ee0cb57b47dbc6ba4",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxTransformResource_Copy.log",
+      "log_sha256": "2aac9d15e96f538997a8857b28ddeb899612d619c4b9fe9a98435b2f6ae922eb"
+    },
+    {
+      "name": "EfxTransformResource_InitTable",
+      "source_path": "src/main/EfxTransformResource_InitTable.c",
+      "source_sha256": "488e932eaa165924aea49e6a43266cf1f801357515ed54f4cfd25d297c62c844",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxTransformResource_InitTable.log",
+      "log_sha256": "8f775502e72d36a4a6d842e8abd899b1b47445a8f5d4fbfbe7ab36984093a50c"
+    },
+    {
+      "name": "EfxTransformResource_ReleaseTable",
+      "source_path": "src/main/EfxTransformResource_ReleaseTable.c",
+      "source_sha256": "ecacf086fbab7f6dd9ddd7a5da56aaa5076f6b616e5254f67cfc335c9b71003e",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxTransformResource_ReleaseTable.log",
+      "log_sha256": "b1a1bc314bc79ed0ef5f5f134898b05f007c1ce4f62981cdfb6c740d74fb18b0"
+    },
+    {
+      "name": "EfxTransform_Create",
+      "source_path": "src/main/EfxTransform_Create.c",
+      "source_sha256": "3e1c776e0b6fa61e510b59d3989718650f8ed816ca59f707ec96931a5b81656d",
+      "log": "efx_pointer_boundary_02_current_briefs/EfxTransform_Create.log",
+      "log_sha256": "dc8429bb4a6135d8876c3cedd4a02e8cd49aec8380fe8f5b51f03857764a7bc3"
+    },
+    {
+      "name": "Efx_AttachSequenceResource",
+      "source_path": "src/main/Efx_AttachSequenceResource.c",
+      "source_sha256": "5f7e7d368bd15787b1eaf4a64544016a27970f39fca4e099824134e662146709",
+      "log": "efx_pointer_boundary_02_current_briefs/Efx_AttachSequenceResource.log",
+      "log_sha256": "e029a2ccd1b20880be935ce833259160b6d65eb4d18c90aa6d82bea2cfabde19"
+    },
+    {
+      "name": "Efx_CreateResourceGroup",
+      "source_path": "src/main/Efx_CreateResourceGroup.c",
+      "source_sha256": "d59c8d5f08c5fa61501ac3c8495fb8e42fd4ac8e1ba191c8163d5d015ea55460",
+      "log": "efx_pointer_boundary_02_current_briefs/Efx_CreateResourceGroup.log",
+      "log_sha256": "78d1e2f6966cded0b7d2cb8a3b98f22fb5ff5256a4e8c6c02280b366812d3748"
+    },
+    {
+      "name": "Efx_IsHandleSequenceActive",
+      "source_path": "src/main/Efx_IsHandleSequenceActive.c",
+      "source_sha256": "8c62a25e4860a7e0da43162ce9c55445f810cbf7757e4c9970af46f40cec6dfa",
+      "log": "efx_pointer_boundary_02_current_briefs/Efx_IsHandleSequenceActive.log",
+      "log_sha256": "e56a04e7af366e806fcd6e2c851bc78e1641d3138af244e3099aaf4951e902fa"
+    },
+    {
+      "name": "Efx_ReleaseResourceGroup",
+      "source_path": "src/main/Efx_ReleaseResourceGroup.c",
+      "source_sha256": "3a6d694bbadcd1751ad850876647ffeb2fd91792176b47d848ccee689e326eba",
+      "log": "efx_pointer_boundary_02_current_briefs/Efx_ReleaseResourceGroup.log",
+      "log_sha256": "4f8ca4bac9857f29c0f992002ce18d90dff3215f2fb2a7ba466df6becd5ee69f"
+    },
+    {
+      "name": "Efx_SelectSequenceResource",
+      "source_path": "src/main/Efx_SelectSequenceResource.c",
+      "source_sha256": "6faf505b81ff2ed582b740044571d41bd82c81a2945e59450e87794b5dc127ba",
+      "log": "efx_pointer_boundary_02_current_briefs/Efx_SelectSequenceResource.log",
+      "log_sha256": "ffd92c6b995ef9721fbad2533530313222b0ab2919a70bb3e12a3449bd9cc269"
+    },
+    {
+      "name": "Efx_StartInstanceSequence",
+      "source_path": "src/main/Efx_StartInstanceSequence.c",
+      "source_sha256": "d0ef63e974c3a84e883103717cf30d5c27e7b41d0d81c12a6f22df405503f641",
+      "log": "efx_pointer_boundary_02_current_briefs/Efx_StartInstanceSequence.log",
+      "log_sha256": "b897b3790c4e2cff78d559a7a7b71203c2eb515097a5f7b454a5e95194b83267"
+    },
+    {
+      "name": "Efx_UpdateInstancesByType",
+      "source_path": "src/main/Efx_UpdateInstancesByType.c",
+      "source_sha256": "608a2f2d4d62d7fe55895375e8db21b52975cd9c940fa2bf62a79798d7896ece",
+      "log": "efx_pointer_boundary_02_current_briefs/Efx_UpdateInstancesByType.log",
+      "log_sha256": "1153b77894c8d05b7c5ba7be6be3a5c0097a309fa9ddca37daf08923f13a3386"
+    },
+    {
+      "name": "func_02027338",
+      "source_path": "src/main/func_02027338.c",
+      "source_sha256": "da0d20b7a54a759a23bc0138ed629508f3d68fa7230a1e574fbb1054a745f66d",
+      "log": "efx_pointer_boundary_02_current_briefs/func_02027338.log",
+      "log_sha256": "62a6753da34d8a4e1970cc04c9f645e36faf5859f4b92a472c3b3b738622818c"
+    },
+    {
+      "name": "func_0203761c",
+      "source_path": "src/main/func_0203761c.c",
+      "source_sha256": "218893c707188307011cbfc49151a3313d79f47b63216b5529b8aad2d7c71570",
+      "log": "efx_pointer_boundary_02_current_briefs/func_0203761c.log",
+      "log_sha256": "6150cff2b8f262a0e13fd41e4249b5a21ff8f0d403ad5a80195f15e579446a1a"
+    },
+    {
+      "name": "func_02039214",
+      "source_path": "src/main/func_02039214.c",
+      "source_sha256": "921dd7b15eef1101577c5fc4d3876a12ad6e58d2f0b05341c2efebce23515467",
+      "log": "efx_pointer_boundary_02_current_briefs/func_02039214.log",
+      "log_sha256": "a5afe3a00937dbd124120199a5cfb02003c3a1ae138cd20cb1ce8fc60f4cce01"
+    },
+    {
+      "name": "func_0203a254",
+      "source_path": "src/main/func_0203a254.c",
+      "source_sha256": "e17d7f2de595cd4434d91f9a890ab864af775bc2e70dc88f85ff46f9f8b0ec57",
+      "log": "efx_pointer_boundary_02_current_briefs/func_0203a254.log",
+      "log_sha256": "04beed5e10cd3a283425ccc88f91e14a5c43b67df864b8dcf86fe46c7480f26a"
+    },
+    {
+      "name": "func_0203a4cc",
+      "source_path": "src/main/func_0203a4cc.c",
+      "source_sha256": "53bda63c4c9bd1ec376c091e5c3ec3d8be7223c28421210554e342bc5071f3ab",
+      "log": "efx_pointer_boundary_02_current_briefs/func_0203a4cc.log",
+      "log_sha256": "49eb073cbcc5c3982599d9d73af87909a33b66baf6fa8069e62bb5a1d73b7ded"
+    },
+    {
+      "name": "func_0203a58c",
+      "source_path": "src/main/func_0203a58c.c",
+      "source_sha256": "099e61af841a305c86f7838408c3c7e0cb268613bfaeb0872465537e8f07f7b8",
+      "log": "efx_pointer_boundary_02_current_briefs/func_0203a58c.log",
+      "log_sha256": "c6c0039f7c73a5881ab333b3ec38507e9a65cfbdfde283dff189e68f9c059c4c"
+    }
+  ],
+  "independent_erratum": {
+    "path": "efx_pointer_boundary_02_independent_erratum.json",
+    "sha256": "53424ddf69cfb6ca5b39c69d84a6ef5e47d6e5330dacd928dea5fdabfbc68734",
+    "bytes": 2514
+  },
+  "independent_proof": {
+    "path": "efx_pointer_boundary_02_independent_proofs.json",
+    "sha256": "6918673c143f627ead019305bd962154ffe3e8e52b6daaba6632089d44e29b70",
+    "bytes": 6633
+  },
+  "installed_preview_pin": {
+    "path": "efx_pointer_boundary_02_dsd_preview.json",
+    "sha256": "54bed7f4d833b02694bb13f965996b693465a5dd4340342161bf70fc53b0455c",
+    "bytes": 1556
+  },
+  "exact_installed_preview_object": {
+    "status": "INSTALLED_DSD_PREVIEW_ONLY_NO_PRODUCTION_OR_SEMANTIC_APPROVAL",
+    "dsd_sha256": "1bbb57fe66a37123a7e9a64459b174956ea69ea103ad3dfd2766f18ca63057c7",
+    "before_symbols_sha256": "9906a51cf55e8e76dd6e38e386dc6225efd630d9bb095dca1c00a5a2d6c5e1ae",
+    "after_six_boundaries_sha256": "9c4971409875f5ec52903823f258ad8d040b81e90cda88e894e4f9307c2ccf0b",
+    "exact_object": "_dsd_gap@main_28.o",
+    "preserved_nobits_type_flags_address_size_alignment": [
+      8,
+      3,
+      0,
+      71828,
+      1
+    ],
+    "unchanged_other_BSS_symbols": 364,
+    "proposed_boundaries": [
+      {
+        "old_symbol": "data_02128f34",
+        "new_tail": "data_02128f38",
+        "old_size": 8,
+        "size_after": 4,
+        "tail_size": 4
+      },
+      {
+        "old_symbol": "data_02128f3c",
+        "new_tail": "data_02128f40",
+        "old_size": 8,
+        "size_after": 4,
+        "tail_size": 4
+      },
+      {
+        "old_symbol": "data_02128f44",
+        "new_tail": "data_02128f48",
+        "old_size": 8,
+        "size_after": 4,
+        "tail_size": 4
+      },
+      {
+        "old_symbol": "data_02128b64",
+        "new_tail": "data_02128b68",
+        "old_size": 8,
+        "size_after": 4,
+        "tail_size": 4
+      },
+      {
+        "old_symbol": "data_02128b74",
+        "new_tail": "data_02128b78",
+        "old_size": 8,
+        "size_after": 4,
+        "tail_size": 4
+      },
+      {
+        "old_symbol": "data_02128b84",
+        "new_tail": "data_02128b88",
+        "old_size": 8,
+        "size_after": 4,
+        "tail_size": 4
+      }
+    ],
+    "exact_assembly_lookup_through_every_tail_byte": true,
+    "production_mutations": 0
+  },
+  "approved_writer_pin": {
+    "path": "efx_pointer_boundary_02_writer.py",
+    "sha256": "a92ca558baf84e064bfc5f5ee3bea02a81fcf34cf9402965eca185f39e950d4d",
+    "bytes": 5618
+  },
+  "originals_unmodified": true
+}

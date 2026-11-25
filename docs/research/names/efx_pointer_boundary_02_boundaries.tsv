@@ -1,0 +1,7 @@
+module	old_symbol	proposed_name	pointer_start	pointer_end	boundary_name	exact_insert_row	successor	unknown_tail_end
+main	data_02128f34	gEfxCurrentSequenceResourceTable	0x2128f34	0x2128f38	data_02128f38	data_02128f38 kind:bss addr:0x02128f38	data_02128f3c	0x2128f3c
+main	data_02128f3c	gEfxCurrentSequenceContext	0x2128f3c	0x2128f40	data_02128f40	data_02128f40 kind:bss addr:0x02128f40	data_02128f44	0x2128f44
+main	data_02128f44	gEfxCurrentCommandContext	0x2128f44	0x2128f48	data_02128f48	data_02128f48 kind:bss addr:0x02128f48	data_02128f4c	0x2128f4c
+main	data_02128b64	gEfxCurrentTransformResourceTableSlot	0x2128b64	0x2128b68	data_02128b68	data_02128b68 kind:bss addr:0x02128b68	data_02128b6c	0x2128b6c
+main	data_02128b74	gEfxCurrentElementResourceTableSlot	0x2128b74	0x2128b78	data_02128b78	data_02128b78 kind:bss addr:0x02128b78	gEfxCurrentNode	0x2128b7c
+main	data_02128b84	gEfxCurrentNodeResourceTableSlot	0x2128b84	0x2128b88	data_02128b88	data_02128b88 kind:bss addr:0x02128b88	data_02128b8c	0x2128b8c

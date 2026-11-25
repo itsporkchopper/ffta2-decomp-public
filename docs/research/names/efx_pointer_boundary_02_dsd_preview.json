@@ -1,0 +1,61 @@
+{
+  "status": "INSTALLED_DSD_PREVIEW_ONLY_NO_PRODUCTION_OR_SEMANTIC_APPROVAL",
+  "dsd_sha256": "1bbb57fe66a37123a7e9a64459b174956ea69ea103ad3dfd2766f18ca63057c7",
+  "before_symbols_sha256": "9906a51cf55e8e76dd6e38e386dc6225efd630d9bb095dca1c00a5a2d6c5e1ae",
+  "after_six_boundaries_sha256": "9c4971409875f5ec52903823f258ad8d040b81e90cda88e894e4f9307c2ccf0b",
+  "exact_object": "_dsd_gap@main_28.o",
+  "preserved_nobits_type_flags_address_size_alignment": [
+    8,
+    3,
+    0,
+    71828,
+    1
+  ],
+  "unchanged_other_BSS_symbols": 364,
+  "proposed_boundaries": [
+    {
+      "old_symbol": "data_02128f34",
+      "new_tail": "data_02128f38",
+      "old_size": 8,
+      "size_after": 4,
+      "tail_size": 4
+    },
+    {
+      "old_symbol": "data_02128f3c",
+      "new_tail": "data_02128f40",
+      "old_size": 8,
+      "size_after": 4,
+      "tail_size": 4
+    },
+    {
+      "old_symbol": "data_02128f44",
+      "new_tail": "data_02128f48",
+      "old_size": 8,
+      "size_after": 4,
+      "tail_size": 4
+    },
+    {
+      "old_symbol": "data_02128b64",
+      "new_tail": "data_02128b68",
+      "old_size": 8,
+      "size_after": 4,
+      "tail_size": 4
+    },
+    {
+      "old_symbol": "data_02128b74",
+      "new_tail": "data_02128b78",
+      "old_size": 8,
+      "size_after": 4,
+      "tail_size": 4
+    },
+    {
+      "old_symbol": "data_02128b84",
+      "new_tail": "data_02128b88",
+      "old_size": 8,
+      "size_after": 4,
+      "tail_size": 4
+    }
+  ],
+  "exact_assembly_lookup_through_every_tail_byte": true,
+  "production_mutations": 0
+}
