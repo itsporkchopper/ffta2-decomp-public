@@ -25,7 +25,7 @@ typedef struct O {
 extern W *UiElement_FindById(void *, u32);
 extern void UiText_SetString(W *, void *, u32);
 
-s32 func_ov012_02135a10(O *o, void *sub, s32 unused, s32 i)
+s32 NameEntry_PrepareTextSlotRow(O *o, void *sub, s32 unused, s32 i)
 {
     u32 t;
     void *p;

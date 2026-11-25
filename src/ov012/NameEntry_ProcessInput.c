@@ -36,14 +36,14 @@ extern s32 HitRects_HasOtherHitAt(void *, u32, u32);
 extern void Touch_SuppressRelease(void);
 extern void UiObj_SendControlEvent(A *, u32, s32);
 extern void func_ov012_0213669c(O *, u32, u32);
-extern void func_ov012_021365d4(O *, u32);
-extern void func_ov012_02135db8(void *, s32);
+extern void NameEntry_DispatchInputCommand(O *, u32);
+extern void NameEntry_UpdateTextSlotSelection(void *, s32);
 extern void func_ov012_021366c0(O *, u32, s32);
 extern void func_ov012_02134760(void *);
 extern void func_ov012_02135050(void *);
 extern void func_ov012_02135588(void *);
 
-void func_ov012_02136b54(O *o)
+void NameEntry_ProcessInput(O *o)
 {
     A *a = o->a;
     u32 keys;
@@ -65,14 +65,14 @@ void func_ov012_02136b54(O *o)
                     func_ov012_0213669c(o, 0x10000005, r4);
                     return;
                 case 4:
-                    func_ov012_021365d4(o, 0x10000000);
+                    NameEntry_DispatchInputCommand(o, 0x10000000);
                     Touch_SuppressRelease();
                     return;
                 case 3:
-                    func_ov012_021365d4(o, 0x0fffffff);
+                    NameEntry_DispatchInputCommand(o, 0x0fffffff);
                     return;
                 default:
-                    func_ov012_02135db8(o->p1f4, r4 - 5);
+                    NameEntry_UpdateTextSlotSelection(o->p1f4, r4 - 5);
                     return;
                 }
             }
@@ -105,13 +105,13 @@ void func_ov012_02136b54(O *o)
         }
     }
     if (keys & 0x400) {
-        func_ov012_021365d4(o, 0x10000000);
+        NameEntry_DispatchInputCommand(o, 0x10000000);
     } else if (keys & 2) {
-        func_ov012_021365d4(o, 0x0fffffff);
+        NameEntry_DispatchInputCommand(o, 0x0fffffff);
     } else if (keys & 0x200) {
-        func_ov012_021365d4(o, 0x10000001);
+        NameEntry_DispatchInputCommand(o, 0x10000001);
     } else if (keys & 0x100) {
-        func_ov012_021365d4(o, 0x10000002);
+        NameEntry_DispatchInputCommand(o, 0x10000002);
     } else {
         switch (o->f88) {
         case 0:
@@ -124,7 +124,7 @@ void func_ov012_02136b54(O *o)
             func_ov012_02135588(o->p1f0);
             break;
         case 3:
-            func_ov012_02135db8(o->p1f4, -1);
+            NameEntry_UpdateTextSlotSelection(o->p1f4, -1);
             break;
         }
     }

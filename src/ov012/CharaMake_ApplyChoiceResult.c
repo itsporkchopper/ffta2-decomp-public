@@ -11,7 +11,7 @@ extern void func_020bd400(u32);
 extern void SaveData_SetFlag(u32, s32);
 
 #pragma opt_propagation off
-void func_ov012_02133638(u8 *self) {
+void CharaMake_ApplyChoiceResult(u8 *self) {
     s32 key;
     s32 i;
     s32 z;

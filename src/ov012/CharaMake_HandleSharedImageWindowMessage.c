@@ -9,7 +9,7 @@ extern void UiElement_ClearImagePolygonIds(u8 *);
 extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(u8 *, s32);
 
-s32 func_ov012_02133b28(u8 *self, u32 *msg) {
+s32 CharaMake_HandleSharedImageWindowMessage(u8 *self, u32 *msg) {
     u8 *x;
     u8 *o;
     switch (msg[0]) {

@@ -67,7 +67,7 @@ extern void UiObj_ShowTree(O *);
 extern void UiObj_HideTree(O *);
 extern void UiObj_Destroy(O *);
 extern s32 Stub_ReturnZero(O *, u32);
-extern void func_ov012_02135a10(void);
+extern void NameEntry_PrepareTextSlotRow(void);
 
 static inline P *func_sel(O *o, u32 x) {
     if (o == 0) return 0;
@@ -75,7 +75,7 @@ static inline P *func_sel(O *o, u32 x) {
 }
 
 #pragma opt_strength_reduction off
-s32 func_ov012_02135f6c(O *o, M *m)
+s32 NameEntry_HandleTextSlotsMessage(O *o, M *m)
 {
     A *a;
     P *p;
@@ -107,7 +107,7 @@ s32 func_ov012_02135f6c(O *o, M *m)
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         o->wb4 = (u8 *)((u32 *)UiElement_FindById(o->sub, 0xc))[5];
         UiList_ConfigureGrid(o->wb4, o->b86, o->b86, 0);
-        UiList_SetItemDrawCallback(o->wb4, func_ov012_02135a10);
+        UiList_SetItemDrawCallback(o->wb4, NameEntry_PrepareTextSlotRow);
         UiList_AddGridHitRects(o->wb4, o->wb8 + 0x98, 1, 4);
         i = 0;
         *(u32 *)((u8 *)o + 0x80) = 0;

@@ -1,16 +1,16 @@
 #include "types.h"
 
 extern u8 *data_ov012_021375c0;
-extern void func_ov012_021331e0(void);
-extern void func_ov012_02133460(u8 *);
-extern s32 func_ov012_02133494(u8 *);
-extern void func_ov012_02133294(void);
+extern void CharaMake_GetOrCreateState(void);
+extern void CharaMake_DestroyWindows(u8 *);
+extern s32 CharaMake_PollWindowDestruction(u8 *);
+extern void CharaMake_ReleaseState(void);
 extern s32 UiResource_AreLoadsComplete(void);
-extern void func_ov012_021332dc(u8 *);
-extern void func_ov012_0213342c(u8 *);
-extern void func_ov012_02133638(u8 *);
-extern void func_ov012_02133610(u8 *);
-extern void func_ov012_021334e4(u8 *);
+extern void CharaMake_CreateWindows(u8 *);
+extern void CharaMake_RequestWindowDestruction(u8 *);
+extern void CharaMake_ApplyChoiceResult(u8 *);
+extern void CharaMake_ResetChoiceListPosition(u8 *);
+extern void CharaMake_UpdateMessageText(u8 *);
 extern s32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
@@ -21,21 +21,21 @@ void CharaMake_StateStep(u32 *self) {
     s32 r;
     switch (self[2]) {
     case 3:
-        func_ov012_021331e0();
+        CharaMake_GetOrCreateState();
         self[2] = 6;
         break;
     case 5:
-        func_ov012_02133460(p);
+        CharaMake_DestroyWindows(p);
         self[2] = 4;
         break;
     case 4:
-        if (func_ov012_02133494(p) == 0) return;
-        func_ov012_02133294();
+        if (CharaMake_PollWindowDestruction(p) == 0) return;
+        CharaMake_ReleaseState();
         self[2] = 1;
         break;
     case 6:
         if (UiResource_AreLoadsComplete() == 0) return;
-        func_ov012_021332dc(p);
+        CharaMake_CreateWindows(p);
         *(s8 *)(p + 0x28) = 0;
         *(s8 *)(p + 0x2c) = 0;
         self[2] = 7;
@@ -47,12 +47,12 @@ void CharaMake_StateStep(u32 *self) {
     case 8:
         if (*(s8 *)(p + 0x2c) > 0) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) - 1;
         if (*(s8 *)(p + 0x2c) > 0) return;
-        func_ov012_0213342c(p);
+        CharaMake_RequestWindowDestruction(p);
         self[2] = 9;
         break;
     case 9:
-        if (func_ov012_02133494(p) == 0) return;
-        func_ov012_02133638(p);
+        if (CharaMake_PollWindowDestruction(p) == 0) return;
+        CharaMake_ApplyChoiceResult(p);
         self[2] = 0xe;
         break;
     case 10:
@@ -76,7 +76,7 @@ void CharaMake_StateStep(u32 *self) {
     case 13:
         if (*(s8 *)(p + 0x28) > 0) *(s8 *)(p + 0x28) = *(s8 *)(p + 0x28) - 1;
         if (*(s8 *)(p + 0x28) == 0) {
-            func_ov012_02133610(p);
+            CharaMake_ResetChoiceListPosition(p);
             p[0x26] = p[0x26] + 1;
             *(u32 *)(p + 0x34) = 0;
             *(s8 *)(p + 0x28) = 0;
@@ -94,14 +94,14 @@ void CharaMake_StateStep(u32 *self) {
         if (*(s8 *)(p + 0x2c) > 0) *(s8 *)(p + 0x2c) = *(s8 *)(p + 0x2c) - 2;
         if (*(s8 *)(p + 0x2c) > 0) return;
         *(s8 *)(p + 0x2c) = 0;
-        func_ov012_0213342c(p);
+        CharaMake_RequestWindowDestruction(p);
         self[2] = 0x10;
         break;
     case 16:
-        if (func_ov012_02133494(p) != 0) self[2] = 5;
+        if (CharaMake_PollWindowDestruction(p) != 0) self[2] = 5;
         break;
     case 17:
-        func_ov012_021334e4(p);
+        CharaMake_UpdateMessageText(p);
         *(s16 *)(p + 0x2a) = 0;
         self[2] = 0x12;
         break;
@@ -118,7 +118,7 @@ void CharaMake_StateStep(u32 *self) {
             }
         }
         if (p[0x27] != 2) return;
-        func_ov012_021334e4(p);
+        CharaMake_UpdateMessageText(p);
         self[2] = 0xf;
         break;
     }

@@ -12,7 +12,7 @@ extern void Sound_PlayMenuEffect(u32);
 extern void NameEntry_DeleteCharacter(void *);
 extern void func_ov012_021364c0(O *);
 
-void func_ov012_02136548(O *o)
+void NameEntry_TryDeleteCharacter(O *o)
 {
     if (o->c == 0) return;
     if (o->f8c_0 == 0) {

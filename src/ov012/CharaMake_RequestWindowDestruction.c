@@ -2,7 +2,7 @@
 
 extern void UiObj_RequestDestroy(u32);
 
-void func_ov012_0213342c(u32 *self) {
+void CharaMake_RequestWindowDestruction(u32 *self) {
     s32 i = 0;
     goto cond;
 body:

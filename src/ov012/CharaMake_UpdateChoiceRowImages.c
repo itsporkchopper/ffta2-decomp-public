@@ -7,7 +7,7 @@ extern O *UiElement_FindById(u8 *, s32);
 extern void UiImage_UpdatePolygonId(O *);
 extern void UiImage_ClearPolygonId(O *);
 
-s32 func_ov012_02133e14(u8 *self, u8 *obj, s32 unused, s32 val) {
+s32 CharaMake_UpdateChoiceRowImages(u8 *self, u8 *obj, s32 unused, s32 val) {
     u8 *p = *(u8 **)(self + 0x7c);
     s32 flag = 0;
     s32 v;

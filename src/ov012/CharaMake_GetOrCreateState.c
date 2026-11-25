@@ -9,7 +9,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void UiDsl_InitLoadDescriptor(void *);
 extern u32 UiDsl_SubmitLoadDescriptor(void *);
 
-u8 *func_ov012_021331e0(void) {
+u8 *CharaMake_GetOrCreateState(void) {
     S s;
     u8 *p;
     if (data_ov012_021375c0 == 0) {

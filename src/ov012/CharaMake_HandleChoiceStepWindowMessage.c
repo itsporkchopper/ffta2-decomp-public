@@ -10,7 +10,7 @@ extern void UiElement_ClearImagePolygonIds(u8 *);
 extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(u8 *, s32);
 
-s32 func_ov012_02133c30(u8 *self, u32 *msg) {
+s32 CharaMake_HandleChoiceStepWindowMessage(u8 *self, u32 *msg) {
     u8 *x;
     switch (msg[0]) {
     case 1: {

@@ -3,7 +3,7 @@
 extern void Msg_GetString(u32, s32 *, s32 *);
 extern void NameEntry_WriteCharacter(u8 *, s32);
 
-void func_ov012_02135b84(u8 *o, u32 id)
+void NameEntry_WriteMessageCharacter(u8 *o, u32 id)
 {
     s32 a, b;
     Msg_GetString(id, &a, &b);

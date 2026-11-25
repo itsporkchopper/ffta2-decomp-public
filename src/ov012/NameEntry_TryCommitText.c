@@ -12,7 +12,7 @@ extern void Sound_PlayMenuEffect(u32);
 extern void NameEntry_CommitText(void *);
 extern void func_ov012_021363e0(O *);
 
-void func_ov012_02136594(O *o)
+void NameEntry_TryCommitText(O *o)
 {
     if (o->f8c_1 == 0) {
         Sound_PlayMenuEffect(10);

@@ -6,7 +6,7 @@ extern u32 Msg_GetString(u32, s32, s32);
 extern u32 Text_GetNextSegment(u32);
 extern void UiText_SetString(u8 *, u32, s32);
 
-void func_ov012_021334e4(u8 *self) {
+void CharaMake_UpdateMessageText(u8 *self) {
     u8 *p = *(u8 **)(self + 0x14);
     u8 *a, *b, *c;
     u32 x, y;

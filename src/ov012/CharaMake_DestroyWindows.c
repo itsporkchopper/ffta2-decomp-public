@@ -2,7 +2,7 @@
 
 extern void UiObj_Destroy(u32);
 
-void func_ov012_02133460(u32 *self) {
+void CharaMake_DestroyWindows(u32 *self) {
     s32 i = 0;
     goto cond;
 body:

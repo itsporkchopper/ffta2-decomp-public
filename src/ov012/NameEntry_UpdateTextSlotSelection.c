@@ -16,7 +16,7 @@ extern u32 Pad_GetRepeat(void);
 extern s32 UiObj_CallHandler(u32, s32 *);
 extern void Sound_PlayMenuEffect(u32);
 
-void func_ov012_02135db8(O *o, s32 x)
+void NameEntry_UpdateTextSlotSelection(O *o, s32 x)
 {
     s32 m[3];
     u32 a = Pad_GetPressed();

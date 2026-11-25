@@ -1,9 +1,9 @@
 #include "types.h"
 
 extern void UiObj_Create(u32 a, u32 b, void *fn, void *c);
-extern void func_ov012_02135f6c(void);
+extern void NameEntry_HandleTextSlotsMessage(void);
 
-void func_ov012_02136210(u8 v, u32 a, u32 b)
+void NameEntry_CreateTextSlotsWindow(u8 v, u32 a, u32 b)
 {
     struct {
         u8 b;
@@ -18,5 +18,5 @@ void func_ov012_02136210(u8 v, u32 a, u32 b)
     s.f4 = a;
     s.f8 = b;
     s.p = &s.b;
-    UiObj_Create(0, 0xbc, func_ov012_02135f6c, &s.fc);
+    UiObj_Create(0, 0xbc, NameEntry_HandleTextSlotsMessage, &s.fc);
 }

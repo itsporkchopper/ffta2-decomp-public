@@ -54,7 +54,7 @@ extern void *func_ov012_02134cc0(u32, u32, u32, s32, s32, void *, void *);
 extern void *func_ov012_02134f04(u32, void *);
 extern void *func_ov012_021353d8(u32, u32, s32, void *, void *);
 extern void *func_ov012_021359c8(u32, u32, s32, void *, void *);
-extern void *func_ov012_02136210(u32, void *, void *);
+extern void *NameEntry_CreateTextSlotsWindow(u32, void *, void *);
 extern void Sound_PlayMenuEffect(u32);
 extern void HitRects_Register(void *);
 extern void func_ov012_0213624c(O *, u32);
@@ -63,9 +63,9 @@ extern void func_ov012_021366c0(O *, u32, u32);
 extern void HitRects_Unregister(void *);
 extern E *func_ov012_02134124(E *);
 extern void UiObj_HideTree(O *);
-extern void func_ov012_02136ddc(O *);
-extern void func_ov012_02136b54(O *);
-extern void func_ov012_021365d4(O *, u32);
+extern void NameEntry_PollPendingWindow(O *);
+extern void NameEntry_ProcessInput(O *);
+extern void NameEntry_DispatchInputCommand(O *, u32);
 extern s32 func_ov012_02136760(O *, u32, u32, u32, u32);
 extern void UiObj_Destroy(void *);
 extern void ResourceLoad_RequestDestroy(void *);
@@ -75,7 +75,7 @@ extern s32 Stub_ReturnZero(O *, u32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-s32 func_ov012_02136e48(O *o, u32 *m)
+s32 NameEntry_HandleWindowMessage(O *o, u32 *m)
 {
     s32 i;
     void *z;
@@ -117,7 +117,7 @@ s32 func_ov012_02136e48(O *o, u32 *m)
         o->arr[3] = func_ov012_02134f04(o->f85, r4);
         o->arr[4] = func_ov012_021353d8(o->f85, o->f86, -1, r4, o);
         o->arr[5] = func_ov012_021359c8(o->f85, o->f87, -1, r4, o);
-        o->arr[6] = func_ov012_02136210(o->f85, r4, o);
+        o->arr[6] = NameEntry_CreateTextSlotsWindow(o->f85, r4, o);
         if (o != 0) o->f78_7 = 0;
         Sound_PlayMenuEffect(12);
         break;
@@ -176,11 +176,11 @@ s32 func_ov012_02136e48(O *o, u32 *m)
             o->f1fc = 0;
             UiObj_HideTree(o);
         } else {
-            func_ov012_02136ddc(o);
+            NameEntry_PollPendingWindow(o);
         }
         break;
     case 12:
-        if (o->b0 != 0) func_ov012_02136b54(o);
+        if (o->b0 != 0) NameEntry_ProcessInput(o);
         break;
     case 16:
         o->f8a = m[1];
@@ -189,7 +189,7 @@ s32 func_ov012_02136e48(O *o, u32 *m)
         o->f8a = 1;
         break;
     case 18:
-        func_ov012_021365d4(o, m[1]);
+        NameEntry_DispatchInputCommand(o, m[1]);
         break;
     case 19:
         o->f90 = 5;

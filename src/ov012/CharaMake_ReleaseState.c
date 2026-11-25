@@ -4,7 +4,7 @@ extern u32 *data_ov012_021375c0;
 extern void UiResource_FreeLoadedData(u32);
 extern void Mem_Free(void *);
 
-void func_ov012_02133294(void) {
+void CharaMake_ReleaseState(void) {
     u32 *p = data_ov012_021375c0;
     if (p == 0) return;
     if (p[0] != 0) {

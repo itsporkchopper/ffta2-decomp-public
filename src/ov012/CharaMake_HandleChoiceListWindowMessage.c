@@ -17,7 +17,7 @@ extern void HitRects_Register(u8 *);
 extern void HitRects_Unregister(u8 *);
 extern s32 Stub_ReturnZero(u8 *, s32);
 
-s32 func_ov012_02133f0c(u8 *self, u32 *msg) {
+s32 CharaMake_HandleChoiceListWindowMessage(u8 *self, u32 *msg) {
     switch (msg[0]) {
     case 1: {
         u32 *s = (u32 *)msg[2];

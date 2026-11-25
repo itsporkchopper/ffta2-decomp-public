@@ -4,23 +4,23 @@
     .data       start:0x021375a0 end:0x021375c0 kind:data align:32
     .bss        start:0x021375c0 end:0x021375e0 kind:bss align:32
 
-src/ov012/func_ov012_02133294.c:
+src/ov012/CharaMake_ReleaseState.c:
     complete
     .text       start:0x02133294 end:0x021332dc
 
-src/ov012/func_ov012_0213342c.c:
+src/ov012/CharaMake_RequestWindowDestruction.c:
     complete
     .text       start:0x0213342c end:0x02133460
 
-src/ov012/func_ov012_02133460.c:
+src/ov012/CharaMake_DestroyWindows.c:
     complete
     .text       start:0x02133460 end:0x02133494
 
-src/ov012/func_ov012_02133494.c:
+src/ov012/CharaMake_PollWindowDestruction.c:
     complete
     .text       start:0x02133494 end:0x021334e4
 
-src/ov012/func_ov012_02133610.c:
+src/ov012/CharaMake_ResetChoiceListPosition.c:
     complete
     .text       start:0x02133610 end:0x02133638
 
@@ -28,15 +28,15 @@ src/ov012/func_ov012_02132fc0.c:
     complete
     .text       start:0x02132fc0 end:0x021331e0
 
-src/ov012/func_ov012_021332dc.c:
+src/ov012/CharaMake_CreateWindows.c:
     complete
     .text       start:0x021332dc end:0x0213342c
 
-src/ov012/func_ov012_021331e0.c:
+src/ov012/CharaMake_GetOrCreateState.c:
     complete
     .text       start:0x021331e0 end:0x02133294
 
-src/ov012/func_ov012_021334e4.c:
+src/ov012/CharaMake_UpdateMessageText.c:
     complete
     .text       start:0x021334e4 end:0x02133610
 
@@ -44,7 +44,7 @@ src/ov012/CharaMake_StateStep.c:
     complete
     .text       start:0x02133764 end:0x02133b28
 
-src/ov012/func_ov012_02136210.c:
+src/ov012/NameEntry_CreateTextSlotsWindow.c:
     complete
     .text       start:0x02136210 end:0x0213624c
 
@@ -56,15 +56,15 @@ src/ov012/func_ov012_021362d0.c:
     complete
     .text       start:0x021362d0 end:0x0213633c
 
-src/ov012/func_ov012_02133b28.c:
+src/ov012/CharaMake_HandleSharedImageWindowMessage.c:
     complete
     .text       start:0x02133b28 end:0x02133c30
 
-src/ov012/func_ov012_02133c30.c:
+src/ov012/CharaMake_HandleChoiceStepWindowMessage.c:
     complete
     .text       start:0x02133c30 end:0x02133e14
 
-src/ov012/func_ov012_02133e14.c:
+src/ov012/CharaMake_UpdateChoiceRowImages.c:
     complete
     .text       start:0x02133e14 end:0x02133f0c
 
@@ -76,15 +76,15 @@ src/ov012/func_ov012_021364c0.c:
     complete
     .text       start:0x021364c0 end:0x02136548
 
-src/ov012/func_ov012_02136548.c:
+src/ov012/NameEntry_TryDeleteCharacter.c:
     complete
     .text       start:0x02136548 end:0x02136594
 
-src/ov012/func_ov012_02136594.c:
+src/ov012/NameEntry_TryCommitText.c:
     complete
     .text       start:0x02136594 end:0x021365d4
 
-src/ov012/func_ov012_021365d4.c:
+src/ov012/NameEntry_DispatchInputCommand.c:
     complete
     .text       start:0x021365d4 end:0x0213669c
 
@@ -212,7 +212,7 @@ src/ov012/func_ov012_021359c8.c:
     complete
     .text       start:0x021359c8 end:0x02135a10
 
-src/ov012/func_ov012_02135a10.c:
+src/ov012/NameEntry_PrepareTextSlotRow.c:
     complete
     .text       start:0x02135a10 end:0x02135af8
 
@@ -232,7 +232,7 @@ src/ov012/func_ov012_02135ca0.c:
     complete
     .text       start:0x02135ca0 end:0x02135ca8
 
-src/ov012/func_ov012_02135b84.c:
+src/ov012/NameEntry_WriteMessageCharacter.c:
     complete
     .text       start:0x02135b84 end:0x02135bb4
 
@@ -248,7 +248,7 @@ src/ov012/NameEntry_CommitText.c:
     complete
     .text       start:0x02135ce8 end:0x02135db8
 
-src/ov012/func_ov012_02135db8.c:
+src/ov012/NameEntry_UpdateTextSlotSelection.c:
     complete
     .text       start:0x02135db8 end:0x02135f6c
 
@@ -260,11 +260,11 @@ src/ov012/func_ov012_02134760.c:
     complete
     .text       start:0x02134760 end:0x02134924
 
-src/ov012/func_ov012_02135f6c.c:
+src/ov012/NameEntry_HandleTextSlotsMessage.c:
     complete
     .text       start:0x02135f6c end:0x02136210
 
-src/ov012/func_ov012_02136ddc.c:
+src/ov012/NameEntry_PollPendingWindow.c:
     complete
     .text       start:0x02136ddc end:0x02136e48
 
@@ -276,11 +276,11 @@ src/ov012/NameEntry_IsDone.c:
     complete
     .text       start:0x02137440 end:0x0213745c
 
-src/ov012/func_ov012_02133f0c.c:
+src/ov012/CharaMake_HandleChoiceListWindowMessage.c:
     complete
     .text       start:0x02133f0c end:0x02134124
 
-src/ov012/func_ov012_02136e48.c:
+src/ov012/NameEntry_HandleWindowMessage.c:
     complete
     .text       start:0x02136e48 end:0x021373fc
 
@@ -288,7 +288,7 @@ src/ov012/func_ov012_02134924.c:
     complete
     .text       start:0x02134924 end:0x02134cc0
 
-src/ov012/func_ov012_02133638.c:
+src/ov012/CharaMake_ApplyChoiceResult.c:
     complete
     .text       start:0x02133638 end:0x02133764
 
@@ -300,7 +300,7 @@ src/ov012/func_ov012_0213633c.c:
     complete
     .text       start:0x0213633c end:0x021363e0
 
-src/ov012/func_ov012_02136b54.c:
+src/ov012/NameEntry_ProcessInput.c:
     complete
     .text       start:0x02136b54 end:0x02136ddc
 
