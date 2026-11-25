@@ -1,0 +1,138 @@
+{
+  "status": "PASS_SCOPED_TWO_ZERO_SIZED_BSS_VIEW_EXPORT_METADATA",
+  "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]",
+  "inputs": [
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/landing44_bss0_dsd_fixture.json",
+      "sha256": "4a8df8d5d3ff1ea340ef00e3cf547325f1ac5abf8a5fa349da1f840727a73edd",
+      "bytes": 1512
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/nns_player_owner_boundary_02_zero_views_assessment.json",
+      "sha256": "83f6a8f250fe5015b196514abae53408cfde471ad3b3b09775ca130dac6dc79f",
+      "bytes": 4618
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-landing/build/usa/delinks/_dsd_gap@main_28.o",
+      "sha256": "4f68f7546c4029b8a3223d10823cca1f4486dc713f93ac665455e93edaecaa30",
+      "bytes": 100660
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/efx_archive_cache_boundary_01_fixture/nns-owner-bss-zero-views/delinks/_dsd_gap@main_28.o",
+      "sha256": "401fdcae1b397447fc1d5dc08835b68adc94d1da4c93792dfaf8e4afa73bdadc",
+      "bytes": 100660
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/config/usa/arm9/symbols.txt",
+      "sha256": "e8ae30660f0b35f6a4cb092d90c79f976e1e15caff38836f2c1f6b92960c8379",
+      "bytes": 479178
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/efx_archive_cache_boundary_01_fixture/nns-owner-bss-zero-views/config/symbols.txt",
+      "sha256": "c0a19d514cd99e29f6ded8316044988a1cb949af79d64fad2948dba67dc87f0b",
+      "bytes": 479198
+    }
+  ],
+  "exact_config_delta": {
+    "gNnsPlayerPlayableSequenceCountView kind:bss addr:0x0212423c": "gNnsPlayerPlayableSequenceCountView kind:bss(size=0x0) addr:0x0212423c",
+    "gNnsPlayerAllocatableChannelMaskView kind:bss addr:0x02124240": "gNnsPlayerAllocatableChannelMaskView kind:bss(size=0x0) addr:0x02124240"
+  },
+  "exact_ELF_symbol_size_delta": {
+    "gNnsPlayerPlayableSequenceCountView": [
+      4,
+      0
+    ],
+    "gNnsPlayerAllocatableChannelMaskView": [
+      1124,
+      0
+    ]
+  },
+  "all_other_object_bytes_identical": true,
+  "ELF_symbols_unchanged": 1671,
+  "NOBITS_geometry": [
+    [
+      8,
+      3,
+      0,
+      71828,
+      1
+    ]
+  ],
+  "qualified_lookup_checks": {
+    "0x2124224": "gNnsPlayers",
+    "0x212423c": "gNnsPlayerPlayableSequenceCountView",
+    "0x2124240": "gNnsPlayerAllocatableChannelMaskView",
+    "0x212469c": "gNnsPlayerAllocatableChannelMaskView + 0x45c",
+    "0x21246a4": "data_021246a4",
+    "0x21246a7": "data_021246a4 + 0x3",
+    "0x21246a8": "data_021246a8"
+  },
+  "parent_bytes": 1152,
+  "raw_tail_bytes": 4,
+  "view_semantic_spans": "Each existing named view still designates32 four-byte members at stride36;size0 is only non-owning linker/export metadata.",
+  "implementation_inputs_rehashed": [
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/lib/src/config/symbol.rs",
+      "sha256": "1c8db1a2c3f8322126ae81cd7692cff51a989b08ea2234a73a4973b7b4ed22f4",
+      "relevant_lines": [
+        1071,
+        1188,
+        1383,
+        1398,
+        1424,
+        1568,
+        1586
+      ]
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/cli/src/config/symbol.rs",
+      "sha256": "23286a1426d8d1e10debabf31fa36054a88a71166813a8d890e84d503ca84117",
+      "relevant_lines": [
+        125,
+        141,
+        150
+      ]
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/cli/src/cmd/delink.rs",
+      "sha256": "1171d866d527e1c6d827272a3cffe5090e2e084383d595260d3368ef93959219",
+      "relevant_lines": [
+        311,
+        337,
+        347,
+        355,
+        363
+      ]
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/cli/src/cmd/check/symbols.rs",
+      "sha256": "3e0732e721cb6973c7a7b87de9ceff20bf771b535ab7bddafa52caac09b98485",
+      "relevant_lines": [
+        117
+      ]
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_14_reference/dsd_v0.12.1/cli/src/cmd/apply.rs",
+      "sha256": "99efa75663950037c0c5f3311547c2cc33ebd65f6c696f77a933b39acf99a3d2",
+      "relevant_lines": [
+        1
+      ]
+    }
+  ],
+  "isolated_link_attempt_observed": {
+    "result": {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/landing44_bss0_link_fixture/result.json",
+      "sha256": "73c46c92ccb71599988b45e1da1fa73563dc54ab8bd60e16733427595735029e",
+      "bytes": 532
+    },
+    "exit_code": 1,
+    "ELF_sha256": null,
+    "limitation": "At read time initial isolated link exited1 with Cant write application arm9.bin;not a link PASS. Root owns subsequent link/export/ROM validation."
+  },
+  "new_compiler_native_dsd_Git_cache_or_production_writes": 0,
+  "script": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/nns_player_owner_boundary_02_independent_check.py",
+    "sha256": "0c67001c933c268088769464d5c08c17231f5f1811a95a7a42cb873672ad429d",
+    "bytes": 5786
+  }
+}

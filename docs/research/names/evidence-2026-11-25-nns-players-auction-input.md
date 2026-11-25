@@ -1,8 +1,26 @@
 # Sound player array and Auction input rectangles
 
-`gNnsPlayers` names the 32-record sound player array. Its explicit 1,152-byte extent preserves both member views and excludes four anonymous trailing bytes. `gAuctionInputHitRects` names the separate 96-byte table of six input rectangles.
+`gNnsPlayers` names the 32-record sound player array. Its explicit 1,152-byte extent excludes four anonymous trailing bytes. Both member view names retain their original addresses as zero-sized global BSS objects. `gAuctionInputHitRects` names the separate 96-byte table of six input rectangles.
 
 The [review correction](nns_player_owner_boundary_01_independent_erratum.json) governs the original field descriptions below. Current code proves that byte +32 is initialized to 0x7f. Bytes +33 through +35 remain unclassified.
+
+## Linker correction
+
+The first [ROM gate](landing44_overlap_gate_failure.json) rejected overlapping
+positive symbol sizes in the BSS object. The [independent correction review](nns_player_owner_boundary_02_independent_report.md)
+approved setting both member view sizes to zero at their exact existing
+addresses. Each view still addresses a four-byte field in every 36-byte record.
+The older size estimates below describe the historical export metadata.
+
+The [first isolated link](landing44_bss0_output_directory_failure.json)
+reached output generation and failed because the scratch tree lacked the
+linker's `build/` output directory. With that directory present the
+[isolated link](landing44_bss0_scratch_link_success.json) succeeded. Its
+[export comparison](landing44_bss0_scratch_link_export.json) verified both
+member addresses, the 1,152-byte owner, four-byte anonymous tail, the
+96-byte Auction table and 676 other unchanged exports. The
+[native receipt](landing44_bss0_native_application.json) records seven matches
+against the corrected configuration.
 
 ## nns_player_owner_boundary_01_evidence.md
 

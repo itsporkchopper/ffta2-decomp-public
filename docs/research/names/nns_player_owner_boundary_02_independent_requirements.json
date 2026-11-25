@@ -1,0 +1,33 @@
+{
+  "status": "MANDATORY_ADDITIVE_CORRECTION_EVIDENCE",
+  "copies": [
+    {
+      "path": "landing44_bss0_dsd_fixture.json",
+      "sha256": "4a8df8d5d3ff1ea340ef00e3cf547325f1ac5abf8a5fa349da1f840727a73edd",
+      "bytes": 1512
+    },
+    {
+      "path": "nns_player_owner_boundary_02_zero_views_assessment.json",
+      "sha256": "83f6a8f250fe5015b196514abae53408cfde471ad3b3b09775ca130dac6dc79f",
+      "bytes": 4618
+    },
+    {
+      "path": "nns_player_owner_boundary_02_independent_proofs.json",
+      "sha256": "9d5f496567d5265ad718543ea43646147f982917734d7ec08850b24a0dee32bc",
+      "bytes": 5237
+    }
+  ],
+  "verbatim_report": {
+    "path": "nns_player_owner_boundary_02_independent_report.md",
+    "sha256": "7945b5ebed3e433588067f54f0d317f887fe019d07e7a14ec2b0a95c4e840353",
+    "bytes": 2790
+  },
+  "supersedes_only": "Earlier view ELF-size metadata4/1124 and any assumption that object-only overlap fixture implied MWLD compatibility. Names/semantic whole-owner proof remain unchanged.",
+  "obligations": [
+    "Preserve actual first ROM gate symbol-size failure and the isolated output-write failure separately.",
+    "Successful isolated/production MWLD exports must retain parent1152, both GLOBAL OBJECT views0 and rawtail4 at exact addresses.",
+    "Verify exact candidate main table SHA c0a19d514cd99e29f6ded8316044988a1cb949af79d64fad2948dba67dc87f0b;all other config/source/relocations unchanged.",
+    "Full original-ROM gate remains required; no new naming decisions or tail ownership claims.",
+    "Any documentation of4/1124 must be explicitly historical ELF metadata, not current allocated view extent."
+  ]
+}

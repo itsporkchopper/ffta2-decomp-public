@@ -1,0 +1,10 @@
+{
+  "parent_session": 73087,
+  "exit_code": 1,
+  "main_unchanged": "87f988c0",
+  "failed_branch_head": "a36dc0a5",
+  "original_gate_log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-165411.log",
+  "original_gate_log_sha256": "0bf918f5bd47df40e513c57d5262095c56ef3cdec1d257c372fb1103c046b9ac",
+  "exact_ninja_log_sha256": "2b424263b05d1b48d976cdf256449f69165453bc71f60d59ef5c9231268a19a2",
+  "linker_failure": "_dsd_gap@main_28.o: sum of all symbol sizes exceed section size"
+}
