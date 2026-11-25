@@ -10,7 +10,7 @@ typedef struct {
 
 extern void Sound_PlayMenuEffect(u32);
 extern void NameEntry_DeleteCharacter(void *);
-extern void func_ov012_021364c0(O *);
+extern void NameEntry_RefreshActionAvailability(O *);
 
 void NameEntry_TryDeleteCharacter(O *o)
 {
@@ -21,5 +21,5 @@ void NameEntry_TryDeleteCharacter(O *o)
     }
     Sound_PlayMenuEffect(4);
     NameEntry_DeleteCharacter(o->c);
-    func_ov012_021364c0(o);
+    NameEntry_RefreshActionAvailability(o);
 }

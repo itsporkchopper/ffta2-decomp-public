@@ -53,8 +53,8 @@ extern void UiObj_Destroy(O *);
 extern s32 Stub_ReturnZero(O *, u32);
 extern void func_ov012_02135790(O *);
 extern void func_ov012_021354f0(O *, u32);
-extern void func_ov012_02135514(O *, s32);
-extern void func_ov012_0213552c(O *, u32);
+extern void NameEntry_SetActionFocus(O *, s32);
+extern void NameEntry_SetActionInputBlocked(O *, u32);
 
 static inline P *func_sel(O *o, u32 x) {
     if (o == 0) return 0;
@@ -79,8 +79,8 @@ s32 func_ov012_02135828(O *o, M *m)
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         func_ov012_02135790(o);
         func_ov012_021354f0(o, a->b1);
-        func_ov012_02135514(o, a->w4);
-        func_ov012_0213552c(o, 1);
+        NameEntry_SetActionFocus(o, a->w4);
+        NameEntry_SetActionInputBlocked(o, 1);
         t = data_ov012_0213751c;
         UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);

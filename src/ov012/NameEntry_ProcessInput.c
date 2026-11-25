@@ -35,10 +35,10 @@ extern s32 HitRects_FindAt(void *, u32, u32, u32);
 extern s32 HitRects_HasOtherHitAt(void *, u32, u32);
 extern void Touch_SuppressRelease(void);
 extern void UiObj_SendControlEvent(A *, u32, s32);
-extern void func_ov012_0213669c(O *, u32, u32);
+extern void NameEntry_HandleLayoutSelectionRequest(O *, u32, u32);
 extern void NameEntry_DispatchInputCommand(O *, u32);
 extern void NameEntry_UpdateTextSlotSelection(void *, s32);
-extern void func_ov012_021366c0(O *, u32, s32);
+extern void NameEntry_SetInputFocus(O *, u32, s32);
 extern void func_ov012_02134760(void *);
 extern void func_ov012_02135050(void *);
 extern void func_ov012_02135588(void *);
@@ -62,7 +62,7 @@ void NameEntry_ProcessInput(O *o)
                 case 0:
                 case 1:
                 case 2:
-                    func_ov012_0213669c(o, 0x10000005, r4);
+                    NameEntry_HandleLayoutSelectionRequest(o, 0x10000005, r4);
                     return;
                 case 4:
                     NameEntry_DispatchInputCommand(o, 0x10000000);
@@ -98,7 +98,7 @@ void NameEntry_ProcessInput(O *o)
                     a->f98 = fl;
                     UiObj_SendControlEvent(a, 0x8000, r8 * a->f88 + r4);
                     UiObj_SendControlEvent(a, 0x8001, r8 * a->f88 + r4);
-                    func_ov012_021366c0(o, 0, (u32)r8 | ((u32)r4 << 16));
+                    NameEntry_SetInputFocus(o, 0, (u32)r8 | ((u32)r4 << 16));
                     return;
                 }
             }

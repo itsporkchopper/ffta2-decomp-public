@@ -12,7 +12,7 @@ typedef struct O {
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern s32 UiObj_CallHandler(u32, s32 *);
-extern void func_ov012_02135514(O *, s32);
+extern void NameEntry_SetActionFocus(O *, s32);
 extern void Sound_PlayMenuEffect(u32);
 
 void func_ov012_02135588(O *o)
@@ -68,7 +68,7 @@ void func_ov012_02135588(O *o)
         }
     }
     if (sel == -1) return;
-    func_ov012_02135514(o, sel);
+    NameEntry_SetActionFocus(o, sel);
     m[0] = 0x13;
     m[2] = sel;
     m[1] = 2;

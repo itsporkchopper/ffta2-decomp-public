@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_ov012_02135af8(u8 *o, s32 i)
+void NameEntry_SetTextSlotFocus(u8 *o, s32 i)
 {
     if (i >= o[0x86]) return;
     *(s32 *)(o + 0x88) = i;

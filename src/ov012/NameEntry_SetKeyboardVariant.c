@@ -9,7 +9,7 @@ extern void func_020b1834(void *);
 extern void func_ov012_021354f0(void *, u32);
 extern void Sound_PlayMenuEffect(u32);
 
-void func_ov012_021362d0(O *o, u8 v)
+void NameEntry_SetKeyboardVariant(O *o, u8 v)
 {
     u8 *p;
     if (*((u8 *)o + 0x87) == (u8)v) return;

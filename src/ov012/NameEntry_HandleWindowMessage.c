@@ -57,16 +57,16 @@ extern void *func_ov012_021359c8(u32, u32, s32, void *, void *);
 extern void *NameEntry_CreateTextSlotsWindow(u32, void *, void *);
 extern void Sound_PlayMenuEffect(u32);
 extern void HitRects_Register(void *);
-extern void func_ov012_0213624c(O *, u32);
-extern void func_ov012_021364c0(O *);
-extern void func_ov012_021366c0(O *, u32, u32);
+extern void NameEntry_SetInputBlocked(O *, u32);
+extern void NameEntry_RefreshActionAvailability(O *);
+extern void NameEntry_SetInputFocus(O *, u32, u32);
 extern void HitRects_Unregister(void *);
-extern E *func_ov012_02134124(E *);
+extern E *NameEntry_PollChildDestruction(E *);
 extern void UiObj_HideTree(O *);
 extern void NameEntry_PollPendingWindow(O *);
 extern void NameEntry_ProcessInput(O *);
 extern void NameEntry_DispatchInputCommand(O *, u32);
-extern s32 func_ov012_02136760(O *, u32, u32, u32, u32);
+extern s32 NameEntry_NavigateInputFocus(O *, u32, u32, u32, u32);
 extern void UiObj_Destroy(void *);
 extern void ResourceLoad_RequestDestroy(void *);
 extern void func_020847dc(void);
@@ -138,9 +138,9 @@ s32 NameEntry_HandleWindowMessage(O *o, u32 *m)
             o->b0 = all;
             if (o->b0 == 0) break;
             HitRects_Register(o->f98);
-            func_ov012_0213624c(o, 0);
-            func_ov012_021364c0(o);
-            func_ov012_021366c0(o, 0, 0);
+            NameEntry_SetInputBlocked(o, 0);
+            NameEntry_RefreshActionAvailability(o);
+            NameEntry_SetInputFocus(o, 0, 0);
             o->f84 = 2;
         }
         if (o->b1 != 0) {
@@ -166,7 +166,7 @@ s32 NameEntry_HandleWindowMessage(O *o, u32 *m)
             goto c4;
         b4:
             {
-                E *p = func_ov012_02134124(o->arr[i]);
+                E *p = NameEntry_PollChildDestruction(o->arr[i]);
                 o->arr[i] = p;
                 if (p != 0) return 0;
             }
@@ -227,7 +227,7 @@ s32 NameEntry_HandleWindowMessage(O *o, u32 *m)
             }
             break;
         }
-        return func_ov012_02136760(o, r4u, a, b, m[2]);
+        return NameEntry_NavigateInputFocus(o, r4u, a, b, m[2]);
     }
     case 4:
         if (o != 0) o->f78_7 = 1;

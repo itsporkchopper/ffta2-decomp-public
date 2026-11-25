@@ -8,7 +8,7 @@ typedef struct O {
 
 extern void func_ov012_02135420(O *);
 
-void func_ov012_0213552c(O *o, u32 x)
+void NameEntry_SetActionInputBlocked(O *o, u32 x)
 {
     if (o != 0) o->f0 = x;
     func_ov012_02135420(o);

@@ -11,11 +11,11 @@ typedef struct {
 
 extern void NameEntry_TryDeleteCharacter(O *);
 extern void NameEntry_TryCommitText(O *);
-extern void func_ov012_0213633c(O *, u32);
-extern u32 func_ov012_02134d34(void *, u16, u16);
+extern void NameEntry_SetKeyboardLayout(O *, u32);
+extern u32 NameEntry_GetKeyboardMessageId(void *, u16, u16);
 extern void Sound_PlayMenuEffect(u32);
 extern void NameEntry_WriteMessageCharacter(void *, u32);
-extern void func_ov012_021364c0(O *);
+extern void NameEntry_RefreshActionAvailability(O *);
 
 void NameEntry_DispatchInputCommand(O *o, s32 msg)
 {
@@ -28,17 +28,17 @@ void NameEntry_DispatchInputCommand(O *o, s32 msg)
         NameEntry_TryCommitText(o);
         return;
     case 0x10000001:
-        func_ov012_0213633c(o, (u8)(o->f86 == 0 ? 2 : o->f86 - 1));
+        NameEntry_SetKeyboardLayout(o, (u8)(o->f86 == 0 ? 2 : o->f86 - 1));
         return;
     case 0x10000002:
-        func_ov012_0213633c(o, (u8)(o->f86 == 2 ? 0 : o->f86 + 1));
+        NameEntry_SetKeyboardLayout(o, (u8)(o->f86 == 2 ? 0 : o->f86 + 1));
         return;
     default:
-        r = func_ov012_02134d34(o->a, (u16)msg, (u16)(msg >> 16));
+        r = NameEntry_GetKeyboardMessageId(o->a, (u16)msg, (u16)(msg >> 16));
         if (r == 0xffff) return;
         Sound_PlayMenuEffect(1);
         NameEntry_WriteMessageCharacter(o->c, r);
-        func_ov012_021364c0(o);
+        NameEntry_RefreshActionAvailability(o);
         return;
     }
 }

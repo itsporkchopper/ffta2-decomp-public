@@ -48,11 +48,11 @@ src/ov012/NameEntry_CreateTextSlotsWindow.c:
     complete
     .text       start:0x02136210 end:0x0213624c
 
-src/ov012/func_ov012_0213624c.c:
+src/ov012/NameEntry_SetInputBlocked.c:
     complete
     .text       start:0x0213624c end:0x021362d0
 
-src/ov012/func_ov012_021362d0.c:
+src/ov012/NameEntry_SetKeyboardVariant.c:
     complete
     .text       start:0x021362d0 end:0x0213633c
 
@@ -68,11 +68,11 @@ src/ov012/CharaMake_UpdateChoiceRowImages.c:
     complete
     .text       start:0x02133e14 end:0x02133f0c
 
-src/ov012/func_ov012_021363e0.c:
+src/ov012/NameEntry_BeginCommitMessage.c:
     complete
     .text       start:0x021363e0 end:0x021364c0
 
-src/ov012/func_ov012_021364c0.c:
+src/ov012/NameEntry_RefreshActionAvailability.c:
     complete
     .text       start:0x021364c0 end:0x02136548
 
@@ -88,23 +88,23 @@ src/ov012/NameEntry_DispatchInputCommand.c:
     complete
     .text       start:0x021365d4 end:0x0213669c
 
-src/ov012/func_ov012_0213669c.c:
+src/ov012/NameEntry_HandleLayoutSelectionRequest.c:
     complete
     .text       start:0x0213669c end:0x021366c0
 
-src/ov012/func_ov012_021366c0.c:
+src/ov012/NameEntry_SetInputFocus.c:
     complete
     .text       start:0x021366c0 end:0x02136760
 
-src/ov012/func_ov012_02134d18.c:
+src/ov012/NameEntry_GetKeyboardGridDimensions.c:
     complete
     .text       start:0x02134d18 end:0x02134d34
 
-src/ov012/func_ov012_02134fb8.c:
+src/ov012/NameEntry_SetLayoutSelectorFocus.c:
     complete
     .text       start:0x02134fb8 end:0x02134fd0
 
-src/ov012/func_ov012_02134d34.c:
+src/ov012/NameEntry_GetKeyboardMessageId.c:
     complete
     .text       start:0x02134d34 end:0x02134da4
 
@@ -112,7 +112,7 @@ src/ov012/func_ov012_02134f04.c:
     complete
     .text       start:0x02134f04 end:0x02134f34
 
-src/ov012/func_ov012_02134124.c:
+src/ov012/NameEntry_PollChildDestruction.c:
     complete
     .text       start:0x02134124 end:0x02134164
 
@@ -124,7 +124,7 @@ src/ov012/func_ov012_02134cc0.c:
     complete
     .text       start:0x02134cc0 end:0x02134d18
 
-src/ov012/func_ov012_02134164.c:
+src/ov012/NameEntry_RequestWindowDestruction.c:
     complete
     .text       start:0x02134164 end:0x021341d8
 
@@ -164,7 +164,7 @@ src/ov012/func_ov012_0213467c.c:
     complete
     .text       start:0x0213467c end:0x021346a4
 
-src/ov012/func_ov012_021346e8.c:
+src/ov012/NameEntry_SetKeyboardFocus.c:
     complete
     .text       start:0x021346e8 end:0x02134760
 
@@ -180,15 +180,15 @@ src/ov012/func_ov012_021354f0.c:
     complete
     .text       start:0x021354f0 end:0x02135514
 
-src/ov012/func_ov012_02135514.c:
+src/ov012/NameEntry_SetActionFocus.c:
     complete
     .text       start:0x02135514 end:0x0213552c
 
-src/ov012/func_ov012_0213552c.c:
+src/ov012/NameEntry_SetActionInputBlocked.c:
     complete
     .text       start:0x0213552c end:0x02135554
 
-src/ov012/func_ov012_02135554.c:
+src/ov012/NameEntry_SetActionAlternateVisual.c:
     complete
     .text       start:0x02135554 end:0x02135588
 
@@ -216,19 +216,19 @@ src/ov012/NameEntry_PrepareTextSlotRow.c:
     complete
     .text       start:0x02135a10 end:0x02135af8
 
-src/ov012/func_ov012_02135ca8.c:
+src/ov012/NameEntry_HasNonBlankSlot.c:
     complete
     .text       start:0x02135ca8 end:0x02135ce8
 
-src/ov012/func_ov012_02135af8.c:
+src/ov012/NameEntry_SetTextSlotFocus.c:
     complete
     .text       start:0x02135af8 end:0x02135b14
 
-src/ov012/func_ov012_02135c98.c:
+src/ov012/NameEntry_GetTextSlotCount.c:
     complete
     .text       start:0x02135c98 end:0x02135ca0
 
-src/ov012/func_ov012_02135ca0.c:
+src/ov012/NameEntry_GetTextCursorIndex.c:
     complete
     .text       start:0x02135ca0 end:0x02135ca8
 
@@ -240,7 +240,7 @@ src/ov012/NameEntry_DeleteCharacter.c:
     complete
     .text       start:0x02135bb4 end:0x02135c98
 
-src/ov012/func_ov012_02136760.c:
+src/ov012/NameEntry_NavigateInputFocus.c:
     complete
     .text       start:0x02136760 end:0x02136b54
 
@@ -296,7 +296,7 @@ src/ov012/func_ov012_02135218.c:
     complete
     .text       start:0x02135218 end:0x021353d8
 
-src/ov012/func_ov012_0213633c.c:
+src/ov012/NameEntry_SetKeyboardLayout.c:
     complete
     .text       start:0x0213633c end:0x021363e0
 

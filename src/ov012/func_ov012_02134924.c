@@ -90,7 +90,7 @@ extern u8 UiList_GetVisibleRowCount(C *);
 extern u8 UiList_GetVisibleColumnCount(C *);
 extern void func_ov012_0213467c(O *, u32);
 extern void func_ov012_021346a4(O *, u32);
-extern void func_ov012_021346e8(O *, s32, s32);
+extern void NameEntry_SetKeyboardFocus(O *, s32, s32);
 extern void UiObj_ConfigureTransitions(O *, T *);
 extern void UiObj_ShowTree(O *);
 extern void UiObj_HideTree(O *);
@@ -140,7 +140,7 @@ s32 func_ov012_02134924(O *o, M *m)
         o->h8a = o->child ? o->child->ha0 : 0;
         func_ov012_0213467c(o, a->b1);
         func_ov012_021346a4(o, a->b2);
-        func_ov012_021346e8(o, a->w4, a->w8);
+        NameEntry_SetKeyboardFocus(o, a->w4, a->w8);
         if (o != 0) o->g0 = 1;
         t = data_ov012_021374ec;
         UiObj_ConfigureTransitions(o, &t);
@@ -163,7 +163,7 @@ s32 func_ov012_02134924(O *o, M *m)
             s32 v = m->w8;
             q = v / dv;
             r = v % dv;
-            func_ov012_021346e8(o, q, r);
+            NameEntry_SetKeyboardFocus(o, q, r);
             if (!o->g2) Sound_PlayMenuEffect(8);
             o->g2 = 0;
             buf[0] = 0x13;

@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x87]; u8 f87; u8 f88; u8 pad2[3]; s32 f8c; s32 f90; s32
 
 extern void func_020b3be0(u32, s32, s32, s32);
 
-void func_ov012_021346e8(O *o, s32 a, s32 b) {
+void NameEntry_SetKeyboardFocus(O *o, s32 a, s32 b) {
     if (a == -1 || b == -1) {
         o->f8c = -1;
         o->f90 = -1;

@@ -23,9 +23,9 @@ typedef struct {
 extern void MI_CpuFill8(void *, u32, u32);
 extern u32 func_020e6010(void *);
 extern void func_020e5354(void);
-extern void func_ov012_0213624c(void *, u32);
+extern void NameEntry_SetInputBlocked(void *, u32);
 
-void func_ov012_021363e0(u8 *o)
+void NameEntry_BeginCommitMessage(u8 *o)
 {
     P p;
     MI_CpuFill8(&p, 0, 0x34);
@@ -54,6 +54,6 @@ void func_ov012_021363e0(u8 *o)
     *(u32 *)(o + 0x1f8) = func_020e6010(&p);
     func_020e5354();
     *(u16 *)(o + 0x8a) = 0;
-    func_ov012_0213624c(o, 1);
+    NameEntry_SetInputBlocked(o, 1);
     o[0x84] = 3;
 }

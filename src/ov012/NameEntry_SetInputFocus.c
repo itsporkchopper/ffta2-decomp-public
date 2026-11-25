@@ -11,12 +11,12 @@ typedef struct {
     void *d;
 } O;
 
-extern void func_ov012_021346e8(void *, u32, u32);
-extern void func_ov012_02134fb8(void *, s32);
-extern void func_ov012_02135514(void *, s32);
-extern void func_ov012_02135af8(void *, s32);
+extern void NameEntry_SetKeyboardFocus(void *, u32, u32);
+extern void NameEntry_SetLayoutSelectorFocus(void *, s32);
+extern void NameEntry_SetActionFocus(void *, s32);
+extern void NameEntry_SetTextSlotFocus(void *, s32);
 
-void func_ov012_021366c0(O *o, u32 idx, s32 val)
+void NameEntry_SetInputFocus(O *o, u32 idx, s32 val)
 {
     s32 x = -1;
     s32 y = -1;
@@ -38,9 +38,9 @@ void func_ov012_021366c0(O *o, u32 idx, s32 val)
         v = val;
         break;
     }
-    func_ov012_021346e8(o->a, x, y);
-    func_ov012_02134fb8(o->b, z);
-    func_ov012_02135514(o->c, w);
-    func_ov012_02135af8(o->d, v);
+    NameEntry_SetKeyboardFocus(o->a, x, y);
+    NameEntry_SetLayoutSelectorFocus(o->b, z);
+    NameEntry_SetActionFocus(o->c, w);
+    NameEntry_SetTextSlotFocus(o->d, v);
     o->f88 = idx;
 }

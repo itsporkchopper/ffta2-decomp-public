@@ -3,7 +3,7 @@
 
 extern s32 func_0204b47c(u32);
 
-s32 func_ov012_02135ca8(u8 *o)
+s32 NameEntry_HasNonBlankSlot(u8 *o)
 {
     s32 i = 0;
     goto cond;

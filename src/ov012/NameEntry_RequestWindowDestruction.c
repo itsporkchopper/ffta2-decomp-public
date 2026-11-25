@@ -8,7 +8,7 @@ static inline s32 chk(O *o) {
     return o ? o->b3 : 1;
 }
 
-void func_ov012_02134164(O *o) {
+void NameEntry_RequestWindowDestruction(O *o) {
     if (o == 0) return;
     if (chk(o) != 0) {
         if (o == 0) return;

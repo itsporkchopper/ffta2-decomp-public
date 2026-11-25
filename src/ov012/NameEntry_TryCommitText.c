@@ -10,7 +10,7 @@ typedef struct {
 
 extern void Sound_PlayMenuEffect(u32);
 extern void NameEntry_CommitText(void *);
-extern void func_ov012_021363e0(O *);
+extern void NameEntry_BeginCommitMessage(O *);
 
 void NameEntry_TryCommitText(O *o)
 {
@@ -20,5 +20,5 @@ void NameEntry_TryCommitText(O *o)
     }
     Sound_PlayMenuEffect(1);
     NameEntry_CommitText(o->c);
-    func_ov012_021363e0(o);
+    NameEntry_BeginCommitMessage(o);
 }

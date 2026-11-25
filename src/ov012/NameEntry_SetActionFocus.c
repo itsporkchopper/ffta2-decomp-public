@@ -2,7 +2,7 @@
 
 extern void func_ov012_02135420(u8 *);
 
-void func_ov012_02135514(u8 *o, s32 i)
+void NameEntry_SetActionFocus(u8 *o, s32 i)
 {
     if (i >= 2) return;
     *(s32 *)(o + 0x88) = i;

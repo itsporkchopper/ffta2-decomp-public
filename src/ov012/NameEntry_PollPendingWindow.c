@@ -11,8 +11,8 @@ typedef struct {
 
 extern s32 func_020e5540(void);
 extern void func_020e5560(void *);
-extern void func_ov012_02134164(O *);
-extern void func_ov012_0213624c(O *, u32);
+extern void NameEntry_RequestWindowDestruction(O *);
+extern void NameEntry_SetInputBlocked(O *, u32);
 
 void NameEntry_PollPendingWindow(O *o)
 {
@@ -22,10 +22,10 @@ void NameEntry_PollPendingWindow(O *o)
     func_020e5560(o->f1f8);
     o->f1f8 = 0;
     if (o->f8a == 0) {
-        func_ov012_02134164(o);
+        NameEntry_RequestWindowDestruction(o);
         o->f84 = 4;
     } else {
-        func_ov012_0213624c(o, 0);
+        NameEntry_SetInputBlocked(o, 0);
         o->f84 = 2;
     }
 }

@@ -21,13 +21,13 @@ typedef struct {
 
 extern u8 data_ov012_0213746c[];
 extern B16 data_ov012_02137545;
-extern void func_ov012_02134d18(void *, s32 *, s32 *);
-extern s32 func_ov012_02135ca0(void *);
-extern void func_ov012_021366c0(O *, u32, s32);
+extern void NameEntry_GetKeyboardGridDimensions(void *, s32 *, s32 *);
+extern s32 NameEntry_GetTextCursorIndex(void *);
+extern void NameEntry_SetInputFocus(O *, u32, s32);
 extern void Sound_PlayMenuEffect(u32);
 
 #pragma opt_strength_reduction off
-u32 func_ov012_02136760(O *o, u32 idx, u32 kind, u32 dir, s32 val)
+u32 NameEntry_NavigateInputFocus(O *o, u32 idx, u32 kind, u32 dir, s32 val)
 {
     B16 tab;
     s32 A, B;
@@ -40,7 +40,7 @@ u32 func_ov012_02136760(O *o, u32 idx, u32 kind, u32 dir, s32 val)
     m = *(L3 *)(data_ov012_0213746c + 0xd6);
     tab = data_ov012_02137545;
     if (idx == kind) return 0;
-    func_ov012_02134d18(o->a, &A, &B);
+    NameEntry_GetKeyboardGridDimensions(o->a, &A, &B);
     switch (idx) {
     case 0:
         if (kind == 2) {
@@ -156,7 +156,7 @@ u32 func_ov012_02136760(O *o, u32 idx, u32 kind, u32 dir, s32 val)
         }
         break;
     case 3:
-        r10 = func_ov012_02135ca0(o->d);
+        r10 = NameEntry_GetTextCursorIndex(o->d);
         switch (kind) {
         case 0:
             o->f94 = val;
@@ -172,7 +172,7 @@ u32 func_ov012_02136760(O *o, u32 idx, u32 kind, u32 dir, s32 val)
     default:
         return 0;
     }
-    func_ov012_021366c0(o, idx, r10);
+    NameEntry_SetInputFocus(o, idx, r10);
     Sound_PlayMenuEffect(8);
     return 1;
 }

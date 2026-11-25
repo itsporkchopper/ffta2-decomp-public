@@ -55,7 +55,7 @@ extern void UiObj_Destroy(O *);
 extern s32 Stub_ReturnZero(O *, u32);
 extern void func_ov012_02135184(O *);
 extern void func_ov012_02134fd0(O *, u32);
-extern void func_ov012_02134fb8(O *, s32);
+extern void NameEntry_SetLayoutSelectorFocus(O *, s32);
 
 static inline P *func_sel(O *o, u32 x) {
     if (o == 0) return 0;
@@ -80,7 +80,7 @@ s32 func_ov012_02135218(O *o, M *m)
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         func_ov012_02135184(o);
         func_ov012_02134fd0(o, a->b1);
-        func_ov012_02134fb8(o, a->w4);
+        NameEntry_SetLayoutSelectorFocus(o, a->w4);
         if (o != 0) o->g0 = 1;
         t = data_ov012_0213750c;
         UiObj_ConfigureTransitions(o, &t);
