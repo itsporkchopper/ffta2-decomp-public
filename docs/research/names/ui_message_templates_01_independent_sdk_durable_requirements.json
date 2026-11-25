@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "exact_input": {
+    "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk_reviewed.tsv",
+    "sha256": "484bf6a9c5da70c8abd99e381ba90687b3ca75b057c1eb489ba9a45350ae2659",
+    "bytes": 1898
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/data_recon_01_review8/requirements.json",
+    "sha256": "f4d3e2813b00ea95b9cf4f4369c81558d69ca3f5be17d7fec396a1adb2ab9812",
+    "bytes": 1667
+  },
+  "preserve_author_companions": [
+    "ui_message_templates_01_proposed.tsv",
+    "contract_proofs.json",
+    "source_models.json",
+    "validation.json"
+  ],
+  "verbatim_sections": [
+    "Full author evidence.md andproposal_report.md",
+    "Full independent report.md; distinct-record and copy/dispatch caveats above"
+  ],
+  "peer_exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk_proofs.json",
+      "sha256": "5dc2deddf72916c4f6ffcfe8ef67df1d97a8d7fdf994c371d329b19d66bc06b6",
+      "bytes": 4432
+    },
+    {
+      "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/core.json",
+      "sha256": "e3ff0d104540053f152a0c806d82ac73b45c5b9ae7f56c842d4145d9199a4abc",
+      "bytes": 45445
+    },
+    {
+      "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/history.json",
+      "sha256": "fd3ae29b7ca34b33746f6b6c839001fa395a1753dac730b3248f1c6797891f23",
+      "bytes": 71609
+    }
+  ],
+  "invariants": [
+    "All7 existing symbols retain kind/address/rawbytes/existing boundaries; no split/tail/alias coalescing.",
+    "Keepa9bc/a9c8 records distinct despite identical12bytes.",
+    "No show-only/destroy-opcode/free-storage/unconditionaldrawing/wholefunctioncompletion claims.",
+    "Rootapplyonly after exact final peer/table pins,then matching/selftests/full originalROM gate."
+  ]
+}

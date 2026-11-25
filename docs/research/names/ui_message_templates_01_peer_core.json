@@ -1,0 +1,1551 @@
+{
+  "status": "PASS_SEMANTIC_PHYSICAL_CORE_AWAITING_AUTHOR_ENCLOSURE",
+  "table": {
+    "path": "build/research/names/naming-pass1/data_recon_01_review8/ui_message_templates_01_proposed.tsv",
+    "sha256": "46e089e7a4faa0ca2918d5da18b924b658626cbfa2306696523602845632bcc4",
+    "bytes": 1898
+  },
+  "receipt_inputs": [
+    {
+      "path": "build/research/names/naming-pass1/data_recon_01_review8/support_briefs_receipt.json",
+      "sha256": "1e4e1c636e101e8139f2e64f8a13ddfa6bd2677f5a48f44f4ef676cc248b5898",
+      "bytes": 2771
+    },
+    {
+      "path": "build/research/names/naming-pass1/data_recon_01_review8/dispatch_support_briefs_receipt.json",
+      "sha256": "36be5eca191ade9db847f81e7c85f1b0c77bce8cb9612a6553995d758acd6a6b",
+      "bytes": 915
+    }
+  ],
+  "sources": [
+    {
+      "owner": "UiObj_BeginVisibilityTransition",
+      "source_path": "src/main/UiObj_BeginVisibilityTransition.c",
+      "sha256": "663a8d035ead56b75a27766f60449cc985881c82e942fdc94a5f8be2f7554870",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/support_briefs/UiObj_BeginVisibilityTransition.txt",
+      "log_sha256": "4e4e7c437a4415154cc5325c28ef0bfed2550fb744436c92999fc2d1765269a4",
+      "exit_code": 0,
+      "matched": true,
+      "copy": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/sources/src/main/UiObj_BeginVisibilityTransition.c"
+    },
+    {
+      "owner": "UiObj_Destroy",
+      "source_path": "src/main/UiObj_Destroy.c",
+      "sha256": "ebcc0031e1d66007ca6fd37dc95d7d4ef6ecfabfa9b6deb32912fe832fb7c4fc",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/support_briefs/UiObj_Destroy.txt",
+      "log_sha256": "1091a8efe65cea9db7efb2b88688667e60966e2c9bc2e52d9aabef47637b7fe1",
+      "exit_code": 0,
+      "matched": true,
+      "copy": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/sources/src/main/UiObj_Destroy.c"
+    },
+    {
+      "owner": "UiObj_HideTree",
+      "source_path": "src/main/UiObj_HideTree.c",
+      "sha256": "b4b33928af77842e4e844854562d9a4c4b1c8773ce71ad050abbf26c6cdc872d",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/support_briefs/UiObj_HideTree.txt",
+      "log_sha256": "9146b2ce6a6f4d76760a2d027e79b63d0c94e57c6e0c30ef8aa26533a910b250",
+      "exit_code": 0,
+      "matched": true,
+      "copy": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/sources/src/main/UiObj_HideTree.c"
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "source_path": "src/main/UiObj_InitRecord.c",
+      "sha256": "86906819a462075f2fe375a9ce02aa4e8b762b0a743cd61e95a947810017b134",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/support_briefs/UiObj_InitRecord.txt",
+      "log_sha256": "d9849116a207b5a64fc93f0c083fda119ca69d1c29dc78237a6baf796534bba3",
+      "exit_code": 0,
+      "matched": true,
+      "copy": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/sources/src/main/UiObj_InitRecord.c"
+    },
+    {
+      "owner": "UiObj_RenderWithContext",
+      "source_path": "src/main/UiObj_RenderWithContext.c",
+      "sha256": "635a75211144180df4499780823a265903586e25db42ee1b9fd32764646740b3",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/support_briefs/UiObj_RenderWithContext.txt",
+      "log_sha256": "8534936a21ab9fa4f0140ffeb55e811a1a0da1ceb0a743d07252f4cc3d7e7eac",
+      "exit_code": 0,
+      "matched": true,
+      "copy": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/sources/src/main/UiObj_RenderWithContext.c"
+    },
+    {
+      "owner": "UiObj_RequestDestroy",
+      "source_path": "src/main/UiObj_RequestDestroy.c",
+      "sha256": "f284547ceccdca8996855c5423a8069e16625e27acc20301660e4d2398590e7c",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/support_briefs/UiObj_RequestDestroy.txt",
+      "log_sha256": "03a18b4141e3a6b511e978d249a8fd1b73c87c743b31e9e4207e85e6081a747b",
+      "exit_code": 0,
+      "matched": true,
+      "copy": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/sources/src/main/UiObj_RequestDestroy.c"
+    },
+    {
+      "owner": "UiObj_CallHandler",
+      "source_path": "src/main/UiObj_CallHandler.c",
+      "sha256": "3d34c52b7b0979e796d5b54ea9b0ecaed8d9d9ed8ca5d15a3c855bad15df2a3e",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/dispatch_support_briefs/UiObj_CallHandler.txt",
+      "log_sha256": "11fd2d261f4abe582d253ad23a7768f63e1f045a9f4f41859f39f3e87cd1fcc8",
+      "exit_code": 0,
+      "matched": true,
+      "copy": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/sources/src/main/UiObj_CallHandler.c"
+    },
+    {
+      "owner": "UiObj_StepPreorderCursor",
+      "source_path": "src/main/UiObj_StepPreorderCursor.c",
+      "sha256": "0210c800beb9480d06415ad91dbaf65782fa44e7580049036c6c328429389c4f",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/dispatch_support_briefs/UiObj_StepPreorderCursor.txt",
+      "log_sha256": "6e5e6f681a7ebfc3d95550c5cf110662cd169b40152600f46ca88f34fdc6d154",
+      "exit_code": 0,
+      "matched": true,
+      "copy": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/sources/src/main/UiObj_StepPreorderCursor.c"
+    }
+  ],
+  "full_8_envelopes": [
+    {
+      "owner": "UiObj_BeginVisibilityTransition",
+      "module": "main",
+      "address": "0x20b2148",
+      "bytes": 568,
+      "ROM_sha256": "91ba460277004f5dd45db5e36b7b7e67af5603e8366ea6cfadc3dd8243fc9771"
+    },
+    {
+      "owner": "UiObj_Destroy",
+      "module": "main",
+      "address": "0x20b1fdc",
+      "bytes": 112,
+      "ROM_sha256": "ecb23f95f5caecea2af02ab18af2f8a6dc4e6f06b618832d1f1d8651e2e0d8b0"
+    },
+    {
+      "owner": "UiObj_HideTree",
+      "module": "main",
+      "address": "0x20b2658",
+      "bytes": 128,
+      "ROM_sha256": "f5ebb2da459e7b59566c87fb7612b28f3c1df1892818b00498fae641ffcf31c8"
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "module": "main",
+      "address": "0x20b1bc4",
+      "bytes": 312,
+      "ROM_sha256": "5da7678540a2122c6bd5c8e5f116ef02e42ec5e8ba1af33581825bbc316ddc29"
+    },
+    {
+      "owner": "UiObj_RenderWithContext",
+      "module": "main",
+      "address": "0x20b2dc0",
+      "bytes": 560,
+      "ROM_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c"
+    },
+    {
+      "owner": "UiObj_RequestDestroy",
+      "module": "main",
+      "address": "0x20b26d8",
+      "bytes": 116,
+      "ROM_sha256": "b7458d452999528ded782cf18256461d39bbcd56530b7533418d535d4d83b577"
+    },
+    {
+      "owner": "UiObj_CallHandler",
+      "module": "main",
+      "address": "0x20b2800",
+      "bytes": 28,
+      "ROM_sha256": "f88e707dc9bb53cbd6a409078f76326f1d7aa76140761992245d1389709d112e"
+    },
+    {
+      "owner": "UiObj_StepPreorderCursor",
+      "module": "main",
+      "address": "0x20b1d90",
+      "bytes": 124,
+      "ROM_sha256": "61468ed12bf95fb8d4eda142318a6066c503718133965c9c7c4c8faef3cf6ddc"
+    }
+  ],
+  "qualified_outgoing_words": [
+    {
+      "module": "main",
+      "site": "0x20b2188",
+      "word": "0xeb00019c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_CallHandler",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2208",
+      "word": "0xebfd9f4e",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "_u32_div_f",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2228",
+      "word": "0xebfd9f46",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "_u32_div_f",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2270",
+      "word": "0xeb000162",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_CallHandler",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2300",
+      "word": "0xebfd9f10",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "_u32_div_f",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2324",
+      "word": "0xebfd9f07",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "_u32_div_f",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2374",
+      "word": "0x211a9b0",
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_0211a9b0",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2378",
+      "word": "0x2126000",
+      "kind": "load",
+      "target_module": "main",
+      "target": "gFrameCounter",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b237c",
+      "word": "0x2114774",
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02114774",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2008",
+      "word": "0xeb0001fc",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_CallHandler",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2020",
+      "word": "0xebffffd0",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_ReleaseTreeRecords",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2030",
+      "word": "0xeb0001c5",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_SetVisible",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2048",
+      "word": "0x211a9a4",
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_0211a9a4",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b267c",
+      "word": "0xebfffeb1",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_BeginVisibilityTransition",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b26a4",
+      "word": "0xebfffdb9",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_StepPreorderCursor",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b26c4",
+      "word": "0xeb00004d",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_CallHandler",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b26d4",
+      "word": "0x211a9bc",
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_0211a9bc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b1bf8",
+      "word": "0xebfd5e65",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b1c94",
+      "word": "0xebffff10",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b18dc",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b1cbc",
+      "word": "0xeb0002b2",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_SetRect",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b1ce0",
+      "word": "0xeb0002c6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_CallHandler",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b1cec",
+      "word": "0x211a998",
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_0211a998",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b1cf0",
+      "word": "0x20b27f8",
+      "kind": "load",
+      "target_module": "main",
+      "target": "Stub_ReturnZero",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2df8",
+      "word": "0xebffffca",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_GetTransitionRenderParameters",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2ec0",
+      "word": "0xebfd474e",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "G3_MultMtx43",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2ecc",
+      "word": "0xebfd4829",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "G3X_GetClipMtx",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2ee0",
+      "word": "0xebfd3c01",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MTX_Copy44To43_",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2ef8",
+      "word": "0xebfe2486",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_0203c118",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2efc",
+      "word": "0xebfd472a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "G3_LoadMtx44",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2f20",
+      "word": "0xebfd4736",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "G3_MultMtx43",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2f2c",
+      "word": "0xebfffe33",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_CallHandler",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2f5c",
+      "word": "0xebfff914",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElements_Draw",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2f88",
+      "word": "0xebfffe1c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_CallHandler",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2fd8",
+      "word": "0x211a9ec",
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_0211a9ec",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2fdc",
+      "word": "0x211a9f8",
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_0211a9f8",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2fe0",
+      "word": "0x2130f4c",
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02130f4c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2fe8",
+      "word": "0x2130f58",
+      "kind": "load",
+      "target_module": "main",
+      "target": "gUiRenderScratchContext",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2728",
+      "word": "0xeb000034",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_CallHandler",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2730",
+      "word": "0xebfffe29",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_Destroy",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b273c",
+      "word": "0xebffffc5",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_HideTree",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": "0x20b2748",
+      "word": "0x211a9c8",
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_0211a9c8",
+      "offset": 0,
+      "ambiguous": false
+    }
+  ],
+  "qualified_outgoing_word_count": 41,
+  "images": {
+    "main": {
+      "base": "0x2000000",
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": "0x1ff8000",
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": "0x27e0000",
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": "0x1ffad20",
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": "0x2132fc0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": "0x2132fc0",
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": "0x2132fc0",
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": "0x2132fc0",
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": "0x2132fc0",
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": "0x2132fc0",
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": "0x2132fc0",
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": "0x2132fc0",
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": "0x2132fc0",
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": "0x2132fc0",
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": "0x2132fc0",
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": "0x2132fc0",
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": "0x2132fc0",
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": "0x2132fc0",
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": "0x2132fc0",
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": "0x2132fc0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": "0x213f0c0",
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "all_kind_tables": [
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "c0a19d514cd99e29f6ded8316044988a1cb949af79d64fad2948dba67dc87f0b",
+      "bytes": 479198
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "bytes": 3768
+    },
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "bytes": 1282
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "00b92d646cacdb56c72bfaee1208073fdc1f0838ccec72663d922a1d7d1f719d",
+      "bytes": 11397
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+      "bytes": 13890
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "bytes": 5629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "bytes": 3285
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "bytes": 23855
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "bytes": 6220
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "1be14d02942bbe299b2f160747fd33f36c7626f19fdd94f4ceadcb774d825334",
+      "bytes": 1825
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "e1589b9d991e93370cd8c01302a1369538b80c051e8d5400882fa62252a1f1f2",
+      "bytes": 1259
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "b8b5915126537a3e697aee37418e8da6c8a6803848d6cbc20eee0b21cc46b716",
+      "bytes": 16502
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "d429692b8fd1dfbd80943fe2501267aaedf9150a1ccd987f49f7a43b7afc4b71",
+      "bytes": 6226
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "bytes": 11894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "bytes": 629
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "all_kind_symbol_count": 9958,
+  "data_records": [
+    {
+      "old": "data_0211a998",
+      "new": "gUiObjectInitMessageTemplate",
+      "module": "main",
+      "address": "0x211a998",
+      "bytes": 12,
+      "raw_hex": "010000000000000000000000",
+      "words": [
+        1,
+        0,
+        0
+      ],
+      "ROM_sha256": "ca888f40c3caca805b37a5434c75de5550616e0795e7602fb91156f22dd90851",
+      "all_kind_symbol": {
+        "module": "main",
+        "name": "data_0211a998",
+        "kind": "data",
+        "attrs": "any",
+        "address": 34711960,
+        "line": 6343,
+        "raw": "data_0211a998 kind:data(any) addr:0x0211a998"
+      },
+      "next_all_kind_address": "0x211a9a4",
+      "coaddress_aliases": [],
+      "interior_symbols": [],
+      "raw_relocations": [
+        {
+          "module": "main",
+          "from": 34282732,
+          "kind": "load",
+          "to": 34711960,
+          "add": 0,
+          "target_module": "main",
+          "line": 19858,
+          "raw": "from:0x020b1cec kind:load to:0x0211a998 module:main"
+        }
+      ],
+      "qualified_consumer": "UiObj_InitRecord",
+      "consumer_literal_site": "0x20b1cec",
+      "actual_literal_copy_windows": [
+        [
+          {
+            "address": "0x20b1bc4",
+            "word": "0xe92d4070",
+            "decoded": "stmfd sp!, {r4-r6, lr}"
+          },
+          {
+            "address": "0x20b1bc8",
+            "word": "0xe24dd010",
+            "decoded": "sub sp, sp, #0x10"
+          },
+          {
+            "address": "0x20b1bcc",
+            "word": "0xe59fc118",
+            "decoded": "ldr r12, 0x20b1cec"
+          },
+          {
+            "address": "0x20b1bd0",
+            "word": "0xe28d4004",
+            "decoded": "add r4, sp, #0x4"
+          },
+          {
+            "address": "0x20b1bd4",
+            "word": "0xe1a05000",
+            "decoded": "mov r5, r0"
+          },
+          {
+            "address": "0x20b1bd8",
+            "word": "0xe1a0e001",
+            "decoded": "mov lr, r1"
+          },
+          {
+            "address": "0x20b1bdc",
+            "word": "0xe1a06002",
+            "decoded": "mov r6, r2"
+          },
+          {
+            "address": "0x20b1be0",
+            "word": "0xe89c0007",
+            "decoded": "ldmia r12, {r0-r2}"
+          },
+          {
+            "address": "0x20b1be4",
+            "word": "0xe8840007",
+            "decoded": "stmia r4, {r0-r2}"
+          },
+          {
+            "address": "0x20b1be8",
+            "word": "0xe1a00005",
+            "decoded": "mov r0, r5"
+          },
+          {
+            "address": "0x20b1bec",
+            "word": "0xe1a0200e",
+            "decoded": "mov r2, lr"
+          }
+        ]
+      ]
+    },
+    {
+      "old": "data_0211a9a4",
+      "new": "gUiObjectDestroyMessageTemplate",
+      "module": "main",
+      "address": "0x211a9a4",
+      "bytes": 12,
+      "raw_hex": "020000000000000000000000",
+      "words": [
+        2,
+        0,
+        0
+      ],
+      "ROM_sha256": "b76875c50ef704dbbf7f02c982445971d1bbd61aebe2e4b28ddc58a1d66317d5",
+      "all_kind_symbol": {
+        "module": "main",
+        "name": "data_0211a9a4",
+        "kind": "data",
+        "attrs": "any",
+        "address": 34711972,
+        "line": 6344,
+        "raw": "data_0211a9a4 kind:data(any) addr:0x0211a9a4"
+      },
+      "next_all_kind_address": "0x211a9b0",
+      "coaddress_aliases": [],
+      "interior_symbols": [],
+      "raw_relocations": [
+        {
+          "module": "main",
+          "from": 34283592,
+          "kind": "load",
+          "to": 34711972,
+          "add": 0,
+          "target_module": "main",
+          "line": 19873,
+          "raw": "from:0x020b2048 kind:load to:0x0211a9a4 module:main"
+        }
+      ],
+      "qualified_consumer": "UiObj_Destroy",
+      "consumer_literal_site": "0x20b2048",
+      "actual_literal_copy_windows": [
+        [
+          {
+            "address": "0x20b1fe8",
+            "word": "0x28dd00c",
+            "decoded": "addeq sp, sp, #0xc"
+          },
+          {
+            "address": "0x20b1fec",
+            "word": "0x8bd8018",
+            "decoded": "ldmeqfd sp!, {r3, r4, pc}"
+          },
+          {
+            "address": "0x20b1ff0",
+            "word": "0xe59f0050",
+            "decoded": "ldr r0, 0x20b2048"
+          },
+          {
+            "address": "0x20b1ff4",
+            "word": "0xe28d3000",
+            "decoded": "add r3, sp, #0x0"
+          },
+          {
+            "address": "0x20b1ff8",
+            "word": "0xe8900007",
+            "decoded": "ldmia r0, {r0-r2}"
+          },
+          {
+            "address": "0x20b1ffc",
+            "word": "0xe8830007",
+            "decoded": "stmia r3, {r0-r2}"
+          },
+          {
+            "address": "0x20b2000",
+            "word": "0xe1a00004",
+            "decoded": "mov r0, r4"
+          },
+          {
+            "address": "0x20b2004",
+            "word": "0xe1a01003",
+            "decoded": "mov r1, r3"
+          },
+          {
+            "address": "0x20b2008",
+            "word": "0xeb0001fc",
+            "decoded": "bl 0x20b2800"
+          },
+          {
+            "address": "0x20b200c",
+            "word": "0xe5940078",
+            "decoded": "ldr r0, [r4, #0x78]"
+          },
+          {
+            "address": "0x20b2010",
+            "word": "0xe1a00f80",
+            "decoded": "mov r0, r0, lsl #31"
+          }
+        ]
+      ]
+    },
+    {
+      "old": "data_0211a9b0",
+      "new": "gUiObjectVisibilityTransitionMessageTemplate",
+      "module": "main",
+      "address": "0x211a9b0",
+      "bytes": 12,
+      "raw_hex": "030000000000000000000000",
+      "words": [
+        3,
+        0,
+        0
+      ],
+      "ROM_sha256": "82f63b935a385c7a6e1176aec3307db0df131cd469b491b666e01d47d91a02d1",
+      "all_kind_symbol": {
+        "module": "main",
+        "name": "data_0211a9b0",
+        "kind": "data",
+        "attrs": "any",
+        "address": 34711984,
+        "line": 6345,
+        "raw": "data_0211a9b0 kind:data(any) addr:0x0211a9b0"
+      },
+      "next_all_kind_address": "0x211a9bc",
+      "coaddress_aliases": [],
+      "interior_symbols": [],
+      "raw_relocations": [
+        {
+          "module": "main",
+          "from": 34284404,
+          "kind": "load",
+          "to": 34711984,
+          "add": 0,
+          "target_module": "main",
+          "line": 19882,
+          "raw": "from:0x020b2374 kind:load to:0x0211a9b0 module:main"
+        }
+      ],
+      "qualified_consumer": "UiObj_BeginVisibilityTransition",
+      "consumer_literal_site": "0x20b2374",
+      "actual_literal_copy_windows": [
+        [
+          {
+            "address": "0x20b2148",
+            "word": "0xe92d4030",
+            "decoded": "stmfd sp!, {r4, r5, lr}"
+          },
+          {
+            "address": "0x20b214c",
+            "word": "0xe24dd00c",
+            "decoded": "sub sp, sp, #0xc"
+          },
+          {
+            "address": "0x20b2150",
+            "word": "0xe59f221c",
+            "decoded": "ldr r2, 0x20b2374"
+          },
+          {
+            "address": "0x20b2154",
+            "word": "0xe28d3000",
+            "decoded": "add r3, sp, #0x0"
+          },
+          {
+            "address": "0x20b2158",
+            "word": "0xe1b05000",
+            "decoded": "movs r5, r0"
+          },
+          {
+            "address": "0x20b215c",
+            "word": "0xe1a04001",
+            "decoded": "mov r4, r1"
+          },
+          {
+            "address": "0x20b2160",
+            "word": "0xe8920007",
+            "decoded": "ldmia r2, {r0-r2}"
+          },
+          {
+            "address": "0x20b2164",
+            "word": "0xe8830007",
+            "decoded": "stmia r3, {r0-r2}"
+          },
+          {
+            "address": "0x20b2168",
+            "word": "0x28dd00c",
+            "decoded": "addeq sp, sp, #0xc"
+          },
+          {
+            "address": "0x20b216c",
+            "word": "0x8bd8030",
+            "decoded": "ldmeqfd sp!, {r4, r5, pc}"
+          },
+          {
+            "address": "0x20b2170",
+            "word": "0xe3540000",
+            "decoded": "cmp r4, #0x0"
+          }
+        ]
+      ]
+    },
+    {
+      "old": "data_0211a9bc",
+      "new": "gUiObjectHideTreeMessageTemplate",
+      "module": "main",
+      "address": "0x211a9bc",
+      "bytes": 12,
+      "raw_hex": "040000000000000000000000",
+      "words": [
+        4,
+        0,
+        0
+      ],
+      "ROM_sha256": "1acd855e4657b0c3f4e203d3452dbfd1cf66eff0101b0ac539f0570f06990f9c",
+      "all_kind_symbol": {
+        "module": "main",
+        "name": "data_0211a9bc",
+        "kind": "data",
+        "attrs": "any",
+        "address": 34711996,
+        "line": 6346,
+        "raw": "data_0211a9bc kind:data(any) addr:0x0211a9bc"
+      },
+      "next_all_kind_address": "0x211a9c8",
+      "coaddress_aliases": [],
+      "interior_symbols": [],
+      "raw_relocations": [
+        {
+          "module": "main",
+          "from": 34285268,
+          "kind": "load",
+          "to": 34711996,
+          "add": 0,
+          "target_module": "main",
+          "line": 19902,
+          "raw": "from:0x020b26d4 kind:load to:0x0211a9bc module:main"
+        }
+      ],
+      "qualified_consumer": "UiObj_HideTree",
+      "consumer_literal_site": "0x20b26d4",
+      "actual_literal_copy_windows": [
+        [
+          {
+            "address": "0x20b2658",
+            "word": "0xe92d4070",
+            "decoded": "stmfd sp!, {r4-r6, lr}"
+          },
+          {
+            "address": "0x20b265c",
+            "word": "0xe24dd010",
+            "decoded": "sub sp, sp, #0x10"
+          },
+          {
+            "address": "0x20b2660",
+            "word": "0xe59f106c",
+            "decoded": "ldr r1, 0x20b26d4"
+          },
+          {
+            "address": "0x20b2664",
+            "word": "0xe28d3004",
+            "decoded": "add r3, sp, #0x4"
+          },
+          {
+            "address": "0x20b2668",
+            "word": "0xe1a06000",
+            "decoded": "mov r6, r0"
+          },
+          {
+            "address": "0x20b266c",
+            "word": "0xe8910007",
+            "decoded": "ldmia r1, {r0-r2}"
+          },
+          {
+            "address": "0x20b2670",
+            "word": "0xe8830007",
+            "decoded": "stmia r3, {r0-r2}"
+          },
+          {
+            "address": "0x20b2674",
+            "word": "0xe1a00006",
+            "decoded": "mov r0, r6"
+          },
+          {
+            "address": "0x20b2678",
+            "word": "0xe3a01000",
+            "decoded": "mov r1, #0x0"
+          },
+          {
+            "address": "0x20b267c",
+            "word": "0xebfffeb1",
+            "decoded": "bl 0x20b2148"
+          },
+          {
+            "address": "0x20b2680",
+            "word": "0xe3560000",
+            "decoded": "cmp r6, #0x0"
+          }
+        ]
+      ]
+    },
+    {
+      "old": "data_0211a9c8",
+      "new": "gUiObjectRequestDestroyMessageTemplate",
+      "module": "main",
+      "address": "0x211a9c8",
+      "bytes": 12,
+      "raw_hex": "040000000000000000000000",
+      "words": [
+        4,
+        0,
+        0
+      ],
+      "ROM_sha256": "1acd855e4657b0c3f4e203d3452dbfd1cf66eff0101b0ac539f0570f06990f9c",
+      "all_kind_symbol": {
+        "module": "main",
+        "name": "data_0211a9c8",
+        "kind": "data",
+        "attrs": "any",
+        "address": 34712008,
+        "line": 6347,
+        "raw": "data_0211a9c8 kind:data(any) addr:0x0211a9c8"
+      },
+      "next_all_kind_address": "0x211a9d4",
+      "coaddress_aliases": [],
+      "interior_symbols": [],
+      "raw_relocations": [
+        {
+          "module": "main",
+          "from": 34285384,
+          "kind": "load",
+          "to": 34712008,
+          "add": 0,
+          "target_module": "main",
+          "line": 19906,
+          "raw": "from:0x020b2748 kind:load to:0x0211a9c8 module:main"
+        }
+      ],
+      "qualified_consumer": "UiObj_RequestDestroy",
+      "consumer_literal_site": "0x20b2748",
+      "actual_literal_copy_windows": [
+        [
+          {
+            "address": "0x20b2708",
+            "word": "0xe1b01fa1",
+            "decoded": "movs r1, r1, lsr #31"
+          },
+          {
+            "address": "0x20b270c",
+            "word": "0x1a00000a",
+            "decoded": "bne 0x20b273c"
+          },
+          {
+            "address": "0x20b2710",
+            "word": "0xe59f0030",
+            "decoded": "ldr r0, 0x20b2748"
+          },
+          {
+            "address": "0x20b2714",
+            "word": "0xe28d3000",
+            "decoded": "add r3, sp, #0x0"
+          },
+          {
+            "address": "0x20b2718",
+            "word": "0xe8900007",
+            "decoded": "ldmia r0, {r0-r2}"
+          },
+          {
+            "address": "0x20b271c",
+            "word": "0xe8830007",
+            "decoded": "stmia r3, {r0-r2}"
+          },
+          {
+            "address": "0x20b2720",
+            "word": "0xe1a00004",
+            "decoded": "mov r0, r4"
+          },
+          {
+            "address": "0x20b2724",
+            "word": "0xe1a01003",
+            "decoded": "mov r1, r3"
+          },
+          {
+            "address": "0x20b2728",
+            "word": "0xeb000034",
+            "decoded": "bl 0x20b2800"
+          },
+          {
+            "address": "0x20b272c",
+            "word": "0xe1a00004",
+            "decoded": "mov r0, r4"
+          },
+          {
+            "address": "0x20b2730",
+            "word": "0xebfffe29",
+            "decoded": "bl 0x20b1fdc"
+          }
+        ]
+      ]
+    },
+    {
+      "old": "data_0211a9ec",
+      "new": "gUiObjectBeforeRenderMessageTemplate",
+      "module": "main",
+      "address": "0x211a9ec",
+      "bytes": 12,
+      "raw_hex": "0a0000000000000000000000",
+      "words": [
+        10,
+        0,
+        0
+      ],
+      "ROM_sha256": "596c0ad17b38f4bf6c899f6b02c82f9ee326cfb7ac2d9775f49a88163364882b",
+      "all_kind_symbol": {
+        "module": "main",
+        "name": "data_0211a9ec",
+        "kind": "data",
+        "attrs": "any",
+        "address": 34712044,
+        "line": 6350,
+        "raw": "data_0211a9ec kind:data(any) addr:0x0211a9ec"
+      },
+      "next_all_kind_address": "0x211a9f8",
+      "coaddress_aliases": [],
+      "interior_symbols": [],
+      "raw_relocations": [
+        {
+          "module": "main",
+          "from": 34287576,
+          "kind": "load",
+          "to": 34712044,
+          "add": 0,
+          "target_module": "main",
+          "line": 19951,
+          "raw": "from:0x020b2fd8 kind:load to:0x0211a9ec module:main"
+        }
+      ],
+      "qualified_consumer": "UiObj_RenderWithContext",
+      "consumer_literal_site": "0x20b2fd8",
+      "actual_literal_copy_windows": [
+        [
+          {
+            "address": "0x20b2dc0",
+            "word": "0xe92d43f0",
+            "decoded": "stmfd sp!, {r4-r9, lr}"
+          },
+          {
+            "address": "0x20b2dc4",
+            "word": "0xe24dd064",
+            "decoded": "sub sp, sp, #0x64"
+          },
+          {
+            "address": "0x20b2dc8",
+            "word": "0xe59f2208",
+            "decoded": "ldr r2, 0x20b2fd8"
+          },
+          {
+            "address": "0x20b2dcc",
+            "word": "0xe59f6208",
+            "decoded": "ldr r6, 0x20b2fdc"
+          },
+          {
+            "address": "0x20b2dd0",
+            "word": "0xe28d7058",
+            "decoded": "add r7, sp, #0x58"
+          },
+          {
+            "address": "0x20b2dd4",
+            "word": "0xe28d304c",
+            "decoded": "add r3, sp, #0x4c"
+          },
+          {
+            "address": "0x20b2dd8",
+            "word": "0xe1a05000",
+            "decoded": "mov r5, r0"
+          },
+          {
+            "address": "0x20b2ddc",
+            "word": "0xe1a04001",
+            "decoded": "mov r4, r1"
+          },
+          {
+            "address": "0x20b2de0",
+            "word": "0xe8920007",
+            "decoded": "ldmia r2, {r0-r2}"
+          },
+          {
+            "address": "0x20b2de4",
+            "word": "0xe8870007",
+            "decoded": "stmia r7, {r0-r2}"
+          },
+          {
+            "address": "0x20b2de8",
+            "word": "0xe8960007",
+            "decoded": "ldmia r6, {r0-r2}"
+          }
+        ]
+      ]
+    },
+    {
+      "old": "data_0211a9f8",
+      "new": "gUiObjectAfterRenderMessageTemplate",
+      "module": "main",
+      "address": "0x211a9f8",
+      "bytes": 12,
+      "raw_hex": "0b0000000000000000000000",
+      "words": [
+        11,
+        0,
+        0
+      ],
+      "ROM_sha256": "b6729fb8bd4e1ca1b07d75a60eb442c046ef8ebfcc3140d2083209bec55dd1da",
+      "all_kind_symbol": {
+        "module": "main",
+        "name": "data_0211a9f8",
+        "kind": "data",
+        "attrs": "any",
+        "address": 34712056,
+        "line": 6351,
+        "raw": "data_0211a9f8 kind:data(any) addr:0x0211a9f8"
+      },
+      "next_all_kind_address": "0x211aa04",
+      "coaddress_aliases": [],
+      "interior_symbols": [],
+      "raw_relocations": [
+        {
+          "module": "main",
+          "from": 34287580,
+          "kind": "load",
+          "to": 34712056,
+          "add": 0,
+          "target_module": "main",
+          "line": 19952,
+          "raw": "from:0x020b2fdc kind:load to:0x0211a9f8 module:main"
+        }
+      ],
+      "qualified_consumer": "UiObj_RenderWithContext",
+      "consumer_literal_site": "0x20b2fdc",
+      "actual_literal_copy_windows": [
+        [
+          {
+            "address": "0x20b2dc4",
+            "word": "0xe24dd064",
+            "decoded": "sub sp, sp, #0x64"
+          },
+          {
+            "address": "0x20b2dc8",
+            "word": "0xe59f2208",
+            "decoded": "ldr r2, 0x20b2fd8"
+          },
+          {
+            "address": "0x20b2dcc",
+            "word": "0xe59f6208",
+            "decoded": "ldr r6, 0x20b2fdc"
+          },
+          {
+            "address": "0x20b2dd0",
+            "word": "0xe28d7058",
+            "decoded": "add r7, sp, #0x58"
+          },
+          {
+            "address": "0x20b2dd4",
+            "word": "0xe28d304c",
+            "decoded": "add r3, sp, #0x4c"
+          },
+          {
+            "address": "0x20b2dd8",
+            "word": "0xe1a05000",
+            "decoded": "mov r5, r0"
+          },
+          {
+            "address": "0x20b2ddc",
+            "word": "0xe1a04001",
+            "decoded": "mov r4, r1"
+          },
+          {
+            "address": "0x20b2de0",
+            "word": "0xe8920007",
+            "decoded": "ldmia r2, {r0-r2}"
+          },
+          {
+            "address": "0x20b2de4",
+            "word": "0xe8870007",
+            "decoded": "stmia r7, {r0-r2}"
+          },
+          {
+            "address": "0x20b2de8",
+            "word": "0xe8960007",
+            "decoded": "ldmia r6, {r0-r2}"
+          },
+          {
+            "address": "0x20b2dec",
+            "word": "0xe8830007",
+            "decoded": "stmia r3, {r0-r2}"
+          }
+        ]
+      ]
+    }
+  ],
+  "equal_byte_records_retained_distinct": true,
+  "static_effects": [
+    {
+      "path": "src/main/UiObj_BeginVisibilityTransition.c",
+      "base_sha256": "663a8d035ead56b75a27766f60449cc985881c82e942fdc94a5f8be2f7554870",
+      "projected_sha256": "f369baf4c90414ce82c244e9c0d911bec8cd29264e4638358fa87cb8a5941053",
+      "tokens": 2
+    },
+    {
+      "path": "src/main/UiObj_Destroy.c",
+      "base_sha256": "ebcc0031e1d66007ca6fd37dc95d7d4ef6ecfabfa9b6deb32912fe832fb7c4fc",
+      "projected_sha256": "08ef735ebc6c21baa50a09fb5406f96e8c8805c547ef223c14f86b19acf6c3d5",
+      "tokens": 2
+    },
+    {
+      "path": "src/main/UiObj_HideTree.c",
+      "base_sha256": "b4b33928af77842e4e844854562d9a4c4b1c8773ce71ad050abbf26c6cdc872d",
+      "projected_sha256": "8799fde5b99e9e1251663aeaa085c5dbb665a4d632df31f80610a25a10420687",
+      "tokens": 2
+    },
+    {
+      "path": "src/main/UiObj_InitRecord.c",
+      "base_sha256": "86906819a462075f2fe375a9ce02aa4e8b762b0a743cd61e95a947810017b134",
+      "projected_sha256": "026bb5b83026d889ba90d9bdd9fe253678703401dbc5c1993a3de9568a6b033b",
+      "tokens": 2
+    },
+    {
+      "path": "src/main/UiObj_RenderWithContext.c",
+      "base_sha256": "635a75211144180df4499780823a265903586e25db42ee1b9fd32764646740b3",
+      "projected_sha256": "7fda6b4961a347ad4b526fc41649154529faa5a608fed0965b35a660b0ae9471",
+      "tokens": 4
+    },
+    {
+      "path": "src/main/UiObj_RequestDestroy.c",
+      "base_sha256": "f284547ceccdca8996855c5423a8069e16625e27acc20301660e4d2398590e7c",
+      "projected_sha256": "c7739bff6338fbb5c77f1ceea989c263020a772a39adffbb2e98242c7091537c",
+      "tokens": 2
+    }
+  ],
+  "effect_files": 6,
+  "effect_tokens": 14,
+  "file_moves": 0,
+  "history_current": {
+    "canonical": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "de6255e2291c3b84b403f5911ab1865b762ea375d556e3f3d56ca7cebd37bb47",
+      "bytes": 573553
+    },
+    "registry": {
+      "path": "tools/renames.txt",
+      "sha256": "1bf049ba95c836b757b039de1e189ca80324bf2afb5d80e9dbea4feb0909d881",
+      "bytes": 134239
+    },
+    "selected_old_rows": 0
+  },
+  "retained_contracts": [
+    "Visibility seed is copied then local command changed3/4; no static source mutation.",
+    "HideTree sends to returnedcursor onlywhen outVisitedNode is nonNULL; do not repair target.",
+    "RequestDestroy4 seed remains separate from samebyte HideTree4; itsotherpath delegates HideTree and immediatepath subsequentlydispatches Destroy2.",
+    "Render hooks bracket conditional elements drawing but precede final context/counter cleanup; no unconditionaldraw/wholefunctioncompletion guarantee.",
+    "CallHandler keeps two C operands and exact return behavior; no callback/type/qualifier/field-layout changes."
+  ],
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "source_variants_or_compiler_or_cache_writes": 0
+}

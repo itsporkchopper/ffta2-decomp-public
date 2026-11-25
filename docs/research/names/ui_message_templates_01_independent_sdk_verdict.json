@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "decision": "approve",
+  "blockers": [],
+  "approve": [
+    {
+      "kind": "data",
+      "old": "data_0211a998",
+      "new": "gUiObjectInitMessageTemplate",
+      "verdict": "keep"
+    },
+    {
+      "kind": "data",
+      "old": "data_0211a9a4",
+      "new": "gUiObjectDestroyMessageTemplate",
+      "verdict": "keep"
+    },
+    {
+      "kind": "data",
+      "old": "data_0211a9b0",
+      "new": "gUiObjectVisibilityTransitionMessageTemplate",
+      "verdict": "keep"
+    },
+    {
+      "kind": "data",
+      "old": "data_0211a9bc",
+      "new": "gUiObjectHideTreeMessageTemplate",
+      "verdict": "keep"
+    },
+    {
+      "kind": "data",
+      "old": "data_0211a9c8",
+      "new": "gUiObjectRequestDestroyMessageTemplate",
+      "verdict": "keep"
+    },
+    {
+      "kind": "data",
+      "old": "data_0211a9ec",
+      "new": "gUiObjectBeforeRenderMessageTemplate",
+      "verdict": "keep"
+    },
+    {
+      "kind": "data",
+      "old": "data_0211a9f8",
+      "new": "gUiObjectAfterRenderMessageTemplate",
+      "verdict": "keep"
+    }
+  ],
+  "fix": [],
+  "drop": [],
+  "author_table": {
+    "path": "build/research/names/naming-pass1/data_recon_01_review8/ui_message_templates_01_proposed.tsv",
+    "sha256": "46e089e7a4faa0ca2918d5da18b924b658626cbfa2306696523602845632bcc4",
+    "bytes": 1898
+  },
+  "table": {
+    "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk_reviewed.tsv",
+    "sha256": "484bf6a9c5da70c8abd99e381ba90687b3ca75b057c1eb489ba9a45350ae2659",
+    "bytes": 1898
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk_proofs.json",
+    "sha256": "5dc2deddf72916c4f6ffcfe8ef67df1d97a8d7fdf994c371d329b19d66bc06b6",
+    "bytes": 4432
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk_report.md",
+    "sha256": "6514502c27746746d8721ab1e4e2bfabf46a5cfccb894f8be11c7021a17ae6f5",
+    "bytes": 1939
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk_durable_requirements.json",
+    "sha256": "b7b0cf37cc6bf0cdfffb58a0e53c388ab7677ee2b548c444fe73540f1ae8a58f",
+    "bytes": 1884
+  },
+  "scope": "Seven ordinary initialized-data aliases only; no production application/newROM gate claim."
+}

@@ -1,0 +1,44 @@
+{
+  "status": "ESSENTIAL_AUTHOR_EVIDENCE_FOR_PEER_AND_ROOT",
+  "exact_companions": [
+    {
+      "path": "ui_message_templates_01_proposed.tsv",
+      "sha256": "46e089e7a4faa0ca2918d5da18b924b658626cbfa2306696523602845632bcc4",
+      "bytes": 1898
+    },
+    {
+      "path": "contract_proofs.json",
+      "sha256": "05f9d8ab9e28a12864e73a2e1ef4a0258e9d17b723547775585c4fca0b26b4be",
+      "bytes": 24441
+    },
+    {
+      "path": "source_models.json",
+      "sha256": "09d74c69476adf09eacadc948dccbfab1ba7d3448b5d949ccdab3a7c41268343",
+      "bytes": 18100
+    },
+    {
+      "path": "validation.json",
+      "sha256": "ee52460fa3010ef145aae3b0f907b8fbd3b8384911ec5810ead56ad58871111b",
+      "bytes": 3677
+    }
+  ],
+  "verbatim_sections": [
+    {
+      "path": "evidence.md",
+      "sha256": "c2549f4c3df424e866391538cbacc4f0b3c006ef539d40b6a713207fbf3e282b",
+      "bytes": 5709
+    },
+    {
+      "path": "proposal_report.md",
+      "sha256": "bea9ea02bc970146072abb51f435819fde9d781aad6587018a431f0c74e9317a",
+      "bytes": 2096
+    }
+  ],
+  "limits": [
+    "Aliases only:all7 symbol kinds/addresses/existing boundaries and raw initializedbytes unchanged.",
+    "Distinct a9bc/a9c8 equalbytes and per-site semantics retained;no dedup/shared-owner or distinct-destroy-opcode assertion.",
+    "Transition3/4 mutation,preorder returnedcursor targeting and conditional render stage boundaries remain explicit.",
+    "Stack-copy mutability/handler retention and existing wrong/omitted prototypes are not repaired or guaranteed."
+  ],
+  "pending": "Independent naming verdict,Root rename/native/integration/fullROM gate;this packet is not application authority."
+}

@@ -1,0 +1,847 @@
+{
+  "status": "PASS_AUTHOR_SEVEN_INITIALIZED_MESSAGE_TEMPLATE_CONTRACTS_PENDING_PEER",
+  "records": [
+    {
+      "old": "data_0211a998",
+      "address": "0x211a998",
+      "bytes": 12,
+      "words": [
+        1,
+        0,
+        0
+      ],
+      "raw_sha256": "ca888f40c3caca805b37a5434c75de5550616e0795e7602fb91156f22dd90851",
+      "configured_exact_refs": [
+        {
+          "consumer": "UiObj_InitRecord",
+          "module": "main",
+          "at": "0x20b1cec",
+          "literal_target": "0x211a998"
+        }
+      ],
+      "full_three_u32_C_copy": true,
+      "no_original_extent_or_kind_change": true
+    },
+    {
+      "old": "data_0211a9a4",
+      "address": "0x211a9a4",
+      "bytes": 12,
+      "words": [
+        2,
+        0,
+        0
+      ],
+      "raw_sha256": "b76875c50ef704dbbf7f02c982445971d1bbd61aebe2e4b28ddc58a1d66317d5",
+      "configured_exact_refs": [
+        {
+          "consumer": "UiObj_Destroy",
+          "module": "main",
+          "at": "0x20b2048",
+          "literal_target": "0x211a9a4"
+        }
+      ],
+      "full_three_u32_C_copy": true,
+      "no_original_extent_or_kind_change": true
+    },
+    {
+      "old": "data_0211a9b0",
+      "address": "0x211a9b0",
+      "bytes": 12,
+      "words": [
+        3,
+        0,
+        0
+      ],
+      "raw_sha256": "82f63b935a385c7a6e1176aec3307db0df131cd469b491b666e01d47d91a02d1",
+      "configured_exact_refs": [
+        {
+          "consumer": "UiObj_BeginVisibilityTransition",
+          "module": "main",
+          "at": "0x20b2374",
+          "literal_target": "0x211a9b0"
+        }
+      ],
+      "full_three_u32_C_copy": true,
+      "no_original_extent_or_kind_change": true
+    },
+    {
+      "old": "data_0211a9bc",
+      "address": "0x211a9bc",
+      "bytes": 12,
+      "words": [
+        4,
+        0,
+        0
+      ],
+      "raw_sha256": "1acd855e4657b0c3f4e203d3452dbfd1cf66eff0101b0ac539f0570f06990f9c",
+      "configured_exact_refs": [
+        {
+          "consumer": "UiObj_HideTree",
+          "module": "main",
+          "at": "0x20b26d4",
+          "literal_target": "0x211a9bc"
+        }
+      ],
+      "full_three_u32_C_copy": true,
+      "no_original_extent_or_kind_change": true
+    },
+    {
+      "old": "data_0211a9c8",
+      "address": "0x211a9c8",
+      "bytes": 12,
+      "words": [
+        4,
+        0,
+        0
+      ],
+      "raw_sha256": "1acd855e4657b0c3f4e203d3452dbfd1cf66eff0101b0ac539f0570f06990f9c",
+      "configured_exact_refs": [
+        {
+          "consumer": "UiObj_RequestDestroy",
+          "module": "main",
+          "at": "0x20b2748",
+          "literal_target": "0x211a9c8"
+        }
+      ],
+      "full_three_u32_C_copy": true,
+      "no_original_extent_or_kind_change": true
+    },
+    {
+      "old": "data_0211a9ec",
+      "address": "0x211a9ec",
+      "bytes": 12,
+      "words": [
+        10,
+        0,
+        0
+      ],
+      "raw_sha256": "596c0ad17b38f4bf6c899f6b02c82f9ee326cfb7ac2d9775f49a88163364882b",
+      "configured_exact_refs": [
+        {
+          "consumer": "UiObj_RenderWithContext",
+          "module": "main",
+          "at": "0x20b2fd8",
+          "literal_target": "0x211a9ec"
+        }
+      ],
+      "full_three_u32_C_copy": true,
+      "no_original_extent_or_kind_change": true
+    },
+    {
+      "old": "data_0211a9f8",
+      "address": "0x211a9f8",
+      "bytes": 12,
+      "words": [
+        11,
+        0,
+        0
+      ],
+      "raw_sha256": "b6729fb8bd4e1ca1b07d75a60eb442c046ef8ebfcc3140d2083209bec55dd1da",
+      "configured_exact_refs": [
+        {
+          "consumer": "UiObj_RenderWithContext",
+          "module": "main",
+          "at": "0x20b2fdc",
+          "literal_target": "0x211a9f8"
+        }
+      ],
+      "full_three_u32_C_copy": true,
+      "no_original_extent_or_kind_change": true
+    }
+  ],
+  "source_models": {
+    "path": "build/research/names/naming-pass1/data_recon_01_review8/source_models.json",
+    "sha256": "09d74c69476adf09eacadc948dccbfab1ba7d3448b5d949ccdab3a7c41268343",
+    "bytes": 18100
+  },
+  "source_envelopes": [
+    {
+      "owner": "UiObj_BeginVisibilityTransition",
+      "module": "main",
+      "start": "0x20b2148",
+      "end": "0x20b2380",
+      "original_bytes_sha256": "91ba460277004f5dd45db5e36b7b7e67af5603e8366ea6cfadc3dd8243fc9771",
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/data_recon_01_review8/ROM/UiObj_BeginVisibilityTransition.asm.txt",
+        "sha256": "adbd09d2c92d3275378646201687fd7fdcff41b1a7275daa79579a00065e7aa3",
+        "bytes": 5668
+      }
+    },
+    {
+      "owner": "UiObj_Destroy",
+      "module": "main",
+      "start": "0x20b1fdc",
+      "end": "0x20b204c",
+      "original_bytes_sha256": "ecb23f95f5caecea2af02ab18af2f8a6dc4e6f06b618832d1f1d8651e2e0d8b0",
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/data_recon_01_review8/ROM/UiObj_Destroy.asm.txt",
+        "sha256": "9ce3e4c3ff20b7afa71a052febdb665836c8bf9ba80303967900d1b2009dcafc",
+        "bytes": 1261
+      }
+    },
+    {
+      "owner": "UiObj_HideTree",
+      "module": "main",
+      "start": "0x20b2658",
+      "end": "0x20b26d8",
+      "original_bytes_sha256": "f5ebb2da459e7b59566c87fb7612b28f3c1df1892818b00498fae641ffcf31c8",
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/data_recon_01_review8/ROM/UiObj_HideTree.asm.txt",
+        "sha256": "c8765abf5a3fc16825341d35f12ac85b171cfed9c41ff64d45132da74476b227",
+        "bytes": 1362
+      }
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "module": "main",
+      "start": "0x20b1bc4",
+      "end": "0x20b1cfc",
+      "original_bytes_sha256": "5da7678540a2122c6bd5c8e5f116ef02e42ec5e8ba1af33581825bbc316ddc29",
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/data_recon_01_review8/ROM/UiObj_InitRecord.asm.txt",
+        "sha256": "7fc7b0fd7490f75e3d57cdde24bdd83d979b157f780593c98c0ac972de882adf",
+        "bytes": 3278
+      }
+    },
+    {
+      "owner": "UiObj_RenderWithContext",
+      "module": "main",
+      "start": "0x20b2dc0",
+      "end": "0x20b2ff0",
+      "original_bytes_sha256": "4959e1ba960affd3111a39e94220077be03e3a4da44603d7394429d4b7c8c68c",
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/data_recon_01_review8/ROM/UiObj_RenderWithContext.asm.txt",
+        "sha256": "1dafacbdf85d40b3d836a68b8d32c1b3f8b9709a979dff32506aed89c8d4d79c",
+        "bytes": 5912
+      }
+    },
+    {
+      "owner": "UiObj_RequestDestroy",
+      "module": "main",
+      "start": "0x20b26d8",
+      "end": "0x20b274c",
+      "original_bytes_sha256": "b7458d452999528ded782cf18256461d39bbcd56530b7533418d535d4d83b577",
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/data_recon_01_review8/ROM/UiObj_RequestDestroy.asm.txt",
+        "sha256": "d55f2b830df5f4ca61833a4297424f8e42e748970404eec83b297957509c7077",
+        "bytes": 1291
+      }
+    },
+    {
+      "owner": "UiObj_CallHandler",
+      "module": "main",
+      "start": "0x20b2800",
+      "end": "0x20b281c",
+      "original_bytes_sha256": "f88e707dc9bb53cbd6a409078f76326f1d7aa76140761992245d1389709d112e",
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/data_recon_01_review8/ROM/UiObj_CallHandler.asm.txt",
+        "sha256": "9f6e3f878cf00aad6c320049361693bf56a03f2af27ee1da437291261d4befb4",
+        "bytes": 429
+      }
+    },
+    {
+      "owner": "UiObj_StepPreorderCursor",
+      "module": "main",
+      "start": "0x20b1d90",
+      "end": "0x20b1e0c",
+      "original_bytes_sha256": "61468ed12bf95fb8d4eda142318a6066c503718133965c9c7c4c8faef3cf6ddc",
+      "disassembly": {
+        "path": "build/research/names/naming-pass1/data_recon_01_review8/ROM/UiObj_StepPreorderCursor.asm.txt",
+        "sha256": "a2a6fbb658ec945115d67f1bfae4d50c9610c94bfaa9609249aebd94f9321ea5",
+        "bytes": 1282
+      }
+    }
+  ],
+  "all_model_outgoing_words": [
+    {
+      "source": "UiObj_BeginVisibilityTransition",
+      "from_module": "main",
+      "at": "0x20b2188",
+      "word": "0xeb00019c",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2800",
+      "symbol": "UiObj_CallHandler",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_BeginVisibilityTransition",
+      "from_module": "main",
+      "at": "0x20b2208",
+      "word": "0xebfd9f4e",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2019f48",
+      "symbol": "_u32_div_f",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_BeginVisibilityTransition",
+      "from_module": "main",
+      "at": "0x20b2228",
+      "word": "0xebfd9f46",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2019f48",
+      "symbol": "_u32_div_f",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_BeginVisibilityTransition",
+      "from_module": "main",
+      "at": "0x20b2270",
+      "word": "0xeb000162",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2800",
+      "symbol": "UiObj_CallHandler",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_BeginVisibilityTransition",
+      "from_module": "main",
+      "at": "0x20b2300",
+      "word": "0xebfd9f10",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2019f48",
+      "symbol": "_u32_div_f",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_BeginVisibilityTransition",
+      "from_module": "main",
+      "at": "0x20b2324",
+      "word": "0xebfd9f07",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2019f48",
+      "symbol": "_u32_div_f",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_BeginVisibilityTransition",
+      "from_module": "main",
+      "at": "0x20b2374",
+      "word": "0x211a9b0",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x211a9b0",
+      "symbol": "data_0211a9b0",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_BeginVisibilityTransition",
+      "from_module": "main",
+      "at": "0x20b2378",
+      "word": "0x2126000",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x2126000",
+      "symbol": "gFrameCounter",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_BeginVisibilityTransition",
+      "from_module": "main",
+      "at": "0x20b237c",
+      "word": "0x2114774",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x2114774",
+      "symbol": "data_02114774",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_Destroy",
+      "from_module": "main",
+      "at": "0x20b2008",
+      "word": "0xeb0001fc",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2800",
+      "symbol": "UiObj_CallHandler",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_Destroy",
+      "from_module": "main",
+      "at": "0x20b2020",
+      "word": "0xebffffd0",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b1f68",
+      "symbol": "UiObj_ReleaseTreeRecords",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_Destroy",
+      "from_module": "main",
+      "at": "0x20b2030",
+      "word": "0xeb0001c5",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b274c",
+      "symbol": "UiObj_SetVisible",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_Destroy",
+      "from_module": "main",
+      "at": "0x20b2048",
+      "word": "0x211a9a4",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x211a9a4",
+      "symbol": "data_0211a9a4",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_HideTree",
+      "from_module": "main",
+      "at": "0x20b267c",
+      "word": "0xebfffeb1",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2148",
+      "symbol": "UiObj_BeginVisibilityTransition",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_HideTree",
+      "from_module": "main",
+      "at": "0x20b26a4",
+      "word": "0xebfffdb9",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b1d90",
+      "symbol": "UiObj_StepPreorderCursor",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_HideTree",
+      "from_module": "main",
+      "at": "0x20b26c4",
+      "word": "0xeb00004d",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2800",
+      "symbol": "UiObj_CallHandler",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_HideTree",
+      "from_module": "main",
+      "at": "0x20b26d4",
+      "word": "0x211a9bc",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x211a9bc",
+      "symbol": "data_0211a9bc",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "at": "0x20b1bf8",
+      "word": "0xebfd5e65",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2009594",
+      "symbol": "MI_CpuFill8",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "at": "0x20b1c94",
+      "word": "0xebffff10",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b18dc",
+      "symbol": "func_020b18dc",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "at": "0x20b1cbc",
+      "word": "0xeb0002b2",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b278c",
+      "symbol": "UiObj_SetRect",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "at": "0x20b1ce0",
+      "word": "0xeb0002c6",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2800",
+      "symbol": "UiObj_CallHandler",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "at": "0x20b1cec",
+      "word": "0x211a998",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x211a998",
+      "symbol": "data_0211a998",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_InitRecord",
+      "from_module": "main",
+      "at": "0x20b1cf0",
+      "word": "0x20b27f8",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x20b27f8",
+      "symbol": "Stub_ReturnZero",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2df8",
+      "word": "0xebffffca",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2d28",
+      "symbol": "UiObj_GetTransitionRenderParameters",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2ec0",
+      "word": "0xebfd474e",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2004c00",
+      "symbol": "G3_MultMtx43",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2ecc",
+      "word": "0xebfd4829",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2004f78",
+      "symbol": "G3X_GetClipMtx",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2ee0",
+      "word": "0xebfd3c01",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2001eec",
+      "symbol": "MTX_Copy44To43_",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2ef8",
+      "word": "0xebfe2486",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x203c118",
+      "symbol": "func_0203c118",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2efc",
+      "word": "0xebfd472a",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2004bac",
+      "symbol": "G3_LoadMtx44",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2f20",
+      "word": "0xebfd4736",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x2004c00",
+      "symbol": "G3_MultMtx43",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2f2c",
+      "word": "0xebfffe33",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2800",
+      "symbol": "UiObj_CallHandler",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2f5c",
+      "word": "0xebfff914",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b13b4",
+      "symbol": "UiElements_Draw",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2f88",
+      "word": "0xebfffe1c",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2800",
+      "symbol": "UiObj_CallHandler",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2fd8",
+      "word": "0x211a9ec",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x211a9ec",
+      "symbol": "data_0211a9ec",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2fdc",
+      "word": "0x211a9f8",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x211a9f8",
+      "symbol": "data_0211a9f8",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2fe0",
+      "word": "0x2130f4c",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x2130f4c",
+      "symbol": "data_02130f4c",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RenderWithContext",
+      "from_module": "main",
+      "at": "0x20b2fe8",
+      "word": "0x2130f58",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x2130f58",
+      "symbol": "gUiRenderScratchContext",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RequestDestroy",
+      "from_module": "main",
+      "at": "0x20b2728",
+      "word": "0xeb000034",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2800",
+      "symbol": "UiObj_CallHandler",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RequestDestroy",
+      "from_module": "main",
+      "at": "0x20b2730",
+      "word": "0xebfffe29",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b1fdc",
+      "symbol": "UiObj_Destroy",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RequestDestroy",
+      "from_module": "main",
+      "at": "0x20b273c",
+      "word": "0xebffffc5",
+      "kind": "arm_call",
+      "to_module": "main",
+      "target": "0x20b2658",
+      "symbol": "UiObj_HideTree",
+      "offset": 0
+    },
+    {
+      "source": "UiObj_RequestDestroy",
+      "from_module": "main",
+      "at": "0x20b2748",
+      "word": "0x211a9c8",
+      "kind": "load",
+      "to_module": "main",
+      "target": "0x211a9c8",
+      "symbol": "data_0211a9c8",
+      "offset": 0
+    }
+  ],
+  "qualified_outgoing_words": 41,
+  "source_projection": [
+    {
+      "source": "src/main/UiObj_HideTree.c",
+      "original_sha256": "b4b33928af77842e4e844854562d9a4c4b1c8773ce71ad050abbf26c6cdc872d",
+      "expected_alias_only_sha256": "8799fde5b99e9e1251663aeaa085c5dbb665a4d632df31f80610a25a10420687",
+      "identifier_edits": 2,
+      "exact_replacement_offsets": [
+        {
+          "offset": 666,
+          "old": "data_0211a9bc",
+          "new": "gUiObjectHideTreeMessageTemplate"
+        },
+        {
+          "offset": 874,
+          "old": "data_0211a9bc",
+          "new": "gUiObjectHideTreeMessageTemplate"
+        }
+      ]
+    },
+    {
+      "source": "src/main/UiObj_InitRecord.c",
+      "original_sha256": "86906819a462075f2fe375a9ce02aa4e8b762b0a743cd61e95a947810017b134",
+      "expected_alias_only_sha256": "026bb5b83026d889ba90d9bdd9fe253678703401dbc5c1993a3de9568a6b033b",
+      "identifier_edits": 2,
+      "exact_replacement_offsets": [
+        {
+          "offset": 649,
+          "old": "data_0211a998",
+          "new": "gUiObjectInitMessageTemplate"
+        },
+        {
+          "offset": 1119,
+          "old": "data_0211a998",
+          "new": "gUiObjectInitMessageTemplate"
+        }
+      ]
+    },
+    {
+      "source": "src/main/UiObj_BeginVisibilityTransition.c",
+      "original_sha256": "663a8d035ead56b75a27766f60449cc985881c82e942fdc94a5f8be2f7554870",
+      "expected_alias_only_sha256": "f369baf4c90414ce82c244e9c0d911bec8cd29264e4638358fa87cb8a5941053",
+      "identifier_edits": 2,
+      "exact_replacement_offsets": [
+        {
+          "offset": 933,
+          "old": "data_0211a9b0",
+          "new": "gUiObjectVisibilityTransitionMessageTemplate"
+        },
+        {
+          "offset": 1250,
+          "old": "data_0211a9b0",
+          "new": "gUiObjectVisibilityTransitionMessageTemplate"
+        }
+      ]
+    },
+    {
+      "source": "src/main/UiObj_Destroy.c",
+      "original_sha256": "ebcc0031e1d66007ca6fd37dc95d7d4ef6ecfabfa9b6deb32912fe832fb7c4fc",
+      "expected_alias_only_sha256": "08ef735ebc6c21baa50a09fb5406f96e8c8805c547ef223c14f86b19acf6c3d5",
+      "identifier_edits": 2,
+      "exact_replacement_offsets": [
+        {
+          "offset": 407,
+          "old": "data_0211a9a4",
+          "new": "gUiObjectDestroyMessageTemplate"
+        },
+        {
+          "offset": 642,
+          "old": "data_0211a9a4",
+          "new": "gUiObjectDestroyMessageTemplate"
+        }
+      ]
+    },
+    {
+      "source": "src/main/UiObj_RenderWithContext.c",
+      "original_sha256": "635a75211144180df4499780823a265903586e25db42ee1b9fd32764646740b3",
+      "expected_alias_only_sha256": "7fda6b4961a347ad4b526fc41649154529faa5a608fed0965b35a660b0ae9471",
+      "identifier_edits": 4,
+      "exact_replacement_offsets": [
+        {
+          "offset": 927,
+          "old": "data_0211a9ec",
+          "new": "gUiObjectBeforeRenderMessageTemplate"
+        },
+        {
+          "offset": 971,
+          "old": "data_0211a9f8",
+          "new": "gUiObjectAfterRenderMessageTemplate"
+        },
+        {
+          "offset": 1984,
+          "old": "data_0211a9ec",
+          "new": "gUiObjectBeforeRenderMessageTemplate"
+        },
+        {
+          "offset": 2046,
+          "old": "data_0211a9f8",
+          "new": "gUiObjectAfterRenderMessageTemplate"
+        }
+      ]
+    },
+    {
+      "source": "src/main/UiObj_RequestDestroy.c",
+      "original_sha256": "f284547ceccdca8996855c5423a8069e16625e27acc20301660e4d2398590e7c",
+      "expected_alias_only_sha256": "c7739bff6338fbb5c77f1ceea989c263020a772a39adffbb2e98242c7091537c",
+      "identifier_edits": 2,
+      "exact_replacement_offsets": [
+        {
+          "offset": 666,
+          "old": "data_0211a9c8",
+          "new": "gUiObjectRequestDestroyMessageTemplate"
+        },
+        {
+          "offset": 941,
+          "old": "data_0211a9c8",
+          "new": "gUiObjectRequestDestroyMessageTemplate"
+        }
+      ]
+    }
+  ],
+  "ordinary_alias_source_edits": 14,
+  "source_file_moves": 0,
+  "original_main_image": {
+    "path": "extract/usa/arm9/arm9.bin",
+    "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+    "bytes": 1173728
+  },
+  "full_record_type_basis": "Current types.h defines u32 as unsigned int;all seven consumers declare threeu32 record copies,12bytes ARM32. No new type/const qualifiers or extent metadata.",
+  "dispatch_ABI": "Current CallHandler passes original object and local message pointer to stored handler;return and prototype differences are retained.",
+  "critical_limits": [
+    "Transition record seedID3 is overridden to3/4;not a show-only payload.",
+    "HideTree uses returned preorder cursor for dispatch under nonNULL visited output;not all visited leaves necessarily receive the message.",
+    "Equal-byte records a9bc/a9c8 remain distinct;RequestDestroy template kind4 is not a new distinct destroy opcode.",
+    "After-render notification follows optional element draw and one counter decrement/increment pair,before final context cleanup;not unconditional drawing or completed full function.",
+    "Handler may mutate/retain local pointer under existing ABI;no new ownership/lifetime guarantee."
+  ],
+  "namespace_history": "advisory/completion prior direct-decision and source-token scans;no prior target decision/alias/hold;own unapplied proposals are not prior accepted observations.",
+  "no_new_C_source_compiler_native_cache_Git_or_production_writes": true
+}

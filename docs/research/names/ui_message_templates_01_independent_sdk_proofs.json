@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "blockers": [],
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/data_recon_01_review8/final_metadata.json",
+    "sha256": "960fa0a0869d19a94a59b0eac89a66bb3f1110aeb3c21d78189d9caf59bde3c9",
+    "bytes": 1962
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/data_recon_01_review8/inventory.tsv",
+    "sha256": "c7f9d25713a5f24fce06a5470483f206ae63414925241bdab51619fb104467cb",
+    "bytes": 5222
+  },
+  "author_artifact_entries": 54,
+  "exact_author_table": {
+    "path": "build/research/names/naming-pass1/data_recon_01_review8/ui_message_templates_01_proposed.tsv",
+    "sha256": "46e089e7a4faa0ca2918d5da18b924b658626cbfa2306696523602845632bcc4",
+    "bytes": 1898
+  },
+  "verified_table": {
+    "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk_reviewed.tsv",
+    "sha256": "484bf6a9c5da70c8abd99e381ba90687b3ca75b057c1eb489ba9a45350ae2659",
+    "bytes": 1898
+  },
+  "independent_core": {
+    "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/core.json",
+    "sha256": "e3ff0d104540053f152a0c806d82ac73b45c5b9ae7f56c842d4145d9199a4abc",
+    "bytes": 45445
+  },
+  "independent_history": {
+    "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/history.json",
+    "sha256": "fd3ae29b7ca34b33746f6b6c839001fa395a1753dac730b3248f1c6797891f23",
+    "bytes": 71609
+  },
+  "counts": {
+    "keep": 7,
+    "fix": 0,
+    "drop": 0,
+    "initialized_bytes": 84,
+    "words": 21,
+    "consumer_support_models": 8,
+    "original_consumer_ref_words": 41,
+    "original_images": 21,
+    "all_kind_config_tables": 21,
+    "all_kind_symbols": 9958,
+    "data_literal_refs": 7,
+    "affected_C_files": 6,
+    "source_identifier_edits": 14,
+    "source_moves": 0,
+    "new_extents_or_boundaries": 0
+  },
+  "copy_coverage": [
+    {
+      "old": "data_0211a998",
+      "bytes": 12,
+      "all_three_word_values": [
+        1,
+        0,
+        0
+      ],
+      "whole_local_copy_confirmed": true
+    },
+    {
+      "old": "data_0211a9a4",
+      "bytes": 12,
+      "all_three_word_values": [
+        2,
+        0,
+        0
+      ],
+      "whole_local_copy_confirmed": true
+    },
+    {
+      "old": "data_0211a9b0",
+      "bytes": 12,
+      "all_three_word_values": [
+        3,
+        0,
+        0
+      ],
+      "whole_local_copy_confirmed": true
+    },
+    {
+      "old": "data_0211a9bc",
+      "bytes": 12,
+      "all_three_word_values": [
+        4,
+        0,
+        0
+      ],
+      "whole_local_copy_confirmed": true
+    },
+    {
+      "old": "data_0211a9c8",
+      "bytes": 12,
+      "all_three_word_values": [
+        4,
+        0,
+        0
+      ],
+      "whole_local_copy_confirmed": true
+    },
+    {
+      "old": "data_0211a9ec",
+      "bytes": 12,
+      "all_three_word_values": [
+        10,
+        0,
+        0
+      ],
+      "whole_local_copy_confirmed": true
+    },
+    {
+      "old": "data_0211a9f8",
+      "bytes": 12,
+      "all_three_word_values": [
+        11,
+        0,
+        0
+      ],
+      "whole_local_copy_confirmed": true
+    }
+  ],
+  "semantic_limits": [
+    "Visibility seed is copied then local command changed3/4; no static source mutation.",
+    "HideTree sends to returnedcursor onlywhen outVisitedNode is nonNULL; do not repair target.",
+    "RequestDestroy4 seed remains separate from samebyte HideTree4; itsotherpath delegates HideTree and immediatepath subsequentlydispatches Destroy2.",
+    "Render hooks bracket conditional elements drawing but precede final context/counter cleanup; no unconditionaldraw/wholefunctioncompletion guarantee.",
+    "CallHandler keeps two C operands and exact return behavior; no callback/type/qualifier/field-layout changes."
+  ],
+  "current_source_hashes8_exact": true,
+  "source_variants_compiler_native_cache_production_Git_writes": 0,
+  "independent_script_history": {
+    "path": "build/research/names/naming-pass1/ui_message_templates_01_independent_sdk/script_precision.json",
+    "sha256": "e2c29cc1280f9536906c1a22bb202c0c8e34d21df05fff2a59b46e085a37e65d",
+    "bytes": 386
+  },
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

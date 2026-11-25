@@ -1,0 +1,57 @@
+{
+  "verdict_sha256": "26257b315f6fafe85cfeec7ceb6567de9bea540396d9f4a57c741917a4138619",
+  "reviewed_table_sha256": "484bf6a9c5da70c8abd99e381ba90687b3ca75b057c1eb489ba9a45350ae2659",
+  "projection_sha256": "46d74bd2faba8888a36d1fa7be116da3afd97b9f769d2be4d46554a31af4d82c",
+  "registry_sha256": "8f94fc68d7dbf200a3072be182b9b5ffa0d8d60e403dd3166ce061db0769be21",
+  "native": [
+    {
+      "owner": "UiObj_BeginVisibilityTransition",
+      "path": "src/main/UiObj_BeginVisibilityTransition.c",
+      "sha256": "f369baf4c90414ce82c244e9c0d911bec8cd29264e4638358fa87cb8a5941053",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/native_after/UiObj_BeginVisibilityTransition.txt",
+      "log_sha256": "6586284a75b5283670c6b00a6fc891a8ba525cd4eb964a9b1c899ae9a2ecfa9f",
+      "exit_code": 0
+    },
+    {
+      "owner": "UiObj_Destroy",
+      "path": "src/main/UiObj_Destroy.c",
+      "sha256": "08ef735ebc6c21baa50a09fb5406f96e8c8805c547ef223c14f86b19acf6c3d5",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/native_after/UiObj_Destroy.txt",
+      "log_sha256": "ff5ca000d96c6bd846929db04e01c7f36e93666420addaf5976529de98da52a9",
+      "exit_code": 0
+    },
+    {
+      "owner": "UiObj_HideTree",
+      "path": "src/main/UiObj_HideTree.c",
+      "sha256": "8799fde5b99e9e1251663aeaa085c5dbb665a4d632df31f80610a25a10420687",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/native_after/UiObj_HideTree.txt",
+      "log_sha256": "962ae78ce6b834dd56e368c8de8e2cbdeedb89810da8fd8cd4f5a6b46bb5f149",
+      "exit_code": 0
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "path": "src/main/UiObj_InitRecord.c",
+      "sha256": "026bb5b83026d889ba90d9bdd9fe253678703401dbc5c1993a3de9568a6b033b",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/native_after/UiObj_InitRecord.txt",
+      "log_sha256": "78533eb973b83dc34f5447dfe1f50879332fea377fa71a1d9e051bbdffa25646",
+      "exit_code": 0
+    },
+    {
+      "owner": "UiObj_RenderWithContext",
+      "path": "src/main/UiObj_RenderWithContext.c",
+      "sha256": "7fda6b4961a347ad4b526fc41649154529faa5a608fed0965b35a660b0ae9471",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/native_after/UiObj_RenderWithContext.txt",
+      "log_sha256": "c79ee9351df8ad87b90eb0b504055b6b1ee4f53eb1852d79ad76797372259655",
+      "exit_code": 0
+    },
+    {
+      "owner": "UiObj_RequestDestroy",
+      "path": "src/main/UiObj_RequestDestroy.c",
+      "sha256": "c7739bff6338fbb5c77f1ceea989c263020a772a39adffbb2e98242c7091537c",
+      "log": "build/research/names/naming-pass1/data_recon_01_review8/native_after/UiObj_RequestDestroy.txt",
+      "log_sha256": "f5387eb24d2f61233e50bff4ecd0ba439fba521dd8c1c685235a25646161eedc",
+      "exit_code": 0
+    }
+  ],
+  "moves": 0
+}

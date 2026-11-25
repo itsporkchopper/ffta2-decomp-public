@@ -1,0 +1,108 @@
+{
+  "status": "PASS_AUTHOR_PRIMARY_MESSAGE_TEMPLATE_PROOF_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "ui_message_templates_01_proposed.tsv",
+    "sha256": "46e089e7a4faa0ca2918d5da18b924b658626cbfa2306696523602845632bcc4",
+    "bytes": 1898
+  },
+  "high_table": {
+    "path": "ui_message_templates_01_high.tsv",
+    "sha256": "46e089e7a4faa0ca2918d5da18b924b658626cbfa2306696523602845632bcc4",
+    "bytes": 1898
+  },
+  "contract_proofs": {
+    "path": "contract_proofs.json",
+    "sha256": "05f9d8ab9e28a12864e73a2e1ef4a0258e9d17b723547775585c4fca0b26b4be",
+    "bytes": 24441
+  },
+  "source_models": {
+    "path": "source_models.json",
+    "sha256": "09d74c69476adf09eacadc948dccbfab1ba7d3448b5d949ccdab3a7c41268343",
+    "bytes": 18100
+  },
+  "brief_receipts": [
+    {
+      "path": "support_briefs_receipt.json",
+      "sha256": "1e4e1c636e101e8139f2e64f8a13ddfa6bd2677f5a48f44f4ef676cc248b5898",
+      "bytes": 2771
+    },
+    {
+      "path": "dispatch_support_briefs_receipt.json",
+      "sha256": "36be5eca191ade9db847f81e7c85f1b0c77bce8cb9612a6553995d758acd6a6b",
+      "bytes": 915
+    }
+  ],
+  "records": 7,
+  "initialized_bytes": 84,
+  "complete_functions": 8,
+  "qualified_model_words": 41,
+  "source_files_affected": 6,
+  "identifier_substitutions": 14,
+  "source_moves": 0,
+  "metadata_extent_or_type_changes": 0,
+  "lint": {
+    "chunk": "f3c4ae",
+    "exit_code": 0,
+    "log": {
+      "path": "lint.log",
+      "sha256": "3e1204929c66a0816eafa696d3ab1bf4bf76a3fe7f25f38ffaca77f050c51881",
+      "bytes": 29
+    },
+    "result": "7 rows: 0 errors, 0 warnings"
+  },
+  "ordinary_alias_projection_only": true,
+  "expected_current_source_pins": [
+    {
+      "owner": "UiObj_BeginVisibilityTransition",
+      "path": "src/main/UiObj_BeginVisibilityTransition.c",
+      "sha256": "663a8d035ead56b75a27766f60449cc985881c82e942fdc94a5f8be2f7554870"
+    },
+    {
+      "owner": "UiObj_Destroy",
+      "path": "src/main/UiObj_Destroy.c",
+      "sha256": "ebcc0031e1d66007ca6fd37dc95d7d4ef6ecfabfa9b6deb32912fe832fb7c4fc"
+    },
+    {
+      "owner": "UiObj_HideTree",
+      "path": "src/main/UiObj_HideTree.c",
+      "sha256": "b4b33928af77842e4e844854562d9a4c4b1c8773ce71ad050abbf26c6cdc872d"
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "path": "src/main/UiObj_InitRecord.c",
+      "sha256": "86906819a462075f2fe375a9ce02aa4e8b762b0a743cd61e95a947810017b134"
+    },
+    {
+      "owner": "UiObj_RenderWithContext",
+      "path": "src/main/UiObj_RenderWithContext.c",
+      "sha256": "635a75211144180df4499780823a265903586e25db42ee1b9fd32764646740b3"
+    },
+    {
+      "owner": "UiObj_RequestDestroy",
+      "path": "src/main/UiObj_RequestDestroy.c",
+      "sha256": "f284547ceccdca8996855c5423a8069e16625e27acc20301660e4d2398590e7c"
+    },
+    {
+      "owner": "UiObj_CallHandler",
+      "path": "src/main/UiObj_CallHandler.c",
+      "sha256": "3d34c52b7b0979e796d5b54ea9b0ecaed8d9d9ed8ca5d15a3c855bad15df2a3e"
+    },
+    {
+      "owner": "UiObj_StepPreorderCursor",
+      "path": "src/main/UiObj_StepPreorderCursor.c",
+      "sha256": "0210c800beb9480d06415ad91dbaf65782fa44e7580049036c6c328429389c4f"
+    }
+  ],
+  "actual_source_token_collision_search": {
+    "chunk": "40aa75",
+    "exit_code": 1,
+    "meaning": "rg exit1=no matching source/header tokens;table generation completed before search",
+    "output": {
+      "path": "new_name_token_collision_paths.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "no_Clang_native_cache_Git_production_source_or_config_writes": true,
+  "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+}
