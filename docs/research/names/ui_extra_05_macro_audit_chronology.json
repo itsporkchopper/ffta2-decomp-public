@@ -1,0 +1,31 @@
+{
+  "status": "PRESERVED_POST_CLANG_PRE_OUTPUT_AUDIT_CORRECTIONS_NO_COMPILER_REPLAY",
+  "first_blanket_stdin_audit": "defs(old)==defs(new) raised AssertionError on TAIL global-function capture, after successful93 AST cohort and before writing macro proof.",
+  "initial_single_definition_estimate": "A single-line diagnostic exposed TAIL only; it did not fully capture APP backslash-continuation lines.",
+  "initial_complete_helper": {
+    "path": "ui_extra_05_macro_initial_TAIL_only.py",
+    "sha256": "99c31a827f5dc8dcf07e4f26fa5308e3b6b9b55e5e89d9f1e42ba1b4f23542bc",
+    "bytes": 3859
+  },
+  "second_rejection": "The complete logical-definition helper found APP and rejected its prepared TAIL-only bound before emitting proof.",
+  "final_complete_logical_definition_blocks": 34,
+  "byte_identical": 32,
+  "same_global_capture_definitions": 2,
+  "actual_macro_expanded_bound_calls": 7,
+  "source_alias_identifier_tokens": 262,
+  "expanded_alias_identifier_tokens": 267,
+  "macro_proof": {
+    "path": "ui_extra_05_macro_proofs.json",
+    "sha256": "b4896eb9b57152fbfc31e1c67546d0b85de95987e661175d6cb011b9d109b657",
+    "bytes": 23900
+  },
+  "same_function_bound_global_rename_authorized_by_coordinator": true,
+  "scope_of_authorization": "Only func_0204aa58 to Text_MakeControlArgument in TAIL and APP, with original per-TU u8/u32 declarations, operands,formals,operators,constants and all other definition bytes fixed. This is not a private-type/SS exception.",
+  "existing_successful_93_pair_pass_unchanged": {
+    "path": "ui_extra_05_ast_proofs.json",
+    "sha256": "5572abafd63c654c1f0023553ec78eabafb10c557f43380e4f2d9b866d2c4f7b",
+    "bytes": 352367
+  },
+  "no_extra_Clang_cohort_or_compiled_variant": true,
+  "production_mutations": 0
+}

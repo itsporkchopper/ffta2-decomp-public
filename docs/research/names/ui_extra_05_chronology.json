@@ -1,0 +1,72 @@
+{
+  "status": "HONEST_ACTUAL_STAGE_AND_COUNT_CHRONOLOGY",
+  "stages": [
+    {
+      "stage": "Committed439 metadata while gate34 pending",
+      "file": "ui_extra_05_metadata_selection.json",
+      "sha256": "6b65f27ec4e2ab759d759571c3b4d0b0d0d1680ee5c33d53fc82904e0901231a",
+      "source_or_body_capture": false
+    },
+    {
+      "stage": "Actual gate34 PASS then needed130 frozen",
+      "file": "ui_extra_05_initial_capture.json",
+      "sha256": "2b700765abbba100b22c4b4d5fe2f8bed1afe04588f68077f0121c4bd5484f31",
+      "models": 130,
+      "C": 127,
+      "ASM": 3
+    },
+    {
+      "stage": "Extra4 Root PASS plus exact reused Submit",
+      "file": "ui_extra_05_actual_models.json",
+      "sha256": "48c516e77eb0bb31656f4d6b467860cc7663adeb8343ef565c57275c6c73fae9",
+      "models": 135,
+      "C": 132,
+      "ASM": 3
+    },
+    {
+      "stage": "Early table/plan31+2 at135",
+      "file": "ui_extra_05_semantic_plan01.json",
+      "sha256": "ee86be419937fd36748d579fe8a5b39fb466dbc4d27167ec83b29a4f1a4d0bea",
+      "counts_remain_historical": true
+    },
+    {
+      "stage": "Final getter Root PASS and additive capture",
+      "file": "ui_extra_05_final_models.json",
+      "sha256": "9215768a49d7c38e2597486a97e4c895c2d68fdea492315939627714a9e52386",
+      "models": 136,
+      "C": 133,
+      "ASM": 3
+    },
+    {
+      "stage": "Independent early semantic GO exact31",
+      "file": "ui_extra_05_independent_early_screen.json",
+      "sha256": "14c4686f9cc960353d4ff8a7da787567a8b519068b7c2a4be0895a17b06b52ab"
+    },
+    {
+      "stage": "One actual affected93 Clang cohort",
+      "file": "ui_extra_05_ast_proofs.json",
+      "sha256": "5572abafd63c654c1f0023553ec78eabafb10c557f43380e4f2d9b866d2c4f7b",
+      "reused_bases": 22,
+      "fresh_bases": 71,
+      "fresh_proposals": 93,
+      "no_unaffected_support_parse": true
+    }
+  ],
+  "pre_compile_guard_failure": {
+    "file": "ui_extra_05_GO_schema_precision.json",
+    "no_proposed_generation_or_Clang_before_failure": true,
+    "actual_frozen_table_SHA_checked_in_copy_command_before_guard": "eb4a3a00de3a1ae388ba128626ef4d49ebb167a17ff7d127a4982da31f0f41c2",
+    "clarification": "Exact actual GO status guard is in helper; exact SHA guard was the executed separate table-copy command, not an added compiler run."
+  },
+  "post_Clang_macro_audit_precision": "First blanket definition-byte check rejected TAIL; complete logical-definition TAIL-only helper rejected APP. These are post-Clang/pre-output audits; final proof covers both same-global captures,7 expanded calls,262source/267expanded tokens,with no compiler replay.",
+  "reference_metrics": {
+    "initial33_eligibility_words": 285,
+    "including_held_getter_involvement": 11,
+    "final31_complete_own_incoming_outgoing_union": 282,
+    "including_8_unchanged_calls_to_held_getters": 8,
+    "actual31_alias_target_words_and_C_calls": 140
+  },
+  "all31_names_reasons_actions_unchanged_from_early_GO": true,
+  "original_130_135_and_136_inputs_not_relabelled_or_rewritten": true,
+  "production_mutations": 0
+}

@@ -3,36 +3,35 @@
 Goal active: meaningful function/global/parameter/local/field names. No push.
 Root uses the naming worktree; other matching sessions remain paused.
 Evidence: build/research/names/naming-pass1/.
-Main remains gated33 at9a978762a542db98c4646e958f853b9c8a9aa31d, clean.
-Naming source/records staged; selftest24117 exit0; audit/commits/gate pending.
-Current3168 named/3139 registry; anonymous4889 functions/1364 data/521 BSS/3 labels.
-Canonical2948 rows/2861 accepts/87 drops/83 open IDs; four old resolutions unchanged.
-Forty maps contain6751 primary bindings; linked tags are counted separately.
+Main remains gated34 at439410dc075098d7d41473454e5f3620fd720531, clean.
+Naming source/records staged; selftest41223exit0; audit/commits/gate pending.
+Current3199 named/3170 registry; anonymous4858 functions/1364 data/521 BSS/3 labels.
+Canonical2979 rows/2892 accepts/87 drops/83 open IDs; four old resolutions unchanged.
+Forty-one maps contain7129 primary bindings; linked tags are separate.
 
-Checkpoint34 baselinea3d89692:7711 production paths/234 prior docs/56 others.
-Shared setup0e80a521 sealed; all123 current root briefs passed and are terminal.
-UI275 finalpeer6385f17b approved exactpatch170152c1 in34 owners/8tags/972 edits.
-Initial276 plan and byte/record precision corrections are preserved separately.
-All34 native workers returned0/rawMATCH; helper56143 exit1 was a parser error.
-Successful synchronous validation416c2f exit0; originals retained, no native replay.
-Unit24 finalpeer85209c88 approved exacttable94bbe8b7; b930 remains held.
-Unit121 models=112C/9ASM;30 affected pairs passed,82 unchanged C not compiled.
-Thirty pairs used3 exact base reuses/27 fresh bases/30 proposed triplets.
-Script05 original table/rows and eight early name/reason corrections are retained.
-Rename check24 valid0 refused; apply57682 exit0/32 rewrites/24 moves.
-Guard-cleared asm_ref after aliases; all root brief/cache writers closed.
-Canonical is exact baseline prefix plus the24 reviewed raw rows.
-Sourcechecker43189 exit0/prooffe95e42d:all7711 paths and9945 nonname fields exact.
-Sourcechecker CLI/stage receipt is explicit; final aggregate adapts its actual schema.
-Twenty new durable files:19 exact copies plus six reports/two tables in one record.
+Checkpoint35 baseline12f8a522:7711 production paths/254 prior docs/56 others.
+Shared setupab39a4cd sealed; all130 current root briefs passed and are terminal.
+Unit378 finalpeer869375b3 approved exactpatch83926750 in24 owners.
+Tags48 separate=45 definitions+3 same-TU forward declarations;1960 edits.
+Initial377 draft/prefix20of84 addition retained;N.f64 only6of8 position bytes stays raw.
+Native24 allMATCH62663exit0/workers0;authorbase/support compiles0.
+R8core1eb8cb26:81800partial failure→40121completion0 with no compiler replay.
+Metadata empty-dictionary/path-spelling guards preserved; no source changes from them.
+UI31 finalpeer59dac548 approved exacttableeb4a3a00;2new/11old holds retained.
+Models136=133C/3ASM;93affected pairs(22reused/71freshbases/93proposals) passed.
+GlobalTAIL+APP:2freefunctiontokens/7calls,source262/expanded267;per-TUtypes fixed.
+285initial-target/282final-union/140Csite and732/731macro metrics kept distinct.
+Rename check31valid0refused;apply68236exit0/97rewrites/31moves.
+Guard-cleared asm_ref after aliases; all root cache/brief writers are closed.
+Canonical is exact old prefix plus31 reviewed raw rows; no new drop exceptions.
+Source79555exit0/cb271a97:all7711 paths and9945 nonname fields exact.
+Initial source status guard c16929/1 retained;corrected checker192916c8,inputs fixed.
+Twenty new durables:19 exact copies plus six full reports/one held-row table.
 
-Next: independent aggregate, three commits and no-push gate34; all115 paths staged.
+Next: independentaggregate,three commits,no-pushgate35;all177paths staged.
 All intended new/modified/deleted paths must be staged before final audit.
-Native terminal contract: null session/chunk416c2f0; helper56143/1 remains separate.
-SDK sourcechecker stage: landing34_applied_stage.json1136ba73; no compiler replay.
-Review8 prepared aggregate72efde7d; staged-ready receipts and terminal tests ready.
-Next35 UnitLocals08 metadata5e67cc72 is provisional; binding counts undetermined.
-No new35 baseline/body/AST/brief work until actual34 gate and fresh current briefs.
+Root source stage25bb386c has12 explicit contract pins;no hidden filename assumptions.
+Scope histories/field plan/core/context receipts preserve every required limitation.
 Root owns native/shared cache/Git/config/docs; investigators use ignored copies.
-Preserve types, ABI, control, expressions, bugs and whole-field semantics.
+Preserve types,ABI,control,expressions,bugs and whole-field semantics.
 Goal remains all functions/variables; bounded-data support is unimplemented.

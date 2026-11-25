@@ -1,0 +1,240 @@
+{
+  "status": "EXACT_ACCEPTED_WHOLE_OPERATION_HISTORY_IS_NOT_BINDING_APPROVAL",
+  "old_Script05_rows_and_full_table_preserved": {
+    "status": "TWO_PRIOR_NONCANONICAL_RESEARCH_LEADS_CLOSED_ONLY_FOR_NEUTRAL_PRESENTATION_NAMES",
+    "prior_rows": [
+      {
+        "row_index": 9,
+        "source_start_line": 9,
+        "source_end_line": 9,
+        "exact_row": "func_0205afd8\tQueues a worker using the unit weapon and target tile, but attack versus weapon-effect/service behavior is not fully proven.\tRead0205ae9c and02062ab4 with battle action/resource model definitions and real consumers.",
+        "row_sha256": "915e6e23e6bb8c6ae260977eab1c9913a1d08b0dad0a997d3b84775f9151a6ed",
+        "parsed_columns": [
+          "func_0205afd8",
+          "Queues a worker using the unit weapon and target tile, but attack versus weapon-effect/service behavior is not fully proven.",
+          "Read0205ae9c and02062ab4 with battle action/resource model definitions and real consumers."
+        ],
+        "matched_normalized_owners": [
+          "func_0205afd8"
+        ],
+        "direct_target_owner": "func_0205afd8",
+        "classification": "research_held_unresolved_or_other_direct_owner_row",
+        "decision": null,
+        "binding": null,
+        "file_sha256": "dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f",
+        "file_bytes": 3340,
+        "snapshot": "landing31_shared_history/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "origins": [
+          "build/research/names/naming-pass1/script_extra_05_unresolved.tsv",
+          "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/ui_locals_01_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/ui_locals_02_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_03_tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_04_tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_05_history_observations/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/script_extra_05_unresolved.tsv",
+          "build/research/names/naming-pass1/unit_locals_04_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_locals_05_namespace/contents/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv"
+        ]
+      },
+      {
+        "row_index": 10,
+        "source_start_line": 10,
+        "source_end_line": 10,
+        "exact_row": "func_0206e414\tWraps the preceding target-tile worker; naming depends on that still-unproved operation.\tResolve0205afd8/0205ae9c as one family, then name this and the direct event wrapper.",
+        "row_sha256": "cc2fd1ae8564101504976d5ddcf69e376536e0fe34f90fd186492de0dd5fe3ec",
+        "parsed_columns": [
+          "func_0206e414",
+          "Wraps the preceding target-tile worker; naming depends on that still-unproved operation.",
+          "Resolve0205afd8/0205ae9c as one family, then name this and the direct event wrapper."
+        ],
+        "matched_normalized_owners": [
+          "func_0206e414"
+        ],
+        "direct_target_owner": "func_0206e414",
+        "classification": "research_held_unresolved_or_other_direct_owner_row",
+        "decision": null,
+        "binding": null,
+        "file_sha256": "dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f",
+        "file_bytes": 3340,
+        "snapshot": "landing31_shared_history/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "origins": [
+          "build/research/names/naming-pass1/script_extra_05_unresolved.tsv",
+          "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/ui_locals_01_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/ui_locals_02_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_03_tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_04_tables/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_05_history_observations/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/script_extra_05_unresolved.tsv",
+          "build/research/names/naming-pass1/unit_locals_04_namespace/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+          "build/research/names/naming-pass1/unit_locals_05_namespace/contents/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv"
+        ]
+      }
+    ],
+    "prior_whole_tables": [
+      {
+        "source": "landing31_shared_history/content/dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "sha256": "dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f",
+        "copy": "unit_extra_07_history/prior_dc34a19a448eb6952768df24309f349cbb039e3a78bd2a09e89b0733eddf5d5f.tsv",
+        "bytes": 3340,
+        "exact_table_text": "symbol\tevidence_gap_or_supported_followup\tnext_lead\nfunc_0206e3c8\tDuplicates the accepted sound-by-unit operation byte-for-byte, but a distinct historical API intent is not established.\tCompare all callers before choosing a meaningful duplicate-entry name; do not invent different sound behavior.\nfunc_02059af4\tConstructs animation kind2, whose resource-list follow-up role is not completely established.\tRead0205d21c,0205d178 and0205d0d4 ownership together with all insertion-order callers.\nfunc_0205929c\tSets a manager animation flag and calls a different-bit setter on the main actor; exact behavior is known but its visual role is unproved.\tTrace SpriteAnim_Update flags0x4000000/0x8000000 and each render/resource consumer; do not label from numeric masks.\nfunc_02059310\tToggles animation bit0x8000000 with no complete semantic explanation.\tAudit update gating alongside0x10000000 parity and event state before choosing a mode name.\nfunc_02059378\tUpdates animation bit0x4000000 across the linked group; purpose remains unknown.\tRead alternate SpriteAnimLayer_Update passes and all group constructors without inferring shadows or giant-unit ownership.\nfunc_020593ec\tToggles animation bit0x4000000; a flag-value name would not be meaningful.\tResolve its actual update/resource behavior rather than reading the bit in isolation.\nfunc_020597e8\tCreates actors and conditionally allocates five linked instances; most mechanics are known, but exact category/precondition semantics need a full owner audit.\tRead02065d94 and all constructor callers before naming specialized actor families.\nfunc_0205afd8\tQueues a worker using the unit weapon and target tile, but attack versus weapon-effect/service behavior is not fully proven.\tRead0205ae9c and02062ab4 with battle action/resource model definitions and real consumers.\nfunc_0206e414\tWraps the preceding target-tile worker; naming depends on that still-unproved operation.\tResolve0205afd8/0205ae9c as one family, then name this and the direct event wrapper.\nfunc_0206e460\tConverts a direction into an adjacent tile before invoking the same worker; gameplay role remains unproved.\tResolve the target-tile operation without assuming damage or movement.\nfunc_0209eec8\tPacked unit operation chooses explicit tile or facing-relative target and waits on its actor; its underlying action requires more evidence.\tTrace0206e414/0206e460 and the weapon/action resource contract.\nfunc_0205e8b4\tSets palette mode bit0x80 or restores source pixels, but the named visual mode is not established.\tRead0205def4 branch and02048528 operation before naming the mode.\nfunc_0206dcc8\tSets actor flag0x40, affecting secondary alpha handling, but the complete mode meaning is not established.\tTrace every writer and renderer branch rather than naming the bit as a guessed status or invisibility mode.\nfunc_0206dcf8\tClears the same unproved actor mode flag; purpose is not established by paired setters alone.\tResolve0206dcc8 and all consumers together.\nfunc_0209f848\tManipulates a unit companion flag with no proven game role.\tUse the actual unit model, mutation history and render/battle consumers before assigning semantics.\nfunc_02092234\tTerrain-surface slope/cell flag semantics remain unresolved from prior script pass.\tRead actual map cell records and all slope-height writers before naming the surface family.\n"
+      }
+    ],
+    "new_separate_proposals": [
+      [
+        "function",
+        "func_0205ae9c",
+        "UnitActor_RunWeaponTileAnimationTask",
+        "keep",
+        "Uses the stored first weapon and source/target tile height relation to resolve/preload cached animation layers via62ab4 with literal031f; waits for the existing battle-state gate, removes its blocker and prepends the resolved animation facing the target tile. This is presentation, not a claim of attack/effect application."
+      ],
+      [
+        "function",
+        "func_0205afd8",
+        "UnitActor_QueueWeaponTileAnimation",
+        "keep",
+        "Queues a callback command carrying manager, actor, first weapon and target tile, followed by a blocking command; the callback resolves cached weapon layers then queues the facing animation. Does not label damage or an attack operation."
+      ],
+      [
+        "function",
+        "func_0206e414",
+        "UnitActor_QueueWeaponTileAnimationByUnit",
+        "keep",
+        "Finds the battle actor for a unit and forwards target tile coordinates to the weapon-layer animation queue. This separately closes the earlier noncanonical wrapper lead with a neutral presentation contract."
+      ]
+    ],
+    "stronger_contract": {
+      "owners": [
+        "func_0205ae9c",
+        "func_0205afd8",
+        "func_0206e414"
+      ],
+      "support": [
+        "Unit_GetNthWeapon",
+        "UnitActor_GetTilePosition",
+        "func_02048f74",
+        "Dir_FromDelta",
+        "func_02062ab4",
+        "func_020624e4",
+        "func_020628dc",
+        "func_020cb14c",
+        "ItemData_GetRecord",
+        "AbilityData_GetRecord",
+        "UnitActor_QueueAnimation",
+        "UnitActor_ProcessCommandQueue",
+        "func_0206e460",
+        "func_0209eec8"
+      ],
+      "contract": "Firstweapon ID stored in0x0c taskcontext;targettile determines facing and source/target heightrelation. Callback uses actual31f record through table5,selects/preloads animation/layers with item40-byte andability52-byte records,waits onexistingbattle gate,then prepends resulting animation ahead ofremaining commands. No combat-effect/service classification is inferred."
+    },
+    "actual_primary_receipt": "unit_extra_07_primary_proofs.json",
+    "original_ROM_and_ABI_receipt": "unit_extra_07_ROM_ABI_proofs.json",
+    "canonical_drop_reopened": false,
+    "no_permanent_history_or_ledger_edits": true,
+    "remaining_gap": "No attack-versus-weapon-effect-versus-service gameplay label is established;neutral cached weapon-layer animation presentation is the complete operation named."
+  },
+  "prior_frozen_global_packet_metadata": {
+    "path": "unit_extra_07_final_metadata.json",
+    "sha256": "84d22281650e01a6915e654a5ba5c1edfc8f5e7a6e94936f3913d587b098f908"
+  },
+  "old_six_AnimationReload_drafts_superseded_by_Switch_before_global_landing": true,
+  "actual_pre_gate_observation": {
+    "path": "unit_locals_08_provisional_metadata.json",
+    "sha256": "5e67cc7204362320668be56d3b2aec7337a29fdbafd7d9315790c299ba170dc4"
+  },
+  "actual_post_gate_measurement": {
+    "path": "unit_locals_08_current_reuse_measurement.json",
+    "sha256": "c2188684e3f493e461c53dec18bf3ea8cb8626a422afa13180b98dbce203fb54"
+  },
+  "actual377_prefix_hold_then378_one_addition": {
+    "status": "PREGENERATION377_TO378_ONE_BOUNDED_PREFIX_BINDING_ADDITION",
+    "prior_candidate_count": 377,
+    "current_expected": 378,
+    "prior_actual_draft_files": [
+      {
+        "path": "unit_locals_08_drafts/01_prefix_held/unit_locals_08_plans.json",
+        "sha256": "3e236f00042a85bb92f2538c4ae20176a7483ba2259eb32a82b54d768d78ddcc"
+      },
+      {
+        "path": "unit_locals_08_drafts/01_prefix_held/unit_locals_08_selected_identities.json",
+        "sha256": "ad6e7cd6437e0ee08081f8d25a0d2598b3a2b77fc07ad35f11faadbb98525190"
+      },
+      {
+        "path": "unit_locals_08_drafts/01_prefix_held/unit_locals_08_plan.py",
+        "sha256": "1af851b908de8e3d5f0a8b023de46dafff4b3ed5b5a3b503a61d6732ece6e04d"
+      },
+      {
+        "path": "unit_locals_08_drafts/01_prefix_held/unit_locals_08_select.py",
+        "sha256": "b479fd420ea35dfa3b969c69d790f3afa5e7b23c0c814978f24ad42914cca13c"
+      }
+    ],
+    "peer_clarification": {
+      "path": "unit_locals_08_independent_render_prefix.json",
+      "sha256": "f4f17f87c919db1a7568f55c0b7d50d312689d547cb96bdc42d7de0e8addbf66"
+    },
+    "field_identity": {
+      "owner": "BattleVisual_CreateActorRenderCopies",
+      "record": "Q",
+      "AST_id": "0x7035d6aa0",
+      "source_offset": 108,
+      "type": "u8[20]",
+      "old": "f10",
+      "new": "renderCopyPrefix"
+    },
+    "N_f64_remaining_raw": true,
+    "no_proposals_ever_generated_for_prior377": true,
+    "no_new_AST_or_compiler": true
+  },
+  "bounded_prefix_peer": {
+    "path": "unit_locals_08_independent_render_prefix.json",
+    "sha256": "f4f17f87c919db1a7568f55c0b7d50d312689d547cb96bdc42d7de0e8addbf66"
+  },
+  "stopped_single_owned_tag_guard": {
+    "status": "ACTUAL_PREGENERATION_TAG_GUARD_STOP_NOT_PROPOSAL_OR_COMPILE",
+    "old_audit_script_sha256": "3bbd7cea29aee67c78d94451fb9290b717a2f857d85837bc04c809c9208a0cd9",
+    "old_helper_sha256": "c4c15275b62d32972e9f2daf3cf9812960c0992865e80382a8f54261eaa321f5",
+    "owner": "UnitActor_RunWeaponTileAnimationTask",
+    "typedef": "Q",
+    "definition_record": "0x8dd8bac78",
+    "forward_record": "0x8dd8ba9e0",
+    "actual_connection": "definition.previousDecl=forward;ownedTagDecl/RecordType point definition;sameTUcontext",
+    "permitted_fix": "Only exact previousDecl-connected same-context associated tags;record every physical location separately",
+    "source_changes": 0,
+    "compiler_commands": 0
+  },
+  "field_layout_lookup_correction": {
+    "actual_failure": "Anonymous nested-record location also appeared inside enclosing record member type;unanchored lookup matched2 blocks",
+    "old_script_sha256": "0f4b6c27ffa080f61f1b74a80c56c5baf55865524eaf9f17f8440a9a416dcdd6",
+    "corrected_script_sha256": "7165a157a61a3033a726a808353e7a9c504116b21813d57376ae8c3d0ca861d6",
+    "fix": "Anchor match to layout block own zero-offset record header",
+    "no_output_field_receipt_written_before_failure": true,
+    "no_source_AST_or_compiler_change": true
+  },
+  "only_one_actual24_proposed_compiler_pass": true,
+  "no_fresh_base_or_support_compiler_cohort": true,
+  "none_of_prior377_compiled_or_proposed": true,
+  "linked_tag_permission_is_exact_connected_same_context_only": true,
+  "macro_definition_exception_not_needed_or_applied": true,
+  "peer_checker_guard_corrections_are_peer_history_not_author_source_changes": true,
+  "both_named_early_guard_stops_were_preproposal": true,
+  "postcore_enclosing_script_parse_stops": {
+    "status": "METADATA_SCRIPT_PARSE_STOP_BEFORE_ANY_WRITES_NO_C_OR_COMPILER_VARIANT",
+    "before_sha256": "1801d7391cd8a3f706110e9b035c5d40e78d9fbb385059b4f240c6e8c7c74976",
+    "after_sha256": "06056e48829bb9d2838a9f695168a7a74c0e3fdfc8c87051978c539cc9fa459f",
+    "correction": "Close two nested metadata dictionaries:whole_field_plan andactual_pre_gate_observation",
+    "all_frozen_core_bytes_unchanged": true,
+    "no_source_or_compiler_replay": true,
+    "intermediate_script_sha256": "cfdcf4ce5652bc05c3cecf47fc9177aeac2f9979653c60c0d8cf6a70b6bcf5a6",
+    "actual_parse_stops_before_writes": 2
+  },
+  "postcore_parse_stops_wrote_no_receipts_and_never_changed_core_or_compiled": true
+}

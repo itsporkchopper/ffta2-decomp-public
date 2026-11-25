@@ -1,0 +1,31 @@
+{
+  "status": "EXACT_DISTINCT_REFERENCE_AND_MODEL_COUNT_PRECISION",
+  "initial_needed_models": 130,
+  "intermediate_models_at_early_table": 135,
+  "final_actual_models": 136,
+  "final_C": 133,
+  "final_ASM": 3,
+  "final_added_getter": "SaveData_GetSecondaryBlock",
+  "initial33_eligibility_ROM_words": 285,
+  "initial33_held_helper_involvement": 11,
+  "final31_complete_own_incoming_outgoing_ROM_words": 282,
+  "unchanged_held_getter_calls_within_final31_union": 8,
+  "actual31_incoming_alias_target_words": 140,
+  "actual31_C_alias_calls": 140,
+  "initial135_envelope_proof": {
+    "path": "ui_extra_05_rom_proofs.json",
+    "sha256": "51989416bd84576452fc91868603ddd421f5282bce11fc9389090ac1639e335c",
+    "bytes": 194165
+  },
+  "additive_final_getter_model_and_envelope_proof": {
+    "path": "ui_extra_05_final_models.json",
+    "sha256": "9215768a49d7c38e2597486a97e4c895c2d68fdea492315939627714a9e52386",
+    "bytes": 170802
+  },
+  "complete_reference_set_proof": {
+    "path": "ui_extra_05_reference_sets.json",
+    "sha256": "6f9a9d9e7e822c7b1d1158fc22dbb9e2ea18d9befbccdec75351b45ced7f9029",
+    "bytes": 311812
+  },
+  "old_available_pool221_not_actual_new_needed_count": true
+}

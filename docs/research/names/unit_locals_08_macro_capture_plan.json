@@ -1,0 +1,3261 @@
+{
+  "status": "PASS_EARLY69_TYPEDEF_CAPTURE_AUDIT_NO_MACRO_EXCEPTION_NEEDED",
+  "owners": [
+    {
+      "owner": "Vector_TestEndpointDiameterDiskXZ",
+      "source_sha256": "cf5184fdbd77b15ca7ff8db9d017b08d3a352fa7cc9f516fb88d371c94e4ebd6",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "V",
+          "new": "FxVector3",
+          "typedef_AST_id": "0x80b19ad28",
+          "source_declaration_offset": 149,
+          "owned_record_AST_id": "0x80b19ab08",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x80b19ab08"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x80b19ab08"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x80b19ab08",
+              "name": null,
+              "source_offset": 125,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x80b0c1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            149,
+            222
+          ],
+          "matching_expanded_identifier_occurrences": 2,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "75804f2954b8a1d785e8c788a5808f7665701bb15134caa0f26fee09e07927a1",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "Vector_GetRemainingDistancePhaseXZ",
+      "source_sha256": "2ff4ce27585498ad81cf5a5a6e41026a1a26299d818a20966f235cac4bd9f2a9",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "V",
+          "new": "FxVector3",
+          "typedef_AST_id": "0x9df192c78",
+          "source_declaration_offset": 127,
+          "owned_record_AST_id": "0x9df192a58",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9df192a58"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9df192a58"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x9df192a58",
+              "name": null,
+              "source_offset": 103,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x9df0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            127,
+            178,
+            184,
+            196
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "3cf170f5de60b9a9cc10d2e60308819e1aba042222d0b0b2ae3370ab44f1b346",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_RunPositionMoveTask",
+      "source_sha256": "a6906af34ad2b1c1f08d4101ea0a4c17ce5737d9e39c58af75b5b5c92fd1b158",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "V",
+          "new": "FxVector3",
+          "typedef_AST_id": "0x72580a768",
+          "source_declaration_offset": 51,
+          "owned_record_AST_id": "0x72580a548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x72580a548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x72580a548"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x72580a548",
+              "name": null,
+              "source_offset": 27,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7250e1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            51,
+            330,
+            336,
+            368,
+            374,
+            380,
+            415,
+            421,
+            461,
+            469,
+            478,
+            641,
+            647,
+            653,
+            715,
+            721,
+            1309
+          ],
+          "matching_expanded_identifier_occurrences": 17,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "F4",
+          "new": "CurvePointAccess",
+          "typedef_AST_id": "0x72580aa78",
+          "source_declaration_offset": 91,
+          "owned_record_AST_id": "0x72580a7d8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x72580a7d8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x72580a7d8"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x72580a7d8",
+              "name": null,
+              "source_offset": 62,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7250e1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            91,
+            796,
+            805,
+            1297,
+            5820
+          ],
+          "matching_expanded_identifier_occurrences": 5,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Obj",
+          "new": "ActorMoveAccess",
+          "typedef_AST_id": "0x7251b32a8",
+          "source_declaration_offset": 1069,
+          "owned_record_AST_id": "0x7251b2af0",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7251b2af0"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7251b2af0"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7251b2af0",
+              "name": null,
+              "source_offset": 962,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7250e1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            1069,
+            1121,
+            1606
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "St",
+          "new": "PositionMoveContext",
+          "typedef_AST_id": "0x7251b36c8",
+          "source_declaration_offset": 1133,
+          "owned_record_AST_id": "0x7251b3318",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7251b3318"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7251b3318"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7251b3318",
+              "name": null,
+              "source_offset": 1082,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7250e1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            1133,
+            1456,
+            1466
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Ctx",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0x7251b3b68",
+          "source_declaration_offset": 1187,
+          "owned_record_AST_id": "0x7251b3738",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7251b3738"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7251b3738"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7251b3738",
+              "name": null,
+              "source_offset": 1145,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7250e1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            1187,
+            1442
+          ],
+          "matching_expanded_identifier_occurrences": 2,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "W",
+          "new": "PositionMoveWork",
+          "typedef_AST_id": "0x7251b5668",
+          "source_declaration_offset": 1375,
+          "owned_record_AST_id": "0x7251b5050",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7251b5050"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7251b5050"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7251b5050",
+              "name": null,
+              "source_offset": 1284,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7250e1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            1375,
+            1502
+          ],
+          "matching_expanded_identifier_occurrences": 2,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "58e8326689756e2c23dd06d0553b6d5302d46c76854070561fd670463218b418",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_RunDisplacementTask",
+      "source_sha256": "9b109bd5020d5218f1d24293708addb2e696560ac4643f07178d0f8995a9e318",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "V",
+          "new": "FxVector3",
+          "typedef_AST_id": "0xc8f1b2768",
+          "source_declaration_offset": 51,
+          "owned_record_AST_id": "0xc8f1b2548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc8f1b2548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc8f1b2548"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xc8f1b2548",
+              "name": null,
+              "source_offset": 27,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xc8f0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            51,
+            854,
+            860,
+            866,
+            906,
+            914,
+            923,
+            2140
+          ],
+          "matching_expanded_identifier_occurrences": 8,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Fc",
+          "new": "CommandFlagsAccess",
+          "typedef_AST_id": "0xc8f1b8000",
+          "source_declaration_offset": 1425,
+          "owned_record_AST_id": "0xc8f1b7d70",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc8f1b7d70"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc8f1b7d70"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xc8f1b7d70",
+              "name": null,
+              "source_offset": 1393,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xc8f0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            1425,
+            1525
+          ],
+          "matching_expanded_identifier_occurrences": 2,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Obj",
+          "new": "ActorDisplacementAccess",
+          "typedef_AST_id": "0xc8f1b89f8",
+          "source_declaration_offset": 1564,
+          "owned_record_AST_id": "0xc8f1b8070",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc8f1b8070"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc8f1b8070"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xc8f1b8070",
+              "name": null,
+              "source_offset": 1437,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xc8f0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            1564,
+            1631,
+            3540
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "St",
+          "new": "DisplacementContext",
+          "typedef_AST_id": "0xc8f1b9478",
+          "source_declaration_offset": 1709,
+          "owned_record_AST_id": "0xc8f1b8cf8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc8f1b8cf8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc8f1b8cf8"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xc8f1b8cf8",
+              "name": null,
+              "source_offset": 1613,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xc8f0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            1709,
+            1967,
+            1977
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Ctx",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0xc8f1b9898",
+          "source_declaration_offset": 1763,
+          "owned_record_AST_id": "0xc8f1b94e8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc8f1b94e8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc8f1b94e8"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xc8f1b94e8",
+              "name": null,
+              "source_offset": 1721,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xc8f0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            1763,
+            1941
+          ],
+          "matching_expanded_identifier_occurrences": 2,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "8456fb092710bad96b7cf9448828c123a56261cd22d88a4e0b3798df2a0c59f3",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_RunWeaponTileAnimationTask",
+      "source_sha256": "a53832255a622c1f5d28f0cf5377621c79f69ad3b6746a05587837d7e0bbc9ff",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "P",
+          "new": "ActorCommandAccess",
+          "typedef_AST_id": "0x8dd8bac08",
+          "source_declaration_offset": 136,
+          "owned_record_AST_id": "0x8dd8ba828",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8dd8ba828"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8dd8ba828"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x8dd8ba828",
+              "name": "P",
+              "source_offset": 93,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8dd801008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            93,
+            136,
+            233
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Q",
+          "new": "CommandFlagsAccess",
+          "typedef_AST_id": "0x8dd8baec8",
+          "source_declaration_offset": 192,
+          "owned_record_AST_id": "0x8dd8bac78",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8dd8bac78"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8dd8bac78"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x8dd8ba9e0",
+              "name": "Q",
+              "source_offset": 126,
+              "completeDefinition": false,
+              "previousDecl": null,
+              "declaration_context": "0x8dd801008"
+            },
+            {
+              "id": "0x8dd8bac78",
+              "name": "Q",
+              "source_offset": 155,
+              "completeDefinition": true,
+              "previousDecl": "0x8dd8ba9e0",
+              "declaration_context": "0x8dd801008"
+            }
+          ],
+          "exact_previousDecl_edges": [
+            {
+              "edge": "previousDecl",
+              "new_record": "0x8dd8bac78",
+              "previous_record": "0x8dd8ba9e0"
+            }
+          ],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            126,
+            155,
+            192,
+            968
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "A",
+          "new": "WeaponTileAnimationContext",
+          "typedef_AST_id": "0x8dd8bb2f8",
+          "source_declaration_offset": 276,
+          "owned_record_AST_id": "0x8dd8baf38",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8dd8baf38"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8dd8baf38"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x8dd8baf38",
+              "name": "A",
+              "source_offset": 211,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8dd801008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            211,
+            276,
+            318,
+            912
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "S",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0x8dd8bb8b8",
+          "source_declaration_offset": 348,
+          "owned_record_AST_id": "0x8dd8bb368",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8dd8bb368"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8dd8bb368"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x8dd8bb368",
+              "name": "S",
+              "source_offset": 295,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8dd801008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            295,
+            348,
+            897
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "G",
+          "new": "BattleGateAccess",
+          "typedef_AST_id": "0x8dd8bbb98",
+          "source_declaration_offset": 408,
+          "owned_record_AST_id": "0x8dd8bb928",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8dd8bb928"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8dd8bb928"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x8dd8bb928",
+              "name": "G",
+              "source_offset": 367,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8dd801008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            367,
+            408,
+            633
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "9caa2ce4c50a4342de35f5d83ed7105fea405c0b9c999044eb3177483e206b00",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueueWeaponTileAnimation",
+      "source_sha256": "e8d2c174288c7e67c49b822ce92abe44a337e77016c634d924bb84a73e9d8ccb",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "T",
+          "new": "TaskCommandAccess",
+          "typedef_AST_id": "0xa011ae948",
+          "source_declaration_offset": 126,
+          "owned_record_AST_id": "0xa011ae548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa011ae548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa011ae548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xa011ae548",
+              "name": "T",
+              "source_offset": 35,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xa010d9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            35,
+            126,
+            224,
+            563
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "A",
+          "new": "WeaponTileAnimationContext",
+          "typedef_AST_id": "0xa011aeca8",
+          "source_declaration_offset": 213,
+          "owned_record_AST_id": "0xa011ae9b8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa011ae9b8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa011ae9b8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xa011ae9b8",
+              "name": "A",
+              "source_offset": 145,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xa010d9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            145,
+            213,
+            606
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "e9476053626d62fe012427f49e0cfe436d69bcce1892f1da3e8839e30f7516c2",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueueDisplacement",
+      "source_sha256": "e20211490d19d2b7ea8ee6d782fe2f4757d1feefb04e1fcae90014618b3904ae",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "T",
+          "new": "TaskCommandAccess",
+          "typedef_AST_id": "0xb031ba948",
+          "source_declaration_offset": 126,
+          "owned_record_AST_id": "0xb031ba548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb031ba548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb031ba548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb031ba548",
+              "name": "T",
+              "source_offset": 35,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb030bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            35,
+            126,
+            249,
+            510
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "A",
+          "new": "DisplacementContext",
+          "typedef_AST_id": "0xb031bad68",
+          "source_declaration_offset": 238,
+          "owned_record_AST_id": "0xb031ba9b8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb031ba9b8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb031ba9b8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb031ba9b8",
+              "name": "A",
+              "source_offset": 145,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb030bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            145,
+            238,
+            553
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "180ad10bc79cdc2260b47c5b077771f267a6a43a5274f2dcc71491844ea6c827",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_RunPairedFadeInTask",
+      "source_sha256": "f91b08d440eae26857a3d6128f5d56dbce038430dc499adea44d8fbf4b2d1d23",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "Q",
+          "new": "CommandFlagsAccess",
+          "typedef_AST_id": "0xb1d1b27b8",
+          "source_declaration_offset": 100,
+          "owned_record_AST_id": "0xb1d1b2548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb1d1b2548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb1d1b2548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb1d1b2548",
+              "name": "Q",
+              "source_offset": 63,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb1d0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            63,
+            100,
+            210
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "O",
+          "new": "SecondaryActorPositionAccess",
+          "typedef_AST_id": "0xb1d1b2dd8",
+          "source_declaration_offset": 220,
+          "owned_record_AST_id": "0xb1d1b2828",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb1d1b2828"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb1d1b2828"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb1d1b2828",
+              "name": "O",
+              "source_offset": 119,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb1d0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            119,
+            220,
+            354,
+            584,
+            640,
+            757,
+            836
+          ],
+          "matching_expanded_identifier_occurrences": 7,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "P",
+          "new": "ReferenceActorPositionAccess",
+          "typedef_AST_id": "0xb1d1b3118",
+          "source_declaration_offset": 302,
+          "owned_record_AST_id": "0xb1d1b2e48",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb1d1b2e48"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb1d1b2e48"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb1d1b2e48",
+              "name": "P",
+              "source_offset": 239,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb1d0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            239,
+            302,
+            343,
+            708
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "A",
+          "new": "PairedFadeContext",
+          "typedef_AST_id": "0xb1d1b36c8",
+          "source_declaration_offset": 389,
+          "owned_record_AST_id": "0xb1d1b3188",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb1d1b3188"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb1d1b3188"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb1d1b3188",
+              "name": "A",
+              "source_offset": 321,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb1d0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            321,
+            389,
+            431,
+            1110
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "S",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0xb1d1b3c88",
+          "source_declaration_offset": 461,
+          "owned_record_AST_id": "0xb1d1b3738",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb1d1b3738"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb1d1b3738"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb1d1b3738",
+              "name": "S",
+              "source_offset": 408,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb1d0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            408,
+            461,
+            989
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "V",
+          "new": "ActorPositionTriple",
+          "typedef_AST_id": "0xb1d1b3f18",
+          "source_declaration_offset": 503,
+          "owned_record_AST_id": "0xb1d1b3cf8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb1d1b3cf8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb1d1b3cf8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb1d1b3cf8",
+              "name": "V",
+              "source_offset": 480,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb1d0dd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            480,
+            503,
+            1016,
+            1100,
+            1495,
+            1645,
+            2218
+          ],
+          "matching_expanded_identifier_occurrences": 7,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "3e86cb6d444980fc0cf263379dd3d52e2cd29de630d90144f0da95f5896b7c77",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_RunPairedFadeRelocationTask",
+      "source_sha256": "a36540084d0994cff75a594b910e6f41a159bfe6c51c6faedf291328e00255c7",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "Q",
+          "new": "CommandFlagsAccess",
+          "typedef_AST_id": "0xab717a7b8",
+          "source_declaration_offset": 72,
+          "owned_record_AST_id": "0xab717a548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xab717a548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xab717a548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xab717a548",
+              "name": "Q",
+              "source_offset": 35,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xab70b9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            35,
+            72,
+            182
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "O",
+          "new": "SecondaryActorPositionAccess",
+          "typedef_AST_id": "0xab717add8",
+          "source_declaration_offset": 192,
+          "owned_record_AST_id": "0xab717a828",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xab717a828"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xab717a828"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xab717a828",
+              "name": "O",
+              "source_offset": 91,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xab70b9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            91,
+            192,
+            376,
+            539,
+            600
+          ],
+          "matching_expanded_identifier_occurrences": 5,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "P",
+          "new": "ReferenceActorPositionAccess",
+          "typedef_AST_id": "0xab717b118",
+          "source_declaration_offset": 274,
+          "owned_record_AST_id": "0xab717ae48",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xab717ae48"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xab717ae48"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xab717ae48",
+              "name": "P",
+              "source_offset": 211,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xab70b9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            211,
+            274,
+            365
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "V",
+          "new": "ActorPositionTriple",
+          "typedef_AST_id": "0xab717b3a8",
+          "source_declaration_offset": 324,
+          "owned_record_AST_id": "0xab717b188",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xab717b188"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xab717b188"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xab717b188",
+              "name": "V",
+              "source_offset": 293,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xab70b9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            293,
+            324,
+            387,
+            879,
+            1144,
+            1509
+          ],
+          "matching_expanded_identifier_occurrences": 6,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "A",
+          "new": "PairedFadeContext",
+          "typedef_AST_id": "0xab717b968",
+          "source_declaration_offset": 418,
+          "owned_record_AST_id": "0xab717b418",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xab717b418"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xab717b418"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xab717b418",
+              "name": "A",
+              "source_offset": 343,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xab70b9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            343,
+            418,
+            460,
+            834
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "S",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0xab717bf28",
+          "source_declaration_offset": 490,
+          "owned_record_AST_id": "0xab717b9d8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xab717b9d8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xab717b9d8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xab717b9d8",
+              "name": "S",
+              "source_offset": 437,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xab70b9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            437,
+            490,
+            819
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "bda188e37f1c71072390d89a30c5588dec49f6c33d0afb794d4f19d78e660783",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueuePairedFadeTransition",
+      "source_sha256": "65bffdf9fc1280157556acdfde684bd2cee0bfda2171977a48d38d5861e8a05d",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "T",
+          "new": "TaskCommandAccess",
+          "typedef_AST_id": "0x82717a948",
+          "source_declaration_offset": 126,
+          "owned_record_AST_id": "0x82717a548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x82717a548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x82717a548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x82717a548",
+              "name": "T",
+              "source_offset": 35,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8270b9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            35,
+            126,
+            279,
+            636
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "V",
+          "new": "ActorPositionTriple",
+          "typedef_AST_id": "0x82717abd8",
+          "source_declaration_offset": 168,
+          "owned_record_AST_id": "0x82717a9b8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x82717a9b8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x82717a9b8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x82717a9b8",
+              "name": "V",
+              "source_offset": 145,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8270b9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            145,
+            168,
+            237,
+            572
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "R",
+          "new": "PairedFadeContext",
+          "typedef_AST_id": "0x82717b020",
+          "source_declaration_offset": 268,
+          "owned_record_AST_id": "0x82717ac48",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x82717ac48"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x82717ac48"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x82717ac48",
+              "name": "R",
+              "source_offset": 187,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8270b9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            187,
+            268,
+            373,
+            603
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "02d2c01916cdf635b0a5c7a964a282ea1ced42e8109140ad5e5a258d9b531a53",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_RunAnimationSwitchFadeTask",
+      "source_sha256": "05e2f4e9e2a2ecaa3ca18271bf578ed20d216d72223614be3a4f1de50ae7af26",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "O",
+          "new": "ActorSwitchFadeAccess",
+          "typedef_AST_id": "0x9538a6b98",
+          "source_declaration_offset": 175,
+          "owned_record_AST_id": "0x9538a6548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9538a6548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9538a6548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x9538a6548",
+              "name": "O",
+              "source_offset": 61,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x9530bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            61,
+            175,
+            217
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "X",
+          "new": "AnimationSwitchContext",
+          "typedef_AST_id": "0x9538a7178",
+          "source_declaration_offset": 283,
+          "owned_record_AST_id": "0x9538a6c08",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9538a6c08"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9538a6c08"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x9538a6c08",
+              "name": "X",
+              "source_offset": 194,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x9530bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            194,
+            283,
+            325,
+            416
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "S",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0x9538a7738",
+          "source_declaration_offset": 355,
+          "owned_record_AST_id": "0x9538a71e8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9538a71e8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9538a71e8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x9538a71e8",
+              "name": "S",
+              "source_offset": 302,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x9530bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            302,
+            355,
+            401
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "e56ada4fa6cd3cdb2fcaf63cf8208d11d5881c5cfca4e9386846a196fd19543e",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_RunTintedAnimationSwitchTask",
+      "source_sha256": "7cde6e56d08a2c99d22cf6e463de64d2b336379b143d98de2025182d019bfdc2",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "O",
+          "new": "ActorAnimationSwitchAccess",
+          "typedef_AST_id": "0x9e118e968",
+          "source_declaration_offset": 110,
+          "owned_record_AST_id": "0x9e118e548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9e118e548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9e118e548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x9e118e548",
+              "name": "O",
+              "source_offset": 35,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x9e10d1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            35,
+            110,
+            151,
+            399,
+            562,
+            606,
+            638,
+            694,
+            781,
+            843,
+            899
+          ],
+          "matching_expanded_identifier_occurrences": 11,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "X",
+          "new": "AnimationSwitchContext",
+          "typedef_AST_id": "0x9e118ef68",
+          "source_declaration_offset": 239,
+          "owned_record_AST_id": "0x9e118e9d8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9e118e9d8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9e118e9d8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x9e118e9d8",
+              "name": "X",
+              "source_offset": 129,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x9e10d1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            129,
+            239,
+            281,
+            354,
+            996
+          ],
+          "matching_expanded_identifier_occurrences": 5,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "S",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0x9e118f548",
+          "source_declaration_offset": 311,
+          "owned_record_AST_id": "0x9e118f000",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9e118f000"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9e118f000"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x9e118f000",
+              "name": "S",
+              "source_offset": 258,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x9e10d1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            258,
+            311,
+            981
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Tk",
+          "new": "TaskDataAccess",
+          "typedef_AST_id": "0x9e118f7d8",
+          "source_declaration_offset": 363,
+          "owned_record_AST_id": "0x9e118f5b8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x9e118f5b8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x9e118f5b8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x9e118f5b8",
+              "name": "Tk",
+              "source_offset": 330,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x9e10d1008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            330,
+            363,
+            422,
+            1220
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "06dc6c191bb3246f2d62cb025fa11141f28ba7528b7e32b5b146c4d5b4dfe6da",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_RunShrinkingAnimationSwitchTask",
+      "source_sha256": "84601de0045fe876aa965c7a9e95c8e27c478293cd0b39009141dcaeefa47548",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "Q",
+          "new": "CommandFlagsAccess",
+          "typedef_AST_id": "0x75b8e67b8",
+          "source_declaration_offset": 72,
+          "owned_record_AST_id": "0x75b8e6548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x75b8e6548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x75b8e6548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x75b8e6548",
+              "name": "Q",
+              "source_offset": 35,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x75b809008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            35,
+            72,
+            392
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "X",
+          "new": "AnimationSwitchContext",
+          "typedef_AST_id": "0x75b8e6d38",
+          "source_declaration_offset": 170,
+          "owned_record_AST_id": "0x75b8e6828",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x75b8e6828"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x75b8e6828"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x75b8e6828",
+              "name": "X",
+              "source_offset": 92,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x75b809008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            92,
+            170,
+            212,
+            285,
+            775
+          ],
+          "matching_expanded_identifier_occurrences": 5,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "S",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0x75b8e7308",
+          "source_declaration_offset": 242,
+          "owned_record_AST_id": "0x75b8e6da8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x75b8e6da8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x75b8e6da8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x75b8e6da8",
+              "name": "S",
+              "source_offset": 189,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x75b809008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            189,
+            242,
+            760
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Tk",
+          "new": "TaskDataAccess",
+          "typedef_AST_id": "0x75b8e7598",
+          "source_declaration_offset": 294,
+          "owned_record_AST_id": "0x75b8e7378",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x75b8e7378"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x75b8e7378"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x75b8e7378",
+              "name": "Tk",
+              "source_offset": 261,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x75b809008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            261,
+            294,
+            490,
+            879
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "P",
+          "new": "ActorScaleAccess",
+          "typedef_AST_id": "0x75b8e7e38",
+          "source_declaration_offset": 479,
+          "owned_record_AST_id": "0x75b8e7608",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x75b8e7608"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x75b8e7608"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x75b8e6938",
+              "name": "P",
+              "source_offset": 121,
+              "completeDefinition": false,
+              "previousDecl": null,
+              "declaration_context": "0x75b809008"
+            },
+            {
+              "id": "0x75b8e7608",
+              "name": "P",
+              "source_offset": 314,
+              "completeDefinition": true,
+              "previousDecl": "0x75b8e6938",
+              "declaration_context": "0x75b809008"
+            }
+          ],
+          "exact_previousDecl_edges": [
+            {
+              "edge": "previousDecl",
+              "new_record": "0x75b8e7608",
+              "previous_record": "0x75b8e6938"
+            }
+          ],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            121,
+            314,
+            479
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "d9ff3f41146f7ff9d7a1f22152c31cbc52bd72d6cbb252736055b13acf9282b3",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_RunStretchingAnimationSwitchTask",
+      "source_sha256": "61cd7c89ffcc0b2b5a5f9fb43a239a729754cc863f8862df66acd0089a2247df",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "Q",
+          "new": "CommandFlagsAccess",
+          "typedef_AST_id": "0xb8151a7b8",
+          "source_declaration_offset": 72,
+          "owned_record_AST_id": "0xb8151a548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb8151a548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb8151a548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb8151a548",
+              "name": "Q",
+              "source_offset": 35,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb81035008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            35,
+            72,
+            392
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "X",
+          "new": "AnimationSwitchContext",
+          "typedef_AST_id": "0xb8151ad38",
+          "source_declaration_offset": 170,
+          "owned_record_AST_id": "0xb8151a828",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb8151a828"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb8151a828"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb8151a828",
+              "name": "X",
+              "source_offset": 92,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb81035008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            92,
+            170,
+            212,
+            285,
+            755
+          ],
+          "matching_expanded_identifier_occurrences": 5,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "S",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0xb8151b308",
+          "source_declaration_offset": 242,
+          "owned_record_AST_id": "0xb8151ada8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb8151ada8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb8151ada8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb8151ada8",
+              "name": "S",
+              "source_offset": 189,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb81035008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            189,
+            242,
+            740
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Tk",
+          "new": "TaskDataAccess",
+          "typedef_AST_id": "0xb8151b598",
+          "source_declaration_offset": 294,
+          "owned_record_AST_id": "0xb8151b378",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb8151b378"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb8151b378"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb8151b378",
+              "name": "Tk",
+              "source_offset": 261,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xb81035008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            261,
+            294,
+            490,
+            848
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "P",
+          "new": "ActorScaleAccess",
+          "typedef_AST_id": "0xb8151be38",
+          "source_declaration_offset": 479,
+          "owned_record_AST_id": "0xb8151b608",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xb8151b608"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xb8151b608"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xb8151a938",
+              "name": "P",
+              "source_offset": 121,
+              "completeDefinition": false,
+              "previousDecl": null,
+              "declaration_context": "0xb81035008"
+            },
+            {
+              "id": "0xb8151b608",
+              "name": "P",
+              "source_offset": 314,
+              "completeDefinition": true,
+              "previousDecl": "0xb8151a938",
+              "declaration_context": "0xb81035008"
+            }
+          ],
+          "exact_previousDecl_edges": [
+            {
+              "edge": "previousDecl",
+              "new_record": "0xb8151b608",
+              "previous_record": "0xb8151a938"
+            }
+          ],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            121,
+            314,
+            479
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "cf2de57f49f799df7af7b2857e92acc9209ba8f9229cf755afc43fde2c7058ef",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueueScaledAnimationSwitch",
+      "source_sha256": "a551a6c601f76b0388302f61876ebf87ebd4383c9c06ecfaf8a5ab086ca550ef",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "T",
+          "new": "TaskCommandAccess",
+          "typedef_AST_id": "0xa6d142948",
+          "source_declaration_offset": 126,
+          "owned_record_AST_id": "0xa6d142548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa6d142548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa6d142548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xa6d142548",
+              "name": "T",
+              "source_offset": 35,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xa6d049008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            35,
+            126,
+            240,
+            615
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "A",
+          "new": "AnimationSwitchContext",
+          "typedef_AST_id": "0xa6d142d08",
+          "source_declaration_offset": 229,
+          "owned_record_AST_id": "0xa6d1429b8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xa6d1429b8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xa6d1429b8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xa6d1429b8",
+              "name": "A",
+              "source_offset": 145,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xa6d049008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            145,
+            229,
+            334,
+            605
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "57f888929853585a9e810c0ce38fdf0f0f22088240f6068a2c98a2159f5a8aa9",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueuePositionMove",
+      "source_sha256": "045a35f705310fe22fc6375aa3a7471c4fd9a3df803b8f3f0b22561e1259c034",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "T",
+          "new": "TaskCommandAccess",
+          "typedef_AST_id": "0x733196948",
+          "source_declaration_offset": 126,
+          "owned_record_AST_id": "0x733196548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x733196548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x733196548"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x733196548",
+              "name": "T",
+              "source_offset": 35,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7330bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            35,
+            126,
+            224,
+            476
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "A",
+          "new": "PositionMoveContext",
+          "typedef_AST_id": "0x733196ca8",
+          "source_declaration_offset": 213,
+          "owned_record_AST_id": "0x7331969b8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7331969b8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7331969b8"
+            }
+          ],
+          "physical_linked_tag": true,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7331969b8",
+              "name": "A",
+              "source_offset": 145,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7330bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            145,
+            213,
+            318,
+            519
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "340267a1212fa23580d9012ef0b84561b63ba371e8c0cf03356c2acab3fc4738",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "BattleScriptNative_MoveUnitActorToTile",
+      "source_sha256": "a0f608831b7e5840cba7b47806e84811f10313a4892762fcc67730d6c1035383",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "S",
+          "new": "ScriptArgumentAccess",
+          "typedef_AST_id": "0x8cd1967b8",
+          "source_declaration_offset": 63,
+          "owned_record_AST_id": "0x8cd196548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8cd196548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8cd196548"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x8cd196548",
+              "name": null,
+              "source_offset": 27,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8cd0bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            63,
+            629
+          ],
+          "matching_expanded_identifier_occurrences": 2,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "H",
+          "new": "ActorHorizontalPositionAccess",
+          "typedef_AST_id": "0x8cd196c08",
+          "source_declaration_offset": 129,
+          "owned_record_AST_id": "0x8cd196828",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8cd196828"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8cd196828"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x8cd196828",
+              "name": null,
+              "source_offset": 74,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8cd0bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            129,
+            361,
+            509,
+            675
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "V",
+          "new": "FxVector3",
+          "typedef_AST_id": "0x8cd196e98",
+          "source_declaration_offset": 164,
+          "owned_record_AST_id": "0x8cd196c78",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8cd196c78"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8cd196c78"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x8cd196c78",
+              "name": null,
+              "source_offset": 140,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8cd0bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            164,
+            420,
+            425,
+            661
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "T",
+          "new": "TaskYieldAccess",
+          "typedef_AST_id": "0x8cd197348",
+          "source_declaration_offset": 217,
+          "owned_record_AST_id": "0x8cd196f08",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x8cd196f08"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x8cd196f08"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x8cd196f08",
+              "name": null,
+              "source_offset": 175,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x8cd0bd008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            217,
+            1331
+          ],
+          "matching_expanded_identifier_occurrences": 2,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "df64c7b52e83f99e8e8ec251feeddc94c51399152697f75e8c60c4daba7a33c9",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueuePositionMoveByUnit",
+      "source_sha256": "6e8ab916d82c0c8275e5d38e7e269a811bc2dbf2a62f83222da8fa560cb2fdae",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "a6d6e3a2ad24f548247420f1b158d417b7a7d60d67429b84675148e85e1f7bc5",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueueScaledAnimationSwitchByUnit",
+      "source_sha256": "f65827d36cafaa0a045df0cdba36c274ad1f40e60ee248bf2edb1c1351b22f74",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "fa7d133be87315994a55f960ddf6575e98eac4571d697573d6e974a99e842dd5",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueueWeaponTileAnimationByUnit",
+      "source_sha256": "9587ad2c3ad566c6a7b2b5c7c6f4a0ef05c0c2a1159e140d2c22f5dae3d2c8fd",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "2ea0814363f8916229720267daa0d0b21d1625028b0c762fc61500ef788164d5",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueueDisplacementByUnit",
+      "source_sha256": "a182b1ae757a82ef9f48f2ac9c2a36e2ff99a73cd2317ff0b83cf3b2e5f872cd",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "39c2e02949885430380d461f19f23d3dd48616fc0cf1c577b018ccbd422b89c6",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "UnitActor_QueueDisplacementCallbackByUnit",
+      "source_sha256": "192c082ca4dc80b5a26d25f0958c6806291f866af52092938ef4df1f411f9e3d",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "90855747af5f65d702287d5fa46868c1e295d812a88f38b7dbca4feff4bdb61f",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "BattleVisual_CreateActorRenderCopies",
+      "source_sha256": "ee62e3a25d1acd17b526e53b912486185c10bbc768b6043373367cac1da06c6c",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "E",
+          "new": "LinkedUnitAccess",
+          "typedef_AST_id": "0x7035d6818",
+          "source_declaration_offset": 71,
+          "owned_record_AST_id": "0x7035d6548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7035d6548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7035d6548"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7035d6548",
+              "name": null,
+              "source_offset": 28,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7034d9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            71,
+            422,
+            453,
+            476,
+            1118
+          ],
+          "matching_expanded_identifier_occurrences": 5,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Q",
+          "new": "RenderCopyNodeAccess",
+          "typedef_AST_id": "0x7035d70a8",
+          "source_declaration_offset": 219,
+          "owned_record_AST_id": "0x7035d6888",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7035d6888"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7035d6888"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7035d6888",
+              "name": null,
+              "source_offset": 82,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7034d9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            219,
+            582,
+            1128
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "V3s",
+          "new": "PositionTriple",
+          "typedef_AST_id": "0x7035d7338",
+          "source_declaration_offset": 254,
+          "owned_record_AST_id": "0x7035d7118",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7035d7118"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7035d7118"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7035d7118",
+              "name": null,
+              "source_offset": 230,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7034d9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            254,
+            1550,
+            1568
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "O",
+          "new": "BattleVisualCopyListAccess",
+          "typedef_AST_id": "0x7035d7698",
+          "source_declaration_offset": 311,
+          "owned_record_AST_id": "0x7035d73a8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7035d73a8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7035d73a8"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7035d73a8",
+              "name": null,
+              "source_offset": 267,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7034d9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            311,
+            1074
+          ],
+          "matching_expanded_identifier_occurrences": 2,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "Z",
+          "new": "UnitLinkContextAccess",
+          "typedef_AST_id": "0x7035d7978",
+          "source_declaration_offset": 356,
+          "owned_record_AST_id": "0x7035d7708",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0x7035d7708"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0x7035d7708"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0x7035d7708",
+              "name": null,
+              "source_offset": 322,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0x7034d9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            356,
+            439,
+            470,
+            1080
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "8fb8fe4c6211223bba2261b72924ec882c27b81187208b0eb5e69ea8f122533e",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    },
+    {
+      "owner": "BattleVisual_QueueActorRenderCopyTransition",
+      "source_sha256": "aaba1ac550580702b760cd19d18e7aeda96863750656e7428dcc4fb8aafa6d66",
+      "source_macro_definitions": 0,
+      "selected_typedefs": [
+        {
+          "old": "N",
+          "new": "RenderCopyTransitionAccess",
+          "typedef_AST_id": "0xc41192988",
+          "source_declaration_offset": 89,
+          "owned_record_AST_id": "0xc41192548",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc41192548"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc41192548"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xc41192548",
+              "name": null,
+              "source_offset": 28,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xc410d9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            89,
+            434,
+            793,
+            1525
+          ],
+          "matching_expanded_identifier_occurrences": 4,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        },
+        {
+          "old": "O",
+          "new": "BattleVisualTransitionAccess",
+          "typedef_AST_id": "0xc41193158",
+          "source_declaration_offset": 195,
+          "owned_record_AST_id": "0xc41192cd8",
+          "actual_ownedTagDecl_RecordType_links": [
+            {
+              "edge": "ownedTagDecl",
+              "parent_kind": "ElaboratedType",
+              "record_id": "0xc41192cd8"
+            },
+            {
+              "edge": "decl",
+              "parent_kind": "RecordType",
+              "record_id": "0xc41192cd8"
+            }
+          ],
+          "physical_linked_tag": false,
+          "associated_record_redeclarations": [
+            {
+              "id": "0xc41192cd8",
+              "name": null,
+              "source_offset": 145,
+              "completeDefinition": true,
+              "previousDecl": null,
+              "declaration_context": "0xc410d9008"
+            }
+          ],
+          "exact_previousDecl_edges": [],
+          "unique_ordinary_declaration_except_explicit_connected_tags": true,
+          "source_identifier_offsets": [
+            195,
+            451,
+            694
+          ],
+          "matching_expanded_identifier_occurrences": 3,
+          "all_occurrences_ordinary_not_macro": true,
+          "definition_free_capture_tokens": [],
+          "macro_invocation_arguments": [],
+          "macro_expansion_target_conflicts": []
+        }
+      ],
+      "all_base_reference_macro_expansions": 0,
+      "existing_tokens_sha256": "e037d877dd84ea07fca136070681ded68b677f91b3a7b7305493a68fa01d9e8c",
+      "all_other_macro_and_header_bytes_must_remain_exact": true
+    }
+  ],
+  "selected_owners": 24,
+  "selected_typedefs": 69,
+  "associated_physical_RecordDecl_tags": 48,
+  "selected_fields": 174,
+  "source_macro_definitions": 0,
+  "header_macro_definitions": 4,
+  "selected_free_type_tokens_in_definitions": 0,
+  "selected_type_invocation_or_expansion_tokens": 0,
+  "selected_macro_definition_identifier_edits_authorized": 0,
+  "all_existing_macro_spellings_formals_operators_constants_free_captures_exact_required": true,
+  "previous_SS_exception_not_reused": true,
+  "selected_plan_sha256": "1288bfdcc79732bd6245183ebf9e29f1226cbe1ed56700e815fb065992c48857",
+  "header_sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+  "new_proposals": false,
+  "new_compiler_commands": 0,
+  "script_sha256": "8d23fd18f4421d50c7bba27632e3714d51292616a8d6b1a75072cab6382e2dcc"
+}

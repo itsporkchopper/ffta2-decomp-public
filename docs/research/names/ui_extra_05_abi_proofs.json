@@ -1,0 +1,321 @@
+{
+  "status": "PASS_PRIMARY_PHYSICAL_REGISTERS_LAYOUT_AND_RETAINED_LIMITS",
+  "critical_windows": [
+    {
+      "name": "SaveData_GetSecondaryBlock",
+      "module": "main",
+      "start": "0x208333c",
+      "words": [
+        "0xe59f0000",
+        "0xe12fff1e",
+        "0x2129aa0"
+      ],
+      "sha256": "d48677ea72f42fc0e99e86fbf06961b6d88b3fef4b6fb384aba311937f67e2a3",
+      "meaning": "LDR r0 literal gSecondarySaveBlock; BX lr. Incoming r0 is ignored by actual definition, not inferred from void prototype.",
+      "complete_source": "ui_extra_05_models/src/main/SaveData_GetSecondaryBlock.c",
+      "complete_source_sha256": "5973079f6386977e31cd54b612fac03d3177cda97f3820a24de3e05aedaee956"
+    },
+    {
+      "name": "func_020bca7c",
+      "module": "main",
+      "start": "0x20bca7c",
+      "words": [
+        "0xe59fc000",
+        "0xe12fff1c",
+        "0x208333c"
+      ],
+      "sha256": "b2d8b424191b848619434e688c20bfc32e33cf611579b93716cb7073feb1ff52",
+      "meaning": "Literal LDR ip/BX ip tail to0208333c; exact C void declaration remains.",
+      "complete_source": "ui_extra_05_models/src/main/func_020bca7c.c",
+      "complete_source_sha256": "c823a14e945686f78512095fc7cd43fa416c8deeab8ddb0b2e7fec060d41d951"
+    },
+    {
+      "name": "func_020bcb88",
+      "module": "main",
+      "start": "0x20bcb88",
+      "words": [
+        "0xe92d4008",
+        "0xebffffba",
+        "0xe2800fe3",
+        "0xe2800a01",
+        "0xe8bd8008"
+      ],
+      "sha256": "912b1545f82ae1f6d3883b41179f4933f35c4a453286df1fe9f52fa31b4b5121",
+      "meaning": "Calls wrapper then adds0x38c+0x1000 to returned block address; no incoming selector survives the getter.",
+      "complete_source": "ui_extra_05_models/src/main/func_020bcb88.c",
+      "complete_source_sha256": "f8df430d71ccf554b0c12d292f4eabc3f7c87411faecae853c852242af87b416"
+    },
+    {
+      "name": "func_02096ef0",
+      "module": "main",
+      "start": "0x2096ef0",
+      "words": [
+        "0xe92d4008",
+        "0xeb009723",
+        "0xe5d0100c",
+        "0xe3510000",
+        "0xa000002",
+        "0xe1a00001",
+        "0xeb008fa7",
+        "0xe8bd8008",
+        "0xe5d0000d",
+        "0xe3500000",
+        "0x3a00000",
+        "0x8bd8008",
+        "0xeb008fab",
+        "0xe8bd8008"
+      ],
+      "sha256": "55e492a64a42bff4b2cd6d2564f1a39cd76cefbc19c777d4cb7a57bb7df798fd",
+      "meaning": "Loads byte+0xc and explicitly moves it into r0 for template branch; fallback loads byte+0xd into r0 and BLs type-name getter despite zero C operands.",
+      "complete_source": "ui_extra_05_models/src/main/func_02096ef0.c",
+      "complete_source_sha256": "3983ac177d37aeca6bee99d80b8908ef140c027d6f66a713d1c6cec9045d1fe0"
+    },
+    {
+      "name": "UnitTemplate_GetNameString",
+      "module": "main",
+      "start": "0x20badac",
+      "words": [
+        "0xe92d4008",
+        "0xeb00408e",
+        "0xe3500000",
+        "0x3a00000",
+        "0x8bd8008",
+        "0xe1d001b0",
+        "0xe3a01000",
+        "0xe1a02001",
+        "0xebff28c9",
+        "0xe8bd8008"
+      ],
+      "sha256": "5b44adb0d6f78325a9377daeb8428a5205a7e05dc359ff2ff4a7c30c253269eb",
+      "meaning": "Incoming r0 is preserved to UnitTemplate_GetData through void declarations; nonNULL template record u16+0x10 becomes Msg_GetString r0, r1/r2 zero.",
+      "complete_source": "ui_extra_05_models/src/main/UnitTemplate_GetNameString.c",
+      "complete_source_sha256": "bf0c90831450760ab657fa12165ca1ea97493add0b871481805bd27ebf05c149"
+    },
+    {
+      "name": "UnitType_GetNameString",
+      "module": "main",
+      "start": "0x20badd4",
+      "words": [
+        "0xe92d4008",
+        "0xe1a01000",
+        "0xe3a00000",
+        "0xe3a0204d",
+        "0xebffeaef",
+        "0xe1a00800",
+        "0xe3a01000",
+        "0xe1a02001",
+        "0xe1a00820",
+        "0xebff28be",
+        "0xe8bd8008"
+      ],
+      "sha256": "8cddd29a3e7450375f8e24432302cc299316d7c8704c67894639321ebb96236d",
+      "meaning": "Moves incoming type r0 into r1, sets r0=0/r2=0x4d for UnitData_GetProperty; narrows returned value to u16 before Msg_GetString.",
+      "complete_source": "ui_extra_05_models/src/main/UnitType_GetNameString.c",
+      "complete_source_sha256": "15c3e76cc78e5cdc30b74fdd14ff2a33847f310813258c70a7c51041e666a497"
+    },
+    {
+      "name": "func_0204aa58",
+      "module": "main",
+      "start": "0x204aa58",
+      "words": [
+        "0xe20100ff",
+        "0xe12fff1e"
+      ],
+      "sha256": "cf23aa886ae6c9221abac0ff6bcc683c60df13929e18a665de73a43b36c4573d",
+      "meaning": "Returns low8 second argument; first control-code operand unused.",
+      "complete_source": "ui_extra_05_models/src/main/func_0204aa58.c",
+      "complete_source_sha256": "b24e9f953bfe501fea28719ee61c6a4657563c223bf5a632b766c0534006d4b5"
+    },
+    {
+      "name": "func_ov000_01ffcf68",
+      "module": "ov000",
+      "start": "0x1ffcf68",
+      "words": [
+        "0xe59f0024",
+        "0xe5d01000",
+        "0xe2812001",
+        "0xe20210ff",
+        "0xe3510040",
+        "0xe5c02000",
+        "0x3a01021",
+        "0x5c01000",
+        "0xe59f0004",
+        "0xe5d00000",
+        "0xe12fff1e",
+        "0x27e0058"
+      ],
+      "sha256": "51b07ba8623f5bff56290dbea63e90b60ecfa876de0a09d0b03c00bf105e244c",
+      "meaning": "Qualified ov000 u8 increment; comparison is after low8 normalization, exactly64 maps33, final u8 result loaded again.",
+      "complete_source": "ui_extra_05_models/src/ov000/func_ov000_01ffcf68.c",
+      "complete_source_sha256": "8a5dc8cd5be920cbda2f93490b8227a5ffcc92728e09303b20b730fa417bf67f"
+    },
+    {
+      "name": "func_020dea24",
+      "module": "main",
+      "start": "0x20dea24",
+      "words": [
+        "0xe3500000",
+        "0x3a00000",
+        "0x12fff1e",
+        "0xe5900088",
+        "0xe1a00700",
+        "0xe1b00fc0",
+        "0x3a00001",
+        "0x13a00000",
+        "0xe12fff1e"
+      ],
+      "sha256": "af3c8b5a927285219f4cab7573315e63d3afd6df72cbc7e13361048f0fce2263",
+      "meaning": "Actual word0x88 shifted/sign-extracted at bit17; NULL0, clear bit17 returns1.",
+      "complete_source": "ui_extra_05_models/src/main/func_020dea24.c",
+      "complete_source_sha256": "df913d44e4801e0bbc6107d507daf224dc05d474d4135c847ba09b0bd2f7376a"
+    },
+    {
+      "name": "func_020dea48",
+      "module": "main",
+      "start": "0x20dea48",
+      "words": [
+        "0xe92d4010",
+        "0xe1b04000",
+        "0x8bd8010",
+        "0xe5942088",
+        "0xe1a02702",
+        "0xe1b02fc2",
+        "0x18bd8010",
+        "0xe3510000",
+        "0xa00000a",
+        "0xe3a01000",
+        "0xebff4f35",
+        "0xe1a00004",
+        "0xebff4ef6",
+        "0xe1a00004",
+        "0xebfffee5",
+        "0xe5940088",
+        "0xe3800802",
+        "0xe3c00701",
+        "0xe5840088",
+        "0xea000000",
+        "0xebff4eee",
+        "0xe5940088",
+        "0xe3c00801",
+        "0xe5840088",
+        "0xe8bd8010"
+      ],
+      "sha256": "56237f754668a1d347a92649228742c1ce69115d2efbfd2edec570546e3301f8",
+      "meaning": "Actual force/nonforce hide paths differ: force clears text and sets inactive bit17/clears18; both clear16. No visibility equivalence asserted.",
+      "complete_source": "ui_extra_05_models/src/main/func_020dea48.c",
+      "complete_source_sha256": "7548b1ba0bad479c10a217fd34859d65baf2f1f3c5a1010f9d61fe418452f7be"
+    },
+    {
+      "name": "func_02085960",
+      "module": "main",
+      "start": "0x2085960",
+      "words": [
+        "0xe92d4070",
+        "0xe3a0500a",
+        "0xe1a06000",
+        "0xe1a04005",
+        "0xea000009",
+        "0xe1a00004",
+        "0xe1a01005",
+        "0xebffffea",
+        "0xe1a01000",
+        "0xe1a00006",
+        "0xebfe516e",
+        "0xe3500000",
+        "0x12850001",
+        "0x18bd8070",
+        "0xe2455001",
+        "0xe3550001",
+        "0x2afffff3",
+        "0xe3a00001",
+        "0xe8bd8070"
+      ],
+      "sha256": "de4aafcadfe0a33516c4212d4fbfee6625da35d95d7f0cf5340fc13d22e04547",
+      "meaning": "Unsigned powers/division and exponent10-downward loop preserved; no ideal decimal-width correction.",
+      "complete_source": "ui_extra_05_models/src/main/func_02085960.c",
+      "complete_source_sha256": "b299d553d429801de82e8ff6719876e51c2cf9a46151e51cf3b8a22e1a5b9631"
+    },
+    {
+      "name": "func_020fa74c",
+      "module": "main",
+      "start": "0x20fa74c",
+      "words": [
+        "0xe92d4038",
+        "0xe24dd018",
+        "0xe1a05000",
+        "0xe1a04001",
+        "0xe28d0000",
+        "0xe3a01000",
+        "0xe3a02018",
+        "0xebfc3b89",
+        "0xe3a03002",
+        "0xe3a02000",
+        "0xe28d1000",
+        "0xe1a00004",
+        "0xe58d3000",
+        "0xe5cd2004",
+        "0xe58d5008",
+        "0xebfd41e5",
+        "0xe28dd018",
+        "0xe8bd8038"
+      ],
+      "sha256": "93db55c4f7caacf6f700d839c28e1cbcfc7ebf5b7d7691027e701385f7e6ca10",
+      "meaning": "Original type2 descriptor stores first operand as address; second is output buffer r0 at formatter call, with original void declaration/physical result retained.",
+      "complete_source": "ui_extra_05_models/src/main/func_020fa74c.c",
+      "complete_source_sha256": "bec213d1751e531dd7d4cf490fa4c2d64b6f806eeff82ad10062a0b0573bd9c5"
+    }
+  ],
+  "critical_words": 131,
+  "selected33_incoming_records": 149,
+  "selected33_incoming_function_pointer_literals": 0,
+  "function_callback_address_absence_scope": "All qualified incoming relocations for selected33 plus actual alias-reference AST to be separately checked; this is not a claim about unknown dynamic code.",
+  "formatter_actual_descriptor": {
+    "byte_size": 24,
+    "type_word": 0,
+    "mode_u8": 4,
+    "numeric_or_string_address_word": 8,
+    "decimal_width_word": 12,
+    "unknown_tail_retained": true,
+    "mode0": "write destination",
+    "mode1": "append through existing stack buffer",
+    "other_modes": "original NULL/uninitialized paths retained",
+    "type8_return": "Text_GetLineLength(destination)+1 encoded-byte count, not logical expanded units"
+  },
+  "numeric_behavior": {
+    "pow10_exponent10_mod_u32": 1410065408,
+    "width_at_1410065408": 11,
+    "width_at_4294967295": 11,
+    "signed_input_word_conversion_unchanged": true,
+    "digit_position_zero_or_large_overflow_undefined_hazards_not_repaired": true
+  },
+  "panel_actual_contract": {
+    "byte_state_offset": "0x80",
+    "second_selector_u8_offset": "0x81",
+    "signed_first_selector_offset": "0x86",
+    "flags_word_offset": "0x88",
+    "inactive_bit": 17,
+    "create_sets_inactive": "func_020deb14 case1 and case6",
+    "activation_clears_inactive": "func_020de914",
+    "lookup_count": 6,
+    "lookup_pointer_offset_in_gUiWindows_f14": "0x8c",
+    "unused_slot_special_case": "(u16)(b+0xdc22)<=1 restricts index2; no category promise",
+    "unknown_selectors_flags_enum_roles_retained": true
+  },
+  "transfer_actual_contract": {
+    "state_word_offset": 4,
+    "zero": "existing queued path",
+    "nonzero": "existing immediate execution path",
+    "not_a_queue_flush_or_completion_guarantee": true
+  },
+  "encoded_glyph_copy": "Copies encoded glyph payload/header-derived padding; optional later consumer may rasterize, but selected copier does not.",
+  "pixel_release": "Heap free OR first matching tracker invalidation, then sentinel; tracker-only function does not free memory.",
+  "polygon_counter": "Call-driven u8 advancement, no frame or absolute33..63 range promise for arbitrary initial values.",
+  "original_prototypes_types_qualifiers_field_layout_order_expressions_control_unchanged": true,
+  "no_ABI_repairs": true,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "production_mutations": 0
+}

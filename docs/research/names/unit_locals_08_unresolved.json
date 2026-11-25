@@ -1,0 +1,23 @@
+{
+  "status": "RETAINED_LIMITS_NOT_EXTRA_PRIMARY_BINDINGS_OR_QUOTA",
+  "limits": [
+    "All existing x/y/z,dx/dz,bx/bz/rx/ry,cur/dst/pos/dir,i/idx,self/yield and other useful components/indices remain.",
+    "Foreign prototype placeholder params,inline fxm operands and global names remain unchanged.",
+    "All pads/unknown array tails/unused types/unproved fields stay raw.",
+    "Q.f10 complete20bytes are named only renderCopyPrefix after bounded samebase evidence:copied/reset first16 andopaque copied final4;no84-byte instance/header/ownership interpretation. N.f64 staysraw:8declaredbytes,only6positionbytes proved.",
+    "Raw selector/mode/policy inputs e/f/c/d andcontextm/fa/f8/f14 plus mixed ff4 andopaque3dd0 gate remain raw;no gameplaystatus/form/mode names.",
+    "PositionMoveWork p[12] incomplete four-component controls remain raw;CurvePointAccess only names the consumed height field,not otherunknown components.",
+    "Scalar/pointer/vector fields require actualcachedARMoffset+wholewidth and samebase producer/consumer proof before screen.",
+    "AnimationSwitch signals name observed handshake roles only;no allocation,ownedbuffer,reacquisition or lifetime completion guarantee beyond this localtask protocol.",
+    "No modulo/zero-duration/negative-mode/direction-axis/controlpoint/optional-uninitialized snapshot orhiddenABI/prototype/type repair.",
+    "Render copies remain shallow84-byte records embedded in0x74nodes;no Unit creation/resourceownership/globalobjectclaim.",
+    "Q.f1c wholeu32 staysraw:onlylow16 consumed asabilityselector;upper domainunproved.",
+    "O.f56/f57 andscratchsavedbytes remainraw pendingactualrender-offset producer/consumer proof;no offset-name guess.",
+    "Actor+3c/+3e/+40/H3triplet andeffectscratch remainraw withoutfull renderposition provenance.",
+    "Multipurpose localr4/r6/r7/r8/r9,t anddistance/duration scratchr remainuseful/raw;no forced labels.",
+    "All partialf64[8]remainingtwo byteszeroed isnotpadding classification.",
+    "Field-scope function=null selectsbyrecordID/offset,not a claim ofglobaldeclaration context;the localanonymous directionDelta record remains inside its real enclosing function in exact full graphs."
+  ],
+  "omitted_or_existing_meaningful_declarations_not_counted": true,
+  "unknown_types_and_tails_unchanged": true
+}

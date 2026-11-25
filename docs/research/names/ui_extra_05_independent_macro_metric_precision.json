@@ -1,0 +1,50 @@
+{
+  "status": "EXACT_DISTINCT_REVIEWER_REFERENCE_LOCATION_METRICS",
+  "actual_guard_run_session": 65665,
+  "actual_exit_code": 1,
+  "all93_graph_pairs_had_passed_before_summary_guard": true,
+  "actual_completion_session": 5271,
+  "actual_completion_exit_code": 0,
+  "new_compiler_invocations": 0,
+  "author_raw_begin_macro_reference_nodes": 732,
+  "independent_member_target_spelling_macro_edges": 731,
+  "difference": [
+    {
+      "owner": "func_ov007_0213921c",
+      "name": "f",
+      "referencedMemberDecl": "0x9f913e7f0",
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0x9f9089e00"
+      },
+      "range": {
+        "begin": {
+          "spellingLoc": {
+            "offset": 1444,
+            "line": 56,
+            "col": 15,
+            "tokLen": 18
+          },
+          "expansionLoc": {
+            "offset": 2651,
+            "line": 106,
+            "col": 9,
+            "tokLen": 1
+          }
+        },
+        "end": {
+          "offset": 2660,
+          "col": 18,
+          "tokLen": 1
+        }
+      },
+      "begin_metric": true,
+      "member_target_end_metric": false
+    }
+  ],
+  "meaning": "Author count uses range.begin for both expression kinds; own binding graph uses actual member identifier at range.end. Every before/after graph is equal under both conventions. Neither count is silently relabelled.",
+  "original_checker_sha256": "13718542139ff71680a820359610972c4f301c58e1c1d6a98afe888d2f901fe1",
+  "current_checker_sha256": "cfddfc49ce13e2d30a7abd8c06a7c015fe2dd815333c7998cea9c4e3e17b1453",
+  "author_source_type_prototype_and_frozen_proofs_changed": false
+}

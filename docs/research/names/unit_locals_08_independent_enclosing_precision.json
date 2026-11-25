@@ -1,0 +1,28 @@
+{
+  "status": "ENCLOSING_METADATA_COMPLETION_ONLY_SUBSTANTIVE_PROOFS_UNCHANGED",
+  "first_helper": {
+    "path": "unit_locals_08_independent_enclosing_sdk_initial_core_schema.py",
+    "sha256": "e88c0fe7a2d2301f2e19daeae0baeff3e8cc0f74997a9f99add3aa6d53b36ac4",
+    "bytes": 17993
+  },
+  "first_preoutput_guard": "Expected numeric0 for independent core final_guard_correction_phase_fresh_compiler_invocations; actual immutable schema is empty dictionary{}. Exact40121 receipt explicitly records new_compiler_invocations=0. Corrected only typed predicate.",
+  "actual_core_invocation_dictionary": {},
+  "actual_core_completion_new_compiler_invocations": 0,
+  "completed_substantive_helper": {
+    "path": "unit_locals_08_independent_enclosing_sdk.py",
+    "sha256": "b073d1256101ea29c6a385de569ec975b10d2fcb7d117bf55d108e453b12a356",
+    "bytes": 17994
+  },
+  "actual_substantive_process_session": 50482,
+  "actual_substantive_process_exit": 1,
+  "phase_of_failure": "All620/22pins,strict7711/token/map/121model/21image/850word/native checks passed and proofs/report/requirements were written; final index emission alone hit logical-vs-physical __file__ relative_to path ValueError.",
+  "no_source_or_compiler_check_failed": true,
+  "completed_proofs_byte_exact": {
+    "path": "unit_locals_08_independent_proofs.json",
+    "sha256": "a8b510059ee265600bebd6a5cea6e2be414e2e553d02cf055daca7cc1096d888",
+    "bytes": 11566
+  },
+  "completion_scope": "Metadata/index/verdict assembly from completed proofs; no source/AST/ROM/MWCC/native reexecution.",
+  "original_R8fa7_1eb_and_all_author620_files_unchanged": true,
+  "production_mutations": 0
+}

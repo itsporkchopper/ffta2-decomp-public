@@ -1,0 +1,731 @@
+{
+  "status": "PASS_EXACT_GLOBAL_FUNCTION_CAPTURE_AND_ALL_OTHER_MACRO_BYTES",
+  "affected_C": 93,
+  "whole_logical_macro_definition_blocks": 34,
+  "byte_identical_definitions": 32,
+  "bounded_same_global_function_capture_definitions": [
+    {
+      "owner": "func_020e11dc",
+      "source_path": "src/main/func_020e11dc.c",
+      "macro": "TAIL(s, n)",
+      "definition_line": 19,
+      "original_definition_utf8": "#define TAIL(s, n) do { u8 *q; u8 c; (s)[n] = Text_MakeControlCode(0); c = func_0204aa58(0, 0); q = (s) + (n); q[1] = c; q[2] = 0; } while (0)\n",
+      "original_definition_sha256": "880b3d3bfd67e3d349d103bf17570011b19c69cb2a3e3e090702675f8c0f93ad",
+      "hypothetical_definition_utf8": "#define TAIL(s, n) do { u8 *q; u8 c; (s)[n] = Text_MakeControlCode(0); c = Text_MakeControlArgument(0, 0); q = (s) + (n); q[1] = c; q[2] = 0; } while (0)\n",
+      "hypothetical_definition_sha256": "e11ac51fb7fb5add3f80c1a7ae6627278c504b0ef417070b0d451345e6954a78",
+      "only_changed_identifier": {
+        "old": "func_0204aa58",
+        "new": "Text_MakeControlArgument"
+      },
+      "global_function_binding_capture_not_private_type_exception": true,
+      "actual_expansions": [
+        55,
+        59,
+        64
+      ],
+      "raw_AST_binding_targets": [
+        {
+          "stage": "base",
+          "macro_expanded_bound_references": [
+            {
+              "id": "0x76b8e3920",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 651,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1627,
+                    "line": 55,
+                    "col": 9,
+                    "tokLen": 4
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 651,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1627,
+                    "line": 55,
+                    "col": 9,
+                    "tokLen": 4
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u8 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x76b8e02f0",
+                "kind": "FunctionDecl",
+                "name": "func_0204aa58",
+                "type": {
+                  "qualType": "u8 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x76b8e4570",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 651,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1804,
+                    "line": 59,
+                    "col": 13,
+                    "tokLen": 4
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 651,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1804,
+                    "line": 59,
+                    "col": 13,
+                    "tokLen": 4
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u8 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x76b8e02f0",
+                "kind": "FunctionDecl",
+                "name": "func_0204aa58",
+                "type": {
+                  "qualType": "u8 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x76b8e50a0",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 651,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1959,
+                    "line": 64,
+                    "col": 9,
+                    "tokLen": 4
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 651,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1959,
+                    "line": 64,
+                    "col": 9,
+                    "tokLen": 4
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u8 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x76b8e02f0",
+                "kind": "FunctionDecl",
+                "name": "func_0204aa58",
+                "type": {
+                  "qualType": "u8 (u32, u32)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "stage": "hypothetical",
+          "macro_expanded_bound_references": [
+            {
+              "id": "0x8a51bf920",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 662,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1649,
+                    "line": 55,
+                    "col": 9,
+                    "tokLen": 4
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 662,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1649,
+                    "line": 55,
+                    "col": 9,
+                    "tokLen": 4
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u8 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x8a51bc2f0",
+                "kind": "FunctionDecl",
+                "name": "Text_MakeControlArgument",
+                "type": {
+                  "qualType": "u8 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x8a51c0570",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 662,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1826,
+                    "line": 59,
+                    "col": 13,
+                    "tokLen": 4
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 662,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1826,
+                    "line": 59,
+                    "col": 13,
+                    "tokLen": 4
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u8 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x8a51bc2f0",
+                "kind": "FunctionDecl",
+                "name": "Text_MakeControlArgument",
+                "type": {
+                  "qualType": "u8 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x8a51c10a0",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 662,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1981,
+                    "line": 64,
+                    "col": 9,
+                    "tokLen": 4
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 662,
+                    "line": 19,
+                    "col": 76,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1981,
+                    "line": 64,
+                    "col": 9,
+                    "tokLen": 4
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u8 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x8a51bc2f0",
+                "kind": "FunctionDecl",
+                "name": "Text_MakeControlArgument",
+                "type": {
+                  "qualType": "u8 (u32, u32)"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "macro_formals_operators_constants_and_other_bytes_exact": true,
+      "full_source_lexical_inverse_passed": true
+    },
+    {
+      "owner": "func_020fc46c",
+      "source_path": "src/main/func_020fc46c.c",
+      "macro": "APP(bp, h, idv)",
+      "definition_line": 22,
+      "original_definition_utf8": "#define APP(bp, h, idv) \\\n    { \\\n        v = idv; \\\n        x = Msg_GetString(h, 0, 0); \\\n        v = (u32)Msg_GetString(v, 0, 0); \\\n        m = Text_GetSizeWithTerminator(x); \\\n        if (m + Text_GetSizeWithTerminator((void *)v) > 0x3e) return 0; \\\n        Text_Concat(bp, x, (void *)v); \\\n        v = Text_GetLineLength(bp); \\\n        (bp)[v] = Text_MakeControlCode(0); \\\n        ((bp) + 1)[v] = func_0204aa58(0, 0); \\\n        ((bp) + 2)[v] = 0; \\\n    }\n",
+      "original_definition_sha256": "f1dadc5dc9cba4a07f2b8f96984e41bc3f76fb9cfd750ed2740818792e5ad7b2",
+      "hypothetical_definition_utf8": "#define APP(bp, h, idv) \\\n    { \\\n        v = idv; \\\n        x = Msg_GetString(h, 0, 0); \\\n        v = (u32)Msg_GetString(v, 0, 0); \\\n        m = Text_GetSizeWithTerminator(x); \\\n        if (m + Text_GetSizeWithTerminator((void *)v) > 0x3e) return 0; \\\n        Text_Concat(bp, x, (void *)v); \\\n        v = Text_GetLineLength(bp); \\\n        (bp)[v] = Text_MakeControlCode(0); \\\n        ((bp) + 1)[v] = Text_MakeControlArgument(0, 0); \\\n        ((bp) + 2)[v] = 0; \\\n    }\n",
+      "hypothetical_definition_sha256": "074a7ef9436b1bc67736ad6a83dbe471dff957839ceba0029d0db2f457cf8aa4",
+      "only_changed_identifier": {
+        "old": "func_0204aa58",
+        "new": "Text_MakeControlArgument"
+      },
+      "global_function_binding_capture_not_private_type_exception": true,
+      "actual_expansions": [
+        57,
+        60,
+        70,
+        73
+      ],
+      "raw_AST_binding_targets": [
+        {
+          "stage": "base",
+          "macro_expanded_bound_references": [
+            {
+              "id": "0x7d7121fb8",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 1277,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1778,
+                    "line": 57,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 1277,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1778,
+                    "line": 57,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u32 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x7d7462580",
+                "kind": "FunctionDecl",
+                "name": "func_0204aa58",
+                "type": {
+                  "qualType": "u32 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x7d71440f0",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 1277,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1863,
+                    "line": 60,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 1277,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 1863,
+                    "line": 60,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u32 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x7d7462580",
+                "kind": "FunctionDecl",
+                "name": "func_0204aa58",
+                "type": {
+                  "qualType": "u32 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x7d71454d8",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 1277,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 2043,
+                    "line": 70,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 1277,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 2043,
+                    "line": 70,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u32 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x7d7462580",
+                "kind": "FunctionDecl",
+                "name": "func_0204aa58",
+                "type": {
+                  "qualType": "u32 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x7d7146600",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 1277,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 2118,
+                    "line": 73,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 1277,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 13
+                  },
+                  "expansionLoc": {
+                    "offset": 2118,
+                    "line": 73,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u32 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x7d7462580",
+                "kind": "FunctionDecl",
+                "name": "func_0204aa58",
+                "type": {
+                  "qualType": "u32 (u32, u32)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "stage": "hypothetical",
+          "macro_expanded_bound_references": [
+            {
+              "id": "0x7e7155fb8",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 1288,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1800,
+                    "line": 57,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 1288,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1800,
+                    "line": 57,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u32 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x7e7152580",
+                "kind": "FunctionDecl",
+                "name": "Text_MakeControlArgument",
+                "type": {
+                  "qualType": "u32 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x7e74b80f0",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 1288,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1885,
+                    "line": 60,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 1288,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 1885,
+                    "line": 60,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u32 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x7e7152580",
+                "kind": "FunctionDecl",
+                "name": "Text_MakeControlArgument",
+                "type": {
+                  "qualType": "u32 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x7e74b94d8",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 1288,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 2065,
+                    "line": 70,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 1288,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 2065,
+                    "line": 70,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u32 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x7e7152580",
+                "kind": "FunctionDecl",
+                "name": "Text_MakeControlArgument",
+                "type": {
+                  "qualType": "u32 (u32, u32)"
+                }
+              }
+            },
+            {
+              "id": "0x7e74ba600",
+              "kind": "DeclRefExpr",
+              "range": {
+                "begin": {
+                  "spellingLoc": {
+                    "offset": 1288,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 2140,
+                    "line": 73,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                },
+                "end": {
+                  "spellingLoc": {
+                    "offset": 1288,
+                    "line": 32,
+                    "col": 25,
+                    "tokLen": 24
+                  },
+                  "expansionLoc": {
+                    "offset": 2140,
+                    "line": 73,
+                    "col": 9,
+                    "tokLen": 3
+                  }
+                }
+              },
+              "type": {
+                "qualType": "u32 (u32, u32)"
+              },
+              "valueCategory": "prvalue",
+              "referencedDecl": {
+                "id": "0x7e7152580",
+                "kind": "FunctionDecl",
+                "name": "Text_MakeControlArgument",
+                "type": {
+                  "qualType": "u32 (u32, u32)"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "macro_formals_operators_constants_and_other_bytes_exact": true,
+      "full_source_lexical_inverse_passed": true
+    }
+  ],
+  "actual_source_global_alias_identifier_tokens": 262,
+  "actual_expanded_global_alias_identifier_tokens": 267,
+  "expanded_minus_source_five": "Two definition spellings expand three and four times, producing five additional expanded tokens.",
+  "all_macro_operators_formals_constants_and_other_bytes_fixed": true,
+  "no_private_type_SS_exception": true,
+  "complete93_AST_graph_target_types_control_expression_order_layout_and_inverse_exact": true,
+  "actual_initial_macro_audits": "After successful93 Clang pass: blanket byte-equality stdin audit rejected TAIL before output; complete logical-definition helper then rejected APP because prepared bounds only allowed TAIL. Both were post-Clang/pre-output checks, not compiler/source variants. Original TAIL-only helper is preserved. No compiler rerun or production mutation.",
+  "all_macro_ref_nodes": 732,
+  "actual_direct_alias_calls": 140,
+  "AST_proof_sha256": "5572abafd63c654c1f0023553ec78eabafb10c557f43380e4f2d9b866d2c4f7b"
+}

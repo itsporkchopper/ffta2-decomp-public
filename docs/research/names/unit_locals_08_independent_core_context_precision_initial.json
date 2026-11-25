@@ -1,0 +1,14 @@
+{
+  "status": "REVIEWER_GUARD_CORRECTION_NO_SOURCE_OR_COMPILER_INPUT_CHANGE",
+  "actual_process_session": 81800,
+  "actual_exit_code": 1,
+  "owners_completed_before_failure": 23,
+  "all_proposed_AST_parses": 24,
+  "proposed_layout_passes": 23,
+  "proposed_token_passes": 23,
+  "actual_guard": "Last owner nested anonymous-record field d has correct FieldDecl/RecordDecl/offset. Manifest uses null function classification for fields; AST records actual enclosing function.",
+  "correction": "Require exact nested RecordDecl parent ID and actual current enclosing owner for that one local field, then prove complete before/after function/record graphs unchanged.",
+  "old_checker_sha256": "a600fa299f1559b300df93c4d6017e31ff564f189392045a00dc381df7ef8e5c",
+  "corrected_checker_sha256": "2b3d9ea552732e8d5321737656e698ed6400498c47f44810de0c6e307e60701d",
+  "completion_strategy": "Independently re-evaluate every pair from pinned raw frozen compiler outputs with exact source/header/compiler/backend/flags/input receipts; retain23 own numerical layout outputs. No second compiled cohort."
+}

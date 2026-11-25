@@ -1,0 +1,13 @@
+{
+  "status": "PRE_CLANG_GO_GUARD_SCHEMA_CORRECTED",
+  "initial_script": {
+    "path": "ui_extra_05_ast_initial_GO_schema.py",
+    "sha256": "6ad346760692dcf302210ea6c176089f665cca36f8772a091f927f2ce386de03"
+  },
+  "actual_guard_failure": "AssertionError: EARLY_SEMANTIC_GO_FOR_31_EXACT_NAMES_NOT_FINAL_PACKET_APPROVAL",
+  "cause": "Prepared guard expected status beginning PASS; actual independent schema declares explicit EARLY_SEMANTIC_GO_FOR_31_EXACT_NAMES_NOT_FINAL_PACKET_APPROVAL.",
+  "stage_reached": "Before AST directory creation, source/proposed generation or any Clang invocation.",
+  "actual_Clang_invocations_before_failure": 0,
+  "replacement": "Require exact actual GO status and table SHA as recorded in the frozen independent receipt.",
+  "no_native_or_production_changes": true
+}

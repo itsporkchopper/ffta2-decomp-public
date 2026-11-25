@@ -1,0 +1,39 @@
+{
+  "status": "PREGENERATION377_TO378_ONE_BOUNDED_PREFIX_BINDING_ADDITION",
+  "prior_candidate_count": 377,
+  "current_expected": 378,
+  "prior_actual_draft_files": [
+    {
+      "path": "unit_locals_08_drafts/01_prefix_held/unit_locals_08_plans.json",
+      "sha256": "3e236f00042a85bb92f2538c4ae20176a7483ba2259eb32a82b54d768d78ddcc"
+    },
+    {
+      "path": "unit_locals_08_drafts/01_prefix_held/unit_locals_08_selected_identities.json",
+      "sha256": "ad6e7cd6437e0ee08081f8d25a0d2598b3a2b77fc07ad35f11faadbb98525190"
+    },
+    {
+      "path": "unit_locals_08_drafts/01_prefix_held/unit_locals_08_plan.py",
+      "sha256": "1af851b908de8e3d5f0a8b023de46dafff4b3ed5b5a3b503a61d6732ece6e04d"
+    },
+    {
+      "path": "unit_locals_08_drafts/01_prefix_held/unit_locals_08_select.py",
+      "sha256": "b479fd420ea35dfa3b969c69d790f3afa5e7b23c0c814978f24ad42914cca13c"
+    }
+  ],
+  "peer_clarification": {
+    "path": "unit_locals_08_independent_render_prefix.json",
+    "sha256": "f4f17f87c919db1a7568f55c0b7d50d312689d547cb96bdc42d7de0e8addbf66"
+  },
+  "field_identity": {
+    "owner": "BattleVisual_CreateActorRenderCopies",
+    "record": "Q",
+    "AST_id": "0x7035d6aa0",
+    "source_offset": 108,
+    "type": "u8[20]",
+    "old": "f10",
+    "new": "renderCopyPrefix"
+  },
+  "N_f64_remaining_raw": true,
+  "no_proposals_ever_generated_for_prior377": true,
+  "no_new_AST_or_compiler": true
+}
