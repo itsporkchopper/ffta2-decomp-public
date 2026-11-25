@@ -10,31 +10,31 @@ extern void UiObj_SetRect(u8 *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(u8 *, s32);
 
 s32 CharaMake_HandleSharedImageWindowMessage(u8 *self, u32 *msg) {
-    u8 *x;
-    u8 *o;
+    u8 *layoutHeader;
+    u8 *imageElement;
     switch (msg[0]) {
     case 1: {
-        u32 *s = (u32 *)msg[2];
+        u32 *windowConfig = (u32 *)msg[2];
         u32 id = msg[1];
-        u32 k;
-        *(u32 *)(self + 0x7c) = s[5];
-        *(u32 *)(self + 0x80) = s[1];
-        *(u32 *)(self + 0x84) = s[2];
-        k = s[0];
-        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;
-        o = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));
-        UiElement_SetVisibleWithChildren(o, 0);
-        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
+        u32 layoutSelector;
+        *(u32 *)(self + 0x7c) = windowConfig[5];
+        *(u32 *)(self + 0x80) = windowConfig[1];
+        *(u32 *)(self + 0x84) = windowConfig[2];
+        layoutSelector = windowConfig[0];
+        layoutHeader = self ? UiElements_BuildFromLayout(self + 0x24, id, layoutSelector, self) : 0;
+        imageElement = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));
+        UiElement_SetVisibleWithChildren(imageElement, 0);
+        UiObj_SetRect(self, *(s16 *)(layoutHeader + 4), *(s16 *)(layoutHeader + 6), *(u16 *)(layoutHeader + 8), *(u16 *)(layoutHeader + 0xa));
         break;
     }
     case 8:
-        o = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));
-        UiElement_SetVisibleWithChildren(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0);
+        imageElement = UiElement_FindById(self + 0x24, *(u32 *)(self + 0x80));
+        UiElement_SetVisibleWithChildren(imageElement, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0);
         if (*(s8 *)(*(u8 **)(self + 0x7c) + 0x2c) > 0) {
-            func_020afbc0(o, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c));
-            UiElement_UpdateImagePolygonIds(o);
+            func_020afbc0(imageElement, *(s8 *)(*(u8 **)(self + 0x7c) + 0x2c));
+            UiElement_UpdateImagePolygonIds(imageElement);
         } else {
-            UiElement_ClearImagePolygonIds(o);
+            UiElement_ClearImagePolygonIds(imageElement);
         }
         break;
     default:

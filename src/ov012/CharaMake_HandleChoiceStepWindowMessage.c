@@ -14,12 +14,12 @@ s32 CharaMake_HandleChoiceStepWindowMessage(u8 *self, u32 *msg) {
     u8 *x;
     switch (msg[0]) {
     case 1: {
-        u32 *s = (u32 *)msg[2];
+        u32 *windowConfig = (u32 *)msg[2];
         u32 id = msg[1];
-        u32 k;
-        *(u32 *)(self + 0x7c) = s[5];
-        k = s[0];
-        x = self ? UiElements_BuildFromLayout(self + 0x24, id, k, self) : 0;
+        u32 layoutSelector;
+        *(u32 *)(self + 0x7c) = windowConfig[5];
+        layoutSelector = windowConfig[0];
+        x = self ? UiElements_BuildFromLayout(self + 0x24, id, layoutSelector, self) : 0;
         UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 0), 0);
         UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 2), 0);
         UiElement_SetVisibleWithChildren(UiElement_FindById(self + 0x24, 4), 0);

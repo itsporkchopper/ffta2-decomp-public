@@ -15,16 +15,16 @@ void CharaMake_ApplyChoiceResult(u8 *self) {
     s32 key;
     s32 i;
     s32 z;
-    u8 *e;
-    u16 ta, tb;
+    u8 *resultRecord;
+    u16 firstMessageId, secondMessageId;
     z = 0;
     *(u32 *)(self + 0x14) = *(u32 *)(self + 0x18);
     *(u32 *)(self + 0x18) = z;
     UiObj_ShowTree(*(u32 *)(self + 0x14));
-    ta = data_ov012_0213745c[self[0x24] * 2];
-    tb = data_ov012_0213745e[self[0x24] * 2];
-    *(u16 *)(self + 0x1c) = ta;
-    *(u16 *)(self + 0x1e) = tb;
+    firstMessageId = data_ov012_0213745c[self[0x24] * 2];
+    secondMessageId = data_ov012_0213745e[self[0x24] * 2];
+    *(u16 *)(self + 0x1c) = firstMessageId;
+    *(u16 *)(self + 0x1e) = secondMessageId;
     *(u16 *)(self + 0x20) = 0xffff;
     key = z + self[0x22] * 100;
     key += self[0x23] * 10;
@@ -32,17 +32,17 @@ void CharaMake_ApplyChoiceResult(u8 *self) {
     i = 0;
     goto cond;
 body:
-    e = func_020cb8f8(i);
-    if (e[0] == key) {
-        func_020bd3a0(e[3]);
-        func_020bd3c0(e[4]);
-        func_020bd3e0(e[1]);
-        func_020bd400(e[2]);
-        if (*(u16 *)(e + 6) != 0) SaveData_SetFlag(*(u16 *)(e + 6), 1);
-        if (*(u16 *)(e + 8) != 0) SaveData_SetFlag(*(u16 *)(e + 8), 1);
-        if (*(u16 *)(e + 0xa) != 0) SaveData_SetFlag(*(u16 *)(e + 0xa), 1);
-        if (*(u16 *)(e + 0xc) != 0) SaveData_SetFlag(*(u16 *)(e + 0xc), 1);
-        if (*(u16 *)(e + 0xe) != 0) SaveData_SetFlag(*(u16 *)(e + 0xe), 1);
+    resultRecord = func_020cb8f8(i);
+    if (resultRecord[0] == key) {
+        func_020bd3a0(resultRecord[3]);
+        func_020bd3c0(resultRecord[4]);
+        func_020bd3e0(resultRecord[1]);
+        func_020bd400(resultRecord[2]);
+        if (*(u16 *)(resultRecord + 6) != 0) SaveData_SetFlag(*(u16 *)(resultRecord + 6), 1);
+        if (*(u16 *)(resultRecord + 8) != 0) SaveData_SetFlag(*(u16 *)(resultRecord + 8), 1);
+        if (*(u16 *)(resultRecord + 0xa) != 0) SaveData_SetFlag(*(u16 *)(resultRecord + 0xa), 1);
+        if (*(u16 *)(resultRecord + 0xc) != 0) SaveData_SetFlag(*(u16 *)(resultRecord + 0xc), 1);
+        if (*(u16 *)(resultRecord + 0xe) != 0) SaveData_SetFlag(*(u16 *)(resultRecord + 0xe), 1);
         return;
     }
     i++;
