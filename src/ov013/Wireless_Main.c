@@ -2,9 +2,9 @@
 
 typedef struct { s16 f0; u8 p[0xa]; void (*cb)(s32); } Self;
 extern s8 data_02129a6b;
-extern s8 data_ov013_0213d18f;
-extern s8 data_ov013_0213d18e;
-extern void func_ov013_02134100(void);
+extern s8 gWirelessSessionDone;
+extern s8 gWirelessResult;
+extern void Wireless_RunSessionTask(void);
 extern void SoftReset_SetInhibit(s32 a);
 extern void func_0208a3f0(void);
 extern void Wireless_InitUi(void *a);
@@ -35,14 +35,14 @@ s32 Wireless_Main(Self *self)
     }
     switch (v) {
     case 1:
-        data_ov013_0213d18f = 0;
-        h = Task_Create(6, func_ov013_02134100, 0x4000, self->f0);
+        gWirelessSessionDone = 0;
+        h = Task_Create(6, Wireless_RunSessionTask, 0x4000, self->f0);
         for (;;) {
-            if (data_ov013_0213d18f != 0) break;
+            if (gWirelessSessionDone != 0) break;
             self->cb(1);
         }
         Task_Kill(h);
-        switch (data_ov013_0213d18e) {
+        switch (gWirelessResult) {
         case 0: break;
         case 1: r = 1; break;
         case 2: r = 2; break;

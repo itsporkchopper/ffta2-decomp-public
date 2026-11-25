@@ -8,11 +8,11 @@ extern H data_ov013_0213d170;
 extern Q *data_ov013_0213d184;
 extern s8 data_ov013_0213d18c;
 extern s8 data_ov013_0213d18d;
-extern s8 data_ov013_0213d18e;
+extern s8 gWirelessResult;
 extern s8 data_02129a6b;
 
 extern u32 Rand_NextU32(s32 a);
-extern Q *func_ov013_02133574(void);
+extern Q *Wireless_GetParentSharedData(void);
 extern void WirelessManager_Finalize(void);
 extern void Wireless_SetPhase(s32 a);
 
@@ -32,7 +32,7 @@ s32 func_ov013_021338fc(s32 a, s32 b)
         s32 t = gWirelessSession[0].f14;
         if (gWirelessSession[0].f6 < t) gWirelessSession[0].f6++;
         if (gWirelessSession[0].f6 < t) {
-            Q *q = func_ov013_02133574();
+            Q *q = Wireless_GetParentSharedData();
             data_ov013_0213d184 = q;
             if (q == 0) break;
             data_ov013_0213d170.f8 = gWirelessSession[0].f0;
@@ -96,7 +96,7 @@ s32 func_ov013_021338fc(s32 a, s32 b)
                 *(volatile s8 *)&data_ov013_0213d18d = 1;
                 gWirelessSession[0].f2 = ((volatile G *)gWirelessSession)->f2 + 1;
                 gWirelessSession[0].f6 = 0;
-                data_ov013_0213d18e = 1;
+                gWirelessResult = 1;
             }
         } else {
             gWirelessSession[0].f2 = 0x800;
@@ -108,7 +108,7 @@ s32 func_ov013_021338fc(s32 a, s32 b)
         data_ov013_0213d18d = 0;
         data_ov013_0213d18c = 0;
         data_02129a6b = 2;
-        data_ov013_0213d18e = 5;
+        gWirelessResult = 5;
         return 0;
     case 0x400:
         WirelessManager_Finalize();

@@ -21,7 +21,7 @@ typedef struct {
     B *f1c;
 } M;
 
-extern s32 func_ov013_0213668c(void);
+extern s32 WM_GetAID(void);
 extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
 
 void func_ov013_02137cc0(M *m)
@@ -42,7 +42,7 @@ void func_ov013_02137cc0(M *m)
             src = m->fc;
             n = m->f10;
             bits = *src;
-            slot = func_ov013_0213668c();
+            slot = WM_GetAID();
             if (n != b->f14) {
                 if (n > 0x200) {
                     n = 0x200;

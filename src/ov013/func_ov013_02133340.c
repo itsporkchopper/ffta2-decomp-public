@@ -3,8 +3,8 @@
 typedef struct { u8 p0[2]; u16 f2; u16 f4; s16 f6; u8 p8[2]; u16 fa; } G;
 extern G gWirelessSession;
 
-extern void func_ov013_0213300c(s32 a);
-extern u32 func_ov013_02135658(void);
+extern void Wireless_UpdateGameInfo(s32 a);
+extern u32 WH_GetBitmap(void);
 extern void Wireless_SetPhase(s32 a);
 extern void WirelessManager_Finalize(void);
 
@@ -13,8 +13,8 @@ s32 func_ov013_02133340(s32 a)
     u32 r;
     s32 i;
     if (gWirelessSession.f6 < a) gWirelessSession.f6++;
-    func_ov013_0213300c(1);
-    r = func_ov013_02135658();
+    Wireless_UpdateGameInfo(1);
+    r = WH_GetBitmap();
     i = 1;
     goto cond;
 body:

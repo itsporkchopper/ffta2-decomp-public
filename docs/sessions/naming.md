@@ -14,21 +14,22 @@ All seven NNS/Auction and 21 Party Menu functions matched.
 
 Clan Pub adds 68 primary bindings across ten owners and two associated tags.
 The approved rebind map and all 339 edits matched Clang, MWCC and all original pins.
-The corrected checkpoint 44 gate includes Clan Pub at 36410f5a.
+Checkpoint 44 and Clan Pub landed at 36410f5a. ROM bytes and linked exports pass.
+Main then gained the separately reviewed 134 wireless aliases at b7fee19a.
 
 The current branch also stages 11 independently reviewed World Map aliases.
 The three-choice menu stays held. All 23 affected registered functions matched.
 The c418 sidecar moves byte-exact; the next ROM gate rewrites its definition name.
 Reviewed table beef516f, verdict 9d84e4ce, native proof 64952cd3.
 
-Current branch 3355 named and 3326 registry entries. Canonical 3068 rows,
+Combined 3485 named and 3460 registry entries. Canonical 3068 rows,
 2980 accepts, 88 historical drops. Forty-four scope maps have 7691 primary bindings.
 The separate World Map ledger retains its 68 accepted aliases.
 
 Save Menu has 12 exact target briefs; 17 distinct support owners are certified.
 Two investigators are working from the same current registrations. Raw modes,
 nonreturning fatal UI paths and physical return-register uses stay intact.
-A World Map scoped tranche is being screened against existing scope maps.
+Ten World Map scoped owners have fresh exact briefs and 406 declaration rows.
 
 Root owns native checks, cache, Git, config and docs. Investigators write ignored
 evidence. Keep types, layouts, expressions, control flow and ABI exact.

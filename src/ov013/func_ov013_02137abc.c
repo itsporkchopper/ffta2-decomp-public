@@ -20,8 +20,8 @@ typedef struct {
     B *f20;
 } M;
 
-extern u8 *WirelessDriver_GetWork(void);
-extern s32 func_ov013_0213668c(void);
+extern u8 *WMi_GetSystemWork(void);
+extern s32 WM_GetAID(void);
 extern void func_ov013_02137b94(void);
 extern void func_ov013_02137cc0(void);
 
@@ -32,7 +32,7 @@ void func_ov013_02137abc(M *m)
     B *b;
     s32 slot;
 
-    g = WirelessDriver_GetWork();
+    g = WMi_GetSystemWork();
     x = *(u32 *)(g + m->fa * 4 + 0xcc);
     b = *(B **)(g + m->fa * 4 + 0x10c);
     if (x != (u32)func_ov013_02137b94 && x != (u32)func_ov013_02137cc0) {
@@ -44,7 +44,7 @@ void func_ov013_02137abc(M *m)
     if (b != m->f20) {
         return;
     }
-    slot = func_ov013_0213668c();
+    slot = WM_GetAID();
     if (m->f2 == 0) {
         if (slot != 0) {
             return;

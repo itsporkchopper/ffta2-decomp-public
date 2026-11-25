@@ -20,7 +20,7 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
 extern s32 func_ov013_021366ec(void);
 extern void MIi_CpuClear16(s32 v, void *dst, u32 n);
-extern s32 func_ov013_0213732c(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
+extern s32 WM_SetMPDataToPortEx(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
 extern void func_ov013_02137abc(void);
 
 #pragma opt_common_subs off
@@ -51,7 +51,7 @@ void func_ov013_02137e80(B *p, s32 v)
             *(u16 *)((u8 *)p + (h << 9)) &= ~1;
         }
         OS_RestoreInterrupts(old);
-        r = func_ov013_0213732c(func_ov013_02137abc, p, (u8 *)p + (h << 9), p->f14, (u16)(p->fe & ok), p->f16, 1);
+        r = WM_SetMPDataToPortEx(func_ov013_02137abc, p, (u8 *)p + (h << 9), p->f14, (u16)(p->fe & ok), p->f16, 1);
         if (r == 7) {
             *(u16 *)((u8 *)p + h * 2 + 0x800) = 0xffff;
             p->fa = (p->fa + 1) & 3;
