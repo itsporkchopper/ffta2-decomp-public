@@ -4,7 +4,7 @@ extern s32 Text_IsControlCode(u32 c);
 extern s32 Text_ControlCodeEquals(u32 c, s32 m);
 extern u32 Text_GetControlArgument(u8 *p);
 extern u32 Text_ResolveSubstitution(u32 a, s32 b);
-extern s32 func_0204ac18(u8 *dst, u32 v);
+extern s32 Text_CopyEncodedWithoutTerminator(u8 *dst, u32 v);
 
 s32 Text_ExpandSubstitutions(u8 *dst, u8 *src)
 {
@@ -18,7 +18,7 @@ body:
         }
         dst[outputOffset++] = src[i];
     } else {
-        outputOffset += func_0204ac18(dst + outputOffset, Text_ResolveSubstitution(Text_GetControlArgument(src + i), 0));
+        outputOffset += Text_CopyEncodedWithoutTerminator(dst + outputOffset, Text_ResolveSubstitution(Text_GetControlArgument(src + i), 0));
         i++;
     }
     i++;

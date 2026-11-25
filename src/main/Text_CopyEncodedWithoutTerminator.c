@@ -1,6 +1,6 @@
 #include "types.h"
 extern BOOL Text_IsControlCode(u32 v);
-s32 func_0204ac18(u8 *d, u8 *s)
+s32 Text_CopyEncodedWithoutTerminator(u8 *d, u8 *s)
 {
     s32 i = 0;
     goto cond;

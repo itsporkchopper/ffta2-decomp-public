@@ -31,7 +31,7 @@ typedef struct {
 extern G *gGraphicsTransferState;
 extern E *GraphicsTransferQueue_GetReadEntry(R *r);
 extern s32 func_01ff958c(R *r);
-extern void func_01ff94dc(E *e);
+extern void GraphicsTransfer_ExecuteEntry(E *e);
 extern void G2x_SetBGyAffine_(u32 a, void *b, s32 c, s32 d, s32 e, s32 f);
 #define VCOUNT (*(volatile u16 *)0x4000006)
 #pragma opt_lifetimes off
@@ -55,7 +55,7 @@ void func_01ff95cc(void)
         goto cond1;
 body1:
         if (e->c != 0) {
-            func_01ff94dc(e);
+            GraphicsTransfer_ExecuteEntry(e);
         }
         rb->total -= e->c;
         e = GraphicsTransferQueue_GetReadEntry(rb);
@@ -74,7 +74,7 @@ cond1:
         goto cond2;
 body2:
         if (e->c != 0) {
-            func_01ff94dc(e);
+            GraphicsTransfer_ExecuteEntry(e);
         }
         g->ra.total -= e->c;
         if (e->flag == 1) {

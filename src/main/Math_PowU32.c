@@ -1,6 +1,6 @@
 #include "types.h"
 
-u32 func_0208592c(u32 base, u32 exp)
+u32 Math_PowU32(u32 base, u32 exp)
 {
     u32 i;
     u32 r = 1;

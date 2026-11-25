@@ -6,11 +6,11 @@ typedef struct {
     u8 tail;
     u8 count;
 } R;
-extern s32 func_01ff92cc(R *r);
+extern s32 GraphicsTransferQueue_IsFull(R *r);
 extern u32 _s32_div_f(u32 a, u32 b);
-u32 func_01ff9534(R *r)
+u32 GraphicsTransferQueue_CommitWrite(R *r)
 {
-    if (func_01ff92cc(r) != 0) {
+    if (GraphicsTransferQueue_IsFull(r) != 0) {
         return 0;
     }
     r->tail = (r->tail + 1) % r->size;

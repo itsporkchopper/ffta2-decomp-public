@@ -8,7 +8,7 @@ extern s32 Text_GetControlArgument(u8 *);
 extern s32 Text_GetControlCode(s32);
 extern s32 Text_ResolveSubstitution(s32, s32);
 extern s32 Text_GetLineWidth(s32, s32);
-extern s32 func_0204ba74(s32);
+extern s32 Text_GetInlineGraphicWidth(s32);
 extern void MI_CpuCopy8(u8 *, void *, u32);
 
 s32 EventMessage_GetTokenAdvance(u8 *p)
@@ -29,7 +29,7 @@ s32 EventMessage_GetTokenAdvance(u8 *p)
         case 3:
             return r4;
         case 1:
-            return func_0204ba74(r4);
+            return Text_GetInlineGraphicWidth(r4);
         case 5:
             if (r4 == 0) {
                 return 6;

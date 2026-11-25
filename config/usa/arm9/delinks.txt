@@ -6316,7 +6316,7 @@ src/main/Text_Copy.c:
     complete
     .text       start:0x0204abc8 end:0x0204ac18
 
-src/main/func_0204ac18.c:
+src/main/Text_CopyEncodedWithoutTerminator.c:
     complete
     .text       start:0x0204ac18 end:0x0204ac60
 
@@ -6356,7 +6356,7 @@ src/main/SpriteAnimLayer_Update.c:
     complete
     .text       start:0x0203e4e0 end:0x0203eb80
 
-src/main/func_0204ba74.c:
+src/main/Text_GetInlineGraphicWidth.c:
     complete
     .text       start:0x0204ba74 end:0x0204baac
 
@@ -10304,7 +10304,7 @@ src/main/DList_RemoveAndFree.c:
     complete
     .text       start:0x02085914 end:0x0208592c
 
-src/main/func_0208592c.c:
+src/main/Math_PowU32.c:
     complete
     .text       start:0x0208592c end:0x02085960
 

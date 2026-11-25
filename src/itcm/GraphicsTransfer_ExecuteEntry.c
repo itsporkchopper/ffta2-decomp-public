@@ -8,7 +8,7 @@ typedef struct {
 typedef void (*Fn)(u32, u32, u32);
 extern Fn data_0211a18c[];
 extern void DC_FlushRange(u32 a, u32 b);
-void func_01ff94dc(S *s)
+void GraphicsTransfer_ExecuteEntry(S *s)
 {
     Fn fn = data_0211a18c[s->idx];
     if (s->a != 0) {

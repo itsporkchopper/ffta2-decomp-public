@@ -100,7 +100,7 @@ extern s32 Text_GetControlCode(u32 c);
 extern u8 *Text_ResolveSubstitution(s32 v, s32 z);
 extern s32 EventMessage_GetTokenAdvance(u8 *p, s32 z);
 extern E8 *func_0204baac(N *n);
-extern s32 func_0204ba74(u32 w);
+extern s32 Text_GetInlineGraphicWidth(u32 w);
 extern s32 func_0204aec4(u8 *a, u8 *b);
 extern void Mem_FreeThunk(u8 *p);
 extern s32 Text_GetSizeWithTerminator(u8 *s);
@@ -194,7 +194,7 @@ l10c:
                         { u32 tt = EventMessage_GetTokenAdvance(buf1 + v5, 0) & 0xff; q->b4 = sh + (n->e[v5].b0 + tt); }
                     }
                     q->b5 = 0;
-                    sh = sh + func_0204ba74(q->w0);
+                    sh = sh + Text_GetInlineGraphicWidth(q->w0);
                 }
                 break;
             case 2:
