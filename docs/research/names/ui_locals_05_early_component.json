@@ -1,0 +1,411 @@
+{
+  "status": "EARLY_COMPLETE135_PLAN_AND_46_FIELD_PROOFS_BEFORE_PROPOSALS",
+  "semantic_plan": {
+    "path": "ui_locals_05_semantic_plan.json",
+    "sha256": "02781d3aa118e175abc20435aa4afe110e352570b1b44c26909717dedae99ee2"
+  },
+  "field_proof": {
+    "path": "ui_locals_05_field_audit.json",
+    "sha256": "7a200d381f2f92659d24493258f41f473d109886f48aa393ece4559910f1ea2f"
+  },
+  "productive_owners": 28,
+  "noops": [
+    "Graphics_AdvancePolygonId",
+    "Text_GetGlyphPaletteAddress",
+    "Text_ResolveSubstitution"
+  ],
+  "primary_bindings": 135,
+  "categories": {
+    "ParmVarDecl": 29,
+    "TypedefDecl": 21,
+    "VarDecl": 39,
+    "FieldDecl": 46
+  },
+  "associated_physical_tags_separate": 10,
+  "actual_selected_field_RecordDecl_parents": 19,
+  "selected_whole_fields": 46,
+  "source_macro_definitions": 5,
+  "header_macro_definitions": 4,
+  "selected_private_type_definition_free_captures": 0,
+  "owners": [
+    {
+      "owner": "Text_EncodeDecimalDigit",
+      "source_sha256": "b42550c725572d479ee501745384c590cd81e12ecbf1494a5ca9f6113b1c2dfa",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_EncodeAsciiLetter",
+      "source_sha256": "16029964aedd541b26d498aea3214963206d5d0dc25fd135b6aaae518bb28a77",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_EncodeAsciiSymbol",
+      "source_sha256": "3c8089c38888d982c00f66b4ccfc87c890893b91b0b607b4a233d69e831fe0c0",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "P",
+          "new": "TextSymbolMapping",
+          "declaration_id": "0x9d556e768"
+        },
+        {
+          "old": "T",
+          "new": "TextSymbolMap",
+          "declaration_id": "0x9d556eaa8"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_MakeControlArgument",
+      "source_sha256": "b09f2e892786dc2066f2ff6be86b4947e23f25767224f2079e945e8d0465be46",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "source_sha256": "bc5d5b783452e1303ad8080c13271ee52e749dad79ae8cf12ff285db103d8941",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "P",
+          "new": "TextFormatArguments",
+          "declaration_id": "0xb5d19a9f8"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_ExpandSubstitutions",
+      "source_sha256": "86c8258764a702307b38b2f8ddd3acc1d484396610a6714eb89e42c23318ce91",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "source_sha256": "9aa573901f5b4e3d06be16ce1079ae579bd38b92483213e28b35754fe0e3fbd8",
+      "complete_logical_macro_definition_blocks": 3,
+      "selected_typedefs": [
+        {
+          "old": "S",
+          "new": "UiInlineGraphicDrawParameters",
+          "declaration_id": "0xa5319a8e8"
+        },
+        {
+          "old": "T",
+          "new": "UiInlineTextureAccess",
+          "declaration_id": "0xa5319afa8"
+        },
+        {
+          "old": "R",
+          "new": "UiInlineTextureRect",
+          "declaration_id": "0xa5319b298"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "source_sha256": "677e1a250a5e9a960b1dfd9f4e3caa02ca92faf1f0dc45ffc67c985dd0b3ade8",
+      "complete_logical_macro_definition_blocks": 2,
+      "selected_typedefs": [
+        {
+          "old": "O",
+          "new": "TextRunDrawParameters",
+          "declaration_id": "0xa618e2ae8"
+        },
+        {
+          "old": "Pk",
+          "new": "UiInlineGraphicArguments",
+          "declaration_id": "0xa618e2ef8"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "GraphicsTransfer_SetImmediateMode",
+      "source_sha256": "d14b6f415639b50aeab8895066db2c2dbb7d34d08f8a01831d8d9347ae32733a",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "G",
+          "new": "GraphicsTransferModeAccess",
+          "declaration_id": "0xaf51ba708"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_GetGlyphPaletteAddress",
+      "source_sha256": "4c79e8c1c66d46987f586869d920db29212c2d06303a014c92e60d424459fd00",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_GetGlyphTable",
+      "source_sha256": "721607ae130750203c2ced64266a5dc43be57c984d43c2ce230c16e3017c3019",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_CopyEncodedGlyph",
+      "source_sha256": "67247d5d9b5dbbe2e5dbcf013d55e4edad12023d392f15cbc685e1ce018131bd",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_GetDecimalFieldWidth",
+      "source_sha256": "3febb757cf1c77b0f7a161acc18e4ca4cbb803d5c40e95d399a8aba7df33b3ef",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_ExtractDecimalFieldDigit",
+      "source_sha256": "59ec014f0e5217b26bd459f7f98d374109773f1a05bb97a220d026f74f0d0c74",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_ResolveUnitName",
+      "source_sha256": "e54bd9ddb3ed970fd684694b0f7bcce5aca579ec85117d278946bc076035028e",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "S",
+          "new": "UnitNameSelectorAccess",
+          "declaration_id": "0x74b1ae818"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_FormatValueToScratch",
+      "source_sha256": "6aee1335a62e0cf6472a45746a0c2b62c56fb8e001d9366b3fe830e8f204b0e5",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "B",
+          "new": "TextNumericFormatStorage",
+          "declaration_id": "0x93d19a758"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTexture_GetPaletteHeapId",
+      "source_sha256": "1e37380f4a405cbf16ec8d78031132f7a4d671dae6c0a3bb98f5d7e0f413931e",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTexture_ReleasePixelAddress",
+      "source_sha256": "b2ab2e7f6a005cef8482945c484dbc53b46e1e31270c6ff5c6fcc03509759cf5",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "O",
+          "new": "UiTexturePixelReleaseAccess",
+          "declaration_id": "0x77f1ba928"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTexture_ReleasePaletteAddress",
+      "source_sha256": "99ee1a5ebdf389102df326d3743ea57d72e0650d99d8f5c49c624ade1b5d6423",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTexture_GetFileSize",
+      "source_sha256": "05eab524c1582934e9f1affc29a5f935db983bf2b8435f36e29790b47abfebcf",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTexture_ClearTrackedAddress",
+      "source_sha256": "86ceb4343270c28dc91e3e92a703eda50eb480795ab44e1011736af2075cfaaa",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTextPanel_ClearText",
+      "source_sha256": "db883bd99bd540a32704e269a04386aa56e73bad24ef54e035577a6bd7e12b31",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTextPanel_IsInUse",
+      "source_sha256": "99a5510dae71c90d915fd5d3484be548664eb7ffe5cfce3843e242134b658541",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "Obj",
+          "new": "UiTextPanelInactiveAccess",
+          "declaration_id": "0x9650ce898"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTextPanel_Hide",
+      "source_sha256": "586293cd869b1dd7a04fd2e8fcaa1139b07cf728b68a3b7a82fabb8b984386fd",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "Obj",
+          "new": "UiTextPanelHideAccess",
+          "declaration_id": "0xaad1929d8"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTextPanel_GetStateCode",
+      "source_sha256": "69b0ea1d1a871facd0aaf794631d2cc540c6dc974bc1d72df068ff5d259bc926",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "Obj",
+          "new": "UiTextPanelStateAccess",
+          "declaration_id": "0x9831b6a08"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "source_sha256": "63b2f13388249e00d694f22239d2d8c324ac572a7c4cbc966b7bbaa6164049e3",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "Obj",
+          "new": "UiTextPanelTouchAccess",
+          "declaration_id": "0xaff58eb88"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTextPanel_FindInUseBySelectors",
+      "source_sha256": "20214131b203aa707ffb02eb946357536962645df81bdf24ca1189d6067da26e",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "Obj",
+          "new": "UiTextPanelSelectorAccess",
+          "declaration_id": "0xb3d1b6a48"
+        },
+        {
+          "old": "Gl",
+          "new": "UiPanelGlobalAccess",
+          "declaration_id": "0xb3d1b6d98"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "UiTextPanel_FindUnusedSlot",
+      "source_sha256": "7ab985f9cd1e5eaa5e02d358dd5e096eb9cfa293afd687d8f19d0611594b1e14",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "Obj",
+          "new": "UiTextPanelSelectorAccess",
+          "declaration_id": "0x99b19a818"
+        },
+        {
+          "old": "Gl",
+          "new": "UiPanelGlobalAccess",
+          "declaration_id": "0x99b19ab68"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_ResolveSubstitution",
+      "source_sha256": "be01d1eb54a91151012afee7aad944ed14029e1ceb4a03045cc0e9c784e5e51b",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "source_sha256": "8e8dc14362754cdd6fe5c95ed86ddb619a685b6cf6cad525ed85805b34700b03",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [
+        {
+          "old": "S",
+          "new": "TextNumericFormatArguments",
+          "declaration_id": "0x78587e878"
+        }
+      ],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    },
+    {
+      "owner": "Graphics_AdvancePolygonId",
+      "source_sha256": "2aacc03e5599415829a5c3958a52ffe0f5eaef608968eb9cc24e04cece52a1ef",
+      "complete_logical_macro_definition_blocks": 0,
+      "selected_typedefs": [],
+      "private_type_free_capture_tokens": [],
+      "no_macro_definition_change_or_SS_exception_authorized": true
+    }
+  ],
+  "conditional_precision": [
+    "Touch_GetPos writes both coordinates only on its valid path;it may zero both on one failure or leave both untouched when disabled. Poller preserves original validity gates, pre-NULL calls and x[1]/x[0] order.",
+    "Formatter operand intentionally includes pointers AND immediates,not a homogeneous numeric pointer.",
+    "Fields named inactive cover only actual1-bit views. The3-bit PollTouchState span and unknown flags/selectors/padding remain raw.",
+    "Only complete20-byte symbol-map field is named;known9 mapping pairs+zero sentinel. No global owner/tail rename.",
+    "Glyph zeroFillSize applies ONLY to fallback fills;normal payload copy still ignores that size.",
+    "State/panelContext names describe observed bytes/pointer use,not enum taxonomy,visibility equivalence or allocation ownership."
+  ],
+  "all_existing_indices_components_useful_names_and_foreign_prototype_placeholders_preserved": true,
+  "no_final_source_or_AST_proposals_generated": true,
+  "new_Clang_AST_native_or_compiler_calls": 0
+}

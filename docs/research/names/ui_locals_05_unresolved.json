@@ -1,0 +1,40 @@
+{
+  "status": "EXPLICIT_NOOPS_AND_OPAQUE_RETAINED_DECLARATIONS",
+  "noops": [
+    {
+      "function_symbol": "Graphics_AdvancePolygonId",
+      "path": "src/ov000/Graphics_AdvancePolygonId.c",
+      "base_sha256": "2aacc03e5599415829a5c3958a52ffe0f5eaef608968eb9cc24e04cece52a1ef",
+      "reason": "No supported generic own declaration;useful id/arg or global-only operation retained unchanged."
+    },
+    {
+      "function_symbol": "Text_GetGlyphPaletteAddress",
+      "path": "src/main/Text_GetGlyphPaletteAddress.c",
+      "base_sha256": "4c79e8c1c66d46987f586869d920db29212c2d06303a014c92e60d424459fd00",
+      "reason": "No supported generic own declaration;useful id/arg or global-only operation retained unchanged."
+    },
+    {
+      "function_symbol": "Text_ResolveSubstitution",
+      "path": "src/main/Text_ResolveSubstitution.c",
+      "base_sha256": "be01d1eb54a91151012afee7aad944ed14029e1ceb4a03045cc0e9c784e5e51b",
+      "reason": "No supported generic own declaration;useful id/arg or global-only operation retained unchanged."
+    }
+  ],
+  "opaque_or_useful_retained": [
+    "Formatter n/i/flag mixed lifetimes;type/mode/useful indices/dst/out unchanged;operand name intentionally includes pointer OR immediate cases.",
+    "PollTouchState f88_17 is THREE bits,not inactive1bit;unknown20/rawmixed spans/pad8c held.",
+    "Unknown selectors in both panel search params/fields remain raw;no group/layer/policy guessed.",
+    "Unknown texture h12/sza/szb palette-stride multiplier and globals,unusedG type/counter views raw.",
+    "Pixel16bit flags raw;palette second word not widened from first address slot.",
+    "Scratch w[6] and buffer d[3] mixed/tail arrays raw;all pads/opaque extents held.",
+    "Tracker extern record and indices raw;no globals/larger ownership claims.",
+    "Useful conventional indices,UV/size/nibble/padding components,src/dst/count/id/arg retain names.",
+    "u32 overflow,zero/negative widths,shared scratch,pre-NULL calls,void and integer-pointer/hidden-r0 declarations unchanged."
+  ],
+  "unknown_global_names_or_original_history_not_resolved": true,
+  "no_new_global_labels_or_function_names": true,
+  "whole20byte_symbol_entries_field_is_only_array_field_named": "Nine complete2-byte mapping records plus2-byte zero sentinel;no global/tail ownership.",
+  "whole_mixed32bit_formatter_operand_not_numeric_pointer": true,
+  "partial_palette_pairs_and_wrapper_arrays_unchanged": true,
+  "three_bit_touch_span_remains_raw_despite_other1bit_inactive_views": true
+}

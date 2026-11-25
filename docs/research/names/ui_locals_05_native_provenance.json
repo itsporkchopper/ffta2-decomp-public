@@ -1,0 +1,268 @@
+{
+  "status": "PASS_ROOT28_EXACT_PROPOSALS_MATCH_PREAPPLICATION",
+  "receipt": {
+    "path": "landing36_ui_scope_checks.json",
+    "sha256": "91d1573a05237746a1981371e1538680f424b07f8a605302c7866a2dbc4f6d75",
+    "bytes": 12316
+  },
+  "actual_process_session": 48405,
+  "actual_parent_exit_code": 0,
+  "all28_worker_exit_codes": 0,
+  "exact_manifest_sha256": "8372f48dcd44c382025fad17d162fac857dd94ffae7ebeaba3fff17e5b8997b4",
+  "receipts": [
+    {
+      "owner": "GraphicsTransfer_SetImmediateMode",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/GraphicsTransfer_SetImmediateMode.log",
+      "sha256": "e121c7b62de9e96cf9571ffc8f49268387ba799acf87183ebaaef5daed5c7ed1",
+      "proposed_path": "ui_locals_05_proposed/src/main/GraphicsTransfer_SetImmediateMode.c",
+      "proposed_sha256": "2ccf2117cc43435c727cf545bcf63f4b8bf3576544998ecdaca8828fa50b7355"
+    },
+    {
+      "owner": "Text_CopyEncodedGlyph",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_CopyEncodedGlyph.log",
+      "sha256": "db9d4ec163791e19f770059fe0103a2fa5642982218d7493a7af5eee32cec4d9",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_CopyEncodedGlyph.c",
+      "proposed_sha256": "a084858a32093b2d96a4b6bd4b0f554a43055275ceed4f5bc51fd4afafa26217"
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_DrawEncodedRun.log",
+      "sha256": "d34f66aa032ba509bc146ec35240e70ae343dd0eb20d77a2b72db501c0b69417",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_DrawEncodedRun.c",
+      "proposed_sha256": "09d919a2f8a0114969ea7e4f0ee9630822de798a5346de5c9188391ff41e0533"
+    },
+    {
+      "owner": "Text_EncodeAsciiLetter",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_EncodeAsciiLetter.log",
+      "sha256": "85f9ee038353960dd3cf7a8e1504a18148fc89c6c946fe6f9e0b3d4f90012720",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_EncodeAsciiLetter.c",
+      "proposed_sha256": "8ae7e0c04d6ee536882fa2ad69aa695b44057b3e3ddb9e7a852f844dbaba62a5"
+    },
+    {
+      "owner": "Text_EncodeAsciiSymbol",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_EncodeAsciiSymbol.log",
+      "sha256": "98c988bbeaa882f32922b5268fd73ece0e89bfc26b29bb334b9041036d6d9fb3",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_EncodeAsciiSymbol.c",
+      "proposed_sha256": "933b1d7746ea79e24d2012be95a3a594ae44192b5e05d097203fd25a4acc1cc7"
+    },
+    {
+      "owner": "Text_EncodeDecimalDigit",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_EncodeDecimalDigit.log",
+      "sha256": "75f5c1736156d91328853b6033c578b72c95b595bc2d1d5fcb7378f0e5ab91a0",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_EncodeDecimalDigit.c",
+      "proposed_sha256": "eed66a85772e7a64a22f666e0af6c73c70255460d85b6e588d229ce480e28119"
+    },
+    {
+      "owner": "Text_ExpandSubstitutions",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_ExpandSubstitutions.log",
+      "sha256": "0dddc388191acb7af72428e67e572ad7026a65f47611005ffdcb9a274a04d728",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_ExpandSubstitutions.c",
+      "proposed_sha256": "498cdbbf0a851568a4030717b75fba51efd9a1b53b28dcdeae401f1cd81f630d"
+    },
+    {
+      "owner": "Text_ExtractDecimalFieldDigit",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_ExtractDecimalFieldDigit.log",
+      "sha256": "9a25f38892f9bbc36ebcdaa158f00988f2b2d2a27200a0c3c691bebc607866ef",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_ExtractDecimalFieldDigit.c",
+      "proposed_sha256": "bc730f87ccee827b96c50bf887229a7aec1ac4619814d0ac55dedc90d7da1ea7"
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_FormatEncodedValue.log",
+      "sha256": "87cf29f6a796750af0a38ab21b1a0e06c23e564cbd449ddfc21f3856495d4861",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_FormatEncodedValue.c",
+      "proposed_sha256": "e8840ead1d16f255bc82afcaa6d572fa4d87627c81f903bcd2fe0c15806025be"
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_FormatValueToBuffer.log",
+      "sha256": "1b675686dd0c6ce38945ff5e0f3c36188d4f8f936f7ce55748c164c81488a17f",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_FormatValueToBuffer.c",
+      "proposed_sha256": "9bb78dcfacf67483255e81c94a3e6154f1b21c87acdac67419795a3dfb47f65e"
+    },
+    {
+      "owner": "Text_FormatValueToScratch",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_FormatValueToScratch.log",
+      "sha256": "e0d82e74186c97848d502e412b9a29eab33696f1d252bad92226d71055a4c84e",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_FormatValueToScratch.c",
+      "proposed_sha256": "de0e571282f46035cdfa106951361d61489b2683d418cb518d157ffa95cb7307"
+    },
+    {
+      "owner": "Text_GetDecimalFieldWidth",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_GetDecimalFieldWidth.log",
+      "sha256": "3d149d3927956afc563d142cc39f3f2b83f9fc648aa669c638fbb532299388a2",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_GetDecimalFieldWidth.c",
+      "proposed_sha256": "200d497cd0ecf464eef4e8b252b03e41593f5d7a82c3a9f54891a5722be9a5b2"
+    },
+    {
+      "owner": "Text_GetGlyphTable",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_GetGlyphTable.log",
+      "sha256": "68ec516b01635cd26ac65e9545a7e2c3c542c561ebd747d96e09bb2d39397084",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_GetGlyphTable.c",
+      "proposed_sha256": "fcfb93aa32ccdb051a7a1ec74d2dd1dcd2f56cf0b7aa3a3ebc6bcd7dc43f318d"
+    },
+    {
+      "owner": "Text_MakeControlArgument",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_MakeControlArgument.log",
+      "sha256": "c3d266e69cd0f56602dbf1366dbd365485ea898df33b31f8973898ae30ded92d",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_MakeControlArgument.c",
+      "proposed_sha256": "8ad6f602bfc759771d53cf0c9887fc6431d225520e5d86909be46f11c250fdd9"
+    },
+    {
+      "owner": "Text_ResolveUnitName",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/Text_ResolveUnitName.log",
+      "sha256": "6f092bdfa60470e2132963029d82d0c1ad46f59ce4d99e5fee9c41de65444ecc",
+      "proposed_path": "ui_locals_05_proposed/src/main/Text_ResolveUnitName.c",
+      "proposed_sha256": "3bce1b97c7c2b60a62a058757fab050574758912a124d88cd0bca732ffef0992"
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiInlineGraphic_DrawQuad.log",
+      "sha256": "53b675b9113fcde62bb245546db19329bea6385bcd3d2265d82acc84cd844274",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiInlineGraphic_DrawQuad.c",
+      "proposed_sha256": "ff4f23a294074e4431775cc870a3756855a48dd95b6f94b74c8492da475a9576"
+    },
+    {
+      "owner": "UiTextPanel_ClearText",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTextPanel_ClearText.log",
+      "sha256": "e25dda2565c5afe3b973d895a7267c6bb57fd4123bdd89372e2cb5e4688047a9",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTextPanel_ClearText.c",
+      "proposed_sha256": "f11173022232eb2fad438357858980a0869b492513c3cd2512b36905dbed6065"
+    },
+    {
+      "owner": "UiTextPanel_FindInUseBySelectors",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTextPanel_FindInUseBySelectors.log",
+      "sha256": "e1ba453be39448a92a6891f0ad34ce2ef441be7b15dc34a1ca24186e859c1bbf",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTextPanel_FindInUseBySelectors.c",
+      "proposed_sha256": "6a5c29f98b7296c13b975c99eeb238130acc8e017c0ae861181dd2dcc21df2fb"
+    },
+    {
+      "owner": "UiTextPanel_FindUnusedSlot",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTextPanel_FindUnusedSlot.log",
+      "sha256": "87866e49cb98943e71ba267eca8d0cb328f1442bdccff65c96e3b6f260713670",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTextPanel_FindUnusedSlot.c",
+      "proposed_sha256": "b848e6277a894c2f13b8e42c451a72f179ac280ff83ea8f7a65e2b954150c2aa"
+    },
+    {
+      "owner": "UiTextPanel_GetStateCode",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTextPanel_GetStateCode.log",
+      "sha256": "5b748e201ebdd3b259fe2e45b434074e347aec90a645199b93873f9204065487",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTextPanel_GetStateCode.c",
+      "proposed_sha256": "9322b2eea2a15efdc4de3b26141bfd28b3e630adb978b3c0caed0cdadce71702"
+    },
+    {
+      "owner": "UiTextPanel_Hide",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTextPanel_Hide.log",
+      "sha256": "6115aec74b70980ca815379ad39beeccc59682f5249ee05622f61b7d3c339087",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTextPanel_Hide.c",
+      "proposed_sha256": "862c23e1e162712904d4fad0a32edfcc5a47c09b30febb8cf4d90047f06af3dd"
+    },
+    {
+      "owner": "UiTextPanel_IsInUse",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTextPanel_IsInUse.log",
+      "sha256": "6715797020c8711a014032b5b7b8c0887612d9eefe5ce0367602aae1acb2b3fd",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTextPanel_IsInUse.c",
+      "proposed_sha256": "f465a5082f9a40a93f7010a423725ccdc3a35d6686fbacfa29581859808179e1"
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTextPanel_PollTouchState.log",
+      "sha256": "f2e17c1f159dd532bb6b2d0d0a9972a1b5473a772ce9d2c7fb480e27906fb740",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTextPanel_PollTouchState.c",
+      "proposed_sha256": "90d706286079d9e26e66ba3e8697a02b5a166a1652bb127cbd7c8e6cb358d6af"
+    },
+    {
+      "owner": "UiTexture_ClearTrackedAddress",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTexture_ClearTrackedAddress.log",
+      "sha256": "c74aad3af65868ab2b28a13eba0050b15b337a3eab25e5507db4584a44f41298",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTexture_ClearTrackedAddress.c",
+      "proposed_sha256": "31ea57fa52f64b3450fab6e44331f8ff152eb3b01d90ad9d7531bcd8121e47cb"
+    },
+    {
+      "owner": "UiTexture_GetFileSize",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTexture_GetFileSize.log",
+      "sha256": "12be3034bb9b0970de0086924d5a47060a51eff8f37cc5b2cdf46b1040ac4f2c",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTexture_GetFileSize.c",
+      "proposed_sha256": "82e0d9d629a477ddfbd3ab8adf1237fddef4bedcce3804ef886c3cb61ee6217b"
+    },
+    {
+      "owner": "UiTexture_GetPaletteHeapId",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTexture_GetPaletteHeapId.log",
+      "sha256": "5ab3c7a02a5990b81d714dd6371dc4651708f166e7b8fea30d1c0a5ad254724e",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTexture_GetPaletteHeapId.c",
+      "proposed_sha256": "63403a1b1b2da9b5e7cf1a39ed778696f8327dbaac2241312d9dd0dd6732c3a7"
+    },
+    {
+      "owner": "UiTexture_ReleasePaletteAddress",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTexture_ReleasePaletteAddress.log",
+      "sha256": "309ad871b28a65e663d1d3f766ca57a2980d22f186664158de918905978e6fc7",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTexture_ReleasePaletteAddress.c",
+      "proposed_sha256": "08058840b127b2cc70a7df0b49d20549b5afd69584e6534eb7fe505c663c0205"
+    },
+    {
+      "owner": "UiTexture_ReleasePixelAddress",
+      "exit_code": 0,
+      "MATCH": true,
+      "path": "landing36_ui_scope_checks/UiTexture_ReleasePixelAddress.log",
+      "sha256": "e0e1f9fc49234e75b1e712b7274bf9711bb364652e571c7170281c62a395478a",
+      "proposed_path": "ui_locals_05_proposed/src/main/UiTexture_ReleasePixelAddress.c",
+      "proposed_sha256": "f00370dfa947b1efc491173df854f6241f3645beab88a40c94ae18e75cf1101c"
+    }
+  ],
+  "stage": "proposed_only_not_source_applied",
+  "author_native_invocations": 0
+}

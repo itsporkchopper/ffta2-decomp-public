@@ -1,37 +1,34 @@
 # Naming campaign
 
 Goal active: meaningful function/global/parameter/local/field names. No push.
-Root uses the naming worktree; other matching sessions remain paused.
+Root uses naming worktree; other matching sessions stay paused.
 Evidence: build/research/names/naming-pass1/.
-Main remains gated34 at439410dc075098d7d41473454e5f3620fd720531, clean.
-Naming source/records staged; selftest41223exit0; audit/commits/gate pending.
-Current3199 named/3170 registry; anonymous4858 functions/1364 data/521 BSS/3 labels.
-Canonical2979 rows/2892 accepts/87 drops/83 open IDs; four old resolutions unchanged.
-Forty-one maps contain7129 primary bindings; linked tags are separate.
-
-Checkpoint35 baseline12f8a522:7711 production paths/254 prior docs/56 others.
-Shared setupab39a4cd sealed; all130 current root briefs passed and are terminal.
-Unit378 finalpeer869375b3 approved exactpatch83926750 in24 owners.
-Tags48 separate=45 definitions+3 same-TU forward declarations;1960 edits.
-Initial377 draft/prefix20of84 addition retained;N.f64 only6of8 position bytes stays raw.
-Native24 allMATCH62663exit0/workers0;authorbase/support compiles0.
-R8core1eb8cb26:81800partial failure→40121completion0 with no compiler replay.
-Metadata empty-dictionary/path-spelling guards preserved; no source changes from them.
-UI31 finalpeer59dac548 approved exacttableeb4a3a00;2new/11old holds retained.
-Models136=133C/3ASM;93affected pairs(22reused/71freshbases/93proposals) passed.
-GlobalTAIL+APP:2freefunctiontokens/7calls,source262/expanded267;per-TUtypes fixed.
-285initial-target/282final-union/140Csite and732/731macro metrics kept distinct.
-Rename check31valid0refused;apply68236exit0/97rewrites/31moves.
-Guard-cleared asm_ref after aliases; all root cache/brief writers are closed.
-Canonical is exact old prefix plus31 reviewed raw rows; no new drop exceptions.
-Source79555exit0/cb271a97:all7711 paths and9945 nonname fields exact.
-Initial source status guard c16929/1 retained;corrected checker192916c8,inputs fixed.
-Twenty new durables:19 exact copies plus six full reports/one held-row table.
-
-Next: independentaggregate,three commits,no-pushgate35;all177paths staged.
-All intended new/modified/deleted paths must be staged before final audit.
-Root source stage25bb386c has12 explicit contract pins;no hidden filename assumptions.
-Scope histories/field plan/core/context receipts preserve every required limitation.
-Root owns native/shared cache/Git/config/docs; investigators use ignored copies.
-Preserve types,ABI,control,expressions,bugs and whole-field semantics.
-Goal remains all functions/variables; bounded-data support is unimplemented.
+Main remains gated35 at20bc26997507fdd78e3c61c87b793c1199f46367.
+Checkpoint36 applied/staged on agent/naming;aggregate andoriginal-ROMgate pending.
+Current3220named/3191registry; anonymous4837function/1364data/521BSS/3labels.
+Canonical3000rows/2913accepts/87historicaldrops/83open;fouroldresolutionsunchanged.
+Forty-two maps contain7264primarybindings; tags counted separately.
+Frozen36baseline22a03c4e:7711production/274prior+56otherdocs; all144briefsPASS.
+Unit21final9df60c92/table d6f266ea;6holds and0canonicalexceptions.
+Unit27pairs:3base reuse24freshbases27props;12555exit0/153invocations.
+Unitindependentcore281de21c/10079exit0;562-artifact inventory chronology preserved.
+EBLOCK1block/2alias tokens/6expansions; all other macro bytes unchanged.
+UI135primary/28owners/10tags/535edits;46fields19parents;3noops.
+UIcore7adfa9c2,patchd8d69244,mapdbe90165,manifest8372f48d.
+UIone28proposalpass34766exit0;0base/support/noop/contextcompiler replay.
+UIpeer45b42964 finalPASS;Game5f950301 completed28graphs,25596exit1lateJSON.
+Metadata-only540593exit0;pathguard/finalhashprintguard preserved,0graph replay.
+Rootnative28allMATCH48405exit0/91d1573a; all sources preserve types/ABI/logic.
+Scopeapproval122b3f57/application3a16a162;globals30562e49/application7d349d0a.
+Globalcheck25839/apply4470exit0:21moves29rewrites;registryappend separate.
+Canonicalappendb24bd6e6 exact21rawrows;asm_refguard-cleared afterwritersclosed.
+Source46b71680 PASS64134exit0:all7711paths/bytes exactscope→globalprojection.
+InitialsourceCLIrelativepathguard a008a6exit1 preserved;helper unchangede65a5899.
+Stage1a79fd43 has13pins;directory40complete4b6fe98c retains38measurement.
+Durables0b042dd3:14exactcopies+123654bytecomposite,6reports1lead8proofsections.
+Root owns production/native/cache/Git/config/docs; investigators useignoredcopies.
+All98intendedpaths staged;15durableindexblobs exact;selftest2280exit0/both3.9ok.
+Next: Review8 aggregate verifiesindexblobs/deletions/whitespace/durables/history.
+Separatetools/src/docscommits onlyafterguards;land.sh agent/naming withNO--push.
+All7626functions/1508502bytes matched at35;fulloriginal-ROM36gate pending.
+Goal remains all functions/variables; bounded-data support remains unimplemented.

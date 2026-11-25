@@ -1,0 +1,20 @@
+{
+  "status": "PRESERVED_SUPPORT_ONLY_OLD_CANONICAL_DECISIONS_NO_REOPEN_OR_TARGET_ALIAS",
+  "path": "docs/research/names/verified-2026-11-23.tsv",
+  "file_sha256": "d67ed513f07e39aceb60b4a9ed0d59ea40241364981c6152b63ac0d744a0c0fe",
+  "rows": [
+    {
+      "line": 114,
+      "exact_row": "func\tfunc_0207b998\t\tdrop\tReturns a per-result linked-list head but result domain is unproven; trace the producer 0207a444 and consumer 0207bbfc.",
+      "row_sha256": "2cfcdb6d4be934eb8558710efcd6fd2030c52578f3dcc478815535ff786c0397"
+    },
+    {
+      "line": 241,
+      "exact_row": "func\tfunc_0207b9a0\t\tdrop\tOnly next pointer of an unclassified result node is established; trace 0207a444 and 0207bbfc with its head accessor0207b998.",
+      "row_sha256": "5e6699bfc2811192ac73443b1e51f356214a9f28c57a96b18b2a196828e32150"
+    }
+  ],
+  "are_support_only": true,
+  "no_new_symbol_decision_for_these_owners": true,
+  "no_exception_requested": true
+}

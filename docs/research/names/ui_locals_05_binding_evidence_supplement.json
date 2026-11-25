@@ -1,0 +1,37 @@
+{
+  "status": "CONDITIONAL_EARLY_GO_VALIDITY_PRECISION_SATISFIED_NO_BINDING_CHANGE",
+  "frozen_original_plan": {
+    "path": "ui_locals_05_semantic_plan.json",
+    "sha256": "02781d3aa118e175abc20435aa4afe110e352570b1b44c26909717dedae99ee2"
+  },
+  "early_peer_GO": {
+    "path": "ui_locals_05_independent_early_b1.json",
+    "sha256": "0679245774cd4825eb85b9263804b56989d49eaf07a59ad6e941036d191b38fc"
+  },
+  "exact_binding_evidence_changes": [
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "declaration_id": "0xaff58f750",
+      "offset": 367,
+      "kind": "VarDecl",
+      "old": "r5",
+      "new": "touchFlags",
+      "before_evidence": "Complete touch getters return flags and write both bytes of this exact2-byte buffer;original x[1]=X/x[0]=Y order preserved. r is mixed validity/hit result and remains raw.",
+      "after_evidence": "Complete touch flag getter establishes touchFlags; Touch_GetPos writes both bytes only on its valid-return path. Disabled return may leave both untouched and another invalid path zeros them; original r/r5 gates precede any coordinate use. Preserve x[1]=X/x[0]=Y order and all pre-NULL calls."
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "declaration_id": "0xaff58f920",
+      "offset": 389,
+      "kind": "VarDecl",
+      "old": "x",
+      "new": "touchPosition",
+      "before_evidence": "Complete touch getters return flags and write both bytes of this exact2-byte buffer;original x[1]=X/x[0]=Y order preserved. r is mixed validity/hit result and remains raw.",
+      "after_evidence": "Complete touch flag getter establishes touchFlags; Touch_GetPos writes both bytes only on its valid-return path. Disabled return may leave both untouched and another invalid path zeros them; original r/r5 gates precede any coordinate use. Preserve x[1]=X/x[0]=Y order and all pre-NULL calls."
+    }
+  ],
+  "all135_decl_ID_old_new_scope_kind_order_tuples_unchanged": true,
+  "generator_will_apply_only_these_two_map_manifest_evidence_overrides": true,
+  "original_plan_TSV_fieldproof_and_earlycomponent_unchanged": true,
+  "no_source_AST_or_Clang_proposals_yet": true
+}

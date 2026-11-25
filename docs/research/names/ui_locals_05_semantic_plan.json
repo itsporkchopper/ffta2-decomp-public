@@ -1,0 +1,2934 @@
+{
+  "status": "COMPLETE_INITIAL_DECLARATION_ID_SEMANTIC_PLAN_BEFORE_PROPOSED_AST",
+  "new_primary_bindings": 135,
+  "categories": {
+    "ParmVarDecl": 29,
+    "TypedefDecl": 21,
+    "VarDecl": 39,
+    "FieldDecl": 46
+  },
+  "productive_owners": 28,
+  "noops": [
+    "Graphics_AdvancePolygonId",
+    "Text_GetGlyphPaletteAddress",
+    "Text_ResolveSubstitution"
+  ],
+  "bindings": [
+    {
+      "owner": "Text_EncodeAsciiLetter",
+      "path": "src/main/Text_EncodeAsciiLetter.c",
+      "declaration_id": "0xa4d176558",
+      "declaration_ordinal": 0,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_EncodeAsciiLetter",
+      "record": null,
+      "old": "v",
+      "new": "asciiCode",
+      "offset": 49,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xa4d176000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete ASCII formatter branches supply code values;unchecked values/sign conversion and arithmetic remain exact,not an ASCII validation guarantee."
+    },
+    {
+      "owner": "Text_EncodeAsciiSymbol",
+      "path": "src/main/Text_EncodeAsciiSymbol.c",
+      "declaration_id": "0x9d556ec50",
+      "declaration_ordinal": 6,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_EncodeAsciiSymbol",
+      "record": null,
+      "old": "v",
+      "new": "asciiCode",
+      "offset": 144,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0x9d556e000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete ASCII formatter branches supply code values;unchecked values/sign conversion and arithmetic remain exact,not an ASCII validation guarantee."
+    },
+    {
+      "owner": "Text_EncodeDecimalDigit",
+      "path": "src/main/Text_EncodeDecimalDigit.c",
+      "declaration_id": "0x837906558",
+      "declaration_ordinal": 0,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_EncodeDecimalDigit",
+      "record": null,
+      "old": "v",
+      "new": "digitValue",
+      "offset": 50,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0x837809e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual decimal-field formatter results feed input+0x67;no digit-range validation or arithmetic repair."
+    },
+    {
+      "owner": "Text_EncodeAsciiSymbol",
+      "path": "src/main/Text_EncodeAsciiSymbol.c",
+      "declaration_id": "0x9d556e768",
+      "declaration_ordinal": 2,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "P",
+      "new": "TextSymbolMapping",
+      "offset": 50,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "P",
+        "qualType": "struct P"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x9d556e548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "Text_EncodeAsciiSymbol",
+      "path": "src/main/Text_EncodeAsciiSymbol.c",
+      "declaration_id": "0x9d556eaa8",
+      "declaration_ordinal": 4,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "T",
+      "new": "TextSymbolMap",
+      "offset": 81,
+      "line": 3,
+      "type": {
+        "desugaredQualType": "T",
+        "qualType": "struct T"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x9d556e7d8"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "Text_EncodeAsciiSymbol",
+      "path": "src/main/Text_EncodeAsciiSymbol.c",
+      "declaration_id": "0x9d556eed0",
+      "declaration_ordinal": 8,
+      "kind": "VarDecl",
+      "scope": "local:Text_EncodeAsciiSymbol",
+      "record": null,
+      "old": "t",
+      "new": "symbolMap",
+      "offset": 170,
+      "line": 8,
+      "type": {
+        "qualType": "T",
+        "typeAliasDeclId": "0x9d556eaa8"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete20-byte local copy contains nine exact ASCII/glyph-index pairs and the final zero sentinel;useful loop index i retained."
+    },
+    {
+      "owner": "Text_EncodeAsciiSymbol",
+      "path": "src/main/Text_EncodeAsciiSymbol.c",
+      "declaration_id": "0x9d556e660",
+      "declaration_ordinal": 0,
+      "kind": "FieldDecl",
+      "scope": "field:P",
+      "record": "P",
+      "old": "a",
+      "new": "asciiCode",
+      "offset": 39,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "signed char",
+        "qualType": "s8",
+        "typeAliasDeclId": "0x9d5011ee0"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual20-byte ROM initializer supplies full signed-byte key/u8 zero-based encoded glyph index;key0 terminates and match returns index+1."
+    },
+    {
+      "owner": "Text_EncodeAsciiSymbol",
+      "path": "src/main/Text_EncodeAsciiSymbol.c",
+      "declaration_id": "0x9d556e6c0",
+      "declaration_ordinal": 1,
+      "kind": "FieldDecl",
+      "scope": "field:P",
+      "record": "P",
+      "old": "b",
+      "new": "glyphIndex",
+      "offset": 45,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0x9d5011d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual20-byte ROM initializer supplies full signed-byte key/u8 zero-based encoded glyph index;key0 terminates and match returns index+1."
+    },
+    {
+      "owner": "Text_EncodeAsciiSymbol",
+      "path": "src/main/Text_EncodeAsciiSymbol.c",
+      "declaration_id": "0x9d556ea00",
+      "declaration_ordinal": 3,
+      "kind": "FieldDecl",
+      "scope": "field:T",
+      "record": "T",
+      "old": "p",
+      "new": "entries",
+      "offset": 72,
+      "line": 3,
+      "type": {
+        "qualType": "P[10]"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "The entire declared10x2-byte array is copied from the complete primary20-byte initializer:9 mapping records plus2-byte zero sentinel. No global label or unseen tail ownership is proposed."
+    },
+    {
+      "owner": "Text_MakeControlArgument",
+      "path": "src/main/Text_MakeControlArgument.c",
+      "declaration_id": "0xb7119a558",
+      "declaration_ordinal": 0,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_MakeControlArgument",
+      "record": null,
+      "old": "a",
+      "new": "unusedControlCode",
+      "offset": 51,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xb710c1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual producers pass logical control code first and payload second;complete8-byte ROM body ignores first and returns low8 second. No prototype or macro-definition change."
+    },
+    {
+      "owner": "Text_MakeControlArgument",
+      "path": "src/main/Text_MakeControlArgument.c",
+      "declaration_id": "0xb7119a5d0",
+      "declaration_ordinal": 1,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_MakeControlArgument",
+      "record": null,
+      "old": "b",
+      "new": "argument",
+      "offset": 58,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xb710c1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual producers pass logical control code first and payload second;complete8-byte ROM body ignores first and returns low8 second. No prototype or macro-definition change."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19d5c8",
+      "declaration_ordinal": 28,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_FormatEncodedValue",
+      "record": null,
+      "old": "p",
+      "new": "formatArguments",
+      "offset": 793,
+      "line": 28,
+      "type": {
+        "qualType": "P *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete descriptor cases0..9 consume this exact24-byte access shape;unknown modes and uninitialized path remain."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19a9f8",
+      "declaration_ordinal": 6,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "P",
+      "new": "TextFormatArguments",
+      "offset": 125,
+      "line": 10,
+      "type": {
+        "desugaredQualType": "P",
+        "qualType": "struct P"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xb5d19a548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19a7d8",
+      "declaration_ordinal": 3,
+      "kind": "FieldDecl",
+      "scope": "field:P",
+      "record": "P",
+      "old": "f8",
+      "new": "operand",
+      "offset": 89,
+      "line": 7,
+      "type": {
+        "qualType": "void *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Full32-bit operand is deliberately mixed: numeric/string addresses OR immediate control/substitution operands by complete type switch;not named a numeric pointer. Full signed fc supplies requested decimal field width in cases0/1;types/mode already useful,pad/tail raw."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19a838",
+      "declaration_ordinal": 4,
+      "kind": "FieldDecl",
+      "scope": "field:P",
+      "record": "P",
+      "old": "fc",
+      "new": "fieldWidth",
+      "offset": 101,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xb5d19a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Full32-bit operand is deliberately mixed: numeric/string addresses OR immediate control/substitution operands by complete type switch;not named a numeric pointer. Full signed fc supplies requested decimal field width in cases0/1;types/mode already useful,pad/tail raw."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19d860",
+      "declaration_ordinal": 29,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatEncodedValue",
+      "record": null,
+      "old": "buf",
+      "new": "appendBuffer",
+      "offset": 805,
+      "line": 30,
+      "type": {
+        "qualType": "u8[256]"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete own paths prove append scratch,recursive control13/6 padding descriptor,numeric-word load,existing encoded destination prefix length,type dispatch,ASCII input and digit result. n/i/flag are mixed roles and remain raw;useful out/j remain."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19d8f0",
+      "declaration_ordinal": 30,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatEncodedValue",
+      "record": null,
+      "old": "sub",
+      "new": "paddingArguments",
+      "offset": 823,
+      "line": 31,
+      "type": {
+        "qualType": "P",
+        "typeAliasDeclId": "0xb5d19a9f8"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete own paths prove append scratch,recursive control13/6 padding descriptor,numeric-word load,existing encoded destination prefix length,type dispatch,ASCII input and digit result. n/i/flag are mixed roles and remain raw;useful out/j remain."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19db38",
+      "declaration_ordinal": 34,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatEncodedValue",
+      "record": null,
+      "old": "h",
+      "new": "value",
+      "offset": 871,
+      "line": 35,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xb5d19a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete own paths prove append scratch,recursive control13/6 padding descriptor,numeric-word load,existing encoded destination prefix length,type dispatch,ASCII input and digit result. n/i/flag are mixed roles and remain raw;useful out/j remain."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19dce8",
+      "declaration_ordinal": 37,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatEncodedValue",
+      "record": null,
+      "old": "base",
+      "new": "baseLength",
+      "offset": 907,
+      "line": 38,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xb5d19a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete own paths prove append scratch,recursive control13/6 padding descriptor,numeric-word load,existing encoded destination prefix length,type dispatch,ASCII input and digit result. n/i/flag are mixed roles and remain raw;useful out/j remain."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19dd78",
+      "declaration_ordinal": 38,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatEncodedValue",
+      "record": null,
+      "old": "t",
+      "new": "formatType",
+      "offset": 921,
+      "line": 39,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xb5d19a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete own paths prove append scratch,recursive control13/6 padding descriptor,numeric-word load,existing encoded destination prefix length,type dispatch,ASCII input and digit result. n/i/flag are mixed roles and remain raw;useful out/j remain."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19de08",
+      "declaration_ordinal": 39,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatEncodedValue",
+      "record": null,
+      "old": "c",
+      "new": "asciiCode",
+      "offset": 932,
+      "line": 40,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xb5d19a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete own paths prove append scratch,recursive control13/6 padding descriptor,numeric-word load,existing encoded destination prefix length,type dispatch,ASCII input and digit result. n/i/flag are mixed roles and remain raw;useful out/j remain."
+    },
+    {
+      "owner": "Text_FormatEncodedValue",
+      "path": "src/main/Text_FormatEncodedValue.c",
+      "declaration_id": "0xb5d19ebd8",
+      "declaration_ordinal": 40,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatEncodedValue",
+      "record": null,
+      "old": "r",
+      "new": "digitValue",
+      "offset": 1386,
+      "line": 66,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xb5d19a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete own paths prove append scratch,recursive control13/6 padding descriptor,numeric-word load,existing encoded destination prefix length,type dispatch,ASCII input and digit result. n/i/flag are mixed roles and remain raw;useful out/j remain."
+    },
+    {
+      "owner": "Text_ExpandSubstitutions",
+      "path": "src/main/Text_ExpandSubstitutions.c",
+      "declaration_id": "0x8ed1533e8",
+      "declaration_ordinal": 11,
+      "kind": "VarDecl",
+      "scope": "local:Text_ExpandSubstitutions",
+      "record": null,
+      "old": "o",
+      "new": "outputOffset",
+      "offset": 316,
+      "line": 12,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0x8ed152000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Counts actual destination bytes while copying control pairs/resolved bytes;return includes finalNUL. dst/src/i already useful;no uniform logical-unit claim."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa531a1898",
+      "declaration_ordinal": 61,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiInlineGraphic_DrawQuad",
+      "record": null,
+      "old": "s0",
+      "new": "parameters",
+      "offset": 2056,
+      "line": 60,
+      "type": {
+        "qualType": "S *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete producers pass graphic selector,rawXYZ,alpha and color in the20-byte argument record."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa531a1af8",
+      "declaration_ordinal": 63,
+      "kind": "VarDecl",
+      "scope": "local:UiInlineGraphic_DrawQuad",
+      "record": null,
+      "old": "s",
+      "new": "drawParameters",
+      "offset": 2082,
+      "line": 63,
+      "type": {
+        "qualType": "S *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual G3 texture/palette register packing and texture/rect receivers establish these roles. Useful fmt/idx/id/UV/size components stay;raw palette-stride multiplier temporaries sza/szb remain opaque."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa531a1c50",
+      "declaration_ordinal": 65,
+      "kind": "VarDecl",
+      "scope": "local:UiInlineGraphic_DrawQuad",
+      "record": null,
+      "old": "a11",
+      "new": "textureWidthCode",
+      "offset": 2109,
+      "line": 65,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa530c1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual G3 texture/palette register packing and texture/rect receivers establish these roles. Useful fmt/idx/id/UV/size components stay;raw palette-stride multiplier temporaries sza/szb remain opaque."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa531a1e00",
+      "declaration_ordinal": 68,
+      "kind": "VarDecl",
+      "scope": "local:UiInlineGraphic_DrawQuad",
+      "record": null,
+      "old": "a9",
+      "new": "textureHeightCode",
+      "offset": 2147,
+      "line": 68,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa530c1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual G3 texture/palette register packing and texture/rect receivers establish these roles. Useful fmt/idx/id/UV/size components stay;raw palette-stride multiplier temporaries sza/szb remain opaque."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa531a1e90",
+      "declaration_ordinal": 69,
+      "kind": "VarDecl",
+      "scope": "local:UiInlineGraphic_DrawQuad",
+      "record": null,
+      "old": "tex",
+      "new": "textureAddress",
+      "offset": 2159,
+      "line": 69,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa530c1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual G3 texture/palette register packing and texture/rect receivers establish these roles. Useful fmt/idx/id/UV/size components stay;raw palette-stride multiplier temporaries sza/szb remain opaque."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa531a1f28",
+      "declaration_ordinal": 70,
+      "kind": "VarDecl",
+      "scope": "local:UiInlineGraphic_DrawQuad",
+      "record": null,
+      "old": "t",
+      "new": "texture",
+      "offset": 2171,
+      "line": 70,
+      "type": {
+        "qualType": "T *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual G3 texture/palette register packing and texture/rect receivers establish these roles. Useful fmt/idx/id/UV/size components stay;raw palette-stride multiplier temporaries sza/szb remain opaque."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa531a3090",
+      "declaration_ordinal": 72,
+      "kind": "VarDecl",
+      "scope": "local:UiInlineGraphic_DrawQuad",
+      "record": null,
+      "old": "sz",
+      "new": "paletteAddress",
+      "offset": 2194,
+      "line": 72,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa530c1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual G3 texture/palette register packing and texture/rect receivers establish these roles. Useful fmt/idx/id/UV/size components stay;raw palette-stride multiplier temporaries sza/szb remain opaque."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa531a3128",
+      "declaration_ordinal": 73,
+      "kind": "VarDecl",
+      "scope": "local:UiInlineGraphic_DrawQuad",
+      "record": null,
+      "old": "r",
+      "new": "textureRect",
+      "offset": 2205,
+      "line": 73,
+      "type": {
+        "qualType": "R *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual G3 texture/palette register packing and texture/rect receivers establish these roles. Useful fmt/idx/id/UV/size components stay;raw palette-stride multiplier temporaries sza/szb remain opaque."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319a8e8",
+      "declaration_ordinal": 7,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "S",
+      "new": "UiInlineGraphicDrawParameters",
+      "offset": 126,
+      "line": 11,
+      "type": {
+        "desugaredQualType": "S",
+        "qualType": "struct S"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xa5319a548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319afa8",
+      "declaration_ordinal": 16,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "T",
+      "new": "UiInlineTextureAccess",
+      "offset": 269,
+      "line": 22,
+      "type": {
+        "desugaredQualType": "T",
+        "qualType": "struct T"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xa5319a958"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319b298",
+      "declaration_ordinal": 21,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "R",
+      "new": "UiInlineTextureRect",
+      "offset": 316,
+      "line": 26,
+      "type": {
+        "desugaredQualType": "R",
+        "qualType": "struct R"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xa5319b018"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319a600",
+      "declaration_ordinal": 0,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "f0",
+      "new": "graphicId",
+      "offset": 45,
+      "line": 4,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xa5319a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete packet producers and exact G3 translate/polygon/color consumers prove all complete scalar fields;XYZ remain raw original units,not a pixel/fixedpoint repair."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319a660",
+      "declaration_ordinal": 1,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "f4",
+      "new": "x",
+      "offset": 57,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xa5319a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete packet producers and exact G3 translate/polygon/color consumers prove all complete scalar fields;XYZ remain raw original units,not a pixel/fixedpoint repair."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319a6c0",
+      "declaration_ordinal": 2,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "f8",
+      "new": "y",
+      "offset": 69,
+      "line": 6,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xa5319a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete packet producers and exact G3 translate/polygon/color consumers prove all complete scalar fields;XYZ remain raw original units,not a pixel/fixedpoint repair."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319a720",
+      "declaration_ordinal": 3,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "fc",
+      "new": "z",
+      "offset": 81,
+      "line": 7,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xa5319a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete packet producers and exact G3 translate/polygon/color consumers prove all complete scalar fields;XYZ remain raw original units,not a pixel/fixedpoint repair."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319a780",
+      "declaration_ordinal": 4,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "f10",
+      "new": "alpha",
+      "offset": 92,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0xa530c1d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete packet producers and exact G3 translate/polygon/color consumers prove all complete scalar fields;XYZ remain raw original units,not a pixel/fixedpoint repair."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319a840",
+      "declaration_ordinal": 6,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "f12",
+      "new": "color",
+      "offset": 119,
+      "line": 10,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xa530c1d90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete packet producers and exact G3 translate/polygon/color consumers prove all complete scalar fields;XYZ remain raw original units,not a pixel/fixedpoint repair."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319ab20",
+      "declaration_ordinal": 9,
+      "kind": "FieldDecl",
+      "scope": "field:T",
+      "record": "T",
+      "old": "b6",
+      "new": "textureFormat",
+      "offset": 170,
+      "line": 15,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0xa530c1d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Same actual texture pointer from UiTexture_FindByName;complete fields pack directly into hardware format,size-code and address slots. Unknown h12 palette multiplier and unused G/globalcounter views remain raw."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319ac90",
+      "declaration_ordinal": 11,
+      "kind": "FieldDecl",
+      "scope": "field:T",
+      "record": "T",
+      "old": "b10",
+      "new": "textureWidthCode",
+      "offset": 197,
+      "line": 17,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0xa530c1d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Same actual texture pointer from UiTexture_FindByName;complete fields pack directly into hardware format,size-code and address slots. Unknown h12 palette multiplier and unused G/globalcounter views remain raw."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319acf0",
+      "declaration_ordinal": 12,
+      "kind": "FieldDecl",
+      "scope": "field:T",
+      "record": "T",
+      "old": "b11",
+      "new": "textureHeightCode",
+      "offset": 209,
+      "line": 18,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0xa530c1d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Same actual texture pointer from UiTexture_FindByName;complete fields pack directly into hardware format,size-code and address slots. Unknown h12 palette multiplier and unused G/globalcounter views remain raw."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319af00",
+      "declaration_ordinal": 15,
+      "kind": "FieldDecl",
+      "scope": "field:T",
+      "record": "T",
+      "old": "w38",
+      "new": "textureAddress",
+      "offset": 262,
+      "line": 21,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa530c1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Same actual texture pointer from UiTexture_FindByName;complete fields pack directly into hardware format,size-code and address slots. Unknown h12 palette multiplier and unused G/globalcounter views remain raw."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319b0d0",
+      "declaration_ordinal": 17,
+      "kind": "FieldDecl",
+      "scope": "field:R",
+      "record": "R",
+      "old": "h0",
+      "new": "x",
+      "offset": 298,
+      "line": 25,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xa530c1d90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete8-byte UiTexture_GetRect view supplies UV origin and quad extents;u16 values and u8 narrowing remain."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319b130",
+      "declaration_ordinal": 18,
+      "kind": "FieldDecl",
+      "scope": "field:R",
+      "record": "R",
+      "old": "h2",
+      "new": "y",
+      "offset": 302,
+      "line": 25,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xa530c1d90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete8-byte UiTexture_GetRect view supplies UV origin and quad extents;u16 values and u8 narrowing remain."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319b190",
+      "declaration_ordinal": 19,
+      "kind": "FieldDecl",
+      "scope": "field:R",
+      "record": "R",
+      "old": "h4",
+      "new": "width",
+      "offset": 306,
+      "line": 25,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xa530c1d90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete8-byte UiTexture_GetRect view supplies UV origin and quad extents;u16 values and u8 narrowing remain."
+    },
+    {
+      "owner": "UiInlineGraphic_DrawQuad",
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "declaration_id": "0xa5319b1f0",
+      "declaration_ordinal": 20,
+      "kind": "FieldDecl",
+      "scope": "field:R",
+      "record": "R",
+      "old": "h6",
+      "new": "height",
+      "offset": 310,
+      "line": 25,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xa530c1d90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete8-byte UiTexture_GetRect view supplies UV origin and quad extents;u16 values and u8 narrowing remain."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e3da8",
+      "declaration_ordinal": 26,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_DrawEncodedRun",
+      "record": null,
+      "old": "o",
+      "new": "drawParameters",
+      "offset": 677,
+      "line": 20,
+      "type": {
+        "qualType": "O *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete Text_DrawLine/element producers and own hardware slots establish draw parameter roles;count/str useful and unknown flag mode stays raw."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa619053a8",
+      "declaration_ordinal": 34,
+      "kind": "VarDecl",
+      "scope": "local:Text_DrawEncodedRun",
+      "record": null,
+      "old": "pk",
+      "new": "inlineGraphicArguments",
+      "offset": 764,
+      "line": 26,
+      "type": {
+        "desugaredQualType": "struct Pk",
+        "qualType": "Pk",
+        "typeAliasDeclId": "0xa618e2ef8"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual j/j2-based glyph texture rows and exact PK packing plus the inline-graphic receiver prove roles;no repaired units,control budget or optional-quad policy. Useful indices and acc retained."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa619051f8",
+      "declaration_ordinal": 31,
+      "kind": "VarDecl",
+      "scope": "local:Text_DrawEncodedRun",
+      "record": null,
+      "old": "sh",
+      "new": "glyphRow",
+      "offset": 731,
+      "line": 23,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xa618e2000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual j/j2-based glyph texture rows and exact PK packing plus the inline-graphic receiver prove roles;no repaired units,control budget or optional-quad policy. Useful indices and acc retained."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa619054c8",
+      "declaration_ordinal": 36,
+      "kind": "VarDecl",
+      "scope": "local:Text_DrawEncodedRun",
+      "record": null,
+      "old": "sh2",
+      "new": "nextGlyphRow",
+      "offset": 787,
+      "line": 28,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xa618e2000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual j/j2-based glyph texture rows and exact PK packing plus the inline-graphic receiver prove roles;no repaired units,control budget or optional-quad policy. Useful indices and acc retained."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa61905318",
+      "declaration_ordinal": 33,
+      "kind": "VarDecl",
+      "scope": "local:Text_DrawEncodedRun",
+      "record": null,
+      "old": "A",
+      "new": "firstTexCoord",
+      "offset": 754,
+      "line": 25,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa61801e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual j/j2-based glyph texture rows and exact PK packing plus the inline-graphic receiver prove roles;no repaired units,control budget or optional-quad policy. Useful indices and acc retained."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa61905438",
+      "declaration_ordinal": 35,
+      "kind": "VarDecl",
+      "scope": "local:Text_DrawEncodedRun",
+      "record": null,
+      "old": "B",
+      "new": "nextTexCoord",
+      "offset": 776,
+      "line": 27,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa61801e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual j/j2-based glyph texture rows and exact PK packing plus the inline-graphic receiver prove roles;no repaired units,control budget or optional-quad policy. Useful indices and acc retained."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2ae8",
+      "declaration_ordinal": 9,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "O",
+      "new": "TextRunDrawParameters",
+      "offset": 195,
+      "line": 7,
+      "type": {
+        "qualType": "struct O"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xa618e2548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2ef8",
+      "declaration_ordinal": 18,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "Pk",
+      "new": "UiInlineGraphicArguments",
+      "offset": 273,
+      "line": 8,
+      "type": {
+        "qualType": "struct Pk"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xa618e2b58"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2600",
+      "declaration_ordinal": 1,
+      "kind": "FieldDecl",
+      "scope": "field:O",
+      "record": "O",
+      "old": "f00",
+      "new": "glyphAddress",
+      "offset": 110,
+      "line": 6,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa61801e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual full words/bytes feed glyph texture address,palette-base offset,polygon alpha and color register. Unknown f20_0 mode remains raw."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2770",
+      "declaration_ordinal": 3,
+      "kind": "FieldDecl",
+      "scope": "field:O",
+      "record": "O",
+      "old": "f10",
+      "new": "paletteIndex",
+      "offset": 134,
+      "line": 6,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa61801e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual full words/bytes feed glyph texture address,palette-base offset,polygon alpha and color register. Unknown f20_0 mode remains raw."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e28e0",
+      "declaration_ordinal": 5,
+      "kind": "FieldDecl",
+      "scope": "field:O",
+      "record": "O",
+      "old": "f1c",
+      "new": "alpha",
+      "offset": 155,
+      "line": 6,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0xa61801d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual full words/bytes feed glyph texture address,palette-base offset,polygon alpha and color register. Unknown f20_0 mode remains raw."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e29a0",
+      "declaration_ordinal": 7,
+      "kind": "FieldDecl",
+      "scope": "field:O",
+      "record": "O",
+      "old": "f1e",
+      "new": "color",
+      "offset": 174,
+      "line": 6,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xa61801d90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual full words/bytes feed glyph texture address,palette-base offset,polygon alpha and color register. Unknown f20_0 mode remains raw."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2c10",
+      "declaration_ordinal": 11,
+      "kind": "FieldDecl",
+      "scope": "field:Pk",
+      "record": "Pk",
+      "old": "a",
+      "new": "graphicId",
+      "offset": 222,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa61801e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "The full20-byte packet is passed to UiInlineGraphic_DrawQuad;receiver exact fields at0/4/8/c/10/12 establish whole-field meanings,with original signedness differences preserved."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2c70",
+      "declaration_ordinal": 12,
+      "kind": "FieldDecl",
+      "scope": "field:Pk",
+      "record": "Pk",
+      "old": "acc",
+      "new": "x",
+      "offset": 229,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa61801e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "The full20-byte packet is passed to UiInlineGraphic_DrawQuad;receiver exact fields at0/4/8/c/10/12 establish whole-field meanings,with original signedness differences preserved."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2cd0",
+      "declaration_ordinal": 13,
+      "kind": "FieldDecl",
+      "scope": "field:Pk",
+      "record": "Pk",
+      "old": "z0",
+      "new": "y",
+      "offset": 238,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa61801e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "The full20-byte packet is passed to UiInlineGraphic_DrawQuad;receiver exact fields at0/4/8/c/10/12 establish whole-field meanings,with original signedness differences preserved."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2d30",
+      "declaration_ordinal": 14,
+      "kind": "FieldDecl",
+      "scope": "field:Pk",
+      "record": "Pk",
+      "old": "z1",
+      "new": "z",
+      "offset": 246,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa61801e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "The full20-byte packet is passed to UiInlineGraphic_DrawQuad;receiver exact fields at0/4/8/c/10/12 establish whole-field meanings,with original signedness differences preserved."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2d90",
+      "declaration_ordinal": 15,
+      "kind": "FieldDecl",
+      "scope": "field:Pk",
+      "record": "Pk",
+      "old": "b",
+      "new": "alpha",
+      "offset": 253,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0xa61801d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "The full20-byte packet is passed to UiInlineGraphic_DrawQuad;receiver exact fields at0/4/8/c/10/12 establish whole-field meanings,with original signedness differences preserved."
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "path": "src/main/Text_DrawEncodedRun.c",
+      "declaration_id": "0xa618e2e50",
+      "declaration_ordinal": 17,
+      "kind": "FieldDecl",
+      "scope": "field:Pk",
+      "record": "Pk",
+      "old": "h",
+      "new": "color",
+      "offset": 268,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "unsigned short",
+        "qualType": "u16",
+        "typeAliasDeclId": "0xa61801d90"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "The full20-byte packet is passed to UiInlineGraphic_DrawQuad;receiver exact fields at0/4/8/c/10/12 establish whole-field meanings,with original signedness differences preserved."
+    },
+    {
+      "owner": "GraphicsTransfer_SetImmediateMode",
+      "path": "src/main/GraphicsTransfer_SetImmediateMode.c",
+      "declaration_id": "0xaf51ba8b0",
+      "declaration_ordinal": 4,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:GraphicsTransfer_SetImmediateMode",
+      "record": null,
+      "old": "v",
+      "new": "mode",
+      "offset": 127,
+      "line": 4,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xaf50bde00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete Submit receiver treats the stored fullword as zero queued/nonzero immediate;original u32 mode not normalized."
+    },
+    {
+      "owner": "GraphicsTransfer_SetImmediateMode",
+      "path": "src/main/GraphicsTransfer_SetImmediateMode.c",
+      "declaration_id": "0xaf51ba708",
+      "declaration_ordinal": 2,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "G",
+      "new": "GraphicsTransferModeAccess",
+      "offset": 48,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "G",
+        "qualType": "struct G"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xaf51ba548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "GraphicsTransfer_SetImmediateMode",
+      "path": "src/main/GraphicsTransfer_SetImmediateMode.c",
+      "declaration_id": "0xaf51ba660",
+      "declaration_ordinal": 1,
+      "kind": "FieldDecl",
+      "scope": "field:G",
+      "record": "G",
+      "old": "b",
+      "new": "immediateMode",
+      "offset": 43,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xaf50bde00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual full32-bit state+4 is written here and read as zero/nonzero by complete Submit;unused first word a remains raw and no whole-global rename occurs."
+    },
+    {
+      "owner": "Text_GetGlyphTable",
+      "path": "src/main/Text_GetGlyphTable.c",
+      "declaration_id": "0x86f1b2710",
+      "declaration_ordinal": 1,
+      "kind": "FieldDecl",
+      "scope": "field:None",
+      "record": null,
+      "old": "f1c",
+      "new": "glyphTableAddress",
+      "offset": 53,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0x86f0d9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete u32 state+0x1c word is returned and interpreted by full offset-record/header/payload consumers;same-base EventMessage_GetTokenAdvance reads the identical pointer. Only this4-byte field,not pad/whole global extent,is named."
+    },
+    {
+      "owner": "Text_CopyEncodedGlyph",
+      "path": "src/main/Text_CopyEncodedGlyph.c",
+      "declaration_id": "0xc151bad10",
+      "declaration_ordinal": 2,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_CopyEncodedGlyph",
+      "record": null,
+      "old": "n",
+      "new": "zeroFillSize",
+      "offset": 239,
+      "line": 7,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xc150c1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Only zero-index and FF-header branches use this operand as MI_CpuFill8 byte count;normal encoded payload copy ignores it. idx/dst/tab already useful,no bounds repair."
+    },
+    {
+      "owner": "Text_CopyEncodedGlyph",
+      "path": "src/main/Text_CopyEncodedGlyph.c",
+      "declaration_id": "0xc151bb090",
+      "declaration_ordinal": 5,
+      "kind": "VarDecl",
+      "scope": "local:Text_CopyEncodedGlyph",
+      "record": null,
+      "old": "v",
+      "new": "recordOffset",
+      "offset": 273,
+      "line": 10,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xc151ba000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Exact4-byte table offset fetch selects record;first header byte minus4 gives u8 payload length and second high/low nibbles give pre/post zero-fill counts. Other useful offset/length/nibble/padding locals retained;not rasterization."
+    },
+    {
+      "owner": "Text_CopyEncodedGlyph",
+      "path": "src/main/Text_CopyEncodedGlyph.c",
+      "declaration_id": "0xc151bb000",
+      "declaration_ordinal": 4,
+      "kind": "VarDecl",
+      "scope": "local:Text_CopyEncodedGlyph",
+      "record": null,
+      "old": "b0",
+      "new": "recordSizeByte",
+      "offset": 261,
+      "line": 9,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xc150c1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Exact4-byte table offset fetch selects record;first header byte minus4 gives u8 payload length and second high/low nibbles give pre/post zero-fill counts. Other useful offset/length/nibble/padding locals retained;not rasterization."
+    },
+    {
+      "owner": "Text_CopyEncodedGlyph",
+      "path": "src/main/Text_CopyEncodedGlyph.c",
+      "declaration_id": "0xc151bb480",
+      "declaration_ordinal": 12,
+      "kind": "VarDecl",
+      "scope": "local:Text_CopyEncodedGlyph",
+      "record": null,
+      "old": "b1",
+      "new": "paddingByte",
+      "offset": 361,
+      "line": 17,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xc151ba000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Exact4-byte table offset fetch selects record;first header byte minus4 gives u8 payload length and second high/low nibbles give pre/post zero-fill counts. Other useful offset/length/nibble/padding locals retained;not rasterization."
+    },
+    {
+      "owner": "Text_GetDecimalFieldWidth",
+      "path": "src/main/Text_GetDecimalFieldWidth.c",
+      "declaration_id": "0xc790d69d8",
+      "declaration_ordinal": 0,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_GetDecimalFieldWidth",
+      "record": null,
+      "old": "v",
+      "new": "value",
+      "offset": 124,
+      "line": 6,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xc7901de00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Unsigned word is divided by original wrapping powers of ten;overflow width11 and useful i/ten remain."
+    },
+    {
+      "owner": "Text_ExtractDecimalFieldDigit",
+      "path": "src/main/Text_ExtractDecimalFieldDigit.c",
+      "declaration_id": "0xa9317a800",
+      "declaration_ordinal": 0,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_ExtractDecimalFieldDigit",
+      "record": null,
+      "old": "v",
+      "new": "value",
+      "offset": 95,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa930b9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete callers supply decimal-field position;original unsigned position-1 and wrapping powers remain."
+    },
+    {
+      "owner": "Text_ExtractDecimalFieldDigit",
+      "path": "src/main/Text_ExtractDecimalFieldDigit.c",
+      "declaration_id": "0xa9317a878",
+      "declaration_ordinal": 1,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_ExtractDecimalFieldDigit",
+      "record": null,
+      "old": "n",
+      "new": "position",
+      "offset": 102,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa930b9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete callers supply decimal-field position;original unsigned position-1 and wrapping powers remain."
+    },
+    {
+      "owner": "Text_ExtractDecimalFieldDigit",
+      "path": "src/main/Text_ExtractDecimalFieldDigit.c",
+      "declaration_id": "0xa9317a9d8",
+      "declaration_ordinal": 2,
+      "kind": "VarDecl",
+      "scope": "local:Text_ExtractDecimalFieldDigit",
+      "record": null,
+      "old": "a",
+      "new": "modulus",
+      "offset": 115,
+      "line": 7,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa930b9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "These fullwords are exact outputs of existing power helper and only feed input%a/b;no ideal-power or safe-position guarantee."
+    },
+    {
+      "owner": "Text_ExtractDecimalFieldDigit",
+      "path": "src/main/Text_ExtractDecimalFieldDigit.c",
+      "declaration_id": "0xa9317aba8",
+      "declaration_ordinal": 3,
+      "kind": "VarDecl",
+      "scope": "local:Text_ExtractDecimalFieldDigit",
+      "record": null,
+      "old": "b",
+      "new": "divisor",
+      "offset": 149,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa930b9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "These fullwords are exact outputs of existing power helper and only feed input%a/b;no ideal-power or safe-position guarantee."
+    },
+    {
+      "owner": "Text_ResolveUnitName",
+      "path": "src/main/Text_ResolveUnitName.c",
+      "declaration_id": "0x74b1af018",
+      "declaration_ordinal": 4,
+      "kind": "VarDecl",
+      "scope": "local:Text_ResolveUnitName",
+      "record": null,
+      "old": "s",
+      "new": "nameRecord",
+      "offset": 226,
+      "line": 10,
+      "type": {
+        "qualType": "S *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete getter chain obtains secondary-block+0x138c,then checks these two bytes;incoming selector is ignored by actual literal getter."
+    },
+    {
+      "owner": "Text_ResolveUnitName",
+      "path": "src/main/Text_ResolveUnitName.c",
+      "declaration_id": "0x74b1ae818",
+      "declaration_ordinal": 3,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "S",
+      "new": "UnitNameSelectorAccess",
+      "offset": 66,
+      "line": 3,
+      "type": {
+        "desugaredQualType": "S",
+        "qualType": "struct S"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x74b1ae548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "Text_ResolveUnitName",
+      "path": "src/main/Text_ResolveUnitName.c",
+      "declaration_id": "0x74b1ae710",
+      "declaration_ordinal": 1,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "b0",
+      "new": "templateIndex",
+      "offset": 53,
+      "line": 3,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0x74b0d5d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Whole bytes+c/+d respectively feed actual template-table index/name lookup or unit-type-table index/name lookup. Complete receivers and original ARM prove each loaded r0;zero sentinels and all underdeclared void prototypes remain."
+    },
+    {
+      "owner": "Text_ResolveUnitName",
+      "path": "src/main/Text_ResolveUnitName.c",
+      "declaration_id": "0x74b1ae770",
+      "declaration_ordinal": 2,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "b1",
+      "new": "unitTypeIndex",
+      "offset": 60,
+      "line": 3,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0x74b0d5d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Whole bytes+c/+d respectively feed actual template-table index/name lookup or unit-type-table index/name lookup. Complete receivers and original ARM prove each loaded r0;zero sentinels and all underdeclared void prototypes remain."
+    },
+    {
+      "owner": "Text_FormatValueToScratch",
+      "path": "src/main/Text_FormatValueToScratch.c",
+      "declaration_id": "0x93d19ae38",
+      "declaration_ordinal": 3,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_FormatValueToScratch",
+      "record": null,
+      "old": "a",
+      "new": "value",
+      "offset": 210,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0x93d19a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Incoming word is copied and referenced by a type2 numeric descriptor;no signed-format correctness promise."
+    },
+    {
+      "owner": "Text_FormatValueToScratch",
+      "path": "src/main/Text_FormatValueToScratch.c",
+      "declaration_id": "0x93d19b0c0",
+      "declaration_ordinal": 4,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatValueToScratch",
+      "record": null,
+      "old": "v",
+      "new": "valueWord",
+      "offset": 223,
+      "line": 10,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0x93d19a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Address of this exact local word is placed in the zeroed24-byte storage and passed to complete formatter;shared scratch lifetime unchanged."
+    },
+    {
+      "owner": "Text_FormatValueToScratch",
+      "path": "src/main/Text_FormatValueToScratch.c",
+      "declaration_id": "0x93d19b1b0",
+      "declaration_ordinal": 5,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatValueToScratch",
+      "record": null,
+      "old": "b",
+      "new": "formatStorage",
+      "offset": 232,
+      "line": 11,
+      "type": {
+        "qualType": "B",
+        "typeAliasDeclId": "0x93d19a758"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Address of this exact local word is placed in the zeroed24-byte storage and passed to complete formatter;shared scratch lifetime unchanged."
+    },
+    {
+      "owner": "Text_FormatValueToScratch",
+      "path": "src/main/Text_FormatValueToScratch.c",
+      "declaration_id": "0x93d19a758",
+      "declaration_ordinal": 1,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "B",
+      "new": "TextNumericFormatStorage",
+      "offset": 49,
+      "line": 3,
+      "type": {
+        "desugaredQualType": "B",
+        "qualType": "struct B"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x93d19a548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTexture_GetPaletteHeapId",
+      "path": "src/main/UiTexture_GetPaletteHeapId.c",
+      "declaration_id": "0xa4f89e558",
+      "declaration_ordinal": 0,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTexture_GetPaletteHeapId",
+      "record": null,
+      "old": "k",
+      "new": "selector",
+      "offset": 54,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xa4f0c9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Only complete raw selector4/1/other heap mapping and actual palette alloc/release receivers are claimed;no enum category."
+    },
+    {
+      "owner": "UiTexture_ReleasePixelAddress",
+      "path": "src/main/UiTexture_ReleasePixelAddress.c",
+      "declaration_id": "0x77f1bb188",
+      "declaration_ordinal": 5,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTexture_ReleasePixelAddress",
+      "record": null,
+      "old": "o",
+      "new": "texture",
+      "offset": 253,
+      "line": 6,
+      "type": {
+        "qualType": "O *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual texture record/pixel heap selector feed distinct heap-free versus tracker-only invalidation paths."
+    },
+    {
+      "owner": "UiTexture_ReleasePixelAddress",
+      "path": "src/main/UiTexture_ReleasePixelAddress.c",
+      "declaration_id": "0x77f1bb200",
+      "declaration_ordinal": 6,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTexture_ReleasePixelAddress",
+      "record": null,
+      "old": "k",
+      "new": "selector",
+      "offset": 260,
+      "line": 6,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0x77f0bde00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual texture record/pixel heap selector feed distinct heap-free versus tracker-only invalidation paths."
+    },
+    {
+      "owner": "UiTexture_ReleasePixelAddress",
+      "path": "src/main/UiTexture_ReleasePixelAddress.c",
+      "declaration_id": "0x77f1bb3e8",
+      "declaration_ordinal": 7,
+      "kind": "VarDecl",
+      "scope": "local:UiTexture_ReleasePixelAddress",
+      "record": null,
+      "old": "r",
+      "new": "heapId",
+      "offset": 273,
+      "line": 7,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0x77f1ba000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete raw selector mapping result is passed to Heap_FreeById."
+    },
+    {
+      "owner": "UiTexture_ReleasePixelAddress",
+      "path": "src/main/UiTexture_ReleasePixelAddress.c",
+      "declaration_id": "0x77f1ba928",
+      "declaration_ordinal": 4,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "O",
+      "new": "UiTexturePixelReleaseAccess",
+      "offset": 83,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "O",
+        "qualType": "struct O"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x77f1ba548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTexture_ReleasePixelAddress",
+      "path": "src/main/UiTexture_ReleasePixelAddress.c",
+      "declaration_id": "0x77f1ba880",
+      "declaration_ordinal": 3,
+      "kind": "FieldDecl",
+      "scope": "field:O",
+      "record": "O",
+      "old": "f38",
+      "new": "pixelAddress",
+      "offset": 76,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0x77f1ba000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Whole signed address/sentinel word at0x38 is freed or tracker-cleared then set-1;unknown16-bit flags and padding remain raw."
+    },
+    {
+      "owner": "UiTexture_ReleasePaletteAddress",
+      "path": "src/main/UiTexture_ReleasePaletteAddress.c",
+      "declaration_id": "0xc5d8c6a30",
+      "declaration_ordinal": 0,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTexture_ReleasePaletteAddress",
+      "record": null,
+      "old": "o",
+      "new": "paletteAddressSlot",
+      "offset": 144,
+      "line": 4,
+      "type": {
+        "qualType": "s32 *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Only first s32 of an existing palette pair is freed and invalidated;name describes that one address slot,not the untouched second word or pair ownership."
+    },
+    {
+      "owner": "UiTexture_ReleasePaletteAddress",
+      "path": "src/main/UiTexture_ReleasePaletteAddress.c",
+      "declaration_id": "0xc5d8c6aa8",
+      "declaration_ordinal": 1,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTexture_ReleasePaletteAddress",
+      "record": null,
+      "old": "k",
+      "new": "selector",
+      "offset": 151,
+      "line": 4,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xc5d809e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Only first s32 of an existing palette pair is freed and invalidated;name describes that one address slot,not the untouched second word or pair ownership."
+    },
+    {
+      "owner": "UiTexture_ReleasePaletteAddress",
+      "path": "src/main/UiTexture_ReleasePaletteAddress.c",
+      "declaration_id": "0xc5d8c6c88",
+      "declaration_ordinal": 2,
+      "kind": "VarDecl",
+      "scope": "local:UiTexture_ReleasePaletteAddress",
+      "record": null,
+      "old": "r",
+      "new": "heapId",
+      "offset": 164,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xc5d8c6000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual palette heap mapping result feeds Heap_FreeById unchanged."
+    },
+    {
+      "owner": "UiTexture_GetFileSize",
+      "path": "src/main/UiTexture_GetFileSize.c",
+      "declaration_id": "0xc078df550",
+      "declaration_ordinal": 2,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTexture_GetFileSize",
+      "record": null,
+      "old": "k",
+      "new": "textureName",
+      "offset": 436,
+      "line": 11,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xc078de000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete actual localized/shared %s path formats consume this pointer-valued signedword name;type is preserved."
+    },
+    {
+      "owner": "UiTexture_GetFileSize",
+      "path": "src/main/UiTexture_GetFileSize.c",
+      "declaration_id": "0xc078df750",
+      "declaration_ordinal": 3,
+      "kind": "VarDecl",
+      "scope": "local:UiTexture_GetFileSize",
+      "record": null,
+      "old": "buf",
+      "new": "path",
+      "offset": 448,
+      "line": 12,
+      "type": {
+        "qualType": "u8[128]"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual128-byte path buffer and complete Open/GetSize/Close pointer-record receivers prove roles;unchecked formatting/failure and s32 declarations remain."
+    },
+    {
+      "owner": "UiTexture_GetFileSize",
+      "path": "src/main/UiTexture_GetFileSize.c",
+      "declaration_id": "0xc078df7e0",
+      "declaration_ordinal": 4,
+      "kind": "VarDecl",
+      "scope": "local:UiTexture_GetFileSize",
+      "record": null,
+      "old": "a",
+      "new": "fileEntry",
+      "offset": 467,
+      "line": 13,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xc078de000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual128-byte path buffer and complete Open/GetSize/Close pointer-record receivers prove roles;unchecked formatting/failure and s32 declarations remain."
+    },
+    {
+      "owner": "UiTexture_GetFileSize",
+      "path": "src/main/UiTexture_GetFileSize.c",
+      "declaration_id": "0xc078df858",
+      "declaration_ordinal": 5,
+      "kind": "VarDecl",
+      "scope": "local:UiTexture_GetFileSize",
+      "record": null,
+      "old": "b",
+      "new": "fileSize",
+      "offset": 470,
+      "line": 13,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xc078de000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual128-byte path buffer and complete Open/GetSize/Close pointer-record receivers prove roles;unchecked formatting/failure and s32 declarations remain."
+    },
+    {
+      "owner": "UiTexture_ClearTrackedAddress",
+      "path": "src/main/UiTexture_ClearTrackedAddress.c",
+      "declaration_id": "0x8e357a988",
+      "declaration_ordinal": 6,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTexture_ClearTrackedAddress",
+      "record": null,
+      "old": "a",
+      "new": "address",
+      "offset": 183,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0x8e357a000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Only the first equal stored address is invalidated;no allocation/free promise. Entire ambiguous extern tracker record remains raw."
+    },
+    {
+      "owner": "UiTextPanel_ClearText",
+      "path": "src/main/UiTextPanel_ClearText.c",
+      "declaration_id": "0x9a70f6a08",
+      "declaration_ordinal": 3,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTextPanel_ClearText",
+      "record": null,
+      "old": "o",
+      "new": "panel",
+      "offset": 136,
+      "line": 6,
+      "type": {
+        "qualType": "u8 *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual panel+0x24 element2 is located and cleared;pointer type/no inner NULL guard unchanged."
+    },
+    {
+      "owner": "UiTextPanel_IsInUse",
+      "path": "src/main/UiTextPanel_IsInUse.c",
+      "declaration_id": "0x9650ce9e8",
+      "declaration_ordinal": 5,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTextPanel_IsInUse",
+      "record": null,
+      "old": "o",
+      "new": "panel",
+      "offset": 135,
+      "line": 9,
+      "type": {
+        "qualType": "Obj *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual panel lifecycle writer clears inactive and lookup consumes this predicate."
+    },
+    {
+      "owner": "UiTextPanel_IsInUse",
+      "path": "src/main/UiTextPanel_IsInUse.c",
+      "declaration_id": "0x9650ce898",
+      "declaration_ordinal": 4,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "Obj",
+      "new": "UiTextPanelInactiveAccess",
+      "offset": 100,
+      "line": 7,
+      "type": {
+        "qualType": "struct Obj"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x9650ce548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTextPanel_IsInUse",
+      "path": "src/main/UiTextPanel_IsInUse.c",
+      "declaration_id": "0x9650ce7f0",
+      "declaration_ordinal": 3,
+      "kind": "FieldDecl",
+      "scope": "field:Obj",
+      "record": "Obj",
+      "old": "f88_17",
+      "new": "inactive",
+      "offset": 86,
+      "line": 6,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0x9650ce000"
+      },
+      "isBitfield": true,
+      "ownedTagDecl_ids": [],
+      "evidence": "Whole one-bit field at word0x88 bit17 is set on create/hide completion and cleared on activation. Signed1-bit source representation unchanged."
+    },
+    {
+      "owner": "UiTextPanel_Hide",
+      "path": "src/main/UiTextPanel_Hide.c",
+      "declaration_id": "0xaad193158",
+      "declaration_ordinal": 11,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTextPanel_Hide",
+      "record": null,
+      "old": "o",
+      "new": "panel",
+      "offset": 300,
+      "line": 15,
+      "type": {
+        "qualType": "Obj *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Both paths hide tree;only nonzero additionally clears text and sets inactive,while both clear touch-enabled bit. Exact branch/lifecycle proves parameter role,not visibility equivalence."
+    },
+    {
+      "owner": "UiTextPanel_Hide",
+      "path": "src/main/UiTextPanel_Hide.c",
+      "declaration_id": "0xaad1931d0",
+      "declaration_ordinal": 12,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTextPanel_Hide",
+      "record": null,
+      "old": "flag",
+      "new": "deactivate",
+      "offset": 307,
+      "line": 15,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xaad192000"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Both paths hide tree;only nonzero additionally clears text and sets inactive,while both clear touch-enabled bit. Exact branch/lifecycle proves parameter role,not visibility equivalence."
+    },
+    {
+      "owner": "UiTextPanel_Hide",
+      "path": "src/main/UiTextPanel_Hide.c",
+      "declaration_id": "0xaad1929d8",
+      "declaration_ordinal": 6,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "Obj",
+      "new": "UiTextPanelHideAccess",
+      "offset": 142,
+      "line": 9,
+      "type": {
+        "qualType": "struct Obj"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xaad192548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTextPanel_Hide",
+      "path": "src/main/UiTextPanel_Hide.c",
+      "declaration_id": "0xaad1927f0",
+      "declaration_ordinal": 3,
+      "kind": "FieldDecl",
+      "scope": "field:Obj",
+      "record": "Obj",
+      "old": "f88_16",
+      "new": "touchEnabled",
+      "offset": 88,
+      "line": 6,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xaad192000"
+      },
+      "isBitfield": true,
+      "ownedTagDecl_ids": [],
+      "evidence": "Whole separate1-bit fields: create event registers hit rectangles/sets16,poller gates on16,hide clears16;17 is actual in-use lifecycle bit. Unknown18 and mixed prefix remain raw."
+    },
+    {
+      "owner": "UiTextPanel_Hide",
+      "path": "src/main/UiTextPanel_Hide.c",
+      "declaration_id": "0xaad192890",
+      "declaration_ordinal": 4,
+      "kind": "FieldDecl",
+      "scope": "field:Obj",
+      "record": "Obj",
+      "old": "f88_17",
+      "new": "inactive",
+      "offset": 108,
+      "line": 7,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xaad192000"
+      },
+      "isBitfield": true,
+      "ownedTagDecl_ids": [],
+      "evidence": "Whole separate1-bit fields: create event registers hit rectangles/sets16,poller gates on16,hide clears16;17 is actual in-use lifecycle bit. Unknown18 and mixed prefix remain raw."
+    },
+    {
+      "owner": "UiTextPanel_GetStateCode",
+      "path": "src/main/UiTextPanel_GetStateCode.c",
+      "declaration_id": "0x9831b6b58",
+      "declaration_ordinal": 7,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTextPanel_GetStateCode",
+      "record": null,
+      "old": "o",
+      "new": "panel",
+      "offset": 171,
+      "line": 11,
+      "type": {
+        "qualType": "Obj *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual pointer to source state mapping."
+    },
+    {
+      "owner": "UiTextPanel_GetStateCode",
+      "path": "src/main/UiTextPanel_GetStateCode.c",
+      "declaration_id": "0x9831b6a08",
+      "declaration_ordinal": 6,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "Obj",
+      "new": "UiTextPanelStateAccess",
+      "offset": 131,
+      "line": 9,
+      "type": {
+        "qualType": "struct Obj"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x9831b6548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTextPanel_GetStateCode",
+      "path": "src/main/UiTextPanel_GetStateCode.c",
+      "declaration_id": "0x9831b6710",
+      "declaration_ordinal": 2,
+      "kind": "FieldDecl",
+      "scope": "field:Obj",
+      "record": "Obj",
+      "old": "f80",
+      "new": "state",
+      "offset": 67,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0x9830e1d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete byte0x80 state is assigned0/1/2/3 by actual event handler and maps2..5 here,with unknown states returning0. Whole bit17 independently maps6;no enum names."
+    },
+    {
+      "owner": "UiTextPanel_GetStateCode",
+      "path": "src/main/UiTextPanel_GetStateCode.c",
+      "declaration_id": "0x9831b6960",
+      "declaration_ordinal": 5,
+      "kind": "FieldDecl",
+      "scope": "field:Obj",
+      "record": "Obj",
+      "old": "f88_17",
+      "new": "inactive",
+      "offset": 117,
+      "line": 8,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0x9831b6000"
+      },
+      "isBitfield": true,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete byte0x80 state is assigned0/1/2/3 by actual event handler and maps2..5 here,with unknown states returning0. Whole bit17 independently maps6;no enum names."
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "path": "src/main/UiTextPanel_PollTouchState.c",
+      "declaration_id": "0xaff58f580",
+      "declaration_ordinal": 16,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:UiTextPanel_PollTouchState",
+      "record": null,
+      "old": "o",
+      "new": "panel",
+      "offset": 354,
+      "line": 17,
+      "type": {
+        "qualType": "Obj *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Original pre-NULL touch calls and subsequent panel gates/hit search remain."
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "path": "src/main/UiTextPanel_PollTouchState.c",
+      "declaration_id": "0xaff58f750",
+      "declaration_ordinal": 17,
+      "kind": "VarDecl",
+      "scope": "local:UiTextPanel_PollTouchState",
+      "record": null,
+      "old": "r5",
+      "new": "touchFlags",
+      "offset": 367,
+      "line": 19,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xaff4d1e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete touch getters return flags and write both bytes of this exact2-byte buffer;original x[1]=X/x[0]=Y order preserved. r is mixed validity/hit result and remains raw."
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "path": "src/main/UiTextPanel_PollTouchState.c",
+      "declaration_id": "0xaff58f920",
+      "declaration_ordinal": 19,
+      "kind": "VarDecl",
+      "scope": "local:UiTextPanel_PollTouchState",
+      "record": null,
+      "old": "x",
+      "new": "touchPosition",
+      "offset": 389,
+      "line": 21,
+      "type": {
+        "qualType": "u8[2]"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete touch getters return flags and write both bytes of this exact2-byte buffer;original x[1]=X/x[0]=Y order preserved. r is mixed validity/hit result and remains raw."
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "path": "src/main/UiTextPanel_PollTouchState.c",
+      "declaration_id": "0xaff58eb88",
+      "declaration_ordinal": 8,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "Obj",
+      "new": "UiTextPanelTouchAccess",
+      "offset": 179,
+      "line": 11,
+      "type": {
+        "qualType": "struct Obj"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xaff58e548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "path": "src/main/UiTextPanel_PollTouchState.c",
+      "declaration_id": "0xaff58e750",
+      "declaration_ordinal": 2,
+      "kind": "FieldDecl",
+      "scope": "field:Obj",
+      "record": "Obj",
+      "old": "f88_a",
+      "new": "feedbackState",
+      "offset": 68,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0xaff4d1e00"
+      },
+      "isBitfield": true,
+      "ownedTagDecl_ids": [],
+      "evidence": "Full low8 feedback byte is written1 here and consumed by complete event handler palette feedback1\u21922\u21920. Whole bit16 gates registered hit input. The THREE-bit f88_17 and unknown20/pad8c remain raw."
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "path": "src/main/UiTextPanel_PollTouchState.c",
+      "declaration_id": "0xaff58e890",
+      "declaration_ordinal": 4,
+      "kind": "FieldDecl",
+      "scope": "field:Obj",
+      "record": "Obj",
+      "old": "f88_16",
+      "new": "touchEnabled",
+      "offset": 108,
+      "line": 7,
+      "type": {
+        "desugaredQualType": "int",
+        "qualType": "s32",
+        "typeAliasDeclId": "0xaff58e000"
+      },
+      "isBitfield": true,
+      "ownedTagDecl_ids": [],
+      "evidence": "Full low8 feedback byte is written1 here and consumed by complete event handler palette feedback1\u21922\u21920. Whole bit16 gates registered hit input. The THREE-bit f88_17 and unknown20/pad8c remain raw."
+    },
+    {
+      "owner": "UiTextPanel_FindInUseBySelectors",
+      "path": "src/main/UiTextPanel_FindInUseBySelectors.c",
+      "declaration_id": "0xb3d1b74d8",
+      "declaration_ordinal": 17,
+      "kind": "VarDecl",
+      "scope": "local:UiTextPanel_FindInUseBySelectors",
+      "record": null,
+      "old": "o",
+      "new": "panel",
+      "offset": 331,
+      "line": 23,
+      "type": {
+        "qualType": "Obj *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual existing panel pointer loaded from fixed six-entry table;no reservation/allocation promise."
+    },
+    {
+      "owner": "UiTextPanel_FindInUseBySelectors",
+      "path": "src/main/UiTextPanel_FindInUseBySelectors.c",
+      "declaration_id": "0xb3d1b6a48",
+      "declaration_ordinal": 7,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "Obj",
+      "new": "UiTextPanelSelectorAccess",
+      "offset": 130,
+      "line": 10,
+      "type": {
+        "qualType": "struct Obj"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xb3d1b6548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTextPanel_FindInUseBySelectors",
+      "path": "src/main/UiTextPanel_FindInUseBySelectors.c",
+      "declaration_id": "0xb3d1b6d98",
+      "declaration_ordinal": 11,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "Gl",
+      "new": "UiPanelGlobalAccess",
+      "offset": 189,
+      "line": 15,
+      "type": {
+        "qualType": "struct Gl"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0xb3d1b6ab8"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTextPanel_FindInUseBySelectors",
+      "path": "src/main/UiTextPanel_FindInUseBySelectors.c",
+      "declaration_id": "0xb3d1b6ce8",
+      "declaration_ordinal": 10,
+      "kind": "FieldDecl",
+      "scope": "field:Gl",
+      "record": "Gl",
+      "old": "f14",
+      "new": "panelContext",
+      "offset": 182,
+      "line": 14,
+      "type": {
+        "qualType": "u8 *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete pointer at global+0x14 leads to the actual six-panel pointer table at context+0x8c;private view does not name or widen whole context/global. Unknown selector params and fields remain raw."
+    },
+    {
+      "owner": "UiTextPanel_FindUnusedSlot",
+      "path": "src/main/UiTextPanel_FindUnusedSlot.c",
+      "declaration_id": "0x99b19b268",
+      "declaration_ordinal": 12,
+      "kind": "VarDecl",
+      "scope": "local:UiTextPanel_FindUnusedSlot",
+      "record": null,
+      "old": "o",
+      "new": "panel",
+      "offset": 258,
+      "line": 18,
+      "type": {
+        "qualType": "Obj *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Actual existing panel pointer loaded from fixed six-entry table;no reservation/allocation promise."
+    },
+    {
+      "owner": "UiTextPanel_FindUnusedSlot",
+      "path": "src/main/UiTextPanel_FindUnusedSlot.c",
+      "declaration_id": "0x99b19a818",
+      "declaration_ordinal": 3,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "Obj",
+      "new": "UiTextPanelSelectorAccess",
+      "offset": 74,
+      "line": 6,
+      "type": {
+        "qualType": "struct Obj"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x99b19a548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTextPanel_FindUnusedSlot",
+      "path": "src/main/UiTextPanel_FindUnusedSlot.c",
+      "declaration_id": "0x99b19ab68",
+      "declaration_ordinal": 7,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "Gl",
+      "new": "UiPanelGlobalAccess",
+      "offset": 133,
+      "line": 11,
+      "type": {
+        "qualType": "struct Gl"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x99b19a888"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "UiTextPanel_FindUnusedSlot",
+      "path": "src/main/UiTextPanel_FindUnusedSlot.c",
+      "declaration_id": "0x99b19aab8",
+      "declaration_ordinal": 6,
+      "kind": "FieldDecl",
+      "scope": "field:Gl",
+      "record": "Gl",
+      "old": "f14",
+      "new": "panelContext",
+      "offset": 126,
+      "line": 10,
+      "type": {
+        "qualType": "u8 *"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete pointer at global+0x14 leads to the actual six-panel pointer table at context+0x8c;private view does not name or widen whole context/global. Unknown selector params and fields remain raw."
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "path": "src/main/Text_FormatValueToBuffer.c",
+      "declaration_id": "0x78587ef68",
+      "declaration_ordinal": 5,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_FormatValueToBuffer",
+      "record": null,
+      "old": "a",
+      "new": "valueAddress",
+      "offset": 195,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0x7850d9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete formatter type2 reads first operand as numeric-word address and writes second destination;original u32 pointer carriers/void result remain."
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "path": "src/main/Text_FormatValueToBuffer.c",
+      "declaration_id": "0x78587f000",
+      "declaration_ordinal": 6,
+      "kind": "ParmVarDecl",
+      "scope": "parameter:Text_FormatValueToBuffer",
+      "record": null,
+      "old": "b",
+      "new": "destinationAddress",
+      "offset": 202,
+      "line": 5,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0x7850d9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Complete formatter type2 reads first operand as numeric-word address and writes second destination;original u32 pointer carriers/void result remain."
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "path": "src/main/Text_FormatValueToBuffer.c",
+      "declaration_id": "0x78587f1e8",
+      "declaration_ordinal": 7,
+      "kind": "VarDecl",
+      "scope": "local:Text_FormatValueToBuffer",
+      "record": null,
+      "old": "s",
+      "new": "formatArguments",
+      "offset": 213,
+      "line": 7,
+      "type": {
+        "qualType": "S",
+        "typeAliasDeclId": "0x78587e878"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Exact zeroed24-byte descriptor kind2/mode0/value-address fields pass to complete formatter;remaining d[3] tail remains raw."
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "path": "src/main/Text_FormatValueToBuffer.c",
+      "declaration_id": "0x78587e878",
+      "declaration_ordinal": 4,
+      "kind": "TypedefDecl",
+      "scope": "typedef:file",
+      "record": null,
+      "old": "S",
+      "new": "TextNumericFormatArguments",
+      "offset": 68,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "S",
+        "qualType": "struct S"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [
+        "0x78587e548"
+      ],
+      "evidence": "Private access/argument type for existing observed roles only;no layout,global ownership,tail or prototype expansion."
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "path": "src/main/Text_FormatValueToBuffer.c",
+      "declaration_id": "0x78587e600",
+      "declaration_ordinal": 0,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "a",
+      "new": "formatKind",
+      "offset": 40,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0x7850d9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Full fields at0/4/8 match complete formatter descriptor kind/mode/mixed operand. Here kind2 specializes operand as numeric-word address;entire d[3] containing unused/width/tail words remains raw."
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "path": "src/main/Text_FormatValueToBuffer.c",
+      "declaration_id": "0x78587e660",
+      "declaration_ordinal": 1,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "b",
+      "new": "mode",
+      "offset": 46,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned char",
+        "qualType": "u8",
+        "typeAliasDeclId": "0x7850d9d20"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Full fields at0/4/8 match complete formatter descriptor kind/mode/mixed operand. Here kind2 specializes operand as numeric-word address;entire d[3] containing unused/width/tail words remains raw."
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "path": "src/main/Text_FormatValueToBuffer.c",
+      "declaration_id": "0x78587e6c0",
+      "declaration_ordinal": 2,
+      "kind": "FieldDecl",
+      "scope": "field:S",
+      "record": "S",
+      "old": "c",
+      "new": "valueAddress",
+      "offset": 53,
+      "line": 2,
+      "type": {
+        "desugaredQualType": "unsigned int",
+        "qualType": "u32",
+        "typeAliasDeclId": "0x7850d9e00"
+      },
+      "isBitfield": false,
+      "ownedTagDecl_ids": [],
+      "evidence": "Full fields at0/4/8 match complete formatter descriptor kind/mode/mixed operand. Here kind2 specializes operand as numeric-word address;entire d[3] containing unused/width/tail words remains raw."
+    }
+  ],
+  "associated_RecordDecl_tags": [
+    {
+      "owner": "Text_DrawEncodedRun",
+      "tag_declaration_id": "0xa618e2548",
+      "primary_typedef_declaration_id": "0xa618e2ae8",
+      "old": "O",
+      "new": "TextRunDrawParameters",
+      "offset": 98,
+      "line": 5,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    },
+    {
+      "owner": "Text_DrawEncodedRun",
+      "tag_declaration_id": "0xa618e2b58",
+      "primary_typedef_declaration_id": "0xa618e2ef8",
+      "old": "Pk",
+      "new": "UiInlineGraphicArguments",
+      "offset": 213,
+      "line": 8,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    },
+    {
+      "owner": "UiTextPanel_IsInUse",
+      "tag_declaration_id": "0x9650ce548",
+      "primary_typedef_declaration_id": "0x9650ce898",
+      "old": "Obj",
+      "new": "UiTextPanelInactiveAccess",
+      "offset": 35,
+      "line": 3,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    },
+    {
+      "owner": "UiTextPanel_Hide",
+      "tag_declaration_id": "0xaad192548",
+      "primary_typedef_declaration_id": "0xaad1929d8",
+      "old": "Obj",
+      "new": "UiTextPanelHideAccess",
+      "offset": 35,
+      "line": 3,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    },
+    {
+      "owner": "UiTextPanel_GetStateCode",
+      "tag_declaration_id": "0x9831b6548",
+      "primary_typedef_declaration_id": "0x9831b6a08",
+      "old": "Obj",
+      "new": "UiTextPanelStateAccess",
+      "offset": 35,
+      "line": 3,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    },
+    {
+      "owner": "UiTextPanel_PollTouchState",
+      "tag_declaration_id": "0xaff58e548",
+      "primary_typedef_declaration_id": "0xaff58eb88",
+      "old": "Obj",
+      "new": "UiTextPanelTouchAccess",
+      "offset": 35,
+      "line": 3,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    },
+    {
+      "owner": "UiTextPanel_FindInUseBySelectors",
+      "tag_declaration_id": "0xb3d1b6548",
+      "primary_typedef_declaration_id": "0xb3d1b6a48",
+      "old": "Obj",
+      "new": "UiTextPanelSelectorAccess",
+      "offset": 35,
+      "line": 3,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    },
+    {
+      "owner": "UiTextPanel_FindInUseBySelectors",
+      "tag_declaration_id": "0xb3d1b6ab8",
+      "primary_typedef_declaration_id": "0xb3d1b6d98",
+      "old": "Gl",
+      "new": "UiPanelGlobalAccess",
+      "offset": 151,
+      "line": 12,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    },
+    {
+      "owner": "UiTextPanel_FindUnusedSlot",
+      "tag_declaration_id": "0x99b19a548",
+      "primary_typedef_declaration_id": "0x99b19a818",
+      "old": "Obj",
+      "new": "UiTextPanelSelectorAccess",
+      "offset": 35,
+      "line": 3,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    },
+    {
+      "owner": "UiTextPanel_FindUnusedSlot",
+      "tag_declaration_id": "0x99b19a888",
+      "primary_typedef_declaration_id": "0x99b19ab68",
+      "old": "Gl",
+      "new": "UiPanelGlobalAccess",
+      "offset": 95,
+      "line": 8,
+      "role": "associated physical RecordDecl tag,not extra primary binding"
+    }
+  ],
+  "associated_tag_count_separate": 10,
+  "shared_history_advisory": {
+    "path": "landing36_ui05_history_advisory.json",
+    "sha256": "79676d6f941173b5ebb9eb93fb88111b701f552fde8acbe00a23dcb8e88f72dd"
+  },
+  "all_foreign_prototype_placeholder_parameters_and_globals_unchanged": true,
+  "mandatory_holds": [
+    "Formatter n/i/flag mixed lifetimes;type/mode/useful indices/dst/out unchanged;operand name intentionally includes pointer OR immediate cases.",
+    "PollTouchState f88_17 is THREE bits,not inactive1bit;unknown20/rawmixed spans/pad8c held.",
+    "Unknown selectors in both panel search params/fields remain raw;no group/layer/policy guessed.",
+    "Unknown texture h12/sza/szb palette-stride multiplier and globals,unusedG type/counter views raw.",
+    "Pixel16bit flags raw;palette second word not widened from first address slot.",
+    "Scratch w[6] and buffer d[3] mixed/tail arrays raw;all pads/opaque extents held.",
+    "Tracker extern record and indices raw;no globals/larger ownership claims.",
+    "Useful conventional indices,UV/size/nibble/padding components,src/dst/count/id/arg retain names.",
+    "u32 overflow,zero/negative widths,shared scratch,pre-NULL calls,void and integer-pointer/hidden-r0 declarations unchanged."
+  ],
+  "new_Clang_source_or_AST_proposals": 0
+}

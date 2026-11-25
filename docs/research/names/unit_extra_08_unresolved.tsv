@@ -1,0 +1,6 @@
+func_0207c314	Only mapping0->1,2->3,other->2 is established. Need the mapped EFX sequence selector consumer/data contract before assigning a semantic mode label.
+func_0207d880	Tests first linked record low nibble at+1a>1. Need the complete producer/count domain; no unit-count or multi-hit label inferred.
+func_0207da14	Tests bit0xb in two strided bitset views of each counted entry. Need the physical bitset producers and all-kind meaning before naming the predicate.
+func_0207da88	Tests bit10 of u16 entry+68. Need producer and receiving common-effect control contract; no damage/status/category label inferred.
+func_0207dac8	Ordered raw flag decisions400/8000/2/40 are exact, but the selected policy domain is unproved. Retain early-exit priority and investigate record producers.
+func_0207f220	Builds a mask from bit6 of linked record+1b. Need the EFX instance+224 mask consumers and producers before assigning the bit a semantic label.

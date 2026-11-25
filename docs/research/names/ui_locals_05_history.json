@@ -1,0 +1,128 @@
+{
+  "status": "EXACT_PLAN_AND_PREOUTPUT_CHRONOLOGY_NO_BINDING_OR_COMPILER_VARIANTS",
+  "original_plan": {
+    "path": "ui_locals_05_semantic_plan.json",
+    "sha256": "02781d3aa118e175abc20435aa4afe110e352570b1b44c26909717dedae99ee2",
+    "bytes": 99752
+  },
+  "original_plan_TSV": {
+    "path": "ui_locals_05_semantic_plan.tsv",
+    "sha256": "34a7df72431ac84c472180df6c3c841e5d253b5fd19935b452bf3774e57510d4",
+    "bytes": 32496
+  },
+  "original_pre_gate_metadata": {
+    "path": "ui_locals_05_metadata_selection.json",
+    "sha256": "c466435fa54edc0fe335f1b9bbced39aa907ecf779e4fc52db703c346d1d84a0",
+    "bytes": 270231
+  },
+  "postgate_input_measurement": {
+    "path": "ui_locals_05_initial_capture.json",
+    "sha256": "40f3795718c24c3a5bb7c6bfd346cfb9a7f8b35c916b80b2e5121bb88affb669",
+    "bytes": 175419
+  },
+  "conditional_peer_GO": {
+    "path": "ui_locals_05_independent_early_b1.json",
+    "sha256": "0679245774cd4825eb85b9263804b56989d49eaf07a59ad6e941036d191b38fc",
+    "bytes": 79778
+  },
+  "binding_evidence_validity_supplement": {
+    "status": "CONDITIONAL_EARLY_GO_VALIDITY_PRECISION_SATISFIED_NO_BINDING_CHANGE",
+    "frozen_original_plan": {
+      "path": "ui_locals_05_semantic_plan.json",
+      "sha256": "02781d3aa118e175abc20435aa4afe110e352570b1b44c26909717dedae99ee2"
+    },
+    "early_peer_GO": {
+      "path": "ui_locals_05_independent_early_b1.json",
+      "sha256": "0679245774cd4825eb85b9263804b56989d49eaf07a59ad6e941036d191b38fc"
+    },
+    "exact_binding_evidence_changes": [
+      {
+        "owner": "UiTextPanel_PollTouchState",
+        "declaration_id": "0xaff58f750",
+        "offset": 367,
+        "kind": "VarDecl",
+        "old": "r5",
+        "new": "touchFlags",
+        "before_evidence": "Complete touch getters return flags and write both bytes of this exact2-byte buffer;original x[1]=X/x[0]=Y order preserved. r is mixed validity/hit result and remains raw.",
+        "after_evidence": "Complete touch flag getter establishes touchFlags; Touch_GetPos writes both bytes only on its valid-return path. Disabled return may leave both untouched and another invalid path zeros them; original r/r5 gates precede any coordinate use. Preserve x[1]=X/x[0]=Y order and all pre-NULL calls."
+      },
+      {
+        "owner": "UiTextPanel_PollTouchState",
+        "declaration_id": "0xaff58f920",
+        "offset": 389,
+        "kind": "VarDecl",
+        "old": "x",
+        "new": "touchPosition",
+        "before_evidence": "Complete touch getters return flags and write both bytes of this exact2-byte buffer;original x[1]=X/x[0]=Y order preserved. r is mixed validity/hit result and remains raw.",
+        "after_evidence": "Complete touch flag getter establishes touchFlags; Touch_GetPos writes both bytes only on its valid-return path. Disabled return may leave both untouched and another invalid path zeros them; original r/r5 gates precede any coordinate use. Preserve x[1]=X/x[0]=Y order and all pre-NULL calls."
+      }
+    ],
+    "all135_decl_ID_old_new_scope_kind_order_tuples_unchanged": true,
+    "generator_will_apply_only_these_two_map_manifest_evidence_overrides": true,
+    "original_plan_TSV_fieldproof_and_earlycomponent_unchanged": true,
+    "no_source_AST_or_Clang_proposals_yet": true
+  },
+  "pre_AST_root_receipt_schema_guard": {
+    "status": "PRE_PARSE_CURRENT_ROOT_RECEIPT_SCHEMA_CORRECTION",
+    "original_helper": {
+      "path": "ui_locals_05_base_ast_initial_brief_schema.py",
+      "sha256": "e2bdb35acbb03235d5a232b6adcd6bfa248d9270e659458eaf56c01514e618f6"
+    },
+    "initial_failure": "KeyError: results; current Root receipt uses receipts array.",
+    "stopped_before_any_old_AST_parse_new_source_proposal_or_Clang": true,
+    "current_brief_status": "PASS",
+    "actual_receipt_count": 31,
+    "no_replay_of_compiler_or_declaration_pass": true
+  },
+  "pre_field_parse_input_path_guard": {
+    "status": "PRE_FIELD_PARSE_INPUT_PATH_CORRECTION",
+    "initial_helper": {
+      "path": "ui_locals_05_field_audit_initial_input_path.py",
+      "sha256": "70182b37ac710de98dc7a9927846e1653d5d2bc42b2d572bea1099f8f0bb1de2"
+    },
+    "initial_failure": "FileNotFoundError before any AST or layout input read: prepared path omitted names directory.",
+    "source_or_semantic_or_compiler_variant": false,
+    "initial_phase_new_AST_Clang_source_proposals": 0
+  },
+  "pre_source_generation_header_only_scope_guard": {
+    "status": "PRE_SOURCE_GENERATION_EVIDENCE_LOOP_SCOPE_GUARD_CORRECTION",
+    "original_helper": {
+      "path": "ui_locals_05_generate_initial_evidence_scope.py",
+      "sha256": "67f4627d9f020a7b146c43ab78f0f8e29e01dda7e19c34fe43e04724510aea40"
+    },
+    "initial_failure": "Preparation splice placed output-directory initialization inside two-row evidence override loop;second row rejected the already-created header-only directory.",
+    "actual_artifacts_before_failure": [
+      "ui_locals_05_proposed/include/types.h"
+    ],
+    "no_C_source_proposals_or_Clang_invocations_before_failure": true,
+    "fix": "Initialize output directory once after both evidence overrides;validate and reuse exact header-only directory.",
+    "original135_plan_and_all_names_actions_ids_unchanged": true
+  },
+  "successful_single_selected_pass": {
+    "status": "ACTUAL_ONE_SELECTED28_PROPOSED_AST_LAYOUT_TOKEN_PASS_TERMINAL_EXIT0",
+    "process_session_id": 34766,
+    "initial_tool_chunk_id": "00147d",
+    "completion_tool_chunk_id": "2a2d6f",
+    "exit_code": 0,
+    "stdout": "PASS28 135 primary 10 tags 535 tokens 798 refs 99 calls\n",
+    "fresh_proposed_AST": 28,
+    "fresh_proposed_layout": 28,
+    "fresh_proposed_tokens": 28,
+    "fresh_base_or_support_compiles": 0,
+    "noops_not_compiled": 3,
+    "other_context_C_not_compiled": 62,
+    "pre_source_generation_helper_scope_guard_not_Clang_failure": {
+      "path": "ui_locals_05_generation_precision.json",
+      "sha256": "78fc941e5d7358e4fff7b2112fdefbab06cf98c087cf1afaa66e1c568a234dd5"
+    },
+    "all_proposed_sources_generated_once_after_earlyGO": true,
+    "Clang_proof": {
+      "path": "ui_locals_05_ast_proofs.json",
+      "sha256": "ae868f545e1fe2d269a6134e3333ef64cf8cb519e6f0f2715a4598cb8063a92b"
+    }
+  },
+  "all_original_helpers_are_preserved": true,
+  "all135_name_ID_kind_scope_order_pairs_unchanged": true,
+  "no_failed_or_repeated_compiled_source_variant": true,
+  "no_production_mutations": true
+}

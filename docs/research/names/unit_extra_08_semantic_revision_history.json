@@ -1,0 +1,95 @@
+{
+  "status": "ADDITIVE_ACTUAL_PREGENERATION_PLAN01_TO_PLAN02_NAME_AND_REASON_PRECISION",
+  "original_table": {
+    "path": "unit_extra_08_early_plan01.tsv",
+    "sha256": "8261ebeb9592001ebdcc35dc894576b19027ffdbaa12a4b5d6e2538f16f85abd"
+  },
+  "revised_table": {
+    "path": "unit_extra_08_early_plan02.tsv",
+    "sha256": "d6f266ea096bf9e932f3a4099c64bb6f4eb34728fc92c51d12acaf87050a0c28"
+  },
+  "original_primary": {
+    "path": "unit_extra_08_early_primary01.json",
+    "sha256": "c3fa3a53b9173c52f54dd0e01a9ec64956a0281bbd1393c038c0beb363e77ce6"
+  },
+  "revised_primary": {
+    "path": "unit_extra_08_early_primary02.json",
+    "sha256": "64ccae0592daa8e0a470fe12c7e62542ce76f8c135f2bf82f08f9a0cdfcf5cc2"
+  },
+  "changes": [
+    {
+      "owner": "func_0207c0b4",
+      "exact_old_row": "function\tfunc_0207c0b4\tBattleVisual_GetEffectiveAbilityId\tkeep\tReturns the low16 ability ID from record+1c, or override+36 when record+2c bit10 is set; actual c448 passes this exact result to AbilityData_GetRecord.",
+      "old_row_sha256": "fe568223f4ecfb46390d52d7f6cdf8ac93dd0d121d31e10bcc7c66d61abbb032",
+      "exact_new_row": "function\tfunc_0207c0b4\tBattleVisual_GetEffectiveAbilityId\tkeep\tReturns the low16 ability ID from record+1c, or override+36 when record+2c mask0x10 (bit4) is set; actual c448 passes this exact result to AbilityData_GetRecord.",
+      "new_row_sha256": "f68da325418b089c226559db274fa530d1d951b0daa2412b3f380e0129b16ffb",
+      "name_changed": false,
+      "reason_changed": true,
+      "stage": "Before any proposed source generation or Clang cohort"
+    },
+    {
+      "owner": "func_0207d428",
+      "exact_old_row": "function\tfunc_0207d428\tBattleVisual_FindUnitLink\tkeep\tFinds a main-list link with unit+10 after the requested index; if absent retries the main list from zero when skip is nonzero, then checks the alternate link at context+44. No unique-result or reservation claim.",
+      "old_row_sha256": "df44effad17f6bdd44ac4b9d20076db511d7d6163abae93af4c944c127c35b42",
+      "exact_new_row": "function\tfunc_0207d428\tBattleVisual_FindUnitLink\tkeep\tFinds a main-list link with unit+10 at or after the requested index; if absent retries the main list from zero when skip is nonzero, then checks the alternate link at context+44. No unique-result or reservation claim.",
+      "new_row_sha256": "a919ef1041d4b02fb913929b2940e613c0c03b5cfab242a02058b9612e522d94",
+      "name_changed": false,
+      "reason_changed": true,
+      "stage": "Before any proposed source generation or Clang cohort"
+    },
+    {
+      "owner": "func_0207d6ec",
+      "exact_old_row": "function\tfunc_0207d6ec\tBattleVisual_StartItemEffectSequence\tkeep\tFinds the current item-effect entry, requires the table5 enable bit, starts its mapped sequence4 or6 for unit slots, and selects the existing gated battle sound branch. Unknown item categories and global render-mask values remain numeric.",
+      "old_row_sha256": "e754a9ccf5022ab6742fd0acb5ec58abc49cb492a3b5267f6070ffd75fb76c6f",
+      "exact_new_row": "function\tfunc_0207d6ec\tBattleVisual_StartItemEffectSequence\tkeep\tFinds the current item-effect entry, requires the table5 enable bit, starts the sequence mapped from selector4 or6 for unit slots, and selects the existing gated battle sound branch. Unknown item categories and global render-mask values remain numeric.",
+      "new_row_sha256": "57b1f9e65780abf811336e959aabeddfd8094e8d49573dd6bfcfd35107e6f060",
+      "name_changed": false,
+      "reason_changed": true,
+      "stage": "Before any proposed source generation or Clang cohort"
+    },
+    {
+      "owner": "func_0207d910",
+      "exact_old_row": "function\tfunc_0207d910\tBattleVisual_QueueUnitValueIndicators\tkeep\tUnder the existing global/record gates, walks its counted value entries; types1/2 enqueue abs(value) at the actual unit render position via6ee84 and eeebc, with the preserved second-unit flag path. No HP/MP/style meaning is assigned.",
+      "old_row_sha256": "6e8e6a018dea0709e0d5b29421c1612fcc27daecb0b1dd175e999f121af1d45c",
+      "exact_new_row": "function\tfunc_0207d910\tBattleVisual_QueueUnitValueIndicators\tkeep\tUnder the existing global/record gates, walks its counted value entries. Types1/2 enqueue abs(value) for the primary unit through6ee84/eeebc; the separate second-unit flag path is independent of that type switch and can run for other types. No HP/MP/style meaning is assigned.",
+      "new_row_sha256": "4b5d4be16e70ba898a52ad1f4192df541fdda83c20c374566a07049587d67297",
+      "name_changed": false,
+      "reason_changed": true,
+      "stage": "Before any proposed source generation or Clang cohort"
+    },
+    {
+      "owner": "func_0207db24",
+      "exact_old_row": "function\tfunc_0207db24\tBattleVisual_CompleteDisplacementStep\tkeep\tThe actual queued displacement callback first enqueues the unit value indicators, applies its captured visual-state record and frees the heap callback block. Its first argument remains the original callback operand and return remains Mem_Free result.",
+      "old_row_sha256": "05cf6ba2bac1ae424d636206e7de4776462beb01ac1f12d859760fc9847d7ff9",
+      "exact_new_row": "function\tfunc_0207db24\tBattleVisual_ApplyDisplacementStepVisuals\tkeep\tAt the queued displacement worker callback stage, enqueues unit value indicators, applies the captured visual-state record and frees the heap callback block. This precedes the worker final height snap and later wait/command cleanup; no whole-displacement completion guarantee. Original callback operands and Mem_Free result return remain exact.",
+      "new_row_sha256": "e095c8891c81a1ab5ea6949da7252b23d1c2e796bfc49039a35c74154d50a57b",
+      "name_changed": true,
+      "reason_changed": true,
+      "stage": "Before any proposed source generation or Clang cohort"
+    },
+    {
+      "owner": "func_0207f270",
+      "exact_old_row": "function\tfunc_0207f270\tBattleVisual_RunUnitActionStepsTask\tkeep\tActual Task_Create callback visits the captured unit-slot byte list, calls the unit presentation step for each current/next pair, yields only between entries with the preserved7/22 delay selection, then clears its task-running word.",
+      "old_row_sha256": "40fd70ace052cdf3b9a28b6c28dacc2c285c8b92b8dfa47b28a5364138b7b91c",
+      "exact_new_row": "function\tfunc_0207f270\tBattleVisual_RunUnitActionStepsTask\tkeep\tActual Task_Create callback visits the captured unit-slot byte list, calls the unit presentation step for each current/next pair, yields only between entries with the preserved7 or0x22 (34 decimal) delay selection, then clears its task-running word.",
+      "new_row_sha256": "a80462269006ba7e86fb312a106e97921fe3223b5851b5129e7a901a9de762a1",
+      "name_changed": false,
+      "reason_changed": true,
+      "stage": "Before any proposed source generation or Clang cohort"
+    }
+  ],
+  "changed_owner_rows": 6,
+  "name_changes": 1,
+  "reason_changes": 6,
+  "unchanged_held_table": {
+    "path": "unit_extra_08_early_holds01.tsv",
+    "sha256": "274d18708bf7dbe7ede90cf54b48e8f3517832848dd0ab515732eb945046dcc5"
+  },
+  "proposed_functions": 21,
+  "held_functions": 6,
+  "globals": 0,
+  "originals_immutable": true,
+  "no_C_source_variants_or_compiler_replays": true,
+  "old_CompleteDisplacementStep_is_withdrawn_unapplied_proposal_not_accepted_decision": true,
+  "script_sha256": "a5fbee7d0244bfa29b17a1de2b771a5eb474a7cf40fba2c9bccadb6a4449cd63"
+}

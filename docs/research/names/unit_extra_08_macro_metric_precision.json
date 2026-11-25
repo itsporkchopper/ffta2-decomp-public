@@ -1,0 +1,29 @@
+{
+  "status": "ADDITIVE_FROZEN_CORE_MACRO_METRIC_LABEL_PRECISION_NO_SOURCE_OR_PROOF_CHANGE",
+  "frozen_core_manifest": {
+    "path": "unit_extra_08_core_manifest.json",
+    "sha256": "ea4694f488fa65d752c2925585b932de5492c990c4fae4e9b762413904324fb1"
+  },
+  "observed_manifest_field": "macro_definition_identifier_edits",
+  "observed_value": 1,
+  "observed_value_actual_meaning": "Number of changed logical macro definition blocks,as derived from nameonly proof block metric.",
+  "actual_changed_macro_definition_blocks": 1,
+  "actual_changed_macro_definition_identifier_tokens": 2,
+  "actual_selected_alias_expanded_macro_reference_records": 6,
+  "physical_alias_tokens": [
+    {
+      "owner": "func_0207f324",
+      "original_identifier": "func_0207db8c",
+      "base_source_offset": 5986
+    },
+    {
+      "owner": "func_0207f324",
+      "original_identifier": "func_0207db8c",
+      "base_source_offset": 6039
+    }
+  ],
+  "actual_macro": "EBLOCK",
+  "all_macro_names_formals_operators_constants_and_other_free_captures_unchanged": true,
+  "underlying_nameonly_proof_and_every_base_proposed_source_unchanged": true,
+  "no_compiler_replay_or_variant": true
+}
