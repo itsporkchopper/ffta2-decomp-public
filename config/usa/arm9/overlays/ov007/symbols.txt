@@ -382,5 +382,6 @@ data_ov007_02142930 kind:data(any) addr:0x02142930
 data_ov007_02142940 kind:data(any) addr:0x02142940
 gClanPubWindow kind:bss addr:0x02142960
 data_ov007_02142968 kind:bss addr:0x02142968
+data_ov007_0214296c kind:bss addr:0x0214296c
 data_ov007_02142970 kind:bss addr:0x02142970
 data_ov007_02142984 kind:bss addr:0x02142984
