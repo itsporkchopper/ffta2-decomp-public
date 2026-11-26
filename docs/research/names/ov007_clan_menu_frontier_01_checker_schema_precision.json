@@ -1,0 +1,8 @@
+{
+  "status": "PRESERVED_OPTIONAL_PIN_SIZE_GUARD_FAILURE",
+  "failed_helper": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/review_failed_optional_size.py",
+  "sha256": "28c6a4e55290b94d09ea69fc01d00fbcf0418af1330a94b5eb6a5a79b184d0e0",
+  "failure_stage": "After all179 inventory/core pins and first16 model comparisons, support copy pin has path+sha256 but optional bytes absent. Actual hash exact.",
+  "correction": "Validate mandatory path/hash and optional byte count only when present. No author input, source, compiler or native replay.",
+  "compiled_or_source_variants": 0
+}

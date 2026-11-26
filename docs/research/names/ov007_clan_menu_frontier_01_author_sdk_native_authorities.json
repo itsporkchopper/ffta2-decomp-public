@@ -1,0 +1,262 @@
+{
+  "status": "THREE_ACTUAL_ROOT_COHORT_RECEIPTS41_NATIVE_OWNERS_PLUS1_MEASURED_REUSE",
+  "cohorts": [
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/first_native/receipt.json",
+        "sha256": "1e8ad5314ccfa6ac0114dd4910ce1f1256530466c65477c668424719cba1866d",
+        "bytes": 7444
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/receipt.json",
+        "sha256": "1e8ad5314ccfa6ac0114dd4910ce1f1256530466c65477c668424719cba1866d",
+        "bytes": 7444
+      },
+      "logs": [
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_02133f74.brief.txt",
+          "sha256": "3f375ee3da1c4efd5d43e1b13ba6b65d77b6d4827408289ca94f74821ae2b5b6",
+          "bytes": 479
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213450c.brief.txt",
+          "sha256": "a919e72f03c2d7986a78c36df42f8a992636c3c41afc6338d4c8a2b9a2f297da",
+          "bytes": 492
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213dd8c.brief.txt",
+          "sha256": "651278eb3e564a50a7d9d0ec3b7ceeab1cac8f9936785123546e15450d948394",
+          "bytes": 684
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213fb80.brief.txt",
+          "sha256": "c5076eb86f3242a5a646675273b73413e808be4eaa5daeaada6a5c9ea488a278",
+          "bytes": 542
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_02139868.brief.txt",
+          "sha256": "533873ba57e53150da7c64cae6beb19d47052a7f52163723f9c97625b3c9ebad",
+          "bytes": 1142
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213a3bc.brief.txt",
+          "sha256": "e96e4637f83faed9f9daae02fa18d842dafac33e185f049a7f1f6faa1f6ccc4b",
+          "bytes": 494
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213f478.brief.txt",
+          "sha256": "503242d8824e3fcfa2deb96a55f4c24951f5b81e2e5d26777946ad258bcbef07",
+          "bytes": 493
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213ad48.brief.txt",
+          "sha256": "6c540fa14659f93c46136223f2e3cfb119618184767c7fb726b2ba49e160f45c",
+          "bytes": 1071
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213ee54.brief.txt",
+          "sha256": "cc399859191debfa635041ca5636ad06eacdff989e2281567740b823564ae419",
+          "bytes": 589
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213afc8.brief.txt",
+          "sha256": "24c9ecc9a10266f2fdbcb0369895e3f6552a48e06e8de37cec5b12099b52eb6e",
+          "bytes": 542
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213e9b8.brief.txt",
+          "sha256": "0c18e9f1b42b41b399547269db5ebc572ce34a0191a9b3f6fe73f89fb7d703a7",
+          "bytes": 590
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_021331d4.brief.txt",
+          "sha256": "c4707535f0e63803181f0d769926cad0f5ae08b9407ad934b059329e5cfd716b",
+          "bytes": 539
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_02136e9c.brief.txt",
+          "sha256": "b975aafe198dbff218d14d320173df85a9ae96b2ef36ec1c7c3ea0e473522f20",
+          "bytes": 519
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213ecf0.brief.txt",
+          "sha256": "3649883611fa40e6c638e02d75adf9874437894312319a567119fbde79cd6841",
+          "bytes": 589
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213416c.brief.txt",
+          "sha256": "99b993905ae1bcf5d82e18d511984ced71496c515946fdbbf3525d39aef71974",
+          "bytes": 584
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_native/func_ov007_0213953c.brief.txt",
+          "sha256": "04521ae928d06c1f056d70110512821eb34d44b614b5509504c816b370b0b64f",
+          "bytes": 574
+        }
+      ],
+      "head": "247e653a122fc8a0ec6e797b8f5d77eff10f5b05"
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/first_support/receipt.json",
+        "sha256": "8dba89885e6459734078aaea7b20d5477b0b23d74b5d8151de9950108a838aae",
+        "bytes": 7416
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/receipt.json",
+        "sha256": "8dba89885e6459734078aaea7b20d5477b0b23d74b5d8151de9950108a838aae",
+        "bytes": 7416
+      },
+      "logs": [
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/ClanPub_SetState.brief.txt",
+          "sha256": "af7471649aec2ffea5a89f770b9ae0bedd986f4c26a352d7309089a366d8e333",
+          "bytes": 629
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/ClanPub_ProcessState.brief.txt",
+          "sha256": "e54663878c75b2eb2af27de567343d0bf8274516239591f057ed3f11e1e5df35",
+          "bytes": 490
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_0214116c.brief.txt",
+          "sha256": "42bc34e067df6806ad7d024ef9e7188e7c1e5776dbe0cfe589e576cf7ba212a4",
+          "bytes": 537
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_02139b10.brief.txt",
+          "sha256": "b7439854543e0d76c84fa3fc7be4ba979024a200cd04f58c2c03fbb093ff45ea",
+          "bytes": 1083
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_0213a578.brief.txt",
+          "sha256": "a260ea1f08f162289d3e213bfcac1091b89e34acd875c86834211e6d6f9f9e5a",
+          "bytes": 801
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_0213f578.brief.txt",
+          "sha256": "65e5ab7a9fc32f34c7adb0774a9d6d04e9f1af0f3bf733f1d232db1041db9552",
+          "bytes": 507
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_0213c774.brief.txt",
+          "sha256": "bdca471a6ad497804f2e73493fb2c08ab3fdeb90b56bc4fb4401dac2aa74b96e",
+          "bytes": 520
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_0213b45c.brief.txt",
+          "sha256": "a5aec7dfab1236971d72ea99c4553d3560207e96adab8cafe66b7d4636003304",
+          "bytes": 520
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_0213ef98.brief.txt",
+          "sha256": "2d693f1d8f92ff4079932d2b78c2244a4de410b4761b5a25edd88478f87a6403",
+          "bytes": 505
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_0213eb1c.brief.txt",
+          "sha256": "0461177ac902a469f916c16387d71242219e622b61e1b350176c6cbccd21bdc8",
+          "bytes": 505
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_02136f9c.brief.txt",
+          "sha256": "63170f387f415315d9e049d684dbcb937beb07305f01ef14cb65a44565d9d591",
+          "bytes": 518
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_0213ee20.brief.txt",
+          "sha256": "4a5a0201ca69dc22b375f80cce45c72f97c2b479f09cc220768fc8350c52098a",
+          "bytes": 505
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_0213af90.brief.txt",
+          "sha256": "3fd9c775abd2c46627505e0e7cdb498f149dc088a715cbde2d0055966d42f992",
+          "bytes": 479
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_020ac718.brief.txt",
+          "sha256": "45b41f3c141035cef7f3633153985fdfe7feb4d30ccfc76cd6fccc27c462c15d",
+          "bytes": 467
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_020b3be0.brief.txt",
+          "sha256": "717e7c3b46565635d7ebd3161af89003525a684e5397c84f712105601341024c",
+          "bytes": 584
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/first_support/func_ov007_02136df4.brief.txt",
+          "sha256": "9df31be1de945c67cf91c8dc140827a802a7d2afa59fedcb140fd7ef7145f666",
+          "bytes": 479
+        }
+      ],
+      "head": "d96a1119e0b40ee3e5a6ac3409d924fb43c3ff84"
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/remaining_support/receipt.json",
+        "sha256": "8e18f60dcf229ad7591884a5f56cda4afc67acf971d6f31836203d28b9de6993",
+        "bytes": 4416
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/receipt.json",
+        "sha256": "8e18f60dcf229ad7591884a5f56cda4afc67acf971d6f31836203d28b9de6993",
+        "bytes": 4416
+      },
+      "logs": [
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/UnitList_CollectUnits.brief.txt",
+          "sha256": "45b55d470920ae934a28bd78be0c777a9bfef5a929c4509ea7bd3358ca874627",
+          "bytes": 511
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/MapCursor_SetSuspended.brief.txt",
+          "sha256": "12d3f968a031d2bb54962a9e43bcf84ad8a80f37abe4ec1f73e620558430cdac",
+          "bytes": 483
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/UiObj_SetHitTestEnabled.brief.txt",
+          "sha256": "2059b74eb2705d5ff5e035e7426eb8c8dc89a169f80a987fbf4603daf4875248",
+          "bytes": 535
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/UiList_HandleInput.brief.txt",
+          "sha256": "175ff436bd08e9915f2766954c3d4444a65108967faf05f31205ee19d1026758",
+          "bytes": 531
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/ItemIcon_CopyTextureAndGetPaletteIndex.brief.txt",
+          "sha256": "07f66104d308004a2c7488b5efb5040c0c02e2ba997fb8f0afee1d3988133bd1",
+          "bytes": 540
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/MenuWidget_HandleTextRowMessage.brief.txt",
+          "sha256": "034735106ca25a8cc281b90fa52bc89fa842845dec878cc7d4cc5aac0c7dfc63",
+          "bytes": 630
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/func_ov007_0213e764.brief.txt",
+          "sha256": "4b98aba5100fa93f1e4b6641376c263d2756cb7917adf3b8c501d0bf1d77652b",
+          "bytes": 505
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/func_ov007_0213e8a4.brief.txt",
+          "sha256": "ff1be3b6309c9600ebec4ce269b9fe79b319a18aefd0f7873bbbc6f11bda4baa",
+          "bytes": 529
+        },
+        {
+          "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authority/remaining_support/func_ov007_0213eb7c.brief.txt",
+          "sha256": "f4d615c5de084d293357783fed1e2a9aa88085a851b12c3e6617c74537aa2d38",
+          "bytes": 505
+        }
+      ],
+      "head": "d96a1119e0b40ee3e5a6ac3409d924fb43c3ff84"
+    }
+  ],
+  "fresh41": 41,
+  "exact_prior_reuse1": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/visible_row_exact_reuse.json",
+    "sha256": "616f5b797fa30b78691541056fc9ccd255a0aea662399301bf2e32eb39058b31",
+    "bytes": 2104
+  },
+  "author_compiler_native_rebind_Git_cache_calls": 0
+}

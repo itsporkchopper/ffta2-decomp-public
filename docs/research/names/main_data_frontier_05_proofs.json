@@ -1,0 +1,432 @@
+{
+  "status": "FINAL_INDEPENDENT_PASS12_ALIASES20_HELD",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/final_metadata.json",
+    "sha256": "e54b4aba44707aa7c75b5a1396b994c341b5cb541228c219555c30d64b5a99bb",
+    "bytes": 4729
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/inventory.tsv",
+    "sha256": "d7c2d0d573b7f85f5899b794d5d4644839414bd391b91b039fd43276edd10a9c",
+    "bytes": 57225
+  },
+  "author_artifacts": 288,
+  "core_pins": 16,
+  "table": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/reviewed.tsv",
+    "sha256": "a9d857332c4e6b4f0fa9ed7095c12546df8da02c0fce3d336b3e79d9db37251c",
+    "bytes": 7170
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/accepted.tsv",
+    "sha256": "cc2f5e71a9c181c3143f59f1e88608191a08f7b074d2a001b08a173f96ea9848",
+    "bytes": 3472
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/held.tsv",
+    "sha256": "ab1b7d255d9a3f3b6c878c720c1908a18f73ad28ca96ff0ebfab7d76038c9d1b",
+    "bytes": 3698
+  },
+  "blind_contracts": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/blind_contracts.json",
+    "sha256": "c0744d1cb2aa40ed6e12f5cbd154a0b1d5f006f3411c5ec64f546199ddad56f6",
+    "bytes": 10072
+  },
+  "physical_ROM": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/physical_ROM_proofs.json",
+    "sha256": "0c5560d0b1d629a2e097ba326bf8d5f855fd25689fe17d585324f21a72f2bc94",
+    "bytes": 274082
+  },
+  "strict_source_projection": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/source_projection.json",
+    "sha256": "80bfec47eb7cd2e21f7d2a7fe86caf64b35f6cb2f41f9ab100b136e25ad1ff3f",
+    "bytes": 1914671
+  },
+  "historical_rows32": [
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "line": 2,
+      "row": "data\tdata_02120a74\t\tdrop\tRTC control base is split from its lock alias; observed callback/output/request fields extend beyond this four-byte configured fragment. Full record and trailing ownership remain unproved.",
+      "sha256_no_ending": "8933bb766f9348042f2f1c151c98a87fd027441c07a027ddba30872f041f6d40"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "line": 3,
+      "row": "data\tdata_02124774\t\tdrop\tCapture active/type words are a prefix of CaptureParam; this eight-byte fragment is not a whole capture record.",
+      "sha256_no_ending": "7830bbe1193174eba9bf5ce8019b46f908780208a29c3b992bb88418da4b3813"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "line": 4,
+      "row": "data\tdata_021213a0\t\tdrop\tModule-info initialization guard and other cartridge callbacks share a32-byte unit; primary identities for every stored word are not established.",
+      "sha256_no_ending": "bf98694ffcd4db7f451a9331139be515f6f2ba35e20e65e05298b514b2993ea7"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "line": 5,
+      "row": "data\tdata_021247bc\t\tdrop\tCapture tail fields share a1460-byte unit with worker/thread/message storage; arithmetic layout fits do not establish every original object placement.",
+      "sha256_no_ending": "6735d6b0c7aab8922399d18980b8cafa37f3e584df753084d1a08a4cabedb247"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "line": 6,
+      "row": "data\tdata_02121140\t\tdrop\tOne-past CARD worker-stack high boundary also starts a32-byte bookkeeping interval before gCardRomState; that following interval is not part of the proved stack.",
+      "sha256_no_ending": "8e159d92b89ff8de2daa9e29481d0ed3b1e82f68e56fd13d0590defd9610b12f"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "line": 7,
+      "row": "data\tdata_0212138c\t\tdrop\tPrimary CTRDGWork accounts for four bytes including lockID; this twenty-byte configured group also contains other private storage not completely mapped.",
+      "sha256_no_ending": "dd12b44d14c7cfcff051a2ca5206f6f98978023b4409132bb408d00568b6bb62"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "line": 9,
+      "row": "data\tdata_021189e8\t\tdrop\tCombined1792-byte math lookup interval has multiple roles and only partial primary table correspondence; whole ownership remains unproved.",
+      "sha256_no_ending": "567d5a632271ce9da304371b892ea3d0ac10bd69eb9c9e392e0a164e52296c6e"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "line": 16,
+      "row": "data\tdata_02124db0\t\tdrop\tPrepare-thread pointer is only the middle word of a twelve-byte archive-stream unit; remaining words need actual placement/consumer proof.",
+      "sha256_no_ending": "6c7e380bcf8445df1a28358fd86a6e2b5f36e2047b7bd7f3af3f4534ee074def"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "line": 2,
+      "row": "data\tdata_02120a74\t\tdrop\tRTC control base is split from its lock alias; observed callback/output/request fields extend beyond this four-byte configured fragment. Full record and trailing ownership remain unproved.",
+      "sha256_no_ending": "8933bb766f9348042f2f1c151c98a87fd027441c07a027ddba30872f041f6d40"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "line": 3,
+      "row": "data\tdata_02124774\t\tdrop\tCapture active/type words are a prefix of CaptureParam; this eight-byte fragment is not a whole capture record.",
+      "sha256_no_ending": "7830bbe1193174eba9bf5ce8019b46f908780208a29c3b992bb88418da4b3813"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "line": 4,
+      "row": "data\tdata_021213a0\t\tdrop\tModule-info initialization guard and other cartridge callbacks share a32-byte unit; primary identities for every stored word are not established.",
+      "sha256_no_ending": "bf98694ffcd4db7f451a9331139be515f6f2ba35e20e65e05298b514b2993ea7"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "line": 5,
+      "row": "data\tdata_021247bc\t\tdrop\tCapture tail fields share a1460-byte unit with worker/thread/message storage; arithmetic layout fits do not establish every original object placement.",
+      "sha256_no_ending": "6735d6b0c7aab8922399d18980b8cafa37f3e584df753084d1a08a4cabedb247"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "line": 6,
+      "row": "data\tdata_02121140\t\tdrop\tOne-past CARD worker-stack high boundary also starts a32-byte bookkeeping interval before gCardRomState; that following interval is not part of the proved stack.",
+      "sha256_no_ending": "8e159d92b89ff8de2daa9e29481d0ed3b1e82f68e56fd13d0590defd9610b12f"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "line": 7,
+      "row": "data\tdata_0212138c\t\tdrop\tPrimary CTRDGWork accounts for four bytes including lockID; this twenty-byte configured group also contains other private storage not completely mapped.",
+      "sha256_no_ending": "dd12b44d14c7cfcff051a2ca5206f6f98978023b4409132bb408d00568b6bb62"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "line": 9,
+      "row": "data\tdata_021189e8\t\tdrop\tCombined1792-byte math lookup interval has multiple roles and only partial primary table correspondence; whole ownership remains unproved.",
+      "sha256_no_ending": "567d5a632271ce9da304371b892ea3d0ac10bd69eb9c9e392e0a164e52296c6e"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "line": 16,
+      "row": "data\tdata_02124db0\t\tdrop\tPrepare-thread pointer is only the middle word of a twelve-byte archive-stream unit; remaining words need actual placement/consumer proof.",
+      "sha256_no_ending": "6c7e380bcf8445df1a28358fd86a6e2b5f36e2047b7bd7f3af3f4534ee074def"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/ui_extra_03_prior_ui_extra_02_unresolved.tsv",
+        "sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+        "bytes": 2338
+      },
+      "line": 13,
+      "row": "bss\tdata_02130f4c\tdata_02130f4c\tdrop\tComplete12-byte interval mixes saved counter,pool pointer,saved counter. Composite C G view spans into separate64-byte scratch context;pointer-only or76-byte owner name unsupported.",
+      "sha256_no_ending": "c5cad8da37f33ac5f93671536b4b26437be5b43788f5df39cc017b6c3fafb216"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv",
+        "sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+        "bytes": 2781
+      },
+      "line": 16,
+      "row": "data\tdata_0211e87c\t\tdrop\tContains saved detail selector, text handles and equipment-slot state, with multiple interior aliases; whole configured data-interval ownership has not been fully audited.",
+      "sha256_no_ending": "bc615cf86b4e94368378daa02b6eaa8502b48153fc08b4880419eba7c93aada6"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "line": 5,
+      "row": "data\tdata_021189e8\t\tdrop\tFull all-kind next-symbol interval 0x700 bytes; observed SDK consumers NNSi_SndPlayerMain,NNSi_SndArcStrmMain. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 5 in sdk_extra_15_held_history.json.",
+      "sha256_no_ending": "ccc91a9154df40774a962b4ff901e818badfc957fd27732e17fe81f0914873b0"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "line": 34,
+      "row": "bss\tdata_02120a74\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers RTC_Init,RTC_GetTimeAsync,RTC_GetTime,RtcCommonCallback,RtcGetResultCallback. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json.",
+      "sha256_no_ending": "13f1743346236a807ab2adf4d78a7bffcd36818970c156b3ba0c392cd065d312"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "line": 37,
+      "row": "bss\tdata_02121140\t\tdrop\tFull all-kind next-symbol interval 0x20 bytes; observed SDK consumers CARDi_InitCommon,CARDi_ReadRom,CARD_Init. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json.",
+      "sha256_no_ending": "c48a31b5015d6991ae9546846d389342e4fb62746b51c62f029bedeeb6093980"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "line": 38,
+      "row": "bss\tdata_0212138c\t\tdrop\tFull all-kind next-symbol interval 0x14 bytes; observed SDK consumers CTRDGi_InitCommon,CTRDGi_InitModuleInfo,CTRDGi_CallbackForInitModuleInfo. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "sha256_no_ending": "0e1d06669307bf2566523d965a7e0dc8e06f14b58dfe70e3f511da4cb0e08775"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "line": 39,
+      "row": "bss\tdata_021213a0\t\tdrop\tFull all-kind next-symbol interval 0x20 bytes; observed SDK consumers CTRDG_Init,CTRDGi_InitModuleInfo,CTRDGi_PulledOutCallback,CTRDGi_CallbackForSetPhi. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "sha256_no_ending": "d9ee0e6fe4e35c06f20c4dea6f170a0d4459318a5747cdf0c65822bac0c0afa5"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "line": 47,
+      "row": "bss\tdata_02124774\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers NNSi_SndCaptureInit,NNSi_SndCaptureMain,NNSi_SndCaptureStop,NNSi_SndCaptureBeginSleep,NNSi_SndCaptureEndSleep. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "sha256_no_ending": "b8c461e97a412f53158e4c5d597c1621a5bb511df9acbd1bb26852a8e2d2a682"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "line": 49,
+      "row": "bss\tdata_021247bc\t\tdrop\tFull all-kind next-symbol interval 0x5b4 bytes; observed SDK consumers NNSi_SndCaptureMain,NNSi_SndCaptureStop,NNSi_SndCaptureBeginSleep,NNSi_SndCaptureEndSleep. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "sha256_no_ending": "513c7299bbcf3a95e2752590d2e938305a35c05f146d75eb893e7720f7fd9af0"
+    },
+    {
+      "table": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "line": 50,
+      "row": "bss\tdata_02124db0\t\tdrop\tFull all-kind next-symbol interval 0xc bytes; observed SDK consumers NnsArcStream_ForceStop,NnsArcStream_ShutdownPlayer. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "sha256_no_ending": "101cfc3fe7d5ebb6dfc65ca78393e84de66d13f61ae8cd1efb45a0658b613366"
+    },
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/sound_extra_02_unresolved.tsv",
+        "sha256": "9fd512be9276718f2027dfa5a083441327452d073c53cfbb93a43d0a2dc3f4bc",
+        "bytes": 2602
+      },
+      "line": 1,
+      "row": "data\tdata_02127798\tgAudioStreamDeferredLoopSkip\tdrop\tRetained standalone4-byte deferred skip state; assigned loop-start low10bits when loop-end copy fills ring before exact end; later influences remainder-copy source index. Next: Prove invariant across successive short-loop refills before choosing a specific resume/skip name; it is not part of CarrySampleOffset object.",
+      "sha256_no_ending": "5fc9b15389fe19d95a639d7fda03a1e1963dfcc29128adbba26d88c1d01c08f6"
+    },
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/sdk_extra_08_unresolved.tsv",
+        "sha256": "e02acb1a7f66e106eed8c1d886ae4668968db94207bcc56dde2c9cc88ec4ec1d",
+        "bytes": 1490
+      },
+      "line": 7,
+      "row": "data\tdata_021189e8\t\tdrop\tConfigured interval spans 1792 bytes and may combine a 256-byte decibel table with adjacent pitch data; no whole-object ownership established.",
+      "sha256_no_ending": "17e64acdb0e9ae026d74e049f325af5eeae2d537bd7d951d2657401333c6093d"
+    },
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_unresolved.tsv",
+        "sha256": "934c0d82dc1047309c47392577f2be0d6341acb3354a1042179111950942ed12",
+        "bytes": 1188
+      },
+      "line": 6,
+      "row": "data\tdata_021189e8\t\tdrop\tThe 1792-byte configured table interval combines roles; an interior table match does not establish whole ownership.",
+      "sha256_no_ending": "bc6865a62fd62bec7e0010e09afc3efc7b5a1f7d4810a717464645215b3e118a"
+    },
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/sdk_state_01_unresolved.tsv",
+        "sha256": "9a995e0a55179426701c3a6ae618009ca4ba050e38290c25213745a4aa41f7a9",
+        "bytes": 3485
+      },
+      "line": 7,
+      "row": "data\tdata_02120a74\t\tunresolved\tRTC unit observed in init/read-time/FIFO decoder; grouped inited,lock,callback,output pointers,request kind,step,alarm callback,last result through0a9c. Need primary RTC implementation and complete extent/neighbor ownership verification; current SDK tree has no libraries/rtc/src/rtc.c at guessed path.",
+      "sha256_no_ending": "23ebeef5b4f66791914853c54dfdd82b6dd31fd2b5d6aa42ebb90e1c3398f2fc"
+    },
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/sdk_state_01_unresolved.tsv",
+        "sha256": "9a995e0a55179426701c3a6ae618009ca4ba050e38290c25213745a4aa41f7a9",
+        "bytes": 3485
+      },
+      "line": 11,
+      "row": "data\tdata_02121140\t\tunresolved\tCARD worker stack high alias: CreateThread receives21140 as high, size400; same address also used by ROM read transfer bookkeeping via a separate source view. Must prove actual grouped ownership/extent at shared boundary before naming; never assume this symbol itself is the stack.",
+      "sha256_no_ending": "3b8ad603e9eafa6f5c156388bed963c03d7024b77f7e3ad6d8c3c10ba6790fd1"
+    },
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/sdk_extra_10_unresolved.tsv",
+        "sha256": "b86b15b00c7c58d888184010613a7888f84034a64a5fb6b3b3f18a0c8d79b918",
+        "bytes": 1485
+      },
+      "line": 9,
+      "row": "data\tdata_021189e8\t\tdrop\tConfigured1792-byte range includes a proven decibel-table consumer but may span other tables; full byte/model partition still required.",
+      "sha256_no_ending": "c2979a03a4fd99b626c5f908e2a0ff9a22bf59cdb25fa8f7ec904f174bd52b0f"
+    }
+  ],
+  "history_full_tables10": [
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+      "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+      "bytes": 9045
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+      "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+      "bytes": 8070
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/ui_extra_03_prior_ui_extra_02_unresolved.tsv",
+      "sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+      "bytes": 2338
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv",
+      "sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+      "bytes": 2781
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+      "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+      "bytes": 20192
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sound_extra_02_unresolved.tsv",
+      "sha256": "9fd512be9276718f2027dfa5a083441327452d073c53cfbb93a43d0a2dc3f4bc",
+      "bytes": 2602
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_extra_08_unresolved.tsv",
+      "sha256": "e02acb1a7f66e106eed8c1d886ae4668968db94207bcc56dde2c9cc88ec4ec1d",
+      "bytes": 1490
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_extra_11_unresolved.tsv",
+      "sha256": "934c0d82dc1047309c47392577f2be0d6341acb3354a1042179111950942ed12",
+      "bytes": 1188
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_state_01_unresolved.tsv",
+      "sha256": "9a995e0a55179426701c3a6ae618009ca4ba050e38290c25213745a4aa41f7a9",
+      "bytes": 3485
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_extra_10_unresolved.tsv",
+      "sha256": "b86b15b00c7c58d888184010613a7888f84034a64a5fb6b3b3f18a0c8d79b918",
+      "bytes": 1485
+    }
+  ],
+  "canonical_exceptions": [],
+  "precision": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/peer_precision.json",
+    "sha256": "4c11897c03e165d4100315dc53209477dc9534c212c0747a5574fefb81359fd9",
+    "bytes": 2016
+  },
+  "semantic_name_reason_fixes": 0,
+  "raw_unclassified_tails_stride_crossings_policy_flags_signedness_and_callback_ABI_preserved": true,
+  "compiler_rebind_native_cache_Git_production_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

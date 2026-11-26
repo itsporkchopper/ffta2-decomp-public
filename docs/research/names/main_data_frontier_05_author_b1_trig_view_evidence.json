@@ -1,0 +1,52 @@
+{
+  "status": "EXACT_PRIMARY_TABLE_INTERIOR_QUARTER_VIEW_NO_BOUNDARY_CHANGE",
+  "image": {
+    "path": "build/research/names/naming-pass1/unit_extra_03_rom/main.bin",
+    "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+    "bytes": 1173728
+  },
+  "primary_source": {
+    "path": "build/research/names/naming-pass1/sdk_extra_08_reference/sdk_fx_sincos.c",
+    "sha256": "134fc941a74ce0a8d2ab78148da0980e909c821610fccacfc4c3c5b85c4bee48",
+    "bytes": 118934
+  },
+  "primary_manifest": {
+    "path": "build/research/names/naming-pass1/sdk_extra_08_reference/manifest.json",
+    "sha256": "a79f98c91ab84d217797381858bb1a816a5e04d3172e88ac569b25a99aab924d",
+    "bytes": 15248
+  },
+  "primary_authority": {
+    "repository": "ntrtwl/NitroSDK",
+    "path": "libraries/fx/src/fx_sincos.c",
+    "url": "https://raw.githubusercontent.com/ntrtwl/NitroSDK/main/libraries/fx/src/fx_sincos.c",
+    "local": "build/research/names/naming-pass1/sdk_extra_08_reference/sdk_fx_sincos.c",
+    "sha256": "134fc941a74ce0a8d2ab78148da0980e909c821610fccacfc4c3c5b85c4bee48"
+  },
+  "whole_math_table": {
+    "address": "0x02114774",
+    "bytes": 16384,
+    "pairs": 4096,
+    "sha256": "b40c47b014ca8650c539760fd4c519cabce6f091628566ca0dd22318bb2c5b7a"
+  },
+  "selected_existing_owner": {
+    "name": "data_02115774",
+    "address": "0x02115774",
+    "linked_bytes": 4096,
+    "pairs": 1024,
+    "primary_byte_offset": 4096,
+    "pair_indices": [
+      1024,
+      2047
+    ],
+    "sha256": "15243c68e73b2b59f01f51cce709e32a8a38d370b8a1dbedd83684772ef04cc5",
+    "all_pairs_match_primary": true,
+    "phase_window": "quarter-turn inclusive through half-turn exclusive",
+    "consumer_declared_access_bytes": 4
+  },
+  "limits": [
+    "Mathematical source and entire indexed 4096-byte view match; no whole original table owner or allocation extent is claimed.",
+    "Current consumer uses only the first signed pair for Y rotation.",
+    "Existing data_02114774 historical whole-owner drop and all interior symbols remain separate and unchanged.",
+    "No copied table bytes, source types, config boundaries or production changes."
+  ]
+}

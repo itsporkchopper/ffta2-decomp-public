@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT12_ORDINARY_FUNCTION_ALIASES_PRESERVE4_HOLDS",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/reviewed.tsv",
+    "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+    "bytes": 6794
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/accepted.tsv",
+    "sha256": "8272f5639b236dd5d75d5ef78e8bbb1bb690a466f4713a18557640897619f5ba",
+    "bytes": 5278
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/final_metadata.json",
+    "sha256": "5f5cbf9b6b945d3c27598e21ed7959730fbb602a025bd7eb81b57316b21b4fc1",
+    "bytes": 8167
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/inventory.tsv",
+    "sha256": "ed188be2640541e9d047eb595b1ecb20c37a46853e64207eb4b579e1e9e6358a",
+    "bytes": 34340
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/proofs.json",
+    "sha256": "f780464ead738f1dce6fb53cca9900dac3b240083cf1a02e4619522d95f79019",
+    "bytes": 2663855
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/report.md",
+    "sha256": "97b90554032f68f51d04213c0f7a9f34c3d7dbd5fe6d2ef542b6466209c94993",
+    "bytes": 2804
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/requirements.json",
+    "sha256": "2306e39deb6cd8dc72996c9bb2482a3161dda6662ef2d7d77ca742181117fd90",
+    "bytes": 3945
+  },
+  "counts": {
+    "keeps": 12,
+    "holds": 4,
+    "author_artifacts": 179,
+    "complete_models": 42,
+    "qualified_outgoing_words": 530,
+    "selected16_incoming": 23,
+    "production_projection_paths": 7711,
+    "C_files": 23,
+    "C_identifier_edits": 45,
+    "moves": 12
+  },
+  "new_name_or_reason_fixes": 0,
+  "whole_function_ABI_and_original_logic_preserved": true,
+  "old_canonical_revived": false,
+  "root_application_native_link_ROM_required": true,
+  "independent_compiler_native_cache_Git_production_actions": 0
+}

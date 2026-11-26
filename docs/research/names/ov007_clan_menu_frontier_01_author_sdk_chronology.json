@@ -1,0 +1,29 @@
+{
+  "status": "EXACT_EARLY_TO_FINAL_REASON_ONLY_PRECISION",
+  "early_table": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/early_out.tsv",
+    "sha256": "04ccc8e8b72749ee2a2b9904de5140df52a641e9ae9a16adccd35a2032991179",
+    "bytes": 6794
+  },
+  "final_table": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/out.tsv",
+    "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+    "bytes": 6794
+  },
+  "first_four_cells_identical": true,
+  "changed_owner": "func_ov007_0213a3bc",
+  "before": "Raw readiness/page gates return0",
+  "after": "Raw readiness/mode gates return0",
+  "reason": "f87 is only proved raw mode2 here,not a page identity.",
+  "initial_ROM_helper": {
+    "chunk": "a76d89",
+    "exit_code": 1,
+    "cause": "Inline metadata helper shadowed capture dictionary with image integer base; stopped before output and corrected8f9931exit0.",
+    "compiler_source_variants": 0
+  },
+  "zero_match_support_search": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/exact_prior_support_reuse.json",
+    "sha256": "ad37ad32d6360b9de6d518605f15b5a2de1f64ccaaf5027d2ed70ce22c6742c4",
+    "bytes": 88
+  }
+}

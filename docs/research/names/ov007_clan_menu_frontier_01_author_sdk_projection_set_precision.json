@@ -1,0 +1,17 @@
+{
+  "status": "ACTUAL_TOOL_FILE_SET_COUNT_VERSUS_OLDER_GENERIC_PRODUCTION_COUNT",
+  "initial_helper": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/seal_core.py",
+    "sha256": "87ca399ee645a6b28393e7e9a366b919d65b3a2312e23ba72a3c8aa7326e1f18",
+    "bytes": 12957
+  },
+  "actual_chunk": "4c5b6d",
+  "exit_code": 1,
+  "phase": "After complete ROM/ABI/table outputs but before any source projection output",
+  "cause": "Assumed older7711 production metric equals current rename.py tree_files set; current exact set has7704:7639source c/h/s,63 configtxt,2tooltxt. No source/semantic failure.",
+  "diagnostic_chunk": "48318d",
+  "diagnostic_exit_code": 0,
+  "actual_source_include_all_files": 7644,
+  "source_nonstandard_suffixes_excluded_by_rename": true,
+  "no_compiler_native_actions": true
+}

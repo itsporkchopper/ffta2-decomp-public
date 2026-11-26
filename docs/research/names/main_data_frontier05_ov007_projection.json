@@ -1,0 +1,523 @@
+{
+  "head": "591df773c0862f0b45f85989fc330602323afdc5",
+  "pins": {
+    "build/research/names/naming-pass1/main_data_frontier_05/author_b1/out.tsv": "a9d857332c4e6b4f0fa9ed7095c12546df8da02c0fce3d336b3e79d9db37251c",
+    "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/early_out.tsv": "04ccc8e8b72749ee2a2b9904de5140df52a641e9ae9a16adccd35a2032991179"
+  },
+  "moves": {
+    "src/ov007/func_ov007_02133f74.c": "src/ov007/ClanPub_GetAdjustedRosterCount.c",
+    "src/ov007/func_ov007_0213416c.c": "src/ov007/ClanPub_HandleUnitScrollInput.c",
+    "src/ov007/func_ov007_0213450c.c": "src/ov007/ClanPub_SuspendMapCursor.c",
+    "src/ov007/func_ov007_02136e9c.c": "src/ov007/MenuWidget_HandleIndexedTextPanelMessage.c",
+    "src/ov007/func_ov007_0213953c.c": "src/ov007/MenuWidget_SetTextRowChildVisibility.c",
+    "src/ov007/func_ov007_02139868.c": "src/ov007/MenuWidget_UpdateEntryGroupDisplay.c",
+    "src/ov007/func_ov007_0213a3bc.c": "src/ov007/MenuWidget_DrawIconTextListItem.c",
+    "src/ov007/func_ov007_0213ad48.c": "src/ov007/MenuWidget_HandleListScrollInput.c",
+    "src/ov007/func_ov007_0213afc8.c": "src/ov007/MenuWidget_HandleListFocusInput.c",
+    "src/ov007/func_ov007_0213dd8c.c": "src/ov007/MenuWidget_SetListHitTestEnabled.c",
+    "src/ov007/func_ov007_0213f478.c": "src/ov007/MenuWidget_DrawItemIconTextListItem.c",
+    "src/ov007/func_ov007_0213fb80.c": "src/ov007/MenuWidget_HandleGridListInput.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov007/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/delinks.txt",
+      "before": "e0e76ce31ad1a4307846c8e408a496a9677bb5f2c32de420ea4526b33b22ca55",
+      "after": "322452f29d4176ee2a3c91a8db46bc558decdbb19a5fda1deebd23f0beb52ba1",
+      "tokens": 12,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 12
+      }
+    },
+    "config/usa/arm9/overlays/ov007/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "before": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "after": "e1f5eb8d063a6a6a0d42be03a8178f87bff9553479205fc5781c0cc0416b73b7",
+      "tokens": 12,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 12
+      }
+    },
+    "config/usa/arm9/symbols.txt": {
+      "projected_path": "config/usa/arm9/symbols.txt",
+      "before": "2afc80e0e32dc5cbf8a5289edf0e7c8c936c2effdf6dacc39821e05de6f2aa5e",
+      "after": "110a84c6335d46def64886b88720421f87e08b7f10a84c5d20dce80dfe8276f9",
+      "tokens": 12,
+      "cohorts": {
+        "main_data_frontier_05": 12
+      }
+    },
+    "src/main/Curve_EvaluateAttachedMatrix.c": {
+      "projected_path": "src/main/Curve_EvaluateAttachedMatrix.c",
+      "before": "049a0c3aece551fe155ba88595c9245cb6c40d4d7150c5b3c7134614f4eaac65",
+      "after": "87a60e3079bfc2db98fd18e64fe20359c7672daa24ea5846721912db2c44c921",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/ItemInfo_AllocateItemIconTiles.c": {
+      "projected_path": "src/main/ItemInfo_AllocateItemIconTiles.c",
+      "before": "74af0232404b7f9b640d6efde1f75ac740202629d1012978f331453e4ff1dfab",
+      "after": "3f5271edda7321648c26e35f3e4539aa3c47cba552707deb8ff2afc29bafbac8",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/ItemInfo_ClearItemIcon.c": {
+      "projected_path": "src/main/ItemInfo_ClearItemIcon.c",
+      "before": "f3011baadfd99384c639623e8f4b6564d0e3e7e4debf42cb6f1b2893748c3a07",
+      "after": "cb140d233e7414df5333c98451849320c263f73c5973a1566b6339f6b59a5df3",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/ItemInfo_ClearItemName.c": {
+      "projected_path": "src/main/ItemInfo_ClearItemName.c",
+      "before": "250cb652e7dd0f9fc4a52332d9b05753f14939ba6b62c9a4f9079c89c51e0fa8",
+      "after": "fb38d5b3379d5f097a29d0e52f231b5a4799f1522dc8de32918f3c20f8e32c9e",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/ItemInfo_ClearUnitLabels.c": {
+      "projected_path": "src/main/ItemInfo_ClearUnitLabels.c",
+      "before": "b7f02544c7f8e907ae1169a199b46adb01229af0c022fa75faf81a06679ba8cb",
+      "after": "d594517a03280604200b049bf268afbc4fd7990724aaddcecd8b267f7a19f512",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/ItemInfo_DrawUnitStats.c": {
+      "projected_path": "src/main/ItemInfo_DrawUnitStats.c",
+      "before": "72877fed33b76cfff115c58e68b19985b190da5b36b67e7e00b9b5c333c803cd",
+      "after": "80bc47db8421a38146b3eef8ebdc810c82bb031becfebdcba699eae33e07c094",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/ItemInfo_PreviewEquipmentStats.c": {
+      "projected_path": "src/main/ItemInfo_PreviewEquipmentStats.c",
+      "before": "086a4404eb325eaf292a396b087bae8b57f1303d76a041284058f3ba5b71995b",
+      "after": "b2b25bae1c5f270d137e3a3ec9f576ed70bfdbff39cdc6e297615da04c04fd0e",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/ItemInfo_ReleaseItemIconTiles.c": {
+      "projected_path": "src/main/ItemInfo_ReleaseItemIconTiles.c",
+      "before": "e7d0d702a166d4dc3649e01531aaba52814202e39cf9aa9433bed905a1c04cdf",
+      "after": "56ca652fb2714cf28816c0ae303e94fd1b976ec9ab53fbbf00c4f3fea5a82ed7",
+      "tokens": 3,
+      "cohorts": {
+        "main_data_frontier_05": 3
+      }
+    },
+    "src/main/ItemInfo_SetComparisonStats.c": {
+      "projected_path": "src/main/ItemInfo_SetComparisonStats.c",
+      "before": "41a5481f3af38ea21970d001e10882837953793f9f0f0474624da221eff551da",
+      "after": "068e07299c0c58415693d8cf6d9bfe60e84d4ae44d49059e598e8ee696cb9920",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/ItemInfo_UpdateItemIcon.c": {
+      "projected_path": "src/main/ItemInfo_UpdateItemIcon.c",
+      "before": "ff06dfd99c0f48df1963870fca9b6d9b97413da324f5b94016ee9b17fdadae4e",
+      "after": "d9cc445cc3de4c4add5cd190c88423491f0c071d8b0f89bce371d2c526068e4f",
+      "tokens": 3,
+      "cohorts": {
+        "main_data_frontier_05": 3
+      }
+    },
+    "src/main/ItemInfo_UpdateItemName.c": {
+      "projected_path": "src/main/ItemInfo_UpdateItemName.c",
+      "before": "e666820b0e99f5603bf94e9b41a974da901ea1261a85dbbbe688d633837a24dd",
+      "after": "561021ff8a4b33498ae8b15db949298eb7e23f820d6c7580290fef265e050250",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/ItemInfo_UpdateUnitLabels.c": {
+      "projected_path": "src/main/ItemInfo_UpdateUnitLabels.c",
+      "before": "58c91b0bc8a85d38faecb759d91e857c943f981ea0900c46184ad30012af5cd0",
+      "after": "81ce612fb9bacedc915e5bcc8347928007fe29912f08a675b1afe28fa3348554",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/Text_GetInlineGraphicWidth.c": {
+      "projected_path": "src/main/Text_GetInlineGraphicWidth.c",
+      "before": "d6894c58813bf48898e93578a44702c8e0448d7c9021c0fe9ec41c4135504cd1",
+      "after": "f6645b7340114f73832f4f82dfa0907113ffe2ee47ee4aa815013f940c7239c4",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/Text_ResolveSubstitution.c": {
+      "projected_path": "src/main/Text_ResolveSubstitution.c",
+      "before": "be01d1eb54a91151012afee7aad944ed14029e1ceb4a03045cc0e9c784e5e51b",
+      "after": "a1a0fc0b96f1843aee8b7049fac03fd30abb5e87b70e2dbf56c9edd47c5a498f",
+      "tokens": 4,
+      "cohorts": {
+        "main_data_frontier_05": 4
+      }
+    },
+    "src/main/UiElements_UpdateImageOffsets.c": {
+      "projected_path": "src/main/UiElements_UpdateImageOffsets.c",
+      "before": "84a917972c6402194282a5230a2ca1b5053d9051c7152a4c2eeb51e94309e84b",
+      "after": "447d7995d38b56013935215d07ff302a1113ae77c11fac35313fdffaec090348",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/UiInlineGraphic_DrawQuad.c": {
+      "projected_path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "before": "ff4f23a294074e4431775cc870a3756855a48dd95b6f94b74c8492da475a9576",
+      "after": "67450da982c8c79ff5ccd4fdaf76ed9b916f8ca44aa354dbb167517d99da10d4",
+      "tokens": 3,
+      "cohorts": {
+        "main_data_frontier_05": 3
+      }
+    },
+    "src/main/UiNumber_UpdateDigitImages.c": {
+      "projected_path": "src/main/UiNumber_UpdateDigitImages.c",
+      "before": "32fc697f0eeb38f7dd0be2143a53f115d44f4f1c03ca8e0b0e5c6eee24859661",
+      "after": "e39d31c449efce7b1c379f67c10aeccdf898a536f9af796d10ff56224775ccad",
+      "tokens": 3,
+      "cohorts": {
+        "main_data_frontier_05": 3
+      }
+    },
+    "src/main/UiObj_InitRegistryAndPool.c": {
+      "projected_path": "src/main/UiObj_InitRegistryAndPool.c",
+      "before": "8158a2175f68c573c704f2cde28f91315ee0a5bd33332b1fc68396124fe92b2d",
+      "after": "5b532be005d7ef7f86a6538fdf449f781ee35c4e8ea8051130e158972a51f184",
+      "tokens": 3,
+      "cohorts": {
+        "main_data_frontier_05": 3
+      }
+    },
+    "src/main/UiObj_RenderWithContext.c": {
+      "projected_path": "src/main/UiObj_RenderWithContext.c",
+      "before": "7fda6b4961a347ad4b526fc41649154529faa5a608fed0965b35a660b0ae9471",
+      "after": "93a4b4ca5015b00dd9fb89c23b37a5c4f9e9915787b17cb06188e9098807eb25",
+      "tokens": 7,
+      "cohorts": {
+        "main_data_frontier_05": 7
+      }
+    },
+    "src/main/UiObj_ReservePoolSlot.c": {
+      "projected_path": "src/main/UiObj_ReservePoolSlot.c",
+      "before": "1dd3f021fcc43885ee7afe52775d55207c9e548a7ccaa66eedbf9e628e4ec41c",
+      "after": "e6e0bfe915b2e546712785b90e0bd7687bbefd381e352cecbe3288fa5f59a710",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/main/UiObj_RestoreRenderCounters.c": {
+      "projected_path": "src/main/UiObj_RestoreRenderCounters.c",
+      "before": "26124c7aa08b9cf7312f1159de56813862ba18ff6e44d0261b9a5953de79f015",
+      "after": "acdabae499c8c33365db59fec1d39c03628777ec3a5d0273e4a61e9fcc4ade46",
+      "tokens": 3,
+      "cohorts": {
+        "main_data_frontier_05": 3
+      }
+    },
+    "src/main/UiObj_SaveRenderCounters.c": {
+      "projected_path": "src/main/UiObj_SaveRenderCounters.c",
+      "before": "fb70ac8c50d4c850b01b20cdf5e89780289d6c7aac46003cfcd8bb57718a6eff",
+      "after": "8ffd7911567164ea5ee0a56b4a939ca04fdfc4a191a66b9cd815e5377c49b7de",
+      "tokens": 3,
+      "cohorts": {
+        "main_data_frontier_05": 3
+      }
+    },
+    "src/ov003/WorldMap_Main.c": {
+      "projected_path": "src/ov003/WorldMap_Main.c",
+      "before": "8f00049161ca4cc4b21fa0a117dd680bf18b4cc2d52b545c6db0fbe9fe072694",
+      "after": "b93e59f2c9f47cb1b08dd48adcb144b929f974cef1c8882d109e2799bfb99831",
+      "tokens": 3,
+      "cohorts": {
+        "main_data_frontier_05": 3
+      }
+    },
+    "src/ov003/WorldMap_ResetAuctions.c": {
+      "projected_path": "src/ov003/WorldMap_ResetAuctions.c",
+      "before": "fd895cf42d6cf727e3eae3b967bb7da76224768646ac5e9147e698ea55dde777",
+      "after": "63b51e9cd9675f3a0d94b276c8d40700d5c1746dd86de43a1e517a81ca85a02a",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/ov003/WorldMap_RunAreaMap.c": {
+      "projected_path": "src/ov003/WorldMap_RunAreaMap.c",
+      "before": "5d6938d6d23ed32e646b67ccd1d1e2d2bf956386765ad5a029203c1eb29a7091",
+      "after": "5f04bc3ba799ab4aa18ad6c8341fa3597827225f16d22856f1e60957f4f00ec2",
+      "tokens": 3,
+      "cohorts": {
+        "main_data_frontier_05": 3
+      }
+    },
+    "src/ov003/WorldMap_RunMainMenu.c": {
+      "projected_path": "src/ov003/WorldMap_RunMainMenu.c",
+      "before": "141d1281a1f2618e6ede907e3a4e4db308a9cf484a5e35eed7b70a18c3711fcd",
+      "after": "d8132449e610d1c21f285aeee02686f80bf345460b2e61ea59ce7816dcb3854a",
+      "tokens": 7,
+      "cohorts": {
+        "main_data_frontier_05": 7
+      }
+    },
+    "src/ov003/WorldMap_RunMenu.c": {
+      "projected_path": "src/ov003/WorldMap_RunMenu.c",
+      "before": "b6fdf328c67adb800b02764d898f3d024cf5fc7c27b6a06fd0d175cdd77b5ace",
+      "after": "7f1cd5dea55b255275ca66483870767c67aad2dcaf6db0741fbc7d356e314ad8",
+      "tokens": 2,
+      "cohorts": {
+        "main_data_frontier_05": 2
+      }
+    },
+    "src/ov004/Auction_ProcessProgressThresholdEvents.c": {
+      "projected_path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+      "before": "8b7dff521a56465b613ea524154d9abac6adad52ff504d4b91fc57d6de71af05",
+      "after": "df9e7bb22698b891eb6eed4285c085d1a56b8e2a7f506b3976a562cbfddf5feb",
+      "tokens": 12,
+      "cohorts": {
+        "main_data_frontier_05": 12
+      }
+    },
+    "src/ov005/AuctionSub_Main.c": {
+      "projected_path": "src/ov005/AuctionSub_Main.c",
+      "before": "b7e0cc1146ef799c8464d7771d90f30a6c2a1fe8cacf70034a1a53b1c024c8aa",
+      "after": "6e2a03274d66193ac9ca7df4c0a9ea22c524907e0ccb6265583b87c67a504995",
+      "tokens": 4,
+      "cohorts": {
+        "main_data_frontier_05": 4
+      }
+    },
+    "src/ov007/ClanPub_ProcessState.c": {
+      "projected_path": "src/ov007/ClanPub_ProcessState.c",
+      "before": "f887c16983a98c4c6a3d5b8a571336a36f4e65297d64b9955f0cfc33a50b9860",
+      "after": "99279d41b187145d2cf841fc8b8c561fe24b6d966073aafe1b60220ca16057cf",
+      "tokens": 9,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 9
+      }
+    },
+    "src/ov007/ClanPub_SetState.c": {
+      "projected_path": "src/ov007/ClanPub_SetState.c",
+      "before": "2adda2675948c17740ea925f739e123b3662790eb155a749c0394696832f99fc",
+      "after": "671594e1e75cbdc32b8f80f8d9b528fa9aa61b46ae9e569f35b4dbc8fb82848a",
+      "tokens": 4,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 4
+      }
+    },
+    "src/ov007/MenuWidget_HandleTextRowMessage.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleTextRowMessage.c",
+      "before": "16db27ccc66390257c6c0a368c9d2683a28a4f6fda14d39f0185298098580af0",
+      "after": "d70c59533b4075db91f39a6d62212cbefa0f093a3e4e17a859bc2a2baa54ba91",
+      "tokens": 2,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 2
+      }
+    },
+    "src/ov007/func_ov007_02133f74.c": {
+      "projected_path": "src/ov007/ClanPub_GetAdjustedRosterCount.c",
+      "before": "abef884753b5f30bbd43e5f4979b0cb74f6a8c60c5bbdb118a78ad87d000e447",
+      "after": "7624f1f3dea0a48d12fb28bebbb91c53f8132f0bb58ab2fb707f715346fb71ad",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_0213416c.c": {
+      "projected_path": "src/ov007/ClanPub_HandleUnitScrollInput.c",
+      "before": "5a81dcfe99954c08d21d594516ffd06a448715d8cf1e693f8254c28a2e209692",
+      "after": "e49b2b50462429647b568055d82739a7687fb80b68b243d63a3d9a81767d1cff",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_0213450c.c": {
+      "projected_path": "src/ov007/ClanPub_SuspendMapCursor.c",
+      "before": "86516243766fe100aa8b4c86efd83a8aa39fd6534e6ab88f926debcc6091909d",
+      "after": "9310a6b6321a37feeb5566bcee5cdd04613962f38ad6d9717a7ee49bfc23220c",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_02136e9c.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleIndexedTextPanelMessage.c",
+      "before": "8b330f4f8e90c19b27aa1b21daae072ae991d2edb49142df0493500da37cd337",
+      "after": "1e7d2a5b6e5ec614d6533572faee0bd024c023593a176ee30efc5c12bcf80af9",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_02136f9c.c": {
+      "projected_path": "src/ov007/func_ov007_02136f9c.c",
+      "before": "72efda3928581a7f40e1a673f939daa7956a061541206066d7a93434748fe5fa",
+      "after": "df53816089ecd3f05a5058d27af636f9342556ba277d6bc1b80098338b6e5dd5",
+      "tokens": 2,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 2
+      }
+    },
+    "src/ov007/func_ov007_0213953c.c": {
+      "projected_path": "src/ov007/MenuWidget_SetTextRowChildVisibility.c",
+      "before": "f55263ec5c9eb3508669ee5bf07f37fb0fa2c43fb84d466a7d8c0385012124d0",
+      "after": "27ebf95197bc80c7d9484f1dd9632355c7e6f696d47c95cdb294377689960ba1",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_02139868.c": {
+      "projected_path": "src/ov007/MenuWidget_UpdateEntryGroupDisplay.c",
+      "before": "4a63cbbe6e02b66bef791216267cc03ac166d7dbe73eaff7ae654adcaac54803",
+      "after": "5594fedacfbeff79898331fd37911ce15dcdca9efd969ec3ad4972b16f693e7d",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_02139b10.c": {
+      "projected_path": "src/ov007/func_ov007_02139b10.c",
+      "before": "f731cbdff995955653fac5a14094c3e99faed150d2df00b7d6d87aa68f4ac1bb",
+      "after": "401d1f6106479d1a7c831d0f07218f3e54f0633582784b5470d263bec0c63518",
+      "tokens": 4,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 4
+      }
+    },
+    "src/ov007/func_ov007_0213a3bc.c": {
+      "projected_path": "src/ov007/MenuWidget_DrawIconTextListItem.c",
+      "before": "d732e84f4bf3b880b860af2d84d111ad9c9d19da53f30dfa06a83beec491038c",
+      "after": "0d07c760aedd08c436cc66ce70fabfa42afd18cd07e4cffab8d3abc6407ffe87",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_0213a578.c": {
+      "projected_path": "src/ov007/func_ov007_0213a578.c",
+      "before": "68abde4c494213c0f68d850a6df25482ca559e03b41f1c23fffafbe32f1ea4cd",
+      "after": "e71551625cb650d406703c0741be509c5977545486fea37c7493853b029e5c40",
+      "tokens": 2,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 2
+      }
+    },
+    "src/ov007/func_ov007_0213ad48.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleListScrollInput.c",
+      "before": "d0b1450c9eaf574c09d8d0f302496252d7e24f9c50e5b210c3da68b1999611ab",
+      "after": "8d76cfae724d380805b9bd251dd6b20b9692f4ee06976b29da5c6e29ac8c06f4",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_0213af90.c": {
+      "projected_path": "src/ov007/func_ov007_0213af90.c",
+      "before": "4d023fbb931ebb6d65414668f68b6f99354cb30d3ddc44abaa6c540a59490118",
+      "after": "e8355c6319fa77a0b835662a46c0a395c3e3c429f7f3dc455268b976959e31ce",
+      "tokens": 2,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 2
+      }
+    },
+    "src/ov007/func_ov007_0213afc8.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleListFocusInput.c",
+      "before": "94c6a57a929215df006c946f7076cb0cf6bc4d90ca1964ef5f5446c3c5e00c6c",
+      "after": "a8f38a386f3fb50a99990f59572e2881a9d3c71609527cec1b8ece9ec6b2f7cd",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_0213b45c.c": {
+      "projected_path": "src/ov007/func_ov007_0213b45c.c",
+      "before": "b468231dda5be37c5c46a487847eb809b7063a5f4d886af6b53741daa32728a7",
+      "after": "cc9b645f710ece7c799d1cb2caa633b1b6ecd0d1481dcb2b81d22607b30c3429",
+      "tokens": 2,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 2
+      }
+    },
+    "src/ov007/func_ov007_0213c774.c": {
+      "projected_path": "src/ov007/func_ov007_0213c774.c",
+      "before": "5ca1f55a0c3314ede5e8fb95138245248f4b05bce21e9ec840ae81ea5c266b95",
+      "after": "06417457829894ddb3140d472a268dccbf3b1cec1617566a033024720f32471a",
+      "tokens": 2,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 2
+      }
+    },
+    "src/ov007/func_ov007_0213dd8c.c": {
+      "projected_path": "src/ov007/MenuWidget_SetListHitTestEnabled.c",
+      "before": "cd9ae455180696ff8e29afd4d37bb0d427d05851e97b69492a92cde2e9ce1a1c",
+      "after": "9588e04ae3d43472fdd8752a21b754391164c4fb3f3d9a860a1e6dc4094186db",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_0213f478.c": {
+      "projected_path": "src/ov007/MenuWidget_DrawItemIconTextListItem.c",
+      "before": "515e4ecbc13145a52a7e79ec86a946c73e9148457a9c01e9c0725084ebd4b5d9",
+      "after": "0756bf9b1619e2f9545f7fae3f57bb544a438377141417d28a7ed9435b7130bb",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_0213f578.c": {
+      "projected_path": "src/ov007/func_ov007_0213f578.c",
+      "before": "4541d88d309c2e62ad70b4a7c9f827edc6765152ac149147bb3e3de1abbed246",
+      "after": "079f09089779f482717d6d0cc5c6c4ec39b4a16bba707d6c8a87fd84e342b9dd",
+      "tokens": 2,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 2
+      }
+    },
+    "src/ov007/func_ov007_0213fb80.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleGridListInput.c",
+      "before": "6d7f6aaca98cb6a468a39d7d6ea9010ac51aa3fb1e6f4fd7da087f62526d01fd",
+      "after": "1df803beaa1c2fbd6155a5b93bee809ae42ccd79dc794c1cc0c68e447f7d21c4",
+      "tokens": 1,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 1
+      }
+    },
+    "src/ov007/func_ov007_0214116c.c": {
+      "projected_path": "src/ov007/func_ov007_0214116c.c",
+      "before": "59c3a9ff60ae7cd6c2f280210863943849844b237b1b02cbc4d6c61f8bb2c32a",
+      "after": "21dc22ac66685d57a297080027b33d5c3f2a197ecb4470f8cd0a69ebef86c625",
+      "tokens": 2,
+      "cohorts": {
+        "ov007_clan_menu_frontier_01": 2
+      }
+    }
+  },
+  "source_overlaps": [],
+  "counts": {
+    "config": 3,
+    "src": 52
+  }
+}

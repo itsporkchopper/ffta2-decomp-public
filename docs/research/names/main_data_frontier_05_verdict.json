@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT12_ORDINARY_DATA_ALIASES20_HOLDS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/final_metadata.json",
+    "sha256": "e54b4aba44707aa7c75b5a1396b994c341b5cb541228c219555c30d64b5a99bb",
+    "bytes": 4729
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/inventory.tsv",
+    "sha256": "d7c2d0d573b7f85f5899b794d5d4644839414bd391b91b039fd43276edd10a9c",
+    "bytes": 57225
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/reviewed.tsv",
+    "sha256": "a9d857332c4e6b4f0fa9ed7095c12546df8da02c0fce3d336b3e79d9db37251c",
+    "bytes": 7170
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/accepted.tsv",
+    "sha256": "cc2f5e71a9c181c3143f59f1e88608191a08f7b074d2a001b08a173f96ea9848",
+    "bytes": 3472
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/held.tsv",
+    "sha256": "ab1b7d255d9a3f3b6c878c720c1908a18f73ad28ca96ff0ebfab7d76038c9d1b",
+    "bytes": 3698
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/proofs.json",
+    "sha256": "f0c291808b0e405512ad1920de11dc2ac3a9a6d01dba1a9e81de76e0e7169142",
+    "bytes": 25382
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/report.md",
+    "sha256": "2e2f8f5544d22e674ac3ba05c6c68fa74bfab7d7104e33d7805a85f78372ab5d",
+    "bytes": 1537
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "boundary_or_type_change_authority": false,
+  "canonical_exceptions": [],
+  "application": "Root may apply only exact12 ordinary aliases on pinned current preimages; retain all32 existing extents/physical kinds and20research holds. Root native checks and originalROM gate remain required."
+}

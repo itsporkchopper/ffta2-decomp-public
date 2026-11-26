@@ -1,0 +1,594 @@
+{
+  "status": "EXACT12_ORDINARY_ALIASES_20_PRESERVED_HOLDS_NO_BOUNDARY",
+  "table": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/out.tsv",
+    "sha256": "a9d857332c4e6b4f0fa9ed7095c12546df8da02c0fce3d336b3e79d9db37251c",
+    "bytes": 7170
+  },
+  "counts": {
+    "targets": 32,
+    "keep": 12,
+    "hold": 20,
+    "models": 44,
+    "fresh_native_source_models": 36,
+    "exact_prior_source_models": 8,
+    "physical_original_literal_words": 106
+  },
+  "records": [
+    {
+      "old": "data_02127f28",
+      "kind": "bss",
+      "address": "0x2127f28",
+      "linked_bytes": 236,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Selected initialization covers eight28-byte slots, generation word+0xe0 and byte+0xe4, but linked236-byte owner extends seven bytes past the final observed byte. Complete remaining interval/other EfxMap consumers is unresolved."
+    },
+    {
+      "old": "data_021318e4",
+      "kind": "bss",
+      "address": "0x21318e4",
+      "linked_bytes": 8,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Eight-byte linked owner is used for bidder IDs by duplicate-checked, count-indexed appends with capacity read from runtime context. The builder resets count only; fixed eight-byte initialization/capacity and every trailing byte are not proved. Preserve unchecked count and distinct u8 versus u32 input comparisons; no whole-eight-byte array alias."
+    },
+    {
+      "old": "data_0211e87c",
+      "kind": "data(any)",
+      "address": "0x211e87c",
+      "linked_bytes": 4,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Historical mixed ItemInfo base is used as a byte-array view reaching equipment-slot state at base+0xc inside a different existing owner. First four-byte role is not freshly closed; preserve whole/view ambiguity."
+    },
+    {
+      "old": "data_02120a74",
+      "kind": "bss",
+      "address": "0x2120a74",
+      "linked_bytes": 4,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Retain exact prior RTC four-byte fragment versus extended control-record/lock-alias hold; no whole-record or tail ownership is newly proved."
+    },
+    {
+      "old": "data_02124774",
+      "kind": "bss",
+      "address": "0x2124774",
+      "linked_bytes": 8,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Retain exact prior eight-byte active/type prefix versus larger CaptureParam hold."
+    },
+    {
+      "old": "data_021298dc",
+      "kind": "bss",
+      "address": "0x21298dc",
+      "linked_bytes": 4,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Four-byte used-field base is indexed as eight16-byte entries; declared strided view crosses independent existing labels. Parent record extent/aliases are not resolved by a four-byte whole-array name."
+    },
+    {
+      "old": "data_02130f4c",
+      "kind": "bss",
+      "address": "0x2130f4c",
+      "linked_bytes": 12,
+      "status": "supported",
+      "proposed": "gUiObjectPoolAndSavedRenderCounters",
+      "evidence": "Exact12-byte interval contains saved render counter at+0, object-pool pointer at+4, and second saved render counter at+8. All five direct bodies are certified; larger source render-scratch view reaches into separate gUiRenderScratchContext, without expanding this existing symbol."
+    },
+    {
+      "old": "data_021213a0",
+      "kind": "bss",
+      "address": "0x21213a0",
+      "linked_bytes": 32,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Retain prior32-byte cartridge initialization/callback composite hold; every stored-word identity is not established."
+    },
+    {
+      "old": "data_021247bc",
+      "kind": "bss",
+      "address": "0x21247bc",
+      "linked_bytes": 1460,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Retain prior1460-byte capture-tail/worker/thread/message placement hold; no original allocation or padding inference."
+    },
+    {
+      "old": "data_0213143e",
+      "kind": "bss",
+      "address": "0x213143e",
+      "linked_bytes": 1,
+      "status": "supported",
+      "proposed": "gWorldMapMainMenuResumeState",
+      "evidence": "Whole signed-byte main-menu resume/routing state is read by world/area loops to re-enter RunMenu; RunMainMenu uses raw2 for its descriptor bit, clears state after opening, stores2 for two external transitions and1 for the nested-menu return; RunMenu clears it at exit. Raw0/1/2 meanings beyond these branches remain unclassified."
+    },
+    {
+      "old": "data_021326e8",
+      "kind": "bss",
+      "address": "0x21326e8",
+      "linked_bytes": 28,
+      "status": "supported",
+      "proposed": "gItemInfoIconCharOffsets",
+      "evidence": "Complete seven-u32 character-offset storage is filled by seven SubBgChar_AllocBytes calls and read by icon transfer/tilemap updates. Existing unchecked slot behavior is unchanged."
+    },
+    {
+      "old": "data_02121140",
+      "kind": "bss",
+      "address": "0x2121140",
+      "linked_bytes": 32,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Retain prior one-past CARD stack-high / separate32-byte bookkeeping interval hold."
+    },
+    {
+      "old": "data_0212138c",
+      "kind": "bss",
+      "address": "0x212138c",
+      "linked_bytes": 20,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Retain prior four-byte CTRDGWork plus16 unclassified bytes within20-byte owner hold."
+    },
+    {
+      "old": "data_021326d8",
+      "kind": "bss",
+      "address": "0x21326d8",
+      "linked_bytes": 16,
+      "status": "supported",
+      "proposed": "gItemInfoComparisonStats",
+      "evidence": "All16 bytes are four two-u16 pairs in setter and eight signed16 comparison values in draw consumer; equipment preview also writes through Unit_CalculateEquipmentStats. No per-stat numeric units or output-size repair."
+    },
+    {
+      "old": "data_021189e8",
+      "kind": "data(any)",
+      "address": "0x21189e8",
+      "linked_bytes": 1792,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Retain exact prior1792-byte mixed lookup / partial-primary-match hold; do not call entire owner one decibel or pitch array."
+    },
+    {
+      "old": "data_0211a98c",
+      "kind": "data(any)",
+      "address": "0x211a98c",
+      "linked_bytes": 12,
+      "status": "supported",
+      "proposed": "gUiDigitFormatsAndImagePhaseLimits",
+      "evidence": "Whole12-byte composite consists of four-byte and five-byte digit formatting templates plus three signed-byte image phase limits, as exact fixed-size copies in two certified owners. No format text or initialized bytes reproduced."
+    },
+    {
+      "old": "data_0211c338",
+      "kind": "data(any)",
+      "address": "0x211c338",
+      "linked_bytes": 28,
+      "status": "supported",
+      "proposed": "gUiInlineGraphicRectIndices",
+      "evidence": "Whole28-byte initialized mapping is read as u8 inline-graphic-to-UiTexture_GetRect index data by drawing and width paths. Preserve unchecked indices, including animated arithmetic that can reach adjacent bytes; no bounds or source-type change."
+    },
+    {
+      "old": "data_0211e880",
+      "kind": "data(any)",
+      "address": "0x211e880",
+      "linked_bytes": 4,
+      "status": "supported",
+      "proposed": "gItemInfoFirstUnitLabelObjectId",
+      "evidence": "Whole signed32 object-ID slot is passed by address to MenuText_UpdateCachedMessage for first unit-label messages. Receiver may destroy/create and write only the pointed four bytes; cached message-ID is separate."
+    },
+    {
+      "old": "data_0211e884",
+      "kind": "data(any)",
+      "address": "0x211e884",
+      "linked_bytes": 8,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Eight-byte owner combines second four-byte label object ID with separately observed equipment-slot state at+4 reached through data_0211e87c+0xc. Do not name full8 as one object ID; complete mixed role remains unclosed."
+    },
+    {
+      "old": "data_0211e88c",
+      "kind": "data(any)",
+      "address": "0x211e88c",
+      "linked_bytes": 4,
+      "status": "supported",
+      "proposed": "gItemInfoItemNameObjectId",
+      "evidence": "Whole signed32 object-ID slot is passed to MenuText_UpdateCachedMessage by item-name update; exact receiver destroys/creates through the pointed four bytes. Zero-item path delegates separate clear helper; no cache/lifetime guarantee."
+    },
+    {
+      "old": "data_02124db0",
+      "kind": "bss",
+      "address": "0x2124db0",
+      "linked_bytes": 12,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Retain prior12-byte archive-stream unit with only middle-word prepare-thread pointer classified."
+    },
+    {
+      "old": "data_02127798",
+      "kind": "bss",
+      "address": "0x2127798",
+      "linked_bytes": 4,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Retain prior deferred loop-copy skip/resume invariant gap; old four-byte candidate remains historical, no repeated sound-body request."
+    },
+    {
+      "old": "data_021287a0",
+      "kind": "bss",
+      "address": "0x21287a0",
+      "linked_bytes": 180,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Linked180-byte owner has only a four-byte copied instance-state operand freshly classified, read by common element initialization (including base2876c+0x34 view). Remaining176 bytes have no proved role; no whole-context alias."
+    },
+    {
+      "old": "data_021298e8",
+      "kind": "bss",
+      "address": "0x21298e8",
+      "linked_bytes": 120,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "File-entry field is indexed with stride16 across eight load-request records from an interior base. Existing120-byte interval includes mixed fields and four bytes beyond the logical128-byte parent ending2995c; no whole file-entry-array or padding claim."
+    },
+    {
+      "old": "data_021318a5",
+      "kind": "bss",
+      "address": "0x21318a5",
+      "linked_bytes": 1,
+      "status": "supported",
+      "proposed": "gAuctionSubInitialBranchEntered",
+      "evidence": "Full one-byte marker resets to0 in WorldMap_ResetAuctions and AuctionSub case4; when both this marker and adjacent raw byte are0, AuctionSub_Main sets it to1 before invoking its initial branch. Name does not assert completion or gameplay phase identity."
+    },
+    {
+      "old": "data_021318b0",
+      "kind": "bss",
+      "address": "0x21318b0",
+      "linked_bytes": 1,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "One-byte anchor is accessed as a stride8 snapshot column with unchecked runtime count; do not reinterpret it as a contiguous snapshot array or infer parent allocation."
+    },
+    {
+      "old": "data_021318b1",
+      "kind": "bss",
+      "address": "0x21318b1",
+      "linked_bytes": 1,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "One-byte anchor is second stride8 snapshot column; whole parent/column policies and allocation unresolved."
+    },
+    {
+      "old": "data_021318b2",
+      "kind": "bss",
+      "address": "0x21318b2",
+      "linked_bytes": 1,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "One-byte anchor is third stride8 snapshot column; whole parent/column policies and allocation unresolved."
+    },
+    {
+      "old": "data_021318b3",
+      "kind": "bss",
+      "address": "0x21318b3",
+      "linked_bytes": 45,
+      "status": "hold",
+      "proposed": "",
+      "evidence": "Linked45-byte owner begins the fourth stride8 snapshot column and interleaves other row fields/tail. No uniform45-byte array or classified padding."
+    },
+    {
+      "old": "data_02131cc0",
+      "kind": "bss",
+      "address": "0x2131cc0",
+      "linked_bytes": 4,
+      "status": "supported",
+      "proposed": "gAuctionProgressEventMessageId",
+      "evidence": "Whole32-bit progress-event message identifier is assigned by Auction threshold-event processing and consumed by text substitution case33 after u16 narrowing. Preserve volatile writer view and original truncation."
+    },
+    {
+      "old": "data_02131cc4",
+      "kind": "bss",
+      "address": "0x2131cc4",
+      "linked_bytes": 4,
+      "status": "supported",
+      "proposed": "gAuctionThresholdLabelMessageId",
+      "evidence": "Whole32-bit threshold-label message identifier is selected by threshold processing and consumed by substitution case32 after u16 narrowing. No message contents or broader event taxonomy."
+    },
+    {
+      "old": "data_02115774",
+      "kind": "data(any)",
+      "address": "0x2115774",
+      "linked_bytes": 4096,
+      "status": "supported",
+      "proposed": "gFxSinCosSecondQuadrantView",
+      "evidence": "Entire4096-byte linked interior view exactly matches SDK sin/cos pair indices1024..2047; current matrix consumer reads the initial signed pair. No complete original table owner/allocation claim, and historical base-table hold remains separate."
+    }
+  ],
+  "prior_direct_canonical_rows": [],
+  "support_only_whole_trig_base_historical_rows": [],
+  "history_tables": [
+    {
+      "original": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "rows": [
+        {
+          "line": 2,
+          "row": "data\tdata_02120a74\t\tdrop\tRTC control base is split from its lock alias; observed callback/output/request fields extend beyond this four-byte configured fragment. Full record and trailing ownership remain unproved."
+        },
+        {
+          "line": 3,
+          "row": "data\tdata_02124774\t\tdrop\tCapture active/type words are a prefix of CaptureParam; this eight-byte fragment is not a whole capture record."
+        },
+        {
+          "line": 4,
+          "row": "data\tdata_021213a0\t\tdrop\tModule-info initialization guard and other cartridge callbacks share a32-byte unit; primary identities for every stored word are not established."
+        },
+        {
+          "line": 5,
+          "row": "data\tdata_021247bc\t\tdrop\tCapture tail fields share a1460-byte unit with worker/thread/message storage; arithmetic layout fits do not establish every original object placement."
+        },
+        {
+          "line": 6,
+          "row": "data\tdata_02121140\t\tdrop\tOne-past CARD worker-stack high boundary also starts a32-byte bookkeeping interval before gCardRomState; that following interval is not part of the proved stack."
+        },
+        {
+          "line": 7,
+          "row": "data\tdata_0212138c\t\tdrop\tPrimary CTRDGWork accounts for four bytes including lockID; this twenty-byte configured group also contains other private storage not completely mapped."
+        },
+        {
+          "line": 9,
+          "row": "data\tdata_021189e8\t\tdrop\tCombined1792-byte math lookup interval has multiple roles and only partial primary table correspondence; whole ownership remains unproved."
+        },
+        {
+          "line": 16,
+          "row": "data\tdata_02124db0\t\tdrop\tPrepare-thread pointer is only the middle word of a twelve-byte archive-stream unit; remaining words need actual placement/consumer proof."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "rows": [
+        {
+          "line": 2,
+          "row": "data\tdata_02120a74\t\tdrop\tRTC control base is split from its lock alias; observed callback/output/request fields extend beyond this four-byte configured fragment. Full record and trailing ownership remain unproved."
+        },
+        {
+          "line": 3,
+          "row": "data\tdata_02124774\t\tdrop\tCapture active/type words are a prefix of CaptureParam; this eight-byte fragment is not a whole capture record."
+        },
+        {
+          "line": 4,
+          "row": "data\tdata_021213a0\t\tdrop\tModule-info initialization guard and other cartridge callbacks share a32-byte unit; primary identities for every stored word are not established."
+        },
+        {
+          "line": 5,
+          "row": "data\tdata_021247bc\t\tdrop\tCapture tail fields share a1460-byte unit with worker/thread/message storage; arithmetic layout fits do not establish every original object placement."
+        },
+        {
+          "line": 6,
+          "row": "data\tdata_02121140\t\tdrop\tOne-past CARD worker-stack high boundary also starts a32-byte bookkeeping interval before gCardRomState; that following interval is not part of the proved stack."
+        },
+        {
+          "line": 7,
+          "row": "data\tdata_0212138c\t\tdrop\tPrimary CTRDGWork accounts for four bytes including lockID; this twenty-byte configured group also contains other private storage not completely mapped."
+        },
+        {
+          "line": 9,
+          "row": "data\tdata_021189e8\t\tdrop\tCombined1792-byte math lookup interval has multiple roles and only partial primary table correspondence; whole ownership remains unproved."
+        },
+        {
+          "line": 16,
+          "row": "data\tdata_02124db0\t\tdrop\tPrepare-thread pointer is only the middle word of a twelve-byte archive-stream unit; remaining words need actual placement/consumer proof."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "docs/research/names/ui_extra_03_prior_ui_extra_02_unresolved.tsv",
+        "sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+        "bytes": 2338
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/ui_extra_03_prior_ui_extra_02_unresolved.tsv",
+        "sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+        "bytes": 2338
+      },
+      "rows": [
+        {
+          "line": 13,
+          "row": "bss\tdata_02130f4c\tdata_02130f4c\tdrop\tComplete12-byte interval mixes saved counter,pool pointer,saved counter. Composite C G view spans into separate64-byte scratch context;pointer-only or76-byte owner name unsupported."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "docs/research/names/main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv",
+        "sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+        "bytes": 2781
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv",
+        "sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+        "bytes": 2781
+      },
+      "rows": [
+        {
+          "line": 16,
+          "row": "data\tdata_0211e87c\t\tdrop\tContains saved detail selector, text handles and equipment-slot state, with multiple interior aliases; whole configured data-interval ownership has not been fully audited."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "rows": [
+        {
+          "line": 5,
+          "row": "data\tdata_021189e8\t\tdrop\tFull all-kind next-symbol interval 0x700 bytes; observed SDK consumers NNSi_SndPlayerMain,NNSi_SndArcStrmMain. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 5 in sdk_extra_15_held_history.json."
+        },
+        {
+          "line": 34,
+          "row": "bss\tdata_02120a74\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers RTC_Init,RTC_GetTimeAsync,RTC_GetTime,RtcCommonCallback,RtcGetResultCallback. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json."
+        },
+        {
+          "line": 37,
+          "row": "bss\tdata_02121140\t\tdrop\tFull all-kind next-symbol interval 0x20 bytes; observed SDK consumers CARDi_InitCommon,CARDi_ReadRom,CARD_Init. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json."
+        },
+        {
+          "line": 38,
+          "row": "bss\tdata_0212138c\t\tdrop\tFull all-kind next-symbol interval 0x14 bytes; observed SDK consumers CTRDGi_InitCommon,CTRDGi_InitModuleInfo,CTRDGi_CallbackForInitModuleInfo. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json."
+        },
+        {
+          "line": 39,
+          "row": "bss\tdata_021213a0\t\tdrop\tFull all-kind next-symbol interval 0x20 bytes; observed SDK consumers CTRDG_Init,CTRDGi_InitModuleInfo,CTRDGi_PulledOutCallback,CTRDGi_CallbackForSetPhi. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json."
+        },
+        {
+          "line": 47,
+          "row": "bss\tdata_02124774\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers NNSi_SndCaptureInit,NNSi_SndCaptureMain,NNSi_SndCaptureStop,NNSi_SndCaptureBeginSleep,NNSi_SndCaptureEndSleep. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json."
+        },
+        {
+          "line": 49,
+          "row": "bss\tdata_021247bc\t\tdrop\tFull all-kind next-symbol interval 0x5b4 bytes; observed SDK consumers NNSi_SndCaptureMain,NNSi_SndCaptureStop,NNSi_SndCaptureBeginSleep,NNSi_SndCaptureEndSleep. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json."
+        },
+        {
+          "line": 50,
+          "row": "bss\tdata_02124db0\t\tdrop\tFull all-kind next-symbol interval 0xc bytes; observed SDK consumers NnsArcStream_ForceStop,NnsArcStream_ShutdownPlayer. The complete ownership/initializer or record extent remains unproved for this exact label, including possible composite work storage, interior aliases and trailing bytes. No partial field/pointer is promoted to whole owner. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/sound_extra_02_unresolved.tsv",
+        "sha256": "9fd512be9276718f2027dfa5a083441327452d073c53cfbb93a43d0a2dc3f4bc",
+        "bytes": 2602
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sound_extra_02_unresolved.tsv",
+        "sha256": "9fd512be9276718f2027dfa5a083441327452d073c53cfbb93a43d0a2dc3f4bc",
+        "bytes": 2602
+      },
+      "rows": [
+        {
+          "line": 1,
+          "row": "data\tdata_02127798\tgAudioStreamDeferredLoopSkip\tdrop\tRetained standalone4-byte deferred skip state; assigned loop-start low10bits when loop-end copy fills ring before exact end; later influences remainder-copy source index. Next: Prove invariant across successive short-loop refills before choosing a specific resume/skip name; it is not part of CarrySampleOffset object."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/sdk_extra_08_unresolved.tsv",
+        "sha256": "e02acb1a7f66e106eed8c1d886ae4668968db94207bcc56dde2c9cc88ec4ec1d",
+        "bytes": 1490
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_extra_08_unresolved.tsv",
+        "sha256": "e02acb1a7f66e106eed8c1d886ae4668968db94207bcc56dde2c9cc88ec4ec1d",
+        "bytes": 1490
+      },
+      "rows": [
+        {
+          "line": 7,
+          "row": "data\tdata_021189e8\t\tdrop\tConfigured interval spans 1792 bytes and may combine a 256-byte decibel table with adjacent pitch data; no whole-object ownership established."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_unresolved.tsv",
+        "sha256": "934c0d82dc1047309c47392577f2be0d6341acb3354a1042179111950942ed12",
+        "bytes": 1188
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_extra_11_unresolved.tsv",
+        "sha256": "934c0d82dc1047309c47392577f2be0d6341acb3354a1042179111950942ed12",
+        "bytes": 1188
+      },
+      "rows": [
+        {
+          "line": 6,
+          "row": "data\tdata_021189e8\t\tdrop\tThe 1792-byte configured table interval combines roles; an interior table match does not establish whole ownership."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/sdk_state_01_unresolved.tsv",
+        "sha256": "9a995e0a55179426701c3a6ae618009ca4ba050e38290c25213745a4aa41f7a9",
+        "bytes": 3485
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_state_01_unresolved.tsv",
+        "sha256": "9a995e0a55179426701c3a6ae618009ca4ba050e38290c25213745a4aa41f7a9",
+        "bytes": 3485
+      },
+      "rows": [
+        {
+          "line": 7,
+          "row": "data\tdata_02120a74\t\tunresolved\tRTC unit observed in init/read-time/FIFO decoder; grouped inited,lock,callback,output pointers,request kind,step,alarm callback,last result through0a9c. Need primary RTC implementation and complete extent/neighbor ownership verification; current SDK tree has no libraries/rtc/src/rtc.c at guessed path."
+        },
+        {
+          "line": 11,
+          "row": "data\tdata_02121140\t\tunresolved\tCARD worker stack high alias: CreateThread receives21140 as high, size400; same address also used by ROM read transfer bookkeeping via a separate source view. Must prove actual grouped ownership/extent at shared boundary before naming; never assume this symbol itself is the stack."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/sdk_extra_10_unresolved.tsv",
+        "sha256": "b86b15b00c7c58d888184010613a7888f84034a64a5fb6b3b3f18a0c8d79b918",
+        "bytes": 1485
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_extra_10_unresolved.tsv",
+        "sha256": "b86b15b00c7c58d888184010613a7888f84034a64a5fb6b3b3f18a0c8d79b918",
+        "bytes": 1485
+      },
+      "rows": [
+        {
+          "line": 9,
+          "row": "data\tdata_021189e8\t\tdrop\tConfigured1792-byte range includes a proven decibel-table consumer but may span other tables; full byte/model partition still required."
+        }
+      ]
+    }
+  ],
+  "base_storage_policy": [
+    "Names apply only to the existing qualified symbols and retain exact linked extents.",
+    "The two mixed UI names explicitly cover all classified components in their existing12-byte intervals; they do not merge adjacent storage.",
+    "The trigonometric name explicitly denotes an existing interior view; it does not revive the separate whole-base-symbol drop.",
+    "No tail is called padding or unused; no boundary/sizing/new-label change is proposed."
+  ],
+  "chronology": [
+    "Original51-owner/45fresh metadata plan was provisional.",
+    "First20 current native sources plus6 exact prior current sources read.",
+    "Second12 current sources read; two further exact certified sources reused.",
+    "Final4 current sources close menu byte state and sharpen eight-byte bidder-buffer hold.",
+    "Original provisional11/19/2 partition retained; final12/20 uses actual last4 bodies.",
+    "ItemInfo scope subsequently changed exactly2 of44 semantic source copies; old copies preserved and exact Root scope stage pinned separately."
+  ],
+  "new_compiler_native_Git_source_mutations": 0
+}

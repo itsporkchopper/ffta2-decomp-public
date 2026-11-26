@@ -21,17 +21,16 @@ native C sources and 289 data exports (56895754).
 The gate at 519d289f landed 59 main data names across 50 C files
 and verified 289 linked data exports (c8537bb9).
 
-The gate at da623f71 landed fourteen Auction names in 19 C files
-and verified fourteen function extents and 289 data exports (844cceaa).
-
 Landed coverage is 3986/9961 named symbols, 3961 registry entries,
 3576 canonical rows (3481 accepts and 95 drops), and 9388 scoped
 bindings across 58 maps.
 
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
-Data05 has 12 proposals and 20 holds across 32 linked extents.
-World Map scope covers 590 declarations in five matched owners.
-OV007 has 16 matched functions and 25 matched support functions.
+Data05 and OV007 applied 24 names in 52 native-matched C files
+(6d81309e). The full ROM gate is pending.
+World Map has 245 proposed bindings in independent review.
+OV006 has 37 native-matched functions and 17 linked data extents.
+The five Item Menu owners have 441 declaration observations.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

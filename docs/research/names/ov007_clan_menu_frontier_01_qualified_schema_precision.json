@@ -1,0 +1,8 @@
+{
+  "status": "PRESERVED_SECOND_CHECKER_GUARD_FAILURE",
+  "failed_helper": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/review_failed_qualified_overlay.py",
+  "sha256": "35cfc666e67ad2caee530efe01bc5109ef39078303053dde505d7f86b77f2acb",
+  "actual_completed_stage": "All179/core pins,42 source/envelope pins,21images and530outgoing physical words checked; incoming selected set was empty because raw qualifier is overlay(7), not canonical ov007.",
+  "correction": "Accept exact qualified overlay(7) spelling as ov007, retaining original raw module strings. Also adapt author all-source inventory key files and unordered move-pair relation before later checks.",
+  "no_author_source_or_compiler_input_changes": true
+}

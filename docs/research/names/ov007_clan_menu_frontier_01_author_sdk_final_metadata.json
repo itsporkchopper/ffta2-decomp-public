@@ -1,0 +1,182 @@
+{
+  "status": "FULLY_FROZEN_AUTHOR12_ALIASES4_HOLDS_FOR_INDEPENDENT_REVIEW",
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/out.tsv",
+      "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+      "bytes": 6794
+    },
+    "accepted.tsv": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/accepted.tsv",
+      "sha256": "8272f5639b236dd5d75d5ef78e8bbb1bb690a466f4713a18557640897619f5ba",
+      "bytes": 5278
+    },
+    "held.tsv": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/held.tsv",
+      "sha256": "9dc22e67999646ffdf4cb03051672721faaef9008ce79424cd8ea4fb32a13532",
+      "bytes": 1516
+    },
+    "early_out.tsv": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/early_out.tsv",
+      "sha256": "04ccc8e8b72749ee2a2b9904de5140df52a641e9ae9a16adccd35a2032991179",
+      "bytes": 6794
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/early_component.json",
+      "sha256": "1534d8a089c311c2851157fc97d329e22732cbcb96924e687fe28756aedcd204",
+      "bytes": 1612
+    },
+    "initial_capture.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/initial_capture.json",
+      "sha256": "81410b7ca280e4f990ec129e0544d6a8321e8c974d3c60dfbc1e53d9c04a3d07",
+      "bytes": 15944
+    },
+    "target_history.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/target_history.json",
+      "sha256": "10432bcf1e8122436e48144076415ff5774526efb107420eebc8645b00c80242",
+      "bytes": 866
+    },
+    "complete_models_ROM.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/complete_models_ROM.json",
+      "sha256": "0655e1d7ea0775cac185bff8be7d9efa76332279eed64caa7af18a9ab086375a",
+      "bytes": 206343
+    },
+    "ABI_and_role_limits.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/ABI_and_role_limits.json",
+      "sha256": "6ae540fe7bb623a2d162c16a44102e4a36e2f33263149f2972eb4ab7ada38047",
+      "bytes": 11748
+    },
+    "source_effects.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/source_effects.json",
+      "sha256": "9b72b608ccb0448f0ab78c26577f2c258fe075517a9caf2226b98538f213b97f",
+      "bytes": 28192
+    },
+    "source_inventory.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/source_inventory.json",
+      "sha256": "bf699cf3d217070beeae5ec55aa4b390d47e52ab7b3483e3c9b711d3c65ed1b3",
+      "bytes": 1261438
+    },
+    "all_source_include_inventory.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/all_source_include_inventory.json",
+      "sha256": "3ceb63c98876ce0a8506a7f38efdb2e7a8b0dcd25b29bfc2dc36d4fd9b9bd832",
+      "bytes": 1250807
+    },
+    "namespace_and_history.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/namespace_and_history.json",
+      "sha256": "3fb7c5b23493d189231d78feb6f78def361835e3e848ee4e44a4859465254e31",
+      "bytes": 5021
+    },
+    "chronology.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/chronology.json",
+      "sha256": "3d65b41861e24f1f418a8244bb1e601ba900ac8d618980066dfa9396d8d296bb",
+      "bytes": 1255
+    },
+    "projection_set_precision.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/projection_set_precision.json",
+      "sha256": "d2d85b245ed0e25e6d497a2eca4c1ed007126ab5f5929d520e823ee6959b51ba",
+      "bytes": 834
+    },
+    "native_authorities.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authorities.json",
+      "sha256": "1b3d69a9874cd2cf405fef2394a0eb019d27f0246381b57c154ae633684f4e2b",
+      "bytes": 14072
+    },
+    "visible_row_exact_reuse.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/visible_row_exact_reuse.json",
+      "sha256": "616f5b797fa30b78691541056fc9ccd255a0aea662399301bf2e32eb39058b31",
+      "bytes": 2104
+    },
+    "proofs.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/proofs.json",
+      "sha256": "6ef7e97f9f509b9bc4a5bd580d35464934999848df1f5f9366e620c34448f834",
+      "bytes": 1932
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/evidence.md",
+      "sha256": "2a0d13638d755561a185f808d57ca077066f02e4a014e4ab0205cac1a0f27193",
+      "bytes": 3224
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/report.md",
+      "sha256": "61413fca55073f7315453395d735782f76e1c445028399c0f08d423a51aa22cf",
+      "bytes": 815
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/validation.json",
+      "sha256": "441569cf7780a951a8cdd64bb96ee07e3b775538bf16083d213beaf3c1d6abce",
+      "bytes": 1590
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/requirements.json",
+      "sha256": "a53e60332d8b9e2b0f8ed902a5e3a59f4775a2944def586b1f61df20f88fe6b5",
+      "bytes": 4242
+    },
+    "lint_receipt.json": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/lint_receipt.json",
+      "sha256": "8179ba0f9ee7549e5d0c40d068bd705b8321e2e891e250af3c281a3771e4f510",
+      "bytes": 748
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/inventory.tsv",
+    "sha256": "ed188be2640541e9d047eb595b1ecb20c37a46853e64207eb4b579e1e9e6358a",
+    "bytes": 34340
+  },
+  "artifact_count": 179,
+  "counts": {
+    "status": "AUTHOR_EVIDENCE_READY_FOR_INDEPENDENT_REVIEW_NOT_APPROVAL",
+    "table": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/out.tsv",
+      "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+      "bytes": 6794
+    },
+    "supported": 12,
+    "held": 4,
+    "models": {
+      "targets16": 16,
+      "fresh_support25": 25,
+      "exact_reuse1": 1,
+      "complete42": 42,
+      "outgoing": 530,
+      "incoming16": 23,
+      "images21": 21
+    },
+    "projection": {
+      "actual_rename_tree_paths": 7704,
+      "affected_C": 23,
+      "C_identifier_edits": 45,
+      "moves": 12,
+      "all_affected_paths": 25
+    },
+    "source_include_files": 7644,
+    "symbol_tables": 21,
+    "configured_symbols": 9961,
+    "direct_prior_target_decisions": 0,
+    "canonical_exceptions": [],
+    "proofs": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/proofs.json",
+      "sha256": "6ef7e97f9f509b9bc4a5bd580d35464934999848df1f5f9366e620c34448f834",
+      "bytes": 1932
+    },
+    "native": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authorities.json",
+      "sha256": "1b3d69a9874cd2cf405fef2394a0eb019d27f0246381b57c154ae633684f4e2b",
+      "bytes": 14072
+    },
+    "lint": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/lint_receipt.json",
+      "sha256": "8179ba0f9ee7549e5d0c40d068bd705b8321e2e891e250af3c281a3771e4f510",
+      "bytes": 748
+    },
+    "author_proposedC_compiler_native_Git_cache_production_actions": 0,
+    "independent_verdict_pending": true
+  },
+  "initial_target_stage": "247e653a122fc8a0ec6e797b8f5d77eff10f5b05",
+  "fresh_support_stage": "d96a1119e0b40ee3e5a6ac3409d924fb43c3ff84",
+  "no_Git_HEAD_inference": true,
+  "independent_outputs_excluded": true,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

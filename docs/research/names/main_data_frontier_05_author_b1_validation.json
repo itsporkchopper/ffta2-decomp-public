@@ -1,0 +1,67 @@
+{
+  "status": "AUTHOR_STATIC_AND_SEMANTIC_EVIDENCE_PASS_PENDING_INDEPENDENT_REVIEW_ROOT_APPLY_NATIVE",
+  "decisions": {
+    "targets": 32,
+    "keep": 12,
+    "hold": 20,
+    "models": 44,
+    "fresh_native_source_models": 36,
+    "exact_prior_source_models": 8,
+    "physical_original_literal_words": 106
+  },
+  "current_stage": "Root full gate d96a1119; exact ItemInfo scope bridge, no Data05 apply",
+  "production_projection": {
+    "production_paths": 7711,
+    "src_paths": 7643,
+    "config_paths": 64,
+    "header_paths": 1,
+    "tools_paths": 3,
+    "all_kind_symbol_rows": 9961,
+    "C_affected": 29,
+    "C_identifier_edits": 91,
+    "symbol_rows": 12,
+    "ASM_affected": 0,
+    "headers_affected": 0,
+    "sidecars_affected": 0,
+    "moves": 0,
+    "global_alias_macro_definitions": 0
+  },
+  "original_physical": {
+    "targets": 32,
+    "initialized": 8,
+    "NOBITS": 24,
+    "direct_qualified_literal_words": 106,
+    "modules": 4,
+    "registered_direct_source_owners": 90
+  },
+  "complete_models": {
+    "complete_models": 44,
+    "fresh_current_native": 36,
+    "exact_prior_native": 8,
+    "current_exact": 42,
+    "approved_scope_projection": 2,
+    "original_data_literal_refs": 106,
+    "direct_metadata_reference_owners": 90
+  },
+  "scope_stage": {
+    "models": 44,
+    "unchanged": 42,
+    "scoped_changed": 2,
+    "scope_identifier_edits": 259
+  },
+  "historical_tables": 10,
+  "historical_matching_rows": 32,
+  "direct_canonical_target_rows": 0,
+  "failed_static_guard_preserved": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/projection_kind_guard_precision.json",
+    "sha256": "8466bd51d24440f9840d6a28dd1bd7f1857790d5df28a6ca64ffa7e4f2db989d",
+    "bytes": 720
+  },
+  "no_boundary_sizing_or_newlabel": true,
+  "author_new_native_compiler_DSD_Git_source_proposals": 0,
+  "future_required": [
+    "Independent exact table/whole-role/enclosing review",
+    "Root ordinary alias check/application",
+    "Root matching checks for exact affected C files and subsequent linked/original-ROM gate"
+  ]
+}

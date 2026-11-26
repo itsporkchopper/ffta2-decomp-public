@@ -381,3 +381,12 @@ and [application proof](main_item_info_storage_scope_01_root_apply_receipt.json)
 The [ItemInfo and heap ROM gate](main_item_info_storage_scope_01_full_gate.json)
 passed at `d96a1119`, verifying all 11 source hashes and 321 linked data
 exports against the byte-identical rebuilt ROM.
+
+The main data review approved 12 symbols and recorded 20 holds. The
+second-quadrant sine/cosine name identifies the existing interior view.
+See the [main data review](main_data_frontier_05_report.md).
+
+The OV007 review approved 12 functions in the Clan Pub and menu widget
+code and recorded four holds. The application matched all 52 C files
+affected by both batches. See the [OV007 review](ov007_clan_menu_frontier_01_report.md)
+and [application receipt](main_data_frontier05_ov007_application.json).

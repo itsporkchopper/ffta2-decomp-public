@@ -1,0 +1,10 @@
+func	func_02003348	FX_Init	drop	Empty implementation and boot position still do not uniquely establish API identity.
+func	func_02000b98		drop	Empty stub has no independently established API contract; no initializer label accepted from location.
+func	func_02000b9c		drop	Empty stub has no independently established API contract; no initializer label accepted from location.
+func	func_0201a688		drop	Empty runtime stub remains unidentified independently of neighboring constructor processing.
+data	data_0211b9b0		drop	Whole52-byte interval is primary block-processor pointer plus three separate16-byte test arrays; a pointer-only name would misstate ownership.
+data	data_02119420		drop	Configured84-byte interval spans three primary28-byte HMAC descriptor templates; only first template use is established, so no whole-record name is accepted.
+data	data_0212199c		drop	Primary root heap list is12 bytes but configured interval is36 bytes; trailing ownership remains unresolved.
+data	data_02124224		drop	Primary32-element player array is1152 bytes but next configured symbol is four bytes later; padding or neighboring ownership must be established before whole-extent naming.
+data	data_021189e8		drop	Configured1792-byte range includes a proven decibel-table consumer but may span other tables; full byte/model partition still required.
+data	data_02123dc0		drop	Twelve-byte resource bitmap group corresponds to three separate primary scalars, so no single owned-record name is inferred.

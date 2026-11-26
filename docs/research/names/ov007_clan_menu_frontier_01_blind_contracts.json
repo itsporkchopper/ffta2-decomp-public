@@ -1,0 +1,76 @@
+{
+  "status": "BLIND_COMPLETE16_AND25_CERTIFIED_SUPPORT_CONTRACTS_BEFORE_AUTHOR_NAME_TABLE",
+  "input": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/blind_input_receipt.json",
+    "sha256": "e4e13bb113d4f0ea0e914977b4e33c38720b7e19eae70449857ca6d5ab1b9c0e"
+  },
+  "contracts": {
+    "func_ov007_02133f74": [
+      "Collects up to24 units with UnitList mode7 (actual receiver dispatches to UnitRoster mode2). Returns collected count for invalid index; otherwise adds byte at selected0x7c-stride entry+4.",
+      "Meaning of extra byte/raw list policy remains unresolved; no stronger class/faction/availability count."
+    ],
+    "func_ov007_0213450c": [
+      "Calls MapCursor_SetSuspended(1); actual receiver normalizes Boolean, sets cursor suspension byte and calls its stop helper when enabled.",
+      "No object formal in definition despite caller declarations supplying one."
+    ],
+    "func_ov007_0213dd8c": [
+      "For nonnull first argument loads child at+0x3f0 and tail-forwards it to UiObj_SetHitTestEnabled. Certified callers supply0/1 second physical operand; certified receiver has second u8 formal.",
+      "Current C helper has only one formal and callee is underdeclared here. Preserve incoming physicalr1, types, signature and null path."
+    ],
+    "func_ov007_0213fb80": [
+      "Gated by parent child+0x720, signed bits1/0 and child+0x88. Converts pad/touch into UiList input using explicit20-column index arithmetic, records touch-confirm index+0x6cc, panel0x71 cancellation and existing hit filtering.",
+      "Raw grid contents/domain unknown; divisor and negative coordinate/index behavior not repaired."
+    ],
+    "func_ov007_02139868": [
+      "Walks descriptor-counted10-byte rows withffff sentinel, resolves icon/text/number elements; raw mode0 icon upload/label addition,1 conditional indicator,2 text-only behavior, preserving final visibility stores.",
+      "No full table gameplay/domain taxonomy; unsupportedmode leaves temporaries as original."
+    ],
+    "func_ov007_0213a3bc": [
+      "Installed by3a578 as list item-draw callback. Gates raw bit and state2, indexes4-byte entries with messageID/mode/value; conditionally uploads128-byte icon chunk, palette and number, updates row text/visibility.",
+      "Preserve invalid-mode uninitialized temporary, decrement-before-icon offset, raw hidden-state branches and unchecked index."
+    ],
+    "func_ov007_0213f478": [
+      "Installed by3f578 as item draw callback. Returns0 forffff sentinel; indexes6-byte row record with text ID/item ID/mode, optionally copies item texture128 bytes to a scrolling cache slot, palette and row text.",
+      "Preserve unknownmode uninitialized on value and unchecked signed index/cache arithmetic; does not guarantee copy on every ItemIcon receiver path."
+    ],
+    "func_ov007_0213ad48": [
+      "When state0 and rows exceed visible count, handles scroll-bar/page/step navigation from repeat keys and filtered hitrects, clamps requested start index, invokes list positioning helper and sound only on change.",
+      "Raw collection/scene policy unknown; retain original divisions and uninitialized/unchecked hit-derived offsets."
+    ],
+    "func_ov007_0213ee54": [
+      "UI message handler using layout6 and typebyte0xb; initializes four descriptor-selected elements hidden; standard ready/show/hide/close/destroy flag lifecycle.",
+      "No resource/scene identity beyond actual UI panel context; retain unsafe constructor null path."
+    ],
+    "func_ov007_0213afc8": [
+      "State1 list input handler chooses between main list and attached text-row/choice widget, handles touch/key edge switching, current-index boundary behavior, control cancel/confirm and normal UiList_HandleInput fallback.",
+      "Preserve f309-1 bounds, raw phase bits and per-button differences; do not infer game action class."
+    ],
+    "func_ov007_0213e9b8": [
+      "UI message handler layout8/type0xf; zeros six bytes at+b8, saves element0 x/y, sets draw priority0x63 and existing +70 value; periodic update calls vertical sine helper and two-axis line-stepper helper; standard hide/destroy flag lifecycle.",
+      "No absolute effect/scene category; preserve raw duration cycle, arithmetic and null assumptions."
+    ],
+    "func_ov007_021331d4": [
+      "Null unit returns0; floating average sums two unsigned property1e/20 and four signed derived21..24 values after each is divided by10, then divides total by6.",
+      "Exact numeric operation is proved; full six-key game-stat meaning is not."
+    ],
+    "func_ov007_02136e9c": [
+      "UI message handler type3 copies one selector byte; shows text panel0x63 and calls36df4, whose checked0..6 selector builds text from a base and optional message; close hides panel, other flag lifecycle exact.",
+      "No semantic meanings for seven selector cases or game text; keep void/default return quirks."
+    ],
+    "func_ov007_0213ecf0": [
+      "UI handler layout9/type0x10 initializes, sets rect and +70 value; periodic update invokes two-axis line-stepping helper, then gated hide/destroy lifecycle.",
+      "No game-specific indicator taxonomy; no immediate completion/hide assertion."
+    ],
+    "func_ov007_0213416c": [
+      "Unless rawbit5 set, gives pressed0x200/0x100 priority over repeated versions; dispatches selectors1/2/3/4 to actual shared9-entry unit-display shift helper and clears rawbit3.",
+      "Mapping to shoulder-key movement is mechanical; no availability/team semantics for shared carousel."
+    ],
+    "func_ov007_0213953c": [
+      "Stores bit5=(operand==0), finds element0xb and toggles child-inclusive visibility for operand!=0. Certified text-row handler uses it for selected/alternate control.",
+      "No whole-window input/enable invariant beyond indicator and exact inverted bit."
+    ]
+  },
+  "complete_body_reads": 41,
+  "author_table_read": false,
+  "no_compiler_native_or_source_changes": true
+}

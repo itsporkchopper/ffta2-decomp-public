@@ -1,0 +1,48 @@
+{
+  "status": "AUTHOR_EVIDENCE_READY_FOR_INDEPENDENT_REVIEW_NOT_APPROVAL",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/out.tsv",
+    "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+    "bytes": 6794
+  },
+  "supported": 12,
+  "held": 4,
+  "models": {
+    "targets16": 16,
+    "fresh_support25": 25,
+    "exact_reuse1": 1,
+    "complete42": 42,
+    "outgoing": 530,
+    "incoming16": 23,
+    "images21": 21
+  },
+  "projection": {
+    "actual_rename_tree_paths": 7704,
+    "affected_C": 23,
+    "C_identifier_edits": 45,
+    "moves": 12,
+    "all_affected_paths": 25
+  },
+  "source_include_files": 7644,
+  "symbol_tables": 21,
+  "configured_symbols": 9961,
+  "direct_prior_target_decisions": 0,
+  "canonical_exceptions": [],
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/proofs.json",
+    "sha256": "6ef7e97f9f509b9bc4a5bd580d35464934999848df1f5f9366e620c34448f834",
+    "bytes": 1932
+  },
+  "native": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authorities.json",
+    "sha256": "1b3d69a9874cd2cf405fef2394a0eb019d27f0246381b57c154ae633684f4e2b",
+    "bytes": 14072
+  },
+  "lint": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/lint_receipt.json",
+    "sha256": "8179ba0f9ee7549e5d0c40d068bd705b8321e2e891e250af3c281a3771e4f510",
+    "bytes": 748
+  },
+  "author_proposedC_compiler_native_Git_cache_production_actions": 0,
+  "independent_verdict_pending": true
+}

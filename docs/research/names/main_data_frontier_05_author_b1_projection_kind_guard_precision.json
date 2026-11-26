@@ -1,0 +1,9 @@
+{
+  "status": "PRESERVED_PRE_OUTPUT_STATIC_CHECKER_GUARD_FAILURE",
+  "failed_helper": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/projection_failed_kind_guard.py",
+  "failed_helper_sha256": "9bb57db870a19f8a9c5d80a0ac41d4bb8bd45952a9c8475cb9eea9a74ce17d34",
+  "failure": "AssertionError at symbol projection guard requiring physical kind data or bss; exact existing initialized rows spell data(any).",
+  "stage": "Namespace copies completed, symbol/source projection loop stopped before output seal.",
+  "correction": "Accept exact existing data(any) kind alongside data and bss; do not rewrite or normalize any actual symbol kind.",
+  "source_variants_compilers_native_production_mutations": 0
+}

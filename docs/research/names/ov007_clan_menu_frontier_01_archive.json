@@ -1,0 +1,144 @@
+{
+  "archived_files": {
+    "ov007_clan_menu_frontier_01_author_sdk_ABI_and_role_limits.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/ABI_and_role_limits.json",
+      "bytes": 11748,
+      "sha256": "6ae540fe7bb623a2d162c16a44102e4a36e2f33263149f2972eb4ab7ada38047"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_chronology.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/chronology.json",
+      "bytes": 1255,
+      "sha256": "3d65b41861e24f1f418a8244bb1e601ba900ac8d618980066dfa9396d8d296bb"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_complete_models_ROM.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/complete_models_ROM.json",
+      "bytes": 206343,
+      "sha256": "0655e1d7ea0775cac185bff8be7d9efa76332279eed64caa7af18a9ab086375a"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_evidence.md": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/evidence.md",
+      "bytes": 3224,
+      "sha256": "2a0d13638d755561a185f808d57ca077066f02e4a014e4ab0205cac1a0f27193"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_final_metadata.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/final_metadata.json",
+      "bytes": 8167,
+      "sha256": "5f5cbf9b6b945d3c27598e21ed7959730fbb602a025bd7eb81b57316b21b4fc1"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_held.tsv": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/held.tsv",
+      "bytes": 1516,
+      "sha256": "9dc22e67999646ffdf4cb03051672721faaef9008ce79424cd8ea4fb32a13532"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/inventory.tsv",
+      "bytes": 34340,
+      "sha256": "ed188be2640541e9d047eb595b1ecb20c37a46853e64207eb4b579e1e9e6358a"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_lint_receipt.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/lint_receipt.json",
+      "bytes": 748,
+      "sha256": "8179ba0f9ee7549e5d0c40d068bd705b8321e2e891e250af3c281a3771e4f510"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_namespace_and_history.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/namespace_and_history.json",
+      "bytes": 5021,
+      "sha256": "3fb7c5b23493d189231d78feb6f78def361835e3e848ee4e44a4859465254e31"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_native_authorities.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authorities.json",
+      "bytes": 14072,
+      "sha256": "1b3d69a9874cd2cf405fef2394a0eb019d27f0246381b57c154ae633684f4e2b"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_out.tsv": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/out.tsv",
+      "bytes": 6794,
+      "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_projection_set_precision.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/projection_set_precision.json",
+      "bytes": 834,
+      "sha256": "d2d85b245ed0e25e6d497a2eca4c1ed007126ab5f5929d520e823ee6959b51ba"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_proofs.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/proofs.json",
+      "bytes": 1932,
+      "sha256": "6ef7e97f9f509b9bc4a5bd580d35464934999848df1f5f9366e620c34448f834"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_report.md": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/report.md",
+      "bytes": 815,
+      "sha256": "61413fca55073f7315453395d735782f76e1c445028399c0f08d423a51aa22cf"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_requirements.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/requirements.json",
+      "bytes": 4242,
+      "sha256": "a53e60332d8b9e2b0f8ed902a5e3a59f4775a2944def586b1f61df20f88fe6b5"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_source_effects.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/source_effects.json",
+      "bytes": 28192,
+      "sha256": "9b72b608ccb0448f0ab78c26577f2c258fe075517a9caf2226b98538f213b97f"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_target_history.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/target_history.json",
+      "bytes": 866,
+      "sha256": "10432bcf1e8122436e48144076415ff5774526efb107420eebc8645b00c80242"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_validation.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/validation.json",
+      "bytes": 1590,
+      "sha256": "441569cf7780a951a8cdd64bb96ee07e3b775538bf16083d213beaf3c1d6abce"
+    },
+    "ov007_clan_menu_frontier_01_author_sdk_visible_row_exact_reuse.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/visible_row_exact_reuse.json",
+      "bytes": 2104,
+      "sha256": "616f5b797fa30b78691541056fc9ccd255a0aea662399301bf2e32eb39058b31"
+    },
+    "ov007_clan_menu_frontier_01_accepted.tsv": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/accepted.tsv",
+      "bytes": 5278,
+      "sha256": "8272f5639b236dd5d75d5ef78e8bbb1bb690a466f4713a18557640897619f5ba"
+    },
+    "ov007_clan_menu_frontier_01_blind_contracts.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/blind_contracts.json",
+      "bytes": 5944,
+      "sha256": "aca15e8cbacad50370a81e3f817bc040dcb7f2234ab7fc84066b172e61394605"
+    },
+    "ov007_clan_menu_frontier_01_checker_schema_precision.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/checker_schema_precision.json",
+      "bytes": 614,
+      "sha256": "f3c84729571b0a4f7ff830538a592268b41061895d2b3072f113b2a9ffffcf29"
+    },
+    "ov007_clan_menu_frontier_01_qualified_schema_precision.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/qualified_schema_precision.json",
+      "bytes": 749,
+      "sha256": "6b4d947faabbb069607e89f343e1b960caa1970591b1e388d4d2c88eb7defc55"
+    },
+    "ov007_clan_menu_frontier_01_report.md": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/report.md",
+      "bytes": 2804,
+      "sha256": "97b90554032f68f51d04213c0f7a9f34c3d7dbd5fe6d2ef542b6466209c94993"
+    },
+    "ov007_clan_menu_frontier_01_requirements.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/requirements.json",
+      "bytes": 3945,
+      "sha256": "2306e39deb6cd8dc72996c9bb2482a3161dda6662ef2d7d77ca742181117fd90"
+    },
+    "ov007_clan_menu_frontier_01_reviewed.tsv": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/reviewed.tsv",
+      "bytes": 6794,
+      "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16"
+    },
+    "ov007_clan_menu_frontier_01_verdict.json": {
+      "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/verdict.json",
+      "bytes": 2232,
+      "sha256": "e8bf8107f1f220b8e0d7c65d5a43fdc88224d0f0ff0da361142499d9fd889b6b"
+    }
+  },
+  "full_projection_proof_pin": {
+    "original": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/independent_b1/proofs.json",
+    "bytes": 2663855,
+    "sha256": "f780464ead738f1dce6fb53cca9900dac3b240083cf1a02e4619522d95f79019"
+  }
+}

@@ -1,0 +1,1928 @@
+{
+  "status": "EXACT_CURRENT44_42_UNCHANGED_2_APPROVED_SCOPED_PROJECTIONS",
+  "root_apply": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_apply/receipt.json",
+    "sha256": "8c9aa9ca03e2768dfe47bad3f391ff3a16982558a3d8211e8ded2b7d4a6331b2",
+    "bytes": 4283
+  },
+  "scope_map": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+    "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+    "bytes": 33115
+  },
+  "independent_binding_verdict": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/verdict.json",
+    "sha256": "f9cf02b33989ee49a3f78548e1c8a019654e9cf41d0db9a22d4be218f3ab47b9",
+    "bytes": 1839
+  },
+  "root_scratch": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/receipt.json",
+    "sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c",
+    "bytes": 4283
+  },
+  "models": [
+    {
+      "path": "src/main/Efx_PollLoadRequest.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/Efx_PollLoadRequest.c",
+      "sha256": "e1757e3312846381fafca99e4e2f2e82e3b0ba47bc0922f8d247e56ca9a9eb78",
+      "current_sha256": "e1757e3312846381fafca99e4e2f2e82e3b0ba47bc0922f8d247e56ca9a9eb78",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/Curve_EvaluateAttachedMatrix.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/Curve_EvaluateAttachedMatrix.c",
+      "sha256": "049a0c3aece551fe155ba88595c9245cb6c40d4d7150c5b3c7134614f4eaac65",
+      "current_sha256": "049a0c3aece551fe155ba88595c9245cb6c40d4d7150c5b3c7134614f4eaac65",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/UiObj_RestoreRenderCounters.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/UiObj_RestoreRenderCounters.c",
+      "sha256": "26124c7aa08b9cf7312f1159de56813862ba18ff6e44d0261b9a5953de79f015",
+      "current_sha256": "26124c7aa08b9cf7312f1159de56813862ba18ff6e44d0261b9a5953de79f015",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/ItemInfo_UpdateItemIcon.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/ItemInfo_UpdateItemIcon.c",
+      "sha256": "ff06dfd99c0f48df1963870fca9b6d9b97413da324f5b94016ee9b17fdadae4e",
+      "current_sha256": "ff06dfd99c0f48df1963870fca9b6d9b97413da324f5b94016ee9b17fdadae4e",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/Text_GetInlineGraphicWidth.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/Text_GetInlineGraphicWidth.c",
+      "sha256": "d6894c58813bf48898e93578a44702c8e0448d7c9021c0fe9ec41c4135504cd1",
+      "current_sha256": "d6894c58813bf48898e93578a44702c8e0448d7c9021c0fe9ec41c4135504cd1",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/Efx_AcquireLoadRequest.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/Efx_AcquireLoadRequest.c",
+      "sha256": "e9ab488e29a30aa008f1e79763a6149064b0b6a3c65c10524584adf6a26e6c0e",
+      "current_sha256": "e9ab488e29a30aa008f1e79763a6149064b0b6a3c65c10524584adf6a26e6c0e",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/EfxMap_CreateLoadRequest.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/EfxMap_CreateLoadRequest.c",
+      "sha256": "8e9646c7203f03fc30b126f95608645d51d533d4411b718f2c418d1ddff00deb",
+      "current_sha256": "8e9646c7203f03fc30b126f95608645d51d533d4411b718f2c418d1ddff00deb",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/Text_ResolveSubstitution.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/Text_ResolveSubstitution.c",
+      "sha256": "be01d1eb54a91151012afee7aad944ed14029e1ceb4a03045cc0e9c784e5e51b",
+      "current_sha256": "be01d1eb54a91151012afee7aad944ed14029e1ceb4a03045cc0e9c784e5e51b",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/UiNumber_UpdateDigitImages.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/UiNumber_UpdateDigitImages.c",
+      "sha256": "32fc697f0eeb38f7dd0be2143a53f115d44f4f1c03ca8e0b0e5c6eee24859661",
+      "current_sha256": "32fc697f0eeb38f7dd0be2143a53f115d44f4f1c03ca8e0b0e5c6eee24859661",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/UiObj_SaveRenderCounters.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/UiObj_SaveRenderCounters.c",
+      "sha256": "fb70ac8c50d4c850b01b20cdf5e89780289d6c7aac46003cfcd8bb57718a6eff",
+      "current_sha256": "fb70ac8c50d4c850b01b20cdf5e89780289d6c7aac46003cfcd8bb57718a6eff",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/Efx_ResetLoadRequest.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/Efx_ResetLoadRequest.c",
+      "sha256": "1b76669a9893b866065caf9afde8aedde0d0a2d5b472826960525fcb27672d69",
+      "current_sha256": "1b76669a9893b866065caf9afde8aedde0d0a2d5b472826960525fcb27672d69",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/EfxMap_CreateInstance.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/EfxMap_CreateInstance.c",
+      "sha256": "3c0757a3c8103a353696385eece06f37325af7a1d3be5119fb66d0cd45dfaf8a",
+      "current_sha256": "3c0757a3c8103a353696385eece06f37325af7a1d3be5119fb66d0cd45dfaf8a",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/Efx_CancelLoadRequest.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/Efx_CancelLoadRequest.c",
+      "sha256": "86327d065dddeeee723ab80f5291664901c52dd78bacda473a998320a9878982",
+      "current_sha256": "86327d065dddeeee723ab80f5291664901c52dd78bacda473a998320a9878982",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/EfxMap_Init.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/EfxMap_Init.c",
+      "sha256": "e378e322972dfef06c0fd65c563a769cbaf6b8f737270ba54168726fb5f1a359",
+      "current_sha256": "e378e322972dfef06c0fd65c563a769cbaf6b8f737270ba54168726fb5f1a359",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/UiInlineGraphic_DrawQuad.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/UiInlineGraphic_DrawQuad.c",
+      "sha256": "ff4f23a294074e4431775cc870a3756855a48dd95b6f94b74c8492da475a9576",
+      "current_sha256": "ff4f23a294074e4431775cc870a3756855a48dd95b6f94b74c8492da475a9576",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/ItemInfo_AllocateItemIconTiles.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/ItemInfo_AllocateItemIconTiles.c",
+      "sha256": "74af0232404b7f9b640d6efde1f75ac740202629d1012978f331453e4ff1dfab",
+      "current_sha256": "74af0232404b7f9b640d6efde1f75ac740202629d1012978f331453e4ff1dfab",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/UiElements_UpdateImageOffsets.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/UiElements_UpdateImageOffsets.c",
+      "sha256": "84a917972c6402194282a5230a2ca1b5053d9051c7152a4c2eeb51e94309e84b",
+      "current_sha256": "84a917972c6402194282a5230a2ca1b5053d9051c7152a4c2eeb51e94309e84b",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/UiObj_InitRegistryAndPool.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/main/UiObj_InitRegistryAndPool.c",
+      "sha256": "8158a2175f68c573c704f2cde28f91315ee0a5bd33332b1fc68396124fe92b2d",
+      "current_sha256": "8158a2175f68c573c704f2cde28f91315ee0a5bd33332b1fc68396124fe92b2d",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov004/Auction_SnapshotBidderSlotValues.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/ov004/Auction_SnapshotBidderSlotValues.c",
+      "sha256": "8ab26d97fce1bd690e9e5f5898eff59107bee8dc00f7b6ec2a6acfbdb209d506",
+      "current_sha256": "8ab26d97fce1bd690e9e5f5898eff59107bee8dc00f7b6ec2a6acfbdb209d506",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov004/Auction_HaveBidderSlotValuesChanged.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/first_sources/src/ov004/Auction_HaveBidderSlotValuesChanged.c",
+      "sha256": "3585760d975bf3e385d5715f9faef13f4054bf4e1a22fcea51fa640541560f36",
+      "current_sha256": "3585760d975bf3e385d5715f9faef13f4054bf4e1a22fcea51fa640541560f36",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/EfxElement_InitializeCommonState.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/main/EfxElement_InitializeCommonState.c",
+      "sha256": "dca0870184e58f4c28d92e3943cd747deaaead0b92be6fb4e7b04e73ca48328d",
+      "current_sha256": "dca0870184e58f4c28d92e3943cd747deaaead0b92be6fb4e7b04e73ca48328d",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/func_020e8b6c.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/main/func_020e8b6c.c",
+      "sha256": "9034c7dd10a0f71c0489c5430180cc04d3952d47070546963eb34784bc21b103",
+      "current_sha256": "9034c7dd10a0f71c0489c5430180cc04d3952d47070546963eb34784bc21b103",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/UiObj_ReservePoolSlot.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/main/UiObj_ReservePoolSlot.c",
+      "sha256": "1dd3f021fcc43885ee7afe52775d55207c9e548a7ccaa66eedbf9e628e4ec41c",
+      "current_sha256": "1dd3f021fcc43885ee7afe52775d55207c9e548a7ccaa66eedbf9e628e4ec41c",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/UiObj_RenderWithContext.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/main/UiObj_RenderWithContext.c",
+      "sha256": "7fda6b4961a347ad4b526fc41649154529faa5a608fed0965b35a660b0ae9471",
+      "current_sha256": "7fda6b4961a347ad4b526fc41649154529faa5a608fed0965b35a660b0ae9471",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/MenuText_UpdateCachedMessage.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/main/MenuText_UpdateCachedMessage.c",
+      "sha256": "5751a866c053afc3b45897b349c361c5536cce0597573ca3a9d547dda06c1c0b",
+      "current_sha256": "5751a866c053afc3b45897b349c361c5536cce0597573ca3a9d547dda06c1c0b",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/Efx_CopyInstanceStateToContext.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/main/Efx_CopyInstanceStateToContext.c",
+      "sha256": "178a905d94b7403e41698d1900ea187ee18bf0b0a5ad7a6bd7cb966b14a16975",
+      "current_sha256": "178a905d94b7403e41698d1900ea187ee18bf0b0a5ad7a6bd7cb966b14a16975",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov004/Auction_InitializeBidderSlots.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/ov004/Auction_InitializeBidderSlots.c",
+      "sha256": "7b130239ba0cfce5cf824d21eee800c96e31e720614f2ccae5bb17c9bbb3e031",
+      "current_sha256": "7b130239ba0cfce5cf824d21eee800c96e31e720614f2ccae5bb17c9bbb3e031",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_RunMainMenu.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/ov003/WorldMap_RunMainMenu.c",
+      "sha256": "141d1281a1f2618e6ede907e3a4e4db308a9cf484a5e35eed7b70a18c3711fcd",
+      "current_sha256": "141d1281a1f2618e6ede907e3a4e4db308a9cf484a5e35eed7b70a18c3711fcd",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_ResetAuctions.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/ov003/WorldMap_ResetAuctions.c",
+      "sha256": "fd895cf42d6cf727e3eae3b967bb7da76224768646ac5e9147e698ea55dde777",
+      "current_sha256": "fd895cf42d6cf727e3eae3b967bb7da76224768646ac5e9147e698ea55dde777",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_Main.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/ov003/WorldMap_Main.c",
+      "sha256": "8f00049161ca4cc4b21fa0a117dd680bf18b4cc2d52b545c6db0fbe9fe072694",
+      "current_sha256": "8f00049161ca4cc4b21fa0a117dd680bf18b4cc2d52b545c6db0fbe9fe072694",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_AssignAuctionBidders.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/ov003/WorldMap_AssignAuctionBidders.c",
+      "sha256": "b0cb6e7e223e9542f5d6cf6ffa6aa020af4cd7d15acd31759929b39120af3792",
+      "current_sha256": "b0cb6e7e223e9542f5d6cf6ffa6aa020af4cd7d15acd31759929b39120af3792",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov005/AuctionSub_Main.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/second_sources/src/ov005/AuctionSub_Main.c",
+      "sha256": "b7e0cc1146ef799c8464d7771d90f30a6c2a1fe8cacf70034a1a53b1c024c8aa",
+      "current_sha256": "b7e0cc1146ef799c8464d7771d90f30a6c2a1fe8cacf70034a1a53b1c024c8aa",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_BuildAuctionBidderList.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/final_sources/src/ov003/WorldMap_BuildAuctionBidderList.c",
+      "sha256": "791177e5a43536f7b27fa0b21ad869474fb27f84b01ea1eb81952830fdcbcfbc",
+      "current_sha256": "791177e5a43536f7b27fa0b21ad869474fb27f84b01ea1eb81952830fdcbcfbc",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_RunAreaMap.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/final_sources/src/ov003/WorldMap_RunAreaMap.c",
+      "sha256": "5d6938d6d23ed32e646b67ccd1d1e2d2bf956386765ad5a029203c1eb29a7091",
+      "current_sha256": "5d6938d6d23ed32e646b67ccd1d1e2d2bf956386765ad5a029203c1eb29a7091",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_RunMenu.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/final_sources/src/ov003/WorldMap_RunMenu.c",
+      "sha256": "b6fdf328c67adb800b02764d898f3d024cf5fc7c27b6a06fd0d175cdd77b5ace",
+      "current_sha256": "b6fdf328c67adb800b02764d898f3d024cf5fc7c27b6a06fd0d175cdd77b5ace",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov005/AuctionSub_TryAddBidder.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/final_sources/src/ov005/AuctionSub_TryAddBidder.c",
+      "sha256": "d6913d059da442c5d2a729fb423a2eb8d65ee813bd382141dc48bb4cff792132",
+      "current_sha256": "d6913d059da442c5d2a729fb423a2eb8d65ee813bd382141dc48bb4cff792132",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/ItemInfo_UpdateItemName.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/reused/src/main/ItemInfo_UpdateItemName.c",
+      "sha256": "e666820b0e99f5603bf94e9b41a974da901ea1261a85dbbbe688d633837a24dd",
+      "current_sha256": "e666820b0e99f5603bf94e9b41a974da901ea1261a85dbbbe688d633837a24dd",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/ItemInfo_DrawUnitStats.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/reused/src/main/ItemInfo_DrawUnitStats.c",
+      "sha256": "90b206f0f33da18d3c7e5aab34a2437345f149aae06be32f32b23cb6b26e2791",
+      "current_sha256": "72877fed33b76cfff115c58e68b19985b190da5b36b67e7e00b9b5c333c803cd",
+      "current_exact": false
+    },
+    {
+      "path": "src/main/ItemInfo_DrawSprites.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/reused/src/main/ItemInfo_DrawSprites.c",
+      "sha256": "bd3dc1f542442f1b2944972edc2753c8a2a17896a654b59ce744d78746fbf43a",
+      "current_sha256": "cd48a9f3e4cbaf6789e07ac64094dc6b049d8c2cf3bb1f1252affce96e69bc64",
+      "current_exact": false
+    },
+    {
+      "path": "src/main/ItemInfo_SetComparisonStats.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/reused/src/main/ItemInfo_SetComparisonStats.c",
+      "sha256": "41a5481f3af38ea21970d001e10882837953793f9f0f0474624da221eff551da",
+      "current_sha256": "41a5481f3af38ea21970d001e10882837953793f9f0f0474624da221eff551da",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/ItemInfo_UpdateUnitLabels.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/reused/src/main/ItemInfo_UpdateUnitLabels.c",
+      "sha256": "58c91b0bc8a85d38faecb759d91e857c943f981ea0900c46184ad30012af5cd0",
+      "current_sha256": "58c91b0bc8a85d38faecb759d91e857c943f981ea0900c46184ad30012af5cd0",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/reused/src/ov004/Auction_ProcessProgressThresholdEvents.c",
+      "sha256": "8b7dff521a56465b613ea524154d9abac6adad52ff504d4b91fc57d6de71af05",
+      "current_sha256": "8b7dff521a56465b613ea524154d9abac6adad52ff504d4b91fc57d6de71af05",
+      "current_exact": true
+    },
+    {
+      "path": "src/main/ItemInfo_PreviewEquipmentStats.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/additional_reused/src/main/ItemInfo_PreviewEquipmentStats.c",
+      "sha256": "086a4404eb325eaf292a396b087bae8b57f1303d76a041284058f3ba5b71995b",
+      "current_sha256": "086a4404eb325eaf292a396b087bae8b57f1303d76a041284058f3ba5b71995b",
+      "current_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_TryAddBidder.c",
+      "copy": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/additional_reused/src/ov003/WorldMap_TryAddBidder.c",
+      "sha256": "7ff04913e3702e3047543e2b569e37d557a12a4e8b62f95ac94a6c5be7588c9d",
+      "current_sha256": "7ff04913e3702e3047543e2b569e37d557a12a4e8b62f95ac94a6c5be7588c9d",
+      "current_exact": true
+    }
+  ],
+  "changed": [
+    {
+      "path": "src/main/ItemInfo_DrawUnitStats.c",
+      "before": "90b206f0f33da18d3c7e5aab34a2437345f149aae06be32f32b23cb6b26e2791",
+      "after": "72877fed33b76cfff115c58e68b19985b190da5b36b67e7e00b9b5c333c803cd",
+      "current_copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/scope_stage/src/main/ItemInfo_DrawUnitStats.c",
+        "sha256": "72877fed33b76cfff115c58e68b19985b190da5b36b67e7e00b9b5c333c803cd",
+        "bytes": 5798
+      },
+      "identifier_edits": [
+        {
+          "offset": 143,
+          "new_offset": 143,
+          "old": "E",
+          "new": "ItemStatFieldsAccess"
+        },
+        {
+          "offset": 179,
+          "new_offset": 198,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "offset": 201,
+          "new_offset": 224,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 208,
+          "new_offset": 232,
+          "old": "G",
+          "new": "ItemInfoUnitStatAccess"
+        },
+        {
+          "offset": 245,
+          "new_offset": 290,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 252,
+          "new_offset": 305,
+          "old": "T",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "offset": 276,
+          "new_offset": 351,
+          "old": "a0",
+          "new": "learningProgressSum"
+        },
+        {
+          "offset": 284,
+          "new_offset": 376,
+          "old": "a1",
+          "new": "learningLimitSum"
+        },
+        {
+          "offset": 292,
+          "new_offset": 398,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "offset": 300,
+          "new_offset": 419,
+          "old": "L",
+          "new": "UnitStatsScratch"
+        },
+        {
+          "offset": 311,
+          "new_offset": 445,
+          "old": "G",
+          "new": "ItemInfoUnitStatAccess"
+        },
+        {
+          "offset": 369,
+          "new_offset": 524,
+          "old": "T",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "offset": 949,
+          "new_offset": 1126,
+          "old": "E",
+          "new": "ItemStatFieldsAccess"
+        },
+        {
+          "offset": 1398,
+          "new_offset": 1594,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 1434,
+          "new_offset": 1639,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 1551,
+          "new_offset": 1765,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 1553,
+          "new_offset": 1777,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "offset": 1643,
+          "new_offset": 1880,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 1645,
+          "new_offset": 1892,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "offset": 1652,
+          "new_offset": 1912,
+          "old": "d",
+          "new": "comparisonStats"
+        },
+        {
+          "offset": 1659,
+          "new_offset": 1933,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 1661,
+          "new_offset": 1945,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "offset": 1696,
+          "new_offset": 1993,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 1698,
+          "new_offset": 2005,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "offset": 1826,
+          "new_offset": 2146,
+          "old": "L",
+          "new": "UnitStatsScratch"
+        },
+        {
+          "offset": 1828,
+          "new_offset": 2163,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 1835,
+          "new_offset": 2180,
+          "old": "E",
+          "new": "ItemStatFieldsAccess"
+        },
+        {
+          "offset": 1838,
+          "new_offset": 2202,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 1849,
+          "new_offset": 2222,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 1860,
+          "new_offset": 2243,
+          "old": "w",
+          "new": "scaledValue"
+        },
+        {
+          "offset": 1871,
+          "new_offset": 2264,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "offset": 1882,
+          "new_offset": 2278,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "offset": 1919,
+          "new_offset": 2320,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 1960,
+          "new_offset": 2371,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 1996,
+          "new_offset": 2408,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 2057,
+          "new_offset": 2479,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 2090,
+          "new_offset": 2522,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 2159,
+          "new_offset": 2592,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 2165,
+          "new_offset": 2606,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 2208,
+          "new_offset": 2659,
+          "old": "t",
+          "new": "statValue"
+        },
+        {
+          "offset": 2244,
+          "new_offset": 2703,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 2287,
+          "new_offset": 2747,
+          "old": "t",
+          "new": "statValue"
+        },
+        {
+          "offset": 2352,
+          "new_offset": 2820,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 2393,
+          "new_offset": 2871,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 2431,
+          "new_offset": 2910,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 2494,
+          "new_offset": 2983,
+          "old": "w",
+          "new": "scaledValue"
+        },
+        {
+          "offset": 2503,
+          "new_offset": 3002,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 2569,
+          "new_offset": 3078,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 2588,
+          "new_offset": 3105,
+          "old": "w",
+          "new": "scaledValue"
+        },
+        {
+          "offset": 2628,
+          "new_offset": 3155,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 2669,
+          "new_offset": 3206,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 2712,
+          "new_offset": 3250,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 2806,
+          "new_offset": 3354,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 2821,
+          "new_offset": 3378,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "offset": 2840,
+          "new_offset": 3402,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "offset": 2862,
+          "new_offset": 3428,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "offset": 2866,
+          "new_offset": 3437,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 2889,
+          "new_offset": 3469,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "offset": 2905,
+          "new_offset": 3490,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 3240,
+          "new_offset": 3834,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 3242,
+          "new_offset": 3846,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "offset": 3260,
+          "new_offset": 3877,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 3540,
+          "new_offset": 4158,
+          "old": "d",
+          "new": "comparisonStats"
+        },
+        {
+          "offset": 3609,
+          "new_offset": 4241,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 3611,
+          "new_offset": 4253,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "offset": 3835,
+          "new_offset": 4490,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 3850,
+          "new_offset": 4514,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "offset": 3869,
+          "new_offset": 4538,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "offset": 3885,
+          "new_offset": 4558,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "offset": 3905,
+          "new_offset": 4583,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "offset": 3909,
+          "new_offset": 4592,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 3932,
+          "new_offset": 4624,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "offset": 3950,
+          "new_offset": 4647,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 4088,
+          "new_offset": 4794,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4092,
+          "new_offset": 4808,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 4127,
+          "new_offset": 4852,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "offset": 4139,
+          "new_offset": 4868,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4149,
+          "new_offset": 4888,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4195,
+          "new_offset": 4944,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4225,
+          "new_offset": 4984,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4295,
+          "new_offset": 5064,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4299,
+          "new_offset": 5078,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "offset": 4334,
+          "new_offset": 5122,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "offset": 4347,
+          "new_offset": 5139,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4357,
+          "new_offset": 5159,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4403,
+          "new_offset": 5215,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4433,
+          "new_offset": 5255,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "offset": 4566,
+          "new_offset": 5398,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "offset": 4585,
+          "new_offset": 5420,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 4629,
+          "new_offset": 5465,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "offset": 4649,
+          "new_offset": 5488,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "offset": 4666,
+          "new_offset": 5508,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 4668,
+          "new_offset": 5520,
+          "old": "a0",
+          "new": "learningProgressSum"
+        },
+        {
+          "offset": 4729,
+          "new_offset": 5598,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 4759,
+          "new_offset": 5636,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 4761,
+          "new_offset": 5648,
+          "old": "a0",
+          "new": "learningProgressSum"
+        },
+        {
+          "offset": 4772,
+          "new_offset": 5676,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "offset": 4774,
+          "new_offset": 5688,
+          "old": "a1",
+          "new": "learningLimitSum"
+        }
+      ],
+      "comments_strings_nonidentifier_tokens_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/ItemInfo_DrawSprites.c",
+      "before": "bd3dc1f542442f1b2944972edc2753c8a2a17896a654b59ce744d78746fbf43a",
+      "after": "cd48a9f3e4cbaf6789e07ac64094dc6b049d8c2cf3bb1f1252affce96e69bc64",
+      "current_copy": {
+        "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/scope_stage/src/main/ItemInfo_DrawSprites.c",
+        "sha256": "cd48a9f3e4cbaf6789e07ac64094dc6b049d8c2cf3bb1f1252affce96e69bc64",
+        "bytes": 10568
+      },
+      "identifier_edits": [
+        {
+          "offset": 129,
+          "new_offset": 129,
+          "old": "b0",
+          "new": "pageIndex"
+        },
+        {
+          "offset": 136,
+          "new_offset": 143,
+          "old": "b1",
+          "new": "pageCount"
+        },
+        {
+          "offset": 144,
+          "new_offset": 158,
+          "old": "h2",
+          "new": "abilityRowCount"
+        },
+        {
+          "offset": 152,
+          "new_offset": 179,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "offset": 175,
+          "new_offset": 206,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "offset": 184,
+          "new_offset": 235,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 194,
+          "new_offset": 246,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "offset": 203,
+          "new_offset": 273,
+          "old": "f1c",
+          "new": "abilityGroupSelector"
+        },
+        {
+          "offset": 227,
+          "new_offset": 314,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "offset": 234,
+          "new_offset": 337,
+          "old": "G",
+          "new": "ItemInfoAbilityDisplayAccess"
+        },
+        {
+          "offset": 258,
+          "new_offset": 388,
+          "old": "f0",
+          "new": "detailMode"
+        },
+        {
+          "offset": 286,
+          "new_offset": 424,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 294,
+          "new_offset": 431,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 300,
+          "new_offset": 436,
+          "old": "S",
+          "new": "ItemInfoDetailPanelAccess"
+        },
+        {
+          "offset": 337,
+          "new_offset": 497,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 344,
+          "new_offset": 512,
+          "old": "T",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "offset": 367,
+          "new_offset": 557,
+          "old": "b0",
+          "new": "packedProgress"
+        },
+        {
+          "offset": 373,
+          "new_offset": 575,
+          "old": "P0",
+          "new": "AbilityProgressByteAccess"
+        },
+        {
+          "offset": 397,
+          "new_offset": 622,
+          "old": "pad0",
+          "new": "progressPointerBytes"
+        },
+        {
+          "offset": 410,
+          "new_offset": 651,
+          "old": "h4",
+          "new": "abilityId"
+        },
+        {
+          "offset": 433,
+          "new_offset": 681,
+          "old": "b8",
+          "new": "hasProgressPointer"
+        },
+        {
+          "offset": 440,
+          "new_offset": 704,
+          "old": "b9",
+          "new": "jobLabelId"
+        },
+        {
+          "offset": 447,
+          "new_offset": 719,
+          "old": "ba",
+          "new": "learningLimit"
+        },
+        {
+          "offset": 454,
+          "new_offset": 737,
+          "old": "bb",
+          "new": "packedProgress"
+        },
+        {
+          "offset": 460,
+          "new_offset": 755,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "offset": 471,
+          "new_offset": 793,
+          "old": "G",
+          "new": "ItemInfoAbilityDisplayAccess"
+        },
+        {
+          "offset": 498,
+          "new_offset": 847,
+          "old": "S",
+          "new": "ItemInfoDetailPanelAccess"
+        },
+        {
+          "offset": 531,
+          "new_offset": 904,
+          "old": "T",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "offset": 1500,
+          "new_offset": 1895,
+          "old": "a",
+          "new": "refreshOamRange"
+        },
+        {
+          "offset": 1512,
+          "new_offset": 1921,
+          "old": "buf",
+          "new": "learningRows"
+        },
+        {
+          "offset": 1531,
+          "new_offset": 1949,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "offset": 1546,
+          "new_offset": 1979,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 1596,
+          "new_offset": 2041,
+          "old": "k",
+          "new": "abilityIconIndex"
+        },
+        {
+          "offset": 1607,
+          "new_offset": 2067,
+          "old": "q",
+          "new": "learningLimit"
+        },
+        {
+          "offset": 1618,
+          "new_offset": 2090,
+          "old": "a",
+          "new": "refreshOamRange"
+        },
+        {
+          "offset": 1662,
+          "new_offset": 2148,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "offset": 1708,
+          "new_offset": 2210,
+          "old": "f0",
+          "new": "detailMode"
+        },
+        {
+          "offset": 1767,
+          "new_offset": 2277,
+          "old": "rr",
+          "new": "firstOamIndex"
+        },
+        {
+          "offset": 1779,
+          "new_offset": 2300,
+          "old": "rr",
+          "new": "firstOamIndex"
+        },
+        {
+          "offset": 1836,
+          "new_offset": 2368,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 1869,
+          "new_offset": 2409,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 1897,
+          "new_offset": 2436,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 1958,
+          "new_offset": 2496,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 2015,
+          "new_offset": 2552,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "offset": 2021,
+          "new_offset": 2574,
+          "old": "rr",
+          "new": "firstOamIndex"
+        },
+        {
+          "offset": 2085,
+          "new_offset": 2649,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 2131,
+          "new_offset": 2703,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 2236,
+          "new_offset": 2807,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 2282,
+          "new_offset": 2861,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 2371,
+          "new_offset": 2949,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 2448,
+          "new_offset": 3027,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 2494,
+          "new_offset": 3081,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 2603,
+          "new_offset": 3189,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 2649,
+          "new_offset": 3243,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 2758,
+          "new_offset": 3351,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 2804,
+          "new_offset": 3405,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 2930,
+          "new_offset": 3530,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 2976,
+          "new_offset": 3584,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 3085,
+          "new_offset": 3692,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 3131,
+          "new_offset": 3746,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 3212,
+          "new_offset": 3826,
+          "old": "kk",
+          "new": "rowIndex"
+        },
+        {
+          "offset": 3253,
+          "new_offset": 3873,
+          "old": "kk",
+          "new": "rowIndex"
+        },
+        {
+          "offset": 3388,
+          "new_offset": 4014,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 3413,
+          "new_offset": 4047,
+          "old": "kk",
+          "new": "rowIndex"
+        },
+        {
+          "offset": 3501,
+          "new_offset": 4141,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "offset": 3531,
+          "new_offset": 4190,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "offset": 3589,
+          "new_offset": 4264,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 3626,
+          "new_offset": 4309,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 3654,
+          "new_offset": 4336,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 3706,
+          "new_offset": 4387,
+          "old": "f1c",
+          "new": "abilityGroupSelector"
+        },
+        {
+          "offset": 3787,
+          "new_offset": 4485,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "offset": 3821,
+          "new_offset": 4538,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "offset": 3855,
+          "new_offset": 4591,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "offset": 3940,
+          "new_offset": 4695,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 3947,
+          "new_offset": 4710,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "offset": 3993,
+          "new_offset": 4775,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 4054,
+          "new_offset": 4835,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 4129,
+          "new_offset": 4909,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "offset": 4159,
+          "new_offset": 4959,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "offset": 4268,
+          "new_offset": 5086,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "offset": 4290,
+          "new_offset": 5128,
+          "old": "b0",
+          "new": "pageIndex"
+        },
+        {
+          "offset": 4315,
+          "new_offset": 5160,
+          "old": "q",
+          "new": "learningLimit"
+        },
+        {
+          "offset": 4337,
+          "new_offset": 5194,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "offset": 4359,
+          "new_offset": 5234,
+          "old": "b0",
+          "new": "pageIndex"
+        },
+        {
+          "offset": 4459,
+          "new_offset": 5341,
+          "old": "P0",
+          "new": "AbilityProgressByteAccess"
+        },
+        {
+          "offset": 4468,
+          "new_offset": 5373,
+          "old": "b0",
+          "new": "packedProgress"
+        },
+        {
+          "offset": 4549,
+          "new_offset": 5466,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 4601,
+          "new_offset": 5526,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 4629,
+          "new_offset": 5553,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 4747,
+          "new_offset": 5670,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 4800,
+          "new_offset": 5731,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 4828,
+          "new_offset": 5758,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 4894,
+          "new_offset": 5823,
+          "old": "P0",
+          "new": "AbilityProgressByteAccess"
+        },
+        {
+          "offset": 4903,
+          "new_offset": 5855,
+          "old": "b0",
+          "new": "packedProgress"
+        },
+        {
+          "offset": 4907,
+          "new_offset": 5871,
+          "old": "q",
+          "new": "learningLimit"
+        },
+        {
+          "offset": 5532,
+          "new_offset": 6508,
+          "old": "q",
+          "new": "learningLimit"
+        },
+        {
+          "offset": 5569,
+          "new_offset": 6557,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 5608,
+          "new_offset": 6595,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 5731,
+          "new_offset": 6717,
+          "old": "h2",
+          "new": "abilityRowCount"
+        },
+        {
+          "offset": 5785,
+          "new_offset": 6784,
+          "old": "b1",
+          "new": "pageCount"
+        },
+        {
+          "offset": 5857,
+          "new_offset": 6863,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 5894,
+          "new_offset": 6908,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 5922,
+          "new_offset": 6935,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 5995,
+          "new_offset": 7007,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "offset": 6047,
+          "new_offset": 7074,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 6070,
+          "new_offset": 7098,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "offset": 6077,
+          "new_offset": 7109,
+          "old": "buf",
+          "new": "learningRows"
+        },
+        {
+          "offset": 6109,
+          "new_offset": 7150,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "offset": 6167,
+          "new_offset": 7224,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 6203,
+          "new_offset": 7268,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 6231,
+          "new_offset": 7295,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 6315,
+          "new_offset": 7378,
+          "old": "buf",
+          "new": "learningRows"
+        },
+        {
+          "offset": 6341,
+          "new_offset": 7413,
+          "old": "k",
+          "new": "abilityIconIndex"
+        },
+        {
+          "offset": 6376,
+          "new_offset": 7463,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "offset": 6384,
+          "new_offset": 7498,
+          "old": "h4",
+          "new": "abilityId"
+        },
+        {
+          "offset": 6407,
+          "new_offset": 7528,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "offset": 6448,
+          "new_offset": 7596,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "offset": 6456,
+          "new_offset": 7631,
+          "old": "bb",
+          "new": "packedProgress"
+        },
+        {
+          "offset": 6541,
+          "new_offset": 7728,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 6593,
+          "new_offset": 7788,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 6621,
+          "new_offset": 7815,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 6710,
+          "new_offset": 7903,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "offset": 6718,
+          "new_offset": 7938,
+          "old": "b9",
+          "new": "jobLabelId"
+        },
+        {
+          "offset": 6795,
+          "new_offset": 8023,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 6847,
+          "new_offset": 8083,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 6875,
+          "new_offset": 8110,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 6916,
+          "new_offset": 8150,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "offset": 6924,
+          "new_offset": 8185,
+          "old": "b8",
+          "new": "hasProgressPointer"
+        },
+        {
+          "offset": 7011,
+          "new_offset": 8288,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 7064,
+          "new_offset": 8349,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 7092,
+          "new_offset": 8376,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 7170,
+          "new_offset": 8453,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "offset": 7178,
+          "new_offset": 8488,
+          "old": "bb",
+          "new": "packedProgress"
+        },
+        {
+          "offset": 7184,
+          "new_offset": 8506,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "offset": 7192,
+          "new_offset": 8541,
+          "old": "ba",
+          "new": "learningLimit"
+        },
+        {
+          "offset": 7283,
+          "new_offset": 8643,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "offset": 7291,
+          "new_offset": 8678,
+          "old": "ba",
+          "new": "learningLimit"
+        },
+        {
+          "offset": 7329,
+          "new_offset": 8727,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 7390,
+          "new_offset": 8787,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 7573,
+          "new_offset": 8969,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 7580,
+          "new_offset": 8984,
+          "old": "k",
+          "new": "abilityIconIndex"
+        },
+        {
+          "offset": 7625,
+          "new_offset": 9044,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "offset": 7686,
+          "new_offset": 9104,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "offset": 7771,
+          "new_offset": 9188,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "offset": 7864,
+          "new_offset": 9296,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 8033,
+          "new_offset": 9466,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8073,
+          "new_offset": 9518,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 8093,
+          "new_offset": 9539,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8103,
+          "new_offset": 9561,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8138,
+          "new_offset": 9608,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8294,
+          "new_offset": 9776,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 8340,
+          "new_offset": 9830,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8421,
+          "new_offset": 9923,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 8590,
+          "new_offset": 10093,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8630,
+          "new_offset": 10145,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "offset": 8650,
+          "new_offset": 10166,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8660,
+          "new_offset": 10188,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8695,
+          "new_offset": 10235,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8851,
+          "new_offset": 10403,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "offset": 8897,
+          "new_offset": 10457,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "offset": 8944,
+          "new_offset": 10516,
+          "old": "a",
+          "new": "refreshOamRange"
+        }
+      ],
+      "comments_strings_nonidentifier_tokens_exact": true,
+      "inverse_exact": true
+    }
+  ],
+  "counts": {
+    "models": 44,
+    "unchanged": 42,
+    "scoped_changed": 2,
+    "scope_identifier_edits": 259
+  },
+  "limits": [
+    "Original complete certified source copies remain semantic authority.",
+    "This bridge reuses exact prior independent scoped-binding proof and independently checks byte reconstruction/inverse and allowed per-owner identifier pairs.",
+    "No new compiler/native/rebind/source variant or production action."
+  ]
+}

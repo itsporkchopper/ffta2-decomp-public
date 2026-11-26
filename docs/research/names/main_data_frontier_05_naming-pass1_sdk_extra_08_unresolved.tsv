@@ -1,0 +1,9 @@
+func	func_02003348	FX_Init	drop	Empty static-table FX initializer is compatible, but empty body and startup placement alone do not uniquely establish API identity.
+func	func_0201b8e0	NNSi_SndPlayerAllocHeap	drop	Concrete primary implementation and matched body lead retained beyond this sixty-row cap; final caller and collision audit deferred.
+func	func_0201be3c	NNSi_SndCaptureStop	drop	Primary implementation and matched body lead retained beyond cap; final ABI and caller audit deferred.
+func	func_0201d538	NNSi_SndSeqArcGetSeqInfo	drop	Getter is sequence-archive information lookup, not fader initialization; full final audit deferred beyond cap.
+func	func_0201a7a0	NNS_FndInsertListObject	drop	Player priority helpers consume this list insertion routine; retrieve and compare primary FND list implementation before accepting.
+func	func_02000970	MIi_UncompressBackward	drop	Registered startup decompression assembly available; primary CRT implementation and full ABI comparison deferred.
+data	data_021189e8		drop	Configured interval spans 1792 bytes and may combine a 256-byte decibel table with adjacent pitch data; no whole-object ownership established.
+data	data_0211b9a4		drop	Two words hold default digest-key pointer and length, but primary declares two separate statics; no grouped-record ownership claimed.
+func	func_0200d1ec	DGT_Hash2CalcHmac	drop	FS caller establishes digest behavior and five-word ABI, but full primary library implementation comparison remains incomplete.

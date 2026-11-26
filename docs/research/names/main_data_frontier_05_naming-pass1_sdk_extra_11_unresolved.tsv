@@ -1,0 +1,7 @@
+func	func_02003348		drop	Empty initialization body and game boot position do not independently establish original FX_Init identity; unlike the accepted hooks no complete primary caller binds the name.
+data	data_0211b9b0		drop	Configured interval combines a pointer with unrelated test arrays; an interior reference does not establish ownership of the whole interval.
+data	data_02119420		drop	The 84-byte interval holds three descriptors; pointer-consumer recognition alone does not prove one owned primary record or array extent.
+data	data_0212199c		drop	Primary root-heap list model covers twelve bytes but the configured interval is thirty-six; remaining ownership is unproved.
+data	data_02124224		drop	Primary sound-player array accounts for 1152 bytes while configured interval is1156; unresolved trailing ownership prevents whole-array naming.
+data	data_021189e8		drop	The 1792-byte configured table interval combines roles; an interior table match does not establish whole ownership.
+func	func_02018b5c		drop	No complete matching primary implementation and signature established for this remaining runtime entry; inspected nonmatching Mathlib variants cannot transfer their labels.

@@ -1,0 +1,143 @@
+{
+  "status": "REQUIRED_EXACT12_20_DURABLE_RECORDS",
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/durable_requirements.json",
+    "sha256": "c40011b32079724b2e30988df60c1ccb96a5d24286f8687e238774e039eea01a",
+    "bytes": 5253
+  },
+  "exact_full_copies": [
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/out.tsv",
+      "sha256": "a9d857332c4e6b4f0fa9ed7095c12546df8da02c0fce3d336b3e79d9db37251c",
+      "bytes": 7170
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/semantic_plan.json",
+      "sha256": "c97ec97220d2d188ffd67a2239057d58193893a74ece49049d4a3b4cfb40a169",
+      "bytes": 30117
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/trig_view_evidence.json",
+      "sha256": "ad48d4c8994010cfeea02c23b4b3c65e3f1828861fb0db981db352895f1d50e3",
+      "bytes": 2143
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/scope_stage_bridge.json",
+      "sha256": "be713264f99ac08111cef987fa79064897d2939b8b70976488dce0f17aaf31de",
+      "bytes": 54456
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/projection_kind_guard_precision.json",
+      "sha256": "8466bd51d24440f9840d6a28dd1bd7f1857790d5df28a6ca64ffa7e4f2db989d",
+      "bytes": 720
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/verdict.json",
+      "sha256": "57e0979eeac79ff3e0618493e7e7a520d2eb58e11ce13d697dfedd28713ec9f8",
+      "bytes": 1964
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/proofs.json",
+      "sha256": "f0c291808b0e405512ad1920de11dc2ac3a9a6d01dba1a9e81de76e0e7169142",
+      "bytes": 25382
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/peer_precision.json",
+      "sha256": "4c11897c03e165d4100315dc53209477dc9534c212c0747a5574fefb81359fd9",
+      "bytes": 2016
+    }
+  ],
+  "full_embedded_sections": [
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/evidence.md",
+      "sha256": "9a07951d3581c29399ce5c7ba18a9ec1da92495813b5dd1bf72b245d7a4b0cff",
+      "bytes": 28853
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/validation.json",
+      "sha256": "8f13da60bece911f87a4e1507b17d6a7c78c42bbc1abaad92fa945dcdc860f5b",
+      "bytes": 2061
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/physical_evidence.json",
+      "sha256": "33d365d2eb4d1afa440c06bbfa7845868f07ab6d2c66451a86cb3f83f0d9e9f0",
+      "bytes": 66125
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/complete_models_ROM.json",
+      "sha256": "9e96579b8dfb5b3aac130e37fb026c4bcfd0d924b91371cd88b9a597ad8f042c",
+      "bytes": 90485
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/report.md",
+      "sha256": "2e2f8f5544d22e674ac3ba05c6c68fa74bfab7d7104e33d7805a85f78372ab5d",
+      "bytes": 1537
+    }
+  ],
+  "full_historical_tables": [
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+      "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+      "bytes": 9045
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+      "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+      "bytes": 8070
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/ui_extra_03_prior_ui_extra_02_unresolved.tsv",
+      "sha256": "341b2673ac8b8ffcff957234a0d6e15773217c4ffedd1e6649ec9567762feca1",
+      "bytes": 2338
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv",
+      "sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+      "bytes": 2781
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+      "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+      "bytes": 20192
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sound_extra_02_unresolved.tsv",
+      "sha256": "9fd512be9276718f2027dfa5a083441327452d073c53cfbb93a43d0a2dc3f4bc",
+      "bytes": 2602
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_extra_08_unresolved.tsv",
+      "sha256": "e02acb1a7f66e106eed8c1d886ae4668968db94207bcc56dde2c9cc88ec4ec1d",
+      "bytes": 1490
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_extra_11_unresolved.tsv",
+      "sha256": "934c0d82dc1047309c47392577f2be0d6341acb3354a1042179111950942ed12",
+      "bytes": 1188
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_state_01_unresolved.tsv",
+      "sha256": "9a995e0a55179426701c3a6ae618009ca4ba050e38290c25213745a4aa41f7a9",
+      "bytes": 3485
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/history/build/research/names/naming-pass1/sdk_extra_10_unresolved.tsv",
+      "sha256": "b86b15b00c7c58d888184010613a7888f84034a64a5fb6b3b3f18a0c8d79b918",
+      "bytes": 1485
+    }
+  ],
+  "required_physical_and_projection_sections": [
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/physical_ROM_proofs.json",
+      "sha256": "0c5560d0b1d629a2e097ba326bf8d5f855fd25689fe17d585324f21a72f2bc94",
+      "bytes": 274082
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/source_projection.json",
+      "sha256": "80bfec47eb7cd2e21f7d2a7fe86caf64b35f6cb2f41f9ab100b136e25ad1ff3f",
+      "bytes": 1914671
+    }
+  ],
+  "preserve": "All288 author originals,12unchangedpairs20holds,32oldrow observations,wholetrig-base/parent allocation hold,actual scope172source bridge and allABI/unknowntail/stride limits. No raw game text or asset/table payload copying.",
+  "no_all_generated_files_requirement": true
+}

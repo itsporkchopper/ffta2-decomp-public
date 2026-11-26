@@ -1,0 +1,27 @@
+{
+  "status": "EXACT_DIRECT_TARGET_HISTORY_SCREEN",
+  "files": 11164,
+  "unique_contents": 1080,
+  "physical_lines_screened": 3063077,
+  "targets16": [
+    "func_ov007_021331d4",
+    "func_ov007_02133f74",
+    "func_ov007_0213416c",
+    "func_ov007_0213450c",
+    "func_ov007_02136e9c",
+    "func_ov007_0213953c",
+    "func_ov007_02139868",
+    "func_ov007_0213a3bc",
+    "func_ov007_0213ad48",
+    "func_ov007_0213afc8",
+    "func_ov007_0213dd8c",
+    "func_ov007_0213e9b8",
+    "func_ov007_0213ecf0",
+    "func_ov007_0213ee54",
+    "func_ov007_0213f478",
+    "func_ov007_0213fb80"
+  ],
+  "direct_rows": [],
+  "canonical_rows": [],
+  "note": "Exact direct target-row matches only; broader593 reference associations remain initial metadata,not accepted semantic decisions. Full relevant original tables retained by digest; older support holds are not candidates."
+}

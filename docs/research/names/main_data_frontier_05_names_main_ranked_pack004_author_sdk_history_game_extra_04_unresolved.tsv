@@ -1,0 +1,17 @@
+func	func_021104a8		drop	Uploads one of twenty stat tilemap strips selected by unit property 0x10; classify the displayed stat/gauge before giving the strip a gameplay-specific name.
+func	func_02111458		drop	Sets the selected unit then requests menu transition 0; trace 020ab9d0 and overlay011 callers to name the whole screen transition rather than a numeric mode.
+func	func_0211147c		drop	Requests menu transition 1 only; classify 020ab9e0 screen ownership before naming this wrapper.
+func	func_02111664		drop	Dispatches between transitions based on current view mode; trace both branches of 021116a0 and caller screen lifecycles before choosing a navigation name.
+func	func_021116a0		drop	Transitions between item/unit and compatibility screens while setting selected unit; destination screen semantics and bool direction need complete mode-table review.
+func	func_021116f4		drop	Sets item and requests transition 17; independently classify source/destination lifecycle in 0210148c before naming it.
+func	func_02111714		drop	Requests transition 18 and changes selected unit; full source/destination screen contract remains to be reviewed.
+func	func_0211196c		drop	Returns resource palette entry or fixed sub-OBJ palette address; exact displayed color role unproved, so avoid naming it accent/foreground from address alone.
+func	func_0211218c		drop	Transition-3 wrapper reaches 020aba5c; establish whole screen being closed/opened rather than guessing from neighboring ItemInfo methods.
+func	func_021121a0		drop	Transition-4 wrapper reaches 020abad0; classify the destination and paired cleanup path before assigning screen role.
+func	func_02112384		drop	Builds equipment-type compatibility icon palettes using unlock checks and UnitData property ranges; concrete entity classification for icon list remains unproved.
+func	func_021125e4		drop	Loads and runs specialized compatibility view; classify its entry/icon table and selectors via 02112384 before choosing gameplay-specific screen name.
+func	func_02112884		drop	Starts specialized compatibility task; naming depends on completing 02112384/021125e4 owner classification.
+func	func_021128b4		drop	Closes specialized compatibility view; pair with 021125e4 after the underlying compatibility entity is established.
+func	func_02112928		drop	Switches to compatibility view while setting selected item; complete source-view/transition-mode contract is still unreviewed.
+data	data_0211e87c		drop	Contains saved detail selector, text handles and equipment-slot state, with multiple interior aliases; whole configured data-interval ownership has not been fully audited.
+data	data_02132c14		drop	Contains assorted screen layout coordinates with several interior labels; full table schema and every aliased range remain unclassified.

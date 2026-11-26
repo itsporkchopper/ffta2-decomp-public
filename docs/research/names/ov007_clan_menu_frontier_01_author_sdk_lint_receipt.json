@@ -1,0 +1,22 @@
+{
+  "status": "PASS_READ_ONLY_NAMES_LINT_EXACT_FINAL",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/out.tsv",
+    "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+    "bytes": 6794
+  },
+  "actual_chunk": "047075",
+  "exit_code": 0,
+  "stdout": "12 rows: 0 errors, 0 warnings",
+  "early_lint": {
+    "table": {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/early_out.tsv",
+      "sha256": "04ccc8e8b72749ee2a2b9904de5140df52a641e9ae9a16adccd35a2032991179",
+      "bytes": 6794
+    },
+    "actual_chunk": "2aceaa",
+    "exit_code": 0,
+    "stdout": "12 rows: 0 errors, 0 warnings"
+  },
+  "no_sharedcache_or_compiler": true
+}

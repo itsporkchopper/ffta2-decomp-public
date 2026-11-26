@@ -1,0 +1,116 @@
+{
+  "status": "FULL_FROZEN_AUTHOR12_KEEPS20_HOLDS_PENDING_INDEPENDENT_REVIEW",
+  "counts": {
+    "targets": 32,
+    "keep": 12,
+    "hold": 20,
+    "models": 44,
+    "fresh": 36,
+    "reused": 8,
+    "current_exact": 42,
+    "approved_scoped_bridges": 2,
+    "original_qualified_literal_words": 106,
+    "all_kind_symbol_rows": 9961,
+    "C_affected": 29,
+    "C_identifier_edits": 91,
+    "symbol_rows": 12,
+    "moves": 0,
+    "inventory_entries": 288
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/inventory.tsv",
+    "sha256": "d7c2d0d573b7f85f5899b794d5d4644839414bd391b91b039fd43276edd10a9c",
+    "bytes": 57225
+  },
+  "pins": [
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/out.tsv",
+      "sha256": "a9d857332c4e6b4f0fa9ed7095c12546df8da02c0fce3d336b3e79d9db37251c",
+      "bytes": 7170
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/accepted.tsv",
+      "sha256": "cc2f5e71a9c181c3143f59f1e88608191a08f7b074d2a001b08a173f96ea9848",
+      "bytes": 3472
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/held.tsv",
+      "sha256": "ab1b7d255d9a3f3b6c878c720c1908a18f73ad28ca96ff0ebfab7d76038c9d1b",
+      "bytes": 3698
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/semantic_plan.json",
+      "sha256": "c97ec97220d2d188ffd67a2239057d58193893a74ece49049d4a3b4cfb40a169",
+      "bytes": 30117
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/early_component.json",
+      "sha256": "f5f92aa45f6b964c0eb158d5f9cd0c9475ddba15e5406f9861b77955a188edc8",
+      "bytes": 2053
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/physical_evidence.json",
+      "sha256": "33d365d2eb4d1afa440c06bbfa7845868f07ab6d2c66451a86cb3f83f0d9e9f0",
+      "bytes": 66125
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/trig_view_evidence.json",
+      "sha256": "ad48d4c8994010cfeea02c23b4b3c65e3f1828861fb0db981db352895f1d50e3",
+      "bytes": 2143
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/complete_models_ROM.json",
+      "sha256": "9e96579b8dfb5b3aac130e37fb026c4bcfd0d924b91371cd88b9a597ad8f042c",
+      "bytes": 90485
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/scope_stage_bridge.json",
+      "sha256": "be713264f99ac08111cef987fa79064897d2939b8b70976488dce0f17aaf31de",
+      "bytes": 54456
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/source_projection.json",
+      "sha256": "953e34e74a5b5b2f6e998e6a98fe01bf018f7738b10222ab4ae1ac82eda09569",
+      "bytes": 2706374
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/projection_kind_guard_precision.json",
+      "sha256": "8466bd51d24440f9840d6a28dd1bd7f1857790d5df28a6ca64ffa7e4f2db989d",
+      "bytes": 720
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/provisional_partition01.json",
+      "sha256": "a7796e413afd8b538ad4e32ac3496f704c0dac28f66cffe546d39a4d61a41621",
+      "bytes": 12342
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/initial_metadata.json",
+      "sha256": "658251c4902da8934f633f27ceac34fd3495b5c6b0bbbc4c96778194dfaf5035",
+      "bytes": 103249
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/evidence.md",
+      "sha256": "9a07951d3581c29399ce5c7ba18a9ec1da92495813b5dd1bf72b245d7a4b0cff",
+      "bytes": 28853
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/validation.json",
+      "sha256": "8f13da60bece911f87a4e1507b17d6a7c78c42bbc1abaad92fa945dcdc860f5b",
+      "bytes": 2061
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/durable_requirements.json",
+      "sha256": "c40011b32079724b2e30988df60c1ccb96a5d24286f8687e238774e039eea01a",
+      "bytes": 5253
+    }
+  ],
+  "current_gated_stage": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/author_b1/scope_stage/build/research/names/naming-pass1/main_item_info_storage_scope_01/full_gate.json",
+    "sha256": "f6cf5708ed4e36e5e899aa6dddf0b2d760d13805db86e4cf665af46289eae48a",
+    "bytes": 31041
+  },
+  "physical_symbol_kinds_preserved": true,
+  "canonical_kind_data_is_ledger_schema": true,
+  "author_changes_only_ignored_research": true,
+  "future_root_native_and_peer_required": true
+}

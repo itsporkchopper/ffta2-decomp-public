@@ -1,0 +1,43 @@
+{
+  "status": "TYPED_METADATA_REUSE_AND_BLIND_CONTRACT_LIMITS",
+  "initial_original_ROM_guard": {
+    "helper": {
+      "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/review.py",
+      "sha256": "7ebc1b874bbf8204769ff870e78d3b9a665cff238fc4245501d1937642b54bd4",
+      "bytes": 16630
+    },
+    "actual_chunk": "160427",
+    "exit_code": 1,
+    "phase": "Before any final proof outputs",
+    "cause": "Seven actual ARM BLX-to-Thumb edges use graph kind arm_call_thumb,not arm_call; original opcode conditionF and H-bit establish their targets.",
+    "corrected_rule": "Permit exact typed arm_call_thumb only for conditionF BLX encoding,retain H-bit arithmetic; no source/compiler change.",
+    "diagnostic_chunk": "9ac337",
+    "diagnostic_exit_code": 0
+  },
+  "blind": {
+    "path": "build/research/names/naming-pass1/main_data_frontier_05/independent_sdk/blind_inputs.json",
+    "sha256": "64b5bf2944ee2ebc33a4e3a0befed208649edfe2cc7aa89ee3ed2c7991f982d4",
+    "bytes": 103787
+  },
+  "initial_guards": [
+    {
+      "chunk": "32dd68",
+      "exit_code": 1,
+      "cause": "Two genuine string-form receipt references differ from42 dictionary receipt pins."
+    },
+    {
+      "chunk": "78030d",
+      "exit_code": 1,
+      "cause": "Three prior native apply records place log pin beside compact record instead of inside it."
+    }
+  ],
+  "diagnostics": [
+    "aeca1d",
+    "f14271",
+    "88cf80"
+  ],
+  "all_guard_failures_before_candidate_table_and_any_final_proof": true,
+  "compiler_native_source_failures": 0,
+  "blind_first_pair_observation": "Initial blind table fact noted only first4-byte curve access within4096B. Subsequent independent fullSDK mathematical comparison closes the entire existing view; it does not establish original allocation/parent table owner.",
+  "type_schemas": "36fresh receipts and8prior apply/certified reuse records have distinct dictionary/string receipt and sibling-log representations; validated actual records,not coerced original fields."
+}

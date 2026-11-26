@@ -1,0 +1,41 @@
+{
+  "status": "EXACT_ONE_PRIOR_COMPLETE_SOURCE_NATIVE_REUSE",
+  "prior_models": {
+    "path": "build/research/names/naming-pass1/ui_extra_01_models.json",
+    "sha256": "e2e207566399fae1f0c4a83ca1812fa5b77b37c55d9589d870e66b49a6332107",
+    "bytes": 2811373
+  },
+  "prior_record": {
+    "name": "UiList_GetVisibleRowCount",
+    "module": "main",
+    "start": 34290024,
+    "end": 34290044,
+    "path": "src/main/UiList_GetVisibleRowCount.c",
+    "source_sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+    "ROM_sha256": "98ab22d5f1b4be1fdbec090953da91527a6da6c76c33ce9990ba4ee4454e8373",
+    "ROM_bytes": 20,
+    "registered_complete": true,
+    "registered_container_start": 34290024,
+    "registered_container_end": 34290044,
+    "source_is_registered_assembly": false,
+    "brief_log": "ui_extra_01_root_extra_support_briefs.log",
+    "selected": false
+  },
+  "whole_log": {
+    "path": "build/research/names/naming-pass1/ui_extra_01_root_extra_support_briefs.log",
+    "sha256": "a23b66e81e026bb89ee7d93995c8be1c41aa42a9368c66fd41328929748c7d7f",
+    "bytes": 8724
+  },
+  "exact_owner_log": "UiList_GetVisibleRowCount  main 0x020b3968 size=0x14 arm  REGISTERED (matched)\n  draft: src/main/UiList_GetVisibleRowCount.c  score 0\n  diff: match\n  attempts: none recorded\n  args: 0 call(s), 0 flagged as a likely hidden argument\n  sibling 0.50 func_020b397c (callees 0.00, mix 1.00) src/main/func_020b397c.c\n  sibling 0.46 func_ov007_02135714 (callees 0.00, mix 0.95) src/ov007/func_ov007_02135714.c\n  sibling 0.46 func_020e18d0 (callees 0.00, mix 0.95) src/main/func_020e18d0.c\n  ghidra: not cached\n",
+  "current": {
+    "path": "src/main/UiList_GetVisibleRowCount.c",
+    "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+    "bytes": 150
+  },
+  "copy": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/reused_sources/src/main/UiList_GetVisibleRowCount.c",
+    "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+    "bytes": 150
+  },
+  "not_fresh_native_or_Clang": true
+}

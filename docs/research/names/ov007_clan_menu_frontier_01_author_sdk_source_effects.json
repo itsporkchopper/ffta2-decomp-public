@@ -1,0 +1,804 @@
+{
+  "status": "PASS_ORDINARY12_GLOBAL_ALIAS_PROJECTION_INVERSE",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/out.tsv",
+    "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+    "bytes": 6794
+  },
+  "source_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/source_inventory.json",
+    "sha256": "bf699cf3d217070beeae5ec55aa4b390d47e52ab7b3483e3c9b711d3c65ed1b3",
+    "bytes": 1261438
+  },
+  "all_source_include_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/all_source_include_inventory.json",
+    "sha256": "3ceb63c98876ce0a8506a7f38efdb2e7a8b0dcd25b29bfc2dc36d4fd9b9bd832",
+    "bytes": 1250807
+  },
+  "pairs": {
+    "func_ov007_02133f74": "ClanPub_GetAdjustedRosterCount",
+    "func_ov007_0213450c": "ClanPub_SuspendMapCursor",
+    "func_ov007_0213dd8c": "MenuWidget_SetListHitTestEnabled",
+    "func_ov007_0213fb80": "MenuWidget_HandleGridListInput",
+    "func_ov007_02139868": "MenuWidget_UpdateEntryGroupDisplay",
+    "func_ov007_0213a3bc": "MenuWidget_DrawIconTextListItem",
+    "func_ov007_0213f478": "MenuWidget_DrawItemIconTextListItem",
+    "func_ov007_0213ad48": "MenuWidget_HandleListScrollInput",
+    "func_ov007_0213afc8": "MenuWidget_HandleListFocusInput",
+    "func_ov007_02136e9c": "MenuWidget_HandleIndexedTextPanelMessage",
+    "func_ov007_0213416c": "ClanPub_HandleUnitScrollInput",
+    "func_ov007_0213953c": "MenuWidget_SetTextRowChildVisibility"
+  },
+  "affected": [
+    {
+      "path": "config/usa/arm9/overlays/ov007/delinks.txt",
+      "before": "e0e76ce31ad1a4307846c8e408a496a9677bb5f2c32de420ea4526b33b22ca55",
+      "after": "322452f29d4176ee2a3c91a8db46bc558decdbb19a5fda1deebd23f0beb52ba1",
+      "edits": 12,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/config/usa/arm9/overlays/ov007/delinks.txt",
+        "sha256": "e0e76ce31ad1a4307846c8e408a496a9677bb5f2c32de420ea4526b33b22ca55",
+        "bytes": 28522
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 5403,
+          "old": "func_ov007_02136e9c",
+          "new": "MenuWidget_HandleIndexedTextPanelMessage"
+        },
+        {
+          "offset": 7904,
+          "old": "func_ov007_0213953c",
+          "new": "MenuWidget_SetTextRowChildVisibility"
+        },
+        {
+          "offset": 10212,
+          "old": "func_ov007_0213a3bc",
+          "new": "MenuWidget_DrawIconTextListItem"
+        },
+        {
+          "offset": 11478,
+          "old": "func_ov007_0213f478",
+          "new": "MenuWidget_DrawItemIconTextListItem"
+        },
+        {
+          "offset": 11668,
+          "old": "func_ov007_02133f74",
+          "new": "ClanPub_GetAdjustedRosterCount"
+        },
+        {
+          "offset": 12143,
+          "old": "func_ov007_0213416c",
+          "new": "ClanPub_HandleUnitScrollInput"
+        },
+        {
+          "offset": 15943,
+          "old": "func_ov007_0213dd8c",
+          "new": "MenuWidget_SetListHitTestEnabled"
+        },
+        {
+          "offset": 16323,
+          "old": "func_ov007_0213450c",
+          "new": "ClanPub_SuspendMapCursor"
+        },
+        {
+          "offset": 16703,
+          "old": "func_ov007_0213afc8",
+          "new": "MenuWidget_HandleListFocusInput"
+        },
+        {
+          "offset": 23370,
+          "old": "func_ov007_0213fb80",
+          "new": "MenuWidget_HandleGridListInput"
+        },
+        {
+          "offset": 27773,
+          "old": "func_ov007_02139868",
+          "new": "MenuWidget_UpdateEntryGroupDisplay"
+        },
+        {
+          "offset": 27963,
+          "old": "func_ov007_0213ad48",
+          "new": "MenuWidget_HandleListScrollInput"
+        }
+      ]
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "before": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "after": "e1f5eb8d063a6a6a0d42be03a8178f87bff9553479205fc5781c0cc0416b73b7",
+      "edits": 12,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/config/usa/arm9/overlays/ov007/symbols.txt",
+        "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+        "bytes": 23855
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 1627,
+          "old": "func_ov007_02133f74",
+          "new": "ClanPub_GetAdjustedRosterCount"
+        },
+        {
+          "offset": 1952,
+          "old": "func_ov007_0213416c",
+          "new": "ClanPub_HandleUnitScrollInput"
+        },
+        {
+          "offset": 2407,
+          "old": "func_ov007_0213450c",
+          "new": "ClanPub_SuspendMapCursor"
+        },
+        {
+          "offset": 6521,
+          "old": "func_ov007_02136e9c",
+          "new": "MenuWidget_HandleIndexedTextPanelMessage"
+        },
+        {
+          "offset": 8503,
+          "old": "func_ov007_0213953c",
+          "new": "MenuWidget_SetTextRowChildVisibility"
+        },
+        {
+          "offset": 8840,
+          "old": "func_ov007_02139868",
+          "new": "MenuWidget_UpdateEntryGroupDisplay"
+        },
+        {
+          "offset": 9430,
+          "old": "func_ov007_0213a3bc",
+          "new": "MenuWidget_DrawIconTextListItem"
+        },
+        {
+          "offset": 9694,
+          "old": "func_ov007_0213ad48",
+          "new": "MenuWidget_HandleListScrollInput"
+        },
+        {
+          "offset": 9825,
+          "old": "func_ov007_0213afc8",
+          "new": "MenuWidget_HandleListFocusInput"
+        },
+        {
+          "offset": 13199,
+          "old": "func_ov007_0213dd8c",
+          "new": "MenuWidget_SetListHitTestEnabled"
+        },
+        {
+          "offset": 15940,
+          "old": "func_ov007_0213f478",
+          "new": "MenuWidget_DrawItemIconTextListItem"
+        },
+        {
+          "offset": 16398,
+          "old": "func_ov007_0213fb80",
+          "new": "MenuWidget_HandleGridListInput"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/ClanPub_ProcessState.c",
+      "before": "f887c16983a98c4c6a3d5b8a571336a36f4e65297d64b9955f0cfc33a50b9860",
+      "after": "99279d41b187145d2cf841fc8b8c561fe24b6d966073aafe1b60220ca16057cf",
+      "edits": 9,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/ClanPub_ProcessState.c",
+        "sha256": "f887c16983a98c4c6a3d5b8a571336a36f4e65297d64b9955f0cfc33a50b9860",
+        "bytes": 8355
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 864,
+          "old": "func_ov007_0213450c",
+          "new": "ClanPub_SuspendMapCursor"
+        },
+        {
+          "offset": 1252,
+          "old": "func_ov007_0213416c",
+          "new": "ClanPub_HandleUnitScrollInput"
+        },
+        {
+          "offset": 1500,
+          "old": "func_ov007_02133f74",
+          "new": "ClanPub_GetAdjustedRosterCount"
+        },
+        {
+          "offset": 1799,
+          "old": "func_ov007_0213dd8c",
+          "new": "MenuWidget_SetListHitTestEnabled"
+        },
+        {
+          "offset": 2463,
+          "old": "func_ov007_0213450c",
+          "new": "ClanPub_SuspendMapCursor"
+        },
+        {
+          "offset": 3252,
+          "old": "func_ov007_0213416c",
+          "new": "ClanPub_HandleUnitScrollInput"
+        },
+        {
+          "offset": 3992,
+          "old": "func_ov007_02133f74",
+          "new": "ClanPub_GetAdjustedRosterCount"
+        },
+        {
+          "offset": 7082,
+          "old": "func_ov007_0213dd8c",
+          "new": "MenuWidget_SetListHitTestEnabled"
+        },
+        {
+          "offset": 7401,
+          "old": "func_ov007_0213dd8c",
+          "new": "MenuWidget_SetListHitTestEnabled"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/ClanPub_SetState.c",
+      "before": "2adda2675948c17740ea925f739e123b3662790eb155a749c0394696832f99fc",
+      "after": "671594e1e75cbdc32b8f80f8d9b528fa9aa61b46ae9e569f35b4dbc8fb82848a",
+      "edits": 4,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/ClanPub_SetState.c",
+        "sha256": "2adda2675948c17740ea925f739e123b3662790eb155a749c0394696832f99fc",
+        "bytes": 5764
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 1157,
+          "old": "func_ov007_02133f74",
+          "new": "ClanPub_GetAdjustedRosterCount"
+        },
+        {
+          "offset": 1917,
+          "old": "func_ov007_0213450c",
+          "new": "ClanPub_SuspendMapCursor"
+        },
+        {
+          "offset": 2666,
+          "old": "func_ov007_02133f74",
+          "new": "ClanPub_GetAdjustedRosterCount"
+        },
+        {
+          "offset": 4854,
+          "old": "func_ov007_0213450c",
+          "new": "ClanPub_SuspendMapCursor"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/MenuWidget_HandleTextRowMessage.c",
+      "before": "16db27ccc66390257c6c0a368c9d2683a28a4f6fda14d39f0185298098580af0",
+      "after": "d70c59533b4075db91f39a6d62212cbefa0f093a3e4e17a859bc2a2baa54ba91",
+      "edits": 2,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/MenuWidget_HandleTextRowMessage.c",
+        "sha256": "16db27ccc66390257c6c0a368c9d2683a28a4f6fda14d39f0185298098580af0",
+        "bytes": 3177
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 918,
+          "old": "func_ov007_0213953c",
+          "new": "MenuWidget_SetTextRowChildVisibility"
+        },
+        {
+          "offset": 2277,
+          "old": "func_ov007_0213953c",
+          "new": "MenuWidget_SetTextRowChildVisibility"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_02133f74.c",
+      "before": "abef884753b5f30bbd43e5f4979b0cb74f6a8c60c5bbdb118a78ad87d000e447",
+      "after": "7624f1f3dea0a48d12fb28bebbb91c53f8132f0bb58ab2fb707f715346fb71ad",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_02133f74.c",
+        "sha256": "abef884753b5f30bbd43e5f4979b0cb74f6a8c60c5bbdb118a78ad87d000e447",
+        "bytes": 554
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 284,
+          "old": "func_ov007_02133f74",
+          "new": "ClanPub_GetAdjustedRosterCount"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213416c.c",
+      "before": "5a81dcfe99954c08d21d594516ffd06a448715d8cf1e693f8254c28a2e209692",
+      "after": "e49b2b50462429647b568055d82739a7687fb80b68b243d63a3d9a81767d1cff",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213416c.c",
+        "sha256": "5a81dcfe99954c08d21d594516ffd06a448715d8cf1e693f8254c28a2e209692",
+        "bytes": 647
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 267,
+          "old": "func_ov007_0213416c",
+          "new": "ClanPub_HandleUnitScrollInput"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213450c.c",
+      "before": "86516243766fe100aa8b4c86efd83a8aa39fd6534e6ab88f926debcc6091909d",
+      "after": "9310a6b6321a37feeb5566bcee5cdd04613962f38ad6d9717a7ee49bfc23220c",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213450c.c",
+        "sha256": "86516243766fe100aa8b4c86efd83a8aa39fd6534e6ab88f926debcc6091909d",
+        "bytes": 130
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 69,
+          "old": "func_ov007_0213450c",
+          "new": "ClanPub_SuspendMapCursor"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_02136e9c.c",
+      "before": "8b330f4f8e90c19b27aa1b21daae072ae991d2edb49142df0493500da37cd337",
+      "after": "1e7d2a5b6e5ec614d6533572faee0bd024c023593a176ee30efc5c12bcf80af9",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_02136e9c.c",
+        "sha256": "8b330f4f8e90c19b27aa1b21daae072ae991d2edb49142df0493500da37cd337",
+        "bytes": 1176
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 426,
+          "old": "func_ov007_02136e9c",
+          "new": "MenuWidget_HandleIndexedTextPanelMessage"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_02136f9c.c",
+      "before": "72efda3928581a7f40e1a673f939daa7956a061541206066d7a93434748fe5fa",
+      "after": "df53816089ecd3f05a5058d27af636f9342556ba277d6bc1b80098338b6e5dd5",
+      "edits": 2,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_02136f9c.c",
+        "sha256": "72efda3928581a7f40e1a673f939daa7956a061541206066d7a93434748fe5fa",
+        "bytes": 325
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 32,
+          "old": "func_ov007_02136e9c",
+          "new": "MenuWidget_HandleIndexedTextPanelMessage"
+        },
+        {
+          "offset": 297,
+          "old": "func_ov007_02136e9c",
+          "new": "MenuWidget_HandleIndexedTextPanelMessage"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213953c.c",
+      "before": "f55263ec5c9eb3508669ee5bf07f37fb0fa2c43fb84d466a7d8c0385012124d0",
+      "after": "27ebf95197bc80c7d9484f1dd9632355c7e6f696d47c95cdb294377689960ba1",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213953c.c",
+        "sha256": "f55263ec5c9eb3508669ee5bf07f37fb0fa2c43fb84d466a7d8c0385012124d0",
+        "bytes": 376
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 235,
+          "old": "func_ov007_0213953c",
+          "new": "MenuWidget_SetTextRowChildVisibility"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_02139868.c",
+      "before": "4a63cbbe6e02b66bef791216267cc03ac166d7dbe73eaff7ae654adcaac54803",
+      "after": "5594fedacfbeff79898331fd37911ce15dcdca9efd969ec3ad4972b16f693e7d",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_02139868.c",
+        "sha256": "4a63cbbe6e02b66bef791216267cc03ac166d7dbe73eaff7ae654adcaac54803",
+        "bytes": 2757
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 692,
+          "old": "func_ov007_02139868",
+          "new": "MenuWidget_UpdateEntryGroupDisplay"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_02139b10.c",
+      "before": "f731cbdff995955653fac5a14094c3e99faed150d2df00b7d6d87aa68f4ac1bb",
+      "after": "401d1f6106479d1a7c831d0f07218f3e54f0633582784b5470d263bec0c63518",
+      "edits": 4,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_02139b10.c",
+        "sha256": "f731cbdff995955653fac5a14094c3e99faed150d2df00b7d6d87aa68f4ac1bb",
+        "bytes": 2243
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 782,
+          "old": "func_ov007_02139868",
+          "new": "MenuWidget_UpdateEntryGroupDisplay"
+        },
+        {
+          "offset": 1430,
+          "old": "func_ov007_02139868",
+          "new": "MenuWidget_UpdateEntryGroupDisplay"
+        },
+        {
+          "offset": 1720,
+          "old": "func_ov007_02139868",
+          "new": "MenuWidget_UpdateEntryGroupDisplay"
+        },
+        {
+          "offset": 1996,
+          "old": "func_ov007_02139868",
+          "new": "MenuWidget_UpdateEntryGroupDisplay"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213a3bc.c",
+      "before": "d732e84f4bf3b880b860af2d84d111ad9c9d19da53f30dfa06a83beec491038c",
+      "after": "0d07c760aedd08c436cc66ce70fabfa42afd18cd07e4cffab8d3abc6407ffe87",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213a3bc.c",
+        "sha256": "d732e84f4bf3b880b860af2d84d111ad9c9d19da53f30dfa06a83beec491038c",
+        "bytes": 1968
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 815,
+          "old": "func_ov007_0213a3bc",
+          "new": "MenuWidget_DrawIconTextListItem"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213a578.c",
+      "before": "68abde4c494213c0f68d850a6df25482ca559e03b41f1c23fffafbe32f1ea4cd",
+      "after": "e71551625cb650d406703c0741be509c5977545486fea37c7493853b029e5c40",
+      "edits": 2,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213a578.c",
+        "sha256": "68abde4c494213c0f68d850a6df25482ca559e03b41f1c23fffafbe32f1ea4cd",
+        "bytes": 2149
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 1010,
+          "old": "func_ov007_0213a3bc",
+          "new": "MenuWidget_DrawIconTextListItem"
+        },
+        {
+          "offset": 1492,
+          "old": "func_ov007_0213a3bc",
+          "new": "MenuWidget_DrawIconTextListItem"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213ad48.c",
+      "before": "d0b1450c9eaf574c09d8d0f302496252d7e24f9c50e5b210c3da68b1999611ab",
+      "after": "8d76cfae724d380805b9bd251dd6b20b9692f4ee06976b29da5c6e29ac8c06f4",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213ad48.c",
+        "sha256": "d0b1450c9eaf574c09d8d0f302496252d7e24f9c50e5b210c3da68b1999611ab",
+        "bytes": 3395
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 870,
+          "old": "func_ov007_0213ad48",
+          "new": "MenuWidget_HandleListScrollInput"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213af90.c",
+      "before": "4d023fbb931ebb6d65414668f68b6f99354cb30d3ddc44abaa6c540a59490118",
+      "after": "e8355c6319fa77a0b835662a46c0a395c3e3c429f7f3dc455268b976959e31ce",
+      "edits": 2,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213af90.c",
+        "sha256": "4d023fbb931ebb6d65414668f68b6f99354cb30d3ddc44abaa6c540a59490118",
+        "bytes": 337
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 164,
+          "old": "func_ov007_0213953c",
+          "new": "MenuWidget_SetTextRowChildVisibility"
+        },
+        {
+          "offset": 292,
+          "old": "func_ov007_0213953c",
+          "new": "MenuWidget_SetTextRowChildVisibility"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213afc8.c",
+      "before": "94c6a57a929215df006c946f7076cb0cf6bc4d90ca1964ef5f5446c3c5e00c6c",
+      "after": "a8f38a386f3fb50a99990f59572e2881a9d3c71609527cec1b8ece9ec6b2f7cd",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213afc8.c",
+        "sha256": "94c6a57a929215df006c946f7076cb0cf6bc4d90ca1964ef5f5446c3c5e00c6c",
+        "bytes": 3962
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 1124,
+          "old": "func_ov007_0213afc8",
+          "new": "MenuWidget_HandleListFocusInput"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213b45c.c",
+      "before": "b468231dda5be37c5c46a487847eb809b7063a5f4d886af6b53741daa32728a7",
+      "after": "cc9b645f710ece7c799d1cb2caa633b1b6ecd0d1481dcb2b81d22607b30c3429",
+      "edits": 2,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213b45c.c",
+        "sha256": "b468231dda5be37c5c46a487847eb809b7063a5f4d886af6b53741daa32728a7",
+        "bytes": 9608
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 2616,
+          "old": "func_ov007_0213afc8",
+          "new": "MenuWidget_HandleListFocusInput"
+        },
+        {
+          "offset": 7485,
+          "old": "func_ov007_0213afc8",
+          "new": "MenuWidget_HandleListFocusInput"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213c774.c",
+      "before": "5ca1f55a0c3314ede5e8fb95138245248f4b05bce21e9ec840ae81ea5c266b95",
+      "after": "06417457829894ddb3140d472a268dccbf3b1cec1617566a033024720f32471a",
+      "edits": 2,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213c774.c",
+        "sha256": "5ca1f55a0c3314ede5e8fb95138245248f4b05bce21e9ec840ae81ea5c266b95",
+        "bytes": 3350
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 836,
+          "old": "func_ov007_0213ad48",
+          "new": "MenuWidget_HandleListScrollInput"
+        },
+        {
+          "offset": 3291,
+          "old": "func_ov007_0213ad48",
+          "new": "MenuWidget_HandleListScrollInput"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213dd8c.c",
+      "before": "cd9ae455180696ff8e29afd4d37bb0d427d05851e97b69492a92cde2e9ce1a1c",
+      "after": "9588e04ae3d43472fdd8752a21b754391164c4fb3f3d9a860a1e6dc4094186db",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213dd8c.c",
+        "sha256": "cd9ae455180696ff8e29afd4d37bb0d427d05851e97b69492a92cde2e9ce1a1c",
+        "bytes": 173
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 68,
+          "old": "func_ov007_0213dd8c",
+          "new": "MenuWidget_SetListHitTestEnabled"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213f478.c",
+      "before": "515e4ecbc13145a52a7e79ec86a946c73e9148457a9c01e9c0725084ebd4b5d9",
+      "after": "0756bf9b1619e2f9545f7fae3f57bb544a438377141417d28a7ed9435b7130bb",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213f478.c",
+        "sha256": "515e4ecbc13145a52a7e79ec86a946c73e9148457a9c01e9c0725084ebd4b5d9",
+        "bytes": 1341
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 432,
+          "old": "func_ov007_0213f478",
+          "new": "MenuWidget_DrawItemIconTextListItem"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213f578.c",
+      "before": "4541d88d309c2e62ad70b4a7c9f827edc6765152ac149147bb3e3de1abbed246",
+      "after": "079f09089779f482717d6d0cc5c6c4ec39b4a16bba707d6c8a87fd84e342b9dd",
+      "edits": 2,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213f578.c",
+        "sha256": "4541d88d309c2e62ad70b4a7c9f827edc6765152ac149147bb3e3de1abbed246",
+        "bytes": 3311
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 645,
+          "old": "func_ov007_0213f478",
+          "new": "MenuWidget_DrawItemIconTextListItem"
+        },
+        {
+          "offset": 1691,
+          "old": "func_ov007_0213f478",
+          "new": "MenuWidget_DrawItemIconTextListItem"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0213fb80.c",
+      "before": "6d7f6aaca98cb6a468a39d7d6ea9010ac51aa3fb1e6f4fd7da087f62526d01fd",
+      "after": "1df803beaa1c2fbd6155a5b93bee809ae42ccd79dc794c1cc0c68e447f7d21c4",
+      "edits": 1,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0213fb80.c",
+        "sha256": "6d7f6aaca98cb6a468a39d7d6ea9010ac51aa3fb1e6f4fd7da087f62526d01fd",
+        "bytes": 3166
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 467,
+          "old": "func_ov007_0213fb80",
+          "new": "MenuWidget_HandleGridListInput"
+        }
+      ]
+    },
+    {
+      "path": "src/ov007/func_ov007_0214116c.c",
+      "before": "59c3a9ff60ae7cd6c2f280210863943849844b237b1b02cbc4d6c61f8bb2c32a",
+      "after": "21dc22ac66685d57a297080027b33d5c3f2a197ecb4470f8cd0a69ebef86c625",
+      "edits": 2,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/affected_preimages/src/ov007/func_ov007_0214116c.c",
+        "sha256": "59c3a9ff60ae7cd6c2f280210863943849844b237b1b02cbc4d6c61f8bb2c32a",
+        "bytes": 11459
+      },
+      "exact_inverse": true,
+      "identifier_edits": [
+        {
+          "offset": 2557,
+          "old": "func_ov007_0213fb80",
+          "new": "MenuWidget_HandleGridListInput"
+        },
+        {
+          "offset": 10257,
+          "old": "func_ov007_0213fb80",
+          "new": "MenuWidget_HandleGridListInput"
+        }
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "before": "src/ov007/func_ov007_02133f74.c",
+      "after": "src/ov007/ClanPub_GetAdjustedRosterCount.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_0213450c.c",
+      "after": "src/ov007/ClanPub_SuspendMapCursor.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_0213dd8c.c",
+      "after": "src/ov007/MenuWidget_SetListHitTestEnabled.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_0213fb80.c",
+      "after": "src/ov007/MenuWidget_HandleGridListInput.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_02139868.c",
+      "after": "src/ov007/MenuWidget_UpdateEntryGroupDisplay.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_0213a3bc.c",
+      "after": "src/ov007/MenuWidget_DrawIconTextListItem.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_0213f478.c",
+      "after": "src/ov007/MenuWidget_DrawItemIconTextListItem.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_0213ad48.c",
+      "after": "src/ov007/MenuWidget_HandleListScrollInput.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_0213afc8.c",
+      "after": "src/ov007/MenuWidget_HandleListFocusInput.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_02136e9c.c",
+      "after": "src/ov007/MenuWidget_HandleIndexedTextPanelMessage.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_0213416c.c",
+      "after": "src/ov007/ClanPub_HandleUnitScrollInput.c"
+    },
+    {
+      "before": "src/ov007/func_ov007_0213953c.c",
+      "after": "src/ov007/MenuWidget_SetTextRowChildVisibility.c"
+    }
+  ],
+  "counts": {
+    "actual_rename_tree_paths": 7704,
+    "affected_C": 23,
+    "C_identifier_edits": 45,
+    "moves": 12,
+    "all_affected_paths": 25
+  },
+  "sidecars": [
+    {
+      "path": "src/ov003/WorldMap_BuildRouteTree.c.b",
+      "sha256": "e0dba6a5eaeb616b0907f31c0c4936193b0e25828bb734b4c58291d8ce2fd181",
+      "alias_tokens": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_TestReciprocalAreaLink.c.b",
+      "sha256": "a1b6c59f395e03cee9f2e26fee4ec5d9ddc49bc056c7610b69b3e1e69baf93fd",
+      "alias_tokens": 0
+    },
+    {
+      "path": "src/ov003/WorldMap_SelectShortestRoute.c.b",
+      "sha256": "6acc4b72f7731f0e0a5c66c0126f846883d3703c588ba608aeaefa728beac3d8",
+      "alias_tokens": 0
+    }
+  ],
+  "source_projection_only_not_compile_or_apply": true
+}

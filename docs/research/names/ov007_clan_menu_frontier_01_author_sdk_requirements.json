@@ -1,0 +1,91 @@
+{
+  "status": "AUTHOR_ESSENTIAL_DURABLE_COMPANIONS",
+  "exact_copy_companions": [
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/out.tsv",
+      "sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+      "bytes": 6794
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/held.tsv",
+      "sha256": "9dc22e67999646ffdf4cb03051672721faaef9008ce79424cd8ea4fb32a13532",
+      "bytes": 1516
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/ABI_and_role_limits.json",
+      "sha256": "6ae540fe7bb623a2d162c16a44102e4a36e2f33263149f2972eb4ab7ada38047",
+      "bytes": 11748
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/chronology.json",
+      "sha256": "3d65b41861e24f1f418a8244bb1e601ba900ac8d618980066dfa9396d8d296bb",
+      "bytes": 1255
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/target_history.json",
+      "sha256": "10432bcf1e8122436e48144076415ff5774526efb107420eebc8645b00c80242",
+      "bytes": 866
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/projection_set_precision.json",
+      "sha256": "d2d85b245ed0e25e6d497a2eca4c1ed007126ab5f5929d520e823ee6959b51ba",
+      "bytes": 834
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/visible_row_exact_reuse.json",
+      "sha256": "616f5b797fa30b78691541056fc9ccd255a0aea662399301bf2e32eb39058b31",
+      "bytes": 2104
+    }
+  ],
+  "full_verbatim_sections": [
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/evidence.md",
+      "sha256": "2a0d13638d755561a185f808d57ca077066f02e4a014e4ab0205cac1a0f27193",
+      "bytes": 3224
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/report.md",
+      "sha256": "61413fca55073f7315453395d735782f76e1c445028399c0f08d423a51aa22cf",
+      "bytes": 815
+    }
+  ],
+  "proof_sections": [
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/proofs.json",
+      "sha256": "6ef7e97f9f509b9bc4a5bd580d35464934999848df1f5f9366e620c34448f834",
+      "bytes": 1932
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/complete_models_ROM.json",
+      "sha256": "0655e1d7ea0775cac185bff8be7d9efa76332279eed64caa7af18a9ab086375a",
+      "bytes": 206343
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/source_effects.json",
+      "sha256": "9b72b608ccb0448f0ab78c26577f2c258fe075517a9caf2226b98538f213b97f",
+      "bytes": 28192
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/namespace_and_history.json",
+      "sha256": "3fb7c5b23493d189231d78feb6f78def361835e3e848ee4e44a4859465254e31",
+      "bytes": 5021
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/native_authorities.json",
+      "sha256": "1b3d69a9874cd2cf405fef2394a0eb019d27f0246381b57c154ae633684f4e2b",
+      "bytes": 14072
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/validation.json",
+      "sha256": "441569cf7780a951a8cdd64bb96ee07e3b775538bf16083d213beaf3c1d6abce",
+      "bytes": 1590
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/lint_receipt.json",
+      "sha256": "8179ba0f9ee7549e5d0c40d068bd705b8321e2e891e250af3c281a3771e4f510",
+      "bytes": 748
+    }
+  ],
+  "preserve": "12exactaliaspairs,4researchholds,all original tables/stages,raw unsupported switches and hidden ABI. No old canonical drop changes and no new canonical drops for holds. Same-byte prior receiver is not a fresh compile. Keep actual7704renamefiles separate from all7644source/include coverage. Required independent verdict+reviewed table and exact current root application/native/fullROM gate follow separately.",
+  "all_generated_snapshots_need_not_be_tracked": true
+}

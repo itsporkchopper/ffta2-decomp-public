@@ -1,0 +1,20 @@
+data	data_02127f28		drop	Selected initialization covers eight28-byte slots, generation word+0xe0 and byte+0xe4, but linked236-byte owner extends seven bytes past the final observed byte. Complete remaining interval/other EfxMap consumers is unresolved.
+data	data_021318e4		drop	Eight-byte linked owner is used for bidder IDs by duplicate-checked, count-indexed appends with capacity read from runtime context. The builder resets count only; fixed eight-byte initialization/capacity and every trailing byte are not proved. Preserve unchecked count and distinct u8 versus u32 input comparisons; no whole-eight-byte array alias.
+data	data_0211e87c		drop	Historical mixed ItemInfo base is used as a byte-array view reaching equipment-slot state at base+0xc inside a different existing owner. First four-byte role is not freshly closed; preserve whole/view ambiguity.
+data	data_02120a74		drop	Retain exact prior RTC four-byte fragment versus extended control-record/lock-alias hold; no whole-record or tail ownership is newly proved.
+data	data_02124774		drop	Retain exact prior eight-byte active/type prefix versus larger CaptureParam hold.
+data	data_021298dc		drop	Four-byte used-field base is indexed as eight16-byte entries; declared strided view crosses independent existing labels. Parent record extent/aliases are not resolved by a four-byte whole-array name.
+data	data_021213a0		drop	Retain prior32-byte cartridge initialization/callback composite hold; every stored-word identity is not established.
+data	data_021247bc		drop	Retain prior1460-byte capture-tail/worker/thread/message placement hold; no original allocation or padding inference.
+data	data_02121140		drop	Retain prior one-past CARD stack-high / separate32-byte bookkeeping interval hold.
+data	data_0212138c		drop	Retain prior four-byte CTRDGWork plus16 unclassified bytes within20-byte owner hold.
+data	data_021189e8		drop	Retain exact prior1792-byte mixed lookup / partial-primary-match hold; do not call entire owner one decibel or pitch array.
+data	data_0211e884		drop	Eight-byte owner combines second four-byte label object ID with separately observed equipment-slot state at+4 reached through data_0211e87c+0xc. Do not name full8 as one object ID; complete mixed role remains unclosed.
+data	data_02124db0		drop	Retain prior12-byte archive-stream unit with only middle-word prepare-thread pointer classified.
+data	data_02127798		drop	Retain prior deferred loop-copy skip/resume invariant gap; old four-byte candidate remains historical, no repeated sound-body request.
+data	data_021287a0		drop	Linked180-byte owner has only a four-byte copied instance-state operand freshly classified, read by common element initialization (including base2876c+0x34 view). Remaining176 bytes have no proved role; no whole-context alias.
+data	data_021298e8		drop	File-entry field is indexed with stride16 across eight load-request records from an interior base. Existing120-byte interval includes mixed fields and four bytes beyond the logical128-byte parent ending2995c; no whole file-entry-array or padding claim.
+data	data_021318b0		drop	One-byte anchor is accessed as a stride8 snapshot column with unchecked runtime count; do not reinterpret it as a contiguous snapshot array or infer parent allocation.
+data	data_021318b1		drop	One-byte anchor is second stride8 snapshot column; whole parent/column policies and allocation unresolved.
+data	data_021318b2		drop	One-byte anchor is third stride8 snapshot column; whole parent/column policies and allocation unresolved.
+data	data_021318b3		drop	Linked45-byte owner begins the fourth stride8 snapshot column and interleaves other row fields/tail. No uniform45-byte array or classified padding.
