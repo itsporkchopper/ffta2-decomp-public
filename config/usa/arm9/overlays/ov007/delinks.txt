@@ -112,7 +112,7 @@ src/ov007/ClanPub_GetCloseStatus.c:
     complete
     .text       start:0x02135488 end:0x021354cc
 
-src/ov007/func_ov007_0213b2bc.c:
+src/ov007/MenuWidget_SetContentViewGate.c:
     complete
     .text       start:0x0213b2bc end:0x0213b2e4
 
@@ -128,7 +128,7 @@ src/ov007/MenuWidget_CreateTextChoice.c:
     complete
     .text       start:0x02136dbc end:0x02136df4
 
-src/ov007/func_ov007_0213cbf0.c:
+src/ov007/MenuWidget_GetCompositeStringTable.c:
     complete
     .text       start:0x0213cbf0 end:0x0213cc28
 
@@ -432,7 +432,7 @@ src/ov007/ClanPub_CreateEntryHeader.c:
     complete
     .text       start:0x02133f08 end:0x02133f48
 
-src/ov007/func_ov007_0213c610.c:
+src/ov007/MenuWidget_ProcessCompositeChoiceResult.c:
     complete
     .text       start:0x0213c610 end:0x0213c774
 
@@ -456,7 +456,7 @@ src/ov007/MenuWidget_CreateListSelectionHost.c:
     complete
     .text       start:0x0213d7bc end:0x0213d7f8
 
-src/ov007/func_ov007_0213d8f8.c:
+src/ov007/MenuWidget_GetListPresetVisibleRowCount.c:
     complete
     .text       start:0x0213d8f8 end:0x0213d91c
 
@@ -540,7 +540,7 @@ src/ov007/func_ov007_021360b4.c:
     complete
     .text       start:0x021360b4 end:0x02136124
 
-src/ov007/func_ov007_02136140.c:
+src/ov007/MenuWidget_DestroyObjectIfPresent.c:
     complete
     .text       start:0x02136140 end:0x02136154
 
@@ -588,7 +588,7 @@ src/ov007/func_ov007_021361d8.c:
     complete
     .text       start:0x021361d8 end:0x0213622c
 
-src/ov007/func_ov007_0213622c.c:
+src/ov007/MenuWidget_SetElementListVisibility.c:
     complete
     .text       start:0x0213622c end:0x02136288
 
@@ -736,7 +736,7 @@ src/ov007/MenuWidget_Dismiss.c:
     complete
     .text       start:0x0213dedc end:0x0213df14
 
-src/ov007/func_ov007_0213df14.c:
+src/ov007/Inventory_GetOwnedMinusEquippedCount.c:
     complete
     .text       start:0x0213df14 end:0x0213df34
 
@@ -752,7 +752,7 @@ src/ov007/MenuWidget_GetEntryMessageOffset.c:
     complete
     .text       start:0x0213e298 end:0x0213e2a4
 
-src/ov007/func_ov007_0213e2a4.c:
+src/ov007/MenuWidget_GetEntryDisplayVariant.c:
     complete
     .text       start:0x0213e2a4 end:0x0213e348
 
@@ -988,7 +988,7 @@ src/ov007/MenuWidget_ApplyListImagePreset.c:
     complete
     .text       start:0x021370c0 end:0x0213713c
 
-src/ov007/func_ov007_0213721c.c:
+src/ov007/MenuWidget_DrawEntryValueListItem.c:
     complete
     .text       start:0x0213721c end:0x02137410
 
@@ -1032,7 +1032,7 @@ src/ov007/MenuWidget_SubmitHostMessageRequest.c:
     complete
     .text       start:0x0213d30c end:0x0213d3a8
 
-src/ov007/func_ov007_0213c4f0.c:
+src/ov007/MenuWidget_CreateCompositeChoiceWindow.c:
     complete
     .text       start:0x0213c4f0 end:0x0213c610
 
@@ -1080,7 +1080,7 @@ src/ov007/ClanPub_SetState.c:
     complete
     .text       start:0x02134580 end:0x021349d8
 
-src/ov007/func_ov007_02137cb8.c:
+src/ov007/MenuWidget_FindListPresetViewIndex.c:
     complete
     .text       start:0x02137cb8 end:0x02137d14
 
@@ -1100,11 +1100,11 @@ src/ov007/MenuWidget_HandleContentListsMessage.c:
     complete
     .text       start:0x0213b45c end:0x0213bb5c
 
-src/ov007/func_ov007_02138dfc.c:
+src/ov007/MenuWidget_UpdateEntryPanelTextAndNumbers.c:
     complete
     .text       start:0x02138dfc end:0x0213916c
 
-src/ov007/func_ov007_02136304.c:
+src/ov007/MenuWidget_ClassifyEntryGroupDeficits.c:
     complete
     .text       start:0x02136304 end:0x0213647c
 
@@ -1120,7 +1120,7 @@ src/ov007/func_ov007_02137fc4.c:
     complete
     .text       start:0x02137fc4 end:0x021380c8
 
-src/ov007/func_ov007_021380c8.c:
+src/ov007/MenuWidget_RefreshListSelectionRecords.c:
     complete
     .text       start:0x021380c8 end:0x02138278
 
@@ -1156,7 +1156,7 @@ src/ov007/MenuWidget_UpdateEntryGroupDisplay.c:
     complete
     .text       start:0x02139868 end:0x02139b10
 
-src/ov007/func_ov007_02138c00.c:
+src/ov007/MenuWidget_UpdateEntryPanelImages.c:
     complete
     .text       start:0x02138c00 end:0x02138dfc
 
@@ -1172,7 +1172,7 @@ src/ov007/func_ov007_02135644.c:
     complete
     .text       start:0x02135644 end:0x02135648
 
-src/ov007/func_ov007_02139864.c:
+src/ov007/MenuWidget_NoopContentViewUpdate.c:
     complete
     .text       start:0x02139864 end:0x02139868
 
