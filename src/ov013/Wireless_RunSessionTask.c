@@ -23,8 +23,8 @@ extern s8 data_ov013_0213d18c;
 extern s8 gWirelessResult;
 extern s8 gWirelessSessionDone;
 extern s8 data_02129a6b;
-extern s8 data_ov013_02138201;
-extern s8 data_ov013_02138200;
+extern s8 gWirelessMessageToggleStorage;
+extern s8 gWirelessMessageToggleCounter;
 extern Q *gWirelessUi;
 
 extern u16 WM_GetNextTgid(void);
@@ -138,12 +138,12 @@ c0:
             UiTextPanel_SetNormalBrightnessById(1, 0);
             break;
         }
-        data_ov013_02138200++;
-        if (data_ov013_02138200 >= 0x2d) {
-            data_ov013_02138201 = (data_ov013_02138201 + 1) & 1;
-            data_ov013_02138200 = 0;
+        gWirelessMessageToggleCounter++;
+        if (gWirelessMessageToggleCounter >= 0x2d) {
+            gWirelessMessageToggleStorage = (gWirelessMessageToggleStorage + 1) & 1;
+            gWirelessMessageToggleCounter = 0;
         }
-        func_020539bc(h, (u8)data_ov013_02138201);
+        func_020539bc(h, (u8)gWirelessMessageToggleStorage);
         if (WH_GetSystemState() == 3) {
             self->cb(1);
             goto next;

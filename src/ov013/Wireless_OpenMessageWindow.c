@@ -10,8 +10,8 @@ typedef struct {
     u32 b3 : 1;
 } S;
 typedef struct { u8 p[0xc]; void (*cb)(s32); } Self;
-extern u8 data_ov013_02138201;
-extern u8 data_ov013_02138200;
+extern u8 gWirelessMessageToggleStorage;
+extern u8 gWirelessMessageToggleCounter;
 
 extern void Msg_CopyRecord(u16 a, void *b);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
@@ -45,7 +45,7 @@ s.f8 = 1;
         if (Obj_GetStateById(h) == 2) break;
         self->cb(1);
     }
-    data_ov013_02138201 = 1;
-    data_ov013_02138200 = 0;
+    gWirelessMessageToggleStorage = 1;
+    gWirelessMessageToggleCounter = 0;
     return h;
 }

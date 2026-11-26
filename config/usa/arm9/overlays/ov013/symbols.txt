@@ -136,13 +136,13 @@ WM_EndKeySharing kind:function(arm,size=0xc) addr:0x02138074
 WM_SetGameInfo kind:function(arm,size=0xb8) addr:0x02138080
 WM_MeasureChannel kind:function(arm,size=0x78) addr:0x02138138
 gWirelessBroadcastBssid kind:data(any) addr:0x021381b0
-data_ov013_021381c0 kind:data(any) addr:0x021381c0
+gWirelessSendPacketName kind:data(any) addr:0x021381c0
 gWirelessResourceName kind:data(any) addr:0x021381c8
 gWirelessHelpLayoutName kind:data(any) addr:0x021381d4
-data_ov013_021381dc kind:data(any) addr:0x021381dc
+gWirelessTgidCounter kind:data(any) addr:0x021381dc
 gWirelessSession kind:bss addr:0x021381e0
-data_ov013_02138200 kind:bss addr:0x02138200
-data_ov013_02138201 kind:bss addr:0x02138201
+gWirelessMessageToggleCounter kind:bss addr:0x02138200
+gWirelessMessageToggleStorage kind:bss addr:0x02138201
 data_ov013_02138204 kind:bss addr:0x02138204
 gWirelessLastSysState kind:bss addr:0x02138208
 gWirelessScanCallbackStack kind:bss addr:0x0213820c
@@ -190,7 +190,7 @@ gWirelessConnectMode kind:bss addr:0x0213e57c
 gWhParentParam kind:bss addr:0x0213e580
 gWhRecvBuffer kind:bss addr:0x0213e5e0
 gWhSendBuffer kind:bss addr:0x0213e6a0
-data_ov013_0213e6c0 kind:bss addr:0x0213e6c0
+gWirelessWmWorkStorage kind:bss addr:0x0213e6c0
 data_ov013_0213ebdc kind:bss addr:0x0213ebdc ambiguous
 data_ov013_0213ec1c kind:bss addr:0x0213ec1c ambiguous
 data_ov013_0213ec3c kind:bss addr:0x0213ec3c ambiguous
