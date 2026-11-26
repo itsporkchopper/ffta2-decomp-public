@@ -1,17 +1,17 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct MenuWidgetTextElementView {
     u32 pad[2];
     u32 lo : 22;
     u32 f : 1;
     u32 hi : 9;
-} O;
-typedef struct A {
+} MenuWidgetTextElementView;
+typedef struct MenuWidgetTextRowWindowView {
     s16 pad0[14];
-    s16 x1c;
-    s16 y1e;
-    u16 w20;
-    u16 h22;
+    s16 x;
+    s16 y;
+    u16 width;
+    u16 height;
     u8 pad1[0x24 - 0x24];
     u8 o24[0x58];
     u8 o7c_pad[0];
@@ -25,111 +25,111 @@ typedef struct A {
     s32 b5 : 1;
     u32 pad3 : 26;
     u8 o84[0x144];
-    u8 f1c8;
+    u8 rowIndex;
     u8 pad4;
-    u16 f1ca;
-} A;
-typedef struct T {
+    u16 messageId;
+} MenuWidgetTextRowWindowView;
+typedef struct MenuWidgetLayoutRectView {
     u8 pad[4];
-    s16 s4;
-    s16 s6;
-    u16 u8;
-    u16 ua;
-} T;
-typedef struct B {
-    u16 a[8];
-} B;
-typedef struct R {
-    s32 x, y, r, b;
-} R;
+    s16 x;
+    s16 y;
+    u16 width;
+    u16 height;
+} MenuWidgetLayoutRectView;
+typedef struct MenuWidgetTransitionStorage {
+    u16 descriptorStorage[8];
+} MenuWidgetTransitionStorage;
+typedef struct MenuWidgetHitRect {
+    s32 x, y, right, bottom;
+} MenuWidgetHitRect;
 
 extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
 extern u32 ClanPub_GetResource(void);
-extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
-extern O *UiElement_FindById(void *a, u32 b);
-extern void UiText_SetMessage(O *o, u32 a, u32 b);
-extern void MenuWidget_SetTextRowChildVisibility(A *a, u32 b);
-extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
+extern MenuWidgetLayoutRectView *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
+extern MenuWidgetTextElementView *UiElement_FindById(void *a, u32 b);
+extern void UiText_SetMessage(MenuWidgetTextElementView *o, u32 a, u32 b);
+extern void MenuWidget_SetTextRowChildVisibility(MenuWidgetTextRowWindowView *a, u32 b);
+extern void UiObj_SetRect(MenuWidgetTextRowWindowView *a, s32 b, s32 c, u32 d, u32 e);
 extern void HitRects_Init(void *a);
-extern void HitRects_Add(void *a, R *r, u32 c);
-extern void UiObj_ConfigureTransitions(A *a, B *b);
-extern void UiObj_ShowTree(A *a);
+extern void HitRects_Add(void *a, MenuWidgetHitRect *r, u32 c);
+extern void UiObj_ConfigureTransitions(MenuWidgetTextRowWindowView *a, MenuWidgetTransitionStorage *b);
+extern void UiObj_ShowTree(MenuWidgetTextRowWindowView *a);
 extern void HitRects_Register(void *a);
-extern void UiObj_HideTree(A *a);
+extern void UiObj_HideTree(MenuWidgetTextRowWindowView *a);
 extern void HitRects_Unregister(void *a);
-extern void UiObj_Destroy(A *a);
-extern u32 Stub_ReturnZero(A *a, u32 b);
+extern void UiObj_Destroy(MenuWidgetTextRowWindowView *a);
+extern u32 Stub_ReturnZero(MenuWidgetTextRowWindowView *a, u32 b);
 extern u8 data_ov007_02142970[];
-extern B data_ov007_02142622;
+extern MenuWidgetTransitionStorage data_ov007_02142622;
 
-u32 MenuWidget_HandleTextRowMessage(A *a, u32 *m)
+u32 MenuWidget_HandleTextRowMessage(MenuWidgetTextRowWindowView *window, u32 *message)
 {
-    switch (m[0]) {
+    switch (message[0]) {
     case 1: {
-        u8 *d = (u8 *)m[1];
-        T *t;
-        u32 r1;
-        R rc;
-        B buf;
-        a->f7c = 9;
+        u8 *initArgs = (u8 *)message[1];
+        MenuWidgetLayoutRectView *layoutRect;
+        u32 layoutResource;
+        MenuWidgetHitRect hitRect;
+        MenuWidgetTransitionStorage transitions;
+        window->f7c = 9;
         switch (data_ov007_02142970[0]) {
         case 0:
-            r1 = func_020f86fc();
+            layoutResource = func_020f86fc();
             break;
         case 1:
-            r1 = func_0210649c();
+            layoutResource = func_0210649c();
             break;
         case 2:
-            r1 = ClanPub_GetResource();
+            layoutResource = ClanPub_GetResource();
             break;
         default:
-            r1 = 0;
+            layoutResource = 0;
             break;
         }
-        if (a == 0) {
-            t = 0;
+        if (window == 0) {
+            layoutRect = 0;
         } else {
-            t = UiElements_BuildFromLayout((u8 *)a + 0x24, r1, 0x12, a);
+            layoutRect = UiElements_BuildFromLayout((u8 *)window + 0x24, layoutResource, 0x12, window);
         }
-        *(u32 *)((u8 *)a + 0x80) = 0;
-        a->f1c8 = d[0];
-        a->f1ca = *(u16 *)(d + 2);
-        UiText_SetMessage(UiElement_FindById((u8 *)a + 0x24, 0xa), a->f1ca, 0);
-        MenuWidget_SetTextRowChildVisibility(a, *(u32 *)(d + 4));
-        UiObj_SetRect(a, t->s4, (s16)(t->ua * a->f1c8 + t->s6), t->u8, t->ua);
-        HitRects_Init((u8 *)a + 0x84);
-        rc.x = a->x1c;
-        rc.y = a->y1e + 2;
-        rc.r = rc.x + a->w20;
-        rc.b = rc.y + a->h22 - 4;
-        HitRects_Add((u8 *)a + 0x84, &rc, 8);
-        buf = data_ov007_02142622;
-        UiObj_ConfigureTransitions(a, &buf);
-        UiObj_ShowTree(a);
+        *(u32 *)((u8 *)window + 0x80) = 0;
+        window->rowIndex = initArgs[0];
+        window->messageId = *(u16 *)(initArgs + 2);
+        UiText_SetMessage(UiElement_FindById((u8 *)window + 0x24, 0xa), window->messageId, 0);
+        MenuWidget_SetTextRowChildVisibility(window, *(u32 *)(initArgs + 4));
+        UiObj_SetRect(window, layoutRect->x, (s16)(layoutRect->height * window->rowIndex + layoutRect->y), layoutRect->width, layoutRect->height);
+        HitRects_Init((u8 *)window + 0x84);
+        hitRect.x = window->x;
+        hitRect.y = window->y + 2;
+        hitRect.right = hitRect.x + window->width;
+        hitRect.bottom = hitRect.y + window->height - 4;
+        HitRects_Add((u8 *)window + 0x84, &hitRect, 8);
+        transitions = data_ov007_02142622;
+        UiObj_ConfigureTransitions(window, &transitions);
+        UiObj_ShowTree(window);
         break;
     }
     case 5:
-        HitRects_Register((u8 *)a + 0x84);
-        a->b0 = 1;
+        HitRects_Register((u8 *)window + 0x84);
+        window->b0 = 1;
         break;
     case 8:
-        if (a->b1) {
-            UiObj_HideTree(a);
-            a->b1 = 0;
+        if (window->b1) {
+            UiObj_HideTree(window);
+            window->b1 = 0;
         }
         break;
     case 4:
-        HitRects_Unregister((u8 *)a + 0x84);
+        HitRects_Unregister((u8 *)window + 0x84);
         break;
     case 6:
-        a->b3 = 1;
-        if (a->b4) {
-            UiObj_Destroy(a);
+        window->b3 = 1;
+        if (window->b4) {
+            UiObj_Destroy(window);
         }
         break;
     default:
-        return Stub_ReturnZero(a, 0);
+        return Stub_ReturnZero(window, 0);
     }
     return 0;
 }

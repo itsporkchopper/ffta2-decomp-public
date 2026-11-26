@@ -1,12 +1,12 @@
 #include "types.h"
 
-typedef struct Cfg { u8 pad[4]; s16 f4; s16 f6; u16 f8; u16 fa; } Cfg;
-typedef struct Obj {
+typedef struct MenuWidgetLayoutRectView { u8 pad[4]; s16 x; s16 y; u16 width; u16 height; } MenuWidgetLayoutRectView;
+typedef struct MenuWidgetHitRegionWindowView {
     u8 pad0[0x1c];
-    s16 f1c;
-    s16 f1e;
-    u16 f20;
-    u16 f22;
+    s16 x;
+    s16 y;
+    u16 width;
+    u16 height;
     u8 pad24[0x7c - 0x24];
     u8 f7c;
     u8 pad7d[3];
@@ -15,12 +15,12 @@ typedef struct Obj {
     u32 f80_2 : 1;
     u32 f80_3 : 1;
     s32 f80_4 : 1;
-} Obj;
+} MenuWidgetHitRegionWindowView;
 
-typedef struct Arr { u16 h[8]; } Arr;
+typedef struct MenuWidgetTransitionStorage { u16 descriptorStorage[8]; } MenuWidgetTransitionStorage;
 
 extern u8 data_ov007_02142970;
-extern Arr data_ov007_021426fc;
+extern MenuWidgetTransitionStorage data_ov007_021426fc;
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *ClanPub_GetResource(void);
@@ -38,68 +38,68 @@ extern void UiObj_HideTree(void *o);
 extern void UiObj_Destroy(void *o);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
-u32 MenuWidget_HandleHitRegionMessage(Obj *o, u32 *ev)
+u32 MenuWidget_HandleHitRegionMessage(MenuWidgetHitRegionWindowView *window, u32 *message)
 {
-    switch (ev[0]) {
+    switch (message[0]) {
     case 1: {
-        Cfg *c;
-        void *v;
-        s32 box[4];
-        Arr arr;
-        o->f7c = 8;
+        MenuWidgetLayoutRectView *layoutRect;
+        void *layoutResource;
+        s32 hitRect[4];
+        MenuWidgetTransitionStorage transitions;
+        window->f7c = 8;
         switch (data_ov007_02142970) {
         case 0:
-            v = func_020f86fc();
+            layoutResource = func_020f86fc();
             break;
         case 1:
-            v = func_0210649c();
+            layoutResource = func_0210649c();
             break;
         case 2:
-            v = ClanPub_GetResource();
+            layoutResource = ClanPub_GetResource();
             break;
         default:
-            v = 0;
+            layoutResource = 0;
             break;
         }
-        if (o == 0) c = 0;
-        else c = UiElements_BuildFromLayout((u8 *)o + 0x24, v, 0xd, o);
-        *(u32 *)((u8 *)o + 0x80) = 0;
-        UiObj_SetRect(o, c->f4, c->f6, c->f8, c->fa);
-        HitRects_Init((u8 *)o + 0x84);
-        box[0] = o->f1c;
-        box[1] = o->f1e;
-        box[2] = o->f1c + o->f20;
-        box[3] = o->f1e + o->f22;
-        HitRects_Add((u8 *)o + 0x84, box, 2);
-        arr = data_ov007_021426fc;
-        UiObj_ConfigureTransitions(o, &arr);
-        UiObj_SetDrawPriority(o, 0x61);
-        UiObj_ShowTree(o);
+        if (window == 0) layoutRect = 0;
+        else layoutRect = UiElements_BuildFromLayout((u8 *)window + 0x24, layoutResource, 0xd, window);
+        *(u32 *)((u8 *)window + 0x80) = 0;
+        UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
+        HitRects_Init((u8 *)window + 0x84);
+        hitRect[0] = window->x;
+        hitRect[1] = window->y;
+        hitRect[2] = window->x + window->width;
+        hitRect[3] = window->y + window->height;
+        HitRects_Add((u8 *)window + 0x84, hitRect, 2);
+        transitions = data_ov007_021426fc;
+        UiObj_ConfigureTransitions(window, &transitions);
+        UiObj_SetDrawPriority(window, 0x61);
+        UiObj_ShowTree(window);
         break;
     }
     case 5:
-        HitRects_SetEnabled((u8 *)o + 0x84, 1);
-        HitRects_Register((u8 *)o + 0x84);
-        o->f80_0 = 1;
+        HitRects_SetEnabled((u8 *)window + 0x84, 1);
+        HitRects_Register((u8 *)window + 0x84);
+        window->f80_0 = 1;
         break;
     case 8:
-        if (o->f80_1) {
-            UiObj_HideTree(o);
-            o->f80_1 = 0;
+        if (window->f80_1) {
+            UiObj_HideTree(window);
+            window->f80_1 = 0;
         }
         break;
     case 4:
-        HitRects_SetEnabled((u8 *)o + 0x84, 0);
-        HitRects_Unregister((u8 *)o + 0x84);
+        HitRects_SetEnabled((u8 *)window + 0x84, 0);
+        HitRects_Unregister((u8 *)window + 0x84);
         break;
     case 6:
-        o->f80_3 = 1;
-        if (o->f80_4) {
-            UiObj_Destroy(o);
+        window->f80_3 = 1;
+        if (window->f80_4) {
+            UiObj_Destroy(window);
         }
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(window, 0);
     }
     return 0;
 }

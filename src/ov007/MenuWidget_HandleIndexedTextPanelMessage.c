@@ -8,41 +8,41 @@ extern void Stub_ReturnZero(void *p, u32 q);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void UiTextPanel_HideById(u32 a);
 
-typedef struct { u32 pad[0x20]; u32 f0 : 1; s32 f1 : 1; u32 f2 : 1; u32 f3 : 1; s32 f4 : 1; } S;
+typedef struct { u32 pad[0x20]; u32 f0 : 1; s32 f1 : 1; u32 f2 : 1; u32 f3 : 1; s32 f4 : 1; } MenuWidgetIndexedTextPanelView;
 
-u32 MenuWidget_HandleIndexedTextPanelMessage(S *p, u32 *m)
+u32 MenuWidget_HandleIndexedTextPanelMessage(MenuWidgetIndexedTextPanelView *window, u32 *message)
 {
-    switch (m[0]) {
+    switch (message[0]) {
     case 1: {
-        u8 *d = (u8 *)m[1];
-        *(u32 *)((u8 *)p + 0x80) = 0;
-        ((u8 *)p)[0x7c] = 3;
-        ((u8 *)p)[0x84] = d[0];
+        u8 *initArgs = (u8 *)message[1];
+        *(u32 *)((u8 *)window + 0x80) = 0;
+        ((u8 *)window)[0x7c] = 3;
+        ((u8 *)window)[0x84] = initArgs[0];
         UiTextPanel_Show(1, 0x63, 0x4274, 0);
-        func_ov007_02136df4(p, ((u8 *)p)[0x84]);
-        UiObj_ShowTree(p);
+        func_ov007_02136df4(window, ((u8 *)window)[0x84]);
+        UiObj_ShowTree(window);
         break;
     }
     case 5:
-        p->f0 = 1;
+        window->f0 = 1;
         break;
     case 4:
         UiTextPanel_HideById(0x63);
         break;
     case 8:
-        if (p->f1) {
-            UiObj_HideTree(p);
-            p->f1 = 0;
+        if (window->f1) {
+            UiObj_HideTree(window);
+            window->f1 = 0;
         }
         break;
     case 6:
-        p->f3 = 1;
-        if (p->f4) {
-            UiObj_Destroy(p);
+        window->f3 = 1;
+        if (window->f4) {
+            UiObj_Destroy(window);
         }
         break;
     default:
-        Stub_ReturnZero(p, 0);
+        Stub_ReturnZero(window, 0);
         return;
     }
     return 0;
