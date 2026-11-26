@@ -9,9 +9,9 @@ typedef struct {
 extern u32 func_020f1a04(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern E *func_020f1a50(u32 i);
-extern u32 func_ov008_02136c00(u32 v, s32 sel);
+extern u32 Shop_IsItemInSellCategory(u32 v, s32 sel);
 
-u32 func_ov008_02136c9c(u16 *out, s32 sel)
+u32 Shop_CollectSellCategoryItems(u16 *out, s32 sel)
 {
     u32 i;
     u8 n;
@@ -25,7 +25,7 @@ u32 func_ov008_02136c9c(u16 *out, s32 sel)
     goto cond;
 body:
     e = func_020f1a50(i);
-    if (e->n > 0 && func_ov008_02136c00(e->id, sel) != 0) {
+    if (e->n > 0 && Shop_IsItemInSellCategory(e->id, sel) != 0) {
         out[n] = e->id;
         n++;
     }

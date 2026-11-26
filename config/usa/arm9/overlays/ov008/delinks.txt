@@ -4,11 +4,11 @@
     .data       start:0x02139b00 end:0x02139b40 kind:data align:32
     .bss        start:0x02139b40 end:0x02139d20 kind:bss align:32
 
-src/ov008/func_ov008_02137690.c:
+src/ov008/Shop_HasSelectedPreviewIngredient.c:
     complete
     .text       start:0x02137690 end:0x021376b4
 
-src/ov008/func_ov008_021376b4.c:
+src/ov008/Shop_GetPreviewIngredientBySlot.c:
     complete
     .text       start:0x021376b4 end:0x021376d0
 
@@ -28,19 +28,19 @@ src/ov008/Shop_RequestRecipeGroupHelpRefresh.c:
     complete
     .text       start:0x021336c0 end:0x021336d4
 
-src/ov008/func_ov008_02137980.c:
+src/ov008/Shop_BeginSubDisplayPreviewTransition.c:
     complete
     .text       start:0x02137980 end:0x02137aec
 
-src/ov008/func_ov008_02133034.c:
+src/ov008/Shop_SetMessageWindowText.c:
     complete
     .text       start:0x02133034 end:0x0213306c
 
-src/ov008/func_ov008_02132fc0.c:
+src/ov008/Shop_CreateMessageWindow.c:
     complete
     .text       start:0x02132fc0 end:0x02133034
 
-src/ov008/func_ov008_021349f8.c:
+src/ov008/Shop_SortRecipeIngredientIds.c:
     complete
     .text       start:0x021349f8 end:0x02134b10
 
@@ -52,11 +52,11 @@ src/ov008/Shop_AllocateSubBgIconSlots.c:
     complete
     .text       start:0x021376d0 end:0x0213770c
 
-src/ov008/func_ov008_0213770c.c:
+src/ov008/Shop_ReleaseSubBgIconSlots.c:
     complete
     .text       start:0x0213770c end:0x02137748
 
-src/ov008/func_ov008_02137748.c:
+src/ov008/Shop_QueueSubBgIconFallback.c:
     complete
     .text       start:0x02137748 end:0x02137778
 
@@ -108,7 +108,7 @@ src/ov008/Shop_HandleRecipeGroupHelpMessage.c:
     complete
     .text       start:0x02133794 end:0x02133898
 
-src/ov008/func_ov008_02138114.c:
+src/ov008/Shop_RequestSelectedIngredientDecrements.c:
     complete
     .text       start:0x02138114 end:0x02138168
 
@@ -128,7 +128,7 @@ src/ov008/Shop_RunRecipeMenuExitSequence.c:
     complete
     .text       start:0x02134ec0 end:0x02134f90
 
-src/ov008/func_ov008_02134f90.c:
+src/ov008/Shop_CloseItemSelector.c:
     complete
     .text       start:0x02134f90 end:0x02134fe0
 
@@ -152,7 +152,7 @@ src/ov008/ItemMenu_FreeAbilityPreviewContext.c:
     complete
     .text       start:0x02138db0 end:0x02138e04
 
-src/ov008/func_ov008_02138e04.c:
+src/ov008/ItemMenu_LoadAbilityPreviewResources.c:
     complete
     .text       start:0x02138e04 end:0x02138e80
 
@@ -164,7 +164,7 @@ src/ov008/ItemMenu_StartAbilityPreviewTask.c:
     complete
     .text       start:0x02138e8c end:0x02138edc
 
-src/ov008/func_ov008_02138f5c.c:
+src/ov008/ItemMenu_IsAbilityPreviewBusy.c:
     complete
     .text       start:0x02138f5c end:0x02138fb4
 
@@ -184,11 +184,11 @@ src/ov008/Shop_DrawSellItemRow.c:
     complete
     .text       start:0x02136434 end:0x0213671c
 
-src/ov008/func_ov008_02137aec.c:
+src/ov008/Shop_IsPreviewScrollStopped.c:
     complete
     .text       start:0x02137aec end:0x02137b08
 
-src/ov008/func_ov008_02137bbc.c:
+src/ov008/Shop_SetPreviewIngredientSlot.c:
     complete
     .text       start:0x02137bbc end:0x02137bdc
 
@@ -196,11 +196,11 @@ src/ov008/ItemMenu_RebuildAbilityPreview.c:
     complete
     .text       start:0x02139208 end:0x021394c4
 
-src/ov008/func_ov008_02136c00.c:
+src/ov008/Shop_IsItemInSellCategory.c:
     complete
     .text       start:0x02136c00 end:0x02136c9c
 
-src/ov008/func_ov008_02136c9c.c:
+src/ov008/Shop_CollectSellCategoryItems.c:
     complete
     .text       start:0x02136c9c end:0x02136d20
 
@@ -224,7 +224,7 @@ src/ov008/Shop_HandleRecipeGroupListMessage.c:
     complete
     .text       start:0x02133c58 end:0x02134284
 
-src/ov008/func_ov008_02138edc.c:
+src/ov008/ItemMenu_IsAbilityPreviewTaskIdle.c:
     complete
     .text       start:0x02138edc end:0x02138f08
 
@@ -248,11 +248,11 @@ src/ov008/Shop_SelectSellCategory.c:
     complete
     .text       start:0x021360d8 end:0x02136230
 
-src/ov008/func_ov008_02137b08.c:
+src/ov008/Shop_SetPreviewRecipeGroup.c:
     complete
     .text       start:0x02137b08 end:0x02137bbc
 
-src/ov008/func_ov008_021387d0.c:
+src/ov008/Shop_UpdatePreviewIngredientGroupLabels.c:
     complete
     .text       start:0x021387d0 end:0x021388b0
 
@@ -264,7 +264,7 @@ src/ov008/Shop_RunMainChoiceMenu.c:
     complete
     .text       start:0x02133234 end:0x02133634
 
-src/ov008/func_ov008_02137bdc.c:
+src/ov008/Shop_SetPreviewIngredient.c:
     complete
     .text       start:0x02137bdc end:0x02138114
 

@@ -11,7 +11,7 @@ typedef struct {
 typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } Q;
 typedef struct { u16 h[8]; } T;
 
-extern const T data_ov008_02139a4c;
+extern const T gShopRecipeGroupHelpTransitions;
 extern u32 func_02107120(void);
 extern Q *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
 extern void UiObj_SetRect(S *s, s32 a, s32 b, u32 c, u32 d);
@@ -36,7 +36,7 @@ u32 Shop_HandleRecipeGroupHelpMessage(S *s, u32 *m)
             q = UiElements_BuildFromLayout(s->x, r, 0xb, s);
         }
         UiObj_SetRect(s, q->h4, q->h6, q->h8, q->ha);
-        t = data_ov008_02139a4c;
+        t = gShopRecipeGroupHelpTransitions;
         UiObj_ConfigureTransitions(s, &t);
         s->w88 = UiElement_FindById(s->x, 10);
         s->w8c = UiElement_FindById(s->x, 11);

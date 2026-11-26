@@ -21,7 +21,7 @@ extern u32 UiDsl_SubmitLoadDescriptor(void *p);
 extern u32 func_020a5354(u32 a);
 extern u32 func_020a5278(void *p, u32 a, u32 b);
 
-void func_ov008_02138e04(void)
+void ItemMenu_LoadAbilityPreviewResources(void)
 {
     L l;
     G *g = data_ov008_02139d10;

@@ -49,7 +49,7 @@ typedef struct {
 typedef struct { u32 a; Q *p; } G;
 
 extern G gShop;
-extern T16 data_ov008_02139a9c;
+extern T16 gShopSellItemListTransitions;
 extern u8 data_0211e1ec[];
 
 extern u32 func_02107120(void);
@@ -155,7 +155,7 @@ s32 Shop_HandleSellItemListMessage(O *o, u32 *msg)
         if (o->x88 != 0) {
             *(u8 *)(o->x88 + 0xbf) = 0x4a;
         }
-        tbl = data_ov008_02139a9c;
+        tbl = gShopSellItemListTransitions;
         UiObj_ConfigureTransitions(o, &tbl);
         UiObj_ShowTree(o);
         Sound_PlayMenuEffect(0xc);

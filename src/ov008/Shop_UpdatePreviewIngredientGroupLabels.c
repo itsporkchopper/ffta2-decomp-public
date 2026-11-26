@@ -18,7 +18,7 @@ extern void Obj_DestroyById(void *p);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void func_ov008_021387d0(void)
+void Shop_UpdatePreviewIngredientGroupLabels(void)
 {
     s32 i;
     u32 id;

@@ -7,7 +7,7 @@ typedef struct {
 
 extern G *data_ov008_02139d10;
 
-u32 func_ov008_02138edc(void)
+u32 ItemMenu_IsAbilityPreviewTaskIdle(void)
 {
     G *g = data_ov008_02139d10;
     if (g == 0) {

@@ -31,7 +31,7 @@ typedef struct { u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; } Q;
 typedef struct { u16 h[8]; } T;
 
 extern u8 *gShop;
-extern const T data_ov008_02139a5c;
+extern const T gShopRecipeGroupListTransitions;
 extern void Shop_DrawRecipeGroupRow(void);
 
 extern void func_020b18dc(void *a, u32 b);
@@ -51,7 +51,7 @@ extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(X *x, u32 a, u32 b, u32 c, u32 d);
 extern void Shop_RequestRecipeGroupHelpRefresh(u32 a);
-extern void func_ov008_02137b08(u32 a);
+extern void Shop_SetPreviewRecipeGroup(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
@@ -127,7 +127,7 @@ u32 Shop_HandleRecipeGroupListMessage(S *s, u32 *m)
         if (s->x88 != 0) {
             ((u8 *)s->x88)[0xbf] = 0x4a;
         }
-        t = data_ov008_02139a5c;
+        t = gShopRecipeGroupListTransitions;
         UiObj_ConfigureTransitions(s, &t);
         UiObj_ShowTree(s);
         Sound_PlayMenuEffect(0xc);
@@ -159,7 +159,7 @@ u32 Shop_HandleRecipeGroupListMessage(S *s, u32 *m)
             G[0x1716] = v;
             *(u16 *)(G + 0x1718) = *(u16 *)(G + G[0x1715] * 0x30 + 0x334);
             Shop_RequestRecipeGroupHelpRefresh(s->w80);
-            func_ov008_02137b08(*(u16 *)(G + 0x1718));
+            Shop_SetPreviewRecipeGroup(*(u16 *)(G + 0x1718));
             Sound_PlayMenuEffect(8);
             break;
         case 0x8001:

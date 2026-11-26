@@ -6,7 +6,7 @@ extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
 extern void TransferQueue_PushAndFree(u32 a, u32 b, void *c, u32 d);
-extern void func_ov008_02137748(u32 i);
+extern void Shop_QueueSubBgIconFallback(u32 i);
 
 void Shop_QueueSubBgItemIcon(u32 idx, u32 a1)
 {
@@ -18,7 +18,7 @@ void Shop_QueueSubBgItemIcon(u32 idx, u32 a1)
     u16 *h1;
     u16 *h2;
     if (a1 == 0) {
-        func_ov008_02137748(idx);
+        Shop_QueueSubBgIconFallback(idx);
         return;
     }
     q = ItemIcon_CopyTextureAndGetPaletteIndex(buf, a1);

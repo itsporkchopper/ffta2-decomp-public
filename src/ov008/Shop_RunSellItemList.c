@@ -44,7 +44,7 @@ extern void *ResourceHeap_Alloc(u32, u32);
 extern void ResourceHeap_Free(u32, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void *UiObj_Create(u32, u32, void *, u32);
-extern u32 func_ov008_02136c9c(void *, u8);
+extern u32 Shop_CollectSellCategoryItems(void *, u8);
 extern void Shop_SetSellCategory(void *, u32);
 extern void Shop_MarkSellConfirmationItems(void);
 extern void Shop_SelectSellCategory(u32, s32);
@@ -131,7 +131,7 @@ void Shop_RunSellItemList(C *o)
     i = 7;
     goto lc0;
 lb0:
-    if (func_ov008_02136c9c(out, i) != 0) {
+    if (Shop_CollectSellCategoryItems(out, i) != 0) {
         m = (u8)i;
         gShop.p->f1b0[i] = 0;
     } else {

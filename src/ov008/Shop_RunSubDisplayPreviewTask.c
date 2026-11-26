@@ -21,11 +21,11 @@ typedef struct {
 
 extern G gShop;
 extern S data_ov008_02139b60;
-extern u32 data_ov008_02139c48[];
-extern u32 data_ov008_02139c24[];
-extern u32 data_ov008_02139bfc[];
-extern u32 data_ov008_02139bd8[];
-extern u32 data_ov008_02139bb0[];
+extern u32 gShopSubDisplayBgPaletteLoad[];
+extern u32 gShopSubDisplayBgCharacterLoad[];
+extern u32 gShopSubDisplayBgTilemapLoad[];
+extern u32 gShopSubDisplayObjPaletteLoad[];
+extern u32 gShopSubDisplaySpriteLoad[];
 extern u8 data_ov008_02139c6c[];
 
 extern void MenuGraphics_ResetSubDisplay(void);
@@ -46,7 +46,7 @@ extern void Shop_AllocateSubBgIconSlots(void);
 extern void MenuGraphics_LoadSubResourcePositions(P *p, u32 a, void *b);
 extern void Shop_UpdateSubDisplayPreviewScroll(void);
 extern void Shop_DrawSubDisplayPreviewSprites(void);
-extern void func_ov008_021387d0(void);
+extern void Shop_UpdatePreviewIngredientGroupLabels(void);
 
 void Shop_RunSubDisplayPreviewTask(P *p)
 {
@@ -54,43 +54,43 @@ void Shop_RunSubDisplayPreviewTask(P *p)
     gShop.f8 = 0;
     gShop.fc = 0;
     MenuGraphics_ResetSubDisplay();
-    MI_CpuFill8(data_ov008_02139c48, 0, 0x24);
-    data_ov008_02139c48[6] = -1;
-    data_ov008_02139c48[7] = 5;
-    MI_CpuFill8(data_ov008_02139c24, 0, 0x24);
-    data_ov008_02139c24[7] = -1;
-    MI_CpuFill8(data_ov008_02139bfc, 0, 0x28);
-    data_ov008_02139bfc[7] = -1;
-    data_ov008_02139bfc[8] = 5;
-    MI_CpuFill8(data_ov008_02139bd8, 0, 0x24);
-    data_ov008_02139bd8[6] = -1;
-    data_ov008_02139bd8[7] = 5;
-    MI_CpuFill8(data_ov008_02139bb0, 0, 0x28);
-    data_ov008_02139bb0[7] = -1;
-    data_ov008_02139bb0[8] = 5;
-    MenuGraphics_BeginResourceLoad(data_ov008_02139c48, 0x45, 2);
-    MenuGraphics_BeginResourceLoad(data_ov008_02139c24, 0x46, 2);
-    MenuGraphics_BeginResourceLoad(data_ov008_02139bfc, 0x47, 2);
-    MenuGraphics_BeginResourceLoad(data_ov008_02139bd8, 0x48, 2);
-    MenuGraphics_BeginResourceLoad(data_ov008_02139bb0, 0x49, 2);
+    MI_CpuFill8(gShopSubDisplayBgPaletteLoad, 0, 0x24);
+    gShopSubDisplayBgPaletteLoad[6] = -1;
+    gShopSubDisplayBgPaletteLoad[7] = 5;
+    MI_CpuFill8(gShopSubDisplayBgCharacterLoad, 0, 0x24);
+    gShopSubDisplayBgCharacterLoad[7] = -1;
+    MI_CpuFill8(gShopSubDisplayBgTilemapLoad, 0, 0x28);
+    gShopSubDisplayBgTilemapLoad[7] = -1;
+    gShopSubDisplayBgTilemapLoad[8] = 5;
+    MI_CpuFill8(gShopSubDisplayObjPaletteLoad, 0, 0x24);
+    gShopSubDisplayObjPaletteLoad[6] = -1;
+    gShopSubDisplayObjPaletteLoad[7] = 5;
+    MI_CpuFill8(gShopSubDisplaySpriteLoad, 0, 0x28);
+    gShopSubDisplaySpriteLoad[7] = -1;
+    gShopSubDisplaySpriteLoad[8] = 5;
+    MenuGraphics_BeginResourceLoad(gShopSubDisplayBgPaletteLoad, 0x45, 2);
+    MenuGraphics_BeginResourceLoad(gShopSubDisplayBgCharacterLoad, 0x46, 2);
+    MenuGraphics_BeginResourceLoad(gShopSubDisplayBgTilemapLoad, 0x47, 2);
+    MenuGraphics_BeginResourceLoad(gShopSubDisplayObjPaletteLoad, 0x48, 2);
+    MenuGraphics_BeginResourceLoad(gShopSubDisplaySpriteLoad, 0x49, 2);
     for (;;) {
-        if (MenuGraphics_FinishResourceLoad(data_ov008_02139c48) != 0
-            && MenuGraphics_FinishCharacterLoad(data_ov008_02139c24) != 0
-            && MenuGraphics_FinishTilemapLoad(data_ov008_02139bfc) != 0
-            && MenuGraphics_FinishResourceLoad(data_ov008_02139bd8) != 0
-            && MenuGraphics_FinishSpriteLoad(data_ov008_02139bb0) != 0) {
+        if (MenuGraphics_FinishResourceLoad(gShopSubDisplayBgPaletteLoad) != 0
+            && MenuGraphics_FinishCharacterLoad(gShopSubDisplayBgCharacterLoad) != 0
+            && MenuGraphics_FinishTilemapLoad(gShopSubDisplayBgTilemapLoad) != 0
+            && MenuGraphics_FinishResourceLoad(gShopSubDisplayObjPaletteLoad) != 0
+            && MenuGraphics_FinishSpriteLoad(gShopSubDisplaySpriteLoad) != 0) {
             break;
         }
         p->cb(1);
     }
     t = Mem_AllocByCategory(0x80, 0);
     data_ov008_02139b60.f44 = t;
-    MI_CpuCopy8(data_ov008_02139bb0[6] + 0x380, t, 0x80);
-    MenuGraphics_UploadSubBgPalette(data_ov008_02139c48);
-    MenuGraphics_UploadSubBgCharacters(data_ov008_02139c24, 0);
-    MenuGraphics_UploadSubBgTilemap(data_ov008_02139bfc, 0);
-    MenuGraphics_UploadSubObjPalette(data_ov008_02139bd8);
-    MenuGraphics_UploadSubObjTextures(data_ov008_02139bb0);
+    MI_CpuCopy8(gShopSubDisplaySpriteLoad[6] + 0x380, t, 0x80);
+    MenuGraphics_UploadSubBgPalette(gShopSubDisplayBgPaletteLoad);
+    MenuGraphics_UploadSubBgCharacters(gShopSubDisplayBgCharacterLoad, 0);
+    MenuGraphics_UploadSubBgTilemap(gShopSubDisplayBgTilemapLoad, 0);
+    MenuGraphics_UploadSubObjPalette(gShopSubDisplayObjPaletteLoad);
+    MenuGraphics_UploadSubObjTextures(gShopSubDisplaySpriteLoad);
     Shop_AllocateSubBgIconSlots();
     MenuGraphics_LoadSubResourcePositions(p, 2, data_ov008_02139c6c);
     gShop.fc = 1;
@@ -100,7 +100,7 @@ body:
     if (data_ov008_02139b60.flag0 == 1) {
         data_ov008_02139b60.flag0 = 0;
         Shop_DrawSubDisplayPreviewSprites();
-        func_ov008_021387d0();
+        Shop_UpdatePreviewIngredientGroupLabels();
     }
     p->cb(1);
 cond:

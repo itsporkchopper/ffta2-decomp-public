@@ -20,7 +20,7 @@ typedef struct {
     u32 f218;
 } M;
 
-extern const u16 data_ov008_02139a7c[8];
+extern const u16 gShopSellCategoryPanelTransitions[8];
 extern u8 *gShop[];
 
 extern u32 func_02107120(void);
@@ -74,7 +74,7 @@ u32 Shop_HandleSellCategoryPanelMessage(M *m, u32 *p)
         m->f_d0 = UiElement_FindById(SUB(m), 0x26);
         HitRects_Init(m->sub_d4);
         m->f218 = 1;
-        t = *(const T16 *)data_ov008_02139a7c;
+        t = *(const T16 *)gShopSellCategoryPanelTransitions;
         UiObj_ConfigureTransitions(m, &t);
         UiObj_ShowTree(m);
         break;

@@ -9,7 +9,7 @@ typedef struct {
 
 extern S data_ov008_02139b60;
 
-void func_ov008_02137bbc(u8 v)
+void Shop_SetPreviewIngredientSlot(u8 v)
 {
     data_ov008_02139b60.f12 = v;
     data_ov008_02139b60.flag0 = 1;

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern const u16 data_ov008_02139a6c[8];
+extern const u16 gShopRecipeSelectionTextTransitions[8];
 extern void UiObj_ConfigureTransitions(u32 a, void *b);
 extern void UiObj_ShowTree(u32 a);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
@@ -15,7 +15,7 @@ u32 Shop_HandleRecipeSelectionTextMessage(u32 a, u32 *b)
     T16 t;
     switch (*b) {
     case 1:
-        t = *(const T16 *)data_ov008_02139a6c;
+        t = *(const T16 *)gShopRecipeSelectionTextTransitions;
         UiObj_ConfigureTransitions(a, &t);
         UiObj_ShowTree(a);
         break;

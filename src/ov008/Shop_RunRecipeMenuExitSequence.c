@@ -2,7 +2,7 @@
 
 typedef struct { u32 a; u32 b; u32 c; void (*cb)(u32); } CB;
 
-extern s32 data_ov008_02139b00;
+extern s32 gShopMainMessageWindowId;
 extern u32 SaveData_GetFlag(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern void Obj_RequestCloseById(s32 a);
@@ -21,10 +21,10 @@ void Shop_RunRecipeMenuExitSequence(CB *p)
         return;
     }
     SaveData_SetFlag(0x30, 1);
-    Obj_RequestCloseById(data_ov008_02139b00);
+    Obj_RequestCloseById(gShopMainMessageWindowId);
     for (;;) {
-        if (Obj_GetStateById(data_ov008_02139b00) == 6) {
-            data_ov008_02139b00 = -1;
+        if (Obj_GetStateById(gShopMainMessageWindowId) == 6) {
+            gShopMainMessageWindowId = -1;
             break;
         }
         p->cb(1);

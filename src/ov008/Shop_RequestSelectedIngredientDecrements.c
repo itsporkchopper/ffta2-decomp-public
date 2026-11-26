@@ -7,7 +7,7 @@ typedef struct {
 extern S data_ov008_02139b60;
 extern void Inventory_AdjustQuantity(u32 a, s32 b);
 
-void func_ov008_02138114(void)
+void Shop_RequestSelectedIngredientDecrements(void)
 {
     if (data_ov008_02139b60.h[0] != 0) {
         Inventory_AdjustQuantity(data_ov008_02139b60.h[0], -1);

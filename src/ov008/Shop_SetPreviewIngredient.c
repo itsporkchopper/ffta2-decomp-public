@@ -44,7 +44,7 @@ extern void Sound_PlayMenuExtEffect(u32 v);
 extern void func_0210cdcc(u32 a, u32 b, u32 c);
 extern void MenuText_UpdateCachedMessage(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
 extern void Shop_QueueSubBgItemIcon(u32 a, u32 b);
-extern void func_ov008_021349f8(u16 *out, u16 *v);
+extern void Shop_SortRecipeIngredientIds(u16 *out, u16 *v);
 extern void Shop_QueueSubObjItemIcon(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020f2058(u32 v);
@@ -58,7 +58,7 @@ extern u32 Inventory_GetOwnedCount(u32 v);
     }
 
 #pragma opt_strength_reduction off
-void func_ov008_02137bdc(u32 a0, u32 a1)
+void Shop_SetPreviewIngredient(u32 a0, u32 a1)
 {
     /*DECL-START*/
     R *r;
@@ -118,7 +118,7 @@ body:
     {
         if (vals[i] == 0) goto next;
         if (func_020f2058(ids[i]) != 0) goto next;
-        func_ov008_021349f8(buf, vals[i]);
+        Shop_SortRecipeIngredientIds(buf, vals[i]);
         if (buf[idx] == data_ov008_02139b60.h[idx]) {
             data_ov008_02139b6d[idx] |= 1 << (cnt[i] - 1);
         }

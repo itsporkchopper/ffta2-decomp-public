@@ -32,7 +32,7 @@ typedef struct {
 
 extern S (data_ov008_02139b60);
 extern G (gShop);
-extern u32 (data_ov008_02139bb0[10]);
+extern u32 (gShopSubDisplaySpriteLoad[10]);
 extern s16 (data_ov008_02139c6c[]);
 extern u8 (data_ov008_02139b6a[]);
 extern u8 (data_ov008_02139b6d[]);
@@ -46,7 +46,7 @@ extern u32 func_020cb60c(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Shop_GetRecipeSlotIndicatorGroup(u32 a, u8 b);
 
-#define TAB ((E8 *)data_ov008_02139bb0[3])
+#define TAB ((E8 *)gShopSubDisplaySpriteLoad[3])
 #define C data_ov008_02139c6c
 #define B data_ov008_02139b60
 #define G40 gShop

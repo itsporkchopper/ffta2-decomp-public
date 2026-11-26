@@ -94,7 +94,7 @@ extern void ItemMenu_SetItemCategory(void *, s32, s32);
 extern void ItemInfo_SetItem(u32);
 extern void MenuTransition_Start(s32, void *);
 extern void ItemMenu_EnsureAbilityPreviewContext(void);
-extern void func_ov008_02138e04(void);
+extern void ItemMenu_LoadAbilityPreviewResources(void);
 extern s32 func_020e649c(void);
 extern s32 ItemMenu_PollAbilityPreviewLoads(void);
 extern u16 *Unit_GetProperty(void *, s32);
@@ -127,7 +127,7 @@ extern void *ItemData_GetRecord(u32);
 extern void MenuText_ShowModalMessage(void *, void *, s32, s32, s32, s32);
 extern void ItemMenu_OpenQuantitySelector(s32, s32);
 extern void ItemMenu_MoveCategorySelection(s32, s32);
-extern s32 func_ov008_02138f5c(void);
+extern s32 ItemMenu_IsAbilityPreviewBusy(void);
 extern void ItemMenu_SetAbilityPreviewInputEnabled(s32);
 extern void ItemInfo_RequestDetailView(s32);
 extern void ItemInfo_RequestItemTransition(u32, s32, void *);
@@ -147,7 +147,7 @@ extern s32 func_020bd270(void);
 extern void ItemMenu_SetQuantity(u8);
 extern void Sound_PlayMenuExtEffect(s32);
 extern s32 UiObj_TestRegistryAbsence(void *);
-extern s32 func_ov008_02138edc(void);
+extern s32 ItemMenu_IsAbilityPreviewTaskIdle(void);
 extern void ItemMenu_FreeAbilityPreviewContext(void);
 extern void SystemData_FreeTable(s32);
 
@@ -218,7 +218,7 @@ void ItemMenu_RunItemList(ItemMenuYieldAccess *task)
         MenuTransition_Start(5, task);
         data_02132410.f0 = 0;
         ItemMenu_EnsureAbilityPreviewContext();
-        func_ov008_02138e04();
+        ItemMenu_LoadAbilityPreviewResources();
         r4 = 1;
         WAITC(r4, func_020e649c() != 4)
         r4 = 1;
@@ -489,7 +489,7 @@ L_9524:
             ItemMenu_SetItemCategory(listPanel, (u8)data_02132410.listState->categoryIndex, 1);
             goto L_a148;
         }
-        if (data_02132410.listState->menuMode != 2 && (r5 & 0x200) && func_ov008_02138f5c() == 0) {
+        if (data_02132410.listState->menuMode != 2 && (r5 & 0x200) && ItemMenu_IsAbilityPreviewBusy() == 0) {
             ItemMenu_SetAbilityPreviewInputEnabled(0);
             if (data_02132410.f0 != 0) {
                 Sound_PlayMenuEffect(0x10);
@@ -522,7 +522,7 @@ L_9524:
         goto L_9c0c;
     L_9b78:
         if (Pad_GetPressed() & 0x200) {
-            if (func_ov008_02138f5c() == 0) {
+            if (ItemMenu_IsAbilityPreviewBusy() == 0) {
                 ItemMenu_SetAbilityPreviewInputEnabled(r11);
                 if (data_02132410.f0 != 0) {
                     Sound_PlayMenuEffect(0x10);
@@ -540,7 +540,7 @@ L_9524:
         }
         task->yieldCallback(1);
     L_9c0c:
-        if (func_ov008_02138edc() == 0) goto L_9b78;
+        if (ItemMenu_IsAbilityPreviewTaskIdle() == 0) goto L_9b78;
         UiObj_ShowTree(categoryPanel);
         UiObj_ShowTree(listPanel);
         UiObj_ShowTree(helpPanel);

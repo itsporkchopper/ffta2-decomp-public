@@ -7,7 +7,7 @@ typedef struct {
 
 extern S data_ov008_02139b60;
 
-u32 func_ov008_02137aec(void)
+u32 Shop_IsPreviewScrollStopped(void)
 {
     return data_ov008_02139b60.f4a == 0;
 }

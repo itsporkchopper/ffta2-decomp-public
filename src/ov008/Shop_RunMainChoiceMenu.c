@@ -7,9 +7,9 @@ typedef struct {
     void (*cb)(u32 a);
 } S;
 
-extern u32 data_ov008_02139b00;
+extern u32 gShopMainMessageWindowId;
 extern u16 data_ov008_02139b04[];
-extern void (*data_ov008_02139b10[])(S *s);
+extern void (*gShopMainChoiceCallbacks[])(S *s);
 
 extern void *Unit_ResolveSelector(u32 a);
 extern u32 func_020a48b0(void *object);
@@ -18,8 +18,8 @@ extern u32 UiResource_AreLoadsComplete(void);
 extern u32 func_0210a5a8(void);
 extern void func_0210a5e4(void);
 extern u32 SaveData_GetFlag(u32 a);
-extern void func_ov008_02132fc0(u32 *out, u32 a);
-extern void func_ov008_02133034(u32 *p, u32 a);
+extern void Shop_CreateMessageWindow(u32 *out, u32 a);
+extern void Shop_SetMessageWindowText(u32 *p, u32 a);
 extern void Shop_CreateMainChoiceWindow(u32 *out, u32 a);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
@@ -53,10 +53,10 @@ w0:
         s->cb(1);
         goto w0;
     }
-    data_ov008_02139b00 = -1;
+    gShopMainMessageWindowId = -1;
     if (func_0210a5a8() == 0) {
         if (SaveData_GetFlag(0x4c) == 1) {
-            func_ov008_02132fc0((u32 *)(data_ov008_02139b04 - 2), 0xc351);
+            Shop_CreateMessageWindow((u32 *)(data_ov008_02139b04 - 2), 0xc351);
             cn1 = 0;
             for (;;) {
                 pd1 = Pad_GetPressed();
@@ -69,7 +69,7 @@ w0:
                         pd1 = 1;
                     }
                 }
-                if (Obj_GetStateById(data_ov008_02139b00) == 3) {
+                if (Obj_GetStateById(gShopMainMessageWindowId) == 3) {
                     if (pd1 & 3) {
                         break;
                     }
@@ -88,25 +88,25 @@ w0:
     Shop_CreateMainChoiceWindow(&h, idx);
     for (;;) {
         idx = Obj_GetChoiceIndexById(h);
-        if (Obj_GetStateById(data_ov008_02139b00) == 3) {
+        if (Obj_GetStateById(gShopMainMessageWindowId) == 3) {
             Obj_SetCurrentById(h);
         }
         switch (Obj_GetStateById(h)) {
         case 7:
-            if (((u32 *)data_ov008_02139b10)[idx] != 0) {
-                Obj_RequestCloseById(data_ov008_02139b00);
+            if (((u32 *)gShopMainChoiceCallbacks)[idx] != 0) {
+                Obj_RequestCloseById(gShopMainMessageWindowId);
                 Obj_RequestCloseById(h);
-                while (Obj_GetStateById(data_ov008_02139b00) != 6 || Obj_GetStateById(h) != 5) {
+                while (Obj_GetStateById(gShopMainMessageWindowId) != 6 || Obj_GetStateById(h) != 5) {
                     s->cb(1);
                 }
-                data_ov008_02139b00 = -1;
+                gShopMainMessageWindowId = -1;
                 Obj_DestroyById(&h);
                 s->cb(1);
                 if (idx == 2) {
                     return 1;
                 }
-                data_ov008_02139b10[idx](s);
-                func_ov008_02132fc0((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
+                gShopMainChoiceCallbacks[idx](s);
+                Shop_CreateMessageWindow((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
                 Shop_CreateMainChoiceWindow(&h, idx);
             }
             break;
@@ -115,7 +115,7 @@ w0:
                 Sound_PlayMenuEffect(10);
             } else {
                 Obj_RequestCloseById(h);
-                func_ov008_02133034((u32 *)(data_ov008_02139b04 - 2), 0xc352);
+                Shop_SetMessageWindowText((u32 *)(data_ov008_02139b04 - 2), 0xc352);
             }
             break;
         case 5:
@@ -126,10 +126,10 @@ w0:
         default:
             if (prev != idx) {
                 if (Obj_GetStateById(h) == 3) {
-                    if (data_ov008_02139b00 == -1) {
-                        func_ov008_02132fc0((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
+                    if (gShopMainMessageWindowId == -1) {
+                        Shop_CreateMessageWindow((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
                     } else {
-                        func_ov008_02133034((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
+                        Shop_SetMessageWindowText((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
                     }
                     prev = idx;
                 }
@@ -152,17 +152,17 @@ done:
                 pd1 = 1;
             }
         }
-        if (Obj_GetStateById(data_ov008_02139b00) == 3) {
+        if (Obj_GetStateById(gShopMainMessageWindowId) == 3) {
             if ((pd1 & 3) != 0 || ++cn1 >= 0x78) {
-                Obj_RequestCloseById(data_ov008_02139b00);
+                Obj_RequestCloseById(gShopMainMessageWindowId);
                 break;
             }
         }
         s->cb(1);
     }
     for (;;) {
-        if (Obj_GetStateById(data_ov008_02139b00) == 6) {
-            data_ov008_02139b00 = -1;
+        if (Obj_GetStateById(gShopMainMessageWindowId) == 6) {
+            gShopMainMessageWindowId = -1;
             break;
         }
         s->cb(1);

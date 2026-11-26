@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_ov008_021349f8(u16 *o, u16 *i)
+void Shop_SortRecipeIngredientIds(u16 *o, u16 *i)
 {
     u32 c = i[2];
     u32 a, b;

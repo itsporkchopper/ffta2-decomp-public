@@ -20,10 +20,10 @@ extern u8 data_ov008_02139b6a[];
 
 extern R *func_020cb60c(void);
 extern u32 ItemRecipe_GetData(u16 v);
-extern void func_ov008_021349f8(u16 *out, u32 v);
+extern void Shop_SortRecipeIngredientIds(u16 *out, u32 v);
 extern u8 *func_020cb444(u32 v);
 
-void func_ov008_02137b08(u32 a)
+void Shop_SetPreviewRecipeGroup(u32 a)
 {
     R *r = func_020cb60c();
     u16 buf[4];
@@ -33,7 +33,7 @@ void func_ov008_02137b08(u32 a)
     }
     data_ov008_02139b60.flag0 = 1;
     data_ov008_02139b60.f6 = a;
-    func_ov008_021349f8(buf, ItemRecipe_GetData(r->f4));
+    Shop_SortRecipeIngredientIds(buf, ItemRecipe_GetData(r->f4));
     i = data_ov008_02139b60.f11 = 0;
     goto cond;
 body:

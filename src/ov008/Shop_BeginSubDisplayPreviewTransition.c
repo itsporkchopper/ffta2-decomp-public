@@ -20,14 +20,14 @@ extern u8 data_ov008_02139b90[];
 extern u8 data_ov008_02139ba0[];
 extern s16 data_ov008_02139c6c[];
 
-extern void func_ov008_02137bbc(s32 v);
-extern void func_ov008_02137748(u32 v);
+extern void Shop_SetPreviewIngredientSlot(s32 v);
+extern void Shop_QueueSubBgIconFallback(u32 v);
 extern void Shop_QueueSubObjItemIcon(u32 v);
 extern void Obj_DestroyById(void *p);
 extern void Bg_SetSubScroll(u32 a, u32 b, s32 c);
 extern void MenuText_UpdateCachedMessage(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
 
-void func_ov008_02137980(u32 mode)
+void Shop_BeginSubDisplayPreviewTransition(u32 mode)
 {
 #define s (&data_ov008_02139b60)
     if (s->f10 == mode) {
@@ -35,7 +35,7 @@ void func_ov008_02137980(u32 mode)
     }
     if (mode == 0) {
         s->f4a = 8;
-        func_ov008_02137bbc(-1);
+        Shop_SetPreviewIngredientSlot(-1);
         s->f0 = 0;
         s->f2 = 0;
         s->f4 = 0;
@@ -45,9 +45,9 @@ void func_ov008_02137980(u32 mode)
         s->f3c = 0;
         Obj_DestroyById(data_ov008_02139b8c);
         s->f3e = 0;
-        func_ov008_02137748(0);
-        func_ov008_02137748(1);
-        func_ov008_02137748(2);
+        Shop_QueueSubBgIconFallback(0);
+        Shop_QueueSubBgIconFallback(1);
+        Shop_QueueSubBgIconFallback(2);
         s->fd = 0;
         s->fe = 0;
         s->ff = 0;

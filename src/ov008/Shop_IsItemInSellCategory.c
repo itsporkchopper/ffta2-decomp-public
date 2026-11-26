@@ -11,7 +11,7 @@ static inline u32 inr(u32 v)
     return 0;
 }
 
-u32 func_ov008_02136c00(u32 v, s32 sel)
+u32 Shop_IsItemInSellCategory(u32 v, s32 sel)
 {
     T t = data_ov008_02139aac;
     if (inr(v) == 0) {

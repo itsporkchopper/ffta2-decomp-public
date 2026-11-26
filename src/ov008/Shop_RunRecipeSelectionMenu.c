@@ -69,13 +69,13 @@ extern W *UiObj_Create(u32 a, u32 b, void *fn, u32 d);
 extern void Shop_BuildRecipeGroupList(W *w);
 extern u32 SaveData_GetFlag(u32 a);
 extern void MenuTransition_Start(u32 a, Obj *o);
-extern void func_ov008_02137b08(u32 a);
+extern void Shop_SetPreviewRecipeGroup(u32 a);
 extern void MenuText_ShowModalMessage(Obj *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
 extern u32 UiObj_TestRegistryAbsence(void *p);
 extern void UiObj_RequestDestroy(void *p);
-extern void func_ov008_02137980(u32 a);
-extern u32 func_ov008_02137aec(void);
+extern void Shop_BeginSubDisplayPreviewTransition(u32 a);
+extern u32 Shop_IsPreviewScrollStopped(void);
 extern void Shop_BuildRecipeIngredientChoices(void);
 extern void func_0210cc20(u32 a);
 extern void func_0210ce48(void *p, u32 a);
@@ -85,13 +85,13 @@ extern void *ItemSelect_CreateWindow(u32 a, void *p);
 extern void Shop_UpdateRecipeIngredientSelectability(void *p);
 extern void func_0210cd6c(void *p, u32 a);
 extern u32 func_0210cc30(void *p);
-extern void func_ov008_02137bbc(s32 a);
+extern void Shop_SetPreviewIngredientSlot(s32 a);
 extern u32 ItemSelect_TryConsumeResult(void *p, void *ev);
 extern void Shop_RequestWindowDestroyAndWait(void **p, Obj *o);
-extern u32 func_ov008_02134f90(Obj *o, void *h);
+extern u32 Shop_CloseItemSelector(Obj *o, void *h);
 extern void Shop_UpdateRecipeSelectionTextBrightness(void);
-extern u32 func_ov008_021376b4(u32 a);
-extern void func_ov008_02137bdc(void *p, u32 a);
+extern u32 Shop_GetPreviewIngredientBySlot(u32 a);
+extern void Shop_SetPreviewIngredient(void *p, u32 a);
 extern u32 MenuText_OpenMessageWindow(u32 a, u32 b, u32 c, u32 d);
 extern u32 Shop_WaitForChoiceConfirmation(Obj *o, u32 h);
 extern u32 Obj_GetStateById(u32 h);
@@ -102,7 +102,7 @@ extern void func_02101bb0(u32 a);
 extern void ItemInfo_SetItem(u32 a);
 extern void func_020f2088(u32 a, u32 b);
 extern void func_0210a534(u32 a, u32 b);
-extern void func_ov008_02138114(void);
+extern void Shop_RequestSelectedIngredientDecrements(void);
 extern u32 func_0204bb00(u32 a, u32 b);
 extern void Text_SetPrimaryArgument(u32 a);
 extern void Sound_PlayMenuExtEffect(u32 a);
@@ -202,7 +202,7 @@ e2:
         sp14 = 0;
         MenuTransition_Start(10, o);
     } else {
-        func_ov008_02137b08(ENT(gShop->selected1715).id);
+        Shop_SetPreviewRecipeGroup(ENT(gShop->selected1715).id);
     }
     if (SaveData_GetFlag(0x45) == 0) {
         o->cb(10);
@@ -226,9 +226,9 @@ loopA:
     do {
         o->cb(1);
     } while (UiObj_TestRegistryAbsence(a) == 0 || UiObj_TestRegistryAbsence(b) == 0);
-    func_ov008_02137980(1);
+    Shop_BeginSubDisplayPreviewTransition(1);
 c5:
-    if (func_ov008_02137aec() == 0) {
+    if (Shop_IsPreviewScrollStopped() == 0) {
         o->cb(1);
         goto c5;
     }
@@ -263,7 +263,7 @@ b7:
 c7:
     if (func_0210cc30(a) == 0) goto b7;
     func_0210cd6c(a, 0);
-    func_ov008_02137bbc(gShop->group18b5);
+    Shop_SetPreviewIngredientSlot(gShop->group18b5);
     if (SaveData_GetFlag(0x45) == 0) {
         o->cb(10);
         MenuText_ShowModalMessage(o, 0, 0xc363, 1, 0, 0);
@@ -279,7 +279,7 @@ mainloop:
     if (ItemSelect_TryConsumeResult(a, &ev) != 0) {
         switch (ev.type) {
         case 1:
-            func_ov008_02137bdc(a, *(u16 *)(G + 0x1700 + 0x1a + gShop->selected18b4 * 2));
+            Shop_SetPreviewIngredient(a, *(u16 *)(G + 0x1700 + 0x1a + gShop->selected18b4 * 2));
             if (sp08 != 0 && SaveData_GetFlag(0x45) == 0) {
                 sp08 = r10;
                 func_0210cd6c(a, r10);
@@ -291,7 +291,7 @@ mainloop:
             r10 = 1;
             break;
         case 2:
-            if (func_ov008_021376b4(r10) == 0 && func_ov008_021376b4(1) == 0 && func_ov008_021376b4(2) == 0) {
+            if (Shop_GetPreviewIngredientBySlot(r10) == 0 && Shop_GetPreviewIngredientBySlot(1) == 0 && Shop_GetPreviewIngredientBySlot(2) == 0) {
                 gShop->state = r10;
                 func_0210cd6c(a, r10);
                 break;
@@ -318,7 +318,7 @@ c8:
                 gShop->group18b5 = 2;
             }
             Shop_BuildRecipeIngredientChoices();
-            func_ov008_02137bbc(gShop->group18b5);
+            Shop_SetPreviewIngredientSlot(gShop->group18b5);
             Shop_UpdateRecipeIngredientSelectability(a);
             gShop->selected18b4 = 0;
             i = 0;
@@ -356,7 +356,7 @@ c16:
             }
         }
         if (y & 0x800) {
-            func_ov008_02137bdc(a, 0);
+            Shop_SetPreviewIngredient(a, 0);
         }
     }
     Shop_UpdateRecipeSelectionTextBrightness();
@@ -367,7 +367,7 @@ c16:
     i = 0;
     t = *(u16 *)(G + 0x1700 + 0x1a + gShop->selected18b4 * 2);
     if (sp0c == 0 && r10 != 0) {
-        if (t == func_ov008_021376b4(i) || t == func_ov008_021376b4(1) || t == func_ov008_021376b4(2)) {
+        if (t == Shop_GetPreviewIngredientBySlot(i) || t == Shop_GetPreviewIngredientBySlot(1) || t == Shop_GetPreviewIngredientBySlot(2)) {
             sp0c = 1;
         }
     }
@@ -390,7 +390,7 @@ c9:
         func_0210cd6c(a, i);
         SaveData_SetFlag(0x45, 1);
         Shop_RequestWindowDestroyAndWait(&p40, o);
-        a = (void *)func_ov008_02134f90(o, a);
+        a = (void *)Shop_CloseItemSelector(o, a);
         func_02101ba0(1);
         func_02101bb0(i);
         ItemInfo_SetItem(gShop->pending18ba);
@@ -399,7 +399,7 @@ c9:
         func_02101ba0(i);
         func_020f2088(gShop->pending18ba, 1);
         func_0210a534(gShop->pending18ba, 1);
-        func_ov008_02138114();
+        Shop_RequestSelectedIngredientDecrements();
         if (gShop->pending18ba == 0xe5 || gShop->pending18ba == 0xe3) {
             SaveData_SetFlag(0x2b, 1);
         }
@@ -478,10 +478,10 @@ endloop:
     o->cb(1);
     goto mainloop;
 restart:
-    func_ov008_02137980(0);
-    func_ov008_02134f90(o, a);
+    Shop_BeginSubDisplayPreviewTransition(0);
+    Shop_CloseItemSelector(o, a);
 c14:
-    if (func_ov008_02137aec() != 0) goto top;
+    if (Shop_IsPreviewScrollStopped() != 0) goto top;
     o->cb(1);
     goto c14;
 waitA:

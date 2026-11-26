@@ -6,7 +6,7 @@ extern void func_0210cc84(void *p);
 extern u32 func_0210cd10(void *p);
 extern void func_0210cd2c(void *p);
 
-u32 func_ov008_02134f90(CB *p, void *h)
+u32 Shop_CloseItemSelector(CB *p, void *h)
 {
     if (h == 0) {
         return 0;

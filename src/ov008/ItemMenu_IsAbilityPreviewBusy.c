@@ -11,13 +11,13 @@ typedef struct {
 } G;
 
 extern G *data_ov008_02139d10;
-extern u32 func_ov008_02138edc(void);
+extern u32 ItemMenu_IsAbilityPreviewTaskIdle(void);
 
-u32 func_ov008_02138f5c(void)
+u32 ItemMenu_IsAbilityPreviewBusy(void)
 {
     G *g = data_ov008_02139d10;
     Z *z;
-    if (func_ov008_02138edc() != 0) {
+    if (ItemMenu_IsAbilityPreviewTaskIdle() != 0) {
         return 0;
     }
     if (g == 0 || (z = g->f10) == 0) {

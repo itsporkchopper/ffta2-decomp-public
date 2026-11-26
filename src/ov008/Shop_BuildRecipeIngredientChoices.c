@@ -11,7 +11,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u16 *ItemRecipe_GetData(u32 a);
 extern K *func_020cb444(u32 a);
 extern void func_0210aca0(void *p, u32 n);
-extern void func_ov008_021349f8(u16 *o, u16 *i);
+extern void Shop_SortRecipeIngredientIds(u16 *o, u16 *i);
 
 #define G gShop
 
@@ -21,7 +21,7 @@ void Shop_BuildRecipeIngredientChoices(void)
     u16 *tp; s32 i; u32 n;
     MI_CpuFill8(G + 0x171a, 0, 0x198);
     G[0x18b3] = 0;
-    func_ov008_021349f8(t, ItemRecipe_GetData(((S30 *)(G + 0x338))[G[0x1715]].h->f4));
+    Shop_SortRecipeIngredientIds(t, ItemRecipe_GetData(((S30 *)(G + 0x338))[G[0x1715]].h->f4));
     i = n = 0;
     G[0x18b6] = n;
     G[0x18b7] = n;
