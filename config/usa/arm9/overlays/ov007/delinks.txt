@@ -92,7 +92,7 @@ src/ov007/ClanPub_GetSelectedEntryIndex.c:
     complete
     .text       start:0x02135714 end:0x02135730
 
-src/ov007/func_ov007_02139e80.c:
+src/ov007/MenuWidget_HideUnitPreviewsIfDisabled.c:
     complete
     .text       start:0x02139e80 end:0x02139e98
 
@@ -204,7 +204,7 @@ src/ov007/func_ov007_021335e8.c:
     complete
     .text       start:0x021335e8 end:0x021335f8
 
-src/ov007/func_ov007_021335f8.c:
+src/ov007/ClanPub_AreSlotThresholdsMet.c:
     complete
     .text       start:0x021335f8 end:0x02133624
 
@@ -256,7 +256,7 @@ src/ov007/func_ov007_0213e70c.c:
     complete
     .text       start:0x0213e70c end:0x0213e738
 
-src/ov007/func_ov007_0213e738.c:
+src/ov007/MenuWidget_ApplyOscillatingCellOverlayPosition.c:
     complete
     .text       start:0x0213e738 end:0x0213e764
 
@@ -300,7 +300,7 @@ src/ov007/func_ov007_0213eb1c.c:
     complete
     .text       start:0x0213eb1c end:0x0213eb50
 
-src/ov007/func_ov007_0213eb50.c:
+src/ov007/MenuWidget_ApplyCellOverlayPosition.c:
     complete
     .text       start:0x0213eb50 end:0x0213eb7c
 
@@ -308,7 +308,7 @@ src/ov007/MenuWidget_StepCellOverlayPosition.c:
     complete
     .text       start:0x0213eb7c end:0x0213ebe4
 
-src/ov007/func_ov007_0213e9b8.c:
+src/ov007/MenuWidget_HandleOscillatingCellOverlayMessage.c:
     complete
     .text       start:0x0213e9b8 end:0x0213eb1c
 
@@ -340,7 +340,7 @@ src/ov007/func_ov007_02135ba8.c:
     complete
     .text       start:0x02135ba8 end:0x02135bf0
 
-src/ov007/func_ov007_0213ecf0.c:
+src/ov007/MenuWidget_HandleCellOverlayMessage.c:
     complete
     .text       start:0x0213ecf0 end:0x0213ee20
 
@@ -528,7 +528,7 @@ src/ov007/MenuWidget_DrawListRow.c:
     complete
     .text       start:0x0213751c end:0x02137724
 
-src/ov007/func_ov007_02136058.c:
+src/ov007/MenuWidget_CreateIndexedMessageHost.c:
     complete
     .text       start:0x02136058 end:0x0213608c
 
@@ -632,7 +632,7 @@ src/ov007/func_ov007_02137c84.c:
     complete
     .text       start:0x02137c84 end:0x02137cb8
 
-src/ov007/func_ov007_0213ca5c.c:
+src/ov007/MenuWidget_ConfigureCompositeMenu.c:
     complete
     .text       start:0x0213ca5c end:0x0213cbf0
 
@@ -748,7 +748,7 @@ src/ov007/ClanPub_HandleEntryHeaderMessage.c:
     complete
     .text       start:0x02133c80 end:0x02133f08
 
-src/ov007/func_ov007_0213e298.c:
+src/ov007/MenuWidget_GetEntryMessageOffset.c:
     complete
     .text       start:0x0213e298 end:0x0213e2a4
 
@@ -1052,7 +1052,7 @@ src/ov007/func_ov007_02133368.c:
     complete
     .text       start:0x02133368 end:0x021333f4
 
-src/ov007/func_ov007_02139d30.c:
+src/ov007/MenuWidget_UpdateEntryDetailMessages.c:
     complete
     .text       start:0x02139d30 end:0x02139e80
 
@@ -1072,7 +1072,7 @@ src/ov007/func_ov007_021407ac.c:
     complete
     .text       start:0x021407ac end:0x021409f0
 
-src/ov007/func_ov007_02135a68.c:
+src/ov007/MenuWidget_CreateIndexedMessageRequest.c:
     complete
     .text       start:0x02135a68 end:0x02135ba8
 
@@ -1180,6 +1180,6 @@ src/ov007/MenuWidget_DrawUnitPreviewListRow.c:
     complete
     .text       start:0x0213a70c end:0x0213ac28
 
-src/ov007/func_ov007_02139b10.c:
+src/ov007/MenuWidget_UpdateEntryGroupDisplays.c:
     complete
     .text       start:0x02139b10 end:0x02139d30
