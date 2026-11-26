@@ -344,3 +344,8 @@ verifies 20 symbol replacements and native matches in 14 C files.
 The [DGT and BSS ROM gate](main_ranked_pack001_004_full_gate.json)
 passed at `dcc7e1bc`, verifying 14 C source hashes and the original
 addresses, sizes, and linked types of 289 data exports.
+
+[Main function frontier](main_function_frontier_01_author_b1_evidence.md)
+records 17 reviewed names, including effect relocation and queue
+helpers, and three holds. The [application receipt](main_function_frontier_01_root_apply_receipt.json)
+verifies 63 identifier edits in 34 native-matched C files.

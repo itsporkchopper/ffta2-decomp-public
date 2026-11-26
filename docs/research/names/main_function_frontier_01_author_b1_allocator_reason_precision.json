@@ -1,0 +1,23 @@
+{
+  "status": "ONE_REASON_ONLY_PRECISION_NO_PAIR_CHANGE",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/early_out.tsv",
+    "sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+    "bytes": 7661
+  },
+  "final_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/out.tsv",
+    "sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+    "bytes": 7732
+  },
+  "old": "func_0208aca4",
+  "original_reason": "Opens an entry using the original incoming physical r0, obtains size through the resulting physical r0, allocates an absolute-size buffer with existing heap operands0/5/0, reads with the original signed size, closes the entry and returns the buffer. Current void-formal Open/GetSize declarations remain untouched; no failure handling or negative-size repair.",
+  "effective_reason": "Opens an entry using the original incoming physical r0, obtains size through the resulting physical r0, calls the complete allocator with operands(0,abs(size),5,0): heapId0, unused third operand5, and fourth0 selecting negative0x20 alignment, reads with the original signed size, closes the entry and returns the buffer. Current void-formal Open/GetSize declarations remain untouched; no failure handling or negative-size repair.",
+  "authority": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/heap_receiver_reuse.json",
+    "sha256": "0a4b20ec111539012bdea0c4887f8ca0f819a46d230f53439ba80503f76bcf16",
+    "bytes": 813
+  },
+  "no_heap5_or_third_operand_alignment_claim": true,
+  "source_compiler_changes": 0
+}

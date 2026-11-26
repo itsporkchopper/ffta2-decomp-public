@@ -1,0 +1,1201 @@
+{
+  "status": "EXACT2_COMPLETE_PRIOR_NATIVE_PROPOSED_CURRENT_SOURCE_REUSE",
+  "models": [
+    {
+      "owner": "BattleVisual_CreateTrackedUnitEffect",
+      "current": {
+        "path": "src/main/BattleVisual_CreateTrackedUnitEffect.c",
+        "sha256": "211fe8c022f6c1c038fdb429ab1e82f8778cb2885d75900f1a91db3c24103b2b",
+        "bytes": 1449
+      },
+      "prior_proposed": {
+        "path": "build/research/names/naming-pass1/unit_locals_09_proposed/src/main/BattleVisual_CreateTrackedUnitEffect.c",
+        "sha256": "211fe8c022f6c1c038fdb429ab1e82f8778cb2885d75900f1a91db3c24103b2b",
+        "bytes": 1449
+      },
+      "manifest_file_record": {
+        "function_symbol": "BattleVisual_CreateTrackedUnitEffect",
+        "path": "src/main/BattleVisual_CreateTrackedUnitEffect.c",
+        "base_copy": "unit_locals_09_base/src/main/BattleVisual_CreateTrackedUnitEffect.c",
+        "proposed_copy": "unit_locals_09_proposed/src/main/BattleVisual_CreateTrackedUnitEffect.c",
+        "base_sha256": "0367404288d920382f763c4d85be8deec84f43b806db67b70f22a12a3fc4850e",
+        "proposed_sha256": "211fe8c022f6c1c038fdb429ab1e82f8778cb2885d75900f1a91db3c24103b2b",
+        "base_bytes": 787,
+        "proposed_bytes": 1449,
+        "renamed_bindings": 9,
+        "identifier_token_edits": 43,
+        "bindings": [
+          {
+            "AST_id": "0x88d1528c8",
+            "kind": "TypedefDecl",
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "declaration_offset": 79,
+            "declaration_line": 3,
+            "function": null,
+            "record": null,
+            "record_AST_id": null,
+            "scope": "typedef:file",
+            "type": {
+              "qualType": "struct N"
+            },
+            "semantic_role": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0x88d152ba8",
+            "kind": "TypedefDecl",
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "declaration_offset": 118,
+            "declaration_line": 4,
+            "function": null,
+            "record": null,
+            "record_AST_id": null,
+            "scope": "typedef:file",
+            "type": {
+              "desugaredQualType": "L",
+              "qualType": "struct L"
+            },
+            "semantic_role": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0x88d153ce8",
+            "kind": "ParmVarDecl",
+            "old": "l",
+            "new": "visualState",
+            "declaration_offset": 439,
+            "declaration_line": 14,
+            "function": "BattleVisual_CreateTrackedUnitEffect",
+            "record": null,
+            "record_AST_id": null,
+            "scope": "parameter:BattleVisual_CreateTrackedUnitEffect",
+            "type": {
+              "qualType": "L *"
+            },
+            "semantic_role": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0x88d153d60",
+            "kind": "ParmVarDecl",
+            "old": "a",
+            "new": "unit",
+            "declaration_offset": 446,
+            "declaration_line": 14,
+            "function": "BattleVisual_CreateTrackedUnitEffect",
+            "record": null,
+            "record_AST_id": null,
+            "scope": "parameter:BattleVisual_CreateTrackedUnitEffect",
+            "type": {
+              "desugaredQualType": "unsigned int",
+              "qualType": "u32",
+              "typeAliasDeclId": "0x88d079e00"
+            },
+            "semantic_role": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0x88d153f50",
+            "kind": "VarDecl",
+            "old": "n",
+            "new": "effectNode",
+            "declaration_offset": 458,
+            "declaration_line": 16,
+            "function": "BattleVisual_CreateTrackedUnitEffect",
+            "record": null,
+            "record_AST_id": null,
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "type": {
+              "qualType": "N *"
+            },
+            "semantic_role": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0x88d154078",
+            "kind": "VarDecl",
+            "old": "nx",
+            "new": "nextEffectNode",
+            "declaration_offset": 476,
+            "declaration_line": 17,
+            "function": "BattleVisual_CreateTrackedUnitEffect",
+            "record": null,
+            "record_AST_id": null,
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "type": {
+              "qualType": "N *"
+            },
+            "semantic_role": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0x88d154110",
+            "kind": "VarDecl",
+            "old": "m",
+            "new": "newEffectNode",
+            "declaration_offset": 487,
+            "declaration_line": 18,
+            "function": "BattleVisual_CreateTrackedUnitEffect",
+            "record": null,
+            "record_AST_id": null,
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "type": {
+              "qualType": "N *"
+            },
+            "semantic_role": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0x88d152820",
+            "kind": "FieldDecl",
+            "old": "f10",
+            "new": "effectHandle",
+            "declaration_offset": 72,
+            "declaration_line": 3,
+            "function": null,
+            "record": "N",
+            "record_AST_id": "0x88d152548",
+            "scope": "field:N",
+            "type": {
+              "desugaredQualType": "unsigned int",
+              "qualType": "u32",
+              "typeAliasDeclId": "0x88d079e00"
+            },
+            "semantic_role": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+            "whole_declared_span": {
+              "owner": "BattleVisual_CreateTrackedUnitEffect",
+              "declaration_id": "0x88d152820",
+              "record_id": "0x88d152548",
+              "record": "N",
+              "old": "f10",
+              "new": "effectHandle",
+              "declaration_offset": 72,
+              "whole_field_type": {
+                "desugaredQualType": "unsigned int",
+                "qualType": "u32",
+                "typeAliasDeclId": "0x88d079e00"
+              },
+              "isBitfield": false,
+              "ARM_bit_offset": 128,
+              "ARM_bit_width": 32,
+              "record_bytes": 20,
+              "record_align": 4,
+              "actual_layout_header": "struct N",
+              "actual_layout_field_line": "u32 f10",
+              "whole_field_context_evidence": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+              "unknown_padding_tail_and_mixed_members_not_widened": true
+            }
+          },
+          {
+            "AST_id": "0x88d152af8",
+            "kind": "FieldDecl",
+            "old": "f4",
+            "new": "trackedEffects",
+            "declaration_offset": 112,
+            "declaration_line": 4,
+            "function": null,
+            "record": "L",
+            "record_AST_id": "0x88d152938",
+            "scope": "field:L",
+            "type": {
+              "qualType": "N *"
+            },
+            "semantic_role": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+            "whole_declared_span": {
+              "owner": "BattleVisual_CreateTrackedUnitEffect",
+              "declaration_id": "0x88d152af8",
+              "record_id": "0x88d152938",
+              "record": "L",
+              "old": "f4",
+              "new": "trackedEffects",
+              "declaration_offset": 112,
+              "whole_field_type": {
+                "qualType": "N *"
+              },
+              "isBitfield": false,
+              "ARM_bit_offset": 32,
+              "ARM_bit_width": 32,
+              "record_bytes": 8,
+              "record_align": 4,
+              "actual_layout_header": "struct (unnamed at /Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_08_hypothetical/src/main/BattleVisual_CreateTrackedUnitEffect.c:4:9)",
+              "actual_layout_field_line": "N * f4",
+              "whole_field_context_evidence": "Prunes completed tracked effects before allocating/zeroing20-byte node and creating common effect from exact unit property2 slot byte. No success/ownership extension.",
+              "unknown_padding_tail_and_mixed_members_not_widened": true
+            }
+          }
+        ],
+        "derived_edits": [
+          {
+            "offset": 35,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 46,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 72,
+            "old": "f10",
+            "new": "effectHandle",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 72,
+            "binding_AST_id": "0x88d152820",
+            "scope": "field:N",
+            "role": "declaration"
+          },
+          {
+            "offset": 79,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 109,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 112,
+            "old": "f4",
+            "new": "trackedEffects",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 112,
+            "binding_AST_id": "0x88d152af8",
+            "scope": "field:L",
+            "role": "declaration"
+          },
+          {
+            "offset": 118,
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 118,
+            "binding_AST_id": "0x88d152ba8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 181,
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 118,
+            "binding_AST_id": "0x88d152ba8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 187,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 201,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 362,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 377,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 386,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 436,
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 118,
+            "binding_AST_id": "0x88d152ba8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 439,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 439,
+            "binding_AST_id": "0x88d153ce8",
+            "scope": "parameter:BattleVisual_CreateTrackedUnitEffect",
+            "role": "declaration"
+          },
+          {
+            "offset": 446,
+            "old": "a",
+            "new": "unit",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 446,
+            "binding_AST_id": "0x88d153d60",
+            "scope": "parameter:BattleVisual_CreateTrackedUnitEffect",
+            "role": "declaration"
+          },
+          {
+            "offset": 455,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 458,
+            "old": "n",
+            "new": "effectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 458,
+            "binding_AST_id": "0x88d153f50",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "declaration"
+          },
+          {
+            "offset": 462,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 439,
+            "binding_AST_id": "0x88d153ce8",
+            "scope": "parameter:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 465,
+            "old": "f4",
+            "new": "trackedEffects",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 112,
+            "binding_AST_id": "0x88d152af8",
+            "scope": "field:L",
+            "role": "MemberExpr"
+          },
+          {
+            "offset": 473,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 476,
+            "old": "nx",
+            "new": "nextEffectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 476,
+            "binding_AST_id": "0x88d154078",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "declaration"
+          },
+          {
+            "offset": 484,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 79,
+            "binding_AST_id": "0x88d1528c8",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 487,
+            "old": "m",
+            "new": "newEffectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 487,
+            "binding_AST_id": "0x88d154110",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "declaration"
+          },
+          {
+            "offset": 515,
+            "old": "nx",
+            "new": "nextEffectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 476,
+            "binding_AST_id": "0x88d154078",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 520,
+            "old": "n",
+            "new": "effectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 458,
+            "binding_AST_id": "0x88d153f50",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 551,
+            "old": "n",
+            "new": "effectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 458,
+            "binding_AST_id": "0x88d153f50",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 554,
+            "old": "f10",
+            "new": "effectHandle",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 72,
+            "binding_AST_id": "0x88d152820",
+            "scope": "field:N",
+            "role": "MemberExpr"
+          },
+          {
+            "offset": 579,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 439,
+            "binding_AST_id": "0x88d153ce8",
+            "scope": "parameter:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 582,
+            "old": "n",
+            "new": "effectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 458,
+            "binding_AST_id": "0x88d153f50",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 590,
+            "old": "n",
+            "new": "effectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 458,
+            "binding_AST_id": "0x88d153f50",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 594,
+            "old": "nx",
+            "new": "nextEffectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 476,
+            "binding_AST_id": "0x88d154078",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 612,
+            "old": "n",
+            "new": "effectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 458,
+            "binding_AST_id": "0x88d153f50",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 635,
+            "old": "m",
+            "new": "newEffectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 487,
+            "binding_AST_id": "0x88d154110",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 681,
+            "old": "m",
+            "new": "newEffectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 487,
+            "binding_AST_id": "0x88d154110",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 698,
+            "old": "m",
+            "new": "newEffectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 487,
+            "binding_AST_id": "0x88d154110",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 701,
+            "old": "f10",
+            "new": "effectHandle",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 72,
+            "binding_AST_id": "0x88d152820",
+            "scope": "field:N",
+            "role": "MemberExpr"
+          },
+          {
+            "offset": 742,
+            "old": "a",
+            "new": "unit",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 446,
+            "binding_AST_id": "0x88d153d60",
+            "scope": "parameter:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 754,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 439,
+            "binding_AST_id": "0x88d153ce8",
+            "scope": "parameter:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 757,
+            "old": "f4",
+            "new": "trackedEffects",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 112,
+            "binding_AST_id": "0x88d152af8",
+            "scope": "field:L",
+            "role": "MemberExpr"
+          },
+          {
+            "offset": 774,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 439,
+            "binding_AST_id": "0x88d153ce8",
+            "scope": "parameter:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 777,
+            "old": "f4",
+            "new": "trackedEffects",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 112,
+            "binding_AST_id": "0x88d152af8",
+            "scope": "field:L",
+            "role": "MemberExpr"
+          },
+          {
+            "offset": 781,
+            "old": "m",
+            "new": "newEffectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 487,
+            "binding_AST_id": "0x88d154110",
+            "scope": "local:BattleVisual_CreateTrackedUnitEffect",
+            "role": "DeclRefExpr"
+          }
+        ],
+        "linked_RecordDecl_tags": [
+          {
+            "owner": "BattleVisual_CreateTrackedUnitEffect",
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "typedef_AST_id": "0x88d1528c8",
+            "typedef_old": "N",
+            "typedef_declaration_offset": 79,
+            "RecordDecl_AST_id": "0x88d152548",
+            "record_declaration_offset": 35,
+            "definition_RecordDecl_AST_id": "0x88d152548",
+            "record_is_definition": true,
+            "declaration_context": "0x88d079008",
+            "previousDecl": null,
+            "ownedTagDecl_RecordType_links": [
+              {
+                "edge": "ownedTagDecl",
+                "parent_kind": "ElaboratedType",
+                "record_id": "0x88d152548"
+              },
+              {
+                "edge": "decl",
+                "parent_kind": "RecordType",
+                "record_id": "0x88d152548"
+              }
+            ],
+            "exact_redeclaration_edges": [],
+            "separate_from_primary_binding_rows": true
+          }
+        ],
+        "typedef_token_context_proof": [
+          {
+            "typedef_AST_id": "0x88d1528c8",
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "actual_ownedTagDecl_RecordType_links": [
+              {
+                "edge": "ownedTagDecl",
+                "parent_kind": "ElaboratedType",
+                "record_id": "0x88d152548"
+              },
+              {
+                "edge": "decl",
+                "parent_kind": "RecordType",
+                "record_id": "0x88d152548"
+              }
+            ],
+            "associated_tag_spellings": [
+              "N"
+            ],
+            "exact_redeclaration_edges": [],
+            "no_unrelated_same_spelling_declarations": true
+          },
+          {
+            "typedef_AST_id": "0x88d152ba8",
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "actual_ownedTagDecl_RecordType_links": [
+              {
+                "edge": "ownedTagDecl",
+                "parent_kind": "ElaboratedType",
+                "record_id": "0x88d152938"
+              },
+              {
+                "edge": "decl",
+                "parent_kind": "RecordType",
+                "record_id": "0x88d152938"
+              }
+            ],
+            "associated_tag_spellings": [],
+            "exact_redeclaration_edges": [],
+            "no_unrelated_same_spelling_declarations": true
+          }
+        ],
+        "macro_definitions_byte_exact": true,
+        "macro_definition_identifier_edits": 0,
+        "authorized_macro_private_identifier_edits": [],
+        "all_other_macro_bytes_names_formals_operators_constants_labels_captures_exact": true
+      },
+      "native_record": {
+        "owner": "BattleVisual_CreateTrackedUnitEffect",
+        "expected": "MATCH BattleVisual_CreateTrackedUnitEffect (0x84 bytes)",
+        "exit_code": 0,
+        "matched": true,
+        "log": "build/research/names/naming-pass1/landing39_unit_native_receipt/BattleVisual_CreateTrackedUnitEffect.log",
+        "log_sha256": "70561af796391289a07a228ca4fcfbb5f94b2d77c59b90551e7f172517636a32"
+      }
+    },
+    {
+      "owner": "BattleVisual_ClearTrackedUnitEffects",
+      "current": {
+        "path": "src/main/BattleVisual_ClearTrackedUnitEffects.c",
+        "sha256": "3a6d95dcef8f898628d300cf7280b52b4e1aa87762110c25bcb10c3633455414",
+        "bytes": 631
+      },
+      "prior_proposed": {
+        "path": "build/research/names/naming-pass1/unit_locals_09_proposed/src/main/BattleVisual_ClearTrackedUnitEffects.c",
+        "sha256": "3a6d95dcef8f898628d300cf7280b52b4e1aa87762110c25bcb10c3633455414",
+        "bytes": 631
+      },
+      "manifest_file_record": {
+        "function_symbol": "BattleVisual_ClearTrackedUnitEffects",
+        "path": "src/main/BattleVisual_ClearTrackedUnitEffects.c",
+        "base_copy": "unit_locals_09_base/src/main/BattleVisual_ClearTrackedUnitEffects.c",
+        "proposed_copy": "unit_locals_09_proposed/src/main/BattleVisual_ClearTrackedUnitEffects.c",
+        "base_sha256": "e9c178d2fe51bd61bec25613ead7566483db398c63e481f72379349891ebb9c2",
+        "proposed_sha256": "3a6d95dcef8f898628d300cf7280b52b4e1aa87762110c25bcb10c3633455414",
+        "base_bytes": 324,
+        "proposed_bytes": 631,
+        "renamed_bindings": 6,
+        "identifier_token_edits": 20,
+        "bindings": [
+          {
+            "AST_id": "0xc29192828",
+            "kind": "TypedefDecl",
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "declaration_offset": 73,
+            "declaration_line": 3,
+            "function": null,
+            "record": null,
+            "record_AST_id": null,
+            "scope": "typedef:file",
+            "type": {
+              "desugaredQualType": "N",
+              "qualType": "struct N"
+            },
+            "semantic_role": "d1ac allocates20-byte linked nodes,stores common-effect handle at+10 and appends to state+4;these consumers test/release/unlink/free the same nodes.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0xc29192b38",
+            "kind": "TypedefDecl",
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "declaration_offset": 112,
+            "declaration_line": 4,
+            "function": null,
+            "record": null,
+            "record_AST_id": null,
+            "scope": "typedef:file",
+            "type": {
+              "desugaredQualType": "L",
+              "qualType": "struct L"
+            },
+            "semantic_role": "d1ac allocates20-byte linked nodes,stores common-effect handle at+10 and appends to state+4;these consumers test/release/unlink/free the same nodes.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0xc29192f38",
+            "kind": "ParmVarDecl",
+            "old": "l",
+            "new": "visualState",
+            "declaration_offset": 201,
+            "declaration_line": 8,
+            "function": "BattleVisual_ClearTrackedUnitEffects",
+            "record": null,
+            "record_AST_id": null,
+            "scope": "parameter:BattleVisual_ClearTrackedUnitEffects",
+            "type": {
+              "qualType": "L *"
+            },
+            "semantic_role": "d1ac allocates20-byte linked nodes,stores common-effect handle at+10 and appends to state+4;these consumers test/release/unlink/free the same nodes.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0xc29193128",
+            "kind": "VarDecl",
+            "old": "n",
+            "new": "effectNode",
+            "declaration_offset": 213,
+            "declaration_line": 10,
+            "function": "BattleVisual_ClearTrackedUnitEffects",
+            "record": null,
+            "record_AST_id": null,
+            "scope": "local:BattleVisual_ClearTrackedUnitEffects",
+            "type": {
+              "qualType": "N *"
+            },
+            "semantic_role": "d1ac allocates20-byte linked nodes,stores common-effect handle at+10 and appends to state+4;these consumers test/release/unlink/free the same nodes.",
+            "whole_declared_span": null
+          },
+          {
+            "AST_id": "0xc29192780",
+            "kind": "FieldDecl",
+            "old": "f10",
+            "new": "effectHandle",
+            "declaration_offset": 66,
+            "declaration_line": 3,
+            "function": null,
+            "record": "N",
+            "record_AST_id": "0xc29192548",
+            "scope": "field:N",
+            "type": {
+              "desugaredQualType": "unsigned int",
+              "qualType": "u32",
+              "typeAliasDeclId": "0xc290d9e00"
+            },
+            "semantic_role": "d1ac allocates20-byte linked nodes,stores common-effect handle at+10 and appends to state+4;these consumers test/release/unlink/free the same nodes.",
+            "whole_declared_span": {
+              "owner": "BattleVisual_ClearTrackedUnitEffects",
+              "declaration_id": "0xc29192780",
+              "record_id": "0xc29192548",
+              "record": "N",
+              "old": "f10",
+              "new": "effectHandle",
+              "declaration_offset": 66,
+              "whole_field_type": {
+                "desugaredQualType": "unsigned int",
+                "qualType": "u32",
+                "typeAliasDeclId": "0xc290d9e00"
+              },
+              "isBitfield": false,
+              "ARM_bit_offset": 128,
+              "ARM_bit_width": 32,
+              "record_bytes": 20,
+              "record_align": 4,
+              "actual_layout_header": "struct (unnamed at /Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_08_hypothetical/src/main/BattleVisual_ClearTrackedUnitEffects.c:3:9)",
+              "actual_layout_field_line": "u32 f10",
+              "whole_field_context_evidence": "d1ac allocates20-byte linked nodes,stores common-effect handle at+10 and appends to state+4;these consumers test/release/unlink/free the same nodes.",
+              "unknown_padding_tail_and_mixed_members_not_widened": true
+            }
+          },
+          {
+            "AST_id": "0xc29192a88",
+            "kind": "FieldDecl",
+            "old": "f4",
+            "new": "trackedEffects",
+            "declaration_offset": 106,
+            "declaration_line": 4,
+            "function": null,
+            "record": "L",
+            "record_AST_id": "0xc29192898",
+            "scope": "field:L",
+            "type": {
+              "qualType": "N *"
+            },
+            "semantic_role": "d1ac allocates20-byte linked nodes,stores common-effect handle at+10 and appends to state+4;these consumers test/release/unlink/free the same nodes.",
+            "whole_declared_span": {
+              "owner": "BattleVisual_ClearTrackedUnitEffects",
+              "declaration_id": "0xc29192a88",
+              "record_id": "0xc29192898",
+              "record": "L",
+              "old": "f4",
+              "new": "trackedEffects",
+              "declaration_offset": 106,
+              "whole_field_type": {
+                "qualType": "N *"
+              },
+              "isBitfield": false,
+              "ARM_bit_offset": 32,
+              "ARM_bit_width": 32,
+              "record_bytes": 8,
+              "record_align": 4,
+              "actual_layout_header": "struct (unnamed at /Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/unit_extra_08_hypothetical/src/main/BattleVisual_ClearTrackedUnitEffects.c:4:9)",
+              "actual_layout_field_line": "N * f4",
+              "whole_field_context_evidence": "d1ac allocates20-byte linked nodes,stores common-effect handle at+10 and appends to state+4;these consumers test/release/unlink/free the same nodes.",
+              "unknown_padding_tail_and_mixed_members_not_widened": true
+            }
+          }
+        ],
+        "derived_edits": [
+          {
+            "offset": 66,
+            "old": "f10",
+            "new": "effectHandle",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 66,
+            "binding_AST_id": "0xc29192780",
+            "scope": "field:N",
+            "role": "declaration"
+          },
+          {
+            "offset": 73,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 73,
+            "binding_AST_id": "0xc29192828",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 103,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 73,
+            "binding_AST_id": "0xc29192828",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 106,
+            "old": "f4",
+            "new": "trackedEffects",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 106,
+            "binding_AST_id": "0xc29192a88",
+            "scope": "field:L",
+            "role": "declaration"
+          },
+          {
+            "offset": 112,
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 112,
+            "binding_AST_id": "0xc29192b38",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 142,
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 112,
+            "binding_AST_id": "0xc29192b38",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 148,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 73,
+            "binding_AST_id": "0xc29192828",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 198,
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 112,
+            "binding_AST_id": "0xc29192b38",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 201,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 201,
+            "binding_AST_id": "0xc29192f38",
+            "scope": "parameter:BattleVisual_ClearTrackedUnitEffects",
+            "role": "declaration"
+          },
+          {
+            "offset": 210,
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "binding_kind": "TypedefDecl",
+            "binding_declaration_offset": 73,
+            "binding_AST_id": "0xc29192828",
+            "scope": "typedef:file",
+            "role": "unique_typedef_or_exact_associated_tag_type_use"
+          },
+          {
+            "offset": 213,
+            "old": "n",
+            "new": "effectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 213,
+            "binding_AST_id": "0xc29193128",
+            "scope": "local:BattleVisual_ClearTrackedUnitEffects",
+            "role": "declaration"
+          },
+          {
+            "offset": 217,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 201,
+            "binding_AST_id": "0xc29192f38",
+            "scope": "parameter:BattleVisual_ClearTrackedUnitEffects",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 220,
+            "old": "f4",
+            "new": "trackedEffects",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 106,
+            "binding_AST_id": "0xc29192a88",
+            "scope": "field:L",
+            "role": "MemberExpr"
+          },
+          {
+            "offset": 263,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 201,
+            "binding_AST_id": "0xc29192f38",
+            "scope": "parameter:BattleVisual_ClearTrackedUnitEffects",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 266,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 201,
+            "binding_AST_id": "0xc29192f38",
+            "scope": "parameter:BattleVisual_ClearTrackedUnitEffects",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 269,
+            "old": "f4",
+            "new": "trackedEffects",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 106,
+            "binding_AST_id": "0xc29192a88",
+            "scope": "field:L",
+            "role": "MemberExpr"
+          },
+          {
+            "offset": 278,
+            "old": "n",
+            "new": "effectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 213,
+            "binding_AST_id": "0xc29193128",
+            "scope": "local:BattleVisual_ClearTrackedUnitEffects",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 282,
+            "old": "l",
+            "new": "visualState",
+            "binding_kind": "ParmVarDecl",
+            "binding_declaration_offset": 201,
+            "binding_AST_id": "0xc29192f38",
+            "scope": "parameter:BattleVisual_ClearTrackedUnitEffects",
+            "role": "DeclRefExpr"
+          },
+          {
+            "offset": 285,
+            "old": "f4",
+            "new": "trackedEffects",
+            "binding_kind": "FieldDecl",
+            "binding_declaration_offset": 106,
+            "binding_AST_id": "0xc29192a88",
+            "scope": "field:L",
+            "role": "MemberExpr"
+          },
+          {
+            "offset": 303,
+            "old": "n",
+            "new": "effectNode",
+            "binding_kind": "VarDecl",
+            "binding_declaration_offset": 213,
+            "binding_AST_id": "0xc29193128",
+            "scope": "local:BattleVisual_ClearTrackedUnitEffects",
+            "role": "DeclRefExpr"
+          }
+        ],
+        "linked_RecordDecl_tags": [],
+        "typedef_token_context_proof": [
+          {
+            "typedef_AST_id": "0xc29192828",
+            "old": "N",
+            "new": "TrackedUnitEffectNodeAccess",
+            "actual_ownedTagDecl_RecordType_links": [
+              {
+                "edge": "ownedTagDecl",
+                "parent_kind": "ElaboratedType",
+                "record_id": "0xc29192548"
+              },
+              {
+                "edge": "decl",
+                "parent_kind": "RecordType",
+                "record_id": "0xc29192548"
+              }
+            ],
+            "associated_tag_spellings": [],
+            "exact_redeclaration_edges": [],
+            "no_unrelated_same_spelling_declarations": true
+          },
+          {
+            "typedef_AST_id": "0xc29192b38",
+            "old": "L",
+            "new": "TrackedUnitEffectsAccess",
+            "actual_ownedTagDecl_RecordType_links": [
+              {
+                "edge": "ownedTagDecl",
+                "parent_kind": "ElaboratedType",
+                "record_id": "0xc29192898"
+              },
+              {
+                "edge": "decl",
+                "parent_kind": "RecordType",
+                "record_id": "0xc29192898"
+              }
+            ],
+            "associated_tag_spellings": [],
+            "exact_redeclaration_edges": [],
+            "no_unrelated_same_spelling_declarations": true
+          }
+        ],
+        "macro_definitions_byte_exact": true,
+        "macro_definition_identifier_edits": 0,
+        "authorized_macro_private_identifier_edits": [],
+        "all_other_macro_bytes_names_formals_operators_constants_labels_captures_exact": true
+      },
+      "native_record": {
+        "owner": "BattleVisual_ClearTrackedUnitEffects",
+        "expected": "MATCH BattleVisual_ClearTrackedUnitEffects (0x28 bytes)",
+        "exit_code": 0,
+        "matched": true,
+        "log": "build/research/names/naming-pass1/landing39_unit_native_receipt/BattleVisual_ClearTrackedUnitEffects.log",
+        "log_sha256": "2ac9b208288d933c68c0f3479450cf13e85ba7aa643392cc6d45998a940d1c05"
+      }
+    }
+  ],
+  "manifest": {
+    "path": "build/research/names/naming-pass1/unit_locals_09_manifest.json",
+    "sha256": "3791de1b0695a5a507ffe916354a5238c10a0c6302fbd075f5d5fcb6e2330829",
+    "bytes": 1139115
+  },
+  "native_receipt": {
+    "path": "build/research/names/naming-pass1/landing39_unit_native_receipt.json",
+    "sha256": "98f203d4e3b54fd02aa06205720752a6bc0e8a9d271d7335250ace2836931291",
+    "bytes": 8425
+  },
+  "frozen_author204_unchanged": true,
+  "additional_model_count": 2,
+  "total_complete_semantic_models_if_included": 40,
+  "new_compiler_native_calls": 0,
+  "initial_metadata_lookup_precision": {
+    "actual_chunk": "c01fd6",
+    "exit_code": 1,
+    "guard": "looked for function/owner instead of actual function_symbol field; stopped before copying any files or compiler; corrected only metadata lookup"
+  }
+}

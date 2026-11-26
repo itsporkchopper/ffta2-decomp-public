@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "approved": "EXACT17_MAIN_OPERATION_FUNCTION_IDENTIFIER_ALIASES_ONLY",
+  "author_metadata_sha256": "f6434e03e3ae29802ced5ce88bd68713a6cff45cba5575f126ae60e18d182c1b",
+  "author_inventory_sha256": "b89eedaa91f98aa63f465dede3710a834c2b08ca0eeb961754ef71b8a1238568",
+  "original_early_table_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+  "reviewed_table_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+  "accepted_table_sha256": "0f9bcd247b4ee8fbc8b874887ef9a50b9bc05e09bc201816afee52c339eca276",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/independent_review8/reviewed.tsv",
+    "sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+    "bytes": 7732
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/independent_review8/accepted.tsv",
+    "sha256": "0f9bcd247b4ee8fbc8b874887ef9a50b9bc05e09bc201816afee52c339eca276",
+    "bytes": 6845
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/independent_review8/held.tsv",
+    "sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+    "bytes": 887
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/independent_review8/proofs.json",
+    "sha256": "e9385132be0d82e588e284aabe596a8231fe267cedc290cd1c10b4a26b280994",
+    "bytes": 2779
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/independent_review8/requirements.json",
+    "sha256": "a3f5ad423e31047b999b561b7b48c9f1ecbd5b6db353ad1649dcec4b5c414c67",
+    "bytes": 5977
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/independent_review8/report.md",
+    "sha256": "e700bcaef4d323a022487f83cce9234df62acead545f5d3df83b2bf569ca0da0",
+    "bytes": 1376
+  },
+  "keep": 17,
+  "hold": 3,
+  "pair_fixes": 0,
+  "author_allocator_reason_precision": 1,
+  "additional_peer_reason_fixes": 0,
+  "author_artifacts": 204,
+  "author_complete_models": 38,
+  "separate_exact_prior_tracked_callers": 2,
+  "original_images": 21,
+  "qualified_author_outgoing": 200,
+  "qualified_cohort20_incoming": 40,
+  "C_files": 34,
+  "C_identifier_edits": 63,
+  "moves": 17,
+  "config_identifier_edits_each": 17,
+  "no_production_application_or_gate_claim": true,
+  "independent_compiler_native_DSD_Git_cache_or_production_actions": 0
+}

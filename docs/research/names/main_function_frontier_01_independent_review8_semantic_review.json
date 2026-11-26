@@ -1,0 +1,32 @@
+{
+  "status": "PASS17_FINAL_NAMES_REASONS_THREE_HOLDS",
+  "blind": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/independent_review8/blind_contracts.json",
+    "sha256": "8249c24808c1079c40539b5a5e36f545bbba9bbf1dd3bd42a799c1fecce9f61d",
+    "bytes": 91285
+  },
+  "author_complete_models38": 38,
+  "separate_exact_prior_tracked_callers2": 2,
+  "total_complete_models_read40": 40,
+  "findings": [
+    "All17 final spellings describe complete source operations; three holds remain raw scene-table word+8, event byte39 and battle-slot metric35. Fresh Scene_UpdateTask consumes scene words0/+4 only; no semantic label for+8 follows.",
+    "FileEntry_LoadAllocatedBlocking preserves physical incomingr0 into zero-formal Open and the returned handle into zero-formal GetSize. Exact allocator is heapId0, absolute signed size, unused third5 and fourth0\u2192negative0x20 alignment. Read uses original signed size. Final reason correctly removes ambiguous heap-operands wording without changing a name.",
+    "ItemInfo_RequestItemTransition names selected-item write and conditional request only. Raw+28 gate, signed16 item write, state+8 mode7/f choice, busy/direct/task behavior remain. The old compatibility-view category hold is retained verbatim and is not asserted resolved.",
+    "Palette override pointer/copy/refresh/invalidation preserves getter early0/uninitialized-out behavior and raw ownership. Tint reads source into customdestination only on bytecount/2 and pointer gate, with full additive/clamp/blend receiver semantics and no global palette ownership.",
+    "Unit actor removal occurs only after successful actor lookup and release; no unconditional unit removal. Tracked effect node release/list unlink/free is independently closed by two exact prior native-backed creator/clearer bodies: unit-property2-derived handle at+10, list atowner+4. No all-effects or complete effect-playback claim.",
+    "Animation helper may queue only belowff and always yields once before all-queue/missing-context test. Queue emptiness is not whole animation completion. Transfer-state initialization retains122cclear/two80capacities/four reset fields and missing allocation guard.",
+    "Event opcode table establishes LearnUnitAbility callback domain, with exact selector/LEability/ranges/ffskip/f000packing/return10 preserved. Initial SystemData load is exactly12 existing indices with raw load modes and loaded/pending bypass, not every table or synchronous-completion guarantee.",
+    "EFX relocation names identify actual numeric byte222 dispatch kinds2/3/5/6 and complete exact channel/vector operations, not geometry or asset subtypes. Kind5/6 remain distinct despite identical code structure. Kind3 preserves omitted common-table operand and physicalr1 forwarding.",
+    "Randomized EFX initialization is exact elementkinda2 commoninit/positionrefresh/two randomized pairs with raw strideD8 and zero-domain fallback. No units, particle taxonomy or positive-bound invariant.",
+    "Layer resource change preserves same-resource earlysuccess without animationID comparison, raw20000000single/allpaths,0/-1 pending/release/reset behavior. Object cleared-buffer operation is exact type3 cleanup/queue action with raw0..3selector map and existing uninitialized invalidmode behavior; caller owns remaining object destruction."
+  ],
+  "name_fixes": 0,
+  "additional_peer_reason_fixes": 0,
+  "author_final_allocator_reason_precision": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/allocator_reason_precision.json",
+    "sha256": "143b764ea56b54fa9181daa6349b638775357f287541450193fe24b3bb0ff850",
+    "bytes": 1682
+  },
+  "ABI_types_private_bindings_flags_and_original_bugs_unchanged": true,
+  "no_game_text_assets_or_payload_emitted": true
+}

@@ -1,0 +1,15 @@
+{
+  "status": "READ_ONLY_PEER_CHECKS_FIRST_EXECUTION_PASS_NO_COMPILER_REPLAY",
+  "blind_actual_chunk": "726d00",
+  "blind_exit_code": 0,
+  "selected_actual_session": 15329,
+  "selected_exit_code": 0,
+  "selected_log": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/independent_review8/final_check_run.log",
+    "sha256": "92c1dca57d35cea0210fe92fb5bdf494814559db9a412b0f2902bb45fe2c0a28",
+    "bytes": 110
+  },
+  "metadata_discovery": "Inline schema probe requested keys() on actual ABI-window list and stopped after printing metadata. Correct list schema used by successful full checker; no source/body/compiler variant.",
+  "extra_author_guard": "Separate ba41a0b6 tracked-caller addendum truthfully preserves its metadata-only function_symbol lookup stop and completed no-native reuse. Frozen204 author artifacts remain exact.",
+  "compiler_native_DSD_Git_cache_or_production_actions": 0
+}

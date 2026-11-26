@@ -1,0 +1,19 @@
+{
+  "status": "EXACT_PRIOR_NATIVE_RECEIVER_CURRENT_HASH",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/receivers/receipt.json",
+    "sha256": "ed370896b1006160ed54d021aa43714b688a8a4a35e8991f948c231c4af2971b"
+  },
+  "model": {
+    "owner": "Mem_AllocFromHeap",
+    "source_path": "src/main/Mem_AllocFromHeap.c",
+    "sha256": "640b7801e710636bb6094c14606ee2d0d8966ef8db1e035fda0cfd4026912259",
+    "log": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/receivers/Mem_AllocFromHeap.txt",
+    "log_sha256": "de5b4fb5d9987cf3ee8d0d20e6e665213aa1059453474fda12d02c09b98081d1",
+    "exit_code": 0,
+    "matched": true
+  },
+  "current_source_exact": true,
+  "record_selection": "Mem_AllocFromHeap only; Task_Create not a new model",
+  "new_native_calls": 0
+}

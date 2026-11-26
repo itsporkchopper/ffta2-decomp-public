@@ -25,7 +25,8 @@ Landed coverage is 3917/9961 named symbols, 3892 registry entries,
 bindings across 56 maps.
 
 Pack001 retains 31 exact prefix questions and Pack004 has eight holds.
-The main function worklist has 17 approved names and three holds.
+The main function worklist has 17 applied aliases and 34 native matches
+(c4e760f6), with three holds. Its ROM gate is pending.
 Battle script scope has 144 names and 417 scratch edits verified in
 31 C files (6a0c22af). Final independent scratch review is underway.
 Another scope pass has 632 declarations from 14 ItemInfo/heap owners.

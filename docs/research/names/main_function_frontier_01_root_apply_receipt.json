@@ -1,0 +1,489 @@
+{
+  "base_head": "1b7613132479f0556e51a000f3da4191375b5cfc",
+  "input_pins": {
+    "build/research/names/naming-pass1/main_function_frontier_01/independent_review8/reviewed.tsv": {
+      "table": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+      "verdict": "ddea8f0ec6b450f60c7ed79a9baa910741548861a2fc8b6a3e3f506b94e1ce19"
+    }
+  },
+  "accepted_sha256": "0f9bcd247b4ee8fbc8b874887ef9a50b9bc05e09bc201816afee52c339eca276",
+  "aliases": 17,
+  "moved": {
+    "src/main/func_0202bf98.c": "src/main/EfxNodeResource_RelocateKind2Tables.c",
+    "src/main/func_0202bfec.c": "src/main/EfxNodeResource_RelocateKind5Tables.c",
+    "src/main/func_0202c04c.c": "src/main/EfxNodeResource_RelocateKind6Tables.c",
+    "src/main/func_02030104.c": "src/main/EfxNodeResource_RelocateKind3Tables.c",
+    "src/main/func_02031c98.c": "src/main/EfxElement_InitializeRandomizedState.c",
+    "src/main/func_0203dde0.c": "src/main/SpriteAnim_RequestLayerResourceChange.c",
+    "src/main/func_02040580.c": "src/main/SpriteAnim_SetPaletteOverrideBuffer.c",
+    "src/main/func_020405dc.c": "src/main/SpriteAnim_TintPaletteOverride.c",
+    "src/main/func_020530a8.c": "src/main/Obj_QueueClearedTransferBuffers.c",
+    "src/main/func_0206d7b8.c": "src/main/UnitActor_ReleaseAndRemoveUnit.c",
+    "src/main/func_0207d114.c": "src/main/BattleVisual_ReleaseTrackedUnitEffectNode.c",
+    "src/main/func_02080e44.c": "src/main/BattleVisual_QueueAnimationAndWaitForQueues.c",
+    "src/main/func_020833e0.c": "src/main/GraphicsTransferQueue_InitializeState.c",
+    "src/main/func_0208aca4.c": "src/main/FileEntry_LoadAllocatedBlocking.c",
+    "src/main/func_0209f6f8.c": "src/main/EventScript_OpLearnUnitAbility.c",
+    "src/main/func_020caefc.c": "src/main/SystemData_LoadInitialTables.c",
+    "src/main/func_02112928.c": "src/main/ItemInfo_RequestItemTransition.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/delinks.txt": {
+      "projected_path": "config/usa/arm9/delinks.txt",
+      "before": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+      "after": "84d4cc6456a3a5e027724c49c3fb95930266955961802260919e9a9b21222841",
+      "tokens": 17
+    },
+    "config/usa/arm9/symbols.txt": {
+      "projected_path": "config/usa/arm9/symbols.txt",
+      "before": "f7ba0448be5689aab72885a1a3dcd7676b7159acb496f03346f5333ef1aa4133",
+      "after": "4be36f3ab5bb524e1c8bf1abf32ada4523954bfa708c8b8a2ed8169056313461",
+      "tokens": 17
+    },
+    "src/main/BattleVisual_ClearTrackedUnitEffects.c": {
+      "projected_path": "src/main/BattleVisual_ClearTrackedUnitEffects.c",
+      "before": "3a6d95dcef8f898628d300cf7280b52b4e1aa87762110c25bcb10c3633455414",
+      "after": "3ffedb4654448b12e4592b98132fc6bb38de5a5c5aff046ec794819bb4b804d5",
+      "tokens": 2
+    },
+    "src/main/BattleVisual_CreateTrackedUnitEffect.c": {
+      "projected_path": "src/main/BattleVisual_CreateTrackedUnitEffect.c",
+      "before": "211fe8c022f6c1c038fdb429ab1e82f8778cb2885d75900f1a91db3c24103b2b",
+      "after": "38668659af4571230eac96fc85c3f99042a7fbd225c1c441b1a50a877b71722b",
+      "tokens": 2
+    },
+    "src/main/BattleVisual_RunActionPresentation.c": {
+      "projected_path": "src/main/BattleVisual_RunActionPresentation.c",
+      "before": "58e93e27fba35c7d5cfc4999acac5b1d7b6b81fd664879b452ba032163731fc1",
+      "after": "3e1352321a8d0fbc0f833a7d6750a7f5b8da43af72e5e4fa192cb2b97b7eee82",
+      "tokens": 2
+    },
+    "src/main/EfxElement_InitializeByKind.c": {
+      "projected_path": "src/main/EfxElement_InitializeByKind.c",
+      "before": "a77e3fd913b697275c766779773f74ba771fc6a9a148a5f2c0b450e3790fb3cd",
+      "after": "6452151aaed30cf43c778436dc9051eaec0baf87417c3f7d01e26f22faa7270f",
+      "tokens": 2
+    },
+    "src/main/EfxNodeResource_RelocateByKind.c": {
+      "projected_path": "src/main/EfxNodeResource_RelocateByKind.c",
+      "before": "01d2cf5efefae82b376c75ed5def0aed2ab72fa6054d2e449ca12b89ffff1402",
+      "after": "b9798be1239275a9914c8da07df8e542b9834fa85e44a1e1cde7c5923410a6cb",
+      "tokens": 8
+    },
+    "src/main/Graphics_InitMemoryAndTransferQueues.c": {
+      "projected_path": "src/main/Graphics_InitMemoryAndTransferQueues.c",
+      "before": "fec131bc03cd5755f027c4a97a6c559b287c6f7f7e3ea9b30b7e2bc18340ae48",
+      "after": "cbf36ee86e0c8809917fa058d3d6249156acb8dcdbb0bd86ed813ff3213ae21f",
+      "tokens": 2
+    },
+    "src/main/ItemMenu_RunItemList.c": {
+      "projected_path": "src/main/ItemMenu_RunItemList.c",
+      "before": "387a0b199df1470b79569039e75c0738c8cbd3c9a4d82ed4288fa9bb23115cf2",
+      "after": "4a63b015bc4b752f4466c3444416c79e6fb6340c885b6128e7d707a349891026",
+      "tokens": 3
+    },
+    "src/main/Map_LoadControlFilesBlocking.c": {
+      "projected_path": "src/main/Map_LoadControlFilesBlocking.c",
+      "before": "8179334e4f5be66c8736e450f29fbb1347ed95c7891680cd7708d8c307051e64",
+      "after": "461446427566590274fd38c756655f8d482f1be66e8e695026004fbffef34f8d",
+      "tokens": 5
+    },
+    "src/main/Obj_DestroyById.c": {
+      "projected_path": "src/main/Obj_DestroyById.c",
+      "before": "9d8af2e699574663cb7ee341181b0b661684e2a898be3476845ac7b12a43019c",
+      "after": "20e70b1ce07f2ebcf117b189642c2c63e39bc2a65eebbe340d2b3bdffb85d4db",
+      "tokens": 2
+    },
+    "src/main/ResourceLoad_Cleanup.c": {
+      "projected_path": "src/main/ResourceLoad_Cleanup.c",
+      "before": "c62ea3bc932b5ae343664389035ca282770ce48bf14bab8d8a95731bd33779a1",
+      "after": "81c136ad55837011cf575e1de7fe697f6947f81adad60e743bd17968cf5dd3ba",
+      "tokens": 2
+    },
+    "src/main/UnitActor_RequestCachedAnimationLayerChange.c": {
+      "projected_path": "src/main/UnitActor_RequestCachedAnimationLayerChange.c",
+      "before": "f8a7f92af510d0f17a995dbafa4457b2c3764361b0be9e294d97918dcfb1f70c",
+      "after": "4145639f55fcb909806dc6ba55ea1bf1cf87fdd835f85cd3b76b3b4703e2d194",
+      "tokens": 2
+    },
+    "src/main/func_0202bf98.c": {
+      "projected_path": "src/main/EfxNodeResource_RelocateKind2Tables.c",
+      "before": "f4c8194944bcc11e83482e0c5effe1e656ae6e32bb8e9d7b4642dba2212dd2d5",
+      "after": "cc6bef10cb54108a0a83ce8acd6ee1f590b27c9b1e4d5cb6cdaf22bb2bef6019",
+      "tokens": 1
+    },
+    "src/main/func_0202bfec.c": {
+      "projected_path": "src/main/EfxNodeResource_RelocateKind5Tables.c",
+      "before": "846dbb2759ad3152947fe318cc73f0bec23f66dff64fef21f1158f8c47620643",
+      "after": "9494e1e683d61201f8717791110b3a53a988ab9e075d22301a5e07b47d8b8227",
+      "tokens": 1
+    },
+    "src/main/func_0202c04c.c": {
+      "projected_path": "src/main/EfxNodeResource_RelocateKind6Tables.c",
+      "before": "4223889f86b4611241d063ddcca308bc9a15e675cf5021932cdceef800d29280",
+      "after": "f5181e6d30ba2ee76d41c21388095c04c50f781b4b0cdc51e16e4bb3bc98fe34",
+      "tokens": 1
+    },
+    "src/main/func_02030104.c": {
+      "projected_path": "src/main/EfxNodeResource_RelocateKind3Tables.c",
+      "before": "c2c91199720bd80c04ab6f8528e0e57f6ebfb6b70ccae3dfc92b0eecdeb25185",
+      "after": "63631e7d57f041d22decd237c4027ea827a4d9785e86bfa96587ab7ce7911126",
+      "tokens": 1
+    },
+    "src/main/func_02031c98.c": {
+      "projected_path": "src/main/EfxElement_InitializeRandomizedState.c",
+      "before": "6107fdd6c90d1de5e1782d851bc750e4b4e10c3c934c0cd5bbdd4d0fff236d97",
+      "after": "05e16e6e33cfa385459d495cf3e0b34701af8f904b80aabac71897ed4f6b154c",
+      "tokens": 1
+    },
+    "src/main/func_0203dde0.c": {
+      "projected_path": "src/main/SpriteAnim_RequestLayerResourceChange.c",
+      "before": "a3e0abf69b004a50dde393b1ca5a0fae535b70969f30f49550a78143dfe8a2bb",
+      "after": "736f751f8b712b3d3b36ce1912ae5e8526b2de5194dada8a6db6fe60581fa791",
+      "tokens": 1
+    },
+    "src/main/func_02040580.c": {
+      "projected_path": "src/main/SpriteAnim_SetPaletteOverrideBuffer.c",
+      "before": "fc23efe927a35e66968306497671a3799e8711034562577826573cbc8f517a51",
+      "after": "cacb0512472d6782ce1248b53b333490d308354d0dcdb9006ecf711b2d2eea60",
+      "tokens": 1
+    },
+    "src/main/func_020405dc.c": {
+      "projected_path": "src/main/SpriteAnim_TintPaletteOverride.c",
+      "before": "d41b040ac2dd302dcbb6188f513e51efc4d5a186d27d82b27d1d600758b264a4",
+      "after": "e9b6086da26d3b0f3e83cd454badd2a0c5aa16f002dd1759fe4f8cac690479da",
+      "tokens": 1
+    },
+    "src/main/func_020530a8.c": {
+      "projected_path": "src/main/Obj_QueueClearedTransferBuffers.c",
+      "before": "970234b52a25d36255ae9844aea4b4c78a6021c4cf4edf03f179e46a331870c6",
+      "after": "5859038e21ef4b886318cfc082232854c9065d54ec13c256752af86680667999",
+      "tokens": 1
+    },
+    "src/main/func_0206d7b8.c": {
+      "projected_path": "src/main/UnitActor_ReleaseAndRemoveUnit.c",
+      "before": "84d960b655f532291b628bfd4c8561ae4adf2722e66ec1a14dbd1b111d743907",
+      "after": "7cc5d93d90317db21f08d969efc79b97a328d04e76dd4cb345e0347b72ff6411",
+      "tokens": 1
+    },
+    "src/main/func_0207d114.c": {
+      "projected_path": "src/main/BattleVisual_ReleaseTrackedUnitEffectNode.c",
+      "before": "083c3a75519de0db43a0b66b18d684c4f5d87cd64f62ad61546695ebce19ecdb",
+      "after": "442711382561ac69ba8a1441f5eac3e7390e5ded5dbe84d194d6481951004201",
+      "tokens": 1
+    },
+    "src/main/func_02080e44.c": {
+      "projected_path": "src/main/BattleVisual_QueueAnimationAndWaitForQueues.c",
+      "before": "55a90e33003f8069693bb9abdec075c7ef42572a563e47bc4d271eeddaa0ab9b",
+      "after": "eb72fc4dcc16d389915aec2f056b4fa4bfa13909570a13909d9db4a1ae522e9d",
+      "tokens": 1
+    },
+    "src/main/func_020833e0.c": {
+      "projected_path": "src/main/GraphicsTransferQueue_InitializeState.c",
+      "before": "37dd7bb081891259f22dc67adbb0cf5de872f3e107af90357695628ec66e7bd3",
+      "after": "c220e89deb192a436015b5c67912bd6d7e057fd1422dea5ff90f6c0f999e9c3a",
+      "tokens": 1
+    },
+    "src/main/func_0208aca4.c": {
+      "projected_path": "src/main/FileEntry_LoadAllocatedBlocking.c",
+      "before": "def833e7476e62eea313266caf9f570aa0a9af90faab7e0d45ef0467a5ebdf0e",
+      "after": "f658642248dcde75d2f8fa4b6e781c333f8168ae5472617b604e77d4f7a286d4",
+      "tokens": 1
+    },
+    "src/main/func_0209f6f8.c": {
+      "projected_path": "src/main/EventScript_OpLearnUnitAbility.c",
+      "before": "532c756da35b0c4a5a685d0d62c7cac2a7e962f47a3808978bbb2c61a7f8cd99",
+      "after": "6609106cecd0211576b4c123eadffbc1e2786e5893548f56e22fcce4de1144b8",
+      "tokens": 1
+    },
+    "src/main/func_020caefc.c": {
+      "projected_path": "src/main/SystemData_LoadInitialTables.c",
+      "before": "70b698d6fe8b68aed57963fcd65c4f1859850e035ba0944c9c09f5752ad593d9",
+      "after": "97821a1cf4c61fa9ecb8d5417c5c47b2ad0c76f35650809b45b61be5b96a3e81",
+      "tokens": 1
+    },
+    "src/main/func_02112928.c": {
+      "projected_path": "src/main/ItemInfo_RequestItemTransition.c",
+      "before": "aaa594e7a5e467d077224d9da6b9df589d983bfc60eb93c99f25cd6e14fea589",
+      "after": "77c9d534148fdec356c87297b293e27c4bcfc8aef32e6b2674abe5b4410e887d",
+      "tokens": 1
+    },
+    "src/ov002/Setup_SequenceStep.c": {
+      "projected_path": "src/ov002/Setup_SequenceStep.c",
+      "before": "7291e286acf9b8532f027a18738d6fa22475a1f0b91fc215d3e072b3f9ff4f2d",
+      "after": "dde22907da902c5a524a72e6e47f49ca905ded7ae83de15aad8b1d637b003898",
+      "tokens": 2
+    },
+    "src/ov011/MenuSpritePalette_CopyBuffer.c": {
+      "projected_path": "src/ov011/MenuSpritePalette_CopyBuffer.c",
+      "before": "72e8519a2f830ae00a695556c78cc90dcd6dd5af12a3bc908ca9a10a2c78f5ea",
+      "after": "67e616f77939a35311fad7eef298a90dc14ac690e49c39cdd624490031eccd69",
+      "tokens": 2
+    },
+    "src/ov011/MenuSpritePalette_PollTint.c": {
+      "projected_path": "src/ov011/MenuSpritePalette_PollTint.c",
+      "before": "ec2390601d1b7ea4d9c79904ac9254e2092d8d52ee8f943aac37fe8b9c9a7444",
+      "after": "bc6466080175dcf010845cebf7cbe627e6841ec04145d5af9565a0cf637a7bb3",
+      "tokens": 4
+    },
+    "src/ov011/PartyMenu_HandleBankedListMessage.c": {
+      "projected_path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+      "before": "daf60ce45d147f106114a6478c78d307cdac4e20db2f979026d6f24f62b368d7",
+      "after": "036beb38b5877f226fcf352aa1b3a644ad76e610ee0d52fb546c60152ea0c715",
+      "tokens": 2
+    },
+    "src/ov011/PartyMenu_HandleEquipmentMessage.c": {
+      "projected_path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+      "before": "d9346eb5e05b79643bdeed3ec25cf4f6f71ec8848bd3e074c58307f26c1acb83",
+      "after": "0f88da8e29f2fe3a8cda4051aa19f0374994b24191c8995d2a42cd1f2c0b4799",
+      "tokens": 2
+    },
+    "src/ov011/PartyMenu_HandlePreviewListMessage.c": {
+      "projected_path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+      "before": "3dec3d334f108c55e53fffc8d0745259c2a02913f7059baecbdc6721c4701a8d",
+      "after": "89a8ecc284246a0d4d83a32263d8780fa51addae345321194c6216ebf495756f",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "BattleVisual_ClearTrackedUnitEffects",
+      "path": "src/main/BattleVisual_ClearTrackedUnitEffects.c",
+      "sha256": "3ffedb4654448b12e4592b98132fc6bb38de5a5c5aff046ec794819bb4b804d5",
+      "log_sha256": "2ac9b208288d933c68c0f3479450cf13e85ba7aa643392cc6d45998a940d1c05",
+      "exit_code": 0
+    },
+    {
+      "owner": "BattleVisual_CreateTrackedUnitEffect",
+      "path": "src/main/BattleVisual_CreateTrackedUnitEffect.c",
+      "sha256": "38668659af4571230eac96fc85c3f99042a7fbd225c1c441b1a50a877b71722b",
+      "log_sha256": "70561af796391289a07a228ca4fcfbb5f94b2d77c59b90551e7f172517636a32",
+      "exit_code": 0
+    },
+    {
+      "owner": "BattleVisual_RunActionPresentation",
+      "path": "src/main/BattleVisual_RunActionPresentation.c",
+      "sha256": "3e1352321a8d0fbc0f833a7d6750a7f5b8da43af72e5e4fa192cb2b97b7eee82",
+      "log_sha256": "02684a1e485d669344807a42f40f249b79567f02416e3739be4825f8a698cc33",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxElement_InitializeByKind",
+      "path": "src/main/EfxElement_InitializeByKind.c",
+      "sha256": "6452151aaed30cf43c778436dc9051eaec0baf87417c3f7d01e26f22faa7270f",
+      "log_sha256": "8f3c3cd1ff2057626dee23593df1887d39f5e2574f6432ea724946e5fa1fa3bd",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxNodeResource_RelocateByKind",
+      "path": "src/main/EfxNodeResource_RelocateByKind.c",
+      "sha256": "b9798be1239275a9914c8da07df8e542b9834fa85e44a1e1cde7c5923410a6cb",
+      "log_sha256": "31584c7439bdd0961cf9e3c7ce66cb93bcf0757f5a6ef7ffb7df9a7a56d77dd7",
+      "exit_code": 0
+    },
+    {
+      "owner": "Graphics_InitMemoryAndTransferQueues",
+      "path": "src/main/Graphics_InitMemoryAndTransferQueues.c",
+      "sha256": "cbf36ee86e0c8809917fa058d3d6249156acb8dcdbb0bd86ed813ff3213ae21f",
+      "log_sha256": "f4342b35a11270bd570f437156ce3c20f49734c2e1088bcdfc99fef611eb3930",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "path": "src/main/ItemMenu_RunItemList.c",
+      "sha256": "4a63b015bc4b752f4466c3444416c79e6fb6340c885b6128e7d707a349891026",
+      "log_sha256": "baa2ed7e6158ad8c33f83c07bd6a4324943319b8590193d86f4a5a2d6ffa3769",
+      "exit_code": 0
+    },
+    {
+      "owner": "Map_LoadControlFilesBlocking",
+      "path": "src/main/Map_LoadControlFilesBlocking.c",
+      "sha256": "461446427566590274fd38c756655f8d482f1be66e8e695026004fbffef34f8d",
+      "log_sha256": "b0736022af3fe5bc00fc131617595eae1485c7c0fbc8da688ddf204ef99de668",
+      "exit_code": 0
+    },
+    {
+      "owner": "Obj_DestroyById",
+      "path": "src/main/Obj_DestroyById.c",
+      "sha256": "20e70b1ce07f2ebcf117b189642c2c63e39bc2a65eebbe340d2b3bdffb85d4db",
+      "log_sha256": "9ba880b24f20543964d8cab5313dc7c5b2021ea48717c78db12820c49ea7574a",
+      "exit_code": 0
+    },
+    {
+      "owner": "ResourceLoad_Cleanup",
+      "path": "src/main/ResourceLoad_Cleanup.c",
+      "sha256": "81c136ad55837011cf575e1de7fe697f6947f81adad60e743bd17968cf5dd3ba",
+      "log_sha256": "0b282c86af829e5d4656bf2b804edcfc0012edb60688437d35eeaa28113e2b39",
+      "exit_code": 0
+    },
+    {
+      "owner": "UnitActor_RequestCachedAnimationLayerChange",
+      "path": "src/main/UnitActor_RequestCachedAnimationLayerChange.c",
+      "sha256": "4145639f55fcb909806dc6ba55ea1bf1cf87fdd835f85cd3b76b3b4703e2d194",
+      "log_sha256": "bf6278bd41246e9977352a814085f81a727830e237d1f173732d68de1bc2b93b",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxNodeResource_RelocateKind2Tables",
+      "path": "src/main/EfxNodeResource_RelocateKind2Tables.c",
+      "sha256": "cc6bef10cb54108a0a83ce8acd6ee1f590b27c9b1e4d5cb6cdaf22bb2bef6019",
+      "log_sha256": "3dade24a615043b48392114fb9de8c078aa41617e0f9eda05cbe3de86e29fca4",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxNodeResource_RelocateKind5Tables",
+      "path": "src/main/EfxNodeResource_RelocateKind5Tables.c",
+      "sha256": "9494e1e683d61201f8717791110b3a53a988ab9e075d22301a5e07b47d8b8227",
+      "log_sha256": "646810a177123d096697e72d243e99c956d82ff83e48fc3f72a50f3b7d3a5ee9",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxNodeResource_RelocateKind6Tables",
+      "path": "src/main/EfxNodeResource_RelocateKind6Tables.c",
+      "sha256": "f5181e6d30ba2ee76d41c21388095c04c50f781b4b0cdc51e16e4bb3bc98fe34",
+      "log_sha256": "377d1c8848a488a6c89a79ed36abb5d52c4e5ab60853574ed1388d768a48263d",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxNodeResource_RelocateKind3Tables",
+      "path": "src/main/EfxNodeResource_RelocateKind3Tables.c",
+      "sha256": "63631e7d57f041d22decd237c4027ea827a4d9785e86bfa96587ab7ce7911126",
+      "log_sha256": "04064b9b4e7ee78b7cc51b8db8033b55681c278adb7ac3410498277f1de10b63",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxElement_InitializeRandomizedState",
+      "path": "src/main/EfxElement_InitializeRandomizedState.c",
+      "sha256": "05e16e6e33cfa385459d495cf3e0b34701af8f904b80aabac71897ed4f6b154c",
+      "log_sha256": "9e5d6ca021617576b2ccbe77f6bff56e4c204b456496552bc6119f4d829dfc8c",
+      "exit_code": 0
+    },
+    {
+      "owner": "SpriteAnim_RequestLayerResourceChange",
+      "path": "src/main/SpriteAnim_RequestLayerResourceChange.c",
+      "sha256": "736f751f8b712b3d3b36ce1912ae5e8526b2de5194dada8a6db6fe60581fa791",
+      "log_sha256": "cac1af08b74fed7cc85b6c5d39d5aad810c9316fb709b0854d9c0add06dc603d",
+      "exit_code": 0
+    },
+    {
+      "owner": "SpriteAnim_SetPaletteOverrideBuffer",
+      "path": "src/main/SpriteAnim_SetPaletteOverrideBuffer.c",
+      "sha256": "cacb0512472d6782ce1248b53b333490d308354d0dcdb9006ecf711b2d2eea60",
+      "log_sha256": "538456ad79d391aa3f8f49060230f5da1076cdf2fd31a21993b75e4b4b914247",
+      "exit_code": 0
+    },
+    {
+      "owner": "SpriteAnim_TintPaletteOverride",
+      "path": "src/main/SpriteAnim_TintPaletteOverride.c",
+      "sha256": "e9b6086da26d3b0f3e83cd454badd2a0c5aa16f002dd1759fe4f8cac690479da",
+      "log_sha256": "ef7fcfe19d48eab411b37437c37d0a3e2fc6675d3325f1ab82dfe34e6e80b25d",
+      "exit_code": 0
+    },
+    {
+      "owner": "Obj_QueueClearedTransferBuffers",
+      "path": "src/main/Obj_QueueClearedTransferBuffers.c",
+      "sha256": "5859038e21ef4b886318cfc082232854c9065d54ec13c256752af86680667999",
+      "log_sha256": "29854019bf68efc5e020e9d7d80f7ca36e37cf9471b668020601f99b41f6c6b1",
+      "exit_code": 0
+    },
+    {
+      "owner": "UnitActor_ReleaseAndRemoveUnit",
+      "path": "src/main/UnitActor_ReleaseAndRemoveUnit.c",
+      "sha256": "7cc5d93d90317db21f08d969efc79b97a328d04e76dd4cb345e0347b72ff6411",
+      "log_sha256": "846b3d0840d706b459277399b160fd03dcea14b185f639d3cfe622c9dda4fddf",
+      "exit_code": 0
+    },
+    {
+      "owner": "BattleVisual_ReleaseTrackedUnitEffectNode",
+      "path": "src/main/BattleVisual_ReleaseTrackedUnitEffectNode.c",
+      "sha256": "442711382561ac69ba8a1441f5eac3e7390e5ded5dbe84d194d6481951004201",
+      "log_sha256": "088418fd9acda96a7ab0e65a151e5708c6bc7376d24201dedc7b57f5fc00d824",
+      "exit_code": 0
+    },
+    {
+      "owner": "BattleVisual_QueueAnimationAndWaitForQueues",
+      "path": "src/main/BattleVisual_QueueAnimationAndWaitForQueues.c",
+      "sha256": "eb72fc4dcc16d389915aec2f056b4fa4bfa13909570a13909d9db4a1ae522e9d",
+      "log_sha256": "53a39e7495f0bf1627c71cd4f7e54c3057d6617f847a51f7b1b87843b822583e",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransferQueue_InitializeState",
+      "path": "src/main/GraphicsTransferQueue_InitializeState.c",
+      "sha256": "c220e89deb192a436015b5c67912bd6d7e057fd1422dea5ff90f6c0f999e9c3a",
+      "log_sha256": "5ddefc11469947927a26eee0dd2caf6e645a72ca18c612a2043f46079c0d1016",
+      "exit_code": 0
+    },
+    {
+      "owner": "FileEntry_LoadAllocatedBlocking",
+      "path": "src/main/FileEntry_LoadAllocatedBlocking.c",
+      "sha256": "f658642248dcde75d2f8fa4b6e781c333f8168ae5472617b604e77d4f7a286d4",
+      "log_sha256": "c0fc07a1dd85151b736cd1beaf9f83558e6f865c2849ad28f910a7278bd09ebc",
+      "exit_code": 0
+    },
+    {
+      "owner": "EventScript_OpLearnUnitAbility",
+      "path": "src/main/EventScript_OpLearnUnitAbility.c",
+      "sha256": "6609106cecd0211576b4c123eadffbc1e2786e5893548f56e22fcce4de1144b8",
+      "log_sha256": "56fe1c3382d3ce3e0f1f31b89bb2947f4d465d308d759f1cc09623975b17608c",
+      "exit_code": 0
+    },
+    {
+      "owner": "SystemData_LoadInitialTables",
+      "path": "src/main/SystemData_LoadInitialTables.c",
+      "sha256": "97821a1cf4c61fa9ecb8d5417c5c47b2ad0c76f35650809b45b61be5b96a3e81",
+      "log_sha256": "3a5e7e9621305433814212de07bc19a295b95353a112c7ba8dd64dd6aa943d34",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_RequestItemTransition",
+      "path": "src/main/ItemInfo_RequestItemTransition.c",
+      "sha256": "77c9d534148fdec356c87297b293e27c4bcfc8aef32e6b2674abe5b4410e887d",
+      "log_sha256": "bc9660318e2616e95487b4540ab47e87cadc76b2badea5c1512957b02668e40d",
+      "exit_code": 0
+    },
+    {
+      "owner": "Setup_SequenceStep",
+      "path": "src/ov002/Setup_SequenceStep.c",
+      "sha256": "dde22907da902c5a524a72e6e47f49ca905ded7ae83de15aad8b1d637b003898",
+      "log_sha256": "2ce5417da8fd42fde644ffddc37cda4954458377208e97c05d377029fb20d919",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuSpritePalette_CopyBuffer",
+      "path": "src/ov011/MenuSpritePalette_CopyBuffer.c",
+      "sha256": "67e616f77939a35311fad7eef298a90dc14ac690e49c39cdd624490031eccd69",
+      "log_sha256": "7b2640bd708d5d2be064ff90c5b87f82725f892df8917972777dbfbfc06497e5",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuSpritePalette_PollTint",
+      "path": "src/ov011/MenuSpritePalette_PollTint.c",
+      "sha256": "bc6466080175dcf010845cebf7cbe627e6841ec04145d5af9565a0cf637a7bb3",
+      "log_sha256": "39500916f0638c86f5f014acc7b85df6e0e5f77883816fd704ba8992af6ece39",
+      "exit_code": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+      "sha256": "036beb38b5877f226fcf352aa1b3a644ad76e610ee0d52fb546c60152ea0c715",
+      "log_sha256": "0fc8878bed8794f832c8d1106ba5df2b6669280bf2205ad4d91d535eadb53688",
+      "exit_code": 0
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+      "sha256": "0f88da8e29f2fe3a8cda4051aa19f0374994b24191c8995d2a42cd1f2c0b4799",
+      "log_sha256": "8439eac525cb6b977819966f5f91c1d688283d940335f1c29b2e8b6ddbd91e51",
+      "exit_code": 0
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+      "sha256": "89a8ecc284246a0d4d83a32263d8780fa51addae345321194c6216ebf495756f",
+      "log_sha256": "1c5bdb9653f9687279c3365d38f02e088f99c289ce15d54651f62fb6655d56b8",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "ac704e48a0ca6c45a6c53b162ae5843cfdf68ce7c02eab53169b4eadab9c6033"
+}

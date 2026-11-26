@@ -1,0 +1,40 @@
+{
+  "status": "EXACT_HISTORY_RETAINED",
+  "initial_TSV_history": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/initial_metadata.json",
+    "sha256": "03021dd3e5ab5b99652bc4e767395f0f5a1db924fb0e2800c20352e9fa6026bf",
+    "bytes": 38173
+  },
+  "prior_prose_holds": [
+    {
+      "file": {
+        "path": "docs/research/names/evidence-2026-11-24-unit-ops-ui-bindings.md",
+        "sha256": "c7784e0f7d57c2c7dc9f87db7ce3ad5ce573a47645cb94dfbe10b1e0f8563fa1",
+        "bytes": 25482
+      },
+      "exact_rows": [
+        {
+          "line": 79,
+          "text": "func_020bb714\tCollects units with maximum battle-slot property0x35 when the maximum reaches50; metric and policy meaning remain unproved.\tTrace the property0x35 accumulator producers and50 threshold consumers; do not label readiness/charge from the number."
+        }
+      ]
+    },
+    {
+      "file": {
+        "path": "docs/research/names/evidence-2026-11-24-efx-item-info.md",
+        "sha256": "c67f8fd10f8ae74d6c91068d0a256162934e2968ab277e03005fbc3b5f7a36b7",
+        "bytes": 59700
+      },
+      "exact_rows": [
+        {
+          "line": 370,
+          "text": "func\tfunc_02112928\t\tdrop\tSwitches to compatibility view while setting selected item; complete source-view/transition-mode contract is still unreviewed."
+        }
+      ]
+    }
+  ],
+  "old02112928_neutral_closure": "Neutral item-set/transition-request operation only, proven from whole wrapper plus complete busy/direct/task receiver; old compatibility/view-category and completion claims remain unresolved. Exact old row is not deleted.",
+  "old020bb714": "Remains held; no metric/policy name",
+  "numeric_EFX": "Only tested numeric discriminator and complete channel/vector relocation operation; no geometry/category inferred",
+  "ordinary_data_holds": "Pack001 structural questions are separate; no boundary approval from this function packet."
+}

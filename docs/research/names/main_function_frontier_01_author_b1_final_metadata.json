@@ -1,0 +1,103 @@
+{
+  "status": "FULLFROZEN_AUTHOR17_KEEP3_HOLDS",
+  "table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/out.tsv",
+    "sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+    "bytes": 7732
+  },
+  "accepted_only": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/accepted_only.tsv",
+    "sha256": "0f9bcd247b4ee8fbc8b874887ef9a50b9bc05e09bc201816afee52c339eca276",
+    "bytes": 6845
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/inventory.tsv",
+    "sha256": "b89eedaa91f98aa63f465dede3710a834c2b08ca0eeb961754ef71b8a1238568",
+    "bytes": 38878
+  },
+  "inventory_entries": 204,
+  "pins": [
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/initial_metadata.json",
+      "sha256": "03021dd3e5ab5b99652bc4e767395f0f5a1db924fb0e2800c20352e9fa6026bf",
+      "bytes": 38173
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/early_out.tsv",
+      "sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+      "bytes": 7661
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/early_semantic_plan.json",
+      "sha256": "c7ca304d5d784e088b81bfd228de9db7c56b8b1534d3f97bc659fa363b9d8bf6",
+      "bytes": 10793
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/out.tsv",
+      "sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+      "bytes": 7732
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/accepted_only.tsv",
+      "sha256": "0f9bcd247b4ee8fbc8b874887ef9a50b9bc05e09bc201816afee52c339eca276",
+      "bytes": 6845
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/held.tsv",
+      "sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+      "bytes": 887
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/allocator_reason_precision.json",
+      "sha256": "143b764ea56b54fa9181daa6349b638775357f287541450193fe24b3bb0ff850",
+      "bytes": 1682
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/heap_receiver_reuse.json",
+      "sha256": "0a4b20ec111539012bdea0c4887f8ca0f819a46d230f53439ba80503f76bcf16",
+      "bytes": 813
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/reuse_measurement.json",
+      "sha256": "07f202617845f5e78342f8f336a2c6b06dea6caa6ebf4d25ad9fb62fed3b4276",
+      "bytes": 11194
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/complete_models_ROM.json",
+      "sha256": "340e758826e6500c6b2bcc1b7a39ee12d82fdb099e883ffe4d6768ffe75d6f75",
+      "bytes": 124684
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/source_effects_and_namespace.json",
+      "sha256": "c5d828601c8e8fd3149e75cc4a634e75653963a11b044655445698bcfbe6d16a",
+      "bytes": 2658997
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/current_stage_bridge.json",
+      "sha256": "e27c4d540f3acc0669dd98eeccd6b0dbc9c8ccfccf51c7bc24ac4e58e456f0ab",
+      "bytes": 17351
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/historical_limits.json",
+      "sha256": "dd0bb9b3dc644f08ce1c337a3e0b6b58459f48258d26be246f1ee82135fe3705",
+      "bytes": 1930
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/evidence.md",
+      "sha256": "e6f5ca2a671beeb08cb28087a437c9588f02e2691dced776d3f0b1eebe58b5c7",
+      "bytes": 2852
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/validation.json",
+      "sha256": "425c8481ce28c224bb69d79e6c6ed9a44c73d95e21504438bfc2f7c2f2259c64",
+      "bytes": 1683
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_01/author_b1/durable_requirements.json",
+      "sha256": "39a151f17b2afc1466b4c165aab4682871612545d4f0b89b01639a50341e40a6",
+      "bytes": 1526
+    }
+  ],
+  "scope": "Ordinary whole-function aliases only; no global data/scoped declaration or structural changes",
+  "pending": "Independent final semantic/projection approval and Root actual apply/native/ROM gate"
+}
