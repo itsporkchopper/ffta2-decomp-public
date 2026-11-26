@@ -251,6 +251,7 @@ gHelpDslResourceName kind:data(any) addr:0x02143c90
 gPartyMenu kind:bss addr:0x02143ca0
 data_ov011_02143ca8 kind:bss addr:0x02143ca8
 data_ov011_02143ccc kind:bss addr:0x02143ccc
+data_ov011_02143de8 kind:bss addr:0x02143de8
 gMenuSpritesContext kind:bss addr:0x02143df8
 gMenuSpritesHeapId kind:bss addr:0x02143dfc
 data_ov011_02143e00 kind:bss addr:0x02143e00
