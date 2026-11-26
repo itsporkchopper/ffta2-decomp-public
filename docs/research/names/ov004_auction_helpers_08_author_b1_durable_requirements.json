@@ -1,0 +1,62 @@
+{
+  "status": "AUTHOR_RECOMMENDATIONS_PENDING_FINAL_PEER",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/out.tsv",
+      "sha256": "6d8be802413da985bd2485d5aa996795730779e2577377376c929f2c93936822",
+      "bytes": 7283
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/held.tsv",
+      "sha256": "27d4ed77a7e6a21456027ab369991ab7308630f2594371dfd64fd6265a0f69da",
+      "bytes": 888
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/keep_only.tsv",
+      "sha256": "fb0e8bef2013d4409006042d32f75fa4ef148ef33a84f9ea191e4261f07de788",
+      "bytes": 6395
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/history_screen.json",
+      "sha256": "413dce67437bd464b7d5d2898f8c0f809c3c6a318f0570ebb535c4e3f7079cff",
+      "bytes": 2117
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/model_reuse_and_stage.json",
+      "sha256": "8b8f58a17aebd93808ea723449c05c5d85bcd91a19b6ea40b4656ffde51ccd80",
+      "bytes": 37306
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/final_stage_bridge.json",
+      "sha256": "1cc5a974f4530690848872d204c86f76aef3ec08890938e75fc8549352c5c7a4",
+      "bytes": 9117
+    }
+  ],
+  "full_embed": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/evidence.md",
+      "sha256": "760f3898be03b30cc57d0f760e6dd48e3e1f1668136a9bb575825ce8719a9aa2",
+      "bytes": 8212
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/report.md",
+      "sha256": "9bc6216e0c5b8c9344a9d88abccdd300bff623a5d05259b68fffb24ace1f9ad0",
+      "bytes": 846
+    }
+  ],
+  "full_historical_tables": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/history/89dd45b740f4f17a2142bcb52ec6ea6bdc1e0fba5440af84f41edc4a8deb8a42/overlay_extra_01_unresolved.tsv",
+      "sha256": "89dd45b740f4f17a2142bcb52ec6ea6bdc1e0fba5440af84f41edc4a8deb8a42",
+      "bytes": 877
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/history/ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131/overlay_extra_02_unresolved.tsv",
+      "sha256": "ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131",
+      "bytes": 1603
+    }
+  ],
+  "retain_complete_models_projection_and_inventory_pins": true,
+  "mandatory_limits": "old33d98/38cfc holds not canonical revivals; raw flag/script/glyph policy; queue empty not animation complete; caller-stack effect arguments; original count/NULL/divisor/signed/partial-init behavior; physical-r0 underdeclared ABI; actual Auction07/Frontier04 stage separate",
+  "independent_verdict_report_errata_to_be_added": true
+}

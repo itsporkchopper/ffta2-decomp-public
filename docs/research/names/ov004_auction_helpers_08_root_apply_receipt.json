@@ -1,0 +1,316 @@
+{
+  "base_head": "dc69cdf722aef87daf732e82aef5f4851629b0a2",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov004_auction_helpers_08/independent_sdk/reviewed.tsv": {
+      "table": "94f6b3fd2ffaedcd1ddae93a22cbafd078667ea89b38fd7ad93d4479f604c931",
+      "verdict": "ac9aa634cd73266ddac2c276adf1fcf4c88e23d5b22f0f37045120002d9772b0"
+    }
+  },
+  "accepted_sha256": "18f44dd908d9224f897c0e85622c8c567e857a228cfe9e4fedbb511b7610d605",
+  "aliases": 13,
+  "moved": {
+    "src/ov004/func_ov004_02134948.c": "src/ov004/Auction_HandleScriptCommand.c",
+    "src/ov004/func_ov004_021357c8.c": "src/ov004/Auction_DrawDecimalDigits.c",
+    "src/ov004/func_ov004_02135b34.c": "src/ov004/Auction_DrawProgressGauge.c",
+    "src/ov004/func_ov004_02139b44.c": "src/ov004/Auction_UpdateRankMatchedBidderRequests.c",
+    "src/ov004/func_ov004_0213a02c.c": "src/ov004/Auction_InitializeBidderDisplaySprites.c",
+    "src/ov004/func_ov004_0213a670.c": "src/ov004/Auction_RunBidderSlotEffectTask.c",
+    "src/ov004/func_ov004_0213a7ac.c": "src/ov004/Auction_RunBidderRankEffects.c",
+    "src/ov004/func_ov004_0213abc8.c": "src/ov004/Auction_ProcessBidderStateAndCountdownTask.c",
+    "src/ov004/func_ov004_0213af10.c": "src/ov004/Auction_RunBidderStepSequence.c",
+    "src/ov004/func_ov004_0213b090.c": "src/ov004/Auction_DrawProgressDetailListItem.c",
+    "src/ov004/func_ov004_0213b1cc.c": "src/ov004/Auction_UpdateProgressDetailText.c",
+    "src/ov004/func_ov004_0213bf1c.c": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+    "src/ov004/func_ov004_0213cfc4.c": "src/ov004/Auction_WriteSelectionStateGlyph.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov004/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov004/delinks.txt",
+      "before": "b28abecee8155ada04a06c4a976390fe8346f520a0bb2ab842edcfac366a399b",
+      "after": "c60fd6b4a3e4233c86f09d2bb5f1d37a49b9c72230c7cc0604db174433b04a2a",
+      "tokens": 13
+    },
+    "config/usa/arm9/overlays/ov004/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "before": "f4a03c75025dc0c0feddbc3e369164a74df3d797c5f52061047adae1837c4770",
+      "after": "388549ff9764984f808654b0da156e2abff18c81b05360680bef10ace14cfbeb",
+      "tokens": 13
+    },
+    "src/ov004/Auction_HandleProgressDetailListMessage.c": {
+      "projected_path": "src/ov004/Auction_HandleProgressDetailListMessage.c",
+      "before": "bacb28803398ead882c82bb8f227b771836b8e0277649e3f67ff1b8c0b7e2bb0",
+      "after": "b3d7cdffdfdb7fe809bee48e4c4aa2b36eae34b5a6bef51d67e622f6defcb862",
+      "tokens": 5
+    },
+    "src/ov004/Auction_Main.c": {
+      "projected_path": "src/ov004/Auction_Main.c",
+      "before": "6cfdf6f6591b9d6c042e0816fd89990e13c5aacb533d7a3cbf8d06b7ee27bdda",
+      "after": "42920ea6059ce8de95072c13d8876ddedb5d0335182ef9c77fd2cfd5a08f2e5d",
+      "tokens": 11
+    },
+    "src/ov004/Auction_RunPendingBidderSlotEffects.c": {
+      "projected_path": "src/ov004/Auction_RunPendingBidderSlotEffects.c",
+      "before": "5573cef2ebbd65b14aa1879bf2abe42a18abcdefa820c7dd8b5da4a5d0ca3ec2",
+      "after": "027e09f526834b025e5077ab56f3a653d889295d6dce56e53b740e2faa1e400d",
+      "tokens": 2
+    },
+    "src/ov004/Auction_RunProgressCounterResults.c": {
+      "projected_path": "src/ov004/Auction_RunProgressCounterResults.c",
+      "before": "64f3c85aab78f966966d73d871a3b790bf8b6e9a69118dddb1ed9fca1cda3899",
+      "after": "fbf67dd3c095d9bd6275542081369d545c2683f2bebbf7f0a24859b7a836f11b",
+      "tokens": 2
+    },
+    "src/ov004/func_ov004_02134948.c": {
+      "projected_path": "src/ov004/Auction_HandleScriptCommand.c",
+      "before": "10fd317dff765710bc4b7551bc625588eb7c4b80493859d2c8a7ade1b94fcfc2",
+      "after": "c07db4b80f2b0aa610dfa0340d2812e30417714df8834e075e5c7a26c8ab8678",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_021357c8.c": {
+      "projected_path": "src/ov004/Auction_DrawDecimalDigits.c",
+      "before": "42973a80ff000a0222a5720b7470047a07d33c5b116a1f491d2a17c0f4056729",
+      "after": "27a5b7874ad3909330235a00cfe5a6e9db9494df74b3fe42159e29ba6df9fc16",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_02135b34.c": {
+      "projected_path": "src/ov004/Auction_DrawProgressGauge.c",
+      "before": "69d9c8a18b251018bf7fe3f7b2ba432ef89b402409f5a8b06eaf1b6bd47bf1a1",
+      "after": "33935331ff8e73ef20eff6f586069d4566a3024d05033d56fae4d87c2380d06f",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_02135ca4.c": {
+      "projected_path": "src/ov004/func_ov004_02135ca4.c",
+      "before": "ccaec655c320ae5e0de40d48bb9b879e5574c7745f352b15049ae23f60dca72a",
+      "after": "bb8baee91f41ffc694d6aa6e72b375f9c0e2522ddbf68ca0ded35b8353a74601",
+      "tokens": 5
+    },
+    "src/ov004/func_ov004_02136d70.c": {
+      "projected_path": "src/ov004/func_ov004_02136d70.c",
+      "before": "5719fb4d2ba92b27e7612b04546e4bcd11eb0f0d6739ced8709e7d66141fe2df",
+      "after": "8cac5ac4fc9ca8b763af3800dbe245bf415481bf2da9247fd01459623ec6fdaf",
+      "tokens": 2
+    },
+    "src/ov004/func_ov004_02138cfc.c": {
+      "projected_path": "src/ov004/func_ov004_02138cfc.c",
+      "before": "4c428c98c152af8d2147e88aeffb49dc6477b3c7947a87a069817aaa0a2159fb",
+      "after": "d73b73ecae99d4f9bf5515553f94b39aee025301997ce524eb984f8dfb124c7d",
+      "tokens": 2
+    },
+    "src/ov004/func_ov004_0213932c.c": {
+      "projected_path": "src/ov004/func_ov004_0213932c.c",
+      "before": "f1dc1fbf4c82135ce46cf9d5c9777d491a933c826c21e76bf10827d3a6f14bbe",
+      "after": "f3c4c0d8a96f71de87c9d01bc084863a21c1690297aba003de384f3fc1bea1c3",
+      "tokens": 3
+    },
+    "src/ov004/func_ov004_02139b44.c": {
+      "projected_path": "src/ov004/Auction_UpdateRankMatchedBidderRequests.c",
+      "before": "5c8bd3ff51bb429db65ff3df562268d275cf756d11fee438777201b6c16cf055",
+      "after": "bd7d2eb3442c62a5712f8ef1a269515616a0f12e671b76e9d5fe5cb2a20e4195",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213a02c.c": {
+      "projected_path": "src/ov004/Auction_InitializeBidderDisplaySprites.c",
+      "before": "103630c6f64f3d8c72dd15e6a658b77e9ee5286cd52bcfb7a815bbb431d88f89",
+      "after": "f83e5661315e74ff7db9b26e9a1575f5e8350ac8ef4acc6b5579af0e6aedccb3",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213a670.c": {
+      "projected_path": "src/ov004/Auction_RunBidderSlotEffectTask.c",
+      "before": "6f6447ce5415da7d3479951319e97a5ecbc08083dd6b82e711c8f994d7c45512",
+      "after": "85fd29d0306fdaad034246a81cc61e20c8840be6e7efca4c0a54df6a713ddb44",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213a7ac.c": {
+      "projected_path": "src/ov004/Auction_RunBidderRankEffects.c",
+      "before": "c1067d34c514277eaf4371f671fbfc0cc34ed9ec51e70389d977551bae281f40",
+      "after": "8bf832786f69024fbe0975c3cecf80e46617b8ade3cf607d167f642b0a9f658e",
+      "tokens": 3
+    },
+    "src/ov004/func_ov004_0213abc8.c": {
+      "projected_path": "src/ov004/Auction_ProcessBidderStateAndCountdownTask.c",
+      "before": "84ebd8b228b6ebffdb91e3f8090c48badcabfc266d7eb2de38cdbcb19ff1a45e",
+      "after": "93bc4e95d18555e96b32b464174416fd55e070a8ceeddc63d3da0d92f06a14ed",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213af10.c": {
+      "projected_path": "src/ov004/Auction_RunBidderStepSequence.c",
+      "before": "5d518f177b191578b3b590654e87aff7b07bdfe0da2ee6299f590f785336b169",
+      "after": "8d3020d94ee698e2caed9d897c9f60cfe5f75f51a5770d301f6b4b6877ede596",
+      "tokens": 3
+    },
+    "src/ov004/func_ov004_0213b090.c": {
+      "projected_path": "src/ov004/Auction_DrawProgressDetailListItem.c",
+      "before": "e50503b720c01e077008d7b6b5c99d6f4767987c85dd8049273ee680700929ae",
+      "after": "1f6ac714798887edaa60d0b793f1c6a651d3ab06135db8209ec1221bc2577f69",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213b1cc.c": {
+      "projected_path": "src/ov004/Auction_UpdateProgressDetailText.c",
+      "before": "fe68382ee32ccf1573f29ae7ee9ad5e1fc9ff1ae2ecc3590c1b8e14d67ab1a53",
+      "after": "ca587ba6eab76838be9a321e118cfa7ba60e5d668de1a927c3d79c5b4e735f63",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213bf1c.c": {
+      "projected_path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+      "before": "57bf71a30698a2b9bfd6f98be2599f6aada5b624634cb6d9adcf6a0da5c04568",
+      "after": "8b7dff521a56465b613ea524154d9abac6adad52ff504d4b91fc57d6de71af05",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213cfc4.c": {
+      "projected_path": "src/ov004/Auction_WriteSelectionStateGlyph.c",
+      "before": "d57fb7f61a3f2492e88d3098bbb9ea226be52c58c785a2a9661eb01a17d89e0d",
+      "after": "dae4c4f780ac7b3d966bcf29adb0abd9eaffaacada8a130024f702de6f6578a9",
+      "tokens": 1
+    }
+  },
+  "native": [
+    {
+      "owner": "Auction_HandleProgressDetailListMessage",
+      "path": "src/ov004/Auction_HandleProgressDetailListMessage.c",
+      "sha256": "b3d7cdffdfdb7fe809bee48e4c4aa2b36eae34b5a6bef51d67e622f6defcb862",
+      "log_sha256": "73a1f1d339f530db971c15d3a3a09721f668fedf9f19ca675e6f5faa8ed9dc1c",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_Main",
+      "path": "src/ov004/Auction_Main.c",
+      "sha256": "42920ea6059ce8de95072c13d8876ddedb5d0335182ef9c77fd2cfd5a08f2e5d",
+      "log_sha256": "81393a6024a9db329e6bbbb032de86d2cc8ed49a134c68a81df15d4e76596238",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_RunPendingBidderSlotEffects",
+      "path": "src/ov004/Auction_RunPendingBidderSlotEffects.c",
+      "sha256": "027e09f526834b025e5077ab56f3a653d889295d6dce56e53b740e2faa1e400d",
+      "log_sha256": "b323c0804b604b74309c6141789e1409ecf46c79362cab86d0aeeeea02779c10",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_RunProgressCounterResults",
+      "path": "src/ov004/Auction_RunProgressCounterResults.c",
+      "sha256": "fbf67dd3c095d9bd6275542081369d545c2683f2bebbf7f0a24859b7a836f11b",
+      "log_sha256": "e4424ce2c627fb9b1fc1e93be4e8300584cb768de82eb16e08233008dbdcdf67",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_HandleScriptCommand",
+      "path": "src/ov004/Auction_HandleScriptCommand.c",
+      "sha256": "c07db4b80f2b0aa610dfa0340d2812e30417714df8834e075e5c7a26c8ab8678",
+      "log_sha256": "b282fa9a01af8aa377d2ba5de4b1a810cd76fdfd0b08be43b569af7885b20f1c",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_DrawDecimalDigits",
+      "path": "src/ov004/Auction_DrawDecimalDigits.c",
+      "sha256": "27a5b7874ad3909330235a00cfe5a6e9db9494df74b3fe42159e29ba6df9fc16",
+      "log_sha256": "a89cd53a20616e9d9c832084fba36567c04eba449496a6fee7495cea16bc4109",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_DrawProgressGauge",
+      "path": "src/ov004/Auction_DrawProgressGauge.c",
+      "sha256": "33935331ff8e73ef20eff6f586069d4566a3024d05033d56fae4d87c2380d06f",
+      "log_sha256": "943c6f97d5c82f219b9a60d55c5887926d3e1288abc2adc693c129d1552de7bb",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov004_02135ca4",
+      "path": "src/ov004/func_ov004_02135ca4.c",
+      "sha256": "bb8baee91f41ffc694d6aa6e72b375f9c0e2522ddbf68ca0ded35b8353a74601",
+      "log_sha256": "5e7907cb7f516a8e7eac033535157c33ccf9402c87e7d2b1c9bd0c30d46ca8e0",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov004_02136d70",
+      "path": "src/ov004/func_ov004_02136d70.c",
+      "sha256": "8cac5ac4fc9ca8b763af3800dbe245bf415481bf2da9247fd01459623ec6fdaf",
+      "log_sha256": "8a960c2d21eb1f5bd87e35514ed52804883b2d28691603965144a6cfdd527d8a",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov004_02138cfc",
+      "path": "src/ov004/func_ov004_02138cfc.c",
+      "sha256": "d73b73ecae99d4f9bf5515553f94b39aee025301997ce524eb984f8dfb124c7d",
+      "log_sha256": "2c5c9a3bc27752269f6156708335d389037d21e3355fc908072732f91730cef1",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov004_0213932c",
+      "path": "src/ov004/func_ov004_0213932c.c",
+      "sha256": "f3c4c0d8a96f71de87c9d01bc084863a21c1690297aba003de384f3fc1bea1c3",
+      "log_sha256": "b45eb171dbfa2c9c18b8999d1de06f09aad3bc64e9cb3ad4ef1b46a89f13cc3c",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_UpdateRankMatchedBidderRequests",
+      "path": "src/ov004/Auction_UpdateRankMatchedBidderRequests.c",
+      "sha256": "bd7d2eb3442c62a5712f8ef1a269515616a0f12e671b76e9d5fe5cb2a20e4195",
+      "log_sha256": "89c6f32052eb15f1fa1993d1cf5f955ebfebe2537e66d7cbc8989d3c985097f5",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_InitializeBidderDisplaySprites",
+      "path": "src/ov004/Auction_InitializeBidderDisplaySprites.c",
+      "sha256": "f83e5661315e74ff7db9b26e9a1575f5e8350ac8ef4acc6b5579af0e6aedccb3",
+      "log_sha256": "6acf4010e56e27c769d2a4b91c56259dbcf69dfc634c2bae36fdcb0751d9c341",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_RunBidderSlotEffectTask",
+      "path": "src/ov004/Auction_RunBidderSlotEffectTask.c",
+      "sha256": "85fd29d0306fdaad034246a81cc61e20c8840be6e7efca4c0a54df6a713ddb44",
+      "log_sha256": "1ff08df0b0fea4f3a98548c6aaec82645b483123e779048bbe8c7a45a465dc45",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_RunBidderRankEffects",
+      "path": "src/ov004/Auction_RunBidderRankEffects.c",
+      "sha256": "8bf832786f69024fbe0975c3cecf80e46617b8ade3cf607d167f642b0a9f658e",
+      "log_sha256": "527d9916d4f6418f8645b3aa61dfefb0405322c0cb02cc50ea99421963b73324",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_ProcessBidderStateAndCountdownTask",
+      "path": "src/ov004/Auction_ProcessBidderStateAndCountdownTask.c",
+      "sha256": "93bc4e95d18555e96b32b464174416fd55e070a8ceeddc63d3da0d92f06a14ed",
+      "log_sha256": "a8c0b56f6832bbb3500999c392bb364d201fc4fa580e56589236e0221ee308a3",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_RunBidderStepSequence",
+      "path": "src/ov004/Auction_RunBidderStepSequence.c",
+      "sha256": "8d3020d94ee698e2caed9d897c9f60cfe5f75f51a5770d301f6b4b6877ede596",
+      "log_sha256": "f2210ead22fed7c8ec539e14dd7deb45acc7eaa62fd3881d02dd60e29d6187b1",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_DrawProgressDetailListItem",
+      "path": "src/ov004/Auction_DrawProgressDetailListItem.c",
+      "sha256": "1f6ac714798887edaa60d0b793f1c6a651d3ab06135db8209ec1221bc2577f69",
+      "log_sha256": "a5517173aa4aa7d28a6207a5e22b21d5b969f6a7951ca27f15e6cabad954afa5",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_UpdateProgressDetailText",
+      "path": "src/ov004/Auction_UpdateProgressDetailText.c",
+      "sha256": "ca587ba6eab76838be9a321e118cfa7ba60e5d668de1a927c3d79c5b4e735f63",
+      "log_sha256": "a10b7a8744949db5af1343b088bd90d491440b74afb1aac7a40c039539e75de1",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_ProcessProgressThresholdEvents",
+      "path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+      "sha256": "8b7dff521a56465b613ea524154d9abac6adad52ff504d4b91fc57d6de71af05",
+      "log_sha256": "db8ac2f0fce4d294e277b2da520b3ab7d514d31c88e9291e700ef965949703dc",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_WriteSelectionStateGlyph",
+      "path": "src/ov004/Auction_WriteSelectionStateGlyph.c",
+      "sha256": "dae4c4f780ac7b3d966bcf29adb0abd9eaffaacada8a130024f702de6f6578a9",
+      "log_sha256": "7327074843aef1ad6d4b8f1ea0812a72550f1033e42371b5e9d1fc2cf4c178e5",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "d9044b1e6f72cb01305690ab401f4a76edd5bcc1671f53d71fed0075901c635f"
+}

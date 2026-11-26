@@ -1,0 +1,20 @@
+{
+  "status": "MANDATORY_REASON_ONLY_PRECISION",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/out.tsv",
+    "sha256": "6d8be802413da985bd2485d5aa996795730779e2577377376c929f2c93936822",
+    "bytes": 7283
+  },
+  "original_evidence": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/evidence.md",
+    "sha256": "760f3898be03b30cc57d0f760e6dd48e3e1f1668136a9bb575825ce8719a9aa2",
+    "bytes": 8212
+  },
+  "owner": "func_ov004_0213a670",
+  "old_row": "func\tfunc_ov004_0213a670\tAuction_RunBidderSlotEffectTask\tkeep\tCreates the existing EFX request using a caller-owned matrix, updates that matrix during handle polling, clears the caller-owned busy word and in original state2 increments the indexed pointed slot byte with its0xff cap. Complete parent paths prove task registration and stack argument lifetime. Preserve raw effect/state IDs, scaled arithmetic, no NULL/capacity repair and the exact early busy-clear ordering.",
+  "reviewed_row": "func\tfunc_ov004_0213a670\tAuction_RunBidderSlotEffectTask\tkeep\tCreates the existing EFX request using a task-local stack matrix, updates that matrix during handle polling, clears the caller-owned busy word and in original state2 increments the indexed pointed slot byte with its0xff cap. Complete parent paths prove task registration and stack argument lifetime. Preserve raw effect/state IDs, scaled arithmetic, no NULL/capacity repair and the exact early busy-clear ordering.",
+  "old_evidence_sentence": "The effect task creates its EFX handle with caller-owned matrix storage, updates that matrix while polling, clears busy and in state2 saturates the existing pointed slot byte.",
+  "corrected_evidence_sentence": "The effect task creates its EFX handle with task-local stack matrix storage, updates that matrix while polling, clears the parent-owned argument busy word and in state2 saturates the existing pointed slot byte.",
+  "basis": "mat[48] is local in child; original SUBsp,#0x3c and ADD r1,sp,#0xc followed stack argument store pass that matrix. arg->s comes separately from task+8. Parents retain S/E argument records while polling busy. All names/first4tuples/source/ABI unchanged.",
+  "all_first4tuples_unchanged": true
+}

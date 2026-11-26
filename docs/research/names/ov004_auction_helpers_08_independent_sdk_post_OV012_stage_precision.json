@@ -1,0 +1,39 @@
+{
+  "status": "PASS_EXACT_DISJOINT_OV012_ADDITION",
+  "author_stage": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/final_stage_bridge.json",
+    "sha256": "1cc5a974f4530690848872d204c86f76aef3ec08890938e75fc8549352c5c7a4",
+    "bytes": 9117
+  },
+  "actual_apply": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/root_apply/receipt.json",
+    "sha256": "fcd184810af0b1bdcc261e0559e8c89c7d361a9f6fa2e4abb72e452ae5eed55f",
+    "bytes": 1540
+  },
+  "source_and_symbol_only": {
+    "config/usa/arm9/overlays/ov012/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "before": "33d0994a60c17464813b79199836da1127d5211f64697c9d360774964509c5be",
+      "after": "b3ea09d721082e20cb2032c03ebb6431afa40bdf51a2617dbd698301a046adc3",
+      "tokens": 1
+    },
+    "src/ov012/NameEntry_HandleWindowMessage.c": {
+      "projected_path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "before": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+      "after": "393c996215fb274736b183b7c2998fbd27a86663cf188fbe3849891c6c1afdbd",
+      "tokens": 2
+    }
+  },
+  "registry_append1": "data_ov012_02137558 gNameEntryResourceLoadDescriptors",
+  "canonical_append1": true,
+  "all33Auction_models_unchanged": true,
+  "initial_guard": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/independent_sdk/review_initial_pre_OV012_stage_guard.py",
+    "sha256": "c7409ba664e14ddbd327bb9b0dc98b382eba4b78e0848bed37eb51258f80bb4c",
+    "bytes": 17485
+  },
+  "actual_initial_chunk": "3394e7",
+  "actual_initial_exit_code": 1,
+  "observation": "Initial immutable author-symbol equality guard caught newly applied OV012 descriptor alias before peer outputs. Exact one-C/two-token and one-symbol delta now composed; no compiler or source variant.",
+  "sidecar_phase": "Current naming .c.b remains preimage; separate isolated gate will perform previously approved Frontier6token rewrite. No Auction08 pair occurs in sidecar."
+}

@@ -1,0 +1,282 @@
+{
+  "status": "PASS_EXACT_APPROVED_AUCTION07_FRONTIER04_COMPOSITION",
+  "apply": {
+    "path": "build/research/names/naming-pass1/ov003_frontier04_ov004_auction07_root_apply/receipt.json",
+    "sha256": "ec414f021323e64c3dcc9b24ca22ea18173a26f0edd5100b2bd7497d82ffba3a",
+    "bytes": 18006
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov003_frontier04_ov004_auction07_root_apply/accepted.tsv",
+    "sha256": "a7521c71c79f89595ac092bf2a81d499490ec22003d47cbb03fc814c1a464163",
+    "bytes": 7436
+  },
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/initial_metadata.json",
+    "sha256": "785175fa4ac88671693c8e88a03a58a0fcff8ca8b6809e1bffaa5f90b013d45c",
+    "bytes": 40994
+  },
+  "initial_to_current_namespace_deltas": [
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "before": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+      "after": "f4a03c75025dc0c0feddbc3e369164a74df3d797c5f52061047adae1837c4770"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "before": "03117a61313e5f208f51ca69207b921f0e091204b1a22c5223b06523baf2d933",
+      "after": "ccd9f1d0ed7ab71ac1597efd3d9a589f793200164999fb7c2524f84951a8f272"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/delinks.txt",
+      "before": "776d818ff2c9b9e1c7497087005501673d8dcaaf3eb87fd12444a2d317035cab",
+      "after": "b28abecee8155ada04a06c4a976390fe8346f520a0bb2ab842edcfac366a399b"
+    },
+    {
+      "path": "tools/renames.txt",
+      "before": "0c84352d1c07fdd4b08e20aea0bfd80d52fed59b2c5e49f90eca6cdf32146031",
+      "after": "4be6420ab64b8f47c8c5b09c3d3476d598984fe770f9fa65cf852d7b56c98028"
+    },
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "before": "21d43909afe589f60a2b25f5e61df1b4373d36202000d4ee14e23f8f53335ae5",
+      "after": "faf317c340da0cad4cfab0df55d02b8faa827c6b10f0e40c0618db4a4bb4e4b8"
+    }
+  ],
+  "canonical_observation": {
+    "canonical15_append": "exact append already observed"
+  },
+  "all33_model_bytes_current_exact": true,
+  "selected15_unchanged": true,
+  "changed_support_models": [
+    {
+      "initial_owner": "Auction_Main",
+      "initial_path": "src/ov004/Auction_Main.c",
+      "current_path": "src/ov004/Auction_Main.c",
+      "identifier_edits": 17
+    },
+    {
+      "initial_owner": "func_ov004_0213b380",
+      "initial_path": "src/ov004/func_ov004_0213b380.c",
+      "current_path": "src/ov004/Auction_HandleProgressDetailListMessage.c",
+      "identifier_edits": 1
+    },
+    {
+      "initial_owner": "func_ov004_0213c4cc",
+      "initial_path": "src/ov004/func_ov004_0213c4cc.c",
+      "current_path": "src/ov004/Auction_RunProgressCounterResults.c",
+      "identifier_edits": 5
+    },
+    {
+      "initial_owner": "func_ov004_0213a964",
+      "initial_path": "src/ov004/func_ov004_0213a964.c",
+      "current_path": "src/ov004/Auction_RunPendingBidderSlotEffects.c",
+      "identifier_edits": 1
+    }
+  ],
+  "cohort15_incoming_count": 24,
+  "keep13_incoming_count": 20,
+  "keep_incoming_records": [
+    {
+      "source_module": "ov004",
+      "site": 34824200,
+      "kind": "arm_call",
+      "target": 34822088,
+      "qualifier": "overlay(4)",
+      "word": "0xebfffdee",
+      "row": "from:0x02136008 kind:arm_call to:0x021357c8 module:overlay(4)",
+      "model": "func_ov004_02135ca4"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34824456,
+      "kind": "arm_call",
+      "target": 34822088,
+      "qualifier": "overlay(4)",
+      "word": "0xebfffdae",
+      "row": "from:0x02136108 kind:arm_call to:0x021357c8 module:overlay(4)",
+      "model": "func_ov004_02135ca4"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34824812,
+      "kind": "arm_call",
+      "target": 34822964,
+      "qualifier": "overlay(4)",
+      "word": "0xebfffe30",
+      "row": "from:0x0213626c kind:arm_call to:0x02135b34 module:overlay(4)",
+      "model": "func_ov004_02135ca4"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34830320,
+      "kind": "load",
+      "target": 34818376,
+      "qualifier": "overlay(4)",
+      "word": "0x2134948",
+      "row": "from:0x021377f0 kind:load to:0x02134948 module:overlay(4)",
+      "model": "func_ov004_02136d70"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34836008,
+      "kind": "arm_call",
+      "target": 34844432,
+      "qualifier": "overlay(4)",
+      "word": "0xeb000838",
+      "row": "from:0x02138e28 kind:arm_call to:0x0213af10 module:overlay(4)",
+      "model": "func_ov004_02138cfc"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34837540,
+      "kind": "arm_call",
+      "target": 34852804,
+      "qualifier": "overlay(4)",
+      "word": "0xeb000ee6",
+      "row": "from:0x02139424 kind:arm_call to:0x0213cfc4 module:overlay(4)",
+      "model": "func_ov004_0213932c"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34838112,
+      "kind": "arm_call",
+      "target": 34852804,
+      "qualifier": "overlay(4)",
+      "word": "0xeb000e57",
+      "row": "from:0x02139660 kind:arm_call to:0x0213cfc4 module:overlay(4)",
+      "model": "func_ov004_0213932c"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34842976,
+      "kind": "load",
+      "target": 34842224,
+      "qualifier": "overlay(4)",
+      "word": "0x213a670",
+      "row": "from:0x0213a960 kind:load to:0x0213a670 module:overlay(4)",
+      "model": "func_ov004_0213a7ac"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34843336,
+      "kind": "load",
+      "target": 34842224,
+      "qualifier": "overlay(4)",
+      "word": "0x213a670",
+      "row": "from:0x0213aac8 kind:load to:0x0213a670 module:overlay(4)",
+      "model": "Auction_RunPendingBidderSlotEffects"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34844660,
+      "kind": "arm_call",
+      "target": 34839364,
+      "qualifier": "overlay(4)",
+      "word": "0xebfffad2",
+      "row": "from:0x0213aff4 kind:arm_call to:0x02139b44 module:overlay(4)",
+      "model": "func_ov004_0213af10"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34845828,
+      "kind": "arm_call",
+      "target": 34845132,
+      "qualifier": "overlay(4)",
+      "word": "0xebffff50",
+      "row": "from:0x0213b484 kind:arm_call to:0x0213b1cc module:overlay(4)",
+      "model": "Auction_HandleProgressDetailListMessage"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34845944,
+      "kind": "arm_call",
+      "target": 34845132,
+      "qualifier": "overlay(4)",
+      "word": "0xebffff33",
+      "row": "from:0x0213b4f8 kind:arm_call to:0x0213b1cc module:overlay(4)",
+      "model": "Auction_HandleProgressDetailListMessage"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34846024,
+      "kind": "load",
+      "target": 34844816,
+      "qualifier": "overlay(4)",
+      "word": "0x213b090",
+      "row": "from:0x0213b548 kind:load to:0x0213b090 module:overlay(4)",
+      "model": "Auction_HandleProgressDetailListMessage"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34850208,
+      "kind": "arm_call",
+      "target": 34848540,
+      "qualifier": "overlay(4)",
+      "word": "0xebfffe5d",
+      "row": "from:0x0213c5a0 kind:arm_call to:0x0213bf1c module:overlay(4)",
+      "model": "Auction_RunProgressCounterResults"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34853792,
+      "kind": "arm_call",
+      "target": 34852804,
+      "qualifier": "overlay(4)",
+      "word": "0xebffff07",
+      "row": "from:0x0213d3a0 kind:arm_call to:0x0213cfc4 module:overlay(4)",
+      "model": "Auction_Main"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34853924,
+      "kind": "arm_call",
+      "target": 34840620,
+      "qualifier": "overlay(4)",
+      "word": "0xebfff300",
+      "row": "from:0x0213d424 kind:arm_call to:0x0213a02c module:overlay(4)",
+      "model": "Auction_Main"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34853992,
+      "kind": "arm_call",
+      "target": 34852804,
+      "qualifier": "overlay(4)",
+      "word": "0xebfffed5",
+      "row": "from:0x0213d468 kind:arm_call to:0x0213cfc4 module:overlay(4)",
+      "model": "Auction_Main"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34854680,
+      "kind": "arm_call",
+      "target": 34839364,
+      "qualifier": "overlay(4)",
+      "word": "0xebfff109",
+      "row": "from:0x0213d718 kind:arm_call to:0x02139b44 module:overlay(4)",
+      "model": "Auction_Main"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34854796,
+      "kind": "arm_call",
+      "target": 34842540,
+      "qualifier": "overlay(4)",
+      "word": "0xebfff406",
+      "row": "from:0x0213d78c kind:arm_call to:0x0213a7ac module:overlay(4)",
+      "model": "Auction_Main"
+    },
+    {
+      "source_module": "ov004",
+      "site": 34856004,
+      "kind": "load",
+      "target": 34843592,
+      "qualifier": "overlay(4)",
+      "word": "0x213abc8",
+      "row": "from:0x0213dc44 kind:load to:0x0213abc8 module:overlay(4)",
+      "model": "Auction_Main"
+    }
+  ],
+  "source_geometry_and_ABI_changes": 0,
+  "no_new_native_compiler": true
+}

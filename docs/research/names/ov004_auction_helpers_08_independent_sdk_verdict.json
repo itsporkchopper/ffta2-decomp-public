@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED13_OPERATION_ALIASES_WITH_ONE_REASON_PRECISION_RETAIN2_HOLDS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/final_metadata.json",
+    "sha256": "42750d4119a1c30f7388b827c08751faa0f33244dfd40b6fd3fec028d352fd53",
+    "bytes": 4535
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/inventory.tsv",
+    "sha256": "b624b9e750979c40a0391dcd51fd97b079843674db35a9cc3c574b24fc782178",
+    "bytes": 40962
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/out.tsv",
+    "sha256": "6d8be802413da985bd2485d5aa996795730779e2577377376c929f2c93936822",
+    "bytes": 7283
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/independent_sdk/reviewed.tsv",
+    "sha256": "94f6b3fd2ffaedcd1ddae93a22cbafd078667ea89b38fd7ad93d4479f604c931",
+    "bytes": 7287
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/independent_sdk/accepted.tsv",
+    "sha256": "18f44dd908d9224f897c0e85622c8c567e857a228cfe9e4fedbb511b7610d605",
+    "bytes": 6399
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/independent_sdk/proofs.json",
+    "sha256": "4fdd0e0a027678c277c2bbae8afa9d1c34c22172e9d0a800c0ba1092f6c7d0dd",
+    "bytes": 248046
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/independent_sdk/report.md",
+    "sha256": "16bbd9694e280a70fbc0c2d42c5fad52b924b17d81a8020d72b5b024160a9acc",
+    "bytes": 1508
+  },
+  "mandatory_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/independent_sdk/mandatory_reason_precision.json",
+    "sha256": "01e82d6c9b67cb23da47a2061a57e228e31e779306ed6638659b4a5d284a608a",
+    "bytes": 2282
+  },
+  "names_fixes": 0,
+  "reason_only_fixes": 1,
+  "accepted": 13,
+  "held": 2,
+  "all_first4tuples_unchanged": true,
+  "canonical_append": "Append13accepted rows only;33d98/38cfc remain prior research holds, no canonical revival.",
+  "application": "Root normal guarded rename/native/fullROM gate required; no source/prototype/type/layout/behavior repair."
+}

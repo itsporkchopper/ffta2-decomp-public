@@ -297,3 +297,8 @@ The [World Map, Auction, and Name Entry ROM gate](ov003_frontier04_ov004_auction
 passed at `141d5291`, verifying 24 C source hashes, fifteen function
 extents, and 166 linked data exports. The [route-tree sidecar receipt](ov003_worldmap_frontier_04_sidecar_gate.json)
 verifies the six additional identifier substitutions during landing.
+
+[Further Auction helpers](ov004_auction_helpers_08_author_b1_evidence.md)
+records thirteen reviewed names and two retained holds. The
+[application receipt](ov004_auction_helpers_08_root_apply_receipt.json)
+verifies native matches across 21 affected C files.

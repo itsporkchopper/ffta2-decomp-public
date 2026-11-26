@@ -1,0 +1,7 @@
+Independent PASS: all13 Auction08 operation names supported, with two exact old research holds unchanged. One mandatory reason/evidence correction: a670 uses a task-local stack matrix; its parent owns only the shared argument/busy storage. All first-four TSV tuples remain unchanged.
+
+All211 author artifacts,33 complete current source/original envelopes,21 original images and690 qualified outgoing/24 cohort incoming words pass. Thirteen accepted owners have20 incoming sites. A separate peer-only complete current Auction07 counter-list producer closes the ten threshold-flag writes; it is not added to the author33 count. Its initial one-name reuse guard is retained as a metadata observation; actual accepted-stage composition includes its renamed callback.
+
+Full7711 static projection independently derives21C49tokens/13moves,13symbol names and13delink paths, exact inverse and casefold uniqueness,0macro/header/ASM/sidecar changes. All9961 configured symbols preserve non-name fields/order. Actual prior Frontier2/Auction13 stage and four reused source models/24tokens are separately pinned. Original holds/full prior tables remain exact; no canonical revival.
+
+Raw flags/script/predicate/glyph policy, signed/divisor/count/partial-initialization paths, queue-empty versus animation completion, early busy clear, stack lifetimes and void-C/physical-r0 ABI remain intact. No compiler/native/cache/Git/source/config mutation or author-validator import. Root owns guarded application and finalROM proof.

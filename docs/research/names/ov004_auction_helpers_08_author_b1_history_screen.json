@@ -1,0 +1,50 @@
+{
+  "status": "EXACT_FUNCTION_DECISION_ROW_SCREEN",
+  "paths": 10688,
+  "unique_contents": 927,
+  "matching_prior_tables": [
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/overlay_extra_01_unresolved.tsv",
+        "sha256": "89dd45b740f4f17a2142bcb52ec6ea6bdc1e0fba5440af84f41edc4a8deb8a42",
+        "bytes": 877
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/history/89dd45b740f4f17a2142bcb52ec6ea6bdc1e0fba5440af84f41edc4a8deb8a42/overlay_extra_01_unresolved.tsv",
+        "sha256": "89dd45b740f4f17a2142bcb52ec6ea6bdc1e0fba5440af84f41edc4a8deb8a42",
+        "bytes": 877
+      },
+      "rows": [
+        {
+          "line": 3,
+          "row": "func\tfunc_ov004_02133d98\t\tdrop\tCreates selection-dependent text at stored text ID, but exact widget/content role requires additional actual selector/resource evidence. No title/header category inferred solely from screen position."
+        }
+      ]
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/overlay_extra_02_unresolved.tsv",
+        "sha256": "ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131",
+        "bytes": 1603
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/history/ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131/overlay_extra_02_unresolved.tsv",
+        "sha256": "ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131",
+        "bytes": 1603
+      },
+      "rows": [
+        {
+          "line": 5,
+          "row": "func\tfunc_ov004_02138cfc\t\tdrop\tCoordinates windows,render task,sorting and animation sequence;whole policy/context interpretation not proved. Direct bounded operations are named separately."
+        }
+      ]
+    }
+  ],
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "21d43909afe589f60a2b25f5e61df1b4373d36202000d4ee14e23f8f53335ae5",
+    "bytes": 683073
+  },
+  "canonical_rows": [],
+  "inventory_path_observations_excluded_from_decisions": true
+}

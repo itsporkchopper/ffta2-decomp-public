@@ -1,0 +1,5 @@
+func	func_ov004_0213398c		drop	Stores three u16 values at sprite-context+5c/+5e/+60; full transform/channel contract not independently established. No offset-based or guessed coordinate setter name.
+func	func_ov004_0213399c		drop	Stores word+84; meaning of the wider draw/state field is not proved.
+func	func_ov004_02133d98		drop	Creates selection-dependent text at stored text ID, but exact widget/content role requires additional actual selector/resource evidence. No title/header category inferred solely from screen position.
+func	func_ov004_02133fb8		drop	Writes/restores a6-by2 tilemap region under Boolean input; full widget/mode contract remains unknown.
+data	data_ov004_0213e0c0		drop	Four-byte sprite-system pointer is proved, but next configured named gAuction at0213e0c8 makes8-byte interval with4unclassified bytes; no whole interval ownership claim or new alias.
