@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern u8 *Battle_GetContext(void);
 extern void *UnitActor_FindByUnit(void *, s32);
-extern const char data_0211dcc4[];
+extern const char gBattleScriptCreateUnitActorAfterimagesArgumentFormat[];
 extern void *Mem_AllocHeap5(u32);
 extern void MI_CpuFill8(void *, s32, u32);
 extern void *List_Prepend(void *, void *);
@@ -16,7 +16,7 @@ s32 BattleScriptNative_CreateUnitActorAfterimages(S *vm)
     N *afterimages;
     u32 extraSnapshotBytes;
     W *context = vm->context;
-    ScriptVm_ReadArguments(vm, data_0211dcc4, &unit, &capacity, &color);
+    ScriptVm_ReadArguments(vm, gBattleScriptCreateUnitActorAfterimagesArgumentFormat, &unit, &capacity, &color);
     extraSnapshotBytes = (capacity - 1) * 0x54;
     afterimages = Mem_AllocHeap5(extraSnapshotBytes + 0x70);
     MI_CpuFill8(afterimages, 0, extraSnapshotBytes + 0x70);

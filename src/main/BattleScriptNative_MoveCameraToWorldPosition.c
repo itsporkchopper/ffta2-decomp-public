@@ -1,6 +1,6 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211dcd8[];
+extern const char gBattleScriptMoveCameraToWorldPositionArgumentFormat[];
 extern s32 func_0209235c(s16, s16);
 extern void Map_ProjectWorldPosition(s16 *, s16 *, s16 *, s16, s16, s16);
 extern void Battle_StartThreePointCameraMove(s32, s32, s32);
@@ -9,7 +9,7 @@ s32 BattleScriptNative_MoveCameraToWorldPosition(void *vm)
 {
     s32 worldX, worldHeight, worldZ, stepCount, curveMode;
     s16 projectedX, projectedY, projectedZ;
-    ScriptVm_ReadArguments(vm, data_0211dcd8, &worldX, &worldHeight, &worldZ, &stepCount, &curveMode);
+    ScriptVm_ReadArguments(vm, gBattleScriptMoveCameraToWorldPositionArgumentFormat, &worldX, &worldHeight, &worldZ, &stepCount, &curveMode);
     if (worldHeight < 0) worldHeight = func_0209235c(worldX, worldZ);
     Map_ProjectWorldPosition(&projectedX, &projectedY, &projectedZ, worldX, worldHeight, worldZ);
     switch (curveMode) {

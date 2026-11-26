@@ -1,6 +1,6 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
-extern const char data_0211dd90[];
+extern const char gBattleScriptSetItemIconRendererEnabledArgumentFormat[];
 extern void *Mem_AllocHeap5(s32);
 extern void ItemIconRenderer_Init(void *);
 extern s32 ItemIconRenderer_AreLoadsComplete(void *);
@@ -12,7 +12,7 @@ s32 BattleScriptNative_SetItemIconRendererEnabled(S *s)
 {
     s32 a;
     W *w = s->f2d0;
-    ScriptVm_ReadArguments(s, data_0211dd90, &a);
+    ScriptVm_ReadArguments(s, gBattleScriptSetItemIconRendererEnabledArgumentFormat, &a);
     if (a != 0) {
         if (w->f120 == 0) {
             w->f120 = Mem_AllocHeap5(0x118);
